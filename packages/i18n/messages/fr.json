@@ -1309,7 +1309,6 @@
         "presence-wide": "Présence grand écran",
         "classic": "Classique",
         "workbench": "Atelier",
-        "workbench-flow": "Atelier continu",
         "focus": "Lecture"
       },
       "hints": {
@@ -1318,7 +1317,6 @@
         "presence-wide": "Sur un écran large, la sphère, ses étapes et ce qu’elle fait restent à gauche. La réponse a tout l’espace à droite.",
         "classic": "Vos demandes dans une colonne qui se replie, la conversation en fil au milieu, la zone de message en dessous. Pas de sphère.",
         "workbench": "Vos demandes, puis la conversation en bulles courtes. À droite, ce que Bragnan est en train de faire et, sous un trait, la réponse entière.",
-        "workbench-flow": "Comme Atelier, sans les traits : la conversation et la réponse forment une seule page.",
         "focus": "Une grande réponse et rien d’autre. Vos demandes sont derrière un bouton, au-dessus de la zone de message."
       },
       "change": "Modifier",
@@ -14429,7 +14427,6 @@
         "value_presence-wide": "Présence grand écran : sur un écran large, la sphère, ses étapes et ce qu’elle fait restent à gauche. La réponse a tout l’espace à droite.",
         "value_classic": "Classique : vos demandes dans une colonne qui se replie, la conversation en fil au milieu, la zone de message en dessous. Pas de sphère.",
         "value_workbench": "Atelier : vos demandes, puis la conversation en bulles courtes. À droite, ce que Bragnan est en train de faire et, sous un trait, la réponse entière.",
-        "value_workbench-flow": "Atelier continu : comme Atelier, sans les traits : la conversation et la réponse forment une seule page.",
         "value_focus": "Lecture : une grande réponse et rien d’autre. Vos demandes sont derrière un bouton, au-dessus de la zone de message."
       },
       "feature_morning_brief": {

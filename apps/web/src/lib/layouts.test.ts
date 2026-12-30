@@ -45,7 +45,6 @@ describe("the arrangements of the home screen", () => {
       "presence-wide": "presence",
       classic: "classic",
       workbench: "classic",
-      "workbench-flow": "classic",
       focus: "focus",
     });
     const workbench = LAYOUTS.find((l) => l.id === "workbench")!;
@@ -79,7 +78,7 @@ describe("the arrangements of the home screen", () => {
     expect(arrangement(of("presence-wide"), wide).aside).toBe(true);
     expect(arrangement(of("presence-wide"), { ...wide, menu: true }).aside).toBe(false);
     expect(arrangement(of("workbench"), wide).apart).toBe(true);
-    expect(arrangement(of("workbench-flow"), { ...wide, request: false }).apart).toBe(false);
+    expect(arrangement(of("workbench"), { ...wide, request: false }).apart).toBe(false);
     // On a narrow screen: the thread alone, the requests behind their button.
     expect(arrangement(of("workbench"), { ...wide, wide: false })).toMatchObject({
       threaded: true,

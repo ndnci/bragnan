@@ -10,7 +10,6 @@ pub const CHOICES: &[&str] = &[
     "presence-wide",
     "classic",
     "workbench",
-    "workbench-flow",
     "focus",
 ];
 
@@ -32,9 +31,14 @@ pub const SPHERE: &[&str] = &["layout", "on", "off"];
 /// What an instance starts with, until its administrators choose another.
 pub const FIRST: &str = LAYOUTS[0];
 
+/// Those there were, with the closest one: what somebody wrote in the environment of an instance goes on working.
+const FORMER: &[(&str, &str)] = &[("workbench-flow", "workbench")];
+
 /// The arrangement `text` names.
 pub fn find(text: &str) -> Option<&'static str> {
-    LAYOUTS.iter().copied().find(|id| *id == text.trim())
+    let text = text.trim();
+    let text = FORMER.iter().find(|(id, _)| *id == text).map_or(text, |f| f.1);
+    LAYOUTS.iter().copied().find(|id| *id == text)
 }
 
 /// Each arrangement in words and drawn in characters: `contracts/layouts.txt`, which `scripts/layout-art.mjs`
@@ -92,6 +96,8 @@ mod tests {
         assert!(phones.iter().all(|id| LAYOUTS.contains(id)));
         assert_eq!((CHOICES[0], PHONES[0]), (INSTANCE, SAME));
         assert_eq!(find(" presence "), Some("presence"));
+        assert_eq!(find("workbench-flow"), Some("workbench"), "one there was");
+        assert!(FORMER.iter().all(|(id, now)| !LAYOUTS.contains(id) && LAYOUTS.contains(now)));
         let drawn = |phone| -> Vec<&str> {
             let all = drawn().into_iter().filter(|d| d.phone == phone);
             all.map(|d| d.id).collect()

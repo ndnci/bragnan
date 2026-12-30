@@ -1309,7 +1309,6 @@
         "presence-wide": "Varlık, geniş",
         "classic": "Klasik",
         "workbench": "Çalışma Tezgahı",
-        "workbench-flow": "Çalışma Tezgahı, tek parça",
         "focus": "Okuma"
       },
       "hints": {
@@ -1318,7 +1317,6 @@
         "presence-wide": "Geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt ise sağda tüm alanı kaplar.",
         "classic": "İstekleriniz katlanan bir sütunda, sohbet ortada alt alta, mesaj kutusu altında. Küre yok.",
         "workbench": "İstekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
-        "workbench-flow": "Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
         "focus": "Tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
       },
       "change": "Değiştirin",
@@ -14429,7 +14427,6 @@
         "value_presence-wide": "Varlık, geniş: geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt sağda tüm alanı kaplar.",
         "value_classic": "Klasik: istekleriniz katlanan bir sütunda, sohbet ortada alt alta, mesaj kutusu altında. Küre yok.",
         "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
-        "value_workbench-flow": "Çalışma Tezgahı, tek parça: Çalışma Tezgahı ile aynı, çizgiler olmadan: sohbet ve yanıt tek sayfa.",
         "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
       },
       "feature_morning_brief": {

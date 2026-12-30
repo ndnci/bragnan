@@ -1309,7 +1309,6 @@
         "presence-wide": "Närvaro, bred",
         "classic": "Klassisk",
         "workbench": "Arbetsbänk",
-        "workbench-flow": "Arbetsbänk, i ett stycke",
         "focus": "Läsning"
       },
       "hints": {
@@ -1318,7 +1317,6 @@
         "presence-wide": "På en bred skärm står sfären, dess steg och vad den gör kvar till vänster. Svaret har allt utrymme till höger.",
         "classic": "Dina förfrågningar i en kolumn som fälls ihop, konversationen som en tråd i mitten, meddelanderutan under den. Ingen sfär.",
         "workbench": "Dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
-        "workbench-flow": "Samma som Arbetsbänk, utan linjerna: konversationen och svaret är en sida.",
         "focus": "Ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
       },
       "change": "Ändra",
@@ -14429,7 +14427,6 @@
         "value_presence-wide": "Närvaro, bred: på en bred skärm står sfären, dess steg och vad den gör kvar till vänster. Svaret har allt utrymme till höger.",
         "value_classic": "Klassisk: dina förfrågningar i en kolumn som fälls ihop, konversationen som en tråd i mitten, meddelanderutan under den. Ingen sfär.",
         "value_workbench": "Arbetsbänk: dina förfrågningar, sedan konversationen i korta bubblor. Till höger, vad Bragnan gör nu, och under en linje hela svaret.",
-        "value_workbench-flow": "Arbetsbänk, i ett stycke: samma som Arbetsbänk, utan linjerna: konversationen och svaret är en sida.",
         "value_focus": "Läsning: ett stort svar och inget annat. Dina förfrågningar finns bakom en knapp ovanför meddelanderutan."
       },
       "feature_morning_brief": {

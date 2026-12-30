@@ -1309,7 +1309,6 @@
         "presence-wide": "Presenza, ampia",
         "classic": "Classico",
         "workbench": "Banco di lavoro",
-        "workbench-flow": "Banco di lavoro, tutto in uno",
         "focus": "Lettura"
       },
       "hints": {
@@ -1318,7 +1317,6 @@
         "presence-wide": "Su uno schermo ampio, la sfera, i suoi passaggi e ciò che sta facendo rimangono a sinistra. La risposta ha tutto lo spazio a destra.",
         "classic": "Le tue richieste in una colonna che si piega, la conversazione come un thread al centro, la casella di messaggio sotto. Nessuna sfera.",
         "workbench": "Le tue richieste, poi la conversazione in brevi bolle. A destra, cosa sta facendo Bragnan ora, e sotto una riga l'intera risposta.",
-        "workbench-flow": "Lo stesso di Banco di lavoro, senza le righe: la conversazione e la risposta sono una pagina unica.",
         "focus": "Una grande risposta e nient'altro. Le tue richieste sono dietro un pulsante sopra la casella di messaggio."
       },
       "change": "Cambia",
@@ -14429,7 +14427,6 @@
         "value_presence-wide": "Presenza, ampia: su uno schermo ampio, la sfera, i suoi passaggi e ciò che sta facendo rimangono a sinistra. La risposta ha tutto lo spazio a destra.",
         "value_classic": "Classico: le tue richieste in una colonna che si piega, la conversazione come un thread al centro, la casella di messaggio sotto. Nessuna sfera.",
         "value_workbench": "Banco di lavoro: le tue richieste, poi la conversazione in brevi bolle. A destra, cosa sta facendo Bragnan ora, e sotto una riga l'intera risposta.",
-        "value_workbench-flow": "Banco di lavoro, tutto in uno: lo stesso di Banco di lavoro, senza le righe: la conversazione e la risposta sono una pagina unica.",
         "value_focus": "Lettura: una grande risposta e nient'altro. Le tue richieste sono dietro un pulsante sopra la casella di messaggio."
       },
       "feature_morning_brief": {

@@ -1309,7 +1309,6 @@
         "presence-wide": "Presence, breed",
         "classic": "Klassiek",
         "workbench": "Werkbank",
-        "workbench-flow": "Werkbank, in één geheel",
         "focus": "Lezen"
       },
       "hints": {
@@ -1318,7 +1317,6 @@
         "presence-wide": "Op een breed scherm blijven de bol, de stappen en wat hij doet aan de linkerkant. Het antwoord heeft alle ruimte aan de rechterkant.",
         "classic": "Je verzoeken in een kolom die inklapt, het gesprek als een draad in het midden, het berichtvenster eronder. Geen bol.",
         "workbench": "Je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
-        "workbench-flow": "Hetzelfde als Werkbank, zonder de lijnen: het gesprek en het antwoord zijn één pagina.",
         "focus": "Eén groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
       },
       "change": "Wijzigen",
@@ -14429,7 +14427,6 @@
         "value_presence-wide": "Presence, breed: op een breed scherm blijven de bol, de stappen en wat hij doet aan de linkerkant. Het antwoord heeft alle ruimte aan de rechterkant.",
         "value_classic": "Klassiek: je verzoeken in een kolom die inklapt, het gesprek als een draad in het midden, het berichtvenster eronder. Geen bol.",
         "value_workbench": "Werkbank: je verzoeken, dan het gesprek in korte bubbels. Aan de rechterkant wat Bragnan nu doet, en onder een lijn het volledige antwoord.",
-        "value_workbench-flow": "Werkbank, in één geheel: hetzelfde als Werkbank, zonder de lijnen: het gesprek en het antwoord zijn één pagina.",
         "value_focus": "Lezen: één groot antwoord en niets anders. Je verzoeken zitten achter een knop boven het berichtvenster."
       },
       "feature_morning_brief": {

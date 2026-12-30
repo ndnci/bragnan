@@ -1309,7 +1309,6 @@
         "presence-wide": "Presence, wide",
         "classic": "Classic",
         "workbench": "Workbench",
-        "workbench-flow": "Workbench, in one piece",
         "focus": "Reading"
       },
       "hints": {
@@ -1318,7 +1317,6 @@
         "presence-wide": "On a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.",
         "classic": "Your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.",
         "workbench": "Your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
-        "workbench-flow": "The same as Workbench, without the lines: the conversation and the answer are one page.",
         "focus": "One large answer and nothing else. Your requests are behind a button above the message box."
       },
       "change": "Change",
@@ -14429,7 +14427,6 @@
         "value_presence-wide": "Presence, wide: on a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.",
         "value_classic": "Classic: your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.",
         "value_workbench": "Workbench: your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.",
-        "value_workbench-flow": "Workbench, in one piece: the same as Workbench, without the lines: the conversation and the answer are one page.",
         "value_focus": "Reading: one large answer and nothing else. Your requests are behind a button above the message box."
       },
       "feature_morning_brief": {

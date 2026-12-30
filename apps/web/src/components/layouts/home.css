@@ -89,7 +89,7 @@
   }
 
   /* The conversation in the middle, what is being done and the whole answer on the right. */
-  .home:is([data-split="answer"], [data-split="joined"]) {
+  .home[data-split="answer"] {
     --to: clamp(480px, 44vw, 1000px);
     --column: 620px;
   }
