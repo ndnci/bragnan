@@ -388,7 +388,7 @@ async fn a_look_over_asks_once_and_tells() {
             Some("Waiting for your answer: 1".to_owned())
         )]
     );
-    let asked: i64 = sqlx::query_scalar("SELECT count(*) FROM runs WHERE trigger = 'learning'")
+    let asked: i64 = sqlx::query_scalar("SELECT count(*) FROM runs WHERE trigger = 'memory'")
         .fetch_one(w.db.system())
         .await
         .unwrap();

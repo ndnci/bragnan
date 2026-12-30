@@ -76,6 +76,7 @@ pub mod media_jobs;
 pub mod media_routes;
 pub mod meetings;
 pub mod memory;
+pub mod memory_night;
 pub mod memory_tidy;
 pub mod missing;
 pub mod model_choice;

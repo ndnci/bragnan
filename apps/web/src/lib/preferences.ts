@@ -145,6 +145,18 @@ export const usePutAway = () => usePreference("sort_files", true);
 export const MEMORY_TIDY = ["propose", "apply", "off"] as const;
 export const useMemoryTidy = () => usePreference("memory_tidy", "propose");
 
+/** How often it is looked over (ADR-0256). */
+export const MEMORY_TIDY_EVERY = ["day", "week", "month"] as const;
+export const useMemoryTidyEvery = () => usePreference("memory_tidy_every", "day");
+
+/** What Bragnan does with what it finds when it reads the day again at night (ADR-0256). */
+export const MEMORY_REREAD = ["apply", "propose", "off"] as const;
+export const useMemoryReread = () => usePreference("memory_reread", "apply");
+
+/** The most the memory spends by itself in a day, in hundredths of the currency. 0: as the instance. */
+export const MEMORY_DAILY = [0, 2, 5, 10, 20, 50, 100, 500] as const;
+export const useMemoryDaily = () => usePreference("memory_daily", 0);
+
 /** Where a weighty action that nobody is asked about is looked at once more (ADR-0195). */
 export const SECOND_OPINION = ["free", "always", "never"] as const;
 export const useSecondOpinion = () => usePreference("second_opinion", "free");

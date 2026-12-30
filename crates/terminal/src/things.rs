@@ -701,6 +701,65 @@ pub async fn tidy_undo(client: &mut Client, said: &str, out: Out) -> Result<()> 
     Ok(())
 }
 
+/// What was found in what the person wrote (ADR-0256).
+pub async fn found(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/finds").await?;
+    let mut table = Vec::new();
+    for f in rows(&all["finds"]) {
+        let state = if text(f, "status") == "kept" { "remembered" } else { "waits for you" };
+        table.push(vec![
+            tail(text(f, "id")),
+            state.to_owned(),
+            short(text(f, "content"), 100),
+            short(text(f, "quote"), 80),
+        ]);
+    }
+    let none = "Nothing was found. `bragnan memory found now` reads what you wrote since the last time.";
+    out.list(&all, &["ID", "STATE", "MEMORY", "YOU WROTE"], table, none);
+    Ok(())
+}
+
+pub async fn found_now(client: &mut Client, out: Out) -> Result<()> {
+    let asked = client.post("/api/v1/memory/finds", &json!({})).await?;
+    out.done(
+        &asked,
+        "It reads what you wrote since the last time. What it finds will be here, and in your inbox.",
+    );
+    Ok(())
+}
+
+async fn found_id(client: &mut Client, said: &str) -> Result<String> {
+    let all = client.get("/api/v1/memory/finds").await?;
+    Ok(text(pick(rows(&all["finds"]), said, "id", "content")?, "id").to_owned())
+}
+
+pub async fn found_answer(
+    client: &mut Client,
+    said: &str,
+    accept: bool,
+    words: Option<&str>,
+    out: Out,
+) -> Result<()> {
+    let id = found_id(client, said).await?;
+    let done = client
+        .post(
+            &format!("/api/v1/memory/finds/{}", part(&id)),
+            &json!({ "accept": accept, "content": words }),
+        )
+        .await?;
+    out.done(&done, if accept { "Remembered." } else { "Not remembered." });
+    Ok(())
+}
+
+pub async fn found_undo(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let id = found_id(client, said).await?;
+    let done = client
+        .post(&format!("/api/v1/memory/finds/{}/undo", part(&id)), &json!({}))
+        .await?;
+    out.done(&done, "Taken back: it is not remembered any more.");
+    Ok(())
+}
+
 /// How a folder kept in the memory is, in a few words.
 fn folder_state(f: &Value) -> &'static str {
     match (f["stopped"] == true, f["error"].as_str()) {

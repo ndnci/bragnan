@@ -336,7 +336,8 @@ group_spaces|off||sensitive|Shared spaces in groups|A group of a chat app answer
 morning_brief|on|||Morning brief|A summary of the day, at the time each person chooses, for those who turn it on
 read_scans|on|||Reading scans and photos|Scanned pages and photos of text are read by a model that sees pictures
 kept_folders|on|||Folders kept up to date|The documents of a folder people choose in their drives are kept in their memory, and up to date
-memory_tidy|on|||Tidying the memory|Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds
+memory_reread|on|||Reading the day again|At night, Bragnan reads again what people wrote to it during the day, and remembers what it had missed. Each person sees what was found, takes it back or turns this off
+memory_tidy|on|||Tidying the memory|At night, Bragnan proposes to put together memories that say the same, and to forget what no longer holds
 contacts|on|||Contacts|Bragnan finds an address or a number in the address books people connect: Google, Outlook, iCloud, a file
 bank_accounts|off||sensitive, experimental|Bank accounts|Bragnan reads the balances and payments of the bank accounts people connect, or of a statement file, and answers questions about them. It can never move money
 health_data|off||sensitive, experimental|Health data|The phone app sends what the phone says of each day: steps, sleep, heart rate, weight, workouts. The assistant answers questions about them, with models of their own network unless they allow others

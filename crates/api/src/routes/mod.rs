@@ -55,6 +55,7 @@ pub mod mcp;
 pub mod mcp_screens;
 pub mod me;
 pub mod memory;
+pub mod memory_finds;
 pub mod memory_tidy;
 pub mod model_choice;
 pub mod notes;

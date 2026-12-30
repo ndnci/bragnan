@@ -3114,6 +3114,28 @@
       "keep": "Keep “{name}”",
       "added": "Its documents will be in the memory in a few minutes."
     },
+    "found": {
+      "title": "Found in your conversations",
+      "intro": "What you said of yourself during the day and that Bragnan had not noted. Answer what waits.",
+      "introKept": "What Bragnan noted when it read your day again. You can take it back for {$foundUndoDays} days.",
+      "look": "Read now",
+      "looking": "Bragnan reads again what you wrote. This takes a minute.",
+      "nothing": "Nothing new was found. Your day is read again tonight.",
+      "wrote": "You wrote, on {date}: “{quote}”",
+      "insteadOf": "In place of: {before}",
+      "asRemembered": "What is remembered",
+      "waits": "Waits for you",
+      "waitsInfo": "Nothing is remembered before you say so.",
+      "kept": "Remembered",
+      "keptByItself": "Remembered by Bragnan",
+      "keptInfo": "It is among your memories, and you can change it there.",
+      "keep": "Remember",
+      "drop": "Do not remember",
+      "undo": "Take back",
+      "saved": "Remembered.",
+      "dropped": "Not remembered.",
+      "undone": "It is not remembered any more."
+    },
     "tidy": {
       "title": "Tidy up",
       "intro": "Bragnan looked over what it remembers of you. Nothing changes until you answer.",
@@ -3138,9 +3160,25 @@
       "undo": "Take apart",
       "undone": "Each memory is back as it was."
     },
+    "reread": {
+      "title": "Reading your day again",
+      "about": "At night, Bragnan reads again what you wrote to it during the day, for what it had missed: a move, a new job, a taste, a date that counts. Private conversations are never read. You find it at the top of your memory.",
+      "label": "What it finds",
+      "value_apply": "Remember it",
+      "value_propose": "Ask me",
+      "value_off": "Never read again",
+      "hint_apply": "It joins your memories, and you are told. You can take it back for {$foundUndoDays} days. What is most private, such as your health, still asks you.",
+      "hint_propose": "You answer for each one, and can change the words first.",
+      "hint_off": "Only what is noted during a conversation is remembered.",
+      "daily": "The most it spends in a day",
+      "dailyHint": "For reading your day again and tidying your memory at night. It uses the light model when there is one.",
+      "daily_instance": "As this instance allows",
+      "daily_instanceHint": "An administrator chose this amount, and yours is never above it.",
+      "daily_amount": "{amount} a day"
+    },
     "tidySetting": {
       "title": "Tidying your memory",
-      "about": "Once a week, Bragnan looks over what it remembers of you: what says the same twice, what contradicts itself, what is over. You find it at the top of your memory. Nothing is ever forgotten without you.",
+      "about": "At night, Bragnan looks over what it remembers of you: what says the same twice, what contradicts itself, what is over. You find it at the top of your memory. Nothing is ever forgotten without you.",
       "label": "When memories say the same",
       "value_propose": "Ask me",
       "value_apply": "Put them together",
@@ -3148,6 +3186,10 @@
       "hint_propose": "You answer each proposal, and can change the text first.",
       "hint_apply": "Bragnan does it and tells you. You can take them apart for {$tidyUndoDays} days. What comes from a document still asks you.",
       "hint_off": "Your memory is not looked over.",
+      "every": "How often",
+      "every_day": "Every night",
+      "every_week": "Once a week",
+      "every_month": "Once a month",
       "open": "See my memory"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Writing examples",
       "task": "Task left to Bragnan",
       "goal": "Turn of a goal",
-      "reading": "Reading a document"
+      "reading": "Reading a document",
+      "memory": "Reading the day again, tidying the memory"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Propose: it stays with what is on screen, and the other topic is proposed",
         "value_off": "Off: it stays with what is on screen"
       },
+      "memory_daily": {
+        "name": "What memories spend by themselves",
+        "about": "The most the memory of each person may spend in a day, at night, to read their day again and to be tidied. In hundredths of the currency of this instance: 20 is 0.20. Everyone can choose less in My Bragnan, Assistant. A model without a known price counts for nothing."
+      },
       "private_hours": {
         "name": "Private conversations",
         "about": "How long a private conversation stays after its last message, before it is deleted whole. People start one from the menu beside the send button, and can delete it sooner.",
@@ -14228,10 +14275,16 @@
         "value_on": "On: people may choose folders of their drives",
         "value_off": "Off: no folder is looked at, and what was read stays"
       },
+      "feature_memory_reread": {
+        "name": "Reading the day again",
+        "about": "At night, Bragnan reads again what each person wrote to it during the day, and remembers what it had missed. Each person sees what was found, takes it back, asks to be asked first, or turns this off. Private conversations are never read. A few short requests to the light model, or to the main one, that count in their spending limits.",
+        "value_on": "On: what each person wrote is read again at night",
+        "value_off": "Off: nothing is read again"
+      },
       "feature_memory_tidy": {
         "name": "Tidying the memory",
-        "about": "Once a week, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. A short request to the person's model, that counts in their spending limits.",
-        "value_on": "On: each person's memory is looked over once a week",
+        "about": "At night, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. A short request to the person's model, that counts in their spending limits.",
+        "value_on": "On: each person's memory is looked over at night, as often as they choose",
         "value_off": "Off: nobody's memory is looked over"
       },
       "feature_contacts": {
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Reading a file for the memory",
       "memory_install_model": "Installing the memory search model",
       "memory_sweep": "Tidying the memory",
-      "memory_tidy": "Finding whose memory to look over",
+      "memory_night": "Finding whose memory to read again",
+      "memory_night_one": "The night of a memory",
       "memory_tidy_one": "Looking over a memory",
       "models_refresh": "Reading again which models your services offer",
       "notify_deliver": "Sending notifications",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan starts this task over. It costs like a new request.",
       "notNow": "Bragnan does not begin this task. You can leave it to Bragnan later.",
       "stop": "Bragnan stops working on this task. The task stays in your list."
+    },
+    "found": {
+      "look": "Reads what you wrote since the last time, without waiting for tonight. It is one short request to your model.",
+      "keep": "It joins your memories, with the words above. You can take it back for {$foundUndoDays} days.",
+      "drop": "It is not remembered, and you are not asked again.",
+      "undo": "Bragnan forgets it and does not learn it again. If it had taken the place of another memory, that one comes back."
     },
     "tidy": {
       "look": "Looks for memories that say the same, or that are over, and proposes what to do. Nothing changes until you answer.",

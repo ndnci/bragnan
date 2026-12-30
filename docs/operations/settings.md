@@ -107,6 +107,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Whether people may choose how much a request thinks (`on` or `off`; `on` by default) | `BRAGNAN_THINKING_CHOICE` |
 | Whether requests are filed under topics by themselves (`auto`, `propose` or `off`), for who chose nothing | `BRAGNAN_TOPICS` |
 | The arrangement of the home screen in a browser (`presence`, `presence-thread`, `presence-wide`, `classic`, `workbench`, `workbench-flow`, `focus`), for who chose nothing | `BRAGNAN_HOME_LAYOUT` |
+| The most the memory of each person spends by itself in a day, in hundredths of the currency (`1` to `10000`, `0` for no limit; `20` by default) | `BRAGNAN_MEMORY_DAILY` |
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
@@ -121,7 +122,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
 | Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
 | Folders of people's drives kept in their memory, and up to date ([Drives](drives.md#folders-kept-in-the-memory)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_KEPT_FOLDERS` |
-| People's memory tidied once a week ([Tidying the memory](../guide/memory-tidying.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MEMORY_TIDY` |
+| What people wrote during the day read again at night, for what was not noted ([Reading your day again](../guide/memory-at-night.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MEMORY_REREAD` |
+| People's memory tidied at night ([Tidying the memory](../guide/memory-tidying.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MEMORY_TIDY` |
 | People's address books, read only ([Contacts](contacts.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CONTACTS` |
 | People's bank accounts, read only ([Bank accounts](../guide/bank.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_BANK_ACCOUNTS` |
 | What people's phones say of their steps, sleep, heart, weight and workouts ([Health data](../guide/health-data.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_HEALTH_DATA` |

@@ -1825,6 +1825,8 @@ pub struct Reading<'a> {
     /// The only tools it may call.
     pub tools: &'a Registry,
     pub max_turns: usize,
+    /// The light model reads when there is one, and hands over to the main ones as in any request.
+    pub light: bool,
 }
 
 /// How a reading run ended. The run itself is already finished.
@@ -1842,7 +1844,7 @@ pub enum ReadEnd {
 }
 
 /// Runs `run` (created running by the caller) over `reading.input` with `reading.tools` only, on
-/// the profile's main models: usage, budgets, the person's tool rules, stop rules and
+/// the profile's main models, or its light one: usage, budgets, the person's tool rules, stop rules and
 /// cancellation apply as to any run. Nothing can be approved on the way: a call that would need
 /// an approval is refused. Used to read what was imported (ADR-0056).
 #[allow(clippy::too_many_arguments)]
@@ -1880,12 +1882,13 @@ pub async fn read(
             }
         };
     let main_from = models.main_from;
-    if !models.candidates[main_from].takes_tools() {
+    let has_tools = reading.tools.defs().next().is_some();
+    if has_tools && !models.candidates[main_from].takes_tools() {
         let message = "The model in use cannot call tools, so it cannot save what it reads.";
         fail(db, scope, run.id, "model_without_tools", message).await?;
         return Ok(failed("model_without_tools", message));
     }
-    let active = AtomicUsize::new(main_from);
+    let active = AtomicUsize::new(if reading.light { 0 } else { main_from });
     let stop = Stop::new(cancel);
     let mut agent = AgentLoop {
         db,

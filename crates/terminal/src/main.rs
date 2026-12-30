@@ -573,6 +573,11 @@ enum MemoryCmd {
         #[arg(long)]
         yes: bool,
     },
+    /// What it found when it read again what you wrote during the day
+    Found {
+        #[command(subcommand)]
+        action: Option<FoundCmd>,
+    },
     /// What it proposes to put together or to forget
     Tidy {
         #[command(subcommand)]
@@ -583,6 +588,25 @@ enum MemoryCmd {
         #[command(subcommand)]
         action: Option<FolderCmd>,
     },
+}
+
+#[derive(Subcommand)]
+enum FoundCmd {
+    /// What waits for your answer, and what was remembered lately
+    List,
+    /// Read now what you wrote since the last time
+    Now,
+    /// Have one remembered
+    Yes {
+        find: String,
+        /// Your own words for it
+        #[arg(long)]
+        text: Option<String>,
+    },
+    /// Not to be remembered
+    No { find: String },
+    /// Take back one that was remembered
+    Undo { find: String },
 }
 
 #[derive(Subcommand)]
@@ -1323,6 +1347,15 @@ async fn run(cli: Cli) -> Result<u8> {
             MemoryCmd::List { limit } => things::memory_list(c, limit, out).await?,
             MemoryCmd::Add { words } => things::remember(c, &some(&words)?, out).await?,
             MemoryCmd::Forget { memory, yes } => things::forget(c, &memory, yes, out).await?,
+            MemoryCmd::Found { action } => match action.unwrap_or(FoundCmd::List) {
+                FoundCmd::List => things::found(c, out).await?,
+                FoundCmd::Now => things::found_now(c, out).await?,
+                FoundCmd::Yes { find, text } => {
+                    things::found_answer(c, &find, true, text.as_deref(), out).await?
+                }
+                FoundCmd::No { find } => things::found_answer(c, &find, false, None, out).await?,
+                FoundCmd::Undo { find } => things::found_undo(c, &find, out).await?,
+            },
             MemoryCmd::Tidy { action } => match action.unwrap_or(TidyCmd::List) {
                 TidyCmd::List => things::tidy(c, out).await?,
                 TidyCmd::Now => things::tidy_now(c, out).await?,

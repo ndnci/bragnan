@@ -170,7 +170,11 @@ pub struct Texts {
     pub skill_change_title: &'static str,
     pub skill_merge_title: &'static str,
     pub skill_retire_title: &'static str,
-    /// The weekly look over the memory (ADR-0191). `{count}`: proposals that wait, memories put together.
+    /// What was found in the conversations of the day (ADR-0256). `{count}`: finds that wait, finds kept.
+    pub memory_found_title: &'static str,
+    pub memory_found_asked: &'static str,
+    pub memory_found_kept: &'static str,
+    /// The look over the memory (ADR-0191). `{count}`: proposals that wait, memories put together.
     pub memory_tidy_title: &'static str,
     pub memory_tidy_asked: &'static str,
     pub memory_tidy_done: &'static str,

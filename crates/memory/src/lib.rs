@@ -20,6 +20,7 @@ pub mod corrections;
 pub mod embed;
 pub mod export;
 pub mod extract;
+pub mod finds;
 pub mod forget;
 pub mod graph;
 pub mod ingest;

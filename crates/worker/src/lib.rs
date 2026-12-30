@@ -143,16 +143,16 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(learned).await {
             tracing::warn!(error = %e, "could not schedule the review of learned skills");
         }
-        // What people's memory holds twice, or that is over, once a week (ADR-0191).
-        let tidy = NewJob::new(
+        // The memory of the people whose night has come where they are, every hour (ADR-0256).
+        let nights = NewJob::new(
             DEFAULT_QUEUE,
-            bragnan_agent::memory_tidy::WEEK_KIND,
+            bragnan_agent::memory_night::NIGHT_KIND,
             serde_json::json!({}),
         )
-        .idempotency_key(format!("memory.tidy:{year}-{week}"))
-        .max_attempts(3);
-        if let Err(e) = queue.enqueue(tidy).await {
-            tracing::warn!(error = %e, "could not schedule the tidying of memories");
+        .idempotency_key(format!("memory.night:{hour_key}"))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(nights).await {
+            tracing::warn!(error = %e, "could not schedule the nights of the memories");
         }
         // How the instance is set up, once a week (ADR-0198).
         let security = NewJob::new(

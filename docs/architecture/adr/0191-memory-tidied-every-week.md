@@ -1,6 +1,6 @@
 # ADR-0191: The memory tidied every week
 
-- Status: Accepted (2026-12-25)
+- Status: Accepted (2026-12-25); how often it is done is changed by ADR-0256
 - Uses: ADR-0095 (a request of its own, outside of the conversations), ADR-0127 (nothing without an end), ADR-0157 (a switch for
   each feature)
 

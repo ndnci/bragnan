@@ -101,6 +101,7 @@ impl Teacher {
                 input: format!("Write {count} examples.\n\nThe task:\n{}", t.task),
                 tools: &tools,
                 max_turns: TURNS,
+                light: false,
             },
             self.reliability,
             cancel,

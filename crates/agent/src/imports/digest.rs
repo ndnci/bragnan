@@ -1011,6 +1011,7 @@ impl Digester {
             input: input(&kind, platform, &title, index, total, &parts[index]),
             tools: &TOOLS,
             max_turns: READ_TURNS,
+            light: false,
         };
         let end = executor::read(
             db,

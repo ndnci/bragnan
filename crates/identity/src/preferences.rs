@@ -66,6 +66,12 @@ pub struct Preferences {
     pub go_on_alone: i32,
     /// What the assistant does when it tidies their memory: one of [`MEMORY_TIDY`] (ADR-0191).
     pub memory_tidy: String,
+    /// How often it is tidied: one of [`MEMORY_TIDY_EVERY`] (ADR-0256).
+    pub memory_tidy_every: String,
+    /// What the assistant does with what it finds when it reads the day again at night: one of [`MEMORY_REREAD`].
+    pub memory_reread: String,
+    /// The most their memory spends by itself in a day, in hundredths: one of [`MEMORY_DAILY`], 0 as the instance.
+    pub memory_daily: i32,
     /// Where a weighty action that nobody is asked about is looked at once more: one of [`SECOND_OPINION`].
     pub second_opinion: String,
     /// Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first (ADR-0230).
@@ -137,6 +143,15 @@ pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 /// The person answers what is proposed, what says the same is put together at once, or nothing is looked at (ADR-0191).
 pub const MEMORY_TIDY: [&str; 3] = ["propose", "apply", "off"];
 
+/// Each night, or on one of them (ADR-0256).
+pub const MEMORY_TIDY_EVERY: [&str; 3] = ["day", "week", "month"];
+
+/// What is found in the conversations of the day is kept at once, waits for an answer, or nothing is read again (ADR-0256).
+pub const MEMORY_REREAD: [&str; 3] = ["apply", "propose", "off"];
+
+/// As the instance allows, or less: from 2 hundredths of its currency to 5 units, each day.
+pub const MEMORY_DAILY: [i32; 8] = [0, 2, 5, 10, 20, 50, 100, 500];
+
 /// Where the assistant acts without asking, everywhere, or nowhere (ADR-0195).
 pub const SECOND_OPINION: [&str; 3] = ["free", "always", "never"];
 
@@ -175,6 +190,9 @@ impl Default for Preferences {
             corrections_limits: true,
             go_on_alone: 0,
             memory_tidy: MEMORY_TIDY[0].into(),
+            memory_tidy_every: MEMORY_TIDY_EVERY[0].into(),
+            memory_reread: MEMORY_REREAD[0].into(),
+            memory_daily: 0,
             second_opinion: SECOND_OPINION[0].into(),
             advice: true,
             hide_personal: false,
@@ -263,6 +281,12 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub memory_tidy: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub memory_tidy_every: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub memory_reread: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub memory_daily: Option<i32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub second_opinion: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub advice: Option<bool>,
@@ -323,6 +347,23 @@ impl PreferencesUpdate {
             .is_some_and(|how| !MEMORY_TIDY.contains(&how))
         {
             return Err(Error::field("memory_tidy", "invalid"));
+        }
+        if self
+            .memory_tidy_every
+            .as_deref()
+            .is_some_and(|every| !MEMORY_TIDY_EVERY.contains(&every))
+        {
+            return Err(Error::field("memory_tidy_every", "invalid"));
+        }
+        if self
+            .memory_reread
+            .as_deref()
+            .is_some_and(|how| !MEMORY_REREAD.contains(&how))
+        {
+            return Err(Error::field("memory_reread", "invalid"));
+        }
+        if self.memory_daily.is_some_and(|n| !MEMORY_DAILY.contains(&n)) {
+            return Err(Error::field("memory_daily", "invalid"));
         }
         if self
             .second_opinion

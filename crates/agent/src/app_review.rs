@@ -403,6 +403,7 @@ impl Reviewer {
                 input: told(part, &marker),
                 tools: &tools,
                 max_turns: TURNS,
+                light: false,
             };
             let end = executor::read(
                 db,
