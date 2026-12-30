@@ -49,7 +49,12 @@ Nothing yet.
   ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
 - **All your pages at once**, as cards with a small picture of each, and a search.
 - **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
+- **Widgets for what you look at most**: calendar, month, tasks, unread email, last requests, recent files, reminders, birthdays, goals, weather, shortcuts, countdown, timer,
+  picture, spending, health, bank accounts and more.
+- **Ask Bragnan from a page**, with the same box as on the home screen: files, paste, commands. The answer is written there, and opens large when you want.
 - On your phone too, in the app and in the browser, and in the terminal with `bragnan pages`.
+- The weather comes from Open-Meteo, asked by your server. An administrator can turn it off, which a company has to do or pay for: its free service is for
+  uses that are not commercial.
 
 ### What waits for you
 - **An automation that waits for you says its name**, what it stopped before, and opens the right request. It said "Your approval is needed", with a link to the home

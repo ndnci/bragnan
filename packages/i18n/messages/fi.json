@@ -13553,8 +13553,8 @@
       "import_propose": "Näyttää tuonnin näytöllä kortteja siitä, mitä Bragnan voisi tehdä itse ulkoisen palvelun tai toisen avustajan ohjelman sijaan, jokaisessa on valintaruutu. Jälkeenpäin se kirjoittaa jokaiselle rastittamallesi kortille, mitä siitä tuli. Mitään ei tehdä ennen kuin rastitat, eikä toisessa palvelussa muuteta eikä poisteta mitään. Se on vain keskustelussa, joka hoitaa kyseistä tuontia.",
       "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
-      "list_pages": "Lukee sivujesi nimet ja yhdestä sivusta sen, mitä kukin ruutu näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe jonkun toisen sivuja.",
-      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin sekä lisää, muuttaa tai poistaa sen ruutuja, kun pyydät sitä. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on lopullisesti poissa. Se ei koskaan poista sivua: sinä teet sen sivujesi näytöllä. Se ei voi näyttää siellä mitään, mitä et voisi itse avata."
+      "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
+      "change_page": "Luo sivun, antaa sille toisen nimen, symbolin tai värin sekä lisää, muuttaa tai poistaa sen widgettejä, kun pyydät. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on mennyttä pysyvästi. Se ei koskaan poista sivua: teet sen itse sivujesi näytöllä. Se ei voi näyttää siellä mitään, mitä et voisi itse avata."
     }
   },
   "notFound": {
@@ -14713,6 +14713,12 @@
         "about": "Ihmiset järjestävät omia näyttöjään haluamillaan asioilla, jotka he haluavat nähdä yhdessä: vastaukset, taulukot, sovellukset, muistiinpanot, kalenterinsa ja tehtävänsä. Ylhäällä oleva painike kääntää Bragnanin näyttämään ne. Sen poistaminen käytöstä ei poista mitään.",
         "value_on": "Päällä: kaikki voivat tehdä sivuja",
         "value_off": "Pois: sivut säilytetään, eikä kukaan avaa niitä"
+      },
+      "feature_weather": {
+        "name": "Sää",
+        "about": "Sivulla voidaan näyttää kaupungin sää. Tämä palvelin lukee sen Open-Meteosta, palvelusta, joka on ilmainen ei-kaupalliseen käyttöön: vain kaupunki lähetetään, ei koskaan sitä, kuka kysyy. Jos instanssisi on yrityskäytössä, lue ensin heidän ehdot tai poista ominaisuus käytöstä.",
+        "value_on": "Päällä: sää voidaan laittaa sivulle",
+        "value_off": "Pois: Open-Meteolta ei kysytä mitään"
       },
       "feature_tasks_alone": {
         "name": "Yksin tehtävät tehtävät",
@@ -16995,8 +17001,11 @@
       "turn": "Kääntää Bragnanin toisinpäin: toisella puolella ovat sivut, jotka järjestät itse. Alt+P tekee saman.",
       "back": "Näyttää Bragnanin taas siellä, mihin jätit sen. Alt+P tekee saman.",
       "arrange": "Siirtää, muuttaa kokoa, muokkaa ja poistaa tällä sivulla olevaa. Jokainen muutos tallennetaan heti.",
-      "new": "Sivu alkaa tyhjänä tai valmiilla laatoilla. Vain sinä näet sen.",
-      "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan."
+      "new": "Sivu alkaa tyhjänä tai niin, että siinä on jo widgettejä. Vain sinä näet sen.",
+      "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan.",
+      "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
+      "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
+      "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
     }
   },
   "selfCheck": {
@@ -17128,8 +17137,8 @@
     "search": "Hae sivuiltasi",
     "noneFound": "Mikään sivu ei vastaa hakua ”{words}”.",
     "full": "Sinulla on {max} sivua, niin monta kuin voi olla. Poista yksi tehdäksesi toisen.",
-    "fullPage": "Tällä sivulla on {max} laattaa, niin monta kuin voi olla. Poista yksi lisätäksesi toisen.",
-    "holds": "{count, plural, =0 {Tyhjä} one {# laatta} other {# laattaa}}",
+    "fullPage": "Tällä sivulla on {max} widgettiä, niin monta kuin mahtuu. Poista yksi lisätäksesi toisen.",
+    "holds": "{count, plural, =0 {Tyhjä} one {# widget} other {# widgettiä}}",
     "more": "Muuta tai poista ”{name}”",
     "delete": "Poista sivu",
     "arrange": "Järjestä",
@@ -17205,7 +17214,67 @@
       },
       "ask": {
         "name": "Kysy Bragnanilta",
-        "about": "Kenttä, jossa voit kysyä jotain poistumatta sivulta."
+        "about": "Kysy jotain tiedostoillasi ja lue vastaus poistumatta sivulta."
+      },
+      "requests": {
+        "name": "Viimeisimmät pyynnöt",
+        "about": "Mitä kysyit viimeksi, jotta voit avata sen uudelleen."
+      },
+      "files": {
+        "name": "Viimeisimmät tiedostot",
+        "about": "Viimeksi lisätyt tai muutetut tiedostot."
+      },
+      "mail": {
+        "name": "Lukematon sähköposti",
+        "about": "Kuka kirjoitti sinulle ja mistä, jokaisesta postilaatikostasi. Mitään ei merkitä luetuksi."
+      },
+      "reminders": {
+        "name": "Muistutukset",
+        "about": "Seuraavat muistutukset ja milloin ne tulevat."
+      },
+      "birthdays": {
+        "name": "Syntymäpäivät",
+        "about": "Bragnanin tuntemien ihmisten syntymäpäivät, lähimmät ensin."
+      },
+      "goals": {
+        "name": "Tavoitteet",
+        "about": "Mitä Bragnan työstää puolestasi ja kuinka pitkällä se on."
+      },
+      "month": {
+        "name": "Kuukausi",
+        "about": "Pieni kalenteri. Piste merkitsee päivät, joilla on jotain."
+      },
+      "weather": {
+        "name": "Sää",
+        "about": "Nyt ja tulevat päivät valitsemassasi kaupungissa."
+      },
+      "links": {
+        "name": "Pikavalinnat",
+        "about": "Sivustot, joilla käyt usein, yhden klikkauksen päässä."
+      },
+      "countdown": {
+        "name": "Lähtölaskenta",
+        "about": "Päivät jäljellä päivään, joka merkitsee sinulle."
+      },
+      "timer": {
+        "name": "Ajastin",
+        "about": "Laskee valitsemasi minuutit ja soi, kun sivu on auki."
+      },
+      "image": {
+        "name": "Kuva",
+        "about": "Kuva tiedostoistasi, niin suurena kuin haluat."
+      },
+      "spending": {
+        "name": "Kulut",
+        "about": "Mitä mallit maksoivat tässä kuussa ja kuinka lähellä rajojasi olet."
+      },
+      "health": {
+        "name": "Terveys",
+        "about": "Askeleet, uni, syke ja paino, kuten puhelimesi viimeksi lähetti ne."
+      },
+      "bank": {
+        "name": "Tilit",
+        "about": "Mitä kullakin pankkitililläsi on."
       },
       "unknown": {
         "name": "Jotain uudempaa",
@@ -17213,8 +17282,8 @@
       }
     },
     "tile": {
-      "add": "Lisää ruutu",
-      "change": "Muuta tätä ruutua",
+      "add": "Lisää widget",
+      "change": "Muuta tätä widgettiä",
       "search": "Hae lisättävää",
       "noneFound": "Mikään ei vastaa.",
       "answers": "Säilyttääksesi Bragnanin vastauksen täällä avaa sen alla olevan ”Kopioi”-painikkeen vieressä oleva nuoli ja valitse sitten ”Kiinnitä sivulle”.",
@@ -17243,8 +17312,32 @@
       "edit": "Muuta ”{name}”",
       "remove": "Poista ”{name}” sivulta",
       "at": "{name}: sarake {column}, rivi {row}, {width} leveä, {height} korkea",
-      "keys": "Pidä otsikosta kiinni siirtääksesi ruutua ja sen kulmasta muuttaaksesi sen kokoa. Näppäimistöllä: nuolet ja Shift nuolten kanssa koon muuttamiseen.",
-      "firstRows": "{shown} / {total} riviä. Muut ovat taulukossa."
+      "keys": "Pidä otsikosta kiinni siirtääksesi widgettiä, sen kulmasta muuttaaksesi sen kokoa. Näppäimistöllä: nuolet ja Shift nuolten kanssa koon muuttamiseen.",
+      "firstRows": "{shown} / {total} riviä. Muut ovat taulukossa.",
+      "place": "Kaupunki",
+      "placeAbout": "Kirjoita sen nimi ja valitse se sitten luettelosta.",
+      "placeChoose": "Valitse kaupunki",
+      "placeType": "Kirjoita kaupungin ensimmäiset kirjaimet.",
+      "placeNone": "Mikään kaupunki ei täsmää.",
+      "unit": "Asteet",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Sivustot",
+      "linksAbout": "Ilman nimeä sivuston osoite näytetään.",
+      "linkUrl": "Sivuston {n} osoite",
+      "linkName": "Sivuston {n} nimi",
+      "linkNameHint": "Nimi",
+      "linkWrong": "Tämä ei ole sivuston osoite.",
+      "linkRemove": "Poista sivusto {n}",
+      "linkAdd": "Lisää sivusto",
+      "day": "Päivä",
+      "dayAbout": "Anna sille otsikko, kuten ”Lomat”. Kun se on takana, siitä kuluneet päivät lasketaan.",
+      "minutes": "Minuutit",
+      "image": "Kuva",
+      "imageAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+      "imageChoose": "Valitse kuva",
+      "imageNone": "Mikään kuva ei vastaa.",
+      "imageUpload": "Lataa kuva"
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -17263,10 +17356,9 @@
     },
     "ask": {
       "label": "Kysy Bragnanilta",
-      "placeholder": "Kysy Bragnanilta…",
-      "send": "Lähetä",
-      "roleOff": "Roolisi ei salli sinun kysyä Bragnanilta.",
-      "noModel": "Yhtään tekoälymallia ei ole vielä yhdistetty."
+      "empty": "Kysy jotain: vastaus kirjoitetaan tähän.",
+      "new": "Uusi kysymys",
+      "open": "Avaa suurena"
     },
     "pin": {
       "menu": "Kiinnitä sivulle…",
@@ -17284,7 +17376,84 @@
       "name": "Sivun nimi"
     },
     "phone": {
-      "app": "Tämä sovellus avautuu toistaiseksi tietokoneella."
+      "app": "Tämä sovellus avautuu toistaiseksi tietokoneella.",
+      "ask": "Yksi painallus kotinäytön viestikenttään."
+    },
+    "files": {
+      "none": "Ei vielä tiedostoja."
+    },
+    "mail": {
+      "none": "Kaikki on luettu.",
+      "notYet": "Sähköpostitiliä ei ole vielä yhdistetty.",
+      "connect": "Yhdistä tili",
+      "failed": "{count, plural, one {Yhtä postilaatikkoa ei voitu lukea.} other {# postilaatikkoa ei voitu lukea.}}",
+      "look": "Näytä tilini",
+      "noSubject": "Ei aihetta"
+    },
+    "birthdays": {
+      "none": "Ei syntymäpäiviä tulevina viikkoina.",
+      "in": "{days, plural, =0 {Tänään} one {Huomenna} other {# päivän kuluttua}}"
+    },
+    "goals": {
+      "none": "Ei käynnissä olevaa tavoitetta."
+    },
+    "month": {
+      "before": "Edellinen kuukausi",
+      "after": "Seuraava kuukausi",
+      "now": "Takaisin tähän kuukauteen",
+      "held": "jotain on suunnitteilla"
+    },
+    "weather": {
+      "today": "Tänään",
+      "feels": "tuntuu kuin {degrees}",
+      "wind": "Tuuli",
+      "rain": "Sateen mahdollisuus",
+      "source": "Säätiedot: Open-Meteo.com",
+      "sky": {
+        "clear": "Selkeä taivas",
+        "fewClouds": "Vähän pilviä",
+        "clouds": "Pilvistä",
+        "fog": "Sumu",
+        "drizzle": "Tihkusade",
+        "rain": "Sade",
+        "snow": "Lumi",
+        "showers": "Sadekuurot",
+        "storm": "Ukkonen"
+      }
+    },
+    "countdown": {
+      "today": "Tänään",
+      "left": "{days, plural, one {päivä jäljellä} other {päivää jäljellä}}",
+      "gone": "{days, plural, one {päivä sitten} other {päivää sitten}}"
+    },
+    "timer": {
+      "start": "Aloita",
+      "pause": "Tauko",
+      "goOn": "Jatka",
+      "again": "Aloita alusta uudelleen",
+      "over": "Aika on loppunut"
+    },
+    "image": {
+      "gone": "Tämä kuva ei ole enää tiedostoissasi."
+    },
+    "spending": {
+      "month": "Tässä kuussa, tänään {today} siitä",
+      "of": "{spent} / {limit}",
+      "periods": {
+        "day": "Päivän raja",
+        "week": "Viikon raja",
+        "month": "Kuukauden raja"
+      }
+    },
+    "health": {
+      "notYet": "Yksikään puhelin ei lähetä terveystietojasi vielä.",
+      "connect": "Katso miten",
+      "today": "Tänään"
+    },
+    "bank": {
+      "notYet": "Pankkitiliä ei ole vielä yhdistetty.",
+      "connect": "Yhdistä pankki",
+      "unknown": "Ei tiedossa"
     }
   }
 }

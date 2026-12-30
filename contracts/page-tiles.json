@@ -69,8 +69,113 @@
     {
       "id": "ask",
       "w": 6,
-      "h": 2,
-      "least": [4, 2],
+      "h": 9,
+      "least": [4, 6],
+      "once": true
+    },
+    {
+      "id": "requests",
+      "w": 4,
+      "h": 5,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "files",
+      "w": 4,
+      "h": 5,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "mail",
+      "w": 4,
+      "h": 6,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "reminders",
+      "w": 4,
+      "h": 4,
+      "least": [3, 2],
+      "once": true
+    },
+    {
+      "id": "birthdays",
+      "w": 3,
+      "h": 4,
+      "least": [3, 2],
+      "once": true
+    },
+    {
+      "id": "goals",
+      "w": 4,
+      "h": 4,
+      "least": [3, 2],
+      "once": true
+    },
+    {
+      "id": "month",
+      "w": 4,
+      "h": 6,
+      "least": [3, 5],
+      "once": true
+    },
+    {
+      "id": "weather",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": false
+    },
+    {
+      "id": "links",
+      "w": 4,
+      "h": 4,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "countdown",
+      "w": 3,
+      "h": 3,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "timer",
+      "w": 3,
+      "h": 3,
+      "least": [2, 3],
+      "once": false
+    },
+    {
+      "id": "image",
+      "w": 4,
+      "h": 5,
+      "least": [2, 2],
+      "once": false
+    },
+    {
+      "id": "spending",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "health",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "bank",
+      "w": 4,
+      "h": 4,
+      "least": [3, 3],
       "once": true
     }
   ],
@@ -85,23 +190,23 @@
       "tiles": [
         {
           "kind": "ask",
-          "at": [0, 0, 8, 3]
+          "at": [0, 0, 8, 7]
         },
         {
           "kind": "clock",
           "at": [8, 0, 4, 3]
         },
         {
+          "kind": "inbox",
+          "at": [8, 3, 4, 4]
+        },
+        {
           "kind": "agenda",
-          "at": [0, 3, 4, 7]
+          "at": [0, 7, 6, 6]
         },
         {
           "kind": "tasks",
-          "at": [4, 3, 4, 7]
-        },
-        {
-          "kind": "inbox",
-          "at": [8, 3, 4, 7]
+          "at": [6, 7, 6, 6]
         }
       ]
     },

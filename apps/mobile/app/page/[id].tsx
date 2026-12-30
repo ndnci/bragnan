@@ -18,7 +18,7 @@ import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask"];
+const BARE = ["note", "clock", "ask", "timer", "image", "month"];
 
 export default function OnePage() {
   const { id } = useLocalSearchParams<{ id: string }>();

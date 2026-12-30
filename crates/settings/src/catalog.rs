@@ -981,6 +981,7 @@ pub const UNITS: &[Unit] = &[
     ),
     feature("feature_tables", &[switch("BRAGNAN_FEATURE_TABLES", "on")]),
     feature("feature_pages", &[switch("BRAGNAN_FEATURE_PAGES", "on")]),
+    feature("feature_weather", &[switch("BRAGNAN_FEATURE_WEATHER", "on")]),
     feature(
         "feature_tasks_alone",
         &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],

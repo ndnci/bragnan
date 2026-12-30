@@ -98,6 +98,7 @@ export const OPTION_CARDS = {
     "feature_import_assistant",
     "feature_tables",
     "feature_pages",
+    "feature_weather",
     "feature_tasks_alone",
     "feature_automation_care",
     "feature_goals",

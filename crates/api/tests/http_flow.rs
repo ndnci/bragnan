@@ -3909,6 +3909,52 @@ async fn people_arrange_pages_of_their_own() {
         let (s, _, refused) = ada("POST", &tiles, wrong.clone()).await;
         assert!(s.is_client_error(), "{wrong}: {refused}");
     }
+    // What each of the others needs is looked at, and only that is kept.
+    for wrong in [
+        json!({ "kind": "weather", "config": { "place": "Lyon" } }),
+        json!({ "kind": "weather", "config": { "place": "Lyon", "lat": 95, "lon": 4 } }),
+        json!({ "kind": "links", "config": { "links": [] } }),
+        json!({ "kind": "links", "config": { "links": [{ "url": "javascript:alert(1)" }] } }),
+        json!({ "kind": "links", "config": { "links": [{ "url": "https://ada:secret@example.com" }] } }),
+        json!({ "kind": "countdown", "config": { "day": "2027-02-30" } }),
+        json!({ "kind": "timer", "config": { "minutes": 0 } }),
+        json!({ "kind": "image", "config": { "file_id": uuid::Uuid::nil() } }),
+    ] {
+        let (s, _, refused) = ada("POST", &tiles, wrong.clone()).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{wrong}: {refused}");
+    }
+    for (kind, said, kept) in [
+        (
+            "weather",
+            json!({ "place": "Lyon", "lat": 45.74, "lon": 4.84, "other": 1 }),
+            json!({ "place": "Lyon", "lat": 45.74, "lon": 4.84 }),
+        ),
+        (
+            "links",
+            json!({ "links": [{ "url": "https://example.com", "other": 1 }] }),
+            json!({ "links": [{ "name": "example.com", "url": "https://example.com/" }] }),
+        ),
+        (
+            "countdown",
+            json!({ "day": "2027-07-14" }),
+            json!({ "day": "2027-07-14" }),
+        ),
+        ("timer", json!({}), json!({ "minutes": 25 })),
+    ] {
+        let (s, _, page) = ada("POST", &tiles, json!({ "kind": kind, "config": said })).await;
+        assert_eq!(s, StatusCode::CREATED, "{page}");
+        let made = page["tiles"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|t| t["kind"] == kind)
+            .unwrap();
+        assert_eq!(made["config"], kept);
+        let made = format!("{tiles}/{}", made["id"].as_str().unwrap());
+        let (s, _, _) = ada("DELETE", &made, Value::Null).await;
+        assert_eq!(s, StatusCode::OK);
+    }
+
     let long = "word ".repeat(200);
     let note = json!({ "kind": "note", "config": { "text": long, "other": 1 } });
     let (s, _, page) = ada("POST", &tiles, note).await;

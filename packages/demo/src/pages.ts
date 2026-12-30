@@ -3,12 +3,15 @@
 
 import contract from "../../../contracts/page-tiles.json";
 import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
+import { LISBON } from "./around";
 import { isItem, type Item } from "./contract";
 import type { State } from "./state";
 
 const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places))?(?:\/([^/]+))?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
+/** Days until the trip. */
+const LEAVES_IN = 12;
 
 type Tile = Item & Place & { kind: string; config: Item };
 type Page = Item & { id: string; tiles: Tile[] };
@@ -28,12 +31,13 @@ export class DemoPages {
   private readonly pages: Page[] = [];
 
   constructor(private readonly state: State) {
-    // A recording made before the pages says nothing of them.
+    // A recording made before them says nothing of these.
     const features = state.object("/api/v1/me")?.features;
-    if (Array.isArray(features) && !features.includes("pages")) features.push("pages");
+    if (Array.isArray(features))
+      for (const one of ["pages", "weather"]) if (!features.includes(one)) features.push(one);
   }
 
-  /** The two pages of the account that has a past; one shows a table. */
+  /** The three pages of the account that has a past; one shows a table. */
   fill(table: string | undefined) {
     this.make({ name: "My day", icon: "coffee", colour: "violet", start: "day" });
     const house = this.make({ name: "House repairs", icon: "home", colour: "amber" });
@@ -48,6 +52,18 @@ export class DemoPages {
       [0, 0, 8, 6],
       [8, 0, 4, 3],
       [8, 3, 4, 3],
+    ]);
+    const trip = this.make({ name: "Lisbon", icon: "plane", colour: "teal" });
+    this.add(trip, { kind: "weather", config: { ...LISBON } });
+    const leaves = new Date(Date.parse(this.state.now()) + LEAVES_IN * 86_400_000);
+    this.add(trip, { kind: "countdown", config: { day: leaves.toISOString().slice(0, 10) } });
+    this.add(trip, { kind: "files" });
+    this.add(trip, { kind: "month" });
+    this.place(trip, [
+      [0, 0, 5, 5],
+      [5, 0, 3, 5],
+      [0, 5, 8, 5],
+      [8, 0, 4, 7],
     ]);
   }
 

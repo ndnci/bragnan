@@ -29,7 +29,7 @@ pub async fn list(client: &mut Client, out: Out) -> Result<()> {
         .collect();
     out.list(
         &all,
-        &["ID", "TILES", "CHANGED", "NAME"],
+        &["ID", "WIDGETS", "CHANGED", "NAME"],
         table,
         "No page here. Make one: bragnan pages add <name> --start day",
     );
@@ -45,7 +45,7 @@ async fn one(client: &mut Client, said: &str) -> Result<Value> {
 /// What a tile shows, in one line.
 fn holds(tile: &Value) -> String {
     let config = &tile["config"];
-    let said = ["text", "app", "zone", "table_id"]
+    let said = ["text", "app", "zone", "place", "day", "table_id"]
         .iter()
         .map(|key| text(config, key))
         .find(|t| !t.is_empty())
@@ -77,7 +77,19 @@ pub async fn add(client: &mut Client, name: &str, start: Option<&str>, out: Out)
     Ok(())
 }
 
-/// `with`: `text=…`, `table=…`, `app=…`, `zone=…`, `title=…`, `colour=…`.
+/// The city whose weather is wanted: the best known of that name.
+async fn place(client: &mut Client, name: &str) -> Result<Value> {
+    let found = client
+        .get(&format!("/api/v1/weather/places?q={}", part(name)))
+        .await?;
+    rows(&found)
+        .first()
+        .cloned()
+        .with_context(|| format!("no place is called “{}”", clean(name)))
+}
+
+/// `with`: `text=…`, `table=…`, `app=…`, `zone=…`, `city=…`, `link=…` (once for each), `day=…`, `minutes=…`, `file=…`,
+/// `title=…`, `colour=…`.
 pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], out: Out) -> Result<()> {
     let page = one(client, said).await?;
     let mut tile = Map::from_iter([("kind".to_owned(), json!(kind))]);
@@ -97,11 +109,36 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     json!(text(pick(rows(&all), value, "id", "name")?, "id")),
                 );
             }
-            "text" | "app" | "zone" => {
+            "text" | "app" | "zone" | "day" => {
                 config.insert(key.trim().to_owned(), json!(value));
             }
+            "minutes" => {
+                let minutes: u32 = value.trim().parse().context("minutes is a number, such as 25")?;
+                config.insert("minutes".into(), json!(minutes));
+            }
+            "file" => {
+                config.insert("file_id".into(), json!(value.trim()));
+            }
+            "city" => {
+                let found = place(client, value).await?;
+                config.insert("place".into(), found["name"].clone());
+                config.insert("lat".into(), found["lat"].clone());
+                config.insert("lon".into(), found["lon"].clone());
+            }
+            // The name comes first when there is one: `link=News https://example.com`.
+            "link" => {
+                let (name, url) = value
+                    .trim()
+                    .rsplit_once(char::is_whitespace)
+                    .unwrap_or(("", value.trim()));
+                let links = config.entry("links").or_insert_with(|| json!([]));
+                if let Some(links) = links.as_array_mut() {
+                    links.push(json!({ "name": name.trim(), "url": url }));
+                }
+            }
             other => bail!(
-                "“{}” is not something a tile has: title, colour, text, table, app or zone",
+                "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
+                 minutes or file",
                 clean(other)
             ),
         }

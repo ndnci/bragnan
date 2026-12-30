@@ -16,6 +16,21 @@ export const TILE_KINDS = [
   "automations",
   "clock",
   "ask",
+  "requests",
+  "files",
+  "mail",
+  "reminders",
+  "birthdays",
+  "goals",
+  "month",
+  "weather",
+  "links",
+  "countdown",
+  "timer",
+  "image",
+  "spending",
+  "health",
+  "bank",
 ] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
@@ -69,7 +84,88 @@ export interface TileConfig {
   view_id?: string;
   app?: string;
   zone?: string;
+  /** Of the weather: the name of the place, and where it is. */
+  place?: string;
+  lat?: number;
+  lon?: number;
+  /** Celsius when nothing is said. */
+  unit?: "fahrenheit";
+  links?: TileLink[];
+  /** The day a countdown goes to, `2027-07-14`. */
+  day?: string;
+  /** Of a timer. */
+  minutes?: number;
+  file_id?: string;
 }
+/** A site of a widget of shortcuts. */
+export interface TileLink {
+  name: string;
+  url: string;
+}
+/** Shortcuts of a widget at most (`MAX_LINKS`). */
+export const MOST_LINKS = 24;
+/** The longest timer, in minutes (`MAX_MINUTES`). */
+export const LONGEST_TIMER = 1440;
+
+/** Days from one day to another, both written `2027-07-14`: under zero once it is behind. */
+export const daysTo = (day: string, today: string): number =>
+  Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
+
+/** What a person typed as the address of a site, completed; null when it is not one. */
+export function siteAddress(typed: string): string | null {
+  const said = typed.trim();
+  if (!said || /\s/.test(said)) return null;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(said) ? said : `https://${said}`);
+    const named = url.hostname.includes(".") || url.hostname === "localhost" || url.hostname.startsWith("[");
+    return /^https?:$/.test(url.protocol) && !url.username && !url.password && named ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** What the sky does, from a code of the World Meteorological Organization. */
+export const SKIES = [
+  "clear",
+  "fewClouds",
+  "clouds",
+  "fog",
+  "drizzle",
+  "rain",
+  "snow",
+  "showers",
+  "storm",
+] as const;
+export type Sky = (typeof SKIES)[number];
+export function skyOf(code: number | null | undefined): Sky | null {
+  if (code === null || code === undefined) return null;
+  if (code === 0) return "clear";
+  if (code <= 2) return "fewClouds";
+  if (code === 3) return "clouds";
+  if (code <= 48) return "fog";
+  if (code <= 57) return "drizzle";
+  if (code <= 67) return "rain";
+  if (code <= 77 || code === 85 || code === 86) return "snow";
+  if (code <= 82) return "showers";
+  return "storm";
+}
+
+/** Degrees and speed as the person reads them; the server says Celsius and kilometres an hour. */
+export const degrees = (celsius: number, unit?: string): number =>
+  // Never "-0".
+  Math.round(unit === "fahrenheit" ? (celsius * 9) / 5 + 32 : celsius) + 0;
+export const windIn = (kmh: number, unit?: string): number =>
+  Math.round(unit === "fahrenheit" ? kmh / 1.609344 : kmh);
+
+/** What a timer shows: `1:05:09`, `24:59`. */
+export function clockOf(seconds: number): string {
+  const s = Math.max(0, Math.ceil(seconds));
+  const two = (n: number) => String(n).padStart(2, "0");
+  const hours = Math.floor(s / 3600);
+  const minutes = Math.floor((s % 3600) / 60);
+  return hours > 0 ? `${hours}:${two(minutes)}:${two(s % 60)}` : `${minutes}:${two(s % 60)}`;
+}
+
 export const configOf = (config: unknown): TileConfig =>
   typeof config === "object" && config !== null ? (config as TileConfig) : {};
 

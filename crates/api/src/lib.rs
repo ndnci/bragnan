@@ -11,6 +11,7 @@ pub mod openapi;
 pub mod ratelimit;
 pub mod routes;
 pub mod state;
+pub mod weather;
 
 use std::time::Duration;
 
@@ -168,6 +169,7 @@ pub fn router(state: AppState) -> Router {
             "/mail/accounts/{id}",
             axum::routing::patch(routes::mail::update).delete(routes::mail::delete),
         )
+        .route("/mail/unread", get(routes::mail::unread))
         .route("/mail/accounts/oauth", post(routes::mail::start_oauth))
         .route("/mail/accounts/{id}/test", post(routes::mail::test))
         .route("/mail/accounts/{id}/commands", get(routes::mail::commands))
@@ -881,6 +883,8 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::runs::delete_private_request),
         )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route("/weather", get(routes::weather::get))
+        .route("/weather/places", get(routes::weather::places))
         .route("/pages", get(routes::pages::list).post(routes::pages::create))
         .route(
             "/pages/{id}",

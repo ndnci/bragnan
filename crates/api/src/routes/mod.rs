@@ -105,6 +105,7 @@ pub mod vault;
 pub mod vault_sources;
 pub mod voice;
 pub mod ways_out;
+pub mod weather;
 pub mod work;
 pub mod workshop;
 pub mod workspaces;

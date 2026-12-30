@@ -26,6 +26,21 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   automations: "repeat",
   clock: "clock",
   ask: "ask",
+  requests: "history",
+  files: "files",
+  mail: "mail",
+  reminders: "alarm",
+  birthdays: "cake",
+  goals: "goal",
+  month: "month",
+  weather: "sun",
+  links: "link",
+  countdown: "hourglass",
+  timer: "stopwatch",
+  image: "picture",
+  spending: "budget",
+  health: "heartbeat",
+  bank: "bank",
 };
 export const iconOf = (kind: string): IconName => (isTileKind(kind) ? TILE_ICONS[kind] : "puzzle");
 
@@ -99,7 +114,7 @@ export function useTables() {
 export const localized = (texts: Record<string, string>, locale: string): string =>
   texts[locale] ?? texts.en ?? Object.values(texts)[0] ?? "";
 
-/** What a tile is called: by the person, or by what it shows. */
+/** What a widget is called: by the person, or by what it shows. */
 export function useTileName() {
   const t = useTranslations("shared.pages.kinds");
   const locale = useLocale();
@@ -116,6 +131,7 @@ export function useTileName() {
     const words = firstWords(config.text ?? "", 40);
     if (words) return words;
     if (config.zone) return cityOf(config.zone);
+    if (config.place) return config.place;
     return t(`${tile.kind}.name`);
   };
 }

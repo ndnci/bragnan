@@ -60,7 +60,8 @@ interface Web {
   inbox: Texts & { kinds: Texts; subjects: Texts & { delivery: Texts }; reminders: Texts };
   drives: { more: string };
   tasks: Texts & { alone: { states: Texts } };
-  memory: { statuses: Texts };
+  memory: { statuses: Texts; people: { turns: string } };
+  goals: Texts;
   settings: {
     timezone: string;
     accent: Texts;
@@ -339,13 +340,15 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
               ),
               tile: web.pages.tile,
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
               arrangeInfo: web.tips.pages.arrange,
               cancel: web.common.cancel,
+              turns: web.memory.people.turns,
+              goal: only(web.goals, "turn states"),
               symbols: web.workspaces.symbols,
               sure: { page: web.confirms.page, pageTile: web.confirms.pageTile },
             },

@@ -6165,6 +6165,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mail/unread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listUnreadMail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mcp": {
         parameters: {
             query?: never;
@@ -11789,6 +11805,38 @@ export interface paths {
         put?: never;
         /** Goes out by it once, to see the address sites see. Takes up to a minute the first time with a tunnel. */
         post: operations["checkWayOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/weather": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getWeather"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/weather/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["findWeatherPlaces"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -24864,6 +24912,25 @@ export interface components {
             /** Format: int64 */
             recovery_codes_left: number;
         };
+        UnreadMail: {
+            /** @description How many accounts were looked at. */
+            accounts: number;
+            /** @description The accounts whose inbox could not be read. */
+            failed: string[];
+            /** @description The newest first, from every account. */
+            messages: components["schemas"]["UnreadMessage"][];
+        };
+        /** @description An email that was not read yet: who wrote and about what, never its text. */
+        UnreadMessage: {
+            /** Format: uuid */
+            account_id: string;
+            /** @description RFC 3339. */
+            date?: string | null;
+            from: string;
+            subject: string;
+            /** Format: int32 */
+            uid: number;
+        };
         /**
          * @description New credentials (a key that changed), the billing details, or both. An empty secret field
          *     keeps the saved value. Wiped after the request.
@@ -25544,6 +25611,60 @@ export interface components {
          * @enum {string}
          */
         WayOutUse: "pages" | "browser" | "searches" | "apis" | "code" | "mail" | "calendars" | "models";
+        Weather: {
+            /**
+             * Format: int32
+             * @description The code of the World Meteorological Organization.
+             */
+            code?: number | null;
+            /** @description Whether the sun is up there. */
+            daylight: boolean;
+            /** @description Today first. */
+            days: components["schemas"]["WeatherDay"][];
+            /** Format: double */
+            feels_like?: number | null;
+            /**
+             * Format: double
+             * @description Now, in degrees Celsius.
+             */
+            temperature: number;
+            /**
+             * Format: double
+             * @description In kilometres an hour.
+             */
+            wind?: number | null;
+        };
+        WeatherDay: {
+            /**
+             * Format: int32
+             * @description The code of the World Meteorological Organization.
+             */
+            code?: number | null;
+            /** @description `2027-07-14`, where the place is. */
+            day: string;
+            /** Format: double */
+            high?: number | null;
+            /**
+             * Format: double
+             * @description In degrees Celsius.
+             */
+            low?: number | null;
+            /**
+             * Format: int32
+             * @description The chance of rain or snow, in percent.
+             */
+            rain?: number | null;
+        };
+        WeatherPlace: {
+            country?: string | null;
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lon: number;
+            name: string;
+            /** @description The region it is in, when it has one. */
+            region?: string | null;
+        };
         WebhookAccepted: {
             accepted: boolean;
         };
@@ -37785,6 +37906,8 @@ export interface operations {
                 favorites?: boolean;
                 /** @description The trash instead of live files. */
                 trash?: boolean;
+                /** @description The last ones added or changed, across the workspace, newest first. */
+                recent?: boolean;
             };
             header?: never;
             path?: never;
@@ -41558,6 +41681,34 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listUnreadMail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Of the inbox of each account; nothing is marked read */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadMail"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -55977,6 +56128,101 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getWeather: {
+        parameters: {
+            query: {
+                lat: number;
+                lon: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Read at most twice an hour for a place */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Weather"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findWeatherPlaces: {
+        parameters: {
+            query: {
+                /** @description The beginning of its name. */
+                q: string;
+                /** @description The language the names are wanted in. */
+                language?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeatherPlace"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

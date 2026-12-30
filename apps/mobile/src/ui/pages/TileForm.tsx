@@ -1,9 +1,16 @@
-/** Something new on a page, or what one of its tiles shows (ADR-0260): the same kinds and fields as on the web. */
+/** Something new on a page, or what one of its widgets shows (ADR-0260): the same kinds and fields as on the web. */
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
-import { addable, configOf, isTileKind, type TileConfig, type TileKind } from "@bragnan/client/pages";
+import {
+  addable,
+  configOf,
+  isTileKind,
+  siteAddress,
+  type TileConfig,
+  type TileKind,
+} from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
@@ -15,12 +22,29 @@ import { Actions, Button, Field, Label, Note, Notice, Screen } from "../kit";
 import { Pick } from "../Pick";
 import { mix, useTheme } from "../theme";
 import { Text, TextInput } from "../Text";
+import { DayField, ImageField, LinkFields, MinutesField, PlaceField, type Part } from "./fields";
 import { ColourChoice, localized, TILE_ICONS, useInstalled, useTables } from "./looks";
 
 /** The words of a note at most (`MAX_NOTE`). */
 const NOTE = 10_000;
 /** Those that show what the person has, with nothing to choose: added at once. */
-const AT_ONCE: readonly TileKind[] = ["agenda", "tasks", "inbox", "automations", "ask"];
+const AT_ONCE: readonly TileKind[] = [
+  "agenda",
+  "tasks",
+  "inbox",
+  "automations",
+  "ask",
+  "requests",
+  "files",
+  "mail",
+  "reminders",
+  "birthdays",
+  "goals",
+  "month",
+  "spending",
+  "health",
+  "bank",
+];
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
   table: "tables",
@@ -28,6 +52,14 @@ const PART: Partial<Record<TileKind, string>> = {
   agenda: "calendar",
   tasks: "tasks",
   automations: "automations",
+  month: "calendar",
+};
+/** The switch of the instance each needs. */
+const SWITCH: Partial<Record<TileKind, string>> = {
+  goals: "goals",
+  weather: "weather",
+  health: "health_data",
+  bank: "bank_accounts",
 };
 /** The parts that are always there when the instance does not name them. */
 const NAMED = ["tables"];
@@ -69,11 +101,14 @@ function Kinds({
   const add = useSaveTile();
   const [search, setSearch] = useState("");
   const words = fold(search).split(/\s+/).filter(Boolean);
+  /** The message box is on the home screen of the phone, one press away: that is where this one leads. */
+  const aboutOf = (k: TileKind) => t(k === "ask" ? "phone.ask" : `kinds.${k}.about`);
   const kinds = addable(page.tiles).filter((k) => {
     const part = PART[k];
     const here = !part || !NAMED.includes(part) || !!me.data?.features?.includes(part);
-    const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)}`);
-    return here && words.every((w) => text.includes(w));
+    const needs = SWITCH[k];
+    const text = fold(`${t(`kinds.${k}.name`)} ${aboutOf(k)}`);
+    return here && (!needs || !!me.data?.features?.includes(needs)) && words.every((w) => text.includes(w));
   });
   return (
     <Screen>
@@ -94,7 +129,7 @@ function Kinds({
         <Pressable
           key={k}
           accessibilityRole="button"
-          accessibilityLabel={`${t(`kinds.${k}.name`)}. ${t(`kinds.${k}.about`)}`}
+          accessibilityLabel={`${t(`kinds.${k}.name`)}. ${aboutOf(k)}`}
           disabled={add.isPending}
           onPress={() =>
             AT_ONCE.includes(k) ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose }) : onPick(k)
@@ -109,7 +144,7 @@ function Kinds({
           </View>
           <View style={styles.said}>
             <Text style={[styles.name, { color: theme.text }]}>{t(`kinds.${k}.name`)}</Text>
-            <Note>{t(`kinds.${k}.about`)}</Note>
+            <Note>{aboutOf(k)}</Note>
           </View>
         </Pressable>
       ))}
@@ -142,10 +177,24 @@ function Fields({
   const [title, setTitle] = useState(tile?.title ?? "");
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const links = config.links ?? [{ name: "", url: "" }];
   const lacks =
     (kind === "table" && !config.table_id) ||
     (kind === "app" && !config.app) ||
-    (kind === "note" && !config.text?.trim());
+    (kind === "note" && !config.text?.trim()) ||
+    (kind === "weather" && !config.place) ||
+    (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
+    (kind === "countdown" && !config.day) ||
+    (kind === "image" && !config.file_id);
+  const sent =
+    kind === "links"
+      ? {
+          links: links.flatMap((l) => {
+            const url = siteAddress(l.url);
+            return url ? [{ name: l.name.trim(), url }] : [];
+          }),
+        }
+      : config;
   return (
     <Screen>
       {kind === "note" && (
@@ -170,6 +219,11 @@ function Fields({
       {kind === "table" && <TableFields config={config} onChange={setConfig} />}
       {kind === "app" && <AppField config={config} onChange={setConfig} />}
       {kind === "clock" && <ZoneField config={config} onChange={setConfig} />}
+      {kind === "weather" && <PlaceField config={config} onChange={setConfig} />}
+      {kind === "links" && <LinkFields links={links} onChange={(now) => setConfig({ links: now })} />}
+      {kind === "countdown" && <DayField config={config} onChange={setConfig} />}
+      {kind === "timer" && <MinutesField config={config} onChange={setConfig} />}
+      {kind === "image" && <ImageField config={config} onChange={setConfig} />}
       <Field label={t("title")} value={title} maxLength={120} onChangeText={setTitle} />
       <Note>{t("titleAbout")}</Note>
       <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
@@ -188,7 +242,7 @@ function Fields({
                 title: title.trim(),
                 colour: colour ?? "",
                 // The document of the API says that it is any object, which its types cannot.
-                config: config as Record<string, never>,
+                config: sent as Record<string, never>,
               },
               { onSuccess: onClose },
             )
@@ -197,11 +251,6 @@ function Fields({
       </Actions>
     </Screen>
   );
-}
-
-interface Part {
-  config: TileConfig;
-  onChange: (config: TileConfig) => void;
 }
 
 function TableFields({ config, onChange }: Part) {

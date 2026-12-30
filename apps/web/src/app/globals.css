@@ -882,6 +882,9 @@ main:has(.work-log-box):not(:has(.speech-asks)) .hologram {
   clip-path: none;
   border-radius: inherit;
 }
+.speech[data-apart]::after {
+  mask: none;
+}
 /*
  * On a phone, from the first words of an answer: the sphere is a small one in the corner across from
  * the buttons of the header, what it says is between them, and all the screen under it is for reading. What needs more

@@ -1,9 +1,17 @@
 "use client";
 
-import { Textarea, TextInput, UnstyledButton } from "@mantine/core";
+import { NumberInput, SegmentedControl, Textarea, TextInput, UnstyledButton } from "@mantine/core";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { addable, configOf, isTileKind, type TileConfig, type TileKind } from "@bragnan/client/pages";
+import {
+  addable,
+  configOf,
+  isTileKind,
+  LONGEST_TIMER,
+  siteAddress,
+  type TileConfig,
+  type TileKind,
+} from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { useApps, useMe } from "@/lib/api";
 import { offers } from "@/lib/access";
@@ -18,13 +26,31 @@ import { FormActions, FormModal } from "../FormModal";
 import { localized } from "../panels/apps/text";
 import { Select } from "../Select";
 import { TimeZoneSelect } from "../TimeZoneSelect";
+import { DateField } from "../DateField";
 import { ColourChoice } from "./ColourChoice";
+import { ImageField, LinkFields, PlaceField } from "./fields";
 import { TILE_ICONS } from "./meta";
 
 /** The words of a note at most (`MAX_NOTE`). */
 const NOTE = 10_000;
 /** Those that show what the person has, with nothing to choose: added at once. */
-const AT_ONCE: readonly TileKind[] = ["agenda", "tasks", "inbox", "automations", "ask"];
+const AT_ONCE: readonly TileKind[] = [
+  "agenda",
+  "tasks",
+  "inbox",
+  "automations",
+  "ask",
+  "requests",
+  "files",
+  "mail",
+  "reminders",
+  "birthdays",
+  "goals",
+  "month",
+  "spending",
+  "health",
+  "bank",
+];
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
   table: "tables",
@@ -32,6 +58,14 @@ const PART: Partial<Record<TileKind, string>> = {
   agenda: "calendar",
   tasks: "tasks",
   automations: "automations",
+  month: "calendar",
+};
+/** The switch of the instance each needs. */
+const SWITCH: Partial<Record<TileKind, string>> = {
+  goals: "goals",
+  weather: "weather",
+  health: "health_data",
+  bank: "bank_accounts",
 };
 
 /** Something new on a page, or what one of its tiles shows. */
@@ -67,8 +101,13 @@ function Kinds({
   const words = fold(search).split(/\s+/).filter(Boolean);
   const kinds = addable(page.tiles).filter((k) => {
     const part = PART[k];
+    const needs = SWITCH[k];
     const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)}`);
-    return (!part || offers(me, part)) && words.every((w) => text.includes(w));
+    return (
+      (!part || offers(me, part)) &&
+      (!needs || !!me?.features?.includes(needs)) &&
+      words.every((w) => text.includes(w))
+    );
   });
   return (
     <div className="flex flex-col gap-4">
@@ -135,19 +174,45 @@ function TileForm({
   const [title, setTitle] = useState(tile?.title ?? "");
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const links = config.links ?? [{ name: "", url: "" }];
   const saving = tile ? update : add;
   const errors = fieldErrors(saving.error, tc);
   const lacks =
     (kind === "table" && !config.table_id) ||
     (kind === "app" && !config.app) ||
-    (kind === "note" && !config.text?.trim());
-  const known = ["title", "text", "table_id", "view_id", "app", "zone"].some((f) => errors[f]);
+    (kind === "note" && !config.text?.trim()) ||
+    (kind === "weather" && !config.place) ||
+    (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
+    (kind === "countdown" && !config.day) ||
+    (kind === "image" && !config.file_id);
+  const known = [
+    "title",
+    "text",
+    "table_id",
+    "view_id",
+    "app",
+    "zone",
+    "place",
+    "links",
+    "day",
+    "minutes",
+    "file_id",
+  ].some((f) => errors[f]);
   return (
     <form
       className="flex flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        const body = { title: title.trim(), colour: colour ?? "", config: config as Record<string, never> };
+        const sent =
+          kind === "links"
+            ? {
+                links: links.flatMap((l) => {
+                  const url = siteAddress(l.url);
+                  return url ? [{ name: l.name.trim(), url }] : [];
+                }),
+              }
+            : config;
+        const body = { title: title.trim(), colour: colour ?? "", config: sent as Record<string, never> };
         if (tile) update.mutate({ tile: tile.id, ...body }, { onSuccess: onClose });
         else add.mutate({ page: page.id, kind, ...body }, { onSuccess: onClose });
       }}
@@ -177,6 +242,50 @@ function TileForm({
           onChange={(zone) => setConfig(zone === mine ? {} : { zone })}
         />
       )}
+      {kind === "weather" && (
+        <>
+          <PlaceField config={config} error={errors.place} onChange={setConfig} />
+          <SegmentedControl
+            className="self-start"
+            size="xs"
+            aria-label={t("unit")}
+            value={config.unit ?? "celsius"}
+            data={[
+              { value: "celsius", label: t("celsius") },
+              { value: "fahrenheit", label: t("fahrenheit") },
+            ]}
+            onChange={(unit) =>
+              setConfig(({ unit: _, ...rest }) => (unit === "fahrenheit" ? { ...rest, unit } : rest))
+            }
+          />
+        </>
+      )}
+      {kind === "links" && (
+        <LinkFields links={links} error={errors.links} onChange={(now) => setConfig({ links: now })} />
+      )}
+      {kind === "countdown" && (
+        <DateField
+          label={t("day")}
+          description={t("dayAbout")}
+          value={config.day ?? ""}
+          error={errors.day}
+          onChange={(day) => setConfig(day ? { day } : {})}
+        />
+      )}
+      {kind === "timer" && (
+        <NumberInput
+          data-autofocus
+          label={t("minutes")}
+          min={1}
+          max={LONGEST_TIMER}
+          allowDecimal={false}
+          clampBehavior="strict"
+          value={config.minutes ?? 25}
+          error={errors.minutes}
+          onChange={(n) => setConfig(typeof n === "number" ? { minutes: n } : {})}
+        />
+      )}
+      {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
       <TextInput
         label={t("title")}
         description={t("titleAbout")}

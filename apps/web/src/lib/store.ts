@@ -110,8 +110,8 @@ interface UiState {
   /** The topic of the card that was opened, until the person leaves it. */
   heldTopic: string | null;
   holdTopic: (topic: string | null) => void;
-  /** Opens the details of the request on screen, or closes them. */
-  showDetails: (open: boolean) => void;
+  /** Opens the details of the request on screen, or closes them; `request`: of one that is shown on a page. */
+  showDetails: (open: boolean, request?: string) => void;
   /** Opens the window of a request's helpers, on one of them when it is given (ADR-0123). */
   openHelpers: (request: string, helper?: string) => void;
   closeHelpers: () => void;
@@ -122,8 +122,8 @@ interface UiState {
   setInterpreterOpen: (open: boolean) => void;
   /** Bragnan is talked with in real time (ADR-0203). Closed, the request that was on screen is back. */
   setTalkOpen: (open: boolean) => void;
-  /** Gives the whole window to the answer on screen, or puts it back in the page. */
-  showAnswer: (full: boolean) => void;
+  /** Gives the whole window to the answer on screen, or puts it back in the page; `request` as above. */
+  showAnswer: (full: boolean, request?: string) => void;
   /** The request on screen that waits for the person's answer: what they write instead settles it (ADR-0241). */
   awaits: string | null;
   setAwaits: (request: string | null) => void;
@@ -319,9 +319,10 @@ export const useUi = create<UiState>((set, get) => ({
     set((s) => ({ deleted: new Set(s.deleted).add(id) }));
   },
   holdTopic: (heldTopic) => set({ heldTopic }),
-  showDetails: (open) => {
+  showDetails: (open, shown) => {
     const { home, go } = get();
-    if (home.request) go({ panel: null, request: home.request, ...(open && { details: true }) });
+    const request = home.request ?? (open ? shown : undefined);
+    if (request) go({ panel: null, request, ...(open && { details: true }) });
   },
   openHelpers: (request, helper) => get().go({ panel: null, request, helpers: helper ?? true }),
   closeHelpers: () => {
@@ -343,9 +344,10 @@ export const useUi = create<UiState>((set, get) => ({
     const isOpen = route.panel === null && !!route.talk;
     if (open !== isOpen) go(open ? { panel: null, talk: true } : home);
   },
-  showAnswer: (full) => {
+  showAnswer: (full, shown) => {
     const { home, go } = get();
-    if (home.request) go({ panel: null, request: home.request, ...(full && { answer: true }) });
+    const request = home.request ?? (full ? shown : undefined);
+    if (request) go({ panel: null, request, ...(full && { answer: true }) });
   },
   openMemorySearch: (memoryQuery) => {
     set({ memoryQuery });

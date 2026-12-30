@@ -1,46 +1,34 @@
 "use client";
 
-import { ActionIcon, Button, TextInput } from "@mantine/core";
-import { IconArrowUp, IconCircleCheck, IconHandStop } from "@tabler/icons-react";
+import { Button } from "@mantine/core";
+import { IconCircleCheck, IconHandStop } from "@tabler/icons-react";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
-import { useState } from "react";
-import { can } from "@/lib/access";
 import {
-  useAgentReady,
   useApps,
   useAutomations,
   useCalendarAccounts,
   useCalendarEvents,
   useInboxCount,
-  useMe,
-  useStartRun,
   useSubjects,
   useTasks,
 } from "@/lib/api";
-import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { subjectName } from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { Alert } from "../Alert";
-import { DisabledReason } from "../Explain";
 import { AppFrame } from "../panels/apps/AppFrame";
 import { AppPageView } from "../panels/apps/AppPageView";
 import { localized } from "../panels/apps/text";
 import { describeTrigger } from "../panels/automations/describe";
 import { TaskRows } from "../panels/tasks/TaskRows";
-import { Empty, ListSkeleton, useNotify } from "../panels/ui";
+import { Empty, ListSkeleton } from "../panels/ui";
+import { Failed, ROW } from "./parts";
 
 /** Days ahead in the agenda. */
 const DAYS = 7;
 const DAY_MS = 86_400_000;
 /** Lines of a list on a page: the whole list is on its own screen. */
 const LINES = 25;
-
-function Failed({ error }: { error: unknown }) {
-  const tc = useTranslations();
-  return <Alert color="red">{errorMessage(error, tc)}</Alert>;
-}
 
 /** Today and the days after, with what is in the calendars. */
 export function AgendaTile() {
@@ -149,13 +137,11 @@ export function InboxTile() {
         {t("nothing")}
       </p>
     );
-  const row =
-    "flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-sm hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]";
   return (
     <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
       {waiting > 0 && (
         <li>
-          <button type="button" className={`${row} font-medium`} onClick={() => setInboxOpen(true)}>
+          <button type="button" className={`${ROW} font-medium`} onClick={() => setInboxOpen(true)}>
             <IconHandStop size={18} className="shrink-0 text-accent" aria-hidden="true" />
             {t("waiting", { count: waiting })}
           </button>
@@ -163,7 +149,7 @@ export function InboxTile() {
       )}
       {unread.slice(0, LINES).map((s) => (
         <li key={s.id}>
-          <button type="button" className={row} onClick={() => openSubject(s.id)}>
+          <button type="button" className={ROW} onClick={() => openSubject(s.id)}>
             <span className="min-w-0 flex-1">
               <span className="block truncate">{subjectName(s, (k) => ti(`subjects.${k}`))}</span>
               {s.last_at && <span className="block text-xs text-muted">{ago(s.last_at)}</span>}
@@ -234,65 +220,6 @@ export function ClockTile({ zone }: { zone?: string }) {
       </span>
       {zone && <span className="text-xs text-accent">{zone.split("/").at(-1)!.replaceAll("_", " ")}</span>}
     </div>
-  );
-}
-
-/** Asks Bragnan something: the answer is read on the home screen, as any other. */
-export function AskTile() {
-  const t = useTranslations("pages.ask");
-  const role = useMe().data?.role;
-  const agent = useAgentReady();
-  const start = useStartRun();
-  const openRequest = useUi((s) => s.openRequest);
-  const notify = useNotify();
-  const [text, setText] = useState("");
-  const off = !can(role, "ask") ? t("roleOff") : !agent.ready && !agent.loading ? t("noModel") : null;
-  const said = text.trim();
-  return (
-    <form
-      className="flex h-full items-center"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!said || off || start.isPending) return;
-        start.mutate(
-          { text: said },
-          {
-            onSuccess: ({ run }) => {
-              setText("");
-              openRequest({ id: run.id, question: said, conversationId: run.conversation_id, fresh: true });
-            },
-            onError: notify.error,
-          },
-        );
-      }}
-    >
-      <TextInput
-        className="w-full"
-        size="md"
-        radius="lg"
-        aria-label={t("label")}
-        placeholder={t("placeholder")}
-        maxLength={4000}
-        value={text}
-        onChange={(e) => setText(e.currentTarget.value)}
-        rightSectionWidth={48}
-        rightSection={
-          <DisabledReason reason={off}>
-            <ActionIcon
-              type="submit"
-              size={32}
-              radius="md"
-              aria-label={t("send")}
-              loading={start.isPending}
-              disabled={!!off || !said}
-              data-reason-shown
-            >
-              <IconArrowUp size={18} aria-hidden="true" />
-            </ActionIcon>
-          </DisabledReason>
-        }
-      />
-    </form>
   );
 }
 

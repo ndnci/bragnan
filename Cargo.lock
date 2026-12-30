@@ -1404,7 +1404,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-pages"
-version = "0.27.0"
+version = "0.28.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1413,6 +1413,7 @@ dependencies = [
  "sqlx",
  "time",
  "tokio",
+ "url",
  "utoipa",
  "uuid",
 ]

@@ -2,18 +2,33 @@
 
 import { useComputedColorScheme } from "@mantine/core";
 import {
+  IconAlarm,
   IconApps,
   IconBell,
+  IconBuildingBank,
+  IconCake,
   IconCalendar,
+  IconCalendarMonth,
   IconChecklist,
   IconClock,
+  IconCoins,
+  IconFiles,
+  IconHeartbeat,
+  IconHistory,
+  IconHourglass,
   IconLayoutDashboard,
+  IconLink,
+  IconMail,
   IconMessageQuestion,
   IconNote,
+  IconPhoto,
   IconPuzzle,
   IconRepeat,
   IconSparkles,
+  IconStopwatch,
+  IconSun,
   IconTable,
+  IconTargetArrow,
   type Icon,
 } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -37,6 +52,21 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   automations: IconRepeat,
   clock: IconClock,
   ask: IconMessageQuestion,
+  requests: IconHistory,
+  files: IconFiles,
+  mail: IconMail,
+  reminders: IconAlarm,
+  birthdays: IconCake,
+  goals: IconTargetArrow,
+  month: IconCalendarMonth,
+  weather: IconSun,
+  links: IconLink,
+  countdown: IconHourglass,
+  timer: IconStopwatch,
+  image: IconPhoto,
+  spending: IconCoins,
+  health: IconHeartbeat,
+  bank: IconBuildingBank,
 };
 export const iconOf = (kind: string): Icon => (isTileKind(kind) ? TILE_ICONS[kind] : IconPuzzle);
 
@@ -82,6 +112,7 @@ export function useTileName() {
       const words = firstWords(config.text ?? "", 40);
       if (words) return words;
     }
+    if (config.place) return config.place;
     if (config.zone) return config.zone.split("/").at(-1)!.replaceAll("_", " ");
     return t(`${tile.kind}.name`);
   };

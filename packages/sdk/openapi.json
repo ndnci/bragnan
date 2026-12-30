@@ -15453,6 +15453,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "recent",
+            "in": "query",
+            "description": "The last ones added or changed, across the workspace, newest first.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -20564,6 +20573,35 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mail/unread": {
+      "get": {
+        "tags": [
+          "mail"
+        ],
+        "operationId": "listUnreadMail",
+        "responses": {
+          "200": {
+            "description": "Of the inbox of each account; nothing is marked read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnreadMail"
+                }
+              }
+            }
+          },
+          "401": {
             "content": {
               "application/json": {
                 "schema": {
@@ -39603,6 +39641,145 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/weather": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getWeather",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read at most twice an hour for a place",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Weather"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/weather/places": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "findWeatherPlaces",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "The beginning of its name.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "description": "The language the names are wanted in.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherPlace"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -77467,6 +77644,70 @@
           }
         }
       },
+      "UnreadMail": {
+        "type": "object",
+        "required": [
+          "messages",
+          "failed",
+          "accounts"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "integer",
+            "description": "How many accounts were looked at.",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The accounts whose inbox could not be read."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnreadMessage"
+            },
+            "description": "The newest first, from every account."
+          }
+        }
+      },
+      "UnreadMessage": {
+        "type": "object",
+        "description": "An email that was not read yet: who wrote and about what, never its text.",
+        "required": [
+          "account_id",
+          "uid",
+          "from",
+          "subject"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "RFC 3339."
+          },
+          "from": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "UpdateCardIssuer": {
         "type": "object",
         "description": "New credentials (a key that changed), the billing details, or both. An empty secret field\nkeeps the saved value. Wiped after the request.",
@@ -79608,6 +79849,135 @@
           "calendars",
           "models"
         ]
+      },
+      "Weather": {
+        "type": "object",
+        "required": [
+          "temperature",
+          "daylight",
+          "days"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The code of the World Meteorological Organization.",
+            "minimum": 0
+          },
+          "daylight": {
+            "type": "boolean",
+            "description": "Whether the sun is up there."
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeatherDay"
+            },
+            "description": "Today first."
+          },
+          "feels_like": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "temperature": {
+            "type": "number",
+            "format": "double",
+            "description": "Now, in degrees Celsius."
+          },
+          "wind": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "In kilometres an hour."
+          }
+        }
+      },
+      "WeatherDay": {
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The code of the World Meteorological Organization.",
+            "minimum": 0
+          },
+          "day": {
+            "type": "string",
+            "description": "`2027-07-14`, where the place is."
+          },
+          "high": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "low": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "In degrees Celsius."
+          },
+          "rain": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The chance of rain or snow, in percent.",
+            "minimum": 0
+          }
+        }
+      },
+      "WeatherPlace": {
+        "type": "object",
+        "required": [
+          "name",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The region it is in, when it has one."
+          }
+        }
       },
       "WebhookAccepted": {
         "type": "object",

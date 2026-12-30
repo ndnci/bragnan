@@ -19,7 +19,7 @@ test("the home screen turns over to the pages, and back to where it was", async 
   await expect(page).toHaveURL(/\/pages\/?$/);
   await expect(composer).toHaveCount(0);
   const cards = page.getByTestId("page-card");
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   await cards.filter({ hasText: "My day" }).getByRole("button").first().click();
   await expect(page.getByRole("heading", { level: 1, name: "My day" })).toBeVisible();
   await expect(page.getByTestId("page-tile")).toHaveCount(5);
@@ -28,11 +28,11 @@ test("the home screen turns over to the pages, and back to where it was", async 
   await page.keyboard.press("Alt+KeyP");
   await expect(composer).toBeVisible();
   await page.keyboard.press("Alt+KeyP");
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   await expect(page.getByText("Not part of the demo")).toHaveCount(0);
 });
 
-test("a tile is moved and resized, with the pointer and with the keyboard", async ({ page }) => {
+test("a widget is moved and resized, with the pointer and with the keyboard", async ({ page }) => {
   await open(page, "./pages/");
   await page
     .getByTestId("page-card")
@@ -77,20 +77,20 @@ test("a page is made, filled, and deleted after a question", async ({ page }) =>
   await form.getByRole("button", { name: "Create the page" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Trip" })).toBeVisible();
 
-  await page.getByRole("button", { name: "Add a tile" }).click();
-  const list = page.getByRole("dialog", { name: "Add a tile" });
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  const list = page.getByRole("dialog", { name: "Add a widget" });
   await list.getByRole("searchbox").fill("text you write");
   await list.getByRole("button", { name: /^Note/ }).click();
   const note = page.getByRole("dialog", { name: "Note" });
   await note.getByLabel("Text").fill("Tickets **before Friday**");
-  await note.getByRole("button", { name: "Add a tile" }).click();
+  await note.getByRole("button", { name: "Add a widget" }).click();
   await expect(page.getByTestId("page-tile")).toContainText("Tickets before Friday");
 
   // What a page needs once is not offered twice.
-  await page.getByRole("button", { name: "Add a tile" }).click();
+  await page.getByRole("button", { name: "Add a widget" }).click();
   await list.getByRole("button", { name: /^Tasks/ }).click();
   await expect(page.getByTestId("page-tile")).toHaveCount(2);
-  await page.getByRole("button", { name: "Add a tile" }).click();
+  await page.getByRole("button", { name: "Add a widget" }).click();
   await expect(list.getByRole("button", { name: /^Note/ })).toBeVisible();
   await expect(list.getByRole("button", { name: /^Tasks/ })).toHaveCount(0);
   await page.keyboard.press("Escape");
@@ -103,7 +103,7 @@ test("a page is made, filled, and deleted after a question", async ({ page }) =>
   await expect(card).toHaveCount(0);
 });
 
-test("on a phone, tiles are one under the other and arrows change their order", async ({ page }) => {
+test("on a phone, widgets are one under the other and arrows change their order", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "./pages/");
   await page

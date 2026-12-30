@@ -142,6 +142,8 @@ export interface ComposerProps {
   secret?: { how: Private; onLeave: () => void; onDelete: () => void } | null;
   /** Above the box, in the bar that stays at the bottom. */
   above?: ReactNode;
+  /** In a widget of a page (ADR-0260), at its place there, and not at the bottom of the screen. */
+  within?: boolean;
 }
 
 export function Composer({
@@ -162,6 +164,7 @@ export function Composer({
   topic = null,
   secret = null,
   above,
+  within = false,
 }: ComposerProps) {
   const t = useTranslations("composer");
   const tc = useTranslations("common");
@@ -683,8 +686,12 @@ export function Composer({
 
   return (
     <div
-      ref={bar}
-      className="composer-bar pointer-events-none fixed end-[var(--to,0px)] start-[calc(var(--from,0px)+var(--aside,0px))] bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
+      ref={within ? undefined : bar}
+      className={
+        within
+          ? "composer-within"
+          : "composer-bar pointer-events-none fixed end-[var(--to,0px)] start-[calc(var(--from,0px)+var(--aside,0px))] bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3 low:px-[max(20px,var(--safe-side))] low:pb-[max(8px,env(safe-area-inset-bottom))] low:pt-2"
+      }
     >
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-30 grid place-items-center bg-bg/70 backdrop-blur-sm">

@@ -953,12 +953,17 @@ enum PageCmd {
     Put {
         page: String,
         kind: String,
-        /// What it shows, such as text=Milk, table=Prospects, zone=Asia/Tokyo; title= and colour= for its looks
+        /// What it shows, such as text=Milk, table=Prospects, zone=Asia/Tokyo, city=Lyon, day=2027-07-14, minutes=25,
+        /// file=<id> or link="News https://example.com" (one for each); title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,
     },
     /// Take something away from one, by its id or its title
-    Take { page: String, tile: String },
+    Take {
+        page: String,
+        #[arg(value_name = "WIDGET")]
+        tile: String,
+    },
     /// Delete one, with what is on it
     Delete {
         page: String,

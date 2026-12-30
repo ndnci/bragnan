@@ -1,6 +1,6 @@
-/** What a tile of a page shows (ADR-0260), read as on its own screen. */
-import { useEffect, useState, type ReactNode } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+/** What a widget of a page shows (ADR-0260), read as on its own screen. */
+import { useEffect, useState } from "react";
+import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -12,25 +12,37 @@ import type { PageTile } from "@/pages";
 import { useApi, useApp } from "@/state";
 import { subjectName } from "@/subjects";
 import { AnswerValues } from "../answer/context";
-import { useFailure } from "../failure";
-import { Icon, type IconName } from "../icons";
-import { Button, Note, Notice } from "../kit";
+import { Button, Note } from "../kit";
 import { Markdown } from "../Markdown";
 import { SkeletonRows } from "../Skeleton";
 import { TaskRow } from "../TaskRow";
 import { titleField, useWords, type Labels, type Row } from "../tables/cells";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
+import { Failed, Line, LINES, styles } from "./parts";
+import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import {
+  BankTile,
+  BirthdaysTile,
+  FilesTile,
+  GoalsTile,
+  HealthTile,
+  MailTile,
+  MonthTile,
+  RemindersTile,
+  RequestsTile,
+  SpendingTile,
+} from "./things";
 
-/** Lines of a list on a page: the whole list is on its own screen. */
-const LINES = 6;
 /** Columns beside the name of a row. */
 const BESIDE = 2;
 /** Days ahead in the agenda. */
 const DAYS = 7;
 const DAY_MS = 86_400_000;
+/** Of a timer nobody set. */
+const USUAL_MINUTES = 25;
 
-/** The screen of the phone a tile is a part of; nothing when it has none. */
+/** The screen of the phone a widget is a part of; nothing when it has none. */
 export function useWayTo(tile: PageTile): (() => void) | null {
   const router = useRouter();
   const config = configOf(tile.config);
@@ -46,7 +58,16 @@ export function useWayTo(tile: PageTile): (() => void) | null {
     case "tasks":
       return () => router.navigate("/tasks");
     case "inbox":
+    case "reminders":
       return () => router.navigate("/inbox");
+    case "files":
+      return () => router.navigate("/files");
+    case "health":
+      return () => router.push("/health");
+    case "image":
+      return config.file_id
+        ? () => router.push({ pathname: "/file/[id]", params: { id: config.file_id! } })
+        : null;
     default:
       return null;
   }
@@ -85,57 +106,37 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       return (
         <Button kind="light" icon="ask" label={t("ask.label")} onPress={() => router.navigate("/chat")} />
       );
+    case "requests":
+      return <RequestsTile />;
+    case "files":
+      return <FilesTile />;
+    case "mail":
+      return <MailTile tone={tone} />;
+    case "reminders":
+      return <RemindersTile tone={tone} />;
+    case "birthdays":
+      return <BirthdaysTile tone={tone} />;
+    case "goals":
+      return <GoalsTile tone={tone} />;
+    case "month":
+      return <MonthTile tone={tone} />;
+    case "weather":
+      return <WeatherTile config={config} tone={tone} />;
+    case "links":
+      return <LinksTile links={config.links ?? []} tone={tone} />;
+    case "countdown":
+      return config.day ? <CountdownTile day={config.day} /> : null;
+    case "timer":
+      return <TimerTile id={tile.id} minutes={config.minutes ?? USUAL_MINUTES} tone={tone} />;
+    case "image":
+      return config.file_id ? <ImageTile id={config.file_id} title={tile.title ?? null} /> : null;
+    case "spending":
+      return <SpendingTile tone={tone} />;
+    case "health":
+      return <HealthTile tone={tone} />;
+    case "bank":
+      return <BankTile />;
   }
-}
-
-function Line({
-  icon,
-  tone,
-  name,
-  about,
-  end,
-  onPress,
-}: {
-  icon?: IconName;
-  tone?: string;
-  name: string;
-  about?: string | null;
-  end?: ReactNode;
-  onPress?: () => void;
-}) {
-  const theme = useTheme();
-  const inside = (
-    <>
-      {icon && <Icon name={icon} color={tone ?? theme.accent} size={18} />}
-      <View style={styles.said}>
-        <Text numberOfLines={1} style={[styles.name, { color: theme.text }]}>
-          {name}
-        </Text>
-        {about ? (
-          <Text numberOfLines={1} style={[styles.about, { color: theme.muted }]}>
-            {about}
-          </Text>
-        ) : null}
-      </View>
-      {end}
-    </>
-  );
-  if (!onPress) return <View style={styles.line}>{inside}</View>;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={[name, about].filter(Boolean).join(", ")}
-      onPress={onPress}
-      style={({ pressed }) => [styles.line, pressed && { opacity: 0.6 }]}
-    >
-      {inside}
-    </Pressable>
-  );
-}
-
-function Failed({ error }: { error: unknown }) {
-  const failure = useFailure();
-  return <Notice tone="danger">{failure(error)}</Notice>;
 }
 
 function TableTile({ id, view }: { id: string; view?: string }) {
@@ -383,14 +384,3 @@ function ClockTile({ zone, tone }: { zone?: string; tone: string }) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  rows: { gap: 8 },
-  line: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44, paddingVertical: 5 },
-  said: { flex: 1 },
-  name: { fontSize: 15, lineHeight: 21 },
-  about: { fontSize: 13, lineHeight: 18 },
-  when: { width: 74 },
-  clock: { alignItems: "center", paddingVertical: 6 },
-  time: { fontSize: 42, lineHeight: 50, fontWeight: "300", fontVariant: ["tabular-nums"] },
-});

@@ -13553,8 +13553,8 @@
       "import_propose": "Visar, på importskärmen, kort över vad Bragnan skulle kunna göra själv i stället för en extern tjänst eller ett program från den andra assistenten, vart och ett med en ruta. Efteråt skriver den på varje kort du bockade av vad det blev av. Inget görs innan du bockar av, och inget ändras eller raderas i den andra tjänsten. Det finns bara i konversationen som tar hand om den importen.",
       "copy_data": "Kopierar en hel lista från en tjänst du anslutit i API:er, till exempel en Notion-databas eller en Airtable-tabell, till en av dina tabeller. Den läser den första sidan innan den börjar, sedan fortsätter servern i bakgrunden, tillräckligt långsamt för tjänsten. Efter ett fel fortsätter den från den sista raden, och ingen rad läggs till två gånger. Det är en kopia: senare ändringar i tjänsten kommer inte med. Inget skrivs eller raderas i tjänsten, och din nyckel går ingen annanstans. I ett delat utrymme ser de andra raderna.",
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
-      "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje ruta visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Den ändrar ingenting och ser aldrig någon annans sidor.",
-      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, och lägger till, ändrar eller tar bort dess rutor, när du ber om det. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Den raderar aldrig en sida: det gör du på skärmen för dina sidor. Den kan inte visa något där som du inte själv kunde öppna."
+      "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
+      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg och lägger till, ändrar eller tar bort dess widgetar när du ber om det. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Den raderar aldrig en sida: det gör du på skärmen för dina sidor. Den kan inte visa något där som du inte själv kunde öppna."
     }
   },
   "notFound": {
@@ -14713,6 +14713,12 @@
         "about": "Personer ordnar egna skärmar med det de vill se tillsammans: svar, tabeller, appar, anteckningar, sin kalender och sina uppgifter. En knapp högst upp vänder Bragnan för att visa dem. Att stänga av den raderar ingenting.",
         "value_on": "På: alla kan skapa sidor",
         "value_off": "Av: sidorna behålls, och ingen öppnar dem"
+      },
+      "feature_weather": {
+        "name": "Väder",
+        "about": "En sida kan visa vädret i en stad. Den här servern läser det hos Open-Meteo, en tjänst som är gratis för det som inte är kommersiellt: bara staden skickas, aldrig vem som frågar. Om din instans är för ett företag, läs deras villkor först, eller stäng av det.",
+        "value_on": "På: vädret kan läggas på en sida",
+        "value_off": "Av: inget efterfrågas från Open-Meteo"
       },
       "feature_tasks_alone": {
         "name": "Uppgifter som utförs på egen hand",
@@ -16995,8 +17001,11 @@
       "turn": "Vänder Bragnan: på andra sidan finns de sidor du ordnar själv. Alt+P gör samma sak.",
       "back": "Visar Bragnan igen, där du lämnade den. Alt+P gör samma sak.",
       "arrange": "Flyttar, ändrar storlek på, ändrar och tar bort det som finns på denna sida. Varje ändring sparas direkt.",
-      "new": "En sida börjar tom, eller med brickor redan på sig. Endast du ser den.",
-      "add": "Lägger din kalender, en tabell, en anteckning, en app och mer på denna sida. Det den visar stannar på sin egen plats."
+      "new": "En sida börjar tom, eller med widgetar redan på sig. Bara du ser den.",
+      "add": "Lägger din kalender, en tabell, en anteckning, en app och mer på denna sida. Det den visar stannar på sin egen plats.",
+      "upload": "Bilden hamnar i dina filer och sedan på den här sidan.",
+      "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
+      "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
     }
   },
   "selfCheck": {
@@ -17128,8 +17137,8 @@
     "search": "Sök i dina sidor",
     "noneFound": "Ingen sida matchar ”{words}”.",
     "full": "Du har {max} sidor, så många som det kan finnas. Ta bort en för att skapa en till.",
-    "fullPage": "Denna sida rymmer {max} brickor, så många som den kan. Ta bort en för att lägga till en till.",
-    "holds": "{count, plural, =0 {Tom} one {# bricka} other {# brickor}}",
+    "fullPage": "Den här sidan rymmer {max} widgetar, så många som den kan. Ta bort en för att lägga till en annan.",
+    "holds": "{count, plural, =0 {Tom} one {# widget} other {# widgetar}}",
     "more": "Ändra eller ta bort ”{name}”",
     "delete": "Ta bort sidan",
     "arrange": "Ordna",
@@ -17205,7 +17214,67 @@
       },
       "ask": {
         "name": "Fråga Bragnan",
-        "about": "Ett fält för att fråga något utan att lämna sidan."
+        "about": "Fråga något med dina filer och läs svaret utan att lämna sidan."
+      },
+      "requests": {
+        "name": "Senaste förfrågningar",
+        "about": "Det du frågade senast, för att öppna det igen."
+      },
+      "files": {
+        "name": "Senaste filer",
+        "about": "Filerna som lades till eller ändrades senast."
+      },
+      "mail": {
+        "name": "Oläst e-post",
+        "about": "Vem som skrev till dig och om vad, från var och en av dina inkorgar. Inget markeras som läst."
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "De nästa, och när de kommer."
+      },
+      "birthdays": {
+        "name": "Födelsedagar",
+        "about": "Födelsedagarna för de personer som Bragnan känner, de närmaste först."
+      },
+      "goals": {
+        "name": "Mål",
+        "about": "Det Bragnan fortsätter arbeta med för dig, och hur långt det har kommit."
+      },
+      "month": {
+        "name": "Månad",
+        "about": "En liten kalender. En prick markerar dagarna som har något."
+      },
+      "weather": {
+        "name": "Väder",
+        "about": "Nu och de kommande dagarna, i staden du väljer."
+      },
+      "links": {
+        "name": "Genvägar",
+        "about": "Sidorna du öppnar ofta, ett klick bort."
+      },
+      "countdown": {
+        "name": "Nedräkning",
+        "about": "Dagarna kvar till en dag som betyder något för dig."
+      },
+      "timer": {
+        "name": "Timer",
+        "about": "Räknar ner minuterna du väljer och ringer när sidan är öppen."
+      },
+      "image": {
+        "name": "Bild",
+        "about": "En bild från dina filer, så stor som du vill."
+      },
+      "spending": {
+        "name": "Utgifter",
+        "about": "Vad modellerna kostar den här månaden, och hur nära dina gränser du är."
+      },
+      "health": {
+        "name": "Hälsa",
+        "about": "Steg, sömn, puls och vikt, så som din telefon senast skickade dem."
+      },
+      "bank": {
+        "name": "Konton",
+        "about": "Vad som finns på var och en av dina bankkonton."
       },
       "unknown": {
         "name": "Något nyare",
@@ -17213,8 +17282,8 @@
       }
     },
     "tile": {
-      "add": "Lägg till en ruta",
-      "change": "Ändra den här rutan",
+      "add": "Lägg till en widget",
+      "change": "Ändra den här widgeten",
       "search": "Sök vad du vill lägga till",
       "noneFound": "Inget matchar.",
       "answers": "För att behålla ett svar från Bragnan här, öppna pilen bredvid ”Kopiera” under det, sedan ”Fäst på en sida”.",
@@ -17243,8 +17312,32 @@
       "edit": "Ändra ”{name}”",
       "remove": "Ta bort ”{name}” från sidan",
       "at": "{name}: kolumn {column}, rad {row}, {width} bred, {height} hög",
-      "keys": "Håll i en titel för att flytta en ruta, i hörnet för att ändra storlek. Med tangentbordet: pilarna, och Shift med pilarna för storleken.",
-      "firstRows": "{shown} av {total} rader. De andra finns i tabellen."
+      "keys": "Håll i en titel för att flytta en widget, i dess hörn för att ändra storlek. Med tangentbordet: pilarna, och Shift med pilarna för storleken.",
+      "firstRows": "{shown} av {total} rader. De andra finns i tabellen.",
+      "place": "Stad",
+      "placeAbout": "Skriv dess namn och välj det sedan i listan.",
+      "placeChoose": "Välj en stad",
+      "placeType": "Skriv de första bokstäverna i namnet på en stad.",
+      "placeNone": "Ingen stad matchar.",
+      "unit": "Grader",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Sidor",
+      "linksAbout": "Utan ett namn visas sidans adress.",
+      "linkUrl": "Adress till sida {n}",
+      "linkName": "Namn på sida {n}",
+      "linkNameHint": "Namn",
+      "linkWrong": "Detta är inte adressen till en webbplats.",
+      "linkRemove": "Ta bort webbplats {n}",
+      "linkAdd": "Lägg till en webbplats",
+      "day": "Dag",
+      "dayAbout": "Ge den en titel, till exempel ”Semester”. När den ligger bakom dig räknas dagarna sedan dess.",
+      "minutes": "Minuter",
+      "image": "Bild",
+      "imageAbout": "De senaste visas. Sök för att hitta en annan.",
+      "imageChoose": "Välj en bild",
+      "imageNone": "Ingen bild matchar.",
+      "imageUpload": "Ladda upp en bild"
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -17263,10 +17356,9 @@
     },
     "ask": {
       "label": "Fråga Bragnan",
-      "placeholder": "Fråga Bragnan…",
-      "send": "Skicka",
-      "roleOff": "Din roll tillåter dig inte att fråga Bragnan.",
-      "noModel": "Ingen AI-modell är ansluten ännu."
+      "empty": "Fråga något: svaret skrivs här.",
+      "new": "Ny fråga",
+      "open": "Öppna stort"
     },
     "pin": {
       "menu": "Fäst på en sida…",
@@ -17284,7 +17376,84 @@
       "name": "Sidans namn"
     },
     "phone": {
-      "app": "Den här appen öppnas på en dator, för närvarande."
+      "app": "Den här appen öppnas på en dator, för närvarande.",
+      "ask": "Ett tryck tar dig till meddelanderutan på startskärmen."
+    },
+    "files": {
+      "none": "Ingen fil ännu."
+    },
+    "mail": {
+      "none": "Allt är läst.",
+      "notYet": "Inget e-postkonto är anslutet ännu.",
+      "connect": "Anslut ett konto",
+      "failed": "{count, plural, one {En inkorg kunde inte läsas.} other {# inkorgar kunde inte läsas.}}",
+      "look": "Se mina konton",
+      "noSubject": "Inget ämne"
+    },
+    "birthdays": {
+      "none": "Ingen födelsedag de kommande veckorna.",
+      "in": "{days, plural, =0 {Idag} one {Imorgon} other {Om # dagar}}"
+    },
+    "goals": {
+      "none": "Inget mål på gång."
+    },
+    "month": {
+      "before": "Föregående månad",
+      "after": "Nästa månad",
+      "now": "Tillbaka till denna månad",
+      "held": "något är planerat"
+    },
+    "weather": {
+      "today": "Idag",
+      "feels": "känns som {degrees}",
+      "wind": "Vind",
+      "rain": "Regnchans",
+      "source": "Väderdata från Open-Meteo.com",
+      "sky": {
+        "clear": "Klar himmel",
+        "fewClouds": "Några moln",
+        "clouds": "Molnigt",
+        "fog": "Dimma",
+        "drizzle": "Duggregn",
+        "rain": "Regn",
+        "snow": "Snö",
+        "showers": "Regnskurar",
+        "storm": "Åska"
+      }
+    },
+    "countdown": {
+      "today": "Idag",
+      "left": "{days, plural, one {dag kvar} other {dagar kvar}}",
+      "gone": "{days, plural, one {dag sedan} other {dagar sedan}}"
+    },
+    "timer": {
+      "start": "Starta",
+      "pause": "Pausa",
+      "goOn": "Fortsätt",
+      "again": "Börja om från början",
+      "over": "Tiden är ute"
+    },
+    "image": {
+      "gone": "Den här bilden finns inte längre i dina filer."
+    },
+    "spending": {
+      "month": "Den här månaden, varav {today} idag",
+      "of": "{spent} av {limit}",
+      "periods": {
+        "day": "Dagens gräns",
+        "week": "Veckans gräns",
+        "month": "Månadens gräns"
+      }
+    },
+    "health": {
+      "notYet": "Ingen telefon skickar dina hälsodata ännu.",
+      "connect": "Se hur",
+      "today": "Idag"
+    },
+    "bank": {
+      "notYet": "Inget bankkonto är anslutet ännu.",
+      "connect": "Anslut en bank",
+      "unknown": "Okänt"
     }
   }
 }

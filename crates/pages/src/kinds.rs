@@ -13,6 +13,9 @@ pub const COLUMNS: i32 = 12;
 /// The words of an answer that is kept, and of a note.
 const MAX_ANSWER: usize = 60_000;
 const MAX_NOTE: usize = 10_000;
+/// Shortcuts of one tile, and the minutes of a timer (`packages/client/src/pages.ts`).
+const MAX_LINKS: usize = 24;
+const MAX_MINUTES: i64 = 1440;
 
 #[derive(Debug, Deserialize)]
 pub struct Kind {
@@ -158,10 +161,91 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 kept.insert("zone".into(), json!(zone));
             }
         }
+        "weather" => {
+            let place = text("place").ok_or_else(|| Error::field("place", "required"))?;
+            if place.chars().count() > 120 {
+                return Err(Error::field("place", "too_long"));
+            }
+            let at = |name: &str, most: f64| {
+                given
+                    .get(name)
+                    .and_then(Value::as_f64)
+                    .filter(|n| n.abs() <= most)
+                    .ok_or_else(|| Error::field("place", "invalid"))
+            };
+            let (lat, lon) = (at("lat", 90.0)?, at("lon", 180.0)?);
+            kept.insert("place".into(), json!(place));
+            kept.insert("lat".into(), json!(lat));
+            kept.insert("lon".into(), json!(lon));
+            // Celsius when nothing is said.
+            if text("unit") == Some("fahrenheit") {
+                kept.insert("unit".into(), json!("fahrenheit"));
+            }
+        }
+        "links" => {
+            let all = given
+                .get("links")
+                .and_then(Value::as_array)
+                .filter(|l| !l.is_empty())
+                .ok_or_else(|| Error::field("links", "required"))?;
+            if all.len() > MAX_LINKS {
+                return Err(Error::field("links", "too_many"));
+            }
+            let links = all.iter().map(link).collect::<Result<Vec<_>, _>>()?;
+            kept.insert("links".into(), json!(links));
+        }
+        "countdown" => {
+            let day = text("day").ok_or_else(|| Error::field("day", "required"))?;
+            let read = time::Date::parse(day, time::macros::format_description!("[year]-[month]-[day]"))
+                .map_err(|_| Error::field("day", "invalid"))?;
+            kept.insert("day".into(), json!(read.to_string()));
+        }
+        "timer" => {
+            let minutes = given.get("minutes").and_then(Value::as_i64).unwrap_or(25);
+            if !(1..=MAX_MINUTES).contains(&minutes) {
+                return Err(Error::field("minutes", "invalid"));
+            }
+            kept.insert("minutes".into(), json!(minutes));
+        }
+        "image" => {
+            let file = id("file_id")?.ok_or_else(|| Error::field("file_id", "required"))?;
+            there(
+                tx,
+                "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)",
+                file,
+                "file_id",
+            )
+            .await?;
+            kept.insert("file_id".into(), json!(file));
+        }
         // The others show what the person has: there is nothing to say.
         _ => {}
     }
     Ok(Value::Object(kept))
+}
+
+/// A shortcut: a site, never a script nor an address with a password in it.
+fn link(given: &Value) -> Result<Value, Error> {
+    let said = |name: &str| given.get(name).and_then(Value::as_str).map_or("", str::trim);
+    let (name, address) = (said("name"), said("url"));
+    if name.chars().count() > 80 || address.len() > 2000 {
+        return Err(Error::field("links", "too_long"));
+    }
+    let url = url::Url::parse(address)
+        .ok()
+        .filter(|u| {
+            matches!(u.scheme(), "http" | "https")
+                && u.host_str().is_some_and(|h| !h.is_empty())
+                && u.username().is_empty()
+                && u.password().is_none()
+        })
+        .ok_or_else(|| Error::field("links", "invalid"))?;
+    let name = if name.is_empty() {
+        url.host_str().unwrap_or_default()
+    } else {
+        name
+    };
+    Ok(json!({ "name": name, "url": url.as_str() }))
 }
 
 async fn there(tx: &mut Tx, ask: &'static str, id: Uuid, field: &str) -> Result<(), Error> {

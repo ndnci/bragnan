@@ -128,11 +128,11 @@ static LIST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: LIST,
     title: "Look at the pages",
     description: "Lists the user's pages (screens of their own in Bragnan, where they put answers, tables, apps, notes and \
-                  what their day holds), or shows what one holds, with the id of each tile. Call it before changing a page.",
+                  what their day holds), or shows what one holds, with the id of each widget. Call it before changing a page.",
     parameters: json!({
         "type": "object",
         "properties": {
-            "page": { "type": "string", "maxLength": 80, "description": "A page's name or id, to see its tiles" }
+            "page": { "type": "string", "maxLength": 80, "description": "A page's name or id, to see its widgets" }
         },
         "additionalProperties": false
     }),
@@ -167,7 +167,7 @@ impl Tool for ListPages {
                     "The user has no page yet. change_page makes one.".to_owned()
                 } else {
                     all.iter()
-                        .map(|p| format!("- {} · {} tiles", link(p), p.tiles.len()))
+                        .map(|p| format!("- {} · {} widgets", link(p), p.tiles.len()))
                         .collect::<Vec<_>>()
                         .join("\n")
                 },
@@ -197,6 +197,24 @@ const KINDS: &[(&str, &str)] = &[
     ("automations", "the automations and when they run"),
     ("clock", "the time, here or in `zone`"),
     ("ask", "a field to ask you something"),
+    ("requests", "the last requests"),
+    ("files", "the last files added or changed"),
+    ("mail", "the emails not read yet"),
+    ("reminders", "the reminders to come"),
+    ("birthdays", "the birthdays to come"),
+    ("goals", "the goals under way"),
+    ("month", "a calendar of the month"),
+    ("weather", "the weather of a place (`place`, `lat` and `lon`)"),
+    ("links", "shortcuts to sites (`links`)"),
+    (
+        "countdown",
+        "the days left until a day (`day`); give it a `title`",
+    ),
+    ("timer", "a timer of some minutes (`minutes`)"),
+    ("image", "a picture of the user's files (`file_id`)"),
+    ("spending", "what the models cost this month"),
+    ("health", "the health data of the last days"),
+    ("bank", "the balance of the accounts"),
 ];
 
 /// What a tile shows, as the model says it.
@@ -208,7 +226,22 @@ fn shows() -> Map<String, Value> {
         "table": { "type": "string", "maxLength": 120, "description": "For table: its name or id" },
         "view": { "type": "string", "maxLength": 120, "description": "For table: the name of one of its views" },
         "app": { "type": "string", "maxLength": 200, "description": "For app: its id" },
-        "zone": { "type": "string", "maxLength": 60, "description": "For clock: Europe/Paris" }
+        "zone": { "type": "string", "maxLength": 60, "description": "For clock: Europe/Paris" },
+        "place": { "type": "string", "maxLength": 120, "description": "For weather: the name of the place" },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90, "description": "For weather" },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180, "description": "For weather" },
+        "unit": { "type": "string", "enum": ["celsius", "fahrenheit"], "description": "For weather" },
+        "links": {
+            "type": "array", "maxItems": 24, "description": "For links: all of them, in their order",
+            "items": {
+                "type": "object",
+                "properties": { "name": { "type": "string", "maxLength": 80 }, "url": { "type": "string", "maxLength": 2000 } },
+                "required": ["url"], "additionalProperties": false
+            }
+        },
+        "day": { "type": "string", "description": "For countdown: 2027-07-14" },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "For timer" },
+        "file_id": { "type": "string", "description": "For image: the id of the file" }
     }) else {
         return Map::new();
     };
@@ -230,14 +263,14 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
     let mut change = shows();
     change.insert(
         "id".into(),
-        json!({ "type": "string", "description": "Of the tile, from list_pages" }),
+        json!({ "type": "string", "description": "Of the widget, from list_pages" }),
     );
     let starts: Vec<&str> = pages::starts().iter().map(|s| s.id.as_str()).collect();
     ToolDef {
         name: CHANGE,
         title: "Make or change a page",
         description: "Makes a page for the user, a screen of their own that keeps things in sight, or changes one: its name, \
-                      its colour, the tiles it holds. Use it when they ask for a page, or to keep something on one. A new tile \
+                      its colour, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
                       goes where there is room; the user moves them on the page. The user deletes a page on their screen.",
         parameters: json!({
             "type": "object",
@@ -248,7 +281,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                 "start": { "type": "string", "enum": starts, "description": "What a new page begins with: nothing, what the day holds, or the work under way" },
                 "add": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": add, "required": ["kind"], "additionalProperties": false } },
                 "change": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": change, "required": ["id"], "additionalProperties": false } },
-                "remove": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "Ids of tiles to take away: only when the user asks" }
+                "remove": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "Ids of widgets to take away: only when the user asks" }
             },
             "additionalProperties": false
         }),
@@ -266,9 +299,11 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         .and_then(|t| t.config.as_object().cloned())
         .unwrap_or_default();
     let before = config.clone();
-    for key in ["text", "app", "zone"] {
-        if let Some(v) = c.get(key).and_then(Value::as_str) {
-            config.insert(key.into(), json!(v));
+    for key in [
+        "text", "app", "zone", "place", "lat", "lon", "unit", "links", "day", "minutes", "file_id",
+    ] {
+        if let Some(v) = c.get(key).filter(|v| !v.is_null()) {
+            config.insert(key.into(), v.clone());
         }
     }
     // Other words are no longer those of the request they came from.
@@ -377,7 +412,7 @@ impl Tool for ChangePage {
 fn tile<'a>(page: &'a Page, id: Option<&str>) -> Result<&'a Tile, ToolError> {
     let wanted = id.and_then(|id| Uuid::parse_str(id.trim()).ok());
     page.tiles.iter().find(|t| Some(t.id) == wanted).ok_or_else(|| {
-        ToolError::Invalid("there is no such tile on this page: list_pages gives their ids".into())
+        ToolError::Invalid("there is no such widget on this page: list_pages gives their ids".into())
     })
 }
 

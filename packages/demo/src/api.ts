@@ -5,6 +5,7 @@
 // someone sends in the chat replays a recorded run when its text matches one, and otherwise says
 // it is a demo.
 
+import { around } from "./around";
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
@@ -362,6 +363,8 @@ export class DemoApi {
       const found = url.searchParams.has("before") ? [] : this.board.search(url.searchParams.get("q"), shown);
       return json(200, this.inWords(found));
     }
+    const widget = around(url, this.state, this.now());
+    if (widget !== undefined) return json(200, this.inWords(widget));
     const compared = COMPARE.exec(path)?.[1];
     if (compared) return json(200, this.compared(compared));
     const topic = TOPIC.exec(path)?.[1];

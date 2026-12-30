@@ -7,14 +7,31 @@ import { createElement, type DOMAttributes, type ReactNode } from "react";
 import { configOf, isTileKind } from "@bragnan/client/pages";
 import type { PageTile } from "@/lib/pages";
 import type { Route } from "@/lib/routes";
+import { panelOfSection } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { AnswerValues } from "../answer/context";
 import { Markdown } from "../Markdown";
 import { iconOf } from "./meta";
-import { AgendaTile, AppTile, AskTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
+import { AskTile } from "./AskTile";
+import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { TableTile } from "./TableTile";
+import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import {
+  BankTile,
+  BirthdaysTile,
+  FilesTile,
+  GoalsTile,
+  HealthTile,
+  MailTile,
+  MonthTile,
+  RemindersTile,
+  RequestsTile,
+  SpendingTile,
+} from "./things";
 
-/** The screen a tile is a part of. */
+const section = (id: string): Route => ({ panel: panelOfSection(id), section: id });
+
+/** The screen a widget is a part of. */
 function placeOf(tile: PageTile): Route | null {
   const config = configOf(tile.config);
   switch (tile.kind) {
@@ -32,13 +49,33 @@ function placeOf(tile: PageTile): Route | null {
       return { panel: null, inbox: true };
     case "automations":
       return { panel: "automations" };
+    case "requests":
+      return { panel: "requests" };
+    case "files":
+      return { panel: "files" };
+    case "image":
+      return config.file_id ? { panel: "files", file: config.file_id } : null;
+    case "goals":
+      return { panel: "tasks", view: "goals" };
+    case "month":
+      return { panel: "calendar" };
+    case "reminders":
+      return { panel: null, inbox: true };
+    case "birthdays":
+      return { panel: "memory", tab: "people" };
+    case "spending":
+      return section("budgets");
+    case "health":
+      return section("healthData");
+    case "bank":
+      return section("bank");
     default:
       return null;
   }
 }
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask"];
+const BARE = ["note", "clock", "ask", "timer", "image", "month"];
 
 export function TileHead({
   tile,
@@ -118,6 +155,36 @@ export function TileBody({ tile }: { tile: PageTile }) {
     case "clock":
       return <ClockTile zone={config.zone} />;
     case "ask":
-      return <AskTile />;
+      return <AskTile id={tile.id} />;
+    case "requests":
+      return <RequestsTile />;
+    case "files":
+      return <FilesTile />;
+    case "mail":
+      return <MailTile />;
+    case "reminders":
+      return <RemindersTile />;
+    case "birthdays":
+      return <BirthdaysTile />;
+    case "goals":
+      return <GoalsTile />;
+    case "month":
+      return <MonthTile />;
+    case "weather":
+      return <WeatherTile config={config} />;
+    case "links":
+      return <LinksTile links={config.links ?? []} />;
+    case "countdown":
+      return config.day ? <CountdownTile day={config.day} /> : null;
+    case "timer":
+      return <TimerTile id={tile.id} minutes={config.minutes ?? 25} />;
+    case "image":
+      return config.file_id ? <ImageTile id={config.file_id} title={tile.title ?? null} /> : null;
+    case "spending":
+      return <SpendingTile />;
+    case "health":
+      return <HealthTile />;
+    case "bank":
+      return <BankTile />;
   }
 }

@@ -256,3 +256,164 @@
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
+
+/* The month, the weather, the shortcuts and a picture on a page. */
+.page-month {
+  width: 100%;
+  flex: 1;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+.page-month th {
+  padding-bottom: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.page-month button {
+  position: relative;
+  width: 100%;
+  max-width: 38px;
+  min-height: 28px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.page-month button:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.page-month button[data-out] {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.page-month button[aria-current] {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  font-weight: 650;
+}
+.page-month button[data-held]::after {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+  transform: translateX(-50%);
+}
+.page-weather-days {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  list-style: none;
+}
+.page-weather-days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.page-links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  list-style: none;
+}
+.page-links a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  color: inherit;
+  font-size: 12px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+}
+.page-links a:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.page-tile[data-kind="image"] .page-tile-body {
+  overflow: hidden;
+  padding: 0;
+}
+.page-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-clock time[data-over] {
+  color: var(--accent);
+}
+
+/* The message box and the answer in a widget: the answer scrolls, the box stays under it. */
+.page-tile[data-kind="ask"] .page-tile-body {
+  overflow: visible;
+  padding: 4px 10px 10px;
+}
+/* The menus of the box open over the widgets beside. */
+.page-tile[data-kind="ask"] {
+  overflow: visible;
+}
+.page-tile[data-kind="ask"]:focus-within {
+  z-index: 2;
+}
+.page-ask {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+/* One under the other, a tile is as high as what it holds: an answer has a height of its own, and scrolls in it. */
+.page-tiles:not([data-wide]) .page-ask[data-asked] {
+  height: min(480px, 72dvh);
+}
+.page-ask .thread-frame {
+  width: 100%;
+  margin-top: 0;
+}
+.page-ask .thread-end {
+  margin-inline-end: 14px;
+}
+/* The steps are written one by one, and what it does now is said under them: their picture would take all the room. */
+.page-ask .run-route {
+  display: none;
+}
+.page-ask-under {
+  flex: none;
+  max-height: 60%;
+  overflow-y: auto;
+}
+.page-ask-under:not(:empty) {
+  padding: 2px 4px 10px;
+}
+.page-ask-under > .speech[data-inline] {
+  max-width: none;
+  margin-top: 4px;
+}
+.composer-within {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.composer-within form {
+  max-width: none;
+  box-shadow: none;
+}

@@ -13553,8 +13553,8 @@
       "import_propose": "Affiche, sur l’écran de l’import, des cartes de ce que Bragnan pourrait faire lui-même à la place d’un service extérieur ou d’un programme de l’autre assistant, chacune avec une case. Il écrit ensuite sur chaque carte cochée ce que c’est devenu. Rien n’est fait avant que vous cochiez, et rien n’est modifié ni supprimé dans l’autre service. Il n’est là que dans la conversation qui s’occupe de cet import.",
       "copy_data": "Copie toute une liste d’un service que vous avez connecté dans APIs, comme une base de données Notion ou une table Airtable, dans l’une de vos tables. Il lit la première page avant de commencer, puis ce serveur continue en arrière-plan, assez lentement pour le service. Après une erreur, il reprend à partir de la dernière ligne, et aucune ligne n’est ajoutée deux fois. C’est une seule copie : les modifications ultérieures dans le service ne sont pas reprises. Rien n’est écrit ni supprimé dans le service, et votre clé ne va nulle part ailleurs. Dans un espace partagé, les autres voient les lignes.",
       "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
-      "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque tuile : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne modifie rien et ne voit jamais les pages de quelqu’un d’autre.",
-      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, et ajoute, modifie ou retire ses tuiles, lorsque vous le demandez. Une note ou une réponse épinglée qu’il retire est perdue définitivement. Il ne supprime jamais une page : vous le faites sur l’écran de vos pages. Il ne peut y montrer rien que vous ne pourriez ouvrir vous-même."
+      "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque widget : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne change rien et ne voit jamais les pages de quelqu’un d’autre.",
+      "change_page": "Crée une page, lui donne un autre nom, un autre symbole ou une autre couleur, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Une note ou une réponse épinglée qu’il supprime est perdue définitivement. Il ne supprime jamais de page : vous le faites sur l’écran de vos pages. Il ne peut y afficher rien que vous ne puissiez ouvrir vous-même."
     }
   },
   "notFound": {
@@ -14713,6 +14713,12 @@
         "about": "Les gens organisent leurs propres écrans avec ce qu’ils veulent voir ensemble : réponses, tableaux, apps, notes, leur calendrier et leurs tâches. Un bouton en haut retourne Bragnan pour les afficher. Le désactiver ne supprime rien.",
         "value_on": "Activé : tout le monde peut créer des pages",
         "value_off": "Désactivé : les pages sont conservées, et personne ne les ouvre"
+      },
+      "feature_weather": {
+        "name": "Météo",
+        "about": "Une page peut afficher la météo d’une ville. Ce serveur la lit sur Open-Meteo, un service gratuit pour les usages non commerciaux : seule la ville est envoyée, jamais qui la demande. Si votre instance est destinée à une entreprise, lisez d’abord leurs conditions, ou désactivez cette option.",
+        "value_on": "Activé : la météo peut être ajoutée à une page",
+        "value_off": "Désactivé : rien n’est demandé à Open-Meteo"
       },
       "feature_tasks_alone": {
         "name": "Tâches réalisées seules",
@@ -16995,8 +17001,11 @@
       "turn": "Retournez Bragnan : de l’autre côté, les pages que vous organisez vous-même. Alt+P fait de même.",
       "back": "Affichez de nouveau Bragnan, là où vous l’aviez laissé. Alt+P fait de même.",
       "arrange": "Déplacez, redimensionnez, modifiez et retirez ce qui se trouve sur cette page. Chaque changement est enregistré immédiatement.",
-      "new": "Une page commence vide, ou avec des tuiles déjà dessus. Vous seul la voyez.",
-      "add": "Placez votre calendrier, un tableau, une note, une app et plus encore sur cette page. Ce qu’elle affiche reste à sa propre place."
+      "new": "Une page commence vide, ou avec des widgets déjà dessus. Vous seul la voyez.",
+      "add": "Placez votre calendrier, un tableau, une note, une app et plus encore sur cette page. Ce qu’elle affiche reste à sa propre place.",
+      "upload": "L’image est ajoutée à vos fichiers, puis affichée sur cette page.",
+      "askNew": "Effacez ce widget pour un autre sujet. La conversation reste dans vos demandes.",
+      "askOpen": "Affichez cette conversation sur l’écran d’accueil, avec tout ce que Bragnan a fait pour elle."
     }
   },
   "selfCheck": {
@@ -17128,8 +17137,8 @@
     "search": "Rechercher dans vos pages",
     "noneFound": "Aucune page ne correspond à « {words} ».",
     "full": "Vous avez {max} pages, autant qu’il peut y en avoir. Supprimez-en une pour en créer une autre.",
-    "fullPage": "Cette page contient {max} tuiles, autant qu’elle peut en contenir. Retirez-en une pour en ajouter une autre.",
-    "holds": "{count, plural, =0 {Vide} one {# tuile} other {# tuiles}}",
+    "fullPage": "Cette page contient {max} widgets, autant qu’elle peut en contenir. Supprimez-en un pour en ajouter un autre.",
+    "holds": "{count, plural, =0 {Vide} one {# widget} other {# widgets}}",
     "more": "Modifier ou supprimer « {name} »",
     "delete": "Supprimer la page",
     "arrange": "Organiser",
@@ -17205,7 +17214,67 @@
       },
       "ask": {
         "name": "Demander à Bragnan",
-        "about": "Un champ pour poser une question sans quitter la page."
+        "about": "Posez une question avec vos fichiers et lisez la réponse sans quitter la page."
+      },
+      "requests": {
+        "name": "Dernières demandes",
+        "about": "Ce que vous avez demandé en dernier, pour le rouvrir."
+      },
+      "files": {
+        "name": "Fichiers récents",
+        "about": "Les fichiers ajoutés ou modifiés en dernier."
+      },
+      "mail": {
+        "name": "E-mails non lus",
+        "about": "Qui vous a écrit et à quel sujet, depuis chacune de vos boîtes de réception. Rien n’est marqué comme lu."
+      },
+      "reminders": {
+        "name": "Rappels",
+        "about": "Les prochains, et quand ils arrivent."
+      },
+      "birthdays": {
+        "name": "Anniversaires",
+        "about": "Ceux des personnes que Bragnan connaît, les plus proches en premier."
+      },
+      "goals": {
+        "name": "Objectifs",
+        "about": "Ce sur quoi Bragnan continue de travailler pour vous, et où cela en est."
+      },
+      "month": {
+        "name": "Mois",
+        "about": "Un petit calendrier. Un point marque les jours qui contiennent quelque chose."
+      },
+      "weather": {
+        "name": "Météo",
+        "about": "Maintenant et les jours à venir, dans la ville de votre choix."
+      },
+      "links": {
+        "name": "Raccourcis",
+        "about": "Les sites que vous ouvrez souvent, à un clic."
+      },
+      "countdown": {
+        "name": "Compte à rebours",
+        "about": "Les jours restants jusqu’à une date qui compte pour vous."
+      },
+      "timer": {
+        "name": "Minuteur",
+        "about": "Décomptez les minutes que vous choisissez et sonnez lorsque la page est ouverte."
+      },
+      "image": {
+        "name": "Image",
+        "about": "Une image de vos fichiers, aussi grande que vous le souhaitez."
+      },
+      "spending": {
+        "name": "Dépenses",
+        "about": "Ce que les modèles ont coûté ce mois-ci, et à quel point vous êtes proche de vos limites."
+      },
+      "health": {
+        "name": "Santé",
+        "about": "Pas, sommeil, cœur et poids, tels que votre téléphone les a envoyés en dernier."
+      },
+      "bank": {
+        "name": "Comptes",
+        "about": "Ce qu’il y a sur chacun de vos comptes bancaires."
       },
       "unknown": {
         "name": "Quelque chose de plus récent",
@@ -17213,8 +17282,8 @@
       }
     },
     "tile": {
-      "add": "Ajouter une tuile",
-      "change": "Modifier cette tuile",
+      "add": "Ajouter un widget",
+      "change": "Modifier ce widget",
       "search": "Rechercher quoi ajouter",
       "noneFound": "Aucun résultat.",
       "answers": "Pour conserver ici une réponse de Bragnan, ouvrez la flèche à côté de « Copier » en dessous, puis « Épingler sur une page ».",
@@ -17243,8 +17312,32 @@
       "edit": "Modifier « {name} »",
       "remove": "Retirer « {name} » de la page",
       "at": "{name} : colonne {column}, ligne {row}, {width} de large, {height} de haut",
-      "keys": "Maintenez un titre pour déplacer une tuile, son coin pour la redimensionner. Au clavier : les flèches, et Maj avec les flèches pour la taille.",
-      "firstRows": "{shown} lignes sur {total}. Les autres sont dans la table."
+      "keys": "Maintenez un titre pour déplacer un widget, son coin pour le redimensionner. Au clavier : les flèches, et Maj avec les flèches pour la taille.",
+      "firstRows": "{shown} lignes sur {total}. Les autres sont dans la table.",
+      "place": "Ville",
+      "placeAbout": "Tapez son nom, puis choisissez-la dans la liste.",
+      "placeChoose": "Choisir une ville",
+      "placeType": "Tapez les premières lettres d’une ville.",
+      "placeNone": "Aucune ville ne correspond.",
+      "unit": "Degrés",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Sites",
+      "linksAbout": "Sans nom, l’adresse du site est affichée.",
+      "linkUrl": "Adresse du site {n}",
+      "linkName": "Nom du site {n}",
+      "linkNameHint": "Nom",
+      "linkWrong": "Ce n’est pas l’adresse d’un site.",
+      "linkRemove": "Supprimer le site {n}",
+      "linkAdd": "Ajouter un site",
+      "day": "Jour",
+      "dayAbout": "Donnez-lui un titre, comme « Vacances ». Une fois la date passée, les jours écoulés depuis sont comptés.",
+      "minutes": "Minutes",
+      "image": "Image",
+      "imageAbout": "Les plus récentes sont listées. Recherchez pour en trouver une autre.",
+      "imageChoose": "Choisir une image",
+      "imageNone": "Aucune image ne correspond.",
+      "imageUpload": "Téléverser une image"
     },
     "agenda": {
       "none": "Aucun calendrier n’est connecté.",
@@ -17263,10 +17356,9 @@
     },
     "ask": {
       "label": "Demander à Bragnan",
-      "placeholder": "Demander à Bragnan…",
-      "send": "Envoyer",
-      "roleOff": "Votre rôle ne vous permet pas de demander à Bragnan.",
-      "noModel": "Aucun modèle d’IA n’est encore connecté."
+      "empty": "Posez une question : la réponse s’écrit ici.",
+      "new": "Nouvelle question",
+      "open": "Ouvrir en grand"
     },
     "pin": {
       "menu": "Épingler sur une page…",
@@ -17284,7 +17376,84 @@
       "name": "Nom de la page"
     },
     "phone": {
-      "app": "Cette app s’ouvre sur un ordinateur, pour l’instant."
+      "app": "Cette app s’ouvre sur un ordinateur, pour l’instant.",
+      "ask": "Une pression sur la boîte de message de l’écran d’accueil."
+    },
+    "files": {
+      "none": "Aucun fichier pour l’instant."
+    },
+    "mail": {
+      "none": "Tout est lu.",
+      "notYet": "Aucun compte e-mail n’est encore connecté.",
+      "connect": "Connecter un compte",
+      "failed": "{count, plural, one {Une boîte de réception n’a pas pu être lue.} other {# boîtes de réception n’ont pas pu être lues.}}",
+      "look": "Voir mes comptes",
+      "noSubject": "Sans objet"
+    },
+    "birthdays": {
+      "none": "Aucun anniversaire dans les prochaines semaines.",
+      "in": "{days, plural, =0 {Aujourd’hui} one {Demain} other {Dans # jours}}"
+    },
+    "goals": {
+      "none": "Aucun objectif en cours."
+    },
+    "month": {
+      "before": "Mois précédent",
+      "after": "Mois suivant",
+      "now": "Revenir à ce mois",
+      "held": "quelque chose est prévu"
+    },
+    "weather": {
+      "today": "Aujourd’hui",
+      "feels": "ressenti {degrees}",
+      "wind": "Vent",
+      "rain": "Risque de pluie",
+      "source": "Données météo par Open-Meteo.com",
+      "sky": {
+        "clear": "Ciel dégagé",
+        "fewClouds": "Quelques nuages",
+        "clouds": "Nuageux",
+        "fog": "Brouillard",
+        "drizzle": "Bruine",
+        "rain": "Pluie",
+        "snow": "Neige",
+        "showers": "Averses",
+        "storm": "Orage"
+      }
+    },
+    "countdown": {
+      "today": "Aujourd’hui",
+      "left": "{days, plural, one {jour restant} other {jours restants}}",
+      "gone": "{days, plural, one {jour écoulé} other {jours écoulés}}"
+    },
+    "timer": {
+      "start": "Démarrer",
+      "pause": "Mettre en pause",
+      "goOn": "Reprendre",
+      "again": "Recommencer depuis le début",
+      "over": "Le temps est écoulé"
+    },
+    "image": {
+      "gone": "Cette image ne se trouve plus dans vos fichiers."
+    },
+    "spending": {
+      "month": "Ce mois-ci, dont {today} aujourd’hui",
+      "of": "{spent} sur {limit}",
+      "periods": {
+        "day": "Limite du jour",
+        "week": "Limite de la semaine",
+        "month": "Limite du mois"
+      }
+    },
+    "health": {
+      "notYet": "Aucun téléphone n’envoie encore vos données de santé.",
+      "connect": "Voir comment",
+      "today": "Aujourd’hui"
+    },
+    "bank": {
+      "notYet": "Aucun compte bancaire n’est encore connecté.",
+      "connect": "Connecter une banque",
+      "unknown": "Inconnu"
     }
   }
 }

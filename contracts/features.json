@@ -355,6 +355,15 @@
       "tools": ["list_pages", "change_page"]
     },
     {
+      "id": "weather",
+      "name": "Weather",
+      "about": "The weather of a city on a page, read at Open-Meteo, which is free for what is not commercial",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "tasks_alone",
       "name": "Tasks done alone",
       "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",

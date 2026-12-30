@@ -10,6 +10,10 @@ import { describe, expect, it } from "vitest";
  *  - one of these, with why nothing can tell of it.
  */
 const ASKED_AGAIN: Record<string, string> = {
+  "web/src/lib/api.ts › useUnreadMail":
+    "a mail server tells Bragnan nothing: every five minutes, while a page that shows it is open",
+  "web/src/lib/api.ts › useWeather":
+    "the weather tells nobody: every half hour, while a page that shows it is open",
   "web/src/lib/api.ts › useRunLimits": "the time a request has left goes by without anything changing",
   "web/src/lib/api.ts › useServerUse": "the processor and the memory now, while their screen is open",
   "web/src/lib/api.ts › useServerWork": "what the server does now, while its screen is open",
