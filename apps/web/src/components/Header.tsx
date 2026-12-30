@@ -8,12 +8,15 @@ import {
   IconEye,
   IconEyeClosed,
   IconExternalLink,
+  IconLayoutDashboard,
   IconLogout,
   IconMoon,
+  IconPlanet,
   IconSun,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useOffered } from "@/lib/access";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
 import { initials, showsInitials } from "@/lib/avatars";
 import { useCssSize } from "@/lib/cssSize";
@@ -24,6 +27,7 @@ import { inBar, toggled, workspaceRow } from "@/lib/shortcuts";
 import { useUi } from "@/lib/store";
 import { chooseWorkspace } from "@/lib/workspaces";
 import { Avatar } from "./Avatar";
+import { Explained } from "./Explain";
 import { Inbox } from "./Inbox";
 import { Search } from "./Search";
 import { WakeButton } from "./wake/WakeButton";
@@ -101,6 +105,7 @@ export function Header() {
         <div className="shrink-0">
           <Search />
         </div>
+        <TurnButton />
         <Shortcuts rows={buttons} />
         <WakeButton />
         <Inbox />
@@ -335,6 +340,50 @@ function BarButton({
         {children}
       </ActionIcon>
     </Tooltip>
+  );
+}
+
+/** Turns the home screen over (ADR-0260): the pages of the person are on its other side. */
+function TurnButton() {
+  const t = useTranslations("pages");
+  const tips = useTranslations("tips.pages");
+  const offered = useOffered("pages");
+  const onPages = useUi((s) => !!s.home.pages);
+  const turn = useUi((s) => s.turn);
+  const [pressed, setPressed] = useState(false);
+  useEffect(() => {
+    if (!offered) return;
+    const onKey = (e: KeyboardEvent) => {
+      // The key, not its letter: with Alt, a Mac writes another one.
+      if (e.code !== "KeyP" || !e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      turn();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [offered, turn]);
+  if (!offered) return null;
+  const Icon = onPages ? IconPlanet : IconLayoutDashboard;
+  return (
+    <Explained info={tips(onPages ? "back" : "turn")} quiet={pressed}>
+      <ActionIcon
+        variant="default"
+        size={40}
+        radius={13}
+        aria-label={t(onPages ? "home" : "open")}
+        aria-keyshortcuts="Alt+P"
+        className="shrink-0"
+        data-testid="turn"
+        onPointerEnter={() => setPressed(false)}
+        onBlur={() => setPressed(false)}
+        onClick={() => {
+          setPressed(true);
+          turn();
+        }}
+      >
+        <Icon size={20} stroke={1.6} aria-hidden="true" />
+      </ActionIcon>
+    </Explained>
   );
 }
 

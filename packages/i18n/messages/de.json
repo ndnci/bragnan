@@ -13190,7 +13190,8 @@
       "computer_code": "Arbeit an einen Coding-Agenten auf meinem Computer vergeben",
       "import_propose": "Vorschlagen, es in Bragnan zu erledigen",
       "copy_data": "Daten in eine Tabelle kopieren",
-      "list_data_copies": "Die Datenkopien ansehen"
+      "list_data_copies": "Die Datenkopien ansehen",
+      "change_page": "Seiten erstellen und ändern"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -13368,7 +13369,9 @@
       "computer_code": "Lässt einen Coding-Agenten, den du auf deinem Computer installiert hast, an einem Projekt arbeiten.",
       "import_propose": "Zeigt Karten darüber, was Bragnan selbst tun könnte, anstelle der Dienste, die der andere Assistent genutzt hat.",
       "copy_data": "Kopiert im Hintergrund, was ein verbundener Dienst enthält, in eine deiner Tabellen.",
-      "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt."
+      "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt.",
+      "change_page": "Erstellt Seiten für dich und fügt hinzu, ändert oder entfernt, was darauf steht.",
+      "list_pages": "Liest die Liste deiner Seiten und was darauf steht."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",

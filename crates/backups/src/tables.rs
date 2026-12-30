@@ -91,6 +91,8 @@ pub const TABLES: &[Table] = &[
     t("topic_corrections", Member),
     t("topic_guidance", Member),
     t("home_layouts", Member),
+    t("pages", Member),
+    t("page_tiles", Row("page_id", "pages")),
     t("space_guidance", Workspace),
     t("automations", Member),
     t("automation_scripts", Row("automation_id", "automations")),

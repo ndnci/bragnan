@@ -1,0 +1,258 @@
+/* The pages people arrange (ADR-0260). */
+.pages-screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  padding: calc(var(--bar-top) + 68px) max(32px, var(--safe-side)) 48px;
+}
+@media (max-width: 640px) {
+  .pages-screen {
+    padding-inline: 16px;
+  }
+}
+
+/* All of them, as cards. */
+.page-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.page-card:hover,
+.page-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+.page-card-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.page-card-open:focus-visible {
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* A page in small. */
+.page-miniature {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    var(--bg);
+  background-origin: border-box;
+  border: 6px solid transparent;
+  container-type: inline-size;
+}
+.page-miniature-tile {
+  position: absolute;
+  padding: 2.5px;
+}
+.page-miniature-tile > div {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.page-miniature-name {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 8.5px;
+  line-height: 1.2;
+}
+.page-miniature-name > span {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-miniature-words {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 7px;
+  line-height: 1.35;
+}
+/* What it holds is not read for a picture: lines stand for it. */
+.page-miniature-lines {
+  flex: 1;
+  opacity: 0.5;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 3px, transparent 3px 9px);
+  mask: linear-gradient(to bottom, #000, transparent);
+}
+
+/* Too small to be read: the marks are enough. */
+@container (max-width: 210px) {
+  .page-miniature-name > span,
+  .page-miniature-words {
+    display: none;
+  }
+  .page-miniature-tile > div {
+    padding: 4px;
+  }
+}
+
+/* One page. */
+@media (max-width: 640px) {
+  /* The name of the page has the room: a button is its mark, and says its name when it is held or read aloud. */
+  .page-bar-button.page-bar-button {
+    padding-inline: 11px;
+  }
+  .page-bar-button [data-position="left"] {
+    margin-inline-end: 0;
+  }
+  .page-bar-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.page-tiles {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.page-tile {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.page-tiles[data-wide] .page-tile {
+  position: absolute;
+}
+.page-tiles[data-arranging] .page-tile {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.page-tile:focus-visible {
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-tiles[data-arranging] .page-tile:not([data-held]) {
+    transition:
+      inset-inline-start 0.18s,
+      top 0.18s,
+      width 0.18s,
+      height 0.18s;
+  }
+}
+.page-tile[data-held] {
+  z-index: 3;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.32);
+  opacity: 0.94;
+}
+.page-tile-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 8px 2px 14px;
+}
+[dir="rtl"] .page-tile-head {
+  padding: 6px 14px 2px 8px;
+}
+.page-tile-head[data-move] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.page-tile[data-held] .page-tile-head[data-move] {
+  cursor: grabbing;
+}
+.page-tile-body {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 4px 14px 14px;
+  overscroll-behavior: contain;
+}
+.page-tile[data-kind="app"] .page-tile-body {
+  padding-inline: 8px;
+}
+.page-tiles[data-arranging] .page-tile-body {
+  opacity: 0.6;
+}
+.page-tile-corner {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+[dir="rtl"] .page-tile-corner {
+  cursor: nesw-resize;
+}
+.page-tile-corner::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 7px;
+  bottom: 7px;
+  width: 10px;
+  height: 10px;
+  border: solid var(--accent);
+  border-width: 0 2.5px 2.5px 0;
+  border-end-end-radius: 5px;
+}
+[dir="rtl"] .page-tile-corner::after {
+  border-width: 0 0 2.5px 2.5px;
+}
+.page-landing {
+  position: absolute;
+  z-index: 0;
+  border: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* The time. */
+.page-clock {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  text-align: center;
+}
+.page-clock time {
+  font-size: clamp(24px, min(26cqw, 44cqh), 84px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}

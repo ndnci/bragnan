@@ -1,0 +1,283 @@
+"use client";
+
+import { Textarea, TextInput, UnstyledButton } from "@mantine/core";
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { addable, configOf, isTileKind, type TileConfig, type TileKind } from "@bragnan/client/pages";
+import { fold } from "@bragnan/client/table";
+import { useApps, useMe } from "@/lib/api";
+import { offers } from "@/lib/access";
+import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useAddTile, useUpdateTile, type Page, type PageTile } from "@/lib/pages";
+import { useTable, useTables } from "@/lib/tables";
+import { useUi } from "@/lib/store";
+import { useTimeZone } from "@/lib/zoned";
+import { Alert } from "../Alert";
+import { SubmitButton } from "../Explain";
+import { FormActions, FormModal } from "../FormModal";
+import { localized } from "../panels/apps/text";
+import { Select } from "../Select";
+import { TimeZoneSelect } from "../TimeZoneSelect";
+import { ColourChoice } from "./ColourChoice";
+import { TILE_ICONS } from "./meta";
+
+/** The words of a note at most (`MAX_NOTE`). */
+const NOTE = 10_000;
+/** Those that show what the person has, with nothing to choose: added at once. */
+const AT_ONCE: readonly TileKind[] = ["agenda", "tasks", "inbox", "automations", "ask"];
+/** The part of the app each is about: without it, it is not offered. */
+const PART: Partial<Record<TileKind, string>> = {
+  table: "tables",
+  app: "apps",
+  agenda: "calendar",
+  tasks: "tasks",
+  automations: "automations",
+};
+
+/** Something new on a page, or what one of its tiles shows. */
+export function TileWindow({ page, tile, onClose }: { page: Page; tile?: PageTile; onClose: () => void }) {
+  const t = useTranslations("pages");
+  const [kind, setKind] = useState<TileKind | null>(tile && isTileKind(tile.kind) ? tile.kind : null);
+  const title = tile ? t("tile.change") : kind ? t(`kinds.${kind}.name`) : t("tile.add");
+  return (
+    <FormModal opened onClose={onClose} title={title} size={kind ? "md" : "lg"}>
+      {kind ? (
+        <TileForm page={page} tile={tile} kind={kind} onBack={() => setKind(null)} onClose={onClose} />
+      ) : (
+        <Kinds page={page} onPick={setKind} onClose={onClose} />
+      )}
+    </FormModal>
+  );
+}
+
+function Kinds({
+  page,
+  onPick,
+  onClose,
+}: {
+  page: Page;
+  onPick: (kind: TileKind) => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("pages");
+  const tc = useTranslations();
+  const { data: me } = useMe();
+  const add = useAddTile();
+  const [search, setSearch] = useState("");
+  const words = fold(search).split(/\s+/).filter(Boolean);
+  const kinds = addable(page.tiles).filter((k) => {
+    const part = PART[k];
+    const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)}`);
+    return (!part || offers(me, part)) && words.every((w) => text.includes(w));
+  });
+  return (
+    <div className="flex flex-col gap-4">
+      <TextInput
+        data-autofocus
+        type="search"
+        aria-label={t("tile.search")}
+        placeholder={t("tile.search")}
+        value={search}
+        onChange={(e) => setSearch(e.currentTarget.value)}
+      />
+      {add.isError && <Alert color="red">{errorMessage(add.error, tc)}</Alert>}
+      {kinds.length === 0 && <p className="m-0 text-sm text-muted">{t("tile.noneFound")}</p>}
+      <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 max-sm:grid-cols-1">
+        {kinds.map((k) => {
+          const Icon = TILE_ICONS[k];
+          return (
+            <li key={k}>
+              <UnstyledButton
+                className="flex h-full w-full items-start gap-3 rounded-xl border border-line p-3 hover:border-accent"
+                disabled={add.isPending}
+                data-reason-shown
+                onClick={() =>
+                  AT_ONCE.includes(k)
+                    ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose })
+                    : onPick(k)
+                }
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-accent">
+                  <Icon size={21} stroke={1.6} aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium">{t(`kinds.${k}.name`)}</span>
+                  <span className="block text-xs text-muted">{t(`kinds.${k}.about`)}</span>
+                </span>
+              </UnstyledButton>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="m-0 text-xs text-muted">{t("tile.answers")}</p>
+    </div>
+  );
+}
+
+function TileForm({
+  page,
+  tile,
+  kind,
+  onBack,
+  onClose,
+}: {
+  page: Page;
+  tile?: PageTile;
+  kind: TileKind;
+  onBack: () => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("pages.tile");
+  const tc = useTranslations();
+  const add = useAddTile();
+  const update = useUpdateTile(page.id);
+  const mine = useTimeZone();
+  const [title, setTitle] = useState(tile?.title ?? "");
+  const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
+  const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const saving = tile ? update : add;
+  const errors = fieldErrors(saving.error, tc);
+  const lacks =
+    (kind === "table" && !config.table_id) ||
+    (kind === "app" && !config.app) ||
+    (kind === "note" && !config.text?.trim());
+  const known = ["title", "text", "table_id", "view_id", "app", "zone"].some((f) => errors[f]);
+  return (
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const body = { title: title.trim(), colour: colour ?? "", config: config as Record<string, never> };
+        if (tile) update.mutate({ tile: tile.id, ...body }, { onSuccess: onClose });
+        else add.mutate({ page: page.id, kind, ...body }, { onSuccess: onClose });
+      }}
+    >
+      {kind === "note" && (
+        <Textarea
+          data-autofocus
+          label={t("note")}
+          description={t("noteAbout")}
+          autosize
+          minRows={6}
+          maxRows={16}
+          maxLength={NOTE}
+          value={config.text ?? ""}
+          error={errors.text}
+          onChange={(e) => setConfig({ text: e.currentTarget.value })}
+        />
+      )}
+      {kind === "table" && <TableFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "app" && <AppField config={config} error={errors.app} onChange={setConfig} />}
+      {kind === "clock" && (
+        <TimeZoneSelect
+          label={t("zone")}
+          description={t("zoneAbout")}
+          value={config.zone ?? mine}
+          error={errors.zone}
+          onChange={(zone) => setConfig(zone === mine ? {} : { zone })}
+        />
+      )}
+      <TextInput
+        label={t("title")}
+        description={t("titleAbout")}
+        maxLength={120}
+        value={title}
+        error={errors.title}
+        onChange={(e) => setTitle(e.currentTarget.value)}
+      />
+      <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
+      {saving.isError && !known && <Alert color="red">{errorMessage(saving.error, tc)}</Alert>}
+      <FormActions onCancel={tile ? onClose : onBack}>
+        <SubmitButton disabled={lacks} loading={saving.isPending}>
+          {tile ? tc("common.save") : t("add")}
+        </SubmitButton>
+      </FormActions>
+    </form>
+  );
+}
+
+function TableFields({
+  config,
+  errors,
+  onChange,
+}: {
+  config: TileConfig;
+  errors: Record<string, string>;
+  onChange: (config: TileConfig) => void;
+}) {
+  const t = useTranslations("pages.tile");
+  const go = useUi((s) => s.go);
+  const tables = useTables();
+  const views = useTable(config.table_id).data?.views ?? [];
+  return (
+    <>
+      <Select
+        data-autofocus
+        label={t("table")}
+        placeholder={t("tableChoose")}
+        nothingFoundMessage={t("noTable")}
+        allowDeselect={false}
+        value={config.table_id ?? null}
+        error={errors.table_id}
+        data={(tables.data ?? []).map((x) => ({
+          value: x.id,
+          label: x.name,
+          hint: x.description ?? undefined,
+        }))}
+        actions={[{ label: t("newTable"), run: () => go({ panel: "tables" }) }]}
+        onChange={(table_id) => onChange(table_id ? { table_id } : {})}
+      />
+      {views.length > 0 && (
+        <Select
+          label={t("view")}
+          clearable
+          placeholder={t("viewAll")}
+          value={config.view_id ?? null}
+          error={errors.view_id}
+          data={views.map((v) => ({ value: v.id, label: v.name }))}
+          onChange={(view_id) =>
+            onChange({ table_id: config.table_id, ...(view_id ? { view_id } : undefined) })
+          }
+        />
+      )}
+    </>
+  );
+}
+
+function AppField({
+  config,
+  error,
+  onChange,
+}: {
+  config: TileConfig;
+  error?: string;
+  onChange: (config: TileConfig) => void;
+}) {
+  const t = useTranslations("pages.tile");
+  const locale = useLocale();
+  const go = useUi((s) => s.go);
+  const apps = useApps();
+  const withScreen = (apps.data?.apps ?? []).filter((a) => {
+    const now = a.versions.find((v) => v.checksum === a.installed?.checksum);
+    return now?.has_page || now?.ui_entry;
+  });
+  return (
+    <Select
+      data-autofocus
+      label={t("app")}
+      description={t("appAbout")}
+      placeholder={t("appChoose")}
+      nothingFoundMessage={t("noApp")}
+      allowDeselect={false}
+      value={config.app ?? null}
+      error={error}
+      data={withScreen.map((a) => ({
+        value: a.app_id,
+        label: localized(a.name, locale),
+        hint: a.description ? localized(a.description, locale) : undefined,
+      }))}
+      actions={[{ label: t("moreApps"), run: () => go({ panel: "apps" }) }]}
+      onChange={(app) => onChange(app ? { app } : {})}
+    />
+  );
+}

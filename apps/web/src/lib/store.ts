@@ -58,6 +58,10 @@ interface UiState {
   route: Route;
   /** Where the presence screen was left: closing a panel goes back there. */
   home: HomeRoute;
+  /** The home screen as it was before the pages took its place: the button that leaves them goes back there. */
+  sphere: HomeRoute;
+  /** Shows the pages, or the home screen again. */
+  turn: () => void;
   /** Last opened panel, kept while the window plays its exit transition. */
   shown: PanelRoute | null;
   /** The screen this one was opened from, when it was another one. */
@@ -75,6 +79,8 @@ interface UiState {
   openVaultPayments: () => void;
   /** Bumped to open the microphone again (continuous voice conversation, VO-001). */
   listenRequest: number;
+  /** It was asked where there is no message box: the next one that comes listens at once. */
+  listenOnceThere: boolean;
   /** It was asked by the phrase that wakes Bragnan: what is said is sent, and its answer read aloud. */
   byPhrase: boolean;
   requestListen: (how?: { byPhrase: boolean }) => void;
@@ -178,7 +184,9 @@ function onScreen(route: Route, trail: Trail | null) {
         trail,
         panel: null,
         menuOpen: false,
-        ...(route.inbox || route.interpreter || route.talk ? {} : { home: route }),
+        ...(route.inbox || route.interpreter || route.talk
+          ? {}
+          : { home: route, ...(route.pages ? {} : { sphere: route }) }),
       }
     : { route, trail, panel: route.panel, shown: route, menuOpen: false };
 }
@@ -191,6 +199,7 @@ const leftBehind = (from: HomeRoute, to: ReturnType<typeof onScreen>) =>
 export const CLOSED = {
   route: HOME,
   home: HOME,
+  sphere: HOME,
   shown: null,
   trail: null,
   panel: null,
@@ -198,6 +207,12 @@ export const CLOSED = {
   heldTopic: null,
   editing: null,
 };
+
+/** What is to be written is written on the home screen: the pages have no message box. */
+function toComposer({ home, sphere, go, closePanel }: UiState) {
+  if (home.pages) go(sphere);
+  else closePanel();
+}
 
 export const useUi = create<UiState>((set, get) => ({
   presence: "idle",
@@ -217,6 +232,10 @@ export const useUi = create<UiState>((set, get) => ({
       set({ ...shown, ...leftBehind(get().home, shown) });
     }
   },
+  turn: () => {
+    const { home, sphere, go } = get();
+    go(home.pages ? sphere : { panel: null, pages: true });
+  },
   goBack: () => {
     const { trail } = get();
     if (trail) leave(trail);
@@ -234,14 +253,14 @@ export const useUi = create<UiState>((set, get) => ({
   },
   dropServer: () => set({ serverDraft: null }),
   draftRequest: (composerDraft, composerFiles = []) => {
-    get().closePanel();
+    toComposer(get());
     set({ composerDraft, composerFiles, editing: null, menuOpen: false });
   },
   setComposerDraft: (composerDraft) => set({ composerDraft, composerFiles: [] }),
   setEditing: (editing) => set({ editing }),
   automationTemplates: false,
   openAutomationTemplates: () => {
-    get().closePanel();
+    toComposer(get());
     set({ automationTemplates: true, editing: null, menuOpen: false });
   },
   setAutomationTemplates: (automationTemplates) => set({ automationTemplates }),
@@ -253,8 +272,17 @@ export const useUi = create<UiState>((set, get) => ({
   addProviderOpen: false,
   listenRequest: 0,
   byPhrase: false,
-  requestListen: (how) =>
-    set((s) => ({ listenRequest: s.listenRequest + 1, byPhrase: how?.byPhrase ?? false })),
+  listenOnceThere: false,
+  requestListen: (how) => {
+    // The pages have no message box: the one that comes with the home screen listens as soon as it is there.
+    const away = !!get().home.pages;
+    if (away) get().go(get().sphere);
+    set((s) => ({
+      listenRequest: s.listenRequest + 1,
+      listenOnceThere: away,
+      byPhrase: how?.byPhrase ?? false,
+    }));
+  },
   readNext: false,
   setReadNext: (readNext) => set({ readNext }),
   setPresence: (presence) => set({ presence }),
@@ -362,6 +390,7 @@ export function openSubject(
   if (!subject?.kind) return false;
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
   else if (subject.kind === "table" && subject.id) ui.go({ panel: "tables", table: subject.id });
+  else if (subject.kind === "page" && subject.id) ui.go({ panel: null, pages: subject.id });
   else if (subject.kind === "goal") ui.go({ panel: "tasks", view: "goals" });
   else if (subject.kind === "call") ui.go({ panel: "calendar", view: "calls" });
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);

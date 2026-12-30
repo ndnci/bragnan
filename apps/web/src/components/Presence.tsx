@@ -60,6 +60,7 @@ import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { HomePins } from "./HomePins";
+import { PagesScreen } from "./pages/PagesScreen";
 import { PanelHost } from "./panels/PanelHost";
 import { useNotify } from "./panels/ui";
 import { LateWork } from "./LateWork";
@@ -118,6 +119,7 @@ export function Presence({ opening }: { opening?: string }) {
   const onboardingOpen = useUi((s) => s.onboardingOpen);
   const interpreting = useUi((s) => s.route.panel === null && !!s.route.interpreter);
   const talking = useUi((s) => s.route.panel === null && !!s.route.talk);
+  const pages = useUi((s) => s.home.pages);
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
@@ -630,6 +632,23 @@ export function Presence({ opening }: { opening?: string }) {
       onTopicRequest={openInTopic}
     />
   );
+
+  // Its other side (ADR-0260): the pages, in place of the sphere and the message box. A panel opens over them as well.
+  if (pages)
+    return (
+      <div className="home">
+        <Header />
+        <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0" />
+        <PagesScreen open={pages === true ? null : pages} />
+        <CardNews cards={news} />
+        <WakeWatcher />
+        <PanelHost />
+        <ServerState />
+        <LateWork />
+        {onboardingOpen && <Onboarding />}
+        <Guide />
+      </div>
+    );
 
   return (
     <div

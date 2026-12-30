@@ -12,6 +12,7 @@ import { EFFECTS, REFUSED, saveText } from "./effects";
 import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
+import { DemoPages, Refused } from "./pages";
 import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
@@ -25,6 +26,7 @@ const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
+const PAGES = "/api/v1/pages";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
@@ -124,6 +126,15 @@ function problem(status: number, title: string, code: string): Response {
   });
 }
 
+/** A field the server would refuse. */
+function refused({ field, code }: Refused): Response {
+  const status = code === "changed" ? 409 : 422;
+  return new Response(
+    JSON.stringify({ title: "Not accepted.", status, code: "validation", fields: [{ field, code }] }),
+    { status, headers: { "content-type": "application/problem+json" } },
+  );
+}
+
 function parse(text: string | null): unknown {
   if (!text) return {};
   try {
@@ -176,6 +187,7 @@ export class DemoApi {
   private readonly listeners = new Set<(e: DemoEvent) => void>();
   private readonly board: DemoBoard;
   private readonly tables: DemoTables;
+  private readonly pages: DemoPages;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -217,9 +229,10 @@ export class DemoApi {
     }
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
     this.tables = new DemoTables(this.state);
+    this.pages = new DemoPages(this.state);
     if (options.cards) {
       this.deal();
-      this.tables.fill();
+      this.pages.fill(this.tables.fill());
     }
   }
 
@@ -260,6 +273,7 @@ export class DemoApi {
     const input = parse(body);
     if (path === TABLES || path.startsWith(`${TABLES}/`))
       return this.table(m, url, isItem(input) ? input : {});
+    if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
     if (m === "POST" && path === "/api/v1/auth/logout") {
       this.signedIn = false;
@@ -313,6 +327,14 @@ export class DemoApi {
     const answer = this.tables.answer(method, url, input);
     if (answer === NOT_HERE) return this.refuse(op?.name ?? `${method} ${url.pathname}`);
     if (answer === undefined || !op) return problem(404, "No such table.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  private page(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.pages.answer(method, url, input);
+    if (answer instanceof Refused) return refused(answer);
+    if (answer === undefined || !op) return problem(404, "No such page.", "not_found");
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 

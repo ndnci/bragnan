@@ -488,7 +488,8 @@ export function Composer({
   // A conversation goes on: listen again once the answer was read.
   const lastRequest = useRef(listenRequest);
   useEffect(() => {
-    if (listenRequest === lastRequest.current) return;
+    if (listenRequest === lastRequest.current && !useUi.getState().listenOnceThere) return;
+    useUi.setState({ listenOnceThere: false });
     lastRequest.current = listenRequest;
     queueMicrotask(() => {
       setByPerson(false);

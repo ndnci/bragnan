@@ -97,6 +97,7 @@ export const OPTION_CARDS = {
     "feature_link_previews",
     "feature_import_assistant",
     "feature_tables",
+    "feature_pages",
     "feature_tasks_alone",
     "feature_automation_care",
     "feature_goals",

@@ -881,6 +881,19 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::runs::delete_private_request),
         )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route("/pages", get(routes::pages::list).post(routes::pages::create))
+        .route(
+            "/pages/{id}",
+            get(routes::pages::get)
+                .patch(routes::pages::update)
+                .delete(routes::pages::delete),
+        )
+        .route("/pages/{id}/tiles", post(routes::pages::add_tile))
+        .route(
+            "/pages/{id}/tiles/{tile_id}",
+            axum::routing::patch(routes::pages::update_tile).delete(routes::pages::delete_tile),
+        )
+        .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))
         .route("/tables/search", get(routes::tables::search))
         .route("/tables/pins", get(routes::tables::pins))

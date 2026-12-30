@@ -133,5 +133,11 @@
     "novel": "A short novel by the sea",
     "essay": "An essay on walking",
     "letters": "The letters Nora suggested"
+  },
+  "pages": {
+    "day": "My day",
+    "house": "House repairs",
+    "ask": "To ask",
+    "question": "Do the gutters come with the roof? And who takes the old tiles away?"
   }
 }

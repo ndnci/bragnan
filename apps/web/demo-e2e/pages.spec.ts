@@ -1,0 +1,125 @@
+// Pages (ADR-0260): the other side of the home screen, all of them at once, what one holds and how it is arranged.
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+async function open(page: Page, at = "./") {
+  await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(at);
+}
+
+const tile = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
+const left = async (of: Locator) => Math.round((await of.boundingBox())!.x);
+const top = async (of: Locator) => Math.round((await of.boundingBox())!.y);
+
+test("the home screen turns over to the pages, and back to where it was", async ({ page }) => {
+  await open(page);
+  const composer = page.locator(".composer-bar");
+  await expect(composer).toBeVisible();
+  await page.getByRole("button", { name: "Your pages", exact: true }).click();
+  await expect(page).toHaveURL(/\/pages\/?$/);
+  await expect(composer).toHaveCount(0);
+  const cards = page.getByTestId("page-card");
+  await expect(cards).toHaveCount(2);
+  await cards.filter({ hasText: "My day" }).getByRole("button").first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "My day" })).toBeVisible();
+  await expect(page.getByTestId("page-tile")).toHaveCount(5);
+
+  // The keyboard turns it too, and once more.
+  await page.keyboard.press("Alt+KeyP");
+  await expect(composer).toBeVisible();
+  await page.keyboard.press("Alt+KeyP");
+  await expect(cards).toHaveCount(2);
+  await expect(page.getByText("Not part of the demo")).toHaveCount(0);
+});
+
+test("a tile is moved and resized, with the pointer and with the keyboard", async ({ page }) => {
+  await open(page, "./pages/");
+  await page
+    .getByTestId("page-card")
+    .filter({ hasText: "House repairs" })
+    .getByRole("button")
+    .first()
+    .click();
+  const table = tile(page, "Quotes for the house");
+  const note = tile(page, "To ask");
+  await expect(table.getByText("Atelier Moreau")).toBeVisible();
+  const [before, noteBefore] = [await left(table), await left(note)];
+  expect(noteBefore).toBeGreaterThan(before);
+
+  await page.getByRole("button", { name: "Arrange" }).click();
+  // By its title, to the left edge: the table goes under it.
+  const head = (await note.getByRole("heading").boundingBox())!;
+  await page.mouse.move(head.x + 10, head.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(before + 60, head.y + 8, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(() => left(note)).toBe(before);
+  await expect.poll(async () => (await top(table)) > (await top(note))).toBe(true);
+
+  // One column to the right with an arrow, and one column wider with Shift.
+  const wide = (await note.boundingBox())!.width;
+  await note.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => left(note)).toBeGreaterThan(before + 40);
+  await page.keyboard.press("Shift+ArrowRight");
+  await expect.poll(async () => (await note.boundingBox())!.width).toBeGreaterThan(wide + 40);
+  await expect(page.getByRole("status").filter({ hasText: "To ask: column 2" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("button", { name: "Arrange" })).toBeVisible();
+});
+
+test("a page is made, filled, and deleted after a question", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByRole("button", { name: "New page" }).click();
+  const form = page.getByRole("dialog", { name: "New page" });
+  await form.getByRole("button", { name: /^Empty/ }).click();
+  await form.getByLabel("Name").fill("Trip");
+  await form.getByRole("button", { name: "Create the page" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Trip" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Add a tile" }).click();
+  const list = page.getByRole("dialog", { name: "Add a tile" });
+  await list.getByRole("searchbox").fill("text you write");
+  await list.getByRole("button", { name: /^Note/ }).click();
+  const note = page.getByRole("dialog", { name: "Note" });
+  await note.getByLabel("Text").fill("Tickets **before Friday**");
+  await note.getByRole("button", { name: "Add a tile" }).click();
+  await expect(page.getByTestId("page-tile")).toContainText("Tickets before Friday");
+
+  // What a page needs once is not offered twice.
+  await page.getByRole("button", { name: "Add a tile" }).click();
+  await list.getByRole("button", { name: /^Tasks/ }).click();
+  await expect(page.getByTestId("page-tile")).toHaveCount(2);
+  await page.getByRole("button", { name: "Add a tile" }).click();
+  await expect(list.getByRole("button", { name: /^Note/ })).toBeVisible();
+  await expect(list.getByRole("button", { name: /^Tasks/ })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("button", { name: "All your pages" }).click();
+  const card = page.getByTestId("page-card").filter({ hasText: "Trip" });
+  await card.getByRole("button", { name: /Change or delete/ }).click();
+  await page.getByRole("menuitem", { name: "Delete the page" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(card).toHaveCount(0);
+});
+
+test("on a phone, tiles are one under the other and arrows change their order", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "./pages/");
+  await page
+    .getByTestId("page-card")
+    .filter({ hasText: "House repairs" })
+    .getByRole("button")
+    .first()
+    .click();
+  const table = tile(page, "Quotes for the house");
+  const note = tile(page, "To ask");
+  await expect(table).toBeVisible();
+  expect(await left(table)).toBe(await left(note));
+  expect(await top(table)).toBeLessThan(await top(note));
+  await page.getByRole("button", { name: "Arrange" }).click();
+  await page.getByRole("button", { name: "Move “To ask” up" }).click();
+  await expect.poll(async () => (await top(note)) < (await top(table))).toBe(true);
+  // Nothing goes past the edge.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

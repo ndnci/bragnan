@@ -66,6 +66,7 @@ pub mod oidc;
 pub mod openai;
 pub mod outgoing;
 pub mod packs;
+pub mod pages;
 pub mod pairing;
 pub mod passkeys;
 pub mod platform;

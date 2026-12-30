@@ -357,6 +357,7 @@ outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotio
 link_previews|on|||Previews of links|A link in an answer shows the title, the picture and the icon of its page, read by the server
 import_assistant|on|||Moving in with the help of the assistant|Bragnan looks at what comes from the old assistant, over SSH too, and finishes the work
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
+pages|on|||Pages|Pages people arrange as they like with answers, tables, apps, notes and what their day holds
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
