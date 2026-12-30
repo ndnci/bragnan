@@ -2780,7 +2780,7 @@
       "everyRun": "Autoriser à chaque exécution",
       "everyRunAbout": "Autorise cette action dans cette automatisation seulement, quoi qu’elle en fasse : {action}. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
       "everyAutomation": "Autoriser dans toutes mes automatisations",
-      "everyAutomationAbout": "Autorise cette action dans toutes vos automatisations, même celles à venir, quoi qu’elles en fassent : {action}. Dans vos propres demandes, Bragnan demande toujours. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
+      "everyAutomationAbout": "Autorise cette action dans toutes vos automatisations, même celles à venir, quoi qu’elles en fassent : {action}. Dans vos propres demandes, Bragnan demande toujours. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
       "longer": {
         "label": "Autoriser pour plus longtemps",
         "once": "Cette fois",

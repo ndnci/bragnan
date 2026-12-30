@@ -2291,7 +2291,7 @@
       "from": "Demandé par votre automatisation « {name} ». Elle redemandera à chaque exécution, sauf si vous l’autorisez pour toutes.",
       "everyRun": "Autoriser à chaque exécution",
       "everyAutomation": "Autoriser dans toutes mes automatisations",
-      "everyAutomationAbout": "Autorise cette action dans toutes vos automatisations, même celles à venir, quoi qu’elles en fassent : {action}. Dans vos propres demandes, Bragnan demande toujours. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
+      "everyAutomationAbout": "Autorise cette action dans toutes vos automatisations, même celles à venir, quoi qu’elles en fassent : {action}. Dans vos propres demandes, Bragnan demande toujours. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
       "everyRunAbout": "Autorise cette action dans cette automatisation seulement, quoi qu’elle en fasse : {action}. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette demande a lu du contenu provenant de l’extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu’elle a lu. Une adresse peut transporter des données vers l’extérieur.",
