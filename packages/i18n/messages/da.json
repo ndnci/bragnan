@@ -2238,6 +2238,8 @@
       "browser_over": "Siden beder ikke længere om en fil. Tryk på dens knap igen.",
       "not_of_the_space": "Vælg filer fra dette rum: alle dets medlemmer skal kunne åbne dem.",
       "not_here": "Et delt rum har ingen egen model.",
+      "sign_in": "Denne tjeneste vil have, at du logger ind på dens egen side, før din assistent kan bruge den.",
+      "authorize_url": "Indtast adressen på loginsiden (https://).",
       "goal_under_way": "Denne samtale har allerede et mål i gang.",
       "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
       "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et."

@@ -2238,6 +2238,8 @@
       "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın.",
       "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
       "not_here": "Paylaşılan məkanın öz modeli yoxdur.",
+      "sign_in": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
+      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
       "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."

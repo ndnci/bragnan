@@ -2238,6 +2238,8 @@
       "browser_over": "A página já não pede um ficheiro. Prima o respetivo botão novamente.",
       "not_of_the_space": "Escolha ficheiros deste espaço: todos os seus membros têm de conseguir abri-los.",
       "not_here": "Um espaço partilhado não tem modelo próprio.",
+      "sign_in": "Este serviço pede que inicie sessão na página dele antes de o seu assistente o poder usar.",
+      "authorize_url": "Introduza o endereço da página de início de sessão (https://).",
       "goal_under_way": "Esta conversa já tem uma meta em curso.",
       "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
       "goals_full": "{$goalsOpen} metas já estão em andamento. Aguarde o término de uma ou desista de uma."

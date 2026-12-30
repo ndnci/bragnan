@@ -6,6 +6,33 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Goals
+- **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
+  after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
+  ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
+- After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
+
+### Vault
+- **Add your own fields to an item**, under the name you choose: a client secret beside a client ID, the customer number of your bank. One item is enough where it took
+  two. Your assistant can use them without seeing them, in a call, in a header of an API or on a sign-in page.
+- **Duplicate an item**: a new one opens filled in from it, you change what differs, and save.
+- **Imports keep the custom fields** of Bitwarden, 1Password and Proton Pass, which were left out until now. Exports write them too.
+- Changing the key of an API no longer erases what you had written beside it in the vault.
+
+## 0.29.1 — 2026-12-30
+
+### What waits for you
+- **Allow in all my automations**: allow an action in every automation, those to come included. In your own requests, Bragnan still asks.
+
+### Setting up other services
+- **Your assistant knows the address of your Bragnan.** When another service asks for the address of your app or where to come back after a sign-in, it gives
+  yours. It used to give the site of the project.
+- **Sign in on the page of a service** to connect its API. X is ready-made: register an app there once, paste its ID and its secret, press "Save and sign in".
+  Bragnan renews the access by itself. Your assistant no longer writes such a sign-in link by hand, which could not work. Any other service of this kind (OAuth 2) can be described by hand.
+  ([Connect an API](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+
+## 0.29.0 — 2026-12-30
+
 ### Your home screen
 - **The answer stays in sight while it is written**: in a thread and on a phone, what Bragnan did on the way folds by itself, and opens with a press. Older
   messages that are read above it no longer push it off the screen.
@@ -31,7 +58,6 @@ its Conventional Commits.
   page.
 - **Allow at every run**: allow an action in one automation for good, and nowhere else. "Until this request ends" was for one run, so the same question came back every
   morning. The button is on the card, in the inbox, on the phone and in the terminal.
-- **Allow in all my automations**: the same for every automation, those to come included. In your own requests, Bragnan still asks.
 - **Fewer reminders**: what waits is said again in one message, even when it was asked an hour apart.
 - **A choice in the arrow of "Allow" is no longer lost in the inbox.** Pressing it could close the inbox without answering, unless the click was very short.
 
@@ -41,29 +67,9 @@ its Conventional Commits.
   ([Podman](https://github.com/ndnci/bragnan/blob/main/docs/operations/podman.md))
 - **A program that starts too many others** is said to have been stopped. Under gVisor, Bragnan said that the sandbox itself had failed.
 
-### Goals
-- **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
-  after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
-  ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
-- After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
-
-### Vault
-- **Add your own fields to an item**, under the name you choose: a client secret beside a client ID, the customer number of your bank. One item is enough where it took
-  two. Your assistant can use them without seeing them, in a call, in a header of an API or on a sign-in page.
-- **Duplicate an item**: a new one opens filled in from it, you change what differs, and save.
-- **Imports keep the custom fields** of Bitwarden, 1Password and Proton Pass, which were left out until now. Exports write them too.
-- Changing the key of an API no longer erases what you had written beside it in the vault.
-
 ### Administration
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.
-
-### Setting up other services
-- **Your assistant knows the address of your Bragnan.** When another service asks for the address of your app or where to come back after a sign-in, it gives
-  yours. It used to give the site of the project.
-- **Sign in on the page of a service** to connect its API. X is ready-made: register an app there once, paste its ID and its secret, press "Save and sign in".
-  Bragnan renews the access by itself. Your assistant no longer writes such a sign-in link by hand, which could not work. Any other service of this kind (OAuth 2) can be described by hand.
-  ([Connect an API](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
 
 ## 0.28.0 — 2026-12-30
 

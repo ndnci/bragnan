@@ -2238,6 +2238,8 @@
       "browser_over": "La page ne demande plus de fichier. Appuyez à nouveau sur son bouton.",
       "not_of_the_space": "Choisissez des fichiers de cet espace : tous ses membres doivent pouvoir les ouvrir.",
       "not_here": "Un espace partagé n’a pas de modèle propre.",
+      "sign_in": "Ce service vous demande de vous connecter sur sa page avant que votre assistant puisse l’utiliser.",
+      "authorize_url": "Saisissez l’adresse de la page de connexion (https://).",
       "goal_under_way": "Cette conversation a déjà un objectif en cours.",
       "goal_private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
       "goals_full": "{$goalsOpen} objectifs sont déjà en cours. Attendez la fin de l’un d’eux, ou abandonnez-en un."

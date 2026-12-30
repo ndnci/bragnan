@@ -2238,6 +2238,8 @@
       "browser_over": "Sivu ei enää pyydä tiedostoa. Paina sen painiketta uudelleen.",
       "not_of_the_space": "Valitse tämän tilan tiedostoja: kaikkien sen jäsenten on voitava avata ne.",
       "not_here": "Jaetulla tilalla ei ole omaa mallia.",
+      "sign_in": "Tämä palvelu vaatii sinua kirjautumaan omalla sivullaan, ennen kuin avustajasi voi käyttää sitä.",
+      "authorize_url": "Anna kirjautumissivun osoite (https://).",
       "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
       "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
       "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä."
