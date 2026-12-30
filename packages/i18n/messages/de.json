@@ -4838,7 +4838,8 @@
         "feature_settled": "Deine Anfrage für eine Funktion",
         "domain_failing": "Problem mit einer Domain",
         "setting_request": "Einstellung angefragt",
-        "setting_settled": "Deine Anfrage für eine Einstellung"
+        "setting_settled": "Deine Anfrage für eine Einstellung",
+        "domain_former": "Alte Adresse wird noch verwendet"
       },
       "apps": {
         "request": "Gewünschte App oder Skill",
@@ -5116,7 +5117,7 @@
       "monthly": "{interval, plural, one {Jeden Monat} other {Alle # Monate}} am {day}. um {time}",
       "custom": "Zeitplan {rule}",
       "once": "Einmal",
-      "webhook": "Über einen signierten Webhook",
+      "webhook": "Wenn ein Dienst anruft (Webhook)",
       "manual": "Manuell",
       "minutes": "{count, plural, one {Jede Minute} other {Alle # Minuten}}",
       "service": "Wenn „{event}“ in {service} passiert",
@@ -5194,20 +5195,80 @@
       "taskTitle": "Erste Aufgabe: „{title}“"
     },
     "webhook": {
-      "intro": "Ein externes System startet diese Automation mit einer signierten HTTP-Anfrage. Lege das Geheimnis nach dem Speichern an.",
-      "title": "Webhook-Geheimnis",
-      "noSecret": "Noch kein Geheimnis: Zustellungen werden abgelehnt.",
-      "hasSecret": "Ein Geheimnis ist gesetzt. Es wird nie wieder angezeigt.",
+      "intro": "Ein anderer Dienst startet diese Automatisierung, wenn dort etwas passiert: eine Zahlung, ein neues Issue, ein abgeschicktes Formular. Speichere sie zuerst und wähle dann, welcher Dienst anruft.",
+      "title": "Der Dienst, der anruft",
+      "noSecret": "Noch kein Geheimnis: Anrufe werden abgelehnt.",
       "create": "Geheimnis anlegen",
-      "rotate": "Geheimnis erneuern",
-      "rotateConfirm": "Das aktuelle Geheimnis funktioniert sofort nicht mehr. Fortfahren?",
+      "rotate": "Geheimnis ersetzen",
+      "rotateConfirm": "Was der Dienst jetzt hat, funktioniert sofort nicht mehr, bis du ihm das neue gibst. Fortfahren?",
       "shownOnce": "Jetzt kopieren: Es wird nicht erneut angezeigt",
-      "url": "URL",
+      "url": "Adresse",
       "secret": "Geheimnis",
       "howTo": "Sende den Inhalt per POST mit X-Bragnan-Timestamp (Unix-Sekunden) und X-Bragnan-Signature: v1='<hexadezimaler HMAC-SHA256 von „timestamp.inhalt“ mit dem Geheimnis>'.",
       "copy": "{what} kopieren",
       "copyShort": "Kopieren",
-      "copied": "Kopiert"
+      "copied": "Kopiert",
+      "help": "Er sendet, was passiert ist, an eine Adresse dieses Bragnan und beweist, dass der Anruf von ihm kommt.",
+      "who": "Welcher Dienst ruft an?",
+      "whoPlaceholder": "Dienst auswählen",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standard Webhooks",
+        "address": "Ein anderer Dienst, ohne Signatur",
+        "bragnan": "Ein eigenes Programm"
+      },
+      "schemesHint": {
+        "github": "Pushes, Issues, Releases… eines Repositorys oder einer Organisation, von GitHub signiert.",
+        "stripe": "Zahlungen, Abonnements, Rechnungen… von Stripe signiert.",
+        "standard": "Dienste, die diesem gemeinsamen Standard folgen oder über Svix senden.",
+        "address": "Für alles, was nur eine Adresse verlangt: ein Formular, ein vernetztes Zuhause, ein Monitor. Die Adresse selbst ist das Geheimnis.",
+        "bragnan": "Ein Skript oder eine App, die du schreibst und die jeden Anruf mit einem Geheimnis signiert."
+      },
+      "steps": {
+        "github": "Erstelle das Geheimnis hier. Öffne dann in GitHub Settings, Webhooks, Add webhook: Füge die Adresse und das Geheimnis ein und wähle application/json als Inhaltstyp.",
+        "stripe": "Füge im Stripe-Dashboard einen Endpunkt (ein Event-Ziel) mit dieser Adresse hinzu und wähle seine Ereignisse. Stripe zeigt dann ein Signaturgeheimnis an, das mit whsec_ beginnt: Füge es hier ein.",
+        "standard": "Gib diese Adresse dem Dienst. Er zeigt dann ein Signaturgeheimnis an, das meist mit whsec_ beginnt: Füge es hier ein.",
+        "address": "Erstelle die Adresse und füge sie dann im Dienst in das Feld namens Webhook oder URL ein.",
+        "bragnan": "Erstelle das Geheimnis und signiere dann jeden Anruf deines Programms damit."
+      },
+      "addressLessSafe": "Weniger sicher als eine Signatur: Wer diese Adresse liest, kann die Automatisierung starten. Gib sie nur diesem Dienst und erstelle eine andere, falls sie gesehen wurde.",
+      "given": "Vom Dienst übergebenes Geheimnis",
+      "givenWrong": "Das sieht nicht nach dem Geheimnis dieses Dienstes aus. Kopiere es noch einmal vollständig.",
+      "save": "Geheimnis speichern",
+      "saved": "Das Geheimnis ist gespeichert. Der nächste Anruf wird damit geprüft.",
+      "createAddress": "Adresse erstellen",
+      "newAddress": "Andere Adresse erstellen",
+      "tryBody": "Was er senden würde (optional)",
+      "try": "Ausprobieren",
+      "tried": "Es startet innerhalb einer Minute, als hätte der Dienst angerufen.",
+      "calls": "Letzte Anrufe",
+      "noCalls": "Noch nichts angekommen. Probiere es hier aus oder sende einen Test vom Dienst.",
+      "otherHost": "Es kam über {host}, eine andere Adresse dieses Bragnan. Es funktioniert, aber gib dem Dienst die Adresse oben.",
+      "outcomes": {
+        "started": "Gestartet",
+        "ping": "Adresse geprüft",
+        "test": "Test",
+        "repeated": "Bereits empfangen",
+        "unsigned": "Abgelehnt: nicht signiert",
+        "signature": "Abgelehnt: falsches Geheimnis",
+        "late": "Abgelehnt: falsche Zeit",
+        "too_large": "Abgelehnt: zu groß",
+        "too_many": "Abgelehnt: zu viele",
+        "paused": "Abgelehnt: pausiert"
+      },
+      "outcomesInfo": {
+        "started": "Der Aufruf wurde angenommen und hat die Automatisierung gestartet.",
+        "ping": "Der Dienst hat nur geprüft, ob die Adresse funktioniert: Es wurde nichts gestartet.",
+        "test": "Du hast es von hier aus versucht.",
+        "repeated": "Der Dienst hat dasselbe noch einmal gesendet: Es wurde nichts doppelt gestartet.",
+        "unsigned": "Nichts im Aufruf beweist, woher er kommt. Prüfe, ob der oben gewählte Dienst der richtige ist und ob ihm das Geheimnis gegeben wurde.",
+        "signature": "Der Aufruf erfolgte mit einem anderen Geheimnis. Kopiere das Geheimnis erneut oder ersetze es auf beiden Seiten.",
+        "late": "Der Aufruf nennt eine Zeit, die mehr als {$webhookMinutes} Minuten von der Uhr dieses Servers abweicht. Prüfe die Uhrzeit auf beiden.",
+        "too_large": "Der Aufruf ist größer als {$webhookKb} KB. Wähle im Dienst weniger Ereignisse oder weniger Details.",
+        "too_many": "Eine Automatisierung startet per Webhook höchstens {$runsPerHour} Mal pro Stunde. Wähle im Dienst weniger Ereignisse.",
+        "paused": "Die Automatisierung ist pausiert. Setze sie fort, um wieder Aufrufe anzunehmen."
+      }
     },
     "signIns": {
       "title": "Anmeldungen, die sie verwenden darf",
@@ -12792,10 +12853,7 @@
     "main": {
       "title": "{domain} zur Hauptdomain machen",
       "intro": "{domain} wird die Adresse dieses Bragnan, statt {main}.",
-      "passkeys": "Passkeys gehören zu einer Domain: Alle melden sich einmal mit Passwort oder auf andere Weise an und fügen dann erneut einen Passkey hinzu.",
-      "signIn": "Anmelde-Apps, die bei Google, Microsoft, Dropbox oder einem Single-Sign-on-Anbieter registriert sind, brauchen diese neue Rücksprungadresse:",
-      "webhooks": "Adressen, die anderen Diensten gegeben wurden (Webhooks, E-Mail-Anbieter), wechseln zur neuen Domain.",
-      "former": "{main} bleibt eine verifizierte Domain und leitet ihre Besucher zur neuen weiter, damit alte Links funktionieren.",
+      "former": "Behalte {main}: Es bleibt hier als verifizierte Domain. Es leitet Besucher an die neue Adresse weiter, und Bragnan antwortet weiterhin den Diensten und Geräten, die es aufrufen. Nach der Änderung zeigt dieser Bildschirm, welche es noch tun.",
       "confirmTitle": "{domain} zur Hauptdomain machen?",
       "confirm": "Zur Hauptdomain machen",
       "platformStarted": "{platform} startet Bragnan unter {domain} neu. Melde dich dort in ein paar Minuten an.",
@@ -12809,6 +12867,91 @@
       "password": "Dein Passwort",
       "passwordWhy": "Das Ändern der Adresse startet Bragnan neu: Dein Passwort wird erneut abgefragt.",
       "start": "Zur Hauptdomain machen"
+    },
+    "moves": {
+      "title": "Was {domain} noch kennt",
+      "intro": "{main} ist jetzt die Hauptdomain. {domain} funktioniert noch, sodass nichts verloren geht, während du die Adressen unten änderst.",
+      "keep": "Behalte {domain}, solange etwas es aufruft, und verlängere es: Wer es nach dir kauft, würde erhalten, was noch dorthin gesendet wird.",
+      "by": {
+        "administrator": "Bei jedem Dienst zu ändern",
+        "people": "Von jeder Person zu erledigen",
+        "itself": "Bragnan erledigt es von selbst"
+      },
+      "called": "Verwendet die alte Adresse",
+      "calledInfo": "Es kam zuletzt über {domain}, {when}. Gib ihm die neue Adresse.",
+      "openPage": "{name} öffnen",
+      "chat": "Ersetze in den Einstellungen der App bei {name} die Adresse, die die Nachrichten empfängt.",
+      "chatItself": "Bragnan gibt {name} die neue Adresse, wenn es neu startet.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Personen mit einem Passkey und ohne Passwort",
+          "text": "{count, plural, one {# Person meldet sich} other {# Personen melden sich}} nur mit einem Passkey an, und ein Passkey funktioniert auf einer Domain. Vor der Änderung haben sie ein Passwort oder eine andere Anmeldemethode eingerichtet, sonst können sie sich nicht wieder anmelden."
+        },
+        "passkeys": {
+          "name": "Passkeys",
+          "text": "Ein Passkey funktioniert auf einer Domain. {count, plural, one {# Person meldet sich} other {# Personen melden sich}} einmal mit ihrem Passwort oder einer anderen Methode an; danach muss erneut ein Passkey hinzugefügt werden."
+        },
+        "oidc": {
+          "name": "Single Sign-on (OpenID Connect)",
+          "text": "Füge diese Rückkehradresse vor der Änderung beim Anmeldeanbieter hinzu, sonst können sich Personen nicht auf diese Weise anmelden."
+        },
+        "saml": {
+          "name": "Single Sign-on (SAML)",
+          "text": "Gib dem Anmeldeanbieter die neue Beschreibung von Bragnan oder seine neue Antwortadresse."
+        },
+        "scim": {
+          "name": "Unternehmensverzeichnis",
+          "text": "Ersetze die Adresse, an die das Verzeichnis seine Personen und Gruppen sendet."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Füge diese Rückkehradresse dem OAuth-Client in der Google Cloud Console hinzu. Bereits verbundene Konten funktionieren weiter."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Füge diese Rückkehradresse der App-Registrierung in Microsoft Entra hinzu. Bereits verbundene Konten funktionieren weiter."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Füge diese Rückkehradresse der App in der Dropbox-Konsole hinzu. Bereits verbundene Konten funktionieren weiter."
+        },
+        "github_sign_in": {
+          "name": "Verbinden eines GitHub-Kontos",
+          "text": "Ersetze in den Einstellungen der GitHub-App die Rückkehradresse und die Einrichtungsadresse."
+        },
+        "github": {
+          "name": "Was auf GitHub passiert",
+          "text": "GitHub sendet seine Ereignisse an die neue Adresse. Bragnan ändert sie bei GitHub; falls es nicht möglich war, wird hier die Adresse angezeigt, die in den Einstellungen der App eingetragen werden muss."
+        },
+        "mail": {
+          "name": "Eingehende E-Mails",
+          "text": "Ersetze beim Dienst, der die E-Mails deiner Domain überträgt, den Anfang der Adresse, die eingehende Nachrichten empfängt."
+        },
+        "hooks": {
+          "name": "Automatisierungen, die ein Dienst startet",
+          "text": "{count, plural, one {# Automatisierung hat} other {# Automatisierungen haben}} eine Adresse, die einem anderen Dienst gegeben wurde. Jede Person findet die neue an der Automatisierung und gibt sie dem Dienst."
+        },
+        "banks": {
+          "name": "Bankkonten",
+          "text": "{count, plural, one {# Person verwendet} other {# Personen verwenden}} einen eigenen Schlüssel beim Bankdienst: Dort fügen sie diese Rückkehradresse hinzu, bevor sie erneut eine Bank verbinden."
+        },
+        "programs": {
+          "name": "Programme, die einen Schlüssel verwenden",
+          "text": "{count, plural, one {# Schlüssel ist} other {# Schlüssel sind}} in Verwendung. Ersetze den Anfang der Adresse in den Programmen, die sie verwenden."
+        },
+        "devices": {
+          "name": "Telefone, Computer und Erweiterungen",
+          "text": "{count, plural, one {# Gerät ist} other {# Geräte sind}} angemeldet. Computer folgen der neuen Adresse von selbst; Telefone und Browsererweiterungen bieten sie an, und die Person nimmt sie an."
+        }
+      },
+      "settle": {
+        "button": "Alles ist geändert",
+        "title": "Ist alles geändert?",
+        "message": "Diese Liste verschwindet. {domain} bleibt, und die Liste kommt zurück, wenn etwas sie wieder aufruft.",
+        "late": "{count, plural, one {# Sache kam noch} other {# Sachen kamen noch}} über {domain}. Die Liste verschwindet und kommt zurück, wenn etwas sie das nächste Mal aufruft.",
+        "confirm": "Alles ist geändert",
+        "done": "Notiert. Die alte Domain funktioniert noch."
+      }
     }
   },
   "github": {
@@ -16944,7 +17087,8 @@
       "check": "Prüft jetzt, ob die Domain hierher führt, ohne auf die nächste automatische Prüfung zu warten.",
       "platform": "Bittet die Plattform, die Bragnan betreibt, auch unter dieser Adresse mit ihrem Zertifikat zu antworten.",
       "mail": "E-Mail-Adressen können dann mit dieser Domain enden. Der nächste Bildschirm zeigt, was dafür hinzugefügt werden muss.",
-      "main": "Diese Domain wird zur Adresse dieses Bragnan, die in seinen Links und E-Mails verwendet wird. Was sich ändert, wird zuerst angezeigt."
+      "main": "Diese Domain wird zur Adresse dieses Bragnan, die in seinen Links und E-Mails verwendet wird. Was sich ändert, wird zuerst angezeigt.",
+      "settled": "Legt diese Liste beiseite, sobald die Dienste und Personen die neue Adresse haben. Sie kommt von selbst zurück, wenn etwas noch die alte verwendet."
     },
     "storage": {
       "test": "Schreibt, liest und löscht dort eine kleine Datei, um zu sehen, ob alles funktioniert.",
@@ -16973,8 +17117,9 @@
       "save": "Speichert eine Kopie der Werkstatt im aktuellen Zustand, um später darauf zurückzukommen."
     },
     "secret": {
-      "create": "Erstellt das Geheimnis, das der andere Dienst seinen Aufrufen hinzufügt, um zu beweisen, dass sie von ihm stammen. Es wird einmal angezeigt.",
-      "rotate": "Erstellt ein neues Geheimnis. Der Dienst, der diese Automatisierung aufruft, muss es erhalten: Das alte funktioniert nicht mehr."
+      "create": "Erzeugt das Geheimnis, das beweist, woher die Aufrufe kommen. Es wird einmal angezeigt.",
+      "rotate": "Erstellt ein neues Geheimnis. Der Dienst, der diese Automatisierung aufruft, muss es erhalten: Das alte funktioniert nicht mehr.",
+      "save": "Bragnan prüft jeden Aufruf damit. Es wird verschlüsselt aufbewahrt und nie wieder angezeigt."
     },
     "repair": "Bragnan findet heraus, warum dieser Lauf fehlgeschlagen ist, und schlägt eine Reparatur vor. Du gibst jede Änderung frei.",
     "antivirus": "Dateien werden von einem Antivirusprogramm geprüft, das du bereits hast, auf diesem Server oder einem anderen.",
@@ -17059,7 +17204,8 @@
       "upload": "Das Bild geht in deine Dateien und dann auf diese Seite.",
       "askNew": "Leert dieses Widget für ein anderes Thema. Die Unterhaltung bleibt in deinen Anfragen.",
       "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat."
-    }
+    },
+    "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis."
   },
   "asGoal": {
     "title": "Ziel",

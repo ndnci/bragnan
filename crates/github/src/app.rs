@@ -557,7 +557,7 @@ pub async fn keep_hook(pool: &sqlx::PgPool, env: &Envelope, settings: &Settings)
             http::patch(),
             "/app/hook/config",
             Auth::Bearer(&jwt),
-            Some(json!({ "url": url })),
+            Some(&json!({ "url": url })),
         )
         .await?
         .checked()

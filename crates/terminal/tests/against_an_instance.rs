@@ -398,6 +398,7 @@ async fn it_follows_a_former_address_that_only_sends_elsewhere() {
     // The tokens are still good: only the answer to what is asked says that the address changed.
     let mut kept: Value = serde_json::from_slice(&std::fs::read(&session).unwrap()).unwrap();
     kept["url"] = json!(old);
+    kept["token"] = json!("second");
     kept["expires_at"] = json!("2100-01-01T00:00:00Z");
     std::fs::write(&session, kept.to_string()).unwrap();
     let (code, _, err) = said(&home.run(&["ask", "Hello"], "").await);

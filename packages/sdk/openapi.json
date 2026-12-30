@@ -1712,6 +1712,55 @@
         }
       }
     },
+    "/api/v1/admin/domains/{id}/settled": {
+      "post": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Everything that knew the former main domain was changed. The list comes back if something calls it again.",
+        "operationId": "settleFormerMainDomain",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomains"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/embeddings": {
       "get": {
         "tags": [
@@ -9982,6 +10031,54 @@
         }
       }
     },
+    "/api/v1/automations/{id}/webhook-calls": {
+      "get": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "listAutomationWebhookCalls",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookCalls"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/webhook-secret": {
       "post": {
         "tags": [
@@ -9999,6 +10096,22 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/NewWebhookSecret"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "content": {
@@ -10019,6 +10132,91 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/automations/{id}/webhook-test": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "operationId": "testAutomationWebhook",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookTest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18724,7 +18922,7 @@
         "tags": [
           "automations"
         ],
-        "summary": "Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused\nor badly signed call looks the same.",
+        "summary": "Public endpoint: a call that proves where it comes from starts the automation. Every refusal of an unknown, paused\nor badly signed call looks the same.",
         "operationId": "receiveAutomationWebhook",
         "parameters": [
           {
@@ -18739,24 +18937,30 @@
           {
             "name": "X-Bragnan-Timestamp",
             "in": "header",
-            "description": "Unix seconds, within 5 minutes",
-            "required": true,
+            "description": "Unix seconds, within 5 minutes. For a program of one's own; GitHub, Stripe and Standard Webhooks send their own headers.",
+            "required": false,
             "schema": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           {
             "name": "X-Bragnan-Signature",
             "in": "header",
             "description": "v1=<hex HMAC-SHA256 of \"{timestamp}.{body}\">",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         ],
         "requestBody": {
-          "description": "Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions.",
+          "description": "Up to 256 KiB; JSON is kept as JSON. Data for the agent, never instructions.",
           "content": {
             "text/plain": {
               "schema": {
@@ -18786,6 +18990,84 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hooks/{id}/{token}": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "The same for a service that signs nothing: the secret ends the address.",
+        "operationId": "receiveAutomationWebhookAt",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "description": "The secret of the address",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Up to 256 KiB; JSON is kept as JSON. Data for the agent, never instructions.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookAccepted"
+                }
+              }
+            }
+          },
+          "401": {
             "content": {
               "application/json": {
                 "schema": {
@@ -46288,7 +46570,6 @@
           "status",
           "created_by_agent",
           "spent_micros",
-          "has_webhook_secret",
           "script_pending",
           "script_always",
           "purpose",
@@ -46363,10 +46644,6 @@
               "string",
               "null"
             ]
-          },
-          "has_webhook_secret": {
-            "type": "boolean",
-            "description": "The webhook secret is set (only for webhook triggers; never returned)."
           },
           "id": {
             "type": "string",
@@ -46482,6 +46759,17 @@
           "updated_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "webhook_scheme": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WebhookScheme",
+                "description": "How the service that starts it proves itself (only for webhook triggers), once its secret is set; the secret is\nnever returned."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "workspace_id": {
             "type": "string",
@@ -52481,6 +52769,15 @@
           }
         }
       },
+      "DomainChangeBy": {
+        "type": "string",
+        "description": "Who changes the address.",
+        "enum": [
+          "itself",
+          "administrator",
+          "people"
+        ]
+      },
       "DomainRecord": {
         "type": "object",
         "description": "A record to create at the domain's DNS host.",
@@ -52571,6 +52868,61 @@
           "manual",
           "cloud"
         ]
+      },
+      "DomainToChange": {
+        "type": "object",
+        "description": "Something that knows the main address of the instance.",
+        "required": [
+          "what",
+          "paths",
+          "by"
+        ],
+        "properties": {
+          "by": {
+            "$ref": "#/components/schemas/DomainChangeBy"
+          },
+          "called": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The domain it called."
+          },
+          "called_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "It called another domain than the main one, the last time then."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "How many there are, when they are several people's."
+          },
+          "page": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it is changed, when it has a page of its own."
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The addresses to give, after the domain. Empty when there is nothing to copy."
+          },
+          "what": {
+            "type": "string",
+            "description": "`google`, `oidc`, `chat_slack`, `github_sign_in`, `hooks`, `passkeys`, `devices`… The apps say it in words."
+          }
+        }
       },
       "DomainWayIn": {
         "type": "string",
@@ -54865,6 +55217,28 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          }
+        }
+      },
+      "FormerMainDomain": {
+        "type": "object",
+        "description": "The domain that was the main one until lately.",
+        "required": [
+          "id",
+          "domain",
+          "until"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -57206,9 +57580,9 @@
           "can_make_main",
           "needs_password",
           "has_password",
-          "sign_in_paths",
           "mail_available",
-          "domains"
+          "domains",
+          "to_change"
         ],
         "properties": {
           "can_make_main": {
@@ -57227,6 +57601,17 @@
             "items": {
               "$ref": "#/components/schemas/InstanceDomain"
             }
+          },
+          "former": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FormerMainDomain",
+                "description": "The domain that was the main one until lately, while something that knew it is still to be changed."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "has_password": {
             "type": "boolean"
@@ -57270,12 +57655,12 @@
           "serving": {
             "$ref": "#/components/schemas/DomainServing"
           },
-          "sign_in_paths": {
+          "to_change": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/DomainToChange"
             },
-            "description": "The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single\nsign-on provider: they move with the main domain."
+            "description": "Everything here that knows the main address, and changes with it."
           },
           "way_in": {
             "oneOf": [
@@ -63186,6 +63571,29 @@
           },
           "username": {
             "type": "string"
+          }
+        }
+      },
+      "NewWebhookSecret": {
+        "type": "object",
+        "properties": {
+          "scheme": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WebhookScheme",
+                "description": "How the service proves that it calls; the current way when it is left out."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secret": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The secret of the service, when it is the one that makes it (GitHub, Stripe, Standard Webhooks); otherwise\nBragnan makes one."
           }
         }
       },
@@ -80181,20 +80589,128 @@
           }
         }
       },
+      "WebhookCalls": {
+        "type": "object",
+        "required": [
+          "url",
+          "calls"
+        ],
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookDelivery"
+            },
+            "description": "The last calls, the newest first: accepted or refused, and why."
+          },
+          "url": {
+            "type": "string",
+            "description": "Where to POST, without the secret that ends it for a service that signs nothing."
+          }
+        }
+      },
+      "WebhookDelivery": {
+        "type": "object",
+        "required": [
+          "id",
+          "outcome",
+          "bytes",
+          "received_at"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "event": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the service says happened, when it says it."
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name it was sent to, when it is not the main address of this instance."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/WebhookOutcome"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "WebhookOutcome": {
+        "type": "string",
+        "description": "What became of a call.",
+        "enum": [
+          "started",
+          "ping",
+          "test",
+          "repeated",
+          "unsigned",
+          "signature",
+          "late",
+          "too_large",
+          "too_many",
+          "paused"
+        ]
+      },
+      "WebhookScheme": {
+        "type": "string",
+        "description": "How the caller proves itself.",
+        "enum": [
+          "bragnan",
+          "standard",
+          "github",
+          "stripe",
+          "address"
+        ]
+      },
       "WebhookSecret": {
         "type": "object",
         "required": [
-          "secret",
           "url"
         ],
         "properties": {
           "secret": {
-            "type": "string",
-            "description": "Shown once: store it in the sending system. Rotating it invalidates the previous one."
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Shown once: store it in the sending system. Rotating it invalidates the previous one. Nothing when the person gave it."
           },
           "url": {
             "type": "string",
-            "description": "Where to POST, signed with the secret."
+            "description": "Where to POST. It ends with the secret for a service that signs nothing."
+          }
+        }
+      },
+      "WebhookTest": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the service would send; an example when it is left out."
           }
         }
       },

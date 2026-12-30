@@ -4838,7 +4838,8 @@
         "feature_settled": "Pyyntösi ominaisuudesta",
         "domain_failing": "Ongelma verkkotunnuksen kanssa",
         "setting_request": "Asetuksen pyyntö",
-        "setting_settled": "Pyyntösi asetuksesta"
+        "setting_settled": "Pyyntösi asetuksesta",
+        "domain_former": "Vanha osoite yhä käytössä"
       },
       "apps": {
         "request": "Sovellusta tai taitoa pyydetty",
@@ -5116,7 +5117,7 @@
       "monthly": "{interval, plural, one {Joka kuukausi} other {Joka # kuukautta}} päivänä {day} kello {time}",
       "custom": "Aikataulu {rule}",
       "once": "Kerran",
-      "webhook": "Allekirjoitetulla webhookilla",
+      "webhook": "Kun palvelu kutsuu (webhook)",
       "manual": "Käsin",
       "minutes": "{count, plural, one {Joka minuutti} other {Joka # minuuttia}}",
       "service": "Kun ”{event}” tapahtuu palvelussa {service}",
@@ -5194,20 +5195,80 @@
       "taskTitle": "Ensimmäinen tehtävä: ”{title}”"
     },
     "webhook": {
-      "intro": "Ulkoinen järjestelmä käynnistää tämän automaation allekirjoitetulla HTTP-pyynnöllä. Luo salaisuus tallennuksen jälkeen.",
-      "title": "Webhook-salaisuus",
-      "noSecret": "Ei salaisuutta vielä: toimitukset hylätään.",
-      "hasSecret": "Salaisuus on asetettu. Sitä ei näytetä enää koskaan uudelleen.",
+      "intro": "Toinen palvelu käynnistää tämän automaation, kun siellä tapahtuu jotain: maksu, uusi ongelma, lähetetty lomake. Tallenna ensin, valitse sitten mikä palvelu kutsuu.",
+      "title": "Palvelu, joka kutsuu",
+      "noSecret": "Ei vielä salaisuutta: kutsut hylätään.",
       "create": "Luo salaisuus",
       "rotate": "Vaihda salaisuus",
-      "rotateConfirm": "Nykyinen salaisuus lakkaa toimimasta heti. Jatketaanko?",
+      "rotateConfirm": "Se, mitä palvelulla on nyt, lakkaa toimimasta heti, kunnes annat sille uuden. Jatketaanko?",
       "shownOnce": "Kopioi se nyt: sitä ei näytetä enää uudelleen",
-      "url": "URL-osoite",
+      "url": "Osoite",
       "secret": "Salaisuus",
       "howTo": "Lähetä POST-pyyntö, jossa on X-Bragnan-Timestamp (Unix-sekunteina) ja X-Bragnan-Signature: v1='<hex-HMAC-SHA256 ”timestamp.body” -arvo salaisuudella>'.",
       "copy": "Kopioi {what}",
       "copyShort": "Kopioi",
-      "copied": "Kopioitu"
+      "copied": "Kopioitu",
+      "help": "Se lähettää tapahtuman tämän Bragnan osoitteeseen ja todistaa, että kutsu tulee siltä.",
+      "who": "Mikä palvelu kutsuu?",
+      "whoPlaceholder": "Valitse palvelu",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standard Webhooks",
+        "address": "Toinen palvelu, ilman allekirjoitusta",
+        "bragnan": "Oma ohjelmasi"
+      },
+      "schemesHint": {
+        "github": "Pushit, ongelmat, julkaisut… tietovarastosta tai organisaatiosta, GitHubin allekirjoittamina.",
+        "stripe": "Maksut, tilaukset, laskut… Stripen allekirjoittamina.",
+        "standard": "Palvelut, jotka noudattavat tätä yhteistä standardia tai lähettävät Svixin kautta.",
+        "address": "Sille, joka pyytää vain osoitetta: lomake, älykoti, valvontalaite. Osoite itsessään on salaisuus.",
+        "bragnan": "Kirjoittamasi skripti tai sovellus, joka allekirjoittaa jokaisen kutsun salaisuudella."
+      },
+      "steps": {
+        "github": "Luo salaisuus tässä. Avaa sitten GitHubissa Settings, Webhooks, Add webhook: liitä osoite ja salaisuus ja valitse sisältötyypiksi application/json.",
+        "stripe": "Lisää Stripen hallintapaneelissa päätepiste (tapahtumakohde) tällä osoitteella ja valitse sen tapahtumat. Stripe näyttää sitten allekirjoitussalaisuuden, joka alkaa whsec_: liitä se tähän.",
+        "standard": "Anna tämä osoite palvelulle. Se näyttää sitten allekirjoitussalaisuuden, joka useimmiten alkaa whsec_: liitä se tähän.",
+        "address": "Luo osoite ja liitä se sitten palvelun kenttään, jonka nimi on webhook tai URL.",
+        "bragnan": "Luo salaisuus ja allekirjoita sitten jokainen ohjelmasi kutsu sillä."
+      },
+      "addressLessSafe": "Vähemmän turvallinen kuin allekirjoitus: kuka tahansa tämän osoitteen lukenut voi käynnistää automaation. Anna se vain tälle palvelulle ja tee uusi, jos se on nähty.",
+      "given": "Palvelun antama salaisuus",
+      "givenWrong": "Tämä ei näytä tämän palvelun salaisuudelta. Kopioi se uudelleen kokonaan.",
+      "save": "Tallenna salaisuus",
+      "saved": "Salaisuus on tallennettu. Seuraava kutsu tarkistetaan sillä.",
+      "createAddress": "Luo osoite",
+      "newAddress": "Tee toinen osoite",
+      "tryBody": "Mitä se lähettäisi (valinnainen)",
+      "try": "Kokeile",
+      "tried": "Se käynnistyy minuutin kuluessa, ikään kuin palvelu olisi kutsunut.",
+      "calls": "Viimeisimmät kutsut",
+      "noCalls": "Mitään ei ole vielä saapunut. Kokeile tässä tai lähetä testi palvelusta.",
+      "otherHost": "Se tuli kautta {host}, joka on tämän Bragnan toinen osoite. Se toimii, mutta anna palvelulle yllä oleva osoite.",
+      "outcomes": {
+        "started": "Käynnistetty",
+        "ping": "Osoite tarkistettu",
+        "test": "Testi",
+        "repeated": "Jo vastaanotettu",
+        "unsigned": "Hylätty: ei allekirjoitettu",
+        "signature": "Hylätty: väärä salaisuus",
+        "late": "Hylätty: väärä aika",
+        "too_large": "Hylätty: liian suuri",
+        "too_many": "Hylätty: liian monta",
+        "paused": "Hylätty: keskeytetty"
+      },
+      "outcomesInfo": {
+        "started": "Kutsu hyväksyttiin ja se käynnisti automaation.",
+        "ping": "Palvelu vain tarkisti, että osoite toimii: mitään ei käynnistetty.",
+        "test": "Kokeilit sitä täältä.",
+        "repeated": "Palvelu lähetti saman asian uudelleen: mitään ei käynnistetty kahdesti.",
+        "unsigned": "Mikään kutsussa ei todista, mistä se tulee. Tarkista, että yllä valittu palvelu on oikea ja että sille annettiin salaisuus.",
+        "signature": "Kutsu tehtiin toisella salaisuudella. Kopioi salaisuus uudelleen tai vaihda se molemmilla puolilla.",
+        "late": "Kutsu ilmoittaa ajan, joka poikkeaa yli {$webhookMinutes} minuuttia tämän palvelimen kellosta. Tarkista molempien kellot.",
+        "too_large": "Kutsu on yli {$webhookKb} KB. Valitse palvelussa vähemmän tapahtumia tai vähemmän tietoja.",
+        "too_many": "Automaatio käynnistyy webhookilla enintään {$runsPerHour} kertaa tunnissa. Valitse palvelussa vähemmän tapahtumia.",
+        "paused": "Automaatio on keskeytetty. Jatka sitä, jotta se hyväksyy kutsuja uudelleen."
+      }
     },
     "signIns": {
       "title": "Kirjautumiset, joita se voi käyttää",
@@ -12792,10 +12853,7 @@
     "main": {
       "title": "Tee {domain} pääverkkotunnukseksi",
       "intro": "{domain} tulee tämän Bragnanin osoitteeksi {main} sijaan.",
-      "passkeys": "Pääsykoodit kuuluvat verkkotunnukseen: ihmiset kirjautuvat salasanallaan tai toisella tavalla kerran ja lisäävät pääsykoodin uudelleen.",
-      "signIn": "Googleen, Microsoftiin, Dropboxiin tai kertakirjautumispalveluun rekisteröidyt sisäänkirjautumissovellukset tarvitsevat tämän uuden paluuosoitteen:",
-      "webhooks": "Muille palveluille (webhookit, sähköpostipalvelut) annetut osoitteet vaihtuvat uuteen verkkotunnukseen.",
-      "former": "{main} pysyy vahvistettuna verkkotunnuksena ja lähettää kävijänsä uudelle, joten vanhat linkit toimivat edelleen.",
+      "former": "Pidä {main}: se jää tänne vahvistetuksi verkkotunnukseksi. Se ohjaa kävijät uuteen osoitteeseen, ja Bragnan vastaa edelleen palveluille ja laitteille, jotka kutsuvat sitä. Muutoksen jälkeen tämä näyttö kertoo, mitkä niistä tekevät niin edelleen.",
       "confirmTitle": "Tee {domain} pääverkkotunnukseksi?",
       "confirm": "Tee siitä pääverkkotunnus",
       "platformStarted": "{platform} käynnistää Bragnanin uudelleen osoitteessa {domain}. Kirjaudu sinne muutamassa minuutissa.",
@@ -12809,6 +12867,91 @@
       "password": "Salasanasi",
       "passwordWhy": "Bragnanin osoitteen vaihtaminen käynnistää sen uudelleen: salasanaasi kysytään uudelleen.",
       "start": "Tee siitä pääverkkotunnus"
+    },
+    "moves": {
+      "title": "Mikä vielä tietää {domain}",
+      "intro": "{main} on nyt pääverkkotunnus. {domain} toimii edelleen, joten mitään ei menetetä, kun muutat alla olevat osoitteet.",
+      "keep": "Pidä {domain} niin kauan kuin jokin kutsuu sitä, ja uusi se: se, joka ostaisi sen sinun jälkeesi, saisi sen, mitä sinne lähetetään edelleen.",
+      "by": {
+        "administrator": "Muutettavaksi kussakin palvelussa",
+        "people": "Jokaisen henkilön tehtäväksi",
+        "itself": "Bragnan tekee sen itse"
+      },
+      "called": "Käyttää vanhaa osoitetta",
+      "calledInfo": "Se tuli viimeksi {domain}-osoitteen kautta, {when}. Anna sille uusi osoite.",
+      "openPage": "Avaa {name}",
+      "chat": "Korvaa sovelluksen {name} asetuksissa osoite, joka vastaanottaa viestit.",
+      "chatItself": "Bragnan antaa {name}-sovellukselle uuden osoitteen, kun se käynnistyy uudelleen.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Ihmiset, joilla on pääsyavain eikä salasanaa",
+          "text": "{count, plural, one {# henkilö kirjautuu} other {# henkilöä kirjautuu}} sisään vain pääsyavaimella, ja pääsyavain toimii yhdessä verkkotunnuksessa. Ennen muutosta heidän on asetettava salasana tai toinen tapa kirjautua sisään, tai he eivät pääse takaisin sisään."
+        },
+        "passkeys": {
+          "name": "Pääsyavaimet",
+          "text": "Pääsyavain toimii yhdessä verkkotunnuksessa. {count, plural, one {# henkilö kirjautuu} other {# henkilöä kirjautuu}} sisään salasanallaan tai muulla tavalla kerran ja lisää sitten pääsyavaimen uudelleen."
+        },
+        "oidc": {
+          "name": "Kertakirjautuminen (OpenID Connect)",
+          "text": "Lisää tämä paluuosoite kirjautumispalveluntarjoajalle ennen muutosta, tai ihmiset eivät voi kirjautua sisään sillä tavalla."
+        },
+        "saml": {
+          "name": "Kertakirjautuminen (SAML)",
+          "text": "Anna kirjautumispalveluntarjoajalle Bragnanin uusi kuvaus tai sen uusi vastausosoite."
+        },
+        "scim": {
+          "name": "Yrityshakemisto",
+          "text": "Korvaa osoite, johon hakemisto lähettää ihmisensä ja ryhmänsä."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Lisää tämä paluuosoite OAuth-asiakkaaseen Google Cloud -konsolissa. Jo yhdistetyt tilit toimivat edelleen."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Lisää tämä paluuosoite sovellusrekisteröintiin Microsoft Entrassa. Jo yhdistetyt tilit toimivat edelleen."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Lisää tämä paluuosoite sovellukseen Dropbox-konsolissa. Jo yhdistetyt tilit toimivat edelleen."
+        },
+        "github_sign_in": {
+          "name": "GitHub-tilin yhdistäminen",
+          "text": "Korvaa GitHub-sovelluksen asetuksissa paluuosoite ja asetusosoite."
+        },
+        "github": {
+          "name": "Mitä GitHubissa tapahtuu",
+          "text": "GitHub lähettää tapahtumansa uuteen osoitteeseen. Bragnan muuttaa sen GitHubissa; jos se ei onnistunut, sovelluksen asetuksiin laitettava osoite näytetään tässä."
+        },
+        "mail": {
+          "name": "Saapuva sähköposti",
+          "text": "Korvaa verkkotunnuksesi sähköpostia kuljettavassa palvelussa saapuvat viestit vastaanottavan osoitteen alku."
+        },
+        "hooks": {
+          "name": "Automaatiot, jotka palvelu käynnistää",
+          "text": "{count, plural, one {# automaatiolla on} other {# automaatioilla on}} toiselle palvelulle annettu osoite. Jokainen henkilö löytää uuden automaatiosta ja antaa sen palvelulle."
+        },
+        "banks": {
+          "name": "Pankkitilit",
+          "text": "{count, plural, one {# ihminen käyttää} other {# ihmistä käyttää}} omaa avaintaan pankkipalvelussa: he lisäävät tämän paluuosoitteen sinne ennen pankin yhdistämistä uudelleen."
+        },
+        "programs": {
+          "name": "Ohjelmat, jotka käyttävät avainta",
+          "text": "{count, plural, one {# avain on} other {# avainta on}} käytössä. Korvaa osoitteen alku niitä käyttävissä ohjelmissa."
+        },
+        "devices": {
+          "name": "Puhelimet, tietokoneet ja laajennukset",
+          "text": "{count, plural, one {# laite on} other {# laitetta on}} kirjautuneena sisään. Tietokoneet seuraavat uutta osoitetta itsestään; puhelimet ja selainlaajennukset tarjoavat sitä, ja henkilö hyväksyy sen."
+        }
+      },
+      "settle": {
+        "button": "Kaikki on muutettu",
+        "title": "Onko kaikki muutettu?",
+        "message": "Tämä lista poistuu. {domain} säilyy, ja lista palaa, jos jokin kutsuu sitä uudelleen.",
+        "late": "{count, plural, one {# asia tuli vielä} other {# asiaa tuli vielä}} osoitteen {domain} kautta. Lista poistuu ja palaa seuraavan kerran, kun jokin kutsuu sitä.",
+        "confirm": "Kaikki on muutettu",
+        "done": "Merkitty. Vanha verkkotunnus toimii edelleen."
+      }
     }
   },
   "github": {
@@ -16944,7 +17087,8 @@
       "check": "Tarkistaa nyt, ohjaako verkkotunnus tänne, odottamatta seuraavaa automaattista tarkistusta.",
       "platform": "Pyytää Bragnania ylläpitävää alustaa vastaamaan myös tässä osoitteessa sertifikaatteineen.",
       "mail": "Sähköpostiosoitteet voivat sitten päättyä tähän verkkotunnukseen. Seuraava näyttö näyttää, mitä siihen lisätään.",
-      "main": "Tästä verkkotunnuksesta tulee tämän Bragnanin osoite, se, joka on sen linkeissä ja sähköposteissa. Muutokset näytetään ensin."
+      "main": "Tästä verkkotunnuksesta tulee tämän Bragnanin osoite, se, joka on sen linkeissä ja sähköposteissa. Muutokset näytetään ensin.",
+      "settled": "Poistaa tämän listan, kun palvelut ja ihmiset ovat saaneet uuden osoitteen. Se palaa itsestään, jos jokin käyttää vielä vanhaa."
     },
     "storage": {
       "test": "Kirjoittaa, lukee ja poistaa pienen tiedoston siellä, jotta nähdään, että kaikki toimii.",
@@ -16973,8 +17117,9 @@
       "save": "Tallentaa kopion verstaasta sellaisena kuin se nyt on, jotta voit palata siihen myöhemmin."
     },
     "secret": {
-      "create": "Luo salaisuuden, jonka toinen palvelu liittää kutsuihinsa todistaakseen, että ne tulevat siltä. Se näytetään kerran.",
-      "rotate": "Luo uuden salaisuuden. Palvelulle, joka kutsuu tätä automaatiota, on annettava se: vanha lakkaa toimimasta."
+      "create": "Luo salaisuuden, joka todistaa, mistä kutsut tulevat. Se näytetään kerran.",
+      "rotate": "Luo uuden salaisuuden. Palvelulle, joka kutsuu tätä automaatiota, on annettava se: vanha lakkaa toimimasta.",
+      "save": "Bragnan tarkistaa jokaisen kutsun sillä. Se säilytetään salattuna, eikä sitä näytetä enää uudelleen."
     },
     "repair": "Bragnan selvittää, miksi tämä ajo epäonnistui, ja ehdottaa korjausta. Hyväksyt jokaisen muutoksen.",
     "antivirus": "Tiedostot tarkastetaan virustorjunnalla, joka sinulla jo on, tällä palvelimella tai toisella.",
@@ -17059,7 +17204,8 @@
       "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
       "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
-    }
+    },
+    "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa."
   },
   "asGoal": {
     "title": "Tavoite",

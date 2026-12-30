@@ -453,7 +453,7 @@ async fn start(
     now: OffsetDateTime,
 ) -> Result<Option<Uuid>, Error> {
     let last_hour: i64 = sqlx::query_scalar(
-        "SELECT count(*) FROM automation_runs WHERE automation_id = $1 AND trigger = 'webhook' AND created_at > $2",
+        "SELECT count(*) FROM automation_runs WHERE automation_id = $1 AND trigger = 'webhook' AND scheduled_for > $2",
     )
     .bind(k.automation)
     .bind(now - Duration::hours(1))
@@ -655,6 +655,7 @@ pub async fn deliveries(tx: &mut Tx, automation: Uuid) -> Result<Vec<Delivery>, 
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 

@@ -26,7 +26,7 @@ import {
   type WebhookScheme,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { Explained, GuideLink, InfoBadge } from "../../Explain";
+import { DisabledReason, Explained, GuideLink, InfoBadge } from "../../Explain";
 import { Select } from "../../Select";
 import { ListSkeleton, useNotify } from "../ui";
 
@@ -137,7 +137,10 @@ export function Webhook({ automation: a }: { automation: Automation }) {
                 onChange={(e) => setGiven(e.currentTarget.value)}
               />
             )}
-            <Explained info={tips(theirs ? "secret.save" : set ? "secret.rotate" : "secret.create")}>
+            <DisabledReason
+              reason={theirs && !given.trim() ? tc("common.fillRequired") : null}
+              info={tips(theirs ? "secret.save" : set ? "secret.rotate" : "secret.create")}
+            >
               <Button
                 size="xs"
                 variant={set === picked ? "default" : "filled"}
@@ -152,7 +155,7 @@ export function Webhook({ automation: a }: { automation: Automation }) {
                     ? t(set ? "newAddress" : "createAddress")
                     : t(set ? "rotate" : "create")}
               </Button>
-            </Explained>
+            </DisabledReason>
           </div>
         </>
       )}

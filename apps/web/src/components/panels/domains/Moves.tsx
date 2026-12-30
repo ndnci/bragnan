@@ -87,7 +87,7 @@ function Item({ item: i, domain, calls }: { item: DomainToChange; domain: string
   const units = useTranslations("options.units");
   const ago = useRelativeTime();
   const chat = i.what.startsWith("chat_") ? i.what.slice("chat_".length) : null;
-  const Mark = isKnown(i.what) ? KNOWN[i.what] : ((chat && CHAT_ICONS[chat]) ?? OTHER_CHAT_ICON);
+  const Mark = isKnown(i.what) ? KNOWN[i.what] : ((chat ? CHAT_ICONS[chat] : undefined) ?? OTHER_CHAT_ICON);
   const name = isKnown(i.what)
     ? t(`what.${i.what}.name`)
     : chat && units.has(`${chat}.name` as never)
