@@ -20,6 +20,7 @@ import { useApi, useApp } from "@/state";
 import { Morning } from "./Morning";
 import type { Places } from "./place";
 import { rendererOn } from "./renderer";
+import { useTint } from "@/accent";
 import { StillOrb } from "./StillOrb";
 import { useStill } from "./still";
 
@@ -39,6 +40,8 @@ interface What {
   composer: number;
   /** Something else is in front, or the app is not. */
   paused: boolean;
+  /** Nothing moves by itself, as for who asks their phone for less motion. */
+  calm: boolean;
 }
 
 export function Sky({
@@ -49,7 +52,8 @@ export function Sky({
 }: What & { spin: RefObject<OrbSpin>; projection: Projection; ink: GlInk }) {
   const { state, mark, places } = what;
   const theme = useColorScheme() === "dark" ? "dark" : "light";
-  const still = useStill();
+  const tint = useTint();
+  const still = useStill() || what.calm;
   const { width, height } = useWindowDimensions();
   // Kept at its largest: on Android the window shrinks with the keyboard.
   const [size, setSize] = useState({ width, height });
@@ -75,7 +79,7 @@ export function Sky({
     latest.current = { ...what, still };
     left.current = SETTLE;
   });
-  useEffect(() => stage.show({ state, theme, mark, still }), [stage, state, theme, mark, still]);
+  useEffect(() => stage.show({ state, theme, tint, mark, still }), [stage, state, theme, tint, mark, still]);
   useEffect(() => {
     stage.know(planets, threads, ready);
     left.current = SETTLE;

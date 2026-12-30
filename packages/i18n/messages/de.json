@@ -1274,6 +1274,24 @@
       "label": "Hologramm über der Kugel",
       "help": "Während Bragnan arbeitet, projiziert die Kugel, was es gerade tut: suchen, schreiben, senden… Dein Gerät zeichnet es, nicht der Server."
     },
+    "accent": {
+      "label": "Farbe",
+      "about": "Schaltflächen, Links und die Kugel, in Browsern, auf deinem Telefon und auf deinem Computer. Was erledigt ist, Aufmerksamkeit braucht oder fehlgeschlagen ist, behält seine eigenen Farben.",
+      "names": {
+        "violet": "Violett",
+        "blue": "Blau",
+        "sky": "Himmelblau",
+        "teal": "Blaugrün",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "orange": "Orange",
+        "red": "Rot",
+        "pink": "Rosa",
+        "grey": "Grau"
+      },
+      "ofInstance": "Standard hier",
+      "follow": "Zurück zum Standard hier ({name})"
+    },
     "layout": {
       "label": "Anordnung des Startbildschirms",
       "about": "Nur der Startbildschirm ändert sich, überall wo du angemeldet bist: in Browsern und in der Telefon-App.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Live-Ansicht dessen, was es tut",
         "help": "Während Bragnan arbeitet, siehst du, was es tut: suchen, schreiben, senden… Die Sphäre projiziert es über sich. Ohne die Sphäre ist es ein Bild auf der Seite. Dein Gerät zeichnet es, nicht der Server."
+      },
+      "make": {
+        "title": "Eigene erstellen",
+        "titleChange": "Deine Anordnung ändern",
+        "about": "Wähle, wohin jeder Teil gehört, wie breit die Unterhaltung ist, die Textgröße, die Farbe… Du siehst, wie es wird, während du es einstellst.",
+        "aboutForAll": "Wähle, wohin jeder Teil gehört, wie breit die Unterhaltung ist, die Textgröße, die Farbe… Wer nichts auswählt, bekommt die von dir erstellte.",
+        "start": "Starten",
+        "yours": "Hier erstellte Anordnungen",
+        "ownHint": "Diese hast du erstellt.",
+        "ofAdministrators": "Von deinen Administratoren erstellt",
+        "ofAdministratorsHint": "Wer hier nichts auswählt, bekommt diese. Nutze sie als Ausgangspunkt, um deine zu erstellen.",
+        "more": "Was man sonst mit „{name}“ tun kann",
+        "change": "Ändern",
+        "copy": "Als Vorlage nutzen",
+        "delete": "Löschen",
+        "name": "Name",
+        "namePlaceholder": "Abendlektüre",
+        "groups": {
+          "places": "Wohin jeder Teil gehört",
+          "talk": "Die Unterhaltung",
+          "reading": "Lesen",
+          "look": "Farbe und Himmel"
+        },
+        "onlyWide": "Nur auf einem breiten Bildschirm.",
+        "settings": {
+          "list": {
+            "label": "Deine Anfragen",
+            "help": "Die Liste dessen, was du gefragt hast."
+          },
+          "sphere": {
+            "label": "Kugel",
+            "help": "Die Kugel zeigt, was Bragnan gerade tut, und öffnet das Menü."
+          },
+          "answer": {
+            "label": "Antwort",
+            "help": "Neben der Unterhaltung hat die ganze Antwort eine eigene Seite."
+          },
+          "box": {
+            "label": "Nachrichtenfeld",
+            "help": "Wo es ist, bevor du etwas fragst. Es geht nach unten, sobald es eine Unterhaltung gibt."
+          },
+          "flow": {
+            "label": "Was auf dem Bildschirm ist",
+            "help": "Eine Antwort nach der anderen oder jede Frage des Themas nacheinander, wie in einer Messaging-App."
+          },
+          "fit": {
+            "label": "Lange Antworten",
+            "help": "Eine lange Antwort scrollt innerhalb ihrer Karte oder wird ganz angezeigt und die Seite scrollt."
+          },
+          "steps": {
+            "label": "Schritte",
+            "help": "Was Bragnan getan hat, um zu antworten, oben in der Antwort angezeigt oder eingeklappt."
+          },
+          "greeting": {
+            "label": "Begrüßung",
+            "help": "Der Satz unter der Kugel, bevor du etwas fragst."
+          },
+          "swipe": {
+            "label": "Zwischen Antworten wischen",
+            "help": "Auf einem Telefon wischen, um zu einer anderen Frage des Themas zu gelangen."
+          },
+          "width": {
+            "label": "Breite der Unterhaltung",
+            "help": "Wie lang die Zeilen sind, die du liest."
+          },
+          "text": {
+            "label": "Textgröße",
+            "help": "Der Text der Antworten."
+          },
+          "density": {
+            "label": "Abstand",
+            "help": "Der Abstand zwischen den Zeilen und zwischen den Teilen einer Antwort."
+          },
+          "sky": {
+            "label": "Himmel",
+            "help": "Rund um die Kugel bewegt sich langsam, was Bragnan weiß, oder bleibt still."
+          },
+          "colour": {
+            "label": "Farbe",
+            "help": "Die Farbe, die du für die ganze App gewählt hast, oder eine für diese Anordnung."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Neben der Kugel",
+            "left": "Spalte links",
+            "right": "Spalte rechts",
+            "button": "Hinter einer Schaltfläche"
+          },
+          "sphere": {
+            "above": "Oben",
+            "side": "An der Seite",
+            "small": "Klein",
+            "none": "Keine"
+          },
+          "answer": {
+            "here": "In der Unterhaltung",
+            "side": "Rechts"
+          },
+          "box": {
+            "bottom": "Unten",
+            "middle": "In der Mitte"
+          },
+          "flow": {
+            "one": "Eine Antwort",
+            "thread": "Ganzes Thema"
+          },
+          "fit": {
+            "scrolls": "In ihrer Karte",
+            "whole": "Ganz"
+          },
+          "steps": {
+            "folded": "Eingeklappt",
+            "open": "Angezeigt"
+          },
+          "greeting": {
+            "shown": "Angezeigt",
+            "hidden": "Verborgen"
+          },
+          "swipe": {
+            "no": "Nein",
+            "yes": "Ja"
+          },
+          "width": {
+            "usual": "Üblich",
+            "narrow": "Schmal",
+            "wide": "Breit",
+            "full": "Volle Breite"
+          },
+          "text": {
+            "usual": "Üblich",
+            "small": "Klein",
+            "large": "Groß"
+          },
+          "density": {
+            "usual": "Üblich",
+            "compact": "Eng",
+            "airy": "Luftig"
+          },
+          "sky": {
+            "live": "Bewegt",
+            "calm": "Still"
+          },
+          "colour": {
+            "mine": "Die der App",
+            "own": "Eigene"
+          }
+        },
+        "wholeInThread": "Wenn das ganze Thema auf dem Bildschirm ist, werden Antworten immer vollständig angezeigt.",
+        "moments": {
+          "label": "Was das Beispiel zeigt",
+          "talk": "Mit einer Antwort",
+          "rest": "Am Anfang"
+        },
+        "drag": "Ziehe die Liste, die Kugel, die Antwort oder das Nachrichtenfeld an die richtige Stelle oder wähle daneben aus.",
+        "onPhone": "Auf einem Telefon steht nichts nebeneinander: Nur was dort Sinn ergibt, bleibt erhalten.",
+        "away": "Nicht auf dem Bildschirm. Drücke, um es zurückzuholen:",
+        "nothingAway": "Lege hier ab, was du nicht auf dem Bildschirm haben willst: die Liste oder die Kugel.",
+        "putBackInfo": "Setzt es zurück auf den Startbildschirm, an seinen üblichen Platz.",
+        "same": "Das ist dasselbe wie „{name}“.",
+        "useIt": "Wähle „{name}“",
+        "unchanged": "Noch nichts geändert.",
+        "nameFirst": "Gib ihm zuerst einen Namen.",
+        "save": "Speichern und verwenden",
+        "saveInfo": "Es wird mit deinem Konto gespeichert, und dein Startbildschirm übernimmt es sofort. Du kannst es später ändern oder löschen.",
+        "saveForAll": "Für alle speichern",
+        "saveForAllInfo": "Alle hier, die keine Anordnung gewählt haben, bekommen es sofort. Wer eine gewählt hat, behält die eigene.",
+        "back": "Zurück",
+        "sample": {
+          "firstAsked": "Welcher Zug am Freitag nach Lissabon?",
+          "firstAnswer": "Der 08:12 ist der schnellste: 2 Std. 50, mit einem noch freien Tischplatz.",
+          "lastAsked": "Plane drei Tage dort",
+          "lastAnswer": "Hier sind drei Tage, die Zeit zum Spazieren lassen. Freitag: die Altstadt und ihre Aussichtspunkte, dann Abendessen am Fluss.",
+          "lastAnswerMore": "Samstag: morgens die Museen, nachmittags der Strand. Sonntag: der Markt und der Zug um 17:40.",
+          "listed1": "Rechnungen vom November",
+          "listed2": "Geschenk für Sam",
+          "listed3": "Notizen des Treffens",
+          "steps": "3 Schritte"
+        }
       }
     },
     "currentDeviceInfo": "Das Gerät, das du gerade benutzt.",
@@ -14434,7 +14631,22 @@
         "value_presence-wide": "Präsenz, breit: Auf einem breiten Bildschirm bleiben die Sphäre, ihre Schritte und was sie tut auf der linken Seite. Die Antwort hat den gesamten Platz auf der rechten Seite.",
         "value_classic": "Klassisch: Deine Anfragen in einer einklappbaren Spalte, die Unterhaltung als Thread in der Mitte, das Nachrichtenfeld darunter. Keine Sphäre.",
         "value_workbench": "Werkbank: Deine Anfragen, dann die Unterhaltung in kurzen Blasen. Rechts, was Bragnan gerade tut, und unter einer Linie die gesamte Antwort.",
-        "value_focus": "Lesen: Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld."
+        "value_focus": "Lesen: Eine große Antwort und sonst nichts. Deine Anfragen befinden sich hinter einer Schaltfläche über dem Nachrichtenfeld.",
+        "value_made": "Eine Anordnung, die deine Administratoren erstellt haben"
+      },
+      "instance_accent": {
+        "name": "Farbe der Oberfläche",
+        "about": "Die Farbe von Schaltflächen, Links und der Kugel für alle, die keine gewählt haben. Sie ist auch die der Anmeldeseite.",
+        "value_violet": "Violett",
+        "value_blue": "Blau",
+        "value_sky": "Himmelblau",
+        "value_teal": "Blaugrün",
+        "value_green": "Grün",
+        "value_amber": "Bernstein",
+        "value_orange": "Orange",
+        "value_red": "Rot",
+        "value_pink": "Rosa",
+        "value_grey": "Grau"
       },
       "feature_morning_brief": {
         "name": "Morgenbriefing",
@@ -16317,6 +16529,11 @@
       "title": "Geplantes in die neue Zeitzone übernehmen?",
       "what": "Automatisierungen und Erinnerungen, die noch nach der Zeit von „{from}“ gehen: {count}. Wenn Sie sie übernehmen, behält jede ihre Uhrzeit, nun nach der Zeit von „{to}“: 08:00 bleibt 08:00.",
       "do": "Übernehmen"
+    },
+    "homeLayout": {
+      "title": "„{name}“ löschen?",
+      "what": "Diese Anordnung geht verloren. Wenn es die auf deinem Bildschirm ist, kehrst du zur Anordnung der Instanz zurück.",
+      "do": "Löschen"
     }
   },
   "brief": {

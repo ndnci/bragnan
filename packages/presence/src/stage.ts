@@ -12,14 +12,15 @@ import type { OrbSpin } from "./orbSpin";
 import { fragmentShader, markFragmentShader, markVertexShader, vertexShader } from "./sphereShaders";
 import {
   hex,
-  palettes,
+  paletteOf,
   sphereTargets,
-  stateColors,
+  stateColor,
   type PresenceState,
   type Private,
   type SphereTheme,
 } from "./states";
 import { fit, randoms, type Planet, type Thread, type UniverseSignal } from "./universe";
+import { turnOf, type Tint } from "./tint";
 import * as shaders from "./universeShaders";
 
 export const FOV = 40;
@@ -86,6 +87,7 @@ function makeUniforms() {
     uHigh: { value: new THREE.Vector4() },
     uRim: { value: new THREE.Vector4() },
     uDotHsl: { value: new THREE.Vector3() },
+    uDotHue: { value: 250 },
     // The hologram.
     uPicture: { value: null } as Uniform<THREE.Texture | null>,
     uClock: { value: 0 },
@@ -172,7 +174,8 @@ class Motion {
 
 const quad = new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]);
 
-function planetGeometry(planets: Planet[]) {
+/** `turn`: how far their hues go with the colour of the sphere. */
+function planetGeometry(planets: Planet[], turn = 0) {
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(quad, 3));
   g.setIndex([0, 1, 2, 0, 2, 3]);
@@ -185,8 +188,9 @@ function planetGeometry(planets: Planet[]) {
   planets.forEach((p, i) => {
     place.set([p.u, p.v, p.depth], i * 3);
     look.set([p.size, p.seed, p.texture, i], i * 4);
-    c.setHSL(p.hue / 360, 0.52, 0.62, THREE.LinearSRGBColorSpace).toArray(color, i * 3);
-    c.setHSL(((((p.hue + p.accent) % 360) + 360) / 360) % 1, 0.6, 0.78, THREE.LinearSRGBColorSpace).toArray(
+    const hue = p.hue + turn;
+    c.setHSL((hue % 360) / 360, 0.52, 0.62, THREE.LinearSRGBColorSpace).toArray(color, i * 3);
+    c.setHSL(((((hue + p.accent) % 360) + 360) / 360) % 1, 0.6, 0.78, THREE.LinearSRGBColorSpace).toArray(
       accent,
       i * 3,
     );
@@ -294,15 +298,16 @@ function light(uniforms: Uniforms, vertex: string, fragment: string) {
   });
 }
 
-/** The colours of the theme. */
-function paint(u: Uniforms, theme: SphereTheme) {
-  const pal = palettes[theme];
+/** The colours of the theme, in the one the person chose. */
+function paint(u: Uniforms, theme: SphereTheme, tint: Tint | null) {
+  const pal = paletteOf(theme, tint);
   [u.uBase0, u.uBase1, u.uBase2, u.uBase3].forEach((c, i) => c.value.fromArray([...pal.base[i]!]));
   u.uLine.value.fromArray([...pal.line]);
   u.uMajor.value.fromArray([...pal.major]);
   u.uHigh.value.fromArray([...pal.high]);
   u.uRim.value.fromArray([...pal.rim]);
   u.uDotHsl.value.fromArray([...pal.dotHsl]);
+  u.uDotHue.value = pal.dotHue;
   u.uBackground.value.fromArray([...pal.background]);
   u.uThread.value.fromArray([...pal.thread]);
   u.uThreadAlpha.value = pal.threadAlpha;
@@ -327,6 +332,8 @@ export interface Picture {
 export interface Shown {
   state?: PresenceState;
   theme?: SphereTheme;
+  /** The colour the person chose; `null`: the violet. */
+  tint?: Tint | null;
   /** The request on screen is private: the sphere closes around the icon that says how. */
   mark?: Private | null;
   /** Nothing moves by itself (reduced motion). */
@@ -353,7 +360,8 @@ export class Stage {
   private states = statesOf(0);
   private state: PresenceState = "idle";
   private theme: SphereTheme = "dark";
-  private stateColor = hex(stateColors.dark.violet);
+  private tint: Tint | null = null;
+  private stateColor = hex(stateColor("dark", "violet"));
   private veiled = false;
   private mark: Private | null = null;
   private still = false;
@@ -421,18 +429,22 @@ export class Stage {
       this.icon,
       this.comet,
     );
-    paint(this.uniforms, this.theme);
+    paint(this.uniforms, this.theme, this.tint);
   }
 
   show(what: Shown) {
     if (what.still !== undefined) this.still = what.still;
-    if (what.theme && what.theme !== this.theme) {
-      this.theme = what.theme;
-      paint(this.uniforms, what.theme);
+    const { theme = this.theme, tint = this.tint } = what;
+    const turned = tint?.hue !== this.tint?.hue || tint?.chroma !== this.tint?.chroma;
+    if (turned || theme !== this.theme) {
+      this.theme = theme;
+      this.tint = tint;
+      paint(this.uniforms, theme, tint);
     }
-    if (what.theme) this.projection.ink(what.theme);
+    if (turned) this.dress();
+    if (what.theme || turned) this.projection.ink(theme, tint);
     if (what.state) this.state = what.state;
-    this.stateColor = hex(stateColors[this.theme][sphereTargets[this.state].state]);
+    this.stateColor = hex(stateColor(this.theme, sphereTargets[this.state].state, this.tint));
     if (what.mark !== undefined) {
       this.veiled = what.mark !== null;
       // The last one stays while the sphere opens again.
@@ -444,12 +456,17 @@ export class Stage {
     }
   }
 
+  /** The planets that are there, in their colours. */
+  private dress() {
+    this.planetsMesh.geometry.dispose();
+    this.planetsMesh.geometry = this.sparks.geometry = planetGeometry(this.planets, turnOf(this.tint));
+  }
+
   /** What Bragnan knows. `ready`: it was loaded, what appears from now on is new. */
   know(planets: Planet[], threads: Thread[], ready: boolean) {
     this.planets = planets;
-    this.planetsMesh.geometry.dispose();
+    this.dress();
     this.threads.geometry.dispose();
-    this.planetsMesh.geometry = this.sparks.geometry = planetGeometry(planets);
     this.threads.geometry = threadGeometry(planets, threads);
     this.states.dispose();
     this.states = statesOf(planets.length);

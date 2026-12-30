@@ -1061,6 +1061,18 @@ enum SettingsCmd {
         /// Describes what you like: Bragnan says which ones suit you
         #[arg(long, conflicts_with = "name")]
         ask: Option<String>,
+        /// Keeps one of your own under this name, or changes it: say what it is made of with --with
+        #[arg(long, value_name = "NAME", conflicts_with_all = ["name", "ask", "phone"])]
+        keep: Option<String>,
+        /// With --keep: a setting and its value, such as list=left (bragnan settings layouts --made lists them)
+        #[arg(long, value_name = "SETTING=VALUE", requires = "keep")]
+        with: Vec<String>,
+        /// What one of your own can be made of
+        #[arg(long, conflicts_with_all = ["name", "ask", "phone", "keep"])]
+        made: bool,
+        /// Deletes one of your own
+        #[arg(long, value_name = "NAME", conflicts_with_all = ["name", "ask", "phone", "keep", "made"])]
+        delete: Option<String>,
     },
 }
 
@@ -1642,6 +1654,15 @@ async fn run(cli: Cli) -> Result<u8> {
                 let id = layouts::suggest(c, &words, phone).await?;
                 return talk::watch(c, &id, false, out).await;
             }
+            Some(SettingsCmd::Layouts {
+                keep: Some(name),
+                with,
+                ..
+            }) => layouts::keep(c, &name, &with, out).await?,
+            Some(SettingsCmd::Layouts {
+                delete: Some(name), ..
+            }) => layouts::delete(c, &name, out).await?,
+            Some(SettingsCmd::Layouts { made: true, .. }) => layouts::made_of(out),
             Some(SettingsCmd::Layouts { name, phone, .. }) => {
                 layouts::show(c, name.as_deref(), phone, out).await?;
             }

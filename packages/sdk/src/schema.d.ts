@@ -6616,6 +6616,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/layouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Keeps an arrangement of the home screen. The same settings are not kept twice. */
+        post: operations["createLayout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/layouts/suggest": {
         parameters: {
             query?: never;
@@ -6633,6 +6650,23 @@ export interface paths {
          */
         post: operations["suggestLayouts"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/layouts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateLayout"];
+        post?: never;
+        /** Deletes it. Where it was chosen, the arrangement of the instance comes back. */
+        delete: operations["deleteLayout"];
         options?: never;
         head?: never;
         patch?: never;
@@ -17892,6 +17926,11 @@ export interface components {
              */
             workspace_id?: string | null;
         };
+        KeepLayoutRequest: {
+            name: string;
+            /** @description `flow=thread,list=left`: what is left out has its usual value. */
+            settings: string;
+        };
         KeptChoiceDto: {
             model: string;
             /** Format: uuid */
@@ -18807,6 +18846,8 @@ export interface components {
             title?: string | null;
         };
         MeDto: {
+            /** @description The colour of the interface of who chose nothing: one of `contracts/accents.json`. */
+            accent: string;
             agent?: components["schemas"]["AgentDto"] | null;
             /** @description What this instance offers, among the features with a switch of their own (ADR-0157). */
             features: string[];
@@ -18815,7 +18856,10 @@ export interface components {
              * @description The most times it lets one request go on by itself at a limit; 0: never (ADR-0223).
              */
             go_on_alone_most: number;
-            /** @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`. */
+            /**
+             * @description The arrangement of the home screen of who chose nothing: one of `contracts/layouts.json`, or `made:` and the
+             *     settings of one that the administrators made.
+             */
             home_layout: string;
             /**
              * @description Where the owner of an instance that a service hosts finds their subscription (ADR-0148). Nobody
@@ -18829,6 +18873,8 @@ export interface components {
             hosting_subscription: boolean;
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
+            /** @description The arrangements of the home screen they made. */
+            layouts: components["schemas"]["OwnLayout"][];
             /** @description What their role lets them do on this instance, and spend (ADR-0096). */
             role: components["schemas"]["MyRole"];
             user: components["schemas"]["UserDto"];
@@ -20230,6 +20276,14 @@ export interface components {
             verdict?: string | null;
             why: string;
         };
+        /** @description An arrangement of the home screen that a person made (ADR-0259). */
+        OwnLayout: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @description `flow=thread,list=left,…`: every setting of `made` in `contracts/layouts.json`, in its order. */
+            settings: string;
+        };
         /** @description A message, as a person sees it in their list. */
         OwnMessage: {
             /** @description When it arrived or left, RFC 3339. */
@@ -20677,6 +20731,8 @@ export interface components {
         PredictionStatus: "queued" | "ready" | "failed";
         /** @description How the person likes the app to show things, on every device. */
         Preferences: {
+            /** @description The colour of the interface: `instance` (as `accent` says), or one of `contracts/accents.json`. */
+            accent: string;
             /** @description Bragnan proposes what they could have chosen: thinking longer, other models, letting a request go first. */
             advice: boolean;
             /** @description The assistant proposes better automations and repairs programs that fail (ADR-0194). */
@@ -20733,11 +20789,14 @@ export interface components {
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
-             * @description How the home screen of the web app is arranged: `instance` (as `home_layout` says), or one of
-             *     `contracts/layouts.json`.
+             * @description How the home screen of the web app is arranged: `instance` (as `home_layout` says), one of
+             *     `contracts/layouts.json`, or `own:` and the id of one they made.
              */
             layout: string;
-            /** @description The same on a phone: `same` as on a wide screen, or one of the `phones` of `contracts/layouts.json`. */
+            /**
+             * @description The same on a phone: `same` as on a wide screen, one of the `phones` of `contracts/layouts.json`, or `own:`
+             *     and the id of one they made.
+             */
             layout_phone: string;
             /**
              * @description What the assistant does with what it learns from their requests: `instance` (as the instance
@@ -22914,6 +22973,11 @@ export interface components {
             keep: number;
         };
         SetupStatus: {
+            /**
+             * @description The colour of the interface for who chose none, on the screens before signing in too: one of
+             *     `contracts/accents.json`.
+             */
+            accent: string;
             /** @description `false` until the first administrator has been created. */
             initialized: boolean;
             install_mode?: components["schemas"]["AutonomyMode"] | null;
@@ -24675,6 +24739,8 @@ export interface components {
         };
         /** @description The choices to change; those left out stay as they are. */
         UpdatePreferencesRequest: {
+            /** @description `instance`, or one of `contracts/accents.json`. */
+            accent?: string | null;
             advice?: boolean | null;
             automation_care?: boolean | null;
             /**
@@ -24707,9 +24773,9 @@ export interface components {
             hidden_words?: string[] | null;
             hide_personal?: boolean | null;
             hologram?: boolean | null;
-            /** @description `instance`, or one of `contracts/layouts.json`. */
+            /** @description `instance`, one of `contracts/layouts.json`, or `own:` and the id of one they made. */
             layout?: string | null;
-            /** @description `same`, or one of the `phones` of `contracts/layouts.json`. */
+            /** @description `same`, one of the `phones` of `contracts/layouts.json`, or `own:` and the id of one they made. */
             layout_phone?: string | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
@@ -42500,6 +42566,45 @@ export interface operations {
             };
         };
     };
+    createLayout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeepLayoutRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnLayout"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     suggestLayouts: {
         parameters: {
             query?: never;
@@ -42538,6 +42643,82 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateLayout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeepLayoutRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnLayout"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteLayout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

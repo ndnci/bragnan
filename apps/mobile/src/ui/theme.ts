@@ -1,5 +1,8 @@
+import { useMemo } from "react";
 import { useColorScheme } from "react-native";
+import { accentOn } from "@bragnan/client/accents";
 import { chartColors } from "@bragnan/client/chart";
+import { useAccent } from "@/accent";
 
 export interface Theme {
   bg: string;
@@ -7,6 +10,7 @@ export interface Theme {
   text: string;
   muted: string;
   line: string;
+  /** The colour the person chose (ADR-0258). */
   accent: string;
   accentText: string;
   danger: string;
@@ -17,13 +21,12 @@ export interface Theme {
 }
 
 /** The colours of the web app (apps/web/src/app/globals.css); its lines, made solid. */
-const light: Theme = {
+const light: Omit<Theme, "accent"> = {
   bg: "#f4f3f9",
   surface: "#ffffff",
   text: "#25223a",
   muted: "#585470",
   line: "#dfdde9",
-  accent: "#5b4bbd",
   accentText: "#ffffff",
   danger: "#b4303c",
   warn: "#8a5920",
@@ -31,13 +34,12 @@ const light: Theme = {
   chart: chartColors.light,
 };
 
-const dark: Theme = {
+const dark: Omit<Theme, "accent"> = {
   bg: "#0b0d13",
   surface: "#141722",
   text: "#f1f0f7",
   muted: "#9194a7",
   line: "#262936",
-  accent: "#b9b1ff",
   accentText: "#0b0d13",
   danger: "#f2a0a7",
   warn: "#e5b97f",
@@ -58,5 +60,10 @@ export function overSky(theme: Theme) {
 }
 
 export function useTheme(): Theme {
-  return useColorScheme() === "dark" ? dark : light;
+  const page = useColorScheme() === "dark" ? "dark" : "light";
+  const accent = useAccent();
+  return useMemo(
+    () => ({ ...(page === "dark" ? dark : light), accent: accentOn(accent, page) }),
+    [page, accent],
+  );
 }

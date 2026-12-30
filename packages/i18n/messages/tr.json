@@ -1274,6 +1274,24 @@
       "label": "Kürenin üzerindeki hologram",
       "help": "Bragnan çalışırken, küre ne yaptığını yansıtır: arama, yazma, gönderme… Bunu cihazınız çizer, sunucu değil."
     },
+    "accent": {
+      "label": "Renk",
+      "about": "Düğmeler, bağlantılar ve küre; tarayıcılarda, telefonunuzda ve bilgisayarınızda. Yapılan, dikkat gerektiren veya başarısız olan şeyler kendi renklerini korur.",
+      "names": {
+        "violet": "Mor",
+        "blue": "Mavi",
+        "sky": "Gök mavisi",
+        "teal": "Deniz yeşili",
+        "green": "Yeşil",
+        "amber": "Kehribar",
+        "orange": "Turuncu",
+        "red": "Kırmızı",
+        "pink": "Pembe",
+        "grey": "Gri"
+      },
+      "ofInstance": "Buradaki varsayılan",
+      "follow": "Buradaki varsayılana dönün ({name})"
+    },
     "layout": {
       "label": "Ana ekranın düzeni",
       "about": "Yalnızca ana ekran değişir, oturum açtığınız her yerde: tarayıcılarda ve telefon uygulamasında.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Yaptıklarının canlı görünümü",
         "help": "Bragnan çalışırken ne yaptığını görürsünüz: arama, yazma, gönderme… Küre bunu üzerinde yansıtır. Küre yoksa sayfada bir resim olarak görünür. Bunu cihazınız çizer, sunucu değil."
+      },
+      "make": {
+        "title": "Kendinizinkini oluşturun",
+        "titleChange": "Düzeninizi değiştirin",
+        "about": "Her parçanın nereye gideceğini, sohbetin ne kadar geniş olacağını, metnin boyutunu, rengi… seçin. İlerledikçe sonucu görürsünüz.",
+        "aboutForAll": "Her parçanın nereye gideceğini, sohbetin ne kadar geniş olacağını, metnin boyutunu, rengi… seçin. Hiçbir şey seçmeyen kişiler sizin oluşturduğunuzu kullanır.",
+        "start": "Başlayın",
+        "yours": "Burada oluşturulan düzenler",
+        "ownHint": "Bunu siz oluşturdunuz.",
+        "ofAdministrators": "Yöneticileriniz tarafından oluşturuldu",
+        "ofAdministratorsHint": "Burada hiçbir şey seçmeyen kişiler bunu kullanır. Kendinizinkini oluşturmak için bundan başlayın.",
+        "more": "“{name}” ile başka neler yapılabilir",
+        "change": "Değiştirin",
+        "copy": "Bundan başlayın",
+        "delete": "Sil",
+        "name": "Ad",
+        "namePlaceholder": "Akşam okuması",
+        "groups": {
+          "places": "Her parçanın yeri",
+          "talk": "Sohbet",
+          "reading": "Okuma",
+          "look": "Renk ve gökyüzü"
+        },
+        "onlyWide": "Yalnızca geniş ekranda.",
+        "settings": {
+          "list": {
+            "label": "İstekleriniz",
+            "help": "Sorduğunuz şeylerin listesi."
+          },
+          "sphere": {
+            "label": "Küre",
+            "help": "Bragnan'ın ne yaptığını gösterir ve menüyü açar."
+          },
+          "answer": {
+            "label": "Yanıt",
+            "help": "Sohbetin yanında, tüm yanıtın kendine ait bir tarafı olur."
+          },
+          "box": {
+            "label": "Mesaj kutusu",
+            "help": "Bir şey sormadan önce bulunduğu yer. Bir sohbet başlar başlamaz aşağı iner."
+          },
+          "flow": {
+            "label": "Ekranda ne var",
+            "help": "Her seferinde bir yanıt ya da bir mesajlaşma uygulamasındaki gibi konunun tüm soruları art arda."
+          },
+          "fit": {
+            "label": "Uzun yanıtlar",
+            "help": "Uzun bir yanıt kartının içinde kaydırılır ya da tamamı gösterilir ve sayfa kaydırılır."
+          },
+          "steps": {
+            "label": "Adımlar",
+            "help": "Bragnan'ın yanıt vermek için yaptıkları, yanıtın üstünde gösterilir ya da katlanır."
+          },
+          "greeting": {
+            "label": "Karşılama",
+            "help": "Bir şey sormadan önce kürenin altındaki cümle."
+          },
+          "swipe": {
+            "label": "Yanıtlar arasında kaydırma",
+            "help": "Telefonda, konunun başka bir sorusuna gitmek için kaydırın."
+          },
+          "width": {
+            "label": "Sohbetin genişliği",
+            "help": "Okuduğunuz satırların uzunluğu."
+          },
+          "text": {
+            "label": "Metin boyutu",
+            "help": "Yanıtların metni."
+          },
+          "density": {
+            "label": "Aralık",
+            "help": "Satırlar arasındaki ve bir yanıtın bölümleri arasındaki boşluk."
+          },
+          "sky": {
+            "label": "Gökyüzü",
+            "help": "Kürenin çevresinde, Bragnan'ın bildikleri yavaşça hareket eder ya da hareketsiz kalır."
+          },
+          "colour": {
+            "label": "Renk",
+            "help": "Tüm uygulama için seçtiğiniz renk ya da bu düzen için bir renk."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Kürenin yanında",
+            "left": "Soldaki sütun",
+            "right": "Sağdaki sütun",
+            "button": "Bir düğmenin arkasında"
+          },
+          "sphere": {
+            "above": "Üstte",
+            "side": "Yanda",
+            "small": "Küçük",
+            "none": "Yok"
+          },
+          "answer": {
+            "here": "Sohbette",
+            "side": "Sağda"
+          },
+          "box": {
+            "bottom": "Altta",
+            "middle": "Ortada"
+          },
+          "flow": {
+            "one": "Tek yanıt",
+            "thread": "Konunun tamamı"
+          },
+          "fit": {
+            "scrolls": "Kartında",
+            "whole": "Tamamı"
+          },
+          "steps": {
+            "folded": "Katlanmış",
+            "open": "Gösterilmiş"
+          },
+          "greeting": {
+            "shown": "Gösterilmiş",
+            "hidden": "Gizli"
+          },
+          "swipe": {
+            "no": "Hayır",
+            "yes": "Evet"
+          },
+          "width": {
+            "usual": "Olağan",
+            "narrow": "Dar",
+            "wide": "Geniş",
+            "full": "Tam genişlik"
+          },
+          "text": {
+            "usual": "Olağan",
+            "small": "Küçük",
+            "large": "Büyük"
+          },
+          "density": {
+            "usual": "Olağan",
+            "compact": "Sıkı",
+            "airy": "Ferah"
+          },
+          "sky": {
+            "live": "Hareketli",
+            "calm": "Hareketsiz"
+          },
+          "colour": {
+            "mine": "Uygulamanınki",
+            "own": "Kendine ait"
+          }
+        },
+        "wholeInThread": "Tüm konu ekrandayken yanıtlar her zaman eksiksiz görünür.",
+        "moments": {
+          "label": "Örnekte gösterilen",
+          "talk": "Bir yanıtla",
+          "rest": "Başlangıçta"
+        },
+        "drag": "Listeyi, küreyi, yanıtı veya mesaj kutusunu yerine sürükleyin ya da yanındakini seçin.",
+        "onPhone": "Telefonda hiçbir şey yan yana değildir: yalnızca orada anlamlı olanlar tutulur.",
+        "away": "Ekranda değil. Geri koymak için basın:",
+        "nothingAway": "Ekranda istemediğiniz şeyleri buraya bırakın: listeyi veya küreyi.",
+        "putBackInfo": "Onu ana ekrana, her zamanki yerine geri koyar.",
+        "same": "Bu, “{name}” ile aynıdır.",
+        "useIt": "“{name}” seçin",
+        "unchanged": "Henüz hiçbir şey değişmedi.",
+        "nameFirst": "Önce ona bir ad verin.",
+        "save": "Kaydet ve kullan",
+        "saveInfo": "Hesabınızla birlikte saklanır ve ana ekranınız bunu hemen kullanmaya başlar. Daha sonra değiştirebilir veya silebilirsiniz.",
+        "saveForAll": "Herkes için kaydet",
+        "saveForAllInfo": "Burada düzen seçmemiş olan herkes bunu hemen kullanmaya başlar. Birini seçmiş olanlar kendilerinkini korur.",
+        "back": "Geri",
+        "sample": {
+          "firstAsked": "Cuma günü Lizbon'a hangi tren?",
+          "firstAnswer": "08:12 en hızlısı: 2 sa 50 dk, masalı koltuk kaldı.",
+          "lastAsked": "Orada üç gün planlayın.",
+          "lastAnswer": "Yürümeye zaman bırakan üç gün burada. Cuma: eski şehir ve manzara noktaları, ardından nehir kenarında akşam yemeği.",
+          "lastAnswerMore": "Cumartesi: sabah müzeler, öğleden sonra plaj. Pazar: pazar ve 17:40 treni.",
+          "listed1": "Kasım faturaları",
+          "listed2": "Sam için hediye",
+          "listed3": "Toplantı notları",
+          "steps": "3 adım"
+        }
       }
     },
     "currentDeviceInfo": "Şu anda kullandığınız cihaz.",
@@ -14434,7 +14631,22 @@
         "value_presence-wide": "Varlık, geniş: geniş ekranda küre, adımları ve yaptıkları solda kalır. Yanıt sağda tüm alanı kaplar.",
         "value_classic": "Klasik: istekleriniz katlanan bir sütunda, sohbet ortada alt alta, mesaj kutusu altında. Küre yok.",
         "value_workbench": "Çalışma Tezgahı: istekleriniz, ardından sohbet kısa baloncuklar halinde. Sağda Bragnan'ın şu an yaptığı, altında bir çizgiyle tüm yanıt.",
-        "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında."
+        "value_focus": "Okuma: tek büyük yanıt ve başka hiçbir şey. İstekleriniz mesaj kutusunun üstündeki bir düğmenin arkasında.",
+        "value_made": "Yöneticilerinizin oluşturduğu bir düzen"
+      },
+      "instance_accent": {
+        "name": "Arayüz rengi",
+        "about": "Hiçbirini seçmeyenler için düğmelerin, bağlantıların ve kürenin rengi. Oturum açma sayfasının rengi de budur.",
+        "value_violet": "Mor",
+        "value_blue": "Mavi",
+        "value_sky": "Gök mavisi",
+        "value_teal": "Deniz mavisi",
+        "value_green": "Yeşil",
+        "value_amber": "Kehribar",
+        "value_orange": "Turuncu",
+        "value_red": "Kırmızı",
+        "value_pink": "Pembe",
+        "value_grey": "Gri"
       },
       "feature_morning_brief": {
         "name": "Sabah özeti",
@@ -16317,6 +16529,11 @@
       "title": "Planlananlar yeni saat dilimine taşınsın mı?",
       "what": "Hâlâ “{from}” saatini izleyen otomasyonlar ve hatırlatıcılar: {count}. Taşırsanız her biri saatini korur, artık “{to}” saatine göre: 08:00 yine 08:00 olur.",
       "do": "Taşı"
+    },
+    "homeLayout": {
+      "title": "“{name}” silinsin mi?",
+      "what": "Bu düzen kaybolur. Ekranınızdaki düzen buysa, örneğin düzenine geri dönersiniz.",
+      "do": "Sil"
     }
   },
   "brief": {

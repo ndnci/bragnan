@@ -13,6 +13,7 @@ import { unwrap, type Schemas } from "@bragnan/sdk";
 import { isTerminal, withoutChoices, type RunView } from "@bragnan/client";
 import { canBeApp } from "@bragnan/client/answerApp";
 import { useApi, useApp } from "@/state";
+import { useLayout } from "../layout";
 import { AnswerValues, type Ask, type Compared } from "./answer/context";
 import { CopyAnswer } from "./answer/CopyAnswer";
 import { Dislike } from "./answer/Dislike";
@@ -199,8 +200,11 @@ function useStepsOpen(): [boolean, (open: boolean) => void] {
     onSuccess: (after) => qc.setQueryData(key, after),
     onError: (_, __, context) => context?.before && qc.setQueryData(key, context.before),
   });
+  // An arrangement somebody made says it itself (ADR-0259).
+  const { layout } = useLayout();
   // An instance not updated yet has no preferences: the steps start put away, as on the web.
-  return [me.data?.user.preferences?.steps_open ?? false, save.mutate];
+  const open = me.data?.user.preferences?.steps_open ?? false;
+  return [layout.made ? layout.made.steps === "open" : open, save.mutate];
 }
 
 const styles = StyleSheet.create({

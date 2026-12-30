@@ -15,7 +15,8 @@ import { previewKind } from "../panels/files/format";
 import { actsOf, Director, type Act } from "@bragnan/presence/director";
 import type { Seen } from "@bragnan/presence/draw";
 import { HEIGHT, Pen, WIDTH } from "@bragnan/presence/pen";
-import { drawScenes, INKS, type Projection } from "@bragnan/presence/projection";
+import { drawScenes, inksOf, type Projection } from "@bragnan/presence/projection";
+import { useTint } from "@/lib/accent";
 import { SCENE_OF_TOOL, type Scene } from "@bragnan/presence/scenes";
 
 // Every built-in tool has its line, or this does not compile.
@@ -200,17 +201,18 @@ const PLACES = {
 function Still({ acts, seen }: { acts: readonly Act<RunStep>[]; seen: Seen }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const theme = useComputedColorScheme("dark") === "light" ? "light" : "dark";
+  const tint = useTint();
   useEffect(() => {
     const c = canvas.current?.getContext("2d");
     if (c)
       drawScenes(
-        new Pen(c, INKS[theme]),
+        new Pen(c, inksOf(theme, tint)),
         acts.map((a) => a.scene),
         0,
         seen,
         true,
       );
-  }, [acts, seen, theme]);
+  }, [acts, seen, theme, tint]);
   return (
     <canvas
       ref={canvas}

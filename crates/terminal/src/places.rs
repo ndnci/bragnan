@@ -115,6 +115,10 @@ pub const PLACES: &[(&str, Way)] = &[
         Command("settings set layout-phone <arrangement>"),
     ),
     (
+        "/account/home/layouts-make",
+        Command("settings layouts --keep <name> --with <setting=value>"),
+    ),
+    (
         "/account/security",
         Screen("a passkey and the codes of a second factor are made with a browser"),
     ),

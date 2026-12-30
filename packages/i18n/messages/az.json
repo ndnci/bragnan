@@ -1274,6 +1274,24 @@
       "label": "Sferanın üstündəki holoqram",
       "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
     },
+    "accent": {
+      "label": "Rəng",
+      "about": "Düymələr, keçidlər və sfera, brauzerlərdə, telefonunuzda və kompüterinizdə. Görülən, diqqət tələb edən və ya uğursuz olan öz rənglərini saxlayır.",
+      "names": {
+        "violet": "Bənövşəyi",
+        "blue": "Mavi",
+        "sky": "Göy mavisi",
+        "teal": "Firuzəyi",
+        "green": "Yaşıl",
+        "amber": "Kəhrəba",
+        "orange": "Narıncı",
+        "red": "Qırmızı",
+        "pink": "Çəhrayı",
+        "grey": "Boz"
+      },
+      "ofInstance": "Burada standart",
+      "follow": "Buradakı standarta qayıdın ({name})"
+    },
     "layout": {
       "label": "Ana ekranın düzülüşü",
       "about": "Yalnız ana ekran dəyişir, daxil olduğunuz hər yerdə: brauzerlərdə və telefon tətbiqində.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Etdiklərinin canlı görünüşü",
         "help": "Bragnan işləyərkən nə etdiyini görürsünüz: axtarır, yazır, göndərir… Kürə onu yuxarıya proyeksiya edir. Kürə olmadan, səhifədə bir şəkildir. Cihazınız çəkir, server deyil."
+      },
+      "make": {
+        "title": "Özünüz yaradın",
+        "titleChange": "Düzülüşünüzü dəyişin",
+        "about": "Hər hissənin hara gedəcəyini, söhbətin nə qədər geniş olacağını, mətnin ölçüsünü, rəngi… seçin. İrəlilədikcə nəticəni görürsünüz.",
+        "aboutForAll": "Hər hissənin hara gedəcəyini, söhbətin nə qədər geniş olacağını, mətnin ölçüsünü, rəngi… seçin. Heç nə seçməyənlər sizin yaratdığınızı alır.",
+        "start": "Başla",
+        "yours": "Burada yaradılmış düzülüşlər",
+        "ownHint": "Bunu siz yaratmısınız.",
+        "ofAdministrators": "İnzibatçılarınız tərəfindən yaradılıb",
+        "ofAdministratorsHint": "Burada heç nə seçməyənlər bunu alır. Özünüzünkünü yaratmaq üçün bundan başlayın.",
+        "more": "“{name}” ilə başqa nə etmək olar",
+        "change": "Dəyiş",
+        "copy": "Bundan başla",
+        "delete": "Sil",
+        "name": "Ad",
+        "namePlaceholder": "Axşam oxusu",
+        "groups": {
+          "places": "Hər hissənin yeri",
+          "talk": "Söhbət",
+          "reading": "Oxu",
+          "look": "Rəng və səma"
+        },
+        "onlyWide": "Yalnız geniş ekranda.",
+        "settings": {
+          "list": {
+            "label": "Sorğularınız",
+            "help": "Sorduğunuz şeylərin siyahısı."
+          },
+          "sphere": {
+            "label": "Sfera",
+            "help": "Bragnanın nə etdiyini göstərir və menyunu açır."
+          },
+          "answer": {
+            "label": "Cavab",
+            "help": "Söhbətin yanında, bütöv cavabın öz tərəfi olur."
+          },
+          "box": {
+            "label": "Mesaj qutusu",
+            "help": "Heç nə soruşmazdan əvvəl harada yerləşir. Söhbət başlayan kimi aşağı düşür."
+          },
+          "flow": {
+            "label": "Ekranda nə var",
+            "help": "Bir dəfəyə bir cavab, ya da mesajlaşma tətbiqindəki kimi mövzunun bütün sualları ardıcıl."
+          },
+          "fit": {
+            "label": "Uzun cavablar",
+            "help": "Uzun cavab kartının içində sürüşdürülür, ya da tam göstərilir və səhifə sürüşdürülür."
+          },
+          "steps": {
+            "label": "Addımlar",
+            "help": "Bragnanın cavab vermək üçün nə etdiyi, cavabın yuxarısında göstərilir və ya yığılır."
+          },
+          "greeting": {
+            "label": "Salamlama",
+            "help": "Heç nə soruşmazdan əvvəl sferanın altındakı cümlə."
+          },
+          "swipe": {
+            "label": "Cavablar arasında sürüşdürün",
+            "help": "Telefonda mövzunun başqa sualına keçmək üçün sürüşdürün."
+          },
+          "width": {
+            "label": "Söhbətin eni",
+            "help": "Oxuduğunuz sətirlərin uzunluğu."
+          },
+          "text": {
+            "label": "Mətnin ölçüsü",
+            "help": "Cavabların mətni."
+          },
+          "density": {
+            "label": "Aralıq",
+            "help": "Sətirlər arasında və cavabın hissələri arasında boşluq."
+          },
+          "sky": {
+            "label": "Səma",
+            "help": "Sferanın ətrafında, Bragnanın bildikləri yavaş-yavaş hərəkət edir və ya hərəkətsiz qalır."
+          },
+          "colour": {
+            "label": "Rəng",
+            "help": "Bütün tətbiq üçün seçdiyiniz rəng və ya bu düzülüş üçün ayrıca rəng."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Sferanın yanında",
+            "left": "Solda sütun",
+            "right": "Sağda sütun",
+            "button": "Düymənin arxasında"
+          },
+          "sphere": {
+            "above": "Yuxarıda",
+            "side": "Yanda",
+            "small": "Kiçik",
+            "none": "Yoxdur"
+          },
+          "answer": {
+            "here": "Söhbətdə",
+            "side": "Sağda"
+          },
+          "box": {
+            "bottom": "Aşağıda",
+            "middle": "Ortada"
+          },
+          "flow": {
+            "one": "Bir cavab",
+            "thread": "Bütün mövzu"
+          },
+          "fit": {
+            "scrolls": "Kartında",
+            "whole": "Bütöv"
+          },
+          "steps": {
+            "folded": "Qatlanmış",
+            "open": "Göstərilir"
+          },
+          "greeting": {
+            "shown": "Göstərilir",
+            "hidden": "Gizli"
+          },
+          "swipe": {
+            "no": "Xeyr",
+            "yes": "Bəli"
+          },
+          "width": {
+            "usual": "Adi",
+            "narrow": "Dar",
+            "wide": "Geniş",
+            "full": "Tam en"
+          },
+          "text": {
+            "usual": "Adi",
+            "small": "Kiçik",
+            "large": "Böyük"
+          },
+          "density": {
+            "usual": "Adi",
+            "compact": "Sıx",
+            "airy": "Havadar"
+          },
+          "sky": {
+            "live": "Hərəkətli",
+            "calm": "Hərəkətsiz"
+          },
+          "colour": {
+            "mine": "Tətbiqin rəngi",
+            "own": "Öz rəngi"
+          }
+        },
+        "wholeInThread": "Bütün mövzu ekranda olduqda, cavablar həmişə tam görünür.",
+        "moments": {
+          "label": "Nümunə nəyi göstərir",
+          "talk": "Cavabla",
+          "rest": "Başlanğıcda"
+        },
+        "drag": "Siyahını, sferanı, cavabı və ya mesaj qutusunu yerinə sürükləyin və ya yan tərəfdən seçin.",
+        "onPhone": "Telefonda heç nə yan-yana deyil: yalnız orada məna kəsb edənlər saxlanılır.",
+        "away": "Ekranda deyil. Geri qaytarmaq üçün basın:",
+        "nothingAway": "Ekranda istəmədiklərinizi buraya atın: siyahını və ya sferanı.",
+        "putBackInfo": "Onu əsas ekrana, adi yerinə qaytarır.",
+        "same": "Bu, “{name}” ilə eynidir.",
+        "useIt": "“{name}” seçin",
+        "unchanged": "Hələ heç nə dəyişməyib.",
+        "nameFirst": "Əvvəlcə ona ad verin.",
+        "save": "Yadda saxla və istifadə et",
+        "saveInfo": "Hesabınızla saxlanılır və əsas ekranınız dərhal onu qəbul edir. Sonra onu dəyişə və ya silə bilərsiniz.",
+        "saveForAll": "Hamı üçün yadda saxla",
+        "saveForAllInfo": "Burada heç bir düzüm seçməyən hər kəs dərhal onu alır. Birini seçənlər öz seçimlərini saxlayır.",
+        "back": "Geri",
+        "sample": {
+          "firstAsked": "Cümə günü Lissabona hansı qatarla?",
+          "firstAnswer": "08:12 ən sürətlisidir: 2 saat 50 dəqiqə, stollu oturacaq qalıb.",
+          "lastAsked": "Orada üç günlük plan qurun",
+          "lastAnswer": "Gəzməyə vaxt buraxan üç gün budur. Cümə: köhnə şəhər və onun mənzərə nöqtələri, sonra çay kənarında şam yeməyi.",
+          "lastAnswerMore": "Şənbə: səhər muzeylər, günortadan sonra çimərlik. Bazar günü: bazar və 17:40 qatarı.",
+          "listed1": "Noyabr fakturaları",
+          "listed2": "Sam üçün hədiyyə",
+          "listed3": "İclasın qeydləri",
+          "steps": "3 addım"
+        }
       }
     },
     "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz.",
@@ -14434,7 +14631,22 @@
         "value_presence-wide": "Varlıq, geniş: geniş ekranda kürə, onun addımları və etdikləri solda qalır. Cavab üçün sağda bütün yer var.",
         "value_classic": "Klassik: sorğularınız qatlanan sütunda, söhbət ortada, mesajlar bir-birinin altında, mesaj qutusu onun altında. Kürə yoxdur.",
         "value_workbench": "İş masası: sorğularınız, sonra söhbət qısa baloncuklarda. Sağda Bragnanın hazırda nə etdiyi və bir xəttin altında bütün cavab.",
-        "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır."
+        "value_focus": "Oxu: bir böyük cavab və başqa heç nə. Sorğularınız mesaj qutusunun üstündəki düymənin arxasındadır.",
+        "value_made": "Administratorlarınızın yaratdığı düzüm"
+      },
+      "instance_accent": {
+        "name": "İnterfeysin rəngi",
+        "about": "Heç birini seçməyənlər üçün düymələrin, keçidlərin və sferanın rəngi. Giriş səhifəsinin rəngi də budur.",
+        "value_violet": "Bənövşəyi",
+        "value_blue": "Mavi",
+        "value_sky": "Göy mavi",
+        "value_teal": "Yaşıl-göy",
+        "value_green": "Yaşıl",
+        "value_amber": "Kəhrəba",
+        "value_orange": "Narıncı",
+        "value_red": "Qırmızı",
+        "value_pink": "Çəhrayı",
+        "value_grey": "Boz"
       },
       "feature_morning_brief": {
         "name": "Səhər brifinqi",
@@ -16317,6 +16529,11 @@
       "title": "Planlaşdırılanlar yeni saat qurşağına keçirilsin?",
       "what": "Hələ “{from}” saatı ilə işləyən avtomatlaşdırmalar və xatırlatmalar: {count}. Onları keçirsəniz, hər biri öz saatını saxlayır, amma “{to}” saatı ilə: 08:00 yenə 08:00 qalır.",
       "do": "Keçir"
+    },
+    "homeLayout": {
+      "title": "“{name}” silinsin?",
+      "what": "Bu düzüm itir. Əgər ekranınızdakı budursa, instansiyanın düzümünə qayıdırsınız.",
+      "do": "Sil"
     }
   },
   "brief": {

@@ -1274,6 +1274,24 @@
       "label": "Ologramma sopra la sfera",
       "help": "Mentre Bragnan lavora, la sfera proietta ciò che sta facendo: cercare, scrivere, inviare… Il tuo dispositivo lo disegna, non il server."
     },
+    "accent": {
+      "label": "Colore",
+      "about": "Pulsanti, link e la sfera, nei browser, sul telefono e sul computer. Ciò che è fatto, ciò che richiede attenzione o ciò che non è riuscito mantiene i propri colori.",
+      "names": {
+        "violet": "Viola",
+        "blue": "Blu",
+        "sky": "Azzurro",
+        "teal": "Verde acqua",
+        "green": "Verde",
+        "amber": "Ambra",
+        "orange": "Arancione",
+        "red": "Rosso",
+        "pink": "Rosa",
+        "grey": "Grigio"
+      },
+      "ofInstance": "Predefinito qui",
+      "follow": "Torna al predefinito qui ({name})"
+    },
     "layout": {
       "label": "Disposizione della schermata iniziale",
       "about": "Solo la schermata principale cambia, ovunque tu abbia effettuato l'accesso: nei browser e nell'app del telefono.",
@@ -1353,6 +1371,185 @@
       "preview": {
         "label": "Vista in diretta di ciò che fa",
         "help": "Mentre Bragnan lavora, vedi cosa sta facendo: cercare, scrivere, inviare… La sfera lo proietta sopra di sé. Senza la sfera, è un'immagine nella pagina. Il tuo dispositivo lo disegna, non il server."
+      },
+      "make": {
+        "title": "Crea la tua",
+        "titleChange": "Modifica la tua disposizione",
+        "about": "Scegli dove va ogni parte, quanto è larga la conversazione, la dimensione del testo, il colore… Vedi il risultato man mano che procedi.",
+        "aboutForAll": "Scegli dove va ogni parte, quanto è larga la conversazione, la dimensione del testo, il colore… Chi non sceglie nulla ha quella che crei tu.",
+        "start": "Inizia",
+        "yours": "Disposizioni create qui",
+        "ownHint": "Questa l'hai creata tu.",
+        "ofAdministrators": "Creata dai tuoi amministratori",
+        "ofAdministratorsHint": "Chi qui non sceglie nulla ha questa. Parti da questa per creare la tua.",
+        "more": "Cos'altro fare con «{name}»",
+        "change": "Modifica",
+        "copy": "Parti da questa",
+        "delete": "Elimina",
+        "name": "Nome",
+        "namePlaceholder": "Lettura serale",
+        "groups": {
+          "places": "Dove va ogni parte",
+          "talk": "La conversazione",
+          "reading": "Lettura",
+          "look": "Colore e cielo"
+        },
+        "onlyWide": "Solo su schermo largo.",
+        "settings": {
+          "list": {
+            "label": "Le tue richieste",
+            "help": "L'elenco di ciò che hai chiesto."
+          },
+          "sphere": {
+            "label": "Sfera",
+            "help": "Mostra cosa sta facendo Bragnan e apre il menu."
+          },
+          "answer": {
+            "label": "Risposta",
+            "help": "Accanto alla conversazione, l'intera risposta ha un lato tutto suo."
+          },
+          "box": {
+            "label": "Casella del messaggio",
+            "help": "Dove si trova prima che tu chieda qualcosa. Scende non appena c'è una conversazione."
+          },
+          "flow": {
+            "label": "Cosa c'è sullo schermo",
+            "help": "Una risposta alla volta, oppure ogni domanda dell'argomento una dopo l'altra, come in un'app di messaggistica."
+          },
+          "fit": {
+            "label": "Risposte lunghe",
+            "help": "Una risposta lunga scorre all'interno della sua scheda, oppure si mostra per intero e scorre la pagina."
+          },
+          "steps": {
+            "label": "Passaggi",
+            "help": "Cosa ha fatto Bragnan per rispondere, mostrato in cima alla risposta o ripiegato."
+          },
+          "greeting": {
+            "label": "Saluto",
+            "help": "La frase sotto la sfera, prima che tu chieda qualcosa."
+          },
+          "swipe": {
+            "label": "Scorri tra le risposte",
+            "help": "Su un telefono, scorri per passare a un'altra domanda dell'argomento."
+          },
+          "width": {
+            "label": "Larghezza della conversazione",
+            "help": "Quanto sono lunghe le righe che leggi."
+          },
+          "text": {
+            "label": "Dimensione del testo",
+            "help": "Il testo delle risposte."
+          },
+          "density": {
+            "label": "Spaziatura",
+            "help": "Lo spazio tra le righe e tra le parti di una risposta."
+          },
+          "sky": {
+            "label": "Cielo",
+            "help": "Intorno alla sfera, ciò che Bragnan conosce si muove lentamente, o resta fermo."
+          },
+          "colour": {
+            "label": "Colore",
+            "help": "Il colore che hai scelto per l'intera app, o uno per questa disposizione."
+          }
+        },
+        "values": {
+          "list": {
+            "beside": "Accanto alla sfera",
+            "left": "Colonna a sinistra",
+            "right": "Colonna a destra",
+            "button": "Dietro un pulsante"
+          },
+          "sphere": {
+            "above": "Sopra",
+            "side": "Di lato",
+            "small": "Piccola",
+            "none": "Nessuna"
+          },
+          "answer": {
+            "here": "Nella conversazione",
+            "side": "A destra"
+          },
+          "box": {
+            "bottom": "In basso",
+            "middle": "Al centro"
+          },
+          "flow": {
+            "one": "Una risposta",
+            "thread": "Intero argomento"
+          },
+          "fit": {
+            "scrolls": "Nella sua scheda",
+            "whole": "Intera"
+          },
+          "steps": {
+            "folded": "Piegati",
+            "open": "Mostrati"
+          },
+          "greeting": {
+            "shown": "Mostrato",
+            "hidden": "Nascosto"
+          },
+          "swipe": {
+            "no": "No",
+            "yes": "Sì"
+          },
+          "width": {
+            "usual": "Normale",
+            "narrow": "Stretta",
+            "wide": "Larga",
+            "full": "Intera larghezza"
+          },
+          "text": {
+            "usual": "Normale",
+            "small": "Piccolo",
+            "large": "Grande"
+          },
+          "density": {
+            "usual": "Normale",
+            "compact": "Compatta",
+            "airy": "Ariosa"
+          },
+          "sky": {
+            "live": "In movimento",
+            "calm": "Fermo"
+          },
+          "colour": {
+            "mine": "Quello dell'app",
+            "own": "Il proprio"
+          }
+        },
+        "wholeInThread": "Con l'intero argomento sullo schermo, le risposte vengono sempre mostrate per intero.",
+        "moments": {
+          "label": "Cosa mostra l'esempio",
+          "talk": "Con una risposta",
+          "rest": "All'inizio"
+        },
+        "drag": "Trascina l'elenco, la sfera, la risposta o la casella del messaggio al suo posto, oppure scegli di fianco.",
+        "onPhone": "Su un telefono nulla è affiancato: si tiene solo ciò che ha senso lì.",
+        "away": "Non sullo schermo. Premi per rimetterlo:",
+        "nothingAway": "Lascia qui ciò che non vuoi sullo schermo: l'elenco o la sfera.",
+        "putBackInfo": "Lo rimette sulla schermata iniziale, al suo posto abituale.",
+        "same": "È lo stesso di «{name}».",
+        "useIt": "Scegli «{name}»",
+        "unchanged": "Ancora nulla è cambiato.",
+        "nameFirst": "Dagli prima un nome.",
+        "save": "Salva e usalo",
+        "saveInfo": "Viene conservato con il tuo account e la tua schermata iniziale lo adotta subito. Puoi cambiarlo o eliminarlo in seguito.",
+        "saveForAll": "Salva per tutti",
+        "saveForAllInfo": "Tutti qui che non hanno scelto alcuna disposizione la ricevono subito. Chi ne ha scelta una mantiene la propria.",
+        "back": "Indietro",
+        "sample": {
+          "firstAsked": "Quale treno per Lisbona venerdì?",
+          "firstAnswer": "L'08:12 è il più veloce: 2 h 50, con un posto al tavolo ancora libero.",
+          "lastAsked": "Pianifica tre giorni lì",
+          "lastAnswer": "Ecco tre giorni che lasciano tempo per camminare. Venerdì: la città vecchia e i suoi belvedere, poi cena sul fiume.",
+          "lastAnswerMore": "Sabato: i musei al mattino, la spiaggia al pomeriggio. Domenica: il mercato e il treno alle 17:40.",
+          "listed1": "Fatture di novembre",
+          "listed2": "Regalo per Sam",
+          "listed3": "Note della riunione",
+          "steps": "3 passaggi"
+        }
       }
     },
     "currentDeviceInfo": "Il dispositivo che stai usando adesso.",
@@ -14434,7 +14631,22 @@
         "value_presence-wide": "Presenza, ampia: su uno schermo ampio, la sfera, i suoi passaggi e ciò che sta facendo rimangono a sinistra. La risposta ha tutto lo spazio a destra.",
         "value_classic": "Classico: le tue richieste in una colonna che si piega, la conversazione come un thread al centro, la casella di messaggio sotto. Nessuna sfera.",
         "value_workbench": "Banco di lavoro: le tue richieste, poi la conversazione in brevi bolle. A destra, cosa sta facendo Bragnan ora, e sotto una riga l'intera risposta.",
-        "value_focus": "Lettura: una grande risposta e nient'altro. Le tue richieste sono dietro un pulsante sopra la casella di messaggio."
+        "value_focus": "Lettura: una grande risposta e nient'altro. Le tue richieste sono dietro un pulsante sopra la casella di messaggio.",
+        "value_made": "Una disposizione creata dai tuoi amministratori"
+      },
+      "instance_accent": {
+        "name": "Colore dell'interfaccia",
+        "about": "Il colore dei pulsanti, dei link e della sfera, per chi non ne ha scelto nessuno. È anche quello della pagina per accedere.",
+        "value_violet": "Viola",
+        "value_blue": "Blu",
+        "value_sky": "Azzurro cielo",
+        "value_teal": "Verde acqua",
+        "value_green": "Verde",
+        "value_amber": "Ambra",
+        "value_orange": "Arancione",
+        "value_red": "Rosso",
+        "value_pink": "Rosa",
+        "value_grey": "Grigio"
       },
       "feature_morning_brief": {
         "name": "Riepilogo mattutino",
@@ -16317,6 +16529,11 @@
       "title": "Spostare ciò che è pianificato nel nuovo fuso orario?",
       "what": "Automazioni e promemoria che seguono ancora l’ora di «{from}»: {count}. Se li sposta, ognuno mantiene la sua ora sull’orologio, ora quella di «{to}»: le 08:00 restano le 08:00.",
       "do": "Sposta"
+    },
+    "homeLayout": {
+      "title": "Eliminare «{name}»?",
+      "what": "Questa disposizione è persa. Se è quella sulla tua schermata, torni a quella dell'istanza.",
+      "do": "Eliminala"
     }
   },
   "brief": {

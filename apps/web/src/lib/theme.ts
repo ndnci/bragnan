@@ -1,19 +1,5 @@
 import { createTheme, SegmentedControl, type MantineColorsTuple } from "@mantine/core";
-
-// Mantine needs a 10-shade palette for its own components; our tokens (globals.css) stay the
-// source of truth for surfaces and text. Shades derived from the accent #b9b1ff / #5b4bbd.
-const accent: MantineColorsTuple = [
-  "#f1efff",
-  "#e0dcff",
-  "#c9c2ff",
-  "#b9b1ff",
-  "#a196f5",
-  "#8b7de8",
-  "#7666d6",
-  "#5b4bbd",
-  "#4b3da0",
-  "#3c3082",
-];
+import type { Accent } from "@bragnan/client/accents";
 
 // Mantine draws inputs, tracks and menus of the dark theme from this scale: its neutral greys are
 // replaced by steps between our own surfaces, so nothing looks borrowed from another interface.
@@ -39,9 +25,18 @@ const FIELD_HEIGHT: Record<string, number> = { xs: 30, sm: 36, md: 42, lg: 50, x
  */
 const removeScrollProps = { allowPinchZoom: true };
 
-export const theme = createTheme({
+/**
+ * Mantine's theme in the colour the person chose: its components take ten shades of it (contracts/accents.json). Our
+ * tokens (globals.css) stay the source of truth for surfaces and text.
+ */
+export const themeOf = (accent: Accent) => ({
+  ...theme,
+  colors: { ...theme.colors, accent: accent.shades as unknown as MantineColorsTuple },
+});
+
+const theme = createTheme({
   primaryColor: "accent",
-  colors: { accent, dark },
+  colors: { dark },
   fontFamily: "var(--font-sans)",
   defaultRadius: "md",
   cursorType: "pointer",

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { actsOf, Director, HOLD_MS, LINGER_MS, LAST_MS, type Act, type Step } from "./director";
 import { DRAW, STILL } from "./draw";
 import { HEIGHT, Pen, WIDTH, type Ink } from "./pen";
-import { drawScenes, INKS } from "./projection";
+import { drawScenes, inksOf } from "./projection";
 import { SCENES, sceneOf, type Scene } from "./scenes";
 
 const step = (tool: string | null, status = "running", kind = "tool"): Step => ({
@@ -30,7 +30,7 @@ function paper() {
       return true;
     },
   });
-  return { asked, pen: new Pen(c as unknown as Ink, INKS.dark) };
+  return { asked, pen: new Pen(c as unknown as Ink, inksOf("dark")) };
 }
 
 describe("the scene of an action", () => {

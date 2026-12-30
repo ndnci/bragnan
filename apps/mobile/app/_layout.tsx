@@ -9,6 +9,7 @@ import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { Accented } from "@/accent";
 import { useLive } from "@/board";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
@@ -38,9 +39,11 @@ export default function Root() {
   return (
     <QueryClientProvider client={qc}>
       <AppProvider>
-        <Localized>
-          <Navigation />
-        </Localized>
+        <Accented>
+          <Localized>
+            <Navigation />
+          </Localized>
+        </Accented>
       </AppProvider>
     </QueryClientProvider>
   );
@@ -112,6 +115,7 @@ function Navigation() {
           <Stack.Screen name="backups" options={{ title: t("shared.backups.title") }} />
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
           <Stack.Screen name="layouts" options={{ title: t("shared.layout.label") }} />
+          <Stack.Screen name="layout-make" options={{ title: t("shared.layout.make.title") }} />
           <Stack.Screen name="interpreter" options={{ title: t("shared.interpreter.title") }} />
           <Stack.Screen name="import" options={{ title: t("shared.imports.tab") }} />
           <Stack.Screen name="health" options={{ title: t("shared.health.title") }} />

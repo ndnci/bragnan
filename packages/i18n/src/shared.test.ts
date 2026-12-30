@@ -60,9 +60,10 @@ interface Web {
   memory: { statuses: Texts };
   settings: {
     timezone: string;
+    accent: Texts;
     deviceZone: Texts;
     tabs: { permissions: string; notifications: string; import: string; offered: string };
-    layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string } };
+    layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string }; make: Texts };
   };
   offered: Texts;
   features: Texts & { groups: Texts };
@@ -78,6 +79,7 @@ interface Web {
   confirms: {
     importing: Texts;
     healthData: { title: string; do: string };
+    homeLayout: Texts;
     fileComment: Texts;
     schedules: Texts;
   };
@@ -167,7 +169,13 @@ function shared() {
               ...only(web.settings.layout.phone, "names hints sameAs follow"),
               sphere: web.settings.layout.sphere.label,
               preview: web.settings.layout.preview.label,
+              make: only(
+                web.settings.layout.make,
+                "title titleChange about yours ownHint ofAdministrators change copy delete name namePlaceholder groups settings values wholeInThread moments same useIt unchanged nameFirst save saveInfo sample",
+              ),
+              sure: web.confirms.homeLayout,
             },
+            accent: web.settings.accent,
             zone: {
               label: web.settings.timezone,
               ...only(web.settings.deviceZone, "ask use keep here same take"),
