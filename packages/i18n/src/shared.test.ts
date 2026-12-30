@@ -60,6 +60,7 @@ interface Web {
   memory: { statuses: Texts };
   settings: {
     timezone: string;
+    accent: Texts;
     deviceZone: Texts;
     tabs: { permissions: string; notifications: string; import: string; offered: string };
     layout: Texts & { phone: Texts; sphere: { label: string }; preview: { label: string }; make: Texts };
@@ -78,6 +79,7 @@ interface Web {
   confirms: {
     importing: Texts;
     healthData: { title: string; do: string };
+    homeLayout: Texts;
     fileComment: Texts;
     schedules: Texts;
   };
