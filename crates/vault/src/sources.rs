@@ -27,6 +27,7 @@ use crate::items;
 use crate::live::{self, MAX_ITEM, TIMEOUT};
 use crate::store::{self, NewSecret, SecretKind};
 use crate::transfer::{self, Candidate, MAX_ITEMS};
+use crate::wipe;
 
 /// AAD purpose of an item's sealed reference (the same as other items: the row's content).
 const PURPOSE: &str = "secret.fields";
@@ -382,7 +383,7 @@ pub async fn token(
             .to_owned(),
     );
     let mut fields = fields;
-    crate::wipe(&mut fields);
+    wipe(&mut fields);
     Ok(token)
 }
 
