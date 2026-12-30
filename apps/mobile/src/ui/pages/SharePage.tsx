@@ -309,7 +309,11 @@ function WebSettings({
               // One where another page is cannot be chosen: it is said rather than hidden.
               ...domains.map((d) => {
                 const other = d.taken && d.page_id !== page.id;
-                return { value: d.id, label: d.domain, ...(other && { note: t("domainTaken"), disabled: true }) };
+                return {
+                  value: d.id,
+                  label: d.domain,
+                  ...(other && { note: t("domainTaken"), disabled: true }),
+                };
               }),
             ]}
             chosen={[domain]}

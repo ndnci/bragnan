@@ -302,12 +302,7 @@ function OnTheWeb({ page }: { page: Page }) {
   if (!pages.data || domains.isPending) return <ListSkeleton rows={3} />;
   const there = pages.data.find((p) => p.page_id === page.id);
   return (
-    <WebSettings
-      key={there?.updated_at ?? "new"}
-      page={page}
-      there={there}
-      domains={domains.data ?? []}
-    />
+    <WebSettings key={there?.updated_at ?? "new"} page={page} there={there} domains={domains.data ?? []} />
   );
 }
 

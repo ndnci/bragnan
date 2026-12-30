@@ -24,9 +24,7 @@ export async function proxy(request: NextRequest) {
       page.pathname = `/page/${there.page}`;
     }
     const target =
-      there && !page
-        ? redirectTarget(there.main, request.nextUrl.pathname + request.nextUrl.search)
-        : null;
+      there && !page ? redirectTarget(there.main, request.nextUrl.pathname + request.nextUrl.search) : null;
     if (target && new URL(target).hostname !== host) {
       // 301 for reads; 308 keeps the method and body of anything else.
       const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
