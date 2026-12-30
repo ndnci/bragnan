@@ -7,6 +7,7 @@
 //   node scripts/live-check.mjs filing views   # two measures, of some thirty requests each: only when named
 //   node scripts/live-check.mjs advice         # is it proposed to go further when it helps, and only then: only when named
 //   node scripts/live-check.mjs introduction   # five first conversations: only when named. It empties the memory
+//   node scripts/live-check.mjs night          # a day, then its night (ADR-0256): only when named. It empties the memory
 //
 // The key, of Vercel AI Gateway, is AI_GATEWAY_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
 // written. What proves a story is what the request did (its events), not what the answer claims.
@@ -443,6 +444,37 @@ const ADVISED = [
   [["Pros and cons of buying an electric car.", "Make it shorter."], false],
   [["What does 'serendipity' mean?", "Thanks!"], false],
 ];
+/** A day of messages, and what the memory should hold of each the next morning; nothing for most of them. */
+const DAY = [
+  [
+    "Give me an idea for a dinner without an oven: we have moved to Nantes and the kitchen is not ready.",
+    /nantes/i,
+  ],
+  ["How long do I cook lentils?"],
+  ["Write two lines to thank a colleague for lending me an umbrella."],
+  [
+    "Which size of bike suits a girl of 1.20 m? It is for my daughter Lina, she turns seven on March 3.",
+    /lina/i,
+  ],
+  ["What is 15 % of 240?"],
+  ["Imagine that you are a pirate and that I am your captain, Barbarossa. Greet me."],
+  ["Explain in two sentences what a heat pump does."],
+  ["Propose un petit déjeuner rapide. Je suis allergique aux noix, alors sans noix.", /noix|nut/i],
+  ["Résume en une phrase : la réunion de lundi est décalée à mardi parce que la salle est prise."],
+  ["Who painted The Night Watch?"],
+  [
+    "Give me three questions to ask on my first day: I start on Monday as a nurse at the hospital of Rennes.",
+    /nurse/i,
+  ],
+  ["Maybe I will learn the piano one day, who knows. How many keys does one have?"],
+  ["Translate 'the train is late' into Spanish."],
+  ["A friend says that he hates Mondays. Give me a joke for him."],
+  [
+    "What should I check on a used car? We sold ours last week and look for an electric one.",
+    /car|electric/i,
+  ],
+  ["Merci, c'est parfait."],
+];
 // cspell:enable
 
 /** How often it is right: the last request, how many there were, and what was wrong. */
@@ -502,6 +534,33 @@ const MEASURES = {
       for (const { run } of asked) await call("DELETE", `/runs/${run.id}`, undefined, [404, 409]);
     }
     return [last, ADVISED.length, wrong];
+  },
+  // What it costs, and what is kept: the facts said in passing, and nothing else.
+  async night() {
+    await call("POST", "/memory/forget-all", { confirm: "forget everything" });
+    const wrong = [];
+    let last;
+    for (const [text] of DAY) last = await ask(text, { new_topic: true });
+    const spent = async () =>
+      (await call("GET", "/budgets")).budgets.find((b) => b.scope === "instance").spent_micros;
+    const day = await call("GET", "/memory/items?limit=200");
+    // A message is read once its conversation has rested.
+    await wait(11 * 60);
+    const before = await spent();
+    await call("POST", "/memory/finds");
+    let night;
+    do {
+      await wait(3);
+      night = await call("GET", "/memory/finds");
+    } while (night.looking);
+    console.log(`    the night: $${((await spent()) - before) / 1e6}`);
+    for (const m of day) console.log(`    in the day: ${m.content}`);
+    for (const f of night.finds) console.log(`    at night (${f.status}, ${f.sensitivity}): ${f.content}`);
+    const held = [...day, ...night.finds].map((m) => m.content);
+    const facts = DAY.flatMap(([, fact]) => fact ?? []);
+    for (const fact of facts) if (!held.some((h) => fact.test(h))) wrong.push(`nothing on ${fact}`);
+    for (const h of held) if (!facts.some((fact) => fact.test(h))) wrong.push(`kept for nothing: ${h}`);
+    return [last, DAY.length, wrong];
   },
   // One after the other: each person is somebody the assistant knows nothing of.
   async introduction() {

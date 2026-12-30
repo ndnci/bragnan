@@ -203,6 +203,12 @@
   padding: 0;
   list-style: none;
 }
+/* Two on a line there: the last one of an odd number leaves no hole beside it. */
+@media (max-width: 480px) {
+  .view-tiles > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 .view-tiles > li {
   display: flex;
   flex-direction: column;

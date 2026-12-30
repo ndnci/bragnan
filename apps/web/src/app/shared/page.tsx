@@ -78,10 +78,12 @@ export default function SharedPage() {
             {s.exchanges.map((e, i) => (
               <li key={i} className="flex min-w-0 flex-col gap-4">
                 <div className="asked">
-                  <div className="answer-asked">
-                    <p className="m-0" dir="auto">
-                      {e.question}
-                    </p>
+                  <div className="asked-words">
+                    <div className="answer-asked">
+                      <p className="m-0" dir="auto">
+                        {e.question}
+                      </p>
+                    </div>
                   </div>
                 </div>
                 <AnswerValues id="" asking={false} written>

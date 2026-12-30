@@ -6,11 +6,11 @@ const ids = (text: string, of = LAYOUTS) => suggestedLayouts(text, of).suggested
 describe("what the assistant suggests", () => {
   it("is read line by line, the best first and each one once", () => {
     const { suggested, rest } = suggestedLayouts(
-      "- workbench-flow: All on one page.\n- `classic`: Like a messenger: a thread.\n- classic: Again.",
+      "- workbench: All on one page.\n- `classic`: Like a messenger: a thread.\n- classic: Again.",
       LAYOUTS,
     );
     expect(suggested.map((s) => [s.layout.id, s.why])).toEqual([
-      ["workbench-flow", "All on one page."],
+      ["workbench", "All on one page."],
       ["classic", "Like a messenger: a thread."],
     ]);
     expect(rest).toBe("");

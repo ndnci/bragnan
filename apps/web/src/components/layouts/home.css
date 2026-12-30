@@ -49,7 +49,7 @@
     padding-inline: 9px;
   }
 
-  /* The sphere, what it says and its steps on the left; the answer on the right, over the whole height. */
+  /* The sphere and what it says on the left; its steps and the answer on the right, over the whole height. */
   .home[data-split="sphere"] {
     --from: 280px;
     --column: 1000px;
@@ -60,7 +60,7 @@
   }
   .home[data-split="sphere"] > main {
     display: grid;
-    grid-template: 1fr auto auto auto auto 1fr / var(--beside) minmax(0, 1fr);
+    grid-template: 1fr auto auto auto 1fr / var(--beside) minmax(0, 1fr);
     column-gap: 26px;
     justify-items: center;
   }
@@ -74,10 +74,6 @@
   .home[data-split="sphere"] > main > .home-under {
     grid-area: 4 / 1;
   }
-  .home[data-split="sphere"] > main > .home-steps {
-    grid-area: 5 / 1;
-    width: 100%;
-  }
   .home[data-split="sphere"] > main > .run-page {
     grid-area: 1 / 2 / -1 / 2;
     align-self: end;
@@ -89,13 +85,12 @@
   }
 
   /* The conversation in the middle, what is being done and the whole answer on the right. */
-  .home:is([data-split="answer"], [data-split="joined"]) {
+  .home[data-split="answer"] {
     --to: clamp(480px, 44vw, 1000px);
     --column: 620px;
   }
 }
-.home-under:empty,
-.home-steps:empty {
+.home-under:empty {
   display: none;
 }
 .home-under {

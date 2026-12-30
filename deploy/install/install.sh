@@ -269,7 +269,7 @@ The assistant's browser (docs/operations/sandbox.md, The browser)
 
 The home screen (docs/guide/what-is-bragnan.md)
   --layout NAME         how it is arranged for who has not chosen: presence (the default),
-                        presence-thread, presence-wide, classic, workbench, workbench-flow or focus.
+                        presence-thread, presence-wide, classic, workbench or focus.
                         With a terminal a first install asks and shows each. Changed in
                         Administration, Instance; everyone chooses their own in My Bragnan
 
@@ -391,7 +391,7 @@ trap_reader|off|||Texts read twice for traps|Before Bragnan uses a page or an em
 HELPERS_BROWSERS="text light same"
 # How the home screen can be arranged (contracts/layouts.json).
 # <layouts> written by scripts/layout-art.mjs
-LAYOUTS="presence presence-thread presence-wide classic workbench workbench-flow focus"
+LAYOUTS="presence presence-thread presence-wide classic workbench focus"
 about_layout() { # its name and what it is
   case "$1" in
     presence) printf '%s' 'Presence: The sphere in the middle, and one answer at a time. Arrows go to the other questions of the topic.' ;;
@@ -399,7 +399,6 @@ about_layout() { # its name and what it is
     presence-wide) printf '%s' 'Presence, wide: On a wide screen, the sphere, its steps and what it is doing stay on the left. The answer has all the room on the right.' ;;
     classic) printf '%s' 'Classic: Your requests in a column that folds, the conversation as a thread in the middle, the message box under it. No sphere.' ;;
     workbench) printf '%s' 'Workbench: Your requests, then the conversation in short bubbles. On the right, what Bragnan is doing now, and under a line the whole answer.' ;;
-    workbench-flow) printf '%s' 'Workbench, in one piece: The same as Workbench, without the lines: the conversation and the answer are one page.' ;;
     focus) printf '%s' 'Reading: One large answer and nothing else. Your requests are behind a button above the message box.' ;;
   esac
 }
@@ -527,31 +526,6 @@ DRAWING
 │  ▒▒▒▒▒▒▒▒▒▒▒┊  ║                 ║  ┊  ──────────────────────  │
 │             ┊  ╚═════════════════╝  ┊  ──────────────          │
 │             ┊                       ┊                          │
-╰────────────────────────────────────────────────────────────────╯
-DRAWING
-      ;;
-    workbench-flow) cat <<'DRAWING'
-╭────────────────────────────────────────────────────────────────╮
-│             ┊                                                  │
-│             ┊                                                  │
-│             ┊          ▓▓▓▓▓▓▓▓▓▓▓      ░░░░░░░░░░░░░░░░░░░    │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊                           ░░░░░░░░░░░░░░░░░░░    │
-│             ┊  ───────────────          ░░░░░░░░░░░░░░░░░░░    │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊  ───────────────          ░░░░░░░░░░░░░░░░░░░    │
-│             ┊  ──────────               ░░░░░░░░░░░░░░░░░░░    │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊                           ░░░░░░░░░░░░░░░░░░░    │
-│             ┊            ▓▓▓▓▓▓▓▓▓                             │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊                          ──────────────────────  │
-│             ┊  ───────────────         ──────────────────────  │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊  ───────────────         ──────────────────────  │
-│             ┊  ──────────              ──────────────────────  │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊                          ──────────────────────  │
-│             ┊                          ──────────────────────  │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊                          ──────────────────────  │
-│             ┊  ╔═════════════════╗     ──────────────────────  │
-│  ▒▒▒▒▒▒▒▒▒▒▒┊  ║                 ║     ──────────────────────  │
-│             ┊  ╚═════════════════╝     ──────────────          │
-│             ┊                                                  │
 ╰────────────────────────────────────────────────────────────────╯
 DRAWING
       ;;

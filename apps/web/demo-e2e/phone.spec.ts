@@ -1,5 +1,6 @@
 // What a finger meets: the sections of a window one after the other, a zoom only when it is asked for.
 import { expect, test, type Page } from "@playwright/test";
+import layouts from "../../../contracts/layouts.json";
 
 const path = (page: Page) => new URL(page.url()).pathname.replace(/^\/demo/, "").replace(/\/$/, "");
 
@@ -113,7 +114,7 @@ test("Administration chooses the home screen with the pictures people choose the
   const row = dialog.getByRole("button", { name: "Change: Arrangement of the home screen" });
   await row.click();
   const choice = page.getByTestId("layouts-window");
-  await expect(choice.locator(".layout-card")).toHaveCount(7);
+  await expect(choice.locator(".layout-card")).toHaveCount(layouts.layouts.length);
   await expect(choice.locator(".layout-card[data-current]")).toHaveCount(1);
   // One's own options and screens are in My Bragnan, not here.
   await expect(choice.getByText("Phone", { exact: true })).toHaveCount(0);

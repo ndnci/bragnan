@@ -1311,7 +1311,6 @@
         "presence-wide": "Tilstedeværelse, bred",
         "classic": "Klassisk",
         "workbench": "Arbejdsbænk",
-        "workbench-flow": "Arbejdsbænk, i ét stykke",
         "focus": "Læsning"
       },
       "hints": {
@@ -1320,7 +1319,6 @@
         "presence-wide": "På en bred skærm forbliver sfæren, dens trin og hvad den laver til venstre. Svaret har al pladsen til højre.",
         "classic": "Dine forespørgsler i en kolonne der foldes, samtalen som en tråd i midten, meddelelsesboksen under den. Ingen sfære.",
         "workbench": "Dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
-        "workbench-flow": "Det samme som Arbejdsbænk, uden linjerne: samtalen og svaret er én side.",
         "focus": "Et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
       },
       "change": "Skift",
@@ -14431,7 +14429,6 @@
         "value_presence-wide": "Tilstedeværelse, bred: på en bred skærm forbliver sfæren, dens trin og hvad den laver til venstre. Svaret har al pladsen til højre.",
         "value_classic": "Klassisk: dine forespørgsler i en kolonne der foldes, samtalen som en tråd i midten, meddelelsesboksen under den. Ingen sfære.",
         "value_workbench": "Arbejdsbænk: dine forespørgsler, derefter samtalen i korte bobler. Til højre, hvad Bragnan laver nu, og under en linje hele svaret.",
-        "value_workbench-flow": "Arbejdsbænk, i ét stykke: det samme som Arbejdsbænk, uden linjerne: samtalen og svaret er én side.",
         "value_focus": "Læsning: et stort svar og intet andet. Dine forespørgsler er bag en knap over meddelelsesboksen."
       },
       "feature_morning_brief": {

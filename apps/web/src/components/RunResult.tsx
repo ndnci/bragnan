@@ -49,6 +49,9 @@ const CompareWindow = dynamic(() => import("./compare/CompareWindow").then((m) =
 const HelpersWindow = dynamic(() => import("./helpers/HelpersWindow").then((m) => m.HelpersWindow));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
 
+/** An answer longer than this needs the room of what was done on the way. A sentence said between two actions is shorter. */
+const LONG = 280;
+
 /**
  * The request on screen (ADR-0082): the steps it goes through, what the sphere says of it, then
  * the answer as it streams, in its card (ADR-0092), which takes the steps in once it is over.
@@ -74,7 +77,6 @@ export function RunResult({
   thread = false,
   under,
   low = false,
-  stepsAt,
   flat = false,
   bare = false,
 }: {
@@ -111,8 +113,6 @@ export function RunResult({
   under?: HTMLElement | null;
   /** Not beside the sphere, whatever the width of the screen: there is none, or not the room. */
   low?: boolean;
-  /** Where its steps go, when that is not above the answer. */
-  stepsAt?: HTMLElement | null;
   /** What it is doing is shown as a still picture in the page: no sphere projects it. */
   flat?: boolean;
   /** There is no sphere beside what is said of it. */
@@ -340,10 +340,11 @@ export function RunResult({
         )}
         {flat && projected}
         {reading && !full && <Waiting />}
-        {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
+        {!reading && !(done && answered) && ongoing}
         {!reading && !full && (
           <>
-            <WorkLog view={view} />
+            {/* On a phone and in a thread, what is written is what is read. */}
+            <WorkLog view={view} folded={text.length > LONG && (thread || aside)} />
             <Checked check={check} done={done} />
           </>
         )}

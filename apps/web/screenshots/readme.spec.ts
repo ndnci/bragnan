@@ -802,10 +802,11 @@ test("a robot that learned to walk", async () => {
 });
 
 // What the window that chooses one shows (ADR-0156): `layout-<id>` on a wide screen, `layout-phone-<id>` on a phone.
-// They go into the image of the web app (scripts/screenshots/layouts.sh).
+// They go into the image of the web app (scripts/screenshots/layouts.sh). The answer is being written: what each one does with
+// the steps, the work and the answer is what tells them apart.
 test("the arrangements of the home screen", async () => {
   test.setTimeout(10 * 60_000);
-  await tellTrip(page);
+  await tellTrip(page, () => "writing");
   const wide = page.viewportSize()!;
   const open = async () => {
     await page.goto(TRIP);

@@ -935,6 +935,7 @@ body:has(.speech-line) .bar-shortcuts {
 }
 /* The tail of a message, at the bottom of its right side (apps/mobile/src/ui/run/Bubble.tsx). */
 .speech-line::after,
+.asked-words::after,
 .run-question::after {
   position: absolute;
   bottom: 0;
@@ -948,7 +949,7 @@ body:has(.speech-line) .bar-shortcuts {
   inset-inline-start: -7px;
 }
 [dir="ltr"] .speech-line::after,
-[dir="rtl"] .run-question::after {
+[dir="rtl"] :is(.run-question, .asked-words)::after {
   transform: scaleX(-1);
 }
 .speech-line:has([data-whole])::after {
@@ -987,14 +988,12 @@ body:has(.speech-line) .bar-shortcuts {
 /* On a phone, what was asked is a message the person sent, its tail on their side. */
 @media (max-width: 639px), (max-height: 480px) {
   .run-question > .asked-tools {
-    top: 100%;
-    inset-inline: auto 0;
-    translate: none;
+    inset-inline: auto calc(100% + 2px);
   }
   .run-question {
     align-self: flex-end;
-    max-width: calc(100% - 23px);
-    margin-block-end: 24px;
+    /* The tail on one side, the menu on the other. */
+    max-width: calc(100% - 44px);
     margin-inline-end: 7px;
     padding: 8px 14px;
     border-radius: 20px;
@@ -1247,10 +1246,10 @@ body:has(.speech-line) .bar-shortcuts {
   z-index: 1;
   display: flex;
   flex-shrink: 0;
-  align-self: flex-start;
+  align-self: flex-end;
   gap: 6px;
   height: 0;
-  margin-inline-start: 12px;
+  margin-inline-end: 12px;
   transform: translateY(-40px);
 }
 /* A window that takes the whole screen of a phone: its title and its cross are under the clock, not behind. */
@@ -1337,8 +1336,11 @@ body:has(.speech-line) .bar-shortcuts {
   max-width: min(676px, 96%);
   margin-block: 4px 14px;
 }
-.answer-asked {
+.asked-words {
+  position: relative;
   min-width: 0;
+}
+.answer-asked {
   max-height: 40dvh;
   overflow-y: auto;
   padding: 10px 16px;
@@ -1375,13 +1377,32 @@ body:has(.speech-line) .bar-shortcuts {
 .run-question[data-edited] {
   border-radius: 8px;
 }
-/* On a phone its menu is under it: beside it, it would take the width of the words. */
+/* On a phone it is a message the person sent there too, like the question alone (`.run-question`). */
 @media (max-width: 639px), (max-height: 480px) {
   .asked {
+    gap: 2px;
+    max-width: 100%;
+  }
+  .asked-words {
+    margin-inline-end: 7px;
+  }
+  .asked-words::after {
+    content: "";
+    inset-inline-end: -7px;
+    background: var(--accent);
+  }
+  .answer-asked {
+    padding: 8px 14px;
+    border-end-end-radius: 20px;
+    background: var(--accent);
+    color: var(--surface);
+    line-height: 21px;
+  }
+  /* The way to its other versions would take the width of the words: it is under them. */
+  .asked:has(.asked-versions) {
     flex-direction: column-reverse;
     align-items: flex-end;
     gap: 0;
-    margin-block-end: 4px;
   }
 }
 .asked ~ .sent-files {
