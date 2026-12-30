@@ -1,6 +1,6 @@
-# tauri-plugin-single-instance 2.5.5 as published (https://github.com/tauri-apps/plugins-workspace), with one change: zbus 6.9
-# instead of 5 (src/platform_impl/linux.rs), for RUSTSEC-2026-0724, which has no correction in zbus 5. Used through [patch.crates-io] of
-# ../../Cargo.toml. To remove once a version of the plugin asks for zbus 6.9 or later.
+# tauri-plugin-single-instance 2.5.5 as published (https://github.com/tauri-apps/plugins-workspace), with one change: zbus 6.10
+# instead of 5 (src/platform_impl/linux.rs), for RUSTSEC-2026-0724, which has no correction in zbus 5, and RUSTSEC-2026-0740. Used through [patch.crates-io] of
+# ../../Cargo.toml. To remove once a version of the plugin asks for zbus 6.10 or later.
 [package]
 name = "tauri-plugin-single-instance"
 version = "2.5.5"
@@ -27,7 +27,7 @@ tokio = { version = "1", features = ["net"] }
 tracing = "0.1"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus = "6.9"
+zbus = "6.10"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows-sys = { version = "0.61", features = [
