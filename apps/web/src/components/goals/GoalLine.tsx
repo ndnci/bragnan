@@ -1,12 +1,13 @@
 "use client";
 
+import { isOver, lastRun, whyOf, type Goal } from "@bragnan/client/goals";
 import { Button } from "@mantine/core";
 import { IconArrowRight, IconPlayerPause, IconPlayerPlay, IconTargetArrow } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { useGoals } from "@/lib/api";
 import { useUi } from "@/lib/store";
-import { GoalBadge, isOver, lastRun, useGoalActions, whyOf, type Goal } from "./meta";
+import { GoalBadge, useGoalActions } from "./meta";
 import { Explained } from "../Explain";
 
 /**
