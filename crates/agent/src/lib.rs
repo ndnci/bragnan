@@ -129,6 +129,7 @@ pub mod traps;
 pub mod turns;
 pub mod urgent;
 pub mod usage;
+pub mod usual;
 pub mod versions;
 pub mod voice;
 pub mod voice_local;

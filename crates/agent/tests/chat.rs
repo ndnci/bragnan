@@ -1167,3 +1167,26 @@ async fn conversation(db: &Db, run: Uuid) -> Uuid {
         .await
         .unwrap()
 }
+
+#[tokio::test]
+async fn a_message_from_a_chat_starts_with_what_its_person_usually_gives() {
+    let db = fresh_db().await;
+    let calls = FakeChats::start().await;
+    let cl = calls.clients();
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    linked(&db, &cl, ada).await;
+    sqlx::query(
+        "UPDATE users SET preferences = preferences || jsonb_build_object(
+             'usual_thinking', 'deep', 'usual_check', true, 'usual_minutes', 30)",
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+    told(&db, &cl, &calls, 2, "Compare these two phones").await;
+    let run: (Option<String>, bool, Option<i32>, Option<i64>) =
+        sqlx::query_as("SELECT thinking, self_check, time_limit_min, budget_micros FROM runs")
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+    assert_eq!(run, (Some("deep".into()), true, Some(30), None));
+}

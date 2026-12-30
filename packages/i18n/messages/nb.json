@@ -267,6 +267,10 @@
       "name": "Fortsett med et emne",
       "about": "Åpner forespørslene dine, for å ta opp en av dem igjen."
     },
+    "plain": {
+      "name": "Uten mine vanlige valg",
+      "about": "Denne meldingen følger ikke med noe av det forespørslene dine vanligvis starter med."
+    },
     "budget": {
       "about": "Det meste denne forespørselen kan bruke, og hvor lenge den kan jobbe."
     },
@@ -3768,6 +3772,26 @@
     "times": "{count, plural, one {Én gang per forespørsel} other {Opptil # ganger per forespørsel}}",
     "capped": "En administrator tillater {count, plural, one {det én gang} other {det # ganger}} på det meste.",
     "forbidden": "En administrator bestemte at en forespørsel alltid venter ved en grense."
+  },
+  "usual": {
+    "title": "Det hver forespørsel starter med",
+    "about": "Velg én gang hva du vil krysse av hver gang. Meldingsboksen viser det før du sender, og du kan fjerne det for én melding. Chatteapper, kommandoer via e-post og terminalen følger det også.",
+    "thinking": "Tenking",
+    "research": "Dyp research",
+    "check": "Sjekk før du svarer",
+    "limits": "Budsjett og tid",
+    "noLimits": "Ingen egne: instansens gjelder.",
+    "change": "Endre",
+    "changeLimits": "Endre budsjettet og tiden for hver forespørsel",
+    "limitsTitle": "Budsjett og tid for hver forespørsel",
+    "limitsHelp": "Hva hver nye forespørsel kan bruke, og hvor lenge den kan jobbe. Den stopper ved en av grensene med det den har funnet, og du kan gi den mer. Den går aldri ut over grensene for rollen din og for instansen.",
+    "researchCost": "Selv et lite spørsmål blir et langt søk: hvert svar tar mye lengre tid og koster mye mer. Budsjettet og tiden nedenfor kan holde det tilbake.",
+    "keep": "Behold for de neste",
+    "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
+    "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+    "keepNone": "Start uten noe valg",
+    "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
+    "kept": "Beholdt for de neste forespørslene"
   },
   "automationCare": {
     "title": "Automatiseringer som forbedrer",

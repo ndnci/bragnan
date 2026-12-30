@@ -94,6 +94,9 @@ struct WithArgs {
     /// How long it may work, in minutes
     #[arg(long, value_name = "MINUTES", value_parser = clap::value_parser!(i32).range(1..))]
     minutes: Option<i32>,
+    /// Without what you usually give your requests (`bragnan settings`, usual-…)
+    #[arg(long)]
+    plain: bool,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -1189,6 +1192,7 @@ fn with(args: WithArgs) -> talk::With {
         private: args.private,
         introduction: false,
         edits: None,
+        plain: args.plain,
     }
 }
 

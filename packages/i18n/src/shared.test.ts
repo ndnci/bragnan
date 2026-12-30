@@ -28,6 +28,7 @@ interface Web {
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   commands: Texts;
+  usual: Texts;
   guidance: Texts & { wordsAbout: { topic: string }; example: { topic: string } };
   requestLimits: Texts;
   private: { send: Texts };
@@ -226,7 +227,8 @@ function shared() {
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
             },
-            commands: only(web.commands, "label new topic budget model attach stop help"),
+            usual: only(web.usual, "keep keepHint keepResearchHint keepNone keepNoneHint kept"),
+            commands: only(web.commands, "label new topic plain budget model attach stop help"),
             privately: web.private.send,
             limits: only(
               web.requestLimits,

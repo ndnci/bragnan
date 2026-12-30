@@ -45,6 +45,7 @@ export const menu = (adrs: Item[]): Item[] => [
     page("Answers you can see and use", "/guide/answers"),
     page("Deep research and budgets", "/guide/deep-research"),
     page("Commands", "/guide/commands"),
+    page("What every request starts with", "/guide/usual-options"),
     page("Private requests", "/guide/private-requests"),
     page("Talk in real time", "/guide/talk"),
     page("Interpreter", "/guide/interpreter"),

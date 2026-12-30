@@ -7,8 +7,9 @@ Your Bragnan can live on your own Mac, with no server to rent.
 - [Server or VPS](install.md)
 - [Windows](install-windows.md)
 - **Mac**
-- [Linux computer](install-linux.md)
+- [Linux](install-linux.md)
 - [Coolify, Dokploy…](platforms.md)
+- [Docker or Podman](all-in-one.md)
 
 <!-- /tabs -->
 
