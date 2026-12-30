@@ -3193,11 +3193,23 @@ test("automations: a scheduled request by hand, with its preview, a manual run a
     .click();
   await dialog.getByLabel("Title").fill("A new order arrived");
   await dialog.getByRole("button", { name: "Create", exact: true }).click();
-  await expect(dialog.getByText("No secret yet: deliveries are refused.")).toBeVisible();
+  await expect(dialog.getByText("No secret yet: calls are refused.")).toBeVisible();
+  await dialog.getByLabel("Which service calls?").click();
+  await page.getByRole("option", { name: /^A program of yours/ }).click();
   await dialog.getByRole("button", { name: "Create the secret" }).click();
   await expect(dialog.getByText("Copy it now: it will not be shown again")).toBeVisible();
   await expect(dialog.locator("code").filter({ hasText: /^whsec_/ })).toBeVisible();
-  await expect(dialog.locator("code").filter({ hasText: /\/api\/v1\/hooks\// })).toBeVisible();
+  await expect(
+    dialog
+      .locator("code")
+      .filter({ hasText: /\/api\/v1\/hooks\// })
+      .first(),
+  ).toBeVisible();
+  // Tried without waiting for the service: it is in the last calls.
+  await dialog.getByRole("button", { name: "Try it" }).click();
+  await expect(
+    dialog.getByRole("list", { name: "Last calls" }).getByText("Test", { exact: true }),
+  ).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/automations-webhook.png", fullPage: true });
   await page.keyboard.press("Escape");

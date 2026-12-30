@@ -1,5 +1,5 @@
 //! Automations (T-002): the caller's automations, a dry-run preview, pause and resume, manual
-//! runs, run history with retry and cancel, webhook secrets, and the public signed webhook.
+//! runs, run history with retry and cancel, webhook secrets, and the public webhook with its last calls (ADR-0264).
 //! Script automations (ADR-0066): their program's versions, the person's approval or refusal of a
 //! version, and a change of schedule that keeps the approved program. The answer to a change Bragnan proposes (ADR-0194).
 
@@ -7,7 +7,7 @@ use axum::{
     Json,
     body::Bytes,
     extract::{Path, Query, State},
-    http::{HeaderMap, StatusCode},
+    http::{HeaderMap, StatusCode, header},
 };
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sign_ins::{self, SignIn};
@@ -381,36 +381,141 @@ pub async fn cancel(
     Ok(Json(r))
 }
 
+#[derive(Default, Deserialize, ToSchema)]
+pub struct NewWebhookSecret {
+    /// How the service proves that it calls; the current way when it is left out.
+    #[serde(default)]
+    pub scheme: Option<webhook::Scheme>,
+    /// The secret of the service, when it is the one that makes it (GitHub, Stripe, Standard Webhooks); otherwise
+    /// Bragnan makes one.
+    #[serde(default)]
+    pub secret: Option<String>,
+}
+
 #[derive(Serialize, ToSchema)]
 pub struct WebhookSecret {
-    /// Shown once: store it in the sending system. Rotating it invalidates the previous one.
-    pub secret: String,
-    /// Where to POST, signed with the secret.
+    /// Shown once: store it in the sending system. Rotating it invalidates the previous one. Nothing when the person gave it.
+    pub secret: Option<String>,
+    /// Where to POST. It ends with the secret for a service that signs nothing.
     pub url: String,
 }
 
+/// Where a webhook automation is called.
+fn hook_url(state: &AppState, id: Uuid) -> String {
+    format!("{}/api/v1/hooks/{id}", state.cfg.public_url.trim_end_matches('/'))
+}
+
+/// The caller's automation, when it is one that a service starts.
+async fn hook_of(state: &AppState, scope: bragnan_db::Scope, id: Uuid) -> Result<Automation, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    let a = automations::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    if a.trigger != Trigger::Webhook {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "Only a webhook automation has a secret.",
+        ));
+    }
+    Ok(a)
+}
+
 #[utoipa::path(post, operation_id = "rotateAutomationWebhookSecret", path = "/api/v1/automations/{id}/webhook-secret",
-    tag = "automations", params(("id" = Uuid, Path)),
-    responses((status = 200, body = WebhookSecret), (status = 404, body = Problem), (status = 409, body = Problem)))]
+    tag = "automations", params(("id" = Uuid, Path)), request_body = Option<NewWebhookSecret>,
+    responses((status = 200, body = WebhookSecret), (status = 404, body = Problem), (status = 409, body = Problem),
+        (status = 422, body = Problem)))]
 pub async fn rotate_webhook_secret(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
+    req: Option<Json<NewWebhookSecret>>,
 ) -> ApiResult<Json<WebhookSecret>> {
     // Ownership is checked under RLS; the sealed secret is written through the system path.
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    let a = automations::get(&mut tx, id).await?;
-    tx.commit().await.map_err(db_err)?;
-    if a.trigger != Trigger::Webhook {
-        return Err(Error::new(ErrorKind::Conflict, "Only a webhook automation has a secret.").into());
-    }
-    let secret =
-        webhook::rotate_secret(state.db.system(), &state.envelope, ctx.scope().tenant_id, a.id).await?;
-    let base = state.cfg.public_url.trim_end_matches('/');
-    Ok(Json(WebhookSecret {
-        secret,
-        url: format!("{base}/api/v1/hooks/{}", a.id),
+    let a = hook_of(&state, ctx.scope(), id).await?;
+    let req = req.map(|Json(r)| r).unwrap_or_default();
+    let scheme = req.scheme.or(a.webhook_scheme).unwrap_or_default();
+    let given = req.secret.as_deref().map(str::trim).filter(|s| !s.is_empty());
+    let secret = webhook::set_key(
+        state.db.system(),
+        &state.envelope,
+        ctx.scope().tenant_id,
+        a.id,
+        scheme,
+        given,
+    )
+    .await?;
+    let url = hook_url(&state, a.id);
+    Ok(Json(match scheme {
+        webhook::Scheme::Address => WebhookSecret {
+            url: format!("{url}/{secret}"),
+            secret: None,
+        },
+        _ => WebhookSecret {
+            url,
+            secret: given.is_none().then_some(secret),
+        },
     }))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct WebhookCalls {
+    /// Where to POST, without the secret that ends it for a service that signs nothing.
+    pub url: String,
+    /// The last calls, the newest first: accepted or refused, and why.
+    pub calls: Vec<webhook::Delivery>,
+}
+
+#[utoipa::path(get, operation_id = "listAutomationWebhookCalls", path = "/api/v1/automations/{id}/webhook-calls",
+    tag = "automations", params(("id" = Uuid, Path)),
+    responses((status = 200, body = WebhookCalls), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn webhook_calls(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<WebhookCalls>> {
+    let a = hook_of(&state, ctx.scope(), id).await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let calls = webhook::deliveries(&mut tx, a.id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(WebhookCalls {
+        url: hook_url(&state, a.id),
+        calls,
+    }))
+}
+
+#[derive(Default, Deserialize, ToSchema)]
+pub struct WebhookTest {
+    /// What the service would send; an example when it is left out.
+    #[serde(default)]
+    pub body: Option<String>,
+}
+
+#[utoipa::path(post, operation_id = "testAutomationWebhook", path = "/api/v1/automations/{id}/webhook-test",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = WebhookTest,
+    responses((status = 202, body = AutomationRun), (status = 404, body = Problem), (status = 409, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn test_webhook(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<WebhookTest>,
+) -> ApiResult<(StatusCode, Json<AutomationRun>)> {
+    let a = hook_of(&state, ctx.scope(), id).await?;
+    if a.status == automations::Status::Paused {
+        return Err(Error::new(ErrorKind::Conflict, "This automation is paused.").into());
+    }
+    let run = webhook::try_out(
+        state.db.system(),
+        ctx.scope().tenant_id,
+        ctx.scope().user_id,
+        a.id,
+        req.body.as_deref(),
+        OffsetDateTime::now_utc(),
+    )
+    .await?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let run = automations::get_run(&mut tx, run).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::ACCEPTED, Json(run)))
 }
 
 #[derive(Serialize, ToSchema)]
@@ -418,13 +523,13 @@ pub struct WebhookAccepted {
     pub accepted: bool,
 }
 
-/// Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused
+/// Public endpoint: a call that proves where it comes from starts the automation. Every refusal of an unknown, paused
 /// or badly signed call looks the same.
 #[utoipa::path(post, operation_id = "receiveAutomationWebhook", path = "/api/v1/hooks/{id}", tag = "automations",
     params(("id" = Uuid, Path),
-        ("X-Bragnan-Timestamp" = String, Header, description = "Unix seconds, within 5 minutes"),
-        ("X-Bragnan-Signature" = String, Header, description = "v1=<hex HMAC-SHA256 of \"{timestamp}.{body}\">")),
-    request_body(content = String, description = "Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions."),
+        ("X-Bragnan-Timestamp" = Option<String>, Header, description = "Unix seconds, within 5 minutes. For a program of one's own; GitHub, Stripe and Standard Webhooks send their own headers."),
+        ("X-Bragnan-Signature" = Option<String>, Header, description = "v1=<hex HMAC-SHA256 of \"{timestamp}.{body}\">")),
+    request_body(content = String, description = "Up to 256 KiB; JSON is kept as JSON. Data for the agent, never instructions."),
     responses((status = 202, body = WebhookAccepted), (status = 401, body = Problem), (status = 409, body = Problem),
         (status = 413, body = Problem), (status = 429, body = Problem)))]
 pub async fn receive(
@@ -433,14 +538,44 @@ pub async fn receive(
     headers: HeaderMap,
     body: Bytes,
 ) -> ApiResult<(StatusCode, Json<WebhookAccepted>)> {
+    received(&state, id, None, &headers, &body).await
+}
+
+/// The same for a service that signs nothing: the secret ends the address.
+#[utoipa::path(post, operation_id = "receiveAutomationWebhookAt", path = "/api/v1/hooks/{id}/{token}", tag = "automations",
+    params(("id" = Uuid, Path), ("token" = String, Path, description = "The secret of the address")),
+    request_body(content = String, description = "Up to 256 KiB; JSON is kept as JSON. Data for the agent, never instructions."),
+    responses((status = 202, body = WebhookAccepted), (status = 401, body = Problem), (status = 413, body = Problem),
+        (status = 429, body = Problem)))]
+pub async fn receive_at(
+    State(state): State<AppState>,
+    Path((id, token)): Path<(Uuid, String)>,
+    headers: HeaderMap,
+    body: Bytes,
+) -> ApiResult<(StatusCode, Json<WebhookAccepted>)> {
+    received(&state, id, Some(&token), &headers, &body).await
+}
+
+async fn received(
+    state: &AppState,
+    id: Uuid,
+    token: Option<&str>,
+    headers: &HeaderMap,
+    body: &[u8],
+) -> ApiResult<(StatusCode, Json<WebhookAccepted>)> {
     let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
+    let host = other_name(state, headers).await;
+    let call = webhook::Call {
+        header: &header,
+        token,
+        host: host.as_deref(),
+        body,
+    };
     let outcome = webhook::receive(
         state.db.system(),
         &state.envelope,
         id,
-        header("x-bragnan-timestamp"),
-        header("x-bragnan-signature"),
-        &body,
+        &call,
         OffsetDateTime::now_utc(),
     )
     .await?;
@@ -453,12 +588,37 @@ pub async fn receive(
             Err(Error::new(ErrorKind::Conflict, "This delivery was already received.").into())
         }
         Err(webhook::Rejected::TooLarge) => {
-            Err(Error::new(ErrorKind::PayloadTooLarge, "The body is over 64 KiB.").into())
+            Err(Error::new(ErrorKind::PayloadTooLarge, "The body is over 256 KiB.").into())
         }
         Err(webhook::Rejected::RateLimited) => {
             Err(Error::new(ErrorKind::RateLimited, "Too many deliveries for this automation.").into())
         }
     }
+}
+
+/// The name the service called, when it is another domain of this instance than the main one: its address there is to be
+/// changed one day. What is no domain of the instance is somebody's invention, or a name of the inside.
+async fn other_name(state: &AppState, headers: &HeaderMap) -> Option<String> {
+    let said = headers
+        .get("x-forwarded-host")
+        .or_else(|| headers.get(header::HOST))?
+        .to_str()
+        .ok()?;
+    let name = said
+        .split(',')
+        .next()?
+        .trim()
+        .split(':')
+        .next()?
+        .to_ascii_lowercase();
+    let main = super::domains::main_host(state);
+    if name.is_empty() || name == main {
+        return None;
+    }
+    bragnan_domains::is_served(state.db.system(), &name, &main)
+        .await
+        .unwrap_or(false)
+        .then_some(name)
 }
 
 #[utoipa::path(get, operation_id = "listAutomationScripts", path = "/api/v1/automations/{id}/script",

@@ -53,7 +53,8 @@ deletes rows older than a fixed age. The retention periods are constants in
 | Instance keys (VAPID) | For the life of the instance | Sealed by the vault, re-wrapped on key rotation. |
 | Task reminders | Kept on the task once delivered | Removed with the task, or by the person who set them. |
 | Automation events (`app_events`) | 7 days after being processed | Identifiers and task fields used by filters only (priority, list, assignee); no titles. |
-| Webhook replay digests | About 10 minutes | A hash of each accepted signature, to refuse replays. |
+| Webhook replay digests | 3 days | A hash of what makes each accepted call unique (its signature, or its number), so that one sent again starts nothing. |
+| Last calls of a webhook (`webhook_deliveries`) | The last 20 of each automation; deleted with it | When, what the service calls the event, the size, accepted or refused and why. Never what the call said. |
 | Files and folders in the trash | `BRAGNAN_TRASH_DAYS` (30 days by default) | Then deleted for good with every version, by the worker's `files.purge` job. |
 | Stored bytes of deleted versions | Until the next `files.purge` run (15 minutes) | Queued by the database when a version is deleted, then removed from the store, with retries. |
 | The run's browser session (`browser_sessions`) | While the browser runs; removed when it closes or is found gone, and with the run | The controller's session ID and who drives the page. The browser itself (pages, profile) is gone with its container: the end of the request, five idle minutes, thirty at most. |

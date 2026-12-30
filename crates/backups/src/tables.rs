@@ -323,6 +323,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("jobs", PASSING),
     ("tries", PASSING),
     ("webhook_receipts", PASSING),
+    ("webhook_deliveries", PASSING),
     ("app_requests", INSTANCE),
     ("app_publications", INSTANCE),
     ("app_packages", INSTANCE),

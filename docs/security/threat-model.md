@@ -1139,7 +1139,12 @@ signature test vector.
 
 ### Replay
 
-- Webhooks are signed, and a digest of each accepted signature is kept to refuse replays.
+- Webhooks are signed, and a digest of each accepted signature, or of the number the service gives the call, is kept for three
+  days: the same call starts nothing twice.
+- An address with its secret at the end, for services that sign nothing ([ADR-0264](../architecture/adr/0264-webhooks-from-anyone.md)),
+  can be called again by whoever read it. The person is told so before making one, can make another at any time, and it opens
+  nothing else than this automation, at most 60 times an hour. Bragnan makes that secret itself (32 random bytes), shows it once and
+  leaves it out of its logs. A proxy in front of Bragnan may log addresses: that is said in the guide.
 - Invitations, pairing codes, sign-in attempts, OAuth states and codes, passkey challenges, TOTP
   codes and recovery codes all work only once.
 - External tool calls carry an idempotency key, and a call with an unknown outcome is never
