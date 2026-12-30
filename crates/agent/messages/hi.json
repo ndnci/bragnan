@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "कार्यशाला देखी गई।",
   "kept_the_new_login_in_the_vault": "नया लॉगिन वॉल्ट में रखा गया।",
   "removed_the_login_the_sign_up_did": "लॉगिन हटा दिया गया: साइन-अप नहीं हुआ।",
-  "you_took_over_the_browser_on": "{host} पर ब्राउज़र का नियंत्रण ले लिया गया।"
+  "you_took_over_the_browser_on": "{host} पर ब्राउज़र का नियंत्रण ले लिया गया।",
+  "nobody_gave_this_address_of_searching_for": "{site} का यह पता नहीं दिया गया: इसके बजाय पृष्ठ खोजा जा रहा है।",
+  "read_earlier_work_of_this_conversation": "इस बातचीत का पहले का काम पढ़ा गया।",
+  "no_bank_account": "कोई बैंक खाता नहीं।",
+  "nothing_matches": "कुछ भी मेल नहीं खाता।",
+  "created_a_contact_card": "एक संपर्क कार्ड बनाया गया।",
+  "changed_a_contact_card": "एक संपर्क कार्ड बदला गया।"
 }

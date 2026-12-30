@@ -362,5 +362,12 @@
   "deep_research_already_on": "Pesquisa profunda já ativada.",
   "looked_at_the_workshop": "Oficina consultada.",
   "kept_the_new_login_in_the_vault": "Novo início de sessão guardado no cofre.",
-  "removed_the_login_the_sign_up_did": "Início de sessão removido: o registo não foi realizado."
+  "removed_the_login_the_sign_up_did": "Início de sessão removido: o registo não foi realizado.",
+  "you_took_over_the_browser_on": "Controlo do navegador em {host} assumido.",
+  "nobody_gave_this_address_of_searching_for": "Este endereço de {site} não fornecido: à procura da página em vez disso.",
+  "read_earlier_work_of_this_conversation": "Trabalho anterior desta conversa lido.",
+  "no_bank_account": "Sem conta bancária.",
+  "nothing_matches": "Nada corresponde.",
+  "created_a_contact_card": "Cartão de contacto criado.",
+  "changed_a_contact_card": "Cartão de contacto alterado."
 }

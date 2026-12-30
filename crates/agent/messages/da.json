@@ -362,5 +362,12 @@
   "deep_research_already_on": "Dybdegående research er allerede slået til.",
   "looked_at_the_workshop": "Kigget på værkstedet.",
   "kept_the_new_login_in_the_vault": "Gemt det nye login i boksen.",
-  "removed_the_login_the_sign_up_did": "Fjernet loginoplysningerne: tilmeldingen fandt ikke sted."
+  "removed_the_login_the_sign_up_did": "Fjernet loginoplysningerne: tilmeldingen fandt ikke sted.",
+  "you_took_over_the_browser_on": "Browseren overtaget på {host}.",
+  "nobody_gave_this_address_of_searching_for": "Ingen adresse til {site} angivet: søgt efter siden i stedet.",
+  "read_earlier_work_of_this_conversation": "Tidligere arbejde i denne samtale læst.",
+  "no_bank_account": "Ingen bankkonto.",
+  "nothing_matches": "Intet matcher.",
+  "created_a_contact_card": "Kontaktkort oprettet.",
+  "changed_a_contact_card": "Kontaktkort ændret."
 }

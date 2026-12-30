@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "Sett på verkstedet.",
   "kept_the_new_login_in_the_vault": "Beholdt den nye innloggingen i hvelvet.",
   "removed_the_login_the_sign_up_did": "Fjernet innloggingen: registreringen ble ikke gjennomført.",
-  "you_took_over_the_browser_on": "Overtatt nettleseren på {host}."
+  "you_took_over_the_browser_on": "Overtatt nettleseren på {host}.",
+  "nobody_gave_this_address_of_searching_for": "Ingen oppga denne adressen for {site}: søkt etter siden i stedet.",
+  "read_earlier_work_of_this_conversation": "Lest tidligere arbeid i denne samtalen.",
+  "no_bank_account": "Ingen bankkonto.",
+  "nothing_matches": "Ingenting samsvarer.",
+  "created_a_contact_card": "Opprettet et kontaktkort.",
+  "changed_a_contact_card": "Endret et kontaktkort."
 }

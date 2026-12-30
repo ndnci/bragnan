@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "已查看工坊。",
   "kept_the_new_login_in_the_vault": "已将新登录信息保存在保险库中。",
   "removed_the_login_the_sign_up_did": "已移除登录信息：注册未进行。",
-  "you_took_over_the_browser_on": "已接管 {host} 上的浏览器。"
+  "you_took_over_the_browser_on": "已接管 {host} 上的浏览器。",
+  "nobody_gave_this_address_of_searching_for": "未提供 {site} 的这个地址：改为搜索该页面。",
+  "read_earlier_work_of_this_conversation": "已阅读此对话的早期工作。",
+  "no_bank_account": "没有银行账户。",
+  "nothing_matches": "没有匹配项。",
+  "created_a_contact_card": "已创建联系人卡片。",
+  "changed_a_contact_card": "已更改联系人卡片。"
 }

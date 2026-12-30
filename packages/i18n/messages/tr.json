@@ -2478,6 +2478,8 @@
       "worked": "{time} boyunca çalıştı",
       "working": "{time} boyunca çalışıyor",
       "thought": "Düşünüyor",
+      "thinking": "Düşünüyor…",
+      "thoughtApart": "Bunun hakkında başka bir dilde düşündü",
       "yours": "Siz yazdınız",
       "more": "Tümünü okuyun",
       "less": "Daha az gösterin"

@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "工房を確認しました。",
   "kept_the_new_login_in_the_vault": "新しいログイン情報を保管庫に保存しました。",
   "removed_the_login_the_sign_up_did": "ログイン情報を削除しました：サインアップは行われませんでした。",
-  "you_took_over_the_browser_on": "{host}でブラウザを引き継ぎました。"
+  "you_took_over_the_browser_on": "{host}でブラウザを引き継ぎました。",
+  "nobody_gave_this_address_of_searching_for": "この{site}のアドレスは提供されていません: 代わりにページを検索しています。",
+  "read_earlier_work_of_this_conversation": "この会話の以前の作業を読みました。",
+  "no_bank_account": "銀行口座がありません。",
+  "nothing_matches": "一致するものがありません。",
+  "created_a_contact_card": "連絡先カードを作成しました。",
+  "changed_a_contact_card": "連絡先カードを変更しました。"
 }

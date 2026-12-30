@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "Katsottiin verstasta.",
   "kept_the_new_login_in_the_vault": "Uusi kirjautumistieto tallennettiin holviin.",
   "removed_the_login_the_sign_up_did": "Kirjautumistieto poistettiin: rekisteröitymistä ei tapahtunut.",
-  "you_took_over_the_browser_on": "Selain otettiin haltuun osoitteessa {host}."
+  "you_took_over_the_browser_on": "Selain otettiin haltuun osoitteessa {host}.",
+  "nobody_gave_this_address_of_searching_for": "Tätä osoitetta sivustolle {site} ei annettu: etsitään sivua sen sijaan.",
+  "read_earlier_work_of_this_conversation": "Tämän keskustelun aiemmat työt luettu.",
+  "no_bank_account": "Ei pankkitiliä.",
+  "nothing_matches": "Ei osumia.",
+  "created_a_contact_card": "Yhteystietokortti luotu.",
+  "changed_a_contact_card": "Yhteystietokorttia muutettu."
 }

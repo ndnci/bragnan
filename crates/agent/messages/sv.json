@@ -362,5 +362,12 @@
   "deep_research_already_on": "Djupforskning är redan på.",
   "looked_at_the_workshop": "Tittat på verkstaden.",
   "kept_the_new_login_in_the_vault": "Sparat den nya inloggningen i valvet.",
-  "removed_the_login_the_sign_up_did": "Tagit bort inloggningen: registreringen genomfördes inte."
+  "removed_the_login_the_sign_up_did": "Tagit bort inloggningen: registreringen genomfördes inte.",
+  "you_took_over_the_browser_on": "Webbläsaren på {host} övertagen.",
+  "nobody_gave_this_address_of_searching_for": "Ingen angav den här adressen till {site}: sökt efter sidan i stället.",
+  "read_earlier_work_of_this_conversation": "Tidigare arbete i den här konversationen läst.",
+  "no_bank_account": "Inget bankkonto.",
+  "nothing_matches": "Inget matchar.",
+  "created_a_contact_card": "Kontaktkort skapat.",
+  "changed_a_contact_card": "Kontaktkort ändrat."
 }

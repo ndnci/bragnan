@@ -363,5 +363,11 @@
   "looked_at_the_workshop": "تم الاطلاع على الورشة.",
   "kept_the_new_login_in_the_vault": "تم حفظ تسجيل الدخول الجديد في الخزنة.",
   "removed_the_login_the_sign_up_did": "تمت إزالة تسجيل الدخول: لم يتم التسجيل.",
-  "you_took_over_the_browser_on": "تم تولي التحكم في المتصفح على {host}."
+  "you_took_over_the_browser_on": "تم تولي التحكم في المتصفح على {host}.",
+  "nobody_gave_this_address_of_searching_for": "لم يتم تقديم هذا العنوان الخاص بـ {site}: تم البحث عن الصفحة بدلاً من ذلك.",
+  "read_earlier_work_of_this_conversation": "تمت قراءة الأعمال السابقة لهذه المحادثة.",
+  "no_bank_account": "لا يوجد حساب بنكي.",
+  "nothing_matches": "لا يوجد شيء مطابق.",
+  "created_a_contact_card": "تم إنشاء بطاقة جهة اتصال.",
+  "changed_a_contact_card": "تم تغيير بطاقة جهة اتصال."
 }
