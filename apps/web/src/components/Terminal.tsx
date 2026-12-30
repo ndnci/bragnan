@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { CopyIcon } from "./Copy";
 
 /** What the first characters of a line say of it, as the installer and the scripts of the server write them. */
@@ -28,6 +28,7 @@ export function Terminal({
   text: string;
   tall?: boolean;
 }) {
+  const name = useId();
   const box = useRef<HTMLPreElement>(null);
   const follows = useRef(true);
   const shown = text.trimEnd();
@@ -39,11 +40,16 @@ export function Terminal({
   return (
     <figure className="terminal" data-testid="terminal">
       <figcaption className="terminal-head">
-        <span className="min-w-0 truncate">{title}</span>
+        <span id={name} className="min-w-0 truncate">
+          {title}
+        </span>
         <CopyIcon value={shown} />
       </figcaption>
       <pre
         ref={box}
+        // The keyboard goes into it to read: whoever listens to the page is told what it is.
+        role="region"
+        aria-labelledby={name}
         tabIndex={0}
         dir="ltr"
         // Read line by line as they come, it would never let anything else be heard.
