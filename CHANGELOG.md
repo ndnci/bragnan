@@ -10,6 +10,7 @@ its Conventional Commits.
 - **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
   after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
   ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
+- **On the phone**, a goal is under its answer as on the web: where it stands, its latest turn, and buttons to hold it, let it go on or give it up.
 - After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
 
 ### Vault

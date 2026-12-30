@@ -29,6 +29,7 @@ import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
+import { goesOn as goalGoesOn } from "@bragnan/client/goals";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
 import { copies, forgetHere } from "./offline/device";
@@ -6350,8 +6351,7 @@ export function useGoals() {
   return useQuery({
     queryKey: goalsKey,
     queryFn: () => unwrap(api.GET("/api/v1/goals")),
-    refetchInterval: (q) =>
-      q.state.data?.goals.some((g) => ["waiting", "working", "checking"].includes(g.state)) ? 5_000 : false,
+    refetchInterval: (q) => (q.state.data?.goals.some(goalGoesOn) ? 5_000 : false),
   });
 }
 

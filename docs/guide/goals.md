@@ -30,7 +30,7 @@ It is also put on hold when its turns are used up, when a turn fails, and when a
 until you say so. **Go on** gives it ten more turns when it had none left.
 
 Under each answer that belongs to a goal, a line says which turn it was and where the goal stands, with **Pause**.
-**Give up**, in **Tasks → Goals**, also stops what is being done.
+**Give up**, in **Tasks → Goals** or under the answer on the phone, also stops what is being done.
 
 ## What it costs, and what stops it
 

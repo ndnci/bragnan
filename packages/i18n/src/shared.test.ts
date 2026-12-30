@@ -72,6 +72,8 @@ interface Web {
   advice: Texts;
   selfCheck: Texts;
   asGoal: Texts;
+  goals: Texts;
+  tips: { goal: Record<string, string> };
   dislike: Texts;
   together: Texts;
   thread: Texts;
@@ -244,6 +246,14 @@ function shared() {
             urgent: only(web.urgent, "title hint remove mark unmark"),
             advice: only(web.advice, "title think compare research check automate goal urgent"),
             selfCheck: web.selfCheck,
+            // Under an answer that was a turn of a goal: the list of them is on the web.
+            goals: {
+              ...only(web.goals, "one turn last states why pause resume more stop stopConfirm"),
+              lastInfo: web.tips.goal.last,
+              resumeInfo: web.tips.goal.resume,
+              moreInfo: web.tips.goal.more,
+              cancel: web.common.cancel,
+            },
             asGoal: {
               ...web.asGoal,
               refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),
