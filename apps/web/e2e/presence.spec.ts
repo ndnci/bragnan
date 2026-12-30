@@ -271,7 +271,8 @@ test("presence screen: sphere, status, composer, guide", async () => {
   // Only what is useful: no logo, slogan, idle status, theme, guide or settings buttons.
   await expect(page.getByRole("heading", { name: "What’s on your mind, Ada?" })).toBeVisible();
   await expect(page.getByText(/Here when you need me|Your intelligence|Not another chatbot/)).toHaveCount(0);
-  await expect(page.locator("header").getByRole("button")).toHaveCount(3);
+  // Search, the pages, notifications and the account.
+  await expect(page.locator("header").getByRole("button")).toHaveCount(4);
   await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
   // The tour starts once the setup assistant closes. Using the control it shows goes on.
   await expect(page.getByRole("dialog", { name: "This is Bragnan" })).toBeVisible();

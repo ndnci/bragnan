@@ -49,6 +49,9 @@ export function Header() {
   const current = useCurrentWorkspace();
   const [sphere] = useSphere();
   const label = useWorkspaceLabel();
+  const pages = useOffered("pages");
+  const onPages = useUi((s) => !!s.home.pages);
+  const turn = useUi((s) => s.turn);
   // On a phone, what the sphere says stops before them while an answer is read (run/RunSpeech.tsx).
   const actions = useCssSize("--header-actions", "offsetWidth");
   if (!me) return null;
@@ -172,12 +175,25 @@ export function Header() {
                 <Menu.Divider />
               </>
             )}
+            {pages && !onPages && (
+              // On a phone its button leaves the bar while the sphere speaks beside it (globals.css).
+              <Menu.Item
+                data-autofocus={workspaces.length === 0 || undefined}
+                data-tour="skip"
+                leftSection={
+                  <IconLayoutDashboard size={17} stroke={1.6} className="text-muted" aria-hidden />
+                }
+                onClick={turn}
+              >
+                {t("pages.open")}
+              </Menu.Item>
+            )}
             {places.map(({ id, icon: Icon }, i) => (
               <div key={id}>
                 {id === "account" && <Menu.Divider />}
                 <Row id={id} name={t(`menu.items.${id}.label`)}>
                   <Menu.Item
-                    data-autofocus={(i === 0 && workspaces.length === 0) || undefined}
+                    data-autofocus={(i === 0 && workspaces.length === 0 && (!pages || onPages)) || undefined}
                     pe={40}
                     data-guide={sphere ? undefined : `menu.${id}`}
                     leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
@@ -372,7 +388,7 @@ function TurnButton() {
         radius={13}
         aria-label={t(onPages ? "home" : "open")}
         aria-keyshortcuts="Alt+P"
-        className="shrink-0"
+        className="bar-turn shrink-0"
         data-testid="turn"
         onPointerEnter={() => setPressed(false)}
         onBlur={() => setPressed(false)}
