@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, FileButton, Input, TextInput } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Input, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconPlus, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -114,18 +114,19 @@ export function LinkFields({
               value={l.name}
               onChange={(e) => change(i, { name: e.currentTarget.value })}
             />
-            <ActionIcon
-              variant="subtle"
-              color="gray"
-              size={36}
-              aria-label={t("linkRemove", { n: i + 1 })}
-              title={t("linkRemove", { n: i + 1 })}
-              onClick={() =>
-                onChange(links.length === 1 ? [{ name: "", url: "" }] : links.filter((_, n) => n !== i))
-              }
-            >
-              <IconTrash size={16} aria-hidden="true" />
-            </ActionIcon>
+            <Tooltip label={t("linkRemove", { n: i + 1 })}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                size={36}
+                aria-label={t("linkRemove", { n: i + 1 })}
+                onClick={() =>
+                  onChange(links.length === 1 ? [{ name: "", url: "" }] : links.filter((_, n) => n !== i))
+                }
+              >
+                <IconTrash size={16} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
           </li>
         ))}
       </ul>

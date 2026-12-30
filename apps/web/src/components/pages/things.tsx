@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Progress, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Button, Progress, Tooltip, UnstyledButton } from "@mantine/core";
 import {
   IconAlarm,
   IconCake,
@@ -290,21 +290,16 @@ export function MonthTile() {
     ),
   );
   const step = (label: string, n: number, icon: ReactNode) => (
-    <ActionIcon
-      variant="subtle"
-      color="gray"
-      size={28}
-      aria-label={label}
-      title={label}
-      onClick={() => setBy(by + n)}
-    >
-      {icon}
-    </ActionIcon>
+    <Tooltip label={label}>
+      <ActionIcon variant="subtle" color="gray" size={28} aria-label={label} onClick={() => setBy(by + n)}>
+        {icon}
+      </ActionIcon>
+    </Tooltip>
   );
   return (
     <div className="flex h-full flex-col gap-1">
       <div className="flex items-center justify-between">
-        {step(t("before"), -1, <IconChevronLeft size={16} className="rtl:rotate-180" aria-hidden="true" />)}
+        {step(t("before"), -1, <IconChevronLeft size={16} aria-hidden="true" />)}
         <UnstyledButton
           className="rounded-lg px-2 text-[13px] font-medium"
           disabled={by === 0}
@@ -316,7 +311,7 @@ export function MonthTile() {
             {format.dateTime(utc(`${month}-01`), { month: "long", year: "numeric", timeZone: "UTC" })}
           </span>
         </UnstyledButton>
-        {step(t("after"), 1, <IconChevronRight size={16} className="rtl:rotate-180" aria-hidden="true" />)}
+        {step(t("after"), 1, <IconChevronRight size={16} aria-hidden="true" />)}
       </div>
       <table className="page-month">
         <thead>
@@ -404,6 +399,19 @@ export function SpendingTile() {
 
 const HEALTH_ICONS = { steps: IconShoe, sleep: IconMoon, heart: IconHeartbeat, weight: IconScale };
 
+/** A figure and its unit, in any language: the digits are what one reads from afar, the words are smaller. */
+function Figure({ children }: { children: string }) {
+  return children.split(/(\p{Nd}(?:[\p{Nd}.,٫٬\u00a0\u202f]*\p{Nd})?)/u).map((part, i) =>
+    i % 2 ? (
+      part
+    ) : (
+      <span key={i} className="text-xs font-normal text-muted">
+        {part}
+      </span>
+    ),
+  );
+}
+
 /** The last figure of each measure the phone sent. */
 export function HealthTile() {
   const t = useTranslations("pages.health");
@@ -441,7 +449,7 @@ export function HealthTile() {
   });
   if (last.length === 0) return <Empty>{td("none")}</Empty>;
   return (
-    <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-2">
+    <dl className="m-0 grid grid-cols-2 gap-2">
       {last.map(({ measure, day, value }) => {
         const Glyph = HEALTH_ICONS[measure];
         return (
@@ -450,7 +458,9 @@ export function HealthTile() {
               <Glyph size={14} className="shrink-0 text-accent" aria-hidden="true" />
               {tm(measure)}
             </dt>
-            <dd className="m-0 text-lg font-semibold tabular-nums">{said(measure, value)}</dd>
+            <dd className="m-0 text-lg font-semibold tabular-nums">
+              <Figure>{said(measure, value)}</Figure>
+            </dd>
             <dd className="m-0 text-[11px] text-muted">
               {day === today
                 ? t("today")

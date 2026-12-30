@@ -3969,14 +3969,14 @@ async fn people_arrange_pages_of_their_own() {
     assert_eq!(short["config"]["text"].as_str().unwrap().len(), 280);
 
     // Where they go is said for all of them, and none covers another.
-    let place = |t: &Value, y: i64| json!({ "id": t["id"], "x": 0, "y": y, "w": 12, "h": 3 });
-    let places: Vec<Value> = held.iter().zip(0..).map(|(t, i)| place(t, i * 3)).collect();
+    let place = |t: &Value, y: i64| json!({ "id": t["id"], "x": 0, "y": y, "w": 12, "h": 6 });
+    let places: Vec<Value> = held.iter().zip(0..).map(|(t, i)| place(t, i * 6)).collect();
     let put = format!("{one}/places");
     let (s, _, page) = ada("PUT", &put, json!({ "places": places })).await;
     assert_eq!(s, StatusCode::OK, "{page}");
     assert_eq!(
         (&page["tiles"][1]["y"], &page["tiles"][1]["w"]),
-        (&json!(3), &json!(12))
+        (&json!(6), &json!(12))
     );
     let (s, _, refused) = ada("PUT", &put, json!({ "places": places[1..] })).await;
     assert_eq!(s, StatusCode::CONFLICT, "{refused}");

@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button } from "@mantine/core";
+import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { useLocalStorage } from "@mantine/hooks";
 import {
   IconCloud,
@@ -244,15 +244,11 @@ export function TimerTile({ id, minutes }: { id: string; minutes: number }) {
           </Button>
         )}
         {begun && (
-          <ActionIcon
-            variant="default"
-            size={28}
-            aria-label={t("again")}
-            title={t("again")}
-            onClick={() => setState({})}
-          >
-            <IconRotateClockwise size={15} aria-hidden="true" />
-          </ActionIcon>
+          <Tooltip label={t("again")}>
+            <ActionIcon variant="default" size={28} aria-label={t("again")} onClick={() => setState({})}>
+              <IconRotateClockwise size={15} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
         )}
       </div>
     </div>
