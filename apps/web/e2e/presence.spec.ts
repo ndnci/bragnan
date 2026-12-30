@@ -663,6 +663,8 @@ async function longTopic(id: string, count: number) {
 }
 
 test("home as a thread: the whole topic, read as one scrolls, and nothing moves", async () => {
+  // Around a minute on a computer of the CI, and the usual limit is a minute and a half.
+  test.setTimeout(180_000);
   const arrange = async (name: string) => {
     await page.goto("/account/home");
     const kept = page.waitForResponse(

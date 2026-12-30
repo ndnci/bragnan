@@ -171,16 +171,20 @@
 }
 /*
  * Where the page does not scroll, an answer being written has room first: what is open above it gives its own, down to its
- * first line, and comes back when an action follows.
+ * first line, and comes back when an action follows. What a person opened by hand is what they want to read: the answer, which
+ * scrolls, gives its room first.
  */
 @media (min-width: 900px) and (min-height: 701px) {
   .run-page > .answer-card {
     min-height: 130px;
   }
-  .run-page:has(> .answer-card) > .work-log[data-open] {
+  .run-page:has(> .answer-card) > .work-log[data-open]:not([data-chosen]) {
     flex-shrink: 100;
     min-height: 32px;
     overflow: hidden;
+  }
+  .run-page:where(:has(> .work-log[data-chosen])) > .answer-card {
+    flex-shrink: 4;
   }
   .run-page:has(> .answer-card) > [data-testid="run-went-on"] {
     display: none;
