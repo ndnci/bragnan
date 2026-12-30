@@ -38091,8 +38091,6 @@ export interface operations {
                 recent?: boolean;
                 /** @description The trash instead of live files. */
                 trash?: boolean;
-                /** @description The last ones added or changed, across the workspace, newest first. */
-                recent?: boolean;
             };
             header?: never;
             path?: never;
