@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.28.0 — 2026-12-30
+
 ### Commands in the message box
 - **Write / at the beginning of a message** and Bragnan shows what you can do: a private conversation, a deep research, an urgent request, a budget, another
   model… each with its icon and what it does. On the web and on the phone, with the keyboard or a finger.
