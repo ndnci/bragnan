@@ -51730,6 +51730,10 @@
             "type": "boolean",
             "description": "It cannot wait (ADR-0172): the person's other requests stop where they are, between two steps, and go\non by themselves once it is done. Which ones is the preference `urgent` of the person; refused with\n`urgent_off` (field `urgent`) when they turned it off."
           },
+          "usual": {
+            "type": "boolean",
+            "description": "What is not said here is as the person usually gives it to their requests (ADR-0269): the preferences `usual_…`.\nWithout it, as the instance and the model do. A client that shows those preferences in its message box sends what is\nleft of them, and not this."
+          },
           "workspace_id": {
             "type": [
               "string",
@@ -66258,6 +66262,11 @@
           "memory_daily",
           "second_opinion",
           "advice",
+          "usual_thinking",
+          "usual_research",
+          "usual_check",
+          "usual_budget_micros",
+          "usual_minutes",
           "hide_personal",
           "hidden_words",
           "health_online",
@@ -66434,6 +66443,28 @@
           "urgent": {
             "type": "string",
             "description": "Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it\nto start at once) or `off` (no request is urgent)."
+          },
+          "usual_budget_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The most it may cost, in millionths of the currency of the instance; 0: no limit of its own."
+          },
+          "usual_check": {
+            "type": "boolean",
+            "description": "It checks its answer before it gives it."
+          },
+          "usual_minutes": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How long it may work, in minutes; 0: no limit of its own."
+          },
+          "usual_research": {
+            "type": "boolean",
+            "description": "It is a deep research."
+          },
+          "usual_thinking": {
+            "type": "string",
+            "description": "What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model\ndoes), `quick` or `deep`."
           }
         }
       },
@@ -78202,6 +78233,43 @@
               "null"
             ],
             "description": "`all`, `needed` or `off`."
+          },
+          "usual_budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most it may cost, in millionths of the currency of the instance; 0: no limit of its own."
+          },
+          "usual_check": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It checks its answer before it gives it."
+          },
+          "usual_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it may work, in minutes; 0: no limit of its own."
+          },
+          "usual_research": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It is a deep research."
+          },
+          "usual_thinking": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model\ndoes), `quick` or `deep`."
           }
         }
       },

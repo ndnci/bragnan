@@ -331,6 +331,13 @@ In the **+** of the composer, **Thinking** asks for a quick answer, or for more 
 model thinks as it usually does. ([How much it thinks](models.md#how-much-it-thinks),
 [ADR-0170](../architecture/adr/0170-how-much-a-request-thinks.md))
 
+## What every request starts with
+
+Choose once what you would tick each time: how much Bragnan thinks, a deep research, a check of the answer, a budget and a time. **Keep for
+the next ones**, in the **+** of the composer, keeps what the message has now. The message box shows it before you send, and you can take it
+away for one message. ([What every request starts with](usual-options.md),
+[ADR-0269](../architecture/adr/0269-what-every-request-starts-with.md))
+
 ## Urgent requests
 
 Bragnan works on several of your requests side by side. When one cannot wait, choose **Urgent** in the **+** of the composer, or in the

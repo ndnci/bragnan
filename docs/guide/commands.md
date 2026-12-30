@@ -17,6 +17,7 @@ your language or with the word of the command.
 | `/think deep`, `/think quick` | think longer about the answer, or answer at once |
 | `/check` | [check the answer](answers.md#check-before-answering) before you get it |
 | `/urgent` | your other requests let this one go first |
+| `/plain` | this message goes without [what your requests usually start with](usual-options.md) |
 | `/budget` | the most the request may spend, and how long it may work |
 | `/model` | the [model](models.md) that answers |
 | `/attach` | files that go with the message |

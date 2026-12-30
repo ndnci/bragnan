@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### What every request starts with
+- **Choose once what you tick each time**: more thinking, a deep research, a check of the answer, a budget and a time. Choose them in the **+**, then **Keep for the
+  next ones**, or in My Bragnan. The message box shows them before you send, and a cross takes one away for this message.
+  ([What every request starts with](https://github.com/ndnci/bragnan/blob/main/docs/guide/usual-options.md))
+- Your chat apps, your commands by email and the terminal follow them. `/plain` sends one message without them.
+
 ### Pages
 - **Pages of your own**, on the other side of the home screen: put on them what you want to see at a glance, such as your day, your tasks, your messages, a table, an
   app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
@@ -18,13 +24,6 @@ its Conventional Commits.
 - On your phone too, in the app and in the browser, and in the terminal with `bragnan pages`.
 - The weather comes from Open-Meteo, asked by your server. An administrator can turn it off, which a company has to do or pay for: its free service is for
   uses that are not commercial.
-
-### Goals
-- **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
-  after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
-  ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
-- **On the phone**, a goal is under its answer as on the web: where it stands, its latest turn, and buttons to hold it, let it go on or give it up.
-- After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
 
 ### Documentation
 - **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such

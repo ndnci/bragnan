@@ -267,6 +267,10 @@
       "name": "Ein Thema fortsetzen",
       "about": "Öffnet deine Anfragen, um eine davon wieder aufzunehmen."
     },
+    "plain": {
+      "name": "Ohne meine üblichen Optionen",
+      "about": "Diese Nachricht enthält nichts von dem, womit deine Anfragen normalerweise beginnen."
+    },
     "budget": {
       "about": "Der Höchstbetrag, den diese Anfrage ausgeben darf, und wie lange sie arbeiten darf."
     },
@@ -3768,6 +3772,26 @@
     "times": "{count, plural, one {Einmal pro Anfrage} other {Bis zu # Mal pro Anfrage}}",
     "capped": "Ein Administrator erlaubt {count, plural, one {es einmal} other {# Mal}} höchstens.",
     "forbidden": "Ein Administrator hat entschieden, dass eine Anfrage immer an einem Limit wartet."
+  },
+  "usual": {
+    "title": "Womit jede Anfrage beginnt",
+    "about": "Wähle einmal, was du jedes Mal anhaken würdest. Das Nachrichtenfeld zeigt es vor dem Senden an, und du kannst es für eine einzelne Nachricht entfernen. Chat-Apps, Befehle per E-Mail und das Terminal folgen dem ebenfalls.",
+    "thinking": "Denken",
+    "research": "Tiefenrecherche",
+    "check": "Vor der Antwort prüfen",
+    "limits": "Budget und Zeit",
+    "noLimits": "Keine eigenen: Es gelten die der Instanz.",
+    "change": "Ändern",
+    "changeLimits": "Budget und Zeit jeder Anfrage ändern",
+    "limitsTitle": "Budget und Zeit jeder Anfrage",
+    "limitsHelp": "Was jede neue Anfrage ausgeben darf und wie lange sie arbeiten darf. Sie pausiert bei Erreichen einer der beiden Grenzen mit dem, was sie gefunden hat, und du kannst ihr mehr geben. Sie überschreitet niemals die Grenzen deiner Rolle und der Instanz.",
+    "researchCost": "Selbst eine kleine Frage wird zu einer langen Suche: Jede Antwort dauert viel länger und kostet viel mehr. Das Budget und die Zeit unten können es begrenzen.",
+    "keep": "Für die nächsten behalten",
+    "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
+    "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+    "keepNone": "Ohne Option beginnen",
+    "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
+    "kept": "Für die nächsten Anfragen behalten"
   },
   "automationCare": {
     "title": "Automatisierungen, die sich verbessern",

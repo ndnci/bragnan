@@ -267,6 +267,10 @@
       "name": "Continuar um tópico",
       "about": "Abre os seus pedidos, para retomar um deles."
     },
+    "plain": {
+      "name": "Sem as minhas opções habituais",
+      "about": "Esta mensagem não leva nada daquilo com que os seus pedidos costumam começar."
+    },
     "budget": {
       "about": "O máximo que este pedido pode gastar e quanto tempo pode trabalhar."
     },
@@ -3768,6 +3772,26 @@
     "times": "{count, plural, one {Uma vez por pedido} other {Até # vezes por pedido}}",
     "capped": "Um administrador permite {count, plural, one {apenas uma vez} other {# vezes}} no máximo.",
     "forbidden": "Um administrador decidiu que um pedido espera sempre ao atingir um limite."
+  },
+  "usual": {
+    "title": "Aquilo com que todos os pedidos começam",
+    "about": "Escolha uma vez o que quer marcar de cada vez. A caixa de mensagem mostra-o antes de enviar, e pode retirá-lo para uma mensagem. As aplicações de conversa, os comandos por email e o terminal também o seguem.",
+    "thinking": "Raciocínio",
+    "research": "Pesquisa aprofundada",
+    "check": "Verificar antes de responder",
+    "limits": "Orçamento e tempo",
+    "noLimits": "Nenhum próprio: aplicam-se os da instância.",
+    "change": "Alterar",
+    "changeLimits": "Alterar o orçamento e o tempo de todos os pedidos",
+    "limitsTitle": "Orçamento e tempo de cada pedido",
+    "limitsHelp": "O que cada novo pedido pode gastar e durante quanto tempo pode trabalhar. Faz uma pausa em qualquer um dos limites com o que encontrou, e pode dar-lhe mais. Nunca ultrapassa os limites do seu papel e da instância.",
+    "researchCost": "Mesmo uma pequena pergunta torna-se uma longa pesquisa: cada resposta demora muito mais e custa muito mais. O orçamento e o tempo abaixo podem contê-la.",
+    "keep": "Manter para os próximos",
+    "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
+    "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+    "keepNone": "Começar sem opção",
+    "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
+    "kept": "Mantido para os próximos pedidos"
   },
   "automationCare": {
     "title": "Automações que melhoram",

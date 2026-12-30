@@ -15950,6 +15950,12 @@ export interface components {
              */
             urgent?: boolean;
             /**
+             * @description What is not said here is as the person usually gives it to their requests (ADR-0269): the preferences `usual_…`.
+             *     Without it, as the instance and the model do. A client that shows those preferences in its message box sends what is
+             *     left of them, and not this.
+             */
+            usual?: boolean;
+            /**
              * Format: uuid
              * @description The space the person is working in (the one open in the app), whose setting says whether
              *     a model may be chosen. Defaults to their personal space.
@@ -21088,6 +21094,25 @@ export interface components {
              *     to start at once) or `off` (no request is urgent).
              */
             urgent: string;
+            /**
+             * Format: int64
+             * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
+             */
+            usual_budget_micros: number;
+            /** @description It checks its answer before it gives it. */
+            usual_check: boolean;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes; 0: no limit of its own.
+             */
+            usual_minutes: number;
+            /** @description It is a deep research. */
+            usual_research: boolean;
+            /**
+             * @description What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model
+             *     does), `quick` or `deep`.
+             */
+            usual_thinking: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -25056,6 +25081,25 @@ export interface components {
             topics?: string | null;
             /** @description `all`, `needed` or `off`. */
             urgent?: string | null;
+            /**
+             * Format: int64
+             * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
+             */
+            usual_budget_micros?: number | null;
+            /** @description It checks its answer before it gives it. */
+            usual_check?: boolean | null;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes; 0: no limit of its own.
+             */
+            usual_minutes?: number | null;
+            /** @description It is a deep research. */
+            usual_research?: boolean | null;
+            /**
+             * @description What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model
+             *     does), `quick` or `deep`.
+             */
+            usual_thinking?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */

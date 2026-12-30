@@ -615,3 +615,35 @@ async fn an_administrator_can_turn_off_choosing_how_much_to_think() {
     let (s, _) = bob.ask(json!({})).await;
     assert_eq!(s, StatusCode::CREATED);
 }
+
+#[tokio::test]
+async fn a_request_is_given_what_its_person_usually_gives_when_it_asks_for_it() {
+    let (_, _, bob, _, _) = instance().await;
+    let keep = async |usual: Value| bob.send("PATCH", "/me", json!({ "preferences": usual })).await;
+    for (wrong, name) in [
+        (json!({ "usual_thinking": "harder" }), "usual_thinking"),
+        (json!({ "usual_budget_micros": -1 }), "usual_budget_micros"),
+        (json!({ "usual_minutes": -1 }), "usual_minutes"),
+    ] {
+        let (s, v) = keep(wrong).await;
+        assert_eq!((s, field(&v).0), (StatusCode::UNPROCESSABLE_ENTITY, name), "{v}");
+    }
+    let (s, v) = keep(json!({
+        "usual_thinking": "deep", "usual_check": true, "usual_budget_micros": 500_000, "usual_minutes": 30,
+    }))
+    .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+
+    // A message box shows them and sends what is left of them: the server adds nothing by itself.
+    let (_, v) = bob.ask(json!({})).await;
+    let given = |v: &Value| {
+        let run = &v["run"];
+        json!([run["thinking"], run["budget_micros"], run["time_limit_min"]])
+    };
+    assert_eq!(given(&v), json!([null, null, null]));
+    // A client without such a box asks for them, and what it says of this request goes first.
+    let (_, v) = bob.ask(json!({ "usual": true })).await;
+    assert_eq!(given(&v), json!(["deep", 500_000, 30]));
+    let (_, v) = bob.ask(json!({ "usual": true, "thinking": "quick" })).await;
+    assert_eq!(given(&v), json!(["quick", 500_000, 30]));
+}
