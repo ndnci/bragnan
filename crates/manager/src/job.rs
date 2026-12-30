@@ -264,15 +264,29 @@ async fn perform(
             args
         }
         // The list is read again here: only a backup that is in it, and that nothing blocks.
-        Action::Restore { file } => match install.backups().iter().find(|b| b.file == *file) {
-            None => return Err("this backup is not there any more".into()),
-            Some(b) if b.blocked.is_some() => return Err("this backup cannot be restored from here".into()),
-            Some(b) => vec![
+        Action::Restore { file, with_version } => {
+            let (file, with_version) = (file.clone(), *with_version);
+            let backup = install.backups().into_iter().find(|b| b.file == file);
+            let backup = backup.ok_or("this backup is not there any more")?;
+            if backup.blocked.is_some() {
+                return Err("this backup cannot be restored from here".into());
+            }
+            let path = install.backups_dir().join(&backup.file);
+            let mut args = vec![
                 "restore".into(),
-                install.backups_dir().join(&b.file).to_string_lossy().into_owned(),
+                path.to_string_lossy().into_owned(),
                 "--tidy".into(),
-            ],
-        },
+            ];
+            if with_version {
+                let version = backup
+                    .version
+                    .ok_or("this backup does not say which published version made it")?;
+                let files = fetch(install, job, log, updates, &version, Which::Any).await?;
+                args.push("--with-version".into());
+                args.extend(files.args());
+            }
+            args
+        }
         Action::Restart => vec!["restart".into()],
         Action::Reboot => return reboot(install, job, log).await,
         Action::Install { component } => vec!["component".into(), "add".into(), component.name().into()],
@@ -368,14 +382,49 @@ fn reboot_args(image: &str) -> Vec<String> {
     .into()
 }
 
-/// The release list is read and verified again here: a version the API names is only a name.
-async fn update(
+/// Which versions of the signed list a job may put in place.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Which {
+    /// Those after the one that runs: an update.
+    Newer,
+    /// Any of them: the one that made a backup.
+    Any,
+}
+
+/// The checked files of a version, whose images are here already.
+struct Files {
+    bundle: PathBuf,
+    sha256: String,
+    /// Its own installer.
+    script: PathBuf,
+}
+
+impl Files {
+    /// What tells the installer to use them. The images are here under this version's tag: pulling again could
+    /// fetch others.
+    fn args(&self) -> [String; 6] {
+        [
+            "--bundle",
+            &self.bundle.to_string_lossy(),
+            "--sha256",
+            &self.sha256,
+            "--pull",
+            "missing",
+        ]
+        .map(str::to_owned)
+    }
+}
+
+/// Downloads a version, files and images, checked against the signed release list. The list is read and verified
+/// again here: a version the API or a backup names is only a name. Nothing that runs is touched.
+async fn fetch(
     install: &Install,
     job: &mut Job,
     log: &mut tokio::fs::File,
     updates: Option<&UpdateConfig>,
     version: &str,
-) -> Result<(), String> {
+    which: Which,
+) -> Result<Files, String> {
     job.step = Step::Verifying;
     save(install, job).await?;
     // The channel is chosen in the app, which offered this version: here a version of the signed
@@ -389,13 +438,17 @@ async fn update(
     let running = semver::Version::parse(&running)
         .map(|v| v.to_string())
         .unwrap_or_else(|_| env!("CARGO_PKG_VERSION").into());
-    let newer = bragnan_releases::newer(updates, true, &running)
+    let list = bragnan_releases::read(updates, true, &running)
         .await
         .map_err(|e| format!("the release list could not be trusted: {}", e.code()))?;
-    let release = newer
+    let (among, what) = match which {
+        Which::Newer => (list.newer, "a newer version"),
+        Which::Any => (list.all, "a version"),
+    };
+    let release = among
         .into_iter()
         .find(|r| r.version == version)
-        .ok_or_else(|| format!("{version} is not a newer version of the signed release list"))?;
+        .ok_or_else(|| format!("{version} is not {what} of the signed release list"))?;
     let bundle = release
         .bundle
         .as_ref()
@@ -412,9 +465,11 @@ async fn update(
         MAX_BUNDLE,
     )
     .await
-    .map_err(|e| format!("the new version's files could not be downloaded: {e}"))?;
+    .map_err(|e| format!("the files of {version} could not be downloaded: {e}"))?;
     if sha256(&bytes) != bundle.sha256 {
-        return Err("the new version's files do not match the signed release list".into());
+        return Err(format!(
+            "the files of {version} do not match the signed release list"
+        ));
     }
     tokio::fs::write(&file, &bytes).await.map_err(|e| e.to_string())?;
     let script = unpack(&file, &work, version).await?;
@@ -426,35 +481,43 @@ async fn update(
         .await
         .map_err(|e| e.to_string())?;
 
+    Ok(Files {
+        bundle: file,
+        sha256: bundle.sha256.clone(),
+        script,
+    })
+}
+
+async fn update(
+    install: &Install,
+    job: &mut Job,
+    log: &mut tokio::fs::File,
+    updates: Option<&UpdateConfig>,
+    version: &str,
+) -> Result<(), String> {
+    let files = fetch(install, job, log, updates, version, Which::Newer).await?;
     let mut args: Vec<String> = [
         "update",
         "--dir",
         &install.dir.to_string_lossy(),
         "--version",
         version,
-        "--bundle",
-        &file.to_string_lossy(),
-        "--sha256",
-        &bundle.sha256,
-        // The images above are already here under this version's tag: pulling again could fetch
-        // others.
-        "--pull",
-        "missing",
         // The backup made first takes the place of the oldest one, as any other backup does.
         "--prune",
         "--yes",
     ]
     .map(str::to_owned)
     .into();
+    args.extend(files.args());
     args.extend(keep_args(job.keep));
-    installer(install, job, log, &script, &args).await
+    installer(install, job, log, &files.script, &args).await
 }
 
 fn sha256(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Unpacks the verified deployment files and returns the new version's installer.
+/// Unpacks the verified deployment files and returns the installer among them.
 async fn unpack(file: &Path, work: &Path, version: &str) -> Result<PathBuf, String> {
     let out = Command::new("tar")
         .arg("-xzf")
@@ -467,7 +530,7 @@ async fn unpack(file: &Path, work: &Path, version: &str) -> Result<PathBuf, Stri
         .map_err(|e| format!("tar: {e}"))?;
     let script = work.join(format!("bragnan-deploy-{version}/install.sh"));
     if !out.status.success() || !script.is_file() {
-        return Err("the new version's files are incomplete".into());
+        return Err(format!("the files of {version} are incomplete"));
     }
     Ok(script)
 }
@@ -539,6 +602,12 @@ fn step_of(line: &str) -> Option<Step> {
     .find_map(|(start, step)| said.starts_with(start).then_some(step))
 }
 
+/// Whether a job goes from one step to another. Once the previous version comes back, its own restart is part of going
+/// back; and the backup checked after its version was downloaded is not a step backwards.
+fn follows(at: Step, said: Step) -> bool {
+    at != said && at != Step::GoingBack && (at, said) != (Step::Downloading, Step::Verifying)
+}
+
 /// Runs the installer, keeps what it says, and follows its steps.
 async fn installer(
     install: &Install,
@@ -587,8 +656,7 @@ async fn installer(
         if let Some(e) = line.strip_prefix("error: ") {
             error = Some(e.to_owned());
         }
-        // Once the previous version comes back, its own restart is part of going back.
-        if let Some(step) = step_of(&line).filter(|s| *s != job.step && job.step != Step::GoingBack) {
+        if let Some(step) = step_of(&line).filter(|s| follows(job.step, *s)) {
             job.step = step;
             let _ = save(install, job).await;
         }
@@ -693,5 +761,15 @@ mod tests {
         );
         assert_eq!(step_of("==> Writing the settings"), None);
         assert_eq!(step_of("  Backing up"), None);
+    }
+
+    #[test]
+    fn a_job_never_seems_to_go_backwards() {
+        assert!(follows(Step::Verifying, Step::Downloading));
+        // The backup is checked once the version that made it is here.
+        assert!(!follows(Step::Downloading, Step::Verifying));
+        assert!(follows(Step::Downloading, Step::Finishing));
+        assert!(!follows(Step::GoingBack, Step::Starting));
+        assert!(!follows(Step::Starting, Step::Starting));
     }
 }

@@ -100,7 +100,12 @@ createServer((req, res) => {
       backups_kept_days: 30,
       backups_kept_gb: 0,
       backups: [
-        { file: "bragnan-20270112T031500Z.tar", made_at: "2027-01-12T03:15:00Z", bytes: 3 * GiB },
+        {
+          file: "bragnan-20270112T031500Z.tar",
+          made_at: "2027-01-12T03:15:00Z",
+          bytes: 3 * GiB,
+          version: "0.1.0",
+        },
         {
           file: "bragnan-20270111T031500Z.tar.age",
           made_at: "2027-01-11T03:15:00Z",

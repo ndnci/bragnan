@@ -14,6 +14,13 @@ its Conventional Commits.
 - On a phone, your question looks the same in every arrangement, with its menu beside it.
 - "Workbench, in one piece" is gone, because nobody could tell it from the workbench. If you had it, you now have the workbench.
 
+### Going back to the version before
+- **Going back after an update works again.** The app said to restore the backup, then to start the earlier version: that version then refused the data,
+  already changed by the newer one. Nothing was lost, but nobody could go back.
+- **A button does it**: "Go back to …" in Administration, Updates puts back the backup made before the update together with its version. If it does not
+  start, what you have now comes back by itself. ([Going back](https://github.com/ndnci/bragnan/blob/main/docs/operations/updates.md#going-back))
+- Updates no longer shows an update as failed when that version runs.
+
 ## 0.28.0 — 2026-12-30
 
 ### Commands in the message box

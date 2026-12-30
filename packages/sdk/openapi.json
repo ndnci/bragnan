@@ -56094,6 +56094,13 @@
           "made_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no\nrelease has."
           }
         }
       },
@@ -69954,6 +69961,10 @@
                 "enum": [
                   "restore"
                 ]
+              },
+              "with_version": {
+                "type": "boolean",
+                "description": "With the version of Bragnan that made it, which a newer one replaced (ADR-0267)."
               }
             }
           },

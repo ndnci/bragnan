@@ -7271,7 +7271,9 @@
     "stepPull": "Scarica le immagini e riavvia:",
     "stepCheck": "Apri Salute e verifica che sia tutto OK.",
     "rollbackSafe": "Tornare indietro è sicuro: reimposta BRAGNAN_VERSION={version} e riavvia.",
-    "rollbackRestore": "Questa versione modifica il database in modo definitivo: per tornare alla {version}, ripristina il backup fatto prima (make restore), poi riavvia la {version}.",
+    "rollbackRestore": "Questa versione modifica il database in modo definitivo: la {version} non può più leggerlo. Per tornare indietro, ripristina il backup fatto prima dell'aggiornamento insieme alla {version}.",
+    "goBack": "Torna alla {version}",
+    "goBackInfo": "Ripristina il backup fatto prima dell'aggiornamento, con la versione di allora. Ciò che è stato fatto dopo va perso. Leggi cosa succede prima che inizi qualsiasi cosa.",
     "checkNowOff": "Attiva prima il controllo.",
     "checksLabel": "Cerca nuove versioni",
     "checksHelp": "Ogni sei ore, Bragnan legge l'elenco firmato delle versioni.",
@@ -11060,7 +11062,9 @@
         "lost": "Ciò che è stato fatto da allora non c'è più.",
         "first": "Ciò che c'è ora viene prima sottoposto a backup. Quel backup sarà all'inizio di questo elenco.",
         "stops": "Bragnan si ferma durante il ripristino: pochi minuti, più a lungo con molti file. Potrebbe essere necessario accedere di nuovo.",
-        "fails": "Se Bragnan non si avvia con esso, tutto torna automaticamente com'è ora."
+        "fails": "Se Bragnan non si avvia con esso, tutto torna automaticamente com'è ora.",
+        "withVersion": "Torna anche a Bragnan {version}",
+        "withVersionHelp": "È la versione che ha fatto questo backup. Altrimenti resta Bragnan {current}, che adatta ciò che torna."
       }
     },
     "antivirus": {
@@ -11110,6 +11114,7 @@
       "restore": "Torna al backup del {date}",
       "restoring": {
         "verifying": "Verifica che il backup sia integro",
+        "downloading": "Scaricamento della versione che ha fatto il backup",
         "going_back": "Bragnan non si è avviato con questo backup: ciò che c'era prima sta tornando"
       },
       "busy": "«{job}» è in esecuzione. Attendi il completamento.",
