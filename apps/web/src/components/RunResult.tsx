@@ -49,6 +49,9 @@ const CompareWindow = dynamic(() => import("./compare/CompareWindow").then((m) =
 const HelpersWindow = dynamic(() => import("./helpers/HelpersWindow").then((m) => m.HelpersWindow));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
 
+/** An answer longer than this needs the room of what was done on the way. A sentence said between two actions is shorter. */
+const LONG = 280;
+
 /**
  * The request on screen (ADR-0082): the steps it goes through, what the sphere says of it, then
  * the answer as it streams, in its card (ADR-0092), which takes the steps in once it is over.
@@ -341,7 +344,7 @@ export function RunResult({
         {!reading && !full && (
           <>
             {/* On a phone and in a thread, what is written is what is read. */}
-            <WorkLog view={view} folded={answered && (thread || aside)} />
+            <WorkLog view={view} folded={text.length > LONG && (thread || aside)} />
             <Checked check={check} done={done} />
           </>
         )}

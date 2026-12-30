@@ -37,7 +37,9 @@ export async function ask(
     };
     for (const { responses } of Object.values(data.accounts)) {
       const known = responses["GET /api/v1/me"];
-      if (me && known) known.body = JSON.stringify({ ...JSON.parse(known.body), ...me });
+      if (!me || !known) continue;
+      const was = JSON.parse(known.body) as { user: object };
+      known.body = JSON.stringify({ ...was, ...me, user: { ...was.user, ...(me.user as object) } });
     }
     const stream = events
       .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)
