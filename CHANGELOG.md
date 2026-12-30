@@ -29,13 +29,6 @@ its Conventional Commits.
 - **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such
   as Coolify, or one container, with when to choose each. The page of the single container says how to use it with Podman.
 
-### Vault
-- **Add your own fields to an item**, under the name you choose: a client secret beside a client ID, the customer number of your bank. One item is enough where it took
-  two. Your assistant can use them without seeing them, in a call, in a header of an API or on a sign-in page.
-- **Duplicate an item**: a new one opens filled in from it, you change what differs, and save.
-- **Imports keep the custom fields** of Bitwarden, 1Password and Proton Pass, which were left out until now. Exports write them too.
-- Changing the key of an API no longer erases what you had written beside it in the vault.
-
 ## 0.29.1 — 2026-12-30
 
 ### What waits for you
