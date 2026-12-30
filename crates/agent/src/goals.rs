@@ -310,7 +310,7 @@ pub async fn create(
 
 /// The message of a request, as a goal: in the transaction that makes the request. What refuses it has a code that the
 /// screens say.
-pub(crate) async fn said(
+pub(crate) async fn given(
     tx: &mut Tx,
     scope: Scope,
     text: &str,

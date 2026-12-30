@@ -668,7 +668,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     match input.goal {
         Some(crate::goals::Towards::Turn(goal)) => crate::goals::begun(&mut tx, scope, goal, run_id).await?,
         Some(crate::goals::Towards::Said) => {
-            crate::goals::said(&mut tx, scope, text, conversation_id, run_id).await?;
+            crate::goals::given(&mut tx, scope, text, conversation_id, run_id).await?;
         }
         None => {}
     }
