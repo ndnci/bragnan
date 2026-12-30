@@ -26,6 +26,10 @@ its Conventional Commits.
 - **Keep several**, with a name each, and go from one to the other. Two that would be the same are never kept twice. A phone has choices of its own.
 - Those who run an instance make the one everybody starts with, in the same editor.
 
+### Administration
+- Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
+  each service.
+
 ## 0.28.0 — 2026-12-30
 
 ### Commands in the message box
