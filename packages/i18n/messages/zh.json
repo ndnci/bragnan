@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "未来几周没有生日。",
-      "in": "{days, plural, =0 {今天} one {明天} other {# 天后}}"
+      "in": "{days, plural, =0 {今天} =1 {明天} other {# 天后}}"
     },
     "goals": {
       "none": "没有进行中的目标。"
@@ -17423,8 +17423,8 @@
     },
     "countdown": {
       "today": "今天",
-      "left": "{days, plural, one {还剩一天} other {还剩 # 天}}",
-      "gone": "{days, plural, one {一天前} other {# 天前}}"
+      "left": "{days, plural, other {天后}}",
+      "gone": "{days, plural, other {天前}}"
     },
     "timer": {
       "start": "开始",

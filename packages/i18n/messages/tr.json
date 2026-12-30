@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Önümüzdeki haftalarda doğum günü yok.",
-      "in": "{days, plural, =0 {Bugün} one {Yarın} other {# gün sonra}}"
+      "in": "{days, plural, =0 {Bugün} =1 {Yarın} other {# gün sonra}}"
     },
     "goals": {
       "none": "Devam eden hedef yok."

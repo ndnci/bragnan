@@ -2582,7 +2582,7 @@
       },
       "birthdays": {
         "none": "No birthday in the coming weeks.",
-        "in": "{days, plural, =0 {Today} one {Tomorrow} other {In # days}}"
+        "in": "{days, plural, =0 {Today} =1 {Tomorrow} other {In # days}}"
       },
       "goals": {
         "none": "No goal under way."
@@ -5536,7 +5536,7 @@
       },
       "birthdays": {
         "none": "Aucun anniversaire dans les prochaines semaines.",
-        "in": "{days, plural, =0 {Aujourd’hui} one {Demain} other {Dans # jours}}"
+        "in": "{days, plural, =0 {Aujourd’hui} =1 {Demain} other {Dans # jours}}"
       },
       "goals": {
         "none": "Aucun objectif en cours."
@@ -8490,7 +8490,7 @@
       },
       "birthdays": {
         "none": "No hay cumpleaños en las próximas semanas.",
-        "in": "{days, plural, =0 {Hoy} one {Mañana} other {En # días}}"
+        "in": "{days, plural, =0 {Hoy} =1 {Mañana} other {En # días}}"
       },
       "goals": {
         "none": "No hay ningún objetivo en curso."
@@ -8521,8 +8521,8 @@
       },
       "countdown": {
         "today": "Hoy",
-        "left": "{days, plural, one {queda 1 día} other {quedan # días}}",
-        "gone": "{days, plural, one {hace 1 día} other {hace # días}}"
+        "left": "{days, plural, one {día restante} other {días restantes}}",
+        "gone": "{days, plural, one {día atrás} other {días atrás}}"
       },
       "timer": {
         "start": "Iniciar",
@@ -11444,7 +11444,7 @@
       },
       "birthdays": {
         "none": "Nessun compleanno nelle prossime settimane.",
-        "in": "{days, plural, =0 {Oggi} one {Domani} other {Tra # giorni}}"
+        "in": "{days, plural, =0 {Oggi} =1 {Domani} other {Tra # giorni}}"
       },
       "goals": {
         "none": "Nessun obiettivo in corso."
@@ -14398,7 +14398,7 @@
       },
       "birthdays": {
         "none": "Kein Geburtstag in den kommenden Wochen.",
-        "in": "{days, plural, =0 {Heute} one {Morgen} other {In # Tagen}}"
+        "in": "{days, plural, =0 {Heute} =1 {Morgen} other {In # Tagen}}"
       },
       "goals": {
         "none": "Kein Ziel in Arbeit."
@@ -17352,7 +17352,7 @@
       },
       "birthdays": {
         "none": "Geen verjaardag in de komende weken.",
-        "in": "{days, plural, =0 {Vandaag} one {Morgen} other {Over # dagen}}"
+        "in": "{days, plural, =0 {Vandaag} =1 {Morgen} other {Over # dagen}}"
       },
       "goals": {
         "none": "Geen doel in uitvoering."
@@ -20306,7 +20306,7 @@
       },
       "birthdays": {
         "none": "Nenhum aniversário nas próximas semanas.",
-        "in": "{days, plural, =0 {Hoje} one {Amanhã} other {Em # dias}}"
+        "in": "{days, plural, =0 {Hoje} =1 {Amanhã} other {Em # dias}}"
       },
       "goals": {
         "none": "Nenhuma meta em curso."
@@ -23260,7 +23260,7 @@
       },
       "birthdays": {
         "none": "Ingen födelsedag de kommande veckorna.",
-        "in": "{days, plural, =0 {Idag} one {Imorgon} other {Om # dagar}}"
+        "in": "{days, plural, =0 {Idag} =1 {Imorgon} other {Om # dagar}}"
       },
       "goals": {
         "none": "Inget mål på gång."
@@ -26214,7 +26214,7 @@
       },
       "birthdays": {
         "none": "Ingen fødselsdag i de kommende uger.",
-        "in": "{days, plural, =0 {I dag} one {I morgen} other {Om # dage}}"
+        "in": "{days, plural, =0 {I dag} =1 {I morgen} other {Om # dage}}"
       },
       "goals": {
         "none": "Intet mål i gang."
@@ -29168,7 +29168,7 @@
       },
       "birthdays": {
         "none": "Ingen bursdager de kommende ukene.",
-        "in": "{days, plural, =0 {I dag} one {I morgen} other {Om # dager}}"
+        "in": "{days, plural, =0 {I dag} =1 {I morgen} other {Om # dager}}"
       },
       "goals": {
         "none": "Ingen mål på gang."
@@ -32122,7 +32122,7 @@
       },
       "birthdays": {
         "none": "Ei syntymäpäiviä tulevina viikkoina.",
-        "in": "{days, plural, =0 {Tänään} one {Huomenna} other {# päivän kuluttua}}"
+        "in": "{days, plural, =0 {Tänään} =1 {Huomenna} other {# päivän kuluttua}}"
       },
       "goals": {
         "none": "Ei käynnissä olevaa tavoitetta."
@@ -35076,7 +35076,7 @@
       },
       "birthdays": {
         "none": "未来几周没有生日。",
-        "in": "{days, plural, =0 {今天} one {明天} other {# 天后}}"
+        "in": "{days, plural, =0 {今天} =1 {明天} other {# 天后}}"
       },
       "goals": {
         "none": "没有进行中的目标。"
@@ -35107,8 +35107,8 @@
       },
       "countdown": {
         "today": "今天",
-        "left": "{days, plural, one {还剩一天} other {还剩 # 天}}",
-        "gone": "{days, plural, one {一天前} other {# 天前}}"
+        "left": "{days, plural, other {天后}}",
+        "gone": "{days, plural, other {天前}}"
       },
       "timer": {
         "start": "开始",
@@ -38030,7 +38030,7 @@
       },
       "birthdays": {
         "none": "今後数週間の誕生日はありません。",
-        "in": "{days, plural, =0 {今日} one {明日} other {#日後}}"
+        "in": "{days, plural, =0 {今日} =1 {明日} other {#日後}}"
       },
       "goals": {
         "none": "進行中の目標はありません。"
@@ -38061,8 +38061,8 @@
       },
       "countdown": {
         "today": "今日",
-        "left": "{days, plural, one {あと1日} other {あと#日}}",
-        "gone": "{days, plural, one {1日前} other {#日前}}"
+        "left": "{days, plural, other {日後}}",
+        "gone": "{days, plural, other {日前}}"
       },
       "timer": {
         "start": "開始",
@@ -40984,7 +40984,7 @@
       },
       "birthdays": {
         "none": "다가오는 몇 주 동안 생일이 없습니다.",
-        "in": "{days, plural, =0 {오늘} one {내일} other {#일 후}}"
+        "in": "{days, plural, =0 {오늘} =1 {내일} other {#일 후}}"
       },
       "goals": {
         "none": "진행 중인 목표가 없습니다."
@@ -41015,8 +41015,8 @@
       },
       "countdown": {
         "today": "오늘",
-        "left": "{days, plural, one {#일 남음} other {#일 남음}}",
-        "gone": "{days, plural, one {#일 전} other {#일 전}}"
+        "left": "{days, plural, other {일 남음}}",
+        "gone": "{days, plural, other {일 전}}"
       },
       "timer": {
         "start": "시작",
@@ -43763,7 +43763,7 @@
       "noneFound": "لا توجد صفحة تطابق “{words}”.",
       "full": "لديك {max} صفحة، وهو الحد الأقصى الممكن. احذف صفحة لإنشاء أخرى.",
       "fullPage": "تحتوي هذه الصفحة على {max} عنصر واجهة، وهو أقصى ما يمكنها استيعابه. أزل واحدًا لإضافة آخر.",
-      "holds": "{count, plural, =0 {فارغة} one {# عنصر واجهة} other {# عناصر واجهة}}",
+      "holds": "{count, plural, =0 {فارغة} one {عنصر واجهة واحد} two {عنصرا واجهة} few {# عناصر واجهة} many {# عنصر واجهة} other {# عنصر واجهة}}",
       "more": "تغيير “{name}” أو حذفها",
       "delete": "حذف الصفحة",
       "arrange": "ترتيب",
@@ -43932,13 +43932,13 @@
         "none": "تمت قراءة كل شيء.",
         "notYet": "لم يتم ربط أي حساب بريد إلكتروني بعد.",
         "connect": "ربط حساب",
-        "failed": "{count, plural, one {تعذرت قراءة صندوق وارد واحد.} other {تعذرت قراءة # صناديق وارد.}}",
+        "failed": "{count, plural, one {تعذرت قراءة صندوق وارد واحد.} two {تعذرت قراءة صندوقي وارد.} few {تعذرت قراءة # صناديق وارد.} many {تعذرت قراءة # صندوق وارد.} other {تعذرت قراءة # صندوق وارد.}}",
         "look": "عرض حساباتي",
         "noSubject": "بلا موضوع"
       },
       "birthdays": {
         "none": "لا توجد أعياد ميلاد في الأسابيع القادمة.",
-        "in": "{days, plural, =0 {اليوم} one {غدًا} other {بعد # أيام}}"
+        "in": "{days, plural, =0 {اليوم} =1 {غدًا} one {غدًا} two {بعد يومين} few {بعد # أيام} many {بعد # يومًا} other {بعد # يوم}}"
       },
       "goals": {
         "none": "لا يوجد هدف قيد التنفيذ."
@@ -43969,8 +43969,8 @@
       },
       "countdown": {
         "today": "اليوم",
-        "left": "{days, plural, one {يوم متبقٍ} other {أيام متبقية}}",
-        "gone": "{days, plural, one {منذ يوم} other {منذ أيام}}"
+        "left": "{days, plural, one {يوم متبقٍ} two {يومان متبقيان} few {أيام متبقية} many {يومًا متبقيًا} other {يوم متبقٍ}}",
+        "gone": "{days, plural, one {يوم مضى} two {يومان مضيا} few {أيام مضت} many {يومًا مضى} other {يوم مضى}}"
       },
       "timer": {
         "start": "بدء",
@@ -46892,7 +46892,7 @@
       },
       "birthdays": {
         "none": "आने वाले हफ़्तों में कोई जन्मदिन नहीं।",
-        "in": "{days, plural, =0 {आज} one {कल} other {# दिनों में}}"
+        "in": "{days, plural, =0 {आज} =1 {कल} other {# दिनों में}}"
       },
       "goals": {
         "none": "कोई लक्ष्य चल नहीं रहा है।"
@@ -49846,7 +49846,7 @@
       },
       "birthdays": {
         "none": "Gələn həftələrdə ad günü yoxdur.",
-        "in": "{days, plural, =0 {Bu gün} one {Sabah} other {# gün sonra}}"
+        "in": "{days, plural, =0 {Bu gün} =1 {Sabah} other {# gün sonra}}"
       },
       "goals": {
         "none": "Davam edən məqsəd yoxdur."
@@ -52800,7 +52800,7 @@
       },
       "birthdays": {
         "none": "Առաջիկա շաբաթներին ծննդյան օր չկա։",
-        "in": "{days, plural, =0 {Այսօր} one {Վաղը} other {# օրից}}"
+        "in": "{days, plural, =0 {Այսօր} =1 {Վաղը} other {# օրից}}"
       },
       "goals": {
         "none": "Ընթացքի մեջ նպատակ չկա։"
@@ -52831,8 +52831,8 @@
       },
       "countdown": {
         "today": "Այսօր",
-        "left": "{days, plural, one {մնացել է 1 օր} other {մնացել է # օր}}",
-        "gone": "{days, plural, one {1 օր առաջ} other {# օր առաջ}}"
+        "left": "{days, plural, one {օր է մնացել} other {օր է մնացել}}",
+        "gone": "{days, plural, one {օր առաջ} other {օր առաջ}}"
       },
       "timer": {
         "start": "Սկսել",
@@ -55754,7 +55754,7 @@
       },
       "birthdays": {
         "none": "მომავალ კვირებში დაბადების დღე არ არის.",
-        "in": "{days, plural, =0 {დღეს} one {ხვალ} other {# დღეში}}"
+        "in": "{days, plural, =0 {დღეს} =1 {ხვალ} other {# დღეში}}"
       },
       "goals": {
         "none": "მიმდინარე მიზანი არ არის."
@@ -58708,7 +58708,7 @@
       },
       "birthdays": {
         "none": "Önümüzdeki haftalarda doğum günü yok.",
-        "in": "{days, plural, =0 {Bugün} one {Yarın} other {# gün sonra}}"
+        "in": "{days, plural, =0 {Bugün} =1 {Yarın} other {# gün sonra}}"
       },
       "goals": {
         "none": "Devam eden hedef yok."
@@ -61656,13 +61656,13 @@
         "none": "Всё прочитано.",
         "notYet": "Почтовый аккаунт ещё не подключён.",
         "connect": "Подключить аккаунт",
-        "failed": "{count, plural, one {Не удалось прочитать один почтовый ящик.} few {Не удалось прочитать # почтовых ящика.} many {Не удалось прочитать # почтовых ящиков.} other {Не удалось прочитать # почтового ящика.}}",
+        "failed": "{count, plural, one {Не удалось прочитать # почтовый ящик.} few {Не удалось прочитать # почтовых ящика.} many {Не удалось прочитать # почтовых ящиков.} other {Не удалось прочитать # почтового ящика.}}",
         "look": "Посмотреть мои аккаунты",
         "noSubject": "Без темы"
       },
       "birthdays": {
         "none": "В ближайшие недели дней рождения нет.",
-        "in": "{days, plural, =0 {Сегодня} one {Завтра} few {Через # дня} many {Через # дней} other {Через # дня}}"
+        "in": "{days, plural, =0 {Сегодня} =1 {Завтра} one {Через # день} few {Через # дня} many {Через # дней} other {Через # дня}}"
       },
       "goals": {
         "none": "Нет активных целей."
@@ -61693,8 +61693,8 @@
       },
       "countdown": {
         "today": "Сегодня",
-        "left": "{days, plural, one {остался день} few {осталось # дня} many {осталось # дней} other {осталось # дня}}",
-        "gone": "{days, plural, one {день назад} few {# дня назад} many {# дней назад} other {# дня назад}}"
+        "left": "{days, plural, one {день остался} few {дня осталось} many {дней осталось} other {дня осталось}}",
+        "gone": "{days, plural, one {день назад} few {дня назад} many {дней назад} other {дня назад}}"
       },
       "timer": {
         "start": "Начать",
@@ -64610,13 +64610,13 @@
         "none": "Усе прочитано.",
         "notYet": "Ще не підключено жодного облікового запису електронної пошти.",
         "connect": "Підключити обліковий запис",
-        "failed": "{count, plural, one {Не вдалося прочитати одну поштову скриньку.} other {Не вдалося прочитати # поштових скриньок.}}",
+        "failed": "{count, plural, one {Не вдалося прочитати # поштову скриньку.} few {Не вдалося прочитати # поштові скриньки.} many {Не вдалося прочитати # поштових скриньок.} other {Не вдалося прочитати # поштової скриньки.}}",
         "look": "Переглянути мої облікові записи",
         "noSubject": "Без теми"
       },
       "birthdays": {
         "none": "Найближчими тижнями днів народження немає.",
-        "in": "{days, plural, =0 {Сьогодні} one {Завтра} other {Через # днів}}"
+        "in": "{days, plural, =0 {Сьогодні} =1 {Завтра} one {Через # день} few {Через # дні} many {Через # днів} other {Через # дня}}"
       },
       "goals": {
         "none": "Немає активних цілей."
@@ -64647,8 +64647,8 @@
       },
       "countdown": {
         "today": "Сьогодні",
-        "left": "{days, plural, one {залишився день} other {залишилося днів}}",
-        "gone": "{days, plural, one {день тому} other {днів тому}}"
+        "left": "{days, plural, one {день залишився} few {дні залишилося} many {днів залишилося} other {дня залишилося}}",
+        "gone": "{days, plural, one {день тому} few {дні тому} many {днів тому} other {дня тому}}"
       },
       "timer": {
         "start": "Почати",

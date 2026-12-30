@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Nenhum aniversário nas próximas semanas.",
-      "in": "{days, plural, =0 {Hoje} one {Amanhã} other {Em # dias}}"
+      "in": "{days, plural, =0 {Hoje} =1 {Amanhã} other {Em # dias}}"
     },
     "goals": {
       "none": "Nenhuma meta em curso."

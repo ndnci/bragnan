@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Ingen bursdager de kommende ukene.",
-      "in": "{days, plural, =0 {I dag} one {I morgen} other {Om # dager}}"
+      "in": "{days, plural, =0 {I dag} =1 {I morgen} other {Om # dager}}"
     },
     "goals": {
       "none": "Ingen mål på gang."

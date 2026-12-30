@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Ingen födelsedag de kommande veckorna.",
-      "in": "{days, plural, =0 {Idag} one {Imorgon} other {Om # dagar}}"
+      "in": "{days, plural, =0 {Idag} =1 {Imorgon} other {Om # dagar}}"
     },
     "goals": {
       "none": "Inget mål på gång."

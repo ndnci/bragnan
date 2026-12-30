@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Առաջիկա շաբաթներին ծննդյան օր չկա։",
-      "in": "{days, plural, =0 {Այսօր} one {Վաղը} other {# օրից}}"
+      "in": "{days, plural, =0 {Այսօր} =1 {Վաղը} other {# օրից}}"
     },
     "goals": {
       "none": "Ընթացքի մեջ նպատակ չկա։"
@@ -17423,8 +17423,8 @@
     },
     "countdown": {
       "today": "Այսօր",
-      "left": "{days, plural, one {մնացել է 1 օր} other {մնացել է # օր}}",
-      "gone": "{days, plural, one {1 օր առաջ} other {# օր առաջ}}"
+      "left": "{days, plural, one {օր է մնացել} other {օր է մնացել}}",
+      "gone": "{days, plural, one {օր առաջ} other {օր առաջ}}"
     },
     "timer": {
       "start": "Սկսել",

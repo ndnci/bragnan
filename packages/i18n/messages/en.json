@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "No birthday in the coming weeks.",
-      "in": "{days, plural, =0 {Today} one {Tomorrow} other {In # days}}"
+      "in": "{days, plural, =0 {Today} =1 {Tomorrow} other {In # days}}"
     },
     "goals": {
       "none": "No goal under way."

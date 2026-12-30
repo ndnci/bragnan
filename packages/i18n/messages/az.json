@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Gələn həftələrdə ad günü yoxdur.",
-      "in": "{days, plural, =0 {Bu gün} one {Sabah} other {# gün sonra}}"
+      "in": "{days, plural, =0 {Bu gün} =1 {Sabah} other {# gün sonra}}"
     },
     "goals": {
       "none": "Davam edən məqsəd yoxdur."

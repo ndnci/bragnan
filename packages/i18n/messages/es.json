@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "No hay cumpleaños en las próximas semanas.",
-      "in": "{days, plural, =0 {Hoy} one {Mañana} other {En # días}}"
+      "in": "{days, plural, =0 {Hoy} =1 {Mañana} other {En # días}}"
     },
     "goals": {
       "none": "No hay ningún objetivo en curso."
@@ -17423,8 +17423,8 @@
     },
     "countdown": {
       "today": "Hoy",
-      "left": "{days, plural, one {queda 1 día} other {quedan # días}}",
-      "gone": "{days, plural, one {hace 1 día} other {hace # días}}"
+      "left": "{days, plural, one {día restante} other {días restantes}}",
+      "gone": "{days, plural, one {día atrás} other {días atrás}}"
     },
     "timer": {
       "start": "Iniciar",

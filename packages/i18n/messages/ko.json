@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "다가오는 몇 주 동안 생일이 없습니다.",
-      "in": "{days, plural, =0 {오늘} one {내일} other {#일 후}}"
+      "in": "{days, plural, =0 {오늘} =1 {내일} other {#일 후}}"
     },
     "goals": {
       "none": "진행 중인 목표가 없습니다."
@@ -17423,8 +17423,8 @@
     },
     "countdown": {
       "today": "오늘",
-      "left": "{days, plural, one {#일 남음} other {#일 남음}}",
-      "gone": "{days, plural, one {#일 전} other {#일 전}}"
+      "left": "{days, plural, other {일 남음}}",
+      "gone": "{days, plural, other {일 전}}"
     },
     "timer": {
       "start": "시작",

@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Geen verjaardag in de komende weken.",
-      "in": "{days, plural, =0 {Vandaag} one {Morgen} other {Over # dagen}}"
+      "in": "{days, plural, =0 {Vandaag} =1 {Morgen} other {Over # dagen}}"
     },
     "goals": {
       "none": "Geen doel in uitvoering."

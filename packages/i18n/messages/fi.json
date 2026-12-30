@@ -17392,7 +17392,7 @@
     },
     "birthdays": {
       "none": "Ei syntymäpäiviä tulevina viikkoina.",
-      "in": "{days, plural, =0 {Tänään} one {Huomenna} other {# päivän kuluttua}}"
+      "in": "{days, plural, =0 {Tänään} =1 {Huomenna} other {# päivän kuluttua}}"
     },
     "goals": {
       "none": "Ei käynnissä olevaa tavoitetta."
