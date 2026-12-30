@@ -293,6 +293,7 @@ export function Reports({ view }: { view: RunView }) {
       aria-label={t("title")}
       className="work-log"
       data-open={open || undefined}
+      data-chosen={(open && chosen !== null) || undefined}
       data-shared=""
       data-testid="run-reports"
     >
