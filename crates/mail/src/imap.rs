@@ -548,7 +548,7 @@ mod tests {
                   BODY[HEADER.FIELDS (FROM SUBJECT)] {18}\r\nSubject: Lunch\r\n\r\n)\r\n",
             ),
             wire::tests_frame(b"* 4 FETCH (UID 13 FLAGS (\\Seen))\r\n"),
-            wire::tests_frame(b"* 3 FETCH (UID 12 MODSEQ (7))\r\n"),
+            wire::tests_frame(b"* 3 FETCH (UID 12 RFC822.SIZE 345)\r\n"),
         ];
         let found = summaries("INBOX", &frames);
         assert_eq!(found.len(), 1);
