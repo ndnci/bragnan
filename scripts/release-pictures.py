@@ -237,7 +237,7 @@ def upload(args):
     caption = " ".join(args.caption.split())
     if not caption or re.search(r"[|<>]", caption):
         sys.exit("--caption: one sentence that says what the picture shows, without |, < or >")
-    files = []
+    files, sizes = [], {}
     for prefix in filter(None, (args.before, args.after)):
         for theme in ("light", "dark"):
             path = Path(f"{prefix}-{theme}.png")
@@ -247,6 +247,13 @@ def upload(args):
             if len(data) > MAX_BYTES:
                 sys.exit(f"{path} is larger than {MAX_BYTES // 1024 // 1024} MB: crop it (mark --crop)")
             files.append(path.resolve())
+            sizes[path] = png_size(data)
+    if len(set(sizes.values())) > 1:
+        said = ", ".join(f"{path} {w}x{h}" for path, (w, h) in sizes.items())
+        sys.exit(
+            f"these pictures do not have the same size: {said}. Before and after show the same screen, cut at the same "
+            "place. If the screen did not exist before, send one picture, without --before"
+        )
     issue = args.issue or gh(
         ["issue", "list", "--label", ISSUE_LABEL, "--state", "all", "--json", "number", "--jq", ".[0].number"]
     )

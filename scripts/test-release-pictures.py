@@ -219,6 +219,16 @@ class Marking(unittest.TestCase):
         _, _, after = self.marked("--crop", "100,50,300,200")
         self.assertEqual(after.size, (300, 200))
 
+    def test_two_screens_of_different_sizes_are_never_a_pair(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, size in (("old", (600, 400)), ("new", (600, 300))):
+                for theme in ("light", "dark"):
+                    Image.new("RGB", size).save(Path(folder, f"{name}-{theme}.png"))
+            # Refused before anything is sent.
+            done = run("upload", "--caption", "The menu", "--before", "old", "--after", "new", "--issue", "0", cwd=folder)
+            self.assertNotEqual(done.returncode, 0)
+            self.assertIn("do not have the same size", done.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -358,7 +358,8 @@ What people notice in a version is written, and shown, by the pull request that 
   notice (tests, CI, a refactoring) has none.
 - **A change that shows has its pictures**: one to three for a pull request, chosen among those you took to check your work. Something
   new: one picture. Something that changed: the same screen before and after, at the same size and with the same data. Take the
-  one before when you start: `main` in the demo is enough.
+  one before when you start: `main` in the demo is enough. **Two different screens are never a pair**: what did not exist before has
+  one picture, and whoever sees only the two pictures has to see what changed.
 - **Light and dark**, always both, in English, with `takeForNotes` (`apps/web/screenshots/mark.ts`) or by hand.
 - **Say where to look**: `scripts/release-pictures.py mark` draws a frame (`--box`) or an arrow (`--arrow`), blurs the rest
   (`--focus`) and cuts (`--crop`). One mark is enough for most pictures; a new screen as a whole needs none. The places come from the page
