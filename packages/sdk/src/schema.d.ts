@@ -13042,6 +13042,8 @@ export interface components {
         ApiSecretHeader: {
             /** @description What is written before its value, as it is. */
             before?: string;
+            /** @description A field the person added to it (ADR-0273), by its id. Without one, its key or its password is sent. */
+            field?: string | null;
             /**
              * Format: uuid
              * @description A login or an API key of the vault.
@@ -15829,13 +15831,21 @@ export interface components {
             workspace_id?: string | null;
         };
         CreateVaultItem: {
+            /**
+             * Format: uuid
+             * @description An item of the caller to start from, of the same kind: what `fields` and `extra` leave out is taken from
+             *     it, on the server. An empty string leaves a field out of the copy.
+             */
+            copy_of?: string | null;
             /** Format: date-time */
             expires_at?: string | null;
+            /** @description Fields of the person's own, under the names they give them, in this order. */
+            extra?: components["schemas"]["VaultFieldInput"][] | null;
             /**
              * @description Per kind: login `username`, `password`, `totp`, `notes`; api_key `key`, `notes`; note
              *     `text`; totp `secret` (Base32 or `otpauth://` URI), `notes`.
              */
-            fields: {
+            fields?: {
                 [key: string]: string;
             };
             /** @description `login`, `api_key`, `note` or `totp`. */
@@ -24860,6 +24870,11 @@ export interface components {
             /** Format: date-time */
             expires_at?: string | null;
             /**
+             * @description Every field of the person's own, in this order: one that is not in the list is removed. Absent, they
+             *     stay as they are.
+             */
+            extra?: components["schemas"]["VaultFieldInput"][] | null;
+            /**
              * @description Fields to change: a value replaces the stored one, an empty string removes it, absent
              *     keys stay as they are.
              */
@@ -25032,7 +25047,25 @@ export interface components {
             /** @description The account password, to confirm. */
             password: string;
         };
+        /** @description A field to add to an item, or to keep in it. */
+        VaultFieldInput: {
+            /** @description The field as the item has it. Without one, the field is new. */
+            id?: string | null;
+            label: string;
+            /** @description What it holds. Absent or empty, a field the item already has keeps its value. */
+            value?: string | null;
+        };
+        /** @description A field the person added to an item (ADR-0273), as it shows in clear. */
+        VaultFieldName: {
+            /** @description Stays the same when the field is renamed. */
+            id: string;
+            label: string;
+        };
         VaultFields: {
+            /** @description What the fields of the person's own hold, by their id. */
+            extra: {
+                [key: string]: string;
+            };
             fields: {
                 [key: string]: string;
             };
@@ -25096,6 +25129,8 @@ export interface components {
             expired: boolean;
             /** Format: date-time */
             expires_at?: string | null;
+            /** @description The fields the person added, by name; what they hold comes with a reveal. */
+            extra: components["schemas"]["VaultFieldName"][];
             /** @description Has a one-time code key. */
             has_totp: boolean;
             /** Format: uuid */
