@@ -67,7 +67,7 @@ LANGUAGE sql IMMUTABLE SET search_path = public AS $$
                         'tuning_localai', 'traces') THEN 'connections'
         WHEN p_unit IN ('model_retries', 'model_failover', 'learning', 'request_limits', 'research',
                         'topics', 'private_hours', 'private_listed', 'wake_phrase', 'thinking',
-                        'go_on_alone', 'compaction', 'memory_daily') THEN 'models'
+                        'go_on_alone', 'compaction', 'memory_by_itself') THEN 'models'
         WHEN p_unit = 'home_layout' OR p_unit LIKE 'feature\_%' THEN 'features'
         ELSE 'server' END
 $$;
