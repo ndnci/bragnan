@@ -480,7 +480,7 @@ async fn a_video_is_followed_to_its_end_and_an_interrupted_one_is_not_made_twice
     call.working(&task).await.unwrap();
     let ordered = w.service.hits("/videos/generations");
     let out = tool.reconcile(ctx.clone(), args.clone()).await.unwrap().unwrap();
-    assert!(out.summary.starts_with("Created a video"));
+    assert_eq!(out.summary, "Created with cogvideox-3 (Films): a video.");
     assert_eq!(w.service.hits("/videos/generations"), ordered);
     assert_eq!(w.counted().await.len(), 2);
     assert_eq!(w.held().await, 0);
