@@ -224,6 +224,7 @@ async fn only_administrators_manage_the_domains() {
             format!("/api/v1/admin/domains/{id}/platform"),
             Value::Null,
         ),
+        ("POST", format!("/api/v1/admin/domains/{id}/settled"), Value::Null),
         ("DELETE", format!("/api/v1/admin/domains/{id}"), Value::Null),
     ] {
         let (s, _) = json_of(&app, req(method, &uri, &bob, body)).await;
@@ -545,4 +546,78 @@ async fn the_way_in_without_an_open_port_is_said() {
         // Nothing here can change the main domain: no manager, no platform.
         assert_eq!(v["can_make_main"], json!(false));
     }
+}
+
+/// What still calls a former main domain is answered, noted, and shown until an administrator says it is changed.
+#[tokio::test]
+async fn a_former_main_domain_is_answered_and_what_uses_it_is_listed() {
+    const OLD: &str = "old.example.test";
+    let (dns, _) = stand_in().await;
+    let (app, db, ada, bob) = instance(&dns).await;
+    let read = || req("GET", "/api/v1/admin/domains", &ada, Value::Null);
+    let (_, v) = json_of(&app, read()).await;
+    assert_eq!(v["former"], Value::Null);
+    assert_eq!(v["to_change"], json!([]), "nothing here knows the address yet");
+
+    let asked = json!({ "name": "Watch", "access": "read", "expires_in_days": 30, "password": "another long passphrase" });
+    let (s, key) = json_of(&app, req("POST", "/api/v1/me/tokens", &bob, asked)).await;
+    assert_eq!(s, StatusCode::CREATED, "{key}");
+    let key = key["token"].as_str().unwrap().to_owned();
+    let by = |host: &str, key: &str| {
+        Request::get("/api/v1/me")
+            .header(header::HOST, host)
+            .header(header::AUTHORIZATION, format!("Bearer {key}"))
+            .body(axum::body::Body::empty())
+            .unwrap()
+    };
+    let item = |v: &Value, what: &str| {
+        let all = v["to_change"].as_array().unwrap().clone();
+        all.into_iter().find(|i| i["what"] == what).unwrap_or_default()
+    };
+
+    let id = Uuid::now_v7();
+    bragnan_db::sqlx::query(
+        "INSERT INTO instance_domains (id, tenant_id, domain, token, status, verified_at, main_until)
+         SELECT $1, id, $2, $3, 'verified', now(), now() FROM tenants LIMIT 1",
+    )
+    .bind(id)
+    .bind(OLD)
+    .bind("0123456789abcdef0123456789abcdef")
+    .execute(db.system())
+    .await
+    .unwrap();
+    // The main domain, a name nobody proved, and a key that is not good leave nothing.
+    for (host, key, status) in [
+        (MAIN, key.as_str(), StatusCode::OK),
+        ("invented.example.test", key.as_str(), StatusCode::OK),
+        (OLD, "bgk_not-a-key", StatusCode::UNAUTHORIZED),
+    ] {
+        assert_eq!(json_of(&app, by(host, key)).await.0, status, "{host}");
+    }
+    let (_, v) = json_of(&app, read()).await;
+    assert_eq!(v["former"]["domain"], OLD, "{v}");
+    let programs = item(&v, "programs");
+    assert_eq!(
+        (&programs["count"], &programs["by"], &programs["called"]),
+        (&json!(1), &json!("people"), &Value::Null),
+        "{v}"
+    );
+
+    // By the former domain: answered, and said.
+    let answered = json_of(&app, by(&format!("{OLD}:443"), &key)).await.0;
+    assert_eq!(answered, StatusCode::OK);
+    let (_, v) = json_of(&app, read()).await;
+    assert_eq!(item(&v, "programs")["called"], OLD, "{v}");
+
+    // Everything is changed: the list goes away, until something calls again.
+    let settle = format!("/api/v1/admin/domains/{id}/settled");
+    let (s, v) = json_of(&app, req("POST", &settle, &ada, Value::Null)).await;
+    assert_eq!((s, &v["former"]), (StatusCode::OK, &Value::Null), "{v}");
+    bragnan_domains::moves::note(db.system(), OLD, "chat_sms")
+        .await
+        .unwrap();
+    let (_, v) = json_of(&app, read()).await;
+    assert_eq!(v["former"]["domain"], OLD);
+    // It was removed here, and still calls.
+    assert_eq!(item(&v, "chat_sms")["called"], OLD, "{v}");
 }

@@ -25,9 +25,26 @@
 # the main domain with the same path and query, so the app keeps one origin (cookies, passkeys,
 # sign-in addresses). A site with a host name above always wins over this one. Plain HTTP on these
 # names is sent to HTTPS by Caddy itself first.
+#
+# What is not a page of a browser is answered here all the same: the services and the devices that
+# were given a former main domain (webhooks, phones, computers, programs) do not follow a redirect,
+# or lose what they send on the way (ADR-0265). Bragnan notes them, and Administration, Domains says
+# which ones are still to be given the new address. Nobody is signed in there: cookies stay out.
 https:// {
 	tls {
 		on_demand
 	}
-	redir https://{$BRAGNAN_DOMAIN}{uri} permanent
+	@called `path('/api/*') && (!method('GET', 'HEAD') || header({'Authorization': '*'}) || path('/api/v1/channels/*', '/api/v1/scim/*'))`
+	handle @called {
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For "{header.X-Forwarded-For}, {remote_host}"
+			header_up -Cookie
+		}
+	}
+	handle /.well-known/bragnan {
+		reverse_proxy web:3000
+	}
+	handle {
+		redir https://{$BRAGNAN_DOMAIN}{uri} permanent
+	}
 }

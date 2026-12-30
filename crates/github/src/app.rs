@@ -5,7 +5,7 @@ use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::token;
-use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, tries};
 use bragnan_vault::{Envelope, Sealed};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -429,8 +429,8 @@ pub async fn complete_manifest(
     let mut tx = db.scoped(scope).await?;
     let r = sqlx::query(
         "INSERT INTO github_apps (id, tenant_id, app_id, slug, name, client_id, owner_login, owner_type, html_url,
-                                  webhooks, key_version, wrapped_dek, ciphertext, created_by)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+                                  webhooks, key_version, wrapped_dek, ciphertext, created_by, hook_url)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
          ON CONFLICT (tenant_id) DO NOTHING",
     )
     .bind(id)
@@ -447,6 +447,7 @@ pub async fn complete_manifest(
     .bind(&sealed.wrapped_dek)
     .bind(&sealed.ciphertext)
     .bind(scope.user_id)
+    .bind(settings.hook_url())
     .execute(&mut *tx)
     .await
     .map_err(|e| match e {
@@ -527,6 +528,53 @@ pub async fn test(db: &Db, env: &Envelope, settings: &Settings, scope: Scope) ->
         return Err(Failure::InvalidResponse);
     }
     Ok(())
+}
+
+/// Gives GitHub the address of this instance for its calls, when another domain became the main one (ADR-0265): the one
+/// thing of an app that GitHub lets the app change by itself. Limited tries, then the screen of the domains says it.
+pub async fn keep_hook(pool: &sqlx::PgPool, env: &Envelope, settings: &Settings) -> Result<(), Error> {
+    if settings.webhooks_blocked().is_some() {
+        return Ok(());
+    }
+    let url = settings.hook_url();
+    let late: Option<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM github_apps WHERE webhooks AND hook_url IS DISTINCT FROM $1"
+    )))
+    .bind(&url)
+    .fetch_optional(pool)
+    .await
+    .map_err(db_err)?;
+    let Some(row) = late else { return Ok(()) };
+    let key = format!("github_hook:{}", row.app_id);
+    if !tries::may(pool, &key).await? {
+        return Ok(());
+    }
+    let app = row.open(env)?;
+    let given: Result<Value, Failure> = async {
+        let jwt = jwt::app_token(&app.secrets.pem, &app.client_id, OffsetDateTime::now_utc())?;
+        http::api(
+            settings,
+            http::patch(),
+            "/app/hook/config",
+            Auth::Bearer(&jwt),
+            Some(json!({ "url": url })),
+        )
+        .await?
+        .checked()
+    }
+    .await;
+    if let Err(e) = given {
+        let e = Error::from(e);
+        tries::failed(pool, &key, &e.message, tries::PATIENT).await?;
+        return Err(e);
+    }
+    sqlx::query("UPDATE github_apps SET hook_url = $2 WHERE id = $1")
+        .bind(row.id)
+        .bind(&url)
+        .execute(pool)
+        .await
+        .map_err(db_err)?;
+    tries::worked(pool, &key).await
 }
 
 /// Removes the app from Bragnan, with every person's connection to it. It stays on GitHub until

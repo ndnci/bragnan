@@ -8,6 +8,7 @@ pub mod hosting;
 pub mod live;
 pub mod metrics;
 pub mod openapi;
+pub mod other_domain;
 pub mod ratelimit;
 pub mod routes;
 pub mod state;
@@ -393,6 +394,7 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/domains/{id}/check", post(routes::domains::check))
         .route("/admin/domains/{id}/mail", post(routes::domains::use_for_mail))
         .route("/admin/domains/{id}/main", post(routes::domains::make_main))
+        .route("/admin/domains/{id}/settled", post(routes::domains::settle))
         .route(
             "/admin/domains/{id}/platform",
             post(routes::domains::serve_on_platform),
@@ -1659,6 +1661,7 @@ pub fn router(state: AppState) -> Router {
             "/api/v1",
             api.layer(middleware::from_fn_with_state(state.clone(), api_rate_limit)),
         )
+        .layer(middleware::from_fn_with_state(state.clone(), other_domain::note))
         .layer(middleware::from_fn(move |req, next| security_headers(req, next, hsts)))
         .layer(
             ServiceBuilder::new()

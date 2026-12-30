@@ -1027,9 +1027,17 @@ domain (ADR-0075).
   a minute per name, 600 in all) and answers yes or no only.
 - **DNS rebinding and moved domains.** A DNS answer can change after a check. Nothing trusts a
   domain's records beyond deciding to redirect or to issue a certificate for a name that was
-  proved; requests to the API are not served on extra domains. The worker checks every verified
-  domain daily and stops serving one that no longer points here. The checks go through the egress
+  proved, and to accept a signature that covers the address when that domain was the one called.
+  The worker checks every verified domain daily and stops serving one that no longer points here. The checks go through the egress
   guard to one resolver, and the answers are only compared, never fetched.
+- **Calls by another domain than the main one** (ADR-0265). Services and devices that were given a
+  former main domain are still answered there. Each call proves itself as it does on the main
+  domain (a signature, a token), and Caddy takes the cookies off, so no session of a browser works
+  there. What is noted of them is a word of the code and a time, only for a verified domain, and
+  never for a call that was refused: nobody can fill the list or write in it.
+- **Sending a computer elsewhere.** A paired computer or terminal follows its instance to a new
+  address only when both addresses prove the key it was paired with, before any token is sent. A
+  former domain taken by somebody else cannot do it.
 - **Taking over a domain.** Verification needs a random 128-bit token in a TXT record under the
   domain, so pointing a name at a shared address (a platform, a hosting company) is not enough.
   Only instance administrators see or change the domains (row-level security), each change is in
@@ -1038,7 +1046,8 @@ domain (ADR-0075).
 
 **Residual:** a domain that expires and is registered by someone else keeps redirecting to this
 instance until the daily check finds its records changed; it could never serve its own content
-under this instance's certificate or origin.
+under this instance's certificate or origin. Services that were never given the new address would
+send to that person what they sent here: the screen lists them and advises to keep the domain.
 
 ### Stolen or misused OAuth sign-ins
 

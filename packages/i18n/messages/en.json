@@ -4837,6 +4837,7 @@
         "feature_request": "Feature asked for",
         "feature_settled": "Your request for a feature",
         "domain_failing": "Problem with a domain",
+        "domain_former": "Old address still used",
         "setting_request": "Setting asked for",
         "setting_settled": "Your request for a setting"
       },
@@ -12852,10 +12853,7 @@
     "main": {
       "title": "Make {domain} the main domain",
       "intro": "{domain} becomes the address of this Bragnan, instead of {main}.",
-      "passkeys": "Passkeys belong to a domain: people sign in with their password or another way once, then add a passkey again.",
-      "signIn": "Sign-in apps registered at Google, Microsoft, Dropbox or a single sign-on provider need this new return address:",
-      "webhooks": "Addresses given to other services (webhooks, mail providers) change to the new domain.",
-      "former": "{main} stays as a verified domain and sends its visitors to the new one, so old links keep working.",
+      "former": "Keep {main}: it stays here as a verified domain. It sends visitors to the new address, and Bragnan still answers the services and devices that call it. After the change, this screen says which ones still do.",
       "confirmTitle": "Make {domain} the main domain?",
       "confirm": "Make it the main domain",
       "platformStarted": "{platform} restarts Bragnan at {domain}. Sign in there in a few minutes.",
@@ -12869,6 +12867,91 @@
       "password": "Your password",
       "passwordWhy": "Changing the address of Bragnan restarts it: your password is asked again.",
       "start": "Make it the main domain"
+    },
+    "moves": {
+      "title": "What still knows {domain}",
+      "intro": "{main} is the main domain now. {domain} still works, so nothing is lost while you change the addresses below.",
+      "keep": "Keep {domain} for as long as something calls it, and renew it: whoever bought it after you would receive what is still sent there.",
+      "by": {
+        "administrator": "To change at each service",
+        "people": "For each person to do",
+        "itself": "Bragnan does it by itself"
+      },
+      "called": "Uses the old address",
+      "calledInfo": "It last came by {domain}, {when}. Give it the new address.",
+      "openPage": "Open {name}",
+      "chat": "In the settings of the app at {name}, replace the address that receives the messages.",
+      "chatItself": "Bragnan gives {name} the new address when it restarts.",
+      "what": {
+        "passkeys_alone": {
+          "name": "People with a passkey and no password",
+          "text": "{count, plural, one {# person signs} other {# people sign}} in with a passkey only, and a passkey works on one domain. Before the change, they set a password or another way to sign in, or they cannot come back in."
+        },
+        "passkeys": {
+          "name": "Passkeys",
+          "text": "A passkey works on one domain. {count, plural, one {# person signs} other {# people sign}} in with their password or another way once, then add a passkey again."
+        },
+        "oidc": {
+          "name": "Single sign-on (OpenID Connect)",
+          "text": "Add this return address at the sign-on provider before the change, or people cannot sign in that way."
+        },
+        "saml": {
+          "name": "Single sign-on (SAML)",
+          "text": "Give the sign-on provider the new description of Bragnan, or its new answer address."
+        },
+        "scim": {
+          "name": "Company directory",
+          "text": "Replace the address where the directory sends its people and groups."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Add this return address to the OAuth client in the Google Cloud console. Accounts already connected keep working."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Add this return address to the app registration in Microsoft Entra. Accounts already connected keep working."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Add this return address to the app in the Dropbox console. Accounts already connected keep working."
+        },
+        "github_sign_in": {
+          "name": "Connecting a GitHub account",
+          "text": "In the settings of the GitHub app, replace the return address and the setup address."
+        },
+        "github": {
+          "name": "What happens on GitHub",
+          "text": "GitHub sends its events to the new address. Bragnan changes it at GitHub; if it could not, the address to put in the settings of the app is shown here."
+        },
+        "mail": {
+          "name": "Incoming email",
+          "text": "At the service that carries the email of your domain, replace the start of the address that receives incoming messages."
+        },
+        "hooks": {
+          "name": "Automations that a service starts",
+          "text": "{count, plural, one {# automation has} other {# automations have}} an address given to another service. Each person finds the new one on the automation and gives it to the service."
+        },
+        "banks": {
+          "name": "Bank accounts",
+          "text": "{count, plural, one {# person uses} other {# people use}} a key of their own at the banking service: they add this return address there before connecting a bank again."
+        },
+        "programs": {
+          "name": "Programs that use a key",
+          "text": "{count, plural, one {# key is} other {# keys are}} in use. Replace the start of the address in the programs that use them."
+        },
+        "devices": {
+          "name": "Phones, computers and extensions",
+          "text": "{count, plural, one {# device is} other {# devices are}} signed in. Computers follow the new address by themselves; phones and browser extensions offer it, and the person accepts."
+        }
+      },
+      "settle": {
+        "button": "Everything is changed",
+        "title": "Is everything changed?",
+        "message": "This list goes away. {domain} stays, and the list comes back if something calls it again.",
+        "late": "{count, plural, one {# thing still came} other {# things still came}} by {domain}. The list goes away, and comes back the next time something calls it.",
+        "confirm": "Everything is changed",
+        "done": "Noted. The old domain still works."
+      }
     }
   },
   "github": {
@@ -17004,7 +17087,8 @@
       "check": "Looks now whether the domain leads here, without waiting for the next automatic check.",
       "platform": "Asks the platform that runs Bragnan to answer at this address too, with its certificate.",
       "mail": "Email addresses can then end with this domain. The next screen shows what to add for it.",
-      "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first."
+      "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first.",
+      "settled": "Puts this list away once the services and people have the new address. It comes back by itself if something still uses the old one."
     },
     "storage": {
       "test": "Writes, reads and deletes a small file there, to see that everything works.",

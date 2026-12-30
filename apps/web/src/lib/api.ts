@@ -7429,6 +7429,7 @@ export function useSendFromAddress() {
 
 export type InstanceDomains = Schemas["InstanceDomains"];
 export type InstanceDomain = Schemas["InstanceDomain"];
+export type DomainToChange = Schemas["DomainToChange"];
 export type DomainRecord = Schemas["DomainRecord"];
 export type DomainRecordCheck = Schemas["DomainRecordCheck"];
 
@@ -7496,6 +7497,16 @@ export function useMakeDomainMain() {
       // The email domain's form offers the instance's domains.
       void qc.invalidateQueries({ queryKey: addressesAdminKey });
     },
+  });
+}
+
+/** Everything that knew the former main domain was changed. */
+export function useSettleFormerDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/admin/domains/{id}/settled", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
   });
 }
 

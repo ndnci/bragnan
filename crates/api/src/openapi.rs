@@ -39,6 +39,7 @@ use crate::{error, routes};
         routes::domains::check,
         routes::domains::use_for_mail,
         routes::domains::make_main,
+        routes::domains::settle,
         routes::domains::serve_on_platform,
         routes::domains::remove,
         routes::domains::allowed,

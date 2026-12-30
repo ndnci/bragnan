@@ -337,6 +337,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("install_count", INSTANCE),
     ("trace_cursor", INSTANCE),
     ("instance_domains", INSTANCE),
+    ("other_domain_calls", INSTANCE),
     ("instance_keys", INSTANCE),
     ("instance_kits", INSTANCE),
     ("instance_mail", INSTANCE),

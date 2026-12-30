@@ -6649,9 +6649,9 @@ test("domains: add one with its DNS records, check it, use it for email, make it
   // The main domain: its consequences first, then the password, then the manager's job.
   await row.getByRole("button", { name: "Make it the main domain" }).click();
   const confirm = page.getByRole("dialog", { name: "Make www.example.test the main domain?" });
-  await expect(confirm).toContainText("Passkeys belong to a domain");
+  await expect(confirm).toContainText("becomes the address of this Bragnan");
   await expect(confirm).toContainText("https://www.example.test/api/v1/auth/oidc/callback");
-  await expect(confirm).toContainText("localhost stays as a verified domain");
+  await expect(confirm).toContainText("Keep localhost: it stays here as a verified domain.");
   await confirm.getByRole("button", { name: "Make it the main domain" }).click();
   const change = page.getByRole("dialog", { name: "Make www.example.test the main domain", exact: true });
   const typed = change.getByLabel("Your password");

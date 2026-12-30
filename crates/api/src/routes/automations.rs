@@ -7,7 +7,7 @@ use axum::{
     Json,
     body::Bytes,
     extract::{Path, Query, State},
-    http::{HeaderMap, StatusCode, header},
+    http::{HeaderMap, StatusCode},
 };
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sign_ins::{self, SignIn};
@@ -564,7 +564,7 @@ async fn received(
     body: &[u8],
 ) -> ApiResult<(StatusCode, Json<WebhookAccepted>)> {
     let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
-    let host = other_name(state, headers).await;
+    let host = crate::other_domain::called(state, headers).await;
     let call = webhook::Call {
         header: &header,
         token,
@@ -594,31 +594,6 @@ async fn received(
             Err(Error::new(ErrorKind::RateLimited, "Too many deliveries for this automation.").into())
         }
     }
-}
-
-/// The name the service called, when it is another domain of this instance than the main one: its address there is to be
-/// changed one day. What is no domain of the instance is somebody's invention, or a name of the inside.
-async fn other_name(state: &AppState, headers: &HeaderMap) -> Option<String> {
-    let said = headers
-        .get("x-forwarded-host")
-        .or_else(|| headers.get(header::HOST))?
-        .to_str()
-        .ok()?;
-    let name = said
-        .split(',')
-        .next()?
-        .trim()
-        .split(':')
-        .next()?
-        .to_ascii_lowercase();
-    let main = super::domains::main_host(state);
-    if name.is_empty() || name == main {
-        return None;
-    }
-    bragnan_domains::is_served(state.db.system(), &name, &main)
-        .await
-        .unwrap_or(false)
-        .then_some(name)
 }
 
 #[utoipa::path(get, operation_id = "listAutomationScripts", path = "/api/v1/automations/{id}/script",

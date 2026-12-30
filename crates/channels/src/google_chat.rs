@@ -126,11 +126,11 @@ impl GoogleChat {
     }
 
     /// Whether a token's claims are Chat's, for this webhook.
-    pub fn from_chat(&self, claims: &Value) -> bool {
+    pub fn from_chat(&self, claims: &Value, at: Option<&str>) -> bool {
         matches!(
             claims["iss"].as_str(),
             Some("https://accounts.google.com" | "accounts.google.com")
-        ) && claims["aud"].as_str() == Some(self.audience.as_str())
+        ) && claims["aud"].as_str() == Some(at.unwrap_or(&self.audience))
             && claims["email"].as_str() == Some(CHAT_ISSUER)
             && (claims["email_verified"] == json!(true) || claims["email_verified"] == json!("true"))
     }
@@ -316,7 +316,7 @@ impl ChatChannel for GoogleChat {
                 .keys
                 .verify(token, OffsetDateTime::now_utc().unix_timestamp())
                 .await?;
-            if !self.from_chat(&claims) {
+            if !self.from_chat(&claims, hook.at) {
                 return Err(Error::new(
                     ErrorKind::Unauthenticated,
                     "Invalid or missing token.",
@@ -421,6 +421,7 @@ mod tests {
         };
         let headers = call(&claims);
         let hook = Hook {
+            at: None,
             get: false,
             headers: &headers,
             query: &[],
@@ -457,6 +458,26 @@ mod tests {
             assert!(chat.receive(&hook).await.is_err(), "{field}");
         }
         assert!(chat.receive(&Hook { headers: &[], ..hook }).await.is_err());
+
+        // Called by another domain of the instance: the token is for that address, and for no other (ADR-0265).
+        let old = "https://old.example.test/api/v1/channels/google_chat/webhook";
+        let mut former = claims.clone();
+        former["aud"] = json!(old);
+        let headers = call(&former);
+        let by_the_old = Hook {
+            at: Some(old),
+            headers: &headers,
+            ..hook
+        };
+        assert!(chat.receive(&by_the_old).await.is_ok());
+        assert!(
+            chat.receive(&Hook {
+                at: None,
+                ..by_the_old
+            })
+            .await
+            .is_err()
+        );
     }
 
     #[test]

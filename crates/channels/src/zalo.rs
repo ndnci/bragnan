@@ -313,6 +313,7 @@ mod tests {
             let headers = vec![("x-bot-api-secret-token".to_owned(), given.to_owned())];
             let body = event("PRIVATE").to_string();
             zalo.webhook(&Hook {
+                at: None,
                 get: false,
                 headers: &headers,
                 query: &[],

@@ -10,7 +10,7 @@ use axum::{
 };
 use bragnan_core::{Error, hostname};
 use bragnan_db::{AuditEntry, audit, db_err};
-use bragnan_domains::{Checked, Domain, Row, Status};
+use bragnan_domains::{Checked, Domain, Row, Status, moves};
 use bragnan_identity::session::AuthContext;
 use bragnan_manager::{Action, Job};
 use bragnan_platforms::Domains;
@@ -22,17 +22,12 @@ use uuid::Uuid;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
-    routes::platform,
+    routes::{
+        domain_moves::{self, FormerMain, ToChange},
+        platform,
+    },
     state::AppState,
 };
-
-/// The paths other services send people back to after a sign-in: their full address, on the new
-/// main domain, must be registered with those services again.
-pub const SIGN_IN_PATHS: [&str; 3] = [
-    bragnan_oauth::CALLBACK_PATH,
-    "/api/v1/auth/oidc/callback",
-    bragnan_identity::saml::ANSWER_PATH,
-];
 
 /// The host of `BRAGNAN_PUBLIC_URL`.
 pub fn main_host(state: &AppState) -> String {
@@ -121,14 +116,15 @@ pub struct DomainsView {
     /// Making a domain the main one needs the password typed again (the sign-in is not recent).
     pub needs_password: bool,
     pub has_password: bool,
-    /// The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single
-    /// sign-on provider: they move with the main domain.
-    pub sign_in_paths: Vec<String>,
     /// The domain of people's own addresses, when one is set up (ADR-0074).
     pub mail_domain: Option<String>,
     /// Relaynest is there, so a domain can be used for email.
     pub mail_available: bool,
     pub domains: Vec<Domain>,
+    /// The domain that was the main one until lately, while something that knew it is still to be changed.
+    pub former: Option<FormerMain>,
+    /// Everything here that knows the main address, and changes with it.
+    pub to_change: Vec<ToChange>,
 }
 
 async fn serving(state: &AppState, ctx: &AuthContext) -> Result<(Serving, bool), Error> {
@@ -165,8 +161,14 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<DomainsView, Error>
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let rows = bragnan_domains::list(&mut tx, &main).await?;
     let mail_domain = bragnan_addresses::domain(&mut tx).await?.map(|d| d.2);
+    let former = moves::former(&mut tx, &main).await?;
+    let called = moves::called(&mut tx, &main).await?;
+    let github = bragnan_github::app::get(&mut tx, &state.github).await?;
     tx.commit().await.map_err(db_err)?;
+    let to_change = domain_moves::to_change(state, github, &called).await?;
     Ok(DomainsView {
+        former: former.map(|(id, domain, until)| FormerMain { id, domain, until }),
+        to_change,
         main_url: state.cfg.public_url.clone(),
         main_addresses: addresses.clone(),
         serving,
@@ -180,7 +182,6 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<DomainsView, Error>
         cloud_url: state.cfg.cloud_domains_url.clone(),
         needs_password: !recent,
         has_password,
-        sign_in_paths: SIGN_IN_PATHS.map(str::to_owned).to_vec(),
         mail_domain,
         mail_available: state.addresses.relaynest.is_some(),
         domains: rows.iter().map(|r| r.view(&main, &addresses)).collect(),
@@ -458,6 +459,23 @@ pub async fn make_main(
     )
     .await?;
     Ok((StatusCode::ACCEPTED, Json(change)))
+}
+
+#[utoipa::path(post, operation_id = "settleFormerMainDomain", path = "/api/v1/admin/domains/{id}/settled", tag = "domains",
+    params(("id" = Uuid, Path)),
+    description = "Everything that knew the former main domain was changed. The list comes back if something calls it again.",
+    responses((status = 200, body = DomainsView), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn settle(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<DomainsView>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let row = bragnan_domains::get(&mut tx, id).await?;
+    moves::settle(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    record(&state, &ctx, "admin.domains.settled", &row.domain, json!({})).await?;
+    Ok(Json(view(&state, &ctx).await?))
 }
 
 #[utoipa::path(post, operation_id = "serveInstanceDomainOnPlatform", path = "/api/v1/admin/domains/{id}/platform", tag = "domains",

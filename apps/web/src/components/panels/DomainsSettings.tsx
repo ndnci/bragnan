@@ -36,6 +36,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { FormerMainCard, WhatChanges } from "./domains/Moves";
 import { JobProgress } from "./server/ServerJob";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
 
@@ -81,6 +82,7 @@ export function DomainsSettings() {
   return (
     <div className="flex flex-col gap-4">
       <MainCard v={v} />
+      <FormerMainCard v={v} />
       <Card
         id="domains-others"
         title={t("others")}
@@ -547,24 +549,11 @@ function RecordCard({ record: r, check }: { record: DomainRecord; check?: Domain
 function Consequences({ v, domain }: { v: InstanceDomains; domain: string }) {
   const t = useTranslations("domains.main");
   return (
-    <div className="flex flex-col gap-2 text-sm">
+    <div className="flex flex-col gap-3 text-sm">
       <p className="m-0">{t("intro", { domain, main: v.main })}</p>
-      <ul className="m-0 flex list-disc flex-col gap-1 ps-5">
-        <li>{t("passkeys")}</li>
-        <li>
-          {t("signIn")}
-          <ul className="m-0 mt-1 list-none p-0">
-            {v.sign_in_paths.map((p) => (
-              <li key={p} className="font-mono text-xs break-all">
-                https://{domain}
-                {p}
-              </li>
-            ))}
-          </ul>
-        </li>
-        <li>{t("webhooks")}</li>
-        <li>{t("former", { main: v.main })}</li>
-      </ul>
+      <p className="m-0">{t("former", { main: v.main })}</p>
+      {v.needs_password && !v.has_password && <Notice>{t("signInAgain")}</Notice>}
+      {v.to_change.length > 0 && <WhatChanges list={v.to_change} domain={domain} />}
     </div>
   );
 }
