@@ -6,18 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Your model providers
-- **Put your providers in the order you want**, with two arrows on each card. The first that is on and answers is used; when it has no money left or
-  does not answer, Bragnan goes on with the next one. Administrators do the same for those lent to everyone.
-  ([The order of your providers](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md))
-- **See what is left at the services that say it**: your credit, how much of each limit is used and when it starts again, on the card of the provider. A service
-  that does not say it shows nothing, and an empty account says so in red.
-- **Bragnan no longer stops at "I cannot make pictures".** When none of your services makes pictures, videos, music, sounds or a voice, a card
-  says which ones do. An administrator goes straight to the screen that adds one; anyone else asks the administrators, and is told when it is ready.
+## 0.27.0 — 2026-12-30
 
 ### Long requests, much faster
 - **A long request ends several times sooner, and without stopping on the way.** The same question about a family trip, with the same model, went from 62
-  to 18 minutes, from four stops to none, and cost a third. Helpers give what they have after eight minutes, pages are read at the same time, and a deep
+  to 18 minutes, from four stops to none, and cost a third, in one trial before and one after. Helpers give what they have after eight minutes, pages are read at the same time, and a deep
   research aims for a whole answer in fifteen minutes. ([What was measured](https://github.com/ndnci/bragnan/blob/main/docs/architecture/adr/0249-going-on-from-the-work-that-was-left.md))
 - **"Go on" goes on.** Bragnan is given what it had found when it stopped, instead of searching for it again.
 - **It no longer asks you to allow an address that it guessed**: it looks for the page first.
@@ -29,8 +22,14 @@ its Conventional Commits.
 - **Bragnan proposes it** when an automation comes within an hour of the brief. It knows it from the times, without asking a model, and you answer once.
 - **Each automation says how it does**: how many runs of the last 30 days were done, stopped at a limit or failed.
 
-### Pairing your phone
-- **Fixed:** a pairing link that opens the phone app shows the address it leads to and waits for you to accept. Before, it connected the phone at once.
+### Your model providers
+- **Put your providers in the order you want**, with two arrows on each card. The first that is on and answers is used; when it has no money left or
+  does not answer, Bragnan goes on with the next one. Administrators do the same for those lent to everyone.
+  ([The order of your providers](https://github.com/ndnci/bragnan/blob/main/docs/guide/models.md))
+- **See what is left at the services that say it**: your credit, how much of each limit is used and when it starts again, on the card of the provider. A service
+  that does not say it shows nothing, and an empty account says so in red.
+- **Bragnan no longer stops at "I cannot make pictures".** When none of your services makes pictures, videos, music, sounds or a voice, a card
+  says which ones do. An administrator goes straight to the screen that adds one; anyone else asks the administrators, and is told when it is ready.
 
 ### The steps of a request, in your language
 - **What each step did is written in your language**: "Searched the web: 8 results" was in English for everybody, as were some 360 other sentences. Requests
@@ -42,6 +41,9 @@ its Conventional Commits.
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 - **Fixed:** on a computer, an answer had almost no room while it was written when what Bragnan does was open above it. That now folds to its first line as long as the
   answer needs the room.
+
+### Pairing your phone
+- **Fixed:** a pairing link that opens the phone app shows the address it leads to and waits for you to accept. Before, it connected the phone at once.
 
 ### The app for computers
 - **Security:** on Linux, one message of another program could stop the app from hearing the others, or use up its memory (RUSTSEC-2026-0740).
