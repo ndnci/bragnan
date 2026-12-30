@@ -250,6 +250,70 @@ in_container -- "$dry"
 check "with the Docker of the machine, nothing changes" quiet_about "BRAGNAN_DOCKER_SOCKET"
 rm "$tmp/www/bragnan-deploy-9.9.9.tar.gz" "$tmp/www/SHA256SUMS"
 
+echo "Podman"
+mkdir -p "$tmp/podman"
+cat >"$tmp/podman/podman" <<'EOF'
+#!/bin/bash
+case "$*" in
+  "info --format {{.Host.NetworkBackend}}") echo netavark ;;
+  info) ;;
+  "version --format {{.Client.Version}}") echo "${FAKE_PODMAN:-5.4.2}" ;;
+  "compose version --short") echo 5.8.1 ;;
+  "inspect --format {{.OCIRuntime}}"*) echo "${FAKE_GIVES:-runsc}" ;;
+  "container inspect "*) [ -e /run/machine ] ;;
+  "inspect --format {{.State"*) echo "running healthy" ;;
+  *" bragnan-sandbox code "*) echo bgm_the-code-of-this-machine ;;
+  *" --name bragnan-sandbox-machine "*) echo "podman $*" >>/tmp/calls; touch /run/machine ;;
+  *) echo "podman $*" >>/tmp/calls ;;
+esac
+EOF
+printf '#!/bin/bash\necho "systemctl $*" >>/tmp/calls\n' >"$tmp/podman/systemctl"
+chmod 755 "$tmp/podman/"*
+# This computer has everything the other tests have, except Docker.
+# shellcheck disable=SC2016 # expanded in the container
+only='mkdir -p /tmp/bin /run/systemd/system /etc/systemd/system /usr/libexec/podman; ln -s /fake/bin/* /tmp/bin/; rm /tmp/bin/docker; ln -s /fake/podman/* /tmp/bin/
+for f in catatonit aardvark-dns; do cp /bin/true /usr/libexec/podman/$f; done; export PATH="/tmp/bin:${PATH#*:}";'
+# shellcheck disable=SC2016 # expanded in the container
+units='for f in /etc/systemd/system/bragnan-*; do echo "unit: $f"; cat "$f"; done'
+in_container -- "$only $machine --name Workshop --address 203.0.113.7 </dev/null; $calls; $units"
+check "it is taken when it is there and Docker is not" says "BRAGNAN_ENGINE=podman"
+check "its own service gives gVisor to whatever asks it" says "podman --runtime runsc system service"
+check "a container of that service is really started" says "podman start --attach bragnan-gvisor-proof"
+check "and removed with the volume its image asks for" says "podman rm -f -v bragnan-gvisor-proof"
+check "the sandbox has that service, not Podman's usual one" says "-v /run/bragnan/sandbox-engine.sock:/var/run/docker.sock"
+check "one that keeps failing is not started without end" says "--restart on-failure:50"
+check "and starts again with the machine" says "systemctl enable bragnan-sandbox-machine.service"
+check "it works" says "bgm_the-code-of-this-machine"
+in_container FAKE_GIVES=crun -- "$only $machine --name Workshop --address 203.0.113.7 </dev/null; cat /tmp/calls"
+check "a Podman that gives something else than gVisor is refused, whatever it says" says "gave its containers crun instead of gVisor"
+check "and nothing is started" quiet_about "bragnan-sandbox-machine -"
+in_container FAKE_PODMAN=4.3.1 -- "$only $machine --address 203.0.113.7 </dev/null; echo exit=\$?"
+check "one that is too old is said" says "Podman 4.3.1 is too old"
+check "and stops there" says "exit=1"
+in_container -- "$machine --name Workshop --address 203.0.113.7 </dev/null; $calls"
+check "with Docker there, nothing changes" says "BRAGNAN_ENGINE=docker"
+in_container -- "$machine --name Workshop --address 203.0.113.7 </dev/null >/dev/null 2>&1; $only $machine --engine podman </dev/null; echo exit=\$?"
+check "an engine is not changed under what it runs" says "runs on docker, and its data is in the volumes of docker"
+# What an image says of its health, compose.yml says as well: Podman does not read the first.
+python3 -I - <<'EOF' >"$log" 2>&1
+import json, re, sys
+compose = open("deploy/compose/compose.yml").read()
+wrong = []
+for service, image in {"api": "server", "web": "web", "voice": "voice", "tunnels": "tunnels"}.items():
+    said = re.search(r"^HEALTHCHECK (.*?)\\?\s*CMD (\[[^\n]*\])$", open(f"deploy/docker/{image}.Dockerfile").read(), re.M | re.S)
+    asked = {k.replace("-", "_"): v for k, v in re.findall(r"--([a-z-]+)=(\S+)", said[1])}
+    block = re.search(rf"^  {service}:\n(.*?)(?=^  \S|\Z)", compose, re.M | re.S)[1]
+    here = re.search(r"^    healthcheck:\n((?:      .*\n)+)", block, re.M)
+    # The command may be on several lines, with a comma after its last word.
+    test = re.search(r"^      test:\s*(\[.*?\])$", here[1], re.M | re.S) if here else None
+    given = dict(re.findall(r"^      (\w+): (\S+)$", here[1].replace(test[0], ""), re.M)) if test else {}
+    test = json.loads(re.sub(r",\s*\]$", "]", test[1])) if test else []
+    if test[1:] != json.loads(said[2]) or given != asked:
+        wrong.append(f"{service}: {test} {given}, its image: {said[2]} {asked}")
+print("\n".join(wrong) or "the same")
+EOF
+check "what compose.yml says of a service's health is what its image says" says "the same"
+
 echo "A PC"
 # The kernel and the system are said by uname; systemd by a folder.
 stand_in uname <<'EOF'
@@ -523,6 +587,45 @@ EOF
 bash -eu "$tmp/links.sh" >"$log" 2>/dev/null
 check "the page where Tailscale asks to sign in, apart from the name it gives" test "$(sort "$log")" = "@bragnan link https://login.tailscale.com/a/1b2c
 said name bragnan.example.ts.net"
+
+echo "Whether everything runs, on both engines"
+{
+  sed -n '/^wait_healthy() {/,/^}/p' "$tmp/install.sh"
+  cat <<'EOF'
+dc() { echo id; }
+sleep() { exit 9; } # it waits
+docker() { printf '%s\n' "$SAYS"; }
+wait_healthy 60
+EOF
+} >"$tmp/healthy.sh"
+healthy() { SAYS="$1" bash -eu "$tmp/healthy.sh" >"$log" 2>&1; }
+check "Podman's empty health of a worker started again" healthy '/api-1 running healthy|{"Test":["CMD","x"]}
+/worker-1 running |{"Test":["NONE"],"Interval":30000000000}'
+check "Docker's words for the same" healthy '/api-1 running healthy|{"Test":["CMD-SHELL","a | b"]}
+/worker-1 running none|{"Test":["NONE"]}'
+check "a service without a check, as Podman 4.9 says it" healthy '/api-1 running healthy|{"Test":["CMD","x"]}
+/manager-1 running |null'
+check "one that is still starting is waited for" bash -c "! SAYS='/api-1 running starting|{\"Test\":[\"CMD\",\"x\"]}' bash -eu '$tmp/healthy.sh'"
+
+echo "What Compose says, without the words of Podman around it"
+mkdir -p "$tmp/pod"
+{
+  sed -n '/^podman_as_docker() {/,/^}/p' "$tmp/install.sh"
+  cat <<'EOF'
+from_the_manager() { false; }
+tmpdir() { :; }
+podman_as_docker
+docker compose ps
+EOF
+} >"$tmp/quiet.sh"
+# shellcheck disable=SC2016 # the variable is for the program
+printf '#!/bin/sh\ncat "$CONTAINERS_CONF_OVERRIDE"\n' >"$tmp/pod/podman"
+chmod 755 "$tmp/pod/podman"
+TMP="$tmp/pod" PATH="$tmp/pod:$PATH" bash -eu "$tmp/quiet.sh" >"$log" 2>&1
+check "the setting that Podman 4.9 reads" says "compose_warning_logs = false"
+printf 'of the person\n' >"$tmp/pod/theirs"
+CONTAINERS_CONF_OVERRIDE="$tmp/pod/theirs" TMP="$tmp/pod" PATH="$tmp/pod:$PATH" bash -eu "$tmp/quiet.sh" >"$log" 2>&1
+check "and theirs, when they have one" says "of the person"
 
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"

@@ -26,6 +26,12 @@ its Conventional Commits.
 - **Keep several**, with a name each, and go from one to the other. Two that would be the same are never kept twice. A phone has choices of its own.
 - Those who run an instance make the one everybody starts with, in the same editor.
 
+### Podman instead of Docker
+- **Bragnan installs on Podman**, which comes with Debian, Ubuntu and others: the installer takes it when it is there and Docker is not, or with
+  `--engine podman`. The same images, updates and backups, and the programs of your assistant stay under gVisor.
+  ([Podman](https://github.com/ndnci/bragnan/blob/main/docs/operations/podman.md))
+- **A program that starts too many others** is said to have been stopped. Under gVisor, Bragnan said that the sandbox itself had failed.
+
 ### Administration
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.
