@@ -69,23 +69,20 @@ versio](docs/operations/install-count.md), ei muuta.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Katso video Bragnanista: pallo ja sen hologrammi toiminnassa, 30 sekuntia, äänellä" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Pika-aloitus
 
-**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisilla tiedoilla, mitään ei tarvitse asentaa.
+**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä kuvitteellisilla
+tiedoilla, mitään ei tarvitse asentaa.
 
-**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu hostingpalvelu: asennettuna, päivitettynä ja varmuuskopioituna puolestasi. Itse ylläpitäminen pysyy ilmaisena ja täydellisenä; mikään tässä repositoriossa ei riipu hostingpalvelusta.
+**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen
+lähdekoodin ohjelmiston hallinnoitu hosting-palvelu: asennettuna, päivitettynä ja
+varmuuskopioituna puolestasi. Itse ylläpitäminen pysyy ilmaisena eikä siitä puutu mitään;
+mikään tässä repossa ei riipu hosting-palvelusta.
 
-**Kokeile yhdellä komennolla**, Dockerilla millä tahansa koneella: PostgreSQL, API, worker ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/operations/all-in-one.md).
-
-**Omalla tietokoneellasi**, ilman vuokrattavaa palvelinta ja ilman että sinun tarvitsee kirjoittaa komentoa: [tietokonesovellus](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) asentaa sen. Tai käsin: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) tai [Linux](docs/operations/install-linux.md).
+**Omalla tietokoneellasi**, ilman vuokrattavaa palvelinta ja ilman komentojen kirjoittamista:
+[tietokonesovellus](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) asentaa sen. Tai käsin: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) tai [Linux](docs/operations/install-linux.md).
 
 **Palvelimella, omalla verkkotunnuksellasi ja HTTPS:llä:**
 
@@ -93,29 +90,48 @@ Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/opera
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>Eikö get.bragnan.com vastaa?</summary>
+<details><summary>get.bragnan.com ei vastaa?</summary>
 
-Sama asennusohjelma suoraan GitHubin uusimmasta julkaisusta:
+Sama asentaja suoraan GitHubin uusimmasta julkaisusta:
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com vain ohjaa siihen tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
+get.bragnan.com vain ohjaa siihen tiedostoon, ja asentaja tarkistaa itsensä julkaisun
+`SHA256SUMS`-tiedostoa vasten kummassakin tapauksessa.
 </details>
 
-Asennusohjelma kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa Dockerin asentamista, jos se puuttuu, asentaa ohjelmiston siellä jo pyörivän rinnalle, hankkii sertifikaatin, luo ensimmäisen ylläpitäjän ja kertoo lopuksi avattavan osoitteen. Haluatko tarkistaa ennen ajoa? [Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja kaikki valinnat (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
+Asentaja kysyy verkkotunnuksen, tarkistaa koneen, tarjoaa Dockerin asentamista, jos se
+puuttuu, asentaa sen jo siellä pyörivän rinnalle, hankkii sertifikaatin, luo ensimmäisen
+ylläpitäjän ja lopuksi näyttää osoitteen, jonka voit avata. Haluatko tarkistaa ennen ajoa?
+[Asennusopas](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja
+kaikki vaihtoehdot (`check` vain katsoo; `--dry-run` näyttää, mitä se tekisi).
 
-| | Yksi kontti | Asennusohjelma |
+**Yhdessä kontissa**, kun käytät jo Dockeria tai Podmania, kokeilemista varten tai oman
+välityspalvelimen taakse: PostgreSQL, API, worker ja verkkosovellus yhdessä kontissa,
+kaikki yhdessä taltiossa.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/operations/all-in-one.md), jossa
+kerrotaan, mikä muuttuu Podmanin kanssa.
+
+| | Yksi kontti | Asentaja |
 |---|---|---|
 | Vaatii | minkä tahansa konttimoottorin | Linux, Docker ja Compose (tarjotaan) |
 | HTTPS | oma välityspalvelin tai alusta | Caddy tai oma välityspalvelin |
 | Koodihiekkalaatikko, selain, ääni | ei | kyllä |
 | Palvelut kovennettu yksi kerrallaan | ei | kyllä |
 
-Mallit alustoille **Coolify**, **Dokploy** ja **OpenShip** ovat kansiossa [`deploy/platforms`](deploy/platforms): katso [alustaoppaasta](docs/operations/platforms.md).
+Mallit **Coolify**-, **Dokploy**- ja **OpenShip**-alustoille ovat kansiossa
+[`deploy/platforms`](deploy/platforms): katso [alustaopas](docs/operations/platforms.md).
 
-Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso mittaukset [Resurssien käyttö](docs/operations/resources.md) -sivulta lepotilassa ja kuormituksessa.
+Lepotilassa neljä palvelua käyttää yhdessä noin 150 MiB muistia; katso
+[Resurssien käyttö](docs/operations/resources.md) -osiosta mittaukset lepotilassa ja kuormituksessa.
 
 <!-- from a79f434873e9 -->
 ## Siirtyminen toisesta avustajasta

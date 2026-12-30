@@ -63,25 +63,17 @@ Bragnan 是您自行托管的助手。它能记住对您重要的事情，处理
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="观看 Bragnan 的视频：球体及其全息影像的实际运行，时长 30 秒，带声音" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## 快速开始
 
 请先在浏览器中**[试用演示](https://docs.bragnan.com/demo/)**：真实界面，虚构数据，无需安装。
 
-**不想运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是同一款开源软件的托管服务：为您安装、更新和备份。自托管始终免费且功能完整；本仓库中的任何内容都不依赖该托管服务。
+**不想自己运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是同一款开源软件的托管服务：为您安装、更新和备份。自托管始终免费且功能完整；本仓库中的任何内容都不依赖该托管服务。
 
-**一条命令即可试用**，在任何机器上使用 Docker：PostgreSQL、API、工作进程和 Web 应用都在同一个容器中，所有内容都放在同一个数据卷中。
+**在自己的电脑上**，无需租用服务器，也无需输入命令：[电脑版应用](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) 会为您安装。或者手动安装：[Windows](docs/operations/install-windows.md)、
+[Mac](docs/operations/install-mac.md) 或 [Linux](docs/operations/install-linux.md)。
 
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-然后打开 `http://localhost:3000`。请参阅[全部放在一个容器中](docs/operations/all-in-one.md)。
-
-**在您自己的电脑上**，无需租用服务器，也无需输入命令：[电脑版应用](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) 会完成安装。或者手动安装：[Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md) 或 [Linux](docs/operations/install-linux.md)。
-
-**在服务器上，使用您的域名和 HTTPS：**
+**在服务器上，使用您自己的域名和 HTTPS：**
 
 ```sh
 curl -fsSL https://get.bragnan.com | sudo bash
@@ -89,27 +81,38 @@ curl -fsSL https://get.bragnan.com | sudo bash
 
 <details><summary>get.bragnan.com 没有响应？</summary>
 
-同一个安装脚本，直接从 GitHub 上的最新发布版本获取：
+同一个安装程序，直接来自 GitHub 上的最新发布版本：
 
 ```sh
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com 只是重定向到该文件，无论通过哪种方式，安装脚本都会根据发布版本的 `SHA256SUMS` 校验自身。
+get.bragnan.com 只是重定向到该文件；无论采用哪种方式，安装程序都会对照发布版本的 `SHA256SUMS` 校验自身。
 </details>
 
-安装脚本会询问域名、检查机器、在缺少 Docker 时询问是否安装、与机器上现有的服务并存安装、获取证书、创建首位管理员，最后给出要打开的地址。想在运行前先检查？[安装指南](https://docs.bragnan.com/operations/install) 说明了如何先验证脚本及其签名，以及每个选项（`check` 只检查；`--dry-run` 显示它将执行的操作）。
+安装程序会询问域名、检查机器、在缺少 Docker 时询问是否安装、与机器上已有的服务并存安装、获取证书、创建首位管理员，最后给出要打开的地址。想在运行前先检查？[安装指南](https://docs.bragnan.com/operations/install) 展示了如何先验证脚本及其签名，并说明所有选项（`check` 只检查；`--dry-run` 显示将执行的操作）。
 
-| | 单容器 | 安装脚本 |
+**单容器方案**：如果您已经在使用 Docker 或 Podman，想试用它，或将其部署在自己的代理后面：PostgreSQL、API、工作进程和 Web 应用都在一个容器中，所有内容都放在一个卷中。
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+然后打开 `http://localhost:3000`。请参阅[单容器部署](docs/operations/all-in-one.md)，其中说明了使用 Podman 时有哪些变化。
+
+| | 单容器 | 安装程序 |
 |---|---|---|
-| 需要 | 任意容器引擎 | Linux、带 Compose 的 Docker（可代为安装） |
+| 需要 | 任意容器引擎 | Linux、Docker 及 Compose（安装程序可代为安装） |
 | HTTPS | 您的代理或平台 | Caddy 或您的代理 |
 | 代码沙箱、浏览器、语音 | 否 | 是 |
 | 逐项加固服务 | 否 | 是 |
 
-适用于 **Coolify**、**Dokploy** 和 **OpenShip** 的模板位于 [`deploy/platforms`](deploy/platforms)：请参阅[平台指南](docs/operations/platforms.md)。
+适用于 **Coolify**、**Dokploy** 和 **OpenShip** 的模板位于
+[`deploy/platforms`](deploy/platforms)：请参阅[平台指南](docs/operations/platforms.md)。
 
-空闲时，四个服务合计占用约 150 MiB 内存；空闲和负载下的测量数据请参阅[资源占用](docs/operations/resources.md)。
+空闲时，四个服务合计占用约 150 MiB 内存；空闲和负载下的测量数据请参阅
+[资源占用](docs/operations/resources.md)。
 
 <!-- from a79f434873e9 -->
 ## 从其他助手迁移

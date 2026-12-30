@@ -63,28 +63,14 @@ Bragnan er en assistent, du selv hoster. Den husker, hvad der betyder noget for 
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Se videoen om Bragnan: kuglen og dens hologram i aktion, 30 sekunder, med lyd" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Kom hurtigt i gang
 
-**[Prøv demoen](https://docs.bragnan.com/demo/)** først i din browser: den rigtige brugerflade med
-fiktive data, intet at installere.
+**[Prøv demoen](https://docs.bragnan.com/demo/)** først i din browser: den rigtige grænseflade med fiktive data, intet at installere.
 
-**Vil du hellere undgå at køre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerede hosting af netop denne
-open source-software: installeret, opdateret og sikkerhedskopieret for dig. Selvhosting forbliver gratis og
-komplet; intet i dette repository afhænger af den hostede tjeneste.
+**Vil du hellere undgå at køre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerede hosting af den samme open source-software: installeret, opdateret og sikkerhedskopieret for dig. Selvhosting er stadig gratis og komplet; intet i dette repository afhænger af den hostede tjeneste.
 
-**Prøv det med én kommando**, med Docker på en vilkårlig maskine: PostgreSQL, API'et, workeren og
-webappen i én container, alt i ét volume.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Åbn derefter `http://localhost:3000`. Se [Alt i én container](docs/operations/all-in-one.md).
-
-**På din egen pc**, uden at skulle leje en server og uden at skrive en kommando: [appen til computere](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) installerer det. Eller manuelt: [Windows](docs/operations/install-windows.md),
-[Mac](docs/operations/install-mac.md) eller [Linux](docs/operations/install-linux.md).
+**På din egen pc**, uden at skulle leje en server og uden at skulle skrive en kommando: [appen til computere](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) installerer det. Eller manuelt: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) eller [Linux](docs/operations/install-linux.md).
 
 **På en server med dit domæne og HTTPS:**
 
@@ -92,7 +78,7 @@ docker exec -it bragnan bragnan admin create --email you@example.org --name "You
 curl -fsSL https://get.bragnan.com | sudo bash
 ```
 
-<details><summary>get.bragnan.com svarer ikke?</summary>
+<details><summary>Svarer get.bragnan.com ikke?</summary>
 
 Det samme installationsprogram, direkte fra den seneste udgivelse på GitHub:
 
@@ -100,28 +86,30 @@ Det samme installationsprogram, direkte fra den seneste udgivelse på GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com viderestiller blot til den fil, og installationsprogrammet kontrollerer sig selv mod
-udgivelsens `SHA256SUMS` i begge tilfælde.
+get.bragnan.com omdirigerer kun til den fil, og installationsprogrammet kontrollerer sig selv mod udgivelsens `SHA256SUMS` uanset hvad.
 </details>
 
-Installationsprogrammet spørger efter domænet, kontrollerer maskinen, tilbyder at installere Docker, hvis det mangler,
-installerer ved siden af det, der allerede kører der, henter et certifikat, opretter den første administrator
-og slutter med adressen, du skal åbne. Vil du hellere kontrollere, før du kører det? [Installationsguiden](https://docs.bragnan.com/operations/install) viser, hvordan du først verificerer scriptet
-og dets signatur, og alle muligheder (`check` ser kun efter; `--dry-run` viser, hvad det ville
-gøre).
+Installationsprogrammet spørger efter domænet, kontrollerer maskinen, tilbyder at installere Docker, hvis det mangler, installerer ved siden af det, der allerede kører der, skaffer et certifikat, opretter den første administrator og slutter med adressen, du skal åbne. Vil du hellere tjekke, før du kører det? [Installationsvejledningen](https://docs.bragnan.com/operations/install) viser, hvordan du først verificerer scriptet og dets signatur, og alle muligheder (`check` ser kun efter; `--dry-run` viser, hvad det ville gøre).
+
+**I én container**, når du allerede bruger Docker eller Podman, for at prøve det eller bag din egen proxy: PostgreSQL, API'et, workeren og webappen i én container, alt i ét volume.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Åbn derefter `http://localhost:3000`. Se [Alt i én container](docs/operations/all-in-one.md), som beskriver, hvad der ændrer sig med Podman.
 
 | | Én container | Installationsprogram |
 |---|---|---|
-| Kræver | en vilkårlig containermotor | Linux, Docker med Compose (tilbydes) |
+| Kræver | enhver containermotor | Linux, Docker med Compose (tilbydes) |
 | HTTPS | din proxy eller platform | Caddy eller din proxy |
 | Kodesandkasse, browser, stemme | nej | ja |
 | Tjenester hærdet én ad gangen | nej | ja |
 
-Skabeloner til **Coolify**, **Dokploy** og **OpenShip** findes i
-[`deploy/platforms`](deploy/platforms): se [platformsguiden](docs/operations/platforms.md).
+Skabeloner til **Coolify**, **Dokploy** og **OpenShip** findes i [`deploy/platforms`](deploy/platforms): se [vejledningen til platforme](docs/operations/platforms.md).
 
-I hvile bruger de fire tjenester tilsammen omkring 150 MiB hukommelse; se
-[Ressourceforbrug](docs/operations/resources.md) for målinger i hvile og under belastning.
+I hvile bruger de fire tjenester tilsammen omkring 150 MiB hukommelse; se [Ressourceforbrug](docs/operations/resources.md) for målinger i hvile og under belastning.
 
 <!-- from a79f434873e9 -->
 ## Flytning fra en anden assistent

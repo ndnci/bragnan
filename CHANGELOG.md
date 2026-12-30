@@ -6,7 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Documentation
+- **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such
+  as Coolify, or one container, with when to choose each. The page of the single container says how to use it with Podman.
 
 ## 0.29.1 — 2026-12-30
 

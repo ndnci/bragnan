@@ -76,16 +76,6 @@ fictional data, nothing to install.
 same open-source software: installed, updated and backed up for you. Self-hosting stays free and
 complete; nothing in this repository depends on the hosted service.
 
-**Try it in one command**, with Docker on any machine: PostgreSQL, the API, the worker and the
-web app in one container, everything in one volume.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md).
-
 **On your own PC**, with no server to rent and no command to type: [the app for computers](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) installs it. Or by hand: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) or [Linux](docs/operations/install-linux.md).
 
@@ -113,6 +103,16 @@ and ends on the address to open. Prefer to check before running? The
 [installing guide](https://docs.bragnan.com/operations/install) shows how to verify the script
 and its signature first, and every option (`check` only looks; `--dry-run` shows what it would
 do).
+
+**In one container**, when you already use Docker or Podman, to try it or behind a proxy of your own: PostgreSQL, the API, the worker and the
+web app in one container, everything in one volume.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Then open `http://localhost:3000`. See [All in one container](docs/operations/all-in-one.md), which says what changes with Podman.
 
 | | One container | Installer |
 |---|---|---|

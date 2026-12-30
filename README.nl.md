@@ -69,23 +69,18 @@ versie](docs/operations/install-count.md), niets anders.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bekijk de video van Bragnan: de bol en zijn hologram aan het werk, 30 seconden, met geluid" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Snel aan de slag
 
-**[Probeer de demo](https://docs.bragnan.com/demo/)** eerst in je browser: de echte interface met fictieve gegevens, niets te installeren.
+**[Probeer de demo](https://docs.bragnan.com/demo/)** eerst, in je browser: de echte interface met
+fictieve gegevens, niets te installeren.
 
-**Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van dezelfde opensourcesoftware: voor je geïnstalleerd, bijgewerkt en van back-ups voorzien. Zelf hosten blijft gratis en volledig; niets in deze repository hangt af van de gehoste dienst.
+**Liever geen server draaien?** [Bragnan Cloud](https://www.bragnan.com) is de beheerde hosting van dezelfde
+opensourcesoftware: geïnstalleerd, bijgewerkt en met back-ups voor je. Zelf hosten blijft gratis en
+volledig; niets in deze repository is afhankelijk van de gehoste dienst.
 
-**Probeer het met één commando**, met Docker op elke machine: PostgreSQL, de API, de worker en de webapp in één container, alles in één volume.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Open daarna `http://localhost:3000`. Zie [Alles in één container](docs/operations/all-in-one.md).
-
-**Op je eigen pc**, zonder server te huren en zonder commando's te typen: [de app voor computers](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) regelt de installatie. Of handmatig: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) of [Linux](docs/operations/install-linux.md).
+**Op je eigen pc**, zonder server te huren en zonder commando's te typen: [de app voor computers](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) installeert het. Of handmatig: [Windows](docs/operations/install-windows.md),
+[Mac](docs/operations/install-mac.md) of [Linux](docs/operations/install-linux.md).
 
 **Op een server, met je domein en HTTPS:**
 
@@ -101,21 +96,39 @@ Dezelfde installer, rechtstreeks uit de nieuwste release op GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com verwijst alleen naar dat bestand, en de installer controleert zichzelf hoe dan ook aan de hand van de `SHA256SUMS` van de release.
+get.bragnan.com verwijst alleen door naar dat bestand, en de installer controleert zichzelf hoe dan ook tegen de
+`SHA256SUMS` van de release.
 </details>
 
-De installer vraagt om het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt, installeert naast wat er al draait, regelt een certificaat, maakt de eerste beheerder aan en eindigt met het adres dat je moet openen. Wil je eerst controleren voordat je het uitvoert? De [installatiegids](https://docs.bragnan.com/operations/install) laat zien hoe je eerst het script en de handtekening verifieert, en licht elke optie toe (`check` kijkt alleen; `--dry-run` laat zien wat het zou doen).
+De installer vraagt om het domein, controleert de machine, biedt aan om Docker te installeren als het ontbreekt,
+installeert naast wat er al draait, haalt een certificaat op, maakt de eerste beheerder aan
+en eindigt met het adres dat je moet openen. Wil je liever eerst controleren voordat je het uitvoert? De
+[installatiehandleiding](https://docs.bragnan.com/operations/install) laat zien hoe je het script
+en de handtekening eerst verifieert, en welke opties er zijn (`check` kijkt alleen; `--dry-run` laat zien wat het zou
+doen).
+
+**In één container**, als je al Docker of Podman gebruikt, om het uit te proberen of achter je eigen proxy: PostgreSQL, de API, de worker en de
+webapp in één container, alles in één volume.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Open dan `http://localhost:3000`. Zie [Alles in één container](docs/operations/all-in-one.md), waarin staat wat er verandert met Podman.
 
 | | Eén container | Installer |
 |---|---|---|
-| Vereist | elke containerengine | Linux, Docker met Compose (wordt aangeboden) |
+| Nodig | elke containerengine | Linux, Docker met Compose (wordt aangeboden) |
 | HTTPS | je proxy of platform | Caddy, of je proxy |
 | Code-sandbox, browser, spraak | nee | ja |
 | Diensten stuk voor stuk gehard | nee | ja |
 
-Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in [`deploy/platforms`](deploy/platforms): zie [de gids voor platforms](docs/operations/platforms.md).
+Sjablonen voor **Coolify**, **Dokploy** en **OpenShip** staan in
+[`deploy/platforms`](deploy/platforms): zie [de gids voor platforms](docs/operations/platforms.md).
 
-In ruststand gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie [Resourcegebruik](docs/operations/resources.md) voor metingen in ruststand en onder belasting.
+In rust gebruiken de vier diensten samen ongeveer 150 MiB geheugen; zie
+[Resourcegebruik](docs/operations/resources.md) voor metingen in rust en onder belasting.
 
 <!-- from a79f434873e9 -->
 ## Verhuizen van een andere assistent

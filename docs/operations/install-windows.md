@@ -8,8 +8,9 @@ nothing of Windows is replaced.
 - [Server or VPS](install.md)
 - **Windows**
 - [Mac](install-mac.md)
-- [Linux computer](install-linux.md)
+- [Linux](install-linux.md)
 - [Coolify, Dokploy…](platforms.md)
+- [Docker or Podman](all-in-one.md)
 
 <!-- /tabs -->
 

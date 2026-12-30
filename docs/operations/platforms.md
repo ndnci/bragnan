@@ -5,8 +5,9 @@
 - [Server or VPS](install.md)
 - [Windows](install-windows.md)
 - [Mac](install-mac.md)
-- [Linux computer](install-linux.md)
+- [Linux](install-linux.md)
 - **Coolify, Dokploy…**
+- [Docker or Podman](all-in-one.md)
 
 <!-- /tabs -->
 
