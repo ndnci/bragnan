@@ -32,6 +32,10 @@ its Conventional Commits.
   ([Podman](https://github.com/ndnci/bragnan/blob/main/docs/operations/podman.md))
 - **A program that starts too many others** is said to have been stopped. Under gVisor, Bragnan said that the sandbox itself had failed.
 
+### Administration
+- Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
+  each service.
+
 ## 0.28.0 — 2026-12-30
 
 ### Commands in the message box

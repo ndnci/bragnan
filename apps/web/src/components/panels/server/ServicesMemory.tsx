@@ -16,6 +16,7 @@ import {
 import { Command } from "../../Copy";
 import { useSizes } from "../localModels/Rating";
 import { Card } from "../ui";
+import { PartMark } from "./PartMark";
 import { ServerJobModal } from "./ServerJob";
 
 type MemoryAction = Extract<ServerAction, { kind: "memory" }>;
@@ -75,26 +76,29 @@ export function ServicesMemory({
               data-testid={`memory-${m.service}`}
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3"
             >
-              <div className="flex min-w-0 basis-full flex-col gap-1.5 sm:flex-[1_1_280px]">
-                <b className="text-sm">{name(m.service)}</b>
-                <span className="text-xs text-muted">
-                  {most === null
-                    ? now == null
-                      ? t("unlimited")
-                      : t("usesUnlimited", { used: bytes(now) })
-                    : now == null
-                      ? t("limit", { most: bytes(most) })
-                      : t("uses", { used: bytes(now), most: bytes(most) })}
-                  {m.chosen && ` ${t("chosen")}`}
-                </span>
-                {share !== null && (
-                  <Progress
-                    size="sm"
-                    value={share}
-                    color={share >= 90 ? "red" : share >= 75 ? "yellow" : "accent"}
-                    aria-label={name(m.service)}
-                  />
-                )}
+              <div className="flex min-w-0 basis-full items-start gap-3 sm:flex-[1_1_280px]">
+                <PartMark of={m.service} />
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <b className="text-sm">{name(m.service)}</b>
+                  <span className="text-xs text-muted">
+                    {most === null
+                      ? now == null
+                        ? t("unlimited")
+                        : t("usesUnlimited", { used: bytes(now) })
+                      : now == null
+                        ? t("limit", { most: bytes(most) })
+                        : t("uses", { used: bytes(now), most: bytes(most) })}
+                    {m.chosen && ` ${t("chosen")}`}
+                  </span>
+                  {share !== null && (
+                    <Progress
+                      size="sm"
+                      value={share}
+                      color={share >= 90 ? "red" : share >= 75 ? "yellow" : "accent"}
+                      aria-label={name(m.service)}
+                    />
+                  )}
+                </div>
               </div>
               <DisabledReason reason={busy}>
                 <Button
