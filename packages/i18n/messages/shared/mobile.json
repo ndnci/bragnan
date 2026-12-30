@@ -2507,6 +2507,18 @@
           "about": "Your tasks, a note, what waits for you and your automations."
         }
       },
+      "first": {
+        "label": "What opens first",
+        "about": "What you see when you come to Bragnan, in a browser and in the phone app.",
+        "home": "The home screen",
+        "homeHint": "The sphere, your requests and the message box.",
+        "badge": "Opens first",
+        "badgeInfo": "You see this page when you come to Bragnan. Its menu puts the home screen first again.",
+        "do": "Open this page first",
+        "doAbout": "You see it when you come to Bragnan. The home screen stays one press away.",
+        "undo": "Open the home screen first",
+        "undoAbout": "This page stays here with the others."
+      },
       "kinds": {
         "answer": {
           "name": "Answer",
@@ -5523,6 +5535,18 @@
           "name": "Au travail",
           "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
         }
+      },
+      "first": {
+        "label": "Ce qui s’ouvre en premier",
+        "about": "Ce que vous voyez en arrivant sur Bragnan, dans un navigateur et dans l’app mobile.",
+        "home": "L’écran d’accueil",
+        "homeHint": "La sphère, vos demandes et la boîte de messages.",
+        "badge": "S’ouvre en premier",
+        "badgeInfo": "Vous voyez cette page en arrivant sur Bragnan. Son menu remet l’écran d’accueil en premier.",
+        "do": "Ouvrir cette page en premier",
+        "doAbout": "Vous la voyez en arrivant sur Bragnan. L’écran d’accueil reste accessible d’une pression.",
+        "undo": "Ouvrir l’écran d’accueil en premier",
+        "undoAbout": "Cette page reste ici avec les autres."
       },
       "kinds": {
         "answer": {
@@ -8541,6 +8565,18 @@
           "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
         }
       },
+      "first": {
+        "label": "Qué se abre primero",
+        "about": "Lo que ves al entrar en Bragnan, en un navegador y en la app del teléfono.",
+        "home": "La pantalla de inicio",
+        "homeHint": "La esfera, tus solicitudes y el cuadro de mensajes.",
+        "badge": "Se abre primero",
+        "badgeInfo": "Ves esta página al entrar en Bragnan. Su menú vuelve a poner la pantalla de inicio en primer lugar.",
+        "do": "Abrir esta página primero",
+        "doAbout": "La ves al entrar en Bragnan. La pantalla de inicio sigue a una pulsación de distancia.",
+        "undo": "Abrir la pantalla de inicio primero",
+        "undoAbout": "Esta página se queda aquí con las demás."
+      },
       "kinds": {
         "answer": {
           "name": "Respuesta",
@@ -11557,6 +11593,18 @@
           "name": "Al lavoro",
           "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
         }
+      },
+      "first": {
+        "label": "Cosa si apre per prima",
+        "about": "Cosa vedi quando arrivi su Bragnan, nel browser e nell'app del telefono.",
+        "home": "La schermata iniziale",
+        "homeHint": "La sfera, le tue richieste e la casella dei messaggi.",
+        "badge": "Si apre per prima",
+        "badgeInfo": "Vedi questa pagina quando arrivi su Bragnan. Dal suo menu puoi far aprire di nuovo per prima la schermata iniziale.",
+        "do": "Apri questa pagina per prima",
+        "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
+        "undo": "Apri per prima la schermata iniziale",
+        "undoAbout": "Questa pagina resta qui insieme alle altre."
       },
       "kinds": {
         "answer": {
@@ -14575,6 +14623,18 @@
           "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
         }
       },
+      "first": {
+        "label": "Was zuerst geöffnet wird",
+        "about": "Was du siehst, wenn du zu Bragnan kommst, im Browser und in der Telefon-App.",
+        "home": "Der Startbildschirm",
+        "homeHint": "Die Kugel, deine Anfragen und das Nachrichtenfeld.",
+        "badge": "Wird zuerst geöffnet",
+        "badgeInfo": "Du siehst diese Seite, wenn du zu Bragnan kommst. Das Menü dieser Seite stellt den Startbildschirm wieder an die erste Stelle.",
+        "do": "Diese Seite zuerst öffnen",
+        "doAbout": "Du siehst sie, wenn du zu Bragnan kommst. Der Startbildschirm bleibt nur einen Tipp entfernt.",
+        "undo": "Den Startbildschirm zuerst öffnen",
+        "undoAbout": "Diese Seite bleibt hier bei den anderen."
+      },
       "kinds": {
         "answer": {
           "name": "Antwort",
@@ -17591,6 +17651,18 @@
           "name": "Op het werk",
           "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
         }
+      },
+      "first": {
+        "label": "Wat als eerste opent",
+        "about": "Wat je ziet wanneer je naar Bragnan komt, in een browser en in de telefoonapp.",
+        "home": "Het startscherm",
+        "homeHint": "De bol, je verzoeken en het berichtvak.",
+        "badge": "Opent als eerste",
+        "badgeInfo": "Je ziet deze pagina wanneer je naar Bragnan komt. Het menu zet het startscherm weer vooraan.",
+        "do": "Deze pagina als eerste openen",
+        "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
+        "undo": "Het startscherm als eerste openen",
+        "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
       },
       "kinds": {
         "answer": {
@@ -20609,6 +20681,18 @@
           "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
         }
       },
+      "first": {
+        "label": "O que abre primeiro",
+        "about": "O que vê ao entrar no Bragnan, no navegador e na aplicação do telemóvel.",
+        "home": "O ecrã inicial",
+        "homeHint": "A esfera, os seus pedidos e a caixa de mensagens.",
+        "badge": "Abre primeiro",
+        "badgeInfo": "Vê esta página ao entrar no Bragnan. O menu dela volta a colocar o ecrã inicial em primeiro lugar.",
+        "do": "Abrir esta página primeiro",
+        "doAbout": "Vê-a ao entrar no Bragnan. O ecrã inicial fica a um toque de distância.",
+        "undo": "Abrir o ecrã inicial primeiro",
+        "undoAbout": "Esta página fica aqui com as outras."
+      },
       "kinds": {
         "answer": {
           "name": "Resposta",
@@ -23625,6 +23709,18 @@
           "name": "På jobbet",
           "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
         }
+      },
+      "first": {
+        "label": "Vad som öppnas först",
+        "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+        "home": "Startskärmen",
+        "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+        "badge": "Öppnas först",
+        "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+        "do": "Öppna den här sidan först",
+        "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+        "undo": "Öppna startskärmen först",
+        "undoAbout": "Den här sidan stannar här tillsammans med de andra."
       },
       "kinds": {
         "answer": {
@@ -26643,6 +26739,18 @@
           "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
         }
       },
+      "first": {
+        "label": "Hvad åbner først",
+        "about": "Hvad du ser, når du kommer til Bragnan, i en browser og i telefonappen.",
+        "home": "Hjemmeskærmen",
+        "homeHint": "Kuglen, dine anmodninger og beskedboksen.",
+        "badge": "Åbner først",
+        "badgeInfo": "Du ser denne side, når du kommer til Bragnan. Dens menu sætter hjemmeskærmen først igen.",
+        "do": "Åbn denne side først",
+        "doAbout": "Du ser den, når du kommer til Bragnan. Hjemmeskærmen er stadig ét tryk væk.",
+        "undo": "Åbn hjemmeskærmen først",
+        "undoAbout": "Denne side bliver her sammen med de andre."
+      },
       "kinds": {
         "answer": {
           "name": "Svar",
@@ -29659,6 +29767,18 @@
           "name": "På jobb",
           "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
         }
+      },
+      "first": {
+        "label": "Hva som åpnes først",
+        "about": "Det du ser når du kommer til Bragnan, i en nettleser og i telefonappen.",
+        "home": "Hjemmeskjermen",
+        "homeHint": "Kulen, forespørslene dine og meldingsboksen.",
+        "badge": "Åpnes først",
+        "badgeInfo": "Du ser denne siden når du kommer til Bragnan. Menyen setter hjemmeskjermen først igjen.",
+        "do": "Åpne denne siden først",
+        "doAbout": "Du ser den når du kommer til Bragnan. Hjemmeskjermen er fortsatt ett trykk unna.",
+        "undo": "Åpne hjemmeskjermen først",
+        "undoAbout": "Denne siden blir her sammen med de andre."
       },
       "kinds": {
         "answer": {
@@ -32677,6 +32797,18 @@
           "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
         }
       },
+      "first": {
+        "label": "Mikä avautuu ensin",
+        "about": "Mitä näet, kun avaat Bragnanin selaimessa ja puhelinsovelluksessa.",
+        "home": "Aloitusnäyttö",
+        "homeHint": "Pallo, pyyntösi ja viestilaatikko.",
+        "badge": "Avautuu ensin",
+        "badgeInfo": "Näet tämän sivun, kun avaat Bragnanin. Sen valikko asettaa aloitusnäytön jälleen ensimmäiseksi.",
+        "do": "Avaa tämä sivu ensin",
+        "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
+        "undo": "Avaa aloitusnäyttö ensin",
+        "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
+      },
       "kinds": {
         "answer": {
           "name": "Vastaus",
@@ -35693,6 +35825,18 @@
           "name": "工作",
           "about": "您的任务、一条笔记、等待您处理的内容和您的自动化。"
         }
+      },
+      "first": {
+        "label": "首先打开的内容",
+        "about": "当您来到 Bragnan 时，在浏览器和手机应用中看到的内容。",
+        "home": "主屏幕",
+        "homeHint": "球体、您的请求和消息框。",
+        "badge": "首先打开",
+        "badgeInfo": "当您来到 Bragnan 时会看到此页面。其菜单会再次将主屏幕置于首位。",
+        "do": "首先打开此页面",
+        "doAbout": "当您来到 Bragnan 时会看到它。主屏幕始终只需按一下即可到达。",
+        "undo": "首先打开主屏幕",
+        "undoAbout": "此页面会与其他页面一起留在这里。"
       },
       "kinds": {
         "answer": {
@@ -38711,6 +38855,18 @@
           "about": "タスク、メモ、あなたを待っているもの、自動化。"
         }
       },
+      "first": {
+        "label": "最初に開くもの",
+        "about": "Bragnanに来たときに、ブラウザとスマホアプリで表示されるもの。",
+        "home": "ホーム画面",
+        "homeHint": "球体、リクエスト、メッセージボックス。",
+        "badge": "最初に開く",
+        "badgeInfo": "Bragnanに来るとこのページが表示されます。メニューからホーム画面を再び最初に設定できます。",
+        "do": "このページを最初に開く",
+        "doAbout": "Bragnanに来ると表示されます。ホーム画面はワンタップで開けます。",
+        "undo": "ホーム画面を最初に開く",
+        "undoAbout": "このページは他のページと一緒にここに残ります。"
+      },
       "kinds": {
         "answer": {
           "name": "回答",
@@ -41727,6 +41883,18 @@
           "name": "업무 중",
           "about": "할 일, 메모, 대기 중인 항목, 자동화."
         }
+      },
+      "first": {
+        "label": "먼저 열리는 화면",
+        "about": "브라우저와 휴대폰 앱에서 Bragnan에 접속했을 때 보이는 화면입니다.",
+        "home": "홈 화면",
+        "homeHint": "구체, 요청, 메시지 상자.",
+        "badge": "먼저 열림",
+        "badgeInfo": "Bragnan에 접속하면 이 페이지가 보입니다. 메뉴에서 홈 화면을 다시 첫 번째로 설정합니다.",
+        "do": "이 페이지를 먼저 열기",
+        "doAbout": "Bragnan에 접속하면 이 페이지가 보입니다. 홈 화면은 한 번만 누르면 열립니다.",
+        "undo": "홈 화면을 먼저 열기",
+        "undoAbout": "이 페이지는 다른 페이지들과 함께 여기에 남아 있습니다."
       },
       "kinds": {
         "answer": {
@@ -44745,6 +44913,18 @@
           "about": "مهامك وملاحظة وما ينتظرك وأتمتاتك."
         }
       },
+      "first": {
+        "label": "ما الذي يُفتح أولاً",
+        "about": "ما تراه عند دخولك إلى Bragnan، في المتصفح وفي تطبيق الهاتف.",
+        "home": "الشاشة الرئيسية",
+        "homeHint": "الكرة، وطلباتك، ومربع الرسائل.",
+        "badge": "يُفتح أولاً",
+        "badgeInfo": "ترى هذه الصفحة عند دخولك إلى Bragnan. وتضع قائمتها الشاشة الرئيسية أولاً مرة أخرى.",
+        "do": "فتح هذه الصفحة أولاً",
+        "doAbout": "تراها عند دخولك إلى Bragnan. وتبقى الشاشة الرئيسية على بُعد ضغطة واحدة.",
+        "undo": "فتح الشاشة الرئيسية أولاً",
+        "undoAbout": "تبقى هذه الصفحة هنا مع الصفحات الأخرى."
+      },
       "kinds": {
         "answer": {
           "name": "إجابة",
@@ -47761,6 +47941,18 @@
           "name": "काम पर",
           "about": "आपके कार्य, एक नोट, जो आपका इंतज़ार कर रहा है और आपके ऑटोमेशन।"
         }
+      },
+      "first": {
+        "label": "सबसे पहले क्या खुलता है",
+        "about": "जब आप Bragnan पर आते हैं तो ब्राउज़र और फ़ोन ऐप में आपको क्या दिखता है।",
+        "home": "होम स्क्रीन",
+        "homeHint": "गोला, आपके अनुरोध और संदेश बॉक्स।",
+        "badge": "सबसे पहले खुलता है",
+        "badgeInfo": "जब आप Bragnan पर आते हैं तो आपको यह पृष्ठ दिखता है। इसका मेनू होम स्क्रीन को फिर से सबसे पहले रखता है।",
+        "do": "इस पृष्ठ को सबसे पहले खोलें",
+        "doAbout": "जब आप Bragnan पर आते हैं तो आपको यह दिखता है। होम स्क्रीन बस एक टैप दूर रहती है।",
+        "undo": "होम स्क्रीन को सबसे पहले खोलें",
+        "undoAbout": "यह पृष्ठ बाकी पृष्ठों के साथ यहीं रहता है।"
       },
       "kinds": {
         "answer": {
@@ -50779,6 +50971,18 @@
           "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
         }
       },
+      "first": {
+        "label": "İlk nə açılır",
+        "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
+        "home": "Əsas ekran",
+        "homeHint": "Sfera, sorğularınız və mesaj qutusu.",
+        "badge": "İlk açılır",
+        "badgeInfo": "Bragnan-a gəldiyinizdə bu səhifəni görürsünüz. Onun menyusu əsas ekranı yenidən birinci yerə qoyur.",
+        "do": "Bu səhifəni ilk aç",
+        "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
+        "undo": "Əsas ekranı ilk aç",
+        "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
+      },
       "kinds": {
         "answer": {
           "name": "Cavab",
@@ -53795,6 +53999,18 @@
           "name": "Աշխատանքում",
           "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ և ձեր ավտոմատացումները։"
         }
+      },
+      "first": {
+        "label": "Ինչն է բացվում առաջինը",
+        "about": "Ինչ եք տեսնում, երբ գալիս եք Bragnan՝ զննարկիչում և հեռախոսի հավելվածում։",
+        "home": "Գլխավոր էկրանը",
+        "homeHint": "Ոլորտը, ձեր հարցումները և հաղորդագրության դաշտը։",
+        "badge": "Բացվում է առաջինը",
+        "badgeInfo": "Դուք տեսնում եք այս էջը, երբ գալիս եք Bragnan։ Դրա ընտրացանկը կրկին առաջին տեղում է դնում գլխավոր էկրանը։",
+        "do": "Առաջինը բացել այս էջը",
+        "doAbout": "Դուք տեսնում եք այն, երբ գալիս եք Bragnan։ Գլխավոր էկրանը մնում է մեկ սեղմումով հասանելի։",
+        "undo": "Առաջինը բացել գլխավոր էկրանը",
+        "undoAbout": "Այս էջը մնում է այստեղ մյուսների հետ։"
       },
       "kinds": {
         "answer": {
@@ -56813,6 +57029,18 @@
           "about": "თქვენი დავალებები, ჩანაწერი, რაც გელოდებათ და თქვენი ავტომატიზაციები."
         }
       },
+      "first": {
+        "label": "რა იხსნება პირველი",
+        "about": "რას ხედავთ, როცა Bragnan-ში შემოდიხართ, ბრაუზერსა და ტელეფონის აპში.",
+        "home": "მთავარი ეკრანი",
+        "homeHint": "სფერო, თქვენი მოთხოვნები და შეტყობინების ველი.",
+        "badge": "იხსნება პირველი",
+        "badgeInfo": "ამ გვერდს ხედავთ, როცა Bragnan-ში შემოდიხართ. მისი მენიუ მთავარ ეკრანს ისევ პირველ ადგილზე აყენებს.",
+        "do": "ჯერ ამ გვერდის გახსნა",
+        "doAbout": "თქვენ მას ხედავთ, როცა Bragnan-ში შემოდიხართ. მთავარი ეკრანი ერთი დაჭერით არის მისაწვდომი.",
+        "undo": "ჯერ მთავარი ეკრანის გახსნა",
+        "undoAbout": "ეს გვერდი აქ რჩება სხვებთან ერთად."
+      },
       "kinds": {
         "answer": {
           "name": "პასუხი",
@@ -59829,6 +60057,18 @@
           "name": "İşte",
           "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
         }
+      },
+      "first": {
+        "label": "İlk açılan",
+        "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+        "home": "Ana ekran",
+        "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+        "badge": "İlk açılır",
+        "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+        "do": "Bu sayfayı ilk açın",
+        "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+        "undo": "Ana ekranı ilk açın",
+        "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
       },
       "kinds": {
         "answer": {
@@ -62847,6 +63087,18 @@
           "about": "Ваши задачи, заметка, то, что вас ждёт, и ваши автоматизации."
         }
       },
+      "first": {
+        "label": "Что открывается первым",
+        "about": "Что вы видите, когда заходите в Bragnan, в браузере и в мобильном приложении.",
+        "home": "Главный экран",
+        "homeHint": "Сфера, ваши запросы и поле для сообщений.",
+        "badge": "Открывается первым",
+        "badgeInfo": "Вы видите эту страницу, когда заходите в Bragnan. В её меню можно снова сделать первым главный экран.",
+        "do": "Открывать эту страницу первой",
+        "doAbout": "Вы видите её, когда заходите в Bragnan. Главный экран по-прежнему открывается одним нажатием.",
+        "undo": "Открывать главный экран первым",
+        "undoAbout": "Эта страница остаётся здесь вместе с остальными."
+      },
       "kinds": {
         "answer": {
           "name": "Ответ",
@@ -65863,6 +66115,18 @@
           "name": "На роботі",
           "about": "Ваші завдання, нотатка, те, що на вас чекає, і ваші автоматизації."
         }
+      },
+      "first": {
+        "label": "Що відкривається першим",
+        "about": "Що ви бачите, коли заходите до Bragnan, у браузері та в мобільному застосунку.",
+        "home": "Головний екран",
+        "homeHint": "Сфера, ваші запити та поле для повідомлень.",
+        "badge": "Відкривається першим",
+        "badgeInfo": "Ви бачите цю сторінку, коли заходите до Bragnan. Її меню знову ставить головний екран першим.",
+        "do": "Відкривати цю сторінку першою",
+        "doAbout": "Ви бачите її, коли заходите до Bragnan. Головний екран залишається за одне натискання.",
+        "undo": "Відкривати головний екран першим",
+        "undoAbout": "Ця сторінка залишається тут разом з іншими."
       },
       "kinds": {
         "answer": {

@@ -5,10 +5,11 @@ import { Stack, useRouter } from "expo-router";
 import { useFormatter, useTranslations } from "use-intl";
 import { MOST_PAGES, pagesWith, STARTS, startTiles, type Start } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
+import { useFirstPage } from "@/layout";
 import { useDeletePage, usePages, type Page } from "@/pages";
 import { MenuSheet } from "@/ui/AnswerMenu";
 import { useFailure } from "@/ui/failure";
-import { Button, Field, IconButton, Note, Notice } from "@/ui/kit";
+import { Badge, Button, Field, IconButton, Note, Notice } from "@/ui/kit";
 import { Miniature, PageMark } from "@/ui/pages/looks";
 import { PageForm } from "@/ui/pages/PageForm";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -27,6 +28,7 @@ export default function Pages() {
   const failure = useFailure();
   const pages = usePages();
   const remove = useDeletePage();
+  const opening = useFirstPage();
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(STEP);
   const [form, setForm] = useState<{ page?: Page; start?: Start } | null>(null);
@@ -63,6 +65,7 @@ export default function Pages() {
       <Stack.Screen options={{ title: t("title") }} />
       <Note>{t("intro")}</Note>
       {pages.isError && <Notice tone="danger">{failure(pages.error)}</Notice>}
+      {opening.failed && <Notice tone="danger">{failure(opening.failed)}</Notice>}
       {remove.isError && <Notice tone="danger">{failure(remove.error)}</Notice>}
       {pages.isPending && <SkeletonRows />}
       {all.length > 0 && <Button icon="plus" label={t("new")} disabled={full} onPress={() => setForm({})} />}
@@ -102,7 +105,13 @@ export default function Pages() {
       )}
       {all.length > 0 && found.length === 0 && <Note>{t("noneFound", { words: search.trim() })}</Note>}
       {found.slice(0, limit).map((page) => (
-        <PageCard key={page.id} page={page} onOpen={() => open(page)} onMore={() => setMenu(page)} />
+        <PageCard
+          key={page.id}
+          page={page}
+          first={opening.first === page.id}
+          onOpen={() => open(page)}
+          onMore={() => setMenu(page)}
+        />
       ))}
       {found.length > limit && (
         <Button kind="plain" label={t("list.next")} onPress={() => setLimit(limit + STEP)} />
@@ -114,6 +123,13 @@ export default function Pages() {
           {
             answers: [
               { value: "edit" as const, icon: "pencil", name: t("form.edit") },
+              ...(opening.can
+                ? [
+                    menu && opening.first === menu.id
+                      ? { value: "home" as const, icon: "home" as const, name: t("first.undo") }
+                      : { value: "first" as const, icon: "home" as const, name: t("first.do") },
+                  ]
+                : []),
               { value: "delete" as const, icon: "trash", name: t("delete") },
             ],
           },
@@ -124,6 +140,8 @@ export default function Pages() {
           setMenu(null);
           if (!page) return;
           if (what === "edit") return setForm({ page });
+          if (what === "first") return opening.choose(page.id);
+          if (what === "home") return opening.choose("");
           Alert.alert(t("sure.page.title", { name: page.name }), t("sure.page.what"), [
             { text: t("cancel"), style: "cancel" },
             { text: t("sure.page.do"), style: "destructive", onPress: () => remove.mutate(page.id) },
@@ -134,7 +152,18 @@ export default function Pages() {
   );
 }
 
-function PageCard({ page, onOpen, onMore }: { page: Page; onOpen: () => void; onMore: () => void }) {
+function PageCard({
+  page,
+  first,
+  onOpen,
+  onMore,
+}: {
+  page: Page;
+  /** It is what opens when the person comes to Bragnan. */
+  first: boolean;
+  onOpen: () => void;
+  onMore: () => void;
+}) {
   const t = useTranslations("shared.pages");
   const format = useFormatter();
   const theme = useTheme();
@@ -143,7 +172,7 @@ function PageCard({ page, onOpen, onMore }: { page: Page; onOpen: () => void; on
     <View style={[styles.card, { borderColor: theme.line, backgroundColor: theme.surface }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${page.name}, ${holds}`}
+        accessibilityLabel={[page.name, holds, first && t("first.badge")].filter(Boolean).join(", ")}
         onPress={onOpen}
         style={({ pressed }) => pressed && { opacity: 0.75 }}
       >
@@ -158,6 +187,13 @@ function PageCard({ page, onOpen, onMore }: { page: Page; onOpen: () => void; on
           </View>
         </View>
       </Pressable>
+      {first && (
+        <View style={styles.badge} pointerEvents="none">
+          <Badge tone="accent" icon="home">
+            {t("first.badge")}
+          </Badge>
+        </View>
+      )}
       <View style={styles.more}>
         <IconButton icon="more" label={t("more", { name: page.name })} onPress={onMore} />
       </View>
@@ -180,5 +216,6 @@ const styles = StyleSheet.create({
   },
   said: { flex: 1 },
   name: { fontSize: 16, lineHeight: 22, fontWeight: "600" },
+  badge: { position: "absolute", end: 16, top: 16 },
   more: { position: "absolute", end: 8, bottom: 10 },
 });

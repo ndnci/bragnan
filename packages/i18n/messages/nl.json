@@ -7529,7 +7529,9 @@
     "stepPull": "Haal de afbeeldingen op en herstart:",
     "stepCheck": "Open Gezondheid en controleer of alles in orde is.",
     "rollbackSafe": "Teruggaan is veilig: stel BRAGNAN_VERSION={version} opnieuw in en herstart.",
-    "rollbackRestore": "Deze versie wijzigt de database permanent: om terug te gaan naar {version}, herstel de back-up die je hebt gemaakt (make restore) en start {version} opnieuw.",
+    "rollbackRestore": "Deze versie wijzigt de database permanent: {version} kan die daarna niet meer lezen. Om terug te gaan, herstel je de back-up van vóór de update samen met {version}.",
+    "goBack": "Teruggaan naar {version}",
+    "goBackInfo": "Zet de back-up van vóór de update terug, met de versie van toen. Wat sindsdien is gedaan, gaat verloren. Je leest wat er gebeurt voordat er iets begint.",
     "checkNowOff": "Zet eerst de controles aan.",
     "checksLabel": "Zoek naar nieuwe versies",
     "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases.",
@@ -11343,7 +11345,9 @@
         "lost": "Wat sindsdien is gedaan, is er niet meer.",
         "first": "Wat er nu is, wordt eerst geback-upt. Die back-up komt bovenaan deze lijst.",
         "stops": "Bragnan stopt terwijl het wordt hersteld: een paar minuten, langer met veel bestanden. Je moet je misschien opnieuw aanmelden.",
-        "fails": "Als Bragnan er niet mee start, komt alles vanzelf terug zoals het nu is."
+        "fails": "Als Bragnan er niet mee start, komt alles vanzelf terug zoals het nu is.",
+        "withVersion": "Ook teruggaan naar Bragnan {version}",
+        "withVersionHelp": "Deze versie heeft de back-up gemaakt. Anders blijft Bragnan {current} staan en past die aan wat terugkomt."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Teruggaan naar de back-up van {date}",
       "restoring": {
         "verifying": "Controleren of de back-up compleet is",
+        "downloading": "De versie downloaden die de back-up heeft gemaakt",
         "going_back": "Bragnan is er niet mee gestart: wat er eerder was, komt terug"
       },
       "busy": "“{job}” wordt uitgevoerd. Wacht tot het klaar is.",
@@ -17509,6 +17514,18 @@
       "notYet": "Er is nog geen bankrekening verbonden.",
       "connect": "Een bank verbinden",
       "unknown": "Onbekend"
+    },
+    "first": {
+      "label": "Wat als eerste opent",
+      "about": "Wat je ziet wanneer je naar Bragnan komt, in een browser en in de telefoonapp.",
+      "home": "Het startscherm",
+      "homeHint": "De bol, je verzoeken en het berichtvak.",
+      "badge": "Opent als eerste",
+      "badgeInfo": "Je ziet deze pagina wanneer je naar Bragnan komt. Het menu zet het startscherm weer vooraan.",
+      "do": "Deze pagina als eerste openen",
+      "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
+      "undo": "Het startscherm als eerste openen",
+      "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
     }
   }
 }

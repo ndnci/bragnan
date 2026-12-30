@@ -17785,6 +17785,11 @@ export interface components {
             file: string;
             /** Format: date-time */
             made_at: string;
+            /**
+             * @description The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no
+             *     release has.
+             */
+            version?: string | null;
         };
         InstanceDiscovery: {
             /**
@@ -21021,6 +21026,8 @@ export interface components {
             corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
+            /** @description The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone. */
+            first_page: string;
             /**
              * Format: int32
              * @description How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
@@ -22843,6 +22850,8 @@ export interface components {
             file: string;
             /** @enum {string} */
             kind: "restore";
+            /** @description With the version of Bragnan that made it, which a newer one replaced (ADR-0267). */
+            with_version?: boolean;
         } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
@@ -25053,6 +25062,8 @@ export interface components {
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /** @description The id of a page the person can open; empty for the home screen. */
+            first_page?: string | null;
             /**
              * Format: int32
              * @description 0, 1, 2, 3, 5 or 10.

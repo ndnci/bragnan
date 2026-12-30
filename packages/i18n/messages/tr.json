@@ -7529,7 +7529,9 @@
     "stepPull": "Görüntüleri çekin ve yeniden başlatın:",
     "stepCheck": "Sağlık sayfasını açın ve her şeyin yolunda olduğunu kontrol edin.",
     "rollbackSafe": "Geri dönmek güvenlidir: BRAGNAN_VERSION={version} değerini tekrar ayarlayın ve yeniden başlatın.",
-    "rollbackRestore": "Bu sürüm, veritabanını kalıcı olarak değiştirir: {version} sürümüne geri dönmek için, aldığınız yedeği geri yükleyin (make restore), ardından {version} sürümünü tekrar başlatın.",
+    "rollbackRestore": "Bu sürüm veritabanını kalıcı olarak değiştirir; {version} artık onu okuyamaz. Geri dönmek için güncellemeden önce alınan yedeği {version} sürümüyle birlikte geri yükleyin.",
+    "goBack": "{version} sürümüne dön",
+    "goBackInfo": "Güncellemeden önce alınan yedeği o zamanki sürümle geri yükler. O günden beri yapılanlar kaybolur. Hiçbir şey başlamadan önce ne olacağını okursunuz.",
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
     "checksHelp": "Bragnan, imzalı sürüm listesini her altı saatte bir okur.",
@@ -11343,7 +11345,9 @@
         "lost": "O zamandan beri yapılanlar artık orada değil.",
         "first": "Şu an orada olanlar önce yedeklenir. Bu yedek, listenin en üstünde olacaktır.",
         "stops": "Bragnan geri yüklenirken durur: birkaç dakika, çok sayıda dosyayla daha uzun. Tekrar oturum açmanız gerekebilir.",
-        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner."
+        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner.",
+        "withVersion": "Bragnan {version} sürümüne de dön",
+        "withVersionHelp": "Bu yedeği alan sürüm budur. Seçmezseniz Bragnan {current} kalır ve geri gelenleri kendine uyarlar."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "{date} tarihli yedeğe geri dönün",
       "restoring": {
         "verifying": "Yedeğin eksiksiz olduğu kontrol ediliyor",
+        "downloading": "Yedeği alan sürüm indiriliyor",
         "going_back": "Bragnan bu yedekle açılmadı: daha önceki durum geri geliyor"
       },
       "busy": "“{job}” çalışıyor. Bitene kadar bekleyin.",
@@ -17509,6 +17514,18 @@
       "notYet": "Henüz bağlı bir banka hesabı yok.",
       "connect": "Banka bağlayın",
       "unknown": "Bilinmiyor"
+    },
+    "first": {
+      "label": "İlk açılan",
+      "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+      "home": "Ana ekran",
+      "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+      "do": "Bu sayfayı ilk açın",
+      "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+      "undo": "Ana ekranı ilk açın",
+      "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
     }
   }
 }

@@ -7529,7 +7529,9 @@
     "stepPull": "Şəkilləri çəkin və yenidən başladın:",
     "stepCheck": "Sağlamlıq səhifəsini açın və hər şeyin qaydasında olduğunu yoxlayın.",
     "rollbackSafe": "Geri qayıtmaq təhlükəsizdir: BRAGNAN_VERSION={version} yenidən təyin edin və yenidən başladın.",
-    "rollbackRestore": "Bu versiya verilənlər bazasını birdəfəlik dəyişir: {version} versiyasına qayıtmaq üçün yaratdığınız ehtiyat nüsxəsini bərpa edin (make restore), sonra {version} versiyasını yenidən başladın.",
+    "rollbackRestore": "Bu versiya verilənlər bazasını birdəfəlik dəyişir: {version} versiyası onu artıq oxuya bilmir. Geri qayıtmaq üçün yeniləmədən əvvəl yaradılmış ehtiyat nüsxəni {version} versiyası ilə birlikdə bərpa edin.",
+    "goBack": "{version} versiyasına qayıt",
+    "goBackInfo": "Yeniləmədən əvvəl yaradılmış ehtiyat nüsxəni o vaxtkı versiya ilə bərpa edir. O vaxtdan bəri edilənlər itir. Heç nə başlamazdan əvvəl nə baş verəcəyini oxuyursunuz.",
     "checkNowOff": "Əvvəlcə yoxlamaları aktiv edin.",
     "checksLabel": "Yeni versiyaları axtar",
     "checksHelp": "Hər altı saatda, Bragnan imzalanmış buraxılış siyahısını oxuyur.",
@@ -11343,7 +11345,9 @@
         "lost": "O vaxtdan bəri edilənlər artıq orada deyil.",
         "first": "İndi orada olanlar əvvəlcə ehtiyat nüsxəyə alınır. Həmin ehtiyat nüsxə bu siyahının ən yuxarısında olacaq.",
         "stops": "Bragnan bərpa olunarkən dayanır: bir neçə dəqiqə, çox fayl varsa daha uzun. Yenidən daxil olmağınız lazım gələ bilər.",
-        "fails": "Əgər Bragnan onunla başlamazsa, hər şey öz-özünə indiki kimi geri qayıdır."
+        "fails": "Əgər Bragnan onunla başlamazsa, hər şey öz-özünə indiki kimi geri qayıdır.",
+        "withVersion": "Bragnan {version} versiyasına da qayıt",
+        "withVersionHelp": "Bu ehtiyat nüsxəni həmin versiya yaradıb. Seçməsəniz, Bragnan {current} qalır və qayıdan məlumatları özünə uyğunlaşdırır."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "{date} tarixli ehtiyat nüsxəyə qayıdın",
       "restoring": {
         "verifying": "Ehtiyat nüsxənin tam olduğu yoxlanılır",
+        "downloading": "Ehtiyat nüsxəni yaradan versiya endirilir",
         "going_back": "Bragnan bu nüsxə ilə işə düşmədi: əvvəlki vəziyyət geri qayıdır"
       },
       "busy": "“{job}” işləyir. Bitənə qədər gözləyin.",
@@ -17509,6 +17514,18 @@
       "notYet": "Hələ heç bir bank hesabı qoşulmayıb.",
       "connect": "Bank qoş",
       "unknown": "Məlum deyil"
+    },
+    "first": {
+      "label": "İlk nə açılır",
+      "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
+      "home": "Əsas ekran",
+      "homeHint": "Sfera, sorğularınız və mesaj qutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan-a gəldiyinizdə bu səhifəni görürsünüz. Onun menyusu əsas ekranı yenidən birinci yerə qoyur.",
+      "do": "Bu səhifəni ilk aç",
+      "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
+      "undo": "Əsas ekranı ilk aç",
+      "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
     }
   }
 }

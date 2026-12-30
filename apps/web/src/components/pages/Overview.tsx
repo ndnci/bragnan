@@ -1,17 +1,18 @@
 "use client";
 
 import { ActionIcon, Button, Menu, Pagination, TextInput, Tooltip, UnstyledButton } from "@mantine/core";
-import { IconDots, IconPencil, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
+import { IconDots, IconHome, IconPencil, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { MOST_PAGES, pagesWith, startTiles, STARTS, type Start } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { errorMessage } from "@/lib/errors";
 import { useDeletePage, usePages, type Page } from "@/lib/pages";
+import { useFirstPage } from "@/lib/preferences";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { useSure } from "@/lib/useSure";
-import { DisabledReason } from "../Explain";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { Alert } from "../Alert";
 import { ListSkeleton, useNotify } from "../panels/ui";
 import { PageMark, useTone } from "./meta";
@@ -135,6 +136,8 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
   const sure = useSure();
   const remove = useDeletePage();
   const notify = useNotify();
+  const [first, setFirst] = useFirstPage();
+  const opens = first === page.id;
   return (
     <li className="page-card" style={tone(page.colour)} data-testid="page-card">
       <UnstyledButton className="page-card-open" onClick={() => go({ panel: null, pages: page.id })}>
@@ -151,6 +154,15 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
           </span>
         </span>
       </UnstyledButton>
+      {opens && (
+        <InfoBadge
+          info={t("first.badgeInfo")}
+          className="absolute! end-3 top-3 normal-case!"
+          leftSection={<IconHome size={12} aria-hidden="true" />}
+        >
+          {t("first.badge")}
+        </InfoBadge>
+      )}
       <Menu position="bottom-end" withinPortal>
         <Tooltip label={t("more", { name: page.name })}>
           <Menu.Target>
@@ -167,6 +179,15 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
         <Menu.Dropdown>
           <Menu.Item leftSection={<IconPencil size={16} aria-hidden="true" />} onClick={onEdit}>
             {t("form.edit")}
+          </Menu.Item>
+          <Menu.Item
+            leftSection={<IconHome size={16} aria-hidden="true" />}
+            onClick={() => setFirst(opens ? "" : page.id)}
+          >
+            <span className="block">{t(opens ? "first.undo" : "first.do")}</span>
+            <span className="block max-w-[250px] text-xs text-muted">
+              {t(opens ? "first.undoAbout" : "first.doAbout")}
+            </span>
           </Menu.Item>
           <Menu.Item
             color="red"

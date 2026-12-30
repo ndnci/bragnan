@@ -126,6 +126,9 @@ export function useShownLayout() {
   return usePhone() ? small : wide;
 }
 
+/** The page that opens when the person comes to Bragnan (ADR-0260), by its id; empty for the home screen. */
+export const useFirstPage = () => usePreference("first_page", "");
+
 /** The colour of the interface (ADR-0258): on screen, as chosen, and for who chose nothing. */
 export function useAccentChoice() {
   const of = useMe().data?.accent;

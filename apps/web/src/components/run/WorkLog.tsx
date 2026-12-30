@@ -43,7 +43,12 @@ export function WorkLog({
   const lines = shownLines(work, steps);
   if (lines.length === 0) return null;
   return (
-    <section className="work-log" data-testid="work-log" data-open={open || undefined}>
+    <section
+      className="work-log"
+      data-testid="work-log"
+      data-open={open || undefined}
+      data-chosen={(open && chosen !== null) || undefined}
+    >
       <UnstyledButton
         className="work-log-head"
         aria-expanded={open}

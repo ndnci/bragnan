@@ -7529,7 +7529,9 @@
     "stepPull": "Images laden und neu starten:",
     "stepCheck": "Öffne Zustand und prüfe, dass alles OK ist.",
     "rollbackSafe": "Zurückgehen ist sicher: Setze wieder BRAGNAN_VERSION={version} und starte neu.",
-    "rollbackRestore": "Diese Version ändert die Datenbank dauerhaft: Um zu {version} zurückzukehren, stelle die vorher erstellte Sicherung wieder her (make restore) und starte dann {version}.",
+    "rollbackRestore": "Diese Version ändert die Datenbank dauerhaft: {version} kann sie danach nicht mehr lesen. Um zurückzukehren, stelle die vor dem Update erstellte Sicherung zusammen mit {version} wieder her.",
+    "goBack": "Zu {version} zurückkehren",
+    "goBackInfo": "Stellt die Sicherung von vor dem Update mit der damaligen Version wieder her. Was seitdem getan wurde, geht verloren. Du liest, was passiert, bevor etwas beginnt.",
     "checkNowOff": "Schalte zuerst die Prüfung ein.",
     "checksLabel": "Nach neuen Versionen suchen",
     "checksHelp": "Alle sechs Stunden liest Bragnan die signierte Liste der Veröffentlichungen.",
@@ -11343,7 +11345,9 @@
         "lost": "Was seitdem getan wurde, ist nicht mehr vorhanden.",
         "first": "Was jetzt vorhanden ist, wird zuerst gesichert. Dieses Backup wird oben in dieser Liste stehen.",
         "stops": "Bragnan wird angehalten, während es wiederhergestellt wird: ein paar Minuten, länger bei vielen Dateien. Du musst dich möglicherweise erneut anmelden.",
-        "fails": "Wenn Bragnan nicht damit startet, kommt alles von selbst so zurück, wie es jetzt ist."
+        "fails": "Wenn Bragnan nicht damit startet, kommt alles von selbst so zurück, wie es jetzt ist.",
+        "withVersion": "Auch zu Bragnan {version} zurückkehren",
+        "withVersionHelp": "Diese Version hat das Backup erstellt. Ohne diese Auswahl bleibt Bragnan {current} und passt an, was zurückkommt."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Zum Backup vom {date} zurückgehen",
       "restoring": {
         "verifying": "Überprüfen, ob das Backup vollständig ist",
+        "downloading": "Die Version, die das Backup erstellt hat, wird heruntergeladen",
         "going_back": "Bragnan ist damit nicht gestartet: Was vorher da war, kommt zurück"
       },
       "busy": "„{job}“ wird ausgeführt. Bitte warte, bis er abgeschlossen ist.",
@@ -17509,6 +17514,18 @@
       "notYet": "Noch kein Bankkonto verbunden.",
       "connect": "Bank verbinden",
       "unknown": "Unbekannt"
+    },
+    "first": {
+      "label": "Was zuerst geöffnet wird",
+      "about": "Was du siehst, wenn du zu Bragnan kommst, im Browser und in der Telefon-App.",
+      "home": "Der Startbildschirm",
+      "homeHint": "Die Kugel, deine Anfragen und das Nachrichtenfeld.",
+      "badge": "Wird zuerst geöffnet",
+      "badgeInfo": "Du siehst diese Seite, wenn du zu Bragnan kommst. Das Menü dieser Seite stellt den Startbildschirm wieder an die erste Stelle.",
+      "do": "Diese Seite zuerst öffnen",
+      "doAbout": "Du siehst sie, wenn du zu Bragnan kommst. Der Startbildschirm bleibt nur einen Tipp entfernt.",
+      "undo": "Den Startbildschirm zuerst öffnen",
+      "undoAbout": "Diese Seite bleibt hier bei den anderen."
     }
   }
 }

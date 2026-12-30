@@ -46,7 +46,7 @@ export function InstanceBackups({
               backup={b}
               command={`${installer} restore ${folder ? `${folder}/` : ""}backups/${b.file}${b.blocked === "encrypted" ? " --identity KEY.txt" : ""}`}
               busy={busy}
-              onRestore={() => onAction({ kind: "restore", file: b.file })}
+              onRestore={() => onAction({ kind: "restore", file: b.file, with_version: false })}
             />
           ))}
         </ul>
@@ -82,7 +82,7 @@ function Row({
       <div className="flex min-w-40 flex-1 flex-col">
         <b className="text-[13px] font-medium">{moment(b.made_at)}</b>
         <small className="text-[11px] text-muted">
-          {ago(b.made_at)} · {size(b.bytes)}
+          {[ago(b.made_at), size(b.bytes), b.version && `Bragnan ${b.version}`].filter(Boolean).join(" · ")}
         </small>
       </div>
       {!b.blocked && (

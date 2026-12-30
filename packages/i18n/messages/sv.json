@@ -7529,7 +7529,9 @@
     "stepPull": "Hämta bilderna och starta om:",
     "stepCheck": "Öppna Hälsa och kontrollera att allt är OK.",
     "rollbackSafe": "Att gå tillbaka är säkert: ställ in BRAGNAN_VERSION={version} igen och starta om.",
-    "rollbackRestore": "Denna version ändrar databasen permanent: för att gå tillbaka till {version}, återställ säkerhetskopieringen du gjorde (gör restore), starta sedan {version} igen.",
+    "rollbackRestore": "Denna version ändrar databasen permanent, och {version} kan inte längre läsa den. För att gå tillbaka återställer du säkerhetskopian från före uppdateringen tillsammans med {version}.",
+    "goBack": "Gå tillbaka till {version}",
+    "goBackInfo": "Återställer säkerhetskopian från före uppdateringen med dåvarande version. Det som gjorts sedan dess går förlorat. Du läser vad som händer innan något börjar.",
     "checkNowOff": "Slå på kontrollerna först.",
     "checksLabel": "Leta efter nya versioner",
     "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över utgåvor.",
@@ -11343,7 +11345,9 @@
         "lost": "Det som gjorts sedan dess finns inte längre kvar.",
         "first": "Det som finns nu säkerhetskopieras först. Den säkerhetskopian kommer att vara överst i denna lista.",
         "stops": "Bragnan stoppas medan den återställs: några minuter, längre med många filer. Du kan behöva logga in igen.",
-        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu."
+        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu.",
+        "withVersion": "Gå även tillbaka till Bragnan {version}",
+        "withVersionHelp": "Det är versionen som gjorde den här säkerhetskopian. Annars blir Bragnan {current} kvar och anpassar det som kommer tillbaka."
       }
     },
     "antivirus": {
@@ -11393,6 +11397,7 @@
       "restore": "Gå tillbaka till säkerhetskopian från {date}",
       "restoring": {
         "verifying": "Kontrollerar att säkerhetskopian är komplett",
+        "downloading": "Hämtar versionen som gjorde säkerhetskopian",
         "going_back": "Bragnan startade inte med den: det som fanns innan kommer tillbaka"
       },
       "busy": "”{job}” körs. Vänta tills det är klart.",
@@ -17509,6 +17514,18 @@
       "notYet": "Inget bankkonto är anslutet ännu.",
       "connect": "Anslut en bank",
       "unknown": "Okänt"
+    },
+    "first": {
+      "label": "Vad som öppnas först",
+      "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+      "home": "Startskärmen",
+      "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+      "badge": "Öppnas först",
+      "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+      "do": "Öppna den här sidan först",
+      "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+      "undo": "Öppna startskärmen först",
+      "undoAbout": "Den här sidan stannar här tillsammans med de andra."
     }
   }
 }

@@ -970,6 +970,8 @@ enum PageCmd {
         #[arg(value_name = "WIDGET")]
         tile: String,
     },
+    /// Choose the one that opens when you come to Bragnan; without a page, the home screen does
+    First { page: Option<String> },
     /// Delete one, with what is on it
     Delete {
         page: String,
@@ -1535,6 +1537,7 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
         },
         Cmd::Tables { action, search } => match action {
