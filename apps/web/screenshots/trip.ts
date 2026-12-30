@@ -21,7 +21,7 @@ const EXCHANGES: { question: string; answer: string }[] = [
   {
     question: "Plan the four days for us",
     answer:
-      "## Four days in Lisbon\n\nThe days that ask for more walking come first, and the third one is easy to move if it rains.\n\n| Day | Morning | Afternoon |\n|---|---|---|\n| Thursday | Belém Tower and the river | Gardens, then pastries |\n| Friday | Tram 28 to Graça | Castle, before the heat goes |\n| Saturday | Oceanário | Pavilion of Knowledge |\n| Sunday | Market in Campo de Ourique | Train home at 16:40 |\n\n### To book now\n\n1. The Oceanário, cheaper online and without the queue\n2. The castle, for Friday at 15:00\n3. A table for four near the market on Sunday\n\nYour passport is still in your tasks, due before the trip. I raised its priority.",
+      '## Four days in Lisbon\n\nThe days that ask for more walking come first, and the third one is easy to move if it rains.\n\n```view:stats\n{"items":[{"label":"Budget","value":1240,"unit":"EUR","change":-6,"change_unit":"%","better":"down"},{"label":"Walking a day","value":5.2,"unit":"km"},{"label":"Rain on Saturday","value":70,"unit":"%"}]}\n```\n\n| Day | Morning | Afternoon |\n|---|---|---|\n| Thursday | Belém Tower and the river | Gardens, then pastries |\n| Friday | Tram 28 to Graça | Castle, before the heat goes |\n| Saturday | Oceanário | Pavilion of Knowledge |\n| Sunday | Market in Campo de Ourique | Train home at 16:40 |\n\n```view:timeline\n{"title":"The first day","items":[{"when":"9:40","title":"Land in Lisbon","text":"Metro, then tram 15 to Belém."},{"when":"12:30","title":"Lunch by the river"},{"when":"14:00","title":"Belém Tower","text":"The queue is short after two."},{"when":"17:00","title":"Pastries, then the gardens"}]}\n```\n\n### To book now\n\n1. The Oceanário, cheaper online and without the queue\n2. The castle, for Friday at 15:00\n3. A table for four near the market on Sunday\n\nYour passport is still in your tasks, due before the trip. I raised its priority.',
   },
 ];
 const TITLES = [
@@ -33,12 +33,87 @@ const TITLES = [
 ] as const;
 
 const at = (minutes: number) => new Date(BROWSER_NOW + (minutes - 9) * 60_000).toISOString();
-const told = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
-const step = (n: number, tool: string, status: string) =>
-  told("step.created", { step_id: id(500 + n), kind: "tool", tool, title: tool, status });
+const told = (name: string, payload: object, minute = 7) =>
+  `event: ${name}\ndata: ${JSON.stringify({ created_at: at(minute), payload })}\n\n`;
+const step = (n: number, tool: string, title: string, summary?: string) =>
+  told("step.created", { step_id: id(500 + n), kind: "tool", tool, title, status: "running" }) +
+  (summary ? told("step.updated", { step_id: id(500 + n), status: "succeeded", summary }) : "");
+const aloud = (kind: "said" | "thought", text: string) => told("run.aloud", { kind, text });
 
-/** What the app reads of the conversation; `working`: the last request is under way. */
-export async function tellTrip(page: Page, working: () => boolean = () => false) {
+/**
+ * Where the last request is: it thinks, it works with two helpers, it writes its answer, it waits for the person, or its
+ * answer is there. The others are over.
+ */
+export type Moment = "thinking" | "working" | "writing" | "asking" | "done";
+
+const THOUGHT =
+  "They travel with two children, so no day should have two long walks. Saturday looks wet: what is under a roof goes there. I should check the opening hours before I promise anything.";
+/** What it did before its answer. */
+const DONE = [
+  step(1, "recall", "Search memory", "Two children, a kitchen, no steep streets"),
+  step(2, "calendar_list_events", "Read the calendar", "Free from Thursday to Sunday"),
+  aloud("said", "You are free all four days. I look at the weather and the opening hours."),
+  step(3, "web_search", "Search the web", "9 pages about Lisbon with children"),
+];
+
+function story(moment: Moment, answer: string): string[] {
+  const begun = [
+    told("run.status", { status: "running" }, 6),
+    aloud("thought", THOUGHT),
+    told("plan.updated", {
+      steps: [
+        { title: "Know who travels", status: "done" },
+        { title: "Check hours and weather", status: moment === "done" ? "done" : "in_progress" },
+        { title: "Write the four days", status: moment === "done" ? "done" : "pending" },
+      ],
+    }),
+  ];
+  switch (moment) {
+    case "thinking":
+      return [
+        told("run.status", { status: "running" }, 6),
+        `event: thought.delta\ndata: ${JSON.stringify({ text: THOUGHT })}\n\n`,
+      ];
+    case "working":
+      return [...begun, ...DONE, step(4, "browser_open", "Open oceanario.pt")];
+    case "writing":
+      return [
+        ...begun,
+        ...DONE,
+        step(4, "browser_open", "Open oceanario.pt", "Open every day until 20:00"),
+        `event: message.delta\ndata: ${JSON.stringify({ text: answer.slice(0, answer.indexOf("| Friday")).trimEnd() })}\n\n`,
+      ];
+    case "asking":
+      return [
+        ...begun,
+        ...DONE,
+        told("approval.requested", {
+          approval_id: id(600),
+          tool: "calendar_create_event",
+          title: "Create an event",
+          risk: "sensitive",
+          summary: "Oceanário, Saturday from 10:00 to 12:30, with the two children",
+        }),
+        told("run.status", { status: "waiting_user" }),
+      ];
+    case "done":
+      return [
+        ...begun,
+        ...DONE,
+        step(4, "browser_open", "Open oceanario.pt", "Open every day until 20:00"),
+        told("message.created", { role: "assistant", content: answer }),
+        told("run.status", { status: "succeeded" }),
+      ];
+  }
+}
+
+const HELPERS = [
+  ["Opening hours and prices of the four places", "browser_open"],
+  ["Trams and trains with a pushchair", "web_search"],
+] as const;
+
+/** What the app reads of the conversation, with its last request at `moment`. */
+export async function tellTrip(page: Page, moment: () => Moment = () => "done") {
   const requests = EXCHANGES.map((e, i) => ({
     run_id: id(i + 1),
     conversation_id: id(800),
@@ -70,21 +145,41 @@ export async function tellTrip(page: Page, working: () => boolean = () => false)
   await page.route("**/api/v1/runs/board/stream**", (route) => route.abort());
   await page.route("**/api/v1/runs/20000000-*/events/stream**", (route) => {
     const n = Number(/8000-0*(\d+)\//.exec(route.request().url())![1]);
-    const busy = working() && n === EXCHANGES.length;
-    const steps = [step(1, "recall", "succeeded"), step(2, "web_search", busy ? "running" : "succeeded")];
+    const last = n === EXCHANGES.length;
     return route.fulfill({
       contentType: "text/event-stream",
-      body: [
-        "retry: 600000\n\n",
-        told("run.status", { status: "running" }),
-        ...steps,
-        ...(busy
-          ? []
-          : [
-              told("message.created", { role: "assistant", content: EXCHANGES[n - 1]?.answer ?? "" }),
-              told("run.status", { status: "succeeded" }),
-            ]),
-      ].join(""),
+      body: ["retry: 600000\n\n", ...story(last ? moment() : "done", EXCHANGES[n - 1]?.answer ?? "")].join(""),
+    });
+  });
+  await page.route("**/api/v1/runs/20000000-*/helpers**", (route) => {
+    const now = moment() === "working" && route.request().url().includes(id(EXCHANGES.length));
+    const helpers = now
+      ? HELPERS.map(([goal, tool], i) => ({
+          id: id(700 + i),
+          number: i + 1,
+          goal,
+          doing: null,
+          tool,
+          status: "running",
+          actions: 3 - i,
+          tokens: 4200,
+          context_tokens: 3100,
+          cost_micros: 800,
+          elapsed_ms: 21_000,
+          created_at: at(7),
+          finished_at: null,
+          cancel_requested: false,
+          error_message: null,
+          model: null,
+        }))
+      : [];
+    const all = helpers.length;
+    return route.fulfill({
+      json: {
+        found: all,
+        helpers,
+        totals: { all, working: all, waiting: 0, done: 0, failed: 0, tokens: 8400 * +now, cost_micros: 1600 * +now },
+      },
     });
   });
   await page.route(/\/api\/v1\/runs\/20000000-[^/]+$/, (route) => {
