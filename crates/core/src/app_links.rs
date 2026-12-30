@@ -22,6 +22,11 @@ pub fn table_row(table: Uuid, row: Uuid) -> String {
     format!("/tables/{table}/rows/{row}")
 }
 
+/// A topic, with its instructions.
+pub fn topic(id: Uuid) -> String {
+    format!("/memory/topics/{id}")
+}
+
 /// A request of the person, with its conversation.
 pub fn request(run: Uuid) -> String {
     format!("/requests/{run}")
@@ -291,6 +296,7 @@ mod tests {
             task(id),
             table_row(id, id),
             request(id),
+            topic(id),
             robot(id),
             automation(id),
             file(id),

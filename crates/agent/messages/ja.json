@@ -369,5 +369,7 @@
   "no_bank_account": "銀行口座がありません。",
   "nothing_matches": "一致するものがありません。",
   "created_a_contact_card": "連絡先カードを作成しました。",
-  "changed_a_contact_card": "連絡先カードを変更しました。"
+  "changed_a_contact_card": "連絡先カードを変更しました。",
+  "removed_the_instructions_of": "「{title}」の手順を削除しました。",
+  "wrote_the_instructions_of": "「{title}」の手順を作成しました。"
 }

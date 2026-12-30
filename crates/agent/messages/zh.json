@@ -369,5 +369,7 @@
   "no_bank_account": "没有银行账户。",
   "nothing_matches": "没有匹配项。",
   "created_a_contact_card": "已创建联系人卡片。",
-  "changed_a_contact_card": "已更改联系人卡片。"
+  "changed_a_contact_card": "已更改联系人卡片。",
+  "removed_the_instructions_of": "删除了“{title}”的说明。",
+  "wrote_the_instructions_of": "编写了“{title}”的说明。"
 }

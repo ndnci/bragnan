@@ -1999,6 +1999,7 @@ export const memoryKeys = {
   status: ["memory", "status"] as const,
   items: (filter: object) => ["memory", "items", filter] as const,
   item: (id: string) => ["memory", "item", id] as const,
+  everyContext: ["memory", "contexts"] as const,
   contexts: (archived: boolean) => ["memory", "contexts", archived] as const,
   contextMessages: (id: string) => ["memory", "context-messages", id] as const,
   sources: ["memory", "sources"] as const,
@@ -2118,6 +2119,40 @@ export function useUpdateContext() {
     ({ id, ...body }: { id: string; title?: string; pinned?: boolean; archived?: boolean }) =>
       unwrap(api.PATCH("/api/v1/memory/contexts/{id}", { params: { path: { id } }, body })),
   );
+}
+
+/** A topic of the person, or a shared space (ADR-0257). */
+export type GuidancePlace = { kind: "topic" | "space"; id: string };
+
+export const guidanceKeys = {
+  all: ["guidance"] as const,
+  of: (p: GuidancePlace) => ["guidance", p.kind, p.id] as const,
+};
+
+/** What Bragnan follows in a topic, or in a shared space. */
+export function useGuidance({ kind, id }: GuidancePlace) {
+  return useQuery({
+    queryKey: guidanceKeys.of({ kind, id }),
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () =>
+      kind === "topic"
+        ? unwrap(api.GET("/api/v1/memory/contexts/{id}/guidance", { params: { path: { id } } }))
+        : unwrap(api.GET("/api/v1/workspaces/{id}/guidance", { params: { path: { id } } })),
+  });
+}
+
+export function useSetGuidance({ kind, id }: GuidancePlace) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["SetGuidance"]) =>
+      kind === "topic"
+        ? unwrap(api.PUT("/api/v1/memory/contexts/{id}/guidance", { params: { path: { id } }, body }))
+        : unwrap(api.PUT("/api/v1/workspaces/{id}/guidance", { params: { path: { id } }, body })),
+    onSuccess: (data) => {
+      qc.setQueryData(guidanceKeys.of({ kind, id }), data);
+      void qc.invalidateQueries({ queryKey: memoryKeys.everyContext });
+    },
+  });
 }
 
 export function useForgetContext() {

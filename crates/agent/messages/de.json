@@ -369,5 +369,7 @@
   "no_bank_account": "Kein Bankkonto.",
   "nothing_matches": "Nichts passt.",
   "created_a_contact_card": "Eine Kontaktkarte erstellt.",
-  "changed_a_contact_card": "Eine Kontaktkarte geändert."
+  "changed_a_contact_card": "Eine Kontaktkarte geändert.",
+  "removed_the_instructions_of": "Die Anleitung von „{title}“ entfernt.",
+  "wrote_the_instructions_of": "Die Anleitung von „{title}“ geschrieben."
 }

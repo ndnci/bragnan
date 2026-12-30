@@ -18,6 +18,7 @@ import {
 import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
+import { TopicInstructions, useTopicGuidance } from "./TopicInstructions";
 import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
 import { Icon } from "./icons";
 import { Button, Field, Note, Notice } from "./kit";
@@ -244,9 +245,13 @@ function Item({
 }
 
 /** The topic the next message goes on with, after its card was opened, and the way out of it. */
-export function TopicChip({ title, onLeave }: { title: string; onLeave: () => void }) {
+export function TopicChip({ id, title, onLeave }: { id: string; title: string; onLeave: () => void }) {
   const t = useTranslations("cards.held");
+  const tg = useTranslations("shared.guidance");
   const theme = useTheme();
+  const guidance = useTopicGuidance(id);
+  const [open, setOpen] = useState(false);
+  const written = !!guidance.data?.updated_at;
   return (
     <View style={[styles.chip, { borderColor: theme.accent, backgroundColor: theme.surface }]}>
       <Text
@@ -256,6 +261,17 @@ export function TopicChip({ title, onLeave }: { title: string; onLeave: () => vo
       >
         {t("label", { title })}
       </Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityHint={tg(written ? "chipOn" : "chipOff")}
+        hitSlop={8}
+        onPress={() => setOpen(true)}
+      >
+        <Text style={[styles.small, { color: written ? theme.accent : theme.muted, fontWeight: "600" }]}>
+          {tg("title")}
+        </Text>
+      </Pressable>
+      <TopicInstructions topic={id} title={title} open={open} onClose={() => setOpen(false)} />
       <Pressable accessibilityRole="button" accessibilityLabel={t("leave")} hitSlop={10} onPress={onLeave}>
         <Text style={[styles.cross, { color: theme.accent }]}>×</Text>
       </Pressable>

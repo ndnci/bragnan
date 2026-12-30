@@ -58,6 +58,7 @@ pub const LEARNS: &[&str] = &[
     "forget_memory",
     "save_person",
     "rename_topic",
+    crate::tools::memory::INSTRUCT,
     "save_skill",
     "improve_skill",
 ];

@@ -45,6 +45,7 @@ import { useSure } from "@/lib/useSure";
 import { Avatar } from "../Avatar";
 import { DisabledReason, Fact, InfoBadge, SubmitButton, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { GuidanceLine } from "./Guidance";
 import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
 import { WorkspaceForm } from "./WorkspaceForm";
@@ -298,6 +299,7 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
         <WorkspaceForm workspace={workspace} onDone={() => setEditing(false)} />
       </FormModal>
       {!personal && <WorkspaceModelChoice workspace={workspace} />}
+      {!personal && <GuidanceLine place={{ kind: "space", id: workspace.id }} name={name} />}
       {personal ? null : members.isLoading ? (
         <Loader size="xs" />
       ) : (

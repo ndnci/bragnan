@@ -94,6 +94,8 @@ pub struct Run {
     pub private: Option<String>,
     /// The shared space its conversation is about, in a group of a chat app (ADR-0221).
     pub space_id: Option<Uuid>,
+    /// The shared space that was open when it was asked (ADR-0257).
+    pub asked_in: Option<Uuid>,
     /// The version of the conversation it was asked in (ADR-0199); none for the first one.
     pub branch_id: Option<Uuid>,
     /// Its answer is compared with those of other models to the same message (ADR-0200).
@@ -175,7 +177,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
-     (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id,
+     (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id, asked_in,
      purpose, branch_id, compared, interprets, urgent, self_check, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
@@ -254,8 +256,8 @@ pub struct StartRun {
     pub shows_guides: bool,
     /// The model the person chose for this message only: (provider, model) (ADR-0076).
     pub model: Option<(Uuid, String)>,
-    /// The space the person is working in (the one open in the app), whose setting says whether
-    /// a model may be chosen. Without it: the run's own space.
+    /// The space the person is working in (the one open in the app), whose instructions are followed (ADR-0257) and whose
+    /// setting says whether a model may be chosen. Without it: the run's own space.
     pub workspace_id: Option<Uuid>,
     /// A deep research, asked by the person (ADR-0098).
     pub research: bool,
@@ -572,9 +574,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
                            research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, compared,
-                           interprets, thinking, urgent, handed_by, self_check)
+                           interprets, thinking, urgent, handed_by, self_check, asked_in)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23,
-                 $24, $25, $26, $27, $28)
+                 $24, $25, $26, $27, $28,
+                 (SELECT w.id FROM workspaces w WHERE w.id = $29 AND w.kind <> 'personal' AND w.id = ANY (app_workspaces())))
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -611,6 +614,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.urgent)
     .bind(input.handed.as_ref().map(|h| h.by))
     .bind(input.self_check)
+    .bind(input.workspace_id)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;

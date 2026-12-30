@@ -369,5 +369,7 @@
   "no_bank_account": "Geen bankrekening.",
   "nothing_matches": "Niets komt overeen.",
   "created_a_contact_card": "Een contactkaart gemaakt.",
-  "changed_a_contact_card": "Een contactkaart gewijzigd."
+  "changed_a_contact_card": "Een contactkaart gewijzigd.",
+  "removed_the_instructions_of": "De instructies van “{title}” verwijderd.",
+  "wrote_the_instructions_of": "De instructies van “{title}” geschreven."
 }

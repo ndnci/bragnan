@@ -79,6 +79,7 @@ deletes rows older than a fixed age. The retention periods are constants in
 | What was asked of a service that creates (`media_jobs`) | With its run. | The kind, the model, the service's reference for the task and the ids of the files; neither the description nor a key. The files themselves follow the rules of Files. The service keeps what was sent to it by its own rules. |
 | What finds the conversation of a program that uses the [address for other programs](../operations/openai-address.md) (`conversations.program_history`) | With its conversation. | A SHA-256 of what the person wrote in it so far, never its words. The conversation itself is an ordinary one. |
 | Memories, with their versions and provenance | **Memory → Memories → Forget** on one item, the agent's `forget_memory` tool (it needs your approval), or **Forget everything**, which requires a typed confirmation. |
+| Instructions of a topic or of a shared space (`topic_guidance`, `space_guidance`) | Go with the topic or the space; an empty text removes them. |
 | Topics (contexts) | **Memory → Topics → Forget** keeps the messages; the API (`with_messages`) can delete them too. |
 | Documents and notes (original file, text, passages, vectors) | **Memory → Documents → Forget**. |
 | People cards, entities and relations | **Memory → People / Graph**. Forgetting a memory or a document also removes the entities and relations that only it created. |

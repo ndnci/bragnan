@@ -102,6 +102,7 @@
       "search_conversations": "Search past conversations",
       "find_requests": "Find past requests",
       "rename_topic": "Rename this topic",
+      "instruct_topic": "Write the instructions of a topic",
       "show_in_app": "Show in the app",
       "view_help": "Look up how to show something",
       "request_feature": "Ask for a feature that is off",
@@ -920,6 +921,23 @@
         "elapsed": "Time spent listening",
         "nothing": "Nothing was heard. Check the microphone and try again."
       }
+    },
+    "guidance": {
+      "title": "Instructions",
+      "editWho": "Instructions of “{name}”",
+      "words": "What Bragnan follows here",
+      "tooLong": "{count, number} characters: 4,000 at most.",
+      "model": "Model that answers",
+      "modelUsual": "As everywhere else",
+      "modelOff": "{model} can no longer be used here: your usual model answers. Choose another one, or remove it.",
+      "files": "Files to refer to",
+      "tools": "What it does without",
+      "toolsAbout": "Tools it does not use here, even when they are allowed elsewhere. Nothing chosen here gives it more than it has.",
+      "save": "Save",
+      "chipOn": "Bragnan follows instructions in this topic. Read or change them.",
+      "chipOff": "Say how Bragnan must answer in this topic, from now on.",
+      "wordsAbout": "In your own words. They apply to every request of this topic, after those you gave for everything. What you ask in a message comes first.",
+      "example": "Answer in English, in short sentences. Prices are always without tax."
     },
     "commands": {
       "label": "Commands",
@@ -2451,6 +2469,7 @@
       "search_conversations": "Chercher dans les conversations passées",
       "find_requests": "Trouver les demandes passées",
       "rename_topic": "Renommer ce sujet",
+      "instruct_topic": "Écrire les instructions d’un sujet",
       "show_in_app": "Montrer dans l’app",
       "view_help": "Rechercher comment afficher quelque chose",
       "request_feature": "Demander une fonctionnalité désactivée",
@@ -3269,6 +3288,23 @@
         "elapsed": "Durée d’écoute",
         "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez."
       }
+    },
+    "guidance": {
+      "title": "Instructions",
+      "editWho": "Instructions de « {name} »",
+      "words": "Ce que Bragnan suit ici",
+      "tooLong": "{count, number} caractères : 4 000 au maximum.",
+      "model": "Modèle qui répond",
+      "modelUsual": "Comme partout ailleurs",
+      "modelOff": "{model} ne peut plus être utilisé ici : votre modèle habituel répond. Choisissez-en un autre ou retirez-le.",
+      "files": "Fichiers à consulter",
+      "tools": "Ce qu’il fait sans",
+      "toolsAbout": "Outils qu’il n’utilise pas ici, même lorsqu’ils sont autorisés ailleurs. Rien de ce qui est choisi ici ne lui donne plus qu’il n’a.",
+      "save": "Enregistrer",
+      "chipOn": "Bragnan suit les instructions de ce sujet. Lisez-les ou modifiez-les.",
+      "chipOff": "Dites comment Bragnan doit répondre dans ce sujet, désormais.",
+      "wordsAbout": "Avec vos propres mots. Elles s’appliquent à chaque demande de ce sujet, après celles que vous avez données pour tout. Ce que vous demandez dans un message passe en premier.",
+      "example": "Répondez en anglais, en phrases courtes. Les prix sont toujours hors taxes."
     },
     "commands": {
       "label": "Commandes",
@@ -4800,6 +4836,7 @@
       "search_conversations": "Buscar en conversaciones pasadas",
       "find_requests": "Buscar solicitudes anteriores",
       "rename_topic": "Renombrar este tema",
+      "instruct_topic": "Escribir las instrucciones de un tema",
       "show_in_app": "Mostrar en la app",
       "view_help": "Consultar cómo mostrar algo",
       "request_feature": "Solicitar una función que está desactivada",
@@ -5618,6 +5655,23 @@
         "elapsed": "Tiempo de escucha",
         "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo."
       }
+    },
+    "guidance": {
+      "title": "Instrucciones",
+      "editWho": "Instrucciones de «{name}»",
+      "words": "Lo que Bragnan sigue aquí",
+      "tooLong": "{count, number} caracteres: 4000 como máximo.",
+      "model": "Modelo que responde",
+      "modelUsual": "Como en cualquier otro lugar",
+      "modelOff": "{model} ya no se puede usar aquí: tu modelo habitual responde. Elige otro o quítalo.",
+      "files": "Archivos a los que referirse",
+      "tools": "Lo que hace sin herramientas",
+      "toolsAbout": "Herramientas que no usa aquí, aunque estén permitidas en otros lugares. Nada de lo elegido aquí le da más de lo que tiene.",
+      "save": "Guardar",
+      "chipOn": "Bragnan sigue las instrucciones de este tema. Léelas o cámbialas.",
+      "chipOff": "Di cómo debe responder Bragnan en este tema, de ahora en adelante.",
+      "wordsAbout": "Con tus propias palabras. Se aplican a cada solicitud de este tema, después de las que diste para todo. Lo que pides en un mensaje va primero.",
+      "example": "Responde en inglés, en frases cortas. Los precios siempre van sin impuestos."
     },
     "commands": {
       "label": "Comandos",
@@ -7149,6 +7203,7 @@
       "search_conversations": "Cercare nelle conversazioni passate",
       "find_requests": "Trova richieste passate",
       "rename_topic": "Rinomina questo argomento",
+      "instruct_topic": "Scrivi le istruzioni di un argomento",
       "show_in_app": "Mostrare nell’app",
       "view_help": "Scopri come mostrare qualcosa",
       "request_feature": "Richiedi una funzionalità disattivata",
@@ -7967,6 +8022,23 @@
         "elapsed": "Tempo di ascolto",
         "nothing": "Non si è sentito nulla. Controlla il microfono e riprova."
       }
+    },
+    "guidance": {
+      "title": "Istruzioni",
+      "editWho": "Istruzioni di «{name}»",
+      "words": "Ciò che Bragnan segue qui",
+      "tooLong": "{count, number} caratteri: 4000 al massimo.",
+      "model": "Modello che risponde",
+      "modelUsual": "Come altrove",
+      "modelOff": "{model} non può più essere usato qui: risponde il tuo modello abituale. Scegline un altro, oppure rimuovilo.",
+      "files": "File a cui fare riferimento",
+      "tools": "Cosa fa senza",
+      "toolsAbout": "Strumenti che non usa qui, anche quando sono consentiti altrove. Nulla di ciò che scegli qui gli dà più di quanto abbia.",
+      "save": "Salva",
+      "chipOn": "Bragnan segue le istruzioni di questo argomento. Leggile o modificale.",
+      "chipOff": "Di' come Bragnan deve rispondere in questo argomento, d'ora in poi.",
+      "wordsAbout": "Con parole tue. Si applicano a ogni richiesta di questo argomento, dopo quelle che hai dato per tutto. Ciò che chiedi in un messaggio viene prima.",
+      "example": "Rispondi in inglese, con frasi brevi. I prezzi sono sempre senza tasse."
     },
     "commands": {
       "label": "Comandi",
@@ -9498,6 +9570,7 @@
       "search_conversations": "Frühere Unterhaltungen durchsuchen",
       "find_requests": "Vergangene Anfragen finden",
       "rename_topic": "Dieses Thema umbenennen",
+      "instruct_topic": "Die Anweisungen eines Themas schreiben",
       "show_in_app": "In der App zeigen",
       "view_help": "Nachschlagen, wie man etwas anzeigt",
       "request_feature": "Eine Funktion anfragen, die deaktiviert ist",
@@ -10316,6 +10389,23 @@
         "elapsed": "Dauer des Zuhörens",
         "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal."
       }
+    },
+    "guidance": {
+      "title": "Anweisungen",
+      "editWho": "Anweisungen von „{name}“",
+      "words": "Was Bragnan hier befolgt",
+      "tooLong": "{count, number} Zeichen: höchstens 4.000.",
+      "model": "Modell, das antwortet",
+      "modelUsual": "Wie überall sonst",
+      "modelOff": "{model} kann hier nicht mehr verwendet werden: Dein übliches Modell antwortet. Wähle ein anderes oder entferne es.",
+      "files": "Dateien zum Nachschlagen",
+      "tools": "Was es ohne tut",
+      "toolsAbout": "Werkzeuge, die es hier nicht verwendet, auch wenn sie anderswo erlaubt sind. Nichts, was hier gewählt wird, gibt ihm mehr, als es hat.",
+      "save": "Speichern",
+      "chipOn": "Bragnan folgt den Anweisungen in diesem Thema. Lies oder ändere sie.",
+      "chipOff": "Sag, wie Bragnan in diesem Thema von nun an antworten muss.",
+      "wordsAbout": "In deinen eigenen Worten. Sie gelten für jede Anfrage dieses Themas, nach denen, die du für alles angegeben hast. Was du in einer Nachricht fragst, kommt zuerst.",
+      "example": "Antworte auf Englisch, in kurzen Sätzen. Preise sind immer ohne Steuer."
     },
     "commands": {
       "label": "Befehle",
@@ -11847,6 +11937,7 @@
       "search_conversations": "Eerdere gesprekken doorzoeken",
       "find_requests": "Vind eerdere verzoeken",
       "rename_topic": "Hernoem dit onderwerp",
+      "instruct_topic": "De instructies van een onderwerp schrijven",
       "show_in_app": "In de app tonen",
       "view_help": "Zoek op hoe je iets kunt weergeven",
       "request_feature": "Vraag om een functie die is uitgeschakeld",
@@ -12665,6 +12756,23 @@
         "elapsed": "Luistertijd",
         "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw."
       }
+    },
+    "guidance": {
+      "title": "Instructies",
+      "editWho": "Instructies van “{name}”",
+      "words": "Wat Bragnan hier volgt",
+      "tooLong": "{count, number} tekens: maximaal 4.000.",
+      "model": "Model dat antwoordt",
+      "modelUsual": "Zoals overal elders",
+      "modelOff": "{model} kan hier niet meer worden gebruikt: je gebruikelijke model antwoordt. Kies een ander, of verwijder het.",
+      "files": "Bestanden om naar te verwijzen",
+      "tools": "Wat het doet zonder",
+      "toolsAbout": "Hulpmiddelen die het hier niet gebruikt, zelfs wanneer ze elders zijn toegestaan. Niets wat hier wordt gekozen geeft het meer dan het heeft.",
+      "save": "Opslaan",
+      "chipOn": "Bragnan volgt instructies in dit onderwerp. Lees of wijzig ze.",
+      "chipOff": "Zeg hoe Bragnan in dit onderwerp moet antwoorden, vanaf nu.",
+      "wordsAbout": "In je eigen woorden. Ze gelden voor elk verzoek van dit onderwerp, na die je voor alles hebt gegeven. Wat je in een bericht vraagt, gaat voor.",
+      "example": "Antwoord in het Engels, in korte zinnen. Prijzen zijn altijd zonder btw."
     },
     "commands": {
       "label": "Opdrachten",
@@ -14196,6 +14304,7 @@
       "search_conversations": "Pesquisar conversas passadas",
       "find_requests": "Encontrar pedidos antigos",
       "rename_topic": "Renomear este tópico",
+      "instruct_topic": "Escrever as instruções de um tópico",
       "show_in_app": "Mostrar na aplicação",
       "view_help": "Consulte como mostrar algo",
       "request_feature": "Pedir uma funcionalidade que está desativada",
@@ -15014,6 +15123,23 @@
         "elapsed": "Tempo gasto a ouvir",
         "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente."
       }
+    },
+    "guidance": {
+      "title": "Instruções",
+      "editWho": "Instruções de “{name}”",
+      "words": "O que o Bragnan segue aqui",
+      "tooLong": "{count, number} caracteres: 4.000 no máximo.",
+      "model": "Modelo que responde",
+      "modelUsual": "Como em todo o lado",
+      "modelOff": "{model} já não pode ser usado aqui: o seu modelo habitual responde. Escolha outro ou remova-o.",
+      "files": "Ficheiros a consultar",
+      "tools": "O que faz sem",
+      "toolsAbout": "Ferramentas que não usa aqui, mesmo quando são permitidas noutro lugar. Nada escolhido aqui lhe dá mais do que tem.",
+      "save": "Guardar",
+      "chipOn": "O Bragnan segue as instruções deste tópico. Leia-as ou altere-as.",
+      "chipOff": "Diga como o Bragnan deve responder neste tópico, a partir de agora.",
+      "wordsAbout": "Pelas suas palavras. Aplicam-se a todos os pedidos deste tópico, depois das que deu para tudo. O que pede numa mensagem vem primeiro.",
+      "example": "Responder em inglês, em frases curtas. Os preços são sempre sem imposto."
     },
     "commands": {
       "label": "Comandos",
@@ -16545,6 +16671,7 @@
       "search_conversations": "Sök i tidigare konversationer",
       "find_requests": "Hitta tidigare förfrågningar",
       "rename_topic": "Byt namn på detta ämne",
+      "instruct_topic": "Skriv instruktionerna för ett ämne",
       "show_in_app": "Visa i appen",
       "view_help": "Slå upp hur du visar något",
       "request_feature": "Begär en funktion som är avstängd",
@@ -17363,6 +17490,23 @@
         "elapsed": "Tid som spenderats på att lyssna",
         "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen."
       }
+    },
+    "guidance": {
+      "title": "Instruktioner",
+      "editWho": "Instruktioner för ”{name}”",
+      "words": "Vad Bragnan följer här",
+      "tooLong": "{count, number} tecken: 4 000 som mest.",
+      "model": "Modell som svarar",
+      "modelUsual": "Som överallt annars",
+      "modelOff": "{model} kan inte längre användas här: din vanliga modell svarar. Välj en annan, eller ta bort den.",
+      "files": "Filer att hänvisa till",
+      "tools": "Vad den gör utan",
+      "toolsAbout": "Verktyg som den inte använder här, även när de är tillåtna på andra ställen. Inget som väljs här ger den mer än den har.",
+      "save": "Spara",
+      "chipOn": "Bragnan följer instruktionerna i detta ämne. Läs eller ändra dem.",
+      "chipOff": "Säg hur Bragnan måste svara i detta ämne, från och med nu.",
+      "wordsAbout": "Med egna ord. De gäller för varje förfrågan i detta ämne, efter dem du gav för allt. Det du ber om i ett meddelande kommer först.",
+      "example": "Svara på engelska, i korta meningar. Priser är alltid utan skatt."
     },
     "commands": {
       "label": "Kommandon",
@@ -18894,6 +19038,7 @@
       "search_conversations": "Søg i tidligere samtaler",
       "find_requests": "Find tidligere anmodninger",
       "rename_topic": "Omdøb dette emne",
+      "instruct_topic": "Skriv instruktionerne for et emne",
       "show_in_app": "Vis i appen",
       "view_help": "Slå op, hvordan du viser noget",
       "request_feature": "Anmod om en funktion, der er slået fra",
@@ -19712,6 +19857,23 @@
         "elapsed": "Tid brugt på at lytte",
         "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen."
       }
+    },
+    "guidance": {
+      "title": "Instruktioner",
+      "editWho": "Instruktioner for “{name}”",
+      "words": "Hvad Bragnan følger her",
+      "tooLong": "{count, number} tegn: 4.000 højst.",
+      "model": "Model, der svarer",
+      "modelUsual": "Som alle andre steder",
+      "modelOff": "{model} kan ikke længere bruges her: din sædvanlige model svarer. Vælg en anden, eller fjern den.",
+      "files": "Filer at henvise til",
+      "tools": "Hvad den gør uden",
+      "toolsAbout": "Værktøjer, den ikke bruger her, selv når de er tilladt andre steder. Intet valgt her giver den mere, end den har.",
+      "save": "Gem",
+      "chipOn": "Bragnan følger instruktioner i dette emne. Læs eller ændr dem.",
+      "chipOff": "Sig, hvordan Bragnan skal svare i dette emne, fra nu af.",
+      "wordsAbout": "Med dine egne ord. De gælder for hver anmodning i dette emne, efter dem, du har givet for alt. Det, du beder om i en besked, kommer først.",
+      "example": "Svar på engelsk i korte sætninger. Priser er altid uden moms."
     },
     "commands": {
       "label": "Kommandoer",
@@ -21243,6 +21405,7 @@
       "search_conversations": "Søke i tidligere samtaler",
       "find_requests": "Finn tidligere forespørsler",
       "rename_topic": "Gi nytt navn til dette emnet",
+      "instruct_topic": "Skriv instruksjonene for et emne",
       "show_in_app": "Vis i appen",
       "view_help": "Slå opp hvordan du viser noe",
       "request_feature": "Be om en funksjon som er av",
@@ -22061,6 +22224,23 @@
         "elapsed": "Tid brukt på lytting",
         "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen."
       }
+    },
+    "guidance": {
+      "title": "Instruksjoner",
+      "editWho": "Instruksjoner for «{name}»",
+      "words": "Det Bragnan følger her",
+      "tooLong": "{count, number} tegn: 4 000 maksimalt.",
+      "model": "Modell som svarer",
+      "modelUsual": "Som alle andre steder",
+      "modelOff": "{model} kan ikke lenger brukes her: den vanlige modellen din svarer. Velg en annen, eller fjern den.",
+      "files": "Filer å vise til",
+      "tools": "Hva den gjør uten",
+      "toolsAbout": "Verktøy den ikke bruker her, selv når de er tillatt andre steder. Ingenting valgt her gir den mer enn den har.",
+      "save": "Lagre",
+      "chipOn": "Bragnan følger instruksjonene i dette emnet. Les eller endre dem.",
+      "chipOff": "Si hvordan Bragnan må svare i dette emnet, fra nå av.",
+      "wordsAbout": "Med egne ord. De gjelder for hver forespørsel i dette emnet, etter dem du ga for alt. Det du ber om i en melding, kommer først.",
+      "example": "Svar på engelsk, i korte setninger. Priser er alltid uten skatt."
     },
     "commands": {
       "label": "Kommandoer",
@@ -23592,6 +23772,7 @@
       "search_conversations": "Hae aiempia keskusteluja",
       "find_requests": "Etsi menneitä pyyntöjä",
       "rename_topic": "Nimeä tämä aihe uudelleen",
+      "instruct_topic": "Kirjoita aiheen ohjeet",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
       "request_feature": "Pyydä ominaisuutta, joka on pois käytöstä",
@@ -24410,6 +24591,23 @@
         "elapsed": "Kuunteluaika",
         "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen."
       }
+    },
+    "guidance": {
+      "title": "Ohjeet",
+      "editWho": "”{name}”-ohjeet",
+      "words": "Mitä Bragnan noudattaa täällä",
+      "tooLong": "{count, number} merkkiä: enintään 4 000.",
+      "model": "Vastaava malli",
+      "modelUsual": "Kuten kaikkialla muuallakin",
+      "modelOff": "{model} ei ole enää käytettävissä täällä: tavallinen mallisi vastaa. Valitse toinen tai poista se.",
+      "files": "Viitattavat tiedostot",
+      "tools": "Mitä se tekee ilman",
+      "toolsAbout": "Työkalut, joita se ei käytä täällä, vaikka ne olisivat sallittuja muualla. Mikään tässä valittu ei anna sille enempää kuin sillä on.",
+      "save": "Tallenna",
+      "chipOn": "Bragnan noudattaa tämän aiheen ohjeita. Lue tai muuta niitä.",
+      "chipOff": "Kerro, miten Bragnanin on vastattava tässä aiheessa tästä eteenpäin.",
+      "wordsAbout": "Omin sanoin. Ne koskevat jokaista tämän aiheen pyyntöä kaikkea varten antamiesi ohjeiden jälkeen. Viestissä pyytämäsi tulee ensin.",
+      "example": "Vastaa englanniksi lyhyin lausein. Hinnat ovat aina ilman veroa."
     },
     "commands": {
       "label": "Komennot",
@@ -25941,6 +26139,7 @@
       "search_conversations": "搜索历史对话",
       "find_requests": "查找过去的请求",
       "rename_topic": "重命名此主题",
+      "instruct_topic": "编写主题的指令",
       "show_in_app": "在应用中显示",
       "view_help": "查找如何显示内容",
       "request_feature": "请求一个已关闭的功能",
@@ -26759,6 +26958,23 @@
         "elapsed": "已聆听时间",
         "nothing": "未听到任何内容。请检查麦克风并重试。"
       }
+    },
+    "guidance": {
+      "title": "指令",
+      "editWho": "“{name}”的指令",
+      "words": "Bragnan 在这里遵循的内容",
+      "tooLong": "{count, number} 个字符：最多 4,000 个。",
+      "model": "回答所用的模型",
+      "modelUsual": "与其他地方相同",
+      "modelOff": "{model} 已无法在此使用：您的常用模型会作答。请选择另一个模型，或将其移除。",
+      "files": "要引用的文件",
+      "tools": "不使用的工具",
+      "toolsAbout": "它在此处不使用的工具，即使它们在其他地方被允许使用。此处选择的任何内容都不会让它获得比现有更多的权限。",
+      "save": "保存",
+      "chipOn": "Bragnan 遵循此主题中的指令。阅读或更改它们。",
+      "chipOff": "说明 Bragnan 从此以后在此主题中必须如何回答。",
+      "wordsAbout": "用您自己的话。它们适用于此主题的每个请求，位于您为所有内容给出的指令之后。您在消息中提出的要求优先。",
+      "example": "用英语回答，句子简短。价格始终不含税。"
     },
     "commands": {
       "label": "命令",
@@ -28290,6 +28506,7 @@
       "search_conversations": "過去の会話を検索する",
       "find_requests": "過去のリクエストを検索する",
       "rename_topic": "このトピックの名前を変更します",
+      "instruct_topic": "トピックの指示を書く",
       "show_in_app": "アプリで表示する",
       "view_help": "何かを表示する方法を調べます",
       "request_feature": "オフになっている機能をリクエストする",
@@ -29108,6 +29325,23 @@
         "elapsed": "録音時間",
         "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。"
       }
+    },
+    "guidance": {
+      "title": "指示",
+      "editWho": "「{name}」の指示",
+      "words": "Bragnanがここで従うこと",
+      "tooLong": "{count, number}文字：最大4,000文字。",
+      "model": "回答するモデル",
+      "modelUsual": "他の場所と同じ",
+      "modelOff": "{model} はここではもう使えません。通常のモデルが応答します。別のモデルを選ぶか、削除してください。",
+      "files": "参照するファイル",
+      "tools": "使わないもの",
+      "toolsAbout": "ここでは使わないツールです。他の場所で許可されていても同様です。ここで選んだものによって、持っている以上の権限が与えられることはありません。",
+      "save": "保存",
+      "chipOn": "Bragnan はこのトピックの指示に従います。指示を読むか変更してください。",
+      "chipOff": "これからこのトピックで Bragnan がどう答えるべきかを指定します。",
+      "wordsAbout": "自分の言葉で。このトピックのすべてのリクエストに適用され、全体に与えた指示の後に続きます。メッセージで尋ねたことが優先されます。",
+      "example": "英語で短い文で回答してください。価格は常に税抜きです。"
     },
     "commands": {
       "label": "コマンド",
@@ -30639,6 +30873,7 @@
       "search_conversations": "과거 대화 검색",
       "find_requests": "이전 요청 찾기",
       "rename_topic": "이 주제 이름 바꾸기",
+      "instruct_topic": "주제 지침 작성",
       "show_in_app": "앱에서 보기",
       "view_help": "무언가를 표시하는 방법 찾기",
       "request_feature": "꺼진 기능 요청하기",
@@ -31457,6 +31692,23 @@
         "elapsed": "듣는 데 소요된 시간",
         "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요."
       }
+    },
+    "guidance": {
+      "title": "지침",
+      "editWho": "“{name}”의 지침",
+      "words": "Bragnan이 여기서 따르는 내용",
+      "tooLong": "{count, number}자: 최대 4,000자.",
+      "model": "답변하는 모델",
+      "modelUsual": "다른 곳과 동일",
+      "modelOff": "{model}은(는) 더 이상 여기에서 사용할 수 없습니다. 평소 모델이 대신 답합니다. 다른 모델을 선택하거나 제거하세요.",
+      "files": "참조할 파일",
+      "tools": "도구 없이 하는 일",
+      "toolsAbout": "다른 곳에서 허용되더라도 여기에서는 사용하지 않는 도구입니다. 여기에서 선택해도 가진 것보다 더 많은 권한이 생기지 않습니다.",
+      "save": "저장",
+      "chipOn": "Bragnan이 이 주제의 지침을 따릅니다. 읽거나 변경하세요.",
+      "chipOff": "이 주제에서 Bragnan이 앞으로 어떻게 답해야 하는지 말하세요.",
+      "wordsAbout": "직접 작성하세요. 모든 것에 대해 지정한 지침 다음으로 이 주제의 모든 요청에 적용됩니다. 메시지에서 요청한 내용이 우선합니다.",
+      "example": "영어로 짧은 문장으로 답변하세요. 가격은 항상 세금 별도입니다."
     },
     "commands": {
       "label": "명령어",
@@ -32988,6 +33240,7 @@
       "search_conversations": "البحث في المحادثات السابقة",
       "find_requests": "البحث عن الطلبات السابقة",
       "rename_topic": "إعادة تسمية هذا الموضوع",
+      "instruct_topic": "كتابة تعليمات موضوع",
       "show_in_app": "عرض في التطبيق",
       "view_help": "البحث عن كيفية عرض شيء ما",
       "request_feature": "طلب ميزة غير مفعلة",
@@ -33806,6 +34059,23 @@
         "elapsed": "الوقت المستغرق في الاستماع",
         "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى."
       }
+    },
+    "guidance": {
+      "title": "التعليمات",
+      "editWho": "تعليمات “{name}”",
+      "words": "ما يتبعه Bragnan هنا",
+      "tooLong": "{count, number} حرفًا: 4,000 كحد أقصى.",
+      "model": "النموذج الذي يجيب",
+      "modelUsual": "كما في كل مكان آخر",
+      "modelOff": "لم يعد بإمكان استخدام {model} هنا: نموذجك المعتاد يجيب. اختر نموذجًا آخر، أو أزله.",
+      "files": "الملفات المرجعية",
+      "tools": "ما يفعله بدونها",
+      "toolsAbout": "الأدوات التي لا يستخدمها هنا، حتى عندما تكون مسموحة في مكان آخر. لا شيء يُختار هنا يمنحه أكثر مما لديه.",
+      "save": "حفظ",
+      "chipOn": "يتبع Bragnan التعليمات في هذا الموضوع. اقرأها أو غيّرها.",
+      "chipOff": "قل كيف يجب أن يجيب Bragnan في هذا الموضوع، من الآن فصاعدًا.",
+      "wordsAbout": "بكلماتك الخاصة. تنطبق على كل طلب في هذا الموضوع، بعد تلك التي أعطيتها لكل شيء. ما تطلبه في رسالة يأتي أولًا.",
+      "example": "أجب بالإنجليزية، بجمل قصيرة. الأسعار دائمًا بدون ضريبة."
     },
     "commands": {
       "label": "الأوامر",
@@ -35337,6 +35607,7 @@
       "search_conversations": "पिछली बातचीत खोजें",
       "find_requests": "पिछले अनुरोध खोजें",
       "rename_topic": "इस विषय का नाम बदलें",
+      "instruct_topic": "विषय के निर्देश लिखें",
       "show_in_app": "ऐप में दिखाएं",
       "view_help": "कुछ दिखाने का तरीका देखें",
       "request_feature": "बंद सुविधा के लिए अनुरोध करें",
@@ -36155,6 +36426,23 @@
         "elapsed": "सुनने में बिताया गया समय",
         "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।"
       }
+    },
+    "guidance": {
+      "title": "निर्देश",
+      "editWho": "“{name}” के निर्देश",
+      "words": "Bragnan यहाँ किन बातों का पालन करता है",
+      "tooLong": "{count, number} अक्षर: अधिकतम 4,000।",
+      "model": "उत्तर देने वाला मॉडल",
+      "modelUsual": "हर जगह की तरह",
+      "modelOff": "{model} का अब यहाँ उपयोग नहीं किया जा सकता: आपका सामान्य मॉडल उत्तर देता है। कोई दूसरा चुनें, या इसे हटा दें।",
+      "files": "संदर्भित करने के लिए फ़ाइलें",
+      "tools": "इनके बिना यह क्या करता है",
+      "toolsAbout": "वे टूल्स जिनका यह यहाँ उपयोग नहीं करता, भले ही वे कहीं और अनुमत हों। यहाँ चुना गया कुछ भी इसे उससे अधिक नहीं देता जो इसके पास है।",
+      "save": "सहेजें",
+      "chipOn": "Bragnan इस विषय में निर्देशों का पालन करता है। उन्हें पढ़ें या बदलें।",
+      "chipOff": "बताएं कि अब से इस विषय में Bragnan को कैसे उत्तर देना चाहिए।",
+      "wordsAbout": "अपने शब्दों में। ये इस विषय के हर अनुरोध पर लागू होते हैं, उनके बाद जो आपने सब कुछ के लिए दिए हैं। संदेश में आप जो पूछते हैं वह पहले आता है।",
+      "example": "अंग्रेज़ी में, छोटे वाक्यों में उत्तर दें। कीमतें हमेशा कर के बिना होती हैं।"
     },
     "commands": {
       "label": "कमांड",
@@ -37686,6 +37974,7 @@
       "search_conversations": "Keçmiş söhbətləri axtar",
       "find_requests": "Keçmiş sorğuları tap",
       "rename_topic": "Bu mövzunu yenidən adlandır",
+      "instruct_topic": "Mövzunun təlimatlarını yazın",
       "show_in_app": "Tətbiqdə göstər",
       "view_help": "Bir şeyi necə göstərəcəyini öyrən",
       "request_feature": "Söndürülmüş bir funksiya istəyin",
@@ -38504,6 +38793,23 @@
         "elapsed": "Dinləməyə sərf olunan vaxt",
         "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin."
       }
+    },
+    "guidance": {
+      "title": "Təlimatlar",
+      "editWho": "“{name}” təlimatları",
+      "words": "Bragnan burada nəyə əməl edir",
+      "tooLong": "{count, number} simvol: ən çoxu 4.000.",
+      "model": "Cavab verən model",
+      "modelUsual": "Hər yerdə olduğu kimi",
+      "modelOff": "{model} burada artıq istifadə edilə bilməz: adi modeliniz cavab verir. Başqasını seçin və ya onu silin.",
+      "files": "İstinad ediləcək fayllar",
+      "tools": "Onsuz nə edir",
+      "toolsAbout": "Burada istifadə etmədiyi alətlər, hətta başqa yerdə icazə verilsə belə. Burada seçilən heç nə ona olduğundan çox vermir.",
+      "save": "Saxla",
+      "chipOn": "Bragnan bu mövzudakı təlimatlara əməl edir. Onları oxuyun və ya dəyişin.",
+      "chipOff": "Bragnanın bu mövzuda bundan sonra necə cavab verməli olduğunu deyin.",
+      "wordsAbout": "Öz sözlərinizlə. Onlar bu mövzunun hər sorğusuna, hər şey üçün verdiyiniz təlimatlardan sonra tətbiq olunur. Mesajda soruşduğunuz şey birinci gəlir.",
+      "example": "İngilis dilində, qısa cümlələrlə cavab ver. Qiymətlər həmişə vergisizdir."
     },
     "commands": {
       "label": "Əmrlər",
@@ -40035,6 +40341,7 @@
       "search_conversations": "Որոնել նախորդ զրույցները",
       "find_requests": "Գտնել անցյալի հարցումները",
       "rename_topic": "Վերանվանել այս թեման",
+      "instruct_topic": "Գրել թեմայի հրահանգները",
       "show_in_app": "Ցուցադրել հավելվածում",
       "view_help": "Փնտրել, թե ինչպես ցույց տալ ինչ-որ բան",
       "request_feature": "Խնդրել անջատված հնարավորություն",
@@ -40853,6 +41160,23 @@
         "elapsed": "Լսելու վրա ծախսված ժամանակ",
         "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։"
       }
+    },
+    "guidance": {
+      "title": "Հրահանգներ",
+      "editWho": "«{name}»-ի հրահանգները",
+      "words": "Ինչին է Bragnan-ը հետևում այստեղ",
+      "tooLong": "{count, number} նիշ։ Առավելագույնը՝ 4000։",
+      "model": "Մոդել, որը պատասխանում է",
+      "modelUsual": "Ինչպես մնացած բոլոր տեղերում",
+      "modelOff": "{model}-ն այլևս չի կարող օգտագործվել այստեղ։ Ձեր սովորական մոդելը պատասխանում է։ Ընտրեք մեկ ուրիշը կամ հեռացրեք այն։",
+      "files": "Ֆայլեր, որոնց պետք է հղում կատարվի",
+      "tools": "Ինչ է անում առանց դրանց",
+      "toolsAbout": "Գործիքներ, որոնք այստեղ չի օգտագործում, նույնիսկ երբ դրանք այլուր թույլատրված են։ Այստեղ ընտրված ոչինչ նրան ավելին չի տալիս, քան ունի։",
+      "save": "Պահել",
+      "chipOn": "Bragnan-ը հետևում է այս թեմայի հրահանգներին։ Կարդացեք կամ փոխեք դրանք։",
+      "chipOff": "Ասեք, թե ինչպես պետք է Bragnan-ը պատասխանի այս թեմայում այսուհետ։",
+      "wordsAbout": "Ձեր իսկ բառերով։ Դրանք կիրառվում են այս թեմայի յուրաքանչյուր հարցման համար՝ ամեն ինչի համար տրվածներից հետո։ Հաղորդագրության մեջ ձեր հարցումն առաջինն է։",
+      "example": "Պատասխանեք անգլերենով, կարճ նախադասություններով։ Գները միշտ առանց հարկի։"
     },
     "commands": {
       "label": "Հրամաններ",
@@ -42384,6 +42708,7 @@
       "search_conversations": "წარსული საუბრების ძიება",
       "find_requests": "წარსული მოთხოვნების ძიება",
       "rename_topic": "გადაარქვით ამ თემას",
+      "instruct_topic": "თემის ინსტრუქციების დაწერა",
       "show_in_app": "აპში ჩვენება",
       "view_help": "ნახეთ, როგორ აჩვენოთ რამე",
       "request_feature": "მოითხოვეთ გამორთული ფუნქცია",
@@ -43202,6 +43527,23 @@
         "elapsed": "მოსმენაზე დახარჯული დრო",
         "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა."
       }
+    },
+    "guidance": {
+      "title": "ინსტრუქციები",
+      "editWho": "„{name}“-ის ინსტრუქციები",
+      "words": "რას მიჰყვება Bragnan აქ",
+      "tooLong": "{count, number} სიმბოლო: მაქსიმუმ 4000.",
+      "model": "მოდელი, რომელიც პასუხობს",
+      "modelUsual": "როგორც ყველგან",
+      "modelOff": "{model} აქ ვეღარ გამოიყენება: თქვენი ჩვეულებრივი მოდელი პასუხობს. აირჩიეთ სხვა, ან წაშალეთ იგი.",
+      "files": "ფაილები, რომლებზეც უნდა მიუთითოს",
+      "tools": "რას აკეთებს მათ გარეშე",
+      "toolsAbout": "ხელსაწყოები, რომლებსაც აქ არ იყენებს, თუნდაც სხვაგან დაშვებული იყოს. აქ არჩეული არაფერი აძლევს მას იმაზე მეტს, რაც აქვს.",
+      "save": "შენახვა",
+      "chipOn": "Bragnan მიჰყვება ამ თემის ინსტრუქციებს. წაიკითხეთ ან შეცვალეთ ისინი.",
+      "chipOff": "თქვით, როგორ უნდა უპასუხოს Bragnan-მა ამ თემში ამიერიდან.",
+      "wordsAbout": "თქვენივე სიტყვებით. ისინი ვრცელდება ამ თემის ყველა მოთხოვნაზე, ყველაფრისთვის მოცემული თქვენი ინსტრუქციების შემდეგ. შეტყობინებაში ნათქვამი უპირველესია.",
+      "example": "უპასუხე ინგლისურად, მოკლე წინადადებებით. ფასები ყოველთვის გადასახადის გარეშეა."
     },
     "commands": {
       "label": "ბრძანებები",
@@ -44733,6 +45075,7 @@
       "search_conversations": "Geçmiş konuşmaları ara",
       "find_requests": "Geçmiş istekleri bul",
       "rename_topic": "Bu konuyu yeniden adlandır",
+      "instruct_topic": "Bir konunun talimatlarını yazın",
       "show_in_app": "Uygulamada göster",
       "view_help": "Bir şeyin nasıl gösterileceğine bak",
       "request_feature": "Kapalı bir özellik iste",
@@ -45551,6 +45894,23 @@
         "elapsed": "Dinleme süresi",
         "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin."
       }
+    },
+    "guidance": {
+      "title": "Talimatlar",
+      "editWho": "“{name}” talimatları",
+      "words": "Bragnan'ın burada izledikleri",
+      "tooLong": "{count, number} karakter: en fazla 4.000.",
+      "model": "Yanıtlayan model",
+      "modelUsual": "Her yerdeki gibi",
+      "modelOff": "{model} artık burada kullanılamaz: her zamanki modeliniz yanıt verir. Başka bir tane seçin veya kaldırın.",
+      "files": "Başvurulacak dosyalar",
+      "tools": "Araçsız ne yapar",
+      "toolsAbout": "Başka yerlerde izin verilse bile burada kullanmadığı araçlar. Burada seçilen hiçbir şey ona sahip olduğundan fazlasını vermez.",
+      "save": "Kaydet",
+      "chipOn": "Bragnan bu konudaki talimatları izler. Okuyun veya değiştirin.",
+      "chipOff": "Bragnan'ın bu konuda bundan sonra nasıl yanıt vermesi gerektiğini söyleyin.",
+      "wordsAbout": "Kendi kelimelerinizle. Bu konunun her isteğine, her şey için verdiğiniz talimatlardan sonra uygulanır. Bir mesajda sorduğunuz şey önce gelir.",
+      "example": "İngilizce, kısa cümlelerle yanıtlayın. Fiyatlar her zaman vergisizdir."
     },
     "commands": {
       "label": "Komutlar",
@@ -47082,6 +47442,7 @@
       "search_conversations": "Искать прошлые диалоги",
       "find_requests": "Найти прошлые запросы",
       "rename_topic": "Переименовать эту тему",
+      "instruct_topic": "Написать инструкции темы",
       "show_in_app": "Показать в приложении",
       "view_help": "Узнать, как показать что-то",
       "request_feature": "Запросить отключённую функцию",
@@ -47900,6 +48261,23 @@
         "elapsed": "Время прослушивания",
         "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова."
       }
+    },
+    "guidance": {
+      "title": "Инструкции",
+      "editWho": "Инструкции «{name}»",
+      "words": "Чему Bragnan следует здесь",
+      "tooLong": "{count, number} символов: не более 4 000.",
+      "model": "Модель, которая отвечает",
+      "modelUsual": "Как везде",
+      "modelOff": "{model} больше нельзя использовать здесь: отвечает ваша обычная модель. Выберите другую или удалите её.",
+      "files": "Файлы, на которые ссылаться",
+      "tools": "Что он делает без инструментов",
+      "toolsAbout": "Инструменты, которые он здесь не использует, даже если они разрешены в других местах. Ничто выбранное здесь не даёт ему больше, чем у него есть.",
+      "save": "Сохранить",
+      "chipOn": "Bragnan следует инструкциям в этой теме. Прочитайте или измените их.",
+      "chipOff": "Скажите, как Bragnan должен отвечать в этой теме с этого момента.",
+      "wordsAbout": "Своими словами. Они применяются к каждому запросу этой темы после тех, что вы задали для всего. То, что вы просите в сообщении, важнее.",
+      "example": "Отвечайте по-английски, короткими предложениями. Цены всегда без налога."
     },
     "commands": {
       "label": "Команды",
@@ -49431,6 +49809,7 @@
       "search_conversations": "Шукати минулі розмови",
       "find_requests": "Знайти минулі запити",
       "rename_topic": "Перейменувати цю тему",
+      "instruct_topic": "Написати інструкції теми",
       "show_in_app": "Показати в застосунку",
       "view_help": "Дізнатися, як показати щось",
       "request_feature": "Запитати функцію, яка вимкнена",
@@ -50249,6 +50628,23 @@
         "elapsed": "Час прослуховування",
         "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз."
       }
+    },
+    "guidance": {
+      "title": "Інструкції",
+      "editWho": "Інструкції «{name}»",
+      "words": "Чого Bragnan дотримується тут",
+      "tooLong": "{count, number} символів: щонайбільше 4 000.",
+      "model": "Модель, що відповідає",
+      "modelUsual": "Як і всюди",
+      "modelOff": "{model} більше не можна використовувати тут: ваша звичайна модель відповідає. Виберіть іншу або видаліть її.",
+      "files": "Файли, на які посилатися",
+      "tools": "Що він робить без них",
+      "toolsAbout": "Інструменти, які він тут не використовує, навіть коли вони дозволені в інших місцях. Ніщо з вибраного тут не дає йому більше, ніж він має.",
+      "save": "Зберегти",
+      "chipOn": "Bragnan дотримується інструкцій у цій темі. Прочитати або змінити їх.",
+      "chipOff": "Скажіть, як Bragnan має відповідати в цій темі відтепер.",
+      "wordsAbout": "Своїми словами. Вони застосовуються до кожного запиту цієї теми після тих, що ви дали для всього. Те, що ви просите в повідомленні, має пріоритет.",
+      "example": "Відповідайте англійською, короткими реченнями. Ціни завжди без податку."
     },
     "commands": {
       "label": "Команди",

@@ -44,6 +44,7 @@ export const TOOL_GROUPS = {
     "find_requests",
     "delete_requests",
     "rename_topic",
+    "instruct_topic",
   ],
   tasks: [
     "list_tasks",

@@ -137,7 +137,7 @@ export interface ComposerProps {
   /** A request is on screen: the next message goes on with it, unless it is sent as a new topic. */
   onTopic?: boolean;
   /** The topic the message goes on with (its card was opened), and the way out of it. */
-  topic?: { title: string; onLeave: () => void } | null;
+  topic?: { id: string; title: string; onLeave: () => void } | null;
   /** The conversation on screen is private: what follows is too, until the person leaves it. */
   secret?: { how: Private; onLeave: () => void; onDelete: () => void } | null;
   /** Above the box, in the bar that stays at the bottom. */
@@ -763,7 +763,7 @@ export function Composer({
               secret && !newTopic && <PrivateChip {...secret} />
             )}
             {topic && !newTopic && !busy && !editing && (
-              <TopicChip title={topic.title} onLeave={topic.onLeave} />
+              <TopicChip id={topic.id} title={topic.title} onLeave={topic.onLeave} />
             )}
             {newTopic && onTopic && !editing && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}

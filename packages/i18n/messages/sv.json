@@ -2037,7 +2037,9 @@
       "browser_file": "Den här filen är tom eller kom inte fram hel. Välj den igen.",
       "browser_too_large": "Filerna som ges till en webbläsare får tillsammans ta högst {$browserFilesGb} GB.",
       "browser_no_room": "Den här servern har inte plats kvar för den här filen. Frigör lite utrymme och försök sedan igen.",
-      "browser_over": "Sidan ber inte längre om en fil. Tryck på dess knapp igen."
+      "browser_over": "Sidan ber inte längre om en fil. Tryck på dess knapp igen.",
+      "not_of_the_space": "Välj filer från detta utrymme: alla dess medlemmar måste kunna öppna dem.",
+      "not_here": "Ett delat utrymme har ingen egen modell."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -2391,7 +2393,8 @@
     "chosen": "Modell vald av dig: {model} · {when}",
     "chosenFor": {
       "message": "endast detta meddelande",
-      "kept": "varje meddelande"
+      "kept": "varje meddelande",
+      "topic": "varje förfrågan i detta ämne"
     },
     "writesCode": "Flyttad till prestandamodellen {model} för att skriva kod",
     "codeHelper": "En hjälpare skrev kod på prestandamodellen {model}",
@@ -3005,6 +3008,8 @@
       "mergeInto": "Slå ihop med",
       "merge": "Slå ihop",
       "pinnedInfo": "Den ligger kvar högst upp bland dina ämnen.",
+      "guided": "Instruktioner",
+      "guidedInfo": "Bragnan följer instruktioner, en modell, filer eller ett eget val av verktyg i detta ämne. Öppna det för att läsa dem.",
       "splitNeeds": "Markera minst ett meddelande och skriv en titel.",
       "mergeNeeds": "Välj det andra ämnet först."
     },
@@ -3323,6 +3328,47 @@
       "removeConfirm": "Ta bort ”{title}” och dess tidigare versioner? Ingen i rummet kommer att hitta det längre.",
       "removed": "Borttagen från kunskapsbasen."
     }
+  },
+  "guidance": {
+    "title": "Instruktioner",
+    "none": {
+      "topic": "Bragnan svarar här som överallt annars.",
+      "space": "Varje medlems Bragnan svarar här som överallt annars."
+    },
+    "facts": {
+      "model": "svarar med {model}",
+      "files": "{count, plural, one {# fil} other {# filer}}",
+      "tools": "{count, plural, one {utan # verktyg} other {utan # verktyg}}"
+    },
+    "write": "Skriv dem",
+    "edit": "Ändra",
+    "editWho": "Instruktioner för ”{name}”",
+    "words": "Vad Bragnan följer här",
+    "wordsAbout": {
+      "topic": "Med egna ord. De gäller för varje förfrågan i detta ämne, efter dem du gav för allt. Det du ber om i ett meddelande kommer först.",
+      "space": "För varje medlems Bragnan, när medlemmen arbetar i detta utrymme eller skriver i dess grupper. De säger hur den ska svara: de får den aldrig att skicka, köpa eller radera något, och varje medlems egna önskemål kommer först."
+    },
+    "example": {
+      "topic": "Svara på engelska, i korta meningar. Priser är alltid utan skatt.",
+      "space": "Vi säger ”du” artigt till kunder. Citera sidan i manualen som du använde."
+    },
+    "tooLong": "{count, number} tecken: {$guidanceWords} som mest.",
+    "model": "Modell som svarar",
+    "modelAbout": "Endast för detta ämne. En modell som du väljer för ett meddelande vinner fortfarande.",
+    "modelUsual": "Som överallt annars",
+    "modelNone": "Ingen modell kan väljas. En administratör bestämmer vem som får välja en.",
+    "modelOff": "{model} kan inte längre användas här: din vanliga modell svarar. Välj en annan, eller ta bort den.",
+    "files": "Filer att hänvisa till",
+    "filesAbout": "Bragnan läser dem när en förfrågan handlar om dem. Högst {$guidanceFiles}.",
+    "filesAboutSpace": "Filer i detta utrymme, som alla dess medlemmar kan öppna. Högst {$guidanceFiles}.",
+    "filesPick": "Sök bland dina filer",
+    "filesNone": "Ingen fil med detta namn.",
+    "tools": "Vad den gör utan",
+    "toolsAbout": "Verktyg som den inte använder här, även när de är tillåtna på andra ställen. Inget som väljs här ger den mer än den har.",
+    "toolsPick": "Sök ett verktyg",
+    "save": "Spara",
+    "chipOn": "Bragnan följer instruktionerna i detta ämne. Läs eller ändra dem.",
+    "chipOff": "Säg hur Bragnan måste svara i detta ämne, från och med nu."
   },
   "corrections": {
     "title": "Lärande av dina rättelser",
@@ -12036,6 +12082,7 @@
       "vault_update": "Ändrade ett valvobjekt",
       "vault_update_fields": "Ändrade fälten i ett valvobjekt",
       "workspace_create": "Skapade en arbetsyta",
+      "workspace_guidance": "Ändrade instruktionerna för ett utrymme",
       "workspace_member_left": "Lämnade en arbetsyta",
       "workspace_member_removed": "Tog bort en medlem från en arbetsyta",
       "workspace_member_role": "Ändrade en medlems roll",
@@ -12835,6 +12882,7 @@
       "search_conversations": "Sök i tidigare konversationer",
       "find_requests": "Hitta tidigare förfrågningar",
       "rename_topic": "Byt namn på detta ämne",
+      "instruct_topic": "Skriv instruktionerna för ett ämne",
       "show_in_app": "Visa i appen",
       "view_help": "Slå upp hur du visar något",
       "request_feature": "Begär en funktion som är avstängd",
@@ -13012,6 +13060,7 @@
       "search_conversations": "Hittar vad som sades i dina tidigare konversationer, efter ord eller efter mening.",
       "find_requests": "Hittar vilka av dina tidigare förfrågningar som passar det du beskriver.",
       "rename_topic": "Ger det ämne du pratar om en annan titel.",
+      "instruct_topic": "Skriver ner hur den måste arbeta i detta ämne från och med nu, när du samtycker.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
       "request_feature": "Ber om en funktion som är avstängd eller inte inställd när din förfrågan behöver den, alltid med ditt godkännande.",
@@ -13189,6 +13238,7 @@
       "search_conversations": "Söker i dina tidigare konversationer, vad du skrev och vad det svarade, efter ord och efter mening. Den läser korta utdrag med datum, endast från dina egna konversationer.",
       "find_requests": "Söker igenom dina tidigare förfrågningar, efter orden du skrev, dess svar och deras innebörd, och ger deras titel, datum och ett kort utdrag. Den läser bara dina egna förfrågningar, aldrig privata eller andras, och ändrar ingenting.",
       "rename_topic": "Ändrar titeln på ämnet för din konversation, den på dess kort och i historiken, när du ber om det. Det ändrar inget annat, och du kan själv byta namn på ämnet i Minne.",
+      "instruct_topic": "När du säger hur den måste arbeta i ett ämne från och med nu (”här, svara alltid på engelska”), skriver den det i instruktionerna för det ämnet, som den sedan följer i varje förfrågan där. Den visar alltid texten för dig först och väntar på ditt svar. Den ändrar aldrig modellen, filerna eller verktygen för ämnet, inte heller instruktionerna för ett delat utrymme. Du läser och ändrar dem i Minne, under Ämnen.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
       "request_feature": "När din förfrågan behöver något som är avstängt eller inte inställt här (köra kod, internetåtkomst för program, webbläsaren, appar i Rust, verkstaden, webbsökning, röst, en chattapp, ett vetenskapsset), ber den om det istället för att ge upp. Du godkänner varje gång. Om du är administratör, aktiverar godkännandet en funktion i kodsandlådan för alla på denna Bragnan; för de andra ger den dig länken till deras skärm. Om du inte är det, får dina administratörer förfrågan med den visade anledningen och bestämmer. Den kan aldrig slå på något av sig själv.",
@@ -16494,6 +16544,10 @@
       "keep": "Det läggs till dina minnen, med orden ovan. Du kan ta tillbaka det i {$foundUndoDays} dagar.",
       "drop": "Det minns inte, och du tillfrågas inte igen.",
       "undo": "Bragnan glömmer det och lär sig det inte igen. Om det hade tagit platsen för ett annat minne kommer det tillbaka."
+    },
+    "guidance": {
+      "topic": "Vad Bragnan följer i varje förfrågan i detta ämne: hur den ska svara, vilken modell, vilka filer och vad den gör utan.",
+      "space": "Vad varje medlems Bragnan följer när medlemmen arbetar i detta utrymme. Endast dess ägare och administratörer ändrar det."
     },
     "tidy": {
       "look": "Letar efter minnen som säger samma sak, eller som är avslutade, och föreslår vad som ska göras. Inget ändras förrän du svarar.",
