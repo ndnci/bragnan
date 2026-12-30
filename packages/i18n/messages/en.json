@@ -267,6 +267,10 @@
       "name": "Go on with a topic",
       "about": "Opens your requests, to take one of them up again."
     },
+    "plain": {
+      "name": "Without my usual options",
+      "about": "This message goes with nothing of what your requests usually start with."
+    },
     "budget": {
       "about": "The most this request may spend, and how long it may work."
     },
@@ -3760,6 +3764,26 @@
     "times": "{count, plural, one {Once per request} other {Up to # times per request}}",
     "capped": "An administrator allows {count, plural, one {it once} other {# times}} at most.",
     "forbidden": "An administrator decided that a request always waits at a limit."
+  },
+  "usual": {
+    "title": "What every request starts with",
+    "about": "Choose once what you would tick each time. The message box shows it before you send, and you can take it away for one message. Chat apps, commands by email and the terminal follow it too.",
+    "thinking": "Thinking",
+    "research": "Deep research",
+    "check": "Check before answering",
+    "limits": "Budget and time",
+    "noLimits": "None of their own: those of the instance apply.",
+    "change": "Change",
+    "changeLimits": "Change the budget and the time of every request",
+    "limitsTitle": "Budget and time of every request",
+    "limitsHelp": "What each new request may spend, and how long it may work. It pauses at either limit with what it found, and you can give it more. It never goes beyond the limits of your role and of the instance.",
+    "researchCost": "Even a small question becomes a long search: every answer takes much longer and costs much more. The budget and the time below can hold it back.",
+    "keep": "Keep for the next ones",
+    "keepHint": "Every new request starts with these options, until you change them.",
+    "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+    "keepNone": "Start with no option",
+    "keepNoneHint": "The next requests are given nothing by default any more.",
+    "kept": "Kept for the next requests"
   },
   "automationCare": {
     "title": "Automations that improve",
