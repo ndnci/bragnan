@@ -90,7 +90,7 @@ import { goGuide, places as guided } from "@/ui/guideSteps";
 import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
-import { AboveKeyboard, Button, Note, Notice } from "@/ui/kit";
+import { AboveKeyboard, Button, IconButton, Note, Notice } from "@/ui/kit";
 import { PageArrows } from "@/ui/PageArrows";
 import { usePages } from "@/ui/usePages";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
@@ -107,6 +107,7 @@ import { useVoiceChoices, VoiceFirst } from "@/ui/VoiceFirst";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
 import { Text, TextInput } from "@/ui/Text";
+import { usePagesHere } from "@/pages";
 import { WakeChip } from "@/ui/wake/WakeChip";
 import { setWake, useWake } from "@/wake";
 
@@ -815,13 +816,15 @@ export default function Chat() {
   const action = useProjected(last?.view, preview && sphere && !reading && !isTight(screen), projection);
   /** The way out of the demo: the sphere is beside it once they talk, under it at rest and with a hologram. */
   const [leaveWidth, setLeaveWidth] = useState(0);
+  const pagesHere = usePagesHere();
+  const tg = useTranslations("shared.pages");
   const beside =
     reading || (turns.length > 0 && !action && window.width / 2 + 60 < window.width - 12 - leaveWidth);
   const top = beside ? insets.top : under;
   const aside = {
     top: top + (ASIDE.line - ASIDE_LINE) / 2,
     start: sphere ? ASIDE.edge + ASIDE.size + 14 : ASIDE.edge,
-    end: demo ? leaveWidth + 24 : ASIDE.edge,
+    end: (demo ? leaveWidth + 24 : ASIDE.edge) + (pagesHere ? 44 : 0),
   };
   const places = placesOf({ ...screen, top }, turns.length > 0, action !== undefined, {
     offering: !!demo,
@@ -1247,6 +1250,12 @@ export default function Chat() {
           onLayout={(e) => setLeaveWidth(e.nativeEvent.layout.width)}
         >
           <LeaveDemo />
+        </View>
+      )}
+      {pagesHere && (
+        // The other side of the home screen (ADR-0260), where the web has its button too.
+        <View style={[styles.leave, { top: insets.top, end: demo ? leaveWidth + 20 : 12 }]}>
+          <IconButton icon="pages" tone="accent" label={tg("open")} onPress={() => router.push("/pages")} />
         </View>
       )}
     </View>

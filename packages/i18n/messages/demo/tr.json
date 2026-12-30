@@ -133,5 +133,11 @@
     "novel": "Deniz kenarında kısa bir roman",
     "essay": "Yürüyüş üzerine bir deneme",
     "letters": "Nora'nın önerdiği mektuplar"
+  },
+  "pages": {
+    "day": "Günüm",
+    "house": "Ev onarımları",
+    "ask": "Sormak",
+    "question": "Oluklar çatıyla birlikte mi geliyor? Peki eski kiremitleri kim götürüyor?"
   }
 }

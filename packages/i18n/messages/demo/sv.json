@@ -133,5 +133,11 @@
     "novel": "En kort roman vid havet",
     "essay": "En essä om promenader",
     "letters": "Breven som Nora föreslog"
+  },
+  "pages": {
+    "day": "Min dag",
+    "house": "Husreparationer",
+    "ask": "Att fråga",
+    "question": "Följer hängrännorna med taket? Och vem tar bort de gamla takpannorna?"
   }
 }

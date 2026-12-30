@@ -133,5 +133,11 @@
     "novel": "Una novela corta junto al mar",
     "essay": "Un ensayo sobre caminar",
     "letters": "Las cartas que sugirió Nora"
+  },
+  "pages": {
+    "day": "Mi día",
+    "house": "Reparaciones de la casa",
+    "ask": "Preguntar",
+    "question": "¿Las canaletas vienen con el techo? ¿Y quién se lleva las tejas viejas?"
   }
 }

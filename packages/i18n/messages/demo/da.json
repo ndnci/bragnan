@@ -133,5 +133,11 @@
     "novel": "En kort roman ved havet",
     "essay": "Et essay om at gå",
     "letters": "Brevene Nora foreslog"
+  },
+  "pages": {
+    "day": "Min dag",
+    "house": "Husreparationer",
+    "ask": "At spørge",
+    "question": "Følger tagrenderne med taget? Og hvem fjerner de gamle tagsten?"
   }
 }

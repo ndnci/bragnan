@@ -43,6 +43,14 @@ Nothing yet.
 - **Keep several**, with a name each, and go from one to the other. Two that would be the same are never kept twice. A phone has choices of its own.
 - Those who run an instance make the one everybody starts with, in the same editor.
 
+### Pages
+- **Pages of your own**, on the other side of the home screen: put on them what you want to see at a glance, such as your day, your tasks, your messages, a table, an
+  app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
+  ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
+- **All your pages at once**, as cards with a small picture of each, and a search.
+- **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
+- On your phone too, in the app and in the browser, and in the terminal with `bragnan pages`.
+
 ### What waits for you
 - **An automation that waits for you says its name**, what it stopped before, and opens the right request. It said "Your approval is needed", with a link to the home
   page.

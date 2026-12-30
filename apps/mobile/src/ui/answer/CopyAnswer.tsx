@@ -5,10 +5,12 @@ import * as Clipboard from "expo-clipboard";
 import { captureRef } from "react-native-view-shot";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
+import { usePagesHere } from "@/pages";
 import { useApi } from "@/state";
 import { sharePicture } from "@/native";
 import { MenuSheet } from "../AnswerMenu";
 import { Icon } from "../icons";
+import { PinOnPage } from "../pages/PinOnPage";
 import { useTheme } from "../theme";
 import { Text } from "@/ui/Text";
 
@@ -23,11 +25,14 @@ export function CopyAnswer({
   sheet: () => HostInstance | null | undefined;
 }) {
   const t = useTranslations("shared.reading");
+  const tg = useTranslations("shared.pages.pin");
   const theme = useTheme();
   const api = useApi();
   const [copied, setCopied] = useState<"text" | "picture" | null>(null);
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
+  const pages = usePagesHere();
+  const [pinning, setPinning] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -104,12 +109,17 @@ export function CopyAnswer({
               { value: "text", icon: "text", name: t("text") },
               { value: "picture", icon: "picture", name: t("picture") },
               { value: "save", icon: "download", name: t("save") },
+              ...(pages ? [{ value: "pin" as const, icon: "pin" as const, name: tg("menu") }] : []),
             ],
           },
         ]}
         onClose={() => setOpen(false)}
-        onPick={(what) => void (what === "text" ? words() : what === "picture" ? picture() : give())}
+        onPick={(what) => {
+          if (what === "pin") setPinning(true);
+          else void (what === "text" ? words() : what === "picture" ? picture() : give());
+        }}
       />
+      {pinning && <PinOnPage runId={id} text={text} onClose={() => setPinning(false)} />}
     </View>
   );
 }

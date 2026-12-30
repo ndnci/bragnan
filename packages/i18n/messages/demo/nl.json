@@ -133,5 +133,11 @@
     "novel": "Een korte roman aan zee",
     "essay": "Een essay over wandelen",
     "letters": "De brieven die Nora voorstelde"
+  },
+  "pages": {
+    "day": "Mijn dag",
+    "house": "Huisreparaties",
+    "ask": "Vragen",
+    "question": "Horen de dakgoten bij het dak? En wie voert de oude dakpannen af?"
   }
 }

@@ -133,5 +133,11 @@
     "novel": "Ein kurzer Roman am Meer",
     "essay": "Ein Essay über das Gehen",
     "letters": "Die Briefe, die Nora vorgeschlagen hat"
+  },
+  "pages": {
+    "day": "Mein Tag",
+    "house": "Hausreparaturen",
+    "ask": "Fragen",
+    "question": "Gehören die Dachrinnen zum Dach dazu? Und wer entsorgt die alten Ziegel?"
   }
 }

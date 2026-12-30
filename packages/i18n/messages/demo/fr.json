@@ -133,5 +133,11 @@
     "novel": "Un court roman au bord de la mer",
     "essay": "Un essai sur la marche",
     "letters": "Les lettres conseillées par Nora"
+  },
+  "pages": {
+    "day": "Ma journée",
+    "house": "Réparations de la maison",
+    "ask": "Demander",
+    "question": "Les gouttières sont-elles fournies avec le toit ? Et qui emporte les vieilles tuiles ?"
   }
 }

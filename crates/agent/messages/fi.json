@@ -371,5 +371,9 @@
   "created_a_contact_card": "Yhteystietokortti luotu.",
   "changed_a_contact_card": "Yhteystietokorttia muutettu.",
   "removed_the_instructions_of": "Ohjeet ”{title}” poistettu.",
-  "wrote_the_instructions_of": "Ohjeet ”{title}” kirjoitettu."
+  "wrote_the_instructions_of": "Ohjeet ”{title}” kirjoitettu.",
+  "looked_at_the_page": "Sivua ”{page}” katsottu.",
+  "looked_at_page_s": "{n} sivua katsottu.",
+  "made_the_page": "Sivu ”{page}” tehty.",
+  "changed_the_page": "Sivua ”{page}” muutettu."
 }

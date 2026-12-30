@@ -1951,6 +1951,7 @@
       "mismatch": "Cela ne correspond pas.",
       "count": "Nombre d’éléments incorrect.",
       "taken": "Ce nom est déjà utilisé.",
+      "exists": "Il est déjà là.",
       "folder_kept": "Ce dossier est déjà tenu à jour.",
       "folders_full": "Vous tenez déjà {$keptFolders} dossiers à jour. Supprimez-en d’abord un.",
       "not_member": "Cette personne n’est pas membre de l’espace.",
@@ -13012,7 +13013,8 @@
       "workshop": "Atelier",
       "apps": "Écriture d’apps",
       "general": "Général",
-      "installed": "Apps installées"
+      "installed": "Apps installées",
+      "pages": "Pages"
     },
     "names": {
       "addresses_create": "Créer une adresse",
@@ -13190,7 +13192,9 @@
       "computer_code": "Confier un travail à un agent de code sur mon ordinateur",
       "import_propose": "Proposer de le faire dans Bragnan",
       "copy_data": "Copier des données dans une table",
-      "list_data_copies": "Voir les copies de données"
+      "list_data_copies": "Voir les copies de données",
+      "list_pages": "Consulter les pages",
+      "change_page": "Créer ou modifier une page"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -13368,7 +13372,9 @@
       "computer_code": "Fait travailler sur un projet un agent de code que vous avez installé sur votre ordinateur.",
       "import_propose": "Affiche des cartes de ce que Bragnan pourrait faire lui-même à la place des services que l’autre assistant utilisait.",
       "copy_data": "Copie ce que contient un service connecté dans l’une de vos tables, en arrière-plan.",
-      "list_data_copies": "Lit où se trouvent les copies de vos services connectés, et pourquoi l’une est bloquée."
+      "list_data_copies": "Lit où se trouvent les copies de vos services connectés, et pourquoi l’une est bloquée.",
+      "list_pages": "Lit la liste de vos pages et ce que contient l’une d’elles.",
+      "change_page": "Crée une page pour vous, ou ajoute, modifie et retire ce qui s’y trouve."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -13546,7 +13552,9 @@
       "computer_code": "Confie un travail à un agent de code que vous avez installé sur votre ordinateur et auquel vous êtes connecté, comme Claude Code ou Codex, dans un dossier que vous laissez Bragnan modifier. Il y travaille seul, {$codingAgentMinutes} minutes au maximum, puis Bragnan lit ce qu’il répond. On vous demande à chaque fois, sur l’ordinateur ou dans Bragnan, sauf si vous avez choisi autrement pour cet agent ; après avoir lu quelque chose qui vient de l’extérieur, on vous demande toujours. L’ordinateur vous redemande avant une commande, ou avant que l’agent sorte de son dossier. Un agent de code a les mêmes droits que vous sur cet ordinateur : rien ne retient celui qui ne demande pas. Ce qu’il utilise est compté sur votre propre compte chez son éditeur.",
       "import_propose": "Affiche, sur l’écran de l’import, des cartes de ce que Bragnan pourrait faire lui-même à la place d’un service extérieur ou d’un programme de l’autre assistant, chacune avec une case. Il écrit ensuite sur chaque carte cochée ce que c’est devenu. Rien n’est fait avant que vous cochiez, et rien n’est modifié ni supprimé dans l’autre service. Il n’est là que dans la conversation qui s’occupe de cet import.",
       "copy_data": "Copie toute une liste d’un service que vous avez connecté dans APIs, comme une base de données Notion ou une table Airtable, dans l’une de vos tables. Il lit la première page avant de commencer, puis ce serveur continue en arrière-plan, assez lentement pour le service. Après une erreur, il reprend à partir de la dernière ligne, et aucune ligne n’est ajoutée deux fois. C’est une seule copie : les modifications ultérieures dans le service ne sont pas reprises. Rien n’est écrit ni supprimé dans le service, et votre clé ne va nulle part ailleurs. Dans un espace partagé, les autres voient les lignes.",
-      "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien."
+      "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
+      "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque tuile : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne modifie rien et ne voit jamais les pages de quelqu’un d’autre.",
+      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, et ajoute, modifie ou retire ses tuiles, lorsque vous le demandez. Une note ou une réponse épinglée qu’il retire est perdue définitivement. Il ne supprime jamais une page : vous le faites sur l’écran de vos pages. Il ne peut y montrer rien que vous ne pourriez ouvrir vous-même."
     }
   },
   "notFound": {
@@ -14699,6 +14707,12 @@
         "about": "Chacun crée ses propres tableaux (candidatures, stocks, contacts…), avec les colonnes de son choix. Son assistant et ses automatisations les remplissent et comptent ce qu’il y a dedans. Les désactiver ne supprime rien.",
         "value_on": "Activé : chacun a Tableaux dans le menu",
         "value_off": "Désactivé : les tableaux sont gardés, et personne ne les ouvre"
+      },
+      "feature_pages": {
+        "name": "Pages",
+        "about": "Les gens organisent leurs propres écrans avec ce qu’ils veulent voir ensemble : réponses, tableaux, apps, notes, leur calendrier et leurs tâches. Un bouton en haut retourne Bragnan pour les afficher. Le désactiver ne supprime rien.",
+        "value_on": "Activé : tout le monde peut créer des pages",
+        "value_off": "Désactivé : les pages sont conservées, et personne ne les ouvre"
       },
       "feature_tasks_alone": {
         "name": "Tâches réalisées seules",
@@ -16568,6 +16582,16 @@
       "title": "Supprimer « {name} » ?",
       "what": "Cette disposition est perdue. Si c’est celle de votre écran, vous revenez à celle de l’instance.",
       "do": "Le supprimer"
+    },
+    "page": {
+      "title": "Supprimer la page « {name} » ?",
+      "what": "La page ainsi que les notes et les réponses épinglées sur elle sont supprimées définitivement. Vos tableaux, vos apps et vos demandes restent.",
+      "do": "Supprimer"
+    },
+    "pageTile": {
+      "title": "Retirer « {name} » de cette page ?",
+      "what": "Une note ou une réponse épinglée est supprimée définitivement. Ce qui vient d’ailleurs dans Bragnan y reste.",
+      "do": "Retirer"
     }
   },
   "brief": {
@@ -16966,7 +16990,14 @@
     "openStopped": "Lisez tout ce qu’il a trouvé avant de s’arrêter, et écrivez-y pour demander le reste.",
     "goPast": "Dès sa prochaine exécution, il continue tout seul à une limite au lieu de s’y arrêter. Cela peut coûter plus cher. Les budgets l’arrêtent toujours.",
     "putInBrief": "À partir du prochain résumé, il donne ce qu’elles trouvent. Les jours sans résumé, elles arrivent seules.",
-    "keepApart": "Rien ne change, et Bragnan ne le propose plus pour celles-ci."
+    "keepApart": "Rien ne change, et Bragnan ne le propose plus pour celles-ci.",
+    "pages": {
+      "turn": "Retournez Bragnan : de l’autre côté, les pages que vous organisez vous-même. Alt+P fait de même.",
+      "back": "Affichez de nouveau Bragnan, là où vous l’aviez laissé. Alt+P fait de même.",
+      "arrange": "Déplacez, redimensionnez, modifiez et retirez ce qui se trouve sur cette page. Chaque changement est enregistré immédiatement.",
+      "new": "Une page commence vide, ou avec des tuiles déjà dessus. Vous seul la voyez.",
+      "add": "Placez votre calendrier, un tableau, une note, une app et plus encore sur cette page. Ce qu’elle affiche reste à sa propre place."
+    }
   },
   "selfCheck": {
     "title": "Vérifier avant de répondre",
@@ -17085,5 +17116,175 @@
     "emptied": "{count, plural, one {# cellule laissée vide} other {# cellules laissées vides}}",
     "forget": "Ne plus afficher ceci",
     "open": "Ouvrir le tableau"
+  },
+  "pages": {
+    "title": "Vos pages",
+    "intro": "Des écrans à vous : mettez sur chacun ce que vous voulez voir ensemble.",
+    "home": "Retour à Bragnan",
+    "open": "Vos pages",
+    "off": "Les pages sont désactivées sur ce Bragnan. Celles que vous avez créées sont conservées.",
+    "all": "Toutes vos pages",
+    "new": "Nouvelle page",
+    "search": "Rechercher dans vos pages",
+    "noneFound": "Aucune page ne correspond à « {words} ».",
+    "full": "Vous avez {max} pages, autant qu’il peut y en avoir. Supprimez-en une pour en créer une autre.",
+    "fullPage": "Cette page contient {max} tuiles, autant qu’elle peut en contenir. Retirez-en une pour en ajouter une autre.",
+    "holds": "{count, plural, =0 {Vide} one {# tuile} other {# tuiles}}",
+    "more": "Modifier ou supprimer « {name} »",
+    "delete": "Supprimer la page",
+    "arrange": "Organiser",
+    "done": "Terminé",
+    "empty": "Rien ici pour l’instant. Ajoutez votre journée, un tableau, une note ou une app ; une réponse de Bragnan s’épingle depuis la flèche à côté de « Copier », en dessous.",
+    "list": {
+      "at": "Aller à {n}",
+      "first": "Premières cartes",
+      "previous": "Cartes précédentes",
+      "next": "Plus de cartes",
+      "last": "Dernières cartes"
+    },
+    "form": {
+      "edit": "Nom et couleur",
+      "name": "Nom",
+      "icon": "Symbole",
+      "iconUsual": "Celui habituel",
+      "colour": "Couleur",
+      "noColour": "Celle de l’app",
+      "make": "Créer la page"
+    },
+    "starts": {
+      "title": "Par quoi commence-t-elle ?",
+      "blank": {
+        "name": "Vide",
+        "about": "Vous y mettez tout vous-même."
+      },
+      "day": {
+        "name": "Ma journée",
+        "about": "Votre calendrier, vos tâches, ce qui vous attend, l’heure et un champ pour poser une question."
+      },
+      "work": {
+        "name": "Au travail",
+        "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Réponse",
+        "about": "Une réponse de Bragnan, conservée telle quelle, avec ses graphiques et ses tableaux."
+      },
+      "note": {
+        "name": "Note",
+        "about": "Un texte que vous écrivez : une liste, un lien, quelque chose à retenir."
+      },
+      "table": {
+        "name": "Tableau",
+        "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour."
+      },
+      "app": {
+        "name": "App",
+        "about": "L’écran d’une app que vous avez installée."
+      },
+      "agenda": {
+        "name": "Calendrier",
+        "about": "Aujourd’hui et les jours suivants, d’après vos calendriers."
+      },
+      "tasks": {
+        "name": "Tâches",
+        "about": "Ce que vous avez à faire, le jour le plus proche en premier."
+      },
+      "inbox": {
+        "name": "En attente de vous",
+        "about": "Ce que Bragnan vous demande, et ce que vous n’avez pas lu."
+      },
+      "automations": {
+        "name": "Automatisations",
+        "about": "Celles qui sont activées, et quand chacune s’exécutera la prochaine fois."
+      },
+      "clock": {
+        "name": "Horloge",
+        "about": "L’heure et la date, ici ou dans une autre ville."
+      },
+      "ask": {
+        "name": "Demander à Bragnan",
+        "about": "Un champ pour poser une question sans quitter la page."
+      },
+      "unknown": {
+        "name": "Quelque chose de plus récent",
+        "about": "Bragnan l’affiche une fois votre app à jour."
+      }
+    },
+    "tile": {
+      "add": "Ajouter une tuile",
+      "change": "Modifier cette tuile",
+      "search": "Rechercher quoi ajouter",
+      "noneFound": "Aucun résultat.",
+      "answers": "Pour conserver ici une réponse de Bragnan, ouvrez la flèche à côté de « Copier » en dessous, puis « Épingler sur une page ».",
+      "note": "Texte",
+      "noteAbout": "Les listes, les liens et le **gras** s’affichent comme dans une réponse.",
+      "emptyNote": "Cette note est vide.",
+      "zone": "Ville",
+      "zoneAbout": "La vôtre vous suit lorsque vous voyagez. Une autre reste telle quelle.",
+      "title": "Titre",
+      "titleAbout": "Vide, elle est nommée d’après ce qu’elle affiche.",
+      "colour": "Couleur",
+      "table": "Tableau",
+      "tableChoose": "Choisir un tableau",
+      "noTable": "Aucun tableau ne correspond.",
+      "newTable": "Créer une table",
+      "view": "Vue",
+      "viewAll": "Toutes ses lignes",
+      "app": "App",
+      "appAbout": "Seules les apps installées qui ont un écran sont listées.",
+      "appChoose": "Choisir une app",
+      "noApp": "Aucune app ne correspond.",
+      "moreApps": "Voir les autres apps",
+      "open": "Ouvrir « {name} »",
+      "up": "Déplacer « {name} » vers le haut",
+      "down": "Déplacer « {name} » vers le bas",
+      "edit": "Modifier « {name} »",
+      "remove": "Retirer « {name} » de la page",
+      "at": "{name} : colonne {column}, ligne {row}, {width} de large, {height} de haut",
+      "keys": "Maintenez un titre pour déplacer une tuile, son coin pour la redimensionner. Au clavier : les flèches, et Maj avec les flèches pour la taille.",
+      "firstRows": "{shown} lignes sur {total}. Les autres sont dans la table."
+    },
+    "agenda": {
+      "none": "Aucun calendrier n’est connecté.",
+      "connect": "Connecter un calendrier",
+      "free": "Rien dans les {days} prochains jours.",
+      "today": "Aujourd’hui",
+      "allDay": "Toute la journée"
+    },
+    "inbox": {
+      "nothing": "Rien ne vous attend.",
+      "waiting": "{count, plural, one {# chose attend votre réponse} other {# choses attendent votre réponse}}"
+    },
+    "automations": {
+      "none": "Aucune automatisation n’est activée.",
+      "next": "S’exécute {when}"
+    },
+    "ask": {
+      "label": "Demander à Bragnan",
+      "placeholder": "Demander à Bragnan…",
+      "send": "Envoyer",
+      "roleOff": "Votre rôle ne vous permet pas de demander à Bragnan.",
+      "noModel": "Aucun modèle d’IA n’est encore connecté."
+    },
+    "pin": {
+      "menu": "Épingler sur une page…",
+      "title": "Épingler sur une page",
+      "intro": "Cela reste là tel quel. Ce qu’il lit tout seul (la météo, vos données) continue d’être lu.",
+      "what": "Quoi épingler",
+      "whole": "La réponse entière",
+      "where": "Page",
+      "done": "Épinglé sur « {page} ».",
+      "see": "Voir la page",
+      "make": "Nouvelle page",
+      "madeName": "Ma page",
+      "do": "Épingler",
+      "view": "Voir {n}",
+      "name": "Nom de la page"
+    },
+    "phone": {
+      "app": "Cette app s’ouvre sur un ordinateur, pour l’instant."
+    }
   }
 }

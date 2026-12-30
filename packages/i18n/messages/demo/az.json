@@ -133,5 +133,11 @@
     "novel": "Dəniz kənarında qısa bir roman",
     "essay": "Gəzinti haqqında esse",
     "letters": "Noranın təklif etdiyi məktublar"
+  },
+  "pages": {
+    "day": "Günüm",
+    "house": "Ev təmiri",
+    "ask": "Soruşmaq",
+    "question": "Novlar dam ilə birlikdə gəlirmi? Köhnə kirəmitləri isə kim aparır?"
   }
 }

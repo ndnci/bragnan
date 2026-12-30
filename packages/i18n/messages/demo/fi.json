@@ -133,5 +133,11 @@
     "novel": "Lyhyt romaani meren rannalla",
     "essay": "Essee kävelemisestä",
     "letters": "Kirjeet, joita Nora ehdotti"
+  },
+  "pages": {
+    "day": "Päiväni",
+    "house": "Talon korjaukset",
+    "ask": "Kysy",
+    "question": "Tulevatko räystäskourut katon mukana? Ja kuka vie vanhat tiilet pois?"
   }
 }

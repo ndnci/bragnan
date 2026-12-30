@@ -1,0 +1,307 @@
+/** Something new on a page, or what one of its tiles shows (ADR-0260): the same kinds and fields as on the web. */
+import { useMemo, useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "use-intl";
+import { addable, configOf, isTileKind, type TileConfig, type TileKind } from "@bragnan/client/pages";
+import { fold } from "@bragnan/client/table";
+import { cityOf, deviceZone } from "@bragnan/client/timeZone";
+import { unwrap } from "@bragnan/sdk";
+import { useSaveTile, type Page, type PageTile } from "@/pages";
+import { useApi, useApp } from "@/state";
+import { useFailure } from "../failure";
+import { Icon } from "../icons";
+import { Actions, Button, Field, Label, Note, Notice, Screen } from "../kit";
+import { Pick } from "../Pick";
+import { mix, useTheme } from "../theme";
+import { Text, TextInput } from "../Text";
+import { ColourChoice, localized, TILE_ICONS, useInstalled, useTables } from "./looks";
+
+/** The words of a note at most (`MAX_NOTE`). */
+const NOTE = 10_000;
+/** Those that show what the person has, with nothing to choose: added at once. */
+const AT_ONCE: readonly TileKind[] = ["agenda", "tasks", "inbox", "automations", "ask"];
+/** The part of the app each is about: without it, it is not offered. */
+const PART: Partial<Record<TileKind, string>> = {
+  table: "tables",
+  app: "apps",
+  agenda: "calendar",
+  tasks: "tasks",
+  automations: "automations",
+};
+/** The parts that are always there when the instance does not name them. */
+const NAMED = ["tables"];
+
+export function TileForm({
+  page,
+  tile,
+  onClose,
+}: {
+  page: Page;
+  /** Without it, a new one. */
+  tile?: PageTile;
+  onClose: () => void;
+}) {
+  const [kind, setKind] = useState<TileKind | null>(tile && isTileKind(tile.kind) ? tile.kind : null);
+  return kind ? (
+    <Fields page={page} tile={tile} kind={kind} onBack={() => setKind(null)} onClose={onClose} />
+  ) : (
+    <Kinds page={page} onPick={setKind} onClose={onClose} />
+  );
+}
+
+function Kinds({
+  page,
+  onPick,
+  onClose,
+}: {
+  page: Page;
+  onPick: (kind: TileKind) => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("shared.pages");
+  const tc = useTranslations("common");
+  const theme = useTheme();
+  const failure = useFailure();
+  const api = useApi();
+  const { instance } = useApp();
+  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
+  const add = useSaveTile();
+  const [search, setSearch] = useState("");
+  const words = fold(search).split(/\s+/).filter(Boolean);
+  const kinds = addable(page.tiles).filter((k) => {
+    const part = PART[k];
+    const here = !part || !NAMED.includes(part) || !!me.data?.features?.includes(part);
+    const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)}`);
+    return here && words.every((w) => text.includes(w));
+  });
+  return (
+    <Screen>
+      <TextInput
+        value={search}
+        onChangeText={setSearch}
+        placeholder={t("tile.search")}
+        accessibilityLabel={t("tile.search")}
+        placeholderTextColor={theme.muted}
+        style={[
+          styles.search,
+          { color: theme.text, borderColor: theme.line, backgroundColor: theme.surface },
+        ]}
+      />
+      {add.isError && <Notice tone="danger">{failure(add.error)}</Notice>}
+      {kinds.length === 0 && <Note>{t("tile.noneFound")}</Note>}
+      {kinds.map((k) => (
+        <Pressable
+          key={k}
+          accessibilityRole="button"
+          accessibilityLabel={`${t(`kinds.${k}.name`)}. ${t(`kinds.${k}.about`)}`}
+          disabled={add.isPending}
+          onPress={() =>
+            AT_ONCE.includes(k) ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose }) : onPick(k)
+          }
+          style={({ pressed }) => [
+            styles.kind,
+            { borderColor: pressed ? theme.accent : theme.line, backgroundColor: theme.surface },
+          ]}
+        >
+          <View style={[styles.mark, { backgroundColor: mix(theme.accent, theme.surface, 0.14) }]}>
+            <Icon name={TILE_ICONS[k]} color={theme.accent} size={21} />
+          </View>
+          <View style={styles.said}>
+            <Text style={[styles.name, { color: theme.text }]}>{t(`kinds.${k}.name`)}</Text>
+            <Note>{t(`kinds.${k}.about`)}</Note>
+          </View>
+        </Pressable>
+      ))}
+      <Note>{t("tile.answers")}</Note>
+      <Actions>
+        <Button kind="neutral" label={tc("cancel")} onPress={onClose} />
+      </Actions>
+    </Screen>
+  );
+}
+
+function Fields({
+  page,
+  tile,
+  kind,
+  onBack,
+  onClose,
+}: {
+  page: Page;
+  tile?: PageTile;
+  kind: TileKind;
+  onBack: () => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations("shared.pages.tile");
+  const tc = useTranslations("common");
+  const theme = useTheme();
+  const failure = useFailure();
+  const save = useSaveTile();
+  const [title, setTitle] = useState(tile?.title ?? "");
+  const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
+  const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const lacks =
+    (kind === "table" && !config.table_id) ||
+    (kind === "app" && !config.app) ||
+    (kind === "note" && !config.text?.trim());
+  return (
+    <Screen>
+      {kind === "note" && (
+        <View style={styles.field}>
+          <Label>{t("note")}</Label>
+          <Note>{t("noteAbout")}</Note>
+          <TextInput
+            multiline
+            textAlignVertical="top"
+            accessibilityLabel={t("note")}
+            maxLength={NOTE}
+            value={config.text ?? ""}
+            onChangeText={(text) => setConfig({ text })}
+            style={[
+              styles.search,
+              styles.long,
+              { color: theme.text, borderColor: theme.line, backgroundColor: theme.surface },
+            ]}
+          />
+        </View>
+      )}
+      {kind === "table" && <TableFields config={config} onChange={setConfig} />}
+      {kind === "app" && <AppField config={config} onChange={setConfig} />}
+      {kind === "clock" && <ZoneField config={config} onChange={setConfig} />}
+      <Field label={t("title")} value={title} maxLength={120} onChangeText={setTitle} />
+      <Note>{t("titleAbout")}</Note>
+      <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
+      {save.isError && <Notice tone="danger">{failure(save.error)}</Notice>}
+      <Actions>
+        <Button kind="neutral" label={tc("cancel")} onPress={tile ? onClose : onBack} />
+        <Button
+          label={tile ? tc("save") : t("add")}
+          disabled={lacks}
+          busy={save.isPending}
+          onPress={() =>
+            save.mutate(
+              {
+                page: page.id,
+                ...(tile ? { tile: tile.id } : { kind }),
+                title: title.trim(),
+                colour: colour ?? "",
+                // The document of the API says that it is any object, which its types cannot.
+                config: config as Record<string, never>,
+              },
+              { onSuccess: onClose },
+            )
+          }
+        />
+      </Actions>
+    </Screen>
+  );
+}
+
+interface Part {
+  config: TileConfig;
+  onChange: (config: TileConfig) => void;
+}
+
+function TableFields({ config, onChange }: Part) {
+  const t = useTranslations("shared.pages.tile");
+  const api = useApi();
+  const { instance } = useApp();
+  const tables = useTables();
+  const id = config.table_id;
+  const table = useQuery({
+    queryKey: ["tables", instance?.id, id],
+    enabled: !!id,
+    queryFn: () => unwrap(api.GET("/api/v1/tables/{id}", { params: { path: { id: id! } } })),
+  });
+  const views = table.data?.views ?? [];
+  return (
+    <>
+      <Pick
+        label={t("table")}
+        options={(tables.data ?? []).map((x) => ({
+          value: x.id,
+          label: x.name,
+          note: x.description ?? undefined,
+        }))}
+        chosen={id ? [id] : []}
+        onChange={([one]) => onChange(one ? { table_id: one } : {})}
+      />
+      {tables.data?.length === 0 && <Note>{t("noTable")}</Note>}
+      {views.length > 0 && (
+        <Pick
+          label={t("view")}
+          options={[
+            { value: "", label: t("viewAll") },
+            ...views.map((v) => ({ value: v.id, label: v.name })),
+          ]}
+          chosen={[config.view_id ?? ""]}
+          onChange={([one]) => onChange({ table_id: id, ...(one ? { view_id: one } : undefined) })}
+        />
+      )}
+    </>
+  );
+}
+
+function AppField({ config, onChange }: Part) {
+  const t = useTranslations("shared.pages.tile");
+  const locale = useLocale();
+  const apps = useInstalled();
+  const withScreen = (apps.data?.apps ?? []).filter((a) => {
+    const now = a.versions.find((v) => v.checksum === a.installed?.checksum);
+    return now?.has_page || now?.ui_entry;
+  });
+  return (
+    <View style={styles.field}>
+      <Pick
+        label={t("app")}
+        options={withScreen.map((a) => ({
+          value: a.app_id,
+          label: localized(a.name as Record<string, string>, locale),
+        }))}
+        chosen={config.app ? [config.app] : []}
+        onChange={([one]) => onChange(one ? { app: one } : {})}
+      />
+      <Note>{t("appAbout")}</Note>
+    </View>
+  );
+}
+
+function ZoneField({ config, onChange }: Part) {
+  const t = useTranslations("shared.pages.tile");
+  const mine = deviceZone() ?? "UTC";
+  // Some phones do not say which ones they know: the one that was chosen on the web stays.
+  const zones = useMemo(() => {
+    const known = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [];
+    return [...new Set([mine, ...(config.zone ? [config.zone] : []), ...known])];
+  }, [mine, config.zone]);
+  return (
+    <View style={styles.field}>
+      <Pick
+        label={t("zone")}
+        options={zones.map((z) => ({ value: z, label: cityOf(z), note: z }))}
+        chosen={[config.zone ?? mine]}
+        onChange={([one]) => onChange(!one || one === mine ? {} : { zone: one })}
+      />
+      <Note>{t("zoneAbout")}</Note>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  field: { gap: 6 },
+  search: { minHeight: 46, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
+  long: { minHeight: 150, paddingVertical: 10, lineHeight: 23 },
+  kind: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    borderWidth: 1,
+    borderRadius: 14,
+    padding: 12,
+  },
+  mark: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
+  said: { flex: 1, gap: 2 },
+  name: { fontSize: 15, lineHeight: 21, fontWeight: "600" },
+});

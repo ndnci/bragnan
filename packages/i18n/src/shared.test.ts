@@ -13,7 +13,7 @@ const demoFile = join(messages, "shared", "mobile-demo.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
-  common: { copy: string };
+  common: { copy: string; cancel: string };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
     approval: Texts;
@@ -51,6 +51,9 @@ interface Web {
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
+  pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
+  tips: { pages: Texts };
+  workspaces: { symbols: Texts };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
@@ -77,6 +80,8 @@ interface Web {
   message: Texts;
   interpreter: Texts;
   confirms: {
+    page: Texts;
+    pageTile: Texts;
     importing: Texts;
     healthData: { title: string; do: string };
     homeLayout: Texts;
@@ -330,6 +335,19 @@ function shared() {
                 web.errors.fields,
                 "required invalid length too_many wireguard_file wireguard_route wireguard_endpoint again",
               ),
+            },
+            pages: {
+              ...only(
+                web.pages,
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone",
+              ),
+              tile: web.pages.tile,
+              ask: only(web.pages.ask, "label"),
+              pin: web.pages.pin,
+              arrangeInfo: web.tips.pages.arrange,
+              cancel: web.common.cancel,
+              symbols: web.workspaces.symbols,
+              sure: { page: web.confirms.page, pageTile: web.confirms.pageTile },
             },
             tables: {
               title: web.menu.items.tables.label,

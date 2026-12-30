@@ -133,5 +133,11 @@
     "novel": "Un breve romanzo sul mare",
     "essay": "Un saggio sul camminare",
     "letters": "Le lettere suggerite da Nora"
+  },
+  "pages": {
+    "day": "La mia giornata",
+    "house": "Riparazioni della casa",
+    "ask": "Chiedere",
+    "question": "Le grondaie sono incluse nel tetto? E chi porta via le vecchie tegole?"
   }
 }
