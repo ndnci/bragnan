@@ -3520,6 +3520,8 @@ export type FileQuery = {
   tag?: string;
   favorites?: boolean;
   trash?: boolean;
+  /** The last ones added or changed, across the workspace. */
+  recent?: boolean;
 };
 
 export const fileKeys = {
@@ -5395,6 +5397,42 @@ const mailKey = ["mail", "accounts"] as const;
 
 export function useMailAccounts() {
   return useQuery({ queryKey: mailKey, queryFn: () => unwrap(api.GET("/api/v1/mail/accounts")) });
+}
+
+/** How long the emails not read, and the weather, stay as they are on a page. */
+const MAIL_READ_MS = 5 * 60_000;
+const WEATHER_READ_MS = 30 * 60_000;
+
+/** Of every inbox, who wrote and about what. */
+export function useUnreadMail() {
+  return useQuery({
+    queryKey: [...mailKey, "unread"],
+    staleTime: MAIL_READ_MS,
+    refetchInterval: MAIL_READ_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/mail/unread")),
+  });
+}
+
+export type WeatherPlace = Schemas["WeatherPlace"];
+
+export function useWeather(lat: number, lon: number) {
+  return useQuery({
+    queryKey: ["weather", lat, lon],
+    staleTime: WEATHER_READ_MS,
+    refetchInterval: WEATHER_READ_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/weather", { params: { query: { lat, lon } } })),
+  });
+}
+
+/** The places with a name, as somebody types it. */
+export function useWeatherPlaces(q: string, language: string) {
+  return useQuery({
+    queryKey: ["weather", "places", q, language],
+    enabled: q.length >= 2,
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+    queryFn: () => unwrap(api.GET("/api/v1/weather/places", { params: { query: { q, language } } })),
+  });
 }
 
 function useMailMutation<T, R>(fn: (v: T) => Promise<R>) {

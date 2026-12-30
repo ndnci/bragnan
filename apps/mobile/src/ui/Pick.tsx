@@ -1,5 +1,5 @@
 /** Lists to choose from and dates, in a sheet at the bottom of the screen. */
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { addMonths, utc, weeksOf } from "@bragnan/client/calendar";
@@ -113,6 +113,73 @@ export function PickList({
         {shown.length === 0 && <Text style={[styles.text, { color: theme.muted }]}>{t("nothing")}</Text>}
       </ScrollView>
     </>
+  );
+}
+
+/** A field whose list comes from the instance, by what is typed: `nothing` says why it is empty. */
+export function PickFound({
+  label,
+  value,
+  options,
+  nothing,
+  onSearch,
+  onPick,
+}: {
+  label: string;
+  /** The name of what is chosen. */
+  value: string;
+  options: PickOption[];
+  nothing: string;
+  /** What is typed, once the person has stopped for an instant. */
+  onSearch: (words: string) => void;
+  onPick: (value: string) => void;
+}) {
+  const t = useTranslations("pick");
+  const theme = useTheme();
+  const [typed, setTyped] = useState("");
+  const said = useRef(onSearch);
+  useEffect(() => {
+    said.current = onSearch;
+  });
+  useEffect(() => {
+    const soon = setTimeout(() => said.current(typed.trim()), 250);
+    return () => clearTimeout(soon);
+  }, [typed]);
+  return (
+    <Opener label={label} value={value} onClose={() => setTyped("")}>
+      {(close) => (
+        <>
+          <TextInput
+            value={typed}
+            onChangeText={setTyped}
+            autoFocus
+            placeholder={t("search")}
+            accessibilityLabel={t("search")}
+            placeholderTextColor={theme.muted}
+            style={[styles.search, { color: theme.text, borderColor: theme.line }]}
+          />
+          <ScrollView keyboardShouldPersistTaps="handled" style={styles.options}>
+            {options.map((o) => (
+              <Pressable
+                key={o.value}
+                accessibilityRole="button"
+                onPress={() => {
+                  onPick(o.value);
+                  close();
+                }}
+                style={[styles.option, { borderColor: theme.line }]}
+              >
+                <View style={styles.said}>
+                  <Text style={[styles.text, { color: theme.text }]}>{o.label}</Text>
+                  {o.note && <Text style={[styles.under, { color: theme.muted }]}>{o.note}</Text>}
+                </View>
+              </Pressable>
+            ))}
+            {options.length === 0 && <Text style={[styles.text, { color: theme.muted }]}>{nothing}</Text>}
+          </ScrollView>
+        </>
+      )}
+    </Opener>
   );
 }
 

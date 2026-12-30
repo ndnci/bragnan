@@ -160,6 +160,27 @@ describe("reads", () => {
     });
   });
 
+  it("never dates what has already happened after the present", () => {
+    // Recorded in the morning and opened the same evening: the nearest whole number of days is one.
+    const recorded = "2026-04-20T06:00:00Z";
+    const now = Date.parse("2026-04-20T19:00:00Z");
+    const days = daysSince(recorded, now);
+    expect(days).toBe(1);
+    const passed = (now - Date.parse(recorded)) / 86_400_000;
+    const moved = shiftDates(
+      [
+        { updated_at: "2026-04-20T01:00:00Z", due: "2026-04-22" },
+        { updated_at: "2026-04-19T20:00:00Z", due: "2026-04-23" },
+      ],
+      days,
+      passed,
+    );
+    expect(moved).toEqual([
+      { updated_at: "2026-04-20T14:00:00.000Z", due: "2026-04-23" },
+      { updated_at: "2026-04-20T09:00:00.000Z", due: "2026-04-24" },
+    ]);
+  });
+
   it("moves dates by the whole days since the recording", () => {
     expect(daysSince("2026-04-20T10:00:00Z", Date.parse("2026-05-01T09:00:00Z"))).toBe(11);
     expect(shiftDates({ due: "2026-04-22", at: "2026-04-20T08:30:00Z", n: 3, t: "text" }, 11)).toEqual({
@@ -563,8 +584,8 @@ describe("every write of the API", () => {
     return (Array.isArray(value) ? {} : value) as Item;
   };
 
-  // Tables are no recording: src/tables.test.ts writes to those it made.
-  const RECORDED = contract.names(WRITES).filter((name) => !name.includes("/api/v1/tables"));
+  // Tables and pages are no recording: src/tables.test.ts and src/pages.test.ts write to those they made.
+  const RECORDED = contract.names(WRITES).filter((name) => !/\/api\/v1\/(tables|pages)/.test(name));
 
   it.each(RECORDED)("%s answers what it promises, or is refused", async (name) => {
     const api = make(everything(about(name)));

@@ -30,7 +30,7 @@ export async function complete(key, body) {
     const res = await fetch(`${BASE_URL}/chat/completions`, {
       method: "POST",
       // A connection that says nothing any more must not hold the other languages up.
-      signal: AbortSignal.timeout(180_000),
+      signal: AbortSignal.timeout(480_000),
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({ model: MODEL, temperature: 0, ...body }),
     });

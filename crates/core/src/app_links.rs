@@ -12,6 +12,11 @@ pub fn task(id: Uuid) -> String {
     format!("/tasks/{id}")
 }
 
+/// A page the person arranged.
+pub fn page(id: Uuid) -> String {
+    format!("/pages/{id}")
+}
+
 /// A table.
 pub fn table(id: Uuid) -> String {
     format!("/tables/{id}")
@@ -294,6 +299,7 @@ mod tests {
         let id = Uuid::now_v7();
         for link in [
             task(id),
+            page(id),
             table_row(id, id),
             request(id),
             topic(id),

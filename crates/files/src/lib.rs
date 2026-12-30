@@ -182,6 +182,9 @@ pub struct Query {
     /// The trash instead of live files.
     #[serde(default)]
     pub trash: bool,
+    /// The last ones added or changed, across the workspace, newest first.
+    #[serde(default)]
+    pub recent: bool,
 }
 
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -251,7 +254,7 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
         None => Vec::new(),
     };
     let search = q.q.as_deref().map(str::trim).filter(|s| !s.is_empty());
-    let across = search.is_some() || q.tag.is_some() || q.favorites || q.trash;
+    let across = search.is_some() || q.tag.is_some() || q.favorites || q.trash || q.recent;
     let folders: Vec<Folder> = if across && !q.trash {
         Vec::new()
     } else {
@@ -287,8 +290,14 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
            AND ($5::text[] IS NULL OR lower(f.name) LIKE ALL ($5))
            AND ($6::text IS NULL OR $6 = ANY (f.tags))
            AND (NOT $7 OR EXISTS (SELECT 1 FROM file_favorites ff WHERE ff.file_id = f.id AND ff.user_id = app_user()))
-         ORDER BY {} LIMIT 2000",
-        if q.trash { "f.deleted_at DESC" } else { "lower(f.name)" }
+         ORDER BY {}",
+        if q.trash {
+            "f.deleted_at DESC LIMIT 2000"
+        } else if q.recent {
+            "f.updated_at DESC, f.id LIMIT 30"
+        } else {
+            "lower(f.name) LIMIT 2000"
+        }
     )))
     .bind(ws)
     .bind(q.folder_id)

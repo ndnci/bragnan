@@ -19,6 +19,7 @@ mod health_data;
 mod layouts;
 mod notes;
 mod packs;
+mod pages;
 mod places;
 mod proposals;
 mod run;
@@ -240,6 +241,11 @@ enum Cmd {
         action: Option<TableCmd>,
         /// Only those with these words
         search: Option<String>,
+    },
+    /// Your pages: what you put in sight, arranged as you like
+    Pages {
+        #[command(subcommand)]
+        action: Option<PageCmd>,
     },
     /// Programs of yours that run before or after an action, and can ask you or refuse it
     Checks {
@@ -933,6 +939,41 @@ enum CallCmd {
 }
 
 #[derive(Subcommand)]
+enum PageCmd {
+    /// What one holds
+    Show { page: String },
+    /// Make one
+    Add {
+        name: String,
+        /// What it begins with: blank, day or work
+        #[arg(long)]
+        start: Option<String>,
+    },
+    /// Put something on one: note, table, app, agenda, tasks, inbox, automations, clock, ask
+    Put {
+        page: String,
+        kind: String,
+        /// What it shows, such as text=Milk, table=Prospects, zone=Asia/Tokyo, city=Lyon, day=2027-07-14, minutes=25,
+        /// file=<id> or link="News https://example.com" (one for each); title= and colour= for its looks
+        #[arg(long, value_name = "WHAT=VALUE")]
+        with: Vec<String>,
+    },
+    /// Take something away from one, by its id or its title
+    Take {
+        page: String,
+        #[arg(value_name = "WIDGET")]
+        tile: String,
+    },
+    /// Delete one, with what is on it
+    Delete {
+        page: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum GoalCmd {
     /// Give one: its first turn begins at once
     Add {
@@ -1479,6 +1520,14 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(AutomationCmd::Ask { automation, words }) => {
                 return automations::ask(c, &automation, &words.join(" "), out).await;
             }
+        },
+        Cmd::Pages { action } => match action {
+            None => pages::list(c, out).await?,
+            Some(PageCmd::Show { page }) => pages::show(c, &page, out).await?,
+            Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
+            Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
+            Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
         },
         Cmd::Tables { action, search } => match action {
             None => tables::list(c, search.as_deref(), out).await?,

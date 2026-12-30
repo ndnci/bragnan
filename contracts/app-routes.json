@@ -9,6 +9,8 @@
     "/requests/{id}/helpers/{helper}",
     "/interpreter",
     "/talk",
+    "/pages",
+    "/pages/{id}",
     "/requests",
     "/requests/table",
     "/requests/cards",

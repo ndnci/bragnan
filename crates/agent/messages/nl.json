@@ -371,5 +371,9 @@
   "created_a_contact_card": "Een contactkaart gemaakt.",
   "changed_a_contact_card": "Een contactkaart gewijzigd.",
   "removed_the_instructions_of": "De instructies van “{title}” verwijderd.",
-  "wrote_the_instructions_of": "De instructies van “{title}” geschreven."
+  "wrote_the_instructions_of": "De instructies van “{title}” geschreven.",
+  "looked_at_the_page": "De pagina “{page}” bekeken.",
+  "looked_at_page_s": "{n} pagina('s) bekeken.",
+  "made_the_page": "De pagina “{page}” gemaakt.",
+  "changed_the_page": "De pagina “{page}” gewijzigd."
 }

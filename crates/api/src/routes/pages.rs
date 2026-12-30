@@ -1,0 +1,168 @@
+//! Pages people arrange (ADR-0260): each person sees and changes only their own.
+
+use axum::{
+    Json,
+    extract::{Path, State},
+    http::StatusCode,
+};
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{Tx, db_err};
+use bragnan_pages::{self as pages, FEATURE, Page, PageRequest, Place, TileRequest};
+use serde::Deserialize;
+use utoipa::ToSchema;
+use uuid::Uuid;
+
+use crate::{
+    auth::Authed,
+    error::{ApiResult, Problem},
+    state::AppState,
+};
+
+async fn open(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<Tx, Error> {
+    if !state.cfg.features.has(FEATURE) {
+        return Err(Error::new(
+            ErrorKind::Forbidden,
+            "Pages are turned off on this instance.",
+        ));
+    }
+    state.db.scoped(ctx.scope()).await
+}
+
+async fn commit(tx: Tx) -> Result<(), Error> {
+    tx.commit().await.map_err(db_err)
+}
+
+#[utoipa::path(get, operation_id = "listPages", path = "/api/v1/pages", tag = "pages",
+    responses((status = 200, body = Vec<Page>, description = "Of an answer or a note, only the first words"),
+        (status = 403, body = Problem)))]
+pub async fn list(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<Page>>> {
+    let mut tx = open(&state, &ctx).await?;
+    let all = pages::list(&mut tx).await?;
+    commit(tx).await?;
+    Ok(Json(all))
+}
+
+#[utoipa::path(post, operation_id = "createPage", path = "/api/v1/pages", tag = "pages", request_body = PageRequest,
+    responses((status = 201, body = Page), (status = 403, body = Problem), (status = 422, body = Problem)))]
+pub async fn create(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(req): Json<PageRequest>,
+) -> ApiResult<(StatusCode, Json<Page>)> {
+    let mut tx = open(&state, &ctx).await?;
+    let made = pages::create(&mut tx, &req).await?;
+    commit(tx).await?;
+    Ok((StatusCode::CREATED, Json(made)))
+}
+
+#[utoipa::path(get, operation_id = "getPage", path = "/api/v1/pages/{id}", tag = "pages", params(("id" = Uuid, Path)),
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn get(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::get(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+#[utoipa::path(patch, operation_id = "updatePage", path = "/api/v1/pages/{id}", tag = "pages",
+    params(("id" = Uuid, Path)), request_body = PageRequest,
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 422, body = Problem)))]
+pub async fn update(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<PageRequest>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::update(&mut tx, id, &req).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+#[utoipa::path(delete, operation_id = "deletePage", path = "/api/v1/pages/{id}", tag = "pages",
+    params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn delete(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = open(&state, &ctx).await?;
+    pages::delete(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[utoipa::path(post, operation_id = "addPageTile", path = "/api/v1/pages/{id}/tiles", tag = "pages",
+    params(("id" = Uuid, Path)), request_body = TileRequest,
+    responses((status = 201, body = Page), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 422, body = Problem)))]
+pub async fn add_tile(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<TileRequest>,
+) -> ApiResult<(StatusCode, Json<Page>)> {
+    let mut tx = open(&state, &ctx).await?;
+    let (page, _) = pages::add(&mut tx, id, &req).await?;
+    commit(tx).await?;
+    Ok((StatusCode::CREATED, Json(page)))
+}
+
+#[utoipa::path(patch, operation_id = "updatePageTile", path = "/api/v1/pages/{id}/tiles/{tile_id}", tag = "pages",
+    params(("id" = Uuid, Path), ("tile_id" = Uuid, Path)), request_body = TileRequest,
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 422, body = Problem)))]
+pub async fn update_tile(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, tile)): Path<(Uuid, Uuid)>,
+    Json(req): Json<TileRequest>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::change(&mut tx, id, tile, &req).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+#[utoipa::path(delete, operation_id = "deletePageTile", path = "/api/v1/pages/{id}/tiles/{tile_id}", tag = "pages",
+    params(("id" = Uuid, Path), ("tile_id" = Uuid, Path)),
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn delete_tile(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, tile)): Path<(Uuid, Uuid)>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::remove(&mut tx, id, tile).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct PagePlacesRequest {
+    /// Every tile of the page, none covering another.
+    pub places: Vec<Place>,
+}
+
+#[utoipa::path(put, operation_id = "arrangePage", path = "/api/v1/pages/{id}/places", tag = "pages",
+    params(("id" = Uuid, Path)), request_body = PagePlacesRequest,
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 409, body = Problem, description = "A tile was added or removed meanwhile"),
+        (status = 422, body = Problem)))]
+pub async fn arrange(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<PagePlacesRequest>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::arrange(&mut tx, id, &req.places).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}

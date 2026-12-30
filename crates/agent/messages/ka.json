@@ -371,5 +371,9 @@
   "created_a_contact_card": "საკონტაქტო ბარათი შექმნილია.",
   "changed_a_contact_card": "საკონტაქტო ბარათი შეცვლილია.",
   "removed_the_instructions_of": "წაიშალა „{title}“-ის ინსტრუქციები.",
-  "wrote_the_instructions_of": "დაიწერა „{title}“-ის ინსტრუქციები."
+  "wrote_the_instructions_of": "დაიწერა „{title}“-ის ინსტრუქციები.",
+  "looked_at_the_page": "დათვალიერდა გვერდი „{page}“.",
+  "looked_at_page_s": "დათვალიერდა {n} გვერდი.",
+  "made_the_page": "შეიქმნა გვერდი „{page}“.",
+  "changed_the_page": "შეიცვალა გვერდი „{page}“."
 }
