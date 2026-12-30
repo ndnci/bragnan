@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Novo item",
       "edit": "Editar item",
+      "copy": "Novo item a partir de “{name}”",
+      "copyName": "{name} (cópia)",
+      "copyHelp": "O que deixar em branco é retirado do original. Nada é criado até guardar.",
       "kind": "Tipo",
       "workspace": "Espaço de trabalho",
       "workspaceHelp": "Itens podem ser partilhados com membros do seu espaço de trabalho.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "O assistente nunca vê este cartão: ele preenche um checkout a partir dele e paga apenas quando aprova ou uma regra de compra permite. Um cartão virtual com limite de gastos, que muitos bancos oferecem, é a opção mais segura.",
       "codeDropping": "Desmarque “Remover o código único” para inserir um novo."
     },
+    "extra": {
+      "title": "Outros campos",
+      "intro": "Tudo o que acompanha este item, com o nome que lhe der: um segredo do cliente, um número de cliente. O valor é cifrado; o nome vê-se sem abrir o item.",
+      "value": "Valor",
+      "add": "Adicionar um campo",
+      "remove": "Remover este campo"
+    },
     "show": "Mostrar",
     "hide": "Ocultar",
     "hidesSoon": "Ocultado novamente em {$secretSeconds} segundos.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "O seu navegador não permitiu a cópia. Mostre o valor e copie manualmente.",
     "empty": "Nada para copiar.",
     "edit": "Editar",
+    "duplicate": "Duplicar",
     "delete": "Eliminar",
     "confirmDelete": "Eliminar “{name}”? Não será possível recuperá-lo.",
     "expired": "Este item expirou: já não pode ser utilizado. Edite-o para definir novos valores e uma nova data.",
@@ -6272,6 +6283,7 @@
         "copy": "copiado",
         "totp": "código de uso único",
         "edit": "editado",
+        "duplicate": "duplicado",
         "broker": "usado por {tool}"
       },
       "agent": "Bragnan (para {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Repetido no ficheiro",
       "hasCode": "Código de uso único",
       "codeDropped": "Chave de código ilegível omitida",
+      "extraDropped": "Alguns campos personalizados omitidos",
+      "extraDroppedInfo": "Este item tem mais campos personalizados do que o cofre guarda, ou um demasiado longo. Continuam no seu ficheiro.",
       "importButton": "{count, plural, one {Importar # item} other {Importar # itens}}",
       "imported": "{count, plural, one {# item importado.} other {# itens importados.}}",
       "exportTitle": "Exportar os seus itens",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Soma agora o espaço ocupado por cada parte. Pode levar um momento.",
     "vaultKeep": "O assistente colocou-o aqui para um cadastro. Ele fica no seu cofre para sempre.",
+    "vaultAddField": "Para o que este tipo de item não prevê, como um segredo do cliente ou um número de cliente. Escolhe o nome, e o Bragnan pode usá-lo sem o ver.",
+    "vaultDuplicate": "Abre um novo item preenchido a partir deste. Muda o que for diferente e guarda. O original fica como está.",
     "api": {
       "check": "Chama o serviço agora com a chave salva, para ver se ele ainda responde. Nada muda lá.",
       "read": "Abre tudo o que ele teria permissão de fazer, para você verificar ou corrigir antes de aceitar.",

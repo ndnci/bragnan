@@ -31,6 +31,7 @@ type Mode =
   | { view: "item"; id: string }
   | { view: "new" }
   | { view: "edit"; id: string }
+  | { view: "copy"; id: string }
   | { view: "transfer" }
   | { view: "sources" }
   | { view: "payments" };
@@ -46,7 +47,7 @@ export default function VaultPanel() {
   // What is open is in the address; a form is not: it has nothing to come back to.
   const at = usePanelRoute("vault");
   const go = useUi((s) => s.go);
-  const [form, setForm] = useState<"new" | "edit" | null>(null);
+  const [form, setForm] = useState<"new" | "edit" | "copy" | null>(null);
   const here = pathOf(at);
   const [formAt, setFormAt] = useState(here);
   if (formAt !== here) {
@@ -57,10 +58,10 @@ export default function VaultPanel() {
     form === "new"
       ? { view: "new" }
       : at.item
-        ? { view: form === "edit" ? "edit" : "item", id: at.item }
+        ? { view: form ?? "item", id: at.item }
         : { view: at.view ?? "none" };
   const setMode = (to: Mode) => {
-    setForm(to.view === "new" || to.view === "edit" ? to.view : null);
+    setForm(to.view === "new" || to.view === "edit" || to.view === "copy" ? to.view : null);
     if (to.view === "new") return;
     if ("id" in to) go({ panel: "vault", item: to.id });
     else go({ panel: "vault", view: to.view === "none" ? undefined : to.view });
@@ -69,7 +70,7 @@ export default function VaultPanel() {
   const listBox = useScrollMemory<HTMLUListElement>(`vault/items/${kind}`);
   const items = useVaultItems({ kind: kind === "all" ? undefined : kind, q: debounced || undefined });
   const list = items.data ?? [];
-  const selected = mode.view === "item" || mode.view === "edit" ? mode.id : null;
+  const selected = "id" in mode ? mode.id : null;
 
   const showList = !narrow || mode.view === "none";
   const showDetail = !narrow || mode.view !== "none";
@@ -206,6 +207,7 @@ export default function VaultPanel() {
                 key={mode.id}
                 id={mode.id}
                 onEdit={() => setMode({ view: "edit", id: mode.id })}
+                onDuplicate={() => setMode({ view: "copy", id: mode.id })}
                 onDeleted={() => setMode({ view: "none" })}
               />
             )}
@@ -218,8 +220,13 @@ export default function VaultPanel() {
             {mode.view === "transfer" && <Transfer onDone={() => setMode({ view: "none" })} />}
             {mode.view === "sources" && <Sources onImported={() => setMode({ view: "none" })} />}
             {mode.view === "payments" && <Purchases />}
-            {mode.view === "edit" && (
-              <EditLoader id={mode.id} onDone={(id) => setMode({ view: "item", id })} />
+            {(mode.view === "edit" || mode.view === "copy") && (
+              <EditLoader
+                key={mode.view}
+                id={mode.id}
+                copy={mode.view === "copy"}
+                onDone={(id) => setMode({ view: "item", id })}
+              />
             )}
           </div>
         )}
@@ -229,10 +236,12 @@ export default function VaultPanel() {
   );
 }
 
-function EditLoader({ id, onDone }: { id: string; onDone: (id: string) => void }) {
+function EditLoader({ id, copy, onDone }: { id: string; copy: boolean; onDone: (id: string) => void }) {
   const detail = useVaultItem(id);
   if (!detail.data) return <PanelSkeleton />;
-  return <ItemEditor key={id} item={detail.data.item} onDone={onDone} onCancel={() => onDone(id)} />;
+  return (
+    <ItemEditor key={id} item={detail.data.item} copy={copy} onDone={onDone} onCancel={() => onDone(id)} />
+  );
 }
 
 function Row({ item, active, onOpen }: { item: VaultItem; active: boolean; onOpen: () => void }) {

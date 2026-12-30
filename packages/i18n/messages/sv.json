@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Nytt objekt",
       "edit": "Redigera objekt",
+      "copy": "Nytt objekt från ”{name}”",
+      "copyName": "{name} (kopia)",
+      "copyHelp": "Det du lämnar tomt hämtas från originalet. Inget skapas förrän du sparar.",
       "kind": "Typ",
       "workspace": "Arbetsyta",
       "workspaceHelp": "Objekt kan delas med medlemmar i deras arbetsyta.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "Assistenten ser aldrig detta kort: den fyller i en kassa från det och betalar endast när du godkänner eller en köpregel tillåter det. Ett virtuellt kort med en utgiftsgräns, som många banker erbjuder, är det säkraste valet.",
       "codeDropping": "Avmarkera ”Ta bort engångskoden” för att ange en ny."
     },
+    "extra": {
+      "title": "Andra fält",
+      "intro": "Allt annat som hör till objektet, under namnet du ger det: en klienthemlighet, ett kundnummer. Värdet är krypterat; namnet syns utan att objektet öppnas.",
+      "value": "Värde",
+      "add": "Lägg till ett fält",
+      "remove": "Ta bort det här fältet"
+    },
     "show": "Visa",
     "hide": "Dölj",
     "hidesSoon": "Döljs igen om {$secretSeconds} sekunder.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Din webbläsare tillät inte kopiering. Visa värdet och kopiera det för hand.",
     "empty": "Inget att kopiera.",
     "edit": "Redigera",
+    "duplicate": "Duplicera",
     "delete": "Ta bort",
     "confirmDelete": "Ta bort ”{name}”? Det kan inte återställas.",
     "expired": "Detta objekt har upphört att gälla: det kan inte längre användas. Redigera det för att ange nya värden och ett nytt datum.",
@@ -6272,6 +6283,7 @@
         "copy": "kopierad",
         "totp": "engångskod",
         "edit": "redigerad",
+        "duplicate": "duplicerad",
         "broker": "använd av {tool}"
       },
       "agent": "Bragnan (för {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Upprepas i filen",
       "hasCode": "Engångskod",
       "codeDropped": "Oläsbar kodnyckel utelämnad",
+      "extraDropped": "Några egna fält utelämnade",
+      "extraDroppedInfo": "Objektet har fler egna fält än valvet sparar, eller ett som är för långt. De finns kvar i din fil.",
       "importButton": "{count, plural, one {Importera # objekt} other {Importera # objekt}}",
       "imported": "{count, plural, one {# objekt importerat.} other {# objekt importerade.}}",
       "exportTitle": "Exportera dina objekt",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Summerar nu platsen som varje del tar. Det kan ta en stund.",
     "vaultKeep": "Assistenten hade lagt den här för en registrering. Den stannar i valvet för gott.",
+    "vaultAddField": "För det som den här typen av objekt saknar plats för, som en klienthemlighet eller ett kundnummer. Du väljer namnet, och Bragnan kan använda det utan att se det.",
+    "vaultDuplicate": "Öppnar ett nytt objekt ifyllt från det här. Du ändrar det som skiljer sig och sparar. Originalet förblir som det är.",
     "api": {
       "check": "Anropar tjänsten nu med den sparade nyckeln, för att se att den fortfarande svarar. Inget ändras där.",
       "read": "Öppnar allt den skulle få göra, så att du kan kontrollera eller rätta det innan du godkänner.",

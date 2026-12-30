@@ -127,6 +127,8 @@ pub struct Listed {
     pub two_factor: bool,
     /// A card's brand and last four digits (ADR-0054).
     pub card: Option<Value>,
+    /// The names of the fields it has besides those of its kind (ADR-0273).
+    pub extra: Option<Value>,
     pub tags: Vec<String>,
 }
 
@@ -150,6 +152,7 @@ fn listed(reference: String, c: &Candidate) -> Listed {
         card: (c.kind == SecretKind::Card)
             .then(|| crate::cards::summary(&c.fields))
             .flatten(),
+        extra: crate::extra::names(&c.fields),
         tags: c.tags.clone(),
     }
 }
@@ -217,16 +220,6 @@ fn split(reference: &str) -> Option<(&str, &str)> {
     let plain =
         |s: &str| !s.is_empty() && s.len() <= 64 && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
     (plain(vault) && plain(id)).then_some((vault, id))
-}
-
-fn wipe(v: &mut Value) {
-    use zeroize::Zeroize;
-    match v {
-        Value::String(s) => s.zeroize(),
-        Value::Array(a) => a.iter_mut().for_each(wipe),
-        Value::Object(m) => m.values_mut().for_each(wipe),
-        _ => {}
-    }
 }
 
 // ── Sources in the database ─────────────────────────────────────────────────
@@ -389,7 +382,7 @@ pub async fn token(
             .to_owned(),
     );
     let mut fields = fields;
-    wipe(&mut fields);
+    crate::wipe(&mut fields);
     Ok(token)
 }
 
@@ -405,8 +398,12 @@ pub async fn apply(
     for item in found {
         let mut metadata = items::metadata(item.url.as_deref(), item.two_factor)
             .unwrap_or_else(|_| Value::Object(Map::new()));
-        if let (Some(card), Value::Object(m)) = (&item.card, &mut metadata) {
-            m.insert("card".into(), card.clone());
+        if let Value::Object(m) = &mut metadata {
+            for (key, shown) in [("card", &item.card), (crate::extra::KEY, &item.extra)] {
+                if let Some(shown) = shown {
+                    m.insert(key.into(), shown.clone());
+                }
+            }
         }
         let name: String = item.name.trim().chars().take(200).collect();
         let name = if name.is_empty() { "Item".to_owned() } else { name };

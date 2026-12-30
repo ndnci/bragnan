@@ -1134,8 +1134,9 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
          them (for example role button, name \"Sign in\"), or by visible `text`; when several match, \
          give `nth` (from 0). To sign in, never type a password or a code yourself: `type` with \
          `secret` in place of `value`, a handle from find_credentials (for the browser) and the \
-         field (`username`, `password`, or `totp` for the current two-step code); it is filled in on \
-         that site only and you never see it. During a sign-up, when the site shows a two-step key \
+         field (`username`, `password`, or `totp` for the current two-step code; `named` in place of \
+         `field` for another field find_credentials lists, by its name); it is filled in on that \
+         site only and you never see it. During a sign-up, when the site shows a two-step key \
          (\"[two-step key]\" in the page, or a QR code to scan), `save_two_factor` with the \
          `secret` handle of the new login saves it to the vault. To pay, get a card handle from \
          find_credentials (for payment), `type` its fields with `secret` (number, expiry or \
@@ -1167,7 +1168,8 @@ static ACT_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                     "type": "object",
                     "properties": {
                         "handle": { "type": "string", "maxLength": 100 },
-                        "field": { "type": "string", "enum": ["username", "password", "totp", "number", "expiry", "expiry_month", "expiry_year", "cvc", "holder", "address_line1", "address_line2", "city", "postal_code", "region", "country"] }
+                        "field": { "type": "string", "enum": ["username", "password", "totp", "number", "expiry", "expiry_month", "expiry_year", "cvc", "holder", "address_line1", "address_line2", "city", "postal_code", "region", "country"] },
+                        "named": { "type": "string", "maxLength": 60 }
                     },
                     "required": ["handle"],
                     "additionalProperties": false
@@ -1792,7 +1794,20 @@ impl Tool for BrowserTool {
                                     "A card field is filled without submit: pay with `pay`.".into(),
                                 ));
                             }
-                            let value = fill_value(&item, &field)?;
+                            let named = secret["named"].as_str().map(str::trim).filter(|n| !n.is_empty());
+                            let (field, value) = match named {
+                                // A card's own fields are the ones a checkout asks for.
+                                Some(name) if !is_card => {
+                                    let value = item
+                                        .extra(name)
+                                        .ok_or_else(|| super::credentials::no_field(name))?;
+                                    (name.to_owned(), Zeroizing::new(value.to_owned()))
+                                }
+                                _ => {
+                                    let value = fill_value(&item, &field)?;
+                                    (field, value)
+                                }
+                            };
                             drop(item);
                             let mut filled = args.clone();
                             filled["value"] = json!(value.as_str());

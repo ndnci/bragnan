@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Nouvel élément",
       "edit": "Modifier l’élément",
+      "copy": "Nouvel élément à partir de « {name} »",
+      "copyName": "{name} (copie)",
+      "copyHelp": "Ce que vous laissez vide est repris de l’original. Rien n’est créé avant d’enregistrer.",
       "kind": "Type",
       "workspace": "Espace de travail",
       "workspaceHelp": "Un élément peut être partagé avec les membres de son espace.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "L’assistant ne voit jamais cette carte : il remplit un paiement avec, et ne paie que si vous l’approuvez ou si une règle d’achat le permet. Une carte virtuelle avec un plafond, que beaucoup de banques proposent, est le choix le plus sûr.",
       "codeDropping": "Décochez « Supprimer le code à usage unique » pour en saisir un nouveau."
     },
+    "extra": {
+      "title": "Autres champs",
+      "intro": "Tout ce qui va avec cet élément, sous le nom que vous lui donnez : un secret client, un numéro de client. La valeur est chiffrée ; le nom se voit sans ouvrir l’élément.",
+      "value": "Valeur",
+      "add": "Ajouter un champ",
+      "remove": "Retirer ce champ"
+    },
     "show": "Afficher",
     "hide": "Masquer",
     "hidesSoon": "Masqué à nouveau dans {$secretSeconds} secondes.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Votre navigateur n’a pas autorisé la copie. Affichez la valeur et copiez-la à la main.",
     "empty": "Rien à copier.",
     "edit": "Modifier",
+    "duplicate": "Dupliquer",
     "delete": "Supprimer",
     "confirmDelete": "Supprimer « {name} » ? Il ne pourra pas être récupéré.",
     "expired": "Cet élément a expiré : il n’est plus utilisable. Modifiez-le pour saisir de nouvelles valeurs et une nouvelle date.",
@@ -6272,6 +6283,7 @@
         "copy": "copié",
         "totp": "code à usage unique",
         "edit": "modifié",
+        "duplicate": "dupliqué",
         "broker": "utilisé par {tool}"
       },
       "agent": "Bragnan (pour {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "En double dans le fichier",
       "hasCode": "Code à usage unique",
       "codeDropped": "Clé de code illisible ignorée",
+      "extraDropped": "Certains champs personnalisés ignorés",
+      "extraDroppedInfo": "Cet élément a plus de champs personnalisés que le coffre n’en garde, ou un champ trop long. Ils restent dans votre fichier.",
       "importButton": "{count, plural, one {Importer # élément} other {Importer # éléments}}",
       "imported": "{count, plural, one {# élément importé.} other {# éléments importés.}}",
       "exportTitle": "Exporter vos éléments",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Additionne maintenant la place que prend chaque partie. Cela peut prendre un moment.",
     "vaultKeep": "L’assistant l’avait mis ici pour une inscription. Il reste pour de bon dans votre coffre.",
+    "vaultAddField": "Pour ce que ce type d’élément ne prévoit pas, comme un secret client ou un numéro de client. Vous choisissez son nom, et Bragnan peut s’en servir sans le voir.",
+    "vaultDuplicate": "Ouvre un nouvel élément rempli à partir de celui-ci. Vous changez ce qui diffère, puis vous enregistrez. L’original reste tel quel.",
     "api": {
       "check": "Appelle le service maintenant avec la clé enregistrée, pour voir s’il répond toujours. Rien n’y change.",
       "read": "Ouvre tout ce qu’il aurait le droit de faire, pour que vous puissiez le vérifier ou le corriger avant d’accepter.",

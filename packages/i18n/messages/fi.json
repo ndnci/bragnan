@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Uusi kohde",
       "edit": "Muokkaa kohdetta",
+      "copy": "Uusi kohde kohteesta ”{name}”",
+      "copyName": "{name} (kopio)",
+      "copyHelp": "Tyhjäksi jättämäsi kentät otetaan alkuperäisestä. Mitään ei luoda ennen kuin tallennat.",
       "kind": "Tyyppi",
       "workspace": "Työtila",
       "workspaceHelp": "Kohteet voidaan jakaa työtilan jäsenten kesken.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "Avustaja ei koskaan näe tätä korttia: se täyttää kassan sillä ja maksaa vain, kun hyväksyt tai ostosääntö sallii sen. Virtuaalikortti, jolla on kulutusraja ja jota monet pankit tarjoavat, on turvallisin valinta.",
       "codeDropping": "Poista valinta kohdasta ”Poista kertakäyttökoodi” syöttääksesi uuden."
     },
+    "extra": {
+      "title": "Muut kentät",
+      "intro": "Kaikki muu, mikä kuuluu tähän kohteeseen, antamallasi nimellä: asiakassalaisuus, asiakasnumero. Arvo salataan; nimi näkyy kohdetta avaamatta.",
+      "value": "Arvo",
+      "add": "Lisää kenttä",
+      "remove": "Poista tämä kenttä"
+    },
     "show": "Näytä",
     "hide": "Piilota",
     "hidesSoon": "Piilotetaan uudelleen {$secretSeconds} sekunnin kuluttua.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Selaimesi ei sallinut kopiointia. Näytä arvo ja kopioi se käsin.",
     "empty": "Ei mitään kopioitavaa.",
     "edit": "Muokkaa",
+    "duplicate": "Monista",
     "delete": "Poista",
     "confirmDelete": "Poistetaanko ”{name}”? Sitä ei voi palauttaa.",
     "expired": "Tämä kohde on vanhentunut: sitä ei voi enää käyttää. Muokkaa sitä asettaaksesi uudet arvot ja uuden päivämäärän.",
@@ -6272,6 +6283,7 @@
         "copy": "kopioitu",
         "totp": "kertakoodi",
         "edit": "muokattu",
+        "duplicate": "monistettu",
         "broker": "käytetty {tool}"
       },
       "agent": "Bragnan (kohteelle {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Toistuu tiedostossa",
       "hasCode": "Kertakäyttökoodi",
       "codeDropped": "Lukukelvoton koodiavain jätetty pois",
+      "extraDropped": "Osa omista kentistä jätettiin pois",
+      "extraDroppedInfo": "Tässä kohteessa on enemmän omia kenttiä kuin holvi säilyttää, tai jokin niistä on liian pitkä. Ne ovat yhä tiedostossasi.",
       "importButton": "{count, plural, one {Tuo # kohde} other {Tuo # kohdetta}}",
       "imported": "{count, plural, one {# kohde tuotu.} other {# kohdetta tuotu.}}",
       "exportTitle": "Vie kohteesi",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Laskee nyt yhteen kunkin osan viemän tilan. Se voi kestää hetken.",
     "vaultKeep": "Avustaja oli laittanut sen tänne rekisteröitymistä varten. Se jää holviisi pysyvästi.",
+    "vaultAddField": "Sille, mille tällaisessa kohteessa ei ole paikkaa, kuten asiakassalaisuudelle tai asiakasnumerolle. Valitset nimen, ja Bragnan voi käyttää sitä näkemättä sitä.",
+    "vaultDuplicate": "Avaa uuden kohteen, joka on täytetty tämän pohjalta. Muutat sen, mikä eroaa, ja tallennat. Alkuperäinen pysyy ennallaan.",
     "api": {
       "check": "Kutsuu palvelua nyt tallennetulla avaimella nähdäkseen, että se vastaa edelleen. Mikään ei muutu siellä.",
       "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä.",

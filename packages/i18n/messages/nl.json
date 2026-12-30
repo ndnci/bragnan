@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Nieuw item",
       "edit": "Item bewerken",
+      "copy": "Nieuw item op basis van “{name}”",
+      "copyName": "{name} (kopie)",
+      "copyHelp": "Wat je leeg laat, wordt van het origineel overgenomen. Er wordt niets gemaakt totdat je opslaat.",
       "kind": "Type",
       "workspace": "Werkruimte",
       "workspaceHelp": "Items kunnen worden gedeeld met leden van hun werkruimte.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "De assistent ziet deze kaart nooit: hij vult er een afrekenpagina mee en betaalt alleen wanneer je goedkeurt of een aankoopregel dit toestaat. Een virtuele kaart met een bestedingslimiet, die veel banken aanbieden, is de veiligste keuze.",
       "codeDropping": "Schakel 'Verwijder de eenmalige code' uit om een nieuwe in te voeren."
     },
+    "extra": {
+      "title": "Andere velden",
+      "intro": "Alles wat verder bij dit item hoort, onder de naam die je eraan geeft: een clientgeheim, een klantnummer. De waarde is versleuteld; de naam is zichtbaar zonder het item te openen.",
+      "value": "Waarde",
+      "add": "Veld toevoegen",
+      "remove": "Dit veld verwijderen"
+    },
     "show": "Tonen",
     "hide": "Verbergen",
     "hidesSoon": "Wordt over {$secretSeconds} seconden opnieuw verborgen.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Je browser stond kopiëren niet toe. Toon de waarde en kopieer deze handmatig.",
     "empty": "Niets om te kopiëren.",
     "edit": "Bewerken",
+    "duplicate": "Dupliceren",
     "delete": "Verwijderen",
     "confirmDelete": "“{name}” verwijderen? Het kan niet worden hersteld.",
     "expired": "Dit item is verlopen: het kan niet meer worden gebruikt. Bewerk het om nieuwe waarden en een nieuwe datum in te stellen.",
@@ -6272,6 +6283,7 @@
         "copy": "gekopieerd",
         "totp": "eenmalige code",
         "edit": "bewerkt",
+        "duplicate": "gedupliceerd",
         "broker": "gebruikt door {tool}"
       },
       "agent": "Bragnan (voor {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Herhaald in het bestand",
       "hasCode": "Eenmalige code",
       "codeDropped": "Onleesbare codesleutel weggelaten",
+      "extraDropped": "Enkele eigen velden weggelaten",
+      "extraDroppedInfo": "Dit item heeft meer eigen velden dan de kluis bewaart, of een veld dat te lang is. Ze staan nog in je bestand.",
       "importButton": "{count, plural, one {Importeer # item} other {Importeer # items}}",
       "imported": "{count, plural, one {# item geïmporteerd} other {# items geïmporteerd}}",
       "exportTitle": "Exporteer je items",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Telt nu de ruimte op die elk onderdeel inneemt. Dit kan even duren.",
     "vaultKeep": "De assistent had het hier geplaatst voor een aanmelding. Het blijft voorgoed in je kluis.",
+    "vaultAddField": "Voor wat in dit soort item geen plaats heeft, zoals een clientgeheim of een klantnummer. Jij kiest de naam, en Bragnan kan het gebruiken zonder het te zien.",
+    "vaultDuplicate": "Opent een nieuw item, ingevuld op basis van dit item. Je past aan wat anders is en slaat op. Het origineel blijft zoals het is.",
     "api": {
       "check": "Roept de service nu aan met de opgeslagen sleutel, om te zien of die nog antwoordt. Er verandert daar niets.",
       "read": "Opent alles wat de API zou mogen doen, zodat je het kunt controleren of corrigeren voordat je het accepteert.",

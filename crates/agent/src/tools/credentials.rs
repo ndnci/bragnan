@@ -86,7 +86,7 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   (e.g. api.example.com); a handle only works with call_api toward that site or its \
                   subdomains, during this run. To sign in on a web page, give `for: browser`: you get the \
                   logins saved for that site, whose handles browser_act fills in (username, password, \
-                  two-step code) on that site only. To pay on a checkout page, give `for: payment`: you \
+                  two-step code, or another field the item lists) on that site only. To pay on a checkout page, give `for: payment`: you \
                   get the person's saved cards (brand and last digits), whose handles browser_act fills \
                   in (number, expiry, cvc, holder, billing address) on that site only; then pay with \
                   browser_act `pay`.",
@@ -247,12 +247,21 @@ impl Tool for FindCredentials {
                     "API key"
                 };
                 let (name, handle) = (&item.meta.name, handle.as_str());
+                let others: Vec<String> = bragnan_vault::extra::named(&item.meta.metadata)
+                    .into_iter()
+                    .map(|f| format!("“{}”", f.label))
+                    .collect();
                 if payment {
                     lines.push(format!(
                         "- {name} (card: {usage}; fill number, expiry, cvc, holder or the billing address with browser_act): handle {handle}"
                     ));
                 } else {
-                    lines.push(format!("- {name} ({usage}): handle {handle}"));
+                    let others = if others.is_empty() {
+                        String::new()
+                    } else {
+                        format!("; other fields: {}", others.join(", "))
+                    };
+                    lines.push(format!("- {name} ({usage}{others}): handle {handle}"));
                 }
             }
             tx.commit().await.map_err(db_err)?;
@@ -495,6 +504,7 @@ static CALL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "type": "object",
                 "properties": {
                     "handle": { "type": "string", "maxLength": 100 },
+                    "field": { "type": "string", "maxLength": 60, "description": "One of the item's other fields listed by find_credentials, by its name, to send in place of its key or password." },
                     "as": { "type": "string", "enum": ["bearer", "basic", "header", "query"] },
                     "name": { "type": "string", "maxLength": 100, "description": "Header or query parameter name for header/query." },
                     "prefix": { "type": "string", "maxLength": 40, "description": "header: the word before the key, e.g. Bot, Token, Key." }
@@ -583,6 +593,10 @@ impl Tool for CallApi {
             if let Some(credential) = args.get("credential") {
                 let handle = str_arg(credential, "handle").unwrap_or_default();
                 if let Some(name) = key_name(ctx, handle).await {
+                    let name = match str_arg(credential, "field") {
+                        Some(field) => format!("{name} · {field}"),
+                        None => name,
+                    };
                     out.push(Shown::text("key", name));
                 }
                 if let Ok(auth) = auth_of(credential) {
@@ -657,7 +671,10 @@ impl Tool for CallApi {
                 )
                 .await?;
                 tx.commit().await.map_err(db_err)?;
-                key = Some(Key::of(&resolved).map_err(|f| refused(&f, &host))?);
+                key = Some(match str_arg(cred, "field") {
+                    None => Key::of(&resolved).map_err(|f| refused(&f, &host))?,
+                    Some(field) => Key::of_field(&resolved, field).map_err(|_| no_field(field))?,
+                });
             }
 
             let call = Call {
@@ -714,6 +731,13 @@ impl Tool for CallApi {
             })
         })
     }
+}
+
+/// The item has no field of this name.
+pub(super) fn no_field(name: &str) -> ToolError {
+    ToolError::Invalid(format!(
+        "This saved item has no field “{name}”: find_credentials lists the ones it has."
+    ))
 }
 
 /// What the vault calls the item behind a handle of this request.

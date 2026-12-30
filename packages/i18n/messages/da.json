@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Nyt element",
       "edit": "Rediger element",
+      "copy": "Nyt element ud fra “{name}”",
+      "copyName": "{name} (kopi)",
+      "copyHelp": "Det, du lader stå tomt, hentes fra originalen. Intet oprettes, før du gemmer.",
       "kind": "Type",
       "workspace": "Arbejdsområde",
       "workspaceHelp": "Elementer kan deles med medlemmer af deres arbejdsområde.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "Assistenten ser aldrig dette kort: det udfylder en betaling med det og betaler kun, når du godkender, eller en købsregel tillader det. Et virtuelt kort med et forbrugsloft, som mange banker tilbyder, er det sikreste valg.",
       "codeDropping": "Fjern markeringen af “Fjern engangskoden” for at indtaste en ny."
     },
+    "extra": {
+      "title": "Andre felter",
+      "intro": "Alt andet, der hører til dette element, under det navn, du giver det: en klienthemmelighed, et kundenummer. Værdien er krypteret; navnet kan ses uden at åbne elementet.",
+      "value": "Værdi",
+      "add": "Tilføj et felt",
+      "remove": "Fjern dette felt"
+    },
     "show": "Vis",
     "hide": "Skjul",
     "hidesSoon": "Skjules igen om {$secretSeconds} sekunder.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Din browser tillod ikke kopiering. Vis værdien og kopiér den manuelt.",
     "empty": "Intet at kopiere.",
     "edit": "Rediger",
+    "duplicate": "Dupliker",
     "delete": "Slet",
     "confirmDelete": "Slet “{name}”? Den kan ikke gendannes.",
     "expired": "Dette element er udløbet: det kan ikke længere bruges. Rediger det for at angive nye værdier og en ny dato.",
@@ -6272,6 +6283,7 @@
         "copy": "kopieret",
         "totp": "engangskode",
         "edit": "redigeret",
+        "duplicate": "duplikeret",
         "broker": "brugt af {tool}"
       },
       "agent": "Bragnan (for {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Gentaget i filen",
       "hasCode": "Engangskode",
       "codeDropped": "Ulæselig kodenøgle udeladt",
+      "extraDropped": "Nogle brugerdefinerede felter udeladt",
+      "extraDroppedInfo": "Dette element har flere brugerdefinerede felter, end boksen gemmer, eller et, der er for langt. De er stadig i din fil.",
       "importButton": "{count, plural, one {Importer # element} other {Importer # elementer}}",
       "imported": "{count, plural, one {# element importeret.} other {# elementer importeret.}}",
       "exportTitle": "Eksporter dine elementer",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Lægger nu sammen, hvor meget plads hver del tager. Det kan tage et øjeblik.",
     "vaultKeep": "Assistenten havde lagt den her til en tilmelding. Den bliver i din boks for altid.",
+    "vaultAddField": "Til det, som denne slags element ikke har plads til, f.eks. en klienthemmelighed eller et kundenummer. Du vælger navnet, og Bragnan kan bruge det uden at se det.",
+    "vaultDuplicate": "Åbner et nyt element udfyldt ud fra dette. Du ændrer det, der er anderledes, og gemmer. Originalen forbliver, som den er.",
     "api": {
       "check": "Kalder tjenesten nu med den gemte nøgle for at se, at den stadig svarer. Intet ændres der.",
       "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer.",

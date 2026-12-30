@@ -174,6 +174,7 @@ mod tests {
             secret_headers: BTreeMap::from([(
                 "X-App-Key".to_owned(),
                 bragnan_apis::SecretHeader {
+                    field: None,
                     item: Default::default(),
                     before: String::new(),
                 },

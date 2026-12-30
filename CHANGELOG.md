@@ -47,6 +47,13 @@ its Conventional Commits.
   ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
 - After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
 
+### Vault
+- **Add your own fields to an item**, under the name you choose: a client secret beside a client ID, the customer number of your bank. One item is enough where it took
+  two. Your assistant can use them without seeing them, in a call, in a header of an API or on a sign-in page.
+- **Duplicate an item**: a new one opens filled in from it, you change what differs, and save.
+- **Imports keep the custom fields** of Bitwarden, 1Password and Proton Pass, which were left out until now. Exports write them too.
+- Changing the key of an API no longer erases what you had written beside it in the vault.
+
 ### Administration
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.

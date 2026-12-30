@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Nytt element",
       "edit": "Rediger element",
+      "copy": "Nytt element ut fra «{name}»",
+      "copyName": "{name} (kopi)",
+      "copyHelp": "Det du lar stå tomt, hentes fra originalen. Ingenting opprettes før du lagrer.",
       "kind": "Type",
       "workspace": "Arbeidsområde",
       "workspaceHelp": "Elementer kan deles med medlemmer av arbeidsområdet.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "Assistenten ser aldri dette kortet: det fyller ut en betalingsside fra det, og betaler bare når du godkjenner eller en kjøpsregel tillater det. Et virtuelt kort med en forbruksgrense, som mange banker tilbyr, er det sikreste valget.",
       "codeDropping": "Fjern merket for «Fjern engangskoden» for å angi en ny."
     },
+    "extra": {
+      "title": "Andre felter",
+      "intro": "Alt annet som hører til dette elementet, under navnet du gir det: en klienthemmelighet, et kundenummer. Verdien er kryptert; navnet vises uten å åpne elementet.",
+      "value": "Verdi",
+      "add": "Legg til et felt",
+      "remove": "Fjern dette feltet"
+    },
     "show": "Vis",
     "hide": "Skjul",
     "hidesSoon": "Skjules igjen om {$secretSeconds} sekunder.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Nettleseren din tillot ikke kopiering. Vis verdien og kopier den manuelt.",
     "empty": "Ingenting å kopiere.",
     "edit": "Rediger",
+    "duplicate": "Dupliser",
     "delete": "Slett",
     "confirmDelete": "Slett «{name}»? Den kan ikke gjenopprettes.",
     "expired": "Denne varen er utløpt: den kan ikke lenger brukes. Rediger den for å sette nye verdier og en ny dato.",
@@ -6272,6 +6283,7 @@
         "copy": "kopiert",
         "totp": "engangskode",
         "edit": "redigert",
+        "duplicate": "duplisert",
         "broker": "brukt av {tool}"
       },
       "agent": "Bragnan (for {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Gjentatt i filen",
       "hasCode": "Engangskode",
       "codeDropped": "Ulestelig kodenøkkel utelatt",
+      "extraDropped": "Noen egendefinerte felter utelatt",
+      "extraDroppedInfo": "Dette elementet har flere egendefinerte felter enn hvelvet tar vare på, eller et som er for langt. De er fortsatt i filen din.",
       "importButton": "{count, plural, one {Importer # element} other {Importer # elementer}}",
       "imported": "{count, plural, one {# element importert.} other {# elementer importert.}}",
       "exportTitle": "Eksporter dine elementer",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Summerer nå plassen som hver del tar. Det kan ta et øyeblikk.",
     "vaultKeep": "Assistenten hadde lagt den her for en påmelding. Den blir liggende i hvelvet ditt for godt.",
+    "vaultAddField": "For det denne typen element ikke har plass til, som en klienthemmelighet eller et kundenummer. Du velger navnet, og Bragnan kan bruke det uten å se det.",
+    "vaultDuplicate": "Åpner et nytt element fylt ut fra dette. Du endrer det som er annerledes, og lagrer. Originalen blir som den er.",
     "api": {
       "check": "Kaller tjenesten nå med den lagrede nøkkelen, for å se at den fortsatt svarer. Ingenting endres der.",
       "read": "Åpner alt den ville få lov til å gjøre, slik at du kan kontrollere eller rette det før du godtar.",

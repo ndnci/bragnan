@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "New item",
       "edit": "Edit item",
+      "copy": "New item from “{name}”",
+      "copyName": "{name} (copy)",
+      "copyHelp": "What you leave empty is taken from the original. Nothing is made until you save.",
       "kind": "Kind",
       "workspace": "Workspace",
       "workspaceHelp": "Items can be shared with members of their workspace.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "The assistant never sees this card: it fills a checkout from it, and pays only when you approve or a purchase rule allows it. A virtual card with a spending limit, which many banks offer, is the safest choice.",
       "codeDropping": "Untick “Remove the one-time code” to enter a new one."
     },
+    "extra": {
+      "title": "Other fields",
+      "intro": "Whatever else goes with this item, under the name you give it: a client secret, a customer number. The value is encrypted; the name shows without opening the item.",
+      "value": "Value",
+      "add": "Add a field",
+      "remove": "Remove this field"
+    },
     "show": "Show",
     "hide": "Hide",
     "hidesSoon": "Hidden again in {$secretSeconds} seconds.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Your browser did not allow copying. Show the value and copy it by hand.",
     "empty": "Nothing to copy.",
     "edit": "Edit",
+    "duplicate": "Duplicate",
     "delete": "Delete",
     "confirmDelete": "Delete “{name}”? It cannot be recovered.",
     "expired": "This item has expired: it can no longer be used. Edit it to set new values and a new date.",
@@ -6272,6 +6283,7 @@
         "copy": "copied",
         "totp": "one-time code",
         "edit": "edited",
+        "duplicate": "duplicated",
         "broker": "used by {tool}"
       },
       "agent": "Bragnan (for {name})"
@@ -6295,6 +6307,8 @@
       "repeated": "Repeated in the file",
       "hasCode": "One-time code",
       "codeDropped": "Unreadable code key left out",
+      "extraDropped": "Some custom fields left out",
+      "extraDroppedInfo": "This item has more custom fields than the vault keeps, or one that is too long. They are still in your file.",
       "importButton": "{count, plural, one {Import # item} other {Import # items}}",
       "imported": "{count, plural, one {# item imported.} other {# items imported.}}",
       "exportTitle": "Export your items",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Adds up now the place taken by each part. It can take a moment.",
     "vaultKeep": "The assistant had put it here for a sign-up. It stays in your vault for good.",
+    "vaultAddField": "For what this kind of item has no place for, such as a client secret or a customer number. You choose its name, and Bragnan can use it without seeing it.",
+    "vaultDuplicate": "Opens a new item filled in from this one. You change what differs, then save. The original stays as it is.",
     "api": {
       "check": "Calls the service now with the saved key, to see that it still answers. Nothing changes there.",
       "read": "Opens everything it would be allowed to do, for you to check or correct before you accept.",

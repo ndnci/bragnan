@@ -6199,6 +6199,9 @@
     "editor": {
       "new": "Yeni öğe",
       "edit": "Öğeyi düzenle",
+      "copy": "“{name}” öğesinden yeni öğe",
+      "copyName": "{name} (kopya)",
+      "copyHelp": "Boş bıraktıklarınız asıl öğeden alınır. Kaydedene kadar hiçbir şey oluşturulmaz.",
       "kind": "Tür",
       "workspace": "Çalışma alanı",
       "workspaceHelp": "Öğeler, çalışma alanı üyeleriyle paylaşılabilir.",
@@ -6211,6 +6214,13 @@
       "cardHelp": "Asistan bu kartı asla görmez: ödeme sayfasını onunla doldurur ve yalnızca siz onayladığınızda veya bir satın alma kuralı izin verdiğinde ödeme yapar. Birçok bankanın sunduğu harcama limiti olan sanal kart en güvenli seçenektir.",
       "codeDropping": "Yeni bir kod girmek için “Tek kullanımlık kodu kaldır” seçeneğinin işaretini kaldırın."
     },
+    "extra": {
+      "title": "Diğer alanlar",
+      "intro": "Bu öğeyle birlikte gelen diğer her şey, verdiğiniz adla: bir istemci sırrı, bir müşteri numarası. Değer şifrelenir; ad, öğe açılmadan görünür.",
+      "value": "Değer",
+      "add": "Alan ekle",
+      "remove": "Bu alanı kaldır"
+    },
     "show": "Göster",
     "hide": "Gizle",
     "hidesSoon": "{$secretSeconds} saniye sonra tekrar gizlenir.",
@@ -6220,6 +6230,7 @@
     "copyFailed": "Tarayıcınız kopyalamaya izin vermedi. Değeri gösterin ve elle kopyalayın.",
     "empty": "Kopyalanacak bir şey yok.",
     "edit": "Düzenle",
+    "duplicate": "Çoğalt",
     "delete": "Sil",
     "confirmDelete": "“{name}” silinsin mi? Geri getirilemez.",
     "expired": "Bu öğenin süresi doldu: artık kullanılamaz. Yeni değerler ve yeni bir tarih belirlemek için düzenleyin.",
@@ -6272,6 +6283,7 @@
         "copy": "kopyalandı",
         "totp": "tek kullanımlık kod",
         "edit": "düzenlendi",
+        "duplicate": "çoğaltıldı",
         "broker": "{tool} tarafından kullanıldı"
       },
       "agent": "Bragnan ({name} için)"
@@ -6295,6 +6307,8 @@
       "repeated": "Dosyada tekrarlanmış",
       "hasCode": "Tek kullanımlık kod",
       "codeDropped": "Okunamayan kod anahtarı atlandı",
+      "extraDropped": "Bazı özel alanlar atlandı",
+      "extraDroppedInfo": "Bu öğede kasanın sakladığından daha fazla özel alan ya da çok uzun bir alan var. Bunlar dosyanızda duruyor.",
       "importButton": "{count, plural, one {# öğe içe aktar} other {# öğe içe aktar}}",
       "imported": "{count, plural, one {# öğe içe aktarıldı.} other {# öğe içe aktarıldı.}}",
       "exportTitle": "Öğelerinizi dışa aktar",
@@ -16919,6 +16933,8 @@
     },
     "measure": "Her parçanın kapladığı yeri şimdi toplar. Bu biraz zaman alabilir.",
     "vaultKeep": "Asistan bunu bir kayıt için buraya koymuştu. Kasanızda kalıcı olarak kalır.",
+    "vaultAddField": "Bu tür bir öğede yeri olmayanlar için, örneğin bir istemci sırrı veya müşteri numarası. Adını siz seçersiniz; Bragnan onu görmeden kullanabilir.",
+    "vaultDuplicate": "Bu öğeye göre doldurulmuş yeni bir öğe açar. Farklı olanı değiştirip kaydedersiniz. Asıl öğe olduğu gibi kalır.",
     "api": {
       "check": "Kaydedilen anahtarla şimdi hizmeti çağırır, hâlâ yanıt verip vermediğini görmek için. Orada hiçbir şey değişmez.",
       "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için.",

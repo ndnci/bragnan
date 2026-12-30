@@ -191,11 +191,22 @@ pub async fn key(
     login: bool,
     reason: &str,
 ) -> Result<Key, Error> {
+    let resolved = opened(tx, env, scope, secret_id, login, reason).await?;
+    Key::of(&resolved).map_err(|f| Error::field("secret_id", f.code()))
+}
+
+async fn opened(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    secret_id: Uuid,
+    login: bool,
+    reason: &str,
+) -> Result<broker::Resolved, Error> {
     let item = usable_item(tx, secret_id, login).await?;
     let kind = SecretKind::parse(&item.meta.kind).ok_or_else(Error::not_found)?;
     let plain = bragnan_vault::sources::reveal(tx, env, scope, secret_id, reason).await?;
-    let resolved = broker::Resolved::opened(secret_id, kind, &plain)?;
-    Key::of(&resolved).map_err(|f| Error::field("secret_id", f.code()))
+    broker::Resolved::opened(secret_id, kind, &plain)
 }
 
 /// Opens everything a call to `target` takes from the vault: its key, and what its headers name. `None` when it
@@ -228,10 +239,17 @@ pub async fn add_headers(
     reason: &str,
 ) -> Result<(), Error> {
     for (name, header) in &target.secret_headers {
-        let item = key(tx, env, scope, header.item, false, reason)
+        let item = opened(tx, env, scope, header.item, false, reason)
             .await
+            .and_then(|item| {
+                match &header.field {
+                    Some(field) => Key::of_field(&item, field),
+                    None => Key::of(&item),
+                }
+                .map_err(|f| Error::field("secret_id", f.code()))
+            })
             .map_err(|e| match e.fields.first().map(|f| f.code.as_str()) {
-                Some("unknown") => Error::field("headers", "no_key"),
+                Some("unknown" | "no_key") => Error::field("headers", "no_key"),
                 Some("expired") => Error::field("headers", "expired"),
                 Some("empty_key") => Error::field("headers", "empty_key"),
                 Some(_) => Error::field("headers", "invalid"),

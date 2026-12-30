@@ -198,6 +198,9 @@ pub enum Setup {
 pub struct SecretHeader {
     /// A login or an API key of the vault.
     pub item: Uuid,
+    /// A field the person added to it (ADR-0273), by its id. Without one, its key or its password is sent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub field: Option<String>,
     /// What is written before its value, as it is.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub before: String,
@@ -379,6 +382,7 @@ impl Target {
                 || http::header_name(name).is_err()
                 || value.before.len() > 100
                 || value.before.chars().any(char::is_control)
+                || value.field.as_ref().is_some_and(|f| f.is_empty() || f.len() > 60)
             {
                 return Err(Error::field("headers", "invalid"));
             }
@@ -544,6 +548,7 @@ mod tests {
             let mut c = custom();
             c.auth = Auth::None;
             let header = SecretHeader {
+                field: None,
                 item: Uuid::nil(),
                 before: before.into(),
             };
@@ -573,6 +578,7 @@ mod tests {
         let mut twice = custom();
         twice.headers.insert("X-App-Key".into(), "1".into());
         let header = SecretHeader {
+            field: None,
             item: Uuid::nil(),
             before: String::new(),
         };
