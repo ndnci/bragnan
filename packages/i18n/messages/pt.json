@@ -690,6 +690,7 @@
         "addresses": "Abrir qualquer endereço, mesmo após ler conteúdo externo",
         "always": "Até retirar a permissão.",
         "until": "Até {date}.",
+        "inAutomation": "Apenas na automação “{name}”, até retirar a permissão.",
         "takeBack": "Retirar",
         "takeBackOf": "Retirar permissão: {action}",
         "service": "Tudo com {service}",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "Este link de configuração já não funciona: expirou ou foi substituído por um mais recente. Use o link mais recente que o servidor exibiu ou obtenha um novo com “bragnan admin bootstrap-token”.",
     "webgl": "A renderização 3D está indisponível; a mostrar uma esfera simplificada.",
     "fields": {
+      "no_automation": "Nenhuma automação pediu isto.",
       "required": "Este campo é obrigatório.",
       "too_long": "Isso é muito longo.",
       "too_short": "Isso é muito curto.",
@@ -2285,6 +2287,9 @@
         "critical": "Crítico"
       },
       "everyTime": "Ações críticas perguntam sempre.",
+      "from": "Pedido pela sua automação “{name}”. Volta a perguntar em cada execução, a menos que o permita para todas.",
+      "everyRun": "Permitir em cada execução",
+      "everyRunAbout": "Permite esta ação apenas nesta automação, faça o que fizer com ela: {action}. Pode retirar a permissão no Meu Bragnan, em Permissões.",
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque este pedido leu conteúdo de fora, e ninguém deu a ele este endereço: nem o utilizador, nem o que ele leu. Um endereço pode transportar dados para fora.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "Ele perguntará novamente na próxima vez.",
         "request": "Até o final deste pedido",
         "hour": "Por uma hora",
+        "automation": "Em cada execução desta automação",
+        "automationAbout": "Apenas em “{name}”. Continua a perguntar em todo o resto.",
         "always": "Sempre",
         "anyAddress": "Qualquer endereço, independentemente do site.",
         "sameAction": "Sempre que ele quiser fazer isto: {action}.",

@@ -1,6 +1,7 @@
 "use client";
 
-import { Button, Loader, Popover, Spoiler, TextInput } from "@mantine/core";
+import { Button, Loader, Spoiler, TextInput } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { Alert } from "@/components/Alert";
 import {
   IconArrowsExchange,

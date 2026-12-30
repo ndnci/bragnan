@@ -26,6 +26,14 @@ its Conventional Commits.
 - **Keep several**, with a name each, and go from one to the other. Two that would be the same are never kept twice. A phone has choices of its own.
 - Those who run an instance make the one everybody starts with, in the same editor.
 
+### What waits for you
+- **An automation that waits for you says its name**, what it stopped before, and opens the right request. It said "Your approval is needed", with a link to the home
+  page.
+- **Allow at every run**: allow an action in one automation for good, and nowhere else. "Until this request ends" was for one run, so the same question came back every
+  morning. The button is on the card, in the inbox, on the phone and in the terminal.
+- **Fewer reminders**: what waits is said again in one message, even when it was asked an hour apart.
+- **A choice in the arrow of "Allow" is no longer lost in the inbox.** Pressing it could close the inbox without answering, unless the click was very short.
+
 ### Podman instead of Docker
 - **Bragnan installs on Podman**, which comes with Debian, Ubuntu and others: the installer takes it when it is there and Docker is not, or with
   `--engine podman`. The same images, updates and backups, and the programs of your assistant stay under gVisor.

@@ -30,6 +30,8 @@ export interface ApprovalLike {
   canRemember: boolean;
   /** The connected service it goes to: everything of it can be allowed for longer. */
   service: AskedService | null;
+  /** The name of the automation that asks, and will again at each run (ADR-0268). */
+  automation: string | null;
   /** What a connected service asks, instead of an approval. */
   question: ServerAsks | null;
   /** `outside_content` or `unknown_address`: what the request read could be steering it. */
@@ -83,6 +85,7 @@ function What({ asked: a }: { asked: ApprovalLike }) {
 const LONGER = [
   { value: "request", icon: "untilDone" },
   { value: "hour", icon: "clock" },
+  { value: "automation", icon: "repeat" },
   { value: "always", icon: "always" },
 ] as const;
 
@@ -175,6 +178,8 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
   /** A critical action of a connected service can be allowed for longer (ADR-0225); one of Bragnan cannot. */
   const everyTime = a.risk === "critical" && !a.canRemember;
   const service = about === "sameAction" ? a.service : null;
+  const ways = LONGER.filter(({ value }) => a.automation || value !== "automation");
+  const where = a.automation ? tl("automationAbout", { name: a.automation }) : undefined;
   return (
     <Card>
       <Heading
@@ -200,6 +205,20 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
       {/* Not beside a yes that holds for the whole request, which says how long. */}
       {everyTime && !a.shown.some((s) => s.name === "for_minutes") && <Note>{t("everyTime")}</Note>}
       {error && <Notice tone="danger">{tc("error")}</Notice>}
+      {now === "pending" && a.automation && a.canRemember && (
+        <>
+          <Note>{t("from", { name: a.automation })}</Note>
+          <Button
+            kind="light"
+            small
+            icon="repeat"
+            label={t("everyRun")}
+            accessibilityHint={t("everyRunAbout", { action })}
+            disabled={!!busy}
+            onPress={() => void decide(true, "automation")}
+          />
+        </>
+      )}
       {now === "pending" ? (
         <Actions
           end
@@ -248,11 +267,12 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                 {
                   title: tl(about, { action }),
                   about: about === "noDoubt" ? tl("noDoubtAbout") : undefined,
-                  answers: LONGER.map(({ value, icon }) => ({
+                  answers: ways.map(({ value, icon }) => ({
                     value,
                     icon,
                     name: tl(value),
-                    about: value === "always" ? tl("alwaysAbout") : undefined,
+                    about:
+                      value === "always" ? tl("alwaysAbout") : value === "automation" ? where : undefined,
                   })),
                 },
                 ...(service
@@ -260,18 +280,22 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                       {
                         title: tl("everything", { service: service.name }),
                         about: tl("everythingAbout", { service: service.name }),
-                        answers: LONGER.map(({ value, icon }) => ({
-                          value: `service.${value}` as const,
-                          icon,
-                          name: tl(value),
-                          about:
-                            value !== "always"
-                              ? undefined
-                              : tl(service.always ? "everythingAlways" : "everythingDestroys", {
-                                  service: service.name,
-                                }),
-                          disabled: value === "always" && !service.always,
-                        })),
+                        answers: ways
+                          .filter(({ value }) => value !== "automation" || service.always)
+                          .map(({ value, icon }) => ({
+                            value: `service.${value}` as const,
+                            icon,
+                            name: tl(value),
+                            about:
+                              value === "always"
+                                ? tl(service.always ? "everythingAlways" : "everythingDestroys", {
+                                    service: service.name,
+                                  })
+                                : value === "automation"
+                                  ? where
+                                  : undefined,
+                            disabled: value === "always" && !service.always,
+                          })),
                       },
                     ]
                   : []),
@@ -279,11 +303,13 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                 {
                   title: tl("whatever"),
                   about: tl("whateverAbout"),
-                  answers: LONGER.filter(({ value }) => value !== "always").map(({ value, icon }) => ({
-                    value: `everything.${value}` as const,
-                    icon,
-                    name: tl(value),
-                  })),
+                  answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(
+                    ({ value, icon }) => ({
+                      value: `everything.${value}` as const,
+                      icon,
+                      name: tl(value),
+                    }),
+                  ),
                 },
               ]}
             />

@@ -8,6 +8,7 @@ import {
   IconClock,
   IconInfinity,
   IconMessageCheck,
+  IconRepeat,
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
@@ -22,7 +23,7 @@ import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { CodeBlock } from "../answer/CodeBlock";
 import { AnswerMenu } from "../AnswerMenu";
-import { InfoBadge } from "../Explain";
+import { Explained, InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
 import { PhoneQuestion } from "./PhoneQuestion";
 import { ServerQuestion } from "./ServerQuestion";
@@ -39,6 +40,8 @@ export interface Asked {
   canRemember: boolean;
   /** The connected service it goes to: everything of it can be allowed for longer. */
   service: AskedService | null;
+  /** The name of the automation that asks, and will again at each run (ADR-0268). */
+  automation: string | null;
   /** What a connected service asks, instead of an approval. */
   question: ServerAsks | null;
   reason: string | null;
@@ -169,6 +172,26 @@ function ActionCard({
           </p>
         ))}
       {asked.some((a) => a.searchMissing) && <SearchMissing />}
+      {first.automation && first.canRemember && (
+        <div
+          className="flex flex-col items-start gap-1.5 rounded-xl bg-accent/10 px-2.5 py-2"
+          data-testid="approval-automation"
+        >
+          <p className="m-0 text-[11px] [overflow-wrap:anywhere]">{t("from", { name: first.automation })}</p>
+          <Explained info={t("everyRunAbout", { action })}>
+            <Button
+              size="compact-xs"
+              radius="xl"
+              variant="light"
+              leftSection={<IconRepeat size={14} aria-hidden="true" />}
+              disabled={decide.isPending}
+              onClick={() => answer(true, "automation")}
+            >
+              {t("everyRun")}
+            </Button>
+          </Explained>
+        </div>
+      )}
       {handover && (
         <div className="flex flex-wrap items-center gap-2">
           <Button size="compact-sm" leftSection={<IconBrowser size={16} />} onClick={onLive}>
@@ -210,6 +233,7 @@ function ActionCard({
                 more: about === "noDoubt" ? t("longer.noDoubtAbout") : undefined,
               }}
               service={about === "sameAction" ? first.service : null}
+              automation={first.automation}
               busy={decide.isPending}
               onPick={(remember, covers) => answer(true, remember, covers)}
             />
@@ -264,6 +288,7 @@ function What({ asked: a }: { asked: Asked }) {
 const LONGER = [
   { value: "request", icon: IconMessageCheck },
   { value: "hour", icon: IconClock },
+  { value: "automation", icon: IconRepeat },
   { value: "always", icon: IconInfinity },
 ] as const;
 
@@ -275,6 +300,7 @@ function Longer({
   several,
   about,
   service,
+  automation,
   busy,
   onPick,
 }: {
@@ -283,6 +309,8 @@ function Longer({
   about: { title: string; more?: string };
   /** The connected service it goes to: everything of it can be allowed too. */
   service: AskedService | null;
+  /** The automation that asks, by its name: it can be allowed there alone. */
+  automation: string | null;
   /** An answer is on its way. */
   busy: boolean;
   onPick: (remember: Remember, covers: Covers) => void;
@@ -290,6 +318,8 @@ function Longer({
   const t = useTranslations("run.approval.longer");
   type For = Exclude<Remember, "once">;
   type Way = Remember | `${Exclude<Covers, "action">}.${For}`;
+  const ways = LONGER.filter(({ value }) => automation || value !== "automation");
+  const where = automation ? t("automationAbout", { name: automation }) : undefined;
   return (
     <AnswerMenu<Way>
       label={t("label")}
@@ -313,11 +343,11 @@ function Longer({
         {
           title: about.title,
           about: about.more,
-          answers: LONGER.map(({ value, icon }) => ({
+          answers: ways.map(({ value, icon }) => ({
             value,
             icon,
             name: t(value),
-            about: value === "always" ? t("alwaysAbout") : undefined,
+            about: value === "always" ? t("alwaysAbout") : value === "automation" ? where : undefined,
           })),
         },
         ...(service
@@ -325,18 +355,22 @@ function Longer({
               {
                 title: t("everything", { service: service.name }),
                 about: t("everythingAbout", { service: service.name }),
-                answers: LONGER.map(({ value, icon }) => ({
-                  value: `service.${value}` as const,
-                  icon,
-                  name: t(value),
-                  about:
-                    value !== "always"
-                      ? undefined
-                      : t(service.always ? "everythingAlways" : "everythingDestroys", {
-                          service: service.name,
-                        }),
-                  disabled: value === "always" && !service.always,
-                })),
+                answers: ways
+                  .filter(({ value }) => value !== "automation" || service.always)
+                  .map(({ value, icon }) => ({
+                    value: `service.${value}` as const,
+                    icon,
+                    name: t(value),
+                    about:
+                      value === "always"
+                        ? t(service.always ? "everythingAlways" : "everythingDestroys", {
+                            service: service.name,
+                          })
+                        : value === "automation"
+                          ? where
+                          : undefined,
+                    disabled: value === "always" && !service.always,
+                  })),
               },
             ]
           : []),
@@ -344,11 +378,13 @@ function Longer({
         {
           title: t("whatever"),
           about: t("whateverAbout"),
-          answers: LONGER.filter(({ value }) => value !== "always").map(({ value, icon }) => ({
-            value: `everything.${value}` as const,
-            icon,
-            name: t(value),
-          })),
+          answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(
+            ({ value, icon }) => ({
+              value: `everything.${value}` as const,
+              icon,
+              name: t(value),
+            }),
+          ),
         },
       ]}
     />

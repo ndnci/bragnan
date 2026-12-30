@@ -690,6 +690,7 @@
         "addresses": "Avaa mikä tahansa osoite, vaikka luettuaan sisältöä ulkopuolelta",
         "always": "Kunnes perut sen.",
         "until": "{date} asti.",
+        "inAutomation": "Vain automaatiossa ”{name}”, kunnes perut sen.",
         "takeBack": "Peru",
         "takeBackOf": "Peru: {action}",
         "service": "Kaikki {service}:n kanssa",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "Tämä asetuslinkki ei enää toimi: se on vanhentunut tai uudempi on korvannut sen. Käytä uusinta linkkiä, jonka palvelin tulosti, tai hanki uusi komennolla ”bragnan admin bootstrap-token”.",
     "webgl": "3D-renderöinti ei ole käytettävissä; näytetään yksinkertaistettu pallo.",
     "fields": {
+      "no_automation": "Mikään automaatio ei ole pyytänyt tätä.",
       "required": "Tämä kenttä on pakollinen.",
       "too_long": "Tämä on liian pitkä.",
       "too_short": "Tämä on liian lyhyt.",
@@ -2285,6 +2287,9 @@
         "critical": "Kriittinen"
       },
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
+      "from": "Automaatiosi ”{name}” kysyy. Se kysyy uudelleen joka suorituskerralla, ellet salli sitä kaikille.",
+      "everyRun": "Salli joka suorituskerralla",
+      "everyRunAbout": "Sallii tämän toiminnon vain tässä automaatiossa, käyttipä se sitä mihin tahansa: {action}. Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "Se kysyy uudelleen ensi kerralla.",
         "request": "Kunnes tämä pyyntö päättyy",
         "hour": "Tunniksi",
+        "automation": "Tämän automaation joka suorituskerralla",
+        "automationAbout": "Vain automaatiossa ”{name}”. Kaikkialla muualla se kysyy edelleen.",
         "always": "Aina",
         "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
         "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",

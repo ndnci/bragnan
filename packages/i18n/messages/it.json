@@ -690,6 +690,7 @@
         "addresses": "Apri qualsiasi indirizzo, anche dopo aver letto contenuti esterni",
         "always": "Finché non lo revochi.",
         "until": "Fino al {date}.",
+        "inAutomation": "Solo nell’automazione «{name}», finché non lo revochi.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
         "service": "Tutto con {service}",
@@ -1920,6 +1921,7 @@
     "invalidSetupToken": "Questo link di configurazione non funziona più: è scaduto o è stato sostituito da uno più recente. Usa l’ultimo link mostrato dal server, o ottienine uno nuovo con «bragnan admin bootstrap-token».",
     "webgl": "Il rendering 3D non è disponibile; viene mostrata una sfera semplificata.",
     "fields": {
+      "no_automation": "Nessuna automazione lo ha chiesto.",
       "required": "Questo campo è obbligatorio.",
       "too_long": "È troppo lungo.",
       "too_short": "È troppo corto.",
@@ -2285,6 +2287,9 @@
         "critical": "Critico"
       },
       "everyTime": "Le azioni critiche chiedono ogni volta.",
+      "from": "Richiesto dalla tua automazione «{name}». Lo chiederà di nuovo a ogni esecuzione, a meno che tu non lo consenta per tutte.",
+      "everyRun": "Consenti a ogni esecuzione",
+      "everyRunAbout": "Consente questa azione solo in questa automazione, qualunque cosa ne faccia: {action}. Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
       "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno.",
       "why": {
@@ -2430,6 +2435,8 @@
         "onceAbout": "Chiederà di nuovo la prossima volta.",
         "request": "Fino alla fine di questa richiesta",
         "hour": "Per un'ora",
+        "automation": "A ogni esecuzione di questa automazione",
+        "automationAbout": "Solo in «{name}». Altrove continua a chiedere.",
         "always": "Sempre",
         "anyAddress": "Qualsiasi indirizzo, indipendentemente dal sito.",
         "sameAction": "Ogni volta che vuole fare questo: {action}.",

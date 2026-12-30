@@ -117,7 +117,7 @@ function shared() {
             subjects: web.tools.groups,
             approval: only(
               web.run.approval,
-              "title titleSeveral approve deny oneByOne together risk everyTime longer outsideContent unknownAddress why named fields inWords inWordsAbout",
+              "title titleSeveral approve deny oneByOne together risk everyTime from everyRun everyRunAbout longer outsideContent unknownAddress why named fields inWords inWordsAbout",
             ),
             question: web.run.question,
             screen: only(web.run.screen, "elsewhere openElsewhere"),

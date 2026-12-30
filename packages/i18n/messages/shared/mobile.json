@@ -211,6 +211,9 @@
         "critical": "Critical"
       },
       "everyTime": "Critical actions ask every time.",
+      "from": "Asked by your automation “{name}”. It asks again at every run, unless you allow it for all of them.",
+      "everyRun": "Allow at every run",
+      "everyRunAbout": "Allows this action in this automation only, whatever it does with it: {action}. You can take it back in My Bragnan, under Permissions.",
       "longer": {
         "label": "For longer",
         "once": "This time",
@@ -218,6 +221,8 @@
         "onceAbout": "It asks again next time.",
         "request": "Until this request ends",
         "hour": "For an hour",
+        "automation": "At every run of this automation",
+        "automationAbout": "Only in “{name}”. It still asks everywhere else.",
         "always": "Always",
         "anyAddress": "Any address, whatever the site.",
         "sameAction": "Every time it wants to do this: {action}.",
@@ -2767,6 +2772,9 @@
         "critical": "Critique"
       },
       "everyTime": "Les actions critiques demandent à chaque fois.",
+      "from": "Demandé par votre automatisation « {name} ». Elle redemandera à chaque exécution, sauf si vous l’autorisez pour toutes.",
+      "everyRun": "Autoriser à chaque exécution",
+      "everyRunAbout": "Autorise cette action dans cette automatisation seulement, quoi qu’elle en fasse : {action}. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
       "longer": {
         "label": "Autoriser pour plus longtemps",
         "once": "Cette fois",
@@ -2774,6 +2782,8 @@
         "onceAbout": "Il redemande la prochaine fois.",
         "request": "Jusqu’à la fin de cette demande",
         "hour": "Pour une heure",
+        "automation": "À chaque exécution de cette automatisation",
+        "automationAbout": "Seulement dans « {name} ». Il demande toujours partout ailleurs.",
         "always": "Toujours",
         "anyAddress": "N’importe quelle adresse, quel que soit le site.",
         "sameAction": "Chaque fois qu’il veut faire ceci : {action}.",
@@ -5323,6 +5333,9 @@
         "critical": "Crítico"
       },
       "everyTime": "Las acciones críticas preguntan cada vez.",
+      "from": "Lo pide tu automatización «{name}». Volverá a preguntar en cada ejecución, salvo que lo permitas para todas.",
+      "everyRun": "Permitir en cada ejecución",
+      "everyRunAbout": "Permite esta acción solo en esta automatización, haga lo que haga con ella: {action}. Puedes revocarlo en Mi Bragnan, en Permisos.",
       "longer": {
         "label": "Permite por más tiempo",
         "once": "Esta vez",
@@ -5330,6 +5343,8 @@
         "onceAbout": "Volverá a preguntar la próxima vez.",
         "request": "Hasta que termine esta solicitud",
         "hour": "Por una hora",
+        "automation": "En cada ejecución de esta automatización",
+        "automationAbout": "Solo en «{name}». En el resto sigue preguntando.",
         "always": "Siempre",
         "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
         "sameAction": "Cada vez que quiera hacer esto: {action}.",
@@ -7879,6 +7894,9 @@
         "critical": "Critico"
       },
       "everyTime": "Le azioni critiche chiedono ogni volta.",
+      "from": "Richiesto dalla tua automazione «{name}». Lo chiederà di nuovo a ogni esecuzione, a meno che tu non lo consenta per tutte.",
+      "everyRun": "Consenti a ogni esecuzione",
+      "everyRunAbout": "Consente questa azione solo in questa automazione, qualunque cosa ne faccia: {action}. Puoi revocarlo in Il mio Bragnan, nella sezione Permessi.",
       "longer": {
         "label": "Consenti per più tempo",
         "once": "Questa volta",
@@ -7886,6 +7904,8 @@
         "onceAbout": "Chiederà di nuovo la prossima volta.",
         "request": "Fino alla fine di questa richiesta",
         "hour": "Per un'ora",
+        "automation": "A ogni esecuzione di questa automazione",
+        "automationAbout": "Solo in «{name}». Altrove continua a chiedere.",
         "always": "Sempre",
         "anyAddress": "Qualsiasi indirizzo, indipendentemente dal sito.",
         "sameAction": "Ogni volta che vuole fare questo: {action}.",
@@ -10435,6 +10455,9 @@
         "critical": "Kritisch"
       },
       "everyTime": "Kritische Aktionen fragen jedes Mal.",
+      "from": "Gefragt von deiner Automation „{name}“. Sie fragt bei jeder Ausführung erneut, außer du erlaubst es für alle.",
+      "everyRun": "Bei jeder Ausführung erlauben",
+      "everyRunAbout": "Erlaubt diese Aktion nur in dieser Automation, egal was sie damit macht: {action}. Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen.",
       "longer": {
         "label": "Länger erlauben",
         "once": "Dieses Mal",
@@ -10442,6 +10465,8 @@
         "onceAbout": "Es fragt beim nächsten Mal erneut.",
         "request": "Bis diese Anfrage endet",
         "hour": "Für eine Stunde",
+        "automation": "Bei jeder Ausführung dieser Automation",
+        "automationAbout": "Nur in „{name}“. Überall sonst wird weiterhin gefragt.",
         "always": "Immer",
         "anyAddress": "Jede Adresse, egal welche Seite.",
         "sameAction": "Jedes Mal, wenn es dies tun möchte: {action}.",
@@ -12991,6 +13016,9 @@
         "critical": "Kritiek"
       },
       "everyTime": "Kritieke acties vragen elke keer.",
+      "from": "Gevraagd door je automatisering “{name}”. Ze vraagt het bij elke uitvoering opnieuw, tenzij je het voor alle toestaat.",
+      "everyRun": "Bij elke uitvoering toestaan",
+      "everyRunAbout": "Staat deze actie alleen in deze automatisering toe, wat ze er ook mee doet: {action}. Je kunt het intrekken in Mijn Bragnan, onder Machtigingen.",
       "longer": {
         "label": "Langer toestaan",
         "once": "Deze keer",
@@ -12998,6 +13026,8 @@
         "onceAbout": "Het vraagt de volgende keer opnieuw.",
         "request": "Tot dit verzoek eindigt",
         "hour": "Voor een uur",
+        "automation": "Bij elke uitvoering van deze automatisering",
+        "automationAbout": "Alleen in “{name}”. Overal elders wordt het nog gevraagd.",
         "always": "Altijd",
         "anyAddress": "Elk adres, ongeacht de site.",
         "sameAction": "Elke keer dat het dit wil doen: {action}.",
@@ -15547,6 +15577,9 @@
         "critical": "Crítico"
       },
       "everyTime": "Ações críticas perguntam sempre.",
+      "from": "Pedido pela sua automação “{name}”. Volta a perguntar em cada execução, a menos que o permita para todas.",
+      "everyRun": "Permitir em cada execução",
+      "everyRunAbout": "Permite esta ação apenas nesta automação, faça o que fizer com ela: {action}. Pode retirar a permissão no Meu Bragnan, em Permissões.",
       "longer": {
         "label": "Permitir por mais tempo",
         "once": "Desta vez",
@@ -15554,6 +15587,8 @@
         "onceAbout": "Ele perguntará novamente na próxima vez.",
         "request": "Até o final deste pedido",
         "hour": "Por uma hora",
+        "automation": "Em cada execução desta automação",
+        "automationAbout": "Apenas em “{name}”. Continua a perguntar em todo o resto.",
         "always": "Sempre",
         "anyAddress": "Qualquer endereço, independentemente do site.",
         "sameAction": "Sempre que ele quiser fazer isto: {action}.",
@@ -18103,6 +18138,9 @@
         "critical": "Kritisk"
       },
       "everyTime": "Kritiska åtgärder frågar varje gång.",
+      "from": "Din automatisering ”{name}” frågar. Den frågar igen vid varje körning, om du inte tillåter det för alla.",
+      "everyRun": "Tillåt vid varje körning",
+      "everyRunAbout": "Tillåter åtgärden endast i den här automatiseringen, vad den än gör med den: {action}. Du kan ta tillbaka det i Min Bragnan, under Behörigheter.",
       "longer": {
         "label": "Tillåt under längre tid",
         "once": "Den här gången",
@@ -18110,6 +18148,8 @@
         "onceAbout": "Den frågar igen nästa gång.",
         "request": "Tills denna förfrågan avslutas",
         "hour": "I en timme",
+        "automation": "Vid varje körning av den här automatiseringen",
+        "automationAbout": "Endast i ”{name}”. Överallt annars frågar den fortfarande.",
         "always": "Alltid",
         "anyAddress": "Valfri adress, oavsett webbplats.",
         "sameAction": "Varje gång den vill göra detta: {action}.",
@@ -20659,6 +20699,9 @@
         "critical": "Kritisk"
       },
       "everyTime": "Kritiske handlinger spørger hver gang.",
+      "from": "Din automatisering “{name}” spørger. Den spørger igen ved hver kørsel, medmindre du tillader det for dem alle.",
+      "everyRun": "Tillad ved hver kørsel",
+      "everyRunAbout": "Tillader kun denne handling i denne automatisering, uanset hvad den bruger den til: {action}. Du kan trække det tilbage i Min Bragnan, under Tilladelser.",
       "longer": {
         "label": "Tillad i længere tid",
         "once": "Denne gang",
@@ -20666,6 +20709,8 @@
         "onceAbout": "Den spørger igen næste gang.",
         "request": "Indtil denne anmodning slutter",
         "hour": "I en time",
+        "automation": "Ved hver kørsel af denne automatisering",
+        "automationAbout": "Kun i “{name}”. Alle andre steder spørger den stadig.",
         "always": "Altid",
         "anyAddress": "Enhver adresse, uanset hvilket websted.",
         "sameAction": "Hver gang den vil gøre dette: {action}.",
@@ -23215,6 +23260,9 @@
         "critical": "Kritisk"
       },
       "everyTime": "Kritiske handlinger spør hver gang.",
+      "from": "Automatiseringen din «{name}» spør. Den spør igjen ved hver kjøring, med mindre du tillater det for alle.",
+      "everyRun": "Tillat ved hver kjøring",
+      "everyRunAbout": "Tillater denne handlingen bare i denne automatiseringen, uansett hva den brukes til: {action}. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
       "longer": {
         "label": "For lengre tid",
         "once": "Denne gangen",
@@ -23222,6 +23270,8 @@
         "onceAbout": "Den spør igjen neste gang.",
         "request": "Inntil denne forespørselen avsluttes",
         "hour": "I én time",
+        "automation": "Ved hver kjøring av denne automatiseringen",
+        "automationAbout": "Bare i «{name}». Den spør fortsatt alle andre steder.",
         "always": "Alltid",
         "anyAddress": "Enhver adresse, uansett nettsted.",
         "sameAction": "Hver gang den vil gjøre dette: {action}.",
@@ -25771,6 +25821,9 @@
         "critical": "Kriittinen"
       },
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
+      "from": "Automaatiosi ”{name}” kysyy. Se kysyy uudelleen joka suorituskerralla, ellet salli sitä kaikille.",
+      "everyRun": "Salli joka suorituskerralla",
+      "everyRunAbout": "Sallii tämän toiminnon vain tässä automaatiossa, käyttipä se sitä mihin tahansa: {action}. Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet.",
       "longer": {
         "label": "Salli pidemmäksi aikaa",
         "once": "Tällä kertaa",
@@ -25778,6 +25831,8 @@
         "onceAbout": "Se kysyy uudelleen ensi kerralla.",
         "request": "Kunnes tämä pyyntö päättyy",
         "hour": "Tunniksi",
+        "automation": "Tämän automaation joka suorituskerralla",
+        "automationAbout": "Vain automaatiossa ”{name}”. Kaikkialla muualla se kysyy edelleen.",
         "always": "Aina",
         "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
         "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
@@ -28327,6 +28382,9 @@
         "critical": "关键"
       },
       "everyTime": "关键操作每次都会询问。",
+      "from": "由您的自动化“{name}”提出。除非您允许它的每次运行，否则它每次运行都会再问。",
+      "everyRun": "每次运行都允许",
+      "everyRunAbout": "仅在此自动化中允许此操作，无论它用来做什么：{action}。您可以在“我的 Bragnan”的“权限”下收回。",
       "longer": {
         "label": "允许更久",
         "once": "本次",
@@ -28334,6 +28392,8 @@
         "onceAbout": "下次会再次询问。",
         "request": "直到此请求结束",
         "hour": "一小时",
+        "automation": "此自动化的每次运行",
+        "automationAbout": "仅限“{name}”。在其他地方仍会询问。",
         "always": "始终",
         "anyAddress": "任何地址，无论是什么网站。",
         "sameAction": "每次它想要执行此操作时：{action}。",
@@ -30883,6 +30943,9 @@
         "critical": "重大"
       },
       "everyTime": "重大な操作は毎回確認します。",
+      "from": "自動化「{name}」からの確認です。すべての実行で許可しない限り、実行のたびに尋ねます。",
+      "everyRun": "実行のたびに許可する",
+      "everyRunAbout": "この自動化の中でのみ、内容にかかわらずこの操作を許可します: {action}。マイBragnanの「権限」で取り消すことができます。",
       "longer": {
         "label": "長く許可する",
         "once": "今回のみ",
@@ -30890,6 +30953,8 @@
         "onceAbout": "次回また尋ねます。",
         "request": "このリクエストが終了するまで",
         "hour": "1時間",
+        "automation": "この自動化のすべての実行で",
+        "automationAbout": "「{name}」の中だけです。ほかの場所では引き続き尋ねます。",
         "always": "常に",
         "anyAddress": "サイトを問わず、任意のアドレス",
         "sameAction": "これを行いたいときは毎回: {action}。",
@@ -33439,6 +33504,9 @@
         "critical": "심각"
       },
       "everyTime": "심각한 작업은 매번 묻습니다.",
+      "from": "자동화 “{name}”의 요청입니다. 모든 실행에 허용하지 않으면 실행할 때마다 다시 묻습니다.",
+      "everyRun": "실행할 때마다 허용",
+      "everyRunAbout": "이 자동화에서만, 무엇을 하든 이 작업을 허용합니다: {action}. 내 Bragnan의 권한에서 허용을 취소할 수 있습니다.",
       "longer": {
         "label": "더 오래 허용",
         "once": "이번만",
@@ -33446,6 +33514,8 @@
         "onceAbout": "다음에 다시 묻습니다.",
         "request": "이 요청이 끝날 때까지",
         "hour": "1시간 동안",
+        "automation": "이 자동화를 실행할 때마다",
+        "automationAbout": "“{name}”에서만 허용합니다. 다른 곳에서는 계속 묻습니다.",
         "always": "항상",
         "anyAddress": "사이트에 관계없이 모든 주소",
         "sameAction": "이 작업을 수행할 때마다: {action}",
@@ -35995,6 +36065,9 @@
         "critical": "حرج"
       },
       "everyTime": "الإجراءات الحرجة تطلب الإذن في كل مرة.",
+      "from": "تسأل أتمتتك “{name}”. ستسأل مرة أخرى عند كل تشغيل، ما لم تسمح بذلك لكل مرات التشغيل.",
+      "everyRun": "السماح عند كل تشغيل",
+      "everyRunAbout": "يسمح بهذا الإجراء في هذه الأتمتة فقط، مهما فعلت به: {action}. يمكنك استرجاعه في “Bragnan الخاص بي”، ضمن “الأذونات”.",
       "longer": {
         "label": "لفترة أطول",
         "once": "هذه المرة فقط",
@@ -36002,6 +36075,8 @@
         "onceAbout": "سيطلب مرة أخرى في المرة القادمة.",
         "request": "حتى نهاية هذا الطلب",
         "hour": "لمدة ساعة",
+        "automation": "عند كل تشغيل لهذه الأتمتة",
+        "automationAbout": "في “{name}” فقط. وسيظل يسأل في كل مكان آخر.",
         "always": "دائمًا",
         "anyAddress": "أي عنوان، بغض النظر عن الموقع.",
         "sameAction": "في كل مرة يريد فعل هذا: {action}.",
@@ -38551,6 +38626,9 @@
         "critical": "गंभीर"
       },
       "everyTime": "गंभीर कार्रवाइयाँ हर बार पूछती हैं।",
+      "from": "आपका ऑटोमेशन “{name}” पूछ रहा है। जब तक आप सभी के लिए अनुमति नहीं देते, यह हर बार चलने पर फिर पूछेगा।",
+      "everyRun": "हर बार चलने पर अनुमति दें",
+      "everyRunAbout": "इस कार्रवाई की अनुमति केवल इसी ऑटोमेशन में देता है, चाहे वह इससे कुछ भी करे: {action}। आप इसे मेरे Bragnan में, अनुमतियों के अंतर्गत वापस ले सकते हैं।",
       "longer": {
         "label": "अधिक समय के लिए अनुमति दें",
         "once": "इस बार",
@@ -38558,6 +38636,8 @@
         "onceAbout": "यह अगली बार फिर से पूछेगा।",
         "request": "इस अनुरोध के समाप्त होने तक",
         "hour": "एक घंटे के लिए",
+        "automation": "इस ऑटोमेशन के हर बार चलने पर",
+        "automationAbout": "केवल “{name}” में। बाकी हर जगह यह अब भी पूछेगा।",
         "always": "हमेशा",
         "anyAddress": "कोई भी पता, साइट जो भी हो।",
         "sameAction": "हर बार जब यह ऐसा करना चाहता है: {action}।",
@@ -41107,6 +41187,9 @@
         "critical": "Kritik"
       },
       "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
+      "from": "“{name}” avtomatlaşdırmanız soruşur. Hamısı üçün icazə verməsəniz, hər icrada yenidən soruşacaq.",
+      "everyRun": "Hər icrada icazə ver",
+      "everyRunAbout": "Bu əməliyyata, onunla nə etməsindən asılı olmayaraq, yalnız bu avtomatlaşdırmada icazə verir: {action}. Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
       "longer": {
         "label": "Daha uzun müddətə icazə ver",
         "once": "Bu dəfə",
@@ -41114,6 +41197,8 @@
         "onceAbout": "Növbəti dəfə yenə soruşacaq.",
         "request": "Bu sorğu bitənə qədər",
         "hour": "Bir saatlıq",
+        "automation": "Bu avtomatlaşdırmanın hər icrasında",
+        "automationAbout": "Yalnız “{name}” daxilində. Qalan hər yerdə yenə soruşur.",
         "always": "Həmişə",
         "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
         "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",
@@ -43663,6 +43748,9 @@
         "critical": "Կրիտիկական"
       },
       "everyTime": "Կրիտիկական գործողությունները հարցնում են ամեն անգամ։",
+      "from": "Հարցնում է ձեր «{name}» ավտոմատացումը։ Այն կրկին կհարցնի ամեն գործարկման ժամանակ, եթե չթույլատրեք բոլորի համար։",
+      "everyRun": "Թույլատրել ամեն գործարկման ժամանակ",
+      "everyRunAbout": "Թույլատրում է այս գործողությունը միայն այս ավտոմատացման մեջ, ինչ էլ որ այն անի դրանով՝ {action}։ Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
       "longer": {
         "label": "Թույլատրել ավելի երկար",
         "once": "Այս անգամ",
@@ -43670,6 +43758,8 @@
         "onceAbout": "Հաջորդ անգամ կրկին կհարցնի։",
         "request": "Մինչև այս հարցման ավարտը",
         "hour": "Մեկ ժամով",
+        "automation": "Այս ավտոմատացման ամեն գործարկման ժամանակ",
+        "automationAbout": "Միայն «{name}»-ում։ Մնացած ամեն տեղ այն դեռ կհարցնի։",
         "always": "Միշտ",
         "anyAddress": "Ցանկացած հասցե, անկախ կայքից։",
         "sameAction": "Ամեն անգամ, երբ ուզում է անել սա՝ {action}։",
@@ -46219,6 +46309,9 @@
         "critical": "კრიტიკული"
       },
       "everyTime": "კრიტიკული მოქმედებები ყოველ ჯერზე იკითხება.",
+      "from": "კითხულობს თქვენი ავტომატიზაცია „{name}“. ის ყოველ გაშვებაზე ხელახლა იკითხავს, თუ ყველასთვის არ დაუშვებთ.",
+      "everyRun": "დაშვება ყოველ გაშვებაზე",
+      "everyRunAbout": "უშვებს ამ მოქმედებას მხოლოდ ამ ავტომატიზაციაში, რასაც არ უნდა აკეთებდეს მისით: {action}. შეგიძლიათ გააუქმოთ ის ჩემს Bragnan-ში, ნებართვების ქვეშ.",
       "longer": {
         "label": "დაუშვათ უფრო ხანგრძლივად",
         "once": "ამჯერად",
@@ -46226,6 +46319,8 @@
         "onceAbout": "შემდეგ ჯერზე ისევ იკითხავს.",
         "request": "ამ მოთხოვნის დასრულებამდე",
         "hour": "ერთი საათით",
+        "automation": "ამ ავტომატიზაციის ყოველ გაშვებაზე",
+        "automationAbout": "მხოლოდ აქ: „{name}“. სხვაგან ყველგან კვლავ იკითხავს.",
         "always": "ყოველთვის",
         "anyAddress": "ნებისმიერი მისამართი, ნებისმიერი საიტი.",
         "sameAction": "ყოველ ჯერზე, როცა მას სურს ამის გაკეთება: {action}.",
@@ -48775,6 +48870,9 @@
         "critical": "Kritik"
       },
       "everyTime": "Kritik işlemler her seferinde sorar.",
+      "from": "“{name}” adlı otomasyonunuz soruyor. Tümü için izin vermezseniz her çalıştırmada yeniden sorar.",
+      "everyRun": "Her çalıştırmada izin ver",
+      "everyRunAbout": "Bu eyleme, onunla ne yaparsa yapsın, yalnızca bu otomasyonda izin verir: {action}. Bunu Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
       "longer": {
         "label": "Daha uzun süre izin ver",
         "once": "Bu sefer",
@@ -48782,6 +48880,8 @@
         "onceAbout": "Bir dahaki sefere tekrar sorar.",
         "request": "Bu istek bitene kadar",
         "hour": "Bir saatliğine",
+        "automation": "Bu otomasyonun her çalıştırmasında",
+        "automationAbout": "Yalnızca “{name}” içinde. Diğer her yerde yine sorar.",
         "always": "Her zaman",
         "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
         "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
@@ -51331,6 +51431,9 @@
         "critical": "Критический"
       },
       "everyTime": "Критические действия запрашивают каждый раз.",
+      "from": "Спрашивает ваша автоматизация «{name}». Она будет спрашивать при каждом запуске, если вы не разрешите это для всех.",
+      "everyRun": "Разрешать при каждом запуске",
+      "everyRunAbout": "Разрешает это действие только в этой автоматизации, что бы она с ним ни делала: {action}. Вы можете отозвать это в Моём Bragnan, в разделе Разрешения.",
       "longer": {
         "label": "Разрешить на более длительный срок",
         "once": "На этот раз",
@@ -51338,6 +51441,8 @@
         "onceAbout": "В следующий раз он спросит снова.",
         "request": "До окончания этого запроса",
         "hour": "На час",
+        "automation": "При каждом запуске этой автоматизации",
+        "automationAbout": "Только в «{name}». Во всех остальных случаях он по-прежнему спрашивает.",
         "always": "Всегда",
         "anyAddress": "Любой адрес, независимо от сайта.",
         "sameAction": "Каждый раз, когда он хочет сделать это: {action}.",
@@ -53887,6 +53992,9 @@
         "critical": "Критичний"
       },
       "everyTime": "Критичні дії запитують щоразу.",
+      "from": "Запитує ваша автоматизація «{name}». Вона запитуватиме під час кожного запуску, якщо ви не дозволите це для всіх.",
+      "everyRun": "Дозволяти під час кожного запуску",
+      "everyRunAbout": "Дозволяє цю дію лише в цій автоматизації, хай що вона з нею робить: {action}. Ви можете відкликати це в Моєму Bragnan, у розділі Дозволи.",
       "longer": {
         "label": "Дозволити на довше",
         "once": "Цього разу",
@@ -53894,6 +54002,8 @@
         "onceAbout": "Він запитає знову наступного разу.",
         "request": "До завершення цього запиту",
         "hour": "На годину",
+        "automation": "Під час кожного запуску цієї автоматизації",
+        "automationAbout": "Лише в «{name}». В усіх інших випадках він і далі запитує.",
         "always": "Завжди",
         "anyAddress": "Будь-яка адреса, незалежно від сайту.",
         "sameAction": "Кожного разу, коли він хоче зробити це: {action}.",

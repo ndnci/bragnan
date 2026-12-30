@@ -141,6 +141,9 @@ pub struct Approval {
     pub service_always: bool,
     /// The person wrote a message instead of answering ([`settle_by_words`]).
     pub in_words: bool,
+    /// The automation that started the request, which asks again at each run (ADR-0268).
+    pub automation_id: Option<Uuid>,
+    pub automation_name: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -176,7 +179,11 @@ const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
      remember, reason, reason_detail, site, coalesce(batch_id, id) AS batch_id, search_missing, question,
      tool_title, service_id, service_name, service_always, in_words, expires_at, decided_at,
-     created_at";
+     created_at,
+     (SELECT root.automation_id FROM runs r JOIN runs root ON root.id = coalesce(r.parent_run_id, r.id)
+       WHERE r.id = run_id) AS automation_id,
+     (SELECT au.name FROM runs r JOIN runs root ON root.id = coalesce(r.parent_run_id, r.id)
+        JOIN automations au ON au.id = root.automation_id WHERE r.id = run_id) AS automation_name";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -192,6 +199,8 @@ pub enum Remember {
     Hour,
     /// The same, for 24 hours.
     Day,
+    /// Everything of the same kind, in every run of the automation that asks (ADR-0268).
+    Automation,
     /// The same, until changed in My Bragnan → Permissions.
     Always,
 }
@@ -204,6 +213,7 @@ impl Remember {
             Remember::Request => "request",
             Remember::Hour => "hour",
             Remember::Day => "day",
+            Remember::Automation => "automation",
             Remember::Always => "always",
         }
     }
@@ -215,6 +225,7 @@ impl Remember {
             Remember::Request,
             Remember::Hour,
             Remember::Day,
+            Remember::Automation,
             Remember::Always,
         ]
         .into_iter()
@@ -222,13 +233,14 @@ impl Remember {
     }
 
     /// How far the answer goes beyond the calls it was asked about.
-    fn reach(self, root: Uuid) -> Option<Reach> {
+    fn reach(self, root: Uuid, automation: Option<Uuid>) -> Option<Reach> {
         let until = |hours| Some(OffsetDateTime::now_utc() + Duration::hours(hours));
         match self {
             Remember::Once | Remember::Site => None,
             Remember::Request => Some(Reach::Request(root)),
             Remember::Hour => Some(Reach::Everywhere(until(1))),
             Remember::Day => Some(Reach::Everywhere(until(24))),
+            Remember::Automation => automation.map(Reach::Automation),
             Remember::Always => Some(Reach::Everywhere(None)),
         }
     }
@@ -555,7 +567,8 @@ async fn request(
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
                 "can_remember": approval.can_remember(), "reason": approval.reason,
                 "reason_detail": approval.reason_detail, "site": site,
-                "batch_id": approval.batch_id, "search_missing": search_missing, "shown": shown }),
+                "batch_id": approval.batch_id, "search_missing": search_missing, "shown": shown,
+                "automation": approval.automation_name }),
     )
     .await?;
     if batch.is_none() {
@@ -754,7 +767,12 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
             title: match &a.question {
                 Some(asks) if asks.0.phone.is_some() => t.phone_title.into(),
                 Some(asks) => bragnan_notify::text::fill(t.question_title, &[("name", &asks.0.server)]),
-                None => t.approval_title.into(),
+                None => match &a.automation_name {
+                    Some(name) => {
+                        bragnan_notify::text::fill(t.approval_automation_title, &[("automation", name)])
+                    }
+                    None => t.approval_title.into(),
+                },
             },
             body: Some(match &a.question {
                 Some(sqlx::types::Json(Asks {
@@ -765,7 +783,13 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
                     .questions
                     .first()
                     .map_or_else(String::new, |q| q.message.clone()),
-                None => bragnan_notify::text::fill(t.approval_body, &[("action", action)]),
+                None => {
+                    let body = match a.automation_name {
+                        Some(_) => t.approval_automation_body,
+                        None => t.approval_body,
+                    };
+                    bragnan_notify::text::fill(body, &[("action", action)])
+                }
             }),
             subject: json!({ "kind": "approval", "id": a.id, "run_id": a.run_id }),
             priority: bragnan_notify::Priority::High,
@@ -960,6 +984,15 @@ async fn waiting(tx: &mut Tx, id: Uuid) -> Result<Approval, Error> {
     Ok(current)
 }
 
+/// Beyond a request and a time: what a service says destroys something is then allowed by itself.
+fn for_good(remember: Remember) -> bool {
+    matches!(remember, Remember::Always | Remember::Automation)
+}
+
+/// Whether `r` is a run of the automation that `$14` names, or a helper of one.
+const SAME: &str =
+    "$14 = (SELECT root.automation_id FROM runs root WHERE root.id = coalesce(r.parent_run_id, r.id))";
+
 /// The user's answer. Only the user can call this (API, user session); never a tool. It also settles
 /// the other requests it covers: those asked at the same time, those of a kind it allows for longer.
 /// `def`: the tool, when it still exists; "always" writes no rule without it.
@@ -987,6 +1020,9 @@ pub async fn answer(
     if remember == Remember::Site && current.site.is_none() {
         return Err(Error::field("remember", "invalid"));
     }
+    if remember == Remember::Automation && current.automation_id.is_none() {
+        return Err(Error::field("remember", "no_automation"));
+    }
     if said.everything && (said.service || !matches!(remember, Remember::Request | Remember::Hour)) {
         return Err(Error::field("everything", "invalid"));
     }
@@ -998,7 +1034,7 @@ pub async fn answer(
             return Err(Error::field("service", "invalid"));
         }
         // What the service says destroys something is allowed by itself.
-        if remember == Remember::Always && !current.service_always {
+        if for_good(remember) && !current.service_always {
             return Err(Error::field("service", "destroys"));
         }
     }
@@ -1007,7 +1043,7 @@ pub async fn answer(
         .fetch_one(&mut *tx)
         .await
         .map_err(db_err)?;
-    let reach = remember.reach(root);
+    let reach = remember.reach(root, current.automation_id);
     match (reach, whole) {
         (Some(reach), Some(service)) => {
             grants::give(&mut tx, scope, &Kind::Service(service), None, reach).await?;
@@ -1025,12 +1061,12 @@ pub async fn answer(
             AND (($2 AND batch_id = $3)
                  OR ($4 AND reason IS NOT DISTINCT FROM $5 AND ($5 IS NOT DISTINCT FROM $6 OR tool = $7)
                      AND ($8 OR EXISTS (SELECT 1 FROM runs r
-                                         WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id))))
+                                         WHERE r.id = a.run_id AND ($9 IN (r.id, r.parent_run_id) OR {SAME}))))
                  OR (run_id = $10 AND site = $11)
                  OR ($4 AND service_id = $12 AND coalesce(reason, 'outside_content') = 'outside_content'
                      AND (service_always OR NOT $13)
                      AND ($8 OR EXISTS (SELECT 1 FROM runs r
-                                         WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id)))
+                                         WHERE r.id = a.run_id AND ($9 IN (r.id, r.parent_run_id) OR {SAME})))
                      AND NOT EXISTS (SELECT 1 FROM tool_policies p
                                       WHERE p.tool = a.tool AND p.decision = 'ask' AND p.revoked_at IS NULL)))
           ORDER BY created_at, id FOR UPDATE"
@@ -1047,7 +1083,8 @@ pub async fn answer(
     .bind(current.run_id)
     .bind(current.site.as_deref().filter(|_| remember == Remember::Site))
     .bind(whole)
-    .bind(remember == Remember::Always)
+    .bind(for_good(remember))
+    .bind(current.automation_id.filter(|_| remember == Remember::Automation))
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -1120,8 +1157,7 @@ async fn allow(
         .await?;
     }
     // A tool of a service is not among those `def` is looked for in, and is there all the same.
-    if def.is_none() && a.service_id.is_none() && a.reason.is_none() && matches!(reach, Reach::Everywhere(_))
-    {
+    if def.is_none() && a.service_id.is_none() && a.reason.is_none() && !matches!(reach, Reach::Request(_)) {
         return Ok(());
     }
     let title = a.tool_title.as_deref().filter(|_| a.kind() != Kind::Addresses);

@@ -137,6 +137,8 @@
   "teaching_failed_body": "Se päättyi ilman mallia. Avaa se nähdäksesi miksi ja mitä muuttaa.",
   "approval_title": "Hyväksyntäsi tarvitaan",
   "approval_body": "{action}: Bragnan odottaa vastaustasi.",
+  "approval_automation_title": "”{automation}” odottaa hyväksyntääsi",
+  "approval_automation_body": "Automaatio pysähtyi ennen tätä: {action}. Se jatkaa heti, kun vastaat.",
   "question_title": "{name} kysyy sinulta jotain",
   "phone_title": "Avustajasi kysyy puhelimeltasi",
   "limit_title": "Pyyntö saavutti rajansa",

@@ -67,6 +67,7 @@ export default function Inbox() {
       risk: a.risk,
       canRemember: a.can_remember,
       service: a.service ?? null,
+      automation: a.automation ?? null,
       question: a.question ?? null,
       reason: a.reason ?? null,
       reasonDetail: a.reason_detail ?? null,

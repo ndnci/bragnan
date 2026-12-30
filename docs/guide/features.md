@@ -22,6 +22,10 @@ same kind, for example any address and not only the one shown. **My Bragnan → 
 take back. Critical actions ask one by one, every time.
 ([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
 
+Each run of an **automation** is another request, so "until this request ends" asks again at the next one. When an automation asks, the card says
+which one, and **Allow at every run** allows that action in this automation alone, whatever it does with it. Everywhere else, Bragnan still asks. It is also in
+**My Bragnan → Permissions**, to take back. ([ADR-0268](../architecture/adr/0268-what-an-automation-asks.md))
+
 When Bragnan asks because a [second look](autonomy.md) had a doubt, the longer answers say that this action needs no second look: until this request
 ends, for an hour, or always. It still asks before a secret leaves, or after a text made to steer it.
 

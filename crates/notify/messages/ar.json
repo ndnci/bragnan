@@ -137,6 +137,8 @@
   "teaching_failed_body": "انتهى بدون نموذج. افتحه لمعرفة السبب وما يجب تغييره.",
   "approval_title": "موافقتك مطلوبة",
   "approval_body": "{action}: ينتظر Bragnan إجابتك.",
+  "approval_automation_title": "“{automation}” تنتظر موافقتك",
+  "approval_automation_body": "توقفت هذه الأتمتة قبل هذا: {action}. ستتابع فور إجابتك.",
   "question_title": "{name} يسألك شيئًا",
   "phone_title": "مساعدك يسأل هاتفك",
   "limit_title": "وصل الطلب إلى حده",

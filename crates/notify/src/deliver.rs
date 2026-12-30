@@ -480,6 +480,11 @@ pub fn link(public_url: &str, subject: &Value) -> String {
             .map(app_links::request)
             .or_else(|| uuid.map(app_links::automation)),
         Some("run") => uuid.map(app_links::request),
+        // What waits for an answer is in its request, with the buttons.
+        Some("approval") => subject["run_id"]
+            .as_str()
+            .and_then(|r| Uuid::parse_str(r).ok())
+            .map(app_links::request),
         Some("file") => uuid.map(app_links::file),
         Some("person") => uuid.map(app_links::person),
         Some("skill") => uuid.map(app_links::skill),
@@ -1988,6 +1993,13 @@ mod tests {
                 &json!({"kind": "task", "id": id.to_string()})
             ),
             format!("https://b.example/tasks/{id}")
+        );
+        assert_eq!(
+            link(
+                "https://b.example",
+                &json!({"kind": "approval", "id": "a", "run_id": id.to_string()})
+            ),
+            format!("https://b.example/requests/{id}")
         );
         assert_eq!(
             link("https://b.example", &json!({"kind": "task", "id": "../x"})),

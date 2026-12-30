@@ -63,6 +63,8 @@ pub struct ToolGrantDto {
     /// The tool, and its title, for `tool` and `doubt`. For `service`, the title is the name of the service.
     pub tool: Option<String>,
     pub title: Option<String>,
+    /// The name of the only automation it counts for; absent: everywhere.
+    pub automation: Option<String>,
     /// Absent: until it is taken back.
     #[schema(format = DateTime)]
     pub expires_at: Option<String>,
@@ -89,6 +91,7 @@ fn grant_dto(g: Lasting, tools: &[ToolDto]) -> ToolGrantDto {
             None => g.title,
         },
         tool,
+        automation: g.automation,
         expires_at: g.expires_at.map(rfc3339),
     }
 }
@@ -303,12 +306,15 @@ pub struct ApprovalDto {
     pub arguments: serde_json::Value,
     /// `pending`, `approved`, `denied`, `expired` or `cancelled`.
     pub status: String,
-    /// `once`, `site`, `request`, `hour`, `day` or `always` once answered.
+    /// `once`, `site`, `request`, `hour`, `day`, `automation` or `always` once answered.
     pub remember: Option<String>,
     /// False when the answer counts for this call only: critical tools, except those of a connected service.
     pub can_remember: bool,
     /// The connected service it goes to: with `service`, a longer answer covers everything of it.
     pub service: Option<ApprovalServiceDto>,
+    /// The name of the automation that asks, and will again at each run: `remember: "automation"` allows it in all of
+    /// them.
+    pub automation: Option<String>,
     /// `outside_content` when asked because the request had read outside content (a web page, an
     /// email, another service's answer) before this outgoing action, though the person's rules
     /// would have let it run; `unknown_address` when, after such content, it wants to open an address
@@ -365,6 +371,7 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
             name,
             always: a.service_always,
         }),
+        automation: a.automation_name,
         tool: a.tool,
         risk: a.risk,
         summary: a.summary,
@@ -410,10 +417,11 @@ pub struct DecideApprovalRequest {
     pub approve: bool,
     /// How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
     /// address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
+    /// `automation`, for an approval with one: every run of that automation, and nothing else.
     /// `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
     /// for critical tools, except those of a connected service.
     pub remember: Option<String>,
-    /// For an approval with a `service`: `remember` counts for everything of that service. `always` leaves out what
+    /// For an approval with a `service`: `remember` counts for everything of that service. `always` and `automation` leave out what
     /// the service says destroys something.
     #[serde(default)]
     pub service: bool,

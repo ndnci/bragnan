@@ -1,7 +1,8 @@
 "use client";
 
 import { utc, weekStartOf } from "@bragnan/client/calendar";
-import { Button, CloseButton, InputBase, type MantineSize, Popover } from "@mantine/core";
+import { Button, CloseButton, InputBase, type MantineSize } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { DatePicker, TimePicker } from "@mantine/dates";
 import { IconCalendar, IconClock } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
