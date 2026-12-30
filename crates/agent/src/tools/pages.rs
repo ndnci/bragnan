@@ -7,6 +7,7 @@ use std::time::Duration;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::{accents, app_links};
 use bragnan_db::{Tx, db_err};
+use bragnan_files::Query;
 use bragnan_pages::{self as pages, Page, PageRequest, Tile, TileRequest};
 use bragnan_providers::BoxFuture;
 use serde_json::{Map, Value, json};
@@ -88,6 +89,35 @@ async fn page(tx: &mut Tx, wanted: &str) -> Result<Page, ToolError> {
                 format!("there is no page “{wanted}”; there are: {}", names.join(", "))
             }))
         }
+    }
+}
+
+/// A folder of the user, by its name or its id.
+async fn folder(tx: &mut Tx, wanted: &str) -> Result<Uuid, ToolError> {
+    if let Ok(id) = Uuid::parse_str(wanted) {
+        return Ok(id);
+    }
+    let asked = Query {
+        q: Some(wanted.to_owned()),
+        ..Default::default()
+    };
+    let near = bragnan_files::list(tx, &asked).await?.folders;
+    let low = wanted.to_lowercase();
+    let mut found = near.iter().filter(|f| f.name.to_lowercase() == low);
+    match (found.next(), found.next()) {
+        (Some(f), None) => Ok(f.id),
+        (Some(_), Some(_)) => {
+            let ids: Vec<String> = near
+                .iter()
+                .filter(|f| f.name.to_lowercase() == low)
+                .map(|f| format!("{} (made on {})", f.id, f.created_at.date()))
+                .collect();
+            Err(ToolError::Invalid(format!(
+                "several folders are called “{wanted}”: give the id of one: {}",
+                ids.join(", ")
+            )))
+        }
+        _ => Err(ToolError::Invalid(format!("there is no folder “{wanted}”"))),
     }
 }
 
@@ -199,6 +229,14 @@ const KINDS: &[(&str, &str)] = &[
     ("ask", "a field to ask you something"),
     ("requests", "the last requests"),
     ("files", "the last files added or changed"),
+    (
+        "folder",
+        "the explorer of the files, open on a `folder`, or on all of them; with `last`, on the folder the user left last",
+    ),
+    (
+        "file",
+        "a shortcut to one file (`file_id`) or one `folder` of the user",
+    ),
     ("mail", "the emails not read yet"),
     ("reminders", "the reminders to come"),
     ("birthdays", "the birthdays to come"),
@@ -241,7 +279,9 @@ fn shows() -> Map<String, Value> {
         },
         "day": { "type": "string", "description": "For countdown: 2027-07-14" },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "For timer" },
-        "file_id": { "type": "string", "description": "For image: the id of the file" }
+        "file_id": { "type": "string", "description": "For image and file: the id of the file" },
+        "folder": { "type": "string", "maxLength": 255, "description": "For folder and file: the name of the folder, or its id" },
+        "last": { "type": "boolean", "description": "For folder" }
     }) else {
         return Map::new();
     };
@@ -300,7 +340,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         .unwrap_or_default();
     let before = config.clone();
     for key in [
-        "text", "app", "zone", "place", "lat", "lon", "unit", "links", "day", "minutes", "file_id",
+        "text", "app", "zone", "place", "lat", "lon", "unit", "links", "day", "minutes", "file_id", "last",
     ] {
         if let Some(v) = c.get(key).filter(|v| !v.is_null()) {
             config.insert(key.into(), v.clone());
@@ -309,6 +349,13 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
     // Other words are no longer those of the request they came from.
     if config.get("text") != before.get("text") {
         config.remove("run_id");
+    }
+    if let Some(name) = said(c, "folder") {
+        config.insert("folder_id".into(), json!(folder(tx, name).await?));
+        // A shortcut is to one or the other.
+        config.remove("file_id");
+    } else if said(c, "file_id").is_some() {
+        config.remove("folder_id");
     }
     if said(c, "table").is_some() {
         config.insert("table_id".into(), json!(super::tables::table(tx, c).await?.id));

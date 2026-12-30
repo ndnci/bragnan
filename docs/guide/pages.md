@@ -46,6 +46,8 @@ Give it a name, a symbol and a colour if you like.
 | Ask Bragnan | The message box of the home screen, with your files and the [commands](commands.md), and the answer under your eyes |
 | Last requests | What you asked last, to open it again |
 | Recent files | The files added or changed last |
+| Files and folders | [The explorer of your files](files.md), open on the folder you choose, or on the one you left last |
+| Shortcut to a file | One file or one folder: a click opens it |
 | Unread email | Who wrote to you and about what, from each of your inboxes |
 | Reminders | The next ones, and when they come |
 | Birthdays | Those of the people Bragnan knows |

@@ -28,6 +28,8 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   ask: "ask",
   requests: "history",
   files: "files",
+  folder: "files",
+  file: "file",
   mail: "mail",
   reminders: "alarm",
   birthdays: "cake",

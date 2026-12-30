@@ -155,7 +155,7 @@ function shared() {
               ),
               explorer: only(
                 web.files.explorer,
-                "moveTo copyTo moveTitle copyTitle moved copied notCopied noRecent taken",
+                "moveTo copyTo moveTitle copyTitle moved copied notCopied noRecent taken holds up",
               ),
             },
             memory: web.memory.statuses,
@@ -357,7 +357,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank",
               ),
               tile: web.pages.tile,
               ask: only(web.pages.ask, "label"),

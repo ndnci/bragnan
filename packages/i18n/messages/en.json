@@ -17362,6 +17362,14 @@
         "name": "Recent files",
         "about": "The files added or changed last."
       },
+      "folder": {
+        "name": "Files and folders",
+        "about": "The explorer of your files, open on the folder you choose."
+      },
+      "file": {
+        "name": "Shortcut to a file",
+        "about": "One file or one folder within reach: a click opens it."
+      },
       "mail": {
         "name": "Unread email",
         "about": "Who wrote to you and about what, from each of your inboxes. Nothing is marked as read."
@@ -17475,7 +17483,18 @@
       "imageAbout": "The most recent ones are listed. Search to find another one.",
       "imageChoose": "Choose a picture",
       "imageNone": "No picture matches.",
-      "imageUpload": "Upload a picture"
+      "imageUpload": "Upload a picture",
+      "folder": "Folder",
+      "folderAbout": "The one it opens on.",
+      "folderChoose": "Choose a folder",
+      "folderNone": "No folder matches.",
+      "last": "Come back to the last folder",
+      "lastAbout": "On each device, it opens again where you left it.",
+      "what": "What it opens",
+      "file": "File",
+      "fileAbout": "The most recent ones are listed. Search to find another one.",
+      "fileChoose": "Choose a file",
+      "fileNone": "No file matches."
     },
     "agenda": {
       "none": "No calendar is connected.",
@@ -17592,6 +17611,9 @@
       "notYet": "No bank account is connected yet.",
       "connect": "Connect a bank",
       "unknown": "Not known"
+    },
+    "file": {
+      "gone": "It is no longer there."
     }
   }
 }

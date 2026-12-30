@@ -11,6 +11,7 @@ import { panelOfSection } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { AnswerValues } from "../answer/context";
 import { Markdown } from "../Markdown";
+import { FileTile, FolderTile } from "./files";
 import { iconOf } from "./meta";
 import { AskTile } from "./AskTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
@@ -53,6 +54,12 @@ function placeOf(tile: PageTile): Route | null {
       return { panel: "requests" };
     case "files":
       return { panel: "files" };
+    case "folder":
+      return { panel: "files", folder: config.folder_id };
+    case "file":
+      return config.file_id
+        ? { panel: "files", file: config.file_id }
+        : { panel: "files", folder: config.folder_id };
     case "image":
       return config.file_id ? { panel: "files", file: config.file_id } : null;
     case "goals":
@@ -75,7 +82,7 @@ function placeOf(tile: PageTile): Route | null {
 }
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask", "timer", "image", "month"];
+const BARE = ["note", "clock", "ask", "timer", "image", "file", "month"];
 
 export function TileHead({
   tile,
@@ -160,6 +167,10 @@ export function TileBody({ tile }: { tile: PageTile }) {
       return <RequestsTile />;
     case "files":
       return <FilesTile />;
+    case "folder":
+      return <FolderTile id={tile.id} config={config} />;
+    case "file":
+      return <FileTile config={config} />;
     case "mail":
       return <MailTile />;
     case "reminders":

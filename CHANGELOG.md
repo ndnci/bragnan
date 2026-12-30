@@ -30,6 +30,7 @@ its Conventional Commits.
   them onto a folder, cut, copy and paste, rename with F2, go back and forward. ([Files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
 - **Your places at the side**: favorites, recent files, folders as a tree and drives. Folders can be favorites too.
 - **When a name is already there, Bragnan asks**: keep both, replace or skip. What is replaced goes to the trash.
+- **On your pages**: the explorer itself, open on the folder you choose or on the last one, and shortcuts to a file or a folder.
 - What somebody else changes in a shared space, or what Bragnan adds, shows at once.
 - On your phone, move and copy files and folders, and find the recent ones. In the terminal, `bragnan files mv` and `bragnan files cp`.
 
