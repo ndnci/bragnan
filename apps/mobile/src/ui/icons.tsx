@@ -11,6 +11,8 @@ const drawings = {
   always: [
     "M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828",
   ],
+  /** The automations, as in the menu of the web app. */
+  automations: ["M12 7v5l2 2", "M17 22l5 -3l-5 -3l0 6", "M13.017 20.943a9 9 0 1 1 7.831 -7.292"],
   /** Until a request ends. */
   untilDone: [
     "M8 9h8",

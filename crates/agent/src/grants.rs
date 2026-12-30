@@ -9,8 +9,8 @@
 //! A grant can also be about a doubt: no second look before a tool that runs without asking (ADR-0195). It
 //! allows nothing that the rules do not.
 //!
-//! What an automation asks can be allowed in all its runs and nowhere else (ADR-0268): each run is another request,
-//! which "until this request ends" does not cover.
+//! What an automation asks can be allowed in all its runs, or in every automation, and nowhere else (ADR-0268): each run is
+//! another request, which "until this request ends" does not cover.
 //!
 //! "Everything" is for one request or a time, never for good: that is the autonomy of the instance (ADR-0097).
 
@@ -78,6 +78,8 @@ pub enum Reach {
     Request(Uuid),
     /// Every run of this automation, until it is taken back (ADR-0268).
     Automation(Uuid),
+    /// Every run of every automation, those to come included, until it is taken back.
+    Automations,
     /// Every request, until then or until it is taken back.
     Everywhere(Option<OffsetDateTime>),
 }
@@ -91,15 +93,20 @@ pub struct Lasting {
     pub title: Option<String>,
     /// The name of the only automation it is for.
     pub automation: Option<String>,
+    /// It is for every automation, and not for the person's own requests.
+    pub automations: bool,
     pub expires_at: Option<OffsetDateTime>,
 }
 
 const ACTIVE: &str = "revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now())";
 
-/// Whether a grant is for the request rooted at `$2`: for this one alone, for all of them, or for the automation that
-/// started it.
-const FOR_ROOT: &str = "((automation_id IS NULL AND (root_run_id IS NULL OR root_run_id = $2))
-      OR automation_id = (SELECT r.automation_id FROM runs r WHERE r.id = $2))";
+/// Whether a grant is for the request rooted at `$2`: for this one alone, for all of them, or, when an automation started
+/// it, for that one or for all automations.
+const FOR_ROOT: &str =
+    "((automation_id IS NULL AND NOT automations AND (root_run_id IS NULL OR root_run_id = $2))
+      OR EXISTS (SELECT 1 FROM runs r
+                  WHERE r.id = $2 AND r.automation_id IS NOT NULL
+                    AND (approval_grants.automations OR approval_grants.automation_id = r.automation_id)))";
 
 pub async fn give(
     tx: &mut Tx,
@@ -112,17 +119,34 @@ pub async fn give(
     let (root, automation, expires_at) = match reach {
         Reach::Request(root) => (Some(root), None, None),
         Reach::Automation(id) => {
-            end(tx, kind, Some(id)).await?;
+            end(tx, kind, "automation_id = $2", Some(id)).await?;
             (None, Some(id), None)
         }
+        // Those of one automation are in it.
+        Reach::Automations => {
+            end(
+                tx,
+                kind,
+                "$2::uuid IS NULL AND (automations OR automation_id IS NOT NULL)",
+                None,
+            )
+            .await?;
+            (None, None, None)
+        }
         Reach::Everywhere(expires_at) => {
-            end(tx, kind, None).await?;
+            end(
+                tx,
+                kind,
+                "$2::uuid IS NULL AND NOT automations AND automation_id IS NULL",
+                None,
+            )
+            .await?;
             (None, None, expires_at)
         }
     };
     sqlx::query(
-        "INSERT INTO approval_grants (id, tenant_id, user_id, kind, root_run_id, expires_at, title, automation_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+        "INSERT INTO approval_grants (id, tenant_id, user_id, kind, root_run_id, expires_at, title, automation_id, automations)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
     )
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -132,6 +156,7 @@ pub async fn give(
     .bind(expires_at)
     .bind(title)
     .bind(automation)
+    .bind(reach == Reach::Automations)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -175,11 +200,13 @@ pub async fn lasting(tx: &mut Tx) -> Result<Vec<Lasting>, Error> {
         Option<OffsetDateTime>,
         Option<String>,
         Option<String>,
+        bool,
     );
     let rows: Vec<Row> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT g.id, g.kind, g.expires_at,
                 coalesce((SELECT s.name FROM mcp_servers s WHERE g.kind = 'service:' || s.id::text), g.title),
-                (SELECT a.name FROM automations a WHERE a.id = g.automation_id)
+                (SELECT a.name FROM automations a WHERE a.id = g.automation_id),
+                g.automations
            FROM approval_grants g WHERE g.root_run_id IS NULL AND {ACTIVE}
           ORDER BY g.kind, g.created_at"
     )))
@@ -188,22 +215,23 @@ pub async fn lasting(tx: &mut Tx) -> Result<Vec<Lasting>, Error> {
     .map_err(db_err)?;
     Ok(rows
         .into_iter()
-        .map(|(id, kind, expires_at, title, automation)| Lasting {
+        .map(|(id, kind, expires_at, title, automation, automations)| Lasting {
             id,
             kind: Kind::parse(&kind),
             title,
             automation,
+            automations,
             expires_at,
         })
         .collect())
 }
 
-/// Ends what was allowed for this kind in this automation, or, without one, everywhere.
-async fn end(tx: &mut Tx, kind: &Kind, automation: Option<Uuid>) -> Result<(), Error> {
-    sqlx::query(
+/// Ends what was allowed for this kind beyond a request. `which` says where; it may name the automation, `$2`.
+async fn end(tx: &mut Tx, kind: &Kind, which: &'static str, automation: Option<Uuid>) -> Result<(), Error> {
+    sqlx::query(sqlx::AssertSqlSafe(format!(
         "UPDATE approval_grants SET revoked_at = now()
-          WHERE kind = $1 AND root_run_id IS NULL AND automation_id IS NOT DISTINCT FROM $2 AND revoked_at IS NULL",
-    )
+          WHERE kind = $1 AND root_run_id IS NULL AND ({which}) AND revoked_at IS NULL"
+    )))
     .bind(kind.key())
     .bind(automation)
     .execute(&mut **tx)

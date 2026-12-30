@@ -797,11 +797,15 @@ test("what an automation asks can be allowed in all its runs", async ({ page }) 
     "Asked by your automation “Mentions of the week”. It asks again at every run",
   );
   await expect(card.getByRole("button", { name: "Allow at every run" })).toBeEnabled();
+  await expect(card.getByRole("button", { name: "Allow in all my automations" })).toBeEnabled();
   await card.getByRole("button", { name: "For longer" }).click();
   const groups = page.getByTestId("approval-longer").getByRole("group");
   const every = /^At every run of this automation.*It still asks everywhere else/;
   await expect(groups.nth(0).getByRole("menuitem", { name: every })).toBeVisible();
   await expect(groups.nth(1).getByRole("menuitem", { name: every })).toBeVisible();
+  const all = /^In all my automations.*It still asks in your own requests/;
+  await expect(groups.nth(0).getByRole("menuitem", { name: all })).toBeVisible();
+  await expect(groups.nth(1).getByRole("menuitem", { name: all })).toBeVisible();
   // Never everything, whatever the action.
   await expect(groups.nth(2).getByRole("menuitem")).toHaveText([/^Until this request/, /^For an hour/]);
 });

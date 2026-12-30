@@ -662,6 +662,11 @@ pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
                 ),
                 Said::Allow("automation"),
             ));
+            ways.push((
+                'k',
+                format!("allow {what} in all your automations"),
+                Said::Allow("automations"),
+            ));
         }
         ways.push(('a', format!("always allow {what}"), Said::Allow("always")));
         if let Some((name, always)) = first.service.as_ref().filter(|_| !first.doubt) {
@@ -1159,13 +1164,17 @@ mod tests {
         asked["service"]["always"] = json!(false);
         heard(&mut run, "approval.requested", asked.clone());
         assert_eq!(keys(&run.approvals[2..]), "yrhaeftun");
-        // Asked by an automation: in all its runs, and nowhere else.
+        // Asked by an automation: in all its runs, or in all automations, and nowhere else.
         let one = Approval::listed(&json!({ "id": "f", "title": "Shop: Change", "can_remember": true,
                                             "automation": "Mentions" }));
+        let its = ways(&[one.unwrap()]);
         assert!(
-            ways(&[one.unwrap()])
-                .iter()
+            its.iter()
                 .any(|w| w.0 == 'j' && w.1.contains("every run of the automation “Mentions”"))
+        );
+        assert!(
+            its.iter()
+                .any(|w| w.0 == 'k' && w.1.contains("in all your automations"))
         );
         // After a doubt, the service is not the question.
         asked["approval_id"] = json!("e");
