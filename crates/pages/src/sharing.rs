@@ -85,14 +85,16 @@ pub async fn list(tx: &mut Tx, page: Uuid) -> Result<Shares, Error> {
     .await
     .map_err(db_err)?;
     let candidates = sqlx::query_as(
-        "SELECT NULL::uuid AS user_id, w.id AS workspace_id, w.name FROM workspaces w
-         WHERE w.kind <> 'personal' AND w.id = ANY (app_workspaces())
-           AND NOT EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = $1 AND s.workspace_id = w.id)
-         UNION ALL
-         SELECT u.id, NULL::uuid, u.display_name FROM users u
-         WHERE u.id <> app_user() AND u.disabled_at IS NULL
-           AND EXISTS (SELECT 1 FROM memberships m WHERE m.user_id = u.id AND m.workspace_id = ANY (app_workspaces()))
-           AND NOT EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = $1 AND s.user_id = u.id)
+        "SELECT * FROM (
+             SELECT NULL::uuid AS user_id, w.id AS workspace_id, w.name FROM workspaces w
+             WHERE w.kind <> 'personal' AND w.id = ANY (app_workspaces())
+               AND NOT EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = $1 AND s.workspace_id = w.id)
+             UNION ALL
+             SELECT u.id, NULL::uuid, u.display_name FROM users u
+             WHERE u.id <> app_user() AND u.disabled_at IS NULL
+               AND EXISTS (SELECT 1 FROM memberships m WHERE m.user_id = u.id AND m.workspace_id = ANY (app_workspaces()))
+               AND NOT EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = $1 AND s.user_id = u.id)
+         ) c
          ORDER BY workspace_id IS NULL, name",
     )
     .bind(page)

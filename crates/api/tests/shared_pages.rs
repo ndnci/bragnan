@@ -340,8 +340,9 @@ async fn visitors_see_what_may_be_shown_and_nothing_once_it_is_taken_off() {
         .unwrap();
     let (_, _, head) = call(&app, head).await;
     assert_eq!(head, json!({ "listed": false, "name": null }));
-    let (_, v) = visit(&app, json!({ "slug": slug, "password": "not this one" })).await;
-    assert_eq!(v["locked"], true, "{v}");
+    let (s, v) = visit(&app, json!({ "slug": slug, "password": "not this one" })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["code"], "incorrect", "{v}");
     let (_, v) = visit(&app, json!({ "slug": slug, "password": "only for us" })).await;
     assert!(v.to_string().contains("Later"), "{v}");
     let pass = v["page"]["pass"].as_str().unwrap();
