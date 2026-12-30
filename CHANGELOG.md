@@ -44,6 +44,11 @@ its Conventional Commits.
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.
 
+### Setting up other services
+- **Your assistant knows the address of your Bragnan.** When another service asks for the address of your app or where to come back after a sign-in, it gives
+  yours. It used to give the site of the project.
+- It says from the start that a service which only opens after a sign-in on its own page cannot be connected as an API yet.
+
 ## 0.28.0 — 2026-12-30
 
 ### Commands in the message box

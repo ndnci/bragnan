@@ -488,7 +488,23 @@ pub enum About {
 }
 
 impl Person<'_> {
-    /// What they cannot have now, in a few words, for the instructions of a request whose model uses
+    /// Where this Bragnan is. Without it, a model that helps to set up another service answers with the site of the
+    /// project, and the sign-in goes there.
+    fn address(&self) -> String {
+        let at = &self.here.setup.address;
+        if at.is_empty() {
+            return String::new();
+        }
+        format!(
+            "\nThis Bragnan is at {at}. When another service asks for the address of the app, its website, an \
+             allowed origin or a domain, give this one, never the site of the Bragnan project. When it asks where to \
+             send people back after a sign-in (a callback, a redirect address): {at}{}. Links to a screen of \
+             Bragnan in your answer stay as written, [words](/address).",
+            bragnan_oauth::CALLBACK_PATH
+        )
+    }
+
+    /// Where it is, and what they cannot have now, in a few words, for the instructions of a request whose model uses
     /// tools: only what changes an answer. `about_bragnan` says the rest.
     pub fn without(&self) -> String {
         let refused = self.refused();
@@ -503,7 +519,7 @@ impl Person<'_> {
         );
         // What their role does not allow is not worth asking for.
         off.retain(|f| !refused.iter().any(|t| t.needs == Needs::Feature(*f)));
-        let mut said = String::new();
+        let mut said = self.address();
         if !off.is_empty() {
             let list: Vec<String> = off
                 .iter()
@@ -593,9 +609,10 @@ impl Person<'_> {
              does much more, and another model does it when asked: the person chooses one in the + menu of \
              the message box. When a request needs something below, never say that Bragnan cannot: say in a \
              sentence that this model cannot, and give the link as written, [words](/address). It opens in \
-             the app. Never invent an address.\nThere now: {}.\nNot there now. {}",
+             the app. Never invent an address.\nThere now: {}.\nNot there now. {}{}",
             ready.join(", "),
-            not.join(" ")
+            not.join(" "),
+            self.address()
         )
     }
 
@@ -817,6 +834,30 @@ mod tests {
             tools: &[],
         };
         assert_eq!(everything.without(), "");
+    }
+
+    #[test]
+    fn it_knows_its_own_address() {
+        let mut here = Here::default();
+        here.setup.address = "https://ai.example.org".into();
+        let person = Person {
+            here: &here,
+            parts: Parts::default(),
+            accounts: Accounts::default(),
+            has: Capabilities::default(),
+            tools: &[],
+        };
+        for said in [
+            person.without(),
+            person.whole(About::Person),
+            person.whole(About::Instance),
+        ] {
+            assert!(
+                said.contains("This Bragnan is at https://ai.example.org.")
+                    && said.contains("https://ai.example.org/api/v1/oauth/callback"),
+                "{said}"
+            );
+        }
     }
 
     /// What is under a reason.

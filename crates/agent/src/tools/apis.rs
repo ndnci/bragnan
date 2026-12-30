@@ -869,7 +869,9 @@ static CONNECT_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   api_write. Use a ready-made service when there is one; otherwise read the API's official \
                   documentation first and describe it. Nothing is contacted: the person reads the proposal in \
                   My Bragnan → APIs, chooses the key in their vault and approves. Never ask for a key in the \
-                  conversation.",
+                  conversation. An API that acts for somebody only after they signed in on a page of its own (OAuth \
+                  with an authorization code, or signed requests) cannot be connected yet: say so before they \
+                  prepare anything for it, and never plan to exchange a code or to renew a token yourself.",
     parameters: json!({
         "type": "object",
         "properties": setup_properties(),
