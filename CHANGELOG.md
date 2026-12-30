@@ -19,6 +19,10 @@ its Conventional Commits.
 - The weather comes from Open-Meteo, asked by your server. An administrator can turn it off, which a company has to do or pay for: its free service is for
   uses that are not commercial.
 
+### Documentation
+- **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such
+  as Coolify, or one container, with when to choose each. The page of the single container says how to use it with Podman.
+
 ## 0.29.1 — 2026-12-30
 
 ### What waits for you

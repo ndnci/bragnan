@@ -69,27 +69,17 @@ versión](docs/operations/install-count.md), nada más.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Mira el vídeo de Bragnan: la esfera y su holograma en funcionamiento, 30 segundos, con sonido" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Inicio rápido
 
-**[Prueba la demo](https://docs.bragnan.com/demo/)** primero, en tu navegador: la interfaz real con
+**[Probar la demo](https://docs.bragnan.com/demo/)** primero, en tu navegador: la interfaz real con
 datos ficticios, sin nada que instalar.
 
 **¿Prefieres no ejecutar un servidor?** [Bragnan Cloud](https://www.bragnan.com) es el alojamiento gestionado de este
 mismo software de código abierto: instalado, actualizado y con copias de seguridad incluidas. El autoalojamiento sigue siendo gratuito y
 completo; nada en este repositorio depende del servicio alojado.
 
-**Pruébalo con un solo comando**, con Docker en cualquier máquina: PostgreSQL, la API, el worker y la
-app web en un contenedor, todo en un volumen.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Luego abre `http://localhost:3000`. Consulta [Todo en un contenedor](docs/operations/all-in-one.md).
-
-**En tu propio ordenador**, sin servidor que alquilar y sin comandos que escribir: [la app para ordenadores](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) lo instala. O a mano: [Windows](docs/operations/install-windows.md),
+**En tu propio ordenador**, sin alquilar un servidor ni escribir comandos: [la app para ordenadores](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) lo instala. O a mano: [Windows](docs/operations/install-windows.md),
 [Mac](docs/operations/install-mac.md) o [Linux](docs/operations/install-linux.md).
 
 **En un servidor, con tu dominio y HTTPS:**
@@ -106,22 +96,31 @@ El mismo instalador, directamente desde la última versión publicada en GitHub:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com solo redirige a ese archivo, y el instalador se verifica con el
-`SHA256SUMS` de la versión en cualquiera de los dos casos.
+get.bragnan.com solo redirige a ese archivo, y el instalador se verifica en cualquier caso con el
+`SHA256SUMS` de la versión.
 </details>
 
-El instalador pide el dominio, comprueba la máquina, ofrece instalar Docker si falta,
-se instala junto a lo que ya se esté ejecutando allí, obtiene un certificado, crea el primer administrador
+El instalador te pide el dominio, comprueba la máquina, te ofrece instalar Docker si falta,
+se instala junto a lo que ya esté funcionando allí, obtiene un certificado, crea el primer administrador
 y termina con la dirección que hay que abrir. ¿Prefieres comprobarlo antes de ejecutarlo? La
-[guía de instalación](https://docs.bragnan.com/operations/install) muestra cómo verificar primero el script
-y su firma, y todas las opciones (`check` solo mira; `--dry-run` muestra lo que
-haría).
+[guía de instalación](https://docs.bragnan.com/operations/install) explica cómo verificar primero el script
+y su firma, y todas las opciones (`check` solo mira; `--dry-run` muestra lo que haría).
+
+**En un solo contenedor**, si ya usas Docker o Podman, para probarlo o detrás de tu propio proxy: PostgreSQL, la API, el worker y la
+app web en un contenedor, todo en un volumen.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Después abre `http://localhost:3000`. Consulta [Todo en un contenedor](docs/operations/all-in-one.md), que explica qué cambia con Podman.
 
 | | Un contenedor | Instalador |
 |---|---|---|
-| Requisitos | cualquier motor de contenedores | Linux, Docker con Compose (se ofrece) |
+| Necesita | cualquier motor de contenedores | Linux, Docker con Compose (se ofrece) |
 | HTTPS | tu proxy o plataforma | Caddy, o tu proxy |
-| Sandbox de código, navegador, voz | no | sí |
+| Entorno aislado de código, navegador, voz | no | sí |
 | Servicios reforzados uno a uno | no | sí |
 
 Las plantillas para **Coolify**, **Dokploy** y **OpenShip** están en
