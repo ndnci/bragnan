@@ -40,6 +40,8 @@
   "limit_workshops_body": "For mange værksteder er ofte åbne på samme tid, så nogle anmodninger må vente. “Sundhed” fortæller, hvor mange denne server kunne have, og hvor man ændrer det.",
   "limit_worker_body": "Anmodninger venter ofte, fordi serveren allerede arbejder på så mange, som den kan. “Sundhed” fortæller, hvad der kan gøres.",
   "sandbox_off_body": "Den starter ikke længere nogen programmer, så Bragnan stoppede med at forsøge for at skåne serveren. Container-motoren siger: {reason}. Sundhed fortæller, hvad du skal gøre.",
+  "terminal_title": "{person} åbnede en terminal på serveren",
+  "terminal_body": "Alle serverens administratorer får besked. Hvis ingen forventede det, skal du slukke for terminalen under Administration, Funktioner og logge denne kontos enheder ud.",
   "model_ending_title": "{model} slutter den {date}",
   "model_ending_body": "{provider} annoncerede det, og du valgte denne model. Vælg en anden før den dag.",
   "model_gone_title": "{model} tilbydes ikke længere",

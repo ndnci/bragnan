@@ -413,7 +413,8 @@
       "home": "Startbildschirm",
       "offered": "Funktionen",
       "overview": "Übersicht",
-      "directory": "Firmenverzeichnis"
+      "directory": "Firmenverzeichnis",
+      "terminal": "Terminal"
     },
     "appearance": "Darstellung",
     "theme": "Design",
@@ -15169,6 +15170,12 @@
         "about": "Eine von jemandem eingerichtete Seite erhält eine Adresse, die jeder ohne Konto öffnen kann, hinter einem Passwort, wenn der Eigentümer eines möchte, und bis zu dem Tag, den er wählt. Besucher sehen die Wörter, Tabellen, Bilder, Uhren und Links darauf, niemals, was die Person hat, etwa E-Mails oder Aufgaben. Dafür ist eine Rolle nötig, die per Link teilen darf. Eine Seite den Leuten dieses Bragnan zu zeigen, braucht das nicht.",
         "value_on": "An: Personen, deren Rolle es erlaubt, können ihre Seiten ins Web stellen",
         "value_off": "Aus: Keine Seite wird ins Web gestellt, und bereits vergebene Adressen öffnen nichts"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal des Servers",
+        "about": "Administratoren öffnen in der Verwaltung, auf einem Computer oder einem Telefon, ein Terminal dieses Servers, um etwas zu reparieren, ohne Bragnan zu verlassen. Jemand erlaubt es einmal auf dem Server selbst, danach verlangt jedes Terminal einen Code aus der Authenticator-App. Der Assistent von Bragnan hat niemals Zugriff darauf.",
+        "value_on": "Ein: Administratoren des Servers dürfen eines öffnen",
+        "value_off": "Aus: Niemand kann eines öffnen"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "Die Code-Sandbox dieses Servers bietet es noch nicht an.",
       "server": "Derjenige, der diesen Server betreibt, entscheidet darüber.",
       "role": "Deine Rolle erlaubt es dir nicht, es zu ändern.",
-      "in_use": "Etwas nutzt es gerade und würde aufhören zu funktionieren. Entferne es zuerst in seiner eigenen Ansicht und schalte dies dann aus."
+      "in_use": "Etwas nutzt es gerade und würde aufhören zu funktionieren. Entferne es zuerst in seiner eigenen Ansicht und schalte dies dann aus.",
+      "no_manager": "Es benötigt den Manager, den dieser Server noch nicht hat: Verwaltung, Server zeigt, wie man ihn hinzufügt."
     },
     "voice": {
       "name": "Sprache auf diesem Server",
@@ -16850,6 +16858,11 @@
       "title": "Die Seite von {name} nehmen?",
       "what": "Die Seite bleibt unter ihrer anderen Adresse im Web, und diese Domain leitet ihre Besucher wieder an die Hauptdomain weiter. Links, die Leute zu dieser Domain erhalten haben, öffnen die Seite nicht mehr.",
       "do": "Von dieser Domain nehmen"
+    },
+    "serverTerminal": {
+      "title": "Terminal schließen?",
+      "what": "Ein Befehl, der darin noch läuft, wird gestoppt, und was auf dem Bildschirm steht, wird nicht gespeichert.",
+      "do": "Schließen"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Besucher sehen die Seite so, wie sie jetzt ist, unter derselben Adresse.",
       "keep": "Behält diese Auswahl. Die Adresse bleibt gleich."
     },
-    "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis."
+    "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
+    "serverTerminal": {
+      "again": "Fragt den Server erneut, ob der Befehl dort ausgeführt wurde.",
+      "open": "Startet eine Sitzung auf dem Server, mit allen Rechten, die der Besitzer des Bragnan-Ordners dort hat. Alle Administratoren des Servers werden benachrichtigt.",
+      "close": "Beendet die Sitzung. Ein Befehl, der noch darin läuft, wird gestoppt.",
+      "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl."
+    }
   },
   "asGoal": {
     "title": "Ziel",
@@ -17849,5 +17868,53 @@
       "gone": "Das Bild dieser Seite wird nicht mehr angezeigt, weil seine Datei gelöscht wurde. Wenn die Datei noch im Papierkorb ist, stelle sie wieder her oder wähle ein anderes Bild.",
       "another": "Anderes Bild wählen"
     }
+  },
+  "serverTerminal": {
+    "title": "Terminal des Servers",
+    "intro": "Befehle, die hier eingegeben werden, laufen auf dem Server selbst, außerhalb von Bragnan. Der Assistent kann dieses Terminal nicht öffnen, darin tippen oder es lesen.",
+    "off": "Das Terminal ist ausgeschaltet. Ein Administrator schaltet es in den Funktionen ein.",
+    "no_manager": "Das Terminal wird vom Manager geöffnet, den dieser Server nicht hat. Um ihn hinzuzufügen, führe diesen Befehl auf dem Server aus:",
+    "silent": "Der Manager antwortet nicht oder stammt aus einer älteren Version von Bragnan. Dieser Befehl auf dem Server zeigt, was läuft:",
+    "rootless": "Die Container-Engine dieses Servers läuft ohne Administratorrechte und hat daher keinen Zugriff auf den Server selbst. Von hier aus kann kein Terminal geöffnet werden.",
+    "allow": {
+      "title": "Einmal auf dem Server erlauben",
+      "why": "Ein Terminal kann alles auf dem Server tun. Daher kann Bragnan es nicht von sich aus erlauben, selbst wenn jemand ein Administratorkonto übernommen hat: Es braucht einen Befehl, der auf dem Server von jemandem eingegeben wird, der bereits Zugriff darauf hat.",
+      "run": "Verbinde dich mit dem Server, wie du es üblicherweise tust, und führe diesen Befehl aus:",
+      "scan": "Er zeigt einen QR-Code. Scanne ihn mit einer Authenticator-App (Google Authenticator, Aegis, 1Password…). Die App gibt dann alle 30 Sekunden einen neuen Code aus.",
+      "again": "Ich habe ihn ausgeführt",
+      "notYet": "Der Server hat es noch nicht erlaubt."
+    },
+    "code": "Code aus deiner Authenticator-App",
+    "codeAbout": "Die Zeile dieses Servers in der App, nicht die, mit der du dich bei Bragnan anmeldest.",
+    "wrong": "Dieser Code ist nicht der richtige oder wurde bereits verwendet. Warte auf den nächsten.",
+    "wait": "Zu viele falsche Codes. Du kannst es in {minutes, plural, one {# Minute} other {# Minuten}} erneut versuchen.",
+    "waitLater": "Zu viele falsche Codes. Versuche es später erneut.",
+    "tooMany": "{$terminalsAtOnce} Terminals sind bereits auf diesem Server geöffnet. Schließe zuerst eines.",
+    "open": "Terminal öffnen",
+    "rules": "Es schließt sich von selbst nach {$terminalIdleMinutes} Minuten ohne Eingabe, {$terminalUnseenSeconds} Sekunden, nachdem du diesen Bildschirm verlassen hast, und nach höchstens {$terminalLongestHours} Stunden. Alle Administratoren des Servers werden darüber informiert, dass es geöffnet wurde, und das Audit-Protokoll hält fest, wann und von wem, niemals, was eingegeben wurde.",
+    "screen": "Terminal des Servers",
+    "close": "Schließen",
+    "larger": "Größer",
+    "smaller": "Kleiner",
+    "notSent": "Was du gerade eingegeben hast, hat den Server nicht erreicht. Prüfe den Bildschirm, bevor du es erneut eingibst.",
+    "keys": {
+      "label": "Tasten, die ein Telefon nicht hat",
+      "ctrl": "Strg",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Oben",
+      "down": "Unten",
+      "left": "Links",
+      "right": "Rechts"
+    },
+    "ended": {
+      "left": "Die Sitzung auf dem Server ist beendet.",
+      "closed": "Das Terminal wurde geschlossen.",
+      "idle": "Das Terminal hat sich von selbst geschlossen: {$terminalIdleMinutes} Minuten lang wurde nichts eingegeben.",
+      "unseen": "Das Terminal hat sich von selbst geschlossen: Niemand hat mehr darauf geschaut.",
+      "too_long": "Das Terminal hat sich von selbst geschlossen: Es war {$terminalLongestHours} Stunden lang geöffnet.",
+      "stopped": "Der Manager dieses Servers wurde gestoppt oder aktualisiert und hat das Terminal geschlossen."
+    },
+    "again": "Ein weiteres Terminal öffnen"
   }
 }

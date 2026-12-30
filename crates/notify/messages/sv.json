@@ -40,6 +40,8 @@
   "limit_workshops_body": "För många verkstäder är ofta öppna samtidigt, så vissa förfrågningar måste vänta. ”Hälsa” anger hur många denna server skulle kunna ha, och var du ändrar det.",
   "limit_worker_body": "Förfrågningar väntar ofta eftersom servern redan arbetar med så många den kan. ”Hälsa” anger vad som kan göras.",
   "sandbox_off_body": "Den startar inga program längre, så Bragnan slutade försöka för att skona servern. Behållarmotorn säger: {reason}. Hälsa säger vad du ska göra.",
+  "terminal_title": "{person} öppnade en terminal på servern",
+  "terminal_body": "Alla administratörer för servern informeras. Om ingen förväntade sig det, stäng av terminalen under Administration, Funktioner och logga ut enheterna från det här kontot.",
   "model_ending_title": "{model} upphör den {date}",
   "model_ending_body": "{provider} meddelade det, och du valde denna modell. Välj en annan före den dagen.",
   "model_gone_title": "{model} erbjuds inte längre",

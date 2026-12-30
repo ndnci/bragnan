@@ -40,6 +40,8 @@
   "limit_workshops_body": "Con frecuencia hay demasiados talleres abiertos al mismo tiempo, por lo que algunas solicitudes tienen que esperar. «Salud» indica cuántos podría tener este servidor y dónde cambiarlo.",
   "limit_worker_body": "Las solicitudes a menudo esperan porque el servidor ya está trabajando en tantas como puede. «Salud» indica qué se puede hacer.",
   "sandbox_off_body": "Ya no inicia ningún programa, por lo que Bragnan dejó de intentarlo para aliviar el servidor. El motor del contenedor dice: {reason}. Salud indica qué hacer.",
+  "terminal_title": "{person} abrió una terminal en el servidor",
+  "terminal_body": "Se notifica a todos los administradores del servidor. Si nadie lo esperaba, desactiva la terminal en Administración, Funciones y cierra la sesión en los dispositivos de esta cuenta.",
   "model_ending_title": "{model} termina el {date}",
   "model_ending_body": "{provider} lo anunció, y elegiste este modelo. Elige otro antes de ese día.",
   "model_gone_title": "{model} ya no se ofrece",

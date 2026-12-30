@@ -413,7 +413,8 @@
       "home": "Startskärm",
       "offered": "Funktioner",
       "overview": "Översikt",
-      "directory": "Företagskatalog"
+      "directory": "Företagskatalog",
+      "terminal": "Terminal"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -15169,6 +15170,12 @@
         "about": "En sida som någon har ordnat får en adress som vem som helst kan öppna utan konto, bakom ett lösenord om ägaren vill ha ett, och fram till den dag ägaren väljer. Besökare ser orden, tabellerna, bilderna, klockorna och länkarna på den, aldrig vad personen har, till exempel e-post eller uppgifter. Det krävs en roll som får dela via länk. Att visa en sida för personer i den här Bragnan kräver inte det.",
         "value_on": "På: personer vars roll tillåter det kan lägga sina sidor på webben",
         "value_off": "Av: ingen sida läggs på webben, och adresser som redan getts öppnar ingenting"
+      },
+      "feature_server_terminal": {
+        "name": "Serverns terminal",
+        "about": "Administratörer öppnar en terminal för denna server i Administration, på en dator eller telefon, för att reparera något utan att lämna Bragnan. Någon tillåter det en gång på själva servern, sedan ber varje terminal om en kod från sin autentiseringsapp. Bragnans assistent har aldrig åtkomst till den.",
+        "value_on": "På: administratörer på servern får öppna en",
+        "value_off": "Av: ingen kan öppna en"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "Kodsandlådan på denna server erbjuder den inte än.",
       "server": "Den som driver denna server bestämmer det.",
       "role": "Din roll tillåter dig inte att ändra det.",
-      "in_use": "Något använder det nu och skulle sluta fungera. Ta bort det på dess egen skärm först och stäng sedan av detta."
+      "in_use": "Något använder det nu och skulle sluta fungera. Ta bort det på dess egen skärm först och stäng sedan av detta.",
+      "no_manager": "Det behöver hanteraren, som denna server inte har ännu: Administration, Server säger hur man lägger till den."
     },
     "voice": {
       "name": "Tal på denna server",
@@ -16850,6 +16858,11 @@
       "title": "Ta bort sidan från {name}?",
       "what": "Sidan stannar på webben på sin andra adress, och den här domänen skickar sina besökare till huvuddomänen igen. Länkar som personer har fått till den här domänen öppnar inte längre sidan.",
       "do": "Ta bort den från den här domänen"
+    },
+    "serverTerminal": {
+      "title": "Stäng terminalen?",
+      "what": "Ett kommando som fortfarande körs i den stoppas, och det som finns på skärmen sparas inte.",
+      "do": "Stäng"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Besökare ser sidan som den är nu, på samma adress.",
       "keep": "Behåller de här valen. Adressen förblir densamma."
     },
-    "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris."
+    "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
+    "serverTerminal": {
+      "again": "Frågar servern igen om kommandot kördes där.",
+      "open": "Startar en session på servern, med allt som ägaren av Bragnan-mappen får göra där. Varje administratör på servern informeras.",
+      "close": "Avslutar sessionen. Ett kommando som fortfarande körs i den stoppas.",
+      "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs."
+    }
   },
   "asGoal": {
     "title": "Mål",
@@ -17849,5 +17868,53 @@
       "gone": "Bilden till den här sidan visas inte längre, eftersom dess fil har raderats. Om filen fortfarande finns i papperskorgen kan du lägga tillbaka den eller välja en annan bild.",
       "another": "Välj en annan bild"
     }
+  },
+  "serverTerminal": {
+    "title": "Serverns terminal",
+    "intro": "Kommandon som skrivs här körs på själva servern, utanför Bragnan. Assistenten kan inte öppna denna terminal, skriva i den eller läsa den.",
+    "off": "Terminalen är avstängd. En administratör slår på den i Funktioner.",
+    "no_manager": "Terminalen öppnas av hanteraren, som denna server inte har. För att lägga till den, kör detta kommando på servern:",
+    "silent": "Hanteraren svarar inte, eller kommer från en äldre version av Bragnan. Detta kommando, på servern, säger vad som körs:",
+    "rootless": "Denna servers containermotor körs utan administratörsrättigheter, så den har ingen åtkomst till själva servern. En terminal kan inte öppnas härifrån.",
+    "allow": {
+      "title": "Tillåt det en gång, på servern",
+      "why": "En terminal kan göra vad som helst på servern. Så Bragnan kan inte tillåta det av sig själv, även om någon tog över ett administratörskonto: det krävs ett kommando, skrivet på servern av någon som redan har åtkomst till den.",
+      "run": "Anslut till servern på det sätt du brukar göra, och kör detta kommando:",
+      "scan": "Det visar en QR-kod. Skanna den med en autentiseringsapp (Google Authenticator, Aegis, 1Password…). Appen ger sedan en ny kod var 30:e sekund.",
+      "again": "Jag körde det",
+      "notYet": "Servern har inte tillåtit det ännu."
+    },
+    "code": "Kod från din autentiseringsapp",
+    "codeAbout": "Raden för denna server i appen, inte den du loggar in på Bragnan med.",
+    "wrong": "Denna kod är inte rätt, eller har redan använts. Vänta på nästa.",
+    "wait": "För många felaktiga koder. Du kan försöka igen om {minutes, plural, one {# minut} other {# minuter}}.",
+    "waitLater": "För många felaktiga koder. Försök igen senare.",
+    "tooMany": "{$terminalsAtOnce} terminaler är redan öppna på denna server. Stäng en först.",
+    "open": "Öppna en terminal",
+    "rules": "Den stängs av sig själv efter {$terminalIdleMinutes} minuter utan att du skriver, {$terminalUnseenSeconds} sekunder efter att du lämnar denna skärm, och efter högst {$terminalLongestHours} timmar. Alla administratörer på servern får veta att den öppnades, och granskningsloggen sparar när och av vem, aldrig vad som skrevs.",
+    "screen": "Serverns terminal",
+    "close": "Stäng",
+    "larger": "Större",
+    "smaller": "Mindre",
+    "notSent": "Det du just skrev nådde inte servern. Titta på skärmen innan du skriver det igen.",
+    "keys": {
+      "label": "Tangenter som en telefon inte har",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Upp",
+      "down": "Ner",
+      "left": "Vänster",
+      "right": "Höger"
+    },
+    "ended": {
+      "left": "Sessionen på servern är över.",
+      "closed": "Terminalen stängdes.",
+      "idle": "Terminalen stängdes av sig själv: inget skrevs in på {$terminalIdleMinutes} minuter.",
+      "unseen": "Terminalen stängdes av sig själv: ingen tittade på den längre.",
+      "too_long": "Terminalen stängdes av sig själv: den var öppen i {$terminalLongestHours} timmar.",
+      "stopped": "Hanteraren för denna server stoppades eller uppdaterades och stängde terminalen."
+    },
+    "again": "Öppna en annan terminal"
   }
 }

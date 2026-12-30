@@ -413,7 +413,8 @@
       "home": "Startscherm",
       "offered": "Functies",
       "overview": "Overzicht",
-      "directory": "Bedrijvengids"
+      "directory": "Bedrijvengids",
+      "terminal": "Terminal"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -15169,6 +15170,12 @@
         "about": "Een pagina die iemand heeft ingericht krijgt een adres dat iedereen zonder account kan openen, achter een wachtwoord als de eigenaar dat wil, en tot de dag die zij kiezen. Bezoekers zien de woorden, tabellen, afbeeldingen, klokken en links erop, nooit wat de persoon heeft, zoals e-mails of taken. Het vereist een rol die via een link mag delen. Een pagina tonen aan mensen van deze Bragnan vereist dit niet.",
         "value_on": "Aan: mensen wier rol het toestaat kunnen hun pagina's op het web zetten",
         "value_off": "Uit: geen enkele pagina wordt op het web gezet, en de al gegeven adressen openen niets"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal van de server",
+        "about": "Beheerders openen een terminal van deze server bij Beheer, op een computer of een telefoon, om iets te repareren zonder Bragnan te verlaten. Iemand staat het één keer toe op de server zelf, daarna vraagt elke terminal om een code uit de authenticator-app van de gebruiker. De assistent van Bragnan heeft er nooit toegang toe.",
+        "value_on": "Aan: beheerders van de server mogen er een openen",
+        "value_off": "Uit: niemand kan er een openen"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "De code sandbox van deze server biedt het nog niet aan.",
       "server": "Wie deze server beheert, beslist erover.",
       "role": "Je rol staat niet toe dat je het wijzigt.",
-      "in_use": "Iets gebruikt het nu en zou stoppen met werken. Verwijder het eerst op het eigen scherm en zet dit daarna uit."
+      "in_use": "Iets gebruikt het nu en zou stoppen met werken. Verwijder het eerst op het eigen scherm en zet dit daarna uit.",
+      "no_manager": "Hiervoor is de manager nodig, die deze server nog niet heeft: Beheer, Server vertelt hoe je die toevoegt."
     },
     "voice": {
       "name": "Spraak op deze server",
@@ -16850,6 +16858,11 @@
       "title": "De pagina van {name} halen?",
       "what": "De pagina blijft op het web op zijn andere adres, en dit domein stuurt zijn bezoekers weer door naar het hoofddomein. Links die mensen naar dit domein kregen, openen de pagina niet meer.",
       "do": "Van dit domein halen"
+    },
+    "serverTerminal": {
+      "title": "De terminal sluiten?",
+      "what": "Een opdracht die er nog draait, wordt gestopt en wat op het scherm staat, wordt niet bewaard.",
+      "do": "Sluiten"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Bezoekers zien de pagina zoals hij nu is, op hetzelfde adres.",
       "keep": "Bewaart deze keuzes. Het adres blijft hetzelfde."
     },
-    "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld."
+    "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
+    "serverTerminal": {
+      "again": "Vraagt de server opnieuw of de opdracht daar is uitgevoerd.",
+      "open": "Start een sessie op de server, met alles wat de eigenaar van de Bragnan-map daar mag doen. Elke beheerder van de server wordt op de hoogte gebracht.",
+      "close": "Beëindigt de sessie. Een opdracht die er nog in draait, wordt gestopt.",
+      "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait."
+    }
   },
   "asGoal": {
     "title": "Doel",
@@ -17849,5 +17868,53 @@
       "gone": "De afbeelding van deze pagina wordt niet meer getoond, omdat het bestand is verwijderd. Als het bestand nog in de prullenbak zit, zet het dan terug, of kies een andere afbeelding.",
       "another": "Een andere afbeelding kiezen"
     }
+  },
+  "serverTerminal": {
+    "title": "Terminal van de server",
+    "intro": "Opdrachten die je hier typt, worden op de server zelf uitgevoerd, buiten Bragnan. De assistent kan deze terminal niet openen, erin typen of hem lezen.",
+    "off": "De terminal is uitgeschakeld. Een beheerder schakelt hem in bij Functies.",
+    "no_manager": "De terminal wordt geopend door de manager, die deze server niet heeft. Om die toe te voegen, voer je deze opdracht op de server uit:",
+    "silent": "De manager antwoordt niet, of komt uit een oudere versie van Bragnan. Deze opdracht op de server vertelt wat er draait:",
+    "rootless": "De container-engine van deze server draait zonder beheerdersrechten en heeft dus geen toegang tot de server zelf. Vanaf hier kan geen terminal worden geopend.",
+    "allow": {
+      "title": "Sta het één keer toe, op de server",
+      "why": "Een terminal kan alles op de server doen. Daarom kan Bragnan hem niet zelf toestaan, zelfs niet als iemand het account van een beheerder heeft overgenomen: er is één opdracht nodig, getypt op de server door iemand die er al toegang toe heeft.",
+      "run": "Maak verbinding met de server zoals je gewoonlijk doet en voer deze opdracht uit:",
+      "scan": "Er verschijnt een QR-code. Scan die met een authenticator-app (Google Authenticator, Aegis, 1Password…). De app geeft dan elke 30 seconden een nieuwe code.",
+      "again": "Ik heb het uitgevoerd",
+      "notYet": "De server heeft het nog niet toegestaan."
+    },
+    "code": "Code uit je authenticator-app",
+    "codeAbout": "De regel van deze server in de app, niet die waarmee je bij Bragnan aanmeldt.",
+    "wrong": "Deze code is niet de juiste, of is al gebruikt. Wacht op de volgende.",
+    "wait": "Te veel verkeerde codes. Je kunt het opnieuw proberen over {minutes, plural, one {# minuut} other {# minuten}}.",
+    "waitLater": "Te veel verkeerde codes. Probeer het later opnieuw.",
+    "tooMany": "Er zijn al {$terminalsAtOnce} terminals geopend op deze server. Sluit er eerst een.",
+    "open": "Een terminal openen",
+    "rules": "Hij sluit vanzelf na {$terminalIdleMinutes} minuten zonder typen, {$terminalUnseenSeconds} seconden nadat je dit scherm verlaat, en na maximaal {$terminalLongestHours} uur. Elke beheerder van de server krijgt te horen dat de terminal is geopend, en het auditlogboek houdt bij wanneer en door wie, nooit wat er is getypt.",
+    "screen": "Terminal van de server",
+    "close": "Sluiten",
+    "larger": "Vergroten",
+    "smaller": "Verkleinen",
+    "notSent": "Wat je zojuist hebt getypt, heeft de server niet bereikt. Kijk naar het scherm voordat je het opnieuw typt.",
+    "keys": {
+      "label": "Toetsen die een telefoon niet heeft",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Omhoog",
+      "down": "Omlaag",
+      "left": "Links",
+      "right": "Rechts"
+    },
+    "ended": {
+      "left": "De sessie op de server is voorbij.",
+      "closed": "De terminal is gesloten.",
+      "idle": "De terminal is vanzelf gesloten: er is {$terminalIdleMinutes} minuten niets getypt.",
+      "unseen": "De terminal is vanzelf gesloten: er keek niemand meer naar.",
+      "too_long": "De terminal is vanzelf gesloten: hij was {$terminalLongestHours} uur geopend.",
+      "stopped": "De manager van deze server is gestopt of bijgewerkt en heeft de terminal gesloten."
+    },
+    "again": "Nog een terminal openen"
   }
 }

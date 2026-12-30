@@ -413,7 +413,8 @@
       "home": "Ecrã inicial",
       "offered": "Funcionalidades",
       "overview": "Visão geral",
-      "directory": "Diretório da empresa"
+      "directory": "Diretório da empresa",
+      "terminal": "Terminal"
     },
     "appearance": "Aparência",
     "theme": "Tema",
@@ -15169,6 +15170,12 @@
         "about": "Uma página que alguém organizou recebe um endereço que qualquer pessoa pode abrir sem conta, protegida por palavra-passe se o proprietário quiser, e até ao dia que escolherem. Os visitantes veem nela as palavras, tabelas, imagens, relógios e ligações, nunca o que a pessoa tem, como e-mails ou tarefas. É necessário um papel que possa partilhar por ligação. Mostrar uma página a pessoas deste Bragnan não precisa disso.",
         "value_on": "Ativado: as pessoas cujo papel o permite podem colocar as suas páginas na web",
         "value_off": "Desativado: nenhuma página é colocada na web e os endereços já fornecidos não abrem nada"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal do servidor",
+        "about": "Os administradores abrem um terminal deste servidor em Administração, num computador ou num telefone, para reparar algo sem sair do Bragnan. Alguém o permite uma vez no próprio servidor; depois, cada terminal pede um código à aplicação de autenticação da pessoa. O assistente do Bragnan nunca tem acesso a ele.",
+        "value_on": "Ligado: os administradores do servidor podem abrir um",
+        "value_off": "Desligado: ninguém pode abrir um"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "O sandbox de código deste servidor ainda não a oferece.",
       "server": "Quem administra este servidor decide isso.",
       "role": "O seu cargo não permite alterá-la.",
-      "in_use": "Algo está a usar isto agora e deixaria de funcionar. Remova-o primeiro no ecrã respetivo e depois desative isto."
+      "in_use": "Algo está a usar isto agora e deixaria de funcionar. Remova-o primeiro no ecrã respetivo e depois desative isto.",
+      "no_manager": "Precisa do gestor, que este servidor ainda não tem: Administração, Servidor explica como adicioná-lo."
     },
     "voice": {
       "name": "Voz neste servidor",
@@ -16850,6 +16858,11 @@
       "title": "Tirar a página de {name}?",
       "what": "A página permanece na web no seu outro endereço, e este domínio envia os seus visitantes para o domínio principal novamente. As ligações que as pessoas receberam para este domínio já não abrem a página.",
       "do": "Tirar deste domínio"
+    },
+    "serverTerminal": {
+      "title": "Fechar o terminal?",
+      "what": "Um comando que ainda esteja em execução nele é interrompido, e o que está no ecrã não é mantido.",
+      "do": "Fechar"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Os visitantes veem a página como está agora, no mesmo endereço.",
       "keep": "Mantém estas escolhas. O endereço permanece o mesmo."
     },
-    "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo."
+    "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
+    "serverTerminal": {
+      "again": "Pergunta novamente ao servidor se o comando foi executado lá.",
+      "open": "Inicia uma sessão no servidor, com tudo o que o proprietário da pasta Bragnan pode fazer lá. Todos os administradores do servidor são notificados.",
+      "close": "Encerra a sessão. Um comando que ainda esteja em execução nela é interrompido.",
+      "ctrl": "Mantido apenas para a tecla seguinte: esta, seguida de C, interrompe o comando em execução."
+    }
   },
   "asGoal": {
     "title": "Meta",
@@ -17849,5 +17868,53 @@
       "gone": "A imagem desta página já não é mostrada, porque o seu ficheiro foi eliminado. Se o ficheiro ainda estiver no lixo, restaure-o ou escolha outra imagem.",
       "another": "Escolher outra imagem"
     }
+  },
+  "serverTerminal": {
+    "title": "Terminal do servidor",
+    "intro": "Os comandos digitados aqui são executados no próprio servidor, fora do Bragnan. O assistente não pode abrir este terminal, escrever nele nem lê-lo.",
+    "off": "O terminal está desligado. Um administrador liga-o em Funcionalidades.",
+    "no_manager": "O terminal é aberto pelo gestor, que este servidor não tem. Para o adicionar, execute este comando no servidor:",
+    "silent": "O gestor não responde ou é de uma versão mais antiga do Bragnan. Este comando, no servidor, diz o que está a ser executado:",
+    "rootless": "O mecanismo de contentores deste servidor é executado sem direitos de administrador, pelo que não tem acesso ao próprio servidor. Não é possível abrir um terminal a partir daqui.",
+    "allow": {
+      "title": "Permita-o uma vez, no servidor",
+      "why": "Um terminal pode fazer qualquer coisa no servidor. Por isso, o Bragnan não o pode permitir sozinho, mesmo que alguém se tenha apoderado da conta de um administrador: é necessário um comando, escrito no servidor por alguém que já tenha acesso a ele.",
+      "run": "Ligue-se ao servidor da forma como costuma fazer e execute este comando:",
+      "scan": "Mostra um código QR. Digitalize-o com uma aplicação de autenticação (Google Authenticator, Aegis, 1Password…). A aplicação fornece então um novo código a cada 30 segundos.",
+      "again": "Já o executei",
+      "notYet": "O servidor ainda não o permitiu."
+    },
+    "code": "Código da sua aplicação de autenticação",
+    "codeAbout": "A linha deste servidor na aplicação, não aquela com que entra no Bragnan.",
+    "wrong": "Este código não está correto ou já foi utilizado. Aguarde o próximo.",
+    "wait": "Demasiados códigos incorretos. Pode tentar novamente daqui a {minutes, plural, one {# minuto} other {# minutos}}.",
+    "waitLater": "Demasiados códigos incorretos. Tente novamente mais tarde.",
+    "tooMany": "{$terminalsAtOnce} terminais já estão abertos neste servidor. Feche primeiro um deles.",
+    "open": "Abrir um terminal",
+    "rules": "Fecha-se sozinho após {$terminalIdleMinutes} minutos sem escrever, {$terminalUnseenSeconds} segundos depois de sair deste ecrã e após no máximo {$terminalLongestHours} horas. Todos os administradores do servidor são avisados de que foi aberto, e o registo de auditoria guarda quando e por quem, nunca o que foi escrito.",
+    "screen": "Terminal do servidor",
+    "close": "Fechar",
+    "larger": "Maior",
+    "smaller": "Menor",
+    "notSent": "O que acabou de escrever não chegou ao servidor. Verifique o ecrã antes de escrever novamente.",
+    "keys": {
+      "label": "Teclas que um telefone não tem",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Cima",
+      "down": "Baixo",
+      "left": "Esquerda",
+      "right": "Direita"
+    },
+    "ended": {
+      "left": "A sessão no servidor terminou.",
+      "closed": "O terminal foi fechado.",
+      "idle": "O terminal fechou-se sozinho: nada foi escrito durante {$terminalIdleMinutes} minutos.",
+      "unseen": "O terminal fechou-se sozinho: já ninguém estava a olhar para ele.",
+      "too_long": "O terminal fechou-se sozinho: esteve aberto durante {$terminalLongestHours} horas.",
+      "stopped": "O gestor deste servidor foi interrompido ou atualizado e fechou o terminal."
+    },
+    "again": "Abrir outro terminal"
   }
 }

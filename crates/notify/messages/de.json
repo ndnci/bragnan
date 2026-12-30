@@ -40,6 +40,8 @@
   "limit_workshops_body": "Es sind oft zu viele Werkstätten gleichzeitig geöffnet, sodass einige Anfragen warten müssen. „Zustand“ zeigt an, wie viele dieser Server haben könnte und wo dies geändert werden kann.",
   "limit_worker_body": "Anfragen warten oft, weil der Server bereits so viele bearbeitet, wie er kann. „Zustand“ zeigt an, was getan werden kann.",
   "sandbox_off_body": "Sie startet keine Programme mehr, daher hat Bragnan aufgehört, es zu versuchen, um den Server zu schonen. Die Container-Engine sagt: {reason}. Der Gesundheitszustand sagt, was zu tun ist.",
+  "terminal_title": "{person} hat ein Terminal auf dem Server geöffnet",
+  "terminal_body": "Alle Administratoren des Servers werden benachrichtigt. Falls niemand dies erwartet hat, schalte das Terminal unter Verwaltung > Funktionen aus und melde die Geräte dieses Kontos ab.",
   "model_ending_title": "{model} endet am {date}",
   "model_ending_body": "{provider} hat es angekündigt, und du hast dieses Modell gewählt. Wähle vor diesem Tag ein anderes aus.",
   "model_gone_title": "{model} wird nicht mehr angeboten",

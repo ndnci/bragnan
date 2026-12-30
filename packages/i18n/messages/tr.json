@@ -413,7 +413,8 @@
       "home": "Ana ekran",
       "offered": "Özellikler",
       "overview": "Genel bakış",
-      "directory": "Şirket dizini"
+      "directory": "Şirket dizini",
+      "terminal": "Terminal"
     },
     "appearance": "Görünüm",
     "theme": "Tema",
@@ -15169,6 +15170,12 @@
         "about": "Birinin düzenlediği bir sayfa, herkesin hesap açmadan açabileceği bir adres alır; sahibi isterse parola arkasında olur ve seçtiği güne kadar açık kalır. Ziyaretçiler üzerindeki yazıları, tabloları, resimleri, saatleri ve bağlantıları görür; kişinin sahip olduklarını, örneğin e-postalarını veya görevlerini asla görmez. Bunun için bağlantıyla paylaşma izni olan bir rol gerekir. Bir sayfayı bu Bragnan'daki kişilere göstermek için bu gerekmez.",
         "value_on": "Açık: rolü buna izin veren kişiler sayfalarını web'e koyabilir",
         "value_off": "Kapalı: hiçbir sayfa web'e konmaz ve verilmiş adresler artık hiçbir şey açmaz"
+      },
+      "feature_server_terminal": {
+        "name": "Sunucunun terminali",
+        "about": "Yöneticiler, Bragnan'dan ayrılmadan bir şeyi onarmak için Yönetim'de bir bilgisayarda veya telefonda bu sunucunun terminalini açar. Biri sunucunun kendisinde bir kez izin verir, ardından her terminal kimlik doğrulama uygulamasından bir kod ister. Bragnan'ın asistanı buna asla erişemez.",
+        "value_on": "Açık: sunucu yöneticileri bir tane açabilir",
+        "value_off": "Kapalı: kimse bir tane açamaz"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "Bu sunucunun kod kum havuzu henüz bunu sunmuyor.",
       "server": "Bu sunucuyu kim yönetiyorsa o karar verir.",
       "role": "Rolünüz bunu değiştirmenize izin vermiyor.",
-      "in_use": "Şu anda bunu bir şey kullanıyor; kapatırsanız çalışmayı durdurur. Önce kendi ekranından kaldırın, sonra bunu kapatın."
+      "in_use": "Şu anda bunu bir şey kullanıyor; kapatırsanız çalışmayı durdurur. Önce kendi ekranından kaldırın, sonra bunu kapatın.",
+      "no_manager": "Yönetici gerektirir, ancak bu sunucuda henüz yok: Yönetim > Sunucu bölümü nasıl ekleneceğini söyler."
     },
     "voice": {
       "name": "Bu sunucuda konuşma",
@@ -16850,6 +16858,11 @@
       "title": "Sayfa {name} alan adından kaldırılsın mı?",
       "what": "Sayfa diğer adresinde web'de kalır ve bu alan adı ziyaretçilerini yeniden ana alan adına yönlendirir. Kişilere bu alan adı için verilen bağlantılar artık sayfayı açmaz.",
       "do": "Bu alan adından kaldır"
+    },
+    "serverTerminal": {
+      "title": "Terminal kapatılsın mı?",
+      "what": "İçinde hâlâ çalışan bir komut durdurulur ve ekrandaki şeyler saklanmaz.",
+      "do": "Kapat"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Ziyaretçiler sayfayı şu anki haliyle, aynı adreste görür.",
       "keep": "Bu seçimleri korur. Adres aynı kalır."
     },
-    "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır."
+    "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
+    "serverTerminal": {
+      "again": "Komutun orada çalıştırılıp çalıştırılmadığını sunucuya tekrar sorar.",
+      "open": "Sunucuda bir oturum başlatır; bu oturumda Bragnan klasörünün sahibinin orada yapabildiği her şeyi yapabilirsiniz. Sunucunun her yöneticisine bildirilir.",
+      "close": "Oturumu sonlandırır. İçinde hâlâ çalışan bir komut durdurulur.",
+      "ctrl": "Yalnızca bir sonraki tuş için basılı tutulur: bu tuş ve ardından C, çalışan komutu durdurur."
+    }
   },
   "asGoal": {
     "title": "Hedef",
@@ -17849,5 +17868,53 @@
       "gone": "Bu sayfanın resmi artık gösterilmiyor, çünkü dosyası silindi. Dosya hâlâ çöp kutusundaysa geri koyun veya başka bir resim seçin.",
       "another": "Başka bir resim seçin"
     }
+  },
+  "serverTerminal": {
+    "title": "Sunucunun terminali",
+    "intro": "Buraya yazılan komutlar Bragnan'ın dışında, sunucunun kendisinde çalışır. Asistan bu terminali açamaz, içine yazamaz veya okuyamaz.",
+    "off": "Terminal kapalı. Bir yönetici bunu Özellikler'den açar.",
+    "no_manager": "Terminali yönetici açar, ancak bu sunucuda yönetici yok. Eklemek için sunucuda şu komutu çalıştırın:",
+    "silent": "Yönetici yanıt vermiyor veya Bragnan'ın eski bir sürümünden geliyor. Sunucuda bu komut, neyin çalıştığını söyler:",
+    "rootless": "Bu sunucunun kapsayıcı motoru yönetici hakları olmadan çalışıyor, bu yüzden sunucunun kendisine erişimi yok. Buradan bir terminal açılamaz.",
+    "allow": {
+      "title": "Sunucuda bir kez izin verin",
+      "why": "Bir terminal sunucuda her şeyi yapabilir. Bu yüzden Bragnan kendi başına izin veremez, biri bir yönetici hesabını ele geçirse bile: sunucuya zaten erişimi olan biri tarafından sunucuda yazılan tek bir komut gerekir.",
+      "run": "Sunucuya her zamanki gibi bağlanın ve şu komutu çalıştırın:",
+      "scan": "Bir QR kodu gösterir. Bunu bir kimlik doğrulama uygulamasıyla (Google Authenticator, Aegis, 1Password…) tarayın. Uygulama ardından her 30 saniyede yeni bir kod verir.",
+      "again": "Çalıştırdım",
+      "notYet": "Sunucu henüz izin vermedi."
+    },
+    "code": "Kimlik doğrulama uygulamanızdan kod",
+    "codeAbout": "Uygulamadaki bu sunucunun satırı, Bragnan'a giriş yaptığınız satır değil.",
+    "wrong": "Bu kod doğru değil veya zaten kullanıldı. Bir sonrakini bekleyin.",
+    "wait": "Çok fazla yanlış kod. {minutes, plural, one {# dakika} other {# dakika}} sonra tekrar deneyebilirsiniz.",
+    "waitLater": "Çok fazla yanlış kod. Daha sonra tekrar deneyin.",
+    "tooMany": "Bu sunucuda zaten {$terminalsAtOnce} terminal açık. Önce birini kapatın.",
+    "open": "Bir terminal aç",
+    "rules": "Yazı yazılmadan {$terminalIdleMinutes} dakika sonra, bu ekrandan ayrıldıktan {$terminalUnseenSeconds} saniye sonra ve en fazla {$terminalLongestHours} saat sonra kendiliğinden kapanır. Sunucunun her yöneticisine açıldığı bildirilir ve denetim günlüğü ne zaman ve kim tarafından açıldığını tutar, asla ne yazıldığını tutmaz.",
+    "screen": "Sunucunun terminali",
+    "close": "Kapat",
+    "larger": "Daha büyük",
+    "smaller": "Daha küçük",
+    "notSent": "Az önce yazdığınız şey sunucuya ulaşmadı. Tekrar yazmadan önce ekrana bakın.",
+    "keys": {
+      "label": "Telefonda olmayan tuşlar",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Yukarı",
+      "down": "Aşağı",
+      "left": "Sol",
+      "right": "Sağ"
+    },
+    "ended": {
+      "left": "Sunucudaki oturum sona erdi.",
+      "closed": "Terminal kapatıldı.",
+      "idle": "Terminal kendiliğinden kapandı: {$terminalIdleMinutes} dakika boyunca hiçbir şey yazılmadı.",
+      "unseen": "Terminal kendiliğinden kapandı: artık kimse ona bakmıyordu.",
+      "too_long": "Terminal kendiliğinden kapandı: {$terminalLongestHours} saat açık kaldı.",
+      "stopped": "Bu sunucunun yöneticisi durdu veya güncellendi ve terminali kapattı."
+    },
+    "again": "Başka bir terminal açın"
   }
 }

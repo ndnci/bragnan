@@ -413,7 +413,8 @@
       "home": "Əsas ekran",
       "offered": "Funksiyalar",
       "overview": "Ümumi baxış",
-      "directory": "Şirkət kataloqu"
+      "directory": "Şirkət kataloqu",
+      "terminal": "Terminal"
     },
     "appearance": "Görünüş",
     "theme": "Mövzu",
@@ -15169,6 +15170,12 @@
         "about": "Kimsənin hazırladığı səhifə hesab olmadan hər kəsin aça biləcəyi ünvan alır, sahibi istəsə şifrə arxasında olur və seçdikləri günə qədər açıq qalır. Ziyarətçilər onun üzərindəki sözləri, cədvəlləri, şəkilləri, saatları və keçidləri görür, heç vaxt şəxsin nəyə sahib olduğunu, məsələn e-poçtları və ya tapşırıqları görmür. Bunun üçün keçidlə paylaşmağa icazəsi olan rol tələb olunur. Səhifəni bu Bragnan-dakı insanlara göstərmək üçün bu lazım deyil.",
         "value_on": "Açıq: rolu buna icazə verən insanlar səhifələrini vebdə yerləşdirə bilər",
         "value_off": "Bağlı: heç bir səhifə vebdə yerləşdirilmir və artıq verilmiş ünvanlar heç nə açmır"
+      },
+      "feature_server_terminal": {
+        "name": "Serverin terminalı",
+        "about": "Administratorlar Bragnandan çıxmadan nəyisə təmir etmək üçün İdarəetmə bölməsində kompüterdən və ya telefondan bu serverin terminalını açırlar. Kimsə serverin özündə bir dəfə icazə verir, sonra hər terminal öz autentifikasiya tətbiqindən kod tələb edir. Bragnanın köməkçisinin ona heç vaxt çıxışı olmur.",
+        "value_on": "Açıq: serverin administratorları birini aça bilər",
+        "value_off": "Bağlı: heç kim aça bilməz"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "Bu serverin kod qum qutusu hələ onu təklif etmir.",
       "server": "Bu serveri kim idarə edirsə, o qərar verir.",
       "role": "Rolunuz onu dəyişməyə icazə vermir.",
-      "in_use": "İndi nəsə ondan istifadə edir və işləməyi dayandırar. Əvvəlcə onu öz ekranında silin, sonra bunu söndürün."
+      "in_use": "İndi nəsə ondan istifadə edir və işləməyi dayandırar. Əvvəlcə onu öz ekranında silin, sonra bunu söndürün.",
+      "no_manager": "Bunun üçün menecer lazımdır, bu serverdə isə hələ yoxdur: İdarəetmə, Server onu necə əlavə etməyi göstərir."
     },
     "voice": {
       "name": "Bu serverdə nitq",
@@ -16850,6 +16858,11 @@
       "title": "Səhifəni {name} domenindən çıxarasınız?",
       "what": "Səhifə digər ünvanında vebdə qalır və bu domen ziyarətçilərini yenidən əsas domenə yönləndirir. İnsanlara bu domen üçün verilmiş keçidlər artıq səhifəni açmır.",
       "do": "Bu domendən çıxar"
+    },
+    "serverTerminal": {
+      "title": "Terminal bağlansın?",
+      "what": "Orada hələ işləyən əmr dayandırılır və ekranda olanlar saxlanılmır.",
+      "do": "Bağla"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Ziyarətçilər səhifəni indiki vəziyyətində, eyni ünvanda görür.",
       "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır."
     },
-    "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir."
+    "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
+    "serverTerminal": {
+      "again": "Serverdən əmrin orada işlədilib-işlədilmədiyini yenidən soruşur.",
+      "open": "Serverdə sessiya başladır və Bragnan qovluğunun sahibinin orada edə biləcəyi hər şeyi etməyə imkan verir. Serverin hər administratoruna bu barədə məlumat verilir.",
+      "close": "Sessiyanı bitirir. Hələ də orada işləyən əmr dayandırılır.",
+      "ctrl": "Yalnız növbəti düymə üçün saxlanılır: əvvəlcə bu, sonra C işləyən əmri dayandırır."
+    }
   },
   "asGoal": {
     "title": "Məqsəd",
@@ -17849,5 +17868,53 @@
       "gone": "Bu səhifənin şəkli artıq göstərilmir, çünki onun faylı silinib. Əgər fayl hələ də zibil qutusundadırsa, onu geri qaytarın və ya başqa şəkil seçin.",
       "another": "Başqa şəkil seç"
     }
+  },
+  "serverTerminal": {
+    "title": "Serverin terminalı",
+    "intro": "Burada yazılan əmrlər Bragnandan kənarda, serverin özündə işləyir. Köməkçi bu terminalı aça, orada yaza və ya onu oxuya bilməz.",
+    "off": "Terminal söndürülüb. Administrator onu Funksiyalar bölməsində yandırır.",
+    "no_manager": "Terminalı menecer açır, bu serverdə isə menecer yoxdur. Onu əlavə etmək üçün serverdə bu əmri işlədin:",
+    "silent": "Menecer cavab vermir və ya Bragnanın köhnə versiyasındandır. Serverdə bu əmr nəyin işlədiyini göstərir:",
+    "rootless": "Bu serverin konteyner mühərriki administrator hüquqları olmadan işləyir, ona görə də serverin özünə çıxışı yoxdur. Buradan terminal açmaq mümkün deyil.",
+    "allow": {
+      "title": "Serverdə bir dəfə icazə verin",
+      "why": "Terminal serverdə hər şeyi edə bilər. Buna görə Bragnan özü buna icazə verə bilməz, hətta kimsə administrator hesabını ələ keçirsə belə: bunun üçün serverə artıq çıxışı olan birinin serverdə yazdığı bir əmr lazımdır.",
+      "run": "Serverə adətən qoşulduğunuz kimi qoşulun və bu əmri işlədin:",
+      "scan": "O QR kodu göstərir. Onu autentifikasiya tətbiqi ilə skan edin (Google Authenticator, Aegis, 1Password…). Tətbiq bundan sonra hər 30 saniyədən bir yeni kod verir.",
+      "again": "İşlətdim",
+      "notYet": "Server hələ buna icazə verməyib."
+    },
+    "code": "Autentifikasiya tətbiqinizdən kod",
+    "codeAbout": "Tətbiqdə bu serverin sətri, Bragnana daxil olmaq üçün istifadə etdiyiniz sətir deyil.",
+    "wrong": "Bu kod düzgün deyil və ya artıq istifadə olunub. Növbətisini gözləyin.",
+    "wait": "Çox sayda yanlış kod. {minutes, plural, one {# dəqiqə} other {# dəqiqə}} sonra yenidən cəhd edə bilərsiniz.",
+    "waitLater": "Çox sayda yanlış kod. Daha sonra yenidən cəhd edin.",
+    "tooMany": "Bu serverdə artıq {$terminalsAtOnce} terminal açıqdır. Əvvəlcə birini bağlayın.",
+    "open": "Terminal aç",
+    "rules": "Yazma olmadan {$terminalIdleMinutes} dəqiqədən sonra, bu ekrandan çıxdıqdan {$terminalUnseenSeconds} saniyə sonra və ən çox {$terminalLongestHours} saatdan sonra özü bağlanır. Serverin hər administratoruna onun açıldığı bildirilir, audit jurnalı isə nə vaxt və kim tərəfindən açıldığını saxlayır, nəyin yazıldığını heç vaxt saxlamır.",
+    "screen": "Serverin terminalı",
+    "close": "Bağla",
+    "larger": "Böyüt",
+    "smaller": "Kiçilt",
+    "notSent": "İndicə yazdığınız şey serverə çatmadı. Yenidən yazmazdan əvvəl ekrana baxın.",
+    "keys": {
+      "label": "Telefonda olmayan düymələr",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Yuxarı",
+      "down": "Aşağı",
+      "left": "Sol",
+      "right": "Sağ"
+    },
+    "ended": {
+      "left": "Serverdəki sessiya bitdi.",
+      "closed": "Terminal bağlandı.",
+      "idle": "Terminal özü bağlandı: {$terminalIdleMinutes} dəqiqə heç nə yazılmadı.",
+      "unseen": "Terminal özü bağlandı: artıq heç kim ona baxmırdı.",
+      "too_long": "Terminal özü bağlandı: {$terminalLongestHours} saat açıq idi.",
+      "stopped": "Bu serverin meneceri dayandı və ya yeniləndi və terminalı bağladı."
+    },
+    "again": "Başqa terminal aç"
   }
 }

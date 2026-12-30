@@ -413,7 +413,8 @@
       "home": "Hjemmeskjerm",
       "offered": "Funksjoner",
       "overview": "Oversikt",
-      "directory": "Firmakatalog"
+      "directory": "Firmakatalog",
+      "terminal": "Terminal"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -15169,6 +15170,12 @@
         "about": "En side noen har satt opp får en adresse som hvem som helst kan åpne uten konto, bak et passord hvis eieren vil ha ett, og til den dagen eieren velger. Besøkende ser ordene, tabellene, bildene, klokkene og lenkene på den, aldri det personen har, som e-poster eller oppgaver. Det krever en rolle som kan dele via lenke. Å vise en side til personer i denne Bragnan trenger det ikke.",
         "value_on": "På: personer hvis rolle tillater det kan legge sidene sine på nettet",
         "value_off": "Av: ingen side legges på nettet, og adressene som allerede er gitt åpner ingenting"
+      },
+      "feature_server_terminal": {
+        "name": "Serverens terminal",
+        "about": "Administratorer åpner en terminal for denne serveren i Administrasjon, på en datamaskin eller telefon, for å reparere noe uten å forlate Bragnan. Noen tillater det én gang på selve serveren, deretter ber hver terminal om en kode fra autentiseringsappen deres. Bragnans assistent har aldri tilgang til den.",
+        "value_on": "På: administratorer av serveren kan åpne én",
+        "value_off": "Av: ingen kan åpne én"
       }
     },
     "amounts": {
@@ -15612,7 +15619,8 @@
       "not_offered": "Kodesandkassen på denne serveren tilbyr den ikke ennå.",
       "server": "Den som kjører denne serveren bestemmer det.",
       "role": "Rollen din lar deg ikke endre det.",
-      "in_use": "Noe bruker det nå, og vil slutte å virke. Fjern det på sin egen skjerm først, og slå deretter av dette."
+      "in_use": "Noe bruker det nå, og vil slutte å virke. Fjern det på sin egen skjerm først, og slå deretter av dette.",
+      "no_manager": "Det trenger manageren, som denne serveren ikke har ennå: Administrasjon, Server viser hvordan du legger den til."
     },
     "voice": {
       "name": "Tale på denne serveren",
@@ -16850,6 +16858,11 @@
       "title": "Ta siden av {name}?",
       "what": "Siden blir stående på nettet på sin andre adresse, og dette domenet sender besøkende til hoveddomenet igjen. Lenker personer har fått til dette domenet åpner ikke siden lenger.",
       "do": "Ta den av dette domenet"
+    },
+    "serverTerminal": {
+      "title": "Lukke terminalen?",
+      "what": "En kommando som fortsatt kjører i den, stoppes, og det som er på skjermen, blir ikke beholdt.",
+      "do": "Lukk"
     }
   },
   "brief": {
@@ -17270,7 +17283,13 @@
       "update": "Besøkende ser siden slik den er nå, på samme adresse.",
       "keep": "Beholder disse valgene. Adressen forblir den samme."
     },
-    "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris."
+    "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
+    "serverTerminal": {
+      "again": "Spør serveren igjen om kommandoen ble kjørt der.",
+      "open": "Starter en økt på serveren, med alt eieren av Bragnan-mappen kan gjøre der. Alle administratorer av serveren blir varslet.",
+      "close": "Avslutter økten. En kommando som fortsatt kjører i den, blir stoppet.",
+      "ctrl": "Holdes bare for neste tast: denne, deretter C, stopper kommandoen som kjører."
+    }
   },
   "asGoal": {
     "title": "Mål",
@@ -17849,5 +17868,53 @@
       "gone": "Bildet på denne siden vises ikke lenger, fordi filen ble slettet. Hvis filen fortsatt er i papirkurven, legg den tilbake, eller velg et annet bilde.",
       "another": "Velg et annet bilde"
     }
+  },
+  "serverTerminal": {
+    "title": "Serverens terminal",
+    "intro": "Kommandoer som skrives inn her, kjøres på selve serveren, utenfor Bragnan. Assistenten kan ikke åpne denne terminalen, skrive i den eller lese den.",
+    "off": "Terminalen er slått av. En administrator slår den på i Funksjoner.",
+    "no_manager": "Terminalen åpnes av manageren, som denne serveren ikke har. For å legge den til, kjør denne kommandoen på serveren:",
+    "silent": "Manageren svarer ikke, eller kommer fra en eldre versjon av Bragnan. Denne kommandoen på serveren viser hva som kjører:",
+    "rootless": "Container-motoren på denne serveren kjører uten administratorrettigheter, så den har ikke tilgang til selve serveren. En terminal kan ikke åpnes herfra.",
+    "allow": {
+      "title": "Tillat den én gang, på serveren",
+      "why": "En terminal kan gjøre hva som helst på serveren. Derfor kan ikke Bragnan tillate den av seg selv, selv om noen skulle ha overtatt en administratorkonto: det krever én kommando, skrevet inn på serveren av noen som allerede har tilgang til den.",
+      "run": "Koble til serveren slik du vanligvis gjør, og kjør denne kommandoen:",
+      "scan": "Den viser en QR-kode. Skann den med en autentiseringsapp (Google Authenticator, Aegis, 1Password…). Appen gir deg deretter en ny kode hvert 30. sekund.",
+      "again": "Jeg kjørte den",
+      "notYet": "Serveren har ikke tillatt det ennå."
+    },
+    "code": "Kode fra autentiseringsappen din",
+    "codeAbout": "Linjen for denne serveren i appen, ikke den du logger inn på Bragnan med.",
+    "wrong": "Denne koden er ikke riktig, eller er allerede brukt. Vent på den neste.",
+    "wait": "For mange feil koder. Du kan prøve igjen om {minutes, plural, one {# minutt} other {# minutter}}.",
+    "waitLater": "For mange feil koder. Prøv igjen senere.",
+    "tooMany": "{$terminalsAtOnce} terminaler er allerede åpne på denne serveren. Lukk én først.",
+    "open": "Åpne en terminal",
+    "rules": "Den lukkes av seg selv etter {$terminalIdleMinutes} minutter uten skriving, {$terminalUnseenSeconds} sekunder etter at du forlater denne skjermen, og etter maksimalt {$terminalLongestHours} timer. Alle administratorer av serveren får beskjed om at den ble åpnet, og revisjonsloggen lagrer når og av hvem, aldri hva som ble skrevet.",
+    "screen": "Serverens terminal",
+    "close": "Lukk",
+    "larger": "Større",
+    "smaller": "Mindre",
+    "notSent": "Det du nettopp skrev, nådde ikke serveren. Se på skjermen før du skriver det igjen.",
+    "keys": {
+      "label": "Taster en telefon ikke har",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Opp",
+      "down": "Ned",
+      "left": "Venstre",
+      "right": "Høyre"
+    },
+    "ended": {
+      "left": "Økten på serveren er over.",
+      "closed": "Terminalen ble lukket.",
+      "idle": "Terminalen lukket seg av seg selv: ingenting ble skrevet på {$terminalIdleMinutes} minutter.",
+      "unseen": "Terminalen lukket seg av seg selv: ingen så på den lenger.",
+      "too_long": "Terminalen lukket seg av seg selv: den var åpen i {$terminalLongestHours} timer.",
+      "stopped": "Manageren for denne serveren ble stoppet eller oppdatert, og lukket terminalen."
+    },
+    "again": "Åpne en ny terminal"
   }
 }
