@@ -607,6 +607,26 @@ check "a service without a check, as Podman 4.9 says it" healthy '/api-1 running
 /manager-1 running |null'
 check "one that is still starting is waited for" bash -c "! SAYS='/api-1 running starting|{\"Test\":[\"CMD\",\"x\"]}' bash -eu '$tmp/healthy.sh'"
 
+echo "What Compose says, without the words of Podman around it"
+mkdir -p "$tmp/pod"
+{
+  sed -n '/^podman_as_docker() {/,/^}/p' "$tmp/install.sh"
+  cat <<'EOF'
+from_the_manager() { false; }
+tmpdir() { :; }
+podman_as_docker
+docker compose ps
+EOF
+} >"$tmp/quiet.sh"
+# shellcheck disable=SC2016 # the variable is for the program
+printf '#!/bin/sh\ncat "$CONTAINERS_CONF_OVERRIDE"\n' >"$tmp/pod/podman"
+chmod 755 "$tmp/pod/podman"
+TMP="$tmp/pod" PATH="$tmp/pod:$PATH" bash -eu "$tmp/quiet.sh" >"$log" 2>&1
+check "the setting that Podman 4.9 reads" says "compose_warning_logs = false"
+printf 'of the person\n' >"$tmp/pod/theirs"
+CONTAINERS_CONF_OVERRIDE="$tmp/pod/theirs" TMP="$tmp/pod" PATH="$tmp/pod:$PATH" bash -eu "$tmp/quiet.sh" >"$log" 2>&1
+check "and theirs, when they have one" says "of the person"
+
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"
 (cd "$tmp/www" && sha256sum install.sh >SHA256SUMS)

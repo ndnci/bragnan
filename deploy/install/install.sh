@@ -923,6 +923,8 @@ COMPOSE_SHA_x86_64=cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d
 COMPOSE_SHA_aarch64=e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce
 COMPOSE_PLUGIN=/usr/local/lib/docker/cli-plugins/docker-compose
 MIN_PODMAN="4.9.0"
+# A dry run that said it would install Compose does not then stop for want of it.
+COMPOSE_COMES=0
 # Podman starts a container that fails again at once, without end: more than two times a second, measured. After this
 # many it stays off; starting it by hand, a restart of Bragnan or of the machine begins again.
 PODMAN_RESTART="on-failure:50"
@@ -957,9 +959,13 @@ podman_as_docker() {
   from_the_manager && return 0
   tmpdir
   mkdir -p "$TMP/engine"
+  # Podman says that Compose is another program before each answer of it. 4.9 only listens to its configuration: the line
+  # it writes then ends with a colour, stuck to the first word of Compose.
+  printf '[engine]\ncompose_warning_logs = false\n' >"$TMP/engine/containers.conf"
   cat >"$TMP/engine/docker" <<'EOF'
 #!/bin/sh
 export PODMAN_COMPOSE_WARNING_LOGS=false
+export CONTAINERS_CONF_OVERRIDE="${CONTAINERS_CONF_OVERRIDE:-${0%/*}/containers.conf}"
 exec podman "$@"
 EOF
   chmod 755 "$TMP" "$TMP/engine" "$TMP/engine/docker"
@@ -981,7 +987,7 @@ compose_of_podman() {
   local cv arch sum
   cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
   if [ -n "$cv" ] && version_ge "$cv" "$MIN_COMPOSE"; then return 0; fi
-  [ "$DRY" = 1 ] && { info "would install Compose $COMPOSE_VERSION in $COMPOSE_PLUGIN"; return 0; }
+  [ "$DRY" = 1 ] && { info "would install Compose $COMPOSE_VERSION in $COMPOSE_PLUGIN"; COMPOSE_COMES=1; return 0; }
   may_install "Podman needs Docker Compose, a program of its own${cv:+ ($cv is too old)}. Install $COMPOSE_VERSION from its release on GitHub?" ||
     { fail "Docker Compose is missing: --install-deps installs it"; return 0; }
   arch="$(uname -m)"
@@ -1183,7 +1189,7 @@ ensure_docker() {
   local cv
   cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
   if [ -z "$cv" ] || ! version_ge "$cv" "$MIN_COMPOSE"; then
-    [ "$DRY" = 1 ] && { info "would offer to install or update the Docker Compose plugin"; return 0; }
+    [ "$DRY" = 1 ] && { info "would offer to install or update the Docker Compose plugin"; COMPOSE_COMES=1; return 0; }
     if may_install "Docker Compose ${cv:+$cv is too old}${cv:-is missing}: install or update the plugin (docker-compose-plugin)?"; then
       pkg_install docker-compose-plugin >/dev/null 2>&1 || info "the package manager could not install docker-compose-plugin"
     fi
@@ -1295,7 +1301,9 @@ preflight() { # sets the port, the project and the TLS choice
   fi
   local cv
   cv="$(docker compose version --short 2>/dev/null | sed 's/^v//' || true)"
-  if [ -z "$cv" ]; then
+  if [ "$COMPOSE_COMES" = 1 ]; then
+    info "Docker Compose would come first"
+  elif [ -z "$cv" ]; then
     fail "Docker Compose v2 is missing (the docker-compose-plugin package)"
   elif ! version_ge "$cv" "$MIN_COMPOSE"; then
     fail "Docker Compose $cv is too old: $MIN_COMPOSE or newer is needed"
