@@ -66229,6 +66229,7 @@
           "hologram",
           "layout",
           "layout_phone",
+          "first_page",
           "accent",
           "sphere",
           "learning",
@@ -66319,6 +66320,10 @@
           "corrections_topics": {
             "type": "boolean",
             "description": "The requests they file under a topic themselves teach it."
+          },
+          "first_page": {
+            "type": "string",
+            "description": "The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone."
           },
           "go_on_alone": {
             "type": "integer",
@@ -78033,6 +78038,13 @@
               "boolean",
               "null"
             ]
+          },
+          "first_page": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The id of a page the person can open; empty for the home screen."
           },
           "go_on_alone": {
             "type": [

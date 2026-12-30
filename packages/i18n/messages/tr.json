@@ -17454,6 +17454,18 @@
       "notYet": "Henüz bağlı bir banka hesabı yok.",
       "connect": "Banka bağlayın",
       "unknown": "Bilinmiyor"
+    },
+    "first": {
+      "label": "İlk açılan",
+      "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+      "home": "Ana ekran",
+      "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+      "do": "Bu sayfayı ilk açın",
+      "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+      "undo": "Ana ekranı ilk açın",
+      "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
     }
   }
 }

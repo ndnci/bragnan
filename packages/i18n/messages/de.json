@@ -17454,6 +17454,18 @@
       "notYet": "Noch kein Bankkonto verbunden.",
       "connect": "Bank verbinden",
       "unknown": "Unbekannt"
+    },
+    "first": {
+      "label": "Was zuerst geöffnet wird",
+      "about": "Was du siehst, wenn du zu Bragnan kommst, im Browser und in der Telefon-App.",
+      "home": "Der Startbildschirm",
+      "homeHint": "Die Kugel, deine Anfragen und das Nachrichtenfeld.",
+      "badge": "Wird zuerst geöffnet",
+      "badgeInfo": "Du siehst diese Seite, wenn du zu Bragnan kommst. Das Menü dieser Seite stellt den Startbildschirm wieder an die erste Stelle.",
+      "do": "Diese Seite zuerst öffnen",
+      "doAbout": "Du siehst sie, wenn du zu Bragnan kommst. Der Startbildschirm bleibt nur einen Tipp entfernt.",
+      "undo": "Den Startbildschirm zuerst öffnen",
+      "undoAbout": "Diese Seite bleibt hier bei den anderen."
     }
   }
 }

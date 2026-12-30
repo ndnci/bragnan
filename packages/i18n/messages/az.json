@@ -17454,6 +17454,18 @@
       "notYet": "Hələ heç bir bank hesabı qoşulmayıb.",
       "connect": "Bank qoş",
       "unknown": "Məlum deyil"
+    },
+    "first": {
+      "label": "İlk nə açılır",
+      "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
+      "home": "Əsas ekran",
+      "homeHint": "Sfera, sorğularınız və mesaj qutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan-a gəldiyinizdə bu səhifəni görürsünüz. Onun menyusu əsas ekranı yenidən birinci yerə qoyur.",
+      "do": "Bu səhifəni ilk aç",
+      "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
+      "undo": "Əsas ekranı ilk aç",
+      "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
     }
   }
 }
