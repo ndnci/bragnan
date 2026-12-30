@@ -210,7 +210,9 @@ async fn somebody_invited_sees_or_changes_a_page_and_no_more() {
         let (_, all) = send(&app, w, "GET", "/api/v1/notifications", Value::Null).await;
         let all = all["items"].as_array().or(all.as_array()).unwrap().clone();
         let of_pages = all.into_iter().filter(|n| n["kind"] == "page.shared");
-        of_pages.map(|n| n["body"].as_str().unwrap().to_owned()).collect::<Vec<_>>()
+        of_pages
+            .map(|n| n["body"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
     };
     assert_eq!(told(&bob).await, ["Ada shared this page with you."]);
     assert!(told(&ada).await.is_empty());
