@@ -409,7 +409,7 @@ async fn mcp_servers_are_found_registered_and_signed_in_for_their_resource() {
         client,
         name: "Notes".into(),
     };
-    let url = flow::begin(&db, &env, &c, ada, start, Some(sign_in))
+    let url = flow::begin(&db, &env, &c, ada, start, Some(flow::Own::Mcp(sign_in)))
         .await
         .unwrap();
     assert!(url.contains("resource="));
@@ -536,7 +536,7 @@ async fn an_answer_from_another_server_is_refused() {
             client,
             name: "Notes".into(),
         };
-        let url = flow::begin(&db, &env, &c, ada, start, Some(sign_in))
+        let url = flow::begin(&db, &env, &c, ada, start, Some(flow::Own::Mcp(sign_in)))
             .await
             .unwrap();
         let back = fake.consent(&url).await;

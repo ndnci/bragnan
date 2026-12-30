@@ -113,6 +113,7 @@ pub fn oauth_servers(provider: bragnan_oauth::Provider) -> Option<(Server, Serve
         )),
         bragnan_oauth::Provider::Dropbox
         | bragnan_oauth::Provider::Mcp
+        | bragnan_oauth::Provider::Api
         | bragnan_oauth::Provider::Chatgpt
         | bragnan_oauth::Provider::Openrouter => None,
     }

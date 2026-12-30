@@ -73,6 +73,9 @@ impl Failure {
                 "This API is signed in to with a user name and a password: choose a login in the vault."
                     .into()
             }
+            Failure::Key("sign_in") => {
+                "The person has not signed in to this API yet: they do it in My Bragnan → APIs.".into()
+            }
             Failure::Key(_) => "The saved key cannot be sent to this API.".into(),
             Failure::NotAllowed => format!("The address of {host} is not allowed."),
             Failure::Unreachable => format!("{host} could not be reached."),
@@ -133,6 +136,9 @@ pub struct Key {
     headers: Vec<(HeaderName, Zeroizing<String>)>,
     /// Every value to remove from an answer.
     hidden: Vec<Zeroizing<String>>,
+    /// The token of an account the person signed in to, which is sent as it is. Without it, an API that wants
+    /// one gets nothing: the secret of an app never leaves in its place.
+    signed_in: bool,
 }
 
 impl Key {
@@ -145,7 +151,20 @@ impl Key {
             secret: Zeroizing::new(secret.to_owned()),
             headers: Vec::new(),
             hidden: vec![Zeroizing::new(secret.to_owned())],
+            signed_in: false,
         }
+    }
+
+    /// The token of an account the person signed in to ([`crate::account`]).
+    pub fn of_account(token: &str) -> Self {
+        Self {
+            signed_in: true,
+            ..Self::new(None, token)
+        }
+    }
+
+    pub(crate) fn is_signed_in(&self) -> bool {
+        self.signed_in
     }
 
     /// The key an item of the vault holds: its user name, its secret and everything to hide.
@@ -260,7 +279,7 @@ impl Key {
                 let secret = self.secret.clone();
                 self.add_to_query(url, name, &secret);
             }
-            Auth::Oauth2 { .. } => return Err(Failure::Key("not_exchanged")),
+            Auth::Oauth2 { .. } | Auth::Account { .. } => return Err(Failure::Key("not_exchanged")),
         }
         Ok(())
     }

@@ -402,6 +402,33 @@ async fn a_login_is_exchanged_for_a_token_kept_in_memory() {
 }
 
 #[tokio::test]
+async fn an_api_nobody_signed_in_to_gets_nothing_and_the_person_is_told_where_to_do_it() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    // An API that would take the secret of the app, if it were sent in place of the token.
+    let (id, password) = testing::CLIENT;
+    let api = testing::start(password).await;
+    let fields = json!({ "username": id, "password": password });
+    let key = secret(&db, ada, SecretKind::Login, fields).await;
+    let auth = Auth::Account {
+        authorize_url: format!("{}/authorize", api.origin),
+        token_url: format!("{}/token", api.origin),
+        scopes: vec!["notes".into()],
+    };
+    let rules = setup(Kind::Rest, format!("{}/v1", api.origin), auth);
+    connected(&db, ada, "Notes", &rules, key).await;
+    let hand = Hand::new(&db, ada, &api).await;
+    let told = hand
+        .refused("api_read", json!({ "api": "notes", "path": "/notes" }))
+        .await;
+    assert!(
+        told.contains("sign in") && told.contains("/account/apis"),
+        "{told}"
+    );
+    assert!(api.calls().is_empty() && api.tokens_given() == 0);
+}
+
+#[tokio::test]
 async fn a_name_that_is_nearly_right_is_the_connection_and_another_gets_the_names_there_are() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;

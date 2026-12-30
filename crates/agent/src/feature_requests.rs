@@ -299,6 +299,8 @@ impl Feature {
 /// What the instance has besides the features of the sandbox.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Setup {
+    /// Where people open this Bragnan, without a final slash. Empty: not known.
+    pub address: String,
     /// A web search service.
     pub search: bool,
     /// The voice service.
@@ -320,6 +322,7 @@ pub struct Setup {
 impl Setup {
     pub fn new(cfg: &Config, chats: &bragnan_channels::Clients) -> Self {
         Self {
+            address: cfg.public_url.trim_end_matches('/').to_owned(),
             search: cfg.research_sources.web.is_some(),
             voice: cfg.voice.is_some(),
             chat_apps: chats

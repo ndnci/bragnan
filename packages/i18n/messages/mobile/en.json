@@ -307,6 +307,7 @@
     "onSite": "See everything on the site",
     "added": "{name} is connected",
     "declined": "This connection was declined, or removed since.",
+    "signIn": "This service asks you to sign in on its own page: connect it on the site, which has just opened.",
     "refusedKey": "The API refused this key.",
     "notReached": "It could not be connected. The site says why, and lets you correct it."
   },

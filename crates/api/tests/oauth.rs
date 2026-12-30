@@ -452,7 +452,10 @@ async fn email_sign_in_is_offered_only_for_configured_providers() {
     let i = instance(String::new(), Some(&fake)).await;
 
     let (_, _, v) = call(&i.app, i.web("GET", "/api/v1/oauth/providers", Value::Null)).await;
-    assert_eq!(v, json!({ "google": true, "microsoft": false }));
+    assert_eq!(v["google"], true);
+    assert_eq!(v["microsoft"], false);
+    let back = v["callback_url"].as_str().unwrap();
+    assert!(back.ends_with("/api/v1/oauth/callback"), "{back}");
 
     let (s, _, v) = call(
         &i.app,

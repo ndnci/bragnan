@@ -742,6 +742,7 @@ dependencies = [
  "bragnan-core",
  "bragnan-db",
  "bragnan-net",
+ "bragnan-oauth",
  "bragnan-vault",
  "bragnan-ways-out",
  "serde",

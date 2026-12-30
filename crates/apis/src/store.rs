@@ -42,6 +42,8 @@ pub struct Connection {
     /// `None`: proposed by the assistant, never approved.
     pub setup: Option<Json<Setup>>,
     pub secret_id: Option<Uuid>,
+    /// The account the person signed in to, for an API that wants one ([`Auth::Account`]).
+    pub oauth_connection_id: Option<Uuid>,
     pub allow_changes: bool,
     pub enabled: bool,
     pub proposal: Option<Json<Proposal>>,
@@ -57,7 +59,7 @@ pub struct Connection {
     pub operations: i64,
 }
 
-const COLUMNS: &str = "id, name, slug, setup, secret_id, allow_changes, enabled, proposal, status, source,
+const COLUMNS: &str = "id, name, slug, setup, secret_id, oauth_connection_id, allow_changes, enabled, proposal, status, source,
      source_status, checked_at, last_used_at, refused_path, created_at,
      (SELECT count(*) FROM api_operations o WHERE o.connection_id = api_connections.id AND o.kind <> 'type') AS operations";
 
@@ -197,7 +199,7 @@ pub async fn key(
 }
 
 /// Opens everything a call to `target` takes from the vault: its key, and what its headers name. `None` when it
-/// takes nothing.
+/// takes nothing. For an API the person signs in to, the key is not here: see [`crate::account::keys`].
 pub async fn keys(
     tx: &mut Tx,
     env: &Envelope,
@@ -208,6 +210,7 @@ pub async fn keys(
 ) -> Result<Option<Key>, Error> {
     let mut opened = match (&target.auth, secret_id) {
         (Auth::None, _) => None,
+        (Auth::Account { .. }, _) => return Err(Error::field("secret_id", "sign_in")),
         (_, None) => return Err(Error::field("secret_id", "required")),
         (auth, Some(id)) => Some(key(tx, env, scope, id, auth.needs_login(), reason).await?),
     };
@@ -473,6 +476,40 @@ pub async fn delete(tx: &mut Tx, scope: Scope, actor: &'static str, id: Uuid) ->
             "api.connection.removed",
             id,
             json!({ "name": name }),
+        ),
+    )
+    .await
+}
+
+/// Uses the account the person has just signed in to, or none any more.
+pub async fn use_account(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    oauth_connection_id: Option<Uuid>,
+) -> Result<(), Error> {
+    let n = sqlx::query(
+        "UPDATE api_connections SET oauth_connection_id = $2, updated_at = now(),
+             status = CASE WHEN $2 IS NULL THEN 'sign_in' ELSE 'unchecked' END
+         WHERE id = $1 AND setup IS NOT NULL",
+    )
+    .bind(id)
+    .bind(oauth_connection_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    if n == 0 {
+        return Err(Error::not_found());
+    }
+    audit(
+        tx,
+        entry(
+            scope,
+            "user",
+            "api.connection.signed_in",
+            id,
+            json!({ "signed_in": oauth_connection_id.is_some() }),
         ),
     )
     .await

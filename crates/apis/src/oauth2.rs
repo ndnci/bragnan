@@ -71,6 +71,14 @@ pub async fn exchange(
     secret_id: Option<Uuid>,
     net: Net<'_>,
 ) -> Result<(Auth, Key), Failure> {
+    if auth.sign_in_page().is_some() {
+        // Renewed when it was opened (`crate::account`); an app's own secret is not a token.
+        return if key.is_signed_in() {
+            Ok((Auth::Bearer, key))
+        } else {
+            Err(Failure::Key("sign_in"))
+        };
+    }
     let Auth::Oauth2 { token_url, scopes } = auth else {
         return Ok((auth.clone(), key));
     };
