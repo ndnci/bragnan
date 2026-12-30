@@ -43,7 +43,7 @@ answered, it tells you again, on your phone, by email and in your chats, as you 
 - Several things that wait make **one message**, even when they were asked an hour apart. Nothing goes during your quiet hours: it arrives when
   they end.
 - When an **automation** waits, the message gives its name and what it stopped before. The link opens the request, where you answer. To
-  be asked once and not at every run, choose **Allow at every run** on the card.
+  be asked once and not at every run, choose **Allow at every run** on the card, or **Allow in all my automations**.
 - Answering ends it, wherever you do it. Opening the notification does not: it still waits.
 - In the inbox, **Stop reminding me** ends it for one thing. **Mark all read** ends it for all.
 - In **My Bragnan → Notifications**, choose when the first one goes (15 minutes to 4 hours), how many there are (1 to 4), or turn
