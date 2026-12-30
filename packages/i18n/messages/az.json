@@ -3775,6 +3775,8 @@
     "noLimits": "Öz limitləri yoxdur: instansın limitləri tətbiq olunur.",
     "change": "Dəyişdir",
     "changeLimits": "Hər sorğunun büdcəsini və vaxtını dəyişdir",
+    "limitsTitle": "Hər sorğunun büdcəsi və vaxtı",
+    "limitsHelp": "Hər yeni sorğunun nə qədər xərcləyə və nə qədər işləyə biləcəyi. O, limitlərdən hər hansı birinə çatanda tapdıqları ilə dayanır və siz ona daha çox verə bilərsiniz. O, heç vaxt rolunuzun və instansiyanın limitlərini aşmır.",
     "researchCost": "Hətta kiçik bir sual belə uzun bir axtarışa çevrilir: hər cavab daha çox vaxt aparır və daha baha başa gəlir. Aşağıdakı büdcə və vaxt onu məhdudlaşdıra bilər.",
     "keep": "Növbəti sorğular üçün saxla",
     "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",

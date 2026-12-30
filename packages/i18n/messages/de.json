@@ -3775,6 +3775,8 @@
     "noLimits": "Keine eigenen: Es gelten die der Instanz.",
     "change": "Ändern",
     "changeLimits": "Budget und Zeit jeder Anfrage ändern",
+    "limitsTitle": "Budget und Zeit jeder Anfrage",
+    "limitsHelp": "Was jede neue Anfrage ausgeben darf und wie lange sie arbeiten darf. Sie pausiert bei Erreichen einer der beiden Grenzen mit dem, was sie gefunden hat, und du kannst ihr mehr geben. Sie überschreitet niemals die Grenzen deiner Rolle und der Instanz.",
     "researchCost": "Selbst eine kleine Frage wird zu einer langen Suche: Jede Antwort dauert viel länger und kostet viel mehr. Das Budget und die Zeit unten können es begrenzen.",
     "keep": "Für die nächsten behalten",
     "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",

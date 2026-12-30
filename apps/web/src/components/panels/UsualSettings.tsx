@@ -22,7 +22,6 @@ export function UsualSettings() {
   const tc = useTranslations("composer");
   const tk = useTranslations("thinking");
   const tv = useTranslations("selfCheck");
-  const tl = useTranslations("requestLimits");
   const format = useFormatter();
   const currency = useCurrency();
   const choice = useModelChoice(null).data;
@@ -86,8 +85,10 @@ export function UsualSettings() {
           </Button>
         </div>
       </div>
-      <FormModal opened={editing} onClose={() => setEditing(false)} title={tl("title")} size="md">
+      <FormModal opened={editing} onClose={() => setEditing(false)} title={t("limitsTitle")} size="md">
         <RequestLimitsForm
+          title={t("limitsTitle")}
+          help={t("limitsHelp")}
           initial={usual}
           onCancel={() => setEditing(false)}
           onSubmit={(l) => {

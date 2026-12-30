@@ -3775,6 +3775,8 @@
     "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
     "change": "Değiştir",
     "changeLimits": "Her isteğin bütçesini ve süresini değiştir",
+    "limitsTitle": "Her isteğin bütçesi ve süresi",
+    "limitsHelp": "Her yeni isteğin harcayabileceği tutar ve ne kadar süre çalışabileceği. Bu sınırlardan birine ulaştığında bulduklarıyla duraklar ve ona daha fazlasını verebilirsiniz. Rolünüzün ve örneğin sınırlarını asla aşmaz.",
     "researchCost": "Küçük bir soru bile uzun bir aramaya dönüşür: her yanıt çok daha uzun sürer ve çok daha pahalıya mal olur. Aşağıdaki bütçe ve süre bunu sınırlayabilir.",
     "keep": "Sonrakiler için sakla",
     "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",

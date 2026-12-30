@@ -3775,6 +3775,8 @@
     "noLimits": "Ninguno propio: se aplican los de la instancia.",
     "change": "Cambiar",
     "changeLimits": "Cambiar el presupuesto y el tiempo de cada solicitud",
+    "limitsTitle": "Presupuesto y tiempo de cada solicitud",
+    "limitsHelp": "Lo que puede gastar cada nueva solicitud y cuánto tiempo puede trabajar. Se detiene al alcanzar cualquiera de los límites con lo que haya encontrado, y puedes darle más. Nunca supera los límites de tu rol ni de la instancia.",
     "researchCost": "Hasta una pregunta pequeña se convierte en una búsqueda larga: cada respuesta tarda mucho más y cuesta mucho más. El presupuesto y el tiempo de abajo pueden frenarla.",
     "keep": "Mantener para las siguientes",
     "keepHint": "Cada nueva solicitud empieza con estas opciones, hasta que las cambies.",

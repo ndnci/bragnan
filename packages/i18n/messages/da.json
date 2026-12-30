@@ -3775,6 +3775,8 @@
     "noLimits": "Ingen egne: instansens gælder.",
     "change": "Skift",
     "changeLimits": "Skift budgettet og tiden for hver anmodning",
+    "limitsTitle": "Budget og tid for hver anmodning",
+    "limitsHelp": "Hvad hver ny anmodning må bruge, og hvor længe den må arbejde. Den sætter på pause ved den ene eller den anden grænse med det, den har fundet, og du kan give den mere. Den overskrider aldrig grænserne for din rolle og for instansen.",
     "researchCost": "Selv et lille spørgsmål bliver en lang søgning: hvert svar tager meget længere tid og koster meget mere. Budgettet og tiden nedenfor kan holde den tilbage.",
     "keep": "Behold til de næste",
     "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",

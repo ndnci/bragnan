@@ -3775,6 +3775,8 @@
     "noLimits": "Geen eigen limieten: die van de instantie gelden.",
     "change": "Wijzigen",
     "changeLimits": "Het budget en de tijd van elk verzoek wijzigen",
+    "limitsTitle": "Budget en tijd per verzoek",
+    "limitsHelp": "Wat elk nieuw verzoek mag besteden en hoe lang het mag werken. Het pauzeert bij een van beide limieten met wat het heeft gevonden, en je kunt het meer geven. Het gaat nooit verder dan de limieten van je rol en van de instantie.",
     "researchCost": "Zelfs een kleine vraag wordt een lange zoektocht: elk antwoord duurt veel langer en kost veel meer. Het budget en de tijd hieronder kunnen het beperken.",
     "keep": "Bewaren voor de volgende",
     "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",

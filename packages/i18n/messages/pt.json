@@ -3775,6 +3775,8 @@
     "noLimits": "Nenhum próprio: aplicam-se os da instância.",
     "change": "Alterar",
     "changeLimits": "Alterar o orçamento e o tempo de todos os pedidos",
+    "limitsTitle": "Orçamento e tempo de cada pedido",
+    "limitsHelp": "O que cada novo pedido pode gastar e durante quanto tempo pode trabalhar. Faz uma pausa em qualquer um dos limites com o que encontrou, e pode dar-lhe mais. Nunca ultrapassa os limites do seu papel e da instância.",
     "researchCost": "Mesmo uma pequena pergunta torna-se uma longa pesquisa: cada resposta demora muito mais e custa muito mais. O orçamento e o tempo abaixo podem contê-la.",
     "keep": "Manter para os próximos",
     "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",

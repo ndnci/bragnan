@@ -3775,6 +3775,8 @@
     "noLimits": "Ei omia rajoja: instanssin rajat ovat voimassa.",
     "change": "Muuta",
     "changeLimits": "Muuta jokaisen pyynnön budjettia ja aikaa",
+    "limitsTitle": "Jokaisen pyynnön budjetti ja aika",
+    "limitsHelp": "Mitä kukin uusi pyyntö voi käyttää ja kuinka kauan se voi työskennellä. Se pysähtyy kummalla tahansa rajalla sen kanssa, mitä se on löytänyt, ja voit antaa sille lisää. Se ei koskaan ylitä roolisi ja instanssin rajoja.",
     "researchCost": "Pienestäkin kysymyksestä tulee pitkä haku: jokainen vastaus kestää paljon kauemmin ja maksaa paljon enemmän. Alla oleva budjetti ja aika voivat hillitä sitä.",
     "keep": "Säilytä seuraaville",
     "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",

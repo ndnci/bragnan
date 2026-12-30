@@ -3775,6 +3775,8 @@
     "noLimits": "Aucune propre : celles de l’instance s’appliquent.",
     "change": "Modifier",
     "changeLimits": "Modifier le budget et le temps de chaque demande",
+    "limitsTitle": "Budget et durée de chaque demande",
+    "limitsHelp": "Ce que chaque nouvelle demande peut dépenser et combien de temps elle peut fonctionner. Elle se met en pause à l’une ou l’autre limite avec ce qu’elle a trouvé, et vous pouvez lui en donner davantage. Elle ne dépasse jamais les limites de votre rôle ni celles de l’instance.",
     "researchCost": "Même une petite question devient une longue recherche : chaque réponse prend beaucoup plus de temps et coûte beaucoup plus cher. Le budget et le temps ci-dessous peuvent la limiter.",
     "keep": "Conserver pour les prochaines",
     "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
