@@ -52,7 +52,7 @@ test("long work goes on until it is done, once the person says so", async ({ pag
   if (process.env.SKY_SHOTS) await page.screenshot({ path: `${process.env.SKY_SHOTS}/goal-advice.png` });
   await proposed(page).getByRole("button", { name: "Keep at it until it is done" }).click();
   await expect.poll(async () => (await sent()).length).toBe(2);
-  expect((await sent())[1]).toMatchObject({ text: expect.stringContaining("Make this a goal") as string });
+  expect((await sent())[1]).toMatchObject({ text: expect.stringContaining("Make this a goal") });
 });
 
 test("a closed advice does not come back", async ({ page }) => {
