@@ -82,7 +82,7 @@ function Before({ action, onChange }: { action: ServerAction; onChange: (a: Serv
       </div>
     );
   if (action.kind === "restore") {
-    const madeBy = status?.backups.find((b) => b.file === action.file)?.version;
+    const madeBy = status?.backups?.find((b) => b.file === action.file)?.version;
     return (
       <div className="flex flex-col gap-3 text-sm">
         <ul className="m-0 flex list-disc flex-col gap-1 ps-5">
