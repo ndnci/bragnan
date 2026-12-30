@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
 import {
+  useAutomations,
   useBrief,
   useMailAccounts,
   useRemoveBrief,
@@ -17,13 +18,19 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { WEEKDAYS, type Weekday } from "@/lib/schedule";
 import { useUi } from "@/lib/store";
+import { Select } from "../Select";
 import { TimeField } from "../DateField";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { BriefProposal } from "./automations/InBrief";
 import { PastLimits } from "./automations/PastLimits";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 const SOURCES = ["calendar", "tasks", "reminders", "mail", "inbox"] as const;
 type Source = (typeof SOURCES)[number];
+
+/** How far around its time the brief takes what the other automations ask (ADR-0250). */
+const GATHERS = ["chosen", "same_time", "one_hour", "two_hours", "three_hours"] as const;
+type Gathers = MorningBrief["gathers"];
 
 /** What a first brief looks like, before the person changes it. */
 const FIRST = {
@@ -44,7 +51,11 @@ export function BriefSettings({ onClose }: { onClose?: () => void }) {
   const b = brief.data.brief ?? null;
   return (
     <BriefForm
-      key={b ? `${b.automation_id}-${b.time}-${b.days}-${b.reads}-${b.words}-${b.past_limits}` : "none"}
+      key={
+        b
+          ? `${b.automation_id}-${b.time}-${b.days}-${b.reads}-${b.words}-${b.past_limits}-${b.gathers}`
+          : "none"
+      }
       brief={b}
       hasMail={!!mail.data?.length}
       onClose={onClose}
@@ -79,6 +90,8 @@ function BriefForm({
   );
   const [words, setWords] = useState(brief?.words ?? FIRST.words);
   const [pastLimits, setPastLimits] = useState(brief?.past_limits ?? true);
+  const [gathers, setGathers] = useState<Gathers>(brief?.gathers ?? "chosen");
+  const told = useAutomations().data?.filter((a) => a.in_brief === "told") ?? [];
   const errors = fieldErrors(save.error, tc);
   const state = brief ? (brief.on ? "on" : "paused") : "off";
   const next =
@@ -95,7 +108,7 @@ function BriefForm({
 
   const submit = () =>
     save.mutate(
-      { time, days, reads, words: words.trim() || null, past_limits: pastLimits },
+      { time, days, reads, words: words.trim() || null, past_limits: pastLimits, gathers },
       { onSuccess: () => notify.saved(brief ? undefined : t("turnedOn")), onError: notify.error },
     );
 
@@ -177,6 +190,24 @@ function BriefForm({
         onChange={(e) => setWords(e.currentTarget.value)}
         error={errors.words}
       />
+      {brief?.on && gathers === brief.gathers && <BriefProposal />}
+      <Select
+        label={t("gathers.label")}
+        description={t("gathers.hint")}
+        data={GATHERS.map((g) => ({
+          value: g,
+          label: t(`gathers.${g}.name`),
+          hint: t(`gathers.${g}.about`),
+        }))}
+        value={gathers}
+        allowDeselect={false}
+        onChange={(v) => v && setGathers(v as Gathers)}
+      />
+      {told.length > 0 && (
+        <p className="words m-0 text-xs text-muted" data-testid="told-in-brief">
+          {t("gathers.now", { names: format.list(told.map((a) => a.name)) })}
+        </p>
+      )}
       <PastLimits on={pastLimits} onChange={setPastLimits} />
       <p className="m-0 text-xs text-muted">{t("cost")}</p>
       <div className="flex flex-wrap items-center gap-2">

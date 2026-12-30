@@ -1886,6 +1886,7 @@
       "key_needed": "此服务器要求提供密钥：请在此处粘贴。",
       "key_rejected": "提供商拒绝了此密钥。请检查密钥是否完整复制且仍处于激活状态。",
       "key_no_credit": "此密钥有效，但其账户余额不足。请在提供商处充值后重试。",
+      "not_for_brief": "晨间简报无法说明此自动化发现了什么。它采用那些向 Bragnan 提问、每天最多运行一次且始终给出答案的自动化。",
       "providers_mixed": "您自己的提供商和借给所有人的提供商各有各的顺序。",
       "provider_unreachable": "提供商无响应。请检查地址，或稍后重试。",
       "not_connected": "GitHub 未连接。请在“我的 Bragnan”的“GitHub”中进行连接。",
@@ -4906,7 +4907,8 @@
         "interrupted": "服务器在结束前停止了",
         "sandbox_unavailable": "无法访问沙箱",
         "script_invalid": "沙箱拒绝该程序",
-        "forbidden": "此实例不允许"
+        "forbidden": "此实例不允许",
+        "waits_for_brief": "等待晨间简报，由简报来告知"
       },
       "statusesInfo": {
         "queued": "轮到它时立即开始。",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "无新内容",
         "notify": "已通知您",
-        "wake": "已唤醒 Bragnan"
+        "wake": "已唤醒 Bragnan",
+        "with_brief": "已在晨间简报中告知"
       },
       "openRequest": "打开请求",
       "goPast": "允许它超出限制"
@@ -5148,6 +5151,29 @@
       "label": "超出单次请求的限制",
       "help": "在步骤、操作、令牌或时间的限制处，它会自行继续，{count, plural, one {一次} other {最多 # 次}}，而不是带着已有的结果停止：没有人在那里给它更多。每次它可能再次使用同样多的量，因此费用可能更高。预算仍会阻止它。",
       "forbidden": "管理员已决定任何请求都不得超出限制。它会在那里停止，带着已有的结果。"
+    },
+    "counts": {
+      "done": "已完成 {count} 次",
+      "doneInfo": "最近 {$automationCountedDays} 天内运行至结束的次数。",
+      "stopped": "{count} 次因限制而停止",
+      "stoppedInfo": "最近 {$automationCountedDays} 天内因限制在结束前停止的运行次数：它们已尽力而为。可在其设置中允许其超出限制。",
+      "failed": "{count} 次失败",
+      "failedInfo": "最近 {$automationCountedDays} 天内因错误而停止的运行次数。打开该自动化以查看原因。"
+    },
+    "inBrief": {
+      "badge": "在晨间简报中",
+      "badgeInfo": "在两者都出现的日子里，您的晨间简报会告知您其发现：一条消息，以及一次向您的模型发送的请求。其他日子则单独出现。",
+      "put": "在晨间简报中告知：一条消息而非两条，以及一次向您的模型发送的请求",
+      "putNamed": "在晨间简报中告知“{name}”",
+      "takeOut": "从晨间简报中移出：它将在自己的时间单独出现",
+      "takeOutNamed": "将“{name}”从晨间简报中移出",
+      "putDone": "您的下一份晨间简报会告知您。",
+      "takenOut": "从现在起它将单独出现。",
+      "keptApart": "它们保持分开。卡片上的按钮可随时更改。",
+      "proposeTitle": "要在您的晨间简报中告知吗？",
+      "propose": "{count, plural, one {{names} 会在您的简报时间前后出现。} other {{names} 会在您的简报时间前后出现。}} 在简报中告知后，您将收到一条消息而非多条，并且只需为向您的模型发送的一次请求付费，而非每个各一次。",
+      "accept": "放入简报",
+      "keepApart": "保持分开"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "您的简报正在生成中。它将发送到您的收件箱。",
     "history": "查看历史记录",
     "remove": "删除",
-    "removeConfirm": "删除您的晨间简报及其历史记录？您可以随时重新设置。"
+    "removeConfirm": "删除您的晨间简报及其历史记录？您可以随时重新设置。",
+    "gathers": {
+      "label": "您的其他自动化",
+      "hint": "简报可以告知您它们的发现，而非每个各发一条消息。这适用于那些每天最多向 Bragnan 询问一次并每次告知您答案的自动化。",
+      "now": "当前在简报中：{names}",
+      "chosen": {
+        "name": "仅我放入的那些",
+        "about": "通过卡片上的按钮逐个设置"
+      },
+      "same_time": {
+        "name": "同一时间的那些",
+        "about": "设置为与简报完全相同的时间"
+      },
+      "one_hour": {
+        "name": "一小时内",
+        "about": "简报前后最多一小时"
+      },
+      "two_hours": {
+        "name": "两小时内",
+        "about": "简报前后最多两小时"
+      },
+      "three_hours": {
+        "name": "三小时内",
+        "about": "简报前后最多三小时"
+      }
+    }
   },
   "lanes": {
     "move": "移动",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "在此浏览器中打开一个空白页面，以确认它能启动以及网站能从中看到什么。",
     "openStopped": "阅读它在停止前找到的所有内容，并在那里写下请求，以获取其余部分。",
-    "goPast": "从下一次运行起，它会在达到限制时自行继续，而不是在那里停止。费用可能更高。预算仍会阻止它。"
+    "goPast": "从下一次运行起，它会在达到限制时自行继续，而不是在那里停止。费用可能更高。预算仍会阻止它。",
+    "putInBrief": "从下一份简报起，它会告知您它们的发现。在简报不出现的日子里，它们会单独出现。",
+    "keepApart": "没有任何变化，Bragnan 不会再为这些提出建议。"
   },
   "selfCheck": {
     "title": "回答前检查",

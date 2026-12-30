@@ -1886,6 +1886,7 @@
       "key_needed": "This server asks for a key: paste it here.",
       "key_rejected": "The provider refused this key. Check that it is copied whole and still active.",
       "key_no_credit": "This key works, but its account has no credit left. Add some at the provider, then try again.",
+      "not_for_brief": "The morning brief cannot say what this automation finds. It takes the automations that ask Bragnan something, run once a day at most, and always give their answer.",
       "providers_mixed": "Your own providers and those lent to everyone each have their own order.",
       "provider_unreachable": "The provider did not answer. Check the address, or try again in a moment.",
       "not_connected": "GitHub is not connected. Connect it in My Bragnan, GitHub.",
@@ -4906,7 +4907,8 @@
         "interrupted": "the server stopped before its end",
         "sandbox_unavailable": "the sandbox could not be reached",
         "script_invalid": "the sandbox refused the program",
-        "forbidden": "not allowed on this instance"
+        "forbidden": "not allowed on this instance",
+        "waits_for_brief": "waits for the morning brief, which tells it"
       },
       "statusesInfo": {
         "queued": "It starts as soon as its turn comes.",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "nothing new",
         "notify": "notified you",
-        "wake": "woke Bragnan"
+        "wake": "woke Bragnan",
+        "with_brief": "told in the morning brief"
       },
       "openRequest": "Open the request",
       "goPast": "Let it go past the limits"
@@ -5148,6 +5151,29 @@
       "label": "Go past the limits of one request",
       "help": "At a limit of steps, actions, tokens or time, it goes on by itself, {count, plural, one {once more} other {up to # times}}, instead of stopping with what it has: nobody is there to give it more. Each time it may use as much again, so it can cost more. The budgets still stop it.",
       "forbidden": "An administrator decided that no request goes on past a limit. It stops there, with what it has."
+    },
+    "counts": {
+      "done": "{count} done",
+      "doneInfo": "Runs of the last {$automationCountedDays} days that went to their end.",
+      "stopped": "{count} stopped at a limit",
+      "stoppedInfo": "Runs of the last {$automationCountedDays} days that a limit stopped before their end: they gave what they had. In its settings, it can go past the limits.",
+      "failed": "{count} failed",
+      "failedInfo": "Runs of the last {$automationCountedDays} days that an error stopped. Open the automation to read why."
+    },
+    "inBrief": {
+      "badge": "In the morning brief",
+      "badgeInfo": "On the days both come, your morning brief tells you what it finds: one message, and one request to your model. On the other days it comes alone.",
+      "put": "Tell it in the morning brief: one message instead of two, and one request to your model",
+      "putNamed": "Tell “{name}” in the morning brief",
+      "takeOut": "Take it out of the morning brief: it comes alone, at its own time",
+      "takeOutNamed": "Take “{name}” out of the morning brief",
+      "putDone": "Your next morning brief tells it.",
+      "takenOut": "It comes alone from now on.",
+      "keptApart": "They stay apart. The button on their card changes it at any time.",
+      "proposeTitle": "Tell it in your morning brief?",
+      "propose": "{count, plural, one {{names} comes around the time of your brief.} other {{names} come around the time of your brief.}} Told in it, you get one message instead of several, and pay for one request to your model instead of one each.",
+      "accept": "Put in the brief",
+      "keepApart": "Keep apart"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "Your brief is being written. It arrives in your inbox.",
     "history": "See the past ones",
     "remove": "Remove",
-    "removeConfirm": "Remove your morning brief and its history? You can set up another one at any time."
+    "removeConfirm": "Remove your morning brief and its history? You can set up another one at any time.",
+    "gathers": {
+      "label": "Your other automations",
+      "hint": "The brief can tell what they find, instead of one message each. This is for those that ask Bragnan something once a day at most and tell you the answer each time.",
+      "now": "In the brief now: {names}",
+      "chosen": {
+        "name": "Only those I put there",
+        "about": "One by one, with the button on their card"
+      },
+      "same_time": {
+        "name": "Those of the same time",
+        "about": "Set at exactly the time of the brief"
+      },
+      "one_hour": {
+        "name": "Within one hour",
+        "about": "Up to one hour before or after the brief"
+      },
+      "two_hours": {
+        "name": "Within two hours",
+        "about": "Up to two hours before or after the brief"
+      },
+      "three_hours": {
+        "name": "Within three hours",
+        "about": "Up to three hours before or after the brief"
+      }
+    }
   },
   "lanes": {
     "move": "Move",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it.",
     "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
-    "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it."
+    "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it.",
+    "putInBrief": "From the next brief, it tells what they find. On the days the brief does not come, they come alone.",
+    "keepApart": "Nothing changes, and Bragnan does not propose it again for these."
   },
   "selfCheck": {
     "title": "Check before answering",

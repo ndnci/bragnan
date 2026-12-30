@@ -419,6 +419,10 @@ pub struct BriefTexts {
     pub inbox: &'static str,
     /// After the list.
     pub rules: &'static str,
+    /// Before what the person's automations ask, told in the brief.
+    pub together: &'static str,
+    /// The notice that proposes to put them there: `{names}`.
+    pub propose: &'static str,
 }
 
 /// What the assistant writes in a chat app by itself, besides its answers.

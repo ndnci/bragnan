@@ -1886,6 +1886,7 @@
       "key_needed": "Dieser Server verlangt einen Schlüssel: Füge ihn hier ein.",
       "key_rejected": "Der Anbieter hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert und noch aktiv ist.",
       "key_no_credit": "Dieser Schlüssel funktioniert, aber sein Konto hat kein Guthaben mehr. Lade beim Anbieter auf und versuche es erneut.",
+      "not_for_brief": "Das Morgen-Briefing kann nicht sagen, was diese Automatisierung findet. Es bezieht die Automatisierungen ein, die Bragnan etwas fragen, höchstens einmal täglich laufen und immer ihre Antwort geben.",
       "providers_mixed": "Deine eigenen Anbieter und die für alle bereitgestellten haben jeweils ihre eigene Reihenfolge.",
       "provider_unreachable": "Der Anbieter hat nicht geantwortet. Prüfe die Adresse oder versuche es gleich noch einmal.",
       "not_connected": "GitHub ist nicht verbunden. Verbinde es unter Mein Bragnan, GitHub.",
@@ -4906,7 +4907,8 @@
         "interrupted": "Der Server wurde gestoppt, bevor er fertig war",
         "sandbox_unavailable": "die Sandbox war nicht erreichbar",
         "script_invalid": "die Sandbox hat das Programm abgelehnt",
-        "forbidden": "auf dieser Instanz nicht erlaubt"
+        "forbidden": "auf dieser Instanz nicht erlaubt",
+        "waits_for_brief": "wartet auf das Morgenbriefing, das es ihr mitteilt"
       },
       "statusesInfo": {
         "queued": "Startet, sobald sie an der Reihe ist.",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "nichts Neues",
         "notify": "hat dich benachrichtigt",
-        "wake": "hat Bragnan geweckt"
+        "wake": "hat Bragnan geweckt",
+        "with_brief": "im Morgenbriefing mitgeteilt"
       },
       "openRequest": "Die Anfrage öffnen",
       "goPast": "Über die Grenzen hinausgehen lassen"
@@ -5148,6 +5151,29 @@
       "label": "Über die Grenzen einer Anfrage hinausgehen",
       "help": "An einer Grenze für Schritte, Aktionen, Tokens oder Zeit geht es von selbst weiter, {count, plural, one {einmal} other {bis zu # Mal}}, statt mit dem zu stoppen, was es hat: Niemand ist da, um ihm mehr zu geben. Jedes Mal kann es noch einmal so viel verwenden, sodass es mehr kosten kann. Die Budgets stoppen es weiterhin.",
       "forbidden": "Ein Administrator hat entschieden, dass keine Anfrage über eine Grenze hinausgeht. Sie stoppt dort, mit dem, was sie hat."
+    },
+    "counts": {
+      "done": "{count} erledigt",
+      "doneInfo": "Läufe der letzten {$automationCountedDays} Tage, die bis zu ihrem Ende gelaufen sind.",
+      "stopped": "{count} an einem Limit gestoppt",
+      "stoppedInfo": "Läufe der letzten {$automationCountedDays} Tage, die ein Limit vor ihrem Ende gestoppt hat: Sie haben gegeben, was sie hatten. In ihren Einstellungen kann sie über die Limits hinausgehen.",
+      "failed": "{count} fehlgeschlagen",
+      "failedInfo": "Läufe der letzten {$automationCountedDays} Tage, die ein Fehler gestoppt hat. Öffne die Automatisierung, um zu lesen, warum."
+    },
+    "inBrief": {
+      "badge": "Im Morgenbriefing",
+      "badgeInfo": "An den Tagen, an denen beide kommen, teilt dir dein Morgenbriefing mit, was sie findet: eine Nachricht und eine Anfrage an dein Modell. An den anderen Tagen kommt sie allein.",
+      "put": "Im Morgenbriefing mitteilen: eine Nachricht statt zwei und eine Anfrage an dein Modell",
+      "putNamed": "„{name}“ im Morgenbriefing mitteilen",
+      "takeOut": "Aus dem Morgenbriefing herausnehmen: Sie kommt allein, zu ihrer eigenen Zeit",
+      "takeOutNamed": "„{name}“ aus dem Morgenbriefing herausnehmen",
+      "putDone": "Dein nächstes Morgenbriefing teilt es mit.",
+      "takenOut": "Sie kommt ab jetzt allein.",
+      "keptApart": "Sie bleiben getrennt. Die Schaltfläche auf ihrer Karte ändert das jederzeit.",
+      "proposeTitle": "Im Morgenbriefing mitteilen?",
+      "propose": "{count, plural, one {{names} kommt etwa zur Zeit deines Briefings.} other {{names} kommen etwa zur Zeit deines Briefings.}} Im Briefing mitgeteilt, erhältst du eine Nachricht statt mehrerer und bezahlst eine Anfrage an dein Modell statt jeweils eine.",
+      "accept": "Ins Briefing aufnehmen",
+      "keepApart": "Getrennt lassen"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "Dein Briefing wird erstellt. Es trifft in deinem Posteingang ein.",
     "history": "Vergangene ansehen",
     "remove": "Entfernen",
-    "removeConfirm": "Dein Morgenbriefing und dessen Verlauf entfernen? Du kannst jederzeit ein neues einrichten."
+    "removeConfirm": "Dein Morgenbriefing und dessen Verlauf entfernen? Du kannst jederzeit ein neues einrichten.",
+    "gathers": {
+      "label": "Deine anderen Automatisierungen",
+      "hint": "Das Briefing kann mitteilen, was sie finden, statt jeweils eine Nachricht. Dies gilt für diejenigen, die Bragnan höchstens einmal am Tag etwas fragen und dir jedes Mal die Antwort mitteilen.",
+      "now": "Jetzt im Briefing: {names}",
+      "chosen": {
+        "name": "Nur die, die ich dort aufgenommen habe",
+        "about": "Eins nach dem anderen, mit der Schaltfläche auf ihrer Karte"
+      },
+      "same_time": {
+        "name": "Die zur selben Zeit",
+        "about": "Genau auf die Zeit des Briefings eingestellt"
+      },
+      "one_hour": {
+        "name": "Innerhalb einer Stunde",
+        "about": "Bis zu einer Stunde vor oder nach dem Briefing"
+      },
+      "two_hours": {
+        "name": "Innerhalb von zwei Stunden",
+        "about": "Bis zu zwei Stunden vor oder nach dem Briefing"
+      },
+      "three_hours": {
+        "name": "Innerhalb von drei Stunden",
+        "about": "Bis zu drei Stunden vor oder nach dem Briefing"
+      }
+    }
   },
   "lanes": {
     "move": "Verschieben",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "Öffnet eine leere Seite in diesem Browser, um zu sehen, ob er startet und was die Websites von ihm sehen.",
     "openStopped": "Lies alles, was es gefunden hat, bevor es stoppte, und schreibe dort, um den Rest anzufordern.",
-    "goPast": "Ab seinem nächsten Lauf geht es an einer Grenze von selbst weiter, statt dort zu stoppen. Es kann mehr kosten. Die Budgets stoppen es weiterhin."
+    "goPast": "Ab seinem nächsten Lauf geht es an einer Grenze von selbst weiter, statt dort zu stoppen. Es kann mehr kosten. Die Budgets stoppen es weiterhin.",
+    "putInBrief": "Ab dem nächsten Briefing teilt es mit, was sie finden. An den Tagen, an denen das Briefing nicht kommt, kommen sie allein.",
+    "keepApart": "Nichts ändert sich, und Bragnan schlägt es für diese nicht erneut vor."
   },
   "selfCheck": {
     "title": "Vor dem Antworten prüfen",

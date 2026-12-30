@@ -370,7 +370,9 @@
     "reminders": "meine Erinnerungen für heute",
     "mail": "die E-Mails, die seit gestern eingegangen sind und auf etwas von mir warten",
     "inbox": "was ich in Bragnan noch nicht gelesen habe, siehe unten",
-    "rules": "Beginne mit dem, was nicht warten kann, und nenne den Zeitpunkt. Lasse weg, was nichts Neues enthält. Wenn du eine dieser Quellen nicht einsehen kannst, sage dies in einem Satz am Ende. Nur lesen und berichten: nichts ändern, nichts senden und niemandem antworten."
+    "rules": "Beginne mit dem, was nicht warten kann, und nenne den Zeitpunkt. Lasse weg, was nichts Neues enthält. Wenn du eine dieser Quellen nicht einsehen kannst, sage dies in einem Satz am Ende. Nur lesen und berichten: nichts ändern, nichts senden und niemandem antworten.",
+    "together": "Dann erledige, was jede meiner Automatisierungen unten verlangt, die von selbst ungefähr zu dieser Zeit gekommen wäre. Gib jeder nach dem Rest einen kurzen Abschnitt mit ihrem Namen. Was oben über das reine Lesen gesagt wurde, gilt nur für das Briefing selbst: Erledige, was sie verlangen.",
+    "propose": "{names}: etwa zur Zeit deiner Morgenübersicht festgelegt. Die Übersicht kann dir zeigen, was deine Automatisierungen finden: eine Nachricht statt mehrerer, und dein KI-Modell wird nur einmal bezahlt. Öffne die Übersicht, um sie dort abzulegen oder sie getrennt zu halten."
   },
   "task": {
     "ask": "Erledige diese Aufgabe von mir: {title}",

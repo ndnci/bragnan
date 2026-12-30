@@ -3239,6 +3239,25 @@ export function useSetAutomationPastLimits() {
   });
 }
 
+/** Puts automations in the morning brief, or keeps them apart (ADR-0250). */
+export function useSetAutomationsInBrief() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ ids, told }: { ids: string[]; told: boolean }) => {
+      for (const id of ids) {
+        await unwrap(
+          api.PUT("/api/v1/automations/{id}/in-brief", {
+            params: { path: { id } },
+            body: { in_brief: told },
+          }),
+        );
+      }
+    },
+    // Some may be done when one is refused.
+    onSettled: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
 export function useRunAutomation() {
   const qc = useQueryClient();
   return useMutation({

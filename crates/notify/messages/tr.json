@@ -370,7 +370,9 @@
     "reminders": "bugünkü hatırlatıcılarım",
     "mail": "dünden beri gelen ve benden bir şey bekleyen e-postalar",
     "inbox": "Bragnan'da henüz okumadıklarım, aşağıda verilmiştir",
-    "rules": "Acele edilmesi gerekenlerle başlayın ve ne zaman olduğunu söyleyin. Yeni bir şey olmayanları atlayın. Bunlardan birine bakamazsanız, sonunda tek satırda belirtin. Sadece okuyun ve söyleyin: hiçbir şeyi değiştirmeyin, hiçbir şey göndermeyin ve kimseye cevap vermeyin."
+    "rules": "Acele edilmesi gerekenlerle başlayın ve ne zaman olduğunu söyleyin. Yeni bir şey olmayanları atlayın. Bunlardan birine bakamazsanız, sonunda tek satırda belirtin. Sadece okuyun ve söyleyin: hiçbir şeyi değiştirmeyin, hiçbir şey göndermeyin ve kimseye cevap vermeyin.",
+    "together": "Ardından aşağıdaki otomasyonlarımın her birinin istediğini yapın; bunlar bu sıralarda kendiliğinden gelirdi. Her birine, geri kalanın ardından adıyla kısa bir bölüm verin. Yukarıda yalnızca okumayla ilgili söylenenler özetin kendisi içindir: onların istediklerini yapın.",
+    "propose": "{names}: sabah özetinizin saati civarında ayarlanır. Özet, otomasyonlarınızın neler bulduğunu size söyleyebilir: birkaç mesaj yerine tek bir mesaj ve yapay zeka modeliniz için yalnızca bir kez ödeme yapılır. Bunları oraya koymak ya da ayrı tutmak için özeti açın."
   },
   "task": {
     "ask": "Bu görevimi yapın: {title}",

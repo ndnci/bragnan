@@ -1886,6 +1886,7 @@
       "key_needed": "Este servidor solicita una clave: pégala aquí.",
       "key_rejected": "El proveedor rechazó esta clave. Comprueba que está copiada entera y sigue activa.",
       "key_no_credit": "Esta clave funciona, pero su cuenta no tiene saldo. Añade saldo en el proveedor y vuelve a intentarlo.",
+      "not_for_brief": "El resumen matutino no puede decir lo que encuentra esta automatización. Toma las automatizaciones que le preguntan algo a Bragnan, que se ejecutan como máximo una vez al día y que siempre dan su respuesta.",
       "providers_mixed": "Tus propios proveedores y los prestados a todos tienen cada uno su propio orden.",
       "provider_unreachable": "El proveedor no respondió. Comprueba la dirección o vuelve a intentarlo en un momento.",
       "not_connected": "GitHub no está conectado. Conéctalo en Mi Bragnan, GitHub.",
@@ -4906,7 +4907,8 @@
         "interrupted": "el servidor se detuvo antes de que terminara",
         "sandbox_unavailable": "no se pudo acceder al entorno aislado",
         "script_invalid": "el entorno aislado rechazó el programa",
-        "forbidden": "no permitido en esta instancia"
+        "forbidden": "no permitido en esta instancia",
+        "waits_for_brief": "espera al resumen de la mañana, que le indica"
       },
       "statusesInfo": {
         "queued": "Empieza en cuanto le llega el turno.",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "nada nuevo",
         "notify": "te avisó",
-        "wake": "despertó a Bragnan"
+        "wake": "despertó a Bragnan",
+        "with_brief": "indicado en el resumen de la mañana"
       },
       "openRequest": "Abrir la solicitud",
       "goPast": "Dejar que supere los límites"
@@ -5148,6 +5151,29 @@
       "label": "Superar los límites de una solicitud",
       "help": "Al alcanzar un límite de pasos, acciones, tokens o tiempo, continúa por sí sola, {count, plural, one {una vez} other {hasta # veces}}, en lugar de detenerse con lo que tiene: no hay nadie para darle más. Cada vez puede usar tanto de nuevo, así que puede costar más. Los presupuestos siguen deteniéndola.",
       "forbidden": "Un administrador decidió que ninguna solicitud supere un límite. Se detiene ahí, con lo que tiene."
+    },
+    "counts": {
+      "done": "{count} completadas",
+      "doneInfo": "Ejecuciones de los últimos {$automationCountedDays} días que llegaron hasta el final.",
+      "stopped": "{count} detenidas por un límite",
+      "stoppedInfo": "Ejecuciones de los últimos {$automationCountedDays} días que un límite detuvo antes de su final: dieron lo que tenían. En sus ajustes, puede superar los límites.",
+      "failed": "{count} fallidas",
+      "failedInfo": "Ejecuciones de los últimos {$automationCountedDays} días que un error detuvo. Abre la automatización para leer por qué."
+    },
+    "inBrief": {
+      "badge": "En el resumen de la mañana",
+      "badgeInfo": "En los días en que coinciden ambos, tu resumen de la mañana te cuenta lo que encuentra: un mensaje y una solicitud a tu modelo. En los demás días llega sola.",
+      "put": "Indicarlo en el resumen de la mañana: un mensaje en lugar de dos y una solicitud a tu modelo",
+      "putNamed": "Indicar «{name}» en el resumen de la mañana",
+      "takeOut": "Sacarla del resumen de la mañana: llega sola, a su propia hora",
+      "takeOutNamed": "Sacar «{name}» del resumen de la mañana",
+      "putDone": "Tu próximo resumen de la mañana lo indica.",
+      "takenOut": "A partir de ahora llega sola.",
+      "keptApart": "Siguen separadas. El botón de su tarjeta lo cambia en cualquier momento.",
+      "proposeTitle": "¿Indicarlo en tu resumen de la mañana?",
+      "propose": "{count, plural, one {{names} llega cerca de la hora de tu resumen.} other {{names} llegan cerca de la hora de tu resumen.}} Indicado en él, recibes un mensaje en lugar de varios y pagas una solicitud a tu modelo en lugar de una por cada uno.",
+      "accept": "Poner en el resumen",
+      "keepApart": "Mantener separadas"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "Tu resumen se está escribiendo. Llega a tu bandeja de entrada.",
     "history": "Ver los anteriores",
     "remove": "Eliminar",
-    "removeConfirm": "¿Eliminar tu resumen matutino y su historial? Puedes configurar otro en cualquier momento."
+    "removeConfirm": "¿Eliminar tu resumen matutino y su historial? Puedes configurar otro en cualquier momento.",
+    "gathers": {
+      "label": "Tus otras automatizaciones",
+      "hint": "El resumen puede contar lo que encuentran, en lugar de un mensaje por cada una. Esto es para las que le preguntan algo a Bragnan una vez al día como máximo y te cuentan la respuesta cada vez.",
+      "now": "En el resumen ahora: {names}",
+      "chosen": {
+        "name": "Solo las que pongo ahí",
+        "about": "Una por una, con el botón de su tarjeta"
+      },
+      "same_time": {
+        "name": "Las de la misma hora",
+        "about": "Configuradas exactamente a la hora del resumen"
+      },
+      "one_hour": {
+        "name": "Dentro de una hora",
+        "about": "Hasta una hora antes o después del resumen"
+      },
+      "two_hours": {
+        "name": "Dentro de dos horas",
+        "about": "Hasta dos horas antes o después del resumen"
+      },
+      "three_hours": {
+        "name": "Dentro de tres horas",
+        "about": "Hasta tres horas antes o después del resumen"
+      }
+    }
   },
   "lanes": {
     "move": "Mover",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "Abre una página en blanco en este navegador, para ver que se inicia y qué ven los sitios de él.",
     "openStopped": "Lee todo lo que encontró antes de detenerse y escribe allí para pedir el resto.",
-    "goPast": "Desde su próxima ejecución, continúa por sí sola al alcanzar un límite en lugar de detenerse ahí. Puede costar más. Los presupuestos siguen deteniéndola."
+    "goPast": "Desde su próxima ejecución, continúa por sí sola al alcanzar un límite en lugar de detenerse ahí. Puede costar más. Los presupuestos siguen deteniéndola.",
+    "putInBrief": "Desde el próximo resumen, cuenta lo que encuentran. En los días en que no llega el resumen, llegan solas.",
+    "keepApart": "Nada cambia, y Bragnan no lo vuelve a proponer para estas."
   },
   "selfCheck": {
     "title": "Comprobar antes de responder",

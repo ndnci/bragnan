@@ -2927,6 +2927,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/in-brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Whether the morning brief tells what it finds, in the same message and the same request (ADR-0250). Only for one that
+         *     asks the assistant something, once a day at most, and only with a brief that is on.
+         */
+        put: operations["setAutomationInBrief"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/past-limits": {
         parameters: {
             query?: never;
@@ -13661,6 +13681,8 @@ export interface components {
             action_config: Record<string, never>;
             catch_up: components["schemas"]["AutomationCatchUp"];
             concurrency: components["schemas"]["AutomationConcurrency"];
+            /** @description How its runs of the last [`COUNTED_DAYS`] days ended. */
+            counts: components["schemas"]["AutomationCounts"];
             /** Format: date-time */
             created_at: string;
             created_by_agent: boolean;
@@ -13677,6 +13699,7 @@ export interface components {
             has_webhook_secret: boolean;
             /** Format: uuid */
             id: string;
+            in_brief?: components["schemas"]["AutomationInBrief"] | null;
             /** Format: date-time */
             last_run_at?: string | null;
             /** Format: int32 */
@@ -13747,6 +13770,21 @@ export interface components {
         };
         /** @enum {string} */
         AutomationConcurrency: "skip" | "queue" | "parallel";
+        /** @description Runs by how they ended. One that did not begin (missed, skipped, cancelled) is not counted. */
+        AutomationCounts: {
+            /**
+             * Format: int64
+             * @description To the end.
+             */
+            done: number;
+            /** Format: int64 */
+            failed: number;
+            /**
+             * Format: int64
+             * @description A limit stopped it before its end: it gave what it had.
+             */
+            stopped: number;
+        };
         /** @description What the user (or the agent, after approval) defines. */
         AutomationDefinition: {
             action: components["schemas"]["AutomationAction"];
@@ -13801,6 +13839,11 @@ export interface components {
             seen_at?: string | null;
             service: string;
         };
+        /**
+         * @description Where an automation that could be told in the brief is.
+         * @enum {string}
+         */
+        AutomationInBrief: "told" | "apart" | "proposed";
         /** @description A planned run, for the calendar. */
         AutomationOccurrence: {
             /** Format: date-time */
@@ -13876,7 +13919,7 @@ export interface components {
             /**
              * Format: int32
              * @description Script runs (ADR-0066): the program's version, how it ended (`nothing`, `notify`, `wake`)
-             *     and what it printed (cut).
+             *     and what it printed (cut). `with_brief`: the morning brief did it and told it (ADR-0250).
              */
             script_version?: number | null;
             /** Format: date-time */
@@ -14226,6 +14269,11 @@ export interface components {
         };
         /** @enum {string} */
         BriefDay: "MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU";
+        /**
+         * @description How far from its time the brief takes what the person's automations ask.
+         * @enum {string}
+         */
+        BriefGathers: "chosen" | "same_time" | "one_hour" | "two_hours" | "three_hours";
         /**
          * @description What the brief looks at.
          * @enum {string}
@@ -19111,6 +19159,8 @@ export interface components {
              */
             automation_id: string;
             days: components["schemas"]["BriefDay"][];
+            /** @description How far around its time it takes what the person's automations ask. */
+            gathers: components["schemas"]["BriefGathers"];
             /** Format: date-time */
             last_at?: string | null;
             /** Format: date-time */
@@ -19330,6 +19380,7 @@ export interface components {
         /** @description What a person chooses. */
         NewMorningBrief: {
             days: components["schemas"]["BriefDay"][];
+            gathers?: components["schemas"]["BriefGathers"] | null;
             /**
              * @description It goes on past the limits the instance sets for one request, as often as the administrators allow.
              *     The budgets still stop it. Left out: as it was, and yes for a new one.
@@ -22600,6 +22651,13 @@ export interface components {
              *     the person had is deleted.
              */
             drawn?: string | null;
+        };
+        SetInBrief: {
+            /**
+             * @description True: the brief tells it, on the days both come. False: it always comes alone. Null: as the brief says for what comes
+             *     around its time.
+             */
+            in_brief?: boolean | null;
         };
         SetPasswordRequest: {
             /**
@@ -32564,6 +32622,47 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationInBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetInBrief"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

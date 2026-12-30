@@ -1886,6 +1886,7 @@
       "key_needed": "Denne server beder om en nøgle: indsæt den her.",
       "key_rejected": "Udbyderen afviste denne nøgle. Kontroller, at den er kopieret hel og stadig aktiv.",
       "key_no_credit": "Denne nøgle virker, men dens konto har ingen kredit tilbage. Tilføj noget hos udbyderen, og prøv igen.",
+      "not_for_brief": "Morgenbriefingen kan ikke sige, hvad denne automatisering finder. Den medtager de automatiseringer, der spørger Bragnan om noget, kører højst én gang om dagen og altid giver deres svar.",
       "providers_mixed": "Dine egne udbydere og dem, der er lånt ud til alle, har hver deres rækkefølge.",
       "provider_unreachable": "Udbyderen svarede ikke. Kontroller adressen, eller prøv igen om et øjeblik.",
       "not_connected": "GitHub er ikke forbundet. Forbind det under Min Bragnan, GitHub.",
@@ -4906,7 +4907,8 @@
         "interrupted": "serveren stoppede før dens afslutning",
         "sandbox_unavailable": "sandkassen kunne ikke nås",
         "script_invalid": "sandkassen afviste programmet",
-        "forbidden": "ikke tilladt på denne instans"
+        "forbidden": "ikke tilladt på denne instans",
+        "waits_for_brief": "venter på morgenoverblikket, som fortæller den"
       },
       "statusesInfo": {
         "queued": "Den starter, så snart den får tur.",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "intet nyt",
         "notify": "har underrettet dig",
-        "wake": "vækkede Bragnan"
+        "wake": "vækkede Bragnan",
+        "with_brief": "fortalt i morgenoverblikket"
       },
       "openRequest": "Åbn anmodningen",
       "goPast": "Lad den gå forbi grænserne"
@@ -5148,6 +5151,29 @@
       "label": "Gå forbi grænserne for én anmodning",
       "help": "Ved en grænse for trin, handlinger, tokens eller tid fortsætter den af sig selv, {count, plural, one {én gang} other {op til # gange}}, i stedet for at stoppe med det, den har: der er ingen til at give den mere. Hver gang kan den bruge lige så meget igen, så det kan koste mere. Budgetterne stopper den stadig.",
       "forbidden": "En administrator har besluttet, at ingen anmodning går forbi en grænse. Den stopper der med det, den har."
+    },
+    "counts": {
+      "done": "{count} færdige",
+      "doneInfo": "Kørsler i de sidste {$automationCountedDays} dage, der nåede til deres afslutning.",
+      "stopped": "{count} stoppet ved en grænse",
+      "stoppedInfo": "Kørsler i de sidste {$automationCountedDays} dage, som en grænse stoppede før deres afslutning: de gav, hvad de havde. I indstillingerne kan den gå forbi grænserne.",
+      "failed": "{count} mislykkede",
+      "failedInfo": "Kørsler i de sidste {$automationCountedDays} dage, som en fejl stoppede. Åbn automatiseringen for at læse hvorfor."
+    },
+    "inBrief": {
+      "badge": "I morgenoverblikket",
+      "badgeInfo": "På de dage, hvor begge kommer, fortæller dit morgenoverblik dig, hvad den finder: én besked og én anmodning til din model. På de andre dage kommer den alene.",
+      "put": "Fortæl det i morgenoverblikket: én besked i stedet for to og én anmodning til din model",
+      "putNamed": "Fortæl “{name}” i morgenoverblikket",
+      "takeOut": "Tag den ud af morgenoverblikket: den kommer alene på sit eget tidspunkt",
+      "takeOutNamed": "Tag “{name}” ud af morgenoverblikket",
+      "putDone": "Dit næste morgenoverblik fortæller det.",
+      "takenOut": "Den kommer alene fra nu af.",
+      "keptApart": "De forbliver adskilt. Knappen på deres kort ændrer det når som helst.",
+      "proposeTitle": "Fortæl det i dit morgenoverblik?",
+      "propose": "{count, plural, one {{names} kommer omkring tidspunktet for dit overblik.} other {{names} kommer omkring tidspunktet for dit overblik.}} Fortalt i det får du én besked i stedet for flere og betaler for én anmodning til din model i stedet for én hver.",
+      "accept": "Sæt i overblikket",
+      "keepApart": "Hold adskilt"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "Din brief bliver skrevet. Den ankommer i din indbakke.",
     "history": "Se de tidligere",
     "remove": "Fjern",
-    "removeConfirm": "Fjern din morgenbriefing og dens historik? Du kan opsætte en ny når som helst."
+    "removeConfirm": "Fjern din morgenbriefing og dens historik? Du kan opsætte en ny når som helst.",
+    "gathers": {
+      "label": "Dine andre automatiseringer",
+      "hint": "Overblikket kan fortælle, hvad de finder, i stedet for én besked hver. Dette er for dem, der spørger Bragnan om noget højst én gang om dagen og fortæller dig svaret hver gang.",
+      "now": "I overblikket nu: {names}",
+      "chosen": {
+        "name": "Kun dem, jeg har sat der",
+        "about": "Én ad gangen med knappen på deres kort"
+      },
+      "same_time": {
+        "name": "Dem på samme tidspunkt",
+        "about": "Indstillet til præcis samme tidspunkt som overblikket"
+      },
+      "one_hour": {
+        "name": "Inden for én time",
+        "about": "Op til én time før eller efter overblikket"
+      },
+      "two_hours": {
+        "name": "Inden for to timer",
+        "about": "Op til to timer før eller efter overblikket"
+      },
+      "three_hours": {
+        "name": "Inden for tre timer",
+        "about": "Op til tre timer før eller efter overblikket"
+      }
+    }
   },
   "lanes": {
     "move": "Flyt",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "Åbner en tom side i denne browser for at se, at den starter, og hvad webstederne ser af den.",
     "openStopped": "Læs alt, hvad den fandt, før den stoppede, og skriv der for at bede om resten.",
-    "goPast": "Fra dens næste kørsel fortsætter den af sig selv ved en grænse i stedet for at stoppe der. Det kan koste mere. Budgetterne stopper den stadig."
+    "goPast": "Fra dens næste kørsel fortsætter den af sig selv ved en grænse i stedet for at stoppe der. Det kan koste mere. Budgetterne stopper den stadig.",
+    "putInBrief": "Fra det næste overblik fortæller det, hvad de finder. På de dage, hvor overblikket ikke kommer, kommer de alene.",
+    "keepApart": "Intet ændrer sig, og Bragnan foreslår det ikke igen for disse."
   },
   "selfCheck": {
     "title": "Tjek før svar",

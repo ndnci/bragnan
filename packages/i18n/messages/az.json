@@ -1886,6 +1886,7 @@
       "key_needed": "Bu server açar tələb edir: onu buraya yapışdırın.",
       "key_rejected": "Təminatçı bu açarı rədd etdi. Onun tam kopyalandığını və hələ də aktiv olduğunu yoxlayın.",
       "key_no_credit": "Bu açar işləyir, lakin onun hesabında kredit qalmayıb. Təminatçıda bir az əlavə edin, sonra yenidən cəhd edin.",
+      "not_for_brief": "Səhər xülasəsi bu avtomatlaşdırmanın nə tapdığını deyə bilməz. O, Bragnandan nəsə soruşan, gündə ən çox bir dəfə işləyən və həmişə cavabını verən avtomatlaşdırmaları götürür.",
       "providers_mixed": "Öz provayderlərinizin və hamıya verilənlərin hər birinin öz sırası var.",
       "provider_unreachable": "Təminatçı cavab vermədi. Ünvanı yoxlayın və ya bir az sonra yenidən cəhd edin.",
       "not_connected": "GitHub qoşulmayıb. Onu Mənim Bragnan, GitHub-da qoşun.",
@@ -4906,7 +4907,8 @@
         "interrupted": "server bitməzdən əvvəl dayandı",
         "sandbox_unavailable": "sandboxa çatmaq mümkün olmadı",
         "script_invalid": "sandbox proqramı rədd etdi",
-        "forbidden": "bu nüsxədə icazə verilmir"
+        "forbidden": "bu nüsxədə icazə verilmir",
+        "waits_for_brief": "səhər xülasəsini gözləyir, o da ona deyir"
       },
       "statusesInfo": {
         "queued": "Növbəsi gələn kimi başlayır.",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "yeni heç nə",
         "notify": "sizə bildiriş göndərildi",
-        "wake": "Bragnanı oyatdı"
+        "wake": "Bragnanı oyatdı",
+        "with_brief": "səhər xülasəsində deyilib"
       },
       "openRequest": "Sorğunu aç",
       "goPast": "Hüdudları aşmasına icazə ver"
@@ -5148,6 +5151,29 @@
       "label": "Bir sorğunun hüdudlarını aşın",
       "help": "Addımlar, əməliyyatlar, tokenlər və ya vaxt hüdudunda o, əlində olanla dayanmaq əvəzinə özü davam edir, {count, plural, one {bir dəfə} other {# dəfəyə qədər}}: ona daha çox vermək üçün orada heç kim yoxdur. Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə də daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
       "forbidden": "Administrator heç bir sorğunun hüdudu aşmamasına qərar verib. O, orada, əlində olanla dayanır."
+    },
+    "counts": {
+      "done": "{count} tamamlandı",
+      "doneInfo": "Son {$automationCountedDays} gün ərzində sona çatan işləmələr.",
+      "stopped": "{count} limitdə dayandı",
+      "stoppedInfo": "Son {$automationCountedDays} gün ərzində sona çatmadan limit tərəfindən dayandırılan işləmələr: əllərində olanı verdilər. Parametrlərində limitləri aşa bilər.",
+      "failed": "{count} uğursuz oldu",
+      "failedInfo": "Son {$automationCountedDays} gün ərzində xəta tərəfindən dayandırılan işləmələr. Səbəbini oxumaq üçün avtomatlaşdırmanı açın."
+    },
+    "inBrief": {
+      "badge": "Səhər xülasəsində",
+      "badgeInfo": "Hər ikisinin gəldiyi günlərdə səhər xülasəniz tapdıqlarını sizə deyir: bir mesaj və modelinizə bir sorğu. Digər günlərdə tək gəlir.",
+      "put": "Səhər xülasəsində de: iki əvəzinə bir mesaj və modelinizə bir sorğu",
+      "putNamed": "“{name}” səhər xülasəsində de",
+      "takeOut": "Səhər xülasəsindən çıxar: öz vaxtında tək gəlir",
+      "takeOutNamed": "“{name}” səhər xülasəsindən çıxar",
+      "putDone": "Növbəti səhər xülasəniz onu deyəcək.",
+      "takenOut": "Bundan sonra tək gəlir.",
+      "keptApart": "Ayrı qalırlar. Kartlarındakı düymə istənilən vaxt bunu dəyişir.",
+      "proposeTitle": "Səhər xülasənizdə deyilsin?",
+      "propose": "{count, plural, one {{names} xülasənizin vaxtı ətrafında gəlir.} other {{names} xülasənizin vaxtı ətrafında gəlir.}} Orada deyilsə, bir neçə əvəzinə bir mesaj alırsınız və hər biri üçün bir əvəzinə modelinizə bir sorğu ödəyirsiniz.",
+      "accept": "Xülasəyə qoy",
+      "keepApart": "Ayrı saxla"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "Brifinqiniz yazılır. Gələnlər qutunuza gəlir.",
     "history": "Keçmiş olanlara baxın",
     "remove": "Sil",
-    "removeConfirm": "Səhər brifinqinizi və onun tarixçəsini silmək istəyirsiniz? İstənilən vaxt başqa birini qura bilərsiniz."
+    "removeConfirm": "Səhər brifinqinizi və onun tarixçəsini silmək istəyirsiniz? İstənilən vaxt başqa birini qura bilərsiniz.",
+    "gathers": {
+      "label": "Digər avtomatlaşdırmalarınız",
+      "hint": "Xülasə hər biri üçün bir mesaj əvəzinə onların tapdıqlarını deyə bilər. Bu, Bragnan-dan gündə ən çox bir dəfə nəsə soruşan və hər dəfə cavabı sizə deyənlər üçündür.",
+      "now": "Hazırda xülasədə: {names}",
+      "chosen": {
+        "name": "Yalnız ora qoyduqlarım",
+        "about": "Bir-bir, kartlarındakı düymə ilə"
+      },
+      "same_time": {
+        "name": "Eyni vaxtda olanlar",
+        "about": "Tam xülasənin vaxtına təyin edilib"
+      },
+      "one_hour": {
+        "name": "Bir saat ərzində",
+        "about": "Xülasədən bir saata qədər əvvəl və ya sonra"
+      },
+      "two_hours": {
+        "name": "İki saat ərzində",
+        "about": "Xülasədən iki saata qədər əvvəl və ya sonra"
+      },
+      "three_hours": {
+        "name": "Üç saat ərzində",
+        "about": "Xülasədən üç saata qədər əvvəl və ya sonra"
+      }
+    }
   },
   "lanes": {
     "move": "Köçür",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "Bu brauzerdə boş səhifə açır ki, onun başladığını və saytların ondan nə gördüyünü görəsiniz.",
     "openStopped": "Dayanmazdan əvvəl tapdığı hər şeyi oxuyun və qalanını istəmək üçün orada yazın.",
-    "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır."
+    "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
+    "putInBrief": "Növbəti xülasədən etibarən onların tapdıqlarını deyir. Xülasənin gəlmədiyi günlərdə tək gəlirlər.",
+    "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir."
   },
   "selfCheck": {
     "title": "Cavab verməzdən əvvəl yoxlayın",

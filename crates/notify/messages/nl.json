@@ -370,7 +370,9 @@
     "reminders": "mijn herinneringen van vandaag",
     "mail": "de e-mails die sinds gisteren zijn binnengekomen en waarop ik moet reageren",
     "inbox": "wat ik nog niet heb gelezen in Bragnan, hieronder weergegeven",
-    "rules": "Begin met wat niet kan wachten, en vermeld wanneer. Laat weg wat niets nieuws bevat. Als je een van deze niet kunt bekijken, zeg dat dan in één regel aan het einde. Lees en vertel alleen: verander niets, stuur niets en antwoord niemand."
+    "rules": "Begin met wat niet kan wachten, en vermeld wanneer. Laat weg wat niets nieuws bevat. Als je een van deze niet kunt bekijken, zeg dat dan in één regel aan het einde. Lees en vertel alleen: verander niets, stuur niets en antwoord niemand.",
+    "together": "Doe dan wat elk van mijn automatiseringen hieronder vraagt, die rond deze tijd vanzelf zouden zijn gekomen. Geef elk een kort deel met de naam ervan, na de rest. Wat hierboven over alleen lezen staat, geldt voor de brief zelf: doe wat ze vragen.",
+    "propose": "{names}: stel ze in rond de tijd van je ochtendoverzicht. Het overzicht kan je vertellen wat je automatiseringen vinden: één bericht in plaats van meerdere, en je AI-model wordt één keer betaald. Open het overzicht om ze daar te plaatsen, of om ze gescheiden te houden."
   },
   "task": {
     "ask": "Doe deze taak van mij: {title}",

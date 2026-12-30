@@ -22,6 +22,16 @@ its Conventional Commits.
 - **"Go on" goes on.** Bragnan is given what it had found when it stopped, instead of searching for it again.
 - **It no longer asks you to allow an address that it guessed**: it looks for the page first.
 
+### Your automations in the morning brief
+- **The morning brief can tell what your other automations find**: one message and one request to pay, instead of one each. A list on its screen takes those
+  that come at the same time, or within one, two or three hours, and a button on the card of each one puts it there or takes it out. At first it takes none.
+  ([Told in the morning brief](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#told-in-the-morning-brief))
+- **Bragnan proposes it** when an automation comes within an hour of the brief. It knows it from the times, without asking a model, and you answer once.
+- **Each automation says how it does**: how many runs of the last 30 days were done, stopped at a limit or failed.
+
+### Pairing your phone
+- **Fixed:** a pairing link that opens the phone app shows the address it leads to and waits for you to accept. Before, it connected the phone at once.
+
 ### Answers and a home screen that can be read
 - **Fixed:** in a window of medium width, a long answer covered half of the lines above it, "Worked for 5 minutes" and "What it shared on the way".
 - **Fixed:** on a computer, an answer had almost no room while it was written when what Bragnan does was open above it. That now folds to its first line as long as the

@@ -28,6 +28,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("automation.approval", Follow::Settled),
     ("automation.budget", Follow::Opened),
     ("automation.failed", Follow::Opened),
+    ("automation.in_brief", Follow::Opened),
     ("automation.notice", Follow::Opened),
     ("automation.paused", Follow::Opened),
     ("automation.proposal", Follow::Settled),

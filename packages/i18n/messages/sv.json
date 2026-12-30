@@ -1886,6 +1886,7 @@
       "key_needed": "Den här servern ber om en nyckel: klistra in den här.",
       "key_rejected": "Leverantören vägrade denna nyckel. Kontrollera att den är kopierad i sin helhet och fortfarande aktiv.",
       "key_no_credit": "Denna nyckel fungerar, men dess konto har inget kredit kvar. Lägg till kredit hos leverantören och försök igen.",
+      "not_for_brief": "Morgonbriefen kan inte säga vad den här automatiseringen hittar. Den tar med automatiseringar som frågar Bragnan något, körs högst en gång om dagen och alltid ger sitt svar.",
       "providers_mixed": "Dina egna leverantörer och de som lånas ut till alla har var sin ordning.",
       "provider_unreachable": "Leverantören svarade inte. Kontrollera adressen eller försök igen om en stund.",
       "not_connected": "GitHub är inte anslutet. Anslut det under Min Bragnan, GitHub.",
@@ -4906,7 +4907,8 @@
         "interrupted": "servern stoppades innan den hann slutföras",
         "sandbox_unavailable": "sandlådan kunde inte nås",
         "script_invalid": "sandlådan avvisade programmet",
-        "forbidden": "inte tillåten på denna instans"
+        "forbidden": "inte tillåten på denna instans",
+        "waits_for_brief": "väntar på morgonbriefen, som berättar för den"
       },
       "statusesInfo": {
         "queued": "Den startar så snart det är dess tur.",
@@ -4921,7 +4923,8 @@
       "endings": {
         "nothing": "inget nytt",
         "notify": "meddelade dig",
-        "wake": "väckte Bragnan"
+        "wake": "väckte Bragnan",
+        "with_brief": "berättat i morgonbriefen"
       },
       "openRequest": "Öppna förfrågan",
       "goPast": "Låt den gå förbi gränserna"
@@ -5148,6 +5151,29 @@
       "label": "Gå förbi gränserna för en förfrågan",
       "help": "Vid en gräns för steg, åtgärder, tokens eller tid fortsätter den av sig själv, {count, plural, one {en gång} other {upp till # gånger}}, i stället för att stanna med det den har: ingen är där för att ge den mer. Varje gång kan den använda lika mycket igen, så det kan kosta mer. Budgetarna stoppar den fortfarande.",
       "forbidden": "En administratör har beslutat att ingen förfrågan går förbi en gräns. Den stannar där, med det den har."
+    },
+    "counts": {
+      "done": "{count} klara",
+      "doneInfo": "Körningar de senaste {$automationCountedDays} dagarna som gick till sitt slut.",
+      "stopped": "{count} stoppade vid en gräns",
+      "stoppedInfo": "Körningar de senaste {$automationCountedDays} dagarna som en gräns stoppade före deras slut: de gav vad de hade. I dess inställningar kan den gå förbi gränserna.",
+      "failed": "{count} misslyckade",
+      "failedInfo": "Körningar de senaste {$automationCountedDays} dagarna som ett fel stoppade. Öppna automatiseringen för att läsa varför."
+    },
+    "inBrief": {
+      "badge": "I morgonbriefen",
+      "badgeInfo": "De dagar båda kommer berättar din morgonbrief vad den hittar: ett meddelande och en förfrågan till din modell. De andra dagarna kommer den ensam.",
+      "put": "Berätta det i morgonbriefen: ett meddelande i stället för två, och en förfrågan till din modell",
+      "putNamed": "Berätta det i morgonbriefen för ”{name}”",
+      "takeOut": "Ta ut det ur morgonbriefen: det kommer ensamt, vid sin egen tid",
+      "takeOutNamed": "Ta ut ”{name}” ur morgonbriefen",
+      "putDone": "Din nästa morgonbrief berättar det.",
+      "takenOut": "Det kommer ensamt från och med nu.",
+      "keptApart": "De hålls åtskilda. Knappen på deras kort ändrar det när som helst.",
+      "proposeTitle": "Berätta det i din morgonbrief?",
+      "propose": "{count, plural, one {{names} kommer ungefär vid tiden för din brief.} other {{names} kommer ungefär vid tiden för din brief.}} Berättat i den får du ett meddelande i stället för flera, och betalar för en förfrågan till din modell i stället för en var.",
+      "accept": "Lägg i briefen",
+      "keepApart": "Håll åtskilda"
     }
   },
   "files": {
@@ -16201,7 +16227,32 @@
     "sentNow": "Din brief skrivs. Den kommer i din inkorg.",
     "history": "Se de tidigare",
     "remove": "Ta bort",
-    "removeConfirm": "Ta bort din morgonbriefing och dess historik? Du kan ställa in en ny när som helst."
+    "removeConfirm": "Ta bort din morgonbriefing och dess historik? Du kan ställa in en ny när som helst.",
+    "gathers": {
+      "label": "Dina andra automatiseringar",
+      "hint": "Briefen kan berätta vad de hittar, i stället för ett meddelande var. Detta gäller de som frågar Bragnan något som mest en gång om dagen och berättar svaret för dig varje gång.",
+      "now": "I briefen nu: {names}",
+      "chosen": {
+        "name": "Endast de jag lade där",
+        "about": "En i taget, med knappen på deras kort"
+      },
+      "same_time": {
+        "name": "De vid samma tid",
+        "about": "Inställda på exakt tiden för briefen"
+      },
+      "one_hour": {
+        "name": "Inom en timme",
+        "about": "Upp till en timme före eller efter briefen"
+      },
+      "two_hours": {
+        "name": "Inom två timmar",
+        "about": "Upp till två timmar före eller efter briefen"
+      },
+      "three_hours": {
+        "name": "Inom tre timmar",
+        "about": "Upp till tre timmar före eller efter briefen"
+      }
+    }
   },
   "lanes": {
     "move": "Flytta",
@@ -16510,7 +16561,9 @@
     },
     "tryBrowser": "Öppnar en tom sida i den här webbläsaren, för att se att den startar och vad webbplatserna ser av den.",
     "openStopped": "Läs allt den hittade innan den stannade, och skriv där för att be om resten.",
-    "goPast": "Från och med nästa körning fortsätter den av sig själv vid en gräns i stället för att stanna där. Det kan kosta mer. Budgetarna stoppar den fortfarande."
+    "goPast": "Från och med nästa körning fortsätter den av sig själv vid en gräns i stället för att stanna där. Det kan kosta mer. Budgetarna stoppar den fortfarande.",
+    "putInBrief": "Från nästa brief berättar den vad de hittar. De dagar briefen inte kommer kommer de ensamma.",
+    "keepApart": "Inget ändras, och Bragnan föreslår det inte igen för dessa."
   },
   "selfCheck": {
     "title": "Kontrollera innan du svarar",

@@ -621,6 +621,7 @@ use crate::{error, routes};
         routes::automations::delete,
         routes::automations::set_paused,
         routes::automations::set_past_limits,
+        routes::automations::set_in_brief,
         routes::automations::run_now,
         routes::automations::ask,
         routes::automations::script_versions,
