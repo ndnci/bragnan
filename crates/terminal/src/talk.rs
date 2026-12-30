@@ -875,6 +875,7 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     #[test]

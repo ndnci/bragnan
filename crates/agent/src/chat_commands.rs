@@ -904,6 +904,7 @@ pub async fn choose_model(db: &Db, link: &Link, rest: &str) -> Result<Outgoing, 
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
     use super::*;
 
     /// The same words do the same thing in every message box: contracts/commands.json has them all.

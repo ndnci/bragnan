@@ -10,7 +10,8 @@ export interface Command extends Named {
   icon: ReactNode;
   /** Why it cannot be used now. */
   off?: string | null;
-  run: () => void;
+  /** What it does. "files" opens the list of files, whose field only an event may touch. */
+  run: (() => void) | "files";
 }
 
 export const COMMANDS_ID = "composer-commands";

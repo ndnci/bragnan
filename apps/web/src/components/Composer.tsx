@@ -623,7 +623,7 @@ export function Composer({
       title: t("attach"),
       about: tco("attach.about"),
       icon: <IconPaperclip size={18} aria-hidden="true" />,
-      run: () => fileInput.current?.click(),
+      run: "files",
     },
     talk: talks && {
       title: tr("talk.title"),
@@ -662,7 +662,8 @@ export function Composer({
     setText(rest);
     setPointed(null);
     input.current?.focus();
-    c.run();
+    if (c.run === "files") fileInput.current?.click();
+    else c.run();
   };
   /** The arrows go round the list. */
   const point = (step: number) => {
