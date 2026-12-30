@@ -52,7 +52,7 @@ interface Web {
   files: Texts & { linked: Texts; comments: Texts };
   menu: { items: { tables: { label: string } } };
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
-  tips: { pages: Texts };
+  tips: { pages: Texts; goal: Record<string, string> };
   workspaces: { symbols: Texts };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; empty: string; none: { about: string } };
@@ -76,8 +76,6 @@ interface Web {
   advice: Texts;
   selfCheck: Texts;
   asGoal: Texts;
-  goals: Texts;
-  tips: { goal: Record<string, string> };
   dislike: Texts;
   together: Texts;
   thread: Texts;

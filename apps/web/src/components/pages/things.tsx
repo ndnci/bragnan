@@ -16,6 +16,7 @@ import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { addMonths, utc, weekStartOf, weeksOf } from "@bragnan/client/calendar";
 import { figure, localDay, MEASURES, type Measure } from "@bragnan/client/health";
+import { isOver, lastRun } from "@bragnan/client/goals";
 import { formatMoney } from "@bragnan/client/money";
 import { daysTo } from "@bragnan/client/pages";
 import {
@@ -35,7 +36,7 @@ import {
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { GoalBadge, isOver, lastRun } from "../goals/meta";
+import { GoalBadge } from "../goals/meta";
 import { FileIcon } from "../panels/files/Rows";
 import { Empty, ListSkeleton } from "../panels/ui";
 import { Failed, ROW } from "./parts";
