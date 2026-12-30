@@ -1654,7 +1654,7 @@ export function useSetPythonApps() {
 }
 
 /** How long an answer counts, for everything of the same kind (ADR-0117). */
-export type Remember = "once" | "request" | "hour" | "always";
+export type Remember = "once" | "request" | "hour" | "automation" | "always";
 
 export function useDecideApproval() {
   const qc = useQueryClient();

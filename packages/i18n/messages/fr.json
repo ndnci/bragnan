@@ -690,6 +690,7 @@
         "addresses": "Ouvrir n’importe quelle adresse, même après avoir lu du contenu depuis l’extérieur",
         "always": "Jusqu’à ce que vous le repreniez.",
         "until": "Jusqu’au {date}.",
+        "inAutomation": "Seulement dans l’automatisation « {name} », jusqu’à ce que vous le repreniez.",
         "takeBack": "Reprendre",
         "takeBackOf": "Reprendre : {action}",
         "service": "Tout avec {service}",
@@ -2285,6 +2286,9 @@
         "critical": "Critique"
       },
       "everyTime": "Les actions critiques demandent à chaque fois.",
+      "from": "Demandé par votre automatisation « {name} ». Elle redemandera à chaque exécution, sauf si vous l’autorisez pour toutes.",
+      "everyRun": "Autoriser à chaque exécution",
+      "everyRunAbout": "Autorise cette action dans cette automatisation seulement, quoi qu’elle en fasse : {action}. Vous pouvez revenir dessus dans Mon Bragnan, sous Permissions.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette demande a lu du contenu provenant de l’extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu’elle a lu. Une adresse peut transporter des données vers l’extérieur.",
       "why": {
@@ -2430,6 +2434,8 @@
         "onceAbout": "Il redemande la prochaine fois.",
         "request": "Jusqu’à la fin de cette demande",
         "hour": "Pour une heure",
+        "automation": "À chaque exécution de cette automatisation",
+        "automationAbout": "Seulement dans « {name} ». Il demande toujours partout ailleurs.",
         "always": "Toujours",
         "anyAddress": "N’importe quelle adresse, quel que soit le site.",
         "sameAction": "Chaque fois qu’il veut faire ceci : {action}.",

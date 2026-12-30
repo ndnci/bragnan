@@ -4,7 +4,8 @@
 //! happens, nothing more is said about it.
 //!
 //! A reminder is a message on the person's devices, by email and in their chats, as they chose for that kind; it
-//! adds nothing to the inbox, where the notification still is. What is due for one person goes together.
+//! adds nothing to the inbox, where the notification still is. What is due for one person goes together, with what
+//! would be a little later, and never right after they were told of something else that waits (ADR-0268).
 
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
@@ -19,8 +20,8 @@ pub const MOST: i16 = 4;
 const AFTER: [i32; 4] = [1, 4, 24, 72];
 /// The last one comes within a week, however long the first wait is.
 const LONGEST: Duration = Duration::days(7);
-/// What is due that soon goes with what is due now.
-const TOGETHER: Duration = Duration::minutes(15);
+/// The clock of the worker and the one of the database are not exactly the same.
+const SOON: Duration = Duration::minutes(1);
 /// People reminded in one go; the others are in the following minute.
 const PEOPLE: i64 = 50;
 
@@ -110,18 +111,39 @@ pub(crate) async fn due(pool: &PgPool, now: OffsetDateTime) -> Result<Vec<Remind
             .map_err(db_err)?;
             continue;
         }
+        let first = Duration::minutes(i64::from(settings.reminder_first_min));
+        // What would be said again before the following message could go is said now.
         let rows: Vec<(Uuid, OffsetDateTime, i16)> = sqlx::query_as(
             "SELECT id, created_at, reminders FROM notifications
               WHERE user_id = $1 AND next_reminder_at <= $2 ORDER BY created_at, id FOR UPDATE",
         )
         .bind(p.user_id)
-        .bind(now + TOGETHER)
+        .bind(now + first + SOON)
         .fetch_all(&mut *tx)
         .await
         .map_err(db_err)?;
-        let mut items = Vec::with_capacity(rows.len());
-        for (id, created_at, said) in rows {
-            let first = Duration::minutes(i64::from(settings.reminder_first_min));
+        // Told a moment ago of something else that waits: one message about all of it, when that one is due. Put off
+        // once: what is late by more than that is said, whatever came since.
+        let (late, new): (Vec<_>, Vec<_>) = rows
+            .iter()
+            .partition(|(_, created_at, _)| *created_at + first <= now + SOON);
+        let newest = new.iter().map(|(_, created_at, _)| *created_at + first).min();
+        let waited = |(_, created_at, said): &&(Uuid, OffsetDateTime, i16)| {
+            after(settings.reminder_first_min, settings.reminder_count, *said)
+                .is_none_or(|wait| *created_at + wait + first <= now)
+        };
+        if let Some(then) = newest.filter(|_| !late.iter().any(waited)) {
+            let ids: Vec<Uuid> = late.iter().map(|(id, ..)| *id).collect();
+            sqlx::query("UPDATE notifications SET next_reminder_at = $2 WHERE id = ANY ($1)")
+                .bind(ids)
+                .bind(then)
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+            continue;
+        }
+        let mut items = Vec::with_capacity(late.len());
+        for (id, created_at, said) in late.into_iter().copied() {
             let again = after(settings.reminder_first_min, settings.reminder_count, said + 1)
                 // Put off by quiet hours or by a worker that was stopped, two never come close together.
                 .map(|wait| (created_at + wait).max(now + first));

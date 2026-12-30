@@ -137,6 +137,8 @@
   "teaching_failed_body": "Model olmadan sona erdi. Nedenini ve neyin değiştirileceğini görmek için açın.",
   "approval_title": "Onayınız gerekiyor",
   "approval_body": "{action}: Bragnan cevabınızı bekliyor.",
+  "approval_automation_title": "“{automation}” onayınızı bekliyor",
+  "approval_automation_body": "Bu otomasyon şundan önce durdu: {action}. Yanıt verdiğinizde devam eder.",
   "question_title": "{name} size bir şey soruyor",
   "phone_title": "Asistanınız telefonunuzu istiyor",
   "limit_title": "Bir istek sınırına ulaştı",

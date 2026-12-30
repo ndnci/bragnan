@@ -320,7 +320,9 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
                           timeStyle: "short",
                         }),
                       })
-                    : t("always")}
+                    : g.automation
+                      ? t("inAutomation", { name: g.automation })
+                      : t("always")}
                 </p>
               </div>
               <Explained info={tips("takeBack")}>

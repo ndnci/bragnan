@@ -690,6 +690,7 @@
         "addresses": "Xarici məzmunu oxuduqdan sonra belə istənilən ünvanı açın",
         "always": "Geri götürənə qədər.",
         "until": "{date} tarixinə qədər.",
+        "inAutomation": "Yalnız “{name}” avtomatlaşdırmasında, geri götürənə qədər.",
         "takeBack": "Geri götür",
         "takeBackOf": "Geri götür: {action}",
         "service": "{service} ilə hər şey",
@@ -2285,6 +2286,9 @@
         "critical": "Kritik"
       },
       "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
+      "from": "“{name}” avtomatlaşdırmanız soruşur. Hamısı üçün icazə verməsəniz, hər icrada yenidən soruşacaq.",
+      "everyRun": "Hər icrada icazə ver",
+      "everyRunAbout": "Bu əməliyyata, onunla nə etməsindən asılı olmayaraq, yalnız bu avtomatlaşdırmada icazə verir: {action}. Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz.",
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
       "why": {
@@ -2430,6 +2434,8 @@
         "onceAbout": "Növbəti dəfə yenə soruşacaq.",
         "request": "Bu sorğu bitənə qədər",
         "hour": "Bir saatlıq",
+        "automation": "Bu avtomatlaşdırmanın hər icrasında",
+        "automationAbout": "Yalnız “{name}” daxilində. Qalan hər yerdə yenə soruşur.",
         "always": "Həmişə",
         "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
         "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",

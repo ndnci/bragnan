@@ -137,6 +137,8 @@
   "teaching_failed_body": "ის დასრულდა მოდელის გარეშე. გახსენით, რომ ნახოთ რატომ და რა უნდა შეცვალოთ.",
   "approval_title": "საჭიროა თქვენი დამტკიცება",
   "approval_body": "{action}: Bragnan ელოდება თქვენს პასუხს.",
+  "approval_automation_title": "„{automation}“ ელოდება თქვენს დამტკიცებას",
+  "approval_automation_body": "ეს ავტომატიზაცია ამის წინ შეჩერდა: {action}. ის გაგრძელდება, როგორც კი უპასუხებთ.",
   "question_title": "{name} გკითხავთ რაღაცას",
   "phone_title": "თქვენი ასისტენტი ითხოვს თქვენს ტელეფონს",
   "limit_title": "მოთხოვნამ ლიმიტს მიაღწია",

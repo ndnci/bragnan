@@ -690,6 +690,7 @@
         "addresses": "Dışarıdan içerik okuduktan sonra bile herhangi bir adresi aç",
         "always": "Geri alana kadar.",
         "until": "{date} tarihine kadar.",
+        "inAutomation": "Yalnızca “{name}” otomasyonunda, geri alana kadar.",
         "takeBack": "Geri al",
         "takeBackOf": "Geri al: {action}",
         "service": "{service} ile ilgili her şey",
@@ -2285,6 +2286,9 @@
         "critical": "Kritik"
       },
       "everyTime": "Kritik işlemler her seferinde sorar.",
+      "from": "“{name}” adlı otomasyonunuz soruyor. Tümü için izin vermezseniz her çalıştırmada yeniden sorar.",
+      "everyRun": "Her çalıştırmada izin ver",
+      "everyRunAbout": "Bu eyleme, onunla ne yaparsa yapsın, yalnızca bu otomasyonda izin verir: {action}. Bunu Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz.",
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
       "why": {
@@ -2430,6 +2434,8 @@
         "onceAbout": "Bir dahaki sefere tekrar sorar.",
         "request": "Bu istek bitene kadar",
         "hour": "Bir saatliğine",
+        "automation": "Bu otomasyonun her çalıştırmasında",
+        "automationAbout": "Yalnızca “{name}” içinde. Diğer her yerde yine sorar.",
         "always": "Her zaman",
         "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
         "sameAction": "Bunu yapmak istediği her seferinde: {action}.",

@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Button, Checkbox, Popover, SegmentedControl, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, SegmentedControl, Tooltip } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconCalendarEvent,

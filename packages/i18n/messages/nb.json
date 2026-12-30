@@ -690,6 +690,7 @@
         "addresses": "Åpne en hvilken som helst adresse, selv etter å ha lest innhold utenfra",
         "always": "Helt til du trekker det tilbake.",
         "until": "Frem til {date}.",
+        "inAutomation": "Bare i automatiseringen «{name}», helt til du trekker det tilbake.",
         "takeBack": "Trekk tilbake",
         "takeBackOf": "Trekk tilbake: {action}",
         "service": "Alt med {service}",
@@ -2285,6 +2286,9 @@
         "critical": "Kritisk"
       },
       "everyTime": "Kritiske handlinger spør hver gang.",
+      "from": "Automatiseringen din «{name}» spør. Den spør igjen ved hver kjøring, med mindre du tillater det for alle.",
+      "everyRun": "Tillat ved hver kjøring",
+      "everyRunAbout": "Tillater denne handlingen bare i denne automatiseringen, uansett hva den brukes til: {action}. Du kan trekke det tilbake i Min Bragnan, under Tillatelser.",
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
       "why": {
@@ -2430,6 +2434,8 @@
         "onceAbout": "Den spør igjen neste gang.",
         "request": "Inntil denne forespørselen avsluttes",
         "hour": "I én time",
+        "automation": "Ved hver kjøring av denne automatiseringen",
+        "automationAbout": "Bare i «{name}». Den spør fortsatt alle andre steder.",
         "always": "Alltid",
         "anyAddress": "Enhver adresse, uansett nettsted.",
         "sameAction": "Hver gang den vil gjøre dette: {action}.",

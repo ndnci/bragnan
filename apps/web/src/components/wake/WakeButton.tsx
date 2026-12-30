@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionIcon, Button, Popover, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Tooltip } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { IconEar, IconEarOff } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useWakePhrase } from "@/lib/api";

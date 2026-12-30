@@ -788,6 +788,24 @@ test("an action of a connected service can be allowed for longer, by itself or w
   expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 });
 
+test("what an automation asks can be allowed in all its runs", async ({ page }) => {
+  const [type, payload] = ofService(true);
+  const asked: Event = [type, { ...(payload as object), automation: "Mentions of the week" }];
+  await ask(page, [...started, asked, ["run.status", { status: "waiting_user" }]]);
+  const card = page.getByTestId("approval-card");
+  await expect(card.getByTestId("approval-automation")).toContainText(
+    "Asked by your automation “Mentions of the week”. It asks again at every run",
+  );
+  await expect(card.getByRole("button", { name: "Allow at every run" })).toBeEnabled();
+  await card.getByRole("button", { name: "For longer" }).click();
+  const groups = page.getByTestId("approval-longer").getByRole("group");
+  const every = /^At every run of this automation.*It still asks everywhere else/;
+  await expect(groups.nth(0).getByRole("menuitem", { name: every })).toBeVisible();
+  await expect(groups.nth(1).getByRole("menuitem", { name: every })).toBeVisible();
+  // Never everything, whatever the action.
+  await expect(groups.nth(2).getByRole("menuitem")).toHaveText([/^Until this request/, /^For an hour/]);
+});
+
 test("everything of a service is not allowed for good from an action that destroys something", async ({
   page,
 }) => {

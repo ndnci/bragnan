@@ -690,6 +690,7 @@
         "addresses": "Abrir cualquier dirección, incluso después de leer contenido externo",
         "always": "Hasta que lo revoques.",
         "until": "Hasta el {date}.",
+        "inAutomation": "Solo en la automatización «{name}», hasta que lo revoques.",
         "takeBack": "Revoca",
         "takeBackOf": "Revoca: {action}",
         "service": "Todo con {service}",
@@ -2285,6 +2286,9 @@
         "critical": "Crítico"
       },
       "everyTime": "Las acciones críticas preguntan cada vez.",
+      "from": "Lo pide tu automatización «{name}». Volverá a preguntar en cada ejecución, salvo que lo permitas para todas.",
+      "everyRun": "Permitir en cada ejecución",
+      "everyRunAbout": "Permite esta acción solo en esta automatización, haga lo que haga con ella: {action}. Puedes revocarlo en Mi Bragnan, en Permisos.",
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
       "why": {
@@ -2430,6 +2434,8 @@
         "onceAbout": "Volverá a preguntar la próxima vez.",
         "request": "Hasta que termine esta solicitud",
         "hour": "Por una hora",
+        "automation": "En cada ejecución de esta automatización",
+        "automationAbout": "Solo en «{name}». En el resto sigue preguntando.",
         "always": "Siempre",
         "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
         "sameAction": "Cada vez que quiera hacer esto: {action}.",

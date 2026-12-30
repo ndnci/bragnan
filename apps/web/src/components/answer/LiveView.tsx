@@ -9,7 +9,8 @@ import {
   type Followed,
 } from "@bragnan/client/live";
 import { viewOf, type ViewName } from "@bragnan/client/views";
-import { ActionIcon, Button, Popover, Tooltip, useDirection } from "@mantine/core";
+import { ActionIcon, Button, Tooltip, useDirection } from "@mantine/core";
+import { Popover } from "@/components/Popover";
 import { Alert } from "@/components/Alert";
 import { useIntersection } from "@mantine/hooks";
 import { IconPlugConnected, IconRefresh, IconSettings } from "@tabler/icons-react";

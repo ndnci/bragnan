@@ -137,6 +137,8 @@
   "teaching_failed_body": "Det endte uden en model. Åbn den for at se hvorfor, og hvad der skal ændres.",
   "approval_title": "Din godkendelse er nødvendig",
   "approval_body": "{action}: Bragnan venter på dit svar.",
+  "approval_automation_title": "“{automation}” venter på din godkendelse",
+  "approval_automation_body": "Denne automatisering stoppede før dette: {action}. Den fortsætter, så snart du svarer.",
   "question_title": "{name} spørger dig om noget",
   "phone_title": "Din assistent spørger din telefon",
   "limit_title": "En anmodning nåede sin grænse",
