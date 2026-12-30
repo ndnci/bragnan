@@ -154,5 +154,5 @@ async fn turned_off_none_is_given() {
         )
         .await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{why}");
-    assert_eq!(why["errors"][0]["code"], "feature_off", "{why}");
+    assert_eq!(why["fields"][0]["code"], "feature_off", "{why}");
 }
