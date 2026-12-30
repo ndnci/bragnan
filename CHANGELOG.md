@@ -9,6 +9,13 @@ its Conventional Commits.
 ### What waits for you
 - **Allow in all my automations**: allow an action in every automation, those to come included. In your own requests, Bragnan still asks.
 
+### Setting up other services
+- **Your assistant knows the address of your Bragnan.** When another service asks for the address of your app or where to come back after a sign-in, it gives
+  yours. It used to give the site of the project.
+- **Sign in on the page of a service** to connect its API. X is ready-made: register an app there once, paste its ID and its secret, press "Save and sign in".
+  Bragnan renews the access by itself. Your assistant no longer writes such a sign-in link by hand, which could not work. Any other service of this kind (OAuth 2) can be described by hand.
+  ([Connect an API](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
+
 ## 0.29.0 — 2026-12-30
 
 ### Your home screen
@@ -48,13 +55,6 @@ its Conventional Commits.
 ### Administration
 - Each optional part of the server (antivirus, voice, local models, sandbox, search engine…) has its icon, in the list of the parts and in the memory of
   each service.
-
-### Setting up other services
-- **Your assistant knows the address of your Bragnan.** When another service asks for the address of your app or where to come back after a sign-in, it gives
-  yours. It used to give the site of the project.
-- **Sign in on the page of a service** to connect its API. X is ready-made: register an app there once, paste its ID and its secret, press "Save and sign in".
-  Bragnan renews the access by itself. Your assistant no longer writes such a sign-in link by hand, which could not work. Any other service of this kind (OAuth 2) can be described by hand.
-  ([Connect an API](https://github.com/ndnci/bragnan/blob/main/docs/guide/apis.md))
 
 ## 0.28.0 — 2026-12-30
 
