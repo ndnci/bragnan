@@ -1974,6 +1974,7 @@
       "mismatch": "Bu eşleşmiyor.",
       "count": "Yanlış öğe sayısı.",
       "taken": "Bu ad zaten kullanılıyor.",
+      "exists": "Zaten orada.",
       "folder_kept": "Bu klasör zaten güncel tutuluyor.",
       "folders_full": "Zaten {$keptFolders} klasörü güncel tutuyorsunuz. Önce birini kaldırın.",
       "not_member": "Bu kişi çalışma alanının bir üyesi değil.",
@@ -13057,7 +13058,8 @@
       "workshop": "Atölye",
       "apps": "Uygulama yazma",
       "general": "Genel",
-      "installed": "Yüklü uygulamalar"
+      "installed": "Yüklü uygulamalar",
+      "pages": "Sayfalar"
     },
     "names": {
       "addresses_create": "Adres oluştur",
@@ -13235,7 +13237,9 @@
       "computer_code": "Bilgisayarımdaki bir kodlama aracısına iş verin",
       "import_propose": "Bragnan'da yapmayı önerin",
       "copy_data": "Verileri bir tabloya kopyala",
-      "list_data_copies": "Veri kopyalarını gör"
+      "list_data_copies": "Veri kopyalarını gör",
+      "list_pages": "Sayfalara bakın",
+      "change_page": "Bir sayfa oluşturun veya değiştirin"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -13413,7 +13417,9 @@
       "computer_code": "Bilgisayarınıza kurduğunuz bir kodlama aracısının bir proje üzerinde çalışmasını sağlar.",
       "import_propose": "Diğer asistanın kullandığı hizmetler yerine Bragnan'ın kendisinin yapabileceklerinin kartlarını gösterir.",
       "copy_data": "Bağlı bir hizmetin tuttuğu verileri arka planda tablolarınızdan birine kopyalar.",
-      "list_data_copies": "Bağlı hizmetlerinizden gelen kopyaların nerede olduğunu ve birinin neden takıldığını okur."
+      "list_data_copies": "Bağlı hizmetlerinizden gelen kopyaların nerede olduğunu ve birinin neden takıldığını okur.",
+      "list_pages": "Sayfalarınızın listesini ve birinin içeriğini okur.",
+      "change_page": "Sizin için bir sayfa oluşturur veya bir sayfadaki içeriği ekler, değiştirir ve kaldırır."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -13591,7 +13597,9 @@
       "computer_code": "Bilgisayarınıza kurduğunuz ve oturum açtığınız, Bragnan'ın değiştirmesine izin verdiğiniz bir klasördeki Claude Code veya Codex gibi bir kodlama aracısına bir iş parçası verir. En fazla {$codingAgentMinutes} dakika boyunca orada kendi başına çalışır, ardından Bragnan yanıtını okur. Bilgisayarda veya Bragnan'da, o aracı için aksini seçmediyseniz, her seferinde size sorar; dışarıdan bir şey okuduktan sonra her zaman size sorar. Bilgisayar, bir komuttan önce veya aracı klasöründen ayrılmadan önce size tekrar sorar. Bir kodlama aracısı, o bilgisayarda sizinle aynı haklara sahiptir: sormayan bir aracı geri tutulmaz. Kullandığı şey, kendi hesabınızdan üreticisiyle sayılır.",
       "import_propose": "İçe aktarma ekranında, harici bir hizmet ya da diğer asistanın bir programı yerine Bragnan'ın kendisinin yapabileceklerinin kartlarını, her birinde bir kutuyla gösterir. Ardından işaretlediğiniz her kartın üzerine ne olduğunu yazar. İşaretlemeden önce hiçbir şey yapılmaz ve diğer hizmette hiçbir şey değiştirilmez veya silinmez. Yalnızca o içe aktarmayla ilgilenen konuşmada bulunur.",
       "copy_data": "APIs bölümünde bağladığınız bir hizmetin tüm listesini, örneğin bir Notion veritabanını veya bir Airtable tablosunu, tablolarınızdan birine kopyalar. Başlamadan önce ilk sayfayı okur, ardından bu sunucu arka planda, hizmet için yeterince yavaş bir şekilde devam eder. Bir hatadan sonra son satırdan devam eder ve hiçbir satır iki kez eklenmez. Bu tek bir kopyadır: hizmetteki sonraki değişiklikler gelmez. Hizmette hiçbir şey yazılmaz veya silinmez ve anahtarınız başka hiçbir yere gitmez. Paylaşılan bir alanda diğerleri satırları görür.",
-      "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez."
+      "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
+      "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
+      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir ve widget'larını ekler, değiştirir veya kaldırır. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Asla bir sayfayı silmez: bunu sayfalarınızın ekranında siz yaparsınız. Orada kendinizin açamayacağı hiçbir şeyi gösteremez."
     }
   },
   "notFound": {
@@ -14744,6 +14752,18 @@
         "about": "İnsanlar kendi tablolarını (uygulamalar, stok, kişiler…) seçtikleri sütunlarla oluşturur. Asistanları ve otomasyonları onları doldurur ve içindekileri sayar. Kapatmak hiçbir şeyi silmez.",
         "value_on": "Açık: herkesin menüsünde Tablolar var",
         "value_off": "Kapalı: tablolar saklanır ve kimse onları açmaz"
+      },
+      "feature_pages": {
+        "name": "Sayfalar",
+        "about": "Kişiler, birlikte görmek istedikleriyle kendi ekranlarını düzenler: yanıtlar, tablolar, uygulamalar, notlar, takvimleri ve görevleri. Üstteki bir düğme Bragnan'ı bunları göstermek üzere çevirir. Kapatmak hiçbir şeyi silmez.",
+        "value_on": "Açık: herkes sayfa oluşturabilir",
+        "value_off": "Kapalı: sayfalar korunur ve kimse onları açmaz"
+      },
+      "feature_weather": {
+        "name": "Hava Durumu",
+        "about": "Bir sayfa bir şehrin hava durumunu gösterebilir. Bu sunucu bunu Open-Meteo'dan okur; bu hizmet ticari olmayan kullanım için ücretsizdir: yalnızca şehir gönderilir, kimin sorduğu asla gönderilmez. Örneğiniz bir işletme içinse önce onların şartlarını okuyun ya da bu özelliği kapatın.",
+        "value_on": "Açık: hava durumu bir sayfaya konabilir",
+        "value_off": "Kapalı: Open-Meteo'dan hiçbir şey istenmez"
       },
       "feature_tasks_alone": {
         "name": "Tek başına yapılan görevler",
@@ -16613,6 +16633,16 @@
       "title": "“{name}” silinsin mi?",
       "what": "Bu düzen kaybolur. Ekranınızdaki düzen buysa, örneğin düzenine geri dönersiniz.",
       "do": "Sil"
+    },
+    "page": {
+      "title": "“{name}” sayfası silinsin mi?",
+      "what": "Sayfa ve üzerine sabitlenmiş notlar ve yanıtlar kalıcı olarak silinir. Tablolarınız, uygulamalarınız ve istekleriniz kalır.",
+      "do": "Sil"
+    },
+    "pageTile": {
+      "title": "“{name}” bu sayfadan kaldırılsın mı?",
+      "what": "Bir not veya sabitlenmiş bir yanıt kalıcı olarak silinir. Bragnan'ın başka bir yerinden gelenler orada kalır.",
+      "do": "Kaldır"
     }
   },
   "brief": {
@@ -17015,7 +17045,17 @@
     "openStopped": "Durmadan önce bulduğu her şeyi okuyun ve geri kalanını istemek için oraya yazın.",
     "goPast": "Bir sonraki çalışmasından itibaren, bir sınırda durmak yerine kendi kendine devam eder. Daha pahalıya mal olabilir. Bütçeler yine de onu durdurur.",
     "putInBrief": "Bir sonraki özetten itibaren bulduklarını söyler. Özetin gelmediği günlerde tek başlarına gelirler.",
-    "keepApart": "Hiçbir şey değişmez ve Bragnan bunlar için bir daha önermez."
+    "keepApart": "Hiçbir şey değişmez ve Bragnan bunlar için bir daha önermez.",
+    "pages": {
+      "turn": "Bragnan'ı çevirir: diğer tarafta, kendi düzenlediğiniz sayfalar. Alt+P de aynısını yapar.",
+      "back": "Bragnan'ı bıraktığınız yerden yeniden gösterir. Alt+P de aynısını yapar.",
+      "arrange": "Bu sayfadaki öğeleri taşır, boyutlandırır, değiştirir ve kaldırır. Her değişiklik hemen kaydedilir.",
+      "new": "Bir sayfa boş başlar veya üzerinde widget'lar hazır bulunur. Onu yalnızca siz görürsünüz.",
+      "add": "Takviminizi, bir tabloyu, bir notu, bir uygulamayı ve daha fazlasını bu sayfaya koyar. Gösterdiği şey kendi yerinde kalır.",
+      "upload": "Resim dosyalarınıza gider, ardından bu sayfaya eklenir.",
+      "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
+      "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
+    }
   },
   "asGoal": {
     "title": "Hedef",
@@ -17141,5 +17181,335 @@
     "emptied": "{count, plural, one {# hücre boş bırakıldı} other {# hücre boş bırakıldı}}",
     "forget": "Bunu bir daha gösterme",
     "open": "Tabloyu aç"
+  },
+  "pages": {
+    "title": "Sayfalarınız",
+    "intro": "Kendi ekranlarınız: her birine birlikte görmek istediklerinizi koyun.",
+    "home": "Bragnan'a dönün",
+    "open": "Sayfalarınız",
+    "off": "Bu Bragnan'da sayfalar kapalı. Oluşturduklarınız saklanır.",
+    "all": "Tüm sayfalarınız",
+    "new": "Yeni sayfa",
+    "search": "Sayfalarınızda arayın",
+    "noneFound": "“{words}” ile eşleşen sayfa yok.",
+    "full": "{max} sayfanız var, olabilecek en fazla sayıda. Başka bir tane yapmak için birini silin.",
+    "fullPage": "Bu sayfa {max} widget tutar, tutabileceği kadar çok. Başka bir tane eklemek için birini kaldırın.",
+    "holds": "{count, plural, =0 {Boş} one {# widget} other {# widget}}",
+    "more": "“{name}” sayfasını değiştirin veya silin",
+    "delete": "Sayfayı sil",
+    "arrange": "Düzenle",
+    "done": "Tamam",
+    "empty": "Burada henüz bir şey yok. Gününüzü, bir tabloyu, bir notu veya bir uygulamayı ekleyin; Bragnan'ın bir yanıtı, “Kopyala”nın yanındaki oktan, onun altına sabitlenir.",
+    "list": {
+      "at": "{n}. sayfaya gidin",
+      "first": "İlk kartlar",
+      "previous": "Önceki kartlar",
+      "next": "Daha fazla kart",
+      "last": "Son kartlar"
+    },
+    "form": {
+      "edit": "Ad ve renk",
+      "name": "Ad",
+      "icon": "Simge",
+      "iconUsual": "Her zamanki",
+      "colour": "Renk",
+      "noColour": "Uygulamanınki",
+      "make": "Sayfayı oluştur"
+    },
+    "starts": {
+      "title": "Neyle başlasın?",
+      "blank": {
+        "name": "Boş",
+        "about": "Her şeyi kendiniz koyarsınız."
+      },
+      "day": {
+        "name": "Günüm",
+        "about": "Takviminiz, görevleriniz, sizi bekleyenler, saat ve soru sormak için bir alan."
+      },
+      "work": {
+        "name": "İşte",
+        "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Yanıt",
+        "about": "Bragnan'ın bir yanıtı, grafikleri ve tablolarıyla olduğu gibi saklanır."
+      },
+      "note": {
+        "name": "Not",
+        "about": "Yazdığınız bir metin: bir liste, bir bağlantı, hatırlanacak bir şey."
+      },
+      "table": {
+        "name": "Tablo",
+        "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
+      },
+      "app": {
+        "name": "Uygulama",
+        "about": "Yüklediğiniz bir uygulamanın ekranı."
+      },
+      "agenda": {
+        "name": "Takvim",
+        "about": "Takvimlerinizden bugün ve sonraki günler."
+      },
+      "tasks": {
+        "name": "Görevler",
+        "about": "Yapmanız gerekenler, en yakın günden başlayarak."
+      },
+      "inbox": {
+        "name": "Sizi bekleyenler",
+        "about": "Bragnan'ın size sordukları ve okumadıklarınız."
+      },
+      "automations": {
+        "name": "Otomasyonlar",
+        "about": "Açık olanlar ve her birinin bir sonraki çalışma zamanı."
+      },
+      "clock": {
+        "name": "Saat",
+        "about": "Saat ve tarih, burada veya başka bir şehirde."
+      },
+      "ask": {
+        "name": "Bragnan'a sorun",
+        "about": "Dosyalarınızla bir şey sorun ve yanıtı sayfadan ayrılmadan okuyun."
+      },
+      "requests": {
+        "name": "Son istekler",
+        "about": "En son ne sorduğunuz, yeniden açmak için."
+      },
+      "files": {
+        "name": "Son dosyalar",
+        "about": "En son eklenen veya değiştirilen dosyalar."
+      },
+      "mail": {
+        "name": "Okunmamış e-posta",
+        "about": "Gelen kutularınızın her birinden size kimin, ne hakkında yazdığı. Hiçbir şey okundu olarak işaretlenmez."
+      },
+      "reminders": {
+        "name": "Hatırlatıcılar",
+        "about": "Sıradakiler ve ne zaman gelecekleri."
+      },
+      "birthdays": {
+        "name": "Doğum günleri",
+        "about": "Bragnan'ın tanıdığı kişilerin doğum günleri, en yakın olan önce."
+      },
+      "goals": {
+        "name": "Hedefler",
+        "about": "Bragnan'ın sizin için üzerinde çalışmaya devam ettiği şeyler ve ne kadar ilerlediği."
+      },
+      "month": {
+        "name": "Ay",
+        "about": "Küçük bir takvim. Bir nokta, bir şey barındıran günleri işaretler."
+      },
+      "weather": {
+        "name": "Hava Durumu",
+        "about": "Seçtiğiniz şehirde şimdi ve önümüzdeki günler."
+      },
+      "links": {
+        "name": "Kısayollar",
+        "about": "Sık açtığınız siteler, tek tıkla."
+      },
+      "countdown": {
+        "name": "Geri Sayım",
+        "about": "Sizin için önemli bir güne kalan günler."
+      },
+      "timer": {
+        "name": "Zamanlayıcı",
+        "about": "Seçtiğiniz dakikaları geri sayar ve sayfa açıkken çalar."
+      },
+      "image": {
+        "name": "Resim",
+        "about": "Dosyalarınızdan bir resim, istediğiniz kadar büyük."
+      },
+      "spending": {
+        "name": "Harcama",
+        "about": "Modellerin bu ay ne kadar tuttuğu ve limitlerinize ne kadar yakın olduğunuz."
+      },
+      "health": {
+        "name": "Sağlık",
+        "about": "Adımlar, uyku, kalp ve kilo, telefonunuzun en son gönderdiği gibi."
+      },
+      "bank": {
+        "name": "Hesaplar",
+        "about": "Banka hesaplarınızın her birinde ne olduğu."
+      },
+      "unknown": {
+        "name": "Daha yeni bir şey",
+        "about": "Uygulamanız güncel olduğunda Bragnan bunu gösterir."
+      }
+    },
+    "tile": {
+      "add": "Widget ekle",
+      "change": "Bu widget'ı değiştir",
+      "search": "Eklenecek şeyi arayın",
+      "noneFound": "Hiçbir şey eşleşmiyor.",
+      "answers": "Bragnan'ın bir yanıtını burada tutmak için altındaki “Kopyala”nın yanındaki oku açın, ardından “Sayfaya sabitle”yi seçin.",
+      "note": "Metin",
+      "noteAbout": "Listeler, bağlantılar ve **kalın** yazılar bir yanıttaki gibi gösterilir.",
+      "emptyNote": "Bu not boş.",
+      "zone": "Şehir",
+      "zoneAbout": "Sizinki seyahat ettiğinizde sizi izler. Başka bir şehir olduğu gibi kalır.",
+      "title": "Başlık",
+      "titleAbout": "Boşsa, gösterdiği şeyin adıyla anılır.",
+      "colour": "Renk",
+      "table": "Tablo",
+      "tableChoose": "Bir tablo seçin",
+      "noTable": "Hiçbir tablo eşleşmiyor.",
+      "newTable": "Bir tablo oluştur",
+      "view": "Görünüm",
+      "viewAll": "Tüm satırları",
+      "app": "Uygulama",
+      "appAbout": "Yalnızca ekranı olan yüklü uygulamalar listelenir.",
+      "appChoose": "Bir uygulama seçin",
+      "noApp": "Hiçbir uygulama eşleşmiyor.",
+      "moreApps": "Diğer uygulamaları gör",
+      "open": "“{name}” uygulamasını aç",
+      "up": "“{name}” öğesini yukarı taşı",
+      "down": "“{name}” öğesini aşağı taşı",
+      "edit": "“{name}” öğesini değiştir",
+      "remove": "“{name}” öğesini sayfadan kaldır",
+      "at": "{name}: sütun {column}, satır {row}, {width} genişliğinde, {height} yüksekliğinde",
+      "keys": "Bir widget'ı taşımak için başlığını, boyutunu değiştirmek için köşesini basılı tutun. Klavyeyle: ok tuşları, boyut için Shift ile ok tuşları.",
+      "firstRows": "{total} satırın {shown} tanesi. Diğerleri tabloda.",
+      "place": "Şehir",
+      "placeAbout": "Adını yazın, ardından listeden seçin.",
+      "placeChoose": "Bir şehir seçin",
+      "placeType": "Bir şehrin ilk harflerini yazın.",
+      "placeNone": "Hiçbir şehir eşleşmiyor.",
+      "unit": "Derece",
+      "celsius": "Santigrat",
+      "fahrenheit": "Fahrenhayt",
+      "links": "Siteler",
+      "linksAbout": "Ad olmadan sitenin adresi gösterilir.",
+      "linkUrl": "{n}. sitenin adresi",
+      "linkName": "{n}. sitenin adı",
+      "linkNameHint": "Ad",
+      "linkWrong": "Bu bir site adresi değil.",
+      "linkRemove": "{n}. siteyi sil",
+      "linkAdd": "Site ekle",
+      "day": "Gün",
+      "dayAbout": "Bir başlık verin, örneğin “Tatiller”. O tarih geçtiğinde, o günden bu yana geçen günler sayılır.",
+      "minutes": "Dakika",
+      "image": "Resim",
+      "imageAbout": "En son eklenenler listelenir. Başka bir tane bulmak için arayın.",
+      "imageChoose": "Bir resim seç",
+      "imageNone": "Eşleşen resim yok.",
+      "imageUpload": "Resim yükle"
+    },
+    "agenda": {
+      "none": "Bağlı takvim yok.",
+      "connect": "Bir takvim bağla",
+      "free": "Önümüzdeki {days} gün içinde hiçbir şey yok.",
+      "today": "Bugün",
+      "allDay": "Tüm gün"
+    },
+    "inbox": {
+      "nothing": "Sizi bekleyen bir şey yok.",
+      "waiting": "{count, plural, one {# şey yanıtınızı bekliyor} other {# şey yanıtınızı bekliyor}}"
+    },
+    "automations": {
+      "none": "Etkin otomasyon yok.",
+      "next": "{when} çalışır"
+    },
+    "ask": {
+      "label": "Bragnan'a sorun",
+      "empty": "Bir şey sorun: yanıt buraya yazılır.",
+      "new": "Yeni soru",
+      "open": "Büyük aç"
+    },
+    "pin": {
+      "menu": "Bir sayfaya sabitleyin…",
+      "title": "Bir sayfaya sabitleyin",
+      "intro": "Şu anki haliyle orada kalır. Kendi kendine okuduğu şeyler (hava durumu, verileriniz) okunmaya devam eder.",
+      "what": "Sabitlenecek şey",
+      "whole": "Yanıtın tamamı",
+      "where": "Sayfa",
+      "done": "“{page}” sayfasına sabitlendi.",
+      "see": "Sayfayı gör",
+      "make": "Yeni sayfa",
+      "madeName": "Sayfam",
+      "do": "Sabitle",
+      "view": "{n} görüntüle",
+      "name": "Sayfanın adı"
+    },
+    "phone": {
+      "app": "Bu uygulama şimdilik bir bilgisayarda açılır.",
+      "ask": "Ana ekrandaki mesaj kutusuna tek basış."
+    },
+    "files": {
+      "none": "Henüz dosya yok."
+    },
+    "mail": {
+      "none": "Her şey okundu.",
+      "notYet": "Henüz bir e-posta hesabı bağlanmadı.",
+      "connect": "Hesap bağla",
+      "failed": "{count, plural, one {Bir gelen kutusu okunamadı.} other {# gelen kutusu okunamadı.}}",
+      "look": "Hesaplarımı gör",
+      "noSubject": "Konu yok"
+    },
+    "birthdays": {
+      "none": "Önümüzdeki haftalarda doğum günü yok.",
+      "in": "{days, plural, =0 {Bugün} =1 {Yarın} other {# gün sonra}}"
+    },
+    "goals": {
+      "none": "Devam eden hedef yok."
+    },
+    "month": {
+      "before": "Önceki ay",
+      "after": "Sonraki ay",
+      "now": "Bu aya dön",
+      "held": "bir şey planlandı"
+    },
+    "weather": {
+      "today": "Bugün",
+      "feels": "hissedilen {degrees}",
+      "wind": "Rüzgar",
+      "rain": "Yağmur olasılığı",
+      "source": "Hava durumu verileri Open-Meteo.com tarafından sağlanmaktadır.",
+      "sky": {
+        "clear": "Açık gökyüzü",
+        "fewClouds": "Az bulutlu",
+        "clouds": "Bulutlu",
+        "fog": "Sisli",
+        "drizzle": "Çisenti",
+        "rain": "Yağmur",
+        "snow": "Kar",
+        "showers": "Sağanak",
+        "storm": "Gök gürültülü fırtına"
+      }
+    },
+    "countdown": {
+      "today": "Bugün",
+      "left": "{days, plural, one {gün kaldı} other {gün kaldı}}",
+      "gone": "{days, plural, one {gün önce} other {gün önce}}"
+    },
+    "timer": {
+      "start": "Başlatın",
+      "pause": "Duraklatın",
+      "goOn": "Devam edin",
+      "again": "Baştan yeniden başlatın",
+      "over": "Süre doldu"
+    },
+    "image": {
+      "gone": "Bu resim artık dosyalarınızda yok."
+    },
+    "spending": {
+      "month": "Bu ay, bugün {today} kadarı",
+      "of": "{limit} limitinin {spent} kadarı",
+      "periods": {
+        "day": "Günlük limit",
+        "week": "Haftalık limit",
+        "month": "Aylık limit"
+      }
+    },
+    "health": {
+      "notYet": "Henüz sağlık verilerinizi gönderen bir telefon yok.",
+      "connect": "Nasıl yapılacağını görün",
+      "today": "Bugün"
+    },
+    "bank": {
+      "notYet": "Henüz bağlı bir banka hesabı yok.",
+      "connect": "Banka bağlayın",
+      "unknown": "Bilinmiyor"
+    }
   }
 }

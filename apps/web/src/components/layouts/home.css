@@ -157,7 +157,7 @@
 }
 
 /* What is said of the request where no sphere says it: a line of the page. */
-:root .home .speech[data-plain] {
+:root :is(.home, .page-ask) .speech[data-plain] {
   margin-block: 0 10px;
   padding: 0;
   border-radius: 0;
@@ -166,8 +166,8 @@
   backdrop-filter: none;
   color: var(--muted);
 }
-:root .home .speech[data-plain]::before,
-:root .home .speech[data-plain]::after {
+:root :is(.home, .page-ask) .speech[data-plain]::before,
+:root :is(.home, .page-ask) .speech[data-plain]::after {
   content: none;
 }
 :root .home-under > .speech[data-plain] {

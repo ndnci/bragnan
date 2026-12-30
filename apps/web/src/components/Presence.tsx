@@ -11,7 +11,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps } from "react";
 import { can, useOffered } from "@/lib/access";
 import {
-  uploadFile,
   useAgentReady,
   useCancelRun,
   useDeletePrivate,
@@ -21,12 +20,11 @@ import {
   useRequest,
   useRetryRun,
   useSetupStatus,
-  useStartRun,
   useSteerRun,
   modelChoiceKeys,
 } from "@/lib/api";
 import { useCards, useLiveCards, useTopic } from "@/lib/board";
-import { errorMessage, saidHere } from "@/lib/errors";
+import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
 import { useOfflineCopy } from "@/lib/offline/ready";
@@ -36,7 +34,7 @@ import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { stillThere } from "@bragnan/client/draft";
-import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { topicWays } from "@bragnan/client/topic";
 import { useZoneQuestion } from "@/lib/deviceZone";
@@ -46,13 +44,13 @@ import { arrangement, settingsOf } from "@/lib/layouts";
 import { forgetOne } from "@/lib/runsOver";
 import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUi, type ShownRequest } from "@/lib/store";
+import { useSaysFailure, useSend } from "@/lib/useSend";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
 import { useWake } from "@/lib/wake";
 import { WakeWatcher } from "./wake/WakeWatcher";
 import { OrbSpin } from "@bragnan/presence/orbSpin";
-import { signalUniverse } from "@bragnan/presence/universe";
-import { Composer, type OutgoingFile } from "./Composer";
+import { Composer } from "./Composer";
 import { confirmAction } from "./Confirm";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
@@ -60,8 +58,8 @@ import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { HomePins } from "./HomePins";
+import { PagesScreen } from "./pages/PagesScreen";
 import { PanelHost } from "./panels/PanelHost";
-import { useNotify } from "./panels/ui";
 import { LateWork } from "./LateWork";
 import { ServerState } from "./ServerState";
 import { SubscriptionReturn } from "./panels/Subscriptions";
@@ -119,6 +117,7 @@ export function Presence({ opening }: { opening?: string }) {
   const onboardingOpen = useUi((s) => s.onboardingOpen);
   const interpreting = useUi((s) => s.route.panel === null && !!s.route.interpreter);
   const talking = useUi((s) => s.route.panel === null && !!s.route.talk);
+  const pages = useUi((s) => s.home.pages);
   const offered = useRef(false);
   const inboxCount = useInboxCount();
   const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
@@ -139,7 +138,6 @@ export function Presence({ opening }: { opening?: string }) {
   const agent = useAgentReady();
   // What the sphere says of the request on screen goes there (RunResult).
   const [beside, setBeside] = useState<HTMLDivElement | null>(null);
-  const startRun = useStartRun();
   const retryRun = useRetryRun();
   /** How many times a request that failed was taken up again from here. */
   const [tries, setTries] = useState(0);
@@ -191,8 +189,6 @@ export function Presence({ opening }: { opening?: string }) {
     if (route === home) go(HOME, { replace: true });
     else useUi.setState({ home: HOME });
   }, [asked.error, t]);
-  // Attachments go to Files first (progress 0..1), then ride with the message.
-  const [uploading, setUploading] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
   // On a phone the answer needs the screen: from its first words, the sphere is a small one beside the
@@ -244,109 +240,20 @@ export function Presence({ opening }: { opening?: string }) {
     if (to) openInTopic(to);
   });
 
-  const notify = useNotify();
   const zone = useZoneQuestion();
-  const fail = (e: unknown) => {
-    if (e instanceof ApiError && e.blocked) return notify.error(e);
-    notifications.show({
-      message: errorMessage(e, t),
-      color: "red",
-      closeButtonProps: { "aria-label": t("common.close") },
-    });
-  };
+  const fail = useSaysFailure();
 
   const qc = useQueryClient();
   const place = choicePlace(useCurrentWorkspace());
 
-  /** Resolves to false when the message did not leave. */
-  const send = async (
-    text: string,
-    files: OutgoingFile[],
-    newTopic: boolean,
-    /** Deep research, a budget and a time of its own (ADR-0098). */
-    options: RequestOptions = NO_OPTIONS,
-    /** Files already in Files: those of a request asked again. `edits`: the message it is asked instead of. */
-    again: { ids: string[]; names: string[]; edits?: string } = { ids: [], names: [] },
-    /** The first conversation: the assistant gets to know the person. */
-    introduction = false,
-  ): Promise<boolean> => {
-    signalUniverse({ type: "sent" });
-    const attachments = [...again.ids];
-    if (files.some((f) => !f.sent)) {
-      setUploading(0);
-      try {
-        for (const [i, { file, name, sent }] of files.entries()) {
-          const id =
-            sent ??
-            (await uploadFile(file, { name, for_message: true }, (p) => setUploading((i + p) / files.length)))
-              .id;
-          attachments.push(id);
-        }
-      } catch (e) {
-        fail(e);
-        return false;
-      } finally {
-        setUploading(null);
-      }
-    } else attachments.push(...files.flatMap((f) => f.sent ?? []));
-    let sent: (ok: boolean) => void = () => undefined;
-    const left = new Promise<boolean>((resolve) => (sent = resolve));
-    // A model chosen for this message only goes with it (ADR-0076); the open space's setting applies.
-    const next = useUi.getState().nextModel;
-    // Private: a conversation of its own, unless the one on screen is private in the same way already.
-    const apart = !!again.edits || newTopic || (options.private !== null && options.private !== run?.private);
-    startRun.mutate(
-      {
-        text,
-        new_topic: newTopic,
-        attachments,
-        conversation_id: apart ? undefined : run?.conversationId,
-        // What is on screen is a hint, not an order: a request about something else leaves it (ADR-0116).
-        near_context_id: apart ? undefined : (held?.context_id ?? undefined),
-        private: options.private ?? undefined,
-        model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
-        workspace_id: place ?? undefined,
-        research: options.research || undefined,
-        thinking: options.thinking ?? undefined,
-        urgent: options.urgent || undefined,
-        check: options.check || undefined,
-        goal: options.goal || undefined,
-        budget_micros: options.budgetMicros ?? undefined,
-        time_limit_min: options.minutes ?? undefined,
-        introduction: introduction || undefined,
-        // The composer showed all that went with the message: what was taken away stays away.
-        ...(again.edits && { edits: again.edits, as_sent: true }),
-      },
-      {
-        onSuccess: (created) => {
-          if (next) useUi.getState().setNextModel(null);
-          setRun({
-            id: created.run.id,
-            question: text,
-            files: [...again.names, ...files.map((f) => f.label)],
-            conversationId: created.run.conversation_id,
-            private: created.run.private as Private | null | undefined,
-            fresh: true,
-            edits: again.edits,
-          });
-          setRunning(true);
-          if (created.run.private) void qc.invalidateQueries({ queryKey: ["runs", "private"] });
-          sent(true);
-        },
-        onError: (e) => {
-          if (again.edits && e instanceof ApiError && e.code === "conflict") {
-            saidHere(e);
-            notify.warn(t("message.notYours"));
-          } else fail(e);
-          // A refused choice: what the server says now replaces what the composer showed.
-          if (e instanceof ApiError && e.fields.some((f) => f.field === "model" || f.field === "kept_model"))
-            void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });
-          sent(false);
-        },
-      },
-    );
-    return left;
-  };
+  const { send, uploading, sending } = useSend({
+    run,
+    near: held?.context_id,
+    onSent: (request) => {
+      setRun(request);
+      setRunning(true);
+    },
+  });
 
   /** Out of the private conversation on screen: what is written next is an ordinary request. */
   const leavePrivate = () => useUi.getState().go(HOME);
@@ -627,11 +534,28 @@ export function Presence({ opening }: { opening?: string }) {
       discreet={!!run.private}
       onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
       onRetry={(failed) => (failed ? retry() : void askAgain())}
-      asking={startRun.isPending || retryRun.isPending}
+      asking={sending || retryRun.isPending}
       topic={apart ? undefined : topic}
       onTopicRequest={openInTopic}
     />
   );
+
+  // Its other side (ADR-0260): the pages, in place of the sphere and the message box. A panel opens over them as well.
+  if (pages)
+    return (
+      <div className="home">
+        <Header />
+        <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0" />
+        <PagesScreen open={pages === true ? null : pages} />
+        <CardNews cards={news} />
+        <WakeWatcher />
+        <PanelHost />
+        <ServerState />
+        <LateWork />
+        {onboardingOpen && <Onboarding />}
+        <Guide />
+      </div>
+    );
 
   return (
     <div
@@ -741,7 +665,7 @@ export function Presence({ opening }: { opening?: string }) {
               if (how === "details") useUi.getState().showDetails(true);
             }}
             onAsk={(text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given })}
-            asking={startRun.isPending}
+            asking={sending}
           >
             {apart ? <Beside runId={run.id} question={run.question} busy={running} /> : result}
           </InThread>
@@ -761,7 +685,7 @@ export function Presence({ opening }: { opening?: string }) {
             {!requestId && (
               <FirstWays
                 ready={agent.ready}
-                busy={startRun.isPending}
+                busy={sending}
                 onStart={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}
               />
             )}
@@ -796,7 +720,7 @@ export function Presence({ opening }: { opening?: string }) {
         onUnavailable={can(role, "ask") ? connectModel : undefined}
         unavailable={can(role, "ask") ? undefined : t("composer.roleOff")}
         // A request left to go on by itself does not keep the next one from leaving.
-        busy={(run !== null && running) || startRun.isPending || uploading !== null}
+        busy={(run !== null && running) || sending || uploading !== null}
         locale={locale}
         attachments
         uploading={uploading}

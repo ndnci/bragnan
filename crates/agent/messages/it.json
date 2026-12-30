@@ -371,5 +371,9 @@
   "created_a_contact_card": "Scheda contatto creata.",
   "changed_a_contact_card": "Scheda contatto modificata.",
   "removed_the_instructions_of": "Istruzioni di «{title}» rimosse.",
-  "wrote_the_instructions_of": "Istruzioni di «{title}» scritte."
+  "wrote_the_instructions_of": "Istruzioni di «{title}» scritte.",
+  "looked_at_the_page": "Pagina «{page}» guardata.",
+  "looked_at_page_s": "{n} pagina/e guardata/e.",
+  "made_the_page": "Pagina «{page}» creata.",
+  "changed_the_page": "Pagina «{page}» modificata."
 }

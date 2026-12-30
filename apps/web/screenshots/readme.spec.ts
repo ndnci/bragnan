@@ -123,7 +123,9 @@ async function closeDialogs() {
 async function shoot(name: string, open?: () => Promise<void>) {
   for (const theme of ["light", "dark"] as const) {
     await api("PATCH", "/me", { theme });
-    await page.reload();
+    // The pages are the other side of the home screen, without its message box: from there, back to it.
+    if (new URL(page.url()).pathname.startsWith("/pages")) await page.goto("/");
+    else await page.reload();
     await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
     if (open) await open();
     await page.mouse.move(0, 0);
@@ -567,8 +569,7 @@ test("the memory map", async () => {
 });
 
 /** `phone-<name>`: the same account in the browser of a phone, as sharp as its screen. */
-test("on a phone", async ({ browser }) => {
-  test.setTimeout(5 * 60_000);
+async function onPhone(browser: Browser, look: () => Promise<void>) {
   const computer = page;
   const context = await browser.newContext({
     storageState: await page.context().storageState(),
@@ -580,6 +581,16 @@ test("on a phone", async ({ browser }) => {
   page = await context.newPage();
   await page.goto("/");
   try {
+    await look();
+  } finally {
+    page = computer;
+    await context.close();
+  }
+}
+
+test("on a phone", async ({ browser }) => {
+  test.setTimeout(5 * 60_000);
+  await onPhone(browser, async () => {
     await shoot("phone-home", async () => {
       await page.goto("/");
       await page.getByRole("button", { name: "Open menu" }).click();
@@ -601,10 +612,7 @@ test("on a phone", async ({ browser }) => {
       await page.goto("/tasks");
       await expect(page.getByRole("dialog").getByText("Renew the passport")).toBeVisible();
     });
-  } finally {
-    page = computer;
-    await context.close();
-  }
+  });
 });
 
 test("skills it learned", async () => {
@@ -758,6 +766,132 @@ test("a table of one's own", async () => {
   await shoot("tables", async () => {
     await page.goto(`/tables/${id}`);
     await expect(page.getByRole("dialog").getByText("Kestrel Maps")).toBeVisible();
+  });
+});
+
+/** What a page of the pictures holds: the kind of each widget, its place, and what it needs. */
+type Widget = [kind: string, at: [number, number, number, number], more?: Record<string, unknown>];
+
+async function makePage(look: { name: string; icon: string; colour: string }, widgets: Widget[]) {
+  const { id } = (await api("POST", "/pages", look)) as { id: string };
+  const places: { id: string; x: number; y: number; w: number; h: number }[] = [];
+  for (const [kind, [x, y, w, h], more] of widgets) {
+    const known = new Set(places.map((p) => p.id));
+    const { tiles } = (await api("POST", `/pages/${id}/tiles`, { kind, ...more })) as {
+      tiles: { id: string }[];
+    };
+    places.push({ id: tiles.find((t) => !known.has(t.id))!.id, x, y, w, h });
+  }
+  await api("PUT", `/pages/${id}/places`, { places });
+  return id;
+}
+
+const DAY_MS = 86_400_000;
+const dayAfter = (now: number, offset: number) => new Date(now + offset * DAY_MS).toISOString().slice(0, 10);
+
+/**
+ * The weather and the appointments of the pictures, around the day the page shows: a capture asks nothing outside, and
+ * always shows the same sky and the same day.
+ */
+async function sameDays(on: Page, now: number) {
+  const days = [
+    [1, 11, 18, 5],
+    [0, 12, 19, 0],
+    [3, 12, 17, 20],
+    [61, 11, 15, 80],
+    [2, 10, 16, 15],
+    [0, 11, 18, 0],
+  ].map(([code, low, high, rain], i) => ({ day: dayAfter(now, i), code, low, high, rain }));
+  const weather = { temperature: 17, feels_like: 16, wind: 14, code: 1, daylight: true, days };
+  await on.route(/\/api\/v1\/weather\?/, (route) => route.fulfill({ json: weather }));
+
+  const all = APPOINTMENTS.map(([title, offset, from, to, location], i) => ({
+    event_id: `0198c0de-0260-7000-8000-${String(i).padStart(12, "0")}`,
+    calendar_id: "0198c0de-0260-7000-8000-0000000000ff",
+    title,
+    location,
+    all_day: false,
+    start: `${dayAfter(now, offset)}T${from}:00Z`,
+    end: `${dayAfter(now, offset)}T${to}:00Z`,
+    recurring: false,
+    status: "confirmed",
+    writable: true,
+  }));
+  await on.route(/\/api\/v1\/calendar\/events\?/, (route) => {
+    const asked = new URL(route.request().url()).searchParams;
+    const [from, to] = [Date.parse(asked.get("from") ?? ""), Date.parse(asked.get("to") ?? "")];
+    const occurrences = all.filter((e) => Date.parse(e.start) < to && Date.parse(e.end) > from);
+    return route.fulfill({ json: { occurrences, cut: false } });
+  });
+}
+
+/** Title, days from today, beginning, end and place. */
+const APPOINTMENTS: [string, number, string, string, string | null][] = [
+  ["Garden plan with Leo", 0, "09:30", "10:15", "At home"],
+  ["Lunch with Sam", 0, "12:30", "13:30", "Riverside Café"],
+  ["Portuguese with Grace", 0, "18:30", "19:30", null],
+  ["The plumber, for the kitchen tap", 1, "08:30", "09:30", "At home"],
+  ["Visit for the roof", 3, "14:00", "15:00", "At home"],
+  ["Reading club", 6, "19:00", "21:00", "Old Town Library"],
+  ["Train to Lisbon", 12, "08:10", "17:40", null],
+];
+
+/** The page the pictures open, on the computer and on the phone. */
+let myDay = "";
+
+test("pages of one's own", async () => {
+  await sameDays(page, BROWSER_NOW);
+  // As the server counts: what it sends is moved onto the day of the pictures.
+  const leaves = dayAfter(Date.now(), 12);
+  const tables = (await api("GET", "/tables?archived=false")) as { id: string; name: string }[];
+  const table_id = tables.find((t) => t.name === "Job applications")!.id;
+
+  const lisbon = { place: "Lisbon", lat: 38.72, lon: -9.13 };
+  const words = "Greetings, numbers, ordering at a café, asking the way, buying a train ticket.";
+  await makePage({ name: "Lisbon", icon: "plane", colour: "teal" }, [
+    ["weather", [0, 0, 5, 5], { config: lisbon }],
+    ["countdown", [5, 0, 3, 5], { config: { day: leaves } }],
+    ["month", [8, 0, 4, 7]],
+    ["note", [0, 5, 8, 4], { title: "Words for the trip", config: { text: words } }],
+  ]);
+  await makePage({ name: "Finding a job", icon: "briefcase", colour: "amber" }, [
+    ["table", [0, 0, 8, 8], { config: { table_id } }],
+    ["reminders", [8, 0, 4, 4]],
+    ["files", [8, 4, 4, 4]],
+  ]);
+  myDay = await makePage({ name: "My day", icon: "coffee", colour: "violet" }, [
+    ["clock", [0, 0, 3, 3]],
+    ["weather", [3, 0, 5, 5], { config: lisbon }],
+    ["month", [8, 0, 4, 7]],
+    ["countdown", [0, 3, 3, 4], { title: "Lisbon", colour: "teal", config: { day: leaves } }],
+    ["agenda", [3, 5, 5, 6]],
+    ["tasks", [8, 7, 4, 7]],
+    [
+      "note",
+      [0, 7, 3, 4],
+      { title: "To ask", colour: "amber", config: { text: "Do the gutters come with the roof?" } },
+    ],
+    ["requests", [0, 11, 8, 5]],
+  ]);
+
+  await shoot("pages", async () => {
+    await page.goto(`/pages/${myDay}`);
+    await expect(page.getByText("Lunch with Sam")).toBeVisible();
+  });
+  await shoot("all-pages", async () => {
+    await page.goto("/pages");
+    await expect(page.getByTestId("page-card")).toHaveCount(3);
+  });
+  await page.goto("/");
+});
+
+test("a page on a phone", async ({ browser }) => {
+  await onPhone(browser, async () => {
+    await sameDays(page, Date.now());
+    await shoot("phone-pages", async () => {
+      await page.goto(`/pages/${myDay}`);
+      await expect(page.getByText("Lunch with Sam")).toBeVisible();
+    });
   });
 });
 

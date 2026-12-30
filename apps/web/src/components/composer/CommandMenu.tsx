@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { Named } from "@bragnan/client/commands";
 
 /** What a message that begins with a slash can do, as the composer has it now. */
@@ -17,7 +17,12 @@ export interface Command extends Named {
 export const COMMANDS_ID = "composer-commands";
 export const commandId = (command: Command) => `composer-command-${command.words.replace(" ", "-")}`;
 
-/** The commands that fit what is written, above the message. The keyboard stays in the message, which moves `current`. */
+/** Around the list: its line about the keys, and what is left between it, the message and the edge of the screen. */
+const AROUND = 52;
+/** With this much room above, it does not go under. */
+const ENOUGH = 300;
+
+/** The commands that fit what is written, above the message, or under it when it is at the top of the screen. The keyboard stays in the message, which moves `current`. */
 export function CommandMenu({
   commands,
   current,
@@ -31,21 +36,36 @@ export function CommandMenu({
 }) {
   const t = useTranslations("commands");
   const list = useRef<HTMLUListElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const message = menu.current?.parentElement?.getBoundingClientRect();
+      if (!message || !menu.current || !list.current) return;
+      const [above, under] = [message.top, window.innerHeight - message.bottom];
+      const goesUnder = above < ENOUGH && under > above;
+      menu.current.toggleAttribute("data-under", goesUnder);
+      list.current.style.maxHeight = `min(348px, 42dvh, ${Math.max(120, (goesUnder ? under : above) - AROUND)}px)`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, []);
   const words = current?.words;
   useEffect(() => {
     list.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" });
   }, [words]);
   return (
     <div
+      ref={menu}
       data-testid="command-menu"
-      className="absolute inset-x-0 bottom-[calc(100%+8px)] overflow-hidden rounded-[18px] border border-line bg-surface shadow-[var(--shadow)]"
+      className="absolute inset-x-0 bottom-[calc(100%+8px)] z-10 data-under:bottom-auto data-under:top-[calc(100%+8px)] overflow-hidden rounded-[18px] border border-line bg-surface shadow-[var(--shadow)]"
     >
       <ul
         ref={list}
         id={COMMANDS_ID}
         role="listbox"
         aria-label={t("label")}
-        className="m-0 max-h-[min(348px,42dvh)] list-none overflow-y-auto overscroll-contain p-1.5"
+        className="m-0 list-none overflow-y-auto overscroll-contain p-1.5"
       >
         {commands.map((command) => (
           <li

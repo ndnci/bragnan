@@ -6,6 +6,19 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Pages
+- **Pages of your own**, on the other side of the home screen: put on them what you want to see at a glance, such as your day, your tasks, your messages, a table, an
+  app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
+  ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
+- **All your pages at once**, as cards with a small picture of each, and a search.
+- **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
+- **Widgets for what you look at most**: calendar, month, tasks, unread email, last requests, recent files, reminders, birthdays, goals, weather, shortcuts, countdown, timer,
+  picture, spending, health, bank accounts and more.
+- **Ask Bragnan from a page**, with the same box as on the home screen: files, paste, commands. The answer is written there, and opens large when you want.
+- On your phone too, in the app and in the browser, and in the terminal with `bragnan pages`.
+- The weather comes from Open-Meteo, asked by your server. An administrator can turn it off, which a company has to do or pay for: its free service is for
+  uses that are not commercial.
+
 ### Right-click
 - **A right-click opens a menu, everywhere on the web**: on a file, a task, an automation, a request, an item of the vault, what you can do with it; on an empty place, what the
   screen offers, such as a new folder, reload, or copy the link to this screen. With the menu key too, and with a long press on a touch screen.

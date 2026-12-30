@@ -99,7 +99,6 @@ export function withFiles(account: DemoAccount, recordedAt: string): DemoAccount
     folders: folders.filter((d) => d.favorite),
     files: all.filter((f) => f.favorite),
   });
-  list("recent=true&", { files: [...all].sort((a, b) => b.updated_at.localeCompare(a.updated_at)) });
   responses[`${V1}/folders?workspace_id=${workspace_id}`] = json(folders);
   const places: Schemas["FilePlaces"] = { made: null, sent: null, loose: 0 };
   responses[`${V1}/files/places`] = json(places);

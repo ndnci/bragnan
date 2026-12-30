@@ -1974,6 +1974,7 @@
       "mismatch": "Dette stemmer ikke.",
       "count": "Feil antall elementer.",
       "taken": "Dette navnet er allerede i bruk.",
+      "exists": "Det finnes allerede.",
       "folder_kept": "Denne mappen er allerede holdt oppdatert.",
       "folders_full": "Du holder allerede {$keptFolders} mapper oppdatert. Fjern en først.",
       "not_member": "Denne personen er ikke medlem av arbeidsområdet.",
@@ -13057,7 +13058,8 @@
       "workshop": "Verksted",
       "apps": "Skriveapper",
       "general": "Generelt",
-      "installed": "Installerte apper"
+      "installed": "Installerte apper",
+      "pages": "Sider"
     },
     "names": {
       "addresses_create": "Opprett en adresse",
@@ -13235,7 +13237,9 @@
       "computer_code": "Gi arbeid til en kodeagent på min datamaskin",
       "import_propose": "Foreslå å gjøre det i Bragnan",
       "copy_data": "Kopier data til en tabell",
-      "list_data_copies": "Se kopiene av data"
+      "list_data_copies": "Se kopiene av data",
+      "list_pages": "Se på sidene",
+      "change_page": "Lag eller endre en side"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -13413,7 +13417,9 @@
       "computer_code": "Lar en kodeagent som du installerte på datamaskinen din jobbe med et prosjekt.",
       "import_propose": "Viser kort over hva Bragnan kunne gjort selv i stedet for tjenestene den andre assistenten brukte.",
       "copy_data": "Kopierer det en tilkoblet tjeneste inneholder til en av tabellene dine, i bakgrunnen.",
-      "list_data_copies": "Leser hvor kopiene fra de tilkoblede tjenestene dine er, og hvorfor en sitter fast."
+      "list_data_copies": "Leser hvor kopiene fra de tilkoblede tjenestene dine er, og hvorfor en sitter fast.",
+      "list_pages": "Leser listen over sidene dine, og hva en av dem inneholder.",
+      "change_page": "Lager en side for deg, eller legger til, endrer og fjerner det som er på den."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -13591,7 +13597,9 @@
       "computer_code": "Gir en oppgave til en kodeagent som du har installert på datamaskinen og logget inn på, for eksempel Claude Code eller Codex, i én mappe som du lar Bragnan endre. Den jobber der av seg selv i maks {$codingAgentMinutes} minutter, så leser Bragnan hva den svarer. Den spør deg hver gang, på datamaskinen eller i Bragnan, med mindre du har valgt noe annet for den agenten; etter at den har lest noe utenfra, spør den deg alltid. Datamaskinen spør deg igjen før en kommando, eller før agenten forlater mappen sin. En kodeagent har samme rettigheter som deg på den datamaskinen: en som ikke spør, blir ikke holdt tilbake. Hva den bruker, telles på din egen konto hos produsenten.",
       "import_propose": "Viser, på importskjermen, kort over hva Bragnan kunne gjort selv i stedet for en ekstern tjeneste eller et program fra den andre assistenten, hvert av dem med en avkrysningsboks. Etterpå skriver den på hvert kort du krysset av hva det ble av. Ingenting gjøres før du krysser av, og ingenting endres eller slettes i den andre tjenesten. Det er bare i samtalen som tar seg av den importen.",
       "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
-      "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting."
+      "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
+      "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
+      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, og legger til, endrer eller fjerner widgetene på den når du ber om det. Et notat eller et festet svar den fjerner, er borte for godt. Den sletter aldri en side: det gjør du på skjermen for sidene dine. Den kan ikke vise noe der som du ikke selv kunne åpne."
     }
   },
   "notFound": {
@@ -14744,6 +14752,18 @@
         "about": "Personer lager sine egne tabeller (applikasjoner, lager, kontakter…), med kolonnene de velger. Assistenten og automatiseringene deres fyller dem, og teller hva som er i dem. Å slå det av sletter ingenting.",
         "value_on": "På: alle har Tabeller i menyen",
         "value_off": "Av: tabellene beholdes, og ingen åpner dem"
+      },
+      "feature_pages": {
+        "name": "Sider",
+        "about": "Personer setter opp egne skjermer med det de vil se sammen: svar, tabeller, apper, notater, kalenderen og oppgavene sine. En knapp øverst snur Bragnan for å vise dem. Å slå den av sletter ingenting.",
+        "value_on": "På: alle kan lage sider",
+        "value_off": "Av: sidene beholdes, og ingen åpner dem"
+      },
+      "feature_weather": {
+        "name": "Vær",
+        "about": "En side kan vise været i en by. Denne serveren leser det hos Open-Meteo, en tjeneste som er gratis for det som ikke er kommersielt: bare byen sendes, aldri hvem som spør. Hvis din instans er for en bedrift, les vilkårene deres først, eller slå det av.",
+        "value_on": "På: været kan settes på en side",
+        "value_off": "Av: det sendes ingen forespørsler til Open-Meteo"
       },
       "feature_tasks_alone": {
         "name": "Oppgaver utført alene",
@@ -16613,6 +16633,16 @@
       "title": "Slette «{name}»?",
       "what": "Dette oppsettet går tapt. Hvis det er det som er på skjermen din, går du tilbake til instansens oppsett.",
       "do": "Slett det"
+    },
+    "page": {
+      "title": "Slette siden «{name}»?",
+      "what": "Siden og notatene og svarene som er festet på den slettes for godt. Tabellene, appene og forespørslene dine blir værende.",
+      "do": "Slett"
+    },
+    "pageTile": {
+      "title": "Fjerne «{name}» fra denne siden?",
+      "what": "Et notat eller et festet svar slettes for godt. Det som kommer fra andre steder i Bragnan, blir værende der.",
+      "do": "Fjern"
     }
   },
   "brief": {
@@ -17015,7 +17045,17 @@
     "openStopped": "Les alt den fant før den stoppet, og skriv der for å be om resten.",
     "goPast": "Fra neste kjøring går den videre av seg selv ved en grense i stedet for å stoppe der. Det kan koste mer. Budsjettene stopper den fortsatt.",
     "putInBrief": "Fra neste oppsummering forteller den hva de finner. På dagene oppsummeringen ikke kommer, kommer de alene.",
-    "keepApart": "Ingenting endres, og Bragnan foreslår det ikke igjen for disse."
+    "keepApart": "Ingenting endres, og Bragnan foreslår det ikke igjen for disse.",
+    "pages": {
+      "turn": "Vender Bragnan: på den andre siden er sidene du ordner selv. Alt+P gjør det samme.",
+      "back": "Viser Bragnan igjen, der du forlot den. Alt+P gjør det samme.",
+      "arrange": "Flytter, endrer størrelse på, endrer og fjerner det som er på denne siden. Hver endring lagres med en gang.",
+      "new": "En side starter tom, eller med widgeter som allerede ligger på den. Bare du ser den.",
+      "add": "Setter kalenderen din, en tabell, et notat, en app og mer på denne siden. Det den viser, blir på sitt eget sted.",
+      "upload": "Bildet legges i filene dine og deretter på denne siden.",
+      "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
+      "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den."
+    }
   },
   "asGoal": {
     "title": "Mål",
@@ -17141,5 +17181,335 @@
     "emptied": "{count, plural, one {# celle står tom} other {# celler står tomme}}",
     "forget": "Ikke vis dette mer",
     "open": "Åpne tabellen"
+  },
+  "pages": {
+    "title": "Dine sider",
+    "intro": "Dine egne skjermer: sett på hver av dem det du vil se sammen.",
+    "home": "Tilbake til Bragnan",
+    "open": "Dine sider",
+    "off": "Sider er av på denne Bragnan. De du har laget, blir beholdt.",
+    "all": "Alle dine sider",
+    "new": "Ny side",
+    "search": "Søk i dine sider",
+    "noneFound": "Ingen side samsvarer med «{words}».",
+    "full": "Du har {max} sider, så mange som det kan være. Slett én for å lage en til.",
+    "fullPage": "Denne siden har {max} widgeter, så mange som den kan. Fjern én for å legge til en annen.",
+    "holds": "{count, plural, =0 {Tom} one {# widget} other {# widgeter}}",
+    "more": "Endre eller slett «{name}»",
+    "delete": "Slett siden",
+    "arrange": "Ordne",
+    "done": "Ferdig",
+    "empty": "Ingenting her ennå. Legg til dagen din, en tabell, et notat eller en app; et svar fra Bragnan festes med pilen ved siden av «Kopier», under det.",
+    "list": {
+      "at": "Gå til {n}",
+      "first": "Første kort",
+      "previous": "Forrige kort",
+      "next": "Flere kort",
+      "last": "Siste kort"
+    },
+    "form": {
+      "edit": "Navn og farge",
+      "name": "Navn",
+      "icon": "Symbol",
+      "iconUsual": "Det vanlige",
+      "colour": "Farge",
+      "noColour": "Den til appen",
+      "make": "Opprett siden"
+    },
+    "starts": {
+      "title": "Hva begynner den med?",
+      "blank": {
+        "name": "Tom",
+        "about": "Du legger alt på den selv."
+      },
+      "day": {
+        "name": "Min dag",
+        "about": "Kalenderen din, oppgavene dine, det som venter på deg, klokken og et felt for å spørre."
+      },
+      "work": {
+        "name": "På jobb",
+        "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
+      }
+    },
+    "kinds": {
+      "answer": {
+        "name": "Svar",
+        "about": "Et svar fra Bragnan, beholdt som det var, med diagrammene og tabellene sine."
+      },
+      "note": {
+        "name": "Notat",
+        "about": "En tekst du skriver: en liste, en lenke, noe å huske."
+      },
+      "table": {
+        "name": "Tabell",
+        "about": "En av tabellene dine, eller en av visningene til den, alltid oppdatert."
+      },
+      "app": {
+        "name": "App",
+        "about": "Skjermen til en app du har installert."
+      },
+      "agenda": {
+        "name": "Kalender",
+        "about": "I dag og dagene etter, fra kalenderne dine."
+      },
+      "tasks": {
+        "name": "Oppgaver",
+        "about": "Det du må gjøre, nærmeste dag først."
+      },
+      "inbox": {
+        "name": "Venter på deg",
+        "about": "Det Bragnan spør deg om, og det du ikke har lest."
+      },
+      "automations": {
+        "name": "Automatiseringer",
+        "about": "De som er på, og når hver av dem kjører neste gang."
+      },
+      "clock": {
+        "name": "Klokke",
+        "about": "Tiden og datoen, her eller i en annen by."
+      },
+      "ask": {
+        "name": "Spør Bragnan",
+        "about": "Spør om noe med filene dine, og les svaret uten å forlate siden."
+      },
+      "requests": {
+        "name": "Siste forespørsler",
+        "about": "Det du spurte om sist, for å åpne det igjen."
+      },
+      "files": {
+        "name": "Nylige filer",
+        "about": "Filene som ble lagt til eller endret sist."
+      },
+      "mail": {
+        "name": "Ulest e-post",
+        "about": "Hvem som skrev til deg og om hva, fra hver av innboksene dine. Ingenting merkes som lest."
+      },
+      "reminders": {
+        "name": "Påminnelser",
+        "about": "De neste, og når de kommer."
+      },
+      "birthdays": {
+        "name": "Bursdager",
+        "about": "Bursdagene til personene Bragnan kjenner, de nærmeste først."
+      },
+      "goals": {
+        "name": "Mål",
+        "about": "Det Bragnan fortsetter å jobbe med for deg, og hvor langt det er kommet."
+      },
+      "month": {
+        "name": "Måned",
+        "about": "En liten kalender. En prikk markerer dagene som har noe."
+      },
+      "weather": {
+        "name": "Vær",
+        "about": "Nå og dagene som kommer, i byen du velger."
+      },
+      "links": {
+        "name": "Snarveier",
+        "about": "Nettstedene du åpner ofte, ett klikk unna."
+      },
+      "countdown": {
+        "name": "Nedtelling",
+        "about": "Dagene som gjenstår til en dag som betyr noe for deg."
+      },
+      "timer": {
+        "name": "Timer",
+        "about": "Teller ned minuttene du velger, og ringer når siden er åpen."
+      },
+      "image": {
+        "name": "Bilde",
+        "about": "Et bilde fra filene dine, så stort du vil."
+      },
+      "spending": {
+        "name": "Forbruk",
+        "about": "Hva modellene kostet denne måneden, og hvor nær grensene dine er."
+      },
+      "health": {
+        "name": "Helse",
+        "about": "Skritt, søvn, hjerte og vekt, slik telefonen din sist sendte dem."
+      },
+      "bank": {
+        "name": "Kontoer",
+        "about": "Hva som står på hver av bankkontoene dine."
+      },
+      "unknown": {
+        "name": "Noe nyere",
+        "about": "Dette viser Bragnan når appen din er oppdatert."
+      }
+    },
+    "tile": {
+      "add": "Legg til en widget",
+      "change": "Endre denne widgeten",
+      "search": "Søk etter hva du vil legge til",
+      "noneFound": "Ingenting samsvarer.",
+      "answers": "For å beholde et svar fra Bragnan her, åpne pilen ved siden av «Kopier» under det, og velg deretter «Fest på en side».",
+      "note": "Tekst",
+      "noteAbout": "Lister, lenker og **fet skrift** vises som i et svar.",
+      "emptyNote": "Dette notatet er tomt.",
+      "zone": "By",
+      "zoneAbout": "Din følger deg når du reiser. En annen blir som den er.",
+      "title": "Tittel",
+      "titleAbout": "Er den tom, kalles den etter det den viser.",
+      "colour": "Farge",
+      "table": "Tabell",
+      "tableChoose": "Velg en tabell",
+      "noTable": "Ingen tabell samsvarer.",
+      "newTable": "Opprett en tabell",
+      "view": "Visning",
+      "viewAll": "Alle radene i den",
+      "app": "App",
+      "appAbout": "Bare de installerte appene som har en skjerm, er listet.",
+      "appChoose": "Velg en app",
+      "noApp": "Ingen app samsvarer.",
+      "moreApps": "Se de andre appene",
+      "open": "Åpne «{name}»",
+      "up": "Flytt «{name}» opp",
+      "down": "Flytt «{name}» ned",
+      "edit": "Endre «{name}»",
+      "remove": "Fjern «{name}» fra siden",
+      "at": "{name}: kolonne {column}, rad {row}, {width} bred, {height} høy",
+      "keys": "Hold i en tittel for å flytte en widget, og i hjørnet for å endre størrelsen. Med tastaturet: piltastene, og Shift med piltastene for størrelsen.",
+      "firstRows": "{shown} av {total} rader. De andre er i tabellen.",
+      "place": "By",
+      "placeAbout": "Skriv navnet, og velg det i listen.",
+      "placeChoose": "Velg en by",
+      "placeType": "Skriv inn de første bokstavene av en by.",
+      "placeNone": "Ingen by samsvarer.",
+      "unit": "Grader",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "links": "Nettsteder",
+      "linksAbout": "Uten et navn vises adressen til nettstedet.",
+      "linkUrl": "Adresse til nettsted {n}",
+      "linkName": "Navn på nettsted {n}",
+      "linkNameHint": "Navn",
+      "linkWrong": "Dette er ikke adressen til et nettsted.",
+      "linkRemove": "Fjern nettsted {n}",
+      "linkAdd": "Legg til et nettsted",
+      "day": "Dag",
+      "dayAbout": "Gi den en tittel, for eksempel «Ferie». Når den er bak deg, telles dagene siden da.",
+      "minutes": "Minutter",
+      "image": "Bilde",
+      "imageAbout": "De nyeste er listet opp. Søk for å finne et annet.",
+      "imageChoose": "Velg et bilde",
+      "imageNone": "Ingen bilder samsvarer.",
+      "imageUpload": "Last opp et bilde"
+    },
+    "agenda": {
+      "none": "Ingen kalender er tilkoblet.",
+      "connect": "Koble til en kalender",
+      "free": "Ingenting de neste {days} dagene.",
+      "today": "I dag",
+      "allDay": "Hele dagen"
+    },
+    "inbox": {
+      "nothing": "Ingenting venter på deg.",
+      "waiting": "{count, plural, one {# ting venter på svaret ditt} other {# ting venter på svaret ditt}}"
+    },
+    "automations": {
+      "none": "Ingen automatisering er på.",
+      "next": "Kjører {when}"
+    },
+    "ask": {
+      "label": "Spør Bragnan",
+      "empty": "Spør om noe: svaret skrives her.",
+      "new": "Nytt spørsmål",
+      "open": "Åpne i stort format"
+    },
+    "pin": {
+      "menu": "Fest til en side…",
+      "title": "Fest til en side",
+      "intro": "Det blir stående der slik det er nå. Det den leser av seg selv (været, dataene dine), fortsetter å bli lest.",
+      "what": "Hva som skal festes",
+      "whole": "Hele svaret",
+      "where": "Side",
+      "done": "Festet til «{page}».",
+      "see": "Se siden",
+      "make": "Ny side",
+      "madeName": "Min side",
+      "do": "Fest",
+      "view": "Vis {n}",
+      "name": "Navn på siden"
+    },
+    "phone": {
+      "app": "Denne appen åpnes foreløpig på en datamaskin.",
+      "ask": "Ett trykk fører til meldingsboksen på startskjermen."
+    },
+    "files": {
+      "none": "Ingen filer ennå."
+    },
+    "mail": {
+      "none": "Alt er lest.",
+      "notYet": "Ingen e-postkonto er tilkoblet ennå.",
+      "connect": "Koble til en konto",
+      "failed": "{count, plural, one {Én innboks kunne ikke leses.} other {# innbokser kunne ikke leses.}}",
+      "look": "Se kontoene mine",
+      "noSubject": "Intet emne"
+    },
+    "birthdays": {
+      "none": "Ingen bursdager de kommende ukene.",
+      "in": "{days, plural, =0 {I dag} =1 {I morgen} other {Om # dager}}"
+    },
+    "goals": {
+      "none": "Ingen mål på gang."
+    },
+    "month": {
+      "before": "Forrige måned",
+      "after": "Neste måned",
+      "now": "Tilbake til denne måneden",
+      "held": "noe er planlagt"
+    },
+    "weather": {
+      "today": "I dag",
+      "feels": "føles som {degrees}",
+      "wind": "Vind",
+      "rain": "Sjanse for regn",
+      "source": "Værdata fra Open-Meteo.com",
+      "sky": {
+        "clear": "Klarvær",
+        "fewClouds": "Litt skyer",
+        "clouds": "Overskyet",
+        "fog": "Tåke",
+        "drizzle": "Yr",
+        "rain": "Regn",
+        "snow": "Snø",
+        "showers": "Regnbyger",
+        "storm": "Tordenvær"
+      }
+    },
+    "countdown": {
+      "today": "I dag",
+      "left": "{days, plural, one {dag igjen} other {dager igjen}}",
+      "gone": "{days, plural, one {dag siden} other {dager siden}}"
+    },
+    "timer": {
+      "start": "Start",
+      "pause": "Pause",
+      "goOn": "Fortsett",
+      "again": "Start på nytt fra begynnelsen",
+      "over": "Tiden er ute"
+    },
+    "image": {
+      "gone": "Dette bildet finnes ikke lenger i filene dine."
+    },
+    "spending": {
+      "month": "Denne måneden, {today} av den i dag",
+      "of": "{spent} av {limit}",
+      "periods": {
+        "day": "Dagens grense",
+        "week": "Ukens grense",
+        "month": "Månedens grense"
+      }
+    },
+    "health": {
+      "notYet": "Ingen telefon sender helsedataene dine ennå.",
+      "connect": "Se hvordan",
+      "today": "I dag"
+    },
+    "bank": {
+      "notYet": "Ingen bankkonto er tilkoblet ennå.",
+      "connect": "Koble til en bank",
+      "unknown": "Ukjent"
+    }
   }
 }

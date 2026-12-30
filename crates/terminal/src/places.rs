@@ -70,6 +70,8 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/tasks/calendar", Command("tasks")),
     ("/tasks/goals", Command("goals")),
     ("/tasks/{id}", Command("tasks done <task>")),
+    ("/pages", Command("pages")),
+    ("/pages/{id}", Command("pages show <page>")),
     ("/tables", Command("tables")),
     ("/tables/{id}", Command("tables show <table>")),
     (

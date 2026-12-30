@@ -371,5 +371,9 @@
   "created_a_contact_card": "Tarjeta de contacto creada.",
   "changed_a_contact_card": "Tarjeta de contacto cambiada.",
   "removed_the_instructions_of": "Se eliminaron las instrucciones de «{title}».",
-  "wrote_the_instructions_of": "Se escribieron las instrucciones de «{title}»."
+  "wrote_the_instructions_of": "Se escribieron las instrucciones de «{title}».",
+  "looked_at_the_page": "Se consultó la página «{page}».",
+  "looked_at_page_s": "Se consultaron {n} página(s).",
+  "made_the_page": "Se creó la página «{page}».",
+  "changed_the_page": "Se modificó la página «{page}»."
 }

@@ -371,5 +371,9 @@
   "created_a_contact_card": "Created a contact card.",
   "changed_a_contact_card": "Changed a contact card.",
   "removed_the_instructions_of": "Removed the instructions of “{title}”.",
-  "wrote_the_instructions_of": "Wrote the instructions of “{title}”."
+  "wrote_the_instructions_of": "Wrote the instructions of “{title}”.",
+  "looked_at_the_page": "Looked at the page “{page}”.",
+  "looked_at_page_s": "Looked at {n} page(s).",
+  "made_the_page": "Made the page “{page}”.",
+  "changed_the_page": "Changed the page “{page}”."
 }

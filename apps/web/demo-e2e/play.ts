@@ -20,8 +20,8 @@ export async function open(page: Page) {
   await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
 }
 
-/** Opens the demo, where every request goes as `events` say, and sends one. `me` is added to what it knows of the account. */
-export async function ask(
+/** From now on, every request of the demo goes as `events` say. `me` is added to what it knows of the account. */
+export async function goesAs(
   page: Page,
   events: Event[],
   theme?: "dark" | "light",
@@ -49,6 +49,15 @@ export async function ask(
     data.runs[0]!.request = request;
     await route.fulfill({ response, json: data });
   });
+}
+
+/** Opens the demo, where every request goes as `events` say, and sends one. */
+export async function ask(
+  page: Page,
+  ...how: [events: Event[], theme?: "dark" | "light", request?: string, me?: Record<string, unknown>]
+) {
+  await goesAs(page, ...how);
+  const request = how[2] ?? REQUEST;
   await open(page);
   await page.getByRole("textbox", { name: "Message Bragnan" }).fill(request);
   await page.getByRole("button", { name: "Send", exact: true }).click();

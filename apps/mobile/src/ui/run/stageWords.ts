@@ -34,6 +34,7 @@ export const SUBJECTS: Record<Subject, IconName> = {
   memory: "memory",
   tasks: "tasks",
   tables: "table",
+  pages: "pages",
   calendar: "calendar",
   mail: "mail",
   files: "file",

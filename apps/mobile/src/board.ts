@@ -85,6 +85,7 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   comments: [["file"]],
   guidance: [["guidance"]],
   files: [["files"]],
+  pages: [["pages"]],
 };
 
 /**

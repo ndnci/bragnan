@@ -1,0 +1,119 @@
+"use client";
+
+import { useComputedColorScheme } from "@mantine/core";
+import {
+  IconAlarm,
+  IconApps,
+  IconBell,
+  IconBuildingBank,
+  IconCake,
+  IconCalendar,
+  IconCalendarMonth,
+  IconChecklist,
+  IconClock,
+  IconCoins,
+  IconFiles,
+  IconHeartbeat,
+  IconHistory,
+  IconHourglass,
+  IconLayoutDashboard,
+  IconLink,
+  IconMail,
+  IconMessageQuestion,
+  IconNote,
+  IconPhoto,
+  IconPuzzle,
+  IconRepeat,
+  IconSparkles,
+  IconStopwatch,
+  IconSun,
+  IconTable,
+  IconTargetArrow,
+  type Icon,
+} from "@tabler/icons-react";
+import { useLocale, useTranslations } from "next-intl";
+import type { CSSProperties } from "react";
+import { ACCENTS, accentOn } from "@bragnan/client/accents";
+import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
+import { useApps } from "@/lib/api";
+import type { Page, PageTile } from "@/lib/pages";
+import { useTables } from "@/lib/tables";
+import { SYMBOLS } from "@/lib/workspaces";
+import { localized } from "../panels/apps/text";
+
+export const TILE_ICONS: Record<TileKind, Icon> = {
+  answer: IconSparkles,
+  note: IconNote,
+  table: IconTable,
+  app: IconApps,
+  agenda: IconCalendar,
+  tasks: IconChecklist,
+  inbox: IconBell,
+  automations: IconRepeat,
+  clock: IconClock,
+  ask: IconMessageQuestion,
+  requests: IconHistory,
+  files: IconFiles,
+  mail: IconMail,
+  reminders: IconAlarm,
+  birthdays: IconCake,
+  goals: IconTargetArrow,
+  month: IconCalendarMonth,
+  weather: IconSun,
+  links: IconLink,
+  countdown: IconHourglass,
+  timer: IconStopwatch,
+  image: IconPhoto,
+  spending: IconCoins,
+  health: IconHeartbeat,
+  bank: IconBuildingBank,
+};
+export const iconOf = (kind: string): Icon => (isTileKind(kind) ? TILE_ICONS[kind] : IconPuzzle);
+
+/** What is inside takes the colour that was chosen for it; without one, that of what is around. */
+export function useTone() {
+  const theme = useComputedColorScheme("dark");
+  return (colour: string | null | undefined): CSSProperties | undefined => {
+    const accent = ACCENTS.find((a) => a.id === colour);
+    return accent && ({ "--accent": accentOn(accent, theme) } as CSSProperties);
+  };
+}
+
+/** The mark of a page: its symbol, in its colour. */
+export function PageMark({ page, size = 36 }: { page: Pick<Page, "icon" | "colour">; size?: number }) {
+  const Glyph = (page.icon && SYMBOLS[page.icon]) || IconLayoutDashboard;
+  const tone = useTone();
+  return (
+    <span
+      className="grid shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-accent"
+      style={{ width: size, height: size, ...tone(page.colour) }}
+      aria-hidden="true"
+    >
+      <Glyph size={size * 0.52} stroke={1.6} />
+    </span>
+  );
+}
+
+/** What a tile is called: by the person, or by what it shows. */
+export function useTileName() {
+  const t = useTranslations("pages.kinds");
+  const locale = useLocale();
+  const tables = useTables().data;
+  const apps = useApps().data?.apps;
+  return (tile: Pick<PageTile, "kind" | "title" | "config">): string => {
+    if (tile.title) return tile.title;
+    if (!isTileKind(tile.kind)) return t("unknown.name");
+    const config = configOf(tile.config);
+    const table = tables?.find((x) => x.id === config.table_id);
+    if (table) return table.name;
+    const app = apps?.find((x) => x.app_id === config.app);
+    if (app) return localized(app.name, locale);
+    if (tile.kind === "note" || tile.kind === "answer") {
+      const words = firstWords(config.text ?? "", 40);
+      if (words) return words;
+    }
+    if (config.place) return config.place;
+    if (config.zone) return config.zone.split("/").at(-1)!.replaceAll("_", " ");
+    return t(`${tile.kind}.name`);
+  };
+}

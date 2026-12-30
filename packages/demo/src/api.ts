@@ -5,6 +5,7 @@
 // someone sends in the chat replays a recorded run when its text matches one, and otherwise says
 // it is a demo.
 
+import { around } from "./around";
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
@@ -12,6 +13,8 @@ import { EFFECTS, REFUSED, saveText } from "./effects";
 import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
+import { DemoLife } from "./life";
+import { DemoPages, Refused } from "./pages";
 import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
@@ -25,6 +28,7 @@ const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
+const PAGES = "/api/v1/pages";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
@@ -124,6 +128,15 @@ function problem(status: number, title: string, code: string): Response {
   });
 }
 
+/** A field the server would refuse. */
+function refused({ field, code }: Refused): Response {
+  const status = code === "changed" ? 409 : 422;
+  return new Response(
+    JSON.stringify({ title: "Not accepted.", status, code: "validation", fields: [{ field, code }] }),
+    { status, headers: { "content-type": "application/problem+json" } },
+  );
+}
+
 function parse(text: string | null): unknown {
   if (!text) return {};
   try {
@@ -176,6 +189,8 @@ export class DemoApi {
   private readonly listeners = new Set<(e: DemoEvent) => void>();
   private readonly board: DemoBoard;
   private readonly tables: DemoTables;
+  private readonly pages: DemoPages;
+  private readonly life: DemoLife;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -187,6 +202,7 @@ export class DemoApi {
     private readonly options: DemoOptions,
   ) {
     const days = daysSince(recordedAt, options.now ?? Date.now());
+    const passed = ((options.now ?? Date.now()) - Date.parse(recordedAt)) / 86_400_000;
     this.now = () => options.now ?? Date.now();
     this.uuid = options.uuid ?? (() => crypto.randomUUID());
     this.contract = new Contract(options.contract);
@@ -195,7 +211,7 @@ export class DemoApi {
     this.entries = this.state.entries;
     for (const [k, r] of Object.entries(account.responses)) {
       const isJson = r.type.endsWith("json");
-      const body = isJson ? shiftDates(parse(r.body), days) : r.body;
+      const body = isJson ? shiftDates(parse(r.body), days, passed) : r.body;
       this.entries.set(shiftKey(k, days), { status: r.status, type: r.type, body });
     }
     const me = this.state.object("/api/v1/me");
@@ -217,9 +233,12 @@ export class DemoApi {
     }
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
     this.tables = new DemoTables(this.state);
+    this.pages = new DemoPages(this.state);
+    this.life = new DemoLife(this.state);
     if (options.cards) {
       this.deal();
-      this.tables.fill();
+      this.life.fill();
+      this.pages.fill(this.tables.fill());
     }
   }
 
@@ -260,6 +279,7 @@ export class DemoApi {
     const input = parse(body);
     if (path === TABLES || path.startsWith(`${TABLES}/`))
       return this.table(m, url, isItem(input) ? input : {});
+    if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
     if (m === "POST" && path === "/api/v1/auth/logout") {
       this.signedIn = false;
@@ -316,6 +336,14 @@ export class DemoApi {
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
+  private page(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.pages.answer(method, url, input);
+    if (answer instanceof Refused) return refused(answer);
+    if (answer === undefined || !op) return problem(404, "No such page.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
   private read(url: URL): Response {
     const path = url.pathname;
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
@@ -340,6 +368,8 @@ export class DemoApi {
       const found = url.searchParams.has("before") ? [] : this.board.search(url.searchParams.get("q"), shown);
       return json(200, this.inWords(found));
     }
+    const widget = this.life.answer(url) ?? around(url, this.state, this.now());
+    if (widget !== undefined) return json(200, this.inWords(widget));
     const compared = COMPARE.exec(path)?.[1];
     if (compared) return json(200, this.compared(compared));
     const topic = TOPIC.exec(path)?.[1];
@@ -373,9 +403,7 @@ export class DemoApi {
       });
     }
     const body = this.inWords(entry.body);
-    // The recent ones have an order of their own.
-    if (path === FILES && isItem(body) && url.searchParams.get("recent") !== "true")
-      for (const list of [body.folders, body.files]) sortByName(list);
+    if (path === FILES && isItem(body)) for (const list of [body.folders, body.files]) sortByName(list);
     return new Response(JSON.stringify(body), {
       status: entry.status,
       headers: { "content-type": entry.type },
