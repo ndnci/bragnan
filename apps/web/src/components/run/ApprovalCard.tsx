@@ -6,6 +6,7 @@ import {
   IconBrowser,
   IconCheck,
   IconClock,
+  IconClockPlay,
   IconInfinity,
   IconMessageCheck,
   IconRepeat,
@@ -178,18 +179,32 @@ function ActionCard({
           data-testid="approval-automation"
         >
           <p className="m-0 text-[11px] [overflow-wrap:anywhere]">{t("from", { name: first.automation })}</p>
-          <Explained info={t("everyRunAbout", { action })}>
-            <Button
-              size="compact-xs"
-              radius="xl"
-              variant="light"
-              leftSection={<IconRepeat size={14} aria-hidden="true" />}
-              disabled={decide.isPending}
-              onClick={() => answer(true, "automation")}
-            >
-              {t("everyRun")}
-            </Button>
-          </Explained>
+          <div className="flex flex-wrap gap-1.5">
+            <Explained info={t("everyRunAbout", { action })}>
+              <Button
+                size="compact-xs"
+                radius="xl"
+                variant="light"
+                leftSection={<IconRepeat size={14} aria-hidden="true" />}
+                disabled={decide.isPending}
+                onClick={() => answer(true, "automation")}
+              >
+                {t("everyRun")}
+              </Button>
+            </Explained>
+            <Explained info={t("everyAutomationAbout", { action })}>
+              <Button
+                size="compact-xs"
+                radius="xl"
+                variant="light"
+                leftSection={<IconClockPlay size={14} aria-hidden="true" />}
+                disabled={decide.isPending}
+                onClick={() => answer(true, "automations")}
+              >
+                {t("everyAutomation")}
+              </Button>
+            </Explained>
+          </div>
         </div>
       )}
       {handover && (
@@ -289,8 +304,12 @@ const LONGER = [
   { value: "request", icon: IconMessageCheck },
   { value: "hour", icon: IconClock },
   { value: "automation", icon: IconRepeat },
+  { value: "automations", icon: IconClockPlay },
   { value: "always", icon: IconInfinity },
 ] as const;
+
+/** Where an answer counts when an automation asks: its runs, or those of every automation. */
+const inRuns = (value: string) => value === "automation" || value === "automations";
 
 /** What a longer answer covers: this action, its connected service, or everything. */
 type Covers = "action" | "service" | "everything";
@@ -318,8 +337,13 @@ function Longer({
   const t = useTranslations("run.approval.longer");
   type For = Exclude<Remember, "once">;
   type Way = Remember | `${Exclude<Covers, "action">}.${For}`;
-  const ways = LONGER.filter(({ value }) => automation || value !== "automation");
-  const where = automation ? t("automationAbout", { name: automation }) : undefined;
+  const ways = LONGER.filter(({ value }) => automation || !inRuns(value));
+  const where = (value: string) =>
+    value === "automations"
+      ? t("automationsAbout")
+      : value === "automation" && automation
+        ? t("automationAbout", { name: automation })
+        : undefined;
   return (
     <AnswerMenu<Way>
       label={t("label")}
@@ -347,7 +371,7 @@ function Longer({
             value,
             icon,
             name: t(value),
-            about: value === "always" ? t("alwaysAbout") : value === "automation" ? where : undefined,
+            about: value === "always" ? t("alwaysAbout") : where(value),
           })),
         },
         ...(service
@@ -356,7 +380,7 @@ function Longer({
                 title: t("everything", { service: service.name }),
                 about: t("everythingAbout", { service: service.name }),
                 answers: ways
-                  .filter(({ value }) => value !== "automation" || service.always)
+                  .filter(({ value }) => !inRuns(value) || service.always)
                   .map(({ value, icon }) => ({
                     value: `service.${value}` as const,
                     icon,
@@ -366,9 +390,7 @@ function Longer({
                         ? t(service.always ? "everythingAlways" : "everythingDestroys", {
                             service: service.name,
                           })
-                        : value === "automation"
-                          ? where
-                          : undefined,
+                        : where(value),
                     disabled: value === "always" && !service.always,
                   })),
               },

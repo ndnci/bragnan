@@ -6,7 +6,8 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### What waits for you
+- **Allow in all my automations**: allow an action in every automation, those to come included. In your own requests, Bragnan still asks.
 
 ## 0.29.0 — 2026-12-30
 

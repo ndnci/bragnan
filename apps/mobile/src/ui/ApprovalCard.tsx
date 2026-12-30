@@ -86,8 +86,12 @@ const LONGER = [
   { value: "request", icon: "untilDone" },
   { value: "hour", icon: "clock" },
   { value: "automation", icon: "repeat" },
+  { value: "automations", icon: "automations" },
   { value: "always", icon: "always" },
 ] as const;
+
+/** Where an answer counts when an automation asks: its runs, or those of every automation. */
+const inRuns = (value: string) => value === "automation" || value === "automations";
 
 type Longer = (typeof LONGER)[number]["value"];
 /** What a longer answer covers: this action, everything of its connected service (ADR-0225), or everything. */
@@ -178,8 +182,13 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
   /** A critical action of a connected service can be allowed for longer (ADR-0225); one of Bragnan cannot. */
   const everyTime = a.risk === "critical" && !a.canRemember;
   const service = about === "sameAction" ? a.service : null;
-  const ways = LONGER.filter(({ value }) => a.automation || value !== "automation");
-  const where = a.automation ? tl("automationAbout", { name: a.automation }) : undefined;
+  const ways = LONGER.filter(({ value }) => a.automation || !inRuns(value));
+  const where = (value: string) =>
+    value === "automations"
+      ? tl("automationsAbout")
+      : value === "automation" && a.automation
+        ? tl("automationAbout", { name: a.automation })
+        : undefined;
   return (
     <Card>
       <Heading
@@ -216,6 +225,15 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
             accessibilityHint={t("everyRunAbout", { action })}
             disabled={!!busy}
             onPress={() => void decide(true, "automation")}
+          />
+          <Button
+            kind="light"
+            small
+            icon="automations"
+            label={t("everyAutomation")}
+            accessibilityHint={t("everyAutomationAbout", { action })}
+            disabled={!!busy}
+            onPress={() => void decide(true, "automations")}
           />
         </>
       )}
@@ -271,8 +289,7 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                     value,
                     icon,
                     name: tl(value),
-                    about:
-                      value === "always" ? tl("alwaysAbout") : value === "automation" ? where : undefined,
+                    about: value === "always" ? tl("alwaysAbout") : where(value),
                   })),
                 },
                 ...(service
@@ -281,7 +298,7 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                         title: tl("everything", { service: service.name }),
                         about: tl("everythingAbout", { service: service.name }),
                         answers: ways
-                          .filter(({ value }) => value !== "automation" || service.always)
+                          .filter(({ value }) => !inRuns(value) || service.always)
                           .map(({ value, icon }) => ({
                             value: `service.${value}` as const,
                             icon,
@@ -291,9 +308,7 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                                 ? tl(service.always ? "everythingAlways" : "everythingDestroys", {
                                     service: service.name,
                                   })
-                                : value === "automation"
-                                  ? where
-                                  : undefined,
+                                : where(value),
                             disabled: value === "always" && !service.always,
                           })),
                       },

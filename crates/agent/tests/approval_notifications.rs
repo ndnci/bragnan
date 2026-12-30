@@ -190,4 +190,32 @@ async fn what_an_automation_asks_can_be_allowed_in_all_its_runs() {
     tx.commit().await.unwrap();
     let last = automation_run(&db, me, Some(mentions), ask).await;
     assert_eq!(run_status(&db, last).await, "waiting_user");
+
+    // Allowed in every automation: what the others wait for is settled too, and the person's own requests still ask.
+    assert!(
+        approvals::decide(&db, me, a.id, true, Remember::Automations, Some(&def))
+            .await
+            .is_err(),
+        "no automation asks"
+    );
+    let mut tx = db.scoped(me).await.unwrap();
+    let asked = approvals::list_pending(&mut tx).await.unwrap();
+    drop(tx);
+    let a = asked.iter().find(|a| a.run_id == last).unwrap();
+    approvals::decide(&db, me, a.id, true, Remember::Automations, Some(&def))
+        .await
+        .unwrap();
+    let mut tx = db.scoped(me).await.unwrap();
+    let left = approvals::list_pending(&mut tx).await.unwrap();
+    let given = grants::lasting(&mut tx).await.unwrap();
+    drop(tx);
+    assert_eq!(left.iter().map(|a| a.run_id).collect::<Vec<_>>(), [mine]);
+    assert_eq!(given.len(), 1);
+    assert!(given[0].automations && given[0].automation.is_none() && given[0].expires_at.is_none());
+    for automation in [mentions, report] {
+        let after = automation_run(&db, me, Some(automation), ask).await;
+        assert_eq!(run_status(&db, after).await, "succeeded");
+    }
+    let own = automation_run(&db, me, None, ask).await;
+    assert_eq!(run_status(&db, own).await, "waiting_user");
 }
