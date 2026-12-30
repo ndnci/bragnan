@@ -137,13 +137,13 @@ export function Asked({
   return (
     <>
       {handedBy && <HandedBy by={handedBy} />}
-      <View style={styles.sent}>
+      <View style={[styles.sent, (versions?.all.length ?? 0) > 1 && styles.sentOver]}>
         <View style={styles.under}>
           {versions && <MessageVersions id={id} {...versions} />}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tm("options")}
-            hitSlop={4}
+            hitSlop={6}
             onPress={() => setMenu(true)}
             style={({ pressed }) => [styles.options, { opacity: pressed ? 0.5 : 1 }]}
           >
@@ -247,10 +247,11 @@ export function Said({
 
 const styles = StyleSheet.create({
   bubble: { borderRadius: 20, paddingHorizontal: 14 },
-  // The menu is under the message: beside it, it would take the width of the words.
-  sent: { flexDirection: "column-reverse", alignItems: "flex-end", alignSelf: "flex-end", maxWidth: "96%" },
+  sent: { flexDirection: "row", alignItems: "center", alignSelf: "flex-end", maxWidth: "100%" },
+  // The way to its other versions is under the message: beside it, it would take the width of the words.
+  sentOver: { flexDirection: "column-reverse", alignItems: "flex-end" },
   under: { flexDirection: "row", alignItems: "center" },
-  options: { width: 40, height: 30, alignItems: "center", justifyContent: "center" },
+  options: { width: 32, height: 32, alignItems: "center", justifyContent: "center" },
   asked: { flexShrink: 1, marginEnd: OUT, paddingVertical: 9 },
   edited: { outlineWidth: 2, outlineStyle: "solid", outlineOffset: 2 },
   question: { fontSize: 16, lineHeight: 22 },

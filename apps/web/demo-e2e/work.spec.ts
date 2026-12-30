@@ -119,3 +119,28 @@ test("what it asks on the way has its room under the header", async ({ page }) =
     .toBeGreaterThanOrEqual(bar.y + bar.height);
   await page.screenshot({ path: "demo-e2e/.results/asks-while-it-works.png" });
 });
+
+test("on a phone it folds as soon as the answer is written, unless the person opens it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ask(page, [...WORK, ["message.delta", { text: ANSWER }]]);
+  const work = page.getByTestId("work-log");
+  await expect(page.getByTestId("answer-card")).toContainText(ANSWER);
+  // It still works: only its answer has the room.
+  const head = work.getByRole("button", { name: /^Work(ing|ed) for/ });
+  await expect(head).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByTestId("answer-card")).toBeInViewport({ ratio: 0.9 });
+  await head.click();
+  await expect(work.getByRole("listitem")).toHaveCount(6);
+});
+
+test("in a thread too, its answer is on screen while it is written", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ask(page, [...WORK, ["message.delta", { text: ANSWER }]], undefined, undefined, {
+    preferences: { layout_phone: "presence-thread" },
+  });
+  await expect(page.getByTestId("thread")).toBeVisible();
+  await expect(
+    page.getByTestId("work-log").getByRole("button", { name: /^Work(ing|ed) for/ }),
+  ).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(ANSWER)).toBeInViewport({ ratio: 1 });
+});

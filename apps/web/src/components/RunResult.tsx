@@ -74,7 +74,6 @@ export function RunResult({
   thread = false,
   under,
   low = false,
-  stepsAt,
   flat = false,
   bare = false,
 }: {
@@ -111,8 +110,6 @@ export function RunResult({
   under?: HTMLElement | null;
   /** Not beside the sphere, whatever the width of the screen: there is none, or not the room. */
   low?: boolean;
-  /** Where its steps go, when that is not above the answer. */
-  stepsAt?: HTMLElement | null;
   /** What it is doing is shown as a still picture in the page: no sphere projects it. */
   flat?: boolean;
   /** There is no sphere beside what is said of it. */
@@ -340,10 +337,11 @@ export function RunResult({
         )}
         {flat && projected}
         {reading && !full && <Waiting />}
-        {!reading && !(done && answered) && (stepsAt ? createPortal(ongoing, stepsAt) : ongoing)}
+        {!reading && !(done && answered) && ongoing}
         {!reading && !full && (
           <>
-            <WorkLog view={view} />
+            {/* On a phone and in a thread, what is written is what is read. */}
+            <WorkLog view={view} folded={answered && (thread || aside)} />
             <Checked check={check} done={done} />
           </>
         )}
