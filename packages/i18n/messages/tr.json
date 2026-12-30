@@ -2237,7 +2237,9 @@
       "browser_no_room": "Bu sunucuda bu dosya için yer kalmadı. Biraz alan boşaltın, ardından tekrar deneyin.",
       "browser_over": "Sayfa artık dosya istemiyor. Düğmesine yeniden basın.",
       "not_of_the_space": "Bu alanın dosyalarını seçin: tüm üyeleri onları açabilmelidir.",
-      "not_here": "Paylaşılan bir alanın kendi modeli yoktur."
+      "not_here": "Paylaşılan bir alanın kendi modeli yoktur.",
+      "sign_in": "Bu hizmet, asistanınız onu kullanmadan önce kendi sayfasında oturum açmanızı ister.",
+      "authorize_url": "Oturum açma sayfasının adresini girin (https://)."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."

@@ -2237,7 +2237,9 @@
       "browser_no_room": "Este servidor no tiene espacio libre para este archivo. Libera algo de espacio y vuelve a intentarlo.",
       "browser_over": "La página ya no pide un archivo. Pulsa su botón de nuevo.",
       "not_of_the_space": "Elige archivos de este espacio: todos sus miembros deben poder abrirlos.",
-      "not_here": "Un espacio compartido no tiene modelo propio."
+      "not_here": "Un espacio compartido no tiene modelo propio.",
+      "sign_in": "Este servicio te pide que inicies sesión en su página antes de que tu asistente pueda usarlo.",
+      "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://)."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."

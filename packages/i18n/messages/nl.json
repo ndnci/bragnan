@@ -2237,7 +2237,9 @@
       "browser_no_room": "Deze server heeft geen ruimte meer voor dit bestand. Maak wat ruimte vrij en probeer het opnieuw.",
       "browser_over": "De pagina vraagt niet langer om een bestand. Druk opnieuw op de knop.",
       "not_of_the_space": "Kies bestanden van deze ruimte: alle leden moeten ze kunnen openen.",
-      "not_here": "Een gedeelde ruimte heeft geen eigen model."
+      "not_here": "Een gedeelde ruimte heeft geen eigen model.",
+      "sign_in": "Deze dienst wil dat je op zijn eigen pagina inlogt voordat je assistent hem kan gebruiken.",
+      "authorize_url": "Voer het adres van de inlogpagina in (https://)."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."

@@ -2237,7 +2237,9 @@
       "browser_no_room": "Questo server non ha più spazio per questo file. Libera un po' di spazio, poi riprova.",
       "browser_over": "La pagina non chiede più un file. Premi di nuovo il suo pulsante.",
       "not_of_the_space": "Scegli file di questo spazio: tutti i suoi membri devono poterli aprire.",
-      "not_here": "Uno spazio condiviso non ha un modello proprio."
+      "not_here": "Uno spazio condiviso non ha un modello proprio.",
+      "sign_in": "Questo servizio ti chiede di accedere sulla sua pagina prima che il tuo assistente possa usarlo.",
+      "authorize_url": "Inserisci l'indirizzo della pagina di accesso (https://)."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."

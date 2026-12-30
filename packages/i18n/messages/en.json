@@ -2237,7 +2237,9 @@
       "browser_no_room": "This server has no room left for this file. Free some space, then try again.",
       "browser_over": "The page no longer asks for a file. Press its button again.",
       "not_of_the_space": "Choose files of this space: its members must all be able to open them.",
-      "not_here": "A shared space has no model of its own."
+      "not_here": "A shared space has no model of its own.",
+      "sign_in": "This service wants you to sign in on its own page before your assistant can use it.",
+      "authorize_url": "Enter the address of the sign-in page (https://)."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."

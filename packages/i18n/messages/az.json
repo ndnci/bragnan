@@ -2237,7 +2237,9 @@
       "browser_no_room": "Bu serverdə bu fayl üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
       "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın.",
       "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
-      "not_here": "Paylaşılan məkanın öz modeli yoxdur."
+      "not_here": "Paylaşılan məkanın öz modeli yoxdur.",
+      "sign_in": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
+      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://)."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."

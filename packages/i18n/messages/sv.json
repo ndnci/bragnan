@@ -2237,7 +2237,9 @@
       "browser_no_room": "Den här servern har inte plats kvar för den här filen. Frigör lite utrymme och försök sedan igen.",
       "browser_over": "Sidan ber inte längre om en fil. Tryck på dess knapp igen.",
       "not_of_the_space": "Välj filer från detta utrymme: alla dess medlemmar måste kunna öppna dem.",
-      "not_here": "Ett delat utrymme har ingen egen modell."
+      "not_here": "Ett delat utrymme har ingen egen modell.",
+      "sign_in": "Den här tjänsten vill att du loggar in på dess egen sida innan din assistent kan använda den.",
+      "authorize_url": "Ange adressen till inloggningssidan (https://)."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."

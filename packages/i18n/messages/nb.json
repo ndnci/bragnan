@@ -2237,7 +2237,9 @@
       "browser_no_room": "Denne serveren har ikke plass til denne filen. Frigjør litt plass, og prøv igjen.",
       "browser_over": "Siden ber ikke lenger om en fil. Trykk på knappen igjen.",
       "not_of_the_space": "Velg filer fra dette området: alle medlemmene må kunne åpne dem.",
-      "not_here": "Et delt område har ingen egen modell."
+      "not_here": "Et delt område har ingen egen modell.",
+      "sign_in": "Denne tjenesten vil at du logger inn på dens egen side før assistenten din kan bruke den.",
+      "authorize_url": "Skriv inn adressen til innloggingssiden (https://)."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."

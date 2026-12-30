@@ -2237,7 +2237,9 @@
       "browser_no_room": "Auf diesem Server ist kein Platz mehr für diese Datei. Gib etwas Speicherplatz frei und versuche es dann erneut.",
       "browser_over": "Die Seite fragt nicht mehr nach einer Datei. Drücke erneut auf ihre Schaltfläche.",
       "not_of_the_space": "Wähle Dateien dieses Bereichs: Alle seine Mitglieder müssen sie öffnen können.",
-      "not_here": "Ein gemeinsamer Bereich hat kein eigenes Modell."
+      "not_here": "Ein gemeinsamer Bereich hat kein eigenes Modell.",
+      "sign_in": "Dieser Dienst verlangt, dass du dich auf seiner Seite anmeldest, bevor dein Assistent ihn nutzen kann.",
+      "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://)."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."

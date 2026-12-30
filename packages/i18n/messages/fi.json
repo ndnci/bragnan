@@ -2237,7 +2237,9 @@
       "browser_no_room": "Tällä palvelimella ei ole tilaa tälle tiedostolle. Vapauta tilaa ja yritä sitten uudelleen.",
       "browser_over": "Sivu ei enää pyydä tiedostoa. Paina sen painiketta uudelleen.",
       "not_of_the_space": "Valitse tämän tilan tiedostoja: kaikkien sen jäsenten on voitava avata ne.",
-      "not_here": "Jaetulla tilalla ei ole omaa mallia."
+      "not_here": "Jaetulla tilalla ei ole omaa mallia.",
+      "sign_in": "Tämä palvelu vaatii sinua kirjautumaan omalla sivullaan, ennen kuin avustajasi voi käyttää sitä.",
+      "authorize_url": "Anna kirjautumissivun osoite (https://)."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."

@@ -2237,7 +2237,9 @@
       "browser_no_room": "Denne server har ikke mere plads til denne fil. Frigør noget plads, og prøv så igen.",
       "browser_over": "Siden beder ikke længere om en fil. Tryk på dens knap igen.",
       "not_of_the_space": "Vælg filer fra dette rum: alle dets medlemmer skal kunne åbne dem.",
-      "not_here": "Et delt rum har ingen egen model."
+      "not_here": "Et delt rum har ingen egen model.",
+      "sign_in": "Denne tjeneste vil have, at du logger ind på dens egen side, før din assistent kan bruge den.",
+      "authorize_url": "Indtast adressen på loginsiden (https://)."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
