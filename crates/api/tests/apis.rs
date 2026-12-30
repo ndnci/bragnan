@@ -685,6 +685,27 @@ async fn a_header_takes_its_value_from_the_vault() {
         .unwrap();
     assert!(!kept.contains(testing::APP_KEY), "{kept}");
 
+    // The same key can be one of the fields a person added to an item.
+    let body = json!({ "kind": "api_key", "name": "Both", "fields": { "key": "nk-other-key" },
+                       "extra": [{ "label": "App key", "value": testing::APP_KEY }] });
+    let (s, both) = i.ask("POST", "/api/v1/vault/items", body).await;
+    assert_eq!(s, StatusCode::CREATED, "{both}");
+    let named = |field: &Value| {
+        let mut setup = setup(&both, "App ");
+        setup["secret_headers"]["X-App-Key"]["field"] = field.clone();
+        json!({ "name": "One item", "setup": setup, "key": { "secret": KEY } })
+    };
+    let (s, v2) = i
+        .ask("POST", "/api/v1/apis", named(&both["extra"][0]["id"]))
+        .await;
+    assert_eq!(
+        (s, v2["status"].as_str()),
+        (StatusCode::CREATED, Some("ok")),
+        "{v2}"
+    );
+    let (_, v2) = i.ask("POST", "/api/v1/apis", named(&json!("gone"))).await;
+    assert_eq!(refused(&v2), ("headers", "no_key"), "{v2}");
+
     // The item says what would stop without it, and the connection says when it is gone.
     let mut tx = i.db.scoped(i.scope().await).await.unwrap();
     let id = app["id"].as_str().unwrap().parse().unwrap();

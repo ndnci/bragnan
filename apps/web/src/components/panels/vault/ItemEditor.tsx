@@ -20,6 +20,8 @@ import { generatePassword } from "@/lib/password";
 import { DisabledReason } from "../../Explain";
 import { useCurrentWorkspace, useWorkspaceLabel } from "../../WorkspaceIcon";
 import { useNotify } from "../ui";
+import { extraRows, extraToSend, sameExtra, writtenRows } from "@/lib/vaultExtra";
+import { ExtraFields } from "./ExtraFields";
 import { vaultKinds } from "./kinds";
 import { DateField } from "../../DateField";
 import { Select } from "../../Select";
@@ -33,13 +35,16 @@ function fromDateInput(d: string): string | null {
   return d ? new Date(`${d}T00:00:00`).toISOString() : null;
 }
 
-/** Creates an item, or edits one (secret fields left empty keep their value). */
+/** Creates an item, edits one, or makes a copy of one (what is left empty keeps its value, on the server). */
 export function ItemEditor({
   item,
+  copy = false,
   onDone,
   onCancel,
 }: {
   item?: VaultItem;
+  /** `item` is what the new one starts from. */
+  copy?: boolean;
   onDone: (id: string) => void;
   onCancel: () => void;
 }) {
@@ -49,15 +54,19 @@ export function ItemEditor({
   const me = useMe();
   const create = useCreateVaultItem();
   const update = useUpdateVaultItem();
-  const editing = item !== undefined;
+  const from = item !== undefined;
+  const editing = from && !copy;
   const [kind, setKind] = useState<VaultKind>((item?.kind as VaultKind | undefined) ?? "login");
-  const [name, setName] = useState(item?.name ?? "");
+  const [name, setName] = useState(
+    item && copy ? t("editor.copyName", { name: item.name }) : (item?.name ?? ""),
+  );
   const [url, setUrl] = useState(item?.url ?? "");
   const [workspace, setWorkspace] = useState<string | null>(null);
   const [tags, setTags] = useState<string[]>(item?.tags ?? []);
   const [expires, setExpires] = useState(toDateInput(item?.expires_at));
   const [rotate, setRotate] = useState(toDateInput(item?.rotate_after));
   const [fields, setFields] = useState<Record<string, string>>({});
+  const [extra, setExtra] = useState(() => extraRows(item?.extra ?? []));
   const [dropCode, setDropCode] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -67,21 +76,25 @@ export function ItemEditor({
   const current = useCurrentWorkspace();
   const fallback = writable.find((w) => w.id === current?.id)?.id ?? writable[0]?.id ?? null;
   const set = (k: string) => (v: string) => setFields((f) => ({ ...f, [k]: v }));
-  const keep = editing ? t("editor.keep") : undefined;
+  const keep = from ? t("editor.keep") : undefined;
   const pending = create.isPending || update.isPending;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrors({});
     const filled = Object.fromEntries(Object.entries(fields).filter(([, v]) => v.trim() !== ""));
+    // The lines nothing was written in go away, so that an error is beside the line it is about.
+    const written = writtenRows(extra);
+    setExtra(written);
+    const added = sameExtra(written, item?.extra ?? []) ? undefined : extraToSend(written);
+    const changes: Record<string, string> = { ...filled };
+    if (dropCode) changes.totp = "";
     const onError = (err: unknown) => {
       const f = fieldErrors(err, tc);
       setErrors(f);
       if (Object.keys(f).length === 0) notify.error(err);
     };
     if (editing) {
-      const changes: Record<string, string> = { ...filled };
-      if (dropCode) changes.totp = "";
       update.mutate(
         {
           id: item.id,
@@ -92,6 +105,7 @@ export function ItemEditor({
             expires_at: fromDateInput(expires),
             rotate_after: fromDateInput(rotate),
             fields: Object.keys(changes).length > 0 ? changes : undefined,
+            extra: added,
           },
         },
         { onSuccess: (i) => onDone(i.id), onError },
@@ -104,7 +118,9 @@ export function ItemEditor({
           url: kind === "login" ? url || null : null,
           workspace_id: workspace ?? fallback,
           tags,
-          fields: filled,
+          fields: changes,
+          extra: added,
+          copy_of: copy ? item?.id : undefined,
           expires_at: fromDateInput(expires),
           rotate_after: fromDateInput(rotate),
         },
@@ -154,14 +170,17 @@ export function ItemEditor({
     />
   );
 
+  const title = copy
+    ? t("editor.copy", { name: item?.name ?? "" })
+    : editing
+      ? t("editor.edit")
+      : t("editor.new");
+
   return (
-    <form
-      onSubmit={submit}
-      className="flex flex-col gap-4"
-      aria-label={editing ? t("editor.edit") : t("editor.new")}
-    >
-      <h3 className="m-0 text-[15px] font-semibold">{editing ? t("editor.edit") : t("editor.new")}</h3>
-      {!editing && (
+    <form onSubmit={submit} className="flex flex-col gap-4" aria-label={title}>
+      <h3 className="m-0 break-words text-[15px] font-semibold">{title}</h3>
+      {copy && <p className="m-0 text-xs text-muted">{t("editor.copyHelp")}</p>}
+      {!from && (
         <SegmentedControl
           size="xs"
           value={kind}
@@ -223,7 +242,7 @@ export function ItemEditor({
             <TextInput
               size="xs"
               label={t("fields.totp")}
-              description={editing && item.has_totp ? t("editor.keep") : t("editor.totpHelp")}
+              description={item?.has_totp ? keep : t("editor.totpHelp")}
               value={fields.totp ?? ""}
               onChange={(e) => set("totp")(e.currentTarget.value)}
               error={errors["fields.totp"]}
@@ -231,7 +250,7 @@ export function ItemEditor({
               disabled={dropCode}
             />
           </DisabledReason>
-          {editing && item.has_totp && (
+          {item?.has_totp && (
             <Checkbox
               className="self-end"
               size="xs"
@@ -248,7 +267,7 @@ export function ItemEditor({
           size="xs"
           label={t("fields.text")}
           description={keep}
-          required={!editing}
+          required={!from && extra.length === 0}
           autosize
           minRows={4}
           maxRows={12}
@@ -261,8 +280,8 @@ export function ItemEditor({
         <TextInput
           size="xs"
           label={t("fields.secret")}
-          description={editing ? t("editor.keep") : t("editor.totpHelp")}
-          required={!editing}
+          description={keep ?? t("editor.totpHelp")}
+          required={!from}
           value={fields.secret ?? ""}
           onChange={(e) => set("secret")(e.currentTarget.value)}
           error={errors["fields.secret"]}
@@ -310,6 +329,7 @@ export function ItemEditor({
           <p className="m-0 text-xs text-muted sm:col-span-2">{t("editor.cardHelp")}</p>
         </div>
       )}
+      <ExtraFields rows={extra} errors={errors} onChange={setExtra} />
       {kind !== "note" && notes}
 
       <div className="grid gap-3 sm:grid-cols-3">

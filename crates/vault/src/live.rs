@@ -206,17 +206,8 @@ pub async fn read(t: Target<'_>) -> Result<Parsed, Error> {
 
 /// Clears the item values read from 1Password before the memory is freed.
 fn wipe(vaults: &mut [(String, Vec<Value>)]) {
-    use zeroize::Zeroize;
-    fn clear(v: &mut Value) {
-        match v {
-            Value::String(s) => s.zeroize(),
-            Value::Array(a) => a.iter_mut().for_each(clear),
-            Value::Object(m) => m.values_mut().for_each(clear),
-            _ => {}
-        }
-    }
     for (_, items) in vaults {
-        items.iter_mut().for_each(clear);
+        items.iter_mut().for_each(crate::wipe);
     }
 }
 

@@ -16,6 +16,7 @@ pub mod broker;
 pub mod cards;
 pub mod created;
 pub mod crypto;
+pub mod extra;
 pub mod files;
 pub mod generate;
 pub mod issued;
@@ -33,3 +34,15 @@ pub mod transfer;
 pub use crypto::{Envelope, Sealed};
 pub use keyring::Keyring;
 pub use store::{NewSecret, SecretKind, SecretMeta};
+
+/// Clears every value of a JSON document before its memory is freed.
+pub(crate) fn wipe(v: &mut serde_json::Value) {
+    use serde_json::Value;
+    use zeroize::Zeroize;
+    match v {
+        Value::String(s) => s.zeroize(),
+        Value::Array(a) => a.iter_mut().for_each(wipe),
+        Value::Object(m) => m.values_mut().for_each(wipe),
+        _ => {}
+    }
+}

@@ -163,6 +163,11 @@ impl Resolved {
             .flatten()
     }
 
+    /// What a field the person named holds (ADR-0273): `which` is its id, or its name.
+    pub fn extra(&self, which: &str) -> Option<&str> {
+        crate::extra::value(&self.fields, which)
+    }
+
     /// Every value of the secret, longest first, to redact from what a tool returns.
     pub fn values(&self) -> Vec<&str> {
         let mut v: Vec<&str> = self
@@ -170,6 +175,7 @@ impl Resolved {
             .iter()
             .filter(|(k, _)| k.as_str() != "notes")
             .filter_map(|(_, v)| v.as_str())
+            .chain(crate::extra::pairs(&self.fields).map(|(_, v)| v))
             .filter(|s| s.len() >= 4)
             .collect();
         v.sort_by_key(|s| std::cmp::Reverse(s.len()));
@@ -179,12 +185,7 @@ impl Resolved {
 
 impl Drop for Resolved {
     fn drop(&mut self) {
-        use zeroize::Zeroize;
-        for (_, v) in self.fields.iter_mut() {
-            if let Value::String(s) = v {
-                s.zeroize();
-            }
-        }
+        self.fields.values_mut().for_each(crate::wipe);
     }
 }
 

@@ -6226,6 +6226,9 @@
     "editor": {
       "new": "Neuer Eintrag",
       "edit": "Eintrag bearbeiten",
+      "copy": "Neuer Eintrag aus „{name}“",
+      "copyName": "{name} (Kopie)",
+      "copyHelp": "Was du leer lässt, wird vom Original übernommen. Erst beim Speichern wird etwas angelegt.",
       "kind": "Art",
       "workspace": "Arbeitsbereich",
       "workspaceHelp": "Einträge können mit Mitgliedern ihres Arbeitsbereichs geteilt werden.",
@@ -6238,6 +6241,13 @@
       "cardHelp": "Der Assistent sieht diese Karte nie: Er füllt damit einen Bezahlvorgang aus und bezahlt nur, wenn du zustimmst oder eine Kaufregel es erlaubt. Eine virtuelle Karte mit Ausgabelimit, die viele Banken anbieten, ist die sicherste Wahl.",
       "codeDropping": "Entferne den Haken bei „Einmalcode entfernen“, um einen neuen einzugeben."
     },
+    "extra": {
+      "title": "Weitere Felder",
+      "intro": "Was sonst zu diesem Eintrag gehört, unter dem Namen, den du ihm gibst: ein Client-Geheimnis, eine Kundennummer. Der Wert ist verschlüsselt; der Name ist sichtbar, ohne den Eintrag zu öffnen.",
+      "value": "Wert",
+      "add": "Feld hinzufügen",
+      "remove": "Dieses Feld entfernen"
+    },
     "show": "Anzeigen",
     "hide": "Verbergen",
     "hidesSoon": "In {$secretSeconds} Sekunden wieder verborgen.",
@@ -6247,6 +6257,7 @@
     "copyFailed": "Dein Browser hat das Kopieren nicht erlaubt. Zeige den Wert an und kopiere ihn von Hand.",
     "empty": "Nichts zu kopieren.",
     "edit": "Bearbeiten",
+    "duplicate": "Duplizieren",
     "delete": "Löschen",
     "confirmDelete": "„{name}“ löschen? Es kann nicht wiederhergestellt werden.",
     "expired": "Dieser Eintrag ist abgelaufen und nicht mehr nutzbar. Bearbeite ihn, um neue Werte und ein neues Datum einzugeben.",
@@ -6299,6 +6310,7 @@
         "copy": "kopiert",
         "totp": "Einmalcode",
         "edit": "bearbeitet",
+        "duplicate": "dupliziert",
         "broker": "genutzt von {tool}"
       },
       "agent": "Bragnan (für {name})"
@@ -6322,6 +6334,8 @@
       "repeated": "Mehrfach in der Datei",
       "hasCode": "Einmalcode",
       "codeDropped": "Unlesbarer Code-Schlüssel ausgelassen",
+      "extraDropped": "Einige eigene Felder ausgelassen",
+      "extraDroppedInfo": "Dieser Eintrag hat mehr eigene Felder, als der Tresor aufnimmt, oder ein zu langes. Sie stehen weiterhin in deiner Datei.",
       "importButton": "{count, plural, one {# Eintrag importieren} other {# Einträge importieren}}",
       "imported": "{count, plural, one {# Eintrag importiert.} other {# Einträge importiert.}}",
       "exportTitle": "Deine Einträge exportieren",
@@ -16975,6 +16989,8 @@
     },
     "measure": "Summiert jetzt den von jedem Teil belegten Platz. Es kann einen Moment dauern.",
     "vaultKeep": "Der Assistent hatte es hier für eine Anmeldung abgelegt. Es bleibt dauerhaft in deinem Tresor.",
+    "vaultAddField": "Für das, wofür diese Art von Eintrag keinen Platz hat, etwa ein Client-Geheimnis oder eine Kundennummer. Du wählst den Namen, und Bragnan kann es nutzen, ohne es zu sehen.",
+    "vaultDuplicate": "Öffnet einen neuen Eintrag mit den Angaben aus diesem. Du änderst, was anders ist, und speicherst. Das Original bleibt, wie es ist.",
     "api": {
       "check": "Ruft den Dienst jetzt mit dem gespeicherten Schlüssel auf, um zu sehen, ob er noch antwortet. Dort ändert sich nichts.",
       "read": "Öffnet alles, was er tun dürfte, damit du es prüfen oder korrigieren kannst, bevor du zustimmst.",

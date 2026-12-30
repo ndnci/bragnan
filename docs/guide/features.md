@@ -424,6 +424,12 @@ a secret through the broker, never sees it in clear text, and asks before each u
 allowed. Import from other password managers.
 ([ADR-0006](../architecture/adr/0006-vault-envelope-encryption.md))
 
+An item can hold more than its kind plans for: **Add a field** gives it a value under the name you choose, such as a client
+secret beside a client ID, or the customer number your bank asks for. The value is encrypted like the rest; its name shows without opening the item. The
+assistant can use it in a call, in a [header of an API](apis.md#a-second-key-in-a-header) or on a sign-in page, without seeing it. Such fields of Bitwarden,
+1Password and Proton Pass are kept by an import. **Duplicate** opens a new item filled in from another: change what differs, then save.
+([ADR-0273](../architecture/adr/0273-fields-of-ones-own-in-the-vault.md))
+
 To sign in on a site, the browser fills in a login saved for that site: the username, the
 password and the current two-step code, computed on your server. The model never sees them, and
 a page on another site cannot get them. To sign up somewhere, Bragnan saves a new login with a

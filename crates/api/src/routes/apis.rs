@@ -766,15 +766,32 @@ async fn keep_key(
     {
         return Ok(Some(same));
     }
-    let sealed = serde_json::to_string(&fields)
-        .map(Zeroizing::new)
-        .map_err(|_| Error::field("key.secret", "invalid"))?;
+    let seal = |fields: &serde_json::Map<String, serde_json::Value>| {
+        serde_json::to_string(fields)
+            .map(Zeroizing::new)
+            .map_err(|_| Error::field("key.secret", "invalid"))
+    };
     if let Some(c) = current
         && let Some(made) = made_here(tx, c, kind, url).await?
     {
+        // The new key takes the place of the old one: what the person wrote beside it stays.
+        let held = bragnan_vault::store::reveal(tx, &state.envelope, ctx.scope(), made, "user.edit").await;
+        let mut whole = held
+            .ok()
+            .and_then(|plain| super::vault::opened(&plain).ok())
+            .unwrap_or_default();
+        whole.extend(fields);
+        let metadata = items::metadata_of(kind, url, &whole)?;
+        let sealed = seal(&whole)?;
         bragnan_vault::store::replace_fields(tx, &state.envelope, ctx.scope(), made, sealed).await?;
+        let shown = bragnan_vault::store::MetaUpdate {
+            metadata: Some(metadata),
+            ..Default::default()
+        };
+        bragnan_vault::store::update_meta(tx, ctx.scope(), made, shown).await?;
         return Ok(Some(made));
     }
+    let sealed = seal(&fields)?;
     let workspace_id = super::vault::personal_workspace(tx).await?;
     let new = NewSecret {
         workspace_id,

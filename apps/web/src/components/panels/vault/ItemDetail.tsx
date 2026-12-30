@@ -5,6 +5,7 @@ import {
   IconApi,
   IconChevronRight,
   IconCopy,
+  IconCopyPlus,
   IconCreditCard,
   IconExternalLink,
   IconEye,
@@ -53,16 +54,27 @@ function useCopy() {
   };
 }
 
+/** Every value of an item under the name of its line: `extra.<id>` for a field the person added. */
+const valuesOf = (r: {
+  fields: Record<string, unknown>;
+  extra: Record<string, unknown>;
+}): Record<string, unknown> => ({
+  ...r.fields,
+  ...Object.fromEntries(Object.entries(r.extra ?? {}).map(([id, value]) => [`extra.${id}`, value])),
+});
+
 /** How long revealed values stay on screen. */
 const SHOW_FOR_MS = 30_000;
 
 export function ItemDetail({
   id,
   onEdit,
+  onDuplicate,
   onDeleted,
 }: {
   id: string;
   onEdit: () => void;
+  onDuplicate: () => void;
   onDeleted: () => void;
 }) {
   const tips = useTranslations("tips");
@@ -92,14 +104,20 @@ export function ItemDetail({
   const linked = item.source_id != null;
   // A virtual card (ADR-0079) is made and closed by Bragnan: closed from Payments, never edited.
   const virtual = item.kind === "card" && item.tags.includes(VIRTUAL_CARD_TAG);
-  const fields = item.managed ? [] : (kindFields[item.kind as VaultKind] ?? []);
+  // Those of its kind, then those the person named, before the notes that end every item.
+  const own = item.managed
+    ? []
+    : (kindFields[item.kind as VaultKind] ?? []).map((f) => ({ ...f, label: t(`fields.${f.key}`) }));
+  const added = (item.extra ?? []).map((f) => ({ key: `extra.${f.id}`, label: f.label, multiline: false }));
+  const last = own.at(-1)?.key === "notes" ? own.length - 1 : own.length;
+  const fields = [...own.slice(0, last), ...added, ...own.slice(last)];
 
   const copy = (key: string) =>
     reveal.mutate(
       { id, purpose: "copy" },
       {
         onSuccess: async (r) => {
-          const value = r.fields[key];
+          const value = valuesOf(r)[key];
           if (typeof value !== "string") return notify.warn(t("empty"));
           await toClipboard(value);
         },
@@ -141,7 +159,18 @@ export function ItemDetail({
           )}
         </div>
         {owner && !item.managed && !linked && !virtual && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <DisabledReason info={tips("vaultDuplicate")} reason={item.expired ? t("expired") : null}>
+              <Button
+                size="xs"
+                variant="default"
+                disabled={item.expired}
+                leftSection={<IconCopyPlus size={14} aria-hidden="true" />}
+                onClick={onDuplicate}
+              >
+                {t("duplicate")}
+              </Button>
+            </DisabledReason>
             <Button
               size="xs"
               variant="default"
@@ -225,7 +254,7 @@ export function ItemDetail({
                     ? setShown(null)
                     : reveal.mutate(
                         { id, purpose: "reveal" },
-                        { onSuccess: (r) => setShown(r.fields), onError: notify.error },
+                        { onSuccess: (r) => setShown(valuesOf(r)), onError: notify.error },
                       )
                 }
               >
@@ -239,10 +268,10 @@ export function ItemDetail({
               const value = shown?.[f.key];
               return (
                 <div key={f.key} className="grid grid-cols-[110px_1fr] items-start gap-3">
-                  <dt className="pt-1 text-xs text-muted">{t(`fields.${f.key}`)}</dt>
+                  <dt className="break-words pt-1 text-xs text-muted">{f.label}</dt>
                   <dd className="m-0 flex min-w-0 items-start justify-between gap-3">
                     <span
-                      className={`min-w-0 break-words pt-1 text-sm ${f.multiline ? "whitespace-pre-wrap" : "font-mono"}`}
+                      className={`min-w-0 break-words whitespace-pre-wrap pt-1 text-sm ${f.multiline ? "" : "font-mono"}`}
                       data-testid={`vault-field-${f.key}`}
                     >
                       {shown ? (typeof value === "string" ? value : "—") : "••••••••"}
@@ -252,7 +281,7 @@ export function ItemDetail({
                         <ActionIcon
                           variant="subtle"
                           size="sm"
-                          aria-label={t("copyField", { field: t(`fields.${f.key}`) })}
+                          aria-label={t("copyField", { field: f.label })}
                           onClick={() => copy(f.key)}
                         >
                           <IconCopy size={14} aria-hidden="true" />

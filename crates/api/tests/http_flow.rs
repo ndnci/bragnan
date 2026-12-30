@@ -2543,6 +2543,115 @@ async fn vault_items_reveal_codes_and_history() {
 }
 
 #[tokio::test]
+async fn vault_items_have_fields_of_the_persons_own_and_can_be_duplicated() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &'static str, uri: String, body: Value| {
+        let app = app.clone();
+        let (cookie, csrf) = (cookie.clone(), csrf.clone());
+        async move {
+            let req = json_req(method, &uri, body.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(Body::from(body.to_string()));
+            let (status, _, answer) = call(&app, req.unwrap()).await;
+            (status, answer)
+        }
+    };
+    let items = || "/api/v1/vault/items".to_owned();
+    let of = |item: &Value| format!("/api/v1/vault/items/{}", item["id"].as_str().unwrap());
+    let reveal = |item: &Value| send("POST", of(item) + "/reveal", json!({ "purpose": "reveal" }));
+
+    // Two values of an application in one item, with no main key.
+    let two = json!([
+        { "label": "Client ID", "value": "client-1" },
+        { "label": "Client secret", "value": "s3cret-value" },
+    ]);
+    let (s, item) = send(
+        "POST",
+        items(),
+        json!({ "kind": "api_key", "name": "X API", "tags": ["Social"], "extra": two }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{item}");
+    assert!(!item.to_string().contains("s3cret-value"));
+    let (id, secret) = (item["extra"][0]["id"].clone(), item["extra"][1]["id"].clone());
+    let (_, held) = reveal(&item).await;
+    assert_eq!(held["fields"], json!({}));
+    assert_eq!(held["extra"][secret.as_str().unwrap()], "s3cret-value");
+
+    // What is wrong is said beside its field.
+    for (list, field, code) in [
+        (json!([{ "label": "New" }]), "extra.0.value", "required"),
+        (
+            json!([{ "label": "A", "value": "1" }, { "label": "a", "value": "2" }]),
+            "extra.1.label",
+            "duplicate",
+        ),
+    ] {
+        let (s, v) = send("PATCH", of(&item), json!({ "extra": list })).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code)),
+            "{v}"
+        );
+    }
+
+    // Renamed without its value, one keeps it; one that is no longer in the list is gone.
+    let list = json!([{ "id": secret, "label": "Secret" }, { "label": "Tenant", "value": "t-1" }]);
+    let (s, item) = send("PATCH", of(&item), json!({ "extra": list })).await;
+    assert_eq!(s, StatusCode::OK, "{item}");
+    assert_eq!(item["extra"][0], json!({ "id": secret, "label": "Secret" }));
+    let (_, held) = reveal(&item).await;
+    assert_eq!(held["extra"][secret.as_str().unwrap()], "s3cret-value");
+    assert!(held["extra"].get(id.as_str().unwrap()).is_none(), "{held}");
+    // A change of anything else leaves them alone.
+    let (_, item) = send("PATCH", of(&item), json!({ "fields": { "key": "main-1" } })).await;
+    assert_eq!(item["extra"].as_array().unwrap().len(), 2, "{item}");
+    let (_, item) = send("PATCH", of(&item), json!({ "name": "X API, main" })).await;
+    assert_eq!(item["extra"].as_array().unwrap().len(), 2, "{item}");
+
+    // A copy takes from the original what it does not say, and the original stays as it is.
+    let (s, copy) = send(
+        "POST",
+        items(),
+        json!({ "kind": "api_key", "name": "X API (copy)", "copy_of": item["id"], "fields": { "key": "main-2" } }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{copy}");
+    assert_eq!(copy["extra"], item["extra"]);
+    let (_, held) = reveal(&copy).await;
+    assert_eq!(held["fields"]["key"], "main-2");
+    assert_eq!(held["extra"][secret.as_str().unwrap()], "s3cret-value");
+    let (_, held) = reveal(&item).await;
+    assert_eq!(held["fields"]["key"], "main-1");
+    let (_, detail) = send("GET", of(&item), Value::Null).await;
+    assert!(
+        detail["history"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|h| h["reason"] == "user.duplicate"),
+        "{detail}"
+    );
+    // Only of the same kind, and only of an item that is there.
+    for (kind, from, status) in [
+        ("login", item["id"].clone(), StatusCode::UNPROCESSABLE_ENTITY),
+        ("api_key", json!(uuid::Uuid::now_v7()), StatusCode::NOT_FOUND),
+    ] {
+        let body = json!({ "kind": kind, "name": "x", "copy_of": from, "fields": { "password": "p" } });
+        let body = if kind == "api_key" {
+            json!({ "kind": kind, "name": "x", "copy_of": from })
+        } else {
+            body
+        };
+        let (s, v) = send("POST", items(), body).await;
+        assert_eq!(s, status, "{v}");
+    }
+}
+
+#[tokio::test]
 async fn vault_import_preview_dedup_and_export() {
     use base64::Engine;
     let (app, db) = app().await;

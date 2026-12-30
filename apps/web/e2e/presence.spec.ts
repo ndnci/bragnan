@@ -4342,6 +4342,63 @@ test("vault: a login with a generated password, reveal, copy, one-time code, edi
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("vault: fields of one's own, and an item made from another", async () => {
+  await openMenuItem("Vault");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New", exact: true }).click();
+  const form = dialog.getByRole("form", { name: "New item" });
+  await form
+    .locator("label")
+    .filter({ hasText: /^API key$/ })
+    .click();
+  await form.getByRole("textbox", { name: "Name", exact: true }).fill("X API");
+  const rows = form.getByTestId("vault-extra-row");
+  for (const [i, [name, value]] of [
+    ["Client ID", "client-1"],
+    ["Client secret", "s3cret-value"],
+  ].entries()) {
+    await form.getByRole("button", { name: "Add a field" }).click();
+    await rows.nth(i).getByRole("textbox", { name: "Name", exact: true }).fill(name!);
+    await rows.nth(i).getByLabel("Value", { exact: true }).fill(value!);
+  }
+  await page.screenshot({ path: "e2e/.results/vault-fields-form.png" });
+  // The same name twice is said beside the second one.
+  await rows.nth(1).getByRole("textbox", { name: "Name", exact: true }).fill("client id");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(rows.nth(1).getByText("Listed twice.")).toBeVisible();
+  await rows.nth(1).getByRole("textbox", { name: "Name", exact: true }).fill("Client secret");
+  await form.getByRole("button", { name: "Save" }).click();
+
+  await expect(dialog.getByRole("heading", { name: "X API", exact: true })).toBeVisible();
+  await expect(dialog.getByText("Client secret", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("s3cret-value")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Show", exact: true }).click();
+  await expect(dialog.getByText("s3cret-value", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/vault-fields.png" });
+
+  // A copy keeps what is not written again, and the original stays.
+  await dialog.getByRole("button", { name: "Duplicate" }).click();
+  const copy = dialog.getByRole("form", { name: "New item from “X API”" });
+  await expect(copy.getByRole("textbox", { name: "Name", exact: true }).first()).toHaveValue("X API (copy)");
+  await copy.getByTestId("vault-extra-row").nth(0).getByLabel("Value", { exact: true }).fill("client-2");
+  await page.screenshot({ path: "e2e/.results/vault-copy.png" });
+  await copy.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("heading", { name: "X API (copy)" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Show", exact: true }).click();
+  await expect(dialog.getByText("client-2", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("s3cret-value", { exact: true })).toBeVisible();
+
+  // Nothing is left for the stories that follow.
+  for (const name of ["X API (copy)", "X API"]) {
+    await dialog.getByRole("list", { name: "Vault items" }).getByRole("button", { name }).first().click();
+    await dialog.getByRole("button", { name: "Delete" }).click();
+    await confirmWith("Delete");
+    await expect(dialog.getByRole("heading", { name, exact: true })).toHaveCount(0);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("vault: import a LastPass CSV with a preview, then export with the account password", async () => {
   await openMenuItem("Vault");
   const dialog = page.getByRole("dialog");

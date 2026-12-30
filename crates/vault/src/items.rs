@@ -5,8 +5,9 @@
 //! screens; here they are listed for transparency and never revealed or edited.
 //!
 //! Field names are fixed per kind so the interface, the import formats and the agent broker agree
-//! on them. All values are strings and live encrypted; only the site URL, a "has a one-time
-//! code" flag and a card's brand and last four digits are kept in clear (metadata).
+//! on them; people add their own beside them, under names they choose ([`crate::extra`]). All values are strings and live encrypted; only the site URL, a "has a one-time
+//! code" flag, a card's brand and last four digits and the names of the added fields are kept in clear
+//! (metadata).
 
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
@@ -15,6 +16,7 @@ use serde_json::{Map, Value};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::extra;
 use crate::store::{SecretKind, SecretMeta};
 use crate::totp::Totp;
 
@@ -27,7 +29,7 @@ pub fn user_managed(kind: SecretKind) -> bool {
 }
 
 /// Longest single field value.
-const MAX_VALUE: usize = 16 * 1024;
+pub(crate) const MAX_VALUE: usize = 16 * 1024;
 
 fn allowed(kind: SecretKind) -> (&'static [&'static str], &'static [&'static str]) {
     // (accepted keys, keys of which at least one must be non-empty)
@@ -53,6 +55,13 @@ pub fn check_fields(kind: SecretKind, fields: &Value) -> Result<Map<String, Valu
     let (keys, required) = allowed(kind);
     let mut out = Map::new();
     for (k, v) in map {
+        if k == extra::KEY && user_managed(kind) {
+            let added = extra::check(v, MAX_VALUE)?;
+            if !added.is_empty() {
+                out.insert(k.clone(), Value::Array(added));
+            }
+            continue;
+        }
         if !keys.contains(&k.as_str()) {
             return Err(Error::field(&format!("fields.{k}"), "unknown"));
         }
@@ -77,7 +86,10 @@ pub fn check_fields(kind: SecretKind, fields: &Value) -> Result<Map<String, Valu
         };
         out.insert(k.clone(), Value::String(s));
     }
-    if !required.iter().any(|k| out.contains_key(*k)) {
+    // What the person named can be all there is: two keys of an application, and no main one.
+    let named = out.contains_key(extra::KEY)
+        && matches!(kind, SecretKind::Login | SecretKind::ApiKey | SecretKind::Note);
+    if !named && !required.iter().any(|k| out.contains_key(*k)) {
         return Err(Error::field(&format!("fields.{}", required[0]), "required"));
     }
     if kind == SecretKind::Card {
@@ -124,7 +136,7 @@ pub fn metadata(url: Option<&str>, has_totp: bool) -> Result<Value, Error> {
 }
 
 /// Clear metadata of an item from its checked fields: [`metadata`], plus a card's brand and last
-/// four digits (ADR-0054).
+/// four digits (ADR-0054), and the names of the fields the person added (ADR-0273).
 pub fn metadata_of(kind: SecretKind, url: Option<&str>, fields: &Map<String, Value>) -> Result<Value, Error> {
     let key = match kind {
         SecretKind::Login => "totp",
@@ -140,6 +152,9 @@ pub fn metadata_of(kind: SecretKind, url: Option<&str>, fields: &Map<String, Val
         && let (Some(card), Value::Object(map)) = (crate::cards::summary(fields), &mut m)
     {
         map.insert("card".into(), card);
+    }
+    if let (Some(names), Value::Object(map)) = (extra::names(fields), &mut m) {
+        map.insert(extra::KEY.into(), names);
     }
     Ok(m)
 }
@@ -346,6 +361,27 @@ mod tests {
             assert!(e.fields.iter().any(|f| f.field == field), "{bad} → {e:?}");
         }
         assert!(user_managed(SecretKind::Card));
+    }
+
+    #[test]
+    fn added_fields_can_be_all_there_is_and_only_their_names_are_in_clear() {
+        let two = json!({ "extra": [
+            { "label": "Client ID", "value": "abc-1" },
+            { "label": "Client secret", "value": "s3cret" },
+        ] });
+        let f = check_fields(SecretKind::ApiKey, &two).unwrap();
+        let m = metadata_of(SecretKind::ApiKey, None, &f).unwrap();
+        assert_eq!(m["extra"][1]["label"], "Client secret");
+        assert!(!m.to_string().contains("s3cret"));
+        // A card is still a card, and what other screens manage has nothing of the person's.
+        assert!(check_fields(SecretKind::Card, &two).is_err());
+        assert!(check_fields(SecretKind::ProviderKey, &two).is_err());
+        let e = check_fields(
+            SecretKind::Login,
+            &json!({ "extra": [{ "label": "PIN", "value": " " }] }),
+        )
+        .unwrap_err();
+        assert_eq!(e.fields[0].field, "fields.username");
     }
 
     #[test]
