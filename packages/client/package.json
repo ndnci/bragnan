@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/client",
-  "version": "0.29.1",
+  "version": "0.30.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -39,6 +39,7 @@
     "./cards": "./src/cards.ts",
     "./changes": "./src/changes.ts",
     "./commands": "./src/commands.ts",
+    "./goals": "./src/goals.ts",
     "./guidance": "./src/guidance.ts",
     "./copies": "./src/copies.ts",
     "./map": "./src/map.ts",

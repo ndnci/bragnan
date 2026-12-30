@@ -20,6 +20,7 @@ use uuid::Uuid;
 use zeroize::Zeroizing;
 
 use crate::crypto::{Envelope, Sealed};
+use crate::extra;
 use crate::items;
 use crate::store::{self, NewSecret, SecretKind};
 use crate::totp::Totp;
@@ -89,12 +90,7 @@ pub struct Candidate {
 
 impl Drop for Candidate {
     fn drop(&mut self) {
-        use zeroize::Zeroize;
-        for (_, v) in self.fields.iter_mut() {
-            if let Value::String(s) = v {
-                s.zeroize();
-            }
-        }
+        self.fields.values_mut().for_each(crate::wipe);
     }
 }
 
@@ -271,6 +267,38 @@ fn login(
     })
 }
 
+/// What a manager calls custom fields, kept under their names (ADR-0273). `c` is the item read without them;
+/// one that holds nothing else is an item all the same.
+fn with_extra(
+    c: Option<Candidate>,
+    kind: SecretKind,
+    name: &str,
+    url: &str,
+    folder: &str,
+    read: Vec<(String, String)>,
+) -> Option<Candidate> {
+    let (added, left_out) = extra::imported(read, items::MAX_VALUE);
+    if added.is_empty() {
+        return c;
+    }
+    let mut c = c.unwrap_or_else(|| {
+        let name: String = name.trim().chars().take(200).collect();
+        Candidate {
+            kind,
+            name: if name.is_empty() { "Item".into() } else { name },
+            url: clean_url(url),
+            tags: tag(folder),
+            fields: Map::new(),
+            notes: Vec::new(),
+        }
+    });
+    c.fields.insert(extra::KEY.into(), Value::Array(added));
+    if left_out {
+        c.notes.push("extra_dropped");
+    }
+    Some(c)
+}
+
 fn note(name: &str, text: &str, folder: &str) -> Option<Candidate> {
     if text.trim().is_empty() {
         return None;
@@ -281,6 +309,23 @@ fn note(name: &str, text: &str, folder: &str) -> Option<Candidate> {
     Some(Candidate {
         kind: SecretKind::Note,
         name: if name.is_empty() { "Note".into() } else { name },
+        url: None,
+        tags: tag(folder),
+        fields,
+        notes: Vec::new(),
+    })
+}
+
+fn api_key(name: &str, key: &str, notes: &str, folder: &str) -> Option<Candidate> {
+    let mut fields = Map::new();
+    fields.insert("key".into(), Value::String(key.trim().to_owned()));
+    if !notes.trim().is_empty() {
+        fields.insert("notes".into(), Value::String(notes.to_owned()));
+    }
+    let name: String = name.trim().chars().take(200).collect();
+    Some(Candidate {
+        kind: SecretKind::ApiKey,
+        name: if name.is_empty() { "Key".into() } else { name },
         url: None,
         tags: tag(folder),
         fields,
@@ -413,6 +458,19 @@ fn bitwarden_json(bytes: &[u8]) -> Result<Parsed, Error> {
         let folder = folders.get(&s(item.get("folderId"))).cloned().unwrap_or_default();
         let name = s(item.get("name"));
         let notes = s(item.get("notes"));
+        // Text and hidden fields: the others are a tick, or point to a field of the item itself.
+        let mut custom: Vec<(i64, String, String)> = item
+            .get("fields")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .map(|f| {
+                let kind = f.get("type").and_then(Value::as_i64).unwrap_or_default();
+                (kind, s(f.get("name")), s(f.get("value")))
+            })
+            .filter(|(kind, ..)| matches!(kind, 0 | 1))
+            .collect();
+        let mut item_url = String::new();
         let c = match item.get("type").and_then(Value::as_i64) {
             Some(1) => {
                 let l = item.get("login").cloned().unwrap_or(Value::Null);
@@ -422,6 +480,7 @@ fn bitwarden_json(bytes: &[u8]) -> Result<Parsed, Error> {
                     .and_then(|u| u.first())
                     .map(|u| s(u.get("uri")))
                     .unwrap_or_default();
+                item_url.clone_from(&url);
                 login(
                     &name,
                     &url,
@@ -431,6 +490,16 @@ fn bitwarden_json(bytes: &[u8]) -> Result<Parsed, Error> {
                     &notes,
                     &folder,
                 )
+            }
+            // An API key, as `export` writes it: a note whose hidden field is the key.
+            Some(2)
+                if custom
+                    .iter()
+                    .any(|(kind, n, v)| *kind == 1 && n == "key" && !v.is_empty()) =>
+            {
+                let at = custom.iter().position(|(kind, n, _)| *kind == 1 && n == "key");
+                let key = at.map(|at| custom.remove(at).2).unwrap_or_default();
+                api_key(&name, &key, &notes, &folder)
             }
             Some(2) => note(&name, &notes, &folder),
             Some(3) => {
@@ -452,6 +521,13 @@ fn bitwarden_json(bytes: &[u8]) -> Result<Parsed, Error> {
                 )
             }
             _ => None,
+        };
+        let read = custom.into_iter().map(|(_, n, v)| (n, v)).collect();
+        let c = match item.get("type").and_then(Value::as_i64) {
+            Some(1) => with_extra(c, SecretKind::Login, &name, &item_url, &folder, read),
+            Some(2) => with_extra(c, SecretKind::Note, &name, "", &folder, read),
+            // A card without a valid number is not one.
+            _ => c.and_then(|c| with_extra(Some(c), SecretKind::Card, &name, "", &folder, read)),
         };
         push(&mut out, c)?;
     }
@@ -483,7 +559,26 @@ fn proton_json(bytes: &[u8]) -> Result<Parsed, Error> {
             let name = s(meta.get("name"));
             let notes = s(meta.get("note"));
             let content = data.get("content").cloned().unwrap_or(Value::Null);
-            let c = match data.get("type").and_then(Value::as_str) {
+            let url = content
+                .get("urls")
+                .and_then(Value::as_array)
+                .and_then(|u| u.first())
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_owned();
+            let read: Vec<(String, String)> = data
+                .get("extraFields")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter(|f| matches!(f.get("type").and_then(Value::as_str), Some("text" | "hidden")))
+                .map(|f| {
+                    let held = f.get("data").and_then(|d| d.get("content"));
+                    (s(f.get("fieldName")), s(held))
+                })
+                .collect();
+            let kind = data.get("type").and_then(Value::as_str);
+            let c = match kind {
                 Some("login") => {
                     let username = [
                         s(content.get("itemUsername")),
@@ -493,13 +588,6 @@ fn proton_json(bytes: &[u8]) -> Result<Parsed, Error> {
                     .into_iter()
                     .find(|u| !u.is_empty())
                     .unwrap_or_default();
-                    let url = content
-                        .get("urls")
-                        .and_then(Value::as_array)
-                        .and_then(|u| u.first())
-                        .and_then(Value::as_str)
-                        .unwrap_or_default()
-                        .to_owned();
                     login(
                         &name,
                         &url,
@@ -526,6 +614,11 @@ fn proton_json(bytes: &[u8]) -> Result<Parsed, Error> {
                 ),
                 _ => None,
             };
+            let c = match kind {
+                Some("login") => with_extra(c, SecretKind::Login, &name, &url, &folder, read),
+                Some("note") => with_extra(c, SecretKind::Note, &name, "", &folder, read),
+                _ => c.and_then(|c| with_extra(Some(c), SecretKind::Card, &name, "", &folder, read)),
+            };
             push(&mut out, c)?;
         }
     }
@@ -533,6 +626,9 @@ fn proton_json(bytes: &[u8]) -> Result<Parsed, Error> {
 }
 
 // ── 1Password 1PUX ──────────────────────────────────────────────────────────
+
+/// What 1Password names the fields a card has of itself. Its PIN is never kept: no checkout asks for it.
+const CARD_FIELDS_1P: &[&str] = &["ccnum", "expiry", "cvv", "cardholder", "type", "pin", "validFrom"];
 
 fn one_password_1pux(bytes: &[u8]) -> Result<Parsed, Error> {
     let v: Value = serde_json::from_slice(bytes).map_err(|_| bad("unreadable"))?;
@@ -572,7 +668,24 @@ fn one_password_1pux(bytes: &[u8]) -> Result<Parsed, Error> {
                 .find_map(|f| f.get("value").and_then(|v| v.get("totp")).and_then(Value::as_str))
                 .unwrap_or_default()
                 .to_owned();
-            let c = match s(item.get("categoryUuid")).as_str() {
+            // Fields the person added; a one-time code is the login's own, an address is no text.
+            let added: Vec<(String, String)> = details
+                .get("sections")
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .flat_map(|sec| sec.get("fields").and_then(Value::as_array).into_iter().flatten())
+                .filter(|f| !CARD_FIELDS_1P.contains(&s(f.get("id")).as_str()))
+                .filter_map(|f| {
+                    let held = f.get("value")?.as_object()?;
+                    ["concealed", "string", "url", "email", "phone"]
+                        .iter()
+                        .find_map(|k| held.get(*k))
+                        .map(|v| (s(f.get("title")), one_password_value(Some(v))))
+                })
+                .collect();
+            let category = s(item.get("categoryUuid"));
+            let c = match category.as_str() {
                 "001" => login(
                     &name,
                     &s(overview.get("url")),
@@ -631,6 +744,12 @@ fn one_password_1pux(bytes: &[u8]) -> Result<Parsed, Error> {
                     login(&name, &s(overview.get("url")), "", &secret, "", &notes, &folder)
                 }
                 _ => None,
+            };
+            let url = s(overview.get("url"));
+            let c = match category.as_str() {
+                "001" | "005" | "112" => with_extra(c, SecretKind::Login, &name, &url, &folder, added),
+                "003" => with_extra(c, SecretKind::Note, &name, "", &folder, added),
+                _ => c.and_then(|c| with_extra(Some(c), SecretKind::Card, &name, "", &folder, added)),
             };
             push(&mut out, c)?;
         }
@@ -724,7 +843,24 @@ pub fn one_password_connect_item(vault: &str, item: &Value) -> Option<Candidate>
         .unwrap_or_default();
     let name = s(item.get("title"));
     let notes = by_purpose("NOTES");
-    match s(item.get("category")).as_str() {
+    let category = s(item.get("category"));
+    let own: &[&str] = match category.as_str() {
+        "CREDIT_CARD" => CARD_FIELDS_1P,
+        "API_CREDENTIAL" => &["username", "credential"],
+        _ => &[],
+    };
+    let added: Vec<(String, String)> = fields
+        .iter()
+        .filter(|f| s(f.get("purpose")).is_empty() && !own.contains(&s(f.get("id")).as_str()))
+        .filter(|f| {
+            matches!(
+                s(f.get("type")).as_str(),
+                "" | "STRING" | "CONCEALED" | "URL" | "EMAIL" | "PHONE"
+            )
+        })
+        .map(|f| (s(f.get("label")), s(f.get("value"))))
+        .collect();
+    let c = match category.as_str() {
         "LOGIN" => login(
             &name,
             &url,
@@ -758,6 +894,13 @@ pub fn one_password_connect_item(vault: &str, item: &Value) -> Option<Candidate>
             vault,
         ),
         _ => None,
+    };
+    match category.as_str() {
+        "LOGIN" | "PASSWORD" | "API_CREDENTIAL" => {
+            with_extra(c, SecretKind::Login, &name, &url, vault, added)
+        }
+        "SECURE_NOTE" => with_extra(c, SecretKind::Note, &name, "", vault, added),
+        _ => c.and_then(|c| with_extra(Some(c), SecretKind::Card, &name, "", vault, added)),
     }
 }
 
@@ -787,6 +930,23 @@ pub fn snapshot(parsed: &Parsed) -> String {
 }
 
 // ── CSV formats ─────────────────────────────────────────────────────────────
+
+/// The custom fields of a Bitwarden CSV: a line each, `name: value`. A line without a name goes on with the
+/// value before it.
+fn csv_extra(column: &str) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    for line in column.lines() {
+        match (line.split_once(": "), out.last_mut()) {
+            (Some((name, value)), _) => out.push((name.to_owned(), value.to_owned())),
+            (None, Some((_, value))) => {
+                value.push('\n');
+                value.push_str(line);
+            }
+            (None, None) => {}
+        }
+    }
+    out
+}
 
 fn csv_items(text: &str, format: Option<Format>) -> Result<Parsed, Error> {
     let mut reader = csv::ReaderBuilder::new()
@@ -863,11 +1023,17 @@ fn csv_items(text: &str, format: Option<Format>) -> Result<Parsed, Error> {
         let r = record.map_err(|_| bad("unreadable"))?;
         let get = |c: Option<usize>| c.and_then(|i| r.get(i)).unwrap_or_default().to_owned();
         let kind = get(type_c).to_lowercase();
+        let read = if format == Format::BitwardenCsv {
+            csv_extra(&get(col(&["fields"])))
+        } else {
+            Vec::new()
+        };
         let mut username = get(user_c);
         if username.trim().is_empty() {
             username = get(email_c);
         }
-        let c = if kind == "note" || (format == Format::LastPassCsv && get(url_c) == "http://sn") {
+        let is_note = kind == "note" || (format == Format::LastPassCsv && get(url_c) == "http://sn");
+        let c = if is_note {
             note(&get(name_c), &get(notes_c), &get(folder_c))
         } else if !kind.is_empty() && kind != "login" {
             None
@@ -881,6 +1047,14 @@ fn csv_items(text: &str, format: Option<Format>) -> Result<Parsed, Error> {
                 &get(notes_c),
                 &get(folder_c),
             )
+        };
+        let (name, url, folder) = (get(name_c), get(url_c), get(folder_c));
+        let c = if is_note {
+            with_extra(c, SecretKind::Note, &name, "", &folder, read)
+        } else if kind.is_empty() || kind == "login" {
+            with_extra(c, SecretKind::Login, &name, &url, &folder, read)
+        } else {
+            c
         };
         push(&mut out, c)?;
     }
@@ -1151,6 +1325,13 @@ pub async fn export(
             .position(|x| *x == folder)
             .filter(|_| !folder.is_empty())
             .map(|i| format!("folder-{i}"));
+        let added: Vec<(String, String)> = extra::pairs(&f)
+            .map(|(n, v)| (n.to_owned(), v.to_owned()))
+            .collect();
+        let hidden = |fields: &[(String, String)]| -> Vec<Value> {
+            let one = |(n, v): &(String, String)| json!({ "name": n, "value": v, "type": 1 });
+            fields.iter().map(one).collect()
+        };
         // A card (ADR-0054) as Bitwarden's type 3; CSV files have no card columns.
         if kind == "card" {
             let (month, year) = get("expiry")
@@ -1186,7 +1367,7 @@ pub async fn export(
                 "name": name,
                 "notes": if notes.is_empty() { Value::Null } else { Value::String(notes) },
                 "favorite": false,
-                "fields": [],
+                "fields": hidden(&added),
                 "login": null,
                 "secureNote": null,
                 "card": {
@@ -1201,7 +1382,7 @@ pub async fn export(
             continue;
         }
         // Bitwarden has logins and notes: an API key becomes a note with the key as a hidden field.
-        let (login, notes, fields, password, username, totp) = match kind.as_str() {
+        let (login, notes, mut fields, password, username, totp) = match kind.as_str() {
             "login" => (
                 true,
                 get("notes"),
@@ -1235,6 +1416,7 @@ pub async fn export(
                 String::new(),
             ),
         };
+        fields.extend(added);
         items_json.push(json!({
             "id": id,
             "folderId": folder_id,
@@ -1242,7 +1424,7 @@ pub async fn export(
             "name": name,
             "notes": if notes.is_empty() { Value::Null } else { Value::String(notes.clone()) },
             "favorite": false,
-            "fields": fields.iter().map(|(n, v)| json!({ "name": n, "value": v, "type": 1 })).collect::<Vec<_>>(),
+            "fields": hidden(&fields),
             "login": if login {
                 json!({
                     "uris": if url.is_empty() { json!([]) } else { json!([{ "uri": url, "match": null }]) },
@@ -1524,6 +1706,76 @@ mod tests {
         let pv = preview(&p, &HashMap::new());
         assert_eq!(pv[0].card, Some(json!({ "brand": "amex", "last4": "0005" })));
         assert!(!serde_json::to_string(&pv).unwrap().contains("378282246310005"));
+    }
+
+    #[test]
+    fn custom_fields_are_kept_from_every_format_that_has_them() {
+        let held = |c: &Candidate| -> Vec<(String, String)> {
+            extra::pairs(&c.fields)
+                .map(|(n, v)| (n.to_owned(), v.to_owned()))
+                .collect()
+        };
+        let two = |a: &str, b: &str, c: &str, d: &str| {
+            vec![(a.to_owned(), b.to_owned()), (c.to_owned(), d.to_owned())]
+        };
+
+        // A linked field and a tick are not values.
+        let bitwarden = json!({ "items": [
+            { "type": 1, "name": "Bank", "login": { "username": "ada", "password": "pw" }, "fields": [
+                { "name": "Customer number", "value": "42", "type": 0 },
+                { "name": "Code", "value": "9876", "type": 1 },
+                { "name": "Remember me", "value": "true", "type": 2 },
+                { "name": "User", "value": null, "type": 3, "linkedId": 100 },
+            ] },
+            { "type": 2, "name": "App", "notes": "", "fields": [
+                { "name": "key", "value": "k-1", "type": 1 },
+                { "name": "Secret", "value": "s-1", "type": 1 },
+            ] },
+            { "type": 2, "name": "Two values", "fields": [
+                { "name": "One", "value": "1", "type": 0 },
+            ] },
+            { "type": 4, "name": "Me", "fields": [{ "name": "One", "value": "1", "type": 0 }] },
+        ] });
+        let p = parse(bitwarden.to_string().as_bytes(), None).unwrap();
+        assert_eq!((p.items.len(), p.skipped), (3, 1));
+        assert_eq!(held(&p.items[0]), two("Customer number", "42", "Code", "9876"));
+        assert_eq!(p.items[1].kind, SecretKind::ApiKey);
+        assert_eq!(field(&p.items[1], "key"), "k-1");
+        assert_eq!(held(&p.items[1]), [("Secret".to_owned(), "s-1".to_owned())]);
+        assert_eq!(p.items[2].kind, SecretKind::Note);
+        for c in &p.items {
+            items::check_fields(c.kind, &Value::Object(c.fields.clone())).unwrap();
+        }
+
+        let csv = "folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp\n\
+                   ,,login,Bank,,\"Customer number: 42\nCode: 98\n76\",0,https://bank.example.test,ada,pw,\n";
+        let p = parse(csv.as_bytes(), None).unwrap();
+        assert_eq!(held(&p.items[0]), two("Customer number", "42", "Code", "98\n76"));
+
+        let proton = json!({ "vaults": { "v1": { "name": "Work", "items": [ { "data": {
+            "type": "login",
+            "metadata": { "name": "Bank", "note": "" },
+            "content": { "username": "ada", "password": "pw", "urls": [] },
+            "extraFields": [
+                { "fieldName": "Customer number", "type": "text", "data": { "content": "42" } },
+                { "fieldName": "Code", "type": "hidden", "data": { "content": "9876" } },
+                { "fieldName": "Other code", "type": "totp", "data": { "totpUri": "otpauth://x" } },
+            ],
+        } } ] } } });
+        let p = parse(proton.to_string().as_bytes(), Some(Format::ProtonPassJson)).unwrap();
+        assert_eq!(held(&p.items[0]), two("Customer number", "42", "Code", "9876"));
+
+        let connect = json!({ "title": "X", "category": "API_CREDENTIAL", "fields": [
+            { "id": "notesPlain", "type": "STRING", "purpose": "NOTES", "label": "notesPlain" },
+            { "id": "username", "type": "STRING", "label": "username", "value": "ada" },
+            { "id": "credential", "type": "CONCEALED", "label": "credential", "value": "k-1" },
+            { "id": "a", "type": "STRING", "label": "Client ID", "value": "c-1" },
+            { "id": "b", "type": "CONCEALED", "label": "Client secret", "value": "s-1" },
+            { "id": "c", "type": "OTP", "label": "one-time password", "value": "GEZDGNBVGY3TQOJQ" },
+        ] });
+        let c = one_password_connect_item("Work", &connect).unwrap();
+        assert_eq!(field(&c, "password"), "k-1");
+        assert_eq!(held(&c), two("Client ID", "c-1", "Client secret", "s-1"));
     }
 
     #[test]

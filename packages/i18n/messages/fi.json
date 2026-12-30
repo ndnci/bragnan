@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Valitse tämän tilan tiedostoja: kaikkien sen jäsenten on voitava avata ne.",
       "not_here": "Jaetulla tilalla ei ole omaa mallia.",
       "sign_in": "Tämä palvelu vaatii sinua kirjautumaan omalla sivullaan, ennen kuin avustajasi voi käyttää sitä.",
-      "authorize_url": "Anna kirjautumissivun osoite (https://)."
+      "authorize_url": "Anna kirjautumissivun osoite (https://).",
+      "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
+      "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -3733,6 +3736,11 @@
       "action": "Tarkista ja korjaa se",
       "about": "Bragnan käy sen läpi kohta kohdalta. Hitaampaa, ja se maksaa hieman enemmän.",
       "message": "Käy vastauksesi läpi kaiken pyytämäni osalta ja korjaa se, mikä ei sovi."
+    },
+    "goal": {
+      "action": "Jatka, kunnes se on valmis",
+      "about": "Bragnan jatkaa itsenäisesti kierros kierrokselta ja ilmoittaa, kun se on valmis. Hyväksyt tavoitteen ennen kuin se alkaa.",
+      "message": "Tee tästä tavoite ja jatka itsenäisesti, kunnes se on saavutettu. Kerro, mistä sen tietää saavutetuksi."
     }
   },
   "together": {
@@ -6218,6 +6226,9 @@
     "editor": {
       "new": "Uusi kohde",
       "edit": "Muokkaa kohdetta",
+      "copy": "Uusi kohde kohteesta ”{name}”",
+      "copyName": "{name} (kopio)",
+      "copyHelp": "Tyhjäksi jättämäsi kentät otetaan alkuperäisestä. Mitään ei luoda ennen kuin tallennat.",
       "kind": "Tyyppi",
       "workspace": "Työtila",
       "workspaceHelp": "Kohteet voidaan jakaa työtilan jäsenten kesken.",
@@ -6230,6 +6241,13 @@
       "cardHelp": "Avustaja ei koskaan näe tätä korttia: se täyttää kassan sillä ja maksaa vain, kun hyväksyt tai ostosääntö sallii sen. Virtuaalikortti, jolla on kulutusraja ja jota monet pankit tarjoavat, on turvallisin valinta.",
       "codeDropping": "Poista valinta kohdasta ”Poista kertakäyttökoodi” syöttääksesi uuden."
     },
+    "extra": {
+      "title": "Muut kentät",
+      "intro": "Kaikki muu, mikä kuuluu tähän kohteeseen, antamallasi nimellä: asiakassalaisuus, asiakasnumero. Arvo salataan; nimi näkyy kohdetta avaamatta.",
+      "value": "Arvo",
+      "add": "Lisää kenttä",
+      "remove": "Poista tämä kenttä"
+    },
     "show": "Näytä",
     "hide": "Piilota",
     "hidesSoon": "Piilotetaan uudelleen {$secretSeconds} sekunnin kuluttua.",
@@ -6239,6 +6257,7 @@
     "copyFailed": "Selaimesi ei sallinut kopiointia. Näytä arvo ja kopioi se käsin.",
     "empty": "Ei mitään kopioitavaa.",
     "edit": "Muokkaa",
+    "duplicate": "Monista",
     "delete": "Poista",
     "confirmDelete": "Poistetaanko ”{name}”? Sitä ei voi palauttaa.",
     "expired": "Tämä kohde on vanhentunut: sitä ei voi enää käyttää. Muokkaa sitä asettaaksesi uudet arvot ja uuden päivämäärän.",
@@ -6291,6 +6310,7 @@
         "copy": "kopioitu",
         "totp": "kertakoodi",
         "edit": "muokattu",
+        "duplicate": "monistettu",
         "broker": "käytetty {tool}"
       },
       "agent": "Bragnan (kohteelle {name})"
@@ -6314,6 +6334,8 @@
       "repeated": "Toistuu tiedostossa",
       "hasCode": "Kertakäyttökoodi",
       "codeDropped": "Lukukelvoton koodiavain jätetty pois",
+      "extraDropped": "Osa omista kentistä jätettiin pois",
+      "extraDroppedInfo": "Tässä kohteessa on enemmän omia kenttiä kuin holvi säilyttää, tai jokin niistä on liian pitkä. Ne ovat yhä tiedostossasi.",
       "importButton": "{count, plural, one {Tuo # kohde} other {Tuo # kohdetta}}",
       "imported": "{count, plural, one {# kohde tuotu.} other {# kohdetta tuotu.}}",
       "exportTitle": "Vie kohteesi",
@@ -7513,7 +7535,9 @@
     "stepPull": "Hae kuvat ja käynnistä uudelleen:",
     "stepCheck": "Avaa Kunto ja tarkista, että kaikki on kunnossa.",
     "rollbackSafe": "Taaksepäin palaaminen on turvallista: aseta BRAGNAN_VERSION={version} uudelleen ja käynnistä uudelleen.",
-    "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi: palataksesi versioon {version}, palauta tekemäsi varmuuskopio (tee restore), ja käynnistä {version} uudelleen.",
+    "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi, eikä {version} voi enää lukea sitä. Jos haluat palata, palauta ennen päivitystä tehty varmuuskopio yhdessä version {version} kanssa.",
+    "goBack": "Palaa versioon {version}",
+    "goBackInfo": "Palauttaa ennen päivitystä tehdyn varmuuskopion silloisella versiolla. Sen jälkeen tehty menetetään. Näet, mitä tapahtuu, ennen kuin mitään alkaa.",
     "checkNowOff": "Kytke tarkistukset päälle ensin.",
     "checksLabel": "Etsi uusia versioita",
     "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisulistan.",
@@ -11327,7 +11351,9 @@
         "lost": "Sen jälkeen tehtyä ei ole enää olemassa.",
         "first": "Nykyisestä tilanteesta tehdään ensin varmuuskopio. Se varmuuskopio on tämän listan ylimpänä.",
         "stops": "Bragnan pysähtyy, kun sitä palautetaan: muutama minuutti, pidempään jos tiedostoja on paljon. Sinun on ehkä kirjauduttava uudelleen sisään.",
-        "fails": "Jos Bragnan ei käynnisty sen kanssa, kaikki palautuu itsestään nykyiseen tilaan."
+        "fails": "Jos Bragnan ei käynnisty sen kanssa, kaikki palautuu itsestään nykyiseen tilaan.",
+        "withVersion": "Palaa myös versioon Bragnan {version}",
+        "withVersionHelp": "Tämä varmuuskopio tehtiin sillä versiolla. Muuten Bragnan {current} jää käyttöön ja mukauttaa palautetut tiedot itselleen."
       }
     },
     "antivirus": {
@@ -11377,6 +11403,7 @@
       "restore": "Palaa varmuuskopioon {date}",
       "restoring": {
         "verifying": "Tarkistetaan, että varmuuskopio on ehjä",
+        "downloading": "Ladataan versiota, jolla varmuuskopio tehtiin",
         "going_back": "Bragnan ei käynnistynyt sillä: aiempi sisältö palautuu"
       },
       "busy": "”{job}” on käynnissä. Odota, kunnes se on valmis.",
@@ -16973,6 +17000,8 @@
     },
     "measure": "Laskee nyt yhteen kunkin osan viemän tilan. Se voi kestää hetken.",
     "vaultKeep": "Avustaja oli laittanut sen tänne rekisteröitymistä varten. Se jää holviisi pysyvästi.",
+    "vaultAddField": "Sille, mille tällaisessa kohteessa ei ole paikkaa, kuten asiakassalaisuudelle tai asiakasnumerolle. Valitset nimen, ja Bragnan voi käyttää sitä näkemättä sitä.",
+    "vaultDuplicate": "Avaa uuden kohteen, joka on täytetty tämän pohjalta. Muutat sen, mikä eroaa, ja tallennat. Alkuperäinen pysyy ennallaan.",
     "api": {
       "check": "Kutsuu palvelua nyt tallennetulla avaimella nähdäkseen, että se vastaa edelleen. Mikään ei muutu siellä.",
       "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä.",
@@ -17037,6 +17066,13 @@
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
       "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
     }
+  },
+  "asGoal": {
+    "title": "Tavoite",
+    "hint": "Bragnan jatkaa itsenäisesti, kunnes se on saavutettu, enintään {$goalTurns} kierrosta. Jokainen kierros maksaa saman kuin pyyntö.",
+    "remove": "Vastaa vain kerran",
+    "private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+    "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti."
   },
   "selfCheck": {
     "title": "Tarkista ennen vastaamista",
@@ -17484,6 +17520,18 @@
       "notYet": "Pankkitiliä ei ole vielä yhdistetty.",
       "connect": "Yhdistä pankki",
       "unknown": "Ei tiedossa"
+    },
+    "first": {
+      "label": "Mikä avautuu ensin",
+      "about": "Mitä näet, kun avaat Bragnanin selaimessa ja puhelinsovelluksessa.",
+      "home": "Aloitusnäyttö",
+      "homeHint": "Pallo, pyyntösi ja viestilaatikko.",
+      "badge": "Avautuu ensin",
+      "badgeInfo": "Näet tämän sivun, kun avaat Bragnanin. Sen valikko asettaa aloitusnäytön jälleen ensimmäiseksi.",
+      "do": "Avaa tämä sivu ensin",
+      "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
+      "undo": "Avaa aloitusnäyttö ensin",
+      "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
     }
   }
 }

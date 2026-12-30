@@ -8,6 +8,7 @@ import {
   IconRepeat,
   IconSearch,
   IconShieldCheck,
+  IconTargetArrow,
   type Icon,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -26,6 +27,7 @@ const signs: Record<AdviceWay, Icon> = {
   research: IconSearch,
   check: IconShieldCheck,
   automate: IconRepeat,
+  goal: IconTargetArrow,
 };
 
 /** Whether `way` can be taken now: the model, the role or an administrator may have changed since it was written. */
@@ -35,8 +37,15 @@ function useOpen(way: AdviceWay): boolean {
   const researches = useCan("deep_research");
   const checks = useOffered("self_check");
   const automates = useCan("automations");
+  const goals = useOffered("goals");
   if (way === "think") return thinkingOff(choice, null, "deep") === null;
-  return { compare: compares, research: researches, check: checks, automate: automates }[way];
+  return {
+    compare: compares,
+    research: researches,
+    check: checks,
+    automate: automates,
+    goal: goals && automates,
+  }[way];
 }
 
 /**
@@ -55,7 +64,7 @@ export function Advice({ way, why }: AdviceView) {
     if (way === "think") return ask(t("think.message"), { thinking: "deep" });
     if (way === "research") return ask(t("research.message"), { research: true });
     if (way === "check") return ask(t("check.message"), { check: true });
-    ask(t("automate.message"));
+    ask(t(way === "goal" ? "goal.message" : "automate.message"));
   };
   return (
     <AdviceCard

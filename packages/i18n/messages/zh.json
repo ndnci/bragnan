@@ -2244,7 +2244,10 @@
       "not_of_the_space": "请选择此空间的文件：其所有成员都必须能够打开它们。",
       "not_here": "共享空间没有自己的模型。",
       "sign_in": "您需要先在此服务自己的页面上登录，您的助手才能使用它。",
-      "authorize_url": "请输入登录页面的地址（https://）。"
+      "authorize_url": "请输入登录页面的地址（https://）。",
+      "goal_under_way": "此对话已有一个正在进行的目标。",
+      "goal_private": "私密对话没有目标：其中的内容不会保留。",
+      "goals_full": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -3733,6 +3736,11 @@
       "action": "检查并修正",
       "about": "Bragnan 会逐点检查。速度较慢，费用略高。",
       "message": "对照我提出的所有要求检查您的回答，并修正不符合的部分。"
+    },
+    "goal": {
+      "action": "持续到完成为止",
+      "about": "Bragnan 会一轮接一轮地自动继续，完成后通知您。目标开始之前由您批准。",
+      "message": "把这个设为目标，并自动继续，直到达成为止。请说明如何判断它已达成。"
     }
   },
   "together": {
@@ -6218,6 +6226,9 @@
     "editor": {
       "new": "新建项目",
       "edit": "编辑项目",
+      "copy": "基于“{name}”新建项目",
+      "copyName": "{name}（副本）",
+      "copyHelp": "留空的内容将取自原项目。保存之前不会创建任何内容。",
       "kind": "类型",
       "workspace": "工作区",
       "workspaceHelp": "项目可以与其工作区的成员共享。",
@@ -6230,6 +6241,13 @@
       "cardHelp": "助手永远不会看到此卡：它使用此卡填写结账信息，并且仅在您批准或购买规则允许时付款。许多银行提供的带有消费限额的虚拟卡是最安全的选择。",
       "codeDropping": "取消勾选“移除一次性代码”以输入新代码。"
     },
+    "extra": {
+      "title": "其他字段",
+      "intro": "与此项目相关的其他内容，名称由您决定，例如客户端密钥或客户编号。值会加密保存；名称无需打开项目即可看到。",
+      "value": "值",
+      "add": "添加字段",
+      "remove": "移除此字段"
+    },
     "show": "显示",
     "hide": "隐藏",
     "hidesSoon": "{$secretSeconds} 秒后再次隐藏。",
@@ -6239,6 +6257,7 @@
     "copyFailed": "您的浏览器不允许复制。请显示该值并手动复制。",
     "empty": "没有可复制的内容。",
     "edit": "编辑",
+    "duplicate": "复制为新项目",
     "delete": "删除",
     "confirmDelete": "删除“{name}”？此操作不可恢复。",
     "expired": "此项目已过期：无法再使用。请编辑以设置新值和新日期。",
@@ -6291,6 +6310,7 @@
         "copy": "已复制",
         "totp": "一次性代码",
         "edit": "已编辑",
+        "duplicate": "已复制为新项目",
         "broker": "由 {tool} 使用"
       },
       "agent": "Bragnan（为 {name}）"
@@ -6314,6 +6334,8 @@
       "repeated": "文件中重复",
       "hasCode": "一次性代码",
       "codeDropped": "无法读取的代码密钥已排除",
+      "extraDropped": "部分自定义字段已排除",
+      "extraDroppedInfo": "此项目的自定义字段超出了保险库可保存的数量，或其中一个过长。它们仍保留在您的文件中。",
       "importButton": "{count, plural, one {导入 # 个项目} other {导入 # 个项目}}",
       "imported": "{count, plural, one {已导入 # 个项目。} other {已导入 # 个项目。}}",
       "exportTitle": "导出您的项目",
@@ -7513,7 +7535,9 @@
     "stepPull": "拉取镜像并重启：",
     "stepCheck": "打开健康检查页面，确认一切正常。",
     "rollbackSafe": "回退是安全的：再次设置 BRAGNAN_VERSION={version} 并重启。",
-    "rollbackRestore": "此版本会永久更改数据库：要回退到 {version}，请恢复您所做的备份（执行恢复），然后重新启动 {version}。",
+    "rollbackRestore": "此版本会永久更改数据库，{version} 将无法再读取它。要回退，请将更新前所做的备份与 {version} 一起恢复。",
+    "goBack": "回退到 {version}",
+    "goBackInfo": "恢复更新前所做的备份以及当时的版本。此后所做的内容会丢失。在开始之前，您会先看到将发生什么。",
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
     "checksHelp": "每六小时，Bragnan 会读取已签名的发布列表。",
@@ -11327,7 +11351,9 @@
         "lost": "此后所做的更改将不再存在。",
         "first": "当前内容将首先备份。该备份将位于此列表的顶部。",
         "stops": "恢复过程中 Bragnan 将停止运行：可能需要几分钟，如果文件较多则时间更长。您可能需要重新登录。",
-        "fails": "如果 Bragnan 无法通过该备份启动，所有内容将自动恢复到当前状态。"
+        "fails": "如果 Bragnan 无法通过该备份启动，所有内容将自动恢复到当前状态。",
+        "withVersion": "同时回退到 Bragnan {version}",
+        "withVersionHelp": "此备份由该版本创建。如果不选，则保留 Bragnan {current}，恢复的数据会转换为适合它的格式。"
       }
     },
     "antivirus": {
@@ -11377,6 +11403,7 @@
       "restore": "恢复到 {date} 的备份",
       "restoring": {
         "verifying": "正在验证备份完整性",
+        "downloading": "正在下载创建该备份的版本",
         "going_back": "Bragnan 未能使用该备份启动：正在恢复之前的内容"
       },
       "busy": "“{job}”正在运行。请您等待其完成。",
@@ -16973,6 +17000,8 @@
     },
     "measure": "立即汇总各部分占用的空间。可能需要一点时间。",
     "vaultKeep": "助手已将其放在这里用于注册。它会永久保留在您的保险库中。",
+    "vaultAddField": "用于此类项目没有对应位置的内容，例如客户端密钥或客户编号。名称由您决定，Bragnan 可以使用它但看不到它。",
+    "vaultDuplicate": "打开一个以此项目内容填好的新项目。修改不同之处后保存。原项目保持不变。",
     "api": {
       "check": "立即使用已保存的密钥调用该服务，以确认它仍能响应。该服务不会有任何变化。",
       "read": "列出它将被允许执行的所有操作，供您在接受前检查或更正。",
@@ -17037,6 +17066,13 @@
       "askNew": "清空此小组件以处理另一个主题。对话仍保留在您的请求中。",
       "askOpen": "在主屏幕上显示此对话，以及 Bragnan 为此所做的所有内容。"
     }
+  },
+  "asGoal": {
+    "title": "目标",
+    "hint": "Bragnan 会自动继续，直到目标达成，最多 {$goalTurns} 轮。每一轮的费用相当于一次请求。",
+    "remove": "只回答一次",
+    "private": "私密对话没有目标：其中的内容不会保留。",
+    "role": "您的角色不允许 Bragnan 自动工作。"
   },
   "selfCheck": {
     "title": "回答前检查",
@@ -17484,6 +17520,18 @@
       "notYet": "还没有已连接的银行账户。",
       "connect": "连接银行",
       "unknown": "未知"
+    },
+    "first": {
+      "label": "首先打开的内容",
+      "about": "当您来到 Bragnan 时，在浏览器和手机应用中看到的内容。",
+      "home": "主屏幕",
+      "homeHint": "球体、您的请求和消息框。",
+      "badge": "首先打开",
+      "badgeInfo": "当您来到 Bragnan 时会看到此页面。其菜单会再次将主屏幕置于首位。",
+      "do": "首先打开此页面",
+      "doAbout": "当您来到 Bragnan 时会看到它。主屏幕始终只需按一下即可到达。",
+      "undo": "首先打开主屏幕",
+      "undoAbout": "此页面会与其他页面一起留在这里。"
     }
   }
 }

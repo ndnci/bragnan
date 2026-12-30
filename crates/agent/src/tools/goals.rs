@@ -115,6 +115,7 @@ impl Tool for SetGoal {
                 .await
                 .map_err(refused)?;
             let goal = goals::get(&mut tx, id).await?;
+            crate::advice::followed(&mut tx, ctx.run_id, "goal").await?;
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!(

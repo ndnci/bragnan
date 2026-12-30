@@ -895,8 +895,10 @@ export const EFFECTS: Record<string, Effect> = {
     const fields = isItem(input.fields) ? input.fields : {};
     const number = text(fields.number).replace(/\D/g, "");
     const me = s.object(`${V1}/me`)?.user;
+    const named = Array.isArray(input.extra) ? input.extra.filter(isItem) : [];
     return {
       has_totp: text(fields.totp) !== "",
+      extra: named.map((f, i) => ({ id: `field-${i}`, label: text(f.label) })),
       owner_name: isItem(me) ? me.display_name : null,
       ...(number
         ? { card: { brand: number.startsWith("4") ? "visa" : "card", last4: number.slice(-4) } }

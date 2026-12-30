@@ -13,6 +13,7 @@ your language or with the word of the command.
 | `/private` | a [private](private-requests.md) conversation, with what Bragnan knows of you |
 | `/private blank` | a private conversation, without anything about you |
 | `/deep` | a [deep research](deep-research.md) |
+| `/goal` | your message is a [goal](goals.md): Bragnan goes on by itself until it is reached |
 | `/think deep`, `/think quick` | think longer about the answer, or answer at once |
 | `/check` | [check the answer](answers.md#check-before-answering) before you get it |
 | `/urgent` | your other requests let this one go first |

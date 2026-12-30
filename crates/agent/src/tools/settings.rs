@@ -85,6 +85,7 @@ fn describe(s: &Setting, now: Option<&Value>) -> String {
             "the whole list, separated by commas, or none: {}, {HEADER_WORKSPACE}<name>",
             HEADER_ITEMS.join(", ")
         ),
+        Kind::Page => "the name or the id of a page, from list_pages, or none".into(),
         Kind::ScreenOnly => {
             return format!("- {id}: {about} Changed only by the person, in {place}.");
         }

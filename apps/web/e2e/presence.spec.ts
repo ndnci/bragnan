@@ -360,11 +360,46 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   // The menu of the avatar has the pages, the same places in the same order, then signing out.
   await page.getByRole("button", { name: /^Account menu for / }).click();
   await expect(page.getByRole("menuitem")).toHaveText([
-    "Your pages",
+    "Pages",
     ...(places as string[]),
     "Sign out of this device",
   ]);
   await page.keyboard.press("Escape");
+});
+
+test("a page chosen to open first takes the place of the home screen, until it is deleted", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const made = await page.request.post("/api/v1/pages", {
+    headers,
+    data: { name: "Mornings", start: "day" },
+  });
+  expect(made.ok()).toBe(true);
+  const { id } = (await made.json()) as { id: string };
+  await page.goto("/pages");
+  const card = page.getByTestId("page-card").filter({ hasText: "Mornings" });
+  await card.getByRole("button", { name: /Change or delete/ }).click();
+  const kept = page.waitForResponse(
+    (r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH",
+  );
+  await page.getByRole("menuitem", { name: /^Open this page first/ }).click();
+  expect((await kept).ok()).toBe(true);
+  await expect(card.getByText("Opens first")).toBeVisible();
+
+  // Whoever comes to Bragnan sees it; the home screen is one press away, and any other address says what it shows.
+  await page.goto("/");
+  await expect(page).toHaveURL(new RegExp(`/pages/${id}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Mornings" })).toBeVisible();
+  await page.keyboard.press("Alt+KeyP");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/tasks");
+  await expect(page).toHaveURL(/\/tasks$/);
+
+  // Deleted, it gives way by itself.
+  expect((await page.request.delete(`/api/v1/pages/${id}`, { headers })).ok()).toBe(true);
+  await page.goto("/");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("the menu opens like the hand of a clock, and closes backwards", async ({ browser }) => {
@@ -4338,6 +4373,63 @@ test("vault: a login with a generated password, reveal, copy, one-time code, edi
   await dialog.getByRole("button", { name: "Delete" }).click();
   await confirmWith("Delete");
   await expect(dialog.getByText("Pick an item, or add one.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("vault: fields of one's own, and an item made from another", async () => {
+  await openMenuItem("Vault");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "New", exact: true }).click();
+  const form = dialog.getByRole("form", { name: "New item" });
+  await form
+    .locator("label")
+    .filter({ hasText: /^API key$/ })
+    .click();
+  await form.getByRole("textbox", { name: "Name", exact: true }).fill("X API");
+  const rows = form.getByTestId("vault-extra-row");
+  for (const [i, [name, value]] of [
+    ["Client ID", "client-1"],
+    ["Client secret", "s3cret-value"],
+  ].entries()) {
+    await form.getByRole("button", { name: "Add a field" }).click();
+    await rows.nth(i).getByRole("textbox", { name: "Name", exact: true }).fill(name!);
+    await rows.nth(i).getByLabel("Value", { exact: true }).fill(value!);
+  }
+  await page.screenshot({ path: "e2e/.results/vault-fields-form.png" });
+  // The same name twice is said beside the second one.
+  await rows.nth(1).getByRole("textbox", { name: "Name", exact: true }).fill("client id");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(rows.nth(1).getByText("Listed twice.")).toBeVisible();
+  await rows.nth(1).getByRole("textbox", { name: "Name", exact: true }).fill("Client secret");
+  await form.getByRole("button", { name: "Save" }).click();
+
+  await expect(dialog.getByRole("heading", { name: "X API", exact: true })).toBeVisible();
+  await expect(dialog.getByText("Client secret", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("s3cret-value")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Show", exact: true }).click();
+  await expect(dialog.getByText("s3cret-value", { exact: true })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/vault-fields.png" });
+
+  // A copy keeps what is not written again, and the original stays.
+  await dialog.getByRole("button", { name: "Duplicate" }).click();
+  const copy = dialog.getByRole("form", { name: "New item from “X API”" });
+  await expect(copy.getByRole("textbox", { name: "Name", exact: true }).first()).toHaveValue("X API (copy)");
+  await copy.getByTestId("vault-extra-row").nth(0).getByLabel("Value", { exact: true }).fill("client-2");
+  await page.screenshot({ path: "e2e/.results/vault-copy.png" });
+  await copy.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("heading", { name: "X API (copy)" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Show", exact: true }).click();
+  await expect(dialog.getByText("client-2", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("s3cret-value", { exact: true })).toBeVisible();
+
+  // Nothing is left for the stories that follow.
+  for (const name of ["X API (copy)", "X API"]) {
+    await dialog.getByRole("list", { name: "Vault items" }).getByRole("button", { name }).first().click();
+    await dialog.getByRole("button", { name: "Delete" }).click();
+    await confirmWith("Delete");
+    await expect(dialog.getByRole("heading", { name, exact: true })).toHaveCount(0);
+  }
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

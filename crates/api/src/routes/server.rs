@@ -255,9 +255,10 @@ pub(super) async fn start(
             return Err(Error::field("version", "not_offered"));
         }
     }
-    if let Action::Restore { file } = &req.action {
+    if let Action::Restore { file, with_version } = &req.action {
         let listed = manager.status().await?.backups;
-        let refused = match listed.iter().find(|b| b.file == *file).map(|b| b.blocked) {
+        let backup = listed.iter().find(|b| b.file == *file);
+        let refused = match backup.map(|b| b.blocked) {
             Some(None) => None,
             None => Some("backup_gone"),
             Some(Some(Block::Encrypted)) => Some("backup_encrypted"),
@@ -270,6 +271,9 @@ pub(super) async fn start(
                 code,
                 "This backup cannot be restored from here.",
             ));
+        }
+        if *with_version && backup.is_none_or(|b| b.version.is_none()) {
+            return Err(Error::field("with_version", "not_offered"));
         }
     }
     let job = manager.start(&req.action, Keep::from_config(&state.cfg)).await?;

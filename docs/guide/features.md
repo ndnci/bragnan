@@ -272,7 +272,7 @@ does the task by itself, as soon as possible or on the day it is due, then tells
 mark it done yourself. Turned off, it is only marked, and **Ask it now** prepares the request.
 ([Tasks left to Bragnan](tasks.md))
 
-For work that takes several answers, give it a goal ("keep going until the table has ten bikes"): Bragnan goes on by itself, turn
+For work that takes several answers, give it a goal (**+ → Goal**, or "keep going until the table has ten bikes"): Bragnan goes on by itself, turn
 after turn, checks after each one whether the goal is reached, and tells you when it is or when you are needed.
 ([Goals](goals.md))
 
@@ -315,7 +315,7 @@ its last message, or at once. Until then it keeps a card of its own look beside 
 
 You do not have to know what Bragnan can do, nor when to choose it. **When something would help, it says so, with a button:**
 
-- **Under an answer**: think longer about a hard question, have the answer [checked and corrected](answers.md#check-before-answering) when you asked for many things, ask other models when you are still not satisfied, or start a deep research.
+- **Under an answer**: think longer about a hard question, have the answer [checked and corrected](answers.md#check-before-answering) when you asked for many things, ask other models when you are still not satisfied, start a deep research, or go on by itself until long work is [done](goals.md).
 - **When you ask again and again**: nearly the same thing on three different days could come by itself, at the hour you choose. Bragnan proposes it
   once, and the [automation](../operations/automations.md) starts only when you approve it.
 - **Under your message**: when you write that it is urgent while other requests of yours work, let this one go first.
@@ -423,6 +423,12 @@ Passwords, API keys, one-time codes and payment cards, encrypted with the instan
 a secret through the broker, never sees it in clear text, and asks before each use you have not
 allowed. Import from other password managers.
 ([ADR-0006](../architecture/adr/0006-vault-envelope-encryption.md))
+
+An item can hold more than its kind plans for: **Add a field** gives it a value under the name you choose, such as a client
+secret beside a client ID, or the customer number your bank asks for. The value is encrypted like the rest; its name shows without opening the item. The
+assistant can use it in a call, in a [header of an API](apis.md#a-second-key-in-a-header) or on a sign-in page, without seeing it. Such fields of Bitwarden,
+1Password and Proton Pass are kept by an import. **Duplicate** opens a new item filled in from another: change what differs, then save.
+([ADR-0273](../architecture/adr/0273-fields-of-ones-own-in-the-vault.md))
 
 To sign in on a site, the browser fills in a login saved for that site: the username, the
 password and the current two-step code, computed on your server. The model never sees them, and

@@ -26,6 +26,8 @@ pub struct Preferences {
     pub layout: String,
     /// The same on a phone: one of [`layouts::PHONES`].
     pub layout_phone: String,
+    /// The page that opens when they come to Bragnan (ADR-0260), by its id; empty for the home screen.
+    pub first_page: String,
     /// The colour of the interface: one of [`accents::CHOICES`] (ADR-0258).
     pub accent: String,
     /// Whether the sphere is on that home screen: one of [`layouts::SPHERE`].
@@ -191,6 +193,7 @@ impl Default for Preferences {
             hologram: true,
             layout: layouts::INSTANCE.into(),
             layout_phone: layouts::SAME.into(),
+            first_page: String::new(),
             accent: accents::INSTANCE.into(),
             sphere: layouts::SPHERE[0].into(),
             learning: LEARNING[0].into(),
@@ -268,6 +271,9 @@ pub struct PreferencesUpdate {
     pub layout: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layout_phone: Option<String>,
+    /// Empty for the home screen.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub first_page: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub accent: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

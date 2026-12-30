@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Bu alanın dosyalarını seçin: tüm üyeleri onları açabilmelidir.",
       "not_here": "Paylaşılan bir alanın kendi modeli yoktur.",
       "sign_in": "Bu hizmet, asistanınız onu kullanmadan önce kendi sayfasında oturum açmanızı ister.",
-      "authorize_url": "Oturum açma sayfasının adresini girin (https://)."
+      "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
+      "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
+      "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -3733,6 +3736,11 @@
       "action": "Kontrol edin ve düzeltin",
       "about": "Bragnan bunu madde madde gözden geçirir. Daha yavaştır ve biraz daha maliyetlidir.",
       "message": "Yanıtınızı istediğim her şeyle karşılaştırarak gözden geçirin ve uymayan kısımları düzeltin."
+    },
+    "goal": {
+      "action": "Bitene kadar devam et",
+      "about": "Bragnan adım adım kendi kendine devam eder ve bittiğinde size haber verir. Hedefi başlamadan önce onaylarsınız.",
+      "message": "Bunu bir hedef yap ve ulaşılana kadar kendi kendine devam et. Ulaşıldığının nasıl anlaşılacağını söyle."
     }
   },
   "together": {
@@ -6218,6 +6226,9 @@
     "editor": {
       "new": "Yeni öğe",
       "edit": "Öğeyi düzenle",
+      "copy": "“{name}” öğesinden yeni öğe",
+      "copyName": "{name} (kopya)",
+      "copyHelp": "Boş bıraktıklarınız asıl öğeden alınır. Kaydedene kadar hiçbir şey oluşturulmaz.",
       "kind": "Tür",
       "workspace": "Çalışma alanı",
       "workspaceHelp": "Öğeler, çalışma alanı üyeleriyle paylaşılabilir.",
@@ -6230,6 +6241,13 @@
       "cardHelp": "Asistan bu kartı asla görmez: ödeme sayfasını onunla doldurur ve yalnızca siz onayladığınızda veya bir satın alma kuralı izin verdiğinde ödeme yapar. Birçok bankanın sunduğu harcama limiti olan sanal kart en güvenli seçenektir.",
       "codeDropping": "Yeni bir kod girmek için “Tek kullanımlık kodu kaldır” seçeneğinin işaretini kaldırın."
     },
+    "extra": {
+      "title": "Diğer alanlar",
+      "intro": "Bu öğeyle birlikte gelen diğer her şey, verdiğiniz adla: bir istemci sırrı, bir müşteri numarası. Değer şifrelenir; ad, öğe açılmadan görünür.",
+      "value": "Değer",
+      "add": "Alan ekle",
+      "remove": "Bu alanı kaldır"
+    },
     "show": "Göster",
     "hide": "Gizle",
     "hidesSoon": "{$secretSeconds} saniye sonra tekrar gizlenir.",
@@ -6239,6 +6257,7 @@
     "copyFailed": "Tarayıcınız kopyalamaya izin vermedi. Değeri gösterin ve elle kopyalayın.",
     "empty": "Kopyalanacak bir şey yok.",
     "edit": "Düzenle",
+    "duplicate": "Çoğalt",
     "delete": "Sil",
     "confirmDelete": "“{name}” silinsin mi? Geri getirilemez.",
     "expired": "Bu öğenin süresi doldu: artık kullanılamaz. Yeni değerler ve yeni bir tarih belirlemek için düzenleyin.",
@@ -6291,6 +6310,7 @@
         "copy": "kopyalandı",
         "totp": "tek kullanımlık kod",
         "edit": "düzenlendi",
+        "duplicate": "çoğaltıldı",
         "broker": "{tool} tarafından kullanıldı"
       },
       "agent": "Bragnan ({name} için)"
@@ -6314,6 +6334,8 @@
       "repeated": "Dosyada tekrarlanmış",
       "hasCode": "Tek kullanımlık kod",
       "codeDropped": "Okunamayan kod anahtarı atlandı",
+      "extraDropped": "Bazı özel alanlar atlandı",
+      "extraDroppedInfo": "Bu öğede kasanın sakladığından daha fazla özel alan ya da çok uzun bir alan var. Bunlar dosyanızda duruyor.",
       "importButton": "{count, plural, one {# öğe içe aktar} other {# öğe içe aktar}}",
       "imported": "{count, plural, one {# öğe içe aktarıldı.} other {# öğe içe aktarıldı.}}",
       "exportTitle": "Öğelerinizi dışa aktar",
@@ -7513,7 +7535,9 @@
     "stepPull": "Görüntüleri çekin ve yeniden başlatın:",
     "stepCheck": "Sağlık sayfasını açın ve her şeyin yolunda olduğunu kontrol edin.",
     "rollbackSafe": "Geri dönmek güvenlidir: BRAGNAN_VERSION={version} değerini tekrar ayarlayın ve yeniden başlatın.",
-    "rollbackRestore": "Bu sürüm, veritabanını kalıcı olarak değiştirir: {version} sürümüne geri dönmek için, aldığınız yedeği geri yükleyin (make restore), ardından {version} sürümünü tekrar başlatın.",
+    "rollbackRestore": "Bu sürüm veritabanını kalıcı olarak değiştirir; {version} artık onu okuyamaz. Geri dönmek için güncellemeden önce alınan yedeği {version} sürümüyle birlikte geri yükleyin.",
+    "goBack": "{version} sürümüne dön",
+    "goBackInfo": "Güncellemeden önce alınan yedeği o zamanki sürümle geri yükler. O günden beri yapılanlar kaybolur. Hiçbir şey başlamadan önce ne olacağını okursunuz.",
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
     "checksHelp": "Bragnan, imzalı sürüm listesini her altı saatte bir okur.",
@@ -11327,7 +11351,9 @@
         "lost": "O zamandan beri yapılanlar artık orada değil.",
         "first": "Şu an orada olanlar önce yedeklenir. Bu yedek, listenin en üstünde olacaktır.",
         "stops": "Bragnan geri yüklenirken durur: birkaç dakika, çok sayıda dosyayla daha uzun. Tekrar oturum açmanız gerekebilir.",
-        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner."
+        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner.",
+        "withVersion": "Bragnan {version} sürümüne de dön",
+        "withVersionHelp": "Bu yedeği alan sürüm budur. Seçmezseniz Bragnan {current} kalır ve geri gelenleri kendine uyarlar."
       }
     },
     "antivirus": {
@@ -11377,6 +11403,7 @@
       "restore": "{date} tarihli yedeğe geri dönün",
       "restoring": {
         "verifying": "Yedeğin eksiksiz olduğu kontrol ediliyor",
+        "downloading": "Yedeği alan sürüm indiriliyor",
         "going_back": "Bragnan bu yedekle açılmadı: daha önceki durum geri geliyor"
       },
       "busy": "“{job}” çalışıyor. Bitene kadar bekleyin.",
@@ -16973,6 +17000,8 @@
     },
     "measure": "Her parçanın kapladığı yeri şimdi toplar. Bu biraz zaman alabilir.",
     "vaultKeep": "Asistan bunu bir kayıt için buraya koymuştu. Kasanızda kalıcı olarak kalır.",
+    "vaultAddField": "Bu tür bir öğede yeri olmayanlar için, örneğin bir istemci sırrı veya müşteri numarası. Adını siz seçersiniz; Bragnan onu görmeden kullanabilir.",
+    "vaultDuplicate": "Bu öğeye göre doldurulmuş yeni bir öğe açar. Farklı olanı değiştirip kaydedersiniz. Asıl öğe olduğu gibi kalır.",
     "api": {
       "check": "Kaydedilen anahtarla şimdi hizmeti çağırır, hâlâ yanıt verip vermediğini görmek için. Orada hiçbir şey değişmez.",
       "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için.",
@@ -17037,6 +17066,13 @@
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
     }
+  },
+  "asGoal": {
+    "title": "Hedef",
+    "hint": "Bragnan, hedefe ulaşılana kadar kendi kendine devam eder, en fazla {$goalTurns} adım. Her adım bir istek kadar tutar.",
+    "remove": "Yalnızca bir kez yanıtla",
+    "private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+    "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor."
   },
   "selfCheck": {
     "title": "Yanıtlamadan önce kontrol edin",
@@ -17484,6 +17520,18 @@
       "notYet": "Henüz bağlı bir banka hesabı yok.",
       "connect": "Banka bağlayın",
       "unknown": "Bilinmiyor"
+    },
+    "first": {
+      "label": "İlk açılan",
+      "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+      "home": "Ana ekran",
+      "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+      "do": "Bu sayfayı ilk açın",
+      "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+      "undo": "Ana ekranı ilk açın",
+      "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
     }
   }
 }

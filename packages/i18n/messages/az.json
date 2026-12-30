@@ -2244,7 +2244,10 @@
       "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
       "not_here": "Paylaşılan məkanın öz modeli yoxdur.",
       "sign_in": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
-      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://)."
+      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
+      "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
+      "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -3733,6 +3736,11 @@
       "action": "Yoxla və düzəlt",
       "about": "Bragnan bunu bənd-bənd nəzərdən keçirir. Daha yavaşdır və bir az da baha başa gəlir.",
       "message": "Cavabınızı soruşduğum hər şeylə müqayisə edin və uyğun gəlməyəni düzəldin."
+    },
+    "goal": {
+      "action": "Bitənə qədər davam et",
+      "about": "Bragnan növbə-növbə öz-özünə davam edir və bitəndə sizə xəbər verir. Məqsədi başlamazdan əvvəl təsdiqləyirsiniz.",
+      "message": "Bunu məqsəd et və ona çatana qədər öz-özünə davam et. Çatdığının necə bilinəcəyini de."
     }
   },
   "together": {
@@ -6218,6 +6226,9 @@
     "editor": {
       "new": "Yeni element",
       "edit": "Elementi redaktə et",
+      "copy": "“{name}” əsasında yeni element",
+      "copyName": "{name} (surət)",
+      "copyHelp": "Boş buraxdıqlarınız orijinaldan götürülür. Yadda saxlayana qədər heç nə yaradılmır.",
       "kind": "Növ",
       "workspace": "İş sahəsi",
       "workspaceHelp": "Elementlər iş sahəsinin üzvləri ilə paylaşıla bilər.",
@@ -6230,6 +6241,13 @@
       "cardHelp": "Köməkçi bu kartı heç vaxt görmür: o, ondan ödəniş məlumatlarını doldurur və yalnız siz təsdiq etdikdə və ya satınalma qaydası icazə verdikdə ödəyir. Bir çox bankın təklif etdiyi xərcləmə limiti olan virtual kart ən təhlükəsiz seçimdir.",
       "codeDropping": "Yenisini daxil etmək üçün “Birdəfəlik kodu sil” işarəsini silin."
     },
+    "extra": {
+      "title": "Digər sahələr",
+      "intro": "Bu elementə aid qalan hər şey, verdiyiniz adla: kliyent sirri, müştəri nömrəsi. Dəyər şifrələnir; ad element açılmadan görünür.",
+      "value": "Dəyər",
+      "add": "Sahə əlavə et",
+      "remove": "Bu sahəni sil"
+    },
     "show": "Göstər",
     "hide": "Gizlət",
     "hidesSoon": "{$secretSeconds} saniyə sonra yenidən gizlənəcək.",
@@ -6239,6 +6257,7 @@
     "copyFailed": "Brauzeriniz kopyalamağa icazə vermədi. Dəyəri göstərin və əl ilə kopyalayın.",
     "empty": "Kopyalamaq üçün heç nə yoxdur.",
     "edit": "Redaktə et",
+    "duplicate": "Dublikat yarat",
     "delete": "Sil",
     "confirmDelete": "“{name}” silinsin? O bərpa edilə bilməz.",
     "expired": "Bu elementin müddəti bitmişdir: ondan artıq istifadə edilə bilməz. Yeni dəyərlər və yeni tarix təyin etmək üçün onu redaktə edin.",
@@ -6291,6 +6310,7 @@
         "copy": "kopyalandı",
         "totp": "bir dəfəlik kod",
         "edit": "redaktə edildi",
+        "duplicate": "dublikatı yaradıldı",
         "broker": "{tool} tərəfindən istifadə edildi"
       },
       "agent": "Bragnan ({name} üçün)"
@@ -6314,6 +6334,8 @@
       "repeated": "Faylda təkrarlanır",
       "hasCode": "Birdəfəlik kod",
       "codeDropped": "Oxunmayan kod açarı buraxıldı",
+      "extraDropped": "Bəzi xüsusi sahələr buraxıldı",
+      "extraDroppedInfo": "Bu elementdə seyfin saxladığından çox xüsusi sahə var və ya biri çox uzundur. Onlar faylınızda qalır.",
       "importButton": "{count, plural, one {# element idxal et} other {# element idxal et}}",
       "imported": "{count, plural, one {# element idxal edildi.} other {# element idxal edildi.}}",
       "exportTitle": "Elementlərinizi ixrac edin",
@@ -7513,7 +7535,9 @@
     "stepPull": "Şəkilləri çəkin və yenidən başladın:",
     "stepCheck": "Sağlamlıq səhifəsini açın və hər şeyin qaydasında olduğunu yoxlayın.",
     "rollbackSafe": "Geri qayıtmaq təhlükəsizdir: BRAGNAN_VERSION={version} yenidən təyin edin və yenidən başladın.",
-    "rollbackRestore": "Bu versiya verilənlər bazasını birdəfəlik dəyişir: {version} versiyasına qayıtmaq üçün yaratdığınız ehtiyat nüsxəsini bərpa edin (make restore), sonra {version} versiyasını yenidən başladın.",
+    "rollbackRestore": "Bu versiya verilənlər bazasını birdəfəlik dəyişir: {version} versiyası onu artıq oxuya bilmir. Geri qayıtmaq üçün yeniləmədən əvvəl yaradılmış ehtiyat nüsxəni {version} versiyası ilə birlikdə bərpa edin.",
+    "goBack": "{version} versiyasına qayıt",
+    "goBackInfo": "Yeniləmədən əvvəl yaradılmış ehtiyat nüsxəni o vaxtkı versiya ilə bərpa edir. O vaxtdan bəri edilənlər itir. Heç nə başlamazdan əvvəl nə baş verəcəyini oxuyursunuz.",
     "checkNowOff": "Əvvəlcə yoxlamaları aktiv edin.",
     "checksLabel": "Yeni versiyaları axtar",
     "checksHelp": "Hər altı saatda, Bragnan imzalanmış buraxılış siyahısını oxuyur.",
@@ -11327,7 +11351,9 @@
         "lost": "O vaxtdan bəri edilənlər artıq orada deyil.",
         "first": "İndi orada olanlar əvvəlcə ehtiyat nüsxəyə alınır. Həmin ehtiyat nüsxə bu siyahının ən yuxarısında olacaq.",
         "stops": "Bragnan bərpa olunarkən dayanır: bir neçə dəqiqə, çox fayl varsa daha uzun. Yenidən daxil olmağınız lazım gələ bilər.",
-        "fails": "Əgər Bragnan onunla başlamazsa, hər şey öz-özünə indiki kimi geri qayıdır."
+        "fails": "Əgər Bragnan onunla başlamazsa, hər şey öz-özünə indiki kimi geri qayıdır.",
+        "withVersion": "Bragnan {version} versiyasına da qayıt",
+        "withVersionHelp": "Bu ehtiyat nüsxəni həmin versiya yaradıb. Seçməsəniz, Bragnan {current} qalır və qayıdan məlumatları özünə uyğunlaşdırır."
       }
     },
     "antivirus": {
@@ -11377,6 +11403,7 @@
       "restore": "{date} tarixli ehtiyat nüsxəyə qayıdın",
       "restoring": {
         "verifying": "Ehtiyat nüsxənin tam olduğu yoxlanılır",
+        "downloading": "Ehtiyat nüsxəni yaradan versiya endirilir",
         "going_back": "Bragnan bu nüsxə ilə işə düşmədi: əvvəlki vəziyyət geri qayıdır"
       },
       "busy": "“{job}” işləyir. Bitənə qədər gözləyin.",
@@ -16973,6 +17000,8 @@
     },
     "measure": "Hər hissənin tutduğu yeri indi hesablayır. Bir az vaxt apara bilər.",
     "vaultKeep": "Köməkçi bunu qeydiyyat üçün buraya qoymuşdu. O, həmişəlik sizin seyfinizdə qalır.",
+    "vaultAddField": "Bu növ elementdə yeri olmayanlar üçün, məsələn, kliyent sirri və ya müştəri nömrəsi. Adını siz seçirsiniz, Bragnan isə onu görmədən istifadə edə bilir.",
+    "vaultDuplicate": "Bu elementə əsasən doldurulmuş yeni element açır. Fərqli olanı dəyişib yadda saxlayırsınız. Orijinal olduğu kimi qalır.",
     "api": {
       "check": "Xidmətə indi saxlanılmış açarla zəng edir ki, onun hələ də cavab verdiyini görsün. Orada heç nə dəyişmir.",
       "read": "İcazə veriləcək hər şeyi açır ki, qəbul etməzdən əvvəl yoxlayasınız və ya düzəldəsiniz.",
@@ -17037,6 +17066,13 @@
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
     }
+  },
+  "asGoal": {
+    "title": "Məqsəd",
+    "hint": "Bragnan məqsədə çatana qədər öz-özünə davam edir, ən çoxu {$goalTurns} növbə. Hər növbə bir sorğu qədər başa gəlir.",
+    "remove": "Yalnız bir dəfə cavab ver",
+    "private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+    "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir."
   },
   "selfCheck": {
     "title": "Cavab verməzdən əvvəl yoxlayın",
@@ -17484,6 +17520,18 @@
       "notYet": "Hələ heç bir bank hesabı qoşulmayıb.",
       "connect": "Bank qoş",
       "unknown": "Məlum deyil"
+    },
+    "first": {
+      "label": "İlk nə açılır",
+      "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
+      "home": "Əsas ekran",
+      "homeHint": "Sfera, sorğularınız və mesaj qutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan-a gəldiyinizdə bu səhifəni görürsünüz. Onun menyusu əsas ekranı yenidən birinci yerə qoyur.",
+      "do": "Bu səhifəni ilk aç",
+      "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
+      "undo": "Əsas ekranı ilk aç",
+      "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
     }
   }
 }

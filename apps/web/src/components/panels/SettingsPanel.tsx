@@ -15,6 +15,7 @@ import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { AccentPicker } from "@/components/AccentPicker";
 import { HomeLayout } from "@/components/layouts/HomeLayout";
+import { FirstPage } from "@/components/pages/FirstPage";
 import { canKeep, keeps, setKeeps, useOffline } from "@/lib/offline/device";
 import { CARD_HOURS, useAccentChoice, useCardHours, useHologram } from "@/lib/preferences";
 import { menuFor, sectionsFor, useOffered } from "@/lib/access";
@@ -367,6 +368,7 @@ function Colour() {
 function HomeScreen() {
   return (
     <section className="max-w-xl rounded-2xl border border-line bg-bg p-4">
+      <FirstPage />
       <HomeLayout />
       <HologramSwitch />
       <CardHours />

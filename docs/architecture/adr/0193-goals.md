@@ -48,6 +48,16 @@ Whatever stops a goal puts it on hold and tells the person, with the reason and 
 
 Nothing goes on without a goal that somebody gave, and the assistant asks before it keeps one. The switch is `feature_goals`.
 
+### In the message box (added 2026-12-30)
+
+People did not find goals: they were behind the tasks. **Goal** is now a choice of the message box, like a deep research, on the web, the phone and
+the terminal. The message is the goal, and its request the first turn, made in one transaction: a goal that is refused (another one under way in this
+conversation, five already, a private conversation) sends nothing, and says why. It has no "reached when": the check reads the message. That
+first turn is the person's own request, with the model and the budget they chose for it.
+
+An answer that did a part of long work can also propose it (ADR-0230): the button asks the assistant to make it a goal, with what shows that it is reached,
+and the person approves it as before.
+
 ## Consequences
 
 - A goal costs its turns, and one small request for each check. The number of turns is on screen before it begins.

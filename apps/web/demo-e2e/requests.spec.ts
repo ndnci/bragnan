@@ -379,7 +379,7 @@ test("at a limit it says so beside the small sphere, and leads to the ways on", 
   // What the sphere says took the place of the button of the pages: they are in the menu.
   await expect(page.getByTestId("turn")).toBeHidden();
   await page.locator('[data-guide="avatar"]').click();
-  await page.getByRole("menuitem", { name: "Your pages" }).click();
+  await page.getByRole("menuitem", { name: "Pages", exact: true }).click();
   await expect(page.getByTestId("turn")).toBeVisible();
 });
 

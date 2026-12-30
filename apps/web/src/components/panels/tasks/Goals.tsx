@@ -1,5 +1,6 @@
 "use client";
 
+import { MOST_TURNS, isOver, lastRun, stateOf, whyOf, type Goal } from "@bragnan/client/goals";
 import { Button, NumberInput, Progress, Textarea } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { ApiError } from "@bragnan/sdk";
@@ -13,13 +14,12 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { DisabledReason, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
-import { GoalBadge, isOver, lastRun, stateOf, useGoalActions, whyOf, type Goal } from "../../goals/meta";
+import { GoalBadge, useGoalActions } from "../../goals/meta";
 import { OpenOption } from "../OptionsSettings";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 
-/** Turns of a goal, when nobody says how many, and at most (`crates/agent/src/goals.rs`). */
+/** Turns of a goal, when nobody says how many (`crates/agent/src/goals.rs`). */
 const TURNS = 10;
-const MOST = 50;
 
 /** Tasks → Goals (ADR-0193): what the assistant keeps at by itself, turn after turn. */
 export function Goals() {
@@ -135,7 +135,7 @@ function GoalRow({ goal: g, off }: { goal: Goal; off: boolean }) {
             </Button>
           </Explained>
         )}
-        {g.state === "paused" && g.turns < MOST && (
+        {g.state === "paused" && g.turns < MOST_TURNS && (
           <DisabledReason
             info={tips(g.turns >= g.max_turns ? "goal.more" : "goal.resume")}
             reason={off ? t("offShort") : null}
@@ -242,7 +242,7 @@ function NewGoal({ onClose }: { onClose: () => void }) {
         label={t("form.turns")}
         description={t("form.turnsHint")}
         min={1}
-        max={MOST}
+        max={MOST_TURNS}
         allowDecimal={false}
         value={turns}
         error={errs.turns}

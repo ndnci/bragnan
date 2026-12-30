@@ -94,8 +94,32 @@ Each release says whether going back is safe:
 
 - **Safe**: the previous version works with the updated database. Set `BRAGNAN_VERSION` back
   and run `docker compose up -d`.
-- **Restore**: the database changed in a way the previous version cannot read. Restore the backup
-  made before updating (`./install.sh restore FILE`), then start the previous version.
+- **Restore**: the database changed in a way the previous version cannot read. The backup made before
+  the update has to come back **together with the version that made it**. Restored alone, it is changed again
+  by the version that runs, and the previous one then refuses it.
+
+What was done since the backup is not in it: it stays in the backup made just before going back.
+
+**With the manager**, press **Go back to …** in **Administration → Updates**. It is there while the server holds a backup
+made by an earlier version. The files and images of that version are checked against the signed list first, and nothing changes
+until they are here. If Bragnan does not start with them, the newer version and its data come back by themselves. In
+**Administration → Server**, restoring any backup of an earlier version offers the same.
+
+**With the installer**, on the server:
+
+```sh
+./install.sh restore backups/bragnan-20270110T031500Z.tar --with-version
+```
+
+**With Docker Compose alone**, the version comes first and starts only once the data is back:
+
+1. `docker compose stop`, then `docker compose up -d postgres`.
+2. In `.env`, set `BRAGNAN_VERSION` to the previous version, and put back its `compose.yml` if the newer one replaced it.
+3. Restore the database and the files from your backup.
+4. `docker compose up -d`.
+
+**On a platform** (Coolify, Dokploy, OpenShip), stop Bragnan, set the previous version, restore the platform's own backup, then
+start it.
 
 ## Publishing releases (maintainers)
 

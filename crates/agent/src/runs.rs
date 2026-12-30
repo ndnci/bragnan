@@ -231,6 +231,15 @@ pub struct Conversation {
     pub updated_at: OffsetDateTime,
 }
 
+impl StartRun {
+    /// Whether the person sends it themselves, and not something that works for them.
+    fn is_theirs(&self) -> bool {
+        self.automation.is_none()
+            && self.task.is_none()
+            && !matches!(self.goal, Some(crate::goals::Towards::Turn(_)))
+    }
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct StartRun {
     pub text: String,
@@ -248,8 +257,8 @@ pub struct StartRun {
     pub automation: Option<(Uuid, Uuid)>,
     /// A task left to the assistant, which it does by itself (ADR-0163).
     pub task: Option<Uuid>,
-    /// A turn of a goal the assistant keeps at (ADR-0193).
-    pub goal: Option<Uuid>,
+    /// A goal the assistant keeps at (ADR-0193): a turn of one, or one that the person gives with this message.
+    pub goal: Option<crate::goals::Towards>,
     /// Files (from Files) attached to the message, in order. At most [`MAX_ATTACHMENTS`].
     pub attachments: Vec<Uuid>,
     /// The screen it was written on can show a guide (`show_in_app`).
@@ -592,8 +601,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         (Some(_), ..) => crate::together::TRIGGER,
         (None, Some(_), ..) => "automation",
         (None, None, Some(_), _) => crate::alone::TRIGGER,
-        (None, None, None, Some(_)) => crate::goals::TRIGGER,
-        (None, None, None, None) => "user",
+        (None, None, None, Some(crate::goals::Towards::Turn(_))) => crate::goals::TRIGGER,
+        (None, None, None, _) => "user",
     })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
@@ -656,11 +665,15 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     if let Some(task) = input.task {
         crate::alone::begun(&mut tx, scope, task, run_id).await?;
     }
-    if let Some(goal) = input.goal {
-        crate::goals::begun(&mut tx, scope, goal, run_id).await?;
+    match input.goal {
+        Some(crate::goals::Towards::Turn(goal)) => crate::goals::begun(&mut tx, scope, goal, run_id).await?,
+        Some(crate::goals::Towards::Said) => {
+            crate::goals::given(&mut tx, scope, text, conversation_id, run_id).await?;
+        }
+        None => {}
     }
     // Their own words may start an automation (ADR-0194).
-    let theirs = input.automation.is_none() && input.task.is_none() && input.goal.is_none();
+    let theirs = input.is_theirs();
     if theirs && private.is_none() {
         crate::automation_care::said(&mut tx, scope, run_id, text).await?;
     }
@@ -725,8 +738,7 @@ enum Chosen {
 /// refused; a kept choice refused by the space only does not apply there; a kept choice that can
 /// no longer be used at all is cleared, and the message is refused saying so.
 async fn choose(tx: &mut Tx, input: &StartRun, own_workspace: Uuid) -> Result<Chosen, Error> {
-    let theirs = input.automation.is_none() && input.task.is_none() && input.goal.is_none();
-    let kept = if input.model.is_none() && theirs {
+    let kept = if input.model.is_none() && input.is_theirs() {
         model_choice::kept(tx).await?
     } else {
         None

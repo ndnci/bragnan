@@ -18,6 +18,7 @@ import { AnswerValues, type Ask, type Compared } from "./answer/context";
 import { CopyAnswer } from "./answer/CopyAnswer";
 import { Dislike } from "./answer/Dislike";
 import { ReportAnswer } from "./answer/ReportAnswer";
+import { GoalLine } from "./GoalLine";
 import { Icon } from "./icons";
 import { Button, Card } from "./kit";
 import { MakeApp } from "./MakeApp";
@@ -136,6 +137,7 @@ export function AnswerCard({
             </AnswerValues>
           </View>
           {canMakeApp && <MakeApp runId={id} />}
+          <GoalLine runId={id} done={done} />
           {done && (
             <View style={styles.says}>
               {view.phase === "succeeded" && (

@@ -29,6 +29,7 @@ import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
+import { goesOn as goalGoesOn } from "@bragnan/client/goals";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
 import { copies, forgetHere } from "./offline/device";
@@ -356,6 +357,8 @@ export function useStartRun() {
       urgent?: boolean;
       /** It checks its answer before it gives it (ADR-0237). */
       check?: boolean;
+      /** It is a goal: other turns follow by themselves until it is reached (ADR-0193). */
+      goal?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
       budget_micros?: number;
       /** The minutes it may work. */
@@ -6386,8 +6389,7 @@ export function useGoals() {
   return useQuery({
     queryKey: goalsKey,
     queryFn: () => unwrap(api.GET("/api/v1/goals")),
-    refetchInterval: (q) =>
-      q.state.data?.goals.some((g) => ["waiting", "working", "checking"].includes(g.state)) ? 5_000 : false,
+    refetchInterval: (q) => (q.state.data?.goals.some(goalGoesOn) ? 5_000 : false),
   });
 }
 

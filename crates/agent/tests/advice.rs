@@ -2,6 +2,7 @@
 //! What is proposed under an answer and beside a message (ADR-0230): only where it can be taken, and not for ever.
 
 use bragnan_agent::advice::{self, Ways};
+use bragnan_agent::goals::Towards;
 use bragnan_agent::private::Private;
 use bragnan_agent::runs::{self, Run, StartRun};
 use bragnan_core::features::On;
@@ -21,6 +22,7 @@ const ALL: Ways = Ways {
     research: true,
     check: true,
     automate: false,
+    goal: true,
 };
 const ANSWER: &str = "It may be 42.\n\n```view:advice\n{\"way\": \"think\", \"why\": \"To check it.\"}\n```";
 
@@ -272,6 +274,29 @@ async fn what_is_asked_on_three_days_could_come_by_itself_and_is_proposed_once()
     advice::automated(&mut tx, run.id).await.unwrap();
     tx.commit().await.unwrap();
     assert_eq!(w.kept(&run).await, (Some("automate".into()), true));
+}
+
+#[tokio::test]
+async fn long_work_can_be_made_a_goal_once_in_a_conversation() {
+    let w = World::new().await;
+    let run = w.say("Compare ten electric bikes").await;
+    assert!(w.ways(&run, &features("on")).await.goal);
+    let answer = "Two of them.\n\n```view:advice\n{\"way\": \"goal\", \"why\": \"Eight are left.\"}\n```";
+    runs::add_answer(&w.db, w.me, &run, answer, ALL).await.unwrap();
+    assert_eq!(w.kept(&run).await, (Some("goal".into()), false));
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    advice::followed(&mut tx, run.id, "goal").await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(w.kept(&run).await, (Some("goal".into()), true));
+
+    let towards = w
+        .ask(StartRun {
+            text: "Compare ten cars".into(),
+            goal: Some(Towards::Said),
+            ..StartRun::default()
+        })
+        .await;
+    assert!(!w.ways(&towards, &features("on")).await.goal, "it has one");
 }
 
 #[tokio::test]

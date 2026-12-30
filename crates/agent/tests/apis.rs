@@ -640,6 +640,7 @@ async fn a_header_of_the_vault_is_sent_and_never_shown_nor_moved() {
         panic!("described by hand");
     };
     let header = bragnan_apis::SecretHeader {
+        field: None,
         item: app,
         before: "App ".into(),
     };

@@ -85,6 +85,9 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// The message is a goal: your assistant goes on by itself, turn after turn, until it is reached
+    #[arg(long, conflicts_with = "private")]
+    goal: bool,
     /// The most it may spend, in the currency of your Bragnan
     #[arg(long, value_name = "AMOUNT", value_parser = talk::amount)]
     budget: Option<f64>,
@@ -967,6 +970,8 @@ enum PageCmd {
         #[arg(value_name = "WIDGET")]
         tile: String,
     },
+    /// Choose the one that opens when you come to Bragnan; without a page, the home screen does
+    First { page: Option<String> },
     /// Delete one, with what is on it
     Delete {
         page: String,
@@ -1182,6 +1187,7 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        goal: args.goal,
         budget: args.budget,
         minutes: args.minutes,
         model: args.model,
@@ -1531,6 +1537,7 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
         },
         Cmd::Tables { action, search } => match action {
