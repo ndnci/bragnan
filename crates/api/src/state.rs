@@ -16,6 +16,9 @@ pub struct AppState {
     pub db: Db,
     pub queue: Queue,
     pub auth_limiter: Arc<RateLimiter>,
+    /// Who guessed too many passwords and waits, and the check against robots (ADR-0278). Kept when settings change.
+    pub guard: Arc<crate::sign_in_guard::Guard>,
+    pub robot_checks: Arc<crate::robot_check::RobotChecks>,
     /// Every API request, per client address (`BRAGNAN_API_RATE_LIMIT`); `None` when off.
     pub api_limiter: Option<Arc<RateLimiter>>,
     /// Checks of the connected services of a person: each one reaches another server.
@@ -145,6 +148,8 @@ impl AppState {
             db,
             // 10 attempts per 5 minutes per (ip, route) — generous for humans, slow for brute force.
             auth_limiter: Arc::new(RateLimiter::new(10, Duration::from_secs(300))),
+            guard: Arc::default(),
+            robot_checks: Arc::default(),
             // Enough to connect a few services and mend their addresses in one go.
             mcp_limiter: Arc::new(RateLimiter::new(30, Duration::from_secs(300))),
             app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),

@@ -100,7 +100,7 @@ export const menuPages: readonly MenuPage[] = [
     panel: "admin",
     group: "accounts",
     icon: IconUsers,
-    sections: ["members", "roles", "signOn", "directory"],
+    sections: ["members", "roles", "signInProtection", "signOn", "directory"],
   },
   { id: "subscription", panel: "admin", group: "accounts", sections: ["subscription"] },
   { id: "audit", panel: "admin", group: "accounts", sections: ["audit"] },

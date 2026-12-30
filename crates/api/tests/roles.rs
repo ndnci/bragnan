@@ -202,6 +202,7 @@ const OPEN: &[&str] = &[
     "POST /auth/passkey",
     "POST /auth/passkey/options",
     "POST /auth/refresh",
+    "GET /auth/robot-check",
     "POST /auth/saml/acs",
     "GET /auth/saml/finish",
     "GET /auth/saml/metadata",

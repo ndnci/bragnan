@@ -349,6 +349,19 @@
     "withPasskey": "Kirjaudu sisään pääsyavaimella",
     "passkeyRefused": "Tätä pääsyavainta ei ole rekisteröity tänne tai se on poistettu."
   },
+  "robotCheck": {
+    "title": "Robottitarkistus",
+    "first": "Näytä ensin, ettet ole robotti.",
+    "working": "Tarkistetaan, ettet ole robotti. Sinun ei tarvitse tehdä mitään, tämä kestää hetken…",
+    "failed": "Robottitarkistus ei latautunut. Selaimessasi oleva estäjä voi estää sen. Pääsyavain tai muu kirjautumistapa toimii ilman sitä.",
+    "trialTitle": "Kokeile ensin tässä",
+    "trialWhy": "Se otetaan käyttöön vasta, kun se toimii tällä osoitteella, jotta ketään ei jätetä ulkopuolelle.",
+    "trialKeys": "Täytä molemmat avaimet, niin se ilmestyy tähän.",
+    "trialPassed": "Se toimii. Voit tallentaa.",
+    "trialRefused": "Palvelu ei hyväksynyt vastausta. Yritä uudelleen.",
+    "trialSecret": "Palvelu ei tunne tätä salaista avainta. Tarkista, että molemmat avaimet ovat samalta sivustolta.",
+    "trialKey": "Palvelu ei näyttänyt mitään. Tarkista sivuston avain ja se, että palvelu sallii tämän osoitteen sille."
+  },
   "settings": {
     "tabs": {
       "general": "Profiili",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "Yhdistetyt palvelut",
       "signOn": "Kertakirjautuminen",
+      "signInProtection": "Kirjautumisen suojaus",
       "chatApps": "Chat-sovellukset ja puhelimet",
       "retention": "Rajoitukset ja säilytys",
       "network": "Verkko ja luottamus",
@@ -1921,6 +1935,7 @@
     "not_found": "Ei löytynyt.",
     "conflict": "Tämä on jo olemassa.",
     "rate_limited": "Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.",
+    "waitMinutes": "Liian monta yritystä. Yritä uudelleen {minutes, plural, one {# minuutin} other {# minuutin}} kuluttua.",
     "validation_failed": "Tarkista korostetut kentät.",
     "invalidCredentials": "Virheellinen sähköposti tai salasana.",
     "invalidSetupToken": "Tämä asetuslinkki ei enää toimi: se on vanhentunut tai uudempi on korvannut sen. Käytä uusinta linkkiä, jonka palvelin tulosti, tai hanki uusi komennolla ”bragnan admin bootstrap-token”.",
@@ -7307,6 +7322,13 @@
         "ok": "Kirjautuminen {name}:llä on määritetty.",
         "off": "Kirjautumista identiteettipalveluntarjoajalla ei ole määritetty.",
         "action": "Määritä kertakirjautuminen"
+      },
+      "robot_check": {
+        "title": "Robottitarkistus",
+        "ok": "Kirjautumissivu tarkistaa, ettei sitä täytetä ohjelmalla.",
+        "warning": "Robottitarkistuspalvelu ei enää toimi. Bragnanin oma tarkistus korvaa sen väliaikaisesti.",
+        "off": "Kirjautumissivulla ei ole robottitarkistusta. Väärille salasanoille on joka tapauksessa raja.",
+        "action": "Avaa kirjautumisen suojaus"
       },
       "updates": {
         "title": "Päivitykset",
@@ -13613,6 +13635,7 @@
     "range": "Välillä {min} ja {max}.",
     "suits": "Suositeltu tälle palvelimelle: {value}.",
     "overSuits": "Tämä palvelin saattaa hidastua: sen muistin ja prosessorien vuoksi suositellaan {value}.",
+    "tryFirst": "Kokeile ensin yllä.",
     "default": "Oletus: {value}.",
     "errors": {
       "required": "Täytä tämä.",
@@ -13635,6 +13658,10 @@
     "signOn": {
       "title": "Kertakirjautuminen",
       "intro": "Ihmiset kirjautuvat Bragnaniin sillä tilillä, joka heillä on jo identiteetintarjoajallasi (Keycloak, Authentik, Microsoft Entra, Google Workspace tai mikä tahansa OpenID Connect- tai SAML-tarjoaja), tai LDAP-hakemiston salasanallaan. Heidän salasanansa pysyy siellä."
+    },
+    "signInProtection": {
+      "title": "Kirjautumisen suojaus",
+      "intro": "Mikä estää jotakuta tai ohjelmaa arvaamasta salasanoja kirjautumissivulla."
     },
     "chatApps": {
       "title": "Chat-sovellukset ja puhelimet",
@@ -13784,6 +13811,40 @@
         "link_by_emailHint": "Ensimmäisellä kerralla henkilö, jonka osoite hakemistossa on täällä olevan tilin osoite, kirjautuu siihen tiliin. Ota se käyttöön vain, jos ihmiset eivät voi vaihtaa omaa osoitettaan hakemistossa: muuten kuka tahansa voisi ottaa tilin haltuunsa. Kun se on pois päältä, ihmiset linkittävät tilinsä itse kohdassa Oma Bragnan, Turvallisuus.",
         "create_accounts": "Luo tilejä uusille ihmisille",
         "create_accountsHint": "Jokainen, jonka haku löytää, saa tilin täällä ensimmäisellä kirjautumiskerralla. Rajoittaaksesi sen ryhmään, kerro se siinä, miten joku löydetään."
+      },
+      "sign_in_tries": {
+        "name": "Väärät salasanat",
+        "about": "Liian monen jälkeen yrittäjän on odotettava, ja joka kerta kaksi kertaa kauemmin, enintään tunnin. Se lasketaan jokaiselle osoitteelle ja jokaiselle tilille erikseen. Aiemmin kirjautunut selain lasketaan erikseen: kukaan ei voi lukita sinua ulos kirjoittamalla sähköpostiosoitteesi.",
+        "tries": "Yritykset",
+        "triesHint": "Kuinka monta väärää salasanaa hyväksytään ennen odotusta.",
+        "minutes": "Ensimmäinen odotus, minuutteina",
+        "minutesHint": "Myös se, kuinka kauan väärä salasana lasketaan."
+      },
+      "robot_check": {
+        "name": "Robottitarkistus",
+        "about": "Ennen kuin salasanaa katsotaan, kirjautumissivu tarkistaa, ettei sitä täytetä ohjelmalla.",
+        "service": "Tarkistus",
+        "service_off": "Ei mitään",
+        "service_offHint": "Vain väärien salasanojen määrä suojaa kirjautumista.",
+        "service_own": "Bragnanin oma",
+        "service_ownHint": "Suositeltu. Selain tekee pienen laskennan itse: ei mitään klikattavaa, ei tiliä, eikä kukaan ulkopuolinen saa siitä tietoa.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Ilmainen. Useimmat ihmiset näkevät vain ruudun, joka rastittuu itsestään.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "Rastitettava ruutu, joskus valittavia kuvia.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Versio 2, rastitettavalla ruudulla. Google näkee, kuka kirjautuu ja mistä.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Myös laskenta, jonka tekee saksalainen yritys. Maksullinen kokeilujakson jälkeen.",
+        "when": "Milloin",
+        "when_after_failures": "Väärien salasanojen jälkeen",
+        "when_after_failuresHint": "Suositeltu. Ihmiset, jotka kirjoittavat oikean salasanan, eivät näe sitä koskaan.",
+        "when_always": "Jokaisella kirjautumisella",
+        "when_alwaysHint": "Kaikki läpäisevät sen joka kerta.",
+        "site_key": "Sivuston avain",
+        "site_keyHint": "Julkinen avain. Tämän palvelun ohjelma ajetaan silloin kirjautumissivulla, jossa salasanat kirjoitetaan: valitse sellainen, johon luotat.",
+        "secret": "Salainen avain",
+        "secretHint": "Tallennettu salattuna. Vain tämä palvelin käyttää sitä."
       },
       "telegram": {
         "name": "Telegram",
@@ -17030,7 +17091,8 @@
       "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
       "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
-    }
+    },
+    "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta."
   },
   "selfCheck": {
     "title": "Tarkista ennen vastaamista",
@@ -17479,5 +17541,23 @@
       "connect": "Yhdistä pankki",
       "unknown": "Ei tiedossa"
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Nyt pidätetty",
+    "heldIntro": "Ne, jotka kirjoittivat liian monta väärää salasanaa ja odottavat ennen seuraavaa yritystä.",
+    "nobody": "Ketään ei ole pidätettynä.",
+    "kinds": {
+      "address": "Tämä osoite odottaa.",
+      "account": "Tämä tili on pidätetty, jos selain ei ole koskaan kirjautunut siihen.",
+      "known_device": "Tämä tili on pidätetty, jos selain on kirjautunut siihen aiemmin."
+    },
+    "left": "{minutes, plural, one {# minuutti jäljellä.} other {# minuuttia jäljellä.}}",
+    "letIn": "Päästä sisään",
+    "refused": "{count, plural, =0 {Ei väärää salasanaa viimeisten 24 tunnin aikana.} one {# väärä salasana viimeisten 24 tunnin aikana.} other {# väärää salasanaa viimeisten 24 tunnin aikana, osoitteista {addresses, plural, one {# osoite} other {# osoitetta}}.}}",
+    "sharedAddress": "Yksityisen verkon osoite on pidätetty. Jos kävijät tulevat välityspalvelimen kautta, Bragnan saattaa nähdä heidät kaikki yhtenä: kerro sille, että se luottaa siihen välityspalvelimeen kohdassa Verkko ja luottamus, Välityspalvelimet.",
+    "secondStep": "{count, plural, =0 {Kenelläkään ei ole vielä toista vaihetta} one {# tilillä on toinen vaihe} other {# tilillä on toinen vaihe}}, {people} ihmisestä: todennussovellus tai pääsyavain. Se suojaa parhaiten varastettua salasanaa vastaan.",
+    "openMembers": "Avaa jäsenet",
+    "troubleKey": "{service} ei enää tunne salaista avainta. Bragnanin oma tarkistus korvaa sen sillä välin: anna uusi avain yllä.",
+    "troubleSilent": "{service} ei vastaa. Bragnanin oma tarkistus korvaa sen, kunnes se palaa."
   }
 }

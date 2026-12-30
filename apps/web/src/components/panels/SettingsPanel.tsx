@@ -46,6 +46,7 @@ import { PasswordSettings } from "./PasswordSettings";
 import { SecuritySettings } from "./SecuritySettings";
 import { AccountsSettings } from "./AccountsSettings";
 import { MyRole, RolesSettings } from "./RolesSettings";
+import { SignInProtectionSettings } from "./SignInProtection";
 import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
@@ -186,6 +187,7 @@ export const sections: Record<string, React.ComponentType> = {
   subscription: SubscriptionSettings,
   roles: RolesSettings,
   autonomy: AutonomySettings,
+  signInProtection: SignInProtectionSettings,
   signOn: SignOnSettings,
   audit: AuditLog,
 };

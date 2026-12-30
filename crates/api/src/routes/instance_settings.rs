@@ -257,7 +257,7 @@ fn has_service(unit: &Unit) -> bool {
 
 /// Each check sends a secret to another service: limited like sign-in attempts, apart from the
 /// other checks of this person.
-fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
+pub(super) fn limit(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
     if !state
         .auth_limiter
         .check(&format!("instance-setting|{}", ctx.user_id))

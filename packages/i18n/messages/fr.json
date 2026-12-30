@@ -349,6 +349,19 @@
     "withPasskey": "Se connecter avec une clé d’accès",
     "passkeyRefused": "Cette clé d’accès n’est pas enregistrée ici, ou elle a été supprimée."
   },
+  "robotCheck": {
+    "title": "Vérification anti-robots",
+    "first": "Montrez d’abord que vous n’êtes pas un robot.",
+    "working": "Bragnan vérifie que vous n’êtes pas un robot. Vous n’avez rien à faire, cela prend un instant…",
+    "failed": "La vérification anti-robots n’a pas pu se charger. Un bloqueur dans votre navigateur peut l’en empêcher. Une clé d’accès, ou un autre moyen de connexion, fonctionne sans elle.",
+    "trialTitle": "Essayez d’abord ici",
+    "trialWhy": "Elle n’est activée qu’une fois qu’elle fonctionne sur cette adresse, afin que personne ne soit bloqué.",
+    "trialKeys": "Renseignez les deux clés, et elle apparaît ici.",
+    "trialPassed": "Cela fonctionne. Vous pouvez enregistrer.",
+    "trialRefused": "Le service n’a pas accepté la réponse. Réessayez.",
+    "trialSecret": "Le service ne connaît pas cette clé secrète. Vérifiez que les deux clés appartiennent au même site.",
+    "trialKey": "Le service n’a rien affiché. Vérifiez la clé de site et que cette adresse est autorisée pour celle-ci auprès du service."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "Services connectés",
       "signOn": "Connexion unique (SSO)",
+      "signInProtection": "Sécurité de la connexion",
       "chatApps": "Messageries et téléphones",
       "retention": "Limites et conservation",
       "network": "Réseau et confiance",
@@ -1921,6 +1935,7 @@
     "not_found": "Introuvable.",
     "conflict": "Cela existe déjà.",
     "rate_limited": "Trop de tentatives. Patientez quelques minutes puis réessayez.",
+    "waitMinutes": "Trop de tentatives. Réessayez dans {minutes, plural, one {# minute} other {# minutes}}.",
     "validation_failed": "Veuillez vérifier les champs signalés.",
     "invalidCredentials": "E-mail ou mot de passe incorrect.",
     "invalidSetupToken": "Ce lien d’installation ne fonctionne plus : il a expiré, ou un lien plus récent l’a remplacé. Utilisez le dernier lien affiché par le serveur, ou obtenez-en un nouveau avec « bragnan admin bootstrap-token ».",
@@ -7307,6 +7322,13 @@
         "ok": "La connexion avec {name} est configurée.",
         "off": "La connexion avec un fournisseur d’identité n’est pas configurée.",
         "action": "Configurer l’authentification unique"
+      },
+      "robot_check": {
+        "title": "Vérification anti-robots",
+        "ok": "La page de connexion vérifie qu’elle n’est pas remplie par un programme.",
+        "warning": "Le service de vérification anti-robots ne fonctionne plus. La vérification propre à Bragnan le remplace en attendant.",
+        "off": "La page de connexion n’a pas de vérification anti-robots. Les mauvais mots de passe sont limités quand même.",
+        "action": "Ouvrir la sécurité de connexion"
       },
       "updates": {
         "title": "Mises à jour",
@@ -13613,6 +13635,7 @@
     "range": "Entre {min} et {max}.",
     "suits": "Recommandé pour ce serveur : {value}.",
     "overSuits": "Ce serveur peut ralentir : pour sa mémoire vive et ses processeurs, {value} est recommandé.",
+    "tryFirst": "Essayez d’abord ci-dessus.",
     "default": "Par défaut : {value}.",
     "errors": {
       "required": "À remplir.",
@@ -13635,6 +13658,10 @@
     "signOn": {
       "title": "Connexion unique (SSO)",
       "intro": "Les personnes se connectent à Bragnan avec le compte qu’elles possèdent déjà chez votre fournisseur d’identité (Keycloak, Authentik, Microsoft Entra, Google Workspace, ou tout fournisseur OpenID Connect ou SAML), ou avec leur mot de passe d’un annuaire LDAP. Leur mot de passe reste là-bas."
+    },
+    "signInProtection": {
+      "title": "Sécurité de la connexion",
+      "intro": "Ce qui empêche quelqu’un, ou un programme, de deviner les mots de passe sur la page de connexion."
     },
     "chatApps": {
       "title": "Messageries et téléphones",
@@ -13784,6 +13811,40 @@
         "link_by_emailHint": "La première fois, une personne dont l’adresse dans l’annuaire est celle d’un compte ici se connecte à ce compte. Activez-le uniquement si les personnes ne peuvent pas changer leur propre adresse dans l’annuaire : sinon, n’importe qui pourrait prendre le contrôle d’un compte. Lorsqu’il est désactivé, les personnes lient elles-mêmes leur compte dans Mon Bragnan, Sécurité.",
         "create_accounts": "Créer des comptes pour les nouvelles personnes",
         "create_accountsHint": "Toute personne trouvée par la recherche obtient un compte ici lors de sa première connexion. Pour limiter à un groupe, indiquez-le dans la manière de trouver une personne."
+      },
+      "sign_in_tries": {
+        "name": "Mauvais mots de passe",
+        "about": "Après trop de tentatives, la personne qui essaie doit attendre, et deux fois plus longtemps à chaque fois, jusqu’à une heure. C’est compté pour chaque adresse et pour chaque compte. Un navigateur qui s’est déjà connecté est compté à part : personne ne peut vous bloquer en saisissant votre adresse e-mail.",
+        "tries": "Tentatives",
+        "triesHint": "Combien de mauvais mots de passe sont acceptés avant une attente.",
+        "minutes": "Première attente, en minutes",
+        "minutesHint": "Aussi la durée pendant laquelle un mauvais mot de passe est compté."
+      },
+      "robot_check": {
+        "name": "Vérification anti-robots",
+        "about": "Avant qu’un mot de passe soit examiné, la page de connexion vérifie qu’elle n’est pas remplie par un programme.",
+        "service": "Vérification",
+        "service_off": "Aucune",
+        "service_offHint": "Seul le nombre de mauvais mots de passe protège la connexion.",
+        "service_own": "Celle de Bragnan",
+        "service_ownHint": "Recommandé. Le navigateur fait un petit calcul tout seul : rien à cliquer, aucun compte, et personne à l’extérieur n’en est informé.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Gratuit. La plupart des gens ne voient qu’une case qui se coche toute seule.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "Une case à cocher, parfois des images à sélectionner.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Version 2, avec la case à cocher. Google voit qui se connecte depuis où.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Un calcul aussi, réalisé par une entreprise en Allemagne. Payant après un essai.",
+        "when": "Quand",
+        "when_after_failures": "Après des mauvais mots de passe",
+        "when_after_failuresHint": "Recommandé. Les personnes qui saisissent le bon mot de passe ne la voient jamais.",
+        "when_always": "À chaque connexion",
+        "when_alwaysHint": "Tout le monde la passe à chaque fois.",
+        "site_key": "Clé de site",
+        "site_keyHint": "La clé publique. Le programme de ce service s’exécute alors sur la page de connexion, là où les mots de passe sont saisis : choisissez un service en qui vous avez confiance.",
+        "secret": "Clé secrète",
+        "secretHint": "Enregistrée chiffrée. Seul ce serveur l’utilise."
       },
       "telegram": {
         "name": "Telegram",
@@ -17030,7 +17091,8 @@
       "upload": "L’image est ajoutée à vos fichiers, puis affichée sur cette page.",
       "askNew": "Effacez ce widget pour un autre sujet. La conversation reste dans vos demandes.",
       "askOpen": "Affichez cette conversation sur l’écran d’accueil, avec tout ce que Bragnan a fait pour elle."
-    }
+    },
+    "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro."
   },
   "selfCheck": {
     "title": "Vérifier avant de répondre",
@@ -17479,5 +17541,23 @@
       "connect": "Connecter une banque",
       "unknown": "Inconnu"
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Bloqués en ce moment",
+    "heldIntro": "Ceux qui ont saisi trop de mots de passe erronés et attendent avant la prochaine tentative.",
+    "nobody": "Personne n’est bloqué.",
+    "kinds": {
+      "address": "Cette adresse attend.",
+      "account": "Ce compte attend, depuis des navigateurs qui ne s’y sont jamais connectés.",
+      "known_device": "Ce compte attend, depuis un navigateur qui s’y est déjà connecté."
+    },
+    "left": "{minutes, plural, one {# minute restante.} other {# minutes restantes.}}",
+    "letIn": "Laisser entrer",
+    "refused": "{count, plural, =0 {Aucun mot de passe erroné au cours des dernières 24 heures.} one {# mot de passe erroné au cours des dernières 24 heures.} other {# mots de passe erronés au cours des dernières 24 heures, depuis {addresses, plural, one {# adresse} other {# adresses}}.}}",
+    "sharedAddress": "Une adresse d’un réseau privé est bloquée. Si les visiteurs passent par un proxy, Bragnan peut les voir tous comme un seul : dites-lui de faire confiance à ce proxy, dans Réseau et confiance, Proxys.",
+    "secondStep": "{count, plural, =0 {Personne n’a encore de deuxième étape} one {# compte a une deuxième étape} other {# comptes ont une deuxième étape}}, sur {people} : une app d’authentification ou une clé d’accès. C’est ce qui protège le mieux contre un mot de passe volé.",
+    "openMembers": "Ouvrir Membres",
+    "troubleKey": "{service} ne connaît plus la clé secrète. La vérification propre à Bragnan la remplace en attendant : donnez une nouvelle clé ci-dessus.",
+    "troubleSilent": "{service} ne répond pas. La vérification propre à Bragnan la remplace jusqu’à son retour."
   }
 }

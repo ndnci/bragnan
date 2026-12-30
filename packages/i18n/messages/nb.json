@@ -349,6 +349,19 @@
     "withPasskey": "Logg inn med en passnøkkel",
     "passkeyRefused": "Den passnøkkelen er ikke registrert her, eller den er fjernet."
   },
+  "robotCheck": {
+    "title": "Sjekk mot roboter",
+    "first": "Vis først at du ikke er en robot.",
+    "working": "Sjekker at du ikke er en robot. Ingenting å gjøre, det tar et øyeblikk…",
+    "failed": "Sjekken mot roboter ble ikke lastet. En blokkerer i nettleseren din kan stoppe den. En passnøkkel, eller en annen måte å logge inn på, fungerer uten den.",
+    "trialTitle": "Prøv det her først",
+    "trialWhy": "Det slås bare på når det fungerer på denne adressen, slik at ingen blir stengt ute.",
+    "trialKeys": "Fyll inn begge nøklene, så vises det her.",
+    "trialPassed": "Det fungerer. Du kan lagre.",
+    "trialRefused": "Tjenesten godtok ikke svaret. Prøv igjen.",
+    "trialSecret": "Tjenesten kjenner ikke denne hemmelige nøkkelen. Sjekk at begge nøklene er fra samme nettsted.",
+    "trialKey": "Tjenesten viste ingenting. Sjekk nettstedsnøkkelen, og at denne adressen er tillatt for den hos tjenesten."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "Tilkoblede tjenester",
       "signOn": "Enkel pålogging",
+      "signInProtection": "Innloggingssikkerhet",
       "chatApps": "Chatteapper og telefoner",
       "retention": "Grenser og oppbevaring",
       "network": "Nettverk og tillit",
@@ -1921,6 +1935,7 @@
     "not_found": "Ikke funnet.",
     "conflict": "Dette finnes allerede.",
     "rate_limited": "For mange forsøk. Vent noen minutter og prøv igjen.",
+    "waitMinutes": "For mange forsøk. Prøv igjen om {minutes, plural, one {# minutt} other {# minutter}}.",
     "validation_failed": "Vennligst sjekk de uthevede feltene.",
     "invalidCredentials": "Ugyldig e-post eller passord.",
     "invalidSetupToken": "Denne oppsettslenken fungerer ikke lenger: den er utløpt, eller en nyere har erstattet den. Bruk den siste lenken serveren skrev ut, eller få en ny med «bragnan admin bootstrap-token».",
@@ -7307,6 +7322,13 @@
         "ok": "Pålogging med {name} er satt opp.",
         "off": "Pålogging med en identitetsleverandør er ikke satt opp.",
         "action": "Sett opp enkeltpålogging"
+      },
+      "robot_check": {
+        "title": "Sjekk mot roboter",
+        "ok": "Innloggingssiden sjekker at den ikke fylles ut av et program.",
+        "warning": "Tjenesten for sjekken mot roboter fungerer ikke lenger. Bragnans egen sjekk erstatter den i mellomtiden.",
+        "off": "Innloggingssiden har ingen sjekk mot roboter. Feil passord begrenses likevel.",
+        "action": "Åpne Innloggingssikkerhet"
       },
       "updates": {
         "title": "Oppdateringer",
@@ -13613,6 +13635,7 @@
     "range": "Mellom {min} og {max}.",
     "suits": "Anbefalt for denne serveren: {value}.",
     "overSuits": "Denne serveren kan bli treg: for minnet og prosessorene, anbefales {value}.",
+    "tryFirst": "Prøv det ovenfor først.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fyll ut dette.",
@@ -13635,6 +13658,10 @@
     "signOn": {
       "title": "Enkel innlogging (SSO)",
       "intro": "Personer logger inn på Bragnan med kontoen de allerede har hos identitetsleverandøren din (Keycloak, Authentik, Microsoft Entra, Google Workspace, eller en hvilken som helst OpenID Connect- eller SAML-leverandør), eller med passordet sitt fra en LDAP-katalog. Passordet deres blir der."
+    },
+    "signInProtection": {
+      "title": "Innloggingssikkerhet",
+      "intro": "Hva som stopper noen, eller et program, fra å gjette passord på innloggingssiden."
     },
     "chatApps": {
       "title": "Chat-apper og telefoner",
@@ -13784,6 +13811,40 @@
         "link_by_emailHint": "Første gangen logger en person hvis adresse i katalogen er den samme som en konto her, seg inn på den kontoen. Slå det på bare hvis folk ikke kan endre sin egen adresse i katalogen: ellers kan hvem som helst overta en konto. Når det er av, kobler folk kontoen sin selv i Min Bragnan, Sikkerhet.",
         "create_accounts": "Opprett kontoer for nye personer",
         "create_accountsHint": "Alle som søket finner, får en konto her ved første innlogging. For å begrense det til en gruppe, angi det i hvordan noen blir funnet."
+      },
+      "sign_in_tries": {
+        "name": "Feil passord",
+        "about": "Etter for mange må den som prøver vente, og dobbelt så lenge hver gang, opptil en time. Det telles for hver adresse og for hver konto. En nettleser som har logget inn før, telles for seg: ingen kan låse deg ute ved å skrive inn e-posten din.",
+        "tries": "Forsøk",
+        "triesHint": "Hvor mange feil passord som godtas før en ventetid.",
+        "minutes": "Første ventetid, i minutter",
+        "minutesHint": "Også hvor lenge et feil passord telles."
+      },
+      "robot_check": {
+        "name": "Sjekk mot roboter",
+        "about": "Før et passord blir sett på, sjekker innloggingssiden at den ikke fylles ut av et program.",
+        "service": "Sjekk",
+        "service_off": "Ingen",
+        "service_offHint": "Bare antallet feil passord beskytter innloggingen.",
+        "service_own": "Bragnans egen",
+        "service_ownHint": "Anbefalt. Nettleseren gjør en liten beregning selv: ingenting å klikke på, ingen konto, og ingen utenfor får høre om det.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Gratis. De fleste ser bare en boks som krysser seg av selv.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "En boks å krysse av, noen ganger bilder å velge.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Versjon 2, med boksen å krysse av. Google ser hvem som logger inn fra hvor.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Også en beregning, laget av et selskap i Tyskland. Betalt etter en prøveperiode.",
+        "when": "Når",
+        "when_after_failures": "Etter feil passord",
+        "when_after_failuresHint": "Anbefalt. Personer som skriver riktig passord, ser den aldri.",
+        "when_always": "Ved hver innlogging",
+        "when_alwaysHint": "Alle passerer den hver gang.",
+        "site_key": "Nettstedsnøkkel",
+        "site_keyHint": "Den offentlige. Programmet til denne tjenesten kjører da på innloggingssiden, der passord skrives inn: velg en du stoler på.",
+        "secret": "Hemmelig nøkkel",
+        "secretHint": "Lagret kryptert. Bare denne serveren bruker den."
       },
       "telegram": {
         "name": "Telegram",
@@ -17030,7 +17091,8 @@
       "upload": "Bildet legges i filene dine og deretter på denne siden.",
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
       "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den."
-    }
+    },
+    "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null."
   },
   "selfCheck": {
     "title": "Kontroller før det svarer",
@@ -17479,5 +17541,23 @@
       "connect": "Koble til en bank",
       "unknown": "Ukjent"
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Holdt tilbake nå",
+    "heldIntro": "Den som har skrevet inn for mange feil passord og venter før neste forsøk.",
+    "nobody": "Ingen er holdt tilbake.",
+    "kinds": {
+      "address": "Denne adressen venter.",
+      "account": "Denne kontoen venter, fra nettlesere som aldri har logget inn på den.",
+      "known_device": "Denne kontoen venter, fra en nettleser som har logget inn på den før."
+    },
+    "left": "{minutes, plural, one {# minutt igjen.} other {# minutter igjen.}}",
+    "letIn": "Slipp inn",
+    "refused": "{count, plural, =0 {Ingen feil passord de siste 24 timene.} one {# feil passord de siste 24 timene.} other {# feil passord de siste 24 timene, fra {addresses, plural, one {# adresse} other {# adresser}}.}}",
+    "sharedAddress": "En adresse i et privat nettverk er holdt tilbake. Hvis besøkende kommer gjennom en proxy, kan Bragnan se dem alle som én: be den om å stole på den proxyen, under Nettverk og tillit, Proxier.",
+    "secondStep": "{count, plural, =0 {Ingen har et andre trinn ennå} one {# konto har et andre trinn} other {# kontoer har et andre trinn}}, av {people}: en autentiseringsapp eller en passnøkkel. Det er det som beskytter best mot et stjålet passord.",
+    "openMembers": "Åpne medlemmer",
+    "troubleKey": "{service} kjenner ikke den hemmelige nøkkelen lenger. Bragnans egen sjekk erstatter den i mellomtiden: oppgi en ny nøkkel ovenfor.",
+    "troubleSilent": "{service} svarer ikke. Bragnans egen sjekk erstatter den til den er tilbake."
   }
 }

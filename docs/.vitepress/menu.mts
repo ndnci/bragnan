@@ -104,6 +104,7 @@ export const menu = (adrs: Item[]): Item[] => [
   section("Teams", [
     page("Bragnan for a team", "/guide/team"),
     page("Roles", "/guide/roles"),
+    page("Sign-in security", "/operations/sign-in-security"),
     page("Single sign-on", "/operations/single-sign-on"),
     page("Company directory", "/operations/company-directory"),
   ]),

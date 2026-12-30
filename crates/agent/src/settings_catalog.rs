@@ -180,6 +180,7 @@ pub const CATALOG: &[Setting] = &[
     setting("domains", "domains", "settings.tabs.domains", "Administrators: the domains that open this Bragnan (proved through DNS), which one is the main one, and which one people's addresses use.", SCREEN),
     setting("subscription", "subscription", "settings.tabs.subscription", "The owner of an instance that a hosting service runs: the plan and its price, the state of the payment, what is used of the plan, and the way to a larger one, to the invoices and to the card. Every change is confirmed at the hosting service. An instance people host themselves has nothing of the kind, and nothing to pay for Bragnan.", SCREEN),
     setting("connected_services", "services", "settings.tabs.services", "Administrators: register this Bragnan with Google, Microsoft and Dropbox, so that people can connect their email, calendars and drives by signing in.", SCREEN),
+    setting("sign_in_security", "signInProtection", "settings.tabs.signInProtection", "Administrators: the security of the sign-in page: how many wrong passwords are accepted before a wait, a captcha or check against robots (Bragnan's own, Cloudflare Turnstile, hCaptcha, reCAPTCHA, Friendly Captcha), who is held back now and letting them in, and how many accounts have a second step.", SCREEN),
     setting("single_sign_on", "signOn", "settings.tabs.signOn", "Administrators: let people sign in with an OpenID Connect identity provider.", SCREEN),
     setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
     setting("retention", "retention", "settings.tabs.retention", "Administrators: the largest file, space per person, days in the trash, how long a sign-in or a paired device lasts, requests per minute.", SCREEN),
@@ -214,8 +215,8 @@ pub fn needs(section: &str) -> Option<Capability> {
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections
         }
-        "signOn" | "server" | "work" | "locations" | "retention" | "network" | "sharedWaysOut"
-        | "updates" => Capability::Server,
+        "signOn" | "signInProtection" | "server" | "work" | "locations" | "retention" | "network"
+        | "sharedWaysOut" | "updates" => Capability::Server,
         _ => return None,
     })
 }

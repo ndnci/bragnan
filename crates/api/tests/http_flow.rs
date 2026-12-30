@@ -2708,7 +2708,10 @@ async fn two_factor_setup_login_and_disable() {
     .await;
     assert_eq!(s, StatusCode::OK);
     assert_eq!(body["status"], "second_factor_required");
-    assert!(h.get(header::SET_COOKIE).is_none());
+    // This device is known to the account from now on (ADR-0278); that opens nothing.
+    let set = h.get_all(header::SET_COOKIE).iter();
+    let names: Vec<&str> = set.filter_map(|v| v.to_str().ok()?.split('=').next()).collect();
+    assert!(names.iter().all(|n| n.starts_with("bragnan_known_")), "{names:?}");
     let challenge = body["challenge"].as_str().unwrap().to_owned();
     let second = |code: Value| {
         let b = json!({ "challenge": challenge, "code": code });
