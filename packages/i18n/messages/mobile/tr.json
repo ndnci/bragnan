@@ -307,6 +307,7 @@
     "onSite": "Sitedeki her şeyi görün",
     "added": "{name} bağlandı",
     "declined": "Bu bağlantı reddedildi veya sonradan kaldırıldı.",
+    "signIn": "Bu hizmet kendi sayfasında oturum açmanızı istiyor: az önce açılan sitede bağlayın.",
     "refusedKey": "API bu anahtarı reddetti.",
     "notReached": "Bağlanılamadı. Site nedenini söylüyor ve düzeltmenize izin veriyor."
   },

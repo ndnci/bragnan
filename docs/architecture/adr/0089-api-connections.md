@@ -27,7 +27,7 @@ documentation again, asked the person again, and often guessed wrong.
 - **Ready-made services** (`crates/apis/services.json`, 51 of them) hold the address, the way to
   sign in, the fixed headers, where the key is made and one harmless request that tells whether it
   works. Each was read in the service's own documentation. A service needs one key a person can make
-  alone; those that only offer a sign-in page (an authorization code) are left out.
+  alone; those that only offer a sign-in page (an authorization code) are left out. Since ADR-0272 they can be connected too.
 
 ### Calls
 - Seven tools. `api_list` and `api_search` find the operation; **`api_read` and `api_write` are two

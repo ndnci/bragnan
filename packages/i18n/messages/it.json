@@ -8974,6 +8974,7 @@
       "query": "Nell'indirizzo",
       "basic": "Nome utente e password",
       "oauth2": "ID cliente e segreto (OAuth 2)",
+      "account": "Il tuo account sul servizio (OAuth 2)",
       "none": "Nessuna chiave"
     },
     "authHints": {
@@ -8982,11 +8983,14 @@
       "query": "Come parametro, il cui nome è fornito dalla documentazione.",
       "basic": "Chiamata anche autenticazione Basic.",
       "oauth2": "Scambiati per un token che dura poco tempo.",
+      "account": "Accedi sulla pagina del servizio, come per X. Bragnan agisce poi con il tuo account.",
       "none": "L'API è aperta a tutti."
     },
     "headerName": "Nome dell'intestazione",
     "parameterName": "Nome del parametro",
     "prefix": "Parola prima della chiave (opzionale)",
+    "authorizeUrl": "Indirizzo della pagina di accesso",
+    "authorizeUrlHint": "La documentazione lo chiama indirizzo di autorizzazione.",
     "tokenUrl": "Indirizzo che fornisce i token",
     "scopes": "Ambiti, separati da spazi (opzionale)",
     "more": "Altre opzioni",
@@ -9021,6 +9025,20 @@
         "any": "Qualsiasi parola (non viene controllata)"
       }
     },
+    "account": {
+      "title": "La tua app sul servizio",
+      "intro": "Questo servizio vuole una tua app prima che tu possa accedere. Registrane una lì, dalle l'indirizzo di ritorno qui sotto, poi copia qui il suo ID client e il suo segreto.",
+      "callback": "Indirizzo di ritorno da dare al servizio",
+      "make": "Registra un'app su {name}",
+      "new": "Nuova app",
+      "savedIn": "Conservato nella tua cassaforte. Né l'assistente né la pagina di accesso lo vedono.",
+      "save": "Salva e accedi",
+      "scopes": "Che cosa chiede",
+      "needed": "Questo servizio ti chiede di accedere sulla sua pagina prima che il tuo assistente possa usarlo.",
+      "refused": "Il servizio non accetta più il tuo accesso. Accedi di nuovo.",
+      "signIn": "Accedi",
+      "signInOf": "Accedi a {name}"
+    },
     "changes": "Lascia che modifichi le cose",
     "changesHint": "Crea, modifica ed elimina cose lì. Te lo chiede prima, e ogni volta prima di eliminare. Disattivata, legge solo.",
     "enabled": "In uso",
@@ -9052,6 +9070,7 @@
       "checking": "Verifica in corso",
       "unchecked": "Non verificata",
       "noKey": "Nessuna chiave",
+      "signIn": "In attesa di accesso",
       "error": "Problema"
     },
     "statusInfo": {
@@ -9060,6 +9079,7 @@
       "checking": "Una richiesta è in viaggio verso l'API.",
       "unchecked": "Nulla dice in anticipo se la chiave funziona: lo farà il primo utilizzo.",
       "noKey": "La chiave è stata eliminata dalla cassaforte o non è più condivisa con te. Modifica la connessione per sceglierne un'altra.",
+      "signIn": "Questo servizio ti chiede di accedere sulla sua pagina prima che il tuo assistente possa usarlo.",
       "error": "L'ultimo tentativo non ha funzionato. Il motivo è sotto il nome."
     },
     "operations": "{count, plural, one {# operazione} other {# operazioni}}",
@@ -9109,7 +9129,8 @@
       "cut": "Vengono mantenute solo le prime {$apiOperations} operazioni.",
       "contains_secret": "Sembra una chiave. Prendila invece dalla tua cassaforte: digita @ al posto del valore.",
       "expired": "Questo elemento della cassaforte è scaduto.",
-      "token_url": "Inserisci l'indirizzo che fornisce i token."
+      "token_url": "Inserisci l'indirizzo che fornisce i token.",
+      "authorize_url": "Inserisci l'indirizzo della pagina di accesso (https://)."
     },
     "categories": {
       "notes": "Note e documenti",
@@ -9180,6 +9201,7 @@
       "typeform": "Moduli e le loro risposte.",
       "vercel": "Progetti, deployment e domini.",
       "vikunja": "Attività, progetti ed etichette.",
+      "x": "Post, risposte, «Mi piace» e segnalibri, con il tuo account.",
       "zendesk": "Ticket, utenti e articoli."
     }
   },
@@ -9946,13 +9968,14 @@
   },
   "oauth": {
     "title": "Account collegati",
-    "intro": "I servizi a cui hai effettuato l'accesso perché Bragnan lavori lì per te: la posta su Google o Microsoft e i server MCP. Bragnan conserva il loro accesso cifrato e lo rinnova da solo; scollegane uno per revocarlo.",
+    "intro": "I servizi a cui hai effettuato l'accesso perché Bragnan lavori lì per te: la posta su Google o Microsoft, i server MCP e le API. Bragnan conserva il loro accesso cifrato e lo rinnova da solo; scollegane uno per revocarlo.",
     "empty": "Nessun account collegato. Accedi con Google o Microsoft in Email, oppure aggiungi un server MCP che chiede l'accesso.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "Server MCP",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Collegato",
@@ -9966,7 +9989,8 @@
     "help": {
       "mail": "Il servizio non accetta più questo collegamento. Usa «Accedi di nuovo» sull'account email.",
       "mcp": "Il server non accetta più questo collegamento. Usa «Accedi di nuovo» sul server in Altre app (MCP).",
-      "drive": "Il servizio non accetta più questa connessione. Usa «Accedi di nuovo» sull’archivio, in Archivi online."
+      "drive": "Il servizio non accetta più questa connessione. Usa «Accedi di nuovo» sull’archivio, in Archivi online.",
+      "api": "Il servizio non accetta più questa connessione. Usa «Accedi» su questa API, in API."
     },
     "check": "Verifica",
     "checkOk": "Il servizio accetta ancora questo collegamento.",
@@ -9987,7 +10011,8 @@
       "not_allowed": "Questo indirizzo non è consentito da questo server.",
       "needs_reconnect": "Il servizio non accetta più questo collegamento. Accedi di nuovo.",
       "auth_failed": "Accesso effettuato, ma il server di posta ha rifiutato l'accesso. Verifica che IMAP sia attivo per questo account.",
-      "tls": "Accesso effettuato, ma la connessione sicura al server di posta non è riuscita."
+      "tls": "Accesso effettuato, ma la connessione sicura al server di posta non è riuscita.",
+      "unauthorized": "Accesso effettuato, ma il servizio ha rifiutato la prima chiamata. Controlla lì che cosa può fare la tua app."
     },
     "statusInfo": {
       "active": "Questo account è collegato e risponde.",
@@ -16883,7 +16908,8 @@
     "vaultKeep": "L'assistente l'aveva messo qui per una registrazione. Resta nella tua cassaforte per sempre.",
     "api": {
       "check": "Chiama il servizio ora con la chiave salvata, per vedere che risponde ancora. Nulla cambia lì.",
-      "read": "Apre tutto ciò che gli sarebbe consentito fare, perché tu possa controllare o correggere prima di accettare."
+      "read": "Apre tutto ciò che gli sarebbe consentito fare, perché tu possa controllare o correggere prima di accettare.",
+      "signIn": "Apre la pagina del servizio, dove accetti ciò che la tua app può fare. Poi torni qui, e Bragnan rinnova l'accesso da solo."
     },
     "mailTest": "Accede ora alla casella di posta, per ricevere e inviare. Nessun messaggio viene inviato.",
     "browser": {

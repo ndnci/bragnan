@@ -5586,6 +5586,13 @@ export function useDeclineApiConnection() {
   );
 }
 
+/** Where to go to sign in to an API on the page of its service (ADR-0272). */
+export function useSignInApiConnection() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/apis/{id}/sign-in", { params: { path: { id } } })),
+  });
+}
+
 export function useCheckApiConnection() {
   return useApisMutation((id: string) =>
     unwrap(api.POST("/api/v1/apis/{id}/check", { params: { path: { id } } })),

@@ -8974,6 +8974,7 @@
       "query": "Osoitteessa",
       "basic": "Käyttäjätunnus ja salasana",
       "oauth2": "Asiakastunnus ja salaisuus (OAuth 2)",
+      "account": "Tilisi palvelussa (OAuth 2)",
       "none": "Ei avainta"
     },
     "authHints": {
@@ -8982,11 +8983,14 @@
       "query": "Parametrina, jonka nimen dokumentaatio antaa.",
       "basic": "Kutsutaan myös perustodennukseksi.",
       "oauth2": "Vaihdetaan tunnukseen, joka on voimassa lyhyen aikaa.",
+      "account": "Kirjaudut palvelun omalla sivulla, kuten X:ssä. Sen jälkeen Bragnan toimii tililläsi.",
       "none": "API on avoin kaikille."
     },
     "headerName": "Otsakkeen nimi",
     "parameterName": "Parametrin nimi",
     "prefix": "Sana ennen avainta (valinnainen)",
+    "authorizeUrl": "Kirjautumissivun osoite",
+    "authorizeUrlHint": "Dokumentaatiossa se on valtuutusosoite.",
     "tokenUrl": "Osoite, joka antaa tunnuksia",
     "scopes": "Laajuudet, erotettuina välilyönneillä (valinnainen)",
     "more": "Lisää vaihtoehtoja",
@@ -9021,6 +9025,20 @@
         "any": "Mikä tahansa sana (sitä ei tarkisteta)"
       }
     },
+    "account": {
+      "title": "Sovelluksesi palvelussa",
+      "intro": "Tämä palvelu vaatii oman sovelluksesi, ennen kuin voit kirjautua. Rekisteröi sellainen siellä, anna sille alla oleva paluuosoite ja kopioi sitten sen asiakastunnus ja salaisuus tähän.",
+      "callback": "Palvelulle annettava paluuosoite",
+      "make": "Rekisteröi sovellus: {name}",
+      "new": "Uusi sovellus",
+      "savedIn": "Säilytetään holvissasi. Avustaja ja kirjautumissivu eivät näe sitä.",
+      "save": "Tallenna ja kirjaudu",
+      "scopes": "Mitä se pyytää",
+      "needed": "Tämä palvelu vaatii sinua kirjautumaan omalla sivullaan, ennen kuin avustajasi voi käyttää sitä.",
+      "refused": "Palvelu ei enää hyväksy kirjautumistasi. Kirjaudu uudelleen.",
+      "signIn": "Kirjaudu sisään",
+      "signInOf": "Kirjaudu: {name}"
+    },
     "changes": "Anna sen muuttaa asioita",
     "changesHint": "Luo, muuta ja poista asioita siellä. Se kysyy sinulta ensin ja joka kerta ennen poistamista. Pois päältä: vain lukee.",
     "enabled": "Käytössä",
@@ -9052,6 +9070,7 @@
       "checking": "Tarkistetaan",
       "unchecked": "Ei tarkistettu",
       "noKey": "Ei avainta",
+      "signIn": "Odotetaan sisäänkirjautumista",
       "error": "Ongelma"
     },
     "statusInfo": {
@@ -9060,6 +9079,7 @@
       "checking": "Pyyntö on matkalla API:lle.",
       "unchecked": "Mikään ei kerro etukäteen, toimiiko avain: ensimmäinen käyttö näyttää.",
       "noKey": "Avain poistettiin holvista tai sitä ei enää jaeta kanssasi. Muokkaa yhteyttä valitaksesi toinen.",
+      "signIn": "Tämä palvelu vaatii sinua kirjautumaan omalla sivullaan, ennen kuin avustajasi voi käyttää sitä.",
       "error": "Viimeisin yritys ei onnistunut. Syy on nimen alla."
     },
     "operations": "{count, plural, one {# operaatio} other {# operaatiota}}",
@@ -9109,7 +9129,8 @@
       "cut": "Vain ensimmäiset {$apiOperations} operaatiota säilytetään.",
       "contains_secret": "Tämä näyttää avaimelta. Hae se sen sijaan holvistasi: kirjoita @ arvon tilalle.",
       "expired": "Tämä holvin kohde on vanhentunut.",
-      "token_url": "Anna osoite, joka antaa tokeneita."
+      "token_url": "Anna osoite, joka antaa tokeneita.",
+      "authorize_url": "Anna kirjautumissivun osoite (https://)."
     },
     "categories": {
       "notes": "Muistiinpanot ja dokumentit",
@@ -9180,6 +9201,7 @@
       "typeform": "Lomakkeet ja niiden vastaukset.",
       "vercel": "Projektit, käyttöönotot ja verkkotunnukset.",
       "vikunja": "Tehtävät, projektit ja tunnisteet.",
+      "x": "Julkaisut, vastaukset, tykkäykset ja kirjanmerkit omalla tililläsi.",
       "zendesk": "Tiketit, käyttäjät ja artikkelit."
     }
   },
@@ -9946,13 +9968,14 @@
   },
   "oauth": {
     "title": "Yhdistetyt tilit",
-    "intro": "Palvelut, joihin olet kirjautunut, jotta Bragnan voi työskennellä puolestasi: sähköposti Googlella tai Microsoftilla sekä MCP-palvelimet. Bragnan säilyttää niiden pääsyn salattuna ja uusii sen automaattisesti; irrota yhteys peruaksesi sen.",
+    "intro": "Palvelut, joihin olet kirjautunut, jotta Bragnan voi työskennellä puolestasi: sähköposti Googlella tai Microsoftilla, MCP-palvelimet ja API:t. Bragnan säilyttää niiden pääsyn salattuna ja uusii sen automaattisesti; irrota yhteys peruaksesi sen.",
     "empty": "Ei yhdistettyjä tilejä. Kirjaudu sisään Googlella tai Microsoftilla Sähköposti-kohdassa tai lisää MCP-palvelin, joka pyytää kirjautumista.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP-palvelin",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Yhdistetty",
@@ -9966,7 +9989,8 @@
     "help": {
       "mail": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa sähköpostitilillä.",
       "mcp": "Palvelin ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa palvelimella Muut sovellukset (MCP) -kohdassa.",
-      "drive": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa pilvitallennustilassa Pilvitallennustilat-kohdassa."
+      "drive": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä ”Kirjaudu uudelleen” -toimintoa pilvitallennustilassa Pilvitallennustilat-kohdassa.",
+      "api": "Palvelu ei enää hyväksy tätä yhteyttä. Käytä tämän rajapinnan ”Kirjaudu sisään” -painiketta kohdassa API:t."
     },
     "check": "Tarkista",
     "checkOk": "Palvelu hyväksyy edelleen tämän yhteyden.",
@@ -9987,7 +10011,8 @@
       "not_allowed": "Tätä osoitetta ei sallita tältä palvelimelta.",
       "needs_reconnect": "Palvelu ei enää hyväksy tätä yhteyttä. Kirjaudu uudelleen sisään.",
       "auth_failed": "Kirjauduttu sisään, mutta sähköpostipalvelin kieltäytyi pääsystä. Tarkista, että IMAP on käytössä tälle tilille.",
-      "tls": "Kirjauduttu sisään, mutta suojattu yhteys sähköpostipalvelimeen epäonnistui."
+      "tls": "Kirjauduttu sisään, mutta suojattu yhteys sähköpostipalvelimeen epäonnistui.",
+      "unauthorized": "Kirjautuminen onnistui, mutta palvelu hylkäsi ensimmäisen kutsun. Tarkista siellä, mitä sovelluksesi saa tehdä."
     },
     "statusInfo": {
       "active": "Tämä tili on yhdistetty ja vastaa.",
@@ -16883,7 +16908,8 @@
     "vaultKeep": "Avustaja oli laittanut sen tänne rekisteröitymistä varten. Se jää holviisi pysyvästi.",
     "api": {
       "check": "Kutsuu palvelua nyt tallennetulla avaimella nähdäkseen, että se vastaa edelleen. Mikään ei muutu siellä.",
-      "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä."
+      "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä.",
+      "signIn": "Avaa palvelun oman sivun, jolla hyväksyt, mitä sovelluksesi saa tehdä. Sitten palaat tänne, ja Bragnan uusii pääsyn itse."
     },
     "mailTest": "Kirjautuu postilaatikkoon nyt vastaanottaakseen ja lähettääkseen. Viestiä ei lähetetä.",
     "browser": {

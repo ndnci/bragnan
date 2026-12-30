@@ -1,4 +1,4 @@
-# OAuth connections: email and calendars at Google and Microsoft, MCP servers
+# OAuth connections: email and calendars at Google and Microsoft, MCP servers, APIs
 
 People can let Bragnan work in another service by signing in there, instead of giving it a
 password: their email and calendars at Google or Microsoft, and MCP servers that ask for a
@@ -76,6 +76,12 @@ is accepted. The client secret may be given directly (`_CLIENT_SECRET`) but a fi
 
 The same Google and Microsoft apps also sign people in to their drives, with the drive scopes
 added; Dropbox has an app of its own (`BRAGNAN_OAUTH_DROPBOX_*`). See docs/operations/drives.md.
+
+## APIs people connect
+
+An API that acts with somebody's account (X, for example) wants an app registered at its service. Each person registers
+theirs and gives its client ID and secret, which stay in their vault: there is nothing to set for the instance. The callback
+address is the one above. See [Connect an API](../guide/apis.md#a-service-where-you-sign-in-on-its-own-page) and ADR-0272.
 
 ## MCP servers
 

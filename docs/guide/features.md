@@ -490,7 +490,7 @@ administrators a request and is told of their answer.
   again. Make one from what you have and give the file to others. ([Packs](packs.md))
 - **Your own checks** are short programs that run before or after an action, and can have your assistant ask, refuse, or hide part of what it
   read. Off by default. ([Your own checks](checks.md))
-- **APIs** of the services you use, REST or GraphQL: 51 are ready (Notion, Linear, Jira, Stripe, Home
+- **APIs** of the services you use, REST or GraphQL: 52 are ready (Notion, Linear, Jira, Stripe, Home
   Assistant…), any other is connected by its address and its document. The key stays in your vault, the
   assistant never sees it, and it changes nothing there until you allow it. It can also read an API's
   documentation and propose the connection to you. ([Connect an API](apis.md))

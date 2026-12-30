@@ -8974,6 +8974,7 @@
       "query": "Adreste",
       "basic": "Kullanıcı adı ve parola",
       "oauth2": "İstemci kimliği ve gizli anahtar (OAuth 2)",
+      "account": "Hizmetteki hesabınız (OAuth 2)",
       "none": "Anahtar yok"
     },
     "authHints": {
@@ -8982,11 +8983,14 @@
       "query": "Belgelerin adını verdiği bir parametre olarak.",
       "basic": "Ayrıca Temel kimlik doğrulama olarak da adlandırılır.",
       "oauth2": "Kısa bir süre geçerli olan bir token ile değiştirilir.",
+      "account": "X'te olduğu gibi hizmetin kendi sayfasında oturum açarsınız. Ardından Bragnan sizin hesabınızla işlem yapar.",
       "none": "API herkese açıktır."
     },
     "headerName": "Başlığın adı",
     "parameterName": "Parametrenin adı",
     "prefix": "Anahtardan önceki kelime (isteğe bağlı)",
+    "authorizeUrl": "Oturum açma sayfasının adresi",
+    "authorizeUrlHint": "Belgelerde yetkilendirme adresi olarak geçer.",
     "tokenUrl": "Token veren adres",
     "scopes": "Boşluklarla ayrılmış kapsamlar (isteğe bağlı)",
     "more": "Diğer seçenekler",
@@ -9021,6 +9025,20 @@
         "any": "Herhangi bir kelime (kontrol edilmez)"
       }
     },
+    "account": {
+      "title": "Hizmetteki uygulamanız",
+      "intro": "Bu hizmet, oturum açmadan önce size ait bir uygulama ister. Orada bir uygulama kaydedin, aşağıdaki dönüş adresini verin, ardından istemci kimliğini ve gizli anahtarını buraya kopyalayın.",
+      "callback": "Hizmete verilecek dönüş adresi",
+      "make": "{name} üzerinde bir uygulama kaydedin",
+      "new": "Yeni uygulama",
+      "savedIn": "Kasanızda saklanır. Ne asistan ne de oturum açma sayfası onu görür.",
+      "save": "Kaydet ve oturum aç",
+      "scopes": "İstediği izinler",
+      "needed": "Bu hizmet, asistanınız onu kullanmadan önce kendi sayfasında oturum açmanızı ister.",
+      "refused": "Hizmet artık oturumunuzu kabul etmiyor. Tekrar oturum açın.",
+      "signIn": "Oturum aç",
+      "signInOf": "{name} hizmetinde oturum aç"
+    },
     "changes": "Değişiklik yapmasına izin verin",
     "changesHint": "Orada şeyler oluşturur, değiştirir ve siler. Önce size sorar ve silmeden önce her seferinde sorar. Kapalıysa, yalnızca okur.",
     "enabled": "Kullanımda",
@@ -9052,6 +9070,7 @@
       "checking": "Kontrol ediliyor",
       "unchecked": "Kontrol edilmedi",
       "noKey": "Anahtar yok",
+      "signIn": "Oturum açma bekleniyor",
       "error": "Sorun"
     },
     "statusInfo": {
@@ -9060,6 +9079,7 @@
       "checking": "API'ye bir istek yolda.",
       "unchecked": "Anahtarın çalışıp çalışmadığını önceden söyleyen bir şey yok: ilk kullanım gösterecek.",
       "noKey": "Anahtar kasadan silindi veya artık sizinle paylaşılmıyor. Başka bir tane seçmek için bağlantıyı düzenleyin.",
+      "signIn": "Bu hizmet, asistanınız onu kullanmadan önce kendi sayfasında oturum açmanızı ister.",
       "error": "Son deneme başarısız oldu. Nedeni adı altında."
     },
     "operations": "{count, plural, one {# işlem} other {# işlem}}",
@@ -9109,7 +9129,8 @@
       "cut": "Yalnızca ilk {$apiOperations} işlem tutulur.",
       "contains_secret": "Bu bir anahtar gibi görünüyor. Bunun yerine kasanızdan alın: değer yerine @ yazın.",
       "expired": "Kasanın bu öğesinin süresi doldu.",
-      "token_url": "Token veren adresi girin."
+      "token_url": "Token veren adresi girin.",
+      "authorize_url": "Oturum açma sayfasının adresini girin (https://)."
     },
     "categories": {
       "notes": "Notlar ve belgeler",
@@ -9180,6 +9201,7 @@
       "typeform": "Formlar ve cevapları.",
       "vercel": "Projeler, dağıtımlar ve alan adları.",
       "vikunja": "Görevler, projeler ve etiketler.",
+      "x": "Kendi hesabınızla gönderiler, yanıtlar, beğeniler ve yer işaretleri.",
       "zendesk": "Biletler, kullanıcılar ve makaleler."
     }
   },
@@ -9946,13 +9968,14 @@
   },
   "oauth": {
     "title": "Bağlı hesaplar",
-    "intro": "Bragnan'ın sizin için orada çalışabilmesi için oturum açtığınız hizmetler: Google veya Microsoft'ta e-posta ve MCP sunucuları. Bragnan erişimlerini şifreli tutar ve kendi kendine yeniler; birini kaldırmak için bağlantıyı kesin.",
+    "intro": "Bragnan'ın sizin için orada çalışabilmesi için oturum açtığınız hizmetler: Google veya Microsoft'ta e-posta, MCP sunucuları ve API'ler. Bragnan erişimlerini şifreli tutar ve kendi kendine yeniler; birini kaldırmak için bağlantıyı kesin.",
     "empty": "Bağlı hesap yok. E-posta altında Google veya Microsoft ile oturum açın veya oturum açma isteyen bir MCP sunucusu ekleyin.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP sunucusu",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Bağlı",
@@ -9966,7 +9989,8 @@
     "help": {
       "mail": "Hizmet artık bu bağlantıyı kabul etmiyor. E-posta hesabında “Tekrar oturum aç”ı kullanın.",
       "mcp": "Sunucu artık bu bağlantıyı kabul etmiyor. Diğer uygulamalar (MCP) altındaki sunucuda “Tekrar oturum aç”ı kullanın.",
-      "drive": "Hizmet artık bu bağlantıyı kabul etmiyor. Çevrimiçi depolama altındaki sürücüde “Tekrar oturum aç”ı kullanın."
+      "drive": "Hizmet artık bu bağlantıyı kabul etmiyor. Çevrimiçi depolama altındaki sürücüde “Tekrar oturum aç”ı kullanın.",
+      "api": "Hizmet artık bu bağlantıyı kabul etmiyor. API'ler altında bu API için “Oturum aç”ı kullanın."
     },
     "check": "Kontrol et",
     "checkOk": "Hizmet bu bağlantıyı hâlâ kabul ediyor.",
@@ -9987,7 +10011,8 @@
       "not_allowed": "Bu adrese bu sunucudan izin verilmiyor.",
       "needs_reconnect": "Hizmet artık bu bağlantıyı kabul etmiyor. Tekrar oturum açın.",
       "auth_failed": "Oturum açıldı, ancak posta sunucusu erişimi reddetti. Bu hesap için IMAP'in açık olduğunu kontrol edin.",
-      "tls": "Oturum açıldı, ancak posta sunucusuna güvenli bağlantı başarısız oldu."
+      "tls": "Oturum açıldı, ancak posta sunucusuna güvenli bağlantı başarısız oldu.",
+      "unauthorized": "Oturum açıldı, ancak hizmet ilk çağrıyı reddetti. Uygulamanızın neler yapabildiğini orada kontrol edin."
     },
     "statusInfo": {
       "active": "Bu hesap bağlı ve yanıt veriyor.",
@@ -16883,7 +16908,8 @@
     "vaultKeep": "Asistan bunu bir kayıt için buraya koymuştu. Kasanızda kalıcı olarak kalır.",
     "api": {
       "check": "Kaydedilen anahtarla şimdi hizmeti çağırır, hâlâ yanıt verip vermediğini görmek için. Orada hiçbir şey değişmez.",
-      "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için."
+      "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için.",
+      "signIn": "Uygulamanızın neler yapabileceğini kabul ettiğiniz, hizmetin kendi sayfasını açar. Ardından buraya dönersiniz ve Bragnan erişimi kendisi yeniler."
     },
     "mailTest": "Şimdi posta kutusuna giriş yapar, almak ve göndermek için. Hiçbir mesaj gönderilmez.",
     "browser": {

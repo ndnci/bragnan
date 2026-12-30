@@ -307,6 +307,7 @@
     "onSite": "Se alt på siden",
     "added": "{name} er forbundet",
     "declined": "Denne forbindelse blev afvist eller fjernet siden.",
+    "signIn": "Denne tjeneste beder dig om at logge ind på dens egen side: forbind den på webstedet, som lige er åbnet.",
     "refusedKey": "API'en nægtede denne nøgle.",
     "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor og lader dig rette det."
   },

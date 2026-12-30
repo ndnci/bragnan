@@ -307,6 +307,7 @@
     "onSite": "Voir tout sur le site",
     "added": "{name} est connecté",
     "declined": "Cette connexion a été refusée ou supprimée depuis.",
+    "signIn": "Ce service vous demande de vous connecter sur sa page : connectez-le sur le site, qui vient de s’ouvrir.",
     "refusedKey": "L’API a refusé cette clé.",
     "notReached": "La connexion n’a pas pu être établie. Le site en explique la raison et vous permet de la corriger."
   },

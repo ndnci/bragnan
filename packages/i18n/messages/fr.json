@@ -8974,6 +8974,7 @@
       "query": "Dans l’adresse",
       "basic": "Nom d’utilisateur et mot de passe",
       "oauth2": "ID client et secret (OAuth 2)",
+      "account": "Votre compte sur ce service (OAuth 2)",
       "none": "Aucune clé"
     },
     "authHints": {
@@ -8982,11 +8983,14 @@
       "query": "Sous forme de paramètre, dont le nom est donné par la documentation.",
       "basic": "Également appelée authentification Basic.",
       "oauth2": "Échangé contre un jeton de courte durée.",
+      "account": "Vous vous connectez sur la page du service, comme pour X. Bragnan agit ensuite avec votre compte.",
       "none": "L’API est ouverte à tous."
     },
     "headerName": "Nom de l’en-tête",
     "parameterName": "Nom du paramètre",
     "prefix": "Mot avant la clé (facultatif)",
+    "authorizeUrl": "Adresse de la page de connexion",
+    "authorizeUrlHint": "La documentation parle d’adresse d’autorisation.",
     "tokenUrl": "Adresse qui fournit les jetons",
     "scopes": "Portées, séparées par des espaces (facultatif)",
     "more": "Plus d’options",
@@ -9021,6 +9025,20 @@
         "any": "N’importe quel mot (il n’est pas vérifié)"
       }
     },
+    "account": {
+      "title": "Votre application sur ce service",
+      "intro": "Ce service demande une application à votre nom avant de vous connecter. Créez-en une là-bas, donnez-lui l’adresse de retour ci-dessous, puis copiez ici son ID client et son secret.",
+      "callback": "Adresse de retour à donner au service",
+      "make": "Créer une application sur {name}",
+      "new": "Nouvelle application",
+      "savedIn": "Conservé dans votre coffre. Ni l’assistant ni la page de connexion ne le voient.",
+      "save": "Enregistrer et se connecter",
+      "scopes": "Ce qu’elle demande",
+      "needed": "Ce service vous demande de vous connecter sur sa page avant que votre assistant puisse l’utiliser.",
+      "refused": "Le service n’accepte plus votre connexion. Reconnectez-vous.",
+      "signIn": "Se connecter",
+      "signInOf": "Se connecter à {name}"
+    },
     "changes": "Autoriser les modifications",
     "changesHint": "Créer, modifier et supprimer des éléments là-bas. Il vous demande d’abord, et chaque fois avant de supprimer. Désactivé, il ne fait que lire.",
     "enabled": "Utilisée",
@@ -9052,6 +9070,7 @@
       "checking": "Vérification",
       "unchecked": "Non vérifié",
       "noKey": "Pas de clé",
+      "signIn": "En attente de connexion",
       "error": "Problème"
     },
     "statusInfo": {
@@ -9060,6 +9079,7 @@
       "checking": "Une requête est en cours vers l’API.",
       "unchecked": "Rien ne permet de savoir à l’avance si la clé fonctionne : la première utilisation le dira.",
       "noKey": "La clé a été supprimée du coffre, ou n’est plus partagée avec vous. Modifiez la connexion pour en choisir une autre.",
+      "signIn": "Ce service vous demande de vous connecter sur sa page avant que votre assistant puisse l’utiliser.",
       "error": "La dernière tentative a échoué. La raison se trouve sous le nom."
     },
     "operations": "{count, plural, one {# opération} other {# opérations}}",
@@ -9109,7 +9129,8 @@
       "cut": "Seules les {$apiOperations} premières opérations sont conservées.",
       "contains_secret": "Cela ressemble à une clé. Prenez-la plutôt dans votre coffre : tapez @ à la place de la valeur.",
       "expired": "Cet élément du coffre a expiré.",
-      "token_url": "Saisissez l’adresse qui fournit les jetons."
+      "token_url": "Saisissez l’adresse qui fournit les jetons.",
+      "authorize_url": "Saisissez l’adresse de la page de connexion (https://)."
     },
     "categories": {
       "notes": "Notes et documents",
@@ -9180,6 +9201,7 @@
       "typeform": "Formulaires et leurs réponses.",
       "vercel": "Projets, déploiements et domaines.",
       "vikunja": "Tâches, projets et étiquettes.",
+      "x": "Posts, réponses, « J’aime » et signets, avec votre compte.",
       "zendesk": "Tickets, utilisateurs et articles."
     }
   },
@@ -9946,13 +9968,14 @@
   },
   "oauth": {
     "title": "Comptes connectés",
-    "intro": "Les services auxquels vous vous êtes connecté pour que Bragnan y travaille pour vous : la messagerie chez Google ou Microsoft, et les serveurs MCP. Bragnan garde leur accès chiffré et le renouvelle seul ; déconnectez-en un pour le retirer.",
+    "intro": "Les services auxquels vous vous êtes connecté pour que Bragnan y travaille pour vous : la messagerie chez Google ou Microsoft, les serveurs MCP et les API. Bragnan garde leur accès chiffré et le renouvelle seul ; déconnectez-en un pour le retirer.",
     "empty": "Aucun compte connecté. Connectez-vous avec Google ou Microsoft dans E-mail, ou ajoutez un serveur MCP qui demande une connexion.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "Serveur MCP",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Connecté",
@@ -9966,7 +9989,8 @@
     "help": {
       "mail": "Le service n’accepte plus cette connexion. Utilisez « Se reconnecter » sur le compte e-mail.",
       "mcp": "Le serveur n’accepte plus cette connexion. Utilisez « Se reconnecter » sur le serveur dans Autres apps (MCP).",
-      "drive": "Le service n’accepte plus cette connexion. Utilisez « Se reconnecter » sur le stockage en ligne, dans Stockages en ligne."
+      "drive": "Le service n’accepte plus cette connexion. Utilisez « Se reconnecter » sur le stockage en ligne, dans Stockages en ligne.",
+      "api": "Le service n’accepte plus cette connexion. Utilisez « Se connecter » sur cette API, dans API."
     },
     "check": "Vérifier",
     "checkOk": "Le service accepte toujours cette connexion.",
@@ -9987,7 +10011,8 @@
       "not_allowed": "Cette adresse n’est pas autorisée depuis ce serveur.",
       "needs_reconnect": "Le service n’accepte plus cette connexion. Reconnectez-vous.",
       "auth_failed": "Connecté, mais le serveur de messagerie a refusé l’accès. Vérifiez qu’IMAP est activé pour ce compte.",
-      "tls": "Connecté, mais la connexion sécurisée au serveur de messagerie a échoué."
+      "tls": "Connecté, mais la connexion sécurisée au serveur de messagerie a échoué.",
+      "unauthorized": "Vous êtes connecté, mais le service a refusé le premier appel. Vérifiez là-bas ce que votre application a le droit de faire."
     },
     "statusInfo": {
       "active": "Ce compte est connecté et répond.",
@@ -16883,7 +16908,8 @@
     "vaultKeep": "L’assistant l’avait mis ici pour une inscription. Il reste pour de bon dans votre coffre.",
     "api": {
       "check": "Appelle le service maintenant avec la clé enregistrée, pour voir s’il répond toujours. Rien n’y change.",
-      "read": "Ouvre tout ce qu’il aurait le droit de faire, pour que vous puissiez le vérifier ou le corriger avant d’accepter."
+      "read": "Ouvre tout ce qu’il aurait le droit de faire, pour que vous puissiez le vérifier ou le corriger avant d’accepter.",
+      "signIn": "Ouvre la page du service, où vous acceptez ce que votre application peut faire. Vous revenez ensuite ici, et Bragnan renouvelle l’accès tout seul."
     },
     "mailTest": "Se connecte à la boîte maintenant, pour la réception et pour l’envoi. Aucun message n’est envoyé.",
     "browser": {

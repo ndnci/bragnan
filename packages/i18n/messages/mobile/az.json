@@ -307,6 +307,7 @@
     "onSite": "Saytdakı hər şeyə bax",
     "added": "{name} qoşuldu",
     "declined": "Bu bağlantı imtina edildi və ya sonradan silindi.",
+    "signIn": "Bu xidmət öz səhifəsində daxil olmağınızı istəyir: onu yeni açılmış saytda birləşdirin.",
     "refusedKey": "API bu açarı rədd etdi.",
     "notReached": "Qoşulmaq mümkün olmadı. Sayt səbəbini göstərir və düzəltməyə imkan verir."
   },

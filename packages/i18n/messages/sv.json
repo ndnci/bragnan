@@ -8974,6 +8974,7 @@
       "query": "I adressen",
       "basic": "Användarnamn och lösenord",
       "oauth2": "Klient-ID och hemlighet (OAuth 2)",
+      "account": "Ditt konto hos tjänsten (OAuth 2)",
       "none": "Ingen nyckel"
     },
     "authHints": {
@@ -8982,11 +8983,14 @@
       "query": "Som en parameter, vars namn dokumentationen anger.",
       "basic": "Kallas även Basic-autentisering.",
       "oauth2": "Byts mot en token som varar en kort stund.",
+      "account": "Du loggar in på tjänstens egen sida, som hos X. Därefter agerar Bragnan med ditt konto.",
       "none": "API:et är öppet för alla."
     },
     "headerName": "Rubrikens namn",
     "parameterName": "Parameterns namn",
     "prefix": "Ord före nyckeln (valfritt)",
+    "authorizeUrl": "Adress till inloggningssidan",
+    "authorizeUrlHint": "Dokumentationen kallar den auktoriseringsadressen.",
     "tokenUrl": "Adress som ger tokens",
     "scopes": "Omfattningar, separerade med mellanslag (valfritt)",
     "more": "Fler alternativ",
@@ -9021,6 +9025,20 @@
         "any": "Valfritt ord (det kontrolleras inte)"
       }
     },
+    "account": {
+      "title": "Din app hos tjänsten",
+      "intro": "Den här tjänsten vill ha en app från dig innan du kan logga in. Registrera en där, ge den returadressen nedan och kopiera sedan dess klient-ID och hemlighet hit.",
+      "callback": "Returadress till tjänsten",
+      "make": "Registrera en app hos {name}",
+      "new": "Ny app",
+      "savedIn": "Sparas i ditt valv. Varken assistenten eller inloggningssidan ser den.",
+      "save": "Spara och logga in",
+      "scopes": "Vad den ber om",
+      "needed": "Den här tjänsten vill att du loggar in på dess egen sida innan din assistent kan använda den.",
+      "refused": "Tjänsten accepterar inte längre din inloggning. Logga in igen.",
+      "signIn": "Logga in",
+      "signInOf": "Logga in på {name}"
+    },
     "changes": "Låt det ändra saker",
     "changesHint": "Skapa, ändra och ta bort saker där. Det frågar dig först, och varje gång innan det tar bort. Avaktiverat läser det bara.",
     "enabled": "Aktiverad",
@@ -9052,6 +9070,7 @@
       "checking": "Kontrollerar",
       "unchecked": "Ej kontrollerad",
       "noKey": "Ingen nyckel",
+      "signIn": "Väntar på inloggning",
       "error": "Problem"
     },
     "statusInfo": {
@@ -9060,6 +9079,7 @@
       "checking": "En förfrågan är på väg till API:et.",
       "unchecked": "Inget säger i förväg om nyckeln fungerar: första användningen avgör.",
       "noKey": "Nyckeln togs bort från valvet eller delas inte längre med dig. Redigera anslutningen för att välja en annan.",
+      "signIn": "Den här tjänsten vill att du loggar in på dess egen sida innan din assistent kan använda den.",
       "error": "Det senaste försöket fungerade inte. Orsaken finns under namnet."
     },
     "operations": "{count, plural, one {# operation} other {# operationer}}",
@@ -9109,7 +9129,8 @@
       "cut": "Endast de första {$apiOperations} operationerna behålls.",
       "contains_secret": "Detta ser ut som en nyckel. Hämta den från ditt valv i stället: skriv @ i stället för värdet.",
       "expired": "Detta objekt i valvet har löpt ut.",
-      "token_url": "Ange adressen som ger tokens."
+      "token_url": "Ange adressen som ger tokens.",
+      "authorize_url": "Ange adressen till inloggningssidan (https://)."
     },
     "categories": {
       "notes": "Anteckningar och dokument",
@@ -9180,6 +9201,7 @@
       "typeform": "Formulär och deras svar.",
       "vercel": "Projekt, distributioner och domäner.",
       "vikunja": "Uppgifter, projekt och etiketter.",
+      "x": "Inlägg, svar, gillamarkeringar och bokmärken, med ditt konto.",
       "zendesk": "Ärenden, användare och artiklar."
     }
   },
@@ -9946,13 +9968,14 @@
   },
   "oauth": {
     "title": "Anslutna konton",
-    "intro": "Tjänster du loggat in på så att Bragnan kan arbeta där åt dig: e-post hos Google eller Microsoft, och MCP-servrar. Bragnan förvarar deras åtkomst krypterad och förnyar den automatiskt; koppla bort ett för att återkalla det.",
+    "intro": "Tjänster du loggat in på så att Bragnan kan arbeta där åt dig: e-post hos Google eller Microsoft, MCP-servrar och API:er. Bragnan förvarar deras åtkomst krypterad och förnyar den automatiskt; koppla bort ett för att återkalla det.",
     "empty": "Inga anslutna konton. Logga in med Google eller Microsoft under E-post, eller lägg till en MCP-server som kräver inloggning.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP-server",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Ansluten",
@@ -9966,7 +9989,8 @@
     "help": {
       "mail": "Tjänsten accepterar inte längre denna anslutning. Använd ”Logga in igen” på e-postkontot.",
       "mcp": "Servern accepterar inte längre denna anslutning. Använd ”Logga in igen” på servern under Andra appar (MCP).",
-      "drive": "Tjänsten accepterar inte längre denna anslutning. Använd ”Logga in igen” på onlinelagringen under Onlinelagring."
+      "drive": "Tjänsten accepterar inte längre denna anslutning. Använd ”Logga in igen” på onlinelagringen under Onlinelagring.",
+      "api": "Tjänsten accepterar inte längre denna anslutning. Använd ”Logga in” på detta API under API:er."
     },
     "check": "Kontrollera",
     "checkOk": "Tjänsten accepterar fortfarande denna anslutning.",
@@ -9987,7 +10011,8 @@
       "not_allowed": "Denna adress är inte tillåten från denna server.",
       "needs_reconnect": "Tjänsten accepterar inte längre denna anslutning. Logga in igen.",
       "auth_failed": "Inloggad, men e-postservern vägrade åtkomst. Kontrollera att IMAP är aktiverat för detta konto.",
-      "tls": "Inloggad, men en säker anslutning till e-postservern misslyckades."
+      "tls": "Inloggad, men en säker anslutning till e-postservern misslyckades.",
+      "unauthorized": "Du är inloggad, men tjänsten avvisade det första anropet. Kontrollera där vad din app får göra."
     },
     "statusInfo": {
       "active": "Detta konto är anslutet och svarar.",
@@ -16883,7 +16908,8 @@
     "vaultKeep": "Assistenten hade lagt den här för en registrering. Den stannar i valvet för gott.",
     "api": {
       "check": "Anropar tjänsten nu med den sparade nyckeln, för att se att den fortfarande svarar. Inget ändras där.",
-      "read": "Öppnar allt den skulle få göra, så att du kan kontrollera eller rätta det innan du godkänner."
+      "read": "Öppnar allt den skulle få göra, så att du kan kontrollera eller rätta det innan du godkänner.",
+      "signIn": "Öppnar tjänstens egen sida, där du godkänner vad din app får göra. Sedan kommer du tillbaka hit, och Bragnan förnyar åtkomsten själv."
     },
     "mailTest": "Loggar in i brevlådan nu, för att ta emot och skicka. Inget meddelande skickas.",
     "browser": {

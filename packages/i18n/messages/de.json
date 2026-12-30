@@ -8974,6 +8974,7 @@
       "query": "In der Adresse",
       "basic": "Benutzername und Passwort",
       "oauth2": "Client-ID und Secret (OAuth 2)",
+      "account": "Dein Konto beim Dienst (OAuth 2)",
       "none": "Kein Schlüssel"
     },
     "authHints": {
@@ -8982,11 +8983,14 @@
       "query": "Als Parameter, dessen Name die Dokumentation angibt.",
       "basic": "Auch Basic-Authentifizierung genannt.",
       "oauth2": "Wird gegen ein Token ausgetauscht, das nur kurze Zeit gültig ist.",
+      "account": "Du meldest dich auf der Seite des Dienstes an, wie bei X. Bragnan handelt danach mit deinem Konto.",
       "none": "Die API ist für alle offen."
     },
     "headerName": "Name des Headers",
     "parameterName": "Name des Parameters",
     "prefix": "Wort vor dem Schlüssel (optional)",
+    "authorizeUrl": "Adresse der Anmeldeseite",
+    "authorizeUrlHint": "Die Dokumentation nennt sie Autorisierungsadresse.",
     "tokenUrl": "Adresse, die Tokens ausgibt",
     "scopes": "Scopes, durch Leerzeichen getrennt (optional)",
     "more": "Weitere Optionen",
@@ -9021,6 +9025,20 @@
         "any": "Beliebiges Wort (wird nicht überprüft)"
       }
     },
+    "account": {
+      "title": "Deine App beim Dienst",
+      "intro": "Dieser Dienst verlangt eine eigene App, bevor du dich anmelden kannst. Registriere dort eine, gib ihr die Rückkehradresse unten und kopiere dann ihre Client-ID und ihr Secret hierher.",
+      "callback": "Rückkehradresse für den Dienst",
+      "make": "Eine App bei {name} registrieren",
+      "new": "Neue App",
+      "savedIn": "Wird in deinem Tresor aufbewahrt. Weder der Assistent noch die Anmeldeseite sehen es.",
+      "save": "Speichern und anmelden",
+      "scopes": "Was sie verlangt",
+      "needed": "Dieser Dienst verlangt, dass du dich auf seiner Seite anmeldest, bevor dein Assistent ihn nutzen kann.",
+      "refused": "Der Dienst akzeptiert deine Anmeldung nicht mehr. Melde dich erneut an.",
+      "signIn": "Anmelden",
+      "signInOf": "Bei {name} anmelden"
+    },
     "changes": "Änderungen zulassen",
     "changesHint": "Erstelle, ändere und lösche dort Dinge. Es fragt dich zuerst und jedes Mal vor dem Löschen. Ausgeschaltet: Es liest nur.",
     "enabled": "In Verwendung",
@@ -9052,6 +9070,7 @@
       "checking": "Überprüfung läuft",
       "unchecked": "Nicht geprüft",
       "noKey": "Kein Schlüssel",
+      "signIn": "Wartet auf Anmeldung",
       "error": "Problem"
     },
     "statusInfo": {
@@ -9060,6 +9079,7 @@
       "checking": "Eine Anfrage ist auf dem Weg zur API.",
       "unchecked": "Nichts sagt im Voraus, ob der Schlüssel funktioniert: Die erste Verwendung wird es zeigen.",
       "noKey": "Der Schlüssel wurde aus dem Tresor gelöscht oder wird nicht mehr mit dir geteilt. Bearbeite die Verbindung, um einen anderen auszuwählen.",
+      "signIn": "Dieser Dienst verlangt, dass du dich auf seiner Seite anmeldest, bevor dein Assistent ihn nutzen kann.",
       "error": "Der letzte Versuch hat nicht funktioniert. Der Grund steht unter dem Namen."
     },
     "operations": "{count, plural, one {# Operation} other {# Operationen}}",
@@ -9109,7 +9129,8 @@
       "cut": "Nur die ersten {$apiOperations} Operationen werden behalten.",
       "contains_secret": "Das sieht wie ein Schlüssel aus. Hol ihn stattdessen aus deinem Tresor: Tippe @ anstelle des Werts ein.",
       "expired": "Dieses Element des Tresors ist abgelaufen.",
-      "token_url": "Gib die Adresse ein, die Token ausgibt."
+      "token_url": "Gib die Adresse ein, die Token ausgibt.",
+      "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://)."
     },
     "categories": {
       "notes": "Notizen und Dokumente",
@@ -9180,6 +9201,7 @@
       "typeform": "Formulare und deren Antworten.",
       "vercel": "Projekte, Deployments und Domains.",
       "vikunja": "Aufgaben, Projekte und Labels.",
+      "x": "Beiträge, Antworten, „Gefällt mir“ und Lesezeichen, mit deinem Konto.",
       "zendesk": "Tickets, Benutzer und Artikel."
     }
   },
@@ -9946,13 +9968,14 @@
   },
   "oauth": {
     "title": "Verbundene Konten",
-    "intro": "Dienste, bei denen du dich angemeldet hast, damit Bragnan dort für dich arbeiten kann: E-Mail bei Google oder Microsoft und MCP-Server. Bragnan speichert den Zugang verschlüsselt und erneuert ihn selbst; trenne eine Verbindung, um ihn zu entziehen.",
+    "intro": "Dienste, bei denen du dich angemeldet hast, damit Bragnan dort für dich arbeiten kann: E-Mail bei Google oder Microsoft, MCP-Server und APIs. Bragnan speichert den Zugang verschlüsselt und erneuert ihn selbst; trenne eine Verbindung, um ihn zu entziehen.",
     "empty": "Keine verbundenen Konten. Melde dich unter E-Mail mit Google oder Microsoft an oder füge einen MCP-Server hinzu, der eine Anmeldung verlangt.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP-Server",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Verbunden",
@@ -9966,7 +9989,8 @@
     "help": {
       "mail": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Erneut anmelden“ beim E-Mail-Konto.",
       "mcp": "Der Server akzeptiert diese Verbindung nicht mehr. Nutze „Erneut anmelden“ beim Server unter Andere Apps (MCP).",
-      "drive": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Neu anmelden“ beim Speicher unter Online-Speicher."
+      "drive": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Neu anmelden“ beim Speicher unter Online-Speicher.",
+      "api": "Der Dienst akzeptiert diese Verbindung nicht mehr. Nutze „Anmelden“ bei dieser API unter APIs."
     },
     "check": "Prüfen",
     "checkOk": "Der Dienst akzeptiert diese Verbindung weiterhin.",
@@ -9987,7 +10011,8 @@
       "not_allowed": "Diese Adresse ist von diesem Server aus nicht erlaubt.",
       "needs_reconnect": "Der Dienst akzeptiert diese Verbindung nicht mehr. Melde dich erneut an.",
       "auth_failed": "Angemeldet, aber der Mailserver hat den Zugang abgelehnt. Prüfe, ob IMAP für dieses Konto eingeschaltet ist.",
-      "tls": "Angemeldet, aber die sichere Verbindung zum Mailserver ist fehlgeschlagen."
+      "tls": "Angemeldet, aber die sichere Verbindung zum Mailserver ist fehlgeschlagen.",
+      "unauthorized": "Angemeldet, aber der Dienst hat den ersten Aufruf abgelehnt. Prüfe dort, was deine App darf."
     },
     "statusInfo": {
       "active": "Dieses Konto ist verbunden und antwortet.",
@@ -16883,7 +16908,8 @@
     "vaultKeep": "Der Assistent hatte es hier für eine Anmeldung abgelegt. Es bleibt dauerhaft in deinem Tresor.",
     "api": {
       "check": "Ruft den Dienst jetzt mit dem gespeicherten Schlüssel auf, um zu sehen, ob er noch antwortet. Dort ändert sich nichts.",
-      "read": "Öffnet alles, was er tun dürfte, damit du es prüfen oder korrigieren kannst, bevor du zustimmst."
+      "read": "Öffnet alles, was er tun dürfte, damit du es prüfen oder korrigieren kannst, bevor du zustimmst.",
+      "signIn": "Öffnet die Seite des Dienstes, auf der du annimmst, was deine App darf. Danach kommst du hierher zurück, und Bragnan erneuert den Zugang selbst."
     },
     "mailTest": "Meldet sich jetzt beim Postfach an, um zu empfangen und zu senden. Es wird keine Nachricht gesendet.",
     "browser": {
