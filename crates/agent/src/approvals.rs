@@ -991,7 +991,10 @@ async fn waiting(tx: &mut Tx, id: Uuid) -> Result<Approval, Error> {
 
 /// Beyond a request and a time: what a service says destroys something is then allowed by itself.
 fn for_good(remember: Remember) -> bool {
-    matches!(remember, Remember::Always | Remember::Automation | Remember::Automations)
+    matches!(
+        remember,
+        Remember::Always | Remember::Automation | Remember::Automations
+    )
 }
 
 /// Whether `r` is a run of the automation that `$14` names, or of any with `$15`, or a helper of one.

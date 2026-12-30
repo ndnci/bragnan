@@ -102,7 +102,8 @@ const ACTIVE: &str = "revoked_at IS NULL AND (expires_at IS NULL OR expires_at >
 
 /// Whether a grant is for the request rooted at `$2`: for this one alone, for all of them, or, when an automation started
 /// it, for that one or for all automations.
-const FOR_ROOT: &str = "((automation_id IS NULL AND NOT automations AND (root_run_id IS NULL OR root_run_id = $2))
+const FOR_ROOT: &str =
+    "((automation_id IS NULL AND NOT automations AND (root_run_id IS NULL OR root_run_id = $2))
       OR EXISTS (SELECT 1 FROM runs r
                   WHERE r.id = $2 AND r.automation_id IS NOT NULL
                     AND (approval_grants.automations OR approval_grants.automation_id = r.automation_id)))";
@@ -123,11 +124,23 @@ pub async fn give(
         }
         // Those of one automation are in it.
         Reach::Automations => {
-            end(tx, kind, "$2::uuid IS NULL AND (automations OR automation_id IS NOT NULL)", None).await?;
+            end(
+                tx,
+                kind,
+                "$2::uuid IS NULL AND (automations OR automation_id IS NOT NULL)",
+                None,
+            )
+            .await?;
             (None, None, None)
         }
         Reach::Everywhere(expires_at) => {
-            end(tx, kind, "$2::uuid IS NULL AND NOT automations AND automation_id IS NULL", None).await?;
+            end(
+                tx,
+                kind,
+                "$2::uuid IS NULL AND NOT automations AND automation_id IS NULL",
+                None,
+            )
+            .await?;
             (None, None, expires_at)
         }
     };
