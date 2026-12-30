@@ -307,6 +307,7 @@
     "onSite": "Se allt på webbplatsen",
     "added": "{name} är ansluten",
     "declined": "Denna anslutning avböjdes, eller har tagits bort sedan dess.",
+    "signIn": "Den här tjänsten ber dig logga in på dess egen sida: anslut den på webbplatsen, som precis har öppnats.",
     "refusedKey": "API:et vägrade denna nyckel.",
     "notReached": "Det gick inte att ansluta. Webbplatsen anger varför och låter dig korrigera det."
   },

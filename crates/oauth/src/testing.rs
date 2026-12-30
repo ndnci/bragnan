@@ -47,6 +47,8 @@ pub struct Options {
     pub client_documents: bool,
     /// The person refuses at the consent screen.
     pub deny: bool,
+    /// Read the client in the body only, as LinkedIn: one in the header is not known.
+    pub client_in_body: bool,
 }
 
 impl Default for Options {
@@ -61,6 +63,7 @@ impl Default for Options {
             names_itself: false,
             client_documents: false,
             deny: false,
+            client_in_body: false,
         }
     }
 }
@@ -302,6 +305,9 @@ fn client_of(headers: &HeaderMap, f: &HashMap<String, String>, s: &Shared) -> Op
         .and_then(|v| v.to_str().ok())
         .and_then(|v| v.strip_prefix("Basic "))
     {
+        if options(s).client_in_body {
+            return None;
+        }
         let pair = String::from_utf8(STANDARD.decode(basic).ok()?).ok()?;
         let (id, secret) = pair.split_once(':')?;
         return (id == CLIENT_ID && secret == CLIENT_SECRET).then(|| id.to_owned());

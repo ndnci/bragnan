@@ -60,9 +60,9 @@ zero-knowledge.
    not contacted before the person connects it, and its address is shown with a warning when the request had
    read outside content (ADR-0185).
    Web APIs people connect are called with a key of their vault, and what they answer reaches the
-   model (ADR-0089).
-9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft or an MCP
-   server's authorization server with a code; Bragnan then holds tokens for that person's
+   model (ADR-0089). Some act with the person's account at the service, after a sign-in there (ADR-0272).
+9. **Other services' sign-in ↔ API.** The browser comes back from Google, Microsoft, an MCP
+   server's authorization server or the service of an API with a code; Bragnan then holds tokens for that person's
    accounts there (ADR-0024).
 10. **Core → voice service.** The API sends recordings and text to the instance's voice service
     with a token, and the worker sends it the model files an administrator installs. The service
@@ -813,7 +813,8 @@ assistant writes in a path, a query or a search to an API the person already tru
 **Tested** (`crates/apis` unit tests, `crates/agent/tests/apis.rs`, `crates/api/tests/apis.rs`): a refused
 key is not saved; the key is absent from answers, the database and the audit log; paths that leave the
 address; headers set by hand; mutations hidden beside a query; closed changes; another person's
-connection; proposals used, checked or approved without a key; a change of port or of token address.
+connection; proposals used, checked or approved without a key; a change of port or of token address; a sign-in finished for an app or
+for rights that changed meanwhile; the secret of an app sent to its API as if it were a token.
 
 ### Software kept in a workshop
 

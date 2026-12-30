@@ -16,6 +16,7 @@ import {
   IconApi,
   IconExternalLink,
   IconKey,
+  IconLogin2,
   IconPencil,
   IconPlus,
   IconRefresh,
@@ -24,9 +25,10 @@ import {
 } from "@tabler/icons-react";
 import type en from "@bragnan/i18n/messages/en.json";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ServiceMark } from "@/components/BrandLogo";
 import { confirmAction } from "@/components/Confirm";
+import { CopyLine } from "@/components/CopyLine";
 import { Notice } from "@/components/Notice";
 import { Select } from "@/components/Select";
 import { Unfold } from "@/components/Unfold";
@@ -34,11 +36,14 @@ import {
   useApiConnections,
   useApiOperations,
   useApiServices,
+  goToSignIn,
   useApproveApiConnection,
   useCheckApiConnection,
   useCreateApiConnection,
   useDeclineApiConnection,
   useDeleteApiConnection,
+  useOAuthProviders,
+  useSignInApiConnection,
   useUpdateApiConnection,
   useVaultItems,
   type ApiAuth,
@@ -56,7 +61,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option, OptionGroup } from "@/lib/options";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
-import { InfoBadge, Explained } from "../Explain";
+import { DisabledReason, InfoBadge, Explained } from "../Explain";
 import { HeaderRows } from "./apis/HeaderRows";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
@@ -90,6 +95,7 @@ const ERRORS = [
   "contains_secret",
   "expired",
   "token_url",
+  "authorize_url",
 ] as const satisfies readonly (keyof Texts["errors"])[];
 
 /** `byHand`: for an API described by hand, whose key may be right and sent the wrong way. */
@@ -170,6 +176,22 @@ export function ApisSettings() {
   );
 }
 
+/** Whether the person still has to sign in on the service's page: never done, or no longer accepted there. */
+const waitsForSignIn = (c: ApiConnection) =>
+  c.status === "sign_in" || (c.setup?.auth.as === "account" && c.status === "unauthorized");
+
+/** After a connection is saved: its service's own page, when that is where it goes on. */
+function useSignInThere() {
+  const signIn = useSignInApiConnection();
+  const notify = useNotify();
+  return {
+    pending: signIn.isPending,
+    /** `left`: whatever comes of it, the connection is saved and its card has the button. */
+    go: (id: string, left?: () => void) =>
+      signIn.mutate(id, { onSuccess: (r) => goToSignIn(r.url), onError: notify.error, onSettled: left }),
+  };
+}
+
 function Mark({ setup, name }: { setup: ApiSetup; name: string }) {
   return setup.service ? (
     <ServiceMark brand={brandOf(setup.service)} name={name} size={22} />
@@ -187,6 +209,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   const check = useCheckApiConnection();
   const update = useUpdateApiConnection();
   const remove = useDeleteApiConnection();
+  const signIn = useSignInThere();
   const go = useUi((s) => s.go);
   const openItem = (item: string) => go({ panel: "vault", item });
   const [editing, setEditing] = useState(false);
@@ -195,10 +218,19 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   if (!setup) return null;
   const state = c.key_missing
     ? "noKey"
-    : c.status === "ok" || c.status === "answers" || c.status === "unchecked"
-      ? c.status
-      : "error";
-  const color = { ok: "teal", answers: "blue", unchecked: "gray", noKey: "red", error: "red" }[state];
+    : waitsForSignIn(c)
+      ? "signIn"
+      : c.status === "ok" || c.status === "answers" || c.status === "unchecked"
+        ? c.status
+        : "error";
+  const color = {
+    ok: "teal",
+    answers: "blue",
+    unchecked: "gray",
+    noKey: "red",
+    signIn: "yellow",
+    error: "red",
+  }[state];
   const verify = () =>
     check.mutate(c.id, {
       onSuccess: (now) => {
@@ -262,6 +294,12 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
               </Anchor>
             </small>
           )}
+          {state === "signIn" && (
+            // A sign-in still to do is a step, not something that went wrong.
+            <Notice className="mt-1.5" tone={c.status === "sign_in" ? "warn" : "danger"}>
+              {t(c.status === "sign_in" ? "account.needed" : "account.refused")}
+            </Notice>
+          )}
           {state === "error" && (
             <Notice className="mt-1.5">{failure(c.status) ?? t("errors.refused")}</Notice>
           )}
@@ -274,6 +312,19 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {state === "signIn" && (
+            <Explained info={tips("api.signIn")}>
+              <Button
+                size="compact-sm"
+                leftSection={<IconLogin2 size={14} aria-hidden="true" />}
+                loading={signIn.pending}
+                aria-label={t("account.signInOf", { name: c.name })}
+                onClick={() => signIn.go(c.id)}
+              >
+                {t("account.signIn")}
+              </Button>
+            </Explained>
+          )}
           <Button
             size="compact-sm"
             variant="default"
@@ -409,7 +460,10 @@ function OperationLine({ operation: o }: { operation: ApiOperation }) {
 // ── The key ──────────────────────────────────────────────────────────────────
 
 const needsLogin = (auth: ApiAuth) =>
-  auth.as === "basic" || auth.as === "oauth2" || (auth.as === "query" && !!auth.username);
+  auth.as === "basic" ||
+  auth.as === "oauth2" ||
+  auth.as === "account" ||
+  (auth.as === "query" && !!auth.username);
 
 type KeyChoice = { from: "vault" | "new"; item: string | null; username: string; secret: string };
 const noKey: KeyChoice = { from: "new", item: null, username: "", secret: "" };
@@ -460,14 +514,17 @@ function KeyFields({
   onChange: (k: KeyChoice) => void;
 }) {
   const t = useTranslations("apis.key");
+  const ta = useTranslations("apis.account");
   const label = useId();
   const login = needsLogin(auth);
+  const account = auth.as === "account";
+  const callback = useOAuthProviders().data?.callback_url;
   const usable = useKeyOptions(login);
   if (auth.as === "none") return null;
   const said = auth.as === "basic" ? auth.username : null;
   const known = USERNAMES.find((u) => u === said);
   const username =
-    auth.as === "oauth2"
+    auth.as === "oauth2" || account
       ? t("clientId")
       : auth.as === "query"
         ? (auth.username ?? "")
@@ -482,17 +539,26 @@ function KeyFields({
     >
       <div>
         <b id={label} className="text-[13px] font-medium">
-          {t("title")}
+          {account ? ta("title") : t("title")}
         </b>
-        <p className="m-0 mt-1 text-xs text-muted">{t("intro")}</p>
+        <p className="m-0 mt-1 text-xs text-muted">{account ? ta("intro") : t("intro")}</p>
         {current && <p className="m-0 mt-1 text-xs">{t("current", { name: current.name })}</p>}
       </div>
+      {account && callback && (
+        <div className="flex flex-col gap-1">
+          <span className="text-xs font-medium">{ta("callback")}</span>
+          <CopyLine text={callback} label={ta("callback")} />
+        </div>
+      )}
+      {account && service?.key_url && (
+        <KeyPage href={service.key_url}>{ta("make", { name: service.name })}</KeyPage>
+      )}
       <SegmentedControl
         aria-labelledby={label}
         value={value.from}
         onChange={(from) => onChange({ ...value, from: from as KeyChoice["from"] })}
         data={[
-          { value: "new", label: t("new") },
+          { value: "new", label: account ? ta("new") : t("new") },
           { value: "vault", label: t("vault") },
         ]}
       />
@@ -520,7 +586,7 @@ function KeyFields({
           )}
           <PasswordInput
             label={
-              auth.as === "oauth2"
+              auth.as === "oauth2" || account
                 ? t("clientSecret")
                 : auth.as === "query" && login
                   ? auth.name
@@ -528,21 +594,30 @@ function KeyFields({
             }
             autoComplete="off"
             value={value.secret}
-            description={current ? t("replaces", { name: current.name }) : t("savedIn")}
+            description={
+              account ? ta("savedIn") : current ? t("replaces", { name: current.name }) : t("savedIn")
+            }
             error={errors["key.secret"] ?? errors.secret_id}
             onChange={(e) => onChange({ ...value, secret: e.currentTarget.value })}
           />
-          {service?.key_url && (
-            <Anchor href={service.key_url} target="_blank" rel="noopener noreferrer" size="xs">
-              <span className="inline-flex items-center gap-1">
-                {t("make", { name: service.name })}
-                <IconExternalLink size={12} aria-hidden="true" />
-              </span>
-            </Anchor>
+          {!account && service?.key_url && (
+            <KeyPage href={service.key_url}>{t("make", { name: service.name })}</KeyPage>
           )}
         </>
       )}
     </div>
+  );
+}
+
+/** The page of the service where its keys, or its apps, are made. */
+function KeyPage({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Anchor href={href} target="_blank" rel="noopener noreferrer" size="xs">
+      <span className="inline-flex items-center gap-1">
+        {children}
+        <IconExternalLink size={12} aria-hidden="true" />
+      </span>
+    </Anchor>
   );
 }
 
@@ -644,6 +719,7 @@ type Custom = {
   as: ApiAuth["as"];
   name: string;
   prefix: string;
+  authorize_url: string;
   token_url: string;
   scopes: string;
   headers: HeaderRow[];
@@ -660,6 +736,7 @@ const blank: Custom = {
   as: "bearer",
   name: "",
   prefix: "",
+  authorize_url: "",
   token_url: "",
   scopes: "",
   headers: [],
@@ -677,8 +754,9 @@ const customOf = (s: ApiSetup): Custom => ({
   as: s.auth.as,
   name: s.auth.as === "header" || s.auth.as === "query" ? s.auth.name : "",
   prefix: s.auth.as === "header" ? (s.auth.prefix ?? "") : "",
-  token_url: s.auth.as === "oauth2" ? s.auth.token_url : "",
-  scopes: s.auth.as === "oauth2" ? (s.auth.scopes ?? []).join(" ") : "",
+  authorize_url: s.auth.as === "account" ? s.auth.authorize_url : "",
+  token_url: s.auth.as === "oauth2" || s.auth.as === "account" ? s.auth.token_url : "",
+  scopes: s.auth.as === "oauth2" || s.auth.as === "account" ? (s.auth.scopes ?? []).join(" ") : "",
   headers: headerRows(s),
   openapi_url: s.openapi_url ?? "",
   docs_url: s.docs_url ?? "",
@@ -697,6 +775,13 @@ function authOf(c: Custom): ApiAuth {
       return { as: "query", name: c.name.trim() };
     case "oauth2":
       return { as: "oauth2", token_url: c.token_url.trim(), scopes: c.scopes.split(/\s+/).filter(Boolean) };
+    case "account":
+      return {
+        as: "account",
+        authorize_url: c.authorize_url.trim(),
+        token_url: c.token_url.trim(),
+        scopes: c.scopes.split(/\s+/).filter(Boolean),
+      };
     case "basic":
       return { as: "basic" };
     default:
@@ -715,7 +800,7 @@ const setupOf = (c: Custom): ApiSetupInput => ({
   test_path: c.kind === "rest" ? c.test_path : null,
 });
 
-const AUTHS = ["bearer", "header", "query", "basic", "oauth2", "none"] as const;
+const AUTHS = ["bearer", "header", "query", "basic", "oauth2", "account", "none"] as const;
 
 function CustomFields({
   value: c,
@@ -827,8 +912,20 @@ function CustomFields({
           )}
         </div>
       )}
-      {c.as === "oauth2" && (
+      {(c.as === "oauth2" || c.as === "account") && (
         <div className="grid gap-3 sm:grid-cols-2">
+          {c.as === "account" && (
+            <TextInput
+              className="sm:col-span-2"
+              label={t("authorizeUrl")}
+              description={t("authorizeUrlHint")}
+              required
+              type="url"
+              placeholder="https://"
+              value={c.authorize_url}
+              onChange={(e) => set({ authorize_url: e.currentTarget.value })}
+            />
+          )}
           <TextInput
             label={t("tokenUrl")}
             required
@@ -898,12 +995,14 @@ export function AddApi({
   onAdded?: (connection: ApiConnection) => void;
   onClose: () => void;
 }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apis");
   const tc = useTranslations();
   const notify = useNotify();
   const { data: services } = useApiServices();
   const options = useServiceOptions(services);
   const create = useCreateApiConnection();
+  const signIn = useSignInThere();
   const [chosen, setChosen] = useState<string | null>(start?.service ?? (start?.setup ? OTHER : null));
   const [name, setName] = useState(start?.name ?? "");
   const [typed, setAddress] = useState<string | null>(null);
@@ -942,8 +1041,9 @@ export function AddApi({
             { name, setup, allow_changes: changes, ...keyBody(auth, key) },
             {
               onSuccess: (c) => {
-                notify.saved(t("added", { name: c.name }));
                 onAdded?.(c);
+                if (waitsForSignIn(c)) return signIn.go(c.id, close);
+                notify.saved(t("added", { name: c.name }));
                 close();
               },
               onError: (err) => {
@@ -990,9 +1090,11 @@ export function AddApi({
               <Button variant="default" onClick={close}>
                 {tc("common.cancel")}
               </Button>
-              <Button type="submit" loading={create.isPending}>
-                {t("checkAndAdd")}
-              </Button>
+              <DisabledReason reason={null} info={auth.as === "account" ? tips("api.signIn") : undefined}>
+                <Button type="submit" loading={create.isPending || signIn.pending}>
+                  {t(auth.as === "account" ? "account.save" : "checkAndAdd")}
+                </Button>
+              </DisabledReason>
             </div>
           </>
         )}
@@ -1015,6 +1117,7 @@ function EditApi({
   const notify = useNotify();
   const { data: services } = useApiServices();
   const update = useUpdateApiConnection();
+  const signIn = useSignInThere();
   const errs = useFieldErrors(update.error, !setup.service);
   const service = services?.find((s) => s.id === setup.service);
   const [name, setName] = useState(c.name);
@@ -1053,8 +1156,9 @@ function EditApi({
               },
             },
             {
-              onSuccess: () => {
+              onSuccess: (now) => {
                 notify.saved(t("saved"));
+                if (now.status === "sign_in" && c.status !== "sign_in") return signIn.go(now.id, onClose);
                 onClose();
               },
               onError: (err) => {
@@ -1090,7 +1194,7 @@ function EditApi({
           <Button variant="default" onClick={onClose}>
             {tc("common.cancel")}
           </Button>
-          <Button type="submit" loading={update.isPending}>
+          <Button type="submit" loading={update.isPending || signIn.pending}>
             {t("checkAndSave")}
           </Button>
         </div>
@@ -1152,6 +1256,7 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   const { data: services } = useApiServices();
   const approve = useApproveApiConnection();
   const decline = useDeclineApiConnection();
+  const signIn = useSignInThere();
   const errs = useFieldErrors(approve.error, !c.proposal?.setup.service);
   const [reading, setReading] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -1175,7 +1280,8 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
     approve.mutate(
       { id: c.id, body: { name: c.name, allow_changes: changes, ...keyBody(auth, key) } },
       {
-        onSuccess: () => notify.saved(t("added", { name: c.name })),
+        onSuccess: (now) =>
+          waitsForSignIn(now) ? signIn.go(now.id) : notify.saved(t("added", { name: c.name })),
         onError: (err) => {
           if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
           // A key that no longer works is corrected here.
@@ -1224,9 +1330,19 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
         )}
         {address && <Notice role="alert">{address}</Notice>}
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="submit" size="compact-sm" loading={approve.isPending} disabled={decline.isPending}>
-            {t("proposed.accept")}
-          </Button>
+          <DisabledReason
+            reason={null}
+            info={auth.as === "account" && asking ? tips("api.signIn") : undefined}
+          >
+            <Button
+              type="submit"
+              size="compact-sm"
+              loading={approve.isPending || signIn.pending}
+              disabled={decline.isPending}
+            >
+              {t(auth.as === "account" && asking ? "account.save" : "proposed.accept")}
+            </Button>
+          </DisabledReason>
           <Explained info={tips("api.read")}>
             <Button size="compact-sm" variant="light" onClick={() => setReading(true)}>
               {t("proposed.read")}
@@ -1250,12 +1366,14 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
 
 /** Everything the assistant proposes, then the person's own decisions: the key, and changes. */
 function Approve({ connection: c, onClose }: { connection: ApiConnection; onClose: () => void }) {
+  const tips = useTranslations("tips");
   const t = useTranslations("apis");
   const locale = useLocale();
   const tc = useTranslations();
   const notify = useNotify();
   const { data: services } = useApiServices();
   const approve = useApproveApiConnection();
+  const signIn = useSignInThere();
   const errs = useFieldErrors(approve.error, !c.proposal?.setup.service);
   const [name, setName] = useState(c.name);
   const [changes, setChanges] = useState(c.allow_changes);
@@ -1271,7 +1389,13 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
       ? ([[t("sentLike"), sentHeader(auth.name, auth.prefix ?? "")]] as [string, string][])
       : []),
     ...(setup.test_path ? ([[t("testedAt"), setup.test_path]] as [string, string][]) : []),
-    ...(auth.as === "oauth2" ? ([[t("tokenUrl"), auth.token_url]] as [string, string][]) : []),
+    ...(auth.as === "account" ? ([[t("authorizeUrl"), auth.authorize_url]] as [string, string][]) : []),
+    ...(auth.as === "oauth2" || auth.as === "account"
+      ? ([[t("tokenUrl"), auth.token_url]] as [string, string][])
+      : []),
+    ...(auth.as === "account" && auth.scopes?.length
+      ? ([[t("account.scopes"), auth.scopes.join(", ")]] as [string, string][])
+      : []),
     ...(setup.openapi_url ? ([[t("document"), setup.openapi_url]] as [string, string][]) : []),
     ...(setup.docs_url ? ([[t("docsUrl"), setup.docs_url]] as [string, string][]) : []),
     ...Object.entries(setup.headers),
@@ -1293,7 +1417,8 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
           approve.mutate(
             { id: c.id, body: { name, allow_changes: changes, ...keyBody(auth, key) } },
             {
-              onSuccess: () => {
+              onSuccess: (now) => {
+                if (waitsForSignIn(now)) return signIn.go(now.id, onClose);
                 notify.saved(t("added", { name }));
                 onClose();
               },
@@ -1352,9 +1477,11 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
           <Button variant="default" onClick={onClose}>
             {tc("common.cancel")}
           </Button>
-          <Button type="submit" loading={approve.isPending}>
-            {t("proposed.approve")}
-          </Button>
+          <DisabledReason reason={null} info={auth.as === "account" ? tips("api.signIn") : undefined}>
+            <Button type="submit" loading={approve.isPending || signIn.pending}>
+              {t(auth.as === "account" ? "account.save" : "proposed.approve")}
+            </Button>
+          </DisabledReason>
         </div>
       </form>
     </Modal>

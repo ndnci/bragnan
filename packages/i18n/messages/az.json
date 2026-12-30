@@ -2237,7 +2237,9 @@
       "browser_no_room": "Bu serverdə bu fayl üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin.",
       "browser_over": "Səhifə artıq fayl istəmir. Onun düyməsini yenidən basın.",
       "not_of_the_space": "Bu məkanın fayllarını seçin: onun bütün üzvləri onları aça bilməlidirlər.",
-      "not_here": "Paylaşılan məkanın öz modeli yoxdur."
+      "not_here": "Paylaşılan məkanın öz modeli yoxdur.",
+      "sign_in": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
+      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://)."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -8979,6 +8981,7 @@
       "query": "Ünvanda",
       "basic": "İstifadəçi adı və şifrə",
       "oauth2": "Müştəri ID və sirr (OAuth 2)",
+      "account": "Xidmətdəki hesabınız (OAuth 2)",
       "none": "Açar yoxdur"
     },
     "authHints": {
@@ -8987,11 +8990,14 @@
       "query": "Parametr kimi, adını sənədlər verir.",
       "basic": "Basic autentifikasiyası da deyilir.",
       "oauth2": "Qısa müddətli tokenlə dəyişdirilir.",
+      "account": "X-də olduğu kimi, xidmətin öz səhifəsində daxil olursunuz. Sonra Bragnan sizin hesabınızla işləyir.",
       "none": "API hər kəsə açıqdır."
     },
     "headerName": "Başlığın adı",
     "parameterName": "Parametrin adı",
     "prefix": "Açardan əvvəlki söz (istəyə bağlı)",
+    "authorizeUrl": "Giriş səhifəsinin ünvanı",
+    "authorizeUrlHint": "Sənədlərdə buna avtorizasiya ünvanı deyilir.",
     "tokenUrl": "Token verən ünvan",
     "scopes": "Boşluqlarla ayrılmış əhatə dairələri (istəyə bağlı)",
     "more": "Daha çox seçim",
@@ -9026,6 +9032,20 @@
         "any": "İstənilən söz (yoxlanılmır)"
       }
     },
+    "account": {
+      "title": "Xidmətdəki tətbiqiniz",
+      "intro": "Bu xidmət daxil olmazdan əvvəl sizə məxsus tətbiq istəyir. Orada bir tətbiq qeydiyyatdan keçirin, ona aşağıdakı geri dönüş ünvanını verin, sonra müştəri ID-sini və sirrini bura köçürün.",
+      "callback": "Xidmətə veriləcək geri dönüş ünvanı",
+      "make": "{name} üzərində tətbiq qeydiyyatdan keçirin",
+      "new": "Yeni tətbiq",
+      "savedIn": "Seyfinizdə saxlanılır. Nə köməkçi, nə də giriş səhifəsi onu görür.",
+      "save": "Yadda saxla və daxil ol",
+      "scopes": "Nə istəyir",
+      "needed": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
+      "refused": "Xidmət artıq girişinizi qəbul etmir. Yenidən daxil olun.",
+      "signIn": "Daxil ol",
+      "signInOf": "{name} xidmətinə daxil ol"
+    },
     "changes": "Dəyişikliklərə icazə verin",
     "changesHint": "Orada şeylər yaradır, dəyişdirir və silir. O, əvvəlcə sizdən soruşur və hər dəfə silməzdən əvvəl soruşur. Söndürülmüş halda, yalnız oxuyur.",
     "enabled": "İstifadədə",
@@ -9057,6 +9077,7 @@
       "checking": "Yoxlanılır",
       "unchecked": "Yoxlanılmamış",
       "noKey": "Açar yoxdur",
+      "signIn": "Giriş gözlənilir",
       "error": "Problem"
     },
     "statusInfo": {
@@ -9065,6 +9086,7 @@
       "checking": "API-yə sorğu yoldadır.",
       "unchecked": "Heç nə əvvəlcədən açarın işlədiyini demir: ilk istifadə göstərəcək.",
       "noKey": "Açar seyfdən silindi və ya artıq sizinlə paylaşılmır. Başqasını seçmək üçün əlaqəni redaktə edin.",
+      "signIn": "Bu xidmət köməkçiniz ondan istifadə etməzdən əvvəl öz səhifəsində daxil olmağınızı istəyir.",
       "error": "Son cəhd işə yaramadı. Səbəb adın altındadır."
     },
     "operations": "{count, plural, one {# əməliyyat} other {# əməliyyat}}",
@@ -9114,7 +9136,8 @@
       "cut": "Yalnız ilk {$apiOperations} əməliyyat saxlanılır.",
       "contains_secret": "Bu açar kimi görünür. Bunun əvəzinə seyfinizdən götürün: dəyərin yerinə @ yazın.",
       "expired": "Seyfin bu elementinin vaxtı keçib.",
-      "token_url": "Token verən ünvanı daxil edin."
+      "token_url": "Token verən ünvanı daxil edin.",
+      "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://)."
     },
     "categories": {
       "notes": "Qeydlər və sənədlər",
@@ -9185,6 +9208,7 @@
       "typeform": "Formalar və onların cavabları.",
       "vercel": "Layihələr, yerləşdirmələr və domenlər.",
       "vikunja": "Tapşırıqlar, layihələr və etiketlər.",
+      "x": "Öz hesabınızla paylaşımlar, cavablar, bəyənmələr və əlfəcinlər.",
       "zendesk": "Biletlər, istifadəçilər və məqalələr."
     }
   },
@@ -9951,13 +9975,14 @@
   },
   "oauth": {
     "title": "Qoşulmuş hesablar",
-    "intro": "Bragnanın sizin üçün işləyə bilməsi üçün daxil olduğunuz xidmətlər: Google və ya Microsoft-da e-poçt, və MCP serverləri. Bragnan onların girişini şifrələnmiş saxlayır və özü yeniləyir; birini ayırmaq onu geri götürür.",
+    "intro": "Bragnanın sizin üçün işləyə bilməsi üçün daxil olduğunuz xidmətlər: Google və ya Microsoft-da e-poçt, MCP serverləri və API-lər. Bragnan onların girişini şifrələnmiş saxlayır və özü yeniləyir; birini ayırmaq onu geri götürür.",
     "empty": "Qoşulmuş hesab yoxdur. E-poçt altında Google və ya Microsoft ilə daxil olun və ya daxil olma tələb edən MCP serveri əlavə edin.",
     "provider": {
       "google": "Google",
       "microsoft": "Microsoft",
       "mcp": "MCP serveri",
-      "dropbox": "Dropbox"
+      "dropbox": "Dropbox",
+      "api": "API"
     },
     "status": {
       "active": "Qoşulub",
@@ -9971,7 +9996,8 @@
     "help": {
       "mail": "Xidmət artıq bu əlaqəni qəbul etmir. E-poçt hesabında “Yenidən daxil olun” istifadə edin.",
       "mcp": "Server artıq bu əlaqəni qəbul etmir. Digər proqramlar (MCP) altında serverdə “Yenidən daxil olun” istifadə edin.",
-      "drive": "Xidmət artıq bu əlaqəni qəbul etmir. Bulud yaddaşları altında diskdə “Yenidən daxil olun” istifadə edin."
+      "drive": "Xidmət artıq bu əlaqəni qəbul etmir. Bulud yaddaşları altında diskdə “Yenidən daxil olun” istifadə edin.",
+      "api": "Xidmət artıq bu əlaqəni qəbul etmir. API-lər altında bu API üçün “Daxil ol” istifadə edin."
     },
     "check": "Yoxla",
     "checkOk": "Xidmət hələ də bu əlaqəni qəbul edir.",
@@ -9983,7 +10009,7 @@
       "connected": "Daxil oldunuz. Əlaqə hazırdır.",
       "failed": "Giriş tamamlanmadı. Yenidən cəhd edin.",
       "denied": "Giriş ləğv edildi.",
-      "expired": "Bu girişin vaxtı bitdi və ya artıq istifadə olunub. Yenidən başlayın.",
+      "expired": "Bu girişin vaxtı bitib, artıq istifadə olunub və ya Bragnan ekranlarından başlamayıb. Söhbətdəki keçiddən deyil, xidməti qoşduğunuz ekrandan yenidən başlayın.",
       "missing_scopes": "Bəzi icazələr verilmədi. Yenidən daxil olun və tələb olunan bütün icazələrə icazə verin.",
       "not_configured": "Bu provayder ilə giriş bu nüsxədə qurulmayıb.",
       "unreachable": "Xidmətə çatmaq mümkün olmadı. Daha sonra yenidən cəhd edin.",
@@ -9992,7 +10018,8 @@
       "not_allowed": "Bu ünvana bu serverdən icazə verilmir.",
       "needs_reconnect": "Xidmət artıq bu əlaqəni qəbul etmir. Yenidən daxil olun.",
       "auth_failed": "Daxil oldunuz, lakin poçt serveri girişi rədd etdi. Bu hesab üçün IMAP-ın aktiv olduğunu yoxlayın.",
-      "tls": "Daxil oldunuz, lakin poçt serverinə təhlükəsiz əlaqə uğursuz oldu."
+      "tls": "Daxil oldunuz, lakin poçt serverinə təhlükəsiz əlaqə uğursuz oldu.",
+      "unauthorized": "Daxil oldunuz, amma xidmət ilk sorğunu rədd etdi. Tətbiqinizə nəyə icazə verildiyini orada yoxlayın."
     },
     "statusInfo": {
       "active": "Bu hesab qoşulub və cavab verir.",
@@ -16888,7 +16915,8 @@
     "vaultKeep": "Köməkçi bunu qeydiyyat üçün buraya qoymuşdu. O, həmişəlik sizin seyfinizdə qalır.",
     "api": {
       "check": "Xidmətə indi saxlanılmış açarla zəng edir ki, onun hələ də cavab verdiyini görsün. Orada heç nə dəyişmir.",
-      "read": "İcazə veriləcək hər şeyi açır ki, qəbul etməzdən əvvəl yoxlayasınız və ya düzəldəsiniz."
+      "read": "İcazə veriləcək hər şeyi açır ki, qəbul etməzdən əvvəl yoxlayasınız və ya düzəldəsiniz.",
+      "signIn": "Tətbiqinizin nə edə biləcəyini qəbul etdiyiniz, xidmətin öz səhifəsini açır. Sonra bura qayıdırsınız və Bragnan girişi özü yeniləyir."
     },
     "mailTest": "Poçt qutusuna indi daxil olur ki, qəbul etsin və göndərsin. Heç bir mesaj göndərilmir.",
     "browser": {
