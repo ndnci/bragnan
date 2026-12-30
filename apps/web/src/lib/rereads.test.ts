@@ -44,6 +44,7 @@ const TIMERS: Record<string, string> = {
   "mobile/src/ui/pages/small.tsx": "a countdown",
   "web/src/lib/recorder.ts": "listens to the microphone",
   "web/src/lib/together.ts": "tells the others that one is still there, and asks nothing",
+  "web/src/lib/robotCheckFrame.ts": "measures the check that another service draws, and asks nothing",
   "web/src/lib/sight.ts": "looks at the camera or the screen being shown",
   "mobile/src/ui/Blocked.tsx": "a clock",
   "mobile/src/ui/Guide.tsx": "looks for a place on the screen",
