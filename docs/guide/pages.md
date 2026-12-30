@@ -1,7 +1,13 @@
+<script setup>
+import { withBase } from "vitepress";
+</script>
+
 # Pages
 
 The home screen of Bragnan is a conversation. On its other side, you arrange pages of your own: what you want to see together, always up
 to date.
+
+<img :src="withBase('/screenshots/pages-light.png')" alt="A page with a clock, the weather, the day, a month, tasks and a countdown">
 
 ## Turn Bragnan over
 
@@ -10,6 +16,8 @@ left it.
 
 You see every page at once, each with a small picture of what is on it. From seven pages on, a search finds one by its name or by what it
 holds.
+
+<img :src="withBase('/screenshots/all-pages-light.png')" alt="Every page as a card with a small picture of it">
 
 ## Make a page
 
