@@ -551,6 +551,10 @@ mod tests {
             change("hidden-words", "rue des Lilas, 42").unwrap(),
             json!({ "preferences": { "hidden_words": ["rue des Lilas", "42"] } })
         );
-        assert!(change("colour", "red").is_err());
+        assert_eq!(
+            change("colour", "red").unwrap(),
+            json!({ "preferences": { "accent": "red" } })
+        );
+        assert!(change("no-such-setting", "red").is_err());
     }
 }
