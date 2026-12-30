@@ -1,6 +1,7 @@
 //! The backups of the install, as the installer names them: `backups/bragnan-<time>.tar`, or
 //! `.tar.age` when they are encrypted, each with its `.sha256`.
 
+use std::io::Read;
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
@@ -36,6 +37,34 @@ pub struct BackupFile {
     pub bytes: u64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub blocked: Option<Block>,
+    /// The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no
+    /// release has.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+}
+
+/// The largest manifest that is read: it is one short line.
+const MAX_MANIFEST: u64 = 4096;
+
+/// Which version made a plain backup, as the manifest in it says. The database and the files in it are passed over.
+fn version_of(path: &Path) -> Option<String> {
+    #[derive(Deserialize)]
+    struct Manifest {
+        bragnan_version: String,
+    }
+    let mut archive = tar::Archive::new(std::fs::File::open(path).ok()?);
+    let manifest = archive
+        .entries_with_seek()
+        .ok()?
+        .map_while(Result::ok)
+        .find(|e| {
+            e.path()
+                .is_ok_and(|p| p.file_name().is_some_and(|n| n == "manifest.json"))
+        })?;
+    let mut said = String::new();
+    manifest.take(MAX_MANIFEST).read_to_string(&mut said).ok()?;
+    let version = serde_json::from_str::<Manifest>(&said).ok()?.bragnan_version;
+    semver::Version::parse(&version).ok().map(|v| v.to_string())
 }
 
 /// When a backup was made, from the name of its file; `None` for any other name.
@@ -72,11 +101,15 @@ pub fn list(dir: &Path, free: u64) -> Vec<BackupFile> {
             } else {
                 None
             };
+            let version = (blocked != Some(Block::Encrypted))
+                .then(|| version_of(&dir.join(&file)))
+                .flatten();
             Some(BackupFile {
                 file,
                 made_at,
                 bytes,
                 blocked,
+                version,
             })
         })
         .collect();
@@ -124,6 +157,43 @@ mod tests {
         assert_eq!(blocks(0)[0], None);
         assert_eq!(list(&dir, 0)[0].file, "bragnan-20270113T031500Z.tar");
         assert!(list(&dir.join("none"), 0).is_empty());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_backup_says_which_version_made_it() {
+        let dir = std::env::temp_dir().join(format!("bragnan-backups-{}", uuid::Uuid::now_v7()));
+        std::fs::create_dir_all(&dir).unwrap();
+        // As the installer makes it: the folder itself, then its files, the manifest after a large one.
+        let made_by = |manifest: &str| {
+            let mut tar = tar::Builder::new(Vec::new());
+            for (name, bytes) in [
+                ("./database.dump", vec![7_u8; 100_000]),
+                ("./manifest.json", manifest.into()),
+            ] {
+                let mut header = tar::Header::new_gnu();
+                header.set_size(bytes.len() as u64);
+                header.set_mode(0o600);
+                tar.append_data(&mut header, name, bytes.as_slice()).unwrap();
+            }
+            let file = dir.join("bragnan-20270110T031500Z.tar");
+            std::fs::write(&file, tar.into_inner().unwrap()).unwrap();
+            version_of(&file)
+        };
+        assert_eq!(
+            made_by(r#"{"format":1,"created_at":"20270110T031500Z","bragnan_version":"0.27.0"}"#).as_deref(),
+            Some("0.27.0")
+        );
+        for unknown in [
+            r#"{"bragnan_version":"latest"}"#,
+            r#"{"bragnan_version":"../../0.27.0"}"#,
+            r#"{"format":1}"#,
+            "",
+        ] {
+            assert_eq!(made_by(unknown), None, "{unknown}");
+        }
+        std::fs::write(dir.join("other.tar"), "not an archive").unwrap();
+        assert_eq!(version_of(&dir.join("other.tar")), None);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

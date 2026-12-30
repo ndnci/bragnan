@@ -123,11 +123,13 @@ export const SCENE_OF_TOOL = {
   addresses_send: "send",
 
   find_files: "find",
+  look_in_folder: "find",
   read_file: "read",
   linked_files: "find",
   read_comments: "read",
   comment_file: "write",
   write_file: "write",
+  arrange_files: "find",
   write_office_file: "write",
   drive_list: "find",
   drive_search: "find",

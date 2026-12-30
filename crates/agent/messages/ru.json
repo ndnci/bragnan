@@ -375,5 +375,16 @@
   "looked_at_the_page": "Просмотрена страница «{page}».",
   "looked_at_page_s": "Просмотрено страниц: {n}.",
   "made_the_page": "Создана страница «{page}».",
-  "changed_the_page": "Изменена страница «{page}»."
+  "changed_the_page": "Изменена страница «{page}».",
+  "looked_in_the_trash_of_files": "Просмотрена корзина в Файлах.",
+  "looked_in_the_folder": "Просмотрена папка «{name}».",
+  "looked_in_files": "Просмотрено в Файлах.",
+  "made_the_folder_in_files": "Создана папка «{name}» в Файлах.",
+  "renamed_to": "Переименовано «{before}» в «{now}».",
+  "copied_item_s_in_files": "Скопировано элементов в Файлах: {n}.",
+  "took_item_s_out_of_the_trash": "Извлечено элементов из корзины: {n}.",
+  "moved_item_s_in_files": "Перемещено элементов в Файлах: {n}.",
+  "move_to_the_space_whose_people": "Переместить в пространство «{space}», участники которого увидят это: {names}",
+  "copy_to_the_space_whose_people": "Скопировать в пространство «{space}», участники которого увидят это: {names}",
+  "make_a_folder_in_the_space": "Создать папку в пространстве «{space}»: {names}"
 }

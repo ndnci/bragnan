@@ -375,5 +375,16 @@
   "looked_at_the_page": "Pagina «{page}» guardata.",
   "looked_at_page_s": "{n} pagina/e guardata/e.",
   "made_the_page": "Pagina «{page}» creata.",
-  "changed_the_page": "Pagina «{page}» modificata."
+  "changed_the_page": "Pagina «{page}» modificata.",
+  "looked_in_the_trash_of_files": "Cestino di File controllato.",
+  "looked_in_the_folder": "Cartella «{name}» controllata.",
+  "looked_in_files": "Controllato in File.",
+  "made_the_folder_in_files": "Cartella «{name}» creata in File.",
+  "renamed_to": "«{before}» rinominato in «{now}».",
+  "copied_item_s_in_files": "Copiati {n} elemento/i in File.",
+  "took_item_s_out_of_the_trash": "Estratti {n} elemento/i dal cestino.",
+  "moved_item_s_in_files": "Spostati {n} elemento/i in File.",
+  "move_to_the_space_whose_people": "Sposta nello spazio «{space}», le cui persone lo vedranno: {names}",
+  "copy_to_the_space_whose_people": "Copia nello spazio «{space}», le cui persone lo vedranno: {names}",
+  "make_a_folder_in_the_space": "Crea una cartella nello spazio «{space}»: {names}"
 }

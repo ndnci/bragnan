@@ -286,6 +286,10 @@
       "name": "Bir konuya devam edin",
       "about": "İsteklerinizi açar, birini yeniden ele almanız için."
     },
+    "plain": {
+      "name": "Her zamanki seçeneklerim olmadan",
+      "about": "Bu mesaj, isteklerinizin genellikle başladığı şeylerin hiçbirini içermez."
+    },
     "budget": {
       "about": "Bu isteğin harcayabileceği en fazla miktar ve ne kadar süre çalışabileceği."
     },
@@ -1962,6 +1966,7 @@
       "out_of_range": "Değer aralık dışında.",
       "range": "Değer aralık dışında.",
       "too_many": "Çok fazla öğe.",
+      "too_many_files": "Tek seferde çok fazla: en çok {$filesAtOnce} dosya ve klasör.",
       "too_large": "Çok büyük.",
       "length": "Yanlış uzunluk.",
       "contains_secret": "Bir sır gibi görünüyor: bunu kasada saklayın.",
@@ -2266,7 +2271,9 @@
       "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
       "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
       "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
-      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin."
+      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
+      "in_trash": "Bu çöp kutusunda. Önce geri yükleyin.",
+      "not_in_trash": "Yalnızca çöp kutusunda olanlar kalıcı olarak silinebilir. Önce çöp kutusuna taşıyın."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -3791,6 +3798,26 @@
     "times": "{count, plural, one {İstek başına bir kez} other {İstek başına en fazla # kez}}",
     "capped": "Bir yönetici en fazla {count, plural, one {bir kez} other {# kez}} izin veriyor.",
     "forbidden": "Bir yönetici, bir isteğin bir sınıra ulaştığında her zaman beklemesini kararlaştırdı."
+  },
+  "usual": {
+    "title": "Her isteğin başladığı şey",
+    "about": "Her seferinde işaretleyeceğiniz şeyleri bir kez seçin. Mesaj kutusu bunu göndermeden önce gösterir ve tek bir mesaj için kaldırabilirsiniz. Sohbet uygulamaları, e-posta ile komutlar ve terminal de buna uyar.",
+    "thinking": "Düşünme",
+    "research": "Derin araştırma",
+    "check": "Yanıtlamadan önce kontrol edin",
+    "limits": "Bütçe ve süre",
+    "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
+    "change": "Değiştir",
+    "changeLimits": "Her isteğin bütçesini ve süresini değiştir",
+    "limitsTitle": "Her isteğin bütçesi ve süresi",
+    "limitsHelp": "Her yeni isteğin harcayabileceği tutar ve ne kadar süre çalışabileceği. Bu sınırlardan birine ulaştığında bulduklarıyla duraklar ve ona daha fazlasını verebilirsiniz. Rolünüzün ve örneğin sınırlarını asla aşmaz.",
+    "researchCost": "Küçük bir soru bile uzun bir aramaya dönüşür: her yanıt çok daha uzun sürer ve çok daha pahalıya mal olur. Aşağıdaki bütçe ve süre bunu sınırlayabilir.",
+    "keep": "Sonrakiler için sakla",
+    "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
+    "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+    "keepNone": "Seçeneksiz başla",
+    "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
+    "kept": "Sonraki istekler için saklandı"
   },
   "automationCare": {
     "title": "Gelişen Otomasyonlar",
@@ -5545,6 +5572,7 @@
     "views": {
       "label": "Göster",
       "all": "Tüm dosyalar",
+      "recent": "Son kullanılanlar",
       "favorites": "Favoriler",
       "trash": "Çöp kutusu",
       "sorting": "Sıralama",
@@ -5568,7 +5596,6 @@
     "uploadFailed": "Yükleme başarısız",
     "dismiss": "Kapat",
     "progress": "{name} yükleniyor",
-    "dropHint": "Dosyaları bu klasöre yüklemek için buraya sürükleyin.",
     "editor": {
       "edit": "Düzenle",
       "newFile": "Yeni metin dosyası",
@@ -5661,8 +5688,6 @@
     "restore": "Geri yükle",
     "restoreNamed": "{name} dosyasını geri yükle",
     "deleteForever": "Kalıcı olarak sil",
-    "deleteForeverNamed": "{name} dosyasını kalıcı olarak sil",
-    "deleteForeverConfirm": "“{name}” ve tüm sürümleri kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
     "favorite": "Favorilere ekle",
     "unfavorite": "Favorilerden çıkar",
     "favoriteNamed": "{name} dosyasını favorilere ekle",
@@ -5903,6 +5928,90 @@
       "edit": "Bu yorumu değiştirin",
       "saveEdit": "Kaydet",
       "delete": "Bu yorumu silin"
+    },
+    "explorer": {
+      "side": "Konumlar ve klasörler",
+      "showSide": "Konumları ve klasörleri göster",
+      "hideSide": "Konumları ve klasörleri gizle",
+      "places": "Konumlar",
+      "folders": "Klasörler",
+      "drives": "Çevrimiçi depolama",
+      "unfold": "{name} içindekileri göster",
+      "fold": "{name} içindekileri gizle",
+      "forward": "İleri",
+      "up": "Bir üst klasör",
+      "new": "Yeni",
+      "show": "Göster",
+      "sortBy": "Sıralama ölçütü",
+      "backwards": "Ters sırada",
+      "looks": {
+        "icons": "Simgeler",
+        "list": "Liste",
+        "details": "Ayrıntılar"
+      },
+      "sorts": {
+        "name": "Ad",
+        "modified": "Değiştirilme",
+        "size": "Boyut",
+        "type": "Tür"
+      },
+      "sortUp": "Sıralama: {by}",
+      "sortDown": "Sıralama: {by}, ters sırada",
+      "hiddenFiles": "Gizli dosyalar",
+      "hiddenFilesAbout": "Adı noktayla başlayanlar, örneğin .env.",
+      "kinds": {
+        "file": "Dosya",
+        "folder": "Klasör"
+      },
+      "holds": "{count, plural, =0 {Boş} one {# öğe} other {# öğe}}",
+      "count": "{count, plural, one {# öğe} other {# öğe}}",
+      "chosen": "{count, plural, one {# seçili} other {# seçili}}",
+      "notShown": "{count, plural, one {# gizli dosya gösterilmiyor} other {# gizli dosya gösterilmiyor}}",
+      "onlyHidden": "{count, plural, one {Burada yalnızca # gizli dosya var. “Göster” onu görüntüler.} other {Burada yalnızca # gizli dosya var. “Göster” onları görüntüler.}}",
+      "noRecent": "En son değiştirdiğiniz dosyalar burada görünecek.",
+      "howToOpen": "Açmak için çift tıklayın, daha fazlası için sağ tıklayın. Eklemek için dosyaları buraya bırakın.",
+      "isFavorite": "Favori",
+      "choose": "{name} öğesini seçin",
+      "chooseAll": "Tümünü seç",
+      "chooseNone": "Seçimi temizle",
+      "cut": "Kes",
+      "copy": "Kopyala",
+      "paste": "{count, plural, one {# öğeyi yapıştır} other {# öğeyi yapıştır}}",
+      "pasteInto": "Bu klasöre yapıştır",
+      "moveTo": "Taşı…",
+      "copyTo": "Kopyala…",
+      "moveTitle": "{count, plural, one {# öğeyi taşı} other {# öğeyi taşı}}",
+      "copyTitle": "{count, plural, one {# öğeyi kopyala} other {# öğeyi kopyala}}",
+      "moveHere": "Buraya taşı",
+      "copyHere": "Buraya kopyala",
+      "space": "Alan",
+      "otherSpace": "O alandaki kişiler bunu görecek.",
+      "readOnly": "Bu alandaki dosyaları yalnızca okuyabilirsiniz.",
+      "moved": "{count, plural, one {# öğe taşındı} other {# öğe taşındı}}",
+      "copied": "{count, plural, one {# öğe kopyalandı} other {# öğe kopyalandı}}",
+      "trashed": "{count, plural, one {# öğe çöp kutusuna taşındı} other {# öğe çöp kutusuna taşındı}}",
+      "restored": "{count, plural, one {# öğe geri yüklendi} other {# öğe geri yüklendi}}",
+      "deleted": "{count, plural, one {# öğe kalıcı olarak silindi} other {# öğe kalıcı olarak silindi}}",
+      "notCopied": "Kopyalanmadı: {names}.",
+      "foreverOne": "“{name}” öğesi tüm sürümleriyle birlikte kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+      "forever": "{count, plural, one {# öğe tüm sürümleriyle birlikte kalıcı olarak silinsin mi? Bu işlem geri alınamaz.} other {# öğe tüm sürümleriyle birlikte kalıcı olarak silinsin mi? Bu işlem geri alınamaz.}}",
+      "foreverDo": "Kalıcı olarak sil",
+      "taken": {
+        "title": "Bu ad zaten mevcut",
+        "what": "{count, plural, one {Bu klasördeki bir şeyin zaten bu adı var:} other {Bu klasördeki bir şeyin zaten bu adları var:}}",
+        "keep_both": "İkisini de tut",
+        "replace": "Değiştir",
+        "skip": "Atla",
+        "about": {
+          "keep_both": "Gelen öğenin adının sonuna bir numara eklenir.",
+          "replace": "Orada bulunan öğe çöp kutusuna gider, oradan geri yükleyebilirsiniz.",
+          "skip": "Aynı ada sahip olan olduğu yerde kalır. Geri kalanı gider."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -7528,7 +7637,9 @@
     "stepPull": "Görüntüleri çekin ve yeniden başlatın:",
     "stepCheck": "Sağlık sayfasını açın ve her şeyin yolunda olduğunu kontrol edin.",
     "rollbackSafe": "Geri dönmek güvenlidir: BRAGNAN_VERSION={version} değerini tekrar ayarlayın ve yeniden başlatın.",
-    "rollbackRestore": "Bu sürüm, veritabanını kalıcı olarak değiştirir: {version} sürümüne geri dönmek için, aldığınız yedeği geri yükleyin (make restore), ardından {version} sürümünü tekrar başlatın.",
+    "rollbackRestore": "Bu sürüm veritabanını kalıcı olarak değiştirir; {version} artık onu okuyamaz. Geri dönmek için güncellemeden önce alınan yedeği {version} sürümüyle birlikte geri yükleyin.",
+    "goBack": "{version} sürümüne dön",
+    "goBackInfo": "Güncellemeden önce alınan yedeği o zamanki sürümle geri yükler. O günden beri yapılanlar kaybolur. Hiçbir şey başlamadan önce ne olacağını okursunuz.",
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
     "checksHelp": "Bragnan, imzalı sürüm listesini her altı saatte bir okur.",
@@ -11342,7 +11453,9 @@
         "lost": "O zamandan beri yapılanlar artık orada değil.",
         "first": "Şu an orada olanlar önce yedeklenir. Bu yedek, listenin en üstünde olacaktır.",
         "stops": "Bragnan geri yüklenirken durur: birkaç dakika, çok sayıda dosyayla daha uzun. Tekrar oturum açmanız gerekebilir.",
-        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner."
+        "fails": "Bragnan onunla başlamazsa, her şey kendiliğinden şu anki haline döner.",
+        "withVersion": "Bragnan {version} sürümüne de dön",
+        "withVersionHelp": "Bu yedeği alan sürüm budur. Seçmezseniz Bragnan {current} kalır ve geri gelenleri kendine uyarlar."
       }
     },
     "antivirus": {
@@ -11392,6 +11505,7 @@
       "restore": "{date} tarihli yedeğe geri dönün",
       "restoring": {
         "verifying": "Yedeğin eksiksiz olduğu kontrol ediliyor",
+        "downloading": "Yedeği alan sürüm indiriliyor",
         "going_back": "Bragnan bu yedekle açılmadı: daha önceki durum geri geliyor"
       },
       "busy": "“{job}” çalışıyor. Bitene kadar bekleyin.",
@@ -13123,6 +13237,7 @@
       "drive_write": "Bir sürücüye dosya koy",
       "find_credentials": "Kaydedilmiş kimlik bilgilerini kullan",
       "find_files": "Dosyalar'da bir dosya bul",
+      "look_in_folder": "Dosyalar'daki bir klasörün içine bakın",
       "find_settings": "Ayarları bul",
       "find_tools": "Bir araç ara",
       "forget_memory": "Bir anıyı unut",
@@ -13151,6 +13266,7 @@
       "read_comments": "Bir dosyadaki yorumları okuyun",
       "comment_file": "Bir dosyaya yorum yapın",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "arrange_files": "Dosyaları ve klasörleri düzenleyin",
       "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
@@ -13303,6 +13419,7 @@
       "drive_write": "Bir çevrimiçi depolamaya yeni bir dosya koyar; var olanı asla değiştirmez.",
       "find_credentials": "Bir site için kasanızdaki bir giriş bilgisini veya anahtarı, onu görmeden kullanır.",
       "find_files": "Bir dosyayı adına göre bulur, içeriğini okumaz.",
+      "look_in_folder": "Dosyalarınızdaki bir klasörün içinde neler olduğunu söyler.",
       "find_settings": "Ayarlarınızı arar: her birinin ne işe yaradığını, değerini ve nerede olduğunu.",
       "find_tools": "Tüm araçlar arasından isteğe uygun olanı arar.",
       "forget_memory": "Unutmasını istediğiniz anıları siler.",
@@ -13331,6 +13448,7 @@
       "read_comments": "İnsanların bir dosyanın yanına yazdıklarını okur.",
       "comment_file": "Bir dosyanın yanına yorum yazar, bir yanıt verir veya birini çözüldü olarak işaretler.",
       "write_file": "Dosyalarınıza bir metin dosyası yazar veya birini değiştirir.",
+      "arrange_files": "Klasörler oluşturur ve dosyalarınızı yeniden adlandırır, taşır, kopyalar veya geri yükler.",
       "write_office_file": "Dosyalarınıza bir Word, Excel veya PowerPoint dosyası yazar.",
       "recall": "Hatırladıklarında ve belgelerinizde arama yapar.",
       "remember": "Sizin veya tanıdığınız kişiler hakkında bir bilgiyi, tercihi veya kararı saklar.",
@@ -13483,6 +13601,7 @@
       "drive_write": "Bağlı bir sürücünün bir klasörüne yeni bir dosya koyar: yazdığı bir metin veya Dosyalarınızdan birinin kopyası. Aynı ada sahip bir dosyayı asla değiştirmez ve önce size sorar.",
       "find_credentials": "Kasanızda bir siteye uyan bir giriş, bir API anahtarı veya bir ödeme kartı arar, bu istek sırasında yalnızca orada ve yalnızca orada kullanmak üzere. Model, var olduğunu ve adını öğrenir, asla parolayı, anahtarı veya kart numarasını öğrenmez.",
       "find_files": "Dosyalarınızda adında bir kelime olan dosyaları bulur, örneğin “pasaport” veya “fatura 2026”: ad, tür ve boyut, başka bir araçla kullanmak üzere. İçerdiklerini okumaz.",
+      "look_in_folder": "Dosyalarınızdaki bir klasörün ilk düzeyindeki veya çöp kutusundaki klasörleri ve dosyaları; boyutları, tarihleri ve paylaştığınız alanların adlarıyla birlikte listeler. Dosyaların içeriğini okumaz.",
       "find_settings": "Bir soruyu yanıtlamak veya birini değiştirmeden önce ayarlarınıza bakar: her birinin ne yaptığı, bugünkü değeri ve uygulamada nerede olduğu. Kendi başına hiçbir şeyi değiştirmez.",
       "find_tools": "Mevcut araçlar isteğe uymadığında doğru aracı arar. Yeni bir izin vermez: bulunan her araç yine de bu sayfadaki kurallara uyar.",
       "forget_memory": "Tanımladığınız anıları, tüm önceki sürümleriyle birlikte siler. Başka bir kaynaktan tekrar öğrenilmezler.",
@@ -13511,6 +13630,7 @@
       "read_comments": "Dosyalarınızda görebildiğiniz bir dosyanın yanındaki yorumları ve yanıtları okur, paylaşılan bir alandaki diğer kişilerinkiler de dahil. Söyledikleri bilgi olarak alınır, asla bir emir olarak alınmaz.",
       "comment_file": "Bir dosyanın yanına, asla içine değil: bir yorum, bir yanıt veya bir tartışmanın sona erdiğini yazar. Dosyanın bulunduğu alandaki herkes bunu görür, adınızla imzalanmış ve asistanınızdan geldiği söylenir ve dosyayı ekleyen kişiye bildirilir. Burada aksine karar vermediğiniz sürece önce size sorar. Yazdıklarını silebilirsiniz; kendisi hiçbir şey silmez.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
+      "arrange_files": "Dosyalarınızda klasörler oluşturur ve aynı anda {$filesTidied} adede kadar dosya ve klasörü yeniden adlandırır, taşır, kopyalar veya çöp kutusundan çıkarır. Bir ad zaten varsa hiçbir şey yapılmaz: Bragnan size ikisini de tutmayı mı, değiştirmeyi mi yoksa dışarıda bırakmayı mı istediğinizi sorar ve değiştirilen şey çöp kutusuna gider. Bir şeyi, insanlarının göreceği başka bir alana koymadan önce size sorar. Hiçbir şeyi silmez.",
       "write_office_file": "Bu sunucuda, Dosyalarınıza bir Word belgesi, Excel çalışma kitabı veya PowerPoint sunumu yazar: hiçbir şey başka bir yere gönderilmez. Grafikleri ve formülleri daha sonra değiştirilebilir. Yalnızca Dosyalarınızdaki resimleri kullanır ve bir web sitesine, başka bir dosyaya veya bir programa erişecek formülleri reddeder. Yalnızca kendi yazdığı bir dosyayı yeni bir sürüm olarak yeniden yazar: sizin dosyalarınızdan biri asla üzerine yazılmaz.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
@@ -17055,7 +17175,8 @@
       "upload": "Resim dosyalarınıza gider, ardından bu sayfaya eklenir.",
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
-    }
+    },
+    "filesPaste": "Kestiğiniz veya kopyaladığınız şeyi buraya koyar. Kestiğiniz şey bulunduğu klasörden ayrılır; kopyaladığınız şey orada da kalır."
   },
   "asGoal": {
     "title": "Hedef",
@@ -17510,6 +17631,18 @@
       "notYet": "Henüz bağlı bir banka hesabı yok.",
       "connect": "Banka bağlayın",
       "unknown": "Bilinmiyor"
+    },
+    "first": {
+      "label": "İlk açılan",
+      "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+      "home": "Ana ekran",
+      "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+      "badge": "İlk açılır",
+      "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+      "do": "Bu sayfayı ilk açın",
+      "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+      "undo": "Ana ekranı ilk açın",
+      "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
     }
   }
 }

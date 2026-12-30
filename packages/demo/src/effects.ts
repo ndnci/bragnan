@@ -278,8 +278,8 @@ function freeName(name: string, taken: string[]): string {
 
 /** Several files and folders at once, as `crates/files/src/arrange.rs` does it. */
 function arrangeFiles(s: State, { input }: Write): unknown {
-  const chosen = (ids: unknown, from: Map<string, Item>) =>
-    list(ids).flatMap((id) => from.get(text(id)) ?? []);
+  const chosen = (ids: unknown, from: Map<string, Item>): Item[] =>
+    list(ids).flatMap<Item>((id) => from.get(text(id)) ?? []);
   const to = typeof input.folder_id === "string" ? input.folder_id : null;
   const done: Item = { done: 0, taken: [], failed: [], files: [], folders: [] };
   return arranged(s, ({ files, folders }) => {

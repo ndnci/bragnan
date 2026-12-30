@@ -14,6 +14,7 @@ import { useState } from "react";
 import { FormModal } from "@/components/FormModal";
 import { useServer, type ServerJob } from "@/lib/api";
 import { useRelativeTime } from "@/lib/time";
+import { isBefore } from "@/lib/updates";
 import { JobProgress, useJobStep, useJobTitle } from "./ServerJob";
 
 /** The job the manager runs now, or the last one it ran. */
@@ -35,7 +36,16 @@ const FRESH = 24 * 60 * 60 * 1000;
  * also after its window was hidden or the page reloaded. What failed lately is said the same way. `last`: how the
  * last job ended is kept in sight too. `only`: jobs of this kind, once they have ended.
  */
-export function RunningJob({ last = false, only }: { last?: boolean; only?: ServerJob["action"]["kind"] }) {
+export function RunningJob({
+  last = false,
+  only,
+  current,
+}: {
+  last?: boolean;
+  only?: ServerJob["action"]["kind"];
+  /** The version that runs: an update to it that failed once, then done another way, is no news. */
+  current?: string;
+}) {
   const t = useTranslations("server.job");
   const title = useJobTitle();
   const step = useJobStep();
@@ -47,7 +57,9 @@ export function RunningJob({ last = false, only }: { last?: boolean; only?: Serv
   const running = job.state === "running";
   const failed =
     job.state === "failed" && now.getTime() - new Date(job.finished_at ?? job.started_at).getTime() < FRESH;
-  const about = running || !only || job.action.kind === only;
+  const reached =
+    current !== undefined && job.action.kind === "update" && !isBefore(current, job.action.version);
+  const about = running || ((!only || job.action.kind === only) && !reached);
   return (
     <>
       {about && (running || failed) ? (

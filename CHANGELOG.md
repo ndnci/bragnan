@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### What every request starts with
+- **Choose once what you tick each time**: more thinking, a deep research, a check of the answer, a budget and a time. Choose them in the **+**, then **Keep for the
+  next ones**, or in My Bragnan. The message box shows them before you send, and a cross takes one away for this message.
+  ([What every request starts with](https://github.com/ndnci/bragnan/blob/main/docs/guide/usual-options.md))
+- Your chat apps, your commands by email and the terminal follow them. `/plain` sends one message without them.
+
 ### Pages
 - **Pages of your own**, on the other side of the home screen: put on them what you want to see at a glance, such as your day, your tasks, your messages, a table, an
   app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
@@ -19,34 +25,13 @@ its Conventional Commits.
 - The weather comes from Open-Meteo, asked by your server. An administrator can turn it off, which a company has to do or pay for: its free service is for
   uses that are not commercial.
 
-### Right-click
-- **A right-click opens a menu, everywhere on the web**: on a file, a task, an automation, a request, an item of the vault, what you can do with it; on an empty place, what the
-  screen offers, such as a new folder, reload, or copy the link to this screen. With the menu key too, and with a long press on a touch screen.
-  In a field, on selected text, on a picture and with Shift held, your browser's menu opens as before. My Bragnan, Profile, turns it off.
-- **Duplicate a task or an automation**: from its screen or a right-click. A new automation opens filled in, and nothing is made until you save.
+### Answers
+- **The steps above an answer can be read again**: on a computer, pressing "Worked for 6 minutes" above a long answer opened an empty space. They keep the room they need, and
+  the answer scrolls in what is left.
 
-### Files
-- **Files work as on a computer**: icons, a list or details, sorted as you like, with or without hidden files. Choose several with Ctrl, Shift or a frame drawn with the mouse, drag
-  them onto a folder, cut, copy and paste, rename with F2, go back and forward. ([Files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
-- **Your places at the side**: favorites, recent files, folders as a tree and drives. Folders can be favorites too.
-- **When a name is already there, Bragnan asks**: keep both, replace or skip. What is replaced goes to the trash.
-- **On your pages**: the explorer itself, open on the folder you choose or on the last one, and shortcuts to a file or a folder.
-- What somebody else changes in a shared space, or what Bragnan adds, shows at once.
-- On your phone, move and copy files and folders, and find the recent ones. In the terminal, `bragnan files mv` and `bragnan files cp`.
-
-### Goals
-- **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
-  after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
-  ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
-- **On the phone**, a goal is under its answer as on the web: where it stands, its latest turn, and buttons to hold it, let it go on or give it up.
-- After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
-
-### Vault
-- **Add your own fields to an item**, under the name you choose: a client secret beside a client ID, the customer number of your bank. One item is enough where it took
-  two. Your assistant can use them without seeing them, in a call, in a header of an API or on a sign-in page.
-- **Duplicate an item**: a new one opens filled in from it, you change what differs, and save.
-- **Imports keep the custom fields** of Bitwarden, 1Password and Proton Pass, which were left out until now. Exports write them too.
-- Changing the key of an API no longer erases what you had written beside it in the vault.
+### Documentation
+- **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such
+  as Coolify, or one container, with when to choose each. The page of the single container says how to use it with Podman.
 
 ## 0.29.1 — 2026-12-30
 

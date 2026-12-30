@@ -375,5 +375,16 @@
   "looked_at_the_page": "Página “{page}” consultada.",
   "looked_at_page_s": "{n} página(s) consultada(s).",
   "made_the_page": "Página “{page}” criada.",
-  "changed_the_page": "Página “{page}” alterada."
+  "changed_the_page": "Página “{page}” alterada.",
+  "looked_in_the_trash_of_files": "Lixeira de Ficheiros consultada.",
+  "looked_in_the_folder": "Pasta “{name}” consultada.",
+  "looked_in_files": "Ficheiros consultados.",
+  "made_the_folder_in_files": "Pasta “{name}” criada em Ficheiros.",
+  "renamed_to": "“{before}” renomeado para “{now}”.",
+  "copied_item_s_in_files": "{n} item(ns) copiado(s) em Ficheiros.",
+  "took_item_s_out_of_the_trash": "{n} item(ns) retirado(s) da lixeira.",
+  "moved_item_s_in_files": "{n} item(ns) movido(s) em Ficheiros.",
+  "move_to_the_space_whose_people": "Movido para o espaço “{space}”, cujas pessoas o verão: {names}",
+  "copy_to_the_space_whose_people": "Copiado para o espaço “{space}”, cujas pessoas o verão: {names}",
+  "make_a_folder_in_the_space": "Pasta criada no espaço “{space}”: {names}"
 }

@@ -14,6 +14,7 @@ import { requestQuery, useAgentReady, useCancelRun, useMe, useRetryRun, useSteer
 import { useTopic } from "@/lib/board";
 import { forgetOne } from "@/lib/runsOver";
 import { useUi, type ShownRequest } from "@/lib/store";
+import { useUsual } from "@/lib/usual";
 import { useSaysFailure, useSend } from "@/lib/useSend";
 import { Composer } from "../Composer";
 import { Explained } from "../Explain";
@@ -97,7 +98,9 @@ export function AskTile({ id }: { id: string }) {
     }
   };
 
-  const ask: Ask = (text, given) => void send(text, [], false, { ...NO_OPTIONS, ...given });
+  // As one they write: with what they usually give.
+  const [usual] = useUsual();
+  const ask: Ask = (text, given) => void send(text, [], false, { ...usual, ...given });
   const allowed = can(role, "ask");
   const lends = can(role, "models");
   // Who may connect no model at all is told to ask for one.

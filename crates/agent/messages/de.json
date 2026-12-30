@@ -375,5 +375,16 @@
   "looked_at_the_page": "Die Seite „{page}“ angesehen.",
   "looked_at_page_s": "{n} Seite(n) angesehen.",
   "made_the_page": "Die Seite „{page}“ erstellt.",
-  "changed_the_page": "Die Seite „{page}“ geändert."
+  "changed_the_page": "Die Seite „{page}“ geändert.",
+  "looked_in_the_trash_of_files": "Im Papierkorb von Dateien nachgesehen.",
+  "looked_in_the_folder": "Im Ordner „{name}“ nachgesehen.",
+  "looked_in_files": "In Dateien nachgesehen.",
+  "made_the_folder_in_files": "Den Ordner „{name}“ in Dateien erstellt.",
+  "renamed_to": "„{before}“ in „{now}“ umbenannt.",
+  "copied_item_s_in_files": "{n} Element(e) in Dateien kopiert.",
+  "took_item_s_out_of_the_trash": "{n} Element(e) aus dem Papierkorb geholt.",
+  "moved_item_s_in_files": "{n} Element(e) in Dateien verschoben.",
+  "move_to_the_space_whose_people": "In den Bereich „{space}“ verschoben, dessen Personen es sehen werden: {names}",
+  "copy_to_the_space_whose_people": "In den Bereich „{space}“ kopiert, dessen Personen es sehen werden: {names}",
+  "make_a_folder_in_the_space": "Einen Ordner im Bereich „{space}“ erstellt: {names}"
 }

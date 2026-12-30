@@ -1,21 +1,25 @@
 /**
  * What the paperclip opens, the files to add, and what the "+" opens, what the request is given (deep
- * research, a check of its answer, how much it thinks, its urgency, a budget, a model), in the order of the web.
+ * research, a check of its answer, how much it thinks, its urgency, a budget, a model) and keeping that for the next ones,
+ * in the order of the web.
  * One sheet whose content changes: a phone does not open a second one over the first.
  */
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
+import { asUsual, NO_OPTIONS, sameUsual } from "@bragnan/client/requestLimits";
 import { fold } from "@bragnan/client/table";
 import { offersThinking, THINKING, thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { Actions, Button, Field, Note, Notice } from "../kit";
 import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
+import { usePreferences } from "@/layout";
+import { useFailure } from "../failure";
 import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
-import { useFeature, useMay, useModels, useUrgentRule, type Change, type Message } from "./message";
+import { useFeature, useMay, useModels, useUrgentRule, useUsual, type Change, type Message } from "./message";
 import { Text } from "@/ui/Text";
 
 export type Pane = "attach" | "more" | "thinking" | "model" | "budget";
@@ -55,6 +59,11 @@ export function More({
   const mayGoOn = useMay("automations");
   const urgent = useUrgentRule();
   const { choice } = useModels(message.model);
+  const tus = useTranslations("shared.usual");
+  const failure = useFailure();
+  const usual = useUsual();
+  const { save } = usePreferences();
+  const none = sameUsual(message.options, NO_OPTIONS);
   // Its content stays while it goes down.
   const [shown, setShown] = useState<Pane>("more");
   if (pane && pane !== shown) setShown(pane);
@@ -173,6 +182,20 @@ export function More({
             on={message.model !== null || !!choice?.kept}
             onPress={() => onPane("model")}
           />
+          {!message.edits && !sameUsual(options, usual) && (
+            <Line
+              icon="pin"
+              label={tus(none ? "keepNone" : "keep")}
+              hint={tus(none ? "keepNoneHint" : options.research ? "keepResearchHint" : "keepHint")}
+              on={false}
+              onPress={() => {
+                save.mutate(asUsual(options), {
+                  onError: (e) => Alert.alert(ts("more"), failure(e, String(e))),
+                });
+                close();
+              }}
+            />
+          )}
         </>
       )}
       {shown === "thinking" && (

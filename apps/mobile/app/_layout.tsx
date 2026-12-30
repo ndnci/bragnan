@@ -11,6 +11,7 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { Accented } from "@/accent";
 import { useLive } from "@/board";
+import { useFirstPageKept } from "@/layout";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
 import { LeaveDemo } from "@/ui/Demo";
@@ -141,5 +142,6 @@ function Navigation() {
 /** One stream for every screen of the instance in use. */
 function Live() {
   useLive();
+  useFirstPageKept();
   return null;
 }

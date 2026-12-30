@@ -375,5 +375,16 @@
   "looked_at_the_page": "Sivua ”{page}” katsottu.",
   "looked_at_page_s": "{n} sivua katsottu.",
   "made_the_page": "Sivu ”{page}” tehty.",
-  "changed_the_page": "Sivua ”{page}” muutettu."
+  "changed_the_page": "Sivua ”{page}” muutettu.",
+  "looked_in_the_trash_of_files": "Katsottu Tiedostot-sovelluksen roskakoriin.",
+  "looked_in_the_folder": "Katsottu kansioon ”{name}”.",
+  "looked_in_files": "Katsottu Tiedostot-sovellukseen.",
+  "made_the_folder_in_files": "Luotu kansio ”{name}” Tiedostot-sovellukseen.",
+  "renamed_to": "Nimetty ”{before}” uudelleen muotoon ”{now}”.",
+  "copied_item_s_in_files": "Kopioitu {n} kohde(tta) Tiedostot-sovelluksessa.",
+  "took_item_s_out_of_the_trash": "Otettu {n} kohde(tta) roskakorista.",
+  "moved_item_s_in_files": "Siirretty {n} kohde(tta) Tiedostot-sovelluksessa.",
+  "move_to_the_space_whose_people": "Siirretty tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
+  "copy_to_the_space_whose_people": "Kopioitu tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
+  "make_a_folder_in_the_space": "Luotu kansio tilaan ”{space}”: {names}"
 }

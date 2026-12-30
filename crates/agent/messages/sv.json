@@ -375,5 +375,16 @@
   "looked_at_the_page": "Sidan ”{page}” betittad.",
   "looked_at_page_s": "{n} sida/sidor betittad(e).",
   "made_the_page": "Sidan ”{page}” skapad.",
-  "changed_the_page": "Sidan ”{page}” ändrad."
+  "changed_the_page": "Sidan ”{page}” ändrad.",
+  "looked_in_the_trash_of_files": "Tittade i papperskorgen i Files.",
+  "looked_in_the_folder": "Tittade i mappen ”{name}”.",
+  "looked_in_files": "Tittade i Files.",
+  "made_the_folder_in_files": "Skapade mappen ”{name}” i Files.",
+  "renamed_to": "Bytte namn på ”{before}” till ”{now}”.",
+  "copied_item_s_in_files": "Kopierade {n} objekt i Files.",
+  "took_item_s_out_of_the_trash": "Tog {n} objekt ur papperskorgen.",
+  "moved_item_s_in_files": "Flyttade {n} objekt i Files.",
+  "move_to_the_space_whose_people": "Flyttade till utrymmet ”{space}”, vars personer kommer att se det: {names}",
+  "copy_to_the_space_whose_people": "Kopierade till utrymmet ”{space}”, vars personer kommer att se det: {names}",
+  "make_a_folder_in_the_space": "Skapade en mapp i utrymmet ”{space}”: {names}"
 }

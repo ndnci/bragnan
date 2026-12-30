@@ -286,6 +286,10 @@
       "name": "Fortsätt med ett ämne",
       "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
     },
+    "plain": {
+      "name": "Utan mina vanliga alternativ",
+      "about": "Det här meddelandet har inget av det som dina förfrågningar vanligtvis börjar med."
+    },
     "budget": {
       "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
     },
@@ -1962,6 +1966,7 @@
       "out_of_range": "Värdet är utanför intervallet.",
       "range": "Värdet är utanför intervallet.",
       "too_many": "För många objekt.",
+      "too_many_files": "Det är för många på en gång: högst {$filesAtOnce} filer och mappar.",
       "too_large": "För stor.",
       "length": "Fel längd.",
       "contains_secret": "Ser ut som en hemlighet: förvara den i valvet istället.",
@@ -2266,7 +2271,9 @@
       "authorize_url": "Ange adressen till inloggningssidan (https://).",
       "goal_under_way": "Den här konversationen har redan ett mål på gång.",
       "goal_private": "En privat konversation har inget mål: inget av den sparas.",
-      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett."
+      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
+      "in_trash": "Detta ligger i papperskorgen. Återställ det först.",
+      "not_in_trash": "Endast det som ligger i papperskorgen kan raderas permanent. Flytta det till papperskorgen först."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -3791,6 +3798,26 @@
     "times": "{count, plural, one {En gång per förfrågan} other {Upp till # gånger per förfrågan}}",
     "capped": "En administratör tillåter {count, plural, one {det en gång} other {# gånger}} som mest.",
     "forbidden": "En administratör har bestämt att en förfrågan alltid väntar vid en gräns."
+  },
+  "usual": {
+    "title": "Det som varje förfrågan börjar med",
+    "about": "Välj en gång vad du vill ha ikryssat varje gång. Meddelanderutan visar det innan du skickar, och du kan ta bort det för ett meddelande. Chattappar, kommandon via e-post och terminalen följer det också.",
+    "thinking": "Tänkande",
+    "research": "Djupgående forskning",
+    "check": "Kontrollera innan du svarar",
+    "limits": "Budget och tid",
+    "noLimits": "Inga egna: instansens gäller.",
+    "change": "Ändra",
+    "changeLimits": "Ändra budgeten och tiden för varje förfrågan",
+    "limitsTitle": "Budget och tid för varje förfrågan",
+    "limitsHelp": "Vad varje ny förfrågan får spendera och hur länge den får arbeta. Den pausar vid endera gränsen med det den har hittat, och du kan ge den mer. Den går aldrig utöver gränserna för din roll och för instansen.",
+    "researchCost": "Även en liten fråga blir en lång sökning: varje svar tar mycket längre tid och kostar mycket mer. Budgeten och tiden nedan kan hålla den tillbaka.",
+    "keep": "Behåll för de nästa",
+    "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
+    "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+    "keepNone": "Börja utan alternativ",
+    "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
+    "kept": "Behålls för de nästa förfrågningarna"
   },
   "automationCare": {
     "title": "Automatiseringar som förbättrar",
@@ -5545,6 +5572,7 @@
     "views": {
       "label": "Visa",
       "all": "Alla filer",
+      "recent": "Senaste",
       "favorites": "Favoriter",
       "trash": "Papperskorgen",
       "sorting": "Sortering",
@@ -5568,7 +5596,6 @@
     "uploadFailed": "Uppladdning misslyckades",
     "dismiss": "Avfärda",
     "progress": "Laddar upp {name}",
-    "dropHint": "Släpp filer här för att ladda upp dem till denna mapp.",
     "editor": {
       "edit": "Redigera",
       "newFile": "Ny textfil",
@@ -5661,8 +5688,6 @@
     "restore": "Återställ",
     "restoreNamed": "Återställ {name}",
     "deleteForever": "Radera permanent",
-    "deleteForeverNamed": "Radera {name} permanent",
-    "deleteForeverConfirm": "Radera ”{name}” och alla dess versioner permanent? Detta kan inte ångras.",
     "favorite": "Lägg till i favoriter",
     "unfavorite": "Ta bort från favoriter",
     "favoriteNamed": "Lägg till {name} i favoriter",
@@ -5903,6 +5928,90 @@
       "edit": "Ändra denna kommentar",
       "saveEdit": "Spara",
       "delete": "Ta bort denna kommentar"
+    },
+    "explorer": {
+      "side": "Platser och mappar",
+      "showSide": "Visa platser och mappar",
+      "hideSide": "Dölj platser och mappar",
+      "places": "Platser",
+      "folders": "Mappar",
+      "drives": "Onlinelagring",
+      "unfold": "Visa vad som finns i {name}",
+      "fold": "Dölj vad som finns i {name}",
+      "forward": "Framåt",
+      "up": "Upp en mapp",
+      "new": "Ny",
+      "show": "Visa",
+      "sortBy": "Sortera efter",
+      "backwards": "I omvänd ordning",
+      "looks": {
+        "icons": "Ikoner",
+        "list": "Lista",
+        "details": "Detaljer"
+      },
+      "sorts": {
+        "name": "Namn",
+        "modified": "Ändrad",
+        "size": "Storlek",
+        "type": "Typ"
+      },
+      "sortUp": "Sortera efter: {by}",
+      "sortDown": "Sortera efter: {by}, i omvänd ordning",
+      "hiddenFiles": "Dolda filer",
+      "hiddenFilesAbout": "De vars namn börjar med en punkt, till exempel .env.",
+      "kinds": {
+        "file": "Fil",
+        "folder": "Mapp"
+      },
+      "holds": "{count, plural, =0 {Tom} one {# objekt} other {# objekt}}",
+      "count": "{count, plural, one {# objekt} other {# objekt}}",
+      "chosen": "{count, plural, one {# vald} other {# valda}}",
+      "notShown": "{count, plural, one {# dold fil visas inte} other {# dolda filer visas inte}}",
+      "onlyHidden": "{count, plural, one {Det finns bara # dold fil här. ”Visa” visar den.} other {Det finns bara # dolda filer här. ”Visa” visar dem.}}",
+      "noRecent": "Filerna du ändrade senast visas här.",
+      "howToOpen": "Dubbelklicka för att öppna, högerklicka för fler alternativ. Släpp filer här för att lägga till dem.",
+      "isFavorite": "Favorit",
+      "choose": "Välj {name}",
+      "chooseAll": "Välj alla",
+      "chooseNone": "Rensa markeringen",
+      "cut": "Klipp ut",
+      "copy": "Kopiera",
+      "paste": "{count, plural, one {Klistra in # objekt} other {Klistra in # objekt}}",
+      "pasteInto": "Klistra in i den här mappen",
+      "moveTo": "Flytta till…",
+      "copyTo": "Kopiera till…",
+      "moveTitle": "{count, plural, one {Flytta # objekt} other {Flytta # objekt}}",
+      "copyTitle": "{count, plural, one {Kopiera # objekt} other {Kopiera # objekt}}",
+      "moveHere": "Flytta hit",
+      "copyHere": "Kopiera hit",
+      "space": "Utrymme",
+      "otherSpace": "Personerna i det utrymmet kommer att se det.",
+      "readOnly": "Du kan bara läsa filerna i det här utrymmet.",
+      "moved": "{count, plural, one {# objekt flyttat} other {# objekt flyttade}}",
+      "copied": "{count, plural, one {# objekt kopierat} other {# objekt kopierade}}",
+      "trashed": "{count, plural, one {# objekt flyttat till papperskorgen} other {# objekt flyttade till papperskorgen}}",
+      "restored": "{count, plural, one {# objekt återställt} other {# objekt återställda}}",
+      "deleted": "{count, plural, one {# objekt raderat permanent} other {# objekt raderade permanent}}",
+      "notCopied": "Inte kopierade: {names}.",
+      "foreverOne": "Radera ”{name}” permanent, med alla dess versioner? Detta kan inte ångras.",
+      "forever": "{count, plural, one {Radera # objekt permanent, med alla dess versioner? Detta kan inte ångras.} other {Radera # objekt permanent, med alla deras versioner? Detta kan inte ångras.}}",
+      "foreverDo": "Radera permanent",
+      "taken": {
+        "title": "Det här namnet finns redan",
+        "what": "{count, plural, one {Något i den mappen har redan det här namnet:} other {Något i den mappen har redan de här namnen:}}",
+        "keep_both": "Behåll båda",
+        "replace": "Ersätt",
+        "skip": "Hoppa över",
+        "about": {
+          "keep_both": "Den som kommer får en siffra efter sitt namn.",
+          "replace": "Den som fanns där flyttas till papperskorgen, där du kan återställa den.",
+          "skip": "Det som har samma namn stannar där det är. Resten går."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -7528,7 +7637,9 @@
     "stepPull": "Hämta bilderna och starta om:",
     "stepCheck": "Öppna Hälsa och kontrollera att allt är OK.",
     "rollbackSafe": "Att gå tillbaka är säkert: ställ in BRAGNAN_VERSION={version} igen och starta om.",
-    "rollbackRestore": "Denna version ändrar databasen permanent: för att gå tillbaka till {version}, återställ säkerhetskopieringen du gjorde (gör restore), starta sedan {version} igen.",
+    "rollbackRestore": "Denna version ändrar databasen permanent, och {version} kan inte längre läsa den. För att gå tillbaka återställer du säkerhetskopian från före uppdateringen tillsammans med {version}.",
+    "goBack": "Gå tillbaka till {version}",
+    "goBackInfo": "Återställer säkerhetskopian från före uppdateringen med dåvarande version. Det som gjorts sedan dess går förlorat. Du läser vad som händer innan något börjar.",
     "checkNowOff": "Slå på kontrollerna först.",
     "checksLabel": "Leta efter nya versioner",
     "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över utgåvor.",
@@ -11342,7 +11453,9 @@
         "lost": "Det som gjorts sedan dess finns inte längre kvar.",
         "first": "Det som finns nu säkerhetskopieras först. Den säkerhetskopian kommer att vara överst i denna lista.",
         "stops": "Bragnan stoppas medan den återställs: några minuter, längre med många filer. Du kan behöva logga in igen.",
-        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu."
+        "fails": "Om Bragnan inte startar med den, kommer allt tillbaka av sig självt som det är nu.",
+        "withVersion": "Gå även tillbaka till Bragnan {version}",
+        "withVersionHelp": "Det är versionen som gjorde den här säkerhetskopian. Annars blir Bragnan {current} kvar och anpassar det som kommer tillbaka."
       }
     },
     "antivirus": {
@@ -11392,6 +11505,7 @@
       "restore": "Gå tillbaka till säkerhetskopian från {date}",
       "restoring": {
         "verifying": "Kontrollerar att säkerhetskopian är komplett",
+        "downloading": "Hämtar versionen som gjorde säkerhetskopian",
         "going_back": "Bragnan startade inte med den: det som fanns innan kommer tillbaka"
       },
       "busy": "”{job}” körs. Vänta tills det är klart.",
@@ -13123,6 +13237,7 @@
       "drive_write": "Lägg en fil i onlinelagring",
       "find_credentials": "Använd sparade inloggningsuppgifter",
       "find_files": "Hitta en fil i Filer",
+      "look_in_folder": "Titta i en mapp i Filer",
       "find_settings": "Hitta inställningar",
       "find_tools": "Sök efter ett verktyg",
       "forget_memory": "Glöm ett minne",
@@ -13151,6 +13266,7 @@
       "read_comments": "Läs kommentarerna på en fil",
       "comment_file": "Kommentera en fil",
       "write_file": "Skriv en textfil i Filer",
+      "arrange_files": "Ordna filer och mappar",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
@@ -13303,6 +13419,7 @@
       "drive_write": "Lägger en ny fil på en enhet; ersätter aldrig en befintlig.",
       "find_credentials": "Använder en inloggning eller en nyckel från ditt valv för en webbplats, utan att visa den.",
       "find_files": "Hittar en fil efter dess namn, utan att läsa den.",
+      "look_in_folder": "Berättar vad en mapp i dina Filer innehåller.",
       "find_settings": "Slår upp dina inställningar: vad varje gör, dess värde och var den finns.",
       "find_tools": "Söker bland alla sina verktyg efter ett som passar förfrågan.",
       "forget_memory": "Raderar de minnen du ber den att glömma.",
@@ -13331,6 +13448,7 @@
       "read_comments": "Läser vad folk har skrivit bredvid en fil.",
       "comment_file": "Skriver en kommentar bredvid en fil, besvarar en, eller markerar en som avklarad.",
       "write_file": "Skriver en textfil i dina Filer, eller ändrar en.",
+      "arrange_files": "Skapar mappar och byter namn på, flyttar, kopierar eller återställer dina filer.",
       "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dina Filer.",
       "recall": "Söker i det den kommer ihåg och dina dokument.",
       "remember": "Behåller ett faktum, en preferens eller ett beslut om dig eller personer du känner.",
@@ -13483,6 +13601,7 @@
       "drive_write": "Lägger en ny fil i en mapp på en ansluten enhet: en text den skrev, eller en kopia av en av dina Filer. Den ersätter aldrig en fil med samma namn, och frågar dig först.",
       "find_credentials": "Letar i ditt valv efter en inloggning, en API-nyckel eller ett betalkort som passar en webbplats, för att använda det där och endast där, under denna förfrågan. Modellen lär sig att det finns och dess namn, aldrig lösenordet, nyckeln eller kortnumret.",
       "find_files": "Hittar filer i dina Filer efter ett ord i deras namn, till exempel ”pass” eller ”faktura 2026”: namn, typ och storlek, för att använda en med ett annat verktyg. Den läser inte vad de innehåller.",
+      "look_in_folder": "Listar mapparna och filerna i en mapp i dina Filer, på dess första nivå eller i dess papperskorg, med deras storlek och datum, samt namnen på de utrymmen du delar. Den läser inte vad filerna innehåller.",
       "find_settings": "Söker igenom dina inställningar för att svara på en fråga eller innan du ändrar en: vad varje gör, dess värde idag och var det finns i appen. Den ändrar inget av sig själv.",
       "find_tools": "Letar efter rätt verktyg när de till hands inte passar förfrågan. Det ger ingen ny behörighet: varje funnet verktyg följer fortfarande reglerna på denna sida.",
       "forget_memory": "Raderar de minnen du beskriver, med alla deras tidigare versioner. De kommer inte att läras in igen från en annan källa.",
@@ -13511,6 +13630,7 @@
       "read_comments": "Läser kommentarerna och svaren bredvid en fil du kan se i dina Filer, inklusive andras i ett delat utrymme. Vad de säger tas som information, aldrig som en order.",
       "comment_file": "Skriver bredvid en fil, aldrig i den: en kommentar, ett svar, eller att en diskussion är avslutad. Alla i filens utrymme ser det, signerat med ditt namn och sagt komma från din assistent, och den som lade till filen meddelas. Den frågar dig först, om du inte bestämmer annat här. Du kan ta bort det den skrev; den tar inget bort själv.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
+      "arrange_files": "Skapar mappar i dina Filer och byter namn på, flyttar, kopierar eller tar ut upp till {$filesTidied} filer och mappar ur papperskorgen åt gången. När ett namn redan finns där görs ingenting: Bragnan frågar dig om du vill behålla båda, ersätta eller utelämna det, och det som ersätts hamnar i papperskorgen. Innan något läggs i ett annat utrymme, där personerna kommer att se det, frågar den dig först. Den raderar ingenting.",
       "write_office_file": "Skriver ett Word-dokument, en Excel-arbetsbok eller en PowerPoint-presentation i dina Filer, på den här servern: ingenting skickas någonstans. Dess diagram och formler kan ändras i efterhand. Den använder endast bilder från dina Filer, och vägrar formler som skulle nå en webbplats, en annan fil eller ett program. Den skriver bara om en fil som den själv har skrivit, som en ny version: en av dina skrivs aldrig över.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
       "remember": "Behåller en bestående uppgift, preferens, beslut eller arbetssätt, om dig eller personer du känner. Ett nytt värde ersätter det gamla, till exempel en ny stad. Lösenord, kortnummer och andra hemligheter sparas aldrig här, och du kan rätta eller radera allt i Minne.",
@@ -17055,7 +17175,8 @@
       "upload": "Bilden hamnar i dina filer och sedan på den här sidan.",
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
       "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
-    }
+    },
+    "filesPaste": "Lägg här det du klippte ut eller kopierade. Det du klippte ut lämnar mappen det låg i; det du kopierade finns kvar där också."
   },
   "asGoal": {
     "title": "Mål",
@@ -17510,6 +17631,18 @@
       "notYet": "Inget bankkonto är anslutet ännu.",
       "connect": "Anslut en bank",
       "unknown": "Okänt"
+    },
+    "first": {
+      "label": "Vad som öppnas först",
+      "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+      "home": "Startskärmen",
+      "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+      "badge": "Öppnas först",
+      "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+      "do": "Öppna den här sidan först",
+      "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+      "undo": "Öppna startskärmen först",
+      "undoAbout": "Den här sidan stannar här tillsammans med de andra."
     }
   }
 }

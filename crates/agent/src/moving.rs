@@ -70,6 +70,8 @@ pub const TOOLS: [&str; 56] = [
     copies::COPY,
     copies::LIST,
     "write_file",
+    "look_in_folder",
+    "arrange_files",
     "update_task",
     "create_reminder",
     "list_goals",

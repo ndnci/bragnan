@@ -60,7 +60,7 @@ export function Explained({
   info: ReactNode;
   /** Pressed already: what it brought is not covered. */
   quiet?: boolean;
-  children: ReactElement;
+  children: ReactElement<{ "data-info"?: string }>;
 }) {
   return (
     <Tooltip

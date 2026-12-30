@@ -375,5 +375,16 @@
   "looked_at_the_page": "“{page}” sayfasına bakıldı.",
   "looked_at_page_s": "{n} sayfaya bakıldı.",
   "made_the_page": "“{page}” sayfası oluşturuldu.",
-  "changed_the_page": "“{page}” sayfası değiştirildi."
+  "changed_the_page": "“{page}” sayfası değiştirildi.",
+  "looked_in_the_trash_of_files": "Dosyalar'ın çöp kutusuna bakıldı.",
+  "looked_in_the_folder": "“{name}” klasörüne bakıldı.",
+  "looked_in_files": "Dosyalar'a bakıldı.",
+  "made_the_folder_in_files": "Dosyalar'da “{name}” klasörü oluşturuldu.",
+  "renamed_to": "“{before}” adı “{now}” olarak değiştirildi.",
+  "copied_item_s_in_files": "Dosyalar'da {n} öğe kopyalandı.",
+  "took_item_s_out_of_the_trash": "Çöp kutusundan {n} öğe çıkarıldı.",
+  "moved_item_s_in_files": "Dosyalar'da {n} öğe taşındı.",
+  "move_to_the_space_whose_people": "“{space}” alanına taşındı; bu alandaki kişiler bunu görecek: {names}",
+  "copy_to_the_space_whose_people": "“{space}” alanına kopyalandı; bu alandaki kişiler bunu görecek: {names}",
+  "make_a_folder_in_the_space": "“{space}” alanında bir klasör oluşturuldu: {names}"
 }

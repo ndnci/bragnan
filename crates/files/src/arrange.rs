@@ -171,7 +171,7 @@ async fn into_itself(tx: &mut Tx, to: Place, folders: &[Uuid]) -> Result<bool, E
 /// What was chosen, read as the person may read it. What is inside a chosen folder goes with it, once.
 async fn chosen(tx: &mut Tx, ask: &Arrange) -> Result<(Vec<File>, Vec<Folder>), Error> {
     if ask.files.len() + ask.folders.len() > MOST {
-        return Err(Error::field("files", "too_many"));
+        return Err(Error::field("files", "too_many_files"));
     }
     if ask.files.is_empty() && ask.folders.is_empty() {
         return Err(Error::field("files", "required"));
@@ -400,7 +400,7 @@ async fn goes(
         done.done += 1;
     }
     if copies.len() > MOST {
-        return Err(Error::field("files", "too_many"));
+        return Err(Error::field("files", "too_many_files"));
     }
     room_for(&mut tx, limits.default_quota, copies.iter().map(|c| c.size).sum()).await?;
     tx.commit().await.map_err(db_err)?;
@@ -474,7 +474,7 @@ async fn inside(tx: &mut Tx, id: Uuid) -> Result<Inside, Error> {
     .map_err(db_err)?;
     let found = Inside { folders, files };
     if found.folders.len() + found.files.len() > MOST {
-        return Err(Error::field("files", "too_many"));
+        return Err(Error::field("files", "too_many_files"));
     }
     Ok(found)
 }

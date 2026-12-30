@@ -64,7 +64,7 @@ export function browsersOwn(target: Element, selection = window.getSelection()):
     !!selection &&
     !selection.isCollapsed &&
     !!words(selection.toString()) &&
-    selection.containsNode(target, true)
+    selection.getRangeAt(0).intersectsNode(target)
   );
 }
 

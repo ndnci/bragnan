@@ -28,6 +28,7 @@ interface Web {
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   commands: Texts;
+  usual: Texts;
   guidance: Texts & { wordsAbout: { topic: string }; example: { topic: string } };
   requestLimits: Texts;
   private: { send: Texts };
@@ -230,7 +231,8 @@ function shared() {
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
             },
-            commands: only(web.commands, "label new topic budget model attach stop help"),
+            usual: only(web.usual, "keep keepHint keepResearchHint keepNone keepNoneHint kept"),
+            commands: only(web.commands, "label new topic plain budget model attach stop help"),
             privately: web.private.send,
             limits: only(
               web.requestLimits,
@@ -357,7 +359,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank",
               ),
               tile: web.pages.tile,
               ask: only(web.pages.ask, "label"),

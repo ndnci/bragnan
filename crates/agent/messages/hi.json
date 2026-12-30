@@ -375,5 +375,16 @@
   "looked_at_the_page": "पृष्ठ “{page}” देखा गया।",
   "looked_at_page_s": "{n} पृष्ठ देखे गए।",
   "made_the_page": "पृष्ठ “{page}” बनाया गया।",
-  "changed_the_page": "पृष्ठ “{page}” बदला गया।"
+  "changed_the_page": "पृष्ठ “{page}” बदला गया।",
+  "looked_in_the_trash_of_files": "फ़ाइल्स के ट्रैश में देखा गया।",
+  "looked_in_the_folder": "फ़ोल्डर “{name}” में देखा गया।",
+  "looked_in_files": "फ़ाइल्स में देखा गया।",
+  "made_the_folder_in_files": "फ़ाइल्स में फ़ोल्डर “{name}” बनाया गया।",
+  "renamed_to": "“{before}” का नाम बदलकर “{now}” कर दिया गया।",
+  "copied_item_s_in_files": "फ़ाइल्स में {n} आइटम कॉपी किए गए।",
+  "took_item_s_out_of_the_trash": "ट्रैश से {n} आइटम बाहर निकाले गए।",
+  "moved_item_s_in_files": "फ़ाइल्स में {n} आइटम ले जाए गए।",
+  "move_to_the_space_whose_people": "स्पेस “{space}” में ले जाया गया, जिसके लोग इसे देखेंगे: {names}",
+  "copy_to_the_space_whose_people": "स्पेस “{space}” में कॉपी किया गया, जिसके लोग इसे देखेंगे: {names}",
+  "make_a_folder_in_the_space": "स्पेस “{space}” में एक फ़ोल्डर बनाया गया: {names}"
 }

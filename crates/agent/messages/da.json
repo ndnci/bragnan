@@ -375,5 +375,16 @@
   "looked_at_the_page": "Siden “{page}” gennemset.",
   "looked_at_page_s": "{n} side(r) gennemset.",
   "made_the_page": "Siden “{page}” oprettet.",
-  "changed_the_page": "Siden “{page}” ændret."
+  "changed_the_page": "Siden “{page}” ændret.",
+  "looked_in_the_trash_of_files": "Kigget i papirkurven for Filer.",
+  "looked_in_the_folder": "Kigget i mappen “{name}”.",
+  "looked_in_files": "Kigget i Filer.",
+  "made_the_folder_in_files": "Oprettet mappen “{name}” i Filer.",
+  "renamed_to": "Omdøbt “{before}” til “{now}”.",
+  "copied_item_s_in_files": "Kopieret {n} element(er) i Filer.",
+  "took_item_s_out_of_the_trash": "Taget {n} element(er) ud af papirkurven.",
+  "moved_item_s_in_files": "Flyttet {n} element(er) i Filer.",
+  "move_to_the_space_whose_people": "Flyttet til rummet “{space}”, hvis personer vil se det: {names}",
+  "copy_to_the_space_whose_people": "Kopieret til rummet “{space}”, hvis personer vil se det: {names}",
+  "make_a_folder_in_the_space": "Oprettet en mappe i rummet “{space}”: {names}"
 }

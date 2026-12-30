@@ -15,6 +15,11 @@ calendar beside their tasks, a table, a chart Bragnan made for them, a note. Eac
 
 - **Pages are a second side of the home screen, not a second home.** A button at the top turns one into the other, `Alt+P` too, and it
   comes back to the conversation as it was left. A page has its address, `/pages/<id>`.
+- **One of them can open first.** Whoever comes to the address of Bragnan itself, or opens the phone app, sees the page they chose; every
+  other address still shows what it says. It is a preference of the person (`first_page`), the same on every device, and the home screen
+  stays one press away. The server gives it only while the person can open that page: deleted, or no longer shown to them, the home screen
+  is back without anyone doing anything. The phone waits for the instance to say which page it is only where one was chosen, two seconds and
+  a half at most, so that nobody else waits.
 - **Every page at once.** `/pages` shows them as cards, each with a small picture drawn from its widgets, twelve at a time, with a search from
   seven on. The picture is drawn from what the list already says: nothing is photographed nor kept.
 - **A page is a grid of twelve columns**, with widgets (`tile` in the code) of the kinds in `contracts/page-tiles.json`: a pinned answer, a

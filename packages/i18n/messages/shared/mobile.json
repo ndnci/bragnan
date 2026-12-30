@@ -62,6 +62,7 @@
       "drive_write": "Put a file in a drive",
       "find_credentials": "Use saved credentials",
       "find_files": "Find a file in Files",
+      "look_in_folder": "Look in a folder of Files",
       "find_settings": "Find settings",
       "find_tools": "Look for a tool",
       "forget_memory": "Forget a memory",
@@ -90,6 +91,7 @@
       "read_comments": "Read the comments on a file",
       "comment_file": "Comment on a file",
       "write_file": "Write a text file in Files",
+      "arrange_files": "Tidy files and folders",
       "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
@@ -495,6 +497,7 @@
       "views": {
         "label": "Show",
         "all": "All files",
+        "recent": "Recent",
         "favorites": "Favorites",
         "trash": "Trash",
         "sorting": "Sorting",
@@ -509,7 +512,29 @@
         "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
         "pending": "The file is being checked for malware."
       },
-      "path": "Folder path"
+      "path": "Folder path",
+      "explorer": {
+        "moveTo": "Move to…",
+        "copyTo": "Copy to…",
+        "moveTitle": "{count, plural, one {Move # item} other {Move # items}}",
+        "copyTitle": "{count, plural, one {Copy # item} other {Copy # items}}",
+        "moved": "{count, plural, one {# item moved} other {# items moved}}",
+        "copied": "{count, plural, one {# item copied} other {# items copied}}",
+        "notCopied": "Not copied: {names}.",
+        "noRecent": "The files you change last will be here.",
+        "taken": {
+          "title": "This name is already there",
+          "what": "{count, plural, one {Something in that folder already has this name:} other {Something in that folder already has these names:}}",
+          "keep_both": "Keep both",
+          "replace": "Replace",
+          "skip": "Skip",
+          "about": {
+            "keep_both": "The one that arrives gets a number after its name.",
+            "replace": "The one that was there goes to the trash, where you can restore it.",
+            "skip": "What has the same name stays where it is. The rest goes."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmed",
@@ -1140,6 +1165,14 @@
       "wordsAbout": "In your own words. They apply to every request of this topic, after those you gave for everything. What you ask in a message comes first.",
       "example": "Answer in English, in short sentences. Prices are always without tax."
     },
+    "usual": {
+      "keep": "Keep for the next ones",
+      "keepHint": "Every new request starts with these options, until you change them.",
+      "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+      "keepNone": "Start with no option",
+      "keepNoneHint": "The next requests are given nothing by default any more.",
+      "kept": "Kept for the next requests"
+    },
     "commands": {
       "label": "Commands",
       "new": {
@@ -1149,6 +1182,10 @@
       "topic": {
         "name": "Go on with a topic",
         "about": "Opens your requests, to take one of them up again."
+      },
+      "plain": {
+        "name": "Without my usual options",
+        "about": "This message goes with nothing of what your requests usually start with."
       },
       "budget": {
         "about": "The most this request may spend, and how long it may work."
@@ -2495,6 +2532,18 @@
           "about": "Your tasks, a note, what waits for you and your automations."
         }
       },
+      "first": {
+        "label": "What opens first",
+        "about": "What you see when you come to Bragnan, in a browser and in the phone app.",
+        "home": "The home screen",
+        "homeHint": "The sphere, your requests and the message box.",
+        "badge": "Opens first",
+        "badgeInfo": "You see this page when you come to Bragnan. Its menu puts the home screen first again.",
+        "do": "Open this page first",
+        "doAbout": "You see it when you come to Bragnan. The home screen stays one press away.",
+        "undo": "Open the home screen first",
+        "undoAbout": "This page stays here with the others."
+      },
       "kinds": {
         "answer": {
           "name": "Answer",
@@ -3067,6 +3116,7 @@
       "drive_write": "Mettre un fichier dans un stockage en ligne",
       "find_credentials": "Utiliser des identifiants enregistrés",
       "find_files": "Trouver un fichier dans Fichiers",
+      "look_in_folder": "Regarder dans un dossier de Fichiers",
       "find_settings": "Trouver des réglages",
       "find_tools": "Chercher un outil",
       "forget_memory": "Oublier un souvenir",
@@ -3095,6 +3145,7 @@
       "read_comments": "Lire les commentaires sur un fichier",
       "comment_file": "Commenter un fichier",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "arrange_files": "Ranger les fichiers et dossiers",
       "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
@@ -3500,6 +3551,7 @@
       "views": {
         "label": "Afficher",
         "all": "Tous les fichiers",
+        "recent": "Récents",
         "favorites": "Favoris",
         "trash": "Corbeille",
         "sorting": "Rangement",
@@ -3514,7 +3566,29 @@
         "infected": "Une analyse antivirus a signalé ce fichier : impossible de l’ouvrir, de le télécharger ou de le partager.",
         "pending": "Le fichier passe une analyse antivirus."
       },
-      "path": "Chemin du dossier"
+      "path": "Chemin du dossier",
+      "explorer": {
+        "moveTo": "Déplacer vers…",
+        "copyTo": "Copier vers…",
+        "moveTitle": "{count, plural, one {Déplacer # élément} other {Déplacer # éléments}}",
+        "copyTitle": "{count, plural, one {Copier # élément} other {Copier # éléments}}",
+        "moved": "{count, plural, one {# élément déplacé} other {# éléments déplacés}}",
+        "copied": "{count, plural, one {# élément copié} other {# éléments copiés}}",
+        "notCopied": "Non copiés : {names}.",
+        "noRecent": "Les fichiers que vous modifiez en dernier apparaîtront ici.",
+        "taken": {
+          "title": "Ce nom existe déjà",
+          "what": "{count, plural, one {Un élément dans ce dossier porte déjà ce nom :} other {Des éléments dans ce dossier portent déjà ces noms :}}",
+          "keep_both": "Conserver les deux",
+          "replace": "Remplacer",
+          "skip": "Ignorer",
+          "about": {
+            "keep_both": "L’élément qui arrive reçoit un numéro après son nom.",
+            "replace": "L’élément qui était là va dans la corbeille, où vous pouvez le restaurer.",
+            "skip": "Ce qui porte le même nom reste où il est. Le reste suit."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmé",
@@ -4145,6 +4219,14 @@
       "wordsAbout": "Avec vos propres mots. Elles s’appliquent à chaque demande de ce sujet, après celles que vous avez données pour tout. Ce que vous demandez dans un message passe en premier.",
       "example": "Répondez en anglais, en phrases courtes. Les prix sont toujours hors taxes."
     },
+    "usual": {
+      "keep": "Conserver pour les prochaines",
+      "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
+      "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+      "keepNone": "Commencer sans option",
+      "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
+      "kept": "Conservé pour les prochaines demandes"
+    },
     "commands": {
       "label": "Commandes",
       "new": {
@@ -4154,6 +4236,10 @@
       "topic": {
         "name": "Reprendre un sujet",
         "about": "Ouvre vos demandes, pour en reprendre une."
+      },
+      "plain": {
+        "name": "Sans mes options habituelles",
+        "about": "Ce message n’est accompagné d’aucune des options qui précèdent habituellement vos demandes."
       },
       "budget": {
         "about": "Le maximum que cette demande peut dépenser, et combien de temps elle peut fonctionner."
@@ -5500,6 +5586,18 @@
           "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
         }
       },
+      "first": {
+        "label": "Ce qui s’ouvre en premier",
+        "about": "Ce que vous voyez en arrivant sur Bragnan, dans un navigateur et dans l’app mobile.",
+        "home": "L’écran d’accueil",
+        "homeHint": "La sphère, vos demandes et la boîte de messages.",
+        "badge": "S’ouvre en premier",
+        "badgeInfo": "Vous voyez cette page en arrivant sur Bragnan. Son menu remet l’écran d’accueil en premier.",
+        "do": "Ouvrir cette page en premier",
+        "doAbout": "Vous la voyez en arrivant sur Bragnan. L’écran d’accueil reste accessible d’une pression.",
+        "undo": "Ouvrir l’écran d’accueil en premier",
+        "undoAbout": "Cette page reste ici avec les autres."
+      },
       "kinds": {
         "answer": {
           "name": "Réponse",
@@ -6072,6 +6170,7 @@
       "drive_write": "Poner un archivo en el almacenamiento en línea",
       "find_credentials": "Usar accesos guardados",
       "find_files": "Buscar un archivo en Archivos",
+      "look_in_folder": "Mirar en una carpeta de Archivos",
       "find_settings": "Buscar ajustes",
       "find_tools": "Buscar una herramienta",
       "forget_memory": "Olvidar un recuerdo",
@@ -6100,6 +6199,7 @@
       "read_comments": "Leer los comentarios en un archivo",
       "comment_file": "Comentar en un archivo",
       "write_file": "Escribir un archivo de texto en Archivos",
+      "arrange_files": "Ordenar archivos y carpetas",
       "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
@@ -6505,6 +6605,7 @@
       "views": {
         "label": "Mostrar",
         "all": "Todos los archivos",
+        "recent": "Recientes",
         "favorites": "Favoritos",
         "trash": "Papelera",
         "sorting": "Orden",
@@ -6519,7 +6620,29 @@
         "infected": "Un análisis de malware marcó este archivo: no se puede abrir, descargar ni compartir.",
         "pending": "Se está analizando el archivo en busca de malware."
       },
-      "path": "Ruta de la carpeta"
+      "path": "Ruta de la carpeta",
+      "explorer": {
+        "moveTo": "Mover a…",
+        "copyTo": "Copiar a…",
+        "moveTitle": "{count, plural, one {Mover # elemento} other {Mover # elementos}}",
+        "copyTitle": "{count, plural, one {Copiar # elemento} other {Copiar # elementos}}",
+        "moved": "{count, plural, one {# elemento movido} other {# elementos movidos}}",
+        "copied": "{count, plural, one {# elemento copiado} other {# elementos copiados}}",
+        "notCopied": "No copiado: {names}.",
+        "noRecent": "Los archivos que modifiques recientemente aparecerán aquí.",
+        "taken": {
+          "title": "Este nombre ya existe",
+          "what": "{count, plural, one {Algo en esa carpeta ya tiene este nombre:} other {Algo en esa carpeta ya tiene estos nombres:}}",
+          "keep_both": "Conservar ambos",
+          "replace": "Reemplazar",
+          "skip": "Omitir",
+          "about": {
+            "keep_both": "El que llega recibe un número después de su nombre.",
+            "replace": "El que ya estaba se mueve a la papelera, donde puedes restaurarlo.",
+            "skip": "Lo que tiene el mismo nombre se queda donde está. El resto sigue."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmado",
@@ -7150,6 +7273,14 @@
       "wordsAbout": "Con tus propias palabras. Se aplican a cada solicitud de este tema, después de las que diste para todo. Lo que pides en un mensaje va primero.",
       "example": "Responde en inglés, en frases cortas. Los precios siempre van sin impuestos."
     },
+    "usual": {
+      "keep": "Mantener para las siguientes",
+      "keepHint": "Cada nueva solicitud empieza con estas opciones, hasta que las cambies.",
+      "keepResearchHint": "Cada nueva solicitud se convierte en una investigación profunda, mucho más lenta y costosa, hasta que la cambies.",
+      "keepNone": "Empezar sin ninguna opción",
+      "keepNoneHint": "Las próximas solicitudes ya no reciben nada por defecto.",
+      "kept": "Mantenido para las próximas solicitudes"
+    },
     "commands": {
       "label": "Comandos",
       "new": {
@@ -7159,6 +7290,10 @@
       "topic": {
         "name": "Continuar con un tema",
         "about": "Abre tus solicitudes para retomar una de ellas."
+      },
+      "plain": {
+        "name": "Sin mis opciones habituales",
+        "about": "Este mensaje va sin nada de lo que tus solicitudes suelen llevar al principio."
       },
       "budget": {
         "about": "Lo máximo que puede gastar esta solicitud y cuánto tiempo puede trabajar."
@@ -8505,6 +8640,18 @@
           "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
         }
       },
+      "first": {
+        "label": "Qué se abre primero",
+        "about": "Lo que ves al entrar en Bragnan, en un navegador y en la app del teléfono.",
+        "home": "La pantalla de inicio",
+        "homeHint": "La esfera, tus solicitudes y el cuadro de mensajes.",
+        "badge": "Se abre primero",
+        "badgeInfo": "Ves esta página al entrar en Bragnan. Su menú vuelve a poner la pantalla de inicio en primer lugar.",
+        "do": "Abrir esta página primero",
+        "doAbout": "La ves al entrar en Bragnan. La pantalla de inicio sigue a una pulsación de distancia.",
+        "undo": "Abrir la pantalla de inicio primero",
+        "undoAbout": "Esta página se queda aquí con las demás."
+      },
       "kinds": {
         "answer": {
           "name": "Respuesta",
@@ -9077,6 +9224,7 @@
       "drive_write": "Mettere un file in un archivio cloud",
       "find_credentials": "Usare credenziali salvate",
       "find_files": "Trovare un file in File",
+      "look_in_folder": "Guarda in una cartella di File",
       "find_settings": "Trovare impostazioni",
       "find_tools": "Cercare uno strumento",
       "forget_memory": "Dimenticare un ricordo",
@@ -9105,6 +9253,7 @@
       "read_comments": "Leggi i commenti su un file",
       "comment_file": "Commenta un file",
       "write_file": "Scrivi un file di testo in Files",
+      "arrange_files": "Riordina file e cartelle",
       "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
       "remember": "Ricordare qualcosa",
@@ -9510,6 +9659,7 @@
       "views": {
         "label": "Mostra",
         "all": "Tutti i file",
+        "recent": "Recenti",
         "favorites": "Preferiti",
         "trash": "Cestino",
         "sorting": "Riordino",
@@ -9524,7 +9674,29 @@
         "infected": "Una scansione antimalware ha segnalato questo file: non si può aprire, scaricare o condividere.",
         "pending": "Il file è in fase di scansione antimalware."
       },
-      "path": "Percorso della cartella"
+      "path": "Percorso della cartella",
+      "explorer": {
+        "moveTo": "Sposta in…",
+        "copyTo": "Copia in…",
+        "moveTitle": "{count, plural, one {Sposta # elemento} other {Sposta # elementi}}",
+        "copyTitle": "{count, plural, one {Copia # elemento} other {Copia # elementi}}",
+        "moved": "{count, plural, one {# elemento spostato} other {# elementi spostati}}",
+        "copied": "{count, plural, one {# elemento copiato} other {# elementi copiati}}",
+        "notCopied": "Non copiati: {names}.",
+        "noRecent": "I file modificati di recente appariranno qui.",
+        "taken": {
+          "title": "Questo nome è già presente",
+          "what": "{count, plural, one {Qualcosa in quella cartella ha già questo nome:} other {Qualcosa in quella cartella ha già questi nomi:}}",
+          "keep_both": "Mantieni entrambi",
+          "replace": "Sostituisci",
+          "skip": "Salta",
+          "about": {
+            "keep_both": "Quello che arriva riceve un numero dopo il nome.",
+            "replace": "Quello che c'era va nel cestino, da dove puoi ripristinarlo.",
+            "skip": "Quello con lo stesso nome resta dov'è. Il resto prosegue."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confermato",
@@ -10155,6 +10327,14 @@
       "wordsAbout": "Con parole tue. Si applicano a ogni richiesta di questo argomento, dopo quelle che hai dato per tutto. Ciò che chiedi in un messaggio viene prima.",
       "example": "Rispondi in inglese, con frasi brevi. I prezzi sono sempre senza tasse."
     },
+    "usual": {
+      "keep": "Mantieni per le prossime",
+      "keepHint": "Ogni nuova richiesta inizia con queste opzioni, finché non le modifichi.",
+      "keepResearchHint": "Ogni nuova richiesta diventa una ricerca approfondita, molto più lenta e costosa, finché non la modifichi.",
+      "keepNone": "Inizia senza opzioni",
+      "keepNoneHint": "Le prossime richieste non ricevono più nulla per impostazione predefinita.",
+      "kept": "Mantenute per le prossime richieste"
+    },
     "commands": {
       "label": "Comandi",
       "new": {
@@ -10164,6 +10344,10 @@
       "topic": {
         "name": "Continua un argomento",
         "about": "Apre le tue richieste, per riprenderne una."
+      },
+      "plain": {
+        "name": "Senza le mie solite opzioni",
+        "about": "Questo messaggio non include nulla di ciò con cui iniziano di solito le tue richieste."
       },
       "budget": {
         "about": "Il massimo che questa richiesta può spendere e quanto a lungo può lavorare."
@@ -11510,6 +11694,18 @@
           "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
         }
       },
+      "first": {
+        "label": "Cosa si apre per prima",
+        "about": "Cosa vedi quando arrivi su Bragnan, nel browser e nell'app del telefono.",
+        "home": "La schermata iniziale",
+        "homeHint": "La sfera, le tue richieste e la casella dei messaggi.",
+        "badge": "Si apre per prima",
+        "badgeInfo": "Vedi questa pagina quando arrivi su Bragnan. Dal suo menu puoi far aprire di nuovo per prima la schermata iniziale.",
+        "do": "Apri questa pagina per prima",
+        "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
+        "undo": "Apri per prima la schermata iniziale",
+        "undoAbout": "Questa pagina resta qui insieme alle altre."
+      },
       "kinds": {
         "answer": {
           "name": "Risposta",
@@ -12082,6 +12278,7 @@
       "drive_write": "Eine Datei in einen Cloud-Speicher legen",
       "find_credentials": "Gespeicherte Zugangsdaten verwenden",
       "find_files": "Eine Datei in „Dateien“ finden",
+      "look_in_folder": "In einen Ordner der Dateien schauen",
       "find_settings": "Einstellungen finden",
       "find_tools": "Ein Werkzeug suchen",
       "forget_memory": "Eine Erinnerung vergessen",
@@ -12110,6 +12307,7 @@
       "read_comments": "Lies die Kommentare zu einer Datei",
       "comment_file": "Kommentiere eine Datei",
       "write_file": "Eine Textdatei in Dateien schreiben",
+      "arrange_files": "Dateien und Ordner aufräumen",
       "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
       "remember": "Sich etwas merken",
@@ -12515,6 +12713,7 @@
       "views": {
         "label": "Anzeigen",
         "all": "Alle Dateien",
+        "recent": "Zuletzt verwendet",
         "favorites": "Favoriten",
         "trash": "Papierkorb",
         "sorting": "Sortieren",
@@ -12529,7 +12728,29 @@
         "infected": "Ein Malware-Scan hat diese Datei gemeldet: Sie lässt sich nicht öffnen, herunterladen oder teilen.",
         "pending": "Die Datei wird auf Malware geprüft."
       },
-      "path": "Ordnerpfad"
+      "path": "Ordnerpfad",
+      "explorer": {
+        "moveTo": "Verschieben nach…",
+        "copyTo": "Kopieren nach…",
+        "moveTitle": "{count, plural, one {# Element verschieben} other {# Elemente verschieben}}",
+        "copyTitle": "{count, plural, one {# Element kopieren} other {# Elemente kopieren}}",
+        "moved": "{count, plural, one {# Element verschoben} other {# Elemente verschoben}}",
+        "copied": "{count, plural, one {# Element kopiert} other {# Elemente kopiert}}",
+        "notCopied": "Nicht kopiert: {names}.",
+        "noRecent": "Die zuletzt geänderten Dateien werden hier angezeigt.",
+        "taken": {
+          "title": "Dieser Name ist bereits vorhanden",
+          "what": "{count, plural, one {Etwas in diesem Ordner hat bereits diesen Namen:} other {Etwas in diesem Ordner hat bereits diese Namen:}}",
+          "keep_both": "Beide behalten",
+          "replace": "Ersetzen",
+          "skip": "Überspringen",
+          "about": {
+            "keep_both": "Das ankommende Element erhält eine Nummer nach seinem Namen.",
+            "replace": "Das vorhandene Element wird in den Papierkorb verschoben, wo du es wiederherstellen kannst.",
+            "skip": "Was denselben Namen hat, bleibt, wo es ist. Der Rest wird übertragen."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bestätigt",
@@ -13160,6 +13381,14 @@
       "wordsAbout": "In deinen eigenen Worten. Sie gelten für jede Anfrage dieses Themas, nach denen, die du für alles angegeben hast. Was du in einer Nachricht fragst, kommt zuerst.",
       "example": "Antworte auf Englisch, in kurzen Sätzen. Preise sind immer ohne Steuer."
     },
+    "usual": {
+      "keep": "Für die nächsten behalten",
+      "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
+      "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+      "keepNone": "Ohne Option beginnen",
+      "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
+      "kept": "Für die nächsten Anfragen behalten"
+    },
     "commands": {
       "label": "Befehle",
       "new": {
@@ -13169,6 +13398,10 @@
       "topic": {
         "name": "Ein Thema fortsetzen",
         "about": "Öffnet deine Anfragen, um eine davon wieder aufzunehmen."
+      },
+      "plain": {
+        "name": "Ohne meine üblichen Optionen",
+        "about": "Diese Nachricht enthält nichts von dem, womit deine Anfragen normalerweise beginnen."
       },
       "budget": {
         "about": "Der Höchstbetrag, den diese Anfrage ausgeben darf, und wie lange sie arbeiten darf."
@@ -14515,6 +14748,18 @@
           "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
         }
       },
+      "first": {
+        "label": "Was zuerst geöffnet wird",
+        "about": "Was du siehst, wenn du zu Bragnan kommst, im Browser und in der Telefon-App.",
+        "home": "Der Startbildschirm",
+        "homeHint": "Die Kugel, deine Anfragen und das Nachrichtenfeld.",
+        "badge": "Wird zuerst geöffnet",
+        "badgeInfo": "Du siehst diese Seite, wenn du zu Bragnan kommst. Das Menü dieser Seite stellt den Startbildschirm wieder an die erste Stelle.",
+        "do": "Diese Seite zuerst öffnen",
+        "doAbout": "Du siehst sie, wenn du zu Bragnan kommst. Der Startbildschirm bleibt nur einen Tipp entfernt.",
+        "undo": "Den Startbildschirm zuerst öffnen",
+        "undoAbout": "Diese Seite bleibt hier bei den anderen."
+      },
       "kinds": {
         "answer": {
           "name": "Antwort",
@@ -15087,6 +15332,7 @@
       "drive_write": "Plaats een bestand op een schijf",
       "find_credentials": "Gebruik opgeslagen inloggegevens",
       "find_files": "Vind een bestand in Bestanden",
+      "look_in_folder": "In een map van Bestanden kijken",
       "find_settings": "Vind instellingen",
       "find_tools": "Zoek een hulpmiddel",
       "forget_memory": "Vergeet een herinnering",
@@ -15115,6 +15361,7 @@
       "read_comments": "De opmerkingen bij een bestand lezen",
       "comment_file": "Opmerking plaatsen bij een bestand",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "arrange_files": "Bestanden en mappen ordenen",
       "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
@@ -15520,6 +15767,7 @@
       "views": {
         "label": "Weergeven",
         "all": "Alle bestanden",
+        "recent": "Recent",
         "favorites": "Favorieten",
         "trash": "Prullenbak",
         "sorting": "Sorteren",
@@ -15534,7 +15782,29 @@
         "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
         "pending": "Het bestand wordt gecontroleerd op malware."
       },
-      "path": "Mappad"
+      "path": "Mappad",
+      "explorer": {
+        "moveTo": "Verplaatsen naar…",
+        "copyTo": "Kopiëren naar…",
+        "moveTitle": "{count, plural, one {# item verplaatsen} other {# items verplaatsen}}",
+        "copyTitle": "{count, plural, one {# item kopiëren} other {# items kopiëren}}",
+        "moved": "{count, plural, one {# item verplaatst} other {# items verplaatst}}",
+        "copied": "{count, plural, one {# item gekopieerd} other {# items gekopieerd}}",
+        "notCopied": "Niet gekopieerd: {names}.",
+        "noRecent": "De bestanden die je het laatst hebt gewijzigd, verschijnen hier.",
+        "taken": {
+          "title": "Deze naam bestaat al",
+          "what": "{count, plural, one {Iets in die map heeft al deze naam:} other {Iets in die map heeft al deze namen:}}",
+          "keep_both": "Beide behouden",
+          "replace": "Vervangen",
+          "skip": "Overslaan",
+          "about": {
+            "keep_both": "Het item dat aankomt krijgt een nummer achter de naam.",
+            "replace": "Het item dat er al was gaat naar de prullenbak, waar je het kunt herstellen.",
+            "skip": "Wat dezelfde naam heeft, blijft waar het is. De rest gaat door."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bevestigd",
@@ -16165,6 +16435,14 @@
       "wordsAbout": "In je eigen woorden. Ze gelden voor elk verzoek van dit onderwerp, na die je voor alles hebt gegeven. Wat je in een bericht vraagt, gaat voor.",
       "example": "Antwoord in het Engels, in korte zinnen. Prijzen zijn altijd zonder btw."
     },
+    "usual": {
+      "keep": "Bewaren voor de volgende",
+      "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
+      "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+      "keepNone": "Beginnen zonder optie",
+      "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
+      "kept": "Bewaard voor de volgende verzoeken"
+    },
     "commands": {
       "label": "Opdrachten",
       "new": {
@@ -16174,6 +16452,10 @@
       "topic": {
         "name": "Doorgaan met een onderwerp",
         "about": "Opent je verzoeken om er een opnieuw op te pakken."
+      },
+      "plain": {
+        "name": "Zonder mijn gebruikelijke opties",
+        "about": "Dit bericht bevat geen van de opties waarmee je verzoeken gewoonlijk beginnen."
       },
       "budget": {
         "about": "Het maximumbedrag dat dit verzoek mag uitgeven, en hoe lang het mag werken."
@@ -17520,6 +17802,18 @@
           "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
         }
       },
+      "first": {
+        "label": "Wat als eerste opent",
+        "about": "Wat je ziet wanneer je naar Bragnan komt, in een browser en in de telefoonapp.",
+        "home": "Het startscherm",
+        "homeHint": "De bol, je verzoeken en het berichtvak.",
+        "badge": "Opent als eerste",
+        "badgeInfo": "Je ziet deze pagina wanneer je naar Bragnan komt. Het menu zet het startscherm weer vooraan.",
+        "do": "Deze pagina als eerste openen",
+        "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
+        "undo": "Het startscherm als eerste openen",
+        "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
+      },
       "kinds": {
         "answer": {
           "name": "Antwoord",
@@ -18092,6 +18386,7 @@
       "drive_write": "Colocar um ficheiro num armazenamento online",
       "find_credentials": "Usar credenciais guardadas",
       "find_files": "Encontrar um ficheiro em Ficheiros",
+      "look_in_folder": "Ver uma pasta de Ficheiros",
       "find_settings": "Encontrar definições",
       "find_tools": "Procurar uma ferramenta",
       "forget_memory": "Esquecer uma memória",
@@ -18120,6 +18415,7 @@
       "read_comments": "Ler os comentários num ficheiro",
       "comment_file": "Comentar num ficheiro",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "arrange_files": "Organizar ficheiros e pastas",
       "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
@@ -18525,6 +18821,7 @@
       "views": {
         "label": "Mostrar",
         "all": "Todos os ficheiros",
+        "recent": "Recentes",
         "favorites": "Favoritos",
         "trash": "Lixo",
         "sorting": "Ordenação",
@@ -18539,7 +18836,29 @@
         "infected": "Uma verificação de malware sinalizou este ficheiro: não pode ser aberto, transferido ou partilhado.",
         "pending": "O ficheiro está a ser verificado quanto a malware."
       },
-      "path": "Caminho da pasta"
+      "path": "Caminho da pasta",
+      "explorer": {
+        "moveTo": "Mover para…",
+        "copyTo": "Copiar para…",
+        "moveTitle": "{count, plural, one {Mover # item} other {Mover # itens}}",
+        "copyTitle": "{count, plural, one {Copiar # item} other {Copiar # itens}}",
+        "moved": "{count, plural, one {# item movido} other {# itens movidos}}",
+        "copied": "{count, plural, one {# item copiado} other {# itens copiados}}",
+        "notCopied": "Não copiado: {names}.",
+        "noRecent": "Os ficheiros que alterou por último aparecerão aqui.",
+        "taken": {
+          "title": "Este nome já existe",
+          "what": "{count, plural, one {Algo nessa pasta já tem este nome:} other {Algo nessa pasta já tem estes nomes:}}",
+          "keep_both": "Manter ambos",
+          "replace": "Substituir",
+          "skip": "Ignorar",
+          "about": {
+            "keep_both": "O que chega recebe um número após o nome.",
+            "replace": "O que estava lá vai para a lixeira, onde pode restaurá-lo.",
+            "skip": "O que tem o mesmo nome fica onde está. O restante vai."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmado",
@@ -19170,6 +19489,14 @@
       "wordsAbout": "Pelas suas palavras. Aplicam-se a todos os pedidos deste tópico, depois das que deu para tudo. O que pede numa mensagem vem primeiro.",
       "example": "Responder em inglês, em frases curtas. Os preços são sempre sem imposto."
     },
+    "usual": {
+      "keep": "Manter para os próximos",
+      "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
+      "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+      "keepNone": "Começar sem opção",
+      "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
+      "kept": "Mantido para os próximos pedidos"
+    },
     "commands": {
       "label": "Comandos",
       "new": {
@@ -19179,6 +19506,10 @@
       "topic": {
         "name": "Continuar um tópico",
         "about": "Abre os seus pedidos, para retomar um deles."
+      },
+      "plain": {
+        "name": "Sem as minhas opções habituais",
+        "about": "Esta mensagem não leva nada daquilo com que os seus pedidos costumam começar."
       },
       "budget": {
         "about": "O máximo que este pedido pode gastar e quanto tempo pode trabalhar."
@@ -20525,6 +20856,18 @@
           "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
         }
       },
+      "first": {
+        "label": "O que abre primeiro",
+        "about": "O que vê ao entrar no Bragnan, no navegador e na aplicação do telemóvel.",
+        "home": "O ecrã inicial",
+        "homeHint": "A esfera, os seus pedidos e a caixa de mensagens.",
+        "badge": "Abre primeiro",
+        "badgeInfo": "Vê esta página ao entrar no Bragnan. O menu dela volta a colocar o ecrã inicial em primeiro lugar.",
+        "do": "Abrir esta página primeiro",
+        "doAbout": "Vê-a ao entrar no Bragnan. O ecrã inicial fica a um toque de distância.",
+        "undo": "Abrir o ecrã inicial primeiro",
+        "undoAbout": "Esta página fica aqui com as outras."
+      },
       "kinds": {
         "answer": {
           "name": "Resposta",
@@ -21097,6 +21440,7 @@
       "drive_write": "Lägg en fil i onlinelagring",
       "find_credentials": "Använd sparade inloggningsuppgifter",
       "find_files": "Hitta en fil i Filer",
+      "look_in_folder": "Titta i en mapp i Filer",
       "find_settings": "Hitta inställningar",
       "find_tools": "Sök efter ett verktyg",
       "forget_memory": "Glöm ett minne",
@@ -21125,6 +21469,7 @@
       "read_comments": "Läs kommentarerna på en fil",
       "comment_file": "Kommentera en fil",
       "write_file": "Skriv en textfil i Filer",
+      "arrange_files": "Ordna filer och mappar",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
@@ -21530,6 +21875,7 @@
       "views": {
         "label": "Visa",
         "all": "Alla filer",
+        "recent": "Senaste",
         "favorites": "Favoriter",
         "trash": "Papperskorgen",
         "sorting": "Sortering",
@@ -21544,7 +21890,29 @@
         "infected": "En skadlig programvara-skanning flaggade denna fil: den kan inte öppnas, laddas ner eller delas.",
         "pending": "Filen kontrolleras för skadlig programvara."
       },
-      "path": "Mappsökväg"
+      "path": "Mappsökväg",
+      "explorer": {
+        "moveTo": "Flytta till…",
+        "copyTo": "Kopiera till…",
+        "moveTitle": "{count, plural, one {Flytta # objekt} other {Flytta # objekt}}",
+        "copyTitle": "{count, plural, one {Kopiera # objekt} other {Kopiera # objekt}}",
+        "moved": "{count, plural, one {# objekt flyttat} other {# objekt flyttade}}",
+        "copied": "{count, plural, one {# objekt kopierat} other {# objekt kopierade}}",
+        "notCopied": "Inte kopierade: {names}.",
+        "noRecent": "Filerna du ändrade senast visas här.",
+        "taken": {
+          "title": "Det här namnet finns redan",
+          "what": "{count, plural, one {Något i den mappen har redan det här namnet:} other {Något i den mappen har redan de här namnen:}}",
+          "keep_both": "Behåll båda",
+          "replace": "Ersätt",
+          "skip": "Hoppa över",
+          "about": {
+            "keep_both": "Den som kommer får en siffra efter sitt namn.",
+            "replace": "Den som fanns där flyttas till papperskorgen, där du kan återställa den.",
+            "skip": "Det som har samma namn stannar där det är. Resten går."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bekräftad",
@@ -22175,6 +22543,14 @@
       "wordsAbout": "Med egna ord. De gäller för varje förfrågan i detta ämne, efter dem du gav för allt. Det du ber om i ett meddelande kommer först.",
       "example": "Svara på engelska, i korta meningar. Priser är alltid utan skatt."
     },
+    "usual": {
+      "keep": "Behåll för de nästa",
+      "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
+      "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+      "keepNone": "Börja utan alternativ",
+      "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
+      "kept": "Behålls för de nästa förfrågningarna"
+    },
     "commands": {
       "label": "Kommandon",
       "new": {
@@ -22184,6 +22560,10 @@
       "topic": {
         "name": "Fortsätt med ett ämne",
         "about": "Öppnar dina förfrågningar så att du kan ta upp en av dem igen."
+      },
+      "plain": {
+        "name": "Utan mina vanliga alternativ",
+        "about": "Det här meddelandet har inget av det som dina förfrågningar vanligtvis börjar med."
       },
       "budget": {
         "about": "Det högsta belopp denna förfrågan får kosta, och hur länge den får arbeta."
@@ -23530,6 +23910,18 @@
           "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
         }
       },
+      "first": {
+        "label": "Vad som öppnas först",
+        "about": "Vad du ser när du kommer till Bragnan, i en webbläsare och i telefonappen.",
+        "home": "Startskärmen",
+        "homeHint": "Sfären, dina förfrågningar och meddelanderutan.",
+        "badge": "Öppnas först",
+        "badgeInfo": "Du ser den här sidan när du kommer till Bragnan. Dess meny sätter startskärmen först igen.",
+        "do": "Öppna den här sidan först",
+        "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
+        "undo": "Öppna startskärmen först",
+        "undoAbout": "Den här sidan stannar här tillsammans med de andra."
+      },
       "kinds": {
         "answer": {
           "name": "Svar",
@@ -24102,6 +24494,7 @@
       "drive_write": "Læg en fil på et drev",
       "find_credentials": "Brug gemte loginoplysninger",
       "find_files": "Find en fil i Filer",
+      "look_in_folder": "Se i en mappe i Filer",
       "find_settings": "Find indstillinger",
       "find_tools": "Søg efter et værktøj",
       "forget_memory": "Glem en erindring",
@@ -24130,6 +24523,7 @@
       "read_comments": "Læs kommentarerne på en fil",
       "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
+      "arrange_files": "Ryd op i filer og mapper",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
@@ -24535,6 +24929,7 @@
       "views": {
         "label": "Vis",
         "all": "Alle filer",
+        "recent": "Seneste",
         "favorites": "Favoritter",
         "trash": "Papirkurv",
         "sorting": "Sortering",
@@ -24549,7 +24944,29 @@
         "infected": "En malware-scanning markerede denne fil: den kan ikke åbnes, downloades eller deles.",
         "pending": "Filen bliver tjekket for malware."
       },
-      "path": "Mappesti"
+      "path": "Mappesti",
+      "explorer": {
+        "moveTo": "Flyt til…",
+        "copyTo": "Kopiér til…",
+        "moveTitle": "{count, plural, one {Flyt # element} other {Flyt # elementer}}",
+        "copyTitle": "{count, plural, one {Kopiér # element} other {Kopiér # elementer}}",
+        "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
+        "copied": "{count, plural, one {# element kopieret} other {# elementer kopieret}}",
+        "notCopied": "Ikke kopieret: {names}.",
+        "noRecent": "De filer, du senest har ændret, vises her.",
+        "taken": {
+          "title": "Dette navn findes allerede",
+          "what": "{count, plural, one {Noget i den mappe har allerede dette navn:} other {Noget i den mappe har allerede disse navne:}}",
+          "keep_both": "Behold begge",
+          "replace": "Erstat",
+          "skip": "Spring over",
+          "about": {
+            "keep_both": "Det, der ankommer, får et tal efter sit navn.",
+            "replace": "Det, der var der, flyttes til papirkurven, hvor du kan gendanne det.",
+            "skip": "Det, der har samme navn, bliver hvor det er. Resten går."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bekræftet",
@@ -25180,6 +25597,14 @@
       "wordsAbout": "Med dine egne ord. De gælder for hver anmodning i dette emne, efter dem, du har givet for alt. Det, du beder om i en besked, kommer først.",
       "example": "Svar på engelsk i korte sætninger. Priser er altid uden moms."
     },
+    "usual": {
+      "keep": "Behold til de næste",
+      "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
+      "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+      "keepNone": "Start uden valgmuligheder",
+      "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
+      "kept": "Beholdt til de næste anmodninger"
+    },
     "commands": {
       "label": "Kommandoer",
       "new": {
@@ -25189,6 +25614,10 @@
       "topic": {
         "name": "Fortsæt med et emne",
         "about": "Åbner dine anmodninger, så du kan tage en af dem op igen."
+      },
+      "plain": {
+        "name": "Uden mine sædvanlige valgmuligheder",
+        "about": "Denne besked kommer uden noget af det, dine anmodninger normalt starter med."
       },
       "budget": {
         "about": "Det maksimale, denne anmodning må bruge, og hvor længe den må arbejde."
@@ -26535,6 +26964,18 @@
           "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
         }
       },
+      "first": {
+        "label": "Hvad åbner først",
+        "about": "Hvad du ser, når du kommer til Bragnan, i en browser og i telefonappen.",
+        "home": "Hjemmeskærmen",
+        "homeHint": "Kuglen, dine anmodninger og beskedboksen.",
+        "badge": "Åbner først",
+        "badgeInfo": "Du ser denne side, når du kommer til Bragnan. Dens menu sætter hjemmeskærmen først igen.",
+        "do": "Åbn denne side først",
+        "doAbout": "Du ser den, når du kommer til Bragnan. Hjemmeskærmen er stadig ét tryk væk.",
+        "undo": "Åbn hjemmeskærmen først",
+        "undoAbout": "Denne side bliver her sammen med de andre."
+      },
       "kinds": {
         "answer": {
           "name": "Svar",
@@ -27107,6 +27548,7 @@
       "drive_write": "Legg en fil i lagring på nett",
       "find_credentials": "Bruk lagrede pålogginger",
       "find_files": "Finn en fil i Filer",
+      "look_in_folder": "Se i en mappe i Filer",
       "find_settings": "Finn innstillinger",
       "find_tools": "Søk etter et verktøy",
       "forget_memory": "Glem et minne",
@@ -27135,6 +27577,7 @@
       "read_comments": "Les kommentarene på en fil",
       "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
+      "arrange_files": "Rydd opp i filer og mapper",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
@@ -27540,6 +27983,7 @@
       "views": {
         "label": "Vis",
         "all": "Alle filer",
+        "recent": "Nylige",
         "favorites": "Favoritter",
         "trash": "Papirkurv",
         "sorting": "Sortering",
@@ -27554,7 +27998,29 @@
         "infected": "En skanning for skadelig programvare flagget denne filen: den kan ikke åpnes, lastes ned eller deles.",
         "pending": "Filen blir sjekket for skadelig programvare."
       },
-      "path": "Mappesti"
+      "path": "Mappesti",
+      "explorer": {
+        "moveTo": "Flytt til …",
+        "copyTo": "Kopier til …",
+        "moveTitle": "{count, plural, one {Flytt # element} other {Flytt # elementer}}",
+        "copyTitle": "{count, plural, one {Kopier # element} other {Kopier # elementer}}",
+        "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
+        "copied": "{count, plural, one {# element kopiert} other {# elementer kopiert}}",
+        "notCopied": "Ikke kopiert: {names}.",
+        "noRecent": "Filene du endret sist, vises her.",
+        "taken": {
+          "title": "Dette navnet finnes allerede",
+          "what": "{count, plural, one {Noe i den mappen har allerede dette navnet:} other {Noe i den mappen har allerede disse navnene:}}",
+          "keep_both": "Behold begge",
+          "replace": "Erstatt",
+          "skip": "Hopp over",
+          "about": {
+            "keep_both": "Det som kommer inn, får et tall etter navnet.",
+            "replace": "Det som var der, går til papirkurven, der du kan gjenopprette det.",
+            "skip": "Det som har samme navn, blir der det er. Resten går."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bekreftet",
@@ -28185,6 +28651,14 @@
       "wordsAbout": "Med egne ord. De gjelder for hver forespørsel i dette emnet, etter dem du ga for alt. Det du ber om i en melding, kommer først.",
       "example": "Svar på engelsk, i korte setninger. Priser er alltid uten skatt."
     },
+    "usual": {
+      "keep": "Behold for de neste",
+      "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
+      "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+      "keepNone": "Start uten noe valg",
+      "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
+      "kept": "Beholdt for de neste forespørslene"
+    },
     "commands": {
       "label": "Kommandoer",
       "new": {
@@ -28194,6 +28668,10 @@
       "topic": {
         "name": "Fortsett med et emne",
         "about": "Åpner forespørslene dine, for å ta opp en av dem igjen."
+      },
+      "plain": {
+        "name": "Uten mine vanlige valg",
+        "about": "Denne meldingen følger ikke med noe av det forespørslene dine vanligvis starter med."
       },
       "budget": {
         "about": "Det meste denne forespørselen kan bruke, og hvor lenge den kan jobbe."
@@ -29540,6 +30018,18 @@
           "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
         }
       },
+      "first": {
+        "label": "Hva som åpnes først",
+        "about": "Det du ser når du kommer til Bragnan, i en nettleser og i telefonappen.",
+        "home": "Hjemmeskjermen",
+        "homeHint": "Kulen, forespørslene dine og meldingsboksen.",
+        "badge": "Åpnes først",
+        "badgeInfo": "Du ser denne siden når du kommer til Bragnan. Menyen setter hjemmeskjermen først igjen.",
+        "do": "Åpne denne siden først",
+        "doAbout": "Du ser den når du kommer til Bragnan. Hjemmeskjermen er fortsatt ett trykk unna.",
+        "undo": "Åpne hjemmeskjermen først",
+        "undoAbout": "Denne siden blir her sammen med de andre."
+      },
       "kinds": {
         "answer": {
           "name": "Svar",
@@ -30112,6 +30602,7 @@
       "drive_write": "Aseta tiedosto pilvitallennustilaan",
       "find_credentials": "Käytä tallennettuja tunnistetietoja",
       "find_files": "Etsi tiedosto Tiedostot-sovelluksesta",
+      "look_in_folder": "Katso kansiota Tiedostoissa",
       "find_settings": "Etsi asetuksia",
       "find_tools": "Etsi työkalua",
       "forget_memory": "Unohda muisto",
@@ -30140,6 +30631,7 @@
       "read_comments": "Lue tiedoston kommentit",
       "comment_file": "Kommentoi tiedostoa",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
+      "arrange_files": "Järjestä tiedostot ja kansiot",
       "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
       "remember": "Muista jotain",
@@ -30545,6 +31037,7 @@
       "views": {
         "label": "Näytä",
         "all": "Kaikki tiedostot",
+        "recent": "Viimeisimmät",
         "favorites": "Suosikit",
         "trash": "Roskakori",
         "sorting": "Lajittelu",
@@ -30559,7 +31052,29 @@
         "infected": "Haittaohjelmatarkistus merkitsi tämän tiedoston: sitä ei voi avata, ladata tai jakaa.",
         "pending": "Tiedostoa tarkistetaan haittaohjelmien varalta."
       },
-      "path": "Kansion polku"
+      "path": "Kansion polku",
+      "explorer": {
+        "moveTo": "Siirrä kohteeseen…",
+        "copyTo": "Kopioi kohteeseen…",
+        "moveTitle": "{count, plural, one {Siirrä # kohde} other {Siirrä # kohdetta}}",
+        "copyTitle": "{count, plural, one {Kopioi # kohde} other {Kopioi # kohdetta}}",
+        "moved": "{count, plural, one {# kohde siirretty} other {# kohdetta siirretty}}",
+        "copied": "{count, plural, one {# kohde kopioitu} other {# kohdetta kopioitu}}",
+        "notCopied": "Ei kopioitu: {names}.",
+        "noRecent": "Viimeksi muuttamasi tiedostot näkyvät täällä.",
+        "taken": {
+          "title": "Tämä nimi on jo olemassa",
+          "what": "{count, plural, one {Jollakin tuon kansion kohteella on jo tämä nimi:} other {Joillakin tuon kansion kohteilla on jo nämä nimet:}}",
+          "keep_both": "Säilytä molemmat",
+          "replace": "Korvaa",
+          "skip": "Ohita",
+          "about": {
+            "keep_both": "Saapuva kohde saa numeron nimensä perään.",
+            "replace": "Aiemmin ollut kohde siirtyy roskakoriin, josta voit palauttaa sen.",
+            "skip": "Samanniminen kohde jää paikalleen. Muut siirtyvät."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Vahvistettu",
@@ -31190,6 +31705,14 @@
       "wordsAbout": "Omin sanoin. Ne koskevat jokaista tämän aiheen pyyntöä kaikkea varten antamiesi ohjeiden jälkeen. Viestissä pyytämäsi tulee ensin.",
       "example": "Vastaa englanniksi lyhyin lausein. Hinnat ovat aina ilman veroa."
     },
+    "usual": {
+      "keep": "Säilytä seuraaville",
+      "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
+      "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+      "keepNone": "Aloita ilman valintaa",
+      "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
+      "kept": "Säilytetty seuraaville pyynnöille"
+    },
     "commands": {
       "label": "Komennot",
       "new": {
@@ -31199,6 +31722,10 @@
       "topic": {
         "name": "Jatka aihetta",
         "about": "Avaa pyyntösi, jotta voit ottaa yhden niistä uudelleen käsittelyyn."
+      },
+      "plain": {
+        "name": "Ilman tavallisia valintojani",
+        "about": "Tämä viesti ei sisällä mitään siitä, millä pyyntösi yleensä alkavat."
       },
       "budget": {
         "about": "Enimmäismäärä, jonka tämä pyyntö voi käyttää, ja kuinka kauan se voi toimia."
@@ -32545,6 +33072,18 @@
           "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
         }
       },
+      "first": {
+        "label": "Mikä avautuu ensin",
+        "about": "Mitä näet, kun avaat Bragnanin selaimessa ja puhelinsovelluksessa.",
+        "home": "Aloitusnäyttö",
+        "homeHint": "Pallo, pyyntösi ja viestilaatikko.",
+        "badge": "Avautuu ensin",
+        "badgeInfo": "Näet tämän sivun, kun avaat Bragnanin. Sen valikko asettaa aloitusnäytön jälleen ensimmäiseksi.",
+        "do": "Avaa tämä sivu ensin",
+        "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
+        "undo": "Avaa aloitusnäyttö ensin",
+        "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
+      },
       "kinds": {
         "answer": {
           "name": "Vastaus",
@@ -33117,6 +33656,7 @@
       "drive_write": "上传文件到云端",
       "find_credentials": "使用已保存的凭据",
       "find_files": "在文件应用中查找文件",
+      "look_in_folder": "查看“文件”中的文件夹",
       "find_settings": "查找设置",
       "find_tools": "查找工具",
       "forget_memory": "忘记记忆",
@@ -33145,6 +33685,7 @@
       "read_comments": "阅读文件上的评论",
       "comment_file": "评论文件",
       "write_file": "在文件中写入文本文件",
+      "arrange_files": "整理文件和文件夹",
       "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
       "remember": "记住某事",
@@ -33550,6 +34091,7 @@
       "views": {
         "label": "显示",
         "all": "所有文件",
+        "recent": "最近",
         "favorites": "收藏夹",
         "trash": "回收站",
         "sorting": "排序",
@@ -33564,7 +34106,29 @@
         "infected": "恶意软件扫描标记了此文件：无法打开、下载或共享。",
         "pending": "文件正在接受恶意软件检查。"
       },
-      "path": "文件夹路径"
+      "path": "文件夹路径",
+      "explorer": {
+        "moveTo": "移动到…",
+        "copyTo": "复制到…",
+        "moveTitle": "{count, plural, other {移动 # 个项目}}",
+        "copyTitle": "{count, plural, other {复制 # 个项目}}",
+        "moved": "{count, plural, other {已移动 # 个项目}}",
+        "copied": "{count, plural, other {已复制 # 个项目}}",
+        "notCopied": "未复制：{names}。",
+        "noRecent": "您最近更改的文件将显示在这里。",
+        "taken": {
+          "title": "此名称已存在",
+          "what": "{count, plural, other {该文件夹中已有项目使用以下名称：}}",
+          "keep_both": "保留两者",
+          "replace": "替换",
+          "skip": "跳过",
+          "about": {
+            "keep_both": "新到达的项目将在名称后添加数字。",
+            "replace": "原有项目将移至回收站，您可以在那里恢复它。",
+            "skip": "同名项目保持原位，其余项目继续处理。"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "已确认",
@@ -34195,6 +34759,14 @@
       "wordsAbout": "用您自己的话。它们适用于此主题的每个请求，位于您为所有内容给出的指令之后。您在消息中提出的要求优先。",
       "example": "用英语回答，句子简短。价格始终不含税。"
     },
+    "usual": {
+      "keep": "保留给后续请求",
+      "keepHint": "每个新请求都会以这些选项开头，直到您更改它们。",
+      "keepResearchHint": "每个新请求都会变成深度研究，速度慢得多且费用更高，直到您更改此设置。",
+      "keepNone": "不启用任何选项",
+      "keepNoneHint": "后续请求不再默认附带任何内容。",
+      "kept": "已为后续请求保留"
+    },
     "commands": {
       "label": "命令",
       "new": {
@@ -34204,6 +34776,10 @@
       "topic": {
         "name": "继续话题",
         "about": "打开你的请求列表，以便重新选择其中一个继续。"
+      },
+      "plain": {
+        "name": "不使用我的常规选项",
+        "about": "此消息不附带您请求通常作为开头的任何内容。"
       },
       "budget": {
         "about": "此请求最多可花费的金额，以及最长可运行的时间。"
@@ -35550,6 +36126,18 @@
           "about": "您的任务、一条笔记、等待您处理的内容和您的自动化。"
         }
       },
+      "first": {
+        "label": "首先打开的内容",
+        "about": "当您来到 Bragnan 时，在浏览器和手机应用中看到的内容。",
+        "home": "主屏幕",
+        "homeHint": "球体、您的请求和消息框。",
+        "badge": "首先打开",
+        "badgeInfo": "当您来到 Bragnan 时会看到此页面。其菜单会再次将主屏幕置于首位。",
+        "do": "首先打开此页面",
+        "doAbout": "当您来到 Bragnan 时会看到它。主屏幕始终只需按一下即可到达。",
+        "undo": "首先打开主屏幕",
+        "undoAbout": "此页面会与其他页面一起留在这里。"
+      },
       "kinds": {
         "answer": {
           "name": "回答",
@@ -36122,6 +36710,7 @@
       "drive_write": "オンラインストレージにファイルを置く",
       "find_credentials": "保存された認証情報を使用する",
       "find_files": "ファイルアプリでファイルを探す",
+      "look_in_folder": "ファイル内のフォルダを調べる",
       "find_settings": "設定を探す",
       "find_tools": "ツールを探す",
       "forget_memory": "記憶を忘れる",
@@ -36150,6 +36739,7 @@
       "read_comments": "ファイルのコメントを読む",
       "comment_file": "ファイルにコメントする",
       "write_file": "ファイルにテキストファイルを書き込む",
+      "arrange_files": "ファイルとフォルダを整理する",
       "write_office_file": "Word、Excel、PowerPointファイルを作成",
       "recall": "記憶を検索する",
       "remember": "何かを記憶する",
@@ -36555,6 +37145,7 @@
       "views": {
         "label": "表示",
         "all": "すべてのファイル",
+        "recent": "最近",
         "favorites": "お気に入り",
         "trash": "ゴミ箱",
         "sorting": "並び替え",
@@ -36569,7 +37160,29 @@
         "infected": "マルウェアスキャンでこのファイルに問題が検出されました: 開く、ダウンロード、共有はできません。",
         "pending": "ファイルのマルウェアチェックを実行中です。"
       },
-      "path": "フォルダパス"
+      "path": "フォルダパス",
+      "explorer": {
+        "moveTo": "移動先…",
+        "copyTo": "コピー先…",
+        "moveTitle": "{count, plural, other {# 項目を移動}}",
+        "copyTitle": "{count, plural, other {# 項目をコピー}}",
+        "moved": "{count, plural, other {# 件を移動しました}}",
+        "copied": "{count, plural, other {# 件をコピーしました}}",
+        "notCopied": "コピーされませんでした: {names}。",
+        "noRecent": "最近変更したファイルがここに表示されます。",
+        "taken": {
+          "title": "この名前はすでに存在します",
+          "what": "{count, plural, other {そのフォルダーにはすでに次の名前の項目があります:}}",
+          "keep_both": "両方保持",
+          "replace": "置き換える",
+          "skip": "スキップ",
+          "about": {
+            "keep_both": "新しく追加される項目の名前の後ろに番号が付きます。",
+            "replace": "元の項目はゴミ箱に移動され、そこから復元できます。",
+            "skip": "同じ名前の項目はそのまま残ります。それ以外は移動されます。"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "確認済み",
@@ -37200,6 +37813,14 @@
       "wordsAbout": "自分の言葉で。このトピックのすべてのリクエストに適用され、全体に与えた指示の後に続きます。メッセージで尋ねたことが優先されます。",
       "example": "英語で短い文で回答してください。価格は常に税抜きです。"
     },
+    "usual": {
+      "keep": "次のリクエスト用に保持する",
+      "keepHint": "変更するまで、新しいリクエストはすべてこれらのオプションで始まります。",
+      "keepResearchHint": "変更するまで、新しいリクエストはすべてディープリサーチになり、ずっと遅くなり、費用も大幅に高くなります。",
+      "keepNone": "オプションなしで開始",
+      "keepNoneHint": "次のリクエストには、デフォルトで何も付かなくなります。",
+      "kept": "次のリクエスト用に保持済み"
+    },
     "commands": {
       "label": "コマンド",
       "new": {
@@ -37209,6 +37830,10 @@
       "topic": {
         "name": "トピックを続けます",
         "about": "リクエストを開き、そのうちの1つを再開します。"
+      },
+      "plain": {
+        "name": "通常のオプションなし",
+        "about": "このメッセージには、リクエストに通常付く内容が何も含まれません。"
       },
       "budget": {
         "about": "このリクエストで使える最大量と、作業できる最長時間です。"
@@ -38555,6 +39180,18 @@
           "about": "タスク、メモ、あなたを待っているもの、自動化。"
         }
       },
+      "first": {
+        "label": "最初に開くもの",
+        "about": "Bragnanに来たときに、ブラウザとスマホアプリで表示されるもの。",
+        "home": "ホーム画面",
+        "homeHint": "球体、リクエスト、メッセージボックス。",
+        "badge": "最初に開く",
+        "badgeInfo": "Bragnanに来るとこのページが表示されます。メニューからホーム画面を再び最初に設定できます。",
+        "do": "このページを最初に開く",
+        "doAbout": "Bragnanに来ると表示されます。ホーム画面はワンタップで開けます。",
+        "undo": "ホーム画面を最初に開く",
+        "undoAbout": "このページは他のページと一緒にここに残ります。"
+      },
       "kinds": {
         "answer": {
           "name": "回答",
@@ -39127,6 +39764,7 @@
       "drive_write": "온라인 저장소에 파일 넣기",
       "find_credentials": "저장된 자격 증명 사용",
       "find_files": "파일에서 파일 찾기",
+      "look_in_folder": "Files의 폴더 살펴보기",
       "find_settings": "설정 찾기",
       "find_tools": "도구 찾기",
       "forget_memory": "메모리 잊기",
@@ -39155,6 +39793,7 @@
       "read_comments": "파일의 댓글 읽기",
       "comment_file": "파일에 댓글 달기",
       "write_file": "파일에 텍스트 파일 쓰기",
+      "arrange_files": "파일 및 폴더 정리",
       "write_office_file": "Word, Excel 또는 PowerPoint 파일 쓰기",
       "recall": "메모리 검색",
       "remember": "무언가 메모리하기",
@@ -39560,6 +40199,7 @@
       "views": {
         "label": "보기",
         "all": "모든 파일",
+        "recent": "최근",
         "favorites": "즐겨찾기",
         "trash": "휴지통",
         "sorting": "정렬",
@@ -39574,7 +40214,29 @@
         "infected": "멀웨어 검사에서 이 파일이 문제 있는 것으로 표시되어 열기, 다운로드 또는 공유할 수 없습니다.",
         "pending": "파일의 멀웨어 검사가 진행 중입니다."
       },
-      "path": "폴더 경로"
+      "path": "폴더 경로",
+      "explorer": {
+        "moveTo": "이동…",
+        "copyTo": "복사…",
+        "moveTitle": "{count, plural, other {항목 #개 이동}}",
+        "copyTitle": "{count, plural, other {항목 #개 복사}}",
+        "moved": "{count, plural, other {#개 항목 이동됨}}",
+        "copied": "{count, plural, other {#개 항목 복사됨}}",
+        "notCopied": "복사되지 않음: {names}.",
+        "noRecent": "최근에 변경한 파일이 여기에 표시됩니다.",
+        "taken": {
+          "title": "이 이름이 이미 있습니다",
+          "what": "{count, plural, other {해당 폴더에 이미 같은 이름이 있는 항목:}}",
+          "keep_both": "둘 다 유지",
+          "replace": "바꾸기",
+          "skip": "건너뛰기",
+          "about": {
+            "keep_both": "새로 들어오는 항목의 이름 뒤에 번호가 붙습니다.",
+            "replace": "기존 항목은 휴지통으로 이동되며, 휴지통에서 복원할 수 있습니다.",
+            "skip": "같은 이름의 항목은 그대로 두고 나머지만 이동합니다."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "확인됨",
@@ -40205,6 +40867,14 @@
       "wordsAbout": "직접 작성하세요. 모든 것에 대해 지정한 지침 다음으로 이 주제의 모든 요청에 적용됩니다. 메시지에서 요청한 내용이 우선합니다.",
       "example": "영어로 짧은 문장으로 답변하세요. 가격은 항상 세금 별도입니다."
     },
+    "usual": {
+      "keep": "다음 요청에도 유지",
+      "keepHint": "변경할 때까지 모든 새 요청이 이 옵션으로 시작합니다.",
+      "keepResearchHint": "변경할 때까지 모든 새 요청이 훨씬 느리고 비용이 많이 드는 심층 리서치가 됩니다.",
+      "keepNone": "옵션 없이 시작",
+      "keepNoneHint": "이제 다음 요청에는 기본적으로 아무것도 주어지지 않습니다.",
+      "kept": "다음 요청에도 유지됨"
+    },
     "commands": {
       "label": "명령어",
       "new": {
@@ -40214,6 +40884,10 @@
       "topic": {
         "name": "주제 이어가기",
         "about": "요청 목록을 열어 그중 하나를 다시 이어갑니다."
+      },
+      "plain": {
+        "name": "평소 옵션 없이",
+        "about": "이 메시지에는 요청이 보통 시작하는 항목이 하나도 포함되지 않습니다."
       },
       "budget": {
         "about": "이 요청이 사용할 수 있는 최대 비용과 작업할 수 있는 최대 시간입니다."
@@ -41560,6 +42234,18 @@
           "about": "할 일, 메모, 대기 중인 항목, 자동화."
         }
       },
+      "first": {
+        "label": "먼저 열리는 화면",
+        "about": "브라우저와 휴대폰 앱에서 Bragnan에 접속했을 때 보이는 화면입니다.",
+        "home": "홈 화면",
+        "homeHint": "구체, 요청, 메시지 상자.",
+        "badge": "먼저 열림",
+        "badgeInfo": "Bragnan에 접속하면 이 페이지가 보입니다. 메뉴에서 홈 화면을 다시 첫 번째로 설정합니다.",
+        "do": "이 페이지를 먼저 열기",
+        "doAbout": "Bragnan에 접속하면 이 페이지가 보입니다. 홈 화면은 한 번만 누르면 열립니다.",
+        "undo": "홈 화면을 먼저 열기",
+        "undoAbout": "이 페이지는 다른 페이지들과 함께 여기에 남아 있습니다."
+      },
       "kinds": {
         "answer": {
           "name": "답변",
@@ -42132,6 +42818,7 @@
       "drive_write": "وضع ملف في التخزين السحابي",
       "find_credentials": "استخدام بيانات الاعتماد المحفوظة",
       "find_files": "البحث عن ملف في الملفات",
+      "look_in_folder": "البحث في مجلد من الملفات",
       "find_settings": "البحث عن الإعدادات",
       "find_tools": "البحث عن أداة",
       "forget_memory": "نسيان ذاكرة",
@@ -42160,6 +42847,7 @@
       "read_comments": "قراءة التعليقات على ملف",
       "comment_file": "التعليق على ملف",
       "write_file": "كتابة ملف نصي في الملفات",
+      "arrange_files": "ترتيب الملفات والمجلدات",
       "write_office_file": "كتابة ملف Word أو Excel أو PowerPoint",
       "recall": "البحث في الذاكرة",
       "remember": "تذكر شيئًا",
@@ -42565,6 +43253,7 @@
       "views": {
         "label": "عرض",
         "all": "جميع الملفات",
+        "recent": "الأخيرة",
         "favorites": "المفضلة",
         "trash": "سلة المهملات",
         "sorting": "الترتيب",
@@ -42579,7 +43268,29 @@
         "infected": "تم وضع علامة على هذا الملف بواسطة فحص البرامج الضارة: لا يمكن فتحه أو تنزيله أو مشاركته.",
         "pending": "يتم فحص الملف بحثًا عن البرامج الضارة."
       },
-      "path": "مسار المجلد"
+      "path": "مسار المجلد",
+      "explorer": {
+        "moveTo": "نقل إلى…",
+        "copyTo": "نسخ إلى…",
+        "moveTitle": "{count, plural, one {نقل # عنصر} other {نقل # عناصر}}",
+        "copyTitle": "{count, plural, one {نسخ # عنصر} other {نسخ # عناصر}}",
+        "moved": "{count, plural, one {تم نقل # عنصر} other {تم نقل # عناصر}}",
+        "copied": "{count, plural, one {تم نسخ # عنصر} other {تم نسخ # عناصر}}",
+        "notCopied": "لم يتم النسخ: {names}.",
+        "noRecent": "ستظهر هنا الملفات التي عدّلتها مؤخرًا.",
+        "taken": {
+          "title": "هذا الاسم موجود بالفعل",
+          "what": "{count, plural, one {يوجد شيء في ذلك المجلد يحمل هذا الاسم بالفعل:} other {توجد أشياء في ذلك المجلد تحمل هذه الأسماء بالفعل:}}",
+          "keep_both": "الاحتفاظ بكليهما",
+          "replace": "استبدال",
+          "skip": "تخطي",
+          "about": {
+            "keep_both": "سيحصل العنصر الوارد على رقم بعد اسمه.",
+            "replace": "سينتقل العنصر الموجود إلى سلة المحذوفات، حيث يمكنك استعادته.",
+            "skip": "سيبقى ما يحمل الاسم نفسه في مكانه. وسينتقل الباقي."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "مؤكد",
@@ -43210,6 +43921,14 @@
       "wordsAbout": "بكلماتك الخاصة. تنطبق على كل طلب في هذا الموضوع، بعد تلك التي أعطيتها لكل شيء. ما تطلبه في رسالة يأتي أولًا.",
       "example": "أجب بالإنجليزية، بجمل قصيرة. الأسعار دائمًا بدون ضريبة."
     },
+    "usual": {
+      "keep": "الاحتفاظ بها للطلبات التالية",
+      "keepHint": "يبدأ كل طلب جديد بهذه الخيارات، حتى تغيّرها.",
+      "keepResearchHint": "يصبح كل طلب جديد بحثًا معمّقًا، أبطأ وأكثر تكلفة بكثير، حتى تغيّره.",
+      "keepNone": "البدء بدون أي خيار",
+      "keepNoneHint": "لم تعد الطلبات التالية تحصل على أي شيء افتراضيًا.",
+      "kept": "تم الاحتفاظ بها للطلبات التالية"
+    },
     "commands": {
       "label": "الأوامر",
       "new": {
@@ -43219,6 +43938,10 @@
       "topic": {
         "name": "المتابعة في موضوع",
         "about": "يفتح طلباتك لاستئناف أحدها."
+      },
+      "plain": {
+        "name": "بدون خياراتي المعتادة",
+        "about": "هذه الرسالة لا ترافق أي شيء تبدأ به طلباتك عادةً."
       },
       "budget": {
         "about": "أقصى ما قد ينفقه هذا الطلب، وكم من الوقت قد يعمل."
@@ -44565,6 +45288,18 @@
           "about": "مهامك وملاحظة وما ينتظرك وأتمتاتك."
         }
       },
+      "first": {
+        "label": "ما الذي يُفتح أولاً",
+        "about": "ما تراه عند دخولك إلى Bragnan، في المتصفح وفي تطبيق الهاتف.",
+        "home": "الشاشة الرئيسية",
+        "homeHint": "الكرة، وطلباتك، ومربع الرسائل.",
+        "badge": "يُفتح أولاً",
+        "badgeInfo": "ترى هذه الصفحة عند دخولك إلى Bragnan. وتضع قائمتها الشاشة الرئيسية أولاً مرة أخرى.",
+        "do": "فتح هذه الصفحة أولاً",
+        "doAbout": "تراها عند دخولك إلى Bragnan. وتبقى الشاشة الرئيسية على بُعد ضغطة واحدة.",
+        "undo": "فتح الشاشة الرئيسية أولاً",
+        "undoAbout": "تبقى هذه الصفحة هنا مع الصفحات الأخرى."
+      },
       "kinds": {
         "answer": {
           "name": "إجابة",
@@ -45137,6 +45872,7 @@
       "drive_write": "क्लाउड स्टोरेज में फ़ाइल डालें",
       "find_credentials": "सहेजे गए क्रेडेंशियल का उपयोग करें",
       "find_files": "फ़ाइलों में फ़ाइल खोजें",
+      "look_in_folder": "फ़ाइलों के फ़ोल्डर में देखें",
       "find_settings": "सेटिंग खोजें",
       "find_tools": "उपकरण खोजें",
       "forget_memory": "मेमोरी भूल जाएं",
@@ -45165,6 +45901,7 @@
       "read_comments": "किसी फ़ाइल पर टिप्पणियाँ पढ़ें",
       "comment_file": "किसी फ़ाइल पर टिप्पणी करें",
       "write_file": "फ़ाइलों में एक टेक्स्ट फ़ाइल लिखें",
+      "arrange_files": "फ़ाइलें और फ़ोल्डर व्यवस्थित करें",
       "write_office_file": "Word, Excel या PowerPoint फ़ाइल लिखें",
       "recall": "मेमोरी खोजें",
       "remember": "कुछ याद रखें",
@@ -45570,6 +46307,7 @@
       "views": {
         "label": "दिखाएँ",
         "all": "सभी फ़ाइलें",
+        "recent": "हाल के",
         "favorites": "पसंदीदा",
         "trash": "ट्रैश",
         "sorting": "क्रमबद्ध करना",
@@ -45584,7 +46322,29 @@
         "infected": "मैलवेयर स्कैन ने इस फ़ाइल को चिह्नित किया: इसे खोला, डाउनलोड या साझा नहीं किया जा सकता।",
         "pending": "फ़ाइल की मैलवेयर के लिए जाँच की जा रही है।"
       },
-      "path": "फ़ोल्डर पथ"
+      "path": "फ़ोल्डर पथ",
+      "explorer": {
+        "moveTo": "कहाँ ले जाएँ…",
+        "copyTo": "कहाँ कॉपी करें…",
+        "moveTitle": "{count, plural, one {# आइटम ले जाएँ} other {# आइटम ले जाएँ}}",
+        "copyTitle": "{count, plural, one {# आइटम कॉपी करें} other {# आइटम कॉपी करें}}",
+        "moved": "{count, plural, one {# आइटम स्थानांतरित किया गया} other {# आइटम स्थानांतरित किए गए}}",
+        "copied": "{count, plural, one {# आइटम कॉपी किया गया} other {# आइटम कॉपी किए गए}}",
+        "notCopied": "कॉपी नहीं किया गया: {names}।",
+        "noRecent": "आपने जिन फ़ाइलों को सबसे हाल में बदला है, वे यहाँ होंगी।",
+        "taken": {
+          "title": "यह नाम पहले से मौजूद है",
+          "what": "{count, plural, one {उस फ़ोल्डर में किसी चीज़ का यह नाम पहले से है:} other {उस फ़ोल्डर में किसी चीज़ के ये नाम पहले से हैं:}}",
+          "keep_both": "दोनों रखें",
+          "replace": "बदलें",
+          "skip": "छोड़ें",
+          "about": {
+            "keep_both": "जो आ रहा है, उसके नाम के बाद एक संख्या जोड़ दी जाएगी।",
+            "replace": "जो पहले से था वह ट्रैश में चला जाएगा, जहाँ से आप उसे पुनर्स्थापित कर सकते हैं।",
+            "skip": "जिसका नाम समान है वह वहीं रहेगा। बाकी चले जाएँगे।"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "पुष्टि की गई",
@@ -46215,6 +46975,14 @@
       "wordsAbout": "अपने शब्दों में। ये इस विषय के हर अनुरोध पर लागू होते हैं, उनके बाद जो आपने सब कुछ के लिए दिए हैं। संदेश में आप जो पूछते हैं वह पहले आता है।",
       "example": "अंग्रेज़ी में, छोटे वाक्यों में उत्तर दें। कीमतें हमेशा कर के बिना होती हैं।"
     },
+    "usual": {
+      "keep": "अगले अनुरोधों के लिए रखें",
+      "keepHint": "हर नया अनुरोध इन विकल्पों के साथ शुरू होता है, जब तक आप उन्हें बदल नहीं देते।",
+      "keepResearchHint": "हर नया अनुरोध गहन शोध बन जाता है, जो बहुत धीमा और अधिक महँगा है, जब तक आप इसे बदल नहीं देते।",
+      "keepNone": "बिना किसी विकल्प के शुरू करें",
+      "keepNoneHint": "अब अगले अनुरोधों को डिफ़ॉल्ट रूप से कुछ भी नहीं दिया जाता।",
+      "kept": "अगले अनुरोधों के लिए रखा गया"
+    },
     "commands": {
       "label": "कमांड",
       "new": {
@@ -46224,6 +46992,10 @@
       "topic": {
         "name": "किसी विषय को जारी रखें",
         "about": "आपके अनुरोध खोलता है, ताकि आप उनमें से किसी एक को फिर से शुरू कर सकें।"
+      },
+      "plain": {
+        "name": "मेरे सामान्य विकल्पों के बिना",
+        "about": "यह संदेश उन चीज़ों में से किसी के साथ नहीं आता जिनसे आपके अनुरोध आम तौर पर शुरू होते हैं।"
       },
       "budget": {
         "about": "यह अनुरोध अधिकतम कितना खर्च कर सकता है, और कितनी देर तक काम कर सकता है।"
@@ -47570,6 +48342,18 @@
           "about": "आपके कार्य, एक नोट, जो आपका इंतज़ार कर रहा है और आपके ऑटोमेशन।"
         }
       },
+      "first": {
+        "label": "सबसे पहले क्या खुलता है",
+        "about": "जब आप Bragnan पर आते हैं तो ब्राउज़र और फ़ोन ऐप में आपको क्या दिखता है।",
+        "home": "होम स्क्रीन",
+        "homeHint": "गोला, आपके अनुरोध और संदेश बॉक्स।",
+        "badge": "सबसे पहले खुलता है",
+        "badgeInfo": "जब आप Bragnan पर आते हैं तो आपको यह पृष्ठ दिखता है। इसका मेनू होम स्क्रीन को फिर से सबसे पहले रखता है।",
+        "do": "इस पृष्ठ को सबसे पहले खोलें",
+        "doAbout": "जब आप Bragnan पर आते हैं तो आपको यह दिखता है। होम स्क्रीन बस एक टैप दूर रहती है।",
+        "undo": "होम स्क्रीन को सबसे पहले खोलें",
+        "undoAbout": "यह पृष्ठ बाकी पृष्ठों के साथ यहीं रहता है।"
+      },
       "kinds": {
         "answer": {
           "name": "उत्तर",
@@ -48142,6 +48926,7 @@
       "drive_write": "Diskə fayl qoy",
       "find_credentials": "Saxlanmış etimadnamələrdən istifadə et",
       "find_files": "Fayllarda fayl tap",
+      "look_in_folder": "Fayllar bölməsindəki qovluğa bax",
       "find_settings": "Tənzimləmələri tap",
       "find_tools": "Alət axtar",
       "forget_memory": "Yaddaşı unut",
@@ -48170,6 +48955,7 @@
       "read_comments": "Fayldakı şərhləri oxuyun",
       "comment_file": "Fayla şərh edin",
       "write_file": "Fayllarda mətn faylı yaz",
+      "arrange_files": "Fayl və qovluqları səliqəyə sal",
       "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
@@ -48575,6 +49361,7 @@
       "views": {
         "label": "Göstər",
         "all": "Bütün fayllar",
+        "recent": "Son",
         "favorites": "Sevimlilər",
         "trash": "Zibil qutusu",
         "sorting": "Sıralama",
@@ -48589,7 +49376,29 @@
         "infected": "Zərərli proqram skanı bu faylı işarələdi: onu açmaq, yükləmək və ya paylaşmaq mümkün deyil.",
         "pending": "Fayl zərərli proqram üçün yoxlanılır."
       },
-      "path": "Qovluq yolu"
+      "path": "Qovluq yolu",
+      "explorer": {
+        "moveTo": "Köçür…",
+        "copyTo": "Kopyala…",
+        "moveTitle": "{count, plural, one {# elementi köçür} other {# elementi köçür}}",
+        "copyTitle": "{count, plural, one {# elementi kopyala} other {# elementi kopyala}}",
+        "moved": "{count, plural, one {# element köçürüldü} other {# element köçürüldü}}",
+        "copied": "{count, plural, one {# element kopyalandı} other {# element kopyalandı}}",
+        "notCopied": "Kopyalanmadı: {names}.",
+        "noRecent": "Son dəyişdirdiyiniz fayllar burada olacaq.",
+        "taken": {
+          "title": "Bu ad artıq mövcuddur",
+          "what": "{count, plural, one {Həmin qovluqda artıq bu adla bir şey var:} other {Həmin qovluqda artıq bu adlarla şeylər var:}}",
+          "keep_both": "Hər ikisini saxla",
+          "replace": "Əvəz et",
+          "skip": "Ötür",
+          "about": {
+            "keep_both": "Gələnin adının sonuna nömrə əlavə olunur.",
+            "replace": "Orada olan zibil qutusuna köçürülür, oradan bərpa edə bilərsiniz.",
+            "skip": "Eyni adlı olan yerində qalır. Qalanları köçürülür."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Təsdiqləndi",
@@ -49220,6 +50029,14 @@
       "wordsAbout": "Öz sözlərinizlə. Onlar bu mövzunun hər sorğusuna, hər şey üçün verdiyiniz təlimatlardan sonra tətbiq olunur. Mesajda soruşduğunuz şey birinci gəlir.",
       "example": "İngilis dilində, qısa cümlələrlə cavab ver. Qiymətlər həmişə vergisizdir."
     },
+    "usual": {
+      "keep": "Növbəti sorğular üçün saxla",
+      "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
+      "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+      "keepNone": "Heç bir seçim olmadan başla",
+      "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
+      "kept": "Növbəti sorğular üçün saxlanıldı"
+    },
     "commands": {
       "label": "Əmrlər",
       "new": {
@@ -49229,6 +50046,10 @@
       "topic": {
         "name": "Mövzu ilə davam edin",
         "about": "Sorğularınızı açır ki, onlardan birini yenidən davam etdirəsiniz."
+      },
+      "plain": {
+        "name": "Adi seçimlərim olmadan",
+        "about": "Bu mesaj sorğularınızın adətən başladığı heç nə ilə gəlmir."
       },
       "budget": {
         "about": "Bu sorğunun xərcləyə biləcəyi maksimum məbləğ və nə qədər işləyə biləcəyi."
@@ -50575,6 +51396,18 @@
           "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
         }
       },
+      "first": {
+        "label": "İlk nə açılır",
+        "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
+        "home": "Əsas ekran",
+        "homeHint": "Sfera, sorğularınız və mesaj qutusu.",
+        "badge": "İlk açılır",
+        "badgeInfo": "Bragnan-a gəldiyinizdə bu səhifəni görürsünüz. Onun menyusu əsas ekranı yenidən birinci yerə qoyur.",
+        "do": "Bu səhifəni ilk aç",
+        "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
+        "undo": "Əsas ekranı ilk aç",
+        "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
+      },
       "kinds": {
         "answer": {
           "name": "Cavab",
@@ -51147,6 +51980,7 @@
       "drive_write": "Տեղադրել ֆայլ առցանց պահեստում",
       "find_credentials": "Օգտագործել պահպանված հավատարմագրերը",
       "find_files": "Գտնել ֆայլ Ֆայլերում",
+      "look_in_folder": "Դիտել Ֆայլերի պանակներից մեկը",
       "find_settings": "Գտնել կարգավորումներ",
       "find_tools": "Փնտրել գործիք",
       "forget_memory": "Մոռանալ հիշողություն",
@@ -51175,6 +52009,7 @@
       "read_comments": "Կարդալ ֆայլի մեկնաբանությունները",
       "comment_file": "Մեկնաբանել ֆայլը",
       "write_file": "Գրել տեքստային ֆայլ Ֆայլերում",
+      "arrange_files": "Կարգի բերել ֆայլերն ու պանակները",
       "write_office_file": "Գրել Word, Excel կամ PowerPoint ֆայլ",
       "recall": "Որոնել հիշողություն",
       "remember": "Հիշել ինչ-որ բան",
@@ -51580,6 +52415,7 @@
       "views": {
         "label": "Ցուցադրել",
         "all": "Բոլոր ֆայլերը",
+        "recent": "Վերջին",
         "favorites": "Ընտրյալներ",
         "trash": "Աղբարկղ",
         "sorting": "Դասավորում",
@@ -51594,7 +52430,29 @@
         "infected": "Չարամիտ ծրագրերի սկանավորումը նշել է այս ֆայլը. այն չի կարող բացվել, ներբեռնվել կամ տարածվել։",
         "pending": "Ֆայլը ստուգվում է չարամիտ ծրագրերի համար։"
       },
-      "path": "Թղթապանակի ուղին"
+      "path": "Թղթապանակի ուղին",
+      "explorer": {
+        "moveTo": "Տեղափոխել…",
+        "copyTo": "Պատճենել…",
+        "moveTitle": "{count, plural, one {Տեղափոխել # տարր} other {Տեղափոխել # տարր}}",
+        "copyTitle": "{count, plural, one {Պատճենել # տարր} other {Պատճենել # տարր}}",
+        "moved": "{count, plural, one {# տարր տեղափոխվեց} other {# տարր տեղափոխվեց}}",
+        "copied": "{count, plural, one {# տարր պատճենվեց} other {# տարր պատճենվեց}}",
+        "notCopied": "Չպատճենվեց՝ {names}։",
+        "noRecent": "Ձեր վերջին փոփոխած ֆայլերը կլինեն այստեղ։",
+        "taken": {
+          "title": "Այս անունն արդեն կա",
+          "what": "{count, plural, one {Այդ պանակում ինչ-որ բան արդեն ունի այս անունը՝} other {Այդ պանակում ինչ-որ բան արդեն ունի այս անունները՝}}",
+          "keep_both": "Պահել երկուսն էլ",
+          "replace": "Փոխարինել",
+          "skip": "Բաց թողնել",
+          "about": {
+            "keep_both": "Եկողը իր անվանից հետո կստանա համար։",
+            "replace": "Այն, ինչ կար, գնում է աղբարկղ, որտեղից կարող եք վերականգնել այն։",
+            "skip": "Նույն անուն ունեցողը մնում է իր տեղում։ Մնացածը գնում է։"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Հաստատված",
@@ -52225,6 +53083,14 @@
       "wordsAbout": "Ձեր իսկ բառերով։ Դրանք կիրառվում են այս թեմայի յուրաքանչյուր հարցման համար՝ ամեն ինչի համար տրվածներից հետո։ Հաղորդագրության մեջ ձեր հարցումն առաջինն է։",
       "example": "Պատասխանեք անգլերենով, կարճ նախադասություններով։ Գները միշտ առանց հարկի։"
     },
+    "usual": {
+      "keep": "Պահել հաջորդների համար",
+      "keepHint": "Յուրաքանչյուր նոր հարցում սկսվում է այս ընտրանքներով, մինչև դուք փոխեք դրանք։",
+      "keepResearchHint": "Յուրաքանչյուր նոր հարցում դառնում է խորը հետազոտություն՝ շատ ավելի դանդաղ և թանկ, մինչև դուք փոխեք այն։",
+      "keepNone": "Սկսել առանց ընտրանքի",
+      "keepNoneHint": "Հաջորդ հարցումներին այլևս ոչինչ չի տրվում լռելյայն։",
+      "kept": "Պահված է հաջորդ հարցումների համար"
+    },
     "commands": {
       "label": "Հրամաններ",
       "new": {
@@ -52234,6 +53100,10 @@
       "topic": {
         "name": "Շարունակել թեման",
         "about": "Բացում է ձեր հարցումները՝ դրանցից մեկը վերսկսելու համար։"
+      },
+      "plain": {
+        "name": "Առանց իմ սովորական ընտրանքների",
+        "about": "Այս հաղորդագրությունը չի ուղեկցվում ձեր հարցումների սովորական սկզբնամասի ոչ մի մասով։"
       },
       "budget": {
         "about": "Առավելագույնը, ինչ այս հարցումը կարող է ծախսել, և որքան ժամանակ կարող է աշխատել։"
@@ -53580,6 +54450,18 @@
           "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ և ձեր ավտոմատացումները։"
         }
       },
+      "first": {
+        "label": "Ինչն է բացվում առաջինը",
+        "about": "Ինչ եք տեսնում, երբ գալիս եք Bragnan՝ զննարկիչում և հեռախոսի հավելվածում։",
+        "home": "Գլխավոր էկրանը",
+        "homeHint": "Ոլորտը, ձեր հարցումները և հաղորդագրության դաշտը։",
+        "badge": "Բացվում է առաջինը",
+        "badgeInfo": "Դուք տեսնում եք այս էջը, երբ գալիս եք Bragnan։ Դրա ընտրացանկը կրկին առաջին տեղում է դնում գլխավոր էկրանը։",
+        "do": "Առաջինը բացել այս էջը",
+        "doAbout": "Դուք տեսնում եք այն, երբ գալիս եք Bragnan։ Գլխավոր էկրանը մնում է մեկ սեղմումով հասանելի։",
+        "undo": "Առաջինը բացել գլխավոր էկրանը",
+        "undoAbout": "Այս էջը մնում է այստեղ մյուսների հետ։"
+      },
       "kinds": {
         "answer": {
           "name": "Պատասխան",
@@ -54152,6 +55034,7 @@
       "drive_write": "დრაივში ფაილის განთავსება",
       "find_credentials": "შენახული რწმუნებათა მოწმობების გამოყენება",
       "find_files": "ფაილების ძებნა",
+      "look_in_folder": "ფაილების საქაღალდის დათვალიერება",
       "find_settings": "პარამეტრების ძებნა",
       "find_tools": "ხელსაწყოს ძებნა",
       "forget_memory": "მეხსიერების დავიწყება",
@@ -54180,6 +55063,7 @@
       "read_comments": "ფაილზე კომენტარების წაკითხვა",
       "comment_file": "ფაილზე კომენტირება",
       "write_file": "ტექსტური ფაილის დაწერა ფაილებში",
+      "arrange_files": "ფაილებისა და საქაღალდეების მოწესრიგება",
       "write_office_file": "Word, Excel ან PowerPoint ფაილის შექმნა",
       "recall": "მეხსიერების ძებნა",
       "remember": "რაღაცის დამახსოვრება",
@@ -54585,6 +55469,7 @@
       "views": {
         "label": "ჩვენება",
         "all": "ყველა ფაილი",
+        "recent": "ბოლო",
         "favorites": "რჩეულები",
         "trash": "ნაგავი",
         "sorting": "დალაგება",
@@ -54599,7 +55484,29 @@
         "infected": "მავნე პროგრამების სკანირებამ მონიშნა ეს ფაილი: მისი გახსნა, ჩამოტვირთვა ან გაზიარება შეუძლებელია.",
         "pending": "ფაილი მოწმდება მავნე პროგრამებზე."
       },
-      "path": "საქაღალდის გზა"
+      "path": "საქაღალდის გზა",
+      "explorer": {
+        "moveTo": "გადატანა…",
+        "copyTo": "კოპირება…",
+        "moveTitle": "{count, plural, one {# ელემენტის გადატანა} other {# ელემენტის გადატანა}}",
+        "copyTitle": "{count, plural, one {# ელემენტის კოპირება} other {# ელემენტის კოპირება}}",
+        "moved": "{count, plural, one {# ელემენტი გადატანილია} other {# ელემენტი გადატანილია}}",
+        "copied": "{count, plural, one {# ელემენტი დაკოპირებულია} other {# ელემენტი დაკოპირებულია}}",
+        "notCopied": "არ დაკოპირდა: {names}.",
+        "noRecent": "ბოლოს შეცვლილი ფაილები აქ იქნება.",
+        "taken": {
+          "title": "ეს სახელი უკვე არსებობს",
+          "what": "{count, plural, one {იმ საქაღალდეში უკვე არსებობს ამ სახელის მქონე ელემენტი:} other {იმ საქაღალდეში უკვე არსებობს ამ სახელების მქონე ელემენტები:}}",
+          "keep_both": "ორივეს შენახვა",
+          "replace": "ჩანაცვლება",
+          "skip": "გამოტოვება",
+          "about": {
+            "keep_both": "მოსულ ელემენტს სახელის შემდეგ რიცხვი დაემატება.",
+            "replace": "ადგილზე არსებული ელემენტი ნაგვის ურნაში გადავა, საიდანაც მისი აღდგენა შეგიძლიათ.",
+            "skip": "იგივე სახელის მქონე ელემენტი ადგილზე დარჩება. დანარჩენი გადავა."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "დადასტურებული",
@@ -55230,6 +56137,14 @@
       "wordsAbout": "თქვენივე სიტყვებით. ისინი ვრცელდება ამ თემის ყველა მოთხოვნაზე, ყველაფრისთვის მოცემული თქვენი ინსტრუქციების შემდეგ. შეტყობინებაში ნათქვამი უპირველესია.",
       "example": "უპასუხე ინგლისურად, მოკლე წინადადებებით. ფასები ყოველთვის გადასახადის გარეშეა."
     },
+    "usual": {
+      "keep": "შემდგომებისთვის შენახვა",
+      "keepHint": "ყველა ახალი მოთხოვნა ამ პარამეტრებით იწყება, სანამ მათ არ შეცვლით.",
+      "keepResearchHint": "ყველა ახალი მოთხოვნა ღრმა კვლევად იქცევა, რაც გაცილებით ნელი და ძვირია, სანამ ამას არ შეცვლით.",
+      "keepNone": "პარამეტრის გარეშე დაწყება",
+      "keepNoneHint": "შემდგომ მოთხოვნებს ნაგულისხმევად აღარაფერი ეძლევა.",
+      "kept": "შემდგომი მოთხოვნებისთვის შენახულია"
+    },
     "commands": {
       "label": "ბრძანებები",
       "new": {
@@ -55239,6 +56154,10 @@
       "topic": {
         "name": "თემის გაგრძელება",
         "about": "ხსნის თქვენს მოთხოვნებს, რომ ერთი მათგანი კვლავ გააგრძელოთ."
+      },
+      "plain": {
+        "name": "ჩემი ჩვეული პარამეტრების გარეშე",
+        "about": "ეს შეტყობინება არ მოყვება იმას, რითაც თქვენი მოთხოვნები ჩვეულებრივ იწყება."
       },
       "budget": {
         "about": "მაქსიმუმი, რისი დახარჯვაც ამ მოთხოვნას შეუძლია, და რამდენ ხანს შეიძლება იმუშაოს."
@@ -56585,6 +57504,18 @@
           "about": "თქვენი დავალებები, ჩანაწერი, რაც გელოდებათ და თქვენი ავტომატიზაციები."
         }
       },
+      "first": {
+        "label": "რა იხსნება პირველი",
+        "about": "რას ხედავთ, როცა Bragnan-ში შემოდიხართ, ბრაუზერსა და ტელეფონის აპში.",
+        "home": "მთავარი ეკრანი",
+        "homeHint": "სფერო, თქვენი მოთხოვნები და შეტყობინების ველი.",
+        "badge": "იხსნება პირველი",
+        "badgeInfo": "ამ გვერდს ხედავთ, როცა Bragnan-ში შემოდიხართ. მისი მენიუ მთავარ ეკრანს ისევ პირველ ადგილზე აყენებს.",
+        "do": "ჯერ ამ გვერდის გახსნა",
+        "doAbout": "თქვენ მას ხედავთ, როცა Bragnan-ში შემოდიხართ. მთავარი ეკრანი ერთი დაჭერით არის მისაწვდომი.",
+        "undo": "ჯერ მთავარი ეკრანის გახსნა",
+        "undoAbout": "ეს გვერდი აქ რჩება სხვებთან ერთად."
+      },
       "kinds": {
         "answer": {
           "name": "პასუხი",
@@ -57157,6 +58088,7 @@
       "drive_write": "Bir sürücüye dosya koy",
       "find_credentials": "Kaydedilmiş kimlik bilgilerini kullan",
       "find_files": "Dosyalar'da bir dosya bul",
+      "look_in_folder": "Dosyalar'daki bir klasörün içine bakın",
       "find_settings": "Ayarları bul",
       "find_tools": "Bir araç ara",
       "forget_memory": "Bir anıyı unut",
@@ -57185,6 +58117,7 @@
       "read_comments": "Bir dosyadaki yorumları okuyun",
       "comment_file": "Bir dosyaya yorum yapın",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "arrange_files": "Dosyaları ve klasörleri düzenleyin",
       "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
@@ -57590,6 +58523,7 @@
       "views": {
         "label": "Göster",
         "all": "Tüm dosyalar",
+        "recent": "Son kullanılanlar",
         "favorites": "Favoriler",
         "trash": "Çöp kutusu",
         "sorting": "Sıralama",
@@ -57604,7 +58538,29 @@
         "infected": "Kötü amaçlı yazılım taraması bu dosyayı işaretledi: açılamaz, indirilemez veya paylaşılamaz.",
         "pending": "Dosya kötü amaçlı yazılım açısından kontrol ediliyor."
       },
-      "path": "Klasör yolu"
+      "path": "Klasör yolu",
+      "explorer": {
+        "moveTo": "Taşı…",
+        "copyTo": "Kopyala…",
+        "moveTitle": "{count, plural, one {# öğeyi taşı} other {# öğeyi taşı}}",
+        "copyTitle": "{count, plural, one {# öğeyi kopyala} other {# öğeyi kopyala}}",
+        "moved": "{count, plural, one {# öğe taşındı} other {# öğe taşındı}}",
+        "copied": "{count, plural, one {# öğe kopyalandı} other {# öğe kopyalandı}}",
+        "notCopied": "Kopyalanmadı: {names}.",
+        "noRecent": "En son değiştirdiğiniz dosyalar burada görünecek.",
+        "taken": {
+          "title": "Bu ad zaten mevcut",
+          "what": "{count, plural, one {Bu klasördeki bir şeyin zaten bu adı var:} other {Bu klasördeki bir şeyin zaten bu adları var:}}",
+          "keep_both": "İkisini de tut",
+          "replace": "Değiştir",
+          "skip": "Atla",
+          "about": {
+            "keep_both": "Gelen öğenin adının sonuna bir numara eklenir.",
+            "replace": "Orada bulunan öğe çöp kutusuna gider, oradan geri yükleyebilirsiniz.",
+            "skip": "Aynı ada sahip olan olduğu yerde kalır. Geri kalanı gider."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Onaylanmış",
@@ -58235,6 +59191,14 @@
       "wordsAbout": "Kendi kelimelerinizle. Bu konunun her isteğine, her şey için verdiğiniz talimatlardan sonra uygulanır. Bir mesajda sorduğunuz şey önce gelir.",
       "example": "İngilizce, kısa cümlelerle yanıtlayın. Fiyatlar her zaman vergisizdir."
     },
+    "usual": {
+      "keep": "Sonrakiler için sakla",
+      "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
+      "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+      "keepNone": "Seçeneksiz başla",
+      "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
+      "kept": "Sonraki istekler için saklandı"
+    },
     "commands": {
       "label": "Komutlar",
       "new": {
@@ -58244,6 +59208,10 @@
       "topic": {
         "name": "Bir konuya devam edin",
         "about": "İsteklerinizi açar, birini yeniden ele almanız için."
+      },
+      "plain": {
+        "name": "Her zamanki seçeneklerim olmadan",
+        "about": "Bu mesaj, isteklerinizin genellikle başladığı şeylerin hiçbirini içermez."
       },
       "budget": {
         "about": "Bu isteğin harcayabileceği en fazla miktar ve ne kadar süre çalışabileceği."
@@ -59590,6 +60558,18 @@
           "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
         }
       },
+      "first": {
+        "label": "İlk açılan",
+        "about": "Bragnan'a geldiğinizde tarayıcıda ve telefon uygulamasında gördüğünüz şey.",
+        "home": "Ana ekran",
+        "homeHint": "Küre, istekleriniz ve mesaj kutusu.",
+        "badge": "İlk açılır",
+        "badgeInfo": "Bragnan'a geldiğinizde bu sayfayı görürsünüz. Menüsü ana ekranı yeniden ilk sıraya koyar.",
+        "do": "Bu sayfayı ilk açın",
+        "doAbout": "Bragnan'a geldiğinizde bunu görürsünüz. Ana ekran bir tuş uzağınızda kalır.",
+        "undo": "Ana ekranı ilk açın",
+        "undoAbout": "Bu sayfa diğerleriyle birlikte burada kalır."
+      },
       "kinds": {
         "answer": {
           "name": "Yanıt",
@@ -60162,6 +61142,7 @@
       "drive_write": "Поместить файл в облачное хранилище",
       "find_credentials": "Использовать сохранённые учётные данные",
       "find_files": "Найти файл в Файлах",
+      "look_in_folder": "Посмотреть папку в Файлах",
       "find_settings": "Найти настройки",
       "find_tools": "Найти инструмент",
       "forget_memory": "Забыть воспоминание",
@@ -60190,6 +61171,7 @@
       "read_comments": "Прочитать комментарии к файлу",
       "comment_file": "Прокомментировать файл",
       "write_file": "Написать текстовый файл в Файлах",
+      "arrange_files": "Навести порядок в файлах и папках",
       "write_office_file": "Создать файл Word, Excel или PowerPoint",
       "recall": "Поиск в памяти",
       "remember": "Запомнить что-то",
@@ -60595,6 +61577,7 @@
       "views": {
         "label": "Показать",
         "all": "Все файлы",
+        "recent": "Недавние",
         "favorites": "Избранное",
         "trash": "Корзина",
         "sorting": "Сортировка",
@@ -60609,7 +61592,29 @@
         "infected": "Сканирование на вредоносное ПО пометило этот файл: его нельзя открыть, скачать или поделиться.",
         "pending": "Файл проверяется на вредоносное ПО."
       },
-      "path": "Путь к папке"
+      "path": "Путь к папке",
+      "explorer": {
+        "moveTo": "Переместить в…",
+        "copyTo": "Копировать в…",
+        "moveTitle": "{count, plural, one {Переместить # элемент} few {Переместить # элемента} many {Переместить # элементов} other {Переместить # элементов}}",
+        "copyTitle": "{count, plural, one {Копировать # элемент} few {Копировать # элемента} many {Копировать # элементов} other {Копировать # элементов}}",
+        "moved": "{count, plural, one {# элемент перемещён} few {# элемента перемещено} many {# элементов перемещено} other {# элементов перемещено}}",
+        "copied": "{count, plural, one {# элемент скопирован} few {# элемента скопировано} many {# элементов скопировано} other {# элементов скопировано}}",
+        "notCopied": "Не скопировано: {names}.",
+        "noRecent": "Здесь будут файлы, которые вы недавно изменили.",
+        "taken": {
+          "title": "Это имя уже занято",
+          "what": "{count, plural, one {В этой папке уже есть объект с таким именем:} few {В этой папке уже есть объекты с такими именами:} many {В этой папке уже есть объекты с такими именами:} other {В этой папке уже есть объекты с такими именами:}}",
+          "keep_both": "Сохранить оба",
+          "replace": "Заменить",
+          "skip": "Пропустить",
+          "about": {
+            "keep_both": "К имени нового файла будет добавлен номер.",
+            "replace": "Существующий файл будет перемещён в корзину, откуда его можно восстановить.",
+            "skip": "Файл с таким же именем останется на месте. Остальные будут обработаны."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Подтверждено",
@@ -61240,6 +62245,14 @@
       "wordsAbout": "Своими словами. Они применяются к каждому запросу этой темы после тех, что вы задали для всего. То, что вы просите в сообщении, важнее.",
       "example": "Отвечайте по-английски, короткими предложениями. Цены всегда без налога."
     },
+    "usual": {
+      "keep": "Сохранить для следующих",
+      "keepHint": "Каждый новый запрос начинается с этих опций, пока вы их не измените.",
+      "keepResearchHint": "Каждый новый запрос становится глубоким исследованием, гораздо более медленным и дорогим, пока вы это не измените.",
+      "keepNone": "Начинать без опций",
+      "keepNoneHint": "Следующим запросам больше ничего не задаётся по умолчанию.",
+      "kept": "Сохранено для следующих запросов"
+    },
     "commands": {
       "label": "Команды",
       "new": {
@@ -61249,6 +62262,10 @@
       "topic": {
         "name": "Продолжить тему",
         "about": "Открывает ваши запросы, чтобы выбрать один из них и продолжить."
+      },
+      "plain": {
+        "name": "Без моих обычных опций",
+        "about": "Это сообщение отправляется без того, с чего обычно начинаются ваши запросы."
       },
       "budget": {
         "about": "Максимум, который может потратить этот запрос, и как долго он может работать."
@@ -62595,6 +63612,18 @@
           "about": "Ваши задачи, заметка, то, что вас ждёт, и ваши автоматизации."
         }
       },
+      "first": {
+        "label": "Что открывается первым",
+        "about": "Что вы видите, когда заходите в Bragnan, в браузере и в мобильном приложении.",
+        "home": "Главный экран",
+        "homeHint": "Сфера, ваши запросы и поле для сообщений.",
+        "badge": "Открывается первым",
+        "badgeInfo": "Вы видите эту страницу, когда заходите в Bragnan. В её меню можно снова сделать первым главный экран.",
+        "do": "Открывать эту страницу первой",
+        "doAbout": "Вы видите её, когда заходите в Bragnan. Главный экран по-прежнему открывается одним нажатием.",
+        "undo": "Открывать главный экран первым",
+        "undoAbout": "Эта страница остаётся здесь вместе с остальными."
+      },
       "kinds": {
         "answer": {
           "name": "Ответ",
@@ -63167,6 +64196,7 @@
       "drive_write": "Помістити файл у хмарне сховище",
       "find_credentials": "Використати збережені облікові дані",
       "find_files": "Знайти файл у Файлах",
+      "look_in_folder": "Переглянути папку у Файлах",
       "find_settings": "Знайти налаштування",
       "find_tools": "Знайти інструмент",
       "forget_memory": "Забути спогад",
@@ -63195,6 +64225,7 @@
       "read_comments": "Читати коментарі до файлу",
       "comment_file": "Прокоментувати файл",
       "write_file": "Записати текстовий файл у Файлах",
+      "arrange_files": "Упорядкувати файли та папки",
       "write_office_file": "Створити файл Word, Excel або PowerPoint",
       "recall": "Пошук у пам’яті",
       "remember": "Запам’ятати щось",
@@ -63600,6 +64631,7 @@
       "views": {
         "label": "Показати",
         "all": "Усі файли",
+        "recent": "Останні",
         "favorites": "Улюблені",
         "trash": "Кошик",
         "sorting": "Сортування",
@@ -63614,7 +64646,29 @@
         "infected": "Сканування на шкідливе ПЗ виявило цей файл: його не можна відкрити, завантажити або поділитися.",
         "pending": "Файл перевіряється на наявність шкідливого ПЗ."
       },
-      "path": "Шлях до папки"
+      "path": "Шлях до папки",
+      "explorer": {
+        "moveTo": "Перемістити до…",
+        "copyTo": "Копіювати до…",
+        "moveTitle": "{count, plural, one {Перемістити # елемент} few {Перемістити # елементи} many {Перемістити # елементів} other {Перемістити # елементів}}",
+        "copyTitle": "{count, plural, one {Копіювати # елемент} few {Копіювати # елементи} many {Копіювати # елементів} other {Копіювати # елементів}}",
+        "moved": "{count, plural, one {# елемент переміщено} few {# елементи переміщено} many {# елементів переміщено} other {# елементів переміщено}}",
+        "copied": "{count, plural, one {# елемент скопійовано} few {# елементи скопійовано} many {# елементів скопійовано} other {# елементів скопійовано}}",
+        "notCopied": "Не скопійовано: {names}.",
+        "noRecent": "Тут будуть файли, які ви змінювали останніми.",
+        "taken": {
+          "title": "Ця назва вже існує",
+          "what": "{count, plural, one {Щось у тій папці вже має цю назву:} other {Щось у тій папці вже має ці назви:}}",
+          "keep_both": "Зберегти обидва",
+          "replace": "Замінити",
+          "skip": "Пропустити",
+          "about": {
+            "keep_both": "Той, що надходить, отримає номер після своєї назви.",
+            "replace": "Той, що був там, переміщується до кошика, звідки його можна відновити.",
+            "skip": "Те, що має таку саму назву, залишається на місці. Решта переміщується."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Підтверджено",
@@ -64245,6 +65299,14 @@
       "wordsAbout": "Своїми словами. Вони застосовуються до кожного запиту цієї теми після тих, що ви дали для всього. Те, що ви просите в повідомленні, має пріоритет.",
       "example": "Відповідайте англійською, короткими реченнями. Ціни завжди без податку."
     },
+    "usual": {
+      "keep": "Зберегти для наступних",
+      "keepHint": "Кожен новий запит починається з цих параметрів, доки ви їх не зміните.",
+      "keepResearchHint": "Кожен новий запит стає глибоким дослідженням, набагато повільнішим і дорожчим, доки ви це не зміните.",
+      "keepNone": "Починати без параметрів",
+      "keepNoneHint": "Наступні запити більше не отримують нічого за замовчуванням.",
+      "kept": "Збережено для наступних запитів"
+    },
     "commands": {
       "label": "Команди",
       "new": {
@@ -64254,6 +65316,10 @@
       "topic": {
         "name": "Продовжити тему",
         "about": "Відкриває ваші запити, щоб знову взятися за один із них."
+      },
+      "plain": {
+        "name": "Без моїх звичних параметрів",
+        "about": "Це повідомлення надсилається без того, з чого зазвичай починаються ваші запити."
       },
       "budget": {
         "about": "Максимум, який може витратити цей запит, і як довго він може працювати."
@@ -65599,6 +66665,18 @@
           "name": "На роботі",
           "about": "Ваші завдання, нотатка, те, що на вас чекає, і ваші автоматизації."
         }
+      },
+      "first": {
+        "label": "Що відкривається першим",
+        "about": "Що ви бачите, коли заходите до Bragnan, у браузері та в мобільному застосунку.",
+        "home": "Головний екран",
+        "homeHint": "Сфера, ваші запити та поле для повідомлень.",
+        "badge": "Відкривається першим",
+        "badgeInfo": "Ви бачите цю сторінку, коли заходите до Bragnan. Її меню знову ставить головний екран першим.",
+        "do": "Відкривати цю сторінку першою",
+        "doAbout": "Ви бачите її, коли заходите до Bragnan. Головний екран залишається за одне натискання.",
+        "undo": "Відкривати головний екран першим",
+        "undoAbout": "Ця сторінка залишається тут разом з іншими."
       },
       "kinds": {
         "answer": {

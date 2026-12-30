@@ -9,6 +9,8 @@ const DEFAULTS = {
   layoutLook: "pictures" as "pictures" | "drawings",
   /** The colour of the last person of this phone: what it opens in, before their instance answers. */
   accent: "",
+  /** The instances where a page opens first (ADR-0260): the app waits for them to say which one before it shows a screen. */
+  firstPages: [] as string[],
   /** The first visit was shown around. */
   shownAround: false,
   /** The requests whose note about their topic was closed, the last ones. */
@@ -75,6 +77,13 @@ export async function keepFolder(id: string, folder: string) {
   await loading;
   const others = Object.entries((choices ?? DEFAULTS).folders).filter(([one]) => one !== id);
   await choose({ folders: Object.fromEntries([...others, [id, folder]].slice(-10)) });
+}
+
+/** A page opens first on this instance, or no longer does. */
+export async function keepFirstPage(instance: string, opens: boolean) {
+  await loading;
+  const others = (choices ?? DEFAULTS).firstPages.filter((id) => id !== instance);
+  await choose({ firstPages: opens ? [...others, instance] : others });
 }
 
 /** The instance is forgotten: this phone listens for nothing of it. */

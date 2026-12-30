@@ -94,6 +94,9 @@ struct WithArgs {
     /// How long it may work, in minutes
     #[arg(long, value_name = "MINUTES", value_parser = clap::value_parser!(i32).range(1..))]
     minutes: Option<i32>,
+    /// Without what you usually give your requests (`bragnan settings`, usual-…)
+    #[arg(long)]
+    plain: bool,
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
@@ -983,6 +986,8 @@ enum PageCmd {
         #[arg(value_name = "WIDGET")]
         tile: String,
     },
+    /// Choose the one that opens when you come to Bragnan; without a page, the home screen does
+    First { page: Option<String> },
     /// Delete one, with what is on it
     Delete {
         page: String,
@@ -1205,6 +1210,7 @@ fn with(args: WithArgs) -> talk::With {
         private: args.private,
         introduction: false,
         edits: None,
+        plain: args.plain,
     }
 }
 
@@ -1553,6 +1559,7 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
         },
         Cmd::Tables { action, search } => match action {

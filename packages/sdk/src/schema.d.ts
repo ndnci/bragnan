@@ -4665,6 +4665,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/arrange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moves, copies, trashes, restores or deletes several files and folders at once (at most 500). */
+        post: operations["arrangeFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/comments/{id}": {
         parameters: {
             query?: never;
@@ -5300,6 +5317,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateFolder"];
+        trace?: never;
+    };
+    "/api/v1/folders/{id}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setFolderFavorite"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/folders/{id}/restore": {
@@ -13832,6 +13865,38 @@ export interface components {
             /** @description Blocked apps, versions and publishers (administrators only). */
             blocks: components["schemas"]["AppBlock"][];
         };
+        /** @enum {string} */
+        ArrangeAction: "move" | "copy" | "trash" | "restore" | "delete";
+        ArrangeFiles: {
+            action: components["schemas"]["ArrangeAction"];
+            files?: string[];
+            /**
+             * Format: uuid
+             * @description Where they go; without one, the root of the space.
+             */
+            folder_id?: string | null;
+            folders?: string[];
+            when_taken?: components["schemas"]["WhenTaken"] | null;
+            /**
+             * Format: uuid
+             * @description The space, for its root; the caller's own without one.
+             */
+            workspace_id?: string | null;
+        };
+        ArrangedFiles: {
+            /**
+             * Format: int32
+             * @description What was asked for and is done, counted as it was chosen: a folder is one.
+             */
+            done: number;
+            /** @description Files that could not be copied, by name. */
+            failed: string[];
+            /** @description Those that are there now: what moved, or the copies. */
+            files: string[];
+            folders: string[];
+            /** @description Nothing was done: these names are taken, and nobody said what to do then. */
+            taken: components["schemas"]["TakenName"][];
+        };
         AskAboutAutomation: {
             /**
              * @description What to repair or to change, in the person's words. Which automation it is, its settings and its last runs are
@@ -15952,6 +16017,12 @@ export interface components {
              */
             urgent?: boolean;
             /**
+             * @description What is not said here is as the person usually gives it to their requests (ADR-0269): the preferences `usual_…`.
+             *     Without it, as the instance and the model do. A client that shows those preferences in its message box sends what is
+             *     left of them, and not this.
+             */
+            usual?: boolean;
+            /**
              * Format: uuid
              * @description The space the person is working in (the one open in the app), whose setting says whether
              *     a model may be chosen. Defaults to their personal space.
@@ -16976,15 +17047,24 @@ export interface components {
             question: string;
         };
         Folder: {
+            can_edit: boolean;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
             deleted_at?: string | null;
+            favorite: boolean;
             /** Format: uuid */
             id: string;
+            /**
+             * Format: int64
+             * @description Files and folders in it, not counting what is inside those.
+             */
+            items: number;
             name: string;
             /** Format: uuid */
             parent_id?: string | null;
+            /** Format: date-time */
+            updated_at: string;
             /** Format: uuid */
             workspace_id: string;
         };
@@ -17779,6 +17859,11 @@ export interface components {
             file: string;
             /** Format: date-time */
             made_at: string;
+            /**
+             * @description The version of Bragnan that made it; unknown when it is encrypted, or when it was made by a build that no
+             *     release has.
+             */
+            version?: string | null;
         };
         InstanceDiscovery: {
             /**
@@ -21015,6 +21100,8 @@ export interface components {
             corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
+            /** @description The page that opens first (ADR-0260), by its id; empty for the home screen, also once that page is gone. */
+            first_page: string;
             /**
              * Format: int32
              * @description How many times one request goes on by itself at a limit of the instance: 1, 2, 3, 5 or 10; 0 never.
@@ -21066,6 +21153,8 @@ export interface components {
             memory_tidy: string;
             /** @description How often it is tidied: `day`, `week` or `month`. */
             memory_tidy_every: string;
+            /** @description A right-click opens the menu of Bragnan in a browser, not that of the browser. */
+            right_click: boolean;
             /**
              * @description Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
              *     assistant acts without asking), `always` or `never`.
@@ -21098,6 +21187,25 @@ export interface components {
              *     to start at once) or `off` (no request is urgent).
              */
             urgent: string;
+            /**
+             * Format: int64
+             * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
+             */
+            usual_budget_micros: number;
+            /** @description It checks its answer before it gives it. */
+            usual_check: boolean;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes; 0: no limit of its own.
+             */
+            usual_minutes: number;
+            /** @description It is a deep research. */
+            usual_research: boolean;
+            /**
+             * @description What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model
+             *     does), `quick` or `deep`.
+             */
+            usual_thinking: string;
         };
         PressAnswerButton: components["schemas"]["AnswerView"] & {
             action: number;
@@ -22818,6 +22926,8 @@ export interface components {
             file: string;
             /** @enum {string} */
             kind: "restore";
+            /** @description With the version of Bragnan that made it, which a newer one replaced (ADR-0267). */
+            with_version?: boolean;
         } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
@@ -24217,6 +24327,11 @@ export interface components {
             /** Format: double */
             position?: number | null;
         };
+        /** @description A name that is already where something goes. */
+        TakenName: {
+            folder: boolean;
+            name: string;
+        };
         /** @description With which service, and which of its models and voices; what is empty is the usual one. */
         TalkChoice: {
             model?: string | null;
@@ -25028,6 +25143,8 @@ export interface components {
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /** @description The id of a page the person can open; empty for the home screen. */
+            first_page?: string | null;
             /**
              * Format: int32
              * @description 0, 1, 2, 3, 5 or 10.
@@ -25054,6 +25171,7 @@ export interface components {
             memory_reread?: string | null;
             memory_tidy?: string | null;
             memory_tidy_every?: string | null;
+            right_click?: boolean | null;
             second_opinion?: string | null;
             sort_files?: boolean | null;
             /** @description `layout`, `on` or `off`. */
@@ -25066,6 +25184,25 @@ export interface components {
             topics?: string | null;
             /** @description `all`, `needed` or `off`. */
             urgent?: string | null;
+            /**
+             * Format: int64
+             * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
+             */
+            usual_budget_micros?: number | null;
+            /** @description It checks its answer before it gives it. */
+            usual_check?: boolean | null;
+            /**
+             * Format: int32
+             * @description How long it may work, in minutes; 0: no limit of its own.
+             */
+            usual_minutes?: number | null;
+            /** @description It is a deep research. */
+            usual_research?: boolean | null;
+            /**
+             * @description What every new request is given unless they choose otherwise for it: how much it thinks, `auto` (as the model
+             *     does), `quick` or `deep`.
+             */
+            usual_thinking?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -25715,6 +25852,11 @@ export interface components {
             /** @description Where to POST, signed with the secret. */
             url: string;
         };
+        /**
+         * @description What to do with a name that is already there.
+         * @enum {string}
+         */
+        WhenTaken: "keep_both" | "replace" | "skip";
         /**
          * @description Where something the server works on comes from: what stops it depends on that.
          * @enum {string}
@@ -37945,6 +38087,8 @@ export interface operations {
                 tag?: string | null;
                 /** @description Only the caller's favorites, across the workspace. */
                 favorites?: boolean;
+                /** @description The files changed last, across the workspace, the latest first. */
+                recent?: boolean;
                 /** @description The trash instead of live files. */
                 trash?: boolean;
                 /** @description The last ones added or changed, across the workspace, newest first. */
@@ -37965,6 +38109,37 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    arrangeFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArrangeFiles"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArrangedFiles"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -39504,6 +39679,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setFolderFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FavoriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folder"];
                 };
             };
         };

@@ -15,6 +15,7 @@ import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { AccentPicker } from "@/components/AccentPicker";
 import { HomeLayout } from "@/components/layouts/HomeLayout";
+import { FirstPage } from "@/components/pages/FirstPage";
 import { canKeep, keeps, setKeeps, useOffline } from "@/lib/offline/device";
 import { CARD_HOURS, useAccentChoice, useCardHours, useHologram, useRightClick } from "@/lib/preferences";
 import { menuFor, sectionsFor, useOffered } from "@/lib/access";
@@ -73,6 +74,7 @@ import { BriefSettings } from "./BriefSettings";
 import { LearningSettings } from "./LearningSettings";
 import { CorrectionsSettings } from "./CorrectionsSettings";
 import { GoOnAloneSettings } from "./GoOnAloneSettings";
+import { UsualSettings } from "./UsualSettings";
 import { SortFilesSettings } from "./SortFilesSettings";
 import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
@@ -367,6 +369,7 @@ function Colour() {
 function HomeScreen() {
   return (
     <section className="max-w-xl rounded-2xl border border-line bg-bg p-4">
+      <FirstPage />
       <HomeLayout />
       <HologramSwitch />
       <CardHours />
@@ -510,6 +513,7 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <UsualSettings />
       <TasksAloneSettings />
       <GoOnAloneSettings />
       <AdviceSettings />

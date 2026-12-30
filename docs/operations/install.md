@@ -7,8 +7,9 @@ Where do you want to install it?
 - **Server or VPS**
 - [Windows](install-windows.md)
 - [Mac](install-mac.md)
-- [Linux computer](install-linux.md)
+- [Linux](install-linux.md)
 - [Coolify, Dokploy…](platforms.md)
+- [Docker or Podman](all-in-one.md)
 
 <!-- /tabs -->
 
@@ -16,8 +17,7 @@ On a server, or a VPS you rent, Bragnan answers at any hour, from your phone and
 
 `install.sh` installs Bragnan on a Linux server, then updates it, backs it up, restores it and
 removes it. It uses the production [Compose file](docker-compose.md); this page covers the
-installer, and that page covers what runs. To only try Bragnan, the
-[all-in-one image](all-in-one.md) needs a single `docker run`.
+installer, and that page covers what runs.
 
 ## Install in one command
 
@@ -231,7 +231,7 @@ Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
 | `./install.sh install` | install, or apply the settings again |
 | `./install.sh update` | back up, then move to another release (see below) |
 | `./install.sh backup` | back up now |
-| `./install.sh restore FILE` | restore a backup |
+| `./install.sh restore FILE` | restore a backup; `--with-version` also puts back the version that made it |
 | `./install.sh status` | containers, health checks and `bragnan doctor` |
 | `./install.sh setup-link` | a new one-time setup link |
 | `./install.sh main-domain NAME` | make `https://NAME` the address of Bragnan, and Caddy's domain ([Domains](domains.md)) |
@@ -315,7 +315,8 @@ sudo sh -c 'cd /opt/bragnan && ./install.sh restore "$(ls -t backups/bragnan-*.t
 
 If the restore fails, the current database is left as it was and Bragnan starts again. If Bragnan does not
 start with the backup, the database, the files and the master key of before come back by themselves. A
-backup made by a newer version is refused before anything changes: update Bragnan first.
+backup made by a newer version is refused before anything changes: update Bragnan first. One made by an earlier version is
+adapted to the one that runs; to go back to that version instead, see [Going back](updates.md#going-back).
 
 Once you are satisfied, remove what was kept aside with the commands it prints, or restore with `--tidy`,
 which removes it once Bragnan has started; what was there is then in the backup taken at step 1. With an encrypted

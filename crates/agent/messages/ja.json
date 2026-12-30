@@ -375,5 +375,16 @@
   "looked_at_the_page": "ページ「{page}」を閲覧しました。",
   "looked_at_page_s": "{n}件のページを閲覧しました。",
   "made_the_page": "ページ「{page}」を作成しました。",
-  "changed_the_page": "ページ「{page}」を変更しました。"
+  "changed_the_page": "ページ「{page}」を変更しました。",
+  "looked_in_the_trash_of_files": "ファイルのゴミ箱を確認しました。",
+  "looked_in_the_folder": "フォルダ「{name}」を確認しました。",
+  "looked_in_files": "ファイルを確認しました。",
+  "made_the_folder_in_files": "ファイルにフォルダ「{name}」を作成しました。",
+  "renamed_to": "「{before}」の名前を「{now}」に変更しました。",
+  "copied_item_s_in_files": "ファイルで{n}個の項目をコピーしました。",
+  "took_item_s_out_of_the_trash": "ゴミ箱から{n}個の項目を取り出しました。",
+  "moved_item_s_in_files": "ファイルで{n}個の項目を移動しました。",
+  "move_to_the_space_whose_people": "スペース「{space}」に移動しました。このスペースのメンバーが閲覧します: {names}",
+  "copy_to_the_space_whose_people": "スペース「{space}」にコピーしました。このスペースのメンバーが閲覧します: {names}",
+  "make_a_folder_in_the_space": "スペース「{space}」にフォルダを作成しました: {names}"
 }

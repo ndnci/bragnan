@@ -37,7 +37,7 @@ import {
 import { screensOf } from "@bragnan/client/screens";
 import { addFiles, addText, pastedBetween, stillThere, withReferences } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
-import type { RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
@@ -83,6 +83,8 @@ import {
   uploadAll,
   type Edited,
   type Message,
+  useUsual,
+  useWritten,
 } from "@/ui/composer/message";
 import { DemoRequests, LEAVE_HEIGHT, LeaveDemo } from "@/ui/Demo";
 import { useFailure } from "@/ui/failure";
@@ -145,10 +147,10 @@ function tellUniverse(event: string, data: string) {
 }
 
 /** Only these words, whatever was being written. */
-const asking = (text: string, given: Partial<RequestOptions> = {}): Message => ({
+const asking = (text: string, options: RequestOptions = NO_OPTIONS): Message => ({
   ...emptyMessage,
   text,
-  options: { ...emptyMessage.options, ...given },
+  options,
 });
 
 /** The files of a request asked again: they are not sent a second time. */
@@ -190,7 +192,8 @@ export default function Chat() {
   const [page, setPage] = useState<string | null>(null);
   /** There are requests before the first of these. */
   const [earlier, setEarlier] = useState<"none" | "more" | "reading" | "failed">("none");
-  const [message, setMessage] = useState<Message>(emptyMessage);
+  const usual = useUsual();
+  const [message, setMessage] = useWritten(usual);
   const [pane, setPane] = useState<Pane | null>(null);
   const [uploading, setUploading] = useState<number | null>(null);
   const [conversation, setConversation] = useState<string | null>(null);
@@ -1012,7 +1015,7 @@ export default function Chat() {
                     />
                   )}
                   {demo && (
-                    <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />
+                    <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text, usual))} />
                   )}
                 </View>
               )}
@@ -1084,7 +1087,7 @@ export default function Chat() {
                       question={turn.text}
                       view={turn.view}
                       stages={stagesOf(turn.view, subjectOf)}
-                      ask={(answer, given) => void send(asking(answer, given), true)}
+                      ask={(answer, given) => void send(asking(answer, { ...usual, ...given }), true)}
                       asking={sending || busy}
                       followed={turn !== last}
                       compared={
@@ -1132,7 +1135,7 @@ export default function Chat() {
                       <Proposal
                         key={s.id}
                         id={s.subject?.id ?? ""}
-                        ask={(text) => void send(asking(text), true)}
+                        ask={(text) => void send(asking(text, usual), true)}
                         asking={sending || busy}
                       />
                     ))}
