@@ -78,7 +78,7 @@ test("a question added from a card joins it", async ({ page }) => {
 
   // Out of the topic: the next one is filed as any other.
   await expect(chip).toBeVisible({ timeout: 30_000 });
-  await chip.getByRole("button").click();
+  await chip.getByRole("button", { name: "Let Bragnan choose the topic of your next message" }).click();
   await expect(chip).toHaveCount(0);
 });
 
