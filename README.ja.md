@@ -62,53 +62,53 @@ Bragnanは、あなたが自分でホストするアシスタントです。あ�
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnanの動画を視聴する：球体とそのホログラムが動作している様子（30秒、音声付き）" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## クイックスタート
 
-まずブラウザで**[デモを試してください](https://docs.bragnan.com/demo/)**。実際のインターフェースを架空のデータで体験でき、インストールは不要です。
+まずはブラウザで**[デモを試す](https://docs.bragnan.com/demo/)**のがおすすめです。実際のインターフェースを架空のデータで操作でき、インストールは不要です。
 
-**サーバーを自分で動かしたくない場合は？** [Bragnan Cloud](https://www.bragnan.com) は、この同じオープンソースソフトウェアのマネージドホスティングです。インストール、更新、バックアップはお任せください。セルフホスティングは無料のまま、すべての機能を利用できます。このリポジトリには、ホスト型サービスに依存するものはありません。
+**サーバーを自分で動かしたくない場合は？** [Bragnan Cloud](https://www.bragnan.com) は、この同じオープンソースソフトウェアのマネージドホスティングです。インストール、更新、バックアップを代行します。セルフホスティングは無料で、機能もすべて揃ったままです。このリポジトリの内容は、ホスト型サービスに依存しません。
 
-**1つのコマンドで試せます**：Docker があればどのマシンでも、PostgreSQL、API、ワーカー、Web アプリを1つのコンテナにまとめ、すべてを1つのボリュームに格納します。
+**ご自身のPCで**、サーバーを借りず、コマンドも入力せずに使う場合は、[コンピューター用アプリ](docs/guide/desktop.md#install-bragnan-itself-on-this-computer)がインストールしてくれます。手動でインストールする場合は、[Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md)、[Linux](docs/operations/install-linux.md) の手順があります。
+
+**サーバー上で、独自ドメインと HTTPS を使って運用する場合:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com に応答がない場合は？</summary>
+
+GitHub の最新リリースから直接取得できる同じインストーラーです:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com はそのファイルへリダイレクトするだけです。いずれの場合も、インストーラーはリリースの `SHA256SUMS` を使って自身を検証します。
+</details>
+
+インストーラーはドメインを尋ね、マシンを確認し、Docker がなければインストールを提案し、既存のサービスと共存する形でインストールし、証明書を取得し、最初の管理者を作成し、最後に開くべきアドレスを表示します。実行前に確認したい場合は、[インストールガイド](https://docs.bragnan.com/operations/install)でスクリプトと署名を先に検証する方法と、すべてのオプション（`check` は確認のみ、`--dry-run` は実行内容を表示）を説明しています。
+
+**1つのコンテナで**動かす場合、Docker または Podman を既に使っていれば、試用にも、独自のプロキシの背後での運用にも使えます。PostgreSQL、API、ワーカー、Web アプリを1つのコンテナにまとめ、すべてを1つのボリュームに格納します。
 
 ```sh
 docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
 docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
 ```
 
-次に `http://localhost:3000` を開きます。[オールインワンコンテナ](docs/operations/all-in-one.md)をご覧ください。
-
-**ご自身のPCで**、レンタルサーバーもコマンド入力も不要：[パソコン向けアプリ](docs/guide/desktop.md#install-bragnan-itself-on-this-computer)をインストールするだけです。手動で行う場合は、[Windows](docs/operations/install-windows.md)、[Mac](docs/operations/install-mac.md)、[Linux](docs/operations/install-linux.md) をご覧ください。
-
-**サーバー上で、独自ドメインと HTTPS を使う場合：**
-
-```sh
-curl -fsSL https://get.bragnan.com | sudo bash
-```
-
-<details><summary>get.bragnan.com が応答しない場合は？</summary>
-
-同じインストーラーを、GitHub の最新リリースから直接入手できます：
-
-```sh
-curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
-```
-
-get.bragnan.com はそのファイルへリダイレクトするだけです。どちらの場合も、インストーラーはリリースの `SHA256SUMS` に対して自己検証を行います。
-</details>
-
-インストーラーはドメインを尋ね、マシンを確認し、Docker がなければインストールを提案します。すでに動いているものと並べてインストールし、証明書を取得し、最初の管理者を作成して、最後に開くべきアドレスを表示します。実行前に確認したい場合は、[インストールガイド](https://docs.bragnan.com/operations/install)では、スクリプトと署名を先に検証する方法と、すべてのオプション（`check` は確認のみ、`--dry-run` は実行内容を表示）を確認できます。
+その後、`http://localhost:3000` を開きます。[1つのコンテナにすべて](docs/operations/all-in-one.md)では、Podman の場合に何が変わるかを説明しています。
 
 | | 1つのコンテナ | インストーラー |
 |---|---|---|
-| 必要なもの | 任意のコンテナエンジン | Linux、Docker（Compose 付き、提案あり） |
-| HTTPS | お使いのプロキシまたはプラットフォーム | Caddy、またはお使いのプロキシ |
+| 必要なもの | 任意のコンテナエンジン | Linux、Docker と Compose（Docker は提案あり） |
+| HTTPS | 独自のプロキシまたはプラットフォーム | Caddy、または独自のプロキシ |
 | コードサンドボックス、ブラウザ、音声 | なし | あり |
-| サービスを1つずつ堅牢化 | なし | あり |
+| サービスを個別に堅牢化 | なし | あり |
 
-**Coolify**、**Dokploy**、**OpenShip** 向けのテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md)をご覧ください。
+**Coolify**、**Dokploy**、**OpenShip** 用のテンプレートは [`deploy/platforms`](deploy/platforms) にあります。[プラットフォームガイド](docs/operations/platforms.md)をご覧ください。
 
-待機時、4つのサービスが合わせて使用するメモリは約 150 MiB です。待機時と負荷時の測定値については、[リソース使用量](docs/operations/resources.md)をご覧ください。
+待機時には、4つのサービスが合わせて約150 MiBのメモリを使用します。待機時と負荷時の測定値については[リソース使用量](docs/operations/resources.md)をご覧ください。
 
 <!-- from a79f434873e9 -->
 ## 他のアシスタントからの移行

@@ -70,23 +70,14 @@ onun versiyası](docs/operations/install-count.md), başqa heç nə.
   <a href="https://www.bragnan.com/video/bragnan-launch.mp4"><img src="https://www.bragnan.com/video/bragnan-launch.jpg" alt="Bragnan videosunu izləyin: sfera və onun holoqramı iş başında, 30 saniyəlik, səsli" width="800"></a>
 </p>
 
-<!-- from 6485946b76ad -->
+<!-- from 521fa9a0e052 -->
 ## Sürətli başlanğıc
 
-**[Demonu sınayın](https://docs.bragnan.com/demo/)** əvvəlcə brauzerinizdə: real interfeys, uydurma məlumatlarla; heç nə quraşdırmaq lazım deyil.
+**Əvvəlcə [demonu sınayın](https://docs.bragnan.com/demo/)** brauzerinizdə: uydurma məlumatlarla real interfeys, heç nə quraşdırmaq lazım deyil.
 
-**Server işlətmək istəmirsiniz?** [Bragnan Cloud](https://www.bragnan.com) məhz bu açıq mənbəli proqram təminatının idarə olunan hostinqidir: sizin üçün quraşdırılır, yenilənir və ehtiyat nüsxəsi çıxarılır. Öz serverinizdə yerləşdirmə pulsuz və tam qalır; bu repozitoriyada heç nə hostinq xidmətindən asılı deyil.
+**Server işlətmək istəmirsiniz?** [Bragnan Cloud](https://www.bragnan.com) bu eyni açıq mənbəli proqram təminatının idarə olunan hostinqidir: sizin üçün quraşdırılır, yenilənir və ehtiyat nüsxəsi çıxarılır. Özünüz hostinq etmək pulsuz və tam olaraq qalır; bu repozitoriyada heç nə hostinq xidmətindən asılı deyil.
 
-**Bir əmrlə sınayın:** istənilən maşında Docker ilə PostgreSQL, API, worker və veb tətbiqi bir konteynerdə, hər şey bir volume-dadır.
-
-```sh
-docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
-docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
-```
-
-Sonra `http://localhost:3000` ünvanını açın. [Hər şey bir konteynerdə](docs/operations/all-in-one.md) bölməsinə baxın.
-
-**Öz kompüterinizdə**, server kirayələmədən və əmr yazmadan: [kompüterlər üçün tətbiq](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) onu quraşdırır. Və ya əl ilə: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) və ya [Linux](docs/operations/install-linux.md).
+**Öz kompüterinizdə**, server kirayələmədən və heç bir əmr yazmadan: [kompüterlər üçün tətbiq](docs/guide/desktop.md#install-bragnan-itself-on-this-computer) onu quraşdırır. Və ya əl ilə: [Windows](docs/operations/install-windows.md), [Mac](docs/operations/install-mac.md) və ya [Linux](docs/operations/install-linux.md).
 
 **Serverdə, öz domeniniz və HTTPS ilə:**
 
@@ -102,21 +93,30 @@ Eyni quraşdırıcı, birbaşa GitHub-dakı ən son buraxılışdan:
 curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
 ```
 
-get.bragnan.com yalnız həmin fayla yönləndirir, quraşdırıcı isə hər halda özünü buraxılışın `SHA256SUMS` faylı ilə yoxlayır.
+get.bragnan.com yalnız həmin fayla yönləndirir və quraşdırıcı hər halda özünü buraxılışın `SHA256SUMS` faylı ilə yoxlayır.
 </details>
 
-Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraşdırmağı təklif edir, orada artıq işləyənlərin yanında quraşdırır, sertifikat alır, ilk administratoru yaradır və sonunda açılacaq ünvanı göstərir. İşlətməzdən əvvəl yoxlamaq istəyirsiniz? [Quraşdırma təlimatı](https://docs.bragnan.com/operations/install) əvvəlcə skripti və onun imzasını necə yoxlamağı, həmçinin bütün seçimləri göstərir (`check` yalnız baxır; `--dry-run` nə edəcəyini göstərir).
+Quraşdırıcı domeni soruşur, maşını yoxlayır, Docker yoxdursa onu quraşdırmağı təklif edir, orada artıq işləyənlərin yanında quraşdırır, sertifikat alır, ilk administratoru yaradır və sonda açılacaq ünvanı göstərir. İşlətməzdən əvvəl yoxlamaq istəyirsiniz? [Quraşdırma təlimatı](https://docs.bragnan.com/operations/install) skripti və onun imzasını əvvəlcə necə yoxlamağı, həmçinin bütün seçimləri göstərir (`check` yalnız baxır; `--dry-run` nə edəcəyini göstərir).
+
+**Bir konteynerdə**, artıq Docker və ya Podman istifadə edirsinizsə, onu sınamaq və ya öz proksinizin arxasında işlətmək üçün: PostgreSQL, API, worker və veb tətbiq bir konteynerdə, hər şey bir həcmdə.
+
+```sh
+docker run -d --name bragnan --restart unless-stopped -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Sonra `http://localhost:3000` ünvanını açın. Podman ilə nəyin dəyişdiyini izah edən [Hər şey bir konteynerdə](docs/operations/all-in-one.md) bölməsinə baxın.
 
 | | Bir konteyner | Quraşdırıcı |
 |---|---|---|
-| Tələb olunur | istənilən konteyner mühərriki | Linux, Compose ilə Docker (təklif olunur) |
-| HTTPS | sizin proksiniz və ya platformanız | Caddy və ya sizin proksiniz |
-| Kod sandbox-u, brauzer, səs | yox | var |
-| Xidmətlərin bir-bir sərtləşdirilməsi | yox | var |
+| Tələblər | istənilən konteyner mühərriki | Linux, Docker (Compose ilə) (təklif olunur) |
+| HTTPS | sizin proksiniz və ya platforma | Caddy və ya sizin proksiniz |
+| Kod sandbox-u, brauzer, səs | xeyr | bəli |
+| Xidmətlər bir-bir təhlükəsizləşdirilir | xeyr | bəli |
 
 **Coolify**, **Dokploy** və **OpenShip** üçün şablonlar [`deploy/platforms`](deploy/platforms) qovluğundadır: [platformalar təlimatına](docs/operations/platforms.md) baxın.
 
-İstirahət vəziyyətində dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; istirahətdə və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
+Sakit vəziyyətdə dörd xidmət birlikdə təxminən 150 MiB yaddaş istifadə edir; sakit vəziyyətdə və yük altında ölçmələr üçün [Resurs istifadəsi](docs/operations/resources.md) bölməsinə baxın.
 
 <!-- from a79f434873e9 -->
 ## Başqa bir köməkçidən köçmə
