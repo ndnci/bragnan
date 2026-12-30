@@ -8157,6 +8157,122 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+/** An API that acts with somebody's account: they accept an app of theirs on its own page, then it gives a token. */
+async function fakeAccountApi(app: { id: string; secret: string }) {
+  const seen = { asked: null as URLSearchParams | null, tokens: 0, posts: 0 };
+  const token = "account-token-0123456789";
+  const server = createServer((req, res) => {
+    const url = new URL(req.url ?? "/", "http://service.invalid");
+    const json = (status: number, body: unknown) =>
+      res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body));
+    if (url.pathname === "/authorize") {
+      seen.asked = url.searchParams;
+      const back = new URL(url.searchParams.get("redirect_uri") ?? "");
+      back.searchParams.set("code", "one-code");
+      back.searchParams.set("state", url.searchParams.get("state") ?? "");
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      const href = back.toString().replaceAll("&", "&amp;");
+      return res.end(
+        `<!doctype html><html lang="en"><title>Chirps</title><main><h1>Chirps</h1><a href="${href}">Authorize the app</a></main></html>`,
+      );
+    }
+    if (url.pathname === "/token") {
+      const named = Buffer.from(`${app.id}:${app.secret}`).toString("base64");
+      if (req.headers.authorization !== `Basic ${named}`) return json(401, { error: "invalid_client" });
+      seen.tokens++;
+      return json(200, {
+        access_token: token,
+        token_type: "bearer",
+        expires_in: 7200,
+        refresh_token: "again",
+      });
+    }
+    if (req.headers.authorization !== `Bearer ${token}`) return json(401, { error: "sign in first" });
+    if (req.method === "POST") seen.posts++;
+    return json(200, { username: "ada" });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  return { origin: `http://127.0.0.1:${port}`, seen, close: () => server.close() };
+}
+
+test("apis: one that wants an account is signed in to on the page of its service", async () => {
+  test.setTimeout(90_000);
+  const app = { id: "garden-app", secret: "app-secret-0123456789" };
+  const api = await fakeAccountApi(app);
+  buckets.push(api);
+  const allowed = await page.request.put("/api/v1/admin/settings/private_apis", {
+    headers: { "x-csrf-token": await csrfToken() },
+    data: { values: { value: api.origin } },
+  });
+  expect(allowed.status(), await allowed.text()).toBe(200);
+  await openAccount("My Bragnan");
+  await openSection(page, "APIs");
+  const region = page
+    .getByRole("dialog", { name: "My Bragnan" })
+    .getByRole("region", { name: "APIs", exact: true });
+  await region.getByRole("button", { name: "Connect an API" }).click();
+  const add = page.getByRole("dialog", { name: "Connect an API" });
+  // One that comes ready says where to register an app, and what address to give it.
+  await add.getByRole("combobox", { name: "Service" }).click();
+  await page.getByRole("textbox", { name: "Search this list" }).fill("X");
+  // One letter, which other names have too.
+  await page.getByRole("option", { name: /^X\b/ }).click();
+  await expect(add.getByRole("link", { name: "Register an app at X" })).toBeVisible();
+  await expect(add).toContainText("/api/v1/oauth/callback");
+  await page.screenshot({ path: "e2e/.results/apis-account-service.png" });
+
+  await pick(add.getByRole("combobox", { name: "Service" }), "Another API");
+  await add.getByRole("textbox", { name: /^Address of the API/ }).fill(`${api.origin}/v1`);
+  await pick(add.getByRole("combobox", { name: "How the key is sent" }), "Your account there (OAuth 2)");
+  await add.getByRole("textbox", { name: /^Address of the sign-in page/ }).fill(`${api.origin}/authorize`);
+  await add.getByRole("textbox", { name: /^Address that gives tokens/ }).fill(`${api.origin}/token`);
+  await add.getByRole("textbox", { name: /^Scopes/ }).fill("read write offline.access");
+  await add.getByRole("textbox", { name: "Client ID" }).fill(app.id);
+  await add.getByLabel("Client secret", { exact: true }).fill(app.secret);
+  await add.getByRole("textbox", { name: /^Name/ }).fill("Chirps");
+  await page.screenshot({ path: "e2e/.results/apis-account.png" });
+  await add.getByRole("button", { name: "Save and sign in" }).click();
+
+  // The page of the service; the person leaves it, and nothing is lost.
+  await expect(page.getByRole("heading", { name: "Chirps" })).toBeVisible();
+  expect(api.seen.asked?.get("client_id")).toBe(app.id);
+  expect(api.seen.asked?.get("scope")).toBe("read write offline.access");
+  expect(api.seen.asked?.get("code_challenge_method")).toBe("S256");
+  await page.goto("/account/apis");
+  const row = region.getByRole("listitem").filter({ hasText: "Chirps" }).first();
+  await expect(row).toContainText("Waiting for sign-in");
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/apis-account-waits.png" });
+  await row.getByRole("button", { name: "Sign in to Chirps" }).click();
+  await page.getByRole("link", { name: "Authorize the app" }).click();
+
+  await expect(page.getByText("Signed in. The connection is ready.")).toBeVisible({ timeout: 30_000 });
+  await expect(row).toContainText("Working");
+  expect(api.seen.tokens).toBe(1);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await send('Who am I there? [[tool:api_read {"api":"chirps","path":"/me"}]]');
+  await did("Chirps: GET /me (200).");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // Among the accounts too; removed with the API.
+  await openAccount("My Bragnan");
+  await openSection(page, "Connected accounts");
+  const accounts = page.getByRole("list", { name: "Connected accounts" });
+  await expect(accounts.getByRole("listitem").filter({ hasText: "used by Chirps" })).toContainText(
+    "Connected",
+  );
+  await openSection(page, "APIs");
+  await region.getByRole("button", { name: "Remove Chirps" }).click();
+  await confirmWith("Remove Chirps");
+  await expect(region).toContainText("No API connected yet.");
+  await openSection(page, "Connected accounts");
+  await expect(page.getByRole("dialog").getByText("No connected accounts.", { exact: false })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("oauth: an MCP server that asks for a sign-in is connected in the browser, then disconnected", async () => {
   const address = `http://127.0.0.1:${process.env.MCP_OAUTH_PORT ?? "18092"}/mcp`;
   await openAccount("My Bragnan");
