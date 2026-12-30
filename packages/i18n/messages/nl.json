@@ -10015,7 +10015,7 @@
       "connected": "Ingelogd. De verbinding is gereed.",
       "failed": "Het inloggen kon niet worden voltooid. Probeer het opnieuw.",
       "denied": "Het inloggen is geannuleerd.",
-      "expired": "Deze aanmelding is verlopen of is al gebruikt. Begin opnieuw.",
+      "expired": "Deze aanmelding is verlopen, is al gebruikt of is niet op een scherm van Bragnan begonnen. Begin opnieuw op het scherm waar je de dienst verbindt, niet via een link in een gesprek.",
       "missing_scopes": "Sommige machtigingen zijn niet verleend. Log opnieuw in en sta elke gevraagde machtiging toe.",
       "not_configured": "Inloggen met deze provider is niet ingesteld op deze instantie.",
       "unreachable": "De service kon niet worden bereikt. Probeer het later opnieuw.",

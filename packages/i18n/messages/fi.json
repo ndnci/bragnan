@@ -10015,7 +10015,7 @@
       "connected": "Kirjauduttu sisään. Yhteys on valmis.",
       "failed": "Sisäänkirjautumista ei voitu suorittaa loppuun. Yritä uudelleen.",
       "denied": "Sisäänkirjautuminen peruutettiin.",
-      "expired": "Tämä sisäänkirjautuminen on vanhentunut tai sitä on jo käytetty. Aloita uudelleen.",
+      "expired": "Tämä sisäänkirjautuminen on vanhentunut, sitä on jo käytetty tai sitä ei aloitettu Bragnanin näkymästä. Aloita uudelleen näkymästä, jossa yhdistät palvelun, älä keskustelun linkistä.",
       "missing_scopes": "Joitakin käyttöoikeuksia ei myönnetty. Kirjaudu uudelleen sisään ja salli kaikki pyydetyt käyttöoikeudet.",
       "not_configured": "Sisäänkirjautumista tällä palveluntarjoajalla ei ole määritetty tässä instanssissa.",
       "unreachable": "Palveluun ei saatu yhteyttä. Yritä myöhemmin uudelleen.",

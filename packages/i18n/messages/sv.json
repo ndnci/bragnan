@@ -10015,7 +10015,7 @@
       "connected": "Inloggad. Anslutningen är redo.",
       "failed": "Inloggningen kunde inte slutföras. Försök igen.",
       "denied": "Inloggningen avbröts.",
-      "expired": "Denna inloggning har löpt ut eller använts redan. Börja om.",
+      "expired": "Den här inloggningen har löpt ut, har redan använts eller började inte på en skärm i Bragnan. Börja om från skärmen där du ansluter tjänsten, inte från en länk i en konversation.",
       "missing_scopes": "Vissa behörigheter beviljades inte. Logga in igen och godkänn alla begärda behörigheter.",
       "not_configured": "Inloggning med denna leverantör är inte konfigurerad på denna instans.",
       "unreachable": "Tjänsten kunde inte nås. Försök igen senare.",

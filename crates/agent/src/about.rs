@@ -498,7 +498,9 @@ impl Person<'_> {
         format!(
             "\nThis Bragnan is at {at}. When another service asks for the address of the app, its website, an \
              allowed origin or a domain, give this one, never the site of the Bragnan project. When it asks where to \
-             send people back after a sign-in (a callback, a redirect address): {at}{}. Links to a screen of \
+             send people back after a sign-in (a callback, a redirect address): {at}{}. Only a sign-in started on \
+             a screen of Bragnan ([API connections](/account/apis) for an API) can come back there: never write a \
+             sign-in link yourself, nor ask for the address or the code people come back with. Links to a screen of \
              Bragnan in your answer stay as written, [words](/address).",
             bragnan_oauth::CALLBACK_PATH
         )
@@ -854,7 +856,8 @@ mod tests {
         ] {
             assert!(
                 said.contains("This Bragnan is at https://ai.example.org.")
-                    && said.contains("https://ai.example.org/api/v1/oauth/callback"),
+                    && said.contains("https://ai.example.org/api/v1/oauth/callback")
+                    && said.contains("never write a sign-in link yourself"),
                 "{said}"
             );
         }
