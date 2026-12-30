@@ -10007,7 +10007,7 @@
       "connected": "Daxil oldunuz. Əlaqə hazırdır.",
       "failed": "Giriş tamamlanmadı. Yenidən cəhd edin.",
       "denied": "Giriş ləğv edildi.",
-      "expired": "Bu girişin vaxtı bitdi və ya artıq istifadə olunub. Yenidən başlayın.",
+      "expired": "Bu girişin vaxtı bitib, artıq istifadə olunub və ya Bragnan ekranlarından başlamayıb. Söhbətdəki keçiddən deyil, xidməti qoşduğunuz ekrandan yenidən başlayın.",
       "missing_scopes": "Bəzi icazələr verilmədi. Yenidən daxil olun və tələb olunan bütün icazələrə icazə verin.",
       "not_configured": "Bu provayder ilə giriş bu nüsxədə qurulmayıb.",
       "unreachable": "Xidmətə çatmaq mümkün olmadı. Daha sonra yenidən cəhd edin.",

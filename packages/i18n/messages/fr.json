@@ -10007,7 +10007,7 @@
       "connected": "Connecté. La connexion est prête.",
       "failed": "La connexion n’a pas pu aboutir. Réessayez.",
       "denied": "La connexion a été annulée.",
-      "expired": "Cette connexion a expiré ou a déjà servi. Recommencez.",
+      "expired": "Cette connexion a expiré, a déjà servi ou n’a pas commencé sur un écran de Bragnan. Recommencez depuis l’écran où vous connectez le service, pas depuis un lien dans une conversation.",
       "missing_scopes": "Certaines autorisations n’ont pas été accordées. Reconnectez-vous et acceptez toutes les autorisations demandées.",
       "not_configured": "La connexion avec ce fournisseur n’est pas configurée sur cette instance.",
       "unreachable": "Le service est injoignable. Réessayez plus tard.",

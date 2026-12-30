@@ -10007,7 +10007,7 @@
       "connected": "Oturum açıldı. Bağlantı hazır.",
       "failed": "Oturum açma tamamlanamadı. Tekrar deneyin.",
       "denied": "Oturum açma iptal edildi.",
-      "expired": "Bu oturum açma süresi doldu veya zaten kullanıldı. Yeniden başlayın.",
+      "expired": "Bu oturum açma işleminin süresi doldu, zaten kullanıldı veya bir Bragnan ekranından başlatılmadı. Sohbetteki bir bağlantıdan değil, hizmeti bağladığınız ekrandan yeniden başlayın.",
       "missing_scopes": "Bazı izinler verilmedi. Tekrar oturum açın ve istenen tüm izinlere izin verin.",
       "not_configured": "Bu sağlayıcı ile oturum açma bu sunucuda yapılandırılmamış.",
       "unreachable": "Hizmete ulaşılamadı. Daha sonra tekrar deneyin.",

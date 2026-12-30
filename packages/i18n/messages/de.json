@@ -10007,7 +10007,7 @@
       "connected": "Angemeldet. Die Verbindung ist bereit.",
       "failed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuche es erneut.",
       "denied": "Die Anmeldung wurde abgebrochen.",
-      "expired": "Diese Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginne neu.",
+      "expired": "Diese Anmeldung ist abgelaufen, wurde bereits verwendet oder wurde nicht in Bragnan selbst gestartet. Beginne neu auf der Seite, auf der du den Dienst verbindest, nicht über einen Link in einer Unterhaltung.",
       "missing_scopes": "Einige Berechtigungen wurden nicht erteilt. Melde dich erneut an und erlaube alle angefragten Berechtigungen.",
       "not_configured": "Die Anmeldung bei diesem Anbieter ist auf dieser Instanz nicht eingerichtet.",
       "unreachable": "Der Dienst war nicht erreichbar. Versuche es später erneut.",
