@@ -31,6 +31,7 @@ export const menu = (adrs: Item[]): Item[] => [
       page("On Coolify, Dokploy, OpenShip", "/operations/platforms"),
       page("All in one container", "/operations/all-in-one"),
       page("Docker Compose", "/operations/docker-compose"),
+      page("Podman", "/operations/podman"),
       page("Updates", "/operations/updates"),
       page("The manager", "/operations/manager"),
       page("Domains", "/operations/domains"),

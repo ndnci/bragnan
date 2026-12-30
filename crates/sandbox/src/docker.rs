@@ -1,5 +1,10 @@
 //! A minimal Docker Engine API client over the Unix socket: only what the runner needs. Used by
 //! the controller only; the core and the agent never reach the engine.
+//!
+//! Podman speaks the same language at its own socket, except in three places where it says yes and does
+//! something else (ADR-0261, measured with 5.4): it **ignores the runtime a container asks for**, lists runtimes that
+//! are not installed, and leaves the host an address on a network without a gateway. Each is asked in its own way here,
+//! and a container that did not get the runtime it was to run under is removed before it starts.
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -47,7 +52,12 @@ pub struct Docker {
     guarded: bool,
     /// How long an answer is waited for.
     patience: Duration,
+    /// Whether it is Podman, asked once.
+    podman: Arc<tokio::sync::OnceCell<bool>>,
 }
+
+/// The version of Podman's own API that every Podman since 4.0 answers to.
+const LIBPOD: &str = "/v4.0.0/libpod";
 
 impl Docker {
     pub fn new(socket: impl Into<PathBuf>) -> Self {
@@ -56,7 +66,22 @@ impl Docker {
             gate: Arc::default(),
             guarded: true,
             patience: CALL_TIMEOUT,
+            podman: Arc::default(),
         }
+    }
+
+    /// Whether this engine is Podman. One that does not say what it is made of is not.
+    pub async fn is_podman(&self) -> Result<bool, DockerError> {
+        self.podman
+            .get_or_try_init(|| async {
+                match self.call(Method::GET, "/version", None).await {
+                    Ok(v) => Ok(made_of_podman(&v)),
+                    Err(DockerError::Refused { .. }) => Ok(false),
+                    Err(e) => Err(e),
+                }
+            })
+            .await
+            .copied()
     }
 
     /// The same engine, given less time to answer, for tests.
@@ -183,9 +208,13 @@ impl Docker {
         }
     }
 
-    /// Whether the engine offers the gVisor runtime.
+    /// Whether containers can run under this runtime. Podman lists every runtime its configuration names, installed or
+    /// not, and gives all its containers the one its service was started with: only that one counts.
     pub async fn has_runtime(&self, name: &str) -> Result<bool, DockerError> {
         let info = self.call(Method::GET, "/info", None).await?;
+        if self.is_podman().await? {
+            return Ok(info["DefaultRuntime"] == name);
+        }
         Ok(info["Runtimes"].get(name).is_some())
     }
 
@@ -345,9 +374,11 @@ impl Docker {
             .into_iter()
             .flatten()
             .filter(|i| {
-                !i["RepoTags"]
-                    .as_array()
-                    .is_some_and(|tags| tags.iter().any(|t| t == kept))
+                !i["RepoTags"].as_array().is_some_and(|tags| {
+                    tags.iter()
+                        .filter_map(Value::as_str)
+                        .any(|t| short(t) == short(kept))
+                })
             })
             .filter_map(|i| i["Id"].as_str().map(str::to_owned))
             .collect())
@@ -369,7 +400,40 @@ impl Docker {
                     tokio::spawn(self.clone().remove_late(name.to_owned()));
                 }
             })?;
-        v["Id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol)
+        let id = v["Id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol)?;
+        if let Some(asked) = spec["HostConfig"]["Runtime"].as_str()
+            && let Err(e) = self.runs_under(&id, asked).await
+        {
+            let _ = self.remove(&id).await;
+            self.heard(Some(&e));
+            return Err(e);
+        }
+        Ok(id)
+    }
+
+    /// Podman takes a runtime it was asked for without a word and uses its own. Without this, a program would run on
+    /// the host's kernel while everybody is told it runs under gVisor.
+    async fn runs_under(&self, id: &str, asked: &str) -> Result<(), DockerError> {
+        if !self.is_podman().await? {
+            return Ok(());
+        }
+        let v = self
+            .call(
+                Method::GET,
+                &format!("{LIBPOD}/containers/{}/json", encode(id)),
+                None,
+            )
+            .await?;
+        let given = v["OCIRuntime"].as_str().unwrap_or("another runtime");
+        if given == asked {
+            return Ok(());
+        }
+        Err(DockerError::Refused {
+            status: 500,
+            message: format!(
+                "Podman gives its containers {given}, not {asked}: this needs its own Podman service"
+            ),
+        })
     }
 
     /// An engine too slow to answer may still create the container, whose ID nobody knows: it is
@@ -552,6 +616,22 @@ impl Docker {
         gateway: bool,
     ) -> Result<String, DockerError> {
         self.pass().await?;
+        if !gateway && self.is_podman().await? {
+            // Podman does not know the option below, and gives the host an address on the network, where programs would
+            // reach its services. Only a network of its own kind, without names, has none.
+            let body = serde_json::json!({
+                "name": name,
+                "driver": "bridge",
+                "internal": true,
+                "ipv6_enabled": false,
+                "dns_enabled": false,
+                "labels": labels,
+            });
+            let v = self
+                .call(Method::POST, &format!("{LIBPOD}/networks/create"), Some(&body))
+                .await?;
+            return v["id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol);
+        }
         let mut body = serde_json::json!({
             "Name": name,
             "Driver": "bridge",
@@ -617,6 +697,22 @@ impl Docker {
             })
             .unwrap_or_default())
     }
+}
+
+fn made_of_podman(version: &Value) -> bool {
+    version["Components"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .any(|c| c["Name"].as_str().is_some_and(|n| n.contains("Podman")))
+}
+
+/// An image's name without the registry an engine writes before one that was given none.
+fn short(image: &str) -> &str {
+    ["docker.io/library/", "docker.io/", "localhost/"]
+        .iter()
+        .find_map(|p| image.strip_prefix(p))
+        .unwrap_or(image)
 }
 
 /// How much of a pull's progress stream is kept: its last lines, where a failure shows.
@@ -736,6 +832,23 @@ mod tests {
         assert_eq!(pull_error(failed).as_deref(), Some("no space left"));
         // A tail cut in the middle of a line still finds the last complete one.
         assert_eq!(pull_error(&failed[5..]).as_deref(), Some("no space left"));
+    }
+
+    #[test]
+    fn podman_is_known_by_what_it_is_made_of() {
+        let podman =
+            json!({ "Version": "5.4.2", "Components": [{ "Name": "Podman Engine" }, { "Name": "Conmon" }] });
+        let docker =
+            json!({ "Version": "29.1", "Components": [{ "Name": "Engine" }, { "Name": "containerd" }] });
+        assert!(made_of_podman(&podman));
+        assert!(!made_of_podman(&docker) && !made_of_podman(&Value::Null));
+    }
+
+    #[test]
+    fn an_image_keeps_its_name_whatever_the_engine_writes_before_it() {
+        assert_eq!(short("docker.io/library/bragnan-x:dev"), "bragnan-x:dev");
+        assert_eq!(short("localhost/bragnan-x:dev"), "bragnan-x:dev");
+        assert_eq!(short("ghcr.io/example/x:1"), "ghcr.io/example/x:1");
     }
 
     #[test]

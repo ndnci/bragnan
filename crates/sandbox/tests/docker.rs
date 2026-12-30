@@ -129,8 +129,11 @@ async fn untrusted_code_runs_locked_down_and_leaves_nothing_behind() {
         ),
     )
     .await;
-    let forked: u32 = out.stdout.trim().parse().unwrap_or_else(|_| panic!("{out:?}"));
-    assert!(forked < 200, "{forked} processes");
+    // gVisor counts its own threads: it ends with the program instead of refusing it a process.
+    if out.outcome != Outcome::Killed {
+        let forked: u32 = out.stdout.trim().parse().unwrap_or_else(|_| panic!("{out:?}"));
+        assert!(forked < 200, "{forked} processes");
+    }
     let out = run(&c, req(Language::Bash, "echo still fine")).await;
     assert_eq!(out.stdout, "still fine\n");
 
