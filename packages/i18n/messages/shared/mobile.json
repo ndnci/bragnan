@@ -1086,9 +1086,13 @@
           "name": "Folders kept up to date",
           "about": "In Memory, each person can choose folders of their drives. Their documents are read into that person's memory, then read again when they change, and forgotten when they leave the folder. Nothing is read until somebody chooses a folder."
         },
+        "memory_reread": {
+          "name": "Reading the day again",
+          "about": "At night, Bragnan reads again what each person wrote to it during the day, and remembers what it had missed. Each person sees what was found, takes it back, asks to be asked first, or turns this off. Private conversations are never read. A few short requests to the light model, or to the main one, that count in their spending limits."
+        },
         "memory_tidy": {
           "name": "Tidying the memory",
-          "about": "Once a week, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. A short request to the person's model, that counts in their spending limits."
+          "about": "At night, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. A short request to the person's model, that counts in their spending limits."
         },
         "contacts": {
           "name": "Contacts",
@@ -3430,6 +3434,10 @@
         "kept_folders": {
           "name": "Dossiers tenus à jour",
           "about": "Dans la Mémoire, chaque personne peut choisir des dossiers de ses stockages en ligne. Ses documents sont lus dans la mémoire de cette personne, puis relus lorsqu’ils changent, et oubliés lorsqu’elle quitte le dossier. Rien n’est lu tant que quelqu’un n’a pas choisi un dossier."
+        },
+        "memory_reread": {
+          "name": "Relire la journée",
+          "about": "Le soir, Bragnan relit ce que chaque personne lui a écrit pendant la journée, et mémorise ce qu’il avait manqué. Chaque personne voit ce qui a été trouvé, le reprend, demande à être consultée d’abord, ou désactive cette fonction. Les conversations privées ne sont jamais lues. Quelques courtes demandes au modèle léger, ou au modèle principal, qui comptent dans leurs limites de dépenses."
         },
         "memory_tidy": {
           "name": "Ranger la mémoire",
@@ -5776,6 +5784,10 @@
           "name": "Carpetas mantenidas actualizadas",
           "about": "En Memoria, cada persona puede elegir carpetas de sus unidades. Sus documentos se leen en la memoria de esa persona, luego se vuelven a leer cuando cambian y se olvidan cuando abandonan la carpeta. No se lee nada hasta que alguien elige una carpeta."
         },
+        "memory_reread": {
+          "name": "Volver a leer el día",
+          "about": "Por la noche, Bragnan vuelve a leer lo que cada persona le escribió durante el día y recuerda lo que se le había pasado. Cada persona ve lo que se encontró, lo recupera, pide que se le pregunte primero o desactiva esto. Las conversaciones privadas nunca se leen. Unas pocas solicitudes breves al modelo ligero, o al principal, que cuentan en sus límites de gasto."
+        },
         "memory_tidy": {
           "name": "Ordenar la memoria",
           "about": "Una vez a la semana, Bragnan revisa la memoria de cada persona: lo que dice lo mismo dos veces, lo que se contradice, lo que ya pasó. Propone y cada persona responde, o deja que junte por sí mismo lo que dice lo mismo. Una breve solicitud al modelo de la persona, que cuenta en sus límites de gasto."
@@ -8120,6 +8132,10 @@
         "kept_folders": {
           "name": "Cartelle mantenute aggiornate",
           "about": "In Memoria, ogni persona può scegliere cartelle dei propri archivi online. I loro documenti vengono letti nella memoria di quella persona, poi riletti quando cambiano e dimenticati quando escono dalla cartella. Niente viene letto finché qualcuno non sceglie una cartella."
+        },
+        "memory_reread": {
+          "name": "Rileggere la giornata",
+          "about": "Di notte, Bragnan rilegge quello che ciascuna persona gli ha scritto durante il giorno e ricorda ciò che gli era sfuggito. Ciascuna persona vede ciò che è stato trovato, lo ritira, chiede di essere interpellata prima o disattiva questa funzione. Le conversazioni private non vengono mai lette. Alcune brevi richieste al modello leggero, o a quello principale, che rientrano nei limiti di spesa di ciascuno."
         },
         "memory_tidy": {
           "name": "Riordinare la memoria",
@@ -10466,6 +10482,10 @@
           "name": "Aktuell gehaltene Ordner",
           "about": "Im Gedächtnis kann jede Person Ordner ihrer Online-Speicher auswählen. Ihre Dokumente werden in das Gedächtnis dieser Person eingelesen, dann erneut gelesen, wenn sie sich ändern, und vergessen, wenn sie den Ordner verlassen. Es wird nichts gelesen, bis jemand einen Ordner auswählt."
         },
+        "memory_reread": {
+          "name": "Den Tag erneut lesen",
+          "about": "Nachts liest Bragnan erneut, was jede Person ihm tagsüber geschrieben hat, und erinnert sich an das, was es verpasst hatte. Jede Person sieht, was gefunden wurde, nimmt es zurück, bittet darum, zuerst gefragt zu werden, oder schaltet dies aus. Private Unterhaltungen werden nie gelesen. Ein paar kurze Anfragen an das leichte Modell oder an das Hauptmodell, die in ihren Ausgabenlimits zählen."
+        },
         "memory_tidy": {
           "name": "Erinnerungen aufräumen",
           "about": "Einmal pro Woche durchsucht Bragnan das Gedächtnis jeder Person: was zweimal dasselbe sagt, was sich widerspricht, was vorbei ist. Es macht Vorschläge, und jede Person antwortet oder lässt es von selbst zusammenlegen, was dasselbe sagt. Eine kurze Anfrage an das Modell der Person, die in deren Ausgabenlimits zählt."
@@ -12810,6 +12830,10 @@
         "kept_folders": {
           "name": "Up-to-date gehouden mappen",
           "about": "In Geheugen kan elke persoon mappen van hun online opslag kiezen. Hun documenten worden in het geheugen van die persoon gelezen, vervolgens opnieuw gelezen wanneer ze veranderen, en vergeten wanneer ze de map verlaten. Er wordt niets gelezen totdat iemand een map kiest."
+        },
+        "memory_reread": {
+          "name": "De dag opnieuw lezen",
+          "about": "'s Nachts leest Bragnan opnieuw wat elke persoon overdag aan het schreef en onthoudt wat het had gemist. Elke persoon ziet wat er gevonden is, neemt het terug, vraagt om eerst gevraagd te worden of schakelt dit uit. Privégesprekken worden nooit gelezen. Een paar korte verzoeken aan het lichte model, of aan het hoofdmodel, die meetellen in hun uitgavelimieten."
         },
         "memory_tidy": {
           "name": "Herinnering opruimen",
@@ -15156,6 +15180,10 @@
           "name": "Pastas mantidas atualizadas",
           "about": "Na Memória, cada pessoa pode escolher pastas das suas unidades. Os seus documentos são lidos na memória dessa pessoa, depois lidos novamente quando mudam, e esquecidos quando saem da pasta. Nada é lido até que alguém escolha uma pasta."
         },
+        "memory_reread": {
+          "name": "Reler o dia",
+          "about": "À noite, Bragnan relê o que cada pessoa lhe escreveu durante o dia e recorda o que tinha perdido. Cada pessoa vê o que foi encontrado, retira-o, pede para lhe perguntarem primeiro ou desativa isto. Conversas privadas nunca são lidas. Alguns pedidos curtos ao modelo leve, ou ao principal, que contam nos seus limites de gastos."
+        },
         "memory_tidy": {
           "name": "Organização da memória",
           "about": "Uma vez por semana, Bragnan revisa a memória de cada pessoa: o que diz o mesmo duas vezes, o que se contradiz, o que já passou. Ele propõe, e cada pessoa responde, ou deixa que ele junte sozinho o que diz o mesmo. Um pedido curto ao modelo da pessoa, que conta nos seus limites de gastos."
@@ -17500,6 +17528,10 @@
         "kept_folders": {
           "name": "Mappar som hålls uppdaterade",
           "about": "I Minnet kan varje person välja mappar från sina enheter. Deras dokument läses in i personens minne, läses sedan om när de ändras och glöms bort när de lämnar mappen. Ingenting läses förrän någon väljer en mapp."
+        },
+        "memory_reread": {
+          "name": "Läser dagen igen",
+          "about": "På natten läser Bragnan igen det varje person skrev till den under dagen, och minns det den hade missat. Varje person ser vad som hittades, tar tillbaka det, ber att bli tillfrågad först eller stänger av detta. Privata konversationer läses aldrig. Några korta förfrågningar till lättviktsmodellen, eller till huvudmodellen, som räknas i varje persons utgiftsgränser."
         },
         "memory_tidy": {
           "name": "Städa minnet",
@@ -19846,6 +19878,10 @@
           "name": "Mapper holdt opdateret",
           "about": "I Memory kan hver person vælge mapper fra deres drev. Deres dokumenter læses ind i den pågældende persons hukommelse, læses igen, når de ændres, og glemmes, når de forlader mappen. Intet læses, før nogen vælger en mappe."
         },
+        "memory_reread": {
+          "name": "At læse dagen igen",
+          "about": "Om natten læser Bragnan igen det, hver person skrev til den i løbet af dagen, og husker det, den havde overset. Hver person ser, hvad der blev fundet, tager det tilbage, beder om at blive spurgt først eller slår dette fra. Private samtaler læses aldrig. Et par korte anmodninger til den lette model eller til hovedmodellen, som tæller med i deres forbrugsgrænser."
+        },
         "memory_tidy": {
           "name": "Rydder op i hukommelsen",
           "about": "En gang om ugen ser Bragnan over hver persons hukommelse: hvad der siger det samme to gange, hvad der modsiger sig selv, hvad der er forbi. Den foreslår, og hver person svarer eller lader den selv sætte sammen, hvad der siger det samme. En kort anmodning til personens model, der tæller med i deres forbrugsgrænser."
@@ -22190,6 +22226,10 @@
         "kept_folders": {
           "name": "Mapper som holdes oppdatert",
           "about": "I Minne kan hver person velge mapper fra sine nettlagringer. Dokumentene leses inn i personens minne, leses på nytt når de endres, og glemmes når de forlater mappen. Ingenting leses før noen velger en mappe."
+        },
+        "memory_reread": {
+          "name": "Lese dagen på nytt",
+          "about": "Om natten leser Bragnan på nytt det hver person skrev til den i løpet av dagen, og husker det den hadde gått glipp av. Hver person ser det som ble funnet, tar det tilbake, ber om å bli spurt først eller slår dette av. Private samtaler leses aldri. Noen få korte forespørsler til den lette modellen, eller til hovedmodellen, som teller i forbruksgrensene deres."
         },
         "memory_tidy": {
           "name": "Rydde i minnet",
@@ -24536,6 +24576,10 @@
           "name": "Ajan tasalla pidetyt kansiot",
           "about": "Muistissa jokainen henkilö voi valita kansioita omilta pilvitallennustiloiltaan. Hänen asiakirjansa luetaan kyseisen henkilön muistiin, luetaan uudelleen, kun ne muuttuvat, ja unohdetaan, kun hän poistuu kansiosta. Mitään ei lueta ennen kuin joku valitsee kansion."
         },
+        "memory_reread": {
+          "name": "Päivän lukeminen uudelleen",
+          "about": "Yöllä Bragnan lukee uudelleen, mitä kukin ihminen kirjoitti sille päivän aikana, ja muistaa sen, mitä se oli ohittanut. Jokainen näkee, mitä löytyi, ottaa sen takaisin, pyytää, että häneltä kysytään ensin, tai poistaa tämän käytöstä. Yksityisiä keskusteluja ei koskaan lueta. Muutamia lyhyitä pyyntöjä kevyelle mallille tai päämallille, jotka lasketaan heidän käyttörajoihinsa."
+        },
         "memory_tidy": {
           "name": "Muistin siivoaminen",
           "about": "Kerran viikossa Bragnan tarkistaa jokaisen henkilön muistin: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Se ehdottaa, ja jokainen henkilö vastaa tai antaa sen yhdistää itsekseen sen, mikä sanoo samaa. Lyhyt pyyntö henkilön mallille, joka lasketaan hänen käyttörajoihinsa."
@@ -26880,6 +26924,10 @@
         "kept_folders": {
           "name": "保持最新的文件夹",
           "about": "在记忆中，每个人可以选择其云盘的文件夹。他们的文档会被读入该人的记忆，当文档发生变化时会重新读取，当离开文件夹时会被遗忘。在有人选择文件夹之前，不会读取任何内容。"
+        },
+        "memory_reread": {
+          "name": "重读一天",
+          "about": "在夜间，Bragnan 会重新阅读每个人在白天写给它的内容，并记住它遗漏的信息。每个人都可以查看发现的内容、将其收回、要求先询问自己，或关闭此功能。私人对话永远不会被阅读。会向轻量模型或主模型发出少量简短请求，并计入各自的花费限额。"
         },
         "memory_tidy": {
           "name": "整理记忆",
@@ -29226,6 +29274,10 @@
           "name": "最新に保たれているフォルダ",
           "about": "メモリ内では、各人物が自分のオンラインストレージのフォルダを選択できます。その人物のドキュメントはメモリに読み込まれ、変更があると再読み込みされ、フォルダから離れると忘れられます。誰かがフォルダを選択するまでは何も読み込まれません。"
         },
+        "memory_reread": {
+          "name": "一日の読み直し",
+          "about": "夜になると、Bragnanは各人が日中に書いたことを読み直し、見落としていたものを記憶します。各人は見つかった内容を確認し、取り消したり、先に尋ねるよう設定したり、この機能をオフにしたりできます。プライベートな会話は決して読まれません。軽量モデルまたはメインモデルへの短いリクエストが数回発生し、利用上限に計上されます。"
+        },
         "memory_tidy": {
           "name": "記憶の整理",
           "about": "週に一度、Bragnanが各人の記憶を見直します：同じことを二度言っているもの、矛盾しているもの、終わったこと。提案を行い、各人が回答するか、同じことを言っているものを自動でまとめさせます。その人のモデルへの短いリクエストで、支出制限にカウントされます。"
@@ -31570,6 +31622,10 @@
         "kept_folders": {
           "name": "최신 상태로 유지되는 폴더",
           "about": "메모리에서 각 사람은 자신의 온라인 저장소 폴더를 선택할 수 있습니다. 해당 문서는 그 사람의 메모리로 읽혀지고, 변경될 때 다시 읽히며, 폴더를 떠나면 잊혀집니다. 누군가 폴더를 선택하기 전까지는 아무것도 읽히지 않습니다."
+        },
+        "memory_reread": {
+          "name": "하루 다시 읽기",
+          "about": "밤에 Bragnan은 각 사람이 낮 동안 Bragnan에게 쓴 것을 다시 읽고 놓친 것을 기억합니다. 각 사람은 찾은 내용을 보고, 되돌리거나, 먼저 물어보도록 요청하거나, 이 기능을 끌 수 있습니다. 비공개 대화는 절대 읽지 않습니다. 가벼운 모델이나 주 모델에 보내는 몇 번의 짧은 요청이며, 각 사람의 사용 한도에 포함됩니다."
         },
         "memory_tidy": {
           "name": "기억 정리",
@@ -33916,6 +33972,10 @@
           "name": "المجلدات المُحدَّثة",
           "about": "في الذاكرة، يمكن لكل شخص اختيار مجلدات من محركات الأقراص الخاصة به. تتم قراءة مستنداتهم في ذاكرة ذلك الشخص، ثم تُقرأ مرة أخرى عندما تتغير، وتُنسى عندما يغادرون المجلد. لا تتم قراءة أي شيء حتى يختار شخص ما مجلدًا."
         },
+        "memory_reread": {
+          "name": "قراءة اليوم مرة أخرى",
+          "about": "في الليل، يقرأ Bragnan مرة أخرى ما كتبه كل شخص له خلال النهار، ويتذكر ما فاته. يرى كل شخص ما وُجد، ويتراجع عنه، أو يطلب أن يُسأل أولًا، أو يوقف هذا. لا تُقرأ المحادثات الخاصة أبدًا. بضع طلبات قصيرة إلى النموذج الخفيف، أو إلى النموذج الرئيسي، تُحتسب في حدود إنفاقه."
+        },
         "memory_tidy": {
           "name": "ترتيب الذاكرة",
           "about": "مرة في الأسبوع، ينظر Bragnan في ذاكرة كل شخص: ما يقول نفس الشيء مرتين، ما يناقض نفسه، ما انتهى. يقترح، ويجيب كل شخص، أو يتركه يجمع بنفسه ما يقول نفس الشيء. طلب قصير لنموذج الشخص، يُحتسب ضمن حد إنفاقه."
@@ -36260,6 +36320,10 @@
         "kept_folders": {
           "name": "अद्यतित रखे गए फ़ोल्डर",
           "about": "मेमोरी में, प्रत्येक व्यक्ति अपने ड्राइव के फ़ोल्डर चुन सकता है। उनके दस्तावेज़ उस व्यक्ति की मेमोरी में पढ़े जाते हैं, फिर जब वे बदलते हैं तो फिर से पढ़े जाते हैं, और जब वे फ़ोल्डर छोड़ते हैं तो भूल जाते हैं। जब तक कोई व्यक्ति फ़ोल्डर नहीं चुनता, तब तक कुछ भी नहीं पढ़ा जाता।"
+        },
+        "memory_reread": {
+          "name": "दिन फिर से पढ़ना",
+          "about": "रात में, Bragnan प्रत्येक व्यक्ति ने दिन में उसे जो लिखा, उसे फिर से पढ़ता है, और जो उससे छूट गया था उसे मेमोरी में रखता है। प्रत्येक व्यक्ति देखता है कि क्या मिला, उसे वापस लेता है, पहले पूछे जाने का अनुरोध करता है, या इसे बंद कर देता है। निजी बातचीत कभी नहीं पढ़ी जाती। हल्के मॉडल या मुख्य मॉडल को कुछ छोटे अनुरोध, जो उनकी खर्च सीमाओं में गिने जाते हैं।"
         },
         "memory_tidy": {
           "name": "स्मृति को व्यवस्थित करना",
@@ -38606,6 +38670,10 @@
           "name": "Güncəlləşdirilən qovluqlar",
           "about": "Yaddaşda hər bir şəxs öz disklərinin qovluqlarını seçə bilər. Onların sənədləri həmin şəxsin yaddaşına oxunur, sonra dəyişdikdə yenidən oxunur və qovluqdan çıxdıqda unudulur. Kimsə qovluq seçənə qədər heç nə oxunmur."
         },
+        "memory_reread": {
+          "name": "Günü yenidən oxumaq",
+          "about": "Gecələr Bragnan hər bir şəxsin gün ərzində ona yazdıqlarını yenidən oxuyur və buraxdıqlarını yadda saxlayır. Hər bir şəxs tapılanı görür, geri alır, əvvəlcə soruşulmasını xahiş edir və ya bunu söndürür. Şəxsi söhbətlər heç vaxt oxunmur. Yüngül modelə və ya əsas modelə bir neçə qısa sorğu, xərcləmə limitlərində sayılır."
+        },
         "memory_tidy": {
           "name": "Yaddaşın səliqəyə salınması",
           "about": "Həftədə bir dəfə Bragnan hər kəsin yaddaşına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. O təklif edir və hər kəs cavab verir və ya eyni şeyi deyənləri öz-özünə birləşdirməyə icazə verir. Şəxsin modelinə qısa sorğu, onların xərcləmə limitlərinə daxil edilir."
@@ -40950,6 +41018,10 @@
         "kept_folders": {
           "name": "Արդիականացված թղթապանակներ",
           "about": "Հիշողության մեջ յուրաքանչյուր մարդ կարող է ընտրել իր սկավառակների թղթապանակները։ Նրանց փաստաթղթերը կարդացվում են այդ մարդու հիշողության մեջ, այնուհետև նորից կարդացվում են, երբ դրանք փոխվում են, և մոռացվում են, երբ նա դուրս է գալիս թղթապանակից։ Ոչինչ չի կարդացվում, քանի դեռ ինչ-որ մեկը չի ընտրել թղթապանակ։"
+        },
+        "memory_reread": {
+          "name": "Օրը նորից կարդալը",
+          "about": "Գիշերը Bragnan-ը նորից կարդում է այն, ինչ յուրաքանչյուր անձ գրել է նրան օրվա ընթացքում, և հիշում է այն, ինչ բաց է թողել։ Յուրաքանչյուր անձ տեսնում է գտնվածը, հետ է վերցնում այն, խնդրում է, որ նախ իրեն հարցնեն, կամ անջատում է սա։ Գաղտնի զրույցները երբեք չեն կարդացվում։ Մի քանի կարճ հարցումներ թեթև մոդելին կամ հիմնականին, որոնք հաշվվում են նրանց ծախսերի սահմանափակումներում։"
         },
         "memory_tidy": {
           "name": "Հիշողության մաքրում",
@@ -43296,6 +43368,10 @@
           "name": "განახლებული საქაღალდეები",
           "about": "მეხსიერებაში, თითოეულ ადამიანს შეუძლია აირჩიოს თავისი დისკების საქაღალდეები. მათი დოკუმენტები იკითხება იმ ადამიანის მეხსიერებაში, შემდეგ იკითხება ისევ, როდესაც ისინი იცვლება, და ივიწყება, როდესაც ისინი ტოვებენ საქაღალდეს. არაფერი იკითხება, სანამ ვინმე არ აირჩევს საქაღალდეს."
         },
+        "memory_reread": {
+          "name": "დღის ხელახლა წაკითხვა",
+          "about": "ღამით Bragnan კვლავ კითხულობს იმას, რაც თითოეულმა ადამიანმა დღის განმავლობაში მას დაუწერა, და ახსოვს ის, რაც გამოტოვა. თითოეული ადამიანი ხედავს ნაპოვნს, აბრუნებს უკან, ითხოვს, რომ ჯერ ჰკითხონ, ან თიშავს ამას. პირადი საუბრები არასოდეს იკითხება. რამდენიმე მოკლე მოთხოვნა მსუბუქი მოდელისადმი ან მთავარი მოდელისადმი, რომლებიც თითოეულის ხარჯვის ლიმიტებში ითვლება."
+        },
         "memory_tidy": {
           "name": "მეხსიერების მოწესრიგება",
           "about": "კვირაში ერთხელ, Bragnan გადაიხედავს თითოეული ადამიანის მეხსიერებას: რა იგივეს ამბობს ორჯერ, რა ეწინააღმდეგება საკუთარ თავს, რა დასრულებულია. ის წინადადებას აკეთებს, და თითოეული ადამიანი პასუხობს, ან უშვებს, რომ ის, რაც იგივეს ამბობს, თავისით შეაერთოს. მოკლე მოთხოვნა ადამიანის მოდელს, რომელიც ირიცხება მათ ხარჯვის ლიმიტებში."
@@ -45640,6 +45716,10 @@
         "kept_folders": {
           "name": "Güncel tutulan klasörler",
           "about": "Bellekte, her kişi çevrimiçi depolamalarından klasörler seçebilir. Belgeleri o kişinin belleğine okunur, değiştiklerinde tekrar okunur ve klasörden ayrıldıklarında unutulur. Birisi bir klasör seçene kadar hiçbir şey okunmaz."
+        },
+        "memory_reread": {
+          "name": "Günü yeniden okuma",
+          "about": "Geceleyin Bragnan, her kişinin gün içinde ona yazdıklarını yeniden okur ve kaçırdıklarını hatırlar. Her kişi bulunanları görür, geri alır, önce kendisine sorulmasını ister ya da bunu kapatır. Özel sohbetler asla okunmaz. Harcama limitlerine sayılan, hafif modele ya da ana modele birkaç kısa istek."
         },
         "memory_tidy": {
           "name": "Belleği düzenleme",
@@ -47986,6 +48066,10 @@
           "name": "Обновляемые папки",
           "about": "В Памяти каждый человек может выбирать папки на своих облачных хранилищах. Их документы считываются в память этого человека, затем считываются снова при изменении и забываются, когда он покидает папку. Ничего не считывается, пока кто-то не выберет папку."
         },
+        "memory_reread": {
+          "name": "Перечитывание дня",
+          "about": "Ночью Bragnan перечитывает то, что каждый человек написал ему в течение дня, и запоминает то, что пропустил. Каждый видит, что найдено, отменяет это, просит сначала спрашивать его или отключает эту функцию. Личные разговоры никогда не читаются. Несколько коротких запросов к лёгкой или основной модели, которые учитываются в их лимитах расходов."
+        },
         "memory_tidy": {
           "name": "Упорядочивание памяти",
           "about": "Раз в неделю Bragnan просматривает память каждого человека: что повторяется дважды, что противоречит себе, что устарело. Он предлагает, и каждый человек отвечает или позволяет автоматически объединить то, что совпадает. Короткий запрос к модели человека, который учитывается в его лимитах расходов."
@@ -50330,6 +50414,10 @@
         "kept_folders": {
           "name": "Синхронізовані папки",
           "about": "У Пам’яті кожна людина може вибрати папки зі своїх дисків. Їхні документи зчитуються в пам’ять цієї людини, потім зчитуються знову, коли вони змінюються, і забуваються, коли вона залишає папку. Нічого не зчитується, доки хтось не вибере папку."
+        },
+        "memory_reread": {
+          "name": "Перечитування дня",
+          "about": "Уночі Bragnan перечитує те, що кожна людина написала йому протягом дня, і запам’ятовує те, що пропустив. Кожна людина бачить, що знайдено, відкликає це, просить запитувати її першою або вимикає цю функцію. Приватні розмови ніколи не читаються. Кілька коротких запитів до легкої моделі або до основної, які враховуються в їхніх лімітах витрат."
         },
         "memory_tidy": {
           "name": "Впорядкування пам’яті",

@@ -423,7 +423,7 @@ pub async fn used(tx: &mut Tx, scope: Scope, skill: &Skill, run_id: Uuid) -> Res
     sqlx::query(
         // Reading it to correct it is not following it.
         "INSERT INTO skill_uses (skill_id, run_id, tenant_id, user_id, version)
-         SELECT $1, r.id, $3, $4, $5 FROM runs r WHERE r.id = $2 AND r.trigger NOT IN ('learning', 'teaching')
+         SELECT $1, r.id, $3, $4, $5 FROM runs r WHERE r.id = $2 AND r.trigger NOT IN ('learning', 'teaching', 'memory')
          ON CONFLICT DO NOTHING",
     )
     .bind(skill.id)
@@ -808,6 +808,7 @@ impl Learner {
             input,
             tools,
             max_turns: TURNS,
+            light: true,
         };
         self.ended(db, scope, run, reading, cancel).await
     }
@@ -823,18 +824,35 @@ impl Learner {
         input: String,
         cancel: &CancellationToken,
     ) -> Result<Option<String>, Error> {
+        let answered = self.ask_as(db, scope, trigger, system, input, cancel).await?;
+        Ok(answered.map(|(_, text)| text))
+    }
+
+    /// The same, with the request it was asked in: what comes from the answer says where it is from.
+    pub async fn ask_as(
+        &self,
+        db: &Db,
+        scope: Scope,
+        trigger: &str,
+        system: &str,
+        input: String,
+        cancel: &CancellationToken,
+    ) -> Result<Option<(Uuid, String)>, Error> {
         let mut tx = db.scoped(scope).await?;
         let conversation_id = conversation(&mut tx, scope).await?;
         tx.commit().await.map_err(db_err)?;
         let run = runs::start_reading(db, scope, conversation_id, None, trigger).await?;
+        let id = run.id;
         let reading = Reading {
             system: system.to_owned(),
             context: String::new(),
             input,
             tools: &Registry::default(),
             max_turns: 1,
+            light: true,
         };
-        self.ended(db, scope, run, reading, cancel).await
+        let text = self.ended(db, scope, run, reading, cancel).await?;
+        Ok(text.map(|text| (id, text)))
     }
 
     async fn ended(

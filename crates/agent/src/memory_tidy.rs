@@ -1,4 +1,4 @@
-//! The weekly look over a person's memory (ADR-0191): what says the same thing twice is put together, what contradicts
+//! The look over a person's memory (ADR-0191), at night and as often as they chose ([`crate::memory_night`]): what says the same thing twice is put together, what contradicts
 //! itself is put to them, what no longer holds is proposed to be forgotten. [`bragnan_memory::tidy`] finds what is alike;
 //! here a model says whether it means the same, in one short reading for all of it.
 //!
@@ -22,12 +22,10 @@ use crate::RUN_QUEUE;
 use crate::learning::Learner;
 
 pub const FEATURE: &str = "memory_tidy";
-/// Finds whose memory to look over, once a week.
-pub const WEEK_KIND: &str = "memory.tidy";
-/// One person's.
+/// One person's, when they ask for it.
 pub const ONE_KIND: &str = "memory.tidy_one";
 /// With fewer memories, there is nothing to tidy.
-const AT_LEAST: i64 = 10;
+pub(crate) const AT_LEAST: i64 = 10;
 
 const OPEN: &str = "<<<memories";
 const CLOSE: &str = "memories>>>";
@@ -195,9 +193,16 @@ pub async fn look(
     let groups = tidy::alike(&mut tx, active.as_deref()).await?;
     tx.commit().await.map_err(db_err)?;
     if !groups.is_empty() {
-        // Stopped, out of budget or no model: they are looked at next week.
-        if let Some(answer) = learner
-            .ask(db, scope, "learning", TIDY, told(&groups), cancel)
+        // Stopped, out of budget or no model: they are looked at next time.
+        if let Some((run_id, answer)) = learner
+            .ask_as(
+                db,
+                scope,
+                crate::memory_night::TRIGGER,
+                TIDY,
+                told(&groups),
+                cancel,
+            )
             .await?
         {
             let mut tx = db.scoped(scope).await?;
@@ -206,6 +211,7 @@ pub async fn look(
                 let ids: Vec<Uuid> = g.iter().map(|m| m.id).collect();
                 tidy::seen(&mut tx, scope, &ids).await?;
             }
+            bragnan_memory::finds::leave_nothing(&mut tx, run_id).await?;
             tx.commit().await.map_err(db_err)?;
             all.asked += kept.asked;
             all.done += kept.done;
@@ -269,37 +275,6 @@ pub async fn request(tx: &mut Tx, scope: Scope, at: &str) -> Result<(), Error> {
 
 fn retry(e: Error) -> JobError {
     JobError::Retryable(e.message)
-}
-
-/// Queues the weekly look over of everyone whose memory is large enough. `on`: the switch of the instance.
-pub struct Week {
-    pub on: bool,
-}
-
-impl Handler for Week {
-    fn kind(&self) -> &'static str {
-        WEEK_KIND
-    }
-
-    fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
-        let on = self.on;
-        Box::pin(async move {
-            if !on {
-                return Ok(());
-            }
-            for (tenant_id, user_id) in tidy::people(ctx.db().system(), AT_LEAST).await.map_err(retry)? {
-                let scope = Scope { tenant_id, user_id };
-                let mut tx = ctx.db().scoped(scope).await.map_err(retry)?;
-                request(&mut tx, scope, &job.id.to_string())
-                    .await
-                    .map_err(retry)?;
-                tx.commit()
-                    .await
-                    .map_err(|e| JobError::Retryable(e.to_string()))?;
-            }
-            Ok(())
-        })
-    }
 }
 
 /// One person's look over.

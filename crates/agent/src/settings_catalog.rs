@@ -104,7 +104,10 @@ pub const CATALOG: &[Setting] = &[
     setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
     setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
     setting("sort_files", "agent", "files.tidy.label", "The files you make go to a folder of their own, and those the person sends with a message to another, instead of the top of Files. The person's sorting rules and what they taught by moving files come first; they can rename both folders. Only in their own space. Off: these files stay at the top. It is also in Files, Sorting, with a button that puts away those already there.", TOGGLE),
-    setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory once a week: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
+    setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory at night: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
+    setting("memory_tidy_every", "agent", "memory.tidySetting.every", "How often the memory is looked over: each `day`, `week` or `month`, at night.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY_EVERY }),
+    setting("memory_reread", "agent", "memory.reread.label", "At night Bragnan reads again what the person wrote during the day, for what is worth remembering and was not noted: `apply`: it is kept at once, and can be taken back for 30 days (what is most private always waits for an answer); `propose`: the person answers each one; `off`: nothing is read again. Private conversations never are. What was found is in Memory.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_REREAD }),
+    setting("memory_daily", "agent", "memory.reread.daily", "The most the memory may spend by itself in a day (reading the day again, tidying), in hundredths of the currency of the instance: `0` is as the instance allows, and never more than that.", Kind::Choice { values: &["0", "2", "5", "10", "20", "50", "100", "500"] }),
     setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours. The apps ask once when the device is elsewhere. Automations and reminders already made keep the zone they were made in, unless the person wants them moved: `move_schedules_from` of change_setting.", Kind::TimeZone),
     // Voice.
@@ -297,6 +300,9 @@ impl Snapshot {
             "automation_care" => json!(u.preferences.automation_care),
             "sort_files" => json!(u.preferences.sort_files),
             "memory_tidy" => json!(u.preferences.memory_tidy),
+            "memory_tidy_every" => json!(u.preferences.memory_tidy_every),
+            "memory_reread" => json!(u.preferences.memory_reread),
+            "memory_daily" => json!(u.preferences.memory_daily.to_string()),
             "shortcuts" if u.preferences.header.is_empty() => json!("none"),
             "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
@@ -488,6 +494,9 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "automation_care"
         | "sort_files"
         | "memory_tidy"
+        | "memory_tidy_every"
+        | "memory_reread"
+        | "memory_daily"
         | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
@@ -607,6 +616,24 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "sort_files" => {
                     u.preferences = Some(PreferencesUpdate {
                         sort_files: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "memory_tidy_every" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        memory_tidy_every: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "memory_reread" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        memory_reread: Some(text),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "memory_daily" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        memory_daily: Some(text.parse().unwrap_or(0)),
                         ..PreferencesUpdate::default()
                     });
                 }

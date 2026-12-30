@@ -81,6 +81,7 @@ export const OPTION_CARDS = {
     "feature_morning_brief",
     "feature_read_scans",
     "feature_kept_folders",
+    "feature_memory_reread",
     "feature_memory_tidy",
     "feature_contacts",
     "feature_bank_accounts",
@@ -141,7 +142,15 @@ export const OPTION_CARDS = {
     "sandbox_workshops",
     "sandbox_builds",
   ],
-  models: ["model_retries", "model_failover", "topics", "private_hours", "private_listed", "learning"],
+  models: [
+    "model_retries",
+    "model_failover",
+    "topics",
+    "private_hours",
+    "private_listed",
+    "learning",
+    "memory_by_itself",
+  ],
   requests: ["request_limits", "research", "go_on_alone", "compaction", "thinking"],
 } as const;
 

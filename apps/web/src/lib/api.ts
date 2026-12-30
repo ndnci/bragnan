@@ -2004,6 +2004,7 @@ export const memoryKeys = {
   sources: ["memory", "sources"] as const,
   folders: ["memory", "folders"] as const,
   tidy: ["memory", "tidy"] as const,
+  finds: ["memory", "finds"] as const,
   chunks: (id: string) => ["memory", "chunks", id] as const,
   graph: (center: string | null, kinds: string, depth = 2) =>
     ["memory", "graph", center, kinds, depth] as const,
@@ -2218,6 +2219,31 @@ export function useAnswerTidying() {
 export function useUndoTidying() {
   return useMemoryMutation((id: string) =>
     unwrap(api.POST("/api/v1/memory/tidy/{id}/undo", { params: { path: { id } } })),
+  );
+}
+
+/** What Bragnan found when it read again what the person wrote during the day (ADR-0256). */
+export function useFinds() {
+  return useQuery({
+    queryKey: memoryKeys.finds,
+    queryFn: () => unwrap(api.GET("/api/v1/memory/finds")),
+    refetchInterval: (q) => (q.state.data?.looking ? 3000 : false),
+  });
+}
+
+export function useReadDayAgain() {
+  return useMemoryMutation(() => unwrap(api.POST("/api/v1/memory/finds")));
+}
+
+export function useAnswerFind() {
+  return useMemoryMutation(({ id, ...body }: { id: string; accept: boolean; content?: string }) =>
+    unwrap(api.POST("/api/v1/memory/finds/{id}", { params: { path: { id } }, body })),
+  );
+}
+
+export function useUndoFind() {
+  return useMemoryMutation((id: string) =>
+    unwrap(api.POST("/api/v1/memory/finds/{id}/undo", { params: { path: { id } } })),
   );
 }
 

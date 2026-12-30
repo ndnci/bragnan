@@ -12,6 +12,13 @@ its Conventional Commits.
   ([Commands](https://github.com/ndnci/bragnan/blob/main/docs/guide/commands.md))
 - A word does the same thing in the terminal, and in your chat apps for those that exist there. `/budget` is new in `bragnan chat`.
 
+### Your memory, looked after at night
+- **Bragnan reads your day again at night** and remembers what it had missed: a move, a new job, a date that counts. You find each thing at the top of
+  Memory with your own words, and take it back for 30 days. What is most private, such as your health, always asks you first. Private conversations are
+  never read. ([Reading your day again](https://github.com/ndnci/bragnan/blob/main/docs/guide/memory-at-night.md))
+- **You choose**: remember, ask you, or never read again. It has a limit of its own, 0.20 a day at the start, and uses your light model when you have one.
+- **Your memory is tidied every night** instead of every week, or as often as you choose.
+
 ## 0.27.0 — 2026-12-30
 
 ### Long requests, much faster

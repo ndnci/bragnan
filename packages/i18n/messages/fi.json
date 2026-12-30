@@ -3114,6 +3114,28 @@
       "keep": "Pidä ”{name}”",
       "added": "Sen asiakirjat ovat muistissa muutaman minuutin kuluttua."
     },
+    "found": {
+      "title": "Löytyi keskusteluistasi",
+      "intro": "Mitä kerroit itsestäsi päivän aikana ja mitä Bragnan ei ollut merkinnyt muistiin. Vastaa siihen, mikä odottaa.",
+      "introKept": "Mitä Bragnan merkitsi muistiin, kun se luki päiväsi uudelleen. Voit ottaa sen takaisin {$foundUndoDays} päivän ajan.",
+      "look": "Lue nyt",
+      "looking": "Bragnan lukee uudelleen, mitä kirjoitit. Tämä kestää minuutin.",
+      "nothing": "Uutta ei löytynyt. Päiväsi luetaan uudelleen tänä yönä.",
+      "wrote": "Kirjoitit {date}: ”{quote}”",
+      "insteadOf": "Sen sijaan: {before}",
+      "asRemembered": "Mitä muistetaan",
+      "waits": "Odottaa sinua",
+      "waitsInfo": "Mitään ei muisteta ennen kuin sanot niin.",
+      "kept": "Muistettu",
+      "keptByItself": "Bragnan muistama",
+      "keptInfo": "Se on muistojesi joukossa, ja voit muuttaa sitä siellä.",
+      "keep": "Muista",
+      "drop": "Älä muista",
+      "undo": "Ota takaisin",
+      "saved": "Muistettu.",
+      "dropped": "Ei muistettu.",
+      "undone": "Sitä ei enää muisteta."
+    },
     "tidy": {
       "title": "Siivoa",
       "intro": "Bragnan tarkisti, mitä se muistaa sinusta. Mikään ei muutu ennen kuin vastaat.",
@@ -3138,6 +3160,22 @@
       "undo": "Pura",
       "undone": "Jokainen muisto on palautettu ennalleen."
     },
+    "reread": {
+      "title": "Päiväsi lukeminen uudelleen",
+      "about": "Yöllä Bragnan lukee uudelleen, mitä kirjoitit sille päivän aikana, löytääkseen sen, mitä se oli ohittanut: muuton, uuden työn, maun, merkittävän päivämäärän. Yksityisiä keskusteluja ei koskaan lueta. Löydät sen muistisi yläosasta.",
+      "label": "Mitä se löytää",
+      "value_apply": "Muista se",
+      "value_propose": "Kysy minulta",
+      "value_off": "Älä lue enää koskaan",
+      "hint_apply": "Se liittyy muistoihisi, ja sinulle kerrotaan. Voit ottaa sen takaisin {$foundUndoDays} päivän ajan. Kaikkein yksityisimmät asiat, kuten terveytesi, kysytään sinulta silti.",
+      "hint_propose": "Vastaat jokaisesta erikseen, ja voit muuttaa sanat ensin.",
+      "hint_off": "Vain keskustelun aikana merkityt asiat muistetaan.",
+      "daily": "Enintään päivässä käytettävä määrä",
+      "dailyHint": "Päiväsi uudelleen lukemiseen ja muistisi siistimiseen yöllä. Se käyttää kevyttä mallia, kun sellainen on.",
+      "daily_instance": "Tämän instanssin sallima määrä",
+      "daily_instanceHint": "Ylläpitäjä valitsi tämän määrän, eikä sinun määräsi ole koskaan sitä suurempi.",
+      "daily_amount": "{amount} päivässä"
+    },
     "tidySetting": {
       "title": "Muistisi siivoaminen",
       "about": "Kerran viikossa Bragnan tarkistaa, mitä se muistaa sinusta: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Löydät sen muistisi yläosasta. Mitään ei koskaan unohdeta ilman sinua.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Vastaat jokaiseen ehdotukseen ja voit muuttaa tekstiä ensin.",
       "hint_apply": "Bragnan tekee sen ja kertoo sinulle. Voit purkaa ne {$tidyUndoDays} päivän ajan. Se, mikä tulee asiakirjasta, kysyy sinulta edelleen.",
       "hint_off": "Muistiasi ei tarkisteta.",
+      "every": "Kuinka usein",
+      "every_day": "Joka yö",
+      "every_week": "Kerran viikossa",
+      "every_month": "Kerran kuussa",
       "open": "Näe muistini"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Esimerkkien kirjoittaminen",
       "task": "Tehtävä jätetty Bragnanille",
       "goal": "Tavoitteen kierros",
-      "reading": "Dokumentin lukeminen"
+      "reading": "Dokumentin lukeminen",
+      "memory": "Päivän lukeminen uudelleen, muistin siistiminen"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Ehdota: se pysyy siinä, mitä on näytöllä, ja toista aihetta ehdotetaan",
         "value_off": "Pois: se pysyy siinä, mitä on näytöllä"
       },
+      "memory_by_itself": {
+        "name": "Mitä muistot käyttävät itse",
+        "about": "Enimmäismäärä, jonka kunkin ihmisen muisti voi käyttää vuorokaudessa yöllä lukeakseen päivänsä uudelleen ja tullakseen siistityksi. Tämän instanssin valuutan sadasosina: 20 on 0,20. Jokainen voi valita vähemmän kohdassa Oma Bragnan, Avustaja. Malli, jonka hintaa ei tunneta, ei lasketa mihinkään."
+      },
       "private_hours": {
         "name": "Yksityiset keskustelut",
         "about": "Kuinka pitkään yksityinen keskustelu säilyy viimeisen viestinsä jälkeen, ennen kuin se poistetaan kokonaan. Ihmiset aloittavat sen lähetysnapin vieressä olevasta valikosta ja voivat poistaa sen aiemmin.",
@@ -14227,6 +14274,12 @@
         "about": "Muistissa jokainen henkilö voi valita kansioita omilta pilvitallennustiloiltaan. Hänen asiakirjansa luetaan kyseisen henkilön muistiin, luetaan uudelleen, kun ne muuttuvat, ja unohdetaan, kun hän poistuu kansiosta. Mitään ei lueta ennen kuin joku valitsee kansion.",
         "value_on": "Päällä: ihmiset voivat valita kansioita omilta pilvitallennustiloiltaan.",
         "value_off": "Pois päältä: yhtään kansiota ei tarkastella, ja luettu pysyy tallessa"
+      },
+      "feature_memory_reread": {
+        "name": "Päivän lukeminen uudelleen",
+        "about": "Yöllä Bragnan lukee uudelleen, mitä kukin ihminen kirjoitti sille päivän aikana, ja muistaa sen, mitä se oli ohittanut. Jokainen näkee, mitä löytyi, ottaa sen takaisin, pyytää, että häneltä kysytään ensin, tai poistaa tämän käytöstä. Yksityisiä keskusteluja ei koskaan lueta. Muutamia lyhyitä pyyntöjä kevyelle mallille tai päämallille, jotka lasketaan heidän käyttörajoihinsa.",
+        "value_on": "Päällä: se, mitä kukin ihminen kirjoitti, luetaan uudelleen yöllä",
+        "value_off": "Pois: mitään ei lueta uudelleen"
       },
       "feature_memory_tidy": {
         "name": "Muistin siivoaminen",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Luetaan tiedostoa muistia varten",
       "memory_install_model": "Asennetaan muistihakumalli",
       "memory_sweep": "Siivotaan muistia",
-      "memory_tidy": "Kenen muistia tarkistetaan",
+      "memory_night": "Sen löytäminen, kenen muisti luetaan uudelleen",
+      "memory_night_one": "Muiston yö",
       "memory_tidy_one": "Muistin tarkistaminen",
       "models_refresh": "Luet uudelleen, mitä malleja palvelusi tarjoavat",
       "notify_deliver": "Lähetetään ilmoituksia",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan aloittaa tämän tehtävän alusta. Se maksaa kuin uusi pyyntö.",
       "notNow": "Bragnan ei aloita tätä tehtävää. Voit jättää sen Bragnanille myöhemmin.",
       "stop": "Bragnan lopettaa tämän tehtävän työstämisen. Tehtävä jää listaasi."
+    },
+    "found": {
+      "look": "Lukee, mitä kirjoitit viime kerran jälkeen, odottamatta tätä iltaa. Se on yksi lyhyt pyyntö mallillesi.",
+      "keep": "Se liittyy muistoihisi yllä olevilla sanoilla. Voit ottaa sen takaisin {$foundUndoDays} päivän ajan.",
+      "drop": "Sitä ei muisteta, eikä sinulta kysytä uudelleen.",
+      "undo": "Bragnan unohtaa sen eikä opi sitä uudelleen. Jos se olisi ottanut toisen muiston paikan, se toinen palaa takaisin."
     },
     "tidy": {
       "look": "Etsii muistoja, jotka sanovat saman tai ovat vanhentuneita, ja ehdottaa, mitä tehdä. Mikään ei muutu ennen kuin vastaat.",

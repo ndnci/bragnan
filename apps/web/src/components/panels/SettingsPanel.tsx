@@ -77,6 +77,7 @@ import { TasksAloneSettings } from "./TasksAloneSettings";
 import { TogetherSettings } from "./TogetherSettings";
 import { AdviceSettings } from "./AdviceSettings";
 import { UrgentSettings } from "./UrgentSettings";
+import { MemoryRereadSettings } from "./MemoryRereadSettings";
 import { MemoryTidySettings } from "./MemoryTidySettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
@@ -484,6 +485,7 @@ function Agent() {
       <UrgentSettings />
       <TogetherSettings />
       <AutomationCareSettings />
+      <MemoryRereadSettings />
       <MemoryTidySettings />
       <SortFilesSettings />
       <CorrectionsSettings />

@@ -157,6 +157,19 @@ pub async fn forget_item(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
     })
 }
 
+/// Takes one memory away without those it came after: what it says is not learned again.
+pub(crate) async fn take_away(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    let (contexts, entities) = tombstone_and_collect(tx, &[id]).await?;
+    sqlx::query("DELETE FROM memory_items WHERE id = $1 AND user_id = app_user()")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    mark_stale(tx, &contexts).await?;
+    drop_orphans(tx, &entities).await?;
+    Ok(())
+}
+
 /// Forgets a document (and its earlier versions): text, chunks, vectors and what was learned from it.
 pub async fn forget_source(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
     let owner: Option<(bool, bool)> =
@@ -415,6 +428,8 @@ pub async fn forget_everything(tx: &mut Tx) -> Result<Forgotten, Error> {
     let mut out = Forgotten::default();
     for (sql, slot) in [
         ("DELETE FROM memory_items WHERE user_id = app_user()", 0),
+        // What was read again and still waits for an answer.
+        ("DELETE FROM memory_finds WHERE user_id = app_user()", 9),
         ("DELETE FROM chunks WHERE user_id = app_user()", 2),
         ("DELETE FROM sources WHERE user_id = app_user()", 1),
         ("DELETE FROM entities WHERE user_id = app_user()", 3),

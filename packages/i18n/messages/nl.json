@@ -3114,6 +3114,28 @@
       "keep": "“{name}” bijhouden",
       "added": "De documenten verschijnen over een paar minuten in het geheugen."
     },
+    "found": {
+      "title": "Gevonden in je gesprekken",
+      "intro": "Wat je overdag over jezelf zei en wat Bragnan niet had genoteerd. Beantwoord wat wacht.",
+      "introKept": "Wat Bragnan noteerde toen het je dag opnieuw las. Je kunt het {$foundUndoDays} dagen terugnemen.",
+      "look": "Nu lezen",
+      "looking": "Bragnan leest opnieuw wat je schreef. Dit duurt een minuut.",
+      "nothing": "Er is niets nieuws gevonden. Je dag wordt vanavond opnieuw gelezen.",
+      "wrote": "Je schreef op {date}: “{quote}”",
+      "insteadOf": "In plaats van: {before}",
+      "asRemembered": "Wat onthouden wordt",
+      "waits": "Wacht op je",
+      "waitsInfo": "Er wordt niets onthouden voordat je het zegt.",
+      "kept": "Onthouden",
+      "keptByItself": "Onthouden door Bragnan",
+      "keptInfo": "Het staat tussen je herinneringen en je kunt het daar wijzigen.",
+      "keep": "Onthouden",
+      "drop": "Niet onthouden",
+      "undo": "Terugnemen",
+      "saved": "Onthouden.",
+      "dropped": "Niet onthouden.",
+      "undone": "Het wordt niet meer onthouden."
+    },
     "tidy": {
       "title": "Opruimen",
       "intro": "Bragnan heeft gekeken naar wat het van je herinnert. Er verandert niets totdat je antwoordt.",
@@ -3138,6 +3160,22 @@
       "undo": "Uit elkaar halen",
       "undone": "Elke herinnering is terug zoals het was."
     },
+    "reread": {
+      "title": "Je dag opnieuw lezen",
+      "about": "'s Nachts leest Bragnan opnieuw wat je overdag aan het schreef, voor wat het had gemist: een verhuizing, een nieuwe baan, een smaak, een datum die telt. Privégesprekken worden nooit gelezen. Je vindt het bovenaan in je geheugen.",
+      "label": "Wat het vindt",
+      "value_apply": "Onthouden",
+      "value_propose": "Vraag het me",
+      "value_off": "Nooit opnieuw lezen",
+      "hint_apply": "Het komt bij je herinneringen en je wordt ervan op de hoogte gebracht. Je kunt het {$foundUndoDays} dagen terugnemen. Wat het meest privé is, zoals je gezondheid, vraagt je nog steeds.",
+      "hint_propose": "Je beantwoordt elk ervan en kunt de woorden eerst wijzigen.",
+      "hint_off": "Alleen wat tijdens een gesprek wordt genoteerd, wordt onthouden.",
+      "daily": "Het maximum dat het per dag uitgeeft",
+      "dailyHint": "Voor het opnieuw lezen van je dag en het opruimen van je geheugen 's nachts. Het gebruikt het lichte model wanneer er een is.",
+      "daily_instance": "Zoals deze instantie toestaat",
+      "daily_instanceHint": "Een beheerder koos dit bedrag en het jouwe is nooit hoger dan dat.",
+      "daily_amount": "{amount} per dag"
+    },
     "tidySetting": {
       "title": "Je herinnering opruimen",
       "about": "Eén keer per week bekijkt Bragnan wat het van je herinnert: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Je vindt het bovenaan je herinnering. Er wordt nooit iets vergeten zonder jou.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Je beantwoordt elk voorstel en kunt eerst de tekst wijzigen.",
       "hint_apply": "Bragnan doet het en vertelt het je. Je kunt ze voor {$tidyUndoDays} dagen uit elkaar halen. Wat uit een document komt, vraagt je nog steeds.",
       "hint_off": "Je herinnering wordt niet bekeken.",
+      "every": "Hoe vaak",
+      "every_day": "Elke nacht",
+      "every_week": "Eens per week",
+      "every_month": "Eens per maand",
       "open": "Mijn herinnering zien"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Voorbeelden schrijven",
       "task": "Taak overgelaten aan Bragnan",
       "goal": "Beurt van een doel",
-      "reading": "Een document lezen"
+      "reading": "Een document lezen",
+      "memory": "De dag opnieuw lezen, het geheugen opruimen"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Voorstellen: het blijft bij wat op het scherm staat, en het andere onderwerp wordt voorgesteld",
         "value_off": "Uit: het blijft bij wat op het scherm staat"
       },
+      "memory_by_itself": {
+        "name": "Wat herinneringen zelf uitgeven",
+        "about": "Het maximum dat het geheugen van elke persoon per dag mag uitgeven, 's nachts, om hun dag opnieuw te lezen en opgeruimd te worden. In honderdsten van de valuta van deze instantie: 20 is 0,20. Iedereen kan minder kiezen in Mijn Bragnan, Assistent. Een model zonder bekende prijs telt voor niets."
+      },
       "private_hours": {
         "name": "Privégesprekken",
         "about": "Hoe lang een privégesprek blijft bestaan na het laatste bericht, voordat het volledig wordt verwijderd. Mensen starten er een via het menu naast de verzendknop en kunnen het eerder verwijderen.",
@@ -14227,6 +14274,12 @@
         "about": "In Geheugen kan elke persoon mappen van hun online opslag kiezen. Hun documenten worden in het geheugen van die persoon gelezen, vervolgens opnieuw gelezen wanneer ze veranderen, en vergeten wanneer ze de map verlaten. Er wordt niets gelezen totdat iemand een map kiest.",
         "value_on": "Aan: mensen kunnen mappen van hun online opslag kiezen",
         "value_off": "Uit: er wordt naar geen enkele map gekeken, en wat gelezen is blijft behouden"
+      },
+      "feature_memory_reread": {
+        "name": "De dag opnieuw lezen",
+        "about": "'s Nachts leest Bragnan opnieuw wat elke persoon overdag aan het schreef en onthoudt wat het had gemist. Elke persoon ziet wat er gevonden is, neemt het terug, vraagt om eerst gevraagd te worden of schakelt dit uit. Privégesprekken worden nooit gelezen. Een paar korte verzoeken aan het lichte model, of aan het hoofdmodel, die meetellen in hun uitgavelimieten.",
+        "value_on": "Aan: wat elke persoon schreef, wordt 's nachts opnieuw gelezen",
+        "value_off": "Uit: er wordt niets opnieuw gelezen"
       },
       "feature_memory_tidy": {
         "name": "Herinnering opruimen",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Een bestand lezen voor het geheugen",
       "memory_install_model": "Het geheugenzoekmodel installeren",
       "memory_sweep": "Het geheugen opruimen",
-      "memory_tidy": "Zoeken wiens herinnering te bekijken",
+      "memory_night": "Bepalen wiens geheugen opnieuw gelezen wordt",
+      "memory_night_one": "De nacht van een herinnering",
       "memory_tidy_one": "Een herinnering bekijken",
       "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan begint deze taak opnieuw. Het kost als een nieuw verzoek.",
       "notNow": "Bragnan begint niet aan deze taak. Je kunt de taak later aan Bragnan overlaten.",
       "stop": "Bragnan stopt met werken aan deze taak. De taak blijft in je lijst."
+    },
+    "found": {
+      "look": "Leest wat je schreef sinds de vorige keer, zonder op vanavond te wachten. Het is één kort verzoek aan je model.",
+      "keep": "Het komt bij je herinneringen, met de woorden hierboven. Je kunt het {$foundUndoDays} dagen terugnemen.",
+      "drop": "Het wordt niet onthouden en je wordt niet opnieuw gevraagd.",
+      "undo": "Bragnan vergeet het en leert het niet opnieuw. Als het de plaats van een andere herinnering had ingenomen, komt die terug."
     },
     "tidy": {
       "look": "Zoekt naar herinneringen die hetzelfde zeggen of die voorbij zijn, en stelt voor wat te doen. Er verandert niets tot je antwoordt.",

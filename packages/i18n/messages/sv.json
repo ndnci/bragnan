@@ -3114,6 +3114,28 @@
       "keep": "Behåll ”{name}”",
       "added": "Dess dokument kommer att finnas i minnet om några minuter."
     },
+    "found": {
+      "title": "Hittat i dina konversationer",
+      "intro": "Det du sa om dig själv under dagen och som Bragnan inte hade noterat. Svara på det som väntar.",
+      "introKept": "Det Bragnan noterade när den läste om din dag. Du kan ta tillbaka det i {$foundUndoDays} dagar.",
+      "look": "Läs nu",
+      "looking": "Bragnan läser om det du skrev. Det tar en minut.",
+      "nothing": "Inget nytt hittades. Din dag läses om i natt.",
+      "wrote": "Du skrev den {date}: ”{quote}”",
+      "insteadOf": "I stället för: {before}",
+      "asRemembered": "Det som minns",
+      "waits": "Väntar på dig",
+      "waitsInfo": "Inget minns förrän du säger så.",
+      "kept": "Minns",
+      "keptByItself": "Minns av Bragnan",
+      "keptInfo": "Det finns bland dina minnen, och du kan ändra det där.",
+      "keep": "Minns",
+      "drop": "Minns inte",
+      "undo": "Ta tillbaka",
+      "saved": "Minns.",
+      "dropped": "Minns inte.",
+      "undone": "Det minns inte längre."
+    },
     "tidy": {
       "title": "Städa upp",
       "intro": "Bragnan såg över vad den minns om dig. Ingenting förändras förrän du svarar.",
@@ -3138,6 +3160,22 @@
       "undo": "Ta isär",
       "undone": "Varje minne är tillbaka som det var."
     },
+    "reread": {
+      "title": "Läser om din dag",
+      "about": "På natten läser Bragnan om det du skrev till den under dagen, efter det den hade missat: en flytt, ett nytt jobb, en smak, ett datum som räknas. Privata konversationer läses aldrig. Du hittar det högst upp i ditt minne.",
+      "label": "Det den hittar",
+      "value_apply": "Minns det",
+      "value_propose": "Fråga mig",
+      "value_off": "Läs aldrig om",
+      "hint_apply": "Det läggs till dina minnen, och du får veta det. Du kan ta tillbaka det i {$foundUndoDays} dagar. Det mest privata, som din hälsa, frågar dig fortfarande.",
+      "hint_propose": "Du svarar för varje sak, och kan ändra orden först.",
+      "hint_off": "Endast det som noteras under en konversation minns.",
+      "daily": "Det mesta den använder på en dag",
+      "dailyHint": "För att läsa om din dag och städa ditt minne på natten. Den använder lättviktsmodellen när det finns en.",
+      "daily_instance": "Så mycket som denna instans tillåter",
+      "daily_instanceHint": "En administratör valde denna mängd, och din är aldrig över den.",
+      "daily_amount": "{amount} per dag"
+    },
     "tidySetting": {
       "title": "Städa ditt minne",
       "about": "En gång i veckan ser Bragnan över vad den minns om dig: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Du hittar det högst upp i ditt minne. Ingenting glöms någonsin utan dig.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Du svarar på varje förslag och kan ändra texten först.",
       "hint_apply": "Bragnan gör det och berättar för dig. Du kan ta isär dem i {$tidyUndoDays} dagar. Det som kommer från ett dokument frågar dig fortfarande.",
       "hint_off": "Ditt minne ses inte över.",
+      "every": "Hur ofta",
+      "every_day": "Varje natt",
+      "every_week": "En gång i veckan",
+      "every_month": "En gång i månaden",
       "open": "Se mitt minne"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Skriver exempel",
       "task": "Uppgift lämnad till Bragnan",
       "goal": "Omgång av ett mål",
-      "reading": "Läser ett dokument"
+      "reading": "Läser ett dokument",
+      "memory": "Läser om dagen, städar minnet"
     },
     "steps": "{count, plural, one {# steg} other {# steg}}",
     "helpers": "{count, plural, one {# hjälpare} other {# hjälpare}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Föreslå: den stannar med det som är på skärmen, och det andra ämnet föreslås",
         "value_off": "Av: den stannar med det som är på skärmen"
       },
+      "memory_by_itself": {
+        "name": "Vad minnen använder av sig själva",
+        "about": "Det högsta som varje persons minne får använda under en dag, på natten, för att läsa sin dag igen och för att städas. I hundradelar av den här instansens valuta: 20 är 0,20. Alla kan välja mindre i Min Bragnan, Assistent. En modell utan känt pris räknas inte."
+      },
       "private_hours": {
         "name": "Privata konversationer",
         "about": "Hur länge en privat konversation finns kvar efter sitt senaste meddelande, innan den raderas helt. Du startar en från menyn bredvid skicka-knappen och kan radera den tidigare.",
@@ -14227,6 +14274,12 @@
         "about": "I Minnet kan varje person välja mappar från sina enheter. Deras dokument läses in i personens minne, läses sedan om när de ändras och glöms bort när de lämnar mappen. Ingenting läses förrän någon väljer en mapp.",
         "value_on": "På: personer kan välja mappar från sina enheter",
         "value_off": "Av: ingen mapp granskas, och det som lästes finns kvar"
+      },
+      "feature_memory_reread": {
+        "name": "Läser dagen igen",
+        "about": "På natten läser Bragnan igen det varje person skrev till den under dagen, och minns det den hade missat. Varje person ser vad som hittades, tar tillbaka det, ber att bli tillfrågad först eller stänger av detta. Privata konversationer läses aldrig. Några korta förfrågningar till lättviktsmodellen, eller till huvudmodellen, som räknas i varje persons utgiftsgränser.",
+        "value_on": "På: det varje person skrev läses igen på natten",
+        "value_off": "Av: inget läses igen"
       },
       "feature_memory_tidy": {
         "name": "Städa minnet",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Läser en fil för minnet",
       "memory_install_model": "Installerar minnessökningsmodellen",
       "memory_sweep": "Städar minnet",
-      "memory_tidy": "Hitta vems minne som ska ses över",
+      "memory_night": "Hittar vems minne som ska läsas igen",
+      "memory_night_one": "Natten för ett minne",
       "memory_tidy_one": "Ser över ett minne",
       "models_refresh": "Läser igen vilka modeller dina tjänster erbjuder",
       "notify_deliver": "Skickar aviseringar",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan börjar om denna uppgift. Det kostar som en ny förfrågan.",
       "notNow": "Bragnan börjar inte denna uppgift. Du kan lämna den till Bragnan senare.",
       "stop": "Bragnan slutar arbeta med denna uppgift. Uppgiften stannar i din lista."
+    },
+    "found": {
+      "look": "Läser det du skrev sedan förra gången, utan att vänta till i natt. Det är en kort förfrågan till din modell.",
+      "keep": "Det läggs till dina minnen, med orden ovan. Du kan ta tillbaka det i {$foundUndoDays} dagar.",
+      "drop": "Det minns inte, och du tillfrågas inte igen.",
+      "undo": "Bragnan glömmer det och lär sig det inte igen. Om det hade tagit platsen för ett annat minne kommer det tillbaka."
     },
     "tidy": {
       "look": "Letar efter minnen som säger samma sak, eller som är avslutade, och föreslår vad som ska göras. Inget ändras förrän du svarar.",

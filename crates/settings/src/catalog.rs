@@ -165,9 +165,9 @@ impl Unit {
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
-            | "go_on_alone" | "compaction" | "thinking" | "papers" | "mobile_push" | "sandbox_programs"
-            | "sandbox_workshops" | "sandbox_builds" | "browser_engine" | "home_layout"
-            | "helpers_browser" => Accept::Apply,
+            | "go_on_alone" | "compaction" | "memory_by_itself" | "thinking" | "papers" | "mobile_push"
+            | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds" | "browser_engine"
+            | "home_layout" | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -924,6 +924,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_KEPT_FOLDERS", "on")],
     ),
     feature(
+        "feature_memory_reread",
+        &[switch("BRAGNAN_FEATURE_MEMORY_REREAD", "on")],
+    ),
+    feature(
         "feature_memory_tidy",
         &[switch("BRAGNAN_FEATURE_MEMORY_TIDY", "on")],
     ),
@@ -1075,6 +1079,12 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_trap_reader",
         &[switch("BRAGNAN_FEATURE_TRAP_READER", "off")],
+    ),
+    // What the memory of each person may spend by itself in a day (ADR-0256).
+    alone(
+        "memory_by_itself",
+        Group::Models,
+        &[field("value", "BRAGNAN_MEMORY_DAILY", number_or_none(1, 10_000)).or("20")],
     ),
     // How long a private conversation stays after its last message (ADR-0118).
     alone(

@@ -107,6 +107,21 @@ const MINE: &[(&str, &str, &str)] = &[
         "what it does when it looks over your memory: propose, apply (puts together what says the same) or off",
     ),
     (
+        "memory-tidy-every",
+        "preferences.memory_tidy_every",
+        "how often it looks over your memory: day, week or month",
+    ),
+    (
+        "memory-reread",
+        "preferences.memory_reread",
+        "what it finds when it reads your day again at night: apply (keeps it), propose or off",
+    ),
+    (
+        "memory-daily",
+        "preferences.memory_daily",
+        "the most your memory spends by itself in a day, in hundredths: 0 (as the instance), 2, 5, 10, 20, 50, 100 or 500",
+    ),
+    (
         "second-opinion",
         "preferences.second_opinion",
         "a second look at the weighty actions nobody asks you about: free (where it acts without asking), always or never",

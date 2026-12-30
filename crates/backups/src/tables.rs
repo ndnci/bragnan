@@ -297,6 +297,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("answer_live", READ_AGAIN),
     ("proposals", PASSING),
     // Found again at the next look over the memory.
+    ("memory_nights", PASSING),
+    ("memory_finds", PASSING),
     ("memory_tidy", PASSING),
     ("memory_tidy_seen", PASSING),
     ("browser_sessions", PASSING),

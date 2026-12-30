@@ -1,7 +1,7 @@
 # Tidying the memory
 
 The longer Bragnan knows you, the more it remembers twice: the same thing in other words, an address that changed, a trip
-that is over. Once a week, it looks over your memory and proposes what to do about it. You find it at the top of
+that is over. At night, it looks over your memory and proposes what to do about it. You find it at the top of
 **Memory**, and a notification says when something waits for you.
 
 ## What it finds
@@ -27,6 +27,8 @@ In **My Bragnan → Assistant → Tidying your memory**:
   document or from another assistant still waits for your answer.
 - **Never look**.
 
+**How often** says when: every night, once a week or once a month.
+
 Whatever you choose, nothing is forgotten without you.
 
 ## Take apart
@@ -39,6 +41,8 @@ before stay behind the one that took their place, in its history. If you make Br
 Finding memories that look alike costs nothing: it is done on your server. When there are some, one short request goes to
 your model with up to 12 groups of 5 memories, and counts in your spending limits. Memories already compared are not sent
 again. Nothing is looked at with fewer than 10 memories, nor while Bragnan remembers nothing for you.
+
+The most it may spend in a day is shared with [the reading of your day](memory-at-night.md).
 
 An administrator turns it off for everyone in **Administration → Features → Tidying the memory**, or with
 `BRAGNAN_FEATURE_MEMORY_TIDY=off`.

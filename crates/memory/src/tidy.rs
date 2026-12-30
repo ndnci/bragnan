@@ -314,6 +314,12 @@ fn numbers(text: &str) -> BTreeSet<String> {
         .collect()
 }
 
+/// Whether each number of a text is in one of these.
+pub fn numbers_from(text: &str, of: &[&str]) -> bool {
+    let known: BTreeSet<String> = of.iter().flat_map(|t| numbers(t)).collect();
+    numbers(text).is_subset(&known)
+}
+
 /// Whether one text can stand for these: of a length to be kept, no secret, and no number that none of them had.
 pub fn holds(content: &str, of: &[MemoryItem]) -> bool {
     let known: BTreeSet<String> = of.iter().flat_map(|m| numbers(&m.content)).collect();
@@ -611,17 +617,41 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Tidy>, Error> {
         .collect())
 }
 
-/// People with memories that changed since they were last looked at, or that have some at all.
-pub async fn people(pool: &sqlx::PgPool, at_least: i64) -> Result<Vec<(Uuid, Uuid)>, Error> {
-    sqlx::query_as(
-        "SELECT m.tenant_id, m.user_id FROM memory_items m JOIN users u ON u.id = m.user_id
-         WHERE m.superseded_at IS NULL AND u.disabled_at IS NULL
-         GROUP BY m.tenant_id, m.user_id HAVING count(*) >= $1",
+/// How many memories of the person count now.
+pub async fn count(tx: &mut Tx) -> Result<i64, Error> {
+    sqlx::query_scalar(
+        "SELECT count(*) FROM memory_items WHERE user_id = app_user() AND superseded_at IS NULL",
     )
-    .bind(at_least)
-    .fetch_all(pool)
+    .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+/// The memories a text may be about, those that share the most of their words with it first, then who the person is. No
+/// model is asked.
+pub async fn near(tx: &mut Tx, text: &str, limit: usize) -> Result<Vec<MemoryItem>, Error> {
+    // The words that say something: short ones are in every text.
+    let words = |t: &str| -> HashSet<String> {
+        t.split(|c: char| !c.is_alphanumeric())
+            .filter(|w| w.chars().count() > 3)
+            .map(str::to_lowercase)
+            .collect()
+    };
+    let of = words(text);
+    let mut all: Vec<(usize, bool, MemoryItem)> = current(tx)
+        .await?
+        .into_iter()
+        .map(|m| {
+            let share = words(&m.content);
+            let both = share.intersection(&of).count() * 100 / share.len().max(1);
+            let who = m.layer == "profile" || m.fact_key.is_some();
+            (both, who, m)
+        })
+        .filter(|(both, who, _)| *both > 0 || *who)
+        .collect();
+    // The order of those that are equal is kept: the latest first.
+    all.sort_by_key(|&(both, who, _)| std::cmp::Reverse((both, who)));
+    Ok(all.into_iter().take(limit).map(|(_, _, m)| m).collect())
 }
 
 #[cfg(test)]

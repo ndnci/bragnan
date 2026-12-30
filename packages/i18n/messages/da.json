@@ -3114,6 +3114,28 @@
       "keep": "Behold “{name}”",
       "added": "Dens dokumenter vil være i hukommelsen om et par minutter."
     },
+    "found": {
+      "title": "Fundet i dine samtaler",
+      "intro": "Det, du sagde om dig selv i løbet af dagen, og som Bragnan ikke havde noteret. Svar på det, der venter.",
+      "introKept": "Det, Bragnan noterede, da den læste din dag igen. Du kan tage det tilbage i {$foundUndoDays} dage.",
+      "look": "Læs nu",
+      "looking": "Bragnan læser igen det, du skrev. Det tager et minut.",
+      "nothing": "Intet nyt blev fundet. Din dag læses igen i nat.",
+      "wrote": "Du skrev den {date}: “{quote}”",
+      "insteadOf": "I stedet for: {before}",
+      "asRemembered": "Det, der huskes",
+      "waits": "Venter på dig",
+      "waitsInfo": "Intet huskes, før du siger det.",
+      "kept": "Husket",
+      "keptByItself": "Husket af Bragnan",
+      "keptInfo": "Det er blandt dine erindringer, og du kan ændre det der.",
+      "keep": "Husk",
+      "drop": "Husk ikke",
+      "undo": "Tag tilbage",
+      "saved": "Husket.",
+      "dropped": "Ikke husket.",
+      "undone": "Det huskes ikke længere."
+    },
     "tidy": {
       "title": "Ryd op",
       "intro": "Bragnan så over, hvad den husker om dig. Intet ændres, før du svarer.",
@@ -3138,6 +3160,22 @@
       "undo": "Skil ad",
       "undone": "Hvert minde er tilbage, som det var."
     },
+    "reread": {
+      "title": "Læser din dag igen",
+      "about": "Om natten læser Bragnan igen det, du skrev til den i løbet af dagen, for at finde det, den havde overset: en flytning, et nyt job, en smag, en dato, der betyder noget. Private samtaler læses aldrig. Du finder det øverst i din hukommelse.",
+      "label": "Det, den finder",
+      "value_apply": "Husk det",
+      "value_propose": "Spørg mig",
+      "value_off": "Læs aldrig igen",
+      "hint_apply": "Det føjes til dine erindringer, og du får besked. Du kan tage det tilbage i {$foundUndoDays} dage. Det mest private, såsom dit helbred, spørger dig stadig.",
+      "hint_propose": "Du svarer på hvert enkelt, og kan ændre ordene først.",
+      "hint_off": "Kun det, der noteres under en samtale, huskes.",
+      "daily": "Det maksimale, den bruger på en dag",
+      "dailyHint": "Til at læse din dag igen og rydde op i din hukommelse om natten. Den bruger den lette model, når der er en.",
+      "daily_instance": "Som denne instans tillader",
+      "daily_instanceHint": "En administrator har valgt dette beløb, og dit er aldrig højere.",
+      "daily_amount": "{amount} om dagen"
+    },
     "tidySetting": {
       "title": "Rydder op i din hukommelse",
       "about": "En gang om ugen ser Bragnan over, hvad den husker om dig: hvad der siger det samme to gange, hvad der modsiger sig selv, hvad der er forbi. Du finder det øverst i din hukommelse. Intet bliver nogensinde glemt uden dig.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Du svarer på hvert forslag og kan ændre teksten først.",
       "hint_apply": "Bragnan gør det og fortæller dig. Du kan skille dem ad i {$tidyUndoDays} dage. Hvad der kommer fra et dokument, spørger stadig dig.",
       "hint_off": "Din hukommelse bliver ikke set over.",
+      "every": "Hvor ofte",
+      "every_day": "Hver nat",
+      "every_week": "En gang om ugen",
+      "every_month": "En gang om måneden",
       "open": "Se min erindring"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Skrivning af eksempler",
       "task": "Opgave overladt til Bragnan",
       "goal": "Omgang af et mål",
-      "reading": "Læser et dokument"
+      "reading": "Læser et dokument",
+      "memory": "Læser dagen igen, rydder op i hukommelsen"
     },
     "steps": "{count, plural, one {# trin} other {# trin}}",
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Foreslå: det bliver hos det, der er på skærmen, og det andet emne foreslås",
         "value_off": "Fra: det bliver hos det, der er på skærmen"
       },
+      "memory_by_itself": {
+        "name": "Det, erindringer bruger af sig selv",
+        "about": "Det meste, hver persons hukommelse må bruge på en dag, om natten, til at læse deres dag igen og blive ryddet op. I hundrededele af denne instans' valuta: 20 er 0,20. Alle kan vælge mindre i Min Bragnan, Assistent. En model uden en kendt pris tæller ikke med."
+      },
       "private_hours": {
         "name": "Private samtaler",
         "about": "Hvor længe en privat samtale forbliver efter dens sidste besked, før den slettes helt. Personer starter en fra menuen ved siden af send-knappen, og kan slette den tidligere.",
@@ -14227,6 +14274,12 @@
         "about": "I Memory kan hver person vælge mapper fra deres drev. Deres dokumenter læses ind i den pågældende persons hukommelse, læses igen, når de ændres, og glemmes, når de forlader mappen. Intet læses, før nogen vælger en mappe.",
         "value_on": "Til: personer kan vælge mapper fra deres drev",
         "value_off": "Fra: ingen mappe overvåges, og det, der blev læst, forbliver"
+      },
+      "feature_memory_reread": {
+        "name": "At læse dagen igen",
+        "about": "Om natten læser Bragnan igen det, hver person skrev til den i løbet af dagen, og husker det, den havde overset. Hver person ser, hvad der blev fundet, tager det tilbage, beder om at blive spurgt først eller slår dette fra. Private samtaler læses aldrig. Et par korte anmodninger til den lette model eller til hovedmodellen, som tæller med i deres forbrugsgrænser.",
+        "value_on": "Til: det, hver person skrev, læses igen om natten",
+        "value_off": "Fra: intet læses igen"
       },
       "feature_memory_tidy": {
         "name": "Rydder op i hukommelsen",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Læsning af en fil til hukommelsen",
       "memory_install_model": "Installation af hukommelsessøgningsmodellen",
       "memory_sweep": "Oprydning i hukommelsen",
-      "memory_tidy": "Finder hvis hukommelse der skal ses over",
+      "memory_night": "Finder ud af, hvis hukommelse der skal læses igen",
+      "memory_night_one": "En erindrings nat",
       "memory_tidy_one": "Ser over en hukommelse",
       "models_refresh": "Læser igen, hvilke modeller dine tjenester tilbyder",
       "notify_deliver": "Afsendelse af notifikationer",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan starter denne opgave forfra. Det koster som en ny anmodning.",
       "notNow": "Bragnan begynder ikke denne opgave. Du kan overlade den til Bragnan senere.",
       "stop": "Bragnan stopper med at arbejde på denne opgave. Opgaven bliver på din liste."
+    },
+    "found": {
+      "look": "Læser det, du skrev siden sidste gang, uden at vente til i nat. Det er én kort anmodning til din model.",
+      "keep": "Det føjes til dine erindringer med ordene ovenfor. Du kan tage det tilbage i {$foundUndoDays} dage.",
+      "drop": "Det huskes ikke, og du bliver ikke spurgt igen.",
+      "undo": "Bragnan glemmer det og lærer det ikke igen. Hvis det havde taget en anden erindrings plads, kommer den tilbage."
     },
     "tidy": {
       "look": "Leder efter erindringer, der siger det samme, eller som er forbi, og foreslår, hvad der skal gøres. Intet ændres, før du svarer.",

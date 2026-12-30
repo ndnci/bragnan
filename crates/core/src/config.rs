@@ -428,6 +428,9 @@ pub struct Config {
     pub topics: Filing,
     /// The arrangement of the home screen (`BRAGNAN_HOME_LAYOUT`), for who chose nothing (ADR-0156).
     pub home_layout: &'static str,
+    /// The most the memory of one person spends by itself in a day, in hundredths of the currency of the instance
+    /// (`BRAGNAN_MEMORY_DAILY`, ADR-0256); 0: no limit.
+    pub memory_daily: u32,
     /// Hours a private conversation stays after its last message (ADR-0118).
     pub private_hours: u32,
     /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
@@ -1716,6 +1719,7 @@ impl Config {
                 reason: format!("must be one of {}", crate::layouts::LAYOUTS.join(", ")),
             })?,
         };
+        let memory_daily: u32 = parse_or(&get, "BRAGNAN_MEMORY_DAILY", 20)?;
         let private_hours: u32 = parse_or(&get, "BRAGNAN_PRIVATE_HOURS", 24)?;
         if !PRIVATE_HOURS.contains(&private_hours) {
             return Err(ConfigError::Invalid {
@@ -2127,6 +2131,7 @@ impl Config {
             learning,
             topics,
             home_layout,
+            memory_daily,
             private_hours,
             private_listed,
             wake_phrase,

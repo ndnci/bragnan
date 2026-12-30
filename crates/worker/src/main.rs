@@ -345,6 +345,7 @@ impl Process {
             reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
             learning: cfg.learning,
         };
+        let nights = bragnan_agent::memory_night::Allowed::new(&cfg.features, cfg.memory_daily);
         let training = bragnan_worker::training_jobs::Training {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             stores: stores.clone(),
@@ -564,8 +565,10 @@ impl Process {
                 config: cfg.teaching.clone(),
             },
         ))
-        .register(bragnan_agent::memory_tidy::Week {
-            on: cfg.features.has(bragnan_agent::memory_tidy::FEATURE),
+        .register(bragnan_agent::memory_night::Nights(nights))
+        .register(bragnan_agent::memory_night::One {
+            allowed: nights,
+            learner: learner.clone(),
         })
         .register(bragnan_agent::memory_tidy::One {
             on: cfg.features.has(bragnan_agent::memory_tidy::FEATURE),

@@ -1324,6 +1324,12 @@ pub fn router(state: AppState) -> Router {
             get(routes::memory_tidy::list).post(routes::memory_tidy::look),
         )
         .route("/memory/tidy/{id}", post(routes::memory_tidy::answer))
+        .route(
+            "/memory/finds",
+            get(routes::memory_finds::list).post(routes::memory_finds::look),
+        )
+        .route("/memory/finds/{id}", post(routes::memory_finds::answer))
+        .route("/memory/finds/{id}/undo", post(routes::memory_finds::undo))
         .route("/memory/tidy/{id}/undo", post(routes::memory_tidy::undo))
         .route("/memory/sources", get(routes::memory::list_sources))
         .route("/memory/sources/note", post(routes::memory::add_note))

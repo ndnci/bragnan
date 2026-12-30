@@ -174,9 +174,18 @@
       "section": "features"
     },
     {
+      "id": "memory_reread",
+      "name": "Reading the day again",
+      "about": "At night, Bragnan reads again what people wrote to it during the day, and remembers what it had missed. Each person sees what was found, takes it back or turns this off",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "memory_tidy",
       "name": "Tidying the memory",
-      "about": "Once a week, Bragnan proposes to put together memories that say the same, and to forget what no longer holds",
+      "about": "At night, Bragnan proposes to put together memories that say the same, and to forget what no longer holds",
       "group": "work",
       "switch": "own",
       "default": true,

@@ -124,6 +124,13 @@ pub struct PreferencesDto {
     pub sort_files: bool,
     /// What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`.
     pub memory_tidy: String,
+    /// How often it is tidied: `day`, `week` or `month`.
+    pub memory_tidy_every: String,
+    /// What the assistant does with what it finds when it reads the day again at night (ADR-0256): `apply`, `propose` or
+    /// `off`.
+    pub memory_reread: String,
+    /// The most the memory spends by itself in a day, in hundredths of the currency; 0: as the instance.
+    pub memory_daily: i32,
     /// Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
     /// assistant acts without asking), `always` or `never`.
     pub second_opinion: String,
@@ -244,6 +251,9 @@ impl From<Me> for MeDto {
                     automation_care: m.user.preferences.automation_care,
                     sort_files: m.user.preferences.sort_files,
                     memory_tidy: m.user.preferences.memory_tidy,
+                    memory_tidy_every: m.user.preferences.memory_tidy_every,
+                    memory_reread: m.user.preferences.memory_reread,
+                    memory_daily: m.user.preferences.memory_daily,
                     second_opinion: m.user.preferences.second_opinion,
                     advice: m.user.preferences.advice,
                     hide_personal: m.user.preferences.hide_personal,
@@ -373,6 +383,9 @@ pub struct UpdatePreferencesRequest {
     pub automation_care: Option<bool>,
     pub sort_files: Option<bool>,
     pub memory_tidy: Option<String>,
+    pub memory_tidy_every: Option<String>,
+    pub memory_reread: Option<String>,
+    pub memory_daily: Option<i32>,
     pub second_opinion: Option<String>,
     pub advice: Option<bool>,
     pub hide_personal: Option<bool>,
@@ -432,6 +445,9 @@ pub async fn update_me(
                 automation_care: p.automation_care,
                 sort_files: p.sort_files,
                 memory_tidy: p.memory_tidy,
+                memory_tidy_every: p.memory_tidy_every,
+                memory_reread: p.memory_reread,
+                memory_daily: p.memory_daily,
                 second_opinion: p.second_opinion,
                 advice: p.advice,
                 hide_personal: p.hide_personal,

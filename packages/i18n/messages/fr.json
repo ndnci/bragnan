@@ -3114,6 +3114,28 @@
       "keep": "Conserver « {name} »",
       "added": "Ses documents seront dans la mémoire dans quelques minutes."
     },
+    "found": {
+      "title": "Trouvé dans vos conversations",
+      "intro": "Ce que vous avez dit de vous-même pendant la journée et que Bragnan n’avait pas noté. Répondez à ce qui vous attend.",
+      "introKept": "Ce que Bragnan a noté en relisant votre journée. Vous pouvez le reprendre pendant {$foundUndoDays} jours.",
+      "look": "Lire maintenant",
+      "looking": "Bragnan relit ce que vous avez écrit. Cela prend une minute.",
+      "nothing": "Rien de nouveau n’a été trouvé. Votre journée sera relue ce soir.",
+      "wrote": "Vous avez écrit, le {date} : « {quote} »",
+      "insteadOf": "À la place de : {before}",
+      "asRemembered": "Ce qui est mémorisé",
+      "waits": "Vous attend",
+      "waitsInfo": "Rien n’est mémorisé avant que vous ne le disiez.",
+      "kept": "Mémorisé",
+      "keptByItself": "Mémorisé par Bragnan",
+      "keptInfo": "Cela fait partie de vos souvenirs, et vous pouvez le modifier à cet endroit.",
+      "keep": "Mémoriser",
+      "drop": "Ne pas mémoriser",
+      "undo": "Reprendre",
+      "saved": "Mémorisé.",
+      "dropped": "Non mémorisé.",
+      "undone": "Ce n’est plus mémorisé."
+    },
     "tidy": {
       "title": "Faire le ménage",
       "intro": "Bragnan a examiné ce dont il se souvient de vous. Rien ne change tant que vous ne répondez pas.",
@@ -3138,6 +3160,22 @@
       "undo": "Défaire",
       "undone": "Chaque souvenir est revenu comme avant."
     },
+    "reread": {
+      "title": "Relire votre journée",
+      "about": "Le soir, Bragnan relit ce que vous lui avez écrit pendant la journée, pour ce qu’il avait manqué : un déménagement, un nouveau travail, un goût, une date qui compte. Les conversations privées ne sont jamais lues. Vous le trouvez en haut de votre mémoire.",
+      "label": "Ce qu’il trouve",
+      "value_apply": "Le mémoriser",
+      "value_propose": "Me demander",
+      "value_off": "Ne plus relire",
+      "hint_apply": "Cela rejoint vos souvenirs, et vous en êtes informé. Vous pouvez le reprendre pendant {$foundUndoDays} jours. Ce qui est le plus privé, comme votre santé, vous demande toujours votre avis.",
+      "hint_propose": "Vous répondez pour chacun, et pouvez d’abord modifier les mots.",
+      "hint_off": "Seul ce qui est noté pendant une conversation est mémorisé.",
+      "daily": "Le maximum dépensé par jour",
+      "dailyHint": "Pour relire votre journée et ranger votre mémoire le soir. Il utilise le modèle léger lorsqu’il y en a un.",
+      "daily_instance": "Selon ce que cette instance permet",
+      "daily_instanceHint": "Un administrateur a choisi ce montant, et le vôtre ne le dépasse jamais.",
+      "daily_amount": "{amount} par jour"
+    },
     "tidySetting": {
       "title": "Ranger votre mémoire",
       "about": "Une fois par semaine, Bragnan examine ce dont il se souvient de vous : ce qui dit la même chose deux fois, ce qui se contredit, ce qui est fini. Vous le trouvez en haut de votre mémoire. Rien n’est jamais oublié sans vous.",
@@ -3148,6 +3186,10 @@
       "hint_propose": "Vous répondez à chaque proposition et pouvez d’abord modifier le texte.",
       "hint_apply": "Bragnan le fait et vous le dit. Vous pouvez les défaire pendant {$tidyUndoDays} jours. Ce qui vient d’un document vous demande encore.",
       "hint_off": "Votre mémoire n’est pas examinée.",
+      "every": "Fréquence",
+      "every_day": "Chaque soir",
+      "every_week": "Une fois par semaine",
+      "every_month": "Une fois par mois",
       "open": "Voir ma mémoire"
     },
     "notes": {
@@ -5747,7 +5789,8 @@
       "teaching": "Rédaction d’exemples",
       "task": "Tâche laissée à Bragnan",
       "goal": "Tour d’un objectif",
-      "reading": "Lecture d’un document"
+      "reading": "Lecture d’un document",
+      "memory": "Relire la journée, ranger la mémoire"
     },
     "steps": "{count, plural, one {# étape} other {# étapes}}",
     "helpers": "{count, plural, one {# assistant} other {# assistants}}",
@@ -13906,6 +13949,10 @@
         "value_propose": "Proposer : elle reste avec ce qui est à l’écran, et l’autre sujet est proposé",
         "value_off": "Désactivé : elle reste avec ce qui est à l’écran"
       },
+      "memory_by_itself": {
+        "name": "Ce que les mémoires dépensent d’elles-mêmes",
+        "about": "Le maximum que la mémoire de chaque personne peut dépenser par jour, le soir, pour relire sa journée et être rangée. En centièmes de la devise de cette instance : 20 correspond à 0,20. Chacun peut choisir moins dans Mon Bragnan, Assistant. Un modèle sans prix connu ne compte pour rien."
+      },
       "private_hours": {
         "name": "Conversations privées",
         "about": "Durée de conservation d’une conversation privée après son dernier message, avant sa suppression complète. On en démarre une depuis le menu à côté du bouton d’envoi, et on peut la supprimer plus tôt.",
@@ -14227,6 +14274,12 @@
         "about": "Dans la Mémoire, chaque personne peut choisir des dossiers de ses stockages en ligne. Ses documents sont lus dans la mémoire de cette personne, puis relus lorsqu’ils changent, et oubliés lorsqu’elle quitte le dossier. Rien n’est lu tant que quelqu’un n’a pas choisi un dossier.",
         "value_on": "Activé : les personnes peuvent choisir des dossiers de leurs stockages en ligne",
         "value_off": "Désactivé : aucun dossier n’est consulté, et ce qui a été lu reste"
+      },
+      "feature_memory_reread": {
+        "name": "Relire la journée",
+        "about": "Le soir, Bragnan relit ce que chaque personne lui a écrit pendant la journée, et mémorise ce qu’il avait manqué. Chaque personne voit ce qui a été trouvé, le reprend, demande à être consultée d’abord, ou désactive cette fonction. Les conversations privées ne sont jamais lues. Quelques courtes demandes au modèle léger, ou au modèle principal, qui comptent dans leurs limites de dépenses.",
+        "value_on": "Activé : ce que chaque personne a écrit est relu le soir",
+        "value_off": "Désactivé : rien n’est relu"
       },
       "feature_memory_tidy": {
         "name": "Ranger la mémoire",
@@ -15451,7 +15504,8 @@
       "memory_ingest": "Lecture d’un fichier pour la mémoire",
       "memory_install_model": "Installation du modèle de recherche dans la mémoire",
       "memory_sweep": "Rangement de la mémoire",
-      "memory_tidy": "Trouver quelle mémoire examiner",
+      "memory_night": "Recherche de la mémoire à relire",
+      "memory_night_one": "La nuit d’un souvenir",
       "memory_tidy_one": "Examiner une mémoire",
       "models_refresh": "Relecture des modèles que vos services offrent",
       "notify_deliver": "Envoi des notifications",
@@ -16432,6 +16486,12 @@
       "again": "Bragnan recommence cette tâche. Cela coûte autant qu’une nouvelle demande.",
       "notNow": "Bragnan ne commence pas cette tâche. Vous pourrez la lui confier plus tard.",
       "stop": "Bragnan arrête de travailler sur cette tâche. Elle reste dans votre liste."
+    },
+    "found": {
+      "look": "Lit ce que vous avez écrit depuis la dernière fois, sans attendre ce soir. C’est une courte demande à votre modèle.",
+      "keep": "Cela rejoint vos souvenirs, avec les mots ci-dessus. Vous pouvez le reprendre pendant {$foundUndoDays} jours.",
+      "drop": "Ce n’est pas mémorisé, et on ne vous le demandera plus.",
+      "undo": "Bragnan l’oublie et ne l’apprend plus. S’il avait pris la place d’un autre souvenir, celui-ci revient."
     },
     "tidy": {
       "look": "Cherche les souvenirs qui disent la même chose, ou qui sont dépassés, et propose quoi faire. Rien ne change avant votre réponse.",
