@@ -227,17 +227,19 @@ export function TerminalView({
       />
       {phone && (
         <div role="group" aria-label={t("keys.label")} dir="ltr" className="flex flex-wrap gap-1.5">
-          <Button
-            size="xs"
-            variant={ctrl ? "filled" : "default"}
-            aria-pressed={ctrl}
-            onClick={() => {
-              setCtrl(!ctrl);
-              term.current?.focus();
-            }}
-          >
-            {t("keys.ctrl")}
-          </Button>
+          <Explained info={tips("ctrl")}>
+            <Button
+              size="xs"
+              variant={ctrl ? "filled" : "default"}
+              aria-pressed={ctrl}
+              onClick={() => {
+                setCtrl(!ctrl);
+                term.current?.focus();
+              }}
+            >
+              {t("keys.ctrl")}
+            </Button>
+          </Explained>
           {(["esc", "tab"] as const).map((key) => (
             <Button key={key} size="xs" variant="default" onClick={() => press(key)}>
               {t(`keys.${key}`)}
@@ -246,15 +248,16 @@ export function TerminalView({
           {(["left", "up", "down", "right"] as const).map((key) => {
             const Arrow = ARROWS[key];
             return (
-              <ActionIcon
-                key={key}
-                size={30}
-                variant="default"
-                aria-label={t(`keys.${key}`)}
-                onClick={() => press(key)}
-              >
-                <Arrow size={16} aria-hidden="true" />
-              </ActionIcon>
+              <Tooltip key={key} label={t(`keys.${key}`)}>
+                <ActionIcon
+                  size={30}
+                  variant="default"
+                  aria-label={t(`keys.${key}`)}
+                  onClick={() => press(key)}
+                >
+                  <Arrow size={16} aria-hidden="true" />
+                </ActionIcon>
+              </Tooltip>
             );
           })}
         </div>

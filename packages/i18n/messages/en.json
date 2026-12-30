@@ -17287,7 +17287,8 @@
     "serverTerminal": {
       "again": "Asks the server again whether the command was run there.",
       "open": "Starts a session on the server, with everything the owner of the Bragnan folder may do there. Every administrator of the server is told.",
-      "close": "Ends the session. A command that still runs in it is stopped."
+      "close": "Ends the session. A command that still runs in it is stopped.",
+      "ctrl": "Held for the next key only: this one, then C, stops the command that runs."
     }
   },
   "asGoal": {
