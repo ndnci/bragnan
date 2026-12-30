@@ -8228,6 +8228,7 @@ test("apis: one that wants an account is signed in to on the page of its service
   await add.getByRole("textbox", { name: /^Address of the sign-in page/ }).fill(`${api.origin}/authorize`);
   await add.getByRole("textbox", { name: /^Address that gives tokens/ }).fill(`${api.origin}/token`);
   await add.getByRole("textbox", { name: /^Scopes/ }).fill("read write offline.access");
+  await add.getByRole("textbox", { name: /^Test address/ }).fill("/me");
   await add.getByRole("textbox", { name: "Client ID" }).fill(app.id);
   await add.getByLabel("Client secret", { exact: true }).fill(app.secret);
   await add.getByRole("textbox", { name: /^Name/ }).fill("Chirps");

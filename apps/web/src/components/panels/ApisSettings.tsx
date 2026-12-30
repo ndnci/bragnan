@@ -295,7 +295,8 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
             </small>
           )}
           {state === "signIn" && (
-            <Notice className="mt-1.5">
+            // A sign-in still to do is a step, not something that went wrong.
+            <Notice className="mt-1.5" tone={c.status === "sign_in" ? "warn" : "danger"}>
               {t(c.status === "sign_in" ? "account.needed" : "account.refused")}
             </Notice>
           )}
