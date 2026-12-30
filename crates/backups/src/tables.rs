@@ -89,6 +89,8 @@ pub const TABLES: &[Table] = &[
     t("messages", Row("conversation_id", "conversations")),
     t("message_attachments", Row("message_id", "messages")),
     t("topic_corrections", Member),
+    t("topic_guidance", Member),
+    t("space_guidance", Workspace),
     t("automations", Member),
     t("automation_scripts", Row("automation_id", "automations")),
     t("automation_sign_ins", Row("automation_id", "automations")),

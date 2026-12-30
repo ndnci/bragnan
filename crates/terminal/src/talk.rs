@@ -132,7 +132,7 @@ pub const LEFT: u8 = 130;
 /// The most a pipe can add to a message; more is a file.
 const PIPED_BYTES: u64 = 64 * 1024;
 
-async fn topic(client: &mut Client, said: &str) -> Result<(String, String)> {
+pub async fn topic(client: &mut Client, said: &str) -> Result<(String, String)> {
     let all = client.get("/api/v1/memory/contexts?limit=200").await?;
     let one = pick(rows(&all), said, "id", "title")?;
     Ok((text(one, "id").to_owned(), clean(text(one, "title"))))
@@ -162,7 +162,7 @@ fn named(m: &Value) -> String {
 }
 
 /// The model a person names, as the API wants it.
-async fn model(client: &mut Client, said: &str) -> Result<Value> {
+pub async fn model(client: &mut Client, said: &str) -> Result<Value> {
     let choice = client.get("/api/v1/models/choice").await?;
     ensure!(
         choice["allowed"] == true,

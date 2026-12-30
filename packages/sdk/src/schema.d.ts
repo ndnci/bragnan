@@ -6932,6 +6932,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/memory/contexts/{id}/guidance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTopicGuidance"];
+        put: operations["setTopicGuidance"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/memory/contexts/{id}/merge": {
         parameters: {
             query?: never;
@@ -11731,6 +11747,22 @@ export interface paths {
         patch: operations["updateWorkspace"];
         trace?: never;
     };
+    "/api/v1/workspaces/{id}/guidance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSpaceGuidance"];
+        put: operations["setSpaceGuidance"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/icon": {
         parameters: {
             query?: never;
@@ -15496,6 +15528,8 @@ export interface components {
             archived_at?: string | null;
             /** Format: date-time */
             created_at: string;
+            /** @description The assistant follows instructions, or a model, of its own in it (ADR-0257). */
+            guided: boolean;
             /** Format: uuid */
             id: string;
             kind: string;
@@ -17020,6 +17054,41 @@ export interface components {
             options: components["schemas"]["TableFieldOptions"];
             /** @description Some of its values, as the file has them. */
             samples: string[];
+        };
+        Guidance: {
+            /** @description Bragnan wrote the instructions, and the person agreed. */
+            by_agent: boolean;
+            /** @description Files to refer to. Those deleted since are left out. */
+            files: components["schemas"]["GuidanceFile"][];
+            model?: string | null;
+            /**
+             * Format: uuid
+             * @description The model that answers in this topic, unless one is chosen for a message; never for a space.
+             */
+            provider_id?: string | null;
+            /** @description The tools it does without. */
+            tools_off: string[];
+            /** Format: date-time */
+            updated_at?: string | null;
+            /** @description Who changed it last, in a space. */
+            updated_by?: string | null;
+            /** @description The instructions, in the words of who wrote them. */
+            words: string;
+        };
+        /** @description A file it refers to, that the person can still open. */
+        GuidanceFile: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        GuidanceView: components["schemas"]["Guidance"] & {
+            /** @description The person may change it: always in their own topic, as an owner or administrator in a space. */
+            can_change: boolean;
+            /**
+             * @description Why the model of the topic does not answer, when it does not: `model_choice_off`, `model_not_allowed`,
+             *     `model_unavailable`, `model_unknown`…
+             */
+            model_problem?: string | null;
         };
         /** @description One thing learned, as its owner sees it. */
         Habit: {
@@ -22756,6 +22825,20 @@ export interface components {
              *     the person had is deleted.
              */
             drawn?: string | null;
+        };
+        SetGuidance: {
+            /** @description Files to refer to. */
+            files?: string[];
+            model?: string | null;
+            /**
+             * Format: uuid
+             * @description The model that answers, with its provider; a topic only.
+             */
+            provider_id?: string | null;
+            /** @description Tools the assistant does without there. */
+            tools_off?: string[];
+            /** @description The instructions; empty for none. */
+            words: string;
         };
         SetInBrief: {
             /**
@@ -43205,6 +43288,84 @@ export interface operations {
             };
         };
     };
+    getTopicGuidance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuidanceView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setTopicGuidance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetGuidance"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuidanceView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     mergeContext: {
         parameters: {
             query?: never;
@@ -55157,6 +55318,92 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSpaceGuidance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuidanceView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setSpaceGuidance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetGuidance"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuidanceView"];
+                };
             };
             403: {
                 headers: {

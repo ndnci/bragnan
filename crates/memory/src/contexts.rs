@@ -28,6 +28,8 @@ pub struct Context {
     pub merged_into: Option<Uuid>,
     pub message_count: i32,
     pub memory_count: i64,
+    /// The assistant follows instructions, or a model, of its own in it (ADR-0257).
+    pub guided: bool,
     #[serde(with = "time::serde::rfc3339::option")]
     pub archived_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
@@ -39,6 +41,7 @@ pub struct Context {
 const COLUMNS: &str = "c.id, c.workspace_id, c.kind::text AS kind, c.title, c.summary, c.summary_stale, c.pinned,
     c.merged_into, c.message_count,
     (SELECT count(*) FROM memory_items m WHERE m.context_id = c.id AND m.superseded_at IS NULL) AS memory_count,
+    EXISTS (SELECT 1 FROM topic_guidance g WHERE g.context_id = c.id) AS guided,
     c.archived_at, c.last_active_at, c.created_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, utoipa::ToSchema)]
@@ -452,6 +455,7 @@ pub async fn merge(tx: &mut Tx, scope: Scope, from: Uuid, into: Uuid) -> Result<
             .map_err(db_err)?;
     }
     crate::corrections::merged(tx, from, into).await?;
+    guidance_follows(tx, from, into).await?;
     sqlx::query(
         "UPDATE contexts SET merged_into = $2, message_count = 0, keywords = '', archived_at = now(), updated_at = now()
          WHERE id = $1",
@@ -490,6 +494,27 @@ pub async fn merge(tx: &mut Tx, scope: Scope, from: Uuid, into: Uuid) -> Result<
     )
     .await?;
     get(tx, into).await
+}
+
+/// What the assistant follows in a topic (ADR-0257) goes with it into the other one. Where both have instructions, both are
+/// kept, one after the other, when there is room; those of the topic that stays come first, and its other settings hold.
+async fn guidance_follows(tx: &mut Tx, from: Uuid, into: Uuid) -> Result<(), Error> {
+    for sql in [
+        "UPDATE topic_guidance SET context_id = $2, updated_at = now()
+         WHERE context_id = $1 AND NOT EXISTS (SELECT 1 FROM topic_guidance WHERE context_id = $2)",
+        "UPDATE topic_guidance b SET words = btrim(b.words || E'\\n\\n' || a.words, E'\\n'), updated_at = now()
+         FROM topic_guidance a
+         WHERE a.context_id = $1 AND b.context_id = $2 AND a.words <> '' AND a.words <> b.words
+           AND char_length(a.words) + char_length(b.words) + 2 <= 4000",
+    ] {
+        sqlx::query(sql)
+            .bind(from)
+            .bind(into)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    }
+    Ok(())
 }
 
 /// Moves the given messages (and what was learned from them) into a new context.

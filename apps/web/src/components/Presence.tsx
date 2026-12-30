@@ -773,7 +773,9 @@ export function Presence({ opening }: { opening?: string }) {
             ? { how: run.private, onLeave: leavePrivate, onDelete: () => void deletePrivate() }
             : null
         }
-        topic={held && { title: held.title, onLeave: () => holdTopic(null) }}
+        topic={
+          held?.context_id ? { id: held.context_id, title: held.title, onLeave: () => holdTopic(null) } : null
+        }
         canSend={can(role, "ask") && (agent.ready || agent.loading)}
         onUnavailable={can(role, "ask") ? connectModel : undefined}
         unavailable={can(role, "ask") ? undefined : t("composer.roleOff")}

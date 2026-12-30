@@ -224,7 +224,7 @@ function routingText(
 ): string {
   switch (reason) {
     case "chosen":
-      return t("chosen", { model, when: t(`chosenFor.${chosenBy === "kept" ? "kept" : "message"}`) });
+      return t("chosen", { model, when: t(`chosenFor.${chosenBy === "kept" || chosenBy === "topic" ? chosenBy : "message"}`) });
     case "writes_code":
       return t("writesCode", { model });
     case "code_helper":

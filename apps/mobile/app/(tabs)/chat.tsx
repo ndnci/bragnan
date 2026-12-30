@@ -1194,7 +1194,7 @@ export default function Chat() {
             <WakeChip short={turns.length > 0} />
           </View>
           {secret && <PrivateChip how={secret} conversation={conversation} onLeave={leave} />}
-          {held && <TopicChip title={held.title} onLeave={() => setHeld(null)} />}
+          {held && <TopicChip id={held.id} title={held.title} onLeave={() => setHeld(null)} />}
           <Composer
             ref={guided.composer}
             input={input}

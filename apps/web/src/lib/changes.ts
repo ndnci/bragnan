@@ -1,6 +1,6 @@
 import { EVERYTHING, type ChangeKind, type Changes } from "@bragnan/client/changes";
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
-import { automationKeys, computerKeys, fileKeys, peopleKeys } from "./api";
+import { automationKeys, computerKeys, fileKeys, guidanceKeys, memoryKeys, peopleKeys } from "./api";
 import { copyKeys } from "./copies";
 import { inboxKeys, keys } from "./queryKeys";
 import { tableKeys } from "./tables";
@@ -17,6 +17,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
       : [tableKeys.lists, tableKeys.pins, tableKeys.imports, ...ids.flatMap(tableKeys.of)],
   // The rows it writes are said by the tables; the card of its import is read with it.
   copies: () => [copyKeys.all],
+  guidance: () => [guidanceKeys.all, memoryKeys.everyContext],
   comments: (ids) => (ids.length === 0 ? [fileKeys.everyComment] : ids.map(fileKeys.comments)),
 };
 

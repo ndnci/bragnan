@@ -29,6 +29,7 @@ import { useRelativeTime } from "@/lib/time";
 import { usePanelRoute, useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../../Explain";
+import { GuidanceLine } from "../Guidance";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
 import { Select } from "../../Select";
 
@@ -179,6 +180,11 @@ function TopicRow({
                 {t("topics.pinned")}
               </InfoBadge>
             )}
+            {c.guided && (
+              <InfoBadge info={t("topics.guidedInfo")} size="xs" variant="light" color="accent">
+                {t("topics.guided")}
+              </InfoBadge>
+            )}
           </div>
           {c.summary && <p className="m-0 mt-1 text-xs text-muted">{c.summary}</p>}
         </div>
@@ -246,7 +252,8 @@ function TopicDetail({ context: c, others }: { context: Context; others: Context
   const [title, setTitle] = useState("");
 
   return (
-    <div className="flex flex-col gap-3 border-t border-line pt-3">
+    <div className="flex flex-col gap-3">
+      <GuidanceLine place={{ kind: "topic", id: c.id }} name={c.title} />
       {!messages.data ? (
         <ListSkeleton />
       ) : messages.data.length === 0 ? (
