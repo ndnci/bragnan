@@ -202,6 +202,7 @@ export class DemoApi {
     private readonly options: DemoOptions,
   ) {
     const days = daysSince(recordedAt, options.now ?? Date.now());
+    const passed = ((options.now ?? Date.now()) - Date.parse(recordedAt)) / 86_400_000;
     this.now = () => options.now ?? Date.now();
     this.uuid = options.uuid ?? (() => crypto.randomUUID());
     this.contract = new Contract(options.contract);
@@ -210,7 +211,7 @@ export class DemoApi {
     this.entries = this.state.entries;
     for (const [k, r] of Object.entries(account.responses)) {
       const isJson = r.type.endsWith("json");
-      const body = isJson ? shiftDates(parse(r.body), days) : r.body;
+      const body = isJson ? shiftDates(parse(r.body), days, passed) : r.body;
       this.entries.set(shiftKey(k, days), { status: r.status, type: r.type, body });
     }
     const me = this.state.object("/api/v1/me");

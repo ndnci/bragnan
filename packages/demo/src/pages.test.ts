@@ -136,6 +136,8 @@ describe("the days of the account that has a past", () => {
     expect((await get<{ lines: unknown[] }>(api, "/bank/lines?q=cafe")).lines).toHaveLength(1);
     expect((await get<{ lines: unknown[] }>(api, "/bank/lines?way=in")).lines).toHaveLength(1);
     expect(await get<unknown[]>(api, "/health-data/days?from=2026-04-18&to=2026-04-20")).toHaveLength(3);
+    // The phone app asks for all of them, without a first and a last day.
+    expect((await get<unknown[]>(api, "/health-data/days")).length).toBeGreaterThan(3);
     const spent = (await get<{ day: string; cost_micros: number }[]>(api, "/usage?days=31"))
       .filter((d) => d.day.startsWith("2026-04"))
       .reduce((sum, d) => sum + d.cost_micros, 0);

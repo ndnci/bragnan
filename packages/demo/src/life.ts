@@ -347,7 +347,9 @@ export class DemoLife {
         return HEALTH.map(([steps, sleep_minutes, heart_resting, weight], i) => ({
           ...this.state.make("HealthDay", { steps, sleep_minutes, heart_resting, weight, workouts: [] }),
           day: this.day(-i),
-        })).filter((d) => d.day >= text("from") && d.day <= text("to"));
+        })).filter(
+          (d) => (!asked.get("from") || d.day >= text("from")) && (!asked.get("to") || d.day <= text("to")),
+        );
       case `${V1}/bank/lines`: {
         const words = plain(text("q")).split(/\s+/).filter(Boolean);
         const lines = this.lines.filter((l) => {

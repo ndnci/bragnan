@@ -115,7 +115,13 @@ export function WeatherTile({ config, tone }: { config: TileConfig; tone: string
                 .join(", ")}
               style={own.day}
             >
-              <Text numberOfLines={1} style={[styles.about, { color: theme.muted }]}>
+              {/* "Today" is a long word in some languages, for a sixth of the width. */}
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.6}
+                style={[styles.about, { color: theme.muted }]}
+              >
                 {day}
               </Text>
               <Icon name={skyIcon(that)} color={tone} size={20} width={1.5} />
