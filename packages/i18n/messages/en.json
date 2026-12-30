@@ -17454,6 +17454,18 @@
       "notYet": "No bank account is connected yet.",
       "connect": "Connect a bank",
       "unknown": "Not known"
+    },
+    "first": {
+      "label": "What opens first",
+      "about": "What you see when you come to Bragnan, in a browser and in the phone app.",
+      "home": "The home screen",
+      "homeHint": "The sphere, your requests and the message box.",
+      "badge": "Opens first",
+      "badgeInfo": "You see this page when you come to Bragnan. Its menu puts the home screen first again.",
+      "do": "Open this page first",
+      "doAbout": "You see it when you come to Bragnan. The home screen stays one press away.",
+      "undo": "Open the home screen first",
+      "undoAbout": "This page stays here with the others."
     }
   }
 }

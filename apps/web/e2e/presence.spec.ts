@@ -360,11 +360,41 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   // The menu of the avatar has the pages, the same places in the same order, then signing out.
   await page.getByRole("button", { name: /^Account menu for / }).click();
   await expect(page.getByRole("menuitem")).toHaveText([
-    "Your pages",
+    "Pages",
     ...(places as string[]),
     "Sign out of this device",
   ]);
   await page.keyboard.press("Escape");
+});
+
+test("a page chosen to open first takes the place of the home screen, until it is deleted", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const made = await page.request.post("/api/v1/pages", { headers, data: { name: "Mornings", start: "day" } });
+  expect(made.ok()).toBe(true);
+  const { id } = (await made.json()) as { id: string };
+  await page.goto("/pages");
+  const card = page.getByTestId("page-card").filter({ hasText: "Mornings" });
+  await card.getByRole("button", { name: /Change or delete/ }).click();
+  const kept = page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH");
+  await page.getByRole("menuitem", { name: /^Open this page first/ }).click();
+  expect((await kept).ok()).toBe(true);
+  await expect(card.getByText("Opens first")).toBeVisible();
+
+  // Whoever comes to Bragnan sees it; the home screen is one press away, and any other address says what it shows.
+  await page.goto("/");
+  await expect(page).toHaveURL(new RegExp(`/pages/${id}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Mornings" })).toBeVisible();
+  await page.keyboard.press("Alt+KeyP");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await page.goto("/tasks");
+  await expect(page).toHaveURL(/\/tasks$/);
+
+  // Deleted, it gives way by itself.
+  expect((await page.request.delete(`/api/v1/pages/${id}`, { headers })).ok()).toBe(true);
+  await page.goto("/");
+  await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("the menu opens like the hand of a clock, and closes backwards", async ({ browser }) => {

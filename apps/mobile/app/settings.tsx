@@ -11,14 +11,17 @@ import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
 import { glance } from "@/glance";
 import { useGlanceOffered } from "@/glance/GlanceKeeper";
-import { useLayout } from "@/layout";
+import { useFirstPage, useLayout } from "@/layout";
+import { usePages, usePagesHere } from "@/pages";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { goGuide } from "@/ui/guideSteps";
 import { useInMenus } from "@/ui/composer/message";
 import { Computers } from "@/ui/Computers";
 import { useLeaveDemo } from "@/ui/Demo";
+import { useFailure } from "@/ui/failure";
 import { Button, Card, Label, Note, Notice, Row, Screen, Title, Toggle } from "@/ui/kit";
+import { Pick } from "@/ui/Pick";
 import { PolicyLink } from "@/ui/PolicyLink";
 import { AccentPicker } from "@/ui/AccentPicker";
 import { LayoutPicture } from "@/ui/LayoutPicture";
@@ -27,6 +30,31 @@ import { VoiceSettings } from "@/ui/VoiceSettings";
 import { WakeSettings } from "@/ui/wake/WakeSettings";
 import { Text } from "@/ui/Text";
 import { useZone } from "@/zone";
+
+/** What opens when the person comes to Bragnan (ADR-0260). Without a page, there is nothing to choose. */
+function FirstPage() {
+  const t = useTranslations("shared.pages.first");
+  const failure = useFailure();
+  const offered = usePagesHere();
+  const pages = usePages(offered).data ?? [];
+  const { first, can, failed, choose } = useFirstPage();
+  if (!can || !offered || pages.length === 0) return null;
+  return (
+    <>
+      <Pick
+        label={t("label")}
+        options={[
+          { value: "", label: t("home"), note: t("homeHint") },
+          ...pages.map((page) => ({ value: page.id, label: page.name })),
+        ]}
+        chosen={[pages.some((page) => page.id === first) ? first : ""]}
+        onChange={([id = ""]) => choose(id)}
+      />
+      <Note>{t("about")}</Note>
+      {failed && <Notice tone="danger">{failure(failed)}</Notice>}
+    </>
+  );
+}
 
 export default function Settings() {
   const t = useTranslations("settings");
@@ -126,6 +154,7 @@ export default function Settings() {
           <Button small kind="plain" label={tl("change")} onPress={() => router.push("/layouts")} />
         </Row>
       )}
+      <FirstPage />
       <AccentPicker />
       <Row>
         <View style={{ flex: 1 }}>

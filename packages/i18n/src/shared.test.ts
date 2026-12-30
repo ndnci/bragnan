@@ -340,7 +340,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank",
               ),
               tile: web.pages.tile,
               ask: only(web.pages.ask, "label"),

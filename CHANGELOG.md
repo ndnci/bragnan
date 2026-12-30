@@ -11,6 +11,7 @@ its Conventional Commits.
   app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
   ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
 - **All your pages at once**, as cards with a small picture of each, and a search.
+- **Open Bragnan on one of them**: from the menu of its card, "Open this page first". The home screen stays one press away, and takes its place back when you want.
 - **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
 - **Widgets for what you look at most**: calendar, month, tasks, unread email, last requests, recent files, reminders, birthdays, goals, weather, shortcuts, countdown, timer,
   picture, spending, health, bank accounts and more.
