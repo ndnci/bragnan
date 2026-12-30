@@ -37,7 +37,7 @@ export function ExtraFields({
         const value = {
           size: "xs",
           label: t("value"),
-          description: row.kept ? tv("editor.keep") : undefined,
+          placeholder: row.kept ? tv("editor.keep") : undefined,
           value: row.value,
           error: errors[`extra.${i}.value`],
           className: "min-w-0 flex-[2] basis-52",
@@ -50,7 +50,6 @@ export function ExtraFields({
               size="xs"
               className="min-w-0 flex-1 basis-36"
               label={tv("fields.name")}
-              description={row.kept ? "\u00a0" : undefined}
               placeholder={tk("clientSecret")}
               value={row.label}
               error={errors[`extra.${i}.label`]}

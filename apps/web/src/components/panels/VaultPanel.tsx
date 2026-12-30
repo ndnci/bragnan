@@ -80,15 +80,14 @@ export default function VaultPanel() {
       <div className="flex min-h-[520px] gap-5">
         {showList && (
           <div className={`flex min-w-0 flex-col gap-3 ${narrow ? "flex-1" : "w-[300px] shrink-0"}`}>
-            <div className="flex items-end gap-2">
-              <TextInput
-                className="min-w-0 flex-1"
-                size="xs"
-                label={t("search")}
-                leftSection={<IconSearch size={14} aria-hidden="true" />}
-                value={q}
-                onChange={(e) => setQ(e.currentTarget.value)}
-              />
+            <TextInput
+              size="xs"
+              label={t("search")}
+              leftSection={<IconSearch size={14} aria-hidden="true" />}
+              value={q}
+              onChange={(e) => setQ(e.currentTarget.value)}
+            />
+            <div className="flex items-center justify-between gap-2">
               <Button
                 data-guide="vault.add"
                 size="xs"
