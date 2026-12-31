@@ -2956,6 +2956,7 @@
       "drawingAbout": "Shows the map drawn by Bragnan again, for which nobody outside is asked. This device remembers it.",
       "way": "{by, select, walk {On foot} bike {By bike} car {By car} other {By public transport}}: {stops, plural, one {# stop} other {# stops}}, {km} km in a straight line",
       "wayIn": "Way in {app}",
+      "wayInAbout": "Opens {app} in another tab, with all the stops in this order. It then sees them.",
       "openIn": "Open in…",
       "page": "Its page",
       "closer": "Zoom in",

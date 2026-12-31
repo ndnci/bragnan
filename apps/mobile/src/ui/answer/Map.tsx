@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Linking, Pressable, StyleSheet, useColorScheme, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import Svg, { Circle, G, Path, Polyline, Text as Ink } from "react-native-svg";
@@ -235,7 +235,7 @@ function Streets({
   const tm = useTranslations("views.places");
   const language = useLocale();
   const dark = useColorScheme() === "dark";
-  const web = useRef<WebView>(null);
+  const web = useRef<ComponentRef<typeof WebView>>(null);
   const [ready, setReady] = useState(false);
   const show = JSON.stringify({
     show: {
@@ -274,7 +274,7 @@ function Streets({
         const said = heard(e.nativeEvent.data);
         if (said?.news === "ready") setReady(true);
         else if (said?.news === "failed") onFail();
-        else if (said) onChoose(said.point);
+        else if (said?.news === "chosen") onChoose(said.point);
       }}
       onError={onFail}
       onHttpError={onFail}

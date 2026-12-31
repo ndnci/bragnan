@@ -1331,7 +1331,7 @@
       }
     },
     "map": {
-      "about": "real places on a map (positions from find_places or the person, never from memory), the stops of a way in their order, or countries coloured by value",
+      "about": "places, stops of a way, or countries by value",
       "schema": {
         "type": "object",
         "properties": {
@@ -1341,6 +1341,7 @@
           },
           "points": {
             "type": "array",
+            "description": "Positions from find_places or from the person, never from memory",
             "minItems": 1,
             "maxItems": 200,
             "items": {

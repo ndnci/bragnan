@@ -95,7 +95,7 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "description": "An address, or the name of a place, as it is written there. Not a description."
             },
             "kind": {
-                "type": "string", "enum": KINDS.map(|(id, _)| id),
+                "type": "string", "enum": KINDS.map(|(id, _)| id).as_slice(),
                 "description": "Only places of this kind."
             },
             "near": {

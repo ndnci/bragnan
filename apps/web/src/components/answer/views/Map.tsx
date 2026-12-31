@@ -153,18 +153,19 @@ function WholeWay({ points, way }: { points: MapPoint[]; way: NonNullable<MapVie
       {links.map(({ app, url }) => {
         const Mark = MARKS[app];
         return (
-          <Button
-            key={app}
-            component="a"
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            size="compact-sm"
-            variant="default"
-            leftSection={<Mark size={14} aria-hidden="true" />}
-          >
-            {tm("wayIn", { app: MAPS[app] })}
-          </Button>
+          <Explained key={app} info={tm("wayInAbout", { app: MAPS[app] })}>
+            <Button
+              component="a"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              size="compact-sm"
+              variant="default"
+              leftSection={<Mark size={14} aria-hidden="true" />}
+            >
+              {tm("wayIn", { app: MAPS[app] })}
+            </Button>
+          </Explained>
         );
       })}
     </div>
