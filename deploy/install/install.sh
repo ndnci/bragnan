@@ -3589,6 +3589,8 @@ do_restore() {
     return
   fi
 
+  # On its own line: a command that fails inside a condition would be passed over.
+  if [ -n "$BACK_TO" ] && without_containers; then get_folder "$BACK_TO"; fi
   if [ -n "$BACK_TO" ] && [ "$(pull_policy always)" = always ]; then
     fetch_version "$BACK_TO" || die "could not download $BACK_TO; nothing was changed and $running still runs"
   fi
@@ -3655,6 +3657,7 @@ do_restore() {
     rm -f "$ENV_FILE.before-$STAMP"
     # Its own installer comes back with it, as with an update.
     [ ! -f "$SRC/install.sh" ] || place "$SRC/install.sh" "$DIR/install.sh" 700
+    if without_containers; then tidy_folders; fi
     ok "$(project) runs $BACK_TO again"
   fi
   # The restored database knows nothing of the backup made just now, which Health shows.
