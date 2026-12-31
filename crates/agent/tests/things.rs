@@ -490,6 +490,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "removeTaskLink",
             "removeTaskReminder",
             "forgetAttendedCall",
+            "deletePagePicture",
         ],
     ),
     (

@@ -346,7 +346,7 @@ const SORTS: [Sort; 23] = [
 ];
 
 /// Addresses with something in them that is not one of [`SORTS`], and what the model is told instead.
-const OTHERS: [(&str, &str); 6] = [
+const OTHERS: [(&str, &str); 7] = [
     (
         "/skills/catalog/{app}",
         "a skill of the catalog: skill_catalog_search reads it",
