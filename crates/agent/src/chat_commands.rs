@@ -567,22 +567,37 @@ async fn retry(db: &Db, link: &Link) -> Result<Done, Error> {
     .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
     let w = who.words();
-    let Some((id, _)) = last.filter(|(_, s)| s == RunStatus::Failed.as_str()) else {
+    let Some((id, status)) = last.filter(|(_, s)| RunStatus::parse(s).is_some_and(RunStatus::is_terminal))
+    else {
         return Ok(Done::Say(Outgoing::text(w.nothing_to_retry)));
     };
-    match runs::retry(db, link.scope(), id, None, None).await {
-        Ok(_) => {}
+    // What failed or was stopped goes on; what was answered is answered once more.
+    let launched = if status == RunStatus::Succeeded.as_str() {
+        // No goal is given from a chat app.
+        runs::ask_anew(db, link.scope(), id, None, None, false).await
+    } else {
+        runs::retry(db, link.scope(), id, None, None).await
+    };
+    let run = match launched {
+        Ok(run) => run.id,
         // A budget, a model that is no longer there…: the reason, where the person asked.
         Err(e) if e.kind != ErrorKind::Internal => return Ok(Done::Say(Outgoing::text(e.message))),
         Err(e) => return Err(e),
-    }
+    };
     let mut tx = db.scoped(link.scope()).await?;
     // Its answer is sent here when it comes, as the first time.
-    sqlx::query("UPDATE chat_runs SET replied_at = NULL WHERE run_id = $1")
-        .bind(id)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    sqlx::query(
+        "INSERT INTO chat_runs (run_id, tenant_id, user_id, link_id, place_id) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (run_id) DO UPDATE SET replied_at = NULL",
+    )
+    .bind(run)
+    .bind(link.scope().tenant_id)
+    .bind(link.scope().user_id)
+    .bind(link.id)
+    .bind(link.place_id())
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
     Ok(Done::Say(Outgoing::text(w.retried)))
 }

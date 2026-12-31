@@ -31,10 +31,10 @@ import { Dislike } from "./answer/Dislike";
 import { Asked } from "./thread/Asked";
 import { FirstNote } from "./thread/FirstNote";
 import { MessageVersions } from "./thread/MessageVersions";
-import { useEditMessage, useIsEdited } from "@/lib/versions";
+import { useCanEdit, useEditMessage, useIsEdited } from "@/lib/versions";
 import { HandedBy } from "./thread/HandedBy";
 import { Marks } from "./thread/Marks";
-import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
+import { MessageTools, useMessageMenu, type Again } from "./thread/MessageMenu";
 import { useCut } from "./thread/WholeMessage";
 import { Waiting } from "./thread/PastExchange";
 import { AnswerCard } from "./answer/AnswerCard";
@@ -102,7 +102,8 @@ export function RunResult({
   /** Sends the next message of this conversation. */
   onAsk: Ask;
   /** Tries again: the same request taken up again if it failed, else the same thing asked again. */
-  onRetry: (failed: boolean) => void;
+  /** Launches the request again: from the beginning, or from where it failed or was stopped. */
+  onRetry: (anew: boolean) => void;
   /** A message is being sent. */
   asking: boolean;
   /** Its topic, and the way to the others. */
@@ -220,7 +221,12 @@ export function RunResult({
     s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined,
   );
   const helped = steps.some((s) => s.tool === "delegate");
-  const again = () => onRetry(phase === "failed");
+  const again = () => onRetry(phase === "succeeded");
+  const canEdit = useCanEdit();
+  const relaunch: Again | undefined =
+    done && !reading
+      ? { goesOn: phase !== "succeeded", anew: canEdit && !view.handedBy, launch: onRetry }
+      : undefined;
   const speech = !quiet && !reading && (
     <RunSpeech
       view={view}
@@ -292,7 +298,13 @@ export function RunResult({
         )}
         {(aside || low) && helped && <HelperCount runId={runId} busy={!done} />}
         {thread ? (
-          <Asked runId={runId} question={whole} busy={!done && !reading} handedBy={view.handedBy} />
+          <Asked
+            runId={runId}
+            question={whole}
+            busy={!done && !reading}
+            handedBy={view.handedBy}
+            again={relaunch}
+          />
         ) : (
           <>
             <HandedBy by={view.handedBy} />
@@ -328,6 +340,7 @@ export function RunResult({
                 cut={cut}
                 menu={menu}
                 onEdit={view.handedBy ? undefined : edit}
+                again={relaunch}
               />
             </p>
           </>
@@ -366,6 +379,8 @@ export function RunResult({
             foot={
               phase === "succeeded" && answered && <Dislike question={whole} onAsk={onAsk} asking={asking} />
             }
+            again={relaunch}
+            asking={asking}
             done={done}
             reading={reading}
             writing={view.writing}

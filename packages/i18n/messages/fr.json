@@ -15206,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Modifier un message",
-        "about": "Chacun peut modifier un message déjà envoyé, et Bragnan y répond à nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message permettent de passer de l’une à l’autre. Désactivé, aucun message ne peut plus être modifié ; les versions déjà existantes peuvent encore être lues.",
-        "value_on": "Activé : chacun peut modifier les messages envoyés",
+        "about": "Chacun modifie un message qu’il a envoyé, ou le relance tel quel, et Bragnan y répond de nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message vont de l’une à l’autre. Désactivé, plus aucun message ne peut être modifié, et un message relancé depuis le début est envoyé une deuxième fois ; les versions déjà là restent lisibles.",
+        "value_on": "Activé : chacun modifie les messages qu’il a envoyés, ou les relance",
         "value_off": "Désactivé : un message reste tel qu’il a été envoyé"
       },
       "feature_thoughts": {
@@ -16930,6 +16930,12 @@
     "options": "Options de ce message",
     "whole": "Voir le message complet",
     "yours": "Votre demande",
+    "again": {
+      "name": "Relancer",
+      "anew": "Relancer depuis le début",
+      "goesOn": "La même demande continue avec ce qu’elle avait déjà trouvé. Rien n’est envoyé une deuxième fois.",
+      "about": "Je réponds au même message depuis le début. Cette réponse reste : les flèches sous votre message vont de l’une à l’autre. Cela coûte autant qu’une nouvelle demande."
+    },
     "edit": "Modifier",
     "editing": "Vous modifiez un message",
     "editLeave": "Le laisser tel quel",

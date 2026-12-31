@@ -2150,6 +2150,57 @@ async fn a_request_that_failed_is_tried_again_as_it_was() {
     assert!(runs::retry(&w.db, w.me, r.id, None, None).await.is_err());
 }
 
+#[tokio::test]
+async fn a_request_that_was_stopped_goes_on_with_what_it_had_found() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => Call("get_current_time", json!({})),
+            1 => Fail(429, Some(20)),
+            _ => Say("It is late."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let job = run_job(&w.db, w.me, "what time is it?").await;
+    let never = CancellationToken::new();
+    tokio::join!(w.execute(&job, FIVE, &never), async {
+        while w.events(job.run_id, "model.retry").await.is_empty() {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        runs::cancel(&w.db, w.me, job.run_id).await.unwrap();
+    });
+    let stopped = w.get(job.run_id).await;
+    assert_eq!(stopped.status, "cancelled");
+    // The beginning of an answer, written when it was stopped.
+    runs::add_agent_message(&w.db, w.me, &stopped, "It is la")
+        .await
+        .unwrap();
+
+    let again = runs::retry(&w.db, w.me, stopped.id, None, None).await.unwrap();
+    assert_eq!((again.id, again.status.as_str()), (stopped.id, "queued"));
+    let r = w.again(&again, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    let sent = w.models.request("main", w.models.hits("main") - 1);
+    assert!(sent.contains("\"tool\""), "the time it had read is kept: {sent}");
+    assert_eq!(sent.matches("what time is it?").count(), 1, "{sent}");
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let said = runs::messages(&mut tx, r.conversation_id, 50).await.unwrap();
+    drop(tx);
+    let said: Vec<&str> = said.iter().map(|m| m.content.as_str()).collect();
+    assert_eq!(said, ["what time is it?", "It is late."]);
+    // Read from the start, it neither ends nor speaks where it was stopped.
+    let statuses = w.events(r.id, "run.status").await;
+    assert!(
+        statuses.iter().all(|s| s["status"] != "cancelled"),
+        "{statuses:?}"
+    );
+    let taken_up = statuses.iter().rfind(|s| s["status"] == "queued").unwrap();
+    assert_eq!(taken_up["cancel_requested"], false);
+    let answers = w.events(r.id, "message.created").await;
+    assert!(answers.iter().all(|m| m["content"] != "It is la"), "{answers:?}");
+}
+
 /// How it was before: the same request, sent once more for each try.
 #[tokio::test]
 async fn a_request_sent_again_after_it_failed_is_told_once() {

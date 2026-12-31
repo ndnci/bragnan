@@ -15206,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Cambiar un mensaje",
-        "about": "Las personas cambian un mensaje que enviaron, y Bragnan lo responde nuevamente desde allí. La primera versión de la conversación permanece, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje; las versiones ya existentes aún se pueden leer.",
-        "value_on": "Activado: las personas cambian los mensajes que enviaron",
+        "about": "Las personas cambian un mensaje que enviaron, o lo lanzan de nuevo tal como estaba, y Bragnan lo responde otra vez desde ahí. La primera versión de la conversación se conserva, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje, y uno lanzado de nuevo desde el principio se envía por segunda vez; las versiones que ya están se pueden seguir leyendo.",
+        "value_on": "Activado: las personas cambian los mensajes que enviaron, o los lanzan de nuevo",
         "value_off": "Desactivado: un mensaje permanece tal como fue enviado"
       },
       "feature_thoughts": {
@@ -16930,6 +16930,12 @@
     "options": "Opciones para este mensaje",
     "whole": "Ver el mensaje completo",
     "yours": "Tu solicitud",
+    "again": {
+      "name": "Lanzar de nuevo",
+      "anew": "Lanzar de nuevo desde el principio",
+      "goesOn": "La misma solicitud continúa con lo que ya había encontrado. No se envía nada por segunda vez.",
+      "about": "Respondo el mismo mensaje desde el principio. Esta respuesta se conserva: las flechas debajo de tu mensaje van de una a la otra. Cuesta lo mismo que una nueva solicitud."
+    },
     "edit": "Editar",
     "editing": "Estás cambiando un mensaje",
     "editLeave": "Dejarlo como estaba",

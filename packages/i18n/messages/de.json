@@ -15206,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Nachricht ändern",
-        "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
-        "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten",
+        "about": "Personen ändern eine von ihnen gesendete Nachricht oder starten sie erneut so, wie sie war, und Bragnan antwortet darauf wieder von dort aus. Die erste Version der Unterhaltung bleibt bestehen, und Pfeile unter der Nachricht führen von einer zur anderen. Ist dies ausgeschaltet, kann keine Nachricht mehr geändert werden, und eine von Anfang an erneut gestartete wird ein zweites Mal gesendet; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
+        "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten oder starten sie erneut",
         "value_off": "Aus: Eine Nachricht bleibt so, wie sie gesendet wurde"
       },
       "feature_thoughts": {
@@ -16930,6 +16930,12 @@
     "options": "Optionen für diese Nachricht",
     "whole": "Die gesamte Nachricht anzeigen",
     "yours": "Deine Anfrage",
+    "again": {
+      "name": "Erneut starten",
+      "anew": "Von Anfang an erneut starten",
+      "goesOn": "Dieselbe Anfrage wird mit dem fortgesetzt, was sie bereits gefunden hat. Nichts wird ein zweites Mal gesendet.",
+      "about": "Ich beantworte dieselbe Nachricht von Anfang an. Diese Antwort bleibt bestehen: Die Pfeile unter deiner Nachricht führen von einer zur anderen. Es kostet so viel wie eine neue Anfrage."
+    },
     "edit": "Bearbeiten",
     "editing": "Du änderst eine Nachricht",
     "editLeave": "Unverändert lassen",

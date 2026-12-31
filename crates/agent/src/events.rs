@@ -54,15 +54,17 @@ pub async fn append(
     Ok(seq)
 }
 
-/// Events with `seq > after`, oldest first. The end of a request that was tried again is left out: whoever
-/// reads it from the start would stop there.
+/// Events with `seq > after`, oldest first. The end of a request that was tried again is left out, and the answer it
+/// had begun: whoever reads it from the start would stop there.
 pub async fn list_after(tx: &mut Tx, run_id: Uuid, after: i64, limit: i64) -> Result<Vec<RunEvent>, Error> {
     let mut events = sqlx::query_as::<_, RunEvent>(
         "SELECT run_id, seq, step_id, type, payload, created_at FROM run_events
          WHERE run_id = $1 AND seq > $2
-           AND NOT (type = 'run.status' AND payload->>'status' = 'failed' AND EXISTS (
+           AND NOT (type = 'run.status' AND payload->>'status' IN ('failed', 'cancelled') AND EXISTS (
                   SELECT 1 FROM run_events l
                   WHERE l.run_id = run_events.run_id AND l.seq > run_events.seq AND l.type = 'run.status'))
+           AND NOT (type = 'message.created' AND payload->>'role' = 'agent' AND NOT EXISTS (
+                  SELECT 1 FROM messages m WHERE m.id = (payload->>'message_id')::uuid))
          ORDER BY seq LIMIT $3",
     )
     .bind(run_id)

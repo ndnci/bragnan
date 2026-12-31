@@ -15206,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Mesajı değiştirme",
-        "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
-        "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
+        "about": "İnsanlar gönderdikleri bir mesajı değiştirir ya da olduğu gibi yeniden başlatır ve Bragnan oradan tekrar yanıtlar. Konuşmanın ilk sürümü kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken hiçbir mesaj artık değiştirilemez ve baştan yeniden başlatılan bir mesaj ikinci kez gönderilir; orada bulunan sürümler yine de okunabilir.",
+        "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir ya da yeniden başlatır",
         "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
       },
       "feature_thoughts": {
@@ -16930,6 +16930,12 @@
     "options": "Bu mesaj için seçenekler",
     "whole": "Mesajın tamamını gör",
     "yours": "Talebiniz",
+    "again": {
+      "name": "Yeniden başlat",
+      "anew": "Baştan yeniden başlat",
+      "goesOn": "Aynı istek, zaten bulduğu şeyle devam eder. Hiçbir şey ikinci kez gönderilmez.",
+      "about": "Aynı mesajı baştan yanıtlıyorum. Bu yanıt kalır: mesajınızın altındaki oklar birinden diğerine gider. Yeni bir istek kadar maliyetlidir."
+    },
     "edit": "Düzenle",
     "editing": "Bir mesajı değiştiriyorsunuz",
     "editLeave": "Olduğu gibi bırak",

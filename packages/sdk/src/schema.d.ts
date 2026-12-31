@@ -10236,8 +10236,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
-         *     its conversation.
+         * Launches a request again. One that failed or was stopped goes on with what it had already found: the same request.
+         *     With `anew`, its message gets another answer from the beginning. Either way the message is in its conversation once.
          */
         post: operations["retryRun"];
         delete?: never;
@@ -23141,8 +23141,14 @@ export interface components {
             /** @description Your password, when the sign-in is not recent (`needs_password`). */
             password?: string | null;
         };
-        /** @description How a request that failed is tried again. */
+        /** @description How a request is launched again. */
         RetryRequest: {
+            /**
+             * @description From the beginning, for one that is over however it ended: the same message, with its files and its limits, gets
+             *     another answer, a version beside the first one (ADR-0199). The request in the response is then a new one. Refused with
+             *     `feature_off` (field `anew`) when an administrator turned versions off.
+             */
+            anew?: boolean;
             model?: components["schemas"]["ChosenModelRequest"] | null;
             /**
              * Format: uuid

@@ -311,7 +311,7 @@
       "unknown": "Jeg kender ikke denne kommando. Send {help} for at få listen.",
       "fresh": "En ny samtale starter her. Hvad vil du gerne gøre?",
       "nothing_to_stop": "Der foregår intet i denne chat. For at afbryde forbindelsen, send {unlink}.",
-      "nothing_to_retry": "Din sidste anmodning her mislykkedes ikke: der er intet at prøve igen.",
+      "nothing_to_retry": "Der er intet at prøve igen her: din sidste anmodning er stadig i gang, eller du har ikke spurgt om noget endnu.",
       "retried": "Jeg prøver igen.",
       "open": "Din Bragnan: {url}",
       "nothing_going": "Intet er i gang.",

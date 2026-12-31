@@ -15206,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Changing a message",
-        "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
-        "value_on": "On: people change the messages they sent",
+        "about": "People change a message they sent, or launch it again as it was, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more, and one launched again from the beginning is sent a second time; the versions already there can still be read.",
+        "value_on": "On: people change the messages they sent, or launch them again",
         "value_off": "Off: a message stays as it was sent"
       },
       "feature_thoughts": {
@@ -16930,6 +16930,12 @@
     "options": "Options for this message",
     "whole": "See the whole message",
     "yours": "Your request",
+    "again": {
+      "name": "Launch again",
+      "anew": "Launch again from the beginning",
+      "goesOn": "The same request goes on with what it had already found. Nothing is sent a second time.",
+      "about": "I answer the same message from the beginning. This answer stays: the arrows under your message go from one to the other. It costs as much as a new request."
+    },
     "edit": "Edit",
     "editing": "You are changing a message",
     "editLeave": "Leave it as it was",

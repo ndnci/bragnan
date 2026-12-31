@@ -15206,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Mesajı dəyişmək",
-        "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər.",
-        "value_on": "Açıq: insanlar göndərdikləri mesajları dəyişir",
+        "about": "İnsanlar göndərdikləri mesajı dəyişdirir və ya olduğu kimi yenidən işə salır, Bragnan da oradan yenidən cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə heç bir mesaj artıq dəyişdirilə bilməz və əvvəldən yenidən işə salınan mesaj ikinci dəfə göndərilir; artıq mövcud olan versiyalar hələ də oxuna bilər.",
+        "value_on": "Açıq: insanlar göndərdikləri mesajları dəyişdirir və ya yenidən işə salır",
         "value_off": "Bağlı: mesaj göndərildiyi kimi qalır"
       },
       "feature_thoughts": {
@@ -16930,6 +16930,12 @@
     "options": "Bu mesaj üçün seçimlər",
     "whole": "Bütün mesajı gör",
     "yours": "Sizin sorğunuz",
+    "again": {
+      "name": "Yenidən işə sal",
+      "anew": "Əvvəldən yenidən işə sal",
+      "goesOn": "Eyni sorğu artıq tapdığı ilə davam edir. Heç nə ikinci dəfə göndərilmir.",
+      "about": "Eyni mesaja əvvəldən cavab verirəm. Bu cavab qalır: mesajınızın altındakı oxlar birindən digərinə keçir. Yeni sorğu qədər xərc tələb edir."
+    },
     "edit": "Redaktə et",
     "editing": "Siz mesajı dəyişirsiniz",
     "editLeave": "Olduğu kimi saxla",
