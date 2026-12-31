@@ -157,6 +157,16 @@ migrations "a published one removed" refuse "git rm -q 20270101000001_one.sql"
 migrations "a published one renamed" refuse "git mv 20270105000001_five.sql 20270106000001_five.sql"
 migrations "no version published" refuse "git tag -d v0.1.0 >/dev/null"
 
+# lost-upload.sh: once, and only for a layer the registry lost.
+lost='#30 ERROR: failed to push ghcr.io/example/image: unknown: blob unknown to registry - sha256:0123'
+lost_upload() { # NAME, ATTEMPT, LOG, what is expected
+  got=$(printf '%s\n' "built" "$3" "done" | sh "$dir/lost-upload.sh" "$2")
+  [ "$got" = "$4" ] || fail "lost-upload, $1: got $got"
+}
+lost_upload "a layer lost" 1 "$lost" again
+lost_upload "a layer lost twice" 2 "$lost" nothing
+lost_upload "a build that fails" 1 "ERROR: process did not complete successfully: exit code: 1" nothing
+
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed" >&2
   exit 1

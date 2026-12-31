@@ -7626,6 +7626,12 @@
     "changelog": "Wijzigingslogboek",
     "changelogOf": "Wijzigingslogboek van {version}",
     "whatsNew": "Wat is er nieuw in {version}",
+    "pictures": {
+      "before": "Voor",
+      "after": "Na",
+      "beforeOf": "Voor: {caption}",
+      "afterOf": "Na: {caption}"
+    },
     "fullNotes": "Volledige notities",
     "noNotes": "Geen notities voor deze versie.",
     "breaking": "Deze versie heeft wijzigingen die jouw aandacht nodig hebben voordat je bijwerkt. Lees eerst de volledige notities.",

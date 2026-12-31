@@ -6,6 +6,9 @@
 
 <!-- The changes, in a few lines. -->
 
+<!-- If people notice it, describe it for them in changes/<topic>.md, with a picture when it shows on a screen
+(changes/README.md). Do not edit CHANGELOG.md. -->
+
 ## Checks
 
 <!-- What you ran or tried to know that it works: tests, commands, screens. -->

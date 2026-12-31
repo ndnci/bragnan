@@ -14,6 +14,9 @@ export interface Shown {
   caption?: string;
   /** The page it comes from. */
   link?: string;
+  /** Its size, when it is known before it comes: its place is kept. */
+  width?: number;
+  height?: number;
 }
 
 /** The address, on this instance, of a picture of a web page shown in the answer of a request. */
@@ -21,7 +24,7 @@ export const webPicture = (runId: string, address: string) =>
   `/api/v1/runs/${runId}/picture?url=${encodeURIComponent(address)}`;
 
 export function Picture({
-  picture: { file, src, caption = "" },
+  picture: { file, src, caption = "", width, height },
   small = false,
   onOpen,
 }: {
@@ -39,6 +42,8 @@ export function Picture({
     <img
       src={src}
       alt={caption}
+      width={width}
+      height={height}
       loading="lazy"
       decoding="async"
       onError={() => setGone(true)}

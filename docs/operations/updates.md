@@ -9,6 +9,16 @@ since theirs. Every version is in the [changelog](../changelog.md). How it updat
 | Coolify, Dokploy, OpenShip, connected in Administration | Through the platform's API ([Updating](platforms.md#updating)) |
 | Anything else | The notes, and the steps below |
 
+## What a version changes
+
+The notes of each version, in **Administration → Updates**, have pictures of what shows on a screen: what is new, or the same
+screen before and after. They follow the theme of your app, and take the whole screen when you press them.
+
+Your server downloads a picture when somebody opens the notes, from GitHub, and checks that it is the one of the signed
+list. It keeps the last ones in memory (24 MB at most, with those of the app catalog) and writes none on its disk. Your browser never speaks to
+GitHub for them. A server that cannot reach GitHub shows the text, and what each picture would show. `bragnan versions` in a
+terminal says how many there are, and where to see them.
+
 ## Update checks
 
 Published images check the project's signed release list on their own: its address and public
@@ -118,7 +128,7 @@ A version tag publishes the list by itself. Once `images.yml` has pushed the ima
 
 1. waits for `bragnan-deploy-<version>.tar.gz` from `release.yml`;
 2. runs `scripts/release-list.sh`, which writes one entry per version of `CHANGELOG.md` with its
-   notes, and for the new version the SHA-256 of the deployment files and each image's digest;
+   notes, the address and SHA-256 of their pictures, and for the new version the SHA-256 of the deployment files and each image's digest;
 3. signs the list with the `BRAGNAN_UPDATE_SIGNING_KEY` secret and attaches `releases.json` and
    `releases.json.sig` to the release.
 

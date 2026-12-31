@@ -7626,6 +7626,12 @@
     "changelog": "Changelog",
     "changelogOf": "Changelog of {version}",
     "whatsNew": "What's new in {version}",
+    "pictures": {
+      "before": "Before",
+      "after": "After",
+      "beforeOf": "Before: {caption}",
+      "afterOf": "After: {caption}"
+    },
     "fullNotes": "Full notes",
     "noNotes": "No notes for this version.",
     "breaking": "This version has changes that need your attention before you update. Read the full notes first.",

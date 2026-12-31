@@ -188,3 +188,16 @@ test("on a phone, widgets are one under the other and arrows change their order"
   // Nothing goes past the edge.
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test("on a phone, a countdown is whole", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "Lisbon" }).getByRole("button").first().click();
+  const body = tile(page, "Countdown").locator(".page-tile-body");
+  await expect(body.getByText("days left")).toBeVisible();
+  // Its number and its words are inside the widget, not cut by its edge.
+  expect(await body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  const words = (await body.getByText("days left").boundingBox())!;
+  const edge = (await body.boundingBox())!;
+  expect(words.y + words.height).toBeLessThanOrEqual(edge.y + edge.height);
+});

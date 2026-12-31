@@ -14,6 +14,11 @@ use serde::{Deserialize, Serialize};
 const MAX_BYTES: usize = 4 * 1024 * 1024;
 const TIMEOUT: Duration = Duration::from_secs(20);
 
+/// Largest picture of the notes read; `scripts/release-pictures.py` sends none that is larger.
+pub const MAX_PICTURE: usize = 2 * 1024 * 1024;
+/// Pictures read of one version.
+const MAX_PICTURES: usize = 30;
+
 /// The signed release list.
 #[derive(Debug, Deserialize)]
 pub struct Manifest {
@@ -32,6 +37,10 @@ pub struct Release {
     /// Release notes by language (`en`, `fr`, …), in Markdown.
     #[serde(default)]
     pub notes: BTreeMap<String, String>,
+    /// What the notes show, each under one of their items (ADR-0279). One that cannot be used is left out:
+    /// a picture never stops an update.
+    #[serde(default, deserialize_with = "usable")]
+    pub pictures: Vec<Picture>,
     /// Image digests (`sha256:…`) by image name (`server`, `web`), to pin what you pull.
     #[serde(default)]
     pub images: BTreeMap<String, String>,
@@ -57,6 +66,91 @@ pub struct Bundle {
     pub url: String,
     /// SHA-256, 64 lowercase hexadecimal digits.
     pub sha256: String,
+}
+
+/// A screen of a version, or what it was and what it became.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Picture {
+    /// The item of the notes it goes with, counted from 0 over all their lists.
+    pub item: usize,
+    /// What it shows, in English.
+    pub caption: String,
+    /// The same screen before the change; none for something new.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub before: Option<Shot>,
+    pub after: Shot,
+}
+
+/// The same screen in both themes.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Shot {
+    pub light: PictureFile,
+    pub dark: PictureFile,
+}
+
+/// A PNG, wherever it is kept: what it must be is known.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct PictureFile {
+    /// HTTPS address.
+    pub url: String,
+    /// SHA-256, 64 lowercase hexadecimal digits.
+    pub sha256: String,
+    pub width: u32,
+    pub height: u32,
+}
+
+impl Picture {
+    pub fn files(&self) -> impl Iterator<Item = &PictureFile> {
+        self.before
+            .iter()
+            .chain([&self.after])
+            .flat_map(|s| [&s.light, &s.dark])
+    }
+}
+
+fn usable<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<Picture>, D::Error> {
+    let given = serde_json::Value::deserialize(d)?;
+    let ok = |p: &Picture| {
+        p.files()
+            .all(|f| f.url.starts_with("https://") && is_hex(&f.sha256, 64) && f.width > 0 && f.height > 0)
+    };
+    Ok(given
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|p| serde_json::from_value(p.clone()).ok())
+        .filter(ok)
+        .take(MAX_PICTURES)
+        .collect())
+}
+
+/// Downloads a picture of the signed list, and refuses anything but that very file.
+pub async fn picture(file: &PictureFile, production: bool) -> Result<Vec<u8>, CheckError> {
+    let bytes = bragnan_net::download(&file.url, policy(production), TIMEOUT, MAX_PICTURE)
+        .await
+        .map_err(|e| {
+            tracing::warn!(error = %e, url = file.url, "a picture of the release notes could not be read");
+            CheckError::Unreachable
+        })?;
+    let digest = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &bytes);
+    let found: String = digest.as_ref().iter().map(|b| format!("{b:02x}")).collect();
+    if found != file.sha256 || !bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
+        tracing::warn!(
+            url = file.url,
+            "a picture of the release notes is not the one of the signed list"
+        );
+        return Err(CheckError::BadSignature);
+    }
+    Ok(bytes)
+}
+
+/// Production only reaches public HTTPS hosts; a test instance may read a local list.
+fn policy(production: bool) -> bragnan_net::Policy {
+    if production {
+        bragnan_net::Policy::PublicOnly
+    } else {
+        bragnan_net::Policy::AllowPrivate
+    }
 }
 
 fn stable() -> String {
@@ -216,12 +310,7 @@ pub async fn newer(cfg: &UpdateConfig, production: bool, current: &str) -> Resul
 
 /// Downloads the list and its signature, and returns what it says to an instance on `current`.
 pub async fn read(cfg: &UpdateConfig, production: bool, current: &str) -> Result<Published, CheckError> {
-    // Production only reaches public HTTPS hosts; a test instance may read a local list.
-    let policy = if production {
-        bragnan_net::Policy::PublicOnly
-    } else {
-        bragnan_net::Policy::AllowPrivate
-    };
+    let policy = policy(production);
     let get = async |url: &str| {
         bragnan_net::download(url, policy, TIMEOUT, MAX_BYTES)
             .await
@@ -389,5 +478,71 @@ mod tests {
                 "{extra}"
             );
         }
+    }
+
+    #[test]
+    fn a_picture_that_cannot_be_used_is_left_out_and_the_list_stays() {
+        let file = |url: &str, sha: &str| serde_json::json!({ "url": url, "sha256": sha, "width": 1440, "height": 900 });
+        let (hex, good) = ("ab".repeat(32), "https://example.test/a");
+        let shot =
+            |url: &str, sha: &str| serde_json::json!({ "light": file(url, sha), "dark": file(good, &hex) });
+        let list = serde_json::json!({ "schema": 1, "releases": [{ "version": "0.2.0", "date": "x", "pictures": [
+            { "item": 0, "caption": "New", "after": shot(good, &hex) },
+            { "item": 1, "caption": "Not https", "after": shot("http://example.test/a", &hex) },
+            { "item": 2, "caption": "No digest", "before": shot(good, "x"), "after": shot(good, &hex) },
+            { "item": 3, "caption": "Another shape", "after": "later" },
+            { "item": 4, "caption": "Changed", "before": shot(good, &hex), "after": shot(good, &hex) }
+        ]}, { "version": "0.1.0", "date": "x", "pictures": "later" }, { "version": "0.0.9", "date": "x" }] });
+        let read = parse(list.to_string().as_bytes()).unwrap();
+        let items: Vec<usize> = read[0].1.pictures.iter().map(|p| p.item).collect();
+        assert_eq!(items, [0, 4]);
+        assert_eq!(read[0].1.pictures[1].files().count(), 4);
+        assert!(read[1].1.pictures.is_empty() && read[2].1.pictures.is_empty());
+    }
+
+    /// Answers every request with `body`, on this computer.
+    async fn site(body: Vec<u8>) -> String {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            while let Ok((mut stream, _)) = listener.accept().await {
+                let _ = stream.read(&mut [0u8; 2048]).await;
+                let head = format!(
+                    "HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                    body.len()
+                );
+                let _ = stream.write_all(head.as_bytes()).await;
+                let _ = stream.write_all(&body).await;
+            }
+        });
+        format!("http://{address}/a")
+    }
+
+    #[tokio::test]
+    async fn a_picture_is_the_one_of_the_list_or_nothing() {
+        let png = b"\x89PNG\r\n\x1a\nthe rest".to_vec();
+        let sha = |bytes: &[u8]| -> String {
+            let digest = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, bytes);
+            digest.as_ref().iter().map(|b| format!("{b:02x}")).collect()
+        };
+        let file = |url: String, sha256: String| PictureFile {
+            url,
+            sha256,
+            width: 10,
+            height: 10,
+        };
+        let good = file(site(png.clone()).await, sha(&png));
+        assert_eq!(picture(&good, false).await.unwrap(), png);
+        // An address of the server's own network is never asked in production.
+        assert_eq!(picture(&good, true).await, Err(CheckError::Unreachable));
+        let another = file(good.url.clone(), sha(b"another"));
+        assert_eq!(picture(&another, false).await, Err(CheckError::BadSignature));
+        let page = b"<svg onload=alert(1)>".to_vec();
+        let page = file(site(page.clone()).await, sha(&page));
+        assert_eq!(picture(&page, false).await, Err(CheckError::BadSignature));
+        let large = vec![0u8; MAX_PICTURE + 1];
+        let large = file(site(large.clone()).await, sha(&large));
+        assert_eq!(picture(&large, false).await, Err(CheckError::Unreachable));
     }
 }
