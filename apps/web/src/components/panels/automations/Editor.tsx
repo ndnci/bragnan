@@ -11,7 +11,7 @@ import {
   TextInput,
 } from "@mantine/core";
 import { Alert } from "@/components/Alert";
-import { IconEye } from "@tabler/icons-react";
+import { IconCopy, IconEye } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Notice } from "@/components/Notice";
@@ -30,7 +30,7 @@ import { fieldErrors } from "@/lib/errors";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { SubmitButton } from "../../Explain";
+import { Explained, SubmitButton } from "../../Explain";
 import { Card, useNotify } from "../ui";
 import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
