@@ -313,6 +313,11 @@ async fn one_capability_opens_its_part_of_administration_and_no_other() {
             }
             let (s, v) = i.send(&eve, "GET", &path, Value::Null).await;
             if access::needs(&method, &template).check(has).is_ok() {
+                // Off until somebody turns it on: refused to everybody, whatever their role.
+                if v["title"] == "The terminal is turned off." {
+                    assert!(path.starts_with("/admin/terminal/"), "{path}");
+                    continue;
+                }
                 assert_ne!(s, StatusCode::FORBIDDEN, "{} should read {path}: {v}", c.as_str());
                 assert_ne!(
                     s,
