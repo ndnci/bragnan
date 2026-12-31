@@ -239,7 +239,8 @@
     "answer_quantities": "Pour modifier les quantités, dites-le ici ou utilisez l’app Bragnan.",
     "recommended": "recommandé",
     "more_rows": "Plus de lignes dans l’app Bragnan : {n}.",
-    "choose": "Choisir"
+    "choose": "Choisir",
+    "whole_way": "Tout le trajet dans Google Maps"
   },
   "chat": {
     "not_linked": "Cette conversation n’est liée à aucun compte Bragnan. Dans Bragnan, ouvrez Mon Bragnan → Messageries, créez un code de liaison et envoyez-le ici.",

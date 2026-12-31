@@ -8,6 +8,7 @@ export const OPTION_CARDS = {
     "dropbox",
     "web_search",
     "papers",
+    "places",
     "together",
     "tuning_localai",
     "traces",
@@ -103,6 +104,7 @@ export const OPTION_CARDS = {
     "feature_tables",
     "feature_pages",
     "feature_weather",
+    "feature_maps",
     "feature_tasks_alone",
     "feature_automation_care",
     "feature_goals",
@@ -256,6 +258,7 @@ export const SERVICES: Record<
   mobile_push: { guide: "docs/operations/mobile#notifications-on-phones" },
   web_search: { guide: "docs/operations/web-search" },
   papers: { guide: "docs/operations/web-search#scientific-papers" },
+  places: { guide: "docs/operations/web-search#places" },
   together: {
     console: "https://api.together.ai/settings/api-keys",
     guide: "docs/operations/training#together-ai",

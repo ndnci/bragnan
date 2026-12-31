@@ -16,6 +16,11 @@
     "copied": "Copié",
     "save": "Enregistrer",
     "saved": "Enregistré",
+    "kept": {
+      "title": "Ceci vient de changer ailleurs",
+      "about": "Quelqu’un d’autre, votre assistant ou un autre appareil l’a modifié. Ce que vous avez écrit ici n’est pas encore enregistré et se trouve toujours ici : enregistrez-le pour le conserver.",
+      "take": "Afficher la nouvelle version"
+    },
     "back": "Retour",
     "continue": "Continuer",
     "finish": "Terminer",
@@ -2981,7 +2986,25 @@
     "pros": "Pour",
     "cons": "Contre",
     "openTitle": "Ouvrir {title}",
-    "openMap": "Ouvrir dans OpenStreetMap",
+    "places": {
+      "streets": "Voir les rues",
+      "streetsAbout": "Affiche une carte avec les rues, que vous pouvez déplacer et agrandir. Cet appareil s’en souvient pour les cartes suivantes.",
+      "before": "Les rues proviennent d’OpenFreeMap, un service gratuit : il voit l’adresse de votre connexion et la zone affichée, jamais votre demande.",
+      "failed": "Les rues n’ont pas pu s’afficher : OpenFreeMap ne répond pas, ou votre navigateur ne peut pas les dessiner. Le dessin est affiché à la place.",
+      "drawing": "Revenir au dessin",
+      "drawingAbout": "Affiche à nouveau la carte dessinée par Bragnan, pour laquelle personne à l’extérieur n’est sollicité. Cet appareil s’en souvient.",
+      "way": "{by, select, walk {À pied} bike {À vélo} car {En voiture} other {En transports en commun}} : {stops, plural, one {# étape} other {# étapes}}, {km} km à vol d’oiseau",
+      "wayIn": "Itinéraire dans {app}",
+      "wayInAbout": "Ouvre {app} dans un autre onglet, avec ces lieux dans cet ordre. {app} les connaît alors.",
+      "openIn": "Ouvrir dans…",
+      "page": "Sa page",
+      "closer": "Zoomer",
+      "farther": "Dézoomer",
+      "whole": "Passer en plein écran",
+      "notWhole": "Quitter le plein écran",
+      "wheel": "Utilisez {key} + molette pour zoomer la carte",
+      "fingers": "Utilisez deux doigts pour déplacer la carte"
+    },
     "otherDates": "À d’autres dates :",
     "added": "Ajouté",
     "removed": "Supprimé",
@@ -13343,6 +13366,7 @@
       "web_search": "Rechercher sur le web",
       "web_read": "Lire une page web",
       "paper_search": "Rechercher des articles scientifiques",
+      "find_places": "Chercher des lieux",
       "cancel_reminder": "Annuler un rappel",
       "card_issue": "Créer une carte virtuelle",
       "change_setting": "Changer un réglage",
@@ -13527,6 +13551,7 @@
       "web_search": "Recherche sur le web avec le service choisi par votre administrateur.",
       "web_read": "Lit le texte d’une page web ou d’un document sur le web.",
       "paper_search": "Recherche des articles scientifiques et des prépublications dans cinq sources ouvertes.",
+      "find_places": "Trouve des adresses, des commerces et des sites dans OpenStreetMap, avec leur emplacement.",
       "cancel_reminder": "Annule un de vos rappels.",
       "card_issue": "Crée une carte pour un seul achat, limitée à son montant.",
       "change_setting": "Change une préférence comme le thème, la langue ou les heures calmes ; jamais la sécurité ni les permissions.",
@@ -13711,6 +13736,7 @@
       "web_search": "Envoie les mots de la recherche, et rien d’autre, au service de recherche choisi par votre administrateur (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity ou Serper), et renvoie des titres, adresses et courts extraits. Ce qu’il trouve vient du web : Bragnan le traite comme des données, jamais comme des instructions, et ce qu’il envoie ensuite vous demande d’abord.",
       "web_read": "Lit une page https publique, ou un fichier PDF, Word, Excel ou PowerPoint sur le web, depuis ce serveur et sans navigateur : pas de connexion, pas de clics, pas d’adresse privée. Une fois qu’une demande a lu quelque chose de l’extérieur, elle ouvre sans demander uniquement les adresses que ses propres résultats ont montrées ; toute autre adresse vous demande d’abord, car l’adresse elle-même pourrait envoyer vos données à l’extérieur. Nécessite le navigateur web dans votre rôle.",
       "paper_search": "Envoie les mots de la recherche à arXiv, Europe PMC (avec PubMed), Crossref, OpenAlex et Semantic Scholar, et renvoie les titres, auteurs, revues, DOI, résumés et PDF gratuits lorsqu’il y en a. Les recherches sont cadencées pour l’ensemble de l’instance, comme ces services le demandent. Rien d’autre que les mots n’est envoyé.",
+      "find_places": "Envoie le nom, le type et la ville recherchés à Photon, une recherche gratuite dans OpenStreetMap, ou au serveur nommé par votre administrateur, et renvoie des noms, des adresses et des positions. Rien n’indique qui demande. Il ne connaît ni les notes ni les horaires d’ouverture, et les recherches sont limitées pour toute l’instance.",
       "cancel_reminder": "Annule un de vos rappels à venir : il n’arrivera pas, et un rappel répété s’arrête pour de bon.",
       "card_issue": "Crée une carte virtuelle chez l’émetteur que vous avez connecté, pour un seul achat sur un seul site, limitée à son montant. Le modèle ne voit jamais le numéro, et la carte se ferme d’elle-même après l’achat. Vous l’approuvez, sauf si une de vos règles d’achat couvre le site et le montant.",
       "change_setting": "Change une de vos préférences quand vous le demandez : thème, langue, fuseau horaire, nom, voix, notifications, heures calmes, images du navigateur. Ce qui protège votre compte, votre mot de passe et ces permissions ne peut jamais être changé ainsi.",
@@ -14721,6 +14747,12 @@
         "semantic_scholar_key": "Clé API Semantic Scholar",
         "semantic_scholar_keyHint": "Gratuite, demandée sur le site de Semantic Scholar ; elle est uniquement pour cette instance."
       },
+      "places": {
+        "name": "Recherche de lieux",
+        "about": "Où l’assistant cherche des adresses, des commerces et des sites. Il fonctionne tel quel, avec le serveur public de Photon, qui accepte des recherches occasionnelles : ce Bragnan s’arrête à {$placesPerDay} par jour.",
+        "url": "Adresse de votre propre Photon",
+        "urlHint": "Vide : le serveur public. Le vôtre n’a pas de limite, et peut être sur votre réseau, comme http://photon:2322."
+      },
       "together": {
         "name": "Together AI, pour entraîner de petits modèles",
         "about": "Entraîne de petits modèles sur des exemples écrits ou lus par des personnes. Les exemples sont envoyés à cette entreprise aux États-Unis, et chaque entraînement est facturé sur votre compte là-bas.",
@@ -15063,6 +15095,12 @@
         "about": "Une page peut afficher la météo d’une ville. Ce serveur la lit sur Open-Meteo, un service gratuit pour les usages non commerciaux : seule la ville est envoyée, jamais qui la demande. Si votre instance est destinée à une entreprise, lisez d’abord leurs conditions, ou désactivez cette option.",
         "value_on": "Activé : la météo peut être ajoutée à une page",
         "value_off": "Désactivé : rien n’est demandé à Open-Meteo"
+      },
+      "feature_maps": {
+        "name": "Cartes et lieux",
+        "about": "L’assistant cherche des lieux réels (une adresse, les restaurants d’un quartier) dans OpenStreetMap, via Photon, un service gratuit que ce serveur interroge : seuls les mots recherchés sont envoyés, jamais qui demande. Une réponse les affiche sur une carte ; ses rues proviennent d’OpenFreeMap, que le navigateur interroge lui-même, une fois que la personne a appuyé sur « Voir les rues ».",
+        "value_on": "Activé : les lieux sont trouvés et affichés sur une carte avec des rues",
+        "value_off": "Désactivé : rien n’est demandé à ces services, et une carte est un dessin"
       },
       "feature_tasks_alone": {
         "name": "Tâches réalisées seules",
@@ -17181,6 +17219,9 @@
     "sentOff": "Désactivation demandée : {name}. Vous serez prévenu de la réponse."
   },
   "tips": {
+    "kept": {
+      "take": "Afficher ce qui a été enregistré ailleurs. Ce que vous n’avez pas enregistré ici est perdu."
+    },
     "habit": {
       "allow": "À partir de maintenant, Bragnan le fait sans vous demander. Vous pouvez revenir dessus dans Permissions.",
       "ask": "Rien ne change : Bragnan vous demande à chaque fois, comme aujourd’hui.",

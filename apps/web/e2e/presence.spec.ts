@@ -2787,6 +2787,32 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/tasks-editor.png", fullPage: true });
+
+  // It changes elsewhere while something is being written here: what is written stays, and both changes are kept.
+  await editor.getByLabel("Notes").fill("A window seat");
+  const found = await page.request.get("/api/v1/tasks", { params: { place: "all", q: "Book the train" } });
+  const train = ((await found.json()) as { id: string; title: string }[]).find(
+    (x) => x.title === "Book the train",
+  )!;
+  const elsewhere = await page.request.patch(`/api/v1/tasks/${train.id}`, {
+    headers: { "x-csrf-token": await csrfToken() },
+    data: { title: "Book the night train" },
+  });
+  expect(elsewhere.ok()).toBe(true);
+  const kept = dialog.getByRole("region", { name: "Book the night train" });
+  await expect(kept.getByText("This has just changed elsewhere")).toBeVisible();
+  await expect(kept.getByLabel("Notes")).toHaveValue("A window seat");
+  await page.screenshot({ path: "e2e/.results/tasks-changed-elsewhere.png" });
+  await kept.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(kept.getByText("This has just changed elsewhere")).toHaveCount(0);
+  await expect(kept.getByLabel("Title")).toHaveValue("Book the night train");
+  await expect(kept.getByLabel("Notes")).toHaveValue("A window seat");
+  // With nothing unsaved, what is new is simply there.
+  await page.request.patch(`/api/v1/tasks/${train.id}`, {
+    headers: { "x-csrf-token": await csrfToken() },
+    data: { title: "Book the train" },
+  });
+  await expect(editor.getByLabel("Title")).toHaveValue("Book the train");
   await editor.getByRole("button", { name: "Close" }).click();
 
   // Board: move a card to the next column.

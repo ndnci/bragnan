@@ -16,6 +16,11 @@
     "copied": "Kopyalandı",
     "save": "Kaydet",
     "saved": "Kaydedildi",
+    "kept": {
+      "title": "Bu az önce başka bir yerde değişti",
+      "about": "Başka biri, asistanınız veya başka bir cihaz bunu değiştirdi. Buraya yazdığınız henüz kaydedilmedi ve hâlâ burada: saklamak için kaydedin.",
+      "take": "Yeni sürümü gösterin"
+    },
     "back": "Geri",
     "continue": "Devam",
     "finish": "Bitir",
@@ -2981,7 +2986,25 @@
     "pros": "Artı",
     "cons": "Eksi",
     "openTitle": "Aç {title}",
-    "openMap": "OpenStreetMap'te aç",
+    "places": {
+      "streets": "Sokakları gör",
+      "streetsAbout": "Taşıyıp yakınlaştırabileceğiniz sokakları içeren bir harita gösterir. Bu cihaz, sonraki haritalar için bunu hatırlar.",
+      "before": "Sokaklar, ücretsiz bir hizmet olan OpenFreeMap'ten gelir: bağlantınızın adresini ve gösterilen alanı görür, isteğinizi asla görmez.",
+      "failed": "Sokaklar yüklenemedi: OpenFreeMap yanıt vermiyor ya da tarayıcınız bunları çizemiyor. Bunun yerine çizim gösteriliyor.",
+      "drawing": "Çizime dön",
+      "drawingAbout": "Bragnan tarafından çizilen haritayı yeniden gösterir; bunun için dışarıdan kimseye sorulmaz. Bu cihaz bunu hatırlar.",
+      "way": "{by, select, walk {Yürüyerek} bike {Bisikletle} car {Arabayla} other {Toplu taşımayla}}: {stops, plural, one {# durak} other {# durak}}, kuş uçuşu {km} km",
+      "wayIn": "{app} içinde yol tarifi",
+      "wayInAbout": "{app} başka bir sekmede, bu yerlerle ve bu sırayla açılır. {app} bundan sonra bu yerleri bilir.",
+      "openIn": "Şurada aç…",
+      "page": "Sayfası",
+      "closer": "Yakınlaştır",
+      "farther": "Uzaklaştır",
+      "whole": "Tam ekran",
+      "notWhole": "Tam ekrandan çık",
+      "wheel": "Haritayı yakınlaştırmak için {key} + kaydırma kullanın",
+      "fingers": "Haritayı taşımak için iki parmağınızı kullanın"
+    },
     "otherDates": "Diğer tarihlerde:",
     "added": "Eklendi",
     "removed": "Kaldırıldı",
@@ -13343,6 +13366,7 @@
       "web_search": "Web'de ara",
       "web_read": "Bir web sayfasını oku",
       "paper_search": "Bilimsel makaleleri ara",
+      "find_places": "Yer arayın",
       "cancel_reminder": "Bir hatırlatıcıyı iptal et",
       "card_issue": "Sanal kart oluştur",
       "change_setting": "Bir ayarı değiştir",
@@ -13527,6 +13551,7 @@
       "web_search": "Yöneticinizin seçtiği hizmetle web'de arama yapar.",
       "web_read": "Bir web sayfasının veya web'deki bir belgenin metnini okur.",
       "paper_search": "Beş açık kaynakta bilimsel makaleleri ve ön baskıları arar.",
+      "find_places": "OpenStreetMap'te adresleri, dükkânları ve görülecek yerleri konumlarıyla birlikte bulur.",
       "cancel_reminder": "Hatırlatıcılarınızdan birini iptal eder.",
       "card_issue": "Bir satın alma için, tutarıyla sınırlı bir kart oluşturur.",
       "change_setting": "Tema, dil veya sessiz saatler gibi bir tercihi değiştirir; asla güvenlik veya izinleri değiştirmez.",
@@ -13711,6 +13736,7 @@
       "web_search": "Arama sözcüklerini, başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity veya Serper) gönderir ve başlıklar, adresler ve kısa alıntılar döndürür. Bulduğu şeyler web'den gelir: Bragnan bunları veri olarak işler, hiçbir zaman talimat olarak değil ve sonrasında gönderdiği şeyler için önce size sorar.",
       "web_read": "Bu sunucudan ve tarayıcı olmadan, herkese açık bir https sayfasını veya web'deki bir PDF, Word, Excel ya da PowerPoint dosyasını okur: oturum açma yok, tıklama yok, özel adres yok. Bir istek dışarıdan bir şey okuduğunda, yalnızca kendi sonuçlarının gösterdiği adresleri sormadan açar; diğer herhangi bir adres için önce size sorar, çünkü adresin kendisi verilerinizi dışarı gönderebilir. Rolünüzdeki web tarayıcısını gerektirir.",
       "paper_search": "Arama sözcüklerini arXiv, Europe PMC (PubMed ile birlikte), Crossref, OpenAlex ve Semantic Scholar'a gönderir; başlıkları, yazarları, dergileri, DOI'ları, özetleri ve varsa ücretsiz PDF'leri geri verir. Aramalar, bu hizmetlerin istediği gibi tüm sunucu için hız sınırlandırılmıştır. Sözcükler dışında hiçbir şeyiniz gönderilmez.",
+      "find_places": "Aranan adı, türü ve şehri OpenStreetMap'te ücretsiz bir arama olan Photon'a ya da yöneticinizin belirlediği sunucuya gönderir ve adları, adresleri ve konumları geri verir. Kimin sorduğunu hiçbir şey söylemez. Puanlama ya da açılış saatlerini bilmez ve aramalar tüm kurulum için sınırlıdır.",
       "cancel_reminder": "Gelecek hatırlatıcılarınızdan birini iptal eder: gelmez ve tekrarlanan bir hatırlatıcı kalıcı olarak durur.",
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
@@ -14721,6 +14747,12 @@
         "semantic_scholar_key": "Semantic Scholar API anahtarı",
         "semantic_scholar_keyHint": "Ücretsiz, Semantic Scholar web sitesinde istenir; yalnızca bu örnek içindir."
       },
+      "places": {
+        "name": "Yer arama",
+        "about": "Asistanın adresleri, dükkânları ve görülecek yerleri nerede aradığı. Olduğu gibi, ara sıra aramaları kabul eden Photon'un genel sunucusuyla çalışır: bu Bragnan günde {$placesPerDay} aramada durur.",
+        "url": "Kendi Photon'unuzun adresi",
+        "urlHint": "Boş: genel sunucu. Sizinki sınırsızdır ve http://photon:2322 gibi ağınızda olabilir."
+      },
       "together": {
         "name": "Together AI, küçük modeller eğitmek için",
         "about": "Küçük modelleri, insanların yazdığı veya okuduğu örnekler üzerinde eğitir. Örnekler Amerika Birleşik Devletleri'ndeki bu şirkete gönderilir ve her eğitim oradaki hesabınıza yansıtılır.",
@@ -15063,6 +15095,12 @@
         "about": "Bir sayfa bir şehrin hava durumunu gösterebilir. Bu sunucu bunu Open-Meteo'dan okur; bu hizmet ticari olmayan kullanım için ücretsizdir: yalnızca şehir gönderilir, kimin sorduğu asla gönderilmez. Örneğiniz bir işletme içinse önce onların şartlarını okuyun ya da bu özelliği kapatın.",
         "value_on": "Açık: hava durumu bir sayfaya konabilir",
         "value_off": "Kapalı: Open-Meteo'dan hiçbir şey istenmez"
+      },
+      "feature_maps": {
+        "name": "Haritalar ve yerler",
+        "about": "Asistan, OpenStreetMap'te gerçek yerleri (bir adres, bir mahallenin restoranları) bu sunucunun sorduğu ücretsiz bir hizmet olan Photon aracılığıyla arar: yalnızca aranan sözcükler gönderilir, kimin sorduğu asla gönderilmez. Bir yanıt bunları bir haritada gösterir; haritanın sokakları, kişi “Sokakları gör” düğmesine bastıktan sonra tarayıcının kendisinin sorduğu OpenFreeMap'ten gelir.",
+        "value_on": "Açık: yerler bulunur ve sokaklı bir haritada gösterilir",
+        "value_off": "Kapalı: bu hizmetlerden hiçbir şey istenmez ve harita bir çizimdir"
       },
       "feature_tasks_alone": {
         "name": "Tek başına yapılan görevler",
@@ -17181,6 +17219,9 @@
     "sentOff": "Kapatılması istendi: {name}. Yanıt size bildirilecek."
   },
   "tips": {
+    "kept": {
+      "take": "Başka bir yerde kaydedilenleri gösterir. Burada kaydetmediğiniz şeyler kaybolur."
+    },
     "habit": {
       "allow": "Artık Bragnan bunu size sormadan yapar. Bunu İzinler bölümünden geri alabilirsiniz.",
       "ask": "Hiçbir şey değişmez: Bragnan bugün olduğu gibi her seferinde size sorar.",

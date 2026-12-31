@@ -239,7 +239,8 @@
     "answer_quantities": "Per modificare le quantità, dillo qui o usa l'app Bragnan.",
     "recommended": "consigliato",
     "more_rows": "Più righe nell'app Bragnan: {n}.",
-    "choose": "Scegli"
+    "choose": "Scegli",
+    "whole_way": "Tutto il percorso in Google Maps"
   },
   "chat": {
     "not_linked": "Questa chat non è collegata a un account Bragnan. In Bragnan, apri Il mio Bragnan → Chat, genera un codice di collegamento e invialo qui.",

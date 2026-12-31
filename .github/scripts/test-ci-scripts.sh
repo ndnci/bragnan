@@ -164,6 +164,8 @@ lost_upload() { # NAME, ATTEMPT, LOG, what is expected
   [ "$got" = "$4" ] || fail "lost-upload, $1: got $got"
 }
 lost_upload "a layer lost" 1 "$lost" again
+unread='ERROR: failed to solve: failed to copy: could not fetch content descriptor sha256:0123 (application/vnd.oci.image.layer.v1.tar+gzip) from remote: not found'
+lost_upload "a layer not found" 1 "$unread" again
 lost_upload "a layer lost twice" 2 "$lost" nothing
 lost_upload "a build that fails" 1 "ERROR: process did not complete successfully: exit code: 1" nothing
 

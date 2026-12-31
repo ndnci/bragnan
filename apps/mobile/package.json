@@ -29,6 +29,7 @@
     "@bragnan/client": "workspace:*",
     "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
+    "@bragnan/maps": "workspace:*",
     "@bragnan/presence": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@bragnan/wake": "workspace:*",

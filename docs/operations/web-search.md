@@ -1,11 +1,12 @@
 # Web search and scientific papers
 
-The assistant finds sources with two tools, and reads them with a third. Design: ADR-0099.
+The assistant finds sources with two tools, reads them with another, and looks for places with a last one. Design: ADR-0099, ADR-0280.
 
 | Tool | What it does | What it needs |
 |---|---|---|
 | **Search the web** (`web_search`) | Asks a search service, up to four searches at the same time, and gives titles, addresses, snippets and dates | A search service, chosen below |
 | **Search scientific papers** (`paper_search`) | Asks arXiv, Europe PMC, Crossref, OpenAlex and Semantic Scholar together | Nothing: on by default |
+| **Look for places** (`find_places`) | Asks Photon, a search in OpenStreetMap, for an address, a name or a kind of place around another | Nothing: on by default |
 | **Read a web page** (`web_read`) | Gives the text of a page, a PDF or an office document at an address, in parts | The capability "browser" of the person's role |
 
 `read_file` reads the person's own documents the same way: PDF, Word, Excel, PowerPoint, web pages and
@@ -103,6 +104,20 @@ The sources ask to be credited when their results are shown:
   [OpenAlex](https://openalex.org) and [Semantic Scholar](https://www.semanticscholar.org).
 
 The assistant gives the address of each paper it cites.
+
+## Places
+
+`find_places` gives the name, the address and the position of real places, so that a [map in an answer](../guide/answers.md#view-map) never
+shows a position that the model made up. It asks [Photon](https://photon.komoot.io), a free search in
+[OpenStreetMap](https://www.openstreetmap.org/copyright). Only the words looked for leave your server: nothing says who asks.
+
+The public server of Photon accepts [occasional searches](https://github.com/komoot/photon). For the whole instance, Bragnan asks it one
+question a second and 500 a day at most, and keeps each answer for a day. For more, run
+[a Photon of your own](https://github.com/komoot/photon/blob/master/docs/usage.md) and give its address in
+**Administration → Connected services → Search of places**: it may be on your network, and has no limit.
+
+OpenStreetMap knows no ratings nor prices, and rarely says that a place has closed: the assistant looks for those on the web.
+**Administration → Features → Maps and places** turns the tool off, with the streets of maps.
 
 ## Reading pages
 

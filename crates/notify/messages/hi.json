@@ -239,7 +239,8 @@
     "answer_quantities": "मात्राएँ बदलने के लिए, यहाँ ऐसा कहें या Bragnan ऐप का उपयोग करें।",
     "recommended": "अनुशंसित",
     "more_rows": "Bragnan ऐप में और पंक्तियाँ: {n}।",
-    "choose": "चुनें"
+    "choose": "चुनें",
+    "whole_way": "पूरा रास्ता Google Maps में"
   },
   "chat": {
     "not_linked": "यह चैट किसी Bragnan खाते से लिंक नहीं है। Bragnan में, मेरा Bragnan → चैट खोलें, एक लिंक कोड बनाएं और इसे यहां भेजें।",

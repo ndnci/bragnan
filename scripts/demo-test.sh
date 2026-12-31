@@ -21,6 +21,7 @@ fi
 # The recording is an input of the build, never a file of the repository.
 trap 'rm -f "$DATA"' EXIT
 
+pnpm --filter @bragnan/maps files
 (cd apps/web && BRAGNAN_DEMO_BUILD=1 BRAGNAN_DEMO_BASE_PATH=/demo NEXT_TELEMETRY_DISABLED=1 pnpm exec next build)
 
 # Playwright counts the processors of the computer, not those the guard leaves to the container: half
