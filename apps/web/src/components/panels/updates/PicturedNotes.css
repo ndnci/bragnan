@@ -1,0 +1,60 @@
+/* What is new takes the whole line; before and after share one, and are one above the other on a phone. */
+.release-pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.release-pictures figure {
+  min-width: 0;
+  margin: 0;
+}
+.release-pictures figure:not([data-side]) {
+  grid-column: 1 / -1;
+}
+.release-pictures figcaption {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.release-picture {
+  position: relative;
+}
+.release-picture .markdown-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+/* A screen of a phone keeps the size of one. */
+.release-picture[data-tall] {
+  max-width: 240px;
+}
+.release-picture-larger {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  pointer-events: none;
+}
+.release-picture:hover .release-picture-larger {
+  background: rgb(0 0 0 / 0.8);
+}
+/* What could not be brought says it in words, and has nothing to show larger. */
+.release-picture:has(.picture-gone) .release-picture-larger {
+  display: none;
+}
+@media (max-width: 639px) {
+  .release-pictures {
+    grid-template-columns: 1fr;
+  }
+}

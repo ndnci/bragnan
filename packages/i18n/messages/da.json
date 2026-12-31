@@ -7535,6 +7535,12 @@
     "changelog": "Ændringslog",
     "changelogOf": "Ændringslog for {version}",
     "whatsNew": "Hvad er nyt i {version}",
+    "pictures": {
+      "before": "Før",
+      "after": "Efter",
+      "beforeOf": "Før: {caption}",
+      "afterOf": "Efter: {caption}"
+    },
     "fullNotes": "Fuld noter",
     "noNotes": "Ingen noter til denne version.",
     "breaking": "Denne version har ændringer, der kræver din opmærksomhed, før du opdaterer. Læs de fulde noter først.",

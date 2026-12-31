@@ -131,6 +131,19 @@ for a skill…): a correction that will come back belongs there. Read what it wr
 people who speak the language are very welcome, straight in the catalogs. ADR-0084 says how a
 language is added.
 
+What a pull request changes for people is written in a file of its own, `changes/<topic>.md`, with pictures
+when it shows on a screen ([ADR-0279](architecture/adr/0279-pictures-of-a-version.md)):
+
+```sh
+# Frames, arrows, a blur around what matters; the places in pixels, or from mark.ts with --marks
+scripts/release-pictures.py mark menu-light.png out/menu-light.png --box 40,120,300,60
+scripts/release-pictures.py upload --caption "The menu, with its new search" --after out/menu
+scripts/release-pictures.py check
+```
+
+`upload` needs `gh` and the right to write in the repository. It makes the pictures public for good: fictional
+data only. Without that right, put your pictures in the description of the pull request, and the maintainer adds them.
+
 The screenshots of the README and this site are real screens of a fresh demo instance with
 fictional data, in English, light and dark, taken by GitHub Actions and stored on the
 [`screenshots` branch](https://github.com/ndnci/bragnan/tree/screenshots), kept as a single commit
@@ -179,8 +192,8 @@ new major version (`feat!:` or a `BREAKING CHANGE:` footer in the commit). Relea
 command and one push; everything after the push is automatic:
 
 1. `make release-prepare VERSION=1.2.0` sets the version in the Rust workspace, the JavaScript
-   packages, the phone app and the OpenAPI document, and turns the changelog's **Unreleased**
-   section into the version's section. It commits, tags and pushes nothing; it prints the
+   packages, the phone app and the OpenAPI document, gathers the files of `changes/` in the changelog
+   and makes the version's section of them. It names those without a picture. It commits, tags and pushes nothing; it prints the
    commands to run once the changes are reviewed (commit, annotated tag `v1.2.0`, push).
 2. Pushing the release commit and the tag starts the workflows, and the release is out when
    they finish. **Release** and **Images** first wait for the full run of **CI** on the tagged

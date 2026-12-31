@@ -7535,6 +7535,12 @@
     "changelog": "Muutosloki",
     "changelogOf": "Version {version} muutosloki",
     "whatsNew": "Mitä uutta versiossa {version}",
+    "pictures": {
+      "before": "Ennen",
+      "after": "Jälkeen",
+      "beforeOf": "Ennen: {caption}",
+      "afterOf": "Jälkeen: {caption}"
+    },
     "fullNotes": "Täydet muistiinpanot",
     "noNotes": "Ei muistiinpanoja tälle versiolle.",
     "breaking": "Tässä versiossa on muutoksia, jotka vaativat huomiotasi ennen päivitystä. Lue täydet muistiinpanot ensin.",

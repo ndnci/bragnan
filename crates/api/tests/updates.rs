@@ -392,3 +392,51 @@ async fn every_version_can_be_read_with_what_ran_here() {
     let (s, _, _) = call(&app, ask("0.0.3", &bob)).await;
     assert_eq!(s, StatusCode::FORBIDDEN);
 }
+
+/// The pictures of the notes (ADR-0279): served by this instance alone, and only those of the signed list.
+#[tokio::test]
+async fn the_pictures_of_the_notes_are_served_from_here() {
+    let (db, app, ada, bob) = instance(true).await;
+    let file = |digit: &str| json!({ "url": format!("https://127.0.0.1:1/{digit}"), "sha256": digit.repeat(64), "width": 1440, "height": 900 });
+    let release = json!({ "version": "99.0.0", "channel": "stable", "date": "2026-01-01",
+        "notes": { "en": "- New." }, "images": {}, "url": null, "bundle": null, "rollback": "safe", "breaking": false,
+        "pictures": [{ "item": 0, "caption": "A menu", "after": { "light": file("a"), "dark": file("b") } }] });
+    // What a version before this one kept has no picture, and is still read.
+    let mut before = release.clone();
+    before.as_object_mut().unwrap().remove("pictures");
+    before["version"] = json!("0.0.1");
+    sqlx::query("UPDATE update_status SET published = $1, releases = '[]'")
+        .bind(json!([release, before]))
+        .execute(db.system())
+        .await
+        .unwrap();
+
+    let (s, _, body) = call(&app, get("/api/v1/admin/updates/history", &ada)).await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    let shown = &v["versions"][0]["release"]["pictures"][0];
+    assert_eq!(shown["after"]["dark"]["sha256"], "b".repeat(64));
+    assert!(
+        shown["after"]["dark"].get("url").is_none(),
+        "the browser has no use for it"
+    );
+    assert_eq!(v["versions"][1]["release"]["pictures"], json!([]));
+
+    let at = |digit: &str| format!("/api/v1/admin/updates/pictures/{}", digit.repeat(64));
+    let png = b"\x89PNG\r\n\x1a\n".to_vec();
+    bragnan_apps::remote::picture_kept::<()>(&format!("sha256:{}", "a".repeat(64)), async || {
+        Ok((png, "image/png"))
+    })
+    .await
+    .unwrap();
+    let (s, headers, _) = call(&app, get(&at("a"), &ada)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(headers[header::CONTENT_TYPE], "image/png");
+    assert_eq!(headers[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+    let (s, _, _) = call(&app, get(&at("a"), &bob)).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, _, _) = call(&app, get(&at("c"), &ada)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "in no list");
+    let (s, _, _) = call(&app, get(&at("b"), &ada)).await;
+    assert_eq!(s, StatusCode::SERVICE_UNAVAILABLE, "its site does not answer");
+}
