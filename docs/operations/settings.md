@@ -124,6 +124,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Talking to Bragnan from a chat app ([Chat apps](chat-apps.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CHATS` |
 | The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
 | A page somebody arranged, on the web, for people without an account ([Pages](../guide/pages.md#put-a-page-on-the-web)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_PAGES` |
+| Conversations that the members of a shared space have together ([Shared spaces](../guide/profile-and-spaces.md#conversations-of-a-shared-space)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SPACE_THREADS` |
 | Groups of the chat apps tied to a shared space ([Chat apps](../guide/chat-apps.md#a-group-for-a-shared-space)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_GROUP_SPACES` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
 | Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |

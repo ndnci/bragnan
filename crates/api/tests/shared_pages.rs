@@ -272,6 +272,9 @@ async fn somebody_invited_sees_or_changes_a_page_and_no_more() {
 
     // With the whole space, one member cannot leave it; taken back, it is gone for all of them.
     let (_, v) = send(&app, &ada, "PUT", &shares, json!({ "workspace_id": home })).await;
+    // Those of the space see that it is shown there.
+    let (_, seen) = send(&app, &bob, "GET", PAGES, Value::Null).await;
+    assert_eq!(seen[0]["spaces"], json!([home]));
     let share = v["shares"][0]["id"].as_str().unwrap();
     assert_eq!(names(&app, &bob).await, ["Trip"]);
     let (s, _) = send(&app, &bob, "POST", &format!("{page}/leave"), Value::Null).await;

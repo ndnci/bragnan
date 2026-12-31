@@ -60,6 +60,7 @@ export function Composer({
   onOpen,
   pane,
   onPane: setPane,
+  together = false,
   accepting,
 }: {
   ref?: Ref<HostInstance>;
@@ -91,6 +92,8 @@ export function Composer({
   /** What is open of the +: a request that failed opens its list of models. */
   pane: Pane | null;
   onPane: (pane: Pane | null) => void;
+  /** Everybody in a shared space reads it. */
+  together?: boolean;
   /** Whether what is done in the conversation on screen is accepted beforehand (ADR-0283). */
   accepting: Accepting | null;
 }) {
@@ -107,7 +110,7 @@ export function Composer({
   /** Something to tell the person, until they write again. */
   const [note, setNote] = useState<string | null>(null);
   const { text, draft, edits } = message;
-  const accepts = useAccepts(message, onChange, accepting);
+  const accepts = useAccepts(message, onChange, accepting, together);
   // While a message is changed, what is written is that message, whatever is being answered.
   const busy = answering && !edits;
   const scanWords = {
@@ -138,6 +141,7 @@ export function Composer({
     accepts,
     apart,
     working: busy,
+    together,
     onAlone: onAlone && ((way) => onAlone(way, true)),
     onPane: setPane,
     onRecent: () => setRecent(true),
@@ -330,6 +334,7 @@ export function Composer({
         pane={pane}
         onPane={setPane}
         message={message}
+        together={together}
         onChange={onChange}
         accepts={accepts}
         kept={accepting && !edits ? accepting.on || usual.acceptAll : message.options.acceptAll}

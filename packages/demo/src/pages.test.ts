@@ -79,12 +79,13 @@ describe("the pages of the demo", () => {
 
   it("shares one, and puts it on the web", async () => {
     const api = make();
-    const [, house, lisbon] = await said<Page[]>(api, "GET", "");
+    // The one of the house begins shared with its space.
+    const [day, house, lisbon] = await said<Page[]>(api, "GET", "");
     interface Shares {
       shares: { id: string; name: string; can_change: boolean }[];
       candidates: { user_id: string | null; workspace_id: string | null; name: string }[];
     }
-    const shares = `/${house!.id}/shares`;
+    const shares = `/${day!.id}/shares`;
     const [{ user_id, workspace_id, name }] = (await said<Shares>(api, "GET", shares)).candidates as [
       Shares["candidates"][number],
     ];

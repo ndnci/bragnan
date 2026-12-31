@@ -169,6 +169,10 @@
       "requests": {
         "label": "Verzoeken",
         "description": "Alles wat je hebt gevraagd, per onderwerp, en waar je het terugvindt"
+      },
+      "spaces": {
+        "label": "Gedeelde ruimtes",
+        "description": "Wat je samen met anderen doet"
       }
     },
     "turn": "Sleep het of gebruik de pijltjestoetsen om het te draaien"
@@ -2308,6 +2312,7 @@
       "authorize_url": "Voer het adres van de inlogpagina in (https://).",
       "goal_under_way": "Voor dit gesprek loopt al een doel.",
       "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+      "goal_in_a_space": "Een doel is van één persoon: het wordt niet in een gesprek van een ruimte gegeven.",
       "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op.",
       "cannot_move": "Deze e-maildienst heeft geen veilige manier om een e-mail te verplaatsen. Er is niets verplaatst.",
       "nothing": "Hier kan niets aan bezoekers worden getoond.",
@@ -2320,7 +2325,9 @@
       "value_circle": "Deze formule heeft zichzelf nodig, direct of via andere gegevens.",
       "value_unknown": "Deze formule noemt gegevens die niet bestaan.",
       "value_computed": "Dit is berekend: het kan niet worden ingetypt.",
-      "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan."
+      "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan.",
+      "not_in_space": "Dit bestand staat in je eigen ruimte. Zet het eerst in de gedeelde ruimte: iedereen zal het lezen.",
+      "in_a_space": "Dit gesprek wordt gelezen door iedereen in een gedeelde ruimte. Ga daar verder."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -4969,6 +4976,9 @@
       },
       "page": {
         "shared": "Een pagina die met je is gedeeld"
+      },
+      "space": {
+        "answered": "Antwoord in een gedeelde ruimte"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -5703,6 +5713,16 @@
       "propose": "{count, plural, one {{names} komt rond de tijd van je brief.} other {{names} komen rond de tijd van je brief.}} Als het daarin verteld wordt, krijg je één bericht in plaats van meerdere, en betaal je voor één verzoek aan je model in plaats van één per stuk.",
       "accept": "In de brief zetten",
       "keepApart": "Gescheiden houden"
+    },
+    "forWhom": {
+      "label": "Wie leest het antwoord?",
+      "me": "Alleen ik",
+      "meHint": "Het werkt met alles wat Bragnan van je weet, en vertelt het alleen aan jou.",
+      "space": "Iedereen in {name}",
+      "spaceHint": "Het werkt alleen met wat de ruimte deelt, en antwoordt in een gesprek daar.",
+      "spaceAbout": "Het gebruikt niets van jou: geen herinnering, geen agenda, geen e-mail. De leden lezen elk antwoord en worden ervan op de hoogte gesteld zoals hun meldingen zijn ingesteld. De kosten zijn voor jou.",
+      "onlyNew": "Vertel ons alleen wanneer er iets nieuws is",
+      "onlyNewHelp": "Bragnan vergelijkt met wat het de vorige keer zei. Wanneer er niets is veranderd, wordt niemand op de hoogte gesteld en wordt er niets aan het gesprek toegevoegd."
     }
   },
   "files": {
@@ -12631,6 +12651,7 @@
       "vault_unshare": "Gestopt met delen van een kluisitem",
       "vault_update": "Een kluisitem gewijzigd",
       "vault_update_fields": "De velden van een kluisitem gewijzigd",
+      "workspace_conversation_deleted": "Een gesprek van een ruimte verwijderd",
       "workspace_create": "Een ruimte aangemaakt",
       "workspace_guidance": "De instructies van een ruimte gewijzigd",
       "workspace_member_left": "Een ruimte verlaten",
@@ -15482,6 +15503,12 @@
         "minutes_60": "Na 1 uur",
         "minutes_240": "Na 4 uur",
         "minutes_480": "Na 8 uur"
+      },
+      "feature_space_threads": {
+        "name": "Gesprekken in gedeelde ruimtes",
+        "about": "De leden van een gedeelde ruimte schrijven naar Bragnan in hetzelfde gesprek, en allen lezen wat het antwoordt. Het werkt dan met de bestanden, de taken en de tabellen van de ruimte, nooit met de herinnering, de e-mails of de agenda van iemand. Elk verzoek telt mee in de limieten van wie het vraagt.",
+        "value_on": "Aan: een verzoek kan voor een hele ruimte worden geschreven",
+        "value_off": "Uit: elk verzoek wordt alleen gelezen door wie het vraagt, en de gesprekken die er al zijn worden niet getoond"
       }
     },
     "amounts": {
@@ -17186,6 +17213,16 @@
       "title": "De terminal sluiten?",
       "what": "Een opdracht die er nog draait, wordt gestopt en wat op het scherm staat, wordt niet bewaard.",
       "do": "Sluiten"
+    },
+    "spaceThread": {
+      "title": "“{name}” voor iedereen verwijderen?",
+      "what": "Wat iedereen erin schreef en wat Bragnan antwoordde, wordt definitief verwijderd. De bestanden, taken en tabellen die zijn gemaakt, blijven in de ruimte.",
+      "do": "Verwijderen"
+    },
+    "spaceAutomation": {
+      "title": "“{name}” pauzeren?",
+      "what": "Het antwoordt niet meer in deze ruimte. {who} wordt op de hoogte gesteld en is de enige die het weer kan inschakelen.",
+      "do": "Pauzeren"
     }
   },
   "brief": {
@@ -17625,13 +17662,21 @@
       "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait.",
       "send": "Zet bestanden van dit apparaat op de server, in de map waarin de terminal zich bevindt, en schrijft hun pad op de opdrachtregel. Er wordt geen ander bestand vervangen. Je kunt ook bestanden op de terminal slepen of er een afbeelding in plakken."
     },
-    "filesPaste": "Plaats hier wat je hebt geknipt of gekopieerd. Wat je hebt geknipt, verdwijnt uit de map waar het in stond; wat je hebt gekopieerd, blijft daar ook staan."
+    "filesPaste": "Plaats hier wat je hebt geknipt of gekopieerd. Wat je hebt geknipt, verdwijnt uit de map waar het in stond; wat je hebt gekopieerd, blijft daar ook staan.",
+    "spaces": {
+      "told": "Wanneer het aan staat, krijg je een melding telkens wanneer iemand anders in dit gesprek een antwoord krijgt, zoals je meldingen zijn ingesteld.",
+      "pause": "Het stopt hier met antwoorden. {name} wordt op de hoogte gesteld en is de enige die het weer kan inschakelen.",
+      "toldAutomatic": "Alleen voor jou. Wanneer het aan staat, krijg je een melding telkens wanneer deze automatisering iets te zeggen heeft, zoals je meldingen zijn ingesteld. Uitgeschakeld worden de anderen nog steeds op de hoogte gesteld, en kun je de antwoorden hier lezen.",
+      "makeAutomatic": "Jij kiest wanneer het start en wat het doet. Iedereen in deze ruimte leest de antwoorden; het gebruikt alleen wat de ruimte deelt.",
+      "answers": "Opent het gesprek waar deze automatisering schrijft. Je kunt het daar voortzetten."
+    }
   },
   "asGoal": {
     "title": "Doel",
     "hint": "Bragnan gaat zelfstandig door tot het is bereikt, in hoogstens {$goalTurns} beurten. Elke beurt kost evenveel als een verzoek.",
     "remove": "Maar één keer antwoorden",
     "private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+    "space": "Een doel is van één persoon: het wordt niet in een gesprek van een ruimte gegeven.",
     "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt."
   },
   "selfCheck": {
@@ -18479,5 +18524,78 @@
       "where": "Foto's en bestanden gaan naar de map waarin de terminal zich bevindt, en hun pad wordt op de opdrachtregel geschreven. Er wordt geen ander bestand vervangen."
     },
     "press": "Druk hier om een terminal te openen"
+  },
+  "spaces": {
+    "intro": "In een gedeelde ruimte schrijven meerdere mensen naar Bragnan in hetzelfde gesprek, met de bestanden, taken en tabellen die ze delen.",
+    "all": "Al mijn ruimtes",
+    "unread": "{count, plural, one {# gesprek met iets nieuws} other {# gesprekken met iets nieuws}}",
+    "conversations": "{count, plural, =0 {Nog geen gesprek} one {# gesprek} other {# gesprekken}}",
+    "views": {
+      "conversations": "Gesprekken",
+      "automations": "Automatiseringen",
+      "settings": "Instellingen van de ruimte"
+    },
+    "none": {
+      "title": "Je bent nog in geen enkele gedeelde ruimte",
+      "about": "Maak er een voor je familie, je team of je vrienden: jullie delen bestanden, taken en tabellen en schrijven samen naar Bragnan.",
+      "make": "Een gedeelde ruimte maken"
+    },
+    "empty": {
+      "title": "Hier is nog niets gezegd",
+      "about": "Schrijf hierboven: iedereen in deze ruimte leest je bericht en het antwoord en kan erop verdergaan."
+    },
+    "onlyRead": "Je kunt de gesprekken van deze ruimte lezen. De eigenaars kunnen je toestaan erin te schrijven.",
+    "new": "iets nieuws",
+    "you": "Jij",
+    "older": "Eerdere berichten tonen",
+    "back": "Terug naar de gesprekken",
+    "rename": "Het gesprek hernoemen",
+    "delete": "Het gesprek verwijderen",
+    "name": "Naam",
+    "nameAbout": "Iedereen in de ruimte ziet het.",
+    "told": {
+      "on": "Je wordt op de hoogte gebracht",
+      "off": "Mij op de hoogte brengen"
+    },
+    "state": {
+      "works": "Bragnan is ermee bezig",
+      "waits": "Bragnan wacht op {name}",
+      "failed": "Dit verzoek is mislukt.",
+      "cancelled": "Dit verzoek is gestopt."
+    },
+    "audience": {
+      "who": "Wie leest het?",
+      "me": "Alleen ik",
+      "meAbout": "Bragnan kent je: je herinneringen, je agenda, je e-mails. Niemand anders leest ze.",
+      "space": "Iedereen in {name}",
+      "spaceAbout": "Alle leden lezen je bericht en het antwoord. Bragnan gebruikt alleen wat de ruimte deelt, niets van jou."
+    },
+    "automations": {
+      "list": "Automatiseringen van deze ruimte",
+      "none": "Nog geen automatisering antwoordt in deze ruimte",
+      "about": "Wat Bragnan hier vanzelf doet, op een tijdstip of wanneer er iets gebeurt. Iedereen in de ruimte leest de antwoorden en wordt ervan op de hoogte gebracht. Je kunt dat voor jezelf uitschakelen, automatisering per automatisering.",
+      "make": "Nieuwe automatisering voor deze ruimte",
+      "of": "gemaakt door {name}",
+      "yours": "door jou gemaakt",
+      "onEvent": "Wanneer er iets gebeurt",
+      "answers": "De antwoorden",
+      "change": "Wijzigen",
+      "pause": "Pauzeren",
+      "pausedInfo": "Deze antwoordt niet totdat {name} ze weer inschakelt.",
+      "badge": "Beantwoord door een automatisering",
+      "by": "{automation}, gemaakt door {name}",
+      "told": "Brengt me op de hoogte",
+      "notTold": "Brengt me niet op de hoogte"
+    },
+    "settings": {
+      "pages": "Pagina's van deze ruimte",
+      "pagesAbout": "De pagina's die voor iedereen in de ruimte worden getoond.",
+      "noPage": "Er wordt geen pagina aan deze ruimte getoond. Open een van je eigen pagina's en kies dan Delen.",
+      "allPages": "Alle pagina's",
+      "groups": "Groepen van je chat-apps",
+      "groupsAbout": "De groepen die je hebt verbonden waarin de leden van deze ruimte antwoord krijgen over wat de ruimte deelt.",
+      "noGroup": "Geen van je groepen gaat over deze ruimte.",
+      "setGroups": "Kiezen in Chat-apps"
+    }
   }
 }

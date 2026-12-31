@@ -453,6 +453,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "deletePrivateRequests",
             "deletePrivateRequest",
             "deleteAgentImportArchive",
+            "deleteSpaceThread",
         ],
     ),
     (

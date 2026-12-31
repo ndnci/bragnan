@@ -60,6 +60,42 @@ When you are in more than one space, the menu of the avatar lists them under **S
 you choose is the one **Files** opens, and new secrets go there when you can write in it. The
 choice is kept on the device, so a phone and a computer can each have their own.
 
+## Conversations of a shared space
+
+The members of a shared space can write to Bragnan together. Everybody in the space reads the messages and the answers, and
+anybody who may write in it can go on with them.
+
+- **From the home screen**: open the shared space from the menu of the avatar. A label over the message box then says who reads
+  what you write. It says **Only me** until you choose **Everybody in…**.
+- **From Shared spaces**, in the menu of the avatar: the conversations of the space, the last one first, with a dot on those that
+  hold something new. The same screen has the settings of the space: its name and icon, its instructions, its models, its members and
+  the invitations that wait, the pages shown to it, and the groups of your chat apps that are about it.
+
+**Bragnan uses what the space shares, and nothing of yours.** In such a conversation it reads and changes the files, the tasks and the
+tables of the space, and reads the web. It has no memory, email, calendar nor file of anybody, because everybody reads what it answers. For
+something of your own, ask it with **Only me**. Files you attach go into the space.
+
+**Each request is its author's.** It counts in their spending limits, uses their model, and only they stop it or answer what it asks. The
+others see that Bragnan is working, then the answer. They never see the steps, the model nor the cost.
+
+- **Tell me** sends you a notification each time somebody else is answered in the conversation.
+- Whoever writes in the space can name a conversation. Whoever began it, and the owners and administrators of the space, can delete it, for everybody.
+- Somebody who may only read the space reads its conversations without writing in them. Somebody who leaves the space no longer sees them;
+  what they wrote stays for the others, until their account is deleted.
+
+### Automations of a shared space
+
+An automation can answer everybody in a space: the menu of the week for the family, what is late for a team. In **Shared spaces → Automations**, choose
+**New automation for this space**; or open one of yours in **Automations** and choose the space under **Who reads the answer?**.
+
+- Its answers go to one conversation of the space, where everybody can go on with them. It uses what the space shares and nothing of yours.
+- **Every member is told**, on the channels they chose for their notifications. Whoever does not want it presses **Tells me** beside the
+  automation, or in its conversation: it is for them alone, and the others are still told. You can do it before it ever answered.
+- You alone change it, and its cost is yours. The owners and the administrators of the space can pause it: you are told, and you can turn it on again.
+
+In the terminal: `bragnan spaces`, `bragnan spaces show <conversation>`, `bragnan spaces ask <space> "What is left to do?"`, `bragnan spaces automations <space>`. An
+administrator can turn these conversations off in **Administration → Features**.
+
 ## Shortcuts at the top
 
 Each row of the menu of the avatar has an eye at its end, which shows when you point at it (always on a touch

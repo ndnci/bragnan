@@ -14,6 +14,7 @@ import { useCurrentWorkspace } from "@/components/WorkspaceIcon";
 import { useOffered } from "./access";
 import { modelChoiceKeys, uploadFile, useStartRun } from "./api";
 import { errorMessage, saidHere } from "./errors";
+import { threadKeys } from "./spaces";
 import type { Private } from "./requestLimits";
 import { useUi, type ShownRequest } from "./store";
 
@@ -38,12 +39,15 @@ export function useSaysFailure() {
 export function useSend({
   run,
   near,
+  space = null,
   onSent,
 }: {
   /** The request on screen, which the message goes on with. */
   run: ShownRequest | null;
   /** The topic it was opened by, a hint and not an order: a request about something else leaves it (ADR-0116). */
   near?: string | null;
+  /** The shared space whose members all read it (ADR-0271), and the conversation it goes on with. */
+  space?: { id: string; thread?: string } | null;
   onSent: (request: ShownRequest) => void;
 }) {
   const t = useTranslations();
@@ -70,14 +74,19 @@ export function useSend({
   ): Promise<boolean> => {
     signalUniverse({ type: "sent" });
     const attachments = [...again.ids];
+    // Made private, or said again in its place: it stays with the person.
+    const shared = options.private || again.edits ? null : space;
     if (files.some((f) => !f.sent)) {
       setUploading(0);
       try {
         for (const [i, { file, name, sent }] of files.entries()) {
           const id =
             sent ??
-            (await uploadFile(file, { name, for_message: true }, (p) => setUploading((i + p) / files.length)))
-              .id;
+            (
+              await uploadFile(file, { name, for_message: true, workspace_id: shared?.id }, (p) =>
+                setUploading((i + p) / files.length),
+              )
+            ).id;
           attachments.push(id);
         }
       } catch (e) {
@@ -92,7 +101,8 @@ export function useSend({
     // A model chosen for this message only goes with it (ADR-0076); the open space's setting applies.
     const next = useUi.getState().nextModel;
     // Private: a conversation of its own, unless the one on screen is private in the same way already.
-    const apart = !!again.edits || newTopic || (options.private !== null && options.private !== run?.private);
+    const apart =
+      !!shared || !!again.edits || newTopic || (options.private !== null && options.private !== run?.private);
     startRun.mutate(
       {
         text,
@@ -102,7 +112,9 @@ export function useSend({
         near_context_id: apart ? undefined : (near ?? undefined),
         private: options.private ?? undefined,
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
-        workspace_id: place ?? undefined,
+        workspace_id: shared?.id ?? place ?? undefined,
+        thread_id: shared?.thread,
+        shared: (shared && !shared.thread) || undefined,
         research: options.research || undefined,
         thinking: options.thinking ?? undefined,
         urgent: options.urgent || undefined,
@@ -124,12 +136,14 @@ export function useSend({
             question: text,
             files: [...again.names, ...files.map((f) => f.label)],
             conversationId: created.run.conversation_id,
-            private: created.run.private as Private | null | undefined,
+            private: created.run.thread_id ? null : (created.run.private as Private | null | undefined),
+            thread: created.run.thread_id,
             acceptAll: created.run.accept_all === true,
             fresh: true,
             edits: again.edits,
           });
-          if (created.run.private) void qc.invalidateQueries({ queryKey: ["runs", "private"] });
+          if (created.run.thread_id) void qc.invalidateQueries({ queryKey: threadKeys.all });
+          else if (created.run.private) void qc.invalidateQueries({ queryKey: ["runs", "private"] });
           sent(true);
         },
         onError: (e) => {

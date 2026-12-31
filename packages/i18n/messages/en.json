@@ -169,6 +169,10 @@
       "requests": {
         "label": "Requests",
         "description": "Everything you asked, by topic, and where to find it again"
+      },
+      "spaces": {
+        "label": "Shared spaces",
+        "description": "What you do together with others"
       }
     },
     "turn": "Drag it or press the arrow keys to turn it"
@@ -2308,6 +2312,7 @@
       "authorize_url": "Enter the address of the sign-in page (https://).",
       "goal_under_way": "This conversation already has a goal under way.",
       "goal_private": "A private conversation has no goal: nothing of it is kept.",
+      "goal_in_a_space": "A goal is one person's: it is not given in a conversation of a space.",
       "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
       "cannot_move": "This email service has no safe way to move an email. Nothing was moved.",
       "nothing": "Nothing here can be shown to visitors.",
@@ -2320,7 +2325,9 @@
       "value_circle": "This formula needs itself, directly or through other data.",
       "value_unknown": "This formula names data that does not exist.",
       "value_computed": "This is computed: it cannot be typed.",
-      "value_needed": "Other data is computed from this one. Change its formula first."
+      "value_needed": "Other data is computed from this one. Change its formula first.",
+      "not_in_space": "This file is in your own space. Put it in the shared space first: everybody will read it.",
+      "in_a_space": "This conversation is read by everybody in a shared space. Go on with it there."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -4969,6 +4976,9 @@
       },
       "page": {
         "shared": "A page shared with you"
+      },
+      "space": {
+        "answered": "Answer in a shared space"
       }
     },
     "allRead": "You have read everything.",
@@ -5703,6 +5713,16 @@
       "propose": "{count, plural, one {{names} comes around the time of your brief.} other {{names} come around the time of your brief.}} Told in it, you get one message instead of several, and pay for one request to your model instead of one each.",
       "accept": "Put in the brief",
       "keepApart": "Keep apart"
+    },
+    "forWhom": {
+      "label": "Who reads the answer?",
+      "me": "Only me",
+      "meHint": "It works with everything Bragnan knows of you, and tells you alone.",
+      "space": "Everybody in {name}",
+      "spaceHint": "It works only with what the space shares, and answers in a conversation there.",
+      "spaceAbout": "It uses nothing of yours: no memory, no calendar, no email. Its members read each answer and are told of it as their notifications are set. The cost is yours.",
+      "onlyNew": "Tell us only when something is new",
+      "onlyNewHelp": "Bragnan compares with what it said last time. When nothing changed, nobody is told and nothing is added to the conversation."
     }
   },
   "files": {
@@ -12631,6 +12651,7 @@
       "vault_unshare": "Stopped sharing a vault item",
       "vault_update": "Changed a vault item",
       "vault_update_fields": "Changed the fields of a vault item",
+      "workspace_conversation_deleted": "Deleted a conversation of a space",
       "workspace_create": "Created a space",
       "workspace_guidance": "Changed the instructions of a space",
       "workspace_member_left": "Left a space",
@@ -15482,6 +15503,12 @@
         "minutes_60": "After 1 hour",
         "minutes_240": "After 4 hours",
         "minutes_480": "After 8 hours"
+      },
+      "feature_space_threads": {
+        "name": "Conversations in shared spaces",
+        "about": "The members of a shared space write to Bragnan in the same conversation, and all of them read what it answers. It then works with the files, the tasks and the tables of the space, never with the memory, the emails or the calendar of anybody. Each request counts in the limits of who asks it.",
+        "value_on": "On: a request can be written for a whole space",
+        "value_off": "Off: each request is read by who asks it only, and the conversations already there are not shown"
       }
     },
     "amounts": {
@@ -17186,6 +17213,16 @@
       "title": "Close the terminal?",
       "what": "A command that still runs in it is stopped, and what is on screen is not kept.",
       "do": "Close"
+    },
+    "spaceThread": {
+      "title": "Delete “{name}” for everybody?",
+      "what": "What everybody wrote in it and what Bragnan answered are deleted for good. The files, tasks and tables that were made stay in the space.",
+      "do": "Delete"
+    },
+    "spaceAutomation": {
+      "title": "Pause “{name}”?",
+      "what": "It no longer answers in this space. {who} is told, and is the only one who can turn it on again.",
+      "do": "Pause"
     }
   },
   "brief": {
@@ -17625,13 +17662,21 @@
       "ctrl": "Held for the next key only: this one, then C, stops the command that runs.",
       "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
     },
-    "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too."
+    "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too.",
+    "spaces": {
+      "told": "When it is on, you get a notification each time somebody else is answered in this conversation, as your notifications are set.",
+      "pause": "It stops answering here. {name} is told, and is the only one who can turn it on again.",
+      "toldAutomatic": "For you alone. When it is on, you get a notification each time this automation has something to say, as your notifications are set. Turned off, the others are still told, and you can read its answers here.",
+      "makeAutomatic": "You choose when it starts and what it does. Everybody in this space reads its answers; it uses only what the space shares.",
+      "answers": "Opens the conversation where this automation writes. You can go on with it there."
+    }
   },
   "asGoal": {
     "title": "Goal",
     "hint": "Bragnan goes on by itself until it is reached, {$goalTurns} turns at most. Each turn costs like a request.",
     "remove": "Answer only once",
     "private": "A private conversation has no goal: nothing of it is kept.",
+    "space": "A goal is one person's: it is not given in a conversation of a space.",
     "role": "Your role does not let Bragnan work by itself."
   },
   "selfCheck": {
@@ -18479,5 +18524,78 @@
       "where": "Photos and files go to the folder the terminal is in, and their path is written on the command line. No other file is replaced."
     },
     "press": "Press here to open a terminal"
+  },
+  "spaces": {
+    "intro": "In a shared space, several people write to Bragnan in the same conversation, with the files, tasks and tables they share.",
+    "all": "All my spaces",
+    "unread": "{count, plural, one {# conversation with something new} other {# conversations with something new}}",
+    "conversations": "{count, plural, =0 {No conversation yet} one {# conversation} other {# conversations}}",
+    "views": {
+      "conversations": "Conversations",
+      "automations": "Automations",
+      "settings": "Settings of the space"
+    },
+    "none": {
+      "title": "You are in no shared space yet",
+      "about": "Create one for your family, your team or your friends: you will share files, tasks and tables, and you will write to Bragnan together.",
+      "make": "Create a shared space"
+    },
+    "empty": {
+      "title": "Nothing was said here yet",
+      "about": "Write above: everybody in this space reads your message and the answer, and can go on with it."
+    },
+    "onlyRead": "You can read the conversations of this space. Its owners can let you write in them.",
+    "new": "something new",
+    "you": "You",
+    "older": "Show what was said before",
+    "back": "Back to the conversations",
+    "rename": "Rename the conversation",
+    "delete": "Delete the conversation",
+    "name": "Name",
+    "nameAbout": "Everybody in the space sees it.",
+    "told": {
+      "on": "You are told",
+      "off": "Tell me"
+    },
+    "state": {
+      "works": "Bragnan is working on it",
+      "waits": "Bragnan is waiting for {name}",
+      "failed": "This request failed.",
+      "cancelled": "This request was stopped."
+    },
+    "audience": {
+      "who": "Who reads it?",
+      "me": "Only me",
+      "meAbout": "Bragnan knows you: your memory, your calendar, your emails. Nobody else reads it.",
+      "space": "Everybody in {name}",
+      "spaceAbout": "All the members read your message and the answer. Bragnan only uses what the space shares, nothing of yours."
+    },
+    "automations": {
+      "list": "Automations of this space",
+      "none": "No automation answers this space yet",
+      "about": "What Bragnan does here by itself, at a time or when something happens. Everybody in the space reads its answers and is told of them. You can turn that off for yourself, automation by automation.",
+      "make": "New automation for this space",
+      "of": "made by {name}",
+      "yours": "made by you",
+      "onEvent": "When something happens",
+      "answers": "Its answers",
+      "change": "Change",
+      "pause": "Pause",
+      "pausedInfo": "It does not answer until {name} turns it on again.",
+      "badge": "Answered by an automation",
+      "by": "{automation}, made by {name}",
+      "told": "Tells me",
+      "notTold": "Does not tell me"
+    },
+    "settings": {
+      "pages": "Pages of this space",
+      "pagesAbout": "The pages shown to everybody in the space.",
+      "noPage": "No page is shown to this space. Open one of yours, then Share.",
+      "allPages": "All the pages",
+      "groups": "Groups of your chat apps",
+      "groupsAbout": "The groups you connected where the members of this space are answered, about what the space shares.",
+      "noGroup": "None of your groups is about this space.",
+      "setGroups": "Choose in Chat apps"
+    }
   }
 }

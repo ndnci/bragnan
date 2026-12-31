@@ -169,6 +169,10 @@
       "requests": {
         "label": "Förfrågningar",
         "description": "Allt du har frågat, efter ämne, och var du hittar det igen"
+      },
+      "spaces": {
+        "label": "Delade utrymmen",
+        "description": "Det du gör tillsammans med andra"
       }
     },
     "turn": "Dra den eller tryck på piltangenterna för att vända den"
@@ -2308,6 +2312,7 @@
       "authorize_url": "Ange adressen till inloggningssidan (https://).",
       "goal_under_way": "Den här konversationen har redan ett mål på gång.",
       "goal_private": "En privat konversation har inget mål: inget av den sparas.",
+      "goal_in_a_space": "Ett mål tillhör en person: det anges inte i en konversation i ett utrymme.",
       "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
       "cannot_move": "Den här e-posttjänsten har inget säkert sätt att flytta ett e-postmeddelande. Inget flyttades.",
       "nothing": "Inget här kan visas för besökare.",
@@ -2320,7 +2325,9 @@
       "value_circle": "Denna formel behöver sig själv, direkt eller via annan data.",
       "value_unknown": "Denna formel anger data som inte finns.",
       "value_computed": "Detta är beräknat: det kan inte skrivas in.",
-      "value_needed": "Annan data beräknas från denna. Ändra dess formel först."
+      "value_needed": "Annan data beräknas från denna. Ändra dess formel först.",
+      "not_in_space": "Den här filen finns i ditt eget utrymme. Lägg den i det delade utrymmet först: då kommer alla att läsa den.",
+      "in_a_space": "Den här konversationen läses av alla i ett delat utrymme. Fortsätt den där."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -4969,6 +4976,9 @@
       },
       "page": {
         "shared": "En sida som delats med dig"
+      },
+      "space": {
+        "answered": "Svar i ett delat utrymme"
       }
     },
     "allRead": "Du har läst allt.",
@@ -5703,6 +5713,16 @@
       "propose": "{count, plural, one {{names} kommer ungefär vid tiden för din brief.} other {{names} kommer ungefär vid tiden för din brief.}} Berättat i den får du ett meddelande i stället för flera, och betalar för en förfrågan till din modell i stället för en var.",
       "accept": "Lägg i briefen",
       "keepApart": "Håll åtskilda"
+    },
+    "forWhom": {
+      "label": "Vem läser svaret?",
+      "me": "Bara jag",
+      "meHint": "Den fungerar med allt Bragnan vet om dig och berättar bara för dig.",
+      "space": "Alla i {name}",
+      "spaceHint": "Den fungerar bara med det som utrymmet delar och svarar i en konversation där.",
+      "spaceAbout": "Den använder inget av ditt: inget minne, ingen kalender, ingen e-post. Dess medlemmar läser varje svar och får veta om det enligt sina aviseringsinställningar. Kostnaden är din.",
+      "onlyNew": "Berätta bara när något är nytt",
+      "onlyNewHelp": "Bragnan jämför med vad den sa förra gången. När inget har ändrats får ingen veta och inget läggs till i konversationen."
     }
   },
   "files": {
@@ -12631,6 +12651,7 @@
       "vault_unshare": "Stoppade delning av ett valvobjekt",
       "vault_update": "Ändrade ett valvobjekt",
       "vault_update_fields": "Ändrade fälten i ett valvobjekt",
+      "workspace_conversation_deleted": "Raderade en konversation i ett utrymme",
       "workspace_create": "Skapade en arbetsyta",
       "workspace_guidance": "Ändrade instruktionerna för ett utrymme",
       "workspace_member_left": "Lämnade en arbetsyta",
@@ -15482,6 +15503,12 @@
         "minutes_60": "Efter 1 timme",
         "minutes_240": "Efter 4 timmar",
         "minutes_480": "Efter 8 timmar"
+      },
+      "feature_space_threads": {
+        "name": "Konversationer i delade utrymmen",
+        "about": "Medlemmarna i ett delat utrymme skriver till Bragnan i samma konversation, och alla läser vad den svarar. Den arbetar då med filerna, uppgifterna och tabellerna i utrymmet, aldrig med minnet, e-postmeddelandena eller kalendern hos någon. Varje förfrågan räknas i gränserna för den som ställer den.",
+        "value_on": "På: en förfrågan kan skrivas för ett helt utrymme",
+        "value_off": "Av: varje förfrågan läses bara av den som ställer den, och konversationerna som redan finns visas inte"
       }
     },
     "amounts": {
@@ -17186,6 +17213,16 @@
       "title": "Stäng terminalen?",
       "what": "Ett kommando som fortfarande körs i den stoppas, och det som finns på skärmen sparas inte.",
       "do": "Stäng"
+    },
+    "spaceThread": {
+      "title": "Radera ”{name}” för alla?",
+      "what": "Det som alla skrev i den och det som Bragnan svarade raderas för gott. Filerna, uppgifterna och tabellerna som skapades stannar i utrymmet.",
+      "do": "Radera"
+    },
+    "spaceAutomation": {
+      "title": "Pausa ”{name}”?",
+      "what": "Den svarar inte längre i det här utrymmet. {who} får veta det och är den enda som kan slå på den igen.",
+      "do": "Pausa"
     }
   },
   "brief": {
@@ -17625,13 +17662,21 @@
       "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs.",
       "send": "Lägger filer från den här enheten på servern, i mappen som terminalen är i, och skriver deras sökväg på kommandoraden. Ingen annan fil ersätts. Du kan också släppa filer på terminalen eller klistra in en bild i den."
     },
-    "filesPaste": "Lägg här det du klippte ut eller kopierade. Det du klippte ut lämnar mappen det låg i; det du kopierade finns kvar där också."
+    "filesPaste": "Lägg här det du klippte ut eller kopierade. Det du klippte ut lämnar mappen det låg i; det du kopierade finns kvar där också.",
+    "spaces": {
+      "told": "När det är på får du en avisering varje gång någon annan får svar i den här konversationen, enligt dina aviseringsinställningar.",
+      "pause": "Den slutar svara här. {name} får veta det och är den enda som kan slå på den igen.",
+      "toldAutomatic": "Bara för dig. När den är på får du en avisering varje gång den här automatiseringen har något att säga, enligt dina aviseringsinställningar. När den är avstängd får de andra fortfarande veta, och du kan läsa dess svar här.",
+      "makeAutomatic": "Du väljer när den startar och vad den gör. Alla i det här utrymmet läser dess svar; den använder bara det som utrymmet delar.",
+      "answers": "Öppnar konversationen där denna automatisering skriver. Du kan fortsätta med den där."
+    }
   },
   "asGoal": {
     "title": "Mål",
     "hint": "Bragnan fortsätter själv tills det är uppnått, högst {$goalTurns} omgångar. Varje omgång kostar som en förfrågan.",
     "remove": "Svara bara en gång",
     "private": "En privat konversation har inget mål: inget av den sparas.",
+    "space": "Ett mål tillhör en person: det anges inte i en konversation i ett utrymme.",
     "role": "Din roll tillåter inte Bragnan att arbeta själv."
   },
   "selfCheck": {
@@ -18479,5 +18524,78 @@
       "where": "Foton och filer hamnar i mappen som terminalen är i, och deras sökväg skrivs på kommandoraden. Ingen annan fil ersätts."
     },
     "press": "Tryck här för att öppna en terminal"
+  },
+  "spaces": {
+    "intro": "I ett delat utrymme skriver flera personer till Bragnan i samma konversation, med de filer, uppgifter och tabeller som de delar.",
+    "all": "Alla mina utrymmen",
+    "unread": "{count, plural, one {# konversation med något nytt} other {# konversationer med något nytt}}",
+    "conversations": "{count, plural, =0 {Ingen konversation än} one {# konversation} other {# konversationer}}",
+    "views": {
+      "conversations": "Konversationer",
+      "automations": "Automatiseringar",
+      "settings": "Inställningar för utrymmet"
+    },
+    "none": {
+      "title": "Du är inte i något delat utrymme än",
+      "about": "Skapa ett för din familj, ditt team eller dina vänner: ni kommer att dela filer, uppgifter och tabeller, och ni kommer att skriva till Bragnan tillsammans.",
+      "make": "Skapa ett delat utrymme"
+    },
+    "empty": {
+      "title": "Inget har sagts här än",
+      "about": "Skriv ovan: alla i detta utrymme läser ditt meddelande och svaret, och kan fortsätta med det."
+    },
+    "onlyRead": "Du kan läsa konversationerna i detta utrymme. Dess ägare kan låta dig skriva i dem.",
+    "new": "något nytt",
+    "you": "Du",
+    "older": "Visa vad som sades tidigare",
+    "back": "Tillbaka till konversationerna",
+    "rename": "Byt namn på konversationen",
+    "delete": "Ta bort konversationen",
+    "name": "Namn",
+    "nameAbout": "Alla i utrymmet ser det.",
+    "told": {
+      "on": "Du får besked",
+      "off": "Meddela mig"
+    },
+    "state": {
+      "works": "Bragnan arbetar med det",
+      "waits": "Bragnan väntar på {name}",
+      "failed": "Denna förfrågan misslyckades.",
+      "cancelled": "Denna förfrågan stoppades."
+    },
+    "audience": {
+      "who": "Vem läser det?",
+      "me": "Bara jag",
+      "meAbout": "Bragnan känner dig: ditt minne, din kalender, dina e-postmeddelanden. Ingen annan läser det.",
+      "space": "Alla i {name}",
+      "spaceAbout": "Alla medlemmar läser ditt meddelande och svaret. Bragnan använder bara det som utrymmet delar, inget av ditt."
+    },
+    "automations": {
+      "list": "Automatiseringar i detta utrymme",
+      "none": "Ingen automatisering svarar i detta utrymme än",
+      "about": "Vad Bragnan gör här av sig själv, vid en tidpunkt eller när något händer. Alla i utrymmet läser dess svar och får besked om dem. Du kan stänga av det för dig själv, automatisering för automatisering.",
+      "make": "Ny automatisering för detta utrymme",
+      "of": "skapad av {name}",
+      "yours": "skapad av dig",
+      "onEvent": "När något händer",
+      "answers": "Dess svar",
+      "change": "Ändra",
+      "pause": "Pausa",
+      "pausedInfo": "Den svarar inte förrän {name} slår på den igen.",
+      "badge": "Besvarad av en automatisering",
+      "by": "{automation}, skapad av {name}",
+      "told": "Meddelar mig",
+      "notTold": "Meddelar mig inte"
+    },
+    "settings": {
+      "pages": "Sidor i detta utrymme",
+      "pagesAbout": "Sidorna som visas för alla i utrymmet.",
+      "noPage": "Ingen sida visas för detta utrymme. Öppna en av dina sidor och välj sedan Dela.",
+      "allPages": "Alla sidor",
+      "groups": "Grupper i dina chattappar",
+      "groupsAbout": "De grupper du har anslutit där medlemmarna i detta utrymme får svar om det som utrymmet delar.",
+      "noGroup": "Ingen av dina grupper handlar om detta utrymme.",
+      "setGroups": "Välj i chattappar"
+    }
   }
 }

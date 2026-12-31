@@ -150,7 +150,8 @@
     "town": "Pueblo",
     "theParty": "La fiesta",
     "order": "Para pedir",
-    "toOrder": "- Sillas para **{guests}**\n- Pan, ensaladas y bebidas: {total} como máximo\n- Pregunta a los vecinos antes de {party_day}"
+    "toOrder": "- Sillas para **{guests}**\n- Pan, ensaladas y bebidas: {total} como máximo\n- Pregunta a los vecinos antes de {party_day}",
+    "ourHouse": "Nuestra casa"
   },
   "life": {
     "gardenVisit": "Plan del jardín con Leo",
@@ -194,5 +195,21 @@
     "mailRoom": "Tu habitación está lista a partir de las 14:00",
     "mailTap": "¿Mañana a las ocho y media?",
     "mailBooks": "Dos libros para devolver"
+  },
+  "spaces": {
+    "roof": "El tejado",
+    "garden": "El jardín en agosto",
+    "quoteAsked": "¿Cuál de los presupuestos para el tejado es el mejor?",
+    "quoteSaid": "**El segundo**, por tres razones:\n\n- incluye las canaletas, que el primero añade después;\n- retira las tejas viejas;\n- la obra empieza en dos semanas, no en seis.\n\nCuesta 400 euros más que el primero.",
+    "taskAsked": "Pon la visita del techador en nuestras tareas, para los tres.",
+    "taskSaid": "Hecho: **Visita para el tejado** está en las tareas de este espacio. Quien esté en casa ese día puede encargarse.",
+    "leftAsked": "¿Qué queda por hacer antes de que lleguen?",
+    "leftSaid": "Quedan dos cosas en las tareas del espacio:\n\n1. Vaciar el desván, bajo la vieja claraboya.\n2. Preguntar a los vecinos si la escalera puede apoyarse en su jardín.",
+    "waterAsked": "¿Quién riega el jardín este verano?",
+    "waterSaid": "Todavía no hay nadie asignado para las dos últimas semanas de agosto. La tabla **Jardín** de este espacio tiene las demás semanas.",
+    "menu": "El menú de la semana",
+    "menuAsked": "Propón cinco cenas para la semana, con lo que está de temporada, y la lista de lo que hay que comprar.",
+    "menuSaid": "1. **Lunes**: sopa de puerro y patata\n2. **Martes**: pasta con guisantes y menta\n3. **Miércoles**: pollo asado, zanahorias nuevas\n4. **Jueves**: tortilla de espinacas\n5. **Viernes**: pescado al horno, espárragos\n\nLa lista de lo que hay que comprar está en las tareas de este espacio.",
+    "bins": "Cubos de basura para sacar"
   }
 }

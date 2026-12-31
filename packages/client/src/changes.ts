@@ -16,6 +16,7 @@ const KINDS = [
   "comments",
   "guidance",
   "pages",
+  "threads",
   "tasks",
   "files",
   "calendar",

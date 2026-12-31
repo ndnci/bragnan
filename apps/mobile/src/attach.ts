@@ -158,13 +158,15 @@ export function forget(files: readonly PhoneFile[]) {
 export function uploadFile(
   session: Session,
   file: { uri: string; name: string },
-  /** `forMessage`: it goes with the others that were sent, unless the person's rules say otherwise. */
-  { folder, forMessage }: { folder?: string | null; forMessage?: boolean },
+  /** `forMessage`: it goes with the others that were sent, unless the person's rules say otherwise. `space`: the shared space
+   *  it is kept in. */
+  { folder, forMessage, space }: { folder?: string | null; forMessage?: boolean; space?: string },
   onProgress?: (share: number) => void,
 ): Promise<Schemas["FileEntry"]> {
   const q = new URLSearchParams({ name: file.name });
   if (folder) q.set("folder_id", folder);
   if (forMessage) q.set("for_message", "true");
+  if (space) q.set("workspace_id", space);
   return send(session, `/api/v1/files/upload?${q.toString()}`, file, onProgress);
 }
 

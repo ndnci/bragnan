@@ -1,6 +1,8 @@
 {
   "open_link": "Åpne Bragnan: {url}",
   "page_shared": "{name} har delt denne siden med deg.",
+  "space_answered": "{name} spurte: {asked}",
+  "space_paused": "{name} satte den på pause: den svarer i et delt område som personen administrerer. Du kan fortsette den i Automatiseringer.",
   "email_footer": "Du mottar denne e-posten fordi e-postvarsler er på. Endre det i Min Bragnan, Varsler.",
   "digest_subject": "Bragnan: {n} varsler",
   "digest_intro": "Her er hva som har skjedd siden din forrige oppsummering:",

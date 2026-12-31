@@ -71,6 +71,8 @@ pub struct Page {
     /// What is behind it (ADR-0266).
     #[sqlx(json(nullable))]
     pub picture: Option<picture::Picture>,
+    /// The shared spaces it is shown to, of those the caller is in.
+    pub spaces: Vec<Uuid>,
     #[sqlx(skip)]
     pub tiles: Vec<Tile>,
 }
@@ -125,7 +127,9 @@ fn page_sql(rest: &str) -> sqlx::AssertSqlSafe<String> {
 const PAGE: &str = "SELECT p.id, p.name, p.icon, p.colour, p.updated_at, app_page_access(p.id) AS access,
         CASE WHEN p.user_id <> app_user() THEN coalesce((SELECT u.display_name FROM users u WHERE u.id = p.user_id), '') END AS owner,
         p.user_id = app_user() AND EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = p.id) AS shared,
-        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web";
+        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web,
+        ARRAY(SELECT s.workspace_id FROM page_shares s
+               WHERE s.page_id = p.id AND s.workspace_id = ANY (app_workspaces()) ORDER BY 1) AS spaces";
 const TILE: &str = "SELECT id, kind, title, colour, config, x, y, w, h FROM page_tiles";
 
 /// Every page with its tiles, those of others after the caller's own; of an answer or a note, only the first words: enough for a small picture of it.

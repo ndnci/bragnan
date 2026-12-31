@@ -150,7 +150,8 @@
     "town": "Town",
     "theParty": "The party",
     "order": "To order",
-    "toOrder": "- Chairs for **{guests}**\n- Bread, salads and drinks: {total} at most\n- Ask the neighbours before {party_day}"
+    "toOrder": "- Chairs for **{guests}**\n- Bread, salads and drinks: {total} at most\n- Ask the neighbours before {party_day}",
+    "ourHouse": "Our house"
   },
   "life": {
     "gardenVisit": "Garden plan with Leo",
@@ -194,5 +195,21 @@
     "mailRoom": "Your room is ready from 14:00",
     "mailTap": "Tomorrow at half past eight?",
     "mailBooks": "Two books to bring back"
+  },
+  "spaces": {
+    "roof": "The roof",
+    "garden": "The garden in August",
+    "quoteAsked": "Which quote for the roof is the best one?",
+    "quoteSaid": "**The second one**, for three reasons:\n\n- it includes the gutters, which the first one adds later;\n- it takes the old tiles away;\n- the work begins in two weeks, not in six.\n\nIt costs 400 euros more than the first one.",
+    "taskAsked": "Put the visit of the roofer in our tasks, for the three of us.",
+    "taskSaid": "Done: **Visit for the roof** is in the tasks of this space. Whoever is at home that day can take it.",
+    "leftAsked": "What is left to do before they come?",
+    "leftSaid": "Two things are left in the tasks of the space:\n\n1. Clear the attic, under the old skylight.\n2. Ask the neighbours if the ladder can stand in their garden.",
+    "waterAsked": "Who waters the garden this summer?",
+    "waterSaid": "Nobody is named yet for the last two weeks of August. The table **Garden** of this space has the other weeks.",
+    "menu": "The menu of the week",
+    "menuAsked": "Propose five dinners for the week, with what is in season, and the list of what to buy.",
+    "menuSaid": "1. **Monday**: leek and potato soup\n2. **Tuesday**: pasta with peas and mint\n3. **Wednesday**: roast chicken, new carrots\n4. **Thursday**: spinach omelette\n5. **Friday**: baked fish, asparagus\n\nThe list of what to buy is in the tasks of this space.",
+    "bins": "Bins to take out"
   }
 }

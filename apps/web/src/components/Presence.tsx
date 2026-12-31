@@ -55,6 +55,7 @@ import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUsual } from "@/lib/usual";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSaysFailure, useSend } from "@/lib/useSend";
+import { useWritableSpace, useWritesFor, writeFor } from "@/lib/spaces";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
 import { useWake } from "@/lib/wake";
@@ -62,6 +63,7 @@ import { WakeWatcher } from "./wake/WakeWatcher";
 import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { Composer } from "./Composer";
 import { confirmAction } from "./Confirm";
+import { AudienceChip } from "./composer/AudienceChip";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { FirstWays } from "./FirstWays";
@@ -188,6 +190,11 @@ export function Presence({ opening }: { opening?: string }) {
     () => false,
   );
   const waitingForRun = !run && (read ? !!requestId && !asked.isError : !!opening);
+  // One written in a conversation of a shared space is read there, with what the others said.
+  const threadOf = asked.data && asked.data.id === requestId ? asked.data.thread_id : null;
+  useEffect(() => {
+    if (threadOf) useUi.getState().go({ panel: "spaces", thread: threadOf });
+  }, [threadOf]);
   // A request that is not there (or not theirs): said, then the presence screen.
   useEffect(() => {
     if (!asked.error) return;
@@ -257,10 +264,15 @@ export function Presence({ opening }: { opening?: string }) {
   const qc = useQueryClient();
   const place = choicePlace(useCurrentWorkspace());
 
+  // With a shared space open: for the person alone, or for everybody in it (ADR-0271).
+  const writable = useWritableSpace();
+  const shared = useWritesFor(writable?.id);
   const { send, uploading, sending } = useSend({
     run,
     near: held?.context_id,
+    space: shared && writable ? { id: writable.id } : null,
     onSent: (request) => {
+      if (request.thread) return useUi.getState().go({ panel: "spaces", thread: request.thread });
       setRun(request);
       setRunning(true);
     },
@@ -732,6 +744,16 @@ export function Presence({ opening }: { opening?: string }) {
           </div>
         }
         onTopic={run !== null}
+        together={shared}
+        audience={
+          writable && (
+            <AudienceChip
+              space={writable}
+              shared={shared}
+              onChange={(all) => writeFor(all ? writable.id : null)}
+            />
+          )
+        }
         accepting={accepting}
         secret={
           run?.private

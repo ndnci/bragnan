@@ -13,6 +13,7 @@ import {
   IconMoon,
   IconPlanet,
   IconSun,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
@@ -172,6 +173,14 @@ export function Header() {
                     </Menu.Item>
                   </Row>
                 ))}
+                <Menu.Item
+                  leftSection={
+                    <IconUsersGroup size={17} stroke={1.6} className="text-muted" aria-hidden="true" />
+                  }
+                  onClick={() => openPanel("spaces")}
+                >
+                  {t("menu.items.spaces.label")}
+                </Menu.Item>
                 <Menu.Divider />
               </>
             )}

@@ -150,7 +150,8 @@
     "town": "Stad",
     "theParty": "Het feest",
     "order": "Bestellen",
-    "toOrder": "- Stoelen voor **{guests}**\n- Brood, salades en drankjes: maximaal {total}\n- Vraag het aan de buren vóór {party_day}"
+    "toOrder": "- Stoelen voor **{guests}**\n- Brood, salades en drankjes: maximaal {total}\n- Vraag het aan de buren vóór {party_day}",
+    "ourHouse": "Ons huis"
   },
   "life": {
     "gardenVisit": "Tuinplan met Leo",
@@ -194,5 +195,21 @@
     "mailRoom": "Je kamer is klaar vanaf 14:00",
     "mailTap": "Morgen om half negen?",
     "mailBooks": "Twee boeken om terug te brengen"
+  },
+  "spaces": {
+    "roof": "Het dak",
+    "garden": "De tuin in augustus",
+    "quoteAsked": "Welke offerte voor het dak is de beste?",
+    "quoteSaid": "**De tweede**, om drie redenen:\n\n- die bevat de dakgoten, die de eerste er later bij optelt;\n- die verwijdert de oude dakpannen;\n- het werk begint over twee weken, niet over zes.\n\nDie kost 400 euro meer dan de eerste.",
+    "taskAsked": "Zet het bezoek van de dakdekker in onze taken, voor ons drieën.",
+    "taskSaid": "Klaar: **Bezoek voor het dak** staat in de taken van deze ruimte. Wie die dag thuis is, kan het oppakken.",
+    "leftAsked": "Wat moet er nog gebeuren voordat ze komen?",
+    "leftSaid": "Er staan nog twee dingen op de takenlijst van de ruimte:\n\n1. De zolder opruimen, onder het oude dakraam.\n2. De buren vragen of de ladder in hun tuin mag staan.",
+    "waterAsked": "Wie geeft de tuin water deze zomer?",
+    "waterSaid": "Voor de laatste twee weken van augustus is nog niemand aangewezen. De tabel **Tuin** van deze ruimte bevat de andere weken.",
+    "menu": "Het menu van de week",
+    "menuAsked": "Stel vijf avondmaaltijden voor de week voor, met wat er in het seizoen is, en de boodschappenlijst.",
+    "menuSaid": "1. **Maandag**: prei- en aardappelsoep\n2. **Dinsdag**: pasta met doperwten en munt\n3. **Woensdag**: gebraden kip, nieuwe worteltjes\n4. **Donderdag**: spinazieomelet\n5. **Vrijdag**: gebakken vis, asperges\n\nDe boodschappenlijst staat bij de taken van deze ruimte.",
+    "bins": "Vuilnisbakken buitenzetten"
   }
 }

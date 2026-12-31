@@ -40,6 +40,7 @@ export function useCommands({
   accepts,
   apart,
   working,
+  together,
   onAlone,
   onPane,
   onRecent,
@@ -51,6 +52,8 @@ export function useCommands({
   /** There is a conversation to leave. */
   apart: boolean;
   working: boolean;
+  /** Everybody in a shared space reads it: a goal is one person's. */
+  together: boolean;
   onAlone?: (way: OtherWay) => void;
   onPane: (pane: Pane) => void;
   onRecent: () => void;
@@ -120,7 +123,7 @@ export function useCommands({
         title: tg("title"),
         about: tg("hint"),
         icon: "goal",
-        off: mayGoOn ? null : tg("role"),
+        off: together ? tg("space") : mayGoOn ? null : tg("role"),
         run: set({ goal: true }),
       },
     "think deep": thinking("deep"),

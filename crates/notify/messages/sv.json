@@ -1,6 +1,8 @@
 {
   "open_link": "Öppna Bragnan: {url}",
   "page_shared": "{name} har delat den här sidan med dig.",
+  "space_answered": "{name} frågade: {asked}",
+  "space_paused": "{name} pausade den: den svarar i ett delat utrymme som personen sköter. Du kan låta den fortsätta i Automatiseringar.",
   "email_footer": "Du får detta e-postmeddelande eftersom e-postaviseringar är påslagna. Ändra det i Min Bragnan, Aviseringar.",
   "digest_subject": "Bragnan: {n} aviseringar",
   "digest_intro": "Här är vad som har hänt sedan din senaste sammanfattning:",

@@ -150,7 +150,8 @@
     "town": "Ville",
     "theParty": "La fête",
     "order": "Commander",
-    "toOrder": "- Chaises pour **{guests}**\n- Pain, salades et boissons : {total} au maximum\n- Demander aux voisins avant le {party_day}"
+    "toOrder": "- Chaises pour **{guests}**\n- Pain, salades et boissons : {total} au maximum\n- Demander aux voisins avant le {party_day}",
+    "ourHouse": "Notre maison"
   },
   "life": {
     "gardenVisit": "Plan du jardin avec Leo",
@@ -194,5 +195,21 @@
     "mailRoom": "Votre chambre est prête à partir de 14 h",
     "mailTap": "Demain à huit heures et demie ?",
     "mailBooks": "Deux livres à rapporter"
+  },
+  "spaces": {
+    "roof": "Le toit",
+    "garden": "Le jardin en août",
+    "quoteAsked": "Quel devis pour le toit est le meilleur ?",
+    "quoteSaid": "**Le deuxième**, pour trois raisons :\n\n- il comprend les gouttières, que le premier ajoute plus tard ;\n- il enlève les vieilles tuiles ;\n- les travaux commencent dans deux semaines, pas dans six.\n\nIl coûte 400 euros de plus que le premier.",
+    "taskAsked": "Mettez la visite du couvreur dans nos tâches, pour nous trois.",
+    "taskSaid": "C’est fait : **Visite pour le toit** est dans les tâches de cet espace. Celui qui est à la maison ce jour-là peut la prendre.",
+    "leftAsked": "Que reste-t-il à faire avant leur arrivée ?",
+    "leftSaid": "Il reste deux choses dans les tâches de l’espace :\n\n1. Vider le grenier, sous l’ancienne verrière.\n2. Demander aux voisins si l’échelle peut être posée dans leur jardin.",
+    "waterAsked": "Qui arrose le jardin cet été ?",
+    "waterSaid": "Personne n’est encore désigné pour les deux dernières semaines d’août. Le tableau **Jardin** de cet espace contient les autres semaines.",
+    "menu": "Le menu de la semaine",
+    "menuAsked": "Proposez cinq dîners pour la semaine, avec des produits de saison, et la liste de ce qu’il faut acheter.",
+    "menuSaid": "1. **Lundi** : soupe de poireaux et pommes de terre\n2. **Mardi** : pâtes aux petits pois et à la menthe\n3. **Mercredi** : poulet rôti, carottes nouvelles\n4. **Jeudi** : omelette aux épinards\n5. **Vendredi** : poisson au four, asperges\n\nLa liste de ce qu’il faut acheter se trouve dans les tâches de cet espace.",
+    "bins": "Poubelles à sortir"
   }
 }

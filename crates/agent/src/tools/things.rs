@@ -64,7 +64,7 @@ struct Sort {
     deleted: Way,
 }
 
-const SORTS: [Sort; 23] = [
+const SORTS: [Sort; 24] = [
     Sort {
         word: "request",
         path: "/requests/{}",
@@ -166,12 +166,27 @@ const SORTS: [Sort; 23] = [
     Sort {
         word: "space",
         path: "/memory/knowledge/{}",
-        paths: &["/memory/knowledge/{id}"],
+        paths: &[
+            "/memory/knowledge/{id}",
+            "/spaces/{id}",
+            "/spaces/{id}/automations",
+            "/spaces/{id}/settings",
+        ],
         rows: "SELECT w.id, w.name, jsonb_build_object('kind', w.kind) AS facts
                FROM workspaces w WHERE w.id = ANY (app_workspaces())",
         named: true,
         uuid: true,
         deleted: Way::Elsewhere("a space holds what several people have: whoever runs it does that in /account/people"),
+    },
+    Sort {
+        word: "conversation of a shared space",
+        path: "/spaces/conversations/{}",
+        paths: &["/spaces/conversations/{id}"],
+        rows: "SELECT t.id, t.title AS name, jsonb_build_object('space', w.name, 'updated_at', t.updated_at) AS facts
+               FROM space_threads t JOIN workspaces w ON w.id = t.workspace_id",
+        named: true,
+        uuid: true,
+        deleted: Way::Elsewhere("it goes for everybody in the space: the user deletes it themselves, on its screen"),
     },
     Sort {
         word: "person",

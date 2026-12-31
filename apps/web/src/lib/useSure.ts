@@ -71,6 +71,8 @@ export const ASKED = {
   publicPage: true,
   domainPages: false,
   serverTerminal: true,
+  spaceThread: true,
+  spaceAutomation: false,
 } as const satisfies Record<string, boolean>;
 
 /** `sure("memory", {}, () => forget.mutate(id))`: asks, and acts only when the person says yes. */

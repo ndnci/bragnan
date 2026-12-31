@@ -37,6 +37,7 @@ export function More({
   pane,
   onPane,
   message,
+  together,
   onChange,
   accepts,
   kept,
@@ -49,6 +50,8 @@ export function More({
   pane: Pane | null;
   onPane: (pane: Pane | null) => void;
   message: Message;
+  /** Everybody in a shared space reads it: a goal is one person's. */
+  together: boolean;
   onChange: Change;
   accepts: Accepts;
   /** Whether everything would be accepted in the next conversations too, if what is chosen here is kept for them. */
@@ -154,9 +157,9 @@ export function More({
             <Line
               icon="goal"
               label={tg("title")}
-              hint={mayGoOn ? tg("hint") : tg("role")}
+              hint={together ? tg("space") : mayGoOn ? tg("hint") : tg("role")}
               on={options.goal}
-              off={!mayGoOn}
+              off={together || !mayGoOn}
               onPress={() => {
                 onChange((m) => ({ ...m, options: { ...m.options, goal: !m.options.goal } }));
                 close();

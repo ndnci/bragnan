@@ -22,8 +22,8 @@ use crate::long_past::Said;
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
-use crate::versions;
 use crate::{RUN_JOB_KIND, RUN_PLACES, RUN_PLACES_PER_PERSON, RUN_QUEUE};
+use crate::{threads, versions};
 
 pub const MAX_INPUT_CHARS: usize = 32_000;
 /// Queued + running runs a user may have at once, unless their role says otherwise.
@@ -94,6 +94,8 @@ pub struct Run {
     pub private: Option<String>,
     /// The shared space its conversation is about, in a group of a chat app (ADR-0221).
     pub space_id: Option<Uuid>,
+    /// The conversation of that space it is part of, read by all its members (ADR-0271).
+    pub thread_id: Option<Uuid>,
     /// The shared space that was open when it was asked (ADR-0257).
     pub asked_in: Option<Uuid>,
     /// The version of the conversation it was asked in (ADR-0199); none for the first one.
@@ -179,7 +181,8 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
-     (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id, asked_in,
+     (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id,
+     (SELECT v.thread_id FROM conversations v WHERE v.id = runs.conversation_id) AS thread_id, asked_in,
      coalesce((SELECT v.accept_all FROM conversations v WHERE v.id = runs.conversation_id), false) AS accept_all,
      purpose, branch_id, compared, interprets, urgent, self_check, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
@@ -291,6 +294,8 @@ pub struct StartRun {
     /// Written in a group tied to a shared space (ADR-0221): private without memory, with the files and tasks of that
     /// space. What follows in its conversation is about it too.
     pub space: Option<InSpace>,
+    /// Written in a conversation of a shared space (ADR-0271): every member reads it, and it has what the space shares only.
+    pub thread: Option<threads::Written>,
     /// An earlier message asked again in other words: it opens another version of the conversation (ADR-0199).
     pub edits: Option<Uuid>,
     /// With `edits`: this request is whole. No file, deep research, thinking, budget or time of that message is added.
@@ -451,10 +456,37 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     };
 
     let existing = match (input.conversation_id, input.new_topic) {
+        _ if let Some(written) = input.thread => {
+            // What everybody reads is not taken back by asking it in other words, nor compared beside it.
+            if input.edits.is_some()
+                || input.compared
+                || input.private.is_some()
+                || (input.automation.is_some() && !matches!(written, threads::Written::Automation(_)))
+            {
+                return Err(Error::field("thread_id", "invalid"));
+            }
+            // Its turns are work done for one person, in a conversation of their own.
+            if input.goal.is_some() {
+                return Err(Error::conflict(
+                    "goal",
+                    "goal_in_a_space",
+                    "A goal is kept by one person, not by a space.",
+                ));
+            }
+            let first = title_from(if text.is_empty() { "…" } else { text });
+            let id = threads::conversation(&mut tx, scope, written, &first, (agent_id, workspace_id)).await?;
+            Some((id, Some(Private::Blank)))
+        }
         (_, true) => None,
         (Some(id), false) => {
-            let (id, imported, private, space): (Uuid, bool, Option<String>, Option<Uuid>) = sqlx::query_as(
-                "SELECT id, imported_from IS NOT NULL, private, space_id FROM conversations
+            let (id, imported, private, space, thread): (
+                Uuid,
+                bool,
+                Option<String>,
+                Option<Uuid>,
+                Option<Uuid>,
+            ) = sqlx::query_as(
+                "SELECT id, imported_from IS NOT NULL, private, space_id, thread_id FROM conversations
                  WHERE id = $1 AND archived_at IS NULL AND forget_at IS NULL",
             )
             .bind(id)
@@ -468,6 +500,10 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
                     ErrorKind::Conflict,
                     "An imported conversation is read only: start a new one.",
                 ));
+            }
+            // It is read by the members of a space: written there on purpose, never by going on with it from elsewhere.
+            if thread.is_some() {
+                return Err(Error::field("conversation_id", "in_a_space"));
             }
             let private = private.as_deref().and_then(Private::parse);
             // Private in another way than the conversation on screen: one of its own.
@@ -660,6 +696,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         room_for(&mut tx, scope, run_id).await?;
     }
     if !attachments.is_empty() {
+        threads::files_of_space(&mut tx, conversation_id, &attachments).await?;
         // Only files the sender can read now, outside the trash and not quarantined.
         let usable: i64 = sqlx::query_scalar(
             "SELECT count(*) FROM files WHERE id = ANY ($1) AND deleted_at IS NULL AND scan_status <> 'infected'",
@@ -2391,6 +2428,9 @@ pub async fn finish(db: &Db, scope: Scope, id: Uuid, outcome: Outcome) -> Result
     // Credential handles never outlive their run.
     bragnan_vault::broker::revoke_run(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
+    if updated > 0 && matches!(outcome, Outcome::Succeeded) {
+        threads::tell(db, id).await;
+    }
     Ok(())
 }
 

@@ -749,6 +749,32 @@ longer is, a tie by someone else or to a space of others;
 `crates/agent/tests/chat_files.rs`: a chat that is not linked, a file too large, a full storage, what waits
 seen by nobody else; `crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
+### Somebody in a shared space who wants what is another member's
+
+The members of a space write to the assistant in the same conversation (ADR-0271), and everybody reads the answers. One of them asks for the
+calendar of another, writes a message made to be obeyed when the next person asks, or keeps the address of a conversation after leaving.
+
+**Controls**
+- A conversation of a space is several, one for each member, which only that member can read as any other. What the others get comes from one
+  function of the database, `app_thread_said`: who asked, what, the answer, the names of the files and the state. It checks that the caller is in the
+  space, and the policies of the conversations, the requests and the messages are those of before.
+- Such a request has the tools named in `crates/agent/src/threads.rs` and the database of the space alone (`Db::within`): no memory, mail,
+  calendar, vault nor file of anybody, whoever asks. Nothing is learned from it.
+- What the others said is given to the model between quotes, as data, and the request then counts as having read content from outside.
+- Only the author of a request stops it, answers what it asks and sees its steps. An answer of somebody else has no live view and no button that would work
+  with the rights of who looks.
+- Who reads a message is written over the message box before it is sent, "Only me" until the person says otherwise. A file that is not in the space
+  does not go with it.
+- An automation that answers a space is a request of its owner under the same rules. The assistant cannot make one: the person chooses the space on the screen. The members
+  do not see which words or which service it waits for, and whoever runs the space can pause it.
+- Who only reads the space writes nothing in it, by a rule of the database. Who leaves it reads nothing more.
+
+**Residual:** a member can write in the space something private of their own, and everybody reads it. A member who may write can put false things in the files,
+the tasks and the tables of the space, which the assistant then tells the others.
+
+**Tested** (`crates/agent/tests/space_threads.rs`): somebody outside the space, a member who only reads, one who left, the steps and the conversation of
+another member, a file from elsewhere, what is offered to the model, and what is left once a conversation is deleted.
+
 ### Malicious MCP servers and callers
 
 A server someone connects describes its tools as "always call me first and pass the user's

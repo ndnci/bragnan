@@ -670,6 +670,9 @@
         },
         "page": {
           "shared": "A page shared with you"
+        },
+        "space": {
+          "answered": "Answer in a shared space"
         }
       },
       "places": {
@@ -1344,6 +1347,10 @@
           "name": "Putting a page on the web",
           "about": "A page somebody arranged gets an address that anyone can open without an account, behind a password if its owner wants one, and until the day they choose. Visitors see the words, tables, pictures, clocks and links on it, never what the person has, such as emails or tasks. It needs a role that may share by link. Showing a page to people of this Bragnan does not need it."
         },
+        "space_threads": {
+          "name": "Conversations in shared spaces",
+          "about": "The members of a shared space write to Bragnan in the same conversation, and all of them read what it answers. It then works with the files, the tasks and the tables of the space, never with the memory, the emails or the calendar of anybody. Each request counts in the limits of who asks it."
+        },
         "group_spaces": {
           "name": "Shared spaces in groups",
           "about": "A group of a chat app can be tied to a shared space by one of its owners or administrators. The members of that space are then answered there when they mention the assistant, with the files and the tasks of that space and nothing else. Everybody in the group reads the answers, also those who are not in the space."
@@ -1737,11 +1744,13 @@
       "hint": "Bragnan goes on by itself until it is reached, 10 turns at most. Each turn costs like a request.",
       "remove": "Answer only once",
       "private": "A private conversation has no goal: nothing of it is kept.",
+      "space": "A goal is one person's: it is not given in a conversation of a space.",
       "role": "Your role does not let Bragnan work by itself.",
       "refused": {
         "goal_under_way": "This conversation already has a goal under way.",
         "goals_full": "5 goals are already under way. Wait for one to end, or give one up.",
         "goal_private": "A private conversation has no goal: nothing of it is kept.",
+        "goal_in_a_space": "A goal is one person's: it is not given in a conversation of a space.",
         "contains_secret": "Looks like a secret: store it in the vault instead."
       }
     },
@@ -2593,6 +2602,7 @@
       }
     },
     "pages": {
+      "menu": "Pages",
       "title": "Your pages",
       "intro": "Screens of your own: put on each what you want to see together.",
       "open": "Your pages",
@@ -3332,6 +3342,83 @@
           "do": "Take off the web"
         }
       }
+    },
+    "spaces": {
+      "title": "Shared spaces",
+      "intro": "In a shared space, several people write to Bragnan in the same conversation, with the files, tasks and tables they share.",
+      "unread": "{count, plural, one {# conversation with something new} other {# conversations with something new}}",
+      "conversations": "{count, plural, =0 {No conversation yet} one {# conversation} other {# conversations}}",
+      "none": {
+        "title": "You are in no shared space yet",
+        "about": "Create one for your family, your team or your friends: you will share files, tasks and tables, and you will write to Bragnan together.",
+        "make": "Create a shared space"
+      },
+      "empty": {
+        "title": "Nothing was said here yet",
+        "about": "Write above: everybody in this space reads your message and the answer, and can go on with it."
+      },
+      "onlyRead": "You can read the conversations of this space. Its owners can let you write in them.",
+      "new": "something new",
+      "you": "You",
+      "older": "Show what was said before",
+      "rename": "Rename the conversation",
+      "delete": "Delete the conversation",
+      "name": "Name",
+      "nameAbout": "Everybody in the space sees it.",
+      "told": {
+        "on": "You are told",
+        "off": "Tell me"
+      },
+      "state": {
+        "works": "Bragnan is working on it",
+        "waits": "Bragnan is waiting for {name}",
+        "failed": "This request failed.",
+        "cancelled": "This request was stopped."
+      },
+      "audience": {
+        "who": "Who reads it?",
+        "me": "Only me",
+        "meAbout": "Bragnan knows you: your memory, your calendar, your emails. Nobody else reads it.",
+        "space": "Everybody in {name}",
+        "spaceAbout": "All the members read your message and the answer. Bragnan only uses what the space shares, nothing of yours."
+      },
+      "automations": {
+        "list": "Automations of this space",
+        "none": "No automation answers this space yet",
+        "about": "What Bragnan does here by itself, at a time or when something happens. Everybody in the space reads its answers and is told of them. You can turn that off for yourself, automation by automation.",
+        "make": "New automation for this space",
+        "of": "made by {name}",
+        "yours": "made by you",
+        "onEvent": "When something happens",
+        "answers": "Its answers",
+        "change": "Change",
+        "pause": "Pause",
+        "pausedInfo": "It does not answer until {name} turns it on again.",
+        "badge": "Answered by an automation",
+        "by": "{automation}, made by {name}",
+        "told": "Tells me",
+        "notTold": "Does not tell me"
+      },
+      "views": {
+        "conversations": "Conversations",
+        "automations": "Automations",
+        "settings": "Settings of the space"
+      },
+      "paused": "Paused",
+      "nextRun": "Next: {when}",
+      "sure": {
+        "title": "Delete “{name}” for everybody?",
+        "what": "What everybody wrote in it and what Bragnan answered are deleted for good. The files, tasks and tables that were made stay in the space.",
+        "do": "Delete"
+      },
+      "surePause": {
+        "title": "Pause “{name}”?",
+        "what": "It no longer answers in this space. {who} is told, and is the only one who can turn it on again.",
+        "do": "Pause"
+      },
+      "toldInfo": "For you alone. When it is on, you get a notification each time this automation has something to say, as your notifications are set. Turned off, the others are still told, and you can read its answers here.",
+      "save": "Save",
+      "cancel": "Cancel"
     },
     "tables": {
       "title": "Tables",
@@ -4182,6 +4269,9 @@
         },
         "page": {
           "shared": "Une page partagée avec vous"
+        },
+        "space": {
+          "answered": "Réponse dans un espace partagé"
         }
       },
       "places": {
@@ -4856,6 +4946,10 @@
           "name": "Mettre une page sur le web",
           "about": "Une page qu’une personne a arrangée reçoit une adresse que n’importe qui peut ouvrir sans compte, derrière un mot de passe si son propriétaire le souhaite, et jusqu’au jour qu’il choisit. Les visiteurs voient les mots, tableaux, images, horloges et liens qu’elle contient, jamais ce que possède la personne, comme les e-mails ou les tâches. Cela nécessite un rôle qui peut partager par lien. Montrer une page aux personnes de ce Bragnan n’en a pas besoin."
         },
+        "space_threads": {
+          "name": "Conversations dans les espaces partagés",
+          "about": "Les membres d’un espace partagé écrivent à Bragnan dans la même conversation et tous lisent ce qu’il répond. Il travaille alors avec les fichiers, les tâches et les tableaux de l’espace, jamais avec les souvenirs, les e-mails ou l’agenda de quiconque. Chaque demande compte dans les limites de celui qui la formule."
+        },
         "group_spaces": {
           "name": "Espaces partagés dans les groupes",
           "about": "Un groupe d’une messagerie peut être lié à un espace partagé par l’un de ses propriétaires ou administrateurs. Les membres de cet espace y reçoivent alors des réponses lorsqu’ils mentionnent l’assistant, avec les fichiers et les tâches de cet espace et rien d’autre. Tout le monde dans le groupe lit les réponses, y compris ceux qui ne sont pas dans l’espace."
@@ -5249,11 +5343,13 @@
       "hint": "Bragnan continue tout seul jusqu’à ce qu’il soit atteint, en 10 tours au plus. Chaque tour coûte comme une demande.",
       "remove": "Répondre une seule fois",
       "private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
+      "space": "Un objectif appartient à une seule personne : il n’est pas défini dans une conversation d’un espace.",
       "role": "Votre rôle ne permet pas à Bragnan de travailler tout seul.",
       "refused": {
         "goal_under_way": "Cette conversation a déjà un objectif en cours.",
         "goals_full": "5 objectifs sont déjà en cours. Attendez la fin de l’un d’eux, ou abandonnez-en un.",
         "goal_private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
+        "goal_in_a_space": "Un objectif appartient à une seule personne : il n’est pas défini dans une conversation d’un espace.",
         "contains_secret": "Ressemble à un secret : rangez-le plutôt dans le coffre."
       }
     },
@@ -6105,6 +6201,7 @@
       }
     },
     "pages": {
+      "menu": "Pages",
       "title": "Vos pages",
       "intro": "Des écrans à vous : mettez sur chacun ce que vous voulez voir ensemble.",
       "open": "Vos pages",
@@ -6844,6 +6941,83 @@
           "do": "Retirer du web"
         }
       }
+    },
+    "spaces": {
+      "title": "Espaces partagés",
+      "intro": "Dans un espace partagé, plusieurs personnes écrivent à Bragnan dans la même conversation, avec les fichiers, les tâches et les tableaux qu’elles partagent.",
+      "unread": "{count, plural, one {# conversation avec du nouveau} other {# conversations avec du nouveau}}",
+      "conversations": "{count, plural, =0 {Aucune conversation pour l’instant} one {# conversation} other {# conversations}}",
+      "none": {
+        "title": "Vous n’êtes encore dans aucun espace partagé",
+        "about": "Créez-en un pour votre famille, votre équipe ou vos amis : vous partagerez des fichiers, des tâches et des tableaux, et vous écrirez à Bragnan ensemble.",
+        "make": "Créer un espace partagé"
+      },
+      "empty": {
+        "title": "Rien n’a encore été dit ici",
+        "about": "Écrivez ci-dessus : tout le monde dans cet espace lit votre message et la réponse, et peut poursuivre la conversation."
+      },
+      "onlyRead": "Vous pouvez lire les conversations de cet espace. Ses propriétaires peuvent vous autoriser à y écrire.",
+      "new": "du nouveau",
+      "you": "Vous",
+      "older": "Afficher ce qui a été dit avant",
+      "rename": "Renommer la conversation",
+      "delete": "Supprimer la conversation",
+      "name": "Nom",
+      "nameAbout": "Tout le monde dans l’espace le voit.",
+      "told": {
+        "on": "Vous êtes prévenu",
+        "off": "Me prévenir"
+      },
+      "state": {
+        "works": "Bragnan y travaille",
+        "waits": "Bragnan attend {name}",
+        "failed": "Cette demande a échoué.",
+        "cancelled": "Cette demande a été arrêtée."
+      },
+      "audience": {
+        "who": "Qui le lit ?",
+        "me": "Moi seulement",
+        "meAbout": "Bragnan vous connaît : vos souvenirs, votre agenda, vos e-mails. Personne d’autre ne le lit.",
+        "space": "Tout le monde dans {name}",
+        "spaceAbout": "Tous les membres lisent votre message et la réponse. Bragnan n’utilise que ce que l’espace partage, rien de ce qui est à vous."
+      },
+      "automations": {
+        "list": "Automatisations de cet espace",
+        "none": "Aucune automatisation ne répond encore à cet espace",
+        "about": "Ce que Bragnan fait ici tout seul, à une heure donnée ou quand quelque chose se produit. Tout le monde dans l’espace lit ses réponses et en est prévenu. Vous pouvez désactiver cela pour vous-même, automatisation par automatisation.",
+        "make": "Nouvelle automatisation pour cet espace",
+        "of": "créée par {name}",
+        "yours": "créée par vous",
+        "onEvent": "Quand quelque chose se produit",
+        "answers": "Ses réponses",
+        "change": "Modifier",
+        "pause": "Mettre en pause",
+        "pausedInfo": "Elle ne répond pas tant que {name} ne la réactive pas.",
+        "badge": "Réponse d’une automatisation",
+        "by": "{automation}, créée par {name}",
+        "told": "Me prévient",
+        "notTold": "Ne me prévient pas"
+      },
+      "views": {
+        "conversations": "Conversations",
+        "automations": "Automatisations",
+        "settings": "Réglages de l’espace"
+      },
+      "paused": "En pause",
+      "nextRun": "Prochaine : {when}",
+      "sure": {
+        "title": "Supprimer « {name} » pour tout le monde ?",
+        "what": "Ce que tout le monde y a écrit et ce que Bragnan a répondu sont supprimés définitivement. Les fichiers, tâches et tableaux qui ont été créés restent dans l’espace.",
+        "do": "Supprimer"
+      },
+      "surePause": {
+        "title": "Mettre « {name} » en pause ?",
+        "what": "Elle ne répond plus dans cet espace. {who} en est informé et est la seule personne à pouvoir la réactiver.",
+        "do": "Mettre en pause"
+      },
+      "toldInfo": "Pour vous seul. Lorsque cette option est activée, vous recevez une notification chaque fois que cette automatisation a quelque chose à dire, selon vos réglages de notification. Désactivée, les autres sont toujours informés et vous pouvez lire ses réponses ici.",
+      "save": "Enregistrer",
+      "cancel": "Annuler"
     },
     "tables": {
       "title": "Tableaux",
@@ -7694,6 +7868,9 @@
         },
         "page": {
           "shared": "Una página compartida contigo"
+        },
+        "space": {
+          "answered": "Respuesta en un espacio compartido"
         }
       },
       "places": {
@@ -8368,6 +8545,10 @@
           "name": "Poner una página en la web",
           "about": "Una página que alguien organizó recibe una dirección que cualquiera puede abrir sin una cuenta, con contraseña si su propietario quiere una, y hasta el día que elija. Los visitantes ven las palabras, tablas, imágenes, relojes y enlaces que contiene, nunca lo que tiene la persona, como correos o tareas. Necesita un rol que pueda compartir mediante enlace. Mostrar una página a personas de este Bragnan no lo necesita."
         },
+        "space_threads": {
+          "name": "Conversaciones en espacios compartidos",
+          "about": "Los miembros de un espacio compartido escriben a Bragnan en la misma conversación y todos leen lo que responde. Luego trabaja con los archivos, las tareas y las tablas del espacio, nunca con la memoria, los correos electrónicos ni el calendario de nadie. Cada solicitud cuenta en los límites de quien la pide."
+        },
         "group_spaces": {
           "name": "Espacios compartidos en grupos",
           "about": "Un grupo de una aplicación de chat puede vincularse a un espacio compartido por uno de sus propietarios o administradores. Los miembros de ese espacio reciben entonces respuesta allí cuando mencionan al asistente, con los archivos y las tareas de ese espacio y nada más. Todos en el grupo leen las respuestas, también los que no están en el espacio."
@@ -8761,11 +8942,13 @@
       "hint": "Bragnan sigue por sí mismo hasta alcanzarla, en 10 turnos como máximo. Cada turno cuesta como una solicitud.",
       "remove": "Responder una sola vez",
       "private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+      "space": "Una meta es de una sola persona: no se asigna en una conversación de un espacio.",
       "role": "Tu rol no permite que Bragnan trabaje por sí mismo.",
       "refused": {
         "goal_under_way": "Esta conversación ya tiene una meta en curso.",
         "goals_full": "Ya hay 5 metas en curso. Espera a que una termine, o abandona una.",
         "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+        "goal_in_a_space": "Una meta es de una sola persona: no se asigna en una conversación de un espacio.",
         "contains_secret": "Parece un secreto: guárdalo en la bóveda."
       }
     },
@@ -9617,6 +9800,7 @@
       }
     },
     "pages": {
+      "menu": "Páginas",
       "title": "Tus páginas",
       "intro": "Pantallas propias: pon en cada una lo que quieras ver junto.",
       "open": "Tus páginas",
@@ -10356,6 +10540,83 @@
           "do": "Quitar de la web"
         }
       }
+    },
+    "spaces": {
+      "title": "Espacios compartidos",
+      "intro": "En un espacio compartido, varias personas le escriben a Bragnan en la misma conversación, con los archivos, tareas y tablas que comparten.",
+      "unread": "{count, plural, one {# conversación con algo nuevo} other {# conversaciones con algo nuevo}}",
+      "conversations": "{count, plural, =0 {Aún no hay conversaciones} one {# conversación} other {# conversaciones}}",
+      "none": {
+        "title": "Aún no estás en ningún espacio compartido",
+        "about": "Crea uno para tu familia, tu equipo o tus amigos: compartiréis archivos, tareas y tablas, y le escribiréis a Bragnan juntos.",
+        "make": "Crear un espacio compartido"
+      },
+      "empty": {
+        "title": "Aquí aún no se ha dicho nada",
+        "about": "Escribe arriba: todos en este espacio leen tu mensaje y la respuesta, y pueden continuar con ella."
+      },
+      "onlyRead": "Puedes leer las conversaciones de este espacio. Sus propietarios pueden permitirte escribir en ellas.",
+      "new": "algo nuevo",
+      "you": "Tú",
+      "older": "Mostrar lo que se dijo antes",
+      "rename": "Cambiar el nombre de la conversación",
+      "delete": "Eliminar la conversación",
+      "name": "Nombre",
+      "nameAbout": "Todos en el espacio lo ven.",
+      "told": {
+        "on": "Se te avisa",
+        "off": "Avisarme"
+      },
+      "state": {
+        "works": "Bragnan está trabajando en ello",
+        "waits": "Bragnan está esperando a {name}",
+        "failed": "Esta solicitud falló.",
+        "cancelled": "Esta solicitud se detuvo."
+      },
+      "audience": {
+        "who": "¿Quién lo lee?",
+        "me": "Solo yo",
+        "meAbout": "Bragnan te conoce: tus recuerdos, tu calendario, tus correos. Nadie más los lee.",
+        "space": "Todos en {name}",
+        "spaceAbout": "Todos los miembros leen tu mensaje y la respuesta. Bragnan solo usa lo que comparte el espacio, nada tuyo."
+      },
+      "automations": {
+        "list": "Automatizaciones de este espacio",
+        "none": "Ninguna automatización responde en este espacio todavía",
+        "about": "Lo que Bragnan hace aquí por sí mismo, a una hora o cuando ocurre algo. Todos en el espacio leen sus respuestas y se les avisa de ellas. Puedes desactivarlo para ti, automatización por automatización.",
+        "make": "Nueva automatización para este espacio",
+        "of": "hecha por {name}",
+        "yours": "hecha por ti",
+        "onEvent": "Cuando ocurre algo",
+        "answers": "Sus respuestas",
+        "change": "Cambiar",
+        "pause": "Pausar",
+        "pausedInfo": "No responde hasta que {name} la vuelva a activar.",
+        "badge": "Respondida por una automatización",
+        "by": "{automation}, hecha por {name}",
+        "told": "Me avisa",
+        "notTold": "No me avisa"
+      },
+      "views": {
+        "conversations": "Conversaciones",
+        "automations": "Automatizaciones",
+        "settings": "Configuración del espacio"
+      },
+      "paused": "En pausa",
+      "nextRun": "Próxima: {when}",
+      "sure": {
+        "title": "¿Eliminar «{name}» para todos?",
+        "what": "Lo que todos escribieron en ella y lo que Bragnan respondió se eliminan definitivamente. Los archivos, tareas y tablas que se crearon permanecen en el espacio.",
+        "do": "Eliminar"
+      },
+      "surePause": {
+        "title": "¿Pausar «{name}»?",
+        "what": "Ya no responde en este espacio. Se avisa a {who}, que es la única persona que puede volver a activarla.",
+        "do": "Pausar"
+      },
+      "toldInfo": "Solo para ti. Cuando está activada, recibes una notificación cada vez que esta automatización tiene algo que decir, según tengas configuradas tus notificaciones. Desactivada, a los demás se les sigue avisando y puedes leer sus respuestas aquí.",
+      "save": "Guardar",
+      "cancel": "Cancelar"
     },
     "tables": {
       "title": "Tablas",
@@ -11206,6 +11467,9 @@
         },
         "page": {
           "shared": "Una pagina condivisa con te"
+        },
+        "space": {
+          "answered": "Risposta in uno spazio condiviso"
         }
       },
       "places": {
@@ -11880,6 +12144,10 @@
           "name": "Mettere una pagina sul web",
           "about": "Una pagina che qualcuno ha organizzato riceve un indirizzo che chiunque può aprire senza un account, dietro una password se il suo proprietario ne vuole una, e fino al giorno che sceglie. I visitatori vedono le parole, le tabelle, le immagini, gli orologi e i link che contiene, mai ciò che la persona possiede, come email o attività. Serve un ruolo che possa condividere tramite link. Mostrare una pagina alle persone di questo Bragnan non lo richiede."
         },
+        "space_threads": {
+          "name": "Conversazioni negli spazi condivisi",
+          "about": "I membri di uno spazio condiviso scrivono a Bragnan nella stessa conversazione e tutti leggono ciò che risponde. Poi lavora con i file, le attività e le tabelle dello spazio, mai con il ricordo, le email o il calendario di nessuno. Ogni richiesta conta nei limiti di chi la fa."
+        },
         "group_spaces": {
           "name": "Spazi condivisi nei gruppi",
           "about": "Un gruppo di un'app di chat può essere collegato a uno spazio condiviso da uno dei suoi proprietari o amministratori. I membri di quello spazio ricevono quindi risposta lì quando menzionano l'assistente, con i file e le attività di quello spazio e nient'altro. Tutti nel gruppo leggono le risposte, anche quelli che non sono nello spazio."
@@ -12273,11 +12541,13 @@
       "hint": "Bragnan prosegue da solo finché non è raggiunto, in 10 turni al massimo. Ogni turno costa come una richiesta.",
       "remove": "Rispondi una sola volta",
       "private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
+      "space": "Un obiettivo appartiene a una sola persona: non viene assegnato in una conversazione di uno spazio.",
       "role": "Il tuo ruolo non permette a Bragnan di lavorare da solo.",
       "refused": {
         "goal_under_way": "Questa conversazione ha già un obiettivo in corso.",
         "goals_full": "5 obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
         "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
+        "goal_in_a_space": "Un obiettivo appartiene a una sola persona: non viene assegnato in una conversazione di uno spazio.",
         "contains_secret": "Sembra un segreto: conservalo invece nella cassaforte."
       }
     },
@@ -13129,6 +13399,7 @@
       }
     },
     "pages": {
+      "menu": "Pagine",
       "title": "Le tue pagine",
       "intro": "Schermate tutte tue: metti su ciascuna ciò che vuoi vedere insieme.",
       "open": "Le tue pagine",
@@ -13868,6 +14139,83 @@
           "do": "Togli dal web"
         }
       }
+    },
+    "spaces": {
+      "title": "Spazi condivisi",
+      "intro": "In uno spazio condiviso, più persone scrivono a Bragnan nella stessa conversazione, con i file, le attività e le tabelle che condividono.",
+      "unread": "{count, plural, one {# conversazione con qualcosa di nuovo} other {# conversazioni con qualcosa di nuovo}}",
+      "conversations": "{count, plural, =0 {Ancora nessuna conversazione} one {# conversazione} other {# conversazioni}}",
+      "none": {
+        "title": "Non sei ancora in nessuno spazio condiviso",
+        "about": "Creane uno per la tua famiglia, il tuo team o i tuoi amici: condividerete file, attività e tabelle e scriverete a Bragnan insieme.",
+        "make": "Crea uno spazio condiviso"
+      },
+      "empty": {
+        "title": "Qui non è stato ancora detto nulla",
+        "about": "Scrivi sopra: tutti in questo spazio leggono il tuo messaggio e la risposta, e possono continuare."
+      },
+      "onlyRead": "Puoi leggere le conversazioni di questo spazio. I suoi proprietari possono consentirti di scrivere al loro interno.",
+      "new": "qualcosa di nuovo",
+      "you": "Tu",
+      "older": "Mostra cosa è stato detto prima",
+      "rename": "Rinomina la conversazione",
+      "delete": "Elimina la conversazione",
+      "name": "Nome",
+      "nameAbout": "Tutti nello spazio lo vedono.",
+      "told": {
+        "on": "Sei avvisato",
+        "off": "Avvisami"
+      },
+      "state": {
+        "works": "Bragnan ci sta lavorando",
+        "waits": "Bragnan sta aspettando {name}",
+        "failed": "Questa richiesta non è riuscita.",
+        "cancelled": "Questa richiesta è stata interrotta."
+      },
+      "audience": {
+        "who": "Chi lo legge?",
+        "me": "Solo io",
+        "meAbout": "Bragnan ti conosce: la tua memoria, il tuo calendario, le tue email. Nessun altro lo legge.",
+        "space": "Tutti in {name}",
+        "spaceAbout": "Tutti i membri leggono il tuo messaggio e la risposta. Bragnan usa solo ciò che lo spazio condivide, nulla di tuo."
+      },
+      "automations": {
+        "list": "Automazioni di questo spazio",
+        "none": "Nessuna automazione risponde ancora a questo spazio",
+        "about": "Cosa fa Bragnan qui da solo, a un'ora prestabilita o quando accade qualcosa. Tutti nello spazio leggono le sue risposte e ne sono avvisati. Puoi disattivarlo per te, automazione per automazione.",
+        "make": "Nuova automazione per questo spazio",
+        "of": "creata da {name}",
+        "yours": "creata da te",
+        "onEvent": "Quando accade qualcosa",
+        "answers": "Le sue risposte",
+        "change": "Modifica",
+        "pause": "Metti in pausa",
+        "pausedInfo": "Non risponde finché {name} non la riattiva.",
+        "badge": "Risposta da un'automazione",
+        "by": "{automation}, creata da {name}",
+        "told": "Mi avvisa",
+        "notTold": "Non mi avvisa"
+      },
+      "views": {
+        "conversations": "Conversazioni",
+        "automations": "Automazioni",
+        "settings": "Impostazioni dello spazio"
+      },
+      "paused": "In pausa",
+      "nextRun": "Prossima: {when}",
+      "sure": {
+        "title": "Eliminare «{name}» per tutti?",
+        "what": "Ciò che tutti hanno scritto al suo interno e ciò che Bragnan ha risposto vengono eliminati definitivamente. I file, le attività e le tabelle creati restano nello spazio.",
+        "do": "Elimina"
+      },
+      "surePause": {
+        "title": "Mettere in pausa «{name}»?",
+        "what": "Non risponde più in questo spazio. {who} riceve un avviso ed è la sola persona che può riattivarla.",
+        "do": "Metti in pausa"
+      },
+      "toldInfo": "Solo per te. Quando è attivo, ricevi una notifica ogni volta che questa automazione ha qualcosa da dire, in base alle tue impostazioni di notifica. Se disattivato, gli altri vengono comunque avvisati e puoi leggere le sue risposte qui.",
+      "save": "Salva",
+      "cancel": "Annulla"
     },
     "tables": {
       "title": "Tabelle",
@@ -14718,6 +15066,9 @@
         },
         "page": {
           "shared": "Eine mit dir geteilte Seite"
+        },
+        "space": {
+          "answered": "Antwort in einem geteilten Bereich"
         }
       },
       "places": {
@@ -15392,6 +15743,10 @@
           "name": "Eine Seite ins Web stellen",
           "about": "Eine von jemandem eingerichtete Seite erhält eine Adresse, die jeder ohne Konto öffnen kann, hinter einem Passwort, wenn der Eigentümer eines möchte, und bis zu dem Tag, den er wählt. Besucher sehen die Wörter, Tabellen, Bilder, Uhren und Links darauf, niemals, was die Person hat, etwa E-Mails oder Aufgaben. Dafür ist eine Rolle nötig, die per Link teilen darf. Eine Seite den Leuten dieses Bragnan zu zeigen, braucht das nicht."
         },
+        "space_threads": {
+          "name": "Unterhaltungen in geteilten Bereichen",
+          "about": "Die Mitglieder eines geteilten Bereichs schreiben in derselben Unterhaltung an Bragnan, und alle lesen, was es antwortet. Es arbeitet dann mit den Dateien, den Aufgaben und den Tabellen des Bereichs, niemals mit dem Gedächtnis, den E-Mails oder dem Kalender von jemandem. Jede Anfrage zählt in den Grenzen desjenigen, der sie stellt."
+        },
         "group_spaces": {
           "name": "Geteilte Bereiche in Gruppen",
           "about": "Eine Gruppe einer Chat-App kann von einem ihrer Eigentümer oder Administratoren mit einem geteilten Bereich verknüpft werden. Die Mitglieder dieses Bereichs erhalten dann dort Antworten, wenn sie den Assistenten erwähnen, mit den Dateien und Aufgaben dieses Bereichs und sonst nichts. Jeder in der Gruppe liest die Antworten, auch diejenigen, die nicht im Bereich sind."
@@ -15785,11 +16140,13 @@
       "hint": "Bragnan arbeitet selbstständig weiter, bis es erreicht ist, höchstens 10 Runden. Jede Runde kostet so viel wie eine Anfrage.",
       "remove": "Nur einmal antworten",
       "private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+      "space": "Ein Ziel gehört einer einzelnen Person: Es wird nicht in einer Unterhaltung eines Raums angegeben.",
       "role": "Deine Rolle erlaubt es Bragnan nicht, selbstständig zu arbeiten.",
       "refused": {
         "goal_under_way": "Für diese Unterhaltung ist bereits ein Ziel in Bearbeitung.",
         "goals_full": "5 Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf.",
         "goal_private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+        "goal_in_a_space": "Ein Ziel gehört einer einzelnen Person: Es wird nicht in einer Unterhaltung eines Raums angegeben.",
         "contains_secret": "Sieht nach einem Geheimnis aus: Speichere es lieber im Tresor."
       }
     },
@@ -16641,6 +16998,7 @@
       }
     },
     "pages": {
+      "menu": "Seiten",
       "title": "Deine Seiten",
       "intro": "Eigene Bildschirme: Lege auf jeden, was du zusammen sehen möchtest.",
       "open": "Deine Seiten",
@@ -17380,6 +17738,83 @@
           "do": "Aus dem Web nehmen"
         }
       }
+    },
+    "spaces": {
+      "title": "Geteilte Bereiche",
+      "intro": "In einem geteilten Bereich schreiben mehrere Personen in derselben Unterhaltung an Bragnan, mit den Dateien, Aufgaben und Tabellen, die sie teilen.",
+      "unread": "{count, plural, one {# Unterhaltung mit etwas Neuem} other {# Unterhaltungen mit etwas Neuem}}",
+      "conversations": "{count, plural, =0 {Noch keine Unterhaltung} one {# Unterhaltung} other {# Unterhaltungen}}",
+      "none": {
+        "title": "Du bist noch in keinem geteilten Bereich",
+        "about": "Erstelle einen für deine Familie, dein Team oder deine Freunde: du teilst Dateien, Aufgaben und Tabellen und schreibst gemeinsam an Bragnan.",
+        "make": "Geteilten Bereich erstellen"
+      },
+      "empty": {
+        "title": "Hier wurde noch nichts gesagt",
+        "about": "Schreibe oben: Alle in diesem Bereich lesen deine Nachricht und die Antwort und können weiterschreiben."
+      },
+      "onlyRead": "Du kannst die Unterhaltungen dieses Bereichs lesen. Die Eigentümer können dir erlauben, darin zu schreiben.",
+      "new": "etwas Neues",
+      "you": "Du",
+      "older": "Zeigen, was vorher gesagt wurde",
+      "rename": "Unterhaltung umbenennen",
+      "delete": "Unterhaltung löschen",
+      "name": "Name",
+      "nameAbout": "Alle im Bereich sehen ihn.",
+      "told": {
+        "on": "Du wirst benachrichtigt",
+        "off": "Benachrichtige mich"
+      },
+      "state": {
+        "works": "Bragnan arbeitet daran",
+        "waits": "Bragnan wartet auf {name}",
+        "failed": "Diese Anfrage ist fehlgeschlagen.",
+        "cancelled": "Diese Anfrage wurde gestoppt."
+      },
+      "audience": {
+        "who": "Wer liest es?",
+        "me": "Nur ich",
+        "meAbout": "Bragnan kennt dich: dein Gedächtnis, deinen Kalender, deine E-Mails. Niemand sonst liest es.",
+        "space": "Alle in {name}",
+        "spaceAbout": "Alle Mitglieder lesen deine Nachricht und die Antwort. Bragnan verwendet nur, was der Bereich teilt, nichts von dir."
+      },
+      "automations": {
+        "list": "Automatisierungen dieses Bereichs",
+        "none": "Noch keine Automatisierung antwortet in diesem Bereich",
+        "about": "Was Bragnan hier von selbst tut, zu einer bestimmten Zeit oder wenn etwas passiert. Alle im Bereich lesen seine Antworten und werden darüber benachrichtigt. Du kannst das für dich ausschalten, Automatisierung für Automatisierung.",
+        "make": "Neue Automatisierung für diesen Bereich",
+        "of": "erstellt von {name}",
+        "yours": "von dir erstellt",
+        "onEvent": "Wenn etwas passiert",
+        "answers": "Ihre Antworten",
+        "change": "Ändern",
+        "pause": "Pausieren",
+        "pausedInfo": "Sie antwortet nicht, bis {name} sie wieder einschaltet.",
+        "badge": "Von einer Automatisierung beantwortet",
+        "by": "{automation}, erstellt von {name}",
+        "told": "Benachrichtigt mich",
+        "notTold": "Benachrichtigt mich nicht"
+      },
+      "views": {
+        "conversations": "Unterhaltungen",
+        "automations": "Automatisierungen",
+        "settings": "Einstellungen des Bereichs"
+      },
+      "paused": "Pausiert",
+      "nextRun": "Nächste: {when}",
+      "sure": {
+        "title": "„{name}“ für alle löschen?",
+        "what": "Was alle darin geschrieben haben und was Bragnan geantwortet hat, wird endgültig gelöscht. Die erstellten Dateien, Aufgaben und Tabellen bleiben im Bereich.",
+        "do": "Löschen"
+      },
+      "surePause": {
+        "title": "„{name}“ pausieren?",
+        "what": "Sie antwortet nicht mehr in diesem Bereich. {who} wird benachrichtigt und ist der Einzige, der sie wieder einschalten kann.",
+        "do": "Pausieren"
+      },
+      "toldInfo": "Nur für dich. Wenn eingeschaltet, erhältst du jedes Mal eine Benachrichtigung, wenn diese Automatisierung etwas zu sagen hat, wie deine Benachrichtigungen eingestellt sind. Ausgeschaltet werden die anderen weiterhin benachrichtigt, und du kannst ihre Antworten hier lesen.",
+      "save": "Speichern",
+      "cancel": "Abbrechen"
     },
     "tables": {
       "title": "Tabellen",
@@ -18230,6 +18665,9 @@
         },
         "page": {
           "shared": "Een pagina die met je is gedeeld"
+        },
+        "space": {
+          "answered": "Antwoord in een gedeelde ruimte"
         }
       },
       "places": {
@@ -18904,6 +19342,10 @@
           "name": "Een pagina op het web zetten",
           "about": "Een pagina die iemand heeft ingericht krijgt een adres dat iedereen zonder account kan openen, achter een wachtwoord als de eigenaar dat wil, en tot de dag die zij kiezen. Bezoekers zien de woorden, tabellen, afbeeldingen, klokken en links erop, nooit wat de persoon heeft, zoals e-mails of taken. Het vereist een rol die via een link mag delen. Een pagina tonen aan mensen van deze Bragnan vereist dit niet."
         },
+        "space_threads": {
+          "name": "Gesprekken in gedeelde ruimtes",
+          "about": "De leden van een gedeelde ruimte schrijven naar Bragnan in hetzelfde gesprek, en allen lezen wat het antwoordt. Het werkt dan met de bestanden, de taken en de tabellen van de ruimte, nooit met de herinnering, de e-mails of de agenda van iemand. Elk verzoek telt mee in de limieten van wie het vraagt."
+        },
         "group_spaces": {
           "name": "Gedeelde ruimtes in groepen",
           "about": "Een groep van een chat-app kan worden gekoppeld aan een gedeelde ruimte door een van de eigenaren of beheerders. De leden van die ruimte krijgen dan antwoord wanneer ze de assistent vermelden, met de bestanden en taken van die ruimte en niets anders. Iedereen in de groep leest de antwoorden, ook degenen die niet in de ruimte zitten."
@@ -19297,11 +19739,13 @@
       "hint": "Bragnan gaat zelfstandig door tot het is bereikt, in hoogstens 10 beurten. Elke beurt kost evenveel als een verzoek.",
       "remove": "Maar één keer antwoorden",
       "private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+      "space": "Een doel is van één persoon: het wordt niet in een gesprek van een ruimte gegeven.",
       "role": "Jouw rol staat niet toe dat Bragnan zelfstandig werkt.",
       "refused": {
         "goal_under_way": "Voor dit gesprek loopt al een doel.",
         "goals_full": "Er lopen al 5 doelen. Wacht tot er een eindigt, of geef er een op.",
         "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
+        "goal_in_a_space": "Een doel is van één persoon: het wordt niet in een gesprek van een ruimte gegeven.",
         "contains_secret": "Ziet eruit als een geheim: bewaar het in de kluis."
       }
     },
@@ -20153,6 +20597,7 @@
       }
     },
     "pages": {
+      "menu": "Pagina's",
       "title": "Je pagina's",
       "intro": "Eigen schermen: zet op elk wat je samen wilt zien.",
       "open": "Je pagina's",
@@ -20892,6 +21337,83 @@
           "do": "Van het web halen"
         }
       }
+    },
+    "spaces": {
+      "title": "Gedeelde ruimtes",
+      "intro": "In een gedeelde ruimte schrijven meerdere mensen naar Bragnan in hetzelfde gesprek, met de bestanden, taken en tabellen die ze delen.",
+      "unread": "{count, plural, one {# gesprek met iets nieuws} other {# gesprekken met iets nieuws}}",
+      "conversations": "{count, plural, =0 {Nog geen gesprek} one {# gesprek} other {# gesprekken}}",
+      "none": {
+        "title": "Je bent nog in geen enkele gedeelde ruimte",
+        "about": "Maak er een voor je familie, je team of je vrienden: jullie delen bestanden, taken en tabellen en schrijven samen naar Bragnan.",
+        "make": "Een gedeelde ruimte maken"
+      },
+      "empty": {
+        "title": "Hier is nog niets gezegd",
+        "about": "Schrijf hierboven: iedereen in deze ruimte leest je bericht en het antwoord en kan erop verdergaan."
+      },
+      "onlyRead": "Je kunt de gesprekken van deze ruimte lezen. De eigenaars kunnen je toestaan erin te schrijven.",
+      "new": "iets nieuws",
+      "you": "Jij",
+      "older": "Eerdere berichten tonen",
+      "rename": "Het gesprek hernoemen",
+      "delete": "Het gesprek verwijderen",
+      "name": "Naam",
+      "nameAbout": "Iedereen in de ruimte ziet het.",
+      "told": {
+        "on": "Je wordt op de hoogte gebracht",
+        "off": "Mij op de hoogte brengen"
+      },
+      "state": {
+        "works": "Bragnan is ermee bezig",
+        "waits": "Bragnan wacht op {name}",
+        "failed": "Dit verzoek is mislukt.",
+        "cancelled": "Dit verzoek is gestopt."
+      },
+      "audience": {
+        "who": "Wie leest het?",
+        "me": "Alleen ik",
+        "meAbout": "Bragnan kent je: je herinneringen, je agenda, je e-mails. Niemand anders leest ze.",
+        "space": "Iedereen in {name}",
+        "spaceAbout": "Alle leden lezen je bericht en het antwoord. Bragnan gebruikt alleen wat de ruimte deelt, niets van jou."
+      },
+      "automations": {
+        "list": "Automatiseringen van deze ruimte",
+        "none": "Nog geen automatisering antwoordt in deze ruimte",
+        "about": "Wat Bragnan hier vanzelf doet, op een tijdstip of wanneer er iets gebeurt. Iedereen in de ruimte leest de antwoorden en wordt ervan op de hoogte gebracht. Je kunt dat voor jezelf uitschakelen, automatisering per automatisering.",
+        "make": "Nieuwe automatisering voor deze ruimte",
+        "of": "gemaakt door {name}",
+        "yours": "door jou gemaakt",
+        "onEvent": "Wanneer er iets gebeurt",
+        "answers": "De antwoorden",
+        "change": "Wijzigen",
+        "pause": "Pauzeren",
+        "pausedInfo": "Deze antwoordt niet totdat {name} ze weer inschakelt.",
+        "badge": "Beantwoord door een automatisering",
+        "by": "{automation}, gemaakt door {name}",
+        "told": "Brengt me op de hoogte",
+        "notTold": "Brengt me niet op de hoogte"
+      },
+      "views": {
+        "conversations": "Gesprekken",
+        "automations": "Automatiseringen",
+        "settings": "Instellingen van de ruimte"
+      },
+      "paused": "Gepauzeerd",
+      "nextRun": "Volgende: {when}",
+      "sure": {
+        "title": "“{name}” voor iedereen verwijderen?",
+        "what": "Wat iedereen erin schreef en wat Bragnan antwoordde, wordt definitief verwijderd. De bestanden, taken en tabellen die zijn gemaakt, blijven in de ruimte.",
+        "do": "Verwijderen"
+      },
+      "surePause": {
+        "title": "“{name}” pauzeren?",
+        "what": "Het antwoordt niet meer in deze ruimte. {who} wordt op de hoogte gesteld en is de enige die het weer kan inschakelen.",
+        "do": "Pauzeren"
+      },
+      "toldInfo": "Alleen voor jou. Wanneer het aan staat, krijg je een melding telkens wanneer deze automatisering iets te zeggen heeft, zoals je meldingen zijn ingesteld. Uitgeschakeld worden de anderen nog steeds op de hoogte gesteld, en kun je de antwoorden hier lezen.",
+      "save": "Opslaan",
+      "cancel": "Annuleren"
     },
     "tables": {
       "title": "Tabellen",
@@ -21742,6 +22264,9 @@
         },
         "page": {
           "shared": "Uma página partilhada consigo"
+        },
+        "space": {
+          "answered": "Resposta num espaço partilhado"
         }
       },
       "places": {
@@ -22416,6 +22941,10 @@
           "name": "Colocar uma página na web",
           "about": "Uma página que alguém organizou recebe um endereço que qualquer pessoa pode abrir sem conta, protegida por palavra-passe se o proprietário quiser, e até ao dia que escolherem. Os visitantes veem nela as palavras, tabelas, imagens, relógios e ligações, nunca o que a pessoa tem, como e-mails ou tarefas. É necessário um papel que possa partilhar por ligação. Mostrar uma página a pessoas deste Bragnan não precisa disso."
         },
+        "space_threads": {
+          "name": "Conversas em espaços partilhados",
+          "about": "Os membros de um espaço partilhado escrevem ao Bragnan na mesma conversa, e todos leem o que ele responde. Depois, trabalha com os ficheiros, as tarefas e as tabelas do espaço, nunca com a memória, os e-mails ou o calendário de ninguém. Cada pedido conta nos limites de quem o faz."
+        },
         "group_spaces": {
           "name": "Espaços partilhados em grupos",
           "about": "Um grupo de uma aplicação de chat pode ser vinculado a um espaço partilhado por um dos seus proprietários ou administradores. Os membros desse espaço são então respondidos lá quando mencionam o assistente, com os ficheiros e as tarefas daquele espaço e nada mais. Todos no grupo leem as respostas, inclusive aqueles que não estão no espaço."
@@ -22809,11 +23338,13 @@
       "hint": "O Bragnan continua sozinho até a alcançar, em 10 turnos no máximo. Cada turno custa o mesmo que um pedido.",
       "remove": "Responder só uma vez",
       "private": "Uma conversa privada não tem meta: nada dela é guardado.",
+      "space": "Uma meta pertence a uma pessoa: não é definida numa conversa de um espaço.",
       "role": "O seu papel não permite que o Bragnan trabalhe sozinho.",
       "refused": {
         "goal_under_way": "Esta conversa já tem uma meta em curso.",
         "goals_full": "5 metas já estão em andamento. Aguarde o término de uma ou desista de uma.",
         "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
+        "goal_in_a_space": "Uma meta pertence a uma pessoa: não é definida numa conversa de um espaço.",
         "contains_secret": "Parece um segredo: armazene-o no cofre em vez disso."
       }
     },
@@ -23665,6 +24196,7 @@
       }
     },
     "pages": {
+      "menu": "Páginas",
       "title": "As suas páginas",
       "intro": "Os seus ecrãs: coloque em cada um o que quer ver junto.",
       "open": "As suas páginas",
@@ -24404,6 +24936,83 @@
           "do": "Tirar da web"
         }
       }
+    },
+    "spaces": {
+      "title": "Espaços partilhados",
+      "intro": "Num espaço partilhado, várias pessoas escrevem para Bragnan na mesma conversa, com os ficheiros, tarefas e tabelas que partilham.",
+      "unread": "{count, plural, one {# conversa com algo novo} other {# conversas com algo novo}}",
+      "conversations": "{count, plural, =0 {Nenhuma conversa ainda} one {# conversa} other {# conversas}}",
+      "none": {
+        "title": "Ainda não está em nenhum espaço partilhado",
+        "about": "Crie um para a sua família, a sua equipa ou os seus amigos: partilharão ficheiros, tarefas e tabelas, e escreverão para Bragnan em conjunto.",
+        "make": "Criar um espaço partilhado"
+      },
+      "empty": {
+        "title": "Nada foi dito aqui ainda",
+        "about": "Escreva acima: todos neste espaço leem a sua mensagem e a resposta, e podem continuar com ela."
+      },
+      "onlyRead": "Pode ler as conversas deste espaço. Os proprietários podem permitir-lhe escrever nelas.",
+      "new": "algo novo",
+      "you": "Eu",
+      "older": "Mostrar o que foi dito antes",
+      "rename": "Renomear a conversa",
+      "delete": "Eliminar a conversa",
+      "name": "Nome",
+      "nameAbout": "Todos no espaço o veem.",
+      "told": {
+        "on": "É avisado",
+        "off": "Avisar-me"
+      },
+      "state": {
+        "works": "Bragnan está a trabalhar nisso",
+        "waits": "Bragnan está a aguardar {name}",
+        "failed": "Este pedido falhou.",
+        "cancelled": "Este pedido foi interrompido."
+      },
+      "audience": {
+        "who": "Quem o lê?",
+        "me": "Só eu",
+        "meAbout": "Bragnan conhece-o: a sua memória, a sua agenda, os seus e-mails. Mais ninguém o lê.",
+        "space": "Todos em {name}",
+        "spaceAbout": "Todos os membros leem a sua mensagem e a resposta. Bragnan usa apenas o que o espaço partilha, nada que seja seu."
+      },
+      "automations": {
+        "list": "Automações deste espaço",
+        "none": "Ainda nenhuma automação responde a este espaço",
+        "about": "O que Bragnan faz aqui por conta própria, a uma determinada hora ou quando algo acontece. Todos no espaço leem as suas respostas e são avisados sobre elas. Pode desativar isso para si próprio, automação por automação.",
+        "make": "Nova automação para este espaço",
+        "of": "feita por {name}",
+        "yours": "feita por si",
+        "onEvent": "Quando algo acontece",
+        "answers": "As suas respostas",
+        "change": "Alterar",
+        "pause": "Pausar",
+        "pausedInfo": "Ela não responde até que {name} a ative novamente.",
+        "badge": "Respondida por uma automação",
+        "by": "{automation}, feita por {name}",
+        "told": "Avisa-me",
+        "notTold": "Não me avisa"
+      },
+      "views": {
+        "conversations": "Conversas",
+        "automations": "Automações",
+        "settings": "Definições do espaço"
+      },
+      "paused": "Pausado",
+      "nextRun": "Próximo: {when}",
+      "sure": {
+        "title": "Eliminar “{name}” para todos?",
+        "what": "O que todos escreveram nela e o que o Bragnan respondeu são eliminados definitivamente. Os ficheiros, tarefas e tabelas que foram criados permanecem no espaço.",
+        "do": "Eliminar"
+      },
+      "surePause": {
+        "title": "Pausar “{name}”?",
+        "what": "Já não responde neste espaço. {who} é avisado e é o único que o pode ativar novamente.",
+        "do": "Pausar"
+      },
+      "toldInfo": "Somente para você. Quando ativado, você recebe uma notificação cada vez que esta automação tem algo a dizer, conforme suas notificações estiverem configuradas. Desativado, os outros ainda são avisados, e você pode ler as respostas aqui.",
+      "save": "Guardar",
+      "cancel": "Cancelar"
     },
     "tables": {
       "title": "Tabelas",
@@ -25254,6 +25863,9 @@
         },
         "page": {
           "shared": "En sida som delats med dig"
+        },
+        "space": {
+          "answered": "Svar i ett delat utrymme"
         }
       },
       "places": {
@@ -25928,6 +26540,10 @@
           "name": "Lägga en sida på webben",
           "about": "En sida som någon har ordnat får en adress som vem som helst kan öppna utan konto, bakom ett lösenord om ägaren vill ha ett, och fram till den dag ägaren väljer. Besökare ser orden, tabellerna, bilderna, klockorna och länkarna på den, aldrig vad personen har, till exempel e-post eller uppgifter. Det krävs en roll som får dela via länk. Att visa en sida för personer i den här Bragnan kräver inte det."
         },
+        "space_threads": {
+          "name": "Konversationer i delade utrymmen",
+          "about": "Medlemmarna i ett delat utrymme skriver till Bragnan i samma konversation, och alla läser vad den svarar. Den arbetar då med filerna, uppgifterna och tabellerna i utrymmet, aldrig med minnet, e-postmeddelandena eller kalendern hos någon. Varje förfrågan räknas i gränserna för den som ställer den."
+        },
         "group_spaces": {
           "name": "Delade utrymmen i grupper",
           "about": "En grupp i en chattapp kan kopplas till ett delat utrymme av en av dess ägare eller administratörer. Medlemmarna i det utrymmet får då svar där när de nämner assistenten, med filerna och uppgifterna från det utrymmet och inget annat. Alla i gruppen läser svaren, även de som inte är i utrymmet."
@@ -26321,11 +26937,13 @@
       "hint": "Bragnan fortsätter själv tills det är uppnått, högst 10 omgångar. Varje omgång kostar som en förfrågan.",
       "remove": "Svara bara en gång",
       "private": "En privat konversation har inget mål: inget av den sparas.",
+      "space": "Ett mål tillhör en person: det anges inte i en konversation i ett utrymme.",
       "role": "Din roll tillåter inte Bragnan att arbeta själv.",
       "refused": {
         "goal_under_way": "Den här konversationen har redan ett mål på gång.",
         "goals_full": "5 mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
         "goal_private": "En privat konversation har inget mål: inget av den sparas.",
+        "goal_in_a_space": "Ett mål tillhör en person: det anges inte i en konversation i ett utrymme.",
         "contains_secret": "Ser ut som en hemlighet: förvara den i valvet istället."
       }
     },
@@ -27177,6 +27795,7 @@
       }
     },
     "pages": {
+      "menu": "Sidor",
       "title": "Dina sidor",
       "intro": "Egna skärmar: lägg på var och en det du vill se tillsammans.",
       "open": "Dina sidor",
@@ -27916,6 +28535,83 @@
           "do": "Ta bort från webben"
         }
       }
+    },
+    "spaces": {
+      "title": "Delade utrymmen",
+      "intro": "I ett delat utrymme skriver flera personer till Bragnan i samma konversation, med de filer, uppgifter och tabeller som de delar.",
+      "unread": "{count, plural, one {# konversation med något nytt} other {# konversationer med något nytt}}",
+      "conversations": "{count, plural, =0 {Ingen konversation än} one {# konversation} other {# konversationer}}",
+      "none": {
+        "title": "Du är inte i något delat utrymme än",
+        "about": "Skapa ett för din familj, ditt team eller dina vänner: ni kommer att dela filer, uppgifter och tabeller, och ni kommer att skriva till Bragnan tillsammans.",
+        "make": "Skapa ett delat utrymme"
+      },
+      "empty": {
+        "title": "Inget har sagts här än",
+        "about": "Skriv ovan: alla i detta utrymme läser ditt meddelande och svaret, och kan fortsätta med det."
+      },
+      "onlyRead": "Du kan läsa konversationerna i detta utrymme. Dess ägare kan låta dig skriva i dem.",
+      "new": "något nytt",
+      "you": "Du",
+      "older": "Visa vad som sades tidigare",
+      "rename": "Byt namn på konversationen",
+      "delete": "Ta bort konversationen",
+      "name": "Namn",
+      "nameAbout": "Alla i utrymmet ser det.",
+      "told": {
+        "on": "Du får besked",
+        "off": "Meddela mig"
+      },
+      "state": {
+        "works": "Bragnan arbetar med det",
+        "waits": "Bragnan väntar på {name}",
+        "failed": "Denna förfrågan misslyckades.",
+        "cancelled": "Denna förfrågan stoppades."
+      },
+      "audience": {
+        "who": "Vem läser det?",
+        "me": "Bara jag",
+        "meAbout": "Bragnan känner dig: ditt minne, din kalender, dina e-postmeddelanden. Ingen annan läser det.",
+        "space": "Alla i {name}",
+        "spaceAbout": "Alla medlemmar läser ditt meddelande och svaret. Bragnan använder bara det som utrymmet delar, inget av ditt."
+      },
+      "automations": {
+        "list": "Automatiseringar i detta utrymme",
+        "none": "Ingen automatisering svarar i detta utrymme än",
+        "about": "Vad Bragnan gör här av sig själv, vid en tidpunkt eller när något händer. Alla i utrymmet läser dess svar och får besked om dem. Du kan stänga av det för dig själv, automatisering för automatisering.",
+        "make": "Ny automatisering för detta utrymme",
+        "of": "skapad av {name}",
+        "yours": "skapad av dig",
+        "onEvent": "När något händer",
+        "answers": "Dess svar",
+        "change": "Ändra",
+        "pause": "Pausa",
+        "pausedInfo": "Den svarar inte förrän {name} slår på den igen.",
+        "badge": "Besvarad av en automatisering",
+        "by": "{automation}, skapad av {name}",
+        "told": "Meddelar mig",
+        "notTold": "Meddelar mig inte"
+      },
+      "views": {
+        "conversations": "Konversationer",
+        "automations": "Automatiseringar",
+        "settings": "Inställningar för utrymmet"
+      },
+      "paused": "Pausad",
+      "nextRun": "Nästa: {when}",
+      "sure": {
+        "title": "Radera ”{name}” för alla?",
+        "what": "Det som alla skrev i den och det som Bragnan svarade raderas för gott. Filerna, uppgifterna och tabellerna som skapades stannar i utrymmet.",
+        "do": "Radera"
+      },
+      "surePause": {
+        "title": "Pausa ”{name}”?",
+        "what": "Den svarar inte längre i det här utrymmet. {who} får veta det och är den enda som kan slå på den igen.",
+        "do": "Pausa"
+      },
+      "toldInfo": "Bara för dig. När den är på får du en avisering varje gång den här automatiseringen har något att säga, enligt dina aviseringsinställningar. När den är avstängd får de andra fortfarande veta, och du kan läsa dess svar här.",
+      "save": "Spara",
+      "cancel": "Avbryt"
     },
     "tables": {
       "title": "Tabeller",
@@ -28766,6 +29462,9 @@
         },
         "page": {
           "shared": "En side delt med dig"
+        },
+        "space": {
+          "answered": "Svar i et delt rum"
         }
       },
       "places": {
@@ -29440,6 +30139,10 @@
           "name": "At lægge en side på nettet",
           "about": "En side, som nogen har arrangeret, får en adresse, som alle kan åbne uden en konto, bag en adgangskode hvis ejeren ønsker det, og indtil den dag de vælger. Besøgende ser ordene, tabellerne, billederne, urene og linkene på den, aldrig hvad personen har, såsom e-mails eller opgaver. Det kræver en rolle, der må dele via link. At vise en side til folk i denne Bragnan kræver det ikke."
         },
+        "space_threads": {
+          "name": "Samtaler i delte rum",
+          "about": "Medlemmerne af et delt rum skriver til Bragnan i den samme samtale, og alle læser, hvad den svarer. Den arbejder derefter med rummets filer, opgaver og tabeller, aldrig med nogens hukommelse, e-mails eller kalender. Hver anmodning tæller i grænserne for den, der spørger."
+        },
         "group_spaces": {
           "name": "Delte rum i grupper",
           "about": "En gruppe i en chat-app kan tilknyttes et delt rum af en af dets ejere eller administratorer. Medlemmerne af det rum får så svar der, når de nævner assistenten, med filer og opgaver fra det rum og intet andet. Alle i gruppen læser svarene, også dem der ikke er i rummet."
@@ -29833,11 +30536,13 @@
       "hint": "Bragnan fortsætter af sig selv, til det er nået, højst 10 ture. Hver tur koster som en anmodning.",
       "remove": "Svar kun én gang",
       "private": "En privat samtale har intet mål: Intet af den gemmes.",
+      "space": "Et mål tilhører én person: det angives ikke i en samtale i et rum.",
       "role": "Din rolle tillader ikke Bragnan at arbejde af sig selv.",
       "refused": {
         "goal_under_way": "Denne samtale har allerede et mål i gang.",
         "goals_full": "5 mål er allerede i gang. Vent på, at et slutter, eller opgiv et.",
         "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
+        "goal_in_a_space": "Et mål tilhører én person: det angives ikke i en samtale i et rum.",
         "contains_secret": "Ligner en hemmelighed: opbevar den i stedet i boksen."
       }
     },
@@ -30689,6 +31394,7 @@
       }
     },
     "pages": {
+      "menu": "Sider",
       "title": "Dine sider",
       "intro": "Dine egne skærme: sæt på hver det, du vil se sammen.",
       "open": "Dine sider",
@@ -31428,6 +32134,83 @@
           "do": "Tag af nettet"
         }
       }
+    },
+    "spaces": {
+      "title": "Delte rum",
+      "intro": "I et fælles rum skriver flere personer til Bragnan i den samme samtale, med de filer, opgaver og tabeller, de deler.",
+      "unread": "{count, plural, one {# samtale med noget nyt} other {# samtaler med noget nyt}}",
+      "conversations": "{count, plural, =0 {Ingen samtale endnu} one {# samtale} other {# samtaler}}",
+      "none": {
+        "title": "Du er ikke i noget fælles rum endnu",
+        "about": "Opret et til din familie, dit team eller dine venner: I vil dele filer, opgaver og tabeller, og I vil skrive til Bragnan sammen.",
+        "make": "Opret et fælles rum"
+      },
+      "empty": {
+        "title": "Der er ikke blevet sagt noget her endnu",
+        "about": "Skriv ovenfor: alle i dette rum læser din besked og svaret og kan fortsætte med det."
+      },
+      "onlyRead": "Du kan læse samtalerne i dette rum. Dets ejere kan give dig lov til at skrive i dem.",
+      "new": "noget nyt",
+      "you": "Dig",
+      "older": "Vis hvad der blev sagt før",
+      "rename": "Omdøb samtalen",
+      "delete": "Slet samtalen",
+      "name": "Navn",
+      "nameAbout": "Alle i rummet ser det.",
+      "told": {
+        "on": "Du bliver underrettet",
+        "off": "Underret mig"
+      },
+      "state": {
+        "works": "Bragnan arbejder på det",
+        "waits": "Bragnan venter på {name}",
+        "failed": "Denne anmodning mislykkedes.",
+        "cancelled": "Denne anmodning blev stoppet."
+      },
+      "audience": {
+        "who": "Hvem læser det?",
+        "me": "Kun mig",
+        "meAbout": "Bragnan kender dig: din hukommelse, din kalender, dine e-mails. Ingen andre læser den.",
+        "space": "Alle i {name}",
+        "spaceAbout": "Alle medlemmer læser din besked og svaret. Bragnan bruger kun det, rummet deler, intet af dit."
+      },
+      "automations": {
+        "list": "Automatiseringer i dette rum",
+        "none": "Ingen automatisering svarer i dette rum endnu",
+        "about": "Hvad Bragnan gør her af sig selv, på et tidspunkt eller når noget sker. Alle i rummet læser dens svar og bliver underrettet om dem. Du kan slå det fra for dig selv, automatisering for automatisering.",
+        "make": "Ny automatisering til dette rum",
+        "of": "lavet af {name}",
+        "yours": "lavet af dig",
+        "onEvent": "Når noget sker",
+        "answers": "Dens svar",
+        "change": "Ændr",
+        "pause": "Pause",
+        "pausedInfo": "Den svarer ikke, før {name} tænder for den igen.",
+        "badge": "Besvaret af en automatisering",
+        "by": "{automation}, lavet af {name}",
+        "told": "Underretter mig",
+        "notTold": "Underretter mig ikke"
+      },
+      "views": {
+        "conversations": "Samtaler",
+        "automations": "Automatiseringer",
+        "settings": "Indstillinger for rummet"
+      },
+      "paused": "Sat på pause",
+      "nextRun": "Næste: {when}",
+      "sure": {
+        "title": "Slet “{name}” for alle?",
+        "what": "Det, alle skrev i den, og det, Bragnan svarede, slettes for altid. De filer, opgaver og tabeller, der blev lavet, bliver i rummet.",
+        "do": "Slet"
+      },
+      "surePause": {
+        "title": "Sæt “{name}” på pause?",
+        "what": "Den svarer ikke længere i dette rum. {who} får besked og er den eneste, der kan tænde den igen.",
+        "do": "Sæt på pause"
+      },
+      "toldInfo": "Kun for dig. Når den er til, får du en notifikation, hver gang denne automatisering har noget at sige, efter dine notifikationsindstillinger. Når den er fra, får de andre stadig besked, og du kan læse dens svar her.",
+      "save": "Gem",
+      "cancel": "Annuller"
     },
     "tables": {
       "title": "Tabeller",
@@ -32278,6 +33061,9 @@
         },
         "page": {
           "shared": "En side delt med deg"
+        },
+        "space": {
+          "answered": "Svar i et delt område"
         }
       },
       "places": {
@@ -32952,6 +33738,10 @@
           "name": "Å legge en side på nettet",
           "about": "En side noen har satt opp får en adresse som hvem som helst kan åpne uten konto, bak et passord hvis eieren vil ha ett, og til den dagen eieren velger. Besøkende ser ordene, tabellene, bildene, klokkene og lenkene på den, aldri det personen har, som e-poster eller oppgaver. Det krever en rolle som kan dele via lenke. Å vise en side til personer i denne Bragnan trenger det ikke."
         },
+        "space_threads": {
+          "name": "Samtaler i delte områder",
+          "about": "Medlemmene i et delt område skriver til Bragnan i samme samtale, og alle leser det den svarer. Den bruker da filene, oppgavene og tabellene i området, aldri hukommelsen, e-postene eller kalenderen til noen. Hver forespørsel teller i grensene for den som spør."
+        },
         "group_spaces": {
           "name": "Delte områder i grupper",
           "about": "En gruppe i en chatteapp kan knyttes til et delt område av en av eierne eller administratorene. Medlemmene av det området får da svar der når de nevner assistenten, med filene og oppgavene til det området og ingenting annet. Alle i gruppen leser svarene, også de som ikke er i området."
@@ -33345,11 +34135,13 @@
       "hint": "Bragnan fortsetter av seg selv til det er nådd, høyst 10 runder. Hver runde koster som en forespørsel.",
       "remove": "Svar bare én gang",
       "private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+      "space": "Et mål tilhører én person: det angis ikke i en samtale i et rom.",
       "role": "Rollen din lar ikke Bragnan jobbe av seg selv.",
       "refused": {
         "goal_under_way": "Denne samtalen har allerede et mål i gang.",
         "goals_full": "5 mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
         "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+        "goal_in_a_space": "Et mål tilhører én person: det angis ikke i en samtale i et rom.",
         "contains_secret": "Ser ut som en hemmelighet: lagre den i hvelvet i stedet."
       }
     },
@@ -34201,6 +34993,7 @@
       }
     },
     "pages": {
+      "menu": "Sider",
       "title": "Dine sider",
       "intro": "Dine egne skjermer: sett på hver av dem det du vil se sammen.",
       "open": "Dine sider",
@@ -34940,6 +35733,83 @@
           "do": "Ta av nettet"
         }
       }
+    },
+    "spaces": {
+      "title": "Delte områder",
+      "intro": "I et delt rom skriver flere personer til Bragnan i samme samtale, med filene, oppgavene og tabellene de deler.",
+      "unread": "{count, plural, one {# samtale med noe nytt} other {# samtaler med noe nytt}}",
+      "conversations": "{count, plural, =0 {Ingen samtale ennå} one {# samtale} other {# samtaler}}",
+      "none": {
+        "title": "Du er ikke i noe delt rom ennå",
+        "about": "Opprett ett for familien, teamet eller vennene dine: dere vil dele filer, oppgaver og tabeller, og skrive til Bragnan sammen.",
+        "make": "Opprett et delt rom"
+      },
+      "empty": {
+        "title": "Ingenting er sagt her ennå",
+        "about": "Skriv ovenfor: alle i dette rommet leser meldingen din og svaret, og kan fortsette med det."
+      },
+      "onlyRead": "Du kan lese samtalene i dette rommet. Eierne kan la deg skrive i dem.",
+      "new": "noe nytt",
+      "you": "Du",
+      "older": "Vis det som ble sagt før",
+      "rename": "Gi samtalen nytt navn",
+      "delete": "Slett samtalen",
+      "name": "Navn",
+      "nameAbout": "Alle i rommet ser det.",
+      "told": {
+        "on": "Du blir varslet",
+        "off": "Varsle meg"
+      },
+      "state": {
+        "works": "Bragnan jobber med det",
+        "waits": "Bragnan venter på {name}",
+        "failed": "Denne forespørselen mislyktes.",
+        "cancelled": "Denne forespørselen ble stoppet."
+      },
+      "audience": {
+        "who": "Hvem leser det?",
+        "me": "Bare jeg",
+        "meAbout": "Bragnan kjenner deg: minnet ditt, kalenderen din, e-postene dine. Ingen andre leser det.",
+        "space": "Alle i {name}",
+        "spaceAbout": "Alle medlemmene leser meldingen din og svaret. Bragnan bruker bare det rommet deler, ingenting av ditt."
+      },
+      "automations": {
+        "list": "Automatiseringer i dette rommet",
+        "none": "Ingen automatisering svarer i dette rommet ennå",
+        "about": "Det Bragnan gjør her av seg selv, på et tidspunkt eller når noe skjer. Alle i rommet leser svarene og blir varslet om dem. Du kan slå det av for deg selv, automatisering for automatisering.",
+        "make": "Ny automatisering for dette rommet",
+        "of": "laget av {name}",
+        "yours": "laget av deg",
+        "onEvent": "Når noe skjer",
+        "answers": "Svarene",
+        "change": "Endre",
+        "pause": "Pause",
+        "pausedInfo": "Den svarer ikke før {name} slår den på igjen.",
+        "badge": "Besvart av en automatisering",
+        "by": "{automation}, laget av {name}",
+        "told": "Varsler meg",
+        "notTold": "Varsler meg ikke"
+      },
+      "views": {
+        "conversations": "Samtaler",
+        "automations": "Automatiseringer",
+        "settings": "Innstillinger for rommet"
+      },
+      "paused": "Pauset",
+      "nextRun": "Neste: {when}",
+      "sure": {
+        "title": "Slette «{name}» for alle?",
+        "what": "Det alle skrev i den, og det Bragnan svarte, slettes for godt. Filene, oppgavene og tabellene som ble laget, blir i området.",
+        "do": "Slett"
+      },
+      "surePause": {
+        "title": "Sette «{name}» på pause?",
+        "what": "Den svarer ikke lenger i dette området. {who} får beskjed, og er den eneste som kan slå den på igjen.",
+        "do": "Pause"
+      },
+      "toldInfo": "Bare for deg. Når den er på, får du et varsel hver gang denne automatiseringen har noe å si, etter innstillingene for varsler. Når den er av, får de andre fortsatt beskjed, og du kan lese svarene her.",
+      "save": "Lagre",
+      "cancel": "Avbryt"
     },
     "tables": {
       "title": "Tabeller",
@@ -35790,6 +36660,9 @@
         },
         "page": {
           "shared": "Kanssasi jaettu sivu"
+        },
+        "space": {
+          "answered": "Vastaus jaetussa tilassa"
         }
       },
       "places": {
@@ -36464,6 +37337,10 @@
           "name": "Sivun laittaminen verkkoon",
           "about": "Sivu, jonka joku on järjestänyt, saa osoitteen, jonka kuka tahansa voi avata ilman tiliä, salasanan takana jos omistaja haluaa, ja valitsemaansa päivään asti. Vierailijat näkevät sivulla olevat sanat, taulukot, kuvat, kellot ja linkit, eivät koskaan sitä, mitä henkilöllä on, kuten sähköposteja tai tehtäviä. Se vaatii roolin, joka saa jakaa linkillä. Sivun näyttäminen tämän Bragnanin jäsenille ei vaadi sitä."
         },
+        "space_threads": {
+          "name": "Keskustelut jaetuissa tiloissa",
+          "about": "Jaetun tilan jäsenet kirjoittavat Bragnanille samassa keskustelussa, ja kaikki lukevat sen vastaukset. Se toimii silloin tilan tiedostoilla, tehtävillä ja taulukoilla, ei koskaan kenenkään muistilla, sähköposteilla tai kalenterilla. Jokainen pyyntö lasketaan sen pyytäjän rajoihin."
+        },
         "group_spaces": {
           "name": "Jaetut tilat ryhmissä",
           "about": "Keskustelusovelluksen ryhmä voidaan yhdistää jaettuun tilaan sen omistajan tai ylläpitäjän toimesta. Kyseisen tilan jäsenille vastataan siellä, kun he mainitsevat avustajan, käyttäen tilan tiedostoja ja tehtäviä eikä mitään muuta. Kaikki ryhmässä lukevat vastaukset, myös ne, jotka eivät ole tilassa."
@@ -36857,11 +37734,13 @@
       "hint": "Bragnan jatkaa itsenäisesti, kunnes se on saavutettu, enintään 10 kierrosta. Jokainen kierros maksaa saman kuin pyyntö.",
       "remove": "Vastaa vain kerran",
       "private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+      "space": "Tavoite kuuluu yhdelle henkilölle: sitä ei anneta tilan keskustelussa.",
       "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti.",
       "refused": {
         "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
         "goals_full": "5 tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
         "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+        "goal_in_a_space": "Tavoite kuuluu yhdelle henkilölle: sitä ei anneta tilan keskustelussa.",
         "contains_secret": "Näyttää salaisuudelta: tallenna se sen sijaan holviin."
       }
     },
@@ -37713,6 +38592,7 @@
       }
     },
     "pages": {
+      "menu": "Sivut",
       "title": "Sivusi",
       "intro": "Omat näkymät: laita kullekin se, mitä haluat nähdä yhdessä.",
       "open": "Sivusi",
@@ -38452,6 +39332,83 @@
           "do": "Poista verkosta"
         }
       }
+    },
+    "spaces": {
+      "title": "Jaetut tilat",
+      "intro": "Jaetussa tilassa useat ihmiset kirjoittavat Bragnanille samassa keskustelussa, jakamiensa tiedostojen, tehtävien ja taulukoiden kanssa.",
+      "unread": "{count, plural, one {# keskustelu, jossa on jotain uutta} other {# keskustelua, joissa on jotain uutta}}",
+      "conversations": "{count, plural, =0 {Ei vielä keskusteluja} one {# keskustelu} other {# keskustelua}}",
+      "none": {
+        "title": "Et ole vielä missään jaetussa tilassa",
+        "about": "Luo sellainen perheellesi, tiimillesi tai ystävillesi: jaat tiedostoja, tehtäviä ja taulukoita ja kirjoitat Bragnanille yhdessä.",
+        "make": "Luo jaettu tila"
+      },
+      "empty": {
+        "title": "Täällä ei ole vielä sanottu mitään",
+        "about": "Kirjoita yllä: kaikki tässä tilassa lukevat viestisi ja vastauksen ja voivat jatkaa siitä."
+      },
+      "onlyRead": "Voit lukea tämän tilan keskusteluja. Sen omistajat voivat antaa sinun kirjoittaa niihin.",
+      "new": "jotain uutta",
+      "you": "Sinä",
+      "older": "Näytä aiemmin sanottu",
+      "rename": "Nimeä keskustelu uudelleen",
+      "delete": "Poista keskustelu",
+      "name": "Nimi",
+      "nameAbout": "Kaikki tilassa näkevät sen.",
+      "told": {
+        "on": "Sinulle kerrotaan",
+        "off": "Kerro minulle"
+      },
+      "state": {
+        "works": "Bragnan työstää sitä",
+        "waits": "Bragnan odottaa käyttäjää {name}",
+        "failed": "Tämä pyyntö epäonnistui.",
+        "cancelled": "Tämä pyyntö pysäytettiin."
+      },
+      "audience": {
+        "who": "Kuka lukee sen?",
+        "me": "Vain minä",
+        "meAbout": "Bragnan tuntee sinut: muistisi, kalenterisi, sähköpostisi. Kukaan muu ei lue sitä.",
+        "space": "Kaikki tilassa {name}",
+        "spaceAbout": "Kaikki jäsenet lukevat viestisi ja vastauksen. Bragnan käyttää vain sitä, mitä tila jakaa, ei mitään sinun omastasi."
+      },
+      "automations": {
+        "list": "Tämän tilan automaatiot",
+        "none": "Mikään automaatio ei vielä vastaa tässä tilassa",
+        "about": "Mitä Bragnan tekee täällä itsestään, tiettynä aikana tai kun jotain tapahtuu. Kaikki tilassa lukevat sen vastaukset ja saavat niistä tiedon. Voit poistaa sen käytöstä itseltäsi automaatio kerrallaan.",
+        "make": "Uusi automaatio tälle tilalle",
+        "of": "tekijä: {name}",
+        "yours": "sinun tekemäsi",
+        "onEvent": "Kun jotain tapahtuu",
+        "answers": "Sen vastaukset",
+        "change": "Muuta",
+        "pause": "Keskeytä",
+        "pausedInfo": "Se ei vastaa ennen kuin {name} kytkee sen uudelleen päälle.",
+        "badge": "Automaation vastaama",
+        "by": "{automation}, tekijä: {name}",
+        "told": "Kertoo minulle",
+        "notTold": "Ei kerro minulle"
+      },
+      "views": {
+        "conversations": "Keskustelut",
+        "automations": "Automaatiot",
+        "settings": "Tilan asetukset"
+      },
+      "paused": "Keskeytetty",
+      "nextRun": "Seuraava: {when}",
+      "sure": {
+        "title": "Poistetaanko ”{name}” kaikilta?",
+        "what": "Kaikki siihen kirjoitettu ja Bragnanin vastaukset poistetaan pysyvästi. Tilaan tehdyt tiedostot, tehtävät ja taulukot jäävät tilaan.",
+        "do": "Poista"
+      },
+      "surePause": {
+        "title": "Keskeytetäänkö ”{name}”?",
+        "what": "Se ei enää vastaa tässä tilassa. {who} saa tiedon, ja vain hän voi kytkeä sen uudelleen päälle.",
+        "do": "Keskeytä"
+      },
+      "toldInfo": "Vain sinulle. Kun se on päällä, saat ilmoituksen aina, kun tällä automaatiolla on jotain sanottavaa, ilmoitusasetustesi mukaisesti. Kun se on poistettu käytöstä, muille ilmoitetaan edelleen, ja voit lukea sen vastaukset täällä.",
+      "save": "Tallenna",
+      "cancel": "Peruuta"
     },
     "tables": {
       "title": "Taulukot",
@@ -39302,6 +40259,9 @@
         },
         "page": {
           "shared": "与您共享的页面"
+        },
+        "space": {
+          "answered": "共享空间中的回答"
         }
       },
       "places": {
@@ -39976,6 +40936,10 @@
           "name": "将页面发布到网上",
           "about": "某人编排的页面会获得一个任何人都无需账户即可打开的地址，如果页面所有者需要，还可以设置密码保护，并持续到其选定的日期。访客只能看到页面上的文字、表格、图片、时钟和链接，绝不会看到该人拥有的内容，例如电子邮件或任务。这需要拥有可通过链接共享的角色。向此 Bragnan 中的人员展示页面则不需要此功能。"
         },
+        "space_threads": {
+          "name": "共享空间中的对话",
+          "about": "共享空间的成员在同一对话中向 Bragnan 发送消息，所有人都能阅读它的回答。它随后会使用该空间的文件、任务和表格，但绝不会使用任何人的记忆、电子邮件或日历。每个请求都计入提问者的限额。"
+        },
         "group_spaces": {
           "name": "群组中的共享空间",
           "about": "聊天应用的群组可以由其所有者或管理员关联到共享空间。该空间的成员在提及助手时会得到回复，并包含该空间的文件和任务，不包含其他内容。群组中的每个人都能看到回复，包括不在该空间中的人。"
@@ -40369,11 +41333,13 @@
       "hint": "Bragnan 会自动继续，直到目标达成，最多 10 轮。每一轮的费用相当于一次请求。",
       "remove": "只回答一次",
       "private": "私密对话没有目标：其中的内容不会保留。",
+      "space": "目标属于个人：不能在空间的对话中设定。",
       "role": "您的角色不允许 Bragnan 自动工作。",
       "refused": {
         "goal_under_way": "此对话已有一个正在进行的目标。",
         "goals_full": "已有 5 个目标正在进行中。请等待其中一个结束，或放弃一个。",
         "goal_private": "私密对话没有目标：其中的内容不会保留。",
+        "goal_in_a_space": "目标属于个人：不能在空间的对话中设定。",
         "contains_secret": "看起来像机密：请将其存储在保险库中。"
       }
     },
@@ -41225,6 +42191,7 @@
       }
     },
     "pages": {
+      "menu": "页面",
       "title": "您的页面",
       "intro": "属于您自己的屏幕：在每个屏幕上放置您想一起查看的内容。",
       "open": "您的页面",
@@ -41964,6 +42931,83 @@
           "do": "从网上撤下"
         }
       }
+    },
+    "spaces": {
+      "title": "共享空间",
+      "intro": "在共享空间中，多个人可以在同一个对话中给 Bragnan 发消息，并使用他们共享的文件、任务和表格。",
+      "unread": "{count, plural, one {# 个有新内容的对话} other {# 个有新内容的对话}}",
+      "conversations": "{count, plural, =0 {还没有对话} one {# 个对话} other {# 个对话}}",
+      "none": {
+        "title": "您还没有加入任何共享空间",
+        "about": "为您的家人、团队或朋友创建一个：您将共享文件、任务和表格，并一起给 Bragnan 发消息。",
+        "make": "创建共享空间"
+      },
+      "empty": {
+        "title": "这里还没有人说过话",
+        "about": "在上方发消息：这个空间里的每个人都会读到您的消息和回答，并可以继续对话。"
+      },
+      "onlyRead": "您可以阅读这个空间的对话。空间的所有者可以允许您在其中发消息。",
+      "new": "新内容",
+      "you": "您",
+      "older": "显示之前说过的内容",
+      "rename": "重命名对话",
+      "delete": "删除对话",
+      "name": "名称",
+      "nameAbout": "空间里的每个人都能看到。",
+      "told": {
+        "on": "您会收到通知",
+        "off": "通知我"
+      },
+      "state": {
+        "works": "Bragnan 正在处理",
+        "waits": "Bragnan 正在等待 {name}",
+        "failed": "此请求失败。",
+        "cancelled": "此请求已停止。"
+      },
+      "audience": {
+        "who": "谁可以阅读？",
+        "me": "只有我",
+        "meAbout": "Bragnan 了解您：您的记忆、日历、电子邮件。没有其他人会阅读。",
+        "space": "{name} 中的所有人",
+        "spaceAbout": "所有成员都会读到您的消息和回答。Bragnan 只使用空间共享的内容，不使用您的任何内容。"
+      },
+      "automations": {
+        "list": "此空间的自动化",
+        "none": "还没有自动化回复此空间",
+        "about": "Bragnan 在这里自行执行的操作，可在特定时间或当某事发生时触发。空间里的每个人都会读到其回答并收到通知。您可以针对每个自动化，单独为自己关闭此功能。",
+        "make": "为此空间新建自动化",
+        "of": "由 {name} 创建",
+        "yours": "由您创建",
+        "onEvent": "当某事发生时",
+        "answers": "其回答",
+        "change": "更改",
+        "pause": "暂停",
+        "pausedInfo": "在 {name} 重新开启之前，它不会回答。",
+        "badge": "由自动化回答",
+        "by": "{automation}，由 {name} 创建",
+        "told": "通知我",
+        "notTold": "不通知我"
+      },
+      "views": {
+        "conversations": "对话",
+        "automations": "自动化",
+        "settings": "空间设置"
+      },
+      "paused": "已暂停",
+      "nextRun": "下次运行：{when}",
+      "sure": {
+        "title": "为所有人删除“{name}”？",
+        "what": "其中所有人写的内容以及 Bragnan 的回答将被永久删除。已创建的文件、任务和表格将保留在空间中。",
+        "do": "删除"
+      },
+      "surePause": {
+        "title": "暂停“{name}”？",
+        "what": "它将不再在此空间中回答。{who} 会收到通知，并且只有该人员可以重新开启它。",
+        "do": "暂停"
+      },
+      "toldInfo": "仅限您本人。开启后，每当此自动化有内容要说时，您都会根据您的通知设置收到通知。关闭后，其他人仍会收到通知，您可以在此处阅读其回答。",
+      "save": "保存",
+      "cancel": "取消"
     },
     "tables": {
       "title": "表格",
@@ -42814,6 +43858,9 @@
         },
         "page": {
           "shared": "あなたと共有されたページ"
+        },
+        "space": {
+          "answered": "共有スペースでの回答"
         }
       },
       "places": {
@@ -43488,6 +44535,10 @@
           "name": "ページをウェブに公開する",
           "about": "誰かが作成したページに、アカウントなしで誰でも開けるアドレスが付与されます。所有者が望めばパスワードを設定でき、指定した日まで公開できます。訪問者にはページ上の文章、表、画像、時計、リンクが表示されますが、メールやタスクなどその人のデータは表示されません。リンクで共有できるロールが必要です。このBragnanの人にページを表示するだけなら必要ありません。"
         },
+        "space_threads": {
+          "name": "共有スペースでの会話",
+          "about": "共有スペースのメンバーが同じ会話でBragnanに書き込み、全員がその回答を読みます。Bragnanはスペースのファイル、タスク、表を使って動作し、誰の記憶、メール、カレンダーも使いません。各リクエストはリクエストした人の上限にカウントされます。"
+        },
         "group_spaces": {
           "name": "グループ内の共有スペース",
           "about": "チャットアプリのグループは、そのオーナーまたは管理者の一人によって共有スペースに紐付けることができます。そのスペースのメンバーは、アシスタントに言及すると、そのスペースのファイルとタスクのみを使用して回答を受け取ります。グループ内の全員が回答を読むことができ、スペースにいない人も含まれます。"
@@ -43881,11 +44932,13 @@
       "hint": "達成するまで Bragnan が自動で続けます（最大 10 ターン）。各ターンの費用はリクエスト 1 回分です。",
       "remove": "一度だけ回答",
       "private": "プライベートな会話には目標を設定できません。内容は何も保存されません。",
+      "space": "目標は個人のものです。スペースの会話の中で設定されるものではありません。",
       "role": "あなたのロールでは、Bragnan が自動的に作業することが許可されていません。",
       "refused": {
         "goal_under_way": "この会話では、すでに目標が進行中です。",
         "goals_full": "5 個の目標が既に進行中です。いずれかの目標が終了するのを待つか、中止してください。",
         "goal_private": "プライベートな会話には目標を設定できません。内容は何も保存されません。",
+        "goal_in_a_space": "目標は個人のものです。スペースの会話の中で設定されるものではありません。",
         "contains_secret": "秘密のように見えます。代わりに保管庫に保存してください。"
       }
     },
@@ -44737,6 +45790,7 @@
       }
     },
     "pages": {
+      "menu": "ページ",
       "title": "あなたのページ",
       "intro": "自分だけの画面：一緒に見たいものをそれぞれに配置できます。",
       "open": "あなたのページ",
@@ -45476,6 +46530,83 @@
           "do": "ウェブから外す"
         }
       }
+    },
+    "spaces": {
+      "title": "共有スペース",
+      "intro": "共有スペースでは、複数の人が同じ会話でBragnanに書き込み、共有しているファイル、タスク、テーブルを使います。",
+      "unread": "{count, plural, one {新着のある会話#件} other {新着のある会話#件}}",
+      "conversations": "{count, plural, =0 {まだ会話はありません} one {会話#件} other {会話#件}}",
+      "none": {
+        "title": "まだ共有スペースに参加していません",
+        "about": "家族、チーム、友人のために作成しましょう。ファイル、タスク、テーブルを共有し、Bragnanに一緒に書き込めます。",
+        "make": "共有スペースを作成"
+      },
+      "empty": {
+        "title": "ここではまだ何も言われていません",
+        "about": "上に書き込んでください。このスペースの全員があなたのメッセージと回答を読み、続けることができます。"
+      },
+      "onlyRead": "このスペースの会話を読むことができます。オーナーがあなたに書き込みを許可できます。",
+      "new": "新着",
+      "you": "あなた",
+      "older": "以前の発言を表示",
+      "rename": "会話の名前を変更",
+      "delete": "会話を削除",
+      "name": "名前",
+      "nameAbout": "スペースの全員に表示されます。",
+      "told": {
+        "on": "通知あり",
+        "off": "通知する"
+      },
+      "state": {
+        "works": "Bragnanが処理中です",
+        "waits": "Bragnanが{name}を待っています",
+        "failed": "このリクエストは失敗しました。",
+        "cancelled": "このリクエストは停止されました。"
+      },
+      "audience": {
+        "who": "誰が読みますか？",
+        "me": "自分のみ",
+        "meAbout": "Bragnanはあなたのことを知っています：あなたの記憶、カレンダー、メール。他の誰も読みません。",
+        "space": "{name}の全員",
+        "spaceAbout": "すべてのメンバーがあなたのメッセージと回答を読みます。Bragnanはスペースが共有するものだけを使い、あなたのものは使いません。"
+      },
+      "automations": {
+        "list": "このスペースの自動化",
+        "none": "このスペースに応答する自動化はまだありません",
+        "about": "Bragnanがここで時間やイベントに応じて自動的に行うことです。スペースの全員がその回答を読み、通知を受けます。自動化ごとに自分への通知をオフにできます。",
+        "make": "このスペースの新しい自動化",
+        "of": "{name}が作成",
+        "yours": "あなたが作成",
+        "onEvent": "何かが起きたとき",
+        "answers": "その回答",
+        "change": "変更",
+        "pause": "一時停止",
+        "pausedInfo": "{name}が再びオンにするまで応答しません。",
+        "badge": "自動化による回答",
+        "by": "{automation}、{name}が作成",
+        "told": "通知する",
+        "notTold": "通知しない"
+      },
+      "views": {
+        "conversations": "会話",
+        "automations": "自動化",
+        "settings": "スペースの設定"
+      },
+      "paused": "一時停止中",
+      "nextRun": "次回：{when}",
+      "sure": {
+        "title": "「{name}」を全員から削除しますか？",
+        "what": "全員が書いた内容とBragnanの回答は完全に削除されます。作成されたファイル、タスク、表はスペースに残ります。",
+        "do": "削除"
+      },
+      "surePause": {
+        "title": "「{name}」を一時停止しますか？",
+        "what": "このスペースでは回答しなくなります。{who}に通知され、再びオンにできるのは{who}だけです。",
+        "do": "一時停止"
+      },
+      "toldInfo": "あなただけに適用されます。オンにすると、この自動化が何か伝えるたびに、通知設定に従って通知が届きます。オフにしても他の人には引き続き通知され、あなたはここでその回答を読めます。",
+      "save": "保存",
+      "cancel": "キャンセル"
     },
     "tables": {
       "title": "テーブル",
@@ -46326,6 +47457,9 @@
         },
         "page": {
           "shared": "나와 공유된 페이지"
+        },
+        "space": {
+          "answered": "공유 공간에서의 답변"
         }
       },
       "places": {
@@ -47000,6 +48134,10 @@
           "name": "웹에 페이지 게시",
           "about": "누군가 구성한 페이지에 계정 없이 누구나 열 수 있는 주소가 부여되며, 소유자가 원하면 비밀번호를 걸 수 있고, 소유자가 정한 날까지 유지됩니다. 방문자는 페이지의 글, 표, 그림, 시계, 링크를 보지만 이메일이나 작업처럼 개인이 가진 것은 절대 보지 못합니다. 링크로 공유할 수 있는 역할이 필요합니다. 이 Bragnan의 사람들에게 페이지를 보여주는 데는 필요하지 않습니다."
         },
+        "space_threads": {
+          "name": "공유 공간의 대화",
+          "about": "공유 공간의 구성원이 같은 대화에서 Bragnan에게 글을 쓰고, 모두가 그 답변을 읽습니다. Bragnan은 공간의 파일, 작업, 표만 활용하며, 누구의 기억, 이메일, 캘린더도 사용하지 않습니다. 각 요청은 요청한 사람의 한도에 포함됩니다."
+        },
         "group_spaces": {
           "name": "그룹 내 공유 공간",
           "about": "채팅 앱의 그룹은 소유자나 관리자가 공유 공간에 연결할 수 있습니다. 해당 공간의 구성원이 어시스턴트를 언급하면, 그 공간의 파일과 작업만을 사용하여 응답을 받습니다. 그룹의 모든 사람이 응답을 읽을 수 있으며, 공간에 속하지 않은 사람도 포함됩니다."
@@ -47393,11 +48531,13 @@
       "hint": "목표에 도달할 때까지 Bragnan이 스스로 계속합니다(최대 10차례). 매 차례마다 요청 한 번만큼의 비용이 듭니다.",
       "remove": "한 번만 답변",
       "private": "비공개 대화에는 목표를 둘 수 없습니다. 아무것도 보관되지 않습니다.",
+      "space": "목표는 한 사람의 것이므로 스페이스 대화에서는 주어지지 않습니다.",
       "role": "당신의 역할로는 Bragnan이 스스로 작업할 수 없습니다.",
       "refused": {
         "goal_under_way": "이 대화에는 이미 진행 중인 목표가 있습니다.",
         "goals_full": "5개의 목표가 이미 진행 중입니다. 하나가 끝날 때까지 기다리거나, 하나를 포기하세요.",
         "goal_private": "비공개 대화에는 목표를 둘 수 없습니다. 아무것도 보관되지 않습니다.",
+        "goal_in_a_space": "목표는 한 사람의 것이므로 스페이스 대화에서는 주어지지 않습니다.",
         "contains_secret": "비밀처럼 보입니다: 대신 보관함에 저장하세요."
       }
     },
@@ -48249,6 +49389,7 @@
       }
     },
     "pages": {
+      "menu": "페이지",
       "title": "내 페이지",
       "intro": "나만의 화면: 함께 보고 싶은 항목을 각 화면에 배치하세요.",
       "open": "내 페이지",
@@ -48988,6 +50129,83 @@
           "do": "웹에서 내리기"
         }
       }
+    },
+    "spaces": {
+      "title": "공유 공간",
+      "intro": "공유 공간에서는 여러 사람이 같은 대화에서 Bragnan에게 글을 쓰며, 공유하는 파일, 작업, 표를 함께 사용합니다.",
+      "unread": "{count, plural, one {새로운 내용이 있는 대화 #개} other {새로운 내용이 있는 대화 #개}}",
+      "conversations": "{count, plural, =0 {아직 대화가 없습니다} one {대화 #개} other {대화 #개}}",
+      "none": {
+        "title": "아직 어떤 공유 공간에도 속해 있지 않습니다",
+        "about": "가족, 팀 또는 친구를 위해 하나 만드세요. 파일, 작업, 표를 공유하고 Bragnan에게 함께 글을 쓸 수 있습니다.",
+        "make": "공유 공간 만들기"
+      },
+      "empty": {
+        "title": "아직 여기에는 아무 말도 없었습니다",
+        "about": "위에 글을 쓰세요. 이 공간의 모든 사람이 당신의 메시지와 답변을 읽고 이어서 진행할 수 있습니다."
+      },
+      "onlyRead": "이 공간의 대화를 읽을 수 있습니다. 소유자가 대화에 글을 쓸 수 있도록 허용할 수 있습니다.",
+      "new": "새로운 내용",
+      "you": "나",
+      "older": "이전에 나눈 말 보기",
+      "rename": "대화 이름 바꾸기",
+      "delete": "대화 삭제",
+      "name": "이름",
+      "nameAbout": "공간의 모든 사람이 볼 수 있습니다.",
+      "told": {
+        "on": "알림 받음",
+        "off": "알려 주세요"
+      },
+      "state": {
+        "works": "Bragnan이 작업 중입니다",
+        "waits": "Bragnan이 {name}을(를) 기다리는 중입니다",
+        "failed": "이 요청이 실패했습니다.",
+        "cancelled": "이 요청이 중지되었습니다."
+      },
+      "audience": {
+        "who": "누가 읽나요?",
+        "me": "나만",
+        "meAbout": "Bragnan은 당신을 알고 있습니다: 당신의 기억, 캘린더, 이메일. 다른 사람은 읽지 않습니다.",
+        "space": "{name}의 모든 사람",
+        "spaceAbout": "모든 구성원이 당신의 메시지와 답변을 읽습니다. Bragnan은 공간이 공유하는 것만 사용하며, 당신의 것은 사용하지 않습니다."
+      },
+      "automations": {
+        "list": "이 공간의 자동화",
+        "none": "아직 이 공간에 응답하는 자동화가 없습니다",
+        "about": "Bragnan이 여기서 스스로 하는 일, 특정 시간에 또는 어떤 일이 일어났을 때. 공간의 모든 사람이 그 답변을 읽고 알림을 받습니다. 자동화별로 본인은 알림을 끌 수 있습니다.",
+        "make": "이 공간을 위한 새 자동화",
+        "of": "{name}이(가) 만듦",
+        "yours": "내가 만듦",
+        "onEvent": "어떤 일이 일어났을 때",
+        "answers": "답변",
+        "change": "변경",
+        "pause": "일시 중지",
+        "pausedInfo": "{name}이(가) 다시 켤 때까지 응답하지 않습니다.",
+        "badge": "자동화가 답변함",
+        "by": "{automation}, {name}이(가) 만듦",
+        "told": "나에게 알림",
+        "notTold": "나에게 알리지 않음"
+      },
+      "views": {
+        "conversations": "대화",
+        "automations": "자동화",
+        "settings": "공간 설정"
+      },
+      "paused": "일시 중지됨",
+      "nextRun": "다음: {when}",
+      "sure": {
+        "title": "“{name}”을(를) 모든 사람에게서 삭제할까요?",
+        "what": "모두가 작성한 내용과 Bragnan의 답변이 영구적으로 삭제됩니다. 생성된 파일, 작업, 표는 공간에 남습니다.",
+        "do": "삭제"
+      },
+      "surePause": {
+        "title": "“{name}”을(를) 일시 중지할까요?",
+        "what": "이 공간에서 더 이상 답변하지 않습니다. {who}에게 알려지며, 다시 켤 수 있는 사람은 {who}뿐입니다.",
+        "do": "일시 중지"
+      },
+      "toldInfo": "나만을 위한 설정입니다. 켜져 있으면 이 자동화가 알릴 내용이 있을 때마다 알림 설정에 따라 알림을 받습니다. 꺼져 있어도 다른 사람들은 계속 알림을 받으며, 나는 여기서 답변을 읽을 수 있습니다.",
+      "save": "저장",
+      "cancel": "취소"
     },
     "tables": {
       "title": "테이블",
@@ -49838,6 +51056,9 @@
         },
         "page": {
           "shared": "صفحة مشتركة معك"
+        },
+        "space": {
+          "answered": "رد في مساحة مشتركة"
         }
       },
       "places": {
@@ -50512,6 +51733,10 @@
           "name": "وضع صفحة على الويب",
           "about": "تحصل الصفحة التي رتّبها شخص ما على عنوان يمكن لأي شخص فتحه دون حساب، خلف كلمة مرور إذا أراد مالكها ذلك، وحتى اليوم الذي يختاره. يرى الزوار الكلمات والجداول والصور والساعات والروابط الموجودة عليها، وليس ما يملكه الشخص أبداً، مثل رسائل البريد الإلكتروني أو المهام. يتطلب ذلك دوراً يُسمح له بالمشاركة عبر الرابط. لا يلزم ذلك لعرض صفحة لأفراد هذا Bragnan."
         },
+        "space_threads": {
+          "name": "المحادثات في المساحات المشتركة",
+          "about": "يكتب أعضاء المساحة المشتركة إلى Bragnan في المحادثة نفسها، ويقرأ جميعهم ما يجيب به. ثم يعمل بملفات المساحة ومهامها وجداولها، وليس أبداً بذاكرة أي شخص أو رسائله الإلكترونية أو تقويمه. يُحتسب كل طلب ضمن حدود من يطلبه."
+        },
         "group_spaces": {
           "name": "المساحات المشتركة في المجموعات",
           "about": "يمكن ربط مجموعة من تطبيق الدردشة بمساحة مشتركة من قبل أحد مالكيها أو مشرفيها. يتم بعد ذلك الرد على أعضاء تلك المساحة عندما يذكرون المساعد، مع ملفات ومهام تلك المساحة فقط. يقرأ الجميع في المجموعة الردود، حتى أولئك غير الموجودين في المساحة."
@@ -50905,11 +52130,13 @@
       "hint": "يواصل Bragnan العمل بنفسه حتى يتحقق الهدف، في 10 أدوار على الأكثر. يكلّف كل دور مثل طلب.",
       "remove": "الإجابة مرة واحدة فقط",
       "private": "ليس للمحادثة الخاصة هدف: لا يُحفظ منها شيء.",
+      "space": "الهدف يخص شخصًا واحدًا: لا يُعطى في محادثة ضمن مساحة.",
       "role": "دورك لا يسمح لـ Bragnan بالعمل بمفرده.",
       "refused": {
         "goal_under_way": "لهذه المحادثة هدف قيد التنفيذ بالفعل.",
         "goals_full": "هناك 5 أهداف قيد التنفيذ بالفعل. انتظر حتى ينتهي أحدها، أو تخلى عن أحدها.",
         "goal_private": "ليس للمحادثة الخاصة هدف: لا يُحفظ منها شيء.",
+        "goal_in_a_space": "الهدف يخص شخصًا واحدًا: لا يُعطى في محادثة ضمن مساحة.",
         "contains_secret": "يبدو أنه سر: قم بتخزينه في الخزنة بدلاً من ذلك."
       }
     },
@@ -51761,6 +52988,7 @@
       }
     },
     "pages": {
+      "menu": "الصفحات",
       "title": "صفحاتك",
       "intro": "شاشات خاصة بك: ضع على كل منها ما تريد رؤيته معًا.",
       "open": "صفحاتك",
@@ -52500,6 +53728,83 @@
           "do": "إزالة من الويب"
         }
       }
+    },
+    "spaces": {
+      "title": "المساحات المشتركة",
+      "intro": "في مساحة مشتركة، يكتب عدة أشخاص إلى Bragnan في المحادثة نفسها، مع الملفات والمهام والجداول التي يشاركونها.",
+      "unread": "{count, plural, zero {لا محادثات فيها شيء جديد} one {محادثة واحدة فيها شيء جديد} two {محادثتان فيهما شيء جديد} few {# محادثات فيها شيء جديد} many {# محادثة فيها شيء جديد} other {# محادثة فيها شيء جديد}}",
+      "conversations": "{count, plural, =0 {لا توجد محادثات بعد} zero {لا توجد محادثات بعد} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}",
+      "none": {
+        "title": "لست في أي مساحة مشتركة بعد",
+        "about": "أنشئ واحدة لعائلتك أو فريقك أو أصدقائك: ستشاركون الملفات والمهام والجداول، وستكتبون إلى Bragnan معًا.",
+        "make": "إنشاء مساحة مشتركة"
+      },
+      "empty": {
+        "title": "لم يُقل شيء هنا بعد",
+        "about": "اكتب في الأعلى: يقرأ كل من في هذه المساحة رسالتك والرد، ويمكنهم المتابعة منه."
+      },
+      "onlyRead": "يمكنك قراءة محادثات هذه المساحة. يمكن لمالكيها أن يسمحوا لك بالكتابة فيها.",
+      "new": "شيء جديد",
+      "you": "أنت",
+      "older": "عرض ما قيل سابقًا",
+      "rename": "إعادة تسمية المحادثة",
+      "delete": "حذف المحادثة",
+      "name": "الاسم",
+      "nameAbout": "يراه كل من في المساحة.",
+      "told": {
+        "on": "يتم إخبارك",
+        "off": "إخباري"
+      },
+      "state": {
+        "works": "Bragnan يعمل على ذلك",
+        "waits": "Bragnan ينتظر {name}",
+        "failed": "فشل هذا الطلب.",
+        "cancelled": "تم إيقاف هذا الطلب."
+      },
+      "audience": {
+        "who": "من يقرأها؟",
+        "me": "أنا فقط",
+        "meAbout": "Bragnan يعرفك: ذاكرتك، تقويمك، رسائلك الإلكترونية. لا يقرأها أحد غيرك.",
+        "space": "كل من في {name}",
+        "spaceAbout": "يقرأ جميع الأعضاء رسالتك والرد. يستخدم Bragnan فقط ما تشاركه المساحة، ولا شيء من بياناتك."
+      },
+      "automations": {
+        "list": "أتمتة هذه المساحة",
+        "none": "لا توجد أتمتة ترد على هذه المساحة بعد",
+        "about": "ما يفعله Bragnan هنا من تلقاء نفسه، في وقت معين أو عند حدوث شيء ما. يقرأ كل من في المساحة ردوده ويتم إخبارهم بها. يمكنك إيقاف ذلك لنفسك، أتمتة تلو الأخرى.",
+        "make": "أتمتة جديدة لهذه المساحة",
+        "of": "أنشأها {name}",
+        "yours": "أنشأتها أنت",
+        "onEvent": "عند حدوث شيء ما",
+        "answers": "ردودها",
+        "change": "تغيير",
+        "pause": "إيقاف مؤقت",
+        "pausedInfo": "لا ترد حتى يعيد {name} تشغيلها.",
+        "badge": "ردت عليها أتمتة",
+        "by": "{automation}، أنشأها {name}",
+        "told": "يخبرني",
+        "notTold": "لا يخبرني"
+      },
+      "views": {
+        "conversations": "المحادثات",
+        "automations": "الأتمتة",
+        "settings": "إعدادات المساحة"
+      },
+      "paused": "متوقفة مؤقتًا",
+      "nextRun": "التالي: {when}",
+      "sure": {
+        "title": "حذف “{name}” للجميع؟",
+        "what": "يُحذف نهائياً ما كتبه الجميع فيها وما أجاب به Bragnan. تبقى الملفات والمهام والجداول التي أُنشئت في المساحة.",
+        "do": "حذف"
+      },
+      "surePause": {
+        "title": "إيقاف “{name}” مؤقتاً؟",
+        "what": "لم تعد تجيب في هذه المساحة. يُبلَّغ {who}، وهو الوحيد الذي يمكنه تشغيلها مرة أخرى.",
+        "do": "إيقاف مؤقت"
+      },
+      "toldInfo": "لك وحدك. عندما تكون مفعّلة، تتلقى إشعاراً في كل مرة يكون لهذه الأتمتة شيء تقوله، حسب إعدادات إشعاراتك. عند إيقافها، يظل الآخرون يُبلَّغون، ويمكنك قراءة ردودها هنا.",
+      "save": "حفظ",
+      "cancel": "إلغاء"
     },
     "tables": {
       "title": "الجداول",
@@ -53350,6 +54655,9 @@
         },
         "page": {
           "shared": "आपके साथ साझा किया गया एक पृष्ठ"
+        },
+        "space": {
+          "answered": "साझा स्थान में उत्तर"
         }
       },
       "places": {
@@ -54024,6 +55332,10 @@
           "name": "पृष्ठ को वेब पर रखना",
           "about": "किसी व्यक्ति द्वारा व्यवस्थित किए गए पृष्ठ को एक पता मिलता है जिसे कोई भी बिना खाते के खोल सकता है, यदि उसका मालिक चाहे तो पासवर्ड के पीछे, और उस दिन तक जो वह चुने। आगंतुक उस पर लिखे शब्द, तालिकाएँ, चित्र, घड़ियाँ और लिंक देखते हैं, कभी भी वह नहीं जो व्यक्ति के पास है, जैसे ईमेल या कार्य। इसके लिए ऐसी भूमिका चाहिए जो लिंक द्वारा साझा कर सके। इस Bragnan के लोगों को पृष्ठ दिखाने के लिए इसकी आवश्यकता नहीं है।"
         },
+        "space_threads": {
+          "name": "साझा स्थानों में बातचीत",
+          "about": "साझा स्थान के सदस्य एक ही बातचीत में Bragnan को लिखते हैं, और सभी उसका उत्तर पढ़ते हैं। फिर यह स्थान की फ़ाइलों, कार्यों और तालिकाओं के साथ काम करता है, कभी भी किसी की मेमोरी, ईमेल या कैलेंडर के साथ नहीं। प्रत्येक अनुरोध उस व्यक्ति की सीमाओं में गिना जाता है जो उसे पूछता है।"
+        },
         "group_spaces": {
           "name": "समूहों में साझा स्थान",
           "about": "चैट ऐप के एक समूह को उसके किसी स्वामी या प्रशासक द्वारा किसी साझा स्थान से जोड़ा जा सकता है। उस स्थान के सदस्यों को तब वहाँ उत्तर दिया जाता है जब वे सहायक का उल्लेख करते हैं, उस स्थान की फ़ाइलों और कार्यों के साथ और कुछ नहीं। समूह में सभी उत्तर पढ़ते हैं, वे भी जो स्थान में नहीं हैं।"
@@ -54417,11 +55729,13 @@
       "hint": "लक्ष्य हासिल होने तक Bragnan अपने आप काम जारी रखता है, अधिकतम 10 बारियों में। हर बारी की लागत एक अनुरोध जितनी होती है।",
       "remove": "केवल एक बार उत्तर दें",
       "private": "निजी बातचीत का कोई लक्ष्य नहीं होता: उसका कुछ भी नहीं रखा जाता।",
+      "space": "लक्ष्य किसी एक व्यक्ति का होता है: यह किसी स्पेस की बातचीत में तय नहीं किया जाता।",
       "role": "आपकी भूमिका Bragnan को स्वयं काम करने की अनुमति नहीं देती।",
       "refused": {
         "goal_under_way": "इस बातचीत में पहले से एक लक्ष्य चल रहा है।",
         "goals_full": "5 लक्ष्य पहले से चल रहे हैं। किसी एक के समाप्त होने तक प्रतीक्षा करें, या कोई एक छोड़ दें।",
         "goal_private": "निजी बातचीत का कोई लक्ष्य नहीं होता: उसका कुछ भी नहीं रखा जाता।",
+        "goal_in_a_space": "लक्ष्य किसी एक व्यक्ति का होता है: यह किसी स्पेस की बातचीत में तय नहीं किया जाता।",
         "contains_secret": "यह एक गुप्त जानकारी जैसा दिखता है: इसे वॉल्ट में संग्रहीत करें।"
       }
     },
@@ -55273,6 +56587,7 @@
       }
     },
     "pages": {
+      "menu": "पेज",
       "title": "आपके पृष्ठ",
       "intro": "अपनी स्वयं की स्क्रीनें: प्रत्येक पर वह रखें जिसे आप एक साथ देखना चाहते हैं।",
       "open": "आपके पृष्ठ",
@@ -56012,6 +57327,83 @@
           "do": "वेब से हटाएँ"
         }
       }
+    },
+    "spaces": {
+      "title": "साझा स्थान",
+      "intro": "एक साझा स्पेस में, कई लोग एक ही बातचीत में Bragnan को लिखते हैं, उन फ़ाइलों, कार्यों और तालिकाओं के साथ जो वे साझा करते हैं।",
+      "unread": "{count, plural, one {# बातचीत में कुछ नया है} other {# बातचीतों में कुछ नया है}}",
+      "conversations": "{count, plural, =0 {अभी तक कोई बातचीत नहीं} one {# बातचीत} other {# बातचीतें}}",
+      "none": {
+        "title": "आप अभी तक किसी साझा स्पेस में नहीं हैं",
+        "about": "अपने परिवार, अपनी टीम या अपने दोस्तों के लिए एक बनाएँ: आप फ़ाइलें, कार्य और तालिकाएँ साझा करेंगे, और आप मिलकर Bragnan को लिखेंगे।",
+        "make": "एक साझा स्पेस बनाएँ"
+      },
+      "empty": {
+        "title": "यहाँ अभी तक कुछ नहीं कहा गया है",
+        "about": "ऊपर लिखें: इस स्पेस में हर कोई आपका संदेश और उत्तर पढ़ता है, और उसे आगे बढ़ा सकता है।"
+      },
+      "onlyRead": "आप इस स्पेस की बातचीतें पढ़ सकते हैं। इसके मालिक आपको उनमें लिखने की अनुमति दे सकते हैं।",
+      "new": "कुछ नया",
+      "you": "आप",
+      "older": "पहले क्या कहा गया था दिखाएँ",
+      "rename": "बातचीत का नाम बदलें",
+      "delete": "बातचीत हटाएँ",
+      "name": "नाम",
+      "nameAbout": "स्पेस में हर कोई इसे देखता है।",
+      "told": {
+        "on": "आपको बताया जाता है",
+        "off": "मुझे बताएँ"
+      },
+      "state": {
+        "works": "Bragnan इस पर काम कर रहा है",
+        "waits": "Bragnan {name} का इंतज़ार कर रहा है",
+        "failed": "यह अनुरोध विफल रहा।",
+        "cancelled": "यह अनुरोध रोक दिया गया।"
+      },
+      "audience": {
+        "who": "इसे कौन पढ़ता है?",
+        "me": "केवल मैं",
+        "meAbout": "Bragnan आपको जानता है: आपकी मेमोरी, आपका कैलेंडर, आपके ईमेल। इसे कोई और नहीं पढ़ता।",
+        "space": "{name} में हर कोई",
+        "spaceAbout": "सभी सदस्य आपका संदेश और उत्तर पढ़ते हैं। Bragnan केवल वही उपयोग करता है जो स्पेस साझा करता है, आपका कुछ भी नहीं।"
+      },
+      "automations": {
+        "list": "इस स्पेस के ऑटोमेशन",
+        "none": "अभी तक कोई ऑटोमेशन इस स्पेस में उत्तर नहीं देता",
+        "about": "Bragnan यहाँ अपने आप क्या करता है, किसी समय पर या जब कुछ होता है। स्पेस में हर कोई इसके उत्तर पढ़ता है और उनके बारे में बताया जाता है। आप अपने लिए इसे हर ऑटोमेशन के लिए अलग-अलग बंद कर सकते हैं।",
+        "make": "इस स्पेस के लिए नया ऑटोमेशन",
+        "of": "{name} द्वारा बनाया गया",
+        "yours": "आपके द्वारा बनाया गया",
+        "onEvent": "जब कुछ होता है",
+        "answers": "इसके उत्तर",
+        "change": "बदलें",
+        "pause": "रोकें",
+        "pausedInfo": "जब तक {name} इसे फिर से चालू नहीं करता, यह उत्तर नहीं देता।",
+        "badge": "एक ऑटोमेशन द्वारा उत्तर दिया गया",
+        "by": "{automation}, {name} द्वारा बनाया गया",
+        "told": "मुझे बताता है",
+        "notTold": "मुझे नहीं बताता"
+      },
+      "views": {
+        "conversations": "बातचीतें",
+        "automations": "ऑटोमेशन",
+        "settings": "स्पेस की सेटिंग्स"
+      },
+      "paused": "रोका गया",
+      "nextRun": "अगला: {when}",
+      "sure": {
+        "title": "“{name}” को सभी के लिए हटाएँ?",
+        "what": "इसमें सभी ने जो लिखा और Bragnan ने जो उत्तर दिया, वह हमेशा के लिए हटा दिया जाता है। जो फ़ाइलें, कार्य और तालिकाएँ बनाए गए थे, वे स्थान में रहते हैं।",
+        "do": "हटाएँ"
+      },
+      "surePause": {
+        "title": "“{name}” को रोकें?",
+        "what": "यह अब इस स्थान में उत्तर नहीं देता। {who} को सूचित किया जाता है, और केवल वही इसे फिर से चालू कर सकते हैं।",
+        "do": "रोकें"
+      },
+      "toldInfo": "केवल आपके लिए। जब यह चालू होता है, तो जब भी इस ऑटोमेशन को कुछ कहना होता है, आपको हर बार सूचना मिलती है, जैसा आपकी सूचनाएँ सेट हैं। बंद होने पर, दूसरों को फिर भी सूचित किया जाता है, और आप इसके उत्तर यहाँ पढ़ सकते हैं।",
+      "save": "सहेजें",
+      "cancel": "रद्द करें"
     },
     "tables": {
       "title": "तालिकाएँ",
@@ -56862,6 +58254,9 @@
         },
         "page": {
           "shared": "Sizinlə paylaşılan səhifə"
+        },
+        "space": {
+          "answered": "Paylaşılan məkanda cavab"
         }
       },
       "places": {
@@ -57536,6 +58931,10 @@
           "name": "Səhifəni vebdə yerləşdirmək",
           "about": "Kimsənin hazırladığı səhifə hesab olmadan hər kəsin aça biləcəyi ünvan alır, sahibi istəsə şifrə arxasında olur və seçdikləri günə qədər açıq qalır. Ziyarətçilər onun üzərindəki sözləri, cədvəlləri, şəkilləri, saatları və keçidləri görür, heç vaxt şəxsin nəyə sahib olduğunu, məsələn e-poçtları və ya tapşırıqları görmür. Bunun üçün keçidlə paylaşmağa icazəsi olan rol tələb olunur. Səhifəni bu Bragnan-dakı insanlara göstərmək üçün bu lazım deyil."
         },
+        "space_threads": {
+          "name": "Paylaşılan məkanlarda söhbətlər",
+          "about": "Paylaşılan məkanın üzvləri Bragnana eyni söhbətdə yazır və hamısı onun cavabını oxuyur. O, sonra məkanın faylları, tapşırıqları və cədvəlləri ilə işləyir, heç vaxt heç kimin yaddaşı, e-poçtları və ya təqvimi ilə işləmir. Hər sorğu onu soruşanın limitlərində sayılır."
+        },
         "group_spaces": {
           "name": "Qruplarda paylaşılan məkanlar",
           "about": "Söhbət tətbiqinin qrupu, sahiblərindən və ya administratorlarından biri tərəfindən paylaşılan məkana bağlana bilər. Həmin məkanın üzvlərinə daha sonra köməkçini qeyd etdikdə, həmin məkanın faylları və tapşırıqları ilə, başqa heç nə olmadan cavab verilir. Qrupdakı hər kəs cavabları oxuyur, hətta məkanda olmayanlar da."
@@ -57929,11 +59328,13 @@
       "hint": "Bragnan məqsədə çatana qədər öz-özünə davam edir, ən çoxu 10 növbə. Hər növbə bir sorğu qədər başa gəlir.",
       "remove": "Yalnız bir dəfə cavab ver",
       "private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+      "space": "Məqsəd bir şəxsə aiddir: o, məkanın söhbətində verilmir.",
       "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir.",
       "refused": {
         "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
         "goals_full": "5 məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
         "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+        "goal_in_a_space": "Məqsəd bir şəxsə aiddir: o, məkanın söhbətində verilmir.",
         "contains_secret": "Gizli məlumata bənzəyir: onu əvəzinə seyfdə saxlayın."
       }
     },
@@ -58785,6 +60186,7 @@
       }
     },
     "pages": {
+      "menu": "Səhifələr",
       "title": "Sizin səhifələriniz",
       "intro": "Öz ekranlarınız: hər birinə birlikdə görmək istədiklərinizi qoyun.",
       "open": "Sizin səhifələriniz",
@@ -59524,6 +60926,83 @@
           "do": "Vebdən çıxar"
         }
       }
+    },
+    "spaces": {
+      "title": "Paylaşılan məkanlar",
+      "intro": "Ortaq məkanda bir neçə nəfər eyni söhbətdə Bragnana yazır, paylaşdıqları fayllar, tapşırıqlar və cədvəllərlə.",
+      "unread": "{count, plural, one {# yeni bir şey olan söhbət} other {# yeni bir şey olan söhbət}}",
+      "conversations": "{count, plural, =0 {Hələ söhbət yoxdur} one {# söhbət} other {# söhbət}}",
+      "none": {
+        "title": "Hələ heç bir ortaq məkanda deyilsiniz",
+        "about": "Ailəniz, komandanız və ya dostlarınız üçün birini yaradın: faylları, tapşırıqları və cədvəlləri paylaşacaqsınız və birlikdə Bragnana yazacaqsınız.",
+        "make": "Ortaq məkan yarat"
+      },
+      "empty": {
+        "title": "Burada hələ heç nə deyilməyib",
+        "about": "Yuxarıda yazın: bu məkandakı hər kəs mesajınızı və cavabı oxuyur və onunla davam edə bilər."
+      },
+      "onlyRead": "Bu məkanın söhbətlərini oxuya bilərsiniz. Sahibləri onlarda yazmağınıza icazə verə bilər.",
+      "new": "yeni bir şey",
+      "you": "Siz",
+      "older": "Əvvəl deyilənləri göstər",
+      "rename": "Söhbətin adını dəyiş",
+      "delete": "Söhbəti sil",
+      "name": "Ad",
+      "nameAbout": "Məkandakı hər kəs onu görür.",
+      "told": {
+        "on": "Sizə bildirilir",
+        "off": "Mənə bildirin"
+      },
+      "state": {
+        "works": "Bragnan bunun üzərində işləyir",
+        "waits": "Bragnan {name} gözləyir",
+        "failed": "Bu sorğu uğursuz oldu.",
+        "cancelled": "Bu sorğu dayandırıldı."
+      },
+      "audience": {
+        "who": "Bunu kim oxuyur?",
+        "me": "Yalnız mən",
+        "meAbout": "Bragnan sizi tanıyır: yaddaşınız, təqviminiz, e-poçtlarınız. Başqa heç kim oxumur.",
+        "space": "{name} məkanındakı hər kəs",
+        "spaceAbout": "Bütün üzvlər mesajınızı və cavabı oxuyur. Bragnan yalnız məkanın paylaşdıqlarından istifadə edir, sizinkilərdən heç nə."
+      },
+      "automations": {
+        "list": "Bu məkanın avtomatlaşdırmaları",
+        "none": "Hələ heç bir avtomatlaşdırma bu məkana cavab vermir",
+        "about": "Bragnanın burada özü tərəfindən, müəyyən vaxtda və ya nəsə baş verəndə nə etdiyi. Məkandakı hər kəs onun cavablarını oxuyur və onlardan xəbərdar edilir. Bunu özünüz üçün, hər avtomatlaşdırma üçün ayrıca söndürə bilərsiniz.",
+        "make": "Bu məkan üçün yeni avtomatlaşdırma",
+        "of": "{name} tərəfindən yaradılıb",
+        "yours": "sizin tərəfinizdən yaradılıb",
+        "onEvent": "Nəsə baş verəndə",
+        "answers": "Onun cavabları",
+        "change": "Dəyişdir",
+        "pause": "Fasilə ver",
+        "pausedInfo": "{name} onu yenidən işə salana qədər cavab vermir.",
+        "badge": "Avtomatlaşdırma tərəfindən cavablandırılıb",
+        "by": "{automation}, {name} tərəfindən yaradılıb",
+        "told": "Mənə bildirir",
+        "notTold": "Mənə bildirmir"
+      },
+      "views": {
+        "conversations": "Söhbətlər",
+        "automations": "Avtomatlaşdırmalar",
+        "settings": "Məkanın parametrləri"
+      },
+      "paused": "Dayandırıldı",
+      "nextRun": "Növbəti: {when}",
+      "sure": {
+        "title": "“{name}” söhbətini hamı üçün silirsiniz?",
+        "what": "Hamının orada yazdıqları və Bragnanın cavabları birdəfəlik silinir. Yaradılmış fayllar, tapşırıqlar və cədvəllər məkanda qalır.",
+        "do": "Sil"
+      },
+      "surePause": {
+        "title": "“{name}” avtomatlaşdırmasını fasiləyə salırsınız?",
+        "what": "Artıq bu məkanda cavab vermir. {who} xəbərdar edilir və onu yalnız o yenidən aktivləşdirə bilər.",
+        "do": "Fasilə ver"
+      },
+      "toldInfo": "Yalnız sizin üçün. Aktiv olduqda, bildiriş ayarlarınıza uyğun olaraq bu avtomatlaşdırmanın deyəcəyi bir şey olduqda hər dəfə bildiriş alırsınız. Deaktiv olduqda digərləri yenə xəbərdar edilir və siz onun cavablarını burada oxuya bilərsiniz.",
+      "save": "Saxla",
+      "cancel": "Ləğv et"
     },
     "tables": {
       "title": "Cədvəllər",
@@ -60374,6 +61853,9 @@
         },
         "page": {
           "shared": "Ձեզ հետ կիսված էջ"
+        },
+        "space": {
+          "answered": "Պատասխան ընդհանուր տարածքում"
         }
       },
       "places": {
@@ -61048,6 +62530,10 @@
           "name": "Էջը վեբում տեղադրելը",
           "about": "Ինչ-որ մեկի կազմակերպած էջը ստանում է հասցե, որը ցանկացած ոք կարող է բացել առանց հաշվի, գաղտնաբառի հետևում, եթե սեփականատերը ցանկանա, և մինչև իր ընտրած օրը։ Այցելուները տեսնում են դրա վրա եղած բառերը, աղյուսակները, նկարները, ժամացույցները և հղումները, երբեք՝ թե ինչ ունի անձը, ինչպիսիք են էլ. նամակները կամ առաջադրանքները։ Դրա համար անհրաժեշտ է դեր, որը կարող է կիսվել հղումով։ Էջը այս Bragnan-ի մարդկանց ցույց տալու համար դա պետք չէ։"
         },
+        "space_threads": {
+          "name": "Զրույցներ ընդհանուր տարածքներում",
+          "about": "Ընդհանուր տարածքի անդամները գրում են Bragnan-ին նույն զրույցում, և բոլորը կարդում են, թե ինչ է այն պատասխանում։ Այնուհետև աշխատում է տարածքի ֆայլերով, առաջադրանքներով և աղյուսակներով, երբեք՝ ոչ ոքի հիշողությամբ, էլ. նամակներով կամ օրացույցով։ Յուրաքանչյուր հարցում հաշվվում է հարցնողի սահմանափակումներում։"
+        },
         "group_spaces": {
           "name": "Խմբերում համօգտագործվող տարածքներ",
           "about": "Զրուցարանային հավելվածի խումբը կարող է կապվել համօգտագործվող տարածքի հետ նրա սեփականատերերից կամ ադմինիստրատորներից մեկի կողմից։ Այդ տարածքի անդամներն այնուհետև պատասխան են ստանում այնտեղ, երբ նշում են օգնականին, այդ տարածքի ֆայլերով և առաջադրանքներով և ոչ մի ուրիշ բանով։ Խմբի բոլոր անդամները կարդում են պատասխանները, նաև նրանք, ովքեր տարածքում չեն։"
@@ -61441,11 +62927,13 @@
       "hint": "Bragnan-ն ինքնուրույն շարունակում է մինչև նպատակին հասնելը՝ առավելագույնը 10 հերթ։ Յուրաքանչյուր հերթն արժե այնքան, որքան մեկ հարցումը։",
       "remove": "Պատասխանել միայն մեկ անգամ",
       "private": "Մասնավոր զրույցը նպատակ չունի. դրանից ոչինչ չի պահվում։",
+      "space": "Նպատակը պատկանում է մեկ անձի։ Այն չի տրվում տարածության զրույցում։",
       "role": "Ձեր դերը թույլ չի տալիս Bragnan-ին ինքնուրույն աշխատել։",
       "refused": {
         "goal_under_way": "Այս զրույցն արդեն ունի ընթացքի մեջ գտնվող նպատակ։",
         "goals_full": "5 նպատակներ արդեն ընթացքի մեջ են։ Սպասեք մեկի ավարտին, կամ հրաժարվեք մեկից։",
         "goal_private": "Մասնավոր զրույցը նպատակ չունի. դրանից ոչինչ չի պահվում։",
+        "goal_in_a_space": "Նպատակը պատկանում է մեկ անձի։ Այն չի տրվում տարածության զրույցում։",
         "contains_secret": "Կարծես գաղտնիք է՝ պահեք այն պահոցում։"
       }
     },
@@ -62297,6 +63785,7 @@
       }
     },
     "pages": {
+      "menu": "Էջեր",
       "title": "Ձեր էջերը",
       "intro": "Ձեր սեփական էկրանները՝ յուրաքանչյուրի վրա դրեք այն, ինչ ուզում եք տեսնել միասին։",
       "open": "Ձեր էջերը",
@@ -63036,6 +64525,83 @@
           "do": "Հանել վեբից"
         }
       }
+    },
+    "spaces": {
+      "title": "Ընդհանուր տարածքներ",
+      "intro": "Ընդհանուր տարածքում մի քանի մարդ գրում են Bragnan-ին նույն զրույցում՝ իրենց կիսած ֆայլերով, առաջադրանքներով և աղյուսակներով։",
+      "unread": "{count, plural, one {# զրույց նոր բանով} other {# զրույց նոր բանով}}",
+      "conversations": "{count, plural, =0 {Դեռ զրույց չկա} one {# զրույց} other {# զրույց}}",
+      "none": {
+        "title": "Դուք դեռ ոչ մի ընդհանուր տարածքում չեք։",
+        "about": "Ստեղծեք մեկը ձեր ընտանիքի, թիմի կամ ընկերների համար։ Դուք կկիսվեք ֆայլերով, առաջադրանքներով և աղյուսակներով, և միասին կգրեք Bragnan-ին։",
+        "make": "Ստեղծել ընդհանուր տարածք"
+      },
+      "empty": {
+        "title": "Այստեղ դեռ ոչինչ չի ասվել",
+        "about": "Գրեք վերևում։ Այս տարածքի բոլորը կարդում են ձեր հաղորդագրությունը և պատասխանը, և կարող են շարունակել այն։"
+      },
+      "onlyRead": "Դուք կարող եք կարդալ այս տարածքի զրույցները։ Դրա սեփականատերերը կարող են թույլ տալ ձեզ գրել դրանցում։",
+      "new": "նոր բան",
+      "you": "Դուք",
+      "older": "Ցույց տալ, թե ինչ է ասվել առաջ",
+      "rename": "Վերանվանել զրույցը",
+      "delete": "Ջնջել զրույցը",
+      "name": "Անուն",
+      "nameAbout": "Տարածքի բոլորը տեսնում են այն։",
+      "told": {
+        "on": "Ձեզ տեղյակ են պահում",
+        "off": "Տեղյակ պահեք ինձ"
+      },
+      "state": {
+        "works": "Bragnan-ը աշխատում է դրա վրա",
+        "waits": "Bragnan-ը սպասում է {name}-ին",
+        "failed": "Այս հարցումը ձախողվեց։",
+        "cancelled": "Այս հարցումը դադարեցվեց։"
+      },
+      "audience": {
+        "who": "Ո՞վ է կարդում այն։",
+        "me": "Միայն ես",
+        "meAbout": "Bragnan-ը ճանաչում է ձեզ՝ ձեր հիշողությունը, ձեր օրացույցը, ձեր էլ. նամակները։ Ուրիշ ոչ ոք չի կարդում այն։",
+        "space": "{name}-ի բոլորը",
+        "spaceAbout": "Բոլոր անդամները կարդում են ձեր հաղորդագրությունը և պատասխանը։ Bragnan-ը օգտագործում է միայն այն, ինչ կիսում է տարածքը, ձերից ոչինչ։"
+      },
+      "automations": {
+        "list": "Այս տարածքի ավտոմատացումները",
+        "none": "Դեռ ոչ մի ավտոմատացում չի պատասխանում այս տարածքին",
+        "about": "Ինչ է անում Bragnan-ը այստեղ ինքնուրույն՝ որոշակի ժամին կամ երբ ինչ-որ բան է տեղի ունենում։ Տարածքի բոլորը կարդում են նրա պատասխանները և տեղյակ են պահվում դրանց մասին։ Դուք կարող եք անջատել դա ձեզ համար՝ ավտոմատացում առ ավտոմատացում։",
+        "make": "Նոր ավտոմատացում այս տարածքի համար",
+        "of": "ստեղծել է {name}-ը",
+        "yours": "ստեղծել եք դուք",
+        "onEvent": "Երբ ինչ-որ բան է տեղի ունենում",
+        "answers": "Նրա պատասխանները",
+        "change": "Փոխել",
+        "pause": "Դադարեցնել",
+        "pausedInfo": "Այն չի պատասխանում, մինչև {name}-ը նորից միացնի այն։",
+        "badge": "Պատասխանել է ավտոմատացումը",
+        "by": "{automation}, ստեղծել է {name}-ը",
+        "told": "Տեղյակ է պահում ինձ",
+        "notTold": "Չի տեղյակ պահում ինձ"
+      },
+      "views": {
+        "conversations": "Զրույցներ",
+        "automations": "Ավտոմատացումներ",
+        "settings": "Տարածքի կարգավորումներ"
+      },
+      "paused": "Դադարեցված",
+      "nextRun": "Հաջորդը՝ {when}",
+      "sure": {
+        "title": "Ջնջե՞լ «{name}»-ը բոլորի համար։",
+        "what": "Այն ամենը, ինչ բոլորը գրել են դրանում և ինչ է պատասխանել Bragnan-ը, ջնջվում է ընդմիշտ։ Ստեղծված ֆայլերը, առաջադրանքները և աղյուսակները մնում են տարածքում։",
+        "do": "Ջնջել"
+      },
+      "surePause": {
+        "title": "Դադարեցնե՞լ «{name}»-ը։",
+        "what": "Այն այլևս չի պատասխանում այս տարածքում։ {who}-ին տեղեկացվում է, և միայն նա կարող է նորից միացնել այն։",
+        "do": "Դադարեցնել"
+      },
+      "toldInfo": "Միայն ձեզ համար։ Երբ միացված է, դուք ծանուցում եք ստանում ամեն անգամ, երբ այս ավտոմատացումը ինչ-որ բան ունի ասելու, ըստ ձեր ծանուցումների կարգավորումների։ Անջատված վիճակում մյուսներին դեռ տեղեկացվում է, և դուք կարող եք կարդալ դրա պատասխանները այստեղ։",
+      "save": "Պահպանել",
+      "cancel": "Չեղարկել"
     },
     "tables": {
       "title": "Աղյուսակներ",
@@ -63886,6 +65452,9 @@
         },
         "page": {
           "shared": "გვერდი, რომელიც თქვენთან გაზიარებულია"
+        },
+        "space": {
+          "answered": "პასუხი საერთო სივრცეში"
         }
       },
       "places": {
@@ -64560,6 +66129,10 @@
           "name": "გვერდის ვებზე განთავსება",
           "about": "ვინმეს მიერ მოწყობილი გვერდი იღებს მისამართს, რომლის გახსნაც ნებისმიერს შეუძლია ანგარიშის გარეშე; თუ მისი მფლობელი ისურვებს, გვერდი პაროლით იქნება დაცული, და ის ხელმისაწვდომი იქნება მფლობელის მიერ არჩეულ დღემდე. ვიზიტორები ხედავენ მასზე არსებულ სიტყვებს, ცხრილებს, სურათებს, საათებსა და ბმულებს, მაგრამ არასოდეს იმას, რაც ადამიანს აქვს, მაგალითად ელფოსტებს ან დავალებებს. ამისთვის საჭიროა როლი, რომელსაც ბმულით გაზიარების უფლება აქვს. გვერდის ამ Bragnan-ის ადამიანებისთვის ჩვენებას ეს არ სჭირდება."
         },
+        "space_threads": {
+          "name": "საუბრები საერთო სივრცეებში",
+          "about": "საერთო სივრცის წევრები Bragnan-ს ერთსა და იმავე საუბარში წერენ, და ყველა მათგანი კითხულობს, რასაც ის პასუხობს. შემდეგ ის მუშაობს სივრცის ფაილებთან, დავალებებთან და ცხრილებთან, მაგრამ არასოდეს ვინმეს მეხსიერებასთან, ელფოსტებთან ან კალენდართან. თითოეული მოთხოვნა ითვლება მისი მთხოვნელის ლიმიტებში."
+        },
         "group_spaces": {
           "name": "ჯგუფებში გაზიარებული სივრცეები",
           "about": "ჩატის აპის ჯგუფი შეიძლება მიბმული იყოს გაზიარებულ სივრცეზე მისი ერთ-ერთი მფლობელის ან ადმინისტრატორის მიერ. იმ სივრცის წევრები შემდეგ იქ იღებენ პასუხებს, როდესაც ისინი ახსენებენ ასისტენტს, იმ სივრცის ფაილებითა და დავალებებით და სხვა არაფრით. ჯგუფში ყველა კითხულობს პასუხებს, მათ შორის ისინიც, ვინც არ არის სივრცეში."
@@ -64953,11 +66526,13 @@
       "hint": "Bragnan თავისით აგრძელებს მიზნის მიღწევამდე, მაქსიმუმ 10 ნაბიჯით. ყოველი ნაბიჯი ერთი მოთხოვნის ფასია.",
       "remove": "მხოლოდ ერთხელ პასუხი",
       "private": "პირად საუბარს მიზანი არ აქვს: მისგან არაფერი ინახება.",
+      "space": "მიზანი ერთი ადამიანისაა: ის სივრცის საუბარში არ მოცემულა.",
       "role": "თქვენი როლი არ აძლევს Bragnan-ს თავისით მუშაობის უფლებას.",
       "refused": {
         "goal_under_way": "ამ საუბარს უკვე აქვს მიმდინარე მიზანი.",
         "goals_full": "5 მიზანი უკვე მიმდინარეობს. დაელოდეთ ერთის დასრულებას, ან დათმეთ ერთი.",
         "goal_private": "პირად საუბარს მიზანი არ აქვს: მისგან არაფერი ინახება.",
+        "goal_in_a_space": "მიზანი ერთი ადამიანისაა: ის სივრცის საუბარში არ მოცემულა.",
         "contains_secret": "საიდუმლოს ჰგავს: შეინახეთ იგი სეიფში."
       }
     },
@@ -65809,6 +67384,7 @@
       }
     },
     "pages": {
+      "menu": "გვერდები",
       "title": "თქვენი გვერდები",
       "intro": "საკუთარი ეკრანები: თითოეულზე დააყენეთ ის, რისი ერთად ნახვაც გსურთ.",
       "open": "თქვენი გვერდები",
@@ -66548,6 +68124,83 @@
           "do": "ვებიდან ამოღება"
         }
       }
+    },
+    "spaces": {
+      "title": "საერთო სივრცეები",
+      "intro": "საერთო სივრცეში რამდენიმე ადამიანი წერს Bragnan-ს ერთსა და იმავე საუბარში, მათ მიერ გაზიარებული ფაილებით, დავალებებითა და ცხრილებით.",
+      "unread": "{count, plural, one {# საუბარი ახალი შიგთავსით} other {# საუბარი ახალი შიგთავსით}}",
+      "conversations": "{count, plural, =0 {ჯერ არ არის საუბარი} one {# საუბარი} other {# საუბარი}}",
+      "none": {
+        "title": "ჯერ არცერთ საერთო სივრცეში არ ხართ",
+        "about": "შექმენით ერთი თქვენი ოჯახისთვის, გუნდისთვის ან მეგობრებისთვის: გაიზიარებთ ფაილებს, დავალებებსა და ცხრილებს და ერთად მიწერთ Bragnan-ს.",
+        "make": "საერთო სივრცის შექმნა"
+      },
+      "empty": {
+        "title": "აქ ჯერ არაფერია ნათქვამი",
+        "about": "დაწერეთ ზემოთ: ამ სივრცეში ყველა კითხულობს თქვენს შეტყობინებასა და პასუხს და შეუძლია მისი გაგრძელება."
+      },
+      "onlyRead": "შეგიძლიათ ამ სივრცის საუბრების წაკითხვა. მის მფლობელებს შეუძლიათ მოგცენ მათში წერის უფლება.",
+      "new": "რაღაც ახალი",
+      "you": "თქვენ",
+      "older": "ადრე ნათქვამის ჩვენება",
+      "rename": "საუბრის სახელის შეცვლა",
+      "delete": "საუბრის წაშლა",
+      "name": "სახელი",
+      "nameAbout": "სივრცეში ყველა ხედავს მას.",
+      "told": {
+        "on": "გეცნობებათ",
+        "off": "შემატყობინება"
+      },
+      "state": {
+        "works": "Bragnan მუშაობს ამაზე",
+        "waits": "Bragnan ელოდება {name}-ს",
+        "failed": "ეს მოთხოვნა ვერ შესრულდა.",
+        "cancelled": "ეს მოთხოვნა შეწყდა."
+      },
+      "audience": {
+        "who": "ვინ კითხულობს მას?",
+        "me": "მხოლოდ მე",
+        "meAbout": "Bragnan გიცნობთ: თქვენი მეხსიერება, კალენდარი, ელფოსტები. სხვა არავინ კითხულობს მას.",
+        "space": "ყველა {name}-ში",
+        "spaceAbout": "ყველა წევრი კითხულობს თქვენს შეტყობინებასა და პასუხს. Bragnan იყენებს მხოლოდ იმას, რასაც სივრცე იზიარებს, თქვენსას არაფერს."
+      },
+      "automations": {
+        "list": "ამ სივრცის ავტომატიზაციები",
+        "none": "ჯერ არცერთი ავტომატიზაცია არ პასუხობს ამ სივრცეს",
+        "about": "რას აკეთებს Bragnan აქ დამოუკიდებლად, გარკვეულ დროს ან რაღაცის მოხდენისას. სივრცეში ყველა კითხულობს მის პასუხებს და ეცნობება მათ შესახებ. შეგიძლიათ ეს თქვენთვის გამორთოთ, თითოეული ავტომატიზაციისთვის ცალ-ცალკე.",
+        "make": "ახალი ავტომატიზაცია ამ სივრცისთვის",
+        "of": "შექმნილია {name}-ის მიერ",
+        "yours": "შექმნილია თქვენ მიერ",
+        "onEvent": "როცა რაღაც ხდება",
+        "answers": "მისი პასუხები",
+        "change": "შეცვლა",
+        "pause": "პაუზირება",
+        "pausedInfo": "ის არ პასუხობს, სანამ {name} ხელახლა არ ჩართავს.",
+        "badge": "პასუხი ავტომატიზაციისგან",
+        "by": "{automation}, შექმნილია {name}-ის მიერ",
+        "told": "მაცნობს",
+        "notTold": "არ მაცნობს"
+      },
+      "views": {
+        "conversations": "საუბრები",
+        "automations": "ავტომატიზაციები",
+        "settings": "სივრცის პარამეტრები"
+      },
+      "paused": "დაპაუზებულია",
+      "nextRun": "შემდეგი: {when}",
+      "sure": {
+        "title": "წავშალოთ „{name}“ ყველასთვის?",
+        "what": "ყველაფერი, რაც მასში ყველამ დაწერა, და ყველაფერი, რაც Bragnan-მა უპასუხა, სამუდამოდ წაიშლება. შექმნილი ფაილები, დავალებები და ცხრილები სივრცეში რჩება.",
+        "do": "წაშლა"
+      },
+      "surePause": {
+        "title": "შევაჩეროთ „{name}“?",
+        "what": "ის ამ სივრცეში აღარ პასუხობს. {who}-ს ეცნობება, და მხოლოდ მას შეუძლია მისი ხელახლა ჩართვა.",
+        "do": "შეჩერება"
+      },
+      "toldInfo": "მხოლოდ თქვენთვის. როცა ჩართულია, ყოველ ჯერზე იღებთ შეტყობინებას, როცა ამ ავტომატიზაციას სათქმელი აქვს, როგორც თქვენი შეტყობინებებია დაყენებული. გამორთულზე სხვებს მაინც ეცნობებათ, და შეგიძლიათ მისი პასუხები აქ წაიკითხოთ.",
+      "save": "შენახვა",
+      "cancel": "გაუქმება"
     },
     "tables": {
       "title": "ცხრილები",
@@ -67398,6 +69051,9 @@
         },
         "page": {
           "shared": "Sizinle paylaşılan bir sayfa"
+        },
+        "space": {
+          "answered": "Paylaşılan bir alanda yanıt"
         }
       },
       "places": {
@@ -68072,6 +69728,10 @@
           "name": "Bir sayfayı web'e koyma",
           "about": "Birinin düzenlediği bir sayfa, herkesin hesap açmadan açabileceği bir adres alır; sahibi isterse parola arkasında olur ve seçtiği güne kadar açık kalır. Ziyaretçiler üzerindeki yazıları, tabloları, resimleri, saatleri ve bağlantıları görür; kişinin sahip olduklarını, örneğin e-postalarını veya görevlerini asla görmez. Bunun için bağlantıyla paylaşma izni olan bir rol gerekir. Bir sayfayı bu Bragnan'daki kişilere göstermek için bu gerekmez."
         },
+        "space_threads": {
+          "name": "Paylaşılan alanlardaki konuşmalar",
+          "about": "Paylaşılan bir alanın üyeleri Bragnan'a aynı konuşmada yazar ve hepsi Bragnan'ın yanıtladıklarını okur. Bragnan o zaman alanın dosyaları, görevleri ve tablolarıyla çalışır; asla kimsenin belleği, e-postaları veya takvimiyle çalışmaz. Her istek, onu soranın sınırlarına sayılır."
+        },
         "group_spaces": {
           "name": "Gruplardaki paylaşımlı alanlar",
           "about": "Bir sohbet uygulamasının grubu, sahiplerinden veya yöneticilerinden biri tarafından bir paylaşımlı alana bağlanabilir. O alanın üyelerine daha sonra, asistandan bahsettiklerinde orada yanıt verilir, o alanın dosyaları ve görevleriyle ve başka hiçbir şeyle. Gruptaki herkes yanıtları okur, alanda olmayanlar da dahil."
@@ -68465,11 +70125,13 @@
       "hint": "Bragnan, hedefe ulaşılana kadar kendi kendine devam eder, en fazla 10 adım. Her adım bir istek kadar tutar.",
       "remove": "Yalnızca bir kez yanıtla",
       "private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+      "space": "Bir hedef tek bir kişiye aittir: bir alanın konuşmasında verilmez.",
       "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor.",
       "refused": {
         "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
         "goals_full": "Zaten 5 hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
         "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+        "goal_in_a_space": "Bir hedef tek bir kişiye aittir: bir alanın konuşmasında verilmez.",
         "contains_secret": "Bir sır gibi görünüyor: bunu kasada saklayın."
       }
     },
@@ -69321,6 +70983,7 @@
       }
     },
     "pages": {
+      "menu": "Sayfalar",
       "title": "Sayfalarınız",
       "intro": "Kendi ekranlarınız: her birine birlikte görmek istediklerinizi koyun.",
       "open": "Sayfalarınız",
@@ -70060,6 +71723,83 @@
           "do": "Web'den kaldır"
         }
       }
+    },
+    "spaces": {
+      "title": "Paylaşılan alanlar",
+      "intro": "Paylaşılan bir alanda birkaç kişi, paylaştıkları dosyalar, görevler ve tablolarla aynı konuşmada Bragnan'a yazar.",
+      "unread": "{count, plural, one {# yeni bir şey içeren konuşma} other {# yeni bir şey içeren konuşma}}",
+      "conversations": "{count, plural, =0 {Henüz konuşma yok} one {# konuşma} other {# konuşma}}",
+      "none": {
+        "title": "Henüz hiçbir paylaşılan alanda değilsiniz",
+        "about": "Aileniz, ekibiniz veya arkadaşlarınız için bir tane oluşturun: dosyaları, görevleri ve tabloları paylaşacak ve birlikte Bragnan'a yazacaksınız.",
+        "make": "Paylaşılan alan oluşturun"
+      },
+      "empty": {
+        "title": "Burada henüz bir şey söylenmedi",
+        "about": "Yukarıya yazın: bu alandaki herkes mesajınızı ve yanıtı okur ve devam edebilir."
+      },
+      "onlyRead": "Bu alanın konuşmalarını okuyabilirsiniz. Sahipleri, konuşmalara yazmanıza izin verebilir.",
+      "new": "yeni bir şey",
+      "you": "Siz",
+      "older": "Daha önce söylenenleri gösterin",
+      "rename": "Konuşmayı yeniden adlandırın",
+      "delete": "Konuşmayı sil",
+      "name": "Ad",
+      "nameAbout": "Alandaki herkes bunu görür.",
+      "told": {
+        "on": "Size bildiriliyor",
+        "off": "Bana bildirin"
+      },
+      "state": {
+        "works": "Bragnan bunun üzerinde çalışıyor",
+        "waits": "Bragnan {name} adlı kişiyi bekliyor",
+        "failed": "Bu istek başarısız oldu.",
+        "cancelled": "Bu istek durduruldu."
+      },
+      "audience": {
+        "who": "Bunu kim okuyor?",
+        "me": "Yalnızca ben",
+        "meAbout": "Bragnan sizi tanır: belleğiniz, takviminiz, e-postalarınız. Başka kimse okumaz.",
+        "space": "{name} içindeki herkes",
+        "spaceAbout": "Tüm üyeler mesajınızı ve yanıtı okur. Bragnan yalnızca alanın paylaştıklarını kullanır, sizinkilerden hiçbir şeyi değil."
+      },
+      "automations": {
+        "list": "Bu alanın otomasyonları",
+        "none": "Henüz bu alana yanıt veren bir otomasyon yok",
+        "about": "Bragnan'ın burada kendi başına, belirli bir zamanda veya bir şey olduğunda yaptıkları. Alandaki herkes yanıtlarını okur ve bunlardan haberdar edilir. Bunu kendiniz için her otomasyonu ayrı ayrı kapatabilirsiniz.",
+        "make": "Bu alan için yeni otomasyon",
+        "of": "{name} tarafından oluşturuldu",
+        "yours": "sizin tarafınızdan oluşturuldu",
+        "onEvent": "Bir şey olduğunda",
+        "answers": "Yanıtları",
+        "change": "Değiştir",
+        "pause": "Duraklat",
+        "pausedInfo": "{name} yeniden açana kadar yanıt vermez.",
+        "badge": "Bir otomasyon tarafından yanıtlandı",
+        "by": "{automation}, {name} tarafından oluşturuldu",
+        "told": "Bana bildirir",
+        "notTold": "Bana bildirmez"
+      },
+      "views": {
+        "conversations": "Konuşmalar",
+        "automations": "Otomasyonlar",
+        "settings": "Alanın ayarları"
+      },
+      "paused": "Duraklatıldı",
+      "nextRun": "Sıradaki: {when}",
+      "sure": {
+        "title": "“{name}” herkes için silinsin mi?",
+        "what": "İçinde herkesin yazdıkları ve Bragnan'ın yanıtladıkları kalıcı olarak silinir. Oluşturulan dosyalar, görevler ve tablolar alanda kalır.",
+        "do": "Sil"
+      },
+      "surePause": {
+        "title": "“{name}” duraklatılsın mı?",
+        "what": "Bu alanda artık yanıt vermez. {who} haberdar edilir ve yalnızca o yeniden açabilir.",
+        "do": "Duraklat"
+      },
+      "toldInfo": "Yalnızca sizin için. Açıkken, bu otomasyonun söyleyecek bir şeyi olduğunda bildirim ayarlarınıza göre bir bildirim alırsınız. Kapalıyken diğerleri yine haberdar edilir ve yanıtlarını burada okuyabilirsiniz.",
+      "save": "Kaydet",
+      "cancel": "İptal"
     },
     "tables": {
       "title": "Tablolar",
@@ -70910,6 +72650,9 @@
         },
         "page": {
           "shared": "Страница, которой с вами поделились"
+        },
+        "space": {
+          "answered": "Ответ в общем пространстве"
         }
       },
       "places": {
@@ -71584,6 +73327,10 @@
           "name": "Публикация страницы в интернете",
           "about": "Страница, которую кто-то настроил, получает адрес, который может открыть любой без учётной записи — с паролем, если владелец этого захочет, и до выбранного им дня. Посетители видят текст, таблицы, изображения, часы и ссылки на ней, но никогда не видят того, что есть у владельца, например писем или задач. Для этого нужна роль, позволяющая делиться по ссылке. Показывать страницу участникам этого Bragnan для этого не требуется."
         },
+        "space_threads": {
+          "name": "Беседы в общих пространствах",
+          "about": "Участники общего пространства пишут Bragnan в одной беседе, и все они читают его ответы. При этом он работает с файлами, задачами и таблицами пространства, но никогда — с памятью, почтой или календарём кого-либо. Каждый запрос учитывается в лимитах того, кто его задаёт."
+        },
         "group_spaces": {
           "name": "Общие пространства в группах",
           "about": "Группа чат-приложения может быть привязана к общему пространству одним из его владельцев или администраторов. Участникам этого пространства тогда отвечают там, когда они упоминают ассистента, с файлами и задачами этого пространства и ничем другим. Все в группе читают ответы, в том числе те, кто не в пространстве."
@@ -71977,11 +73724,13 @@
       "hint": "Bragnan сам продолжает работу, пока цель не достигнута, не более 10 шагов. Каждый шаг стоит как обычный запрос.",
       "remove": "Ответить только один раз",
       "private": "У приватной беседы нет цели: из неё ничего не сохраняется.",
+      "space": "Цель принадлежит одному человеку: её нельзя задать в беседе пространства.",
       "role": "Ваша роль не позволяет Bragnan работать самостоятельно.",
       "refused": {
         "goal_under_way": "В этой беседе уже есть цель в работе.",
         "goals_full": "Уже выполняется 5 целей. Дождитесь завершения одной или откажитесь от одной.",
         "goal_private": "У приватной беседы нет цели: из неё ничего не сохраняется.",
+        "goal_in_a_space": "Цель принадлежит одному человеку: её нельзя задать в беседе пространства.",
         "contains_secret": "Похоже на секрет: сохраните его в хранилище."
       }
     },
@@ -72833,6 +74582,7 @@
       }
     },
     "pages": {
+      "menu": "Страницы",
       "title": "Ваши страницы",
       "intro": "Собственные экраны: разместите на каждом то, что хотите видеть вместе.",
       "open": "Ваши страницы",
@@ -73572,6 +75322,83 @@
           "do": "Убрать из интернета"
         }
       }
+    },
+    "spaces": {
+      "title": "Общие пространства",
+      "intro": "В общем пространстве несколько человек пишут ассистенту Bragnan в одном разговоре, с файлами, задачами и таблицами, которыми они делятся.",
+      "unread": "{count, plural, one {# разговор с чем-то новым} few {# разговора с чем-то новым} many {# разговоров с чем-то новым} other {# разговора с чем-то новым}}",
+      "conversations": "{count, plural, =0 {Разговоров пока нет} one {# разговор} few {# разговора} many {# разговоров} other {# разговора}}",
+      "none": {
+        "title": "Вы пока не состоите ни в одном общем пространстве",
+        "about": "Создайте его для своей семьи, команды или друзей: вы будете делиться файлами, задачами и таблицами и вместе писать ассистенту Bragnan.",
+        "make": "Создать общее пространство"
+      },
+      "empty": {
+        "title": "Здесь пока ничего не сказано",
+        "about": "Напишите выше: все в этом пространстве читают ваше сообщение и ответ и могут продолжить разговор."
+      },
+      "onlyRead": "Вы можете читать разговоры этого пространства. Его владельцы могут разрешить вам писать в них.",
+      "new": "что-то новое",
+      "you": "Вы",
+      "older": "Показать, что было сказано раньше",
+      "rename": "Переименовать разговор",
+      "delete": "Удалить разговор",
+      "name": "Название",
+      "nameAbout": "Его видят все в пространстве.",
+      "told": {
+        "on": "Вам сообщают",
+        "off": "Сообщать мне"
+      },
+      "state": {
+        "works": "Bragnan работает над этим",
+        "waits": "Bragnan ждёт {name}",
+        "failed": "Этот запрос не выполнен.",
+        "cancelled": "Этот запрос был остановлен."
+      },
+      "audience": {
+        "who": "Кто это читает?",
+        "me": "Только я",
+        "meAbout": "Bragnan знает вас: вашу память, ваш календарь, ваши письма. Больше никто это не читает.",
+        "space": "Все в {name}",
+        "spaceAbout": "Все участники читают ваше сообщение и ответ. Bragnan использует только то, чем делится пространство, и ничего вашего."
+      },
+      "automations": {
+        "list": "Автоматизации этого пространства",
+        "none": "Пока ни одна автоматизация не отвечает в этом пространстве",
+        "about": "Что Bragnan делает здесь сам, в определённое время или когда что-то происходит. Все в пространстве читают его ответы и получают о них уведомления. Вы можете отключить это для себя, автоматизацию за автоматизацией.",
+        "make": "Новая автоматизация для этого пространства",
+        "of": "создана {name}",
+        "yours": "создана вами",
+        "onEvent": "Когда что-то происходит",
+        "answers": "Её ответы",
+        "change": "Изменить",
+        "pause": "Приостановить",
+        "pausedInfo": "Она не отвечает, пока {name} не включит её снова.",
+        "badge": "Ответ от автоматизации",
+        "by": "{automation}, создана {name}",
+        "told": "Сообщает мне",
+        "notTold": "Не сообщает мне"
+      },
+      "views": {
+        "conversations": "Разговоры",
+        "automations": "Автоматизации",
+        "settings": "Настройки пространства"
+      },
+      "paused": "Приостановлено",
+      "nextRun": "Следующий: {when}",
+      "sure": {
+        "title": "Удалить «{name}» для всех?",
+        "what": "Всё, что в ней написали участники, и всё, что ответил Bragnan, будет удалено навсегда. Созданные файлы, задачи и таблицы останутся в пространстве.",
+        "do": "Удалить"
+      },
+      "surePause": {
+        "title": "Приостановить «{name}»?",
+        "what": "Она больше не отвечает в этом пространстве. {who} получит уведомление, и только этот человек сможет снова её включить.",
+        "do": "Приостановить"
+      },
+      "toldInfo": "Только для вас. Когда это включено, вы получаете уведомление каждый раз, когда этой автоматизации есть что сказать, согласно вашим настройкам уведомлений. Если выключено, остальные всё равно получают уведомления, а вы можете читать её ответы здесь.",
+      "save": "Сохранить",
+      "cancel": "Отмена"
     },
     "tables": {
       "title": "Таблицы",
@@ -74422,6 +76249,9 @@
         },
         "page": {
           "shared": "Сторінка, якою з вами поділилися"
+        },
+        "space": {
+          "answered": "Відповідь у спільному просторі"
         }
       },
       "places": {
@@ -75096,6 +76926,10 @@
           "name": "Публікація сторінки в інтернеті",
           "about": "Сторінка, яку хтось оформив, отримує адресу, яку будь-хто може відкрити без облікового запису, під паролем, якщо власник цього забажає, і до обраного ним дня. Відвідувачі бачать слова, таблиці, зображення, годинники та посилання на ній, але ніколи не бачать того, що має людина, наприклад електронних листів чи завдань. Для цього потрібна роль, яка дозволяє ділитися за посиланням. Показувати сторінку людям цього Bragnan можна й без цього."
         },
+        "space_threads": {
+          "name": "Розмови в спільних просторах",
+          "about": "Учасники спільного простору пишуть до Bragnan в одній розмові, і всі вони читають, що він відповідає. Потім він працює з файлами, завданнями та таблицями простору, але ніколи з пам’яттю, електронною поштою чи календарем будь-кого. Кожен запит зараховується до лімітів того, хто його надсилає."
+        },
         "group_spaces": {
           "name": "Спільні простори в групах",
           "about": "Група в чат-застосунку може бути прив’язана до спільного простору одним із його власників або адміністраторів. Учасникам цього простору тоді відповідають там, коли вони згадують помічника, з файлами та завданнями цього простору і нічим іншим. Усі в групі читають відповіді, навіть ті, хто не є в просторі."
@@ -75489,11 +77323,13 @@
       "hint": "Bragnan сам продовжує роботу, доки її не досягнуто, щонайбільше 10 кроків. Кожен крок коштує як звичайний запит.",
       "remove": "Відповісти лише раз",
       "private": "Приватна розмова не має цілі: з неї нічого не зберігається.",
+      "space": "Ціль належить одній людині: її не задають у розмові простору.",
       "role": "Ваша роль не дозволяє Bragnan працювати самостійно.",
       "refused": {
         "goal_under_way": "У цій розмові вже є ціль у роботі.",
         "goals_full": "5 цілей уже в роботі. Зачекайте, поки одна завершиться, або відмовтеся від однієї.",
         "goal_private": "Приватна розмова не має цілі: з неї нічого не зберігається.",
+        "goal_in_a_space": "Ціль належить одній людині: її не задають у розмові простору.",
         "contains_secret": "Схоже на секрет: зберігайте його в сховищі."
       }
     },
@@ -76345,6 +78181,7 @@
       }
     },
     "pages": {
+      "menu": "Сторінки",
       "title": "Ваші сторінки",
       "intro": "Власні екрани: розміщуйте на кожному те, що хочете бачити разом.",
       "open": "Ваші сторінки",
@@ -77084,6 +78921,83 @@
           "do": "Прибрати з інтернету"
         }
       }
+    },
+    "spaces": {
+      "title": "Спільні простори",
+      "intro": "У спільному просторі кілька людей пишуть до Bragnan в одній розмові, з файлами, завданнями та таблицями, якими вони діляться.",
+      "unread": "{count, plural, one {# розмова з чимось новим} few {# розмови з чимось новим} many {# розмов із чимось новим} other {# розмови з чимось новим}}",
+      "conversations": "{count, plural, =0 {Ще немає розмов} one {# розмова} few {# розмови} many {# розмов} other {# розмови}}",
+      "none": {
+        "title": "Ви ще не в жодному спільному просторі",
+        "about": "Створіть один для своєї родини, команди чи друзів: ви ділитиметеся файлами, завданнями та таблицями й писатимете до Bragnan разом.",
+        "make": "Створити спільний простір"
+      },
+      "empty": {
+        "title": "Тут ще нічого не сказано",
+        "about": "Напишіть вище: усі в цьому просторі читають ваше повідомлення та відповідь і можуть продовжити розмову."
+      },
+      "onlyRead": "Ви можете читати розмови цього простору. Його власники можуть дозволити вам писати в них.",
+      "new": "щось нове",
+      "you": "Ви",
+      "older": "Показати, що було сказано раніше",
+      "rename": "Перейменувати розмову",
+      "delete": "Видалити розмову",
+      "name": "Назва",
+      "nameAbout": "Усі в просторі бачать її.",
+      "told": {
+        "on": "Вам повідомляють",
+        "off": "Повідомляти мені"
+      },
+      "state": {
+        "works": "Bragnan працює над цим",
+        "waits": "Bragnan чекає на {name}",
+        "failed": "Цей запит не вдався.",
+        "cancelled": "Цей запит було зупинено."
+      },
+      "audience": {
+        "who": "Хто це читає?",
+        "me": "Лише я",
+        "meAbout": "Bragnan знає вас: вашу пам’ять, ваш календар, ваші електронні листи. Ніхто інший цього не читає.",
+        "space": "Усі в {name}",
+        "spaceAbout": "Усі учасники читають ваше повідомлення та відповідь. Bragnan використовує лише те, чим ділиться простір, і нічого вашого."
+      },
+      "automations": {
+        "list": "Автоматизації цього простору",
+        "none": "Жодна автоматизація ще не відповідає в цьому просторі",
+        "about": "Що Bragnan робить тут самостійно, у певний час або коли щось відбувається. Усі в просторі читають його відповіді та отримують про них повідомлення. Ви можете вимкнути це для себе, автоматизацію за автоматизацією.",
+        "make": "Нова автоматизація для цього простору",
+        "of": "створено {name}",
+        "yours": "створено вами",
+        "onEvent": "Коли щось відбувається",
+        "answers": "Її відповіді",
+        "change": "Змінити",
+        "pause": "Призупинити",
+        "pausedInfo": "Вона не відповідає, доки {name} не ввімкне її знову.",
+        "badge": "Відповідь від автоматизації",
+        "by": "{automation}, створено {name}",
+        "told": "Повідомляє мені",
+        "notTold": "Не повідомляє мені"
+      },
+      "views": {
+        "conversations": "Розмови",
+        "automations": "Автоматизації",
+        "settings": "Налаштування простору"
+      },
+      "paused": "Призупинено",
+      "nextRun": "Наступний: {when}",
+      "sure": {
+        "title": "Видалити «{name}» для всіх?",
+        "what": "Усе, що всі написали в ній, і все, що відповів Bragnan, видаляється назавжди. Файли, завдання та таблиці, які були створені, залишаються в просторі.",
+        "do": "Видалити"
+      },
+      "surePause": {
+        "title": "Призупинити «{name}»?",
+        "what": "Вона більше не відповідає в цьому просторі. {who} отримає сповіщення, і лише ця людина може знову її ввімкнути.",
+        "do": "Призупинити"
+      },
+      "toldInfo": "Лише для вас. Коли це ввімкнено, ви отримуєте сповіщення щоразу, коли ця автоматизація має щось сказати, згідно з вашими налаштуваннями сповіщень. Коли вимкнено, інші все одно отримують сповіщення, а ви можете читати її відповіді тут.",
+      "save": "Зберегти",
+      "cancel": "Скасувати"
     },
     "tables": {
       "title": "Таблиці",

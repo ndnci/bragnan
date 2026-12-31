@@ -1,6 +1,8 @@
 {
   "open_link": "Bragnanを開く: {url}",
   "page_shared": "{name}さんがこのページをあなたと共有しました。",
+  "space_answered": "{name} さんの質問: {asked}",
+  "space_paused": "{name}さんが一時停止しました。これは、その方が管理する共有スペースで回答するものです。「自動化」で再開できます。",
   "email_footer": "メール通知がオンになっているため、このメールを受信しています。「マイBragnan」の「通知」で変更できます。",
   "digest_subject": "Bragnan: {n}件の通知",
   "digest_intro": "前回のダイジェスト以降の出来事は次のとおりです:",

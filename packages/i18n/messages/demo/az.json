@@ -150,7 +150,8 @@
     "town": "Şəhər",
     "theParty": "Ziyafət",
     "order": "Sifariş vermək",
-    "toOrder": "- **{guests}** nəfər üçün stullar\n- Çörək, salatlar və içkilər: ən çox {total}\n- {party_day} tarixindən əvvəl qonşulardan soruşun"
+    "toOrder": "- **{guests}** nəfər üçün stullar\n- Çörək, salatlar və içkilər: ən çox {total}\n- {party_day} tarixindən əvvəl qonşulardan soruşun",
+    "ourHouse": "Evimiz"
   },
   "life": {
     "gardenVisit": "Leo ilə bağ planı",
@@ -194,5 +195,21 @@
     "mailRoom": "Otağınız saat 14:00-dan etibarən hazırdır",
     "mailTap": "Sabah səkkiz yarımda?",
     "mailBooks": "Qaytarmaq üçün iki kitab"
+  },
+  "spaces": {
+    "roof": "Dam",
+    "garden": "Avqustda bağ",
+    "quoteAsked": "Dam üçün hansı təklif ən yaxşısıdır?",
+    "quoteSaid": "**İkinci**, üç səbəbə görə:\n\n- o, birincinin sonradan əlavə etdiyi novları əhatə edir;\n- köhnə plitələri çıxarır;\n- iş altı həftədən sonra deyil, iki həftədən sonra başlayır.\n\nBirincidən 400 avro bahadır.",
+    "taskAsked": "Dam ustasının baxışını üçümüz üçün tapşırıqlarımıza əlavə edin.",
+    "taskSaid": "Hazırdır: **Dam üçün baxış** bu məkanın tapşırıqlarındadır. Həmin gün evdə olan şəxs onu götürə bilər.",
+    "leftAsked": "Onlar gəlməmişdən əvvəl nə qalıb görülməli?",
+    "leftSaid": "Məkanın tapşırıqlarında iki şey qalıb:\n\n1. Köhnə dam pəncərəsinin altındakı çardaqı təmizləmək.\n2. Qonşulardan nərdivanın onların bağında dayana biləcəyini soruşmaq.",
+    "waterAsked": "Bu yay bağı kim sulayır?",
+    "waterSaid": "Avqustun son iki həftəsi üçün hələ heç kim təyin olunmayıb. Digər həftələr bu məkanın **Bağ** cədvəlindədir.",
+    "menu": "Həftənin menyusu",
+    "menuAsked": "Həftə üçün mövsümdə olanlarla beş şam yeməyi təklif edin və alınacaqların siyahısını verin.",
+    "menuSaid": "1. **Bazar ertəsi**: pırasa və kartof şorbası\n2. **Çərşənbə axşamı**: göy noxud və nanə ilə makaron\n3. **Çərşənbə**: qızardılmış toyuq, təzə yerkökü\n4. **Cümə axşamı**: ispanaq omleti\n5. **Cümə**: bişmiş balıq, qulançar\n\nAlınacaqların siyahısı bu məkanın tapşırıqlarındadır.",
+    "bins": "Çölə çıxarılacaq zibil qutuları"
   }
 }

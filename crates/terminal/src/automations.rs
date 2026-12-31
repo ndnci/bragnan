@@ -30,7 +30,7 @@ fn state(a: &Value) -> &'static str {
     }
 }
 
-fn when(a: &Value) -> String {
+pub fn when(a: &Value) -> String {
     match text(a, "trigger") {
         "schedule" => format!("{} ({})", text(a, "schedule"), text(a, "timezone")),
         "event" => match text(a, "event_kind") {
@@ -207,6 +207,9 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     }
     if a["action_config"]["only_new"] == true {
         lines.push("You hear of it only when something is new.".to_owned());
+    }
+    if a["action_config"]["for_space"] == true {
+        lines.push("It answers everybody in a shared space: bragnan spaces automations <space>".to_owned());
     }
     if a["action_config"]["past_limits"] == false {
         lines.push("It stops at the limits of one request, with what it has.".to_owned());

@@ -81,6 +81,7 @@ export const OPTION_CARDS = {
     "feature_chats",
     "feature_public_apps",
     "feature_public_pages",
+    "feature_space_threads",
     "feature_group_spaces",
     "feature_morning_brief",
     "feature_read_scans",

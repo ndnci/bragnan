@@ -169,6 +169,10 @@
       "requests": {
         "label": "Anfragen",
         "description": "Alles, was du gefragt hast, nach Thema geordnet, und wo du es wiederfindest"
+      },
+      "spaces": {
+        "label": "Geteilte Bereiche",
+        "description": "Was du gemeinsam mit anderen tust"
       }
     },
     "turn": "Ziehe sie oder drücke die Pfeiltasten, um sie zu drehen"
@@ -2308,6 +2312,7 @@
       "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://).",
       "goal_under_way": "Für diese Unterhaltung ist bereits ein Ziel in Bearbeitung.",
       "goal_private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+      "goal_in_a_space": "Ein Ziel gehört einer einzelnen Person: Es wird nicht in einer Unterhaltung eines Raums angegeben.",
       "goals_full": "{$goalsOpen} Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf.",
       "cannot_move": "Dieser E-Mail-Dienst bietet keine sichere Möglichkeit, eine E-Mail zu verschieben. Es wurde nichts verschoben.",
       "nothing": "Hier kann Besuchern nichts angezeigt werden.",
@@ -2320,7 +2325,9 @@
       "value_circle": "Diese Formel braucht sich selbst, direkt oder über andere Daten.",
       "value_unknown": "Diese Formel nennt Daten, die es nicht gibt.",
       "value_computed": "Dies ist berechnet: Es kann nicht eingegeben werden.",
-      "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel."
+      "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel.",
+      "not_in_space": "Diese Datei befindet sich in deinem eigenen Bereich. Lege sie zuerst in den geteilten Bereich: Dann können alle sie lesen.",
+      "in_a_space": "Diese Unterhaltung wird von allen in einem geteilten Bereich gelesen. Führe sie dort weiter."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -4969,6 +4976,9 @@
       },
       "page": {
         "shared": "Eine mit dir geteilte Seite"
+      },
+      "space": {
+        "answered": "Antwort in einem geteilten Bereich"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -5703,6 +5713,16 @@
       "propose": "{count, plural, one {{names} kommt etwa zur Zeit deines Briefings.} other {{names} kommen etwa zur Zeit deines Briefings.}} Im Briefing mitgeteilt, erhältst du eine Nachricht statt mehrerer und bezahlst eine Anfrage an dein Modell statt jeweils eine.",
       "accept": "Ins Briefing aufnehmen",
       "keepApart": "Getrennt lassen"
+    },
+    "forWhom": {
+      "label": "Wer liest die Antwort?",
+      "me": "Nur ich",
+      "meHint": "Sie arbeitet mit allem, was Bragnan über dich weiß, und antwortet nur dir.",
+      "space": "Alle in {name}",
+      "spaceHint": "Sie arbeitet nur mit dem, was der Bereich teilt, und antwortet in einer Unterhaltung dort.",
+      "spaceAbout": "Sie verwendet nichts von dir: kein Gedächtnis, keinen Kalender, keine E-Mails. Die Mitglieder lesen jede Antwort und werden darüber benachrichtigt, wie ihre Benachrichtigungen eingestellt sind. Die Kosten trägst du.",
+      "onlyNew": "Melde uns nur, wenn etwas neu ist",
+      "onlyNewHelp": "Bragnan vergleicht mit dem, was es beim letzten Mal gesagt hat. Wenn sich nichts geändert hat, wird niemand benachrichtigt und der Unterhaltung wird nichts hinzugefügt."
     }
   },
   "files": {
@@ -12631,6 +12651,7 @@
       "vault_unshare": "Hat das Teilen eines Tresoreintrags beendet",
       "vault_update": "Hat einen Tresoreintrag geändert",
       "vault_update_fields": "Hat die Felder eines Tresoreintrags geändert",
+      "workspace_conversation_deleted": "Eine Unterhaltung eines Bereichs gelöscht",
       "workspace_create": "Hat einen Bereich erstellt",
       "workspace_guidance": "Hat die Anweisungen eines Bereichs geändert",
       "workspace_member_left": "Hat einen Bereich verlassen",
@@ -15482,6 +15503,12 @@
         "minutes_60": "Nach 1 Stunde",
         "minutes_240": "Nach 4 Stunden",
         "minutes_480": "Nach 8 Stunden"
+      },
+      "feature_space_threads": {
+        "name": "Unterhaltungen in geteilten Bereichen",
+        "about": "Die Mitglieder eines geteilten Bereichs schreiben in derselben Unterhaltung an Bragnan, und alle lesen, was es antwortet. Es arbeitet dann mit den Dateien, den Aufgaben und den Tabellen des Bereichs, niemals mit dem Gedächtnis, den E-Mails oder dem Kalender von jemandem. Jede Anfrage zählt in den Grenzen desjenigen, der sie stellt.",
+        "value_on": "Ein: Eine Anfrage kann für einen ganzen Bereich geschrieben werden",
+        "value_off": "Aus: Jede Anfrage wird nur von dem gelesen, der sie stellt, und die bereits vorhandenen Unterhaltungen werden nicht angezeigt"
       }
     },
     "amounts": {
@@ -17186,6 +17213,16 @@
       "title": "Terminal schließen?",
       "what": "Ein Befehl, der darin noch läuft, wird gestoppt, und was auf dem Bildschirm steht, wird nicht gespeichert.",
       "do": "Schließen"
+    },
+    "spaceThread": {
+      "title": "„{name}“ für alle löschen?",
+      "what": "Was alle darin geschrieben haben und was Bragnan geantwortet hat, wird endgültig gelöscht. Die erstellten Dateien, Aufgaben und Tabellen bleiben im Bereich.",
+      "do": "Löschen"
+    },
+    "spaceAutomation": {
+      "title": "„{name}“ pausieren?",
+      "what": "Sie antwortet nicht mehr in diesem Bereich. {who} wird benachrichtigt und ist der Einzige, der sie wieder einschalten kann.",
+      "do": "Pausieren"
     }
   },
   "brief": {
@@ -17625,13 +17662,21 @@
       "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl.",
       "send": "Legt Dateien dieses Geräts auf dem Server im Ordner ab, in dem sich das Terminal befindet, und schreibt ihren Pfad in die Befehlszeile. Keine andere Datei wird ersetzt. Du kannst Dateien auch auf das Terminal ziehen oder ein Bild hineinkopieren."
     },
-    "filesPaste": "Füge hier ein, was du ausgeschnitten oder kopiert hast. Ausgeschnittenes verlässt den Ordner, in dem es war; Kopiertes bleibt dort ebenfalls."
+    "filesPaste": "Füge hier ein, was du ausgeschnitten oder kopiert hast. Ausgeschnittenes verlässt den Ordner, in dem es war; Kopiertes bleibt dort ebenfalls.",
+    "spaces": {
+      "told": "Wenn eingeschaltet, erhältst du jedes Mal eine Benachrichtigung, wenn jemand anderem in dieser Unterhaltung geantwortet wird, wie deine Benachrichtigungen eingestellt sind.",
+      "pause": "Sie antwortet hier nicht mehr. {name} wird benachrichtigt und ist die einzige Person, die sie wieder einschalten kann.",
+      "toldAutomatic": "Nur für dich. Wenn eingeschaltet, erhältst du jedes Mal eine Benachrichtigung, wenn diese Automatisierung etwas zu sagen hat, wie deine Benachrichtigungen eingestellt sind. Ausgeschaltet werden die anderen weiterhin benachrichtigt, und du kannst ihre Antworten hier lesen.",
+      "makeAutomatic": "Du wählst, wann sie startet und was sie tut. Alle in diesem Bereich lesen ihre Antworten; sie verwendet nur, was der Bereich teilt.",
+      "answers": "Öffnet die Unterhaltung, in die diese Automatisierung schreibt. Du kannst sie dort fortsetzen."
+    }
   },
   "asGoal": {
     "title": "Ziel",
     "hint": "Bragnan arbeitet selbstständig weiter, bis es erreicht ist, höchstens {$goalTurns} Runden. Jede Runde kostet so viel wie eine Anfrage.",
     "remove": "Nur einmal antworten",
     "private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
+    "space": "Ein Ziel gehört einer einzelnen Person: Es wird nicht in einer Unterhaltung eines Raums angegeben.",
     "role": "Deine Rolle erlaubt es Bragnan nicht, selbstständig zu arbeiten."
   },
   "selfCheck": {
@@ -18479,5 +18524,78 @@
       "where": "Fotos und Dateien gelangen in den Ordner, in dem sich das Terminal befindet, und ihr Pfad wird in die Befehlszeile geschrieben. Keine andere Datei wird ersetzt."
     },
     "press": "Hier drücken, um ein Terminal zu öffnen"
+  },
+  "spaces": {
+    "intro": "In einem geteilten Bereich schreiben mehrere Personen in derselben Unterhaltung an Bragnan, mit den Dateien, Aufgaben und Tabellen, die sie teilen.",
+    "all": "Alle meine Bereiche",
+    "unread": "{count, plural, one {# Unterhaltung mit etwas Neuem} other {# Unterhaltungen mit etwas Neuem}}",
+    "conversations": "{count, plural, =0 {Noch keine Unterhaltung} one {# Unterhaltung} other {# Unterhaltungen}}",
+    "views": {
+      "conversations": "Unterhaltungen",
+      "automations": "Automatisierungen",
+      "settings": "Einstellungen des Bereichs"
+    },
+    "none": {
+      "title": "Du bist noch in keinem geteilten Bereich",
+      "about": "Erstelle einen für deine Familie, dein Team oder deine Freunde: du teilst Dateien, Aufgaben und Tabellen und schreibst gemeinsam an Bragnan.",
+      "make": "Geteilten Bereich erstellen"
+    },
+    "empty": {
+      "title": "Hier wurde noch nichts gesagt",
+      "about": "Schreibe oben: Alle in diesem Bereich lesen deine Nachricht und die Antwort und können weiterschreiben."
+    },
+    "onlyRead": "Du kannst die Unterhaltungen dieses Bereichs lesen. Die Eigentümer können dir erlauben, darin zu schreiben.",
+    "new": "etwas Neues",
+    "you": "Du",
+    "older": "Zeigen, was vorher gesagt wurde",
+    "back": "Zurück zu den Unterhaltungen",
+    "rename": "Unterhaltung umbenennen",
+    "delete": "Unterhaltung löschen",
+    "name": "Name",
+    "nameAbout": "Alle im Bereich sehen ihn.",
+    "told": {
+      "on": "Du wirst benachrichtigt",
+      "off": "Benachrichtige mich"
+    },
+    "state": {
+      "works": "Bragnan arbeitet daran",
+      "waits": "Bragnan wartet auf {name}",
+      "failed": "Diese Anfrage ist fehlgeschlagen.",
+      "cancelled": "Diese Anfrage wurde gestoppt."
+    },
+    "audience": {
+      "who": "Wer liest es?",
+      "me": "Nur ich",
+      "meAbout": "Bragnan kennt dich: dein Gedächtnis, deinen Kalender, deine E-Mails. Niemand sonst liest es.",
+      "space": "Alle in {name}",
+      "spaceAbout": "Alle Mitglieder lesen deine Nachricht und die Antwort. Bragnan verwendet nur, was der Bereich teilt, nichts von dir."
+    },
+    "automations": {
+      "list": "Automatisierungen dieses Bereichs",
+      "none": "Noch keine Automatisierung antwortet in diesem Bereich",
+      "about": "Was Bragnan hier von selbst tut, zu einer bestimmten Zeit oder wenn etwas passiert. Alle im Bereich lesen seine Antworten und werden darüber benachrichtigt. Du kannst das für dich ausschalten, Automatisierung für Automatisierung.",
+      "make": "Neue Automatisierung für diesen Bereich",
+      "of": "erstellt von {name}",
+      "yours": "von dir erstellt",
+      "onEvent": "Wenn etwas passiert",
+      "answers": "Ihre Antworten",
+      "change": "Ändern",
+      "pause": "Pausieren",
+      "pausedInfo": "Sie antwortet nicht, bis {name} sie wieder einschaltet.",
+      "badge": "Von einer Automatisierung beantwortet",
+      "by": "{automation}, erstellt von {name}",
+      "told": "Benachrichtigt mich",
+      "notTold": "Benachrichtigt mich nicht"
+    },
+    "settings": {
+      "pages": "Seiten dieses Bereichs",
+      "pagesAbout": "Die Seiten, die allen im Space angezeigt werden.",
+      "noPage": "Diesem Space wird keine Seite angezeigt. Öffne eine deiner Seiten und wähle dann „Teilen“.",
+      "allPages": "Alle Seiten",
+      "groups": "Gruppen deiner Chat-Apps",
+      "groupsAbout": "Die Gruppen, die du verbunden hast, in denen die Mitglieder dieses Spaces Antworten zu dem erhalten, was der Space teilt.",
+      "noGroup": "Keine deiner Gruppen bezieht sich auf diesen Space.",
+      "setGroups": "In Chat-Apps auswählen"
+    }
   }
 }

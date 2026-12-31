@@ -16,6 +16,7 @@ import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
 import { DemoLife } from "./life";
 import { DemoPages, Refused } from "./pages";
+import { DemoSpaces } from "./spaces";
 import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
@@ -200,6 +201,7 @@ export class DemoApi {
   private readonly tables: DemoTables;
   private readonly pages: DemoPages;
   private readonly life: DemoLife;
+  private readonly spaces: DemoSpaces;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -248,10 +250,12 @@ export class DemoApi {
       (source) => this.counted(source),
     );
     this.life = new DemoLife(this.state);
+    this.spaces = new DemoSpaces(this.state);
     if (options.cards) {
       this.deal();
       this.life.fill();
       this.pages.fill(this.tables.fill());
+      this.spaces.fill();
     }
   }
 
@@ -294,6 +298,7 @@ export class DemoApi {
       return this.table(m, url, isItem(input) ? input : {});
     if (m === "POST" && path === VISIT) return this.visit(isItem(input) ? input : {});
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
+    if (this.spaces.has(m, path)) return this.thread(m, url, isItem(input) ? input : {});
     if (path === VALUES || path.startsWith(`${VALUES}/`))
       return this.value(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
@@ -358,6 +363,20 @@ export class DemoApi {
     if (answer instanceof Refused) return refused(answer);
     if (answer === undefined || !op) return problem(404, "No such page.", "not_found");
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  /** The conversations of the shared space (ADR-0271). */
+  private thread(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.spaces.answer(method, url, input);
+    if (answer instanceof Refused) return refused(answer);
+    if (!answer || !op) return problem(404, "No such conversation.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  /** Something that changes when one of these conversations does. */
+  said(): string {
+    return this.spaces.signature();
   }
 
   /** Data that the widgets of pages share (ADR-0285). */
@@ -724,6 +743,16 @@ export class DemoApi {
 
   private startRun(input: unknown): Response {
     const text = isItem(input) && typeof input.text === "string" ? input.text.trim() : "";
+    // For everybody in a space: it is in their conversation, and has no card.
+    if (isItem(input) && (input.shared === true || typeof input.thread_id === "string")) {
+      const reply = this.options.unknownReply();
+      const created = this.answered(text, reply);
+      const thread = this.spaces.ask(created.run, input, reply);
+      if (thread instanceof Refused) return refused(thread);
+      Object.assign(created.run, { thread_id: thread, private: "blank" });
+      this.keep({ ...created.run, question: text });
+      return json(201, created);
+    }
     const asked = this.options.recordedRequest?.(text) ?? text;
     const recorded = this.runs.find((r) => r.request.trim().toLowerCase() === asked.toLowerCase());
     if (recorded) {

@@ -3,6 +3,7 @@
 // A message asked again in other words, and the versions of the conversation that come of it (ADR-0199).
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createContext } from "react";
 import { stillThere } from "@bragnan/client/draft";
 import { optionsOf } from "@bragnan/client/requestLimits";
 import { unwrap } from "@bragnan/sdk";
@@ -43,6 +44,9 @@ export function useEditMessage(runId: string) {
   });
   return () => mutate();
 }
+
+/** Around a conversation of a shared space (ADR-0271): what everybody read is not said in other words afterwards. */
+export const KeptAsSaid = createContext(false);
 
 /** Whether this message is the one being changed. */
 export const useIsEdited = (runId: string) => useUi((s) => s.editing?.id === runId);

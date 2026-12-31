@@ -145,6 +145,15 @@
       "section": "features"
     },
     {
+      "id": "space_threads",
+      "name": "Conversations in shared spaces",
+      "about": "The members of a shared space write to Bragnan in the same conversation, with what the space shares, and all read the answers",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "group_spaces",
       "name": "Shared spaces in groups",
       "about": "A group of a chat app answers the members of a shared space, with its files and tasks; everybody in the group reads it",

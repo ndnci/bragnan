@@ -21,7 +21,7 @@ use bragnan_agent::{
     private::{self, Private},
     protocol::{DELTA_EVENT, THOUGHT_EVENT},
     runs::{self, Conversation, Message, Run, StartRun},
-    sources, versions,
+    sources, threads, versions,
 };
 use bragnan_core::Error;
 use bragnan_db::{Scope, db_err, sqlx};
@@ -108,7 +108,7 @@ pub struct CreateRunRequest {
     pub check: bool,
     /// The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
     /// reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
-    /// `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
+    /// `goal_in_a_space`, `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
     #[serde(default)]
     pub goal: bool,
     /// What the assistant does in this conversation is accepted beforehand (ADR-0283), from this message on: it stops asking, but
@@ -135,6 +135,12 @@ pub struct CreateRunRequest {
     /// stays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`
     /// while that request is not over.
     pub edits: Option<Uuid>,
+    /// It is written in this conversation of a shared space (ADR-0271): all the members of the space read it and its answer. It has what
+    /// the space shares, and nothing of the person. Only files of the space go with it (field `attachments`, `not_in_space`).
+    pub thread_id: Option<Uuid>,
+    /// It begins a conversation of the space `workspace_id`, which all its members read, as with `thread_id`.
+    #[serde(default)]
+    pub shared: bool,
     /// With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,
     /// its budget and its time are not taken again, for a client that showed them and let the person change them.
     #[serde(default)]
@@ -234,6 +240,8 @@ pub struct RunDto {
     pub finished_at: Option<String>,
     /// Its conversation is private: `with_memory` or `blank` (ADR-0118).
     pub private: Option<String>,
+    /// The conversation of a shared space it was written in, which all its members read (ADR-0271).
+    pub thread_id: Option<Uuid>,
     /// Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub waits: Option<BlockedDto>,
@@ -343,6 +351,7 @@ impl From<Run> for RunDto {
             started_at: r.started_at.map(rfc3339),
             finished_at: r.finished_at.map(rfc3339),
             private: r.private,
+            thread_id: r.thread_id,
             waits: None,
             question: None,
             attachments: None,
@@ -451,6 +460,15 @@ pub async fn create(
     if req.edits.is_some() && !state.cfg.features.has(versions::FEATURE) {
         return Err(Error::field("edits", "feature_off").into());
     }
+    let thread = match (req.thread_id, req.shared, req.workspace_id) {
+        (None, false, _) => None,
+        _ if !state.cfg.features.has(threads::FEATURE) => {
+            return Err(Error::field("thread_id", "feature_off").into());
+        }
+        (Some(id), ..) => Some(threads::Written::In(id)),
+        (None, true, Some(space)) => Some(threads::Written::New { space }),
+        (None, true, None) => return Err(Error::field("workspace_id", "required").into()),
+    };
     if req.check && !state.cfg.features.has(bragnan_agent::self_check::FEATURE) {
         return Err(Error::field("check", "feature_off").into());
     }
@@ -496,6 +514,7 @@ pub async fn create(
         moving: None,
         import: None,
         space: None,
+        thread,
         about_automation: None,
     };
     if req.usual {

@@ -1,6 +1,8 @@
 {
   "open_link": "Open Bragnan: {url}",
   "page_shared": "{name} shared this page with you.",
+  "space_answered": "{name} asked: {asked}",
+  "space_paused": "{name} paused it: it answers in a shared space they run. You can let it go on in Automations.",
   "email_footer": "You receive this email because email notifications are on. Change it in My Bragnan, Notifications.",
   "digest_subject": "Bragnan: {n} notifications",
   "digest_intro": "Here is what happened since your last digest:",
