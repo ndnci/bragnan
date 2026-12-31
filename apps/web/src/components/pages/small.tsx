@@ -20,6 +20,7 @@ import {
   IconWind,
   type Icon,
 } from "@tabler/icons-react";
+import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { createElement, useEffect, useRef, useState } from "react";
 import { utc } from "@bragnan/client/calendar";
@@ -59,13 +60,15 @@ function skyIcon(sky: Sky | null, daylight = true): Icon {
 
 /** Now and the days to come, somewhere. */
 export function WeatherTile({ config }: { config: TileConfig }) {
-  const t = useTranslations("pages.weather");
-  const format = useFormatter();
   const weather = useWeather(config.lat ?? 0, config.lon ?? 0);
   if (weather.isError && !weather.data) return <Failed error={weather.error} />;
   if (!weather.data) return <ListSkeleton rows={2} />;
-  const w = weather.data;
-  const { unit } = config;
+  return <Weather weather={weather.data} unit={config.unit} />;
+}
+
+export function Weather({ weather: w, unit }: { weather: Schemas["Weather"]; unit: TileConfig["unit"] }) {
+  const t = useTranslations("pages.weather");
+  const format = useFormatter();
   const as = (celsius: number) => `${format.number(degrees(celsius, unit))}°`;
   const sky = skyOf(w.code);
   return (
@@ -257,8 +260,12 @@ export function TimerTile({ id, minutes }: { id: string; minutes: number }) {
 
 /** A picture of the person's files. */
 export function ImageTile({ id, title }: { id: string; title: string | null }) {
-  const t = useTranslations("pages.image");
   const file = useFile(id).data;
+  return <TilePicture src={fileContentUrl(id)} alt={title ?? file?.name ?? ""} />;
+}
+
+export function TilePicture({ src, alt }: { src: string; alt: string }) {
+  const t = useTranslations("pages.image");
   const [gone, setGone] = useState(false);
   if (gone)
     return (
@@ -271,8 +278,8 @@ export function ImageTile({ id, title }: { id: string; title: string | null }) {
     // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
     <img
       className="page-image"
-      src={fileContentUrl(id)}
-      alt={title ?? file?.name ?? ""}
+      src={src}
+      alt={alt}
       loading="lazy"
       decoding="async"
       onError={() => setGone(true)}

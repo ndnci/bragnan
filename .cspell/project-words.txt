@@ -844,6 +844,8 @@ webauthn
 webcal
 webdav
 webde
+webglcontextlost
+webglcontextrestored
 webmock
 webpush
 webrtc
@@ -1210,8 +1212,17 @@ netavark
 libpod
 sockopt
 freebind
+APIVFS
+GRANIAN
+NETLINK
+nsenter
+resolv
+SUIDSGID
+Tunables
+userdel
 Ottosson
 generationtime
+cgroupns
 aeroway
 daddr
 dirflg
@@ -1229,6 +1240,7 @@ getextrema
 getpixel
 issuecomment
 tobytes
+userns
 grecaptcha
 frcaptcha
 remoteip

@@ -50,7 +50,7 @@ pub struct RunLimits {
     /// Calls to the model that decide what to do next.
     pub turns: u32,
     pub actions: u32,
-    /// Read and written, its helpers included.
+    /// Read and written, its helpers included; what the provider still had of the call before counts for a tenth.
     pub tokens: u64,
     /// Sub-tasks given to helpers, and how many work at the same time.
     pub helpers: u32,
@@ -120,9 +120,21 @@ impl RequestLimits {
     /// How many times a request may go on by itself.
     pub const GO_ON_TIMES: [u16; 5] = [1, 2, 3, 5, 10];
 
-    /// The limits of a request: those of a deep research when `research`.
+    /// The limits of a request: those of a deep research when `research`, which never gives less than an ordinary
+    /// request has. Its time stays its own: an ordinary request has none.
     pub fn of(&self, research: bool) -> RunLimits {
-        if research { self.research } else { self.ordinary }
+        let (ordinary, deep) = (self.ordinary, self.research);
+        if !research {
+            return ordinary;
+        }
+        RunLimits {
+            turns: deep.turns.max(ordinary.turns),
+            actions: deep.actions.max(ordinary.actions),
+            tokens: deep.tokens.max(ordinary.tokens),
+            helpers: deep.helpers.max(ordinary.helpers),
+            helpers_at_once: deep.helpers_at_once.max(ordinary.helpers_at_once),
+            minutes: deep.minutes,
+        }
     }
 
     fn from_env(get: &impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
@@ -828,6 +840,9 @@ pub struct WebSearchConfig {
     /// `BRAGNAN_SEARXNG_SECRET`, written by the installer. `None` for a SearXNG somewhere else, which goes out by
     /// itself.
     pub away: Option<Secret<String>>,
+    /// Where the search part of this server reaches Bragnan for such a search: `BRAGNAN_SEARCH_RELAY_ADDR`. Every
+    /// address of a container, and one address of the machine without containers (ADR-0262).
+    pub away_at: std::net::Ipv4Addr,
 }
 
 /// Expo's endpoint for sending push notifications.
@@ -3220,12 +3235,23 @@ fn research_sources_from(
                     .filter(|_| ours.as_deref() == Some(url))
                     .map(Secret::new)
             };
+            let away_at = match given("BRAGNAN_SEARCH_RELAY_ADDR").map(|a| a.parse()) {
+                None => std::net::Ipv4Addr::UNSPECIFIED,
+                Some(Ok(at)) => at,
+                Some(Err(_)) => {
+                    return Err(ConfigError::Invalid {
+                        key: "BRAGNAN_SEARCH_RELAY_ADDR",
+                        reason: "must be an IPv4 address".into(),
+                    });
+                }
+            };
             match given("BRAGNAN_SEARXNG_URL").or_else(|| ours.clone()) {
                 // Without an address, nothing to search with: the setting says so.
                 None => None,
                 Some(url) if is_base_url(&url) => Some(WebSearchConfig {
                     service: SearchService::Searxng,
                     away: away(&url),
+                    away_at,
                     url,
                     api_key: None,
                 }),
@@ -3248,6 +3274,7 @@ fn research_sources_from(
                 },
                 api_key: Some(api_key),
                 away: None,
+                away_at: std::net::Ipv4Addr::UNSPECIFIED,
             }),
         },
     };
@@ -4736,6 +4763,18 @@ mod tests {
     }
 
     #[test]
+    fn deep_research_never_has_less_than_an_ordinary_request() {
+        let mut limits = RequestLimits::DEFAULT;
+        assert_eq!(limits.of(true), limits.research);
+        limits.ordinary.tokens = 8_000_000;
+        limits.ordinary.turns = 150;
+        let deep = limits.of(true);
+        assert_eq!((deep.tokens, deep.turns), (8_000_000, 150));
+        assert_eq!((deep.actions, deep.minutes), (300, Some(120)));
+        assert_eq!(limits.of(false), limits.ordinary);
+    }
+
+    #[test]
     fn the_kits_of_the_installer_are_a_list_of_names() {
         let kits = |value: &str| {
             cfg(&[
@@ -5037,6 +5076,17 @@ mod tests {
         ])
         .unwrap_or_else(|e| panic!("{e}"));
         assert!(off.web.is_none());
+        // It listens where it is told to, and nowhere else.
+        let here = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "searxng"),
+            ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+            ("BRAGNAN_SEARCH_RELAY_ADDR", "127.83.4.4"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            here.web.map(|w| w.away_at.to_string()).as_deref(),
+            Some("127.83.4.4")
+        );
         // Without any address, it is not offered.
         let nowhere = sources(&[("BRAGNAN_WEB_SEARCH", "searxng")]).unwrap_or_else(|e| panic!("{e}"));
         assert!(nowhere.web.is_none());
@@ -5067,6 +5117,10 @@ mod tests {
         assert_eq!(places.places_url.as_deref(), Some("http://photon:2322"));
         for bad in [
             [("BRAGNAN_WEB_SEARCH", "bing"), ("", "")],
+            [
+                ("BRAGNAN_WEB_SEARCH", "searxng"),
+                ("BRAGNAN_SEARCH_RELAY_ADDR", "worker"),
+            ],
             [
                 ("BRAGNAN_WEB_SEARCH", "searxng"),
                 ("BRAGNAN_SEARXNG_URL", "search:8080"),

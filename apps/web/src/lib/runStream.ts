@@ -25,6 +25,7 @@ import { CatchUp } from "./catchUp";
 import { isCut } from "./offline/device";
 import { keepRequest, keptRequest } from "./offline/requests";
 import { keepOver, overAs } from "./runsOver";
+import { requestQuery } from "./api";
 import { inboxKeys } from "./queryKeys";
 import { useUi, type PresenceState } from "./store";
 import { signalUniverse as signal } from "@bragnan/presence/universe";
@@ -783,7 +784,10 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         handed_by?: unknown;
         cancel_requested?: boolean;
         conclude?: boolean;
+        accept_all?: boolean;
       };
+      // Changed here or elsewhere: the message box shows it (`accepting.ts`).
+      if (p.accept_all !== undefined) void qc.invalidateQueries({ queryKey: requestQuery(runId).queryKey });
       const phase = p.status;
       if (!phase) return;
       if (phase !== "running") streamed = false;

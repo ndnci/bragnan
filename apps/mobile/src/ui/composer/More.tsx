@@ -12,14 +12,23 @@ import { asUsual, NO_OPTIONS, sameUsual } from "@bragnan/client/requestLimits";
 import { fold } from "@bragnan/client/table";
 import { offersThinking, THINKING, thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
-import { Actions, Button, Field, Note, Notice } from "../kit";
+import { Actions, Button, Field, Note, Notice, Toggle } from "../kit";
 import { SEARCH_FROM } from "../Pick";
 import { Sheet } from "../Sheet";
 import { usePreferences } from "@/layout";
 import { useFailure } from "../failure";
 import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
-import { useFeature, useMay, useModels, useUrgentRule, useUsual, type Change, type Message } from "./message";
+import {
+  useFeature,
+  useMay,
+  useModels,
+  useUrgentRule,
+  useUsual,
+  type Accepts,
+  type Change,
+  type Message,
+} from "./message";
 import { Text } from "@/ui/Text";
 
 export type Pane = "attach" | "more" | "thinking" | "model" | "budget";
@@ -29,6 +38,8 @@ export function More({
   onPane,
   message,
   onChange,
+  accepts,
+  kept,
   onPhotos,
   onCamera,
   onScan,
@@ -39,6 +50,9 @@ export function More({
   onPane: (pane: Pane | null) => void;
   message: Message;
   onChange: Change;
+  accepts: Accepts;
+  /** Whether everything would be accepted in the next conversations too, if what is chosen here is kept for them. */
+  kept: boolean;
   onPhotos: () => void;
   onCamera: () => void;
   /** Photographs a paper document, page by page. */
@@ -53,6 +67,7 @@ export function More({
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
   const tg = useTranslations("shared.asGoal");
+  const ta = useTranslations("shared.acceptAll");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
   const goals = useFeature("goals");
@@ -63,7 +78,8 @@ export function More({
   const failure = useFailure();
   const usual = useUsual();
   const { save } = usePreferences();
-  const none = sameUsual(message.options, NO_OPTIONS);
+  const keepable = { ...message.options, acceptAll: kept };
+  const none = sameUsual(keepable, NO_OPTIONS);
   // Its content stays while it goes down.
   const [shown, setShown] = useState<Pane>("more");
   if (pane && pane !== shown) setShown(pane);
@@ -90,6 +106,8 @@ export function More({
   }[shown];
   return (
     <Sheet
+      // The models and the limits have a list of their own, under what stays in place.
+      scrolls={shown !== "model" && shown !== "budget"}
       open={pane !== null}
       title={title}
       close={tp("close")}
@@ -109,6 +127,18 @@ export function More({
       )}
       {shown === "more" && (
         <>
+          {/* On at any moment, also while a request works or waits: it is the conversation's, not the message's. */}
+          {accepts.offered && (
+            <Line
+              icon="acceptAll"
+              label={ta("title")}
+              hint={accepts.shared ? ta("shared") : ta("hint")}
+              toggle
+              on={accepts.on}
+              off={accepts.shared}
+              onPress={() => accepts.set(!accepts.on)}
+            />
+          )}
           <Line
             icon="research"
             label={ts("research")}
@@ -182,14 +212,22 @@ export function More({
             on={message.model !== null || !!choice?.kept}
             onPress={() => onPane("model")}
           />
-          {!message.edits && !sameUsual(options, usual) && (
+          {!message.edits && !sameUsual(keepable, usual) && (
             <Line
               icon="pin"
               label={tus(none ? "keepNone" : "keep")}
-              hint={tus(none ? "keepNoneHint" : options.research ? "keepResearchHint" : "keepHint")}
+              hint={tus(
+                none
+                  ? "keepNoneHint"
+                  : kept
+                    ? "keepAcceptHint"
+                    : options.research
+                      ? "keepResearchHint"
+                      : "keepHint",
+              )}
               on={false}
               onPress={() => {
-                save.mutate(asUsual(options), {
+                save.mutate(asUsual(keepable), {
                   onError: (e) => Alert.alert(ts("more"), failure(e, String(e))),
                 });
                 close();
@@ -258,6 +296,7 @@ function Line({
   label,
   hint,
   on,
+  toggle = false,
   off = false,
   onPress,
 }: {
@@ -265,15 +304,17 @@ function Line({
   label: string;
   hint?: string | null;
   on: boolean;
+  /** A switch, and not something chosen for the message. */
+  toggle?: boolean;
   off?: boolean;
   onPress: () => void;
 }) {
   const theme = useTheme();
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={toggle ? "switch" : "button"}
       accessibilityLabel={hint ? `${label}. ${hint}` : label}
-      accessibilityState={{ disabled: off, selected: on }}
+      accessibilityState={toggle ? { disabled: off, checked: on } : { disabled: off, selected: on }}
       disabled={off}
       onPress={onPress}
       style={({ pressed }) => [styles.line, { opacity: pressed ? 0.7 : 1 }]}
@@ -283,7 +324,18 @@ function Line({
         <Text style={[styles.name, { color: off ? theme.muted : theme.text }]}>{label}</Text>
         {hint && <Note>{hint}</Note>}
       </View>
-      {on && <Icon name="check" size={20} color={theme.accent} />}
+      {toggle ? (
+        // The line is what is pressed and read; this only shows it.
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Toggle label={label} value={on} disabled={off} onChange={onPress} />
+        </View>
+      ) : (
+        on && <Icon name="check" size={20} color={theme.accent} />
+      )}
     </Pressable>
   );
 }

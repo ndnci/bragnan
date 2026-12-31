@@ -325,6 +325,12 @@ already did is not done twice. If you leave five in a row, it stops for a month.
 you, and an administrator for everyone in **Administration → Features**. In the terminal, the command to use is written after the answer.
 ([ADR-0230](../architecture/adr/0230-advice-under-an-answer.md))
 
+## Accept everything
+
+Tired of saying yes? In the **+** of the message box, **Accept everything** stops the questions in one conversation, at any moment: Bragnan sends, changes and
+deletes without asking you first. A label shows it as long as it is on. It still asks before it pays, and for a few other things.
+([Accept everything](accept-everything.md), [ADR-0283](../architecture/adr/0283-accept-everything-in-a-conversation.md))
+
 ## Quick or deep thinking
 
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the
@@ -508,6 +514,10 @@ administrators a request and is told of their answer.
   to show it; the values are then read again every few minutes at most, however many visitors there are. When you change the app, you
   decide when visitors see it. Take a page off from the same button, or in **My Bragnan → Devices**. An administrator
   turns this on in **Administration → Features**. ([ADR-0202](../architecture/adr/0202-an-app-on-the-web.md))
+- **A page of yours can be seen by others**: **Share** invites people, or a shared space, to see it or to change it with you. It can
+  also have its own address on the web, with a password and an end if you want them; what it would show to everyone is said before. Your
+  email, your bank, your health and the box to ask Bragnan are never on it. An administrator turns the web part on in **Administration →
+  Features**. ([Pages](pages.md), [ADR-0270](../architecture/adr/0270-pages-shown-to-others.md))
 - **Skills** are reusable procedures. Fifty-nine come with Bragnan, for email, meetings, writing,
   money, travel, home, study and code, kept up to date unless you change them. Others are written by
   you, proposed by Bragnan, imported as a `SKILL.md` or a skill folder with references and scripts, or

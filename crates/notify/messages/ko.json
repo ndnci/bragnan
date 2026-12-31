@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnan 열기: {url}",
+  "page_shared": "{name}님이 이 페이지를 공유했습니다.",
   "email_footer": "이메일 알림이 켜져 있어 이 이메일을 받았습니다. 내 Bragnan, 알림에서 변경할 수 있습니다.",
   "digest_subject": "Bragnan: {n}개의 알림",
   "digest_intro": "마지막 요약 이후 발생한 상황입니다:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "동시에 열리는 작업실이 너무 많아 일부 요청이 대기해야 합니다. “상태”는 이 서버가 가질 수 있는 작업실 수와 변경 위치를 알려줍니다.",
   "limit_worker_body": "서버가 이미 처리할 수 있는 최대 작업을 처리 중이므로 요청이 자주 대기합니다. “상태”는 수행할 수 있는 조치를 알려줍니다.",
   "sandbox_off_body": "더 이상 프로그램을 시작하지 않으므로, Bragnan은 서버를 보호하기 위해 시도를 중단했습니다. 컨테이너 엔진이 말합니다: {reason}. 상태에서 수행할 작업을 확인하세요.",
+  "terminal_title": "{person}님이 서버에서 터미널을 열었습니다",
+  "terminal_body": "서버의 모든 관리자에게 알림이 전송됩니다. 아무도 예상하지 못한 일이라면 관리 > 기능에서 터미널을 끄고 이 계정이 로그인된 기기에서 로그아웃하세요.",
   "model_ending_title": "{model}이(가) {date}에 종료됩니다",
   "model_ending_body": "{provider}이(가) 종료를 발표했으며, 귀하가 이 모델을 선택했습니다. 그 날짜 이전에 다른 모델을 선택하십시오.",
   "model_gone_title": "{model}이(가) 더 이상 제공되지 않습니다",

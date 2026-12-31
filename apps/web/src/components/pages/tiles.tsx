@@ -81,20 +81,20 @@ export function AgendaTile() {
                   timeZone: "UTC",
                 })}
           </h3>
-          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+          <ul className="m-0 grid list-none grid-cols-[minmax(72px,max-content)_minmax(0,1fr)] gap-x-3 gap-y-1 p-0">
             {list.map((e) => (
-              <li key={`${e.event_id}/${e.start}`}>
+              <li key={`${e.event_id}/${e.start}`} className="col-span-2 grid grid-cols-subgrid">
                 <button
                   type="button"
-                  className="flex w-full cursor-pointer gap-3 rounded-lg px-2 py-1 text-start text-sm hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]"
+                  className="col-span-2 grid cursor-pointer grid-cols-subgrid rounded-lg px-2 py-1 text-start text-sm hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]"
                   onClick={() => go({ panel: "calendar", view: "day", date: day })}
                 >
-                  <span className="w-[52px] shrink-0 whitespace-nowrap tabular-nums text-accent">
+                  <span className="whitespace-nowrap tabular-nums text-accent">
                     {e.all_day
                       ? t("allDay")
                       : format.dateTime(new Date(e.start), { timeStyle: "short", timeZone: tz })}
                   </span>
-                  <span className="min-w-0 flex-1 truncate" dir="auto">
+                  <span className="truncate" dir="auto">
                     {e.title}
                   </span>
                 </button>

@@ -239,7 +239,19 @@
       "quiet": "Nada foi entendido ainda. Fale um pouco mais perto do microfone ou comece novamente.",
       "again": "Começar novamente",
       "againInfo": "Fecha o microfone e abre-o mais uma vez. O que já foi entendido é mantido.",
-      "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições."
+      "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições.",
+      "device": "O ditado deste dispositivo não responde. É uma falha dos iPhones e iPads desde o iOS 27. Feche o Bragnan completamente e abra-o novamente, ou use o microfone do teclado. Um administrador também pode instalar o serviço de voz em Administração, Servidor: o Bragnan então escuta por conta própria.",
+      "server": "Ditar com o Bragnan",
+      "serverInfo": "Este servidor escuta em vez do seu navegador, até fechar a página. O que diz não sai dele.",
+      "installInfo": "Abre Administração, Servidor. Com o serviço de voz, o que todos ditam é compreendido neste servidor, e a falha do iPhone deixa de importar.",
+      "kept": "O que disse fica nesta página: não há nada a dizer de novo.",
+      "keptDevice": "O que disse fica guardado neste dispositivo, mesmo que feche o Bragnan.",
+      "waits": "Algo que ditou ainda não foi escrito.",
+      "retryInfo": "Envia a sua gravação novamente, a partir do ponto onde parou.",
+      "leave": "Eliminar a gravação",
+      "leaveInfo": "Elimina o que acabou de dizer. Não é possível recuperá-lo.",
+      "leaveWords": "Manter apenas estas palavras",
+      "leaveWordsInfo": "Coloca as palavras acima na sua mensagem e elimina o resto da gravação."
     },
     "more": "Modelo, pesquisa aprofundada, orçamento…",
     "model": "Escolher um modelo",
@@ -427,7 +439,8 @@
       "home": "Ecrã inicial",
       "offered": "Funcionalidades",
       "overview": "Visão geral",
-      "directory": "Diretório da empresa"
+      "directory": "Diretório da empresa",
+      "terminal": "Terminal"
     },
     "appearance": "Aparência",
     "theme": "Tema",
@@ -2263,7 +2276,12 @@
       "goal_under_way": "Esta conversa já tem uma meta em curso.",
       "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
       "goals_full": "{$goalsOpen} metas já estão em andamento. Aguarde o término de uma ou desista de uma.",
-      "cannot_move": "Este serviço de e-mail não tem uma forma segura de mover um e-mail. Nada foi movido."
+      "cannot_move": "Este serviço de e-mail não tem uma forma segura de mover um e-mail. Nada foi movido.",
+      "nothing": "Nada aqui pode ser mostrado aos visitantes.",
+      "of_a_space": "Esta página é partilhada com um espaço inteiro: permanece na lista de todos os que lá estão.",
+      "with_password": "Uma página com palavra-passe não pode ser listada por motores de busca.",
+      "domain_taken": "Outra página já está neste domínio.",
+      "for_pages": "Este domínio está reservado para uma página: pare isso primeiro."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -3813,6 +3831,7 @@
     "thinking": "Raciocínio",
     "research": "Pesquisa aprofundada",
     "check": "Verificar antes de responder",
+    "accept": "Aceitar tudo",
     "limits": "Orçamento e tempo",
     "noLimits": "Nenhum próprio: aplicam-se os da instância.",
     "change": "Alterar",
@@ -3823,6 +3842,7 @@
     "keep": "Manter para os próximos",
     "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
     "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+    "keepAcceptHint": "Cada nova conversa começa com tudo aceite: o Bragnan age sem perguntar primeiro, até que isso seja alterado.",
     "keepNone": "Começar sem opção",
     "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
     "kept": "Mantido para os próximos pedidos"
@@ -4907,6 +4927,9 @@
       },
       "call": {
         "over": "Chamada encerrada"
+      },
+      "page": {
+        "shared": "Uma página partilhada consigo"
       }
     },
     "allRead": "Leu tudo.",
@@ -10338,6 +10361,7 @@
     "conversation": "Manter a conversa a decorrer",
     "conversationHint": "Após uma resposta ser lida, o microfone abre novamente e o que diz é enviado. Não diga nada para parar.",
     "privacy": "As gravações não são mantidas: são convertidas em texto e descartadas. Pode retirar o acesso ao microfone a qualquer momento nas definições do site do seu navegador.",
+    "privacyWaits": "Uma gravação que não pôde ser convertida em texto fica a aguardar neste dispositivo, durante uma semana no máximo, até que tente novamente ou a elimine.",
     "try": "Guardar e testar",
     "sample": "Olá! É assim que soarei quando ler as minhas respostas para si.",
     "local": {
@@ -10387,7 +10411,8 @@
     },
     "conversationNeeds": "Ative 'Ler respostas em voz alta' primeiro.",
     "manageModels": "Modelos de voz deste servidor",
-    "voicesNone": "Este fornecedor não fornece uma lista das suas vozes: digite o nome da que deseja."
+    "voicesNone": "Este fornecedor não fornece uma lista das suas vozes: digite o nome da que deseja.",
+    "systemFalters": "Neste dispositivo, este servidor escuta em vez do navegador: desde o iOS 27, o ditado dos iPhones e iPads para de responder após a primeira vez."
   },
   "wake": {
     "title": "Acordar o Bragnan por voz",
@@ -11321,6 +11346,7 @@
       "title": "Partes opcionais",
       "onPlatform": "{platform} executa estes serviços. Ativar ou desativar um implanta o Bragnan novamente lá.",
       "machine": "Este servidor tem {memory} de memória, {free} livres agora e {disk} livres no disco.",
+      "engine": "O Bragnan funciona {engine, select, none {sem contêineres, como serviços desta máquina} podman {em contêineres, com Podman} other {em contêineres, com Docker}}.",
       "needs": "Usa até {need} de memória.",
       "memory": "Usa até {need} de memória; {free} estão livres agora.",
       "short": "Isso é mais do que está livre: o servidor pode ficar lento ou parar outros serviços.",
@@ -12365,6 +12391,7 @@
       "agent_import_run": "Importou de outro assistente",
       "agent_import_archive_deleted": "Eliminou o arquivo comprimido de uma importação",
       "agent_import_undo": "Removeu o que uma importação trouxe",
+      "agent_accept_all": "Alterou se tudo está aceite numa conversa",
       "backups_make": "Solicitou uma cópia de segurança dos próprios dados",
       "backups_delete": "Eliminou uma cópia de segurança dos próprios dados",
       "backups_restore": "Voltou a uma cópia de segurança dos próprios dados",
@@ -12485,6 +12512,9 @@
       "admin_domains_verify": "Verificou um domínio",
       "admin_domains_mail": "Escolheu um domínio para e-mail",
       "admin_domains_main": "Alterou o domínio principal",
+      "admin_domains_pages": "Alterou se um domínio é mantido para páginas",
+      "admin_terminal_open": "Abriu um terminal do servidor",
+      "admin_terminal_close": "Fechou um terminal do servidor",
       "admin_domains_settled": "Marcou a mudança de domínio principal como concluída",
       "admin_domains_platform": "Serviu um domínio na plataforma de alojamento",
       "admin_domains_remove": "Removeu um domínio",
@@ -13030,6 +13060,14 @@
         "confirm": "Confirmar que está tudo alterado",
         "done": "Anotado. O domínio antigo ainda funciona."
       }
+    },
+    "forPages": {
+      "badge": "Para uma página",
+      "free": "Reservado para uma página: alguém deste Bragnan pode colocar uma lá. Até então, envia os visitantes para o domínio principal.",
+      "there": "Alguém deste Bragnan colocou uma página lá: os visitantes deste domínio veem-na.",
+      "keep": "Reservar para uma página",
+      "stop": "Parar de reservar para uma página",
+      "off": "As páginas na web estão desativadas em Administração, Funcionalidades."
     }
   },
   "github": {
@@ -13838,7 +13876,7 @@
       "copy_data": "Copia uma lista inteira de um serviço que ligou em APIs, como uma base de dados do Notion ou uma tabela do Airtable, para uma das suas tabelas. Lê a primeira página antes de começar; depois, este servidor continua em segundo plano, devagar o suficiente para o serviço. Após um erro, continua a partir da última linha e nenhuma linha é adicionada duas vezes. É uma única cópia: alterações posteriores no serviço não são trazidas. Nada é escrito ou eliminado no serviço, e a sua chave não vai para mais nenhum lugar. Num espaço partilhado, os outros veem as linhas.",
       "list_data_copies": "Lê a lista das suas próprias cópias: de qual serviço, para qual tabela, quantas linhas, o que ela espera e o que não pôde ser mantido. Não altera nada.",
       "list_pages": "Lê os nomes das suas páginas e, para uma delas, o que cada widget mostra: o seu tipo, o seu título, as primeiras palavras de uma nota ou de uma resposta fixada. Não altera nada e nunca vê as páginas de outra pessoa.",
-      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, e adiciona, altera ou remove os seus widgets, quando pedir. Uma nota ou uma resposta fixada que remove perde-se definitivamente. Eliminar uma página é outra ação, que pergunta a cada vez. Não pode mostrar ali nada que não poderia abrir.",
+      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca uma das suas imagens ou uma fotografia pronta por trás dela ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pede. Quando outros veem a página, pergunta-se-lhe primeiro. Uma nota ou uma resposta fixada que remove desaparece para sempre. Eliminar uma página é outra ação, que pergunta a cada vez. Não pode mostrar aí nada que não pudesse abrir por si.",
       "find_things": "Cole o endereço de algo no Bragnan, ou dê o seu nome: um item do cofre, um ficheiro, uma tarefa, uma tabela, uma página, uma automação, uma competência, uma aplicação. O Bragnan lê que tipo de coisa é, o seu nome, alguns factos como o seu estado ou o seu tamanho, e o que o utiliza. Nunca lê a palavra-passe ou a chave de um item do cofre, e vê apenas o que pode abrir. Não altera nada.",
       "delete_things": "Elimina o que pedir, uma coisa ou várias de uma vez: itens do cofre, automações, tabelas ou as suas colunas, páginas, pessoas, competências, pacotes e aplicações, definitivamente. Ficheiros e pastas vão para o lixo, onde pode restaurá-los. Vê primeiro o nome de cada coisa e o que a utiliza, e responde a cada vez; para um item do cofre, nenhuma definição responde por si. Se um deles não puder ser eliminado, nenhum será. O que uma aplicação guarda permanece, caso a instale novamente. Um item que vem do seu gestor de palavras-passe, ou que alguém partilhou consigo, nunca é eliminado.",
       "addresses_remove": "Remove um alias ou um endereço temporário no domínio deste Bragnan, definitivamente: não recebe mais nada a partir de então, e o que recebeu permanece. Responde a cada vez. O seu endereço principal contém a sua caixa de correio, por isso só você o pode remover, em O meu Bragnan, Endereços."
@@ -15275,6 +15313,24 @@
         "about": "As pessoas podem pedir ao Bragnan que reveja a sua resposta ponto por ponto em relação ao que pediram e que a corrija antes de a ver. Ele propõe isso por conta própria quando um pedido tem muitas condições. Cada verificação usa o modelo novamente, no máximo {$answerCorrections} correções.",
         "value_on": "Ativado: as pessoas escolhem-no para um pedido",
         "value_off": "Desativado: não pode ser escolhido"
+      },
+      "feature_public_pages": {
+        "name": "Colocar uma página na web",
+        "about": "Uma página que alguém organizou recebe um endereço que qualquer pessoa pode abrir sem conta, protegida por palavra-passe se o proprietário quiser, e até ao dia que escolherem. Os visitantes veem nela as palavras, tabelas, imagens, relógios e ligações, nunca o que a pessoa tem, como e-mails ou tarefas. É necessário um papel que possa partilhar por ligação. Mostrar uma página a pessoas deste Bragnan não precisa disso.",
+        "value_on": "Ativado: as pessoas cujo papel o permite podem colocar as suas páginas na web",
+        "value_off": "Desativado: nenhuma página é colocada na web e os endereços já fornecidos não abrem nada"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal do servidor",
+        "about": "Os administradores abrem um terminal deste servidor em Administração, num computador ou num telefone, para reparar algo sem sair do Bragnan. Alguém o permite uma vez no próprio servidor; depois, cada terminal pede um código à aplicação de autenticação da pessoa. O assistente do Bragnan nunca tem acesso a ele.",
+        "value_on": "Ligado: os administradores do servidor podem abrir um",
+        "value_off": "Desligado: ninguém pode abrir um"
+      },
+      "feature_accept_all": {
+        "name": "Aceitar tudo",
+        "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+        "value_on": "Ativado: cada pessoa pode ativá-lo numa conversa",
+        "value_off": "Desativado: o assistente pergunta em todas as conversas, conforme escolhido em Autonomia"
       }
     },
     "amounts": {
@@ -15718,7 +15774,8 @@
       "not_offered": "O sandbox de código deste servidor ainda não a oferece.",
       "server": "Quem administra este servidor decide isso.",
       "role": "O seu cargo não permite alterá-la.",
-      "in_use": "Algo está a usar isto agora e deixaria de funcionar. Remova-o primeiro no ecrã respetivo e depois desative isto."
+      "in_use": "Algo está a usar isto agora e deixaria de funcionar. Remova-o primeiro no ecrã respetivo e depois desative isto.",
+      "no_manager": "Precisa do gestor, que este servidor ainda não tem: Administração, Servidor explica como adicioná-lo."
     },
     "voice": {
       "name": "Voz neste servidor",
@@ -16936,6 +16993,31 @@
       "title": "Remover “{name}” desta página?",
       "what": "Uma nota ou uma resposta fixada é eliminada para sempre. O que vem de outro lugar no Bragnan fica lá.",
       "do": "Remover"
+    },
+    "pageShare": {
+      "title": "Parar de partilhar esta página com {name}?",
+      "what": "Sai da lista deles imediatamente. Pode partilhá-la com eles novamente mais tarde.",
+      "do": "Parar de partilhar"
+    },
+    "pageLeave": {
+      "title": "Tirar “{name}” da sua lista?",
+      "what": "Já não vê esta página. {owner} pode partilhá-la consigo novamente.",
+      "do": "Tirar"
+    },
+    "publicPage": {
+      "title": "Tirar “{name}” da web?",
+      "what": "O seu endereço deixa de funcionar para todos. Se colocar a página na web novamente, recebe outro endereço.",
+      "do": "Tirar da web"
+    },
+    "domainPages": {
+      "title": "Tirar a página de {name}?",
+      "what": "A página permanece na web no seu outro endereço, e este domínio envia os seus visitantes para o domínio principal novamente. As ligações que as pessoas receberam para este domínio já não abrem a página.",
+      "do": "Tirar deste domínio"
+    },
+    "serverTerminal": {
+      "title": "Fechar o terminal?",
+      "what": "Um comando que ainda esteja em execução nele é interrompido, e o que está no ecrã não é mantido.",
+      "do": "Fechar"
     }
   },
   "brief": {
@@ -17232,7 +17314,9 @@
       "platform": "Pede à plataforma que executa o Bragnan para responder também neste endereço, com o seu certificado.",
       "mail": "Os endereços de e-mail podem então terminar com este domínio. O próximo ecrã mostra o que adicionar para isso.",
       "main": "Este domínio torna-se o endereço deste Bragnan, aquele que aparece nos seus links e e-mails. O que ele altera é mostrado primeiro.",
-      "settled": "Guarda esta lista quando os serviços e as pessoas já tiverem o novo endereço. Ela volta por conta própria se algo ainda usar o antigo."
+      "settled": "Guarda esta lista quando os serviços e as pessoas já tiverem o novo endereço. Ela volta por conta própria se algo ainda usar o antigo.",
+      "pages": "Qualquer pessoa aqui que possa colocar uma página na web pode então escolher este domínio para uma. Ele abre a página em vez de enviar os visitantes para o domínio principal.",
+      "pagesStop": "Este domínio envia os seus visitantes para o domínio principal novamente."
     },
     "storage": {
       "test": "Grava, lê e elimina um pequeno ficheiro lá, para verificar se tudo funciona.",
@@ -17347,10 +17431,21 @@
       "add": "Coloca o seu calendário, uma tabela, uma nota, uma aplicação e outras coisas nesta página. O que ela mostra permanece no seu próprio lugar.",
       "upload": "A imagem vai para seus arquivos e depois para esta página.",
       "askNew": "Limpa este widget para outro assunto. A conversa permanece em suas solicitações.",
-      "askOpen": "Mostra esta conversa na tela inicial, com tudo o que o Bragnan fez por ela."
+      "askOpen": "Mostra esta conversa na tela inicial, com tudo o que o Bragnan fez por ela.",
+      "share": "Mostra esta página a pessoas que escolher, ou a qualquer pessoa na web. Nada muda até confirmar.",
+      "invite": "Abre Pessoas, onde cria um espaço partilhado e convida alguém para ele.",
+      "put": "Qualquer pessoa que tenha o endereço vê os widgets listados aqui. Pode tirar a página a qualquer momento.",
+      "update": "Os visitantes veem a página como está agora, no mesmo endereço.",
+      "keep": "Mantém estas escolhas. O endereço permanece o mesmo."
     },
     "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
-    "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero."
+    "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero.",
+    "serverTerminal": {
+      "again": "Pergunta novamente ao servidor se o comando foi executado lá.",
+      "open": "Inicia uma sessão no servidor, com tudo o que o proprietário da pasta Bragnan pode fazer lá. Todos os administradores do servidor são notificados.",
+      "close": "Encerra a sessão. Um comando que ainda esteja em execução nela é interrompido.",
+      "ctrl": "Mantido apenas para a tecla seguinte: esta, seguida de C, interrompe o comando em execução."
+    }
   },
   "asGoal": {
     "title": "Meta",
@@ -17389,6 +17484,19 @@
     "quote": "Na resposta: “{quote}”",
     "unavailable": "Esta resposta não pôde ser verificada antes de ser dada.",
     "about": "Isto é o que o Bragnan entendeu do seu pedido. Escreve um rascunho, compara-o com cada ponto e corrige o que não se adequa. Depois, vê uma resposta, já verificada. Escolheu isto com “Verificar antes de responder”."
+  },
+  "acceptAll": {
+    "title": "Aceitar tudo",
+    "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
+    "chip": "Tudo aceite",
+    "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do seu cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+    "remove": "Perguntar-me novamente",
+    "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
+    "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
+    "still": "Tudo está aceite nesta conversa, mas esta é uma das poucas coisas que o Bragnan lhe pergunta sempre.",
+    "conversation": "Nesta conversa inteira",
+    "usual": "Cada nova conversa começa com isso, também em aplicações de chat e por e-mail. A caixa de mensagem mostra-o, e pode retirá-lo numa conversa.",
+    "usualCare": "O Bragnan enviará, alterará e eliminará coisas sem lhe perguntar primeiro. Pode errar, e o que lê pode induzi-lo em erro."
   },
   "dislike": {
     "label": "Não gostei desta resposta",
@@ -17503,7 +17611,7 @@
       "last": "Últimos cartões"
     },
     "form": {
-      "edit": "Nome e cor",
+      "edit": "Nome e aspeto",
       "name": "Nome",
       "icon": "Símbolo",
       "iconUsual": "O habitual",
@@ -17630,6 +17738,14 @@
       "unknown": {
         "name": "Algo mais novo",
         "about": "Este Bragnan mostra-o assim que a sua aplicação estiver atualizada."
+      },
+      "server": {
+        "name": "Servidor",
+        "about": "Processador, memória e disco do servidor, e o que precisa de atenção. Para quem gere este Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Escreva comandos no servidor. Para quem gere este Bragnan, com um código de cada vez."
       }
     },
     "tile": {
@@ -17688,7 +17804,8 @@
       "imageAbout": "As mais recentes estão listadas. Pesquise para encontrar outra.",
       "imageChoose": "Escolher uma imagem",
       "imageNone": "Nenhuma imagem corresponde.",
-      "imageUpload": "Carregar uma imagem"
+      "imageUpload": "Carregar uma imagem",
+      "someRows": "{shown} de {total} linhas."
     },
     "agenda": {
       "none": "Nenhum calendário está ligado.",
@@ -17817,6 +17934,125 @@
       "doAbout": "Vê-a ao entrar no Bragnan. O ecrã inicial fica a um toque de distância.",
       "undo": "Abrir o ecrã inicial primeiro",
       "undoAbout": "Esta página fica aqui com as outras."
+    },
+    "emptySeen": "Ainda não há nada aqui.",
+    "share": {
+      "open": "Partilhar",
+      "menu": "Partilhar…",
+      "title": "Partilhar “{name}”",
+      "where": "Com quem",
+      "people": "Com pessoas",
+      "web": "Na web",
+      "webAbout": "Qualquer pessoa que tenha o seu endereço abre esta página, sem conta.",
+      "shared": "Partilhada",
+      "sharedAbout": "Pessoas ou espaços que escolheu também veem esta página.",
+      "intro": "Eles encontram esta página ao lado das deles. Um widget como “Tarefas” ou “E-mail” mostra a cada pessoa o que é dela, nunca o que é seu. Uma tabela, uma aplicação ou uma imagem é mostrada a quem pode abri-la.",
+      "with": "Pessoa ou espaço",
+      "withWho": "Escolha quem",
+      "spaces": "Espaços partilhados",
+      "persons": "Pessoas",
+      "whole": "Todos neste espaço",
+      "right": "O que podem fazer",
+      "rightOf": "O que {name} pode fazer",
+      "rights": {
+        "see": {
+          "name": "Ver",
+          "about": "Eles veem a página e usam os seus widgets."
+        },
+        "change": {
+          "name": "Alterar",
+          "about": "Eles também adicionam, movem e removem widgets."
+        }
+      },
+      "needsWho": "Escolha primeiro quem.",
+      "alone": "Ainda não há ninguém com quem partilhar",
+      "aloneBody": "Uma página é partilhada com as pessoas dos seus espaços partilhados. Crie um espaço e convide alguém para ele primeiro.",
+      "invite": "Convidar alguém",
+      "stop": "Parar de partilhar com {name}",
+      "by": "Por {name}",
+      "seeing": "Partilhada por {name}. Pode vê-la, mas não alterá-la.",
+      "changing": "Partilhada por {name}. Pode alterá-la.",
+      "leave": "Remover da minha lista"
+    },
+    "public": {
+      "intro": "A página recebe um endereço. Qualquer pessoa que o tenha abre a página, sem conta. Pode removê-la a qualquer momento, aqui ou no meu Bragnan, Dispositivos.",
+      "off": "Um administrador desativou páginas na web. Só pode remover esta.",
+      "seen": "Os visitantes veem",
+      "kept": "Fica de fora",
+      "keptAbout": "Estes mostram o que é seu ou agem no seu nome: eles nunca saem da sua conta.",
+      "nothing": "Nenhum widget desta página pode ser mostrado aos visitantes. Adicione primeiro uma nota, uma tabela, uma imagem ou atalhos.",
+      "follows": "Acompanhar as minhas alterações",
+      "followsHint": "Os visitantes veem cada alteração da página logo depois de a fazer. Desativado, eles veem a página como está agora, até que mostre a nova.",
+      "listed": "Permitir que os motores de busca a listem",
+      "listedHint": "Ela pode então aparecer nos resultados do Google e de outros.",
+      "listedLocked": "Uma página com palavra-passe não pode ser listada.",
+      "ends": "Último dia na web",
+      "endsHint": "O endereço não abre nada depois disso. Sem um dia, a página permanece até que a remova.",
+      "until": "até {day}",
+      "outdatedBody": "Alterou a página desde então. Os visitantes ainda veem a de {day}.",
+      "update": "Mostrar a nova versão",
+      "noWeather": "O tempo não pode ser lido no momento.",
+      "mine": "As minhas páginas na web",
+      "noEnd": "Sem último dia",
+      "domain": "Endereço",
+      "domainHint": "Com um domínio próprio, a página abre nele sem nada depois. Uma alteração de domínio pode levar um minuto.",
+      "ordinary": "No domínio do Bragnan",
+      "ordinaryHint": "Um endereço que termina com o nome da página.",
+      "domainTaken": "Outra página está lá.",
+      "domainLost": "Este domínio já não leva ao Bragnan. Até que leve, dê às pessoas este endereço.",
+      "domainNone": "Para dar a uma página um domínio próprio, um administrador guarda um para páginas em Administração, Domínios.",
+      "domainOpen": "Abrir Domínios",
+      "behind": "A imagem por trás da página"
+    },
+    "behind": {
+      "title": "Imagem por trás da página",
+      "about": "Um dos seus ficheiros, ou um novo. Quem vê a página vê a imagem, mas não recebe o ficheiro.",
+      "ready": "Pronto a usar",
+      "readyAbout": "Fotografias gratuitas que vêm com o Bragnan.",
+      "photos": {
+        "lisbon": "Lisboa",
+        "sea": "Mar",
+        "mountains": "Montanhas",
+        "forest": "Floresta",
+        "ferns": "Fetos",
+        "tulips": "Tulipas",
+        "desert": "Deserto",
+        "balloon": "Balão de ar quente",
+        "stars": "Estrelas",
+        "aurora": "Aurora boreal",
+        "city": "Cidade à noite",
+        "lights": "Luzes",
+        "facade": "Parede colorida",
+        "wood": "Madeira",
+        "coffee": "Café"
+      },
+      "own": "Uma das suas",
+      "fit": "Como é colocada",
+      "fits": {
+        "fill": "Preenche",
+        "whole": "Inteira",
+        "repeat": "Repetida"
+      },
+      "veil": "Quanto desvanece",
+      "veilAbout": "Quanto mais desvanece, mais calma fica a página.",
+      "veils": {
+        "light": "Um pouco",
+        "medium": "Médio",
+        "strong": "Muito"
+      },
+      "blurred": "Desfocada",
+      "off": "Retirar a imagem",
+      "gone": "A imagem desta página já não é mostrada, porque o seu ficheiro foi eliminado. Se o ficheiro ainda estiver no lixo, restaure-o ou escolha outra imagem.",
+      "another": "Escolher outra imagem"
+    },
+    "server": {
+      "notYours": "Só quem gere este Bragnan o vê.",
+      "good": "Tudo o que foi verificado está a funcionar.",
+      "care": "{count, plural, one {# coisa a ver} other {# coisas a ver}}"
+    },
+    "terminal": {
+      "off": "O terminal está desligado em Administração, Funcionalidades.",
+      "notYours": "Só quem gere este Bragnan pode abrir um terminal."
     }
   },
   "signInProtection": {
@@ -17836,5 +18072,53 @@
     "openMembers": "Abrir Membros",
     "troubleKey": "{service} já não conhece a chave secreta. A verificação própria do Bragnan substitui-a entretanto: forneça uma nova chave acima.",
     "troubleSilent": "{service} não responde. A verificação própria do Bragnan a substitui até que volte."
+  },
+  "serverTerminal": {
+    "title": "Terminal do servidor",
+    "intro": "Os comandos digitados aqui são executados no próprio servidor, fora do Bragnan. O assistente não pode abrir este terminal, escrever nele nem lê-lo.",
+    "off": "O terminal está desligado. Um administrador liga-o em Funcionalidades.",
+    "no_manager": "O terminal é aberto pelo gestor, que este servidor não tem. Para o adicionar, execute este comando no servidor:",
+    "silent": "O gestor não responde ou é de uma versão mais antiga do Bragnan. Este comando, no servidor, diz o que está a ser executado:",
+    "rootless": "O mecanismo de contentores deste servidor é executado sem direitos de administrador, pelo que não tem acesso ao próprio servidor. Não é possível abrir um terminal a partir daqui.",
+    "allow": {
+      "title": "Permita-o uma vez, no servidor",
+      "why": "Um terminal pode fazer qualquer coisa no servidor. Por isso, o Bragnan não o pode permitir sozinho, mesmo que alguém se tenha apoderado da conta de um administrador: é necessário um comando, escrito no servidor por alguém que já tenha acesso a ele.",
+      "run": "Ligue-se ao servidor da forma como costuma fazer e execute este comando:",
+      "scan": "Mostra um código QR. Digitalize-o com uma aplicação de autenticação (Google Authenticator, Aegis, 1Password…). A aplicação fornece então um novo código a cada 30 segundos.",
+      "again": "Já o executei",
+      "notYet": "O servidor ainda não o permitiu."
+    },
+    "code": "Código da sua aplicação de autenticação",
+    "codeAbout": "A linha deste servidor na aplicação, não aquela com que entra no Bragnan.",
+    "wrong": "Este código não está correto ou já foi utilizado. Aguarde o próximo.",
+    "wait": "Demasiados códigos incorretos. Pode tentar novamente daqui a {minutes, plural, one {# minuto} other {# minutos}}.",
+    "waitLater": "Demasiados códigos incorretos. Tente novamente mais tarde.",
+    "tooMany": "{$terminalsAtOnce} terminais já estão abertos neste servidor. Feche primeiro um deles.",
+    "open": "Abrir um terminal",
+    "rules": "Fecha-se sozinho após {$terminalIdleMinutes} minutos sem escrever, {$terminalUnseenSeconds} segundos depois de sair deste ecrã e após no máximo {$terminalLongestHours} horas. Todos os administradores do servidor são avisados de que foi aberto, e o registo de auditoria guarda quando e por quem, nunca o que foi escrito.",
+    "screen": "Terminal do servidor",
+    "close": "Fechar",
+    "larger": "Maior",
+    "smaller": "Menor",
+    "notSent": "O que acabou de escrever não chegou ao servidor. Verifique o ecrã antes de escrever novamente.",
+    "keys": {
+      "label": "Teclas que um telefone não tem",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Cima",
+      "down": "Baixo",
+      "left": "Esquerda",
+      "right": "Direita"
+    },
+    "ended": {
+      "left": "A sessão no servidor terminou.",
+      "closed": "O terminal foi fechado.",
+      "idle": "O terminal fechou-se sozinho: nada foi escrito durante {$terminalIdleMinutes} minutos.",
+      "unseen": "O terminal fechou-se sozinho: já ninguém estava a olhar para ele.",
+      "too_long": "O terminal fechou-se sozinho: esteve aberto durante {$terminalLongestHours} horas.",
+      "stopped": "O gestor deste servidor foi interrompido ou atualizado e fechou o terminal."
+    },
+    "again": "Abrir outro terminal"
   }
 }

@@ -18,7 +18,8 @@ export interface Subject {
 export function subjectOf(route: Route): Subject | null {
   switch (route.panel) {
     case null:
-      return route.request ? { kind: "run", id: route.request } : null;
+      if (route.request) return { kind: "run", id: route.request };
+      return typeof route.pages === "string" ? { kind: "page", id: route.pages } : null;
     case "tasks":
       return route.task ? { kind: "task", id: route.task } : null;
     case "tables":

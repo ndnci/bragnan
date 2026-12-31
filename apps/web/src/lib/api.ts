@@ -53,7 +53,7 @@ const setupQuery = queryOptions({
   queryFn: () => unwrap(api.GET("/api/v1/setup/status")),
   staleTime: 30_000,
 });
-const meQuery = queryOptions({
+export const meQuery = queryOptions({
   queryKey: keys.me,
   queryFn: () => unwrap(api.GET("/api/v1/me")),
   retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 2,
@@ -357,6 +357,8 @@ export function useStartRun() {
       urgent?: boolean;
       /** It checks its answer before it gives it (ADR-0237). */
       check?: boolean;
+      /** What is done in its conversation is accepted beforehand, or not any more (ADR-0283). */
+      accept_all?: boolean;
       /** It is a goal: other turns follow by themselves until it is reached (ADR-0193). */
       goal?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
@@ -488,6 +490,23 @@ export function useSetUrgent() {
     mutationFn: ({ id, urgent }: { id: string; urgent: boolean }) =>
       unwrap(api.PUT("/api/v1/runs/{id}/urgent", { params: { path: { id } }, body: { urgent } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
+/** Accepts beforehand what is done in the conversation of a request, or not any more (ADR-0283). What waited there may go on. */
+export function useSetAcceptAll() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, accept_all }: { id: string; accept_all: boolean }) =>
+      unwrap(api.PUT("/api/v1/runs/{id}/accept-all", { params: { path: { id } }, body: { accept_all } })),
+    onSuccess: (run) => {
+      const { queryKey } = requestQuery(run.id);
+      qc.setQueryData<typeof run>(queryKey, (was) => was && { ...was, accept_all: run.accept_all });
+      return Promise.all([
+        qc.invalidateQueries({ queryKey: ["runs"] }),
+        qc.invalidateQueries({ queryKey: inboxKeys.all }),
+      ]);
+    },
   });
 }
 
@@ -4214,12 +4233,13 @@ export type ServerWorkState = Schemas["WorkState"];
 
 const workKey = ["server", "work"] as const;
 
-/** What the machine uses, read every two seconds while a screen shows it. */
-export function useServerUse() {
+/** What the machine uses, read every two seconds while its screen is open, and every ten on a page that shows it. */
+export function useServerUse(every = 2000, enabled = true) {
   return useQuery({
     queryKey: ["server", "use"],
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/server/use")),
-    refetchInterval: 2000,
+    refetchInterval: every,
   });
 }
 
@@ -4324,6 +4344,39 @@ export function useSetAntivirus() {
     },
   });
 }
+
+// ---- A terminal of the server (ADR-0263)
+
+export type ServerTerminal = Schemas["ServerTerminal"];
+
+/** Whether a terminal can be opened here. What allows it is done on the server: the person asks again. */
+export function useServerTerminal() {
+  return useQuery({
+    queryKey: ["server", "terminal"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/terminal")),
+    refetchOnWindowFocus: true,
+  });
+}
+
+export function useOpenServerTerminal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["OpenServerTerminal"]) => unwrap(api.POST("/api/v1/admin/terminal", { body })),
+    // Said under the code, in the words of this screen.
+    meta: { quiet: true },
+    // Too many wrong codes, or forbidden meanwhile: the screen says so.
+    onError: () => qc.invalidateQueries({ queryKey: ["server", "terminal"] }),
+  });
+}
+
+export const typeInServerTerminal = (id: string, text: string) =>
+  unwrap(api.POST("/api/v1/admin/terminal/{id}/typed", { params: { path: { id } }, body: { text } }));
+
+export const resizeServerTerminal = (id: string, size: Schemas["ServerTerminalSize"]) =>
+  unwrap(api.POST("/api/v1/admin/terminal/{id}/size", { params: { path: { id } }, body: size }));
+
+export const closeServerTerminal = (id: string) =>
+  unwrap(api.DELETE("/api/v1/admin/terminal/{id}", { params: { path: { id } } }));
 
 // ---- Models that run on this server (ADR-0087)
 
@@ -7510,6 +7563,20 @@ export function useDomainForMail() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: domainsKey });
       void qc.invalidateQueries({ queryKey: addressesAdminKey });
+    },
+  });
+}
+
+/** Lets people put a page on the web at a domain, or stops (ADR-0270). */
+export function useDomainForPages() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/domains/{id}/pages", { params: { path: { id } }, body: { on } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      // The window that puts a page on the web offers it.
+      void qc.invalidateQueries({ queryKey: ["pages"] });
     },
   });
 }

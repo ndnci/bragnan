@@ -15,7 +15,8 @@ const ASKED_AGAIN: Record<string, string> = {
   "web/src/lib/api.ts › useWeather":
     "the weather tells nobody: every half hour, while a page that shows it is open",
   "web/src/lib/api.ts › useRunLimits": "the time a request has left goes by without anything changing",
-  "web/src/lib/api.ts › useServerUse": "the processor and the memory now, while their screen is open",
+  "web/src/lib/api.ts › useServerUse":
+    "the processor and the memory now, while their screen or a page that shows them is open",
   "web/src/lib/api.ts › useServerWork": "what the server does now, while its screen is open",
   "web/src/lib/api.ts › useServerJobLog":
     "only while the installer works, with its lines on screen: it is another program, which tells the server nothing",
@@ -27,6 +28,8 @@ const ASKED_AGAIN: Record<string, string> = {
     "only while a request looks at the person's screen, which is stored nowhere",
   "mobile/src/ui/run/RunNow.tsx › RunHeld":
     "only while a request is queued: its turn depends on those of others",
+  "mobile/src/ui/pages/server.tsx › ServerTile":
+    "the processor and the memory now, while the page that shows them is open",
   "mobile/src/ui/Helpers.tsx › Helpers": "only while the helpers of a request work",
 };
 

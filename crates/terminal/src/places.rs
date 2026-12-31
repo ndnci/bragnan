@@ -206,6 +206,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/retention", Command("admin settings limits")),
     ("/admin/network", Command("admin settings network")),
     ("/admin/shared-ways-out", Api("GET /ways-out")),
+    ("/admin/terminal", Api("GET /admin/terminal")),
     ("/admin/updates", Api("GET /admin/updates")),
     ("/admin/updates/versions", Command("versions")),
     ("/login", Command("pair")),
@@ -218,6 +219,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/connect", Command("pair")),
     ("/shared", Screen("a shared answer opens in a browser")),
     ("/p/{address}", Command("apps web")),
+    ("/page/{address}", Command("pages web")),
 ];
 
 /// Said for a screen, on one line.

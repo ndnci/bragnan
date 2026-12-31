@@ -6,7 +6,9 @@ import {
   clockOf,
   daysTo,
   degrees,
+  careOf,
   firstWords,
+  forVisitors,
   leastOf,
   pagesWith,
   piecesOf,
@@ -104,4 +106,19 @@ test("writes what is left of a timer", () => {
     "0:00",
     "0:00",
   ]);
+});
+
+test("keeps what somebody has, and what acts, away from visitors", () => {
+  const tiles = ["note", "mail", "tasks", "bank", "health", "ask", "table", "weather"].map((kind) => ({
+    kind,
+  }));
+  const { seen, kept } = forVisitors(tiles);
+  expect(seen.map((t) => t.kind)).toEqual(["note", "table", "weather"]);
+  expect(kept.map((t) => t.kind)).toEqual(["mail", "tasks", "bank", "health", "ask"]);
+});
+
+test("counts the checks that need care, and says when one cannot wait", () => {
+  const checks = (...said: string[]) => said.map((status) => ({ status }));
+  expect(careOf(checks("ok", "off", "accepted", "unknown"))).toEqual({ count: 0, critical: false });
+  expect(careOf(checks("ok", "warning", "critical"))).toEqual({ count: 2, critical: true });
 });

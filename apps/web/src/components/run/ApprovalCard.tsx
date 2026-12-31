@@ -5,6 +5,7 @@ import { Alert } from "@/components/Alert";
 import {
   IconBrowser,
   IconCheck,
+  IconChecks,
   IconClock,
   IconClockPlay,
   IconInfinity,
@@ -13,10 +14,18 @@ import {
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
-import { longerAbout, whatIsAsked, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
+import {
+  acceptable,
+  longerAbout,
+  whatIsAsked,
+  whyAsked,
+  type Shown,
+  type AskedService,
+} from "@bragnan/client/asked";
 import type { ServerAsks } from "@bragnan/client/question";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
+import { useAccepting } from "@/lib/accepting";
 import { useCan } from "@/lib/access";
 import { useDecideApproval, type Remember } from "@/lib/api";
 import { useFades } from "@/lib/fades";
@@ -77,14 +86,21 @@ export function ApprovalCard(props: Parameters<typeof ActionCard>[0]) {
 function ActionCard({
   asked,
   onLive,
+  runId,
+  waits = false,
   children,
 }: {
   /** Asked at the same time, the oldest first: never empty. */
   asked: readonly [Asked, ...Asked[]];
   onLive?: () => void;
+  /** The request on screen: everything can be accepted in its conversation from here (ADR-0283). */
+  runId?: string;
+  /** That request stands still until this is answered. */
+  waits?: boolean;
   children?: ReactNode;
 }) {
   const t = useTranslations("run.approval");
+  const ta = useTranslations("acceptAll");
   const notify = useNotify();
   const decide = useDecideApproval();
   const title = useToolTitle();
@@ -113,6 +129,17 @@ function ActionCard({
   /** A critical action of a connected service can be allowed for longer (ADR-0225); one of Bragnan cannot. */
   const everyTime = first.risk === "critical" && !first.canRemember;
   const about = longerAbout(first.reason);
+  const accepting = useAccepting(runId ? { id: runId } : null);
+  // Not under a card that would wait all the same, nor in a conversation where it is on already.
+  const onAcceptAll =
+    accepting &&
+    !accepting.on &&
+    !accepting.shared &&
+    !handover &&
+    !first.automation &&
+    acceptable(first.reason)
+      ? () => accepting.set(true)
+      : undefined;
   return (
     <div
       role="group"
@@ -215,8 +242,13 @@ function ActionCard({
           <p className="m-0 text-[11px] text-muted">{t("handover.hint")}</p>
         </div>
       )}
-      {/* Not beside a yes that holds for the whole request, which says how long. */}
-      {everyTime && !first.shown.some((s) => s.name === "for_minutes") && (
+      {accepting?.on && waits && !handover && (
+        <p className="m-0 text-[11px] text-muted" data-testid="approval-still">
+          {ta("still")}
+        </p>
+      )}
+      {/* Not beside a yes that holds for the whole request, which says how long, nor where everything can be accepted. */}
+      {everyTime && !accepting?.on && !onAcceptAll && !first.shown.some((s) => s.name === "for_minutes") && (
         <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
       )}
       <div className="flex flex-wrap items-center gap-2">
@@ -236,13 +268,15 @@ function ActionCard({
         >
           {handover ? t("handover.stop") : t("deny")}
         </Button>
-        {first.canRemember ? (
+        {first.canRemember || onAcceptAll ? (
           <Button.Group>
             <Button size="compact-sm" radius="xl" loading={decide.isPending} onClick={() => answer(true)}>
               {t("approve")}
             </Button>
             <Longer
               several={several}
+              remembers={first.canRemember}
+              onAcceptAll={onAcceptAll}
               about={{
                 title: t(`longer.${about}`, { action }),
                 more: about === "noDoubt" ? t("longer.noDoubtAbout") : undefined,
@@ -317,6 +351,8 @@ type Covers = "action" | "service" | "everything";
 /** The arrow of "Allow": how long the answer counts, and for what. */
 function Longer({
   several,
+  remembers,
+  onAcceptAll,
   about,
   service,
   automation,
@@ -324,6 +360,10 @@ function Longer({
   onPick,
 }: {
   several: boolean;
+  /** The answer can count for longer than this time. */
+  remembers: boolean;
+  /** Accepts everything in this conversation, when it can be from here. */
+  onAcceptAll?: () => void;
   /** What a longer answer covers. */
   about: { title: string; more?: string };
   /** The connected service it goes to: everything of it can be allowed too. */
@@ -335,9 +375,10 @@ function Longer({
   onPick: (remember: Remember, covers: Covers) => void;
 }) {
   const t = useTranslations("run.approval.longer");
+  const ta = useTranslations("acceptAll");
   type For = Exclude<Remember, "once">;
-  type Way = Remember | `${Exclude<Covers, "action">}.${For}`;
-  const ways = LONGER.filter(({ value }) => automation || !inRuns(value));
+  type Way = "conversation" | Remember | `${Exclude<Covers, "action">}.${For}`;
+  const ways = remembers ? LONGER.filter(({ value }) => automation || !inRuns(value)) : [];
   const where = (value: string) =>
     value === "automations"
       ? t("automationsAbout")
@@ -349,6 +390,7 @@ function Longer({
       label={t("label")}
       busy={busy}
       onPick={(way) => {
+        if (way === "conversation") return onAcceptAll?.();
         const [covers, remember] = way.split(".") as [Covers, Remember | undefined];
         if (remember) onPick(remember, covers);
         else onPick(way as Remember, "action");
@@ -364,16 +406,20 @@ function Longer({
         },
       ]}
       wider={[
-        {
-          title: about.title,
-          about: about.more,
-          answers: ways.map(({ value, icon }) => ({
-            value,
-            icon,
-            name: t(value),
-            about: value === "always" ? t("alwaysAbout") : where(value),
-          })),
-        },
+        ...(remembers
+          ? [
+              {
+                title: about.title,
+                about: about.more,
+                answers: ways.map(({ value, icon }) => ({
+                  value,
+                  icon,
+                  name: t(value),
+                  about: value === "always" ? t("alwaysAbout") : where(value),
+                })),
+              },
+            ]
+          : []),
         ...(service
           ? [
               {
@@ -397,17 +443,31 @@ function Longer({
             ]
           : []),
         // Never for good from here: that is the autonomy of the instance.
-        {
-          title: t("whatever"),
-          about: t("whateverAbout"),
-          answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(
-            ({ value, icon }) => ({
-              value: `everything.${value}` as const,
-              icon,
-              name: t(value),
-            }),
-          ),
-        },
+        ...(remembers
+          ? [
+              {
+                title: t("whatever"),
+                about: t("whateverAbout"),
+                answers: ways
+                  .filter(({ value }) => value === "request" || value === "hour")
+                  .map(({ value, icon }) => ({
+                    value: `everything.${value}` as const,
+                    icon,
+                    name: t(value),
+                  })),
+              },
+            ]
+          : []),
+        // The same as the switch of the message box (ADR-0283).
+        ...(onAcceptAll
+          ? [
+              {
+                title: ta("title"),
+                about: ta("about"),
+                answers: [{ value: "conversation" as const, icon: IconChecks, name: ta("conversation") }],
+              },
+            ]
+          : []),
       ]}
     />
   );

@@ -154,6 +154,8 @@ export function RunSpeech({
           <ApprovalCard
             key={approval.batchId}
             asked={[approval, ...others]}
+            runId={runId}
+            waits={view.phase === "waiting_user"}
             onLive={approval.tool === "browser_handover" ? onLive : undefined}
           >
             <InYourWords />

@@ -527,6 +527,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/domains/{id}/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description Lets the people of the instance put one page on the web at a verified domain, or stops. */
+        put: operations["keepInstanceDomainForPages"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/domains/{id}/platform": {
         parameters: {
             query?: never;
@@ -1607,6 +1624,86 @@ export interface paths {
         get: operations["getInstanceSubscription"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/terminal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServerTerminal"];
+        put?: never;
+        post: operations["openServerTerminal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/terminal/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["closeServerTerminal"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/terminal/{id}/shown": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["watchServerTerminal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/terminal/{id}/size": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resizeServerTerminal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/terminal/{id}/typed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["typeInServerTerminal"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4495,7 +4592,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else, and is rate limited. */
+        /** @description Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else but the page the domain opens, if there is one, and is rate limited. */
         get: operations["isInstanceDomainAllowed"];
         put?: never;
         post?: never;
@@ -6865,6 +6962,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/page-domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The domains an administrator keeps for pages: a page on the web can be at one of them. */
+        get: operations["listPageDomains"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/pairings": {
         parameters: {
             query?: never;
@@ -6991,6 +7105,23 @@ export interface paths {
         };
         /** The person's pages on the web. */
         get: operations["listPublicApps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/public-pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The person's pages on the web. */
+        get: operations["listPublicPages"];
         put?: never;
         post?: never;
         delete?: never;
@@ -8467,6 +8598,57 @@ export interface paths {
         patch: operations["updatePage"];
         trace?: never;
     };
+    "/api/v1/pages/{id}/leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes a page somebody shared with the caller off their list. */
+        post: operations["leavePage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Puts a picture of Files behind a page, or changes how the one it has is shown. */
+        put: operations["setPagePicture"];
+        post?: never;
+        delete: operations["deletePagePicture"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/picture/{picture_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture behind a page, for whoever sees the page. */
+        get: operations["getPagePicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pages/{id}/places": {
         parameters: {
             query?: never;
@@ -8478,6 +8660,62 @@ export interface paths {
         put: operations["arrangePage"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Puts a page on the web, where anyone who has its address opens it without an account; or puts there what it is now. Its
+         *     address stays the same. Only the widgets that say something by themselves are shown.
+         */
+        put: operations["putPublicPage"];
+        post?: never;
+        /** Takes a page off the web: its address opens nothing any more, and what it showed is deleted. */
+        delete: operations["removePublicPage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who a page is shared with, and who it can be: for its owner. */
+        get: operations["listPageShares"];
+        /** Shares a page with somebody or with a space, or changes what they may do with it. */
+        put: operations["sharePage"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/shares/{share_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stops sharing a page with them. */
+        delete: operations["stopSharingPage"];
         options?: never;
         head?: never;
         patch?: never;
@@ -9423,6 +9661,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/accept-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Accepts beforehand what the assistant does in the conversation of this request (ADR-0283), or not any more. What
+         *     already waits for the person there goes on, but for the few things that always wait, such as paying.
+         */
+        put: operations["setAcceptAll"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/answer": {
         parameters: {
             query?: never;
@@ -10135,6 +10393,57 @@ export interface paths {
         put?: never;
         /** Public: the page of an app at this address. */
         post: operations["openPublicApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public: the page at this address. */
+        post: operations["openPublicPage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/page-picture/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: the picture behind a page on the web, at the address that came with the page. */
+        get: operations["publicPagePicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/page/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: what search engines and the preview of a link may say of a page. It is not an opening. */
+        get: operations["publicPageHead"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -12296,6 +12605,9 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcceptAllRequest: {
+            accept_all: boolean;
+        };
         /** @description What a check that needs care becomes. */
         AcceptCheckRequest: {
             /** @description Left as it is, on purpose; false takes it back. */
@@ -13083,6 +13395,11 @@ export interface components {
         AllowedDomain: {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
+            /**
+             * @description The page on the web this domain opens at its root (what its address ends with); everything else there still
+             *     redirects.
+             */
+            page?: string | null;
         };
         AnswerButtonPressed: {
             api?: components["schemas"]["LiveApi"] | null;
@@ -16021,6 +16338,12 @@ export interface components {
         };
         CreateRunRequest: {
             /**
+             * @description What the assistant does in this conversation is accepted beforehand (ADR-0283), from this message on: it stops asking, but
+             *     for a few things such as paying. `false` takes it back; without it, the conversation stays as it is. Refused with
+             *     `feature_off` (field `accept_all`) when an administrator turned it off.
+             */
+            accept_all?: boolean | null;
+            /**
              * @description With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,
              *     its budget and its time are not taken again, for a client that showed them and let the person change them.
              */
@@ -16398,6 +16721,10 @@ export interface components {
          * @enum {string}
          */
         DomainChangeBy: "itself" | "administrator" | "people";
+        DomainForPages: {
+            /** @description Whether people can put a page there. Off, the page that was there keeps its other address. */
+            on: boolean;
+        };
         /** @description A record to create at the domain's DNS host. */
         DomainRecord: {
             name: string;
@@ -16830,7 +17157,7 @@ export interface components {
          * @description Why a feature is not turned on or off from the list.
          * @enum {string}
          */
-        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role" | "in_use";
+        FeatureFixed: "elsewhere" | "no_sandbox" | "not_offered" | "server" | "role" | "no_manager" | "in_use";
         /** @description A request to the administrators. */
         FeatureRequest: {
             /** Format: date-time */
@@ -18021,6 +18348,10 @@ export interface components {
             created_at: string;
             /** @description Lower-case, internationalized names in punycode. */
             domain: string;
+            /** @description People can put a page on the web there (ADR-0270). */
+            for_pages: boolean;
+            /** @description A page is there: the domain opens it instead of sending visitors to the main one. */
+            has_page: boolean;
             /** Format: uuid */
             id: string;
             /** @description Why the last check failed: a code of [`Problem`], or `main_unresolved`. */
@@ -20476,6 +20807,13 @@ export interface components {
             /** @description What its address ends with. */
             slug: string;
         };
+        OpenPublicPage: {
+            /** @description What an opening with the password gave: it opens the page again without it. */
+            pass?: string | null;
+            password?: string | null;
+            /** @description What its address ends with. */
+            slug: string;
+        };
         OpenRouterConnect: {
             label?: string | null;
             /** @description Share with every user of the instance (administrators only). */
@@ -20510,11 +20848,29 @@ export interface components {
             /** @description Where to send the person. */
             url: string;
         };
+        OpenServerTerminal: {
+            /** @description The six digits the authenticator app shows for this server. */
+            code: string;
+            /** Format: int32 */
+            cols: number;
+            /** Format: int32 */
+            rows: number;
+        };
         /** @description What a visitor sees. */
         OpenedPublicApp: {
             /** @description It asks for its password, and says nothing else. */
             locked: boolean;
             page?: components["schemas"]["PublicAppPage"] | null;
+        };
+        /** @description What a visitor sees. */
+        OpenedPublicPage: {
+            /** @description It asks for its password, and says nothing else. */
+            locked: boolean;
+            page?: components["schemas"]["VisitedPage"] | null;
+        };
+        OpenedServerTerminal: {
+            /** Format: uuid */
+            id: string;
         };
         /**
          * @description Another request of the person: the urgent one it lets go first, the one it waits for, or the one that
@@ -20876,9 +21232,89 @@ export interface components {
             /** @description Those that come with Bragnan, then those that came in a file. */
             packs: components["schemas"]["PackView"][];
         };
+        /** @description A domain of the instance kept for pages. */
+        PageDomain: {
+            domain: string;
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The page of the caller that is there.
+             */
+            page_id?: string | null;
+            /** @description It leads to this server. */
+            reached: boolean;
+            /** @description A page is there, the caller's or somebody else's: a domain opens one. */
+            taken: boolean;
+        };
+        /** @description What a page has behind it. */
+        PagePicture: {
+            blurred: boolean;
+            /** @description `fill`, `whole` or `repeat`. */
+            fit: string;
+            /** @description Its file was deleted or is in the trash: the page has its colour again. */
+            gone?: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description One of those that come with Bragnan, served by the web app at `/backgrounds/{ready}.webp`. */
+            ready?: string | null;
+            /** @description How much it is covered so that the words on it are read: `light`, `medium` or `strong`. */
+            veil: string;
+        };
+        /** @description The picture of a page and how it is shown; what is left out stays as it is. */
+        PagePictureRequest: {
+            blurred?: boolean | null;
+            /**
+             * Format: uuid
+             * @description A picture of Files, in PNG, JPEG or WebP. Without it nor `ready`, the one the page has.
+             */
+            file_id?: string | null;
+            fit?: string | null;
+            /** @description One of those that come with Bragnan, instead of a file. */
+            ready?: string | null;
+            veil?: string | null;
+        };
         PagePlacesRequest: {
             /** @description Every tile of the page, none covering another. */
             places: components["schemas"]["PageTilePlace"][];
+        };
+        /** @description Somebody, or a space, a page is shared with. */
+        PageShare: {
+            /** @description They may change the page, and not only see it. */
+            can_change: boolean;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /**
+             * Format: uuid
+             * @description One of the two.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        /** @description Who a page can still be shared with. */
+        PageShareCandidate: {
+            name: string;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        PageShareRequest: {
+            can_change?: boolean;
+            /**
+             * Format: uuid
+             * @description One of the two.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        PageShares: {
+            /** @description The shared spaces of the owner, then the people of those spaces. */
+            candidates: components["schemas"]["PageShareCandidate"][];
+            shares: components["schemas"]["PageShare"][];
         };
         PageTile: {
             colour?: string | null;
@@ -20993,11 +21429,19 @@ export interface components {
             next_birthday?: string | null;
         };
         PersonPage: {
+            /** @description What the caller may do with it: `own`, `change`, or only `see`. */
+            access: string;
             colour?: string | null;
             icon?: string | null;
             /** Format: uuid */
             id: string;
             name: string;
+            on_the_web: boolean;
+            /** @description Whose it is, when it is not the caller's. */
+            owner?: string | null;
+            picture?: components["schemas"]["PagePicture"] | null;
+            /** @description The caller shows it to somebody, or on the web. */
+            shared: boolean;
             tiles: components["schemas"]["PageTile"][];
             /** Format: date-time */
             updated_at: string;
@@ -21326,6 +21770,8 @@ export interface components {
              *     to start at once) or `off` (no request is urgent).
              */
             urgent: string;
+            /** @description What the assistant does in it is accepted beforehand (ADR-0283). */
+            usual_accept_all: boolean;
             /**
              * Format: int64
              * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
@@ -21709,6 +22155,82 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
+        /** @description A page on the web, for the person who put it there. */
+        PublicPage: {
+            /** @description The one on the main domain, which always opens it. */
+            address: string;
+            /** Format: date-time */
+            created_at: string;
+            domain?: string | null;
+            /**
+             * Format: uuid
+             * @description The domain chosen for it.
+             */
+            domain_id?: string | null;
+            /** @description That domain leads to this server. */
+            domain_reached: boolean;
+            /**
+             * Format: date-time
+             * @description Without it, until it is taken off.
+             */
+            expires_at?: string | null;
+            /** @description Visitors see each change of the page, a minute later at most. */
+            follows: boolean;
+            /** @description Search engines may list it. */
+            listed: boolean;
+            /** @description It asks for a password. */
+            locked: boolean;
+            name: string;
+            /**
+             * Format: int64
+             * @description How many times it was opened.
+             */
+            opened: number;
+            /** @description The page was changed since: visitors still see what it was. */
+            outdated: boolean;
+            /** Format: uuid */
+            page_id: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The address to give: its domain when it has one that leads here, or `address`. */
+            url: string;
+        };
+        /** @description What may be said of a page before it is opened. */
+        PublicPageHead: {
+            /** @description Search engines may list it. */
+            listed: boolean;
+            /** @description Its name; nothing when it asks for a password. */
+            name?: string | null;
+        };
+        /** @description What visitors see. */
+        PublicPageShown: {
+            colour?: string | null;
+            icon?: string | null;
+            name: string;
+            picture?: components["schemas"]["PagePicture"] | null;
+            tiles: components["schemas"]["PublicPageTile"][];
+        };
+        /** @description A widget as visitors see it. */
+        PublicPageTile: {
+            colour?: string | null;
+            /**
+             * @description What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,
+             *     of a table `table`.
+             */
+            config: Record<string, never>;
+            /** Format: int32 */
+            h: number;
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            title?: string | null;
+            /** Format: int32 */
+            w: number;
+            /** Format: int32 */
+            x: number;
+            /** Format: int32 */
+            y: number;
+        };
         /** @description One version of the signed list, and what it is here. */
         PublishedVersion: {
             /**
@@ -21805,6 +22327,26 @@ export interface components {
              *     those views say that they are only for the person.
              */
             live?: boolean;
+            /** @description Asks visitors for a password. */
+            locked?: boolean;
+            /** @description A new password, 6 characters at least; without it, the page keeps the one it has. */
+            password?: string | null;
+        };
+        PutPublicPage: {
+            /**
+             * Format: uuid
+             * @description One of the domains kept for pages, which then opens this one; without it, only its address on the main domain does.
+             */
+            domain_id?: string | null;
+            /**
+             * Format: date-time
+             * @description The moment it stops being there; without it, once it is taken off.
+             */
+            expires_at?: string | null;
+            /** @description Visitors see each change of the page. Without it, they see what the page is now, until it is put there again. */
+            follows?: boolean;
+            /** @description Lets search engines list it; never with a password. */
+            listed?: boolean;
             /** @description Asks visitors for a password. */
             locked?: boolean;
             /** @description A new password, 6 characters at least; without it, the page keeps the one it has. */
@@ -22579,6 +23121,8 @@ export interface components {
             then?: string | null;
         };
         RunDto: {
+            /** @description What the assistant does in its conversation is accepted beforehand (ADR-0283). `null` where it cannot be: others write there. */
+            accept_all?: boolean | null;
             /**
              * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
              *     words say that it cannot wait, and it could go before their other requests.
@@ -23186,6 +23730,11 @@ export interface components {
             /** @description `files`, `trash`, `database`, `backups`, `models`, `images`, and `rest`: all that is of no kind. */
             kind: string;
         };
+        /**
+         * @description What runs Bragnan on its machine (`BRAGNAN_ENGINE`), chosen when it was installed.
+         * @enum {string}
+         */
+        ServerEngine: "docker" | "podman" | "none";
         ServerGpuUse: {
             /** Format: int64 */
             memory_bytes: number;
@@ -23328,6 +23877,7 @@ export interface components {
             components: components["schemas"]["ServerComponentStatus"][];
             /** Format: int64 */
             disk_free_bytes: number;
+            engine?: components["schemas"]["ServerEngine"] | null;
             /**
              * @description Where the install is on the machine, for the commands to run there. Empty from managers
              *     older than this field.
@@ -23353,6 +23903,27 @@ export interface components {
              */
             tls?: boolean;
         };
+        ServerTerminal: {
+            /** @description The folder of the install on the server, for the command that allows it. */
+            folder?: string | null;
+            state: components["schemas"]["ServerTerminalState"];
+            /**
+             * Format: int64
+             * @description Seconds during which every code is refused, after too many wrong ones.
+             */
+            wait: number;
+        };
+        ServerTerminalSize: {
+            /** Format: int32 */
+            cols: number;
+            /** Format: int32 */
+            rows: number;
+        };
+        /**
+         * @description Whether a terminal can be opened, and what is missing when it cannot.
+         * @enum {string}
+         */
+        ServerTerminalState: "ready" | "off" | "no_manager" | "silent" | "not_allowed" | "rootless";
         /** @description What the machine uses now. */
         ServerUse: components["schemas"]["MachineUse"] & {
             /** @description Read by the manager, which also sees each container; else only the machine is known. */
@@ -25259,6 +25830,9 @@ export interface components {
             /** Format: int64 */
             recovery_codes_left: number;
         };
+        TypedInServerTerminal: {
+            text: string;
+        };
         UnreadMail: {
             /** @description How many accounts were looked at. */
             accounts: number;
@@ -25399,6 +25973,8 @@ export interface components {
             topics?: string | null;
             /** @description `all`, `needed` or `off`. */
             urgent?: string | null;
+            /** @description What the assistant does in it is accepted beforehand (ADR-0283). */
+            usual_accept_all?: boolean | null;
             /**
              * Format: int64
              * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
@@ -25861,6 +26437,26 @@ export interface components {
             total: number;
             /** @description Newest first. */
             versions: components["schemas"]["PublishedVersion"][];
+        };
+        VisitedPage: {
+            /** @description Where the picture behind the page is, for five minutes; none for one that comes with Bragnan. */
+            behind?: string | null;
+            /** Format: date-time */
+            copied_at: string;
+            /** @description Search engines may list it. */
+            listed: boolean;
+            /** @description The language of whoever put it there. */
+            locale: string;
+            pass?: string | null;
+            /** @description Where the pictures are, for five minutes, by the id of their widget. */
+            pictures: {
+                [key: string]: string;
+            };
+            shown: components["schemas"]["PublicPageShown"];
+            /** @description The weather, by the id of its widget. */
+            weather: {
+                [key: string]: components["schemas"]["Weather"];
+            };
         };
         /** @enum {string} */
         VoiceMode: "system" | "local" | "provider";
@@ -27542,6 +28138,55 @@ export interface operations {
                 };
             };
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    keepInstanceDomainForPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DomainForPages"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomain"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30505,6 +31150,266 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getServerTerminal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerTerminal"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openServerTerminal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenServerTerminal"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenedServerTerminal"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    closeServerTerminal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    watchServerTerminal: {
+        parameters: {
+            query?: {
+                /** @description The id of the last event received, to go on from there. */
+                after?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/event-stream of what the terminal shows: `text` (Base64), then `end` with why */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    resizeServerTerminal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServerTerminalSize"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    typeInServerTerminal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TypedInServerTerminal"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -43915,6 +44820,25 @@ export interface operations {
             };
         };
     };
+    listPageDomains: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageDomain"][];
+                };
+            };
+        };
+    };
     listPairings: {
         parameters: {
             query?: never;
@@ -44261,6 +45185,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicApp"][];
+                };
+            };
+        };
+    };
+    listPublicPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPage"][];
                 };
             };
         };
@@ -47676,6 +48619,166 @@ export interface operations {
             };
         };
     };
+    leavePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description It is shared with a whole space */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPagePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PagePictureRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePagePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPagePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                picture_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     arrangePage: {
         parameters: {
             query?: never;
@@ -47725,6 +48828,220 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    putPublicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutPublicPage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removePublicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPageShares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageShares"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sharePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageShareRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageShares"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopSharingPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                share_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -49982,6 +51299,55 @@ export interface operations {
             };
         };
     };
+    setAcceptAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptAllRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     copyAnswer: {
         parameters: {
             query?: never;
@@ -51652,6 +53018,116 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    openPublicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenPublicPage"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenedPublicPage"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    publicPagePicture: {
+        parameters: {
+            query: {
+                v: number;
+                exp: number;
+                dl?: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    publicPageHead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPageHead"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

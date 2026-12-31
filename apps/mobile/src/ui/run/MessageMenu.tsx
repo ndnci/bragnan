@@ -154,6 +154,7 @@ export function MessageMenu({
   ];
   return (
     <Sheet
+      scrolls
       open={open}
       title={t("options")}
       close={tc("cancel")}

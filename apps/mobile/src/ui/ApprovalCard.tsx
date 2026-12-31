@@ -6,9 +6,17 @@ import { useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { whatIsAsked, longerAbout, whyAsked, type Shown, type AskedService } from "@bragnan/client/asked";
+import {
+  acceptable,
+  whatIsAsked,
+  longerAbout,
+  whyAsked,
+  type Shown,
+  type AskedService,
+} from "@bragnan/client/asked";
 import type { ServerAsks } from "@bragnan/client/question";
 import { unwrap } from "@bragnan/sdk";
+import type { Accepting } from "@/accepting";
 import { useApi } from "@/state";
 import { useTheme } from "./theme";
 import { MONO } from "./fonts";
@@ -96,16 +104,20 @@ const inRuns = (value: string) => value === "automation" || value === "automatio
 type Longer = (typeof LONGER)[number]["value"];
 /** What a longer answer covers: this action, everything of its connected service (ADR-0225), or everything. */
 type Covers = "action" | "service" | "everything";
-type Way = "once" | Longer | `${Exclude<Covers, "action">}.${Longer}`;
+type Way = "conversation" | "once" | Longer | `${Exclude<Covers, "action">}.${Longer}`;
 
 type Asked = {
   asked: readonly [ApprovalLike, ...ApprovalLike[]];
   /** Leads to the field, where what is written answers instead of the buttons. */
   onWords?: () => void;
+  /** The conversation on screen: everything can be accepted in it from here (ADR-0283). */
+  accepting?: Accepting | null;
+  /** Its request stands still until this is answered. */
+  waits?: boolean;
 };
 
 /** What waits for the person: an action to allow, a question of a connected service, or one for this phone. */
-export function ApprovalCard({ asked, onWords }: Asked) {
+export function ApprovalCard({ asked, onWords, accepting, waits }: Asked) {
   const t = useTranslations("shared.approval");
   const [a] = asked;
   const words = onWords && a.status === "pending" && <LinkText label={t("inWords")} onPress={onWords} />;
@@ -120,17 +132,25 @@ export function ApprovalCard({ asked, onWords }: Asked) {
           {words}
         </ServerQuestion>
       ) : (
-        <ActionCard asked={asked}>{words}</ActionCard>
+        <ActionCard asked={asked} accepting={accepting} waits={waits}>
+          {words}
+        </ActionCard>
       )}
       {words && <Note>{t("inWordsAbout")}</Note>}
     </>
   );
 }
 
-function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: ReactNode }) {
+function ActionCard({
+  asked,
+  accepting,
+  waits,
+  children,
+}: Omit<Asked, "onWords"> & { children?: ReactNode }) {
   const t = useTranslations("shared.approval");
   const tl = useTranslations("shared.approval.longer");
   const ta = useTranslations("approval");
+  const te = useTranslations("shared.acceptAll");
   const theme = useTheme();
   const tc = useTranslations("common");
   const toolName = useToolName();
@@ -145,7 +165,7 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
     return (
       <>
         {asked.map((one) => (
-          <ActionCard key={one.id} asked={[one]} />
+          <ActionCard key={one.id} asked={[one]} accepting={accepting} waits={waits} />
         ))}
         <LinkText label={t("together", { count: asked.length })} onPress={() => setOneByOne(false)} />
       </>
@@ -183,6 +203,9 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
   const everyTime = a.risk === "critical" && !a.canRemember;
   const service = about === "sameAction" ? a.service : null;
   const ways = LONGER.filter(({ value }) => a.automation || !inRuns(value));
+  // Not under a card that would wait all the same, nor in a conversation where it is on already.
+  const acceptsAll =
+    !!accepting && !accepting.on && !accepting.shared && !a.automation && acceptable(a.reason);
   const where = (value: string) =>
     value === "automations"
       ? tl("automationsAbout")
@@ -211,8 +234,11 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
         ) : (
           <Note>{t(why.text)}</Note>
         ))}
-      {/* Not beside a yes that holds for the whole request, which says how long. */}
-      {everyTime && !a.shown.some((s) => s.name === "for_minutes") && <Note>{t("everyTime")}</Note>}
+      {/* Not beside a yes that holds for the whole request, which says how long, nor where everything can be accepted. */}
+      {everyTime && !accepting?.on && !acceptsAll && !a.shown.some((s) => s.name === "for_minutes") && (
+        <Note>{t("everyTime")}</Note>
+      )}
+      {accepting?.on && waits && now === "pending" && <Note>{te("still")}</Note>}
       {error && <Notice tone="danger">{tc("error")}</Notice>}
       {now === "pending" && a.automation && a.canRemember && (
         <>
@@ -259,7 +285,7 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
             disabled={!!busy}
             onPress={() => void decide(false)}
           />
-          {a.canRemember ? (
+          {a.canRemember || acceptsAll ? (
             <AnswerMenu<Way>
               label={t("approve")}
               title={action}
@@ -267,6 +293,7 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
               busy={busy === "yes"}
               onPress={() => void decide(true)}
               onPick={(way) => {
+                if (way === "conversation") return accepting?.set(true);
                 const [covers, remember] = way.split(".") as [Covers, Longer | undefined];
                 if (remember) void decide(true, remember, covers);
                 else void decide(true, way as "once" | Longer);
@@ -282,16 +309,20 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                     },
                   ],
                 },
-                {
-                  title: tl(about, { action }),
-                  about: about === "noDoubt" ? tl("noDoubtAbout") : undefined,
-                  answers: ways.map(({ value, icon }) => ({
-                    value,
-                    icon,
-                    name: tl(value),
-                    about: value === "always" ? tl("alwaysAbout") : where(value),
-                  })),
-                },
+                ...(a.canRemember
+                  ? [
+                      {
+                        title: tl(about, { action }),
+                        about: about === "noDoubt" ? tl("noDoubtAbout") : undefined,
+                        answers: ways.map(({ value, icon }) => ({
+                          value,
+                          icon,
+                          name: tl(value),
+                          about: value === "always" ? tl("alwaysAbout") : where(value),
+                        })),
+                      },
+                    ]
+                  : []),
                 ...(service
                   ? [
                       {
@@ -315,17 +346,37 @@ function ActionCard({ asked, children }: Pick<Asked, "asked"> & { children?: Rea
                     ]
                   : []),
                 // Never for good from here: that is the autonomy of the instance.
-                {
-                  title: tl("whatever"),
-                  about: tl("whateverAbout"),
-                  answers: LONGER.filter(({ value }) => value === "request" || value === "hour").map(
-                    ({ value, icon }) => ({
-                      value: `everything.${value}` as const,
-                      icon,
-                      name: tl(value),
-                    }),
-                  ),
-                },
+                ...(a.canRemember
+                  ? [
+                      {
+                        title: tl("whatever"),
+                        about: tl("whateverAbout"),
+                        answers: ways
+                          .filter(({ value }) => value === "request" || value === "hour")
+                          .map(({ value, icon }) => ({
+                            value: `everything.${value}` as const,
+                            icon,
+                            name: tl(value),
+                          })),
+                      },
+                    ]
+                  : []),
+                // The same as the switch of the message box.
+                ...(acceptsAll
+                  ? [
+                      {
+                        title: te("title"),
+                        about: te("about"),
+                        answers: [
+                          {
+                            value: "conversation" as const,
+                            icon: "acceptAll" as const,
+                            name: te("conversation"),
+                          },
+                        ],
+                      },
+                    ]
+                  : []),
               ]}
             />
           ) : (

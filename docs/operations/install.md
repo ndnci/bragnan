@@ -110,6 +110,7 @@ images built with `make docker-build` (`--version dev`).
   works: the installer finds its socket and the group owning it; for the code sandbox, see
   [Docker without root](sandbox.md#docker-without-root). When only root can use Docker, the installer goes on through `sudo`.
   [Podman](podman.md) does as well, from 4.9 on: the installer takes it when it is there and Docker is not, or with `--engine podman`.
+  With `--engine none`, Bragnan runs [without containers](without-containers.md), as services of the machine.
 - To reach Bragnan from elsewhere: a domain name pointing at the machine, either for Caddy
   (ports 80 and 443 free) or for a reverse proxy you already run.
 - `age` to encrypt backups: offered when a backup needs it.
@@ -236,6 +237,7 @@ Run them from the install directory (`cd /opt/bragnan`) or give `--dir`.
 | `./install.sh setup-link` | a new one-time setup link |
 | `./install.sh main-domain NAME` | make `https://NAME` the address of Bragnan, and Caddy's domain ([Domains](domains.md)) |
 | `./install.sh way-in tailscale` | let your devices in without opening a port, or anyone with `--public`; `way-in cloudflare --domain NAME` does it with a Cloudflare tunnel, `way-in off` goes back, `way-in` alone says what is on ([A way in](way-in.md)) |
+| `./install.sh terminal on` | let administrators open a terminal of this server in Bragnan, with a code of an authenticator app; `terminal off` forgets it ([Terminal of the server](server-terminal.md)) |
 | `./install.sh uninstall` | remove the containers; the data stays |
 | `./install.sh host --sandbox` | when Bragnan runs from a [platform template](platforms.md#the-code-sandbox) instead: install gVisor on this server and print the values to set on the platform; nothing else |
 | `./install.sh machine` | on **another** server: install the sandbox alone, so that it runs programs and browsers for this Bragnan, and print the code to paste ([Other machines](sandbox-machines.md)); `machine remove` stops it |

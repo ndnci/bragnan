@@ -47,11 +47,18 @@ const demoConfig: NextConfig = {
   env: { ...env, NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
+/**
+ * How long this server waits for the API, which has its own limits: a little more than the longest of them (what the
+ * voice service writes down, 300 s). Without it, everything that takes more than 30 s is cut.
+ */
+const API_WAIT_MS = 330_000;
+
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   env,
   output: "standalone",
+  experimental: { proxyTimeout: API_WAIT_MS },
   transpilePackages: [
     "@bragnan/client",
     "@bragnan/i18n",

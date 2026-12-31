@@ -68,6 +68,15 @@ const BUTTONS = new Set(["Button", "SubmitButton"]);
 const THROUGH = new Set(["DisabledReason", "Tooltip", "FileButton"]);
 
 describe("controls", () => {
+  it("say whether they are on in a menu: a plain item loses the role it is given, a MenuCheck has it", () => {
+    const lost: string[] = [];
+    eachTag((tag, at) => {
+      if (name(tag) !== "Menu.Item") return;
+      if (attribute(tag, "role") !== undefined || attribute(tag, "aria-checked") !== undefined) lost.push(at);
+    });
+    expect(lost).toEqual([]);
+  });
+
   it("say what they do when they are only an icon", () => {
     const silent: string[] = [];
     eachTag((tag, at) => {

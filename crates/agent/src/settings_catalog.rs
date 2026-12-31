@@ -109,6 +109,7 @@ pub const CATALOG: &[Setting] = &[
     setting("usual_thinking", "agent", "usual.thinking", "How much every new request of the person thinks before it answers, unless they choose otherwise for it. auto: as the model does by itself. quick: less, at once. deep: more, slower, and it costs more.", Kind::Choice { values: &USUAL_THINKING }),
     setting("usual_research", "agent", "usual.research", "Every new request of the person is a deep research, unless they take it away for one of them: many more steps and sources, much slower and much dearer, even for a small question. Say so before you turn it on.", TOGGLE),
     setting("usual_check", "agent", "usual.check", "Every new request of the person checks its answer against what was asked before it gives it, unless they take it away for one of them. It takes longer and costs a little more.", TOGGLE),
+    setting("usual_accept_all", "agent", "usual.accept", "In every new conversation, you stop asking before you act, but for a few things such as paying. It changes what you may do without the person: only they choose it, on its screen.", SCREEN),
     setting("usual_limits", "agent", "usual.limits", "The budget and the time every new request of the person has, unless they give one another.", SCREEN),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
@@ -189,6 +190,7 @@ pub const CATALOG: &[Setting] = &[
     setting("chat_app_bots", "chatApps", "settings.tabs.chatApps", "Administrators: the Telegram bot, the WhatsApp number and notifications on phones, for this server.", SCREEN),
     setting("retention", "retention", "settings.tabs.retention", "Administrators: the largest file, space per person, days in the trash, how long a sign-in or a paired device lasts, requests per minute.", SCREEN),
     setting("shared_ways_out", "sharedWaysOut", "settings.tabs.sharedWaysOut", "Administrators: the VPN or the proxy that serves everyone, for websites that refuse or blocked the IP address of the server (often because it is in a data center).", SCREEN),
+    setting("server_terminal", "terminal", "settings.tabs.terminal", "Administrators: a terminal of the server in the app, opened by a person with a code of their authenticator app. You have no part in it: you cannot open it, type in it or read it.", SCREEN),
     setting("network", "network", "settings.tabs.network", "Administrators: servers of the private network Bragnan may reach (mail, calendars, MCP, password managers, SSH), app catalogs and trusted publishers.", SCREEN),
     setting("updates", "updates", "settings.tabs.updates", "Administrators: new versions of Bragnan, and whether beta versions are offered.", SCREEN),
     setting("server", "server", "settings.tabs.server", "Administrators: optional parts (antivirus, voice, sandbox, email addresses), backups and the antivirus address.", SCREEN),
@@ -220,7 +222,7 @@ pub fn needs(section: &str) -> Option<Capability> {
             Capability::Connections
         }
         "signOn" | "signInProtection" | "server" | "work" | "locations" | "retention" | "network"
-        | "sharedWaysOut" | "updates" => Capability::Server,
+        | "sharedWaysOut" | "terminal" | "updates" => Capability::Server,
         _ => return None,
     })
 }

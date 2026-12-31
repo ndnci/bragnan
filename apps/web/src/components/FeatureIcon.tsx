@@ -68,6 +68,7 @@ import {
   IconWand,
   IconWorld,
   IconWorldSearch,
+  IconWorldShare,
   IconWorldUpload,
   IconWorldWww,
   IconZoomExclamation,
@@ -93,6 +94,7 @@ const ICONS: Record<string, Icon> = {
   answer_links: IconLink,
   offline_copies: IconCloudOff,
   public_apps: IconWorldUpload,
+  public_pages: IconWorldShare,
   group_spaces: IconUsersGroup,
   morning_brief: IconSunrise,
   read_scans: IconScan,
@@ -146,6 +148,7 @@ const ICONS: Record<string, Icon> = {
   virtual_cards: IconCreditCard,
   single_sign_on: IconId,
   custom_roles: IconUserShield,
+  server_terminal: IconTerminal2,
   advice: IconSparkles,
 };
 
