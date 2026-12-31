@@ -239,7 +239,19 @@
       "quiet": "Non è stato ancora compreso nulla. Parla un po' più vicino al microfono, oppure ricomincia.",
       "again": "Ricomincia",
       "againInfo": "Chiude il microfono e lo riapre ancora una volta. Ciò che è già stato compreso viene mantenuto.",
-      "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
+      "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni.",
+      "device": "La dettatura di questo dispositivo non risponde. È un difetto di iPhone e iPad da iOS 27. Chiudi completamente Bragnan e riaprilo, oppure usa il microfono della tastiera. Un amministratore può anche installare il servizio vocale in Amministrazione, Server: Bragnan poi ascolta da solo.",
+      "server": "Detta con Bragnan",
+      "serverInfo": "Questo server ascolta al posto del tuo browser, finché non chiudi la pagina. Ciò che dici non esce dal server.",
+      "installInfo": "Apre Amministrazione, Server. Con il servizio vocale, ciò che tutti dettano viene compreso su questo server e il difetto dell'iPhone non conta più.",
+      "kept": "Quello che hai detto è conservato in questa pagina: non c'è bisogno di ripeterlo.",
+      "keptDevice": "Ciò che hai detto viene conservato su questo dispositivo, anche se chiudi Bragnan.",
+      "waits": "Qualcosa che hai dettato non è ancora stato trascritto.",
+      "retryInfo": "Invia di nuovo la tua registrazione, dal punto in cui si è interrotta.",
+      "leave": "Elimina la registrazione",
+      "leaveInfo": "Elimina quello che hai appena detto. Non è possibile recuperarlo.",
+      "leaveWords": "Mantieni solo queste parole",
+      "leaveWordsInfo": "Inserisce le parole qui sopra nel tuo messaggio ed elimina il resto della registrazione."
     },
     "more": "Modello, ricerca approfondita, budget…",
     "model": "Scegli un modello",
@@ -10332,6 +10344,7 @@
     "conversation": "Continua la conversazione",
     "conversationHint": "Dopo la lettura di una risposta il microfono si riapre e ciò che dici viene inviato. Non dire nulla per fermarti.",
     "privacy": "Le registrazioni non vengono conservate: diventano testo e vengono scartate. Puoi revocare l’accesso al microfono in qualsiasi momento nelle impostazioni del sito del tuo browser.",
+    "privacyWaits": "Una registrazione che non è stato possibile trasformare in testo resta in attesa su questo dispositivo, per una settimana al massimo, finché non riprovi o la elimini.",
     "try": "Salva e prova",
     "sample": "Ciao! Ecco come suonerò quando ti leggerò le mie risposte.",
     "local": {
@@ -10381,7 +10394,8 @@
     },
     "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
     "manageModels": "Modelli vocali di questo server",
-    "voicesNone": "Questo fornitore non fornisce un elenco delle sue voci: digita il nome di quella che desideri."
+    "voicesNone": "Questo fornitore non fornisce un elenco delle sue voci: digita il nome di quella che desideri.",
+    "systemFalters": "Su questo dispositivo, questo server ascolta al posto del browser: da iOS 27, la dettatura di iPhone e iPad smette di rispondere dopo la prima volta."
   },
   "wake": {
     "title": "Sveglia Bragnan con la voce",

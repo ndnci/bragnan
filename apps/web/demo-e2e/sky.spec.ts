@@ -241,3 +241,21 @@ test("the name of a planet is above the greeting", async ({ page }) => {
     await page.screenshot({ path: `${process.env.SKY_SHOTS}/planet-name-greeting.png` });
   expect(above).toBe(true);
 });
+
+// A phone takes the graphics of an app that is left; an iPhone may keep them, and the home screen had no sphere any more.
+test("the sphere is drawn again after the device took the graphics back", async ({ page }) => {
+  await open(page);
+  const canvas = page.locator('[data-testid="universe"] canvas');
+  const lost = () =>
+    canvas
+      .evaluate((c: HTMLCanvasElement) => c.getContext("webgl2")?.isContextLost() ?? true)
+      .catch(() => true);
+  await expect.poll(lost).toBe(false);
+  await canvas.evaluate((c: HTMLCanvasElement) => {
+    c.dataset.before = "";
+    c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext();
+  });
+  await expect.poll(lost).toBe(true);
+  await expect(canvas).not.toHaveAttribute("data-before");
+  await expect.poll(lost).toBe(false);
+});

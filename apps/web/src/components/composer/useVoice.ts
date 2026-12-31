@@ -2,8 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { Pieces } from "@bragnan/client/listening";
 import { heard as asHeard } from "@bragnan/client/speech";
 import { transcribeAudio, useSetVoiceSettings, useTellSystemVoice, useVoiceSettings } from "@/lib/api";
+import { recognitionFalters } from "@/lib/dictation";
+import { dropVoice, holdVoice, keepVoice, voicesOf } from "@/lib/keptVoice";
 import { errorMessage } from "@/lib/errors";
 import {
   canMeterRecognition,
@@ -13,6 +16,7 @@ import {
   type Meter,
 } from "@/lib/microphone";
 import { record, type Recording } from "@/lib/recorder";
+import { smallerSound } from "@/lib/smallerSound";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 
@@ -56,22 +60,40 @@ const TOO_SOON_TIMES = 5;
 
 /** The microphone opens in a moment, except when the device asks for it first: after this, what to do is said. */
 const OPENS_MS = 5_000;
+/** The recognition of this device did not answer since the page was opened: this server listens, when it can. */
+let silent = false;
+
 /** Nothing was understood since it listens: said too, and it goes on listening. */
 const QUIET_MS = 10_000;
 /** The last words are on their way: a recognition that never says it ended does not keep the others. */
 const LAST_WORDS_MS = 4_000;
 
+type Mode = "system" | "local" | "provider";
+
 export interface Voice {
   phase: VoicePhase;
-  /** Words understood so far (the browser's recognition only). */
+  /** Words understood so far: by the browser as they are said, by the server piece after piece. */
   interim: string;
   /** Something to tell the person: privacy, an error, nothing heard. */
   note: string | null;
   /**
    * It does not go as it should, and nothing says so by itself: the microphone does not open, or nothing is
-   * understood. The browser of a phone stays silent about it. `again` starts over, with what was said.
+   * understood. The browser of a phone stays silent about it. `again` starts over, with what was said; `server` too,
+   * and this server listens instead of the browser, when it can.
    */
-  stuck: { why: "opening" | "quiet"; again: () => void } | null;
+  stuck: { why: "opening" | "quiet" | "device"; again: () => void; server: (() => void) | null } | null;
+  /**
+   * A recording the server did not turn into text: it stays in the page until it is, or until the person lets it go.
+   * `retry` goes on from where it stopped; `leave` keeps the words that are there, and drops the rest.
+   */
+  kept: {
+    why: string;
+    words: string;
+    /** On this device too: the page can be closed. */
+    safe: boolean;
+    retry: () => void;
+    leave: () => void;
+  } | null;
   /** The microphone's level, read by the waves at each frame; null when it cannot be read. */
   meter: RefObject<Meter | null>;
   start: (how: Listening) => void;
@@ -91,21 +113,42 @@ export interface Voice {
   cancel: () => void;
 }
 
+/** One dictation the server writes down, under its name on this device. */
+interface Recorded {
+  id: string;
+  pieces: Pieces<Blob>;
+  /** Kept on this device, and not only in the page. */
+  safe: boolean;
+  /** Written down, or not wanted any more: nothing of it stays. */
+  drop: () => void;
+}
+
 /**
  * Voice input (VO-001): the browser's own recognition in the `system` mode, otherwise a recording
  * turned into text on the server. One session at a time; whatever ends it, the microphone is
  * released, and what a cancelled session still answers is ignored.
  */
-export function useVoice(locale: string, onHeard: (said: string) => void): Voice {
+export function useVoice(
+  locale: string,
+  onHeard: (said: string) => void,
+  /** Whose words are kept on this device until they are written down; without it, they only stay in the page. */
+  person?: string,
+): Voice {
   const t = useTranslations("composer");
   const tc = useTranslations();
   const [phase, setPhase] = useState<VoicePhase>("idle");
   const [interim, setInterim] = useState("");
   const [note, setNote] = useState<string | null>(null);
-  const [slow, setSlow] = useState<"opening" | "quiet" | null>(null);
+  const [slow, setSlow] = useState<{ why: "opening" | "quiet"; by: Mode } | null>(null);
+  /** What the server could not write down, the oldest first. */
+  const [kept, setKept] = useState<{ why: string; of: Recorded[] } | null>(null);
   const setPresence = useUi((s) => s.setPresence);
   const settings = useVoiceSettings();
-  const mode = settings.data?.mode ?? "system";
+  const chosen = settings.data?.mode ?? "system";
+  const server = settings.data?.local_available ?? false;
+  const [falters] = useState(() => typeof navigator !== "undefined" && recognitionFalters(navigator));
+  /** This server could not listen for a device that cannot either: its recognition is tried again. */
+  const [refused, setRefused] = useState(false);
   const told = settings.data?.system_told ?? false;
   const [asked, setAsked] = useState<Listening | null>(null);
   const tell = useTellSystemVoice();
@@ -123,7 +166,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   /** Says that nothing happens, once it has been long enough. */
   const patience = useRef<number | undefined>(undefined);
   /** How the session under way listens, by what, and what was said in it so far. */
-  const under = useRef<{ how: Listening; by: typeof mode; words: string } | null>(null);
+  const under = useRef<{ how: Listening; by: Mode; words: string } | null>(null);
   const heard = useRef(onHeard);
   useEffect(() => {
     heard.current = onHeard;
@@ -133,7 +176,10 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     window.clearTimeout(patience.current);
     setSlow(null);
     if (why)
-      patience.current = window.setTimeout(() => setSlow(why), why === "opening" ? OPENS_MS : QUIET_MS);
+      patience.current = window.setTimeout(
+        () => setSlow({ why, by: under.current?.by ?? "system" }),
+        why === "opening" ? OPENS_MS : QUIET_MS,
+      );
   }, []);
 
   const release = useCallback(() => {
@@ -178,6 +224,8 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       let began = 0;
       let soon = 0;
       let failure: string | null = null;
+      /** The person, or a setting of the device, does not let it listen. */
+      let denied = false;
       const current = () => id === session.current;
       rec.onstart = () => {
         if (!current()) return;
@@ -212,6 +260,7 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         setInterim(words);
       };
       rec.onerror = (e) => {
+        denied = ["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error ?? "");
         if (e.error === "not-allowed") failure = t("micError.denied");
         else if (e.error === "service-not-allowed") failure = t("micError.recognition");
         else if (e.error === "audio-capture") failure = t("micError.unavailable");
@@ -230,7 +279,9 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
             // What was heard until here is kept.
           }
         }
-        end(id, words || null, failure ?? (words ? null : t("voice.nothing")));
+        // A phone whose recognition is at fault says that it was interrupted, or that nobody spoke.
+        const why = falters && !denied ? t("voice.device") : (failure ?? t("voice.nothing"));
+        end(id, words || null, words && (!failure || (falters && !denied)) ? null : why);
       };
       recognition.current = rec;
       if (before) setInterim(before);
@@ -240,28 +291,129 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         end(id, before || null, t("voice.failed"));
       }
     },
-    [end, locale, release, setPresence, t, waitFor],
+    [end, falters, locale, release, setPresence, t, waitFor],
   );
+
+  /** A dictation for the server: each piece is on this device before it is sent, and as long as it waits. */
+  const recorded = useCallback(
+    (language: string | undefined, before: string, onWords: (words: string) => void) => {
+      const id = crypto.randomUUID();
+      const at = Date.now();
+      let line = Promise.resolve();
+      let held = false;
+      let gone = false;
+      const save = (words: string, sounds: readonly Blob[]) => {
+        if (!person) return;
+        const now = [...sounds];
+        line = line.then(async () => {
+          if (gone) return;
+          if (!held) held = await holdVoice(id);
+          if (now.length === 0) await dropVoice(id);
+          else taken.safe = await keepVoice({ id, person, at, language, words, sounds: now });
+        });
+      };
+      const pieces = new Pieces<Blob>(
+        (audio) => transcribeAudio(audio, language),
+        (words, waiting) => {
+          save(words, waiting);
+          onWords(words);
+        },
+        before,
+        [],
+        smallerSound,
+      );
+      const taken: Recorded = {
+        id,
+        pieces,
+        safe: false,
+        drop: () => {
+          gone = true;
+          pieces.drop();
+          void line.then(() => dropVoice(id));
+        },
+      };
+      const add = (audio: Blob) => {
+        save(pieces.known, [...pieces.left, audio]);
+        pieces.add(audio);
+      };
+      return { taken, add };
+    },
+    [person],
+  );
+
+  // What was said before the page was closed, and is not written down.
+  useEffect(() => {
+    if (!person) return;
+    let here = true;
+    void voicesOf(person).then((all) => {
+      if (!here || all.length === 0) return;
+      const of = all.map(({ id, at, language, words, sounds }): Recorded => {
+        const pieces = new Pieces<Blob>(
+          (audio) => transcribeAudio(audio, language),
+          (said, waiting) => {
+            if (waiting.length > 0)
+              void keepVoice({ id, person, at, language, words: said, sounds: [...waiting] });
+          },
+          words,
+          sounds,
+          smallerSound,
+        );
+        const drop = () => {
+          pieces.drop();
+          void dropVoice(id);
+        };
+        return { id, pieces, safe: true, drop };
+      });
+      setKept((now) => ({ why: now?.why ?? t("voice.waits"), of: [...of, ...(now?.of ?? [])] }));
+    });
+    return () => {
+      here = false;
+    };
+    // Once for each person: the words of the note follow the language it was read in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [person]);
 
   // A recording turned into text on the server (the instance's voice or a provider).
   const listenWithServer = useCallback(
     async (id: number, how: Listening) => {
+      // Said before this server took over from the browser.
+      const before = under.current?.words ?? "";
+      if (before) setInterim(before);
+      const language = (how.language ?? locale).split("-")[0];
+      const { taken, add } = recorded(language, before, (words) => {
+        if (id === session.current) setInterim(words);
+      });
+      const { pieces } = taken;
+      const onDone = async () => {
+        if (id !== session.current) return;
+        recording.current = null;
+        meter.current = null;
+        setPhase("transcribing");
+        setPresence("transcribing");
+        try {
+          const words = await pieces.words();
+          taken.drop();
+          end(id, words || null, words ? null : t("voice.nothing"));
+        } catch (e) {
+          // Cancelled meanwhile: the person dropped it.
+          if (id !== session.current) return taken.drop();
+          if (chosen === "system") setRefused(true);
+          const why = errorMessage(e, tc);
+          setKept((all) => ({ why, of: [...(all?.of ?? []), taken] }));
+          end(id, null, null);
+        }
+      };
       try {
-        const r = await record((audio) => {
-          if (id !== session.current) return;
-          recording.current = null;
-          meter.current = null;
-          if (!audio) return end(id, null, t("voice.nothing"));
-          setPhase("transcribing");
-          setPresence("transcribing");
-          transcribeAudio(audio, (how.language ?? locale).split("-")[0]).then(
-            (said) => end(id, said.trim() || null, said.trim() ? null : t("voice.nothing")),
-            (e: unknown) => end(id, null, errorMessage(e, tc)),
-          );
-        }, how);
+        const r = await record({ onPiece: add, onDone: () => void onDone() }, how);
         // Cancelled while the browser was asking for the microphone.
         if (id !== session.current) return r.cancel();
-        recording.current = r;
+        recording.current = {
+          ...r,
+          cancel: () => {
+            r.cancel();
+            taken.drop();
+          },
+        };
         meter.current = r.meter;
         waitFor(null);
         setPhase("listening");
@@ -270,11 +422,34 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
         end(id, null, e instanceof MicrophoneError ? t(`micError.${e.reason}`) : t("micUnsupported"));
       }
     },
-    [end, locale, setPresence, t, tc, waitFor],
+    [chosen, end, locale, recorded, setPresence, t, tc, waitFor],
   );
 
+  /** Asks the server again for what it did not write down. */
+  const retry = useCallback(async () => {
+    if (active.current || !kept) return;
+    active.current = true;
+    const id = ++session.current;
+    setNote(null);
+    setPhase("transcribing");
+    setPresence("transcribing");
+    try {
+      const said: string[] = [];
+      for (const { pieces } of kept.of) said.push(await pieces.words());
+      if (id !== session.current) return;
+      setKept(null);
+      for (const one of kept.of) one.drop();
+      const words = asHeard(said);
+      end(id, words || null, words ? null : t("voice.nothing"));
+    } catch (e) {
+      if (id !== session.current) return;
+      setKept({ ...kept, why: errorMessage(e, tc) });
+      end(id, null, null);
+    }
+  }, [end, kept, setPresence, t, tc]);
+
   const begin = useCallback(
-    (how: Listening, by: typeof mode, words = "") => {
+    (how: Listening, by: Mode, words = "") => {
       if (active.current) return;
       finishing.current = false;
       // Speaking over the assistant stops it.
@@ -294,12 +469,14 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   const start = useCallback(
     (how: Listening) => {
       if (active.current) return;
-      if (mode === "system" && !told && speechRecognitionCtor()) {
+      // What the browser does badly is done by this server, where nothing leaves it.
+      const by = chosen === "system" && server && !refused && (falters || silent) ? "local" : chosen;
+      if (by === "system" && !told && speechRecognitionCtor()) {
         setNote(null);
         setAsked(how);
-      } else begin(how, mode);
+      } else begin(how, by);
     },
-    [begin, mode, told],
+    [begin, chosen, falters, refused, server, told],
   );
 
   const goOn = (by: "system" | "local") => {
@@ -324,13 +501,20 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     r?.cancel();
   }, [end]);
 
-  const again = useCallback(() => {
-    const now = under.current;
-    if (!now) return;
-    cancel();
-    // In the click itself, and with what was already said.
-    begin(now.how, now.by, now.words);
-  }, [begin, cancel]);
+  const again = useCallback(
+    (by?: Mode) => {
+      const now = under.current;
+      if (!now) return;
+      cancel();
+      // In the click itself, and with what was already said.
+      begin(now.how, by ?? now.by, now.words);
+    },
+    [begin, cancel],
+  );
+  const instead = useCallback(() => {
+    silent = true;
+    again("local");
+  }, [again]);
 
   const finish = useCallback(() => {
     if (recording.current) recording.current.stop();
@@ -377,10 +561,32 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   );
 
   const toRead = asked && {
-    server: settings.data?.local_available ?? false,
+    server,
     goOn,
     leave: () => setAsked(null),
   };
-  const stuck = slow && { why: slow, again };
-  return { phase, interim, note, stuck, meter, start, toRead, finish, cancel };
+  const bySystem = slow?.by === "system";
+  const stuck = slow && {
+    why: falters && bySystem ? ("device" as const) : slow.why,
+    again: () => again(),
+    server: bySystem && server && !refused ? instead : null,
+  };
+  const leave = useCallback(() => {
+    if (!kept) return;
+    setKept(null);
+    const words = asHeard(kept.of.map((one) => one.pieces.known));
+    for (const one of kept.of) one.drop();
+    if (words) heard.current(words);
+  }, [kept]);
+  const left =
+    kept && phase === "idle"
+      ? {
+          why: kept.why,
+          words: asHeard(kept.of.map((one) => one.pieces.known)),
+          safe: kept.of.every((one) => one.safe),
+          retry: () => void retry(),
+          leave,
+        }
+      : null;
+  return { phase, interim, note, stuck, kept: left, meter, start, toRead, finish, cancel };
 }

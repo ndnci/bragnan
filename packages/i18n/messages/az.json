@@ -239,7 +239,19 @@
       "quiet": "Hələ heç nə anlaşılmadı. Mikrofona bir az yaxın danışın və ya yenidən başlayın.",
       "again": "Yenidən başla",
       "againInfo": "Mikrofonu bağlayır və bir daha açır. Artıq anlaşılanlar saxlanılır.",
-      "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin."
+      "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin.",
+      "device": "Bu cihazın diktəsi cavab vermir. Bu, iOS 27-dən bəri iPhone və iPad-lərin xətasıdır. Bragnanı tamamilə bağlayın və yenidən açın və ya klaviaturanın mikrofonundan istifadə edin. Administrator həmçinin İdarəetmə, Server bölməsində səs xidmətini quraşdıra bilər: Bragnan sonra özü dinləyir.",
+      "server": "Bragnan ilə diktə edin",
+      "serverInfo": "Səhifəni bağlayana qədər brauzerinizin əvəzinə bu server dinləyir. Dedikləriniz ondan çıxmır.",
+      "installInfo": "İdarəetmə, Server bölməsini açır. Səs xidməti ilə hər kəsin diktə etdiyi bu serverdə anlaşılır və iPhone-un xətası artıq əhəmiyyət kəsb etmir.",
+      "kept": "Dedikləriniz bu səhifədə saxlanılır: yenidən deməyə ehtiyac yoxdur.",
+      "keptDevice": "Dedikləriniz Bragnanı bağlasanız belə, bu cihazda saxlanılır.",
+      "waits": "Diktə etdiyiniz nəsə hələ yazılmayıb.",
+      "retryInfo": "Səs yazınızı dayandığı yerdən yenidən göndərir.",
+      "leave": "Yazını sil",
+      "leaveInfo": "İndicə dediklərinizi silir. Onu geri qaytarmaq mümkün deyil.",
+      "leaveWords": "Yalnız bu sözləri saxla",
+      "leaveWordsInfo": "Yuxarıdakı sözləri mesajınıza yerləşdirir və yazının qalan hissəsini silir."
     },
     "more": "Model, dərin araşdırma, büdcə…",
     "model": "Model seçin",
@@ -10332,6 +10344,7 @@
     "conversation": "Söhbəti davam etdir",
     "conversationHint": "Cavab oxunduqdan sonra mikrofon yenidən açılır və dedikləriniz göndərilir. Dayandırmaq üçün heç nə deməyin.",
     "privacy": "Yazılar saxlanılmır: mətnə çevrilir və atılır. İstənilən vaxt brauzerin sayt parametrlərində mikrofon girişini geri ala bilərsiniz.",
+    "privacyWaits": "Mətnə çevrilə bilməyən biri, siz yenidən cəhd edənə və ya onu silənə qədər, ən çox bir həftə bu cihazda gözləyir.",
     "try": "Yadda saxla və sına",
     "sample": "Salam! Cavablarımı sizə oxuyanda belə səslənəcəyəm.",
     "local": {
@@ -10381,7 +10394,8 @@
     },
     "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
     "manageModels": "Bu serverin səs modelləri",
-    "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın."
+    "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın.",
+    "systemFalters": "Bu cihazda brauzerin əvəzinə bu server dinləyir: iOS 27-dən bəri iPhone və iPad-lərin diktəsi ilk dəfədən sonra cavab verməyi dayandırır."
   },
   "wake": {
     "title": "Bragnan-ı səslə oyat",

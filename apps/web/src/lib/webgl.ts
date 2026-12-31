@@ -11,9 +11,19 @@ function supportsWebGL2(): boolean {
   }
   return webgl2;
 }
-const noopSubscribe = () => () => {};
+const listeners = new Set<() => void>();
+const listen = (tell: () => void) => {
+  listeners.add(tell);
+  return () => void listeners.delete(tell);
+};
+
+/** The device took the graphics back and does not give them again: what is drawn without them is shown. */
+export function withoutWebGL() {
+  webgl2 = false;
+  for (const tell of listeners) tell();
+}
 
 /** Whether a 3D scene can be drawn by the graphics card; null until the browser was asked. */
 export function useWebGL(): boolean | null {
-  return useSyncExternalStore<boolean | null>(noopSubscribe, supportsWebGL2, () => null);
+  return useSyncExternalStore<boolean | null>(listen, supportsWebGL2, () => null);
 }

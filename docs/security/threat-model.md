@@ -520,6 +520,9 @@ style attributes. A style injection could change how a page looks, but it cannot
   in. They are not encrypted by Bragnan: somebody who can unlock the device and open its browser can read them, as they could read the session.
   An administrator can refuse them for everyone, and each device then erases its own the next time it reaches the server.
   Signing a lost device out from another one erases its copies the next time it reaches the server, not before.
+- **A dictation waits on the device until it is written down**: only when the server or a provider writes it down, and only while its words are not
+  there yet, so that nobody has to say it again. It is in the database of the browser, under the person's account, for a week at most; it is erased
+  once written down, when the person deletes it, and at sign-out. It is not encrypted by Bragnan. An administrator who refuses copies refuses this too.
 - Phone tokens live in the system keychain (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`: no backup, no other
   device). Access tokens are short; refresh tokens are single use, and replaying one signs the
   phone out.
