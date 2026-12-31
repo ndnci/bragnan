@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "{n} e-mail(s) de {address} marqué(s) comme non lu(s).",
   "sorted_emails_of": "E-mails de {address} triés.",
   "no_email_was_moved": "Aucun e-mail déplacé.",
-  "put_the_rest_of_this_work_off_to": "La suite de ce travail est remise à plus tard : {when}."
+  "put_the_rest_of_this_work_off_to": "La suite de ce travail est remise à plus tard : {when}.",
+  "looked_in_the_trash_of_files": "Corbeille de Fichiers consultée.",
+  "looked_in_the_folder": "Dossier « {name} » consulté.",
+  "looked_in_files": "Fichiers consultés.",
+  "made_the_folder_in_files": "Dossier « {name} » créé dans Fichiers.",
+  "renamed_to": "« {before} » renommé en « {now} ».",
+  "copied_item_s_in_files": "{n} élément(s) copié(s) dans Fichiers.",
+  "took_item_s_out_of_the_trash": "{n} élément(s) sorti(s) de la corbeille.",
+  "moved_item_s_in_files": "{n} élément(s) déplacé(s) dans Fichiers.",
+  "move_to_the_space_whose_people": "Déplacer vers l’espace « {space} », dont les personnes le verront : {names}",
+  "copy_to_the_space_whose_people": "Copier vers l’espace « {space} », dont les personnes le verront : {names}",
+  "make_a_folder_in_the_space": "Créer un dossier dans l’espace « {space} » : {names}"
 }

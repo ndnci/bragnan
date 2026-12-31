@@ -319,6 +319,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
                 leftSection={<IconLogin2 size={14} aria-hidden="true" />}
                 loading={signIn.pending}
                 aria-label={t("account.signInOf", { name: c.name })}
+                data-info={tips("api.signIn")}
                 onClick={() => signIn.go(c.id)}
               >
                 {t("account.signIn")}
@@ -341,6 +342,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
               leftSection={<IconRefresh size={14} aria-hidden="true" />}
               loading={check.isPending}
               aria-label={t("checkOf", { name: c.name })}
+              data-info={tips("api.check")}
               onClick={verify}
             >
               {t("check")}

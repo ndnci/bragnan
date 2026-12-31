@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "{n} e-mail(s) de {address} marcado(s) como não lido(s).",
   "sorted_emails_of": "E-mails de {address} classificados.",
   "no_email_was_moved": "Nenhum e-mail foi movido.",
-  "put_the_rest_of_this_work_off_to": "O resto deste trabalho fica para mais tarde: {when}."
+  "put_the_rest_of_this_work_off_to": "O resto deste trabalho fica para mais tarde: {when}.",
+  "looked_in_the_trash_of_files": "Lixeira de Ficheiros consultada.",
+  "looked_in_the_folder": "Pasta “{name}” consultada.",
+  "looked_in_files": "Ficheiros consultados.",
+  "made_the_folder_in_files": "Pasta “{name}” criada em Ficheiros.",
+  "renamed_to": "“{before}” renomeado para “{now}”.",
+  "copied_item_s_in_files": "{n} item(ns) copiado(s) em Ficheiros.",
+  "took_item_s_out_of_the_trash": "{n} item(ns) retirado(s) da lixeira.",
+  "moved_item_s_in_files": "{n} item(ns) movido(s) em Ficheiros.",
+  "move_to_the_space_whose_people": "Movido para o espaço “{space}”, cujas pessoas o verão: {names}",
+  "copy_to_the_space_whose_people": "Copiado para o espaço “{space}”, cujas pessoas o verão: {names}",
+  "make_a_folder_in_the_space": "Pasta criada no espaço “{space}”: {names}"
 }

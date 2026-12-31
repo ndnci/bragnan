@@ -3478,6 +3478,11 @@ test("automations: Bragnan writes a program; the person approves it, runs it and
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+/** The files and folders on screen, and the places beside them. */
+const filesIn = (dialog: Locator) => dialog.getByRole("listbox", { name: "Files" });
+const placeIn = (dialog: Locator, name: string) =>
+  dialog.getByRole("region", { name: "Places" }).getByRole("button", { name, exact: true }).click();
+
 test("files: folders, uploads with versions, tags, share links, the trash and storage", async () => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await openMenuItem("Files");
@@ -3485,11 +3490,12 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await expect(dialog.getByText("No files here yet.", { exact: false })).toBeVisible();
 
   // A folder, then two files uploaded into it.
-  await dialog.getByRole("button", { name: "New folder" }).click();
+  await dialog.getByRole("button", { name: "New", exact: true }).click();
+  await page.getByRole("menuitem", { name: "New folder" }).click();
   await dialog.getByRole("textbox", { name: "Folder name" }).fill("Reports");
   await dialog.getByRole("button", { name: "Create", exact: true }).click();
-  const list = dialog.getByRole("list", { name: "Files" });
-  await list.getByRole("button", { name: "Reports", exact: true }).click();
+  const list = filesIn(dialog);
+  await list.getByRole("option", { name: "Reports" }).dblclick();
   await expect(dialog.getByRole("navigation", { name: "Folder path" })).toContainText("Reports");
   await dialog.locator('input[type="file"]').setInputFiles([
     { name: "q3-notes.txt", mimeType: "text/plain", buffer: Buffer.from("Quarterly numbers, first draft.") },
@@ -3500,15 +3506,15 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
     },
   ]);
   await expect(page.getByText("2 files uploaded")).toBeVisible();
-  await expect(list.getByRole("button", { name: /^q3-notes\.txt/ })).toBeVisible();
+  await expect(list.getByRole("option", { name: /q3-notes\.txt/ })).toBeVisible();
 
   // Dropped on the list, a file goes into the folder, and not to the message box behind as well.
   await drop(list, { file: "dropped-here.txt" });
-  await expect(list.getByRole("button", { name: /^dropped-here\.txt/ })).toBeVisible();
+  await expect(list.getByRole("option", { name: /dropped-here\.txt/ })).toBeVisible();
   await expect(page.locator('ul[aria-label="Attachments"]')).toHaveCount(0);
 
   // Details: a text preview, a rename with tags, then a new version.
-  await list.getByRole("button", { name: /^q3-notes\.txt/ }).click();
+  await list.getByRole("option", { name: /q3-notes\.txt/ }).dblclick();
   await expect(dialog.getByRole("region", { name: "Preview" })).toContainText(
     "Quarterly numbers, first draft.",
   );
@@ -3554,22 +3560,65 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
 
   // The trash: move, find, restore.
   await dialog.getByRole("button", { name: "Move to trash" }).click();
-  await expect(list.getByRole("button", { name: /^Q3 notes\.txt/ })).toHaveCount(0);
-  await dialog
-    .locator("label")
-    .filter({ hasText: /^Trash$/ })
-    .click();
-  await list.getByRole("button", { name: "Restore Q3 notes.txt" }).click();
-  await dialog
-    .locator("label")
-    .filter({ hasText: /^All files$/ })
-    .click();
+  await expect(list.getByRole("option", { name: /Q3 notes\.txt/ })).toHaveCount(0);
+  await placeIn(dialog, "Trash");
+  await list.getByRole("option", { name: /Q3 notes\.txt/ }).click();
+  await dialog.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(page.getByText("1 item restored")).toBeVisible();
+  await placeIn(dialog, "All files");
+  await list.getByRole("option", { name: "Reports" }).dblclick();
   // Back where it was: the restored file is in its folder again.
   await expect(dialog.getByRole("navigation", { name: "Folder path" })).toContainText("Reports");
-  await expect(list.getByRole("button", { name: /^Q3 notes\.txt/ })).toBeVisible();
+  await expect(list.getByRole("option", { name: /Q3 notes\.txt/ })).toBeVisible();
+  // Its details say its tags.
+  await dialog.getByRole("button", { name: "Show", exact: true }).click();
+  await page.getByRole("menuitemradio", { name: "Details" }).click();
+  // A choice closes the menu: Escape would close the window.
+  await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(list).toContainText("finance");
+
+  // As on a computer: two chosen, copied with the keyboard, pasted in a folder made there, and one renamed.
+  await list.getByRole("option", { name: /Q3 notes\.txt/ }).click();
+  await list.getByRole("option", { name: /chart\.png/ }).click({ modifiers: ["ControlOrMeta"] });
+  await expect(list.getByRole("option", { selected: true })).toHaveCount(2);
+  await page.keyboard.press("ControlOrMeta+c");
+  // Escape lets the choice go, and leaves the window open.
+  await page.keyboard.press("Escape");
+  await expect(list.getByRole("option", { selected: true })).toHaveCount(0);
+  await dialog.getByRole("button", { name: "New", exact: true }).click();
+  await page.getByRole("menuitem", { name: "New folder" }).click();
+  await dialog.getByRole("textbox", { name: "Folder name" }).fill("Copies");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  await list.getByRole("option", { name: "Copies" }).dblclick();
+  await expect(list.getByRole("option")).toHaveCount(0);
+  await list.focus();
+  await page.keyboard.press("ControlOrMeta+v");
+  await expect(list.getByRole("option")).toHaveCount(2);
+  await list.getByRole("option", { name: /chart\.png/ }).click();
+  await page.keyboard.press("F2");
+  await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("drawing.png");
+  await page.keyboard.press("Enter");
+  await expect(list.getByRole("option", { name: /drawing\.png/ })).toBeVisible();
+  // Pasted again, a name that is there is asked about; nothing is done by closing.
+  await list.focus();
+  await page.keyboard.press("ControlOrMeta+v");
+  const taken = page.getByRole("dialog").filter({ hasText: "This name is already there" });
+  await expect(taken).toContainText("Q3 notes.txt");
+  await page.keyboard.press("Escape");
+  await expect(taken).toHaveCount(0);
+  await expect(list.getByRole("option")).toHaveCount(2);
+  // The folder goes with what is in it, for good: the next stories count the files.
+  await dialog.getByRole("button", { name: "Up one folder" }).click();
+  await list.getByRole("option", { name: "Copies" }).click();
+  await page.keyboard.press("Shift+Delete");
+  await confirmWith("Delete for good");
+  await expect(list.getByRole("option", { name: "Copies" })).toHaveCount(0);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/files-list.png", fullPage: true });
+  // First what was copied, then the window.
+  await list.focus();
+  await page.keyboard.press("Escape");
+  await expect(dialog.getByRole("button", { name: /^Paste/ })).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -3595,7 +3644,8 @@ test("files: a text file is written, edited as code, and never covers a newer ve
   const dialog = page.getByRole("dialog");
 
   // A new file opens in the editor, with the colours and the line numbers of its kind.
-  await dialog.getByRole("button", { name: "New text file" }).click();
+  await dialog.getByRole("button", { name: "New", exact: true }).click();
+  await page.getByRole("menuitem", { name: "New text file" }).click();
   await dialog.getByRole("textbox", { name: "Name", exact: true }).fill(".env.demo");
   await dialog.getByRole("button", { name: "Create", exact: true }).click();
   const text = dialog.getByRole("textbox", { name: "Text of .env.demo" });
@@ -3919,25 +3969,22 @@ test("composer: attached files go to Files and the agent receives them", async (
   // It went with what is sent. Deleted for good, where it is used is said first, and the message keeps its name.
   await openMenuItem("Files");
   const dialog = page.getByRole("dialog");
-  const list = dialog.getByRole("list", { name: "Files" });
-  await list.getByRole("button", { name: "Sent in conversations", exact: true }).click();
-  await list.getByRole("button", { name: "Move brief.txt to the trash" }).click();
-  await dialog
-    .locator("label")
-    .filter({ hasText: /^Trash$/ })
-    .click();
-  await list.getByRole("button", { name: "Delete brief.txt for good" }).click();
+  const list = filesIn(dialog);
+  await list.getByRole("option", { name: "Sent in conversations" }).dblclick();
+  // With the right button of the mouse, as on a computer.
+  await list.getByRole("option", { name: /brief\.txt/ }).click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Move to trash" }).click();
+  await placeIn(dialog, "Trash");
+  await list.getByRole("option", { name: /brief\.txt/ }).click();
+  await dialog.getByRole("button", { name: "Delete for good" }).click();
   const sure = page.getByRole("dialog").filter({ hasText: "This cannot be undone." });
   await expect(sure).toContainText("Used in: 1 conversation.");
   // Each place can be opened from there.
   await sure.getByRole("button", { name: "See where" }).click();
   await expect(sure.getByRole("link", { name: /Summarize this/ })).toHaveAttribute("href", /\/requests\//);
   await sure.getByRole("button", { name: "Delete for good" }).click();
-  await expect(list.getByRole("button", { name: "Delete brief.txt for good" })).toHaveCount(0);
-  await dialog
-    .locator("label")
-    .filter({ hasText: /^All files$/ })
-    .click();
+  await expect(list.getByRole("option", { name: /brief\.txt/ })).toHaveCount(0);
+  await placeIn(dialog, "All files");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByLabel("Attached files").getByTestId("gone-file")).toContainText(
@@ -4103,8 +4150,8 @@ test("files: the notes of a recording are asked for from its page", async () => 
   await dialog
     .locator('input[type="file"]')
     .setInputFiles([{ name: "team-meeting.wav", mimeType: "audio/wav", buffer: sound }]);
-  const list = dialog.getByRole("list", { name: "Files" });
-  await list.getByRole("button", { name: /^team-meeting\.wav/ }).click();
+  const list = filesIn(dialog);
+  await list.getByRole("option", { name: /team-meeting\.wav/ }).dblclick();
   await expect(page).toHaveURL(/\/files\/[0-9a-f-]{36}/);
   const id = page.url().match(/[0-9a-f-]{36}/)![0];
   const notes = dialog.getByRole("button", { name: "Make notes" });
@@ -4127,20 +4174,17 @@ test("files: the notes of a recording are asked for from its page", async () => 
 test("files: sorting rules preview, suggest, accept and undo", async () => {
   await openMenuItem("Files");
   const dialog = page.getByRole("dialog");
-  const list = dialog.getByRole("list", { name: "Files" });
+  const list = filesIn(dialog);
   // A photo lands outside any folder.
   await dialog.locator('input[type="file"]').setInputFiles({
     name: "beach.png",
     mimeType: "image/png",
     buffer: Buffer.from("89504e470d0a1a0a0000000d4948445201", "hex"),
   });
-  await expect(list.getByRole("button", { name: /^beach\.png/ })).toBeVisible();
+  await expect(list.getByRole("option", { name: /beach\.png/ })).toBeVisible();
 
   // Sorting is opt-in: no rule yet.
-  await dialog
-    .locator("label")
-    .filter({ hasText: /^Sorting$/ })
-    .click();
+  await placeIn(dialog, "Sorting");
   const rules = dialog.getByRole("region", { name: "Sorting rules" });
   await expect(rules).toContainText("No rules yet.");
   await rules.getByRole("button", { name: "New rule" }).click();
@@ -4172,11 +4216,8 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   // Undo puts it back.
   await history.getByRole("button", { name: "Undo" }).click();
   await expect(history).toContainText("Undone");
-  await dialog
-    .locator("label")
-    .filter({ hasText: /^All files$/ })
-    .click();
-  await expect(list.getByRole("button", { name: /^beach\.png/ })).toBeVisible();
+  await placeIn(dialog, "All files");
+  await expect(list.getByRole("option", { name: /beach\.png/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -4238,8 +4279,8 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   await openMenuItem("Files");
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox", { name: "Search by name" }).fill("Q3");
-  const list = dialog.getByRole("list", { name: "Files" });
-  await list.getByRole("button", { name: /^Q3 notes\.txt/ }).click();
+  const list = filesIn(dialog);
+  await list.getByRole("option", { name: /Q3 notes\.txt/ }).dblclick();
   await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Quarterly numbers, final.");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -4286,10 +4327,12 @@ test("drives: a WebDAV drive is connected, browsed in Files, searched and copied
   await expect(files.getByRole("list", { name: "Home cloud" })).toContainText("Budget.csv");
 
   // The copy is among Bragnan's files.
-  await files.getByRole("combobox", { name: "Where the files are" }).click();
-  await page.getByRole("option", { name: "Bragnan’s files" }).click();
+  await placeIn(files, "All files");
   await files.getByRole("textbox", { name: "Search by name" }).fill("Garden");
-  await expect(files.getByRole("list", { name: "Files" })).toContainText("Garden plan.txt");
+  await expect(filesIn(files)).toContainText("Garden plan.txt");
+  // First what was searched, then the window.
+  await page.keyboard.press("Escape");
+  await expect(files.getByRole("textbox", { name: "Search by name" })).toHaveValue("");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

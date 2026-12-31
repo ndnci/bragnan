@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "Позначено {n} лист(ів) з {address} як непрочитані.",
   "sorted_emails_of": "Відсортовано листи з {address}.",
   "no_email_was_moved": "Жодного листа не переміщено.",
-  "put_the_rest_of_this_work_off_to": "Решту цієї роботи відкладено: {when}."
+  "put_the_rest_of_this_work_off_to": "Решту цієї роботи відкладено: {when}.",
+  "looked_in_the_trash_of_files": "Переглянуто кошик у Файлах.",
+  "looked_in_the_folder": "Переглянуто папку «{name}».",
+  "looked_in_files": "Переглянуто Файли.",
+  "made_the_folder_in_files": "Створено папку «{name}» у Файлах.",
+  "renamed_to": "Перейменовано «{before}» на «{now}».",
+  "copied_item_s_in_files": "Скопійовано {n} елемент(ів) у Файлах.",
+  "took_item_s_out_of_the_trash": "Вилучено {n} елемент(ів) з кошика.",
+  "moved_item_s_in_files": "Переміщено {n} елемент(ів) у Файлах.",
+  "move_to_the_space_whose_people": "Переміщено до простору «{space}», користувачі якого побачать це: {names}",
+  "copy_to_the_space_whose_people": "Скопійовано до простору «{space}», користувачі якого побачать це: {names}",
+  "make_a_folder_in_the_space": "Створено папку в просторі «{space}»: {names}"
 }

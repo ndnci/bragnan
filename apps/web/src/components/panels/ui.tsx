@@ -40,7 +40,11 @@ export function Card({
           </div>
           {intro && <p className="m-0 mt-1 text-xs text-muted">{intro}</p>}
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+        {actions && (
+          <div className="flex flex-wrap items-center gap-2" data-place-acts>
+            {actions}
+          </div>
+        )}
       </div>
       {children}
     </section>

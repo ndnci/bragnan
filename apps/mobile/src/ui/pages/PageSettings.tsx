@@ -148,16 +148,18 @@ function Value({
             <Note>{`{{${value.name}}} · ${value.everywhere ? t("onEvery") : t("onSome", { count: value.pages.length })}`}</Note>
           )}
         </View>
-        {value.source && <Badge tone="muted">{t("workedOut")}</Badge>}
+        <View style={styles.side}>
+          {value.source && <Badge tone="muted">{t("workedOut")}</Badge>}
+          {own && (
+            <View style={styles.ways}>
+              <IconButton icon="pencil" label={t("edit", { name })} onPress={onEdit} />
+              <IconButton icon="trash" tone="danger" label={t("delete", { name })} onPress={sure} />
+            </View>
+          )}
+        </View>
       </View>
       {value.problem && <Notice>{t(`problem.${value.problem}`)}</Notice>}
-      {own && (
-        <View style={styles.ways}>
-          {onHere && <Button small kind="light" label={t("here")} busy={adding} onPress={onHere} />}
-          <IconButton icon="pencil" label={t("edit", { name })} onPress={onEdit} />
-          <IconButton icon="trash" tone="danger" label={t("delete", { name })} onPress={sure} />
-        </View>
-      )}
+      {own && onHere && <Button small kind="light" label={t("here")} busy={adding} onPress={onHere} />}
     </View>
   );
 }
@@ -169,5 +171,6 @@ const styles = StyleSheet.create({
   line: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
   said: { flex: 1, gap: 2 },
   name: { fontSize: 16, lineHeight: 22, fontWeight: "600" },
-  ways: { flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 4 },
+  side: { alignItems: "flex-end", gap: 2 },
+  ways: { flexDirection: "row", alignItems: "center" },
 });

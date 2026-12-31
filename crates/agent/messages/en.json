@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "Marked {n} email(s) of {address} as unread.",
   "sorted_emails_of": "Sorted emails of {address}.",
   "no_email_was_moved": "No email was moved.",
-  "put_the_rest_of_this_work_off_to": "Put the rest of this work off to {when}."
+  "put_the_rest_of_this_work_off_to": "Put the rest of this work off to {when}.",
+  "looked_in_the_trash_of_files": "Looked in the trash of Files.",
+  "looked_in_the_folder": "Looked in the folder “{name}”.",
+  "looked_in_files": "Looked in Files.",
+  "made_the_folder_in_files": "Made the folder “{name}” in Files.",
+  "renamed_to": "Renamed “{before}” to “{now}”.",
+  "copied_item_s_in_files": "Copied {n} item(s) in Files.",
+  "took_item_s_out_of_the_trash": "Took {n} item(s) out of the trash.",
+  "moved_item_s_in_files": "Moved {n} item(s) in Files.",
+  "move_to_the_space_whose_people": "Move to the space “{space}”, whose people will see it: {names}",
+  "copy_to_the_space_whose_people": "Copy to the space “{space}”, whose people will see it: {names}",
+  "make_a_folder_in_the_space": "Make a folder in the space “{space}”: {names}"
 }

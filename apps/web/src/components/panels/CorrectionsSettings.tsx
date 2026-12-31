@@ -227,6 +227,7 @@ function LearnedLine({ line, busy, onForget }: { line: Line; busy: boolean; onFo
           variant="subtle"
           color="gray"
           aria-label={`${t("forget")}: ${line.about.slice(0, 60)}`}
+          data-does={t("forget")}
           loading={busy}
           onClick={onForget}
         >

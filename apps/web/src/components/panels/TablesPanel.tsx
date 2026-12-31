@@ -39,7 +39,7 @@ function AllTables() {
   if (tables.isError && !tables.data) return <Alert color="red">{errorMessage(tables.error, tc)}</Alert>;
   if (!tables.data) return <ListSkeleton rows={4} />;
   const add = writes && (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" data-place-acts="screen">
       <Button
         variant="default"
         leftSection={<IconFileImport size={16} aria-hidden="true" />}

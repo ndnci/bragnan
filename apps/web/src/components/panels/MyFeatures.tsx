@@ -172,6 +172,7 @@ function Feature({
                 size="xs"
                 variant="default"
                 aria-label={`${t("turnOn")}: ${name}`}
+                data-info={t("turnOnInfo")}
                 onClick={() => openSettings("features")}
               >
                 {t("turnOn")}
@@ -185,6 +186,7 @@ function Feature({
                 variant={f.on ? "subtle" : "light"}
                 color={f.on ? "gray" : undefined}
                 aria-label={`${t(f.on ? "askOff" : "ask")}: ${name}`}
+                data-info={t(f.on ? "askOffInfo" : "askInfo")}
                 onClick={() => setAsking(true)}
               >
                 {t(f.on ? "askOff" : "ask")}
@@ -210,6 +212,7 @@ function Hide({ id, name, hidden }: { id: string; name: string; hidden: boolean 
           hidden ? <IconEye size={14} aria-hidden="true" /> : <IconEyeOff size={14} aria-hidden="true" />
         }
         aria-label={`${word}: ${name}`}
+        data-info={t(hidden ? "showInfo" : "hideInfo")}
         onClick={() => save(hidden ? all.filter((x) => x !== id) : [...all, id])}
       >
         {word}

@@ -59,6 +59,7 @@ export function AnswerLinkList({
               variant="subtle"
               color="gray"
               aria-label={titled ? `${tf("revoke")}: ${l.title}` : tf("revoke")}
+              data-does={tf("revoke")}
               loading={stop.isPending && stop.variables === l.id}
               onClick={() =>
                 void sure("answerLink", {}, () =>

@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "წაუკითხავად მონიშნულია {address}-ის {n} ელფოსტა.",
   "sorted_emails_of": "დალაგებულია {address}-ის ელფოსტები.",
   "no_email_was_moved": "არცერთი ელფოსტა არ არის გადატანილი.",
-  "put_the_rest_of_this_work_off_to": "ამ სამუშაოს დარჩენილი ნაწილი გადაიდო: {when}."
+  "put_the_rest_of_this_work_off_to": "ამ სამუშაოს დარჩენილი ნაწილი გადაიდო: {when}.",
+  "looked_in_the_trash_of_files": "Files-ის ნაგვის ურნა დათვალიერებულია.",
+  "looked_in_the_folder": "საქაღალდე „{name}“ დათვალიერებულია.",
+  "looked_in_files": "Files დათვალიერებულია.",
+  "made_the_folder_in_files": "Files-ში საქაღალდე „{name}“ შექმნილია.",
+  "renamed_to": "„{before}“ გადარქმეულია „{now}“-ად.",
+  "copied_item_s_in_files": "Files-ში {n} ელემენტი დაკოპირებულია.",
+  "took_item_s_out_of_the_trash": "ნაგვის ურნიდან {n} ელემენტი ამოღებულია.",
+  "moved_item_s_in_files": "Files-ში {n} ელემენტი გადატანილია.",
+  "move_to_the_space_whose_people": "გადატანა სივრცეში „{space}“, რომლის ადამიანებიც მას დაინახავენ: {names}",
+  "copy_to_the_space_whose_people": "კოპირება სივრცეში „{space}“, რომლის ადამიანებიც მას დაინახავენ: {names}",
+  "make_a_folder_in_the_space": "საქაღალდის შექმნა სივრცეში „{space}“: {names}"
 }

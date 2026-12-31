@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "Merket {n} e-post(er) for {address} som ulest.",
   "sorted_emails_of": "Sortert e-poster for {address}.",
   "no_email_was_moved": "Ingen e-post ble flyttet.",
-  "put_the_rest_of_this_work_off_to": "Resten av dette arbeidet er utsatt til {when}."
+  "put_the_rest_of_this_work_off_to": "Resten av dette arbeidet er utsatt til {when}.",
+  "looked_in_the_trash_of_files": "Sett i papirkurven til Files.",
+  "looked_in_the_folder": "Sett i mappen «{name}».",
+  "looked_in_files": "Sett i Files.",
+  "made_the_folder_in_files": "Opprettet mappen «{name}» i Files.",
+  "renamed_to": "Endret navn på «{before}» til «{now}».",
+  "copied_item_s_in_files": "Kopiert {n} element(er) i Files.",
+  "took_item_s_out_of_the_trash": "Tatt {n} element(er) ut av papirkurven.",
+  "moved_item_s_in_files": "Flyttet {n} element(er) i Files.",
+  "move_to_the_space_whose_people": "Flytt til området «{space}», der personene som vil se det, er: {names}",
+  "copy_to_the_space_whose_people": "Kopier til området «{space}», der personene som vil se det, er: {names}",
+  "make_a_folder_in_the_space": "Opprett en mappe i området «{space}»: {names}"
 }

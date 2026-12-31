@@ -734,6 +734,8 @@ use crate::{error, routes};
         routes::files::get,
         routes::files::update,
         routes::files::set_favorite,
+        routes::files::set_folder_favorite,
+        routes::files::arrange,
         routes::files::trash,
         routes::files::restore,
         routes::files::delete_forever,

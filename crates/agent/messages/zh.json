@@ -419,5 +419,16 @@
   "marked_email_s_of_as_unread": "已将 {address} 的 {n} 封邮件标记为未读。",
   "sorted_emails_of": "已整理 {address} 的邮件。",
   "no_email_was_moved": "没有移动任何邮件。",
-  "put_the_rest_of_this_work_off_to": "已将这项工作的剩余部分推迟到 {when}。"
+  "put_the_rest_of_this_work_off_to": "已将这项工作的剩余部分推迟到 {when}。",
+  "looked_in_the_trash_of_files": "查看了“文件”的废纸篓。",
+  "looked_in_the_folder": "查看了文件夹“{name}”。",
+  "looked_in_files": "查看了“文件”。",
+  "made_the_folder_in_files": "在“文件”中创建了文件夹“{name}”。",
+  "renamed_to": "已将“{before}”重命名为“{now}”。",
+  "copied_item_s_in_files": "在“文件”中复制了 {n} 个项目。",
+  "took_item_s_out_of_the_trash": "从废纸篓中取出了 {n} 个项目。",
+  "moved_item_s_in_files": "在“文件”中移动了 {n} 个项目。",
+  "move_to_the_space_whose_people": "移动到了空间“{space}”，该空间的成员将看到它：{names}",
+  "copy_to_the_space_whose_people": "复制到了空间“{space}”，该空间的成员将看到它：{names}",
+  "make_a_folder_in_the_space": "在空间“{space}”中创建了文件夹：{names}"
 }
