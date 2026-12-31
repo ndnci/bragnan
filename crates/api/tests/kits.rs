@@ -243,6 +243,8 @@ async fn an_installation_shows_what_it_writes() {
             .clone()
     };
 
+    let features = json!({ "internet": false, "browser": false, "app_builds": false, "workshop": true });
+    assert_eq!(i.ask("PUT", "/admin/sandbox", features).await.0, StatusCode::OK);
     for kit in ["maths", "data"] {
         assert_eq!(
             i.ask("POST", &format!("/admin/kits/{kit}"), Value::Null).await.0,
