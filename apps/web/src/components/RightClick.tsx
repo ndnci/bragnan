@@ -5,9 +5,11 @@ import {
   IconArrowLeft,
   IconCheck,
   IconExternalLink,
+  IconEye,
   IconLink,
   IconPalette,
   IconRefresh,
+  IconSquareCheck,
   IconSearch,
   IconSettings,
   type Icon,
@@ -158,8 +160,8 @@ export function RightClick() {
         data-right-click
         data-testid="right-click"
         maw={300}
-        mah="min(80dvh, 560px)"
-        className="overflow-y-auto"
+        // It scrolls only where it may not fit: a menu of its own opens inside it, and would be cut at its edge.
+        className="[@media(max-height:640px)]:max-h-[80dvh] [@media(max-height:640px)]:overflow-y-auto"
       >
         <What at={at} />
       </Menu.Dropdown>
@@ -169,7 +171,12 @@ export function RightClick() {
 
 function What({ at: { thing, link } }: { at: Opened }) {
   const t = useTranslations("rightClick");
-  const groups = thing ? inGroups(thing.acts, [t("open"), t("close")]) : [];
+  // What opens a thing is most often its whole row, and a box to tick is not a drawing.
+  const acts = thing?.acts.map((a) => {
+    const Sign = a.label === t("open") ? IconEye : a.on === undefined ? null : IconSquareCheck;
+    return Sign && !a.icon && !a.sign ? { ...a, sign: <Sign size={16} stroke={1.7} /> } : a;
+  });
+  const groups = acts ? inGroups(acts, [t("open"), t("close")]) : [];
   // A thing with little to offer leaves room for what the screen can do.
   const screen =
     !thing || thing.acts.length < 2 || thing.element.matches(":not(li, tr, article, [data-thing])");
