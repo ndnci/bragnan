@@ -520,6 +520,9 @@ style attributes. A style injection could change how a page looks, but it cannot
   in. They are not encrypted by Bragnan: somebody who can unlock the device and open its browser can read them, as they could read the session.
   An administrator can refuse them for everyone, and each device then erases its own the next time it reaches the server.
   Signing a lost device out from another one erases its copies the next time it reaches the server, not before.
+- **A dictation waits on the device until it is written down**: only when the server or a provider writes it down, and only while its words are not
+  there yet, so that nobody has to say it again. It is in the database of the browser, under the person's account, for a week at most; it is erased
+  once written down, when the person deletes it, and at sign-out. It is not encrypted by Bragnan. An administrator who refuses copies refuses this too.
 - Phone tokens live in the system keychain (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`: no backup, no other
   device). Access tokens are short; refresh tokens are single use, and replaying one signs the
   phone out.
@@ -988,7 +991,12 @@ machine.
 - **What a stolen administrator session allows.** Asking for one of these actions after typing the
   account's password again (or signing in again, for accounts without a password); a backup alone
   needs no password because it changes nothing that runs. Every request is in the audit log.
-- The assistant has no tool that reaches the manager, so no content it reads can start an update.
+- **A terminal of the machine asks for more than a session** (ADR-0263, `crates/manager/src/proof.rs`). It is off until an
+  administrator turns the feature on **and** somebody runs `install.sh terminal on` on the server. Each one takes a code of an
+  authenticator app that the manager checks alone, with a key the API never has; a code works once, and five wrong ones are a
+  wait. It belongs to one session of the web, the phone or the computer app, ends by itself, and is told to every person in charge
+  of the server. A log of its own on the machine is out of the API's reach.
+- The assistant has no tool that reaches the manager, so no content it reads can start an update or open a terminal.
 
 - **Pictures of the release notes come from outside, and only as pictures** (ADR-0279). Their addresses and SHA-256 are in the
   signed list. The server downloads one when an administrator looks at it, through the egress guard, at most 2 MB, and
@@ -996,7 +1004,8 @@ machine.
   was added to it.
 
 **Residual:** images are downloaded by the tag the release list names, and what the registry serves
-for that tag is trusted. A person with a shell on the server bypasses all of this, as before.
+for that tag is trusted. A person with a shell on the server bypasses all of this, as before. While an administrator has a
+terminal open, an API that somebody took over could type in it, since what is typed goes through the API; it could not open one.
 
 ### Addresses on the instance's domain
 

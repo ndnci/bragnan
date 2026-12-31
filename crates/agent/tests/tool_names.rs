@@ -57,6 +57,7 @@ fn every_tool() -> Registry {
                     url: "http://search:8080".into(),
                     api_key: None,
                     away: None,
+                    away_at: std::net::Ipv4Addr::LOCALHOST,
                 }),
                 papers: true,
                 ..Default::default()

@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.31.0"
+    "version": "0.32.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -1643,6 +1643,74 @@
             }
           },
           "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/domains/{id}/pages": {
+      "put": {
+        "tags": [
+          "domains"
+        ],
+        "description": "Lets the people of the instance put one page on the web at a verified domain, or stops.",
+        "operationId": "keepInstanceDomainForPages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainForPages"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceDomain"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -5204,6 +5272,320 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/terminal": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServerTerminal",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerTerminal"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "openServerTerminal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenServerTerminal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedServerTerminal"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/terminal/{id}": {
+      "delete": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "closeServerTerminal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/terminal/{id}/shown": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "watchServerTerminal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "The id of the last event received, to go on from there.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "text/event-stream of what the terminal shows: `text` (Base64), then `end` with why",
+            "content": {
+              "text/event-stream": {}
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/terminal/{id}/size": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "resizeServerTerminal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServerTerminalSize"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/terminal/{id}/typed": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "typeInServerTerminal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TypedInServerTerminal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -14601,7 +14983,7 @@
         "tags": [
           "domains"
         ],
-        "description": "Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else, and is rate limited.",
+        "description": "Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. Says nothing else but the page the domain opens, if there is one, and is rate limited.",
         "operationId": "isInstanceDomainAllowed",
         "parameters": [
           {
@@ -22855,6 +23237,29 @@
         }
       }
     },
+    "/api/v1/me/page-domains": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The domains an administrator keeps for pages: a page on the web can be at one of them.",
+        "operationId": "listPageDomains",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PageDomain"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/pairings": {
       "get": {
         "tags": [
@@ -23262,6 +23667,29 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/PublicApp"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/public-pages": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The person's pages on the web.",
+        "operationId": "listPublicPages",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicPage"
                   }
                 }
               }
@@ -27705,6 +28133,225 @@
         }
       }
     },
+    "/api/v1/pages/{id}/leave": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Takes a page somebody shared with the caller off their list.",
+        "operationId": "leavePage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It is shared with a whole space",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/picture": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Puts a picture of Files behind a page, or changes how the one it has is shown.",
+        "operationId": "setPagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PagePictureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "deletePagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/picture/{picture_id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The picture behind a page, for whoever sees the page.",
+        "operationId": "getPagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "picture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pages/{id}/places": {
       "put": {
         "tags": [
@@ -27771,6 +28418,287 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/public": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Puts a page on the web, where anyone who has its address opens it without an account; or puts there what it is now. Its\naddress stays the same. Only the widgets that say something by themselves are shown.",
+        "operationId": "putPublicPage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutPublicPage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Takes a page off the web: its address opens nothing any more, and what it showed is deleted.",
+        "operationId": "removePublicPage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/shares": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Who a page is shared with, and who it can be: for its owner.",
+        "operationId": "listPageShares",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageShares"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Shares a page with somebody or with a space, or changes what they may do with it.",
+        "operationId": "sharePage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageShareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageShares"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/shares/{share_id}": {
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Stops sharing a page with them.",
+        "operationId": "stopSharingPage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "share_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -33205,6 +34133,183 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/page": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Public: the page at this address.",
+        "operationId": "openPublicPage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenPublicPage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedPublicPage"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/page-picture/{id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Public: the picture behind a page on the web, at the address that came with the page.",
+        "operationId": "publicPagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "exp",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "dl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sig",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/page/{slug}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Public: what search engines and the preview of a link may say of a page. It is not an opening.",
+        "operationId": "publicPageHead",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicPageHead"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -43602,6 +44707,13 @@
           "main": {
             "type": "string",
             "description": "The main address: `BRAGNAN_PUBLIC_URL`."
+          },
+          "page": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The page on the web this domain opens at its root (what its address ends with); everything else there still\nredirects."
           }
         }
       },
@@ -53165,6 +54277,18 @@
           "people"
         ]
       },
+      "DomainForPages": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "description": "Whether people can put a page there. Off, the page that was there keeps its other address."
+          }
+        }
+      },
       "DomainRecord": {
         "type": "object",
         "description": "A record to create at the domain's DNS host.",
@@ -54443,6 +55567,7 @@
           "not_offered",
           "server",
           "role",
+          "no_manager",
           "in_use"
         ]
       },
@@ -57930,6 +59055,8 @@
           "status",
           "use_for_mail",
           "on_platform",
+          "for_pages",
+          "has_page",
           "created_at",
           "records"
         ],
@@ -57948,6 +59075,14 @@
           "domain": {
             "type": "string",
             "description": "Lower-case, internationalized names in punycode."
+          },
+          "for_pages": {
+            "type": "boolean",
+            "description": "People can put a page on the web there (ADR-0270)."
+          },
+          "has_page": {
+            "type": "boolean",
+            "description": "A page is there: the domain opens it instead of sending visitors to the main one."
           },
           "id": {
             "type": "string",
@@ -64764,6 +65899,31 @@
           }
         }
       },
+      "OpenPublicPage": {
+        "type": "object",
+        "required": [
+          "slug"
+        ],
+        "properties": {
+          "pass": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What an opening with the password gave: it opens the page again without it."
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "description": "What its address ends with."
+          }
+        }
+      },
       "OpenRouterConnect": {
         "type": "object",
         "properties": {
@@ -64851,6 +66011,30 @@
           }
         }
       },
+      "OpenServerTerminal": {
+        "type": "object",
+        "required": [
+          "code",
+          "cols",
+          "rows"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The six digits the authenticator app shows for this server."
+          },
+          "cols": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "OpenedPublicApp": {
         "type": "object",
         "description": "What a visitor sees.",
@@ -64871,6 +66055,41 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "OpenedPublicPage": {
+        "type": "object",
+        "description": "What a visitor sees.",
+        "required": [
+          "locked"
+        ],
+        "properties": {
+          "locked": {
+            "type": "boolean",
+            "description": "It asks for its password, and says nothing else."
+          },
+          "page": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VisitedPage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "OpenedServerTerminal": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -66066,6 +67285,118 @@
           }
         }
       },
+      "PageDomain": {
+        "type": "object",
+        "description": "A domain of the instance kept for pages.",
+        "required": [
+          "id",
+          "domain",
+          "reached",
+          "taken"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "page_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The page of the caller that is there."
+          },
+          "reached": {
+            "type": "boolean",
+            "description": "It leads to this server."
+          },
+          "taken": {
+            "type": "boolean",
+            "description": "A page is there, the caller's or somebody else's: a domain opens one."
+          }
+        }
+      },
+      "PagePicture": {
+        "type": "object",
+        "description": "What a page has behind it.",
+        "required": [
+          "id",
+          "fit",
+          "blurred",
+          "veil"
+        ],
+        "properties": {
+          "blurred": {
+            "type": "boolean"
+          },
+          "fit": {
+            "type": "string",
+            "description": "`fill`, `whole` or `repeat`."
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Its file was deleted or is in the trash: the page has its colour again."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ready": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of those that come with Bragnan, served by the web app at `/backgrounds/{ready}.webp`."
+          },
+          "veil": {
+            "type": "string",
+            "description": "How much it is covered so that the words on it are read: `light`, `medium` or `strong`."
+          }
+        }
+      },
+      "PagePictureRequest": {
+        "type": "object",
+        "description": "The picture of a page and how it is shown; what is left out stays as it is.",
+        "properties": {
+          "blurred": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A picture of Files, in PNG, JPEG or WebP. Without it nor `ready`, the one the page has."
+          },
+          "fit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ready": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of those that come with Bragnan, instead of a file."
+          },
+          "veil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "PagePlacesRequest": {
         "type": "object",
         "required": [
@@ -66078,6 +67409,114 @@
               "$ref": "#/components/schemas/PageTilePlace"
             },
             "description": "Every tile of the page, none covering another."
+          }
+        }
+      },
+      "PageShare": {
+        "type": "object",
+        "description": "Somebody, or a space, a page is shared with.",
+        "required": [
+          "id",
+          "name",
+          "can_change"
+        ],
+        "properties": {
+          "can_change": {
+            "type": "boolean",
+            "description": "They may change the page, and not only see it."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the two."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "PageShareCandidate": {
+        "type": "object",
+        "description": "Who a page can still be shared with.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "PageShareRequest": {
+        "type": "object",
+        "properties": {
+          "can_change": {
+            "type": "boolean"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the two."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "PageShares": {
+        "type": "object",
+        "required": [
+          "shares",
+          "candidates"
+        ],
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageShareCandidate"
+            },
+            "description": "The shared spaces of the owner, then the people of those spaces."
+          },
+          "shares": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageShare"
+            }
           }
         }
       },
@@ -66403,9 +67842,16 @@
           "id",
           "name",
           "updated_at",
+          "access",
+          "shared",
+          "on_the_web",
           "tiles"
         ],
         "properties": {
+          "access": {
+            "type": "string",
+            "description": "What the caller may do with it: `own`, `change`, or only `see`."
+          },
           "colour": {
             "type": [
               "string",
@@ -66424,6 +67870,31 @@
           },
           "name": {
             "type": "string"
+          },
+          "on_the_web": {
+            "type": "boolean"
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Whose it is, when it is not the caller's."
+          },
+          "picture": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PagePicture",
+                "description": "What is behind it (ADR-0266)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shared": {
+            "type": "boolean",
+            "description": "The caller shows it to somebody, or on the web."
           },
           "tiles": {
             "type": "array",
@@ -68365,6 +69836,212 @@
           }
         }
       },
+      "PublicPage": {
+        "type": "object",
+        "description": "A page on the web, for the person who put it there.",
+        "required": [
+          "page_id",
+          "name",
+          "url",
+          "address",
+          "domain_reached",
+          "follows",
+          "locked",
+          "listed",
+          "opened",
+          "outdated",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The one on the main domain, which always opens it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The domain chosen for it."
+          },
+          "domain_reached": {
+            "type": "boolean",
+            "description": "That domain leads to this server."
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Without it, until it is taken off."
+          },
+          "follows": {
+            "type": "boolean",
+            "description": "Visitors see each change of the page, a minute later at most."
+          },
+          "listed": {
+            "type": "boolean",
+            "description": "Search engines may list it."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "It asks for a password."
+          },
+          "name": {
+            "type": "string"
+          },
+          "opened": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many times it was opened."
+          },
+          "outdated": {
+            "type": "boolean",
+            "description": "The page was changed since: visitors still see what it was."
+          },
+          "page_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "description": "The address to give: its domain when it has one that leads here, or `address`."
+          }
+        }
+      },
+      "PublicPageHead": {
+        "type": "object",
+        "description": "What may be said of a page before it is opened.",
+        "required": [
+          "listed"
+        ],
+        "properties": {
+          "listed": {
+            "type": "boolean",
+            "description": "Search engines may list it."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its name; nothing when it asks for a password."
+          }
+        }
+      },
+      "PublicPageShown": {
+        "type": "object",
+        "description": "What visitors see.",
+        "required": [
+          "name",
+          "tiles"
+        ],
+        "properties": {
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "picture": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PagePicture",
+                "description": "What is behind it; its address comes with the page."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicPageTile"
+            }
+          }
+        }
+      },
+      "PublicPageTile": {
+        "type": "object",
+        "description": "A widget as visitors see it.",
+        "required": [
+          "id",
+          "kind",
+          "config",
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "properties": {
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "description": "What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,\nof a table `table`."
+          },
+          "h": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "w": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "PublishedVersion": {
         "type": "object",
         "description": "One version of the signed list, and what it is here.",
@@ -68626,6 +70303,48 @@
           "live": {
             "type": "boolean",
             "description": "Shows visitors what its views read from the person's own APIs, read again every few minutes at most. Without it,\nthose views say that they are only for the person."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Asks visitors for a password."
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A new password, 6 characters at least; without it, the page keeps the one it has.",
+            "maxLength": 128,
+            "minLength": 6
+          }
+        }
+      },
+      "PutPublicPage": {
+        "type": "object",
+        "properties": {
+          "domain_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the domains kept for pages, which then opens this one; without it, only its address on the main domain does."
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The moment it stops being there; without it, once it is taken off."
+          },
+          "follows": {
+            "type": "boolean",
+            "description": "Visitors see each change of the page. Without it, they see what the page is now, until it is put there again."
+          },
+          "listed": {
+            "type": "boolean",
+            "description": "Lets search engines list it; never with a password."
           },
           "locked": {
             "type": "boolean",
@@ -72495,6 +74214,15 @@
           }
         }
       },
+      "ServerEngine": {
+        "type": "string",
+        "description": "What runs Bragnan on its machine (`BRAGNAN_ENGINE`), chosen when it was installed.",
+        "enum": [
+          "docker",
+          "podman",
+          "none"
+        ]
+      },
       "ServerGpuUse": {
         "type": "object",
         "required": [
@@ -72920,6 +74648,17 @@
             "format": "int64",
             "minimum": 0
           },
+          "engine": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ServerEngine",
+                "description": "What runs Bragnan. Unknown from managers older than this field."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "folder": {
             "type": "string",
             "description": "Where the install is on the machine, for the commands to run there. Empty from managers\nolder than this field."
@@ -72966,6 +74705,61 @@
             "description": "Caddy is in front (the `tls` profile): it gets certificates for the verified domains by\nitself (ADR-0075). Absent from managers older than this field."
           }
         }
+      },
+      "ServerTerminal": {
+        "type": "object",
+        "required": [
+          "state",
+          "wait"
+        ],
+        "properties": {
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The folder of the install on the server, for the command that allows it."
+          },
+          "state": {
+            "$ref": "#/components/schemas/ServerTerminalState"
+          },
+          "wait": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds during which every code is refused, after too many wrong ones."
+          }
+        }
+      },
+      "ServerTerminalSize": {
+        "type": "object",
+        "required": [
+          "cols",
+          "rows"
+        ],
+        "properties": {
+          "cols": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "ServerTerminalState": {
+        "type": "string",
+        "description": "Whether a terminal can be opened, and what is missing when it cannot.",
+        "enum": [
+          "ready",
+          "off",
+          "no_manager",
+          "silent",
+          "not_allowed",
+          "rootless"
+        ]
       },
       "ServerUse": {
         "allOf": [
@@ -78817,6 +80611,17 @@
           }
         }
       },
+      "TypedInServerTerminal": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
       "UnreadMail": {
         "type": "object",
         "required": [
@@ -80667,6 +82472,69 @@
               "$ref": "#/components/schemas/PublishedVersion"
             },
             "description": "Newest first."
+          }
+        }
+      },
+      "VisitedPage": {
+        "type": "object",
+        "required": [
+          "locale",
+          "shown",
+          "pictures",
+          "weather",
+          "listed",
+          "copied_at"
+        ],
+        "properties": {
+          "behind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the picture behind the page is, for five minutes; none for one that comes with Bragnan."
+          },
+          "copied_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "listed": {
+            "type": "boolean",
+            "description": "Search engines may list it."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The language of whoever put it there."
+          },
+          "pass": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pictures": {
+            "type": "object",
+            "description": "Where the pictures are, for five minutes, by the id of their widget.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "shown": {
+            "$ref": "#/components/schemas/PublicPageShown"
+          },
+          "weather": {
+            "type": "object",
+            "description": "The weather, by the id of its widget.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Weather"
+            },
+            "propertyNames": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         }
       },

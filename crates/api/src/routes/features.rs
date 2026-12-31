@@ -44,6 +44,8 @@ pub enum Fixed {
     Server,
     /// The role of the person does not cover it.
     Role,
+    /// The manager does it, and this install has none.
+    NoManager,
     /// It is on because something uses it, and would no longer work: that is removed first (ADR-0238).
     InUse,
 }
@@ -131,6 +133,11 @@ fn fixed(
             .1
             .is_some_and(|h| !offered(h, &f.id) && is_on(&state.cfg, sandbox.0, f) != Some(true))
             .then_some(Fixed::NotOffered),
+        Switch::Own
+            if f.id == "server_terminal" && state.manager.is_none() && !state.cfg.features.has(&f.id) =>
+        {
+            Some(Fixed::NoManager)
+        }
         Switch::Own | Switch::Setting => match unit_of(f) {
             Some(u) if !ctx.can(u.capability()) => Some(Fixed::Role),
             Some(_) if used.contains(&f.id.as_str()) && state.cfg.features.has(&f.id) => Some(Fixed::InUse),

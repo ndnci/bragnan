@@ -3,8 +3,8 @@
 An instance has one **main domain**, the address in `BRAGNAN_PUBLIC_URL`: sign-in, passkeys, links
 in emails and the addresses other services call all use it. In **Administration → Domains** an
 administrator adds **other domains**: each one is proved through its DNS, then sends its visitors
-to the main domain with the same page (a permanent redirect, `301`). Any verified domain can become
-the main one, or be used for people's own addresses ([Addresses on your domain](own-addresses.md)).
+to the main domain with the same page (a permanent redirect, `301`), or opens [one page](#a-domain-for-one-page) somebody put on the
+web. Any verified domain can become the main one, or be used for people's own addresses ([Addresses on your domain](own-addresses.md)).
 Design: [ADR-0075](../architecture/adr/0075-instance-domains.md).
 
 ## Adding a domain
@@ -43,8 +43,8 @@ Bragnan says which case it is in under the list.
 ### Installed with `install.sh` and Caddy (`--domain`)
 
 Nothing to do. Caddy gets a certificate for a verified domain at its first visit, after asking
-Bragnan (`on_demand_tls` with `ask http://web:3000/api/v1/domains/allowed`), and sends its visitors
-to the main domain. Services and devices that call `/api/` there are answered, without the cookies
+Bragnan (`on_demand_tls` with `ask http://web:3000/api/v1/domains/allowed`), and the web app sends its
+visitors to the main domain. Services and devices that call `/api/` there are answered, without the cookies
 of a browser. Names Bragnan does not know get no certificate. Ports 80 and 443 must reach
 Caddy for the new names too, which they do when the DNS points to the server.
 
@@ -127,6 +127,21 @@ Then your password is asked again when your sign-in is not recent, and:
 
 Sign in again at the new address once it is done.
 
+## A domain for one page
+
+**Keep for a page** on a verified domain lets the people of the instance put a [page on the web](../guide/pages.md#put-a-page-on-the-web) there. It needs
+**Pages on the web** in **Administration → Features**. Whoever may put a page on the web then finds the domain in **Share → On the web → Address**. A
+domain opens one page: the first who chooses it has it, until they take their page off or choose another address.
+
+The domain opens the page at its root, `https://trip.example.org/`. Everything else on it still goes to the main domain, nobody signs in there, and the
+page keeps its other address on the main domain. While no page is there, or once its last day has passed, the domain sends its visitors to the main one like
+the others. A change can take a minute to be seen.
+
+**Stop keeping for a page** takes the page off this domain only: it stays on the web at its other address. A domain kept for a page cannot become the
+main one before that.
+
+With a proxy of your own that redirects the other domains by itself, send this one to Bragnan's web app instead.
+
 ## Using a domain for email
 
 **Use for email** on a verified domain opens **Email domain** with that domain filled in. The email
@@ -135,7 +150,7 @@ mail records (MX, SPF, DKIM, DMARC), shown there. One email domain per instance.
 
 ## The audit log
 
-Adding, verifying, using for email, serving on a platform, making main, saying that
+Adding, verifying, keeping for a page, using for email, serving on a platform, making main, saying that
 everything is changed and removing a domain are recorded (`admin.domains.*`), with who did it.
 
 ## Troubleshooting

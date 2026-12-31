@@ -24,7 +24,7 @@ use crate::{
     error::{ApiResult, Problem},
     routes::{
         domain_moves::{self, FormerMain, ToChange},
-        platform,
+        page_sharing, platform,
     },
     state::AppState,
 };
@@ -309,6 +309,43 @@ pub async fn use_for_mail(
 }
 
 #[derive(Deserialize, ToSchema)]
+#[schema(as = DomainForPages)]
+pub struct ForPages {
+    /// Whether people can put a page there. Off, the page that was there keeps its other address.
+    pub on: bool,
+}
+
+#[utoipa::path(put, operation_id = "keepInstanceDomainForPages", path = "/api/v1/admin/domains/{id}/pages", tag = "domains",
+    params(("id" = Uuid, Path)), request_body = ForPages,
+    description = "Lets the people of the instance put one page on the web at a verified domain, or stops.",
+    responses((status = 200, body = Domain), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem)))]
+pub async fn for_pages(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<ForPages>,
+) -> ApiResult<Json<Domain>> {
+    let main = main_host(&state);
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let row = bragnan_domains::get(&mut tx, id).await?;
+    if req.on && row.domain == main {
+        return Err(platform::conflict("domain", "is_main", "The main domain opens Bragnan itself.").into());
+    }
+    let row = bragnan_domains::keep_for_pages(&mut tx, id, req.on).await?;
+    tx.commit().await.map_err(db_err)?;
+    record(
+        &state,
+        &ctx,
+        "admin.domains.pages",
+        &row.domain,
+        json!({ "on": req.on }),
+    )
+    .await?;
+    Ok(Json(row.view(&main, &[])))
+}
+
+#[derive(Deserialize, ToSchema)]
 #[schema(as = MainDomainRequest)]
 pub struct MainRequest {
     /// The administrator's password, when their sign-in is not recent (`needs_password`).
@@ -402,6 +439,14 @@ pub async fn make_main(
     }
     if row.domain == main {
         return Err(platform::conflict("domain", "is_main", "This is already the main domain.").into());
+    }
+    if row.for_pages {
+        return Err(platform::conflict(
+            "domain",
+            "for_pages",
+            "This domain is kept for a page: stop that first.",
+        )
+        .into());
     }
     if state.manager.is_none() && state.cfg.platform.is_none() {
         return Err(manual().into());
@@ -559,13 +604,16 @@ pub struct AllowedQuery {
 pub struct Allowed {
     /// The main address: `BRAGNAN_PUBLIC_URL`.
     pub main: String,
+    /// The page on the web this domain opens at its root (what its address ends with); everything else there still
+    /// redirects.
+    pub page: Option<String>,
 }
 
 #[utoipa::path(get, operation_id = "isInstanceDomainAllowed", path = "/api/v1/domains/allowed", tag = "domains",
     params(AllowedQuery),
     description = "Answers 200 for a verified domain of the instance other than the main one, 404 for any other name. \
                    Caddy asks before it gets a certificate (on-demand TLS); the web app before it redirects. \
-                   Says nothing else, and is rate limited.",
+                   Says nothing else but the page the domain opens, if there is one, and is rate limited.",
     responses((status = 200, body = Allowed), (status = 404), (status = 429)))]
 pub async fn allowed(
     State(state): State<AppState>,
@@ -581,9 +629,23 @@ pub async fn allowed(
     }
     let main = main_host(&state);
     match bragnan_domains::is_served(state.db.system(), &name, &main).await {
-        Ok(true) => Ok(Json(Allowed {
-            main: state.cfg.public_url.clone(),
-        })),
+        Ok(true) => {
+            // Without an answer about the page, visitors go to the main domain, as for any other domain.
+            let page = if page_sharing::on(&state) {
+                bragnan_pages::public::at_domain(&state.db, &name)
+                    .await
+                    .unwrap_or_else(|e| {
+                        tracing::warn!(error = %e.message, "the page of a domain could not be read");
+                        None
+                    })
+            } else {
+                None
+            };
+            Ok(Json(Allowed {
+                main: state.cfg.public_url.clone(),
+                page,
+            }))
+        }
         Ok(false) => Err(StatusCode::NOT_FOUND),
         Err(e) => {
             tracing::warn!(error = %e.message, "the domain question could not be answered");

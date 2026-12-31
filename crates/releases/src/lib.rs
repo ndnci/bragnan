@@ -44,6 +44,9 @@ pub struct Release {
     /// Image digests (`sha256:…`) by image name (`server`, `web`), to pin what you pull.
     #[serde(default)]
     pub images: BTreeMap<String, String>,
+    /// SHA-256 of what an install without containers downloads, by processor (`x86_64`, `aarch64`).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub native: BTreeMap<String, String>,
     /// The deployment files of this version; without them, only an update by hand is possible.
     #[serde(default)]
     pub bundle: Option<Bundle>,

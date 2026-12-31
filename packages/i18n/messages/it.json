@@ -258,7 +258,19 @@
       "quiet": "Non è stato ancora compreso nulla. Parla un po' più vicino al microfono, oppure ricomincia.",
       "again": "Ricomincia",
       "againInfo": "Chiude il microfono e lo riapre ancora una volta. Ciò che è già stato compreso viene mantenuto.",
-      "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
+      "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni.",
+      "device": "La dettatura di questo dispositivo non risponde. È un difetto di iPhone e iPad da iOS 27. Chiudi completamente Bragnan e riaprilo, oppure usa il microfono della tastiera. Un amministratore può anche installare il servizio vocale in Amministrazione, Server: Bragnan poi ascolta da solo.",
+      "server": "Detta con Bragnan",
+      "serverInfo": "Questo server ascolta al posto del tuo browser, finché non chiudi la pagina. Ciò che dici non esce dal server.",
+      "installInfo": "Apre Amministrazione, Server. Con il servizio vocale, ciò che tutti dettano viene compreso su questo server e il difetto dell'iPhone non conta più.",
+      "kept": "Quello che hai detto è conservato in questa pagina: non c'è bisogno di ripeterlo.",
+      "keptDevice": "Ciò che hai detto viene conservato su questo dispositivo, anche se chiudi Bragnan.",
+      "waits": "Qualcosa che hai dettato non è ancora stato trascritto.",
+      "retryInfo": "Invia di nuovo la tua registrazione, dal punto in cui si è interrotta.",
+      "leave": "Elimina la registrazione",
+      "leaveInfo": "Elimina quello che hai appena detto. Non è possibile recuperarlo.",
+      "leaveWords": "Mantieni solo queste parole",
+      "leaveWordsInfo": "Inserisce le parole qui sopra nel tuo messaggio ed elimina il resto della registrazione."
     },
     "more": "Modello, ricerca approfondita, budget…",
     "model": "Scegli un modello",
@@ -446,7 +458,8 @@
       "home": "Schermata iniziale",
       "offered": "Funzionalità",
       "overview": "Panoramica",
-      "directory": "Rubrica aziendale"
+      "directory": "Rubrica aziendale",
+      "terminal": "Terminale"
     },
     "appearance": "Aspetto",
     "theme": "Tema",
@@ -2288,6 +2301,11 @@
       "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
       "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
       "cannot_move": "Questo servizio email non offre un modo sicuro per spostare un’email. Non è stato spostato nulla.",
+      "nothing": "Qui non c'è nulla che possa essere mostrato ai visitatori.",
+      "of_a_space": "Questa pagina è condivisa con un intero spazio: resta nell'elenco di tutti coloro che ne fanno parte.",
+      "with_password": "Una pagina protetta da password non può essere elencata dai motori di ricerca.",
+      "domain_taken": "Un'altra pagina è già su questo dominio.",
+      "for_pages": "Questo dominio è riservato a una pagina: interrompi prima questa riserva.",
       "in_trash": "Questo elemento è nel cestino. Ripristinalo prima.",
       "not_in_trash": "Solo ciò che è nel cestino può essere eliminato definitivamente. Spostalo prima nel cestino."
     },
@@ -4879,9 +4897,9 @@
         "feature_request": "Funzionalità richiesta",
         "feature_settled": "La tua richiesta di funzionalità",
         "domain_failing": "Problema con un dominio",
+        "domain_former": "Vecchio indirizzo ancora in uso",
         "setting_request": "Richiesta di impostazione",
-        "setting_settled": "La tua richiesta per un'impostazione",
-        "domain_former": "Vecchio indirizzo ancora in uso"
+        "setting_settled": "La tua richiesta per un'impostazione"
       },
       "apps": {
         "request": "App o skill richiesta",
@@ -4915,6 +4933,9 @@
       },
       "call": {
         "over": "Chiamata terminata"
+      },
+      "page": {
+        "shared": "Una pagina condivisa con te"
       }
     },
     "allRead": "Hai letto tutto.",
@@ -10428,6 +10449,7 @@
     "conversation": "Continua la conversazione",
     "conversationHint": "Dopo la lettura di una risposta il microfono si riapre e ciò che dici viene inviato. Non dire nulla per fermarti.",
     "privacy": "Le registrazioni non vengono conservate: diventano testo e vengono scartate. Puoi revocare l’accesso al microfono in qualsiasi momento nelle impostazioni del sito del tuo browser.",
+    "privacyWaits": "Una registrazione che non è stato possibile trasformare in testo resta in attesa su questo dispositivo, per una settimana al massimo, finché non riprovi o la elimini.",
     "try": "Salva e prova",
     "sample": "Ciao! Ecco come suonerò quando ti leggerò le mie risposte.",
     "local": {
@@ -10477,7 +10499,8 @@
     },
     "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
     "manageModels": "Modelli vocali di questo server",
-    "voicesNone": "Questo fornitore non fornisce un elenco delle sue voci: digita il nome di quella che desideri."
+    "voicesNone": "Questo fornitore non fornisce un elenco delle sue voci: digita il nome di quella che desideri.",
+    "systemFalters": "Su questo dispositivo, questo server ascolta al posto del browser: da iOS 27, la dettatura di iPhone e iPad smette di rispondere dopo la prima volta."
   },
   "wake": {
     "title": "Sveglia Bragnan con la voce",
@@ -11411,6 +11434,7 @@
       "title": "Parti opzionali",
       "onPlatform": "{platform} esegue questi servizi. Attivarne o disattivarne uno ridistribuisce Bragnan lì.",
       "machine": "Questo server ha {memory} di memoria, {free} libera ora, e {disk} liberi sul disco.",
+      "engine": "Bragnan funziona {engine, select, none {senza container, come servizi di questa macchina} podman {in container, con Podman} other {in container, con Docker}}.",
       "needs": "Usa fino a {need} di memoria.",
       "memory": "Usa fino a {need} di memoria; ora ne sono liberi {free}.",
       "short": "È più di quanto sia libero: il server potrebbe rallentare o fermare altri servizi.",
@@ -12575,6 +12599,9 @@
       "admin_domains_verify": "Ha verificato un dominio",
       "admin_domains_mail": "Ha scelto un dominio per l'email",
       "admin_domains_main": "Ha cambiato il dominio principale",
+      "admin_domains_pages": "Ha modificato se un dominio viene conservato per le pagine",
+      "admin_terminal_open": "Ha aperto un terminale del server",
+      "admin_terminal_close": "Ha chiuso un terminale del server",
       "admin_domains_settled": "Ha segnato il cambio di dominio principale come concluso",
       "admin_domains_platform": "Ha servito un dominio sulla piattaforma di hosting",
       "admin_domains_remove": "Ha rimosso un dominio",
@@ -13120,6 +13147,14 @@
         "confirm": "È tutto cambiato",
         "done": "Annotato. Il vecchio dominio funziona ancora."
       }
+    },
+    "forPages": {
+      "badge": "Per una pagina",
+      "free": "Riservato a una pagina: qualcuno di questo Bragnan può metterne una qui. Fino ad allora, invia i visitatori al dominio principale.",
+      "there": "Qualcuno di questo Bragnan ha messo una pagina qui: i visitatori di questo dominio la vedono.",
+      "keep": "Riserva per una pagina",
+      "stop": "Interrompi la riserva per una pagina",
+      "off": "Le pagine sul web sono disattivate in Amministrazione, Funzionalità."
     }
   },
   "github": {
@@ -13931,7 +13966,7 @@
       "copy_data": "Copia un intero elenco di un servizio che hai connesso in API, come un database Notion o una tabella Airtable, in una delle tue tabelle. Legge la prima pagina prima di iniziare, poi questo server prosegue in background, abbastanza lentamente per il servizio. Dopo un errore riprende dall'ultima riga e nessuna riga viene aggiunta due volte. È una sola copia: le modifiche successive nel servizio non arrivano. Nulla viene scritto o eliminato nel servizio e la tua chiave non va altrove. In uno spazio condiviso, gli altri vedono le righe.",
       "list_data_copies": "Legge l'elenco delle tue copie: da quale servizio, in quale tabella, quante righe, cosa aspetta e cosa non è stato possibile conservare. Non modifica nulla.",
       "list_pages": "Legge i nomi delle tue pagine e, per una di esse, cosa mostra ciascun widget: il tipo, il titolo, le prime parole di una nota o di una risposta fissata. Non cambia nulla e non vede mai le pagine di qualcun altro.",
-      "change_page": "Crea una pagina, le assegna un altro nome, simbolo o colore e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Una nota o una risposta fissata che rimuove è persa per sempre. Eliminare una pagina è un'altra azione, che ti chiede conferma ogni volta. Non può mostrarti nulla che tu stesso non possa aprire.",
+      "change_page": "Crea una pagina, le dà un altro nome, simbolo o colore, mette dietro di essa una delle tue immagini o una foto pronta oppure la toglie, e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Quando altri vedono la pagina, ti viene chiesto prima. Una nota o una risposta fissata che rimuove è persa per sempre. Eliminare una pagina è un'altra azione, che ti chiede conferma ogni volta. Non può mostrare lì nulla che tu stesso non potresti aprire.",
       "find_things": "Incolla l'indirizzo di qualcosa in Bragnan, oppure dà il suo nome: un elemento della cassaforte, un file, un'attività, una tabella, una pagina, un'automazione, una skill, un'app. Bragnan legge che tipo di elemento è, il suo nome, alcuni dati come lo stato o la dimensione e cosa lo utilizza. Non legge mai la password o la chiave di un elemento della cassaforte e vede solo ciò che tu stesso puoi aprire. Non cambia nulla.",
       "delete_things": "Elimina ciò che chiedi, uno o più elementi alla volta: elementi della cassaforte, automazioni, tabelle o le loro colonne, pagine, persone, skill, pacchetti e app, definitivamente. File e cartelle vanno nel cestino, da dove puoi ripristinarli. Vedi prima il nome di ciascun elemento e cosa lo utilizza, e rispondi ogni volta; per un elemento della cassaforte, nessuna impostazione risponde al posto tuo. Se uno di essi non può essere eliminato, nessuno lo è. Ciò che un'app conserva rimane, nel caso la installi di nuovo. Un elemento che proviene dal tuo gestore di password, o che qualcuno ha condiviso con te, non viene mai eliminato.",
       "addresses_remove": "Rimuove definitivamente un alias o un indirizzo temporaneo sul dominio di questo Bragnan: da quel momento non riceve più nulla e ciò che ha ricevuto rimane. Rispondi ogni volta. Il tuo indirizzo principale contiene la tua casella di posta, quindi solo tu puoi rimuoverlo, in Il mio Bragnan, Indirizzi."
@@ -15356,6 +15391,18 @@
         "about": "Le persone possono chiedere a Bragnan di esaminare la sua risposta punto per punto rispetto a ciò che hanno chiesto e di correggerla prima di vederla. Lo propone da solo quando una richiesta ha molte condizioni. Ogni controllo usa di nuovo il modello, al massimo {$answerCorrections} correzioni.",
         "value_on": "Attivo: le persone lo scelgono per una richiesta",
         "value_off": "Disattivo: non può essere scelto"
+      },
+      "feature_public_pages": {
+        "name": "Mettere una pagina sul web",
+        "about": "Una pagina che qualcuno ha organizzato riceve un indirizzo che chiunque può aprire senza un account, dietro una password se il suo proprietario ne vuole una, e fino al giorno che sceglie. I visitatori vedono le parole, le tabelle, le immagini, gli orologi e i link che contiene, mai ciò che la persona possiede, come email o attività. Serve un ruolo che possa condividere tramite link. Mostrare una pagina alle persone di questo Bragnan non lo richiede.",
+        "value_on": "Attivo: le persone il cui ruolo lo consente possono mettere le loro pagine sul web",
+        "value_off": "Disattivo: nessuna pagina viene messa sul web e gli indirizzi già assegnati non aprono nulla"
+      },
+      "feature_server_terminal": {
+        "name": "Terminale del server",
+        "about": "Gli amministratori aprono un terminale di questo server in Amministrazione, da un computer o da un telefono, per riparare qualcosa senza uscire da Bragnan. Qualcuno lo consente una volta sul server stesso, poi ogni terminale chiede un codice dalla propria app di autenticazione. L'assistente di Bragnan non vi ha mai accesso.",
+        "value_on": "Attivo: gli amministratori del server possono aprirne uno",
+        "value_off": "Disattivo: nessuno può aprirne uno"
       }
     },
     "amounts": {
@@ -15799,7 +15846,8 @@
       "not_offered": "La sandbox del codice di questo server non la offre ancora.",
       "server": "Chi gestisce questo server lo decide.",
       "role": "Il tuo ruolo non ti consente di modificarla.",
-      "in_use": "Qualcosa lo sta usando ora e smetterebbe di funzionare. Rimuovilo prima dalla sua schermata, poi disattivalo."
+      "in_use": "Qualcosa lo sta usando ora e smetterebbe di funzionare. Rimuovilo prima dalla sua schermata, poi disattivalo.",
+      "no_manager": "Serve il manager, che questo server non ha ancora: Amministrazione, Server indica come aggiungerlo."
     },
     "voice": {
       "name": "Voce su questo server",
@@ -17017,6 +17065,31 @@
       "title": "Rimuovere «{name}» da questa pagina?",
       "what": "Una nota o una risposta fissata viene eliminata per sempre. Ciò che proviene da altrove in Bragnan resta lì.",
       "do": "Rimuovi"
+    },
+    "pageShare": {
+      "title": "Interrompere la condivisione di questa pagina con {name}?",
+      "what": "Scompare subito dal loro elenco. Puoi condividerla di nuovo con loro in seguito.",
+      "do": "Interrompi condivisione"
+    },
+    "pageLeave": {
+      "title": "Togliere «{name}» dal tuo elenco?",
+      "what": "Non vedrai più questa pagina. {owner} può condividerla di nuovo con te.",
+      "do": "Togli"
+    },
+    "publicPage": {
+      "title": "Togliere «{name}» dal web?",
+      "what": "Il suo indirizzo smette di funzionare per tutti. Se metti di nuovo la pagina sul web, riceverà un altro indirizzo.",
+      "do": "Togli dal web"
+    },
+    "domainPages": {
+      "title": "Togliere la pagina da {name}?",
+      "what": "La pagina resta sul web al suo altro indirizzo e questo dominio invia di nuovo i suoi visitatori al dominio principale. I link forniti alle persone per questo dominio non aprono più la pagina.",
+      "do": "Toglila da questo dominio"
+    },
+    "serverTerminal": {
+      "title": "Chiudere il terminale?",
+      "what": "Un comando ancora in esecuzione viene interrotto e ciò che è sullo schermo non viene conservato.",
+      "do": "Chiudi"
     }
   },
   "brief": {
@@ -17313,7 +17386,9 @@
       "platform": "Chiede alla piattaforma che esegue Bragnan di rispondere anche a questo indirizzo, con il suo certificato.",
       "mail": "Gli indirizzi email potranno poi terminare con questo dominio. La schermata successiva mostra cosa aggiungere per questo.",
       "main": "Questo dominio diventa l'indirizzo di questo Bragnan, quello nei suoi link e nelle sue email. Prima viene mostrato cosa cambia.",
-      "settled": "Mette da parte questo elenco una volta che i servizi e le persone hanno il nuovo indirizzo. Torna da solo se qualcosa usa ancora quello vecchio."
+      "settled": "Mette da parte questo elenco una volta che i servizi e le persone hanno il nuovo indirizzo. Torna da solo se qualcosa usa ancora quello vecchio.",
+      "pages": "Chiunque qui possa mettere una pagina sul web può poi scegliere questo dominio per una pagina. Apre la pagina invece di inviare i visitatori al dominio principale.",
+      "pagesStop": "Questo dominio invia di nuovo i suoi visitatori al dominio principale."
     },
     "storage": {
       "test": "Scrive, legge ed elimina un piccolo file lì, per verificare che tutto funzioni.",
@@ -17430,10 +17505,21 @@
       "add": "Mette il tuo calendario, una tabella, una nota, un'app e altro su questa pagina. Ciò che mostra resta al suo posto.",
       "upload": "L'immagine va nei tuoi file, poi su questa pagina.",
       "askNew": "Svuota questo widget per un altro argomento. La conversazione resta nelle tue richieste.",
-      "askOpen": "Mostra questa conversazione nella schermata iniziale, con tutto ciò che Bragnan ha fatto per essa."
+      "askOpen": "Mostra questa conversazione nella schermata iniziale, con tutto ciò che Bragnan ha fatto per essa.",
+      "share": "Mostra questa pagina alle persone che scegli, o a chiunque sul web. Nulla cambia finché non confermi.",
+      "invite": "Apre Persone, dove crei uno spazio condiviso e inviti qualcuno.",
+      "put": "Chiunque abbia l'indirizzo vede i widget elencati qui. Puoi togliere la pagina in qualsiasi momento.",
+      "update": "I visitatori vedono la pagina com'è ora, allo stesso indirizzo.",
+      "keep": "Mantiene queste scelte. L'indirizzo resta lo stesso."
     },
     "tryWebhook": "Avvia l'automazione come se il servizio avesse appena chiamato. Ciò che fa è reale: viene inviato un messaggio, una richiesta ha un costo.",
     "letSignIn": "Termina questa attesa: il prossimo tentativo viene accettato subito. Il conteggio riparte da zero.",
+    "serverTerminal": {
+      "again": "Chiede di nuovo al server se il comando è stato eseguito lì.",
+      "open": "Avvia una sessione sul server, con tutto ciò che il proprietario della cartella Bragnan può fare lì. Ogni amministratore del server viene informato.",
+      "close": "Termina la sessione. Un comando ancora in esecuzione al suo interno viene interrotto.",
+      "ctrl": "Da tenere premuto solo per il tasto successivo: questo, poi C, interrompe il comando in esecuzione."
+    },
     "filesPaste": "Inserisci qui ciò che hai tagliato o copiato. Ciò che hai tagliato lascia la cartella in cui si trovava; ciò che hai copiato rimane anche lì."
   },
   "asGoal": {
@@ -17587,7 +17673,7 @@
       "last": "Ultime schede"
     },
     "form": {
-      "edit": "Nome e colore",
+      "edit": "Nome e aspetto",
       "name": "Nome",
       "icon": "Simbolo",
       "iconUsual": "Quello abituale",
@@ -17714,6 +17800,14 @@
       "unknown": {
         "name": "Qualcosa di più recente",
         "about": "Bragnan lo mostra quando la tua app è aggiornata."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processore, memoria e disco del server, e ciò che richiede attenzione. Per chi gestisce questo Bragnan."
+      },
+      "terminal": {
+        "name": "Terminale",
+        "about": "Digita comandi sul server. Per chi gestisce questo Bragnan, con un codice ogni volta."
       }
     },
     "tile": {
@@ -17772,7 +17866,8 @@
       "imageAbout": "Sono elencate le più recenti. Cerca per trovarne un'altra.",
       "imageChoose": "Scegli un'immagine",
       "imageNone": "Nessuna immagine corrisponde.",
-      "imageUpload": "Carica un'immagine"
+      "imageUpload": "Carica un'immagine",
+      "someRows": "{shown} di {total} righe."
     },
     "agenda": {
       "none": "Nessun calendario è collegato.",
@@ -17901,6 +17996,125 @@
       "doAbout": "La vedi quando arrivi su Bragnan. La schermata iniziale resta a una pressione di distanza.",
       "undo": "Apri per prima la schermata iniziale",
       "undoAbout": "Questa pagina resta qui insieme alle altre."
+    },
+    "emptySeen": "Ancora nulla qui.",
+    "share": {
+      "open": "Condividi",
+      "menu": "Condividi…",
+      "title": "Condividi «{name}»",
+      "where": "Con chi",
+      "people": "Con persone",
+      "web": "Sul web",
+      "webAbout": "Chiunque ne abbia l'indirizzo apre questa pagina, senza un account.",
+      "shared": "Condivisa",
+      "sharedAbout": "Anche le persone o gli spazi che hai scelto vedono questa pagina.",
+      "intro": "Trovano questa pagina accanto alle proprie. Un widget come «Attività» o «Email» mostra a ciascuno ciò che è suo, mai ciò che è tuo. Una tabella, un'app o un'immagine si mostra a chi può aprirla.",
+      "with": "Persona o spazio",
+      "withWho": "Scegli chi",
+      "spaces": "Spazi condivisi",
+      "persons": "Persone",
+      "whole": "Tutti in questo spazio",
+      "right": "Cosa possono fare",
+      "rightOf": "Cosa può fare {name}",
+      "rights": {
+        "see": {
+          "name": "Vedere",
+          "about": "Guardano la pagina e usano i suoi widget."
+        },
+        "change": {
+          "name": "Modificare",
+          "about": "Aggiungono, spostano e rimuovono anche i widget."
+        }
+      },
+      "needsWho": "Scegli prima chi.",
+      "alone": "Ancora nessuno con cui condividerla",
+      "aloneBody": "Una pagina viene condivisa con le persone dei tuoi spazi condivisi. Crea prima uno spazio e invita qualcuno a parteciparvi.",
+      "invite": "Invita qualcuno",
+      "stop": "Interrompi la condivisione con {name}",
+      "by": "Di {name}",
+      "seeing": "Condivisa da {name}. Puoi vederla, non modificarla.",
+      "changing": "Condivisa da {name}. Puoi modificarla.",
+      "leave": "Togli dalla mia lista"
+    },
+    "public": {
+      "intro": "La pagina ottiene un indirizzo. Chiunque lo abbia apre la pagina, senza un account. Puoi rimuoverla in qualsiasi momento, qui o in Il mio Bragnan, Dispositivi.",
+      "off": "Un amministratore ha disattivato le pagine sul web. Puoi solo rimuovere questa.",
+      "seen": "I visitatori vedono",
+      "kept": "Resta fuori",
+      "keptAbout": "Questi mostrano ciò che è tuo o agiscono a tuo nome: non escono mai dal tuo account.",
+      "nothing": "Nessun widget di questa pagina può essere mostrato ai visitatori. Aggiungi prima una nota, una tabella, un'immagine o delle scorciatoie.",
+      "follows": "Segui le mie modifiche",
+      "followsHint": "I visitatori vedono ogni modifica della pagina poco dopo che la fai. Se disattivato, vedono la pagina com'è ora, finché non mostri loro quella nuova.",
+      "listed": "Consenti ai motori di ricerca di elencarla",
+      "listedHint": "Potrà quindi apparire nei risultati di Google e di altri.",
+      "listedLocked": "Una pagina con password non può essere elencata.",
+      "ends": "Ultimo giorno sul web",
+      "endsHint": "Dopo quel giorno l'indirizzo non apre nulla. Senza un giorno, la pagina resta finché non la rimuovi.",
+      "until": "fino al {day}",
+      "outdatedBody": "Hai modificato la pagina da allora. I visitatori vedono ancora quella del {day}.",
+      "update": "Mostra la nuova versione",
+      "noWeather": "Al momento non è possibile leggere il meteo.",
+      "mine": "Le mie pagine sul web",
+      "noEnd": "Senza un ultimo giorno",
+      "domain": "Indirizzo",
+      "domainHint": "Con un dominio proprio, la pagina si apre lì senza nulla dopo. Un cambio di dominio può richiedere un minuto.",
+      "ordinary": "Sul dominio di Bragnan",
+      "ordinaryHint": "Un indirizzo che termina con il nome della pagina.",
+      "domainTaken": "C'è già un'altra pagina.",
+      "domainLost": "Questo dominio non porta più a Bragnan. Finché non lo farà, dai alle persone questo indirizzo.",
+      "domainNone": "Per dare a una pagina un dominio proprio, un amministratore ne riserva uno per le pagine in Amministrazione, Domini.",
+      "domainOpen": "Apri Domini",
+      "behind": "L'immagine dietro la pagina"
+    },
+    "behind": {
+      "title": "Immagine dietro la pagina",
+      "about": "Uno dei tuoi file, o uno nuovo. Chi vede la pagina vede l'immagine, ma non ottiene il file.",
+      "ready": "Pronto all'uso",
+      "readyAbout": "Foto gratuite incluse in Bragnan.",
+      "photos": {
+        "lisbon": "Lisbona",
+        "sea": "Mare",
+        "mountains": "Montagne",
+        "forest": "Foresta",
+        "ferns": "Felci",
+        "tulips": "Tulipani",
+        "desert": "Deserto",
+        "balloon": "Pallone aerostatico",
+        "stars": "Stelle",
+        "aurora": "Aurora boreale",
+        "city": "Città di notte",
+        "lights": "Luci",
+        "facade": "Muro colorato",
+        "wood": "Legno",
+        "coffee": "Caffè"
+      },
+      "own": "Una delle tue",
+      "fit": "Come è posizionata",
+      "fits": {
+        "fill": "Riempie",
+        "whole": "Intera",
+        "repeat": "Ripetuta"
+      },
+      "veil": "Quanto sbiadisce",
+      "veilAbout": "Più sbiadisce, più la pagina è calma.",
+      "veils": {
+        "light": "Un po'",
+        "medium": "Medio",
+        "strong": "Molto"
+      },
+      "blurred": "Sfocata",
+      "off": "Togli l'immagine",
+      "gone": "L'immagine di questa pagina non è più mostrata, perché il suo file è stato eliminato. Se il file è ancora nel cestino, ripristinalo, oppure scegli un'altra immagine.",
+      "another": "Scegli un'altra immagine"
+    },
+    "server": {
+      "notYours": "Lo vedono solo coloro che gestiscono questo Bragnan.",
+      "good": "Tutto ciò che è stato controllato funziona.",
+      "care": "{count, plural, one {# cosa da controllare} other {# cose da controllare}}"
+    },
+    "terminal": {
+      "off": "Il terminale è disattivato in Amministrazione, Funzionalità.",
+      "notYours": "Solo coloro che gestiscono questo Bragnan possono aprire un terminale."
     }
   },
   "signInProtection": {
@@ -17920,5 +18134,53 @@
     "openMembers": "Apri Membri",
     "troubleKey": "{service} non conosce più la chiave segreta. Nel frattempo la sostituisce il controllo interno di Bragnan: fornisci una nuova chiave qui sopra.",
     "troubleSilent": "{service} non risponde. Il controllo interno di Bragnan lo sostituisce finché non torna disponibile."
+  },
+  "serverTerminal": {
+    "title": "Terminale del server",
+    "intro": "I comandi digitati qui vengono eseguiti sul server stesso, al di fuori di Bragnan. L'assistente non può aprire questo terminale, digitarvi o leggerlo.",
+    "off": "Il terminale è disattivato. Un amministratore lo attiva in Funzionalità.",
+    "no_manager": "Il terminale viene aperto dal manager, che questo server non ha. Per aggiungerlo, esegui questo comando sul server:",
+    "silent": "Il manager non risponde, oppure proviene da una versione precedente di Bragnan. Questo comando, sul server, indica cosa è in esecuzione:",
+    "rootless": "Il motore dei container di questo server funziona senza diritti di amministratore, quindi non ha accesso al server stesso. Non è possibile aprire un terminale da qui.",
+    "allow": {
+      "title": "Consentilo una volta, sul server",
+      "why": "Un terminale può fare qualsiasi cosa sul server. Perciò Bragnan non può consentirlo da solo, anche se qualcuno avesse preso il controllo di un account amministratore: serve un comando, digitato sul server da qualcuno che vi ha già accesso.",
+      "run": "Connettiti al server come fai di solito ed esegui questo comando:",
+      "scan": "Mostra un codice QR. Scansionalo con un'app di autenticazione (Google Authenticator, Aegis, 1Password…). L'app genera poi un nuovo codice ogni 30 secondi.",
+      "again": "L'ho eseguito",
+      "notYet": "Il server non l'ha ancora consentito."
+    },
+    "code": "Codice dalla tua app di autenticazione",
+    "codeAbout": "La riga di questo server nell'app, non quella con cui accedi a Bragnan.",
+    "wrong": "Questo codice non è quello giusto, oppure è già stato usato. Attendi il successivo.",
+    "wait": "Troppi codici errati. Puoi riprovare tra {minutes, plural, one {# minuto} other {# minuti}}.",
+    "waitLater": "Troppi codici errati. Riprova più tardi.",
+    "tooMany": "{$terminalsAtOnce} terminali sono già aperti su questo server. Chiudine prima uno.",
+    "open": "Apri un terminale",
+    "rules": "Si chiude da solo dopo {$terminalIdleMinutes} minuti senza digitare, {$terminalUnseenSeconds} secondi dopo che lasci questa schermata e dopo al massimo {$terminalLongestHours} ore. Ogni amministratore del server viene avvisato che è stato aperto, e il registro di controllo conserva quando e da chi, mai cosa è stato digitato.",
+    "screen": "Terminale del server",
+    "close": "Chiudi",
+    "larger": "Più grande",
+    "smaller": "Più piccolo",
+    "notSent": "Quello che hai appena digitato non ha raggiunto il server. Guarda lo schermo prima di digitarlo di nuovo.",
+    "keys": {
+      "label": "Tasti che un telefono non ha",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Su",
+      "down": "Giù",
+      "left": "Sinistra",
+      "right": "Destra"
+    },
+    "ended": {
+      "left": "La sessione sul server è terminata.",
+      "closed": "Il terminale è stato chiuso.",
+      "idle": "Il terminale si è chiuso da solo: non è stato digitato nulla per {$terminalIdleMinutes} minuti.",
+      "unseen": "Il terminale si è chiuso da solo: nessuno lo stava più guardando.",
+      "too_long": "Il terminale si è chiuso da solo: è rimasto aperto per {$terminalLongestHours} ore.",
+      "stopped": "Il manager di questo server si è fermato o è stato aggiornato, e ha chiuso il terminale."
+    },
+    "again": "Apri un altro terminale"
   }
 }

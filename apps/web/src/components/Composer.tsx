@@ -40,7 +40,7 @@ import {
 import { flushSync } from "react-dom";
 import { useCan, useOffered } from "@/lib/access";
 import { Notice } from "@/components/Notice";
-import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
+import { useMe, useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
 import { activeChoice, stillChoosable } from "@bragnan/client/modelChoice";
 import {
   addFiles,
@@ -216,6 +216,7 @@ export function Composer({
   const editing = useUi((s) => s.editing);
   const setEditing = useUi((s) => s.setEditing);
   const [replacing, setReplacing] = useState(false);
+  const person = useMe().data?.user.id;
   const conversation = useVoiceSettings().data?.conversation ?? false;
   // Choosing the model (ADR-0076): what the open space allows, and what is chosen.
   const place = choicePlace(useCurrentWorkspace());
@@ -502,7 +503,7 @@ export function Composer({
     setReadNext(false);
     setText(value);
   };
-  const voice = useVoice(locale, heard);
+  const voice = useVoice(locale, heard, person);
   const { start: startVoice } = voice;
   const holdVoice = useHold(voice);
   const talking = voice.phase !== "idle";

@@ -214,7 +214,7 @@ function Talk() {
         ))}
       </div>
       <BrowserVoice toRead={voice.toRead} />
-      <VoiceTrouble voice={note ? { note, stuck: null } : voice} />
+      <VoiceTrouble voice={note ? { note, stuck: null, kept: null } : voice} />
       {failed && (
         <Alert color="red" title={t("failed")}>
           <div className="flex flex-wrap items-center justify-between gap-3">

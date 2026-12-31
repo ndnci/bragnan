@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { forgetHosts, hostName, mainFor, redirectTarget } from "./hostRedirect";
+import { elsewhere, forgetHosts, hostName, redirectTarget } from "./hostRedirect";
 
 describe("host redirect", () => {
   beforeEach(() => forgetHosts());
@@ -27,19 +27,33 @@ describe("host redirect", () => {
       if (asked.includes("busy.example.org")) return new Response("", { status: 429 });
       return new Response("", { status: 404 });
     }) as unknown as typeof fetch;
+    const old = { main: "https://main.example.org", page: null };
 
-    expect(await mainFor("old.example.org", "http://api", fetcher, 0)).toBe("https://main.example.org");
-    expect(await mainFor("old.example.org", "http://api", fetcher, 1_000)).toBe("https://main.example.org");
-    expect(await mainFor("other.example.org", "http://api", fetcher, 0)).toBeNull();
-    expect(await mainFor("other.example.org", "http://api", fetcher, 1_000)).toBeNull();
+    expect(await elsewhere("old.example.org", "http://api", fetcher, 0)).toEqual(old);
+    expect(await elsewhere("old.example.org", "http://api", fetcher, 1_000)).toEqual(old);
+    expect(await elsewhere("other.example.org", "http://api", fetcher, 0)).toBeNull();
+    expect(await elsewhere("other.example.org", "http://api", fetcher, 1_000)).toBeNull();
     expect(fetcher).toHaveBeenCalledTimes(2);
 
-    expect(await mainFor("busy.example.org", "http://api", fetcher, 0)).toBeNull();
-    expect(await mainFor("busy.example.org", "http://api", fetcher, 1)).toBeNull();
+    expect(await elsewhere("busy.example.org", "http://api", fetcher, 0)).toBeNull();
+    expect(await elsewhere("busy.example.org", "http://api", fetcher, 1)).toBeNull();
     expect(fetcher).toHaveBeenCalledTimes(4);
 
     // A minute later the question is asked again.
-    await mainFor("old.example.org", "http://api", fetcher, 61_000);
+    await elsewhere("old.example.org", "http://api", fetcher, 61_000);
     expect(fetcher).toHaveBeenCalledTimes(5);
+  });
+
+  it("knows the page a domain opens, and takes nothing that is not the end of an address", async () => {
+    const says = (page: unknown) =>
+      (async () =>
+        new Response(JSON.stringify({ main: "https://main.example.org", page }))) as unknown as typeof fetch;
+    const page = "summer-party-a1b2c3d4";
+    expect(await elsewhere("party.example.org", "http://api", says(page), 0)).toEqual({
+      main: "https://main.example.org",
+      page,
+    });
+    for (const [i, wrong] of ["../login", "a/b", 4, ""].entries())
+      expect((await elsewhere(`x${i}.example.org`, "http://api", says(wrong), 0))?.page).toBeNull();
   });
 });

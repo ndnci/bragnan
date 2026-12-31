@@ -30,7 +30,8 @@ export function Screen({
   scroller?: Ref<ComponentRef<typeof ScrollView>>;
 }) {
   const t = useTheme();
-  const body = <View style={styles.body}>{children}</View>;
+  // What does not scroll has the height of the screen to share.
+  const body = <View style={[styles.body, !scroll && styles.fill]}>{children}</View>;
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: t.bg }]} edges={["left", "right", "bottom"]}>
       {!scroll ? (

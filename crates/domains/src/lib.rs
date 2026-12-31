@@ -9,8 +9,8 @@
 //! - an A/AAAA record to the addresses of the main domain, or a CNAME to it, shows the domain
 //!   reaches this server (checked then, and again every day).
 //!
-//! A verified domain answers with a permanent redirect to the main one, and can carry people's
-//! email addresses (ADR-0074) without being proved again.
+//! A verified domain answers with a permanent redirect to the main one, or with the one page somebody
+//! put there (ADR-0270), and can carry people's email addresses (ADR-0074) without being proved again.
 
 pub mod check;
 pub mod moves;
@@ -74,6 +74,10 @@ pub struct Domain {
     pub use_for_mail: bool,
     /// The hosting platform was told to serve it (Coolify, Dokploy).
     pub on_platform: bool,
+    /// People can put a page on the web there (ADR-0270).
+    pub for_pages: bool,
+    /// A page is there: the domain opens it instead of sending visitors to the main one.
+    pub has_page: bool,
     /// Why the last check failed: a code of [`Problem`], or `main_unresolved`.
     pub last_error: Option<String>,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -100,11 +104,14 @@ type RowTuple = (
     Option<OffsetDateTime>,
     Option<OffsetDateTime>,
     OffsetDateTime,
+    bool,
+    bool,
 );
 
 macro_rules! columns {
     () => {
-        "id, domain, token, status, use_for_mail, on_platform, last_error, checked_at, verified_at, created_at"
+        "id, domain, token, status, use_for_mail, on_platform, last_error, checked_at, verified_at, created_at,
+         for_pages, app_domain_has_page(id)"
     };
 }
 
@@ -121,6 +128,8 @@ pub struct Row {
     pub checked_at: Option<OffsetDateTime>,
     pub verified_at: Option<OffsetDateTime>,
     pub created_at: OffsetDateTime,
+    pub for_pages: bool,
+    pub has_page: bool,
 }
 
 impl From<RowTuple> for Row {
@@ -136,6 +145,8 @@ impl From<RowTuple> for Row {
             checked_at: t.7,
             verified_at: t.8,
             created_at: t.9,
+            for_pages: t.10,
+            has_page: t.11,
         }
     }
 }
@@ -149,6 +160,8 @@ impl Row {
             status: self.status,
             use_for_mail: self.use_for_mail,
             on_platform: self.on_platform,
+            for_pages: self.for_pages,
+            has_page: self.has_page,
             last_error: self.last_error.clone(),
             checked_at: self.checked_at,
             verified_at: self.verified_at,
@@ -264,6 +277,24 @@ pub async fn use_for_mail(tx: &mut Tx, id: Uuid) -> Result<Row, Error> {
         .with_field("domain", "not_verified"));
     }
     mark_mail(tx, &row.domain).await?;
+    get(tx, id).await
+}
+
+/// Keeps a verified domain for a page of somebody of the instance, or stops: the page that was there keeps its other address.
+pub async fn keep_for_pages(tx: &mut Tx, id: Uuid, on: bool) -> Result<Row, Error> {
+    let row = get(tx, id).await?;
+    if on && row.status != Status::Verified {
+        return Err(
+            Error::new(ErrorKind::Conflict, "Only a verified domain can open a page.")
+                .with_field("domain", "not_verified"),
+        );
+    }
+    sqlx::query("UPDATE instance_domains SET for_pages = $2, updated_at = now() WHERE id = $1")
+        .bind(id)
+        .bind(on)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
     get(tx, id).await
 }
 

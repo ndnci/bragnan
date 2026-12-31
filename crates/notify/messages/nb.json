@@ -1,5 +1,6 @@
 {
   "open_link": "Åpne Bragnan: {url}",
+  "page_shared": "{name} har delt denne siden med deg.",
   "email_footer": "Du mottar denne e-posten fordi e-postvarsler er på. Endre det i Min Bragnan, Varsler.",
   "digest_subject": "Bragnan: {n} varsler",
   "digest_intro": "Her er hva som har skjedd siden din forrige oppsummering:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "For mange verksteder er ofte åpne samtidig, så noen forespørsler må vente. «Helse» forteller hvor mange denne serveren kunne ha, og hvor du kan endre det.",
   "limit_worker_body": "Forespørsler venter ofte fordi serveren allerede jobber med så mange den kan. «Helse» forteller hva som kan gjøres.",
   "sandbox_off_body": "Den starter ikke lenger noen programmer, så Bragnan stoppet å prøve for å spare serveren. Container-motoren sier: {reason}. Helse sier hva du skal gjøre.",
+  "terminal_title": "{person} åpnet en terminal på serveren",
+  "terminal_body": "Alle administratorer for serveren blir varslet. Hvis ingen forventet det, slå av terminalen under Administrasjon, Funksjoner, og logg ut enhetene for denne kontoen.",
   "model_ending_title": "{model} avsluttes {date}",
   "model_ending_body": "{provider} annonserte det, og du valgte denne modellen. Velg en annen før den dagen.",
   "model_gone_title": "{model} tilbys ikke lenger",

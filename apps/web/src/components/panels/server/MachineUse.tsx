@@ -11,14 +11,13 @@ import { InfoBadge } from "@/components/Explain";
 import { useServerDisk, useServerUse, type ServerUse } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { Card, ListSkeleton } from "../ui";
+import { share, toneOf, useSize } from "./use";
 
 const Trend = dynamic(() => import("@/components/answer/views/Trend").then((m) => m.Trend));
 const DiskUse = dynamic(() => import("./DiskUse").then((m) => m.DiskUse));
 
 /** Two minutes at one reading every two seconds. */
 const KEPT = 60;
-
-const toneOf = (percent: number) => (percent >= 90 ? "red" : percent >= 75 ? "yellow" : "accent");
 
 /** Processors, memory, disk and graphics cards, read every two seconds while this is on screen. */
 export function MachineUse() {
@@ -87,16 +86,6 @@ export function MachineUse() {
       )}
     </Card>
   );
-}
-
-const share = (used: number, total: number) => (total > 0 ? (used / total) * 100 : 0);
-
-function useSize() {
-  const format = useFormatter();
-  return (bytes: number) =>
-    bytes < 2 ** 30
-      ? format.number(bytes / 2 ** 20, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 })
-      : format.number(bytes / 2 ** 30, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 });
 }
 
 /** The last readings; a new one is added while drawing, which costs no second pass. */

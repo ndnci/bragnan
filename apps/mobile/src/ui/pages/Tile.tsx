@@ -21,6 +21,7 @@ import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { Failed, Line, LINES, styles } from "./parts";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import { ServerTile, TerminalTile } from "./server";
 import {
   BankTile,
   BirthdaysTile,
@@ -136,6 +137,10 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       return <HealthTile tone={tone} />;
     case "bank":
       return <BankTile />;
+    case "server":
+      return <ServerTile tone={tone} />;
+    case "terminal":
+      return <TerminalTile />;
   }
 }
 

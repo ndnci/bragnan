@@ -2,8 +2,8 @@
 # Writes the release list instances read to offer updates (H-003, ADR-0063, crates/releases): one
 # entry for every version of CHANGELOG.md up to the one being released, with its notes, date,
 # channel and page. The version being released also names its deployment files
-# (bragnan-deploy-<v>.tar.gz and its SHA-256) and the digest of each image, which the manager
-# checks before it updates an install.
+# (bragnan-deploy-<v>.tar.gz and its SHA-256), the digest of each image and the SHA-256 of each
+# version without containers (ADR-0262), which the manager checks before it updates an install.
 # The previous list, when given, keeps the files of older versions. Sign the result with
 # `bragnan release sign`.
 # The pictures of the notes (ADR-0279) leave the text, which older instances show as it is, for a list of
@@ -11,13 +11,13 @@
 # a version. BRAGNAN_PICTURES_FROM (a folder) and BRAGNAN_CHANGELOG replace GitHub and CHANGELOG.md in tests.
 #
 #   scripts/release-list.sh v0.3.0 --bundle dist/release/v0.3.0/bragnan-deploy-0.3.0.tar.gz \
-#     --image server=sha256:… --image web=sha256:… [--previous releases.json] \
+#     --image server=sha256:… --image web=sha256:… [--native x86_64=<sha256>] [--previous releases.json] \
 #     [--repository owner/name] > releases.json
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
 
-tag="" bundle="" previous="" images="" repository="${GITHUB_REPOSITORY:-}" server="${GITHUB_SERVER_URL:-https://github.com}"
+tag="" bundle="" previous="" images="" native="" repository="${GITHUB_REPOSITORY:-}" server="${GITHUB_SERVER_URL:-https://github.com}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --bundle) bundle="$2"; shift ;;
@@ -25,6 +25,9 @@ while [ $# -gt 0 ]; do
     --image)
       [[ "$2" =~ ^[a-z][a-z-]*=sha256:[0-9a-f]{64}$ ]] || die "--image needs name=sha256:<64 hex digits>, not $2"
       images="$images $2"; shift ;;
+    --native)
+      [[ "$2" =~ ^(x86_64|aarch64)=[0-9a-f]{64}$ ]] || die "--native needs x86_64=<64 hex digits> or aarch64=<64 hex digits>, not $2"
+      native="$native $2"; shift ;;
     --repository) repository="$2"; shift ;;
     -*) die "unknown option $1" ;;
     *) tag="$1" ;;
@@ -40,11 +43,12 @@ fi
 version="${tag#v}"
 sha="$(sha256sum "$bundle" | awk '{print $1}')"
 
-PICTURES_TOOL="$BRAGNAN_ROOT/scripts/release-pictures.py" python3 -I - "$version" "$server/$repository" "$(basename "$bundle")" "$sha" "${previous:-}" "$images" <<'EOF'
+PICTURES_TOOL="$BRAGNAN_ROOT/scripts/release-pictures.py" python3 -I - "$version" "$server/$repository" "$(basename "$bundle")" "$sha" "${previous:-}" "$images" "$native" <<'EOF'
 import hashlib, importlib.util, json, os, re, sys, time, urllib.request
 
-version, repo_url, bundle_name, bundle_sha, previous, images = sys.argv[1:7]
+version, repo_url, bundle_name, bundle_sha, previous, images, native = sys.argv[1:8]
 images = dict(i.split("=", 1) for i in images.split())
+native = dict(i.split("=", 1) for i in native.split())
 
 def key(v):
     core, _, pre = v.partition("-")
@@ -139,8 +143,10 @@ for i, m in enumerate(found):
         r["bundle"] = {"url": f"{repo_url}/releases/download/v{v}/{bundle_name}", "sha256": bundle_sha}
         if images:
             r["images"] = images
+        if native:
+            r["native"] = native
     elif v in old:
-        for kept in ("bundle", "images"):
+        for kept in ("bundle", "images", "native"):
             if old[v].get(kept):
                 r[kept] = old[v][kept]
     releases.append(r)

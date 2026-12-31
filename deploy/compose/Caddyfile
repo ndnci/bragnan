@@ -23,7 +23,8 @@
 
 # Every other name: a certificate only for a verified domain, then a permanent redirect (301) to
 # the main domain with the same path and query, so the app keeps one origin (cookies, passkeys,
-# sign-in addresses). A site with a host name above always wins over this one. Plain HTTP on these
+# sign-in addresses). The web app answers with it, because it knows the domains that open a page
+# of their own instead (Administration, Domains, "Keep for a page"; ADR-0270). A site with a host name above always wins over this one. Plain HTTP on these
 # names is sent to HTTPS by Caddy itself first.
 #
 # What is not a page of a browser is answered here all the same: the services and the devices that
@@ -44,7 +45,20 @@ https:// {
 	handle /.well-known/bragnan {
 		reverse_proxy web:3000
 	}
-	handle {
+	# The pictures of such a page: signed addresses, good for five minutes.
+	handle /api/v1/files/signed/* {
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For "{header.X-Forwarded-For}, {remote_host}"
+			header_up -Cookie
+		}
+	}
+	# What a browser comes back to after a sign-in elsewhere needs the cookies of the main domain.
+	handle /api/* {
 		redir https://{$BRAGNAN_DOMAIN}{uri} permanent
+	}
+	handle {
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For "{header.X-Forwarded-For}, {remote_host}"
+		}
 	}
 }

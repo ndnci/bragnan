@@ -15,10 +15,14 @@ export class LiveSource {
   private closed = false;
   private readonly listeners: [string, Listener][] = [];
 
-  /** `resumes`: the server gives what came after an event (`?after=`). */
+  /**
+   * `resumes`: the server gives what came after an event (`?after=`). `gone`: called when the browser gave up, before
+   * each new try, for who can find out whether there is still something to follow.
+   */
   constructor(
     private readonly url: string,
     private readonly resumes = false,
+    private readonly gone?: () => void,
   ) {
     this.open();
   }
@@ -49,6 +53,8 @@ export class LiveSource {
     };
     source.onerror = () => {
       if (source.readyState !== EventSource.CLOSED || this.closed) return;
+      this.gone?.();
+      if (this.closed) return;
       this.timer = setTimeout(() => this.open(), this.wait);
       this.wait = Math.min(this.wait * 2, LONGEST_WAIT);
     };

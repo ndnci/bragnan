@@ -2,11 +2,16 @@
 //!
 //! A page belongs to one person and holds tiles: an answer or a view of it, a table, an app, a note, or what the day holds.
 //! A tile says what to show, never a copy of it, but for the words of an answer, which stay when its request is deleted.
+//! It can be shown to others: to people and spaces of the instance (`sharing`), and on the web (`public`, ADR-0270).
 //! Everything runs in the caller's scope; the agent uses the same functions through its tools.
 
 mod kinds;
+pub mod picture;
+pub mod public;
+pub mod sharing;
 
-use bragnan_core::{accents, error::Error};
+use bragnan_core::accents;
+use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -14,7 +19,7 @@ use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-pub use kinds::{COLUMNS, Kind, Start, kind, kinds, start, starts};
+pub use kinds::{COLUMNS, Kind, Start, kind, kinds, start, starts, table_part};
 
 pub const FEATURE: &str = "pages";
 
@@ -55,6 +60,16 @@ pub struct Page {
     pub colour: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub updated_at: OffsetDateTime,
+    /// What the caller may do with it: `own`, `change`, or only `see`.
+    pub access: String,
+    /// Whose it is, when it is not the caller's.
+    pub owner: Option<String>,
+    /// The caller shows it to somebody, or on the web.
+    pub shared: bool,
+    pub on_the_web: bool,
+    /// What is behind it (ADR-0266).
+    #[sqlx(json(nullable))]
+    pub picture: Option<picture::Picture>,
     #[sqlx(skip)]
     pub tiles: Vec<Tile>,
 }
@@ -101,12 +116,20 @@ pub struct Place {
     pub h: i32,
 }
 
-const PAGE: &str = "SELECT id, name, icon, colour, updated_at FROM pages";
+/// The columns of a page.
+fn page_sql(rest: &str) -> sqlx::AssertSqlSafe<String> {
+    sqlx::AssertSqlSafe(format!("{PAGE}, {} FROM pages p {rest}", picture::OF_PAGE))
+}
+
+const PAGE: &str = "SELECT p.id, p.name, p.icon, p.colour, p.updated_at, app_page_access(p.id) AS access,
+        CASE WHEN p.user_id <> app_user() THEN coalesce((SELECT u.display_name FROM users u WHERE u.id = p.user_id), '') END AS owner,
+        p.user_id = app_user() AND EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = p.id) AS shared,
+        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web";
 const TILE: &str = "SELECT id, kind, title, colour, config, x, y, w, h FROM page_tiles";
 
-/// Every page with its tiles; of an answer or a note, only the first words: enough for a small picture of it.
+/// Every page with its tiles, those of others after the caller's own; of an answer or a note, only the first words: enough for a small picture of it.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Page>, Error> {
-    let mut pages: Vec<Page> = sqlx::query_as(sqlx::AssertSqlSafe(format!("{PAGE} ORDER BY position, id")))
+    let mut pages: Vec<Page> = sqlx::query_as(page_sql("ORDER BY p.user_id <> app_user(), p.position, p.id"))
         .fetch_all(&mut **tx)
         .await
         .map_err(db_err)?;
@@ -134,7 +157,7 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Page>, Error> {
 }
 
 pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Page, Error> {
-    let mut page: Page = sqlx::query_as(sqlx::AssertSqlSafe(format!("{PAGE} WHERE id = $1")))
+    let mut page: Page = sqlx::query_as(page_sql("WHERE p.id = $1"))
         .bind(id)
         .fetch_optional(&mut **tx)
         .await
@@ -154,20 +177,30 @@ async fn tiles(tx: &mut Tx, page: Uuid) -> Result<Vec<Tile>, Error> {
     .map_err(db_err)
 }
 
-/// The page, held until the end of the transaction: what is worked out from its tiles stays true.
+/// The page, held until the end of the transaction: what is worked out from its tiles stays true. Only who may change it holds it.
 async fn hold(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
-    sqlx::query("UPDATE pages SET updated_at = now() WHERE id = $1")
+    let held = sqlx::query("UPDATE pages SET updated_at = now() WHERE id = $1")
         .bind(id)
         .execute(&mut **tx)
         .await
-        .map_err(db_err)
-        .and_then(|done| {
-            if done.rows_affected() == 0 {
-                Err(Error::not_found())
-            } else {
-                Ok(())
-            }
-        })
+        .map_err(db_err)?;
+    if held.rows_affected() == 0 {
+        return Err(refused(tx, id).await);
+    }
+    Ok(())
+}
+
+/// Somebody who only sees a page is told so; for anyone else it is not there.
+async fn refused(tx: &mut Tx, id: Uuid) -> Error {
+    let seen: Result<Option<String>, _> = sqlx::query_scalar("SELECT app_page_access($1)")
+        .bind(id)
+        .fetch_one(&mut **tx)
+        .await;
+    match seen {
+        Ok(Some(_)) => Error::new(ErrorKind::Forbidden, "You can see this page, not change it."),
+        Ok(None) => Error::not_found(),
+        Err(e) => db_err(e),
+    }
 }
 
 fn words(field: &str, text: &str, most: usize) -> Result<String, Error> {
@@ -218,7 +251,7 @@ pub async fn create(tx: &mut Tx, req: &PageRequest) -> Result<Page, Error> {
         None => None,
         Some(id) => Some(start(id).ok_or_else(|| Error::field("start", "invalid"))?),
     };
-    let known: i64 = sqlx::query_scalar("SELECT count(*) FROM pages")
+    let known: i64 = sqlx::query_scalar("SELECT count(*) FROM pages WHERE user_id = app_user()")
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
@@ -227,7 +260,7 @@ pub async fn create(tx: &mut Tx, req: &PageRequest) -> Result<Page, Error> {
     }
     let id: Uuid = sqlx::query_scalar(
         "INSERT INTO pages (tenant_id, user_id, name, icon, colour, position)
-         VALUES (app_tenant(), app_user(), $1, $2, $3, (SELECT coalesce(max(position), 0) + 1 FROM pages))
+         VALUES (app_tenant(), app_user(), $1, $2, $3, (SELECT coalesce(max(position), 0) + 1 FROM pages WHERE user_id = app_user()))
          RETURNING id",
     )
     .bind(&name)
@@ -267,12 +300,16 @@ pub async fn update(tx: &mut Tx, id: Uuid, req: &PageRequest) -> Result<Page, Er
     if let Some(colour) = colour(req.colour.as_deref())? {
         set(tx, id, "colour", colour.as_deref()).await?;
     }
+    // Each person has their own pages in their own order.
+    if req.before.is_some() || req.last {
+        sharing::owned(tx, id).await?;
+    }
     let position: Option<f64> = match req.before {
         Some(before) if before != id => Some(
             sqlx::query_scalar(
                 "SELECT (b.position + coalesce((SELECT max(p.position) FROM pages p
-                                               WHERE p.position < b.position AND p.id <> $2), b.position - 2)) / 2
-                 FROM pages b WHERE b.id = $1",
+                                               WHERE p.user_id = app_user() AND p.position < b.position AND p.id <> $2), b.position - 2)) / 2
+                 FROM pages b WHERE b.id = $1 AND b.user_id = app_user()",
             )
             .bind(before)
             .bind(id)
@@ -282,7 +319,7 @@ pub async fn update(tx: &mut Tx, id: Uuid, req: &PageRequest) -> Result<Page, Er
             .ok_or_else(|| Error::field("before", "invalid"))?,
         ),
         _ if req.last => Some(
-            sqlx::query_scalar("SELECT coalesce(max(position), 0) + 1 FROM pages")
+            sqlx::query_scalar("SELECT coalesce(max(position), 0) + 1 FROM pages WHERE user_id = app_user()")
                 .fetch_one(&mut **tx)
                 .await
                 .map_err(db_err)?,
@@ -320,10 +357,10 @@ pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
         .await
         .map_err(db_err)?;
     if gone.rows_affected() == 0 {
-        Err(Error::not_found())
-    } else {
-        Ok(())
+        // Of somebody else: seen, never deleted.
+        return Err(refused(tx, id).await);
     }
+    Ok(())
 }
 
 type At = (i32, i32, i32, i32);
@@ -352,7 +389,7 @@ async fn put(
 ) -> Result<Uuid, Error> {
     sqlx::query_scalar(
         "INSERT INTO page_tiles (page_id, tenant_id, user_id, kind, title, colour, config, x, y, w, h)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id",
+         SELECT p.id, p.tenant_id, p.user_id, $2, $3, $4, $5, $6, $7, $8, $9 FROM pages p WHERE p.id = $1 RETURNING id",
     )
     .bind(page)
     .bind(kind)

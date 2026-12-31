@@ -258,7 +258,19 @@
       "quiet": "Er is nog niets verstaan. Spreek wat dichter bij de microfoon of start opnieuw.",
       "again": "Opnieuw starten",
       "againInfo": "Deze knop sluit de microfoon en opent deze nog een keer. Wat al verstaan is, blijft behouden.",
-      "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen."
+      "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen.",
+      "device": "De dicteerfunctie van dit apparaat reageert niet. Het is een fout van iPhones en iPads sinds iOS 27. Sluit Bragnan volledig af en open het opnieuw, of gebruik de microfoon van het toetsenbord. Een beheerder kan ook de spraakdienst installeren in Beheer, Server: Bragnan luistert dan zelf.",
+      "server": "Dicteren met Bragnan",
+      "serverInfo": "Deze server luistert in plaats van je browser, totdat je de pagina sluit. Wat je zegt verlaat hem niet.",
+      "installInfo": "Opent Beheer, Server. Met de spraakdienst wordt wat iedereen dicteert op deze server verstaan, en de fout van de iPhone maakt niet meer uit.",
+      "kept": "Wat je hebt gezegd, blijft op deze pagina staan: je hoeft het niet opnieuw te zeggen.",
+      "keptDevice": "Wat je hebt gezegd, blijft op dit apparaat staan, ook als je Bragnan sluit.",
+      "waits": "Iets wat je hebt gedicteerd, is nog niet opgeschreven.",
+      "retryInfo": "Verstuurt je opname opnieuw, vanaf het punt waar het is gestopt.",
+      "leave": "Opname verwijderen",
+      "leaveInfo": "Verwijdert wat je zojuist hebt gezegd. Dit kan niet ongedaan worden gemaakt.",
+      "leaveWords": "Alleen deze woorden behouden",
+      "leaveWordsInfo": "Zet de woorden hierboven in je bericht en verwijdert de rest van de opname."
     },
     "more": "Model, diepgaand onderzoek, budget…",
     "model": "Kies een model",
@@ -446,7 +458,8 @@
       "home": "Startscherm",
       "offered": "Functies",
       "overview": "Overzicht",
-      "directory": "Bedrijvengids"
+      "directory": "Bedrijvengids",
+      "terminal": "Terminal"
     },
     "appearance": "Weergave",
     "theme": "Thema",
@@ -2288,6 +2301,11 @@
       "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
       "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op.",
       "cannot_move": "Deze e-maildienst heeft geen veilige manier om een e-mail te verplaatsen. Er is niets verplaatst.",
+      "nothing": "Hier kan niets aan bezoekers worden getoond.",
+      "of_a_space": "Deze pagina wordt gedeeld met een hele ruimte: hij blijft op de lijst van iedereen daar.",
+      "with_password": "Een pagina met een wachtwoord kan niet door zoekmachines worden vermeld.",
+      "domain_taken": "Een andere pagina staat al op dit domein.",
+      "for_pages": "Dit domein is gereserveerd voor een pagina: stop daar eerst mee.",
       "in_trash": "Dit bevindt zich in de prullenbak. Zet het eerst terug.",
       "not_in_trash": "Alleen wat in de prullenbak zit, kan definitief worden verwijderd. Verplaats het eerst naar de prullenbak."
     },
@@ -4879,9 +4897,9 @@
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
         "domain_failing": "Probleem met een domein",
+        "domain_former": "Oud adres nog in gebruik",
         "setting_request": "Instelling gevraagd",
-        "setting_settled": "Jouw verzoek voor een instelling",
-        "domain_former": "Oud adres nog in gebruik"
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",
@@ -4915,6 +4933,9 @@
       },
       "call": {
         "over": "Oproep voorbij"
+      },
+      "page": {
+        "shared": "Een pagina die met je is gedeeld"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -10428,6 +10449,7 @@
     "conversation": "Het gesprek gaande houden",
     "conversationHint": "Nadat een antwoord is voorgelezen, gaat de microfoon weer open en wordt wat je zegt verzonden. Zeg niets om te stoppen.",
     "privacy": "Opnames worden niet bewaard: ze worden omgezet in tekst en verwijderd. Je kunt de microfoontoegang op elk moment intrekken in de site-instellingen van je browser.",
+    "privacyWaits": "Een opname die niet naar tekst kon worden omgezet, blijft maximaal een week op dit apparaat staan, tot je de opname opnieuw probeert om te zetten of verwijdert.",
     "try": "Opslaan en proberen",
     "sample": "Hallo! Zo zal ik klinken wanneer ik mijn antwoorden aan je voorlees.",
     "local": {
@@ -10477,7 +10499,8 @@
     },
     "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
     "manageModels": "Spraakmodellen van deze server",
-    "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt."
+    "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt.",
+    "systemFalters": "Op dit apparaat luistert deze server in plaats van de browser: sinds iOS 27 stopt de dicteerfunctie van iPhones en iPads na de eerste keer met reageren."
   },
   "wake": {
     "title": "Bragnan wakker maken met je stem",
@@ -11411,6 +11434,7 @@
       "title": "Optionele onderdelen",
       "onPlatform": "{platform} voert deze services uit. Het in- of uitschakelen van een service implementeert Bragnan opnieuw daar.",
       "machine": "Deze server heeft {memory} aan geheugen, {free} nu vrij, en {disk} vrij op de schijf.",
+      "engine": "Bragnan draait {engine, select, none {zonder containers, als diensten van deze machine} podman {in containers, met Podman} other {in containers, met Docker}}.",
       "needs": "Gebruikt tot {need} aan geheugen.",
       "memory": "Het gebruikt tot {need} aan geheugen; {free} is nu vrij.",
       "short": "Dat is meer dan er vrij is: de server kan traag worden of andere services stoppen.",
@@ -12575,6 +12599,9 @@
       "admin_domains_verify": "Een domein geverifieerd",
       "admin_domains_mail": "Een domein voor e-mail gekozen",
       "admin_domains_main": "Het hoofddomein gewijzigd",
+      "admin_domains_pages": "Gewijzigd of een domein voor pagina's wordt behouden",
+      "admin_terminal_open": "Een terminal van de server geopend",
+      "admin_terminal_close": "Een terminal van de server gesloten",
       "admin_domains_settled": "De wijziging van het hoofddomein als afgerond gemarkeerd",
       "admin_domains_platform": "Een domein op het hostingplatform geplaatst",
       "admin_domains_remove": "Een domein verwijderd",
@@ -13120,6 +13147,14 @@
         "confirm": "Alles is gewijzigd",
         "done": "Genoteerd. Het oude domein werkt nog steeds."
       }
+    },
+    "forPages": {
+      "badge": "Voor een pagina",
+      "free": "Gereserveerd voor een pagina: iemand van deze Bragnan kan er een plaatsen. Tot dan stuurt het bezoekers door naar het hoofddomein.",
+      "there": "Iemand van deze Bragnan heeft er een pagina geplaatst: bezoekers van dit domein zien die.",
+      "keep": "Reserveren voor een pagina",
+      "stop": "Reservering voor een pagina stoppen",
+      "off": "Pagina's op het web zijn uitgeschakeld in Beheer, Functies."
     }
   },
   "github": {
@@ -13931,7 +13966,7 @@
       "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
-      "change_page": "Maakt een pagina, geeft die een andere naam, symbool of kleur, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je daarom vraagt. Een notitie of een vastgezet antwoord dat het verwijdert, is definitief weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet kunt openen.",
+      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je eigen foto's of een kant-en-klare foto erachter of haalt deze weg, en voegt widgets toe, wijzigt of verwijdert ze, wanneer je erom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet zou kunnen openen.",
       "find_things": "Plak het adres van iets in Bragnan, of geef de naam: een kluisitem, een bestand, een taak, een tabel, een pagina, een automatisering, een vaardigheid, een app. Bragnan leest wat voor soort ding het is, de naam, een paar feiten zoals de status of de grootte, en wat er gebruik van maakt. Het leest nooit het wachtwoord of de sleutel van een kluisitem, en het ziet alleen wat je zelf kunt openen. Het verandert niets.",
       "delete_things": "Verwijdert wat je vraagt, één ding of meerdere tegelijk: kluisitems, automatiseringen, tabellen of hun kolommen, pagina's, mensen, vaardigheden, pakketten en apps, definitief. Bestanden en mappen gaan naar de prullenbak, waar je ze kunt terugzetten. Je ziet eerst de naam van elk ding en wat er gebruik van maakt, en je antwoordt elke keer; voor een kluisitem antwoordt geen enkele instelling voor je. Als een van hen niet kan worden verwijderd, wordt geen enkele verwijderd. Wat een app bewaart, blijft, voor het geval je die opnieuw installeert. Een item dat uit je wachtwoordbeheerder komt, of dat iemand met je heeft gedeeld, wordt nooit verwijderd.",
       "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen."
@@ -15356,6 +15391,18 @@
         "about": "Mensen kunnen Bragnan vragen om zijn antwoord punt voor punt te toetsen aan wat ze hebben gevraagd, en het te corrigeren voordat ze het zien. Het stelt dit zelf voor wanneer een verzoek veel voorwaarden heeft. Elke controle gebruikt het model opnieuw, maximaal {$answerCorrections} correcties.",
         "value_on": "Aan: mensen kiezen het voor een verzoek",
         "value_off": "Uit: het kan niet worden gekozen"
+      },
+      "feature_public_pages": {
+        "name": "Een pagina op het web zetten",
+        "about": "Een pagina die iemand heeft ingericht krijgt een adres dat iedereen zonder account kan openen, achter een wachtwoord als de eigenaar dat wil, en tot de dag die zij kiezen. Bezoekers zien de woorden, tabellen, afbeeldingen, klokken en links erop, nooit wat de persoon heeft, zoals e-mails of taken. Het vereist een rol die via een link mag delen. Een pagina tonen aan mensen van deze Bragnan vereist dit niet.",
+        "value_on": "Aan: mensen wier rol het toestaat kunnen hun pagina's op het web zetten",
+        "value_off": "Uit: geen enkele pagina wordt op het web gezet, en de al gegeven adressen openen niets"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal van de server",
+        "about": "Beheerders openen een terminal van deze server bij Beheer, op een computer of een telefoon, om iets te repareren zonder Bragnan te verlaten. Iemand staat het één keer toe op de server zelf, daarna vraagt elke terminal om een code uit de authenticator-app van de gebruiker. De assistent van Bragnan heeft er nooit toegang toe.",
+        "value_on": "Aan: beheerders van de server mogen er een openen",
+        "value_off": "Uit: niemand kan er een openen"
       }
     },
     "amounts": {
@@ -15799,7 +15846,8 @@
       "not_offered": "De code sandbox van deze server biedt het nog niet aan.",
       "server": "Wie deze server beheert, beslist erover.",
       "role": "Je rol staat niet toe dat je het wijzigt.",
-      "in_use": "Iets gebruikt het nu en zou stoppen met werken. Verwijder het eerst op het eigen scherm en zet dit daarna uit."
+      "in_use": "Iets gebruikt het nu en zou stoppen met werken. Verwijder het eerst op het eigen scherm en zet dit daarna uit.",
+      "no_manager": "Hiervoor is de manager nodig, die deze server nog niet heeft: Beheer, Server vertelt hoe je die toevoegt."
     },
     "voice": {
       "name": "Spraak op deze server",
@@ -17017,6 +17065,31 @@
       "title": "“{name}” van deze pagina verwijderen?",
       "what": "Een notitie of een vastgezet antwoord wordt voorgoed verwijderd. Wat ergens anders in Bragnan vandaan komt, blijft daar.",
       "do": "Verwijderen"
+    },
+    "pageShare": {
+      "title": "Deze pagina niet meer delen met {name}?",
+      "what": "Hij verdwijnt onmiddellijk van hun lijst. Je kunt hem later weer met hen delen.",
+      "do": "Delen stoppen"
+    },
+    "pageLeave": {
+      "title": "“{name}” van je lijst halen?",
+      "what": "Je ziet deze pagina niet meer. {owner} kan hem weer met je delen.",
+      "do": "Van de lijst halen"
+    },
+    "publicPage": {
+      "title": "“{name}” van het web halen?",
+      "what": "Het adres werkt voor niemand meer. Als je de pagina weer op het web zet, krijgt hij een ander adres.",
+      "do": "Van het web halen"
+    },
+    "domainPages": {
+      "title": "De pagina van {name} halen?",
+      "what": "De pagina blijft op het web op zijn andere adres, en dit domein stuurt zijn bezoekers weer door naar het hoofddomein. Links die mensen naar dit domein kregen, openen de pagina niet meer.",
+      "do": "Van dit domein halen"
+    },
+    "serverTerminal": {
+      "title": "De terminal sluiten?",
+      "what": "Een opdracht die er nog draait, wordt gestopt en wat op het scherm staat, wordt niet bewaard.",
+      "do": "Sluiten"
     }
   },
   "brief": {
@@ -17313,7 +17386,9 @@
       "platform": "Vraagt het platform dat Bragnan draait om ook op dit adres te antwoorden, met zijn certificaat.",
       "mail": "E-mailadressen kunnen dan eindigen op dit domein. Het volgende scherm toont wat je daarvoor moet toevoegen.",
       "main": "Dit domein wordt het adres van deze Bragnan, het adres in zijn links en e-mails. Wat er verandert, wordt eerst getoond.",
-      "settled": "Bergt deze lijst op zodra de services en mensen het nieuwe adres hebben. Hij komt vanzelf terug als iets nog het oude gebruikt."
+      "settled": "Bergt deze lijst op zodra de services en mensen het nieuwe adres hebben. Hij komt vanzelf terug als iets nog het oude gebruikt.",
+      "pages": "Iedereen hier die een pagina op het web mag zetten, kan dit domein dan voor een pagina kiezen. Het opent de pagina in plaats van bezoekers door te sturen naar het hoofddomein.",
+      "pagesStop": "Dit domein stuurt zijn bezoekers weer door naar het hoofddomein."
     },
     "storage": {
       "test": "Schrijft, leest en verwijdert daar een klein bestand, om te zien of alles werkt.",
@@ -17430,10 +17505,21 @@
       "add": "Zet je agenda, een tabel, een notitie, een app en meer op deze pagina. Wat het toont, blijft op zijn eigen plek.",
       "upload": "De afbeelding gaat naar je bestanden en dan op deze pagina.",
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
-      "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
+      "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan.",
+      "share": "Toont deze pagina aan mensen die je kiest, of aan iedereen op het web. Er verandert niets tot je bevestigt.",
+      "invite": "Opent Mensen, waar je een gedeelde ruimte maakt en iemand daarvoor uitnodigt.",
+      "put": "Iedereen die het adres heeft, ziet de hier vermelde widgets. Je kunt de pagina op elk moment van het web halen.",
+      "update": "Bezoekers zien de pagina zoals hij nu is, op hetzelfde adres.",
+      "keep": "Bewaart deze keuzes. Het adres blijft hetzelfde."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
+    "serverTerminal": {
+      "again": "Vraagt de server opnieuw of de opdracht daar is uitgevoerd.",
+      "open": "Start een sessie op de server, met alles wat de eigenaar van de Bragnan-map daar mag doen. Elke beheerder van de server wordt op de hoogte gebracht.",
+      "close": "Beëindigt de sessie. Een opdracht die er nog in draait, wordt gestopt.",
+      "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait."
+    },
     "filesPaste": "Plaats hier wat je hebt geknipt of gekopieerd. Wat je hebt geknipt, verdwijnt uit de map waar het in stond; wat je hebt gekopieerd, blijft daar ook staan."
   },
   "asGoal": {
@@ -17587,7 +17673,7 @@
       "last": "Laatste kaarten"
     },
     "form": {
-      "edit": "Naam en kleur",
+      "edit": "Naam en uiterlijk",
       "name": "Naam",
       "icon": "Symbool",
       "iconUsual": "Het gebruikelijke",
@@ -17714,6 +17800,14 @@
       "unknown": {
         "name": "Iets nieuwers",
         "about": "Deze Bragnan toont het zodra je app up-to-date is."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, geheugen en schijf van de server, en wat aandacht nodig heeft. Voor wie deze Bragnan draait."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Typ opdrachten op de server. Voor wie deze Bragnan draait, met elke keer een code."
       }
     },
     "tile": {
@@ -17772,7 +17866,8 @@
       "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
       "imageChoose": "Kies een afbeelding",
       "imageNone": "Geen afbeelding gevonden.",
-      "imageUpload": "Een afbeelding uploaden"
+      "imageUpload": "Een afbeelding uploaden",
+      "someRows": "{shown} van {total} rijen."
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -17901,6 +17996,125 @@
       "doAbout": "Je ziet hem wanneer je naar Bragnan komt. Het startscherm blijft één tik verwijderd.",
       "undo": "Het startscherm als eerste openen",
       "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
+    },
+    "emptySeen": "Hier is nog niets.",
+    "share": {
+      "open": "Delen",
+      "menu": "Delen…",
+      "title": "“{name}” delen",
+      "where": "Met wie",
+      "people": "Met mensen",
+      "web": "Op het web",
+      "webAbout": "Iedereen die het adres heeft, opent deze pagina, zonder account.",
+      "shared": "Gedeeld",
+      "sharedAbout": "Mensen of ruimtes die je koos, zien deze pagina ook.",
+      "intro": "Ze vinden deze pagina naast hun eigen pagina's. Een widget zoals “Taken” of “E-mail” toont elke persoon wat van hen is, nooit wat van jou is. Een tabel, een app of een afbeelding wordt getoond aan wie die mag openen.",
+      "with": "Persoon of ruimte",
+      "withWho": "Kies wie",
+      "spaces": "Gedeelde ruimtes",
+      "persons": "Mensen",
+      "whole": "Iedereen in deze ruimte",
+      "right": "Wat zij kunnen doen",
+      "rightOf": "Wat {name} kan doen",
+      "rights": {
+        "see": {
+          "name": "Bekijken",
+          "about": "Zij bekijken de pagina en gebruiken de widgets."
+        },
+        "change": {
+          "name": "Wijzigen",
+          "about": "Zij voegen ook widgets toe, verplaatsen en verwijderen ze."
+        }
+      },
+      "needsWho": "Kies eerst wie.",
+      "alone": "Nog niemand om mee te delen",
+      "aloneBody": "Een pagina wordt gedeeld met de mensen van je gedeelde ruimtes. Maak eerst een ruimte en nodig daar iemand voor uit.",
+      "invite": "Iemand uitnodigen",
+      "stop": "Stoppen met delen met {name}",
+      "by": "Door {name}",
+      "seeing": "Gedeeld door {name}. Je kunt de pagina bekijken, maar niet wijzigen.",
+      "changing": "Gedeeld door {name}. Je kunt de pagina wijzigen.",
+      "leave": "Van mijn lijst halen"
+    },
+    "public": {
+      "intro": "De pagina krijgt een adres. Iedereen die het heeft, opent de pagina, zonder account. Je kunt de pagina op elk moment weghalen, hier of in Mijn Bragnan, Apparaten.",
+      "off": "Een beheerder heeft pagina's op het web uitgeschakeld. Je kunt deze alleen weghalen.",
+      "seen": "Bezoekers zien",
+      "kept": "Blijft verborgen",
+      "keptAbout": "Deze tonen wat van jou is, of handelen in jouw naam: ze verlaten je account nooit.",
+      "nothing": "Geen enkele widget van deze pagina kan aan bezoekers worden getoond. Voeg eerst een notitie, een tabel, een afbeelding of snelkoppelingen toe.",
+      "follows": "Mijn wijzigingen volgen",
+      "followsHint": "Bezoekers zien elke wijziging van de pagina kort nadat je die maakt. Uit: zij zien de pagina zoals die nu is, totdat je hun de nieuwe toont.",
+      "listed": "Door zoekmachines laten vermelden",
+      "listedHint": "De pagina kan dan verschijnen in de resultaten van Google en anderen.",
+      "listedLocked": "Een pagina met een wachtwoord kan niet worden vermeld.",
+      "ends": "Laatste dag op het web",
+      "endsHint": "Het adres opent daarna niets meer. Zonder dag blijft de pagina staan totdat je die weghaalt.",
+      "until": "tot {day}",
+      "outdatedBody": "Je hebt de pagina sindsdien gewijzigd. Bezoekers zien nog steeds die van {day}.",
+      "update": "De nieuwe versie tonen",
+      "noWeather": "Het weer kan nu niet worden gelezen.",
+      "mine": "Mijn pagina's op het web",
+      "noEnd": "Zonder laatste dag",
+      "domain": "Adres",
+      "domainHint": "Met een eigen domein opent de pagina daar zonder iets erachter. Een domeinwijziging kan een minuut duren.",
+      "ordinary": "Op het domein van Bragnan",
+      "ordinaryHint": "Een adres dat eindigt met de naam van de pagina.",
+      "domainTaken": "Daar staat een andere pagina.",
+      "domainLost": "Dit domein leidt niet langer naar Bragnan. Totdat het dat doet, geef mensen dit adres.",
+      "domainNone": "Om een pagina een eigen domein te geven, houdt een beheerder er een voor pagina's bij in Beheer, Domeinen.",
+      "domainOpen": "Domeinen openen",
+      "behind": "De afbeelding achter de pagina"
+    },
+    "behind": {
+      "title": "Afbeelding achter de pagina",
+      "about": "Een van je bestanden, of een nieuw bestand. Wie de pagina ziet, ziet de afbeelding, maar krijgt het bestand niet.",
+      "ready": "Klaar voor gebruik",
+      "readyAbout": "Gratis foto's die bij Bragnan worden geleverd.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Zee",
+        "mountains": "Bergen",
+        "forest": "Bos",
+        "ferns": "Varens",
+        "tulips": "Tulpen",
+        "desert": "Woestijn",
+        "balloon": "Luchtballon",
+        "stars": "Sterren",
+        "aurora": "Noorderlicht",
+        "city": "Stad bij nacht",
+        "lights": "Lichtjes",
+        "facade": "Kleurrijke muur",
+        "wood": "Hout",
+        "coffee": "Koffie"
+      },
+      "own": "Een van je eigen foto's",
+      "fit": "Hoe het wordt geplaatst",
+      "fits": {
+        "fill": "Vult",
+        "whole": "Volledig",
+        "repeat": "Herhaald"
+      },
+      "veil": "Hoeveel het vervaagt",
+      "veilAbout": "Hoe meer het vervaagt, hoe rustiger de pagina.",
+      "veils": {
+        "light": "Een beetje",
+        "medium": "Gemiddeld",
+        "strong": "Veel"
+      },
+      "blurred": "Vervaagd",
+      "off": "De afbeelding weghalen",
+      "gone": "De afbeelding van deze pagina wordt niet meer getoond, omdat het bestand is verwijderd. Als het bestand nog in de prullenbak zit, zet het dan terug, of kies een andere afbeelding.",
+      "another": "Een andere afbeelding kiezen"
+    },
+    "server": {
+      "notYours": "Alleen wie deze Bragnan draait, ziet dit.",
+      "good": "Alles wat gecontroleerd is, werkt.",
+      "care": "{count, plural, one {# ding om naar te kijken} other {# dingen om naar te kijken}}"
+    },
+    "terminal": {
+      "off": "De terminal is uitgeschakeld in Beheer, Functies.",
+      "notYours": "Alleen wie deze Bragnan draait, kan een terminal openen."
     }
   },
   "signInProtection": {
@@ -17920,5 +18134,53 @@
     "openMembers": "Leden openen",
     "troubleKey": "{service} kent de geheime sleutel niet meer. Bragnans eigen controle vervangt die intussen: geef hierboven een nieuwe sleutel op.",
     "troubleSilent": "{service} antwoordt niet. Bragnans eigen controle vervangt die tot de dienst weer terug is."
+  },
+  "serverTerminal": {
+    "title": "Terminal van de server",
+    "intro": "Opdrachten die je hier typt, worden op de server zelf uitgevoerd, buiten Bragnan. De assistent kan deze terminal niet openen, erin typen of hem lezen.",
+    "off": "De terminal is uitgeschakeld. Een beheerder schakelt hem in bij Functies.",
+    "no_manager": "De terminal wordt geopend door de manager, die deze server niet heeft. Om die toe te voegen, voer je deze opdracht op de server uit:",
+    "silent": "De manager antwoordt niet, of komt uit een oudere versie van Bragnan. Deze opdracht op de server vertelt wat er draait:",
+    "rootless": "De container-engine van deze server draait zonder beheerdersrechten en heeft dus geen toegang tot de server zelf. Vanaf hier kan geen terminal worden geopend.",
+    "allow": {
+      "title": "Sta het één keer toe, op de server",
+      "why": "Een terminal kan alles op de server doen. Daarom kan Bragnan hem niet zelf toestaan, zelfs niet als iemand het account van een beheerder heeft overgenomen: er is één opdracht nodig, getypt op de server door iemand die er al toegang toe heeft.",
+      "run": "Maak verbinding met de server zoals je gewoonlijk doet en voer deze opdracht uit:",
+      "scan": "Er verschijnt een QR-code. Scan die met een authenticator-app (Google Authenticator, Aegis, 1Password…). De app geeft dan elke 30 seconden een nieuwe code.",
+      "again": "Ik heb het uitgevoerd",
+      "notYet": "De server heeft het nog niet toegestaan."
+    },
+    "code": "Code uit je authenticator-app",
+    "codeAbout": "De regel van deze server in de app, niet die waarmee je bij Bragnan aanmeldt.",
+    "wrong": "Deze code is niet de juiste, of is al gebruikt. Wacht op de volgende.",
+    "wait": "Te veel verkeerde codes. Je kunt het opnieuw proberen over {minutes, plural, one {# minuut} other {# minuten}}.",
+    "waitLater": "Te veel verkeerde codes. Probeer het later opnieuw.",
+    "tooMany": "Er zijn al {$terminalsAtOnce} terminals geopend op deze server. Sluit er eerst een.",
+    "open": "Een terminal openen",
+    "rules": "Hij sluit vanzelf na {$terminalIdleMinutes} minuten zonder typen, {$terminalUnseenSeconds} seconden nadat je dit scherm verlaat, en na maximaal {$terminalLongestHours} uur. Elke beheerder van de server krijgt te horen dat de terminal is geopend, en het auditlogboek houdt bij wanneer en door wie, nooit wat er is getypt.",
+    "screen": "Terminal van de server",
+    "close": "Sluiten",
+    "larger": "Vergroten",
+    "smaller": "Verkleinen",
+    "notSent": "Wat je zojuist hebt getypt, heeft de server niet bereikt. Kijk naar het scherm voordat je het opnieuw typt.",
+    "keys": {
+      "label": "Toetsen die een telefoon niet heeft",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Omhoog",
+      "down": "Omlaag",
+      "left": "Links",
+      "right": "Rechts"
+    },
+    "ended": {
+      "left": "De sessie op de server is voorbij.",
+      "closed": "De terminal is gesloten.",
+      "idle": "De terminal is vanzelf gesloten: er is {$terminalIdleMinutes} minuten niets getypt.",
+      "unseen": "De terminal is vanzelf gesloten: er keek niemand meer naar.",
+      "too_long": "De terminal is vanzelf gesloten: hij was {$terminalLongestHours} uur geopend.",
+      "stopped": "De manager van deze server is gestopt of bijgewerkt en heeft de terminal gesloten."
+    },
+    "again": "Nog een terminal openen"
   }
 }

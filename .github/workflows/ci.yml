@@ -88,7 +88,7 @@ jobs:
         with:
           fetch-depth: 0 # the release tooling test writes notes from the history
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
@@ -141,7 +141,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       # One cache for both parts, which compile the same dependencies; the first one saves it.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -216,7 +216,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: local-embeddings
@@ -260,7 +260,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml (with the wasm32 target)
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: |
@@ -385,7 +385,7 @@ jobs:
         part: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install
+      - run: sh .github/scripts/toolchain.sh
       # The screenshots workflow builds the same servers and reads this cache (same key, and the
       # same CARGO_* variables, which are part of it).
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -504,10 +504,11 @@ jobs:
       - name: What Discord is told of a version
         run: node --test .github/scripts/announce-discord.test.mjs
 
-  install:
+  # Made once for the two jobs that install them: most of their time when a dependency changed.
+  install-images:
     needs: changes
     if: needs.changes.outputs.install == 'true'
-    name: Installer and platform templates
+    name: Images for the installer's tests
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -547,6 +548,28 @@ jobs:
           tags: bragnan-manager:dev
           build-args: UPDATES_OF=${{ env.TODAY }}
           cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:manager-amd64
+      # With this shell, what fails before the pipe fails the step.
+      - shell: bash
+        run: docker save bragnan-server:dev bragnan-web:dev bragnan-manager:dev | zstd -T0 -3 -o "$RUNNER_TEMP/images.tar.zst"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-images
+          path: ${{ runner.temp }}/images.tar.zst
+          compression-level: 0
+          retention-days: 1
+
+  install:
+    needs: [changes, install-images]
+    if: needs.changes.outputs.install == 'true'
+    name: Installer and platform templates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: installer-images, path: "${{ runner.temp }}" }
+      - shell: bash
+        run: zstd -dc "$RUNNER_TEMP/images.tar.zst" | docker load && rm "$RUNNER_TEMP/images.tar.zst"
       - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
       - run: scripts/test-install.sh
       # The same test on the runner's own Podman, as root as an installation is (ADR-0261).
@@ -562,6 +585,29 @@ jobs:
         env:
           BUILDX_BUILDER: default
         run: make docker-build-aio && scripts/test-aio.sh
+
+  install-native:
+    needs: [changes, install-images]
+    if: needs.changes.outputs.install == 'true'
+    name: Installer without containers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: installer-images, path: "${{ runner.temp }}" }
+      - shell: bash
+        run: zstd -dc "$RUNNER_TEMP/images.tar.zst" | docker load && rm "$RUNNER_TEMP/images.tar.zst"
+      - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
+      - name: The images on Podman, for the parts that stay in containers
+        run: |
+          for image in server web manager; do docker save "bragnan-$image:dev" | sudo podman load -q; done
+      - name: The all-in-one image, which holds what is installed
+        run: make docker-build-aio
+      - name: The installer without containers (ADR-0262)
+        run: |
+          scripts/native-archive.sh bragnan:dev bragnan-manager:dev "$RUNNER_TEMP/bragnan-native.tar.gz"
+          sudo ENGINE=none FOLDER="$RUNNER_TEMP/bragnan-native.tar.gz" scripts/test-install.sh
 
   # Code, comments and documentation are written in English (cspell.json).
   # The programs that train a model on a table and a robot in a simulation (ADR-0114), with the versions of
@@ -637,7 +683,9 @@ jobs:
         e2e,
         images,
         shell,
+        install-images,
         install,
+        install-native,
         training,
         kits,
         spelling,
