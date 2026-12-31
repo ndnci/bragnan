@@ -4842,9 +4842,9 @@
         "feature_request": "요청된 기능",
         "feature_settled": "기능 요청",
         "domain_failing": "도메인 문제",
+        "domain_former": "아직 사용 중인 이전 주소",
         "setting_request": "설정 요청",
-        "setting_settled": "설정 요청 처리됨",
-        "domain_former": "아직 사용 중인 이전 주소"
+        "setting_settled": "설정 요청 처리됨"
       },
       "apps": {
         "request": "요청된 앱 또는 스킬",

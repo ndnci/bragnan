@@ -4842,9 +4842,9 @@
         "feature_request": "Özellik talebi",
         "feature_settled": "Özellik talebiniz",
         "domain_failing": "Alan adı sorunu",
+        "domain_former": "Eski adres hâlâ kullanılıyor",
         "setting_request": "Ayar istendi",
-        "setting_settled": "Ayar talebiniz",
-        "domain_former": "Eski adres hâlâ kullanılıyor"
+        "setting_settled": "Ayar talebiniz"
       },
       "apps": {
         "request": "Uygulama veya beceri talebi",
@@ -17769,7 +17769,7 @@
       "leave": "Listemden çıkarın"
     },
     "public": {
-      "intro": "Sayfa bir adres alır. Adresi olan herkes, hesap olmadan sayfayı açar. İstediğiniz zaman buradan veya My Bragnan, Cihazlar bölümünden kaldırabilirsiniz.",
+      "intro": "Sayfa bir adres alır. Adresi olan herkes, hesap olmadan sayfayı açar. İstediğiniz zaman buradan veya Bragnan’ım, Cihazlar bölümünden kaldırabilirsiniz.",
       "off": "Bir yönetici web'deki sayfaları kapatmış. Yalnızca bu sayfayı kaldırabilirsiniz.",
       "seen": "Ziyaretçiler görür",
       "kept": "Dışarıda kalır",

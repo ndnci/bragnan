@@ -4842,9 +4842,9 @@
         "feature_request": "Funksjon etterspurt",
         "feature_settled": "Din forespørsel om en funksjon",
         "domain_failing": "Problem med et domene",
+        "domain_former": "Gammel adresse brukes fortsatt",
         "setting_request": "Innstilling forespurt",
-        "setting_settled": "Din forespørsel om en innstilling",
-        "domain_former": "Gammel adresse brukes fortsatt"
+        "setting_settled": "Din forespørsel om en innstilling"
       },
       "apps": {
         "request": "App eller ferdighet etterspurt",

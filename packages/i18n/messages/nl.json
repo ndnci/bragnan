@@ -4842,9 +4842,9 @@
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
         "domain_failing": "Probleem met een domein",
+        "domain_former": "Oud adres nog in gebruik",
         "setting_request": "Instelling gevraagd",
-        "setting_settled": "Jouw verzoek voor een instelling",
-        "domain_former": "Oud adres nog in gebruik"
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",

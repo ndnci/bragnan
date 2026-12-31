@@ -4842,9 +4842,9 @@
         "feature_request": "Ominaisuutta pyydetty",
         "feature_settled": "Pyyntösi ominaisuudesta",
         "domain_failing": "Ongelma verkkotunnuksen kanssa",
+        "domain_former": "Vanha osoite yhä käytössä",
         "setting_request": "Asetuksen pyyntö",
-        "setting_settled": "Pyyntösi asetuksesta",
-        "domain_former": "Vanha osoite yhä käytössä"
+        "setting_settled": "Pyyntösi asetuksesta"
       },
       "apps": {
         "request": "Sovellusta tai taitoa pyydetty",

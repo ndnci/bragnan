@@ -4842,9 +4842,9 @@
         "feature_request": "Gewünschte Funktion",
         "feature_settled": "Deine Anfrage für eine Funktion",
         "domain_failing": "Problem mit einer Domain",
+        "domain_former": "Alte Adresse wird noch verwendet",
         "setting_request": "Einstellung angefragt",
-        "setting_settled": "Deine Anfrage für eine Einstellung",
-        "domain_former": "Alte Adresse wird noch verwendet"
+        "setting_settled": "Deine Anfrage für eine Einstellung"
       },
       "apps": {
         "request": "Gewünschte App oder Skill",

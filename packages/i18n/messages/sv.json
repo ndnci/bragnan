@@ -4842,9 +4842,9 @@
         "feature_request": "Funktion efterfrågad",
         "feature_settled": "Din förfrågan om en funktion",
         "domain_failing": "Problem med en domän",
+        "domain_former": "Gammal adress används fortfarande",
         "setting_request": "Inställning efterfrågad",
-        "setting_settled": "Din förfrågan om en inställning",
-        "domain_former": "Gammal adress används fortfarande"
+        "setting_settled": "Din förfrågan om en inställning"
       },
       "apps": {
         "request": "App eller färdighet efterfrågad",

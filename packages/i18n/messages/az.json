@@ -4842,9 +4842,9 @@
         "feature_request": "İstənilən xüsusiyyət",
         "feature_settled": "Xüsusiyyət üçün sorğunuz",
         "domain_failing": "Domenlə bağlı problem",
+        "domain_former": "Köhnə ünvan hələ də istifadə olunur",
         "setting_request": "Parametr sorğusu",
-        "setting_settled": "Parametr üçün sorğunuz",
-        "domain_former": "Köhnə ünvan hələ də istifadə olunur"
+        "setting_settled": "Parametr üçün sorğunuz"
       },
       "apps": {
         "request": "İstənilən tətbiq və ya bacarıq",

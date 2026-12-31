@@ -4842,9 +4842,9 @@
         "feature_request": "Funzionalità richiesta",
         "feature_settled": "La tua richiesta di funzionalità",
         "domain_failing": "Problema con un dominio",
+        "domain_former": "Vecchio indirizzo ancora in uso",
         "setting_request": "Richiesta di impostazione",
-        "setting_settled": "La tua richiesta per un'impostazione",
-        "domain_former": "Vecchio indirizzo ancora in uso"
+        "setting_settled": "La tua richiesta per un'impostazione"
       },
       "apps": {
         "request": "App o skill richiesta",
@@ -17769,7 +17769,7 @@
       "leave": "Togli dalla mia lista"
     },
     "public": {
-      "intro": "La pagina ottiene un indirizzo. Chiunque lo abbia apre la pagina, senza un account. Puoi rimuoverla in qualsiasi momento, qui o in My Bragnan, Dispositivi.",
+      "intro": "La pagina ottiene un indirizzo. Chiunque lo abbia apre la pagina, senza un account. Puoi rimuoverla in qualsiasi momento, qui o in Il mio Bragnan, Dispositivi.",
       "off": "Un amministratore ha disattivato le pagine sul web. Puoi solo rimuovere questa.",
       "seen": "I visitatori vedono",
       "kept": "Resta fuori",

@@ -4842,9 +4842,9 @@
         "feature_request": "Funcionalidade pedida",
         "feature_settled": "O seu pedido de funcionalidade",
         "domain_failing": "Problema com um domínio",
+        "domain_former": "Endereço antigo ainda usado",
         "setting_request": "Configuração solicitada",
-        "setting_settled": "O seu pedido de configuração",
-        "domain_former": "Endereço antigo ainda usado"
+        "setting_settled": "O seu pedido de configuração"
       },
       "apps": {
         "request": "Aplicação ou competência pedida",

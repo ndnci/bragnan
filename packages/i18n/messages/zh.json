@@ -4842,9 +4842,9 @@
         "feature_request": "功能请求",
         "feature_settled": "您的功能请求",
         "domain_failing": "域名问题",
+        "domain_former": "仍在使用的旧地址",
         "setting_request": "请求的设置",
-        "setting_settled": "您对设置的请求",
-        "domain_former": "仍在使用的旧地址"
+        "setting_settled": "您对设置的请求"
       },
       "apps": {
         "request": "请求的应用或技能",
