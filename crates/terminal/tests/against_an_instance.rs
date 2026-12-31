@@ -433,9 +433,9 @@ async fn files_move_and_a_name_already_there_is_asked_about() {
         "{err}"
     );
     let copy = ["files", "cp", "notes.md", "Work/", "--same-name", "keep-both"];
-    let (code, out, err) = said(&home.run(&copy, "").await);
+    let (code, _, err) = said(&home.run(&copy, "").await);
     assert_eq!(code, Some(0), "{err}");
-    assert!(out.contains("Copied: 2"), "{out}");
+    assert!(err.contains("Copied: 2"), "{err}");
     let asked = json!({
         "action": "copy", "files": [FILE], "folders": ["work"], "folder_id": null, "when_taken": "keep_both",
     });
