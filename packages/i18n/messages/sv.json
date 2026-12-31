@@ -3880,6 +3880,7 @@
     "thinking": "Tänkande",
     "research": "Djupgående forskning",
     "check": "Kontrollera innan du svarar",
+    "fast": "Snabbläge",
     "accept": "Acceptera allt",
     "limits": "Budget och tid",
     "noLimits": "Inga egna: instansens gäller.",
@@ -15506,6 +15507,12 @@
         "value_on": "På: administratörer på servern får öppna en",
         "value_off": "Av: ingen kan öppna en"
       },
+      "feature_fast": {
+        "name": "Snabbläge",
+        "about": "Användare kan välja ett snabbt svar för en förfrågan, med färre sökningar och mindre kontrollerat. När en förfrågan tar lång tid erbjuder Bragnan att svara direkt med det den har hittat.",
+        "value_on": "På: användare väljer det för en förfrågan",
+        "value_off": "Av: det kan inte väljas"
+      },
       "feature_accept_all": {
         "name": "Acceptera allt",
         "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
@@ -15918,7 +15925,7 @@
     },
     "quick": {
       "name": "Snabbt",
-      "chip": "Snabbt svar",
+      "chip": "Lite tänkande",
       "about": "Den svarar med lite eller ingen eftertanke. Snabbare och billigare; mindre säker på en svår fråga."
     },
     "deep": {
@@ -17430,7 +17437,8 @@
     },
     "slow": {
       "look": "Öppnar listan över vad servern arbetar med, med minnet och processorerna som används.",
-      "tell": "Administratörerna får veta att en av dina förfrågningar tar lång tid, med ditt namn. De ser inte vad du frågade om."
+      "tell": "Administratörerna får veta att en av dina förfrågningar tar lång tid, med ditt namn. De ser inte vad du frågade om.",
+      "fast": "Inget som hittats hittills går förlorat. Bragnan avslutar pågående steg och skriver sedan sitt svar, mindre fullständigt än om du låter den slutföra."
     },
     "siteWay": "Det som Bragnan läser på webben kan sedan gå ut via denna andra anslutning när en webbplats nekar det. Du kan ändra det i Min Bragnan, Utgångar.",
     "goOn": "Säger till Bragnan att det är klart, så att den tar upp din förfrågan igen.",
@@ -18519,5 +18527,22 @@
       "where": "Foton och filer hamnar i mappen som terminalen är i, och deras sökväg skrivs på kommandoraden. Ingen annan fil ersätts."
     },
     "press": "Tryck här för att öppna en terminal"
+  },
+  "fast": {
+    "title": "Snabbläge",
+    "hint": "Ett svar inom cirka {$fastMinutes} minuter: färre sökningar och mindre kontrollerat.",
+    "now": "Bragnan svarar så snart den kan, med det den har hittat hittills.",
+    "about": "Bragnan gör färre sökningar, kontrollerar mindre och svarar inom cirka {$fastMinutes} minuter. Den anger vad den inte har kontrollerat.",
+    "remove": "Ta den tid som behövs",
+    "offAbout": "Bragnan söker och kontrollerar så mycket som förfrågan kräver.",
+    "late": {
+      "said": "Bragnan har arbetat med detta i {minutes, plural, one {# minut} other {# minuter}}. I snabbläge svarar den nu med det den har hittat och anger vad den inte har kontrollerat.",
+      "do": "Svara i snabbläge"
+    }
+  },
+  "marks": {
+    "label": "Vad denna förfrågan arbetar med",
+    "byBragnan": "Djup forskning, påslagen av Bragnan",
+    "reason": "Bragnan slog på den av denna anledning: {reason}"
   }
 }

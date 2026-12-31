@@ -66,7 +66,7 @@ export default function AnswerScreen() {
         {request.data?.question && (
           <Asked
             id={id}
-            busy={!view || !isTerminal(view.phase)}
+            view={view ?? null}
             handedBy={handedBy(request.data)}
             onDeleted={() => (beside ? router.setParams({ id: beside.run_id }) : router.back())}
           >

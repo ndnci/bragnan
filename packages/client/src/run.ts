@@ -162,6 +162,8 @@ export interface RunView {
   concluding: boolean;
   /** What its stream said last of its conversation: everything is accepted there, or not any more (ADR-0283). */
   acceptAll: boolean | null;
+  /** How many times what it works with was changed since: its deep research, its fast mode, its limits. */
+  changes: number;
   filed: Filed | null;
   /** What it thought, said and did on the way, and how long it worked. */
   work: Work;
@@ -186,6 +188,7 @@ export const emptyRun: RunView = {
   stopping: false,
   concluding: false,
   acceptAll: null,
+  changes: 0,
   filed: null,
   work: NO_WORK,
   check: null,
@@ -374,6 +377,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         acceptAll: typeof p.accept_all === "boolean" ? p.accept_all : v.acceptAll,
       };
     }
+    case "run.limits":
+      return { ...v, changes: v.changes + 1 };
     default:
       return v;
   }

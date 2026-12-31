@@ -1410,6 +1410,10 @@
           "name": "Checking before it answers",
           "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, 3 corrections at most."
         },
+        "fast": {
+          "name": "Fast mode",
+          "about": "People can choose a fast answer for a request, with fewer searches and less checked. When a request works for a long time, Bragnan offers to answer at once with what it has found."
+        },
         "accept_all": {
           "name": "Accept everything",
           "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it."
@@ -1605,7 +1609,7 @@
       },
       "quick": {
         "name": "Quick",
-        "chip": "Quick answer",
+        "chip": "Little thinking",
         "about": "It answers with little thinking, or none. Faster and cheaper; less sure on a hard question."
       },
       "deep": {
@@ -1745,6 +1749,23 @@
       "shared": "Others write in this conversation: what is done there is accepted one by one.",
       "still": "Everything is accepted in this conversation, but this is one of the few things Bragnan always asks you.",
       "conversation": "In this whole conversation"
+    },
+    "fast": {
+      "title": "Fast mode",
+      "hint": "An answer within about 3 minutes: fewer searches, and less checked.",
+      "now": "Bragnan answers as soon as it can, with what it has found so far.",
+      "about": "Bragnan makes fewer searches, checks less, and answers within about 3 minutes. It says what it did not check.",
+      "remove": "Take the time it needs",
+      "offAbout": "Bragnan searches and checks as much as the request needs.",
+      "late": {
+        "said": "Bragnan has been working on this for {minutes, plural, one {# minute} other {# minutes}}. In fast mode, it answers now with what it has found, and says what it did not check.",
+        "do": "Answer in fast mode"
+      }
+    },
+    "marks": {
+      "label": "What this request works with",
+      "byBragnan": "Deep research, turned on by Bragnan",
+      "reason": "Bragnan turned it on for this reason: {reason}"
     },
     "asGoal": {
       "title": "Goal",
@@ -4936,6 +4957,10 @@
           "name": "Vérification avant de répondre",
           "about": "Chacun peut demander à Bragnan de relire sa réponse point par point par rapport à la demande, et de la corriger avant de la donner. Il le propose lui-même quand une demande a beaucoup de conditions. Chaque vérification utilise de nouveau le modèle, avec 3 corrections au plus."
         },
+        "fast": {
+          "name": "Mode rapide",
+          "about": "Chacun peut choisir une réponse rapide pour une demande, avec moins de recherches et moins de vérifications. Quand une demande dure longtemps, Bragnan propose de répondre tout de suite avec ce qu’il a trouvé."
+        },
         "accept_all": {
           "name": "Tout accepter",
           "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler."
@@ -5131,7 +5156,7 @@
       },
       "quick": {
         "name": "Rapide",
-        "chip": "Réponse rapide",
+        "chip": "Réfléchit peu",
         "about": "Il répond en réfléchissant peu, ou pas du tout. Plus rapide et moins cher ; moins sûr sur une question difficile."
       },
       "deep": {
@@ -5271,6 +5296,23 @@
       "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",
       "still": "Tout est accepté dans cette conversation, mais ceci fait partie des rares choses que Bragnan vous demande toujours.",
       "conversation": "Dans toute cette conversation"
+    },
+    "fast": {
+      "title": "Mode rapide",
+      "hint": "Une réponse en 3 minutes environ : moins de recherches et moins de vérifications.",
+      "now": "Bragnan répond dès qu’il peut, avec ce qu’il a déjà trouvé.",
+      "about": "Bragnan fait moins de recherches, vérifie moins et répond en 3 minutes environ. Il dit ce qu’il n’a pas vérifié.",
+      "remove": "Prendre le temps qu’il faut",
+      "offAbout": "Bragnan cherche et vérifie autant que la demande en a besoin.",
+      "late": {
+        "said": "Bragnan y travaille depuis {minutes, plural, one {# minute} other {# minutes}}. En mode rapide, il répond maintenant avec ce qu’il a trouvé, et dit ce qu’il n’a pas vérifié.",
+        "do": "Répondre en mode rapide"
+      }
+    },
+    "marks": {
+      "label": "Options de cette demande",
+      "byBragnan": "Recherche approfondie, activée par Bragnan",
+      "reason": "Bragnan l’a activée pour cette raison : {reason}"
     },
     "asGoal": {
       "title": "Objectif",
@@ -8462,6 +8504,10 @@
           "name": "Comprobar antes de responder",
           "about": "Las personas pueden pedirle a Bragnan que repase su respuesta punto por punto frente a lo que pidieron y que la corrija antes de que la vean. Lo propone por sí mismo cuando una solicitud tiene muchas condiciones. Cada comprobación vuelve a usar el modelo, con 3 correcciones como máximo."
         },
+        "fast": {
+          "name": "Modo rápido",
+          "about": "Las personas pueden elegir una respuesta rápida para una solicitud, con menos búsquedas y menos comprobaciones. Cuando una solicitud tarda mucho, Bragnan ofrece responder de inmediato con lo que ha encontrado."
+        },
         "accept_all": {
           "name": "Aceptar todo",
           "about": "Las personas pueden detener las preguntas en una conversación: el asistente entonces actúa sin preguntarles primero. Sigue preguntando antes de pagar, eliminar una entrada de la bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo."
@@ -8657,7 +8703,7 @@
       },
       "quick": {
         "name": "Rápido",
-        "chip": "Respuesta rápida",
+        "chip": "Poco razonamiento",
         "about": "Responde con poco o ningún pensamiento. Más rápido y más barato; menos seguro en una pregunta difícil."
       },
       "deep": {
@@ -8797,6 +8843,23 @@
       "shared": "Otras personas escriben en esta conversación: lo que se hace allí se acepta cosa por cosa.",
       "still": "Todo está aceptado en esta conversación, pero esto es una de las pocas cosas que Bragnan siempre te pregunta.",
       "conversation": "En toda esta conversación"
+    },
+    "fast": {
+      "title": "Modo rápido",
+      "hint": "Una respuesta en unos 3 minutos: menos búsquedas y menos comprobaciones.",
+      "now": "Bragnan responde en cuanto puede, con lo que ha encontrado hasta ahora.",
+      "about": "Bragnan hace menos búsquedas, comprueba menos y responde en unos 3 minutos. Indica lo que no comprobó.",
+      "remove": "Darle el tiempo que necesita",
+      "offAbout": "Bragnan busca y comprueba tanto como necesita la solicitud.",
+      "late": {
+        "said": "Bragnan lleva trabajando en esto {minutes, plural, one {# minuto} other {# minutos}}. En modo rápido, responde ahora con lo que ha encontrado e indica lo que no comprobó.",
+        "do": "Responder en modo rápido"
+      }
+    },
+    "marks": {
+      "label": "Con qué trabaja esta solicitud",
+      "byBragnan": "Investigación profunda, activada por Bragnan",
+      "reason": "Bragnan la activó por este motivo: {reason}"
     },
     "asGoal": {
       "title": "Meta",
@@ -11988,6 +12051,10 @@
           "name": "Controllo prima di rispondere",
           "about": "Le persone possono chiedere a Bragnan di esaminare la sua risposta punto per punto rispetto a ciò che hanno chiesto e di correggerla prima di vederla. Lo propone da solo quando una richiesta ha molte condizioni. Ogni controllo usa di nuovo il modello, al massimo 3 correzioni."
         },
+        "fast": {
+          "name": "Modalità veloce",
+          "about": "Le persone possono scegliere una risposta veloce per una richiesta, con meno ricerche e meno verifiche. Quando una richiesta richiede molto tempo, Bragnan propone di rispondere subito con ciò che ha trovato."
+        },
         "accept_all": {
           "name": "Accetta tutto",
           "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo."
@@ -12183,7 +12250,7 @@
       },
       "quick": {
         "name": "Rapido",
-        "chip": "Risposta rapida",
+        "chip": "Poco ragionamento",
         "about": "Risponde con poco o nessun pensiero. Più veloce ed economico; meno sicuro su una domanda difficile."
       },
       "deep": {
@@ -12323,6 +12390,23 @@
       "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",
       "still": "In questa conversazione è tutto accettato, ma questa è una delle poche cose che Bragnan ti chiede sempre.",
       "conversation": "In tutta questa conversazione"
+    },
+    "fast": {
+      "title": "Modalità veloce",
+      "hint": "Una risposta entro circa 3 minuti: meno ricerche e meno verifiche.",
+      "now": "Bragnan risponde appena può, con ciò che ha trovato finora.",
+      "about": "Bragnan fa meno ricerche, verifica meno e risponde entro circa 3 minuti. Dice cosa non ha verificato.",
+      "remove": "Prenditi il tempo che serve",
+      "offAbout": "Bragnan cerca e verifica quanto serve alla richiesta.",
+      "late": {
+        "said": "Bragnan sta lavorando a questa richiesta da {minutes, plural, one {# minuto} other {# minuti}}. In modalità veloce, risponde ora con ciò che ha trovato e dice cosa non ha verificato.",
+        "do": "Rispondi in modalità veloce"
+      }
+    },
+    "marks": {
+      "label": "Con cosa lavora questa richiesta",
+      "byBragnan": "Ricerca approfondita, attivata da Bragnan",
+      "reason": "Bragnan l'ha attivata per questo motivo: {reason}"
     },
     "asGoal": {
       "title": "Obiettivo",
@@ -15514,6 +15598,10 @@
           "name": "Prüfen, bevor es antwortet",
           "about": "Personen können Bragnan bitten, seine Antwort Punkt für Punkt anhand ihrer Anfrage durchzugehen und sie zu korrigieren, bevor sie sie sehen. Es schlägt dies von sich aus vor, wenn eine Anfrage viele Bedingungen enthält. Jede Prüfung nutzt das Modell erneut, höchstens 3 Korrekturen."
         },
+        "fast": {
+          "name": "Schnellmodus",
+          "about": "Personen können für eine Anfrage eine schnelle Antwort wählen, mit weniger Suchen und weniger Prüfungen. Wenn eine Anfrage lange dauert, bietet Bragnan an, sofort mit dem zu antworten, was es gefunden hat."
+        },
         "accept_all": {
           "name": "Alles akzeptieren",
           "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren."
@@ -15709,7 +15797,7 @@
       },
       "quick": {
         "name": "Schnell",
-        "chip": "Schnelle Antwort",
+        "chip": "Wenig Nachdenken",
         "about": "Es antwortet mit wenig oder gar keinem Nachdenken. Schneller und günstiger; bei schwierigen Fragen weniger sicher."
       },
       "deep": {
@@ -15849,6 +15937,23 @@
       "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",
       "still": "In dieser Unterhaltung ist alles akzeptiert, aber das ist eines der wenigen Dinge, die Bragnan dich immer fragt.",
       "conversation": "In dieser ganzen Unterhaltung"
+    },
+    "fast": {
+      "title": "Schnellmodus",
+      "hint": "Eine Antwort in etwa 3 Minuten: weniger Suchen und weniger Prüfungen.",
+      "now": "Bragnan antwortet so bald wie möglich mit dem, was es bisher gefunden hat.",
+      "about": "Bragnan führt weniger Suchen durch, prüft weniger und antwortet in etwa 3 Minuten. Es sagt, was es nicht geprüft hat.",
+      "remove": "Nimm dir die Zeit, die es braucht",
+      "offAbout": "Bragnan sucht und prüft so viel, wie die Anfrage erfordert.",
+      "late": {
+        "said": "Bragnan arbeitet seit {minutes, plural, one {# Minute} other {# Minuten}} an dieser Anfrage. Im Schnellmodus antwortet es jetzt mit dem, was es gefunden hat, und sagt, was es nicht geprüft hat.",
+        "do": "Im Schnellmodus antworten"
+      }
+    },
+    "marks": {
+      "label": "Womit diese Anfrage arbeitet",
+      "byBragnan": "Tiefenrecherche, von Bragnan eingeschaltet",
+      "reason": "Bragnan hat sie aus folgendem Grund eingeschaltet: {reason}"
     },
     "asGoal": {
       "title": "Ziel",
@@ -19040,6 +19145,10 @@
           "name": "Controleren voordat het antwoordt",
           "about": "Mensen kunnen Bragnan vragen om zijn antwoord punt voor punt te toetsen aan wat ze hebben gevraagd, en het te corrigeren voordat ze het zien. Het stelt dit zelf voor wanneer een verzoek veel voorwaarden heeft. Elke controle gebruikt het model opnieuw, maximaal 3 correcties."
         },
+        "fast": {
+          "name": "Snelle modus",
+          "about": "Mensen kunnen voor een verzoek een snel antwoord kiezen, met minder zoekopdrachten en minder controle. Wanneer een verzoek lang duurt, biedt Bragnan aan om direct te antwoorden met wat het heeft gevonden."
+        },
         "accept_all": {
           "name": "Alles accepteren",
           "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren."
@@ -19235,7 +19344,7 @@
       },
       "quick": {
         "name": "Snel",
-        "chip": "Snel antwoord",
+        "chip": "Weinig nadenken",
         "about": "Het antwoordt met weinig of geen nadenken. Sneller en goedkoper; minder zeker bij een moeilijke vraag."
       },
       "deep": {
@@ -19375,6 +19484,23 @@
       "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",
       "still": "Alles is geaccepteerd in dit gesprek, maar dit is een van de weinige dingen waarnaar Bragnan je altijd vraagt.",
       "conversation": "In dit hele gesprek"
+    },
+    "fast": {
+      "title": "Snelle modus",
+      "hint": "Een antwoord binnen ongeveer 3 minuten: minder zoekopdrachten en minder controle.",
+      "now": "Bragnan antwoordt zo snel als het kan, met wat het tot nu toe heeft gevonden.",
+      "about": "Bragnan doet minder zoekopdrachten, controleert minder en antwoordt binnen ongeveer 3 minuten. Het zegt wat het niet heeft gecontroleerd.",
+      "remove": "De tijd nemen die het nodig heeft",
+      "offAbout": "Bragnan zoekt en controleert zoveel als het verzoek nodig heeft.",
+      "late": {
+        "said": "Bragnan werkt al {minutes, plural, one {# minuut} other {# minuten}} aan dit verzoek. In snelle modus antwoordt het nu met wat het heeft gevonden, en zegt het wat het niet heeft gecontroleerd.",
+        "do": "Antwoorden in snelle modus"
+      }
+    },
+    "marks": {
+      "label": "Waarmee dit verzoek werkt",
+      "byBragnan": "Diepgaand onderzoek, ingeschakeld door Bragnan",
+      "reason": "Bragnan heeft het om deze reden ingeschakeld: {reason}"
     },
     "asGoal": {
       "title": "Doel",
@@ -22566,6 +22692,10 @@
           "name": "Verificação antes de responder",
           "about": "As pessoas podem pedir ao Bragnan que reveja a sua resposta ponto por ponto em relação ao que pediram e que a corrija antes de a ver. Ele propõe isso por conta própria quando um pedido tem muitas condições. Cada verificação usa o modelo novamente, no máximo 3 correções."
         },
+        "fast": {
+          "name": "Modo rápido",
+          "about": "As pessoas podem escolher uma resposta rápida para um pedido, com menos pesquisas e menos verificações. Quando um pedido demora muito, o Bragnan oferece responder imediatamente com o que encontrou."
+        },
         "accept_all": {
           "name": "Aceitar tudo",
           "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo."
@@ -22761,7 +22891,7 @@
       },
       "quick": {
         "name": "Rápido",
-        "chip": "Resposta rápida",
+        "chip": "Pouco raciocínio",
         "about": "Responde com pouco ou nenhum pensamento. Mais rápido e mais barato; menos certeza numa pergunta difícil."
       },
       "deep": {
@@ -22901,6 +23031,23 @@
       "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
       "still": "Tudo está aceite nesta conversa, mas esta é uma das poucas coisas que o Bragnan lhe pergunta sempre.",
       "conversation": "Nesta conversa inteira"
+    },
+    "fast": {
+      "title": "Modo rápido",
+      "hint": "Uma resposta em cerca de 3 minutos: menos pesquisas e menos verificações.",
+      "now": "O Bragnan responde assim que pode, com o que encontrou até agora.",
+      "about": "O Bragnan faz menos pesquisas, verifica menos e responde em cerca de 3 minutos. Ele diz o que não verificou.",
+      "remove": "Dar o tempo necessário",
+      "offAbout": "O Bragnan pesquisa e verifica tanto quanto o pedido exigir.",
+      "late": {
+        "said": "O Bragnan está a trabalhar nisso há {minutes, plural, one {# minuto} other {# minutos}}. No modo rápido, ele responde agora com o que encontrou e diz o que não verificou.",
+        "do": "Responder no modo rápido"
+      }
+    },
+    "marks": {
+      "label": "O que este pedido utiliza",
+      "byBragnan": "Pesquisa profunda, ativada pelo Bragnan",
+      "reason": "O Bragnan a ativou por este motivo: {reason}"
     },
     "asGoal": {
       "title": "Meta",
@@ -26092,6 +26239,10 @@
           "name": "Kontroll innan det svarar",
           "about": "Folk kan be Bragnan att gå igenom sitt svar punkt för punkt mot vad de bad om, och att rätta det innan de ser det. Det föreslår detta själv när en förfrågan har många villkor. Varje kontroll använder modellen igen, högst 3 rättelser."
         },
+        "fast": {
+          "name": "Snabbläge",
+          "about": "Användare kan välja ett snabbt svar för en förfrågan, med färre sökningar och mindre kontrollerat. När en förfrågan tar lång tid erbjuder Bragnan att svara direkt med det den har hittat."
+        },
         "accept_all": {
           "name": "Acceptera allt",
           "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den."
@@ -26287,7 +26438,7 @@
       },
       "quick": {
         "name": "Snabbt",
-        "chip": "Snabbt svar",
+        "chip": "Lite tänkande",
         "about": "Den svarar med lite eller ingen eftertanke. Snabbare och billigare; mindre säker på en svår fråga."
       },
       "deep": {
@@ -26427,6 +26578,23 @@
       "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
       "still": "Allt är accepterat i den här konversationen, men detta är en av de få saker Bragnan alltid frågar dig om.",
       "conversation": "I hela den här konversationen"
+    },
+    "fast": {
+      "title": "Snabbläge",
+      "hint": "Ett svar inom cirka 3 minuter: färre sökningar och mindre kontrollerat.",
+      "now": "Bragnan svarar så snart den kan, med det den har hittat hittills.",
+      "about": "Bragnan gör färre sökningar, kontrollerar mindre och svarar inom cirka 3 minuter. Den anger vad den inte har kontrollerat.",
+      "remove": "Ta den tid som behövs",
+      "offAbout": "Bragnan söker och kontrollerar så mycket som förfrågan kräver.",
+      "late": {
+        "said": "Bragnan har arbetat med detta i {minutes, plural, one {# minut} other {# minuter}}. I snabbläge svarar den nu med det den har hittat och anger vad den inte har kontrollerat.",
+        "do": "Svara i snabbläge"
+      }
+    },
+    "marks": {
+      "label": "Vad denna förfrågan arbetar med",
+      "byBragnan": "Djup forskning, påslagen av Bragnan",
+      "reason": "Bragnan slog på den av denna anledning: {reason}"
     },
     "asGoal": {
       "title": "Mål",
@@ -29618,6 +29786,10 @@
           "name": "Tjek før det svarer",
           "about": "Folk kan bede Bragnan om at gennemgå sit svar punkt for punkt i forhold til det, de bad om, og rette det, før de ser det. Bragnan foreslår det selv, når en anmodning har mange betingelser. Hvert tjek bruger modellen igen, højst 3 rettelser."
         },
+        "fast": {
+          "name": "Hurtig tilstand",
+          "about": "Folk kan vælge et hurtigt svar på en anmodning med færre søgninger og mindre kontrol. Når en anmodning tager lang tid, tilbyder Bragnan at svare med det samme med det, den har fundet."
+        },
         "accept_all": {
           "name": "Accepter alt",
           "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den."
@@ -29813,7 +29985,7 @@
       },
       "quick": {
         "name": "Hurtig",
-        "chip": "Hurtigt svar",
+        "chip": "Lidt tænkning",
         "about": "Den svarer med lidt eller ingen tænkning. Hurtigere og billigere; mindre sikker på et svært spørgsmål."
       },
       "deep": {
@@ -29953,6 +30125,23 @@
       "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
       "still": "Alt er accepteret i denne samtale, men dette er en af de få ting, Bragnan altid spørger dig om.",
       "conversation": "I hele denne samtale"
+    },
+    "fast": {
+      "title": "Hurtig tilstand",
+      "hint": "Et svar inden for cirka 3 minutter: færre søgninger og mindre kontrol.",
+      "now": "Bragnan svarer så snart, den kan, med det, den har fundet indtil nu.",
+      "about": "Bragnan laver færre søgninger, kontrollerer mindre og svarer inden for cirka 3 minutter. Den siger, hvad den ikke har kontrolleret.",
+      "remove": "Tag den tid, der er brug for",
+      "offAbout": "Bragnan søger og kontrollerer så meget, som anmodningen kræver.",
+      "late": {
+        "said": "Bragnan har arbejdet på dette i {minutes, plural, one {# minut} other {# minutter}}. I hurtig tilstand svarer den nu med det, den har fundet, og siger, hvad den ikke har kontrolleret.",
+        "do": "Svar i hurtig tilstand"
+      }
+    },
+    "marks": {
+      "label": "Hvad denne anmodning arbejder med",
+      "byBragnan": "Dybdegående research, slået til af Bragnan",
+      "reason": "Bragnan slog det til af denne grund: {reason}"
     },
     "asGoal": {
       "title": "Mål",
@@ -33144,6 +33333,10 @@
           "name": "Kontroll før det svarer",
           "about": "Personer kan be Bragnan om å gå gjennom svaret sitt punkt for punkt mot det de ba om, og rette det før de ser det. Det foreslår dette selv når en forespørsel har mange betingelser. Hver kontroll bruker modellen igjen, maksimalt 3 rettelser."
         },
+        "fast": {
+          "name": "Hurtigmodus",
+          "about": "Personer kan velge et raskt svar på en forespørsel, med færre søk og mindre kontroll. Når en forespørsel tar lang tid, tilbyr Bragnan å svare med en gang med det den har funnet."
+        },
         "accept_all": {
           "name": "Godta alt",
           "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den."
@@ -33339,7 +33532,7 @@
       },
       "quick": {
         "name": "Rask",
-        "chip": "Raskt svar",
+        "chip": "Lite tenking",
         "about": "Den svarer med lite tenkning, eller ingen. Raskere og billigere; mindre sikker på et vanskelig spørsmål."
       },
       "deep": {
@@ -33479,6 +33672,23 @@
       "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",
       "still": "Alt er godtatt i denne samtalen, men dette er en av de få tingene Bragnan alltid spør deg om.",
       "conversation": "I hele denne samtalen"
+    },
+    "fast": {
+      "title": "Hurtigmodus",
+      "hint": "Et svar innen omtrent 3 minutter: færre søk og mindre kontroll.",
+      "now": "Bragnan svarer så snart den kan, med det den har funnet så langt.",
+      "about": "Bragnan gjør færre søk, kontrollerer mindre og svarer innen omtrent 3 minutter. Den sier hva den ikke kontrollerte.",
+      "remove": "Ta den tiden den trenger",
+      "offAbout": "Bragnan søker og kontrollerer så mye som forespørselen trenger.",
+      "late": {
+        "said": "Bragnan har jobbet med dette i {minutes, plural, one {# minutt} other {# minutter}}. I hurtigmodus svarer den nå med det den har funnet, og sier hva den ikke kontrollerte.",
+        "do": "Svar i hurtigmodus"
+      }
+    },
+    "marks": {
+      "label": "Hva denne forespørselen jobber med",
+      "byBragnan": "Dyp research, slått på av Bragnan",
+      "reason": "Bragnan slo det på av denne grunnen: {reason}"
     },
     "asGoal": {
       "title": "Mål",
@@ -36670,6 +36880,10 @@
           "name": "Tarkistaminen ennen vastaamista",
           "about": "Ihmiset voivat pyytää Bragnania käymään vastauksensa läpi kohta kohdalta sen suhteen, mitä he pyysivät, ja korjaamaan sen ennen kuin he näkevät sen. Se ehdottaa tätä itse, kun pyynnössä on monia ehtoja. Jokainen tarkistus käyttää mallia uudelleen, enintään 3 korjausta."
         },
+        "fast": {
+          "name": "Nopea tila",
+          "about": "Ihmiset voivat valita pyyntöön nopean vastauksen, jossa on vähemmän hakuja ja vähemmän tarkistuksia. Kun pyynnön käsittely kestää pitkään, Bragnan tarjoaa vastata heti sillä, mitä se on löytänyt."
+        },
         "accept_all": {
           "name": "Hyväksy kaikki",
           "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä."
@@ -36865,7 +37079,7 @@
       },
       "quick": {
         "name": "Nopea",
-        "chip": "Nopea vastaus",
+        "chip": "Vähän ajattelua",
         "about": "Se vastaa vähällä tai ilman ajattelua. Nopeampi ja halvempi; vähemmän varma vaikeassa kysymyksessä."
       },
       "deep": {
@@ -37005,6 +37219,23 @@
       "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
       "still": "Kaikki on hyväksytty tässä keskustelussa, mutta tämä on yksi niistä harvoista asioista, joista Bragnan kysyy sinulta aina.",
       "conversation": "Koko tässä keskustelussa"
+    },
+    "fast": {
+      "title": "Nopea tila",
+      "hint": "Vastaus noin 3 minuutissa: vähemmän hakuja ja vähemmän tarkistuksia.",
+      "now": "Bragnan vastaa heti kun pystyy sillä, mitä se on tähän mennessä löytänyt.",
+      "about": "Bragnan tekee vähemmän hakuja, tarkistaa vähemmän ja vastaa noin 3 minuutissa. Se kertoo, mitä se ei tarkistanut.",
+      "remove": "Anna sille tarvitsemansa aika",
+      "offAbout": "Bragnan hakee ja tarkistaa niin paljon kuin pyyntö vaatii.",
+      "late": {
+        "said": "Bragnan on työskennellyt tämän parissa {minutes, plural, one {# minuutin} other {# minuuttia}}. Nopeassa tilassa se vastaa nyt sillä, mitä se on löytänyt, ja kertoo, mitä se ei tarkistanut.",
+        "do": "Vastaa nopeassa tilassa"
+      }
+    },
+    "marks": {
+      "label": "Mitä tämä pyyntö käyttää",
+      "byBragnan": "Syvä tutkimus, jonka Bragnan kytki päälle",
+      "reason": "Bragnan kytki sen päälle tästä syystä: {reason}"
     },
     "asGoal": {
       "title": "Tavoite",
@@ -37640,7 +37871,7 @@
       "code": "Koodi todennussovelluksestasi",
       "codeAbout": "Tämän palvelimen rivi sovelluksessa, ei se, jolla kirjaudut Bragnaniin.",
       "wrong": "Tämä koodi ei ole oikea tai se on jo käytetty. Odota seuraavaa.",
-      "wait": "Liian monta väärää koodia. Voit yrittää uudelleen {minutes, plural, one {# minute} other {# minutes}} kuluttua.",
+      "wait": "Liian monta väärää koodia. Voit yrittää uudelleen {minutes, plural, one {# minuutin} other {# minuutin}} kuluttua.",
       "waitLater": "Liian monta väärää koodia. Yritä myöhemmin uudelleen.",
       "tooMany": "Tällä palvelimella on jo avoinna 3 päätettä. Sulje ensin yksi.",
       "open": "Avaa pääte",
@@ -40196,6 +40427,10 @@
           "name": "回答前先检查",
           "about": "用户可以要求 Bragnan 对照用户提出的要求逐点检查回答，并在用户看到之前进行修正。当请求包含许多条件时，它会主动提出此选项。每次检查都会再次调用模型，最多修正 3 次。"
         },
+        "fast": {
+          "name": "快速模式",
+          "about": "用户可以为请求选择快速回答，搜索更少、核查更少。当请求处理时间较长时，Bragnan 会提议立即用已找到的内容作答。"
+        },
         "accept_all": {
           "name": "全部接受",
           "about": "人们可以在单个对话中停止询问：助手随后会不经询问直接行动。但在付款、删除保险库条目或更改实例设置之前，以及当页面试图操控它时，它仍会先询问。"
@@ -40391,7 +40626,7 @@
       },
       "quick": {
         "name": "快速",
-        "chip": "快速回答",
+        "chip": "少量思考",
         "about": "它几乎不思考或完全不思考就回答。更快更便宜；在难题上不太确定。"
       },
       "deep": {
@@ -40531,6 +40766,23 @@
       "shared": "其他人也会在此对话中发言：其中的操作会逐项接受。",
       "still": "此对话已全部接受，但这是 Bragnan 始终会询问您的少数事项之一。",
       "conversation": "在整个对话中"
+    },
+    "fast": {
+      "title": "快速模式",
+      "hint": "约 3 分钟内给出回答：搜索更少，核查更少。",
+      "now": "Bragnan 会尽快用目前已找到的内容作答。",
+      "about": "Bragnan 会减少搜索、减少核查，并在约 3 分钟内作答。它会说明未核查的内容。",
+      "remove": "给它所需的时间",
+      "offAbout": "Bragnan 会按请求所需进行搜索和核查。",
+      "late": {
+        "said": "Bragnan 已处理此请求 {minutes, plural, one {# 分钟} other {# 分钟}}。在快速模式下，它会立即用已找到的内容作答，并说明未核查的内容。",
+        "do": "以快速模式作答"
+      }
+    },
+    "marks": {
+      "label": "此请求使用的内容",
+      "byBragnan": "深度研究，由 Bragnan 开启",
+      "reason": "Bragnan 出于以下原因开启了它：{reason}"
     },
     "asGoal": {
       "title": "目标",
@@ -43722,6 +43974,10 @@
           "name": "回答前の確認",
           "about": "Bragnanに、リクエスト内容に照らして回答を項目ごとに見直し、表示前に修正するよう頼むことができます。リクエストに条件が多い場合は、Bragnan自身がこれを提案します。確認のたびにモデルを再度使用し、修正は最大3回です。"
         },
+        "fast": {
+          "name": "高速モード",
+          "about": "ユーザーはリクエストに対して高速回答を選択でき、検索回数と確認量が少なくなります。リクエストの処理に時間がかかる場合、Bragnanは見つけた内容ですぐに回答することを提案します。"
+        },
         "accept_all": {
           "name": "すべてを受け入れる",
           "about": "1つの会話の中で質問を止められます。アシスタントは確認せずに行動します。ただし、支払い、保管庫の項目の削除、インスタンスの設定変更、およびページが操作しようとする場合は、必ず確認します。"
@@ -43917,7 +44173,7 @@
       },
       "quick": {
         "name": "簡潔",
-        "chip": "簡潔回答",
+        "chip": "思考少なめ",
         "about": "ほとんど思考せず、または全く思考せずに回答します。高速かつ低コストですが、難しい質問には確実性が低くなります。"
       },
       "deep": {
@@ -44057,6 +44313,23 @@
       "shared": "この会話には他の人も書き込んでいます。そこで行われることは1つずつ受け入れられます。",
       "still": "この会話ではすべてが受け入れられていますが、これはBragnanが必ず確認する数少ないことの1つです。",
       "conversation": "この会話全体で"
+    },
+    "fast": {
+      "title": "高速モード",
+      "hint": "約3分以内に回答：検索回数と確認量が少なくなります。",
+      "now": "Bragnanは、これまでに見つけた内容で、できるだけ早く回答します。",
+      "about": "Bragnanは検索回数と確認量を減らし、約3分以内に回答します。確認しなかった内容も伝えます。",
+      "remove": "必要な時間をかける",
+      "offAbout": "Bragnanはリクエストに必要なだけ検索と確認を行います。",
+      "late": {
+        "said": "Bragnanはこの作業に{minutes, plural, one {#分間} other {#分間}}取り組んでいます。高速モードでは、これまでに見つけた内容ですぐに回答し、確認しなかった内容を伝えます。",
+        "do": "高速モードで回答"
+      }
+    },
+    "marks": {
+      "label": "このリクエストで使用するもの",
+      "byBragnan": "Bragnanがオンにしたディープリサーチ",
+      "reason": "Bragnanは次の理由でオンにしました：{reason}"
     },
     "asGoal": {
       "title": "目標",
@@ -47248,6 +47521,10 @@
           "name": "답변 전 확인",
           "about": "사용자는 Bragnan에게 요청한 내용과 비교하여 답변을 항목별로 검토하고, 보기 전에 수정하도록 요청할 수 있습니다. 요청에 조건이 많으면 Bragnan이 스스로 제안합니다. 각 확인은 모델을 다시 사용하며, 최대 3회 수정합니다."
         },
+        "fast": {
+          "name": "빠른 모드",
+          "about": "사람들은 요청에 대해 검색을 줄이고 확인을 덜 한 빠른 답변을 선택할 수 있습니다. 요청이 오래 걸리면 Bragnan은 지금까지 찾은 내용으로 즉시 답변하겠다고 제안합니다."
+        },
         "accept_all": {
           "name": "모두 수락",
           "about": "사용자는 한 대화에서 질문을 멈출 수 있습니다. 그러면 어시스턴트가 먼저 묻지 않고 행동합니다. 다만 결제하거나, 보관함 항목을 삭제하거나, 인스턴스 설정을 변경할 때, 그리고 페이지가 어시스턴트를 조종하려 할 때는 여전히 먼저 묻습니다."
@@ -47443,7 +47720,7 @@
       },
       "quick": {
         "name": "빠르게",
-        "chip": "빠른 답변",
+        "chip": "짧은 생각",
         "about": "거의 또는 전혀 생각하지 않고 답변합니다. 더 빠르고 저렴하지만 어려운 질문에 대한 확신이 떨어집니다."
       },
       "deep": {
@@ -47583,6 +47860,23 @@
       "shared": "다른 사람들도 이 대화에 글을 씁니다. 그곳에서 이루어지는 작업은 하나씩 수락됩니다.",
       "still": "이 대화에서는 모두 수락되어 있지만, 이것은 Bragnan이 항상 먼저 묻는 몇 안 되는 사항 중 하나입니다.",
       "conversation": "이 대화 전체에서"
+    },
+    "fast": {
+      "title": "빠른 모드",
+      "hint": "약 3분 이내에 답변: 검색을 줄이고 확인을 덜 합니다.",
+      "now": "Bragnan은 가능한 한 빨리 지금까지 찾은 내용으로 답변합니다.",
+      "about": "Bragnan은 검색을 줄이고 확인을 덜 하며 약 3분 이내에 답변합니다. 확인하지 않은 내용을 알려줍니다.",
+      "remove": "필요한 만큼 시간을 들이세요",
+      "offAbout": "Bragnan은 요청에 필요한 만큼 검색하고 확인합니다.",
+      "late": {
+        "said": "Bragnan은 이 요청을 {minutes, plural, one {#분} other {#분}} 동안 처리해 왔습니다. 빠른 모드에서는 지금까지 찾은 내용으로 답변하고 확인하지 않은 내용을 알려줍니다.",
+        "do": "빠른 모드로 답변"
+      }
+    },
+    "marks": {
+      "label": "이 요청에 사용되는 기능",
+      "byBragnan": "Bragnan이 켠 심층 리서치",
+      "reason": "Bragnan이 다음 이유로 켰습니다: {reason}"
     },
     "asGoal": {
       "title": "목표",
@@ -50774,6 +51068,10 @@
           "name": "التحقق قبل الإجابة",
           "about": "يمكن للناس أن يطلبوا من Bragnan مراجعة إجابته نقطة بنقطة مقابل ما طلبوه، وتصحيحها قبل أن يروها. يقترح ذلك من تلقاء نفسه عندما يحتوي الطلب على شروط كثيرة. يستخدم كل تحقق النموذج مرة أخرى، بحد أقصى 3 تصحيحًا."
         },
+        "fast": {
+          "name": "الوضع السريع",
+          "about": "يمكن للأشخاص اختيار إجابة سريعة لطلب ما، مع عمليات بحث أقل وتحقّق أقل. عندما يستغرق الطلب وقتًا طويلًا، يعرض Bragnan أن يجيب فورًا بما وجده."
+        },
         "accept_all": {
           "name": "قبول كل شيء",
           "about": "يمكن للأشخاص إيقاف الأسئلة في محادثة واحدة: يتصرف المساعد بعدها دون أن يسألهم أولاً. لكنه لا يزال يسأل قبل الدفع أو حذف مدخل من الخزنة أو تغيير إعدادات النسخة، وعندما تحاول صفحة التلاعب به."
@@ -50969,7 +51267,7 @@
       },
       "quick": {
         "name": "سريع",
-        "chip": "إجابة سريعة",
+        "chip": "تفكير قليل",
         "about": "يجيب بقليل من التفكير أو بدونه. أسرع وأرخص؛ أقل يقينًا في الأسئلة الصعبة."
       },
       "deep": {
@@ -51109,6 +51407,23 @@
       "shared": "يكتب آخرون في هذه المحادثة: ما يُفعل هناك يُقبل واحداً تلو الآخر.",
       "still": "كل شيء مقبول في هذه المحادثة، لكن هذا أحد الأشياء القليلة التي يسألك عنها Bragnan دائماً.",
       "conversation": "في هذه المحادثة بأكملها"
+    },
+    "fast": {
+      "title": "الوضع السريع",
+      "hint": "إجابة خلال نحو 3 دقيقة: عمليات بحث أقل، وتحقّق أقل.",
+      "now": "يجيب Bragnan في أقرب وقت ممكن، بما وجده حتى الآن.",
+      "about": "يجري Bragnan عمليات بحث أقل، ويتحقّق أقل، ويجيب خلال نحو 3 دقيقة. ويذكر ما لم يتحقّق منه.",
+      "remove": "إعطاؤه الوقت الذي يحتاجه",
+      "offAbout": "يبحث Bragnan ويتحقّق بقدر ما يتطلبه الطلب.",
+      "late": {
+        "said": "يعمل Bragnan على هذا منذ {minutes, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}. في الوضع السريع، يجيب الآن بما وجده، ويذكر ما لم يتحقّق منه.",
+        "do": "الإجابة في الوضع السريع"
+      }
+    },
+    "marks": {
+      "label": "ما يعمل به هذا الطلب",
+      "byBragnan": "بحث معمّق، مفعّل من قِبل Bragnan",
+      "reason": "فعّله Bragnan لهذا السبب: {reason}"
     },
     "asGoal": {
       "title": "هدف",
@@ -54300,6 +54615,10 @@
           "name": "उत्तर देने से पहले जाँच",
           "about": "लोग Bragnan से कह सकते हैं कि वह अपने उत्तर को उनकी माँगों के अनुसार बिंदु-दर-बिंदु देखे, और दिखाने से पहले उसे सुधारे। जब किसी अनुरोध में कई शर्तें हों, तो वह स्वयं यह प्रस्ताव देता है। हर जाँच में मॉडल का फिर से उपयोग होता है, अधिकतम 3 सुधार।"
         },
+        "fast": {
+          "name": "तेज़ मोड",
+          "about": "लोग किसी अनुरोध के लिए तेज़ उत्तर चुन सकते हैं, जिसमें कम खोजें और कम जाँच होती है। जब कोई अनुरोध लंबे समय तक चलता है, तो Bragnan जो कुछ पाया है उसी से तुरंत उत्तर देने का प्रस्ताव करता है।"
+        },
         "accept_all": {
           "name": "सब कुछ स्वीकार करें",
           "about": "लोग एक बातचीत में सवाल रोक सकते हैं: सहायक तब पहले उनसे पूछे बिना काम करता है। भुगतान करने, वॉल्ट की कोई प्रविष्टि हटाने या इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे बहकाने की कोशिश करता है, तब भी वह पूछता है।"
@@ -54495,7 +54814,7 @@
       },
       "quick": {
         "name": "त्वरित",
-        "chip": "त्वरित उत्तर",
+        "chip": "थोड़ी सोच",
         "about": "यह कम सोच के साथ या बिना सोचे उत्तर देता है। तेज़ और सस्ता; कठिन प्रश्न पर कम निश्चित।"
       },
       "deep": {
@@ -54635,6 +54954,23 @@
       "shared": "इस बातचीत में दूसरे लिखते हैं: वहाँ जो किया जाता है वह एक-एक करके स्वीकार किया जाता है।",
       "still": "इस बातचीत में सब कुछ स्वीकार किया गया है, लेकिन यह उन कुछ चीज़ों में से एक है जिनके बारे में Bragnan हमेशा आपसे पूछता है।",
       "conversation": "इस पूरी बातचीत में"
+    },
+    "fast": {
+      "title": "तेज़ मोड",
+      "hint": "लगभग 3 मिनट में उत्तर: कम खोजें, और कम जाँच।",
+      "now": "Bragnan जितनी जल्दी हो सके, अब तक जो पाया है उसी से उत्तर देता है।",
+      "about": "Bragnan कम खोजें करता है, कम जाँचता है, और लगभग 3 मिनट में उत्तर देता है। यह बताता है कि उसने क्या जाँचा नहीं।",
+      "remove": "जितना समय चाहिए उतना लेने दें",
+      "offAbout": "Bragnan अनुरोध को जितनी आवश्यकता हो उतनी खोज और जाँच करता है।",
+      "late": {
+        "said": "Bragnan इस पर {minutes, plural, one {# मिनट} other {# मिनट}} से काम कर रहा है। तेज़ मोड में, यह अब तक जो पाया है उसी से अभी उत्तर देता है, और बताता है कि उसने क्या जाँचा नहीं।",
+        "do": "तेज़ मोड में उत्तर दें"
+      }
+    },
+    "marks": {
+      "label": "यह अनुरोध किन चीज़ों के साथ काम करता है",
+      "byBragnan": "गहन शोध, Bragnan द्वारा चालू किया गया",
+      "reason": "Bragnan ने इसे इस कारण से चालू किया: {reason}"
     },
     "asGoal": {
       "title": "लक्ष्य",
@@ -57826,6 +58162,10 @@
           "name": "Cavab verməzdən əvvəl yoxlama",
           "about": "İnsanlar Bragnandan cavabını soruşduqları şeylərlə bənd-bənd müqayisə etməsini və onu görməzdən əvvəl düzəltməsini xahiş edə bilərlər. Sorğuda çoxlu şərt olduqda o, bunu özü təklif edir. Hər yoxlama modeli yenidən istifadə edir, ən çoxu 3 düzəliş."
         },
+        "fast": {
+          "name": "Sürətli rejim",
+          "about": "İnsanlar sorğu üçün sürətli cavab seçə bilər: daha az axtarış və daha az yoxlama ilə. Sorğu uzun müddət işləyəndə Bragnan tapdıqları ilə dərhal cavab verməyi təklif edir."
+        },
         "accept_all": {
           "name": "Hər şeyi qəbul et",
           "about": "İnsanlar bir söhbətdə sualları dayandıra bilər: köməkçi bundan sonra onlardan soruşmadan hərəkət edir. Yenə də ödəniş etməzdən, seyfin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur."
@@ -58021,7 +58361,7 @@
       },
       "quick": {
         "name": "Sürətli",
-        "chip": "Sürətli cavab",
+        "chip": "Az düşünmə",
         "about": "Az düşünərək və ya heç düşünmədən cavab verir. Daha sürətli və daha ucuz; çətin sualda daha az əmin."
       },
       "deep": {
@@ -58161,6 +58501,23 @@
       "shared": "Bu söhbətdə başqaları da yazır: orada görülən işlər bir-bir qəbul edilir.",
       "still": "Bu söhbətdə hər şey qəbul edilib, lakin bu, Bragnanın həmişə sizdən soruşduğu azsaylı şeylərdən biridir.",
       "conversation": "Bütün bu söhbətdə"
+    },
+    "fast": {
+      "title": "Sürətli rejim",
+      "hint": "Təxminən 3 dəqiqə ərzində cavab: daha az axtarış və daha az yoxlama.",
+      "now": "Bragnan bacardığı qədər tez, indiyə qədər tapdıqları ilə cavab verir.",
+      "about": "Bragnan daha az axtarış edir, daha az yoxlayır və təxminən 3 dəqiqə ərzində cavab verir. Nəyi yoxlamadığını bildirir.",
+      "remove": "Lazım olan vaxtı ver",
+      "offAbout": "Bragnan sorğunun tələb etdiyi qədər axtarır və yoxlayır.",
+      "late": {
+        "said": "Bragnan bunun üzərində {minutes, plural, one {# dəqiqə} other {# dəqiqə}} işləyir. Sürətli rejimdə o, indi tapdıqları ilə cavab verir və nəyi yoxlamadığını bildirir.",
+        "do": "Sürətli rejimdə cavab ver"
+      }
+    },
+    "marks": {
+      "label": "Bu sorğu nə ilə işləyir",
+      "byBragnan": "Dərin araşdırma, Bragnan tərəfindən aktivləşdirilib",
+      "reason": "Bragnan bunu bu səbəbdən aktivləşdirdi: {reason}"
     },
     "asGoal": {
       "title": "Məqsəd",
@@ -61352,6 +61709,10 @@
           "name": "Ստուգում պատասխանելուց առաջ",
           "about": "Մարդիկ կարող են խնդրել Bragnan-ին կետ առ կետ վերանայել իր պատասխանը՝ ըստ իրենց խնդրածի, և ուղղել այն նախքան նրանք կտեսնեն այն։ Այն ինքն է առաջարկում դա, երբ հարցումը շատ պայմաններ ունի։ Յուրաքանչյուր ստուգում կրկին օգտագործում է մոդելը՝ առավելագույնը 3 ուղղում։"
         },
+        "fast": {
+          "name": "Արագ ռեժիմ",
+          "about": "Մարդիկ կարող են հարցման համար ընտրել արագ պատասխան՝ ավելի քիչ որոնումներով և ավելի քիչ ստուգումներով։ Երբ հարցումը երկար է տևում, Bragnan-ը առաջարկում է անմիջապես պատասխանել այն ամենով, ինչ գտել է։"
+        },
         "accept_all": {
           "name": "Ընդունել ամեն ինչ",
           "about": "Մարդիկ կարող են դադարեցնել հարցերը մեկ զրույցում։ Օգնականն այդ դեպքում գործում է առանց նրանց նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, պահոցի գրառումը ջնջելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև երբ էջը փորձում է մանիպուլացնել այն։"
@@ -61547,7 +61908,7 @@
       },
       "quick": {
         "name": "Արագ",
-        "chip": "Արագ պատասխան",
+        "chip": "Քիչ մտածել",
         "about": "Այն պատասխանում է քիչ մտածելով կամ ընդհանրապես առանց մտածելու։ Ավելի արագ և էժան; ավելի քիչ վստահ դժվար հարցի վրա։"
       },
       "deep": {
@@ -61687,6 +62048,23 @@
       "shared": "Ուրիշներն են գրում այս զրույցում։ Այնտեղ կատարվածն ընդունվում է մեկ առ մեկ։",
       "still": "Այս զրույցում ամեն ինչ ընդունված է, բայց սա այն քիչ բաներից է, որ Bragnan-ը միշտ հարցնում է ձեզ։",
       "conversation": "Այս ամբողջ զրույցում"
+    },
+    "fast": {
+      "title": "Արագ ռեժիմ",
+      "hint": "Պատասխան մոտավորապես 3 րոպեի ընթացքում՝ ավելի քիչ որոնումներ և ավելի քիչ ստուգումներ։",
+      "now": "Bragnan-ը պատասխանում է հնարավորինս շուտ՝ այն ամենով, ինչ մինչ այժմ գտել է։",
+      "about": "Bragnan-ը կատարում է ավելի քիչ որոնումներ, ավելի քիչ է ստուգում և պատասխանում է մոտավորապես 3 րոպեի ընթացքում։ Այն նշում է, թե ինչ չի ստուգել։",
+      "remove": "Տվեք այն ժամանակը, որն անհրաժեշտ է",
+      "offAbout": "Bragnan-ը որոնում և ստուգում է այնքան, որքան անհրաժեշտ է հարցմանը։",
+      "late": {
+        "said": "Bragnan-ը աշխատում է այս հարցման վրա արդեն {minutes, plural, one {# րոպե} other {# րոպե}}։ Արագ ռեժիմում այն հիմա պատասխանում է այն ամենով, ինչ գտել է, և նշում է, թե ինչ չի ստուգել։",
+        "do": "Պատասխանել արագ ռեժիմում"
+      }
+    },
+    "marks": {
+      "label": "Ինչով է աշխատում այս հարցումը",
+      "byBragnan": "Խորը հետազոտություն՝ միացված Bragnan-ի կողմից",
+      "reason": "Bragnan-ը միացրել է այն այս պատճառով՝ {reason}"
     },
     "asGoal": {
       "title": "Նպատակ",
@@ -64878,6 +65256,10 @@
           "name": "შემოწმება პასუხის გაცემამდე",
           "about": "ადამიანებს შეუძლიათ სთხოვონ Bragnan-ს, პუნქტობრივად გადახედოს თავის პასუხს მათი მოთხოვნის მიხედვით და გაასწოროს ის, სანამ ისინი ნახავენ. Bragnan თავად სთავაზობს ამას, როცა მოთხოვნას ბევრი პირობა აქვს. ყოველი შემოწმება კვლავ იყენებს მოდელს, მაქსიმუმ 3 შესწორება."
         },
+        "fast": {
+          "name": "სწრაფი რეჟიმი",
+          "about": "ადამიანებს შეუძლიათ მოთხოვნისთვის სწრაფი პასუხის არჩევა, ნაკლები ძიებითა და ნაკლები შემოწმებით. როდესაც მოთხოვნაზე მუშაობა დიდხანს გრძელდება, Bragnan გვთავაზობს დაუყოვნებლივ უპასუხოს იმით, რაც უკვე იპოვა."
+        },
         "accept_all": {
           "name": "ყველაფრის მიღება",
           "about": "ადამიანებს შეუძლიათ შეაჩერონ კითხვები ერთ საუბარში: ასისტენტი შემდეგ მოქმედებს ისე, რომ ჯერ არ ჰკითხავს მათ. ის მაინც იკითხავს გადახდამდე, სეიფის ჩანაწერის წაშლამდე ან ინსტანციის პარამეტრების შეცვლამდე, ასევე მაშინ, როცა გვერდი ცდილობს მის მანიპულირებას."
@@ -65073,7 +65455,7 @@
       },
       "quick": {
         "name": "სწრაფი",
-        "chip": "სწრაფი პასუხი",
+        "chip": "მცირე ფიქრი",
         "about": "პასუხობს მცირე აზროვნებით, ან საერთოდ არ აზროვნებს. უფრო სწრაფი და იაფი; ნაკლებად დარწმუნებული რთულ კითხვაზე."
       },
       "deep": {
@@ -65213,6 +65595,23 @@
       "shared": "სხვები წერენ ამ საუბარში: რაც იქ კეთდება, მიიღება სათითაოდ.",
       "still": "ამ საუბარში ყველაფერი მიღებულია, მაგრამ ეს ერთ-ერთი იმ მცირერიცხოვანი რამ არის, რაზეც Bragnan ყოველთვის გკითხავთ.",
       "conversation": "მთელ ამ საუბარში"
+    },
+    "fast": {
+      "title": "სწრაფი რეჟიმი",
+      "hint": "პასუხი დაახლოებით 3 წუთში: ნაკლები ძიება და ნაკლები შემოწმება.",
+      "now": "Bragnan პასუხობს რაც შეიძლება მალე, იმით, რაც ჯერჯერობით იპოვა.",
+      "about": "Bragnan აკეთებს ნაკლებ ძიებას, ნაკლებს ამოწმებს და პასუხობს დაახლოებით 3 წუთში. ის ამბობს, რისი შემოწმება არ მოასწრო.",
+      "remove": "საჭირო დროის მიცემა",
+      "offAbout": "Bragnan ეძებს და ამოწმებს იმდენს, რამდენიც მოთხოვნას სჭირდება.",
+      "late": {
+        "said": "Bragnan ამაზე მუშაობს {minutes, plural, one {# წუთი} other {# წუთი}}. სწრაფ რეჟიმში ის ახლა პასუხობს იმით, რაც იპოვა, და ამბობს, რისი შემოწმება არ მოასწრო.",
+        "do": "სწრაფ რეჟიმში პასუხის გაცემა"
+      }
+    },
+    "marks": {
+      "label": "რასთან მუშაობს ეს მოთხოვნა",
+      "byBragnan": "ღრმა კვლევა, ჩართული Bragnan-ის მიერ",
+      "reason": "Bragnan-მა ის ამ მიზეზით ჩართო: {reason}"
     },
     "asGoal": {
       "title": "მიზანი",
@@ -68404,6 +68803,10 @@
           "name": "Yanıtlamadan önce kontrol etme",
           "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla 3 düzeltme yapılır."
         },
+        "fast": {
+          "name": "Hızlı mod",
+          "about": "Kişiler bir istek için hızlı bir yanıt seçebilir; daha az arama yapılır ve daha az kontrol edilir. Bir istek uzun süre çalıştığında Bragnan, bulduğu şeylerle hemen yanıt vermeyi önerir."
+        },
         "accept_all": {
           "name": "Her şeyi kabul edin",
           "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar."
@@ -68599,7 +69002,7 @@
       },
       "quick": {
         "name": "Hızlı",
-        "chip": "Hızlı yanıt",
+        "chip": "Az düşünme",
         "about": "Az düşünerek veya hiç düşünmeden yanıt verir. Daha hızlı ve daha ucuz; zor bir soruda daha az emin."
       },
       "deep": {
@@ -68739,6 +69142,23 @@
       "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
       "still": "Bu konuşmada her şey kabul edildi, ancak bu, Bragnan'ın her zaman size sorduğu az sayıdaki şeyden biridir.",
       "conversation": "Bu konuşmanın tamamında"
+    },
+    "fast": {
+      "title": "Hızlı mod",
+      "hint": "Yaklaşık 3 dakika içinde bir yanıt: daha az arama ve daha az kontrol.",
+      "now": "Bragnan, şimdiye kadar bulduğu şeylerle mümkün olan en kısa sürede yanıt verir.",
+      "about": "Bragnan daha az arama yapar, daha az kontrol eder ve yaklaşık 3 dakika içinde yanıt verir. Kontrol etmediği şeyleri söyler.",
+      "remove": "İhtiyaç duyduğu zamanı verin",
+      "offAbout": "Bragnan, isteğin gerektirdiği kadar arar ve kontrol eder.",
+      "late": {
+        "said": "Bragnan bu istek üzerinde {minutes, plural, one {# dakikadır} other {# dakikadır}} çalışıyor. Hızlı modda, şimdi bulduğu şeylerle yanıt verir ve kontrol etmediği şeyleri söyler.",
+        "do": "Hızlı modda yanıtla"
+      }
+    },
+    "marks": {
+      "label": "Bu isteğin çalıştığı şeyler",
+      "byBragnan": "Bragnan tarafından açılan derin araştırma",
+      "reason": "Bragnan bunu şu nedenle açtı: {reason}"
     },
     "asGoal": {
       "title": "Hedef",
@@ -71930,6 +72350,10 @@
           "name": "Проверка перед ответом",
           "about": "Люди могут попросить Bragnan пройтись по своему ответу пункт за пунктом в соответствии с тем, что они просили, и исправить его до того, как они его увидят. Он сам предлагает это, когда в запросе много условий. Каждая проверка снова использует модель, не более 3 исправлений."
         },
+        "fast": {
+          "name": "Быстрый режим",
+          "about": "Люди могут выбрать быстрый ответ на запрос: меньше поисков и меньше проверок. Если запрос выполняется долго, Bragnan предлагает сразу ответить тем, что уже нашёл."
+        },
         "accept_all": {
           "name": "Принимать всё",
           "about": "Люди могут отключить вопросы в одном разговоре: тогда ассистент действует, не спрашивая их. Он всё равно спрашивает перед оплатой, удалением записи хранилища или изменением настроек экземпляра, а также когда страница пытается им манипулировать."
@@ -72125,7 +72549,7 @@
       },
       "quick": {
         "name": "Быстрый",
-        "chip": "Быстрый ответ",
+        "chip": "Немного размышлений",
         "about": "Отвечает с минимальным размышлением или без него. Быстрее и дешевле; менее уверен в сложных вопросах."
       },
       "deep": {
@@ -72265,6 +72689,23 @@
       "shared": "В этом разговоре пишут другие: то, что там делается, принимается по отдельности.",
       "still": "В этом разговоре принимается всё, но это одно из немногих, о чём Bragnan всегда спрашивает вас.",
       "conversation": "Во всём этом разговоре"
+    },
+    "fast": {
+      "title": "Быстрый режим",
+      "hint": "Ответ примерно за 3 мин.: меньше поисков и меньше проверок.",
+      "now": "Bragnan отвечает, как только может, тем, что уже нашёл.",
+      "about": "Bragnan делает меньше поисков, меньше проверяет и отвечает примерно за 3 мин. Он сообщает, что не проверил.",
+      "remove": "Дать ему столько времени, сколько нужно",
+      "offAbout": "Bragnan ищет и проверяет столько, сколько нужно для запроса.",
+      "late": {
+        "said": "Bragnan работает над этим уже {minutes, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}. В быстром режиме он отвечает сейчас тем, что нашёл, и сообщает, что не проверил.",
+        "do": "Ответить в быстром режиме"
+      }
+    },
+    "marks": {
+      "label": "С чем работает этот запрос",
+      "byBragnan": "Глубокое исследование, включённое Bragnan",
+      "reason": "Bragnan включил его по этой причине: {reason}"
     },
     "asGoal": {
       "title": "Цель",
@@ -75456,6 +75897,10 @@
           "name": "Перевірка перед відповіддю",
           "about": "Люди можуть попросити Bragnan пройтися по своїй відповіді пункт за пунктом відповідно до того, що вони просили, і виправити її, перш ніж побачать її. Він сам пропонує це, коли запит має багато умов. Кожна перевірка знову використовує модель, щонайбільше 3 виправлень."
         },
+        "fast": {
+          "name": "Швидкий режим",
+          "about": "Люди можуть вибрати швидку відповідь на запит із меншою кількістю пошуків і меншою перевіркою. Коли запит обробляється довго, Bragnan пропонує одразу відповісти тим, що вже знайшов."
+        },
         "accept_all": {
           "name": "Приймати все",
           "about": "Люди можуть вимкнути запитання в одній розмові: тоді помічник діє, не питаючи їх спочатку. Він усе ще питає перед оплатою, видаленням запису зі сховища або зміною налаштувань інстансу, а також коли сторінка намагається ним маніпулювати."
@@ -75651,7 +76096,7 @@
       },
       "quick": {
         "name": "Швидко",
-        "chip": "Швидка відповідь",
+        "chip": "Мало роздумів",
         "about": "Відповідає з мінімальним мисленням або без нього. Швидше та дешевше; менш впевнено на складному запитанні."
       },
       "deep": {
@@ -75791,6 +76236,23 @@
       "shared": "Інші пишуть у цій розмові: те, що там робиться, приймається по одному.",
       "still": "У цій розмові приймається все, але це одна з небагатьох речей, про які Bragnan завжди питає вас.",
       "conversation": "У всій цій розмові"
+    },
+    "fast": {
+      "title": "Швидкий режим",
+      "hint": "Відповідь приблизно за 3 хв: менше пошуків і менше перевірок.",
+      "now": "Bragnan відповідає, щойно може, тим, що вже знайшов.",
+      "about": "Bragnan робить менше пошуків, менше перевіряє й відповідає приблизно за 3 хв. Він повідомляє, що не перевірив.",
+      "remove": "Дати стільки часу, скільки потрібно",
+      "offAbout": "Bragnan шукає й перевіряє стільки, скільки потрібно для запиту.",
+      "late": {
+        "said": "Bragnan працює над цим уже {minutes, plural, one {# хвилину} few {# хвилини} many {# хвилин} other {# хвилини}}. У швидкому режимі він відповідає зараз тим, що знайшов, і повідомляє, що не перевірив.",
+        "do": "Відповісти у швидкому режимі"
+      }
+    },
+    "marks": {
+      "label": "Що використовується для цього запиту",
+      "byBragnan": "Глибоке дослідження, увімкнене Bragnan",
+      "reason": "Bragnan увімкнув його з такої причини: {reason}"
     },
     "asGoal": {
       "title": "Ціль",

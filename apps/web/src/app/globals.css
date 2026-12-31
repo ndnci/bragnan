@@ -1337,6 +1337,39 @@ body:has(.speech-line) .bar-shortcuts {
 .run-page > .handed-by {
   align-self: center;
 }
+/* What a request works with, above its question: on the sky too, so each has a ground of its own. */
+.asked-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-end;
+  justify-content: flex-end;
+  gap: 5px;
+  max-width: min(676px, 96%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.asked-marks span[data-mark] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  cursor: default;
+}
+.asked-marks svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.run-page > .asked-marks {
+  align-self: center;
+  justify-content: center;
+}
 /* What was asked, as a message of the person, above its answer. */
 .asked {
   display: flex;

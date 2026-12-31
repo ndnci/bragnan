@@ -147,6 +147,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "every new request checks its answer before it gives it: true or false",
     ),
     (
+        "usual-fast",
+        "preferences.usual_fast",
+        "every new request gives a quick answer, with less checked: true or false",
+    ),
+    (
         "usual-accept-all",
         "preferences.usual_accept_all",
         "every new conversation accepts beforehand what your assistant does, but for a few things such as paying: true or false",

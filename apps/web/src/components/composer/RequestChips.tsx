@@ -6,6 +6,7 @@ import {
   IconBulb,
   IconChecks,
   IconCoins,
+  IconRun,
   IconShieldCheck,
   IconTargetArrow,
   IconTelescope,
@@ -92,6 +93,21 @@ export function AcceptChip({ onRemove }: { onRemove: () => void }) {
       testId="accept-chip"
       icon={<IconChecks size={14} aria-hidden="true" />}
       label={t("chip")}
+      about={t("about")}
+      remove={t("remove")}
+      onRemove={onRemove}
+    />
+  );
+}
+
+/** A quick answer (ADR-0286): of the next message, or of the request at work. */
+export function FastChip({ onRemove }: { onRemove: () => void }) {
+  const t = useTranslations("fast");
+  return (
+    <Chip
+      testId="fast-chip"
+      icon={<IconRun size={14} aria-hidden="true" />}
+      label={t("title")}
       about={t("about")}
       remove={t("remove")}
       onRemove={onRemove}

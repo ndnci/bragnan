@@ -348,6 +348,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_edit_messages",
       "options.units.feature_thoughts",
       "options.units.feature_self_check",
+      "options.units.feature_fast",
       "options.units.feature_accept_all",
       "options.units.feature_advice",
       "options.units.feature_compare_models",

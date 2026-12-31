@@ -59,6 +59,28 @@ pub struct RunLimits {
     pub minutes: Option<u32>,
 }
 
+impl RunLimits {
+    /// The most of a quick request (ADR-0286): it answers with what it has then, and never waits there.
+    pub const FAST_TURNS: u32 = 8;
+    pub const FAST_ACTIONS: u32 = 20;
+    pub const FAST_MINUTES: u32 = 3;
+
+    /// Those of a quick request, which never has more than these.
+    pub fn fast(self) -> Self {
+        Self {
+            turns: self.turns.min(Self::FAST_TURNS),
+            actions: self.actions.min(Self::FAST_ACTIONS),
+            tokens: self.tokens,
+            helpers: 0,
+            helpers_at_once: self.helpers_at_once,
+            minutes: Some(
+                self.minutes
+                    .map_or(Self::FAST_MINUTES, |m| m.min(Self::FAST_MINUTES)),
+            ),
+        }
+    }
+}
+
 /// The limits of the instance: for an ordinary request and for a deep research.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RequestLimits {

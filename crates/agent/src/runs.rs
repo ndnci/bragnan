@@ -109,6 +109,10 @@ pub struct Run {
     pub urgent: bool,
     /// It checks its answer before it gives it (ADR-0237).
     pub self_check: bool,
+    /// The person wants a quick answer (ADR-0286).
+    pub fast: bool,
+    /// The person gave a goal with it (ADR-0193): it is its first turn.
+    pub goal: bool,
     /// The person accepts beforehand what is done in its conversation (ADR-0283).
     pub accept_all: bool,
     /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, or `urgent` for the request itself.
@@ -152,6 +156,9 @@ impl Run {
     }
 }
 
+/// Quick answers (ADR-0286), as the switches of the instance name them.
+pub const FAST_FEATURE: &str = "fast";
+
 /// Why a request that reached a limit stopped: its steps, its actions, its tokens, its time, the
 /// budget the person gave it, or that budget while nobody knows what the model costs.
 pub const LIMIT_REASONS: [&str; 6] = [
@@ -181,7 +188,8 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
      (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id, asked_in,
      coalesce((SELECT v.accept_all FROM conversations v WHERE v.id = runs.conversation_id), false) AS accept_all,
-     purpose, branch_id, compared, interprets, urgent, self_check, advice, gives_way_to,
+     purpose, branch_id, compared, interprets, urgent, self_check, fast,
+     EXISTS (SELECT 1 FROM goal_turns t WHERE t.run_id = runs.id AND t.turn = 1) AS goal, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
      handed_by,
@@ -279,6 +287,9 @@ pub struct StartRun {
     pub urgent: bool,
     /// It checks its answer against what was asked, and corrects it, before it gives it (ADR-0237).
     pub self_check: bool,
+    /// The person wants a quick answer (ADR-0286): no deep research, no helper, no check, and an answer with what it has after
+    /// a few minutes. A deep research or a goal asked with it goes first.
+    pub fast: bool,
     /// What is done in its conversation is accepted beforehand, or not any more; `None`: as the conversation says
     /// already (ADR-0283).
     pub accept_all: Option<bool>,
@@ -607,9 +618,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
                            research, budget_micros, time_limit_min, near_context_id, new_topic, purpose, compared,
-                           interprets, thinking, urgent, handed_by, self_check, asked_in)
+                           interprets, thinking, urgent, handed_by, self_check, fast, asked_in)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23,
-                 $24, $25, $26, $27, $28,
+                 $24, $25, $26, $27, $28, $30,
                  (SELECT w.id FROM workspaces w WHERE w.id = $29 AND w.kind <> 'personal' AND w.id = ANY (app_workspaces())))
          RETURNING {RUN_COLUMNS}"
     )))
@@ -648,6 +659,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.handed.as_ref().map(|h| h.by))
     .bind(input.self_check)
     .bind(input.workspace_id)
+    .bind(input.fast && !input.research && input.goal.is_none())
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -725,7 +737,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .await?;
     // What the person gave the request, for the screens that follow it.
     let mut last_seq = 1;
-    if run.research.is_some() || run.budget_micros.is_some() || run.time_limit_min.is_some() {
+    if run.fast || run.research.is_some() || run.budget_micros.is_some() || run.time_limit_min.is_some() {
         events::append(
             &mut tx,
             scope.tenant_id,
@@ -739,7 +751,16 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     }
     enqueue(&mut tx, scope, run_id, &format!("run:{run_id}")).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok((Run { last_seq, ..run }, message))
+    // It became one just now.
+    let goal = matches!(input.goal, Some(crate::goals::Towards::Said));
+    Ok((
+        Run {
+            last_seq,
+            goal,
+            ..run
+        },
+        message,
+    ))
 }
 
 /// A model chosen for a run, and the space whose setting allowed it.
@@ -1410,6 +1431,8 @@ pub struct LimitsChange {
     pub time_limit_min: Option<Option<i32>>,
     /// Deep research on or off. Off, the assistant does not turn it on again.
     pub research: Option<bool>,
+    /// A quick answer, or not any more. Turning it on ends a deep research, and the other way round.
+    pub fast: Option<bool>,
     /// The limits of the instance once more.
     pub more: bool,
 }
@@ -1442,14 +1465,18 @@ pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -
         Some(true) if run.researching() => run.research.clone(),
         Some(true) => Some("person".to_owned()),
         Some(false) => Some("never".to_owned()),
+        // The assistant may turn it on again once the person wants more than a quick answer.
+        None if change.fast == Some(true) && run.researching() => None,
         None => run.research.clone(),
     };
+    let fast = change.fast.unwrap_or(run.fast && change.research != Some(true));
     sqlx::query(
         "UPDATE runs SET budget_micros = CASE WHEN $2 THEN $3 ELSE budget_micros END,
                          time_limit_min = CASE WHEN $4 THEN $5 ELSE time_limit_min END,
                          research = $6,
                          research_reason = CASE WHEN $6 IS DISTINCT FROM research THEN NULL ELSE research_reason END,
-                         rounds = CASE WHEN $7 THEN least(rounds + 1, 1000) ELSE rounds END
+                         rounds = CASE WHEN $7 THEN least(rounds + 1, 1000) ELSE rounds END,
+                         fast = $8
          WHERE id = $1",
     )
     .bind(id)
@@ -1459,6 +1486,7 @@ pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -
     .bind(change.time_limit_min.flatten())
     .bind(&research)
     .bind(change.more)
+    .bind(fast)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -1473,14 +1501,16 @@ pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -
     )
     .await?;
     if run.at_a_limit() {
+        // A quick answer goes past the limits of the instance: it ends with what it has.
+        let ends = change.fast == Some(true);
         let lifted = match run.stop_reason.as_deref() {
             Some("request_budget") => change.budget_micros.is_some(),
             // Another amount would not be followed either: only no budget lets it go on.
             Some("cost_unknown") => change.budget_micros == Some(None),
             Some("time_limit") => {
-                change.time_limit_min.is_some() || change.more || change.research == Some(true)
+                ends || change.time_limit_min.is_some() || change.more || change.research == Some(true)
             }
-            _ => change.more || change.research == Some(true),
+            _ => ends || change.more || change.research == Some(true),
         };
         if lifted {
             go_on(&mut tx, scope, id).await?;
@@ -1495,7 +1525,7 @@ pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -
 pub fn limits_payload(run: &Run, by: &str) -> serde_json::Value {
     json!({ "by": by, "budget_micros": run.budget_micros, "time_limit_min": run.time_limit_min,
             "research": run.research, "research_reason": run.research_reason, "rounds": run.rounds,
-            "went_on": run.went_on })
+            "went_on": run.went_on, "fast": run.fast })
 }
 
 /// The person asks for what the request found so far: it stops working and writes its conclusion.
@@ -1809,6 +1839,8 @@ pub struct Controls {
     /// The person asked for what it has: it writes its conclusion.
     pub conclude: bool,
     pub research: bool,
+    /// The person wants a quick answer (ADR-0286).
+    pub fast: bool,
     /// It moves the person in from another assistant: as long as a deep research.
     pub moving: bool,
     /// How many times the person gave it the limits of the instance again.
@@ -1826,14 +1858,15 @@ impl Controls {
     pub fn limits(&self, of: &RequestLimits) -> RunLimits {
         let base = of.of(self.research || self.moving);
         let times = self.rounds.saturating_add(1);
-        RunLimits {
+        let given = RunLimits {
             turns: base.turns.saturating_mul(times),
             actions: base.actions.saturating_mul(times),
             tokens: base.tokens.saturating_mul(u64::from(times)),
             helpers: base.helpers.saturating_mul(times),
             helpers_at_once: base.helpers_at_once,
             minutes: self.minutes.or(base.minutes.map(|m| m.saturating_mul(times))),
-        }
+        };
+        if self.fast { given.fast() } else { given }
     }
 }
 
@@ -1846,14 +1879,15 @@ type ControlRow = (
     Option<i32>,
     i64,
     Option<String>,
+    bool,
 );
 
 pub async fn controls(db: &Db, scope: Scope, id: Uuid) -> Result<Controls, Error> {
     let mut tx = db.scoped(scope).await?;
-    let (cancel, pause, conclude, research, rounds, minutes, worked_ms, purpose): ControlRow =
+    let (cancel, pause, conclude, research, rounds, minutes, worked_ms, purpose, fast): ControlRow =
         sqlx::query_as(
             "SELECT cancel_requested, pause_requested, conclude, research, rounds, time_limit_min, worked_ms,
-                purpose
+                purpose, fast
          FROM runs WHERE id = $1",
         )
         .bind(id)
@@ -1866,6 +1900,7 @@ pub async fn controls(db: &Db, scope: Scope, id: Uuid) -> Result<Controls, Error
         pause,
         conclude,
         research: matches!(research.as_deref(), Some("person" | "agent")),
+        fast,
         moving: purpose.as_deref() == Some(crate::moving::MOVING),
         rounds: u32::try_from(rounds).unwrap_or(0),
         minutes: minutes.and_then(|m| u32::try_from(m).ok()),
