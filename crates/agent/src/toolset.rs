@@ -27,6 +27,7 @@ use crate::tools::features::REQUEST;
 use crate::tools::my_browser;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::tables;
+use crate::tools::things;
 use crate::tools::{Registry, ToolDef};
 
 #[cfg(test)]
@@ -44,6 +45,8 @@ const PAGE_TOOLS: &str = "browser_read, browser_act";
 const SCREEN_TOOLS: &str = "computer_act";
 /// What a table that was looked at or made is used with: it is then read, filled or changed.
 const TABLE_TOOLS: &str = "find_rows, save_rows, change_table";
+/// What was found by its address or its name may be what they want to delete.
+const THING_TOOLS: &str = things::DELETE;
 /// The same for a page of the person's own browser.
 const MY_PAGE_TOOLS: &str = "my_browser_act";
 pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
@@ -141,7 +144,12 @@ pub async fn select(
         .collect();
     offered.insert(FIND_TOOLS.to_string());
     // A tool the request names exactly (a person, or a skill's steps) is offered first.
-    for d in all.iter().filter(|d| !d.core && names(query, d.name)) {
+    // So is what reads the address of something in Bragnan, when they paste one (ADR-0277).
+    let pasted = things::mentioned(query);
+    for d in all
+        .iter()
+        .filter(|d| !d.core && (names(query, d.name) || (pasted && d.name == things::FIND)))
+    {
         if offered.len() >= max {
             break;
         }
@@ -214,6 +222,11 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == my_browser::READ => Some(MY_PAGE_TOOLS),
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == things::FIND => Some(THING_TOOLS),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))

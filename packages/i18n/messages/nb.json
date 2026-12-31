@@ -13504,7 +13504,10 @@
       "copy_data": "Kopier data til en tabell",
       "list_data_copies": "Se kopiene av data",
       "list_pages": "Se på sidene",
-      "change_page": "Lag eller endre en side"
+      "change_page": "Lag eller endre en side",
+      "find_things": "Finn noe ved hjelp av adressen eller navnet",
+      "delete_things": "Slett ting",
+      "addresses_remove": "Fjern en adresse"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -13686,7 +13689,10 @@
       "copy_data": "Kopierer det en tilkoblet tjeneste inneholder til en av tabellene dine, i bakgrunnen.",
       "list_data_copies": "Leser hvor kopiene fra de tilkoblede tjenestene dine er, og hvorfor en sitter fast.",
       "list_pages": "Leser listen over sidene dine, og hva en av dem inneholder.",
-      "change_page": "Lager en side for deg, eller legger til, endrer og fjerner det som er på den."
+      "change_page": "Lager en side for deg, eller legger til, endrer og fjerner det som er på den.",
+      "find_things": "Sier hva som ligger bak en Bragnan-adresse du limer inn, eller finner det du har ved hjelp av navnet.",
+      "delete_things": "Sletter det du ber den slette: hvelv-elementer, automatiseringer, tabeller, sider, ferdigheter, filer …",
+      "addresses_remove": "Fjerner ett av aliasene dine eller én av de midlertidige adressene dine."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -13850,8 +13856,8 @@
       "list_tables": "Leser navnene på dine tabeller og de som er delt i dine områder, hvor mange rader de har, og kolonnene til én. Det endrer ingenting.",
       "find_rows": "Finner rader i én av dine tabeller med betingelser, ord og en rekkefølge, eller teller dem og summerer tallene deres. Det leser dine tabeller og de som er delt i dine områder, og endrer ingenting.",
       "save_rows": "Legger til rader i én av dine tabeller, eller endrer de som allerede finnes: alle, eller ingen hvis én er feil. En rad som allerede finnes, endres i stedet for å legges til på nytt. Hver endring forblir i radens historikk, med forespørselen som forårsaket den. I et delt område ser de andre den. Et passord eller en nøkkel avvises.",
-      "delete_rows": "Sletter rader i en tabell permanent, med deres historikk: de kan ikke gjenopprettes. Du ser radnavnene først. Kolonnene og selve tabellen slettes bare av deg, på deres skjerm.",
-      "change_table": "Lager en ny tabell med kolonner som passer det du følger, eller endrer én: navnet, kolonnene, deres valg. Det tømmer aldri en celle, og sletter aldri en kolonne eller en tabell: du gjør det på deres skjerm.",
+      "delete_rows": "Sletter rader i en tabell for godt, sammen med historikken: de kan ikke hentes tilbake. Du ser navnene på radene først. Tabellen og kolonnene beholdes.",
+      "change_table": "Lager en ny tabell med kolonnene som passer det du følger med på, eller endrer en: navnet, kolonnene, valgene i dem. Den tømmer aldri en celle. Å slette en kolonne eller en tabell er en annen handling, som spør deg hver gang.",
       "my_browser_read": "Lister opp fanene som viser et nettsted du har tillatt, åpner en side på et slikt nettsted i en ny fane, og leser teksten. Det er din egen nettleser: nettstedet kjenner deg som når du besøker det. Bare nettstedene du valgte i Bragnan-utvidelsen; den ser ikke dine andre faner, din historikk eller dine informasjonskapsler. Den spør deg slik du valgte for hvert nettsted, der eller i Bragnan, og ditt ja gjelder for den forespørselen, i maks {$computerLookMinutes} minutter. Den leser aldri det som står i et felt for passord, kode eller bankkort.",
       "my_browser_act": "Trykker på en knapp, fyller ut et felt, velger i en liste, ruller eller går tilbake på en side i din egen nettleser, én ting om gangen, og leser siden etter hver handling. Bare på nettstedene der du har tillatt det, i Bragnan-utvidelsen. Den spør alltid: ditt ja, i nettleseren eller i Bragnan, gjelder for den forespørselen og det nettstedet, i maks {$computerLookMinutes} minutter, og dekker alt den gjør der for det. Det du kan gjøre på det nettstedet, kan den også gjøre: sende, kjøpe eller slette. En ramme rundt siden viser når den jobber, med en knapp for å stoppe den. Den fyller aldri ut et passord, en kode eller et bankkort, og sender aldri et skjema som inneholder ett: den delen gjør du.",
       "my_phone": "Spør Bragnan-appen på telefonen din om én ting: hvor den er, en kontakt du velger, hva kalenderne inneholder for maks {$phoneDays} dager, eller en hendelse å legge til. Appen forklarer hvorfor, viser hva som vil bli sendt, og sender det først når du trykker på knappen: ingenting gis av seg selv, og det fungerer bare mens du bruker appen. Uten at din nøyaktige posisjon blir bedt om, avrundes den til omtrent en kilometer. Spørsmålet venter en dag, deretter fortsetter forespørselen uten det.",
@@ -13868,7 +13874,10 @@
       "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
-      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, og legger til, endrer eller fjerner widgetene på den når du ber om det. Et notat eller et festet svar den fjerner, er borte for godt. Den sletter aldri en side: det gjør du på skjermen for sidene dine. Den kan ikke vise noe der som du ikke selv kunne åpne."
+      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, og legger til, endrer eller fjerner widgetene når du ber om det. Et notat eller et festet svar den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
+      "find_things": "Lim inn adressen til noe i Bragnan, eller oppgi navnet: et hvelv-element, en fil, en oppgave, en tabell, en side, en automatisering, en ferdighet, en app. Bragnan leser hva slags ting det er, navnet, noen fakta som status eller størrelse, og hva som bruker det. Den leser aldri passordet eller nøkkelen til et hvelv-element, og den ser bare det du selv kan åpne. Den endrer ingenting.",
+      "delete_things": "Sletter det du ber om, én ting eller flere samtidig: hvelv-elementer, automatiseringer, tabeller eller kolonnene deres, sider, personer, ferdigheter, pakker og apper, for godt. Filer og mapper går til papirkurven, der du kan legge dem tilbake. Du ser først navnet på hver ting og hva som bruker det, og du svarer hver gang; for et hvelv-element svarer ingen innstilling for deg. Hvis én av dem ikke kan slettes, slettes ingen. Det en app beholder, blir værende, i tilfelle du installerer den igjen. Et element som kommer fra passordbehandleren din, eller som noen har delt med deg, slettes aldri.",
+      "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser."
     }
   },
   "notFound": {

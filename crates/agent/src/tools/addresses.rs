@@ -20,6 +20,7 @@ pub const CREATE: &str = "addresses_create";
 pub const INBOX: &str = "addresses_inbox";
 pub const READ: &str = "addresses_read";
 pub const SEND: &str = "addresses_send";
+pub const REMOVE: &str = "addresses_remove";
 
 pub fn all(addresses: Addresses) -> Vec<Arc<dyn Tool>> {
     let a = Arc::new(addresses);
@@ -28,7 +29,8 @@ pub fn all(addresses: Addresses) -> Vec<Arc<dyn Tool>> {
         Arc::new(Create(a.clone())),
         Arc::new(Inbox(a.clone())),
         Arc::new(Read(a.clone())),
-        Arc::new(Send(a)),
+        Arc::new(Send(a.clone())),
+        Arc::new(Remove(a)),
     ]
 }
 
@@ -105,6 +107,59 @@ impl Tool for List {
             Ok(ToolOutput {
                 content,
                 summary: said!("Listed {n} address(es).", n = all.len()),
+                subject: None,
+            })
+        })
+    }
+}
+
+static REMOVE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: REMOVE,
+    title: "Remove an address",
+    description: "Removes an alias or a temporary address of the person, when they ask for it: from then on it receives \
+                  nothing, and mail sent to it comes back to its sender. What it received stays. The person answers \
+                  each time. Their main address holds their mailbox: they remove it themselves in My Bragnan, Addresses.",
+    parameters: json!({
+        "type": "object",
+        "properties": { "address": { "type": "string", "maxLength": 320 } },
+        "required": ["address"],
+        "additionalProperties": false
+    }),
+    effect: Effect::External,
+    risk: Risk::Critical,
+    timeout: Duration::from_secs(60),
+    internal: false,
+    core: false,
+});
+
+struct Remove(Arc<Addresses>);
+
+impl Tool for Remove {
+    fn def(&self) -> &ToolDef {
+        &REMOVE_DEF
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            let wanted = str_arg(&args, "address").unwrap_or_default().to_lowercase();
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let all = self.0.list(&mut tx).await?;
+            let Some(a) = all.iter().find(|a| a.address.to_lowercase() == wanted) else {
+                return Err(ToolError::Invalid(format!(
+                    "{wanted} is not an address of the person: addresses_list gives them."
+                )));
+            };
+            if a.kind == Kind::Main {
+                return Err(ToolError::Invalid(
+                    "This is their main address, with their mailbox: they remove it themselves in My Bragnan, Addresses."
+                        .into(),
+                ));
+            }
+            let gone = self.0.remove(&mut tx, a.id).await.map_err(refused)?;
+            tx.commit().await.map_err(db_err)?;
+            Ok(ToolOutput {
+                content: format!("Removed {}: it receives nothing any more.", gone.address),
+                summary: said!("Removed the address {address}.", address = gone.address),
                 subject: None,
             })
         })

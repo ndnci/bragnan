@@ -68,6 +68,7 @@ pub mod skills;
 pub mod tables;
 pub mod tasks;
 pub mod teaching;
+pub mod things;
 pub mod tidy_files;
 pub mod training;
 pub mod views;
@@ -1099,6 +1100,7 @@ impl Registry {
             .chain(memory::all())
             .chain(tables::all())
             .chain(pages::all())
+            .chain(things::all())
             .chain(tasks::all())
             .chain(goals::all())
             .chain(packs::all())
@@ -1191,6 +1193,7 @@ mod tests {
                 + memory::all().len()
                 + tables::all().len()
                 + pages::all().len()
+                + things::all().len()
                 + tasks::all().len()
                 + goals::all().len()
                 + packs::all().len()
@@ -1283,7 +1286,7 @@ mod tests {
             dns_json_url: String::new(),
         };
         let r = Registry::builtin().with_addresses(some);
-        assert_eq!(r.defs().count(), Registry::builtin().defs().count() + 5);
+        assert_eq!(r.defs().count(), Registry::builtin().defs().count() + 6);
         let risk = |n: &str| r.get(n).map(|t| (t.def().risk, t.def().effect));
         assert_eq!(risk(addresses::SEND), Some((Risk::Critical, Effect::External)));
         assert_eq!(risk(addresses::CREATE), Some((Risk::Sensitive, Effect::External)));

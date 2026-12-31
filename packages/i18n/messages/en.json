@@ -13504,7 +13504,10 @@
       "copy_data": "Copy data into a table",
       "list_data_copies": "See the copies of data",
       "list_pages": "Look at the pages",
-      "change_page": "Make or change a page"
+      "change_page": "Make or change a page",
+      "find_things": "Find something by its address or name",
+      "delete_things": "Delete things",
+      "addresses_remove": "Remove an address"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -13686,7 +13689,10 @@
       "copy_data": "Copies what a connected service holds into one of your tables, in the background.",
       "list_data_copies": "Reads where the copies from your connected services are, and why one is stuck.",
       "list_pages": "Reads the list of your pages, and what one of them holds.",
-      "change_page": "Makes a page for you, or adds, changes and removes what is on one."
+      "change_page": "Makes a page for you, or adds, changes and removes what is on one.",
+      "find_things": "Says what is behind an address of Bragnan that you paste, or finds what you have by its name.",
+      "delete_things": "Deletes what you ask it to delete: vault items, automations, tables, pages, skills, files…",
+      "addresses_remove": "Removes one of your aliases or temporary addresses."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -13850,8 +13856,8 @@
       "list_tables": "Reads the names of your tables and of those shared in your spaces, how many rows they have, and the columns of one. It changes nothing.",
       "find_rows": "Finds rows of one of your tables with conditions, words and an order, or counts them and adds up their numbers. It reads your tables and those shared in your spaces, and changes nothing.",
       "save_rows": "Adds rows to one of your tables, or changes those that are there: all of them, or none if one is wrong. A row that is already there is changed instead of being added again. Each change stays in the history of the row, with the request that made it. In a shared space, the others see it. A password or a key is refused.",
-      "delete_rows": "Deletes rows of a table for good, with their history: they cannot be brought back. You see the names of the rows first. The columns and the table itself are only deleted by you, on their screen.",
-      "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell, and never deletes a column or a table: you do it on their screen.",
+      "delete_rows": "Deletes rows of a table for good, with their history: they cannot be brought back. You see the names of the rows first. It keeps the table and its columns.",
+      "change_table": "Makes a new table with the columns that suit what you follow, or changes one: its name, its columns, their choices. It never empties a cell. Deleting a column or a table is another action, which asks you each time.",
       "my_browser_read": "Lists the tabs that show a site you allowed, opens a page of such a site in a new tab, and reads its text. It is your own browser: the site knows you as when you visit it. Only the sites you chose in the Bragnan extension; it does not see your other tabs, your history or your cookies. It asks you as you chose for each site, there or in Bragnan, and your yes holds for that request, {$computerLookMinutes} minutes at most. It never reads what is in a field for a password, a code or a bank card.",
       "my_browser_act": "Presses a button, fills in a field, chooses in a list, scrolls or goes back in a page of your own browser, one thing at a time, and reads the page after each one. Only on the sites where you allowed it, in the Bragnan extension. It always asks: your yes, in the browser or in Bragnan, holds for that request and that site, {$computerLookMinutes} minutes at most, and covers all that it does there for it. What you can do on that site, it can do too: send, buy or delete. A frame around the page says when it works, with a button to stop it. It never fills in a password, a code or a bank card, and never sends a form that holds one: you do that part.",
       "my_phone": "Asks the Bragnan app on your phone for one thing: where it is, a contact that you choose, what its calendars hold for {$phoneDays} days at most, or an event to add. The app says why, shows what would be sent, and sends it only when you press the button: nothing is given by itself, and it works only while you use the app. Without your exact position being asked for, it is rounded to about a kilometer. The question waits a day, then the request goes on without it.",
@@ -13868,7 +13874,10 @@
       "copy_data": "Copies a whole list of a service you connected in APIs, such as a Notion database or an Airtable table, into one of your tables. It reads the first page before it starts, then this server goes on in the background, slowly enough for the service. After an error it goes on from the last row, and no row is added twice. It is one copy: later changes in the service do not come. Nothing is written or deleted in the service, and your key goes nowhere else. In a shared space, the others see the rows.",
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
-      "change_page": "Makes a page, gives it another name, symbol or colour, and adds, changes or removes its widgets, when you ask for it. A note or a pinned answer it removes is gone for good. It never deletes a page: you do it on the screen of your pages. It cannot show there anything you could not open yourself."
+      "change_page": "Makes a page, gives it another name, symbol or colour, and adds, changes or removes its widgets, when you ask for it. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
+      "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
+      "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
     }
   },
   "notFound": {
