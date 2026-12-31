@@ -88,6 +88,14 @@ test("the picture behind a page is seen under its widgets, faded, and taken off"
   await expect(behind).toHaveAttribute("data-fit", "whole");
   await expect(behind).toHaveAttribute("data-blurred", "true");
 
+  // One of the photos that come with Bragnan takes its place, shown as the one before was.
+  await page.getByRole("button", { name: "Name and looks" }).click();
+  await expect(form.getByRole("radio", { name: "Lisbon" })).toBeChecked();
+  await form.getByRole("radio", { name: "Sea" }).check({ force: true });
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(behind).toHaveAttribute("style", /backgrounds\/sea\.webp/);
+  await expect(behind).toHaveAttribute("data-fit", "whole");
+
   await page.getByRole("button", { name: "Name and looks" }).click();
   await form.getByRole("button", { name: "Take the picture off" }).click();
   await form.getByRole("button", { name: "Save" }).click();
