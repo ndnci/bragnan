@@ -842,6 +842,43 @@ pub fn explain(e: &bragnan_core::Error) -> String {
         .join("; ")
 }
 
+// ---------------------------------------------------------------------------------------------
+// the check against robots of the sign-in
+
+/// Turns the check against robots off (ADR-0278), for an instance where nobody can pass it any more. The running server
+/// takes it up at once.
+pub async fn robot_check_off(cfg: &Config, db: &Db) -> anyhow::Result<&'static str> {
+    if cfg.robot_check.is_some() {
+        bail!(
+            "BRAGNAN_ROBOT_CHECK is set in the environment of this server: remove it there, then restart Bragnan"
+        );
+    }
+    let mut tx = db.system().begin().await?;
+    let removed = sqlx::query("DELETE FROM instance_options WHERE unit = 'robot_check'")
+        .execute(&mut *tx)
+        .await?
+        .rows_affected();
+    if removed == 0 {
+        return Ok("The check against robots was not on; nothing changed.");
+    }
+    sqlx::query("SELECT pg_notify('bragnan_settings', 'robot_check')")
+        .execute(&mut *tx)
+        .await?;
+    audit(
+        &mut tx,
+        AuditEntry {
+            actor_type: "system",
+            target_type: Some("instance_options"),
+            metadata: serde_json::json!({ "setting": "robot_check" }),
+            ..AuditEntry::new("instance.settings.cleared", "success")
+        },
+    )
+    .await
+    .map_err(|e| anyhow::anyhow!(e.message))?;
+    tx.commit().await?;
+    Ok("The check against robots of the sign-in is off.")
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::expect_used)]
 mod tests {
@@ -1010,41 +1047,4 @@ mod tests {
         let e = bragnan_core::Error::new(bragnan_core::ErrorKind::Conflict, "already set up");
         assert_eq!(super::explain(&e), "already set up");
     }
-}
-
-// ---------------------------------------------------------------------------------------------
-// the check against robots of the sign-in
-
-/// Turns the check against robots off (ADR-0278), for an instance where nobody can pass it any more. The running server
-/// takes it up at once.
-pub async fn robot_check_off(cfg: &Config, db: &Db) -> anyhow::Result<&'static str> {
-    if cfg.robot_check.is_some() {
-        bail!(
-            "BRAGNAN_ROBOT_CHECK is set in the environment of this server: remove it there, then restart Bragnan"
-        );
-    }
-    let mut tx = db.system().begin().await?;
-    let removed = sqlx::query("DELETE FROM instance_options WHERE unit = 'robot_check'")
-        .execute(&mut *tx)
-        .await?
-        .rows_affected();
-    if removed == 0 {
-        return Ok("The check against robots was not on; nothing changed.");
-    }
-    sqlx::query("SELECT pg_notify('bragnan_settings', 'robot_check')")
-        .execute(&mut *tx)
-        .await?;
-    audit(
-        &mut tx,
-        AuditEntry {
-            actor_type: "system",
-            target_type: Some("instance_options"),
-            metadata: serde_json::json!({ "setting": "robot_check" }),
-            ..AuditEntry::new("instance.settings.cleared", "success")
-        },
-    )
-    .await
-    .map_err(|e| anyhow::anyhow!(e.message))?;
-    tx.commit().await?;
-    Ok("The check against robots of the sign-in is off.")
 }
