@@ -479,8 +479,15 @@ pub fn for_call(tool: &dyn Tool, args: &Value) -> ToolDef {
     def
 }
 
+/// Said of arguments that are not whole JSON, kept as they came. Repeating them would only cut them again.
+const NOT_WHOLE: &str = "invalid arguments: they are not complete JSON, most often because the reply reached its longest \
+length in the middle of them. Do not send the same again: make the action shorter, or do it in several smaller ones.";
+
 /// Validates `args` against the tool's schema; the error lists what is wrong, for the model.
 pub fn validate(def: &ToolDef, args: &Value) -> Result<(), String> {
+    if args.is_string() {
+        return Err(NOT_WHOLE.to_owned());
+    }
     let validator = jsonschema::validator_for(&def.parameters)
         .map_err(|e| format!("the tool's schema is invalid: {e}"))?;
     let errors: Vec<String> = validator
@@ -1416,6 +1423,12 @@ mod tests {
         assert!(validate(&d, &json!({"n": 2})).is_ok());
         let e = validate(&d, &json!({"n": 0, "x": 1})).unwrap_err();
         assert!(e.starts_with("invalid arguments"), "{e}");
-        assert!(validate(&d, &json!("{not json")).is_err());
+        // What was cut in its middle is said to be so, without the whole of it.
+        let e = validate(&d, &json!("{\"n\": 1, \"text\": \"a long")).unwrap_err();
+        assert!(
+            e.starts_with("invalid arguments") && e.contains("not complete JSON"),
+            "{e}"
+        );
+        assert!(!e.contains("a long"), "{e}");
     }
 }

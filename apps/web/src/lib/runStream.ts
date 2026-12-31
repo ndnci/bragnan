@@ -668,6 +668,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         went_on_most?: number;
       };
       const research = (["person", "agent", "never"] as const).find((r) => r === p.research) ?? null;
+      // Its marks above the question, and the switch of the message box.
+      void qc.invalidateQueries({ queryKey: requestQuery(runId).queryKey });
       setView((v) => ({
         ...v,
         limits: {

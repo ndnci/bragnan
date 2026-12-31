@@ -54347,6 +54347,10 @@
             "format": "uuid",
             "description": "An earlier message of the person, by its request, asked again with this text (ADR-0199). It opens another version\nof the conversation: what was said before that message is known, what followed it is not, and the first version\nstays. Its conversation, its topic and its limits are kept, and its files unless others are attached. `409`\nwhile that request is not over."
           },
+          "fast": {
+            "type": "boolean",
+            "description": "The person wants a quick answer (ADR-0286): no deep research, no helper, no check of the answer, a few searches at most. After a\nfew minutes it answers with what it has, and says what it did not check; it never waits at a limit of the instance. Without effect\nwith `research` or `goal`. Refused with `feature_off` (field `fast`) when an administrator turned it off."
+          },
           "goal": {
             "type": "boolean",
             "description": "The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is\nreached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,\n`goal_in_a_space`, `contains_secret`. Refused with `feature_off` when an administrator turned goals off."
@@ -61236,6 +61240,13 @@
             ],
             "format": "int64",
             "description": "The most it may cost, in millionths of the instance currency unit; `null`: no budget of\nits own."
+          },
+          "fast": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "A quick answer from now on (ADR-0286), or not any more. Turned on, a deep research ends, a request that waits at a limit of the\ninstance goes on, and one that worked long enough answers at once with what it has. Refused with `feature_off` (field `fast`)\nwhen an administrator turned it off."
           },
           "more": {
             "type": "boolean",
@@ -69865,6 +69876,7 @@
           "usual_thinking",
           "usual_research",
           "usual_check",
+          "usual_fast",
           "usual_accept_all",
           "usual_budget_micros",
           "usual_minutes",
@@ -70065,6 +70077,10 @@
           "usual_check": {
             "type": "boolean",
             "description": "It checks its answer before it gives it."
+          },
+          "usual_fast": {
+            "type": "boolean",
+            "description": "It gives a quick answer (ADR-0286)."
           },
           "usual_minutes": {
             "type": "integer",
@@ -73820,6 +73836,8 @@
           "worked_min",
           "urgent",
           "check",
+          "fast",
+          "goal",
           "rounds",
           "went_on",
           "conclude",
@@ -73904,6 +73922,10 @@
               "null"
             ]
           },
+          "fast": {
+            "type": "boolean",
+            "description": "The person wants a quick answer (ADR-0286)."
+          },
           "files": {
             "type": [
               "array",
@@ -73931,6 +73953,10 @@
                 "type": "null"
               }
             ]
+          },
+          "goal": {
+            "type": "boolean",
+            "description": "The person gave a goal with it (ADR-0193): this request is its first turn."
           },
           "handed_by": {
             "oneOf": [
@@ -82868,6 +82894,13 @@
               "null"
             ],
             "description": "It checks its answer before it gives it."
+          },
+          "usual_fast": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "It gives a quick answer (ADR-0286)."
           },
           "usual_minutes": {
             "type": [

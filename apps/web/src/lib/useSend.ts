@@ -121,6 +121,7 @@ export function useSend({
         check: options.check || undefined,
         // A new conversation starts as the message box showed; one that goes on is as it was left.
         accept_all: mayAccept && (apart || !run) ? options.acceptAll : undefined,
+        fast: options.fast || undefined,
         goal: options.goal || undefined,
         budget_micros: options.budgetMicros ?? undefined,
         time_limit_min: options.minutes ?? undefined,

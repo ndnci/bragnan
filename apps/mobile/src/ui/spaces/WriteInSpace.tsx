@@ -137,6 +137,7 @@ export function WriteInSpace({
         onStop={() => void stop()}
         together
         accepting={null}
+        hurrying={null}
         apart={false}
         busy={!!working}
         awaited={awaited}

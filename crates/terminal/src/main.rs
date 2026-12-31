@@ -88,6 +88,9 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// A quick answer: a few searches at most, and less checked
+    #[arg(long, conflicts_with_all = ["deep", "goal", "check"])]
+    fast: bool,
     /// It stops asking you before it acts in this conversation, but for a few things such as paying
     #[arg(long)]
     accept_all: bool,
@@ -454,6 +457,13 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// Get a quick answer from a request at work: it ends with what it has found, with less checked
+    Fast {
+        request: String,
+        /// It takes the time it needs again
+        #[arg(long)]
+        off: bool,
+    },
     /// In its conversation, what your assistant does is accepted beforehand, but for a few things such as paying; what waits goes on
     Accept {
         request: String,
@@ -1389,6 +1399,7 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        fast: args.fast,
         accept: args.accept_all.then_some(true),
         goal: args.goal,
         budget: args.budget,
@@ -1530,6 +1541,18 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Fast { request, off }) => {
+                let id = things::request(c, Some(&request)).await?;
+                if !things::fast(c, &id, !off).await? {
+                    bail!("this request is over");
+                }
+                let words = if off {
+                    "It takes the time it needs."
+                } else {
+                    "It answers as soon as it can, with what it has found."
+                };
+                out.done(&serde_json::json!({ "id": id, "fast": !off }), words);
+            }
             Some(RequestCmd::Accept { request, off }) => {
                 let id = things::request(c, Some(&request)).await?;
                 things::accept_all(c, &id, !off).await?;

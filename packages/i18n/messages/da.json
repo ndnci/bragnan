@@ -3887,6 +3887,7 @@
     "thinking": "Tænkning",
     "research": "Dybdegående research",
     "check": "Tjek før svar",
+    "fast": "Hurtig tilstand",
     "accept": "Accepter alt",
     "limits": "Budget og tid",
     "noLimits": "Ingen egne: instansens gælder.",
@@ -15508,6 +15509,12 @@
         "value_on": "Til: administratorer af serveren må åbne en",
         "value_off": "Fra: ingen kan åbne en"
       },
+      "feature_fast": {
+        "name": "Hurtig tilstand",
+        "about": "Folk kan vælge et hurtigt svar på en anmodning med færre søgninger og mindre kontrol. Når en anmodning tager lang tid, tilbyder Bragnan at svare med det samme med det, den har fundet.",
+        "value_on": "Til: folk vælger det til en anmodning",
+        "value_off": "Fra: det kan ikke vælges"
+      },
       "feature_accept_all": {
         "name": "Accepter alt",
         "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
@@ -15926,7 +15933,7 @@
     },
     "quick": {
       "name": "Hurtig",
-      "chip": "Hurtigt svar",
+      "chip": "Lidt tænkning",
       "about": "Den svarer med lidt eller ingen tænkning. Hurtigere og billigere; mindre sikker på et svært spørgsmål."
     },
     "deep": {
@@ -17448,7 +17455,8 @@
     },
     "slow": {
       "look": "Åbner listen over, hvad serveren arbejder på, med hukommelsen og processorerne i brug.",
-      "tell": "Administratorerne får besked om, at en af dine anmodninger tager lang tid, med dit navn. De ser ikke, hvad du spurgte om."
+      "tell": "Administratorerne får besked om, at en af dine anmodninger tager lang tid, med dit navn. De ser ikke, hvad du spurgte om.",
+      "fast": "Intet af det, der er fundet indtil nu, er gået tabt. Bragnan afslutter det igangværende trin og skriver derefter sit svar, mindre fuldstændigt, end hvis du lod den gøre færdig."
     },
     "siteWay": "Det, Bragnan læser på nettet, kan derefter gå ud via denne anden forbindelse, når et websted afviser det. Du kan ændre det i Min Bragnan, Udgange.",
     "goOn": "Fortæller Bragnan, at det er gjort, så den tager din anmodning op igen.",
@@ -18544,6 +18552,23 @@
       "where": "Fotos og filer går til den mappe, terminalen er i, og deres sti skrives på kommandolinjen. Ingen andre filer erstattes."
     },
     "press": "Tryk her for at åbne en terminal"
+  },
+  "fast": {
+    "title": "Hurtig tilstand",
+    "hint": "Et svar inden for cirka {$fastMinutes} minutter: færre søgninger og mindre kontrol.",
+    "now": "Bragnan svarer så snart, den kan, med det, den har fundet indtil nu.",
+    "about": "Bragnan laver færre søgninger, kontrollerer mindre og svarer inden for cirka {$fastMinutes} minutter. Den siger, hvad den ikke har kontrolleret.",
+    "remove": "Tag den tid, der er brug for",
+    "offAbout": "Bragnan søger og kontrollerer så meget, som anmodningen kræver.",
+    "late": {
+      "said": "Bragnan har arbejdet på dette i {minutes, plural, one {# minut} other {# minutter}}. I hurtig tilstand svarer den nu med det, den har fundet, og siger, hvad den ikke har kontrolleret.",
+      "do": "Svar i hurtig tilstand"
+    }
+  },
+  "marks": {
+    "label": "Hvad denne anmodning arbejder med",
+    "byBragnan": "Dybdegående research, slået til af Bragnan",
+    "reason": "Bragnan slog det til af denne grund: {reason}"
   },
   "spaces": {
     "intro": "I et fælles rum skriver flere personer til Bragnan i den samme samtale, med de filer, opgaver og tabeller, de deler.",

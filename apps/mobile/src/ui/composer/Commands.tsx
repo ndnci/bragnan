@@ -6,7 +6,7 @@ import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { commandsOf, type Named } from "@bragnan/client/commands";
-import { NO_OPTIONS, sameUsual, type RequestOptions } from "@bragnan/client/requestLimits";
+import { NO_OPTIONS, sameUsual, withOption, type RequestOptions } from "@bragnan/client/requestLimits";
 import { offersThinking, thinkingOff, type Thinking } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { Note } from "../kit";
@@ -20,6 +20,7 @@ import {
   useUsual,
   type Accepts,
   type Change,
+  type Hurries,
   type Message,
 } from "./message";
 import type { Pane } from "./More";
@@ -38,6 +39,7 @@ export function useCommands({
   message,
   onChange,
   accepts,
+  hurries,
   apart,
   working,
   together,
@@ -49,6 +51,7 @@ export function useCommands({
   message: Message;
   onChange: Change;
   accepts: Accepts;
+  hurries: Hurries;
   /** There is a conversation to leave. */
   apart: boolean;
   working: boolean;
@@ -68,6 +71,7 @@ export function useCommands({
   const tv = useTranslations("shared.selfCheck");
   const tg = useTranslations("shared.asGoal");
   const ta = useTranslations("shared.acceptAll");
+  const tf = useTranslations("shared.fast");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
   const goals = useFeature("goals");
@@ -77,7 +81,7 @@ export function useCommands({
   const { choice } = useModels(message.model);
   const usual = useUsual();
   const set = (option: Partial<RequestOptions>) => () =>
-    onChange((m) => ({ ...m, options: { ...m.options, ...option } }));
+    onChange((m) => ({ ...m, options: withOption(m.options, option) }));
   const thinking = (how: Thinking): Omit<Command, "words"> | false => {
     const off = thinkingOff(choice, message.model, how);
     return (
@@ -118,6 +122,19 @@ export function useCommands({
       off: mayResearch ? null : tc("researchOff"),
       run: set({ research: true }),
     },
+    fast: hurries.offered && {
+      title: tf("title"),
+      about: tf(hurries.now ? "now" : "hint"),
+      icon: "fast",
+      run: () => hurries.set(true),
+    },
+    "fast off": hurries.offered &&
+      hurries.on && {
+        title: tf("remove"),
+        about: tf("offAbout"),
+        icon: "hourglass",
+        run: () => hurries.set(false),
+      },
     goal: goals &&
       !message.edits && {
         title: tg("title"),

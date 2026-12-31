@@ -13,6 +13,7 @@ import {
   IconCpu,
   IconHelp,
   IconHistory,
+  IconHourglass,
   IconLanguage,
   IconMessagePlus,
   IconMicrophone,
@@ -23,6 +24,7 @@ import {
   IconPlus,
   IconRestore,
   IconRocket,
+  IconRun,
   IconShieldCheck,
   IconShieldQuestion,
   IconTargetArrow,
@@ -67,6 +69,7 @@ import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { commandsOf, matching, taken } from "@bragnan/client/commands";
 import {
   asUsual,
+  withOption,
   NO_OPTIONS,
   sameOptions,
   sameUsual,
@@ -75,6 +78,7 @@ import {
 import { offersThinking, thinkingOff, type Thinking } from "@bragnan/client/thinking";
 import { urgentRule } from "@bragnan/client/urgent";
 import type { Accepting } from "@/lib/accepting";
+import type { Hurrying } from "@/lib/hurrying";
 import type { Private } from "@/lib/requestLimits";
 import { useUrgentRule } from "@/lib/preferences";
 import { useUsual } from "@/lib/usual";
@@ -92,7 +96,7 @@ import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
 import { ThinkingPicker } from "./composer/ThinkingPicker";
 import { PrivateChip } from "./composer/PrivateChip";
-import { AcceptChip, RequestChips } from "./composer/RequestChips";
+import { AcceptChip, FastChip, RequestChips } from "./composer/RequestChips";
 import { MenuCheck } from "./MenuCheck";
 import { EditingChip, NewTopicChip, TopicChip } from "./composer/TopicChip";
 import { useNotify } from "./panels/ui";
@@ -158,6 +162,8 @@ export interface ComposerProps {
   secret?: { how: Private; onLeave: () => void; onDelete: () => void } | null;
   /** Whether what is done in the conversation on screen is accepted beforehand (ADR-0283). */
   accepting?: Accepting | null;
+  /** The request at work, which can be asked for a quick answer (ADR-0286). */
+  hurrying?: Hurrying | null;
   /** Above the box, in the bar that stays at the bottom. */
   above?: ReactNode;
   /** In a widget of a page (ADR-0260), at its place there, and not at the bottom of the screen. */
@@ -186,6 +192,7 @@ export function Composer({
   topic = null,
   secret = null,
   accepting = null,
+  hurrying = null,
   above,
   within = false,
   audience,
@@ -201,6 +208,7 @@ export function Composer({
   const tv = useTranslations("selfCheck");
   const tg = useTranslations("asGoal");
   const ta = useTranslations("acceptAll");
+  const tf = useTranslations("fast");
   const tus = useTranslations("usual");
   const notify = useNotify();
   const urgent = urgentRule(useUrgentRule()[0]);
@@ -226,6 +234,7 @@ export function Composer({
   const checks = useOffered("self_check");
   const goals = useOffered("goals");
   const mayAccept = useOffered("accept_all");
+  const mayHurry = useOffered("fast");
   const mayGoOn = useCan("automations");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -595,7 +604,11 @@ export function Composer({
             input.current?.focus();
           } else submitText(text, false, how);
         };
-  const setOption = (option: Partial<RequestOptions>) => setOptions((o) => ({ ...o, ...option }));
+  const setOption = (option: Partial<RequestOptions>) => setOptions((o) => withOption(o, option));
+  // The request at work, when there is one: what is chosen is for it, not for a message (ADR-0286).
+  const hurries = working && own === null ? hurrying : null;
+  const fast = hurries ? hurries.on : options.fast;
+  const setFast = (on: boolean) => (hurries ? hurries.set(on) : setOption({ fast: on }));
   /** Why the message cannot be a goal now: nothing of a private conversation is kept, and turns are work done alone. */
   const goalOff = options.private ? tg("private") : together ? tg("space") : mayGoOn ? null : tg("role");
   const thinkingReason = (how: Thinking) => {
@@ -635,6 +648,19 @@ export function Composer({
       off: mayResearch ? null : t("researchOff"),
       run: () => setOption({ research: true }),
     },
+    fast: mayHurry && {
+      title: tf("title"),
+      about: tf(hurries ? "now" : "hint"),
+      icon: <IconRun size={18} aria-hidden="true" />,
+      run: () => setFast(true),
+    },
+    "fast off": mayHurry &&
+      fast && {
+        title: tf("remove"),
+        about: tf("offAbout"),
+        icon: <IconHourglass size={18} aria-hidden="true" />,
+        run: () => setFast(false),
+      },
     goal: goals &&
       !editing && {
         title: tg("title"),
@@ -839,6 +865,7 @@ export function Composer({
           (newTopic && onTopic) ||
           given ||
           accepts ||
+          hurries?.on ||
           options.private ||
           secret ||
           audience) && (
@@ -859,6 +886,7 @@ export function Composer({
             {newTopic && onTopic && !editing && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
             {accepts && <AcceptChip onRemove={() => setAccepts(false)} />}
+            {fast && (hurries || given) && <FastChip onRemove={() => setFast(false)} />}
             <RequestChips
               options={given ? options : NO_OPTIONS}
               onChange={setOptions}
@@ -1026,17 +1054,7 @@ export function Composer({
                     onChange={setAccepts}
                     closeMenuOnClick
                     icon={<IconChecks size={16} aria-hidden="true" />}
-                    rightSection={
-                      <Switch
-                        component="span"
-                        size="xs"
-                        checked={accepts}
-                        readOnly
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        className="pointer-events-none"
-                      />
-                    }
+                    rightSection={<SwitchLook on={accepts} />}
                     disabled={acceptOff !== null}
                     data-reason-shown
                     data-testid="accept-all"
@@ -1046,16 +1064,33 @@ export function Composer({
                       <span className="max-w-[240px] text-[11px] text-muted">{acceptOff ?? ta("hint")}</span>
                     </span>
                   </MenuCheck>
-                  <Menu.Divider />
                 </>
               )}
+              {mayHurry && (
+                <MenuCheck
+                  checked={fast}
+                  onChange={setFast}
+                  closeMenuOnClick
+                  icon={<IconRun size={16} aria-hidden="true" />}
+                  rightSection={<SwitchLook on={fast} />}
+                  data-testid="fast"
+                >
+                  <span className="flex flex-col" data-explained>
+                    <span>{tf("title")}</span>
+                    <span className="max-w-[240px] text-[11px] text-muted">
+                      {tf(hurries ? "now" : "hint")}
+                    </span>
+                  </span>
+                </MenuCheck>
+              )}
+              {(mayAccept || mayHurry) && <Menu.Divider />}
               <Menu.Item
                 leftSection={<IconTelescope size={16} aria-hidden="true" />}
                 rightSection={options.research ? <IconCheck size={14} aria-hidden="true" /> : null}
                 disabled={!mayResearch}
                 // What it does, or why it is off, is written in the item, under its name.
                 data-reason-shown
-                onClick={() => setOptions((o) => ({ ...o, research: !o.research }))}
+                onClick={() => setOption({ research: !options.research })}
               >
                 <span className="flex flex-col" data-explained>
                   <span>{t("research")}</span>
@@ -1070,7 +1105,7 @@ export function Composer({
                   rightSection={options.goal ? <IconCheck size={14} aria-hidden="true" /> : null}
                   disabled={goalOff !== null}
                   data-reason-shown
-                  onClick={() => setOptions((o) => ({ ...o, goal: !o.goal }))}
+                  onClick={() => setOption({ goal: !options.goal })}
                 >
                   <span className="flex flex-col" data-explained>
                     <span>{tg("title")}</span>
@@ -1082,7 +1117,7 @@ export function Composer({
                 <Menu.Item
                   leftSection={<IconShieldCheck size={16} aria-hidden="true" />}
                   rightSection={options.check ? <IconCheck size={14} aria-hidden="true" /> : null}
-                  onClick={() => setOptions((o) => ({ ...o, check: !o.check }))}
+                  onClick={() => setOption({ check: !options.check })}
                 >
                   <span className="flex flex-col" data-explained>
                     <span>{tv("title")}</span>
@@ -1351,5 +1386,20 @@ function StopButton({ onStop, stopping }: { onStop?: () => void; stopping: boole
         <IconPlayerStopFilled size={18} />
       </ActionIcon>
     </Tooltip>
+  );
+}
+
+/** The look of a switch in an item of the menu, which is what is pressed and read. */
+function SwitchLook({ on }: { on: boolean }) {
+  return (
+    <Switch
+      component="span"
+      size="xs"
+      checked={on}
+      readOnly
+      tabIndex={-1}
+      aria-hidden="true"
+      className="pointer-events-none"
+    />
   );
 }
