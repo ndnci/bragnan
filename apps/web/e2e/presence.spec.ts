@@ -544,6 +544,11 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
   await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
   await expect(reply).toContainText("word80 ");
   await expect(reply).not.toContainText("word2000");
+  // The same request launched again is not one that stops: it can be stopped once more.
+  await page.getByRole("button", { name: "Launch again" }).first().click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 8_000 });
+  await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
 });
 
 /** An event of a request, as its stream tells it. */

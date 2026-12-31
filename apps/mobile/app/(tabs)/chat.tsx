@@ -586,6 +586,8 @@ export default function Chat() {
   };
   const pages = usePages(paged && turns.length > 0, goTo);
   const busy = !!last && !isTerminal(last.view.phase);
+  // It stopped: launched again, the same request is not stopping any more.
+  if (stopping && !busy) setStopping(null);
   const accepting = useAccepting(
     last ? { id: last.runId, said: last.view.acceptAll, sent: last.acceptAll } : null,
   );

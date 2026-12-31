@@ -199,6 +199,11 @@ export function Presence({ opening }: { opening?: string }) {
     else useUi.setState({ home: HOME });
   }, [asked.error, t]);
   const [running, setRunning] = useState(false);
+  // It stopped: launched again, the same request is not stopping any more.
+  const { reset: stopped } = cancelRun;
+  useEffect(() => {
+    if (!running) stopped();
+  }, [running, stopped]);
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
   // On a phone the answer needs the screen: from its first words, the sphere is a small one beside the
   // buttons of the header, and what it says is on the same line.
