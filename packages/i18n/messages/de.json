@@ -1293,6 +1293,10 @@
         "removeTitle": "{name} entfernen?",
         "removeAsk": "Bragnan sendet keine Programme mehr dorthin, und die dort geöffneten Browser schließen sich. Auf dieser Maschine wird nichts deinstalliert: Die Anleitung sagt, wie es geht.",
         "removeConfirm": "Entfernen"
+      },
+      "pull": {
+        "label": "Wie weit der Download fortgeschritten ist",
+        "so_far": "{percent} heruntergeladen, bisher {size}."
       }
     },
     "groups": {
@@ -2506,7 +2510,17 @@
         "comment_answered": "Beantwortet diesen Kommentar",
         "comment_settled": "Markiert als erledigt",
         "past_limits_on": "Geht über die Grenzen einer Anfrage hinaus",
-        "past_limits_off": "Stoppt an den Grenzen einer Anfrage"
+        "past_limits_off": "Stoppt an den Grenzen einer Anfrage",
+        "space": "Gemeinsamer Bereich",
+        "space_made": "Neuer gemeinsamer Bereich",
+        "space_invite_admin": "Als Administratoren eingeladen",
+        "space_invite_member": "Als Mitglieder eingeladen",
+        "space_invite_viewer": "Nur zum Ansehen eingeladen",
+        "space_role_admin": "Administratoren werden",
+        "space_role_member": "Mitglieder werden",
+        "space_role_viewer": "Kannst ab jetzt nur ansehen",
+        "space_remove": "Aus dem Bereich entfernt",
+        "space_cancel": "Einladungen abgebrochen"
       },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
@@ -13450,7 +13464,8 @@
       "apps": "Apps schreiben",
       "general": "Allgemein",
       "installed": "Installierte Apps",
-      "pages": "Seiten"
+      "pages": "Seiten",
+      "spaces": "Gemeinsame Bereiche"
     },
     "names": {
       "addresses_create": "Eine Adresse anlegen",
@@ -13637,6 +13652,9 @@
       "list_pages": "Die Seiten ansehen",
       "change_page": "Seiten erstellen und ändern",
       "change_page_data": "Daten von Seiten erstellen oder ändern",
+      "list_spaces": "Gemeinsame Bereiche ansehen",
+      "change_space": "Gemeinsamen Bereich erstellen oder umbenennen",
+      "change_space_people": "Auswählen, wer in einem gemeinsamen Bereich ist",
       "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
       "delete_things": "Dinge löschen",
       "addresses_remove": "Eine Adresse entfernen"
@@ -13826,6 +13844,9 @@
       "list_pages": "Liest die Liste deiner Seiten und was darauf steht.",
       "change_page": "Erstellt Seiten für dich und fügt hinzu, ändert oder entfernt, was darauf steht.",
       "change_page_data": "Ändert eine Zahl, ein Datum oder einen Ort, den die Widgets deiner Seiten gemeinsam nutzen.",
+      "list_spaces": "Sieht sich die Bereiche an, die du teilst: wer darin ist und wer noch nicht geantwortet hat.",
+      "change_space": "Erstellt einen Bereich zum Teilen mit deiner Familie oder deinem Team oder gibt einem Bereich einen neuen Namen.",
+      "change_space_people": "Lädt Personen in einen gemeinsamen Bereich ein, ändert, was sie dort tun dürfen, oder entfernt sie.",
       "find_things": "Sagt, was hinter einer Adresse von Bragnan steckt, die du einfügst, oder findet, was du hast, anhand seines Namens.",
       "delete_things": "Löscht, worum du bittest: Tresor-Elemente, Automatisierungen, Tabellen, Seiten, Skills, Dateien…",
       "addresses_remove": "Entfernt einen deiner Aliase oder eine deiner temporären Adressen."
@@ -14015,6 +14036,9 @@
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
       "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Eine Notiz oder eine angeheftete Antwort, die es entfernt, ist endgültig weg. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Es kann dort nichts anzeigen, was du nicht selbst öffnen könntest.",
       "change_page_data": "Erstellt, ändert oder löscht die Daten, die die Widgets deiner Seiten gemeinsam nutzen, wie eine Gästezahl, ein Datum, eine Stadt oder eine aus einer Tabelle berechnete Summe, wenn du danach fragst. Jedes Widget, das sie verwendet, folgt, auf allen deinen Seiten. Wenn andere eine dieser Seiten sehen, wirst du zuerst gefragt. Gelöschte Daten sind endgültig weg. Auf einer Seite, die jemand mit dir teilt, ändert es nur den Wert der Daten, wenn du diese Seite ändern darfst.",
+      "list_spaces": "Liest die Namen deiner gemeinsamen Bereiche, wer mit E-Mail-Adresse und Rolle darin ist, sowie die Einladungen, die auf eine Antwort warten. Es ändert nichts.",
+      "change_space": "Erstellt einen gemeinsamen Bereich, in dem nur du bist, oder gibt einem Bereich, den du leitest, einen neuen Namen. Alle in einem Bereich sehen seinen Namen, daher fragt Bragnan dich bei einem neuen Namen zuerst, bevor es handelt. Es löscht niemals einen Bereich: Das tust du auf dessen Bildschirm.",
+      "change_space_people": "Lädt Personen per E-Mail-Adresse ein, ändert die Rolle von jemandem in einem Bereich, entfernt jemanden oder bricht eine Einladung ab. Es fragt dich jedes Mal, mit jedem Namen und jeder Rolle, selbst in einer Unterhaltung, in der du vorher alles akzeptierst. Es funktioniert nur in den Bereichen, die du leitest. An jede eingeladene Person geht eine E-Mail mit einem Link; Bragnan sieht diesen Link selbst nie. Es macht niemals jemanden zum Eigentümer und tut dies niemals aus einer Automatisierung.",
       "find_things": "Füge die Adresse von etwas in Bragnan ein oder gib seinen Namen an: ein Tresor-Element, eine Datei, eine Aufgabe, eine Tabelle, eine Seite, eine Automatisierung, einen Skill, eine App. Bragnan liest, um welche Art von Ding es sich handelt, seinen Namen, einige Fakten wie seinen Status oder seine Größe und was es verwendet. Es liest niemals das Passwort oder den Schlüssel eines Tresor-Elements und sieht nur, was du selbst öffnen kannst. Es ändert nichts.",
       "delete_things": "Löscht, worum du bittest, ein Ding oder mehrere auf einmal: Tresor-Elemente, Automatisierungen, Tabellen oder deren Spalten, Seiten, Personen, Skills, Packs und Apps, endgültig. Dateien und Ordner landen im Papierkorb, wo du sie wiederherstellen kannst. Du siehst zuerst den Namen jedes Dings und was es verwendet, und du antwortest jedes Mal; für ein Tresor-Element antwortet keine Einstellung für dich. Wenn eines davon nicht gelöscht werden kann, wird keines gelöscht. Was eine App behält, bleibt, falls du sie erneut installierst. Ein Element, das aus deinem Passwortmanager stammt oder das jemand mit dir geteilt hat, wird niemals gelöscht.",
       "addresses_remove": "Entfernt einen Alias oder eine temporäre Adresse auf der Domain dieses Bragnan endgültig: Sie empfängt ab dann nichts mehr, und was sie empfangen hat, bleibt. Du antwortest jedes Mal. Deine Hauptadresse enthält dein Postfach, daher kannst nur du sie entfernen, in Mein Bragnan, Adressen."
@@ -16057,6 +16081,15 @@
       "astronomy": "Koordinaten, Kataloge und Positionen am Himmel: Astropy, astroquery und Skyfield.",
       "signal": "Bilder, Ton und Signale: scikit-image, OpenCV, PyWavelets, librosa, SciPy und FFmpeg.",
       "writing": "Dokumente und Artikel in LaTeX mit Tectonic, und Konvertierungen zwischen Formaten mit Pandoc."
+    },
+    "window": {
+      "title": "Installation von {name}",
+      "open": "Installation anzeigen",
+      "said": "Was die Installation schreibt",
+      "soon": "Was sie tut, erscheint hier, sobald sie beginnt.",
+      "ready": "{name} ist installiert. Der Assistent verwendet es von selbst in den ab jetzt geöffneten Werkstätten.",
+      "background": "Im Hintergrund fortsetzen",
+      "backgroundInfo": "Dieses Fenster schließt sich und die Installation läuft weiter. Es lässt sich über das Kit wieder öffnen."
     }
   },
   "private": {
@@ -17670,7 +17703,7 @@
     "title": "Alles akzeptieren",
     "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
     "chip": "Alles akzeptiert",
-    "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag deines Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+    "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich vorher zu fragen. Es fragt jedoch weiterhin nach, bevor es bezahlt, einen Eintrag deines Tresors löscht, jemanden in einen geteilten Bereich einlädt oder aus diesem entfernt oder die Einstellungen der Instanz ändert, und auch dann, wenn eine Seite versucht, es zu steuern.",
     "remove": "Wieder fragen",
     "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
     "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",

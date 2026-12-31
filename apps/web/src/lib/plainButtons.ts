@@ -398,6 +398,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Show more topics",
   "Show older entries",
   "Show the history",
+  "Show the installation",
   "Show the new version / Save / Put on the web",
   "Show the rest",
   "Show them all",

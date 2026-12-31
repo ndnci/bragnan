@@ -73919,6 +73919,17 @@
             ],
             "description": "Why the last download or removal failed, as the container engine said."
           },
+          "pull": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SandboxImagePull",
+                "description": "How far its download is, while the engine says it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "state": {
             "type": "string",
             "description": "`absent`, `downloading`, `ready`, `failed` or `no_room` (the server's disk is nearly full)."
@@ -74112,6 +74123,39 @@
           "workshop": {
             "type": "boolean",
             "description": "Each person has a workshop, where their assistant installs software that stays. Commands\nthere reach the sites only when `internet` is on too."
+          }
+        }
+      },
+      "SandboxImagePull": {
+        "type": "object",
+        "description": "Where the download of an image is.",
+        "required": [
+          "received_bytes",
+          "parts",
+          "parts_done",
+          "percent"
+        ],
+        "properties": {
+          "parts": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The parts of the image, and those that are in place.",
+            "minimum": 0
+          },
+          "parts_done": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "percent": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "received_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
           }
         }
       },
@@ -74474,6 +74518,13 @@
                 "items": {
                   "$ref": "#/components/schemas/KitFitReason"
                 }
+              },
+              "said": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What its installation has written so far, or wrote before it failed: its last lines."
               },
               "state": {
                 "oneOf": [

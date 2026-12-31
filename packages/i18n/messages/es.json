@@ -1293,6 +1293,10 @@
         "removeTitle": "¿Eliminar {name}?",
         "removeAsk": "Bragnan deja de enviar programas allí y los navegadores abiertos allí se cierran. No se desinstala nada en esa máquina: la guía indica cómo hacerlo.",
         "removeConfirm": "Eliminar"
+      },
+      "pull": {
+        "label": "Cuánto se ha descargado",
+        "so_far": "{percent} descargado, {size} hasta ahora."
       }
     },
     "groups": {
@@ -2506,7 +2510,17 @@
         "comment_answered": "Responde este comentario",
         "comment_settled": "Marcar como resuelto",
         "past_limits_on": "Continúa más allá de los límites de una solicitud",
-        "past_limits_off": "Se detiene en los límites de una solicitud"
+        "past_limits_off": "Se detiene en los límites de una solicitud",
+        "space": "Espacio compartido",
+        "space_made": "Nuevo espacio compartido",
+        "space_invite_admin": "Invitado como administrador",
+        "space_invite_member": "Invitado como miembro",
+        "space_invite_viewer": "Invitado solo para ver",
+        "space_role_admin": "Convertirse en administrador",
+        "space_role_member": "Convertirse en miembro",
+        "space_role_viewer": "Solo puedes ver a partir de ahora",
+        "space_remove": "Eliminado del espacio",
+        "space_cancel": "Invitaciones canceladas"
       },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
@@ -13450,7 +13464,8 @@
       "apps": "Escribir apps",
       "general": "General",
       "installed": "Apps instaladas",
-      "pages": "Páginas"
+      "pages": "Páginas",
+      "spaces": "Espacios compartidos"
     },
     "names": {
       "addresses_create": "Crear una dirección",
@@ -13637,6 +13652,9 @@
       "list_pages": "Ver las páginas",
       "change_page": "Crear o cambiar una página",
       "change_page_data": "Crear o cambiar los datos de las páginas",
+      "list_spaces": "Ver los espacios compartidos",
+      "change_space": "Crear o renombrar un espacio compartido",
+      "change_space_people": "Elegir quién está en un espacio compartido",
       "find_things": "Encontrar algo por su dirección o nombre",
       "delete_things": "Eliminar cosas",
       "addresses_remove": "Eliminar una dirección"
@@ -13826,6 +13844,9 @@
       "list_pages": "Lee la lista de tus páginas y lo que contiene una de ellas.",
       "change_page": "Crea una página para ti, o añade, cambia y elimina lo que hay en una.",
       "change_page_data": "Cambia un número, una fecha o un lugar que comparten los widgets de tus páginas.",
+      "list_spaces": "Revisa los espacios que compartes: quién está en ellos y quién aún no ha respondido.",
+      "change_space": "Crea un espacio para compartir con tu familia o tu equipo, o le da un nuevo nombre a uno.",
+      "change_space_people": "Invita a personas a un espacio compartido, cambia lo que pueden hacer allí o las elimina.",
       "find_things": "Dice qué hay detrás de una dirección de Bragnan que pegas, o encuentra lo que tienes por su nombre.",
       "delete_things": "Elimina lo que le pides que elimine: elementos de la bóveda, automatizaciones, tablas, páginas, skills, archivos…",
       "addresses_remove": "Elimina uno de tus alias o direcciones temporales."
@@ -14015,6 +14036,9 @@
       "list_pages": "Lee los nombres de tus páginas y, para una de ellas, lo que muestra cada widget: su tipo, su título, las primeras palabras de una nota o de una respuesta fijada. No cambia nada y nunca ve las páginas de otra persona.",
       "change_page": "Crea una página, le da otro nombre, símbolo o color, pone una de tus imágenes o una foto ya preparada detrás de ella o la quita, y añade, cambia o elimina sus widgets, cuando se lo pides. Cuando otros ven la página, se te pregunta primero. Una nota o una respuesta fijada que elimina se pierde para siempre. Eliminar una página es otra acción, que te pregunta cada vez. No puede mostrar allí nada que tú mismo no pudieras abrir.",
       "change_page_data": "Crea, cambia o elimina los datos que comparten los widgets de tus páginas, como un número de invitados, una fecha, una ciudad o un total calculado a partir de una tabla, cuando lo pides. Todos los widgets que lo usan se actualizan, en todas tus páginas. Cuando otras personas ven una de estas páginas, se te pregunta primero. Los datos que elimina se pierden para siempre. En una página que alguien comparte contigo, solo cambia el valor de los datos, cuando puedes cambiar esa página.",
+      "list_spaces": "Lee los nombres de tus espacios compartidos, quién está en ellos con su dirección de correo electrónico y su rol, y las invitaciones que esperan respuesta. No cambia nada.",
+      "change_space": "Crea un espacio compartido solo contigo, o le da un nuevo nombre a uno que administras. Todos en un espacio ven su nombre, así que antes de ponerle un nombre nuevo se te pregunta primero, igual que Bragnan pregunta antes de actuar. Nunca elimina un espacio: eso lo haces en su pantalla.",
+      "change_space_people": "Invita a personas por su dirección de correo electrónico, cambia el rol de alguien en un espacio, elimina a alguien o cancela una invitación. Te pregunta cada vez, con cada nombre y cada rol, incluso en una conversación donde aceptas todo de antemano. Solo funciona en los espacios que administras. Se envía un correo electrónico con un enlace a cada persona invitada; Bragnan nunca ve ese enlace. Nunca convierte a alguien en propietario y nunca hace esto desde una automatización.",
       "find_things": "Pega la dirección de algo en Bragnan, o da su nombre: un elemento de la bóveda, un archivo, una tarea, una tabla, una página, una automatización, una skill, una app. Bragnan lee qué tipo de cosa es, su nombre, algunos datos como su estado o su tamaño, y qué lo usa. Nunca lee la contraseña ni la clave de un elemento de la bóveda, y solo ve lo que tú mismo puedes abrir. No cambia nada.",
       "delete_things": "Elimina lo que pides, una cosa o varias a la vez: elementos de la bóveda, automatizaciones, tablas o sus columnas, páginas, personas, skills, paquetes y apps, definitivamente. Los archivos y las carpetas van a la papelera, donde puedes recuperarlos. Primero ves el nombre de cada cosa y qué la usa, y respondes cada vez; para un elemento de la bóveda, ninguna configuración responde por ti. Si uno de ellos no se puede eliminar, no se elimina ninguno. Lo que guarda una app se conserva, por si la vuelves a instalar. Un elemento que proviene de tu gestor de contraseñas, o que alguien compartió contigo, nunca se elimina.",
       "addresses_remove": "Elimina un alias o una dirección temporal en el dominio de este Bragnan, definitivamente: a partir de entonces no recibe nada, y lo que recibió se conserva. Respondes cada vez. Tu dirección principal contiene tu buzón, así que solo tú puedes eliminarla, en Mi Bragnan, Direcciones."
@@ -16057,6 +16081,15 @@
       "astronomy": "Coordenadas, catálogos y posiciones en el cielo: Astropy, astroquery y Skyfield.",
       "signal": "Imágenes, sonido y señales: scikit-image, OpenCV, PyWavelets, librosa, SciPy y FFmpeg.",
       "writing": "Documentos y artículos en LaTeX con Tectonic, y conversiones entre formatos con Pandoc."
+    },
+    "window": {
+      "title": "Instalación de {name}",
+      "open": "Mostrar la instalación",
+      "said": "Lo que escribe la instalación",
+      "soon": "Lo que hace aparece aquí en cuanto comienza.",
+      "ready": "{name} está instalado. El asistente lo usa automáticamente en los talleres abiertos a partir de ahora.",
+      "background": "Continuar en segundo plano",
+      "backgroundInfo": "Esta ventana se cierra y la instalación continúa. Se puede volver a abrir desde el kit."
     }
   },
   "private": {
@@ -17670,7 +17703,7 @@
     "title": "Aceptar todo",
     "hint": "En esta conversación, Bragnan deja de preguntar antes de actuar, y lo que te espera continúa de inmediato.",
     "chip": "Todo aceptado",
-    "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
+    "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda, invitar o quitar a alguien de un espacio compartido o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
     "remove": "Preguntarme de nuevo",
     "offAbout": "A partir de la siguiente acción, Bragnan te pregunta antes de actuar en esta conversación.",
     "shared": "Otras personas escriben en esta conversación: lo que se hace allí se acepta cosa por cosa.",

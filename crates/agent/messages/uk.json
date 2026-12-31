@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Переміщено {n} елемент(ів) у Файлах.",
   "move_to_the_space_whose_people": "Переміщено до простору «{space}», користувачі якого побачать це: {names}",
   "copy_to_the_space_whose_people": "Скопійовано до простору «{space}», користувачі якого побачать це: {names}",
-  "make_a_folder_in_the_space": "Створено папку в просторі «{space}»: {names}"
+  "make_a_folder_in_the_space": "Створено папку в просторі «{space}»: {names}",
+  "looked_at_the_shared_spaces": "Переглянуто спільні простори: {n}.",
+  "renamed_the_shared_space": "Перейменовано спільний простір «{was}» на «{name}».",
+  "made_the_shared_space": "Створено спільний простір «{name}».",
+  "invited_to_the_space": "Запрошено до «{space}»: {n}.",
+  "changed_who_is_in_the_space": "Змінено склад учасників у «{space}»."
 }
