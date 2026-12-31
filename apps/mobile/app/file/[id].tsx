@@ -28,8 +28,9 @@ export default function FileScreen() {
   const { instance, session } = useApp();
   useSeen("file", id);
   const opened = useQuery({
-    queryKey: ["file", instance?.id, id],
-    // What is on the screen is being changed: it is never replaced under the person's fingers.
+    // What is on the screen is being changed: it is never replaced under the person's fingers, nor read again with the
+    // other things of the file when one of them changes ("file", board.ts).
+    queryKey: ["file-text", instance?.id, id],
     staleTime: Infinity,
     gcTime: 0,
     enabled: !!session,
