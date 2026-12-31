@@ -16,6 +16,11 @@
     "copied": "Kopiert",
     "save": "Speichern",
     "saved": "Gespeichert",
+    "kept": {
+      "title": "Dies wurde gerade anderswo geändert",
+      "about": "Jemand anderes, dein Assistent oder ein anderes Gerät hat es geändert. Was du hier geschrieben hast, ist noch nicht gespeichert und noch hier: Speichere es, um es zu behalten.",
+      "take": "Die neue Version anzeigen"
+    },
     "back": "Zurück",
     "continue": "Weiter",
     "finish": "Fertig",
@@ -17214,6 +17219,9 @@
     "sentOff": "Um das Ausschalten gebeten: {name}. Du wirst über die Antwort informiert."
   },
   "tips": {
+    "kept": {
+      "take": "Zeigt, was anderswo gespeichert wurde. Was du hier nicht gespeichert hast, ist verloren."
+    },
     "habit": {
       "allow": "Ab jetzt tut Bragnan dies, ohne dich zu fragen. Du kannst es in den Berechtigungen rückgängig machen.",
       "ask": "Nichts ändert sich: Bragnan fragt dich jedes Mal, wie heute.",

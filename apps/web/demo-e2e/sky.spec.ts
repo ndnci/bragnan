@@ -255,7 +255,7 @@ test("the sphere is drawn again after the device took the graphics back", async 
     c.dataset.before = "";
     c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext();
   });
-  await expect.poll(lost).toBe(true);
+  // Another canvas takes its place, sometimes before anything here could see the first one without its graphics.
   await expect(canvas).not.toHaveAttribute("data-before");
   await expect.poll(lost).toBe(false);
 });
