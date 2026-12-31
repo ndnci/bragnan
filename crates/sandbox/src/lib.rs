@@ -36,6 +36,7 @@ pub mod images;
 pub mod kits;
 pub mod limits;
 pub mod machine;
+pub mod pull;
 pub mod runner;
 pub mod server;
 pub mod session;

@@ -160,6 +160,7 @@ pub fn router(c: Arc<Controller>) -> Router {
         .route("/v1/workshops/{id}/restore", post(restore_workshop))
         .route("/v1/kits", get(kits_state).post(install_kit))
         .route("/v1/kits/space", get(kits_space))
+        .route("/v1/kits/said", get(kits_said))
         .route("/v1/kits/{folder}", axum::routing::delete(remove_kit))
         .route("/v1/sessions", post(open_session))
         .route("/v1/sessions/{id}", axum::routing::delete(close_session))
@@ -454,6 +455,14 @@ async fn kits_space(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Res
         Ok(space) => Json(space).into_response(),
         Err(e) => run_error(&e),
     }
+}
+
+/// What an installation has written so far. No container is started and nothing is measured for it.
+async fn kits_said(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    Json(c.kits.said()).into_response()
 }
 
 /// Starts installing a kit: answers at once, and the state says when it ends.

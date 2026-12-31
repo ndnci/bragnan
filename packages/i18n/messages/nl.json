@@ -1293,6 +1293,10 @@
         "removeTitle": "{name} verwijderen?",
         "removeAsk": "Bragnan stopt met het sturen van programma's daarheen en de browsers die daar open zijn, sluiten. Er wordt niets verwijderd op die machine: de handleiding vertelt hoe je dat doet.",
         "removeConfirm": "Verwijderen"
+      },
+      "pull": {
+        "label": "Hoe ver de download is",
+        "so_far": "{percent} gedownload, {size} tot nu toe."
       }
     },
     "groups": {
@@ -16050,6 +16054,15 @@
       "astronomy": "Coördinaten, catalogi en posities aan de hemel: Astropy, astroquery en Skyfield.",
       "signal": "Beelden, geluid en signalen: scikit-image, OpenCV, PyWavelets, librosa, SciPy en FFmpeg.",
       "writing": "Documenten en artikelen in LaTeX met Tectonic, en conversies tussen formaten met Pandoc."
+    },
+    "window": {
+      "title": "Installatie van {name}",
+      "open": "De installatie tonen",
+      "said": "Wat de installatie schrijft",
+      "soon": "Wat het doet, verschijnt hier zodra het begint.",
+      "ready": "{name} is geïnstalleerd. De assistent gebruikt het vanzelf in de werkplaatsen die vanaf nu worden geopend.",
+      "background": "Doorgaan op de achtergrond",
+      "backgroundInfo": "Dit venster sluit en de installatie gaat door. Het kan opnieuw worden geopend vanuit de kit."
     }
   },
   "private": {

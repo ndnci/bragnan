@@ -1293,6 +1293,10 @@
         "removeTitle": "Fjern {name}?",
         "removeAsk": "Bragnan slutter å sende programmer dit, og nettleserne som er åpne der lukkes. Ingenting avinstalleres på den maskinen: veiledningen forteller hvordan du gjør det.",
         "removeConfirm": "Fjern"
+      },
+      "pull": {
+        "label": "Hvor langt nedlastingen er kommet",
+        "so_far": "{percent} lastet ned, {size} så langt."
       }
     },
     "groups": {
@@ -16050,6 +16054,15 @@
       "astronomy": "Koordinater, kataloger og posisjoner på himmelen: Astropy, astroquery og Skyfield.",
       "signal": "Bilder, lyd og signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy og FFmpeg.",
       "writing": "Dokumenter og artikler i LaTeX med Tectonic, og konverteringer mellom formater med Pandoc."
+    },
+    "window": {
+      "title": "Installasjon av {name}",
+      "open": "Vis installasjonen",
+      "said": "Hva installasjonen skriver",
+      "soon": "Det den gjør, vises her så snart den begynner.",
+      "ready": "{name} er installert. Assistenten bruker det av seg selv i verkstedene som åpnes fra nå av.",
+      "background": "Fortsett i bakgrunnen",
+      "backgroundInfo": "Dette vinduet lukkes, og installasjonen fortsetter. Det kan åpnes igjen fra pakken."
     }
   },
   "private": {

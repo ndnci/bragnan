@@ -44,6 +44,8 @@ pub struct KitView {
     pub installed_version: Option<String>,
     /// Why the last installation failed.
     pub error: Option<String>,
+    /// What its installation has written so far, or wrote before it failed: its last lines.
+    pub said: Option<String>,
     /// What it takes on the disk, once installed.
     pub bytes: Option<i64>,
     /// The catalog has a newer version than the one installed.
@@ -132,6 +134,18 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<KitsView, Error> {
         _ => None,
     };
     let rows = kits::rows(&state.db).await?;
+    // Asked only when there is something to follow. A controller of an older version has no such words.
+    let tells = rows
+        .iter()
+        .any(|r| matches!(r.state.as_str(), "installing" | "failed"));
+    let said = match (&state.sandbox, tells) {
+        (Some(c), true) => tokio::time::timeout(DISK_WAIT, c.kits_said())
+            .await
+            .ok()
+            .and_then(Result::ok)
+            .filter(|s| !s.lines.is_empty()),
+        _ => None,
+    };
     let room = Room {
         free_bytes,
         workshop_memory_mb: memory_mb.and_then(|m| u64::try_from(m).ok()),
@@ -153,6 +167,13 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<KitsView, Error> {
                     && row.is_some_and(|r| r.state == "ready"),
                 installed_version,
                 error: row.and_then(|r| r.error.clone()),
+                said: said
+                    .as_ref()
+                    .filter(|s| {
+                        s.folder == kit.folder()
+                            && row.is_some_and(|r| matches!(r.state.as_str(), "installing" | "failed"))
+                    })
+                    .map(|s| s.lines.join("\n")),
                 bytes: row.and_then(|r| r.bytes),
                 fit,
                 reasons,

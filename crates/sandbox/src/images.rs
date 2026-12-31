@@ -12,6 +12,7 @@ use serde_json::json;
 
 use crate::docker::{Docker, DockerError};
 use crate::fit::ROOM_FOR_IMAGE;
+use crate::pull::Pull;
 
 /// Time allowed for pulling a large image on a slow connection.
 const PULL_TIMEOUT: Duration = Duration::from_secs(3600);
@@ -48,6 +49,19 @@ pub struct ImageStatus {
     /// Why the last pull or removal failed, as the engine said.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+    /// How far its download is, while the engine says it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pull: Option<Pull>,
+}
+
+impl ImageStatus {
+    pub fn of(state: ImageState, error: Option<String>) -> Self {
+        Self {
+            state,
+            error,
+            pull: None,
+        }
+    }
 }
 
 /// An image made on this server from another one: what it holds may be used here, not given to others.
@@ -112,7 +126,7 @@ impl OnDemandImage {
             image,
             made: None,
             renewing: AtomicBool::new(false),
-            status: Mutex::new(ImageStatus { state, error: None }),
+            status: Mutex::new(ImageStatus::of(state, None)),
             failures: Mutex::default(),
         }
     }
@@ -177,7 +191,16 @@ impl OnDemandImage {
     }
 
     fn set(&self, state: ImageState, error: Option<String>) {
-        *self.status.lock().unwrap_or_else(PoisonError::into_inner) = ImageStatus { state, error };
+        *self.status.lock().unwrap_or_else(PoisonError::into_inner) = ImageStatus::of(state, error);
+    }
+
+    /// Where its download is; nothing between two of its steps. One made again while the old one serves is not
+    /// something people wait for.
+    fn pulling(&self, pull: Option<Pull>) {
+        let mut s = self.status.lock().unwrap_or_else(PoisonError::into_inner);
+        if s.state == ImageState::Downloading {
+            s.pull = pull;
+        }
     }
 
     /// Wants the image on this host (`on`) or not. A pull runs in the background and the call
@@ -193,10 +216,7 @@ impl OnDemandImage {
                     ImageState::Ready => {}
                     ImageState::Failed if !self.may_pull() => return s.clone(),
                     ImageState::Absent | ImageState::Failed | ImageState::NoRoom => {
-                        *s = ImageStatus {
-                            state: ImageState::Downloading,
-                            error: None,
-                        };
+                        *s = ImageStatus::of(ImageState::Downloading, None);
                         drop(s);
                         self.spawn_pull(docker.clone());
                         return self.status();
@@ -256,7 +276,10 @@ impl OnDemandImage {
             }
             tracing::info!(image = %me.image, "pulling an on-demand image");
             let pulled = match &me.made {
-                None => docker.pull_within(&me.image, PULL_TIMEOUT).await,
+                None => {
+                    let told = |now| me.pulling(Some(now));
+                    docker.pull_within(&me.image, PULL_TIMEOUT, &told).await
+                }
                 Some(made) => me.make(&docker, made).await,
             };
             // The engine may report success without the image (a stream cut short): check.
@@ -316,7 +339,9 @@ impl OnDemandImage {
     async fn make(&self, docker: &Docker, made: &Made) -> Result<(), DockerError> {
         let had = docker.image_exists(&made.from).await?;
         if !had {
-            docker.pull_within(&made.from, PULL_TIMEOUT).await?;
+            let told = |now| self.pulling(Some(now));
+            docker.pull_within(&made.from, PULL_TIMEOUT, &told).await?;
+            self.pulling(None);
         }
         let first = docker.inspect_image(&made.from).await?;
         let config = &first["Config"];

@@ -11,6 +11,7 @@ import { useAddSandboxMachine, useRemoveSandboxMachine, useSandboxMachines } fro
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { GuideLink, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { ImagePull } from "./ImagePull";
 import { Card, Empty, useNotify } from "./ui";
 
 type Machines = Schemas["SandboxMachines"];
@@ -115,7 +116,9 @@ function Row({ machine: m, onRemove }: { machine: Machine; onRemove?: () => void
       <div className="flex items-end justify-between gap-2">
         <div className="min-w-0 text-xs text-muted">
           <p className="m-0 [overflow-wrap:anywhere]">{about.join(" · ")}</p>
-          {image === "downloading" && <p className="m-0">{t("browser.downloading")}</p>}
+          {image === "downloading" && (
+            <ImagePull pull={m.browser_image?.pull}>{t("browser.downloading")}</ImagePull>
+          )}
           {image === "failed" && <p className="m-0">{t("machines.noBrowser")}</p>}
         </div>
         {onRemove && (
