@@ -7518,6 +7518,12 @@
     "changelog": "Değişiklik günlüğü",
     "changelogOf": "{version} sürümünün değişiklik günlüğü",
     "whatsNew": "{version} sürümünde yeni olanlar",
+    "pictures": {
+      "before": "Önce",
+      "after": "Sonra",
+      "beforeOf": "Önce: {caption}",
+      "afterOf": "Sonra: {caption}"
+    },
     "fullNotes": "Tam notlar",
     "noNotes": "Bu sürüm için not yok.",
     "breaking": "Bu sürüm, güncellemeden önce dikkatinizi gerektiren değişiklikler içeriyor. Önce tam notları okuyun.",

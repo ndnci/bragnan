@@ -1118,6 +1118,11 @@ pub async fn media(
 ) -> ApiResult<impl IntoResponse> {
     let cat = catalog_of(&state).ok_or_else(Error::not_found)?;
     let (bytes, kind) = cat.media(&q.path).await.map_err(catalog_error)?;
+    Ok((picture_headers(kind), bytes))
+}
+
+/// A picture that came from outside: only a picture, whatever it holds, and it never changes.
+pub(crate) fn picture_headers(kind: &'static str) -> HeaderMap {
     let mut h = HeaderMap::new();
     h.insert(header::CONTENT_TYPE, HeaderValue::from_static(kind));
     h.insert(
@@ -1126,14 +1131,14 @@ pub async fn media(
     );
     h.insert(
         header::CACHE_CONTROL,
-        // Its path holds the version of the app: another picture has another path.
+        // Its address holds the version of the app, or its digest: another picture has another address.
         HeaderValue::from_static("private, max-age=604800, immutable"),
     );
     h.insert(
         header::CONTENT_SECURITY_POLICY,
         HeaderValue::from_static("default-src 'none'; style-src 'unsafe-inline'; sandbox"),
     );
-    Ok((h, bytes))
+    h
 }
 
 #[utoipa::path(get, operation_id = "getAppInstallPolicy", path = "/api/v1/admin/apps/policy", tag = "apps",

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prepares a release in the working tree, and only there: it sets the new version everywhere the
-# product carries it and turns the changelog's "Unreleased" section into the version's section.
+# product carries it, gathers the files of changes/ into the changelog's "Unreleased" section
+# (release-pictures.py, ADR-0279) and turns that section into the version's.
 # It commits, tags and pushes nothing: it prints the commands to review and run.
 #
 #   scripts/release-prepare.sh 0.2.0            (or: make release-prepare VERSION=0.2.0)
@@ -28,9 +29,10 @@ elif git rev-parse -q --verify "refs/tags/v$current" >/dev/null; then
 fi
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "the working tree has changes: commit or stash them first"
 grep -q '^## Unreleased' CHANGELOG.md || die "CHANGELOG.md has no '## Unreleased' section to release"
+python3 -I scripts/release-pictures.py gather CHANGELOG.md changes
 notes="$(awk '/^## Unreleased/ { p = 1; next } p && /^## / { exit } p' CHANGELOG.md |
   grep -v -e '^[[:space:]]*$' -e '^Nothing yet\.$' -e 'not yet released\.$' || true)"
-[ -n "$notes" ] || die "the Unreleased section of CHANGELOG.md is empty: describe the changes first"
+[ -n "$notes" ] || die "changes/ has no file and the Unreleased section of CHANGELOG.md is empty: describe the changes first"
 
 if [ "$new" != "$current" ]; then
   # Cargo: the workspace version, then the lock file entries of the workspace's own crates.

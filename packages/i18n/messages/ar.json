@@ -7518,6 +7518,12 @@
     "changelog": "سجل التغييرات",
     "changelogOf": "سجل التغييرات لـ {version}",
     "whatsNew": "ما الجديد في {version}",
+    "pictures": {
+      "before": "قبل",
+      "after": "بعد",
+      "beforeOf": "قبل: {caption}",
+      "afterOf": "بعد: {caption}"
+    },
     "fullNotes": "الملاحظات الكاملة",
     "noNotes": "لا توجد ملاحظات لهذا الإصدار.",
     "breaking": "هذا الإصدار يحتوي على تغييرات تتطلب انتباهك قبل التحديث. اقرأ الملاحظات الكاملة أولاً.",

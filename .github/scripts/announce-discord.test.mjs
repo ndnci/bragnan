@@ -10,9 +10,11 @@ import {
   EMBED_CHARS,
   MAX_MESSAGES,
   messagesOf,
+  pictureOf,
   sectionOf,
   toDiscord,
   wayOf,
+  withoutPictures,
 } from "./announce-discord.mjs";
 
 const CHANGELOG = `# Changelog
@@ -224,4 +226,35 @@ withDiscord("a dry run, a pre-release and an unknown version send nothing", asyn
 withDiscord("without a tag, the newest version of the changelog", async (d) => {
   await d.run(BOT, { tag: "" });
   assert.equal(d.kept[0].embeds[0].title, "Bragnan 0.2.0");
+});
+
+const address = (n) => `https://github.com/user-attachments/assets/0000000${n}-0000-4000-8000-000000000000`;
+const picture = (light, dark) =>
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="${address(dark)}"><img src="${address(light)}" alt="A menu" width="340"></picture>`;
+const SHOWN = [
+  "### Menus",
+  "- **Shorter.**",
+  "",
+  "  | Before | After |",
+  "  | --- | --- |",
+  `  | ${picture(1, 2)} | ${picture(3, 4)} |`,
+  "",
+  "- Second.",
+  "",
+  `  ${picture(5, 6)}`,
+  "",
+  "- Third.",
+].join("\n");
+
+test("the first picture goes with the first message, and none is left in the text", () => {
+  assert.equal(pictureOf(SHOWN), address(4), "what is after the change, dark");
+  assert.equal(
+    toDiscord(withoutPictures(SHOWN)).replaceAll("\n\n", "\n"),
+    "### Menus\n- **Shorter.**\n- Second.\n- Third.",
+  );
+  const [first] = messagesOf({ version: "0.2.0", section: SHOWN, repository: "a/b" });
+  assert.deepEqual(first.embeds[0].image, { url: address(4) });
+  assert.ok(!first.embeds[0].description.includes("<picture>"));
+  const [plain] = messagesOf({ version: "0.2.0", section: "- One.", repository: "a/b" });
+  assert.ok(!("image" in plain.embeds[0]));
 });

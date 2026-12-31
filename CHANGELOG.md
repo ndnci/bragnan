@@ -14,7 +14,13 @@ Nothing yet.
 - **Pages of your own**, on the other side of the home screen: put on them what you want to see at a glance, such as your day, your tasks, your messages, a table, an
   app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
   ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/45ec6efc-10ec-41a1-9960-7965e39adef5"><img src="https://github.com/user-attachments/assets/a3f07056-4ae5-48e6-8e17-d9875bfa980f" alt="A page with a question to ask, the time, what waits, the calendar and the tasks" width="720"></picture>
+
 - **All your pages at once**, as cards with a small picture of each, and a search.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3b74025d-7a89-49ac-8e61-93b0698a2989"><img src="https://github.com/user-attachments/assets/51e6b80d-c9b0-4e99-a5a4-538db8c213bd" alt="All the pages as cards, each with a small picture of its widgets" width="720"></picture>
+
 - **Open Bragnan on one of them**: from the menu of its card, "Open this page first". The home screen stays one press away, and takes its place
   back when you want.
 - **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
@@ -89,11 +95,17 @@ Nothing yet.
 ### Your colour
 - **Choose the colour of Bragnan** among ten, in My Bragnan: the buttons, the links and the sphere take it, everywhere you are signed in. What says "done", "careful"
   or "failed" keeps its own colour.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/6ea753d8-ed23-4a8d-9c9a-ad1768c61786"><img src="https://github.com/user-attachments/assets/1667a445-a75a-41ff-ba62-073ea7cfeb79" alt="The ten colours in My Bragnan, with teal chosen" width="720"></picture>
+
 - Those who run an instance choose the one everybody starts with, which is also the one of the page to sign in.
 
 ### A home screen you make yourself
 - **Customise your home screen**: the first card of the arrangements opens an editor where you choose one answer or the whole conversation, the sphere and its size,
   where your requests and the message box are, how wide and how large the text is, and more. You drag the parts to their places, and the real screen shows the result beside.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/cabfd22a-87f2-45da-89c1-fa30a9e3d0b6"><img src="https://github.com/user-attachments/assets/4e9bac2a-22df-4b4b-8a86-2aaf1e765f50" alt="The editor of the home screen, with the result beside the choices" width="720"></picture>
+
 - **Whole answers in the page**, as in a messenger, if you prefer them to a card that scrolls.
 - **Keep several**, with a name each, and go from one to the other. Two that would be the same are never kept twice. A phone has choices of its own.
 - Those who run an instance make the one everybody starts with, in the same editor.
@@ -122,6 +134,9 @@ Nothing yet.
 - **Write / at the beginning of a message** and Bragnan shows what you can do: a private conversation, a deep research, an urgent request, a budget, another
   model… each with its icon and what it does. On the web and on the phone, with the keyboard or a finger.
   ([Commands](https://github.com/ndnci/bragnan/blob/main/docs/guide/commands.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/414f02f7-e637-4f84-992f-c1862778a0ad"><img src="https://github.com/user-attachments/assets/c46685c7-9e6f-48fa-9e4a-7f7775b46f0e" alt="The commands shown above the message box after a slash" width="720"></picture>
+
 - A word does the same thing in the terminal, and in your chat apps for those that exist there. `/budget` is new in `bragnan chat`.
 
 ### Your memory, looked after at night
