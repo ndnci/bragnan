@@ -533,7 +533,9 @@
             "replace": "The one that was there goes to the trash, where you can restore it.",
             "skip": "What has the same name stays where it is. The rest goes."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Empty} one {# item} other {# items}}",
+        "up": "Up one folder"
       }
     },
     "memory": {
@@ -2593,6 +2595,14 @@
           "name": "Recent files",
           "about": "The files added or changed last."
         },
+        "folder": {
+          "name": "Files and folders",
+          "about": "The explorer of your files, open on the folder you choose."
+        },
+        "file": {
+          "name": "Shortcut to a file",
+          "about": "One file or one folder within reach: a click opens it."
+        },
         "mail": {
           "name": "Unread email",
           "about": "Who wrote to you and about what, from each of your inboxes. Nothing is marked as read."
@@ -2671,6 +2681,9 @@
       },
       "files": {
         "none": "No file yet."
+      },
+      "file": {
+        "gone": "It is no longer there."
       },
       "mail": {
         "none": "Everything is read.",
@@ -2801,7 +2814,18 @@
         "imageAbout": "The most recent ones are listed. Search to find another one.",
         "imageChoose": "Choose a picture",
         "imageNone": "No picture matches.",
-        "imageUpload": "Upload a picture"
+        "imageUpload": "Upload a picture",
+        "folder": "Folder",
+        "folderAbout": "The one it opens on.",
+        "folderChoose": "Choose a folder",
+        "folderNone": "No folder matches.",
+        "last": "Come back to the last folder",
+        "lastAbout": "On each device, it opens again where you left it.",
+        "what": "What it opens",
+        "file": "File",
+        "fileAbout": "The most recent ones are listed. Search to find another one.",
+        "fileChoose": "Choose a file",
+        "fileNone": "No file matches."
       },
       "ask": {
         "label": "Ask Bragnan"
@@ -3587,7 +3611,9 @@
             "replace": "L’élément qui était là va dans la corbeille, où vous pouvez le restaurer.",
             "skip": "Ce qui porte le même nom reste où il est. Le reste suit."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Vide} one {# élément} other {# éléments}}",
+        "up": "Remonter d’un dossier"
       }
     },
     "memory": {
@@ -5647,6 +5673,14 @@
           "name": "Fichiers récents",
           "about": "Les fichiers ajoutés ou modifiés en dernier."
         },
+        "folder": {
+          "name": "Fichiers et dossiers",
+          "about": "L’explorateur de vos fichiers, ouvert sur le dossier de votre choix."
+        },
+        "file": {
+          "name": "Raccourci vers un fichier",
+          "about": "Un fichier ou un dossier sous la main : un clic l’ouvre."
+        },
         "mail": {
           "name": "E-mails non lus",
           "about": "Qui vous a écrit et à quel sujet, depuis chacune de vos boîtes de réception. Rien n’est marqué comme lu."
@@ -5725,6 +5759,9 @@
       },
       "files": {
         "none": "Aucun fichier pour l’instant."
+      },
+      "file": {
+        "gone": "Il n’est plus là."
       },
       "mail": {
         "none": "Tout est lu.",
@@ -5855,7 +5892,18 @@
         "imageAbout": "Les plus récentes sont listées. Recherchez pour en trouver une autre.",
         "imageChoose": "Choisir une image",
         "imageNone": "Aucune image ne correspond.",
-        "imageUpload": "Téléverser une image"
+        "imageUpload": "Téléverser une image",
+        "folder": "Dossier",
+        "folderAbout": "Celui sur lequel il s’ouvre.",
+        "folderChoose": "Choisir un dossier",
+        "folderNone": "Aucun dossier ne correspond.",
+        "last": "Revenir au dernier dossier",
+        "lastAbout": "Sur chaque appareil, il s’ouvre à nouveau là où vous l’avez laissé.",
+        "what": "Ce qu’il ouvre",
+        "file": "Fichier",
+        "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
+        "fileChoose": "Choisir un fichier",
+        "fileNone": "Aucun fichier ne correspond."
       },
       "ask": {
         "label": "Demander à Bragnan"
@@ -6641,7 +6689,9 @@
             "replace": "El que ya estaba se mueve a la papelera, donde puedes restaurarlo.",
             "skip": "Lo que tiene el mismo nombre se queda donde está. El resto sigue."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Vacío} one {# elemento} other {# elementos}}",
+        "up": "Subir una carpeta"
       }
     },
     "memory": {
@@ -8701,6 +8751,14 @@
           "name": "Archivos recientes",
           "about": "Los archivos añadidos o modificados más recientemente."
         },
+        "folder": {
+          "name": "Archivos y carpetas",
+          "about": "El explorador de tus archivos, abierto en la carpeta que elijas."
+        },
+        "file": {
+          "name": "Acceso directo a un archivo",
+          "about": "Un archivo o una carpeta a mano: un clic lo abre."
+        },
         "mail": {
           "name": "Correo sin leer",
           "about": "Quién te escribió y sobre qué, de cada una de tus bandejas de entrada. Nada se marca como leído."
@@ -8779,6 +8837,9 @@
       },
       "files": {
         "none": "Aún no hay archivos."
+      },
+      "file": {
+        "gone": "Ya no está ahí."
       },
       "mail": {
         "none": "Todo está leído.",
@@ -8909,7 +8970,18 @@
         "imageAbout": "Se muestran las más recientes. Busca para encontrar otra.",
         "imageChoose": "Elegir una imagen",
         "imageNone": "Ninguna imagen coincide.",
-        "imageUpload": "Subir una imagen"
+        "imageUpload": "Subir una imagen",
+        "folder": "Carpeta",
+        "folderAbout": "La carpeta en la que se abre.",
+        "folderChoose": "Elegir una carpeta",
+        "folderNone": "Ninguna carpeta coincide.",
+        "last": "Volver a la última carpeta",
+        "lastAbout": "En cada dispositivo, se abre de nuevo donde lo dejaste.",
+        "what": "Qué abre",
+        "file": "Archivo",
+        "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
+        "fileChoose": "Elegir un archivo",
+        "fileNone": "Ningún archivo coincide."
       },
       "ask": {
         "label": "Preguntar a Bragnan"
@@ -9695,7 +9767,9 @@
             "replace": "Quello che c'era va nel cestino, da dove puoi ripristinarlo.",
             "skip": "Quello con lo stesso nome resta dov'è. Il resto prosegue."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Vuota} one {# elemento} other {# elementi}}",
+        "up": "Cartella superiore"
       }
     },
     "memory": {
@@ -11755,6 +11829,14 @@
           "name": "File recenti",
           "about": "Gli ultimi file aggiunti o modificati."
         },
+        "folder": {
+          "name": "File e cartelle",
+          "about": "L'esploratore dei tuoi file, aperto sulla cartella che scegli."
+        },
+        "file": {
+          "name": "Collegamento a un file",
+          "about": "Un file o una cartella a portata di mano: un clic e si apre."
+        },
         "mail": {
           "name": "Email non lette",
           "about": "Chi ti ha scritto e di cosa, da ciascuna delle tue caselle di posta. Nulla viene segnato come letto."
@@ -11833,6 +11915,9 @@
       },
       "files": {
         "none": "Ancora nessun file."
+      },
+      "file": {
+        "gone": "Non è più lì."
       },
       "mail": {
         "none": "È tutto letto.",
@@ -11963,7 +12048,18 @@
         "imageAbout": "Sono elencate le più recenti. Cerca per trovarne un'altra.",
         "imageChoose": "Scegli un'immagine",
         "imageNone": "Nessuna immagine corrisponde.",
-        "imageUpload": "Carica un'immagine"
+        "imageUpload": "Carica un'immagine",
+        "folder": "Cartella",
+        "folderAbout": "Quella su cui si apre.",
+        "folderChoose": "Scegli una cartella",
+        "folderNone": "Nessuna cartella corrisponde.",
+        "last": "Torna all’ultima cartella",
+        "lastAbout": "Su ogni dispositivo, si riapre dove l'hai lasciata.",
+        "what": "Cosa apre",
+        "file": "File",
+        "fileAbout": "Sono elencati i più recenti. Cerca per trovarne un altro.",
+        "fileChoose": "Scegli un file",
+        "fileNone": "Nessun file corrisponde."
       },
       "ask": {
         "label": "Chiedi a Bragnan"
@@ -12749,7 +12845,9 @@
             "replace": "Das vorhandene Element wird in den Papierkorb verschoben, wo du es wiederherstellen kannst.",
             "skip": "Was denselben Namen hat, bleibt, wo es ist. Der Rest wird übertragen."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Leer} one {# Element} other {# Elemente}}",
+        "up": "Eine Ebene nach oben"
       }
     },
     "memory": {
@@ -14809,6 +14907,14 @@
           "name": "Neueste Dateien",
           "about": "Die zuletzt hinzugefügten oder geänderten Dateien."
         },
+        "folder": {
+          "name": "Dateien und Ordner",
+          "about": "Der Explorer für deine Dateien, geöffnet im von dir gewählten Ordner."
+        },
+        "file": {
+          "name": "Verknüpfung zu einer Datei",
+          "about": "Eine Datei oder ein Ordner in Reichweite: Ein Klick öffnet das Gewählte."
+        },
         "mail": {
           "name": "Ungelesene E-Mails",
           "about": "Wer dir geschrieben hat und worüber, aus jedem deiner Postfächer. Nichts wird als gelesen markiert."
@@ -14887,6 +14993,9 @@
       },
       "files": {
         "none": "Noch keine Datei."
+      },
+      "file": {
+        "gone": "Nicht mehr vorhanden."
       },
       "mail": {
         "none": "Alles ist gelesen.",
@@ -15017,7 +15126,18 @@
         "imageAbout": "Die neuesten werden aufgelistet. Suche, um ein anderes zu finden.",
         "imageChoose": "Bild auswählen",
         "imageNone": "Kein Bild passt.",
-        "imageUpload": "Bild hochladen"
+        "imageUpload": "Bild hochladen",
+        "folder": "Ordner",
+        "folderAbout": "Der Ordner, in dem er geöffnet wird.",
+        "folderChoose": "Ordner auswählen",
+        "folderNone": "Kein Ordner passt.",
+        "last": "Zum letzten Ordner zurückkehren",
+        "lastAbout": "Auf jedem Gerät öffnet er sich wieder dort, wo du aufgehört hast.",
+        "what": "Was geöffnet wird",
+        "file": "Datei",
+        "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
+        "fileChoose": "Datei auswählen",
+        "fileNone": "Keine Datei passt."
       },
       "ask": {
         "label": "Bragnan fragen"
@@ -15803,7 +15923,9 @@
             "replace": "Het item dat er al was gaat naar de prullenbak, waar je het kunt herstellen.",
             "skip": "Wat dezelfde naam heeft, blijft waar het is. De rest gaat door."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Leeg} one {# item} other {# items}}",
+        "up": "Eén map omhoog"
       }
     },
     "memory": {
@@ -17863,6 +17985,14 @@
           "name": "Recente bestanden",
           "about": "De bestanden die het laatst zijn toegevoegd of gewijzigd."
         },
+        "folder": {
+          "name": "Bestanden en mappen",
+          "about": "De verkenner van je bestanden, geopend op de map die je kiest."
+        },
+        "file": {
+          "name": "Snelkoppeling naar een bestand",
+          "about": "Eén bestand of één map binnen handbereik: één klik opent het."
+        },
         "mail": {
           "name": "Ongelezen e-mail",
           "about": "Wie je een bericht stuurde en waarover, uit elk van je inboxen. Niets wordt als gelezen gemarkeerd."
@@ -17941,6 +18071,9 @@
       },
       "files": {
         "none": "Nog geen bestand."
+      },
+      "file": {
+        "gone": "Het is er niet meer."
       },
       "mail": {
         "none": "Alles is gelezen.",
@@ -18071,7 +18204,18 @@
         "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
         "imageChoose": "Kies een afbeelding",
         "imageNone": "Geen afbeelding gevonden.",
-        "imageUpload": "Een afbeelding uploaden"
+        "imageUpload": "Een afbeelding uploaden",
+        "folder": "Map",
+        "folderAbout": "De map waarop het opent.",
+        "folderChoose": "Een map kiezen",
+        "folderNone": "Geen map komt overeen.",
+        "last": "Terug naar de laatste map",
+        "lastAbout": "Op elk apparaat opent het weer waar je gebleven was.",
+        "what": "Wat het opent",
+        "file": "Bestand",
+        "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
+        "fileChoose": "Een bestand kiezen",
+        "fileNone": "Geen bestand komt overeen."
       },
       "ask": {
         "label": "Vraag Bragnan"
@@ -18857,7 +19001,9 @@
             "replace": "O que estava lá vai para a lixeira, onde pode restaurá-lo.",
             "skip": "O que tem o mesmo nome fica onde está. O restante vai."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Vazio} one {# item} other {# itens}}",
+        "up": "Subir uma pasta"
       }
     },
     "memory": {
@@ -20917,6 +21063,14 @@
           "name": "Arquivos recentes",
           "about": "Os arquivos adicionados ou alterados por último."
         },
+        "folder": {
+          "name": "Ficheiros e pastas",
+          "about": "O explorador dos seus ficheiros, aberto na pasta que escolher."
+        },
+        "file": {
+          "name": "Atalho para um ficheiro",
+          "about": "Um ficheiro ou uma pasta ao alcance: basta um clique para abrir."
+        },
         "mail": {
           "name": "E-mails não lidos",
           "about": "Quem escreveu para você e sobre o quê, de cada uma de suas caixas de entrada. Nada é marcado como lido."
@@ -20995,6 +21149,9 @@
       },
       "files": {
         "none": "Ainda não há nenhum ficheiro."
+      },
+      "file": {
+        "gone": "Já não está lá."
       },
       "mail": {
         "none": "Tudo está lido.",
@@ -21125,7 +21282,18 @@
         "imageAbout": "As mais recentes estão listadas. Pesquise para encontrar outra.",
         "imageChoose": "Escolher uma imagem",
         "imageNone": "Nenhuma imagem corresponde.",
-        "imageUpload": "Carregar uma imagem"
+        "imageUpload": "Carregar uma imagem",
+        "folder": "Pasta",
+        "folderAbout": "A pasta em que abre.",
+        "folderChoose": "Escolha uma pasta",
+        "folderNone": "Nenhuma pasta corresponde.",
+        "last": "Voltar à última pasta",
+        "lastAbout": "Em cada dispositivo, volta a abrir onde parou.",
+        "what": "O que abre",
+        "file": "Ficheiro",
+        "fileAbout": "Os mais recentes estão listados. Pesquise para encontrar outro.",
+        "fileChoose": "Escolha um ficheiro",
+        "fileNone": "Nenhum ficheiro corresponde."
       },
       "ask": {
         "label": "Pergunte ao Bragnan"
@@ -21911,7 +22079,9 @@
             "replace": "Den som fanns där flyttas till papperskorgen, där du kan återställa den.",
             "skip": "Det som har samma namn stannar där det är. Resten går."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Tom} one {# objekt} other {# objekt}}",
+        "up": "Upp en mapp"
       }
     },
     "memory": {
@@ -23971,6 +24141,14 @@
           "name": "Senaste filer",
           "about": "Filerna som lades till eller ändrades senast."
         },
+        "folder": {
+          "name": "Filer och mappar",
+          "about": "Utforskaren för dina filer, öppnad i mappen du väljer."
+        },
+        "file": {
+          "name": "Genväg till en fil",
+          "about": "En fil eller en mapp inom räckhåll: ett klick öppnar den."
+        },
         "mail": {
           "name": "Oläst e-post",
           "about": "Vem som skrev till dig och om vad, från var och en av dina inkorgar. Inget markeras som läst."
@@ -24049,6 +24227,9 @@
       },
       "files": {
         "none": "Ingen fil ännu."
+      },
+      "file": {
+        "gone": "Den finns inte längre där."
       },
       "mail": {
         "none": "Allt är läst.",
@@ -24179,7 +24360,18 @@
         "imageAbout": "De senaste visas. Sök för att hitta en annan.",
         "imageChoose": "Välj en bild",
         "imageNone": "Ingen bild matchar.",
-        "imageUpload": "Ladda upp en bild"
+        "imageUpload": "Ladda upp en bild",
+        "folder": "Mapp",
+        "folderAbout": "Den som den öppnas i.",
+        "folderChoose": "Välj en mapp",
+        "folderNone": "Ingen mapp matchar.",
+        "last": "Återvänd till den senaste mappen",
+        "lastAbout": "På varje enhet öppnas den igen där du lämnade den.",
+        "what": "Vad den öppnar",
+        "file": "Fil",
+        "fileAbout": "De senaste listas. Sök för att hitta en annan.",
+        "fileChoose": "Välj en fil",
+        "fileNone": "Ingen fil matchar."
       },
       "ask": {
         "label": "Fråga Bragnan"
@@ -24965,7 +25157,9 @@
             "replace": "Det, der var der, flyttes til papirkurven, hvor du kan gendanne det.",
             "skip": "Det, der har samme navn, bliver hvor det er. Resten går."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Tom} one {# element} other {# elementer}}",
+        "up": "Op én mappe"
       }
     },
     "memory": {
@@ -27025,6 +27219,14 @@
           "name": "Seneste filer",
           "about": "De filer, der sidst blev tilføjet eller ændret."
         },
+        "folder": {
+          "name": "Filer og mapper",
+          "about": "Stifinder til dine filer, åbnet på den mappe, du vælger."
+        },
+        "file": {
+          "name": "Genvej til en fil",
+          "about": "Én fil eller én mappe inden for rækkevidde: et klik åbner den."
+        },
         "mail": {
           "name": "Ulæst e-mail",
           "about": "Hvem der skrev til dig og om hvad, fra hver af dine indbakker. Intet markeres som læst."
@@ -27103,6 +27305,9 @@
       },
       "files": {
         "none": "Ingen fil endnu."
+      },
+      "file": {
+        "gone": "Den er der ikke længere."
       },
       "mail": {
         "none": "Alt er læst.",
@@ -27233,7 +27438,18 @@
         "imageAbout": "De nyeste er vist. Søg for at finde et andet.",
         "imageChoose": "Vælg et billede",
         "imageNone": "Intet billede matcher.",
-        "imageUpload": "Upload et billede"
+        "imageUpload": "Upload et billede",
+        "folder": "Mappe",
+        "folderAbout": "Den, den åbner på.",
+        "folderChoose": "Vælg en mappe",
+        "folderNone": "Ingen mappe matcher.",
+        "last": "Vend tilbage til den sidste mappe",
+        "lastAbout": "På hver enhed åbner den igen, hvor du forlod den.",
+        "what": "Hvad den åbner",
+        "file": "Fil",
+        "fileAbout": "De nyeste er listet. Søg for at finde en anden.",
+        "fileChoose": "Vælg en fil",
+        "fileNone": "Ingen fil matcher."
       },
       "ask": {
         "label": "Spørg Bragnan"
@@ -28019,7 +28235,9 @@
             "replace": "Det som var der, går til papirkurven, der du kan gjenopprette det.",
             "skip": "Det som har samme navn, blir der det er. Resten går."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Tom} one {# element} other {# elementer}}",
+        "up": "Opp ett mappenivå"
       }
     },
     "memory": {
@@ -30079,6 +30297,14 @@
           "name": "Nylige filer",
           "about": "Filene som ble lagt til eller endret sist."
         },
+        "folder": {
+          "name": "Filer og mapper",
+          "about": "Utforskeren av filene dine, åpnet i mappen du velger."
+        },
+        "file": {
+          "name": "Snarvei til en fil",
+          "about": "Én fil eller én mappe innen rekkevidde: ett klikk åpner den."
+        },
         "mail": {
           "name": "Ulest e-post",
           "about": "Hvem som skrev til deg og om hva, fra hver av innboksene dine. Ingenting merkes som lest."
@@ -30157,6 +30383,9 @@
       },
       "files": {
         "none": "Ingen filer ennå."
+      },
+      "file": {
+        "gone": "Den er ikke der lenger."
       },
       "mail": {
         "none": "Alt er lest.",
@@ -30287,7 +30516,18 @@
         "imageAbout": "De nyeste er listet opp. Søk for å finne et annet.",
         "imageChoose": "Velg et bilde",
         "imageNone": "Ingen bilder samsvarer.",
-        "imageUpload": "Last opp et bilde"
+        "imageUpload": "Last opp et bilde",
+        "folder": "Mappe",
+        "folderAbout": "Mappen den åpnes i.",
+        "folderChoose": "Velg en mappe",
+        "folderNone": "Ingen mapper samsvarer.",
+        "last": "Gå tilbake til den siste mappen",
+        "lastAbout": "På hver enhet åpnes den igjen der du forlot den.",
+        "what": "Hva den åpner",
+        "file": "Fil",
+        "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
+        "fileChoose": "Velg en fil",
+        "fileNone": "Ingen filer samsvarer."
       },
       "ask": {
         "label": "Spør Bragnan"
@@ -31073,7 +31313,9 @@
             "replace": "Aiemmin ollut kohde siirtyy roskakoriin, josta voit palauttaa sen.",
             "skip": "Samanniminen kohde jää paikalleen. Muut siirtyvät."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Tyhjä} one {# kohde} other {# kohdetta}}",
+        "up": "Yksi kansio ylöspäin"
       }
     },
     "memory": {
@@ -33133,6 +33375,14 @@
           "name": "Viimeisimmät tiedostot",
           "about": "Viimeksi lisätyt tai muutetut tiedostot."
         },
+        "folder": {
+          "name": "Tiedostot ja kansiot",
+          "about": "Tiedostoselain, joka avautuu valitsemaasi kansioon."
+        },
+        "file": {
+          "name": "Pikakuvake tiedostoon",
+          "about": "Yksi tiedosto tai kansio ulottuvilla: yksi napsautus avaa sen."
+        },
         "mail": {
           "name": "Lukematon sähköposti",
           "about": "Kuka kirjoitti sinulle ja mistä, jokaisesta postilaatikostasi. Mitään ei merkitä luetuksi."
@@ -33211,6 +33461,9 @@
       },
       "files": {
         "none": "Ei vielä tiedostoja."
+      },
+      "file": {
+        "gone": "Sitä ei ole enää siellä."
       },
       "mail": {
         "none": "Kaikki on luettu.",
@@ -33341,7 +33594,18 @@
         "imageAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
         "imageChoose": "Valitse kuva",
         "imageNone": "Mikään kuva ei vastaa.",
-        "imageUpload": "Lataa kuva"
+        "imageUpload": "Lataa kuva",
+        "folder": "Kansio",
+        "folderAbout": "Kansio, johon se avautuu.",
+        "folderChoose": "Valitse kansio",
+        "folderNone": "Ei vastaavaa kansiota.",
+        "last": "Palaa viimeiseen kansioon",
+        "lastAbout": "Jokaisella laitteella se avautuu uudelleen sinne, mihin jäit.",
+        "what": "Mitä se avaa",
+        "file": "Tiedosto",
+        "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+        "fileChoose": "Valitse tiedosto",
+        "fileNone": "Ei vastaavaa tiedostoa."
       },
       "ask": {
         "label": "Kysy Bragnanilta"
@@ -34127,7 +34391,9 @@
             "replace": "原有项目将移至回收站，您可以在那里恢复它。",
             "skip": "同名项目保持原位，其余项目继续处理。"
           }
-        }
+        },
+        "holds": "{count, plural, =0 {空} other {# 个项目}}",
+        "up": "上一级文件夹"
       }
     },
     "memory": {
@@ -36187,6 +36453,14 @@
           "name": "最近的文件",
           "about": "最近添加或更改的文件。"
         },
+        "folder": {
+          "name": "文件和文件夹",
+          "about": "您的文件资源管理器，会在您选择的文件夹中打开。"
+        },
+        "file": {
+          "name": "文件快捷方式",
+          "about": "触手可及的一个文件或一个文件夹：单击即可打开。"
+        },
         "mail": {
           "name": "未读邮件",
           "about": "来自您各个收件箱的邮件，显示谁给您写了信、谈的是什么事。不会将任何邮件标记为已读。"
@@ -36265,6 +36539,9 @@
       },
       "files": {
         "none": "还没有文件。"
+      },
+      "file": {
+        "gone": "它已不存在。"
       },
       "mail": {
         "none": "全部已读。",
@@ -36395,7 +36672,18 @@
         "imageAbout": "列出了最近的图片。搜索以查找另一张图片。",
         "imageChoose": "选择图片",
         "imageNone": "没有匹配的图片。",
-        "imageUpload": "上传图片"
+        "imageUpload": "上传图片",
+        "folder": "文件夹",
+        "folderAbout": "它打开时所在的文件夹。",
+        "folderChoose": "选择文件夹",
+        "folderNone": "没有匹配的文件夹。",
+        "last": "返回上一个文件夹",
+        "lastAbout": "在每台设备上，它都会在您上次离开的位置重新打开。",
+        "what": "打开的内容",
+        "file": "文件",
+        "fileAbout": "已列出最近的文件。搜索可查找其他文件。",
+        "fileChoose": "选择文件",
+        "fileNone": "没有匹配的文件。"
       },
       "ask": {
         "label": "询问 Bragnan"
@@ -37181,7 +37469,9 @@
             "replace": "元の項目はゴミ箱に移動され、そこから復元できます。",
             "skip": "同じ名前の項目はそのまま残ります。それ以外は移動されます。"
           }
-        }
+        },
+        "holds": "{count, plural, =0 {空} other {# 項目}}",
+        "up": "1 つ上のフォルダーへ"
       }
     },
     "memory": {
@@ -39241,6 +39531,14 @@
           "name": "最近のファイル",
           "about": "最近追加または変更されたファイル。"
         },
+        "folder": {
+          "name": "ファイルとフォルダ",
+          "about": "選択したフォルダで開くファイルエクスプローラーです。"
+        },
+        "file": {
+          "name": "ファイルへのショートカット",
+          "about": "1つのファイルまたはフォルダにすぐアクセス：クリックで開きます。"
+        },
         "mail": {
           "name": "未読メール",
           "about": "各受信トレイから、誰があなたに何について書いてきたかを表示します。既読にはなりません。"
@@ -39319,6 +39617,9 @@
       },
       "files": {
         "none": "ファイルはまだありません。"
+      },
+      "file": {
+        "gone": "もう存在しません。"
       },
       "mail": {
         "none": "すべて既読です。",
@@ -39449,7 +39750,18 @@
         "imageAbout": "最近のものが一覧表示されます。検索して別のものを見つけてください。",
         "imageChoose": "画像を選択",
         "imageNone": "一致する画像はありません。",
-        "imageUpload": "画像をアップロード"
+        "imageUpload": "画像をアップロード",
+        "folder": "フォルダ",
+        "folderAbout": "開く対象のフォルダです。",
+        "folderChoose": "フォルダを選択",
+        "folderNone": "一致するフォルダがありません。",
+        "last": "最後のフォルダに戻る",
+        "lastAbout": "各デバイスで、前回終了した場所から再び開きます。",
+        "what": "開くもの",
+        "file": "ファイル",
+        "fileAbout": "最近のファイルが一覧表示されます。検索して別のファイルを見つけてください。",
+        "fileChoose": "ファイルを選択",
+        "fileNone": "一致するファイルがありません。"
       },
       "ask": {
         "label": "Bragnanに質問"
@@ -40235,7 +40547,9 @@
             "replace": "기존 항목은 휴지통으로 이동되며, 휴지통에서 복원할 수 있습니다.",
             "skip": "같은 이름의 항목은 그대로 두고 나머지만 이동합니다."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {비어 있음} other {항목 #개}}",
+        "up": "상위 폴더로"
       }
     },
     "memory": {
@@ -42295,6 +42609,14 @@
           "name": "최근 파일",
           "about": "최근에 추가되거나 변경된 파일."
         },
+        "folder": {
+          "name": "파일 및 폴더",
+          "about": "선택한 폴더에서 열리는 파일 탐색기입니다."
+        },
+        "file": {
+          "name": "파일 바로 가기",
+          "about": "한 파일 또는 한 폴더에 바로 접근할 수 있습니다. 클릭 한 번으로 열립니다."
+        },
         "mail": {
           "name": "읽지 않은 이메일",
           "about": "각 받은편지함에서 누가 무엇에 대해 보냈는지 보여줍니다. 읽음으로 표시되는 항목은 없습니다."
@@ -42373,6 +42695,9 @@
       },
       "files": {
         "none": "아직 파일이 없습니다."
+      },
+      "file": {
+        "gone": "더 이상 존재하지 않습니다."
       },
       "mail": {
         "none": "모두 읽었습니다.",
@@ -42503,7 +42828,18 @@
         "imageAbout": "최근 사진이 나열됩니다. 다른 사진을 찾으려면 검색하세요.",
         "imageChoose": "사진 선택",
         "imageNone": "일치하는 사진이 없습니다.",
-        "imageUpload": "사진 업로드"
+        "imageUpload": "사진 업로드",
+        "folder": "폴더",
+        "folderAbout": "이 항목이 열리는 폴더입니다.",
+        "folderChoose": "폴더 선택",
+        "folderNone": "일치하는 폴더가 없습니다.",
+        "last": "마지막 폴더로 돌아가기",
+        "lastAbout": "각 기기에서 마지막으로 열어 둔 위치에서 다시 열립니다.",
+        "what": "열리는 항목",
+        "file": "파일",
+        "fileAbout": "최근 항목이 나열됩니다. 다른 항목을 찾으려면 검색하세요.",
+        "fileChoose": "파일 선택",
+        "fileNone": "일치하는 파일이 없습니다."
       },
       "ask": {
         "label": "Bragnan에게 묻기"
@@ -43289,7 +43625,9 @@
             "replace": "سينتقل العنصر الموجود إلى سلة المحذوفات، حيث يمكنك استعادته.",
             "skip": "سيبقى ما يحمل الاسم نفسه في مكانه. وسينتقل الباقي."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {فارغ} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+        "up": "الصعود مجلدًا واحدًا"
       }
     },
     "memory": {
@@ -45349,6 +45687,14 @@
           "name": "الملفات الأخيرة",
           "about": "الملفات التي أُضيفت أو عُدّلت مؤخرًا."
         },
+        "folder": {
+          "name": "الملفات والمجلدات",
+          "about": "مستكشف ملفاتك، يُفتح على المجلد الذي تختاره."
+        },
+        "file": {
+          "name": "اختصار إلى ملف",
+          "about": "ملف واحد أو مجلد واحد في متناول اليد: نقرة واحدة تفتحه."
+        },
         "mail": {
           "name": "البريد غير المقروء",
           "about": "من كتب إليك وعن ماذا، من كل صناديق بريدك. لا يُعلَّم شيء كمقروء."
@@ -45427,6 +45773,9 @@
       },
       "files": {
         "none": "لا يوجد ملف بعد."
+      },
+      "file": {
+        "gone": "لم يعد موجودًا."
       },
       "mail": {
         "none": "تمت قراءة كل شيء.",
@@ -45557,7 +45906,18 @@
         "imageAbout": "الصور الأحدث مدرجة. ابحث للعثور على صورة أخرى.",
         "imageChoose": "اختيار صورة",
         "imageNone": "لا توجد صورة مطابقة.",
-        "imageUpload": "رفع صورة"
+        "imageUpload": "رفع صورة",
+        "folder": "مجلد",
+        "folderAbout": "المجلد الذي يُفتح عليه.",
+        "folderChoose": "اختيار مجلد",
+        "folderNone": "لا يوجد مجلد مطابق.",
+        "last": "العودة إلى آخر مجلد",
+        "lastAbout": "على كل جهاز، يُفتح مجددًا حيث توقفت.",
+        "what": "ما الذي يفتحه",
+        "file": "ملف",
+        "fileAbout": "تُعرض أحدث الملفات. ابحث للعثور على ملف آخر.",
+        "fileChoose": "اختيار ملف",
+        "fileNone": "لا يوجد ملف مطابق."
       },
       "ask": {
         "label": "اسأل Bragnan"
@@ -46343,7 +46703,9 @@
             "replace": "जो पहले से था वह ट्रैश में चला जाएगा, जहाँ से आप उसे पुनर्स्थापित कर सकते हैं।",
             "skip": "जिसका नाम समान है वह वहीं रहेगा। बाकी चले जाएँगे।"
           }
-        }
+        },
+        "holds": "{count, plural, =0 {खाली} one {# आइटम} other {# आइटम}}",
+        "up": "एक फ़ोल्डर ऊपर"
       }
     },
     "memory": {
@@ -48403,6 +48765,14 @@
           "name": "हाल की फ़ाइलें",
           "about": "सबसे हाल में जोड़ी या बदली गई फ़ाइलें।"
         },
+        "folder": {
+          "name": "फ़ाइलें और फ़ोल्डर",
+          "about": "आपकी फ़ाइलों का एक्सप्लोरर, आपके चुने हुए फ़ोल्डर पर खुलता है।"
+        },
+        "file": {
+          "name": "फ़ाइल का शॉर्टकट",
+          "about": "एक फ़ाइल या एक फ़ोल्डर हाथ की पहुँच में: एक क्लिक से खुलता है।"
+        },
         "mail": {
           "name": "अपठित ईमेल",
           "about": "आपके प्रत्येक इनबॉक्स से किसने और किस बारे में लिखा। कुछ भी पढ़ा हुआ चिह्नित नहीं किया जाता।"
@@ -48481,6 +48851,9 @@
       },
       "files": {
         "none": "अभी तक कोई फ़ाइल नहीं।"
+      },
+      "file": {
+        "gone": "यह अब वहाँ नहीं है।"
       },
       "mail": {
         "none": "सब कुछ पढ़ लिया गया है।",
@@ -48611,7 +48984,18 @@
         "imageAbout": "सबसे नए चित्र सूचीबद्ध हैं। कोई दूसरा चित्र ढूँढ़ने के लिए खोजें।",
         "imageChoose": "चित्र चुनें",
         "imageNone": "कोई चित्र मेल नहीं खाता।",
-        "imageUpload": "चित्र अपलोड करें"
+        "imageUpload": "चित्र अपलोड करें",
+        "folder": "फ़ोल्डर",
+        "folderAbout": "जिस पर यह खुलता है।",
+        "folderChoose": "एक फ़ोल्डर चुनें",
+        "folderNone": "कोई फ़ोल्डर मेल नहीं खाता।",
+        "last": "अंतिम फ़ोल्डर पर वापस आएँ",
+        "lastAbout": "प्रत्येक डिवाइस पर, यह वहीं फिर से खुलता है जहाँ आपने छोड़ा था।",
+        "what": "यह क्या खोलता है",
+        "file": "फ़ाइल",
+        "fileAbout": "सबसे हाल की फ़ाइलें सूचीबद्ध हैं। दूसरी फ़ाइल ढूँढ़ने के लिए खोजें।",
+        "fileChoose": "एक फ़ाइल चुनें",
+        "fileNone": "कोई फ़ाइल मेल नहीं खाती।"
       },
       "ask": {
         "label": "Bragnan से पूछें"
@@ -49397,7 +49781,9 @@
             "replace": "Orada olan zibil qutusuna köçürülür, oradan bərpa edə bilərsiniz.",
             "skip": "Eyni adlı olan yerində qalır. Qalanları köçürülür."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Boş} one {# element} other {# element}}",
+        "up": "Bir qovluq yuxarı"
       }
     },
     "memory": {
@@ -51457,6 +51843,14 @@
           "name": "Son fayllar",
           "about": "Ən son əlavə edilən və ya dəyişdirilən fayllar."
         },
+        "folder": {
+          "name": "Fayllar və qovluqlar",
+          "about": "Fayllarınızın bələdçisi, seçdiyiniz qovluqda açılır."
+        },
+        "file": {
+          "name": "Fayla qısayol",
+          "about": "Əlçatan bir fayl və ya bir qovluq: bir kliklə açılır."
+        },
         "mail": {
           "name": "Oxunmamış e-poçt",
           "about": "Gələn qutularınızın hər birindən kimin və nə haqqında yazdığı. Heç nə oxunmuş kimi işarələnmir."
@@ -51535,6 +51929,9 @@
       },
       "files": {
         "none": "Hələ fayl yoxdur."
+      },
+      "file": {
+        "gone": "Artıq orada deyil."
       },
       "mail": {
         "none": "Hər şey oxunub.",
@@ -51665,7 +52062,18 @@
         "imageAbout": "Ən son olanlar siyahıdadır. Başqasını tapmaq üçün axtarın.",
         "imageChoose": "Şəkil seç",
         "imageNone": "Uyğun şəkil yoxdur.",
-        "imageUpload": "Şəkil yüklə"
+        "imageUpload": "Şəkil yüklə",
+        "folder": "Qovluq",
+        "folderAbout": "Açıldığı qovluq.",
+        "folderChoose": "Qovluq seçin",
+        "folderNone": "Uyğun qovluq yoxdur.",
+        "last": "Son qovluğa qayıdın",
+        "lastAbout": "Hər cihazda, qaldığınız yerdən yenidən açılır.",
+        "what": "Nəyi açır",
+        "file": "Fayl",
+        "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+        "fileChoose": "Fayl seçin",
+        "fileNone": "Uyğun fayl yoxdur."
       },
       "ask": {
         "label": "Bragnandan soruşun"
@@ -52451,7 +52859,9 @@
             "replace": "Այն, ինչ կար, գնում է աղբարկղ, որտեղից կարող եք վերականգնել այն։",
             "skip": "Նույն անուն ունեցողը մնում է իր տեղում։ Մնացածը գնում է։"
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Դատարկ} one {# տարր} other {# տարր}}",
+        "up": "Մեկ պանակ վեր"
       }
     },
     "memory": {
@@ -54511,6 +54921,14 @@
           "name": "Վերջին ֆայլերը",
           "about": "Վերջին ավելացված կամ փոփոխված ֆայլերը։"
         },
+        "folder": {
+          "name": "Ֆայլեր և պանակներ",
+          "about": "Ձեր ֆայլերի դիտարկիչը՝ բացված ձեր ընտրած պանակում։"
+        },
+        "file": {
+          "name": "Կարճուղի դեպի ֆայլ",
+          "about": "Մեկ ֆայլ կամ մեկ պանակ՝ ձեռքի տակ։ Մեկ սեղմումով այն բացվում է։"
+        },
         "mail": {
           "name": "Չկարդացված էլ. փոստ",
           "about": "Ով է գրել ձեզ և ինչի մասին՝ ձեր մուտքի արկղերից յուրաքանչյուրից։ Ոչինչ չի նշվում որպես կարդացված։"
@@ -54589,6 +55007,9 @@
       },
       "files": {
         "none": "Դեռ ոչ մի ֆայլ չկա։"
+      },
+      "file": {
+        "gone": "Այն այլևս այնտեղ չէ։"
       },
       "mail": {
         "none": "Ամեն ինչ կարդացված է։",
@@ -54719,7 +55140,18 @@
         "imageAbout": "Ցուցադրված են ամենավերջինները։ Որոնեք՝ ուրիշը գտնելու համար։",
         "imageChoose": "Ընտրել նկար",
         "imageNone": "Ոչ մի նկար չի համապատասխանում։",
-        "imageUpload": "Վերբեռնել նկար"
+        "imageUpload": "Վերբեռնել նկար",
+        "folder": "Պանակ",
+        "folderAbout": "Այն պանակը, որում այն բացվում է։",
+        "folderChoose": "Ընտրեք պանակ",
+        "folderNone": "Ոչ մի պանակ չի համապատասխանում։",
+        "last": "Վերադարձեք վերջին պանակին",
+        "lastAbout": "Յուրաքանչյուր սարքում այն կրկին բացվում է այնտեղ, որտեղ դուք այն թողել էիք։",
+        "what": "Ինչ է այն բացում",
+        "file": "Ֆայլ",
+        "fileAbout": "Նշված են ամենավերջինները։ Որոնեք՝ մեկ ուրիշը գտնելու համար։",
+        "fileChoose": "Ընտրեք ֆայլ",
+        "fileNone": "Ոչ մի ֆայլ չի համապատասխանում։"
       },
       "ask": {
         "label": "Հարցրեք Bragnan-ին"
@@ -55505,7 +55937,9 @@
             "replace": "ადგილზე არსებული ელემენტი ნაგვის ურნაში გადავა, საიდანაც მისი აღდგენა შეგიძლიათ.",
             "skip": "იგივე სახელის მქონე ელემენტი ადგილზე დარჩება. დანარჩენი გადავა."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {ცარიელია} one {# ელემენტი} other {# ელემენტი}}",
+        "up": "ერთი საქაღალდით ზემოთ"
       }
     },
     "memory": {
@@ -57565,6 +57999,14 @@
           "name": "ბოლო ფაილები",
           "about": "ბოლოს დამატებული ან შეცვლილი ფაილები."
         },
+        "folder": {
+          "name": "ფაილები და საქაღალდეები",
+          "about": "თქვენი ფაილების მნახველი, გახსნილი თქვენ მიერ არჩეულ საქაღალდეზე."
+        },
+        "file": {
+          "name": "ფაილის მალსახმობი",
+          "about": "ერთი ფაილი ან ერთი საქაღალდე ხელმისაწვდომია: ერთი დაწკაპუნებით იხსნება."
+        },
         "mail": {
           "name": "წაუკითხავი ელფოსტა",
           "about": "ვინ მოგწერათ და რის შესახებ, თითოეული თქვენი საფოსტო ყუთიდან. არაფერი არ აღინიშნება წაკითხულად."
@@ -57643,6 +58085,9 @@
       },
       "files": {
         "none": "ჯერ არცერთი ფაილი არ არის."
+      },
+      "file": {
+        "gone": "ის აღარ არის იქ."
       },
       "mail": {
         "none": "ყველაფერი წაკითხულია.",
@@ -57773,7 +58218,18 @@
         "imageAbout": "ჩამოთვლილია უახლესები. სხვის მოსაძებნად მოძებნეთ.",
         "imageChoose": "სურათის არჩევა",
         "imageNone": "არცერთი სურათი არ ემთხვევა.",
-        "imageUpload": "სურათის ატვირთვა"
+        "imageUpload": "სურათის ატვირთვა",
+        "folder": "საქაღალდე",
+        "folderAbout": "ის, რომელზეც იხსნება.",
+        "folderChoose": "საქაღალდის არჩევა",
+        "folderNone": "არცერთი საქაღალდე არ ემთხვევა.",
+        "last": "ბოლო საქაღალდეში დაბრუნება",
+        "lastAbout": "თითოეულ მოწყობილობაზე, ის კვლავ იხსნება იქ, სადაც დატოვეთ.",
+        "what": "რას ხსნის",
+        "file": "ფაილი",
+        "fileAbout": "უახლესი ფაილები ჩამოთვლილია. სხვა ფაილის მოსაძებნად მოძებნეთ.",
+        "fileChoose": "ფაილის არჩევა",
+        "fileNone": "არცერთი ფაილი არ ემთხვევა."
       },
       "ask": {
         "label": "ჰკითხეთ Bragnan-ს"
@@ -58559,7 +59015,9 @@
             "replace": "Orada bulunan öğe çöp kutusuna gider, oradan geri yükleyebilirsiniz.",
             "skip": "Aynı ada sahip olan olduğu yerde kalır. Geri kalanı gider."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Boş} one {# öğe} other {# öğe}}",
+        "up": "Bir üst klasör"
       }
     },
     "memory": {
@@ -60619,6 +61077,14 @@
           "name": "Son dosyalar",
           "about": "En son eklenen veya değiştirilen dosyalar."
         },
+        "folder": {
+          "name": "Dosyalar ve klasörler",
+          "about": "Dosyalarınızın gezgini, seçtiğiniz klasörde açılır."
+        },
+        "file": {
+          "name": "Bir dosyaya kısayol",
+          "about": "Elinizin altında bir dosya veya bir klasör: bir tıklamayla açılır."
+        },
         "mail": {
           "name": "Okunmamış e-posta",
           "about": "Gelen kutularınızın her birinden size kimin, ne hakkında yazdığı. Hiçbir şey okundu olarak işaretlenmez."
@@ -60697,6 +61163,9 @@
       },
       "files": {
         "none": "Henüz dosya yok."
+      },
+      "file": {
+        "gone": "Artık orada değil."
       },
       "mail": {
         "none": "Her şey okundu.",
@@ -60827,7 +61296,18 @@
         "imageAbout": "En son eklenenler listelenir. Başka bir tane bulmak için arayın.",
         "imageChoose": "Bir resim seç",
         "imageNone": "Eşleşen resim yok.",
-        "imageUpload": "Resim yükle"
+        "imageUpload": "Resim yükle",
+        "folder": "Klasör",
+        "folderAbout": "Açıldığı klasör.",
+        "folderChoose": "Bir klasör seçin",
+        "folderNone": "Eşleşen klasör yok.",
+        "last": "Son klasöre geri dönün",
+        "lastAbout": "Her cihazda, bıraktığınız yerden yeniden açılır.",
+        "what": "Neyi açar",
+        "file": "Dosya",
+        "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
+        "fileChoose": "Bir dosya seçin",
+        "fileNone": "Eşleşen dosya yok."
       },
       "ask": {
         "label": "Bragnan'a sorun"
@@ -61613,7 +62093,9 @@
             "replace": "Существующий файл будет перемещён в корзину, откуда его можно восстановить.",
             "skip": "Файл с таким же именем останется на месте. Остальные будут обработаны."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Пусто} one {# элемент} few {# элемента} many {# элементов} other {# элементов}}",
+        "up": "На уровень выше"
       }
     },
     "memory": {
@@ -63673,6 +64155,14 @@
           "name": "Недавние файлы",
           "about": "Файлы, добавленные или изменённые последними."
         },
+        "folder": {
+          "name": "Файлы и папки",
+          "about": "Проводник ваших файлов, открытый в выбранной вами папке."
+        },
+        "file": {
+          "name": "Ярлык на файл",
+          "about": "Один файл или одна папка под рукой: один клик — и открывается."
+        },
         "mail": {
           "name": "Непрочитанная почта",
           "about": "Кто вам написал и о чём, из каждого вашего почтового ящика. Ничего не помечается как прочитанное."
@@ -63751,6 +64241,9 @@
       },
       "files": {
         "none": "Файлов пока нет."
+      },
+      "file": {
+        "gone": "Его там больше нет."
       },
       "mail": {
         "none": "Всё прочитано.",
@@ -63881,7 +64374,18 @@
         "imageAbout": "Показаны самые последние. Найдите другое с помощью поиска.",
         "imageChoose": "Выбрать изображение",
         "imageNone": "Нет подходящих изображений.",
-        "imageUpload": "Загрузить изображение"
+        "imageUpload": "Загрузить изображение",
+        "folder": "Папка",
+        "folderAbout": "Та, в которой он открывается.",
+        "folderChoose": "Выбрать папку",
+        "folderNone": "Нет подходящих папок.",
+        "last": "Вернуться к последней папке",
+        "lastAbout": "На каждом устройстве он снова открывается там, где вы остановились.",
+        "what": "Что он открывает",
+        "file": "Файл",
+        "fileAbout": "Показаны самые последние. Воспользуйтесь поиском, чтобы найти другой.",
+        "fileChoose": "Выбрать файл",
+        "fileNone": "Нет подходящих файлов."
       },
       "ask": {
         "label": "Спросить Bragnan"
@@ -64667,7 +65171,9 @@
             "replace": "Той, що був там, переміщується до кошика, звідки його можна відновити.",
             "skip": "Те, що має таку саму назву, залишається на місці. Решта переміщується."
           }
-        }
+        },
+        "holds": "{count, plural, =0 {Порожньо} one {# елемент} few {# елементи} many {# елементів} other {# елементів}}",
+        "up": "На одну папку вгору"
       }
     },
     "memory": {
@@ -66727,6 +67233,14 @@
           "name": "Нещодавні файли",
           "about": "Файли, додані або змінені останніми."
         },
+        "folder": {
+          "name": "Файли та папки",
+          "about": "Провідник ваших файлів, відкритий у вибраній вами папці."
+        },
+        "file": {
+          "name": "Ярлик на файл",
+          "about": "Один файл або одна папка під рукою: один клік відкриває цей елемент."
+        },
         "mail": {
           "name": "Непрочитана пошта",
           "about": "Хто вам написав і про що, з кожної вашої поштової скриньки. Нічого не позначається як прочитане."
@@ -66805,6 +67319,9 @@
       },
       "files": {
         "none": "Ще немає файлів."
+      },
+      "file": {
+        "gone": "Його більше немає."
       },
       "mail": {
         "none": "Усе прочитано.",
@@ -66935,7 +67452,18 @@
         "imageAbout": "Показано найновіші. Скористайтеся пошуком, щоб знайти інше.",
         "imageChoose": "Вибрати зображення",
         "imageNone": "Жодне зображення не відповідає.",
-        "imageUpload": "Завантажити зображення"
+        "imageUpload": "Завантажити зображення",
+        "folder": "Папка",
+        "folderAbout": "Та, у якій він відкривається.",
+        "folderChoose": "Вибрати папку",
+        "folderNone": "Жодна папка не відповідає.",
+        "last": "Повернутися до останньої папки",
+        "lastAbout": "На кожному пристрої вона знову відкривається там, де ви її залишили.",
+        "what": "Що він відкриває",
+        "file": "Файл",
+        "fileAbout": "Показано найновіші. Скористайтеся пошуком, щоб знайти інший.",
+        "fileChoose": "Вибрати файл",
+        "fileNone": "Жоден файл не відповідає."
       },
       "ask": {
         "label": "Запитати Bragnan"
