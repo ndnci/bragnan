@@ -384,6 +384,7 @@ function shared() {
               ),
             },
             pages: {
+              menu: (web.options.units as Record<string, Texts>).feature_pages!.name,
               ...only(
                 web.pages,
                 "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
