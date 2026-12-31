@@ -64,6 +64,7 @@ use crate::{error, routes};
         routes::terminal::about,
         routes::terminal::open,
         routes::terminal::shown,
+        routes::terminal::receive,
         routes::terminal::typed,
         routes::terminal::resize,
         routes::terminal::close,

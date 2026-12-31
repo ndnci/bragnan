@@ -12607,7 +12607,8 @@
       "drive_added": "A connecté un stockage en ligne",
       "drive_removed": "A déconnecté un stockage en ligne",
       "drive_shared": "A modifié qui peut utiliser un stockage en ligne",
-      "import_server_command": "A exécuté une commande sur l’ancien serveur, pour un import"
+      "import_server_command": "A exécuté une commande sur l’ancien serveur, pour un import",
+      "admin_terminal_file": "A envoyé un fichier au serveur depuis son terminal"
     },
     "areas": {
       "admin": "l’administration",
@@ -15275,6 +15276,16 @@
         "about": "Les administrateurs ouvrent un terminal de ce serveur dans Administration, sur un ordinateur ou un téléphone, pour réparer quelque chose sans quitter Bragnan. Quelqu’un l’autorise une fois sur le serveur lui-même, puis chaque terminal demande un code issu de l’app d’authentification de l’utilisateur. L’assistant de Bragnan n’y a jamais accès.",
         "value_on": "Activé : les administrateurs du serveur peuvent en ouvrir un",
         "value_off": "Désactivé : personne ne peut en ouvrir un"
+      },
+      "server_terminal_code": {
+        "name": "Durée de validité d’un code",
+        "about": "Après le code de votre app d’authentification, les terminaux que vous ouvrez depuis le même navigateur ou le même téléphone ne demandent pas d’autre code pendant cette durée. Un code est redemandé plus tôt lorsqu’un terminal s’est fermé faute de saisie, et après votre déconnexion.",
+        "minutes": "Demander un autre code",
+        "minutes_0": "Pour chaque terminal",
+        "minutes_15": "Après 15 minutes",
+        "minutes_60": "Après 1 heure",
+        "minutes_240": "Après 4 heures",
+        "minutes_480": "Après 8 heures"
       }
     },
     "amounts": {
@@ -15303,6 +15314,9 @@
     "home": {
       "title": "Écran d’accueil",
       "intro": "Ce par quoi tout le monde commence ici. Chaque personne peut choisir autrement dans Mon Bragnan, Profil."
+    },
+    "terminal": {
+      "title": "Code du terminal"
     }
   },
   "licenses": {
@@ -17388,7 +17402,8 @@
       "again": "Demande à nouveau au serveur si la commande y a été exécutée.",
       "open": "Démarre une session sur le serveur, avec tout ce que le propriétaire du dossier Bragnan peut y faire. Tous les administrateurs du serveur en sont informés.",
       "close": "Met fin à la session. Une commande qui y est encore en cours d’exécution est arrêtée.",
-      "ctrl": "Maintenu pour la touche suivante uniquement : celle-ci, puis C, arrête la commande en cours d’exécution."
+      "ctrl": "Maintenu pour la touche suivante uniquement : celle-ci, puis C, arrête la commande en cours d’exécution.",
+      "send": "Placez les fichiers de cet appareil sur le serveur, dans le dossier où se trouve le terminal, et écrivez leur chemin sur la ligne de commande. Aucun autre fichier n’est remplacé. Vous pouvez aussi déposer des fichiers sur le terminal ou y coller une image."
     }
   },
   "asGoal": {
@@ -18026,7 +18041,7 @@
     "waitLater": "Trop de codes erronés. Réessayez plus tard.",
     "tooMany": "{$terminalsAtOnce} terminaux sont déjà ouverts sur ce serveur. Fermez-en un d’abord.",
     "open": "Ouvrir un terminal",
-    "rules": "Il se ferme de lui-même après {$terminalIdleMinutes} minutes sans saisie, {$terminalUnseenSeconds} secondes après que vous avez quitté cet écran, et après {$terminalLongestHours} heures au maximum. Tous les administrateurs du serveur sont informés de son ouverture, et le journal d’audit conserve le moment et l’auteur, jamais ce qui a été saisi.",
+    "rules": "Il se ferme tout seul après {$terminalIdleMinutes} minutes sans saisie, {$terminalUnseenSeconds} secondes après que vous avez quitté cet écran, et après {$terminalLongestHours} heures au maximum. Tous les administrateurs du serveur sont informés de son ouverture. Le journal d’audit conserve la date et l’auteur de l’ouverture, ainsi que les fichiers envoyés, mais jamais ce qui a été saisi.",
     "screen": "Terminal du serveur",
     "close": "Fermer",
     "larger": "Agrandir",
@@ -18050,6 +18065,27 @@
       "too_long": "Le terminal s’est fermé de lui-même : il est resté ouvert pendant {$terminalLongestHours} heures.",
       "stopped": "Le gestionnaire de ce serveur s’est arrêté ou a été mis à jour, et a fermé le terminal."
     },
-    "again": "Ouvrir un autre terminal"
+    "opening": "Ouverture du terminal…",
+    "enter": "Appuyez sur Entrée pour ouvrir un terminal",
+    "trusted": "Aucun code n’est nécessaire : le dernier est encore valable pendant {time}.",
+    "goodFor": "Il est ensuite valable pendant {time}.",
+    "files": {
+      "label": "Fichiers envoyés au serveur",
+      "send": "Envoyer un fichier",
+      "drop": "Déposez-le pour le placer sur le serveur, dans le dossier où se trouve le terminal",
+      "sending": "Envoi de {name}",
+      "stop": "Arrêter l’envoi de {name}",
+      "putAway": "Masquer {name}",
+      "here": "Sur le serveur : {path}",
+      "home": "Vous ne pouvez pas écrire dans le dossier du terminal, il est donc dans votre dossier personnel : {path}",
+      "apart": "Dans un dossier temporaire du serveur : {path}",
+      "failed": "{name} n’a pas été envoyé. {why}",
+      "tooLarge": "Il est plus volumineux que ce que ce Bragnan accepte. Un administrateur définit la limite dans Administration, Limites et rétention.",
+      "no_room": "Le serveur n’a pas assez d’espace libre pour l’accueillir.",
+      "no_folder": "Vous ne pouvez pas écrire dans le dossier du terminal, ni dans votre dossier personnel.",
+      "cut": "Il n’est pas arrivé en entier, rien n’en a donc été conservé. Réessayez.",
+      "where": "Les photos et les fichiers vont dans le dossier où se trouve le terminal, et leur chemin est écrit sur la ligne de commande. Aucun autre fichier n’est remplacé."
+    },
+    "press": "Appuyez ici pour ouvrir un terminal"
   }
 }

@@ -1587,6 +1587,7 @@ pub fn router(state: AppState) -> Router {
             "/runs/{id}/browser/files/stored",
             post(routes::browser_files::from_files),
         )
+        .route("/admin/terminal/{id}/files", post(routes::terminal::receive))
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),

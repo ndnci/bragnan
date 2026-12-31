@@ -12607,7 +12607,8 @@
       "drive_added": "Anslöt en onlinelagring",
       "drive_removed": "Kopplade bort en onlinelagring",
       "drive_shared": "Ändrade vem som får använda en onlinelagring",
-      "import_server_command": "Körde ett kommando på den gamla servern, för en import"
+      "import_server_command": "Körde ett kommando på den gamla servern, för en import",
+      "admin_terminal_file": "Skickade en fil till servern från dess terminal"
     },
     "areas": {
       "admin": "administration",
@@ -15275,6 +15276,16 @@
         "about": "Administratörer öppnar en terminal för denna server i Administration, på en dator eller telefon, för att reparera något utan att lämna Bragnan. Någon tillåter det en gång på själva servern, sedan ber varje terminal om en kod från sin autentiseringsapp. Bragnans assistent har aldrig åtkomst till den.",
         "value_on": "På: administratörer på servern får öppna en",
         "value_off": "Av: ingen kan öppna en"
+      },
+      "server_terminal_code": {
+        "name": "Hur länge en kod är giltig",
+        "about": "Efter koden från din autentiseringsapp ber terminalerna du öppnar från samma webbläsare eller samma telefon inte om en ny kod under denna tid. Du får ange en ny kod tidigare om en terminal stängdes eftersom ingen skrev i den, och efter att du loggat ut.",
+        "minutes": "Begär en ny kod",
+        "minutes_0": "För varje terminal",
+        "minutes_15": "Efter 15 minuter",
+        "minutes_60": "Efter 1 timme",
+        "minutes_240": "Efter 4 timmar",
+        "minutes_480": "Efter 8 timmar"
       }
     },
     "amounts": {
@@ -15303,6 +15314,9 @@
     "home": {
       "title": "Startsida",
       "intro": "Vad alla här börjar med. Varje person kan välja annorlunda i Min Bragnan, Profil."
+    },
+    "terminal": {
+      "title": "Terminalens kod"
     }
   },
   "licenses": {
@@ -17388,7 +17402,8 @@
       "again": "Frågar servern igen om kommandot kördes där.",
       "open": "Startar en session på servern, med allt som ägaren av Bragnan-mappen får göra där. Varje administratör på servern informeras.",
       "close": "Avslutar sessionen. Ett kommando som fortfarande körs i den stoppas.",
-      "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs."
+      "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs.",
+      "send": "Lägger filer från den här enheten på servern, i mappen som terminalen är i, och skriver deras sökväg på kommandoraden. Ingen annan fil ersätts. Du kan också släppa filer på terminalen eller klistra in en bild i den."
     }
   },
   "asGoal": {
@@ -18026,7 +18041,7 @@
     "waitLater": "För många felaktiga koder. Försök igen senare.",
     "tooMany": "{$terminalsAtOnce} terminaler är redan öppna på denna server. Stäng en först.",
     "open": "Öppna en terminal",
-    "rules": "Den stängs av sig själv efter {$terminalIdleMinutes} minuter utan att du skriver, {$terminalUnseenSeconds} sekunder efter att du lämnar denna skärm, och efter högst {$terminalLongestHours} timmar. Alla administratörer på servern får veta att den öppnades, och granskningsloggen sparar när och av vem, aldrig vad som skrevs.",
+    "rules": "Den stängs av sig själv efter {$terminalIdleMinutes} minuter utan att du skriver, {$terminalUnseenSeconds} sekunder efter att du lämnar den här skärmen och efter högst {$terminalLongestHours} timmar. Alla administratörer för servern informeras om att den öppnades. Granskningsloggen sparar när och av vem, samt filerna som skickades, aldrig vad som skrevs.",
     "screen": "Serverns terminal",
     "close": "Stäng",
     "larger": "Större",
@@ -18050,6 +18065,27 @@
       "too_long": "Terminalen stängdes av sig själv: den var öppen i {$terminalLongestHours} timmar.",
       "stopped": "Hanteraren för denna server stoppades eller uppdaterades och stängde terminalen."
     },
-    "again": "Öppna en annan terminal"
+    "opening": "Öppnar terminalen…",
+    "enter": "Tryck på Enter för att öppna en terminal",
+    "trusted": "Ingen kod behövs: den senaste är fortfarande giltig i {time}.",
+    "goodFor": "Den är sedan giltig i {time}.",
+    "files": {
+      "label": "Filer skickade till servern",
+      "send": "Skicka en fil",
+      "drop": "Släpp den för att lägga den på servern, i mappen som terminalen är i",
+      "sending": "Skickar {name}",
+      "stop": "Sluta skicka {name}",
+      "putAway": "Dölj {name}",
+      "here": "På servern: {path}",
+      "home": "Du kan inte skriva i terminalens mapp, så den ligger i din hemkatalog: {path}",
+      "apart": "I en tillfällig mapp på servern: {path}",
+      "failed": "{name} skickades inte. {why}",
+      "tooLarge": "Den är större än vad denna Bragnan accepterar. En administratör ställer in gränsen i Administration, Gränser och lagring.",
+      "no_room": "Servern har inte tillräckligt med ledigt utrymme för den.",
+      "no_folder": "Du kan inte skriva i terminalens mapp, och inte heller i din hemkatalog.",
+      "cut": "Den kom inte fram hel, så inget av den behölls. Försök igen.",
+      "where": "Foton och filer hamnar i mappen som terminalen är i, och deras sökväg skrivs på kommandoraden. Ingen annan fil ersätts."
+    },
+    "press": "Tryck här för att öppna en terminal"
   }
 }

@@ -343,6 +343,20 @@ pub const UNITS: &[Unit] = &[
             field("minutes", "BRAGNAN_SIGN_IN_WAIT_MINUTES", number(1, 1440)).or("5"),
         ],
     },
+    // How long a code of the authenticator app is good for other terminals of the server (ADR-0284). The manager never
+    // goes past the last one, whatever this says.
+    Unit {
+        id: "server_terminal_code",
+        group: Group::Limits,
+        sensitive: true,
+        anchor: None,
+        fields: &[field(
+            "minutes",
+            "BRAGNAN_SERVER_TERMINAL_CODE_MINUTES",
+            Kind::Choice(&["0", "15", "60", "240", "480"]),
+        )
+        .or("60")],
+    },
     Unit {
         id: "robot_check",
         group: Group::SignIn,

@@ -789,6 +789,7 @@ TQOJQGEZD
 TQOJQGEZDGNBVGY
 trgm
 trimpath
+trzsz
 tskey
 tuta
 Tuta
@@ -890,6 +891,7 @@ YTBOI
 YYYYMMDDTHHMMSSZ
 zeroclaw
 zipmap
+ZMODEM
 zohomail
 zoomable
 zstd

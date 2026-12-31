@@ -12607,7 +12607,8 @@
       "drive_added": "Connected an online drive",
       "drive_removed": "Disconnected an online drive",
       "drive_shared": "Changed who may use an online drive",
-      "import_server_command": "Ran a command on the old server, for an import"
+      "import_server_command": "Ran a command on the old server, for an import",
+      "admin_terminal_file": "Sent a file to the server from its terminal"
     },
     "areas": {
       "admin": "administration",
@@ -15275,6 +15276,16 @@
         "about": "Administrators open a terminal of this server in Administration, on a computer or a phone, to repair something without leaving Bragnan. Somebody allows it once on the server itself, then every terminal asks for a code from their authenticator app. Bragnan’s assistant never has access to it.",
         "value_on": "On: administrators of the server may open one",
         "value_off": "Off: nobody can open one"
+      },
+      "server_terminal_code": {
+        "name": "How long a code is good",
+        "about": "After the code of your authenticator app, the terminals you open from the same browser or the same phone do not ask for another one during this time. A code is asked again sooner when a terminal closed because nobody typed in it, and after you sign out.",
+        "minutes": "Ask for another code",
+        "minutes_0": "For each terminal",
+        "minutes_15": "After 15 minutes",
+        "minutes_60": "After 1 hour",
+        "minutes_240": "After 4 hours",
+        "minutes_480": "After 8 hours"
       }
     },
     "amounts": {
@@ -15303,6 +15314,9 @@
     "home": {
       "title": "Home screen",
       "intro": "What everyone here starts with. Each person can choose otherwise in My Bragnan, Profile."
+    },
+    "terminal": {
+      "title": "Code of the terminal"
     }
   },
   "licenses": {
@@ -17388,7 +17402,8 @@
       "again": "Asks the server again whether the command was run there.",
       "open": "Starts a session on the server, with everything the owner of the Bragnan folder may do there. Every administrator of the server is told.",
       "close": "Ends the session. A command that still runs in it is stopped.",
-      "ctrl": "Held for the next key only: this one, then C, stops the command that runs."
+      "ctrl": "Held for the next key only: this one, then C, stops the command that runs.",
+      "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
     }
   },
   "asGoal": {
@@ -18026,7 +18041,7 @@
     "waitLater": "Too many wrong codes. Try again later.",
     "tooMany": "{$terminalsAtOnce} terminals are already open on this server. Close one first.",
     "open": "Open a terminal",
-    "rules": "It closes by itself after {$terminalIdleMinutes} minutes without typing, {$terminalUnseenSeconds} seconds after you leave this screen, and after {$terminalLongestHours} hours at most. Every administrator of the server is told that it was opened, and the audit log keeps when and by whom, never what was typed.",
+    "rules": "It closes by itself after {$terminalIdleMinutes} minutes without typing, {$terminalUnseenSeconds} seconds after you leave this screen, and after {$terminalLongestHours} hours at most. Every administrator of the server is told that it was opened. The audit log keeps when and by whom, and the files that were sent, never what was typed.",
     "screen": "Terminal of the server",
     "close": "Close",
     "larger": "Larger",
@@ -18050,6 +18065,27 @@
       "too_long": "The terminal closed by itself: it was open for {$terminalLongestHours} hours.",
       "stopped": "The manager of this server stopped or was updated, and closed the terminal."
     },
-    "again": "Open another terminal"
+    "opening": "Opening the terminal…",
+    "enter": "Press Enter to open a terminal",
+    "trusted": "No code is needed: the last one is still good for {time}.",
+    "goodFor": "It is then good for {time}.",
+    "files": {
+      "label": "Files sent to the server",
+      "send": "Send a file",
+      "drop": "Drop it to put it on the server, in the folder the terminal is in",
+      "sending": "Sending {name}",
+      "stop": "Stop sending {name}",
+      "putAway": "Hide {name}",
+      "here": "On the server: {path}",
+      "home": "You cannot write in the folder of the terminal, so it is in your home folder: {path}",
+      "apart": "In a temporary folder of the server: {path}",
+      "failed": "{name} was not sent. {why}",
+      "tooLarge": "It is larger than this Bragnan accepts. An administrator sets the limit in Administration, Limits and retention.",
+      "no_room": "The server does not have enough free space for it.",
+      "no_folder": "You cannot write in the folder of the terminal, nor in your home folder.",
+      "cut": "It did not arrive whole, so nothing of it was kept. Try again.",
+      "where": "Photos and files go to the folder the terminal is in, and their path is written on the command line. No other file is replaced."
+    },
+    "press": "Press here to open a terminal"
   }
 }

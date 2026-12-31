@@ -12607,7 +12607,8 @@
       "drive_added": "Hat einen Online-Speicher verbunden",
       "drive_removed": "Hat einen Online-Speicher getrennt",
       "drive_shared": "Hat geändert, wer einen Online-Speicher nutzen darf",
-      "import_server_command": "Hat für einen Import einen Befehl auf dem alten Server ausgeführt"
+      "import_server_command": "Hat für einen Import einen Befehl auf dem alten Server ausgeführt",
+      "admin_terminal_file": "Hat eine Datei von seinem Terminal an den Server gesendet"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -15275,6 +15276,16 @@
         "about": "Administratoren öffnen in der Verwaltung, auf einem Computer oder einem Telefon, ein Terminal dieses Servers, um etwas zu reparieren, ohne Bragnan zu verlassen. Jemand erlaubt es einmal auf dem Server selbst, danach verlangt jedes Terminal einen Code aus der Authenticator-App. Der Assistent von Bragnan hat niemals Zugriff darauf.",
         "value_on": "Ein: Administratoren des Servers dürfen eines öffnen",
         "value_off": "Aus: Niemand kann eines öffnen"
+      },
+      "server_terminal_code": {
+        "name": "Wie lange ein Code gültig ist",
+        "about": "Nach dem Code deiner Authenticator-App fragen die Terminals, die du im selben Browser oder auf demselben Telefon öffnest, während dieser Zeit nicht nach einem weiteren. Ein Code wird früher erneut abgefragt, wenn ein Terminal geschlossen wurde, weil niemand etwas eingegeben hat, und nachdem du dich abgemeldet hast.",
+        "minutes": "Erneut nach einem Code fragen",
+        "minutes_0": "Für jedes Terminal",
+        "minutes_15": "Nach 15 Minuten",
+        "minutes_60": "Nach 1 Stunde",
+        "minutes_240": "Nach 4 Stunden",
+        "minutes_480": "Nach 8 Stunden"
       }
     },
     "amounts": {
@@ -15303,6 +15314,9 @@
     "home": {
       "title": "Startbildschirm",
       "intro": "Womit jeder hier beginnt. Jede Person kann in Mein Bragnan, Profil, etwas anderes wählen."
+    },
+    "terminal": {
+      "title": "Code des Terminals"
     }
   },
   "licenses": {
@@ -17388,7 +17402,8 @@
       "again": "Fragt den Server erneut, ob der Befehl dort ausgeführt wurde.",
       "open": "Startet eine Sitzung auf dem Server, mit allen Rechten, die der Besitzer des Bragnan-Ordners dort hat. Alle Administratoren des Servers werden benachrichtigt.",
       "close": "Beendet die Sitzung. Ein Befehl, der noch darin läuft, wird gestoppt.",
-      "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl."
+      "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl.",
+      "send": "Legt Dateien dieses Geräts auf dem Server im Ordner ab, in dem sich das Terminal befindet, und schreibt ihren Pfad in die Befehlszeile. Keine andere Datei wird ersetzt. Du kannst Dateien auch auf das Terminal ziehen oder ein Bild hineinkopieren."
     }
   },
   "asGoal": {
@@ -18026,7 +18041,7 @@
     "waitLater": "Zu viele falsche Codes. Versuche es später erneut.",
     "tooMany": "{$terminalsAtOnce} Terminals sind bereits auf diesem Server geöffnet. Schließe zuerst eines.",
     "open": "Terminal öffnen",
-    "rules": "Es schließt sich von selbst nach {$terminalIdleMinutes} Minuten ohne Eingabe, {$terminalUnseenSeconds} Sekunden, nachdem du diesen Bildschirm verlassen hast, und nach höchstens {$terminalLongestHours} Stunden. Alle Administratoren des Servers werden darüber informiert, dass es geöffnet wurde, und das Audit-Protokoll hält fest, wann und von wem, niemals, was eingegeben wurde.",
+    "rules": "Es schließt sich von selbst nach {$terminalIdleMinutes} Minuten ohne Eingabe, {$terminalUnseenSeconds} Sekunden, nachdem du diesen Bildschirm verlassen hast, und spätestens nach {$terminalLongestHours} Stunden. Jeder Administrator des Servers wird darüber informiert, dass es geöffnet wurde. Das Audit-Protokoll speichert, wann und von wem es geöffnet wurde, sowie die gesendeten Dateien, niemals aber das Getippte.",
     "screen": "Terminal des Servers",
     "close": "Schließen",
     "larger": "Größer",
@@ -18050,6 +18065,27 @@
       "too_long": "Das Terminal hat sich von selbst geschlossen: Es war {$terminalLongestHours} Stunden lang geöffnet.",
       "stopped": "Der Manager dieses Servers wurde gestoppt oder aktualisiert und hat das Terminal geschlossen."
     },
-    "again": "Ein weiteres Terminal öffnen"
+    "opening": "Terminal wird geöffnet…",
+    "enter": "Drücke die Eingabetaste, um ein Terminal zu öffnen",
+    "trusted": "Kein Code erforderlich: Der letzte ist noch {time} lang gültig.",
+    "goodFor": "Er ist dann {time} lang gültig.",
+    "files": {
+      "label": "An den Server gesendete Dateien",
+      "send": "Datei senden",
+      "drop": "Hier ablegen, um sie auf dem Server im Ordner abzulegen, in dem sich das Terminal befindet",
+      "sending": "{name} wird gesendet",
+      "stop": "Senden von {name} stoppen",
+      "putAway": "{name} ausblenden",
+      "here": "Auf dem Server: {path}",
+      "home": "Du kannst nicht in den Ordner des Terminals schreiben, daher liegt sie in deinem Home-Ordner: {path}",
+      "apart": "In einem temporären Ordner des Servers: {path}",
+      "failed": "{name} wurde nicht gesendet. {why}",
+      "tooLarge": "Sie ist größer, als dieses Bragnan akzeptiert. Ein Administrator legt das Limit unter Verwaltung, Limits und Aufbewahrung fest.",
+      "no_room": "Der Server hat nicht genügend freien Speicherplatz dafür.",
+      "no_folder": "Du kannst weder in den Ordner des Terminals noch in deinen Home-Ordner schreiben.",
+      "cut": "Sie ist nicht vollständig angekommen, daher wurde nichts davon behalten. Versuche es erneut.",
+      "where": "Fotos und Dateien gelangen in den Ordner, in dem sich das Terminal befindet, und ihr Pfad wird in die Befehlszeile geschrieben. Keine andere Datei wird ersetzt."
+    },
+    "press": "Hier drücken, um ein Terminal zu öffnen"
   }
 }

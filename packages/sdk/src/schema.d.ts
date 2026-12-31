@@ -1662,6 +1662,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/terminal/{id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends a file to the server, as the raw body: to the folder the terminal is in, with the rights of who has its shell. */
+        post: operations["sendToServerTerminal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/terminal/{id}/shown": {
         parameters: {
             query?: never;
@@ -20820,8 +20837,8 @@ export interface components {
             url: string;
         };
         OpenServerTerminal: {
-            /** @description The six digits the authenticator app shows for this server. */
-            code: string;
+            /** @description The six digits the authenticator app shows for this server; none while the one before is still good. */
+            code?: string | null;
             /** Format: int32 */
             cols: number;
             /** Format: int32 */
@@ -23871,15 +23888,35 @@ export interface components {
             tls?: boolean;
         };
         ServerTerminal: {
+            /**
+             * Format: int64
+             * @description How many minutes a code is good for, for this session: 0 when each terminal asks for one.
+             */
+            code_minutes: number;
             /** @description The folder of the install on the server, for the command that allows it. */
             folder?: string | null;
             state: components["schemas"]["ServerTerminalState"];
+            /**
+             * Format: int64
+             * @description Seconds during which this session needs no other code.
+             */
+            trusted: number;
             /**
              * Format: int64
              * @description Seconds during which every code is refused, after too many wrong ones.
              */
             wait: number;
         };
+        ServerTerminalFile: {
+            landed: components["schemas"]["ServerTerminalLanded"];
+            /** @description Where it is on the server, whole. */
+            path: string;
+        };
+        /**
+         * @description Where it landed.
+         * @enum {string}
+         */
+        ServerTerminalLanded: "here" | "home" | "apart";
         ServerTerminalSize: {
             /** Format: int32 */
             cols: number;
@@ -31240,6 +31277,76 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendToServerTerminal: {
+        parameters: {
+            query: {
+                name: string;
+                /** @description Its bytes: a file that did not come whole is not kept. */
+                size: number;
+                place?: "here" | "apart";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": number[];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerTerminalFile"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

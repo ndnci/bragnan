@@ -14,6 +14,7 @@ export const OPTION_CARDS = {
   ],
   signOn: ["oidc", "saml", "ldap"],
   signInProtection: ["sign_in_tries", "robot_check"],
+  terminal: ["server_terminal_code"],
   chatApps: [
     "telegram",
     "whatsapp",

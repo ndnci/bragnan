@@ -12607,7 +12607,8 @@
       "drive_added": "Çevrimiçi bir depolama bağladı",
       "drive_removed": "Çevrimiçi bir depolamanın bağlantısını kesti",
       "drive_shared": "Çevrimiçi bir depolamayı kimlerin kullanabileceğini değiştirdi",
-      "import_server_command": "Eski sunucuda bir komut çalıştırdı, içe aktarma için"
+      "import_server_command": "Eski sunucuda bir komut çalıştırdı, içe aktarma için",
+      "admin_terminal_file": "Sunucuya terminalinden bir dosya gönderdi"
     },
     "areas": {
       "admin": "yönetim",
@@ -15275,6 +15276,16 @@
         "about": "Yöneticiler, Bragnan'dan ayrılmadan bir şeyi onarmak için Yönetim'de bir bilgisayarda veya telefonda bu sunucunun terminalini açar. Biri sunucunun kendisinde bir kez izin verir, ardından her terminal kimlik doğrulama uygulamasından bir kod ister. Bragnan'ın asistanı buna asla erişemez.",
         "value_on": "Açık: sunucu yöneticileri bir tane açabilir",
         "value_off": "Kapalı: kimse bir tane açamaz"
+      },
+      "server_terminal_code": {
+        "name": "Bir kodun geçerlilik süresi",
+        "about": "Kimlik doğrulayıcı uygulamanızın kodunu girdikten sonra, aynı tarayıcıdan veya aynı telefondan açtığınız terminaller bu süre boyunca başka bir kod istemez. Kimsenin yazmadığı için bir terminal kapandığında ve oturumu kapattıktan sonra kod daha erken yeniden istenir.",
+        "minutes": "Başka bir kod isteyin",
+        "minutes_0": "Her terminal için",
+        "minutes_15": "15 dakika sonra",
+        "minutes_60": "1 saat sonra",
+        "minutes_240": "4 saat sonra",
+        "minutes_480": "8 saat sonra"
       }
     },
     "amounts": {
@@ -15303,6 +15314,9 @@
     "home": {
       "title": "Ana ekran",
       "intro": "Buradaki herkesin başladığı şey. Herkes “Bragnan'ım, Profil” bölümünde farklı bir seçim yapabilir."
+    },
+    "terminal": {
+      "title": "Terminal kodu"
     }
   },
   "licenses": {
@@ -17388,7 +17402,8 @@
       "again": "Komutun orada çalıştırılıp çalıştırılmadığını sunucuya tekrar sorar.",
       "open": "Sunucuda bir oturum başlatır; bu oturumda Bragnan klasörünün sahibinin orada yapabildiği her şeyi yapabilirsiniz. Sunucunun her yöneticisine bildirilir.",
       "close": "Oturumu sonlandırır. İçinde hâlâ çalışan bir komut durdurulur.",
-      "ctrl": "Yalnızca bir sonraki tuş için basılı tutulur: bu tuş ve ardından C, çalışan komutu durdurur."
+      "ctrl": "Yalnızca bir sonraki tuş için basılı tutulur: bu tuş ve ardından C, çalışan komutu durdurur.",
+      "send": "Bu cihazdaki dosyaları sunucuya, terminalin bulunduğu klasöre koyar ve yollarını komut satırına yazar. Başka hiçbir dosya değiştirilmez. Dosyaları terminale sürükleyip bırakabilir veya içine bir resim yapıştırabilirsiniz."
     }
   },
   "asGoal": {
@@ -18026,7 +18041,7 @@
     "waitLater": "Çok fazla yanlış kod. Daha sonra tekrar deneyin.",
     "tooMany": "Bu sunucuda zaten {$terminalsAtOnce} terminal açık. Önce birini kapatın.",
     "open": "Bir terminal aç",
-    "rules": "Yazı yazılmadan {$terminalIdleMinutes} dakika sonra, bu ekrandan ayrıldıktan {$terminalUnseenSeconds} saniye sonra ve en fazla {$terminalLongestHours} saat sonra kendiliğinden kapanır. Sunucunun her yöneticisine açıldığı bildirilir ve denetim günlüğü ne zaman ve kim tarafından açıldığını tutar, asla ne yazıldığını tutmaz.",
+    "rules": "{$terminalIdleMinutes} dakika boyunca yazı yazılmadığında, bu ekrandan ayrıldıktan {$terminalUnseenSeconds} saniye sonra ve en fazla {$terminalLongestHours} saat sonra kendiliğinden kapanır. Sunucunun her yöneticisine açıldığı bildirilir. Denetim günlüğü ne zaman ve kim tarafından açıldığını ve gönderilen dosyaları saklar, yazılanları asla saklamaz.",
     "screen": "Sunucunun terminali",
     "close": "Kapat",
     "larger": "Daha büyük",
@@ -18050,6 +18065,27 @@
       "too_long": "Terminal kendiliğinden kapandı: {$terminalLongestHours} saat açık kaldı.",
       "stopped": "Bu sunucunun yöneticisi durdu veya güncellendi ve terminali kapattı."
     },
-    "again": "Başka bir terminal açın"
+    "opening": "Terminal açılıyor…",
+    "enter": "Terminal açmak için Enter'a basın",
+    "trusted": "Kod gerekmez: son kod {time} boyunca hâlâ geçerli.",
+    "goodFor": "Ardından {time} boyunca geçerlidir.",
+    "files": {
+      "label": "Sunucuya gönderilen dosyalar",
+      "send": "Dosya gönder",
+      "drop": "Sunucuya, terminalin bulunduğu klasöre koymak için bırakın",
+      "sending": "{name} gönderiliyor",
+      "stop": "{name} gönderimini durdur",
+      "putAway": "{name} gizle",
+      "here": "Sunucuda: {path}",
+      "home": "Terminalin klasörüne yazamazsınız, bu yüzden ana klasörünüzde: {path}",
+      "apart": "Sunucunun geçici bir klasöründe: {path}",
+      "failed": "{name} gönderilmedi. {why}",
+      "tooLarge": "Bu Bragnan'ın kabul ettiğinden daha büyük. Sınırı bir yönetici Yönetim, Sınırlar ve saklama bölümünde belirler.",
+      "no_room": "Sunucuda bunun için yeterli boş alan yok.",
+      "no_folder": "Ne terminalin klasörüne ne de ana klasörünüze yazabilirsiniz.",
+      "cut": "Tam olarak ulaşmadı, bu yüzden hiçbir parçası tutulmadı. Tekrar deneyin.",
+      "where": "Fotoğraflar ve dosyalar terminalin bulunduğu klasöre gider ve yolları komut satırına yazılır. Başka hiçbir dosya değiştirilmez."
+    },
+    "press": "Terminal açmak için buraya basın"
   }
 }

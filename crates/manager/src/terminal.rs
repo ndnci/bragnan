@@ -9,6 +9,8 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
+use axum::body::Bytes;
+use futures_util::Stream;
 use pty_process::{OwnedWritePty, Size};
 use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
@@ -18,11 +20,13 @@ use uuid::Uuid;
 
 use crate::install::{self, Install};
 use crate::proof::{Proof, Refused};
+use crate::received::{self, Lost, Place, Reach, Received};
 
 /// Nothing typed.
 pub const IDLE: Duration = Duration::from_secs(15 * 60);
 /// Nobody receives what it shows: the window was closed, or the connection was lost for good.
 pub const UNSEEN: Duration = Duration::from_secs(60);
+/// Of a terminal, and of a code: whatever Bragnan asks for, one code never gives more than this.
 const LONGEST: Duration = Duration::from_secs(8 * 60 * 60);
 /// At the same time.
 const MOST: usize = 3;
@@ -42,7 +46,11 @@ pub struct Open {
     pub owner: String,
     /// Who it is, for the log.
     pub who: String,
+    /// Empty while the one before is still good.
     pub code: String,
+    /// How many seconds a code is good for other terminals of this session: 0 for none.
+    #[serde(default)]
+    pub keep: u64,
     pub cols: u16,
     pub rows: u16,
 }
@@ -68,6 +76,9 @@ pub struct About {
     pub can: Can,
     /// Seconds during which every code is refused, after too many wrong ones.
     pub wait: i64,
+    /// Seconds during which the session that asks needs no other code.
+    #[serde(default)]
+    pub trusted: u64,
     /// The folder of the install, for the command that allows it.
     pub folder: String,
 }
@@ -78,6 +89,8 @@ pub struct About {
 pub enum Why {
     NotAllowed,
     Rootless,
+    /// None was given, and the one before is not good any more.
+    CodeNeeded,
     WrongCode,
     Wait,
     TooMany,
@@ -146,6 +159,10 @@ pub struct Terminal {
     seen: Mutex<Seen>,
     ending: Mutex<Option<End>>,
     end: Notify,
+    /// How a file gets there.
+    way: Way,
+    /// One file at a time.
+    receiving: tokio::sync::Mutex<()>,
 }
 
 fn held<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
@@ -248,9 +265,66 @@ fn size(cols: u16, rows: u16) -> Size {
     Size::new(rows.clamp(2, 500), cols.clamp(10, 1000))
 }
 
+/// Where the shell runs.
+#[derive(Debug, Clone)]
+enum Way {
+    Container(String),
+    Unit(String),
+    /// Beside this program, in the tests.
+    #[cfg(test)]
+    Here,
+}
+
+async fn said(program: &str, args: &[&str]) -> Option<String> {
+    let asked = tokio::process::Command::new(program)
+        .args(args)
+        .stdin(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .output();
+    let done = tokio::time::timeout(Duration::from_secs(10), asked)
+        .await
+        .ok()?
+        .ok()?;
+    done.status
+        .success()
+        .then(|| String::from_utf8_lossy(&done.stdout).trim().to_owned())
+}
+
+impl Way {
+    /// A command that runs a script on the machine beside the terminal, and gives it what this program is given.
+    async fn reach(&self) -> Option<Reach> {
+        let (program, args, first) = match self {
+            Self::Container(name) => {
+                let mut args = words(["exec", "--interactive", name, "nsenter"]);
+                args.extend(words(ON_THE_MACHINE));
+                (
+                    "docker",
+                    args,
+                    said("docker", &["inspect", "--format", "{{.State.Pid}}", name]).await?,
+                )
+            }
+            Self::Unit(unit) => (
+                "systemd-run",
+                words(["--pipe", "--quiet", "--collect", "--", "/bin/sh"]),
+                said("systemctl", &["show", "--property=MainPID", "--value", unit]).await?,
+            ),
+            #[cfg(test)]
+            Self::Here => ("/bin/sh", Vec::new(), std::process::id().to_string()),
+        };
+        // Zero is a program that is not there any more.
+        let first = first.parse().ok().filter(|p| *p > 0)?;
+        Some(Reach {
+            program: program.into(),
+            args,
+            first,
+        })
+    }
+}
+
 /// The command that opens a shell of the machine, and the one that makes sure it is gone.
 #[derive(Debug, Clone)]
-pub struct Shell {
+struct Shell {
+    way: Way,
     pub program: String,
     pub args: Vec<String>,
     pub gone: Option<(String, Vec<String>)>,
@@ -275,6 +349,11 @@ fn words<const N: usize>(all: [&str; N]) -> Vec<String> {
     all.map(str::to_owned).into()
 }
 
+/// What `nsenter` is given to be on the machine, in a shell.
+const ON_THE_MACHINE: [&str; 8] = [
+    "--target", "1", "--mount", "--uts", "--ipc", "--net", "--", "/bin/sh",
+];
+
 /// In a container that enters the machine, since the manager is in one: it leaves with the terminal, and what is shown is not
 /// in the logs of the engine.
 fn by_container(image: &str, project: &str, name: &str, dir: &str) -> Shell {
@@ -293,21 +372,11 @@ fn by_container(image: &str, project: &str, name: &str, dir: &str) -> Shell {
         "--entrypoint",
         "nsenter",
         image,
-        "--target",
-        "1",
-        "--mount",
-        "--uts",
-        "--ipc",
-        "--net",
-        "--",
-        "/bin/sh",
-        "-c",
-        AS_THE_OWNER,
-        "terminal",
-        dir,
-        "container",
     ]));
+    args.extend(words(ON_THE_MACHINE));
+    args.extend(words(["-c", AS_THE_OWNER, "terminal", dir, "container"]));
     Shell {
+        way: Way::Container(name.into()),
         program: "docker".into(),
         args,
         gone: Some(("docker".into(), words(["rm", "--force", name]))),
@@ -317,6 +386,7 @@ fn by_container(image: &str, project: &str, name: &str, dir: &str) -> Shell {
 /// Without containers: a unit of its own, outside of what this service may do.
 fn by_unit(unit: &str, dir: &str) -> Shell {
     Shell {
+        way: Way::Unit(unit.into()),
         program: "systemd-run".into(),
         args: words([
             "--pty",
@@ -370,6 +440,8 @@ pub struct Terminals {
     open: Mutex<HashMap<Uuid, Arc<Terminal>>>,
     /// Two are never opened at once, so that there are never more than [`MOST`].
     opening: tokio::sync::Mutex<()>,
+    /// The sessions that gave a code: when, and of which key. It is forgotten with this program.
+    proved: Mutex<HashMap<String, (Instant, [u8; 32])>>,
     limits: Limits,
 }
 
@@ -384,11 +456,25 @@ impl Terminals {
             install,
             open: Mutex::default(),
             opening: tokio::sync::Mutex::new(()),
+            proved: Mutex::default(),
             limits,
         })
     }
 
-    pub async fn about(&self) -> About {
+    /// How long the session `owner` needs no other code, of the `keep` seconds one is good for.
+    fn trusted(&self, owner: &str, keep: u64) -> Duration {
+        let mut proved = held(&self.proved);
+        // The key was forgotten or replaced on the server: so is what it proved.
+        let key = self.proof.which();
+        proved.retain(|_, (at, of)| Some(*of) == key && at.elapsed() < self.limits.longest);
+        let keep = Duration::from_secs(keep).min(self.limits.longest);
+        proved
+            .get(owner)
+            .map_or(Duration::ZERO, |(at, _)| keep.saturating_sub(at.elapsed()))
+    }
+
+    /// `owner`: the session that asks. `keep`: how many seconds a code is good for.
+    pub async fn about(&self, owner: &str, keep: u64) -> About {
         let can = if install::rootless().await {
             Can::Rootless
         } else if self.proof.allowed() {
@@ -399,6 +485,7 @@ impl Terminals {
         About {
             can,
             wait: self.proof.wait(),
+            trusted: self.trusted(owner, keep).as_secs(),
             folder: self.install.dir.display().to_string(),
         }
     }
@@ -437,7 +524,7 @@ impl Terminals {
     }
 
     pub async fn open(self: &Arc<Self>, asked: Open) -> Result<Opened, Why> {
-        match self.about().await.can {
+        match self.about(&asked.owner, asked.keep).await.can {
             Can::Ready => {}
             Can::NotAllowed => return Err(Why::NotAllowed),
             Can::Rootless => return Err(Why::Rootless),
@@ -447,7 +534,12 @@ impl Terminals {
         if held(&self.open).len() >= MOST {
             return Err(Why::TooMany);
         }
-        if let Err(e) = self.proof.check(&asked.code).await {
+        if asked.code.is_empty() {
+            // Not a wrong one: nothing was tried.
+            if self.trusted(&asked.owner, asked.keep).is_zero() {
+                return Err(Why::CodeNeeded);
+            }
+        } else if let Err(e) = self.proof.check(&asked.code).await {
             self.note(&asked.who, "refused");
             return Err(match e {
                 Refused::Off => Why::NotAllowed,
@@ -455,6 +547,8 @@ impl Terminals {
                 Refused::Wait(_) => Why::Wait,
                 Refused::Failed => Why::Failed,
             });
+        } else if let Some(key) = self.proof.which() {
+            held(&self.proved).insert(asked.owner.clone(), (Instant::now(), key));
         }
         let id = Uuid::now_v7();
         let failed = |e: String| {
@@ -489,6 +583,8 @@ impl Terminals {
             }),
             ending: Mutex::new(None),
             end: Notify::new(),
+            way: shell.way.clone(),
+            receiving: tokio::sync::Mutex::new(()),
         });
         held(&self.open).insert(id, terminal.clone());
         self.note(&asked.who, "opened");
@@ -524,6 +620,10 @@ impl Terminals {
                 }
             };
             held(&all.open).remove(&id);
+            // Somebody who is not there any more: whoever comes next gives a code.
+            if why == End::Idle {
+                held(&all.proved).remove(&terminal.owner);
+            }
             let _ = child.start_kill();
             if let Some((program, args)) = &shell.gone {
                 run(program, args).await;
@@ -540,6 +640,29 @@ impl Terminals {
     pub fn get(&self, id: Uuid, owner: &str) -> Option<Arc<Terminal>> {
         let found = held(&self.open).get(&id).cloned()?;
         bragnan_core::token::ct_eq(found.owner.as_bytes(), owner.as_bytes()).then_some(found)
+    }
+
+    /// Writes a file on the machine, where the terminal is. `who` sends it, for the log.
+    pub async fn receive<E>(
+        &self,
+        terminal: &Arc<Terminal>,
+        who: &str,
+        file: (&str, u64, Place),
+        body: impl Stream<Item = Result<Bytes, E>>,
+    ) -> Result<Received, Lost> {
+        let _one = terminal.receiving.lock().await;
+        let reach = terminal.way.reach().await.ok_or(Lost::Failed)?;
+        let install = self.install.dir.to_string_lossy();
+        // A long one is not somebody who left.
+        let coming = || *held(&terminal.typed) = Instant::now();
+        let mut now = terminal.now.subscribe();
+        let ended = async { drop(now.wait_for(|n| n.1.is_some()).await) };
+        let got = tokio::select! {
+            got = received::receive(&reach, &install, file, body, coming) => got?,
+            () = ended => return Err(Lost::Cut),
+        };
+        self.note(who, "file");
+        Ok(got)
     }
 
     /// Ends them all, for a manager that stops.
@@ -601,6 +724,7 @@ mod tests {
 
     fn sh(script: &str) -> Shell {
         Shell {
+            way: Way::Here,
             program: "/bin/sh".into(),
             args: words(["-c", script]),
             gone: None,
@@ -612,6 +736,7 @@ mod tests {
             owner: "mine".into(),
             who: "ada@example.test".into(),
             code: String::new(),
+            keep: 0,
             cols: 80,
             rows: 24,
         }
@@ -682,6 +807,61 @@ mod tests {
             let ended = now.wait_for(|n| n.1.is_some());
             let ended = tokio::time::timeout(Duration::from_secs(10), ended).await;
             assert_eq!(ended.unwrap().unwrap().1, Some(expected));
+        }
+    }
+
+    #[tokio::test]
+    async fn a_code_is_good_for_a_while_and_for_its_session_only() {
+        let (_folder, t) = terminals(LIMITS);
+        assert_eq!(t.trusted("mine", 3600), Duration::ZERO);
+        held(&t.proved).insert("mine".into(), (Instant::now(), t.proof.which().unwrap()));
+        let left = t.trusted("mine", 3600);
+        assert!(left > Duration::from_secs(3590) && left <= Duration::from_secs(3600));
+        assert_eq!(t.trusted("mine", 0), Duration::ZERO, "a code for each");
+        assert_eq!(t.trusted("another", 3600), Duration::ZERO);
+        assert!(t.trusted("mine", u64::MAX) <= LONGEST, "whatever is asked for");
+        t.proof.allow("server").unwrap();
+        assert_eq!(t.trusted("mine", 3600), Duration::ZERO, "another key");
+    }
+
+    #[tokio::test]
+    async fn no_code_is_not_a_wrong_code() {
+        let (_folder, t) = terminals(LIMITS);
+        for _ in 0..10 {
+            assert_eq!(t.proof.wait(), 0);
+            let why = t
+                .open(Open {
+                    keep: 3600,
+                    ..asked()
+                })
+                .await
+                .unwrap_err();
+            // Where the engine runs without root, it says so first.
+            assert!(matches!(why, Why::CodeNeeded | Why::Rootless), "{why:?}");
+        }
+    }
+
+    #[tokio::test]
+    async fn left_alone_the_code_is_asked_again() {
+        for (idle, unseen, kept) in [(50, 60_000, false), (60_000, 50, true)] {
+            let (_folder, t) = terminals(Limits {
+                idle: Duration::from_millis(idle),
+                unseen: Duration::from_millis(unseen),
+                every: Duration::from_millis(10),
+                ..LIMITS
+            });
+            held(&t.proved).insert("mine".into(), (Instant::now(), t.proof.which().unwrap()));
+            let id = Uuid::now_v7();
+            t.start(id, asked(), sh("sleep 60")).unwrap();
+            let mut now = t.get(id, "mine").unwrap().now.subscribe();
+            let ended = now.wait_for(|n| n.1.is_some());
+            drop(
+                tokio::time::timeout(Duration::from_secs(10), ended)
+                    .await
+                    .unwrap()
+                    .unwrap(),
+            );
+            assert_eq!(!t.trusted("mine", 3600).is_zero(), kept);
         }
     }
 

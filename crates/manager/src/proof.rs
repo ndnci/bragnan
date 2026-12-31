@@ -170,6 +170,13 @@ impl Proof {
         }
     }
 
+    /// Which key it is, without saying it: another one after `terminal on` was run again.
+    pub fn which(&self) -> Option<[u8; 32]> {
+        use sha2::Digest as _;
+        let kept = self.read().ok()?;
+        Some(sha2::Sha256::digest(kept.key.as_bytes()).into())
+    }
+
     /// How many seconds every code is still refused.
     pub fn wait(&self) -> i64 {
         let now = OffsetDateTime::now_utc().unix_timestamp();
