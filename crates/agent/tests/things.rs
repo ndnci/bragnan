@@ -154,7 +154,7 @@ async fn an_address_that_is_pasted_says_what_it_is_and_never_a_secret() {
     let (ada, bob) = (World::of(&db, ada).await, World::of(&db, bob).await);
     let key = ada.secret("Weather key").await;
     sqlx::query(
-        "INSERT INTO api_connections (id, tenant_id, user_id, name, slug, secret_id) VALUES ($1, $2, $3, 'Weather', 'weather', $4)",
+        "INSERT INTO api_connections (id, tenant_id, user_id, name, slug, setup, secret_id) VALUES ($1, $2, $3, 'Weather', 'weather', '{}', $4)",
     )
     .bind(Uuid::now_v7())
     .bind(ada.me.tenant_id)

@@ -378,7 +378,7 @@
   "changed_the_page": "Փոփոխվել է «{page}» էջը։",
   "found_thing_s_in_bragnan": "Bragnan-ում գտնվել է {found} իր։",
   "delete": "Ջնջել՝",
-  "the_column_of_the_table": "Աղյուսակի «{name}» սյունակը՝ իր պարունակությամբ",
+  "the_column_of_the_table": "«{table}» աղյուսակի «{name}» սյունակը՝ իր պարունակությամբ",
   "in_the_vault": "«{name}»՝ պահոցում",
   "the_automation_with_its_runs": "«{name}» ավտոմատացումը՝ իր գործարկումների ցանկով",
   "the_table_with_its_rows": "«{name}» աղյուսակը՝ իր {n} տողով",
