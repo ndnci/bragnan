@@ -46,9 +46,11 @@ export function FolderTile({ id, config }: { id: string; config: TileConfig }) {
   const place = moved ?? start;
   // The folder may be in a space the person shares: its places and its tree are those of that space.
   const opened = useFiles(place.folder ? { folder_id: place.folder } : {});
-  const gone = opened.isError && place.folder !== undefined;
+  // In the trash it is no longer a folder to work in, except for who looks at the trash itself.
+  const trashed = place.view !== "trash" && !opened.isPlaceholderData && !!opened.data?.folder?.deleted_at;
+  const gone = trashed || (opened.isError && place.folder !== undefined);
   if (gone && moved && moved.folder !== start.folder) setMoved(undefined);
-  if (gone) return <Failed error={opened.error} />;
+  if (gone) return opened.isError ? <Failed error={opened.error} /> : <Gone />;
   if (place.folder && !opened.data) return <ListSkeleton rows={4} />;
   return (
     <Explorer

@@ -270,7 +270,8 @@ function TableFields({ config, onChange }: Part) {
   });
   const views = table.data?.views ?? [];
   return (
-    <>
+    <View style={styles.field}>
+      <Label>{t("table")}</Label>
       <Pick
         label={t("table")}
         options={(tables.data ?? []).map((x) => ({
@@ -283,17 +284,20 @@ function TableFields({ config, onChange }: Part) {
       />
       {tables.data?.length === 0 && <Note>{t("noTable")}</Note>}
       {views.length > 0 && (
-        <Pick
-          label={t("view")}
-          options={[
-            { value: "", label: t("viewAll") },
-            ...views.map((v) => ({ value: v.id, label: v.name })),
-          ]}
-          chosen={[config.view_id ?? ""]}
-          onChange={([one]) => onChange({ table_id: id, ...(one ? { view_id: one } : undefined) })}
-        />
+        <>
+          <Label>{t("view")}</Label>
+          <Pick
+            label={t("view")}
+            options={[
+              { value: "", label: t("viewAll") },
+              ...views.map((v) => ({ value: v.id, label: v.name })),
+            ]}
+            chosen={[config.view_id ?? ""]}
+            onChange={([one]) => onChange({ table_id: id, ...(one ? { view_id: one } : undefined) })}
+          />
+        </>
       )}
-    </>
+    </View>
   );
 }
 
@@ -307,6 +311,7 @@ function AppField({ config, onChange }: Part) {
   });
   return (
     <View style={styles.field}>
+      <Label>{t("app")}</Label>
       <Pick
         label={t("app")}
         options={withScreen.map((a) => ({
@@ -331,6 +336,7 @@ function ZoneField({ config, onChange }: Part) {
   }, [mine, config.zone]);
   return (
     <View style={styles.field}>
+      <Label>{t("zone")}</Label>
       <Pick
         label={t("zone")}
         options={zones.map((z) => ({ value: z, label: cityOf(z), note: z }))}

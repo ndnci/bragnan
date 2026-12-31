@@ -66,15 +66,18 @@ export function FolderTile({ id, config, tone }: { id: string; config: TileConfi
 function Folder({ id, config, tone, last }: { id: string; config: TileConfig; tone: string; last?: string }) {
   const t = useTranslations("shared.pages.tile");
   const te = useTranslations("shared.files.explorer");
+  const gone = useTranslations("shared.pages.file")("gone");
   const format = useFormatter();
   const router = useRouter();
   const openFolder = useOpenFolder();
   const start = config.folder_id ?? ROOT;
   const [here, setHere] = useState(last ?? start);
   const listing = useListing(here);
-  // The one that was left last is gone: back to the one that was chosen.
-  if (listing.isError && here !== start) setHere(start);
+  // The one that was left last is gone, or in the trash: back to the one that was chosen.
+  const trashed = !listing.isPlaceholderData && !!listing.data?.folder?.deleted_at;
+  if ((listing.isError || trashed) && here !== start) setHere(start);
   if (listing.isError) return <Failed error={listing.error} />;
+  if (trashed) return <Note>{gone}</Note>;
   if (!listing.data) return <SkeletonRows />;
   const goTo = (folder: string) => {
     setHere(folder);
@@ -143,7 +146,7 @@ function OneFile({ id }: { id: string }) {
   const api = useApi();
   const { instance } = useApp();
   const file = useQuery({
-    queryKey: ["file", instance?.id, id, "entry"],
+    queryKey: ["files", instance?.id, "one", id],
     queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id } } })),
   });
   if (file.isError || file.data?.deleted_at) return <Note>{gone}</Note>;
@@ -163,8 +166,8 @@ function OneFile({ id }: { id: string }) {
     >
       {mime.startsWith("image/") && scan_status !== "infected" && (
         // The press is that of the whole widget: it opens the file, where the picture is large.
-        <View pointerEvents="none">
-          <Picture picture={{ file: id }} small />
+        <View pointerEvents="none" style={own.picture}>
+          <Picture picture={{ file: id }} small fit="whole" />
         </View>
       )}
       <View style={styles.line}>
@@ -220,6 +223,7 @@ function FolderPick({
   });
   return (
     <>
+      <Label>{t("folder")}</Label>
       <Pick
         label={t("folder")}
         options={[...(root ? [{ value: ROOT, label: all }] : []), ...folderPaths(folders.data ?? [])]}
@@ -275,7 +279,7 @@ export function FileFields({ config, onChange }: Part) {
     queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q ? { q } : { recent: true } } })),
   });
   const chosen = useQuery({
-    queryKey: ["file", instance?.id, id, "entry"],
+    queryKey: ["files", instance?.id, "one", id],
     enabled: !!id && !name,
     queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id: id! } } })),
   });
@@ -321,4 +325,9 @@ export function FileFields({ config, onChange }: Part) {
   );
 }
 
-const own = StyleSheet.create({ field: { gap: 6 }, said: { flex: 1, gap: 2 } });
+const own = StyleSheet.create({
+  field: { gap: 6 },
+  said: { flex: 1, gap: 2 },
+  // As on the web, whatever its shape: one in height would hide the rest of the page.
+  picture: { height: 180 },
+});
