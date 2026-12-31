@@ -62,6 +62,7 @@ import { Select } from "../../Select";
 import { Empty, ListSkeleton, useNotify } from "../ui";
 import { CalendarView } from "./CalendarView";
 import { CellEditor } from "./CellEditor";
+import { MenuCheck } from "@/components/MenuCheck";
 import { CellView, useWords } from "./CellView";
 import { ColumnsView } from "./ColumnsView";
 import { FieldWindow } from "./FieldWindow";
@@ -528,13 +529,12 @@ function Columns({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
           const on = !hidden.includes(f.key);
           const last = on && gone === table.fields.length - 1;
           return (
-            <Menu.Item
+            <MenuCheck
               key={f.id}
-              role="menuitemcheckbox"
-              aria-checked={on}
+              checked={on}
               disabled={last}
               data-reason-shown // In its description.
-              onClick={() =>
+              onChange={() =>
                 viewing.change({ hidden: on ? [...hidden, f.key] : hidden.filter((k) => k !== f.key) })
               }
             >
@@ -549,7 +549,7 @@ function Columns({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
                 description={last ? t("lastColumn") : undefined}
                 styles={{ root: { pointerEvents: "none" } }}
               />
-            </Menu.Item>
+            </MenuCheck>
           );
         })}
       </Menu.Dropdown>

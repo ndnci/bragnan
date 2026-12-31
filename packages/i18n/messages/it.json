@@ -3813,6 +3813,7 @@
     "thinking": "Ragionamento",
     "research": "Ricerca approfondita",
     "check": "Verifica prima di rispondere",
+    "accept": "Accetta tutto",
     "limits": "Budget e tempo",
     "noLimits": "Nessuno proprio: si applicano quelli dell'istanza.",
     "change": "Modifica",
@@ -3823,6 +3824,7 @@
     "keep": "Mantieni per le prossime",
     "keepHint": "Ogni nuova richiesta inizia con queste opzioni, finché non le modifichi.",
     "keepResearchHint": "Ogni nuova richiesta diventa una ricerca approfondita, molto più lenta e costosa, finché non la modifichi.",
+    "keepAcceptHint": "Ogni nuova conversazione inizia con tutto accettato: Bragnan agisce senza chiedertelo prima, finché non lo cambi.",
     "keepNone": "Inizia senza opzioni",
     "keepNoneHint": "Le prossime richieste non ricevono più nulla per impostazione predefinita.",
     "kept": "Mantenute per le prossime richieste"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Ha importato da un altro assistente",
       "agent_import_archive_deleted": "Archivio di un'importazione eliminato",
       "agent_import_undo": "Ha rimosso ciò che un'importazione aveva portato",
+      "agent_accept_all": "Ha modificato se tutto è accettato in una conversazione",
       "backups_make": "Ha richiesto un backup dei propri dati",
       "backups_delete": "Ha eliminato un backup dei propri dati",
       "backups_restore": "È tornato a un backup dei propri dati",
@@ -15289,6 +15292,12 @@
         "about": "Gli amministratori aprono un terminale di questo server in Amministrazione, da un computer o da un telefono, per riparare qualcosa senza uscire da Bragnan. Qualcuno lo consente una volta sul server stesso, poi ogni terminale chiede un codice dalla propria app di autenticazione. L'assistente di Bragnan non vi ha mai accesso.",
         "value_on": "Attivo: gli amministratori del server possono aprirne uno",
         "value_off": "Disattivo: nessuno può aprirne uno"
+      },
+      "feature_accept_all": {
+        "name": "Accetta tutto",
+        "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
+        "value_on": "Attivo: ogni persona può attivarlo in una conversazione",
+        "value_off": "Disattivo: l'assistente chiede in ogni conversazione, come scelto in Autonomia"
       }
     },
     "amounts": {
@@ -17442,6 +17451,19 @@
     "quote": "Nella risposta: «{quote}»",
     "unavailable": "Non è stato possibile controllare questa risposta prima di darla.",
     "about": "Questo è ciò che Bragnan ha capito della tua richiesta. Scrive una bozza, la confronta con ogni punto e corregge ciò che non corrisponde. Poi vedi una sola risposta, già controllata. Hai scelto questa opzione con «Controlla prima di rispondere»."
+  },
+  "acceptAll": {
+    "title": "Accetta tutto",
+    "hint": "In questa conversazione, Bragnan smette di chiedere prima di agire, e ciò che ti aspetta prosegue subito.",
+    "chip": "Tutto accettato",
+    "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, eliminare una voce della tua cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
+    "remove": "Chiedimelo di nuovo",
+    "offAbout": "Dalla prossima azione in poi, Bragnan ti chiede prima di agire in questa conversazione.",
+    "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",
+    "still": "In questa conversazione è tutto accettato, ma questa è una delle poche cose che Bragnan ti chiede sempre.",
+    "conversation": "In tutta questa conversazione",
+    "usual": "Ogni nuova conversazione inizia così, anche nelle app di chat e via email. La casella del messaggio lo mostra, e puoi toglierlo per una conversazione.",
+    "usualCare": "Bragnan invierà, modificherà ed eliminerà cose senza chiedertelo prima. Può sbagliare, e ciò che legge può indurlo in errore."
   },
   "dislike": {
     "label": "Non mi piace questa risposta",

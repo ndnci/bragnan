@@ -3813,6 +3813,7 @@
     "thinking": "Thinking",
     "research": "Deep research",
     "check": "Check before answering",
+    "accept": "Accept everything",
     "limits": "Budget and time",
     "noLimits": "None of their own: those of the instance apply.",
     "change": "Change",
@@ -3823,6 +3824,7 @@
     "keep": "Keep for the next ones",
     "keepHint": "Every new request starts with these options, until you change them.",
     "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+    "keepAcceptHint": "Every new conversation starts with everything accepted: Bragnan acts without asking you first, until you change it.",
     "keepNone": "Start with no option",
     "keepNoneHint": "The next requests are given nothing by default any more.",
     "kept": "Kept for the next requests"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Imported from another assistant",
       "agent_import_archive_deleted": "Deleted the archive of an import",
       "agent_import_undo": "Took away what an import had brought",
+      "agent_accept_all": "Changed whether everything is accepted in a conversation",
       "backups_make": "Asked for a backup of their own data",
       "backups_delete": "Deleted a backup of their own data",
       "backups_restore": "Went back to a backup of their own data",
@@ -15289,6 +15292,12 @@
         "about": "Administrators open a terminal of this server in Administration, on a computer or a phone, to repair something without leaving Bragnan. Somebody allows it once on the server itself, then every terminal asks for a code from their authenticator app. Bragnan’s assistant never has access to it.",
         "value_on": "On: administrators of the server may open one",
         "value_off": "Off: nobody can open one"
+      },
+      "feature_accept_all": {
+        "name": "Accept everything",
+        "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
+        "value_on": "On: each person can turn it on in a conversation",
+        "value_off": "Off: the assistant asks in every conversation, as chosen in Autonomy"
       }
     },
     "amounts": {
@@ -17442,6 +17451,19 @@
     "quote": "In the answer: “{quote}”",
     "unavailable": "This answer could not be checked before it was given.",
     "about": "This is what Bragnan understood of your request. It writes a draft, compares it with each point, and corrects what does not fit. You then see one answer, already checked. You chose this with “Check before answering”."
+  },
+  "acceptAll": {
+    "title": "Accept everything",
+    "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
+    "chip": "Everything accepted",
+    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+    "remove": "Ask me again",
+    "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
+    "shared": "Others write in this conversation: what is done there is accepted one by one.",
+    "still": "Everything is accepted in this conversation, but this is one of the few things Bragnan always asks you.",
+    "conversation": "In this whole conversation",
+    "usual": "Every new conversation starts with it, in chat apps and by email too. The message box shows it, and you can take it away for one conversation.",
+    "usualCare": "Bragnan will send, change and delete things without asking you first. It can be wrong, and what it reads can mislead it."
   },
   "dislike": {
     "label": "I do not like this answer",

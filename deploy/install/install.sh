@@ -364,6 +364,7 @@ drives|on|||Online storage|People connect their Google Drive, OneDrive, Dropbox 
 edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
 thoughts|on|||What Bragnan thinks|While a request works, people see what the model thinks at each step, when its provider gives it; it stays in the details of the answer
 self_check|on|||Checking before it answers|Bragnan goes over its answer point by point against what was asked, and corrects it before giving it
+accept_all|on|||Accept everything|In a conversation where the person turns it on, Bragnan stops asking before it acts, but for a few things such as paying
 advice|on|||Advice under an answer|When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox

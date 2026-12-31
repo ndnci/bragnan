@@ -61,7 +61,7 @@ export function Dislike({
       >
         <Icon name="dislike" color={theme.muted} size={20} />
       </Pressable>
-      <Sheet open={open} title={t("title")} close={tp("close")} onClose={close}>
+      <Sheet scrolls open={open} title={t("title")} close={tp("close")} onClose={close}>
         <Note>{t("intro")}</Note>
         <View style={styles.reasons}>
           {DISLIKES.map((d) => {

@@ -3813,6 +3813,7 @@
     "thinking": "Denken",
     "research": "Diepgaand onderzoek",
     "check": "Controleren voordat je antwoordt",
+    "accept": "Alles accepteren",
     "limits": "Budget en tijd",
     "noLimits": "Geen eigen limieten: die van de instantie gelden.",
     "change": "Wijzigen",
@@ -3823,6 +3824,7 @@
     "keep": "Bewaren voor de volgende",
     "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
     "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+    "keepAcceptHint": "Elk nieuw gesprek begint met alles geaccepteerd: Bragnan handelt zonder je eerst te vragen, totdat je dit wijzigt.",
     "keepNone": "Beginnen zonder optie",
     "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
     "kept": "Bewaard voor de volgende verzoeken"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Geïmporteerd van een andere assistent",
       "agent_import_archive_deleted": "Archief van een import verwijderd",
       "agent_import_undo": "Heeft weggehaald wat een import had gebracht",
+      "agent_accept_all": "Gewijzigd of alles wordt geaccepteerd in een gesprek",
       "backups_make": "Heeft een back-up van de eigen gegevens aangevraagd",
       "backups_delete": "Heeft een back-up van de eigen gegevens verwijderd",
       "backups_restore": "Is teruggegaan naar een back-up van de eigen gegevens",
@@ -15289,6 +15292,12 @@
         "about": "Beheerders openen een terminal van deze server bij Beheer, op een computer of een telefoon, om iets te repareren zonder Bragnan te verlaten. Iemand staat het één keer toe op de server zelf, daarna vraagt elke terminal om een code uit de authenticator-app van de gebruiker. De assistent van Bragnan heeft er nooit toegang toe.",
         "value_on": "Aan: beheerders van de server mogen er een openen",
         "value_off": "Uit: niemand kan er een openen"
+      },
+      "feature_accept_all": {
+        "name": "Alles accepteren",
+        "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+        "value_on": "Aan: elke persoon kan het in een gesprek inschakelen",
+        "value_off": "Uit: de assistent vraagt in elk gesprek, zoals gekozen in Autonomie"
       }
     },
     "amounts": {
@@ -17442,6 +17451,19 @@
     "quote": "In het antwoord: “{quote}”",
     "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven.",
     "about": "Dit is wat Bragnan heeft begrepen van je verzoek. Het schrijft een concept, vergelijkt het met elk punt en corrigeert wat niet past. Je ziet dan één antwoord, al gecontroleerd. Je hebt dit gekozen met “Controleren voordat je antwoordt”."
+  },
+  "acceptAll": {
+    "title": "Alles accepteren",
+    "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
+    "chip": "Alles geaccepteerd",
+    "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder je eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit je kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+    "remove": "Mij opnieuw vragen",
+    "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
+    "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",
+    "still": "Alles is geaccepteerd in dit gesprek, maar dit is een van de weinige dingen waarnaar Bragnan je altijd vraagt.",
+    "conversation": "In dit hele gesprek",
+    "usual": "Elk nieuw gesprek begint ermee, ook in chat-apps en via e-mail. Het berichtvak toont het, en je kunt het voor één gesprek weghalen.",
+    "usualCare": "Bragnan zal dingen verzenden, wijzigen en verwijderen zonder je eerst te vragen. Hij kan zich vergissen, en wat hij leest kan hem misleiden."
   },
   "dislike": {
     "label": "Ik vind dit antwoord niet leuk",

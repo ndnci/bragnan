@@ -1,5 +1,5 @@
 //! What a person gives every new request unless they choose otherwise for it (ADR-0269): how much it thinks, a deep
-//! research, a check of the answer, a budget and a time. The message boxes of the apps show it before the request is sent;
+//! research, a check of the answer, everything accepted, a budget and a time. The message boxes of the apps show it before the request is sent;
 //! a message written in a chat app or by email has no such box, so it is given here.
 
 use bragnan_core::access::Capability;
@@ -32,6 +32,10 @@ fn with(input: StartRun, usual: &Preferences, may_research: bool) -> StartRun {
         research: input.research || (usual.usual_research && may_research),
         thinking: input.thinking.or_else(|| Thinking::parse(&usual.usual_thinking)),
         self_check: input.self_check || usual.usual_check,
+        // A conversation that goes on is as they left it.
+        accept_all: input
+            .accept_all
+            .or((usual.usual_accept_all && input.conversation_id.is_none()).then_some(true)),
         budget_micros: input
             .budget_micros
             .or((usual.usual_budget_micros > 0).then_some(usual.usual_budget_micros)),
@@ -51,6 +55,7 @@ mod tests {
             usual_thinking: "deep".into(),
             usual_research: true,
             usual_check: true,
+            usual_accept_all: true,
             usual_budget_micros: 500_000,
             usual_minutes: 30,
             ..Preferences::default()
@@ -61,8 +66,15 @@ mod tests {
     fn a_request_is_given_what_they_usually_give() {
         let run = with(StartRun::default(), &usual(), true);
         assert!(run.research && run.self_check);
+        assert_eq!(run.accept_all, Some(true));
         assert_eq!(run.thinking, Some(Thinking::Deep));
         assert_eq!((run.budget_micros, run.time_limit_min), (Some(500_000), Some(30)));
+
+        let goes_on = StartRun {
+            conversation_id: Some(uuid::Uuid::nil()),
+            ..StartRun::default()
+        };
+        assert_eq!(with(goes_on, &usual(), true).accept_all, None);
 
         let none = with(StartRun::default(), &Preferences::default(), true);
         assert!(!none.research && !none.self_check && none.thinking.is_none());
@@ -92,6 +104,6 @@ mod tests {
             ..StartRun::default()
         };
         let run = with(input, &usual(), true);
-        assert!(!run.research && !run.self_check && run.thinking.is_none());
+        assert!(!run.research && !run.self_check && run.thinking.is_none() && run.accept_all.is_none());
     }
 }
