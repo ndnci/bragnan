@@ -59,7 +59,8 @@ pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js) runs withou
      out/result.json: {\"state\": {...} (kept for the next run, at most 16 KiB), \"end\": \"nothing\" | \
      \"notify\" | \"wake\", \"title\": \"...\", \"message\": \"...\", \"data\": {...}}. \"notify\" sends the \
      title and message to the person; \"wake\" gives you wake_prompt with the data, for what a program \
-     cannot do alone (judge, use memory, fill a form), at most max_wakes_per_day times a day. Without \
+     cannot do alone (judge, use memory, fill a form), at most max_wakes_per_day times a day (what it \
+     finds after that waits for the next day: leave room for what may really happen). Without \
      out/result.json nothing happens and the state is kept. Print what helps to follow a run. By default \
      (place sandbox) it is in a fresh sandbox, with the standard library only, for at most 60 seconds. With place \
      workshop it runs beside the person's workshop: the software installed there by workshop_install is on its path \
@@ -84,7 +85,7 @@ fn draft_props() -> Value {
         "summary": { "type": "string", "minLength": 1, "maxLength": 1000,
                      "description": "What the program does, in plain words, for the person to approve." },
         "wake_prompt": { "type": "string", "maxLength": 4000,
-                         "description": "What you are asked when the program ends with wake." },
+                         "description": "What you are asked when the program ends with wake. Woken, you can put the rest of the work off to a time with finish_later, when some hours are not right for it." },
         "max_wakes_per_day": { "type": "integer", "minimum": 0, "maximum": scripts::MAX_WAKES_PER_DAY },
         "permissions": {
             "type": "array", "maxItems": scripts::MAX_PERMISSIONS,

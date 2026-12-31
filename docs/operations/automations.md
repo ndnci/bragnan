@@ -93,6 +93,22 @@ sandbox, without a model ([ADR-0066](../architecture/adr/0066-automation-program
 - **Logs.** A program's runs count in the tick's line like every run; its output, state and data
   stay in the database, never in the logs.
 
+## Finishing later
+
+An automation that works at night can put the rest of its work off: it writes a message at two, and sends it at nine. Say it when you
+ask for the automation ("never before nine"), and your assistant does it by itself.
+
+- The same automation takes its work up again at that time, within 7 days, with the same permissions and the same budget. It never
+  creates another automation. The same work can be put off three times in a row, and five may wait at once.
+- What waits is in the history of the automation, with what is left to do, and in the calendar. **Start now** and **Cancel** are beside
+  it; in a terminal, `bragnan automations later NAME start` or `cancel`. Pausing the automation cancels it.
+- When a program finds something after its last wake of the day, or while the budget of the month is spent, what it found is kept, and
+  Bragnan works on it as soon as it can: the next day for the daily limit. You are told once a day. Approve a version
+  with a higher limit to have it at once. It is given up after 31 days.
+- **Retry** on a run that failed after its program woke Bragnan asks the same thing again; the program does not run a second time.
+
+([ADR-0282](../architecture/adr/0282-automations-finish-later.md))
+
 ## Only when something is new
 
 An automation that asks the assistant something can speak **only when something is new**: a switch under its request, or "only tell

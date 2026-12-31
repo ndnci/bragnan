@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "{n} e-mail(s) van {address} als ongelezen gemarkeerd.",
   "sorted_emails_of": "E-mails van {address} gesorteerd.",
   "no_email_was_moved": "Er is geen e-mail verplaatst.",
+  "put_the_rest_of_this_work_off_to": "De rest van dit werk uitgesteld tot {when}.",
   "looked_in_the_trash_of_files": "In de prullenbak van Bestanden gekeken.",
   "looked_in_the_folder": "In de map “{name}” gekeken.",
   "looked_in_files": "In Bestanden gekeken.",

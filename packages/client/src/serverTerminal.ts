@@ -110,12 +110,29 @@ export type TerminalEnd = (typeof ENDS)[number];
 export const endOf = (said: string): TerminalEnd =>
   (ENDS as readonly string[]).includes(said) ? (said as TerminalEnd) : "closed";
 
+/** How many digits the code of an authenticator app has. */
+export const DIGITS = 6;
+
+/** How long a code is good, in the unit people would say it in. */
+export const lasting = (minutes: number): { value: number; unit: "hour" | "minute" } =>
+  minutes >= 60 ? { value: Math.floor(minutes / 60), unit: "hour" } : { value: minutes, unit: "minute" };
+
+/** A text as one word of a command line. */
+const word = (text: string): string =>
+  /^[\w./-]+$/.test(text) ? text : `'${text.replaceAll("'", "'\\''")}'`;
+
+/**
+ * What is written in the terminal once a file is on the server: its path, ready to go in a command. Nothing for a path that a
+ * terminal would take for something else, such as one with a line break: a folder can be named by anybody.
+ */
+export const typedPath = (path: string): string | null =>
+  /[\p{Cc}\p{Cf}\u2028\u2029]/u.test(path) ? null : `${word(path)} `;
+
 /** The installer of this server as a command: from any folder, by who owns the install. */
 export function installerOf(
   status: { folder?: string | null; folder_of_root?: boolean | null } | null | undefined,
 ): string {
   if (!status?.folder) return "./install.sh"; // An older manager does not say where it is.
   const path = `${status.folder}/install.sh`;
-  const quoted = /^[\w./-]+$/.test(path) ? path : `'${path.replaceAll("'", "'\\''")}'`;
-  return status.folder_of_root ? `sudo ${quoted}` : quoted;
+  return status.folder_of_root ? `sudo ${word(path)}` : word(path);
 }

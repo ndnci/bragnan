@@ -271,7 +271,7 @@ export function More({
   );
 }
 
-function Tile({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+export function Tile({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
   const theme = useTheme();
   return (
     <Pressable

@@ -13,7 +13,9 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-use crate::native::{CORE, DATABASE_USER, Place, SERVER_USER, Unit, WEB_USER, override_file, target, units};
+use crate::native::{
+    CORE, DATABASE_USER, Place, SERVER_USER, Unit, WEB_USER, as_it_is, override_file, target, units,
+};
 
 const SYSTEMD: &str = "/etc/systemd/system";
 /// Compose, in the folder of a version: it renders `compose.yml` without a container engine.
@@ -602,7 +604,9 @@ impl Here {
                 None => return Err("run: nothing to run".into()),
             }
         }
-        c.arg("--").arg(format!("/usr/bin/{program}")).args(args);
+        c.arg("--")
+            .arg(format!("/usr/bin/{program}"))
+            .args(args.map(as_it_is));
         status(&mut c)
     }
 }

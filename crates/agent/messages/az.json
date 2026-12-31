@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "{address} ünvanının {n} e-poçtu oxunmamış kimi işarələndi.",
   "sorted_emails_of": "{address} ünvanının e-poçtları sıralandı.",
   "no_email_was_moved": "Heç bir e-poçt köçürülmədi.",
+  "put_the_rest_of_this_work_off_to": "Bu işin qalan hissəsi təxirə salındı: {when}.",
   "looked_in_the_trash_of_files": "Faylların zibil qutusuna baxıldı.",
   "looked_in_the_folder": "“{name}” qovluğuna baxıldı.",
   "looked_in_files": "Fayllara baxıldı.",

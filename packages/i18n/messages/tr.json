@@ -5380,6 +5380,10 @@
       "cost": "Maliyet",
       "retry": "Yeniden dene",
       "cancel": "İptal",
+      "startNow": "Şimdi başlat",
+      "putOff": "Zamanını bekliyor",
+      "putOffInfo": "Bragnan bu işi aynı izinlerle bu saatte yeniden ele alır. Şimdi başlatabilir veya iptal edebilirsiniz.",
+      "putOffFound": "Bulduğu şey o zamana kadar saklanır.",
       "causes": {
         "schedule": "Zamanlama",
         "catch_up": "Yakalama",
@@ -5387,7 +5391,8 @@
         "event": "Olay",
         "webhook": "Webhook",
         "manual": "Siz",
-        "retry": "Yeniden deneme"
+        "retry": "Yeniden deneme",
+        "later": "Önceki çalıştırma"
       },
       "statuses": {
         "queued": "Sırada",
@@ -5414,6 +5419,8 @@
         "result_invalid": "sonucu okunamadı",
         "state_too_large": "çok fazla veri tuttu (en fazla {$scriptStateKb} KB)",
         "wake_limit": "günlük uyandırma sınırına ulaşıldı",
+        "agent_busy": "Bragnan zaten meşguldü",
+        "kept_too_long": "çok uzun süre bekledi",
         "wake_not_allowed": "bu program Bragnan'ı uyandıramaz",
         "internet_off": "korumalı alanın internet erişimi yok",
         "no_sandbox": "bu örnekte kod korumalı alanı yok",
@@ -12755,7 +12762,8 @@
       "drive_added": "Çevrimiçi bir depolama bağladı",
       "drive_removed": "Çevrimiçi bir depolamanın bağlantısını kesti",
       "drive_shared": "Çevrimiçi bir depolamayı kimlerin kullanabileceğini değiştirdi",
-      "import_server_command": "Eski sunucuda bir komut çalıştırdı, içe aktarma için"
+      "import_server_command": "Eski sunucuda bir komut çalıştırdı, içe aktarma için",
+      "admin_terminal_file": "Sunucuya terminalinden bir dosya gönderdi"
     },
     "areas": {
       "admin": "yönetim",
@@ -13481,6 +13489,7 @@
       "create_automation": "Bir otomasyon oluştur",
       "read_automation": "Bir otomasyonu okuyun",
       "change_automation": "Bir otomasyonu değiştirin",
+      "finish_later": "Daha sonra bitir",
       "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
@@ -13668,6 +13677,7 @@
       "create_automation": "Bir zamanlamaya veya olaya göre yapılan işi ayarlar, siz onayladıktan sonra.",
       "read_automation": "Son çalıştırmalarıyla birlikte otomasyonlarınızdan birini okur, neden başarısız olduğunu veya nasıl daha iyi hale getirileceğini bulur.",
       "change_automation": "Onayınızdan sonra otomasyonlarınızdan birini değiştirir.",
+      "finish_later": "Bir otomasyonun işinin geri kalanını daha uygun bir zamana erteler.",
       "set_morning_brief": "Onayınızdan sonra sabah özetinizi kurar, değiştirir veya duraklatır.",
       "create_automation_script": "Bir otomasyon için küçük bir program yazar; çalıştırmadan önce siz onaylarsınız.",
       "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasanızda saklar.",
@@ -13855,6 +13865,7 @@
       "create_automation": "Siz olmadan gerçekleşen bir şey kurar: bir programa göre, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında, Bragnan'a belirli kelimeler yazdığınızda veya bağladığınız bir hizmette bir şey olduğunda. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
       "read_automation": "Otomasyonlarınızdan birini okur: ayarları, programı, son çalıştırmalarının nasıl bittiği, ne yanıtladıkları veya yazdırdıkları ve yanıtınızı bekleyen değişiklik. Hiçbir şeyi değiştirmez.",
       "change_automation": "Bir otomasyonun adını, isteğini, zamanını veya sözlerini değiştirir; yalnızca yeni olanı mı duyacağınızı, tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp yeniden açıp açmayacağını belirler. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz ve Bragnan'ın önerdiği bir değişikliği sizin adınıza asla kabul etmez.",
+      "finish_later": "Sabah gibi daha uygun bir zamanı beklemesi gereken bir otomasyon, işini o zaman {$putOffDays} gün içinde yeniden ele alır. Aynı izinleri ve aynı bütçeyi korur ve asla başka bir otomasyon oluşturmaz. Aynı iş üst üste {$putOffTimes} kez ertelenebilir. Bekleyen iş, otomasyonun geçmişinde yer alır; buradan şimdi başlatabilir veya iptal edebilirsiniz.",
       "set_morning_brief": "Sabah özetinizin saatini ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan'ın gelen kutusu), nelerden daha fazla istediğinizi ve tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp duraklatmayacağını ayarlar. Her kişi için bir tane vardır. Her değişikliği uygulanmadan önce onaylarsınız ve her özet modelinize bir istektir. Özetinizi veya geçmişini asla silmez: bunu kendi ekranında siz yaparsınız.",
       "create_automation_script": "Sizin için bir şeyi (örneğin bir fiyatı, stok durumunu veya yeni iş ilanlarını) izleyen ve bir zamanlamaya göre kendi kendine çalışan küçük bir program yazar. İzole bir ortamda çalışır ve yalnızca listelenen sitelere erişir. Yüklü yazılıma, kalıcı dosyalara veya bir dakikadan fazla süreye ihtiyaç duyduğunda atölyenizin yanında çalışır; atölyenizi okuyabilir ancak asla değiştiremez. Programı çalışmadan önce okur ve onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
@@ -15450,6 +15461,16 @@
         "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
         "value_on": "Açık: her kişi bunu bir konuşmada açabilir",
         "value_off": "Kapalı: asistan Özerklik'te seçildiği gibi her konuşmada sorar"
+      },
+      "server_terminal_code": {
+        "name": "Bir kodun geçerlilik süresi",
+        "about": "Kimlik doğrulayıcı uygulamanızın kodunu girdikten sonra, aynı tarayıcıdan veya aynı telefondan açtığınız terminaller bu süre boyunca başka bir kod istemez. Kimsenin yazmadığı için bir terminal kapandığında ve oturumu kapattıktan sonra kod daha erken yeniden istenir.",
+        "minutes": "Başka bir kod isteyin",
+        "minutes_0": "Her terminal için",
+        "minutes_15": "15 dakika sonra",
+        "minutes_60": "1 saat sonra",
+        "minutes_240": "4 saat sonra",
+        "minutes_480": "8 saat sonra"
       }
     },
     "amounts": {
@@ -15478,6 +15499,9 @@
     "home": {
       "title": "Ana ekran",
       "intro": "Buradaki herkesin başladığı şey. Herkes “Bragnan'ım, Profil” bölümünde farklı bir seçim yapabilir."
+    },
+    "terminal": {
+      "title": "Terminal kodu"
     }
   },
   "licenses": {
@@ -17545,6 +17569,7 @@
     "tryBrowser": "Bu tarayıcıda boş bir sayfa açar, başladığını ve sitelerin ondan ne gördüğünü görmek için.",
     "openStopped": "Durmadan önce bulduğu her şeyi okuyun ve geri kalanını istemek için oraya yazın.",
     "goPast": "Bir sonraki çalışmasından itibaren, bir sınırda durmak yerine kendi kendine devam eder. Daha pahalıya mal olabilir. Bütçeler yine de onu durdurur.",
+    "startPutOff": "Bu işi zamanını beklemeden bir dakika içinde başlatır.",
     "putInBrief": "Bir sonraki özetten itibaren bulduklarını söyler. Özetin gelmediği günlerde tek başlarına gelirler.",
     "keepApart": "Hiçbir şey değişmez ve Bragnan bunlar için bir daha önermez.",
     "pages": {
@@ -17568,7 +17593,8 @@
       "again": "Komutun orada çalıştırılıp çalıştırılmadığını sunucuya tekrar sorar.",
       "open": "Sunucuda bir oturum başlatır; bu oturumda Bragnan klasörünün sahibinin orada yapabildiği her şeyi yapabilirsiniz. Sunucunun her yöneticisine bildirilir.",
       "close": "Oturumu sonlandırır. İçinde hâlâ çalışan bir komut durdurulur.",
-      "ctrl": "Yalnızca bir sonraki tuş için basılı tutulur: bu tuş ve ardından C, çalışan komutu durdurur."
+      "ctrl": "Yalnızca bir sonraki tuş için basılı tutulur: bu tuş ve ardından C, çalışan komutu durdurur.",
+      "send": "Bu cihazdaki dosyaları sunucuya, terminalin bulunduğu klasöre koyar ve yollarını komut satırına yazar. Başka hiçbir dosya değiştirilmez. Dosyaları terminale sürükleyip bırakabilir veya içine bir resim yapıştırabilirsiniz."
     },
     "filesPaste": "Kestiğiniz veya kopyaladığınız şeyi buraya koyar. Kestiğiniz şey bulunduğu klasörden ayrılır; kopyaladığınız şey orada da kalır."
   },
@@ -18220,7 +18246,7 @@
     "waitLater": "Çok fazla yanlış kod. Daha sonra tekrar deneyin.",
     "tooMany": "Bu sunucuda zaten {$terminalsAtOnce} terminal açık. Önce birini kapatın.",
     "open": "Bir terminal aç",
-    "rules": "Yazı yazılmadan {$terminalIdleMinutes} dakika sonra, bu ekrandan ayrıldıktan {$terminalUnseenSeconds} saniye sonra ve en fazla {$terminalLongestHours} saat sonra kendiliğinden kapanır. Sunucunun her yöneticisine açıldığı bildirilir ve denetim günlüğü ne zaman ve kim tarafından açıldığını tutar, asla ne yazıldığını tutmaz.",
+    "rules": "{$terminalIdleMinutes} dakika boyunca yazı yazılmadığında, bu ekrandan ayrıldıktan {$terminalUnseenSeconds} saniye sonra ve en fazla {$terminalLongestHours} saat sonra kendiliğinden kapanır. Sunucunun her yöneticisine açıldığı bildirilir. Denetim günlüğü ne zaman ve kim tarafından açıldığını ve gönderilen dosyaları saklar, yazılanları asla saklamaz.",
     "screen": "Sunucunun terminali",
     "close": "Kapat",
     "larger": "Daha büyük",
@@ -18244,6 +18270,27 @@
       "too_long": "Terminal kendiliğinden kapandı: {$terminalLongestHours} saat açık kaldı.",
       "stopped": "Bu sunucunun yöneticisi durdu veya güncellendi ve terminali kapattı."
     },
-    "again": "Başka bir terminal açın"
+    "opening": "Terminal açılıyor…",
+    "enter": "Terminal açmak için Enter'a basın",
+    "trusted": "Kod gerekmez: son kod {time} boyunca hâlâ geçerli.",
+    "goodFor": "Ardından {time} boyunca geçerlidir.",
+    "files": {
+      "label": "Sunucuya gönderilen dosyalar",
+      "send": "Dosya gönder",
+      "drop": "Sunucuya, terminalin bulunduğu klasöre koymak için bırakın",
+      "sending": "{name} gönderiliyor",
+      "stop": "{name} gönderimini durdur",
+      "putAway": "{name} gizle",
+      "here": "Sunucuda: {path}",
+      "home": "Terminalin klasörüne yazamazsınız, bu yüzden ana klasörünüzde: {path}",
+      "apart": "Sunucunun geçici bir klasöründe: {path}",
+      "failed": "{name} gönderilmedi. {why}",
+      "tooLarge": "Bu Bragnan'ın kabul ettiğinden daha büyük. Sınırı bir yönetici Yönetim, Sınırlar ve saklama bölümünde belirler.",
+      "no_room": "Sunucuda bunun için yeterli boş alan yok.",
+      "no_folder": "Ne terminalin klasörüne ne de ana klasörünüze yazabilirsiniz.",
+      "cut": "Tam olarak ulaşmadı, bu yüzden hiçbir parçası tutulmadı. Tekrar deneyin.",
+      "where": "Fotoğraflar ve dosyalar terminalin bulunduğu klasöre gider ve yolları komut satırına yazılır. Başka hiçbir dosya değiştirilmez."
+    },
+    "press": "Terminal açmak için buraya basın"
   }
 }

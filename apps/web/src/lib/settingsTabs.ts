@@ -571,7 +571,7 @@ export const settingsTabs: SettingsTab[] = [
     offered: "server_terminal",
     needs: "server",
     icon: IconTerminal2,
-    search: ["serverTerminal"],
+    search: ["serverTerminal", "options.units.server_terminal_code"],
   },
   {
     id: "retention",

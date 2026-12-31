@@ -25,6 +25,7 @@ use zeroize::Zeroizing;
 
 use crate::install::{self, Install};
 use crate::job::{self, StartError};
+use crate::received::{Lost, Place};
 use crate::terminal::{self, End, Part, Terminal, Terminals, Why};
 use crate::usage::Usage;
 use crate::{Order, Status, Use};
@@ -56,6 +57,10 @@ pub fn router(m: Arc<Manager>) -> Router {
             post(typed).layer(DefaultBodyLimit::max(terminal::MOST_TYPED)),
         )
         .route("/v1/terminal/{id}/size", post(resize))
+        .route(
+            "/v1/terminal/{id}/files",
+            post(receive).layer(DefaultBodyLimit::disable()),
+        )
         .layer(axum::middleware::from_fn_with_state(m.clone(), with_token))
         .route("/healthz", get(|| async { StatusCode::OK }))
         .layer(DefaultBodyLimit::max(4096))
@@ -166,8 +171,23 @@ async fn log(State(m): State<Arc<Manager>>) -> Response {
 /// Which session asks: a terminal belongs to the one that opened it.
 pub const OWNER: &str = "x-bragnan-session";
 
-async fn about_terminals(State(m): State<Arc<Manager>>) -> Json<terminal::About> {
-    Json(m.terminals.about().await)
+#[derive(Deserialize)]
+struct Keep {
+    /// How many seconds a code is good for.
+    #[serde(default)]
+    keep: u64,
+}
+
+async fn about_terminals(
+    State(m): State<Arc<Manager>>,
+    Query(code): Query<Keep>,
+    headers: HeaderMap,
+) -> Json<terminal::About> {
+    let owner = headers
+        .get(OWNER)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or_default();
+    Json(m.terminals.about(owner, code.keep).await)
 }
 
 async fn open_terminal(State(m): State<Arc<Manager>>, Json(asked): Json<terminal::Open>) -> Response {
@@ -260,6 +280,43 @@ async fn resize(
     match terminal.resize(to.cols, to.rows).await {
         Ok(()) => StatusCode::NO_CONTENT.into_response(),
         Err(e) => problem(StatusCode::CONFLICT, &e),
+    }
+}
+
+#[derive(Deserialize)]
+struct Sent {
+    who: String,
+    name: String,
+    size: u64,
+    #[serde(default)]
+    place: Place,
+}
+
+async fn receive(
+    State(m): State<Arc<Manager>>,
+    Path(id): Path<Uuid>,
+    Query(file): Query<Sent>,
+    headers: HeaderMap,
+    body: axum::body::Body,
+) -> Response {
+    let terminal = match mine(&m, id, &headers) {
+        Ok(t) => t,
+        Err(no) => return no,
+    };
+    let what = (file.name.as_str(), file.size, file.place);
+    match m
+        .terminals
+        .receive(&terminal, &file.who, what, body.into_data_stream())
+        .await
+    {
+        Ok(got) => (StatusCode::CREATED, Json(got)).into_response(),
+        Err(lost) => {
+            let status = match lost {
+                Lost::Failed => StatusCode::INTERNAL_SERVER_ERROR,
+                _ => StatusCode::CONFLICT,
+            };
+            (status, Json(json!({ "lost": lost }))).into_response()
+        }
     }
 }
 

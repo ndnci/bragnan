@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "Markerat {n} e-postmeddelande(n) i {address} som oläst(a).",
   "sorted_emails_of": "Sorterat e-postmeddelanden i {address}.",
   "no_email_was_moved": "Inget e-postmeddelande flyttades.",
+  "put_the_rest_of_this_work_off_to": "Resten av arbetet skjuts upp till {when}.",
   "looked_in_the_trash_of_files": "Tittade i papperskorgen i Files.",
   "looked_in_the_folder": "Tittade i mappen ”{name}”.",
   "looked_in_files": "Tittade i Files.",

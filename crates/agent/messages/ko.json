@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "{address}의 이메일 {n}개를 읽지 않음으로 표시했습니다.",
   "sorted_emails_of": "{address}의 이메일을 정리했습니다.",
   "no_email_was_moved": "이동된 이메일이 없습니다.",
+  "put_the_rest_of_this_work_off_to": "이 작업의 나머지를 {when}(으)로 미뤘습니다.",
   "looked_in_the_trash_of_files": "파일의 휴지통을 살펴봤습니다.",
   "looked_in_the_folder": "“{name}” 폴더를 살펴봤습니다.",
   "looked_in_files": "파일을 살펴봤습니다.",

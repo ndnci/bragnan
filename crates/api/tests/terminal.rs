@@ -82,22 +82,40 @@ async fn stand_in_manager() -> (String, Heard, Uuid) {
             .to_owned()
     };
     let (opened, typed, sized, closed) = (heard.clone(), heard.clone(), heard.clone(), heard.clone());
+    let (asked, sent) = (heard.clone(), heard.clone());
     let app = Router::new()
         .route(
             "/v1/terminal",
-            get_route(|| async { Json(json!({ "can": "ready", "wait": 0, "folder": "/opt/bragnan" })) })
-                .post(move |Json(asked): Json<Value>| async move {
-                    let owner = asked["owner"].as_str().unwrap().to_owned();
-                    opened
-                        .lock()
-                        .unwrap()
-                        .push(("open".into(), owner, asked.to_string()));
-                    if asked["code"] == "123456" {
-                        (StatusCode::CREATED, Json(json!({ "id": id })))
-                    } else {
-                        (StatusCode::CONFLICT, Json(json!({ "why": "wrong_code" })))
-                    }
-                }),
+            get_route(move |h: HeaderMap, uri: http::Uri| async move {
+                // Good once it was given, for who gave it.
+                let given =
+                    asked.lock().unwrap().iter().any(|(way, who, what)| {
+                        way == "open" && *who == owner(&h) && what.contains("123456")
+                    });
+                let keep: u64 = uri
+                    .query()
+                    .unwrap()
+                    .strip_prefix("keep=")
+                    .unwrap()
+                    .parse()
+                    .unwrap();
+                let trusted = if given { keep } else { 0 };
+                Json(json!({ "can": "ready", "wait": 0, "trusted": trusted, "folder": "/opt/bragnan" }))
+            })
+            .post(move |Json(asked): Json<Value>| async move {
+                let owner = asked["owner"].as_str().unwrap().to_owned();
+                opened
+                    .lock()
+                    .unwrap()
+                    .push(("open".into(), owner, asked.to_string()));
+                if asked["code"] == "123456" {
+                    (StatusCode::CREATED, Json(json!({ "id": id })))
+                } else if asked["code"] == "" {
+                    (StatusCode::CONFLICT, Json(json!({ "why": "code_needed" })))
+                } else {
+                    (StatusCode::CONFLICT, Json(json!({ "why": "wrong_code" })))
+                }
+            }),
         )
         .route(
             "/v1/terminal/{id}",
@@ -124,6 +142,21 @@ async fn stand_in_manager() -> (String, Heard, Uuid) {
                     StatusCode::NO_CONTENT
                 },
             ),
+        )
+        .route(
+            "/v1/terminal/{id}/files",
+            post_route(move |h: HeaderMap, uri: http::Uri, text: String| async move {
+                let what = uri.query().unwrap().to_owned();
+                sent.lock()
+                    .unwrap()
+                    .push(("file".into(), owner(&h), format!("{what} {text}")));
+                if what.contains("full") {
+                    (StatusCode::CONFLICT, Json(json!({ "lost": "no_room" })))
+                } else {
+                    let got = json!({ "path": "/root/my notes.txt", "landed": "here" });
+                    (StatusCode::CREATED, Json(got))
+                }
+            }),
         )
         .route(
             "/v1/terminal/{id}/size",
@@ -205,17 +238,25 @@ async fn it_is_off_until_it_is_turned_on_and_says_what_is_missing() {
 async fn the_manager_decides_on_the_code_and_what_is_opened_is_told() {
     let (url, heard, id) = stand_in_manager().await;
     let (db, app, ada) = instance(Some(url), true).await;
-    let (_, v) = json_of(&app, req("GET", AT, &ada, Value::Null)).await;
+    let (_, v0) = json_of(&app, req("GET", AT, &ada, Value::Null)).await;
     assert_eq!(
-        (&v["state"], &v["folder"]),
+        (&v0["state"], &v0["folder"]),
         (&json!("ready"), &json!("/opt/bragnan"))
     );
 
     let (s, v) = json_of(&app, req("POST", AT, &ada, with("000000"))).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
     assert_eq!(v["fields"][0]["field"], "code");
+    assert_eq!((&v0["trusted"], &v0["code_minutes"]), (&json!(0), &json!(60)));
+    let none = json!({ "cols": 100, "rows": 30 });
+    let (s, v) = json_of(&app, req("POST", AT, &ada, none)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert_eq!(v["fields"][0]["code"], "required");
     let (s, v) = json_of(&app, req("POST", AT, &ada, with("123456"))).await;
     assert_eq!((s, &v["id"]), (StatusCode::CREATED, &json!(id)), "{v}");
+
+    let (_, v) = json_of(&app, req("GET", AT, &ada, Value::Null)).await;
+    assert_eq!(v["trusted"], 3600, "no other code for an hour: {v}");
 
     let one = format!("{AT}/{id}");
     let typed = json!({ "text": "ls -l\r" });
@@ -227,6 +268,28 @@ async fn the_manager_decides_on_the_code_and_what_is_opened_is_told() {
     let size = json!({ "cols": 80, "rows": 20 });
     let (s, _) = json_of(&app, req("POST", &format!("{one}/size"), &ada, size)).await;
     assert_eq!(s, StatusCode::NO_CONTENT);
+    let file = |name: &str| {
+        let mut r = req(
+            "POST",
+            &format!("{one}/files?name={name}&size=5&place=here"),
+            &ada,
+            Value::Null,
+        );
+        *r.body_mut() = Body::from("hello");
+        r
+    };
+    let (s, v) = json_of(&app, file("my%20notes.txt")).await;
+    assert_eq!(
+        (s, &v["path"]),
+        (StatusCode::CREATED, &json!("/root/my notes.txt")),
+        "{v}"
+    );
+    let (s, v) = json_of(&app, file("full.iso")).await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::CONFLICT, &json!("no_room")),
+        "{v}"
+    );
     let (s, _, shown) = call(&app, req("GET", &format!("{one}/shown"), &ada, Value::Null)).await;
     assert_eq!(s, StatusCode::OK);
     assert!(
@@ -239,8 +302,15 @@ async fn the_manager_decides_on_the_code_and_what_is_opened_is_told() {
 
     let heard = heard.lock().unwrap().clone();
     let ways: Vec<&str> = heard.iter().map(|(way, _, _)| way.as_str()).collect();
-    assert_eq!(ways, ["open", "open", "typed", "size", "close"]);
-    assert_eq!(heard[2].2, "ls -l\r");
+    assert_eq!(
+        ways,
+        ["open", "open", "open", "typed", "size", "file", "file", "close"]
+    );
+    assert_eq!(heard[3].2, "ls -l\r");
+    assert_eq!(
+        heard[5].2,
+        "who=ada%40example.test&name=my+notes.txt&size=5&place=here hello"
+    );
     let session: Uuid = sqlx::query_scalar("SELECT id FROM sessions")
         .fetch_one(db.system())
         .await
@@ -261,6 +331,7 @@ async fn the_manager_decides_on_the_code_and_what_is_opened_is_told() {
         [
             ("admin.terminal.open", "failure"),
             ("admin.terminal.open", "success"),
+            ("admin.terminal.file", "success"),
             ("admin.terminal.close", "success"),
         ]
     );

@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "{n} e-mail(s) de {address} marcado(s) como não lido(s).",
   "sorted_emails_of": "E-mails de {address} classificados.",
   "no_email_was_moved": "Nenhum e-mail foi movido.",
+  "put_the_rest_of_this_work_off_to": "O resto deste trabalho fica para mais tarde: {when}.",
   "looked_in_the_trash_of_files": "Lixeira de Ficheiros consultada.",
   "looked_in_the_folder": "Pasta “{name}” consultada.",
   "looked_in_files": "Ficheiros consultados.",

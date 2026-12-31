@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "წაუკითხავად მონიშნულია {address}-ის {n} ელფოსტა.",
   "sorted_emails_of": "დალაგებულია {address}-ის ელფოსტები.",
   "no_email_was_moved": "არცერთი ელფოსტა არ არის გადატანილი.",
+  "put_the_rest_of_this_work_off_to": "ამ სამუშაოს დარჩენილი ნაწილი გადაიდო: {when}.",
   "looked_in_the_trash_of_files": "Files-ის ნაგვის ურნა დათვალიერებულია.",
   "looked_in_the_folder": "საქაღალდე „{name}“ დათვალიერებულია.",
   "looked_in_files": "Files დათვალიერებულია.",

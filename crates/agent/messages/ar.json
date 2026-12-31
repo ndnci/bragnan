@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "تم وضع علامة كغير مقروء على {n} بريد إلكتروني خاص بـ {address}.",
   "sorted_emails_of": "تم فرز رسائل البريد الإلكتروني الخاصة بـ {address}.",
   "no_email_was_moved": "لم يتم نقل أي بريد إلكتروني.",
+  "put_the_rest_of_this_work_off_to": "تم تأجيل بقية هذا العمل إلى {when}.",
   "looked_in_the_trash_of_files": "تم البحث في سلة مهملات الملفات.",
   "looked_in_the_folder": "تم البحث في المجلد “{name}”.",
   "looked_in_files": "تم البحث في الملفات.",

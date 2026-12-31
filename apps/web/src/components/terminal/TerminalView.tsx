@@ -1,27 +1,26 @@
 "use client";
 
 import "@xterm/xterm/css/xterm.css";
-import { ActionIcon, Button, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, FileButton, Tooltip } from "@mantine/core";
 import {
   IconArrowDown,
   IconArrowLeft,
   IconArrowRight,
-  IconArrowsMaximize,
-  IconArrowsMinimize,
   IconArrowUp,
+  IconFileUpload,
   IconPower,
-  IconTerminal2,
 } from "@tabler/icons-react";
 import { FitAddon } from "@xterm/addon-fit";
 import { Terminal } from "@xterm/xterm";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { type DragEvent, useEffect, useRef, useState } from "react";
 import {
   bytesOf,
   endOf,
   keyOf,
   type TerminalEnd,
   type TerminalKey,
+  typedPath,
   Typing,
   withCtrl,
 } from "@bragnan/client/serverTerminal";
@@ -34,15 +33,8 @@ import { useSure } from "@/lib/useSure";
 import { Explained } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { Notice } from "../Notice";
-
-/** The same in light and dark, as programs choose their colours for a dark screen. */
-const COLOURS = {
-  background: "#10141b",
-  foreground: "#e6e9ef",
-  cursor: "#e6e9ef",
-  cursorAccent: "#10141b",
-  selectionBackground: "#3b4a66",
-};
+import { SentFiles, useSentFiles } from "./SentFiles";
+import { COLOURS, type Size, TerminalFrame } from "./TerminalFrame";
 
 const ARROWS = { up: IconArrowUp, down: IconArrowDown, left: IconArrowLeft, right: IconArrowRight };
 
@@ -53,27 +45,26 @@ const ARROWS = { up: IconArrowUp, down: IconArrowDown, left: IconArrowLeft, righ
 export function TerminalView({
   id,
   back,
-  fill,
+  size,
   onEnd,
 }: {
   id: string;
   /** It was open before this screen: what it showed is written again first. */
   back: boolean;
-  /** It takes the height there is. */
-  fill?: boolean;
+  size: Size;
   onEnd: (why: TerminalEnd) => void;
 }) {
   const t = useTranslations("serverTerminal");
   const tips = useTranslations("tips.serverTerminal");
   const sure = useSure();
   const phone = usePhone();
-  const box = useRef<HTMLElement>(null);
+  const { fill, full, onFull } = size;
   const surface = useRef<HTMLDivElement>(null);
   const term = useRef<Terminal | null>(null);
-  const [full, setFull] = useState(false);
   const [focused, setFocused] = useState(false);
   const [lost, setLost] = useState(false);
   const [ctrl, setCtrl] = useState(false);
+  const [dropping, setDropping] = useState(false);
   const held = useRef(false);
   // Escape is for the program that runs in it, not for the window around.
   useHoldsEscape(focused);
@@ -109,6 +100,11 @@ export function TerminalView({
       screen.textarea && isAndroid(navigator.userAgent)
         ? softKeyboard(screen.textarea, (text) => screen.input(text))
         : undefined;
+
+    // Pasted, as everywhere else, and not the control character that nearly nobody types: Ctrl+C and the others go to the program.
+    screen.attachCustomKeyEventHandler(
+      (e) => !(e.ctrlKey && !e.shiftKey && !e.altKey && !e.metaKey && e.key.toLowerCase() === "v"),
+    );
 
     // Closed while the connection was lost: nothing on the stream says so.
     const over = (e: unknown) => {
@@ -168,17 +164,19 @@ export function TerminalView({
   }, [id, back, fill]);
 
   const enlarge = (on: boolean) => {
-    const el = box.current;
-    if (!el?.showPopover) return;
-    if (on) {
-      el.setAttribute("popover", "manual");
-      el.showPopover();
-    } else {
-      el.hidePopover();
-      el.removeAttribute("popover");
-    }
-    setFull(on);
+    onFull(on);
     term.current?.focus();
+  };
+  const files = useSentFiles(id, (path) => {
+    const typed = typedPath(path);
+    if (typed) term.current?.paste(typed);
+    term.current?.focus();
+  });
+  const over = (e: DragEvent) => {
+    if (!e.dataTransfer.types.includes("Files")) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+    setDropping(true);
   };
   const press = (key: TerminalKey) => {
     const screen = term.current;
@@ -187,95 +185,120 @@ export function TerminalView({
   };
   const close = () =>
     void sure("serverTerminal", {}, () => {
-      if (full) enlarge(false);
       void closeServerTerminal(id).catch(() => {});
       onEnd("closed");
     });
 
+  const keys = (
+    <div role="group" aria-label={t("keys.label")} dir="ltr" className="flex flex-wrap gap-1.5">
+      <Explained info={tips("ctrl")}>
+        <Button
+          size="xs"
+          variant={ctrl ? "filled" : "default"}
+          aria-pressed={ctrl}
+          onClick={() => {
+            setCtrl(!ctrl);
+            term.current?.focus();
+          }}
+        >
+          {t("keys.ctrl")}
+        </Button>
+      </Explained>
+      {(["esc", "tab"] as const).map((key) => (
+        <Button key={key} size="xs" variant="default" onClick={() => press(key)}>
+          {t(`keys.${key}`)}
+        </Button>
+      ))}
+      {(["left", "up", "down", "right"] as const).map((key) => {
+        const Arrow = ARROWS[key];
+        return (
+          <Tooltip key={key} label={t(`keys.${key}`)}>
+            <ActionIcon size={30} variant="default" aria-label={t(`keys.${key}`)} onClick={() => press(key)}>
+              <Arrow size={16} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        );
+      })}
+    </div>
+  );
+
   return (
-    <figure
-      ref={box}
-      data-testid="server-terminal"
-      className={
-        full
-          ? "fixed inset-0 m-0 flex h-dvh max-h-none w-dvw max-w-none flex-col gap-2 border-0 bg-bg p-3 text-ink"
-          : `m-0 flex flex-col gap-2 ${fill ? "h-full min-h-[220px]" : ""}`
-      }
-    >
-      <figcaption className="flex items-center justify-end gap-2 text-sm">
-        {/* A widget says its name above. */}
-        {(!fill || full) && <IconTerminal2 size={16} className="shrink-0 text-muted" aria-hidden="true" />}
-        <span className={`min-w-0 flex-1 font-medium ${fill && !full ? "sr-only" : ""}`}>{t("screen")}</span>
-        <Tooltip label={t(full ? "smaller" : "larger")}>
-          <ActionIcon
-            variant="subtle"
-            aria-label={t(full ? "smaller" : "larger")}
-            onClick={() => enlarge(!full)}
-          >
-            {full ? (
-              <IconArrowsMinimize size={16} aria-hidden="true" />
-            ) : (
-              <IconArrowsMaximize size={16} aria-hidden="true" />
+    <TerminalFrame
+      size={{ ...size, onFull: enlarge }}
+      actions={
+        <>
+          <FileButton multiple onChange={(picked) => files.send(picked)}>
+            {(props) => (
+              <Explained info={tips("send")}>
+                <Button
+                  size="xs"
+                  variant="default"
+                  leftSection={<IconFileUpload size={14} aria-hidden="true" />}
+                  {...props}
+                >
+                  {t("files.send")}
+                </Button>
+              </Explained>
             )}
-          </ActionIcon>
-        </Tooltip>
-        <Explained info={tips("close")}>
-          <Button
-            size="xs"
-            variant="default"
-            leftSection={<IconPower size={14} aria-hidden="true" />}
-            onClick={close}
-          >
-            {t("close")}
-          </Button>
-        </Explained>
-      </figcaption>
-      <div
-        ref={surface}
-        dir="ltr"
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        className={`overflow-hidden rounded-xl border border-line p-2 ${full || fill ? "min-h-0 flex-1" : "h-[clamp(240px,calc(100dvh-420px),520px)]"}`}
-        style={{ background: COLOURS.background }}
-      />
-      {phone && (
-        <div role="group" aria-label={t("keys.label")} dir="ltr" className="flex flex-wrap gap-1.5">
-          <Explained info={tips("ctrl")}>
+          </FileButton>
+          <Explained info={tips("close")}>
             <Button
               size="xs"
-              variant={ctrl ? "filled" : "default"}
-              aria-pressed={ctrl}
-              onClick={() => {
-                setCtrl(!ctrl);
-                term.current?.focus();
-              }}
+              variant="default"
+              leftSection={<IconPower size={14} aria-hidden="true" />}
+              onClick={close}
             >
-              {t("keys.ctrl")}
+              {t("close")}
             </Button>
           </Explained>
-          {(["esc", "tab"] as const).map((key) => (
-            <Button key={key} size="xs" variant="default" onClick={() => press(key)}>
-              {t(`keys.${key}`)}
-            </Button>
-          ))}
-          {(["left", "up", "down", "right"] as const).map((key) => {
-            const Arrow = ARROWS[key];
-            return (
-              <Tooltip key={key} label={t(`keys.${key}`)}>
-                <ActionIcon
-                  size={30}
-                  variant="default"
-                  aria-label={t(`keys.${key}`)}
-                  onClick={() => press(key)}
-                >
-                  <Arrow size={16} aria-hidden="true" />
-                </ActionIcon>
-              </Tooltip>
-            );
-          })}
+        </>
+      }
+      below={
+        <>
+          {phone && keys}
+          <SentFiles files={files} />
+          {lost && <Notice role="alert">{t("notSent")}</Notice>}
+        </>
+      }
+    >
+      {(className) => (
+        <div
+          className={className}
+          style={{ background: COLOURS.background }}
+          onDragEnter={over}
+          onDragOver={over}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false);
+          }}
+          onDrop={(e) => {
+            setDropping(false);
+            // Never left to the browser, which would open the file in place of the app.
+            e.preventDefault();
+            if (e.dataTransfer.files.length) files.send(Array.from(e.dataTransfer.files));
+          }}
+          onPasteCapture={(e) => {
+            // Copied from a document, a text comes with its picture: the text is what a terminal wants.
+            if (!e.clipboardData.files.length || e.clipboardData.getData("text/plain")) return;
+            e.preventDefault();
+            e.stopPropagation();
+            files.send(Array.from(e.clipboardData.files), true);
+          }}
+        >
+          <div
+            ref={surface}
+            dir="ltr"
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            className="h-full"
+          />
+          {dropping && (
+            <div className="server-drop" aria-hidden="true">
+              <IconFileUpload size={28} />
+              {t("files.drop")}
+            </div>
+          )}
         </div>
       )}
-      {lost && <Notice role="alert">{t("notSent")}</Notice>}
-    </figure>
+    </TerminalFrame>
   );
 }

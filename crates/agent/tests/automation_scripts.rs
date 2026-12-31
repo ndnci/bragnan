@@ -285,3 +285,60 @@ async fn a_wake_runs_the_assistant_and_its_permission_has_limits() {
     );
     tx.rollback().await.unwrap();
 }
+
+#[tokio::test]
+async fn a_request_of_an_automation_puts_its_work_off_and_no_other_does() {
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let now = OffsetDateTime::now_utc();
+    let at = (now + time::Duration::hours(7))
+        .format(&time::format_description::well_known::Rfc3339)
+        .unwrap();
+    let call = format!(r#"[[tool:finish_later {{"at":"{at}","note":"Send letter.md to jobs.example"}}]]"#);
+    let (d, mut draft) = job_watch();
+    draft.wake_prompt = Some(format!("Apply, but never at night {call}"));
+    let mut tx = db.scoped(me).await.unwrap();
+    let (a, v) = scripts::create(&mut tx, &d, &draft, now, false).await.unwrap();
+    scripts::approve(&mut tx, me, a.id, v.id, now).await.unwrap();
+    automations::run_now(&mut tx, a.id, "manual", now).await.unwrap();
+    tx.commit().await.unwrap();
+    engine::execute(&db, &Waking(db.clone()), now).await.unwrap();
+    let runs_of = async || {
+        let mut tx = db.scoped(me).await.unwrap();
+        automations::runs(&mut tx, a.id, 5).await.unwrap()
+    };
+    let woken = runs_of().await.remove(0).run_id.expect("an agent run");
+    run(&db, me, woken).await;
+    assert_eq!(run_status(&db, woken).await, "succeeded");
+
+    // The same automation, later, with the note: no approval, no other automation.
+    let later = runs_of().await.remove(0);
+    assert_eq!(
+        (later.trigger.as_str(), later.status, later.note.as_deref()),
+        (
+            "later",
+            automations::RunStatus::Queued,
+            Some("Send letter.md to jobs.example")
+        )
+    );
+    let count = async |table: &str| -> i64 {
+        sqlx::query_scalar(sqlx::AssertSqlSafe(format!("SELECT count(*) FROM {table}")))
+            .fetch_one(db.system())
+            .await
+            .unwrap()
+    };
+    assert_eq!((count("automations").await, count("approvals").await), (1, 0));
+
+    // The person who asks is there: nothing is put off for them.
+    let mine = common::run_job(&db, me, &format!("Do it later {call}")).await;
+    run(&db, me, mine.run_id).await;
+    let failed: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM run_steps WHERE run_id = $1 AND tool = 'finish_later' AND status = 'failed'",
+    )
+    .bind(mine.run_id)
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!(failed, 1);
+    assert_eq!(count("automation_runs").await, 2);
+}

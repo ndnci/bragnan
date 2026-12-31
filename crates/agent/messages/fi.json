@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "Merkitty {n} sähköposti(a) tilistä {address} lukemattomaksi.",
   "sorted_emails_of": "Lajiteltu tilin {address} sähköpostit.",
   "no_email_was_moved": "Yhtään sähköpostia ei siirretty.",
+  "put_the_rest_of_this_work_off_to": "Loput tästä työstä lykättiin: {when}.",
   "looked_in_the_trash_of_files": "Katsottu Tiedostot-sovelluksen roskakoriin.",
   "looked_in_the_folder": "Katsottu kansioon ”{name}”.",
   "looked_in_files": "Katsottu Tiedostot-sovellukseen.",

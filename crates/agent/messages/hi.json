@@ -418,6 +418,7 @@
   "marked_email_s_of_as_unread": "{address} के {n} ईमेल अपठित चिह्नित किए गए।",
   "sorted_emails_of": "{address} के ईमेल क्रमबद्ध किए गए।",
   "no_email_was_moved": "कोई ईमेल नहीं ले जाया गया।",
+  "put_the_rest_of_this_work_off_to": "इस काम का बाकी हिस्सा {when} तक स्थगित किया गया।",
   "looked_in_the_trash_of_files": "फ़ाइल्स के ट्रैश में देखा गया।",
   "looked_in_the_folder": "फ़ोल्डर “{name}” में देखा गया।",
   "looked_in_files": "फ़ाइल्स में देखा गया।",
