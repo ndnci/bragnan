@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Linking, StyleSheet, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { passwordDue, saysNoPassword } from "@bragnan/client";
 import { ApiError, unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Actions, Button, Card, Field, Heading, Note, Notice } from "./kit";
@@ -80,7 +81,10 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
       void qc.invalidateQueries();
     } catch (e) {
       const wrong = e instanceof ApiError && e.fields.some((f) => f.field === "password");
-      setError(wrong ? tc("wrongPassword") : e instanceof ApiError && e.message ? e.message : tc("error"));
+      // The sign-in was recent when the card was read: its field comes with what is read now.
+      if (passwordDue(e)) await qc.invalidateQueries({ predicate: (q) => saysNoPassword(q.state.data) });
+      else
+        setError(wrong ? tc("wrongPassword") : e instanceof ApiError && e.message ? e.message : tc("error"));
     } finally {
       setBusy(null);
     }

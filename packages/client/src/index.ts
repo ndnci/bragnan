@@ -8,6 +8,7 @@ export * from "./instances";
 export * from "./pairing";
 export * from "./session";
 export * from "./sse";
+export * from "./recent";
 export * from "./role";
 export * from "./run";
 export * from "./markdown";
