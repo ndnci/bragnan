@@ -2785,7 +2785,9 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   // It changes elsewhere while something is being written here: what is written stays, and both changes are kept.
   await editor.getByLabel("Notes").fill("A window seat");
   const found = await page.request.get("/api/v1/tasks", { params: { place: "all", q: "Book the train" } });
-  const train = ((await found.json()) as { id: string; title: string }[]).find((x) => x.title === "Book the train")!;
+  const train = ((await found.json()) as { id: string; title: string }[]).find(
+    (x) => x.title === "Book the train",
+  )!;
   const elsewhere = await page.request.patch(`/api/v1/tasks/${train.id}`, {
     headers: { "x-csrf-token": await csrfToken() },
     data: { title: "Book the night train" },
