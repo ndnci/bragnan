@@ -1,4 +1,5 @@
-//! IMAP: sign in, find the special folders, search, read, keep drafts and mark messages read.
+//! IMAP: sign in, find the special folders, search, read, keep drafts, mark messages read and put them in
+//! another folder. Nothing here deletes a message for good.
 
 mod wire;
 
@@ -6,7 +7,9 @@ use std::pin::Pin;
 use std::task::{Context, Poll};
 
 use bragnan_core::error::Error;
-use imap_proto::{AttributeValue, MailboxDatum, MessageSection, NameAttribute, Response, SectionPath};
+use imap_proto::{
+    AttributeValue, Capability, MailboxDatum, MessageSection, NameAttribute, Response, SectionPath,
+};
 use time::OffsetDateTime;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::TcpStream;
@@ -74,12 +77,15 @@ async fn timed<T, E>(f: impl Future<Output = Result<T, E>>) -> Result<T, Error> 
     }
 }
 
-/// Where drafts and sent messages go on this server.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// The folders of a mailbox, and those the server keeps for a purpose.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Folders {
     pub all: Vec<String>,
     pub drafts: Option<String>,
     pub sent: Option<String>,
+    pub trash: Option<String>,
+    /// Where an archived message goes. Gmail has no such folder: a message out of the inbox stays in "All Mail".
+    pub archive: Option<String>,
 }
 
 pub struct Session {
@@ -309,11 +315,8 @@ impl Session {
 
     pub async fn folders(&mut self) -> Result<Folders, Error> {
         let frames = timed(self.inner.run(&Command::new("LIST").string("").string("*"))).await?;
-        let mut out = Folders {
-            all: Vec::new(),
-            drafts: None,
-            sent: None,
-        };
+        let mut out = Folders::default();
+        let mut everything = None;
         for r in parsed(&frames) {
             let Response::MailboxData(MailboxDatum::List(n)) = r else {
                 continue;
@@ -322,11 +325,16 @@ impl Session {
                 continue;
             }
             let name = n.name.into_owned();
-            if n.name_attributes.contains(&NameAttribute::Drafts) {
-                out.drafts = Some(name.clone());
-            }
-            if n.name_attributes.contains(&NameAttribute::Sent) {
-                out.sent = Some(name.clone());
+            for (purpose, folder) in [
+                (NameAttribute::Drafts, &mut out.drafts),
+                (NameAttribute::Sent, &mut out.sent),
+                (NameAttribute::Trash, &mut out.trash),
+                (NameAttribute::Archive, &mut out.archive),
+                (NameAttribute::All, &mut everything),
+            ] {
+                if n.name_attributes.contains(&purpose) {
+                    *folder = Some(name.clone());
+                }
             }
             out.all.push(name);
         }
@@ -346,6 +354,12 @@ impl Session {
         if out.sent.is_none() {
             out.sent = by_name(&["Sent", "Sent Items", "Sent Messages"]);
         }
+        if out.trash.is_none() {
+            out.trash = by_name(&["Trash", "Deleted Items", "Deleted Messages", "Deleted", "Bin"]);
+        }
+        if out.archive.is_none() {
+            out.archive = by_name(&["Archive", "Archives"]).or(everything);
+        }
         Ok(out)
     }
 
@@ -354,7 +368,7 @@ impl Session {
         if let Some(d) = self.folders().await?.drafts {
             return Ok(d);
         }
-        timed(self.inner.run(&Command::new("CREATE").string("Drafts"))).await?;
+        self.create("Drafts").await?;
         Ok("Drafts".into())
     }
 
@@ -382,15 +396,24 @@ impl Session {
         uids.sort_unstable_by_key(|u| std::cmp::Reverse(*u));
         uids.dedup();
         uids.truncate(limit);
+        self.headers(&folder, &uids).await
+    }
+
+    /// Those of `uids` that are in the folder, newest first, without marking them read.
+    pub async fn these(&mut self, folder: &str, uids: &[u32]) -> Result<Vec<Summary>, Error> {
+        self.examine(folder).await?;
+        self.headers(folder, uids).await
+    }
+
+    async fn headers(&mut self, folder: &str, uids: &[u32]) -> Result<Vec<Summary>, Error> {
         if uids.is_empty() {
             return Ok(Vec::new());
         }
-        let set = uids.iter().map(u32::to_string).collect::<Vec<_>>().join(",");
         let fetch = Command::new("UID FETCH")
-            .atom(&set)
+            .atom(&set(uids))
             .atom("(UID FLAGS RFC822.SIZE BODY.PEEK[HEADER.FIELDS (FROM TO CC SUBJECT DATE MESSAGE-ID)])");
         let frames = timed(self.inner.run(&fetch)).await?;
-        let mut out = summaries(&folder, &frames);
+        let mut out = summaries(folder, &frames);
         out.sort_by_key(|s| std::cmp::Reverse(s.uid));
         Ok(out)
     }
@@ -431,14 +454,68 @@ impl Session {
         timed(self.inner.run(&cmd)).await.map(drop)
     }
 
+    /// Opens a folder to change what is in it.
+    async fn select(&mut self, folder: &str) -> Result<(), Error> {
+        timed(self.inner.run(&Command::new("SELECT").string(folder)))
+            .await
+            .map(drop)
+            .map_err(|_| Error::field("folder", "unknown"))
+    }
+
     pub async fn mark_seen(&mut self, folder: &str, uid: u32) -> Result<(), Error> {
-        timed(self.inner.run(&Command::new("SELECT").string(folder))).await?;
-        let id = uid.to_string();
+        self.mark(folder, &[uid], true).await
+    }
+
+    /// Marks messages read, or unread.
+    pub async fn mark(&mut self, folder: &str, uids: &[u32], seen: bool) -> Result<(), Error> {
+        self.select(folder).await?;
         let cmd = Command::new("UID STORE")
-            .atom(&id)
-            .atom("+FLAGS.SILENT")
+            .atom(&set(uids))
+            .atom(if seen { "+FLAGS.SILENT" } else { "-FLAGS.SILENT" })
             .atom("(\\Seen)");
         timed(self.inner.run(&cmd)).await.map(drop)
+    }
+
+    /// Puts messages in another folder. A server without `MOVE` (RFC 6851) copies them, then takes these very
+    /// messages out of the first folder (`UIDPLUS`, RFC 4315). One with neither could only empty the folder of
+    /// everything any program marked as deleted there: it is refused, and nothing changes.
+    pub async fn put(&mut self, folder: &str, uids: &[u32], to: &str) -> Result<(), Error> {
+        let known = timed(self.inner.run(&Command::new("CAPABILITY"))).await?;
+        let can = |what: &str| {
+            parsed(&known).any(|r| match r {
+                Response::Capabilities(all) => all
+                    .iter()
+                    .any(|c| matches!(c, Capability::Atom(name) if name.eq_ignore_ascii_case(what))),
+                _ => false,
+            })
+        };
+        let (moves, one_by_one) = (can("MOVE"), can("UIDPLUS"));
+        if !moves && !one_by_one {
+            return Err(Error::field("folder", "cannot_move"));
+        }
+        self.select(folder).await?;
+        let set = set(uids);
+        if moves {
+            return timed(self.inner.run(&Command::new("UID MOVE").atom(&set).string(to)))
+                .await
+                .map(drop);
+        }
+        timed(self.inner.run(&Command::new("UID COPY").atom(&set).string(to))).await?;
+        let gone = Command::new("UID STORE")
+            .atom(&set)
+            .atom("+FLAGS.SILENT")
+            .atom("(\\Deleted)");
+        timed(self.inner.run(&gone)).await?;
+        timed(self.inner.run(&Command::new("UID EXPUNGE").atom(&set)))
+            .await
+            .map(drop)
+    }
+
+    /// Makes a folder.
+    pub async fn create(&mut self, folder: &str) -> Result<(), Error> {
+        timed(self.inner.run(&Command::new("CREATE").string(folder)))
+            .await
+            .map(drop)
     }
 
     /// Says goodbye (LOGOUT) and closes the connection.
@@ -453,6 +530,11 @@ pub async fn test(server: &Server, creds: &Credentials, settings: &Settings) -> 
     let folders = s.folders().await;
     s.logout().await;
     folders
+}
+
+/// A set of messages as IMAP writes it.
+fn set(uids: &[u32]) -> String {
+    uids.iter().map(u32::to_string).collect::<Vec<_>>().join(",")
 }
 
 /// The date a search starts from, `days` ago.

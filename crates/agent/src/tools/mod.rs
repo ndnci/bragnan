@@ -1382,6 +1382,8 @@ mod tests {
             ("Send an email to Bob about lunch on Thursday", mail::SEND),
             ("Write a draft reply to the email from my landlord", mail::DRAFT),
             ("Did I get an email from the bank this week?", mail::SEARCH),
+            ("Archive the emails of this newsletter", mail::TIDY),
+            ("Put these emails in the trash", mail::TIDY),
         ] {
             let offered = select(&r, request, "en", None, &VectorCache::default(), MAX_OFFERED).await;
             assert!(offered.contains(tool), "{request}: {offered:?}");

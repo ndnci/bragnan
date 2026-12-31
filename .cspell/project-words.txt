@@ -504,6 +504,7 @@ Mullvad
 multiarch
 multiget
 multistatus
+MUTF
 muxer
 mynotes
 mynotion
@@ -797,6 +798,7 @@ twips
 typeform
 tzdb
 uiautomator
+UIDPLUS
 Ulimits
 Umbriel
 Unconfigured
