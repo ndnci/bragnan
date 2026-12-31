@@ -196,9 +196,10 @@ export function TerminalView({
           : `m-0 flex flex-col gap-2 ${fill ? "h-full min-h-[220px]" : ""}`
       }
     >
-      <figcaption className="flex items-center gap-2 text-sm">
-        <IconTerminal2 size={16} className="shrink-0 text-muted" aria-hidden="true" />
-        <span className="min-w-0 flex-1 font-medium">{t("screen")}</span>
+      <figcaption className="flex items-center justify-end gap-2 text-sm">
+        {/* A widget says its name above. */}
+        {(!fill || full) && <IconTerminal2 size={16} className="shrink-0 text-muted" aria-hidden="true" />}
+        <span className={`min-w-0 flex-1 font-medium ${fill && !full ? "sr-only" : ""}`}>{t("screen")}</span>
         <Tooltip label={t(full ? "smaller" : "larger")}>
           <ActionIcon
             variant="subtle"

@@ -7,7 +7,7 @@ export const GAP = 12;
 /** Narrower than this, the widgets are one under the other, in the order they are read. */
 const WIDE = 760;
 /** The kinds that fill the height they are given: the others take what they need, up to it. */
-const FILLS: Record<string, number> = { app: Infinity, clock: 2, countdown: 3, timer: 3 };
+const FILLS: Record<string, number> = { app: Infinity, clock: 2, countdown: 3, timer: 3, terminal: 7 };
 
 /** The height of a widget where they are one under the other: an empty calendar does not take a whole screen.
  * The one that asks Bragnan sees to its own. */
