@@ -4852,9 +4852,9 @@
         "feature_request": "Funcionalidade pedida",
         "feature_settled": "O seu pedido de funcionalidade",
         "domain_failing": "Problema com um domínio",
+        "domain_former": "Endereço antigo ainda usado",
         "setting_request": "Configuração solicitada",
-        "setting_settled": "O seu pedido de configuração",
-        "domain_former": "Endereço antigo ainda usado"
+        "setting_settled": "O seu pedido de configuração"
       },
       "apps": {
         "request": "Aplicação ou competência pedida",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Verificou um domínio",
       "admin_domains_mail": "Escolheu um domínio para e-mail",
       "admin_domains_main": "Alterou o domínio principal",
+      "admin_domains_settled": "Marcou a mudança de domínio principal como concluída",
       "admin_domains_platform": "Serviu um domínio na plataforma de alojamento",
       "admin_domains_remove": "Removeu um domínio",
       "admin_models_choice": "Alterou quem pode escolher um modelo por mensagem",

@@ -4852,9 +4852,9 @@
         "feature_request": "リクエストされた機能",
         "feature_settled": "あなたの機能リクエスト",
         "domain_failing": "ドメインの問題",
+        "domain_former": "まだ使われている古いアドレス",
         "setting_request": "設定の要求",
-        "setting_settled": "設定の解決",
-        "domain_former": "まだ使われている古いアドレス"
+        "setting_settled": "設定の解決"
       },
       "apps": {
         "request": "リクエストされたアプリまたはスキル",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "ドメインを確認しました",
       "admin_domains_mail": "メール用のドメインを選択しました",
       "admin_domains_main": "メインドメインを変更しました",
+      "admin_domains_settled": "メインドメインの変更を完了としました",
       "admin_domains_platform": "ホスティングプラットフォームでドメインを提供しました",
       "admin_domains_remove": "ドメインを削除しました",
       "admin_models_choice": "メッセージごとにモデルを選択できる人を変更しました",

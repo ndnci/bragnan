@@ -4852,9 +4852,9 @@
         "feature_request": "Gewünschte Funktion",
         "feature_settled": "Deine Anfrage für eine Funktion",
         "domain_failing": "Problem mit einer Domain",
+        "domain_former": "Alte Adresse wird noch verwendet",
         "setting_request": "Einstellung angefragt",
-        "setting_settled": "Deine Anfrage für eine Einstellung",
-        "domain_former": "Alte Adresse wird noch verwendet"
+        "setting_settled": "Deine Anfrage für eine Einstellung"
       },
       "apps": {
         "request": "Gewünschte App oder Skill",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Hat eine Domain verifiziert",
       "admin_domains_mail": "Hat eine Domain für E-Mail gewählt",
       "admin_domains_main": "Hat die Hauptdomain geändert",
+      "admin_domains_settled": "Hat den Wechsel der Hauptdomain als abgeschlossen markiert",
       "admin_domains_platform": "Hat eine Domain auf der Hosting-Plattform bereitgestellt",
       "admin_domains_remove": "Hat eine Domain entfernt",
       "admin_models_choice": "Hat geändert, wer pro Nachricht ein Modell wählen darf",

@@ -4852,9 +4852,9 @@
         "feature_request": "요청된 기능",
         "feature_settled": "기능 요청",
         "domain_failing": "도메인 문제",
+        "domain_former": "아직 사용 중인 이전 주소",
         "setting_request": "설정 요청",
-        "setting_settled": "설정 요청 처리됨",
-        "domain_former": "아직 사용 중인 이전 주소"
+        "setting_settled": "설정 요청 처리됨"
       },
       "apps": {
         "request": "요청된 앱 또는 스킬",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "도메인을 확인했습니다",
       "admin_domains_mail": "이메일용 도메인을 선택했습니다",
       "admin_domains_main": "기본 도메인을 변경했습니다",
+      "admin_domains_settled": "기본 도메인 변경을 완료로 표시했습니다",
       "admin_domains_platform": "호스팅 플랫폼에서 도메인을 제공했습니다",
       "admin_domains_remove": "도메인을 제거했습니다",
       "admin_models_choice": "메시지별로 모델을 선택할 수 있는 사람을 변경했습니다",

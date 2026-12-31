@@ -4852,9 +4852,9 @@
         "feature_request": "Funktion forespurgt",
         "feature_settled": "Din forespørgsel om en funktion",
         "domain_failing": "Problem med et domæne",
+        "domain_former": "Gammel adresse bruges stadig",
         "setting_request": "Indstilling anmodet om",
-        "setting_settled": "Din anmodning om en indstilling",
-        "domain_former": "Gammel adresse bruges stadig"
+        "setting_settled": "Din anmodning om en indstilling"
       },
       "apps": {
         "request": "App eller færdighed forespurgt",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Bekræftede et domæne",
       "admin_domains_mail": "Valgte et domæne til e-mail",
       "admin_domains_main": "Ændrede hoveddomænet",
+      "admin_domains_settled": "Markerede skiftet af hoveddomæne som afsluttet",
       "admin_domains_platform": "Betjente et domæne på hostingplatformen",
       "admin_domains_remove": "Fjernede et domæne",
       "admin_models_choice": "Ændrede, hvem der må vælge en model pr. besked",

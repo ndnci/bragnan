@@ -4852,9 +4852,9 @@
         "feature_request": "İstənilən xüsusiyyət",
         "feature_settled": "Xüsusiyyət üçün sorğunuz",
         "domain_failing": "Domenlə bağlı problem",
+        "domain_former": "Köhnə ünvan hələ də istifadə olunur",
         "setting_request": "Parametr sorğusu",
-        "setting_settled": "Parametr üçün sorğunuz",
-        "domain_former": "Köhnə ünvan hələ də istifadə olunur"
+        "setting_settled": "Parametr üçün sorğunuz"
       },
       "apps": {
         "request": "İstənilən tətbiq və ya bacarıq",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Domeni təsdiqlədi",
       "admin_domains_mail": "E-poçt üçün domen seçdi",
       "admin_domains_main": "Əsas domeni dəyişdi",
+      "admin_domains_settled": "Əsas domen dəyişikliyini tamamlanmış kimi qeyd etdi",
       "admin_domains_platform": "Domeni hostinq platformasında yerləşdirdi",
       "admin_domains_remove": "Domeni sildi",
       "admin_models_choice": "Hər mesaj üçün modeli kimin seçə biləcəyini dəyişdi",

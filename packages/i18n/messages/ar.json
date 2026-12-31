@@ -4852,9 +4852,9 @@
         "feature_request": "ميزة مطلوبة",
         "feature_settled": "طلبك لميزة",
         "domain_failing": "مشكلة في نطاق",
+        "domain_former": "العنوان القديم لا يزال مستخدمًا",
         "setting_request": "طلب إعداد",
-        "setting_settled": "طلبك لإعداد",
-        "domain_former": "العنوان القديم لا يزال مستخدمًا"
+        "setting_settled": "طلبك لإعداد"
       },
       "apps": {
         "request": "تطبيق أو مهارة مطلوبة",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "التحقق من نطاق",
       "admin_domains_mail": "اختيار نطاق للبريد الإلكتروني",
       "admin_domains_main": "تغيير النطاق الرئيسي",
+      "admin_domains_settled": "تعليم تغيير النطاق الرئيسي كمكتمل",
       "admin_domains_platform": "خدمة نطاق على منصة الاستضافة",
       "admin_domains_remove": "إزالة نطاق",
       "admin_models_choice": "تغيير من يمكنه اختيار نموذج لكل رسالة",

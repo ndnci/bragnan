@@ -4852,9 +4852,9 @@
         "feature_request": "Запит функції",
         "feature_settled": "Ваш запит на функцію",
         "domain_failing": "Проблема з доменом",
+        "domain_former": "Стара адреса все ще використовується",
         "setting_request": "Запит налаштування",
-        "setting_settled": "Ваш запит налаштування",
-        "domain_former": "Стара адреса все ще використовується"
+        "setting_settled": "Ваш запит налаштування"
       },
       "apps": {
         "request": "Запит застосунку або навички",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Підтвердив домен",
       "admin_domains_mail": "Обрав домен для електронної пошти",
       "admin_domains_main": "Змінив основний домен",
+      "admin_domains_settled": "Позначив зміну основного домену як завершену",
       "admin_domains_platform": "Розмістив домен на хостинговій платформі",
       "admin_domains_remove": "Вилучив домен",
       "admin_models_choice": "Змінив, хто може обирати модель для кожного повідомлення",

@@ -32,3 +32,10 @@ condition = "AND"
 regexTarget = "match"
 paths = ['''^packages/wake/engine\.json$''']
 regexes = ['''tokens\.txt": "[0-9a-f]{64}''']
+
+[[allowlists]]
+description = "The minified terminal of the web app (xterm.js): names of its code that end in Key, and no value"
+condition = "AND"
+regexTarget = "match"
+paths = ['''^apps/web/public/terminal/xterm\.js$''']
+regexes = ['''(FourKeyMap|SequencerByKey)=t\.''']

@@ -4852,9 +4852,9 @@
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
         "domain_failing": "Probleem met een domein",
+        "domain_former": "Oud adres nog in gebruik",
         "setting_request": "Instelling gevraagd",
-        "setting_settled": "Jouw verzoek voor een instelling",
-        "domain_former": "Oud adres nog in gebruik"
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Een domein geverifieerd",
       "admin_domains_mail": "Een domein voor e-mail gekozen",
       "admin_domains_main": "Het hoofddomein gewijzigd",
+      "admin_domains_settled": "De wijziging van het hoofddomein als afgerond gemarkeerd",
       "admin_domains_platform": "Een domein op het hostingplatform geplaatst",
       "admin_domains_remove": "Een domein verwijderd",
       "admin_models_choice": "Gewijzigd wie per bericht een model mag kiezen",

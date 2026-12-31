@@ -4852,9 +4852,9 @@
         "feature_request": "功能请求",
         "feature_settled": "您的功能请求",
         "domain_failing": "域名问题",
+        "domain_former": "仍在使用的旧地址",
         "setting_request": "请求的设置",
-        "setting_settled": "您对设置的请求",
-        "domain_former": "仍在使用的旧地址"
+        "setting_settled": "您对设置的请求"
       },
       "apps": {
         "request": "请求的应用或技能",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "验证了一个域名",
       "admin_domains_mail": "为电子邮件选择了一个域名",
       "admin_domains_main": "更改了主域名",
+      "admin_domains_settled": "将主域名的更改标记为已完成",
       "admin_domains_platform": "在托管平台上提供域名服务",
       "admin_domains_remove": "移除了一个域名",
       "admin_models_choice": "更改了谁可以为每条消息选择模型",

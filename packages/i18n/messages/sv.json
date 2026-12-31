@@ -4852,9 +4852,9 @@
         "feature_request": "Funktion efterfrågad",
         "feature_settled": "Din förfrågan om en funktion",
         "domain_failing": "Problem med en domän",
+        "domain_former": "Gammal adress används fortfarande",
         "setting_request": "Inställning efterfrågad",
-        "setting_settled": "Din förfrågan om en inställning",
-        "domain_former": "Gammal adress används fortfarande"
+        "setting_settled": "Din förfrågan om en inställning"
       },
       "apps": {
         "request": "App eller färdighet efterfrågad",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Verifierade en domän",
       "admin_domains_mail": "Valde en domän för e-post",
       "admin_domains_main": "Ändrade huvuddomenen",
+      "admin_domains_settled": "Markerade bytet av huvuddomän som klart",
       "admin_domains_platform": "Betjänade en domän på hostingplattformen",
       "admin_domains_remove": "Tog bort en domän",
       "admin_models_choice": "Ändrade vem som kan välja en modell per meddelande",

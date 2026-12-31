@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "A vérifié un domaine",
       "admin_domains_mail": "A choisi un domaine pour les e-mails",
       "admin_domains_main": "A changé le domaine principal",
+      "admin_domains_settled": "A marqué le changement de domaine principal comme terminé",
       "admin_domains_platform": "A servi un domaine sur la plateforme d’hébergement",
       "admin_domains_remove": "A retiré un domaine",
       "admin_models_choice": "A changé qui peut choisir un modèle par message",

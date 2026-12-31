@@ -4852,9 +4852,9 @@
         "feature_request": "Ominaisuutta pyydetty",
         "feature_settled": "Pyyntösi ominaisuudesta",
         "domain_failing": "Ongelma verkkotunnuksen kanssa",
+        "domain_former": "Vanha osoite yhä käytössä",
         "setting_request": "Asetuksen pyyntö",
-        "setting_settled": "Pyyntösi asetuksesta",
-        "domain_former": "Vanha osoite yhä käytössä"
+        "setting_settled": "Pyyntösi asetuksesta"
       },
       "apps": {
         "request": "Sovellusta tai taitoa pyydetty",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Vahvisti verkkotunnuksen",
       "admin_domains_mail": "Valitsi verkkotunnuksen sähköpostille",
       "admin_domains_main": "Muutti pääverkkotunnusta",
+      "admin_domains_settled": "Merkitsi pääverkkotunnuksen vaihdon valmiiksi",
       "admin_domains_platform": "Palveli verkkotunnusta hosting-alustalla",
       "admin_domains_remove": "Poisti verkkotunnuksen",
       "admin_models_choice": "Muutti kuka voi valita mallin viestiä kohden",

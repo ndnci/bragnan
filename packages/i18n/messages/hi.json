@@ -4852,9 +4852,9 @@
         "feature_request": "सुविधा का अनुरोध किया गया",
         "feature_settled": "सुविधा के लिए आपका अनुरोध",
         "domain_failing": "डोमेन में समस्या",
+        "domain_former": "पुराना पता अभी भी उपयोग हो रहा है",
         "setting_request": "सेटिंग का अनुरोध किया गया",
-        "setting_settled": "सेटिंग के लिए आपका अनुरोध",
-        "domain_former": "पुराना पता अभी भी उपयोग हो रहा है"
+        "setting_settled": "सेटिंग के लिए आपका अनुरोध"
       },
       "apps": {
         "request": "ऐप या कौशल का अनुरोध किया गया",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "एक डोमेन सत्यापित किया",
       "admin_domains_mail": "ईमेल के लिए एक डोमेन चुना",
       "admin_domains_main": "मुख्य डोमेन बदला",
+      "admin_domains_settled": "मुख्य डोमेन के बदलाव को पूरा हुआ चिह्नित किया",
       "admin_domains_platform": "होस्टिंग प्लेटफ़ॉर्म पर एक डोमेन परोसा",
       "admin_domains_remove": "एक डोमेन हटाया",
       "admin_models_choice": "बदला कि प्रति संदेश मॉडल कौन चुन सकता है",

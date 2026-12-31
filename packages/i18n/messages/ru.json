@@ -4852,9 +4852,9 @@
         "feature_request": "Запрос функции",
         "feature_settled": "Ваш запрос функции",
         "domain_failing": "Проблема с доменом",
+        "domain_former": "Старый адрес всё ещё используется",
         "setting_request": "Запрошенная настройка",
-        "setting_settled": "Ваш запрос настройки",
-        "domain_former": "Старый адрес всё ещё используется"
+        "setting_settled": "Ваш запрос настройки"
       },
       "apps": {
         "request": "Запрос приложения или навыка",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Подтвердил домен",
       "admin_domains_mail": "Выбрал домен для почты",
       "admin_domains_main": "Изменил основной домен",
+      "admin_domains_settled": "Отметил смену основного домена как завершённую",
       "admin_domains_platform": "Обслужил домен на хостинг-платформе",
       "admin_domains_remove": "Удалил домен",
       "admin_models_choice": "Изменил, кто может выбирать модель для каждого сообщения",

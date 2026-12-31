@@ -4852,9 +4852,9 @@
         "feature_request": "Özellik talebi",
         "feature_settled": "Özellik talebiniz",
         "domain_failing": "Alan adı sorunu",
+        "domain_former": "Eski adres hâlâ kullanılıyor",
         "setting_request": "Ayar istendi",
-        "setting_settled": "Ayar talebiniz",
-        "domain_former": "Eski adres hâlâ kullanılıyor"
+        "setting_settled": "Ayar talebiniz"
       },
       "apps": {
         "request": "Uygulama veya beceri talebi",
@@ -12466,6 +12466,7 @@
       "admin_domains_verify": "Bir alan adını doğruladı",
       "admin_domains_mail": "E-posta için bir alan adı seçti",
       "admin_domains_main": "Ana alan adını değiştirdi",
+      "admin_domains_settled": "Ana alan adı değişikliğini tamamlandı olarak işaretledi",
       "admin_domains_platform": "Bir alan adını barındırma platformunda hizmete sundu",
       "admin_domains_remove": "Bir alan adını kaldırdı",
       "admin_models_choice": "Mesaj başına model seçebilecek kişileri değiştirdi",
