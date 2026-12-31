@@ -5353,6 +5353,10 @@
       "cost": "Costo",
       "retry": "Riprova",
       "cancel": "Annulla",
+      "startNow": "Avvia ora",
+      "putOff": "In attesa del suo momento",
+      "putOffInfo": "Bragnan riprende questo lavoro a questo orario, con gli stessi permessi. Puoi avviarlo ora o annullarlo.",
+      "putOffFound": "Ciò che ha trovato viene conservato fino ad allora.",
       "causes": {
         "schedule": "Orario",
         "catch_up": "Recupero",
@@ -5360,7 +5364,8 @@
         "event": "Evento",
         "webhook": "Webhook",
         "manual": "Tu",
-        "retry": "Nuovo tentativo"
+        "retry": "Nuovo tentativo",
+        "later": "Esecuzione precedente"
       },
       "statuses": {
         "queued": "In coda",
@@ -5387,6 +5392,8 @@
         "result_invalid": "il suo risultato non è leggibile",
         "state_too_large": "ha tenuto troppi dati (al massimo {$scriptStateKb} KB)",
         "wake_limit": "limite giornaliero di risvegli raggiunto",
+        "agent_busy": "Bragnan era già occupato",
+        "kept_too_long": "ha atteso troppo a lungo",
         "wake_not_allowed": "questo programma non può svegliare Bragnan",
         "internet_off": "la sandbox non ha accesso a internet",
         "no_sandbox": "nessuna sandbox di codice su questa istanza",
@@ -12715,7 +12722,8 @@
       "drive_added": "Ha connesso un archivio online",
       "drive_removed": "Ha disconnesso un archivio online",
       "drive_shared": "Ha modificato chi può usare un archivio online",
-      "import_server_command": "Ha eseguito un comando sul vecchio server per un'importazione"
+      "import_server_command": "Ha eseguito un comando sul vecchio server per un'importazione",
+      "admin_terminal_file": "Ha inviato un file al server dal suo terminale"
     },
     "areas": {
       "admin": "l’amministrazione",
@@ -13441,6 +13449,7 @@
       "create_automation": "Creare un’automazione",
       "read_automation": "Leggi un'automazione",
       "change_automation": "Modifica un'automazione",
+      "finish_later": "Termina più tardi",
       "set_morning_brief": "Imposta il riepilogo mattutino",
       "create_automation_script": "Scrivere un programma di automazione",
       "create_credential": "Salvare un nuovo accesso",
@@ -13626,6 +13635,7 @@
       "create_automation": "Prepara un lavoro a orari fissi o su un evento, dopo la tua approvazione.",
       "read_automation": "Legge una delle tue automazioni con le sue ultime esecuzioni, per scoprire perché fallisce o come migliorarla.",
       "change_automation": "Modifica una delle tue automazioni, dopo che l'hai approvata.",
+      "finish_later": "Rimanda il resto del lavoro di un'automazione a un momento migliore.",
       "set_morning_brief": "Configura, modifica o mette in pausa il tuo riepilogo mattutino, dopo che lo approvi.",
       "create_automation_script": "Scrive un piccolo programma per un’automazione; lo approvi prima tu.",
       "create_credential": "Crea una password robusta per un nuovo account e la mette nella cassaforte.",
@@ -13811,6 +13821,7 @@
       "create_automation": "Imposta qualcosa che accade senza di te: secondo una pianificazione, una volta a una data, quando un'attività viene creata, completata o assegnata, quando scrivi certe parole a Bragnan, o quando accade qualcosa in un servizio che hai collegato. Può quindi chiedere qualcosa a Bragnan, aggiungere un'attività o avvisarti. Approvi ogni automazione prima che inizi.",
       "read_automation": "Legge una delle tue automazioni: le sue impostazioni, il suo programma, come sono terminate le sue ultime esecuzioni, cosa hanno risposto o stampato, e la modifica che attende la tua risposta. Non modifica nulla.",
       "change_automation": "Cambia il nome, la richiesta, l'orario o le parole di un'automazione, se ti avvisa solo di ciò che è nuovo, se va oltre i limiti di una richiesta, oppure la mette in pausa e la riattiva. Vedi com'era e come diventa, e approvi ogni modifica prima che venga fatta. Non approva mai un programma e non accetta mai per te una modifica che Bragnan propone.",
+      "finish_later": "Un'automazione che deve attendere un momento migliore, come la mattina, riprende il suo lavoro allora, entro {$putOffDays} giorni. Mantiene gli stessi permessi e lo stesso budget e non crea mai un'altra automazione. Lo stesso lavoro può essere rimandato {$putOffTimes} volte di seguito. Ciò che attende si trova nella cronologia dell'automazione, dove puoi avviarlo ora o annullarlo.",
       "set_morning_brief": "Imposta l'orario e i giorni del tuo riepilogo del mattino, cosa guarda (calendario, attività, promemoria, email, la casella di posta di Bragnan), cosa vuoi in più e se va oltre i limiti di una richiesta, oppure lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
       "create_automation_script": "Scrive un piccolo programma che tiene d'occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e si esegue da solo secondo una pianificazione. Viene eseguito in isolamento e raggiunge solo i siti elencati. Quando ha bisogno di software installato, di file che restano o di più di un minuto, viene eseguito accanto alla tua officina, che può leggere e mai modificare. Leggi il programma e lo approvi prima che venga eseguito.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
@@ -15405,6 +15416,16 @@
         "value_on": "Attivo: ogni persona può attivarlo in una conversazione",
         "value_off": "Disattivo: l'assistente chiede in ogni conversazione, come scelto in Autonomia"
       },
+      "server_terminal_code": {
+        "name": "Per quanto tempo un codice è valido",
+        "about": "Dopo il codice della tua app di autenticazione, i terminali che apri dallo stesso browser o dallo stesso telefono non ne chiedono un altro durante questo tempo. Un codice viene richiesto di nuovo prima del tempo quando un terminale si è chiuso perché nessuno ha digitato nulla, e dopo che esci.",
+        "minutes": "Chiedi un altro codice",
+        "minutes_0": "Per ogni terminale",
+        "minutes_15": "Dopo 15 minuti",
+        "minutes_60": "Dopo 1 ora",
+        "minutes_240": "Dopo 4 ore",
+        "minutes_480": "Dopo 8 ore"
+      },
       "dictation": {
         "name": "Dettatura per tutti",
         "about": "Cosa trascrive ciò che le persone dicono quando dettano o inviano un messaggio vocale, a meno che non abbiano scelto altro in Il mio Bragnan, Voce.",
@@ -15442,6 +15463,9 @@
     "home": {
       "title": "Schermata iniziale",
       "intro": "Ciò con cui tutti qui iniziano. Ogni persona può scegliere diversamente in Il mio Bragnan, Profilo."
+    },
+    "terminal": {
+      "title": "Codice del terminale"
     }
   },
   "licenses": {
@@ -17508,6 +17532,7 @@
     "tryBrowser": "Apre una pagina vuota in questo browser, per vedere che si avvia e cosa i siti vedono di esso.",
     "openStopped": "Leggi tutto ciò che ha trovato prima di fermarsi e scrivi lì per chiedere il resto.",
     "goPast": "Dalla sua prossima esecuzione, prosegue da solo a un limite invece di fermarsi lì. Può costare di più. I budget lo fermano comunque.",
+    "startPutOff": "Avvia questo lavoro entro un minuto, senza attendere il suo momento.",
     "putInBrief": "Dal prossimo brief, dice cosa trovano. Nei giorni in cui il brief non arriva, arrivano da sole.",
     "keepApart": "Non cambia nulla e Bragnan non lo propone più per queste.",
     "pages": {
@@ -17531,7 +17556,8 @@
       "again": "Chiede di nuovo al server se il comando è stato eseguito lì.",
       "open": "Avvia una sessione sul server, con tutto ciò che il proprietario della cartella Bragnan può fare lì. Ogni amministratore del server viene informato.",
       "close": "Termina la sessione. Un comando ancora in esecuzione al suo interno viene interrotto.",
-      "ctrl": "Da tenere premuto solo per il tasto successivo: questo, poi C, interrompe il comando in esecuzione."
+      "ctrl": "Da tenere premuto solo per il tasto successivo: questo, poi C, interrompe il comando in esecuzione.",
+      "send": "Mette i file di questo dispositivo sul server, nella cartella in cui si trova il terminale, e ne scrive il percorso sulla riga di comando. Nessun altro file viene sostituito. Puoi anche trascinare file sul terminale o incollarci un'immagine."
     }
   },
   "asGoal": {
@@ -18182,7 +18208,7 @@
     "waitLater": "Troppi codici errati. Riprova più tardi.",
     "tooMany": "{$terminalsAtOnce} terminali sono già aperti su questo server. Chiudine prima uno.",
     "open": "Apri un terminale",
-    "rules": "Si chiude da solo dopo {$terminalIdleMinutes} minuti senza digitare, {$terminalUnseenSeconds} secondi dopo che lasci questa schermata e dopo al massimo {$terminalLongestHours} ore. Ogni amministratore del server viene avvisato che è stato aperto, e il registro di controllo conserva quando e da chi, mai cosa è stato digitato.",
+    "rules": "Si chiude da solo dopo {$terminalIdleMinutes} minuti senza digitare, {$terminalUnseenSeconds} secondi dopo che hai lasciato questa schermata e dopo al massimo {$terminalLongestHours} ore. Ogni amministratore del server viene informato che è stato aperto. Il registro di controllo conserva quando e da chi è stato aperto, e i file che sono stati inviati, mai ciò che è stato digitato.",
     "screen": "Terminale del server",
     "close": "Chiudi",
     "larger": "Più grande",
@@ -18206,6 +18232,27 @@
       "too_long": "Il terminale si è chiuso da solo: è rimasto aperto per {$terminalLongestHours} ore.",
       "stopped": "Il manager di questo server si è fermato o è stato aggiornato, e ha chiuso il terminale."
     },
-    "again": "Apri un altro terminale"
+    "opening": "Apertura del terminale…",
+    "enter": "Premi Invio per aprire un terminale",
+    "trusted": "Non serve un codice: l'ultimo è ancora valido per {time}.",
+    "goodFor": "Poi è valido per {time}.",
+    "files": {
+      "label": "File inviati al server",
+      "send": "Invia un file",
+      "drop": "Rilascialo per metterlo sul server, nella cartella in cui si trova il terminale",
+      "sending": "Invio di {name}",
+      "stop": "Interrompi l'invio di {name}",
+      "putAway": "Nascondi {name}",
+      "here": "Sul server: {path}",
+      "home": "Non puoi scrivere nella cartella del terminale, quindi si trova nella tua cartella home: {path}",
+      "apart": "In una cartella temporanea del server: {path}",
+      "failed": "{name} non è stato inviato. {why}",
+      "tooLarge": "È più grande di quanto questo Bragnan accetti. Un amministratore imposta il limite in Amministrazione, Limiti e conservazione.",
+      "no_room": "Il server non ha abbastanza spazio libero per questo.",
+      "no_folder": "Non puoi scrivere nella cartella del terminale, né nella tua cartella home.",
+      "cut": "Non è arrivato integro, quindi non ne è stato conservato nulla. Riprova.",
+      "where": "Le foto e i file vanno nella cartella in cui si trova il terminale, e il loro percorso viene scritto sulla riga di comando. Nessun altro file viene sostituito."
+    },
+    "press": "Premi qui per aprire un terminale"
   }
 }

@@ -5353,6 +5353,10 @@
       "cost": "Kosten",
       "retry": "Opnieuw proberen",
       "cancel": "Annuleren",
+      "startNow": "Nu starten",
+      "putOff": "Wacht op het juiste moment",
+      "putOffInfo": "Bragnan pakt dit werk op dit tijdstip weer op, met dezelfde rechten. Je kunt het nu starten of annuleren.",
+      "putOffFound": "Wat ze heeft gevonden, wordt tot dan bewaard.",
       "causes": {
         "schedule": "Schema",
         "catch_up": "Inhalen",
@@ -5360,7 +5364,8 @@
         "event": "Gebeurtenis",
         "webhook": "Webhook",
         "manual": "Jij",
-        "retry": "Opnieuw proberen"
+        "retry": "Opnieuw proberen",
+        "later": "Eerdere uitvoering"
       },
       "statuses": {
         "queued": "In wachtrij",
@@ -5387,6 +5392,8 @@
         "result_invalid": "het resultaat kon niet worden gelezen",
         "state_too_large": "het bewaarde te veel gegevens (maximaal {$scriptStateKb} KB)",
         "wake_limit": "dagelijkse limiet van wekkingen bereikt",
+        "agent_busy": "Bragnan was al bezig",
+        "kept_too_long": "het heeft te lang gewacht",
         "wake_not_allowed": "dit programma mag Bragnan niet wekken",
         "internet_off": "de sandbox heeft geen internettoegang",
         "no_sandbox": "geen code-sandbox op deze instantie",
@@ -12715,7 +12722,8 @@
       "drive_added": "Een online opslag aangesloten",
       "drive_removed": "Een online opslag losgekoppeld",
       "drive_shared": "Gewijzigd wie een online opslag mag gebruiken",
-      "import_server_command": "Voerde een opdracht uit op de oude server, voor een import"
+      "import_server_command": "Voerde een opdracht uit op de oude server, voor een import",
+      "admin_terminal_file": "Een bestand vanaf de terminal naar de server verzonden"
     },
     "areas": {
       "admin": "administratie",
@@ -13441,6 +13449,7 @@
       "create_automation": "Maak een automatisering",
       "read_automation": "Een automatisering lezen",
       "change_automation": "Een automatisering wijzigen",
+      "finish_later": "Later afmaken",
       "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
@@ -13626,6 +13635,7 @@
       "create_automation": "Stelt werk in dat op een schema of bij een gebeurtenis wordt uitgevoerd, nadat je het goedkeurt.",
       "read_automation": "Leest een van je automatiseringen met zijn laatste uitvoeringen, om te ontdekken waarom hij faalt of hoe hij beter kan.",
       "change_automation": "Wijzigt een van je automatiseringen, nadat je hem goedkeurt.",
+      "finish_later": "Stelt de rest van het werk van een automatisering uit naar een beter moment.",
       "set_morning_brief": "Stelt uw ochtendbriefing in, wijzigt of pauzeert deze, nadat u deze goedkeurt.",
       "create_automation_script": "Schrijft een klein programma voor een automatisering; je keurt het goed voordat het wordt uitgevoerd.",
       "create_credential": "Maakt een sterk wachtwoord voor een nieuw account en bewaart het in je kluis.",
@@ -13811,6 +13821,7 @@
       "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, wanneer je bepaalde woorden aan Bragnan schrijft, of wanneer er iets gebeurt in een service die je hebt verbonden. Hij kan dan Bragnan iets vragen, een taak toevoegen of je op de hoogte stellen. Je keurt elke automatisering goed voordat deze start.",
       "read_automation": "Leest een van je automatiseringen: zijn instellingen, zijn programma, hoe zijn laatste uitvoeringen zijn geëindigd, wat ze hebben geantwoord of afgedrukt, en de wijziging die wacht op je antwoord. Hij verandert niets.",
       "change_automation": "Wijzigt de naam, het verzoek, de tijd of de woorden van een automatisering, of je alleen van het nieuwe hoort, of het voorbij de limieten van één verzoek gaat, of het pauzeert en weer inschakelt. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat die wordt doorgevoerd. Het keurt nooit een programma goed en accepteert nooit voor jou een wijziging die Bragnan voorstelt.",
+      "finish_later": "Een automatisering die moet wachten op een beter moment, zoals de ochtend, pakt het werk dan weer op, binnen {$putOffDays} dagen. Het behoudt dezelfde rechten en hetzelfde budget en maakt nooit een andere automatisering aan. Hetzelfde werk kan {$putOffTimes} keer achter elkaar worden uitgesteld. Wat wacht, staat in de geschiedenis van de automatisering, waar je het nu kunt starten of annuleren.",
       "set_morning_brief": "Stelt de tijd en de dagen van je ochtendoverzicht in, waar het naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan), wat je meer wilt, en of het voorbij de limieten van één verzoek gaat, of het pauzeert. Er is er één voor elke persoon. Je keurt elke wijziging goed voordat die van toepassing wordt, en elk overzicht is een verzoek aan je model. Het verwijdert nooit je overzicht of de geschiedenis ervan: dat doe je op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en draait zelfstandig volgens een schema. Het draait geïsoleerd en bereikt alleen de vermelde sites. Wanneer het geïnstalleerde software, blijvende bestanden of meer dan een minuut nodig heeft, draait het naast je werkplaats, die het kan lezen en nooit wijzigen. Je leest het programma en keurt het goed voordat het ooit draait.",
       "create_credential": "Bereidt een nieuw account op een site voor: maakt een sterk wachtwoord op de server en bewaart de inloggegevens in jouw kluis. Het model ziet het wachtwoord nooit; het kan het alleen op die site laten invullen.",
@@ -15405,6 +15416,16 @@
         "value_on": "Aan: elke persoon kan het in een gesprek inschakelen",
         "value_off": "Uit: de assistent vraagt in elk gesprek, zoals gekozen in Autonomie"
       },
+      "server_terminal_code": {
+        "name": "Hoe lang een code geldig is",
+        "about": "Na de code van je authenticator-app vragen de terminals die je opent vanuit dezelfde browser of dezelfde telefoon gedurende deze tijd niet om een nieuwe code. Er wordt eerder opnieuw om een code gevraagd wanneer een terminal is gesloten omdat er niemand iets in heeft getypt, en nadat je je hebt afgemeld.",
+        "minutes": "Om een nieuwe code vragen",
+        "minutes_0": "Voor elke terminal",
+        "minutes_15": "Na 15 minuten",
+        "minutes_60": "Na 1 uur",
+        "minutes_240": "Na 4 uur",
+        "minutes_480": "Na 8 uur"
+      },
       "dictation": {
         "name": "Dicteren voor iedereen",
         "about": "Wat opschrijft wat mensen zeggen wanneer ze dicteren of een spraakbericht sturen, tenzij ze iets anders kozen in Mijn Bragnan, Spraak.",
@@ -15442,6 +15463,9 @@
     "home": {
       "title": "Startscherm",
       "intro": "Waar iedereen hier mee begint. Elke persoon kan anders kiezen in Mijn Bragnan, Profiel."
+    },
+    "terminal": {
+      "title": "Code van de terminal"
     }
   },
   "licenses": {
@@ -17508,6 +17532,7 @@
     "tryBrowser": "Opent een lege pagina in deze browser, om te zien of die start en wat de sites ervan zien.",
     "openStopped": "Lees alles wat het vond voordat het stopte, en schrijf daar om de rest te vragen.",
     "goPast": "Vanaf de volgende uitvoering gaat het vanzelf door bij een limiet in plaats van daar te stoppen. Het kan meer kosten. De budgetten stoppen het nog steeds.",
+    "startPutOff": "Start dit werk binnen een minuut, zonder te wachten op het juiste moment.",
     "putInBrief": "Vanaf de volgende brief vertelt het wat ze vinden. Op de dagen dat de brief niet komt, komen ze alleen.",
     "keepApart": "Er verandert niets, en Bragnan stelt het voor deze niet opnieuw voor.",
     "pages": {
@@ -17531,7 +17556,8 @@
       "again": "Vraagt de server opnieuw of de opdracht daar is uitgevoerd.",
       "open": "Start een sessie op de server, met alles wat de eigenaar van de Bragnan-map daar mag doen. Elke beheerder van de server wordt op de hoogte gebracht.",
       "close": "Beëindigt de sessie. Een opdracht die er nog in draait, wordt gestopt.",
-      "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait."
+      "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait.",
+      "send": "Zet bestanden van dit apparaat op de server, in de map waarin de terminal zich bevindt, en schrijft hun pad op de opdrachtregel. Er wordt geen ander bestand vervangen. Je kunt ook bestanden op de terminal slepen of er een afbeelding in plakken."
     }
   },
   "asGoal": {
@@ -18182,7 +18208,7 @@
     "waitLater": "Te veel verkeerde codes. Probeer het later opnieuw.",
     "tooMany": "Er zijn al {$terminalsAtOnce} terminals geopend op deze server. Sluit er eerst een.",
     "open": "Een terminal openen",
-    "rules": "Hij sluit vanzelf na {$terminalIdleMinutes} minuten zonder typen, {$terminalUnseenSeconds} seconden nadat je dit scherm verlaat, en na maximaal {$terminalLongestHours} uur. Elke beheerder van de server krijgt te horen dat de terminal is geopend, en het auditlogboek houdt bij wanneer en door wie, nooit wat er is getypt.",
+    "rules": "Hij sluit vanzelf na {$terminalIdleMinutes} minuten zonder te typen, {$terminalUnseenSeconds} seconden nadat je dit scherm verlaat, en na maximaal {$terminalLongestHours} uur. Elke beheerder van de server krijgt te horen dat deze is geopend. Het auditlog houdt bij wanneer en door wie, en de bestanden die zijn verzonden, nooit wat er is getypt.",
     "screen": "Terminal van de server",
     "close": "Sluiten",
     "larger": "Vergroten",
@@ -18206,6 +18232,27 @@
       "too_long": "De terminal is vanzelf gesloten: hij was {$terminalLongestHours} uur geopend.",
       "stopped": "De manager van deze server is gestopt of bijgewerkt en heeft de terminal gesloten."
     },
-    "again": "Nog een terminal openen"
+    "opening": "Terminal wordt geopend…",
+    "enter": "Druk op Enter om een terminal te openen",
+    "trusted": "Er is geen code nodig: de laatste is nog geldig voor {time}.",
+    "goodFor": "Daarna is hij geldig voor {time}.",
+    "files": {
+      "label": "Bestanden verzonden naar de server",
+      "send": "Een bestand verzenden",
+      "drop": "Zet het neer om het op de server te plaatsen, in de map waarin de terminal zich bevindt",
+      "sending": "{name} wordt verzonden",
+      "stop": "Verzenden van {name} stoppen",
+      "putAway": "{name} verbergen",
+      "here": "Op de server: {path}",
+      "home": "Je kunt niet schrijven in de map van de terminal, dus het staat in je thuismap: {path}",
+      "apart": "In een tijdelijke map van de server: {path}",
+      "failed": "{name} is niet verzonden. {why}",
+      "tooLarge": "Het is groter dan deze Bragnan accepteert. Een beheerder stelt de limiet in bij Beheer, Limieten en bewaring.",
+      "no_room": "De server heeft niet genoeg vrije ruimte voor dit bestand.",
+      "no_folder": "Je kunt niet schrijven in de map van de terminal, noch in je thuismap.",
+      "cut": "Het is niet volledig aangekomen, dus er is niets van bewaard. Probeer het opnieuw.",
+      "where": "Foto's en bestanden gaan naar de map waarin de terminal zich bevindt, en hun pad wordt op de opdrachtregel geschreven. Er wordt geen ander bestand vervangen."
+    },
+    "press": "Druk hier om een terminal te openen"
   }
 }

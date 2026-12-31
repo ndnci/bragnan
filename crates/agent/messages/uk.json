@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "Позначено {n} лист(ів) з {address} як прочитані.",
   "marked_email_s_of_as_unread": "Позначено {n} лист(ів) з {address} як непрочитані.",
   "sorted_emails_of": "Відсортовано листи з {address}.",
-  "no_email_was_moved": "Жодного листа не переміщено."
+  "no_email_was_moved": "Жодного листа не переміщено.",
+  "put_the_rest_of_this_work_off_to": "Решту цієї роботи відкладено: {when}."
 }

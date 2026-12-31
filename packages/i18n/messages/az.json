@@ -5353,6 +5353,10 @@
       "cost": "Xərc",
       "retry": "Təkrar cəhd",
       "cancel": "Ləğv et",
+      "startNow": "İndi başlat",
+      "putOff": "Öz vaxtını gözləyir",
+      "putOffInfo": "Bragnan bu işi həmin vaxt eyni icazələrlə yenidən götürür. Siz onu indi başlada və ya ləğv edə bilərsiniz.",
+      "putOffFound": "Tapdığı o vaxta qədər saxlanılır.",
       "causes": {
         "schedule": "Cədvəl",
         "catch_up": "Yaxalama",
@@ -5360,7 +5364,8 @@
         "event": "Hadisə",
         "webhook": "Vebhook",
         "manual": "Siz",
-        "retry": "Təkrar cəhd"
+        "retry": "Təkrar cəhd",
+        "later": "Əvvəlki işə salma"
       },
       "statuses": {
         "queued": "Növbədə",
@@ -5387,6 +5392,8 @@
         "result_invalid": "nəticəsi oxuna bilmədi",
         "state_too_large": "çox məlumat saxladı (ən çoxu {$scriptStateKb} KB)",
         "wake_limit": "gündəlik oyanma limitinə çatıldı",
+        "agent_busy": "Bragnan artıq məşğul idi",
+        "kept_too_long": "çox uzun gözlədi",
         "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
         "internet_off": "sandboxun internetə çıxışı yoxdur",
         "no_sandbox": "bu nüsxədə kod sandboxu yoxdur",
@@ -12715,7 +12722,8 @@
       "drive_added": "Onlayn diski qoşdu",
       "drive_removed": "Onlayn diski ayırdı",
       "drive_shared": "Onlayn diskdən kimin istifadə edə biləcəyini dəyişdi",
-      "import_server_command": "Köhnə serverdə idxal üçün bir əmr icra etdi"
+      "import_server_command": "Köhnə serverdə idxal üçün bir əmr icra etdi",
+      "admin_terminal_file": "Serverin terminalından serverə fayl göndərdi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -13441,6 +13449,7 @@
       "create_automation": "Avtomatlaşdırma yarat",
       "read_automation": "Avtomatlaşdırmanı oxu",
       "change_automation": "Avtomatlaşdırmanı dəyiş",
+      "finish_later": "Sonra bitir",
       "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
@@ -13626,6 +13635,7 @@
       "create_automation": "Siz təsdiq etdikdən sonra cədvəl və ya hadisə əsasında iş qurur.",
       "read_automation": "Avtomatlaşdırmalarınızdan birini son işləmələri ilə oxuyur, niyə uğursuz olduğunu və ya onu necə yaxşılaşdıracağını tapmaq üçün.",
       "change_automation": "Siz təsdiq etdikdən sonra avtomatlaşdırmalarınızdan birini dəyişir.",
+      "finish_later": "Avtomatlaşdırmanın qalan işini daha əlverişli vaxta təxirə salır.",
       "set_morning_brief": "Səhər brifinqinizi təsdiq etdikdən sonra qurur, dəyişir və ya dayandırır.",
       "create_automation_script": "Avtomatlaşdırma üçün kiçik proqram yazır; işə düşməzdən əvvəl siz təsdiq edirsiniz.",
       "create_credential": "Yeni hesab üçün güclü şifrə yaradır və onu seyfinizdə saxlayır.",
@@ -13811,6 +13821,7 @@
       "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir dəfə müəyyən tarixdə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, Bragnana müəyyən sözlər yazdıqda və ya qoşduğunuz xidmətdə bir şey baş verdikdə. Daha sonra Bragnana bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
       "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi, nə cavab verdikləri və ya çap etdikləri və cavabınızı gözləyən dəyişiklik. Heç nəyi dəyişmir.",
       "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, yalnız yeni olanı eşitmək istədiyinizi, bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə salıb yenidən işə saldığını dəyişir. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan qəbul etmir.",
+      "finish_later": "Daha əlverişli vaxtı, məsələn, səhəri gözləməli olan avtomatlaşdırma işini həmin vaxt {$putOffDays} gün ərzində yenidən götürür. O, eyni icazələri və eyni büdcəni saxlayır və heç vaxt başqa avtomatlaşdırma yaratmır. Eyni iş ardıcıl olaraq {$putOffTimes} dəfə təxirə salına bilər. Gözləyən iş avtomatlaşdırmanın tarixçəsində olur, orada onu indi başlada və ya ləğv edə bilərsiniz.",
       "set_morning_brief": "Səhər brifinqinizin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələnlər qutusu), nədən daha çox istədiyinizi və bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə saldığını təyin edir. Hər şəxs üçün biri var. Hər dəyişikliyi tətbiq olunmazdan əvvəl təsdiq edirsiniz və hər brifinq modelinizə bir sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında siz edirsiniz.",
       "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
@@ -15405,6 +15416,16 @@
         "value_on": "Açıq: hər kəs bunu bir söhbətdə aktivləşdirə bilər",
         "value_off": "Bağlı: köməkçi Avtonomiyada seçildiyi kimi hər söhbətdə soruşur"
       },
+      "server_terminal_code": {
+        "name": "Kodun etibarlılıq müddəti",
+        "about": "Autentifikator tətbiqinizin kodundan sonra eyni brauzerdən və ya eyni telefondan açdığınız terminallar bu müddət ərzində başqa kod tələb etmir. Terminal heç kim yazmadığı üçün bağlandıqda və siz hesabdan çıxdıqda kod daha tez yenidən tələb olunur.",
+        "minutes": "Başqa kod tələb edin",
+        "minutes_0": "Hər terminal üçün",
+        "minutes_15": "15 dəqiqədən sonra",
+        "minutes_60": "1 saatdan sonra",
+        "minutes_240": "4 saatdan sonra",
+        "minutes_480": "8 saatdan sonra"
+      },
       "dictation": {
         "name": "Hər kəs üçün diktə",
         "about": "İnsanların diktə edərkən və ya səsli mesaj göndərərkən dediklərini yazıya çevirən şey, əgər onlar Mənim Bragnan, Səs bölməsində başqa bir şey seçməyiblərsə.",
@@ -15442,6 +15463,9 @@
     "home": {
       "title": "Ana ekran",
       "intro": "Burada hər kəsin başladığı şey. Hər kəs “Mənim Bragnan, Profil” bölməsində başqa cür seçə bilər."
+    },
+    "terminal": {
+      "title": "Terminalın kodu"
     }
   },
   "licenses": {
@@ -17508,6 +17532,7 @@
     "tryBrowser": "Bu brauzerdə boş səhifə açır ki, onun başladığını və saytların ondan nə gördüyünü görəsiniz.",
     "openStopped": "Dayanmazdan əvvəl tapdığı hər şeyi oxuyun və qalanını istəmək üçün orada yazın.",
     "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
+    "startPutOff": "Bu işi vaxtını gözləmədən bir dəqiqə ərzində başladır.",
     "putInBrief": "Növbəti xülasədən etibarən onların tapdıqlarını deyir. Xülasənin gəlmədiyi günlərdə tək gəlirlər.",
     "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir.",
     "pages": {
@@ -17531,7 +17556,8 @@
       "again": "Serverdən əmrin orada işlədilib-işlədilmədiyini yenidən soruşur.",
       "open": "Serverdə sessiya başladır və Bragnan qovluğunun sahibinin orada edə biləcəyi hər şeyi etməyə imkan verir. Serverin hər administratoruna bu barədə məlumat verilir.",
       "close": "Sessiyanı bitirir. Hələ də orada işləyən əmr dayandırılır.",
-      "ctrl": "Yalnız növbəti düymə üçün saxlanılır: əvvəlcə bu, sonra C işləyən əmri dayandırır."
+      "ctrl": "Yalnız növbəti düymə üçün saxlanılır: əvvəlcə bu, sonra C işləyən əmri dayandırır.",
+      "send": "Bu cihazın fayllarını serverə, terminalın yerləşdiyi qovluğa qoyur və onların yolunu əmr sətrində yazır. Başqa heç bir fayl dəyişdirilmir. Faylları terminala da ata bilərsiniz və ya ona şəkil yapışdıra bilərsiniz."
     }
   },
   "asGoal": {
@@ -18182,7 +18208,7 @@
     "waitLater": "Çox sayda yanlış kod. Daha sonra yenidən cəhd edin.",
     "tooMany": "Bu serverdə artıq {$terminalsAtOnce} terminal açıqdır. Əvvəlcə birini bağlayın.",
     "open": "Terminal aç",
-    "rules": "Yazma olmadan {$terminalIdleMinutes} dəqiqədən sonra, bu ekrandan çıxdıqdan {$terminalUnseenSeconds} saniyə sonra və ən çox {$terminalLongestHours} saatdan sonra özü bağlanır. Serverin hər administratoruna onun açıldığı bildirilir, audit jurnalı isə nə vaxt və kim tərəfindən açıldığını saxlayır, nəyin yazıldığını heç vaxt saxlamır.",
+    "rules": "{$terminalIdleMinutes} dəqiqə yazmadan keçdikdən sonra, bu ekrandan çıxdığınızdan {$terminalUnseenSeconds} saniyə sonra və ən çox {$terminalLongestHours} saatdan sonra özü bağlanır. Serverin hər administratoruna onun açıldığı bildirilir. Audit jurnalı nə vaxt və kim tərəfindən açıldığını, həmçinin göndərilən faylları saxlayır, lakin heç vaxt yazılanları saxlamır.",
     "screen": "Serverin terminalı",
     "close": "Bağla",
     "larger": "Böyüt",
@@ -18206,6 +18232,27 @@
       "too_long": "Terminal özü bağlandı: {$terminalLongestHours} saat açıq idi.",
       "stopped": "Bu serverin meneceri dayandı və ya yeniləndi və terminalı bağladı."
     },
-    "again": "Başqa terminal aç"
+    "opening": "Terminal açılır…",
+    "enter": "Terminal açmaq üçün Enter düyməsini basın",
+    "trusted": "Kod tələb olunmur: sonuncu kod hələ {time} müddətində etibarlıdır.",
+    "goodFor": "Sonra {time} müddətində etibarlıdır.",
+    "files": {
+      "label": "Serverə göndərilən fayllar",
+      "send": "Fayl göndər",
+      "drop": "Onu serverə, terminalın yerləşdiyi qovluğa qoymaq üçün buraxın",
+      "sending": "{name} göndərilir",
+      "stop": "{name} göndərilməsini dayandır",
+      "putAway": "{name} gizlət",
+      "here": "Serverdə: {path}",
+      "home": "Terminalın qovluğuna yaza bilməzsiniz, buna görə o, ev qovluğunuzdadır: {path}",
+      "apart": "Serverin müvəqqəti qovluğunda: {path}",
+      "failed": "{name} göndərilmədi. {why}",
+      "tooLarge": "Bu, Bragnanın qəbul etdiyindən böyükdür. Limit administrator tərəfindən İdarəetmə, Limitlər və saxlanma bölməsində təyin edilir.",
+      "no_room": "Serverdə onun üçün kifayət qədər boş yer yoxdur.",
+      "no_folder": "Nə terminalın qovluğuna, nə də ev qovluğunuza yaza bilərsiniz.",
+      "cut": "O, tam çatmadı, buna görə heç bir hissəsi saxlanılmadı. Yenidən cəhd edin.",
+      "where": "Şəkillər və fayllar terminalın yerləşdiyi qovluğa gedir və onların yolu əmr sətrində yazılır. Başqa heç bir fayl dəyişdirilmir."
+    },
+    "press": "Terminal açmaq üçün buraya basın"
   }
 }

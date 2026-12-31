@@ -381,6 +381,22 @@ pub async fn cancel(
     Ok(Json(r))
 }
 
+/// Starts now what waits for its time: the end of a work that was put off, or what a program found after its last wake
+/// of the day (ADR-0282).
+#[utoipa::path(post, operation_id = "startAutomationRunNow", path = "/api/v1/automations/runs/{run_id}/now", tag = "automations",
+    params(("run_id" = Uuid, Path)),
+    responses((status = 202, body = AutomationRun), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn start_now(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(run_id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<AutomationRun>)> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let r = automations::later::start_now(&mut tx, run_id, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok((StatusCode::ACCEPTED, Json(r)))
+}
+
 #[derive(Default, Deserialize, ToSchema)]
 pub struct NewWebhookSecret {
     /// How the service proves that it calls; the current way when it is left out.

@@ -15,6 +15,13 @@ use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
+/// A word given to `systemd-run`, so that it arrives as it is: systemd puts variables of its own in place of `$NAME` and
+/// `${...}`, and nothing where it has none, before the program sees them.
+#[must_use]
+pub fn as_it_is(word: &str) -> String {
+    word.replace('$', "$$")
+}
+
 /// What runs without a container, in the order it starts.
 pub const CORE: [&str; 5] = ["postgres", "api", "worker", "web", "manager"];
 

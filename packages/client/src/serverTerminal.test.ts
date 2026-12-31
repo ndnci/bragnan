@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { bytesOf, endOf, installerOf, keyOf, readPage, Typing, withCtrl } from "./serverTerminal";
+import { describe, expect, it, test } from "vitest";
+import { bytesOf, endOf, installerOf, keyOf, readPage, typedPath, Typing, withCtrl } from "./serverTerminal";
 
 const soon = (ms = 5) => new Promise((done) => setTimeout(done, ms));
 
@@ -98,4 +98,16 @@ test("the command works from any folder, whatever its name", () => {
   expect(installerOf({ folder: "/home/ada/my bragnan", folder_of_root: false })).toBe(
     "'/home/ada/my bragnan/install.sh'",
   );
+});
+
+describe("the path of a file that was sent", () => {
+  it("is one word of a command, whatever its name", () => {
+    expect(typedPath("/opt/bragnan/photo.png")).toBe("/opt/bragnan/photo.png ");
+    expect(typedPath("/root/it's $(here).txt")).toBe("'/root/it'\\''s $(here).txt' ");
+  });
+  it("is not typed when a terminal would take it for something else", () => {
+    expect(typedPath("/tmp/a\nreboot\n/b")).toBeNull();
+    expect(typedPath("/tmp/\u001b[201~x")).toBeNull();
+    expect(typedPath("/tmp/\u202egnp.exe")).toBeNull();
+  });
 });

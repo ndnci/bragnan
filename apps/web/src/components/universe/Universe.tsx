@@ -3,7 +3,16 @@
 import { useReducedMotion } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { memoryKeys, useUniverse } from "@/lib/api";
 import type { OrbSpin } from "@bragnan/presence/orbSpin";
 import type { Private } from "@/lib/requestLimits";
@@ -20,6 +29,20 @@ import { UniverseStill } from "./UniverseStill";
 const MOST_AGAIN = 3;
 
 const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false });
+
+/** The scene is a decoration: when it breaks, as when the graphics are lost while it is being made, the page stays. */
+class Decoration extends Component<{ onBroken: () => void; children: ReactNode }, { broken: boolean }> {
+  override state = { broken: false };
+  static getDerivedStateFromError() {
+    return { broken: true };
+  }
+  override componentDidCatch() {
+    this.props.onBroken();
+  }
+  override render() {
+    return this.state.broken ? null : this.props.children;
+  }
+}
 
 /**
  * What is behind the home screen: the sphere, and everything Bragnan knows around it. Decorative
@@ -75,23 +98,24 @@ export function Universe({
     <>
       <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0 overflow-hidden">
         {webgl === true && (
-          <UniverseCanvas
-            key={again}
-            onLost={onLost}
-            state={state}
-            theme={theme}
-            tint={tint}
-            mark={mark}
-            reducedMotion={reducedMotion}
-            paused={paused}
-            orb={orb}
-            spin={spin}
-            projection={projection}
-            planets={planets}
-            threads={threads}
-            ready={!graph.isPending}
-            projectRef={projectRef}
-          />
+          <Decoration key={again} onBroken={onLost}>
+            <UniverseCanvas
+              onLost={onLost}
+              state={state}
+              theme={theme}
+              tint={tint}
+              mark={mark}
+              reducedMotion={reducedMotion}
+              paused={paused}
+              orb={orb}
+              spin={spin}
+              projection={projection}
+              planets={planets}
+              threads={threads}
+              ready={!graph.isPending}
+              projectRef={projectRef}
+            />
+          </Decoration>
         )}
         {webgl === false && <UniverseStill planets={planets} threads={threads} theme={theme} tint={tint} />}
         {/* Towards the composer the universe dissolves into the page. */}

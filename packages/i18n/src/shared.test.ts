@@ -354,7 +354,11 @@ function shared() {
             serverTerminal: {
               ...only(
                 web.serverTerminal,
-                "title intro off no_manager silent rootless allow code codeAbout wrong wait waitLater tooMany open again rules screen close notSent keys ended",
+                "title intro off no_manager silent rootless allow code codeAbout wrong wait waitLater tooMany open opening trusted goodFor press rules screen close notSent keys ended",
+              ),
+              files: only(
+                web.serverTerminal.files as Texts,
+                "send sending where here home apart failed tooLarge no_room no_folder cut",
               ),
               sure: only(web.confirms.serverTerminal, "title what"),
             },

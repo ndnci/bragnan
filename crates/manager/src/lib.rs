@@ -18,6 +18,7 @@ pub mod memory;
 pub mod native;
 pub use memory::{Service, ServiceMemory};
 pub mod proof;
+pub mod received;
 pub mod server;
 #[cfg(target_os = "linux")]
 pub mod services;

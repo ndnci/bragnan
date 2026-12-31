@@ -30,9 +30,11 @@ const MOST: usize = 8;
 pub fn section(unit: &Unit) -> &'static str {
     match unit.group {
         Group::Services => "services",
+        Group::SignIn if matches!(unit.id, "sign_in_tries" | "robot_check") => "signInProtection",
         Group::SignIn => "signOn",
         Group::Messaging => "chatApps",
         Group::Limits if unit.id == "backups" => "server",
+        Group::Limits if unit.id == "server_terminal_code" => "terminal",
         Group::Limits
             if unit.id.starts_with("sandbox_")
                 || matches!(
