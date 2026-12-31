@@ -341,6 +341,7 @@
   "the_model_did_not_answer": "Ответ от модели не получен.",
   "waiting_for_your_answer": "Ожидается ваш ответ.",
   "waiting_for_your_approval": "Ожидается ваше одобрение.",
+  "looked_for_places_found": "Поиск мест: найдено {n}.",
   "searched_scientific_papers_found": "Выполнен поиск научных статей: найдено {n}.",
   "read_a_page_on": "Прочитана страница на {host}.",
   "done": "{title}: выполнено",

@@ -61,6 +61,7 @@ import { NewLabel, NewList } from "./ListsManager";
 import { mantineColor, PriorityIcon, REPEATS, type Repeat, StatusIcon, STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
 import { TaskWork, useBegunAlone } from "./TaskWork";
+import { KeptForm, useUnsaved } from "../../KeptForm";
 import { MultiSelect, Select } from "../../Select";
 
 type Detail = Schemas["TaskDetail"];
@@ -145,7 +146,9 @@ function Editor({
       {/* The fields start again from the saved task each time it changes; the sections below
           keep what is being typed in them (a subtask, a link) while the task is saved. */}
       <TaskWork detail={d} />
-      <Fields key={d.updated_at} detail={d} onOpen={onOpen} />
+      <KeptForm value={d} version={d.updated_at}>
+        {(detail) => <Fields detail={detail} onOpen={onOpen} />}
+      </KeptForm>
       <div className="grid grid-cols-1 gap-4 border-t border-line pt-4 md:grid-cols-2">
         <Subtasks detail={d} onOpen={onOpen} />
         <Dependencies detail={d} onOpen={onOpen} />
@@ -201,24 +204,28 @@ function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) =>
   /** What is being made from a list, with the name searched there. */
   const [making, setMaking] = useState<{ what: "list" | "label"; name: string } | null>(null);
   const changed = JSON.stringify(v) !== JSON.stringify(initial);
+  useUnsaved(changed && !update.isPending && !update.isSuccess);
 
   const save = () => {
     const at = v.dueDate && v.dueTime ? zonedToIso(v.dueDate, v.dueTime, tz) : v.dueDate || null;
+    /** Only what was changed here is said: the rest may have changed elsewhere since. */
+    const told = <T,>(value: T, ...of: (keyof typeof initial)[]) =>
+      of.some((k) => JSON.stringify(v[k]) !== JSON.stringify(initial[k])) ? value : undefined;
     const body: TaskInput & { id: string } = {
       id: d.id,
-      title: v.title.trim(),
-      notes: v.notes.trim() || null,
-      status: v.status,
-      priority: v.priority,
-      due: at,
-      repeat: d.parent_id ? undefined : v.repeat,
-      list_id: d.parent_id ? undefined : v.listId || null,
-      assignee_user_id: v.assignee,
-      assignee_agent: v.agent,
+      title: told(v.title.trim(), "title"),
+      notes: told(v.notes.trim() || null, "notes"),
+      status: told(v.status, "status"),
+      priority: told(v.priority, "priority"),
+      due: told(at, "dueDate", "dueTime"),
+      repeat: d.parent_id ? undefined : told(v.repeat, "repeat"),
+      list_id: d.parent_id ? undefined : told(v.listId || null, "listId"),
+      assignee_user_id: told(v.assignee, "assignee"),
+      assignee_agent: told(v.agent, "agent"),
       // Said again only when it changes something: it would begin a finished task again.
       start: mayStart && (!d.assignee_agent || v.start !== initial.start) ? start : undefined,
-      label_ids: v.labelIds,
-      progress: v.progress,
+      label_ids: told(v.labelIds, "labelIds"),
+      progress: told(v.progress, "progress"),
     };
     update.mutate(body, { onError: notify.error, onSuccess: () => notify.saved() });
   };

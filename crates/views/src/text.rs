@@ -50,6 +50,8 @@ pub struct Words {
     pub more_rows: &'static str,
     /// The button that opens a list of answers; at most 20 characters.
     pub choose: &'static str,
+    /// Under the stops of a map: the link that opens them all in Google Maps.
+    pub whole_way: &'static str,
 }
 
 /// One question with answers to press, where a chat app has buttons.
@@ -191,6 +193,34 @@ fn line(title: &str, note: Option<&str>, text: Option<&str>) -> String {
         let _ = write!(out, ": {t}");
     }
     out
+}
+
+/// The stops of a map in Google Maps, which works out the streets between them; `None` where it does not take them all
+/// (`wayLinks` in `packages/client/src/map.ts` says the same).
+fn way_link(stops: &[Value], by: &str) -> Option<String> {
+    let (first, rest) = stops.split_first()?;
+    let (last, between) = rest.split_last()?;
+    if between.len() > 9 || (by == "transit" && !between.is_empty()) {
+        return None;
+    }
+    let mode = match by {
+        "bike" => "bicycling",
+        "car" => "driving",
+        "transit" => "transit",
+        _ => "walking",
+    };
+    let at = |p: &Value| format!("{}%2C{}", p["lat"], p["lng"]);
+    let mut link = format!(
+        "https://www.google.com/maps/dir/?api=1&origin={}&destination={}",
+        at(first),
+        at(last)
+    );
+    if !between.is_empty() {
+        let between: Vec<_> = between.iter().map(at).collect();
+        let _ = write!(link, "&waypoints={}", between.join("%7C"));
+    }
+    let _ = write!(link, "&travelmode={mode}");
+    Some(link)
 }
 
 fn mark(tone: &str) -> &'static str {
@@ -539,13 +569,31 @@ impl Writer<'_> {
                 }
             }
             "map" => {
-                let places = rows(data, "points").iter().map(|p| {
+                let points = rows(data, "points");
+                let way = some(data, "way").filter(|_| points.len() > 1);
+                let mut out = String::new();
+                for (n, p) in points.iter().enumerate() {
                     let (lat, lng) = (&p["lat"], &p["lng"]);
-                    let link =
-                        format!("https://www.openstreetmap.org/?mlat={lat}&mlon={lng}#map=13/{lat}/{lng}");
-                    let place = format!("[{}]({link})", str(p, "label"));
-                    format!("- {}\n", line(&place, None, some(p, "text")))
-                });
+                    // An address is shown from its street, a town from above.
+                    let zoom = if some(p, "address").is_some() { 17 } else { 13 };
+                    let map = format!(
+                        "https://www.openstreetmap.org/?mlat={lat}&mlon={lng}#map={zoom}/{lat}/{lng}"
+                    );
+                    let mut said = format!("[{}]({map})", str(p, "label"));
+                    if p["rating"].is_number() {
+                        let _ = write!(said, " ★ {}", self.amount(&p["rating"], &Value::Null, None));
+                    }
+                    let said = line(&said, some(p, "address"), some(p, "text"));
+                    let site = some(p, "link").map(|l| format!(" <{l}>")).unwrap_or_default();
+                    match way {
+                        Some(_) => writeln!(out, "{}. {said}{site}", n + 1),
+                        None => writeln!(out, "- {said}{site}"),
+                    }
+                    .ok();
+                }
+                if let Some(link) = way.and_then(|by| way_link(points, by)) {
+                    let _ = write!(out, "\n[{}]({link})\n", words.whole_way);
+                }
                 let countries = rows(data, "countries").iter().map(|c| {
                     let name = some(c, "label").unwrap_or(str(c, "code"));
                     match c.get("value") {
@@ -553,7 +601,8 @@ impl Writer<'_> {
                         None => format!("- {name}\n"),
                     }
                 });
-                places.chain(countries).collect()
+                out.extend(countries);
+                out
             }
             "diff" => {
                 let head = if title.is_empty() {

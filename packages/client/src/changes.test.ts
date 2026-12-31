@@ -8,7 +8,9 @@ describe("what the server says that changed", () => {
 
   it("is everything when some of it may have been missed", () => {
     expect(changesOf('{"all":[],"inbox":[]}')).toEqual(EVERYTHING);
-    expect(Object.keys(EVERYTHING)).toContain("tables");
+    expect(Object.keys(EVERYTHING)).toEqual(
+      expect.arrayContaining(["tables", "tasks", "calendar", "health"]),
+    );
   });
 
   it("leaves out what it does not know", () => {
