@@ -2,6 +2,8 @@
  * The page that the phone app opens to draw a terminal of the server (ADR-0263). It asks the server nothing: the app gives
  * it what to show, and it says what was typed and its size. The same screen as the web's (TerminalView.tsx).
  */
+import { isAndroid, softKeyboard } from "./keyboard.js";
+
 (() => {
   const say = (news) => window.ReactNativeWebView?.postMessage(JSON.stringify(news));
   const screen = new window.Terminal({
@@ -25,6 +27,9 @@
   const fit = new window.FitAddon.FitAddon();
   screen.loadAddon(fit);
   screen.open(document.getElementById("screen"));
+
+  if (screen.textarea && isAndroid(navigator.userAgent))
+    softKeyboard(screen.textarea, (text) => screen.input(text));
 
   // What it showed before holds questions of programs, which this screen would answer a second time.
   let quiet = false;

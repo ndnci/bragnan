@@ -29,6 +29,7 @@ import { ApiError } from "@bragnan/sdk";
 import { closeServerTerminal, resizeServerTerminal, typeInServerTerminal } from "@/lib/api";
 import { LiveSource } from "@/lib/liveSource";
 import { usePhone } from "@/lib/screen";
+import { isAndroid, softKeyboard } from "@/lib/softKeyboard";
 import { useSure } from "@/lib/useSure";
 import { Explained } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
@@ -104,6 +105,10 @@ export function TerminalView({
     screen.open(surface.current);
     screen.textarea?.setAttribute("aria-label", label.current);
     term.current = screen;
+    const keyboard =
+      screen.textarea && isAndroid(navigator.userAgent)
+        ? softKeyboard(screen.textarea, (text) => screen.input(text))
+        : undefined;
 
     // Closed while the connection was lost: nothing on the stream says so.
     const over = (e: unknown) => {
@@ -156,6 +161,7 @@ export function TerminalView({
       typing.stop();
       watch.disconnect();
       clearTimeout(told);
+      keyboard?.();
       screen.dispose();
       term.current = null;
     };
