@@ -89,6 +89,8 @@ pub struct Preferences {
     pub usual_research: bool,
     /// It checks its answer before it gives it.
     pub usual_check: bool,
+    /// What the assistant does in it is accepted beforehand (ADR-0283).
+    pub usual_accept_all: bool,
     /// The most it may cost, in millionths of the currency of the instance; 0 for no limit of its own.
     pub usual_budget_micros: i64,
     /// How long it may work, in minutes; 0 for no limit of its own.
@@ -225,6 +227,7 @@ impl Default for Preferences {
             usual_thinking: USUAL_THINKING[0].into(),
             usual_research: false,
             usual_check: false,
+            usual_accept_all: false,
             usual_budget_micros: 0,
             usual_minutes: 0,
             hide_personal: false,
@@ -335,6 +338,8 @@ pub struct PreferencesUpdate {
     pub usual_research: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub usual_check: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usual_accept_all: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub usual_budget_micros: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]

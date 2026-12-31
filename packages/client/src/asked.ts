@@ -55,6 +55,10 @@ export function whyAsked(
   }
 }
 
+/** Whether accepting everything would answer it (ADR-0283): what somebody else may be behind, and their own checks, still wait. */
+export const acceptable = (reason: string | null | undefined): boolean =>
+  !["trap", "secret", "own_check", "own_check_failed"].includes(reason ?? "");
+
 /**
  * What an answer that counts for longer is about, as a key of the texts: any address, every call of the action, or
  * no second look before it, for an action that runs without asking and that a doubt stopped (ADR-0195).

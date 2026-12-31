@@ -414,6 +414,18 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
     Ok(())
 }
 
+/// Accepts beforehand what the assistant does in the conversation of a request, or not any more.
+pub async fn accept_all(client: &mut Client, id: &str, on: bool) -> Result<()> {
+    client
+        .call(
+            Method::PUT,
+            &format!("/api/v1/runs/{}/accept-all", part(id)),
+            Some(&json!({ "accept_all": on })),
+        )
+        .await?;
+    Ok(())
+}
+
 /// Marks a request in progress as urgent, or not any more.
 pub async fn urgent(client: &mut Client, said: &str, urgent: bool, out: Out) -> Result<()> {
     let id = request(client, Some(said)).await?;

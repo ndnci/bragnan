@@ -3839,6 +3839,7 @@
     "thinking": "Raciocínio",
     "research": "Pesquisa aprofundada",
     "check": "Verificar antes de responder",
+    "accept": "Aceitar tudo",
     "limits": "Orçamento e tempo",
     "noLimits": "Nenhum próprio: aplicam-se os da instância.",
     "change": "Alterar",
@@ -3849,6 +3850,7 @@
     "keep": "Manter para os próximos",
     "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
     "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+    "keepAcceptHint": "Cada nova conversa começa com tudo aceite: o Bragnan age sem perguntar primeiro, até que isso seja alterado.",
     "keepNone": "Começar sem opção",
     "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
     "kept": "Mantido para os próximos pedidos"
@@ -12479,6 +12481,7 @@
       "agent_import_run": "Importou de outro assistente",
       "agent_import_archive_deleted": "Eliminou o arquivo comprimido de uma importação",
       "agent_import_undo": "Removeu o que uma importação trouxe",
+      "agent_accept_all": "Alterou se tudo está aceite numa conversa",
       "backups_make": "Solicitou uma cópia de segurança dos próprios dados",
       "backups_delete": "Eliminou uma cópia de segurança dos próprios dados",
       "backups_restore": "Voltou a uma cópia de segurança dos próprios dados",
@@ -15403,6 +15406,12 @@
         "about": "Os administradores abrem um terminal deste servidor em Administração, num computador ou num telefone, para reparar algo sem sair do Bragnan. Alguém o permite uma vez no próprio servidor; depois, cada terminal pede um código à aplicação de autenticação da pessoa. O assistente do Bragnan nunca tem acesso a ele.",
         "value_on": "Ligado: os administradores do servidor podem abrir um",
         "value_off": "Desligado: ninguém pode abrir um"
+      },
+      "feature_accept_all": {
+        "name": "Aceitar tudo",
+        "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+        "value_on": "Ativado: cada pessoa pode ativá-lo numa conversa",
+        "value_off": "Desativado: o assistente pergunta em todas as conversas, conforme escolhido em Autonomia"
       }
     },
     "amounts": {
@@ -17559,6 +17568,19 @@
     "quote": "Na resposta: “{quote}”",
     "unavailable": "Esta resposta não pôde ser verificada antes de ser dada.",
     "about": "Isto é o que o Bragnan entendeu do seu pedido. Escreve um rascunho, compara-o com cada ponto e corrige o que não se adequa. Depois, vê uma resposta, já verificada. Escolheu isto com “Verificar antes de responder”."
+  },
+  "acceptAll": {
+    "title": "Aceitar tudo",
+    "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
+    "chip": "Tudo aceite",
+    "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do seu cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+    "remove": "Perguntar-me novamente",
+    "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
+    "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
+    "still": "Tudo está aceite nesta conversa, mas esta é uma das poucas coisas que o Bragnan lhe pergunta sempre.",
+    "conversation": "Nesta conversa inteira",
+    "usual": "Cada nova conversa começa com isso, também em aplicações de chat e por e-mail. A caixa de mensagem mostra-o, e pode retirá-lo numa conversa.",
+    "usualCare": "O Bragnan enviará, alterará e eliminará coisas sem lhe perguntar primeiro. Pode errar, e o que lê pode induzi-lo em erro."
   },
   "dislike": {
     "label": "Não gostei desta resposta",

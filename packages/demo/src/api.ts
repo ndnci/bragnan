@@ -192,6 +192,8 @@ export class DemoApi {
   private readonly state: State;
   private readonly entries: Map<string, Entry>;
   private readonly streams = new Map<string, string>();
+  /** The last request sent here: the next message may go on with its conversation. */
+  private lastRun: string | null = null;
   private readonly listeners = new Set<(e: DemoEvent) => void>();
   private readonly board: DemoBoard;
   private readonly tables: DemoTables;
@@ -697,6 +699,7 @@ export class DemoApi {
     const recorded = this.runs.find((r) => r.request.trim().toLowerCase() === asked.toLowerCase());
     if (recorded) {
       const created = parse(recorded.created) as { run?: Item; message?: Item };
+      if (created.run) created.run = this.accepting(created.run, input);
       // The message as it was sent, which may be the recorded one in another language.
       if (created.message) created.message.content = text;
       if (created.run?.id) this.streams.set(String(created.run.id), recorded.events);
@@ -708,9 +711,19 @@ export class DemoApi {
     }
 
     const created = this.answered(text, this.options.unknownReply());
+    created.run = this.accepting(created.run, input);
     this.keep({ ...created.run, question: text });
     this.ask(created.run, text, this.streams.get(String(created.run.id)) ?? "", input);
     return json(201, created);
+  }
+
+  /** Whether everything is accepted in its conversation: as it was sent, or as it was left before (ADR-0283). */
+  private accepting(run: Item, input: unknown): Item {
+    const sent = isItem(input) ? input : {};
+    const before = this.lastRun ? this.state.object(`${RUNS}/${this.lastRun}`) : null;
+    const goesOn = typeof sent.conversation_id === "string" && before?.accept_all === true;
+    this.lastRun = String(run.id);
+    return { ...run, accept_all: typeof sent.accept_all === "boolean" ? sent.accept_all : goesOn };
   }
 
   /** The same message to other models: each says that this is a demo, as any request nobody recorded. */

@@ -160,6 +160,8 @@ pub struct PreferencesDto {
     pub usual_research: bool,
     /// It checks its answer before it gives it.
     pub usual_check: bool,
+    /// What the assistant does in it is accepted beforehand (ADR-0283).
+    pub usual_accept_all: bool,
     /// The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
     pub usual_budget_micros: i64,
     /// How long it may work, in minutes; 0: no limit of its own.
@@ -290,6 +292,7 @@ impl From<Me> for MeDto {
                     usual_thinking: m.user.preferences.usual_thinking.clone(),
                     usual_research: m.user.preferences.usual_research,
                     usual_check: m.user.preferences.usual_check,
+                    usual_accept_all: m.user.preferences.usual_accept_all,
                     usual_budget_micros: m.user.preferences.usual_budget_micros,
                     usual_minutes: m.user.preferences.usual_minutes,
                     hide_personal: m.user.preferences.hide_personal,
@@ -439,6 +442,8 @@ pub struct UpdatePreferencesRequest {
     pub usual_research: Option<bool>,
     /// It checks its answer before it gives it.
     pub usual_check: Option<bool>,
+    /// What the assistant does in it is accepted beforehand (ADR-0283).
+    pub usual_accept_all: Option<bool>,
     /// The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
     pub usual_budget_micros: Option<i64>,
     /// How long it may work, in minutes; 0: no limit of its own.
@@ -511,6 +516,7 @@ pub async fn update_me(
                 usual_thinking: p.usual_thinking,
                 usual_research: p.usual_research,
                 usual_check: p.usual_check,
+                usual_accept_all: p.usual_accept_all,
                 usual_budget_micros: p.usual_budget_micros,
                 usual_minutes: p.usual_minutes,
                 hide_personal: p.hide_personal,

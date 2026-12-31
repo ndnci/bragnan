@@ -128,7 +128,7 @@ export function TopicNote({
       >
         <PickList options={topics ?? []} chosen={[]} onPick={(id) => void move(id)} />
       </Sheet>
-      <Sheet open={way === "new"} title={t("name")} close={tc("cancel")} onClose={() => setWay(null)}>
+      <Sheet scrolls open={way === "new"} title={t("name")} close={tc("cancel")} onClose={() => setWay(null)}>
         <TextInput
           value={name}
           onChangeText={setName}

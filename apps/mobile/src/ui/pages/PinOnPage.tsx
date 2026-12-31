@@ -45,7 +45,7 @@ export function PinOnPage({ runId, text, onClose }: { runId: string; text: strin
     );
   };
   return (
-    <Sheet open title={t("title")} close={tv("close")} onClose={onClose}>
+    <Sheet scrolls open title={t("title")} close={tv("close")} onClose={onClose}>
       {pinned ? (
         <>
           <Note tone="ok">{t("done", { page: pinned.name })}</Note>

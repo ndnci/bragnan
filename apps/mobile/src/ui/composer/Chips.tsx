@@ -6,7 +6,15 @@ import { formatMinutes } from "@bragnan/client/requestLimits";
 import { thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
 import { useTheme } from "../theme";
-import { asBefore, useCurrency, useModels, useUrgentRule, type Change, type Message } from "./message";
+import {
+  asBefore,
+  useCurrency,
+  useModels,
+  useUrgentRule,
+  type Accepts,
+  type Change,
+  type Message,
+} from "./message";
 import type { Pane } from "./More";
 import { Text } from "@/ui/Text";
 import { useRefused } from "../failure";
@@ -15,10 +23,12 @@ export function MessageChips({
   message,
   onChange,
   onOpen,
+  accepts,
 }: {
   message: Message;
   onChange: Change;
   onOpen: (pane: Pane) => void;
+  accepts: Accepts;
 }) {
   const t = useTranslations("shared.limits.chip");
   const te = useTranslations("shared.message");
@@ -27,6 +37,7 @@ export function MessageChips({
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
   const tg = useTranslations("shared.asGoal");
+  const ta = useTranslations("shared.acceptAll");
   const rule = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
@@ -45,7 +56,17 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!message.edits && !active && !urgent && !research && !check && !goal && !thinking && !budget)
+  if (
+    !message.edits &&
+    !accepts.on &&
+    !active &&
+    !urgent &&
+    !research &&
+    !check &&
+    !goal &&
+    !thinking &&
+    !budget
+  )
     return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
@@ -63,6 +84,16 @@ export function MessageChips({
           name={`${te("editing")}. ${te("editAbout")}`}
           remove={te("editLeave")}
           onRemove={() => onChange(asBefore)}
+        />
+      )}
+      {accepts.on && (
+        <Chip
+          icon="acceptAll"
+          label={ta("chip")}
+          name={`${ta("chip")}: ${ta("about")}`}
+          remove={ta("remove")}
+          onOpen={() => onOpen("more")}
+          onRemove={() => accepts.set(false)}
         />
       )}
       {active && (

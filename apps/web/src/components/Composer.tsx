@@ -1,12 +1,13 @@
 "use client";
 
-import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Anchor, Menu, Progress, Switch, Textarea, Tooltip } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowUp,
   IconBolt,
   IconBulb,
   IconCheck,
+  IconChecks,
   IconChevronDown,
   IconCoins,
   IconCpu,
@@ -23,6 +24,7 @@ import {
   IconRestore,
   IconRocket,
   IconShieldCheck,
+  IconShieldQuestion,
   IconTargetArrow,
   IconTelescope,
   IconVolumeOff,
@@ -71,6 +73,7 @@ import {
 } from "@bragnan/client/requestLimits";
 import { offersThinking, thinkingOff, type Thinking } from "@bragnan/client/thinking";
 import { urgentRule } from "@bragnan/client/urgent";
+import type { Accepting } from "@/lib/accepting";
 import type { Private } from "@/lib/requestLimits";
 import { useUrgentRule } from "@/lib/preferences";
 import { useUsual } from "@/lib/usual";
@@ -88,7 +91,8 @@ import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
 import { ThinkingPicker } from "./composer/ThinkingPicker";
 import { PrivateChip } from "./composer/PrivateChip";
-import { RequestChips } from "./composer/RequestChips";
+import { AcceptChip, RequestChips } from "./composer/RequestChips";
+import { MenuCheck } from "./MenuCheck";
 import { EditingChip, NewTopicChip, TopicChip } from "./composer/TopicChip";
 import { useNotify } from "./panels/ui";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
@@ -151,6 +155,8 @@ export interface ComposerProps {
   topic?: { id: string; title: string; onLeave: () => void } | null;
   /** The conversation on screen is private: what follows is too, until the person leaves it. */
   secret?: { how: Private; onLeave: () => void; onDelete: () => void } | null;
+  /** Whether what is done in the conversation on screen is accepted beforehand (ADR-0283). */
+  accepting?: Accepting | null;
   /** Above the box, in the bar that stays at the bottom. */
   above?: ReactNode;
   /** In a widget of a page (ADR-0260), at its place there, and not at the bottom of the screen. */
@@ -174,6 +180,7 @@ export function Composer({
   onTopic = false,
   topic = null,
   secret = null,
+  accepting = null,
   above,
   within = false,
 }: ComposerProps) {
@@ -186,6 +193,7 @@ export function Composer({
   const tu = useTranslations("urgent");
   const tv = useTranslations("selfCheck");
   const tg = useTranslations("asGoal");
+  const ta = useTranslations("acceptAll");
   const tus = useTranslations("usual");
   const notify = useNotify();
   const urgent = urgentRule(useUrgentRule()[0]);
@@ -205,6 +213,7 @@ export function Composer({
   const mayResearch = useCan("deep_research");
   const checks = useOffered("self_check");
   const goals = useOffered("goals");
+  const mayAccept = useOffered("accept_all");
   const mayGoOn = useCan("automations");
   const fileInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -546,7 +555,18 @@ export function Composer({
   // While a message is changed, the one on screen may still be answered: its button is not here.
   const working = busy && !editing;
   // What is said while it works is part of the request in progress: it is given nothing.
-  const given = !(working && own === null) && !sameOptions({ ...options, private: null }, NO_OPTIONS);
+  const given =
+    !(working && own === null) && !sameOptions({ ...options, private: null, acceptAll: false }, NO_OPTIONS);
+  // Accepted beforehand (ADR-0283): the conversation on screen, at once; or the one that the message starts.
+  const here =
+    editing || (newTopic && onTopic) || (options.private !== null && options.private !== secret?.how)
+      ? null
+      : accepting;
+  const accepts = here ? here.on : mayAccept && options.acceptAll;
+  const setAccepts = (on: boolean) => (here ? here.set(on) : setOption({ acceptAll: on }));
+  const acceptOff = here?.shared ? ta("shared") : null;
+  /** What would be kept for the next requests: in a conversation, what they turned on there too. */
+  const keepable = { ...options, acceptAll: here ? here.on || usual.acceptAll : options.acceptAll };
   const blocked = !canSend && !onUnavailable;
   const over = working ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
   // Sent apart from what is on screen: only when something is, or the two would do the same.
@@ -637,6 +657,20 @@ export function Composer({
       off: urgent === "off" ? tu("hint.off") : null,
       run: () => setOption({ urgent: true }),
     },
+    accept: mayAccept && {
+      title: ta("title"),
+      about: ta("hint"),
+      icon: <IconChecks size={18} aria-hidden="true" />,
+      off: acceptOff,
+      run: () => setAccepts(true),
+    },
+    "accept off": mayAccept &&
+      accepts && {
+        title: ta("remove"),
+        about: ta("offAbout"),
+        icon: <IconShieldQuestion size={18} aria-hidden="true" />,
+        run: () => setAccepts(false),
+      },
     plain: !sameUsual(usual, NO_OPTIONS) && {
       title: tco("plain.name"),
       about: tco("plain.about"),
@@ -791,6 +825,7 @@ export function Composer({
           (topic && !busy) ||
           (newTopic && onTopic) ||
           given ||
+          accepts ||
           options.private ||
           secret) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
@@ -808,6 +843,7 @@ export function Composer({
             )}
             {newTopic && onTopic && !editing && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
+            {accepts && <AcceptChip onRemove={() => setAccepts(false)} />}
             <RequestChips
               options={given ? options : NO_OPTIONS}
               onChange={setOptions}
@@ -967,6 +1003,37 @@ export function Composer({
               </Menu.Target>
             </Tooltip>
             <Menu.Dropdown>
+              {mayAccept && (
+                <>
+                  {/* On at any moment, also while a request works or waits: it is the conversation's, not the message's. */}
+                  <MenuCheck
+                    checked={accepts}
+                    onChange={setAccepts}
+                    closeMenuOnClick
+                    icon={<IconChecks size={16} aria-hidden="true" />}
+                    rightSection={
+                      <Switch
+                        component="span"
+                        size="xs"
+                        checked={accepts}
+                        readOnly
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="pointer-events-none"
+                      />
+                    }
+                    disabled={acceptOff !== null}
+                    data-reason-shown
+                    data-testid="accept-all"
+                  >
+                    <span className="flex flex-col" data-explained>
+                      <span>{ta("title")}</span>
+                      <span className="max-w-[240px] text-[11px] text-muted">{acceptOff ?? ta("hint")}</span>
+                    </span>
+                  </MenuCheck>
+                  <Menu.Divider />
+                </>
+              )}
               <Menu.Item
                 leftSection={<IconTelescope size={16} aria-hidden="true" />}
                 rightSection={options.research ? <IconCheck size={14} aria-hidden="true" /> : null}
@@ -1061,20 +1128,22 @@ export function Composer({
                   {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
                 </span>
               </Menu.Item>
-              {!editing && !sameUsual(options, usual) && (
+              {!editing && !sameUsual(keepable, usual) && (
                 <Menu.Item
                   leftSection={<IconPinned size={16} aria-hidden="true" />}
-                  onClick={() => keepUsual(asUsual(options), { onSuccess: () => notify.saved(tus("kept")) })}
+                  onClick={() => keepUsual(asUsual(keepable), { onSuccess: () => notify.saved(tus("kept")) })}
                 >
                   <span className="flex flex-col" data-explained>
-                    <span>{tus(sameUsual(options, NO_OPTIONS) ? "keepNone" : "keep")}</span>
+                    <span>{tus(sameUsual(keepable, NO_OPTIONS) ? "keepNone" : "keep")}</span>
                     <span className="max-w-[240px] text-[11px] text-muted">
                       {tus(
-                        sameUsual(options, NO_OPTIONS)
+                        sameUsual(keepable, NO_OPTIONS)
                           ? "keepNoneHint"
-                          : options.research
-                            ? "keepResearchHint"
-                            : "keepHint",
+                          : keepable.acceptAll
+                            ? "keepAcceptHint"
+                            : options.research
+                              ? "keepResearchHint"
+                              : "keepHint",
                       )}
                     </span>
                   </span>

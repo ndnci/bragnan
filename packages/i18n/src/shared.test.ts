@@ -80,6 +80,7 @@ interface Web {
   advice: Texts;
   selfCheck: Texts;
   asGoal: Texts;
+  acceptAll: Texts;
   dislike: Texts;
   together: Texts;
   thread: Texts;
@@ -235,7 +236,10 @@ function shared() {
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
             },
-            usual: only(web.usual, "keep keepHint keepResearchHint keepNone keepNoneHint kept"),
+            usual: only(
+              web.usual,
+              "keep keepHint keepResearchHint keepAcceptHint keepNone keepNoneHint kept",
+            ),
             commands: only(web.commands, "label new topic plain budget model attach stop help"),
             privately: web.private.send,
             limits: only(
@@ -268,6 +272,7 @@ function shared() {
               moreInfo: web.tips.goal.more,
               cancel: web.common.cancel,
             },
+            acceptAll: only(web.acceptAll, "title hint chip about remove offAbout shared still conversation"),
             asGoal: {
               ...web.asGoal,
               refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),

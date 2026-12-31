@@ -147,6 +147,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "every new request checks its answer before it gives it: true or false",
     ),
     (
+        "usual-accept-all",
+        "preferences.usual_accept_all",
+        "every new conversation accepts beforehand what your assistant does, but for a few things such as paying: true or false",
+    ),
+    (
         "usual-budget-micros",
         "preferences.usual_budget_micros",
         "the most each new request may cost, in millionths of the currency of the instance; 0 for no limit of its own",

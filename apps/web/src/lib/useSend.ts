@@ -11,6 +11,7 @@ import type { OutgoingFile } from "@/components/Composer";
 import { choicePlace } from "@/components/composer/ModelPicker";
 import { useNotify } from "@/components/panels/ui";
 import { useCurrentWorkspace } from "@/components/WorkspaceIcon";
+import { useOffered } from "./access";
 import { modelChoiceKeys, uploadFile, useStartRun } from "./api";
 import { errorMessage, saidHere } from "./errors";
 import type { Private } from "./requestLimits";
@@ -51,6 +52,7 @@ export function useSend({
   const fail = useSaysFailure();
   const startRun = useStartRun();
   const place = choicePlace(useCurrentWorkspace());
+  const mayAccept = useOffered("accept_all");
   /** Progress (0..1) of the files. */
   const [uploading, setUploading] = useState<number | null>(null);
 
@@ -105,6 +107,8 @@ export function useSend({
         thinking: options.thinking ?? undefined,
         urgent: options.urgent || undefined,
         check: options.check || undefined,
+        // A new conversation starts as the message box showed; one that goes on is as it was left.
+        accept_all: mayAccept && (apart || !run) ? options.acceptAll : undefined,
         goal: options.goal || undefined,
         budget_micros: options.budgetMicros ?? undefined,
         time_limit_min: options.minutes ?? undefined,
@@ -121,6 +125,7 @@ export function useSend({
             files: [...again.names, ...files.map((f) => f.label)],
             conversationId: created.run.conversation_id,
             private: created.run.private as Private | null | undefined,
+            acceptAll: created.run.accept_all === true,
             fresh: true,
             edits: again.edits,
           });

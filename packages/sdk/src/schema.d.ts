@@ -9694,6 +9694,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/accept-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Accepts beforehand what the assistant does in the conversation of this request (ADR-0283), or not any more. What
+         *     already waits for the person there goes on, but for the few things that always wait, such as paying.
+         */
+        put: operations["setAcceptAll"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/answer": {
         parameters: {
             query?: never;
@@ -12618,6 +12638,9 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcceptAllRequest: {
+            accept_all: boolean;
+        };
         /** @description What a check that needs care becomes. */
         AcceptCheckRequest: {
             /** @description Left as it is, on purpose; false takes it back. */
@@ -16379,6 +16402,12 @@ export interface components {
             skip_test?: boolean;
         };
         CreateRunRequest: {
+            /**
+             * @description What the assistant does in this conversation is accepted beforehand (ADR-0283), from this message on: it stops asking, but
+             *     for a few things such as paying. `false` takes it back; without it, the conversation stays as it is. Refused with
+             *     `feature_off` (field `accept_all`) when an administrator turned it off.
+             */
+            accept_all?: boolean | null;
             /**
              * @description With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,
              *     its budget and its time are not taken again, for a client that showed them and let the person change them.
@@ -21817,6 +21846,8 @@ export interface components {
              *     to start at once) or `off` (no request is urgent).
              */
             urgent: string;
+            /** @description What the assistant does in it is accepted beforehand (ADR-0283). */
+            usual_accept_all: boolean;
             /**
              * Format: int64
              * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
@@ -23166,6 +23197,8 @@ export interface components {
             then?: string | null;
         };
         RunDto: {
+            /** @description What the assistant does in its conversation is accepted beforehand (ADR-0283). `null` where it cannot be: others write there. */
+            accept_all?: boolean | null;
             /**
              * @description What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
              *     words say that it cannot wait, and it could go before their other requests.
@@ -26022,6 +26055,8 @@ export interface components {
             topics?: string | null;
             /** @description `all`, `needed` or `off`. */
             urgent?: string | null;
+            /** @description What the assistant does in it is accepted beforehand (ADR-0283). */
+            usual_accept_all?: boolean | null;
             /**
              * Format: int64
              * @description The most it may cost, in millionths of the currency of the instance; 0: no limit of its own.
@@ -51398,6 +51433,55 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAcceptAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptAllRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

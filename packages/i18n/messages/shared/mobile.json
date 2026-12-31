@@ -1177,6 +1177,7 @@
       "keep": "Keep for the next ones",
       "keepHint": "Every new request starts with these options, until you change them.",
       "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+      "keepAcceptHint": "Every new conversation starts with everything accepted: Bragnan acts without asking you first, until you change it.",
       "keepNone": "Start with no option",
       "keepNoneHint": "The next requests are given nothing by default any more.",
       "kept": "Kept for the next requests"
@@ -1389,6 +1390,10 @@
         "self_check": {
           "name": "Checking before it answers",
           "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, 3 corrections at most."
+        },
+        "accept_all": {
+          "name": "Accept everything",
+          "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it."
         },
         "advice": {
           "name": "Advice under an answer",
@@ -1706,6 +1711,17 @@
       "resumeInfo": "Bragnan begins the next turn towards this goal.",
       "moreInfo": "All its turns are used. This gives it 10 more, and each one costs like a request.",
       "cancel": "Cancel"
+    },
+    "acceptAll": {
+      "title": "Accept everything",
+      "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
+      "chip": "Everything accepted",
+      "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+      "remove": "Ask me again",
+      "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
+      "shared": "Others write in this conversation: what is done there is accepted one by one.",
+      "still": "Everything is accepted in this conversation, but this is one of the few things Bragnan always asks you.",
+      "conversation": "In this whole conversation"
     },
     "asGoal": {
       "title": "Goal",
@@ -4465,6 +4481,7 @@
       "keep": "Conserver pour les prochaines",
       "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
       "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+      "keepAcceptHint": "Dans chaque nouvelle conversation, tout est accepté : Bragnan agit sans vous demander avant, jusqu’à ce que vous le changiez.",
       "keepNone": "Commencer sans option",
       "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
       "kept": "Conservé pour les prochaines demandes"
@@ -4677,6 +4694,10 @@
         "self_check": {
           "name": "Vérification avant de répondre",
           "about": "Chacun peut demander à Bragnan de relire sa réponse point par point par rapport à la demande, et de la corriger avant de la donner. Il le propose lui-même quand une demande a beaucoup de conditions. Chaque vérification utilise de nouveau le modèle, avec 3 corrections au plus."
+        },
+        "accept_all": {
+          "name": "Tout accepter",
+          "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler."
         },
         "advice": {
           "name": "Conseils sous une réponse",
@@ -4994,6 +5015,17 @@
       "resumeInfo": "Bragnan commence le tour suivant vers cet objectif.",
       "moreInfo": "Tous ses tours sont utilisés. Il en reçoit 10 de plus, et chacun coûte autant qu’une demande.",
       "cancel": "Annuler"
+    },
+    "acceptAll": {
+      "title": "Tout accepter",
+      "hint": "Dans cette conversation, Bragnan ne demande plus avant d’agir, et ce qui vous attend continue aussitôt.",
+      "chip": "Tout est accepté",
+      "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander avant. Il demande encore avant de payer, de supprimer une entrée de votre coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+      "remove": "Me redemander",
+      "offAbout": "Dès la prochaine action, Bragnan vous demande avant d’agir dans cette conversation.",
+      "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",
+      "still": "Tout est accepté dans cette conversation, mais ceci fait partie des rares choses que Bragnan vous demande toujours.",
+      "conversation": "Dans toute cette conversation"
     },
     "asGoal": {
       "title": "Objectif",
@@ -7753,6 +7785,7 @@
       "keep": "Mantener para las siguientes",
       "keepHint": "Cada nueva solicitud empieza con estas opciones, hasta que las cambies.",
       "keepResearchHint": "Cada nueva solicitud se convierte en una investigación profunda, mucho más lenta y costosa, hasta que la cambies.",
+      "keepAcceptHint": "Cada nueva conversación comienza con todo aceptado: Bragnan actúa sin preguntarte primero, hasta que lo cambies.",
       "keepNone": "Empezar sin ninguna opción",
       "keepNoneHint": "Las próximas solicitudes ya no reciben nada por defecto.",
       "kept": "Mantenido para las próximas solicitudes"
@@ -7965,6 +7998,10 @@
         "self_check": {
           "name": "Comprobar antes de responder",
           "about": "Las personas pueden pedirle a Bragnan que repase su respuesta punto por punto frente a lo que pidieron y que la corrija antes de que la vean. Lo propone por sí mismo cuando una solicitud tiene muchas condiciones. Cada comprobación vuelve a usar el modelo, con 3 correcciones como máximo."
+        },
+        "accept_all": {
+          "name": "Aceptar todo",
+          "about": "Las personas pueden detener las preguntas en una conversación: el asistente entonces actúa sin preguntarles primero. Sigue preguntando antes de pagar, eliminar una entrada de la bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo."
         },
         "advice": {
           "name": "Consejos bajo una respuesta",
@@ -8282,6 +8319,17 @@
       "resumeInfo": "Bragnan inicia el siguiente turno hacia este objetivo.",
       "moreInfo": "Todos sus turnos están usados. Esto le da 10 más, y cada uno cuesta como una solicitud.",
       "cancel": "Cancelar"
+    },
+    "acceptAll": {
+      "title": "Aceptar todo",
+      "hint": "En esta conversación, Bragnan deja de preguntar antes de actuar, y lo que te espera continúa de inmediato.",
+      "chip": "Todo aceptado",
+      "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
+      "remove": "Preguntarme de nuevo",
+      "offAbout": "A partir de la siguiente acción, Bragnan te pregunta antes de actuar en esta conversación.",
+      "shared": "Otras personas escriben en esta conversación: lo que se hace allí se acepta cosa por cosa.",
+      "still": "Todo está aceptado en esta conversación, pero esto es una de las pocas cosas que Bragnan siempre te pregunta.",
+      "conversation": "En toda esta conversación"
     },
     "asGoal": {
       "title": "Meta",
@@ -11041,6 +11089,7 @@
       "keep": "Mantieni per le prossime",
       "keepHint": "Ogni nuova richiesta inizia con queste opzioni, finché non le modifichi.",
       "keepResearchHint": "Ogni nuova richiesta diventa una ricerca approfondita, molto più lenta e costosa, finché non la modifichi.",
+      "keepAcceptHint": "Ogni nuova conversazione inizia con tutto accettato: Bragnan agisce senza chiedertelo prima, finché non lo cambi.",
       "keepNone": "Inizia senza opzioni",
       "keepNoneHint": "Le prossime richieste non ricevono più nulla per impostazione predefinita.",
       "kept": "Mantenute per le prossime richieste"
@@ -11253,6 +11302,10 @@
         "self_check": {
           "name": "Controllo prima di rispondere",
           "about": "Le persone possono chiedere a Bragnan di esaminare la sua risposta punto per punto rispetto a ciò che hanno chiesto e di correggerla prima di vederla. Lo propone da solo quando una richiesta ha molte condizioni. Ogni controllo usa di nuovo il modello, al massimo 3 correzioni."
+        },
+        "accept_all": {
+          "name": "Accetta tutto",
+          "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo."
         },
         "advice": {
           "name": "Consigli sotto una risposta",
@@ -11570,6 +11623,17 @@
       "resumeInfo": "Bragnan inizia il turno successivo verso questo obiettivo.",
       "moreInfo": "Tutti i suoi turni sono usati. Questo gliene dà altri 10, e ciascuno costa come una richiesta.",
       "cancel": "Annulla"
+    },
+    "acceptAll": {
+      "title": "Accetta tutto",
+      "hint": "In questa conversazione, Bragnan smette di chiedere prima di agire, e ciò che ti aspetta prosegue subito.",
+      "chip": "Tutto accettato",
+      "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, eliminare una voce della tua cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
+      "remove": "Chiedimelo di nuovo",
+      "offAbout": "Dalla prossima azione in poi, Bragnan ti chiede prima di agire in questa conversazione.",
+      "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",
+      "still": "In questa conversazione è tutto accettato, ma questa è una delle poche cose che Bragnan ti chiede sempre.",
+      "conversation": "In tutta questa conversazione"
     },
     "asGoal": {
       "title": "Obiettivo",
@@ -14329,6 +14393,7 @@
       "keep": "Für die nächsten behalten",
       "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
       "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+      "keepAcceptHint": "Jede neue Unterhaltung beginnt damit, dass alles akzeptiert ist: Bragnan handelt, ohne dich zuerst zu fragen, bis du das änderst.",
       "keepNone": "Ohne Option beginnen",
       "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
       "kept": "Für die nächsten Anfragen behalten"
@@ -14541,6 +14606,10 @@
         "self_check": {
           "name": "Prüfen, bevor es antwortet",
           "about": "Personen können Bragnan bitten, seine Antwort Punkt für Punkt anhand ihrer Anfrage durchzugehen und sie zu korrigieren, bevor sie sie sehen. Es schlägt dies von sich aus vor, wenn eine Anfrage viele Bedingungen enthält. Jede Prüfung nutzt das Modell erneut, höchstens 3 Korrekturen."
+        },
+        "accept_all": {
+          "name": "Alles akzeptieren",
+          "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren."
         },
         "advice": {
           "name": "Tipps unter einer Antwort",
@@ -14858,6 +14927,17 @@
       "resumeInfo": "Bragnan beginnt den nächsten Zug in Richtung dieses Ziels.",
       "moreInfo": "Alle seine Züge sind verbraucht. Dies gibt ihm 10 weitere, und jeder kostet wie eine Anfrage.",
       "cancel": "Abbrechen"
+    },
+    "acceptAll": {
+      "title": "Alles akzeptieren",
+      "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
+      "chip": "Alles akzeptiert",
+      "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag deines Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+      "remove": "Wieder fragen",
+      "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
+      "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",
+      "still": "In dieser Unterhaltung ist alles akzeptiert, aber das ist eines der wenigen Dinge, die Bragnan dich immer fragt.",
+      "conversation": "In dieser ganzen Unterhaltung"
     },
     "asGoal": {
       "title": "Ziel",
@@ -17617,6 +17697,7 @@
       "keep": "Bewaren voor de volgende",
       "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
       "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+      "keepAcceptHint": "Elk nieuw gesprek begint met alles geaccepteerd: Bragnan handelt zonder je eerst te vragen, totdat je dit wijzigt.",
       "keepNone": "Beginnen zonder optie",
       "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
       "kept": "Bewaard voor de volgende verzoeken"
@@ -17829,6 +17910,10 @@
         "self_check": {
           "name": "Controleren voordat het antwoordt",
           "about": "Mensen kunnen Bragnan vragen om zijn antwoord punt voor punt te toetsen aan wat ze hebben gevraagd, en het te corrigeren voordat ze het zien. Het stelt dit zelf voor wanneer een verzoek veel voorwaarden heeft. Elke controle gebruikt het model opnieuw, maximaal 3 correcties."
+        },
+        "accept_all": {
+          "name": "Alles accepteren",
+          "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren."
         },
         "advice": {
           "name": "Advies onder een antwoord",
@@ -18146,6 +18231,17 @@
       "resumeInfo": "Bragnan begint de volgende beurt richting dit doel.",
       "moreInfo": "Al zijn beurten zijn gebruikt. Dit geeft het 10 extra, en elke beurt kost als een verzoek.",
       "cancel": "Annuleren"
+    },
+    "acceptAll": {
+      "title": "Alles accepteren",
+      "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
+      "chip": "Alles geaccepteerd",
+      "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder je eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit je kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+      "remove": "Mij opnieuw vragen",
+      "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
+      "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",
+      "still": "Alles is geaccepteerd in dit gesprek, maar dit is een van de weinige dingen waarnaar Bragnan je altijd vraagt.",
+      "conversation": "In dit hele gesprek"
     },
     "asGoal": {
       "title": "Doel",
@@ -20905,6 +21001,7 @@
       "keep": "Manter para os próximos",
       "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
       "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+      "keepAcceptHint": "Cada nova conversa começa com tudo aceite: o Bragnan age sem perguntar primeiro, até que isso seja alterado.",
       "keepNone": "Começar sem opção",
       "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
       "kept": "Mantido para os próximos pedidos"
@@ -21117,6 +21214,10 @@
         "self_check": {
           "name": "Verificação antes de responder",
           "about": "As pessoas podem pedir ao Bragnan que reveja a sua resposta ponto por ponto em relação ao que pediram e que a corrija antes de a ver. Ele propõe isso por conta própria quando um pedido tem muitas condições. Cada verificação usa o modelo novamente, no máximo 3 correções."
+        },
+        "accept_all": {
+          "name": "Aceitar tudo",
+          "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo."
         },
         "advice": {
           "name": "Conselhos por baixo de uma resposta",
@@ -21434,6 +21535,17 @@
       "resumeInfo": "O Bragnan inicia o próximo turno em direção a esta meta.",
       "moreInfo": "Todos os turnos dele foram usados. Isto dá-lhe mais 10, e cada um custa como um pedido.",
       "cancel": "Cancelar"
+    },
+    "acceptAll": {
+      "title": "Aceitar tudo",
+      "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
+      "chip": "Tudo aceite",
+      "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do seu cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+      "remove": "Perguntar-me novamente",
+      "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
+      "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
+      "still": "Tudo está aceite nesta conversa, mas esta é uma das poucas coisas que o Bragnan lhe pergunta sempre.",
+      "conversation": "Nesta conversa inteira"
     },
     "asGoal": {
       "title": "Meta",
@@ -24193,6 +24305,7 @@
       "keep": "Behåll för de nästa",
       "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
       "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+      "keepAcceptHint": "Varje ny konversation börjar med att allt är accepterat: Bragnan agerar utan att fråga dig först, tills du ändrar det.",
       "keepNone": "Börja utan alternativ",
       "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
       "kept": "Behålls för de nästa förfrågningarna"
@@ -24405,6 +24518,10 @@
         "self_check": {
           "name": "Kontroll innan det svarar",
           "about": "Folk kan be Bragnan att gå igenom sitt svar punkt för punkt mot vad de bad om, och att rätta det innan de ser det. Det föreslår detta själv när en förfrågan har många villkor. Varje kontroll använder modellen igen, högst 3 rättelser."
+        },
+        "accept_all": {
+          "name": "Acceptera allt",
+          "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den."
         },
         "advice": {
           "name": "Råd under ett svar",
@@ -24722,6 +24839,17 @@
       "resumeInfo": "Bragnan börjar nästa omgång mot detta mål.",
       "moreInfo": "Alla dess omgångar är använda. Detta ger den 10 fler, och var och en kostar som en förfrågan.",
       "cancel": "Avbryt"
+    },
+    "acceptAll": {
+      "title": "Acceptera allt",
+      "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
+      "chip": "Allt accepterat",
+      "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, raderar en post i ditt valv eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+      "remove": "Fråga mig igen",
+      "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
+      "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
+      "still": "Allt är accepterat i den här konversationen, men detta är en av de få saker Bragnan alltid frågar dig om.",
+      "conversation": "I hela den här konversationen"
     },
     "asGoal": {
       "title": "Mål",
@@ -27481,6 +27609,7 @@
       "keep": "Behold til de næste",
       "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
       "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+      "keepAcceptHint": "Hver ny samtale starter med alt accepteret: Bragnan handler uden først at spørge dig, indtil du ændrer det.",
       "keepNone": "Start uden valgmuligheder",
       "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
       "kept": "Beholdt til de næste anmodninger"
@@ -27693,6 +27822,10 @@
         "self_check": {
           "name": "Tjek før det svarer",
           "about": "Folk kan bede Bragnan om at gennemgå sit svar punkt for punkt i forhold til det, de bad om, og rette det, før de ser det. Bragnan foreslår det selv, når en anmodning har mange betingelser. Hvert tjek bruger modellen igen, højst 3 rettelser."
+        },
+        "accept_all": {
+          "name": "Accepter alt",
+          "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den."
         },
         "advice": {
           "name": "Råd under et svar",
@@ -28010,6 +28143,17 @@
       "resumeInfo": "Bragnan begynder den næste runde mod dette mål.",
       "moreInfo": "Alle dens runder er brugt. Dette giver den 10 mere, og hver enkelt koster som en anmodning.",
       "cancel": "Annuller"
+    },
+    "acceptAll": {
+      "title": "Accepter alt",
+      "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
+      "chip": "Alt accepteret",
+      "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+      "remove": "Spørg mig igen",
+      "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
+      "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
+      "still": "Alt er accepteret i denne samtale, men dette er en af de få ting, Bragnan altid spørger dig om.",
+      "conversation": "I hele denne samtale"
     },
     "asGoal": {
       "title": "Mål",
@@ -30769,6 +30913,7 @@
       "keep": "Behold for de neste",
       "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
       "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+      "keepAcceptHint": "Hver nye samtale starter med at alt er godtatt: Bragnan handler uten å spørre deg først, helt til du endrer det.",
       "keepNone": "Start uten noe valg",
       "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
       "kept": "Beholdt for de neste forespørslene"
@@ -30981,6 +31126,10 @@
         "self_check": {
           "name": "Kontroll før det svarer",
           "about": "Personer kan be Bragnan om å gå gjennom svaret sitt punkt for punkt mot det de ba om, og rette det før de ser det. Det foreslår dette selv når en forespørsel har mange betingelser. Hver kontroll bruker modellen igjen, maksimalt 3 rettelser."
+        },
+        "accept_all": {
+          "name": "Godta alt",
+          "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den."
         },
         "advice": {
           "name": "Råd under et svar",
@@ -31298,6 +31447,17 @@
       "resumeInfo": "Bragnan starter neste runde mot dette målet.",
       "moreInfo": "Alle rundene er brukt. Dette gir det 10 flere, og hver enkelt koster som en forespørsel.",
       "cancel": "Avbryt"
+    },
+    "acceptAll": {
+      "title": "Godta alt",
+      "hint": "I denne samtalen slutter Bragnan å spørre før den handler, og det som venter på deg, går videre med en gang.",
+      "chip": "Alt godtatt",
+      "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet ditt eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
+      "remove": "Spør meg igjen",
+      "offAbout": "Fra neste handling av spør Bragnan deg før den handler i denne samtalen.",
+      "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",
+      "still": "Alt er godtatt i denne samtalen, men dette er en av de få tingene Bragnan alltid spør deg om.",
+      "conversation": "I hele denne samtalen"
     },
     "asGoal": {
       "title": "Mål",
@@ -34057,6 +34217,7 @@
       "keep": "Säilytä seuraaville",
       "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
       "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+      "keepAcceptHint": "Jokainen uusi keskustelu alkaa niin, että kaikki on hyväksytty: Bragnan toimii kysymättä sinulta ensin, kunnes muutat asetusta.",
       "keepNone": "Aloita ilman valintaa",
       "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
       "kept": "Säilytetty seuraaville pyynnöille"
@@ -34269,6 +34430,10 @@
         "self_check": {
           "name": "Tarkistaminen ennen vastaamista",
           "about": "Ihmiset voivat pyytää Bragnania käymään vastauksensa läpi kohta kohdalta sen suhteen, mitä he pyysivät, ja korjaamaan sen ennen kuin he näkevät sen. Se ehdottaa tätä itse, kun pyynnössä on monia ehtoja. Jokainen tarkistus käyttää mallia uudelleen, enintään 3 korjausta."
+        },
+        "accept_all": {
+          "name": "Hyväksy kaikki",
+          "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä."
         },
         "advice": {
           "name": "Neuvot vastauksen alla",
@@ -34586,6 +34751,17 @@
       "resumeInfo": "Bragnan aloittaa seuraavan kierroksen kohti tätä tavoitetta.",
       "moreInfo": "Kaikki sen kierrokset on käytetty. Tämä antaa sille 10 lisää, ja jokainen maksaa kuin pyyntö.",
       "cancel": "Peruuta"
+    },
+    "acceptAll": {
+      "title": "Hyväksy kaikki",
+      "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
+      "chip": "Kaikki hyväksytty",
+      "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy silti ennen kuin maksaa, poistaa holvisi merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+      "remove": "Kysy minulta uudelleen",
+      "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
+      "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
+      "still": "Kaikki on hyväksytty tässä keskustelussa, mutta tämä on yksi niistä harvoista asioista, joista Bragnan kysyy sinulta aina.",
+      "conversation": "Koko tässä keskustelussa"
     },
     "asGoal": {
       "title": "Tavoite",
@@ -37345,6 +37521,7 @@
       "keep": "保留给后续请求",
       "keepHint": "每个新请求都会以这些选项开头，直到您更改它们。",
       "keepResearchHint": "每个新请求都会变成深度研究，速度慢得多且费用更高，直到您更改此设置。",
+      "keepAcceptHint": "每个新对话一开始都处于“全部接受”状态：Bragnan 会不经询问直接行动，直到您更改此设置。",
       "keepNone": "不启用任何选项",
       "keepNoneHint": "后续请求不再默认附带任何内容。",
       "kept": "已为后续请求保留"
@@ -37557,6 +37734,10 @@
         "self_check": {
           "name": "回答前先检查",
           "about": "用户可以要求 Bragnan 对照用户提出的要求逐点检查回答，并在用户看到之前进行修正。当请求包含许多条件时，它会主动提出此选项。每次检查都会再次调用模型，最多修正 3 次。"
+        },
+        "accept_all": {
+          "name": "全部接受",
+          "about": "人们可以在单个对话中停止询问：助手随后会不经询问直接行动。但在付款、删除保险库条目或更改实例设置之前，以及当页面试图操控它时，它仍会先询问。"
         },
         "advice": {
           "name": "回答下方的建议",
@@ -37874,6 +38055,17 @@
       "resumeInfo": "Bragnan 开始朝此目标推进下一轮。",
       "moreInfo": "它的所有轮次都已用完。这会再给它 10 个轮次，每个轮次的费用相当于一次请求。",
       "cancel": "取消"
+    },
+    "acceptAll": {
+      "title": "全部接受",
+      "hint": "在此对话中，Bragnan 行动前不再询问，等待您处理的事项会立即继续。",
+      "chip": "已全部接受",
+      "about": "在此对话中，Bragnan 会不经询问直接发送、更改和删除。但在付款、删除您的保险库条目或更改实例设置之前，以及当页面试图操控它时，它仍会先询问。",
+      "remove": "重新询问我",
+      "offAbout": "从下一个操作开始，Bragnan 在此对话中行动前会先询问您。",
+      "shared": "其他人也会在此对话中发言：其中的操作会逐项接受。",
+      "still": "此对话已全部接受，但这是 Bragnan 始终会询问您的少数事项之一。",
+      "conversation": "在整个对话中"
     },
     "asGoal": {
       "title": "目标",
@@ -40633,6 +40825,7 @@
       "keep": "次のリクエスト用に保持する",
       "keepHint": "変更するまで、新しいリクエストはすべてこれらのオプションで始まります。",
       "keepResearchHint": "変更するまで、新しいリクエストはすべてディープリサーチになり、ずっと遅くなり、費用も大幅に高くなります。",
+      "keepAcceptHint": "新しい会話はすべて、すべてを受け入れた状態で始まります。変更するまで、Bragnanは確認せずに行動します。",
       "keepNone": "オプションなしで開始",
       "keepNoneHint": "次のリクエストには、デフォルトで何も付かなくなります。",
       "kept": "次のリクエスト用に保持済み"
@@ -40845,6 +41038,10 @@
         "self_check": {
           "name": "回答前の確認",
           "about": "Bragnanに、リクエスト内容に照らして回答を項目ごとに見直し、表示前に修正するよう頼むことができます。リクエストに条件が多い場合は、Bragnan自身がこれを提案します。確認のたびにモデルを再度使用し、修正は最大3回です。"
+        },
+        "accept_all": {
+          "name": "すべてを受け入れる",
+          "about": "1つの会話の中で質問を止められます。アシスタントは確認せずに行動します。ただし、支払い、保管庫の項目の削除、インスタンスの設定変更、およびページが操作しようとする場合は、必ず確認します。"
         },
         "advice": {
           "name": "回答の下のアドバイス",
@@ -41162,6 +41359,17 @@
       "resumeInfo": "Bragnanはこの目標に向けた次のターンを始めます。",
       "moreInfo": "ターンはすべて使い切りました。これで10ターン追加され、各ターンはリクエストと同じだけのコストがかかります。",
       "cancel": "キャンセル"
+    },
+    "acceptAll": {
+      "title": "すべてを受け入れる",
+      "hint": "この会話では、Bragnanは行動する前に確認しなくなり、あなたを待っているものはすぐに進みます。",
+      "chip": "すべて受け入れ済み",
+      "about": "この会話では、Bragnanは確認せずに送信、変更、削除します。ただし、支払い、保管庫の項目の削除、インスタンスの設定変更、およびページが操作しようとする場合は、必ず確認します。",
+      "remove": "もう一度確認する",
+      "offAbout": "次の操作から、Bragnanはこの会話で行動する前に確認します。",
+      "shared": "この会話には他の人も書き込んでいます。そこで行われることは1つずつ受け入れられます。",
+      "still": "この会話ではすべてが受け入れられていますが、これはBragnanが必ず確認する数少ないことの1つです。",
+      "conversation": "この会話全体で"
     },
     "asGoal": {
       "title": "目標",
@@ -43921,6 +44129,7 @@
       "keep": "다음 요청에도 유지",
       "keepHint": "변경할 때까지 모든 새 요청이 이 옵션으로 시작합니다.",
       "keepResearchHint": "변경할 때까지 모든 새 요청이 훨씬 느리고 비용이 많이 드는 심층 리서치가 됩니다.",
+      "keepAcceptHint": "모든 새 대화는 모두 수락된 상태로 시작합니다. 변경하기 전까지 Bragnan은 먼저 묻지 않고 행동합니다.",
       "keepNone": "옵션 없이 시작",
       "keepNoneHint": "이제 다음 요청에는 기본적으로 아무것도 주어지지 않습니다.",
       "kept": "다음 요청에도 유지됨"
@@ -44133,6 +44342,10 @@
         "self_check": {
           "name": "답변 전 확인",
           "about": "사용자는 Bragnan에게 요청한 내용과 비교하여 답변을 항목별로 검토하고, 보기 전에 수정하도록 요청할 수 있습니다. 요청에 조건이 많으면 Bragnan이 스스로 제안합니다. 각 확인은 모델을 다시 사용하며, 최대 3회 수정합니다."
+        },
+        "accept_all": {
+          "name": "모두 수락",
+          "about": "사용자는 한 대화에서 질문을 멈출 수 있습니다. 그러면 어시스턴트가 먼저 묻지 않고 행동합니다. 다만 결제하거나, 보관함 항목을 삭제하거나, 인스턴스 설정을 변경할 때, 그리고 페이지가 어시스턴트를 조종하려 할 때는 여전히 먼저 묻습니다."
         },
         "advice": {
           "name": "답변 아래의 조언",
@@ -44450,6 +44663,17 @@
       "resumeInfo": "Bragnan이 이 목표를 향한 다음 턴을 시작합니다.",
       "moreInfo": "모든 턴이 사용되었습니다. 10개의 턴을 더 주며, 각 턴은 요청 하나와 같은 비용이 듭니다.",
       "cancel": "취소"
+    },
+    "acceptAll": {
+      "title": "모두 수락",
+      "hint": "이 대화에서 Bragnan은 행동하기 전에 묻지 않으며, 사용자를 기다리던 작업이 즉시 진행됩니다.",
+      "chip": "모두 수락됨",
+      "about": "이 대화에서 Bragnan은 먼저 묻지 않고 보내고, 변경하고, 삭제합니다. 다만 결제하거나, 보관함 항목을 삭제하거나, 인스턴스 설정을 변경할 때, 그리고 페이지가 어시스턴트를 조종하려 할 때는 여전히 먼저 묻습니다.",
+      "remove": "다시 묻기",
+      "offAbout": "다음 행동부터 Bragnan은 이 대화에서 행동하기 전에 먼저 묻습니다.",
+      "shared": "다른 사람들도 이 대화에 글을 씁니다. 그곳에서 이루어지는 작업은 하나씩 수락됩니다.",
+      "still": "이 대화에서는 모두 수락되어 있지만, 이것은 Bragnan이 항상 먼저 묻는 몇 안 되는 사항 중 하나입니다.",
+      "conversation": "이 대화 전체에서"
     },
     "asGoal": {
       "title": "목표",
@@ -47209,6 +47433,7 @@
       "keep": "الاحتفاظ بها للطلبات التالية",
       "keepHint": "يبدأ كل طلب جديد بهذه الخيارات، حتى تغيّرها.",
       "keepResearchHint": "يصبح كل طلب جديد بحثًا معمّقًا، أبطأ وأكثر تكلفة بكثير، حتى تغيّره.",
+      "keepAcceptHint": "تبدأ كل محادثة جديدة بقبول كل شيء: يتصرف Bragnan دون أن يسألك أولاً، إلى أن تغيّر ذلك.",
       "keepNone": "البدء بدون أي خيار",
       "keepNoneHint": "لم تعد الطلبات التالية تحصل على أي شيء افتراضيًا.",
       "kept": "تم الاحتفاظ بها للطلبات التالية"
@@ -47421,6 +47646,10 @@
         "self_check": {
           "name": "التحقق قبل الإجابة",
           "about": "يمكن للناس أن يطلبوا من Bragnan مراجعة إجابته نقطة بنقطة مقابل ما طلبوه، وتصحيحها قبل أن يروها. يقترح ذلك من تلقاء نفسه عندما يحتوي الطلب على شروط كثيرة. يستخدم كل تحقق النموذج مرة أخرى، بحد أقصى 3 تصحيحًا."
+        },
+        "accept_all": {
+          "name": "قبول كل شيء",
+          "about": "يمكن للأشخاص إيقاف الأسئلة في محادثة واحدة: يتصرف المساعد بعدها دون أن يسألهم أولاً. لكنه لا يزال يسأل قبل الدفع أو حذف مدخل من الخزنة أو تغيير إعدادات النسخة، وعندما تحاول صفحة التلاعب به."
         },
         "advice": {
           "name": "نصائح تحت الإجابة",
@@ -47738,6 +47967,17 @@
       "resumeInfo": "يبدأ Bragnan الجولة التالية نحو هذا الهدف.",
       "moreInfo": "تم استخدام جميع جولاته. يمنحه هذا 10 جولة إضافية، وكل واحدة تكلف مثل طلب.",
       "cancel": "إلغاء"
+    },
+    "acceptAll": {
+      "title": "قبول كل شيء",
+      "hint": "في هذه المحادثة، يتوقف Bragnan عن السؤال قبل أن يتصرف، وما ينتظرك يمضي فوراً.",
+      "chip": "كل شيء مقبول",
+      "about": "في هذه المحادثة، يرسل Bragnan ويغيّر ويحذف دون أن يسألك أولاً. لكنه لا يزال يسأل قبل الدفع أو حذف مدخل من خزنتك أو تغيير إعدادات النسخة، وعندما تحاول صفحة التلاعب به.",
+      "remove": "إعادة السؤال إليّ",
+      "offAbout": "من الإجراء التالي فصاعداً، يسألك Bragnan قبل أن يتصرف في هذه المحادثة.",
+      "shared": "يكتب آخرون في هذه المحادثة: ما يُفعل هناك يُقبل واحداً تلو الآخر.",
+      "still": "كل شيء مقبول في هذه المحادثة، لكن هذا أحد الأشياء القليلة التي يسألك عنها Bragnan دائماً.",
+      "conversation": "في هذه المحادثة بأكملها"
     },
     "asGoal": {
       "title": "هدف",
@@ -50497,6 +50737,7 @@
       "keep": "अगले अनुरोधों के लिए रखें",
       "keepHint": "हर नया अनुरोध इन विकल्पों के साथ शुरू होता है, जब तक आप उन्हें बदल नहीं देते।",
       "keepResearchHint": "हर नया अनुरोध गहन शोध बन जाता है, जो बहुत धीमा और अधिक महँगा है, जब तक आप इसे बदल नहीं देते।",
+      "keepAcceptHint": "हर नई बातचीत सब कुछ स्वीकार किए हुए शुरू होती है: जब तक आप इसे बदल नहीं देते, Bragnan पहले आपसे पूछे बिना काम करता है।",
       "keepNone": "बिना किसी विकल्प के शुरू करें",
       "keepNoneHint": "अब अगले अनुरोधों को डिफ़ॉल्ट रूप से कुछ भी नहीं दिया जाता।",
       "kept": "अगले अनुरोधों के लिए रखा गया"
@@ -50709,6 +50950,10 @@
         "self_check": {
           "name": "उत्तर देने से पहले जाँच",
           "about": "लोग Bragnan से कह सकते हैं कि वह अपने उत्तर को उनकी माँगों के अनुसार बिंदु-दर-बिंदु देखे, और दिखाने से पहले उसे सुधारे। जब किसी अनुरोध में कई शर्तें हों, तो वह स्वयं यह प्रस्ताव देता है। हर जाँच में मॉडल का फिर से उपयोग होता है, अधिकतम 3 सुधार।"
+        },
+        "accept_all": {
+          "name": "सब कुछ स्वीकार करें",
+          "about": "लोग एक बातचीत में सवाल रोक सकते हैं: सहायक तब पहले उनसे पूछे बिना काम करता है। भुगतान करने, वॉल्ट की कोई प्रविष्टि हटाने या इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे बहकाने की कोशिश करता है, तब भी वह पूछता है।"
         },
         "advice": {
           "name": "उत्तर के नीचे सलाह",
@@ -51026,6 +51271,17 @@
       "resumeInfo": "Bragnan इस लक्ष्य की ओर अगला चरण शुरू करता है।",
       "moreInfo": "इसके सभी चरण प्रयोग हो चुके हैं। यह इसे 10 और देता है, और हर एक की लागत एक अनुरोध जितनी है।",
       "cancel": "रद्द करें"
+    },
+    "acceptAll": {
+      "title": "सब कुछ स्वीकार करें",
+      "hint": "इस बातचीत में, Bragnan काम करने से पहले पूछना बंद कर देता है, और जो आपका इंतज़ार कर रहा है वह तुरंत आगे बढ़ जाता है।",
+      "chip": "सब कुछ स्वीकार किया गया",
+      "about": "इस बातचीत में, Bragnan पहले आपसे पूछे बिना भेजता, बदलता और हटाता है। भुगतान करने, आपके वॉल्ट की कोई प्रविष्टि हटाने या इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे बहकाने की कोशिश करता है, तब भी वह पूछता है।",
+      "remove": "मुझसे फिर पूछें",
+      "offAbout": "अगली कार्रवाई से, Bragnan इस बातचीत में काम करने से पहले आपसे पूछेगा।",
+      "shared": "इस बातचीत में दूसरे लिखते हैं: वहाँ जो किया जाता है वह एक-एक करके स्वीकार किया जाता है।",
+      "still": "इस बातचीत में सब कुछ स्वीकार किया गया है, लेकिन यह उन कुछ चीज़ों में से एक है जिनके बारे में Bragnan हमेशा आपसे पूछता है।",
+      "conversation": "इस पूरी बातचीत में"
     },
     "asGoal": {
       "title": "लक्ष्य",
@@ -53785,6 +54041,7 @@
       "keep": "Növbəti sorğular üçün saxla",
       "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
       "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+      "keepAcceptHint": "Hər yeni söhbət hər şey qəbul edilmiş vəziyyətdə başlayır: siz dəyişənə qədər Bragnan sizdən soruşmadan hərəkət edir.",
       "keepNone": "Heç bir seçim olmadan başla",
       "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
       "kept": "Növbəti sorğular üçün saxlanıldı"
@@ -53997,6 +54254,10 @@
         "self_check": {
           "name": "Cavab verməzdən əvvəl yoxlama",
           "about": "İnsanlar Bragnandan cavabını soruşduqları şeylərlə bənd-bənd müqayisə etməsini və onu görməzdən əvvəl düzəltməsini xahiş edə bilərlər. Sorğuda çoxlu şərt olduqda o, bunu özü təklif edir. Hər yoxlama modeli yenidən istifadə edir, ən çoxu 3 düzəliş."
+        },
+        "accept_all": {
+          "name": "Hər şeyi qəbul et",
+          "about": "İnsanlar bir söhbətdə sualları dayandıra bilər: köməkçi bundan sonra onlardan soruşmadan hərəkət edir. Yenə də ödəniş etməzdən, seyfin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur."
         },
         "advice": {
           "name": "Cavabın altında məsləhətlər",
@@ -54314,6 +54575,17 @@
       "resumeInfo": "Bragnan bu məqsədə doğru növbəti gedişə başlayır.",
       "moreInfo": "Onun bütün gedişləri istifadə olunub. Bu ona 10 əlavə gediş verir və hər biri bir sorğu kimi ödənişlidir.",
       "cancel": "Ləğv et"
+    },
+    "acceptAll": {
+      "title": "Hər şeyi qəbul et",
+      "hint": "Bu söhbətdə Bragnan hərəkət etməzdən əvvəl soruşmağı dayandırır və sizi gözləyən işlər dərhal davam edir.",
+      "chip": "Hər şey qəbul edildi",
+      "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən, seyfinizin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur.",
+      "remove": "Yenidən soruş",
+      "offAbout": "Növbəti hərəkətdən başlayaraq Bragnan bu söhbətdə hərəkət etməzdən əvvəl sizdən soruşacaq.",
+      "shared": "Bu söhbətdə başqaları da yazır: orada görülən işlər bir-bir qəbul edilir.",
+      "still": "Bu söhbətdə hər şey qəbul edilib, lakin bu, Bragnanın həmişə sizdən soruşduğu azsaylı şeylərdən biridir.",
+      "conversation": "Bütün bu söhbətdə"
     },
     "asGoal": {
       "title": "Məqsəd",
@@ -57073,6 +57345,7 @@
       "keep": "Պահել հաջորդների համար",
       "keepHint": "Յուրաքանչյուր նոր հարցում սկսվում է այս ընտրանքներով, մինչև դուք փոխեք դրանք։",
       "keepResearchHint": "Յուրաքանչյուր նոր հարցում դառնում է խորը հետազոտություն՝ շատ ավելի դանդաղ և թանկ, մինչև դուք փոխեք այն։",
+      "keepAcceptHint": "Յուրաքանչյուր նոր զրույց սկսվում է ամեն ինչի ընդունմամբ։ Bragnan-ը գործում է առանց ձեզ նախապես հարցնելու, մինչև դուք փոխեք դա։",
       "keepNone": "Սկսել առանց ընտրանքի",
       "keepNoneHint": "Հաջորդ հարցումներին այլևս ոչինչ չի տրվում լռելյայն։",
       "kept": "Պահված է հաջորդ հարցումների համար"
@@ -57285,6 +57558,10 @@
         "self_check": {
           "name": "Ստուգում պատասխանելուց առաջ",
           "about": "Մարդիկ կարող են խնդրել Bragnan-ին կետ առ կետ վերանայել իր պատասխանը՝ ըստ իրենց խնդրածի, և ուղղել այն նախքան նրանք կտեսնեն այն։ Այն ինքն է առաջարկում դա, երբ հարցումը շատ պայմաններ ունի։ Յուրաքանչյուր ստուգում կրկին օգտագործում է մոդելը՝ առավելագույնը 3 ուղղում։"
+        },
+        "accept_all": {
+          "name": "Ընդունել ամեն ինչ",
+          "about": "Մարդիկ կարող են դադարեցնել հարցերը մեկ զրույցում։ Օգնականն այդ դեպքում գործում է առանց նրանց նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, պահոցի գրառումը ջնջելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև երբ էջը փորձում է մանիպուլացնել այն։"
         },
         "advice": {
           "name": "Խորհուրդներ պատասխանի տակ",
@@ -57602,6 +57879,17 @@
       "resumeInfo": "Bragnanը սկսում է հաջորդ փուլը դեպի այս նպատակը։",
       "moreInfo": "Նրա բոլոր փուլերը սպառված են։ Սա տալիս է նրան ևս 10 փուլ, և յուրաքանչյուրը ծախսվում է ինչպես հարցում։",
       "cancel": "Չեղարկել"
+    },
+    "acceptAll": {
+      "title": "Ընդունել ամեն ինչ",
+      "hint": "Այս զրույցում Bragnan-ը դադարում է հարցնել նախքան գործելը, և այն, ինչ սպասում է ձեզ, շարունակվում է անմիջապես։",
+      "chip": "Ամեն ինչ ընդունված է",
+      "about": "Այս զրույցում Bragnan-ը ուղարկում, փոխում և ջնջում է առանց ձեզ նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գրառումը ջնջելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև երբ էջը փորձում է մանիպուլացնել այն։",
+      "remove": "Կրկին հարցրեք ինձ",
+      "offAbout": "Հաջորդ գործողությունից սկսած՝ Bragnan-ը հարցնում է ձեզ նախքան այս զրույցում գործելը։",
+      "shared": "Ուրիշներն են գրում այս զրույցում։ Այնտեղ կատարվածն ընդունվում է մեկ առ մեկ։",
+      "still": "Այս զրույցում ամեն ինչ ընդունված է, բայց սա այն քիչ բաներից է, որ Bragnan-ը միշտ հարցնում է ձեզ։",
+      "conversation": "Այս ամբողջ զրույցում"
     },
     "asGoal": {
       "title": "Նպատակ",
@@ -60361,6 +60649,7 @@
       "keep": "შემდგომებისთვის შენახვა",
       "keepHint": "ყველა ახალი მოთხოვნა ამ პარამეტრებით იწყება, სანამ მათ არ შეცვლით.",
       "keepResearchHint": "ყველა ახალი მოთხოვნა ღრმა კვლევად იქცევა, რაც გაცილებით ნელი და ძვირია, სანამ ამას არ შეცვლით.",
+      "keepAcceptHint": "ყოველი ახალი საუბარი იწყება ყველაფრის მიღებით: Bragnan მოქმედებს ისე, რომ ჯერ არ გკითხავთ, სანამ ამას არ შეცვლით.",
       "keepNone": "პარამეტრის გარეშე დაწყება",
       "keepNoneHint": "შემდგომ მოთხოვნებს ნაგულისხმევად აღარაფერი ეძლევა.",
       "kept": "შემდგომი მოთხოვნებისთვის შენახულია"
@@ -60573,6 +60862,10 @@
         "self_check": {
           "name": "შემოწმება პასუხის გაცემამდე",
           "about": "ადამიანებს შეუძლიათ სთხოვონ Bragnan-ს, პუნქტობრივად გადახედოს თავის პასუხს მათი მოთხოვნის მიხედვით და გაასწოროს ის, სანამ ისინი ნახავენ. Bragnan თავად სთავაზობს ამას, როცა მოთხოვნას ბევრი პირობა აქვს. ყოველი შემოწმება კვლავ იყენებს მოდელს, მაქსიმუმ 3 შესწორება."
+        },
+        "accept_all": {
+          "name": "ყველაფრის მიღება",
+          "about": "ადამიანებს შეუძლიათ შეაჩერონ კითხვები ერთ საუბარში: ასისტენტი შემდეგ მოქმედებს ისე, რომ ჯერ არ ჰკითხავს მათ. ის მაინც იკითხავს გადახდამდე, სეიფის ჩანაწერის წაშლამდე ან ინსტანციის პარამეტრების შეცვლამდე, ასევე მაშინ, როცა გვერდი ცდილობს მის მანიპულირებას."
         },
         "advice": {
           "name": "რჩევები პასუხის ქვეშ",
@@ -60890,6 +61183,17 @@
       "resumeInfo": "Bragnan ამ მიზნისკენ შემდეგ ნაბიჯს იწყებს.",
       "moreInfo": "მისი ყველა ნაბიჯი გამოყენებულია. ეს მას კიდევ 10 ნაბიჯს აძლევს, და თითოეული მოთხოვნასავით ჯდება.",
       "cancel": "გაუქმება"
+    },
+    "acceptAll": {
+      "title": "ყველაფრის მიღება",
+      "hint": "ამ საუბარში Bragnan აღარ იკითხავს მოქმედებამდე და ის, რაც თქვენ გელოდებათ, მაშინვე გრძელდება.",
+      "chip": "ყველაფერი მიღებულია",
+      "about": "ამ საუბარში Bragnan აგზავნის, ცვლის და შლის ისე, რომ ჯერ არ გკითხავთ. ის მაინც იკითხავს გადახდამდე, თქვენი სეიფის ჩანაწერის წაშლამდე ან ინსტანციის პარამეტრების შეცვლამდე, ასევე მაშინ, როცა გვერდი ცდილობს მის მანიპულირებას.",
+      "remove": "კვლავ მკითხვა",
+      "offAbout": "შემდეგი მოქმედებიდან დაწყებული, Bragnan ამ საუბარში მოქმედებამდე მოგკითხავთ.",
+      "shared": "სხვები წერენ ამ საუბარში: რაც იქ კეთდება, მიიღება სათითაოდ.",
+      "still": "ამ საუბარში ყველაფერი მიღებულია, მაგრამ ეს ერთ-ერთი იმ მცირერიცხოვანი რამ არის, რაზეც Bragnan ყოველთვის გკითხავთ.",
+      "conversation": "მთელ ამ საუბარში"
     },
     "asGoal": {
       "title": "მიზანი",
@@ -63649,6 +63953,7 @@
       "keep": "Sonrakiler için sakla",
       "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
       "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+      "keepAcceptHint": "Her yeni konuşma her şey kabul edilmiş olarak başlar: Siz değiştirene kadar Bragnan size sormadan hareket eder.",
       "keepNone": "Seçeneksiz başla",
       "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
       "kept": "Sonraki istekler için saklandı"
@@ -63861,6 +64166,10 @@
         "self_check": {
           "name": "Yanıtlamadan önce kontrol etme",
           "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla 3 düzeltme yapılır."
+        },
+        "accept_all": {
+          "name": "Her şeyi kabul edin",
+          "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar."
         },
         "advice": {
           "name": "Yanıtın altındaki öneriler",
@@ -64178,6 +64487,17 @@
       "resumeInfo": "Bragnan bu hedefe doğru bir sonraki tura başlar.",
       "moreInfo": "Tüm turları kullanıldı. Bu ona 10 tur daha verir ve her biri bir istek gibi ücretlendirilir.",
       "cancel": "İptal"
+    },
+    "acceptAll": {
+      "title": "Her şeyi kabul edin",
+      "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
+      "chip": "Her şey kabul edildi",
+      "about": "Bu konuşmada Bragnan size sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+      "remove": "Bana tekrar sor",
+      "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
+      "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
+      "still": "Bu konuşmada her şey kabul edildi, ancak bu, Bragnan'ın her zaman size sorduğu az sayıdaki şeyden biridir.",
+      "conversation": "Bu konuşmanın tamamında"
     },
     "asGoal": {
       "title": "Hedef",
@@ -66937,6 +67257,7 @@
       "keep": "Сохранить для следующих",
       "keepHint": "Каждый новый запрос начинается с этих опций, пока вы их не измените.",
       "keepResearchHint": "Каждый новый запрос становится глубоким исследованием, гораздо более медленным и дорогим, пока вы это не измените.",
+      "keepAcceptHint": "Каждый новый разговор начинается с принятия всего: Bragnan действует, не спрашивая вас, пока вы это не измените.",
       "keepNone": "Начинать без опций",
       "keepNoneHint": "Следующим запросам больше ничего не задаётся по умолчанию.",
       "kept": "Сохранено для следующих запросов"
@@ -67149,6 +67470,10 @@
         "self_check": {
           "name": "Проверка перед ответом",
           "about": "Люди могут попросить Bragnan пройтись по своему ответу пункт за пунктом в соответствии с тем, что они просили, и исправить его до того, как они его увидят. Он сам предлагает это, когда в запросе много условий. Каждая проверка снова использует модель, не более 3 исправлений."
+        },
+        "accept_all": {
+          "name": "Принимать всё",
+          "about": "Люди могут отключить вопросы в одном разговоре: тогда ассистент действует, не спрашивая их. Он всё равно спрашивает перед оплатой, удалением записи хранилища или изменением настроек экземпляра, а также когда страница пытается им манипулировать."
         },
         "advice": {
           "name": "Советы под ответом",
@@ -67466,6 +67791,17 @@
       "resumeInfo": "Bragnan начинает следующий ход к этой цели.",
       "moreInfo": "Все его ходы использованы. Это даёт ему ещё 10, и каждый стоит как запрос.",
       "cancel": "Отмена"
+    },
+    "acceptAll": {
+      "title": "Принимать всё",
+      "hint": "В этом разговоре Bragnan перестаёт спрашивать перед действием, и то, что ждёт вас, выполняется сразу.",
+      "chip": "Всё принято",
+      "about": "В этом разговоре Bragnan отправляет, изменяет и удаляет, не спрашивая вас. Он всё равно спрашивает перед оплатой, удалением записи вашего хранилища или изменением настроек экземпляра, а также когда страница пытается им манипулировать.",
+      "remove": "Спрашивать меня снова",
+      "offAbout": "Начиная со следующего действия, Bragnan будет спрашивать вас перед действием в этом разговоре.",
+      "shared": "В этом разговоре пишут другие: то, что там делается, принимается по отдельности.",
+      "still": "В этом разговоре принимается всё, но это одно из немногих, о чём Bragnan всегда спрашивает вас.",
+      "conversation": "Во всём этом разговоре"
     },
     "asGoal": {
       "title": "Цель",
@@ -70225,6 +70561,7 @@
       "keep": "Зберегти для наступних",
       "keepHint": "Кожен новий запит починається з цих параметрів, доки ви їх не зміните.",
       "keepResearchHint": "Кожен новий запит стає глибоким дослідженням, набагато повільнішим і дорожчим, доки ви це не зміните.",
+      "keepAcceptHint": "Кожна нова розмова починається з прийняття всього: Bragnan діє, не питаючи вас спочатку, доки ви це не зміните.",
       "keepNone": "Починати без параметрів",
       "keepNoneHint": "Наступні запити більше не отримують нічого за замовчуванням.",
       "kept": "Збережено для наступних запитів"
@@ -70437,6 +70774,10 @@
         "self_check": {
           "name": "Перевірка перед відповіддю",
           "about": "Люди можуть попросити Bragnan пройтися по своїй відповіді пункт за пунктом відповідно до того, що вони просили, і виправити її, перш ніж побачать її. Він сам пропонує це, коли запит має багато умов. Кожна перевірка знову використовує модель, щонайбільше 3 виправлень."
+        },
+        "accept_all": {
+          "name": "Приймати все",
+          "about": "Люди можуть вимкнути запитання в одній розмові: тоді помічник діє, не питаючи їх спочатку. Він усе ще питає перед оплатою, видаленням запису зі сховища або зміною налаштувань інстансу, а також коли сторінка намагається ним маніпулювати."
         },
         "advice": {
           "name": "Поради під відповіддю",
@@ -70754,6 +71095,17 @@
       "resumeInfo": "Bragnan починає наступний крок до цієї цілі.",
       "moreInfo": "Усі його кроки використано. Це дає йому ще 10 кроків, і кожен коштує як запит.",
       "cancel": "Скасувати"
+    },
+    "acceptAll": {
+      "title": "Приймати все",
+      "hint": "У цій розмові Bragnan перестає питати перед тим, як діяти, і те, що чекає на вас, виконується одразу.",
+      "chip": "Усе прийнято",
+      "about": "У цій розмові Bragnan надсилає, змінює та видаляє, не питаючи вас спочатку. Він усе ще питає перед оплатою, видаленням запису з вашого сховища або зміною налаштувань інстансу, а також коли сторінка намагається ним маніпулювати.",
+      "remove": "Запитати мене знову",
+      "offAbout": "Починаючи з наступної дії, Bragnan питатиме вас перед тим, як діяти в цій розмові.",
+      "shared": "Інші пишуть у цій розмові: те, що там робиться, приймається по одному.",
+      "still": "У цій розмові приймається все, але це одна з небагатьох речей, про які Bragnan завжди питає вас.",
+      "conversation": "У всій цій розмові"
     },
     "asGoal": {
       "title": "Ціль",

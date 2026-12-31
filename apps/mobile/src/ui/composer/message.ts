@@ -21,6 +21,7 @@ import { urgentRule, type Urgent } from "@bragnan/client/urgent";
 import type { Session } from "@bragnan/client";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useCallback, useMemo, useState } from "react";
+import type { Accepting } from "@/accepting";
 import { uploadFile, type PhoneFile } from "@/attach";
 import { usePreferences } from "@/layout";
 import { useApi, useApp } from "@/state";
@@ -77,8 +78,34 @@ export function useUsual(): RequestOptions {
   const { choice } = useModels(null);
   const research = useMay("deep_research");
   const check = useFeature("self_check");
+  const acceptAll = useFeature("accept_all");
   const thinking = choice?.thinking?.allowed !== false;
-  return useMemo(() => usualOptions(said, { thinking, research, check }), [said, thinking, research, check]);
+  return useMemo(
+    () => usualOptions(said, { thinking, research, check, acceptAll }),
+    [said, thinking, research, check, acceptAll],
+  );
+}
+
+/** Whether everything is accepted where the message goes (ADR-0283), and what changes it. */
+export interface Accepts {
+  /** An administrator left it on. */
+  offered: boolean;
+  on: boolean;
+  /** Others write in this conversation: it cannot be. */
+  shared: boolean;
+  set: (on: boolean) => void;
+}
+
+/** The conversation on screen, at once; or, while a message is changed or nothing is on screen, the one it starts. */
+export function useAccepts(message: Message, onChange: Change, accepting: Accepting | null): Accepts {
+  const offered = useFeature("accept_all");
+  if (accepting && !message.edits) return { offered, ...accepting };
+  return {
+    offered,
+    on: offered && message.options.acceptAll,
+    shared: false,
+    set: (on) => onChange((m) => ({ ...m, options: { ...m.options, acceptAll: on } })),
+  };
 }
 
 /** The message being written. Until its options are changed for it, it has those the person usually gives. */
