@@ -13,6 +13,7 @@ import {
   useUrgentRule,
   type Accepts,
   type Change,
+  type Hurries,
   type Message,
 } from "./message";
 import type { Pane } from "./More";
@@ -24,11 +25,13 @@ export function MessageChips({
   onChange,
   onOpen,
   accepts,
+  hurries,
 }: {
   message: Message;
   onChange: Change;
   onOpen: (pane: Pane) => void;
   accepts: Accepts;
+  hurries: Hurries;
 }) {
   const t = useTranslations("shared.limits.chip");
   const te = useTranslations("shared.message");
@@ -38,6 +41,7 @@ export function MessageChips({
   const tv = useTranslations("shared.selfCheck");
   const tg = useTranslations("shared.asGoal");
   const ta = useTranslations("shared.acceptAll");
+  const tf = useTranslations("shared.fast");
   const rule = useUrgentRule();
   const format = useFormatter();
   const currency = useCurrency();
@@ -59,6 +63,7 @@ export function MessageChips({
   if (
     !message.edits &&
     !accepts.on &&
+    !hurries.on &&
     !active &&
     !urgent &&
     !research &&
@@ -94,6 +99,16 @@ export function MessageChips({
           remove={ta("remove")}
           onOpen={() => onOpen("more")}
           onRemove={() => accepts.set(false)}
+        />
+      )}
+      {hurries.on && (
+        <Chip
+          icon="fast"
+          label={tf("title")}
+          name={`${tf("title")}: ${tf("about")}`}
+          remove={tf("remove")}
+          onOpen={() => onOpen("more")}
+          onRemove={() => hurries.set(false)}
         />
       )}
       {active && (

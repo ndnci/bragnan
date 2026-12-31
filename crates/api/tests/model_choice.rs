@@ -688,3 +688,48 @@ async fn an_administrator_can_turn_off_accepting_everything() {
     let (s, _) = bob.send("PUT", &uri, json!({ "accept_all": false })).await;
     assert_eq!(s, StatusCode::OK);
 }
+
+#[tokio::test]
+async fn a_fast_answer_is_asked_before_or_during_a_request() {
+    let (db, ada, bob, _, _) = instance().await;
+    let (_, v) = bob.ask(json!({ "fast": true })).await;
+    assert_eq!(v["run"]["fast"], true, "{v}");
+    settle(&db).await;
+
+    // The longer work goes first when both are asked.
+    let (_, v) = bob.ask(json!({ "fast": true, "research": true })).await;
+    assert_eq!(
+        (&v["run"]["fast"], &v["run"]["research"]),
+        (&json!(false), &json!("person")),
+        "{v}"
+    );
+
+    // Asked of a request at work, by its person alone: its deep research is over.
+    let uri = format!("/runs/{}/limits", v["run"]["id"].as_str().unwrap());
+    let (s, _) = ada.send("PATCH", &uri, json!({ "fast": true })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, v) = bob.send("PATCH", &uri, json!({ "fast": true })).await;
+    assert_eq!(
+        (s, &v["fast"], &v["research"]),
+        (StatusCode::OK, &json!(true), &json!(null)),
+        "{v}"
+    );
+    let (s, v) = bob.send("PATCH", &uri, json!({ "fast": false })).await;
+    assert_eq!((s, &v["fast"]), (StatusCode::OK, &json!(false)), "{v}");
+}
+
+#[tokio::test]
+async fn an_administrator_can_turn_off_fast_answers() {
+    let (_, _, bob, _, _) = instance_with(&[("BRAGNAN_FEATURE_FAST", "off")]).await;
+    let refused = (StatusCode::UNPROCESSABLE_ENTITY, ("fast", "feature_off"));
+    let (s, v) = bob.ask(json!({ "fast": true })).await;
+    assert_eq!((s, field(&v)), refused);
+    let (s, v) = bob.ask(json!({})).await;
+    assert_eq!(s, StatusCode::CREATED);
+    let uri = format!("/runs/{}/limits", v["run"]["id"].as_str().unwrap());
+    let (s, v) = bob.send("PATCH", &uri, json!({ "fast": true })).await;
+    assert_eq!((s, field(&v)), refused);
+    // Taking the time it needs is never refused.
+    let (s, _) = bob.send("PATCH", &uri, json!({ "fast": false })).await;
+    assert_eq!(s, StatusCode::OK);
+}

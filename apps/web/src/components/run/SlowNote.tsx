@@ -1,9 +1,11 @@
 "use client";
 
 import { Button } from "@mantine/core";
+import { IconRun } from "@tabler/icons-react";
 import { useNow, useTranslations } from "next-intl";
-import { useCan } from "@/lib/access";
-import { useReportSlow, useRunLimits } from "@/lib/api";
+import { offersFast } from "@bragnan/client/requestLimits";
+import { useCan, useOffered } from "@/lib/access";
+import { useReportSlow, useRunLimits, useSetRunLimits } from "@/lib/api";
 import { isSlow } from "@/lib/serverWork";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
@@ -20,12 +22,35 @@ export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
   const openSettings = useUi((s) => s.openSettings);
   const report = useReportSlow();
   const notify = useNotify();
+  const tf = useTranslations("fast.late");
+  const mayHurry = useOffered("fast");
+  const hurry = useSetRunLimits();
   // It says what it waits for as soon as that is known, without waiting to be late.
   if (run?.status === "queued" && phase === "queued" && run.waits)
     return <BlockedNote blocked={run.waits} since={run.created_at} className="mt-2" />;
   // Asked for every few seconds: once it has started, an older answer that says it waits is not told.
-  if (!run || run.status !== phase || !isSlow({ ...run, research: researching(run.research) }, now.getTime()))
-    return null;
+  if (!run || run.status !== phase) return null;
+  // Said first: it is what helps the person now, whatever makes it long (ADR-0286).
+  if (mayHurry && offersFast(run))
+    return (
+      <div className="mt-2 text-start text-xs text-muted" data-testid="fast-offer">
+        <p className="m-0">{tf("said", { minutes: run.worked_min })}</p>
+        <Explained info={tips("slow.fast")}>
+          <Button
+            className="mt-2"
+            size="compact-sm"
+            radius="xl"
+            variant="light"
+            leftSection={<IconRun size={14} aria-hidden="true" />}
+            loading={hurry.isPending}
+            onClick={() => hurry.mutate({ id: runId, change: { fast: true } }, { onError: notify.error })}
+          >
+            {tf("do")}
+          </Button>
+        </Explained>
+      </div>
+    );
+  if (!isSlow({ ...run, research: researching(run.research) }, now.getTime())) return null;
   return (
     <div className="mt-2 text-start text-xs text-muted" data-testid="slow-note">
       <p className="m-0">{t(run.status === "queued" ? "waiting" : "long")}</p>

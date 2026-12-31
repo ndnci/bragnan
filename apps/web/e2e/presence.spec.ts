@@ -1673,7 +1673,7 @@ test("thinking: chosen in the composer for one message, then said in its details
   await page.screenshot({ path: "e2e/.results/thinking.png" });
   await picker.getByRole("button", { name: /^Quick/ }).click();
   await expect(picker).toHaveCount(0);
-  await expect(chip).toContainText("Quick answer");
+  await expect(chip).toContainText("Little thinking");
   await chip.getByRole("button", { name: "Think as usual" }).click();
   await expect(chip).toHaveCount(0);
   await more.click();

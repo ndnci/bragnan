@@ -86,6 +86,13 @@ const drawings = {
   ],
   /** Everything is accepted in this conversation. */
   acceptAll: ["M7 12l5 5l10 -10", "M2 12l5 5m5 -5l5 -5"],
+  /** A quick answer. */
+  fast: [
+    "M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",
+    "M4 17l5 1l.75 -1.5",
+    "M15 21v-4l-4 -3l1 -6",
+    "M7 12v-3l5 -1l3 3l3 1",
+  ],
   goal: [
     "M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
     "M12 7a5 5 0 1 0 5 5",

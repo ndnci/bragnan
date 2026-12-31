@@ -88,6 +88,9 @@ and `/steer` control it while it runs.
 With `"accept_all": true` in the request, what the run would ask is accepted beforehand, in this conversation and until you take it back with
 `PUT /api/v1/runs/{id}/accept-all` and `{"accept_all": false}`. A few things [still ask](../guide/accept-everything.md#what-it-still-asks).
 
+With `"fast": true`, the run gives a [fast answer](../guide/fast-mode.md). `PATCH /api/v1/runs/{id}/limits` with `{"fast": true}` asks the same of a run at work, or of one that waits
+at a limit of the instance: it answers with what it has. A deep research or a goal asked in the same request goes first.
+
 `GET /api/v1/runs/board` gives the cards shown beside the sphere: one per topic, with the state of its
 request, its steps and its title. `/runs/board/stream` sends the whole list again, as a `board`
 event, each time it changes; it ends after ten minutes, so connect again to go on. Its `changed` events name what

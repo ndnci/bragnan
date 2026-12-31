@@ -33,6 +33,7 @@ import { FirstNote } from "./thread/FirstNote";
 import { MessageVersions } from "./thread/MessageVersions";
 import { useEditMessage, useIsEdited } from "@/lib/versions";
 import { HandedBy } from "./thread/HandedBy";
+import { Marks } from "./thread/Marks";
 import { MessageTools, useMessageMenu } from "./thread/MessageMenu";
 import { useCut } from "./thread/WholeMessage";
 import { Waiting } from "./thread/PastExchange";
@@ -295,6 +296,7 @@ export function RunResult({
         ) : (
           <>
             <HandedBy by={view.handedBy} />
+            <Marks runId={runId} />
             <p
               className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]"
               data-held

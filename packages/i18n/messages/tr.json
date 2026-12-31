@@ -3880,6 +3880,7 @@
     "thinking": "Düşünme",
     "research": "Derin araştırma",
     "check": "Yanıtlamadan önce kontrol edin",
+    "fast": "Hızlı mod",
     "accept": "Her şeyi kabul edin",
     "limits": "Bütçe ve süre",
     "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
@@ -15487,6 +15488,12 @@
         "value_on": "Açık: sunucu yöneticileri bir tane açabilir",
         "value_off": "Kapalı: kimse bir tane açamaz"
       },
+      "feature_fast": {
+        "name": "Hızlı mod",
+        "about": "Kişiler bir istek için hızlı bir yanıt seçebilir; daha az arama yapılır ve daha az kontrol edilir. Bir istek uzun süre çalıştığında Bragnan, bulduğu şeylerle hemen yanıt vermeyi önerir.",
+        "value_on": "Açık: kişiler bunu bir istek için seçebilir",
+        "value_off": "Kapalı: seçilemez"
+      },
       "feature_accept_all": {
         "name": "Her şeyi kabul edin",
         "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
@@ -15899,7 +15906,7 @@
     },
     "quick": {
       "name": "Hızlı",
-      "chip": "Hızlı yanıt",
+      "chip": "Az düşünme",
       "about": "Az düşünerek veya hiç düşünmeden yanıt verir. Daha hızlı ve daha ucuz; zor bir soruda daha az emin."
     },
     "deep": {
@@ -17411,7 +17418,8 @@
     },
     "slow": {
       "look": "Sunucunun üzerinde çalıştığı işlerin listesini, kullanımdaki bellek ve işlemcilerle birlikte açar.",
-      "tell": "Yöneticilere, isteklerinizden birinin uzun sürdüğü adınızla bildirilir. Ne sorduğunuzu görmezler."
+      "tell": "Yöneticilere, isteklerinizden birinin uzun sürdüğü adınızla bildirilir. Ne sorduğunuzu görmezler.",
+      "fast": "Şimdiye kadar bulunan hiçbir şey kaybolmaz. Bragnan devam eden adımı sonlandırır, ardından yanıtını yazar; bu yanıt, bitirmesine izin verdiğinizden daha az eksiksiz olur."
     },
     "siteWay": "Bragnan'ın web'de okudukları, bir site reddettiğinde bu diğer bağlantı üzerinden çıkabilir. Bunu Benim Bragnan'ım, Çıkış yolları bölümünden değiştirebilirsiniz.",
     "goOn": "Bragnan'a işin bittiğini söyler, böylece isteğinizi yeniden ele alır.",
@@ -18499,5 +18507,22 @@
       "where": "Fotoğraflar ve dosyalar terminalin bulunduğu klasöre gider ve yolları komut satırına yazılır. Başka hiçbir dosya değiştirilmez."
     },
     "press": "Terminal açmak için buraya basın"
+  },
+  "fast": {
+    "title": "Hızlı mod",
+    "hint": "Yaklaşık {$fastMinutes} dakika içinde bir yanıt: daha az arama ve daha az kontrol.",
+    "now": "Bragnan, şimdiye kadar bulduğu şeylerle mümkün olan en kısa sürede yanıt verir.",
+    "about": "Bragnan daha az arama yapar, daha az kontrol eder ve yaklaşık {$fastMinutes} dakika içinde yanıt verir. Kontrol etmediği şeyleri söyler.",
+    "remove": "İhtiyaç duyduğu zamanı verin",
+    "offAbout": "Bragnan, isteğin gerektirdiği kadar arar ve kontrol eder.",
+    "late": {
+      "said": "Bragnan bu istek üzerinde {minutes, plural, one {# dakikadır} other {# dakikadır}} çalışıyor. Hızlı modda, şimdi bulduğu şeylerle yanıt verir ve kontrol etmediği şeyleri söyler.",
+      "do": "Hızlı modda yanıtla"
+    }
+  },
+  "marks": {
+    "label": "Bu isteğin çalıştığı şeyler",
+    "byBragnan": "Bragnan tarafından açılan derin araştırma",
+    "reason": "Bragnan bunu şu nedenle açtı: {reason}"
   }
 }
