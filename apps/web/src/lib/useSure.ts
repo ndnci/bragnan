@@ -25,7 +25,6 @@ export const ASKED = {
   correction: true,
   planSignIn: true,
   modelService: true,
-  serverTerminal: true,
   pushDevice: true,
   passkey: true,
   invitationToMe: true,
@@ -70,6 +69,7 @@ export const ASKED = {
   pageLeave: true,
   publicPage: true,
   domainPages: false,
+  serverTerminal: true,
 } as const satisfies Record<string, boolean>;
 
 /** `sure("memory", {}, () => forget.mutate(id))`: asks, and acts only when the person says yes. */
