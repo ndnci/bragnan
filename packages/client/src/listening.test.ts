@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { Cutter, Listener, Pieces } from "./listening";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Cutter, Listener, Pieces, Preview } from "./listening";
 
 /** Listens to one level every 100 ms, and says after how long it stopped. */
 function run(levels: (ms: number) => number | null, pauses: boolean, most = 400_000) {
@@ -173,5 +173,58 @@ describe("the pieces of a recording", () => {
 
   it("have no words when there is no piece", async () => {
     expect(await new Pieces<string>(async (s) => s).words()).toBe("");
+  });
+});
+
+describe("the words shown while somebody speaks", () => {
+  afterEach(() => void vi.useRealTimers());
+
+  /** A server that takes this long for each look, or fails. */
+  const looks = (took: number, fails: (n: number) => Error | null = () => null) => {
+    vi.useFakeTimers();
+    const [asked, shown]: [number[], string[]] = [[], []];
+    let heard = 0;
+    const preview = new Preview<number>(
+      () => ++heard,
+      async (n) => {
+        asked.push(Date.now());
+        await new Promise((go) => setTimeout(go, took));
+        const e = fails(asked.length);
+        if (e) throw e;
+        return `words ${n}`;
+      },
+      (words) => shown.push(words),
+      (e) => (e as Error).message === "busy",
+    );
+    return { preview, asked, shown };
+  };
+
+  it("asks for them one at a time, and stops when it is told to", async () => {
+    const { preview, asked, shown } = looks(500);
+    await vi.advanceTimersByTimeAsync(7_600);
+    expect(shown).toEqual(["words 1", "words 2", "words 3"]);
+    preview.stop();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(asked).toHaveLength(3);
+  });
+
+  it("asks less often when it takes longer, and leaves a server that cannot follow alone", async () => {
+    const slower = looks(2_000);
+    await vi.advanceTimersByTimeAsync(13_000);
+    expect(slower.asked).toHaveLength(2);
+    const late = looks(4_000);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(late.asked).toHaveLength(1);
+    expect(late.shown).toEqual(["words 1"]);
+  });
+
+  it("waits a little when the server works for somebody else, and gives up on any other failure", async () => {
+    const busy = looks(10, (n) => (n === 1 ? new Error("busy") : null));
+    await vi.advanceTimersByTimeAsync(7_500);
+    expect(busy.shown).toEqual(["words 2"]);
+    busy.preview.stop();
+    const broken = looks(10, () => new Error("broken"));
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(broken.asked).toHaveLength(1);
   });
 });

@@ -1,23 +1,40 @@
 # Voice
 
-Each person chooses, in **My Bragnan → Voice**, how the assistant hears and speaks to them. Design:
-ADR-0031.
+Voice is two choices, each on its own: **what writes down what you say**, and **what reads the answers to you**. Everyone makes them
+in **My Bragnan → Voice**. Design: ADR-0031, ADR-0287.
 
-- **Your browser** (the default): the browser's own speech recognition and voices. Free and
-  nothing to set up, but the browser may send audio to its vendor. A window says so the first
-  time you dictate, with "Use this server's voice" beside it, and the settings always do.
-- **This server**: the voice service described here. Audio stays on your machine.
-- **A model provider**: one of the person's providers that can transcribe or speak (OpenAI, an
-  OpenAI-compatible server, Gemini, Mistral). The provider bills it, and voice use is not
-  counted in budgets. A voice or a transcription model that OpenAI stops is replaced by
-  the one it recommends, without anything to change.
+| | What writes or reads | Where your words go | What it costs |
+|---|---|---|---|
+| **Your browser** | the speech recognition and the voices of the browser or phone | may go to its maker | nothing |
+| **This server** | the [voice service](#the-voice-service) | stay on your machine | nothing |
+| **A model provider** | OpenAI, an OpenAI-compatible server, Gemini or Mistral | go to the provider | the provider bills it; it counts in budgets when its price is known |
+
+A window says what the browser does with your words the first time you dictate, and the settings always do. A voice or a transcription model
+that OpenAI stops is replaced by the one it recommends, without anything to change.
+
+## For everyone
+
+In **Administration → Voice → Dictation for everyone**, an administrator decides what writes down what people say when they chose nothing
+themselves:
+
+- **The browser or phone of each person** (the default);
+- **This server**, with the voice service;
+- **A shared provider**: a provider shared with everyone in **Administration → Shared models**. Nobody needs a key of their own, and what each
+  person says counts in their own budgets.
+
+People keep **As decided for everyone** in **My Bragnan → Voice**, or choose something else. When what was decided is not there any more (the
+service is removed, the provider is not shared), the browser or phone of each person writes instead, and the screen says so. In a terminal:
+`bragnan admin set dictation by=server`. By variables: `BRAGNAN_DICTATION` (`device`, `server` or `provider`),
+`BRAGNAN_DICTATION_PROVIDER` and `BRAGNAN_DICTATION_MODEL`.
+
+## Dictating
 
 The microphone of the message field works in two ways. **Click it** and it listens until you click **Finish**, however
 long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
 conversation mode, where nobody presses anything, a pause ends what you say.
 
 With this server or a provider, a long dictation is sent in pieces of about half a minute, cut where you pause: its words appear while you still
-speak. A piece that fails is sent again by itself, in parts of about ten seconds. If the server still does not answer, your recording is kept with **Try again**: on your device, so you can close Bragnan and come back. It is
+speak. With this server, the words of the piece under way appear every few seconds too, as long as the server keeps up. A piece that fails is sent again by itself, in parts of about ten seconds. If the server still does not answer, your recording is kept with **Try again**: on your device, so you can close Bragnan and come back. It is
 deleted once its words are there, when you delete it or sign out, and after a week. It is not kept on a device when an administrator turned off
 **Opening without a connection**: it then stays in the page only.
 
@@ -66,7 +83,7 @@ best; in some languages a phrase may never be recognized, and the trial says so.
   too, as long as it stays by the clock: the menu of its icon pauses it. The phone app listens while it is on the screen: turn it on in
   its **Settings**, and pause it from the home screen. In a phone's browser, it stops when the browser goes to the background.
 - **It knows a phrase, not a voice**: somebody else can say it. Actions that ask first still do.
-- An administrator can turn it off for everyone in **Administration → Voice models** (`BRAGNAN_WAKE_PHRASE=off`).
+- An administrator can turn it off for everyone in **Administration → Voice** (`BRAGNAN_WAKE_PHRASE=off`).
 
 If it wakes too often or not enough, change **How easily it wakes**, or choose a longer phrase.
 
@@ -77,9 +94,9 @@ The voice service is optional. Without it, the "This server" choice is simply no
 ## What the service is
 
 `bragnan-voice` is one container:
-- whisper.cpp turns speech into text;
+- Parakeet or whisper.cpp turns speech into text;
 - Piper reads text aloud;
-- sherpa-onnx tells apart the voices of a recording;
+- sherpa-onnx runs Parakeet, and tells apart the voices of a recording;
 - ffmpeg converts recordings;
 - a small server answers the Bragnan API.
 
@@ -89,7 +106,9 @@ It runs:
   Bragnan's worker and handed to it.
 
 Resources:
-- The speech-to-text model loads on first use and is unloaded after five idle minutes.
+- **At rest, it takes about 75 MB of memory.** The model that writes speech down loads on first use, takes its own memory while it works,
+  and gives it back after five idle minutes.
+- A recording is written in pieces of half a minute at most, cut in its silences: a long one takes longer, not more memory.
 - One request runs at a time and up to eight wait; beyond that, people are asked to try again.
 - Recordings are dropped as soon as they are answered; nothing is logged but failures.
 
@@ -119,8 +138,9 @@ With the installer or on Coolify and Dokploy, turn it on in **Administration →
    docker compose --profile voice up -d
    ```
 
-4. In **Administration → Voice models**, an administrator installs a speech-to-text
-   model and at least one voice. Nothing is downloaded before that.
+4. In **Administration → Voice**, an administrator installs one model that writes speech down: the advised one is at the top, and a window
+   follows its download. Then **Use it for everyone** makes it the dictation of all. Voices that read aloud are optional: without one,
+   each device reads with its own. Nothing is downloaded before that.
 
 The image is `ghcr.io/OWNER/bragnan-voice` (amd64 and arm64), or build it yourself:
 
@@ -142,18 +162,22 @@ Rough guide:
 
 | Model | Download | Memory in use | Good for |
 | --- | --- | --- | --- |
-| Whisper tiny | 74 MB | ~400 MB | Short messages on a small VPS (1–2 cores); makes mistakes |
-| Whisper base | 141 MB | ~600 MB | Everyday dictation on 2–4 cores |
-| Whisper small | 465 MB | ~1.2 GB | Better accuracy; 4 cores or more |
+| **Parakeet Ultra** | 640 MB | ~1.2 GB | 25 languages of Europe: the most exact of them, and the fastest for its size; 2 cores |
+| Whisper tiny | 74 MB | ~400 MB | Any language, on a very small server (1–2 cores); makes mistakes |
+| Whisper base | 141 MB | ~600 MB | Any language, everyday dictation on 2–4 cores |
+| Whisper small | 465 MB | ~1.2 GB | Any language, better accuracy; 4 cores or more |
 | A Piper voice | 20–60 MB | ~150–300 MB | Reading answers; fast even on small machines |
 | Voices told apart | 34 MB | ~300 MB while it works | Saying who speaks in the notes of a recording or a call |
+
+Parakeet Ultra knows Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian,
+Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian. On two processors of a computer
+of 2023, it wrote 44 seconds of speech in under 4 seconds, where Whisper base took 8 and lost a sentence. Several models can be installed: the
+language that is spoken decides which one writes.
 
 After installing a model, press **Measure**. It reports the seconds of work per second of
 speech, without loading time:
 - below 1 keeps up with speaking;
 - well above 1 means the browser or a provider will feel faster.
-
-A small VPS can handle short messages but not a fluent conversation.
 
 The model that tells voices apart is not measured: its time depends on how many people speak. On two cores of a laptop of 2020, a meeting
 of an hour takes it five to six minutes, besides the writing. It is used for [the notes of a recording](../guide/recordings.md) and for
@@ -182,7 +206,7 @@ Compose limits the service to 2 GB of memory and 2 CPUs. Change these with
 
 All are under licences that allow any use. The languages without a voice have none that meets this
 condition and that the service can speak; for them, use the voice of the browser or a provider's.
-Understanding speech works in every language: the Whisper models are multilingual.
+Understanding speech works in every language: Parakeet Ultra knows 25 of them, and the Whisper models about a hundred.
 
 When an administrator presses Install:
 1. The worker downloads each file over HTTPS through the egress guard. The worker needs internet
@@ -198,7 +222,7 @@ the files. Installing and removing are recorded in the audit log.
 The Health center's optional **Voice service** check says one of:
 - off;
 - unreachable (check the container and `BRAGNAN_VOICE_URL`);
-- missing a model or a voice;
+- missing a model that writes speech down;
 - an installed model is not recommended for this machine;
 - fine.
 
@@ -208,8 +232,8 @@ The service also answers `GET /healthz` without a token, which the image's healt
 
 - **"The instance's voice service is not reachable"**: the container is down, the URL is wrong,
   or the token differs. The API logs "the voice service refused the token" in that last case.
-- **"No speech-to-text model is installed"** or **"No voice is installed"**: install one in the
-  settings.
+- **"No model that writes down speech is installed"** or **"No model of this instance understands this language"**: install one in
+  **Administration → Voice**.
 - **Very slow answers**: measure the model. Pick a smaller one, give the container more CPUs, or
   suggest the browser mode.
 - **"The voice service is busy"**: too many people speaking at once for `BRAGNAN_VOICE_MAX_JOBS`.

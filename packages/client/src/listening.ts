@@ -172,3 +172,56 @@ export class Pieces<Sound> {
     }
   }
 }
+
+/** Before the first words are asked for, and between two times at least. */
+const PREVIEW_MS = 2_000;
+/** A server that takes longer than this is too slow to follow somebody who speaks: it is left to the real work. */
+const PREVIEW_LATE_MS = 3_000;
+/** It works for somebody else: asked again a little later, without waiting in line. */
+const PREVIEW_BUSY_MS = 5_000;
+
+/**
+ * The words of the piece being recorded, shown while the person speaks (ADR-0287). Only something to look at: the piece
+ * is written down whole once it ends, and its words replace these. It never slows that down: one is asked at a time,
+ * less often the longer it takes, and not at all from a server that cannot follow.
+ */
+export class Preview<Sound> {
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  private over = false;
+
+  constructor(
+    /** What is recorded so far of the piece under way; `null` when there is nothing yet, or nothing new. */
+    private readonly soFar: () => Sound | null,
+    private readonly write: (sound: Sound) => Promise<string>,
+    private readonly onWords: (words: string) => void,
+    /** Whether a failure only says that the server is busy. */
+    private readonly busy: (e: unknown) => boolean = () => false,
+  ) {
+    this.after(PREVIEW_MS);
+  }
+
+  stop(): void {
+    this.over = true;
+    clearTimeout(this.timer);
+  }
+
+  private after(ms: number): void {
+    if (!this.over) this.timer = setTimeout(() => void this.look(), ms);
+  }
+
+  private async look(): Promise<void> {
+    const sound = this.soFar();
+    if (!sound) return this.after(PREVIEW_MS / 4);
+    const began = Date.now();
+    try {
+      const words = await this.write(sound);
+      if (this.over) return;
+      this.onWords(words);
+    } catch (e) {
+      return this.busy(e) ? this.after(PREVIEW_BUSY_MS) : this.stop();
+    }
+    const took = Date.now() - began;
+    if (took > PREVIEW_LATE_MS) this.stop();
+    else this.after(Math.max(PREVIEW_MS, took * 2));
+  }
+}

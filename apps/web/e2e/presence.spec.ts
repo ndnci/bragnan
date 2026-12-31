@@ -8914,25 +8914,36 @@ test("browser: the assistant opens a page and hands it over; the person signs in
 test("voice: the browser by default, a provider on purpose, a recording becomes text and the answer is read", async () => {
   await openAccount("My Bragnan");
   await openSection(page, "Voice");
-  const voice = page.getByRole("region", { name: "Voice", exact: true });
-  await expect(voice.getByRole("radio", { name: "Your browser" })).toBeChecked();
-  await expect(voice.getByRole("note")).toContainText("not private");
+  const voice = page.getByRole("region", { name: "When you speak", exact: true });
+  // Nothing was decided for everyone: the browser of each person.
+  await expect(voice.getByRole("radio", { name: "As decided for everyone" })).toBeChecked();
+  await expect(voice.getByText("Now: the browser or phone of each person.")).toBeVisible();
+  await expect(voice.getByText(/It is not private/)).toBeVisible();
   // No voice service on this instance: the local mode is offered only with one.
   await expect(voice.getByRole("radio", { name: "This server" })).toBeDisabled();
   await voice.getByRole("radio", { name: "A model provider" }).check();
   await voice.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await expect(voice.getByText(/billed by the provider/)).toBeVisible();
-  await voice.getByRole("switch", { name: "Read answers aloud" }).check();
-  await expect(voice.getByRole("switch", { name: "Keep the conversation going" })).toBeEnabled();
+  await expect(voice.getByText(/The provider bills each recording/)).toBeVisible();
   await voice.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
+  // What reads the answers is another choice, and did not move.
+  const reads = page.getByRole("region", { name: "When Bragnan speaks", exact: true });
+  await expect(reads.getByRole("radio", { name: "Your browser" })).toBeChecked();
+  await reads.getByRole("radio", { name: "A model provider" }).check();
+  await reads.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await reads.getByRole("switch", { name: "Read answers aloud" }).check();
+  await expect(reads.getByRole("switch", { name: "Keep the conversation going" })).toBeEnabled();
+  await reads.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(reads.getByRole("switch", { name: "Read answers aloud" })).toBeChecked();
+  await expect(voice.getByRole("radio", { name: "A model provider" })).toBeChecked();
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
-  await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
-    "Install it in Administration, Server",
-  );
+  await page.getByRole("button", { name: "For everyone", exact: true }).click();
+  const forAll = page.getByRole("region", { name: "Understanding what people say" });
+  await expect(forAll).toContainText("This server has no voice service yet");
+  await expect(forAll.getByTestId("option-dictation")).toContainText("The browser or phone of each person");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

@@ -734,7 +734,7 @@ export default function Chat() {
     setMessage(whole);
     if (handsFree.current) void send(whole);
   };
-  const voice = useVoice(mode, settings.data?.system_told ?? false, session, heard);
+  const voice = useVoice(mode, settings.data?.system_told ?? false, session, heard, me.data?.user.id);
   const speaking = useSpeaking();
   /** It began with the phrase: one request and its answer, then this phone listens for the phrase again. */
   const once = useRef(false);
@@ -749,7 +749,7 @@ export default function Chat() {
       const s = settings.data;
       if (!s || !session || !(s.speak_replies || handsFree.current)) return;
       const whole = await say(spokenText(text, t("codeOmitted"), spokenCode), {
-        mode: s.mode,
+        mode: s.speak_mode ?? s.mode,
         session,
         language: locale,
         rate: s.rate ?? 1,

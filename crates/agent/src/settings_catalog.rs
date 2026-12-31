@@ -176,7 +176,7 @@ pub const CATALOG: &[Setting] = &[
     setting("code_on_performance", "providers", "modelChoice.admin.code", "Administrators: when Bragnan writes code, it moves to the performance profile's models if there are some (on by default; never for a chosen model or private mode).", SCREEN),
     setting("limits_for_everyone", "limits", "settings.tabs.limits", "Administrators: spending limits on everyone, model prices, currency.", SCREEN),
     setting("local_models", "localModels", "settings.tabs.localModels", "Administrators: AI models that run on this server: install the part that runs them, find, download, set and remove models.", SCREEN),
-    setting("voice_models", "voices", "settings.tabs.voices", "Administrators: speech models installed on this server.", SCREEN),
+    setting("voice_models", "voices", "settings.tabs.voices", "Administrators: what writes down what people say for everyone, the models of this server that write speech down, its voices that read aloud, and the one that tells voices apart.", SCREEN),
     setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
     setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),

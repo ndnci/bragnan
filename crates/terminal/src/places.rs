@@ -189,6 +189,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/providers", Api("GET /providers")),
     ("/admin/limits", Command("admin settings limits")),
     ("/admin/local-models", Api("GET /admin/local-models")),
+    ("/admin/voices", Command("admin settings dictation")),
     ("/admin/voices", Api("GET /voice/local")),
     ("/admin/memory", Api("GET /admin/embeddings")),
     ("/admin/apps", Api("GET /admin/apps/policy")),

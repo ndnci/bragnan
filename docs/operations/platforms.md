@@ -248,8 +248,8 @@ without another setting.
 
 | Service | What it does | What it needs |
 |---|---|---|
-| `antivirus` | [ClamAV](files.md) checks every file added | about 1.5 GB of memory, more while it reads new signatures, and a few minutes on the first start |
-| `voice` | [speech](voice.md) on your server, with the models an administrator installs | up to 2 GB of memory |
+| `antivirus` | [ClamAV](files.md) checks every file added | about 1 GB of memory at rest, up to 3 GB while it reads new signatures, and a few minutes on the first start |
+| `voice` | [speech](voice.md) on your server, with the models an administrator installs | about 75 MB of memory at rest, up to 2 GB while a large model works |
 | `models` | [models that run on your server](local-models.md), chosen and downloaded by an administrator | 4 GB of memory for the small ones, much more for the capable ones, and the disk they take. Give it a limit with `BRAGNAN_LOCAL_MODELS_MEMORY` (`12g`) |
 | `sandbox` | the [code sandbox](sandbox.md): the assistant runs the programs it writes, uses a browser, builds apps, gives each person a workshop | gVisor on the server and the group of the engine's socket, [below](#the-code-sandbox); about 1 GB of disk, more for the features turned on |
 

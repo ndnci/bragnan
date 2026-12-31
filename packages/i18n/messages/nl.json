@@ -240,10 +240,9 @@
       "again": "Opnieuw starten",
       "againInfo": "Deze knop sluit de microfoon en opent deze nog een keer. Wat al verstaan is, blijft behouden.",
       "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen.",
-      "device": "De dicteerfunctie van dit apparaat reageert niet. Het is een fout van iPhones en iPads sinds iOS 27. Sluit Bragnan volledig af en open het opnieuw, of gebruik de microfoon van het toetsenbord. Een beheerder kan ook de spraakdienst installeren in Beheer, Server: Bragnan luistert dan zelf.",
+      "device": "De dicteerfunctie van dit apparaat reageert niet. Het is een fout van iPhones en iPads sinds iOS 27. Sluit Bragnan volledig af en open het opnieuw, of gebruik de microfoon van het toetsenbord. Met de spraakdienst van deze server luistert Bragnan zelf, en doet de fout er niet meer toe.",
       "server": "Dicteren met Bragnan",
       "serverInfo": "Deze server luistert in plaats van je browser, totdat je de pagina sluit. Wat je zegt verlaat hem niet.",
-      "installInfo": "Opent Beheer, Server. Met de spraakdienst wordt wat iedereen dicteert op deze server verstaan, en de fout van de iPhone maakt niet meer uit.",
       "kept": "Wat je hebt gezegd, blijft op deze pagina staan: je hoeft het niet opnieuw te zeggen.",
       "keptDevice": "Wat je hebt gezegd, blijft op dit apparaat staan, ook als je Bragnan sluit.",
       "waits": "Iets wat je hebt gedicteerd, is nog niet opgeschreven.",
@@ -404,7 +403,7 @@
       "backups": "Back-ups",
       "providers": "Gedeelde modellen",
       "limits": "Limieten en prijzen",
-      "voices": "Stemmodellen",
+      "voices": "Spraak",
       "outgoing": "Uitgaande e-mail",
       "server": "Server",
       "calendars": "Kalenders",
@@ -7448,7 +7447,7 @@
         "ok": "Spraak-naar-tekst en stemmen draaien op deze server ({stt} en {tts} geïnstalleerd); audio verlaat deze niet.",
         "off": "Geen spraakdienst op deze server; gebruikers gebruiken de spraak van hun browser of een modelprovider.",
         "unreachable": "De spraakdienst reageert niet op zijn adres. Spraak valt terug naar de browser of een provider totdat dit wel het geval is.",
-        "missing": "De spraakdienst reageert, maar er ontbreekt een spraak-naar-tekstmodel of een stem. Installeer deze in Beheer <arrow></arrow> Spraakmodellen.",
+        "missing": "De spraakdienst reageert, maar er is geen model geïnstalleerd dat spraak omzet in tekst. Kies er een in Beheer <arrow></arrow> Spraak.",
         "unfit": "Deze server is te klein voor sommige geïnstalleerde modellen ({unfit}): spraak kan erg traag zijn. Kies een kleiner model.",
         "actionOff": "Spraakdienst installeren"
       },
@@ -10308,9 +10307,6 @@
     "deleted": "{count, plural, =0 {Niets te verwijderen.} one {# afbeelding verwijderd.} other {# afbeeldingen verwijderd.}}"
   },
   "voice": {
-    "title": "Stem",
-    "intro": "Hoe je assistent je hoort en tegen je spreekt.",
-    "mode": "Spraak verwerkt door",
     "modes": {
       "system": "Je browser",
       "systemHint": "Gratis, niets in te stellen. Kwaliteit en talen zijn afhankelijk van je browser en apparaat.",
@@ -10327,7 +10323,6 @@
     "ttsModel": "Spraakmodel",
     "voiceName": "Stem",
     "usual": "De gebruikelijke van de provider",
-    "providerCost": "Elke opname en elk hardop voorgelezen antwoord wordt door de provider gefactureerd. Spraakgebruik wordt niet meegeteld in je budgetten.",
     "automatic": "De beste geïnstalleerde",
     "automaticVoice": "Automatisch (een vrouwelijke stem als die er is)",
     "noneInstalled": "Nog niets geïnstalleerd",
@@ -10345,18 +10340,13 @@
     "try": "Opslaan en proberen",
     "sample": "Hallo! Zo zal ik klinken wanneer ik mijn antwoorden aan je voorlees.",
     "local": {
-      "title": "Stem van deze server",
-      "intro": "Modellen die op deze server draaien. Er wordt niets gedownload totdat een beheerder erom vraagt; elk bestand wordt gecontroleerd op basis van de gepubliceerde checksum.",
-      "notConfigured": "Deze server heeft geen spraakdienst. Installeer het in Beheer, Server.",
       "unreachable": "De stemdienst reageert momenteel niet.",
       "hardware": "Deze server: {cores} cores ({arch}), {memory} aan geheugen, {disk} vrij voor modellen.",
       "gpuUnused": "Er is een grafische kaart aanwezig maar wordt niet gebruikt: spraak werkt op de processor.",
-      "honest": "Een kleine server kan korte berichten transcriberen, maar niet een vloeiend gesprek volgen: gebruik de meting hieronder voordat je erop vertrouwt.",
-      "sttTitle": "Spraak naar tekst",
-      "ttsTitle": "Stemmen",
-      "whoTitle": "Wie spreekt er in een opname",
+      "sttTitle": "Verstaan wat mensen zeggen",
+      "ttsTitle": "Hardop voorlezen",
+      "whoTitle": "Stemmen in een opname van elkaar onderscheiden",
       "whoIntro": "In de notities van een opname, of van een gesprek waaraan Bragnan deelnam, wordt elke zin toegewezen aan zijn stem: “Stem 1”, “Stem 2”. Dit gebeurt op deze server, zelfs wanneer een provider de woorden opschrijft. Wat er van een stem wordt bewaard om het een minuut later te herkennen, wordt vergeten zodra de opname is uitgeschreven.",
-      "multilingual": "veel talen",
       "reasons": {
         "memory_low": "Niet genoeg geheugen voor dit model.",
         "memory_tight": "Geheugen is krap: ander werk kan het vertragen.",
@@ -10374,7 +10364,6 @@
       "waiting": "Wachten om te downloaden",
       "failed": "Download mislukt: {error}",
       "install": "Installeren",
-      "installConfirm": "{name} ({size}) downloaden van {host}? Licentie: {license}.",
       "notRecommendedWarning": "Deze server wordt niet aanbevolen voor dit model: het kan erg langzaam zijn of mislukken.",
       "remove": "Verwijderen",
       "removeConfirm": "{name} verwijderen van deze server?",
@@ -10387,12 +10376,83 @@
         "not_recommended": "Deze server is te klein voor dit model. De redenen staan hier vermeld."
       },
       "installedInfo": "Dit model is op de server en klaar voor gebruik.",
-      "receivingInfo": "De server haalt dit model op. Je kunt deze pagina verlaten."
+      "receivingInfo": "De server haalt dit model op. Je kunt deze pagina verlaten.",
+      "sttIntro": "Zet spraak om in tekst: dicteren, spraakberichten die vanuit Telegram en andere apps worden verstuurd, notities van opnames en gesprekken.",
+      "sttModels": "Modellen op deze server",
+      "oneIsEnough": "Eén model is genoeg voor alles. Het werkt op deze server: niets van wat er gezegd wordt verlaat deze. Elk bestand wordt gecontroleerd aan de hand van de gepubliceerde checksum.",
+      "ttsIntro": "De stemmen die antwoorden hardop voorlezen op deze server. Eén per taal die mensen spreken is genoeg. Zonder een stem leest elk apparaat voor met zijn eigen stem.",
+      "absent": "Deze server heeft nog geen spraakdienst. Daarmee wordt spraak hier omgezet in tekst en gaat ze nergens anders naartoe, ook lange dicteeropdrachten niet, en kan Bragnan voorlezen met eigen stemmen.",
+      "installService": "De spraakdienst installeren",
+      "advised": "Aanbevolen",
+      "advisedInfo": "Het beste model voor je taal dat deze server aankan.",
+      "notYours": "Het kent je taal niet ({language}).",
+      "otherModels": "{count, plural, one {# ander model} other {# andere modellen}}",
+      "otherVoices": "{count, plural, one {# stem in een andere taal} other {# stemmen in andere talen}}",
+      "size": "{size} om te downloaden",
+      "ram": "Gebruikt ongeveer {memory} geheugen terwijl het werkt, en geeft het {$voiceRestMinutes} minuten later terug.",
+      "follow": "De voortgang bekijken",
+      "measureInfo": "Laat het een paar seconden schrijven of lezen, om te weten hoe snel het is op deze server. Er verandert niets.",
+      "good": {
+        "parakeet-ultra": "Het nauwkeurigste en zelfs snel op een kleine server. Het kent 25 talen van Europa.",
+        "whisper-tiny": "Het lichtste, met veel fouten: voor een heel kleine server. Ongeveer honderd talen.",
+        "whisper-base": "Licht, met een paar fouten. Ongeveer honderd talen.",
+        "whisper-small": "Exacter dan Whisper base, en langzamer. Ongeveer honderd talen."
+      },
+      "window": {
+        "title": "{name} installeren",
+        "before": "{size} worden gedownload van {host} en daarna gecontroleerd. Licentie: {license}.",
+        "waiting": "De download begint zo…",
+        "receiving": "Downloaden…",
+        "checking": "De bestanden controleren…",
+        "received": "{done} van {total}",
+        "background": "Op de achtergrond doorgaan",
+        "backgroundInfo": "De server gaat vanzelf verder. Je kunt deze pagina verlaten en de voortgang later weer bekijken bij het model.",
+        "ready": "{name} is geïnstalleerd.",
+        "notYet": "Voorlopig schrijft de browser of telefoon van elke persoon op wat diegene zegt. Deze server kan dat vanaf nu doen.",
+        "useForAll": "Voor iedereen gebruiken",
+        "useForAllInfo": "Wat mensen zeggen wordt vanaf nu door deze server opgeschreven, tenzij ze voor zichzelf iets anders hebben gekozen. Je kunt het op dit scherm wijzigen.",
+        "uses": {
+          "stt": "Het wordt vanaf nu gebruikt voor wat deze server omzet in tekst.",
+          "tts": "Het leest voor aan de mensen die deze server hebben gekozen, in Mijn Bragnan, Spraak.",
+          "who": "De volgende opnames zeggen wie er spreekt: “Stem 1”, “Stem 2”."
+        }
+      }
     },
     "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
-    "manageModels": "Spraakmodellen van deze server",
     "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt.",
-    "systemFalters": "Op dit apparaat luistert deze server in plaats van de browser: sinds iOS 27 stopt de dicteerfunctie van iPhones en iPads na de eerste keer met reageren."
+    "systemFalters": "Op dit apparaat luistert deze server in plaats van de browser: sinds iOS 27 stopt de dicteerfunctie van iPhones en iPads na de eerste keer met reageren.",
+    "listen": {
+      "title": "Wanneer je spreekt",
+      "intro": "Wat je dicteeropdracht, je spraakberichten en je opnames omzet in tekst.",
+      "by": "Opgeschreven door",
+      "instance": "Zoals voor iedereen is besloten",
+      "now": {
+        "system": "Nu: de browser of telefoon van elke persoon.",
+        "local": "Nu: deze server. Wat je zegt blijft erop.",
+        "provider": "Nu: {provider}. Je hebt geen eigen sleutel nodig, en wat het kost telt mee in je budgetten."
+      },
+      "forAll": "Voor iedereen",
+      "forAllInfo": "Opent Beheer, Spraak: wat spraak voor iedereen omzet in tekst, en de modellen van deze server.",
+      "cost": "De aanbieder factureert elke opname. Het telt mee in je budgetten wanneer de prijs bekend is."
+    },
+    "speak": {
+      "title": "Wanneer Bragnan spreekt",
+      "intro": "Wat leest de antwoorden aan je voor, en hoe.",
+      "by": "Voorgelezen door",
+      "cost": "De aanbieder rekent voor elk voorgelezen antwoord. Het telt mee in je budgetten wanneer de prijs bekend is.",
+      "none": "Deze server heeft nog geen stem: je apparaat leest voor met een eigen stem. Een beheerder voegt er een toe in Beheer, Spraak."
+    },
+    "everyone": {
+      "deviceHint": "Gratis, niets te installeren. Op sommige iPhones reageert dicteren niet meer.",
+      "devicePrivacy": "De browser of de telefoon kan wat mensen zeggen doorsturen naar de maker, bijvoorbeeld Google, Apple of Microsoft.",
+      "serverHint": "Gratis. Wat mensen zeggen blijft op deze server, zelfs bij lang dicteren.",
+      "serviceMissing": "Deze server heeft nog geen spraakdienst. Die wordt vanaf dit scherm geïnstalleerd.",
+      "serverMissing": "Er is nog geen model geïnstalleerd dat spraak omzet in tekst. Kies er een op dit scherm: het aanbevolen model staat bovenaan.",
+      "providerHint": "Niemand heeft een eigen sleutel nodig. De aanbieder factureert op zijn account, en het gebruik van elke persoon telt mee in diens budgetten.",
+      "providerMissing": "Geen van de aanbieders die met iedereen zijn gedeeld, zet spraak om in tekst. Voeg er een toe of deel er een in Beheer, Gedeelde modellen.",
+      "providerFirst": "Kies eerst de aanbieder.",
+      "providerGone": "Deze aanbieder is uitgeschakeld of niet langer gedeeld: de browser of telefoon van elke persoon zet in plaats daarvan om in tekst. Kies een andere."
+    }
   },
   "wake": {
     "title": "Bragnan wakker maken met je stem",
@@ -11329,7 +11389,7 @@
       "engine": "Bragnan draait {engine, select, none {zonder containers, als diensten van deze machine} podman {in containers, met Podman} other {in containers, met Docker}}.",
       "needs": "Gebruikt tot {need} aan geheugen.",
       "memory": "Het gebruikt tot {need} aan geheugen; {free} is nu vrij.",
-      "short": "Dat is meer dan er vrij is: de server kan traag worden of andere services stoppen.",
+      "short": "Het maximum is meer dan wat nu vrij is: op die momenten kan de server traag worden of andere diensten stoppen.",
       "running": "Actief",
       "stopped": "Gestopt",
       "absent": "Niet geïnstalleerd",
@@ -11390,6 +11450,13 @@
         "name": "Tunnels (WireGuard, Tailscale)",
         "what": "Laat de assistent websites bereiken via een verbinding thuis of een VPN, wanneer een site het adres van deze server weigert. Zodra het draait, stelt iedereen zijn eigen uitgang in bij Mijn Bragnan, Internetuitgangen.",
         "removing": "De internetuitgangen via WireGuard of Tailscale werken dan niet meer, en wat alleen daarlangs gaat, stopt ook: er gaat niets rechtstreeks in plaats daarvan. Ze komen terug als je het opnieuw installeert."
+      },
+      "needsRest": "Ongeveer {rest} geheugen in rust, {need} maximaal.",
+      "memoryRest": "Het gebruikt ongeveer {rest} geheugen in rust, en {need} maximaal terwijl het werkt; nu is er {free} vrij.",
+      "most": {
+        "voice": "Het maximum hangt af van de modellen die je daarna kiest: elk gebruikt zijn geheugen terwijl het werkt en geeft het daarna terug. Eén model is genoeg voor dicteren.",
+        "antivirus": "Het maximum wordt slechts even bereikt, wanneer het zijn nieuwe lijsten laadt.",
+        "sandbox": "Elk programma of elke browser die de sandbox draait, voegt zijn eigen geheugen toe, zolang dat programma of die browser draait."
       }
     },
     "memory": {
@@ -15289,6 +15356,16 @@
         "about": "Beheerders openen een terminal van deze server bij Beheer, op een computer of een telefoon, om iets te repareren zonder Bragnan te verlaten. Iemand staat het één keer toe op de server zelf, daarna vraagt elke terminal om een code uit de authenticator-app van de gebruiker. De assistent van Bragnan heeft er nooit toegang toe.",
         "value_on": "Aan: beheerders van de server mogen er een openen",
         "value_off": "Uit: niemand kan er een openen"
+      },
+      "dictation": {
+        "name": "Dicteren voor iedereen",
+        "about": "Wat opschrijft wat mensen zeggen wanneer ze dicteren of een spraakbericht sturen, tenzij ze iets anders kozen in Mijn Bragnan, Spraak.",
+        "by": "Opgeschreven door",
+        "by_device": "De browser of telefoon van elke persoon",
+        "by_server": "Deze server",
+        "by_provider": "Een gedeelde aanbieder",
+        "provider": "Aanbieder",
+        "model": "Model"
       }
     },
     "amounts": {
@@ -17156,7 +17233,8 @@
     "askedOff": "Gevraagd om uit te zetten",
     "askedOffInfo": "Je hebt gevraagd om het uit te zetten {when}. Je krijgt bericht zodra een beheerder antwoordt.",
     "whyOff": "Waarom moet het worden uitgezet?",
-    "sentOff": "Gevraagd om uit te zetten: {name}. Je krijgt bericht van het antwoord."
+    "sentOff": "Gevraagd om uit te zetten: {name}. Je krijgt bericht van het antwoord.",
+    "askAdministrators": "Aan de beheerders vragen"
   },
   "tips": {
     "habit": {

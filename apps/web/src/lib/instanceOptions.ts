@@ -69,6 +69,7 @@ export const OPTION_CARDS = {
   backups: ["backups"],
   home: ["home_layout", "instance_accent"],
   wake: ["wake_phrase"],
+  dictation: ["dictation"],
   // Shown by FeaturesSettings, with every other feature that is on or off.
   features: [
     "feature_requests_together",

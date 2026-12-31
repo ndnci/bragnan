@@ -102,8 +102,7 @@ fn every_tool() -> Registry {
             client: sandbox.clone(),
             ears: bragnan_agent::recordings::Ears::new(
                 Arc::new(Silence),
-                None,
-                bragnan_core::config::Mode::Production,
+                bragnan_agent::voice::Means::new(bragnan_core::config::Mode::Production, None),
             ),
         }))
         .with_mail(Default::default())

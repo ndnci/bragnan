@@ -473,7 +473,6 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Use words only",
   "vCard file",
   "Verify",
-  "Voice models of this server",
   "Watch the browser",
   "Whole graph",
   "With all its columns / Add a row",

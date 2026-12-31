@@ -1,7 +1,8 @@
 /**
  * Voice input (VO-001): the phone's own recognition in the `system` mode, otherwise a recording turned
- * into text by the instance. One session at a time; whatever ends it, the microphone is released, and
- * what a cancelled session still answers is ignored. Audio is never kept on the phone.
+ * into text by the instance, piece by piece while the person speaks. One session at a time; whatever ends it, the
+ * microphone is released, and what a cancelled session still answers is ignored. A recording stays on the phone only
+ * until its words are there (`keptVoice.ts`).
  */
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
@@ -13,7 +14,9 @@ import {
 import { File } from "expo-file-system";
 import { useLocale, useTranslations } from "use-intl";
 import type { Session } from "@bragnan/client";
-import { Listener } from "@bragnan/client/listening";
+import { Cutter, Listener, Pieces } from "@bragnan/client/listening";
+import { heard as asHeard } from "@bragnan/client/speech";
+import { forgetVoice, Kept, keptVoices } from "./keptVoice";
 import { canRecognize, recognize, type Recognition } from "./recognition";
 import { stopSpeaking } from "./speaker";
 import { quiet } from "./wake";
@@ -31,10 +34,15 @@ type Listening = { pauses: boolean; language?: string };
 
 export interface Voice {
   phase: VoicePhase;
-  /** Words understood so far (the phone's recognition only). */
+  /** Words understood so far: by the phone as they are said, by the instance piece after piece. */
   interim: string;
   /** Something to tell the person: privacy, an error, nothing heard. */
   note: string | null;
+  /**
+   * A dictation the instance did not write down: it stays on this phone until it is, or until the person lets it go.
+   * `leave` keeps the words that are there, and drops the rest.
+   */
+  kept: { why: string; words: string; retry: () => void; leave: () => void } | null;
   /** The microphone's level now, 0 to 1. */
   level: RefObject<number>;
   /** Whether it can hear here at all: if not, the person has the microphone of their keyboard. */
@@ -62,9 +70,12 @@ async function transcribe(file: File, session: Session, language: string): Promi
   return ((await r.json()) as { text?: string }).text?.trim() ?? "";
 }
 
-const drop = (file: File | null) => {
-  if (file?.exists) file.delete();
-};
+/** One dictation the instance writes down. */
+interface Recorded {
+  pieces: Pieces<File>;
+  /** Written down, or not wanted any more: nothing of it stays. */
+  drop: () => void;
+}
 
 /** `onEnd` gets what was said, or null when there is nothing. */
 export function useVoice(
@@ -73,6 +84,8 @@ export function useVoice(
   told: boolean,
   session: Session | undefined,
   onEnd: (said: string | null) => void,
+  /** Whose dictations are shown again when the app was closed before they were written down; none without it. */
+  person?: string,
 ): Voice {
   const t = useTranslations("chat");
   const ts = useTranslations("shared.composer.voice");
@@ -81,6 +94,8 @@ export function useVoice(
   const [phase, setPhase] = useState<VoicePhase>("idle");
   const [interim, setInterim] = useState("");
   const [note, setNote] = useState<string | null>(null);
+  const [kept, setKept] = useState<{ why: string; of: Recorded[] } | null>(null);
+  const whose = session && `${session.instance.url} ${person ?? ""}`;
   const level = useRef(0);
   const turn = useRef(0);
   const busy = useRef(false);
@@ -129,6 +144,25 @@ export function useVoice(
     [end, locale, t, ts],
   );
 
+  // What was said before the app was closed, and is not written down.
+  useEffect(() => {
+    if (!session || !person || !whose) return;
+    let here = true;
+    void keptVoices(whose).then((all) => {
+      if (!here || all.length === 0) return;
+      const of = all.map(({ id, language, words, sounds }): Recorded => ({
+        pieces: new Pieces((f) => transcribe(f, session, language), undefined, words, sounds),
+        drop: () => forgetVoice(id),
+      }));
+      setKept((now) => ({ why: now?.why ?? ts("waits"), of: [...of, ...(now?.of ?? [])] }));
+    });
+    return () => {
+      here = false;
+    };
+    // Once for each person: the words of the note follow the language it was read in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [whose, person]);
+
   const withInstance = useCallback(
     async (id: number, { pauses, language = locale }: Listening, from: Session) => {
       const mine = () => id === turn.current;
@@ -136,48 +170,129 @@ export function useVoice(
       if (!mine()) return;
       let timer: ReturnType<typeof setInterval> | undefined;
       let stopped = false;
-      /** Releases the microphone; gives the recording, once. */
-      const stop = async (): Promise<File | null> => {
-        if (stopped) return null;
-        stopped = true;
-        clearInterval(timer);
-        await recorder.stop();
-        await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-        return recorder.uri ? new File(recorder.uri) : null;
+      const spoken = language.split("-")[0]!;
+      const files = new Kept(`${Date.now()}-${id}`, whose ?? "", spoken);
+      const pieces = new Pieces<File>(
+        (f) => transcribe(f, from, spoken),
+        (words, waiting) => {
+          files.said(words, waiting);
+          if (mine()) setInterim(words);
+        },
+      );
+      const taken: Recorded = {
+        pieces,
+        drop: () => {
+          pieces.drop();
+          files.forget();
+        },
       };
+      /** What the recorder does is done one thing after the other: a piece ends while the person presses "Finish". */
+      let line: Promise<unknown> = Promise.resolve();
+      const then = <T>(work: () => Promise<T>): Promise<T> => {
+        const done = line.then(work);
+        line = done.catch(() => undefined);
+        return done;
+      };
+      /** Ends the piece under way, and keeps it when something was said in it. */
+      const close = async (keep: boolean) => {
+        await recorder.stop();
+        const file = recorder.uri ? new File(recorder.uri) : null;
+        if (file && keep) pieces.add(await files.add(file));
+        else if (file?.exists) file.delete();
+      };
+      /** Releases the microphone, once. */
+      const stop = (keep: boolean) =>
+        then(async () => {
+          await close(keep);
+          await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
+        });
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
       // Cancelled while the phone was asking for the microphone.
-      if (!mine()) return drop(await stop());
+      if (!mine()) return stop(false);
       recorder.record();
       const listener = new Listener(Date.now(), pauses);
+      const cutter = new Cutter(Date.now());
+      let handed = 0;
+      /** A long dictation goes in pieces, cut where the person pauses, while it goes on. */
+      const cut = () => {
+        const { sound } = cutter;
+        cutter.restart(Date.now());
+        if (sound) handed++;
+        void then(async () => {
+          if (stopped) return;
+          await close(sound);
+          await recorder.prepareToRecordAsync();
+          recorder.record();
+        }).catch(() => finish(true).catch(fail));
+      };
       const finish = async (byPerson: boolean) => {
-        const file = await stop();
-        if (!file) return;
+        if (stopped) return;
+        stopped = true;
+        clearInterval(timer);
+        const any = byPerson || listener.heard;
+        // The only piece is kept however quiet it is, when the person ended it: a voice may stay under the level of speech.
+        await stop(any && (cutter.sound || handed === 0));
+        if (mine()) setPhase("transcribing");
         try {
-          if (mine()) setPhase("transcribing");
-          // One the person ended is always heard: a quiet voice may stay under the level of speech.
-          const said =
-            byPerson || listener.heard ? await transcribe(file, from, language.split("-")[0]!) : "";
+          const said = await pieces.words();
+          taken.drop();
           end(id, said || null, said ? null : ts("nothing"));
-        } finally {
-          drop(file);
+        } catch {
+          // Cancelled meanwhile: the person dropped it.
+          if (!mine()) return taken.drop();
+          setKept((all) => ({ why: ts("waits"), of: [...(all?.of ?? []), taken] }));
+          end(id, null, null);
         }
       };
       const fail = () => end(id, null, t("voiceFailed"));
       active.current = {
         finish: () => void finish(true).catch(fail),
-        cancel: () => void stop().then(drop, () => undefined),
+        cancel: () => {
+          const recording = !stopped;
+          stopped = true;
+          clearInterval(timer);
+          // While its words are waited for, nothing records any more.
+          void (recording ? stop(false) : Promise.resolve()).catch(() => undefined).then(taken.drop);
+        },
       };
       setPhase("listening");
       timer = setInterval(() => {
         // Decibels under the loudest there is.
         level.current = 10 ** ((recorder.getStatus().metering ?? -160) / 20);
-        if (listener.over(level.current, Date.now())) void finish(!pauses).catch(fail);
+        const now = Date.now();
+        if (listener.over(level.current, now)) void finish(!pauses).catch(fail);
+        else if (cutter.over(level.current, now)) cut();
       }, EVERY_MS);
     },
-    [end, locale, recorder, t, ts],
+    [end, locale, recorder, t, ts, whose],
   );
+
+  /** Asks the instance again for what it did not write down. */
+  const retry = async () => {
+    if (busy.current || !kept) return;
+    busy.current = true;
+    const id = ++turn.current;
+    setNote(null);
+    setPhase("transcribing");
+    try {
+      const said: string[] = [];
+      for (const { pieces } of kept.of) said.push(await pieces.words());
+      if (id !== turn.current) return;
+      setKept(null);
+      for (const one of kept.of) one.drop();
+      const words = asHeard(said);
+      end(id, words || null, words ? null : ts("nothing"));
+    } catch {
+      end(id, null, null);
+    }
+  };
+  const words = asHeard(kept?.of.map((one) => one.pieces.known) ?? []);
+  const leave = () => {
+    setKept(null);
+    for (const one of kept?.of ?? []) one.drop();
+    if (words) latest.current(words);
+  };
 
   const [asked, setAsked] = useState<Listening | null>(null);
   const begin = useCallback(
@@ -242,5 +357,6 @@ export function useVoice(
   );
 
   const able = mode === "system" ? canRecognize() : !!session;
-  return { phase, interim, note, level, able, start, toRead, finish, cancel };
+  const left = kept && phase === "idle" ? { why: kept.why, words, retry: () => void retry(), leave } : null;
+  return { phase, interim, note, kept: left, level, able, start, toRead, finish, cancel };
 }

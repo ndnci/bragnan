@@ -7,7 +7,7 @@
 //! tests and proxies move (the addresses of services).
 
 use bragnan_core::access::Capability;
-use bragnan_core::config::AutoMode;
+use bragnan_core::config::{AutoMode, Dictation};
 use bragnan_core::{accents, features, layouts};
 use serde::Serialize;
 
@@ -1178,6 +1178,18 @@ pub const UNITS: &[Unit] = &[
         "wake_phrase",
         Group::Models,
         &[field("value", "BRAGNAN_WAKE_PHRASE", Kind::Choice(&["on", "off"])).or("on")],
+    ),
+    // What writes down what people say, for who chose nothing (ADR-0287).
+    alone(
+        "dictation",
+        Group::Models,
+        &[
+            field("by", "BRAGNAN_DICTATION", Kind::Choice(Dictation::BY)).or("device"),
+            field("provider", "BRAGNAN_DICTATION_PROVIDER", Kind::Text)
+                .required()
+                .when("by", &["provider"]),
+            field("model", "BRAGNAN_DICTATION_MODEL", Kind::Text).when("by", &["server", "provider"]),
+        ],
     ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(

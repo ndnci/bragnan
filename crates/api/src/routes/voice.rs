@@ -13,7 +13,7 @@ use axum::{
     response::IntoResponse,
 };
 use bragnan_agent::interpreting::{self, Languages};
-use bragnan_agent::voice::{self, Engine, Settings};
+use bragnan_agent::voice::{self, Engine, Means, Settings, VoiceMode};
 use bragnan_agent::voice_local::{self, Benchmark, LocalStatus};
 use bragnan_agent::wake;
 use bragnan_core::access::Capability;
@@ -35,6 +35,8 @@ use crate::{
 pub struct VoiceSettingsDto {
     #[serde(flatten)]
     pub settings: Settings,
+    /// What writes down what is said for who chose nothing, as the administrators decided (ADR-0287).
+    pub everyone: EveryoneDto,
     /// Whether the instance's voice service is set up (the `local` mode).
     pub local_available: bool,
     /// Whether this person read that the recognition of their browser or phone may send what they say to its
@@ -42,9 +44,33 @@ pub struct VoiceSettingsDto {
     pub system_told: bool,
 }
 
-async fn dto(state: &AppState, tx: &mut Tx, settings: Settings) -> Result<VoiceSettingsDto, Error> {
+#[derive(Serialize, ToSchema)]
+pub struct EveryoneDto {
+    pub mode: VoiceMode,
+    /// The provider, when one writes it down.
+    pub provider_id: Option<uuid::Uuid>,
+    pub model: Option<String>,
+}
+
+/// What this instance listens and speaks with.
+fn means(state: &AppState) -> Means {
+    Means {
+        mode: state.cfg.mode,
+        local: state.voice.clone(),
+        everyone: state.cfg.dictation.clone(),
+    }
+}
+
+async fn dto(state: &AppState, tx: &mut Tx) -> Result<VoiceSettingsDto, Error> {
+    let means = means(state);
+    let (mode, provider_id, model) = voice::for_everyone(tx, &means).await?;
     Ok(VoiceSettingsDto {
-        settings,
+        settings: voice::current(tx, &means).await?,
+        everyone: EveryoneDto {
+            mode,
+            provider_id,
+            model,
+        },
         local_available: state.voice.is_some(),
         system_told: voice::system_told(tx).await?,
     })
@@ -57,8 +83,7 @@ pub async fn get_settings(
     Authed(ctx): Authed,
 ) -> ApiResult<Json<VoiceSettingsDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let s = voice::settings(&mut tx).await?;
-    Ok(Json(dto(&state, &mut tx, s).await?))
+    Ok(Json(dto(&state, &mut tx).await?))
 }
 
 /// They read what the recognition of their browser or phone does with what they say: it is not said again, on
@@ -71,8 +96,7 @@ pub async fn tell_system(
 ) -> ApiResult<Json<VoiceSettingsDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     voice::tell_system(&mut tx, ctx.scope()).await?;
-    let s = voice::settings(&mut tx).await?;
-    let out = dto(&state, &mut tx, s).await?;
+    let out = dto(&state, &mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(out))
 }
@@ -85,12 +109,17 @@ pub async fn set_settings(
     Authed(ctx): Authed,
     Json(req): Json<Settings>,
 ) -> ApiResult<Json<VoiceSettingsDto>> {
-    if req.mode == voice::VoiceMode::Local && state.voice.is_none() {
-        return Err(Error::field("mode", "no_local").into());
+    if state.voice.is_none() {
+        if req.mode == VoiceMode::Local && !req.as_instance {
+            return Err(Error::field("mode", "no_local").into());
+        }
+        if req.speak_mode == Some(VoiceMode::Local) {
+            return Err(Error::field("speak_mode", "no_local").into());
+        }
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let s = voice::set(&mut tx, ctx.scope(), req).await?;
-    let out = dto(&state, &mut tx, s).await?;
+    voice::set(&mut tx, ctx.scope(), req).await?;
+    let out = dto(&state, &mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(out))
 }
@@ -127,7 +156,7 @@ pub async fn set_wake(
     if !state.cfg.wake_phrase {
         return Err(Error::new(
             ErrorKind::Conflict,
-            "This instance does not let devices listen for a phrase: an administrator decides it in Administration → Voice models.",
+            "This instance does not let devices listen for a phrase: an administrator decides it in Administration → Voice.",
         )
         .into());
     }
@@ -154,6 +183,12 @@ pub async fn forget_wake(State(state): State<AppState>, Authed(ctx): Authed) -> 
 pub struct TranscribeQuery {
     /// The language spoken (ISO 639-1, such as `en` or `fr`); detected when absent.
     pub language: Option<String>,
+    /// How many seconds it lasts, as the app measured it: what a provider asks for is counted with it.
+    pub seconds: Option<u32>,
+    /// The recording goes on: its words so far, to be shown while the person speaks. Only with the voice of the
+    /// instance (a provider would be paid twice), and `429` when it works for somebody else.
+    #[serde(default)]
+    pub preview: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -221,27 +256,32 @@ pub async fn transcribe(
         .filter(|l| l.len() == 2 && l.bytes().all(|b| b.is_ascii_lowercase()));
     let (_, engine) = {
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        voice::engine(
-            &mut tx,
-            &state.envelope,
-            state.cfg.mode,
-            ctx.scope(),
-            state.voice.as_ref(),
-        )
-        .await?
+        voice::engine(&mut tx, &state.envelope, ctx.scope(), &means(&state)).await?
     };
     let text = match engine {
         Engine::Browser => return Err(browser_mode().into()),
         Engine::NoLocal => return Err(no_local().into()),
+        Engine::Local { service, settings } if q.preview => {
+            voice::preview_local(&service, &settings, body.to_vec(), language.as_deref()).await?
+        }
+        Engine::Provider { .. } if q.preview => return Err(Error::field("preview", "not_allowed").into()),
         Engine::Local { service, settings } => {
-            voice::transcribe_local(&service, &settings, body.to_vec(), language.as_deref()).await?
+            voice::transcribe_local(&service, &settings, body.to_vec(), language.as_deref(), None).await?
         }
         Engine::Provider {
             provider,
             kind,
+            id,
             settings,
         } => {
-            voice::transcribe_with(provider.as_ref(), kind, &settings, body.to_vec(), &mime, language).await?
+            // No more than the longest recording that is accepted, whatever the app says.
+            let seconds = q.seconds.map(|s| s.min(600));
+            let (db, scope) = (&state.db, ctx.scope());
+            let (provider, audio) = (provider.as_ref(), body.to_vec());
+            voice::transcribe_paid(
+                db, scope, provider, kind, id, &settings, audio, &mime, language, seconds,
+            )
+            .await?
         }
     };
     Ok(Json(TranscriptDto { text }))
@@ -276,16 +316,9 @@ pub async fn speak(
     if text.is_empty() {
         return Err(Error::field("text", "required").into());
     }
-    let (_, engine) = {
+    let engine = {
         let mut tx = state.db.scoped(ctx.scope()).await?;
-        voice::engine(
-            &mut tx,
-            &state.envelope,
-            state.cfg.mode,
-            ctx.scope(),
-            state.voice.as_ref(),
-        )
-        .await?
+        voice::reader(&mut tx, &state.envelope, ctx.scope(), &means(&state)).await?
     };
     // `pt-BR` is read by a voice of `pt`.
     let language = req
@@ -306,8 +339,12 @@ pub async fn speak(
         Engine::Provider {
             provider,
             kind,
+            id,
             settings,
-        } => voice::speak_with(provider.as_ref(), kind, &settings, &text).await?,
+        } => {
+            let (db, scope) = (&state.db, ctx.scope());
+            voice::speak_paid(db, scope, provider.as_ref(), kind, id, &settings, &text).await?
+        }
     };
     let mime = if mime.starts_with("audio/") {
         mime

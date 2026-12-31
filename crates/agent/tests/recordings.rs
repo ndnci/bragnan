@@ -11,6 +11,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use bragnan_agent::recordings::{self, Ears, Measured, Sound, Unheard, Writer};
 use bragnan_agent::runs::{self, Run};
+use bragnan_agent::voice::Means;
 use bragnan_agent::voice_local::LocalVoice;
 use bragnan_core::config::Mode;
 use bragnan_core::redact::Secret;
@@ -94,7 +95,7 @@ async fn write_with(
         step_id: None,
         cancel: &cancel,
     };
-    Ears::new(sound.clone(), local, Mode::Test)
+    Ears::new(sound.clone(), Means::new(Mode::Test, local))
         .write(writer, SHA, Path::new("/nowhere"), Instant::now() + time)
         .await
 }

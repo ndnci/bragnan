@@ -2,8 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { Pieces } from "@bragnan/client/listening";
+import { Pieces, Preview } from "@bragnan/client/listening";
 import { heard as asHeard } from "@bragnan/client/speech";
+import { ApiError } from "@bragnan/sdk";
 import { transcribeAudio, useSetVoiceSettings, useTellSystemVoice, useVoiceSettings } from "@/lib/api";
 import { recognitionFalters } from "@/lib/dictation";
 import { dropVoice, holdVoice, keepVoice, voicesOf } from "@/lib/keptVoice";
@@ -16,7 +17,7 @@ import {
   type Meter,
 } from "@/lib/microphone";
 import { record, type Recording } from "@/lib/recorder";
-import { smallerSound } from "@/lib/smallerSound";
+import { secondsOf, smallerSound } from "@/lib/smallerSound";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 
@@ -36,6 +37,9 @@ interface SpeechRecognitionLike {
 }
 
 const joined = (before: string, said: string) => asHeard([before, said]);
+
+/** The server works for somebody else: what is only looked at waits a little. */
+const busy = (e: unknown) => e instanceof ApiError && e.status === 429;
 
 function speechRecognitionCtor(): (new () => SpeechRecognitionLike) | null {
   if (typeof window === "undefined") return null;
@@ -146,6 +150,16 @@ export function useVoice(
   const settings = useVoiceSettings();
   const chosen = settings.data?.mode ?? "system";
   const server = settings.data?.local_available ?? false;
+  /** A provider is paid by the second: how long each piece lasts is told with it. */
+  const paid = useRef(false);
+  useEffect(() => {
+    paid.current = chosen === "provider";
+  }, [chosen]);
+  const written = useCallback(
+    async (audio: Blob, language?: string) =>
+      transcribeAudio(audio, language, paid.current ? { seconds: await secondsOf(audio) } : undefined),
+    [],
+  );
   const [falters] = useState(() => typeof navigator !== "undefined" && recognitionFalters(navigator));
   /** This server could not listen for a device that cannot either: its recognition is tried again. */
   const [refused, setRefused] = useState(false);
@@ -313,7 +327,7 @@ export function useVoice(
         });
       };
       const pieces = new Pieces<Blob>(
-        (audio) => transcribeAudio(audio, language),
+        (audio) => written(audio, language),
         (words, waiting) => {
           save(words, waiting);
           onWords(words);
@@ -338,7 +352,7 @@ export function useVoice(
       };
       return { taken, add };
     },
-    [person],
+    [person, written],
   );
 
   // What was said before the page was closed, and is not written down.
@@ -349,7 +363,7 @@ export function useVoice(
       if (!here || all.length === 0) return;
       const of = all.map(({ id, at, language, words, sounds }): Recorded => {
         const pieces = new Pieces<Blob>(
-          (audio) => transcribeAudio(audio, language),
+          (audio) => written(audio, language),
           (said, waiting) => {
             if (waiting.length > 0)
               void keepVoice({ id, person, at, language, words: said, sounds: [...waiting] });
@@ -375,7 +389,7 @@ export function useVoice(
 
   // A recording turned into text on the server (the instance's voice or a provider).
   const listenWithServer = useCallback(
-    async (id: number, how: Listening) => {
+    async (id: number, how: Listening, by: Mode) => {
       // Said before this server took over from the browser.
       const before = under.current?.words ?? "";
       if (before) setInterim(before);
@@ -384,7 +398,9 @@ export function useVoice(
         if (id === session.current) setInterim(words);
       });
       const { pieces } = taken;
+      let preview: Preview<Blob> | null = null;
       const onDone = async () => {
+        preview?.stop();
         if (id !== session.current) return;
         recording.current = null;
         meter.current = null;
@@ -407,9 +423,20 @@ export function useVoice(
         const r = await record({ onPiece: add, onDone: () => void onDone() }, how);
         // Cancelled while the browser was asking for the microphone.
         if (id !== session.current) return r.cancel();
+        // The words appear while they are said, when this server writes them: a provider would be paid twice.
+        if (by === "local")
+          preview = new Preview<Blob>(
+            r.soFar,
+            (audio) => transcribeAudio(audio, language, { preview: true }),
+            (words) => {
+              if (id === session.current && words) setInterim(joined(pieces.known, words));
+            },
+            busy,
+          );
         recording.current = {
           ...r,
           cancel: () => {
+            preview?.stop();
             r.cancel();
             taken.drop();
           },
@@ -461,7 +488,7 @@ export function useVoice(
       waitFor("opening");
       setPhase("starting");
       if (by === "system") listenWithBrowser(id, how);
-      else void listenWithServer(id, how);
+      else void listenWithServer(id, how, by);
     },
     [listenWithBrowser, listenWithServer, waitFor],
   );
@@ -489,7 +516,7 @@ export function useVoice(
     if (by === "system") tell.mutate();
     else if (settings.data)
       change.mutate(
-        { ...settings.data, mode: "local", provider_id: null, stt_model: null, tts_model: null, voice: null },
+        { ...settings.data, as_instance: false, mode: "local", provider_id: null, stt_model: null },
         { onError: (e) => setNote(errorMessage(e, tc)) },
       );
   };

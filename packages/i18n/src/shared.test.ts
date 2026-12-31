@@ -221,7 +221,10 @@ function shared() {
                 "list numberHint viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
               ),
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
-              voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
+              voice: only(
+                web.composer.voice,
+                "label starting transcribing finish cancel elapsed nothing waits keptDevice leave leaveWords",
+              ),
             },
             guidance: {
               ...only(
@@ -290,6 +293,8 @@ function shared() {
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
+              listen: only(web.voice.listen as Texts, "title instance now"),
+              speak: only(web.voice.speak as Texts, "title"),
             },
             phoneWant: web.run.phone.want,
             computers: {

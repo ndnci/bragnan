@@ -9,6 +9,7 @@ use axum::routing::{get, post};
 use axum::{Json, Router};
 use bragnan_agent::chat;
 use bragnan_agent::chat_files::{RECEIVE_KIND, Receiver};
+use bragnan_agent::voice::Means;
 use bragnan_agent::voice_local::LocalVoice;
 use bragnan_channels::testing::{FakeChats, PNG};
 use bragnan_channels::{Attached, Channel, Inbound, Kind, links};
@@ -67,8 +68,7 @@ async fn world(voice: Option<LocalVoice>, quota: Option<u64>) -> World {
             scanning: false,
         },
         envelope: env(),
-        mode: Mode::Test,
-        voice,
+        voice: Means::new(Mode::Test, voice),
     };
     let w = World {
         db,

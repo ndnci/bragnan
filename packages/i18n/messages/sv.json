@@ -240,10 +240,9 @@
       "again": "Börja om",
       "againInfo": "Stänger mikrofonen och öppnar den en gång till. Det som redan har uppfattats behålls.",
       "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar.",
-      "device": "Dikteringen på den här enheten svarar inte. Det är ett fel på iPhones och iPads sedan iOS 27. Stäng Bragnan helt och öppna den igen, eller använd tangentbordets mikrofon. En administratör kan också installera rösttjänsten under Administration, Server: Bragnan lyssnar då på egen hand.",
+      "device": "Dikteringen på den här enheten svarar inte. Det är ett fel i iPhones och iPads sedan iOS 27. Stäng Bragnan helt och öppna det igen, eller använd tangentbordets mikrofon. Med den här serverns rösttjänst lyssnar Bragnan själv, och felet spelar inte längre någon roll.",
       "server": "Diktera med Bragnan",
       "serverInfo": "Den här servern lyssnar i stället för din webbläsare, tills du stänger sidan. Det du säger lämnar den inte.",
-      "installInfo": "Öppnar Administration, Server. Med rösttjänsten förstås det som alla dikterar på den här servern, och felet med iPhone spelar inte längre någon roll.",
       "kept": "Det du sa sparas på den här sidan: du behöver inte säga det igen.",
       "keptDevice": "Det du sa sparas på den här enheten, även om du stänger Bragnan.",
       "waits": "Något som du dikterade har inte skrivits ned ännu.",
@@ -404,7 +403,7 @@
       "backups": "Säkerhetskopior",
       "providers": "Delade modeller",
       "limits": "Gränser & priser",
-      "voices": "Röstmodeller",
+      "voices": "Röst",
       "outgoing": "Utgående e-post",
       "server": "Server",
       "calendars": "Kalendrar",
@@ -7448,7 +7447,7 @@
         "ok": "Tal till text och röster körs på denna server ({stt} och {tts} installerade); ljud lämnar inte den.",
         "off": "Ingen rösttjänst på denna server; användare använder sin webbläsares tal eller en modellleverantör.",
         "unreachable": "Rösttjänsten svarar inte på sin adress. Röst faller tillbaka till webbläsaren eller en leverantör tills den svarar.",
-        "missing": "Rösttjänsten svarar, men en tal-till-text-modell eller en röst saknas. Installera dem i Administration <arrow></arrow> Röstmodeller.",
+        "missing": "Rösttjänsten svarar, men ingen modell som skriver ner tal är installerad. Välj en under Administration <arrow></arrow> Röst.",
         "unfit": "Denna server är för liten för vissa installerade modeller ({unfit}): tal kan bli mycket långsamt. Välj en mindre modell.",
         "actionOff": "Installera rösttjänsten"
       },
@@ -10308,9 +10307,6 @@
     "deleted": "{count, plural, =0 {Inget att radera.} one {# bild raderad.} other {# bilder raderade.}}"
   },
   "voice": {
-    "title": "Röst",
-    "intro": "Hur din assistent hör dig och talar till dig.",
-    "mode": "Tal hanteras av",
     "modes": {
       "system": "Din webbläsare",
       "systemHint": "Gratis, inget att konfigurera. Kvalitet och språk beror på din webbläsare och enhet.",
@@ -10327,7 +10323,6 @@
     "ttsModel": "Talmodell",
     "voiceName": "Röst",
     "usual": "Leverantörens vanliga",
-    "providerCost": "Varje inspelning och varje uppläst svar faktureras av leverantören. Röst användning räknas inte i dina budgetar.",
     "automatic": "Den bästa installerade",
     "automaticVoice": "Automatisk (en kvinnlig röst när det finns en)",
     "noneInstalled": "Inget installerat än",
@@ -10345,18 +10340,13 @@
     "try": "Spara och prova",
     "sample": "Hej! Så här kommer jag att låta när jag läser upp mina svar till dig.",
     "local": {
-      "title": "Denna servers röst",
-      "intro": "Modeller som körs på denna server. Ingenting laddas ner förrän en administratör ber om det; varje fil kontrolleras mot dess publicerade checksumma.",
-      "notConfigured": "Denna server har ingen rösttjänst. Installera den i Administration, Server.",
       "unreachable": "Rösttjänsten svarar inte just nu.",
       "hardware": "Denna server: {cores} kärnor ({arch}), {memory} minne, {disk} ledigt för modeller.",
       "gpuUnused": "Ett grafikkort finns men används inte: tal körs på processorn.",
-      "honest": "En liten server kan transkribera korta meddelanden, men inte hålla jämna steg med en flytande konversation: använd mätningen nedan innan du förlitar dig på den.",
-      "sttTitle": "Tal till text",
-      "ttsTitle": "Röster",
-      "whoTitle": "Vem talar i en inspelning",
+      "sttTitle": "Förstå vad människor säger",
+      "ttsTitle": "Läsa högt",
+      "whoTitle": "Skilja röster åt i en inspelning",
       "whoIntro": "I anteckningarna från en inspelning, eller från ett samtal som Bragnan deltog i, tilldelas varje mening en röst: ”Röst 1”, ”Röst 2”. Detta sker på denna server, även när en leverantör skriver ner orden. Det som sparas av en röst för att känna igen den en minut senare glöms bort när inspelningen väl är nedskriven.",
-      "multilingual": "många språk",
       "reasons": {
         "memory_low": "Inte tillräckligt med minne för denna modell.",
         "memory_tight": "Minne är knappt: annat arbete kan göra det långsamt.",
@@ -10374,7 +10364,6 @@
       "waiting": "Väntar på nedladdning",
       "failed": "Nedladdningen misslyckades: {error}",
       "install": "Installera",
-      "installConfirm": "Ladda ner {name} ({size}) från {host}? Licens: {license}.",
       "notRecommendedWarning": "Denna server rekommenderas inte för denna modell: den kan vara mycket långsam eller misslyckas.",
       "remove": "Ta bort",
       "removeConfirm": "Ta bort {name} från denna server?",
@@ -10387,12 +10376,83 @@
         "not_recommended": "Denna server är för liten för denna modell. Orsakerna listas här."
       },
       "installedInfo": "Denna modell finns på servern och är klar att använda.",
-      "receivingInfo": "Servern hämtar denna modell. Du kan lämna denna sida."
+      "receivingInfo": "Servern hämtar denna modell. Du kan lämna denna sida.",
+      "sttIntro": "Gör tal till text: diktering, röstmeddelanden skickade från Telegram och andra appar, anteckningar från inspelningar och samtal.",
+      "sttModels": "Modeller på den här servern",
+      "oneIsEnough": "En modell räcker för allt detta. Den arbetar på den här servern: inget som sägs lämnar den. Varje fil kontrolleras mot sin publicerade kontrollsumma.",
+      "ttsIntro": "Rösterna som läser svar högt på den här servern. En för varje språk som människor talar räcker. Utan en läser varje enhet med sin egen.",
+      "absent": "Den här servern har ingen rösttjänst ännu. Med den skrivs tal ner här och lämnar inte servern, långa dikteringar inräknade, och Bragnan kan läsa med egna röster.",
+      "installService": "Installera rösttjänsten",
+      "advised": "Rekommenderad",
+      "advisedInfo": "Den bästa för ditt språk som den här servern har kraft för.",
+      "notYours": "Den kan inte ditt språk ({language}).",
+      "otherModels": "{count, plural, one {# annan modell} other {# andra modeller}}",
+      "otherVoices": "{count, plural, one {# röst på ett annat språk} other {# röster på andra språk}}",
+      "size": "{size} att ladda ner",
+      "ram": "Använder ungefär {memory} minne medan den arbetar, och lämnar tillbaka det {$voiceRestMinutes} minuter senare.",
+      "follow": "Se förloppet",
+      "measureInfo": "Låt den skriva eller läsa några sekunder, för att veta hur snabb den är på den här servern. Inget ändras.",
+      "good": {
+        "parakeet-ultra": "Den mest exakta, och snabb även på en liten server. Den kan 25 språk i Europa.",
+        "whisper-tiny": "Den lättaste, med många misstag: för en mycket liten server. Omkring hundra språk.",
+        "whisper-base": "Lätt, med några misstag. Omkring hundra språk.",
+        "whisper-small": "Mer exakt än Whisper base, och långsammare. Omkring hundra språk."
+      },
+      "window": {
+        "title": "Installera {name}",
+        "before": "{size} laddas ner från {host} och kontrolleras sedan. Licens: {license}.",
+        "waiting": "Nedladdningen börjar snart…",
+        "receiving": "Laddar ner…",
+        "checking": "Kontrollerar filerna…",
+        "received": "{done} av {total}",
+        "background": "Fortsätt i bakgrunden",
+        "backgroundInfo": "Servern fortsätter av sig själv. Du kan lämna den här sidan och se förloppet igen från modellen.",
+        "ready": "{name} är installerad.",
+        "notYet": "För närvarande skriver varje persons webbläsare eller telefon ner vad personen säger. Den här servern kan göra det från och med nu.",
+        "useForAll": "Använd den för alla",
+        "useForAllInfo": "Det som människor säger skrivs ner av den här servern från och med nu, om de inte har valt något annat för sig själva. Du kan ändra det på den här skärmen.",
+        "uses": {
+          "stt": "Den används från och med nu för det som den här servern skriver ner.",
+          "tts": "Den läser för de personer som har valt den här servern, i Min Bragnan, Röst.",
+          "who": "De nästa inspelningarna säger vem som talar: ”Röst 1”, ”Röst 2”."
+        }
+      }
     },
     "conversationNeeds": "Slå på Läs svar högt först.",
-    "manageModels": "Röstmodeller på denna server",
     "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha.",
-    "systemFalters": "På den här enheten lyssnar den här servern i stället för webbläsaren: sedan iOS 27 slutar dikteringen på iPhones och iPads att svara efter första gången."
+    "systemFalters": "På den här enheten lyssnar den här servern i stället för webbläsaren: sedan iOS 27 slutar dikteringen på iPhones och iPads att svara efter första gången.",
+    "listen": {
+      "title": "När du talar",
+      "intro": "Det som skriver ner din diktering, dina röstmeddelanden och dina inspelningar.",
+      "by": "Nedskrivet av",
+      "instance": "Som bestämt för alla",
+      "now": {
+        "system": "Nu: varje persons webbläsare eller telefon.",
+        "local": "Nu: den här servern. Det du säger stannar på den.",
+        "provider": "Nu: {provider}. Du behöver ingen egen nyckel, och det den kostar räknas in i dina budgetar."
+      },
+      "forAll": "För alla",
+      "forAllInfo": "Öppnar Administration, Röst: det som skriver ner tal för alla, och modellerna på den här servern.",
+      "cost": "Leverantören fakturerar varje inspelning. Det räknas in i dina budgetar när priset är känt."
+    },
+    "speak": {
+      "title": "När Bragnan talar",
+      "intro": "Vad läser upp svaren för dig, och hur.",
+      "by": "Uppläst av",
+      "cost": "Leverantören debiterar för varje svar som läses upp. Det räknas in i dina budgetar när priset är känt.",
+      "none": "Den här servern har ingen röst ännu: din enhet läser med en av sina egna. En administratör lägger till en under Administration, Röst."
+    },
+    "everyone": {
+      "deviceHint": "Gratis, inget att installera. På vissa iPhones slutar dikteringen att svara.",
+      "devicePrivacy": "Webbläsaren eller telefonen kan skicka det folk säger till sin tillverkare, till exempel Google, Apple eller Microsoft.",
+      "serverHint": "Gratis. Det folk säger stannar på den här servern, även en lång diktering.",
+      "serviceMissing": "Den här servern har ingen rösttjänst ännu. Den installeras från den här skärmen.",
+      "serverMissing": "Ingen modell som skriver ner tal är installerad ännu. Välj en på den här skärmen: den rekommenderade ligger överst.",
+      "providerHint": "Ingen behöver en egen nyckel. Leverantören debiterar sitt konto, och varje persons användning räknas in i dennes budgetar.",
+      "providerMissing": "Ingen av leverantörerna som delas med alla skriver ner tal. Lägg till eller dela en under Administration, Delade modeller.",
+      "providerFirst": "Välj leverantören först.",
+      "providerGone": "Den här leverantören är avstängd eller delas inte längre: varje persons webbläsare eller telefon skriver ner i stället. Välj en annan."
+    }
   },
   "wake": {
     "title": "Väck Bragnan med rösten",
@@ -11329,7 +11389,7 @@
       "engine": "Bragnan körs {engine, select, none {utan containrar, som tjänster på den här datorn} podman {i containrar, med Podman} other {i containrar, med Docker}}.",
       "needs": "Använder upp till {need} minne.",
       "memory": "Den använder upp till {need} minne; {free} är ledigt nu.",
-      "short": "Det är mer än vad som är ledigt: servern kan bli långsam eller stoppa andra tjänster.",
+      "short": "Dess maxvärde är mer än vad som är fritt nu: vid sådana tillfällen kan servern bli långsam eller stoppa andra tjänster.",
       "running": "Körs",
       "stopped": "Stoppad",
       "absent": "Inte installerad",
@@ -11390,6 +11450,13 @@
         "name": "Tunnlar (WireGuard, Tailscale)",
         "what": "Låter assistenten nå webbplatser via en anslutning hemma eller ett VPN, när en webbplats nekar den här serverns adress. När den är igång ställer var och en in sin egen under Min Bragnan, Internetutgångar.",
         "removing": "Internetutgångarna via WireGuard eller Tailscale slutar fungera, och det som bara går genom dem upphör med dem: inget går direkt i stället. De kommer tillbaka om du installerar det igen."
+      },
+      "needsRest": "Cirka {rest} minne i vila, {need} som mest.",
+      "memoryRest": "Det tar cirka {rest} minne i vila och {need} som mest medan det arbetar; {free} är fritt nu.",
+      "most": {
+        "voice": "Maxvärdet beror på modellerna du väljer efteråt: var och en tar sitt minne medan den arbetar och lämnar sedan tillbaka det. En modell räcker för diktering.",
+        "antivirus": "Maxvärdet nås bara ett ögonblick, när det laddar sina nya listor.",
+        "sandbox": "Varje program eller webbläsare den kör lägger till sitt eget minne, så länge den körs."
       }
     },
     "memory": {
@@ -15289,6 +15356,16 @@
         "about": "Administratörer öppnar en terminal för denna server i Administration, på en dator eller telefon, för att reparera något utan att lämna Bragnan. Någon tillåter det en gång på själva servern, sedan ber varje terminal om en kod från sin autentiseringsapp. Bragnans assistent har aldrig åtkomst till den.",
         "value_on": "På: administratörer på servern får öppna en",
         "value_off": "Av: ingen kan öppna en"
+      },
+      "dictation": {
+        "name": "Diktering för alla",
+        "about": "Vad som skriver ner det folk säger när de dikterar eller skickar ett röstmeddelande, om de inte har valt något annat i Min Bragnan, Röst.",
+        "by": "Nedskrivet av",
+        "by_device": "Varje persons webbläsare eller telefon",
+        "by_server": "Den här servern",
+        "by_provider": "En delad leverantör",
+        "provider": "Leverantör",
+        "model": "Modell"
       }
     },
     "amounts": {
@@ -17156,7 +17233,8 @@
     "askedOff": "Förfrågan om att stänga av",
     "askedOffInfo": "Du bad om att det skulle stängas av {when}. Du får besked så snart en administratör svarar.",
     "whyOff": "Varför bör det stängas av?",
-    "sentOff": "Förfrågan om att stänga av: {name}. Du får besked om svaret."
+    "sentOff": "Förfrågan om att stänga av: {name}. Du får besked om svaret.",
+    "askAdministrators": "Fråga administratörerna"
   },
   "tips": {
     "habit": {
