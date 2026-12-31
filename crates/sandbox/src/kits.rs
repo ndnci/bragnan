@@ -507,7 +507,7 @@ mod tests {
         assert_eq!(said.lines, ["Linking numpy", "Downloaded scipy"]);
         // The rest of the line comes later.
         assert_eq!(read, b"Link");
-        read.extend(b"ing \x1b[1;32mscipy\x1b[0m\n");
+        read.extend(b"ing\x1b[1;32m scipy\x1b[0m\n");
         said.take(&mut read);
         assert_eq!(said.lines[2], "Linking scipy");
         for n in 0..LINES + 5 {
