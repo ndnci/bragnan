@@ -1210,3 +1210,16 @@ sockopt
 freebind
 Ottosson
 generationtime
+aeroway
+daddr
+dirflg
+fossgis
+housenumber
+maplibre
+maplibregl
+mlat
+mlon
+Nominatim
+osrm
+saddr
+travelmode

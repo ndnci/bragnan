@@ -1,3 +1,4 @@
+// Names of places in Portuguese, on purpose. cspell:ignore Lello Carmelitas Abooks
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Searching the web and scientific papers, and reading documents (ADR-0099), against stand-ins of
 //! each service on this computer: what is asked of them, as their documentation says, and what the

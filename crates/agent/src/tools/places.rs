@@ -442,6 +442,7 @@ impl Places {
 
 #[cfg(test)]
 mod tests {
+    // Names of places in Portuguese, on purpose. cspell:ignore Livraria Lello Carmelitas
     #![allow(clippy::unwrap_used)]
     use super::*;
 

@@ -275,7 +275,7 @@ test("a map shows its streets once asked for, and nothing is asked of their serv
   });
   const map = {
     points: [
-      { lat: 38.71165, lng: -9.13344, label: "Castle", address: "Rua de Santa Cruz, Lisboa", rating: 4.6 },
+      { lat: 38.71165, lng: -9.13344, label: "Castle", address: "Rua de Santa Cruz, Lisbon", rating: 4.6 },
       { lat: 38.71045, lng: -9.13306, label: "Cathedral" },
       { lat: 38.7078, lng: -9.1366, label: "Square" },
     ],

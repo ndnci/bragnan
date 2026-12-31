@@ -605,7 +605,7 @@ Places on a map, the stops of a way, or countries coloured by value.
       "lng": -9.13344,
       "label": "Castle of São Jorge",
       "text": "Opens at 9:00",
-      "address": "Rua de Santa Cruz do Castelo, Lisboa"
+      "address": "1100-129 Lisbon, Portugal"
     },
     { "lat": 38.71045, "lng": -9.13306, "label": "Cathedral", "rating": 4.5 }
   ],

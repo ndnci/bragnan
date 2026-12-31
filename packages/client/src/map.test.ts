@@ -5,7 +5,7 @@ const castle = {
   lat: 38.71165,
   lng: -9.13344,
   label: "Castle & walls",
-  address: "Rua de Santa Cruz, Lisboa",
+  address: "Rua de Santa Cruz, Lisbon",
 };
 const cathedral = { lat: 38.71045, lng: -9.13306, label: "Cathedral" };
 const square = { lat: 38.7078, lng: -9.1366, label: "Square" };
@@ -14,7 +14,7 @@ const of = (links: MapLink[], app: string) => links.find((l) => l.app === app)?.
 describe("a place opened in a map", () => {
   it("is looked for by its name where it has an address, by its position otherwise", () => {
     const google = new URL(of(placeLinks(castle), "google")!);
-    expect(google.searchParams.get("query")).toBe("Castle & walls, Rua de Santa Cruz, Lisboa");
+    expect(google.searchParams.get("query")).toBe("Castle & walls, Rua de Santa Cruz, Lisbon");
     expect(new URL(of(placeLinks(cathedral), "google")!).searchParams.get("query")).toBe("38.71045,-9.13306");
   });
   it("opens in Waze, Apple Maps and OpenStreetMap at its position", () => {

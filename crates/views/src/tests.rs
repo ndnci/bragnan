@@ -399,11 +399,11 @@ fn a_visitor_reads_the_values_that_are_given_and_nothing_of_where_they_come_from
 
 #[test]
 fn a_map_says_its_places_and_opens_the_whole_way() {
-    let places = r#"{"points":[{"lat":38.71165,"lng":-9.13344,"label":"Castle","address":"Rua do Castelo","rating":4.5,"text":"Opens at 9:00","link":"https://castle.example"},{"lat":38.71045,"lng":-9.13306,"label":"Cathedral"},{"lat":38.7075,"lng":-9.1364,"label":"Square"}]"#;
+    let places = r#"{"points":[{"lat":38.71165,"lng":-9.13344,"label":"Castle","address":"Rua de Santa Cruz","rating":4.5,"text":"Opens at 9:00","link":"https://castle.example"},{"lat":38.71045,"lng":-9.13306,"label":"Cathedral"},{"lat":38.7075,"lng":-9.1364,"label":"Square"}]"#;
     let said = text(&block("map", &format!("{places}}}")));
     assert!(
         said.contains(
-            "- [Castle](https://www.openstreetmap.org/?mlat=38.71165&mlon=-9.13344#map=17/38.71165/-9.13344) ★ 4.5 · Rua do Castelo: Opens at 9:00 <https://castle.example>"
+            "- [Castle](https://www.openstreetmap.org/?mlat=38.71165&mlon=-9.13344#map=17/38.71165/-9.13344) ★ 4.5 · Rua de Santa Cruz: Opens at 9:00 <https://castle.example>"
         ),
         "{said}"
     );
