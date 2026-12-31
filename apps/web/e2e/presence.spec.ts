@@ -9658,7 +9658,7 @@ test("settings: sections, theme and language", async () => {
       "Server and network",
       "Updates",
     ],
-    members: ["Members", "Roles", "Single sign-on"],
+    members: ["Members", "Roles", "Sign-in security", "Single sign-on"],
     server: ["Server", "Server activity", "File storage", "Network and trust", "Ways out"],
   });
   await page.mouse.move(0, 0);
