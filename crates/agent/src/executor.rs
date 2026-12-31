@@ -533,7 +533,10 @@ async fn load_context(
             .map(Screen::guide)
             .or_else(|| Some(Finding::of(other)?.guide().to_owned()))
             .or_else(|| Some(Wanted::of(other)?.guide(&locale)))
-            .or_else(|| automation.map(crate::about_automation::guide)),
+            .or_else(|| automation.map(crate::about_automation::guide))
+            .or_else(|| {
+                (run.trigger == runs::BY_AUTOMATION).then(|| crate::tools::finish_later::GUIDE.to_owned())
+            }),
     };
     Ok(PromptContext {
         display_name,
@@ -1656,6 +1659,10 @@ async fn work(
     if ctx.about_automation && main_tools {
         let own = crate::about_automation::TOOLS.into_iter();
         offered.extend(own.filter(|n| tools.get(n).is_some()).map(str::to_owned));
+    }
+    if main_tools && run.trigger == runs::BY_AUTOMATION {
+        let own = crate::tools::finish_later::FINISH_LATER;
+        offered.extend(tools.get(own).map(|_| own.to_owned()));
     }
     if introducing && main_tools {
         let known = crate::introduction::TOOLS

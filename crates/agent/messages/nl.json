@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "{n} e-mail(s) van {address} als gelezen gemarkeerd.",
   "marked_email_s_of_as_unread": "{n} e-mail(s) van {address} als ongelezen gemarkeerd.",
   "sorted_emails_of": "E-mails van {address} gesorteerd.",
-  "no_email_was_moved": "Er is geen e-mail verplaatst."
+  "no_email_was_moved": "Er is geen e-mail verplaatst.",
+  "put_the_rest_of_this_work_off_to": "De rest van dit werk uitgesteld tot {when}."
 }

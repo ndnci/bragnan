@@ -133,6 +133,59 @@ fn ran(r: &Value) -> String {
     ))
 }
 
+fn waits_for_its_time(r: &Value) -> bool {
+    text(r, "trigger") == "later" && text(r, "status") == "queued"
+}
+
+/// What one put off, the next one first.
+async fn waiting(client: &mut Client, a: &Value) -> Result<Vec<Value>> {
+    let runs = client.get(&path_of(a, "/runs?limit=200")).await?;
+    let mut all: Vec<Value> = rows(&runs)
+        .iter()
+        .filter(|r| waits_for_its_time(r))
+        .cloned()
+        .collect();
+    all.sort_by(|x, y| text(x, "scheduled_for").cmp(text(y, "scheduled_for")));
+    Ok(all)
+}
+
+fn put_off(r: &Value) -> String {
+    let what = match text(r, "note") {
+        "" => "what its program found".to_owned(),
+        note => short(note, 120),
+    };
+    clean(&format!(
+        "Waits until {} ({}): {what}",
+        text(r, "scheduled_for"),
+        tail(text(r, "id"))
+    ))
+}
+
+/// Starts now, or cancels, what one put off.
+pub async fn later(client: &mut Client, said: &str, start: bool, run: Option<&str>, out: Out) -> Result<()> {
+    let a = one(client, said).await?;
+    let all = waiting(client, &a).await?;
+    let r = match run {
+        Some(end) => all.iter().find(|r| text(r, "id").ends_with(end)),
+        None => all.first(),
+    };
+    let Some(r) = r else {
+        anyhow::bail!("nothing of this automation waits for a later time")
+    };
+    let action = if start { "now" } else { "cancel" };
+    let path = format!("{PATH}/runs/{}/{action}", part(text(r, "id")));
+    let done = client.post(&path, &json!({})).await?;
+    out.done(
+        &done,
+        if start {
+            "It starts within a minute."
+        } else {
+            "Cancelled: it will not be done."
+        },
+    );
+    Ok(())
+}
+
 pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     let a = one(client, said).await?;
     let mut lines = vec![
@@ -169,9 +222,21 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     if let Some(counts) = counted(&a["counts"]) {
         lines.push(counts);
     }
+    // What waits for its time is said apart from what ran.
+    let waits = waiting(client, &a).await?;
+    for w in &waits {
+        lines.push(put_off(w));
+    }
+    if !waits.is_empty() {
+        lines.push(format!(
+            "  bragnan automations later {0} start, or {0} cancel",
+            tail(text(&a, "id"))
+        ));
+    }
     let runs = client.get(&path_of(&a, "/runs?limit=5")).await?;
-    lines.extend(rows(&runs).iter().map(|r| format!("  {}", ran(r))));
-    if rows(&runs).first().is_some_and(|r| text(r, "status") == "failed") {
+    let over = || rows(&runs).iter().filter(|r| !waits_for_its_time(r));
+    lines.extend(over().map(|r| format!("  {}", ran(r))));
+    if over().next().is_some_and(|r| text(r, "status") == "failed") {
         lines.push(format!(
             "\nThe last run failed. bragnan automations ask {} asks Bragnan to repair it.",
             tail(text(&a, "id"))

@@ -505,6 +505,8 @@ pub struct Config {
     pub sign_in_tries: u32,
     /// How long they count, and the first wait (`BRAGNAN_SIGN_IN_WAIT_MINUTES`); each wait is twice as long as the one before.
     pub sign_in_wait: std::time::Duration,
+    /// How long a code is good for other terminals of the server (`BRAGNAN_SERVER_TERMINAL_CODE_MINUTES`); zero for none.
+    pub server_terminal_code: std::time::Duration,
     /// The check against robots of the sign-in (`BRAGNAN_ROBOT_CHECK`); `None`: nobody is asked.
     pub robot_check: Option<RobotCheck>,
     /// Lifetime of web sessions.
@@ -1912,6 +1914,7 @@ impl Config {
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let sign_in_tries = number_within(&get, "BRAGNAN_SIGN_IN_TRIES", 10, 3, 100)?;
         let sign_in_minutes = number_within(&get, "BRAGNAN_SIGN_IN_WAIT_MINUTES", 5, 1, 1440)?;
+        let terminal_minutes = number_within(&get, "BRAGNAN_SERVER_TERMINAL_CODE_MINUTES", 60, 0, 480)?;
         let robot_check = robot_check_from(&get, mode)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
@@ -2267,6 +2270,7 @@ impl Config {
             api_rate_limit,
             sign_in_tries,
             sign_in_wait: std::time::Duration::from_secs(u64::from(sign_in_minutes) * 60),
+            server_terminal_code: std::time::Duration::from_secs(u64::from(terminal_minutes) * 60),
             robot_check,
             session_ttl: time::Duration::hours(session_hours),
             device_ttl: time::Duration::days(device_days),

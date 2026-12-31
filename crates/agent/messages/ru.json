@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "Отмечено {n} писем учётной записи {address} как прочитанные.",
   "marked_email_s_of_as_unread": "Отмечено {n} писем учётной записи {address} как непрочитанные.",
   "sorted_emails_of": "Письма учётной записи {address} отсортированы.",
-  "no_email_was_moved": "Не перемещено ни одного письма."
+  "no_email_was_moved": "Не перемещено ни одного письма.",
+  "put_the_rest_of_this_work_off_to": "Остаток этой работы отложен: {when}."
 }

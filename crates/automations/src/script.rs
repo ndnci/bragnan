@@ -640,6 +640,7 @@ async fn make_it_run(
         entry(scope, "automation.script.approve", automation_id, metadata),
     )
     .await?;
+    crate::later::look_again(tx, automation_id, now).await?;
     // Paused because the program before kept failing: this one is there to run.
     if a.gave_up && a.status == Status::Paused && a.trigger != Trigger::Once {
         return crate::set_paused(tx, automation_id, false, now).await;

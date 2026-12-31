@@ -634,7 +634,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(topic)
     .bind(match (&input.handed, input.automation, &input.task, &input.goal) {
         (Some(_), ..) => crate::together::TRIGGER,
-        (None, Some(_), ..) => "automation",
+        (None, Some(_), ..) => BY_AUTOMATION,
         (None, None, Some(_), _) => crate::alone::TRIGGER,
         (None, None, None, Some(crate::goals::Towards::Turn(_))) => crate::goals::TRIGGER,
         (None, None, None, _) => "user",
@@ -1368,7 +1368,7 @@ pub async fn retry(
         model,
         workspace_id: workspace_id.or(run.choice_workspace_id),
         // One of an automation follows the settings, not the choice the person keeps for their messages.
-        automation: (run.trigger == "automation").then_some((id, id)),
+        automation: (run.trigger == BY_AUTOMATION).then_some((id, id)),
         ..StartRun::default()
     };
     let chosen = match choose(&mut tx, &input, run.workspace_id).await? {
@@ -2186,11 +2186,14 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     Ok(run)
 }
 
+/// What started a request that an automation asks.
+pub const BY_AUTOMATION: &str = "automation";
+
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
 pub(crate) const RUN_BY_JOB: [&str; 6] = [
     "user",
     "channel",
-    "automation",
+    BY_AUTOMATION,
     crate::alone::TRIGGER,
     crate::goals::TRIGGER,
     crate::together::TRIGGER,
@@ -2480,7 +2483,7 @@ pub async fn add_answer(
 ) -> Result<Message, Error> {
     let content = bragnan_views::repaired(&open.only(content));
     let mut tx = db.scoped(scope).await?;
-    let content = match run.trigger == "automation" {
+    let content = match run.trigger == BY_AUTOMATION {
         true => crate::automation_care::answered(&mut tx, run.id, &content).await?,
         false => content,
     };

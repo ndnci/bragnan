@@ -34,6 +34,7 @@ pub mod documents;
 pub mod drives;
 pub mod features;
 pub mod files;
+pub mod finish_later;
 pub mod github;
 pub mod goals;
 pub mod health_data;
@@ -1116,6 +1117,7 @@ impl Registry {
             .chain(automations::all())
             .chain(automation_changes::all())
             .chain(reminders::all())
+            .chain(finish_later::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
             .chain(files::all())
@@ -1209,6 +1211,7 @@ mod tests {
                 + automations::all().len()
                 + automation_changes::all().len()
                 + reminders::all().len()
+                + finish_later::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
                 + files::all().len()

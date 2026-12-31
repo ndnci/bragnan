@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "تم وضع علامة كمقروء على {n} بريد إلكتروني خاص بـ {address}.",
   "marked_email_s_of_as_unread": "تم وضع علامة كغير مقروء على {n} بريد إلكتروني خاص بـ {address}.",
   "sorted_emails_of": "تم فرز رسائل البريد الإلكتروني الخاصة بـ {address}.",
-  "no_email_was_moved": "لم يتم نقل أي بريد إلكتروني."
+  "no_email_was_moved": "لم يتم نقل أي بريد إلكتروني.",
+  "put_the_rest_of_this_work_off_to": "تم تأجيل بقية هذا العمل إلى {when}."
 }

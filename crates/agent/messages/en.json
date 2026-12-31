@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "Marked {n} email(s) of {address} as read.",
   "marked_email_s_of_as_unread": "Marked {n} email(s) of {address} as unread.",
   "sorted_emails_of": "Sorted emails of {address}.",
-  "no_email_was_moved": "No email was moved."
+  "no_email_was_moved": "No email was moved.",
+  "put_the_rest_of_this_work_off_to": "Put the rest of this work off to {when}."
 }
