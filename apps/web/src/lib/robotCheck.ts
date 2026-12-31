@@ -116,7 +116,7 @@ const SLICE_MS = 12;
 export async function solve(puzzle: string, signal?: AbortSignal): Promise<string | null> {
   const bits = Number(puzzle.split(".")[1]);
   const hash = hasher(`${puzzle}.`);
-  for (let n = 0; ; ) {
+  for (let n = 0; ;) {
     if (signal?.aborted) return null;
     const until = performance.now() + SLICE_MS;
     do {

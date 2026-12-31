@@ -86,13 +86,7 @@ export function RobotCheckTrial({
           </div>
         </Alert>
       ) : (
-        <OutsideCheck
-          key={round}
-          service={service}
-          siteKey={siteKey}
-          onAnswer={answered}
-          onFailed={broken}
-        />
+        <OutsideCheck key={round} service={service} siteKey={siteKey} onAnswer={answered} onFailed={broken} />
       )}
     </section>
   );

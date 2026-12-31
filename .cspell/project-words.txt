@@ -1214,3 +1214,6 @@ getextrema
 getpixel
 issuecomment
 tobytes
+grecaptcha
+frcaptcha
+remoteip

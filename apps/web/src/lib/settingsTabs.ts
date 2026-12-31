@@ -405,7 +405,12 @@ export const settingsTabs: SettingsTab[] = [
     panel: "admin",
     needs: "server",
     icon: IconLock,
-    search: ["signInProtection", "options.signInProtection", "options.units.sign_in_tries", "options.units.robot_check"],
+    search: [
+      "signInProtection",
+      "options.signInProtection",
+      "options.units.sign_in_tries",
+      "options.units.robot_check",
+    ],
   },
   {
     id: "signOn",
