@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// Sample text in another language, on purpose. cspell:ignore Marquer Passeport terminée
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
