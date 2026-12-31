@@ -16,6 +16,11 @@
     "copied": "Kopyalandı",
     "save": "Saxla",
     "saved": "Saxlanıldı",
+    "kept": {
+      "title": "Bu indicə başqa yerdə dəyişdi",
+      "about": "Bunu başqası, köməkçiniz və ya başqa cihaz dəyişdirib. Burada yazdığınız hələ yadda saxlanmayıb və hələ də buradadır: saxlamaq üçün onu yadda saxlayın.",
+      "take": "Yeni versiyanı göstər"
+    },
     "back": "Geri",
     "continue": "Davam et",
     "finish": "Bitir",
@@ -17279,6 +17284,9 @@
     "askAdministrators": "Administratorlardan soruşun"
   },
   "tips": {
+    "kept": {
+      "take": "Başqa yerdə saxlanılanları göstərir. Burada saxlamadığınız itir."
+    },
     "habit": {
       "allow": "Bundan sonra Bragnan bunu sizdən soruşmadan edir. İcazələrdə bunu geri qaytara bilərsiniz.",
       "ask": "Heç nə dəyişmir: Bragnan hər dəfə, bu gün olduğu kimi, sizdən soruşur.",

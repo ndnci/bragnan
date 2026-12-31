@@ -1,4 +1,5 @@
 /** What a widget of a page shows (ADR-0260), read as on its own screen. */
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -219,6 +220,7 @@ function AgendaTile({ tone }: { tone: string }) {
   });
   const events = useQuery({
     queryKey: ["calendar", instance?.id, "events", range],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: range } })),
   });
   if (accounts.data?.accounts.length === 0) return <Note>{t("none")}</Note>;
@@ -267,6 +269,7 @@ function TasksTile() {
   const query = { place: "all", review: false, status: "todo,in_progress", sort: "due" };
   const tasks = useQuery({
     queryKey: ["tasks", instance?.id, query],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query } })),
   });
   const labels = useQuery({

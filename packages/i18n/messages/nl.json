@@ -16,6 +16,11 @@
     "copied": "Gekopieerd",
     "save": "Opslaan",
     "saved": "Opgeslagen",
+    "kept": {
+      "title": "Dit is zojuist elders gewijzigd",
+      "about": "Iemand anders, je assistent of een ander apparaat heeft het gewijzigd. Wat je hier hebt geschreven, is nog niet opgeslagen en staat er nog: sla het op om het te behouden.",
+      "take": "De nieuwe versie tonen"
+    },
     "back": "Terug",
     "continue": "Doorgaan",
     "finish": "Voltooien",
@@ -17279,6 +17284,9 @@
     "askAdministrators": "Aan de beheerders vragen"
   },
   "tips": {
+    "kept": {
+      "take": "Toont wat elders is opgeslagen. Wat je hier niet hebt opgeslagen, is verloren."
+    },
     "habit": {
       "allow": "Vanaf nu doet Bragnan dit zonder het je te vragen. Je kunt hierop terugkomen bij Rechten.",
       "ask": "Er verandert niets: Bragnan vraagt het je elke keer, zoals vandaag.",

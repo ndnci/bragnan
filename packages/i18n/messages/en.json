@@ -16,6 +16,11 @@
     "copied": "Copied",
     "save": "Save",
     "saved": "Saved",
+    "kept": {
+      "title": "This has just changed elsewhere",
+      "about": "Somebody else, your assistant or another device changed it. What you wrote here is not saved yet, and is still here: save it to keep it.",
+      "take": "Show the new version"
+    },
     "back": "Back",
     "continue": "Continue",
     "finish": "Finish",
@@ -17279,6 +17284,9 @@
     "askAdministrators": "Ask the administrators"
   },
   "tips": {
+    "kept": {
+      "take": "Shows what was saved elsewhere. What you have not saved here is lost."
+    },
     "habit": {
       "allow": "From now on, Bragnan does this without asking you. You can go back on it in Permissions.",
       "ask": "Nothing changes: Bragnan asks you each time, as today.",
