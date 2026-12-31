@@ -61,12 +61,13 @@ describe("the signs of a language", () => {
   // A text that says where to go names the screen as its menu does, never in English.
   for (const locale of locales.filter((l) => l !== "en"))
     it(`name the screens as the menus of ${locale} do`, () => {
-      const here = load("", locale).get("menu.items.account.title") ?? "";
+      const here = load("", locale).get("menu.items.account.label");
       const english = FOLDERS.flatMap((folder) =>
         [...load(folder, locale)]
           .filter(([, text]) => text.includes("My Bragnan"))
           .map(([key]) => `${folder} ${key}`),
       );
+      expect(here).toBeTruthy();
       expect(here).not.toBe("My Bragnan");
       expect(english).toEqual([]);
     });

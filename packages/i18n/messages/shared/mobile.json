@@ -178,7 +178,10 @@
       "copy_data": "Copy data into a table",
       "list_data_copies": "See the copies of data",
       "list_pages": "Look at the pages",
-      "change_page": "Make or change a page"
+      "change_page": "Make or change a page",
+      "find_things": "Find something by its address or name",
+      "delete_things": "Delete things",
+      "addresses_remove": "Remove an address"
     },
     "subjects": {
       "memory": "Memory",
@@ -3207,7 +3210,10 @@
       "copy_data": "Copier des données dans une table",
       "list_data_copies": "Voir les copies de données",
       "list_pages": "Consulter les pages",
-      "change_page": "Créer ou modifier une page"
+      "change_page": "Créer ou modifier une page",
+      "find_things": "Trouver quelque chose par son adresse ou son nom",
+      "delete_things": "Supprimer des éléments",
+      "addresses_remove": "Supprimer une adresse"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -6236,7 +6242,10 @@
       "copy_data": "Copiar datos en una tabla",
       "list_data_copies": "Ver las copias de datos",
       "list_pages": "Ver las páginas",
-      "change_page": "Crear o cambiar una página"
+      "change_page": "Crear o cambiar una página",
+      "find_things": "Encontrar algo por su dirección o nombre",
+      "delete_things": "Eliminar cosas",
+      "addresses_remove": "Eliminar una dirección"
     },
     "subjects": {
       "memory": "Memoria",
@@ -9265,7 +9274,10 @@
       "copy_data": "Copia dati in una tabella",
       "list_data_copies": "Vedi le copie dei dati",
       "list_pages": "Guarda le pagine",
-      "change_page": "Crea o modifica una pagina"
+      "change_page": "Crea o modifica una pagina",
+      "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
+      "delete_things": "Elimina elementi",
+      "addresses_remove": "Rimuovi un indirizzo"
     },
     "subjects": {
       "memory": "Memoria",
@@ -12294,7 +12306,10 @@
       "copy_data": "Daten in eine Tabelle kopieren",
       "list_data_copies": "Die Datenkopien ansehen",
       "list_pages": "Die Seiten ansehen",
-      "change_page": "Seiten erstellen und ändern"
+      "change_page": "Seiten erstellen und ändern",
+      "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
+      "delete_things": "Dinge löschen",
+      "addresses_remove": "Eine Adresse entfernen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -15323,7 +15338,10 @@
       "copy_data": "Gegevens naar een tabel kopiëren",
       "list_data_copies": "De kopieën van gegevens bekijken",
       "list_pages": "De pagina's bekijken",
-      "change_page": "Een pagina maken of wijzigen"
+      "change_page": "Een pagina maken of wijzigen",
+      "find_things": "Iets vinden op basis van het adres of de naam",
+      "delete_things": "Dingen verwijderen",
+      "addresses_remove": "Een adres verwijderen"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -18352,7 +18370,10 @@
       "copy_data": "Copiar dados para uma tabela",
       "list_data_copies": "Ver as cópias de dados",
       "list_pages": "Ver as páginas",
-      "change_page": "Criar ou alterar uma página"
+      "change_page": "Criar ou alterar uma página",
+      "find_things": "Encontrar algo pelo seu endereço ou nome",
+      "delete_things": "Eliminar coisas",
+      "addresses_remove": "Remover um endereço"
     },
     "subjects": {
       "memory": "Memória",
@@ -21381,7 +21402,10 @@
       "copy_data": "Kopiera data till en tabell",
       "list_data_copies": "Se kopiorna av data",
       "list_pages": "Titta på sidorna",
-      "change_page": "Skapa eller ändra en sida"
+      "change_page": "Skapa eller ändra en sida",
+      "find_things": "Hitta något via dess adress eller namn",
+      "delete_things": "Radera saker",
+      "addresses_remove": "Ta bort en adress"
     },
     "subjects": {
       "memory": "Minne",
@@ -24410,7 +24434,10 @@
       "copy_data": "Kopiér data til en tabel",
       "list_data_copies": "Se kopierne af data",
       "list_pages": "Se på siderne",
-      "change_page": "Opret eller ændr en side"
+      "change_page": "Opret eller ændr en side",
+      "find_things": "Find noget ud fra dets adresse eller navn",
+      "delete_things": "Slet ting",
+      "addresses_remove": "Fjern en adresse"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -27439,7 +27466,10 @@
       "copy_data": "Kopier data til en tabell",
       "list_data_copies": "Se kopiene av data",
       "list_pages": "Se på sidene",
-      "change_page": "Lag eller endre en side"
+      "change_page": "Lag eller endre en side",
+      "find_things": "Finn noe ved hjelp av adressen eller navnet",
+      "delete_things": "Slett ting",
+      "addresses_remove": "Fjern en adresse"
     },
     "subjects": {
       "memory": "Minne",
@@ -30468,7 +30498,10 @@
       "copy_data": "Kopioi tiedot taulukkoon",
       "list_data_copies": "Näytä tietokopiot",
       "list_pages": "Katso sivuja",
-      "change_page": "Tee tai muuta sivua"
+      "change_page": "Tee tai muuta sivua",
+      "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
+      "delete_things": "Poista asioita",
+      "addresses_remove": "Poista osoite"
     },
     "subjects": {
       "memory": "Muisti",
@@ -33497,7 +33530,10 @@
       "copy_data": "将数据复制到表格",
       "list_data_copies": "查看数据副本",
       "list_pages": "查看页面",
-      "change_page": "创建或更改页面"
+      "change_page": "创建或更改页面",
+      "find_things": "通过地址或名称查找内容",
+      "delete_things": "删除内容",
+      "addresses_remove": "移除地址"
     },
     "subjects": {
       "memory": "记忆",
@@ -36526,7 +36562,10 @@
       "copy_data": "データをテーブルにコピー",
       "list_data_copies": "データのコピーを確認",
       "list_pages": "ページを見る",
-      "change_page": "ページを作成または変更する"
+      "change_page": "ページを作成または変更する",
+      "find_things": "アドレスまたは名前で何かを探します",
+      "delete_things": "ものを削除します",
+      "addresses_remove": "アドレスを削除します"
     },
     "subjects": {
       "memory": "記憶",
@@ -39555,7 +39594,10 @@
       "copy_data": "데이터를 테이블로 복사",
       "list_data_copies": "데이터 복사본 보기",
       "list_pages": "페이지 보기",
-      "change_page": "페이지 만들기 또는 변경"
+      "change_page": "페이지 만들기 또는 변경",
+      "find_things": "주소나 이름으로 무언가 찾기",
+      "delete_things": "항목 삭제",
+      "addresses_remove": "주소 제거"
     },
     "subjects": {
       "memory": "메모리",
@@ -42584,7 +42626,10 @@
       "copy_data": "نسخ البيانات إلى جدول",
       "list_data_copies": "عرض نسخ البيانات",
       "list_pages": "الاطلاع على الصفحات",
-      "change_page": "إنشاء صفحة أو تغييرها"
+      "change_page": "إنشاء صفحة أو تغييرها",
+      "find_things": "العثور على شيء ما بواسطة عنوانه أو اسمه",
+      "delete_things": "حذف الأشياء",
+      "addresses_remove": "إزالة عنوان"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -45613,7 +45658,10 @@
       "copy_data": "डेटा को एक तालिका में कॉपी करें",
       "list_data_copies": "डेटा की प्रतियाँ देखें",
       "list_pages": "पेज देखें",
-      "change_page": "पेज बनाएं या बदलें"
+      "change_page": "पेज बनाएं या बदलें",
+      "find_things": "किसी चीज़ को उसके पते या नाम से खोजें",
+      "delete_things": "चीज़ें हटाएँ",
+      "addresses_remove": "एक पता हटाएँ"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -48642,7 +48690,10 @@
       "copy_data": "Məlumatları cədvələ köçür",
       "list_data_copies": "Məlumat köçürmələrinə bax",
       "list_pages": "Səhifələrə baxın",
-      "change_page": "Səhifə yaradın və ya dəyişin"
+      "change_page": "Səhifə yaradın və ya dəyişin",
+      "find_things": "Nəyisə ünvanına və ya adına görə tapın",
+      "delete_things": "Şeyləri silin",
+      "addresses_remove": "Ünvanı çıxarın"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -51671,7 +51722,10 @@
       "copy_data": "Պատճենել տվյալները աղյուսակում",
       "list_data_copies": "Տեսնել տվյալների պատճենները",
       "list_pages": "Դիտել էջերը",
-      "change_page": "Ստեղծել կամ փոխել էջ"
+      "change_page": "Ստեղծել կամ փոխել էջ",
+      "find_things": "Գտնել ինչ-որ բան ըստ դրա հասցեի կամ անվան",
+      "delete_things": "Ջնջել իրեր",
+      "addresses_remove": "Հեռացնել հասցե"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -54700,7 +54754,10 @@
       "copy_data": "მონაცემების ცხრილში კოპირება",
       "list_data_copies": "მონაცემთა ასლების ნახვა",
       "list_pages": "გვერდების ნახვა",
-      "change_page": "გვერდის შექმნა ან შეცვლა"
+      "change_page": "გვერდის შექმნა ან შეცვლა",
+      "find_things": "რამის პოვნა მისი მისამართით ან სახელით",
+      "delete_things": "ნივთების წაშლა",
+      "addresses_remove": "მისამართის წაშლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -57729,7 +57786,10 @@
       "copy_data": "Verileri bir tabloya kopyala",
       "list_data_copies": "Veri kopyalarını gör",
       "list_pages": "Sayfalara bakın",
-      "change_page": "Bir sayfa oluşturun veya değiştirin"
+      "change_page": "Bir sayfa oluşturun veya değiştirin",
+      "find_things": "Bir şeyi adresinden veya adından bul",
+      "delete_things": "Şeyleri sil",
+      "addresses_remove": "Bir adresi kaldır"
     },
     "subjects": {
       "memory": "Bellek",
@@ -60758,7 +60818,10 @@
       "copy_data": "Копировать данные в таблицу",
       "list_data_copies": "Посмотреть копии данных",
       "list_pages": "Посмотреть страницы",
-      "change_page": "Создать или изменить страницу"
+      "change_page": "Создать или изменить страницу",
+      "find_things": "Найти что-либо по его адресу или названию",
+      "delete_things": "Удалить что-либо",
+      "addresses_remove": "Удалить адрес"
     },
     "subjects": {
       "memory": "Память",
@@ -63787,7 +63850,10 @@
       "copy_data": "Копіювати дані в таблицю",
       "list_data_copies": "Переглянути копії даних",
       "list_pages": "Переглянути сторінки",
-      "change_page": "Створити або змінити сторінку"
+      "change_page": "Створити або змінити сторінку",
+      "find_things": "Знайти щось за його адресою або назвою",
+      "delete_things": "Видалити речі",
+      "addresses_remove": "Видалити адресу"
     },
     "subjects": {
       "memory": "Пам’ять",
