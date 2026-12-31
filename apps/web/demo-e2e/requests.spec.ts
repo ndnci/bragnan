@@ -867,7 +867,8 @@ test("after a doubt, an answer can count for longer too", async ({ page }) => {
       expires_at: 4_000_000_000,
     },
   ];
-  await ask(page, [...started, doubt, ["run.status", { status: "waiting_user" }]]);
+  const waits: Event[] = [...started, doubt, ["run.status", { status: "waiting_user" }]];
+  await ask(page, waits, undefined, undefined, { features: ["accept_all"] });
   const card = page.getByTestId("approval-card");
   await expect(card.getByTestId("approval-why")).toContainText("You did not name Sam.");
   await card.getByRole("button", { name: "For longer" }).click();
@@ -884,10 +885,13 @@ test("after a doubt, an answer can count for longer too", async ({ page }) => {
   ]);
   const covers = page.getByTestId("approval-longer").getByRole("group");
   await expect(covers.first()).toContainText("No second look before this: Send an email.");
-  await expect(covers.last()).toContainText("Everything, whatever the action");
-  await expect(covers.last()).toContainText("It still asks before it pays");
-  // All of it is seen at once.
-  await expect(answers.last()).toBeInViewport({ ratio: 1 });
+  await expect(covers.nth(1)).toContainText("Everything, whatever the action");
+  await expect(covers.nth(1)).toContainText("It still asks before it pays");
+  // What it does for this action is seen at once; the last choice is a turn of the wheel away on a small screen.
+  await expect(answers.nth(5)).toBeInViewport({ ratio: 1 });
+  await answers.last().hover();
+  // The wheel stops at a whole pixel, which may leave less than one of it out.
+  await expect(answers.last()).toBeInViewport({ ratio: 0.95 });
 });
 
 /** Three changes at one service, each with a screen of its own (ADR-0165). */
