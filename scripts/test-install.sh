@@ -390,7 +390,7 @@ check "the code is still good for the same session" test "$(manager_api -H "x-br
 check "and for no other" bash -c "! manager_api -X POST -H 'Content-Type: application/json' -d '{\"owner\":\"another\",\"who\":\"test\",\"code\":\"\",\"keep\":600,\"cols\":80,\"rows\":24}' /v1/terminal >/dev/null 2>&1"
 terminal="$(ask_terminal "" | field id)"
 check "another terminal opens without one" test -n "$terminal"
-# The shell may still be starting: the file goes once it says that it is there.
+# Typed at once, while the shell still starts: nothing of it is lost. The file goes once the shell says that it is there.
 manager_api -X POST -H "x-bragnan-session: test" --data-binary "mkdir -p '$dir/received' && cd '$dir/received' && : >'$dir/in-received'
 " "/v1/terminal/$terminal/typed"
 check "a terminal changes its folder" comes test -e "$dir/in-received"
