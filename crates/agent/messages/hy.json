@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "«Ֆայլեր»-ում տեղափոխվել է {n} տարր։",
   "move_to_the_space_whose_people": "Տեղափոխվել է «{space}» տարածք, որի մարդիկ կտեսնեն այն՝ {names}։",
   "copy_to_the_space_whose_people": "Պատճենվել է «{space}» տարածք, որի մարդիկ կտեսնեն այն՝ {names}։",
-  "make_a_folder_in_the_space": "«{space}» տարածքում ստեղծվել է պանակ՝ {names}։"
+  "make_a_folder_in_the_space": "«{space}» տարածքում ստեղծվել է պանակ՝ {names}։",
+  "looked_at_the_shared_spaces": "Դիտվել են ընդհանուր տարածքները՝ {n}։",
+  "renamed_the_shared_space": "Ընդհանուր տարածքը «{was}» վերանվանվել է «{name}»։",
+  "made_the_shared_space": "Ստեղծվել է ընդհանուր տարածքը՝ «{name}»։",
+  "invited_to_the_space": "Հրավիրվել է «{space}» տարածք՝ {n}։",
+  "changed_who_is_in_the_space": "Փոխվել է, թե ովքեր են «{space}» տարածքում։"
 }

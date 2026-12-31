@@ -120,6 +120,16 @@ pub struct NewInvitation {
     pub token: Secret<String>,
 }
 
+/// The address that opens an invitation: whoever holds it gets in, so it goes to the person invited, or to who invites
+/// them, and nowhere else.
+pub fn link(public_url: &str, token: &Secret<String>) -> String {
+    format!(
+        "{}/invite#token={}",
+        public_url.trim_end_matches('/'),
+        token.expose()
+    )
+}
+
 /// Invites `email` to the instance and/or a shared workspace with `role`. The account it creates
 /// gets `account_role` (those who manage people only), else the one everyone starts with: member,
 /// or the inviter's own when it allows less.

@@ -24,6 +24,7 @@ commands by email then follow it too.
 |---|---|
 | before **paying**, unless an administrator took it off in **Administration → [Autonomy](autonomy.md)** | the money does not come back |
 | before deleting an entry of the **vault** | it may be the only way into an account |
+| before **inviting** somebody to a shared space, removing somebody or changing their role | somebody else would see what is there |
 | before turning on a feature, or changing a **setting of the instance** | it would give itself more than it has, or change it for everyone |
 | when a page or an email **tries to steer it**, or when a password or a key is about to leave | somebody else may be speaking |
 | for the tools you set to **Ask** in **My Bragnan → Permissions**, and for [your own checks](checks.md) | you chose it |

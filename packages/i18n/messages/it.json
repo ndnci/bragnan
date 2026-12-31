@@ -2510,7 +2510,17 @@
         "comment_answered": "Risponde a questo commento",
         "comment_settled": "Segna come risolto",
         "past_limits_on": "Prosegue oltre i limiti di una richiesta",
-        "past_limits_off": "Si ferma ai limiti di una richiesta"
+        "past_limits_off": "Si ferma ai limiti di una richiesta",
+        "space": "Spazio condiviso",
+        "space_made": "Nuovo spazio condiviso",
+        "space_invite_admin": "Invitato come amministratore",
+        "space_invite_member": "Invitato come membro",
+        "space_invite_viewer": "Invitato solo a visualizzare",
+        "space_role_admin": "Diventa amministratore",
+        "space_role_member": "Diventa membro",
+        "space_role_viewer": "D'ora in poi puoi solo visualizzare",
+        "space_remove": "Rimosso dallo spazio",
+        "space_cancel": "Inviti annullati"
       },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
@@ -13453,7 +13463,8 @@
       "apps": "Scrittura di app",
       "general": "Generale",
       "installed": "App installate",
-      "pages": "Pagine"
+      "pages": "Pagine",
+      "spaces": "Spazi condivisi"
     },
     "names": {
       "addresses_create": "Crea un indirizzo",
@@ -13640,6 +13651,9 @@
       "list_pages": "Guarda le pagine",
       "change_page": "Crea o modifica una pagina",
       "change_page_data": "Crea o modifica i dati delle pagine",
+      "list_spaces": "Visualizza gli spazi condivisi",
+      "change_space": "Crea o rinomina uno spazio condiviso",
+      "change_space_people": "Scegli chi fa parte di uno spazio condiviso",
       "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
       "delete_things": "Elimina elementi",
       "addresses_remove": "Rimuovi un indirizzo"
@@ -13829,6 +13843,9 @@
       "list_pages": "Legge l'elenco delle tue pagine e cosa contiene una di esse.",
       "change_page": "Crea una pagina per te, oppure aggiunge, modifica e rimuove ciò che contiene.",
       "change_page_data": "Cambia un numero, una data o un luogo che i widget delle tue pagine condividono.",
+      "list_spaces": "Visualizza gli spazi che condividi: chi ne fa parte e chi non ha ancora risposto.",
+      "change_space": "Crea uno spazio da condividere con la tua famiglia o il tuo team, oppure assegna un nuovo nome a uno esistente.",
+      "change_space_people": "Invita persone in uno spazio condiviso, modifica ciò che possono fare o le rimuove.",
       "find_things": "Dice cosa c'è dietro un indirizzo di Bragnan che incolli, oppure trova ciò che hai tramite il suo nome.",
       "delete_things": "Elimina ciò che gli chiedi di eliminare: elementi della cassaforte, automazioni, tabelle, pagine, skill, file…",
       "addresses_remove": "Rimuove uno dei tuoi alias o indirizzi temporanei."
@@ -14018,6 +14035,9 @@
       "list_pages": "Legge i nomi delle tue pagine e, per una di esse, cosa mostra ciascun widget: il tipo, il titolo, le prime parole di una nota o di una risposta fissata. Non cambia nulla e non vede mai le pagine di qualcun altro.",
       "change_page": "Crea una pagina, le dà un altro nome, simbolo o colore, mette dietro di essa una delle tue immagini o una foto pronta oppure la toglie, e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Quando altri vedono la pagina, ti viene chiesto prima. Una nota o una risposta fissata che rimuove è persa per sempre. Eliminare una pagina è un'altra azione, che ti chiede conferma ogni volta. Non può mostrare lì nulla che tu stesso non potresti aprire.",
       "change_page_data": "Crea, modifica o elimina i dati che i widget delle tue pagine condividono, come un numero di ospiti, una data, una città o un totale calcolato da una tabella, quando lo chiedi. Ogni widget che lo usa si aggiorna, su tutte le tue pagine. Quando altri vedono una di queste pagine, ti viene chiesto prima. I dati che elimina sono persi per sempre. Su una pagina che qualcuno condivide con te, cambia solo il valore dei dati, quando puoi modificare quella pagina.",
+      "list_spaces": "Legge i nomi dei tuoi spazi condivisi, chi ne fa parte con il relativo indirizzo email e ruolo, e gli inviti in attesa di risposta. Non modifica nulla.",
+      "change_space": "Crea uno spazio condiviso in cui sei l'unico membro, oppure assegna un nuovo nome a uno che gestisci. Tutti i membri di uno spazio ne vedono il nome, quindi per un nuovo nome Bragnan ti chiede prima dove agire. Non elimina mai uno spazio: lo fai tu dalla sua schermata.",
+      "change_space_people": "Invita persone tramite il loro indirizzo email, modifica il ruolo di qualcuno in uno spazio, rimuove qualcuno o annulla un invito. Te lo chiede ogni volta, con ogni nome e ogni ruolo, anche in una conversazione in cui accetti tutto in anticipo. Funziona solo negli spazi che gestisci. A ogni persona invitata viene inviata un'email con un link; Bragnan non vede mai quel link. Non rende mai qualcuno proprietario e non esegue mai questa operazione da un'automazione.",
       "find_things": "Incolla l'indirizzo di qualcosa in Bragnan, oppure dà il suo nome: un elemento della cassaforte, un file, un'attività, una tabella, una pagina, un'automazione, una skill, un'app. Bragnan legge che tipo di elemento è, il suo nome, alcuni dati come lo stato o la dimensione e cosa lo utilizza. Non legge mai la password o la chiave di un elemento della cassaforte e vede solo ciò che tu stesso puoi aprire. Non cambia nulla.",
       "delete_things": "Elimina ciò che chiedi, uno o più elementi alla volta: elementi della cassaforte, automazioni, tabelle o le loro colonne, pagine, persone, skill, pacchetti e app, definitivamente. File e cartelle vanno nel cestino, da dove puoi ripristinarli. Vedi prima il nome di ciascun elemento e cosa lo utilizza, e rispondi ogni volta; per un elemento della cassaforte, nessuna impostazione risponde al posto tuo. Se uno di essi non può essere eliminato, nessuno lo è. Ciò che un'app conserva rimane, nel caso la installi di nuovo. Un elemento che proviene dal tuo gestore di password, o che qualcuno ha condiviso con te, non viene mai eliminato.",
       "addresses_remove": "Rimuove definitivamente un alias o un indirizzo temporaneo sul dominio di questo Bragnan: da quel momento non riceve più nulla e ciò che ha ricevuto rimane. Rispondi ogni volta. Il tuo indirizzo principale contiene la tua casella di posta, quindi solo tu puoi rimuoverlo, in Il mio Bragnan, Indirizzi."
@@ -17669,7 +17689,7 @@
     "title": "Accetta tutto",
     "hint": "In questa conversazione, Bragnan smette di chiedere prima di agire, e ciò che ti aspetta prosegue subito.",
     "chip": "Tutto accettato",
-    "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, eliminare una voce della tua cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
+    "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, di eliminare una voce dalla tua cassaforte, di invitare o rimuovere qualcuno da uno spazio condiviso o di modificare le impostazioni dell'istanza, e quando una pagina tenta di influenzarlo.",
     "remove": "Chiedimelo di nuovo",
     "offAbout": "Dalla prossima azione in poi, Bragnan ti chiede prima di agire in questa conversazione.",
     "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",

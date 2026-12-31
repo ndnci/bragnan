@@ -2510,7 +2510,17 @@
         "comment_answered": "Svarer på denne kommentaren",
         "comment_settled": "Marker som avsluttet",
         "past_limits_on": "Går forbi grensene for én forespørsel",
-        "past_limits_off": "Stopper ved grensene for én forespørsel"
+        "past_limits_off": "Stopper ved grensene for én forespørsel",
+        "space": "Delt område",
+        "space_made": "Nytt delt område",
+        "space_invite_admin": "Invitert som administratorer",
+        "space_invite_member": "Invitert som medlemmer",
+        "space_invite_viewer": "Invitert til kun å se",
+        "space_role_admin": "Bli administratorer",
+        "space_role_member": "Bli medlemmer",
+        "space_role_viewer": "Kan bare se fra nå av",
+        "space_remove": "Fjernet fra området",
+        "space_cancel": "Invitasjoner kansellert"
       },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
@@ -13453,7 +13463,8 @@
       "apps": "Skriveapper",
       "general": "Generelt",
       "installed": "Installerte apper",
-      "pages": "Sider"
+      "pages": "Sider",
+      "spaces": "Delte områder"
     },
     "names": {
       "addresses_create": "Opprett en adresse",
@@ -13640,6 +13651,9 @@
       "list_pages": "Se på sidene",
       "change_page": "Lag eller endre en side",
       "change_page_data": "Lag eller endre dataene til sider",
+      "list_spaces": "Se på de delte områdene",
+      "change_space": "Opprett eller gi nytt navn til et delt område",
+      "change_space_people": "Velg hvem som er i et delt område",
       "find_things": "Finn noe ved hjelp av adressen eller navnet",
       "delete_things": "Slett ting",
       "addresses_remove": "Fjern en adresse"
@@ -13829,6 +13843,9 @@
       "list_pages": "Leser listen over sidene dine, og hva en av dem inneholder.",
       "change_page": "Lager en side for deg, eller legger til, endrer og fjerner det som er på den.",
       "change_page_data": "Endrer et tall, en dato eller et sted som widgetene på sidene dine deler.",
+      "list_spaces": "Ser på områdene du deler: hvem som er i dem, og hvem som ikke har svart ennå.",
+      "change_space": "Oppretter et område å dele med familien din eller teamet ditt, eller gir det et nytt navn.",
+      "change_space_people": "Inviterer personer til et delt område, endrer hva de kan gjøre der, eller fjerner dem.",
       "find_things": "Sier hva som ligger bak en Bragnan-adresse du limer inn, eller finner det du har ved hjelp av navnet.",
       "delete_things": "Sletter det du ber den slette: hvelv-elementer, automatiseringer, tabeller, sider, ferdigheter, filer …",
       "addresses_remove": "Fjerner ett av aliasene dine eller én av de midlertidige adressene dine."
@@ -14018,6 +14035,9 @@
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
       "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Et notat eller et festet svar som den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
       "change_page_data": "Lager, endrer eller sletter dataene som widgetene på sidene dine deler, for eksempel et antall gjester, en dato, en by eller en sum beregnet fra en tabell, når du ber om det. Hver widget som bruker det, følger med, på alle sidene dine. Når andre ser en av disse sidene, blir du spurt først. Data det sletter, er borte for godt. På en side som noen deler med deg, endrer det bare hva dataene er verdt, når du har lov til å endre den siden.",
+      "list_spaces": "Leser navnene på de delte områdene dine, hvem som er i dem med e-postadresse og rolle, og invitasjonene som venter på svar. Det endrer ingenting.",
+      "change_space": "Oppretter et delt område med bare deg i det, eller gir et nytt navn til et du administrerer. Alle i et område ser navnet, så et nytt navn spør deg først, slik Bragnan spør før det handler. Det sletter aldri et område: det gjør du på skjermen for det.",
+      "change_space_people": "Inviterer personer med e-postadressen deres, endrer rollen til noen i et område, fjerner noen eller kansellerer en invitasjon. Det spør deg hver gang, med hvert navn og hver rolle, selv i en samtale der du godtar alt på forhånd. Det fungerer bare i områdene du administrerer. En e-post med en lenke går til hver person som inviteres; Bragnan ser aldri den lenken selv. Det gjør aldri noen til eier, og gjør aldri dette fra en automatisering.",
       "find_things": "Lim inn adressen til noe i Bragnan, eller oppgi navnet: et hvelv-element, en fil, en oppgave, en tabell, en side, en automatisering, en ferdighet, en app. Bragnan leser hva slags ting det er, navnet, noen fakta som status eller størrelse, og hva som bruker det. Den leser aldri passordet eller nøkkelen til et hvelv-element, og den ser bare det du selv kan åpne. Den endrer ingenting.",
       "delete_things": "Sletter det du ber om, én ting eller flere samtidig: hvelv-elementer, automatiseringer, tabeller eller kolonnene deres, sider, personer, ferdigheter, pakker og apper, for godt. Filer og mapper går til papirkurven, der du kan legge dem tilbake. Du ser først navnet på hver ting og hva som bruker det, og du svarer hver gang; for et hvelv-element svarer ingen innstilling for deg. Hvis én av dem ikke kan slettes, slettes ingen. Det en app beholder, blir værende, i tilfelle du installerer den igjen. Et element som kommer fra passordbehandleren din, eller som noen har delt med deg, slettes aldri.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser."
@@ -17669,7 +17689,7 @@
     "title": "Godta alt",
     "hint": "I denne samtalen slutter Bragnan å spørre før den handler, og det som venter på deg, går videre med en gang.",
     "chip": "Alt godtatt",
-    "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet ditt eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
+    "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, før den sletter en oppføring i hvelvet ditt, før den inviterer eller fjerner noen fra et delt rom, eller før den endrer innstillingene for instansen, og når en side prøver å styre den.",
     "remove": "Spør meg igjen",
     "offAbout": "Fra neste handling av spør Bragnan deg før den handler i denne samtalen.",
     "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",

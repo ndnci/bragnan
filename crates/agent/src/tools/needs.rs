@@ -31,6 +31,8 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "copy_data"
         | "change_page"
         | "change_page_data"
+        | "change_space"
+        | "change_space_people"
         | "create_reminder"
         | "cancel_reminder"
         | "save_skill"

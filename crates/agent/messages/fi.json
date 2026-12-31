@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Siirretty {n} kohde(tta) Tiedostot-sovelluksessa.",
   "move_to_the_space_whose_people": "Siirretty tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
   "copy_to_the_space_whose_people": "Kopioitu tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
-  "make_a_folder_in_the_space": "Luotu kansio tilaan ”{space}”: {names}"
+  "make_a_folder_in_the_space": "Luotu kansio tilaan ”{space}”: {names}",
+  "looked_at_the_shared_spaces": "Jaetut tilat tarkastettu: {n}.",
+  "renamed_the_shared_space": "Jaettu tila ”{was}” nimetty uudelleen muotoon ”{name}”.",
+  "made_the_shared_space": "Jaettu tila ”{name}” luotu.",
+  "invited_to_the_space": "Tilaan ”{space}” kutsuttu: {n}.",
+  "changed_who_is_in_the_space": "Muutettu, ketkä ovat tilassa ”{space}”."
 }

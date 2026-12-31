@@ -27,7 +27,7 @@ pub enum Stake {
     Erase,
     /// The answer has to be the person's: it changes what the assistant may do (ADR-0091) or a setting
     /// for everyone (ADR-0111), it reaches their own computer (ADR-0144), it calls somebody (ADR-0205), it changes a
-    /// page that others see (ADR-0270), or asking them is all it does. No
+    /// page that others see (ADR-0270) or who is in a shared space (ADR-0292), or asking them is all it does. No
     /// setting answers for them.
     Person,
 }
@@ -54,6 +54,8 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         crate::tools::memory::INSTRUCT => Some(Stake::Person),
         // Somebody is spoken to in their name (ADR-0205).
         crate::tools::phone::CALL | crate::tools::meetings::JOIN => Some(Stake::Person),
+        // Who gets in a space, or out of it, is theirs to say (ADR-0292).
+        crate::tools::spaces::PEOPLE => Some(Stake::Person),
         // What others see of the person, on the web too (ADR-0270).
         crate::tools::pages::CHANGE | crate::tools::pages::DATA
             if args.is_some_and(|a| a[crate::tools::pages::SEEN] == true) =>
