@@ -1,5 +1,6 @@
 "use client";
 
+import { IconPlus } from "@tabler/icons-react";
 import { COLUMNS, type Place } from "@bragnan/client/grid";
 import { configOf, firstWords } from "@bragnan/client/pages";
 import type { ComponentProps } from "react";
@@ -26,6 +27,11 @@ export function Miniature({
   return (
     <div aria-hidden="true" className="page-miniature">
       {behind && <Behind {...behind} />}
+      {tiles.length === 0 && !behind && (
+        <div className="page-miniature-empty">
+          <IconPlus stroke={1.8} />
+        </div>
+      )}
       <div className="page-miniature-tiles">
         {tiles
           .filter((t) => t.y < ROWS)

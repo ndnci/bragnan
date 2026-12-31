@@ -17833,6 +17833,18 @@
         "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
       }
     },
+    "wish": {
+      "ask": "Chiedi a Bragnan di crearla",
+      "about": "Di' cosa vuoi vedere sulla pagina: il tuo assistente sceglie i widget e li organizza. Puoi cambiare tutto in seguito.",
+      "example": "Una pagina per il mio giardino: cosa fare questa settimana, il meteo e la lista delle mie piante",
+      "ideas": {
+        "week": "La mia settimana: calendario, attività e meteo",
+        "project": "Un progetto: i suoi passaggi, una tabella e le mie note",
+        "news": "Ogni mattina: i miei messaggi, la mia giornata e cosa mi aspetta"
+      },
+      "send": "Prepara la richiesta",
+      "request": "Crea una pagina per me: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Risposta",

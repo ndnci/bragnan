@@ -17833,6 +17833,18 @@
         "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
       }
     },
+    "wish": {
+      "ask": "Bragnandan bunu hazırlamasını xahiş et",
+      "about": "Üzərində görmək istədiklərinizi deyin: köməkçiniz vidjetləri seçir və onları yerləşdirir. Sonradan hər şeyi dəyişə bilərsiniz.",
+      "example": "Bağım üçün səhifə: bu həftə nə etməli, hava və bitkilərimin siyahısı",
+      "ideas": {
+        "week": "Həftəm: təqvim, tapşırıqlar və hava",
+        "project": "Layihə: addımları, cədvəl və qeydlərim",
+        "news": "Hər səhər: mesajlarım, günüm və məni gözləyənlər"
+      },
+      "send": "Sorğunu hazırla",
+      "request": "Mənə səhifə hazırlayın: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Cavab",

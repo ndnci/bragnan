@@ -379,7 +379,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
               ),
               // What the page of an app on the web says too.
               web: only(

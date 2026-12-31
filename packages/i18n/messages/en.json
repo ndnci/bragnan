@@ -17833,6 +17833,18 @@
         "about": "Your tasks, a note, what waits for you and your automations."
       }
     },
+    "wish": {
+      "ask": "Ask Bragnan to make it",
+      "about": "Say what you want to see on it: your assistant chooses the widgets and arranges them. You can change everything afterwards.",
+      "example": "A page for my garden: what to do this week, the weather and the list of my plants",
+      "ideas": {
+        "week": "My week: calendar, tasks and weather",
+        "project": "A project: its steps, a table and my notes",
+        "news": "Each morning: my messages, my day and what waits for me"
+      },
+      "send": "Prepare the request",
+      "request": "Make me a page: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Answer",

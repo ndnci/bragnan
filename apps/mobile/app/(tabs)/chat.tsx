@@ -512,7 +512,7 @@ export default function Chat() {
   };
 
   /** Another screen opens a request here: `/chat?request=…`. */
-  const { request: asked } = useLocalSearchParams<{ request?: string }>();
+  const { request: asked, write } = useLocalSearchParams<{ request?: string; write?: string }>();
   const openAsked = useEffectEvent(async (id: string) => {
     // Once: coming back to this screen later shows what was left on it.
     router.setParams({ request: undefined });
@@ -527,6 +527,17 @@ export default function Chat() {
   useEffect(() => {
     if (asked) void openAsked(asked);
   }, [asked]);
+
+  /** Another screen prepared a request: `/chat?write=…`. It begins a conversation, once the person sends it. */
+  const prepare = useEffectEvent((words: string) => {
+    router.setParams({ write: undefined });
+    leave();
+    setMessage((m) => ({ ...m, text: [m.text.trimEnd(), words].filter(Boolean).join("\n") }));
+    input.current?.focus();
+  });
+  useEffect(() => {
+    if (write) prepare(write);
+  }, [write]);
 
   /** Reads the requests before the first one here; one page further back, that is the one shown. */
   const readEarlier = async (show = false) => {

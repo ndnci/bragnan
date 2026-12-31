@@ -2652,6 +2652,18 @@
           "about": "Your tasks, a note, what waits for you and your automations."
         }
       },
+      "wish": {
+        "ask": "Ask Bragnan to make it",
+        "about": "Say what you want to see on it: your assistant chooses the widgets and arranges them. You can change everything afterwards.",
+        "example": "A page for my garden: what to do this week, the weather and the list of my plants",
+        "ideas": {
+          "week": "My week: calendar, tasks and weather",
+          "project": "A project: its steps, a table and my notes",
+          "news": "Each morning: my messages, my day and what waits for me"
+        },
+        "send": "Prepare the request",
+        "request": "Make me a page: {wish}"
+      },
       "first": {
         "label": "What opens first",
         "about": "What you see when you come to Bragnan, in a browser and in the phone app.",
@@ -6177,6 +6189,18 @@
           "name": "Au travail",
           "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
         }
+      },
+      "wish": {
+        "ask": "Demandez à Bragnan de la créer",
+        "about": "Dites ce que vous voulez y voir : votre assistant choisit les widgets et les organise. Vous pourrez tout modifier ensuite.",
+        "example": "Une page pour mon jardin : ce qu’il faut faire cette semaine, la météo et la liste de mes plantes",
+        "ideas": {
+          "week": "Ma semaine : agenda, tâches et météo",
+          "project": "Un projet : ses étapes, un tableau et mes notes",
+          "news": "Chaque matin : mes messages, ma journée et ce qui m’attend"
+        },
+        "send": "Préparer la demande",
+        "request": "Créez-moi une page : {wish}"
       },
       "first": {
         "label": "Ce qui s’ouvre en premier",
@@ -9704,6 +9728,18 @@
           "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
         }
       },
+      "wish": {
+        "ask": "Pide a Bragnan que la haga",
+        "about": "Di lo que quieres ver en ella: tu asistente elige los widgets y los organiza. Puedes cambiar todo después.",
+        "example": "Una página para mi jardín: qué hacer esta semana, el tiempo y la lista de mis plantas",
+        "ideas": {
+          "week": "Mi semana: calendario, tareas y tiempo",
+          "project": "Un proyecto: sus pasos, una tabla y mis notas",
+          "news": "Cada mañana: mis mensajes, mi día y lo que me espera"
+        },
+        "send": "Preparar la solicitud",
+        "request": "Hazme una página: {wish}"
+      },
       "first": {
         "label": "Qué se abre primero",
         "about": "Lo que ves al entrar en Bragnan, en un navegador y en la app del teléfono.",
@@ -13229,6 +13265,18 @@
           "name": "Al lavoro",
           "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
         }
+      },
+      "wish": {
+        "ask": "Chiedi a Bragnan di crearla",
+        "about": "Di' cosa vuoi vedere sulla pagina: il tuo assistente sceglie i widget e li organizza. Puoi cambiare tutto in seguito.",
+        "example": "Una pagina per il mio giardino: cosa fare questa settimana, il meteo e la lista delle mie piante",
+        "ideas": {
+          "week": "La mia settimana: calendario, attività e meteo",
+          "project": "Un progetto: i suoi passaggi, una tabella e le mie note",
+          "news": "Ogni mattina: i miei messaggi, la mia giornata e cosa mi aspetta"
+        },
+        "send": "Prepara la richiesta",
+        "request": "Crea una pagina per me: {wish}"
       },
       "first": {
         "label": "Cosa si apre per prima",
@@ -16756,6 +16804,18 @@
           "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
         }
       },
+      "wish": {
+        "ask": "Bitte Bragnan, sie zu erstellen",
+        "about": "Sag, was du darauf sehen möchtest: Dein Assistent wählt die Widgets aus und ordnet sie an. Du kannst danach alles ändern.",
+        "example": "Eine Seite für meinen Garten: Was diese Woche zu tun ist, das Wetter und die Liste meiner Pflanzen",
+        "ideas": {
+          "week": "Meine Woche: Kalender, Aufgaben und Wetter",
+          "project": "Ein Projekt: seine Schritte, eine Tabelle und meine Notizen",
+          "news": "Jeden Morgen: meine Nachrichten, mein Tag und was auf mich wartet"
+        },
+        "send": "Anfrage vorbereiten",
+        "request": "Erstelle mir eine Seite: {wish}"
+      },
       "first": {
         "label": "Was zuerst geöffnet wird",
         "about": "Was du siehst, wenn du zu Bragnan kommst, im Browser und in der Telefon-App.",
@@ -20281,6 +20341,18 @@
           "name": "Op het werk",
           "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
         }
+      },
+      "wish": {
+        "ask": "Vraag Bragnan om die te maken",
+        "about": "Zeg wat je erop wilt zien: je assistent kiest de widgets en rangschikt ze. Je kunt alles achteraf wijzigen.",
+        "example": "Een pagina voor mijn tuin: wat deze week te doen, het weer en de lijst van mijn planten",
+        "ideas": {
+          "week": "Mijn week: agenda, taken en weer",
+          "project": "Een project: de stappen, een tabel en mijn notities",
+          "news": "Elke ochtend: mijn berichten, mijn dag en wat op mij wacht"
+        },
+        "send": "Het verzoek voorbereiden",
+        "request": "Maak een pagina voor mij: {wish}"
       },
       "first": {
         "label": "Wat als eerste opent",
@@ -23808,6 +23880,18 @@
           "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
         }
       },
+      "wish": {
+        "ask": "Peça ao Bragnan para o fazer",
+        "about": "Diga o que quer ver nela: o seu assistente escolhe os widgets e organiza-os. Pode mudar tudo depois.",
+        "example": "Uma página para o meu jardim: o que fazer esta semana, o tempo e a lista das minhas plantas",
+        "ideas": {
+          "week": "A minha semana: calendário, tarefas e tempo",
+          "project": "Um projeto: as suas etapas, uma tabela e as minhas notas",
+          "news": "Todas as manhãs: as minhas mensagens, o meu dia e o que me espera"
+        },
+        "send": "Preparar o pedido",
+        "request": "Faça uma página para mim: {wish}"
+      },
       "first": {
         "label": "O que abre primeiro",
         "about": "O que vê ao entrar no Bragnan, no navegador e na aplicação do telemóvel.",
@@ -27333,6 +27417,18 @@
           "name": "På jobbet",
           "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
         }
+      },
+      "wish": {
+        "ask": "Be Bragnan att skapa den",
+        "about": "Säg vad du vill se på den: din assistent väljer widgetarna och ordnar dem. Du kan ändra allt efteråt.",
+        "example": "En sida för min trädgård: vad jag ska göra den här veckan, vädret och listan över mina växter",
+        "ideas": {
+          "week": "Min vecka: kalender, uppgifter och väder",
+          "project": "Ett projekt: dess steg, en tabell och mina anteckningar",
+          "news": "Varje morgon: mina meddelanden, min dag och det som väntar på mig"
+        },
+        "send": "Förbered förfrågan",
+        "request": "Skapa en sida åt mig: {wish}"
       },
       "first": {
         "label": "Vad som öppnas först",
@@ -30860,6 +30956,18 @@
           "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
         }
       },
+      "wish": {
+        "ask": "Bed Bragnan om at lave den",
+        "about": "Sig, hvad du vil se på den: din assistent vælger widgets og arrangerer dem. Du kan ændre alt bagefter.",
+        "example": "En side til min have: hvad jeg skal gøre i denne uge, vejret og listen over mine planter",
+        "ideas": {
+          "week": "Min uge: kalender, opgaver og vejr",
+          "project": "Et projekt: dets trin, en tabel og mine noter",
+          "news": "Hver morgen: mine beskeder, min dag og det, der venter på mig"
+        },
+        "send": "Forbered anmodningen",
+        "request": "Lav en side til mig: {wish}"
+      },
       "first": {
         "label": "Hvad åbner først",
         "about": "Hvad du ser, når du kommer til Bragnan, i en browser og i telefonappen.",
@@ -34385,6 +34493,18 @@
           "name": "På jobb",
           "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
         }
+      },
+      "wish": {
+        "ask": "Be Bragnan om å lage den",
+        "about": "Si hva du vil se på den: assistenten din velger widgetene og ordner dem. Du kan endre alt etterpå.",
+        "example": "En side for hagen min: hva jeg skal gjøre denne uken, været og listen over plantene mine",
+        "ideas": {
+          "week": "Min uke: kalender, oppgaver og vær",
+          "project": "Et prosjekt: stegene, en tabell og notatene mine",
+          "news": "Hver morgen: meldingene mine, dagen min og det som venter på meg"
+        },
+        "send": "Forbered forespørselen",
+        "request": "Lag en side til meg: {wish}"
       },
       "first": {
         "label": "Hva som åpnes først",
@@ -37912,6 +38032,18 @@
           "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
         }
       },
+      "wish": {
+        "ask": "Pyydä Bragnania tekemään se",
+        "about": "Kerro, mitä haluat nähdä sivulla: avustajasi valitsee widgetit ja järjestää ne. Voit muuttaa kaikkea jälkeenpäin.",
+        "example": "Sivu puutarhaani varten: mitä tehdä tällä viikolla, sää ja kasvieni lista",
+        "ideas": {
+          "week": "Viikkoni: kalenteri, tehtävät ja sää",
+          "project": "Projekti: sen vaiheet, taulukko ja muistiinpanoni",
+          "news": "Joka aamu: viestini, päiväni ja se, mikä minua odottaa"
+        },
+        "send": "Valmistele pyyntö",
+        "request": "Tee minulle sivu: {wish}"
+      },
       "first": {
         "label": "Mikä avautuu ensin",
         "about": "Mitä näet, kun avaat Bragnanin selaimessa ja puhelinsovelluksessa.",
@@ -41437,6 +41569,18 @@
           "name": "工作",
           "about": "您的任务、一条笔记、等待您处理的内容和您的自动化。"
         }
+      },
+      "wish": {
+        "ask": "让 Bragnan 来制作",
+        "about": "说出您想在页面上看到的内容：您的助手会选择小组件并进行排列。之后您可以更改所有内容。",
+        "example": "一个关于我花园的页面：本周要做的事、天气和我的植物清单",
+        "ideas": {
+          "week": "我的一周：日历、任务和天气",
+          "project": "一个项目：它的步骤、一个表格和我的笔记",
+          "news": "每天早上：我的消息、我的一天和等待我的事情"
+        },
+        "send": "准备请求",
+        "request": "给我做一个页面：{wish}"
       },
       "first": {
         "label": "首先打开的内容",
@@ -44964,6 +45108,18 @@
           "about": "タスク、メモ、あなたを待っているもの、自動化。"
         }
       },
+      "wish": {
+        "ask": "Bragnanに作ってもらってください",
+        "about": "見たいものを伝えてください。アシスタントがウィジェットを選んで配置します。後からすべて変更できます。",
+        "example": "庭のページ：今週やること、天気、植物のリスト",
+        "ideas": {
+          "week": "私の一週間：カレンダー、タスク、天気",
+          "project": "プロジェクト：そのステップ、表、メモ",
+          "news": "毎朝：メッセージ、今日の予定、待っていること"
+        },
+        "send": "リクエストを準備してください",
+        "request": "ページを作ってください：{wish}"
+      },
       "first": {
         "label": "最初に開くもの",
         "about": "Bragnanに来たときに、ブラウザとスマホアプリで表示されるもの。",
@@ -48489,6 +48645,18 @@
           "name": "업무 중",
           "about": "할 일, 메모, 대기 중인 항목, 자동화."
         }
+      },
+      "wish": {
+        "ask": "Bragnan에게 만들어 달라고 요청하세요",
+        "about": "보고 싶은 내용을 말하세요: 어시스턴트가 위젯을 선택하고 배치합니다. 나중에 모든 것을 변경할 수 있습니다.",
+        "example": "내 정원을 위한 페이지: 이번 주에 할 일, 날씨, 내 식물 목록",
+        "ideas": {
+          "week": "내 한 주: 캘린더, 할 일, 날씨",
+          "project": "프로젝트: 단계, 표, 내 메모",
+          "news": "매일 아침: 내 메시지, 내 하루, 나를 기다리는 것들"
+        },
+        "send": "요청을 준비하세요",
+        "request": "페이지를 만들어 주세요: {wish}"
       },
       "first": {
         "label": "먼저 열리는 화면",
@@ -52016,6 +52184,18 @@
           "about": "مهامك وملاحظة وما ينتظرك وأتمتاتك."
         }
       },
+      "wish": {
+        "ask": "طلب من Bragnan أن يصنعها",
+        "about": "قل ما تريد رؤيته عليها: يختار مساعدك الأدوات ويرتبها. يمكنك تغيير كل شيء بعد ذلك.",
+        "example": "صفحة لحديقتي: ما يجب فعله هذا الأسبوع، والطقس وقائمة نباتاتي",
+        "ideas": {
+          "week": "أسبوعي: التقويم والمهام والطقس",
+          "project": "مشروع: خطواته وجدول وملاحظاتي",
+          "news": "كل صباح: رسائلي ويومي وما ينتظرني"
+        },
+        "send": "تجهيز الطلب",
+        "request": "اصنع لي صفحة: {wish}"
+      },
       "first": {
         "label": "ما الذي يُفتح أولاً",
         "about": "ما تراه عند دخولك إلى Bragnan، في المتصفح وفي تطبيق الهاتف.",
@@ -55541,6 +55721,18 @@
           "name": "काम पर",
           "about": "आपके कार्य, एक नोट, जो आपका इंतज़ार कर रहा है और आपके ऑटोमेशन।"
         }
+      },
+      "wish": {
+        "ask": "Bragnan से इसे बनाने के लिए कहें",
+        "about": "बताएं कि आप उस पर क्या देखना चाहते हैं: आपका सहायक विजेट चुनता है और उन्हें व्यवस्थित करता है। आप बाद में सब कुछ बदल सकते हैं।",
+        "example": "मेरे बगीचे के लिए एक पेज: इस सप्ताह क्या करना है, मौसम और मेरे पौधों की सूची",
+        "ideas": {
+          "week": "मेरा सप्ताह: कैलेंडर, कार्य और मौसम",
+          "project": "एक प्रोजेक्ट: उसके चरण, एक तालिका और मेरे नोट्स",
+          "news": "हर सुबह: मेरे संदेश, मेरा दिन और जो मेरा इंतज़ार कर रहा है"
+        },
+        "send": "अनुरोध तैयार करें",
+        "request": "मेरे लिए एक पेज बनाएं: {wish}"
       },
       "first": {
         "label": "सबसे पहले क्या खुलता है",
@@ -59068,6 +59260,18 @@
           "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
         }
       },
+      "wish": {
+        "ask": "Bragnandan bunu hazırlamasını xahiş et",
+        "about": "Üzərində görmək istədiklərinizi deyin: köməkçiniz vidjetləri seçir və onları yerləşdirir. Sonradan hər şeyi dəyişə bilərsiniz.",
+        "example": "Bağım üçün səhifə: bu həftə nə etməli, hava və bitkilərimin siyahısı",
+        "ideas": {
+          "week": "Həftəm: təqvim, tapşırıqlar və hava",
+          "project": "Layihə: addımları, cədvəl və qeydlərim",
+          "news": "Hər səhər: mesajlarım, günüm və məni gözləyənlər"
+        },
+        "send": "Sorğunu hazırla",
+        "request": "Mənə səhifə hazırlayın: {wish}"
+      },
       "first": {
         "label": "İlk nə açılır",
         "about": "Bragnan-a gəldiyinizdə brauzerdə və telefon tətbiqində gördükləriniz.",
@@ -62593,6 +62797,18 @@
           "name": "Աշխատանքում",
           "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ և ձեր ավտոմատացումները։"
         }
+      },
+      "wish": {
+        "ask": "Խնդրեք Bragnan-ին պատրաստել այն",
+        "about": "Ասեք, թե ինչ եք ուզում տեսնել դրա վրա։ Ձեր օգնականը ընտրում է վիջեթները և դասավորում դրանք։ Դուք կարող եք ամեն ինչ փոխել հետագայում։",
+        "example": "Էջ իմ այգու համար՝ ինչ անել այս շաբաթ, եղանակը և իմ բույսերի ցանկը",
+        "ideas": {
+          "week": "Իմ շաբաթը՝ օրացույց, առաջադրանքներ և եղանակ",
+          "project": "Նախագիծ՝ դրա քայլերը, աղյուսակ և իմ նշումները",
+          "news": "Ամեն առավոտ՝ իմ հաղորդագրությունները, իմ օրը և այն, ինչ սպասում է ինձ"
+        },
+        "send": "Պատրաստեք հարցումը",
+        "request": "Ինձ համար էջ պատրաստեք՝ {wish}"
       },
       "first": {
         "label": "Ինչն է բացվում առաջինը",
@@ -66120,6 +66336,18 @@
           "about": "თქვენი დავალებები, ჩანაწერი, რაც გელოდებათ და თქვენი ავტომატიზაციები."
         }
       },
+      "wish": {
+        "ask": "სთხოვეთ Bragnan-ს, რომ შექმნას ის",
+        "about": "თქვით, რისი ნახვა გსურთ მასზე: თქვენი ასისტენტი აირჩევს ვიჯეტებს და დაალაგებს მათ. ყველაფრის შეცვლა შემდეგ შეგიძლიათ.",
+        "example": "გვერდი ჩემი ბაღისთვის: რა უნდა გავაკეთო ამ კვირაში, ამინდი და ჩემი მცენარეების სია",
+        "ideas": {
+          "week": "ჩემი კვირა: კალენდარი, დავალებები და ამინდი",
+          "project": "პროექტი: მისი ნაბიჯები, ცხრილი და ჩემი შენიშვნები",
+          "news": "ყოველ დილით: ჩემი შეტყობინებები, ჩემი დღე და რაც მელოდება"
+        },
+        "send": "მოთხოვნის მომზადება",
+        "request": "შემიქმენით გვერდი: {wish}"
+      },
       "first": {
         "label": "რა იხსნება პირველი",
         "about": "რას ხედავთ, როცა Bragnan-ში შემოდიხართ, ბრაუზერსა და ტელეფონის აპში.",
@@ -69645,6 +69873,18 @@
           "name": "İşte",
           "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
         }
+      },
+      "wish": {
+        "ask": "Bragnan'dan yapmasını isteyin",
+        "about": "Üzerinde görmek istediklerinizi söyleyin: asistanınız bileşenleri seçer ve düzenler. Sonrasında her şeyi değiştirebilirsiniz.",
+        "example": "Bahçem için bir sayfa: bu hafta yapılacaklar, hava durumu ve bitkilerimin listesi",
+        "ideas": {
+          "week": "Haftam: takvim, görevler ve hava durumu",
+          "project": "Bir proje: adımları, bir tablo ve notlarım",
+          "news": "Her sabah: mesajlarım, günüm ve beni bekleyenler"
+        },
+        "send": "İsteği hazırlayın",
+        "request": "Bana bir sayfa yapın: {wish}"
       },
       "first": {
         "label": "İlk açılan",
@@ -73172,6 +73412,18 @@
           "about": "Ваши задачи, заметка, то, что вас ждёт, и ваши автоматизации."
         }
       },
+      "wish": {
+        "ask": "Попросите Bragnan создать её",
+        "about": "Опишите, что вы хотите видеть на ней: ваш ассистент выберет виджеты и расположит их. Всё можно будет изменить потом.",
+        "example": "Страница для моего сада: что делать на этой неделе, погода и список моих растений",
+        "ideas": {
+          "week": "Моя неделя: календарь, задачи и погода",
+          "project": "Проект: его этапы, таблица и мои заметки",
+          "news": "Каждое утро: мои сообщения, мой день и то, что меня ждёт"
+        },
+        "send": "Подготовить запрос",
+        "request": "Создайте мне страницу: {wish}"
+      },
       "first": {
         "label": "Что открывается первым",
         "about": "Что вы видите, когда заходите в Bragnan, в браузере и в мобильном приложении.",
@@ -76697,6 +76949,18 @@
           "name": "На роботі",
           "about": "Ваші завдання, нотатка, те, що на вас чекає, і ваші автоматизації."
         }
+      },
+      "wish": {
+        "ask": "Попросіть Bragnan створити її",
+        "about": "Скажіть, що ви хочете бачити на ній: ваш помічник обере віджети та розташує їх. Ви зможете змінити все пізніше.",
+        "example": "Сторінка для мого саду: що робити цього тижня, погода та список моїх рослин",
+        "ideas": {
+          "week": "Мій тиждень: календар, завдання та погода",
+          "project": "Проєкт: його кроки, таблиця та мої нотатки",
+          "news": "Щоранку: мої повідомлення, мій день і те, що на мене чекає"
+        },
+        "send": "Підготувати запит",
+        "request": "Створіть мені сторінку: {wish}"
       },
       "first": {
         "label": "Що відкривається першим",
