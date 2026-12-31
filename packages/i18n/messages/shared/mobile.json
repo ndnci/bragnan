@@ -179,7 +179,10 @@
       "copy_data": "Copy data into a table",
       "list_data_copies": "See the copies of data",
       "list_pages": "Look at the pages",
-      "change_page": "Make or change a page"
+      "change_page": "Make or change a page",
+      "find_things": "Find something by its address or name",
+      "delete_things": "Delete things",
+      "addresses_remove": "Remove an address"
     },
     "subjects": {
       "memory": "Memory",
@@ -3214,7 +3217,10 @@
       "copy_data": "Copier des données dans une table",
       "list_data_copies": "Voir les copies de données",
       "list_pages": "Consulter les pages",
-      "change_page": "Créer ou modifier une page"
+      "change_page": "Créer ou modifier une page",
+      "find_things": "Trouver quelque chose par son adresse ou son nom",
+      "delete_things": "Supprimer des éléments",
+      "addresses_remove": "Supprimer une adresse"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -3633,9 +3639,9 @@
           "feature_request": "Fonctionnalité demandée",
           "feature_settled": "Votre demande de fonctionnalité",
           "domain_failing": "Problème avec un domaine",
-          "domain_former": "Ancienne adresse encore utilisée",
           "setting_request": "Réglage demandé",
-          "setting_settled": "Votre demande de réglage"
+          "setting_settled": "Votre demande de réglage",
+          "domain_former": "Ancienne adresse encore utilisée"
         },
         "apps": {
           "request": "App ou skill demandé",
@@ -6249,7 +6255,10 @@
       "copy_data": "Copiar datos en una tabla",
       "list_data_copies": "Ver las copias de datos",
       "list_pages": "Ver las páginas",
-      "change_page": "Crear o cambiar una página"
+      "change_page": "Crear o cambiar una página",
+      "find_things": "Encontrar algo por su dirección o nombre",
+      "delete_things": "Eliminar cosas",
+      "addresses_remove": "Eliminar una dirección"
     },
     "subjects": {
       "memory": "Memoria",
@@ -6668,9 +6677,9 @@
           "feature_request": "Función solicitada",
           "feature_settled": "Tu solicitud de una función",
           "domain_failing": "Problema con un dominio",
-          "domain_former": "Dirección antigua que aún se usa",
           "setting_request": "Configuración solicitada",
-          "setting_settled": "Tu solicitud de configuración"
+          "setting_settled": "Tu solicitud de configuración",
+          "domain_former": "Dirección antigua que aún se usa"
         },
         "apps": {
           "request": "App o skill solicitada",
@@ -9284,7 +9293,10 @@
       "copy_data": "Copia dati in una tabella",
       "list_data_copies": "Vedi le copie dei dati",
       "list_pages": "Guarda le pagine",
-      "change_page": "Crea o modifica una pagina"
+      "change_page": "Crea o modifica una pagina",
+      "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
+      "delete_things": "Elimina elementi",
+      "addresses_remove": "Rimuovi un indirizzo"
     },
     "subjects": {
       "memory": "Memoria",
@@ -9703,9 +9715,9 @@
           "feature_request": "Funzionalità richiesta",
           "feature_settled": "La tua richiesta di funzionalità",
           "domain_failing": "Problema con un dominio",
-          "domain_former": "Vecchio indirizzo ancora in uso",
           "setting_request": "Richiesta di impostazione",
-          "setting_settled": "La tua richiesta per un'impostazione"
+          "setting_settled": "La tua richiesta per un'impostazione",
+          "domain_former": "Vecchio indirizzo ancora in uso"
         },
         "apps": {
           "request": "App o skill richiesta",
@@ -12319,7 +12331,10 @@
       "copy_data": "Daten in eine Tabelle kopieren",
       "list_data_copies": "Die Datenkopien ansehen",
       "list_pages": "Die Seiten ansehen",
-      "change_page": "Seiten erstellen und ändern"
+      "change_page": "Seiten erstellen und ändern",
+      "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
+      "delete_things": "Dinge löschen",
+      "addresses_remove": "Eine Adresse entfernen"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -12738,9 +12753,9 @@
           "feature_request": "Gewünschte Funktion",
           "feature_settled": "Deine Anfrage für eine Funktion",
           "domain_failing": "Problem mit einer Domain",
-          "domain_former": "Alte Adresse wird noch verwendet",
           "setting_request": "Einstellung angefragt",
-          "setting_settled": "Deine Anfrage für eine Einstellung"
+          "setting_settled": "Deine Anfrage für eine Einstellung",
+          "domain_former": "Alte Adresse wird noch verwendet"
         },
         "apps": {
           "request": "Gewünschte App oder Skill",
@@ -15354,7 +15369,10 @@
       "copy_data": "Gegevens naar een tabel kopiëren",
       "list_data_copies": "De kopieën van gegevens bekijken",
       "list_pages": "De pagina's bekijken",
-      "change_page": "Een pagina maken of wijzigen"
+      "change_page": "Een pagina maken of wijzigen",
+      "find_things": "Iets vinden op basis van het adres of de naam",
+      "delete_things": "Dingen verwijderen",
+      "addresses_remove": "Een adres verwijderen"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -15773,9 +15791,9 @@
           "feature_request": "Gevraagde functie",
           "feature_settled": "Jouw functieaanvraag",
           "domain_failing": "Probleem met een domein",
-          "domain_former": "Oud adres nog in gebruik",
           "setting_request": "Instelling gevraagd",
-          "setting_settled": "Jouw verzoek voor een instelling"
+          "setting_settled": "Jouw verzoek voor een instelling",
+          "domain_former": "Oud adres nog in gebruik"
         },
         "apps": {
           "request": "Gevraagde app of vaardigheid",
@@ -18389,7 +18407,10 @@
       "copy_data": "Copiar dados para uma tabela",
       "list_data_copies": "Ver as cópias de dados",
       "list_pages": "Ver as páginas",
-      "change_page": "Criar ou alterar uma página"
+      "change_page": "Criar ou alterar uma página",
+      "find_things": "Encontrar algo pelo seu endereço ou nome",
+      "delete_things": "Eliminar coisas",
+      "addresses_remove": "Remover um endereço"
     },
     "subjects": {
       "memory": "Memória",
@@ -18808,9 +18829,9 @@
           "feature_request": "Funcionalidade pedida",
           "feature_settled": "O seu pedido de funcionalidade",
           "domain_failing": "Problema com um domínio",
-          "domain_former": "Endereço antigo ainda usado",
           "setting_request": "Configuração solicitada",
-          "setting_settled": "O seu pedido de configuração"
+          "setting_settled": "O seu pedido de configuração",
+          "domain_former": "Endereço antigo ainda usado"
         },
         "apps": {
           "request": "Aplicação ou competência pedida",
@@ -21424,7 +21445,10 @@
       "copy_data": "Kopiera data till en tabell",
       "list_data_copies": "Se kopiorna av data",
       "list_pages": "Titta på sidorna",
-      "change_page": "Skapa eller ändra en sida"
+      "change_page": "Skapa eller ändra en sida",
+      "find_things": "Hitta något via dess adress eller namn",
+      "delete_things": "Radera saker",
+      "addresses_remove": "Ta bort en adress"
     },
     "subjects": {
       "memory": "Minne",
@@ -21843,9 +21867,9 @@
           "feature_request": "Funktion efterfrågad",
           "feature_settled": "Din förfrågan om en funktion",
           "domain_failing": "Problem med en domän",
-          "domain_former": "Gammal adress används fortfarande",
           "setting_request": "Inställning efterfrågad",
-          "setting_settled": "Din förfrågan om en inställning"
+          "setting_settled": "Din förfrågan om en inställning",
+          "domain_former": "Gammal adress används fortfarande"
         },
         "apps": {
           "request": "App eller färdighet efterfrågad",
@@ -24459,7 +24483,10 @@
       "copy_data": "Kopiér data til en tabel",
       "list_data_copies": "Se kopierne af data",
       "list_pages": "Se på siderne",
-      "change_page": "Opret eller ændr en side"
+      "change_page": "Opret eller ændr en side",
+      "find_things": "Find noget ud fra dets adresse eller navn",
+      "delete_things": "Slet ting",
+      "addresses_remove": "Fjern en adresse"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -24878,9 +24905,9 @@
           "feature_request": "Funktion forespurgt",
           "feature_settled": "Din forespørgsel om en funktion",
           "domain_failing": "Problem med et domæne",
-          "domain_former": "Gammel adresse bruges stadig",
           "setting_request": "Indstilling anmodet om",
-          "setting_settled": "Din anmodning om en indstilling"
+          "setting_settled": "Din anmodning om en indstilling",
+          "domain_former": "Gammel adresse bruges stadig"
         },
         "apps": {
           "request": "App eller færdighed forespurgt",
@@ -27494,7 +27521,10 @@
       "copy_data": "Kopier data til en tabell",
       "list_data_copies": "Se kopiene av data",
       "list_pages": "Se på sidene",
-      "change_page": "Lag eller endre en side"
+      "change_page": "Lag eller endre en side",
+      "find_things": "Finn noe ved hjelp av adressen eller navnet",
+      "delete_things": "Slett ting",
+      "addresses_remove": "Fjern en adresse"
     },
     "subjects": {
       "memory": "Minne",
@@ -27913,9 +27943,9 @@
           "feature_request": "Funksjon etterspurt",
           "feature_settled": "Din forespørsel om en funksjon",
           "domain_failing": "Problem med et domene",
-          "domain_former": "Gammel adresse brukes fortsatt",
           "setting_request": "Innstilling forespurt",
-          "setting_settled": "Din forespørsel om en innstilling"
+          "setting_settled": "Din forespørsel om en innstilling",
+          "domain_former": "Gammel adresse brukes fortsatt"
         },
         "apps": {
           "request": "App eller ferdighet etterspurt",
@@ -30529,7 +30559,10 @@
       "copy_data": "Kopioi tiedot taulukkoon",
       "list_data_copies": "Näytä tietokopiot",
       "list_pages": "Katso sivuja",
-      "change_page": "Tee tai muuta sivua"
+      "change_page": "Tee tai muuta sivua",
+      "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
+      "delete_things": "Poista asioita",
+      "addresses_remove": "Poista osoite"
     },
     "subjects": {
       "memory": "Muisti",
@@ -30948,9 +30981,9 @@
           "feature_request": "Ominaisuutta pyydetty",
           "feature_settled": "Pyyntösi ominaisuudesta",
           "domain_failing": "Ongelma verkkotunnuksen kanssa",
-          "domain_former": "Vanha osoite yhä käytössä",
           "setting_request": "Asetuksen pyyntö",
-          "setting_settled": "Pyyntösi asetuksesta"
+          "setting_settled": "Pyyntösi asetuksesta",
+          "domain_former": "Vanha osoite yhä käytössä"
         },
         "apps": {
           "request": "Sovellusta tai taitoa pyydetty",
@@ -33564,7 +33597,10 @@
       "copy_data": "将数据复制到表格",
       "list_data_copies": "查看数据副本",
       "list_pages": "查看页面",
-      "change_page": "创建或更改页面"
+      "change_page": "创建或更改页面",
+      "find_things": "通过地址或名称查找内容",
+      "delete_things": "删除内容",
+      "addresses_remove": "移除地址"
     },
     "subjects": {
       "memory": "记忆",
@@ -33983,9 +34019,9 @@
           "feature_request": "功能请求",
           "feature_settled": "您的功能请求",
           "domain_failing": "域名问题",
-          "domain_former": "仍在使用的旧地址",
           "setting_request": "请求的设置",
-          "setting_settled": "您对设置的请求"
+          "setting_settled": "您对设置的请求",
+          "domain_former": "仍在使用的旧地址"
         },
         "apps": {
           "request": "请求的应用或技能",
@@ -36599,7 +36635,10 @@
       "copy_data": "データをテーブルにコピー",
       "list_data_copies": "データのコピーを確認",
       "list_pages": "ページを見る",
-      "change_page": "ページを作成または変更する"
+      "change_page": "ページを作成または変更する",
+      "find_things": "アドレスまたは名前で何かを探します",
+      "delete_things": "ものを削除します",
+      "addresses_remove": "アドレスを削除します"
     },
     "subjects": {
       "memory": "記憶",
@@ -37018,9 +37057,9 @@
           "feature_request": "リクエストされた機能",
           "feature_settled": "あなたの機能リクエスト",
           "domain_failing": "ドメインの問題",
-          "domain_former": "まだ使われている古いアドレス",
           "setting_request": "設定の要求",
-          "setting_settled": "設定の解決"
+          "setting_settled": "設定の解決",
+          "domain_former": "まだ使われている古いアドレス"
         },
         "apps": {
           "request": "リクエストされたアプリまたはスキル",
@@ -39634,7 +39673,10 @@
       "copy_data": "데이터를 테이블로 복사",
       "list_data_copies": "데이터 복사본 보기",
       "list_pages": "페이지 보기",
-      "change_page": "페이지 만들기 또는 변경"
+      "change_page": "페이지 만들기 또는 변경",
+      "find_things": "주소나 이름으로 무언가 찾기",
+      "delete_things": "항목 삭제",
+      "addresses_remove": "주소 제거"
     },
     "subjects": {
       "memory": "메모리",
@@ -40053,9 +40095,9 @@
           "feature_request": "요청된 기능",
           "feature_settled": "기능 요청",
           "domain_failing": "도메인 문제",
-          "domain_former": "아직 사용 중인 이전 주소",
           "setting_request": "설정 요청",
-          "setting_settled": "설정 요청 처리됨"
+          "setting_settled": "설정 요청 처리됨",
+          "domain_former": "아직 사용 중인 이전 주소"
         },
         "apps": {
           "request": "요청된 앱 또는 스킬",
@@ -42669,7 +42711,10 @@
       "copy_data": "نسخ البيانات إلى جدول",
       "list_data_copies": "عرض نسخ البيانات",
       "list_pages": "الاطلاع على الصفحات",
-      "change_page": "إنشاء صفحة أو تغييرها"
+      "change_page": "إنشاء صفحة أو تغييرها",
+      "find_things": "العثور على شيء ما بواسطة عنوانه أو اسمه",
+      "delete_things": "حذف الأشياء",
+      "addresses_remove": "إزالة عنوان"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -43088,9 +43133,9 @@
           "feature_request": "ميزة مطلوبة",
           "feature_settled": "طلبك لميزة",
           "domain_failing": "مشكلة في نطاق",
-          "domain_former": "العنوان القديم لا يزال مستخدمًا",
           "setting_request": "طلب إعداد",
-          "setting_settled": "طلبك لإعداد"
+          "setting_settled": "طلبك لإعداد",
+          "domain_former": "العنوان القديم لا يزال مستخدمًا"
         },
         "apps": {
           "request": "تطبيق أو مهارة مطلوبة",
@@ -45704,7 +45749,10 @@
       "copy_data": "डेटा को एक तालिका में कॉपी करें",
       "list_data_copies": "डेटा की प्रतियाँ देखें",
       "list_pages": "पेज देखें",
-      "change_page": "पेज बनाएं या बदलें"
+      "change_page": "पेज बनाएं या बदलें",
+      "find_things": "किसी चीज़ को उसके पते या नाम से खोजें",
+      "delete_things": "चीज़ें हटाएँ",
+      "addresses_remove": "एक पता हटाएँ"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -46123,9 +46171,9 @@
           "feature_request": "सुविधा का अनुरोध किया गया",
           "feature_settled": "सुविधा के लिए आपका अनुरोध",
           "domain_failing": "डोमेन में समस्या",
-          "domain_former": "पुराना पता अभी भी उपयोग हो रहा है",
           "setting_request": "सेटिंग का अनुरोध किया गया",
-          "setting_settled": "सेटिंग के लिए आपका अनुरोध"
+          "setting_settled": "सेटिंग के लिए आपका अनुरोध",
+          "domain_former": "पुराना पता अभी भी उपयोग हो रहा है"
         },
         "apps": {
           "request": "ऐप या कौशल का अनुरोध किया गया",
@@ -48739,7 +48787,10 @@
       "copy_data": "Məlumatları cədvələ köçür",
       "list_data_copies": "Məlumat köçürmələrinə bax",
       "list_pages": "Səhifələrə baxın",
-      "change_page": "Səhifə yaradın və ya dəyişin"
+      "change_page": "Səhifə yaradın və ya dəyişin",
+      "find_things": "Nəyisə ünvanına və ya adına görə tapın",
+      "delete_things": "Şeyləri silin",
+      "addresses_remove": "Ünvanı çıxarın"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -49158,9 +49209,9 @@
           "feature_request": "İstənilən xüsusiyyət",
           "feature_settled": "Xüsusiyyət üçün sorğunuz",
           "domain_failing": "Domenlə bağlı problem",
-          "domain_former": "Köhnə ünvan hələ də istifadə olunur",
           "setting_request": "Parametr sorğusu",
-          "setting_settled": "Parametr üçün sorğunuz"
+          "setting_settled": "Parametr üçün sorğunuz",
+          "domain_former": "Köhnə ünvan hələ də istifadə olunur"
         },
         "apps": {
           "request": "İstənilən tətbiq və ya bacarıq",
@@ -51774,7 +51825,10 @@
       "copy_data": "Պատճենել տվյալները աղյուսակում",
       "list_data_copies": "Տեսնել տվյալների պատճենները",
       "list_pages": "Դիտել էջերը",
-      "change_page": "Ստեղծել կամ փոխել էջ"
+      "change_page": "Ստեղծել կամ փոխել էջ",
+      "find_things": "Գտնել ինչ-որ բան ըստ դրա հասցեի կամ անվան",
+      "delete_things": "Ջնջել իրեր",
+      "addresses_remove": "Հեռացնել հասցե"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -52193,9 +52247,9 @@
           "feature_request": "Պահանջված հատկություն",
           "feature_settled": "Ձեր հարցումը հատկության համար",
           "domain_failing": "Դոմենի հետ կապված խնդիր",
-          "domain_former": "Հին հասցեն դեռ օգտագործվում է",
           "setting_request": "Կարգավորում է պահանջվել",
-          "setting_settled": "Ձեր հարցումը կարգավորման համար"
+          "setting_settled": "Ձեր հարցումը կարգավորման համար",
+          "domain_former": "Հին հասցեն դեռ օգտագործվում է"
         },
         "apps": {
           "request": "Պահանջված հավելված կամ հմտություն",
@@ -54809,7 +54863,10 @@
       "copy_data": "მონაცემების ცხრილში კოპირება",
       "list_data_copies": "მონაცემთა ასლების ნახვა",
       "list_pages": "გვერდების ნახვა",
-      "change_page": "გვერდის შექმნა ან შეცვლა"
+      "change_page": "გვერდის შექმნა ან შეცვლა",
+      "find_things": "რამის პოვნა მისი მისამართით ან სახელით",
+      "delete_things": "ნივთების წაშლა",
+      "addresses_remove": "მისამართის წაშლა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -55228,9 +55285,9 @@
           "feature_request": "მოთხოვნილი ფუნქცია",
           "feature_settled": "თქვენი მოთხოვნა ფუნქციაზე",
           "domain_failing": "პრობლემა დომენთან",
-          "domain_former": "ძველი მისამართი ჯერ კიდევ გამოიყენება",
           "setting_request": "მოთხოვნილი პარამეტრი",
-          "setting_settled": "თქვენი მოთხოვნა პარამეტრზე"
+          "setting_settled": "თქვენი მოთხოვნა პარამეტრზე",
+          "domain_former": "ძველი მისამართი ჯერ კიდევ გამოიყენება"
         },
         "apps": {
           "request": "მოთხოვნილი აპი ან უნარი",
@@ -57844,7 +57901,10 @@
       "copy_data": "Verileri bir tabloya kopyala",
       "list_data_copies": "Veri kopyalarını gör",
       "list_pages": "Sayfalara bakın",
-      "change_page": "Bir sayfa oluşturun veya değiştirin"
+      "change_page": "Bir sayfa oluşturun veya değiştirin",
+      "find_things": "Bir şeyi adresinden veya adından bul",
+      "delete_things": "Şeyleri sil",
+      "addresses_remove": "Bir adresi kaldır"
     },
     "subjects": {
       "memory": "Bellek",
@@ -58263,9 +58323,9 @@
           "feature_request": "Özellik talebi",
           "feature_settled": "Özellik talebiniz",
           "domain_failing": "Alan adı sorunu",
-          "domain_former": "Eski adres hâlâ kullanılıyor",
           "setting_request": "Ayar istendi",
-          "setting_settled": "Ayar talebiniz"
+          "setting_settled": "Ayar talebiniz",
+          "domain_former": "Eski adres hâlâ kullanılıyor"
         },
         "apps": {
           "request": "Uygulama veya beceri talebi",
@@ -60879,7 +60939,10 @@
       "copy_data": "Копировать данные в таблицу",
       "list_data_copies": "Посмотреть копии данных",
       "list_pages": "Посмотреть страницы",
-      "change_page": "Создать или изменить страницу"
+      "change_page": "Создать или изменить страницу",
+      "find_things": "Найти что-либо по его адресу или названию",
+      "delete_things": "Удалить что-либо",
+      "addresses_remove": "Удалить адрес"
     },
     "subjects": {
       "memory": "Память",
@@ -61298,9 +61361,9 @@
           "feature_request": "Запрос функции",
           "feature_settled": "Ваш запрос функции",
           "domain_failing": "Проблема с доменом",
-          "domain_former": "Старый адрес всё ещё используется",
           "setting_request": "Запрошенная настройка",
-          "setting_settled": "Ваш запрос настройки"
+          "setting_settled": "Ваш запрос настройки",
+          "domain_former": "Старый адрес всё ещё используется"
         },
         "apps": {
           "request": "Запрос приложения или навыка",
@@ -63914,7 +63977,10 @@
       "copy_data": "Копіювати дані в таблицю",
       "list_data_copies": "Переглянути копії даних",
       "list_pages": "Переглянути сторінки",
-      "change_page": "Створити або змінити сторінку"
+      "change_page": "Створити або змінити сторінку",
+      "find_things": "Знайти щось за його адресою або назвою",
+      "delete_things": "Видалити речі",
+      "addresses_remove": "Видалити адресу"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -64333,9 +64399,9 @@
           "feature_request": "Запит функції",
           "feature_settled": "Ваш запит на функцію",
           "domain_failing": "Проблема з доменом",
-          "domain_former": "Стара адреса все ще використовується",
           "setting_request": "Запит налаштування",
-          "setting_settled": "Ваш запит налаштування"
+          "setting_settled": "Ваш запит налаштування",
+          "domain_former": "Стара адреса все ще використовується"
         },
         "apps": {
           "request": "Запит застосунку або навички",

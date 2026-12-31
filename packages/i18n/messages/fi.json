@@ -13413,7 +13413,10 @@
       "copy_data": "Kopioi tiedot taulukkoon",
       "list_data_copies": "Näytä tietokopiot",
       "list_pages": "Katso sivuja",
-      "change_page": "Tee tai muuta sivua"
+      "change_page": "Tee tai muuta sivua",
+      "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
+      "delete_things": "Poista asioita",
+      "addresses_remove": "Poista osoite"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -13594,7 +13597,10 @@
       "copy_data": "Kopioi yhdistetyn palvelun sisällön yhteen taulukoistasi taustalla.",
       "list_data_copies": "Lukee, missä yhdistettyjen palveluidesi kopiot ovat ja miksi jokin on juuttunut.",
       "list_pages": "Lukee sivujesi listan ja sen, mitä yksi niistä sisältää.",
-      "change_page": "Tekee sinulle sivun tai lisää, muuttaa ja poistaa sen sisältöä."
+      "change_page": "Tekee sinulle sivun tai lisää, muuttaa ja poistaa sen sisältöä.",
+      "find_things": "Kertoo, mitä Bragnanin osoitteen takana on, kun liität sen, tai löytää asian sen nimen perusteella.",
+      "delete_things": "Poistaa sen, mitä pyydät poistamaan: holvin kohteet, automaatiot, taulukot, sivut, taidot, tiedostot…",
+      "addresses_remove": "Poistaa yhden aliaksistasi tai väliaikaisista osoitteistasi."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -13757,8 +13763,8 @@
       "list_tables": "Lukee taulukoidesi ja tiloissasi jaettujen taulukoiden nimet, niiden rivimäärät ja yhden taulukon sarakkeet. Se ei muuta mitään.",
       "find_rows": "Etsii yhden taulukkosi rivejä ehdoilla, sanoilla ja järjestyksellä, tai laskee ne ja summaa niiden luvut. Se lukee taulukoitasi ja tiloissasi jaettuja, eikä muuta mitään.",
       "save_rows": "Lisää rivejä yhteen taulukkoosi tai muuttaa olemassa olevia: kaikki tai ei yhtään, jos yksi on virheellinen. Jo olemassa oleva rivi muutetaan sen sijaan, että se lisättäisiin uudelleen. Jokainen muutos jää rivin historiaan yhdessä sen tehneen pyynnön kanssa. Jaetussa tilassa muut näkevät sen. Salasana tai avain hylätään.",
-      "delete_rows": "Poistaa taulukon rivejä pysyvästi niiden historian kanssa: niitä ei voi palauttaa. Näet rivien nimet ensin. Sarakkeet ja itse taulukon poistat vain sinä, niiden näytöllä.",
-      "change_table": "Luo uuden taulukon sarakkeilla, jotka sopivat seuraamaasi, tai muuttaa olemassa olevaa: sen nimeä, sarakkeita, niiden valintoja. Se ei koskaan tyhjennä solua eikä koskaan poista saraketta tai taulukkoa: teet sen itse niiden näytöllä.",
+      "delete_rows": "Poistaa taulukon rivit pysyvästi historioineen: niitä ei voi palauttaa. Näet rivien nimet ensin. Taulukko ja sen sarakkeet säilyvät.",
+      "change_table": "Luo uuden taulukon sarakkeilla, jotka sopivat siihen, mitä seuraat, tai muuttaa taulukkoa: sen nimeä, sarakkeita ja niiden valintoja. Se ei koskaan tyhjennä solua. Sarakkeen tai taulukon poistaminen on eri toiminto, joka kysyy sinulta joka kerta.",
       "my_browser_read": "Listaa välilehdet, jotka näyttävät sallimasi sivuston, avaa tällaisen sivuston sivun uudessa välilehdessä ja lukee sen tekstin. Se on oma selaimesi: sivusto tuntee sinut kuten vieraillessasi siellä. Vain sivustot, jotka valitsit Bragnan-laajennuksessa; se ei näe muita välilehtiäsi, historiaasi tai evästeitäsi. Se kysyy sinua valintasi mukaan jokaisella sivustolla, siellä tai Bragnanissa, ja kyllä-vastauksesi on voimassa kyseiselle pyynnölle, enintään {$computerLookMinutes} minuuttia. Se ei koskaan lue salasana-, koodi- tai pankkikorttikenttään kirjoitettua.",
       "my_browser_act": "Painaa painiketta, täyttää kentän, valitsee listasta, vierittää tai palaa takaisin omassa selaimessasi olevalla sivulla, yksi asia kerrallaan, ja lukee sivun jokaisen jälkeen. Vain sivustoilla, joilla olet sen sallinut Bragnan-laajennuksessa. Se kysyy aina: kyllä-vastauksesi selaimessa tai Bragnanissa on voimassa kyseiselle pyynnölle ja sivustolle, enintään {$computerLookMinutes} minuuttia, ja kattaa kaiken, mitä se tekee siellä sen puolesta. Mitä voit tehdä sillä sivustolla, se voi tehdä myös: lähettää, ostaa tai poistaa. Sivun ympärillä oleva kehys kertoo, kun se toimii, ja siinä on painike sen pysäyttämiseksi. Se ei koskaan täytä salasana-, koodi- tai pankkikorttikenttää, eikä koskaan lähetä lomaketta, joka sisältää sellaisen: sinä teet sen osan.",
       "my_phone": "Kysyy Bragnan-sovellukselta puhelimessasi yhtä asiaa: missä se on, valitsemaasi yhteystietoa, mitä sen kalenterit sisältävät enintään {$phoneDays} päivältä, tai tapahtumaa lisättäväksi. Sovellus kertoo miksi, näyttää mitä lähetettäisiin, ja lähettää sen vasta kun painat painiketta: mitään ei anneta itsestään, ja se toimii vain kun käytät sovellusta. Jos tarkkaa sijaintia ei kysytä, se pyöristetään noin kilometrin tarkkuuteen. Kysymys odottaa päivän, minkä jälkeen pyyntö jatkuu ilman sitä.",
@@ -13775,7 +13781,10 @@
       "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
-      "change_page": "Luo sivun, antaa sille toisen nimen, symbolin tai värin sekä lisää, muuttaa tai poistaa sen widgettejä, kun pyydät. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on mennyttä pysyvästi. Se ei koskaan poista sivua: teet sen itse sivujesi näytöllä. Se ei voi näyttää siellä mitään, mitä et voisi itse avata."
+      "change_page": "Luo sivun, antaa sille toisen nimen, symbolin tai värin ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on mennyttä pysyvästi. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
+      "find_things": "Liitä jonkin Bragnanissa olevan asian osoite tai anna sen nimi: holvin kohde, tiedosto, tehtävä, taulukko, sivu, automaatio, taito, sovellus. Bragnan selvittää, minkälainen asia se on, sen nimen, muutamia tietoja kuten tilan tai koon, ja mikä sitä käyttää. Se ei koskaan lue holvin kohteen salasanaa tai avainta, ja se näkee vain sen, mitä voit itse avata. Se ei muuta mitään.",
+      "delete_things": "Poistaa sen, mitä pyydät, yhden tai useita kerralla: holvin kohteet, automaatiot, taulukot tai niiden sarakkeet, sivut, ihmiset, taidot, paketit ja sovellukset, pysyvästi. Tiedostot ja kansiot menevät roskakoriin, josta voit palauttaa ne. Näet ensin jokaisen asian nimen ja mikä sitä käyttää, ja vastaat joka kerta; holvin kohteen kohdalla mikään asetus ei vastaa puolestasi. Jos jotain niistä ei voi poistaa, mitään ei poisteta. Sovelluksen säilyttämä sisältö jää, siltä varalta että asennat sen uudelleen. Salasananhallinnastasi peräisin olevaa kohdetta tai jonkun sinulle jakamaa kohdetta ei koskaan poisteta.",
+      "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet."
     }
   },
   "notFound": {
