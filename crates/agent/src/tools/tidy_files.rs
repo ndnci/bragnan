@@ -90,7 +90,7 @@ pub struct LookInFolder;
 /// The spaces the person is in besides the one that is looked at.
 async fn other_spaces(tx: &mut Tx, here: Uuid) -> Result<Vec<(Uuid, String, String)>, Error> {
     sqlx::query_as(
-        "SELECT id, name, kind FROM workspaces WHERE id = ANY (app_workspaces()) AND id <> $1
+        "SELECT id, name, kind::text FROM workspaces WHERE id = ANY (app_workspaces()) AND id <> $1
          ORDER BY kind <> 'personal', lower(name)",
     )
     .bind(here)
