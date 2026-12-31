@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEditMessage, useIsEdited } from "@/lib/versions";
 import { FirstNote } from "./FirstNote";
 import { HandedBy } from "./HandedBy";
+import { Marks } from "./Marks";
 import { MessageTools, useMessageMenu, type Again } from "./MessageMenu";
 import { MessageVersions } from "./MessageVersions";
 
@@ -15,6 +16,7 @@ export function Asked({
   busy,
   handedBy = null,
   again,
+  marks = true,
 }: {
   runId: string;
   question: string;
@@ -23,6 +25,8 @@ export function Asked({
   /** The request that wrote these words instead of the person. */
   handedBy?: OtherRequest | null;
   again?: Again;
+  /** What the request works with is read and shown: not for one that is far from the screen. */
+  marks?: boolean;
 }) {
   const t = useTranslations("run");
   const { press, ...menu } = useMessageMenu();
@@ -31,6 +35,7 @@ export function Asked({
   return (
     <>
       <HandedBy by={handedBy} />
+      {marks && <Marks runId={runId} />}
       <div className="asked" data-edited={edited || undefined}>
         <span className="asked-side">
           <MessageTools

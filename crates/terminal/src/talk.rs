@@ -29,6 +29,8 @@ pub struct With {
     pub urgent: bool,
     /// The next answer is gone over before it is given.
     pub check: bool,
+    /// A quick answer to the next message, with less checked.
+    pub fast: bool,
     /// What the assistant does in the conversation is accepted beforehand; `None`: as it is.
     pub accept: Option<bool>,
     /// The next message is a goal: other turns follow by themselves until it is reached.
@@ -197,7 +199,8 @@ pub async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check, "goal": with.goal,
+        "thinking": with.think.map(Think::said), "urgent": with.urgent, "check": with.check, "fast": with.fast,
+        "goal": with.goal,
         "accept_all": with.accept,
         "conversation_id": conversation, "private": with.private.map(Private::said),
         "introduction": with.introduction, "edits": with.edits, "usual": !with.plain,
@@ -529,6 +532,7 @@ const HELP: &str = "\
 /urgent         the next message cannot wait: your other requests stop, and go on by themselves after it
 /accept [off]   in this conversation, your assistant stops asking before it acts, but for a few things such as paying
 /check          the next answer is checked against what you asked, and corrected, before you get it
+/fast [off]     a quick answer, with less checked: for the request at work, or else for the next message
 /goal           the next message is a goal: your assistant goes on by itself, turn after turn, until it is reached
 /plain          the next message goes without what you usually give your requests (bragnan settings)
 /budget <amount> [minutes]  the most the next request may spend, and how long it may work
@@ -733,6 +737,24 @@ impl Chat {
                 self.with.check = true;
                 said("The next answer is checked before you get it. It takes longer and costs more.");
             }
+            "fast" => {
+                let on = match rest {
+                    "" => true,
+                    "off" => false,
+                    _ => bail!("say /fast or /fast off"),
+                };
+                let working = match self.last.as_deref() {
+                    Some(id) => things::fast(client, id, on).await?,
+                    None => false,
+                };
+                self.with.fast = on && !working;
+                said(match (on, working) {
+                    (true, true) => "It answers as soon as it can, with what it has found.",
+                    (true, false) => "The next message gets a quick answer, with less checked.",
+                    (false, true) => "It takes the time it needs.",
+                    (false, false) => "The next message takes the time it needs.",
+                });
+            }
             "goal" => {
                 self.with.goal = true;
                 said(
@@ -794,7 +816,7 @@ impl Chat {
         (self.with.new, self.with.deep, self.with.introduction) = (false, false, false);
         self.with.plain = false;
         (self.with.think, self.with.urgent) = (None, false);
-        (self.with.check, self.with.goal) = (false, false);
+        (self.with.check, self.with.goal, self.with.fast) = (false, false, false);
         // Its conversation keeps it.
         self.with.accept = None;
         (self.with.budget, self.with.minutes) = (None, None);

@@ -3813,6 +3813,7 @@
     "thinking": "Düşünmə",
     "research": "Dərin araşdırma",
     "check": "Cavab verməzdən əvvəl yoxlayın",
+    "fast": "Sürətli rejim",
     "accept": "Hər şeyi qəbul et",
     "limits": "Büdcə və vaxt",
     "noLimits": "Öz limitləri yoxdur: instansın limitləri tətbiq olunur.",
@@ -15293,6 +15294,12 @@
         "value_on": "Açıq: serverin administratorları birini aça bilər",
         "value_off": "Bağlı: heç kim aça bilməz"
       },
+      "feature_fast": {
+        "name": "Sürətli rejim",
+        "about": "İnsanlar sorğu üçün sürətli cavab seçə bilər: daha az axtarış və daha az yoxlama ilə. Sorğu uzun müddət işləyəndə Bragnan tapdıqları ilə dərhal cavab verməyi təklif edir.",
+        "value_on": "Aktiv: insanlar sorğu üçün bunu seçir",
+        "value_off": "Deaktiv: bunu seçmək mümkün deyil"
+      },
       "feature_accept_all": {
         "name": "Hər şeyi qəbul et",
         "about": "İnsanlar bir söhbətdə sualları dayandıra bilər: köməkçi bundan sonra onlardan soruşmadan hərəkət edir. Yenə də ödəniş etməzdən, seyfin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur.",
@@ -15692,7 +15699,7 @@
     },
     "quick": {
       "name": "Sürətli",
-      "chip": "Sürətli cavab",
+      "chip": "Az düşünmə",
       "about": "Az düşünərək və ya heç düşünmədən cavab verir. Daha sürətli və daha ucuz; çətin sualda daha az əmin."
     },
     "deep": {
@@ -17193,7 +17200,8 @@
     },
     "slow": {
       "look": "Serverin üzərində işlədiyi işlərin siyahısını, istifadə olunan yaddaş və prosessorlarla birlikdə açır.",
-      "tell": "Administratorlara sizin adınızla bir sorğunun uzun çəkdiyi bildirilir. Onlar nə soruşduğunuzu görmürlər."
+      "tell": "Administratorlara sizin adınızla bir sorğunun uzun çəkdiyi bildirilir. Onlar nə soruşduğunuzu görmürlər.",
+      "fast": "İndiyə qədər tapılan heç nə itmir. Bragnan davam edən addımı bitirir, sonra cavabını yazır; bu cavab, onu tamamlamağa imkan versəniz əldə ediləcək cavabdan daha az tamdır."
     },
     "siteWay": "Bragnanın internetdə oxuduqları, bir sayt onu rədd etdikdə bu digər bağlantı ilə çıxa bilər. Bunu Mənim Bragnan, Çıxış yolları bölməsində dəyişə bilərsiniz.",
     "goOn": "Bragnana işin bitdiyini bildirir, beləliklə sorğunuzu yenidən götürür.",
@@ -18093,5 +18101,22 @@
       "stopped": "Bu serverin meneceri dayandı və ya yeniləndi və terminalı bağladı."
     },
     "again": "Başqa terminal aç"
+  },
+  "fast": {
+    "title": "Sürətli rejim",
+    "hint": "Təxminən {$fastMinutes} dəqiqə ərzində cavab: daha az axtarış və daha az yoxlama.",
+    "now": "Bragnan bacardığı qədər tez, indiyə qədər tapdıqları ilə cavab verir.",
+    "about": "Bragnan daha az axtarış edir, daha az yoxlayır və təxminən {$fastMinutes} dəqiqə ərzində cavab verir. Nəyi yoxlamadığını bildirir.",
+    "remove": "Lazım olan vaxtı ver",
+    "offAbout": "Bragnan sorğunun tələb etdiyi qədər axtarır və yoxlayır.",
+    "late": {
+      "said": "Bragnan bunun üzərində {minutes, plural, one {# dəqiqə} other {# dəqiqə}} işləyir. Sürətli rejimdə o, indi tapdıqları ilə cavab verir və nəyi yoxlamadığını bildirir.",
+      "do": "Sürətli rejimdə cavab ver"
+    }
+  },
+  "marks": {
+    "label": "Bu sorğu nə ilə işləyir",
+    "byBragnan": "Dərin araşdırma, Bragnan tərəfindən aktivləşdirilib",
+    "reason": "Bragnan bunu bu səbəbdən aktivləşdirdi: {reason}"
   }
 }

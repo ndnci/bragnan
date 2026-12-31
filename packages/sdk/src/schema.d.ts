@@ -16382,6 +16382,12 @@ export interface components {
              */
             edits?: string | null;
             /**
+             * @description The person wants a quick answer (ADR-0286): no deep research, no helper, no check of the answer, a few searches at most. After a
+             *     few minutes it answers with what it has, and says what it did not check; it never waits at a limit of the instance. Without effect
+             *     with `research` or `goal`. Refused with `feature_off` (field `fast`) when an administrator turned it off.
+             */
+            fast?: boolean;
+            /**
              * @description The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
              *     reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
              *     `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
@@ -18794,6 +18800,12 @@ export interface components {
              *     its own.
              */
             budget_micros?: number | null;
+            /**
+             * @description A quick answer from now on (ADR-0286), or not any more. Turned on, a deep research ends, a request that waits at a limit of the
+             *     instance goes on, and one that worked long enough answers at once with what it has. Refused with `feature_off` (field `fast`)
+             *     when an administrator turned it off.
+             */
+            fast?: boolean | null;
             /** @description The limits of the instance once more (steps, actions, tokens, helpers, time). */
             more?: boolean;
             /** @description Deep research on, or off (the assistant then does not turn it on again). */
@@ -21779,6 +21791,8 @@ export interface components {
             usual_budget_micros: number;
             /** @description It checks its answer before it gives it. */
             usual_check: boolean;
+            /** @description It gives a quick answer (ADR-0286). */
+            usual_fast: boolean;
             /**
              * Format: int32
              * @description How long it may work, in minutes; 0: no limit of its own.
@@ -23162,11 +23176,15 @@ export interface components {
             created_at: string;
             error_code?: string | null;
             error_message?: string | null;
+            /** @description The person wants a quick answer (ADR-0286). */
+            fast: boolean;
             /** @description What came with what was asked, as it is shown there: files that were deleted since are told as such. */
             files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
             gives_way_to?: components["schemas"]["OtherRequestDto"] | null;
+            /** @description The person gave a goal with it (ADR-0193): this request is its first turn. */
+            goal: boolean;
             handed_by?: components["schemas"]["OtherRequestDto"] | null;
             /** Format: uuid */
             id: string;
@@ -25988,6 +26006,8 @@ export interface components {
             usual_budget_micros?: number | null;
             /** @description It checks its answer before it gives it. */
             usual_check?: boolean | null;
+            /** @description It gives a quick answer (ADR-0286). */
+            usual_fast?: boolean | null;
             /**
              * Format: int32
              * @description How long it may work, in minutes; 0: no limit of its own.

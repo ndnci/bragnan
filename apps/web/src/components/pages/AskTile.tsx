@@ -11,6 +11,7 @@ import { NO_OPTIONS } from "@bragnan/client/requestLimits";
 import { Projection } from "@bragnan/presence/projection";
 import { can } from "@/lib/access";
 import { useAccepting } from "@/lib/accepting";
+import { useHurrying } from "@/lib/hurrying";
 import { requestQuery, useAgentReady, useCancelRun, useMe, useSteerRun } from "@/lib/api";
 import { useTopic } from "@/lib/board";
 import { useLaunchAgain } from "@/lib/launchAgain";
@@ -102,6 +103,7 @@ export function AskTile({ id }: { id: string }) {
   const [usual] = useUsual();
   const ask: Ask = (text, given) => void send(text, [], false, { ...usual, ...given });
   const accepting = useAccepting(run);
+  const hurrying = useHurrying(run?.id ?? null, running);
   const allowed = can(role, "ask");
   const lends = can(role, "models");
   // Who may connect no model at all is told to ask for one.
@@ -192,6 +194,7 @@ export function AskTile({ id }: { id: string }) {
         unavailable={allowed ? undefined : tc("roleOff")}
         onTopic={run !== null}
         accepting={accepting}
+        hurrying={hurrying}
         busy={(run !== null && running) || sending || uploading !== null}
         awaited={run !== null && awaits === run.id}
         onSend={(text, files, newTopic, options, edits) =>

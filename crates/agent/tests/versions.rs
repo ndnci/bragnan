@@ -182,15 +182,19 @@ async fn a_message_asked_anew_is_there_once_with_two_answers() {
         ..Default::default()
     };
     let first = start(&db, alice, input).await.unwrap();
-    let refused = runs::ask_anew(&db, alice, first.id, None, None)
+    let refused = runs::ask_anew(&db, alice, first.id, None, None, true)
         .await
         .unwrap_err();
     assert_eq!(refused.kind, ErrorKind::Conflict, "it is not over");
     let first = over(&db, alice, first).await;
-    let refused = runs::ask_anew(&db, bob, first.id, None, None).await.unwrap_err();
+    let refused = runs::ask_anew(&db, bob, first.id, None, None, true)
+        .await
+        .unwrap_err();
     assert_eq!(refused.kind, ErrorKind::NotFound, "it is not theirs");
 
-    let anew = runs::ask_anew(&db, alice, first.id, None, None).await.unwrap();
+    let anew = runs::ask_anew(&db, alice, first.id, None, None, true)
+        .await
+        .unwrap();
     assert_ne!(anew.id, first.id);
     assert_eq!(anew.conversation_id, first.conversation_id);
     // It has what the person gave the first one.

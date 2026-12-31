@@ -699,7 +699,7 @@ export class DemoApi {
     const recorded = this.runs.find((r) => r.request.trim().toLowerCase() === asked.toLowerCase());
     if (recorded) {
       const created = parse(recorded.created) as { run?: Item; message?: Item };
-      if (created.run) created.run = this.accepting(created.run, input);
+      if (created.run) created.run = this.given(created.run, input);
       // The message as it was sent, which may be the recorded one in another language.
       if (created.message) created.message.content = text;
       if (created.run?.id) this.streams.set(String(created.run.id), recorded.events);
@@ -711,19 +711,30 @@ export class DemoApi {
     }
 
     const created = this.answered(text, this.options.unknownReply());
-    created.run = this.accepting(created.run, input);
+    created.run = this.given(created.run, input);
     this.keep({ ...created.run, question: text });
     this.ask(created.run, text, this.streams.get(String(created.run.id)) ?? "", input);
     return json(201, created);
   }
 
-  /** Whether everything is accepted in its conversation: as it was sent, or as it was left before (ADR-0283). */
-  private accepting(run: Item, input: unknown): Item {
+  /** What it was sent with (ADR-0286), and whether everything is accepted in its conversation: as it was sent, or as it
+   *  was left before (ADR-0283). */
+  private given(run: Item, input: unknown): Item {
     const sent = isItem(input) ? input : {};
     const before = this.lastRun ? this.state.object(`${RUNS}/${this.lastRun}`) : null;
     const goesOn = typeof sent.conversation_id === "string" && before?.accept_all === true;
     this.lastRun = String(run.id);
-    return { ...run, accept_all: typeof sent.accept_all === "boolean" ? sent.accept_all : goesOn };
+    return {
+      ...run,
+      urgent: sent.urgent === true,
+      goal: sent.goal === true,
+      check: sent.check === true,
+      fast: sent.fast === true,
+      research: sent.research === true ? "person" : (run.research ?? null),
+      thinking:
+        sent.thinking === "quick" || sent.thinking === "deep" ? sent.thinking : (run.thinking ?? null),
+      accept_all: typeof sent.accept_all === "boolean" ? sent.accept_all : goesOn,
+    };
   }
 
   /** The same message again: what was answered the first time, as another version of it. */

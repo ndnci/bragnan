@@ -573,7 +573,8 @@ async fn retry(db: &Db, link: &Link) -> Result<Done, Error> {
     };
     // What failed or was stopped goes on; what was answered is answered once more.
     let launched = if status == RunStatus::Succeeded.as_str() {
-        runs::ask_anew(db, link.scope(), id, None, None).await
+        // No goal is given from a chat app.
+        runs::ask_anew(db, link.scope(), id, None, None, false).await
     } else {
         runs::retry(db, link.scope(), id, None, None).await
     };

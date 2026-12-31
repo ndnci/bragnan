@@ -347,5 +347,6 @@
     "file": "crates/automations/src/lib.rs",
     "find": "MAX_RUNS_PER_HOUR: i64 = "
   },
-  "tableRows": { "value": 50000, "file": "crates/tables/src/lib.rs", "find": "MAX_ROWS: i64 = " }
+  "tableRows": { "value": 50000, "file": "crates/tables/src/lib.rs", "find": "MAX_ROWS: i64 = " },
+  "fastMinutes": { "value": 3, "file": "crates/core/src/config.rs", "find": "FAST_MINUTES: u32 = " }
 }

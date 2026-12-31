@@ -48,6 +48,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/model <name>` | choose the model of the next messages |
 | `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |
+| `/fast`, `/fast off` | [fast mode](fast-mode.md) for the next message, or for the request at work |
 | `/goal` | the next message is a [goal](goals.md): Bragnan goes on by itself, turn after turn, until it is reached |
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
 | `/check` | the answer to the next message is [checked](answers.md#check-before-answering) against what you asked before you get it |
@@ -97,6 +98,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 |---|---|
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (launches one again: where it stopped, or from the beginning with `--anew`), `cancel` |
 | `bragnan requests accept <id>` | in its conversation, your assistant [stops asking before it acts](accept-everything.md), and what waits goes on; `--off` takes it back |
+| `bragnan requests fast <id>` | it answers now with what it has found, in [fast mode](fast-mode.md); `--off` gives it its time back |
 | `bragnan requests urgent <id>` | this one goes first; the others go on by themselves after it, or at once with `--off` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |

@@ -13,6 +13,7 @@ your language or with the word of the command.
 | `/private` | a [private](private-requests.md) conversation, with what Bragnan knows of you |
 | `/private blank` | a private conversation, without anything about you |
 | `/deep` | a [deep research](deep-research.md) |
+| `/fast`, `/fast off` | [fast mode](fast-mode.md): an answer in a few minutes, with less searched and checked, also for the request at work; or take the time it needs |
 | `/goal` | your message is a [goal](goals.md): Bragnan goes on by itself until it is reached |
 | `/think deep`, `/think quick` | think longer about the answer, or answer at once |
 | `/check` | [check the answer](answers.md#check-before-answering) before you get it |
@@ -27,7 +28,7 @@ your language or with the word of the command.
 | `/stop` | stop the request on screen |
 | `/help` | the whole list |
 
-Each does the same as its button, and shows the same mark above your message, with a cross to take it away. One that you cannot
+Each does the same as its button, and shows the same label in the message box, with a cross to take it away. One that you cannot
 use now says why.
 
 A slash anywhere else, or before a word that is not a command, is part of your message: `/etc/hosts` is sent as it is.
