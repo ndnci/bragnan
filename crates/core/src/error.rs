@@ -67,6 +67,8 @@ pub struct Error {
     pub fields: Vec<FieldError>,
     /// What is full, when that is why (ADR-0142).
     pub blocked: Option<Box<crate::blocks::Blocked>>,
+    /// How long to wait before the next try, when that is known.
+    pub retry_after: Option<std::time::Duration>,
     pub source: Option<Box<dyn std::error::Error + Send + Sync>>,
 }
 
@@ -79,6 +81,7 @@ impl Error {
             message: message.into(),
             fields: Vec::new(),
             blocked: None,
+            retry_after: None,
             source: None,
         }
     }
@@ -95,12 +98,20 @@ impl Error {
         self
     }
 
+    /// Too many tries: the next one is accepted after `wait`.
+    pub fn wait(wait: std::time::Duration) -> Self {
+        let mut e = Self::new(ErrorKind::RateLimited, "Too many attempts. Try again later.");
+        e.retry_after = Some(wait);
+        e
+    }
+
     pub fn validation(fields: Vec<FieldError>) -> Self {
         Self {
             kind: ErrorKind::Validation,
             message: "One or more fields are invalid.".into(),
             fields,
             blocked: None,
+            retry_after: None,
             source: None,
         }
     }

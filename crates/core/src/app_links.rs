@@ -136,6 +136,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("directory", "/admin/directory"),
     ("autonomy", "/admin/autonomy"),
     ("instance", "/admin/instance"),
+    ("signInProtection", "/admin/sign-in-protection"),
     ("signOn", "/admin/sign-on"),
     ("audit", "/admin/audit"),
     ("providers", "/admin/providers"),

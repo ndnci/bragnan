@@ -55,6 +55,7 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
   budgets: { section: "limits", when: ["warning"] },
   email: { section: "outgoing", when: ["off"] },
   single_sign_on: { section: "signOn", when: ["off"] },
+  robot_check: { section: "signInProtection", when: ["warning", "off"] },
   updates: { section: "updates", when: ["warning", "unknown"] },
   voice: { section: "voices", when: ["warning"] },
   local_models: { section: "localModels", when: ["warning"] },

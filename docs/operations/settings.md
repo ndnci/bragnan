@@ -10,6 +10,7 @@ restarted. A few settings stay on the server, in its environment. Design:
 |---|---|
 | **Connected services** (`/admin/services`) | [Google, Microsoft](oauth.md) and [Dropbox](drives.md#dropbox), so that people connect their email, calendars and drives by signing in; [where the assistant searches the web and scientific papers](web-search.md); [what trains small models](training.md); [the tool that follows what the requests do](traces.md) |
 | **Single sign-on** (`/admin/sign-on`) | The [identity provider](single-sign-on.md) people sign in to Bragnan with |
+| **Sign-in security** (`/admin/sign-in-protection`) | How many wrong passwords are accepted before a wait, and the [check against robots](sign-in-security.md) of the sign-in page |
 | **Chat apps and phones** (`/admin/chat-apps`) | The [Telegram bot and the WhatsApp number](chat-apps.md), and [notifications on phones](mobile.md#notifications-on-phones) |
 | **Limits and retention** (`/admin/retention`) | The largest file, the space per person, the trash, how long a sign-in or a paired device lasts, the details of model calls, requests per minute, the contact given to push services |
 | **Network and trust** (`/admin/network`) | The servers of your network Bragnan may reach, app catalogs and trusted publishers |
@@ -62,6 +63,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Microsoft | `BRAGNAN_OAUTH_MICROSOFT_CLIENT_ID`, `BRAGNAN_OAUTH_MICROSOFT_CLIENT_SECRET_FILE`, `BRAGNAN_OAUTH_MICROSOFT_TENANT` |
 | Dropbox | `BRAGNAN_OAUTH_DROPBOX_CLIENT_ID`, `BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE` |
 | Single sign-on | `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`, `BRAGNAN_OIDC_NAME`, `BRAGNAN_OIDC_SCOPES`, `BRAGNAN_OIDC_GROUPS_CLAIM`, `BRAGNAN_OIDC_LINK_BY_EMAIL`, `BRAGNAN_OIDC_CREATE_ACCOUNTS` |
+| Wrong passwords | `BRAGNAN_SIGN_IN_TRIES`, `BRAGNAN_SIGN_IN_WAIT_MINUTES` |
+| Check against robots | `BRAGNAN_ROBOT_CHECK` (`off`, `own`, `turnstile`, `hcaptcha`, `recaptcha` or `friendly_captcha`), `BRAGNAN_ROBOT_CHECK_WHEN` (`after_failures` or `always`), `BRAGNAN_ROBOT_CHECK_SITE_KEY`, `BRAGNAN_ROBOT_CHECK_SECRET_FILE` |
 | [SAML provider](company-directory.md#saml) | `BRAGNAN_SAML_METADATA_URL`, `BRAGNAN_SAML_METADATA_FILE`, `BRAGNAN_SAML_NAME`, `BRAGNAN_SAML_LINK_BY_EMAIL`, `BRAGNAN_SAML_CREATE_ACCOUNTS` |
 | [LDAP directory](company-directory.md#ldap) | `BRAGNAN_LDAP_URL`, `BRAGNAN_LDAP_ENCRYPTION`, `BRAGNAN_LDAP_BASE_DN`, `BRAGNAN_LDAP_BIND_DN`, `BRAGNAN_LDAP_BIND_PASSWORD_FILE`, `BRAGNAN_LDAP_FILTER`, `BRAGNAN_LDAP_CA_CERTIFICATE_FILE`, `BRAGNAN_LDAP_NAME`, `BRAGNAN_LDAP_LINK_BY_EMAIL`, `BRAGNAN_LDAP_CREATE_ACCOUNTS` |
 | Telegram | `BRAGNAN_TELEGRAM_BOT_TOKEN_FILE`, `BRAGNAN_TELEGRAM_WEBHOOK_SECRET_FILE`, `BRAGNAN_TELEGRAM_TOPICS` |

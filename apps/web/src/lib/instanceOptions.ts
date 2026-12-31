@@ -14,6 +14,7 @@ export const OPTION_CARDS = {
     "traces",
   ],
   signOn: ["oidc", "saml", "ldap"],
+  signInProtection: ["sign_in_tries", "robot_check"],
   chatApps: [
     "telegram",
     "whatsapp",

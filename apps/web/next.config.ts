@@ -73,7 +73,8 @@ const config: NextConfig = {
   async headers() {
     // The API sets its own headers (framing of file previews and app interfaces included).
     return [
-      { source: "/((?!api/).*)", headers: securityHeaders },
+      // So does the check against robots, which the sign-in page frames (src/proxy.ts).
+      { source: "/((?!api/|robot-check$).*)", headers: securityHeaders },
       // What listens for the phrase (packages/wake): the engine and its model, whose version names their folder…
       {
         source: "/wake/:path*",

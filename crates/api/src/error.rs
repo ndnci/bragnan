@@ -24,6 +24,9 @@ pub struct Problem {
     /// What is full, when that is why it was refused, and what the app proposes (ADR-0142).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub blocked: Option<BlockedDto>,
+    /// Seconds before the next try is accepted, when that is known (also in `Retry-After`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub retry_after: Option<u64>,
 }
 
 /// Something that is full, or that waits for a place.
@@ -78,12 +81,15 @@ impl IntoResponse for ApiError {
         } else if let Some(src) = &e.source {
             tracing::debug!(code = e.kind.code(), source = %src, "request rejected");
         }
+        // Rounded up: a try sent at the second that is said is accepted.
+        let retry_after = e.retry_after.map(|d| d.as_secs() + 1);
         let body = Problem {
             kind: format!("https://bragnan.dev/problems/{}", e.kind.code()),
             title: e.message,
             status: status.as_u16(),
             code: e.kind.code().to_owned(),
             blocked: e.blocked.map(|b| (*b).into()),
+            retry_after,
             fields: e
                 .fields
                 .into_iter()
@@ -98,6 +104,10 @@ impl IntoResponse for ApiError {
             header::CONTENT_TYPE,
             HeaderValue::from_static("application/problem+json"),
         );
+        if let Some(secs) = retry_after {
+            res.headers_mut()
+                .insert(header::RETRY_AFTER, HeaderValue::from(secs));
+        }
         res
     }
 }

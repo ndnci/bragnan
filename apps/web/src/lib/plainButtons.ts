@@ -282,6 +282,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Open my APIs",
   "Open my models",
   "Open on GitHub",
+  "Open Members",
   "Open OpenRouter",
   "Open Server",
   "Open Server / Set up the domain",

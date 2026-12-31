@@ -3181,6 +3181,35 @@ export function useSaveInstanceSetting() {
   });
 }
 
+const signInProtectionKey = ["sign-in-protection"] as const;
+
+/** Who waits before signing in again, and what was refused (ADR-0278). It is in the memory of the server: nothing tells of it. */
+export function useSignInProtection() {
+  return useQuery({
+    queryKey: signInProtectionKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/sign-in-protection")),
+    refetchInterval: LIVE_REREAD_MS,
+  });
+}
+
+export function useLetSignIn() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/admin/sign-in-protection/held/{id}", { params: { path: { id } } })),
+    // Also when it was no longer waiting.
+    onSettled: () => qc.invalidateQueries({ queryKey: signInProtectionKey }),
+  });
+}
+
+/** Tries the check against robots with what is typed, and saves nothing. */
+export function useTryRobotCheck() {
+  return useMutation({
+    mutationFn: (body: Schemas["RobotCheckTry"]) =>
+      unwrap(api.POST("/api/v1/admin/sign-in-protection/try", { body })),
+  });
+}
+
 /** Starts linking the Signal service to a phone: the address of the code to scan (ADR-0104). */
 export function useStartSignalLink() {
   return useMutation({

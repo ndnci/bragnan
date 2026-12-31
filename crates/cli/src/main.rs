@@ -170,6 +170,8 @@ enum AdminAction {
         #[arg(long)]
         email: String,
     },
+    /// Turn the check against robots of the sign-in off, when nobody can pass it any more
+    RobotCheckOff,
     /// Give an account one of the roles that come with Bragnan, for an instance whose owners cannot
     /// sign in any more
     GiveRole {
@@ -748,6 +750,12 @@ async fn main() -> anyhow::Result<()> {
             } else {
                 println!("Two-step sign-in was not on for {email}; nothing changed.");
             }
+        }
+        Command::Admin {
+            action: AdminAction::RobotCheckOff,
+        } => {
+            let (cfg, db) = connect().await?;
+            println!("{}", admin::robot_check_off(&cfg, &db).await?);
         }
         Command::Admin {
             action: AdminAction::GiveRole { email, role },

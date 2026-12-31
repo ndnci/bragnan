@@ -18,6 +18,7 @@ path = "src/main.rs"
 bragnan-apis.workspace = true
 bragnan-apps.workspace = true
 bragnan-backups.workspace = true
+aws-lc-rs.workspace = true
 url.workspace = true
 semver.workspace = true
 sysinfo.workspace = true
@@ -107,7 +108,6 @@ bragnan-drives = { workspace = true, features = ["testing"] }
 reqwest.workspace = true
 wat.workspace = true
 http-body-util = "0.1"
-aws-lc-rs.workspace = true
 ciborium.workspace = true
 zip.workspace = true
 image.workspace = true

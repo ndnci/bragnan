@@ -392,6 +392,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "deletePurchaseRule",
             "unshareVaultItem",
             "removeAutomationSignIn",
+            "letSignIn",
             "deleteWayOut",
         ],
     ),
