@@ -61,3 +61,33 @@ export function whoSaid(pieces, turns) {
   for (const s of said) s.text = s.text.replace(/\s+/g, " ").trim();
   return said;
 }
+
+/** The characters of a piece of text whose voice is looked for: a few words. */
+export const PIECE = 40;
+/** A silence this long ends a piece, in seconds. */
+const SILENCE = 1;
+
+/**
+ * The words of a model that gives the moment of each of its tokens, a few at a time, never cut in the middle of one.
+ * @param {string[]} tokens a word begins with a space, or with the mark some models write instead
+ * @param {number[]} timestamps when each begins, in seconds
+ * @param {number} length of the sound
+ * @returns {{ start: number, end: number, text: string }[]}
+ */
+export function segmentsOf(tokens, timestamps, length) {
+  /** @type {{ start: number, end: number, text: string }[]} */
+  const found = [];
+  tokens.forEach((token, i) => {
+    const text = token.replaceAll("\u2581", " ");
+    const at = Number(timestamps[i]) || 0;
+    const last = found.at(-1);
+    const word = text.startsWith(" ");
+    if (last && !(word && (last.text.length >= PIECE || at - last.end > SILENCE))) {
+      last.text += text;
+      last.end = at;
+    } else found.push({ start: at, end: at, text });
+  });
+  // The last word of a piece lasts until the next begins, or for a moment.
+  found.forEach((s, i) => (s.end = Math.min(found[i + 1]?.start ?? length, s.end + SILENCE / 2)));
+  return found;
+}

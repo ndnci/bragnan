@@ -8,7 +8,6 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
@@ -103,7 +102,7 @@ impl std::fmt::Display for Unheard {
         match self {
             Self::NoEngine => f.write_str(
                 "nothing set up here turns speech into text: a provider that does it can be chosen in My Bragnan → \
-                 Voice, or an administrator can add a voice model to this server in Administration → Voice models",
+                 Voice, or an administrator can add a voice model to this server in Administration → Voice",
             ),
             Self::Unreadable(why) => write!(f, "its sound could not be read: {why}"),
             Self::TooLong => write!(f, "it lasts more than {MAX_HOURS} hours"),
@@ -312,8 +311,7 @@ fn slice_wav(wav: &[u8], from: f64, to: f64) -> Vec<u8> {
 #[derive(Clone)]
 pub struct Ears {
     sound: Arc<dyn Sound>,
-    local: Option<LocalVoice>,
-    mode: Mode,
+    means: voice::Means,
 }
 
 const COLUMNS: &str = "id, seconds, parts, done, lines, engine, voices";
@@ -331,8 +329,8 @@ pub async fn get(tx: &mut Tx, scope: Scope, sha256: &str) -> Result<Option<Trans
 }
 
 impl Ears {
-    pub fn new(sound: Arc<dyn Sound>, local: Option<LocalVoice>, mode: Mode) -> Self {
-        Self { sound, local, mode }
+    pub fn new(sound: Arc<dyn Sound>, means: voice::Means) -> Self {
+        Self { sound, means }
     }
 
     /// Writes down what is left of a recording, as far as it goes until `until`. What was written before a failure is
@@ -488,7 +486,7 @@ impl Ears {
     async fn listener(&self, w: &Writer<'_>) -> Result<Listener, Unheard> {
         let ear = self.ear(w).await?;
         let mut who = None;
-        if let Some(service) = &self.local
+        if let Some(service) = &self.means.local
             && let Ok(status) = service.status().await
         {
             who = crate::voice_local::pick_who(&status).map(|model| (service.clone(), model));
@@ -502,8 +500,7 @@ impl Ears {
         let mut tx = w.db.scoped(w.scope).await?;
         let choices = routing::choices(&mut tx, w.scope, w.run.workspace_id).await?;
         let private = choices.profile == routing::Profile::LocalPrivate;
-        let (settings, chosen) =
-            voice::engine(&mut tx, w.envelope, self.mode, w.scope, self.local.as_ref()).await?;
+        let (settings, chosen) = voice::engine(&mut tx, w.envelope, w.scope, &self.means).await?;
         let rows = providers::list(&mut tx).await?;
         tx.commit().await.map_err(db_err)?;
         let local = |id: Uuid| rows.iter().any(|r| r.id == id && routing::is_local(r));
@@ -511,6 +508,7 @@ impl Ears {
             provider,
             kind,
             settings,
+            ..
         } = chosen
             && let Some(id) = settings.provider_id
             && (!private || local(id))
@@ -530,9 +528,9 @@ impl Ears {
             stt_model: settings.stt_model.clone().filter(|_| mine),
             ..settings
         };
-        if let Some(service) = &self.local
+        if let Some(service) = &self.means.local
             && let Ok(status) = service.status().await
-            && crate::voice_local::pick_stt(&status, settings.stt_model.as_deref()).is_some()
+            && crate::voice_local::pick_stt(&status, settings.stt_model.as_deref(), None).is_some()
         {
             return Ok(Ear::Local {
                 service: service.clone(),
@@ -559,7 +557,7 @@ impl Ears {
             let mut tx = w.db.scoped(w.scope).await?;
             let (_, cfg) = providers::config(&mut tx, w.envelope, w.scope, row.id).await?;
             tx.commit().await.map_err(db_err)?;
-            if let Ok(provider) = build(cfg, self.mode) {
+            if let Ok(provider) = build(cfg, self.means.mode) {
                 return Ok(Ear::Provider {
                     provider,
                     kind,
@@ -573,7 +571,7 @@ impl Ears {
     }
 
     fn offline(&self, settings: Settings) -> Result<Ear, Unheard> {
-        if !self.mode.allows_fake_providers() {
+        if !self.means.mode.allows_fake_providers() {
             return Err(Unheard::NoEngine);
         }
         let cfg = bragnan_providers::ProviderConfig {
@@ -587,7 +585,7 @@ impl Ears {
             out: None,
         };
         Ok(Ear::Provider {
-            provider: build(cfg, self.mode).map_err(|e| Unheard::Engine(e.message))?,
+            provider: build(cfg, self.means.mode).map_err(|e| Unheard::Engine(e.message))?,
             kind: ProviderKind::Fake,
             id: None,
             model: bragnan_providers::fake::MODEL.to_owned(),
@@ -674,7 +672,7 @@ async fn by_this_server(
     at: f64,
     known: &mut Vec<Known>,
 ) -> Result<Vec<Line>, Error> {
-    let model = voice::local_ear(service, settings).await?;
+    let model = voice::local_ear(service, settings, None).await?;
     let heard = service.who_said(&model, who, sound).await?;
     let spoken: Vec<_> = heard
         .said
@@ -728,7 +726,7 @@ async fn heard(
     let (provider, kind, id, model, settings) = match ear {
         // On this server: nothing to pay.
         Ear::Local { service, settings } => {
-            return Ok(voice::transcribe_local(service, settings, sound, None).await?);
+            return Ok(voice::transcribe_local(service, settings, sound, None, None).await?);
         }
         Ear::Provider {
             provider,

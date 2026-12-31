@@ -538,9 +538,12 @@ impl LocalModels {
               WHERE p.id = r.provider_id AND p.kind = 'local_models' AND r.model = $1",
             "DELETE FROM model_choices c USING model_providers p
               WHERE p.id = c.provider_id AND p.kind = 'local_models' AND c.model = $1",
-            "UPDATE voice_settings v SET mode = 'system', provider_id = NULL, stt_model = NULL, tts_model = NULL
+            "UPDATE voice_settings v SET mode = 'system', as_instance = true, provider_id = NULL, stt_model = NULL
                FROM model_providers p
-              WHERE p.id = v.provider_id AND p.kind = 'local_models' AND $1 IN (v.stt_model, v.tts_model)",
+              WHERE p.id = v.provider_id AND p.kind = 'local_models' AND v.stt_model = $1",
+            "UPDATE voice_settings v SET speak_mode = 'system', speak_provider_id = NULL, tts_model = NULL
+               FROM model_providers p
+              WHERE p.id = v.speak_provider_id AND p.kind = 'local_models' AND v.tts_model = $1",
         ] {
             sqlx::query(sql)
                 .bind(name)
@@ -722,8 +725,8 @@ async fn places(tx: &mut Tx, name: &str) -> Result<Places, Error> {
             (SELECT count(*) FROM model_routes WHERE model = $1 AND provider_id IN (SELECT id FROM own)) AS profiles,
             (SELECT count(*) FROM media_routes WHERE model = $1 AND provider_id IN (SELECT id FROM own)) AS creations,
             (SELECT count(*) FROM voice_settings
-              WHERE mode = 'provider' AND $1 IN (stt_model, tts_model)
-                AND provider_id IN (SELECT id FROM own)) AS voices,
+              WHERE (mode = 'provider' AND stt_model = $1 AND provider_id IN (SELECT id FROM own))
+                 OR (speak_mode = 'provider' AND tts_model = $1 AND speak_provider_id IN (SELECT id FROM own))) AS voices,
             (SELECT count(*) FROM model_choices
               WHERE model = $1 AND provider_id IN (SELECT id FROM own)) AS choices,
             EXISTS (SELECT 1 FROM instance_settings

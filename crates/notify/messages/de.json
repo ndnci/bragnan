@@ -313,7 +313,7 @@
       "unknown": "Ich kenne diesen Befehl nicht. Sende {help} für die Liste.",
       "fresh": "Eine neue Unterhaltung beginnt hier. Was möchtest du tun?",
       "nothing_to_stop": "In diesem Chat wird gerade nichts ausgeführt. Um ihn zu trennen, sende {unlink}.",
-      "nothing_to_retry": "Deine letzte Anfrage hier ist nicht fehlgeschlagen: Es gibt nichts zu wiederholen.",
+      "nothing_to_retry": "Hier gibt es nichts zu wiederholen: Deine letzte Anfrage läuft noch, oder du hast noch nichts gefragt.",
       "retried": "Ich versuche es erneut.",
       "open": "Dein Bragnan: {url}",
       "nothing_going": "Es läuft nichts.",

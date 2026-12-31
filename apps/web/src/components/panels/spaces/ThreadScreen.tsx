@@ -354,9 +354,10 @@ function Followed({ said, onAsk, asking }: { said: Said; onAsk: Ask; asking: boo
         onPhase={onPhase}
         onReading={nothing}
         onAsk={onAsk}
-        onRetry={(failed) =>
-          failed
-            ? retry.mutate(
+        onRetry={(anew) =>
+          anew
+            ? onAsk(said.asked)
+            : retry.mutate(
                 { id: said.run_id },
                 {
                   onSuccess: () => {
@@ -366,7 +367,6 @@ function Followed({ said, onAsk, asking }: { said: Said; onAsk: Ask; asking: boo
                   onError: fail,
                 },
               )
-            : onAsk(said.asked)
         }
         asking={asking || retry.isPending}
         onTopicRequest={nothing}

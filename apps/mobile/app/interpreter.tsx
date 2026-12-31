@@ -26,6 +26,7 @@ import {
 import { choose, useChoices } from "@/phone";
 import { NoVoice, say as readAloud, stopSpeaking, useSpeaking } from "@/speaker";
 import { useApi, useApp } from "@/state";
+import { VoiceKept } from "@/ui/composer/VoiceKept";
 import { VoicePill } from "@/ui/composer/VoicePill";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
@@ -133,7 +134,7 @@ export default function Interpreter() {
     setNote(null);
     try {
       return await readAloud(text, {
-        mode: settings?.mode ?? "system",
+        mode: settings?.speak_mode ?? settings?.mode ?? "system",
         session,
         language: speechTag(code),
         rate: settings?.rate ?? 1,
@@ -244,6 +245,7 @@ export default function Interpreter() {
       />
       {side(1)}
       {!voice.able && <Note>{tc("dictate")}</Note>}
+      {voice.kept && <VoiceKept kept={voice.kept} />}
       {(note ?? voice.note) && <Notice>{note ?? voice.note}</Notice>}
       {failed && (
         <View style={styles.failed}>

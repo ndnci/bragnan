@@ -331,6 +331,11 @@ async fn it_works_with_what_the_space_shares_and_nothing_of_who_asks() {
         kind(runs::start(&c.db, c.bob, elsewhere).await),
         ErrorKind::Validation
     );
+    // Nor is what all have read answered another time in its place.
+    assert_eq!(
+        kind(runs::ask_anew(&c.db, c.bob, asked.id, None, None, false).await),
+        ErrorKind::Validation
+    );
 }
 
 #[tokio::test]

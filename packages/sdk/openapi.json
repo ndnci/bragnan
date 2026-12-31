@@ -33653,7 +33653,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Takes up again a request that failed: the same one, with what it had already found. Nothing is added to\nits conversation.",
+        "summary": "Launches a request again. One that failed or was stopped goes on with what it had already found: the same request.\nWith `anew`, its message gets another answer from the beginning. Either way the message is in its conversation once.",
         "operationId": "retryRun",
         "parameters": [
           {
@@ -41615,6 +41615,29 @@
                 "string",
                 "null"
               ]
+            }
+          },
+          {
+            "name": "seconds",
+            "in": "query",
+            "description": "How many seconds it lasts, as the app measured it: what a provider asks for is counted with it.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "preview",
+            "in": "query",
+            "description": "The recording goes on: its words so far, to be shown while the person speaks. Only with the voice of the\ninstance (a provider would be paid twice), and `429` when it works for somebody else.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -56054,6 +56077,31 @@
           }
         }
       },
+      "EveryoneDto": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/VoiceMode"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The provider, when one writes it down."
+          }
+        }
+      },
       "Export": {
         "type": "object",
         "required": [
@@ -61726,6 +61774,15 @@
           },
           "name": {
             "type": "string"
+          },
+          "ram_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The memory it takes while it works, in megabytes; given back when nobody asks for it any more.",
+            "minimum": 0
           },
           "receiving": {
             "oneOf": [
@@ -73219,8 +73276,12 @@
       },
       "RetryRequest": {
         "type": "object",
-        "description": "How a request that failed is tried again.",
+        "description": "How a request is launched again.",
         "properties": {
+          "anew": {
+            "type": "boolean",
+            "description": "From the beginning, for one that is over however it ended: the same message, with its files and its limits, gets\nanother answer, a version beside the first one (ADR-0199). The request in the response is then a new one. Refused with\n`feature_off` (field `anew`) when an administrator turned versions off."
+          },
           "model": {
             "oneOf": [
               {
@@ -84252,12 +84313,17 @@
           "conversation"
         ],
         "properties": {
+          "as_instance": {
+            "type": "boolean",
+            "description": "What the administrators chose for everyone writes down what they say (ADR-0287)."
+          },
           "conversation": {
             "type": "boolean",
             "description": "After an answer is read, listen again (opt-in; needs `speak_replies`)."
           },
           "mode": {
-            "$ref": "#/components/schemas/VoiceMode"
+            "$ref": "#/components/schemas/VoiceMode",
+            "description": "What writes down what they say. When `as_instance`, it is what the administrators chose, and what is sent here\nwith it changes nothing."
           },
           "provider_id": {
             "type": [
@@ -84265,12 +84331,31 @@
               "null"
             ],
             "format": "uuid",
-            "description": "Provider mode: the provider used both ways."
+            "description": "Provider mode: the provider that writes it down."
           },
           "rate": {
             "type": "number",
             "format": "float",
             "description": "Speaking rate, 0.5 to 2."
+          },
+          "speak_mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VoiceMode",
+                "description": "What reads the answers aloud; as `mode` when absent."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "speak_provider_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The provider that reads them aloud, when a provider does."
           },
           "speak_replies": {
             "type": "boolean",
@@ -84281,20 +84366,21 @@
               "string",
               "null"
             ],
-            "description": "Provider mode: models for transcription and speech (the provider's usual ones when empty)."
+            "description": "The model that writes it down (the usual one when empty)."
           },
           "tts_model": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Its model (the usual one when empty)."
           },
           "voice": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The voice's name in this mode (the mode's default, a female voice when there is one, when\nempty)."
+            "description": "The name of the voice that reads (the default one, a female voice when there is one, when empty)."
           }
         }
       },
@@ -84306,10 +84392,15 @@
           {
             "type": "object",
             "required": [
+              "everyone",
               "local_available",
               "system_told"
             ],
             "properties": {
+              "everyone": {
+                "$ref": "#/components/schemas/EveryoneDto",
+                "description": "What writes down what is said for who chose nothing, as the administrators decided (ADR-0287)."
+              },
               "local_available": {
                 "type": "boolean",
                 "description": "Whether the instance's voice service is set up (the `local` mode)."

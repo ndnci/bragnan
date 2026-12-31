@@ -45,6 +45,7 @@ import {
 } from "./message";
 import { More, type Pane } from "./More";
 import { Recent } from "./Recent";
+import { VoiceKept } from "./VoiceKept";
 import { VoicePill } from "./VoicePill";
 import { TextInput } from "@/ui/Text";
 
@@ -279,6 +280,11 @@ export function Composer({
             />
           </View>
           <Note>{ts("uploading")}</Note>
+        </View>
+      )}
+      {voice.kept && (
+        <View style={styles.note}>
+          <VoiceKept kept={voice.kept} />
         </View>
       )}
       {said && (

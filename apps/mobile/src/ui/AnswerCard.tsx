@@ -23,6 +23,7 @@ import { Icon } from "./icons";
 import { Button, Card } from "./kit";
 import { MakeApp } from "./MakeApp";
 import { Markdown } from "./Markdown";
+import type { Again } from "./run/MessageMenu";
 import { RunSteps } from "./run/RunSteps";
 import type { PhoneStage } from "./run/stageWords";
 import { mix, useTheme } from "./theme";
@@ -35,9 +36,10 @@ const stepped = (view: RunView) => view.steps.length > 0 || view.plan.length > 0
 const sheets = new Map<string, HostInstance>();
 
 /** The top of the card, with the way to its steps, to copy it and to the whole screen; nothing until there is an answer. */
-export function AnswerHead({ id, view }: { id: string; view: RunView }) {
+export function AnswerHead({ id, view, again }: { id: string; view: RunView; again?: Again }) {
   const t = useTranslations("answer");
   const tr = useTranslations("shared.reading");
+  const tm = useTranslations("shared.message.again");
   const router = useRouter();
   const theme = useTheme();
   const [open, setOpen] = useStepsOpen();
@@ -55,6 +57,18 @@ export function AnswerHead({ id, view }: { id: string; view: RunView }) {
       {over(view) && (
         <View style={styles.actions}>
           <CopyAnswer id={id} text={view.text} sheet={() => sheets.get(id)} />
+          {again && (again.goesOn || again.anew) && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tm("name")}
+              accessibilityHint={tm(again.goesOn ? "goesOn" : "about")}
+              hitSlop={4}
+              onPress={() => again.launch(!again.goesOn)}
+              style={styles.round}
+            >
+              <Icon name="refresh" color={theme.muted} size={20} />
+            </Pressable>
+          )}
           {stepped(view) && (
             <Pressable
               accessibilityRole="button"

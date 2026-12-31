@@ -15,6 +15,8 @@ export interface Recording {
   cancel(): void;
   /** The microphone's level while it records. */
   meter: Meter;
+  /** What is recorded of the piece under way, to look at its words before it ends; null when there is nothing new. */
+  soFar(): Blob | null;
 }
 
 /**
@@ -54,17 +56,25 @@ export async function record(
     });
     recorder.onerror = () => end(false, true);
     recorder.start(250);
-    /** Ends it, and gives its sound. */
-    return () => {
-      if (recorder.state !== "inactive") recorder.stop();
-      return over;
+    let seen = 0;
+    return {
+      /** Ends it, and gives its sound. */
+      close: () => {
+        if (recorder.state !== "inactive") recorder.stop();
+        return over;
+      },
+      soFar: () => {
+        if (parts.length === seen) return null;
+        seen = parts.length;
+        return new Blob(parts, { type: mime.split(";")[0] });
+      },
     };
   };
 
-  let stopPiece: ReturnType<typeof begin>;
+  let piece: ReturnType<typeof begin>;
   let meter: Meter;
   try {
-    stopPiece = begin();
+    piece = begin();
     meter = openMeter(stream);
   } catch {
     // Whatever fails, the microphone does not stay open.
@@ -87,15 +97,15 @@ export async function record(
   const cut = () => {
     const { sound } = cutter;
     cutter.restart(performance.now());
-    let following: typeof stopPiece;
+    let following: typeof piece;
     try {
       // First the piece that follows: nothing is lost between them, and if it does not open, this one goes on.
       following = begin();
     } catch {
       return;
     }
-    hand(stopPiece(), () => sound);
-    stopPiece = following;
+    hand(piece.close(), () => sound);
+    piece = following;
   };
 
   // Listening for speech and pauses.
@@ -113,7 +123,7 @@ export async function record(
     const { sound } = cutter;
     const any = listener.heard || listener.unmeasured || byPerson;
     // The only piece is kept however quiet it is.
-    hand(stopPiece(), () => any && (sound || handed === 0));
+    hand(piece.close(), () => any && (sound || handed === 0));
     void line.then(() => {
       releaseStream();
       meter.close();
@@ -122,5 +132,11 @@ export async function record(
   }
   // The device took the microphone back (a call, another app): what was said until then is kept.
   for (const track of stream.getAudioTracks()) track.addEventListener("ended", () => end(false, true));
-  return { stop: () => end(false, true), cancel: () => end(true, true), meter };
+  return {
+    stop: () => end(false, true),
+    cancel: () => end(true, true),
+    meter,
+    // A silence has no words, and a model may invent some.
+    soFar: () => (finished || !cutter.sound ? null : piece.soFar()),
+  };
 }

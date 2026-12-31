@@ -313,7 +313,7 @@
       "unknown": "Não conheço este comando. Envie {help} para a lista.",
       "fresh": "Uma nova conversa começa aqui. O que gostaria de fazer?",
       "nothing_to_stop": "Nada está a ser feito neste chat. Para o desvincular, envie {unlink}.",
-      "nothing_to_retry": "O seu último pedido aqui não falhou: não há nada para tentar novamente.",
+      "nothing_to_retry": "Não há nada para tentar novamente aqui: o seu último pedido ainda está em curso, ou ainda não pediu nada.",
       "retried": "Estou a tentar novamente.",
       "open": "O seu Bragnan: {url}",
       "nothing_going": "Nada está em andamento.",

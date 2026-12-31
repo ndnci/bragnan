@@ -3,7 +3,7 @@
 // A message asked again in other words, and the versions of the conversation that come of it (ADR-0199).
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { stillThere } from "@bragnan/client/draft";
 import { optionsOf } from "@bragnan/client/requestLimits";
 import { unwrap } from "@bragnan/sdk";
@@ -23,8 +23,15 @@ export function useVersions(runId: string): string[] {
   return topic?.requests.find((r) => r.run_id === runId)?.versions ?? NONE;
 }
 
+/** Around a conversation of a shared space (ADR-0271): what everybody read is not said in other words afterwards, nor
+ *  answered another time. */
+export const KeptAsSaid = createContext(false);
+
 /** Whether a message can be asked again in other words here. */
-export const useCanEdit = () => useOffered("edit_messages");
+export function useCanEdit(): boolean {
+  const kept = useContext(KeptAsSaid);
+  return useOffered("edit_messages") && !kept;
+}
 
 /** Puts a message back in the composer, with its files and what it was given, to change it (ADR-0199). */
 export function useEditMessage(runId: string) {
@@ -44,9 +51,6 @@ export function useEditMessage(runId: string) {
   });
   return () => mutate();
 }
-
-/** Around a conversation of a shared space (ADR-0271): what everybody read is not said in other words afterwards. */
-export const KeptAsSaid = createContext(false);
 
 /** Whether this message is the one being changed. */
 export const useIsEdited = (runId: string) => useUi((s) => s.editing?.id === runId);

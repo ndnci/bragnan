@@ -727,6 +727,12 @@
       "options": "Options for this message",
       "whole": "See the whole message",
       "yours": "Your request",
+      "again": {
+        "name": "Launch again",
+        "anew": "Launch again from the beginning",
+        "goesOn": "The same request goes on with what it had already found. Nothing is sent a second time.",
+        "about": "I answer the same message from the beginning. This answer stays: the arrows under your message go from one to the other. It costs as much as a new request."
+      },
       "edit": "Edit",
       "editing": "You are changing a message",
       "editLeave": "Leave it as it was",
@@ -1175,7 +1181,11 @@
         "finish": "Finish",
         "cancel": "Cancel voice input",
         "elapsed": "Time spent listening",
-        "nothing": "Nothing was heard. Check the microphone and try again."
+        "nothing": "Nothing was heard. Check the microphone and try again.",
+        "waits": "Something you dictated is not written down yet.",
+        "keptDevice": "What you said is kept on this device, even if you close Bragnan.",
+        "leave": "Delete the recording",
+        "leaveWords": "Keep these words only"
       }
     },
     "guidance": {
@@ -1407,7 +1417,7 @@
         },
         "edit_messages": {
           "name": "Changing a message",
-          "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read."
+          "about": "People change a message they sent, or launch it again as it was, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more, and one launched again from the beginning is sent a second time; the versions already there can still be read."
         },
         "thoughts": {
           "name": "What Bragnan thinks",
@@ -2002,8 +2012,25 @@
       "conversationNeeds": "Turn on Read answers aloud first.",
       "provider": "Provider",
       "localHint": "Your voice stays on this server: nothing is sent anywhere else. Speed depends on the server’s hardware.",
-      "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them.",
-      "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
+      "providerHint": "What you say goes to the provider you choose, which bills it.",
+      "providerMissing": "Not available: none of your model providers offers speech. Add one in Models.",
+      "listen": {
+        "title": "When you speak",
+        "instance": "As decided for everyone",
+        "now": {
+          "system": "Now: the browser or phone of each person.",
+          "local": "Now: this server. What you say stays on it.",
+          "provider": "Now: {provider}. You need no key of your own, and what it costs counts in your budgets."
+        }
+      },
+      "speak": {
+        "title": "When Bragnan speaks",
+        "hints": {
+          "system": "Free, nothing to set up. The voices are those of your device.",
+          "local": "This server reads the answers: they are sent nowhere else for that. The voices are the ones installed on it.",
+          "provider": "The answers to read go to the provider you choose, which bills them."
+        }
+      }
     },
     "phoneWant": {
       "where": "Where your phone is, within about a kilometer",
@@ -2682,6 +2709,18 @@
           "name": "At work",
           "about": "Your tasks, a note, what waits for you and your automations."
         }
+      },
+      "wish": {
+        "ask": "Ask Bragnan to make it",
+        "about": "Say what you want to see on it: your assistant chooses the widgets and arranges them. You can change everything afterwards.",
+        "example": "A page for my garden: what to do this week, the weather and the list of my plants",
+        "ideas": {
+          "week": "My week: calendar, tasks and weather",
+          "project": "A project: its steps, a table and my notes",
+          "news": "Each morning: my messages, my day and what waits for me"
+        },
+        "send": "Prepare the request",
+        "request": "Make me a page: {wish}"
       },
       "first": {
         "label": "What opens first",
@@ -4361,6 +4400,12 @@
       "options": "Options de ce message",
       "whole": "Voir le message complet",
       "yours": "Votre demande",
+      "again": {
+        "name": "Relancer",
+        "anew": "Relancer depuis le début",
+        "goesOn": "La même demande continue avec ce qu’elle avait déjà trouvé. Rien n’est envoyé une deuxième fois.",
+        "about": "Je réponds au même message depuis le début. Cette réponse reste : les flèches sous votre message vont de l’une à l’autre. Cela coûte autant qu’une nouvelle demande."
+      },
       "edit": "Modifier",
       "editing": "Vous modifiez un message",
       "editLeave": "Le laisser tel quel",
@@ -4809,7 +4854,11 @@
         "finish": "Terminer",
         "cancel": "Annuler la saisie vocale",
         "elapsed": "Durée d’écoute",
-        "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez."
+        "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
+        "waits": "Quelque chose que vous avez dicté n’est pas encore transcrit.",
+        "keptDevice": "Ce que vous avez dit est conservé sur cet appareil, même si vous fermez Bragnan.",
+        "leave": "Supprimer l’enregistrement",
+        "leaveWords": "Conserver uniquement ces mots"
       }
     },
     "guidance": {
@@ -5041,7 +5090,7 @@
         },
         "edit_messages": {
           "name": "Modifier un message",
-          "about": "Chacun peut modifier un message déjà envoyé, et Bragnan y répond à nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message permettent de passer de l’une à l’autre. Désactivé, aucun message ne peut plus être modifié ; les versions déjà existantes peuvent encore être lues."
+          "about": "Chacun modifie un message qu’il a envoyé, ou le relance tel quel, et Bragnan y répond de nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message vont de l’une à l’autre. Désactivé, plus aucun message ne peut être modifié, et un message relancé depuis le début est envoyé une deuxième fois ; les versions déjà là restent lisibles."
         },
         "thoughts": {
           "name": "Ce que Bragnan pense",
@@ -5636,8 +5685,25 @@
       "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute.",
       "provider": "Fournisseur",
       "localHint": "Votre voix reste sur ce serveur : rien n’est envoyé ailleurs. La rapidité dépend du matériel du serveur.",
-      "providerHint": "Vos enregistrements et les réponses à lire partent chez le fournisseur choisi, qui les facture.",
-      "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles."
+      "providerHint": "Ce que vous dites est transmis au fournisseur que vous choisissez, qui vous le facture.",
+      "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles.",
+      "listen": {
+        "title": "Quand vous parlez",
+        "instance": "Comme décidé pour tout le monde",
+        "now": {
+          "system": "Maintenant : le navigateur ou le téléphone de chaque personne.",
+          "local": "Maintenant : ce serveur. Ce que vous dites y reste.",
+          "provider": "Maintenant : {provider}. Vous n’avez besoin d’aucune clé personnelle, et ce que cela coûte compte dans vos budgets."
+        }
+      },
+      "speak": {
+        "title": "Quand Bragnan parle",
+        "hints": {
+          "system": "Gratuit, rien à configurer. Les voix sont celles de votre appareil.",
+          "local": "Ce serveur lit les réponses : elles ne sont envoyées nulle part ailleurs pour cela. Les voix sont celles qui y sont installées.",
+          "provider": "Les réponses à lire sont transmises au fournisseur que vous choisissez, qui vous les facture."
+        }
+      }
     },
     "phoneWant": {
       "where": "Où se trouve votre téléphone, à environ un kilomètre près",
@@ -6316,6 +6382,18 @@
           "name": "Au travail",
           "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
         }
+      },
+      "wish": {
+        "ask": "Demandez à Bragnan de la créer",
+        "about": "Dites ce que vous voulez y voir : votre assistant choisit les widgets et les organise. Vous pourrez tout modifier ensuite.",
+        "example": "Une page pour mon jardin : ce qu’il faut faire cette semaine, la météo et la liste de mes plantes",
+        "ideas": {
+          "week": "Ma semaine : agenda, tâches et météo",
+          "project": "Un projet : ses étapes, un tableau et mes notes",
+          "news": "Chaque matin : mes messages, ma journée et ce qui m’attend"
+        },
+        "send": "Préparer la demande",
+        "request": "Créez-moi une page : {wish}"
       },
       "first": {
         "label": "Ce qui s’ouvre en premier",
@@ -7995,6 +8073,12 @@
       "options": "Opciones para este mensaje",
       "whole": "Ver el mensaje completo",
       "yours": "Tu solicitud",
+      "again": {
+        "name": "Lanzar de nuevo",
+        "anew": "Lanzar de nuevo desde el principio",
+        "goesOn": "La misma solicitud continúa con lo que ya había encontrado. No se envía nada por segunda vez.",
+        "about": "Respondo el mismo mensaje desde el principio. Esta respuesta se conserva: las flechas debajo de tu mensaje van de una a la otra. Cuesta lo mismo que una nueva solicitud."
+      },
       "edit": "Editar",
       "editing": "Estás cambiando un mensaje",
       "editLeave": "Dejarlo como estaba",
@@ -8443,7 +8527,11 @@
         "finish": "Terminar",
         "cancel": "Cancelar la entrada de voz",
         "elapsed": "Tiempo de escucha",
-        "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo."
+        "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
+        "waits": "Algo que dictaste aún no se ha transcrito.",
+        "keptDevice": "Lo que dijiste se guarda en este dispositivo, incluso si cierras Bragnan.",
+        "leave": "Eliminar la grabación",
+        "leaveWords": "Conservar solo estas palabras"
       }
     },
     "guidance": {
@@ -8675,7 +8763,7 @@
         },
         "edit_messages": {
           "name": "Cambiar un mensaje",
-          "about": "Las personas cambian un mensaje que enviaron, y Bragnan lo responde nuevamente desde allí. La primera versión de la conversación permanece, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje; las versiones ya existentes aún se pueden leer."
+          "about": "Las personas cambian un mensaje que enviaron, o lo lanzan de nuevo tal como estaba, y Bragnan lo responde otra vez desde ahí. La primera versión de la conversación se conserva, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje, y uno lanzado de nuevo desde el principio se envía por segunda vez; las versiones que ya están se pueden seguir leyendo."
         },
         "thoughts": {
           "name": "Lo que piensa Bragnan",
@@ -9270,8 +9358,25 @@
       "conversationNeeds": "Activa primero la lectura de las respuestas en voz alta.",
       "provider": "Proveedor",
       "localHint": "Tu voz se queda en este servidor: no se envía a ningún otro sitio. La velocidad depende del hardware del servidor.",
-      "providerHint": "Tus grabaciones y las respuestas que se leen van al proveedor que elijas, que las cobra.",
-      "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
+      "providerHint": "Lo que dices va al proveedor que elijas, que te lo factura.",
+      "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos.",
+      "listen": {
+        "title": "Cuando hablas",
+        "instance": "Según lo decidido para todos",
+        "now": {
+          "system": "Ahora: el navegador o el teléfono de cada persona.",
+          "local": "Ahora: este servidor. Lo que dices se queda en él.",
+          "provider": "Ahora: {provider}. No necesitas ninguna clave propia y lo que cuesta cuenta en tus presupuestos."
+        }
+      },
+      "speak": {
+        "title": "Cuando Bragnan habla",
+        "hints": {
+          "system": "Gratis, no hay nada que configurar. Las voces son las de tu dispositivo.",
+          "local": "Este servidor lee las respuestas: no se envían a ningún otro sitio para eso. Las voces son las instaladas en él.",
+          "provider": "Las respuestas que se van a leer van al proveedor que elijas, que te las factura."
+        }
+      }
     },
     "phoneWant": {
       "where": "Dónde está tu teléfono, aproximadamente a un kilómetro",
@@ -9950,6 +10055,18 @@
           "name": "En el trabajo",
           "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
         }
+      },
+      "wish": {
+        "ask": "Pide a Bragnan que la haga",
+        "about": "Di lo que quieres ver en ella: tu asistente elige los widgets y los organiza. Puedes cambiar todo después.",
+        "example": "Una página para mi jardín: qué hacer esta semana, el tiempo y la lista de mis plantas",
+        "ideas": {
+          "week": "Mi semana: calendario, tareas y tiempo",
+          "project": "Un proyecto: sus pasos, una tabla y mis notas",
+          "news": "Cada mañana: mis mensajes, mi día y lo que me espera"
+        },
+        "send": "Preparar la solicitud",
+        "request": "Hazme una página: {wish}"
       },
       "first": {
         "label": "Qué se abre primero",
@@ -11629,6 +11746,12 @@
       "options": "Opzioni per questo messaggio",
       "whole": "Vedi il messaggio completo",
       "yours": "La tua richiesta",
+      "again": {
+        "name": "Rilancia",
+        "anew": "Rilancia dall'inizio",
+        "goesOn": "La stessa richiesta prosegue con ciò che aveva già trovato. Nulla viene inviato una seconda volta.",
+        "about": "Rispondo allo stesso messaggio dall'inizio. Questa risposta resta: le frecce sotto il tuo messaggio vanno dall'una all'altra. Costa quanto una nuova richiesta."
+      },
       "edit": "Modifica",
       "editing": "Stai modificando un messaggio",
       "editLeave": "Lascia com’era",
@@ -12077,7 +12200,11 @@
         "finish": "Termina",
         "cancel": "Annulla l’input vocale",
         "elapsed": "Tempo di ascolto",
-        "nothing": "Non si è sentito nulla. Controlla il microfono e riprova."
+        "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
+        "waits": "Qualcosa che hai dettato non è ancora stato trascritto.",
+        "keptDevice": "Ciò che hai detto viene conservato su questo dispositivo, anche se chiudi Bragnan.",
+        "leave": "Elimina la registrazione",
+        "leaveWords": "Mantieni solo queste parole"
       }
     },
     "guidance": {
@@ -12309,7 +12436,7 @@
         },
         "edit_messages": {
           "name": "Modificare un messaggio",
-          "about": "Le persone modificano un messaggio che hanno inviato, e Bragnan risponde di nuovo da lì. La prima versione della conversazione rimane, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato; le versioni già presenti possono ancora essere lette."
+          "about": "Le persone modificano un messaggio che hanno inviato, oppure lo rilanciano così com'era, e Bragnan risponde di nuovo da lì. La prima versione della conversazione resta, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato, e uno rilanciato dall'inizio viene inviato una seconda volta; le versioni già presenti possono comunque essere lette."
         },
         "thoughts": {
           "name": "Cosa pensa Bragnan",
@@ -12904,8 +13031,25 @@
       "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
       "provider": "Fornitore",
       "localHint": "La tua voce resta su questo server: non viene inviata altrove. La velocità dipende dall’hardware del server.",
-      "providerHint": "Le tue registrazioni e le risposte da leggere vanno al fornitore che scegli, che le fattura.",
-      "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
+      "providerHint": "Ciò che dici va al fornitore che scegli, che te lo fattura.",
+      "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli.",
+      "listen": {
+        "title": "Quando parli",
+        "instance": "Come deciso per tutti",
+        "now": {
+          "system": "Ora: il browser o il telefono di ciascuna persona.",
+          "local": "Ora: questo server. Ciò che dici resta su di esso.",
+          "provider": "Ora: {provider}. Non ti serve una chiave propria e ciò che costa conta nei tuoi budget."
+        }
+      },
+      "speak": {
+        "title": "Quando Bragnan parla",
+        "hints": {
+          "system": "Gratuito, nessuna configurazione. Le voci sono quelle del tuo dispositivo.",
+          "local": "Questo server legge le risposte: non vengono inviate altrove per questo. Le voci sono quelle installate su di esso.",
+          "provider": "Le risposte da leggere vanno al fornitore che scegli, che te le fattura."
+        }
+      }
     },
     "phoneWant": {
       "where": "Dov'è il tuo telefono, entro circa un chilometro",
@@ -13584,6 +13728,18 @@
           "name": "Al lavoro",
           "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
         }
+      },
+      "wish": {
+        "ask": "Chiedi a Bragnan di crearla",
+        "about": "Di' cosa vuoi vedere sulla pagina: il tuo assistente sceglie i widget e li organizza. Puoi cambiare tutto in seguito.",
+        "example": "Una pagina per il mio giardino: cosa fare questa settimana, il meteo e la lista delle mie piante",
+        "ideas": {
+          "week": "La mia settimana: calendario, attività e meteo",
+          "project": "Un progetto: i suoi passaggi, una tabella e le mie note",
+          "news": "Ogni mattina: i miei messaggi, la mia giornata e cosa mi aspetta"
+        },
+        "send": "Prepara la richiesta",
+        "request": "Crea una pagina per me: {wish}"
       },
       "first": {
         "label": "Cosa si apre per prima",
@@ -15263,6 +15419,12 @@
       "options": "Optionen für diese Nachricht",
       "whole": "Die gesamte Nachricht anzeigen",
       "yours": "Deine Anfrage",
+      "again": {
+        "name": "Erneut starten",
+        "anew": "Von Anfang an erneut starten",
+        "goesOn": "Dieselbe Anfrage wird mit dem fortgesetzt, was sie bereits gefunden hat. Nichts wird ein zweites Mal gesendet.",
+        "about": "Ich beantworte dieselbe Nachricht von Anfang an. Diese Antwort bleibt bestehen: Die Pfeile unter deiner Nachricht führen von einer zur anderen. Es kostet so viel wie eine neue Anfrage."
+      },
       "edit": "Bearbeiten",
       "editing": "Du änderst eine Nachricht",
       "editLeave": "Unverändert lassen",
@@ -15711,7 +15873,11 @@
         "finish": "Fertig",
         "cancel": "Spracheingabe abbrechen",
         "elapsed": "Dauer des Zuhörens",
-        "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal."
+        "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
+        "waits": "Etwas, das du diktiert hast, ist noch nicht aufgeschrieben.",
+        "keptDevice": "Was du gesagt hast, wird auf diesem Gerät gespeichert, auch wenn du Bragnan schließt.",
+        "leave": "Aufnahme löschen",
+        "leaveWords": "Nur diese Wörter behalten"
       }
     },
     "guidance": {
@@ -15943,7 +16109,7 @@
         },
         "edit_messages": {
           "name": "Nachricht ändern",
-          "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden."
+          "about": "Personen ändern eine von ihnen gesendete Nachricht oder starten sie erneut so, wie sie war, und Bragnan antwortet darauf wieder von dort aus. Die erste Version der Unterhaltung bleibt bestehen, und Pfeile unter der Nachricht führen von einer zur anderen. Ist dies ausgeschaltet, kann keine Nachricht mehr geändert werden, und eine von Anfang an erneut gestartete wird ein zweites Mal gesendet; die bereits vorhandenen Versionen können weiterhin gelesen werden."
         },
         "thoughts": {
           "name": "Was Bragnan denkt",
@@ -16538,8 +16704,25 @@
       "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein.",
       "provider": "Anbieter",
       "localHint": "Deine Stimme bleibt auf diesem Server: Nichts wird anderswohin gesendet. Die Geschwindigkeit hängt von der Hardware des Servers ab.",
-      "providerHint": "Deine Aufnahmen und die vorzulesenden Antworten gehen an den gewählten Anbieter, der sie abrechnet.",
-      "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
+      "providerHint": "Was du sagst, geht an den von dir gewählten Anbieter, der es in Rechnung stellt.",
+      "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu.",
+      "listen": {
+        "title": "Wenn du sprichst",
+        "instance": "Wie für alle festgelegt",
+        "now": {
+          "system": "Jetzt: der Browser oder das Telefon jeder Person.",
+          "local": "Jetzt: dieser Server. Was du sagst, bleibt auf ihm.",
+          "provider": "Jetzt: {provider}. Du brauchst keinen eigenen Schlüssel, und was es kostet, zählt in deinen Budgets."
+        }
+      },
+      "speak": {
+        "title": "Wenn Bragnan spricht",
+        "hints": {
+          "system": "Kostenlos, keine Einrichtung erforderlich. Die Stimmen sind die deines Geräts.",
+          "local": "Dieser Server liest die Antworten vor: Sie werden dafür nirgendwo anders hingeschickt. Die Stimmen sind die auf ihm installierten.",
+          "provider": "Die vorzulesenden Antworten gehen an den von dir gewählten Anbieter, der sie in Rechnung stellt."
+        }
+      }
     },
     "phoneWant": {
       "where": "Wo sich dein Telefon befindet, auf etwa einen Kilometer genau",
@@ -17218,6 +17401,18 @@
           "name": "Bei der Arbeit",
           "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
         }
+      },
+      "wish": {
+        "ask": "Bitte Bragnan, sie zu erstellen",
+        "about": "Sag, was du darauf sehen möchtest: Dein Assistent wählt die Widgets aus und ordnet sie an. Du kannst danach alles ändern.",
+        "example": "Eine Seite für meinen Garten: Was diese Woche zu tun ist, das Wetter und die Liste meiner Pflanzen",
+        "ideas": {
+          "week": "Meine Woche: Kalender, Aufgaben und Wetter",
+          "project": "Ein Projekt: seine Schritte, eine Tabelle und meine Notizen",
+          "news": "Jeden Morgen: meine Nachrichten, mein Tag und was auf mich wartet"
+        },
+        "send": "Anfrage vorbereiten",
+        "request": "Erstelle mir eine Seite: {wish}"
       },
       "first": {
         "label": "Was zuerst geöffnet wird",
@@ -18897,6 +19092,12 @@
       "options": "Opties voor dit bericht",
       "whole": "Bekijk het volledige bericht",
       "yours": "Uw verzoek",
+      "again": {
+        "name": "Opnieuw starten",
+        "anew": "Opnieuw starten vanaf het begin",
+        "goesOn": "Hetzelfde verzoek gaat verder met wat het al had gevonden. Er wordt niets een tweede keer verzonden.",
+        "about": "Ik beantwoord hetzelfde bericht vanaf het begin. Dit antwoord blijft staan: de pijlen onder je bericht gaan van de ene naar de andere. Het kost evenveel als een nieuw verzoek."
+      },
       "edit": "Bewerken",
       "editing": "Je bent een bericht aan het wijzigen",
       "editLeave": "Laten zoals het was",
@@ -19345,7 +19546,11 @@
         "finish": "Voltooien",
         "cancel": "Spraakinvoer annuleren",
         "elapsed": "Luistertijd",
-        "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw."
+        "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw.",
+        "waits": "Iets wat je hebt gedicteerd, is nog niet opgeschreven.",
+        "keptDevice": "Wat je hebt gezegd, blijft op dit apparaat staan, ook als je Bragnan sluit.",
+        "leave": "Opname verwijderen",
+        "leaveWords": "Alleen deze woorden behouden"
       }
     },
     "guidance": {
@@ -19577,7 +19782,7 @@
         },
         "edit_messages": {
           "name": "Bericht wijzigen",
-          "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen."
+          "about": "Mensen wijzigen een bericht dat ze hebben verzonden, of starten het opnieuw zoals het was, en Bragnan beantwoordt het vanaf daar opnieuw. De eerste versie van het gesprek blijft staan, en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan geen enkel bericht meer worden gewijzigd, en een bericht dat opnieuw vanaf het begin wordt gestart, wordt een tweede keer verzonden; de versies die er al zijn, kunnen nog steeds worden gelezen."
         },
         "thoughts": {
           "name": "Wat Bragnan denkt",
@@ -20172,8 +20377,25 @@
       "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
       "provider": "Provider",
       "localHint": "Je stem blijft op deze server: er wordt niets elders naartoe gestuurd. Snelheid hangt af van de hardware van de server.",
-      "providerHint": "Je opnames en de voor te lezen antwoorden gaan naar de door jou gekozen provider, die deze factureert.",
-      "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen."
+      "providerHint": "Wat je zegt, gaat naar de provider die je kiest, en die brengt het in rekening.",
+      "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen.",
+      "listen": {
+        "title": "Wanneer je spreekt",
+        "instance": "Zoals voor iedereen is besloten",
+        "now": {
+          "system": "Nu: de browser of telefoon van elke persoon.",
+          "local": "Nu: deze server. Wat je zegt blijft erop.",
+          "provider": "Nu: {provider}. Je hebt geen eigen sleutel nodig, en wat het kost telt mee in je budgetten."
+        }
+      },
+      "speak": {
+        "title": "Wanneer Bragnan spreekt",
+        "hints": {
+          "system": "Gratis, niets in te stellen. De stemmen zijn die van je apparaat.",
+          "local": "Deze server leest de antwoorden voor: ze worden daarvoor nergens anders naartoe gestuurd. De stemmen zijn de stemmen die erop zijn geïnstalleerd.",
+          "provider": "De voor te lezen antwoorden gaan naar de provider die je kiest, en die brengt ze in rekening."
+        }
+      }
     },
     "phoneWant": {
       "where": "Waar je telefoon is, binnen ongeveer een kilometer",
@@ -20852,6 +21074,18 @@
           "name": "Op het werk",
           "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
         }
+      },
+      "wish": {
+        "ask": "Vraag Bragnan om die te maken",
+        "about": "Zeg wat je erop wilt zien: je assistent kiest de widgets en rangschikt ze. Je kunt alles achteraf wijzigen.",
+        "example": "Een pagina voor mijn tuin: wat deze week te doen, het weer en de lijst van mijn planten",
+        "ideas": {
+          "week": "Mijn week: agenda, taken en weer",
+          "project": "Een project: de stappen, een tabel en mijn notities",
+          "news": "Elke ochtend: mijn berichten, mijn dag en wat op mij wacht"
+        },
+        "send": "Het verzoek voorbereiden",
+        "request": "Maak een pagina voor mij: {wish}"
       },
       "first": {
         "label": "Wat als eerste opent",
@@ -22531,6 +22765,12 @@
       "options": "Opções para esta mensagem",
       "whole": "Ver a mensagem completa",
       "yours": "Seu pedido",
+      "again": {
+        "name": "Relançar",
+        "anew": "Relançar desde o início",
+        "goesOn": "O mesmo pedido continua com o que já tinha encontrado. Nada é enviado uma segunda vez.",
+        "about": "Respondo à mesma mensagem desde o início. Esta resposta mantém-se: as setas por baixo da sua mensagem vão de uma para a outra. Custa tanto como um novo pedido."
+      },
       "edit": "Editar",
       "editing": "Está a alterar uma mensagem",
       "editLeave": "Deixar como estava",
@@ -22979,7 +23219,11 @@
         "finish": "Concluir",
         "cancel": "Cancelar entrada de voz",
         "elapsed": "Tempo gasto a ouvir",
-        "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente."
+        "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente.",
+        "waits": "Algo que ditou ainda não foi escrito.",
+        "keptDevice": "O que disse fica guardado neste dispositivo, mesmo que feche o Bragnan.",
+        "leave": "Eliminar a gravação",
+        "leaveWords": "Manter apenas estas palavras"
       }
     },
     "guidance": {
@@ -23211,7 +23455,7 @@
         },
         "edit_messages": {
           "name": "Alterar uma mensagem",
-          "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas."
+          "about": "As pessoas alteram uma mensagem que enviaram, ou relançam-na tal como estava, e o Bragnan responde-lhe outra vez a partir daí. A primeira versão da conversa mantém-se, e as setas por baixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode ser alterada, e uma relançada desde o início é enviada uma segunda vez; as versões já existentes continuam a poder ser lidas."
         },
         "thoughts": {
           "name": "O que Bragnan pensa",
@@ -23806,8 +24050,25 @@
       "conversationNeeds": "Ative 'Ler respostas em voz alta' primeiro.",
       "provider": "Fornecedor",
       "localHint": "A sua voz permanece neste servidor: nada é enviado para outro lugar. A velocidade depende do hardware do servidor.",
-      "providerHint": "As suas gravações e as respostas para leitura vão para o fornecedor que escolher, que as cobra.",
-      "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos."
+      "providerHint": "O que disser vai para o fornecedor que escolher, que cobra por isso.",
+      "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos.",
+      "listen": {
+        "title": "Quando fala",
+        "instance": "Conforme decidido para todos",
+        "now": {
+          "system": "Agora: o navegador ou o telefone de cada pessoa.",
+          "local": "Agora: este servidor. O que diz fica nele.",
+          "provider": "Agora: {provider}. Não precisa de chave própria, e o que custa conta nos seus orçamentos."
+        }
+      },
+      "speak": {
+        "title": "Quando o Bragnan fala",
+        "hints": {
+          "system": "Grátis, nada para configurar. As vozes são as do seu dispositivo.",
+          "local": "Este servidor lê as respostas: elas não são enviadas para nenhum outro lugar para isso. As vozes são as instaladas nele.",
+          "provider": "As respostas a ler vão para o fornecedor que escolher, que cobra por elas."
+        }
+      }
     },
     "phoneWant": {
       "where": "Onde o seu telefone está, dentro de cerca de um quilómetro",
@@ -24486,6 +24747,18 @@
           "name": "No trabalho",
           "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
         }
+      },
+      "wish": {
+        "ask": "Peça ao Bragnan para o fazer",
+        "about": "Diga o que quer ver nela: o seu assistente escolhe os widgets e organiza-os. Pode mudar tudo depois.",
+        "example": "Uma página para o meu jardim: o que fazer esta semana, o tempo e a lista das minhas plantas",
+        "ideas": {
+          "week": "A minha semana: calendário, tarefas e tempo",
+          "project": "Um projeto: as suas etapas, uma tabela e as minhas notas",
+          "news": "Todas as manhãs: as minhas mensagens, o meu dia e o que me espera"
+        },
+        "send": "Preparar o pedido",
+        "request": "Faça uma página para mim: {wish}"
       },
       "first": {
         "label": "O que abre primeiro",
@@ -26165,6 +26438,12 @@
       "options": "Alternativ för detta meddelande",
       "whole": "Se hela meddelandet",
       "yours": "Din förfrågan",
+      "again": {
+        "name": "Starta igen",
+        "anew": "Starta igen från början",
+        "goesOn": "Samma förfrågan fortsätter med det den redan hade hittat. Inget skickas en andra gång.",
+        "about": "Jag svarar på samma meddelande från början. Detta svar finns kvar: pilarna under ditt meddelande går från den ena till den andra. Det kostar lika mycket som en ny förfrågan."
+      },
       "edit": "Redigera",
       "editing": "Du ändrar ett meddelande",
       "editLeave": "Låt det vara som det var",
@@ -26613,7 +26892,11 @@
         "finish": "Avsluta",
         "cancel": "Avbryt röstinmatning",
         "elapsed": "Tid som spenderats på att lyssna",
-        "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen."
+        "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen.",
+        "waits": "Något som du dikterade har inte skrivits ned ännu.",
+        "keptDevice": "Det du sa sparas på den här enheten, även om du stänger Bragnan.",
+        "leave": "Radera inspelningen",
+        "leaveWords": "Behåll bara dessa ord"
       }
     },
     "guidance": {
@@ -26845,7 +27128,7 @@
         },
         "edit_messages": {
           "name": "Ändra ett meddelande",
-          "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas."
+          "about": "Människor ändrar ett meddelande de skickat, eller startar det igen som det var, och Bragnan svarar på det igen därifrån. Den första versionen av konversationen finns kvar, och pilarna under meddelandet går från den ena till den andra. Avstängt kan inget meddelande längre ändras, och ett som startas igen från början skickas en andra gång; de versioner som redan finns kan fortfarande läsas."
         },
         "thoughts": {
           "name": "Vad Bragnan tänker",
@@ -27440,8 +27723,25 @@
       "conversationNeeds": "Slå på Läs svar högt först.",
       "provider": "Leverantör",
       "localHint": "Din röst stannar på denna server: inget skickas någon annanstans. Hastigheten beror på serverns hårdvara.",
-      "providerHint": "Dina inspelningar och svaren som ska läsas upp går till den leverantör du väljer, som fakturerar dem.",
-      "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
+      "providerHint": "Det du säger skickas till den leverantör du väljer, som fakturerar dig för det.",
+      "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller.",
+      "listen": {
+        "title": "När du talar",
+        "instance": "Som bestämt för alla",
+        "now": {
+          "system": "Nu: varje persons webbläsare eller telefon.",
+          "local": "Nu: den här servern. Det du säger stannar på den.",
+          "provider": "Nu: {provider}. Du behöver ingen egen nyckel, och det den kostar räknas in i dina budgetar."
+        }
+      },
+      "speak": {
+        "title": "När Bragnan talar",
+        "hints": {
+          "system": "Gratis, inget att ställa in. Rösterna är enhetens egna.",
+          "local": "Den här servern läser upp svaren: de skickas inte någon annanstans för det. Rösterna är de som är installerade på den.",
+          "provider": "Svaren som ska läsas upp skickas till den leverantör du väljer, som fakturerar dig för dem."
+        }
+      }
     },
     "phoneWant": {
       "where": "Var din telefon är, inom ungefär en kilometer",
@@ -28120,6 +28420,18 @@
           "name": "På jobbet",
           "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
         }
+      },
+      "wish": {
+        "ask": "Be Bragnan att skapa den",
+        "about": "Säg vad du vill se på den: din assistent väljer widgetarna och ordnar dem. Du kan ändra allt efteråt.",
+        "example": "En sida för min trädgård: vad jag ska göra den här veckan, vädret och listan över mina växter",
+        "ideas": {
+          "week": "Min vecka: kalender, uppgifter och väder",
+          "project": "Ett projekt: dess steg, en tabell och mina anteckningar",
+          "news": "Varje morgon: mina meddelanden, min dag och det som väntar på mig"
+        },
+        "send": "Förbered förfrågan",
+        "request": "Skapa en sida åt mig: {wish}"
       },
       "first": {
         "label": "Vad som öppnas först",
@@ -29799,6 +30111,12 @@
       "options": "Indstillinger for denne besked",
       "whole": "Se hele beskeden",
       "yours": "Din anmodning",
+      "again": {
+        "name": "Start igen",
+        "anew": "Start igen fra begyndelsen",
+        "goesOn": "Den samme anmodning fortsætter med det, den allerede havde fundet. Intet sendes en anden gang.",
+        "about": "Jeg besvarer den samme besked fra begyndelsen. Dette svar bliver stående: pilene under din besked går fra den ene til den anden. Det koster lige så meget som en ny anmodning."
+      },
       "edit": "Rediger",
       "editing": "Du ændrer en besked",
       "editLeave": "Lad det være som det var",
@@ -30247,7 +30565,11 @@
         "finish": "Afslut",
         "cancel": "Annuller taleinput",
         "elapsed": "Tid brugt på at lytte",
-        "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen."
+        "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen.",
+        "waits": "Noget, du har dikteret, er ikke skrevet ned endnu.",
+        "keptDevice": "Det, du har sagt, gemmes på denne enhed, selvom du lukker Bragnan.",
+        "leave": "Slet optagelsen",
+        "leaveWords": "Behold kun disse ord"
       }
     },
     "guidance": {
@@ -30479,7 +30801,7 @@
         },
         "edit_messages": {
           "name": "Ændring af en besked",
-          "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses."
+          "about": "Folk ændrer en besked, de har sendt, eller starter den igen, som den var, og Bragnan besvarer den igen derfra. Den første version af samtalen bliver stående, og pilene under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres, og en, der startes igen fra begyndelsen, sendes en anden gang; de versioner, der allerede er der, kan stadig læses."
         },
         "thoughts": {
           "name": "Hvad Bragnan tænker",
@@ -31074,8 +31396,25 @@
       "conversationNeeds": "Slå Læs svar højt til først.",
       "provider": "Udbyder",
       "localHint": "Din stemme forbliver på denne server: intet sendes andre steder hen. Hastighed afhænger af serverens hardware.",
-      "providerHint": "Dine optagelser og de svar, der skal læses op, sendes til den udbyder, du vælger, som fakturerer dem.",
-      "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
+      "providerHint": "Det, du siger, sendes til den udbyder, du vælger, og som fakturerer det.",
+      "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller.",
+      "listen": {
+        "title": "Når du taler",
+        "instance": "Som besluttet for alle",
+        "now": {
+          "system": "Nu: hver persons browser eller telefon.",
+          "local": "Nu: denne server. Det, du siger, bliver på den.",
+          "provider": "Nu: {provider}. Du behøver ingen egen nøgle, og det, det koster, tæller med i dine budgetter."
+        }
+      },
+      "speak": {
+        "title": "Når Bragnan taler",
+        "hints": {
+          "system": "Gratis, intet at opsætte. Stemmerne er dem på din enhed.",
+          "local": "Denne server læser svarene op: de sendes ikke andre steder hen til det formål. Stemmerne er dem, der er installeret på den.",
+          "provider": "De svar, der skal læses op, sendes til den udbyder, du vælger, og som fakturerer dem."
+        }
+      }
     },
     "phoneWant": {
       "where": "Hvor din telefon er, inden for cirka en kilometer",
@@ -31754,6 +32093,18 @@
           "name": "På arbejde",
           "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
         }
+      },
+      "wish": {
+        "ask": "Bed Bragnan om at lave den",
+        "about": "Sig, hvad du vil se på den: din assistent vælger widgets og arrangerer dem. Du kan ændre alt bagefter.",
+        "example": "En side til min have: hvad jeg skal gøre i denne uge, vejret og listen over mine planter",
+        "ideas": {
+          "week": "Min uge: kalender, opgaver og vejr",
+          "project": "Et projekt: dets trin, en tabel og mine noter",
+          "news": "Hver morgen: mine beskeder, min dag og det, der venter på mig"
+        },
+        "send": "Forbered anmodningen",
+        "request": "Lav en side til mig: {wish}"
       },
       "first": {
         "label": "Hvad åbner først",
@@ -33433,6 +33784,12 @@
       "options": "Alternativer for denne meldingen",
       "whole": "Se hele meldingen",
       "yours": "Din forespørsel",
+      "again": {
+        "name": "Start på nytt",
+        "anew": "Start på nytt fra begynnelsen",
+        "goesOn": "Den samme forespørselen fortsetter med det den allerede hadde funnet. Ingenting sendes en gang til.",
+        "about": "Jeg svarer på den samme meldingen fra begynnelsen. Dette svaret blir stående: pilene under meldingen din går fra det ene til det andre. Det koster like mye som en ny forespørsel."
+      },
       "edit": "Rediger",
       "editing": "Du endrer en melding",
       "editLeave": "La det være som det var",
@@ -33881,7 +34238,11 @@
         "finish": "Fullfør",
         "cancel": "Avbryt taleinntasting",
         "elapsed": "Tid brukt på lytting",
-        "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen."
+        "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen.",
+        "waits": "Noe du har diktert er ikke skrevet ned ennå.",
+        "keptDevice": "Det du sa blir lagret på denne enheten, selv om du lukker Bragnan.",
+        "leave": "Slett opptaket",
+        "leaveWords": "Behold bare disse ordene"
       }
     },
     "guidance": {
@@ -34113,7 +34474,7 @@
         },
         "edit_messages": {
           "name": "Endre en melding",
-          "about": "Personer endrer en melding de har sendt, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir værende, og piler under meldingen går fra den ene til den andre. Slått av, kan ingen melding lenger endres; versjonene som allerede finnes kan fortsatt leses."
+          "about": "Personer endrer en melding de har sendt, eller starter den på nytt slik den var, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir stående, og pilene under meldingen går fra den ene til den andre. Slått av, kan ingen melding endres lenger, og en som startes på nytt fra begynnelsen, sendes en gang til; versjonene som allerede finnes, kan fortsatt leses."
         },
         "thoughts": {
           "name": "Hva Bragnan tenker",
@@ -34708,8 +35069,25 @@
       "conversationNeeds": "Slå på Les svar høyt først.",
       "provider": "Leverandør",
       "localHint": "Stemmen din forblir på denne serveren: ingenting sendes noe annet sted. Hastigheten avhenger av serverens maskinvare.",
-      "providerHint": "Opptakene dine og svarene som skal leses sendes til leverandøren du velger, som fakturerer dem.",
-      "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
+      "providerHint": "Det du sier, går til leverandøren du velger, som fakturerer det.",
+      "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller.",
+      "listen": {
+        "title": "Når du snakker",
+        "instance": "Som bestemt for alle",
+        "now": {
+          "system": "Nå: nettleseren eller telefonen til hver person.",
+          "local": "Nå: denne serveren. Det du sier blir værende på den.",
+          "provider": "Nå: {provider}. Du trenger ingen egen nøkkel, og det det koster, teller med i budsjettene dine."
+        }
+      },
+      "speak": {
+        "title": "Når Bragnan snakker",
+        "hints": {
+          "system": "Gratis, ingenting å sette opp. Stemmene er enhetens egne.",
+          "local": "Denne serveren leser opp svarene: de sendes ingen andre steder for det. Stemmene er de som er installert på den.",
+          "provider": "Svarene som skal leses opp, går til leverandøren du velger, som fakturerer dem."
+        }
+      }
     },
     "phoneWant": {
       "where": "Hvor telefonen din er, innenfor omtrent en kilometer",
@@ -35388,6 +35766,18 @@
           "name": "På jobb",
           "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
         }
+      },
+      "wish": {
+        "ask": "Be Bragnan om å lage den",
+        "about": "Si hva du vil se på den: assistenten din velger widgetene og ordner dem. Du kan endre alt etterpå.",
+        "example": "En side for hagen min: hva jeg skal gjøre denne uken, været og listen over plantene mine",
+        "ideas": {
+          "week": "Min uke: kalender, oppgaver og vær",
+          "project": "Et prosjekt: stegene, en tabell og notatene mine",
+          "news": "Hver morgen: meldingene mine, dagen min og det som venter på meg"
+        },
+        "send": "Forbered forespørselen",
+        "request": "Lag en side til meg: {wish}"
       },
       "first": {
         "label": "Hva som åpnes først",
@@ -37067,6 +37457,12 @@
       "options": "Tämän viestin asetukset",
       "whole": "Näe koko viesti",
       "yours": "Pyyntösi",
+      "again": {
+        "name": "Käynnistä uudelleen",
+        "anew": "Käynnistä uudelleen alusta",
+        "goesOn": "Sama pyyntö jatkuu sillä, mitä se oli jo löytänyt. Mitään ei lähetetä toisen kerran.",
+        "about": "Vastaan samaan viestiin alusta. Tämä vastaus säilyy: viestisi alla olevat nuolet vievät vastauksesta toiseen. Se maksaa yhtä paljon kuin uusi pyyntö."
+      },
       "edit": "Muokkaa",
       "editing": "Olet muokkaamassa viestiä",
       "editLeave": "Jätä se ennalleen",
@@ -37515,7 +37911,11 @@
         "finish": "Valmis",
         "cancel": "Peruuta äänisyöte",
         "elapsed": "Kuunteluaika",
-        "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen."
+        "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen.",
+        "waits": "Jotain saneltua ei ole vielä kirjoitettu muistiin.",
+        "keptDevice": "Se, mitä sanoit, säilytetään tällä laitteella, vaikka sulkisit Bragnanin.",
+        "leave": "Poista tallenne",
+        "leaveWords": "Säilytä vain nämä sanat"
       }
     },
     "guidance": {
@@ -37747,7 +38147,7 @@
         },
         "edit_messages": {
           "name": "Viestin muuttaminen",
-          "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea."
+          "about": "Ihmiset muokkaavat lähettämäänsä viestiä tai käynnistävät sen uudelleen sellaisenaan, ja Bragnan vastaa siihen jälleen siitä kohdasta. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet vievät versiosta toiseen. Kun asetus on poistettu käytöstä, mitään viestiä ei voi enää muokata, ja alusta uudelleen käynnistetty viesti lähetetään toisen kerran; jo olemassa olevia versioita voi silti lukea."
         },
         "thoughts": {
           "name": "Mitä Bragnan ajattelee",
@@ -38342,8 +38742,25 @@
       "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
       "provider": "Palveluntarjoaja",
       "localHint": "Äänesi pysyy tällä palvelimella: mitään ei lähetetä muualle. Nopeus riippuu palvelimen laitteistosta.",
-      "providerHint": "Tallenteesi ja luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä.",
-      "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
+      "providerHint": "Se, mitä sanot, menee valitsemallesi palveluntarjoajalle, joka laskuttaa siitä.",
+      "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit.",
+      "listen": {
+        "title": "Kun puhut",
+        "instance": "Kuten kaikille on päätetty",
+        "now": {
+          "system": "Nyt: jokaisen ihmisen selain tai puhelin.",
+          "local": "Nyt: tämä palvelin. Se, mitä sanot, pysyy sillä.",
+          "provider": "Nyt: {provider}. Et tarvitse omaa avainta, ja sen hinta lasketaan budjetteihisi."
+        }
+      },
+      "speak": {
+        "title": "Kun Bragnan puhuu",
+        "hints": {
+          "system": "Ilmainen, ei mitään säätämistä. Äänet ovat laitteesi omia.",
+          "local": "Tämä palvelin lukee vastaukset: niitä ei lähetetä muualle tätä tarkoitusta varten. Äänet ovat palvelimelle asennetut.",
+          "provider": "Luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä."
+        }
+      }
     },
     "phoneWant": {
       "where": "Missä puhelimesi on, noin kilometrin tarkkuudella",
@@ -39022,6 +39439,18 @@
           "name": "Töissä",
           "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
         }
+      },
+      "wish": {
+        "ask": "Pyydä Bragnania tekemään se",
+        "about": "Kerro, mitä haluat nähdä sivulla: avustajasi valitsee widgetit ja järjestää ne. Voit muuttaa kaikkea jälkeenpäin.",
+        "example": "Sivu puutarhaani varten: mitä tehdä tällä viikolla, sää ja kasvieni lista",
+        "ideas": {
+          "week": "Viikkoni: kalenteri, tehtävät ja sää",
+          "project": "Projekti: sen vaiheet, taulukko ja muistiinpanoni",
+          "news": "Joka aamu: viestini, päiväni ja se, mikä minua odottaa"
+        },
+        "send": "Valmistele pyyntö",
+        "request": "Tee minulle sivu: {wish}"
       },
       "first": {
         "label": "Mikä avautuu ensin",
@@ -40701,6 +41130,12 @@
       "options": "此消息的选项",
       "whole": "查看完整消息",
       "yours": "您的请求",
+      "again": {
+        "name": "重新发起",
+        "anew": "从头重新发起",
+        "goesOn": "同一请求会基于已找到的内容继续进行。不会再次发送任何内容。",
+        "about": "我会从头回答同一条消息。此回答会保留：您消息下方的箭头可在两者之间切换。费用与一次新请求相同。"
+      },
       "edit": "编辑",
       "editing": "您正在修改消息",
       "editLeave": "保持原样",
@@ -41149,7 +41584,11 @@
         "finish": "完成",
         "cancel": "取消语音输入",
         "elapsed": "已聆听时间",
-        "nothing": "未听到任何内容。请检查麦克风并重试。"
+        "nothing": "未听到任何内容。请检查麦克风并重试。",
+        "waits": "您口述的某项内容尚未记录下来。",
+        "keptDevice": "您所说的内容会保留在此设备上，即使您关闭 Bragnan。",
+        "leave": "删除录音",
+        "leaveWords": "仅保留这些文字"
       }
     },
     "guidance": {
@@ -41381,7 +41820,7 @@
         },
         "edit_messages": {
           "name": "修改消息",
-          "about": "用户可以修改已发送的消息，Bragnan 会从修改后的消息重新回答。对话的第一个版本会保留，消息下方的箭头会指向不同版本。关闭后，消息将无法再修改，但已有的版本仍可查看。"
+          "about": "人们可以修改自己发送的消息，或按原样重新发起，Bragnan 会从那里再次回答。对话的第一个版本会保留，消息下方的箭头可在各版本之间切换。关闭后，任何消息都无法再修改，从头重新发起的消息会再次发送；已有的版本仍可阅读。"
         },
         "thoughts": {
           "name": "Bragnan 的思考内容",
@@ -41976,8 +42415,25 @@
       "conversationNeeds": "请先开启朗读回答。",
       "provider": "提供商",
       "localHint": "您的语音保留在此服务器上：不会发送到其他地方。速度取决于服务器的硬件。",
-      "providerHint": "您的录音和要朗读的答案会发送到您选择的提供商，该提供商会对此收费。",
-      "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。"
+      "providerHint": "您所说的内容会发送给您选择的服务提供商，并由其计费。",
+      "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。",
+      "listen": {
+        "title": "当您说话时",
+        "instance": "按为所有人设定的方式",
+        "now": {
+          "system": "现在：每个人的浏览器或手机。",
+          "local": "现在：此服务器。您说的话会保留在此服务器上。",
+          "provider": "现在：{provider}。您无需自己的密钥，其费用会计入您的预算。"
+        }
+      },
+      "speak": {
+        "title": "当 Bragnan 说话时",
+        "hints": {
+          "system": "免费，无需设置。使用的是您设备自带的语音。",
+          "local": "此服务器会朗读回答：回答不会为此发送到其他任何地方。使用的是该服务器上安装的语音。",
+          "provider": "要朗读的回答会发送给您选择的服务提供商，并由其计费。"
+        }
+      }
     },
     "phoneWant": {
       "where": "您手机的大致位置（约一公里范围内）",
@@ -42656,6 +43112,18 @@
           "name": "工作",
           "about": "您的任务、一条笔记、等待您处理的内容和您的自动化。"
         }
+      },
+      "wish": {
+        "ask": "让 Bragnan 来制作",
+        "about": "说出您想在页面上看到的内容：您的助手会选择小组件并进行排列。之后您可以更改所有内容。",
+        "example": "一个关于我花园的页面：本周要做的事、天气和我的植物清单",
+        "ideas": {
+          "week": "我的一周：日历、任务和天气",
+          "project": "一个项目：它的步骤、一个表格和我的笔记",
+          "news": "每天早上：我的消息、我的一天和等待我的事情"
+        },
+        "send": "准备请求",
+        "request": "给我做一个页面：{wish}"
       },
       "first": {
         "label": "首先打开的内容",
@@ -44335,6 +44803,12 @@
       "options": "このメッセージのオプション",
       "whole": "メッセージ全体を見てください",
       "yours": "あなたのリクエスト",
+      "again": {
+        "name": "再実行",
+        "anew": "最初から再実行",
+        "goesOn": "同じリクエストが、すでに見つけた内容を引き継いで続行されます。二度目に送信されることはありません。",
+        "about": "同じメッセージに最初から回答します。この回答は残ります：メッセージの下の矢印で一方から他方へ移動できます。新しいリクエストと同じコストがかかります。"
+      },
       "edit": "編集",
       "editing": "メッセージを変更しています",
       "editLeave": "元のままにする",
@@ -44783,7 +45257,11 @@
         "finish": "完了",
         "cancel": "音声入力をキャンセル",
         "elapsed": "録音時間",
-        "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。"
+        "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。",
+        "waits": "音声入力した内容がまだ書き起こされていません。",
+        "keptDevice": "発言内容は、Bragnanを閉じてもこのデバイスに保存されます。",
+        "leave": "録音を削除",
+        "leaveWords": "この言葉だけを残す"
       }
     },
     "guidance": {
@@ -45015,7 +45493,7 @@
         },
         "edit_messages": {
           "name": "メッセージの変更",
-          "about": "人々は送信したメッセージを変更し、Bragnanがそれに基づいて再度応答します。会話の最初のバージョンは保持され、メッセージの下にある矢印が一方から他方へ向かいます。オフにすると、これ以降メッセージを変更できなくなりますが、既存のバージョンは引き続き読めます。"
+          "about": "人が送信したメッセージを編集したり、元の内容のまま再実行したりすると、Bragnanはそこから再び回答します。会話の最初のバージョンは残り、メッセージの下の矢印で一方から他方へ移動できます。オフにすると、メッセージは編集できなくなり、最初から再実行されたものは二度目に送信されます。既存のバージョンは引き続き閲覧できます。"
         },
         "thoughts": {
           "name": "Bragnanの思考",
@@ -45610,8 +46088,25 @@
       "conversationNeeds": "最初に「回答を読み上げる」をオンにしてください。",
       "provider": "プロバイダー",
       "localHint": "あなたの音声はこのサーバーに留まり、他の場所には送信されません。速度はサーバーのハードウェアに依存します。",
-      "providerHint": "あなたの録音と読み上げられる回答は、選択したプロバイダーに送信され、そのプロバイダーが課金します。",
-      "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。"
+      "providerHint": "発言内容は選択したプロバイダーに送信され、そのプロバイダーから課金されます。",
+      "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。",
+      "listen": {
+        "title": "話すとき",
+        "instance": "全員向けの設定どおり",
+        "now": {
+          "system": "現在：各自のブラウザまたは電話。",
+          "local": "現在：このサーバー。話した内容はサーバー内に留まります。",
+          "provider": "現在：{provider}。独自のキーは不要で、その費用は予算に計上されます。"
+        }
+      },
+      "speak": {
+        "title": "Bragnanが話すとき",
+        "hints": {
+          "system": "無料で設定不要です。音声はお使いのデバイスのものです。",
+          "local": "このサーバーが回答を読み上げます。そのために他の場所へ送信されることはありません。音声はサーバーにインストールされているものです。",
+          "provider": "読み上げる回答は選択したプロバイダーに送信され、そのプロバイダーから課金されます。"
+        }
+      }
     },
     "phoneWant": {
       "where": "あなたの電話の位置（約1キロメートル以内）",
@@ -46290,6 +46785,18 @@
           "name": "仕事",
           "about": "タスク、メモ、あなたを待っているもの、自動化。"
         }
+      },
+      "wish": {
+        "ask": "Bragnanに作ってもらってください",
+        "about": "見たいものを伝えてください。アシスタントがウィジェットを選んで配置します。後からすべて変更できます。",
+        "example": "庭のページ：今週やること、天気、植物のリスト",
+        "ideas": {
+          "week": "私の一週間：カレンダー、タスク、天気",
+          "project": "プロジェクト：そのステップ、表、メモ",
+          "news": "毎朝：メッセージ、今日の予定、待っていること"
+        },
+        "send": "リクエストを準備してください",
+        "request": "ページを作ってください：{wish}"
       },
       "first": {
         "label": "最初に開くもの",
@@ -47969,6 +48476,12 @@
       "options": "이 메시지의 옵션",
       "whole": "전체 메시지 보기",
       "yours": "귀하의 요청",
+      "again": {
+        "name": "다시 시작",
+        "anew": "처음부터 다시 시작",
+        "goesOn": "같은 요청이 이미 찾은 내용과 함께 계속됩니다. 아무것도 두 번째로 전송되지 않습니다.",
+        "about": "같은 메시지에 처음부터 다시 답합니다. 이 답변은 남아 있으며, 메시지 아래의 화살표로 서로 오갈 수 있습니다. 새 요청만큼 비용이 듭니다."
+      },
       "edit": "수정",
       "editing": "메시지를 수정 중입니다",
       "editLeave": "그대로 두기",
@@ -48417,7 +48930,11 @@
         "finish": "완료",
         "cancel": "음성 입력 취소",
         "elapsed": "듣는 데 소요된 시간",
-        "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요."
+        "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요.",
+        "waits": "말씀하신 내용 중 아직 기록되지 않은 것이 있습니다.",
+        "keptDevice": "말씀하신 내용은 Bragnan을 닫아도 이 기기에 보관됩니다.",
+        "leave": "녹음 삭제",
+        "leaveWords": "이 단어들만 남기기"
       }
     },
     "guidance": {
@@ -48649,7 +49166,7 @@
         },
         "edit_messages": {
           "name": "메시지 변경",
-          "about": "사용자가 보낸 메시지를 변경하면 Bragnan이 그 지점부터 다시 답변합니다. 대화의 첫 번째 버전은 유지되며, 메시지 아래의 화살표가 한 버전에서 다른 버전으로 연결됩니다. 기능을 끄면 더 이상 메시지를 변경할 수 없지만, 이미 존재하는 버전은 계속 읽을 수 있습니다."
+          "about": "사람들이 보낸 메시지를 수정하거나 원래대로 다시 시작하면, Bragnan이 그 지점부터 다시 답합니다. 대화의 첫 번째 버전은 그대로 남고, 메시지 아래의 화살표로 서로 오갈 수 있습니다. 꺼져 있으면 더 이상 메시지를 수정할 수 없으며, 처음부터 다시 시작한 메시지는 두 번째로 전송됩니다. 이미 있는 버전들은 여전히 읽을 수 있습니다."
         },
         "thoughts": {
           "name": "Bragnan이 생각하는 것",
@@ -49244,8 +49761,25 @@
       "conversationNeeds": "먼저 '답변을 소리내어 읽기'를 켜세요.",
       "provider": "제공업체",
       "localHint": "음성 데이터는 이 서버에만 저장되며 외부로 전송되지 않습니다. 속도는 서버 하드웨어에 따라 다릅니다.",
-      "providerHint": "녹음 내용과 읽어 줄 답변은 선택한 제공업체로 전송되며, 해당 제공업체에서 요금을 청구합니다.",
-      "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요."
+      "providerHint": "말씀하신 내용은 선택하신 제공업체로 전송되며, 해당 제공업체에서 요금이 청구됩니다.",
+      "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요.",
+      "listen": {
+        "title": "말할 때",
+        "instance": "모두에게 정해진 대로",
+        "now": {
+          "system": "현재: 각자의 브라우저 또는 휴대폰.",
+          "local": "현재: 이 서버. 말한 내용이 서버에 남습니다.",
+          "provider": "현재: {provider}. 별도의 키가 필요 없으며, 비용은 예산에 반영됩니다."
+        }
+      },
+      "speak": {
+        "title": "Bragnan이 말할 때",
+        "hints": {
+          "system": "무료이며 설정할 것이 없습니다. 기기에 내장된 음성을 사용합니다.",
+          "local": "이 서버가 답변을 읽어 줍니다. 이를 위해 다른 곳으로 전송되지 않습니다. 음성은 서버에 설치된 것을 사용합니다.",
+          "provider": "읽어 줄 답변은 선택하신 제공업체로 전송되며, 해당 제공업체에서 요금이 청구됩니다."
+        }
+      }
     },
     "phoneWant": {
       "where": "휴대폰 위치(약 1km 이내)",
@@ -49924,6 +50458,18 @@
           "name": "업무 중",
           "about": "할 일, 메모, 대기 중인 항목, 자동화."
         }
+      },
+      "wish": {
+        "ask": "Bragnan에게 만들어 달라고 요청하세요",
+        "about": "보고 싶은 내용을 말하세요: 어시스턴트가 위젯을 선택하고 배치합니다. 나중에 모든 것을 변경할 수 있습니다.",
+        "example": "내 정원을 위한 페이지: 이번 주에 할 일, 날씨, 내 식물 목록",
+        "ideas": {
+          "week": "내 한 주: 캘린더, 할 일, 날씨",
+          "project": "프로젝트: 단계, 표, 내 메모",
+          "news": "매일 아침: 내 메시지, 내 하루, 나를 기다리는 것들"
+        },
+        "send": "요청을 준비하세요",
+        "request": "페이지를 만들어 주세요: {wish}"
       },
       "first": {
         "label": "먼저 열리는 화면",
@@ -51603,6 +52149,12 @@
       "options": "خيارات هذه الرسالة",
       "whole": "عرض الرسالة كاملة",
       "yours": "طلبك",
+      "again": {
+        "name": "إعادة الإطلاق",
+        "anew": "إعادة الإطلاق من البداية",
+        "goesOn": "يستمر الطلب نفسه بما وجده بالفعل. لا يُرسل شيء مرة ثانية.",
+        "about": "أجيب على الرسالة نفسها من البداية. تبقى هذه الإجابة: الأسهم أسفل رسالتك تنتقل من واحدة إلى الأخرى. تكلّف بقدر طلب جديد."
+      },
       "edit": "تعديل",
       "editing": "أنت تقوم بتغيير رسالة",
       "editLeave": "تركها كما كانت",
@@ -52051,7 +52603,11 @@
         "finish": "إنهاء",
         "cancel": "إلغاء الإدخال الصوتي",
         "elapsed": "الوقت المستغرق في الاستماع",
-        "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى."
+        "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى.",
+        "waits": "هناك شيء أمللته لم يُكتب بعد.",
+        "keptDevice": "ما قلته محفوظ على هذا الجهاز، حتى لو أغلقت Bragnan.",
+        "leave": "حذف التسجيل",
+        "leaveWords": "الاحتفاظ بهذه الكلمات فقط"
       }
     },
     "guidance": {
@@ -52283,7 +52839,7 @@
         },
         "edit_messages": {
           "name": "تغيير رسالة",
-          "about": "يغير الأشخاص رسالة أرسلوها، ويجيب Bragnan عليها من هناك. يظل الإصدار الأول من المحادثة، وتنتقل الأسهم تحت الرسالة من واحد إلى الآخر. عند إيقاف التشغيل، لا يمكن تغيير أي رسالة بعد الآن؛ لا يزال بالإمكان قراءة الإصدارات الموجودة."
+          "about": "يغيّر الأشخاص رسالة أرسلوها، أو يعيدون إطلاقها كما كانت، فيجيب عليها Bragnan مرة أخرى من هناك. تبقى النسخة الأولى من المحادثة، والأسهم أسفل الرسالة تنتقل من واحدة إلى الأخرى. عند الإيقاف، لا يمكن تغيير أي رسالة بعد الآن، والرسالة التي تُعاد من البداية تُرسل مرة ثانية؛ ويمكن مع ذلك قراءة النسخ الموجودة بالفعل."
         },
         "thoughts": {
           "name": "ما يفكر فيه Bragnan",
@@ -52878,8 +53434,25 @@
       "conversationNeeds": "قم بتشغيل قراءة الإجابات بصوت عالٍ أولاً.",
       "provider": "المزود",
       "localHint": "يبقى صوتك على هذا الخادم: لا يتم إرسال أي شيء إلى أي مكان آخر. تعتمد السرعة على أجهزة الخادم.",
-      "providerHint": "تذهب تسجيلاتك والإجابات المقروءة إلى المزود الذي تختاره، والذي يقوم بفوترتها.",
-      "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج."
+      "providerHint": "ما تقوله يُرسل إلى المزوّد الذي تختاره، وهو من يتولى فوترته.",
+      "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج.",
+      "listen": {
+        "title": "عندما تتحدث",
+        "instance": "كما تقرر للجميع",
+        "now": {
+          "system": "الآن: متصفح أو هاتف كل شخص.",
+          "local": "الآن: هذا الخادم. ما تقوله يبقى عليه.",
+          "provider": "الآن: {provider}. لا تحتاج إلى مفتاح خاص بك، وما يكلفه يُحتسب في ميزانياتك."
+        }
+      },
+      "speak": {
+        "title": "عندما يتحدث Bragnan",
+        "hints": {
+          "system": "مجاني، ولا يتطلب أي إعداد. الأصوات هي أصوات جهازك.",
+          "local": "هذا الخادم هو من يقرأ الإجابات: ولا تُرسل إلى أي مكان آخر لهذا الغرض. الأصوات هي المثبتة عليه.",
+          "provider": "الإجابات المطلوب قراءتها تُرسل إلى المزوّد الذي تختاره، وهو من يتولى فوترتها."
+        }
+      }
     },
     "phoneWant": {
       "where": "مكان هاتفك، ضمن حوالي كيلومتر",
@@ -53558,6 +54131,18 @@
           "name": "في العمل",
           "about": "مهامك وملاحظة وما ينتظرك وأتمتاتك."
         }
+      },
+      "wish": {
+        "ask": "طلب من Bragnan أن يصنعها",
+        "about": "قل ما تريد رؤيته عليها: يختار مساعدك الأدوات ويرتبها. يمكنك تغيير كل شيء بعد ذلك.",
+        "example": "صفحة لحديقتي: ما يجب فعله هذا الأسبوع، والطقس وقائمة نباتاتي",
+        "ideas": {
+          "week": "أسبوعي: التقويم والمهام والطقس",
+          "project": "مشروع: خطواته وجدول وملاحظاتي",
+          "news": "كل صباح: رسائلي ويومي وما ينتظرني"
+        },
+        "send": "تجهيز الطلب",
+        "request": "اصنع لي صفحة: {wish}"
       },
       "first": {
         "label": "ما الذي يُفتح أولاً",
@@ -55237,6 +55822,12 @@
       "options": "इस संदेश के विकल्प",
       "whole": "पूरा संदेश देखें",
       "yours": "आपका अनुरोध",
+      "again": {
+        "name": "फिर से शुरू करें",
+        "anew": "शुरुआत से फिर से शुरू करें",
+        "goesOn": "वही अनुरोध उसी के साथ आगे बढ़ता है जो उसे पहले ही मिल चुका था। कुछ भी दूसरी बार नहीं भेजा जाता।",
+        "about": "मैं उसी संदेश का जवाब शुरुआत से देता हूँ। यह जवाब बना रहता है: आपके संदेश के नीचे के तीर एक से दूसरे की ओर जाते हैं। इसकी लागत एक नए अनुरोध जितनी होती है।"
+      },
       "edit": "संपादित करें",
       "editing": "आप एक संदेश बदल रहे हैं",
       "editLeave": "इसे जैसा था वैसा ही रहने दें",
@@ -55685,7 +56276,11 @@
         "finish": "समाप्त करें",
         "cancel": "ध्वनि इनपुट रद्द करें",
         "elapsed": "सुनने में बिताया गया समय",
-        "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।"
+        "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।",
+        "waits": "आपने जो डिक्टेट किया है वह अभी लिखा नहीं गया है।",
+        "keptDevice": "आपने जो कहा वह इस डिवाइस पर सुरक्षित रहता है, भले ही आप Bragnan बंद कर दें।",
+        "leave": "रिकॉर्डिंग हटाएँ",
+        "leaveWords": "केवल ये शब्द रखें"
       }
     },
     "guidance": {
@@ -55917,7 +56512,7 @@
         },
         "edit_messages": {
           "name": "संदेश बदलना",
-          "about": "लोग अपने भेजे गए संदेश को बदलते हैं, और Bragnan वहाँ से फिर से उत्तर देता है। बातचीत का पहला संस्करण रहता है, और संदेश के नीचे तीर एक से दूसरे तक जाते हैं। बंद करने पर, कोई भी संदेश अब नहीं बदला जा सकता; पहले से मौजूद संस्करण अभी भी पढ़े जा सकते हैं।"
+          "about": "लोग अपने भेजे गए संदेश को बदलते हैं, या उसे वैसे ही फिर से शुरू करते हैं, और Bragnan वहीं से उसका फिर से जवाब देता है। बातचीत का पहला संस्करण बना रहता है, और संदेश के नीचे के तीर एक से दूसरे की ओर जाते हैं। बंद होने पर, कोई भी संदेश अब बदला नहीं जा सकता, और शुरुआत से फिर से शुरू किया गया संदेश दूसरी बार भेजा जाता है; पहले से मौजूद संस्करण अभी भी पढ़े जा सकते हैं।"
         },
         "thoughts": {
           "name": "Bragnan क्या सोचता है",
@@ -56512,8 +57107,25 @@
       "conversationNeeds": "पहले उत्तर जोर से पढ़ें चालू करें।",
       "provider": "प्रदाता",
       "localHint": "आपकी आवाज़ इस सर्वर पर रहती है: कहीं और नहीं भेजी जाती। गति सर्वर के हार्डवेयर पर निर्भर करती है।",
-      "providerHint": "आपकी रिकॉर्डिंग और पढ़ने के उत्तर आपके द्वारा चुने गए प्रदाता के पास जाते हैं, जो उन्हें बिल करता है।",
-      "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।"
+      "providerHint": "आप जो कहते हैं वह आपके चुने हुए प्रदाता के पास जाता है, जो उसका बिल बनाता है।",
+      "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।",
+      "listen": {
+        "title": "जब आप बोलते हैं",
+        "instance": "सभी के लिए तय के अनुसार",
+        "now": {
+          "system": "अभी: हर व्यक्ति का ब्राउज़र या फ़ोन।",
+          "local": "अभी: यह सर्वर। आप जो कहते हैं वह इसी पर रहता है।",
+          "provider": "अभी: {provider}। आपको अपनी कोई कुंजी नहीं चाहिए, और इसकी लागत आपके बजट में गिनी जाती है।"
+        }
+      },
+      "speak": {
+        "title": "जब Bragnan बोलता है",
+        "hints": {
+          "system": "मुफ़्त, कुछ सेट करने की ज़रूरत नहीं। आवाज़ें आपके डिवाइस की होती हैं।",
+          "local": "यह सर्वर जवाब पढ़ता है: इसके लिए वे कहीं और नहीं भेजे जाते। आवाज़ें इसी पर इंस्टॉल की गई होती हैं।",
+          "provider": "पढ़े जाने वाले जवाब आपके चुने हुए प्रदाता के पास जाते हैं, जो उनका बिल बनाता है।"
+        }
+      }
     },
     "phoneWant": {
       "where": "आपका फ़ोन कहाँ है, लगभग एक किलोमीटर के भीतर",
@@ -57192,6 +57804,18 @@
           "name": "काम पर",
           "about": "आपके कार्य, एक नोट, जो आपका इंतज़ार कर रहा है और आपके ऑटोमेशन।"
         }
+      },
+      "wish": {
+        "ask": "Bragnan से इसे बनाने के लिए कहें",
+        "about": "बताएं कि आप उस पर क्या देखना चाहते हैं: आपका सहायक विजेट चुनता है और उन्हें व्यवस्थित करता है। आप बाद में सब कुछ बदल सकते हैं।",
+        "example": "मेरे बगीचे के लिए एक पेज: इस सप्ताह क्या करना है, मौसम और मेरे पौधों की सूची",
+        "ideas": {
+          "week": "मेरा सप्ताह: कैलेंडर, कार्य और मौसम",
+          "project": "एक प्रोजेक्ट: उसके चरण, एक तालिका और मेरे नोट्स",
+          "news": "हर सुबह: मेरे संदेश, मेरा दिन और जो मेरा इंतज़ार कर रहा है"
+        },
+        "send": "अनुरोध तैयार करें",
+        "request": "मेरे लिए एक पेज बनाएं: {wish}"
       },
       "first": {
         "label": "सबसे पहले क्या खुलता है",
@@ -58871,6 +59495,12 @@
       "options": "Bu mesaj üçün seçimlər",
       "whole": "Bütün mesajı gör",
       "yours": "Sizin sorğunuz",
+      "again": {
+        "name": "Yenidən işə sal",
+        "anew": "Əvvəldən yenidən işə sal",
+        "goesOn": "Eyni sorğu artıq tapdığı ilə davam edir. Heç nə ikinci dəfə göndərilmir.",
+        "about": "Eyni mesaja əvvəldən cavab verirəm. Bu cavab qalır: mesajınızın altındakı oxlar birindən digərinə keçir. Yeni sorğu qədər xərc tələb edir."
+      },
       "edit": "Redaktə et",
       "editing": "Siz mesajı dəyişirsiniz",
       "editLeave": "Olduğu kimi saxla",
@@ -59319,7 +59949,11 @@
         "finish": "Bitir",
         "cancel": "Səs girişini ləğv et",
         "elapsed": "Dinləməyə sərf olunan vaxt",
-        "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin."
+        "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin.",
+        "waits": "Diktə etdiyiniz nəsə hələ yazılmayıb.",
+        "keptDevice": "Dedikləriniz Bragnanı bağlasanız belə, bu cihazda saxlanılır.",
+        "leave": "Yazını sil",
+        "leaveWords": "Yalnız bu sözləri saxla"
       }
     },
     "guidance": {
@@ -59551,7 +60185,7 @@
         },
         "edit_messages": {
           "name": "Mesajı dəyişmək",
-          "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər."
+          "about": "İnsanlar göndərdikləri mesajı dəyişdirir və ya olduğu kimi yenidən işə salır, Bragnan da oradan yenidən cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə heç bir mesaj artıq dəyişdirilə bilməz və əvvəldən yenidən işə salınan mesaj ikinci dəfə göndərilir; artıq mövcud olan versiyalar hələ də oxuna bilər."
         },
         "thoughts": {
           "name": "Bragnan nə düşünür",
@@ -60146,8 +60780,25 @@
       "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
       "provider": "Təminatçı",
       "localHint": "Səsiniz bu serverdə qalır: başqa heç yerə göndərilmir. Sürət serverin aparatından asılıdır.",
-      "providerHint": "Yazılarınız və oxunacaq cavablar seçdiyiniz təminatçıya gedir, o da onları hesablayır.",
-      "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
+      "providerHint": "Dedikləriniz seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır.",
+      "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin.",
+      "listen": {
+        "title": "Danışdığınız zaman",
+        "instance": "Hamı üçün qərara alındığı kimi",
+        "now": {
+          "system": "İndi: hər kəsin brauzeri və ya telefonu.",
+          "local": "İndi: bu server. Dedikləriniz onun üzərində qalır.",
+          "provider": "İndi: {provider}. Öz açarınıza ehtiyac yoxdur və onun xərci büdcələrinizdə hesablanır."
+        }
+      },
+      "speak": {
+        "title": "Bragnan danışdığı zaman",
+        "hints": {
+          "system": "Pulsuzdur, heç nə qurmaq lazım deyil. Səslər cihazınızın səsləridir.",
+          "local": "Bu server cavabları oxuyur: bunun üçün başqa yerə göndərilmir. Səslər serverdə quraşdırılmış olanlardır.",
+          "provider": "Oxunacaq cavablar seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır."
+        }
+      }
     },
     "phoneWant": {
       "where": "Telefonunuzun təxminən bir kilometr daxilində olduğu yer",
@@ -60826,6 +61477,18 @@
           "name": "İşdə",
           "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
         }
+      },
+      "wish": {
+        "ask": "Bragnandan bunu hazırlamasını xahiş et",
+        "about": "Üzərində görmək istədiklərinizi deyin: köməkçiniz vidjetləri seçir və onları yerləşdirir. Sonradan hər şeyi dəyişə bilərsiniz.",
+        "example": "Bağım üçün səhifə: bu həftə nə etməli, hava və bitkilərimin siyahısı",
+        "ideas": {
+          "week": "Həftəm: təqvim, tapşırıqlar və hava",
+          "project": "Layihə: addımları, cədvəl və qeydlərim",
+          "news": "Hər səhər: mesajlarım, günüm və məni gözləyənlər"
+        },
+        "send": "Sorğunu hazırla",
+        "request": "Mənə səhifə hazırlayın: {wish}"
       },
       "first": {
         "label": "İlk nə açılır",
@@ -62028,7 +62691,7 @@
         "noDoubtAbout": "Bragnan-ը դեռ հարցնում է նախքան գաղտնիքը դուրս գալը կամ այն բանից հետո, երբ տեքստ է ստեղծվել այն ուղղորդելու համար։",
         "alwaysAbout": "Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
         "whatever": "Ամեն ինչ՝ անկախ գործողությունից",
-        "whateverAbout": "Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գաղտնիքն օգտագործելը, ինչ-որ բան ընդմիշտ ջնջելը կամ ձեր համակարգչում գործողություններ կատարելը, ինչպես նաև այն քիչ գործողությունների դեպքում, որոնց համար միշտ հարցնում է։ Ադմինիստրատորը կարող է ամեն ինչ մշտապես թույլատրել «Կառավարում» բաժնի «Ինքնավարություն» էջում։",
+        "whateverAbout": "Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գաղտնիքն օգտագործելը, ինչ-որ բան ընդմիշտ ջնջելը կամ ձեր համակարգչում գործողություններ կատարելը, ինչպես նաև այն քիչ գործողությունների դեպքում, որոնց համար միշտ հարցնում է։ Ադմինիստրատորը կարող է ամեն ինչ մշտապես թույլատրել «Ադմինիստրացիա» բաժնի «Ինքնավարություն» էջում։",
         "everything": "Ամեն ինչ {service}-ով",
         "everythingAbout": "{service}-ի յուրաքանչյուր գործողություն, նույնիսկ այն, որը չի կարող հետարկվել։",
         "everythingAlways": "{service}-ի յուրաքանչյուր գործողություն, բացի նրանցից, որոնք, ըստ դրա, ոչնչացնում են ինչ-որ բան։ Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
@@ -62505,6 +63168,12 @@
       "options": "Այս հաղորդագրության ընտրանքները",
       "whole": "Տեսնել ամբողջ հաղորդագրությունը",
       "yours": "Ձեր հարցումը",
+      "again": {
+        "name": "Նորից գործարկել",
+        "anew": "Նորից գործարկել սկզբից",
+        "goesOn": "Նույն հարցումը շարունակվում է արդեն գտնվածով։ Ոչինչ երկրորդ անգամ չի ուղարկվում։",
+        "about": "Ես պատասխանում եմ նույն հաղորդագրությանը սկզբից։ Այս պատասխանը մնում է՝ ձեր հաղորդագրության տակ գտնվող սլաքները տանում են մեկից մյուսը։ Այն արժե այնքան, որքան նոր հարցումը։"
+      },
       "edit": "Խմբագրել",
       "editing": "Դուք փոխում եք հաղորդագրություն",
       "editLeave": "Թողնել այնպես, ինչպես կար",
@@ -62953,7 +63622,11 @@
         "finish": "Ավարտել",
         "cancel": "Չեղարկել ձայնային մուտքագրումը",
         "elapsed": "Լսելու վրա ծախսված ժամանակ",
-        "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։"
+        "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։",
+        "waits": "Ձեր թելադրածից ինչ-որ բան դեռ գրված չէ։",
+        "keptDevice": "Ձեր ասածը պահվում է այս սարքում, նույնիսկ եթե փակեք Bragnan-ը։",
+        "leave": "Ջնջել ձայնագրությունը",
+        "leaveWords": "Պահել միայն այս բառերը"
       }
     },
     "guidance": {
@@ -63062,7 +63735,7 @@
       "sent": "Խնդրված է՝ {name}։ Ձեզ կտեղեկացնեն պատասխանի մասին։",
       "sentOff": "Խնդրվել է անջատել՝ {name}։ Ձեզ կտեղեկացնեն պատասխանի մասին։",
       "turnOn": "Միացնել",
-      "turnOnInfo": "Բացում է Կառավարումը, որտեղ դուք միացնում եք այն բոլորի համար։",
+      "turnOnInfo": "Բացում է Ադմինիստրացիան, որտեղ դուք միացնում եք այն բոլորի համար։",
       "tab": "Հնարավորություններ",
       "search": "Որոնել հատկություն",
       "none": "Ոչ մի հատկություն չի համապատասխանում։",
@@ -63185,7 +63858,7 @@
         },
         "edit_messages": {
           "name": "Հաղորդագրության փոփոխում",
-          "about": "Մարդիկ փոխում են իրենց ուղարկած հաղորդագրությունը, և Bragnan-ը նորից պատասխանում է այնտեղից։ Զրույցի առաջին տարբերակը մնում է, և հաղորդագրության տակ գտնվող սլաքները գնում են մեկից մյուսին։ Անջատված վիճակում ոչ մի հաղորդագրություն այլևս չի կարող փոփոխվել; արդեն գոյություն ունեցող տարբերակները դեռ կարելի է կարդալ։"
+          "about": "Մարդիկ փոխում են իրենց ուղարկած հաղորդագրությունը կամ այն նորից գործարկում են այնպես, ինչպես եղել է, և Bragnan-ը դրան նորից պատասխանում է այդտեղից։ Զրույցի առաջին տարբերակը մնում է, և հաղորդագրության տակ գտնվող սլաքները տանում են մեկից մյուսը։ Անջատված վիճակում ոչ մի հաղորդագրություն այլևս չի կարող փոխվել, և սկզբից նորից գործարկվածը երկրորդ անգամ է ուղարկվում։ Արդեն առկա տարբերակները դեռ կարելի է կարդալ։"
         },
         "thoughts": {
           "name": "Ինչ է մտածում Bragnan-ը",
@@ -63780,8 +64453,25 @@
       "conversationNeeds": "Նախ միացրեք «Կարդալ պատասխանները բարձրաձայն» տարբերակը։",
       "provider": "Մատակարար",
       "localHint": "Ձեր ձայնը մնում է այս սերվերում. ոչինչ չի ուղարկվում այլ տեղ։ Արագությունը կախված է սերվերի ապարատային ապահովումից։",
-      "providerHint": "Ձեր ձայնագրությունները և կարդալու պատասխանները գնում են ձեր ընտրած մատակարարին, որը դրանք հաշվարկում է։",
-      "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում։ Ավելացրեք մեկը Մոդելներ բաժնում։"
+      "providerHint": "Այն, ինչ դուք ասում եք, ուղարկվում է ձեր ընտրած մատակարարին, որը դրա համար հաշիվ է ներկայացնում։",
+      "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում։ Ավելացրեք մեկը Մոդելներ բաժնում։",
+      "listen": {
+        "title": "Երբ դուք խոսում եք",
+        "instance": "Ինչպես որոշված է բոլորի համար",
+        "now": {
+          "system": "Հիմա՝ յուրաքանչյուր մարդու զննարկիչը կամ հեռախոսը։",
+          "local": "Հիմա՝ այս սերվերը։ Ասածը մնում է դրա վրա։",
+          "provider": "Հիմա՝ {provider}։ Ձեզ սեփական բանալի պետք չէ, և դրա արժեքը հաշվվում է ձեր բյուջեներում։"
+        }
+      },
+      "speak": {
+        "title": "Երբ Bragnan-ը խոսում է",
+        "hints": {
+          "system": "Անվճար է, ոչինչ կարգավորելու կարիք չկա։ Ձայները ձեր սարքի ձայներն են։",
+          "local": "Այս սերվերը կարդում է պատասխանները։ Դրանք այդ նպատակով այլ տեղ չեն ուղարկվում։ Ձայները դրա վրա տեղադրվածներն են։",
+          "provider": "Կարդացվելիք պատասխանները ուղարկվում են ձեր ընտրած մատակարարին, որը դրանց համար հաշիվ է ներկայացնում։"
+        }
+      }
     },
     "phoneWant": {
       "where": "Որտեղ է ձեր հեռախոսը, մոտավորապես մեկ կիլոմետրի սահմաններում",
@@ -64460,6 +65150,18 @@
           "name": "Աշխատանքում",
           "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ և ձեր ավտոմատացումները։"
         }
+      },
+      "wish": {
+        "ask": "Խնդրեք Bragnan-ին պատրաստել այն",
+        "about": "Ասեք, թե ինչ եք ուզում տեսնել դրա վրա։ Ձեր օգնականը ընտրում է վիջեթները և դասավորում դրանք։ Դուք կարող եք ամեն ինչ փոխել հետագայում։",
+        "example": "Էջ իմ այգու համար՝ ինչ անել այս շաբաթ, եղանակը և իմ բույսերի ցանկը",
+        "ideas": {
+          "week": "Իմ շաբաթը՝ օրացույց, առաջադրանքներ և եղանակ",
+          "project": "Նախագիծ՝ դրա քայլերը, աղյուսակ և իմ նշումները",
+          "news": "Ամեն առավոտ՝ իմ հաղորդագրությունները, իմ օրը և այն, ինչ սպասում է ինձ"
+        },
+        "send": "Պատրաստեք հարցումը",
+        "request": "Ինձ համար էջ պատրաստեք՝ {wish}"
       },
       "first": {
         "label": "Ինչն է բացվում առաջինը",
@@ -66139,6 +66841,12 @@
       "options": "ამ შეტყობინების ვარიანტები",
       "whole": "იხილეთ მთელი შეტყობინება",
       "yours": "თქვენი მოთხოვნა",
+      "again": {
+        "name": "ხელახლა გაშვება",
+        "anew": "თავიდან ხელახლა გაშვება",
+        "goesOn": "იგივე მოთხოვნა აგრძელებს მუშაობას იმით, რაც უკვე იპოვა. მეორედ არაფერი იგზავნება.",
+        "about": "მე ვპასუხობ იმავე შეტყობინებას თავიდან. ეს პასუხი რჩება: თქვენი შეტყობინების ქვეშ არსებული ისრები ერთიდან მეორეზე გადადის. ეს იმდენივე ღირს, რამდენიც ახალი მოთხოვნა."
+      },
       "edit": "რედაქტირება",
       "editing": "თქვენ ცვლით შეტყობინებას",
       "editLeave": "დატოვება ისე, როგორც იყო",
@@ -66587,7 +67295,11 @@
         "finish": "დასრულება",
         "cancel": "ხმოვანი შეყვანის გაუქმება",
         "elapsed": "მოსმენაზე დახარჯული დრო",
-        "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა."
+        "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა.",
+        "waits": "თქვენ მიერ ნაკარნახევი რაღაც ჯერ არ არის ჩაწერილი.",
+        "keptDevice": "რაც თქვით, ამ მოწყობილობაზეა შენახული, Bragnan-ის დახურვის შემთხვევაშიც კი.",
+        "leave": "ჩანაწერის წაშლა",
+        "leaveWords": "მხოლოდ ამ სიტყვების დატოვება"
       }
     },
     "guidance": {
@@ -66819,7 +67531,7 @@
         },
         "edit_messages": {
           "name": "შეტყობინების შეცვლა",
-          "about": "ადამიანები ცვლიან მათ მიერ გაგზავნილ შეტყობინებას, და Bragnan პასუხობს მას იქიდან. საუბრის პირველი ვერსია რჩება, და შეტყობინების ქვეშ ისრები მიდის ერთიდან მეორეზე. გამორთვის შემთხვევაში, არცერთი შეტყობინების შეცვლა აღარ შეიძლება; უკვე არსებული ვერსიების წაკითხვა მაინც შეიძლება."
+          "about": "ადამიანები ცვლიან გაგზავნილ შეტყობინებას ან ხელახლა უშვებენ მას ისე, როგორც იყო, და Bragnan კვლავ პასუხობს მას იქიდან. საუბრის პირველი ვერსია რჩება, ხოლო შეტყობინების ქვეშ არსებული ისრები ერთიდან მეორეზე გადადის. გამორთულ მდგომარეობაში ვერცერთი შეტყობინების შეცვლა აღარ შეიძლება, ხოლო თავიდან ხელახლა გაშვებული შეტყობინება მეორედ იგზავნება; უკვე არსებული ვერსიების წაკითხვა კვლავ შესაძლებელია."
         },
         "thoughts": {
           "name": "რას ფიქრობს Bragnan",
@@ -67414,8 +68126,25 @@
       "conversationNeeds": "ჯერ ჩართეთ პასუხების ხმამაღლა წაკითხვა.",
       "provider": "პროვაიდერი",
       "localHint": "თქვენი ხმა რჩება ამ სერვერზე: არაფერი იგზავნება სხვაგან. სიჩქარე დამოკიდებულია სერვერის აპარატურაზე.",
-      "providerHint": "თქვენი ჩანაწერები და წასაკითხი პასუხები მიდიან თქვენს მიერ არჩეულ პროვაიდერთან, რომელიც მათ ბილინგს უწევს.",
-      "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში."
+      "providerHint": "რასაც ამბობთ, გადაეცემა თქვენ მიერ არჩეულ პროვაიდერს, რომელიც ამისთვის დაგირიცხავთ.",
+      "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში.",
+      "listen": {
+        "title": "როცა თქვენ ლაპარაკობთ",
+        "instance": "როგორც ყველასთვის გადაწყდა",
+        "now": {
+          "system": "ახლა: თითოეული ადამიანის ბრაუზერი ან ტელეფონი.",
+          "local": "ახლა: ეს სერვერი. რასაც ამბობთ, მასზე რჩება.",
+          "provider": "ახლა: {provider}. საკუთარი გასაღები არ გჭირდებათ და მისი ღირებულება თქვენს ბიუჯეტებში ითვლება."
+        }
+      },
+      "speak": {
+        "title": "როცა Bragnan ლაპარაკობს",
+        "hints": {
+          "system": "უფასოა, არაფრის მოწყობა არ სჭირდება. ხმები თქვენი მოწყობილობის ხმებია.",
+          "local": "ეს სერვერი კითხულობს პასუხებს: ამისთვის ისინი სხვაგან არ იგზავნება. ხმები მასზე დაყენებულია.",
+          "provider": "წასაკითხი პასუხები გადაეცემა თქვენ მიერ არჩეულ პროვაიდერს, რომელიც ამისთვის დაგირიცხავთ."
+        }
+      }
     },
     "phoneWant": {
       "where": "სად არის თქვენი ტელეფონი, დაახლოებით ერთი კილომეტრის ფარგლებში",
@@ -68094,6 +68823,18 @@
           "name": "სამსახურში",
           "about": "თქვენი დავალებები, ჩანაწერი, რაც გელოდებათ და თქვენი ავტომატიზაციები."
         }
+      },
+      "wish": {
+        "ask": "სთხოვეთ Bragnan-ს, რომ შექმნას ის",
+        "about": "თქვით, რისი ნახვა გსურთ მასზე: თქვენი ასისტენტი აირჩევს ვიჯეტებს და დაალაგებს მათ. ყველაფრის შეცვლა შემდეგ შეგიძლიათ.",
+        "example": "გვერდი ჩემი ბაღისთვის: რა უნდა გავაკეთო ამ კვირაში, ამინდი და ჩემი მცენარეების სია",
+        "ideas": {
+          "week": "ჩემი კვირა: კალენდარი, დავალებები და ამინდი",
+          "project": "პროექტი: მისი ნაბიჯები, ცხრილი და ჩემი შენიშვნები",
+          "news": "ყოველ დილით: ჩემი შეტყობინებები, ჩემი დღე და რაც მელოდება"
+        },
+        "send": "მოთხოვნის მომზადება",
+        "request": "შემიქმენით გვერდი: {wish}"
       },
       "first": {
         "label": "რა იხსნება პირველი",
@@ -69773,6 +70514,12 @@
       "options": "Bu mesaj için seçenekler",
       "whole": "Mesajın tamamını gör",
       "yours": "Talebiniz",
+      "again": {
+        "name": "Yeniden başlat",
+        "anew": "Baştan yeniden başlat",
+        "goesOn": "Aynı istek, zaten bulduğu şeyle devam eder. Hiçbir şey ikinci kez gönderilmez.",
+        "about": "Aynı mesajı baştan yanıtlıyorum. Bu yanıt kalır: mesajınızın altındaki oklar birinden diğerine gider. Yeni bir istek kadar maliyetlidir."
+      },
       "edit": "Düzenle",
       "editing": "Bir mesajı değiştiriyorsunuz",
       "editLeave": "Olduğu gibi bırak",
@@ -70221,7 +70968,11 @@
         "finish": "Bitir",
         "cancel": "Sesli girişi iptal et",
         "elapsed": "Dinleme süresi",
-        "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin."
+        "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin.",
+        "waits": "Dikte ettiğiniz bir şey henüz yazıya dökülmedi.",
+        "keptDevice": "Söyledikleriniz, Bragnan'ı kapatsanız bile bu cihazda saklanır.",
+        "leave": "Kaydı sil",
+        "leaveWords": "Yalnızca bu kelimeleri tut"
       }
     },
     "guidance": {
@@ -70453,7 +71204,7 @@
         },
         "edit_messages": {
           "name": "Mesajı değiştirme",
-          "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir."
+          "about": "İnsanlar gönderdikleri bir mesajı değiştirir ya da olduğu gibi yeniden başlatır ve Bragnan oradan tekrar yanıtlar. Konuşmanın ilk sürümü kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken hiçbir mesaj artık değiştirilemez ve baştan yeniden başlatılan bir mesaj ikinci kez gönderilir; orada bulunan sürümler yine de okunabilir."
         },
         "thoughts": {
           "name": "Bragnan'ın düşündükleri",
@@ -71048,8 +71799,25 @@
       "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
       "provider": "Sağlayıcı",
       "localHint": "Sesiniz bu sunucuda kalır: başka hiçbir yere gönderilmez. Hız, sunucunun donanımına bağlıdır.",
-      "providerHint": "Kayıtlarınız ve okunacak yanıtlar, seçtiğiniz sağlayıcıya gider ve sağlayıcı bunları faturalandırır.",
-      "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
+      "providerHint": "Söyledikleriniz, bunun ücretini faturalandıran seçtiğiniz sağlayıcıya gider.",
+      "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin.",
+      "listen": {
+        "title": "Siz konuştuğunuzda",
+        "instance": "Herkes için kararlaştırıldığı gibi",
+        "now": {
+          "system": "Şimdi: her kişinin tarayıcısı veya telefonu.",
+          "local": "Şimdi: bu sunucu. Söyledikleriniz bu sunucuda kalır.",
+          "provider": "Şimdi: {provider}. Kendi anahtarınıza ihtiyacınız yok ve maliyeti bütçelerinize yansır."
+        }
+      },
+      "speak": {
+        "title": "Bragnan konuştuğunda",
+        "hints": {
+          "system": "Ücretsiz, kurulum gerektirmez. Sesler cihazınızın sesleridir.",
+          "local": "Bu sunucu yanıtları okur: bunun için başka hiçbir yere gönderilmez. Sesler sunucuda yüklü olanlardır.",
+          "provider": "Okunacak yanıtlar, ücretlerini faturalandıran seçtiğiniz sağlayıcıya gider."
+        }
+      }
     },
     "phoneWant": {
       "where": "Telefonunuzun yaklaşık bir kilometre içinde olduğu yer",
@@ -71728,6 +72496,18 @@
           "name": "İşte",
           "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
         }
+      },
+      "wish": {
+        "ask": "Bragnan'dan yapmasını isteyin",
+        "about": "Üzerinde görmek istediklerinizi söyleyin: asistanınız bileşenleri seçer ve düzenler. Sonrasında her şeyi değiştirebilirsiniz.",
+        "example": "Bahçem için bir sayfa: bu hafta yapılacaklar, hava durumu ve bitkilerimin listesi",
+        "ideas": {
+          "week": "Haftam: takvim, görevler ve hava durumu",
+          "project": "Bir proje: adımları, bir tablo ve notlarım",
+          "news": "Her sabah: mesajlarım, günüm ve beni bekleyenler"
+        },
+        "send": "İsteği hazırlayın",
+        "request": "Bana bir sayfa yapın: {wish}"
       },
       "first": {
         "label": "İlk açılan",
@@ -73407,6 +74187,12 @@
       "options": "Параметры этого сообщения",
       "whole": "Посмотреть всё сообщение",
       "yours": "Ваш запрос",
+      "again": {
+        "name": "Запустить снова",
+        "anew": "Запустить снова с начала",
+        "goesOn": "Тот же запрос продолжается с тем, что уже было найдено. Ничего не отправляется второй раз.",
+        "about": "Я отвечаю на то же сообщение с начала. Этот ответ сохраняется: стрелки под вашим сообщением ведут от одного к другому. Это стоит столько же, сколько новый запрос."
+      },
       "edit": "Изменить",
       "editing": "Вы изменяете сообщение",
       "editLeave": "Оставить как было",
@@ -73855,7 +74641,11 @@
         "finish": "Завершить",
         "cancel": "Отменить голосовой ввод",
         "elapsed": "Время прослушивания",
-        "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова."
+        "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова.",
+        "waits": "Что-то из продиктованного вами ещё не записано.",
+        "keptDevice": "То, что вы сказали, сохранено на этом устройстве, даже если вы закроете Bragnan.",
+        "leave": "Удалить запись",
+        "leaveWords": "Оставить только эти слова"
       }
     },
     "guidance": {
@@ -74087,7 +74877,7 @@
         },
         "edit_messages": {
           "name": "Изменение сообщения",
-          "about": "Люди изменяют отправленное сообщение, и Bragnan отвечает на него заново. Первая версия беседы сохраняется, а стрелки под сообщением ведут от одной к другой. Если выключено, ни одно сообщение больше нельзя изменить; уже существующие версии по-прежнему можно прочитать."
+          "about": "Люди изменяют отправленное сообщение или запускают его снова в исходном виде, и Bragnan отвечает на него заново. Первая версия разговора сохраняется, а стрелки под сообщением ведут от одной к другой. Если выключено, сообщения больше нельзя изменять, а сообщение, запущенное снова с начала, отправляется второй раз; уже существующие версии по-прежнему можно читать."
         },
         "thoughts": {
           "name": "Что думает Bragnan",
@@ -74682,8 +75472,25 @@
       "conversationNeeds": "Сначала включите «Читать ответы вслух».",
       "provider": "Поставщик",
       "localHint": "Ваш голос остаётся на этом сервере: ничего не отправляется вовне. Скорость зависит от аппаратного обеспечения сервера.",
-      "providerHint": "Ваши записи и ответы для озвучивания отправляются выбранному поставщику, который выставляет счёт за них.",
-      "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели."
+      "providerHint": "То, что вы говорите, передаётся выбранному вами провайдеру, который выставляет за это счёт.",
+      "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели.",
+      "listen": {
+        "title": "Когда вы говорите",
+        "instance": "Как решено для всех",
+        "now": {
+          "system": "Сейчас: браузер или телефон каждого человека.",
+          "local": "Сейчас: этот сервер. То, что вы говорите, остаётся на нём.",
+          "provider": "Сейчас: {provider}. Вам не нужен собственный ключ, а его стоимость учитывается в ваших бюджетах."
+        }
+      },
+      "speak": {
+        "title": "Когда Bragnan говорит",
+        "hints": {
+          "system": "Бесплатно, ничего настраивать не нужно. Используются голоса вашего устройства.",
+          "local": "Этот сервер озвучивает ответы: для этого они больше никуда не отправляются. Используются голоса, установленные на нём.",
+          "provider": "Ответы для озвучивания передаются выбранному вами провайдеру, который выставляет за них счёт."
+        }
+      }
     },
     "phoneWant": {
       "where": "Где находится ваш телефон, с точностью до километра",
@@ -75362,6 +76169,18 @@
           "name": "На работе",
           "about": "Ваши задачи, заметка, то, что вас ждёт, и ваши автоматизации."
         }
+      },
+      "wish": {
+        "ask": "Попросите Bragnan создать её",
+        "about": "Опишите, что вы хотите видеть на ней: ваш ассистент выберет виджеты и расположит их. Всё можно будет изменить потом.",
+        "example": "Страница для моего сада: что делать на этой неделе, погода и список моих растений",
+        "ideas": {
+          "week": "Моя неделя: календарь, задачи и погода",
+          "project": "Проект: его этапы, таблица и мои заметки",
+          "news": "Каждое утро: мои сообщения, мой день и то, что меня ждёт"
+        },
+        "send": "Подготовить запрос",
+        "request": "Создайте мне страницу: {wish}"
       },
       "first": {
         "label": "Что открывается первым",
@@ -77041,6 +77860,12 @@
       "options": "Параметри цього повідомлення",
       "whole": "Переглянути все повідомлення",
       "yours": "Ваш запит",
+      "again": {
+        "name": "Запустити знову",
+        "anew": "Запустити знову з початку",
+        "goesOn": "Той самий запит продовжується з тим, що вже було знайдено. Нічого не надсилається вдруге.",
+        "about": "Я відповідаю на те саме повідомлення з початку. Ця відповідь залишається: стрілки під вашим повідомленням ведуть від однієї до іншої. Це коштує стільки ж, скільки новий запит."
+      },
       "edit": "Редагувати",
       "editing": "Ви редагуєте повідомлення",
       "editLeave": "Залишити як було",
@@ -77489,7 +78314,11 @@
         "finish": "Завершити",
         "cancel": "Скасувати голосове введення",
         "elapsed": "Час прослуховування",
-        "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз."
+        "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз.",
+        "waits": "Дещо з продиктованого вами ще не записано.",
+        "keptDevice": "Те, що ви сказали, збережено на цьому пристрої, навіть якщо ви закриєте Bragnan.",
+        "leave": "Видалити запис",
+        "leaveWords": "Залишити лише ці слова"
       }
     },
     "guidance": {
@@ -77721,7 +78550,7 @@
         },
         "edit_messages": {
           "name": "Зміна повідомлення",
-          "about": "Люди змінюють надіслане повідомлення, і Bragnan відповідає на нього знову з цього місця. Перша версія розмови залишається, а стрілки під повідомленням ведуть від однієї до іншої. Якщо вимкнено, жодне повідомлення більше не можна змінити; вже наявні версії все ще можна читати."
+          "about": "Люди змінюють надіслане повідомлення або запускають його знову таким, яким воно було, і Bragnan відповідає на нього знову з цього місця. Перша версія розмови залишається, а стрілки під повідомленням ведуть від однієї до іншої. Якщо вимкнено, жодне повідомлення більше не можна змінити, а запущене знову з початку надсилається вдруге; наявні версії все ще можна прочитати."
         },
         "thoughts": {
           "name": "Що думає Bragnan",
@@ -78316,8 +79145,25 @@
       "conversationNeeds": "Спочатку увімкніть «Читати відповіді вголос».",
       "provider": "Постачальник",
       "localHint": "Ваш голос залишається на цьому сервері: нікуди більше не надсилається. Швидкість залежить від апаратного забезпечення сервера.",
-      "providerHint": "Ваші записи та відповіді для читання надсилаються обраному постачальнику, який їх тарифікує.",
-      "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях."
+      "providerHint": "Те, що ви говорите, надсилається обраному вами постачальнику, який виставляє за це рахунок.",
+      "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях.",
+      "listen": {
+        "title": "Коли ви говорите",
+        "instance": "Як вирішено для всіх",
+        "now": {
+          "system": "Зараз: браузер або телефон кожної людини.",
+          "local": "Зараз: цей сервер. Те, що ви кажете, залишається на ньому.",
+          "provider": "Зараз: {provider}. Вам не потрібен власний ключ, а його вартість враховується у ваших бюджетах."
+        }
+      },
+      "speak": {
+        "title": "Коли Bragnan говорить",
+        "hints": {
+          "system": "Безкоштовно, нічого налаштовувати не потрібно. Голоси — це голоси вашого пристрою.",
+          "local": "Цей сервер озвучує відповіді: для цього вони більше нікуди не надсилаються. Голоси — ті, що встановлені на ньому.",
+          "provider": "Відповіді для озвучення надсилаються обраному вами постачальнику, який виставляє за них рахунок."
+        }
+      }
     },
     "phoneWant": {
       "where": "Де знаходиться ваш телефон, приблизно в межах кілометра",
@@ -78996,6 +79842,18 @@
           "name": "На роботі",
           "about": "Ваші завдання, нотатка, те, що на вас чекає, і ваші автоматизації."
         }
+      },
+      "wish": {
+        "ask": "Попросіть Bragnan створити її",
+        "about": "Скажіть, що ви хочете бачити на ній: ваш помічник обере віджети та розташує їх. Ви зможете змінити все пізніше.",
+        "example": "Сторінка для мого саду: що робити цього тижня, погода та список моїх рослин",
+        "ideas": {
+          "week": "Мій тиждень: календар, завдання та погода",
+          "project": "Проєкт: його кроки, таблиця та мої нотатки",
+          "news": "Щоранку: мої повідомлення, мій день і те, що на мене чекає"
+        },
+        "send": "Підготувати запит",
+        "request": "Створіть мені сторінку: {wish}"
       },
       "first": {
         "label": "Що відкривається першим",

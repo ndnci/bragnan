@@ -313,7 +313,7 @@
       "unknown": "Bu komutu bilmiyorum. Liste için {help} gönderin.",
       "fresh": "Burada yeni bir konuşma başlıyor. Ne yapmak istersiniz?",
       "nothing_to_stop": "Bu sohbette yapılan bir şey yok. Bağlantıyı kesmek için {unlink} gönderin.",
-      "nothing_to_retry": "Son isteğiniz başarısız olmadı: tekrar denenecek bir şey yok.",
+      "nothing_to_retry": "Burada tekrar denenecek bir şey yok: son isteğiniz hâlâ sürüyor veya henüz bir şey istemediniz.",
       "retried": "Tekrar deniyorum.",
       "open": "Bragnan'ınız: {url}",
       "nothing_going": "Devam eden bir şey yok.",

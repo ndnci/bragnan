@@ -7,7 +7,7 @@ import { KeptAsSaid, useEditMessage, useIsEdited } from "@/lib/versions";
 import { FirstNote } from "./FirstNote";
 import { HandedBy } from "./HandedBy";
 import { Marks } from "./Marks";
-import { MessageTools, useMessageMenu } from "./MessageMenu";
+import { MessageTools, useMessageMenu, type Again } from "./MessageMenu";
 import { MessageVersions } from "./MessageVersions";
 
 /** What the person asked, as their message in a thread or over its answer, with what can be done with it. */
@@ -16,6 +16,7 @@ export function Asked({
   question,
   busy,
   handedBy = null,
+  again,
   marks = true,
 }: {
   runId: string;
@@ -24,6 +25,7 @@ export function Asked({
   busy: boolean;
   /** The request that wrote these words instead of the person. */
   handedBy?: OtherRequest | null;
+  again?: Again;
   /** What the request works with is read and shown: not for one that is far from the screen. */
   marks?: boolean;
 }) {
@@ -44,6 +46,7 @@ export function Asked({
             busy={busy}
             menu={menu}
             onEdit={handedBy || kept ? undefined : edit}
+            again={again}
           />
           <MessageVersions runId={runId} />
         </span>

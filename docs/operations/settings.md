@@ -115,6 +115,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The most the memory of each person spends by itself in a day, in hundredths of the currency (`1` to `10000`, `0` for no limit; `20` by default) | `BRAGNAN_MEMORY_DAILY` |
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
+| What writes down what people say when they dictate or send a voice message, for who chose nothing: each person's `device` (the default), this `server` or a `provider`; the identifier of a provider shared with everyone; the model ([Voice](voice.md#for-everyone)) | `BRAGNAN_DICTATION`, `BRAGNAN_DICTATION_PROVIDER`, `BRAGNAN_DICTATION_MODEL` |
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
 | Requests of the same person tell each other what they find, wait for one another and hand work over, and so do the helpers of a request (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_REQUESTS_TOGETHER` |
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |

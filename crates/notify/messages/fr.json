@@ -313,7 +313,7 @@
       "unknown": "Je ne connais pas cette commande. Envoyez {help} pour la liste.",
       "fresh": "Une nouvelle conversation commence ici. Que souhaitez-vous faire ?",
       "nothing_to_stop": "Rien n’est en cours dans ce chat. Pour le dissocier, envoyez {unlink}.",
-      "nothing_to_retry": "Votre dernière demande ici n’a pas échoué : il n’y a rien à réessayer.",
+      "nothing_to_retry": "Il n’y a rien à relancer ici : votre dernière demande est encore en cours, ou vous n’avez encore rien demandé.",
       "retried": "Je réessaie.",
       "open": "Votre Bragnan : {url}",
       "nothing_going": "Rien n’est en cours.",

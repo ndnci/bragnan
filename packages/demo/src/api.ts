@@ -51,6 +51,7 @@ const INTERPRET = "/api/v1/voice/interpret";
 const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
 const VERSION = /^\/api\/v1\/runs\/([^/]+)\/version$/;
 const COMPARE = /^\/api\/v1\/runs\/([^/]+)\/compare$/;
+const RETRY = /^\/api\/v1\/runs\/([^/]+)\/retry$/;
 const SEEN = /^\/api\/v1\/runs\/([^/]+)\/seen$/;
 const CANCEL = /^\/api\/v1\/runs\/([^/]+)\/cancel$/;
 const CARD = /^\/api\/v1\/runs\/board\/([^/]+)$/;
@@ -326,6 +327,8 @@ export class DemoApi {
     }
     const compared = m === "POST" && COMPARE.exec(path)?.[1];
     if (compared) return this.compare(compared, input);
+    const again = method === "POST" && isItem(input) && input.anew === true && RETRY.exec(path)?.[1];
+    if (again) return this.anew(again);
     const version = m === "POST" && VERSION.exec(path)?.[1];
     if (version && !this.board.has(version)) return this.refuse("POST /api/v1/runs/{id}/version");
     if (version)
@@ -793,6 +796,18 @@ export class DemoApi {
         sent.thinking === "quick" || sent.thinking === "deep" ? sent.thinking : (run.thinking ?? null),
       accept_all: typeof sent.accept_all === "boolean" ? sent.accept_all : goesOn,
     };
+  }
+
+  /** The same message again: what was answered the first time, as another version of it. */
+  private anew(id: string): Response {
+    const question = this.board.questionOf(id);
+    if (question === undefined) return this.refuse("POST /api/v1/runs/{id}/retry");
+    const { run } = this.answered(question, this.options.unknownReply());
+    const first = this.streams.get(id) ?? this.entries.get(`GET ${RUNS}/${id}/events/stream`)?.body;
+    if (typeof first === "string") this.streams.set(String(run.id), first);
+    this.keep({ ...run, question });
+    this.ask(run, question, this.streams.get(String(run.id)) ?? "", { edits: id });
+    return json(200, run);
   }
 
   /** The same message to other models: each says that this is a demo, as any request nobody recorded. */

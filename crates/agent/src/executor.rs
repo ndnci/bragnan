@@ -124,6 +124,12 @@ a line ```, before anything that is not in it.";
 const ANSWER_NOW: &str = "[System notice] Your last reply was empty: nobody saw a word of it. Do not think at \
 length again: call the next tool now, or write your answer with what you already have.";
 const MAX_REPLY_CHARS: usize = 100_000;
+/// The result of an action the person stopped: read again when they launch the request again, which goes on from there.
+const STOPPED: &str = "Interrupted: the user stopped the request while this action ran. If the work goes on, they \
+launched it again: do this action again when it is still needed.";
+/// The same for one that may have done something.
+const STOPPED_UNSURE: &str = "Interrupted: the user stopped the request while this action ran, and whether it took \
+effect is uncertain. If the work goes on, they launched it again: look at what is there before doing this action again.";
 /// The switch of what a model thinks, in `contracts/features.json`.
 const SHOW_THOUGHTS: &str = "thoughts";
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
@@ -4666,7 +4672,11 @@ impl AgentLoop<'_> {
         // Already finished in an earlier attempt: replay the stored result.
         if step.status.is_terminal() {
             return Ok(CallResult::Done(step.result.unwrap_or_else(|| {
-                error_record("The outcome of this action is unknown.")
+                error_record(match step.status {
+                    StepStatus::Cancelled => STOPPED,
+                    StepStatus::Uncertain => STOPPED_UNSURE,
+                    _ => "The outcome of this action is unknown.",
+                })
             })));
         }
 
@@ -5077,12 +5087,12 @@ impl AgentLoop<'_> {
                     // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
                     self.stop.by_person()?;
                     let (status, summary, told) = if def.effect == Effect::Read {
-                        (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
+                        (StepStatus::Cancelled, "Stopped at your request.", STOPPED)
                     } else {
                         (
                             StepStatus::Uncertain,
                             "Stopped at your request: whether this action took effect is unknown.",
-                            "The user stopped this action; whether it took effect is uncertain.",
+                            STOPPED_UNSURE,
                         )
                     };
                     return self.finish_call(run, step.id, status, summary, error_record(told)).await;

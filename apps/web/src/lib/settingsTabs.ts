@@ -469,7 +469,7 @@ export const settingsTabs: SettingsTab[] = [
     panel: "admin",
     needs: "models",
     icon: IconMicrophone,
-    search: ["voice.local"],
+    search: ["voice.local", "options.units.dictation"],
   },
   {
     id: "memory",

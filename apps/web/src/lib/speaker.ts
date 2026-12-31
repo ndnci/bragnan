@@ -5,6 +5,7 @@
  */
 
 import { useSyncExternalStore } from "react";
+import { ApiError } from "@bragnan/sdk";
 import { speakText } from "./api";
 import { speaks } from "@bragnan/client/interpreter";
 import { chunkText } from "@bragnan/client/speech";
@@ -23,6 +24,9 @@ export interface SpeakOptions {
   onEnd?: () => void;
   onError?: (e: unknown) => void;
 }
+
+/** The server has no voice, or it does not answer. */
+const mute = (e: unknown) => e instanceof ApiError && e.status === 503;
 
 /** No voice of this device speaks the language. */
 export class NoVoice extends Error {}
@@ -65,7 +69,16 @@ class Speaker {
     this.set(true);
     try {
       if (opts.mode === "system") await this.withBrowser(chunks, opts, generation);
-      else await this.withServer(chunks, opts, generation);
+      else {
+        let heard = false;
+        await this.withServer(chunks, opts, generation, () => (heard = true)).catch(async (e: unknown) => {
+          if (heard || !mute(e) || !("speechSynthesis" in window)) throw e;
+          // This device reads instead, with a voice of its own: who chose the server sends nothing elsewhere.
+          await this.withBrowser(chunks, { ...opts, voice: null }, generation, true).catch(() => {
+            throw e;
+          });
+        });
+      }
       if (generation === this.generation) {
         this.set(false);
         opts.onEnd?.();
@@ -78,13 +91,14 @@ class Speaker {
     }
   }
 
-  private async withBrowser(chunks: string[], opts: SpeakOptions, generation: number) {
+  private async withBrowser(chunks: string[], opts: SpeakOptions, generation: number, here = false) {
     if (!("speechSynthesis" in window)) throw new Error("unsupported");
     const synth = window.speechSynthesis;
     const all = synth.getVoices();
-    const of = opts.onlyLang ? all.filter((v) => speaks(v.lang, opts.lang)) : all;
+    const near = here ? all.filter((v) => v.localService) : all;
+    const of = opts.onlyLang ? near.filter((v) => speaks(v.lang, opts.lang)) : near;
     // A browser that has not listed its voices yet says nothing of them.
-    if (all.length > 0 && of.length === 0) throw new NoVoice();
+    if ((here || all.length > 0) && of.length === 0) throw new NoVoice();
     const chosen = of.some((v) => v.name === opts.voice) ? opts.voice : null;
     const voice = pickSystemVoice(of, opts.lang, chosen);
     for (const chunk of chunks) {
@@ -101,7 +115,7 @@ class Speaker {
     }
   }
 
-  private async withServer(chunks: string[], opts: SpeakOptions, generation: number) {
+  private async withServer(chunks: string[], opts: SpeakOptions, generation: number, onHeard: () => void) {
     const abort = new AbortController();
     this.abort = abort;
     const lang = opts.lang.split(/[-_]/)[0];
@@ -111,6 +125,7 @@ class Speaker {
     for (let i = 0; i < chunks.length && next; i++) {
       const blob = await next;
       if (generation !== this.generation) return;
+      onHeard();
       next = i + 1 < chunks.length ? piece(i + 1) : null;
       // Keep the next fetch from failing unobserved while this piece plays.
       next?.catch(() => undefined);
