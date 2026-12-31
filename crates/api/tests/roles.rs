@@ -236,6 +236,7 @@ const OPEN: &[&str] = &[
     "POST /shared/answer",
     "POST /shared/app",
     "POST /shared/page",
+    "GET /shared/page-picture/{id}",
     "GET /shared/page/{slug}",
 ];
 /// Refuse a wrong signature, or a wrong secret in the address, as they would refuse a stranger.
