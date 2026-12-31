@@ -290,6 +290,7 @@ mod tests {
         assert!(!v.signed(body, None));
         let headers = [("x-viber-content-signature".to_owned(), good)];
         let hook = Hook {
+            at: None,
             get: false,
             headers: &headers,
             query: &[],

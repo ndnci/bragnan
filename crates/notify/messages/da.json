@@ -46,6 +46,8 @@
   "model_instead": "{provider} anbefaler {model}.",
   "domain_failing_title": "{domain} når ikke længere Bragnan",
   "domain_failing_body": "Dets DNS-poster er ændret: det peger ikke længere på denne server. Tjek dem i Administration, Domæner.",
+  "domain_former_title": "Noget bruger stadig {domain}",
+  "domain_former_body": "Det er ikke længere hovedadressen for Bragnan. Intet er gået tabt. Under Administration, Domains kan du se, hvad der stadig bruger den, og hvilken adresse der i stedet skal angives.",
   "submission_title": "{app} {version} venter på gennemgang",
   "submission_body": "Gennemgå det i Apps, Udgiv: kontroller, tilladelser og filer er listet der.",
   "published_title": "{app} {version} er udgivet",

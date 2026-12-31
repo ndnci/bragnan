@@ -26,6 +26,8 @@ pub struct AppState {
     /// before every certificate it would get.
     pub domain_name_limiter: Arc<RateLimiter>,
     pub domains_limiter: Arc<RateLimiter>,
+    /// What still calls a former main domain (ADR-0265).
+    pub other_domains: Arc<crate::other_domain::OtherDomains>,
     /// Live run notifications (one LISTEN connection per process).
     pub hub: EventHub,
     /// Vault envelope (master keyring loaded from BRAGNAN_MASTER_KEY_FILE at startup).
@@ -150,6 +152,7 @@ impl AppState {
             app_call_limiter: Arc::new(RateLimiter::new(60, Duration::from_secs(60))),
             domain_name_limiter: Arc::new(RateLimiter::new(20, Duration::from_secs(60))),
             domains_limiter: Arc::new(RateLimiter::new(600, Duration::from_secs(60))),
+            other_domains: Arc::default(),
             metrics: Arc::default(),
             apps: Arc::default(),
             environment: bragnan_settings::Environment::default(),

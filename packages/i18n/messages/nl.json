@@ -4838,7 +4838,8 @@
         "feature_settled": "Jouw functieaanvraag",
         "domain_failing": "Probleem met een domein",
         "setting_request": "Instelling gevraagd",
-        "setting_settled": "Jouw verzoek voor een instelling"
+        "setting_settled": "Jouw verzoek voor een instelling",
+        "domain_former": "Oud adres nog in gebruik"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",
@@ -5116,7 +5117,7 @@
       "monthly": "{interval, plural, one {Elke maand} other {Elke # maanden}} op dag {day} om {time}",
       "custom": "Schema {rule}",
       "once": "Eenmalig",
-      "webhook": "Bij een ondertekende webhook",
+      "webhook": "Wanneer een dienst een oproep doet (webhook)",
       "manual": "Handmatig",
       "minutes": "{count, plural, one {Elke minuut} other {Elke # minuten}}",
       "service": "Wanneer “{event}” gebeurt in {service}",
@@ -5194,20 +5195,80 @@
       "taskTitle": "Eerste taak: “{title}”"
     },
     "webhook": {
-      "intro": "Een extern systeem start deze automatisering met een ondertekend HTTP-verzoek. Maak het geheim aan na het opslaan.",
-      "title": "Webhook-geheim",
-      "noSecret": "Nog geen geheim: leveringen worden geweigerd.",
-      "hasSecret": "Er is een geheim ingesteld. Het wordt nooit meer getoond.",
+      "intro": "Een andere dienst start deze automatisering wanneer daar iets gebeurt: een betaling, een nieuw issue, een formulier dat is verzonden. Sla het eerst op en kies dan welke dienst de oproep doet.",
+      "title": "De dienst die de oproep doet",
+      "noSecret": "Nog geen geheim: oproepen worden geweigerd.",
       "create": "Maak het geheim aan",
-      "rotate": "Roteer het geheim",
-      "rotateConfirm": "Het huidige geheim stopt onmiddellijk met werken. Doorgaan?",
+      "rotate": "Het geheim vervangen",
+      "rotateConfirm": "Wat de dienst nu heeft, werkt onmiddellijk niet meer, tot je hem het nieuwe geeft. Doorgaan?",
       "shownOnce": "Kopieer het nu: het wordt niet meer getoond",
-      "url": "URL",
+      "url": "Adres",
       "secret": "Geheim",
       "howTo": "POST de body met X-Bragnan-Timestamp (Unix seconden) en X-Bragnan-Signature: v1='<hex HMAC-SHA256 van “timestamp.body” met het geheim>'.",
       "copy": "Kopieer de {what}",
       "copyShort": "Kopieer",
-      "copied": "Gekopieerd"
+      "copied": "Gekopieerd",
+      "help": "Hij stuurt wat er gebeurd is naar een adres van deze Bragnan en bewijst dat de oproep van hem komt.",
+      "who": "Welke dienst doet de oproep?",
+      "whoPlaceholder": "Kies een dienst",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standard Webhooks",
+        "address": "Een andere dienst, zonder handtekening",
+        "bragnan": "Een eigen programma"
+      },
+      "schemesHint": {
+        "github": "Pushes, issues, releases… van een repository of een organisatie, ondertekend door GitHub.",
+        "stripe": "Betalingen, abonnementen, facturen… ondertekend door Stripe.",
+        "standard": "De diensten die deze gemeenschappelijke standaard volgen of die via Svix versturen.",
+        "address": "Voor wat alleen om een adres vraagt: een formulier, een slim huis, een monitor. Het adres zelf is het geheim.",
+        "bragnan": "Een script of een app die je zelf schrijft en die elke oproep met een geheim ondertekent."
+      },
+      "steps": {
+        "github": "Maak hier het geheim aan. Open dan in GitHub Settings, Webhooks, Add webhook: plak het adres en het geheim en kies application/json als inhoudstype.",
+        "stripe": "Voeg in het Stripe-dashboard een endpoint (een event destination) toe met dit adres en kies de gebeurtenissen. Stripe toont dan een ondertekeningsgeheim dat begint met whsec_: plak het hier.",
+        "standard": "Geef dit adres aan de dienst. Die toont dan een ondertekeningsgeheim, dat meestal begint met whsec_: plak het hier.",
+        "address": "Maak het adres aan en plak het dan in de dienst, in het veld webhook of URL.",
+        "bragnan": "Maak het geheim aan en onderteken dan elke oproep van je programma ermee."
+      },
+      "addressLessSafe": "Minder veilig dan een handtekening: wie dit adres leest, kan de automatisering starten. Geef het alleen aan deze dienst en maak een ander aan als het gezien is.",
+      "given": "Geheim gegeven door de dienst",
+      "givenWrong": "Dit lijkt niet op het geheim van deze dienst. Kopieer het opnieuw, volledig.",
+      "save": "Het geheim opslaan",
+      "saved": "Het geheim is opgeslagen. De volgende oproep wordt ermee gecontroleerd.",
+      "createAddress": "Het adres aanmaken",
+      "newAddress": "Een ander adres maken",
+      "tryBody": "Wat hij zou sturen (optioneel)",
+      "try": "Het proberen",
+      "tried": "Het start binnen een minuut, alsof de dienst de oproep had gedaan.",
+      "calls": "Laatste oproepen",
+      "noCalls": "Er is nog niets aangekomen. Probeer het hier of stuur een test vanuit de dienst.",
+      "otherHost": "Het kwam via {host}, een ander adres van deze Bragnan. Het werkt, maar geef de dienst het adres hierboven.",
+      "outcomes": {
+        "started": "Gestart",
+        "ping": "Adres gecontroleerd",
+        "test": "Test",
+        "repeated": "Al ontvangen",
+        "unsigned": "Geweigerd: niet ondertekend",
+        "signature": "Geweigerd: verkeerd geheim",
+        "late": "Geweigerd: verkeerde tijd",
+        "too_large": "Geweigerd: te groot",
+        "too_many": "Geweigerd: te veel",
+        "paused": "Geweigerd: gepauzeerd"
+      },
+      "outcomesInfo": {
+        "started": "De oproep is geaccepteerd en heeft de automatisering gestart.",
+        "ping": "De service heeft alleen gecontroleerd of het adres werkt: er is niets gestart.",
+        "test": "Je hebt het vanaf hier geprobeerd.",
+        "repeated": "De service heeft hetzelfde opnieuw gestuurd: er is niets twee keer gestart.",
+        "unsigned": "Niets in de oproep bewijst waar die vandaan komt. Controleer of de hierboven gekozen service de juiste is en of die het geheim heeft gekregen.",
+        "signature": "De oproep is gedaan met een ander geheim. Kopieer het geheim opnieuw of vervang het aan beide kanten.",
+        "late": "De oproep geeft een tijd die meer dan {$webhookMinutes} minuten afwijkt van de klok van deze server. Controleer de klok van beide.",
+        "too_large": "De oproep is groter dan {$webhookKb} KB. Kies minder gebeurtenissen of minder details in de service.",
+        "too_many": "Een automatisering start via webhook maximaal {$runsPerHour} keer per uur. Kies minder gebeurtenissen in de service.",
+        "paused": "De automatisering is gepauzeerd. Hervat deze om weer oproepen te accepteren."
+      }
     },
     "signIns": {
       "title": "Aanmeldingen die het mag gebruiken",
@@ -12798,10 +12859,7 @@
     "main": {
       "title": "Maak {domain} het hoofddomein",
       "intro": "{domain} wordt het adres van deze Bragnan, in plaats van {main}.",
-      "passkeys": "Passkeys horen bij een domein: mensen loggen een keer in met hun wachtwoord of op een andere manier en voegen dan opnieuw een passkey toe.",
-      "signIn": "Aanmeld-apps die zijn geregistreerd bij Google, Microsoft, Dropbox of een eenmalige aanmeldprovider hebben dit nieuwe retouradres nodig:",
-      "webhooks": "Adressen die aan andere services zijn gegeven (webhooks, e-mailproviders) veranderen naar het nieuwe domein.",
-      "former": "{main} blijft als geverifieerd domein en stuurt zijn bezoekers naar het nieuwe, zodat oude links blijven werken.",
+      "former": "Houd {main} aan: het blijft hier als geverifieerd domein. Het stuurt bezoekers door naar het nieuwe adres en Bragnan beantwoordt nog steeds de services en apparaten die het aanroepen. Na de wijziging laat dit scherm zien welke dat nog doen.",
       "confirmTitle": "{domain} het hoofddomein maken?",
       "confirm": "Maak het het hoofddomein",
       "platformStarted": "{platform} herstart Bragnan op {domain}. Log daar over een paar minuten in.",
@@ -12815,6 +12873,91 @@
       "password": "Je wachtwoord",
       "passwordWhy": "Het wijzigen van het adres van Bragnan herstart het: je wachtwoord wordt opnieuw gevraagd.",
       "start": "Maak het het hoofddomein"
+    },
+    "moves": {
+      "title": "Wat nog {domain} kent",
+      "intro": "{main} is nu het hoofddomein. {domain} werkt nog, dus er gaat niets verloren terwijl je de onderstaande adressen wijzigt.",
+      "keep": "Houd {domain} aan zolang iets het aanroept, en verleng het: wie het na jou zou kopen, zou ontvangen wat er nog naartoe wordt gestuurd.",
+      "by": {
+        "administrator": "Te wijzigen bij elke service",
+        "people": "Door elke persoon te doen",
+        "itself": "Bragnan doet het zelf"
+      },
+      "called": "Gebruikt het oude adres",
+      "calledInfo": "Het kwam laatst via {domain}, {when}. Geef het het nieuwe adres.",
+      "openPage": "{name} openen",
+      "chat": "Vervang in de instellingen van de app bij {name} het adres dat de berichten ontvangt.",
+      "chatItself": "Bragnan geeft {name} het nieuwe adres wanneer het opnieuw start.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Mensen met een passkey en geen wachtwoord",
+          "text": "{count, plural, one {# persoon meldt zich} other {# personen melden zich}} alleen met een passkey aan, en een passkey werkt op één domein. Ze hebben een wachtwoord of een andere manier nodig om op het nieuwe adres in te loggen, anders kunnen ze niet meer inloggen."
+        },
+        "passkeys": {
+          "name": "Passkeys",
+          "text": "Een passkey werkt op één domein. {count, plural, one {# persoon meldt} other {# personen melden}} zich één keer aan met hun wachtwoord of een andere manier en daarna wordt opnieuw een passkey toegevoegd."
+        },
+        "oidc": {
+          "name": "Single sign-on (OpenID Connect)",
+          "text": "Voeg dit retouradres toe bij de aanmeldprovider. Tot die tijd kunnen mensen op die manier niet inloggen op het nieuwe adres."
+        },
+        "saml": {
+          "name": "Single sign-on (SAML)",
+          "text": "Geef de aanmeldprovider de nieuwe beschrijving van Bragnan of het nieuwe antwoordadres."
+        },
+        "scim": {
+          "name": "Bedrijfsdirectory",
+          "text": "Vervang het adres waar de directory zijn mensen en groepen naartoe stuurt."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Voeg dit retour-adres toe aan de OAuth-client in de Google Cloud-console. Accounts die al verbonden zijn, blijven werken."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Voeg dit retour-adres toe aan de app-registratie in Microsoft Entra. Accounts die al verbonden zijn, blijven werken."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Voeg dit retour-adres toe aan de app in de Dropbox-console. Accounts die al verbonden zijn, blijven werken."
+        },
+        "github_sign_in": {
+          "name": "Een GitHub-account verbinden",
+          "text": "Vervang in de instellingen van de GitHub-app het retour-adres en het instellingsadres."
+        },
+        "github": {
+          "name": "Wat er op GitHub gebeurt",
+          "text": "GitHub stuurt zijn gebeurtenissen naar het nieuwe adres. Bragnan wijzigt het bij GitHub; als dat niet lukte, wordt hier het adres getoond dat je in de instellingen van de app moet invullen."
+        },
+        "mail": {
+          "name": "Inkomende e-mail",
+          "text": "Vervang bij de service die de e-mail van je domein verzorgt het begin van het adres dat inkomende berichten ontvangt."
+        },
+        "hooks": {
+          "name": "Automatiseringen die een service start",
+          "text": "{count, plural, one {# automatisering heeft} other {# automatiseringen hebben}} een adres dat aan een andere service is gegeven. Elke persoon vindt het nieuwe adres bij de automatisering en geeft het aan de service."
+        },
+        "banks": {
+          "name": "Bankrekeningen",
+          "text": "{count, plural, one {# persoon gebruikt} other {# mensen gebruiken}} een eigen sleutel bij de bankdienst: ze voegen dit retour-adres daar toe voordat ze opnieuw een bank verbinden."
+        },
+        "programs": {
+          "name": "Programma's die een sleutel gebruiken",
+          "text": "{count, plural, one {# sleutel is} other {# sleutels zijn}} in gebruik. Vervang het begin van het adres in de programma's die ze gebruiken."
+        },
+        "devices": {
+          "name": "Telefoons, computers en extensies",
+          "text": "{count, plural, one {# apparaat is} other {# apparaten zijn}} aangemeld. Computers volgen het nieuwe adres vanzelf; telefoons en browserextensies bieden het aan, en de persoon accepteert het."
+        }
+      },
+      "settle": {
+        "button": "Alles is gewijzigd",
+        "title": "Is alles gewijzigd?",
+        "message": "Deze lijst verdwijnt. {domain} blijft, en de lijst komt terug als iets het opnieuw aanroept.",
+        "late": "{count, plural, one {# ding kwam nog} other {# dingen kwamen nog}} binnen via {domain}. De lijst verdwijnt, en komt terug de volgende keer dat iets het aanroept.",
+        "confirm": "Alles is gewijzigd",
+        "done": "Genoteerd. Het oude domein werkt nog steeds."
+      }
     }
   },
   "github": {
@@ -16962,7 +17105,8 @@
       "check": "Kijkt nu of het domein hierheen leidt, zonder te wachten op de volgende automatische controle.",
       "platform": "Vraagt het platform dat Bragnan draait om ook op dit adres te antwoorden, met zijn certificaat.",
       "mail": "E-mailadressen kunnen dan eindigen op dit domein. Het volgende scherm toont wat je daarvoor moet toevoegen.",
-      "main": "Dit domein wordt het adres van deze Bragnan, het adres in zijn links en e-mails. Wat er verandert, wordt eerst getoond."
+      "main": "Dit domein wordt het adres van deze Bragnan, het adres in zijn links en e-mails. Wat er verandert, wordt eerst getoond.",
+      "settled": "Bergt deze lijst op zodra de services en mensen het nieuwe adres hebben. Hij komt vanzelf terug als iets nog het oude gebruikt."
     },
     "storage": {
       "test": "Schrijft, leest en verwijdert daar een klein bestand, om te zien of alles werkt.",
@@ -16991,8 +17135,9 @@
       "save": "Bewaart een kopie van de werkplaats zoals die nu is, om er later naar terug te keren."
     },
     "secret": {
-      "create": "Maakt het geheim dat de andere dienst aan zijn oproepen toevoegt, om te bewijzen dat ze ervan afkomstig zijn. Het wordt één keer getoond.",
-      "rotate": "Maakt een nieuw geheim. De dienst die deze automatisering aanroept, moet het krijgen: het oude werkt niet meer."
+      "create": "Maakt het geheim dat bewijst waar de aanroepen vandaan komen. Het wordt één keer getoond.",
+      "rotate": "Maakt een nieuw geheim. De dienst die deze automatisering aanroept, moet het krijgen: het oude werkt niet meer.",
+      "save": "Bragnan controleert elke aanroep ermee. Het wordt versleuteld bewaard en nooit meer getoond."
     },
     "repair": "Bragnan zoekt uit waarom deze uitvoering is mislukt en stelt een reparatie voor. Je keurt elke wijziging goed.",
     "antivirus": "Bestanden worden gecontroleerd door een antivirusprogramma dat je al hebt, op deze server of een andere.",
@@ -17077,7 +17222,8 @@
       "upload": "De afbeelding gaat naar je bestanden en dan op deze pagina.",
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
       "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
-    }
+    },
+    "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld."
   },
   "asGoal": {
     "title": "Doel",

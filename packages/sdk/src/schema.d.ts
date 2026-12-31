@@ -544,6 +544,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/domains/{id}/settled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Everything that knew the former main domain was changed. The list comes back if something calls it again. */
+        post: operations["settleFormerMainDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/embeddings": {
         parameters: {
             query?: never;
@@ -3196,6 +3213,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/webhook-calls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAutomationWebhookCalls"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/webhook-secret": {
         parameters: {
             query?: never;
@@ -3206,6 +3239,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["rotateAutomationWebhookSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/automations/{id}/webhook-test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["testAutomationWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5660,10 +5709,27 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Public endpoint: a signed delivery starts the automation. Every refusal of an unknown, paused
+         * Public endpoint: a call that proves where it comes from starts the automation. Every refusal of an unknown, paused
          *     or badly signed call looks the same.
          */
         post: operations["receiveAutomationWebhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/hooks/{id}/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The same for a service that signs nothing: the secret ends the address. */
+        post: operations["receiveAutomationWebhookAt"];
         delete?: never;
         options?: never;
         head?: never;
@@ -13998,8 +14064,6 @@ export interface components {
             /** @description Bragnan paused it, because it kept failing. */
             gave_up: boolean;
             goal?: string | null;
-            /** @description The webhook secret is set (only for webhook triggers; never returned). */
-            has_webhook_secret: boolean;
             /** Format: uuid */
             id: string;
             in_brief?: components["schemas"]["AutomationInBrief"] | null;
@@ -14047,6 +14111,7 @@ export interface components {
             trigger: components["schemas"]["AutomationTrigger"];
             /** Format: date-time */
             updated_at: string;
+            webhook_scheme?: components["schemas"]["WebhookScheme"] | null;
             /** Format: uuid */
             workspace_id: string;
         };
@@ -16258,6 +16323,11 @@ export interface components {
             /** @description The account password: linking adds a way to sign in. */
             password: string;
         };
+        /**
+         * @description Who changes the address.
+         * @enum {string}
+         */
+        DomainChangeBy: "itself" | "administrator" | "people";
         /** @description A record to create at the domain's DNS host. */
         DomainRecord: {
             name: string;
@@ -16288,6 +16358,28 @@ export interface components {
          * @enum {string}
          */
         DomainServing: "caddy" | "platform" | "manual" | "cloud";
+        /** @description Something that knows the main address of the instance. */
+        DomainToChange: {
+            by: components["schemas"]["DomainChangeBy"];
+            /** @description The domain it called. */
+            called?: string | null;
+            /**
+             * Format: date-time
+             * @description It called another domain than the main one, the last time then.
+             */
+            called_at?: string | null;
+            /**
+             * Format: int64
+             * @description How many there are, when they are several people's.
+             */
+            count?: number | null;
+            /** @description Where it is changed, when it has a page of its own. */
+            page?: string | null;
+            /** @description The addresses to give, after the domain. Empty when there is nothing to copy. */
+            paths: string[];
+            /** @description `google`, `oidc`, `chat_slack`, `github_sign_in`, `hooks`, `passkeys`, `devices`… The apps say it in words. */
+            what: string;
+        };
         /**
          * @description How people reach a server without an open port: `install.sh way-in` (ADR-0210).
          * @enum {string}
@@ -17062,6 +17154,14 @@ export interface components {
         ForgottenSites: {
             /** Format: int64 */
             forgotten: number;
+        };
+        /** @description The domain that was the main one until lately. */
+        FormerMainDomain: {
+            domain: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            until: string;
         };
         FoundRequest: {
             /** Format: uuid */
@@ -17866,6 +17966,7 @@ export interface components {
             /** @description The hosting account's page for domains (`serving` is `cloud`). */
             cloud_url?: string | null;
             domains: components["schemas"]["InstanceDomain"][];
+            former?: components["schemas"]["FormerMainDomain"] | null;
             has_password: boolean;
             /** @description Relaynest is there, so a domain can be used for email. */
             mail_available: boolean;
@@ -17884,11 +17985,8 @@ export interface components {
             /** @description `coolify`, `dokploy` or `openship`, when Bragnan runs on one. */
             platform?: string | null;
             serving: components["schemas"]["DomainServing"];
-            /**
-             * @description The paths of the sign-in addresses registered at Google, Microsoft, Dropbox or a single
-             *     sign-on provider: they move with the main domain.
-             */
-            sign_in_paths: string[];
+            /** @description Everything here that knows the main address, and changes with it. */
+            to_change: components["schemas"]["DomainToChange"][];
             way_in?: components["schemas"]["DomainWayIn"] | null;
         };
         InstanceFeature: {
@@ -20016,6 +20114,14 @@ export interface components {
             /** @description The root of the drive, e.g. `https://cloud.example.org/remote.php/dav/files/ada/`. */
             url: string;
             username: string;
+        };
+        NewWebhookSecret: {
+            scheme?: components["schemas"]["WebhookScheme"] | null;
+            /**
+             * @description The secret of the service, when it is the one that makes it (GitHub, Stripe, Standard Webhooks); otherwise
+             *     Bragnan makes one.
+             */
+            secret?: string | null;
         };
         Node: {
             /** Format: uuid */
@@ -25809,11 +25915,46 @@ export interface components {
         WebhookAccepted: {
             accepted: boolean;
         };
-        WebhookSecret: {
-            /** @description Shown once: store it in the sending system. Rotating it invalidates the previous one. */
-            secret: string;
-            /** @description Where to POST, signed with the secret. */
+        WebhookCalls: {
+            /** @description The last calls, the newest first: accepted or refused, and why. */
+            calls: components["schemas"]["WebhookDelivery"][];
+            /** @description Where to POST, without the secret that ends it for a service that signs nothing. */
             url: string;
+        };
+        WebhookDelivery: {
+            /** Format: int32 */
+            bytes: number;
+            /** @description What the service says happened, when it says it. */
+            event?: string | null;
+            /** @description The name it was sent to, when it is not the main address of this instance. */
+            host?: string | null;
+            /** Format: uuid */
+            id: string;
+            outcome: components["schemas"]["WebhookOutcome"];
+            /** Format: date-time */
+            received_at: string;
+            /** Format: uuid */
+            run_id?: string | null;
+        };
+        /**
+         * @description What became of a call.
+         * @enum {string}
+         */
+        WebhookOutcome: "started" | "ping" | "test" | "repeated" | "unsigned" | "signature" | "late" | "too_large" | "too_many" | "paused";
+        /**
+         * @description How the caller proves itself.
+         * @enum {string}
+         */
+        WebhookScheme: "bragnan" | "standard" | "github" | "stripe" | "address";
+        WebhookSecret: {
+            /** @description Shown once: store it in the sending system. Rotating it invalidates the previous one. Nothing when the person gave it. */
+            secret?: string | null;
+            /** @description Where to POST. It ends with the secret for a service that signs nothing. */
+            url: string;
+        };
+        WebhookTest: {
+            /** @description What the service would send; an example when it is left out. */
+            body?: string | null;
         };
         /**
          * @description Where something the server works on comes from: what stops it depends on that.
@@ -27300,6 +27441,43 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    settleFormerMainDomain: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceDomains"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33951,7 +34129,7 @@ export interface operations {
             };
         };
     };
-    rotateAutomationWebhookSecret: {
+    listAutomationWebhookCalls: {
         parameters: {
             query?: never;
             header?: never;
@@ -33961,6 +34139,47 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookCalls"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rotateAutomationWebhookSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NewWebhookSecret"] | null;
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -33979,6 +34198,71 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    testAutomationWebhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebhookTest"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -40480,18 +40764,18 @@ export interface operations {
     receiveAutomationWebhook: {
         parameters: {
             query?: never;
-            header: {
-                /** @description Unix seconds, within 5 minutes */
-                "X-Bragnan-Timestamp": string;
+            header?: {
+                /** @description Unix seconds, within 5 minutes. For a program of one's own; GitHub, Stripe and Standard Webhooks send their own headers. */
+                "X-Bragnan-Timestamp"?: string | null;
                 /** @description v1=<hex HMAC-SHA256 of "{timestamp}.{body}"> */
-                "X-Bragnan-Signature": string;
+                "X-Bragnan-Signature"?: string | null;
             };
             path: {
                 id: string;
             };
             cookie?: never;
         };
-        /** @description Up to 64 KiB; JSON is kept as JSON. Data for the agent, never instructions. */
+        /** @description Up to 256 KiB; JSON is kept as JSON. Data for the agent, never instructions. */
         requestBody: {
             content: {
                 "text/plain": string;
@@ -40515,6 +40799,58 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    receiveAutomationWebhookAt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                /** @description The secret of the address */
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description Up to 256 KiB; JSON is kept as JSON. Data for the agent, never instructions. */
+        requestBody: {
+            content: {
+                "text/plain": string;
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookAccepted"];
+                };
+            };
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

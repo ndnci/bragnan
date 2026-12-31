@@ -4838,7 +4838,8 @@
         "feature_settled": "Din förfrågan om en funktion",
         "domain_failing": "Problem med en domän",
         "setting_request": "Inställning efterfrågad",
-        "setting_settled": "Din förfrågan om en inställning"
+        "setting_settled": "Din förfrågan om en inställning",
+        "domain_former": "Gammal adress används fortfarande"
       },
       "apps": {
         "request": "App eller färdighet efterfrågad",
@@ -5116,7 +5117,7 @@
       "monthly": "{interval, plural, one {Varje månad} other {Var #:e månad}} den {day} kl. {time}",
       "custom": "Schema {rule}",
       "once": "En gång",
-      "webhook": "Vid en signerad webhook",
+      "webhook": "När en tjänst anropar (webhook)",
       "manual": "Manuellt",
       "minutes": "{count, plural, one {Varje minut} other {Var #:e minut}}",
       "service": "När ”{event}” händer i {service}",
@@ -5194,20 +5195,80 @@
       "taskTitle": "Första uppgiften: ”{title}”"
     },
     "webhook": {
-      "intro": "Ett externt system startar denna automatisering med en signerad HTTP-förfrågan. Skapa hemligheten efter att du har sparat.",
-      "title": "Webhook-hemlighet",
-      "noSecret": "Ingen hemlighet än: leveranser avvisas.",
-      "hasSecret": "En hemlighet är inställd. Den visas aldrig igen.",
+      "intro": "En annan tjänst startar den här automatiseringen när något händer där: en betalning, ett nytt ärende, ett formulär som skickats. Spara den först och välj sedan vilken tjänst som anropar.",
+      "title": "Tjänsten som anropar",
+      "noSecret": "Ingen hemlighet ännu: anrop avvisas.",
       "create": "Skapa hemligheten",
-      "rotate": "Rotera hemligheten",
-      "rotateConfirm": "Den nuvarande hemligheten slutar fungera omedelbart. Fortsätta?",
+      "rotate": "Byt ut hemligheten",
+      "rotateConfirm": "Det som tjänsten har nu slutar fungera omedelbart, tills du ger den den nya. Fortsätta?",
       "shownOnce": "Kopiera den nu: den kommer inte att visas igen",
-      "url": "URL",
+      "url": "Adress",
       "secret": "Hemlighet",
       "howTo": "POST:a body med X-Bragnan-Timestamp (Unix-sekunder) och X-Bragnan-Signature: v1='<hex HMAC-SHA256 av ”timestamp.body” med hemligheten>'.",
       "copy": "Kopiera {what}",
       "copyShort": "Kopiera",
-      "copied": "Kopierad"
+      "copied": "Kopierad",
+      "help": "Den skickar vad som hände till en adress hos den här Bragnan och bevisar att anropet kommer från den.",
+      "who": "Vilken tjänst anropar?",
+      "whoPlaceholder": "Välj en tjänst",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standard Webhooks",
+        "address": "En annan tjänst, utan signatur",
+        "bragnan": "Ett eget program"
+      },
+      "schemesHint": {
+        "github": "Pushar, ärenden, utgåvor… från ett förråd eller en organisation, signerade av GitHub.",
+        "stripe": "Betalningar, prenumerationer, fakturor… signerade av Stripe.",
+        "standard": "Tjänster som följer denna gemensamma standard eller som skickar via Svix.",
+        "address": "För det som bara ber om en adress: ett formulär, ett uppkopplat hem, en övervakare. Adressen i sig är hemligheten.",
+        "bragnan": "Ett skript eller en app som du skriver och som signerar varje anrop med en hemlighet."
+      },
+      "steps": {
+        "github": "Skapa hemligheten här. Gå sedan till GitHub och öppna Inställningar, Webhooks, Lägg till webhook: klistra in adressen och hemligheten och välj application/json som innehållstyp.",
+        "stripe": "Lägg till en slutpunkt (en händelsedestination) i Stripe-instrumentpanelen med den här adressen och välj dess händelser. Stripe visar sedan en signeringshemlighet som börjar med whsec_: klistra in den här.",
+        "standard": "Ge den här adressen till tjänsten. Den visar sedan en signeringshemlighet som oftast börjar med whsec_: klistra in den här.",
+        "address": "Skapa adressen och klistra sedan in den i tjänsten, i fältet som heter webhook eller URL.",
+        "bragnan": "Skapa hemligheten och signera sedan varje anrop från ditt program med den."
+      },
+      "addressLessSafe": "Mindre säkert än en signatur: den som läser den här adressen kan starta automatiseringen. Ge den bara till den här tjänsten och skapa en ny om den har setts.",
+      "given": "Hemlighet från tjänsten",
+      "givenWrong": "Det här ser inte ut som hemligheten för den här tjänsten. Kopiera den igen, i sin helhet.",
+      "save": "Spara hemligheten",
+      "saved": "Hemligheten är sparad. Nästa anrop kontrolleras med den.",
+      "createAddress": "Skapa adressen",
+      "newAddress": "Skapa en annan adress",
+      "tryBody": "Vad den skulle skicka (valfritt)",
+      "try": "Prova det",
+      "tried": "Det startar inom en minut, som om tjänsten hade anropat.",
+      "calls": "Senaste anrop",
+      "noCalls": "Inget har kommit ännu. Prova här eller skicka ett test från tjänsten.",
+      "otherHost": "Det kom via {host}, en annan adress hos den här Bragnan. Det fungerar, men ge tjänsten adressen ovan.",
+      "outcomes": {
+        "started": "Startad",
+        "ping": "Adressen kontrollerad",
+        "test": "Test",
+        "repeated": "Redan mottaget",
+        "unsigned": "Avvisat: inte signerat",
+        "signature": "Avvisat: fel hemlighet",
+        "late": "Avvisat: fel tid",
+        "too_large": "Avvisat: för stort",
+        "too_many": "Avvisat: för många",
+        "paused": "Avvisat: pausat"
+      },
+      "outcomesInfo": {
+        "started": "Anropet godtogs och startade automatiseringen.",
+        "ping": "Tjänsten kontrollerade bara att adressen fungerar: ingenting startades.",
+        "test": "Du provade det härifrån.",
+        "repeated": "Tjänsten skickade samma sak igen: ingenting startades två gånger.",
+        "unsigned": "Ingenting i anropet bevisar var det kommer ifrån. Kontrollera att tjänsten som valts ovan är rätt, och att den har fått hemligheten.",
+        "signature": "Anropet gjordes med en annan hemlighet. Kopiera hemligheten igen, eller ersätt den på båda sidor.",
+        "late": "Anropet anger en tid som ligger mer än {$webhookMinutes} minuter från den här serverns klocka. Kontrollera klockan på båda.",
+        "too_large": "Anropet är över {$webhookKb} KB. Välj färre händelser eller färre detaljer i tjänsten.",
+        "too_many": "En automatisering startar högst {$runsPerHour} gånger i timmen via webhook. Välj färre händelser i tjänsten.",
+        "paused": "Automatiseringen är pausad. Återuppta den för att ta emot anrop igen."
+      }
     },
     "signIns": {
       "title": "Inloggningar den kan använda",
@@ -12798,10 +12859,7 @@
     "main": {
       "title": "Gör {domain} till huvuddomän",
       "intro": "{domain} blir adressen till denna Bragnan, istället för {main}.",
-      "passkeys": "Passnycklar tillhör en domän: personer loggar in med sitt lösenord eller på annat sätt en gång, lägger sedan till en passnyckel igen.",
-      "signIn": "Inloggningsappar registrerade hos Google, Microsoft, Dropbox eller en enkel inloggningsleverantör behöver denna nya returadress:",
-      "webhooks": "Adresser som ges till andra tjänster (webhooks, e-postleverantörer) ändras till den nya domänen.",
-      "former": "{main} förblir en verifierad domän och skickar sina besökare till den nya, så gamla länkar fortsätter att fungera.",
+      "former": "Behåll {main}: den stannar här som en verifierad domän. Den skickar besökare till den nya adressen, och Bragnan svarar fortfarande på de tjänster och enheter som anropar den. Efter ändringen visar den här skärmen vilka som fortfarande gör det.",
       "confirmTitle": "Gör {domain} till huvuddomän?",
       "confirm": "Gör den till huvuddomän",
       "platformStarted": "{platform} startar om Bragnan på {domain}. Logga in där om några minuter.",
@@ -12815,6 +12873,91 @@
       "password": "Ditt lösenord",
       "passwordWhy": "Att ändra Bragnans adress startar om det: ditt lösenord efterfrågas igen.",
       "start": "Gör den till huvuddomän"
+    },
+    "moves": {
+      "title": "Vad som fortfarande känner till {domain}",
+      "intro": "{main} är huvuddomänen nu. {domain} fungerar fortfarande, så ingenting går förlorat medan du ändrar adresserna nedan.",
+      "keep": "Behåll {domain} så länge något anropar den, och förnya den: den som köper den efter dig skulle få det som fortfarande skickas dit.",
+      "by": {
+        "administrator": "Att ändra hos varje tjänst",
+        "people": "Som varje person ska göra",
+        "itself": "Bragnan gör det själv"
+      },
+      "called": "Använder den gamla adressen",
+      "calledInfo": "Den kom senast via {domain}, {when}. Ge den den nya adressen.",
+      "openPage": "Öppna {name}",
+      "chat": "I inställningarna för appen hos {name}, ersätt adressen som tar emot meddelandena.",
+      "chatItself": "Bragnan ger {name} den nya adressen när den startar om.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Personer med en passnyckel och inget lösenord",
+          "text": "{count, plural, one {# person loggar in} other {# personer loggar in}} med endast en passnyckel, och en passnyckel fungerar bara på en domän. De behöver ett lösenord eller ett annat sätt att logga in på den nya adressen, annars kan de inte komma in igen."
+        },
+        "passkeys": {
+          "name": "Passnycklar",
+          "text": "En passnyckel fungerar på en domän. {count, plural, one {# person loggar} other {# personer loggar}} in med sitt lösenord eller på ett annat sätt en gång, och lägger sedan till en passnyckel igen."
+        },
+        "oidc": {
+          "name": "Enkel inloggning (OpenID Connect)",
+          "text": "Lägg till denna returadress hos inloggningsleverantören. Tills dess kan personer inte logga in på det sättet på den nya adressen."
+        },
+        "saml": {
+          "name": "Enkel inloggning (SAML)",
+          "text": "Ge inloggningsleverantören den nya beskrivningen av Bragnan, eller dess nya svarsadress."
+        },
+        "scim": {
+          "name": "Företagskatalog",
+          "text": "Ersätt adressen dit katalogen skickar sina personer och grupper."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Lägg till den här returadressen i OAuth-klienten i Google Cloud-konsolen. Konton som redan är anslutna fortsätter att fungera."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Lägg till den här returadressen i appregistreringen i Microsoft Entra. Konton som redan är anslutna fortsätter att fungera."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Lägg till den här returadressen i appen i Dropbox-konsolen. Konton som redan är anslutna fortsätter att fungera."
+        },
+        "github_sign_in": {
+          "name": "Ansluta ett GitHub-konto",
+          "text": "Ersätt returadressen och installationsadressen i inställningarna för GitHub-appen."
+        },
+        "github": {
+          "name": "Vad som händer på GitHub",
+          "text": "GitHub skickar sina händelser till den nya adressen. Bragnan ändrar den hos GitHub; om det inte gick visas adressen som ska anges i appens inställningar här."
+        },
+        "mail": {
+          "name": "Inkommande e-post",
+          "text": "Ersätt början av adressen som tar emot inkommande meddelanden hos tjänsten som hanterar e-posten för din domän."
+        },
+        "hooks": {
+          "name": "Automatiseringar som en tjänst startar",
+          "text": "{count, plural, one {# automatisering har} other {# automatiseringar har}} en adress som getts till en annan tjänst. Varje person hittar den nya på automatiseringen och ger den till tjänsten."
+        },
+        "banks": {
+          "name": "Bankkonton",
+          "text": "{count, plural, one {# person använder} other {# personer använder}} en egen nyckel hos banktjänsten: var och en lägger till den här returadressen där innan en bank ansluts igen."
+        },
+        "programs": {
+          "name": "Program som använder en nyckel",
+          "text": "{count, plural, one {# nyckel är} other {# nycklar är}} i bruk. Ersätt början av adressen i programmen som använder nycklar."
+        },
+        "devices": {
+          "name": "Telefoner, datorer och tillägg",
+          "text": "{count, plural, one {# enhet är} other {# enheter är}} i inloggat läge. Datorer följer den nya adressen av sig själva; telefoner och webbläsartillägg erbjuder den, och personen godkänner."
+        }
+      },
+      "settle": {
+        "button": "Allt är ändrat",
+        "title": "Är allt ändrat?",
+        "message": "Den här listan försvinner. {domain} finns kvar, och listan kommer tillbaka om något anropar den igen.",
+        "late": "{count, plural, one {# sak kom fortfarande} other {# saker kom fortfarande}} via {domain}. Listan försvinner och kommer tillbaka nästa gång något anropar den.",
+        "confirm": "Allt är ändrat",
+        "done": "Noterat. Den gamla domänen fungerar fortfarande."
+      }
     }
   },
   "github": {
@@ -16962,7 +17105,8 @@
       "check": "Kontrollerar nu om domänen leder hit, utan att vänta på nästa automatiska kontroll.",
       "platform": "Ber plattformen som kör Bragnan att svara på den här adressen också, med sitt certifikat.",
       "mail": "E-postadresser kan då sluta med den här domänen. Nästa skärm visar vad som ska läggas till för det.",
-      "main": "Den här domänen blir adressen till den här Bragnan, den i dess länkar och e-post. Vad det ändrar visas först."
+      "main": "Den här domänen blir adressen till den här Bragnan, den i dess länkar och e-post. Vad det ändrar visas först.",
+      "settled": "Lägger undan den här listan när tjänsterna och personerna har den nya adressen. Den kommer tillbaka av sig själv om något fortfarande använder den gamla."
     },
     "storage": {
       "test": "Skriver, läser och raderar en liten fil där, för att se att allt fungerar.",
@@ -16991,8 +17135,9 @@
       "save": "Sparar en kopia av verkstaden som den är nu, för att komma tillbaka till den senare."
     },
     "secret": {
-      "create": "Skapar hemligheten som den andra tjänsten kopplar till sina anrop, för att bevisa att de kommer från den. Den visas en gång.",
-      "rotate": "Skapar en ny hemlighet. Tjänsten som anropar den här automatiseringen måste få den: den gamla slutar fungera."
+      "create": "Skapar hemligheten som bevisar var anropen kommer ifrån. Den visas en gång.",
+      "rotate": "Skapar en ny hemlighet. Tjänsten som anropar den här automatiseringen måste få den: den gamla slutar fungera.",
+      "save": "Bragnan kontrollerar varje anrop med den. Den förvaras krypterad och visas aldrig igen."
     },
     "repair": "Bragnan tar reda på varför den här körningen misslyckades och föreslår en reparation. Du godkänner varje ändring.",
     "antivirus": "Filer granskas av ett antivirusprogram som du redan har, på den här servern eller en annan.",
@@ -17077,7 +17222,8 @@
       "upload": "Bilden hamnar i dina filer och sedan på den här sidan.",
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
       "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
-    }
+    },
+    "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris."
   },
   "asGoal": {
     "title": "Mål",

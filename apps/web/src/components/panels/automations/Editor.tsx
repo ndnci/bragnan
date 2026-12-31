@@ -3,7 +3,6 @@
 import {
   Button,
   Chip,
-  CopyButton,
   NumberInput,
   SegmentedControl,
   Switch,
@@ -12,16 +11,14 @@ import {
   TextInput,
 } from "@mantine/core";
 import { Alert } from "@/components/Alert";
-import { IconCheck, IconCopy, IconEye, IconKey } from "@tabler/icons-react";
+import { IconEye } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { confirmAction } from "@/components/Confirm";
 import { Notice } from "@/components/Notice";
 import {
   useBudgets,
   useGithubRepositories,
   usePreviewAutomation,
-  useRotateWebhookSecret,
   useSaveAutomation,
   useTaskLists,
   type Automation,
@@ -33,7 +30,7 @@ import { fieldErrors } from "@/lib/errors";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
-import { SubmitButton, Explained } from "../../Explain";
+import { SubmitButton } from "../../Explain";
 import { Card, useNotify } from "../ui";
 import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
@@ -42,6 +39,7 @@ import { TimeZoneSelect } from "../../TimeZoneSelect";
 import { PastLimits } from "./PastLimits";
 import { ServiceEvent, useServiceEvent } from "./ServiceEvent";
 import { followedFilter, ROW_ADDED, TableTrigger, VALUE_SET, type Followed } from "./TableTrigger";
+import { Webhook } from "./Webhook";
 
 type Trigger = AutomationDefinition["trigger"];
 type Action = AutomationDefinition["action"];
@@ -672,7 +670,7 @@ export function AutomationEditor({
           </SubmitButton>
         </div>
       </form>
-      {a?.trigger === "webhook" && <WebhookSecret automation={a} />}
+      {a?.trigger === "webhook" && <Webhook automation={a} />}
     </Card>
   );
 }
@@ -753,76 +751,6 @@ export function SimpleBuilder({
           </div>
         </Chip.Group>
       )}
-    </div>
-  );
-}
-
-function WebhookSecret({ automation: a }: { automation: Automation }) {
-  const tips = useTranslations("tips");
-  const t = useTranslations("automations.webhook");
-  const notify = useNotify();
-  const rotate = useRotateWebhookSecret();
-  const [secret, setSecret] = useState<{ secret: string; url: string } | null>(null);
-  return (
-    <div className="flex flex-col gap-3 border-t border-line pt-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h4 className="m-0 text-sm font-semibold">{t("title")}</h4>
-          <p className="m-0 mt-1 text-xs text-muted">
-            {a.has_webhook_secret ? t("hasSecret") : t("noSecret")}
-          </p>
-        </div>
-        <Explained info={tips(a.has_webhook_secret ? "secret.rotate" : "secret.create")}>
-          <Button
-            size="compact-sm"
-            variant="default"
-            leftSection={<IconKey size={14} aria-hidden="true" />}
-            loading={rotate.isPending}
-            onClick={async () => {
-              if (
-                a.has_webhook_secret &&
-                !(await confirmAction({ message: t("rotateConfirm"), confirmLabel: t("rotate") }))
-              )
-                return;
-              rotate.mutate(a.id, { onSuccess: setSecret, onError: notify.error });
-            }}
-          >
-            {a.has_webhook_secret ? t("rotate") : t("create")}
-          </Button>
-        </Explained>
-      </div>
-      {secret && (
-        <Alert color="yellow" variant="light" title={t("shownOnce")}>
-          <div className="flex flex-col gap-2 text-xs">
-            <Field label={t("url")} value={secret.url} />
-            <Field label={t("secret")} value={secret.secret} />
-            <p className="m-0">{t("howTo")}</p>
-          </div>
-        </Alert>
-      )}
-    </div>
-  );
-}
-
-function Field({ label, value }: { label: string; value: string }) {
-  const t = useTranslations("automations.webhook");
-  return (
-    <div className="flex items-center gap-2">
-      <span className="w-16 shrink-0 font-semibold">{label}</span>
-      <code className="min-w-0 flex-1 break-all rounded-md bg-surface px-2 py-1">{value}</code>
-      <CopyButton value={value}>
-        {({ copied, copy }) => (
-          <Button
-            size="compact-xs"
-            variant="default"
-            aria-label={t("copy", { what: label })}
-            leftSection={copied ? <IconCheck size={12} /> : <IconCopy size={12} />}
-            onClick={copy}
-          >
-            {copied ? t("copied") : t("copyShort")}
-          </Button>
-        )}
-      </CopyButton>
     </div>
   );
 }

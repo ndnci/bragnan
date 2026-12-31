@@ -87,6 +87,11 @@ impl Settings {
         format!("{}{CALLBACK_PATH}", self.public_url)
     }
 
+    /// Where GitHub delivers events to this instance.
+    pub fn hook_url(&self) -> String {
+        format!("{}{WEBHOOK_PATH}", self.public_url)
+    }
+
     /// Why GitHub could not deliver events to this instance, if it could not: `not_https` or
     /// `local_address`. GitHub only reaches a public HTTPS address.
     pub fn webhooks_blocked(&self) -> Option<&'static str> {
