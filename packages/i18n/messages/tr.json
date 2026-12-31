@@ -13776,7 +13776,7 @@
       "copy_data": "APIs bölümünde bağladığınız bir hizmetin tüm listesini, örneğin bir Notion veritabanını veya bir Airtable tablosunu, tablolarınızdan birine kopyalar. Başlamadan önce ilk sayfayı okur, ardından bu sunucu arka planda, hizmet için yeterince yavaş bir şekilde devam eder. Bir hatadan sonra son satırdan devam eder ve hiçbir satır iki kez eklenmez. Bu tek bir kopyadır: hizmetteki sonraki değişiklikler gelmez. Hizmette hiçbir şey yazılmaz veya silinmez ve anahtarınız başka hiçbir yere gitmez. Paylaşılan bir alanda diğerleri satırları görür.",
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
-      "change_page": "Bir sayfa oluşturur, ona başka bir ad, simge veya renk verir ve istediğinizde bileşenlerini ekler, değiştirir veya kaldırır. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak gider. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Kendiniz açamayacağınız hiçbir şeyi orada gösteremez.",
+      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini ya da hazır bir fotoğrafı koyar veya kaldırır ve bileşenlerini ekler, değiştirir ya da kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
       "find_things": "Bragnan'daki bir şeyin adresini yapıştırın veya adını verin: bir kasa öğesi, bir dosya, bir görev, bir tablo, bir sayfa, bir otomasyon, bir beceri, bir uygulama. Bragnan bunun ne tür bir şey olduğunu, adını, durumu veya boyutu gibi birkaç bilgiyi ve onu neyin kullandığını okur. Bir kasa öğesinin parolasını veya anahtarını asla okumaz ve yalnızca kendiniz açabileceğiniz şeyleri görür. Hiçbir şeyi değiştirmez.",
       "delete_things": "İstediğiniz şeyleri, birini veya birkaçını birden kalıcı olarak siler: kasa öğeleri, otomasyonlar, tablolar veya sütunları, sayfalar, kişiler, beceriler, paketler ve uygulamalar. Dosyalar ve klasörler, geri koyabileceğiniz çöp kutusuna gider. Önce her şeyin adını ve onu neyin kullandığını görürsünüz ve her seferinde yanıt verirsiniz; bir kasa öğesi için hiçbir ayar sizin adınıza yanıt vermez. Bunlardan biri silinemezse hiçbiri silinmez. Bir uygulamanın sakladığı şeyler, yeniden yüklerseniz diye kalır. Parola yöneticinizden gelen veya birinin sizinle paylaştığı bir öğe asla silinmez.",
       "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz."
@@ -17422,7 +17422,7 @@
       "last": "Son kartlar"
     },
     "form": {
-      "edit": "Ad ve renk",
+      "edit": "Ad ve görünüm",
       "name": "Ad",
       "icon": "Simge",
       "iconUsual": "Her zamanki",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Orada başka bir sayfa var.",
       "domainLost": "Bu alan adı artık Bragnan'a yönlendirmiyor. Yönlendirene kadar kişilere bu adresi verin.",
       "domainNone": "Bir sayfaya kendi alan adını vermek için bir yönetici, Yönetim, Alan Adları bölümünde sayfalar için bir alan adı ayırır.",
-      "domainOpen": "Alan Adlarını Aç"
+      "domainOpen": "Alan Adlarını Aç",
+      "behind": "Sayfanın arkasındaki resim"
+    },
+    "behind": {
+      "title": "Sayfanın arkasındaki resim",
+      "about": "Dosyalarınızdan biri veya yeni bir dosya. Sayfayı gören herkes resmi görür, ancak dosyayı almaz.",
+      "ready": "Kullanıma hazır",
+      "readyAbout": "Bragnan ile birlikte gelen ücretsiz fotoğraflar.",
+      "photos": {
+        "lisbon": "Lizbon",
+        "sea": "Deniz",
+        "mountains": "Dağlar",
+        "forest": "Orman",
+        "ferns": "Eğrelti otları",
+        "tulips": "Laleler",
+        "desert": "Çöl",
+        "balloon": "Sıcak hava balonu",
+        "stars": "Yıldızlar",
+        "aurora": "Kuzey ışıkları",
+        "city": "Gece şehri",
+        "lights": "Işıklar",
+        "facade": "Renkli duvar",
+        "wood": "Ahşap",
+        "coffee": "Kahve"
+      },
+      "own": "Sizinkilerden biri",
+      "fit": "Nasıl yerleştirildiği",
+      "fits": {
+        "fill": "Doldurur",
+        "whole": "Tamamı",
+        "repeat": "Tekrarlanır"
+      },
+      "veil": "Ne kadar soluklaştığı",
+      "veilAbout": "Ne kadar soluklaşırsa sayfa o kadar sakin olur.",
+      "veils": {
+        "light": "Biraz",
+        "medium": "Orta",
+        "strong": "Çok"
+      },
+      "blurred": "Bulanık",
+      "off": "Resmi kaldırın",
+      "gone": "Bu sayfanın resmi artık gösterilmiyor, çünkü dosyası silindi. Dosya hâlâ çöp kutusundaysa geri koyun veya başka bir resim seçin.",
+      "another": "Başka bir resim seçin"
     }
   }
 }

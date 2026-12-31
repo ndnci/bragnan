@@ -13776,7 +13776,7 @@
       "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
-      "change_page": "Luo sivun, antaa sille toisen nimen, symbolin tai värin ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on mennyttä pysyvästi. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
+      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin valokuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgettejä, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on lopullisesti poissa. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
       "find_things": "Liitä jonkin Bragnanissa olevan asian osoite tai anna sen nimi: holvin kohde, tiedosto, tehtävä, taulukko, sivu, automaatio, taito, sovellus. Bragnan selvittää, minkälainen asia se on, sen nimen, muutamia tietoja kuten tilan tai koon, ja mikä sitä käyttää. Se ei koskaan lue holvin kohteen salasanaa tai avainta, ja se näkee vain sen, mitä voit itse avata. Se ei muuta mitään.",
       "delete_things": "Poistaa sen, mitä pyydät, yhden tai useita kerralla: holvin kohteet, automaatiot, taulukot tai niiden sarakkeet, sivut, ihmiset, taidot, paketit ja sovellukset, pysyvästi. Tiedostot ja kansiot menevät roskakoriin, josta voit palauttaa ne. Näet ensin jokaisen asian nimen ja mikä sitä käyttää, ja vastaat joka kerta; holvin kohteen kohdalla mikään asetus ei vastaa puolestasi. Jos jotain niistä ei voi poistaa, mitään ei poisteta. Sovelluksen säilyttämä sisältö jää, siltä varalta että asennat sen uudelleen. Salasananhallinnastasi peräisin olevaa kohdetta tai jonkun sinulle jakamaa kohdetta ei koskaan poisteta.",
       "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet."
@@ -17422,7 +17422,7 @@
       "last": "Viimeiset kortit"
     },
     "form": {
-      "edit": "Nimi ja väri",
+      "edit": "Nimi ja ulkoasu",
       "name": "Nimi",
       "icon": "Symboli",
       "iconUsual": "Tavallinen",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Toinen sivu on siellä.",
       "domainLost": "Tämä verkkotunnus ei enää johda Bragnaniin. Kunnes se johtaa, anna ihmisille tämä osoite.",
       "domainNone": "Jotta sivulle voidaan antaa oma verkkotunnus, ylläpitäjä varaa sellaisen sivuille kohdassa Ylläpito, Verkkotunnukset.",
-      "domainOpen": "Avaa Verkkotunnukset"
+      "domainOpen": "Avaa Verkkotunnukset",
+      "behind": "Sivun taustalla oleva kuva"
+    },
+    "behind": {
+      "title": "Sivun taustalla oleva kuva",
+      "about": "Yksi tiedostoistasi tai uusi. Jokainen, joka näkee sivun, näkee kuvan, mutta ei saa tiedostoa.",
+      "ready": "Valmis käytettäväksi",
+      "readyAbout": "Ilmaiset valokuvat, jotka tulevat Bragnanin mukana.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Meri",
+        "mountains": "Vuoret",
+        "forest": "Metsä",
+        "ferns": "Saniaiset",
+        "tulips": "Tulppaanit",
+        "desert": "Aavikko",
+        "balloon": "Kuumailmapallo",
+        "stars": "Tähdet",
+        "aurora": "Revontulet",
+        "city": "Kaupunki yöllä",
+        "lights": "Valot",
+        "facade": "Värikäs seinä",
+        "wood": "Puu",
+        "coffee": "Kahvi"
+      },
+      "own": "Yksi omistasi",
+      "fit": "Miten se sijoitetaan",
+      "fits": {
+        "fill": "Täyttää",
+        "whole": "Kokonaan",
+        "repeat": "Toistettuna"
+      },
+      "veil": "Kuinka paljon se haalistuu",
+      "veilAbout": "Mitä enemmän se haalistuu, sitä rauhallisempi sivu on.",
+      "veils": {
+        "light": "Hieman",
+        "medium": "Keskitaso",
+        "strong": "Paljon"
+      },
+      "blurred": "Sumennettu",
+      "off": "Ota kuva pois",
+      "gone": "Tämän sivun kuvaa ei enää näytetä, koska sen tiedosto poistettiin. Jos tiedosto on vielä roskakorissa, palauta se tai valitse toinen kuva.",
+      "another": "Valitse toinen kuva"
     }
   }
 }

@@ -220,4 +220,23 @@ describe("the days of the account that has a past", () => {
     expect(added.ok).toBe(true);
     expect(await read("2026-05-01", "2026-05-03")).toEqual(["Train to Lisbon", "Dentist"]);
   });
+
+  it("has a picture behind the trip, shown otherwise or taken off, and takes no file", async () => {
+    const api = make();
+    const all = await said<(Page & { picture?: { id: string; ready?: string; veil: string } | null })[]>(
+      api,
+      "GET",
+      "",
+    );
+    const trip = all.find((p) => p.picture)!;
+    const at = `/${trip.id}/picture`;
+    expect(trip.picture!.ready).toBe("lisbon");
+    const faded = await said<typeof trip>(api, "PUT", at, { veil: "strong" });
+    expect(faded.picture).toMatchObject({ id: trip.picture!.id, veil: "strong", fit: "fill" });
+    const sea = await said<typeof trip>(api, "PUT", at, { ready: "sea" });
+    expect(sea.picture).toMatchObject({ ready: "sea", veil: "strong" });
+    expect(sea.picture!.id).not.toBe(trip.picture!.id);
+    expect(send(api, "PUT", at, { file_id: trip.id }).status).toBe(422);
+    expect((await said<typeof trip>(api, "DELETE", at)).picture).toBeNull();
+  });
 });

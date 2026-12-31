@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{StatusCode, header},
     response::{IntoResponse, Response},
 };
@@ -28,9 +28,9 @@ use crate::{
     error::{ApiResult, Problem},
     routes::{
         domains::main_host,
-        files::{audit, signed_picture},
+        files::{SignedParams, audit, signed_page_picture, signed_picture, verified},
         invitations::check_limit,
-        pages::open as pages_open,
+        pages::{open as pages_open, served},
         runs::rfc3339,
         weather,
     },
@@ -330,6 +330,8 @@ pub struct VisitedPage {
     pub shown: Shown,
     /// Where the pictures are, for five minutes, by the id of their widget.
     pub pictures: BTreeMap<Uuid, String>,
+    /// Where the picture behind the page is, for five minutes; none for one that comes with Bragnan.
+    pub behind: Option<String>,
     /// The weather, by the id of its widget.
     pub weather: BTreeMap<Uuid, Weather>,
     /// Search engines may list it.
@@ -376,12 +378,18 @@ pub async fn visit(
             pass,
         } => {
             let (pictures, weather) = around(&state, &shown).await?;
+            let behind = match &shown.picture {
+                // One that comes with Bragnan is served by the web app to anyone.
+                Some(p) if p.ready.is_none() => Some(signed_page_picture(&state, p.id).await?),
+                _ => None,
+            };
             OpenedPublicPage {
                 locked: false,
                 page: Some(VisitedPage {
                     locale,
-                    shown,
+                    shown: *shown,
                     pictures,
+                    behind,
                     weather,
                     listed,
                     copied_at: rfc3339(copied_at),
@@ -418,6 +426,21 @@ pub async fn head(
         listed: found.listed(),
         name: found.name().map(str::to_owned),
     }))
+}
+
+/// Public: the picture behind a page on the web, at the address that came with the page.
+#[utoipa::path(get, operation_id = "publicPagePicture", path = "/api/v1/shared/page-picture/{id}", tag = "pages",
+    params(("id" = Uuid, Path), SignedParams),
+    responses((status = 200, content_type = "image/jpeg", body = Vec<u8>), (status = 404, body = Problem)))]
+pub async fn picture(
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+    Query(q): Query<SignedParams>,
+) -> ApiResult<Response> {
+    if !on(&state) || !verified(&state, id, &q).await? {
+        return Err(Error::not_found().into());
+    }
+    Ok(served(bragnan_pages::picture::read_public(&state.db, id).await?)?)
 }
 
 pub(super) fn on(state: &AppState) -> bool {

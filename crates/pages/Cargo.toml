@@ -13,10 +13,13 @@ workspace = true
 [dependencies]
 bragnan-core.workspace = true
 bragnan-db.workspace = true
+bragnan-files.workspace = true
 bragnan-identity.workspace = true
 bragnan-tables.workspace = true
 bragnan-views.workspace = true
+futures-util.workspace = true
 sqlx.workspace = true
+tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 uuid.workspace = true

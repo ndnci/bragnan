@@ -13776,7 +13776,7 @@
       "copy_data": "Kopierar en hel lista från en tjänst du anslutit i API:er, till exempel en Notion-databas eller en Airtable-tabell, till en av dina tabeller. Den läser den första sidan innan den börjar, sedan fortsätter servern i bakgrunden, tillräckligt långsamt för tjänsten. Efter ett fel fortsätter den från den sista raden, och ingen rad läggs till två gånger. Det är en kopia: senare ändringar i tjänsten kommer inte med. Inget skrivs eller raderas i tjänsten, och din nyckel går ingen annanstans. I ett delat utrymme ser de andra raderna.",
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
-      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, och lägger till, ändrar eller tar bort dess widgetar när du ber om det. En anteckning eller ett fäst svar som den tar bort är borta för gott. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du själv inte kunde öppna.",
+      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan frågas du först. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du inte själv skulle kunna öppna.",
       "find_things": "Klistra in adressen till något i Bragnan, eller ange dess namn: ett valvobjekt, en fil, en uppgift, en tabell, en sida, en automatisering, en färdighet, en app. Bragnan läser vilken typ av sak det är, dess namn, några fakta som dess status eller storlek, och vad som använder den. Den läser aldrig lösenordet eller nyckeln till ett valvobjekt, och den ser bara det du själv kan öppna. Den ändrar ingenting.",
       "delete_things": "Raderar det du ber om, en sak eller flera samtidigt: valvobjekt, automatiseringar, tabeller eller deras kolumner, sidor, personer, färdigheter, paket och appar, för gott. Filer och mappar hamnar i papperskorgen, där du kan lägga tillbaka dem. Du ser först namnet på varje sak och vad som använder den, och du svarar varje gång; för ett valvobjekt svarar ingen inställning för dig. Om en av dem inte kan raderas, raderas ingen. Det en app behåller stannar kvar, ifall du installerar den igen. Ett objekt som kommer från din lösenordshanterare, eller som någon har delat med dig, raderas aldrig.",
       "addresses_remove": "Tar bort ett alias eller en tillfällig adress på domänen för denna Bragnan, för gott: den tar inte emot något från och med då, och det den har tagit emot stannar kvar. Du svarar varje gång. Din huvudadress håller din brevlåda, så bara du kan ta bort den, i Min Bragnan, Adresser."
@@ -17422,7 +17422,7 @@
       "last": "Sista korten"
     },
     "form": {
-      "edit": "Namn och färg",
+      "edit": "Namn och utseende",
       "name": "Namn",
       "icon": "Symbol",
       "iconUsual": "Den vanliga",
@@ -17804,7 +17804,49 @@
       "domainTaken": "En annan sida finns där.",
       "domainLost": "Denna domän leder inte längre till Bragnan. Tills den gör det, ge folk denna adress.",
       "domainNone": "För att ge en sida en egen domän reserverar en administratör en för sidor i Administration, Domäner.",
-      "domainOpen": "Öppna Domäner"
+      "domainOpen": "Öppna Domäner",
+      "behind": "Bilden bakom sidan"
+    },
+    "behind": {
+      "title": "Bild bakom sidan",
+      "about": "En av dina filer, eller en ny. Den som ser sidan ser bilden, men får inte filen.",
+      "ready": "Redo att använda",
+      "readyAbout": "Gratis foton som följer med Bragnan.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Hav",
+        "mountains": "Berg",
+        "forest": "Skog",
+        "ferns": "Ormbunkar",
+        "tulips": "Tulpaner",
+        "desert": "Öken",
+        "balloon": "Luftballong",
+        "stars": "Stjärnor",
+        "aurora": "Norrsken",
+        "city": "Stad på natten",
+        "lights": "Ljus",
+        "facade": "Färgstark vägg",
+        "wood": "Trä",
+        "coffee": "Kaffe"
+      },
+      "own": "En av dina egna",
+      "fit": "Hur den placeras",
+      "fits": {
+        "fill": "Fyller",
+        "whole": "Hela",
+        "repeat": "Upprepad"
+      },
+      "veil": "Hur mycket den tonas",
+      "veilAbout": "Ju mer den tonas, desto lugnare blir sidan.",
+      "veils": {
+        "light": "Lite",
+        "medium": "Medel",
+        "strong": "Mycket"
+      },
+      "blurred": "Suddig",
+      "off": "Ta bort bilden",
+      "gone": "Bilden till den här sidan visas inte längre, eftersom dess fil har raderats. Om filen fortfarande finns i papperskorgen kan du lägga tillbaka den eller välja en annan bild.",
+      "another": "Välj en annan bild"
     }
   }
 }

@@ -2495,7 +2495,7 @@
         "last": "Last cards"
       },
       "form": {
-        "edit": "Name and colour",
+        "edit": "Name and looks",
         "name": "Name",
         "icon": "Symbol",
         "iconUsual": "The usual one",
@@ -2796,7 +2796,49 @@
         "domainTaken": "Another page is there.",
         "domainLost": "This domain no longer leads to Bragnan. Until it does, give people this address.",
         "domainNone": "To give a page a domain of its own, an administrator keeps one for pages in Administration, Domains.",
-        "domainOpen": "Open Domains"
+        "domainOpen": "Open Domains",
+        "behind": "The picture behind the page"
+      },
+      "behind": {
+        "title": "Picture behind the page",
+        "about": "One of your files, or a new one. Whoever sees the page sees the picture, but does not get the file.",
+        "ready": "Ready to use",
+        "readyAbout": "Free photos that come with Bragnan.",
+        "photos": {
+          "lisbon": "Lisbon",
+          "sea": "Sea",
+          "mountains": "Mountains",
+          "forest": "Forest",
+          "ferns": "Ferns",
+          "tulips": "Tulips",
+          "desert": "Desert",
+          "balloon": "Hot-air balloon",
+          "stars": "Stars",
+          "aurora": "Northern lights",
+          "city": "City at night",
+          "lights": "Lights",
+          "facade": "Colourful wall",
+          "wood": "Wood",
+          "coffee": "Coffee"
+        },
+        "own": "One of yours",
+        "fit": "How it is placed",
+        "fits": {
+          "fill": "Fills",
+          "whole": "Whole",
+          "repeat": "Repeated"
+        },
+        "veil": "How much it fades",
+        "veilAbout": "The more it fades, the calmer the page.",
+        "veils": {
+          "light": "A little",
+          "medium": "Medium",
+          "strong": "A lot"
+        },
+        "blurred": "Blurred",
+        "off": "Take the picture off",
+        "gone": "The picture of this page is no longer shown, because its file was deleted. If the file is still in the trash, put it back, or choose another picture.",
+        "another": "Choose another picture"
       },
       "emptySeen": "Nothing here yet.",
       "web": {
@@ -5637,7 +5679,7 @@
         "last": "Dernières cartes"
       },
       "form": {
-        "edit": "Nom et couleur",
+        "edit": "Nom et apparence",
         "name": "Nom",
         "icon": "Symbole",
         "iconUsual": "Celui habituel",
@@ -5938,7 +5980,49 @@
         "domainTaken": "Une autre page s’y trouve.",
         "domainLost": "Ce domaine ne mène plus à Bragnan. En attendant, donnez cette adresse aux gens.",
         "domainNone": "Pour donner un domaine propre à une page, un administrateur en réserve un pour les pages dans Administration, Domaines.",
-        "domainOpen": "Ouvrir Domaines"
+        "domainOpen": "Ouvrir Domaines",
+        "behind": "L’image derrière la page"
+      },
+      "behind": {
+        "title": "Image derrière la page",
+        "about": "L’un de vos fichiers, ou un nouveau. Quiconque voit la page voit l’image, mais n’obtient pas le fichier.",
+        "ready": "Prêtes à l’emploi",
+        "readyAbout": "Photos gratuites fournies avec Bragnan.",
+        "photos": {
+          "lisbon": "Lisbonne",
+          "sea": "Mer",
+          "mountains": "Montagnes",
+          "forest": "Forêt",
+          "ferns": "Fougères",
+          "tulips": "Tulipes",
+          "desert": "Désert",
+          "balloon": "Montgolfière",
+          "stars": "Étoiles",
+          "aurora": "Aurores boréales",
+          "city": "Ville la nuit",
+          "lights": "Lumières",
+          "facade": "Mur coloré",
+          "wood": "Bois",
+          "coffee": "Café"
+        },
+        "own": "Une des vôtres",
+        "fit": "Comment elle est placée",
+        "fits": {
+          "fill": "Remplit",
+          "whole": "Entière",
+          "repeat": "Répétée"
+        },
+        "veil": "Degré d’estompage",
+        "veilAbout": "Plus elle est estompée, plus la page est calme.",
+        "veils": {
+          "light": "Un peu",
+          "medium": "Moyen",
+          "strong": "Beaucoup"
+        },
+        "blurred": "Floue",
+        "off": "Retirer l’image",
+        "gone": "L’image de cette page n’est plus affichée, car son fichier a été supprimé. Si le fichier est encore dans la corbeille, restaurez-le, ou choisissez une autre image.",
+        "another": "Choisir une autre image"
       },
       "emptySeen": "Rien ici pour l’instant.",
       "web": {
@@ -8779,7 +8863,7 @@
         "last": "Últimas tarjetas"
       },
       "form": {
-        "edit": "Nombre y color",
+        "edit": "Nombre y aspecto",
         "name": "Nombre",
         "icon": "Símbolo",
         "iconUsual": "El habitual",
@@ -9080,7 +9164,49 @@
         "domainTaken": "Otra página está allí.",
         "domainLost": "Este dominio ya no lleva a Bragnan. Hasta que lo haga, da a la gente esta dirección.",
         "domainNone": "Para dar a una página un dominio propio, un administrador guarda uno para páginas en Administración, Dominios.",
-        "domainOpen": "Abrir Dominios"
+        "domainOpen": "Abrir Dominios",
+        "behind": "La imagen detrás de la página"
+      },
+      "behind": {
+        "title": "Imagen detrás de la página",
+        "about": "Uno de tus archivos, o uno nuevo. Quien ve la página ve la imagen, pero no obtiene el archivo.",
+        "ready": "Listo para usar",
+        "readyAbout": "Fotos gratuitas que vienen con Bragnan.",
+        "photos": {
+          "lisbon": "Lisboa",
+          "sea": "Mar",
+          "mountains": "Montañas",
+          "forest": "Bosque",
+          "ferns": "Helechos",
+          "tulips": "Tulipanes",
+          "desert": "Desierto",
+          "balloon": "Globo aerostático",
+          "stars": "Estrellas",
+          "aurora": "Aurora boreal",
+          "city": "Ciudad de noche",
+          "lights": "Luces",
+          "facade": "Pared colorida",
+          "wood": "Madera",
+          "coffee": "Café"
+        },
+        "own": "Una de las tuyas",
+        "fit": "Cómo se coloca",
+        "fits": {
+          "fill": "Rellena",
+          "whole": "Entera",
+          "repeat": "Repetida"
+        },
+        "veil": "Cuánto se atenúa",
+        "veilAbout": "Cuanto más se atenúa, más tranquila queda la página.",
+        "veils": {
+          "light": "Un poco",
+          "medium": "Medio",
+          "strong": "Mucho"
+        },
+        "blurred": "Desenfocada",
+        "off": "Quitar la imagen",
+        "gone": "La imagen de esta página ya no se muestra porque su archivo se eliminó. Si el archivo sigue en la papelera, restáuralo o elige otra imagen.",
+        "another": "Elegir otra imagen"
       },
       "emptySeen": "Aún no hay nada aquí.",
       "web": {
@@ -11921,7 +12047,7 @@
         "last": "Ultime schede"
       },
       "form": {
-        "edit": "Nome e colore",
+        "edit": "Nome e aspetto",
         "name": "Nome",
         "icon": "Simbolo",
         "iconUsual": "Quello abituale",
@@ -12222,7 +12348,49 @@
         "domainTaken": "C'è già un'altra pagina.",
         "domainLost": "Questo dominio non porta più a Bragnan. Finché non lo farà, dai alle persone questo indirizzo.",
         "domainNone": "Per dare a una pagina un dominio proprio, un amministratore ne riserva uno per le pagine in Amministrazione, Domini.",
-        "domainOpen": "Apri Domini"
+        "domainOpen": "Apri Domini",
+        "behind": "L'immagine dietro la pagina"
+      },
+      "behind": {
+        "title": "Immagine dietro la pagina",
+        "about": "Uno dei tuoi file, o uno nuovo. Chi vede la pagina vede l'immagine, ma non ottiene il file.",
+        "ready": "Pronto all'uso",
+        "readyAbout": "Foto gratuite incluse in Bragnan.",
+        "photos": {
+          "lisbon": "Lisbona",
+          "sea": "Mare",
+          "mountains": "Montagne",
+          "forest": "Foresta",
+          "ferns": "Felci",
+          "tulips": "Tulipani",
+          "desert": "Deserto",
+          "balloon": "Pallone aerostatico",
+          "stars": "Stelle",
+          "aurora": "Aurora boreale",
+          "city": "Città di notte",
+          "lights": "Luci",
+          "facade": "Muro colorato",
+          "wood": "Legno",
+          "coffee": "Caffè"
+        },
+        "own": "Una delle tue",
+        "fit": "Come è posizionata",
+        "fits": {
+          "fill": "Riempie",
+          "whole": "Intera",
+          "repeat": "Ripetuta"
+        },
+        "veil": "Quanto sbiadisce",
+        "veilAbout": "Più sbiadisce, più la pagina è calma.",
+        "veils": {
+          "light": "Un po'",
+          "medium": "Medio",
+          "strong": "Molto"
+        },
+        "blurred": "Sfocata",
+        "off": "Togli l'immagine",
+        "gone": "L'immagine di questa pagina non è più mostrata, perché il suo file è stato eliminato. Se il file è ancora nel cestino, ripristinalo, oppure scegli un'altra immagine.",
+        "another": "Scegli un'altra immagine"
       },
       "emptySeen": "Ancora nulla qui.",
       "web": {
@@ -15063,7 +15231,7 @@
         "last": "Letzte Karten"
       },
       "form": {
-        "edit": "Name und Farbe",
+        "edit": "Name und Aussehen",
         "name": "Name",
         "icon": "Symbol",
         "iconUsual": "Das Übliche",
@@ -15364,7 +15532,49 @@
         "domainTaken": "Dort ist eine andere Seite.",
         "domainLost": "Diese Domain führt nicht mehr zu Bragnan. Bis sie es wieder tut, gib den Leuten diese Adresse.",
         "domainNone": "Damit eine Seite eine eigene Domain erhält, hält ein Administrator eine für Seiten in Verwaltung, Domains bereit.",
-        "domainOpen": "Domains öffnen"
+        "domainOpen": "Domains öffnen",
+        "behind": "Das Bild hinter der Seite"
+      },
+      "behind": {
+        "title": "Bild hinter der Seite",
+        "about": "Eine deiner Dateien oder eine neue. Wer die Seite sieht, sieht das Bild, bekommt aber nicht die Datei.",
+        "ready": "Gebrauchsfertig",
+        "readyAbout": "Kostenlose Fotos, die bei Bragnan dabei sind.",
+        "photos": {
+          "lisbon": "Lissabon",
+          "sea": "Meer",
+          "mountains": "Berge",
+          "forest": "Wald",
+          "ferns": "Farne",
+          "tulips": "Tulpen",
+          "desert": "Wüste",
+          "balloon": "Heißluftballon",
+          "stars": "Sterne",
+          "aurora": "Nordlichter",
+          "city": "Stadt bei Nacht",
+          "lights": "Lichter",
+          "facade": "Bunte Wand",
+          "wood": "Holz",
+          "coffee": "Kaffee"
+        },
+        "own": "Eines von deinen",
+        "fit": "Wie es platziert wird",
+        "fits": {
+          "fill": "Füllt",
+          "whole": "Ganz",
+          "repeat": "Wiederholt"
+        },
+        "veil": "Wie stark es verblasst",
+        "veilAbout": "Je mehr es verblasst, desto ruhiger ist die Seite.",
+        "veils": {
+          "light": "Ein wenig",
+          "medium": "Mittel",
+          "strong": "Stark"
+        },
+        "blurred": "Unscharf",
+        "off": "Bild entfernen",
+        "gone": "Das Bild dieser Seite wird nicht mehr angezeigt, weil seine Datei gelöscht wurde. Wenn die Datei noch im Papierkorb ist, stelle sie wieder her oder wähle ein anderes Bild.",
+        "another": "Anderes Bild wählen"
       },
       "emptySeen": "Hier ist noch nichts.",
       "web": {
@@ -18205,7 +18415,7 @@
         "last": "Laatste kaarten"
       },
       "form": {
-        "edit": "Naam en kleur",
+        "edit": "Naam en uiterlijk",
         "name": "Naam",
         "icon": "Symbool",
         "iconUsual": "Het gebruikelijke",
@@ -18506,7 +18716,49 @@
         "domainTaken": "Daar staat een andere pagina.",
         "domainLost": "Dit domein leidt niet langer naar Bragnan. Totdat het dat doet, geef mensen dit adres.",
         "domainNone": "Om een pagina een eigen domein te geven, houdt een beheerder er een voor pagina's bij in Beheer, Domeinen.",
-        "domainOpen": "Domeinen openen"
+        "domainOpen": "Domeinen openen",
+        "behind": "De afbeelding achter de pagina"
+      },
+      "behind": {
+        "title": "Afbeelding achter de pagina",
+        "about": "Een van je bestanden, of een nieuw bestand. Wie de pagina ziet, ziet de afbeelding, maar krijgt het bestand niet.",
+        "ready": "Klaar voor gebruik",
+        "readyAbout": "Gratis foto's die bij Bragnan worden geleverd.",
+        "photos": {
+          "lisbon": "Lissabon",
+          "sea": "Zee",
+          "mountains": "Bergen",
+          "forest": "Bos",
+          "ferns": "Varens",
+          "tulips": "Tulpen",
+          "desert": "Woestijn",
+          "balloon": "Luchtballon",
+          "stars": "Sterren",
+          "aurora": "Noorderlicht",
+          "city": "Stad bij nacht",
+          "lights": "Lichtjes",
+          "facade": "Kleurrijke muur",
+          "wood": "Hout",
+          "coffee": "Koffie"
+        },
+        "own": "Een van je eigen foto's",
+        "fit": "Hoe het wordt geplaatst",
+        "fits": {
+          "fill": "Vult",
+          "whole": "Volledig",
+          "repeat": "Herhaald"
+        },
+        "veil": "Hoeveel het vervaagt",
+        "veilAbout": "Hoe meer het vervaagt, hoe rustiger de pagina.",
+        "veils": {
+          "light": "Een beetje",
+          "medium": "Gemiddeld",
+          "strong": "Veel"
+        },
+        "blurred": "Vervaagd",
+        "off": "De afbeelding weghalen",
+        "gone": "De afbeelding van deze pagina wordt niet meer getoond, omdat het bestand is verwijderd. Als het bestand nog in de prullenbak zit, zet het dan terug, of kies een andere afbeelding.",
+        "another": "Een andere afbeelding kiezen"
       },
       "emptySeen": "Hier is nog niets.",
       "web": {
@@ -21347,7 +21599,7 @@
         "last": "Últimos cartões"
       },
       "form": {
-        "edit": "Nome e cor",
+        "edit": "Nome e aspeto",
         "name": "Nome",
         "icon": "Símbolo",
         "iconUsual": "O habitual",
@@ -21648,7 +21900,49 @@
         "domainTaken": "Outra página está lá.",
         "domainLost": "Este domínio já não leva ao Bragnan. Até que leve, dê às pessoas este endereço.",
         "domainNone": "Para dar a uma página um domínio próprio, um administrador guarda um para páginas em Administração, Domínios.",
-        "domainOpen": "Abrir Domínios"
+        "domainOpen": "Abrir Domínios",
+        "behind": "A imagem por trás da página"
+      },
+      "behind": {
+        "title": "Imagem por trás da página",
+        "about": "Um dos seus ficheiros, ou um novo. Quem vê a página vê a imagem, mas não recebe o ficheiro.",
+        "ready": "Pronto a usar",
+        "readyAbout": "Fotografias gratuitas que vêm com o Bragnan.",
+        "photos": {
+          "lisbon": "Lisboa",
+          "sea": "Mar",
+          "mountains": "Montanhas",
+          "forest": "Floresta",
+          "ferns": "Fetos",
+          "tulips": "Tulipas",
+          "desert": "Deserto",
+          "balloon": "Balão de ar quente",
+          "stars": "Estrelas",
+          "aurora": "Aurora boreal",
+          "city": "Cidade à noite",
+          "lights": "Luzes",
+          "facade": "Parede colorida",
+          "wood": "Madeira",
+          "coffee": "Café"
+        },
+        "own": "Uma das suas",
+        "fit": "Como é colocada",
+        "fits": {
+          "fill": "Preenche",
+          "whole": "Inteira",
+          "repeat": "Repetida"
+        },
+        "veil": "Quanto desvanece",
+        "veilAbout": "Quanto mais desvanece, mais calma fica a página.",
+        "veils": {
+          "light": "Um pouco",
+          "medium": "Médio",
+          "strong": "Muito"
+        },
+        "blurred": "Desfocada",
+        "off": "Retirar a imagem",
+        "gone": "A imagem desta página já não é mostrada, porque o seu ficheiro foi eliminado. Se o ficheiro ainda estiver no lixo, restaure-o ou escolha outra imagem.",
+        "another": "Escolher outra imagem"
       },
       "emptySeen": "Ainda não há nada aqui.",
       "web": {
@@ -24489,7 +24783,7 @@
         "last": "Sista korten"
       },
       "form": {
-        "edit": "Namn och färg",
+        "edit": "Namn och utseende",
         "name": "Namn",
         "icon": "Symbol",
         "iconUsual": "Den vanliga",
@@ -24790,7 +25084,49 @@
         "domainTaken": "En annan sida finns där.",
         "domainLost": "Denna domän leder inte längre till Bragnan. Tills den gör det, ge folk denna adress.",
         "domainNone": "För att ge en sida en egen domän reserverar en administratör en för sidor i Administration, Domäner.",
-        "domainOpen": "Öppna Domäner"
+        "domainOpen": "Öppna Domäner",
+        "behind": "Bilden bakom sidan"
+      },
+      "behind": {
+        "title": "Bild bakom sidan",
+        "about": "En av dina filer, eller en ny. Den som ser sidan ser bilden, men får inte filen.",
+        "ready": "Redo att använda",
+        "readyAbout": "Gratis foton som följer med Bragnan.",
+        "photos": {
+          "lisbon": "Lissabon",
+          "sea": "Hav",
+          "mountains": "Berg",
+          "forest": "Skog",
+          "ferns": "Ormbunkar",
+          "tulips": "Tulpaner",
+          "desert": "Öken",
+          "balloon": "Luftballong",
+          "stars": "Stjärnor",
+          "aurora": "Norrsken",
+          "city": "Stad på natten",
+          "lights": "Ljus",
+          "facade": "Färgstark vägg",
+          "wood": "Trä",
+          "coffee": "Kaffe"
+        },
+        "own": "En av dina egna",
+        "fit": "Hur den placeras",
+        "fits": {
+          "fill": "Fyller",
+          "whole": "Hela",
+          "repeat": "Upprepad"
+        },
+        "veil": "Hur mycket den tonas",
+        "veilAbout": "Ju mer den tonas, desto lugnare blir sidan.",
+        "veils": {
+          "light": "Lite",
+          "medium": "Medel",
+          "strong": "Mycket"
+        },
+        "blurred": "Suddig",
+        "off": "Ta bort bilden",
+        "gone": "Bilden till den här sidan visas inte längre, eftersom dess fil har raderats. Om filen fortfarande finns i papperskorgen kan du lägga tillbaka den eller välja en annan bild.",
+        "another": "Välj en annan bild"
       },
       "emptySeen": "Inget här ännu.",
       "web": {
@@ -27631,7 +27967,7 @@
         "last": "Sidste kort"
       },
       "form": {
-        "edit": "Navn og farve",
+        "edit": "Navn og udseende",
         "name": "Navn",
         "icon": "Symbol",
         "iconUsual": "Det sædvanlige",
@@ -27932,7 +28268,49 @@
         "domainTaken": "Der er en anden side.",
         "domainLost": "Dette domæne fører ikke længere til Bragnan. Indtil det gør, giv folk denne adresse.",
         "domainNone": "For at give en side et eget domæne reserverer en administrator et til sider i Administration, Domæner.",
-        "domainOpen": "Åbn Domæner"
+        "domainOpen": "Åbn Domæner",
+        "behind": "Billedet bag siden"
+      },
+      "behind": {
+        "title": "Billede bag siden",
+        "about": "En af dine filer eller en ny. Den, der ser siden, ser billedet, men får ikke filen.",
+        "ready": "Klar til brug",
+        "readyAbout": "Gratis fotos, der følger med Bragnan.",
+        "photos": {
+          "lisbon": "Lissabon",
+          "sea": "Hav",
+          "mountains": "Bjerge",
+          "forest": "Skov",
+          "ferns": "Bregner",
+          "tulips": "Tulipaner",
+          "desert": "Ørken",
+          "balloon": "Luftballon",
+          "stars": "Stjerner",
+          "aurora": "Nordlys",
+          "city": "By om natten",
+          "lights": "Lys",
+          "facade": "Farverig væg",
+          "wood": "Træ",
+          "coffee": "Kaffe"
+        },
+        "own": "Et af dine egne",
+        "fit": "Hvordan det placeres",
+        "fits": {
+          "fill": "Fylder",
+          "whole": "Hele",
+          "repeat": "Gentaget"
+        },
+        "veil": "Hvor meget det falmer",
+        "veilAbout": "Jo mere det falmer, jo roligere bliver siden.",
+        "veils": {
+          "light": "Lidt",
+          "medium": "Mellem",
+          "strong": "Meget"
+        },
+        "blurred": "Sløret",
+        "off": "Tag billedet af",
+        "gone": "Billedet af denne side vises ikke længere, fordi filen blev slettet. Hvis filen stadig er i papirkurven, så læg den tilbage, eller vælg et andet billede.",
+        "another": "Vælg et andet billede"
       },
       "emptySeen": "Intet her endnu.",
       "web": {
@@ -30773,7 +31151,7 @@
         "last": "Siste kort"
       },
       "form": {
-        "edit": "Navn og farge",
+        "edit": "Navn og utseende",
         "name": "Navn",
         "icon": "Symbol",
         "iconUsual": "Det vanlige",
@@ -31074,7 +31452,49 @@
         "domainTaken": "Det ligger en annen side der.",
         "domainLost": "Dette domenet fører ikke lenger til Bragnan. Inntil det gjør det, gi personer denne adressen.",
         "domainNone": "For å gi en side et eget domene, holder en administrator av ett for sider under Administrasjon, Domener.",
-        "domainOpen": "Åpne Domener"
+        "domainOpen": "Åpne Domener",
+        "behind": "Bildet bak siden"
+      },
+      "behind": {
+        "title": "Bilde bak siden",
+        "about": "En av filene dine, eller en ny. Den som ser siden, ser bildet, men får ikke filen.",
+        "ready": "Klar til bruk",
+        "readyAbout": "Gratis bilder som følger med Bragnan.",
+        "photos": {
+          "lisbon": "Lisboa",
+          "sea": "Hav",
+          "mountains": "Fjell",
+          "forest": "Skog",
+          "ferns": "Bregner",
+          "tulips": "Tulipaner",
+          "desert": "Ørken",
+          "balloon": "Luftballong",
+          "stars": "Stjerner",
+          "aurora": "Nordlys",
+          "city": "By om natten",
+          "lights": "Lys",
+          "facade": "Fargerik vegg",
+          "wood": "Tre",
+          "coffee": "Kaffe"
+        },
+        "own": "Et av dine",
+        "fit": "Hvordan det plasseres",
+        "fits": {
+          "fill": "Fyller",
+          "whole": "Hele",
+          "repeat": "Gjentatt"
+        },
+        "veil": "Hvor mye det falmer",
+        "veilAbout": "Jo mer det falmer, jo roligere blir siden.",
+        "veils": {
+          "light": "Litt",
+          "medium": "Middels",
+          "strong": "Mye"
+        },
+        "blurred": "Uskarp",
+        "off": "Ta bildet bort",
+        "gone": "Bildet på denne siden vises ikke lenger, fordi filen ble slettet. Hvis filen fortsatt er i papirkurven, legg den tilbake, eller velg et annet bilde.",
+        "another": "Velg et annet bilde"
       },
       "emptySeen": "Ingenting her ennå.",
       "web": {
@@ -33915,7 +34335,7 @@
         "last": "Viimeiset kortit"
       },
       "form": {
-        "edit": "Nimi ja väri",
+        "edit": "Nimi ja ulkoasu",
         "name": "Nimi",
         "icon": "Symboli",
         "iconUsual": "Tavallinen",
@@ -34216,7 +34636,49 @@
         "domainTaken": "Toinen sivu on siellä.",
         "domainLost": "Tämä verkkotunnus ei enää johda Bragnaniin. Kunnes se johtaa, anna ihmisille tämä osoite.",
         "domainNone": "Jotta sivulle voidaan antaa oma verkkotunnus, ylläpitäjä varaa sellaisen sivuille kohdassa Ylläpito, Verkkotunnukset.",
-        "domainOpen": "Avaa Verkkotunnukset"
+        "domainOpen": "Avaa Verkkotunnukset",
+        "behind": "Sivun taustalla oleva kuva"
+      },
+      "behind": {
+        "title": "Sivun taustalla oleva kuva",
+        "about": "Yksi tiedostoistasi tai uusi. Jokainen, joka näkee sivun, näkee kuvan, mutta ei saa tiedostoa.",
+        "ready": "Valmis käytettäväksi",
+        "readyAbout": "Ilmaiset valokuvat, jotka tulevat Bragnanin mukana.",
+        "photos": {
+          "lisbon": "Lissabon",
+          "sea": "Meri",
+          "mountains": "Vuoret",
+          "forest": "Metsä",
+          "ferns": "Saniaiset",
+          "tulips": "Tulppaanit",
+          "desert": "Aavikko",
+          "balloon": "Kuumailmapallo",
+          "stars": "Tähdet",
+          "aurora": "Revontulet",
+          "city": "Kaupunki yöllä",
+          "lights": "Valot",
+          "facade": "Värikäs seinä",
+          "wood": "Puu",
+          "coffee": "Kahvi"
+        },
+        "own": "Yksi omistasi",
+        "fit": "Miten se sijoitetaan",
+        "fits": {
+          "fill": "Täyttää",
+          "whole": "Kokonaan",
+          "repeat": "Toistettuna"
+        },
+        "veil": "Kuinka paljon se haalistuu",
+        "veilAbout": "Mitä enemmän se haalistuu, sitä rauhallisempi sivu on.",
+        "veils": {
+          "light": "Hieman",
+          "medium": "Keskitaso",
+          "strong": "Paljon"
+        },
+        "blurred": "Sumennettu",
+        "off": "Ota kuva pois",
+        "gone": "Tämän sivun kuvaa ei enää näytetä, koska sen tiedosto poistettiin. Jos tiedosto on vielä roskakorissa, palauta se tai valitse toinen kuva.",
+        "another": "Valitse toinen kuva"
       },
       "emptySeen": "Täällä ei ole vielä mitään.",
       "web": {
@@ -37057,7 +37519,7 @@
         "last": "最后一组卡片"
       },
       "form": {
-        "edit": "名称和颜色",
+        "edit": "名称与外观",
         "name": "名称",
         "icon": "符号",
         "iconUsual": "默认符号",
@@ -37358,7 +37820,49 @@
         "domainTaken": "该域名已被另一个页面使用。",
         "domainLost": "此域名不再指向 Bragnan。在恢复之前，请向人们提供此地址。",
         "domainNone": "要为页面分配自己的域名，需要管理员在“管理”的“域名”中为其保留一个域名。",
-        "domainOpen": "打开“域名”"
+        "domainOpen": "打开“域名”",
+        "behind": "页面背后的图片"
+      },
+      "behind": {
+        "title": "页面背后的图片",
+        "about": "你的一个文件，或一个新文件。查看该页面的人能看到图片，但不会获得该文件。",
+        "ready": "可直接使用",
+        "readyAbout": "Bragnan 自带的免费照片。",
+        "photos": {
+          "lisbon": "里斯本",
+          "sea": "大海",
+          "mountains": "群山",
+          "forest": "森林",
+          "ferns": "蕨类植物",
+          "tulips": "郁金香",
+          "desert": "沙漠",
+          "balloon": "热气球",
+          "stars": "星空",
+          "aurora": "北极光",
+          "city": "夜晚的城市",
+          "lights": "灯光",
+          "facade": "彩色墙面",
+          "wood": "木材",
+          "coffee": "咖啡"
+        },
+        "own": "您自己的图片",
+        "fit": "放置方式",
+        "fits": {
+          "fill": "填充",
+          "whole": "完整",
+          "repeat": "重复"
+        },
+        "veil": "淡化程度",
+        "veilAbout": "淡化得越多，页面越平静。",
+        "veils": {
+          "light": "轻微",
+          "medium": "中等",
+          "strong": "较多"
+        },
+        "blurred": "模糊",
+        "off": "移除图片",
+        "gone": "此页面的图片不再显示，因为其文件已被删除。如果该文件仍在回收站中，请将其恢复，或选择另一张图片。",
+        "another": "选择另一张图片"
       },
       "emptySeen": "这里还没有内容。",
       "web": {
@@ -40199,7 +40703,7 @@
         "last": "最後のカード"
       },
       "form": {
-        "edit": "名前と色",
+        "edit": "名前と見た目",
         "name": "名前",
         "icon": "シンボル",
         "iconUsual": "通常のもの",
@@ -40500,7 +41004,49 @@
         "domainTaken": "別のページが使用しています。",
         "domainLost": "このドメインはBragnanにつながらなくなりました。つながるまで、このアドレスを相手に伝えてください。",
         "domainNone": "ページに独自のドメインを設定するには、管理者が「管理」の「ドメイン」でドメインを確保する必要があります。",
-        "domainOpen": "ドメインを開く"
+        "domainOpen": "ドメインを開く",
+        "behind": "ページの背景の画像"
+      },
+      "behind": {
+        "title": "ページの背景の画像",
+        "about": "あなたのファイルの1つ、または新しいファイル。ページを見る人は画像を見ますが、ファイルは取得できません。",
+        "ready": "すぐに使える",
+        "readyAbout": "Bragnanに付属する無料の写真。",
+        "photos": {
+          "lisbon": "リスボン",
+          "sea": "海",
+          "mountains": "山",
+          "forest": "森",
+          "ferns": "シダ",
+          "tulips": "チューリップ",
+          "desert": "砂漠",
+          "balloon": "気球",
+          "stars": "星",
+          "aurora": "オーロラ",
+          "city": "夜の街",
+          "lights": "光",
+          "facade": "カラフルな壁",
+          "wood": "木の板",
+          "coffee": "コーヒー"
+        },
+        "own": "あなたの写真",
+        "fit": "配置方法",
+        "fits": {
+          "fill": "全体を埋める",
+          "whole": "全体を表示",
+          "repeat": "繰り返し"
+        },
+        "veil": "フェードの強さ",
+        "veilAbout": "フェードが強いほど、ページは落ち着いた印象になります。",
+        "veils": {
+          "light": "少し",
+          "medium": "中程度",
+          "strong": "強く"
+        },
+        "blurred": "ぼかし",
+        "off": "画像を外す",
+        "gone": "このページの画像は、ファイルが削除されたため表示されなくなりました。ファイルがまだゴミ箱にある場合は元に戻すか、別の画像を選択してください。",
+        "another": "別の画像を選択"
       },
       "emptySeen": "まだ何もありません。",
       "web": {
@@ -43341,7 +43887,7 @@
         "last": "마지막 카드"
       },
       "form": {
-        "edit": "이름 및 색상",
+        "edit": "이름과 모양",
         "name": "이름",
         "icon": "기호",
         "iconUsual": "기본 기호",
@@ -43642,7 +44188,49 @@
         "domainTaken": "다른 페이지가 이미 사용 중입니다.",
         "domainLost": "이 도메인은 더 이상 Bragnan으로 연결되지 않습니다. 연결될 때까지 사람들에게 이 주소를 알려주세요.",
         "domainNone": "페이지에 자체 도메인을 부여하려면 관리자가 관리 > 도메인에서 페이지용 도메인을 하나 확보해 둡니다.",
-        "domainOpen": "도메인 열기"
+        "domainOpen": "도메인 열기",
+        "behind": "페이지 뒤의 그림"
+      },
+      "behind": {
+        "title": "페이지 뒤의 그림",
+        "about": "내 파일 중 하나 또는 새 파일입니다. 페이지를 보는 사람은 그림을 보지만 파일 자체는 받지 않습니다.",
+        "ready": "바로 사용 가능",
+        "readyAbout": "Bragnan에 포함된 무료 사진.",
+        "photos": {
+          "lisbon": "리스본",
+          "sea": "바다",
+          "mountains": "산",
+          "forest": "숲",
+          "ferns": "고사리",
+          "tulips": "튤립",
+          "desert": "사막",
+          "balloon": "열기구",
+          "stars": "별",
+          "aurora": "오로라",
+          "city": "밤의 도시",
+          "lights": "불빛",
+          "facade": "알록달록한 벽",
+          "wood": "나무",
+          "coffee": "커피"
+        },
+        "own": "내 사진 중 하나",
+        "fit": "배치 방식",
+        "fits": {
+          "fill": "채우기",
+          "whole": "전체",
+          "repeat": "반복"
+        },
+        "veil": "흐려지는 정도",
+        "veilAbout": "더 흐려질수록 페이지가 더 차분해집니다.",
+        "veils": {
+          "light": "조금",
+          "medium": "중간",
+          "strong": "많이"
+        },
+        "blurred": "흐리게",
+        "off": "그림 빼기",
+        "gone": "파일이 삭제되어 이 페이지의 그림이 더 이상 표시되지 않습니다. 파일이 아직 휴지통에 있다면 복원하거나 다른 그림을 선택하세요.",
+        "another": "다른 그림 선택"
       },
       "emptySeen": "아직 아무것도 없습니다.",
       "web": {
@@ -46483,7 +47071,7 @@
         "last": "البطاقات الأخيرة"
       },
       "form": {
-        "edit": "الاسم واللون",
+        "edit": "الاسم والمظهر",
         "name": "الاسم",
         "icon": "الرمز",
         "iconUsual": "الرمز المعتاد",
@@ -46784,7 +47372,49 @@
         "domainTaken": "توجد صفحة أخرى هناك.",
         "domainLost": "لم يعد هذا النطاق يؤدي إلى Bragnan. إلى أن يفعل ذلك، أعطِ الناس هذا العنوان.",
         "domainNone": "لمنح صفحة نطاقًا خاصًا بها، يحتفظ أحد المسؤولين بواحد للصفحات في الإدارة، النطاقات.",
-        "domainOpen": "فتح النطاقات"
+        "domainOpen": "فتح النطاقات",
+        "behind": "الصورة خلف الصفحة"
+      },
+      "behind": {
+        "title": "الصورة خلف الصفحة",
+        "about": "إحدى ملفاتك، أو ملف جديد. من يرى الصفحة يرى الصورة، لكنه لا يحصل على الملف.",
+        "ready": "جاهزة للاستخدام",
+        "readyAbout": "صور مجانية تأتي مع Bragnan.",
+        "photos": {
+          "lisbon": "لشبونة",
+          "sea": "البحر",
+          "mountains": "الجبال",
+          "forest": "الغابة",
+          "ferns": "السراخس",
+          "tulips": "زهور التوليب",
+          "desert": "الصحراء",
+          "balloon": "منطاد",
+          "stars": "النجوم",
+          "aurora": "الشفق القطبي",
+          "city": "المدينة ليلًا",
+          "lights": "الأضواء",
+          "facade": "جدار ملوّن",
+          "wood": "الخشب",
+          "coffee": "القهوة"
+        },
+        "own": "إحدى صورك",
+        "fit": "طريقة وضعها",
+        "fits": {
+          "fill": "تملأ",
+          "whole": "كاملة",
+          "repeat": "متكررة"
+        },
+        "veil": "مقدار تلاشيها",
+        "veilAbout": "كلما زاد تلاشيها، أصبحت الصفحة أهدأ.",
+        "veils": {
+          "light": "قليلًا",
+          "medium": "متوسط",
+          "strong": "كثيرًا"
+        },
+        "blurred": "ضبابية",
+        "off": "إزالة الصورة",
+        "gone": "لم تعد صورة هذه الصفحة معروضة، لأن ملفها حُذف. إذا كان الملف لا يزال في سلة المهملات، فأعده، أو اختر صورة أخرى.",
+        "another": "اختيار صورة أخرى"
       },
       "emptySeen": "لا شيء هنا بعد.",
       "web": {
@@ -49625,7 +50255,7 @@
         "last": "अंतिम कार्ड"
       },
       "form": {
-        "edit": "नाम और रंग",
+        "edit": "नाम और रूप",
         "name": "नाम",
         "icon": "प्रतीक",
         "iconUsual": "सामान्य वाला",
@@ -49926,7 +50556,49 @@
         "domainTaken": "वहाँ कोई दूसरा पेज है।",
         "domainLost": "यह डोमेन अब Bragnan की ओर नहीं ले जाता। जब तक ऐसा नहीं होता, लोगों को यह पता दें।",
         "domainNone": "किसी पेज को अपना डोमेन देने के लिए, एक प्रशासक Administration, Domains में पेजों के लिए एक डोमेन आरक्षित रखता है।",
-        "domainOpen": "Domains खोलें"
+        "domainOpen": "Domains खोलें",
+        "behind": "पृष्ठ के पीछे की तस्वीर"
+      },
+      "behind": {
+        "title": "पृष्ठ के पीछे की तस्वीर",
+        "about": "आपकी कोई फ़ाइल, या एक नई। जो पृष्ठ देखता है वह तस्वीर देखता है, लेकिन फ़ाइल नहीं पाता।",
+        "ready": "उपयोग के लिए तैयार",
+        "readyAbout": "Bragnan के साथ आने वाली मुफ़्त फ़ोटो।",
+        "photos": {
+          "lisbon": "लिस्बन",
+          "sea": "समुद्र",
+          "mountains": "पहाड़",
+          "forest": "जंगल",
+          "ferns": "फ़र्न",
+          "tulips": "ट्यूलिप",
+          "desert": "रेगिस्तान",
+          "balloon": "हॉट एयर बैलून",
+          "stars": "तारे",
+          "aurora": "उत्तरी रोशनी",
+          "city": "रात का शहर",
+          "lights": "रोशनियाँ",
+          "facade": "रंगीन दीवार",
+          "wood": "लकड़ी",
+          "coffee": "कॉफ़ी"
+        },
+        "own": "आपकी अपनी एक",
+        "fit": "इसे कैसे रखा जाता है",
+        "fits": {
+          "fill": "भरता है",
+          "whole": "पूरा",
+          "repeat": "दोहराया गया"
+        },
+        "veil": "यह कितना फीका होता है",
+        "veilAbout": "जितना अधिक यह फीका होता है, पृष्ठ उतना ही शांत होता है।",
+        "veils": {
+          "light": "थोड़ा",
+          "medium": "मध्यम",
+          "strong": "बहुत"
+        },
+        "blurred": "धुंधला",
+        "off": "तस्वीर हटाएँ",
+        "gone": "इस पृष्ठ की तस्वीर अब नहीं दिखाई जा रही है, क्योंकि इसकी फ़ाइल हटा दी गई थी। यदि फ़ाइल अभी भी ट्रैश में है, तो उसे वापस रखें, या दूसरी तस्वीर चुनें।",
+        "another": "दूसरी तस्वीर चुनें"
       },
       "emptySeen": "यहाँ अभी कुछ नहीं है।",
       "web": {
@@ -52767,7 +53439,7 @@
         "last": "Son kartlar"
       },
       "form": {
-        "edit": "Ad və rəng",
+        "edit": "Ad və görünüş",
         "name": "Ad",
         "icon": "Simvol",
         "iconUsual": "Adi olan",
@@ -53068,7 +53740,49 @@
         "domainTaken": "Orada başqa səhifə var.",
         "domainLost": "Bu domen artıq Bragnana yönləndirmir. Yönləndirənə qədər insanlara bu ünvanı verin.",
         "domainNone": "Səhifəyə öz domenini vermək üçün administrator İdarəetmə, Domenlər bölməsində səhifələr üçün bir domen saxlayır.",
-        "domainOpen": "Domenləri aç"
+        "domainOpen": "Domenləri aç",
+        "behind": "Səhifənin arxasındakı şəkil"
+      },
+      "behind": {
+        "title": "Səhifənin arxasındakı şəkil",
+        "about": "Fayllarınızdan biri və ya yeni bir fayl. Səhifəni görən hər kəs şəkli görür, lakin faylın özünü almır.",
+        "ready": "İstifadəyə hazır",
+        "readyAbout": "Bragnan ilə gələn pulsuz fotolar.",
+        "photos": {
+          "lisbon": "Lissabon",
+          "sea": "Dəniz",
+          "mountains": "Dağlar",
+          "forest": "Meşə",
+          "ferns": "Qıjılar",
+          "tulips": "Lalələr",
+          "desert": "Səhra",
+          "balloon": "Hava şarı",
+          "stars": "Ulduzlar",
+          "aurora": "Şimal işıqları",
+          "city": "Gecə şəhəri",
+          "lights": "İşıqlar",
+          "facade": "Rəngarəng divar",
+          "wood": "Taxta",
+          "coffee": "Qəhvə"
+        },
+        "own": "Sizinkilərdən biri",
+        "fit": "Necə yerləşdirilir",
+        "fits": {
+          "fill": "Doldurur",
+          "whole": "Tam",
+          "repeat": "Təkrarlanır"
+        },
+        "veil": "Nə qədər solğunlaşır",
+        "veilAbout": "Nə qədər çox solğunlaşsa, səhifə bir o qədər sakit olur.",
+        "veils": {
+          "light": "Bir az",
+          "medium": "Orta",
+          "strong": "Çox"
+        },
+        "blurred": "Bulanıq",
+        "off": "Şəkli götür",
+        "gone": "Bu səhifənin şəkli artıq göstərilmir, çünki onun faylı silinib. Əgər fayl hələ də zibil qutusundadırsa, onu geri qaytarın və ya başqa şəkil seçin.",
+        "another": "Başqa şəkil seç"
       },
       "emptySeen": "Burada hələ heç nə yoxdur.",
       "web": {
@@ -55909,7 +56623,7 @@
         "last": "Վերջին քարտերը"
       },
       "form": {
-        "edit": "Անուն և գույն",
+        "edit": "Անունը և տեսքը",
         "name": "Անուն",
         "icon": "Նշան",
         "iconUsual": "Սովորականը",
@@ -56210,7 +56924,49 @@
         "domainTaken": "Այնտեղ արդեն այլ էջ կա։",
         "domainLost": "Այս դոմենն այլևս չի տանում դեպի Bragnan։ Քանի դեռ այդպես չէ, մարդկանց տվեք այս հասցեն։",
         "domainNone": "Էջին սեփական դոմեն տալու համար ադմինիստրատորը պահում է մեկը էջերի համար՝ Ադմինիստրացիա, Դոմեններ բաժնում։",
-        "domainOpen": "Բացել Դոմենները"
+        "domainOpen": "Բացել Դոմենները",
+        "behind": "Էջի հետևի նկարը"
+      },
+      "behind": {
+        "title": "Էջի հետևի նկարը",
+        "about": "Ձեր ֆայլերից մեկը կամ նորը։ Ով տեսնում է էջը, տեսնում է նկարը, բայց չի ստանում ֆայլը։",
+        "ready": "Պատրաստ է օգտագործման",
+        "readyAbout": "Bragnan-ի հետ տրվող անվճար լուսանկարներ։",
+        "photos": {
+          "lisbon": "Լիսաբոն",
+          "sea": "Ծով",
+          "mountains": "Լեռներ",
+          "forest": "Անտառ",
+          "ferns": "Պտերներ",
+          "tulips": "Կակաչներ",
+          "desert": "Անապատ",
+          "balloon": "Օդապարիկ",
+          "stars": "Աստղեր",
+          "aurora": "Հյուսիսափայլ",
+          "city": "Գիշերային քաղաք",
+          "lights": "Լույսեր",
+          "facade": "Գունավոր պատ",
+          "wood": "Փայտ",
+          "coffee": "Սուրճ"
+        },
+        "own": "Ձերից մեկը",
+        "fit": "Ինչպես է տեղադրված",
+        "fits": {
+          "fill": "Լրացնում է",
+          "whole": "Ամբողջությամբ",
+          "repeat": "Կրկնվող"
+        },
+        "veil": "Որքան է մարում",
+        "veilAbout": "Որքան շատ է մարում, այնքան ավելի հանգիստ է էջը։",
+        "veils": {
+          "light": "Մի փոքր",
+          "medium": "Միջին",
+          "strong": "Շատ"
+        },
+        "blurred": "Մշուշոտ",
+        "off": "Հանել նկարը",
+        "gone": "Այս էջի նկարը այլևս չի ցուցադրվում, քանի որ նրա ֆայլը ջնջվել է։ Եթե ֆայլը դեռ աղբարկղում է, վերադարձրեք այն կամ ընտրեք այլ նկար։",
+        "another": "Ընտրել այլ նկար"
       },
       "emptySeen": "Այստեղ դեռ ոչինչ չկա։",
       "web": {
@@ -59051,7 +59807,7 @@
         "last": "ბოლო ბარათები"
       },
       "form": {
-        "edit": "სახელი და ფერი",
+        "edit": "სახელი და გარეგნობა",
         "name": "სახელი",
         "icon": "სიმბოლო",
         "iconUsual": "ჩვეულებრივი",
@@ -59352,7 +60108,49 @@
         "domainTaken": "იქ სხვა გვერდია.",
         "domainLost": "ეს დომენი აღარ მიუთითებს Bragnan-ზე. სანამ ისევ არ მიუთითებს Bragnan-ზე, მიეცით ადამიანებს ეს მისამართი.",
         "domainNone": "გვერდისთვის საკუთარი დომენის მისაცემად, ადმინისტრატორი ინახავს ერთს გვერდებისთვის ადმინისტრირებაში, დომენებში.",
-        "domainOpen": "დომენების გახსნა"
+        "domainOpen": "დომენების გახსნა",
+        "behind": "სურათი გვერდის უკან"
+      },
+      "behind": {
+        "title": "სურათი გვერდის უკან",
+        "about": "თქვენი ერთ-ერთი ფაილი, ან ახალი. ვინც გვერდს ხედავს, სურათსაც ხედავს, მაგრამ ფაილს არ იღებს.",
+        "ready": "გამოსაყენებლად მზად",
+        "readyAbout": "უფასო ფოტოები, რომლებიც Bragnan-თან ერთად მოდის.",
+        "photos": {
+          "lisbon": "ლისაბონი",
+          "sea": "ზღვა",
+          "mountains": "მთები",
+          "forest": "ტყე",
+          "ferns": "გვიმრები",
+          "tulips": "ტიტები",
+          "desert": "უდაბნო",
+          "balloon": "საჰაერო ბურთი",
+          "stars": "ვარსკვლავები",
+          "aurora": "ჩრდილოეთის ნათება",
+          "city": "ქალაქი ღამით",
+          "lights": "განათებები",
+          "facade": "ფერადი კედელი",
+          "wood": "ხე",
+          "coffee": "ყავა"
+        },
+        "own": "თქვენი ერთ-ერთი",
+        "fit": "როგორ არის განთავსებული",
+        "fits": {
+          "fill": "ავსებს",
+          "whole": "მთლიანად",
+          "repeat": "გამეორებული"
+        },
+        "veil": "რამდენად ქრება",
+        "veilAbout": "რაც უფრო მეტად ქრება, მით უფრო მშვიდია გვერდი.",
+        "veils": {
+          "light": "ცოტათი",
+          "medium": "საშუალოდ",
+          "strong": "ბევრად"
+        },
+        "blurred": "ბუნდოვანი",
+        "off": "სურათის მოცილება",
+        "gone": "ამ გვერდის სურათი აღარ ჩანს, რადგან მისი ფაილი წაიშალა. თუ ფაილი ჯერ კიდევ ნაგვის ურნაშია, დააბრუნეთ იგი, ან აირჩიეთ სხვა სურათი.",
+        "another": "სხვა სურათის არჩევა"
       },
       "emptySeen": "აქ ჯერ არაფერია.",
       "web": {
@@ -62193,7 +62991,7 @@
         "last": "Son kartlar"
       },
       "form": {
-        "edit": "Ad ve renk",
+        "edit": "Ad ve görünüm",
         "name": "Ad",
         "icon": "Simge",
         "iconUsual": "Her zamanki",
@@ -62494,7 +63292,49 @@
         "domainTaken": "Orada başka bir sayfa var.",
         "domainLost": "Bu alan adı artık Bragnan'a yönlendirmiyor. Yönlendirene kadar kişilere bu adresi verin.",
         "domainNone": "Bir sayfaya kendi alan adını vermek için bir yönetici, Yönetim, Alan Adları bölümünde sayfalar için bir alan adı ayırır.",
-        "domainOpen": "Alan Adlarını Aç"
+        "domainOpen": "Alan Adlarını Aç",
+        "behind": "Sayfanın arkasındaki resim"
+      },
+      "behind": {
+        "title": "Sayfanın arkasındaki resim",
+        "about": "Dosyalarınızdan biri veya yeni bir dosya. Sayfayı gören herkes resmi görür, ancak dosyayı almaz.",
+        "ready": "Kullanıma hazır",
+        "readyAbout": "Bragnan ile birlikte gelen ücretsiz fotoğraflar.",
+        "photos": {
+          "lisbon": "Lizbon",
+          "sea": "Deniz",
+          "mountains": "Dağlar",
+          "forest": "Orman",
+          "ferns": "Eğrelti otları",
+          "tulips": "Laleler",
+          "desert": "Çöl",
+          "balloon": "Sıcak hava balonu",
+          "stars": "Yıldızlar",
+          "aurora": "Kuzey ışıkları",
+          "city": "Gece şehri",
+          "lights": "Işıklar",
+          "facade": "Renkli duvar",
+          "wood": "Ahşap",
+          "coffee": "Kahve"
+        },
+        "own": "Sizinkilerden biri",
+        "fit": "Nasıl yerleştirildiği",
+        "fits": {
+          "fill": "Doldurur",
+          "whole": "Tamamı",
+          "repeat": "Tekrarlanır"
+        },
+        "veil": "Ne kadar soluklaştığı",
+        "veilAbout": "Ne kadar soluklaşırsa sayfa o kadar sakin olur.",
+        "veils": {
+          "light": "Biraz",
+          "medium": "Orta",
+          "strong": "Çok"
+        },
+        "blurred": "Bulanık",
+        "off": "Resmi kaldırın",
+        "gone": "Bu sayfanın resmi artık gösterilmiyor, çünkü dosyası silindi. Dosya hâlâ çöp kutusundaysa geri koyun veya başka bir resim seçin.",
+        "another": "Başka bir resim seçin"
       },
       "emptySeen": "Burada henüz hiçbir şey yok.",
       "web": {
@@ -65335,7 +66175,7 @@
         "last": "Последние карточки"
       },
       "form": {
-        "edit": "Название и цвет",
+        "edit": "Название и внешний вид",
         "name": "Название",
         "icon": "Символ",
         "iconUsual": "Обычный",
@@ -65636,7 +66476,49 @@
         "domainTaken": "Там уже есть другая страница.",
         "domainLost": "Этот домен больше не ведёт на Bragnan. Пока он снова не начнёт вести туда, давайте людям этот адрес.",
         "domainNone": "Чтобы дать странице собственный домен, администратор оставляет один для страниц в разделе «Администрирование», «Домены».",
-        "domainOpen": "Открыть домены"
+        "domainOpen": "Открыть домены",
+        "behind": "Картинка за страницей"
+      },
+      "behind": {
+        "title": "Картинка за страницей",
+        "about": "Один из ваших файлов или новый. Все, кто видит страницу, видят картинку, но не получают файл.",
+        "ready": "Готово к использованию",
+        "readyAbout": "Бесплатные фото, которые идут вместе с Bragnan.",
+        "photos": {
+          "lisbon": "Лиссабон",
+          "sea": "Море",
+          "mountains": "Горы",
+          "forest": "Лес",
+          "ferns": "Папоротники",
+          "tulips": "Тюльпаны",
+          "desert": "Пустыня",
+          "balloon": "Воздушный шар",
+          "stars": "Звёзды",
+          "aurora": "Северное сияние",
+          "city": "Город ночью",
+          "lights": "Огни",
+          "facade": "Цветная стена",
+          "wood": "Дерево",
+          "coffee": "Кофе"
+        },
+        "own": "Одно из ваших",
+        "fit": "Как она размещена",
+        "fits": {
+          "fill": "Заполняет",
+          "whole": "Целиком",
+          "repeat": "Повторяется"
+        },
+        "veil": "Насколько она приглушена",
+        "veilAbout": "Чем сильнее она приглушена, тем спокойнее страница.",
+        "veils": {
+          "light": "Немного",
+          "medium": "Средне",
+          "strong": "Сильно"
+        },
+        "blurred": "Размыта",
+        "off": "Убрать картинку",
+        "gone": "Картинка этой страницы больше не показывается, потому что её файл был удалён. Если файл ещё в корзине, восстановите его или выберите другую картинку.",
+        "another": "Выбрать другую картинку"
       },
       "emptySeen": "Здесь пока ничего нет.",
       "web": {
@@ -68477,7 +69359,7 @@
         "last": "Останні картки"
       },
       "form": {
-        "edit": "Назва та колір",
+        "edit": "Назва та вигляд",
         "name": "Назва",
         "icon": "Символ",
         "iconUsual": "Звичайний",
@@ -68778,7 +69660,49 @@
         "domainTaken": "Там уже є інша сторінка.",
         "domainLost": "Цей домен більше не веде до Bragnan. Доки це не так, давайте людям цю адресу.",
         "domainNone": "Щоб надати сторінці власний домен, адміністратор залишає один для сторінок у розділі «Адміністрування», «Домени».",
-        "domainOpen": "Відкрити домени"
+        "domainOpen": "Відкрити домени",
+        "behind": "Зображення за сторінкою"
+      },
+      "behind": {
+        "title": "Зображення за сторінкою",
+        "about": "Один із ваших файлів або новий. Хто бачить сторінку, бачить зображення, але не отримує файл.",
+        "ready": "Готові до використання",
+        "readyAbout": "Безкоштовні фотографії, що є в Bragnan.",
+        "photos": {
+          "lisbon": "Лісабон",
+          "sea": "Море",
+          "mountains": "Гори",
+          "forest": "Ліс",
+          "ferns": "Папороті",
+          "tulips": "Тюльпани",
+          "desert": "Пустеля",
+          "balloon": "Повітряна куля",
+          "stars": "Зорі",
+          "aurora": "Північне сяйво",
+          "city": "Місто вночі",
+          "lights": "Вогні",
+          "facade": "Барвиста стіна",
+          "wood": "Дерево",
+          "coffee": "Кава"
+        },
+        "own": "Одне з ваших",
+        "fit": "Як воно розміщене",
+        "fits": {
+          "fill": "Заповнює",
+          "whole": "Цілком",
+          "repeat": "Повторюється"
+        },
+        "veil": "Наскільки воно згасає",
+        "veilAbout": "Чим більше воно згасає, тим спокійніша сторінка.",
+        "veils": {
+          "light": "Трохи",
+          "medium": "Середньо",
+          "strong": "Сильно"
+        },
+        "blurred": "Розмите",
+        "off": "Прибрати зображення",
+        "gone": "Зображення цієї сторінки більше не показується, бо його файл видалено. Якщо файл ще в кошику, відновіть його або виберіть інше зображення.",
+        "another": "Вибрати інше зображення"
       },
       "emptySeen": "Тут ще нічого немає.",
       "web": {

@@ -1411,9 +1411,11 @@ version = "0.31.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
+ "bragnan-files",
  "bragnan-identity",
  "bragnan-tables",
  "bragnan-views",
+ "futures-util",
  "serde",
  "serde_json",
  "sqlx",

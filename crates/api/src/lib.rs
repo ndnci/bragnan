@@ -903,6 +903,14 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
         .route(
+            "/pages/{id}/picture",
+            axum::routing::put(routes::pages::set_picture).delete(routes::pages::delete_picture),
+        )
+        .route(
+            "/pages/{id}/picture/{picture_id}",
+            get(routes::pages::get_picture),
+        )
+        .route(
             "/pages/{id}/shares",
             get(routes::page_sharing::list).put(routes::page_sharing::put),
         )
@@ -919,6 +927,7 @@ pub fn router(state: AppState) -> Router {
         .route("/me/page-domains", get(routes::page_sharing::list_domains))
         .route("/shared/page", post(routes::page_sharing::visit))
         .route("/shared/page/{slug}", get(routes::page_sharing::head))
+        .route("/shared/page-picture/{id}", get(routes::page_sharing::picture))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))
         .route("/tables/search", get(routes::tables::search))
         .route("/tables/pins", get(routes::tables::pins))

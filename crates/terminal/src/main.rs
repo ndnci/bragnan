@@ -35,9 +35,11 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use anyhow::{Context as _, Result, bail};
+use bragnan_core::backgrounds::READY;
 use bragnan_paired::http::{self, Client};
 use bragnan_paired::store::Store;
 use bragnan_paired::{Program, pair};
+use clap::builder::PossibleValuesParser;
 use clap::{Args, Parser, Subcommand};
 
 use crate::show::{Ink, clean};
@@ -985,6 +987,24 @@ enum PageCmd {
     },
     /// Choose the one that opens when you come to Bragnan; without a page, the home screen does
     First { page: Option<String> },
+    /// Put a picture behind one, of Files or ready to use, or none; without one, change how the one there is shown
+    Picture {
+        page: String,
+        /// Its name or its id, or none to take the picture off
+        #[arg(value_name = "FILE|none")]
+        file: Option<String>,
+        /// A photo that comes with Bragnan
+        #[arg(long, conflicts_with = "file", value_parser = PossibleValuesParser::new(READY))]
+        ready: Option<String>,
+        /// How it is placed: it covers the page, is seen whole, or is repeated
+        #[arg(long, value_parser = ["fill", "whole", "repeat"])]
+        fit: Option<String>,
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        blur: Option<String>,
+        /// How much it is covered, so that the words on it are read
+        #[arg(long, value_parser = ["light", "medium", "strong"])]
+        veil: Option<String>,
+    },
     /// Delete one, with what is on it
     Delete {
         page: String,
@@ -1600,6 +1620,22 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
             Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
+            Some(PageCmd::Picture {
+                page,
+                file,
+                ready,
+                fit,
+                blur,
+                veil,
+            }) => {
+                let looks = serde_json::json!({
+                    "ready": ready,
+                    "fit": fit,
+                    "blurred": blur.map(|b| b == "on"),
+                    "veil": veil,
+                });
+                pages::picture(c, &page, file.as_deref(), looks, out).await?
+            }
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
             Some(PageCmd::Share {
                 page,

@@ -986,6 +986,9 @@ impl Registry {
         stores: Arc<bragnan_files::Stores>,
         documents: Option<Arc<documents::Documents>>,
     ) -> Self {
+        if let Some(tool) = self.tools.get_mut(pages::CHANGE) {
+            *tool = pages::with_pictures(stores.clone());
+        }
         for t in files::reading(stores, documents) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");

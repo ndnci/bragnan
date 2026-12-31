@@ -13776,7 +13776,7 @@
       "copy_data": "Kopiert eine ganze Liste eines Dienstes, den du in APIs verbunden hast, wie eine Notion-Datenbank oder eine Airtable-Tabelle, in eine deiner Tabellen. Es liest die erste Seite, bevor es beginnt, dann arbeitet dieser Server im Hintergrund weiter, langsam genug für den Dienst. Nach einem Fehler macht er bei der letzten Zeile weiter, und keine Zeile wird doppelt hinzugefügt. Es ist eine Kopie: Spätere Änderungen im Dienst kommen nicht mit. Im Dienst wird nichts geschrieben oder gelöscht, und dein Schlüssel geht nirgendwo anders hin. In einem gemeinsamen Bereich sehen die anderen die Zeilen.",
       "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
-      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe und fügt ihre Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Eine Notiz oder eine angeheftete Antwort, die sie entfernt, ist endgültig weg. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Sie kann dort nichts anzeigen, was du selbst nicht öffnen könntest.",
+      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Eine Notiz oder eine angeheftete Antwort, die es entfernt, ist endgültig weg. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Es kann dort nichts anzeigen, was du nicht selbst öffnen könntest.",
       "find_things": "Füge die Adresse von etwas in Bragnan ein oder gib seinen Namen an: ein Tresor-Element, eine Datei, eine Aufgabe, eine Tabelle, eine Seite, eine Automatisierung, einen Skill, eine App. Bragnan liest, um welche Art von Ding es sich handelt, seinen Namen, einige Fakten wie seinen Status oder seine Größe und was es verwendet. Es liest niemals das Passwort oder den Schlüssel eines Tresor-Elements und sieht nur, was du selbst öffnen kannst. Es ändert nichts.",
       "delete_things": "Löscht, worum du bittest, ein Ding oder mehrere auf einmal: Tresor-Elemente, Automatisierungen, Tabellen oder deren Spalten, Seiten, Personen, Skills, Packs und Apps, endgültig. Dateien und Ordner landen im Papierkorb, wo du sie wiederherstellen kannst. Du siehst zuerst den Namen jedes Dings und was es verwendet, und du antwortest jedes Mal; für ein Tresor-Element antwortet keine Einstellung für dich. Wenn eines davon nicht gelöscht werden kann, wird keines gelöscht. Was eine App behält, bleibt, falls du sie erneut installierst. Ein Element, das aus deinem Passwortmanager stammt oder das jemand mit dir geteilt hat, wird niemals gelöscht.",
       "addresses_remove": "Entfernt einen Alias oder eine temporäre Adresse auf der Domain dieses Bragnan endgültig: Sie empfängt ab dann nichts mehr, und was sie empfangen hat, bleibt. Du antwortest jedes Mal. Deine Hauptadresse enthält dein Postfach, daher kannst nur du sie entfernen, in Mein Bragnan, Adressen."
@@ -17422,7 +17422,7 @@
       "last": "Letzte Karten"
     },
     "form": {
-      "edit": "Name und Farbe",
+      "edit": "Name und Aussehen",
       "name": "Name",
       "icon": "Symbol",
       "iconUsual": "Das Übliche",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Dort ist eine andere Seite.",
       "domainLost": "Diese Domain führt nicht mehr zu Bragnan. Bis sie es wieder tut, gib den Leuten diese Adresse.",
       "domainNone": "Damit eine Seite eine eigene Domain erhält, hält ein Administrator eine für Seiten in Verwaltung, Domains bereit.",
-      "domainOpen": "Domains öffnen"
+      "domainOpen": "Domains öffnen",
+      "behind": "Das Bild hinter der Seite"
+    },
+    "behind": {
+      "title": "Bild hinter der Seite",
+      "about": "Eine deiner Dateien oder eine neue. Wer die Seite sieht, sieht das Bild, bekommt aber nicht die Datei.",
+      "ready": "Gebrauchsfertig",
+      "readyAbout": "Kostenlose Fotos, die bei Bragnan dabei sind.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Meer",
+        "mountains": "Berge",
+        "forest": "Wald",
+        "ferns": "Farne",
+        "tulips": "Tulpen",
+        "desert": "Wüste",
+        "balloon": "Heißluftballon",
+        "stars": "Sterne",
+        "aurora": "Nordlichter",
+        "city": "Stadt bei Nacht",
+        "lights": "Lichter",
+        "facade": "Bunte Wand",
+        "wood": "Holz",
+        "coffee": "Kaffee"
+      },
+      "own": "Eines von deinen",
+      "fit": "Wie es platziert wird",
+      "fits": {
+        "fill": "Füllt",
+        "whole": "Ganz",
+        "repeat": "Wiederholt"
+      },
+      "veil": "Wie stark es verblasst",
+      "veilAbout": "Je mehr es verblasst, desto ruhiger ist die Seite.",
+      "veils": {
+        "light": "Ein wenig",
+        "medium": "Mittel",
+        "strong": "Stark"
+      },
+      "blurred": "Unscharf",
+      "off": "Bild entfernen",
+      "gone": "Das Bild dieser Seite wird nicht mehr angezeigt, weil seine Datei gelöscht wurde. Wenn die Datei noch im Papierkorb ist, stelle sie wieder her oder wähle ein anderes Bild.",
+      "another": "Anderes Bild wählen"
     }
   }
 }

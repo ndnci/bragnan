@@ -13776,7 +13776,7 @@
       "copy_data": "Copia uma lista inteira de um serviço que ligou em APIs, como uma base de dados do Notion ou uma tabela do Airtable, para uma das suas tabelas. Lê a primeira página antes de começar; depois, este servidor continua em segundo plano, devagar o suficiente para o serviço. Após um erro, continua a partir da última linha e nenhuma linha é adicionada duas vezes. É uma única cópia: alterações posteriores no serviço não são trazidas. Nada é escrito ou eliminado no serviço, e a sua chave não vai para mais nenhum lugar. Num espaço partilhado, os outros veem as linhas.",
       "list_data_copies": "Lê a lista das suas próprias cópias: de qual serviço, para qual tabela, quantas linhas, o que ela espera e o que não pôde ser mantido. Não altera nada.",
       "list_pages": "Lê os nomes das suas páginas e, para uma delas, o que cada widget mostra: o seu tipo, o seu título, as primeiras palavras de uma nota ou de uma resposta fixada. Não altera nada e nunca vê as páginas de outra pessoa.",
-      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, e adiciona, altera ou remove os seus widgets, quando pedir. Uma nota ou uma resposta fixada que remove perde-se definitivamente. Eliminar uma página é outra ação, que pergunta a cada vez. Não pode mostrar ali nada que não poderia abrir.",
+      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca uma das suas imagens ou uma fotografia pronta por trás dela ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pede. Quando outros veem a página, pergunta-se-lhe primeiro. Uma nota ou uma resposta fixada que remove desaparece para sempre. Eliminar uma página é outra ação, que pergunta a cada vez. Não pode mostrar aí nada que não pudesse abrir por si.",
       "find_things": "Cole o endereço de algo no Bragnan, ou dê o seu nome: um item do cofre, um ficheiro, uma tarefa, uma tabela, uma página, uma automação, uma competência, uma aplicação. O Bragnan lê que tipo de coisa é, o seu nome, alguns factos como o seu estado ou o seu tamanho, e o que o utiliza. Nunca lê a palavra-passe ou a chave de um item do cofre, e vê apenas o que pode abrir. Não altera nada.",
       "delete_things": "Elimina o que pedir, uma coisa ou várias de uma vez: itens do cofre, automações, tabelas ou as suas colunas, páginas, pessoas, competências, pacotes e aplicações, definitivamente. Ficheiros e pastas vão para o lixo, onde pode restaurá-los. Vê primeiro o nome de cada coisa e o que a utiliza, e responde a cada vez; para um item do cofre, nenhuma definição responde por si. Se um deles não puder ser eliminado, nenhum será. O que uma aplicação guarda permanece, caso a instale novamente. Um item que vem do seu gestor de palavras-passe, ou que alguém partilhou consigo, nunca é eliminado.",
       "addresses_remove": "Remove um alias ou um endereço temporário no domínio deste Bragnan, definitivamente: não recebe mais nada a partir de então, e o que recebeu permanece. Responde a cada vez. O seu endereço principal contém a sua caixa de correio, por isso só você o pode remover, em O meu Bragnan, Endereços."
@@ -17422,7 +17422,7 @@
       "last": "Últimos cartões"
     },
     "form": {
-      "edit": "Nome e cor",
+      "edit": "Nome e aspeto",
       "name": "Nome",
       "icon": "Símbolo",
       "iconUsual": "O habitual",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Outra página está lá.",
       "domainLost": "Este domínio já não leva ao Bragnan. Até que leve, dê às pessoas este endereço.",
       "domainNone": "Para dar a uma página um domínio próprio, um administrador guarda um para páginas em Administração, Domínios.",
-      "domainOpen": "Abrir Domínios"
+      "domainOpen": "Abrir Domínios",
+      "behind": "A imagem por trás da página"
+    },
+    "behind": {
+      "title": "Imagem por trás da página",
+      "about": "Um dos seus ficheiros, ou um novo. Quem vê a página vê a imagem, mas não recebe o ficheiro.",
+      "ready": "Pronto a usar",
+      "readyAbout": "Fotografias gratuitas que vêm com o Bragnan.",
+      "photos": {
+        "lisbon": "Lisboa",
+        "sea": "Mar",
+        "mountains": "Montanhas",
+        "forest": "Floresta",
+        "ferns": "Fetos",
+        "tulips": "Tulipas",
+        "desert": "Deserto",
+        "balloon": "Balão de ar quente",
+        "stars": "Estrelas",
+        "aurora": "Aurora boreal",
+        "city": "Cidade à noite",
+        "lights": "Luzes",
+        "facade": "Parede colorida",
+        "wood": "Madeira",
+        "coffee": "Café"
+      },
+      "own": "Uma das suas",
+      "fit": "Como é colocada",
+      "fits": {
+        "fill": "Preenche",
+        "whole": "Inteira",
+        "repeat": "Repetida"
+      },
+      "veil": "Quanto desvanece",
+      "veilAbout": "Quanto mais desvanece, mais calma fica a página.",
+      "veils": {
+        "light": "Um pouco",
+        "medium": "Médio",
+        "strong": "Muito"
+      },
+      "blurred": "Desfocada",
+      "off": "Retirar a imagem",
+      "gone": "A imagem desta página já não é mostrada, porque o seu ficheiro foi eliminado. Se o ficheiro ainda estiver no lixo, restaure-o ou escolha outra imagem.",
+      "another": "Escolher outra imagem"
     }
   }
 }

@@ -8465,6 +8465,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pages/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Puts a picture of Files behind a page, or changes how the one it has is shown. */
+        put: operations["setPagePicture"];
+        post?: never;
+        delete: operations["deletePagePicture"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/picture/{picture_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The picture behind a page, for whoever sees the page. */
+        get: operations["getPagePicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pages/{id}/places": {
         parameters: {
             query?: never;
@@ -10206,6 +10240,23 @@ export interface paths {
         put?: never;
         /** Public: the page at this address. */
         post: operations["openPublicPage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shared/page-picture/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public: the picture behind a page on the web, at the address that came with the page. */
+        get: operations["publicPagePicture"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -20987,6 +21038,29 @@ export interface components {
             /** @description A page is there, the caller's or somebody else's: a domain opens one. */
             taken: boolean;
         };
+        /** @description What a page has behind it. */
+        PagePicture: {
+            blurred: boolean;
+            /** @description `fill`, `whole` or `repeat`. */
+            fit: string;
+            /** @description Its file was deleted or is in the trash: the page has its colour again. */
+            gone?: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description How much it is covered so that the words on it are read: `light`, `medium` or `strong`. */
+            veil: string;
+        };
+        /** @description The picture of a page and how it is shown; what is left out stays as it is. */
+        PagePictureRequest: {
+            blurred?: boolean | null;
+            /**
+             * Format: uuid
+             * @description A picture of Files, in PNG, JPEG or WebP. Without it, the one the page has.
+             */
+            file_id?: string | null;
+            fit?: string | null;
+            veil?: string | null;
+        };
         PagePlacesRequest: {
             /** @description Every tile of the page, none covering another. */
             places: components["schemas"]["PageTilePlace"][];
@@ -21152,6 +21226,7 @@ export interface components {
             on_the_web: boolean;
             /** @description Whose it is, when it is not the caller's. */
             owner?: string | null;
+            picture?: components["schemas"]["PagePicture"] | null;
             /** @description The caller shows it to somebody, or on the web. */
             shared: boolean;
             tiles: components["schemas"]["PageTile"][];
@@ -21912,6 +21987,7 @@ export interface components {
             colour?: string | null;
             icon?: string | null;
             name: string;
+            picture?: components["schemas"]["PagePicture"] | null;
             tiles: components["schemas"]["PublicPageTile"][];
         };
         /** @description A widget as visitors see it. */
@@ -26056,6 +26132,8 @@ export interface components {
             versions: components["schemas"]["PublishedVersion"][];
         };
         VisitedPage: {
+            /** @description Where the picture behind the page is, for five minutes. */
+            behind?: string | null;
             /** Format: date-time */
             copied_at: string;
             /** @description Search engines may list it. */
@@ -47884,6 +47962,130 @@ export interface operations {
             };
         };
     };
+    setPagePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PagePictureRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePagePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPagePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                picture_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     arrangePage: {
         parameters: {
             query?: never;
@@ -52121,6 +52323,40 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    publicPagePicture: {
+        parameters: {
+            query: {
+                v: number;
+                exp: number;
+                dl?: number;
+                sig: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

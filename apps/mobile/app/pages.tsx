@@ -10,6 +10,7 @@ import { isOwn, mayChange, useDeletePage, useLeavePage, usePages, type Page } fr
 import { MenuSheet } from "@/ui/AnswerMenu";
 import { useFailure } from "@/ui/failure";
 import { Badge, Button, Field, IconButton, Note, Notice } from "@/ui/kit";
+import { behindPath } from "@/ui/pages/Behind";
 import { Miniature, PageMark } from "@/ui/pages/looks";
 import { PageForm } from "@/ui/pages/PageForm";
 import { SharePage } from "@/ui/pages/SharePage";
@@ -206,6 +207,7 @@ function PageCard({
   const t = useTranslations("shared.pages");
   const format = useFormatter();
   const theme = useTheme();
+  const path = behindPath(page);
   const holds = page.owner
     ? t("share.by", { name: page.owner })
     : [
@@ -223,7 +225,11 @@ function PageCard({
         onPress={onOpen}
         style={({ pressed }) => pressed && { opacity: 0.75 }}
       >
-        <Miniature tiles={page.tiles} colour={page.colour} />
+        <Miniature
+          tiles={page.tiles}
+          colour={page.colour}
+          behind={path && page.picture ? { path, looks: page.picture } : undefined}
+        />
         <View style={styles.under}>
           <PageMark page={page} />
           <View style={styles.said}>

@@ -68,6 +68,32 @@ test("a widget is moved and resized, with the pointer and with the keyboard", as
   await expect(page.getByRole("button", { name: "Arrange" })).toBeVisible();
 });
 
+test("the picture behind a page is seen under its widgets, faded, and taken off", async ({ page }) => {
+  await open(page, "./pages/");
+  const card = page.getByTestId("page-card").filter({ hasText: "Lisbon" });
+  await expect(card.getByTestId("page-behind")).toBeVisible();
+  await card.getByRole("button").first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Lisbon" })).toBeVisible();
+  const behind = page.getByTestId("page-behind");
+  await expect(behind).toHaveAttribute("data-fit", "fill");
+
+  await page.getByRole("button", { name: "Arrange" }).click();
+  await page.getByRole("button", { name: "Name and looks" }).click();
+  const form = page.getByRole("dialog", { name: "Name and looks" });
+  await form.getByRole("radiogroup", { name: "How it is placed" }).getByText("Whole").click();
+  await form.getByRole("radiogroup", { name: "How much it fades" }).getByText("A lot").click();
+  await form.getByRole("switch", { name: "Blurred" }).check({ force: true });
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(behind).toHaveAttribute("data-fit", "whole");
+  await expect(behind).toHaveAttribute("data-blurred", "true");
+
+  await page.getByRole("button", { name: "Name and looks" }).click();
+  await form.getByRole("button", { name: "Take the picture off" }).click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(behind).toHaveCount(0);
+});
+
 test("a page is made, filled, and deleted after a question", async ({ page }) => {
   await open(page, "./pages/");
   await page.getByRole("button", { name: "New page" }).click();

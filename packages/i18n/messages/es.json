@@ -13776,7 +13776,7 @@
       "copy_data": "Copia una lista completa de un servicio que conectaste en APIs, como una base de datos de Notion o una tabla de Airtable, en una de tus tablas. Lee la primera página antes de empezar; luego este servidor continúa en segundo plano, lo bastante despacio para el servicio. Tras un error, continúa desde la última fila y ninguna fila se añade dos veces. Es una sola copia: los cambios posteriores en el servicio no vienen. Nada se escribe ni se borra en el servicio, y tu clave no va a ningún otro lado. En un espacio compartido, los demás ven las filas.",
       "list_data_copies": "Lee la lista de tus propias copias: de qué servicio, en qué tabla, cuántas filas, qué espera y qué no se pudo conservar. No cambia nada.",
       "list_pages": "Lee los nombres de tus páginas y, para una de ellas, lo que muestra cada widget: su tipo, su título, las primeras palabras de una nota o de una respuesta fijada. No cambia nada y nunca ve las páginas de otra persona.",
-      "change_page": "Crea una página, le da otro nombre, símbolo o color, y añade, cambia o elimina sus widgets, cuando se lo pides. Una nota o una respuesta fijada que elimina se pierde para siempre. Eliminar una página es otra acción, que te pregunta cada vez. No puede mostrar allí nada que tú mismo no pudieras abrir.",
+      "change_page": "Crea una página, le da otro nombre, símbolo o color, pone una de tus imágenes o una foto ya preparada detrás de ella o la quita, y añade, cambia o elimina sus widgets, cuando se lo pides. Cuando otros ven la página, se te pregunta primero. Una nota o una respuesta fijada que elimina se pierde para siempre. Eliminar una página es otra acción, que te pregunta cada vez. No puede mostrar allí nada que tú mismo no pudieras abrir.",
       "find_things": "Pega la dirección de algo en Bragnan, o da su nombre: un elemento de la bóveda, un archivo, una tarea, una tabla, una página, una automatización, una skill, una app. Bragnan lee qué tipo de cosa es, su nombre, algunos datos como su estado o su tamaño, y qué lo usa. Nunca lee la contraseña ni la clave de un elemento de la bóveda, y solo ve lo que tú mismo puedes abrir. No cambia nada.",
       "delete_things": "Elimina lo que pides, una cosa o varias a la vez: elementos de la bóveda, automatizaciones, tablas o sus columnas, páginas, personas, skills, paquetes y apps, definitivamente. Los archivos y las carpetas van a la papelera, donde puedes recuperarlos. Primero ves el nombre de cada cosa y qué la usa, y respondes cada vez; para un elemento de la bóveda, ninguna configuración responde por ti. Si uno de ellos no se puede eliminar, no se elimina ninguno. Lo que guarda una app se conserva, por si la vuelves a instalar. Un elemento que proviene de tu gestor de contraseñas, o que alguien compartió contigo, nunca se elimina.",
       "addresses_remove": "Elimina un alias o una dirección temporal en el dominio de este Bragnan, definitivamente: a partir de entonces no recibe nada, y lo que recibió se conserva. Respondes cada vez. Tu dirección principal contiene tu buzón, así que solo tú puedes eliminarla, en Mi Bragnan, Direcciones."
@@ -17422,7 +17422,7 @@
       "last": "Últimas tarjetas"
     },
     "form": {
-      "edit": "Nombre y color",
+      "edit": "Nombre y aspecto",
       "name": "Nombre",
       "icon": "Símbolo",
       "iconUsual": "El habitual",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Otra página está allí.",
       "domainLost": "Este dominio ya no lleva a Bragnan. Hasta que lo haga, da a la gente esta dirección.",
       "domainNone": "Para dar a una página un dominio propio, un administrador guarda uno para páginas en Administración, Dominios.",
-      "domainOpen": "Abrir Dominios"
+      "domainOpen": "Abrir Dominios",
+      "behind": "La imagen detrás de la página"
+    },
+    "behind": {
+      "title": "Imagen detrás de la página",
+      "about": "Uno de tus archivos, o uno nuevo. Quien ve la página ve la imagen, pero no obtiene el archivo.",
+      "ready": "Listo para usar",
+      "readyAbout": "Fotos gratuitas que vienen con Bragnan.",
+      "photos": {
+        "lisbon": "Lisboa",
+        "sea": "Mar",
+        "mountains": "Montañas",
+        "forest": "Bosque",
+        "ferns": "Helechos",
+        "tulips": "Tulipanes",
+        "desert": "Desierto",
+        "balloon": "Globo aerostático",
+        "stars": "Estrellas",
+        "aurora": "Aurora boreal",
+        "city": "Ciudad de noche",
+        "lights": "Luces",
+        "facade": "Pared colorida",
+        "wood": "Madera",
+        "coffee": "Café"
+      },
+      "own": "Una de las tuyas",
+      "fit": "Cómo se coloca",
+      "fits": {
+        "fill": "Rellena",
+        "whole": "Entera",
+        "repeat": "Repetida"
+      },
+      "veil": "Cuánto se atenúa",
+      "veilAbout": "Cuanto más se atenúa, más tranquila queda la página.",
+      "veils": {
+        "light": "Un poco",
+        "medium": "Medio",
+        "strong": "Mucho"
+      },
+      "blurred": "Desenfocada",
+      "off": "Quitar la imagen",
+      "gone": "La imagen de esta página ya no se muestra porque su archivo se eliminó. Si el archivo sigue en la papelera, restáuralo o elige otra imagen.",
+      "another": "Elegir otra imagen"
     }
   }
 }

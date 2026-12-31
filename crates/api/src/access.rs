@@ -118,6 +118,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/shared/answer", Nothing),
     (All, "/shared/app", Nothing),
     (All, "/shared/page", Nothing),
+    (All, "/shared/page-picture", Nothing),
     (All, "/notifications", Nothing),
     (All, "/agent/halt", Nothing),
     (All, "/tools/{name}/policy", Nothing),

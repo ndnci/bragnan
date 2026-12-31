@@ -88,9 +88,9 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Pages only: not the API, static assets, the service worker or probes.
+      // Pages only: not the API, static assets, the photos behind pages (a page can have a domain of its own), the service worker or probes.
       source:
-        "/((?!api|_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|healthz|readyz|\\.well-known).*)",
+        "/((?!api|_next/static|_next/image|backgrounds/|favicon.ico|sw.js|manifest.webmanifest|healthz|readyz|\\.well-known).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

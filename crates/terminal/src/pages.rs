@@ -7,7 +7,7 @@ use serde_json::{Map, Value, json};
 
 use crate::ask;
 use crate::show::{clean, short};
-use crate::things::{Out, pick, rows, tail, text, when};
+use crate::things::{self, Out, pick, rows, tail, text, when};
 use bragnan_paired::http::{Client, part};
 
 const PAGES: &str = "/api/v1/pages";
@@ -201,6 +201,41 @@ pub async fn first(client: &mut Client, said: Option<&str>, out: Out) -> Result<
         |p| format!("“{}” opens first.", clean(text(p, "name"))),
     );
     out.done(&me["user"], &done);
+    Ok(())
+}
+
+/// A picture behind a page (ADR-0266), of Files or ready to use, how it is shown, or none any more.
+pub async fn picture(
+    client: &mut Client,
+    said: &str,
+    file: Option<&str>,
+    mut looks: Value,
+    out: Out,
+) -> Result<()> {
+    let page = one(client, said).await?;
+    let name = clean(text(&page, "name"));
+    let path = format!("{}/picture", at(text(&page, "id")));
+    if file == Some("none") {
+        let now = client.delete(&path).await?;
+        out.done(&now, &format!("“{name}” has its colour again."));
+        return Ok(());
+    }
+    if let Some(file) = file {
+        looks["file_id"] = things::file(client, file).await?["id"].clone();
+    } else {
+        ensure!(
+            looks
+                .as_object()
+                .is_some_and(|l| l.values().any(|v| !v.is_null())),
+            "name a picture of Files, none, a photo that is ready with --ready, or how it is shown: --fit, --blur, --veil"
+        );
+        ensure!(
+            !page["picture"].is_null() || !looks["ready"].is_null(),
+            "“{name}” has no picture: name one of Files, or one that is ready with --ready"
+        );
+    }
+    let now = client.put(&path, &looks).await?;
+    out.done(&now, &format!("Changed the picture behind “{name}”."));
     Ok(())
 }
 

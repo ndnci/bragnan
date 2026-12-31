@@ -66,6 +66,17 @@ export const useUpdatePage = () =>
     unwrap(api.PATCH("/api/v1/pages/{id}", { params: { path: { id } }, body })),
   );
 
+/** Puts a picture behind a page, or changes how the one it has is shown (ADR-0266). */
+export const useSetPicture = () =>
+  usePageMutation(({ id, ...body }: Schemas["PagePictureRequest"] & { id: string }) =>
+    unwrap(api.PUT("/api/v1/pages/{id}/picture", { params: { path: { id } }, body })),
+  );
+
+export const useRemovePicture = () =>
+  usePageMutation((id: string) =>
+    unwrap(api.DELETE("/api/v1/pages/{id}/picture", { params: { path: { id } } })),
+  );
+
 export function useDeletePage() {
   const qc = useQueryClient();
   return useMutation({

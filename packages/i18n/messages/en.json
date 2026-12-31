@@ -13776,7 +13776,7 @@
       "copy_data": "Copies a whole list of a service you connected in APIs, such as a Notion database or an Airtable table, into one of your tables. It reads the first page before it starts, then this server goes on in the background, slowly enough for the service. After an error it goes on from the last row, and no row is added twice. It is one copy: later changes in the service do not come. Nothing is written or deleted in the service, and your key goes nowhere else. In a shared space, the others see the rows.",
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
-      "change_page": "Makes a page, gives it another name, symbol or colour, and adds, changes or removes its widgets, when you ask for it. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
       "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
       "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
       "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
@@ -17422,7 +17422,7 @@
       "last": "Last cards"
     },
     "form": {
-      "edit": "Name and colour",
+      "edit": "Name and looks",
       "name": "Name",
       "icon": "Symbol",
       "iconUsual": "The usual one",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Another page is there.",
       "domainLost": "This domain no longer leads to Bragnan. Until it does, give people this address.",
       "domainNone": "To give a page a domain of its own, an administrator keeps one for pages in Administration, Domains.",
-      "domainOpen": "Open Domains"
+      "domainOpen": "Open Domains",
+      "behind": "The picture behind the page"
+    },
+    "behind": {
+      "title": "Picture behind the page",
+      "about": "One of your files, or a new one. Whoever sees the page sees the picture, but does not get the file.",
+      "ready": "Ready to use",
+      "readyAbout": "Free photos that come with Bragnan.",
+      "photos": {
+        "lisbon": "Lisbon",
+        "sea": "Sea",
+        "mountains": "Mountains",
+        "forest": "Forest",
+        "ferns": "Ferns",
+        "tulips": "Tulips",
+        "desert": "Desert",
+        "balloon": "Hot-air balloon",
+        "stars": "Stars",
+        "aurora": "Northern lights",
+        "city": "City at night",
+        "lights": "Lights",
+        "facade": "Colourful wall",
+        "wood": "Wood",
+        "coffee": "Coffee"
+      },
+      "own": "One of yours",
+      "fit": "How it is placed",
+      "fits": {
+        "fill": "Fills",
+        "whole": "Whole",
+        "repeat": "Repeated"
+      },
+      "veil": "How much it fades",
+      "veilAbout": "The more it fades, the calmer the page.",
+      "veils": {
+        "light": "A little",
+        "medium": "Medium",
+        "strong": "A lot"
+      },
+      "blurred": "Blurred",
+      "off": "Take the picture off",
+      "gone": "The picture of this page is no longer shown, because its file was deleted. If the file is still in the trash, put it back, or choose another picture.",
+      "another": "Choose another picture"
     }
   }
 }

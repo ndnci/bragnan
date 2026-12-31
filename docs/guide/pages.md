@@ -97,6 +97,21 @@ Press **Arrange**:
 
 On a phone the widgets are one under the other, and arrows change their order. Every change is saved at once, and appears on your other devices.
 
+## A picture behind it
+
+In **Name and looks** (press **Arrange** first, or open the menu of its card), choose one of the photos that come with Bragnan, a picture of your files, or bring
+one: PNG, JPEG or WebP. The small page beside the choices shows how it will be.
+
+- **How it is placed**: it fills the page, is seen whole, or is repeated.
+- **How much it fades**: the more it fades, the calmer the page. The widgets and the name of the page keep a surface of their own, so they are read over any picture,
+  in light and in dark.
+- **Blurred**: for a photo with many details.
+
+The photos that come with Bragnan are in the public domain: [who took them, and where they come from](https://github.com/ndnci/bragnan/blob/main/apps/web/public/backgrounds/README.md).
+
+Of a picture of yours, Bragnan keeps a light copy with the page. Those who see the page see the picture, on the web too, and never get the file. If the file is deleted, the page has its
+colour again and says why; put the file back from the trash, and the picture is back.
+
 ## Ask Bragnan to do it
 
 "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
@@ -114,6 +129,9 @@ bragnan pages put "Move" weather --with "city=Lisbon"
 bragnan pages take "Move" <widget>
 bragnan pages first "Move"                      # opens when you come to Bragnan
 bragnan pages first                             # the home screen does again
+bragnan pages picture "Move" "new house.jpg" --veil strong --blur on
+bragnan pages picture "Move" --ready sea         # a photo that comes with Bragnan
+bragnan pages picture "Move" none               # its colour again
 bragnan pages delete "Move"
 bragnan pages share "Move"                      # who sees it, and who it can be shared with
 bragnan pages share "Move" Nora --change
@@ -145,7 +163,7 @@ An administrator turns this on first, in **Administration → Features**: **Page
 address, with a QR code, that anyone opens without an account.
 
 Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, pictures, the weather, shortcuts, clocks,
-countdowns and timers are shown. What is yours alone, such as your tasks, your emails, your calendar or your spending, never is, and neither is the box to
+countdowns and timers are shown, and so is the picture behind the page. What is yours alone, such as your tasks, your emails, your calendar or your spending, never is, and neither is the box to
 ask Bragnan.
 
 You choose:

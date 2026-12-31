@@ -12,6 +12,7 @@ import { Outside } from "@/components/answer/outside";
 import { Brand } from "@/components/BrandMark";
 import { GuestLanguage } from "@/components/LanguageSelect";
 import { Markdown } from "@/components/Markdown";
+import { Behind } from "@/components/pages/Behind";
 import { iconOf, PageMark, useTone } from "@/components/pages/meta";
 import { heightOf, narrow, placed, useArea } from "@/components/pages/place";
 import { CountdownTile, LinksTile, TilePicture, TimerTile, Weather } from "@/components/pages/small";
@@ -61,12 +62,15 @@ function Opened({ page }: { page: Visited }) {
   const tone = useTone();
   const { area, width, wide, unit } = useArea();
   const { shown } = page;
+  const src = shown.picture?.ready ? readyUrl(shown.picture.ready) : page.behind;
   return (
     <div
       className="mx-auto flex min-h-dvh w-full max-w-[1500px] flex-col gap-5 px-8 py-6 max-sm:px-4"
       style={tone(shown.colour)}
+      data-behind={src ? true : undefined}
     >
-      <header className="flex items-center gap-3">
+      {src && shown.picture && <Behind src={src} looks={shown.picture} />}
+      <header className="page-over flex items-center gap-3">
         <PageMark page={{ icon: shown.icon, colour: shown.colour }} size={40} />
         <h1
           className="m-0 min-w-0 flex-1 text-[22px] font-medium tracking-[-0.4px] [overflow-wrap:anywhere]"
@@ -89,7 +93,7 @@ function Opened({ page }: { page: Visited }) {
             ))}
         </div>
       </main>
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs text-muted">
+      <footer className="page-over flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs text-muted">
         <span>
           {t("updated", {
             at: format.dateTime(new Date(page.copied_at), { dateStyle: "long", timeStyle: "short" }),

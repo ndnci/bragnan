@@ -5,6 +5,7 @@ import {
   IconExternalLink,
   IconEye,
   IconPencil,
+  IconPhoto,
   IconRoute,
   IconShare2,
   IconUserMinus,
@@ -575,6 +576,12 @@ function Visible({ page }: { page: Page }) {
     <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3">
       <section>
         <h3 className="m-0 text-[13px] font-medium">{t("seen")}</h3>
+        {page.picture && !page.picture.gone && (
+          <p className="m-0 mt-1.5 flex items-center gap-1.5 text-xs">
+            <IconPhoto size={14} stroke={1.7} className="shrink-0 text-accent" aria-hidden="true" />
+            {t("behind")}
+          </p>
+        )}
         {seen.length ? list(seen) : <p className="m-0 mt-1 text-xs text-muted">{t("nothing")}</p>}
       </section>
       {kept.length > 0 && (

@@ -27646,6 +27646,183 @@
         }
       }
     },
+    "/api/v1/pages/{id}/picture": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Puts a picture of Files behind a page, or changes how the one it has is shown.",
+        "operationId": "setPagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PagePictureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "deletePagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/picture/{picture_id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The picture behind a page, for whoever sees the page.",
+        "operationId": "getPagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "picture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pages/{id}/places": {
       "put": {
         "tags": [
@@ -33484,6 +33661,87 @@
             }
           },
           "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared/page-picture/{id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Public: the picture behind a page on the web, at the address that came with the page.",
+        "operationId": "publicPagePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "exp",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "dl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sig",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -66321,6 +66579,69 @@
           }
         }
       },
+      "PagePicture": {
+        "type": "object",
+        "description": "What a page has behind it.",
+        "required": [
+          "id",
+          "fit",
+          "blurred",
+          "veil"
+        ],
+        "properties": {
+          "blurred": {
+            "type": "boolean"
+          },
+          "fit": {
+            "type": "string",
+            "description": "`fill`, `whole` or `repeat`."
+          },
+          "gone": {
+            "type": "boolean",
+            "description": "Its file was deleted or is in the trash: the page has its colour again."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "veil": {
+            "type": "string",
+            "description": "How much it is covered so that the words on it are read: `light`, `medium` or `strong`."
+          }
+        }
+      },
+      "PagePictureRequest": {
+        "type": "object",
+        "description": "The picture of a page and how it is shown; what is left out stays as it is.",
+        "properties": {
+          "blurred": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "A picture of Files, in PNG, JPEG or WebP. Without it, the one the page has."
+          },
+          "fit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "veil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "PagePlacesRequest": {
         "type": "object",
         "required": [
@@ -66804,6 +67125,17 @@
               "null"
             ],
             "description": "Whose it is, when it is not the caller's."
+          },
+          "picture": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PagePicture",
+                "description": "What is behind it (ADR-0266)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "shared": {
             "type": "boolean",
@@ -68867,6 +69199,17 @@
           },
           "name": {
             "type": "string"
+          },
+          "picture": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PagePicture",
+                "description": "What is behind it; its address comes with the page."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "tiles": {
             "type": "array",
@@ -81140,6 +81483,13 @@
           "copied_at"
         ],
         "properties": {
+          "behind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the picture behind the page is, for five minutes."
+          },
           "copied_at": {
             "type": "string",
             "format": "date-time"

@@ -13776,7 +13776,7 @@
       "copy_data": "Copie toute une liste d’un service que vous avez connecté dans APIs, comme une base de données Notion ou une table Airtable, dans l’une de vos tables. Il lit la première page avant de commencer, puis ce serveur continue en arrière-plan, assez lentement pour le service. Après une erreur, il reprend à partir de la dernière ligne, et aucune ligne n’est ajoutée deux fois. C’est une seule copie : les modifications ultérieures dans le service ne sont pas reprises. Rien n’est écrit ni supprimé dans le service, et votre clé ne va nulle part ailleurs. Dans un espace partagé, les autres voient les lignes.",
       "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
       "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque widget : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne change rien et ne voit jamais les pages de quelqu’un d’autre.",
-      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, et ajoute, modifie ou retire ses widgets, lorsque vous le demandez. Une note ou une réponse épinglée qu’il retire est perdue définitivement. Supprimer une page est une autre action, qui vous demande confirmation à chaque fois. Il ne peut y afficher rien que vous ne puissiez ouvrir vous-même.",
+      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, place l’une de vos images ou une photo prête à l’emploi derrière elle ou la retire, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Lorsque d’autres voient la page, on vous demande d’abord votre accord. Une note ou une réponse épinglée qu’il supprime est perdue définitivement. Supprimer une page est une autre action, qui vous demande confirmation à chaque fois. Il ne peut y afficher rien que vous ne pourriez ouvrir vous-même.",
       "find_things": "Collez l’adresse de quelque chose dans Bragnan, ou donnez son nom : un élément du coffre, un fichier, une tâche, un tableau, une page, une automatisation, un skill, une app. Bragnan lit de quel type de chose il s’agit, son nom, quelques faits comme son statut ou sa taille, et ce qui l’utilise. Il ne lit jamais le mot de passe ni la clé d’un élément du coffre, et il ne voit que ce que vous pouvez ouvrir vous-même. Il ne modifie rien.",
       "delete_things": "Supprime définitivement ce que vous demandez, un élément ou plusieurs à la fois : éléments du coffre, automatisations, tableaux ou leurs colonnes, pages, personnes, skills, packs et apps. Les fichiers et dossiers vont à la corbeille, où vous pouvez les remettre. Vous voyez d’abord le nom de chaque chose et ce qui l’utilise, et vous répondez à chaque fois ; pour un élément du coffre, aucun réglage ne répond à votre place. Si l’un d’eux ne peut pas être supprimé, aucun ne l’est. Ce qu’une app conserve reste, au cas où vous la réinstalleriez. Un élément qui vient de votre gestionnaire de mots de passe, ou que quelqu’un a partagé avec vous, n’est jamais supprimé.",
       "addresses_remove": "Supprime définitivement un alias ou une adresse temporaire sur le domaine de ce Bragnan : elle ne reçoit plus rien à partir de ce moment, et ce qu’elle a reçu reste. Vous répondez à chaque fois. Votre adresse principale contient votre boîte aux lettres, c’est donc à vous de la supprimer, dans Mon Bragnan, Adresses."
@@ -17422,7 +17422,7 @@
       "last": "Dernières cartes"
     },
     "form": {
-      "edit": "Nom et couleur",
+      "edit": "Nom et apparence",
       "name": "Nom",
       "icon": "Symbole",
       "iconUsual": "Celui habituel",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Une autre page s’y trouve.",
       "domainLost": "Ce domaine ne mène plus à Bragnan. En attendant, donnez cette adresse aux gens.",
       "domainNone": "Pour donner un domaine propre à une page, un administrateur en réserve un pour les pages dans Administration, Domaines.",
-      "domainOpen": "Ouvrir Domaines"
+      "domainOpen": "Ouvrir Domaines",
+      "behind": "L’image derrière la page"
+    },
+    "behind": {
+      "title": "Image derrière la page",
+      "about": "L’un de vos fichiers, ou un nouveau. Quiconque voit la page voit l’image, mais n’obtient pas le fichier.",
+      "ready": "Prêtes à l’emploi",
+      "readyAbout": "Photos gratuites fournies avec Bragnan.",
+      "photos": {
+        "lisbon": "Lisbonne",
+        "sea": "Mer",
+        "mountains": "Montagnes",
+        "forest": "Forêt",
+        "ferns": "Fougères",
+        "tulips": "Tulipes",
+        "desert": "Désert",
+        "balloon": "Montgolfière",
+        "stars": "Étoiles",
+        "aurora": "Aurores boréales",
+        "city": "Ville la nuit",
+        "lights": "Lumières",
+        "facade": "Mur coloré",
+        "wood": "Bois",
+        "coffee": "Café"
+      },
+      "own": "Une des vôtres",
+      "fit": "Comment elle est placée",
+      "fits": {
+        "fill": "Remplit",
+        "whole": "Entière",
+        "repeat": "Répétée"
+      },
+      "veil": "Degré d’estompage",
+      "veilAbout": "Plus elle est estompée, plus la page est calme.",
+      "veils": {
+        "light": "Un peu",
+        "medium": "Moyen",
+        "strong": "Beaucoup"
+      },
+      "blurred": "Floue",
+      "off": "Retirer l’image",
+      "gone": "L’image de cette page n’est plus affichée, car son fichier a été supprimé. Si le fichier est encore dans la corbeille, restaurez-le, ou choisissez une autre image.",
+      "another": "Choisir une autre image"
     }
   }
 }

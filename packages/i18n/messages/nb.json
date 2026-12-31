@@ -13776,7 +13776,7 @@
       "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
-      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, og legger til, endrer eller fjerner widgetene når du ber om det. Et notat eller et festet svar den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
+      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Et notat eller et festet svar som den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
       "find_things": "Lim inn adressen til noe i Bragnan, eller oppgi navnet: et hvelv-element, en fil, en oppgave, en tabell, en side, en automatisering, en ferdighet, en app. Bragnan leser hva slags ting det er, navnet, noen fakta som status eller størrelse, og hva som bruker det. Den leser aldri passordet eller nøkkelen til et hvelv-element, og den ser bare det du selv kan åpne. Den endrer ingenting.",
       "delete_things": "Sletter det du ber om, én ting eller flere samtidig: hvelv-elementer, automatiseringer, tabeller eller kolonnene deres, sider, personer, ferdigheter, pakker og apper, for godt. Filer og mapper går til papirkurven, der du kan legge dem tilbake. Du ser først navnet på hver ting og hva som bruker det, og du svarer hver gang; for et hvelv-element svarer ingen innstilling for deg. Hvis én av dem ikke kan slettes, slettes ingen. Det en app beholder, blir værende, i tilfelle du installerer den igjen. Et element som kommer fra passordbehandleren din, eller som noen har delt med deg, slettes aldri.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser."
@@ -17422,7 +17422,7 @@
       "last": "Siste kort"
     },
     "form": {
-      "edit": "Navn og farge",
+      "edit": "Navn og utseende",
       "name": "Navn",
       "icon": "Symbol",
       "iconUsual": "Det vanlige",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Det ligger en annen side der.",
       "domainLost": "Dette domenet fører ikke lenger til Bragnan. Inntil det gjør det, gi personer denne adressen.",
       "domainNone": "For å gi en side et eget domene, holder en administrator av ett for sider under Administrasjon, Domener.",
-      "domainOpen": "Åpne Domener"
+      "domainOpen": "Åpne Domener",
+      "behind": "Bildet bak siden"
+    },
+    "behind": {
+      "title": "Bilde bak siden",
+      "about": "En av filene dine, eller en ny. Den som ser siden, ser bildet, men får ikke filen.",
+      "ready": "Klar til bruk",
+      "readyAbout": "Gratis bilder som følger med Bragnan.",
+      "photos": {
+        "lisbon": "Lisboa",
+        "sea": "Hav",
+        "mountains": "Fjell",
+        "forest": "Skog",
+        "ferns": "Bregner",
+        "tulips": "Tulipaner",
+        "desert": "Ørken",
+        "balloon": "Luftballong",
+        "stars": "Stjerner",
+        "aurora": "Nordlys",
+        "city": "By om natten",
+        "lights": "Lys",
+        "facade": "Fargerik vegg",
+        "wood": "Tre",
+        "coffee": "Kaffe"
+      },
+      "own": "Et av dine",
+      "fit": "Hvordan det plasseres",
+      "fits": {
+        "fill": "Fyller",
+        "whole": "Hele",
+        "repeat": "Gjentatt"
+      },
+      "veil": "Hvor mye det falmer",
+      "veilAbout": "Jo mer det falmer, jo roligere blir siden.",
+      "veils": {
+        "light": "Litt",
+        "medium": "Middels",
+        "strong": "Mye"
+      },
+      "blurred": "Uskarp",
+      "off": "Ta bildet bort",
+      "gone": "Bildet på denne siden vises ikke lenger, fordi filen ble slettet. Hvis filen fortsatt er i papirkurven, legg den tilbake, eller velg et annet bilde.",
+      "another": "Velg et annet bilde"
     }
   }
 }

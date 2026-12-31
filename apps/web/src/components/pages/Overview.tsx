@@ -25,6 +25,7 @@ import { DisabledReason, InfoBadge } from "../Explain";
 import { Alert } from "../Alert";
 import { ListSkeleton, useNotify } from "../panels/ui";
 import { PageMark, useTone } from "./meta";
+import { behindUrl } from "./Behind";
 import { Miniature } from "./Miniature";
 import { PageForm } from "./PageForm";
 import { PageBadges, SharePage } from "./SharePage";
@@ -152,10 +153,11 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
   const opens = first === page.id;
   const [sharing, setSharing] = useState(false);
   const own = isOwn(page);
+  const src = behindUrl(page, true);
   return (
     <li className="page-card" style={tone(page.colour)} data-testid="page-card">
       <UnstyledButton className="page-card-open" onClick={() => go({ panel: null, pages: page.id })}>
-        <Miniature tiles={page.tiles} />
+        <Miniature tiles={page.tiles} behind={src && page.picture ? { src, looks: page.picture } : null} />
         <span className="flex items-center gap-3 px-3.5 pb-3.5 pt-3 pe-12">
           <PageMark page={page} />
           <span className="min-w-0">

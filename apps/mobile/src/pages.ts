@@ -52,6 +52,17 @@ export const useSavePage = (id?: string) =>
     ),
   );
 
+/** Puts a picture behind a page or changes how it is shown; `null` takes it off (ADR-0266). */
+export const useSetPicture = () =>
+  usePageChange((api, { id, change }: { id: string; change: Schemas["PagePictureRequest"] | null }) => {
+    const params = { path: { id } };
+    return unwrap(
+      change
+        ? api.PUT("/api/v1/pages/{id}/picture", { params, body: change })
+        : api.DELETE("/api/v1/pages/{id}/picture", { params }),
+    );
+  });
+
 /** Adds a tile to a page, or changes one of it. */
 export const useSaveTile = () =>
   usePageChange((api, { page, tile, ...body }: TileRequest & { page: string; tile?: string }) =>

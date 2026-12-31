@@ -13776,7 +13776,7 @@
       "copy_data": "Copia un intero elenco di un servizio che hai connesso in API, come un database Notion o una tabella Airtable, in una delle tue tabelle. Legge la prima pagina prima di iniziare, poi questo server prosegue in background, abbastanza lentamente per il servizio. Dopo un errore riprende dall'ultima riga e nessuna riga viene aggiunta due volte. È una sola copia: le modifiche successive nel servizio non arrivano. Nulla viene scritto o eliminato nel servizio e la tua chiave non va altrove. In uno spazio condiviso, gli altri vedono le righe.",
       "list_data_copies": "Legge l'elenco delle tue copie: da quale servizio, in quale tabella, quante righe, cosa aspetta e cosa non è stato possibile conservare. Non modifica nulla.",
       "list_pages": "Legge i nomi delle tue pagine e, per una di esse, cosa mostra ciascun widget: il tipo, il titolo, le prime parole di una nota o di una risposta fissata. Non cambia nulla e non vede mai le pagine di qualcun altro.",
-      "change_page": "Crea una pagina, le assegna un altro nome, simbolo o colore e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Una nota o una risposta fissata che rimuove è persa per sempre. Eliminare una pagina è un'altra azione, che ti chiede conferma ogni volta. Non può mostrarti nulla che tu stesso non possa aprire.",
+      "change_page": "Crea una pagina, le dà un altro nome, simbolo o colore, mette dietro di essa una delle tue immagini o una foto pronta oppure la toglie, e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Quando altri vedono la pagina, ti viene chiesto prima. Una nota o una risposta fissata che rimuove è persa per sempre. Eliminare una pagina è un'altra azione, che ti chiede conferma ogni volta. Non può mostrare lì nulla che tu stesso non potresti aprire.",
       "find_things": "Incolla l'indirizzo di qualcosa in Bragnan, oppure dà il suo nome: un elemento della cassaforte, un file, un'attività, una tabella, una pagina, un'automazione, una skill, un'app. Bragnan legge che tipo di elemento è, il suo nome, alcuni dati come lo stato o la dimensione e cosa lo utilizza. Non legge mai la password o la chiave di un elemento della cassaforte e vede solo ciò che tu stesso puoi aprire. Non cambia nulla.",
       "delete_things": "Elimina ciò che chiedi, uno o più elementi alla volta: elementi della cassaforte, automazioni, tabelle o le loro colonne, pagine, persone, skill, pacchetti e app, definitivamente. File e cartelle vanno nel cestino, da dove puoi ripristinarli. Vedi prima il nome di ciascun elemento e cosa lo utilizza, e rispondi ogni volta; per un elemento della cassaforte, nessuna impostazione risponde al posto tuo. Se uno di essi non può essere eliminato, nessuno lo è. Ciò che un'app conserva rimane, nel caso la installi di nuovo. Un elemento che proviene dal tuo gestore di password, o che qualcuno ha condiviso con te, non viene mai eliminato.",
       "addresses_remove": "Rimuove definitivamente un alias o un indirizzo temporaneo sul dominio di questo Bragnan: da quel momento non riceve più nulla e ciò che ha ricevuto rimane. Rispondi ogni volta. Il tuo indirizzo principale contiene la tua casella di posta, quindi solo tu puoi rimuoverlo, in Il mio Bragnan, Indirizzi."
@@ -17422,7 +17422,7 @@
       "last": "Ultime schede"
     },
     "form": {
-      "edit": "Nome e colore",
+      "edit": "Nome e aspetto",
       "name": "Nome",
       "icon": "Simbolo",
       "iconUsual": "Quello abituale",
@@ -17804,7 +17804,49 @@
       "domainTaken": "C'è già un'altra pagina.",
       "domainLost": "Questo dominio non porta più a Bragnan. Finché non lo farà, dai alle persone questo indirizzo.",
       "domainNone": "Per dare a una pagina un dominio proprio, un amministratore ne riserva uno per le pagine in Amministrazione, Domini.",
-      "domainOpen": "Apri Domini"
+      "domainOpen": "Apri Domini",
+      "behind": "L'immagine dietro la pagina"
+    },
+    "behind": {
+      "title": "Immagine dietro la pagina",
+      "about": "Uno dei tuoi file, o uno nuovo. Chi vede la pagina vede l'immagine, ma non ottiene il file.",
+      "ready": "Pronto all'uso",
+      "readyAbout": "Foto gratuite incluse in Bragnan.",
+      "photos": {
+        "lisbon": "Lisbona",
+        "sea": "Mare",
+        "mountains": "Montagne",
+        "forest": "Foresta",
+        "ferns": "Felci",
+        "tulips": "Tulipani",
+        "desert": "Deserto",
+        "balloon": "Pallone aerostatico",
+        "stars": "Stelle",
+        "aurora": "Aurora boreale",
+        "city": "Città di notte",
+        "lights": "Luci",
+        "facade": "Muro colorato",
+        "wood": "Legno",
+        "coffee": "Caffè"
+      },
+      "own": "Una delle tue",
+      "fit": "Come è posizionata",
+      "fits": {
+        "fill": "Riempie",
+        "whole": "Intera",
+        "repeat": "Ripetuta"
+      },
+      "veil": "Quanto sbiadisce",
+      "veilAbout": "Più sbiadisce, più la pagina è calma.",
+      "veils": {
+        "light": "Un po'",
+        "medium": "Medio",
+        "strong": "Molto"
+      },
+      "blurred": "Sfocata",
+      "off": "Togli l'immagine",
+      "gone": "L'immagine di questa pagina non è più mostrata, perché il suo file è stato eliminato. Se il file è ancora nel cestino, ripristinalo, oppure scegli un'altra immagine.",
+      "another": "Scegli un'altra immagine"
     }
   }
 }

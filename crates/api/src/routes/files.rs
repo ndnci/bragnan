@@ -690,6 +690,20 @@ pub(crate) async fn signed_picture(state: &AppState, file: Uuid, version: i32) -
     Ok(format!("/api/v1/files/signed/{file}?{query}"))
 }
 
+/// Where the picture behind a page on the web is, for five minutes. Its id names no file, so that this opens none.
+pub(crate) async fn signed_page_picture(state: &AppState, picture: Uuid) -> Result<String, Error> {
+    let query = signer(state)
+        .await?
+        .sign(picture, 0, false, OffsetDateTime::now_utc());
+    Ok(format!("/api/v1/shared/page-picture/{picture}?{query}"))
+}
+
+pub(crate) async fn verified(state: &AppState, id: Uuid, q: &SignedParams) -> Result<bool, Error> {
+    Ok(signer(state)
+        .await?
+        .verify(id, q.v, q.exp, q.dl == 1, &q.sig, OffsetDateTime::now_utc()))
+}
+
 #[derive(Deserialize, IntoParams)]
 pub struct SignedParams {
     pub v: i32,
@@ -708,11 +722,7 @@ pub async fn signed(
     Query(q): Query<SignedParams>,
     headers: HeaderMap,
 ) -> ApiResult<Response> {
-    let now = OffsetDateTime::now_utc();
-    if !signer(&state)
-        .await?
-        .verify(id, q.v, q.exp, q.dl == 1, &q.sig, now)
-    {
+    if !verified(&state, id, &q).await? {
         return Err(Error::not_found().into());
     }
     let d = files::download_system(state.db.system(), id, Some(q.v)).await?;

@@ -6,6 +6,7 @@
 //! Everything runs in the caller's scope; the agent uses the same functions through its tools.
 
 mod kinds;
+pub mod picture;
 pub mod public;
 pub mod sharing;
 
@@ -66,6 +67,9 @@ pub struct Page {
     /// The caller shows it to somebody, or on the web.
     pub shared: bool,
     pub on_the_web: bool,
+    /// What is behind it (ADR-0266).
+    #[sqlx(json(nullable))]
+    pub picture: Option<picture::Picture>,
     #[sqlx(skip)]
     pub tiles: Vec<Tile>,
 }
@@ -112,21 +116,23 @@ pub struct Place {
     pub h: i32,
 }
 
+/// The columns of a page.
+fn page_sql(rest: &str) -> sqlx::AssertSqlSafe<String> {
+    sqlx::AssertSqlSafe(format!("{PAGE}, {} FROM pages p {rest}", picture::OF_PAGE))
+}
+
 const PAGE: &str = "SELECT p.id, p.name, p.icon, p.colour, p.updated_at, app_page_access(p.id) AS access,
         CASE WHEN p.user_id <> app_user() THEN coalesce((SELECT u.display_name FROM users u WHERE u.id = p.user_id), '') END AS owner,
         p.user_id = app_user() AND EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = p.id) AS shared,
-        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web
-    FROM pages p";
+        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web";
 const TILE: &str = "SELECT id, kind, title, colour, config, x, y, w, h FROM page_tiles";
 
 /// Every page with its tiles, those of others after the caller's own; of an answer or a note, only the first words: enough for a small picture of it.
 pub async fn list(tx: &mut Tx) -> Result<Vec<Page>, Error> {
-    let mut pages: Vec<Page> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "{PAGE} ORDER BY p.user_id <> app_user(), p.position, p.id"
-    )))
-    .fetch_all(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    let mut pages: Vec<Page> = sqlx::query_as(page_sql("ORDER BY p.user_id <> app_user(), p.position, p.id"))
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
     #[derive(sqlx::FromRow)]
     struct Of {
         page_id: Uuid,
@@ -151,7 +157,7 @@ pub async fn list(tx: &mut Tx) -> Result<Vec<Page>, Error> {
 }
 
 pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Page, Error> {
-    let mut page: Page = sqlx::query_as(sqlx::AssertSqlSafe(format!("{PAGE} WHERE p.id = $1")))
+    let mut page: Page = sqlx::query_as(page_sql("WHERE p.id = $1"))
         .bind(id)
         .fetch_optional(&mut **tx)
         .await

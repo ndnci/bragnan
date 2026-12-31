@@ -21,7 +21,7 @@ use time::{Duration, OffsetDateTime};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::{Page, Tile, kind, sharing::owned, table_part};
+use crate::{Page, Tile, kind, picture::Picture, sharing::owned, table_part};
 
 /// The switch of the instance (`contracts/features.json`).
 pub const FEATURE: &str = "public_pages";
@@ -107,6 +107,9 @@ pub struct Shown {
     pub name: String,
     pub icon: Option<String>,
     pub colour: Option<String>,
+    /// What is behind it; its address comes with the page.
+    #[serde(default)]
+    pub picture: Option<Picture>,
     pub tiles: Vec<ShownTile>,
 }
 
@@ -115,7 +118,7 @@ pub enum Opened {
     /// It asks for its password first, and says nothing else.
     Locked,
     Page {
-        shown: Shown,
+        shown: Box<Shown>,
         copied_at: OffsetDateTime,
         /// Opens it again without the password, as long as it is the same.
         pass: Option<String>,
@@ -332,6 +335,7 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
         name: page.name.clone(),
         icon: page.icon.clone(),
         colour: page.colour.clone(),
+        picture: page.picture.clone().filter(|p| !p.gone),
         tiles,
     })
 }
@@ -422,6 +426,8 @@ pub async fn put(db: &Db, scope: Scope, page: Uuid, how: Put, words: &Words) -> 
         Some(d) if d.constraint() == Some("public_pages_domain_id_key") => Error::field("domain_id", "domain_taken"),
         _ => db_err(e),
     })?;
+    // The picture of the copy before is no longer seen.
+    crate::picture::tidy(&mut tx, page).await?;
     let public = one(&mut tx, page).await?.ok_or_else(Error::not_found)?;
     tx.commit().await.map_err(db_err)?;
     Ok(public)
@@ -482,10 +488,9 @@ pub async fn remove(tx: &mut Tx, page: Uuid) -> Result<(), Error> {
         .await
         .map_err(db_err)?;
     if gone.rows_affected() == 0 {
-        Err(Error::not_found())
-    } else {
-        Ok(())
+        return Err(Error::not_found());
     }
+    crate::picture::tidy(tx, page).await
 }
 
 /// A page somebody asks for.
@@ -580,7 +585,7 @@ impl Found {
             (self.shown.0, self.copied_at)
         };
         Ok(Opened::Page {
-            shown,
+            shown: Box::new(shown),
             copied_at,
             pass,
         })
@@ -612,6 +617,7 @@ impl Found {
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
+        crate::picture::tidy(&mut tx, self.page_id).await?;
         tx.commit().await.map_err(db_err)?;
         Ok((shown, at))
     }

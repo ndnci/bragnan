@@ -66,6 +66,7 @@
     "./layouts": "./src/layouts.ts",
     "./grid": "./src/grid.ts",
     "./pages": "./src/pages.ts",
+    "./pagePicture": "./src/pagePicture.ts",
     "./work": "./src/work.ts",
     "./check": "./src/check.ts",
     "./dislike": "./src/dislike.ts",

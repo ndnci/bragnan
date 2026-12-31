@@ -6,10 +6,20 @@ import { useTranslations } from "use-intl";
 import { inOrder, reordered } from "@bragnan/client/grid";
 import { MOST_TILES } from "@bragnan/client/pages";
 import { useSeen } from "@/board";
-import { isOwn, mayChange, useArrange, usePage, useRemoveTile, type Page, type PageTile } from "@/pages";
+import {
+  isOwn,
+  mayChange,
+  useArrange,
+  usePage,
+  useRemoveTile,
+  useSetPicture,
+  type Page,
+  type PageTile,
+} from "@/pages";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
-import { Button, IconButton, Note, Notice, Screen } from "@/ui/kit";
+import { Actions, Button, IconButton, Note, Notice, Screen } from "@/ui/kit";
+import { Behind, behindPath } from "@/ui/pages/Behind";
 import { iconOf, PageMark, useTileName, useTone } from "@/ui/pages/looks";
 import { PageForm } from "@/ui/pages/PageForm";
 import { TileBody, useWayTo } from "@/ui/pages/Tile";
@@ -105,79 +115,114 @@ function Opened({
   const order = inOrder(page.tiles);
   const full = order.length >= MOST_TILES;
   const name = useTileName();
-  const failed = arrange.error ?? remove.error;
+  const picture = useSetPicture();
+  const failed = arrange.error ?? remove.error ?? picture.error;
   const step = (tile: PageTile, by: -1 | 1) => arrange.mutate(reordered(page.tiles, tile.id, by));
   const takeAway = (tile: PageTile) =>
     Alert.alert(t("sure.pageTile.title", { name: name(tile) }), t("sure.pageTile.what"), [
       { text: t("cancel"), style: "cancel" },
       { text: t("sure.pageTile.do"), style: "destructive", onPress: () => remove.mutate(tile.id) },
     ]);
+  const path = behindPath(page);
+  // What is said around the widgets has a surface of its own over a picture.
+  const over = path ? [styles.over, { backgroundColor: theme.surface, borderColor: theme.line }] : undefined;
   return (
-    <ScrollView
-      style={{ backgroundColor: theme.bg }}
-      contentContainerStyle={styles.body}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-    >
-      <Stack.Screen options={{ title: page.name }} />
-      <View style={styles.top}>
-        <PageMark page={page} size={40} />
-        <View style={styles.ways}>
-          {isOwn(page) && !arranging && <IconButton icon="share" label={t("share.open")} onPress={onShare} />}
-          {/* Three of them only fit on one line as their icons, as on a narrow screen of the web. */}
-          {arranging ? (
-            <>
-              <IconButton icon="settings" label={t("form.edit")} onPress={onForm} />
-              <IconButton
-                icon="plus"
-                tone="accent"
-                label={t("tile.add")}
-                disabled={full}
-                onPress={() => onTile("new")}
+    <View style={[styles.screen, { backgroundColor: theme.bg }]}>
+      {path && page.picture && <Behind path={path} looks={page.picture} />}
+      <ScrollView
+        contentContainerStyle={styles.body}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      >
+        <Stack.Screen options={{ title: page.name }} />
+        <View style={[styles.top, over]}>
+          <PageMark page={page} size={40} />
+          <View style={styles.ways}>
+            {isOwn(page) && !arranging && (
+              <IconButton icon="share" label={t("share.open")} onPress={onShare} />
+            )}
+            {/* Three of them only fit on one line as their icons, as on a narrow screen of the web. */}
+            {arranging ? (
+              <>
+                <IconButton icon="settings" label={t("form.edit")} onPress={onForm} />
+                <IconButton
+                  icon="plus"
+                  tone="accent"
+                  label={t("tile.add")}
+                  disabled={full}
+                  onPress={() => onTile("new")}
+                />
+              </>
+            ) : (
+              changes && (
+                <Button
+                  small
+                  kind="neutral"
+                  icon="plus"
+                  label={t("tile.add")}
+                  disabled={full}
+                  onPress={() => onTile("new")}
+                />
+              )
+            )}
+            {changes && order.length > 0 && (
+              <Button
+                small
+                kind={arranging ? "primary" : "neutral"}
+                icon={arranging ? "check" : "pencil"}
+                label={t(arranging ? "done" : "arrange")}
+                accessibilityHint={arranging ? undefined : t("arrangeInfo")}
+                onPress={() => setArranging(!arranging)}
               />
-            </>
-          ) : (
-            changes && (
+            )}
+          </View>
+        </View>
+        {page.owner && (
+          <View style={over}>
+            <Note>{t(changes ? "share.changing" : "share.seeing", { name: page.owner })}</Note>
+          </View>
+        )}
+        {full && changes && (
+          <View style={over}>
+            <Note>{t("fullPage", { max: MOST_TILES })}</Note>
+          </View>
+        )}
+        {page.picture?.gone && changes && (
+          <>
+            <Notice>{t("behind.gone")}</Notice>
+            <Actions>
+              <Button small kind="light" label={t("behind.another")} onPress={onForm} />
               <Button
                 small
                 kind="neutral"
-                icon="plus"
-                label={t("tile.add")}
-                disabled={full}
-                onPress={() => onTile("new")}
+                label={t("behind.off")}
+                busy={picture.isPending}
+                onPress={() => picture.mutate({ id: page.id, change: null })}
               />
-            )
-          )}
-          {changes && order.length > 0 && (
-            <Button
-              small
-              kind={arranging ? "primary" : "neutral"}
-              icon={arranging ? "check" : "pencil"}
-              label={t(arranging ? "done" : "arrange")}
-              accessibilityHint={arranging ? undefined : t("arrangeInfo")}
-              onPress={() => setArranging(!arranging)}
-            />
-          )}
-        </View>
-      </View>
-      {page.owner && <Note>{t(changes ? "share.changing" : "share.seeing", { name: page.owner })}</Note>}
-      {full && changes && <Note>{t("fullPage", { max: MOST_TILES })}</Note>}
-      {failed && <Notice tone="danger">{failure(failed)}</Notice>}
-      {order.length === 0 && <Note>{t(changes ? "empty" : "emptySeen")}</Note>}
-      {order.map((tile, i) => (
-        <Tile
-          key={tile.id}
-          tile={tile}
-          name={name(tile)}
-          around={around}
-          arranging={arranging}
-          busy={arrange.isPending}
-          onUp={i > 0 ? () => step(tile, -1) : undefined}
-          onDown={i < order.length - 1 ? () => step(tile, 1) : undefined}
-          onEdit={() => onTile(tile)}
-          onRemove={() => takeAway(tile)}
-        />
-      ))}
-    </ScrollView>
+            </Actions>
+          </>
+        )}
+        {failed && <Notice tone="danger">{failure(failed)}</Notice>}
+        {order.length === 0 && (
+          <View style={over}>
+            <Note>{t(changes ? "empty" : "emptySeen")}</Note>
+          </View>
+        )}
+        {order.map((tile, i) => (
+          <Tile
+            key={tile.id}
+            tile={tile}
+            name={name(tile)}
+            around={around}
+            arranging={arranging}
+            busy={arrange.isPending}
+            onUp={i > 0 ? () => step(tile, -1) : undefined}
+            onDown={i < order.length - 1 ? () => step(tile, 1) : undefined}
+            onEdit={() => onTile(tile)}
+            onRemove={() => takeAway(tile)}
+          />
+        ))}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -252,6 +297,8 @@ function Tile({
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  over: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 8 },
   body: { padding: 14, gap: 12 },
   top: { flexDirection: "row", alignItems: "center", gap: 10 },
   ways: {

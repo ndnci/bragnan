@@ -8,7 +8,7 @@ import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
 
-const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public))?(?:\/([^/]+))?$/;
+const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture))?(?:\/([^/]+))?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
@@ -20,6 +20,9 @@ const OTHERS = [FAMILY, ELIAS, NORA];
 
 /** The domain an administrator kept for a page, and which one is there. */
 const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.example.org" };
+
+/** How a picture is shown until somebody says otherwise. */
+const AS_FIRST = { fit: "fill", blurred: false, veil: "medium", gone: false };
 
 type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
 type Web = Item & { page_id: string };
@@ -77,6 +80,7 @@ export class DemoPages {
       [8, 3, 4, 3],
     ]);
     const trip = this.make({ name: "Lisbon", icon: "plane", colour: "teal" });
+    trip.picture = { ...AS_FIRST, id: this.state.uuid(), ready: "lisbon", veil: "light" };
     this.add(trip, { kind: "weather", config: { ...LISBON } });
     const leaves = new Date(Date.parse(this.state.now()) + LEAVES_IN * 86_400_000);
     this.add(trip, { kind: "countdown", config: { day: leaves.toISOString().slice(0, 10) } });
@@ -301,6 +305,15 @@ export class DemoPages {
     if (!page) return undefined;
     if (part === "shares") return this.share(method, page, tileId, input);
     if (part === "public") return this.publish(method, page, input);
+    if (part === "picture") {
+      const known = isItem(page.picture) ? page.picture : null;
+      if (method === "DELETE") page.picture = null;
+      // No file can be sent to the demo: one of those that are ready, or how the one there is shown.
+      else if (input.file_id || !(known || input.ready)) return new Refused("file_id", "invalid");
+      else
+        page.picture = { ...AS_FIRST, ...known, ...input, id: input.ready ? this.state.uuid() : known?.id };
+      return this.changed(page);
+    }
     if (part === "places") {
       const places = (Array.isArray(input.places) ? input.places : []) as Place[];
       if (samePlaces(page.tiles, places)) return page;

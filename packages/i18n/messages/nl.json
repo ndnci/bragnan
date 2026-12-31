@@ -13776,7 +13776,7 @@
       "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
-      "change_page": "Maakt een pagina, geeft die een andere naam, symbool of kleur, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je daarom vraagt. Een notitie of een vastgezet antwoord dat het verwijdert, is definitief weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet kunt openen.",
+      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je eigen foto's of een kant-en-klare foto erachter of haalt deze weg, en voegt widgets toe, wijzigt of verwijdert ze, wanneer je erom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet zou kunnen openen.",
       "find_things": "Plak het adres van iets in Bragnan, of geef de naam: een kluisitem, een bestand, een taak, een tabel, een pagina, een automatisering, een vaardigheid, een app. Bragnan leest wat voor soort ding het is, de naam, een paar feiten zoals de status of de grootte, en wat er gebruik van maakt. Het leest nooit het wachtwoord of de sleutel van een kluisitem, en het ziet alleen wat je zelf kunt openen. Het verandert niets.",
       "delete_things": "Verwijdert wat je vraagt, één ding of meerdere tegelijk: kluisitems, automatiseringen, tabellen of hun kolommen, pagina's, mensen, vaardigheden, pakketten en apps, definitief. Bestanden en mappen gaan naar de prullenbak, waar je ze kunt terugzetten. Je ziet eerst de naam van elk ding en wat er gebruik van maakt, en je antwoordt elke keer; voor een kluisitem antwoordt geen enkele instelling voor je. Als een van hen niet kan worden verwijderd, wordt geen enkele verwijderd. Wat een app bewaart, blijft, voor het geval je die opnieuw installeert. Een item dat uit je wachtwoordbeheerder komt, of dat iemand met je heeft gedeeld, wordt nooit verwijderd.",
       "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen."
@@ -17422,7 +17422,7 @@
       "last": "Laatste kaarten"
     },
     "form": {
-      "edit": "Naam en kleur",
+      "edit": "Naam en uiterlijk",
       "name": "Naam",
       "icon": "Symbool",
       "iconUsual": "Het gebruikelijke",
@@ -17804,7 +17804,49 @@
       "domainTaken": "Daar staat een andere pagina.",
       "domainLost": "Dit domein leidt niet langer naar Bragnan. Totdat het dat doet, geef mensen dit adres.",
       "domainNone": "Om een pagina een eigen domein te geven, houdt een beheerder er een voor pagina's bij in Beheer, Domeinen.",
-      "domainOpen": "Domeinen openen"
+      "domainOpen": "Domeinen openen",
+      "behind": "De afbeelding achter de pagina"
+    },
+    "behind": {
+      "title": "Afbeelding achter de pagina",
+      "about": "Een van je bestanden, of een nieuw bestand. Wie de pagina ziet, ziet de afbeelding, maar krijgt het bestand niet.",
+      "ready": "Klaar voor gebruik",
+      "readyAbout": "Gratis foto's die bij Bragnan worden geleverd.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Zee",
+        "mountains": "Bergen",
+        "forest": "Bos",
+        "ferns": "Varens",
+        "tulips": "Tulpen",
+        "desert": "Woestijn",
+        "balloon": "Luchtballon",
+        "stars": "Sterren",
+        "aurora": "Noorderlicht",
+        "city": "Stad bij nacht",
+        "lights": "Lichtjes",
+        "facade": "Kleurrijke muur",
+        "wood": "Hout",
+        "coffee": "Koffie"
+      },
+      "own": "Een van je eigen foto's",
+      "fit": "Hoe het wordt geplaatst",
+      "fits": {
+        "fill": "Vult",
+        "whole": "Volledig",
+        "repeat": "Herhaald"
+      },
+      "veil": "Hoeveel het vervaagt",
+      "veilAbout": "Hoe meer het vervaagt, hoe rustiger de pagina.",
+      "veils": {
+        "light": "Een beetje",
+        "medium": "Gemiddeld",
+        "strong": "Veel"
+      },
+      "blurred": "Vervaagd",
+      "off": "De afbeelding weghalen",
+      "gone": "De afbeelding van deze pagina wordt niet meer getoond, omdat het bestand is verwijderd. Als het bestand nog in de prullenbak zit, zet het dan terug, of kies een andere afbeelding.",
+      "another": "Een andere afbeelding kiezen"
     }
   }
 }

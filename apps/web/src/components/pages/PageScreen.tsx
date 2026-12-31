@@ -16,12 +16,23 @@ import { useState, type KeyboardEvent, type PointerEvent } from "react";
 import { inOrder, moved, reordered, resized, samePlaces, stepped, type Way } from "@bragnan/client/grid";
 import { leastOf, MOST_TILES } from "@bragnan/client/pages";
 import { errorMessage } from "@/lib/errors";
-import { isOwn, mayChange, useArrange, usePage, useRemoveTile, type Page, type PageTile } from "@/lib/pages";
+import {
+  isOwn,
+  mayChange,
+  useArrange,
+  usePage,
+  useRemovePicture,
+  useRemoveTile,
+  type Page,
+  type PageTile,
+} from "@/lib/pages";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { Alert } from "../Alert";
 import { DisabledReason, Explained } from "../Explain";
+import { Notice } from "../Notice";
 import { ListSkeleton, useNotify } from "../panels/ui";
+import { Behind, behindUrl } from "./Behind";
 import { PageMark, useTileName, useTone } from "./meta";
 import { PageForm } from "./PageForm";
 import { GAP, heightOf, narrow, placed, ROW, useArea } from "./place";
@@ -61,9 +72,15 @@ function Opened({ page }: { page: Page }) {
   /** The window of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   const full = page.tiles.length >= MOST_TILES;
+  const src = behindUrl(page);
   return (
-    <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-4" style={tone(page.colour)}>
-      <div className="flex flex-wrap items-center gap-2">
+    <div
+      className="mx-auto flex w-full max-w-[1500px] flex-col gap-4"
+      style={tone(page.colour)}
+      data-behind={src ? true : undefined}
+    >
+      {src && page.picture && <Behind src={src} looks={page.picture} />}
+      <div className="page-over flex flex-wrap items-center gap-2">
         <Tooltip label={t("all")}>
           <ActionIcon
             variant="default"
@@ -130,8 +147,9 @@ function Opened({ page }: { page: Page }) {
             </Explained>
           ))}
       </div>
+      {page.picture?.gone && changes && <Gone page={page} onAnother={() => setForm(true)} />}
       {page.tiles.length === 0 ? (
-        <div className="grid place-items-center gap-3 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
+        <div className="page-over grid place-items-center gap-3 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
           <p className="m-0 max-w-md text-sm text-muted">{changes ? t("empty") : t("emptySeen")}</p>
         </div>
       ) : (
@@ -142,6 +160,32 @@ function Opened({ page }: { page: Page }) {
         <TileWindow page={page} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
       )}
     </div>
+  );
+}
+
+/** The file of the picture was deleted: why the page looks otherwise, and what can be done. */
+function Gone({ page, onAnother }: { page: Page; onAnother: () => void }) {
+  const t = useTranslations("pages.behind");
+  const notify = useNotify();
+  const take = useRemovePicture();
+  return (
+    <Notice tone="warn">
+      {t("gone")}
+      <span className="mt-2 flex flex-wrap gap-2">
+        <Button size="compact-sm" variant="light" onClick={onAnother}>
+          {t("another")}
+        </Button>
+        <Button
+          size="compact-sm"
+          variant="subtle"
+          color="gray"
+          loading={take.isPending}
+          onClick={() => take.mutate(page.id, { onError: notify.error })}
+        >
+          {t("off")}
+        </Button>
+      </span>
+    </Notice>
   );
 }
 
@@ -292,7 +336,7 @@ function Tiles({
       <p className="sr-only" role="status">
         {told}
       </p>
-      {arranging && wide && <p className="m-0 text-center text-xs text-muted">{t("tile.keys")}</p>}
+      {arranging && wide && <p className="page-over m-0 text-center text-xs text-muted">{t("tile.keys")}</p>}
     </>
   );
 }

@@ -286,6 +286,7 @@ function WebSettings({
       )}
       <View style={[styles.card, { borderColor: theme.line, backgroundColor: theme.surface }]}>
         <Text style={[styles.name, { color: theme.text }]}>{t("seen")}</Text>
+        {page.picture && !page.picture.gone && <Note>{t("behind")}</Note>}
         {seen.length ? <Names tiles={seen} /> : <Note>{t("nothing")}</Note>}
         {kept.length > 0 && (
           <>

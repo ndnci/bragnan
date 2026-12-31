@@ -512,3 +512,189 @@ async fn a_domain_kept_for_pages_opens_one_and_lets_go_of_it() {
     let (s, _) = visit(&app, json!({ "slug": slug })).await;
     assert_eq!(s, StatusCode::OK);
 }
+
+/// A small picture, sent to Files. Its id.
+async fn photo(app: &Router, w: &Who, name: &str, shade: u8) -> String {
+    let mut png = std::io::Cursor::new(Vec::new());
+    image::DynamicImage::ImageRgb8(image::RgbImage::from_pixel(60, 40, image::Rgb([shade, 90, 40])))
+        .write_to(&mut png, image::ImageFormat::Png)
+        .unwrap();
+    let req = Request::post(format!("/api/v1/files/upload?name={name}"))
+        .header(
+            header::COOKIE,
+            format!("bragnan_session={}; bragnan_csrf={}", w.session, w.csrf),
+        )
+        .header("x-csrf-token", &w.csrf)
+        .body(Body::from(png.into_inner()))
+        .unwrap();
+    let (s, _, file) = call(app, req).await;
+    assert!(s.is_success(), "{file}");
+    file["id"].as_str().unwrap().to_owned()
+}
+
+/// What an address of a picture answers, as somebody or as a visitor: its status and its type.
+async fn look(app: &Router, w: Option<&Who>, uri: &str) -> (StatusCode, String) {
+    let mut req = Request::get(uri);
+    if let Some(w) = w {
+        req = req.header(header::COOKIE, format!("bragnan_session={}", w.session));
+    }
+    let (s, h, _) = call(app, req.body(Body::empty()).unwrap()).await;
+    let kind = h
+        .get(header::CONTENT_TYPE)
+        .map(|v| v.to_str().unwrap().to_owned())
+        .unwrap_or_default();
+    (s, kind)
+}
+
+#[tokio::test]
+async fn a_picture_behind_a_page_is_seen_with_it_and_goes_with_its_file() {
+    let (app, ada, bob, home) = instance(true).await;
+    let (page, _) = trip(&app, &ada, &home).await;
+    let picture = format!("{page}/picture");
+    let (sea, hills) = (
+        photo(&app, &ada, "sea.png", 10).await,
+        photo(&app, &ada, "hills.png", 200).await,
+    );
+
+    // How it is shown means nothing without one, and what is not a picture is refused.
+    let (s, said) = send(&app, &ada, "PUT", &picture, json!({ "veil": "strong" })).await;
+    assert_eq!(
+        (s, &said["fields"][0]["field"]),
+        (StatusCode::UNPROCESSABLE_ENTITY, &json!("file_id"))
+    );
+    let (s, _) = send(
+        &app,
+        &ada,
+        "PUT",
+        &picture,
+        json!({ "file_id": sea, "fit": "around" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    let (s, now) = send(
+        &app,
+        &ada,
+        "PUT",
+        &picture,
+        json!({ "file_id": sea, "blurred": true }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{now}");
+    let first = now["picture"]["id"].as_str().unwrap().to_owned();
+    assert_eq!(
+        now["picture"],
+        json!({ "id": first, "ready": null, "fit": "fill", "blurred": true, "veil": "medium", "gone": false })
+    );
+    let first_at = format!("{picture}/{first}");
+    assert_eq!(
+        look(&app, Some(&ada), &first_at).await,
+        (StatusCode::OK, "image/jpeg".into())
+    );
+    assert_eq!(look(&app, Some(&bob), &first_at).await.0, StatusCode::NOT_FOUND);
+
+    // Whoever sees the page sees it, and is not given the file. They change it only when they may change the page.
+    let (_, shares) = send(&app, &ada, "GET", &format!("{page}/shares"), Value::Null).await;
+    let them = shares["candidates"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["name"] == "Bob")
+        .unwrap()["user_id"]
+        .clone();
+    let share = |may: bool| json!({ "user_id": them, "can_change": may });
+    send(&app, &ada, "PUT", &format!("{page}/shares"), share(false)).await;
+    assert_eq!(look(&app, Some(&bob), &first_at).await.0, StatusCode::OK);
+    assert_eq!(
+        look(&app, Some(&bob), &format!("/api/v1/files/{sea}/content"))
+            .await
+            .0,
+        StatusCode::NOT_FOUND
+    );
+    let (s, _) = send(&app, &bob, "PUT", &picture, json!({ "veil": "light" })).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    send(&app, &ada, "PUT", &format!("{page}/shares"), share(true)).await;
+    // Nobody shows a file they cannot read.
+    let (s, _) = send(&app, &bob, "PUT", &picture, json!({ "file_id": hills })).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let (s, now) = send(&app, &bob, "PUT", &picture, json!({ "veil": "light" })).await;
+    assert_eq!((s, &now["picture"]["veil"]), (StatusCode::OK, &json!("light")));
+
+    // Visitors of the copy on the web see the picture it was made with, until it is made again.
+    let (s, public) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{public}");
+    let slug = slug(&public);
+    let opened = async || visit(&app, json!({ "slug": slug })).await.1["page"].clone();
+    let before = opened().await;
+    assert_eq!(before["shown"]["picture"]["id"], json!(first));
+    let behind = before["behind"].as_str().unwrap().to_owned();
+    assert_eq!(
+        look(&app, None, &behind).await,
+        (StatusCode::OK, "image/jpeg".into())
+    );
+    assert_eq!(
+        look(&app, None, &behind.replace("sig=", "sig=0")).await.0,
+        StatusCode::NOT_FOUND
+    );
+    let (_, now) = send(&app, &ada, "PUT", &picture, json!({ "file_id": hills })).await;
+    let second = now["picture"]["id"].as_str().unwrap().to_owned();
+    assert_ne!(first, second);
+    assert_eq!(
+        (&now["picture"]["blurred"], &now["picture"]["veil"]),
+        (&json!(true), &json!("light")),
+        "a new one is shown as the one before was"
+    );
+    assert_eq!(opened().await["shown"]["picture"]["id"], json!(first));
+    assert_eq!(look(&app, None, &behind).await.0, StatusCode::OK);
+    send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(opened().await["shown"]["picture"]["id"], json!(second));
+    assert_eq!(
+        look(&app, None, &behind).await.0,
+        StatusCode::NOT_FOUND,
+        "no longer seen"
+    );
+
+    // In the trash, nobody sees it any more and the page says why; it comes back with the file.
+    let behind = opened().await["behind"].as_str().unwrap().to_owned();
+    let hills = format!("/api/v1/files/{hills}");
+    let (s, said) = send(&app, &ada, "DELETE", &hills, Value::Null).await;
+    assert!(s.is_success(), "{said}");
+    let (_, now) = send(&app, &bob, "GET", &page, Value::Null).await;
+    assert_eq!(now["picture"]["gone"], json!(true));
+    for (who, uri) in [(Some(&ada), format!("{picture}/{second}")), (None, behind)] {
+        assert_eq!(look(&app, who, &uri).await.0, StatusCode::NOT_FOUND);
+    }
+    let (s, said) = send(&app, &ada, "POST", &format!("{hills}/restore"), Value::Null).await;
+    assert!(s.is_success(), "{said}");
+    let (_, now) = send(&app, &ada, "GET", &page, Value::Null).await;
+    assert_eq!(now["picture"]["gone"], json!(false));
+
+    // One that comes with Bragnan takes its place: there is no file, and the web app serves it to anyone.
+    for wrong in [
+        json!({ "ready": "../sea" }),
+        json!({ "ready": "sea", "file_id": sea }),
+    ] {
+        let (s, v) = send(&app, &ada, "PUT", &picture, wrong).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    }
+    let (s, now) = send(&app, &bob, "PUT", &picture, json!({ "ready": "sea" })).await;
+    assert_eq!(s, StatusCode::OK, "{now}");
+    let third = now["picture"]["id"].as_str().unwrap();
+    assert_eq!(
+        now["picture"],
+        json!({ "id": third, "ready": "sea", "fit": "fill", "blurred": true, "veil": "light", "gone": false })
+    );
+    assert_eq!(
+        look(&app, Some(&ada), &format!("{picture}/{third}")).await.0,
+        StatusCode::NOT_FOUND
+    );
+    send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    let seen = opened().await;
+    assert_eq!(
+        (&seen["shown"]["picture"]["ready"], &seen["behind"]),
+        (&json!("sea"), &Value::Null)
+    );
+
+    let (s, now) = send(&app, &ada, "DELETE", &picture, Value::Null).await;
+    assert_eq!((s, &now["picture"]), (StatusCode::OK, &Value::Null));
+}
