@@ -792,7 +792,9 @@ mod tests {
                 let (mut s, _) = server.accept().unwrap();
                 let mut asked = [0u8; 256];
                 let _ = s.read(&mut asked).unwrap();
-                write!(s, "HTTP/1.1 {said}\r\n\r\n").unwrap();
+                // In one piece: who asks hangs up once it has read the status, and a second piece would be refused.
+                s.write_all(format!("HTTP/1.1 {said}\r\n\r\n").as_bytes())
+                    .unwrap();
             }
         });
         assert!(answers_200(&at, "/readyz"));

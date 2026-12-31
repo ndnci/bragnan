@@ -12,7 +12,11 @@ type Recognizes = {
   ends: boolean;
 };
 
-async function dictates(page: Page, how: Recognizes) {
+async function dictates(
+  page: Page,
+  how: Recognizes,
+  { server = false, silent = server }: { server?: boolean; silent?: boolean } = {},
+) {
   await page.addInitScript(({ opens, ends }: Recognizes) => {
     let times = 0;
     class Recognition {
@@ -50,12 +54,25 @@ async function dictates(page: Page, how: Recognizes) {
     const data = await (await route.fetch()).text();
     await route.fulfill({
       contentType: "application/json",
-      body: data.replaceAll('\\"system_told\\":false', '\\"system_told\\":true'),
+      body: data
+        .replaceAll('\\"system_told\\":false', '\\"system_told\\":true')
+        .replaceAll(/(\\"local_available\\":)\w+/g, `$1${server}`),
     });
   });
+  if (silent) await microphone(page);
   await open(page);
   await mic(page).click();
 }
+
+/** A microphone that opens at once, for what this server listens to: a silent sound. */
+const microphone = (page: Page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getUserMedia: () => Promise.resolve(new AudioContext().createMediaStreamDestination().stream),
+      },
+    });
+  });
 
 /** The microphone opens, however long the page took to ask for it. */
 const opens = (page: Page) =>
@@ -118,4 +135,155 @@ test("the words are kept when the recognition never says it ended", async ({ pag
   await expect(words(page)).toContainText("buy bread tonight");
   await finish(page).click();
   await expect(message(page)).toHaveValue("buy bread tonight");
+});
+
+test.describe("an iPhone whose recognition is at fault", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.0.0 Mobile/15E148 Safari/604.1",
+    viewport: { width: 390, height: 844 },
+  });
+
+  test("says what to do when this server cannot listen", async ({ page }) => {
+    await dictates(page, { opens: "never at first", ends: true });
+    const trouble = page.getByTestId("voice-trouble");
+    await expect(trouble).toContainText("a fault of iPhones and iPads since iOS 27");
+    await expect(trouble.getByRole("button", { name: "Dictate with Bragnan" })).toHaveCount(0);
+    await trouble.getByRole("button", { name: "Install the voice service" }).click();
+    await expect(page).toHaveURL(/\/admin\/server/);
+  });
+
+  test("does not use it when this server can listen", async ({ page }) => {
+    await dictates(page, { opens: "never at first", ends: true }, { server: true });
+    // The recording begins: the recognition of the page, which would stay silent, was not started.
+    await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
+    await expect(page.getByTestId("voice-trouble")).toHaveCount(0);
+  });
+});
+
+test("where the browser stays silent, this server listens in one click", async ({ page }) => {
+  await dictates(page, { opens: "never at first", ends: true }, { server: true });
+  const trouble = page.getByTestId("voice-trouble");
+  await expect(trouble).toContainText("The microphone has not opened yet");
+  await trouble.getByRole("button", { name: "Dictate with Bragnan" }).click();
+  await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
+  await expect(trouble).toHaveCount(0);
+});
+
+/** Somebody who never pauses, and a server that writes down each recording it receives, or is out of reach. */
+async function speaksToTheServer(page: Page) {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getUserMedia: () => {
+          const sound = new AudioContext();
+          const [voice, out] = [sound.createOscillator(), sound.createMediaStreamDestination()];
+          voice.connect(out);
+          voice.start();
+          return Promise.resolve(out.stream);
+        },
+      },
+    });
+  });
+  await dictates(page, { opens: "never at first", ends: true }, { server: true, silent: false });
+  await answers(page, ["Buy bread", "and milk", "tonight."]);
+  await page.getByTestId("voice-trouble").getByRole("button", { name: "Dictate with Bragnan" }).click();
+  await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
+}
+
+/** What the server writes down, recording after recording; then nothing more is heard. */
+const answers = (page: Page, texts: string[]) =>
+  page.evaluate((words) => {
+    const told = window as unknown as { down: boolean; slow: boolean; received: number };
+    const ask = window.fetch;
+    Object.assign(told, { down: false, slow: false, received: 0 });
+    window.fetch = async (input, init) => {
+      const to = input instanceof Request ? input.url : String(input);
+      if (!to.includes("/voice/transcribe")) return ask(input, init);
+      const type = new Headers(input instanceof Request ? input.headers : init?.headers).get("content-type");
+      if (told.down || (told.slow && type !== "audio/wav")) throw new TypeError("Failed to fetch");
+      return Response.json({ text: words[told.received++] ?? "" });
+    };
+  }, texts);
+
+/** Somebody speaks for a moment, then half a minute goes by at once: a piece is cut. */
+async function speaksOn(page: Page) {
+  await page.waitForTimeout(1500);
+  await page.clock.fastForward(28_000);
+  await page.waitForTimeout(500);
+}
+const down = (page: Page, is: boolean) =>
+  page.evaluate((d) => Object.assign(window as unknown as { down: boolean }, { down: d }), is);
+
+test("a long dictation is written down while the person still speaks", async ({ page }) => {
+  await speaksToTheServer(page);
+  await speaksOn(page);
+  // The first half minute is there, and it still listens.
+  await expect(words(page)).toContainText("Buy bread");
+  await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
+  await speaksOn(page);
+  await expect(words(page)).toContainText("Buy bread and milk");
+  await finish(page).click();
+  await expect(message(page)).toHaveValue("Buy bread and milk tonight.");
+});
+
+test("what is too much at once for the server is sent again in smaller parts", async ({ page }) => {
+  await speaksToTheServer(page);
+  await page.evaluate(() => Object.assign(window, { slow: true }));
+  await page.waitForTimeout(12_000);
+  await finish(page).click();
+  await expect(message(page)).toHaveValue("Buy bread and milk");
+  await expect(page.getByTestId("voice-kept")).toHaveCount(0);
+});
+
+test("what was said is kept when the server does not answer", async ({ page }) => {
+  await speaksToTheServer(page);
+  await speaksOn(page);
+  await expect(words(page)).toContainText("Buy bread");
+  await down(page, true);
+  await speaksOn(page);
+  await finish(page).click();
+  const kept = page.getByTestId("voice-kept");
+  await expect(kept).toContainText("What you said is kept");
+  await expect(kept).toContainText("Buy bread");
+  // Still out of reach: still kept.
+  await kept.getByRole("button", { name: "Try again" }).click();
+  await expect(kept).toContainText("What you said is kept");
+  await down(page, false);
+  await kept.getByRole("button", { name: "Try again" }).click();
+  await expect(message(page)).toHaveValue("Buy bread and milk tonight.");
+  await expect(kept).toHaveCount(0);
+});
+
+test("what was said waits on this device when the page is closed", async ({ page }) => {
+  await speaksToTheServer(page);
+  await speaksOn(page);
+  await expect(words(page)).toContainText("Buy bread");
+  await down(page, true);
+  await finish(page).click();
+  const kept = page.getByTestId("voice-kept");
+  await expect(kept).toContainText("kept on this device");
+  await page.reload();
+  await expect(kept).toContainText("Something you dictated is not written down yet.");
+  await expect(kept).toContainText("Buy bread");
+  await answers(page, ["and milk."]);
+  await kept.getByRole("button", { name: "Try again" }).click();
+  await expect(message(page)).toHaveValue("Buy bread and milk.");
+  // Written down: nothing of it stays.
+  await page.reload();
+  await expect(mic(page)).toBeVisible();
+  await page.clock.fastForward(2000);
+  await expect(kept).toHaveCount(0);
+});
+
+test("the words that are there can be kept without the rest", async ({ page }) => {
+  await speaksToTheServer(page);
+  await speaksOn(page);
+  await expect(words(page)).toContainText("Buy bread");
+  await down(page, true);
+  await finish(page).click();
+  await page.getByTestId("voice-kept").getByRole("button", { name: "Keep these words only" }).click();
+  await expect(message(page)).toHaveValue("Buy bread");
+  await expect(page.getByTestId("voice-kept")).toHaveCount(0);
 });

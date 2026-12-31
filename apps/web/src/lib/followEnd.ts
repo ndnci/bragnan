@@ -27,8 +27,19 @@ export interface Ends {
   below: boolean;
 }
 
-/** Whether there is more of a scrolling box on each side of what it shows. */
-export function endsOf(box: { scrollTop: number; scrollHeight: number; clientHeight: number }): Ends {
+/** The room under the words of a box that does not scroll (`--under` of `.run-answer`, globals.css). */
+const UNDER = 18;
+
+/**
+ * Whether there is more of a scrolling box on each side of what it shows. `room`: what the buttons to its ends add
+ * under the words. A box that would hold everything without it has no ends: the buttons would be there only
+ * because they are, and what is in the box would slip under the pointer the moment they go.
+ */
+export function endsOf(
+  box: { scrollTop: number; scrollHeight: number; clientHeight: number },
+  room = 0,
+): Ends {
+  if (box.scrollHeight - room - box.clientHeight <= NEAR) return { above: false, below: false };
   return {
     above: box.scrollTop > NEAR,
     below: box.scrollHeight - box.clientHeight - box.scrollTop > NEAR,
@@ -108,7 +119,8 @@ export function useFollowEnd(writing: boolean) {
     let last = found.scrollTop;
     const look = () =>
       setEnds((was) => {
-        const now = found.clientHeight < ROOM ? { above: false, below: false } : endsOf(found);
+        const room = Math.max(0, (parseFloat(getComputedStyle(body).paddingBottom) || 0) - UNDER);
+        const now = found.clientHeight < ROOM ? { above: false, below: false } : endsOf(found, room);
         return was.above === now.above && was.below === now.below ? was : now;
       });
     // What the person last did that moves the box, the finger's or the wheel's momentum included.

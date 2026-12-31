@@ -40,6 +40,40 @@ export interface UniverseProps {
   ready: boolean;
   /** Where the planets are on screen, for their names (updated as they move). */
   projectRef: RefObject<Projector | null>;
+  /** The device took the graphics back, and did not give them again. */
+  onLost: () => void;
+}
+
+/** A phone gives the graphics back at once when the app is shown again, or never does. */
+const BACK_MS = 1_500;
+
+/**
+ * A phone takes the graphics of an app that is left, and an iPhone may keep them: the canvas then stays empty, with no error.
+ * Only once the page is seen again: nothing can be drawn before.
+ */
+function WhenLost({ onLost }: { onLost: () => void }) {
+  const gl = useThree((s) => s.gl);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    let timer: number | undefined;
+    const look = () => {
+      window.clearTimeout(timer);
+      if (document.visibilityState !== "visible" || !gl.getContext().isContextLost()) return;
+      timer = window.setTimeout(() => gl.getContext().isContextLost() && onLost(), BACK_MS);
+    };
+    const back = () => invalidate();
+    const canvas = gl.domElement;
+    canvas.addEventListener("webglcontextlost", look);
+    canvas.addEventListener("webglcontextrestored", back);
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      window.clearTimeout(timer);
+      canvas.removeEventListener("webglcontextlost", look);
+      canvas.removeEventListener("webglcontextrestored", back);
+      document.removeEventListener("visibilitychange", look);
+    };
+  }, [gl, invalidate, onLost]);
+  return null;
 }
 
 function pictureOf(projection: Projection): Picture | null {
@@ -178,6 +212,7 @@ export default function UniverseCanvas(props: UniverseProps) {
       data-planets={props.planets.length}
     >
       <Scene {...props} stage={stage} />
+      <WhenLost onLost={props.onLost} />
       <FrameDriver
         active={visible && !props.paused && !reducedMotion}
         stage={stage}

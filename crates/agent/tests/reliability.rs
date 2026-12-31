@@ -33,6 +33,8 @@ enum Reply {
     Cut(&'static str),
     /// A call cut in the middle of its arguments.
     CutCall(&'static str, &'static str),
+    /// The same, by a provider that says it ended with an action: only its length tells.
+    FullCall(&'static str, &'static str),
     Call(&'static str, Value),
     /// Words, then a call.
     SayCall(&'static str, &'static str, Value),
@@ -43,7 +45,7 @@ enum Reply {
     /// A status, and the seconds in its `Retry-After`.
     Fail(u16, Option<u32>),
 }
-use Reply::{Call, Calls, Cut, CutCall, Fail, Say, SayCall, ThinkCall};
+use Reply::{Call, Calls, Cut, CutCall, Fail, FullCall, Say, SayCall, ThinkCall};
 
 /// What a model answers to its n-th request (from 0), given the request.
 type Script = Box<dyn Fn(usize, &Value) -> Reply + Send + Sync>;
@@ -83,6 +85,11 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
     } else {
         "stop"
     };
+    let written = if matches!(reply, FullCall(..)) {
+        request["max_tokens"].clone()
+    } else {
+        json!(10)
+    };
     let delta = match reply {
         Fail(status, wait) => {
             let mut r = Response::builder().status(StatusCode::from_u16(status).unwrap());
@@ -92,8 +99,10 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             return r.body(Body::from(r#"{"error":{"message":"not now"}}"#)).unwrap();
         }
         Say(text) | Cut(text) => json!({ "content": text }),
-        CutCall(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
-            "function": { "name": tool, "arguments": args } }] }),
+        CutCall(tool, args) | FullCall(tool, args) => {
+            json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
+            "function": { "name": tool, "arguments": args } }] })
+        }
         Call(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
             "function": { "name": tool, "arguments": args.to_string() } }] }),
         SayCall(text, tool, args) => {
@@ -109,7 +118,14 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             "function": { "name": tool, "arguments": args.to_string() } })).collect::<Vec<_>>() }),
     };
     let chunk = json!({ "choices": [{ "delta": delta, "finish_reason": why }] });
-    let mut usage = json!({ "choices": [], "usage": { "prompt_tokens": 100, "completion_tokens": 10 } });
+    let mut usage = json!({ "choices": [], "usage": { "prompt_tokens": 100, "completion_tokens": written } });
+    // A long work sent again at each step, that the provider still has or not.
+    if name.starts_with("long") {
+        usage["usage"]["prompt_tokens"] = json!(100_000);
+    }
+    if name == "long_cached" {
+        usage["usage"]["prompt_tokens_details"] = json!({ "cached_tokens": 90_000 });
+    }
     if name == "says_cost" {
         usage["usage"]["cost"] = json!(0.002);
     }
@@ -579,6 +595,28 @@ fn remembering(until: usize, last: &'static str) -> Script {
             Say(last)
         }
     })
+}
+
+#[tokio::test]
+async fn what_the_provider_still_had_counts_for_a_tenth_of_the_limit() {
+    let w = world(vec![
+        ("long_cached", remembering(6, "Six facts are kept.")),
+        ("long", remembering(6, "Never said.")),
+    ])
+    .await;
+    let cached = w.provider("long_cached").await;
+    // Seven calls of 100,000 tokens, 90,000 of them already there: 19,000 each, under the 400,000 of a request.
+    let r = w.run("remember all of this", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Six facts are kept.");
+
+    let whole = w.provider("long").await;
+    w.routes(Profile::Balanced, &[whole, cached]).await;
+    let r = w.run("remember all of this again", FIVE).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("paused", Some("budget_exceeded"))
+    );
 }
 
 #[tokio::test]
@@ -1584,7 +1622,8 @@ async fn a_long_request_takes_notes_of_its_older_work() {
         Box::new(|_, request: &Value| {
             let text = request.to_string();
             if !request["tools"].is_array() && text.contains("Write notes that will replace") {
-                Say("NOTES: the eight sources say the same.")
+                // Cut by their longest length: they are kept as they are, nobody waits for more.
+                Cut("NOTES: the eight sources say the same.")
             } else {
                 Say("Answered from the notes.")
             }
@@ -1635,6 +1674,9 @@ async fn a_long_request_takes_notes_of_its_older_work() {
     assert!(!answer.contains("source 0 words"));
     assert!(answer.contains("source 7 words"));
     assert!(answer.len() < 120_000, "{}", answer.len());
+    assert_eq!(w.models.hits("m"), 2);
+    let notes: Value = serde_json::from_str(&w.models.request("m", 0)).unwrap();
+    assert_eq!(notes["max_tokens"], json!(3_000));
     // The transcript itself stays whole.
     assert_eq!(
         bragnan_agent::turns::load(&w.db, w.me, r.id).await.unwrap().len(),
@@ -1955,6 +1997,9 @@ async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
             2 => CutCall("get_current_time", "{\"timezone\": \"Eur"),
             3 => Call("get_current_time", json!({})),
             4 => Say("It is late."),
+            5 => FullCall("get_current_time", "{\"timezone\": \"Eur"),
+            6 => Call("get_current_time", json!({})),
+            7 => Say("It is later."),
             _ => Cut(""),
         }),
     )])
@@ -1973,11 +2018,17 @@ async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
         "only the whole call was kept"
     );
 
+    // The same from a provider that does not say it was cut.
+    let r = w.run("and now?", FIVE).await;
+    assert_eq!(w.answer(&r).await, "It is later.");
+    assert!(room(&w, 6) > room(&w, 5));
+    assert!(!w.models.request("main", 7).contains("Eur\\"));
+
     // Still nothing with more room, nor when it is told to answer at once: it is said, and not asked forever.
     let r = w.run("think again", FIVE).await;
     assert_eq!(r.status, "failed");
     assert_eq!(r.error_code.as_deref(), Some("empty_response"));
-    assert_eq!(w.models.hits("main"), 8);
+    assert_eq!(w.models.hits("main"), 11);
 }
 
 #[tokio::test]

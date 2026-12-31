@@ -244,7 +244,19 @@
       "quiet": "Ingenting ble forstått ennå. Snakk litt nærmere mikrofonen, eller start på nytt.",
       "again": "Start på nytt",
       "againInfo": "Lukker mikrofonen og åpner den på nytt. Det som allerede er forstått, beholdes.",
-      "failed": "Nettleserens talegjenkjenning svarte ikke. Prøv igjen, eller velg en annen stemme i Innstillinger."
+      "failed": "Nettleserens talegjenkjenning svarte ikke. Prøv igjen, eller velg en annen stemme i Innstillinger.",
+      "device": "Dikteringen på denne enheten svarer ikke. Det er en feil på iPhone og iPad siden iOS 27. Lukk Bragnan helt og åpne den igjen, eller bruk mikrofonen på tastaturet. En administrator kan også installere taletjenesten i Administrasjon, Server: Bragnan lytter da av seg selv.",
+      "server": "Dikter med Bragnan",
+      "serverInfo": "Denne serveren lytter i stedet for nettleseren din, til du lukker siden. Det du sier forlater den ikke.",
+      "installInfo": "Åpner Administrasjon, Server. Med taletjenesten blir det alle dikterer forstått på denne serveren, og feilen på iPhone spiller ikke lenger noen rolle.",
+      "kept": "Det du sa, beholdes på denne siden: du trenger ikke si det igjen.",
+      "keptDevice": "Det du sa blir lagret på denne enheten, selv om du lukker Bragnan.",
+      "waits": "Noe du har diktert er ikke skrevet ned ennå.",
+      "retryInfo": "Sender opptaket ditt på nytt fra der det stoppet.",
+      "leave": "Slett opptaket",
+      "leaveInfo": "Sletter det du nettopp sa. Det kan ikke gjenopprettes.",
+      "leaveWords": "Behold bare disse ordene",
+      "leaveWordsInfo": "Setter ordene ovenfor inn i meldingen din og sletter resten av opptaket."
     },
     "more": "Modell, dybdeforskning, budsjett…",
     "model": "Velg en modell",
@@ -10334,6 +10346,7 @@
     "conversation": "Fortsett samtalen",
     "conversationHint": "Etter at et svar er lest, åpnes mikrofonen igjen og det du sier sendes. Si ingenting for å stoppe.",
     "privacy": "Opptak lagres ikke: de blir omgjort til tekst og forkastet. Du kan når som helst trekke tilbake mikrofontilgang i nettleserens nettstedsinnstillinger.",
+    "privacyWaits": "Et opptak som ikke kunne gjøres om til tekst venter på denne enheten i høyst en uke til du prøver igjen eller sletter det.",
     "try": "Lagre og prøv",
     "sample": "Hei! Slik vil jeg høres ut når jeg leser svarene mine for deg.",
     "local": {
@@ -10383,7 +10396,8 @@
     },
     "conversationNeeds": "Slå på Les svar høyt først.",
     "manageModels": "Talemodeller på denne serveren",
-    "voicesNone": "Denne leverandøren gir ingen liste over stemmene sine: skriv inn navnet på den du vil ha."
+    "voicesNone": "Denne leverandøren gir ingen liste over stemmene sine: skriv inn navnet på den du vil ha.",
+    "systemFalters": "På denne enheten lytter denne serveren i stedet for nettleseren: siden iOS 27 slutter dikteringen på iPhone og iPad å svare etter første gang."
   },
   "wake": {
     "title": "Vekk Bragnan med stemmen",
