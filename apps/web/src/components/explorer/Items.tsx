@@ -137,6 +137,8 @@ export interface CellProps {
   /** Where it is, when it is found outside its folder. */
   where?: string;
   acts: () => Act[];
+  /** What its menu is about: its name, or how many are chosen with it. */
+  called: string;
   onRenamed: () => void;
   onPress: (e: MouseEvent) => void;
   onOpen: () => void;
@@ -196,7 +198,7 @@ export function Cell(p: CellProps) {
     role: "option",
     "aria-selected": p.chosen,
     "data-key": item.key,
-    "data-thing": item.name,
+    "data-thing": p.called,
     draggable: !!p.drag && !p.renaming,
     onClick: p.onPress,
     onDoubleClick: () => !p.renaming && !p.touch && p.onOpen(),

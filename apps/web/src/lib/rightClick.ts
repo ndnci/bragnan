@@ -48,7 +48,8 @@ const CONTROLS = "button, a[href], [role=switch], input[type=checkbox]";
 const NOT_ACTS =
   "form, [role=tablist], [role=radiogroup], [role=listbox], [role=combobox], [aria-haspopup=listbox], [role=option], .markdown, [aria-hidden=true], [data-no-act]";
 
-const words = (text: string | null | undefined) => (text ?? "").replace(/\s+/g, " ").trim();
+/** On one line, with the spaces that keep a sign beside its word, as French writes them. */
+const words = (text: string | null | undefined) => (text ?? "").replace(/[^\S\u00a0\u202f]+/g, " ").trim();
 
 /** A link of another site keeps the menu of the browser; one to a screen of Bragnan has ours. */
 const outside = (link: HTMLAnchorElement) =>
@@ -162,7 +163,10 @@ export function inGroups(acts: Act[], openLabels: string[]): Act[][] {
 export function placeAt(target: Element, says: { open: string; close: string }): Thing | null {
   const place = (el: Element, bar: Element | null): Thing | null => {
     const acts = bar ? actsIn(bar, says) : [];
-    return acts.length ? { element: el, name: words(el.querySelector("h2, h3")?.textContent), acts } : null;
+    // The title of a window has a line of explanation under its name.
+    const title = el.querySelector("h2, h3");
+    const name = words((title?.querySelector("[data-name]") ?? title)?.textContent);
+    return acts.length ? { element: el, name, acts } : null;
   };
   const card = target.closest("section");
   const own = card && place(card, card.querySelector(":scope > * > [data-place-acts]"));
