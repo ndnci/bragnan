@@ -4669,6 +4669,123 @@
         }
       }
     },
+    "/api/v1/admin/sign-in-protection": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "operationId": "getSignInProtection",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInProtection"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sign-in-protection/held/{id}": {
+      "delete": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Lets somebody who waits try again at once.",
+        "operationId": "letSignIn",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sign-in-protection/try": {
+      "post": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Tries a check before it is on, with what is typed in its form and an answer it gave in this browser. Nothing is saved.\n`check: refused` when the service refuses the answer, `secret: refused` when it does not know the secret key,\n`setting: unreachable` when it does not answer.",
+        "operationId": "tryRobotCheck",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RobotCheckTry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/storage": {
       "get": {
         "tags": [
@@ -8550,6 +8667,25 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/robot-check": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "signInRobotCheck",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInRobotCheck"
                 }
               }
             }
@@ -56161,6 +56297,46 @@
         },
         "additionalProperties": false
       },
+      "HeldBack": {
+        "type": "object",
+        "description": "Somebody who waits before the next try.",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "seconds",
+          "private"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HeldBackKind"
+          },
+          "name": {
+            "type": "string",
+            "description": "The address, or the email."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "An address of a private network: that of a proxy which does not say who is behind it, most of the time. Then\neverybody shares it."
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "HeldBackKind": {
+        "type": "string",
+        "enum": [
+          "address",
+          "account",
+          "known_device"
+        ]
+      },
       "HelperState": {
         "type": "string",
         "description": "Where a helper stands, as people group them.",
@@ -59452,6 +59628,13 @@
           "password"
         ],
         "properties": {
+          "check": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The answer to the check against robots (`/auth/robot-check`), when one is asked for."
+          },
           "client": {
             "type": [
               "string",
@@ -66777,6 +66960,15 @@
               "$ref": "#/components/schemas/ProblemField"
             }
           },
+          "retry_after": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Seconds before the next try is accepted, when that is known (also in `Retry-After`).",
+            "minimum": 0
+          },
           "status": {
             "type": "integer",
             "format": "int32",
@@ -69377,6 +69569,33 @@
             "description": "It also learns in worlds that are a little different."
           }
         }
+      },
+      "RobotCheckTrouble": {
+        "type": "string",
+        "description": "Why the service of the check could not say anything.",
+        "enum": [
+          "silent",
+          "key"
+        ]
+      },
+      "RobotCheckTry": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/InstanceSettingInput"
+          },
+          {
+            "type": "object",
+            "required": [
+              "answer"
+            ],
+            "properties": {
+              "answer": {
+                "type": "string",
+                "description": "What the check gave the page."
+              }
+            }
+          }
+        ]
       },
       "RobotHolds": {
         "type": "string",
@@ -72542,6 +72761,105 @@
           "update": {
             "type": "boolean",
             "description": "They changed it, and Bragnan now has a newer one."
+          }
+        }
+      },
+      "SignInProtection": {
+        "type": "object",
+        "required": [
+          "tries",
+          "minutes",
+          "held",
+          "refused",
+          "refused_from",
+          "people",
+          "with_second_step"
+        ],
+        "properties": {
+          "check": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The check that is set, and what is wrong with its service now."
+          },
+          "held": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeldBack"
+            }
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Accounts in use, and those with a second step: an authenticator or a passkey."
+          },
+          "refused": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Sign-ins refused because of a wrong password during the last 24 hours, and from how many addresses."
+          },
+          "refused_from": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tries": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "trouble": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RobotCheckTrouble"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "with_second_step": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SignInRobotCheck": {
+        "type": "object",
+        "description": "What the sign-in page shows before somebody signs in.",
+        "required": [
+          "needed"
+        ],
+        "properties": {
+          "needed": {
+            "type": "boolean",
+            "description": "Whether this address has to pass it now. An account may need it although the address does not: signing in\nanswers `check: required` then."
+          },
+          "puzzle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "With `own`: what to work on. Send it back followed by `.` and a number such that the SHA-256 of the whole\nbegins with as many zero bits as its second part says."
+          },
+          "service": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`own`, `turnstile`, `hcaptcha`, `recaptcha` or `friendly_captcha`; absent when nothing is asked. `own` also\nreplaces a service that does not answer."
+          },
+          "site_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The public key of the service."
           }
         }
       },
