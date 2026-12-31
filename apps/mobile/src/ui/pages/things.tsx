@@ -1,4 +1,5 @@
 /** What the person has, in the widgets of a page (ADR-0260): the same as on the web, a few lines of each. */
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -61,6 +62,7 @@ export function FilesTile() {
   const { instance } = useApp();
   const found = useQuery({
     queryKey: ["files", instance?.id, "recent"],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { recent: true } } })),
   });
   if (found.isError && !found.data) return <Failed error={found.error} />;
@@ -131,6 +133,7 @@ export function RemindersTile({ tone }: { tone: string }) {
   const { instance } = useApp();
   const reminders = useQuery({
     queryKey: ["inbox", "reminders", instance?.id],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/reminders")),
   });
   if (reminders.isError && !reminders.data) return <Failed error={reminders.error} />;
@@ -171,6 +174,7 @@ export function BirthdaysTile({ tone }: { tone: string }) {
   const { instance } = useApp();
   const list = useQuery({
     queryKey: ["memory", instance?.id, "birthdays"],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/people/birthdays", { params: { query: { days: 60 } } })),
   });
   if (list.isError && !list.data) return <Failed error={list.error} />;
@@ -261,6 +265,7 @@ export function MonthTile({ tone }: { tone: string }) {
   };
   const events = useQuery({
     queryKey: ["calendar", instance?.id, "events", range],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: range } })),
   });
   const held = new Set(
@@ -327,10 +332,12 @@ export function SpendingTile({ tone }: { tone: string }) {
   const { instance } = useApp();
   const usage = useQuery({
     queryKey: ["billing", instance?.id, "usage"],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/usage", { params: { query: { days: 31 } } })),
   });
   const budgets = useQuery({
     queryKey: ["billing", instance?.id, "budgets"],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/budgets")),
   });
   const failed = usage.error ?? budgets.error;
@@ -404,6 +411,7 @@ export function HealthTile({ tone }: { tone: string }) {
   });
   const found = useQuery({
     queryKey: ["health", instance?.id, "days"],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/health-data/days")),
   });
   if (about.data?.phones.length === 0)
@@ -467,6 +475,7 @@ export function BankTile() {
   const { instance } = useApp();
   const bank = useQuery({
     queryKey: ["bank", instance?.id],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/bank")),
   });
   if (bank.isError && !bank.data) return <Failed error={bank.error} />;

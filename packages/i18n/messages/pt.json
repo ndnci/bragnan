@@ -16,6 +16,11 @@
     "copied": "Copiado",
     "save": "Guardar",
     "saved": "Guardado",
+    "kept": {
+      "title": "Isto acabou de mudar noutro lugar",
+      "about": "Outra pessoa, o seu assistente ou outro dispositivo alterou-o. O que escreveu aqui ainda não foi guardado e continua aqui: guarde-o para o manter.",
+      "take": "Mostrar a nova versão"
+    },
     "back": "Voltar",
     "continue": "Continuar",
     "finish": "Concluir",
@@ -17208,6 +17213,9 @@
     "sentOff": "Pedido para desativar: {name}. Será informado da resposta."
   },
   "tips": {
+    "kept": {
+      "take": "Mostra o que foi guardado noutro lugar. O que não foi guardado aqui está perdido."
+    },
     "habit": {
       "allow": "A partir de agora, o Bragnan faz isso sem lhe perguntar. Pode voltar atrás em Permissões.",
       "ask": "Nada muda: o Bragnan pergunta-lhe a cada vez, como hoje.",

@@ -16,6 +16,11 @@
     "copied": "Kopieret",
     "save": "Gem",
     "saved": "Gemt",
+    "kept": {
+      "title": "Dette er lige blevet ændret et andet sted",
+      "about": "En anden, din assistent eller en anden enhed har ændret det. Det, du skrev her, er ikke gemt endnu, og det er stadig her: gem det for at beholde det.",
+      "take": "Vis den nye version"
+    },
     "back": "Tilbage",
     "continue": "Fortsæt",
     "finish": "Afslut",
@@ -17208,6 +17213,9 @@
     "sentOff": "Anmodet om at slå fra: {name}. Du får besked om svaret."
   },
   "tips": {
+    "kept": {
+      "take": "Viser, hvad der blev gemt andre steder. Det, du ikke har gemt her, er gået tabt."
+    },
     "habit": {
       "allow": "Fra nu af gør Bragnan dette uden at spørge dig. Du kan fortryde det under Tilladelser.",
       "ask": "Intet ændres: Bragnan spørger dig hver gang, som i dag.",
