@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Listener } from "./listening";
+import { Cutter, Listener, Pieces } from "./listening";
 
 /** Listens to one level every 100 ms, and says after how long it stopped. */
 function run(levels: (ms: number) => number | null, pauses: boolean, most = 400_000) {
@@ -30,5 +30,148 @@ describe("a recording that ends by itself", () => {
   });
   it("ends at its longest even when no level is read", () => {
     expect(run(() => null, true)?.ms).toBe(300_100);
+  });
+});
+
+/** When the pieces of a recording end, listening to one level every 100 ms. */
+function cuts(levels: (ms: number) => number | null, until: number) {
+  const c = new Cutter(0);
+  const at: { ms: number; sound: boolean }[] = [];
+  for (let ms = 100; ms <= until; ms += 100)
+    if (c.over(levels(ms), ms)) {
+      at.push({ ms, sound: c.sound });
+      c.restart(ms);
+    }
+  return at;
+}
+
+describe("a long recording is cut", () => {
+  it("never when it is short", () => {
+    expect(cuts((ms) => (ms % 2000 < 600 ? 0 : 0.1), 14_000)).toEqual([]);
+  });
+  it("in a pause, once it is long enough", () => {
+    // Somebody breathes for 600 ms every 4 s.
+    const [first] = cuts((ms) => (ms % 4000 < 600 ? 0 : 0.1), 20_000);
+    expect(first).toEqual({ ms: 16_300, sound: true });
+  });
+  it("in a shorter silence when no pause comes", () => {
+    const [first] = cuts((ms) => (ms % 5000 < 300 ? 0 : 0.1), 30_000);
+    expect(first).toEqual({ ms: 25_100, sound: true });
+  });
+  it("wherever it is before it is too long, even when nothing is measured", () => {
+    expect(cuts(() => 0.1, 60_000).map((c) => c.ms)).toEqual([28_000, 56_000]);
+    expect(cuts(() => null, 30_000)).toEqual([{ ms: 28_000, sound: true }]);
+  });
+  it("and a piece where nobody spoke says so", () => {
+    expect(cuts(() => 0, 16_000)).toEqual([{ ms: 15_000, sound: false }]);
+  });
+});
+
+describe("the pieces of a recording", () => {
+  const later = () => new Promise((r) => setTimeout(r, 1));
+
+  it("are written down in order, one at a time", async () => {
+    let [now, most] = [0, 0];
+    const seen: string[] = [];
+    const p = new Pieces<string>(
+      async (s) => {
+        most = Math.max(most, ++now);
+        await later();
+        now--;
+        return s;
+      },
+      (w) => seen.push(w),
+      "Please",
+    );
+    for (const s of ["buy bread", "and milk", "tonight."]) p.add(s);
+    expect(await p.words()).toBe("Please buy bread and milk tonight.");
+    expect(most).toBe(1);
+    expect(seen).toEqual([
+      "Please buy bread",
+      "Please buy bread and milk",
+      "Please buy bread and milk tonight.",
+    ]);
+  });
+
+  it("are kept when the server does not answer, and go on from the one that failed", async () => {
+    let down = false;
+    const asked: string[] = [];
+    const p = new Pieces<string>(
+      async (s) => {
+        asked.push(s);
+        await later();
+        if (down) throw new Error("down");
+        return s;
+      },
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      0,
+    );
+    p.add("one");
+    await p.words();
+    down = true;
+    p.add("two");
+    p.add("three");
+    await expect(p.words()).rejects.toThrow("down");
+    expect([p.known, p.left]).toEqual(["one", ["two", "three"]]);
+    // Nothing tries again by itself.
+    const tries = asked.length;
+    await later();
+    await later();
+    expect(asked.length).toBe(tries);
+    down = false;
+    expect(await p.words()).toBe("one two three");
+    expect(asked.filter((s) => s === "one")).toHaveLength(1);
+    expect(p.left).toEqual([]);
+  });
+
+  it("are tried again by themselves in smaller parts, once", async () => {
+    const asked: string[] = [];
+    const left: string[][] = [];
+    let longest = 8;
+    const p = new Pieces<string>(
+      async (s) => {
+        asked.push(s);
+        if (s.length > longest) throw new Error("too long");
+        return s;
+      },
+      (_, waiting) => left.push([...waiting]),
+      "",
+      [],
+      async (s) => s.split(" "),
+      0,
+    );
+    p.add("bread");
+    p.add("and some milk");
+    expect(await p.words()).toBe("bread and some milk");
+    expect(asked).toEqual(["bread", "and some milk", "and", "some", "milk"]);
+    // What is kept meanwhile is the parts that still wait.
+    expect(left).toEqual([["and some milk"], ["some", "milk"], ["milk"], []]);
+
+    // Parts that fail too are not cut without end.
+    longest = 0;
+    asked.length = 0;
+    p.add("for tonight");
+    await expect(p.words()).rejects.toThrow("too long");
+    expect(p.left).toEqual(["for", "tonight"]);
+    expect(asked.length).toBeLessThanOrEqual(3);
+  });
+
+  it("go on in another page from what was kept", async () => {
+    const left: number[] = [];
+    const p = new Pieces<string>(
+      async (s) => s,
+      (_, waiting) => left.push(waiting.length),
+      "one",
+      ["two", "three"],
+    );
+    expect(await p.words()).toBe("one two three");
+    expect(left).toEqual([1, 0]);
+  });
+
+  it("have no words when there is no piece", async () => {
+    expect(await new Pieces<string>(async (s) => s).words()).toBe("");
   });
 });

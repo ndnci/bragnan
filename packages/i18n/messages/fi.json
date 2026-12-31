@@ -239,7 +239,19 @@
       "quiet": "Mitään ei ole vielä ymmärretty. Puhu hieman lähempänä mikrofonia tai aloita uudelleen.",
       "again": "Aloita uudelleen",
       "againInfo": "Sulkee mikrofonin ja avaa sen uudelleen. Jo ymmärretty sisältö säilytetään.",
-      "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista."
+      "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista.",
+      "device": "Tämän laitteen sanelu ei vastaa. Se on iPhonien ja iPadien vika iOS 27:stä lähtien. Sulje Bragnan kokonaan ja avaa se uudelleen tai käytä näppäimistön mikrofonia. Ylläpitäjä voi myös asentaa puhepalvelun kohdassa Ylläpito, Palvelin: silloin Bragnan kuuntelee itse.",
+      "server": "Sanelu Bragnanilla",
+      "serverInfo": "Tämä palvelin kuuntelee selaimesi sijaan, kunnes suljet sivun. Se, mitä sanot, ei poistu siitä.",
+      "installInfo": "Avaa Ylläpito, Palvelin. Puhepalvelun avulla kaikkien sanelu ymmärretään tällä palvelimella, eikä iPhonen vika haittaa enää.",
+      "kept": "Sanomasi säilytetään tällä sivulla: ei tarvitse sanoa uudelleen.",
+      "keptDevice": "Se, mitä sanoit, säilytetään tällä laitteella, vaikka sulkisit Bragnanin.",
+      "waits": "Jotain saneltua ei ole vielä kirjoitettu muistiin.",
+      "retryInfo": "Lähettää tallenteen uudelleen siitä kohdasta, johon se pysähtyi.",
+      "leave": "Poista tallenne",
+      "leaveInfo": "Poistaa juuri sanomasi. Sitä ei voi palauttaa.",
+      "leaveWords": "Säilytä vain nämä sanat",
+      "leaveWordsInfo": "Lisää yllä olevat sanat viestiisi ja poistaa loput tallenteesta."
     },
     "more": "Malli, syvätutkimus, budjetti…",
     "model": "Valitse malli",
@@ -3805,6 +3817,7 @@
     "thinking": "Ajattelu",
     "research": "Syvä tutkimus",
     "check": "Tarkista ennen vastaamista",
+    "accept": "Hyväksy kaikki",
     "limits": "Budjetti ja aika",
     "noLimits": "Ei omia rajoja: instanssin rajat ovat voimassa.",
     "change": "Muuta",
@@ -3815,6 +3828,7 @@
     "keep": "Säilytä seuraaville",
     "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
     "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+    "keepAcceptHint": "Jokainen uusi keskustelu alkaa niin, että kaikki on hyväksytty: Bragnan toimii kysymättä sinulta ensin, kunnes muutat asetusta.",
     "keepNone": "Aloita ilman valintaa",
     "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
     "kept": "Säilytetty seuraaville pyynnöille"
@@ -10333,6 +10347,7 @@
     "conversation": "Jatka keskustelua",
     "conversationHint": "Kun vastaus on luettu, mikrofoni avautuu uudelleen ja sanomasi lähetetään. Älä sano mitään lopettaaksesi.",
     "privacy": "Tallenteita ei säilytetä: ne muunnetaan tekstiksi ja hylätään. Voit peruuttaa mikrofonin käyttöoikeuden milloin tahansa selaimesi sivuston asetuksissa.",
+    "privacyWaits": "Se, jota ei voitu muuttaa tekstiksi, odottaa tällä laitteella enintään viikon, kunnes yrität uudelleen tai poistat sen.",
     "try": "Tallenna ja kokeile",
     "sample": "Hei! Näin minä kuulostan, kun luen vastauksiani sinulle.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
     "manageModels": "Tämän palvelimen äänimallit",
-    "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi."
+    "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi.",
+    "systemFalters": "Tällä laitteella tämä palvelin kuuntelee selaimen sijaan: iOS 27:stä lähtien iPhonien ja iPadien sanelu lakkaa vastaamasta ensimmäisen kerran jälkeen."
   },
   "wake": {
     "title": "Herätä Bragnan äänellä",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "Tuonti toisesta avustajasta",
       "agent_import_archive_deleted": "Poisti tuonnin arkiston",
       "agent_import_undo": "Poisti tuonnin tuomat tiedot",
+      "agent_accept_all": "Muutti sitä, onko kaikki hyväksytty keskustelussa",
       "backups_make": "Pyysi varmuuskopiota omista tiedoistaan",
       "backups_delete": "Poisti varmuuskopion omista tiedoistaan",
       "backups_restore": "Palasi varmuuskopioon omista tiedoistaan",
@@ -15279,6 +15296,12 @@
         "about": "Ylläpitäjät avaavat tämän palvelimen päätteen kohdassa Ylläpito tietokoneella tai puhelimella korjatakseen jotain poistumatta Bragnanista. Joku sallii sen kerran itse palvelimella, minkä jälkeen jokainen pääte pyytää koodin käyttäjän todennussovelluksesta. Bragnanin avustajalla ei ole siihen koskaan pääsyä.",
         "value_on": "Päällä: palvelimen ylläpitäjät voivat avata yhden",
         "value_off": "Pois: kukaan ei voi avata yhtään"
+      },
+      "feature_accept_all": {
+        "name": "Hyväksy kaikki",
+        "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+        "value_on": "Päällä: jokainen voi ottaa sen käyttöön keskustelussa",
+        "value_off": "Pois: avustaja kysyy jokaisessa keskustelussa, kuten Autonomiassa on valittu"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "Vastauksessa: ”{quote}”",
     "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista.",
     "about": "Tämän Bragnan ymmärsi pyynnöstäsi. Se kirjoittaa luonnoksen, vertaa sitä jokaiseen kohtaan ja korjaa sen, mikä ei sovi. Näet sitten yhden vastauksen, joka on jo tarkistettu. Valitsit tämän valinnalla ”Tarkista ennen vastaamista”."
+  },
+  "acceptAll": {
+    "title": "Hyväksy kaikki",
+    "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
+    "chip": "Kaikki hyväksytty",
+    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy silti ennen kuin maksaa, poistaa holvisi merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+    "remove": "Kysy minulta uudelleen",
+    "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
+    "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
+    "still": "Kaikki on hyväksytty tässä keskustelussa, mutta tämä on yksi niistä harvoista asioista, joista Bragnan kysyy sinulta aina.",
+    "conversation": "Koko tässä keskustelussa",
+    "usual": "Jokainen uusi keskustelu alkaa sillä, myös chat-sovelluksissa ja sähköpostitse. Viestikenttä näyttää sen, ja voit poistaa sen käytöstä yhdessä keskustelussa.",
+    "usualCare": "Bragnan lähettää, muuttaa ja poistaa asioita kysymättä sinulta ensin. Se voi olla väärässä, ja se mitä se lukee voi johtaa sitä harhaan."
   },
   "dislike": {
     "label": "En pidä tästä vastauksesta",

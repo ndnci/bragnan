@@ -239,7 +239,19 @@
       "quiet": "Hələ heç nə anlaşılmadı. Mikrofona bir az yaxın danışın və ya yenidən başlayın.",
       "again": "Yenidən başla",
       "againInfo": "Mikrofonu bağlayır və bir daha açır. Artıq anlaşılanlar saxlanılır.",
-      "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin."
+      "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin.",
+      "device": "Bu cihazın diktəsi cavab vermir. Bu, iOS 27-dən bəri iPhone və iPad-lərin xətasıdır. Bragnanı tamamilə bağlayın və yenidən açın və ya klaviaturanın mikrofonundan istifadə edin. Administrator həmçinin İdarəetmə, Server bölməsində səs xidmətini quraşdıra bilər: Bragnan sonra özü dinləyir.",
+      "server": "Bragnan ilə diktə edin",
+      "serverInfo": "Səhifəni bağlayana qədər brauzerinizin əvəzinə bu server dinləyir. Dedikləriniz ondan çıxmır.",
+      "installInfo": "İdarəetmə, Server bölməsini açır. Səs xidməti ilə hər kəsin diktə etdiyi bu serverdə anlaşılır və iPhone-un xətası artıq əhəmiyyət kəsb etmir.",
+      "kept": "Dedikləriniz bu səhifədə saxlanılır: yenidən deməyə ehtiyac yoxdur.",
+      "keptDevice": "Dedikləriniz Bragnanı bağlasanız belə, bu cihazda saxlanılır.",
+      "waits": "Diktə etdiyiniz nəsə hələ yazılmayıb.",
+      "retryInfo": "Səs yazınızı dayandığı yerdən yenidən göndərir.",
+      "leave": "Yazını sil",
+      "leaveInfo": "İndicə dediklərinizi silir. Onu geri qaytarmaq mümkün deyil.",
+      "leaveWords": "Yalnız bu sözləri saxla",
+      "leaveWordsInfo": "Yuxarıdakı sözləri mesajınıza yerləşdirir və yazının qalan hissəsini silir."
     },
     "more": "Model, dərin araşdırma, büdcə…",
     "model": "Model seçin",
@@ -3805,6 +3817,7 @@
     "thinking": "Düşünmə",
     "research": "Dərin araşdırma",
     "check": "Cavab verməzdən əvvəl yoxlayın",
+    "accept": "Hər şeyi qəbul et",
     "limits": "Büdcə və vaxt",
     "noLimits": "Öz limitləri yoxdur: instansın limitləri tətbiq olunur.",
     "change": "Dəyişdir",
@@ -3815,6 +3828,7 @@
     "keep": "Növbəti sorğular üçün saxla",
     "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
     "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+    "keepAcceptHint": "Hər yeni söhbət hər şey qəbul edilmiş vəziyyətdə başlayır: siz dəyişənə qədər Bragnan sizdən soruşmadan hərəkət edir.",
     "keepNone": "Heç bir seçim olmadan başla",
     "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
     "kept": "Növbəti sorğular üçün saxlanıldı"
@@ -10333,6 +10347,7 @@
     "conversation": "Söhbəti davam etdir",
     "conversationHint": "Cavab oxunduqdan sonra mikrofon yenidən açılır və dedikləriniz göndərilir. Dayandırmaq üçün heç nə deməyin.",
     "privacy": "Yazılar saxlanılmır: mətnə çevrilir və atılır. İstənilən vaxt brauzerin sayt parametrlərində mikrofon girişini geri ala bilərsiniz.",
+    "privacyWaits": "Mətnə çevrilə bilməyən biri, siz yenidən cəhd edənə və ya onu silənə qədər, ən çox bir həftə bu cihazda gözləyir.",
     "try": "Yadda saxla və sına",
     "sample": "Salam! Cavablarımı sizə oxuyanda belə səslənəcəyəm.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
     "manageModels": "Bu serverin səs modelləri",
-    "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın."
+    "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın.",
+    "systemFalters": "Bu cihazda brauzerin əvəzinə bu server dinləyir: iOS 27-dən bəri iPhone və iPad-lərin diktəsi ilk dəfədən sonra cavab verməyi dayandırır."
   },
   "wake": {
     "title": "Bragnan-ı səslə oyat",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "Başqa bir köməkçidən idxal etdi",
       "agent_import_archive_deleted": "İdxalın arxivini sildi",
       "agent_import_undo": "Bir idxalın gətirdiklərini götürdü",
+      "agent_accept_all": "Söhbətdə hər şeyin qəbul edilib-edilməməsi dəyişdirildi",
       "backups_make": "Öz məlumatlarının ehtiyat nüsxəsini istədi",
       "backups_delete": "Öz məlumatlarının ehtiyat nüsxəsini sildi",
       "backups_restore": "Öz məlumatlarının ehtiyat nüsxəsinə qayıtdı",
@@ -15279,6 +15296,12 @@
         "about": "Administratorlar Bragnandan çıxmadan nəyisə təmir etmək üçün İdarəetmə bölməsində kompüterdən və ya telefondan bu serverin terminalını açırlar. Kimsə serverin özündə bir dəfə icazə verir, sonra hər terminal öz autentifikasiya tətbiqindən kod tələb edir. Bragnanın köməkçisinin ona heç vaxt çıxışı olmur.",
         "value_on": "Açıq: serverin administratorları birini aça bilər",
         "value_off": "Bağlı: heç kim aça bilməz"
+      },
+      "feature_accept_all": {
+        "name": "Hər şeyi qəbul et",
+        "about": "İnsanlar bir söhbətdə sualları dayandıra bilər: köməkçi bundan sonra onlardan soruşmadan hərəkət edir. Yenə də ödəniş etməzdən, seyfin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur.",
+        "value_on": "Açıq: hər kəs bunu bir söhbətdə aktivləşdirə bilər",
+        "value_off": "Bağlı: köməkçi Avtonomiyada seçildiyi kimi hər söhbətdə soruşur"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "Cavabda: “{quote}”",
     "unavailable": "Bu cavab verilməzdən əvvəl yoxlana bilmədi.",
     "about": "Bragnan sorğunuzu belə başa düşdü. O, qaralama yazır, onu hər bəndlə müqayisə edir və uyğun gəlməyən hissələri düzəldir. Sonra siz artıq yoxlanmış bir cavab görürsünüz. Siz bunu “Cavab verməzdən əvvəl yoxla” seçimini seçməklə etmisiniz."
+  },
+  "acceptAll": {
+    "title": "Hər şeyi qəbul et",
+    "hint": "Bu söhbətdə Bragnan hərəkət etməzdən əvvəl soruşmağı dayandırır və sizi gözləyən işlər dərhal davam edir.",
+    "chip": "Hər şey qəbul edildi",
+    "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən, seyfinizin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur.",
+    "remove": "Yenidən soruş",
+    "offAbout": "Növbəti hərəkətdən başlayaraq Bragnan bu söhbətdə hərəkət etməzdən əvvəl sizdən soruşacaq.",
+    "shared": "Bu söhbətdə başqaları da yazır: orada görülən işlər bir-bir qəbul edilir.",
+    "still": "Bu söhbətdə hər şey qəbul edilib, lakin bu, Bragnanın həmişə sizdən soruşduğu azsaylı şeylərdən biridir.",
+    "conversation": "Bütün bu söhbətdə",
+    "usual": "Hər yeni söhbət bununla başlayır, həm çat tətbiqlərində, həm də e-poçtla. Mesaj qutusu bunu göstərir və siz onu bir söhbət üçün götürə bilərsiniz.",
+    "usualCare": "Bragnan sizdən əvvəlcə soruşmadan şeylər göndərəcək, dəyişdirəcək və siləcək. Səhv edə bilər və oxuduqları onu yanlış yönləndirə bilər."
   },
   "dislike": {
     "label": "Bu cavabı bəyənmirəm",

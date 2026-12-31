@@ -54,6 +54,7 @@ export function VoiceFirst({ voice }: { voice: Voice }) {
   };
   return (
     <Sheet
+      scrolls
       open={voice.toRead !== null}
       title={t("voiceFirst.title")}
       close={tc("cancel")}

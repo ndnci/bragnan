@@ -239,7 +239,19 @@
       "quiet": "Inget har uppfattats än. Tala lite närmare mikrofonen eller börja om.",
       "again": "Börja om",
       "againInfo": "Stänger mikrofonen och öppnar den en gång till. Det som redan har uppfattats behålls.",
-      "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar."
+      "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar.",
+      "device": "Dikteringen på den här enheten svarar inte. Det är ett fel på iPhones och iPads sedan iOS 27. Stäng Bragnan helt och öppna den igen, eller använd tangentbordets mikrofon. En administratör kan också installera rösttjänsten under Administration, Server: Bragnan lyssnar då på egen hand.",
+      "server": "Diktera med Bragnan",
+      "serverInfo": "Den här servern lyssnar i stället för din webbläsare, tills du stänger sidan. Det du säger lämnar den inte.",
+      "installInfo": "Öppnar Administration, Server. Med rösttjänsten förstås det som alla dikterar på den här servern, och felet med iPhone spelar inte längre någon roll.",
+      "kept": "Det du sa sparas på den här sidan: du behöver inte säga det igen.",
+      "keptDevice": "Det du sa sparas på den här enheten, även om du stänger Bragnan.",
+      "waits": "Något som du dikterade har inte skrivits ned ännu.",
+      "retryInfo": "Skickar din inspelning igen, från där den avbröts.",
+      "leave": "Radera inspelningen",
+      "leaveInfo": "Raderar det du just sa. Det går inte att få tillbaka.",
+      "leaveWords": "Behåll bara dessa ord",
+      "leaveWordsInfo": "Lägger in orden ovan i ditt meddelande och raderar resten av inspelningen."
     },
     "more": "Modell, djup forskning, budget…",
     "model": "Välj en modell",
@@ -3805,6 +3817,7 @@
     "thinking": "Tänkande",
     "research": "Djupgående forskning",
     "check": "Kontrollera innan du svarar",
+    "accept": "Acceptera allt",
     "limits": "Budget och tid",
     "noLimits": "Inga egna: instansens gäller.",
     "change": "Ändra",
@@ -3815,6 +3828,7 @@
     "keep": "Behåll för de nästa",
     "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
     "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+    "keepAcceptHint": "Varje ny konversation börjar med att allt är accepterat: Bragnan agerar utan att fråga dig först, tills du ändrar det.",
     "keepNone": "Börja utan alternativ",
     "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
     "kept": "Behålls för de nästa förfrågningarna"
@@ -10333,6 +10347,7 @@
     "conversation": "Fortsätt konversationen",
     "conversationHint": "Efter att ett svar har lästs upp öppnas mikrofonen igen och det du säger skickas. Säg inget för att stoppa.",
     "privacy": "Inspelningar sparas inte: de omvandlas till text och kasseras. Du kan återkalla mikrofonåtkomst när som helst i din webbläsares webbplatsinställningar.",
+    "privacyWaits": "En inspelning som inte kunde omvandlas till text väntar på den här enheten, i högst en vecka, tills du försöker igen eller raderar den.",
     "try": "Spara och prova",
     "sample": "Hej! Så här kommer jag att låta när jag läser upp mina svar till dig.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Slå på Läs svar högt först.",
     "manageModels": "Röstmodeller på denna server",
-    "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha."
+    "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha.",
+    "systemFalters": "På den här enheten lyssnar den här servern i stället för webbläsaren: sedan iOS 27 slutar dikteringen på iPhones och iPads att svara efter första gången."
   },
   "wake": {
     "title": "Väck Bragnan med rösten",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "Importerade från en annan assistent",
       "agent_import_archive_deleted": "Raderade arkivet för en import",
       "agent_import_undo": "Tog bort det en import hade fört med sig",
+      "agent_accept_all": "Ändrade om allt är accepterat i en konversation",
       "backups_make": "Begärde en säkerhetskopia av sina egna data",
       "backups_delete": "Tog bort en säkerhetskopia av sina egna data",
       "backups_restore": "Gick tillbaka till en säkerhetskopia av sina egna data",
@@ -15279,6 +15296,12 @@
         "about": "Administratörer öppnar en terminal för denna server i Administration, på en dator eller telefon, för att reparera något utan att lämna Bragnan. Någon tillåter det en gång på själva servern, sedan ber varje terminal om en kod från sin autentiseringsapp. Bragnans assistent har aldrig åtkomst till den.",
         "value_on": "På: administratörer på servern får öppna en",
         "value_off": "Av: ingen kan öppna en"
+      },
+      "feature_accept_all": {
+        "name": "Acceptera allt",
+        "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+        "value_on": "På: varje person kan slå på det i en konversation",
+        "value_off": "Av: assistenten frågar i varje konversation, enligt valet i Autonomi"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "I svaret: ”{quote}”",
     "unavailable": "Detta svar kunde inte kontrolleras innan det gavs.",
     "about": "Det här är vad Bragnan förstod av din förfrågan. Den skriver ett utkast, jämför det med varje punkt och rättar det som inte stämmer. Sedan ser du ett svar som redan är kontrollerat. Du valde detta med ”Kontrollera innan du svarar”."
+  },
+  "acceptAll": {
+    "title": "Acceptera allt",
+    "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
+    "chip": "Allt accepterat",
+    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, raderar en post i ditt valv eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+    "remove": "Fråga mig igen",
+    "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
+    "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
+    "still": "Allt är accepterat i den här konversationen, men detta är en av de få saker Bragnan alltid frågar dig om.",
+    "conversation": "I hela den här konversationen",
+    "usual": "Varje ny konversation börjar med det, även i chattappar och via e-post. Meddelanderutan visar det, och du kan ta bort det för en konversation.",
+    "usualCare": "Bragnan kommer att skicka, ändra och radera saker utan att fråga dig först. Den kan ha fel, och det den läser kan vilseleda den."
   },
   "dislike": {
     "label": "Jag gillar inte detta svar",

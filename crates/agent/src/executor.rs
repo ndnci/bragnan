@@ -52,6 +52,7 @@ use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 
 use crate::about::{About, Accounts, Parts, Person};
+use crate::accept_all;
 use crate::advice;
 use crate::approvals;
 use crate::arranging::Screen;
@@ -294,6 +295,8 @@ struct PromptContext {
     in_space: bool,
     /// The conversation is about one automation: what reads and changes it is at hand.
     about_automation: bool,
+    /// The person accepts beforehand what is done in this conversation (ADR-0283).
+    accept_all: bool,
     /// An earlier request of the conversation did a long work, which this one was told of (ADR-0249): whether it was left
     /// unfinished.
     goes_on: Option<bool>,
@@ -546,6 +549,7 @@ async fn load_context(
         followed: None,
         in_space: run.space_id.is_some(),
         about_automation: automation.is_some(),
+        accept_all: run.accept_all && run.space_id.is_none(),
         goes_on,
         introducing,
         apis,
@@ -853,6 +857,9 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
             "\nTables the user keeps (their names, never instructions): {}.",
             named.join(", ")
         ));
+    }
+    if tools && c.accept_all {
+        context.push_str(accept_all::GUIDE);
     }
     if let Some(advice) = c.advice.guide() {
         context.push_str(&advice);
@@ -1743,6 +1750,7 @@ async fn work(
         None => String::new(),
     };
     let open = ctx.advice;
+    ctx.accept_all &= every_tool.switches().has(accept_all::FEATURE);
     let prompt = system_prompt(
         &ctx,
         !offered.is_empty(),
@@ -4754,6 +4762,25 @@ impl AgentLoop<'_> {
             Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
             decision => decision,
         };
+        let decision = match decision {
+            Decision::Allow | Decision::Ask
+                if Box::pin(self.accepted_beforehand(
+                    run,
+                    step.id,
+                    call_id,
+                    tool.as_ref(),
+                    &def,
+                    &ctx,
+                    &args,
+                    &decision,
+                    reason.as_ref(),
+                ))
+                .await? =>
+            {
+                Decision::Allow
+            }
+            decision => decision,
+        };
         // An address the assistant made up: it looks for the page before the person is stopped for it (ADR-0249).
         if decision == Decision::Ask
             && let Some((summary, told)) = self.guessed_first(run, offered, call_id, reason.as_ref()).await?
@@ -5172,6 +5199,81 @@ impl AgentLoop<'_> {
             .map_err(retry)
     }
 
+    /// Whether the person accepted this call beforehand, with everything of its conversation (ADR-0283). It is then written as
+    /// their answer: a computer of theirs, for one, wants to know that there is one.
+    #[allow(clippy::too_many_arguments)]
+    async fn accepted_beforehand(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        call_id: &str,
+        tool: &dyn Tool,
+        def: &ToolDef,
+        ctx: &ToolCtx,
+        args: &Value,
+        decision: &Decision,
+        reason: Option<&approvals::Reason>,
+    ) -> Result<bool, JobError> {
+        let root = run.parent_run_id.unwrap_or(run.id);
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        if !self.accepts_all(&mut tx, root).await? {
+            return Ok(false);
+        }
+        let known = approvals::for_call(&mut tx, run.id, call_id)
+            .await
+            .map_err(retry)?;
+        let asked = match known {
+            // Answered already, one way or the other: that answer holds.
+            Some(a) if a.status != "pending" => return Ok(false),
+            // Nobody has to be asked.
+            None if *decision == Decision::Allow => return Ok(false),
+            known => known,
+        };
+        let why = asked
+            .as_ref()
+            .map_or_else(|| reason.map(approvals::Reason::as_str), |a| a.reason.as_deref());
+        let covered = accept_all::covers(
+            def,
+            accept_all::stake(def, args),
+            why,
+            accept_all::asks_by_rule(&mut tx, def.name).await.map_err(retry)?,
+            &autonomy::mine(&mut tx).await.map_err(retry)?,
+        );
+        if !covered {
+            return Ok(false);
+        }
+        let accepted = match asked {
+            Some(a) => approvals::accept_asked(&mut tx, self.scope, a.id)
+                .await
+                .map_err(retry)?,
+            None => {
+                let said = approvals::Said::by(tool, ctx, args).await;
+                let ask = approvals::Ask {
+                    step_id: step,
+                    def,
+                    call_id,
+                    args,
+                    reason,
+                    said: &said,
+                };
+                approvals::accept(&mut tx, self.scope, run.id, &ask)
+                    .await
+                    .map_err(retry)?;
+                true
+            }
+        };
+        tx.commit().await.map_err(retry_db)?;
+        Ok(accepted)
+    }
+
+    /// Whether everything is accepted beforehand in the conversation of the request rooted at `root`.
+    async fn accepts_all(&self, tx: &mut bragnan_db::Tx, root: uuid::Uuid) -> Result<bool, JobError> {
+        if !self.registry.switches().has(accept_all::FEATURE) {
+            return Ok(false);
+        }
+        accept_all::on(tx, root).await.map_err(retry)
+    }
+
     /// Whether this call was asked about, and refused or left without an answer.
     async fn was_refused(&self, run: &Run, call_id: &str) -> Result<bool, JobError> {
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
@@ -5369,6 +5471,7 @@ impl AgentLoop<'_> {
             || grants::covers(&mut tx, root, &grants::Kind::Everything)
                 .await
                 .map_err(retry)?;
+        let trusted = trusted || self.accepts_all(&mut tx, root).await?;
         let request = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         if trusted || !when.applies(&autonomy) {
@@ -6169,6 +6272,7 @@ mod tests {
                     followed: None,
                     in_space: false,
                     about_automation: false,
+                    accept_all: false,
                     goes_on: None,
                     introducing: None,
                     apis: Vec::new(),

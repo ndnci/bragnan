@@ -239,7 +239,19 @@
       "quiet": "Nothing was understood yet. Speak a little closer to the microphone, or start again.",
       "again": "Start again",
       "againInfo": "Closes the microphone and opens it once more. What was already understood is kept.",
-      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
+      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings.",
+      "device": "The dictation of this device does not answer. It is a fault of iPhones and iPads since iOS 27. Close Bragnan completely and open it again, or use the microphone of the keyboard. An administrator can also install the voice service in Administration, Server: Bragnan then listens by itself.",
+      "server": "Dictate with Bragnan",
+      "serverInfo": "This server listens instead of your browser, until you close the page. What you say does not leave it.",
+      "installInfo": "Opens Administration, Server. With the voice service, what everyone dictates is understood on this server, and the fault of the iPhone does not matter any more.",
+      "kept": "What you said is kept on this page: nothing to say again.",
+      "keptDevice": "What you said is kept on this device, even if you close Bragnan.",
+      "waits": "Something you dictated is not written down yet.",
+      "retryInfo": "Sends your recording again, from where it stopped.",
+      "leave": "Delete the recording",
+      "leaveInfo": "Deletes what you just said. It cannot be brought back.",
+      "leaveWords": "Keep these words only",
+      "leaveWordsInfo": "Puts the words above in your message, and deletes the rest of the recording."
     },
     "more": "Model, deep research, budget…",
     "model": "Choose a model",
@@ -3805,6 +3817,7 @@
     "thinking": "Thinking",
     "research": "Deep research",
     "check": "Check before answering",
+    "accept": "Accept everything",
     "limits": "Budget and time",
     "noLimits": "None of their own: those of the instance apply.",
     "change": "Change",
@@ -3815,6 +3828,7 @@
     "keep": "Keep for the next ones",
     "keepHint": "Every new request starts with these options, until you change them.",
     "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+    "keepAcceptHint": "Every new conversation starts with everything accepted: Bragnan acts without asking you first, until you change it.",
     "keepNone": "Start with no option",
     "keepNoneHint": "The next requests are given nothing by default any more.",
     "kept": "Kept for the next requests"
@@ -10333,6 +10347,7 @@
     "conversation": "Keep the conversation going",
     "conversationHint": "After an answer is read, the microphone opens again and what you say is sent. Say nothing to stop.",
     "privacy": "Recordings are not kept: they are turned into text and dropped. You can take back microphone access at any time in your browser’s site settings.",
+    "privacyWaits": "One that could not be turned into text waits on this device, for a week at most, until you try again or delete it.",
     "try": "Save and try",
     "sample": "Hello! This is how I will sound when I read my answers to you.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Turn on Read answers aloud first.",
     "manageModels": "Voice models of this server",
-    "voicesNone": "This provider gives no list of its voices: type the name of the one you want."
+    "voicesNone": "This provider gives no list of its voices: type the name of the one you want.",
+    "systemFalters": "On this device, this server listens instead of the browser: since iOS 27, the dictation of iPhones and iPads stops answering after the first time."
   },
   "wake": {
     "title": "Wake Bragnan by voice",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "Imported from another assistant",
       "agent_import_archive_deleted": "Deleted the archive of an import",
       "agent_import_undo": "Took away what an import had brought",
+      "agent_accept_all": "Changed whether everything is accepted in a conversation",
       "backups_make": "Asked for a backup of their own data",
       "backups_delete": "Deleted a backup of their own data",
       "backups_restore": "Went back to a backup of their own data",
@@ -15279,6 +15296,12 @@
         "about": "Administrators open a terminal of this server in Administration, on a computer or a phone, to repair something without leaving Bragnan. Somebody allows it once on the server itself, then every terminal asks for a code from their authenticator app. Bragnan’s assistant never has access to it.",
         "value_on": "On: administrators of the server may open one",
         "value_off": "Off: nobody can open one"
+      },
+      "feature_accept_all": {
+        "name": "Accept everything",
+        "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
+        "value_on": "On: each person can turn it on in a conversation",
+        "value_off": "Off: the assistant asks in every conversation, as chosen in Autonomy"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "In the answer: “{quote}”",
     "unavailable": "This answer could not be checked before it was given.",
     "about": "This is what Bragnan understood of your request. It writes a draft, compares it with each point, and corrects what does not fit. You then see one answer, already checked. You chose this with “Check before answering”."
+  },
+  "acceptAll": {
+    "title": "Accept everything",
+    "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
+    "chip": "Everything accepted",
+    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+    "remove": "Ask me again",
+    "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
+    "shared": "Others write in this conversation: what is done there is accepted one by one.",
+    "still": "Everything is accepted in this conversation, but this is one of the few things Bragnan always asks you.",
+    "conversation": "In this whole conversation",
+    "usual": "Every new conversation starts with it, in chat apps and by email too. The message box shows it, and you can take it away for one conversation.",
+    "usualCare": "Bragnan will send, change and delete things without asking you first. It can be wrong, and what it reads can mislead it."
   },
   "dislike": {
     "label": "I do not like this answer",

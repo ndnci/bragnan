@@ -659,6 +659,10 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
         .route("/runs/{id}/urgent", axum::routing::put(routes::runs::set_urgent))
+        .route(
+            "/runs/{id}/accept-all",
+            axum::routing::put(routes::runs::set_accept_all),
+        )
         .route("/runs/{id}/retry", post(routes::runs::retry))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))
         .route(
@@ -845,8 +849,6 @@ pub fn router(state: AppState) -> Router {
                 .put(routes::voice::set_wake)
                 .delete(routes::voice::forget_wake),
         )
-        .route("/voice/speak", post(routes::voice::speak))
-        .route("/voice/interpret", post(routes::voice::interpret))
         .route("/voice/talk", get(routes::talks::get).put(routes::talks::set))
         .route("/voice/talks", post(routes::talks::begin))
         .route("/voice/talks/{ticket}", get(routes::talks::hold))
@@ -855,10 +857,6 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/voice/local/models/{id}",
             post(routes::voice::install).delete(routes::voice::remove),
-        )
-        .route(
-            "/voice/local/models/{id}/benchmark",
-            post(routes::voice::benchmark),
         )
         .route("/providers/catalog", get(routes::providers::catalog_list))
         .route("/providers/test", post(routes::providers::test))
@@ -1520,7 +1518,6 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
-        .route("/voice/transcribe", post(routes::voice::transcribe))
         // A file of a computer, in base64 (ADR-0144).
         .route("/computer/answers", post(routes::computers::answer))
         // Incoming mail for Relaynest (ADR-0074), as large as Relaynest accepts.
@@ -1596,6 +1593,23 @@ pub fn router(state: AppState) -> Router {
             Duration::from_secs(3600),
         ));
     let api = api.merge(uploads);
+
+    // What listens and speaks: a small server without a graphics card takes about as long as the person spoke.
+    let speech = Router::new()
+        .route("/voice/transcribe", post(routes::voice::transcribe))
+        .route("/voice/speak", post(routes::voice::speak))
+        .route("/voice/interpret", post(routes::voice::interpret))
+        .route(
+            "/voice/local/models/{id}/benchmark",
+            post(routes::voice::benchmark),
+        )
+        .layer(axum::extract::DefaultBodyLimit::max(LARGE_BODY_BYTES))
+        .layer(RequestBodyLimitLayer::new(LARGE_BODY_BYTES))
+        .layer(TimeoutLayer::with_status_code(
+            http::StatusCode::REQUEST_TIMEOUT,
+            routes::voice::ANSWERS_WITHIN,
+        ));
+    let api = api.merge(speech);
 
     // Avatars and workspace pictures: read whole (they are small), then re-encoded.
     let pictures = Router::new()

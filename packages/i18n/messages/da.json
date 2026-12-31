@@ -239,7 +239,19 @@
       "quiet": "Der blev ikke forstået noget endnu. Tal lidt tættere på mikrofonen, eller start igen.",
       "again": "Start igen",
       "againInfo": "Lukker mikrofonen og åbner den igen. Det, der allerede blev forstået, bevares.",
-      "failed": "Browserens talegenkendelse svarede ikke. Prøv igen, eller vælg en anden stemme i Indstillinger."
+      "failed": "Browserens talegenkendelse svarede ikke. Prøv igen, eller vælg en anden stemme i Indstillinger.",
+      "device": "Dikteringen på denne enhed svarer ikke. Det er en fejl på iPhones og iPads siden iOS 27. Luk Bragnan helt, og åbn den igen, eller brug tastaturets mikrofon. En administrator kan også installere taletjenesten i Administration, Server: Bragnan lytter så selv.",
+      "server": "Dikter med Bragnan",
+      "serverInfo": "Denne server lytter i stedet for din browser, indtil du lukker siden. Det, du siger, forlader den ikke.",
+      "installInfo": "Åbner Administration, Server. Med taletjenesten forstås det, som alle dikterer, på denne server, og fejlen på iPhone betyder ikke længere noget.",
+      "kept": "Det, du sagde, gemmes på denne side: du behøver ikke sige det igen.",
+      "keptDevice": "Det, du har sagt, gemmes på denne enhed, selvom du lukker Bragnan.",
+      "waits": "Noget, du har dikteret, er ikke skrevet ned endnu.",
+      "retryInfo": "Sender din optagelse igen fra det sted, hvor den stoppede.",
+      "leave": "Slet optagelsen",
+      "leaveInfo": "Sletter det, du lige har sagt. Det kan ikke gendannes.",
+      "leaveWords": "Behold kun disse ord",
+      "leaveWordsInfo": "Sætter ordene ovenfor ind i din besked og sletter resten af optagelsen."
     },
     "more": "Model, dybdegående research, budget…",
     "model": "Vælg en model",
@@ -3805,6 +3817,7 @@
     "thinking": "Tænkning",
     "research": "Dybdegående research",
     "check": "Tjek før svar",
+    "accept": "Accepter alt",
     "limits": "Budget og tid",
     "noLimits": "Ingen egne: instansens gælder.",
     "change": "Skift",
@@ -3815,6 +3828,7 @@
     "keep": "Behold til de næste",
     "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
     "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+    "keepAcceptHint": "Hver ny samtale starter med alt accepteret: Bragnan handler uden først at spørge dig, indtil du ændrer det.",
     "keepNone": "Start uden valgmuligheder",
     "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
     "kept": "Beholdt til de næste anmodninger"
@@ -10333,6 +10347,7 @@
     "conversation": "Fortsæt samtalen",
     "conversationHint": "Efter et svar er læst, åbnes mikrofonen igen, og hvad du siger, sendes. Sig intet for at stoppe.",
     "privacy": "Optagelser gemmes ikke: de omdannes til tekst og kasseres. Du kan tilbagekalde mikrofonadgang når som helst i din browsers webstedsindstillinger.",
+    "privacyWaits": "En optagelse, der ikke kunne omdannes til tekst, venter på denne enhed i højst en uge, indtil du prøver igen eller sletter den.",
     "try": "Gem og prøv",
     "sample": "Hej! Sådan vil jeg lyde, når jeg læser mine svar op for dig.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Slå Læs svar højt til først.",
     "manageModels": "Stemmemodeller på denne server",
-    "voicesNone": "Denne udbyder giver ingen liste over sine stemmer: skriv navnet på den, du ønsker."
+    "voicesNone": "Denne udbyder giver ingen liste over sine stemmer: skriv navnet på den, du ønsker.",
+    "systemFalters": "På denne enhed lytter denne server i stedet for browseren: siden iOS 27 holder dikteringen på iPhones og iPads op med at svare efter første gang."
   },
   "wake": {
     "title": "Væk Bragnan med stemmen",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "Importerede fra en anden assistent",
       "agent_import_archive_deleted": "Slettede arkivet for en import",
       "agent_import_undo": "Fjernede, hvad en import havde bragt",
+      "agent_accept_all": "Ændrede om alt er accepteret i en samtale",
       "backups_make": "Bad om en sikkerhedskopi af egne data",
       "backups_delete": "Slettede en sikkerhedskopi af egne data",
       "backups_restore": "Gik tilbage til en sikkerhedskopi af egne data",
@@ -15279,6 +15296,12 @@
         "about": "Administratorer åbner en terminal for denne server i Administration, på en computer eller en telefon, for at reparere noget uden at forlade Bragnan. Nogen tillader det én gang på selve serveren, og derefter beder hver terminal om en kode fra deres autentificeringsapp. Bragnans assistent har aldrig adgang til den.",
         "value_on": "Til: administratorer af serveren må åbne en",
         "value_off": "Fra: ingen kan åbne en"
+      },
+      "feature_accept_all": {
+        "name": "Accepter alt",
+        "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+        "value_on": "Til: hver person kan slå det til i en samtale",
+        "value_off": "Fra: assistenten spørger i hver samtale, som valgt i Autonomi"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "I svaret: “{quote}”",
     "unavailable": "Dette svar kunne ikke tjekkes, før det blev givet.",
     "about": "Dette er, hvad Bragnan forstod af din anmodning. Den skriver et udkast, sammenligner det med hvert punkt og retter det, der ikke passer. Du ser derefter ét svar, som allerede er tjekket. Du valgte dette med “Tjek før du svarer”."
+  },
+  "acceptAll": {
+    "title": "Accepter alt",
+    "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
+    "chip": "Alt accepteret",
+    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+    "remove": "Spørg mig igen",
+    "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
+    "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
+    "still": "Alt er accepteret i denne samtale, men dette er en af de få ting, Bragnan altid spørger dig om.",
+    "conversation": "I hele denne samtale",
+    "usual": "Hver ny samtale starter med det, også i chatapps og via e-mail. Meldingsboksen viser det, og du kan fjerne det for én samtale.",
+    "usualCare": "Bragnan vil sende, ændre og slette ting uden først at spørge dig. Den kan tage fejl, og det, den læser, kan vildlede den."
   },
   "dislike": {
     "label": "Jeg kan ikke lide dette svar",

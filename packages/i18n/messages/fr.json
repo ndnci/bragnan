@@ -239,7 +239,19 @@
       "quiet": "Rien n’a encore été compris. Parlez un peu plus près du microphone, ou recommencez.",
       "again": "Recommencer",
       "againInfo": "Ferme le microphone et l’ouvre à nouveau. Ce qui a déjà été compris est conservé.",
-      "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les réglages."
+      "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les réglages.",
+      "device": "La dictée de cet appareil ne répond pas. C’est un défaut de l’iPhone et de l’iPad depuis iOS 27. Fermez complètement Bragnan et rouvrez-le, ou utilisez le microphone du clavier. Un administrateur peut aussi installer le service vocal dans Administration, Serveur : Bragnan écoute alors tout seul.",
+      "server": "Dicter avec Bragnan",
+      "serverInfo": "Ce serveur écoute à la place de votre navigateur, jusqu’à ce que vous fermiez la page. Ce que vous dites ne le quitte pas.",
+      "installInfo": "Ouvre Administration, Serveur. Avec le service vocal, ce que chacun dicte est compris sur ce serveur, et le défaut de l’iPhone ne compte plus.",
+      "kept": "Ce que vous avez dit est conservé sur cette page : inutile de le répéter.",
+      "keptDevice": "Ce que vous avez dit est conservé sur cet appareil, même si vous fermez Bragnan.",
+      "waits": "Quelque chose que vous avez dicté n’est pas encore transcrit.",
+      "retryInfo": "Renvoie votre enregistrement, à partir de l’endroit où il s’est arrêté.",
+      "leave": "Supprimer l’enregistrement",
+      "leaveInfo": "Cela supprime ce que vous venez de dire. Il est impossible de le récupérer.",
+      "leaveWords": "Conserver uniquement ces mots",
+      "leaveWordsInfo": "Cela insère les mots ci-dessus dans votre message et supprime le reste de l’enregistrement."
     },
     "more": "Modèle, recherche approfondie, budget…",
     "model": "Choisir un modèle",
@@ -3805,6 +3817,7 @@
     "thinking": "Réflexion",
     "research": "Recherche approfondie",
     "check": "Vérifier avant de répondre",
+    "accept": "Tout accepter",
     "limits": "Budget et temps",
     "noLimits": "Aucune propre : celles de l’instance s’appliquent.",
     "change": "Modifier",
@@ -3815,6 +3828,7 @@
     "keep": "Conserver pour les prochaines",
     "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
     "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+    "keepAcceptHint": "Dans chaque nouvelle conversation, tout est accepté : Bragnan agit sans vous demander avant, jusqu’à ce que vous le changiez.",
     "keepNone": "Commencer sans option",
     "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
     "kept": "Conservé pour les prochaines demandes"
@@ -10333,6 +10347,7 @@
     "conversation": "Poursuivre la conversation",
     "conversationHint": "Après la lecture d’une réponse, le micro se rouvre et ce que vous dites est envoyé. Ne dites rien pour arrêter.",
     "privacy": "Les enregistrements ne sont pas conservés : ils sont transcrits puis effacés. Vous pouvez retirer l’accès au micro à tout moment dans les réglages du site de votre navigateur.",
+    "privacyWaits": "Un enregistrement qui n’a pas pu être converti en texte attend sur cet appareil, pendant une semaine au maximum, jusqu’à ce que vous réessayiez ou le supprimiez.",
     "try": "Enregistrer et essayer",
     "sample": "Bonjour ! Voici ma voix quand je vous lis mes réponses.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute.",
     "manageModels": "Modèles vocaux de ce serveur",
-    "voicesNone": "Ce fournisseur ne donne pas de liste de ses voix : tapez le nom de celle que vous voulez."
+    "voicesNone": "Ce fournisseur ne donne pas de liste de ses voix : tapez le nom de celle que vous voulez.",
+    "systemFalters": "Sur cet appareil, ce serveur écoute à la place du navigateur : depuis iOS 27, la dictée de l’iPhone et de l’iPad cesse de répondre après la première fois."
   },
   "wake": {
     "title": "Réveiller Bragnan par la voix",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "A importé depuis un autre assistant",
       "agent_import_archive_deleted": "A supprimé l’archive d’un import",
       "agent_import_undo": "A annulé ce qu’une importation avait apporté",
+      "agent_accept_all": "A changé si tout est accepté dans une conversation",
       "backups_make": "A demandé une sauvegarde de ses propres données",
       "backups_delete": "A supprimé une sauvegarde de ses propres données",
       "backups_restore": "Est revenu à une sauvegarde de ses propres données",
@@ -15279,6 +15296,12 @@
         "about": "Les administrateurs ouvrent un terminal de ce serveur dans Administration, sur un ordinateur ou un téléphone, pour réparer quelque chose sans quitter Bragnan. Quelqu’un l’autorise une fois sur le serveur lui-même, puis chaque terminal demande un code issu de l’app d’authentification de l’utilisateur. L’assistant de Bragnan n’y a jamais accès.",
         "value_on": "Activé : les administrateurs du serveur peuvent en ouvrir un",
         "value_off": "Désactivé : personne ne peut en ouvrir un"
+      },
+      "feature_accept_all": {
+        "name": "Tout accepter",
+        "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+        "value_on": "Activé : chacun peut l’activer dans une conversation",
+        "value_off": "Désactivé : l’assistant demande dans chaque conversation, comme choisi dans Autonomie"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "Dans la réponse : « {quote} »",
     "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée.",
     "about": "Voici ce que Bragnan a compris de votre demande. Il écrit un brouillon, le compare à chaque point et corrige ce qui ne va pas. Vous voyez ensuite une seule réponse, déjà vérifiée. Vous l’avez choisi avec « Vérifier avant de répondre »."
+  },
+  "acceptAll": {
+    "title": "Tout accepter",
+    "hint": "Dans cette conversation, Bragnan ne demande plus avant d’agir, et ce qui vous attend continue aussitôt.",
+    "chip": "Tout est accepté",
+    "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander avant. Il demande encore avant de payer, de supprimer une entrée de votre coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+    "remove": "Me redemander",
+    "offAbout": "Dès la prochaine action, Bragnan vous demande avant d’agir dans cette conversation.",
+    "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",
+    "still": "Tout est accepté dans cette conversation, mais ceci fait partie des rares choses que Bragnan vous demande toujours.",
+    "conversation": "Dans toute cette conversation",
+    "usual": "Chaque nouvelle conversation commence ainsi, dans les apps de chat et par e-mail aussi. La zone de message l’affiche, et vous pouvez le retirer pour une conversation.",
+    "usualCare": "Bragnan enverra, modifiera et supprimera des choses sans vous demander avant. Il peut se tromper, et ce qu’il lit peut l’induire en erreur."
   },
   "dislike": {
     "label": "Je n’aime pas cette réponse",

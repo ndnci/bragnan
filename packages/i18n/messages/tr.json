@@ -239,7 +239,19 @@
       "quiet": "Henüz hiçbir şey anlaşılmadı. Mikrofona biraz daha yakın konuşun veya yeniden başlatın.",
       "again": "Yeniden başlat",
       "againInfo": "Mikrofonu kapatır ve bir kez daha açar. Daha önce anlaşılanlar korunur.",
-      "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin."
+      "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin.",
+      "device": "Bu cihazın dikte özelliği yanıt vermiyor. Bu, iOS 27'den beri iPhone ve iPad'lerde görülen bir hatadır. Bragnan'ı tamamen kapatıp yeniden açın veya klavyenin mikrofonunu kullanın. Bir yönetici ayrıca Yönetim, Sunucu bölümünden ses hizmetini kurabilir; böylece Bragnan kendi başına dinler.",
+      "server": "Bragnan ile dikte edin",
+      "serverInfo": "Sayfayı kapatana kadar tarayıcınız yerine bu sunucu dinler. Söyledikleriniz sunucudan dışarı çıkmaz.",
+      "installInfo": "Yönetim, Sunucu bölümünü açar. Ses hizmetiyle herkesin dikte ettikleri bu sunucuda anlaşılır ve iPhone hatası artık önemli olmaz.",
+      "kept": "Söyledikleriniz bu sayfada saklanır: tekrar söylemenize gerek yok.",
+      "keptDevice": "Söyledikleriniz, Bragnan'ı kapatsanız bile bu cihazda saklanır.",
+      "waits": "Dikte ettiğiniz bir şey henüz yazıya dökülmedi.",
+      "retryInfo": "Kaydınızı kaldığı yerden yeniden gönderir.",
+      "leave": "Kaydı sil",
+      "leaveInfo": "Az önce söylediklerinizi siler. Geri getirilemez.",
+      "leaveWords": "Yalnızca bu kelimeleri tut",
+      "leaveWordsInfo": "Yukarıdaki kelimeleri mesajınıza koyar ve kaydın geri kalanını siler."
     },
     "more": "Model, derin araştırma, bütçe…",
     "model": "Bir model seçin",
@@ -3805,6 +3817,7 @@
     "thinking": "Düşünme",
     "research": "Derin araştırma",
     "check": "Yanıtlamadan önce kontrol edin",
+    "accept": "Her şeyi kabul edin",
     "limits": "Bütçe ve süre",
     "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
     "change": "Değiştir",
@@ -3815,6 +3828,7 @@
     "keep": "Sonrakiler için sakla",
     "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
     "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+    "keepAcceptHint": "Her yeni konuşma her şey kabul edilmiş olarak başlar: Siz değiştirene kadar Bragnan size sormadan hareket eder.",
     "keepNone": "Seçeneksiz başla",
     "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
     "kept": "Sonraki istekler için saklandı"
@@ -10333,6 +10347,7 @@
     "conversation": "Sohbete devam et",
     "conversationHint": "Bir yanıt okunduktan sonra mikrofon tekrar açılır ve söyledikleriniz gönderilir. Durdurmak için hiçbir şey söylemeyin.",
     "privacy": "Kayıtlar saklanmaz: metne dönüştürülür ve atılır. Mikrofon erişimini istediğiniz zaman tarayıcınızın site ayarlarından geri alabilirsiniz.",
+    "privacyWaits": "Metne dönüştürülemeyen bir kayıt, tekrar denemenize veya silmenize kadar en fazla bir hafta boyunca bu cihazda bekler.",
     "try": "Kaydet ve dene",
     "sample": "Merhaba! Yanıtlarımı size okuduğumda sesim böyle olacak.",
     "local": {
@@ -10382,7 +10397,8 @@
     },
     "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
     "manageModels": "Bu sunucunun ses modelleri",
-    "voicesNone": "Bu sağlayıcı seslerinin listesini vermiyor: istediğiniz sesin adını yazın."
+    "voicesNone": "Bu sağlayıcı seslerinin listesini vermiyor: istediğiniz sesin adını yazın.",
+    "systemFalters": "Bu cihazda tarayıcı yerine bu sunucu dinler: iOS 27'den beri iPhone ve iPad'lerin dikte özelliği ilk seferden sonra yanıt vermeyi bırakır."
   },
   "wake": {
     "title": "Bragnan'ı sesle uyandır",
@@ -12361,6 +12377,7 @@
       "agent_import_run": "Başka bir asistandan içe aktardı",
       "agent_import_archive_deleted": "Bir içe aktarmanın arşivini sildi",
       "agent_import_undo": "Bir içe aktarmanın getirdiklerini geri aldı",
+      "agent_accept_all": "Bir konuşmada her şeyin kabul edilip edilmediği değiştirildi",
       "backups_make": "Kendi verilerinin yedeğini istedi",
       "backups_delete": "Kendi verilerinin bir yedeğini sildi",
       "backups_restore": "Kendi verilerinin bir yedeğine geri döndü",
@@ -15279,6 +15296,12 @@
         "about": "Yöneticiler, Bragnan'dan ayrılmadan bir şeyi onarmak için Yönetim'de bir bilgisayarda veya telefonda bu sunucunun terminalini açar. Biri sunucunun kendisinde bir kez izin verir, ardından her terminal kimlik doğrulama uygulamasından bir kod ister. Bragnan'ın asistanı buna asla erişemez.",
         "value_on": "Açık: sunucu yöneticileri bir tane açabilir",
         "value_off": "Kapalı: kimse bir tane açamaz"
+      },
+      "feature_accept_all": {
+        "name": "Her şeyi kabul edin",
+        "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+        "value_on": "Açık: her kişi bunu bir konuşmada açabilir",
+        "value_off": "Kapalı: asistan Özerklik'te seçildiği gibi her konuşmada sorar"
       }
     },
     "amounts": {
@@ -17441,6 +17464,19 @@
     "quote": "Yanıtta: “{quote}”",
     "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi.",
     "about": "Bragnan isteğinizi şöyle anladı. Bir taslak yazar, her maddeyle karşılaştırır ve uymayan kısımları düzeltir. Ardından zaten kontrol edilmiş tek bir yanıt görürsünüz. Bunu “Yanıtlamadan önce kontrol et” seçeneğiyle siz seçtiniz."
+  },
+  "acceptAll": {
+    "title": "Her şeyi kabul edin",
+    "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
+    "chip": "Her şey kabul edildi",
+    "about": "Bu konuşmada Bragnan size sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+    "remove": "Bana tekrar sor",
+    "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
+    "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
+    "still": "Bu konuşmada her şey kabul edildi, ancak bu, Bragnan'ın her zaman size sorduğu az sayıdaki şeyden biridir.",
+    "conversation": "Bu konuşmanın tamamında",
+    "usual": "Her yeni konuşma bununla başlar, sohbet uygulamalarında ve e-postayla da. Mesaj kutusu bunu gösterir ve tek bir konuşma için kaldırabilirsiniz.",
+    "usualCare": "Bragnan size sormadan bir şeyler gönderecek, değiştirecek ve silecek. Yanılabilir ve okudukları onu yanıltabilir."
   },
   "dislike": {
     "label": "Bu yanıtı beğenmiyorum",

@@ -13,10 +13,11 @@ export function useUsual(): [RequestOptions, ReturnType<typeof useSavePreference
   const kept = useMe().data?.user.preferences;
   const research = useCan("deep_research");
   const check = useOffered("self_check");
+  const acceptAll = useOffered("accept_all");
   const thinking = useModelChoice(choicePlace(useCurrentWorkspace())).data?.thinking?.allowed !== false;
   const usual = useMemo(
-    () => usualOptions(kept, { thinking, research, check }),
-    [kept, thinking, research, check],
+    () => usualOptions(kept, { thinking, research, check, acceptAll }),
+    [kept, thinking, research, check, acceptAll],
   );
   return [usual, useSavePreferences()];
 }

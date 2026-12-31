@@ -71,6 +71,7 @@ import { ServerScreen } from "@/ui/ServerScreen";
 
 import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
+import { useAccepting } from "@/accepting";
 import { Composer, type OtherWay } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { HabitProposalCard, useHabits } from "@/ui/HabitProposals";
@@ -83,6 +84,7 @@ import {
   uploadAll,
   type Edited,
   type Message,
+  useFeature,
   useUsual,
   useWritten,
 } from "@/ui/composer/message";
@@ -124,6 +126,8 @@ interface Turn {
   view: RunView;
   /** Those of a topic may come from several conversations. */
   conversation: string;
+  /** What is done in it was accepted beforehand when it was sent from here (ADR-0283). */
+  acceptAll?: boolean;
   /** It was over before it was opened, and what it did is still on its way. */
   loading?: boolean;
   /** The request of each version of its message, when it was asked in several wordings (ADR-0199). */
@@ -194,6 +198,7 @@ export default function Chat() {
   const [earlier, setEarlier] = useState<"none" | "more" | "reading" | "failed">("none");
   const usual = useUsual();
   const [message, setMessage] = useWritten(usual);
+  const mayAccept = useFeature("accept_all");
   const [pane, setPane] = useState<Pane | null>(null);
   const [uploading, setUploading] = useState<number | null>(null);
   const [conversation, setConversation] = useState<string | null>(null);
@@ -455,7 +460,12 @@ export default function Chat() {
       const attachments = await uploadAll(session, m.draft, setUploading);
       const { run } = await unwrap(
         api.POST("/api/v1/runs", {
-          body: { ...bodyOf(m, attachments), edits: id, as_sent: true },
+          body: {
+            ...bodyOf(m, attachments),
+            accept_all: mayAccept ? m.options.acceptAll : undefined,
+            edits: id,
+            as_sent: true,
+          },
         }),
       );
       const instead: Turn = {
@@ -569,6 +579,9 @@ export default function Chat() {
   };
   const pages = usePages(paged && turns.length > 0, goTo);
   const busy = !!last && !isTerminal(last.view.phase);
+  const accepting = useAccepting(
+    last ? { id: last.runId, said: last.view.acceptAll, sent: last.acceptAll } : null,
+  );
   /** It waits for the person: what they write answers it, and what waits is not done (ADR-0241). */
   const awaited = busy && !!waitsFor;
 
@@ -631,6 +644,8 @@ export default function Chat() {
             conversation_id: alone ? undefined : (conversation ?? undefined),
             near_context_id: alone ? undefined : held?.id,
             private: (alone ? alone.how : secret) ?? undefined,
+            // A new conversation starts as the message box showed; one that goes on is as it was left.
+            accept_all: mayAccept && (alone || !conversation) ? m.options.acceptAll : undefined,
             introduction: introduction || undefined,
           },
         }),
@@ -645,6 +660,7 @@ export default function Chat() {
         files,
         view: emptyRun,
         conversation: created.run.conversation_id,
+        acceptAll: created.run.accept_all === true,
       };
       setPage(null);
       setTurns((ts) => (threaded || paged ? [...ts, turn] : [...ts, turn].slice(-30)));
@@ -1115,6 +1131,8 @@ export default function Chat() {
                     >
                       <ApprovalCard
                         asked={asked}
+                        accepting={turn === last ? accepting : null}
+                        waits={turn.view.phase === "waiting_user"}
                         onWords={turn === last ? () => input.current?.focus() : undefined}
                       />
                     </View>
@@ -1229,6 +1247,7 @@ export default function Chat() {
             voice={voice}
             onTalk={talk}
             onOpen={(r) => void openCard(r)}
+            accepting={accepting}
           />
         </View>
       </AboveKeyboard>
