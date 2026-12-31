@@ -91,6 +91,7 @@ export function TerminalFiles({ id, onThere }: { id: string; onThere: (path: str
       ))}
       {problem && <Notice tone="danger">{problem}</Notice>}
       <Sheet
+        scrolls
         open={open}
         title={t("send")}
         close={tp("close")}
