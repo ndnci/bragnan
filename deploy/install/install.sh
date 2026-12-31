@@ -3172,7 +3172,7 @@ wait_healthy() { # seconds [service...]
     if [ -n "$ids" ]; then
       # shellcheck disable=SC2086
       states="$(states_of $ids)"
-      bad="$(awk '$2 == "exited" || $2 == "dead" || $3 == "unhealthy" { print substr($1, 2) }' <<<"$states")"
+      bad="$(awk '$2 == "exited" || $2 == "dead" || $3 == "unhealthy" { sub(/^\//, "", $1); print $1 }' <<<"$states")"
       if [ -n "$bad" ] && [ "$SECONDS" -gt $((deadline - 240)) ]; then
         warn "not starting: $bad"
         return 1

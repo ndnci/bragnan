@@ -10,7 +10,8 @@
 # ENGINE=podman does all of it on Podman (ADR-0261), as root: the images are then those of Podman
 # (docker save bragnan-server:dev | sudo podman load).
 # ENGINE=none does it without containers (ADR-0262), as root on a machine with systemd: FOLDER is then the file
-# made by scripts/native-archive.sh, and no image is needed.
+# made by scripts/native-archive.sh. Where Podman is installed, the code sandbox runs in it: root's Podman needs the
+# image of the server then.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 under_guard -- "$@"
@@ -363,10 +364,15 @@ check "and it is for the manager alone" test "$(stat -c %a "$dir/manager/termina
 terminal="$(ask_terminal "$(code "$key")" | field id)"
 check "a code opens one" test -n "$terminal"
 check "that nobody else can use" bash -c "! manager_api -H 'x-bragnan-session: another' /v1/terminal/$terminal >/dev/null 2>&1"
+# Looked at before anything is typed: a shell that has ended is gone, with what it said.
+manager_api --max-time 60 -H "x-bragnan-session: test" "/v1/terminal/$terminal" >"$tmp/terminal.said" &
+looks=$!
+sleep 1
 manager_api -X POST -H "x-bragnan-session: test" --data-binary "echo \"it is \$(hostname) \$(id -un) at \$PWD\"; exit
 " "/v1/terminal/$terminal/typed"
-shown="$(manager_api --max-time 60 -H "x-bragnan-session: test" "/v1/terminal/$terminal" | python3 -c 'import base64, sys
-print(b"".join(base64.b64decode(l[6:]) for l in sys.stdin if l.startswith("data: ") and l.strip() not in ("data: left",)).decode(errors="replace"))')" || true
+wait "$looks" || true
+shown="$(python3 -c 'import base64, sys
+print(b"".join(base64.b64decode(l[6:]) for l in sys.stdin if l.startswith("data: ") and l.strip() not in ("data: left",)).decode(errors="replace"))' <"$tmp/terminal.said")"
 check "it is a shell of this machine, as the owner of the folder" grep -q "it is $(hostname) $(stat -c %U "$dir") at" <<<"$shown"
 check "its log is on the machine" grep -q " opened test" "$dir/manager/terminal.log"
 "$dir/install.sh" terminal off --yes >"$log" 2>&1
@@ -480,6 +486,34 @@ check "the changed file is replaced, the previous one kept" bash -c "grep -q 'ch
 check "a backup was taken" test "$(find "$dir/backups" -name "*.sha256" | wc -l)" -gt "$count_before"
 check "the web app answers after the update" curl -fsS -o /dev/null "$url/login"
 check "an update follows --count and --no-count too" grep -qx "BRAGNAN_INSTALL_COUNT=on" "$dir/.env"
+
+if without_containers; then
+  step "another version, then back to the one that made a backup"
+  # The same programs under two names: what is tested is which folder is there, and which one runs.
+  # The sandbox runs in Podman where it is there, from the image of its version; an update removes the others.
+  image="$(have podman && podman image inspect --format '{{.Id}}' "$SERVER_IMAGE:$TAG" 2>/dev/null || true)"
+  image_of() { [ -z "$image" ] || podman tag "$image" "$SERVER_IMAGE:$1"; }
+  image_of 99.0.1
+  release=(--bundle "$tmp/release/bragnan-deploy-$TAG.tar.gz" --folder "$FOLDER" --pull missing --yes)
+  "$dir/install.sh" update "${release[@]}" --version 99.0.1 >"$log" 2>&1
+  sed -i 's/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=/' "$dir/.env"
+  "$dir/install.sh" backup >"$log" 2>&1
+  first="$(find "$dir/backups" -name "bragnan-*.tar" | sort | tail -n 1)"
+  image_of 99.0.2
+  "$dir/install.sh" update "${release[@]}" --version 99.0.2 --no-backup >"$log" 2>&1
+  check "the folder of the version before is removed" test "$(ls "$dir/versions")" = 99.0.2
+  psql "UPDATE users SET display_name = 'Of the later version'"
+  check "without its folder nothing starts to change" bash -c \
+    "! '$dir/install.sh' restore '$first' --with-version ${release[*]:0:2} --folder '$tmp/nowhere.tar.gz' --yes >'$log' 2>&1"
+  check "the later version still runs" test "$(psql "SELECT display_name FROM users")" = "Of the later version"
+  image_of 99.0.1
+  "$dir/install.sh" restore "$first" --with-version "${release[@]}" >"$log" 2>&1
+  check "it says which version runs again" grep -q "runs 99.0.1 again" "$log"
+  check "its folder is there, alone" test "$(ls "$dir/versions")" = 99.0.1
+  check "the data is the backup's" test "$(psql "SELECT display_name FROM users")" = Ada
+  check "the web app answers" curl -fsS -o /dev/null "$url/login"
+  sed -i "s/^BACKUP_AGE_RECIPIENT=.*/BACKUP_AGE_RECIPIENT=$recipient/" "$dir/.env"
+fi
 
 step "status"
 "$dir/install.sh" status >"$log" 2>&1 || true
