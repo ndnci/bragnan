@@ -94,7 +94,8 @@ test("the eye of a menu row goes with the mouse, also after it was pressed", asy
   await expect(orb).toBeAttached();
   await page.locator('[data-guide="avatar"]').click();
   const row = page.locator("[data-menu-row]").first();
-  const eye = row.locator('[data-tour="skip"]');
+  // The first rows are the spaces: the one that is open has an eye too.
+  const eye = row.getByRole("menuitemcheckbox");
   await row.hover();
   await expect(eye).toHaveCSS("opacity", "1");
   await eye.click();

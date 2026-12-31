@@ -73,6 +73,12 @@ describe("the shared space of the demo", () => {
     ]);
   });
 
+  it("has no document to look into yet", async () => {
+    const { api } = demo();
+    const base = await said<object>(api, "GET", `/workspaces/${await house(api)}/knowledge`);
+    expect(base).toEqual({ access: "manage", documents: [] });
+  });
+
   it("answers a visitor there, and not in the cards of their own requests", async () => {
     const { api, clock } = demo();
     const space = await house(api);

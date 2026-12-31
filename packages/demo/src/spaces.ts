@@ -97,6 +97,7 @@ export class DemoSpaces {
       `${at}/model-choice`,
       this.state.make("WorkspaceModelChoiceDto", { can_manage: true, choice: { mode: "all", models: [] } }),
     );
+    this.state.put(`${at}/knowledge`, this.state.make("KnowledgeBase", { access: "manage", documents: [] }));
     this.begin("The roof", ROOF, { unread: true, told: true });
     this.begin("The garden in August", GARDEN);
     const answers = this.begin(MENU, MEALS, { automatic: true, told: true });
