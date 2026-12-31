@@ -141,7 +141,16 @@
     "ask": "To ask",
     "question": "Do the gutters come with the roof? And who takes the old tiles away?",
     "glance": "At a glance",
-    "trains": "Trains to Lisbon"
+    "trains": "Trains to Lisbon",
+    "party": "Garden party",
+    "guests": "Guests",
+    "perGuest": "Price per guest",
+    "partyTotal": "Total",
+    "partyDay": "Party day",
+    "town": "Town",
+    "theParty": "The party",
+    "order": "To order",
+    "toOrder": "- Chairs for **{guests}**\n- Bread, salads and drinks: {total} at most\n- Ask the neighbours before {party_day}"
   },
   "life": {
     "gardenVisit": "Garden plan with Leo",

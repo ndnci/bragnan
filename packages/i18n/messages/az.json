@@ -2286,7 +2286,11 @@
       "of_a_space": "Bu səhifə bütöv bir məkanla paylaşılır: oradakı hər kəsin siyahısında qalır.",
       "with_password": "Şifrəsi olan səhifəni axtarış sistemləri siyahıya ala bilməz.",
       "domain_taken": "Bu domen ünvanında artıq başqa səhifə var.",
-      "for_pages": "Bu domen bir səhifə üçün saxlanılır: əvvəlcə onu dayandırın."
+      "for_pages": "Bu domen bir səhifə üçün saxlanılır: əvvəlcə onu dayandırın.",
+      "value_circle": "Bu düstur özünə ehtiyac duyur, birbaşa və ya digər məlumatlar vasitəsilə.",
+      "value_unknown": "Bu düstur mövcud olmayan məlumatın adını çəkir.",
+      "value_computed": "Bu hesablanır: onu yazmaq olmaz.",
+      "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -13521,6 +13525,7 @@
       "list_data_copies": "Məlumat köçürmələrinə bax",
       "list_pages": "Səhifələrə baxın",
       "change_page": "Səhifə yaradın və ya dəyişin",
+      "change_page_data": "Səhifələrin məlumatlarını yaradın və ya dəyişin",
       "find_things": "Nəyisə ünvanına və ya adına görə tapın",
       "delete_things": "Şeyləri silin",
       "addresses_remove": "Ünvanı çıxarın"
@@ -13707,6 +13712,7 @@
       "list_data_copies": "Qoşulmuş xidmətlərinizdən köçürmələrin harada olduğunu və birinin niyə ilişdiyini oxuyur.",
       "list_pages": "Səhifələrinizin siyahısını və onlardan birinin nə saxladığını oxuyur.",
       "change_page": "Sizin üçün səhifə yaradır və ya səhifədə olanları əlavə edir, dəyişir və silir.",
+      "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı bir rəqəmi, tarixi və ya yeri dəyişir.",
       "find_things": "Yapışdırdığınız Bragnan ünvanının arxasında nə olduğunu deyir və ya adına görə nəyə sahib olduğunuzu tapır.",
       "delete_things": "Silməyi xahiş etdiyiniz şeyləri silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər, səhifələr, bacarıqlar, fayllar…",
       "addresses_remove": "Ləqəblərinizdən birini və ya müvəqqəti ünvanlarınızı çıxarır."
@@ -13893,6 +13899,7 @@
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
       "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
+      "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayını, tarixi, şəhəri və ya cədvəldən hesablanan cəmi, siz sorğu verdikdə yaradır, dəyişir və ya silir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə buna uyğun dəyişir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Sildiyi məlumat birdəfəlik itir. Kiminsə sizinlə paylaşdığı səhifədə, yalnız həmin səhifəni dəyişməyə icazəniz olduqda, məlumatın dəyərini dəyişir.",
       "find_things": "Bragnan-da nəyinsə ünvanını yapışdırın və ya adını verin: seyf elementi, fayl, tapşırıq, cədvəl, səhifə, avtomatlaşdırma, bacarıq, tətbiq. Bragnan onun nə cür şey olduğunu, adını, statusu və ya ölçüsü kimi bir neçə faktı və ondan nəyin istifadə etdiyini oxuyur. Seyf elementinin şifrəsini və ya açarını heç vaxt oxumur və yalnız özünüz aça biləcəyiniz şeyləri görür. Heç nəyi dəyişmir.",
       "delete_things": "Xahiş etdiyiniz şeyləri, birini və ya bir neçəsini eyni vaxtda həmişəlik silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər və ya onların sütunları, səhifələr, insanlar, bacarıqlar, paketlər və tətbiqlər. Fayllar və qovluqlar zibil qutusuna gedir, oradan onları geri qaytara bilərsiniz. Əvvəlcə hər şeyin adını və ondan nəyin istifadə etdiyini görürsünüz və hər dəfə cavab verirsiniz; seyf elementi üçün heç bir parametr sizin əvəzinizə cavab vermir. Onlardan biri silinə bilmirsə, heç biri silinmir. Tətbiqin saxladığı şeylər qalır, yenidən quraşdırsanız da. Şifrə menecerindən gələn və ya kimsənin sizinlə paylaşdığı element heç vaxt silinmir.",
       "addresses_remove": "Bu Bragnan domenindəki ləqəbi və ya müvəqqəti ünvanı həmişəlik çıxarır: bundan sonra heç nə qəbul etmir və qəbul etdiyi şeylər qalır. Hər dəfə cavab verirsiniz. Əsas ünvanınız poçt qutunuzu saxlayır, ona görə də onu yalnız siz Mənim Bragnan, Ünvanlar bölməsində çıxara bilərsiniz."
@@ -17023,6 +17030,11 @@
       "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
       "do": "Çıxar"
     },
+    "pageValue": {
+      "title": "“{name}” silinsin?",
+      "what": "{count, plural, =0 {Heç bir səhifə ondan istifadə etmir.} one {# səhifə ondan istifadə edir: vidjetləri onun artıq olmadığını deyir.} other {# səhifə ondan istifadə edir: vidjetləri onun artıq olmadığını deyir.}} Bu geri qaytarıla bilməz.",
+      "do": "Sil"
+    },
     "pageShare": {
       "title": "Bu səhifəni {name} ilə paylaşmağı dayandırasınız?",
       "what": "Dərhal onların siyahısından çıxır. Sonra yenidən onlarla paylaşa bilərsiniz.",
@@ -17469,7 +17481,11 @@
       "invite": "İnsanlar bölməsini açır, orada paylaşılan məkan yaradıb kimsəni dəvət edirsiniz.",
       "put": "Ünvanı olan hər kəs burada sadalanan vidjetləri görür. Səhifəni istənilən vaxt çıxara bilərsiniz.",
       "update": "Ziyarətçilər səhifəni indiki vəziyyətində, eyni ünvanda görür.",
-      "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır."
+      "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır.",
+      "settings": "Bu səhifənin adı, şəkli və rəngi, vidjetlərinin paylaşdığı məlumatlar və onu kimin gördüyü.",
+      "dataNew": "Bir neçə vidjetin istifadə edə biləcəyi rəqəm, tarix, yer və ya seçim əlavə edir.",
+      "dataHere": "Bu səhifənin vidjetlərinə ondan istifadə etməyə imkan verir. Eyni məlumat olaraq qalır: burada dəyişdirilsə, digər səhifələrdə də dəyişir.",
+      "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -17645,7 +17661,6 @@
       "last": "Son kartlar"
     },
     "form": {
-      "edit": "Ad və görünüş",
       "name": "Ad",
       "icon": "Simvol",
       "iconUsual": "Adi olan",
@@ -17680,6 +17695,10 @@
       "table": {
         "name": "Cədvəl",
         "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
+      },
+      "values": {
+        "name": "Məlumat",
+        "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
       },
       "app": {
         "name": "Tətbiq",
@@ -18087,6 +18106,139 @@
     "terminal": {
       "off": "Terminal İdarəetmə, Xüsusiyyətlərdə söndürülüb.",
       "notYours": "Terminalı yalnız bu Bragnanı idarə edənlər aça bilər."
+    },
+    "settings": {
+      "open": "Parametrlər",
+      "title": "Bu səhifənin parametrləri",
+      "tabs": {
+        "looks": "Ad və görünüş",
+        "data": "Məlumat",
+        "sharing": "Paylaşma"
+      }
+    },
+    "data": {
+      "title": "Bu səhifənin məlumatları",
+      "intro": "Qonaq sayı, tarix, yer: bir dəfə yazın, ondan istifadə edən hər bir vidjet bu səhifədə və digər səhifələrinizdə buna uyğun dəyişsin. Bragnan da siz sorğu verdikdə onu dəyişə bilər.",
+      "introSeen": "Bu səhifənin vidjetlərinin paylaşdığı şeylər. Hər birinin dəyəri vidjetlərdə, səhifəni dəyişməyə icazəsi olanlar tərəfindən dəyişdirilir.",
+      "none": "Hələ məlumat yoxdur.",
+      "full": "Sizdə {max} məlumat var, ola biləcəyi qədər çox. Başqa birini əlavə etmək üçün birini silin.",
+      "new": "Yeni məlumat",
+      "change": "Bu məlumatı dəyiş",
+      "make": "Yarat",
+      "elsewhere": "Digər məlumatlarınız",
+      "here": "Burada istifadə et",
+      "edit": "“{name}” dəyişdir",
+      "delete": "“{name}” sil",
+      "nothing": "Hələ heç nə yoxdur",
+      "workedOut": "Hesablanmış",
+      "workedOutAbout": "Bu, düsturdan və ya cədvəldən gəlir. Özü dəyişir və yazılmır.",
+      "onEvery": "Bütün səhifələrinizdə",
+      "onSome": "{count, plural, =0 {Heç bir səhifədə} one {# səhifədə} other {# səhifədə}}",
+      "label": "Ad",
+      "labelAbout": "İnsanların oxuduğu şey, məsələn “Qonaqlar”.",
+      "nameStays": "Qeyddə və ya başlıqda {name} yazın. Bu ad heç vaxt dəyişmir, ona görə də ondan istifadə edən şeylər işləməyə davam edir.",
+      "kind": "Nədir",
+      "kinds": {
+        "number": {
+          "name": "Rəqəm",
+          "about": "Miqdar, qiymət, faiz"
+        },
+        "text": {
+          "name": "Mətn",
+          "about": "Bir neçə söz"
+        },
+        "date": {
+          "name": "Tarix",
+          "about": "Bir gün"
+        },
+        "choice": {
+          "name": "Seçim",
+          "about": "Siyahıda göstərdiyiniz seçimlərdən biri"
+        },
+        "switch": {
+          "name": "Bəli və ya xeyr",
+          "about": "Açıq və ya bağlı"
+        },
+        "place": {
+          "name": "Yer",
+          "about": "Hava proqnozu və ya xəritə üçün şəhər"
+        },
+        "places": {
+          "name": "Yerlərin siyahısı",
+          "about": "Sıra ilə bir neçə yer, hər biri gün və qeydlə"
+        }
+      },
+      "from": "Haradan gəlir",
+      "ways": {
+        "typed": "Yazılmış",
+        "formula": "Düstur",
+        "table": "Cədvəl"
+      },
+      "waysAbout": {
+        "typed": "Siz onu burada və ya vidcetdə yazırsınız.",
+        "formula": "O, digər məlumatlarınızdan hesablanır və onları izləyir.",
+        "table": "O, cədvəlin sətirlərini sayır və ya sütunlarından birini toplayır, həmişə aktualdır."
+      },
+      "formula": "Düstur",
+      "formulaAbout": "Məsələn qiymət * qonaqlar. Həmçinin: round, min, max, avg, if və bugünkü gün üçün today. Tarix günlərin sayıdır: iki tarix çıxılır.",
+      "putIn": "Yerləşdirin:",
+      "viewAbout": "Yalnız bu görünüşün göstərdiyi sətirlər.",
+      "counted": "Nə sayılır",
+      "rows": "Sətirlərin sayı",
+      "choices": "Seçimlər",
+      "choicesAbout": "Birini yazın, sonra Enter basın.",
+      "unit": "Vahid",
+      "unitAbout": "Birini seçin və ya “qonaqlar” kimi bir söz yazın.",
+      "unitNone": "Yoxdur",
+      "units": "Vahidlər",
+      "min": "Ən az",
+      "max": "Ən çox",
+      "step": "Addım",
+      "limitsAbout": "Bunlar boş qala bilər. Ən az və ən çox olduqda sürüşdürmə göstərilir.",
+      "worth": "Dəyəri",
+      "everywhere": "Bütün səhifələrinizdə",
+      "everywhereAbout": "Bağlı olduqda, yalnız seçdiyiniz səhifələr ondan istifadə edə bilər. Səhifəni görənlər yalnız həmin səhifənin istifadə etdiyi məlumatları alır.",
+      "pages": "Ondan istifadə edə bilən səhifələr",
+      "pagesChoose": "Səhifələri seç",
+      "yes": "Bəli",
+      "no": "Xeyr",
+      "gone": "“{name}” artıq bu səhifənin məlumatlarında yoxdur.",
+      "problem": {
+        "formula": "Bu düstur heç nə vermir: içində nəsə səhv yazılıb və ya sıfıra bölür.",
+        "missing": "Onun düsturu boş və ya silinmiş məlumat tələb edir.",
+        "table": "Onun cədvəli, görünüşü və ya sütunu yoxdur və ya siz onu görə bilmirsiniz."
+      },
+      "waits": "Məlumatını gözləyir: boşdur və ya silinib.",
+      "tableWaits": "Onun sətirləri boş və ya silinmiş məlumatı izləyir. Onları görmək üçün doldurun.",
+      "placeAdd": "Yer əlavə et",
+      "placeUp": "“{name}” adlı yeri yuxarı köçür",
+      "placeDown": "“{name}” adlı yeri aşağı köçür",
+      "placeRemove": "“{name}” adlı yeri sil",
+      "placeDay": "“{name}” adlı yerdə gün",
+      "placeDayHint": "Gün",
+      "placeNote": "“{name}” haqqında qeyd",
+      "placeNoteHint": "Qeyd",
+      "shown": "Nə göstərir",
+      "shownAbout": "Hər biri vidcetdə dəyişdirilə bilər, əgər hesablanmırsa.",
+      "choose": "Seç",
+      "follows": "Rəqəmlərinin izlədiyi məlumat",
+      "followsAbout": "Bu cavabın eyni adlı formulu və ya idarə elementi dəyərini oradan alır.",
+      "noneToFollow": "Bu səhifənin məlumatlarında rəqəm, tarix və ya bəli/xeyr yoxdur.",
+      "whose": "Haradan gəlir",
+      "own": {
+        "place": "Bir şəhər",
+        "date": "Bir gün"
+      },
+      "shared": "Səhifənin məlumatları",
+      "followed": "Hansı",
+      "followedAbout": "O dəyişdikdə, bu vidcet də dəyişir.",
+      "where": "Yalnız uyğun gələn sətirlər",
+      "whereAbout": "Cədvəl bu səhifənin məlumatlarını izləyir: onu dəyişin, digər sətirlər göstərilir.",
+      "whereAdd": "Məlumatı izlə",
+      "whereNone": "Bu səhifənin heç bir məlumatı bu cədvəlin sütunu ilə uyğun gəlmir.",
+      "whereColumn": "{n} şərtinin sütunu",
+      "whereValue": "{n} şərtinin məlumatı",
+      "whereRemove": "{n} şərtini sil"
     }
   },
   "signInProtection": {

@@ -141,7 +141,16 @@
     "ask": "Vragen",
     "question": "Horen de dakgoten bij het dak? En wie voert de oude dakpannen af?",
     "glance": "In één oogopslag",
-    "trains": "Treinen naar Lissabon"
+    "trains": "Treinen naar Lissabon",
+    "party": "Tuinfeest",
+    "guests": "Gasten",
+    "perGuest": "Prijs per gast",
+    "partyTotal": "Totaal",
+    "partyDay": "Feestdag",
+    "town": "Stad",
+    "theParty": "Het feest",
+    "order": "Bestellen",
+    "toOrder": "- Stoelen voor **{guests}**\n- Brood, salades en drankjes: maximaal {total}\n- Vraag het aan de buren vóór {party_day}"
   },
   "life": {
     "gardenVisit": "Tuinplan met Leo",

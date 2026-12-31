@@ -110,6 +110,9 @@ importers:
       '@bragnan/presence':
         specifier: workspace:*
         version: link:../../packages/presence
+      '@bragnan/reference':
+        specifier: workspace:*
+        version: link:../../packages/reference
       '@bragnan/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk

@@ -310,7 +310,8 @@
     "close": "Cerrar",
     "done": "Listo",
     "monthBefore": "Mes anterior",
-    "monthAfter": "Mes siguiente"
+    "monthAfter": "Mes siguiente",
+    "noDay": "Sin día"
   },
   "api": {
     "title": "¿Conectar {name}?",

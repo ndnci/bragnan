@@ -310,7 +310,8 @@
     "close": "閉じる",
     "done": "完了",
     "monthBefore": "前月",
-    "monthAfter": "次月"
+    "monthAfter": "次月",
+    "noDay": "日付なし"
   },
   "api": {
     "title": "{name} に接続しますか？",

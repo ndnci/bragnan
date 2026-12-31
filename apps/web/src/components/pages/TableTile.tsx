@@ -3,41 +3,59 @@
 import { Alert } from "@/components/Alert";
 import { useFormatter, useTranslations } from "next-intl";
 import { TABLE_COLUMNS, TABLE_ROWS } from "@bragnan/client/pages";
+import { followed, type FollowedColumn } from "@bragnan/client/values";
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import {
   useRows,
   useTable,
   type Cells,
+  type Condition,
   type Field,
   type Labels,
   type Row,
   type TableDetail,
-  type View,
+  type ViewConfig,
 } from "@/lib/tables";
 import { CellView } from "../panels/tables/CellView";
 import { TableChart } from "../panels/tables/TableChart";
 import { configOf, shownFields } from "../panels/tables/useView";
 import { Empty, ListSkeleton } from "../panels/ui";
+import { usePageData } from "./data";
 
 /** A table, or one of its views, as it is now. */
-export function TableTile({ id, view }: { id: string; view?: string }) {
+export function TableTile({
+  id,
+  view,
+  where,
+}: {
+  id: string;
+  view?: string;
+  /** Only the rows whose column is what a value of the page is worth (ADR-0285). */
+  where?: readonly FollowedColumn[];
+}) {
   const tc = useTranslations();
+  const t = useTranslations("pages.data");
+  const { values } = usePageData();
   const table = useTable(id);
   if (table.isError && !table.data) return <Alert color="red">{errorMessage(table.error, tc)}</Alert>;
   if (!table.data) return <ListSkeleton rows={3} />;
   const shown = table.data.views.find((v) => v.id === view);
+  const also = followed(where, values) as Condition[] | null;
+  // Without what the rows are compared with, all of them would be there.
+  if (!also) return <p className="m-0 text-sm text-muted">{t("tableWaits")}</p>;
+  const config = configOf(shown);
+  const filter = also.length > 0 ? { ...config.filter, also } : config.filter;
   return shown?.kind === "chart" ? (
-    <TableChart table={table.data} config={configOf(shown)} filter={configOf(shown).filter} />
+    <TableChart table={table.data} config={config} filter={filter} />
   ) : (
-    <Rows table={table.data} view={shown} />
+    <Rows table={table.data} config={{ ...config, filter }} />
   );
 }
 
-function Rows({ table, view }: { table: TableDetail; view: View | undefined }) {
+function Rows({ table, config }: { table: TableDetail; config: ViewConfig }) {
   const tc = useTranslations();
   const go = useUi((s) => s.go);
-  const config = configOf(view);
   const found = useRows(table.id, {
     filter: config.filter,
     sort: config.sort,

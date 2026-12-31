@@ -11,6 +11,7 @@ use crate::things::{self, Out, pick, rows, tail, text, when};
 use bragnan_paired::http::{Client, part};
 
 const PAGES: &str = "/api/v1/pages";
+const VALUES: &str = "/api/v1/values";
 const PUBLIC: &str = "/api/v1/me/public-pages";
 const DOMAINS: &str = "/api/v1/me/page-domains";
 
@@ -69,6 +70,12 @@ fn holds(tile: &Value) -> String {
         .find(|t| !t.is_empty())
         .unwrap_or_default();
     let title = text(tile, "title");
+    let data = rows(&config["values"])
+        .iter()
+        .filter_map(Value::as_str)
+        .collect::<Vec<_>>()
+        .join(", ");
+    let said = if said.is_empty() { data.as_str() } else { said };
     short(if title.is_empty() { said } else { title }, 70)
 }
 
@@ -107,7 +114,7 @@ async fn place(client: &mut Client, name: &str) -> Result<Value> {
 }
 
 /// `with`: `text=…`, `table=…`, `app=…`, `zone=…`, `city=…`, `link=…` (once for each), `day=…`, `minutes=…`, `file=…`,
-/// `title=…`, `colour=…`.
+/// `data=…`, `where=column:data`, `title=…`, `colour=…`.
 pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], out: Out) -> Result<()> {
     let page = one(client, said).await?;
     let mut tile = Map::from_iter([("kind".to_owned(), json!(kind))]);
@@ -129,6 +136,29 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             }
             "text" | "app" | "zone" | "day" => {
                 config.insert(key.trim().to_owned(), json!(value));
+            }
+            // What the widgets share (ADR-0285): the names of `bragnan pages data`.
+            "data" => {
+                let names: Vec<&str> = value
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|n| !n.is_empty())
+                    .collect();
+                let one = names.first().copied().unwrap_or_default();
+                match kind {
+                    "weather" => config.insert("place_value".into(), json!(one)),
+                    "countdown" => config.insert("day_value".into(), json!(one)),
+                    _ => config.insert("values".into(), json!(names)),
+                };
+            }
+            "where" => {
+                let (field, name) = value
+                    .split_once(':')
+                    .context("where is a column and the data it follows, such as where=City:destination")?;
+                let all = config.entry("where").or_insert_with(|| json!([]));
+                if let Some(all) = all.as_array_mut() {
+                    all.push(json!({ "field": field.trim(), "value": name.trim() }));
+                }
             }
             "minutes" => {
                 let minutes: u32 = value.trim().parse().context("minutes is a number, such as 25")?;
@@ -156,7 +186,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             }
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
-                 minutes or file",
+                 minutes, file, data or where",
                 clean(other)
             ),
         }
@@ -166,6 +196,203 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
         .post(&format!("{}/tiles", at(text(&page, "id"))), &Value::Object(tile))
         .await?;
     out.done(&now, &format!("Added to “{}”.", clean(text(&page, "name"))));
+    Ok(())
+}
+
+/// What one is worth, in one line.
+fn worth(value: &Value) -> String {
+    let now = &value["value"];
+    let place = |p: &Value| text(p, "name").to_owned();
+    match text(value, "kind") {
+        _ if value["problem"].is_string() => "cannot be computed".into(),
+        _ if now.is_null() => String::new(),
+        "place" => place(now),
+        "places" => rows(now).iter().map(place).collect::<Vec<_>>().join(", "),
+        "switch" => if now == true { "yes" } else { "no" }.into(),
+        "number" => format!("{now} {}", text(&value["shape"], "unit"))
+            .trim()
+            .to_owned(),
+        _ => now.as_str().unwrap_or_default().to_owned(),
+    }
+}
+
+/// What the widgets of pages share, or those of one page only.
+pub async fn data(client: &mut Client, said: Option<&str>, out: Out) -> Result<()> {
+    let address = match said {
+        Some(said) => format!("{VALUES}?page={}", part(text(&one(client, said).await?, "id"))),
+        None => VALUES.to_owned(),
+    };
+    let all = client.get(&address).await?;
+    let table = rows(&all)
+        .iter()
+        .map(|v| {
+            vec![
+                text(v, "name").to_owned(),
+                text(v, "kind").to_owned(),
+                short(&worth(v), 50),
+                if v["source"].is_null() {
+                    "typed"
+                } else {
+                    "computed"
+                }
+                .to_owned(),
+                short(text(v, "label"), 40),
+            ]
+        })
+        .collect();
+    out.list(
+        &all,
+        &["NAME", "KIND", "VALUE", "COMES FROM", "LABEL"],
+        table,
+        "No data here. Make some: bragnan pages set Guests 4 --kind number",
+    );
+    Ok(())
+}
+
+/// What `bragnan pages set` is told besides the name and the value.
+pub struct Datum {
+    pub kind: Option<String>,
+    pub unit: Option<String>,
+    pub min: Option<f64>,
+    pub max: Option<f64>,
+    pub choices: Vec<String>,
+    pub formula: Option<String>,
+    pub on: Vec<String>,
+}
+
+/// What was typed, as this kind wants it; nothing typed empties it.
+async fn typed(client: &mut Client, kind: &str, said: &str) -> Result<Value> {
+    let said = said.trim();
+    Ok(match kind {
+        _ if said.is_empty() => Value::Null,
+        "number" => {
+            let n: f64 = said.parse().context("this data is a number, such as 4 or 12.5")?;
+            json!(n)
+        }
+        "switch" => match said.to_lowercase().as_str() {
+            "yes" | "on" | "true" => json!(true),
+            "no" | "off" | "false" => json!(false),
+            _ => bail!("this data is yes or no"),
+        },
+        "place" => {
+            let found = place(client, said).await?;
+            json!({ "name": found["name"], "lat": found["lat"], "lon": found["lon"] })
+        }
+        "places" => {
+            let mut all = Vec::new();
+            for name in said.split(';').map(str::trim).filter(|n| !n.is_empty()) {
+                let found = place(client, name).await?;
+                all.push(json!({ "name": found["name"], "lat": found["lat"], "lon": found["lon"] }));
+            }
+            json!(all)
+        }
+        _ => json!(said),
+    })
+}
+
+/// Changes what one is worth, or makes it when `--kind` says what it is.
+pub async fn set(client: &mut Client, said: &str, value: Option<&str>, how: Datum, out: Out) -> Result<()> {
+    let all = client.get(VALUES).await?;
+    let known = rows(&all)
+        .iter()
+        .find(|v| text(v, "name") == said || text(v, "label").to_lowercase() == said.to_lowercase());
+    let kind = match (known, how.kind.as_deref()) {
+        (Some(v), _) => text(v, "kind").to_owned(),
+        (None, Some(kind)) => kind.to_owned(),
+        (None, None) => bail!(
+            "there is no data “{}”. To make it, say what it is: --kind number, text, date, choice, switch, place or places",
+            clean(said)
+        ),
+    };
+    let mut body = Map::new();
+    if let Some(value) = value {
+        body.insert("value".into(), typed(client, &kind, value).await?);
+    }
+    if let Some(formula) = &how.formula {
+        let source = Some(formula.trim()).filter(|f| !f.is_empty());
+        body.insert(
+            "source".into(),
+            source.map_or(Value::Null, |f| json!({ "from": "formula", "formula": f })),
+        );
+    }
+    if how.unit.is_some() || how.min.is_some() || how.max.is_some() || !how.choices.is_empty() {
+        let mut shape = known
+            .and_then(|v| v["shape"].as_object().cloned())
+            .unwrap_or_default();
+        let told = [
+            ("unit", how.unit.map(|u| json!(u))),
+            ("min", how.min.map(|n| json!(n))),
+            ("max", how.max.map(|n| json!(n))),
+            ("choices", (!how.choices.is_empty()).then(|| json!(how.choices))),
+        ];
+        for (key, value) in told {
+            if let Some(value) = value {
+                shape.insert(key.into(), value);
+            }
+        }
+        body.insert("shape".into(), Value::Object(shape));
+    }
+    if !how.on.is_empty() {
+        let mut ids = Vec::new();
+        for name in &how.on {
+            ids.push(text(&one(client, name).await?, "id").to_owned());
+        }
+        body.insert("everywhere".into(), json!(false));
+        body.insert("pages".into(), json!(ids));
+    }
+    ensure!(
+        !body.is_empty() || known.is_none(),
+        "say what it is worth, or what to change"
+    );
+    let now = match known {
+        Some(v) => {
+            let at = format!("{VALUES}/{}", part(text(v, "id")));
+            client
+                .call(Method::PATCH, &at, Some(&Value::Object(body)))
+                .await?
+        }
+        None => {
+            body.insert("label".into(), json!(said));
+            body.insert("kind".into(), json!(kind));
+            client.post(VALUES, &Value::Object(body)).await?
+        }
+    };
+    let worth = worth(&now);
+    out.done(
+        &now,
+        &format!(
+            "“{}” ({}): {}",
+            clean(text(&now, "label")),
+            clean(text(&now, "name")),
+            if worth.is_empty() {
+                "empty".into()
+            } else {
+                clean(&worth)
+            }
+        ),
+    );
+    Ok(())
+}
+
+pub async fn forget(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
+    let all = client.get(VALUES).await?;
+    let v = rows(&all)
+        .iter()
+        .find(|v| text(v, "name") == said || text(v, "label").to_lowercase() == said.to_lowercase())
+        .with_context(|| format!("there is no data “{}”", clean(said)))?;
+    let label = clean(text(v, "label"));
+    let pages = rows(&v["used_on"]).len();
+    if !yes
+        && !ask::sure(&format!(
+            "Delete “{label}”, which {pages} page(s) use? This cannot be undone."
+        ))?
+    {
+        bail!("nothing was deleted");
+    }
+    client
+        .delete(&format!("{VALUES}/{}", part(text(v, "id"))))
+        .await?;
+    out.done(&json!({ "deleted": v["id"] }), &format!("Deleted “{label}”."));
     Ok(())
 }
 

@@ -182,6 +182,7 @@
       "list_data_copies": "See the copies of data",
       "list_pages": "Look at the pages",
       "change_page": "Make or change a page",
+      "change_page_data": "Make or change the data of pages",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
       "addresses_remove": "Remove an address"
@@ -2588,7 +2589,6 @@
         "last": "Last cards"
       },
       "form": {
-        "edit": "Name and looks",
         "name": "Name",
         "icon": "Symbol",
         "iconUsual": "The usual one",
@@ -2635,6 +2635,10 @@
         "table": {
           "name": "Table",
           "about": "One of your tables, or one of its views, always up to date."
+        },
+        "values": {
+          "name": "Data",
+          "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change."
         },
         "app": {
           "name": "App",
@@ -2951,6 +2955,139 @@
         "another": "Choose another picture"
       },
       "emptySeen": "Nothing here yet.",
+      "settings": {
+        "open": "Settings",
+        "title": "Settings of this page",
+        "tabs": {
+          "looks": "Name and looks",
+          "data": "Data",
+          "sharing": "Sharing"
+        }
+      },
+      "data": {
+        "title": "Data of this page",
+        "intro": "A number of guests, a date, a place: write it once, and every widget that uses it follows, on this page and on your others. Bragnan can change it too, when you ask.",
+        "introSeen": "What the widgets of this page share. What each one is worth is changed in the widgets, by those who may change the page.",
+        "none": "No data yet.",
+        "full": "You have {max} pieces of data, as many as there can be. Delete one to add another.",
+        "new": "New data",
+        "change": "Change this data",
+        "make": "Create",
+        "elsewhere": "Your other data",
+        "here": "Use here",
+        "edit": "Change “{name}”",
+        "delete": "Delete “{name}”",
+        "nothing": "Nothing yet",
+        "workedOut": "Computed",
+        "workedOutAbout": "It comes from a formula or from a table. It changes by itself, and is not typed.",
+        "onEvery": "On all your pages",
+        "onSome": "{count, plural, =0 {On no page} one {On # page} other {On # pages}}",
+        "label": "Name",
+        "labelAbout": "What people read, such as “Guests”.",
+        "nameStays": "In a note or a title, write {name}. That name never changes, so that what uses it goes on.",
+        "kind": "What it is",
+        "kinds": {
+          "number": {
+            "name": "Number",
+            "about": "A quantity, a price, a percentage"
+          },
+          "text": {
+            "name": "Text",
+            "about": "A few words"
+          },
+          "date": {
+            "name": "Date",
+            "about": "A day"
+          },
+          "choice": {
+            "name": "Choice",
+            "about": "One of the choices you list"
+          },
+          "switch": {
+            "name": "Yes or no",
+            "about": "On or off"
+          },
+          "place": {
+            "name": "Place",
+            "about": "A city, for the weather or a map"
+          },
+          "places": {
+            "name": "List of places",
+            "about": "Several places in order, each with a day and a note"
+          }
+        },
+        "from": "Where it comes from",
+        "ways": {
+          "typed": "Typed",
+          "formula": "A formula",
+          "table": "A table"
+        },
+        "waysAbout": {
+          "typed": "You type it here or in a widget.",
+          "formula": "It is computed from your other data, and follows it.",
+          "table": "It counts the rows of a table, or adds up one of its columns, always up to date."
+        },
+        "formula": "Formula",
+        "formulaAbout": "For example price * guests. Also: round, min, max, avg, if, and today for the day it is. A date is a number of days: two dates are subtracted.",
+        "putIn": "Put in:",
+        "viewAbout": "Only the rows this view shows.",
+        "counted": "What is counted",
+        "rows": "The number of rows",
+        "choices": "Choices",
+        "choicesAbout": "Type one, then Enter.",
+        "unit": "Unit",
+        "unitAbout": "Choose one, or type a word such as “guests”.",
+        "unitNone": "None",
+        "units": "Units",
+        "min": "Least",
+        "max": "Most",
+        "step": "Step",
+        "limitsAbout": "These can stay empty. With a least and a most, a slider is shown.",
+        "worth": "Its value",
+        "everywhere": "On all your pages",
+        "everywhereAbout": "Off, only the pages you choose can use it. Those who see a page only get the data that page uses.",
+        "pages": "Pages that can use it",
+        "pagesChoose": "Choose pages",
+        "yes": "Yes",
+        "no": "No",
+        "gone": "“{name}” is not in the data of this page any more.",
+        "problem": {
+          "formula": "This formula gives nothing: something is written wrong in it, or it divides by zero.",
+          "missing": "Its formula needs data that is empty or was deleted.",
+          "table": "Its table, its view or its column is gone, or you cannot see it."
+        },
+        "waits": "Waiting for its data: it is empty, or was deleted.",
+        "tableWaits": "Its rows follow data that is empty or was deleted. Fill it in to see them.",
+        "placeAdd": "Add a place",
+        "placeUp": "Move “{name}” up",
+        "placeDown": "Move “{name}” down",
+        "placeRemove": "Remove “{name}”",
+        "placeDay": "Day at “{name}”",
+        "placeDayHint": "Day",
+        "placeNote": "Note about “{name}”",
+        "placeNoteHint": "Note",
+        "shown": "What it shows",
+        "shownAbout": "Each one can be changed in the widget, unless it is computed.",
+        "choose": "Choose",
+        "follows": "Data that its numbers follow",
+        "followsAbout": "A formula or a control of this answer that has the same name takes its value from there.",
+        "noneToFollow": "There is no number, date or yes-or-no in the data of this page.",
+        "whose": "Where it comes from",
+        "own": {
+          "place": "A city",
+          "date": "A day"
+        },
+        "shared": "Data of the page",
+        "followed": "Which one",
+        "followedAbout": "When it changes, this widget changes too.",
+        "where": "Only the rows that match",
+        "whereAbout": "The table follows the data of this page: change it, and other rows are shown.",
+        "whereAdd": "Follow data",
+        "whereNone": "No data of this page goes with a column of this table.",
+        "whereColumn": "Column of condition {n}",
+        "whereValue": "Data of condition {n}",
+        "whereRemove": "Remove condition {n}"
+      },
       "web": {
         "put": "Put on the web",
         "address": "Address of the page",
@@ -3054,6 +3191,26 @@
         "name": "Name of the page"
       },
       "arrangeInfo": "Moves, resizes, changes and removes what is on this page. Each change is saved at once.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: total",
+          "average": "{field}: average",
+          "least": "{field}: lowest",
+          "most": "{field}: highest"
+        }
+      },
+      "currencies": "Most used",
+      "refused": {
+        "required": "This field is required.",
+        "invalid": "This value is not valid.",
+        "length": "Wrong length.",
+        "too_many": "Too many items.",
+        "out_of_range": "Value out of range.",
+        "value_circle": "This formula needs itself, directly or through other data.",
+        "value_unknown": "This formula names data that does not exist.",
+        "value_computed": "This is computed: it cannot be typed.",
+        "value_needed": "Other data is computed from this one. Change its formula first."
+      },
       "cancel": "Cancel",
       "turns": "turns {age}",
       "goal": {
@@ -3114,6 +3271,11 @@
           "title": "Take “{name}” off your list?",
           "what": "You no longer see this page. {owner} can share it with you again.",
           "do": "Take off"
+        },
+        "pageValue": {
+          "title": "Delete “{name}”?",
+          "what": "{count, plural, =0 {No page uses it.} one {# page uses it: its widgets say that it is gone.} other {# pages use it: their widgets say that it is gone.}} This cannot be undone.",
+          "do": "Delete"
         },
         "publicPage": {
           "title": "Take “{name}” off the web?",
@@ -3483,6 +3645,7 @@
       "list_data_copies": "Voir les copies de données",
       "list_pages": "Consulter les pages",
       "change_page": "Créer ou modifier une page",
+      "change_page_data": "Créer ou modifier les données des pages",
       "find_things": "Trouver quelque chose par son adresse ou son nom",
       "delete_things": "Supprimer des éléments",
       "addresses_remove": "Supprimer une adresse"
@@ -5889,7 +6052,6 @@
         "last": "Dernières cartes"
       },
       "form": {
-        "edit": "Nom et apparence",
         "name": "Nom",
         "icon": "Symbole",
         "iconUsual": "Celui habituel",
@@ -5936,6 +6098,10 @@
         "table": {
           "name": "Tableau",
           "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour."
+        },
+        "values": {
+          "name": "Données",
+          "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous."
         },
         "app": {
           "name": "App",
@@ -6252,6 +6418,139 @@
         "another": "Choisir une autre image"
       },
       "emptySeen": "Rien ici pour l’instant.",
+      "settings": {
+        "open": "Réglages",
+        "title": "Réglages de cette page",
+        "tabs": {
+          "looks": "Nom et apparence",
+          "data": "Données",
+          "sharing": "Partage"
+        }
+      },
+      "data": {
+        "title": "Données de cette page",
+        "intro": "Un nombre d’invités, une date, un lieu : écrivez-le une fois, et chaque widget qui l’utilise suit, sur cette page et sur vos autres. Bragnan peut aussi le modifier, lorsque vous le demandez.",
+        "introSeen": "Ce que partagent les widgets de cette page. La valeur de chacune est modifiée dans les widgets, par ceux qui peuvent modifier la page.",
+        "none": "Aucune donnée pour l’instant.",
+        "full": "Vous avez {max} données, autant qu’il est possible. Supprimez-en une pour en ajouter une autre.",
+        "new": "Nouvelle donnée",
+        "change": "Modifier cette donnée",
+        "make": "Créer",
+        "elsewhere": "Vos autres données",
+        "here": "Utiliser ici",
+        "edit": "Modifier « {name} »",
+        "delete": "Supprimer « {name} »",
+        "nothing": "Rien pour l’instant",
+        "workedOut": "Calculé",
+        "workedOutAbout": "Il provient d’une formule ou d’un tableau. Il change tout seul et ne se saisit pas.",
+        "onEvery": "Sur toutes vos pages",
+        "onSome": "{count, plural, =0 {Sur aucune page} one {Sur # page} other {Sur # pages}}",
+        "label": "Nom",
+        "labelAbout": "Ce que les gens lisent, comme « Invités ».",
+        "nameStays": "Dans une note ou un titre, écrivez {name}. Ce nom ne change jamais, afin que ce qui l’utilise continue de fonctionner.",
+        "kind": "Ce que c’est",
+        "kinds": {
+          "number": {
+            "name": "Nombre",
+            "about": "Une quantité, un prix, un pourcentage"
+          },
+          "text": {
+            "name": "Texte",
+            "about": "Quelques mots"
+          },
+          "date": {
+            "name": "Date",
+            "about": "Un jour"
+          },
+          "choice": {
+            "name": "Choix",
+            "about": "L’un des choix que vous listez"
+          },
+          "switch": {
+            "name": "Oui ou non",
+            "about": "Activé ou désactivé"
+          },
+          "place": {
+            "name": "Lieu",
+            "about": "Une ville, pour la météo ou une carte"
+          },
+          "places": {
+            "name": "Liste de lieux",
+            "about": "Plusieurs lieux dans l’ordre, chacun avec un jour et une note"
+          }
+        },
+        "from": "D’où cela vient",
+        "ways": {
+          "typed": "Saisi",
+          "formula": "Une formule",
+          "table": "Un tableau"
+        },
+        "waysAbout": {
+          "typed": "Vous le saisissez ici ou dans un widget.",
+          "formula": "Il est calculé à partir de vos autres données et les suit.",
+          "table": "Il compte les lignes d’un tableau ou additionne l’une de ses colonnes, toujours à jour."
+        },
+        "formula": "Formule",
+        "formulaAbout": "Par exemple price * guests. Également : round, min, max, avg, if, et today pour le jour actuel. Une date est un nombre de jours : on soustrait deux dates.",
+        "putIn": "Placer dans :",
+        "viewAbout": "Uniquement les lignes que cette vue affiche.",
+        "counted": "Ce qui est compté",
+        "rows": "Le nombre de lignes",
+        "choices": "Choix",
+        "choicesAbout": "Saisissez-en un, puis Entrée.",
+        "unit": "Unité",
+        "unitAbout": "Choisissez-en une, ou saisissez un mot tel que « guests ».",
+        "unitNone": "Aucune",
+        "units": "Unités",
+        "min": "Minimum",
+        "max": "Maximum",
+        "step": "Pas",
+        "limitsAbout": "Ceux-ci peuvent rester vides. Avec un minimum et un maximum, un curseur est affiché.",
+        "worth": "Sa valeur",
+        "everywhere": "Sur toutes vos pages",
+        "everywhereAbout": "Désactivé, seules les pages que vous choisissez peuvent l’utiliser. Ceux qui voient une page ne reçoivent que les données que cette page utilise.",
+        "pages": "Pages qui peuvent l’utiliser",
+        "pagesChoose": "Choisir des pages",
+        "yes": "Oui",
+        "no": "Non",
+        "gone": "« {name} » ne fait plus partie des données de cette page.",
+        "problem": {
+          "formula": "Cette formule ne donne rien : quelque chose est mal écrit, ou elle divise par zéro.",
+          "missing": "Sa formule a besoin de données qui sont vides ou ont été supprimées.",
+          "table": "Son tableau, sa vue ou sa colonne a disparu, ou vous ne pouvez pas y accéder."
+        },
+        "waits": "En attente de ses données : elles sont vides ou ont été supprimées.",
+        "tableWaits": "Ses lignes suivent des données qui sont vides ou ont été supprimées. Remplissez-les pour les voir.",
+        "placeAdd": "Ajouter un lieu",
+        "placeUp": "Déplacer « {name} » vers le haut",
+        "placeDown": "Déplacer « {name} » vers le bas",
+        "placeRemove": "Supprimer « {name} »",
+        "placeDay": "Jour à « {name} »",
+        "placeDayHint": "Jour",
+        "placeNote": "Note sur « {name} »",
+        "placeNoteHint": "Note",
+        "shown": "Ce qu’il affiche",
+        "shownAbout": "Chacun peut être modifié dans le widget, sauf s’il est calculé.",
+        "choose": "Choisir",
+        "follows": "Données que ses nombres suivent",
+        "followsAbout": "Une formule ou un contrôle de cette réponse portant le même nom en tire sa valeur.",
+        "noneToFollow": "Il n’y a ni nombre, ni date, ni oui-ou-non dans les données de cette page.",
+        "whose": "D’où il vient",
+        "own": {
+          "place": "Une ville",
+          "date": "Un jour"
+        },
+        "shared": "Données de la page",
+        "followed": "Laquelle",
+        "followedAbout": "Lorsqu’elle change, ce widget change aussi.",
+        "where": "Uniquement les lignes qui correspondent",
+        "whereAbout": "Le tableau suit les données de cette page : modifiez-les, et d’autres lignes s’affichent.",
+        "whereAdd": "Suivre des données",
+        "whereNone": "Aucune donnée de cette page ne correspond à une colonne de ce tableau.",
+        "whereColumn": "Colonne de la condition {n}",
+        "whereValue": "Donnée de la condition {n}",
+        "whereRemove": "Supprimer la condition {n}"
+      },
       "web": {
         "put": "Mettre en ligne",
         "address": "Adresse de la page",
@@ -6355,6 +6654,26 @@
         "name": "Nom de la page"
       },
       "arrangeInfo": "Déplacez, redimensionnez, modifiez et retirez ce qui se trouve sur cette page. Chaque changement est enregistré immédiatement.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field} : total",
+          "average": "{field} : moyenne",
+          "least": "{field} : le plus bas",
+          "most": "{field} : le plus haut"
+        }
+      },
+      "currencies": "Les plus utilisées",
+      "refused": {
+        "required": "Ce champ est obligatoire.",
+        "invalid": "Cette valeur n’est pas valide.",
+        "length": "Longueur incorrecte.",
+        "too_many": "Trop d’éléments.",
+        "out_of_range": "Valeur hors limites.",
+        "value_circle": "Cette formule a besoin d’elle-même, directement ou par d’autres données.",
+        "value_unknown": "Cette formule nomme des données qui n’existent pas.",
+        "value_computed": "Ceci est calculé : il ne peut pas être saisi.",
+        "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule."
+      },
       "cancel": "Annuler",
       "turns": "aura {age} ans",
       "goal": {
@@ -6415,6 +6734,11 @@
           "title": "Retirer « {name} » de votre liste ?",
           "what": "Vous ne voyez plus cette page. {owner} peut la partager à nouveau avec vous.",
           "do": "Retirer"
+        },
+        "pageValue": {
+          "title": "Supprimer « {name} » ?",
+          "what": "{count, plural, =0 {Aucune page ne l’utilise.} one {# page l’utilise : ses widgets indiquent qu’elle a disparu.} other {# pages l’utilisent : leurs widgets indiquent qu’elle a disparu.}} Cette action est irréversible.",
+          "do": "Supprimer"
         },
         "publicPage": {
           "title": "Retirer « {name} » du web ?",
@@ -6784,6 +7108,7 @@
       "list_data_copies": "Ver las copias de datos",
       "list_pages": "Ver las páginas",
       "change_page": "Crear o cambiar una página",
+      "change_page_data": "Crear o cambiar los datos de las páginas",
       "find_things": "Encontrar algo por su dirección o nombre",
       "delete_things": "Eliminar cosas",
       "addresses_remove": "Eliminar una dirección"
@@ -9190,7 +9515,6 @@
         "last": "Últimas tarjetas"
       },
       "form": {
-        "edit": "Nombre y aspecto",
         "name": "Nombre",
         "icon": "Símbolo",
         "iconUsual": "El habitual",
@@ -9237,6 +9561,10 @@
         "table": {
           "name": "Tabla",
           "about": "Una de tus tablas, o una de sus vistas, siempre al día."
+        },
+        "values": {
+          "name": "Datos",
+          "about": "Números, fechas, lugares y opciones que siguen los demás widgets. Cambia uno aquí y todos cambian."
         },
         "app": {
           "name": "App",
@@ -9553,6 +9881,139 @@
         "another": "Elegir otra imagen"
       },
       "emptySeen": "Aún no hay nada aquí.",
+      "settings": {
+        "open": "Configuración",
+        "title": "Configuración de esta página",
+        "tabs": {
+          "looks": "Nombre y aspecto",
+          "data": "Datos",
+          "sharing": "Compartir"
+        }
+      },
+      "data": {
+        "title": "Datos de esta página",
+        "intro": "Un número de invitados, una fecha, un lugar: escríbelo una vez y todos los widgets que lo usan se actualizan, en esta página y en tus otras páginas. Bragnan también puede cambiarlo, cuando se lo pides.",
+        "introSeen": "Lo que comparten los widgets de esta página. El valor de cada uno se cambia en los widgets, por quienes pueden cambiar la página.",
+        "none": "Aún no hay datos.",
+        "full": "Tienes {max} datos, tantos como puede haber. Elimina uno para añadir otro.",
+        "new": "Nuevo dato",
+        "change": "Cambiar este dato",
+        "make": "Crear",
+        "elsewhere": "Tus otros datos",
+        "here": "Usar aquí",
+        "edit": "Cambiar «{name}»",
+        "delete": "Eliminar «{name}»",
+        "nothing": "Aún nada",
+        "workedOut": "Calculado",
+        "workedOutAbout": "Proviene de una fórmula o de una tabla. Cambia por sí solo y no se escribe.",
+        "onEvery": "En todas tus páginas",
+        "onSome": "{count, plural, =0 {En ninguna página} one {En # página} other {En # páginas}}",
+        "label": "Nombre",
+        "labelAbout": "Lo que lee la gente, como «Invitados».",
+        "nameStays": "En una nota o un título, escribe {name}. Ese nombre nunca cambia, para que lo que lo usa siga funcionando.",
+        "kind": "Qué es",
+        "kinds": {
+          "number": {
+            "name": "Número",
+            "about": "Una cantidad, un precio, un porcentaje"
+          },
+          "text": {
+            "name": "Texto",
+            "about": "Unas pocas palabras"
+          },
+          "date": {
+            "name": "Fecha",
+            "about": "Un día"
+          },
+          "choice": {
+            "name": "Opción",
+            "about": "Una de las opciones que enumeras"
+          },
+          "switch": {
+            "name": "Sí o no",
+            "about": "Activado o desactivado"
+          },
+          "place": {
+            "name": "Lugar",
+            "about": "Una ciudad, para el tiempo o un mapa"
+          },
+          "places": {
+            "name": "Lista de lugares",
+            "about": "Varios lugares en orden, cada uno con un día y una nota"
+          }
+        },
+        "from": "De dónde viene",
+        "ways": {
+          "typed": "Escrito",
+          "formula": "Una fórmula",
+          "table": "Una tabla"
+        },
+        "waysAbout": {
+          "typed": "Lo escribes aquí o en un widget.",
+          "formula": "Se calcula a partir de tus otros datos y los sigue.",
+          "table": "Cuenta las filas de una tabla o suma una de sus columnas, siempre al día."
+        },
+        "formula": "Fórmula",
+        "formulaAbout": "Por ejemplo price * guests. También: round, min, max, avg, if y today para el día de hoy. Una fecha es un número de días: dos fechas se restan.",
+        "putIn": "Poner en:",
+        "viewAbout": "Solo las filas que muestra esta vista.",
+        "counted": "Qué se cuenta",
+        "rows": "El número de filas",
+        "choices": "Opciones",
+        "choicesAbout": "Escribe una y pulsa Enter.",
+        "unit": "Unidad",
+        "unitAbout": "Elige una o escribe una palabra como «guests».",
+        "unitNone": "Ninguna",
+        "units": "Unidades",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "step": "Paso",
+        "limitsAbout": "Estos pueden quedar vacíos. Con un mínimo y un máximo, se muestra un control deslizante.",
+        "worth": "Su valor",
+        "everywhere": "En todas tus páginas",
+        "everywhereAbout": "Desactivado, solo las páginas que elijas pueden usarlos. Quienes ven una página solo reciben los datos que esa página usa.",
+        "pages": "Páginas que pueden usarlos",
+        "pagesChoose": "Elegir páginas",
+        "yes": "Sí",
+        "no": "No",
+        "gone": "«{name}» ya no está en los datos de esta página.",
+        "problem": {
+          "formula": "Esta fórmula no da nada: algo está mal escrito en ella o divide por cero.",
+          "missing": "Su fórmula necesita datos que están vacíos o se eliminaron.",
+          "table": "Su tabla, su vista o su columna ya no existe, o no puedes verla."
+        },
+        "waits": "Esperando sus datos: están vacíos o se eliminaron.",
+        "tableWaits": "Sus filas siguen datos que están vacíos o se eliminaron. Rellénalos para verlas.",
+        "placeAdd": "Añadir un lugar",
+        "placeUp": "Mover «{name}» hacia arriba",
+        "placeDown": "Mover «{name}» hacia abajo",
+        "placeRemove": "Quitar «{name}»",
+        "placeDay": "Día en «{name}»",
+        "placeDayHint": "Día",
+        "placeNote": "Nota sobre «{name}»",
+        "placeNoteHint": "Nota",
+        "shown": "Qué muestra",
+        "shownAbout": "Cada uno se puede cambiar en el widget, a menos que sea calculado.",
+        "choose": "Elegir",
+        "follows": "Datos que siguen sus números",
+        "followsAbout": "Una fórmula o un control de esta respuesta que tenga el mismo nombre toma su valor de ahí.",
+        "noneToFollow": "No hay ningún número, fecha ni sí o no en los datos de esta página.",
+        "whose": "De dónde viene",
+        "own": {
+          "place": "Una ciudad",
+          "date": "Un día"
+        },
+        "shared": "Datos de la página",
+        "followed": "Cuál",
+        "followedAbout": "Cuando cambia, este widget también cambia.",
+        "where": "Solo las filas que coinciden",
+        "whereAbout": "La tabla sigue los datos de esta página: cámbialos y se mostrarán otras filas.",
+        "whereAdd": "Seguir datos",
+        "whereNone": "Ningún dato de esta página coincide con una columna de esta tabla.",
+        "whereColumn": "Columna de la condición {n}",
+        "whereValue": "Dato de la condición {n}",
+        "whereRemove": "Eliminar condición {n}"
+      },
       "web": {
         "put": "Publicar en la web",
         "address": "Dirección de la página",
@@ -9656,6 +10117,26 @@
         "name": "Nombre de la página"
       },
       "arrangeInfo": "Mueve, cambia de tamaño, modifica y elimina lo que hay en esta página. Cada cambio se guarda al instante.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: total",
+          "average": "{field}: promedio",
+          "least": "{field}: mínimo",
+          "most": "{field}: máximo"
+        }
+      },
+      "currencies": "Más usadas",
+      "refused": {
+        "required": "Este campo es obligatorio.",
+        "invalid": "Este valor no es válido.",
+        "length": "Longitud incorrecta.",
+        "too_many": "Demasiados elementos.",
+        "out_of_range": "Valor fuera de rango.",
+        "value_circle": "Esta fórmula se necesita a sí misma, directamente o a través de otros datos.",
+        "value_unknown": "Esta fórmula nombra datos que no existen.",
+        "value_computed": "Esto se calcula: no se puede escribir.",
+        "value_needed": "Otros datos se calculan a partir de este. Cambia primero su fórmula."
+      },
       "cancel": "Cancelar",
       "turns": "cumple {age}",
       "goal": {
@@ -9716,6 +10197,11 @@
           "title": "¿Quitar «{name}» de tu lista?",
           "what": "Ya no ves esta página. {owner} puede volver a compartirla contigo.",
           "do": "Quitar"
+        },
+        "pageValue": {
+          "title": "¿Eliminar «{name}»?",
+          "what": "{count, plural, =0 {Ninguna página lo usa.} one {# página lo usa: sus widgets indican que ya no existe.} other {# páginas lo usan: sus widgets indican que ya no existe.}} Esto no se puede deshacer.",
+          "do": "Eliminar"
         },
         "publicPage": {
           "title": "¿Quitar «{name}» de la web?",
@@ -10085,6 +10571,7 @@
       "list_data_copies": "Vedi le copie dei dati",
       "list_pages": "Guarda le pagine",
       "change_page": "Crea o modifica una pagina",
+      "change_page_data": "Crea o modifica i dati delle pagine",
       "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
       "delete_things": "Elimina elementi",
       "addresses_remove": "Rimuovi un indirizzo"
@@ -12491,7 +12978,6 @@
         "last": "Ultime schede"
       },
       "form": {
-        "edit": "Nome e aspetto",
         "name": "Nome",
         "icon": "Simbolo",
         "iconUsual": "Quello abituale",
@@ -12538,6 +13024,10 @@
         "table": {
           "name": "Tabella",
           "about": "Una delle tue tabelle, o una delle sue viste, sempre aggiornata."
+        },
+        "values": {
+          "name": "Dati",
+          "about": "Numeri, date, luoghi e scelte che gli altri widget seguono. Cambiane uno qui e cambiano tutti."
         },
         "app": {
           "name": "App",
@@ -12854,6 +13344,139 @@
         "another": "Scegli un'altra immagine"
       },
       "emptySeen": "Ancora nulla qui.",
+      "settings": {
+        "open": "Impostazioni",
+        "title": "Impostazioni di questa pagina",
+        "tabs": {
+          "looks": "Nome e aspetto",
+          "data": "Dati",
+          "sharing": "Condivisione"
+        }
+      },
+      "data": {
+        "title": "Dati di questa pagina",
+        "intro": "Un numero di ospiti, una data, un luogo: scrivilo una volta e ogni widget che lo usa si aggiorna, su questa pagina e sulle altre tue. Anche Bragnan può cambiarlo, quando glielo chiedi.",
+        "introSeen": "Ciò che i widget di questa pagina condividono. Il valore di ciascuno viene cambiato nei widget, da chi può modificare la pagina.",
+        "none": "Ancora nessun dato.",
+        "full": "Hai {max} dati, quanti possono essercene. Eliminane uno per aggiungerne un altro.",
+        "new": "Nuovo dato",
+        "change": "Modifica questo dato",
+        "make": "Crea",
+        "elsewhere": "I tuoi altri dati",
+        "here": "Usa qui",
+        "edit": "Modifica «{name}»",
+        "delete": "Elimina «{name}»",
+        "nothing": "Ancora niente",
+        "workedOut": "Calcolato",
+        "workedOutAbout": "Deriva da una formula o da una tabella. Cambia da solo e non viene digitato.",
+        "onEvery": "Su tutte le tue pagine",
+        "onSome": "{count, plural, =0 {Su nessuna pagina} one {Su # pagina} other {Su # pagine}}",
+        "label": "Nome",
+        "labelAbout": "Ciò che le persone leggono, come «Ospiti».",
+        "nameStays": "In una nota o in un titolo, scrivi {name}. Quel nome non cambia mai, così ciò che lo usa continua a funzionare.",
+        "kind": "Che cos'è",
+        "kinds": {
+          "number": {
+            "name": "Numero",
+            "about": "Una quantità, un prezzo, una percentuale"
+          },
+          "text": {
+            "name": "Testo",
+            "about": "Qualche parola"
+          },
+          "date": {
+            "name": "Data",
+            "about": "Un giorno"
+          },
+          "choice": {
+            "name": "Scelta",
+            "about": "Una delle scelte che elenchi"
+          },
+          "switch": {
+            "name": "Sì o no",
+            "about": "Attivo o disattivo"
+          },
+          "place": {
+            "name": "Luogo",
+            "about": "Una città, per il meteo o una mappa"
+          },
+          "places": {
+            "name": "Elenco di luoghi",
+            "about": "Più luoghi in ordine, ciascuno con un giorno e una nota"
+          }
+        },
+        "from": "Da dove proviene",
+        "ways": {
+          "typed": "Digitato",
+          "formula": "Una formula",
+          "table": "Una tabella"
+        },
+        "waysAbout": {
+          "typed": "Lo digiti qui o in un widget.",
+          "formula": "Viene calcolato dai tuoi altri dati e li segue.",
+          "table": "Conta le righe di una tabella o somma una delle sue colonne, sempre aggiornato."
+        },
+        "formula": "Formula",
+        "formulaAbout": "Ad esempio price * guests. Anche: round, min, max, avg, if e today per il giorno corrente. Una data è un numero di giorni: due date si sottraggono.",
+        "putIn": "Inserisci in:",
+        "viewAbout": "Solo le righe che questa vista mostra.",
+        "counted": "Cosa viene contato",
+        "rows": "Il numero di righe",
+        "choices": "Scelte",
+        "choicesAbout": "Digita una, poi Invio.",
+        "unit": "Unità",
+        "unitAbout": "Scegline una o digita una parola come «guests».",
+        "unitNone": "Nessuna",
+        "units": "Unità",
+        "min": "Minimo",
+        "max": "Massimo",
+        "step": "Passo",
+        "limitsAbout": "Questi possono restare vuoti. Con un minimo e un massimo, viene mostrato un cursore.",
+        "worth": "Il suo valore",
+        "everywhere": "Su tutte le tue pagine",
+        "everywhereAbout": "Disattivato, solo le pagine che scegli possono usarlo. Chi vede una pagina riceve solo i dati che quella pagina usa.",
+        "pages": "Pagine che possono usarlo",
+        "pagesChoose": "Scegli le pagine",
+        "yes": "Sì",
+        "no": "No",
+        "gone": "«{name}» non è più nei dati di questa pagina.",
+        "problem": {
+          "formula": "Questa formula non dà nulla: qualcosa è scritto male, oppure divide per zero.",
+          "missing": "La sua formula richiede dati vuoti o eliminati.",
+          "table": "La sua tabella, la sua vista o la sua colonna non c'è più, oppure non puoi vederla."
+        },
+        "waits": "In attesa dei suoi dati: sono vuoti o sono stati eliminati.",
+        "tableWaits": "Le sue righe seguono dati vuoti o eliminati. Compilali per vederle.",
+        "placeAdd": "Aggiungi un luogo",
+        "placeUp": "Sposta «{name}» in su",
+        "placeDown": "Sposta «{name}» in giù",
+        "placeRemove": "Rimuovi «{name}»",
+        "placeDay": "Giorno a «{name}»",
+        "placeDayHint": "Giorno",
+        "placeNote": "Nota su «{name}»",
+        "placeNoteHint": "Nota",
+        "shown": "Cosa mostra",
+        "shownAbout": "Ognuno può essere modificato nel widget, a meno che non sia calcolato.",
+        "choose": "Scegli",
+        "follows": "Dati che i suoi numeri seguono",
+        "followsAbout": "Una formula o un controllo di questa risposta con lo stesso nome ne prende il valore.",
+        "noneToFollow": "Non ci sono numeri, date o sì/no nei dati di questa pagina.",
+        "whose": "Da dove proviene",
+        "own": {
+          "place": "Una città",
+          "date": "Un giorno"
+        },
+        "shared": "Dati della pagina",
+        "followed": "Quale",
+        "followedAbout": "Quando cambia, cambia anche questo widget.",
+        "where": "Solo le righe che corrispondono",
+        "whereAbout": "La tabella segue i dati di questa pagina: modificali e verranno mostrate altre righe.",
+        "whereAdd": "Segui i dati",
+        "whereNone": "Nessun dato di questa pagina corrisponde a una colonna di questa tabella.",
+        "whereColumn": "Colonna della condizione {n}",
+        "whereValue": "Dati della condizione {n}",
+        "whereRemove": "Rimuovi la condizione {n}"
+      },
       "web": {
         "put": "Metti sul web",
         "address": "Indirizzo della pagina",
@@ -12957,6 +13580,26 @@
         "name": "Nome della pagina"
       },
       "arrangeInfo": "Sposta, ridimensiona, modifica e rimuove ciò che è su questa pagina. Ogni modifica viene salvata subito.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: totale",
+          "average": "{field}: media",
+          "least": "{field}: minimo",
+          "most": "{field}: massimo"
+        }
+      },
+      "currencies": "Più usate",
+      "refused": {
+        "required": "Questo campo è obbligatorio.",
+        "invalid": "Questo valore non è valido.",
+        "length": "Lunghezza errata.",
+        "too_many": "Troppi elementi.",
+        "out_of_range": "Valore fuori intervallo.",
+        "value_circle": "Questa formula ha bisogno di sé stessa, direttamente o tramite altri dati.",
+        "value_unknown": "Questa formula nomina dati che non esistono.",
+        "value_computed": "Questo è calcolato: non può essere digitato.",
+        "value_needed": "Altri dati sono calcolati da questo. Cambia prima la sua formula."
+      },
       "cancel": "Annulla",
       "turns": "compie {age} anni",
       "goal": {
@@ -13017,6 +13660,11 @@
           "title": "Togliere «{name}» dal tuo elenco?",
           "what": "Non vedrai più questa pagina. {owner} può condividerla di nuovo con te.",
           "do": "Togli"
+        },
+        "pageValue": {
+          "title": "Eliminare «{name}»?",
+          "what": "{count, plural, =0 {Nessuna pagina lo usa.} one {# pagina lo usa: i suoi widget dicono che non c'è più.} other {# pagine lo usano: i loro widget dicono che non c'è più.}} Questa operazione non può essere annullata.",
+          "do": "Elimina"
         },
         "publicPage": {
           "title": "Togliere «{name}» dal web?",
@@ -13386,6 +14034,7 @@
       "list_data_copies": "Die Datenkopien ansehen",
       "list_pages": "Die Seiten ansehen",
       "change_page": "Seiten erstellen und ändern",
+      "change_page_data": "Daten von Seiten erstellen oder ändern",
       "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
       "delete_things": "Dinge löschen",
       "addresses_remove": "Eine Adresse entfernen"
@@ -15792,7 +16441,6 @@
         "last": "Letzte Karten"
       },
       "form": {
-        "edit": "Name und Aussehen",
         "name": "Name",
         "icon": "Symbol",
         "iconUsual": "Das Übliche",
@@ -15839,6 +16487,10 @@
         "table": {
           "name": "Tabelle",
           "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell."
+        },
+        "values": {
+          "name": "Daten",
+          "about": "Zahlen, Daten, Orte und Auswahlen, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich."
         },
         "app": {
           "name": "App",
@@ -16155,6 +16807,139 @@
         "another": "Anderes Bild wählen"
       },
       "emptySeen": "Hier ist noch nichts.",
+      "settings": {
+        "open": "Einstellungen",
+        "title": "Einstellungen dieser Seite",
+        "tabs": {
+          "looks": "Name und Aussehen",
+          "data": "Daten",
+          "sharing": "Teilen"
+        }
+      },
+      "data": {
+        "title": "Daten dieser Seite",
+        "intro": "Eine Gästezahl, ein Datum, ein Ort: Einmal schreiben, und jedes Widget, das es verwendet, folgt, auf dieser Seite und auf deinen anderen. Bragnan kann es auch ändern, wenn du danach fragst.",
+        "introSeen": "Was die Widgets dieser Seite gemeinsam nutzen. Was jedes davon wert ist, wird in den Widgets von denen geändert, die die Seite ändern dürfen.",
+        "none": "Noch keine Daten.",
+        "full": "Du hast {max} Datenpunkte, so viele wie es geben kann. Lösche einen, um einen weiteren hinzuzufügen.",
+        "new": "Neue Daten",
+        "change": "Diese Daten ändern",
+        "make": "Erstellen",
+        "elsewhere": "Deine anderen Daten",
+        "here": "Hier verwenden",
+        "edit": "„{name}“ ändern",
+        "delete": "„{name}“ löschen",
+        "nothing": "Noch nichts",
+        "workedOut": "Berechnet",
+        "workedOutAbout": "Es stammt aus einer Formel oder einer Tabelle. Es ändert sich von selbst und wird nicht eingegeben.",
+        "onEvery": "Auf allen deinen Seiten",
+        "onSome": "{count, plural, =0 {Auf keiner Seite} one {Auf # Seite} other {Auf # Seiten}}",
+        "label": "Name",
+        "labelAbout": "Was die Leute lesen, wie „Gäste“.",
+        "nameStays": "Schreibe in einer Notiz oder einem Titel {name}. Dieser Name ändert sich nie, damit das, was ihn verwendet, weiter funktioniert.",
+        "kind": "Was es ist",
+        "kinds": {
+          "number": {
+            "name": "Zahl",
+            "about": "Eine Menge, ein Preis, ein Prozentsatz"
+          },
+          "text": {
+            "name": "Text",
+            "about": "Ein paar Worte"
+          },
+          "date": {
+            "name": "Datum",
+            "about": "Ein Tag"
+          },
+          "choice": {
+            "name": "Auswahl",
+            "about": "Eine der Optionen, die du auflistest"
+          },
+          "switch": {
+            "name": "Ja oder nein",
+            "about": "An oder aus"
+          },
+          "place": {
+            "name": "Ort",
+            "about": "Eine Stadt, für das Wetter oder eine Karte"
+          },
+          "places": {
+            "name": "Liste von Orten",
+            "about": "Mehrere Orte in Reihenfolge, jeweils mit einem Tag und einer Notiz"
+          }
+        },
+        "from": "Woher es kommt",
+        "ways": {
+          "typed": "Eingetippt",
+          "formula": "Eine Formel",
+          "table": "Eine Tabelle"
+        },
+        "waysAbout": {
+          "typed": "Du tippst es hier oder in einem Widget ein.",
+          "formula": "Es wird aus deinen anderen Daten berechnet und folgt ihnen.",
+          "table": "Es zählt die Zeilen einer Tabelle oder summiert eine ihrer Spalten, immer aktuell."
+        },
+        "formula": "Formel",
+        "formulaAbout": "Zum Beispiel price * guests. Auch: round, min, max, avg, if und today für den heutigen Tag. Ein Datum ist eine Anzahl von Tagen: zwei Daten werden voneinander abgezogen.",
+        "putIn": "Eintragen in:",
+        "viewAbout": "Nur die Zeilen, die diese Ansicht zeigt.",
+        "counted": "Was gezählt wird",
+        "rows": "Die Anzahl der Zeilen",
+        "choices": "Optionen",
+        "choicesAbout": "Tippe eine ein, dann Enter.",
+        "unit": "Einheit",
+        "unitAbout": "Wähle eine aus oder tippe ein Wort wie „guests“ ein.",
+        "unitNone": "Keine",
+        "units": "Einheiten",
+        "min": "Minimum",
+        "max": "Maximum",
+        "step": "Schritt",
+        "limitsAbout": "Diese können leer bleiben. Mit einem Minimum und einem Maximum wird ein Schieberegler angezeigt.",
+        "worth": "Sein Wert",
+        "everywhere": "Auf allen deinen Seiten",
+        "everywhereAbout": "Aus: Nur die Seiten, die du auswählst, können es verwenden. Wer eine Seite sieht, erhält nur die Daten, die diese Seite verwendet.",
+        "pages": "Seiten, die es verwenden können",
+        "pagesChoose": "Seiten auswählen",
+        "yes": "Ja",
+        "no": "Nein",
+        "gone": "„{name}“ ist nicht mehr in den Daten dieser Seite.",
+        "problem": {
+          "formula": "Diese Formel liefert nichts: Etwas ist darin falsch geschrieben, oder sie teilt durch null.",
+          "missing": "Seine Formel benötigt Daten, die leer sind oder gelöscht wurden.",
+          "table": "Seine Tabelle, seine Ansicht oder seine Spalte ist weg, oder du kannst sie nicht sehen."
+        },
+        "waits": "Wartet auf seine Daten: Sie sind leer oder wurden gelöscht.",
+        "tableWaits": "Seine Zeilen folgen Daten, die leer sind oder gelöscht wurden. Fülle sie aus, um sie zu sehen.",
+        "placeAdd": "Ort hinzufügen",
+        "placeUp": "„{name}“ nach oben verschieben",
+        "placeDown": "„{name}“ nach unten verschieben",
+        "placeRemove": "„{name}“ entfernen",
+        "placeDay": "Tag in „{name}“",
+        "placeDayHint": "Tag",
+        "placeNote": "Notiz zu „{name}“",
+        "placeNoteHint": "Notiz",
+        "shown": "Was es anzeigt",
+        "shownAbout": "Jedes davon kann im Widget geändert werden, sofern es nicht berechnet wird.",
+        "choose": "Auswählen",
+        "follows": "Daten, denen seine Zahlen folgen",
+        "followsAbout": "Eine Formel oder ein Steuerelement dieser Antwort mit demselben Namen übernimmt seinen Wert von dort.",
+        "noneToFollow": "Es gibt keine Zahl, kein Datum und kein Ja oder Nein in den Daten dieser Seite.",
+        "whose": "Woher es stammt",
+        "own": {
+          "place": "Eine Stadt",
+          "date": "Ein Tag"
+        },
+        "shared": "Daten der Seite",
+        "followed": "Welche",
+        "followedAbout": "Wenn sie sich ändert, ändert sich auch dieses Widget.",
+        "where": "Nur die Zeilen, die übereinstimmen",
+        "whereAbout": "Die Tabelle folgt den Daten dieser Seite: Ändere sie, und andere Zeilen werden angezeigt.",
+        "whereAdd": "Daten folgen",
+        "whereNone": "Keine Daten dieser Seite passen zu einer Spalte dieser Tabelle.",
+        "whereColumn": "Spalte der Bedingung {n}",
+        "whereValue": "Daten der Bedingung {n}",
+        "whereRemove": "Bedingung {n} entfernen"
+      },
       "web": {
         "put": "Ins Netz stellen",
         "address": "Adresse der Seite",
@@ -16258,6 +17043,26 @@
         "name": "Name der Seite"
       },
       "arrangeInfo": "Verschiebt, ändert die Größe, ändert und entfernt, was auf dieser Seite ist. Jede Änderung wird sofort gespeichert.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: Gesamtsumme",
+          "average": "{field}: Durchschnitt",
+          "least": "{field}: niedrigster",
+          "most": "{field}: höchster"
+        }
+      },
+      "currencies": "Meistgenutzte",
+      "refused": {
+        "required": "Dieses Feld ist erforderlich.",
+        "invalid": "Dieser Wert ist ungültig.",
+        "length": "Falsche Länge.",
+        "too_many": "Zu viele Einträge.",
+        "out_of_range": "Wert außerhalb des Bereichs.",
+        "value_circle": "Diese Formel braucht sich selbst, direkt oder über andere Daten.",
+        "value_unknown": "Diese Formel nennt Daten, die es nicht gibt.",
+        "value_computed": "Dies ist berechnet: Es kann nicht eingegeben werden.",
+        "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel."
+      },
       "cancel": "Abbrechen",
       "turns": "wird {age}",
       "goal": {
@@ -16318,6 +17123,11 @@
           "title": "„{name}“ von deiner Liste nehmen?",
           "what": "Du siehst diese Seite nicht mehr. {owner} kann sie wieder mit dir teilen.",
           "do": "Entfernen"
+        },
+        "pageValue": {
+          "title": "„{name}“ löschen?",
+          "what": "{count, plural, =0 {Keine Seite verwendet es.} one {# Seite verwendet es: ihre Widgets melden, dass es nicht mehr da ist.} other {# Seiten verwenden es: ihre Widgets melden, dass es nicht mehr da ist.}} Dies kann nicht rückgängig gemacht werden.",
+          "do": "Löschen"
         },
         "publicPage": {
           "title": "„{name}“ aus dem Web nehmen?",
@@ -16687,6 +17497,7 @@
       "list_data_copies": "De kopieën van gegevens bekijken",
       "list_pages": "De pagina's bekijken",
       "change_page": "Een pagina maken of wijzigen",
+      "change_page_data": "De gegevens van pagina's maken of wijzigen",
       "find_things": "Iets vinden op basis van het adres of de naam",
       "delete_things": "Dingen verwijderen",
       "addresses_remove": "Een adres verwijderen"
@@ -19093,7 +19904,6 @@
         "last": "Laatste kaarten"
       },
       "form": {
-        "edit": "Naam en uiterlijk",
         "name": "Naam",
         "icon": "Symbool",
         "iconUsual": "Het gebruikelijke",
@@ -19140,6 +19950,10 @@
         "table": {
           "name": "Tabel",
           "about": "Een van je tabellen, of een van zijn weergaven, altijd up-to-date."
+        },
+        "values": {
+          "name": "Gegevens",
+          "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Wijzig er hier een, en ze veranderen allemaal."
         },
         "app": {
           "name": "App",
@@ -19456,6 +20270,139 @@
         "another": "Een andere afbeelding kiezen"
       },
       "emptySeen": "Hier is nog niets.",
+      "settings": {
+        "open": "Instellingen",
+        "title": "Instellingen van deze pagina",
+        "tabs": {
+          "looks": "Naam en uiterlijk",
+          "data": "Gegevens",
+          "sharing": "Delen"
+        }
+      },
+      "data": {
+        "title": "Gegevens van deze pagina",
+        "intro": "Een aantal gasten, een datum, een plaats: schrijf het één keer, en elke widget die het gebruikt, volgt, op deze pagina en op je andere. Bragnan kan het ook wijzigen, wanneer je erom vraagt.",
+        "introSeen": "Wat de widgets van deze pagina delen. Wat elk ervan waard is, wordt in de widgets gewijzigd, door degenen die de pagina mogen wijzigen.",
+        "none": "Nog geen gegevens.",
+        "full": "Je hebt {max} gegevens, zoveel als er kunnen zijn. Verwijder er een om een andere toe te voegen.",
+        "new": "Nieuwe gegevens",
+        "change": "Deze gegevens wijzigen",
+        "make": "Aanmaken",
+        "elsewhere": "Je andere gegevens",
+        "here": "Hier gebruiken",
+        "edit": "“{name}” wijzigen",
+        "delete": "“{name}” verwijderen",
+        "nothing": "Nog niets",
+        "workedOut": "Berekend",
+        "workedOutAbout": "Het komt uit een formule of uit een tabel. Het verandert vanzelf en wordt niet ingetypt.",
+        "onEvery": "Op al je pagina's",
+        "onSome": "{count, plural, =0 {Op geen enkele pagina} one {Op # pagina} other {Op # pagina's}}",
+        "label": "Naam",
+        "labelAbout": "Wat mensen lezen, zoals “Gasten”.",
+        "nameStays": "Schrijf in een notitie of een titel {name}. Die naam verandert nooit, zodat wat het gebruikt, blijft werken.",
+        "kind": "Wat het is",
+        "kinds": {
+          "number": {
+            "name": "Getal",
+            "about": "Een hoeveelheid, een prijs, een percentage"
+          },
+          "text": {
+            "name": "Tekst",
+            "about": "Een paar woorden"
+          },
+          "date": {
+            "name": "Datum",
+            "about": "Een dag"
+          },
+          "choice": {
+            "name": "Keuze",
+            "about": "Een van de keuzes die je opgeeft"
+          },
+          "switch": {
+            "name": "Ja of nee",
+            "about": "Aan of uit"
+          },
+          "place": {
+            "name": "Plaats",
+            "about": "Een stad, voor het weer of een kaart"
+          },
+          "places": {
+            "name": "Lijst van plaatsen",
+            "about": "Meerdere plaatsen op volgorde, elk met een dag en een notitie"
+          }
+        },
+        "from": "Waar het vandaan komt",
+        "ways": {
+          "typed": "Getypt",
+          "formula": "Een formule",
+          "table": "Een tabel"
+        },
+        "waysAbout": {
+          "typed": "Je typt het hier of in een widget.",
+          "formula": "Het wordt berekend uit je andere gegevens en volgt die.",
+          "table": "Het telt de rijen van een tabel, of telt een van de kolommen op, altijd actueel."
+        },
+        "formula": "Formule",
+        "formulaAbout": "Bijvoorbeeld prijs * gasten. Ook: round, min, max, avg, if, en today voor de dag van vandaag. Een datum is een aantal dagen: twee datums worden van elkaar afgetrokken.",
+        "putIn": "Invullen:",
+        "viewAbout": "Alleen de rijen die deze weergave toont.",
+        "counted": "Wat er geteld wordt",
+        "rows": "Het aantal rijen",
+        "choices": "Keuzes",
+        "choicesAbout": "Typ er een en druk op Enter.",
+        "unit": "Eenheid",
+        "unitAbout": "Kies er een, of typ een woord zoals “gasten”.",
+        "unitNone": "Geen",
+        "units": "Eenheden",
+        "min": "Minimum",
+        "max": "Maximum",
+        "step": "Stap",
+        "limitsAbout": "Deze kunnen leeg blijven. Met een minimum en een maximum wordt een schuifbalk getoond.",
+        "worth": "Zijn waarde",
+        "everywhere": "Op al je pagina's",
+        "everywhereAbout": "Uit: alleen de pagina's die je kiest kunnen het gebruiken. Wie een pagina ziet, krijgt alleen de gegevens die die pagina gebruikt.",
+        "pages": "Pagina's die het kunnen gebruiken",
+        "pagesChoose": "Pagina's kiezen",
+        "yes": "Ja",
+        "no": "Nee",
+        "gone": "“{name}” staat niet meer in de gegevens van deze pagina.",
+        "problem": {
+          "formula": "Deze formule geeft niets: er staat iets verkeerd in, of ze deelt door nul.",
+          "missing": "De formule heeft gegevens nodig die leeg zijn of verwijderd zijn.",
+          "table": "De tabel, de weergave of de kolom is weg, of je kunt die niet zien."
+        },
+        "waits": "Wacht op zijn gegevens: ze zijn leeg of verwijderd.",
+        "tableWaits": "De rijen volgen gegevens die leeg zijn of verwijderd zijn. Vul ze in om ze te zien.",
+        "placeAdd": "Een plaats toevoegen",
+        "placeUp": "“{name}” omhoog verplaatsen",
+        "placeDown": "“{name}” omlaag verplaatsen",
+        "placeRemove": "“{name}” verwijderen",
+        "placeDay": "Dag bij “{name}”",
+        "placeDayHint": "Dag",
+        "placeNote": "Notitie over “{name}”",
+        "placeNoteHint": "Notitie",
+        "shown": "Wat het toont",
+        "shownAbout": "Elk ervan kan in de widget worden gewijzigd, tenzij het berekend is.",
+        "choose": "Kiezen",
+        "follows": "Gegevens die de getallen ervan volgen",
+        "followsAbout": "Een formule of een besturingselement van dit antwoord met dezelfde naam haalt daar zijn waarde vandaan.",
+        "noneToFollow": "Er is geen getal, datum of ja-of-nee in de gegevens van deze pagina.",
+        "whose": "Waar het vandaan komt",
+        "own": {
+          "place": "Een stad",
+          "date": "Een dag"
+        },
+        "shared": "Gegevens van de pagina",
+        "followed": "Welke",
+        "followedAbout": "Wanneer die verandert, verandert deze widget ook.",
+        "where": "Alleen de rijen die overeenkomen",
+        "whereAbout": "De tabel volgt de gegevens van deze pagina: wijzig ze en er worden andere rijen getoond.",
+        "whereAdd": "Gegevens volgen",
+        "whereNone": "Geen gegevens van deze pagina horen bij een kolom van deze tabel.",
+        "whereColumn": "Kolom van voorwaarde {n}",
+        "whereValue": "Gegevens van voorwaarde {n}",
+        "whereRemove": "Voorwaarde {n} verwijderen"
+      },
       "web": {
         "put": "Op het web zetten",
         "address": "Adres van de pagina",
@@ -19559,6 +20506,26 @@
         "name": "Naam van de pagina"
       },
       "arrangeInfo": "Verplaatst, wijzigt de grootte van, verandert en verwijdert wat op deze pagina staat. Elke wijziging wordt direct opgeslagen.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: totaal",
+          "average": "{field}: gemiddelde",
+          "least": "{field}: laagste",
+          "most": "{field}: hoogste"
+        }
+      },
+      "currencies": "Meest gebruikt",
+      "refused": {
+        "required": "Dit veld is verplicht.",
+        "invalid": "Deze waarde is niet geldig.",
+        "length": "Verkeerde lengte.",
+        "too_many": "Te veel items.",
+        "out_of_range": "Waarde buiten bereik.",
+        "value_circle": "Deze formule heeft zichzelf nodig, direct of via andere gegevens.",
+        "value_unknown": "Deze formule noemt gegevens die niet bestaan.",
+        "value_computed": "Dit is berekend: het kan niet worden ingetypt.",
+        "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan."
+      },
       "cancel": "Annuleren",
       "turns": "wordt {age}",
       "goal": {
@@ -19619,6 +20586,11 @@
           "title": "“{name}” van je lijst halen?",
           "what": "Je ziet deze pagina niet meer. {owner} kan hem weer met je delen.",
           "do": "Van de lijst halen"
+        },
+        "pageValue": {
+          "title": "“{name}” verwijderen?",
+          "what": "{count, plural, =0 {Geen enkele pagina gebruikt het.} one {# pagina gebruikt het: de widgets ervan zeggen dat het weg is.} other {# pagina's gebruiken het: de widgets ervan zeggen dat het weg is.}} Dit kan niet ongedaan worden gemaakt.",
+          "do": "Verwijderen"
         },
         "publicPage": {
           "title": "“{name}” van het web halen?",
@@ -19988,6 +20960,7 @@
       "list_data_copies": "Ver as cópias de dados",
       "list_pages": "Ver as páginas",
       "change_page": "Criar ou alterar uma página",
+      "change_page_data": "Criar ou alterar os dados das páginas",
       "find_things": "Encontrar algo pelo seu endereço ou nome",
       "delete_things": "Eliminar coisas",
       "addresses_remove": "Remover um endereço"
@@ -22394,7 +23367,6 @@
         "last": "Últimos cartões"
       },
       "form": {
-        "edit": "Nome e aspeto",
         "name": "Nome",
         "icon": "Símbolo",
         "iconUsual": "O habitual",
@@ -22441,6 +23413,10 @@
         "table": {
           "name": "Tabela",
           "about": "Uma das suas tabelas, ou uma das suas visualizações, sempre atualizada."
+        },
+        "values": {
+          "name": "Dados",
+          "about": "Números, datas, lugares e escolhas que os outros widgets acompanham. Altere um aqui e todos mudam."
         },
         "app": {
           "name": "Aplicação",
@@ -22757,6 +23733,139 @@
         "another": "Escolher outra imagem"
       },
       "emptySeen": "Ainda não há nada aqui.",
+      "settings": {
+        "open": "Definições",
+        "title": "Definições desta página",
+        "tabs": {
+          "looks": "Nome e aspeto",
+          "data": "Dados",
+          "sharing": "Partilha"
+        }
+      },
+      "data": {
+        "title": "Dados desta página",
+        "intro": "Um número de convidados, uma data, um lugar: escreva-o uma vez e todos os widgets que o usam acompanham, nesta página e nas suas outras. O Bragnan também o pode alterar, quando o pedir.",
+        "introSeen": "O que os widgets desta página partilham. O valor de cada um é alterado nos widgets, por quem pode alterar a página.",
+        "none": "Ainda não há dados.",
+        "full": "Tem {max} dados, tantos quantos podem existir. Elimine um para adicionar outro.",
+        "new": "Novos dados",
+        "change": "Alterar estes dados",
+        "make": "Criar",
+        "elsewhere": "Os seus outros dados",
+        "here": "Usar aqui",
+        "edit": "Alterar “{name}”",
+        "delete": "Eliminar “{name}”",
+        "nothing": "Ainda nada",
+        "workedOut": "Calculado",
+        "workedOutAbout": "Vem de uma fórmula ou de uma tabela. Altera-se por si próprio e não é escrito.",
+        "onEvery": "Em todas as suas páginas",
+        "onSome": "{count, plural, =0 {Em nenhuma página} one {Em # página} other {Em # páginas}}",
+        "label": "Nome",
+        "labelAbout": "O que as pessoas leem, como “Convidados”.",
+        "nameStays": "Numa nota ou num título, escreva {name}. Esse nome nunca muda, para que o que o usa continue a funcionar.",
+        "kind": "O que é",
+        "kinds": {
+          "number": {
+            "name": "Número",
+            "about": "Uma quantidade, um preço, uma percentagem"
+          },
+          "text": {
+            "name": "Texto",
+            "about": "Algumas palavras"
+          },
+          "date": {
+            "name": "Data",
+            "about": "Um dia"
+          },
+          "choice": {
+            "name": "Escolha",
+            "about": "Uma das opções que lista"
+          },
+          "switch": {
+            "name": "Sim ou não",
+            "about": "Ligado ou desligado"
+          },
+          "place": {
+            "name": "Lugar",
+            "about": "Uma cidade, para o tempo ou um mapa"
+          },
+          "places": {
+            "name": "Lista de lugares",
+            "about": "Vários lugares em ordem, cada um com um dia e uma nota"
+          }
+        },
+        "from": "De onde vem",
+        "ways": {
+          "typed": "Introduzido",
+          "formula": "Uma fórmula",
+          "table": "Uma tabela"
+        },
+        "waysAbout": {
+          "typed": "Introduz-se aqui ou num widget.",
+          "formula": "É calculado a partir dos seus outros dados e acompanha-os.",
+          "table": "Conta as linhas de uma tabela ou soma uma das suas colunas, sempre atualizado."
+        },
+        "formula": "Fórmula",
+        "formulaAbout": "Por exemplo price * guests. Também: round, min, max, avg, if e today para o dia atual. Uma data é um número de dias: duas datas são subtraídas.",
+        "putIn": "Colocar em:",
+        "viewAbout": "Apenas as linhas que esta visualização mostra.",
+        "counted": "O que é contado",
+        "rows": "O número de linhas",
+        "choices": "Opções",
+        "choicesAbout": "Introduza uma, depois Enter.",
+        "unit": "Unidade",
+        "unitAbout": "Escolha uma ou introduza uma palavra como “convidados”.",
+        "unitNone": "Nenhuma",
+        "units": "Unidades",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "step": "Passo",
+        "limitsAbout": "Estes podem ficar vazios. Com um mínimo e um máximo, mostra-se um controlo deslizante.",
+        "worth": "O seu valor",
+        "everywhere": "Em todas as suas páginas",
+        "everywhereAbout": "Desligado, apenas as páginas que escolher podem utilizá-lo. Quem vê uma página só recebe os dados que essa página utiliza.",
+        "pages": "Páginas que podem usá-lo",
+        "pagesChoose": "Escolher páginas",
+        "yes": "Sim",
+        "no": "Não",
+        "gone": "“{name}” já não está nos dados desta página.",
+        "problem": {
+          "formula": "Esta fórmula não devolve nada: algo está escrito errado nela ou ela divide por zero.",
+          "missing": "A sua fórmula precisa de dados que estão vazios ou foram eliminados.",
+          "table": "A sua tabela, a sua vista ou a sua coluna desapareceu, ou não a pode ver."
+        },
+        "waits": "A aguardar os seus dados: estão vazios ou foram eliminados.",
+        "tableWaits": "As suas linhas seguem dados que estão vazios ou foram eliminados. Preencha-os para as ver.",
+        "placeAdd": "Adicionar um lugar",
+        "placeUp": "Mover “{name}” para cima",
+        "placeDown": "Mover “{name}” para baixo",
+        "placeRemove": "Remover “{name}”",
+        "placeDay": "Dia em “{name}”",
+        "placeDayHint": "Dia",
+        "placeNote": "Nota sobre “{name}”",
+        "placeNoteHint": "Nota",
+        "shown": "O que mostra",
+        "shownAbout": "Cada um pode ser alterado no widget, a menos que seja calculado.",
+        "choose": "Escolher",
+        "follows": "Dados que os seus números seguem",
+        "followsAbout": "Uma fórmula ou um controlo desta resposta com o mesmo nome obtém o seu valor a partir daí.",
+        "noneToFollow": "Não há nenhum número, data ou sim-ou-não nos dados desta página.",
+        "whose": "De onde vem",
+        "own": {
+          "place": "Uma cidade",
+          "date": "Um dia"
+        },
+        "shared": "Dados da página",
+        "followed": "Qual",
+        "followedAbout": "Quando muda, este widget também muda.",
+        "where": "Apenas as linhas que correspondem",
+        "whereAbout": "A tabela segue os dados desta página: altere-a e serão mostradas outras linhas.",
+        "whereAdd": "Seguir dados",
+        "whereNone": "Nenhum dado desta página corresponde a uma coluna desta tabela.",
+        "whereColumn": "Coluna da condição {n}",
+        "whereValue": "Dados da condição {n}",
+        "whereRemove": "Remover condição {n}"
+      },
       "web": {
         "put": "Colocar na web",
         "address": "Endereço da página",
@@ -22860,6 +23969,26 @@
         "name": "Nome da página"
       },
       "arrangeInfo": "Move, redimensiona, altera e remove o que está nesta página. Cada alteração é guardada imediatamente.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: total",
+          "average": "{field}: média",
+          "least": "{field}: menor",
+          "most": "{field}: maior"
+        }
+      },
+      "currencies": "Mais usadas",
+      "refused": {
+        "required": "Este campo é obrigatório.",
+        "invalid": "Este valor não é válido.",
+        "length": "Comprimento errado.",
+        "too_many": "Muitos itens.",
+        "out_of_range": "Valor fora do intervalo.",
+        "value_circle": "Esta fórmula precisa de si própria, direta ou indiretamente através de outros dados.",
+        "value_unknown": "Esta fórmula refere dados que não existem.",
+        "value_computed": "Isto é calculado: não pode ser escrito.",
+        "value_needed": "Outros dados são calculados a partir deste. Altere primeiro a fórmula deles."
+      },
       "cancel": "Cancelar",
       "turns": "faz {age} anos",
       "goal": {
@@ -22920,6 +24049,11 @@
           "title": "Tirar “{name}” da sua lista?",
           "what": "Já não vê esta página. {owner} pode partilhá-la consigo novamente.",
           "do": "Tirar"
+        },
+        "pageValue": {
+          "title": "Eliminar “{name}”?",
+          "what": "{count, plural, =0 {Nenhuma página o usa.} one {# página usa-o: os seus widgets dizem que já não existe.} other {# páginas usam-no: os seus widgets dizem que já não existe.}} Isto não pode ser anulado.",
+          "do": "Eliminar"
         },
         "publicPage": {
           "title": "Tirar “{name}” da web?",
@@ -23289,6 +24423,7 @@
       "list_data_copies": "Se kopiorna av data",
       "list_pages": "Titta på sidorna",
       "change_page": "Skapa eller ändra en sida",
+      "change_page_data": "Skapa eller ändra sidornas data",
       "find_things": "Hitta något via dess adress eller namn",
       "delete_things": "Radera saker",
       "addresses_remove": "Ta bort en adress"
@@ -25695,7 +26830,6 @@
         "last": "Sista korten"
       },
       "form": {
-        "edit": "Namn och utseende",
         "name": "Namn",
         "icon": "Symbol",
         "iconUsual": "Den vanliga",
@@ -25742,6 +26876,10 @@
         "table": {
           "name": "Tabell",
           "about": "En av dina tabeller, eller en av dess vyer, alltid uppdaterad."
+        },
+        "values": {
+          "name": "Data",
+          "about": "Tal, datum, platser och val som de andra widgetarna följer. Ändra en här, och de ändras alla."
         },
         "app": {
           "name": "App",
@@ -26058,6 +27196,139 @@
         "another": "Välj en annan bild"
       },
       "emptySeen": "Inget här ännu.",
+      "settings": {
+        "open": "Inställningar",
+        "title": "Inställningar för denna sida",
+        "tabs": {
+          "looks": "Namn och utseende",
+          "data": "Data",
+          "sharing": "Delning"
+        }
+      },
+      "data": {
+        "title": "Data för denna sida",
+        "intro": "Ett antal gäster, ett datum, en plats: skriv det en gång, och varje widget som använder det följer med, på denna sida och på dina andra sidor. Bragnan kan ändra det också, när du ber om det.",
+        "introSeen": "Det som widgetarna på denna sida delar. Vad var och en är värd ändras i widgetarna, av dem som får ändra sidan.",
+        "none": "Ingen data än.",
+        "full": "Du har {max} dataposter, så många som det kan finnas. Radera en för att lägga till en annan.",
+        "new": "Ny data",
+        "change": "Ändra denna data",
+        "make": "Skapa",
+        "elsewhere": "Din andra data",
+        "here": "Använd här",
+        "edit": "Ändra ”{name}”",
+        "delete": "Radera ”{name}”",
+        "nothing": "Inget än",
+        "workedOut": "Beräknad",
+        "workedOutAbout": "Den kommer från en formel eller från en tabell. Den ändras av sig själv och skrivs inte in.",
+        "onEvery": "På alla dina sidor",
+        "onSome": "{count, plural, =0 {På ingen sida} one {På # sida} other {På # sidor}}",
+        "label": "Namn",
+        "labelAbout": "Det folk läser, till exempel ”Gäster”.",
+        "nameStays": "I en anteckning eller en titel, skriv {name}. Det namnet ändras aldrig, så att det som använder det fortsätter.",
+        "kind": "Vad det är",
+        "kinds": {
+          "number": {
+            "name": "Tal",
+            "about": "En mängd, ett pris, en procentandel"
+          },
+          "text": {
+            "name": "Text",
+            "about": "Några ord"
+          },
+          "date": {
+            "name": "Datum",
+            "about": "En dag"
+          },
+          "choice": {
+            "name": "Val",
+            "about": "Ett av valen du listar"
+          },
+          "switch": {
+            "name": "Ja eller nej",
+            "about": "På eller av"
+          },
+          "place": {
+            "name": "Plats",
+            "about": "En stad, för vädret eller en karta"
+          },
+          "places": {
+            "name": "Lista över platser",
+            "about": "Flera platser i ordning, var och en med en dag och en anteckning"
+          }
+        },
+        "from": "Var det kommer ifrån",
+        "ways": {
+          "typed": "Inskrivet",
+          "formula": "En formel",
+          "table": "En tabell"
+        },
+        "waysAbout": {
+          "typed": "Du skriver in det här eller i en widget.",
+          "formula": "Det beräknas från dina andra data och följer dem.",
+          "table": "Det räknar raderna i en tabell, eller summerar en av dess kolumner, alltid uppdaterat."
+        },
+        "formula": "Formel",
+        "formulaAbout": "Till exempel price * guests. Även: round, min, max, avg, if och today för den dag det är. Ett datum är ett antal dagar: två datum subtraheras.",
+        "putIn": "Lägg in:",
+        "viewAbout": "Endast de rader som denna vy visar.",
+        "counted": "Vad som räknas",
+        "rows": "Antalet rader",
+        "choices": "Val",
+        "choicesAbout": "Skriv ett, tryck sedan Enter.",
+        "unit": "Enhet",
+        "unitAbout": "Välj en, eller skriv ett ord som ”gäster”.",
+        "unitNone": "Ingen",
+        "units": "Enheter",
+        "min": "Minst",
+        "max": "Mest",
+        "step": "Steg",
+        "limitsAbout": "Dessa kan lämnas tomma. Med ett minsta och ett största värde visas ett skjutreglage.",
+        "worth": "Dess värde",
+        "everywhere": "På alla dina sidor",
+        "everywhereAbout": "Av, endast de sidor du väljer kan använda det. De som ser en sida får bara de data som sidan använder.",
+        "pages": "Sidor som kan använda det",
+        "pagesChoose": "Välj sidor",
+        "yes": "Ja",
+        "no": "Nej",
+        "gone": "”{name}” finns inte längre i denna sidas data.",
+        "problem": {
+          "formula": "Denna formel ger ingenting: något är fel skrivet i den, eller den dividerar med noll.",
+          "missing": "Dess formel behöver data som är tomma eller har raderats.",
+          "table": "Dess tabell, dess vy eller dess kolumn är borta, eller du kan inte se den."
+        },
+        "waits": "Väntar på sina data: de är tomma eller har raderats.",
+        "tableWaits": "Dess rader följer data som är tomma eller har raderats. Fyll i dem för att se dem.",
+        "placeAdd": "Lägg till en plats",
+        "placeUp": "Flytta ”{name}” uppåt",
+        "placeDown": "Flytta ”{name}” nedåt",
+        "placeRemove": "Ta bort ”{name}”",
+        "placeDay": "Dag på ”{name}”",
+        "placeDayHint": "Dag",
+        "placeNote": "Anteckning om ”{name}”",
+        "placeNoteHint": "Anteckning",
+        "shown": "Vad den visar",
+        "shownAbout": "Var och en kan ändras i widgeten, om den inte är beräknad.",
+        "choose": "Välj",
+        "follows": "Data som dess siffror följer",
+        "followsAbout": "En formel eller en kontroll i detta svar som har samma namn tar sitt värde därifrån.",
+        "noneToFollow": "Det finns inget tal, datum eller ja-eller-nejsvar i denna sidas data.",
+        "whose": "Varifrån den kommer",
+        "own": {
+          "place": "En stad",
+          "date": "En dag"
+        },
+        "shared": "Sidans data",
+        "followed": "Vilken",
+        "followedAbout": "När den ändras ändras även denna widget.",
+        "where": "Endast de rader som matchar",
+        "whereAbout": "Tabellen följer denna sidas data: ändra dem, och andra rader visas.",
+        "whereAdd": "Följ data",
+        "whereNone": "Inga data från denna sida passar ihop med en kolumn i denna tabell.",
+        "whereColumn": "Kolumn för villkor {n}",
+        "whereValue": "Data för villkor {n}",
+        "whereRemove": "Ta bort villkor {n}"
+      },
       "web": {
         "put": "Lägg upp på webben",
         "address": "Sidans adress",
@@ -26161,6 +27432,26 @@
         "name": "Sidans namn"
       },
       "arrangeInfo": "Flyttar, ändrar storlek på, ändrar och tar bort det som finns på denna sida. Varje ändring sparas direkt.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: totalt",
+          "average": "{field}: genomsnitt",
+          "least": "{field}: lägst",
+          "most": "{field}: högst"
+        }
+      },
+      "currencies": "Mest använda",
+      "refused": {
+        "required": "Detta fält är obligatoriskt.",
+        "invalid": "Detta värde är inte giltigt.",
+        "length": "Fel längd.",
+        "too_many": "För många objekt.",
+        "out_of_range": "Värdet är utanför intervallet.",
+        "value_circle": "Denna formel behöver sig själv, direkt eller via annan data.",
+        "value_unknown": "Denna formel anger data som inte finns.",
+        "value_computed": "Detta är beräknat: det kan inte skrivas in.",
+        "value_needed": "Annan data beräknas från denna. Ändra dess formel först."
+      },
       "cancel": "Avbryt",
       "turns": "blir {age}",
       "goal": {
@@ -26221,6 +27512,11 @@
           "title": "Ta bort ”{name}” från din lista?",
           "what": "Du ser inte den här sidan längre. {owner} kan dela den med dig igen.",
           "do": "Ta bort"
+        },
+        "pageValue": {
+          "title": "Radera ”{name}”?",
+          "what": "{count, plural, =0 {Ingen sida använder den.} one {# sida använder den: dess widgetar säger att den är borta.} other {# sidor använder den: deras widgetar säger att den är borta.}} Detta kan inte ångras.",
+          "do": "Radera"
         },
         "publicPage": {
           "title": "Ta bort ”{name}” från webben?",
@@ -26590,6 +27886,7 @@
       "list_data_copies": "Se kopierne af data",
       "list_pages": "Se på siderne",
       "change_page": "Opret eller ændr en side",
+      "change_page_data": "Opret eller ændr sidenes data",
       "find_things": "Find noget ud fra dets adresse eller navn",
       "delete_things": "Slet ting",
       "addresses_remove": "Fjern en adresse"
@@ -28996,7 +30293,6 @@
         "last": "Sidste kort"
       },
       "form": {
-        "edit": "Navn og udseende",
         "name": "Navn",
         "icon": "Symbol",
         "iconUsual": "Det sædvanlige",
@@ -29043,6 +30339,10 @@
         "table": {
           "name": "Tabel",
           "about": "En af dine tabeller eller en af dens visninger, altid opdateret."
+        },
+        "values": {
+          "name": "Data",
+          "about": "Tal, datoer, steder og valg, som de andre widgets følger. Ændr ét her, og de ændres alle."
         },
         "app": {
           "name": "App",
@@ -29359,6 +30659,139 @@
         "another": "Vælg et andet billede"
       },
       "emptySeen": "Intet her endnu.",
+      "settings": {
+        "open": "Indstillinger",
+        "title": "Indstillinger for denne side",
+        "tabs": {
+          "looks": "Navn og udseende",
+          "data": "Data",
+          "sharing": "Deling"
+        }
+      },
+      "data": {
+        "title": "Data på denne side",
+        "intro": "Et antal gæster, en dato, et sted: skriv det én gang, og hver widget, der bruger det, følger med, på denne side og på dine andre. Bragnan kan også ændre det, når du beder om det.",
+        "introSeen": "Det, som denne sides widgets deler. Hvad hvert enkelt er værd, ændres i widgetsene af dem, der må ændre siden.",
+        "none": "Ingen data endnu.",
+        "full": "Du har {max} stykker data, så mange som der kan være. Slet ét for at tilføje et andet.",
+        "new": "Nye data",
+        "change": "Ændr disse data",
+        "make": "Opret",
+        "elsewhere": "Dine andre data",
+        "here": "Brug her",
+        "edit": "Ændr “{name}”",
+        "delete": "Slet “{name}”",
+        "nothing": "Intet endnu",
+        "workedOut": "Beregnet",
+        "workedOutAbout": "Det kommer fra en formel eller fra en tabel. Det ændrer sig af sig selv og skrives ikke ind.",
+        "onEvery": "På alle dine sider",
+        "onSome": "{count, plural, =0 {På ingen side} one {På # side} other {På # sider}}",
+        "label": "Navn",
+        "labelAbout": "Det, folk læser, såsom “Gæster”.",
+        "nameStays": "I en note eller en titel skal du skrive {name}. Det navn ændrer sig aldrig, så det, der bruger det, fortsætter.",
+        "kind": "Hvad det er",
+        "kinds": {
+          "number": {
+            "name": "Tal",
+            "about": "En mængde, en pris, en procentdel"
+          },
+          "text": {
+            "name": "Tekst",
+            "about": "Et par ord"
+          },
+          "date": {
+            "name": "Dato",
+            "about": "En dag"
+          },
+          "choice": {
+            "name": "Valg",
+            "about": "En af de valgmuligheder, du angiver"
+          },
+          "switch": {
+            "name": "Ja eller nej",
+            "about": "Til eller fra"
+          },
+          "place": {
+            "name": "Sted",
+            "about": "En by, til vejret eller et kort"
+          },
+          "places": {
+            "name": "Liste over steder",
+            "about": "Flere steder i rækkefølge, hver med en dag og en note"
+          }
+        },
+        "from": "Hvor det kommer fra",
+        "ways": {
+          "typed": "Indtastet",
+          "formula": "En formel",
+          "table": "En tabel"
+        },
+        "waysAbout": {
+          "typed": "Du indtaster det her eller i en widget.",
+          "formula": "Det beregnes ud fra dine andre data og følger dem.",
+          "table": "Det tæller rækkerne i en tabel eller lægger en af dens kolonner sammen, altid opdateret."
+        },
+        "formula": "Formel",
+        "formulaAbout": "For eksempel pris * gæster. Også: round, min, max, avg, if og today for den dag, det er. En dato er et antal dage: to datoer trækkes fra hinanden.",
+        "putIn": "Sæt ind:",
+        "viewAbout": "Kun de rækker, denne visning viser.",
+        "counted": "Hvad der tælles",
+        "rows": "Antallet af rækker",
+        "choices": "Valgmuligheder",
+        "choicesAbout": "Skriv én, og tryk derefter på Enter.",
+        "unit": "Enhed",
+        "unitAbout": "Vælg én, eller skriv et ord som “gæster”.",
+        "unitNone": "Ingen",
+        "units": "Enheder",
+        "min": "Mindst",
+        "max": "Højst",
+        "step": "Trin",
+        "limitsAbout": "Disse kan stå tomme. Med en minimumsværdi og en maksimumsværdi vises en skyder.",
+        "worth": "Dens værdi",
+        "everywhere": "På alle dine sider",
+        "everywhereAbout": "Fra: kun de sider, du vælger, kan bruge det. De, der ser en side, får kun de data, som siden bruger.",
+        "pages": "Sider, der kan bruge det",
+        "pagesChoose": "Vælg sider",
+        "yes": "Ja",
+        "no": "Nej",
+        "gone": "“{name}” er ikke længere i dataene på denne side.",
+        "problem": {
+          "formula": "Denne formel giver intet: noget er skrevet forkert i den, eller den dividerer med nul.",
+          "missing": "Dens formel kræver data, der er tomme eller blev slettet.",
+          "table": "Dens tabel, dens visning eller dens kolonne er væk, eller du kan ikke se den."
+        },
+        "waits": "Venter på sine data: de er tomme eller blev slettet.",
+        "tableWaits": "Dens rækker følger data, der er tomme eller blev slettet. Udfyld dem for at se dem.",
+        "placeAdd": "Tilføj et sted",
+        "placeUp": "Flyt “{name}” op",
+        "placeDown": "Flyt “{name}” ned",
+        "placeRemove": "Fjern “{name}”",
+        "placeDay": "Dag på “{name}”",
+        "placeDayHint": "Dag",
+        "placeNote": "Note om “{name}”",
+        "placeNoteHint": "Note",
+        "shown": "Hvad den viser",
+        "shownAbout": "Hver enkelt kan ændres i widgetten, medmindre den er beregnet.",
+        "choose": "Vælg",
+        "follows": "Data, som dens tal følger",
+        "followsAbout": "En formel eller en kontrol af dette svar med samme navn tager sin værdi derfra.",
+        "noneToFollow": "Der er intet tal, ingen dato og intet ja-eller-nej i dataene på denne side.",
+        "whose": "Hvor den kommer fra",
+        "own": {
+          "place": "En by",
+          "date": "En dag"
+        },
+        "shared": "Data på siden",
+        "followed": "Hvilken",
+        "followedAbout": "Når den ændres, ændres denne widget også.",
+        "where": "Kun de rækker, der matcher",
+        "whereAbout": "Tabellen følger dataene på denne side: ændr dem, og andre rækker vises.",
+        "whereAdd": "Følg data",
+        "whereNone": "Ingen data på denne side passer til en kolonne i denne tabel.",
+        "whereColumn": "Kolonne for betingelse {n}",
+        "whereValue": "Data for betingelse {n}",
+        "whereRemove": "Fjern betingelse {n}"
+      },
       "web": {
         "put": "Læg på nettet",
         "address": "Sidens adresse",
@@ -29462,6 +30895,26 @@
         "name": "Navn på siden"
       },
       "arrangeInfo": "Flytter, ændrer størrelse på, ændrer og fjerner det, der er på denne side. Hver ændring gemmes med det samme.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: total",
+          "average": "{field}: gennemsnit",
+          "least": "{field}: laveste",
+          "most": "{field}: højeste"
+        }
+      },
+      "currencies": "Mest brugte",
+      "refused": {
+        "required": "Dette felt er påkrævet.",
+        "invalid": "Denne værdi er ikke gyldig.",
+        "length": "Forkert længde.",
+        "too_many": "For mange elementer.",
+        "out_of_range": "Værdi uden for rækkevidde.",
+        "value_circle": "Denne formel har brug for sig selv, direkte eller gennem andre data.",
+        "value_unknown": "Denne formel nævner data, der ikke findes.",
+        "value_computed": "Dette er beregnet: det kan ikke skrives ind.",
+        "value_needed": "Andre data beregnes ud fra dette. Ændr først dets formel."
+      },
       "cancel": "Annuller",
       "turns": "bliver {age}",
       "goal": {
@@ -29522,6 +30975,11 @@
           "title": "Tag “{name}” af din liste?",
           "what": "Du ser ikke længere denne side. {owner} kan dele den med dig igen.",
           "do": "Tag af"
+        },
+        "pageValue": {
+          "title": "Slet “{name}”?",
+          "what": "{count, plural, =0 {Ingen side bruger det.} one {# side bruger det: dens widgets siger, at det er væk.} other {# sider bruger det: deres widgets siger, at det er væk.}} Dette kan ikke fortrydes.",
+          "do": "Slet"
         },
         "publicPage": {
           "title": "Tag “{name}” af nettet?",
@@ -29891,6 +31349,7 @@
       "list_data_copies": "Se kopiene av data",
       "list_pages": "Se på sidene",
       "change_page": "Lag eller endre en side",
+      "change_page_data": "Lag eller endre dataene til sider",
       "find_things": "Finn noe ved hjelp av adressen eller navnet",
       "delete_things": "Slett ting",
       "addresses_remove": "Fjern en adresse"
@@ -32297,7 +33756,6 @@
         "last": "Siste kort"
       },
       "form": {
-        "edit": "Navn og utseende",
         "name": "Navn",
         "icon": "Symbol",
         "iconUsual": "Det vanlige",
@@ -32344,6 +33802,10 @@
         "table": {
           "name": "Tabell",
           "about": "En av tabellene dine, eller en av visningene til den, alltid oppdatert."
+        },
+        "values": {
+          "name": "Data",
+          "about": "Tall, datoer, steder og valg som de andre widgetene følger. Endre ett her, og de endres alle."
         },
         "app": {
           "name": "App",
@@ -32660,6 +34122,139 @@
         "another": "Velg et annet bilde"
       },
       "emptySeen": "Ingenting her ennå.",
+      "settings": {
+        "open": "Innstillinger",
+        "title": "Innstillinger for denne siden",
+        "tabs": {
+          "looks": "Navn og utseende",
+          "data": "Data",
+          "sharing": "Deling"
+        }
+      },
+      "data": {
+        "title": "Data for denne siden",
+        "intro": "Et antall gjester, en dato, et sted: skriv det én gang, og hver widget som bruker det, følger med, på denne siden og på de andre sidene dine. Bragnan kan også endre det, når du ber om det.",
+        "introSeen": "Det widgetene på denne siden deler. Hva hver av dem er verdt, endres i widgetene, av dem som har lov til å endre siden.",
+        "none": "Ingen data ennå.",
+        "full": "Du har {max} dataelementer, så mange som det kan være. Slett ett for å legge til et annet.",
+        "new": "Nye data",
+        "change": "Endre disse dataene",
+        "make": "Opprett",
+        "elsewhere": "Dine andre data",
+        "here": "Bruk her",
+        "edit": "Endre «{name}»",
+        "delete": "Slett «{name}»",
+        "nothing": "Ingenting ennå",
+        "workedOut": "Beregnet",
+        "workedOutAbout": "Det kommer fra en formel eller fra en tabell. Det endres av seg selv, og skrives ikke inn.",
+        "onEvery": "På alle sidene dine",
+        "onSome": "{count, plural, =0 {På ingen side} one {På # side} other {På # sider}}",
+        "label": "Navn",
+        "labelAbout": "Det personer leser, for eksempel «Gjester».",
+        "nameStays": "I et notat eller en tittel, skriv {name}. Det navnet endres aldri, slik at det som bruker det, fortsetter å virke.",
+        "kind": "Hva det er",
+        "kinds": {
+          "number": {
+            "name": "Tall",
+            "about": "En mengde, en pris, en prosentandel"
+          },
+          "text": {
+            "name": "Tekst",
+            "about": "Noen få ord"
+          },
+          "date": {
+            "name": "Dato",
+            "about": "En dag"
+          },
+          "choice": {
+            "name": "Valg",
+            "about": "Et av valgene du lister opp"
+          },
+          "switch": {
+            "name": "Ja eller nei",
+            "about": "På eller av"
+          },
+          "place": {
+            "name": "Sted",
+            "about": "En by, for været eller et kart"
+          },
+          "places": {
+            "name": "Liste over steder",
+            "about": "Flere steder i rekkefølge, hvert med en dag og et notat"
+          }
+        },
+        "from": "Hvor det kommer fra",
+        "ways": {
+          "typed": "Skrevet inn",
+          "formula": "En formel",
+          "table": "En tabell"
+        },
+        "waysAbout": {
+          "typed": "Du skriver det inn her eller i en widget.",
+          "formula": "Det beregnes fra de andre dataene dine og følger dem.",
+          "table": "Det teller radene i en tabell, eller summerer en av kolonnene, alltid oppdatert."
+        },
+        "formula": "Formel",
+        "formulaAbout": "For eksempel pris * gjester. Også: round, min, max, avg, if og today for dagen det er. En dato er et antall dager: to datoer trekkes fra hverandre.",
+        "putIn": "Legg inn:",
+        "viewAbout": "Bare radene denne visningen viser.",
+        "counted": "Hva som telles",
+        "rows": "Antall rader",
+        "choices": "Valg",
+        "choicesAbout": "Skriv ett, og trykk Enter.",
+        "unit": "Enhet",
+        "unitAbout": "Velg én, eller skriv et ord som «gjester».",
+        "unitNone": "Ingen",
+        "units": "Enheter",
+        "min": "Minst",
+        "max": "Mest",
+        "step": "Steg",
+        "limitsAbout": "Disse kan stå tomme. Med både minst og mest vises en glidebryter.",
+        "worth": "Verdien",
+        "everywhere": "På alle sidene dine",
+        "everywhereAbout": "Av: bare sidene du velger kan bruke det. De som ser en side, får bare dataene den siden bruker.",
+        "pages": "Sider som kan bruke det",
+        "pagesChoose": "Velg sider",
+        "yes": "Ja",
+        "no": "Nei",
+        "gone": "«{name}» er ikke lenger i dataene på denne siden.",
+        "problem": {
+          "formula": "Denne formelen gir ingenting: noe er skrevet feil i den, eller den deler på null.",
+          "missing": "Formelen trenger data som er tomme eller ble slettet.",
+          "table": "Tabellen, visningen eller kolonnen er borte, eller du kan ikke se den."
+        },
+        "waits": "Venter på dataene sine: de er tomme eller ble slettet.",
+        "tableWaits": "Radene følger data som er tomme eller ble slettet. Fyll dem inn for å se dem.",
+        "placeAdd": "Legg til et sted",
+        "placeUp": "Flytt «{name}» opp",
+        "placeDown": "Flytt «{name}» ned",
+        "placeRemove": "Fjern «{name}»",
+        "placeDay": "Dag på «{name}»",
+        "placeDayHint": "Dag",
+        "placeNote": "Notat om «{name}»",
+        "placeNoteHint": "Notat",
+        "shown": "Hva den viser",
+        "shownAbout": "Hver av dem kan endres i widgeten, med mindre den er beregnet.",
+        "choose": "Velg",
+        "follows": "Data som tallene følger",
+        "followsAbout": "En formel eller en kontroll for dette svaret med samme navn henter verdien sin derfra.",
+        "noneToFollow": "Det finnes verken tall, dato eller ja-eller-nei i dataene på denne siden.",
+        "whose": "Hvor den kommer fra",
+        "own": {
+          "place": "En by",
+          "date": "En dag"
+        },
+        "shared": "Data på siden",
+        "followed": "Hvilken",
+        "followedAbout": "Når den endres, endres denne widgeten også.",
+        "where": "Bare radene som samsvarer",
+        "whereAbout": "Tabellen følger dataene på denne siden: endre dem, og andre rader vises.",
+        "whereAdd": "Følg data",
+        "whereNone": "Ingen data på denne siden passer med en kolonne i denne tabellen.",
+        "whereColumn": "Kolonne for betingelse {n}",
+        "whereValue": "Data for betingelse {n}",
+        "whereRemove": "Fjern betingelse {n}"
+      },
       "web": {
         "put": "Legg ut på nettet",
         "address": "Adresse til siden",
@@ -32763,6 +34358,26 @@
         "name": "Navn på siden"
       },
       "arrangeInfo": "Flytter, endrer størrelse på, endrer og fjerner det som er på denne siden. Hver endring lagres med en gang.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: totalt",
+          "average": "{field}: gjennomsnitt",
+          "least": "{field}: laveste",
+          "most": "{field}: høyeste"
+        }
+      },
+      "currencies": "Mest brukt",
+      "refused": {
+        "required": "Dette feltet er obligatorisk.",
+        "invalid": "Denne verdien er ikke gyldig.",
+        "length": "Feil lengde.",
+        "too_many": "For mange elementer.",
+        "out_of_range": "Verdi utenfor rekkevidde.",
+        "value_circle": "Denne formelen trenger seg selv, direkte eller gjennom andre data.",
+        "value_unknown": "Denne formelen nevner data som ikke finnes.",
+        "value_computed": "Dette er beregnet: det kan ikke skrives inn.",
+        "value_needed": "Andre data beregnes fra dette. Endre formelen først."
+      },
       "cancel": "Avbryt",
       "turns": "blir {age} år",
       "goal": {
@@ -32823,6 +34438,11 @@
           "title": "Ta «{name}» av listen din?",
           "what": "Du ser ikke denne siden lenger. {owner} kan dele den med deg igjen.",
           "do": "Ta av"
+        },
+        "pageValue": {
+          "title": "Slette «{name}»?",
+          "what": "{count, plural, =0 {Ingen side bruker det.} one {# side bruker det: widgetene sier at det er borte.} other {# sider bruker det: widgetene sier at det er borte.}} Dette kan ikke angres.",
+          "do": "Slett"
         },
         "publicPage": {
           "title": "Ta «{name}» av nettet?",
@@ -33192,6 +34812,7 @@
       "list_data_copies": "Näytä tietokopiot",
       "list_pages": "Katso sivuja",
       "change_page": "Tee tai muuta sivua",
+      "change_page_data": "Tee tai muuta sivujen tietoja",
       "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
       "delete_things": "Poista asioita",
       "addresses_remove": "Poista osoite"
@@ -35598,7 +37219,6 @@
         "last": "Viimeiset kortit"
       },
       "form": {
-        "edit": "Nimi ja ulkoasu",
         "name": "Nimi",
         "icon": "Symboli",
         "iconUsual": "Tavallinen",
@@ -35645,6 +37265,10 @@
         "table": {
           "name": "Taulukko",
           "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla."
+        },
+        "values": {
+          "name": "Tiedot",
+          "about": "Luvut, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, niin ne kaikki muuttuvat."
         },
         "app": {
           "name": "Sovellus",
@@ -35961,6 +37585,139 @@
         "another": "Valitse toinen kuva"
       },
       "emptySeen": "Täällä ei ole vielä mitään.",
+      "settings": {
+        "open": "Asetukset",
+        "title": "Tämän sivun asetukset",
+        "tabs": {
+          "looks": "Nimi ja ulkoasu",
+          "data": "Tiedot",
+          "sharing": "Jakaminen"
+        }
+      },
+      "data": {
+        "title": "Tämän sivun tiedot",
+        "intro": "Vierasmäärä, päivämäärä, paikka: kirjoita se kerran, niin jokainen sitä käyttävä widget seuraa, tällä sivulla ja muilla sivuillasi. Bragnan voi myös muuttaa sitä, kun pyydät.",
+        "introSeen": "Mitä tämän sivun widgetit jakavat. Kunkin arvoa muutetaan widgeteissä niiden toimesta, jotka saavat muuttaa sivua.",
+        "none": "Ei vielä tietoja.",
+        "full": "Sinulla on {max} tietoa, niin monta kuin voi olla. Poista yksi lisätäksesi toisen.",
+        "new": "Uusi tieto",
+        "change": "Muuta tätä tietoa",
+        "make": "Luo",
+        "elsewhere": "Muut tietosi",
+        "here": "Käytä täällä",
+        "edit": "Muuta ”{name}”",
+        "delete": "Poista ”{name}”",
+        "nothing": "Ei vielä mitään",
+        "workedOut": "Laskettu",
+        "workedOutAbout": "Se tulee kaavasta tai taulukosta. Se muuttuu itsestään, eikä sitä kirjoiteta.",
+        "onEvery": "Kaikilla sivuillasi",
+        "onSome": "{count, plural, =0 {Ei millään sivulla} one {# sivulla} other {# sivulla}}",
+        "label": "Nimi",
+        "labelAbout": "Mitä ihmiset lukevat, kuten ”Vieraat”.",
+        "nameStays": "Kirjoita muistiinpanoon tai otsikkoon {name}. Se nimi ei koskaan muutu, jotta sitä käyttävät asiat toimivat edelleen.",
+        "kind": "Mitä se on",
+        "kinds": {
+          "number": {
+            "name": "Luku",
+            "about": "Määrä, hinta, prosentti"
+          },
+          "text": {
+            "name": "Teksti",
+            "about": "Muutama sana"
+          },
+          "date": {
+            "name": "Päivämäärä",
+            "about": "Päivä"
+          },
+          "choice": {
+            "name": "Valinta",
+            "about": "Yksi listaamistasi vaihtoehdoista"
+          },
+          "switch": {
+            "name": "Kyllä tai ei",
+            "about": "Päällä tai pois"
+          },
+          "place": {
+            "name": "Paikka",
+            "about": "Kaupunki, säätä tai karttaa varten"
+          },
+          "places": {
+            "name": "Paikkojen lista",
+            "about": "Useita paikkoja järjestyksessä, kullakin päivä ja muistiinpano"
+          }
+        },
+        "from": "Mistä se tulee",
+        "ways": {
+          "typed": "Kirjoitettu",
+          "formula": "Kaava",
+          "table": "Taulukko"
+        },
+        "waysAbout": {
+          "typed": "Kirjoitat sen tähän tai widgettiin.",
+          "formula": "Se lasketaan muista tiedoistasi ja seuraa niitä.",
+          "table": "Se laskee taulukon rivit tai summaa yhden sen sarakkeista, aina ajan tasalla."
+        },
+        "formula": "Kaava",
+        "formulaAbout": "Esimerkiksi price * guests. Myös: round, min, max, avg, if ja today kuluvan päivän arvolle. Päivämäärä on päivien lukumäärä: kaksi päivämäärää vähennetään toisistaan.",
+        "putIn": "Syötä:",
+        "viewAbout": "Vain tämän näkymän näyttämät rivit.",
+        "counted": "Mitä lasketaan",
+        "rows": "Rivien määrä",
+        "choices": "Vaihtoehdot",
+        "choicesAbout": "Kirjoita yksi ja paina Enter.",
+        "unit": "Yksikkö",
+        "unitAbout": "Valitse yksi tai kirjoita sana, kuten ”vieraat”.",
+        "unitNone": "Ei mitään",
+        "units": "Yksiköt",
+        "min": "Vähintään",
+        "max": "Enintään",
+        "step": "Askel",
+        "limitsAbout": "Nämä voivat jäädä tyhjiksi. Kun vähimmäis- ja enimmäisarvo on asetettu, näytetään liukusäädin.",
+        "worth": "Sen arvo",
+        "everywhere": "Kaikilla sivuillasi",
+        "everywhereAbout": "Pois käytöstä: vain valitsemasi sivut voivat käyttää sitä. Sivun näkevät saavat vain sen sivun käyttämät tiedot.",
+        "pages": "Sivut, jotka voivat käyttää sitä",
+        "pagesChoose": "Valitse sivut",
+        "yes": "Kyllä",
+        "no": "Ei",
+        "gone": "”{name}” ei ole enää tämän sivun tiedoissa.",
+        "problem": {
+          "formula": "Tämä kaava ei anna mitään: siinä on jotain kirjoitettu väärin tai se jakaa nollalla.",
+          "missing": "Sen kaava tarvitsee tietoja, jotka ovat tyhjiä tai poistettuja.",
+          "table": "Sen taulukko, näkymä tai sarake on poissa, tai et voi nähdä sitä."
+        },
+        "waits": "Odottaa tietojaan: ne ovat tyhjiä tai poistettuja.",
+        "tableWaits": "Sen rivit seuraavat tietoja, jotka ovat tyhjiä tai poistettuja. Täytä ne nähdäksesi rivit.",
+        "placeAdd": "Lisää paikka",
+        "placeUp": "Siirrä ”{name}” ylös",
+        "placeDown": "Siirrä ”{name}” alas",
+        "placeRemove": "Poista ”{name}”",
+        "placeDay": "Päivä paikassa ”{name}”",
+        "placeDayHint": "Päivä",
+        "placeNote": "Muistiinpano paikasta ”{name}”",
+        "placeNoteHint": "Muistiinpano",
+        "shown": "Mitä se näyttää",
+        "shownAbout": "Jokainen voidaan muuttaa widgetissä, ellei se ole laskettu.",
+        "choose": "Valitse",
+        "follows": "Data, jota sen numerot seuraavat",
+        "followsAbout": "Saman niminen kaava tai tämän vastauksen ohjain ottaa arvonsa sieltä.",
+        "noneToFollow": "Tämän sivun datassa ei ole numeroa, päivämäärää tai kyllä-tai-ei-arvoa.",
+        "whose": "Mistä se tulee",
+        "own": {
+          "place": "Kaupunki",
+          "date": "Päivä"
+        },
+        "shared": "Sivun data",
+        "followed": "Mikä",
+        "followedAbout": "Kun se muuttuu, myös tämä widget muuttuu.",
+        "where": "Vain rivit, jotka täsmäävät",
+        "whereAbout": "Taulukko seuraa tämän sivun dataa: muuta sitä, niin muita rivejä näytetään.",
+        "whereAdd": "Seuraa dataa",
+        "whereNone": "Mikään tämän sivun data ei vastaa tämän taulukon saraketta.",
+        "whereColumn": "Ehdon {n} sarake",
+        "whereValue": "Ehdon {n} data",
+        "whereRemove": "Poista ehto {n}"
+      },
       "web": {
         "put": "Laita verkkoon",
         "address": "Sivun osoite",
@@ -36064,6 +37821,26 @@
         "name": "Sivun nimi"
       },
       "arrangeInfo": "Siirtää, muuttaa kokoa, muokkaa ja poistaa tällä sivulla olevaa. Jokainen muutos tallennetaan heti.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: yhteensä",
+          "average": "{field}: keskiarvo",
+          "least": "{field}: pienin",
+          "most": "{field}: suurin"
+        }
+      },
+      "currencies": "Eniten käytetyt",
+      "refused": {
+        "required": "Tämä kenttä on pakollinen.",
+        "invalid": "Tämä arvo ei ole kelvollinen.",
+        "length": "Väärä pituus.",
+        "too_many": "Liian monta kohdetta.",
+        "out_of_range": "Arvo on sallitun alueen ulkopuolella.",
+        "value_circle": "Tämä kaava tarvitsee itseään, suoraan tai muiden tietojen kautta.",
+        "value_unknown": "Tämä kaava nimeää tietoja, joita ei ole olemassa.",
+        "value_computed": "Tämä on laskettu: sitä ei voi kirjoittaa.",
+        "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa."
+      },
       "cancel": "Peruuta",
       "turns": "täyttää {age}",
       "goal": {
@@ -36123,6 +37900,11 @@
         "pageLeave": {
           "title": "Poistetaanko ”{name}” listaltasi?",
           "what": "Et enää näe tätä sivua. {owner} voi jakaa sen kanssasi uudelleen.",
+          "do": "Poista"
+        },
+        "pageValue": {
+          "title": "Poistetaanko ”{name}”?",
+          "what": "{count, plural, =0 {Mikään sivu ei käytä sitä.} one {# sivu käyttää sitä: sen widgetit sanovat, että se on poissa.} other {# sivua käyttää sitä: niiden widgetit sanovat, että se on poissa.}} Tätä ei voi perua.",
           "do": "Poista"
         },
         "publicPage": {
@@ -36493,6 +38275,7 @@
       "list_data_copies": "查看数据副本",
       "list_pages": "查看页面",
       "change_page": "创建或更改页面",
+      "change_page_data": "创建或更改页面数据",
       "find_things": "通过地址或名称查找内容",
       "delete_things": "删除内容",
       "addresses_remove": "移除地址"
@@ -38899,7 +40682,6 @@
         "last": "最后一组卡片"
       },
       "form": {
-        "edit": "名称与外观",
         "name": "名称",
         "icon": "符号",
         "iconUsual": "默认符号",
@@ -38946,6 +40728,10 @@
         "table": {
           "name": "表格",
           "about": "您的某个表格或其某个视图，始终保持最新。"
+        },
+        "values": {
+          "name": "数据",
+          "about": "其他小组件会跟随的数字、日期、地点和选项。在这里更改一个，它们都会随之更改。"
         },
         "app": {
           "name": "应用",
@@ -39262,6 +41048,139 @@
         "another": "选择另一张图片"
       },
       "emptySeen": "这里还没有内容。",
+      "settings": {
+        "open": "设置",
+        "title": "此页面的设置",
+        "tabs": {
+          "looks": "名称与外观",
+          "data": "数据",
+          "sharing": "共享"
+        }
+      },
+      "data": {
+        "title": "此页面的数据",
+        "intro": "宾客人数、日期、地点：写一次，所有使用它的小组件都会跟随，在此页面和您的其他页面上都是如此。当您要求时，Bragnan 也可以更改它。",
+        "introSeen": "此页面小组件共享的内容。每个数据的值由获准更改页面的人在小组件中更改。",
+        "none": "尚无数据。",
+        "full": "您已有 {max} 项数据，已达到上限。删除一项以添加另一项。",
+        "new": "新建数据",
+        "change": "更改此数据",
+        "make": "创建",
+        "elsewhere": "您的其他数据",
+        "here": "在此使用",
+        "edit": "更改“{name}”",
+        "delete": "删除“{name}”",
+        "nothing": "尚无内容",
+        "workedOut": "计算得出",
+        "workedOutAbout": "它来自公式或表格。它会自行更改，无法手动输入。",
+        "onEvery": "在您的所有页面上",
+        "onSome": "{count, plural, =0 {不在任何页面上} one {在 # 个页面上} other {在 # 个页面上}}",
+        "label": "名称",
+        "labelAbout": "人们看到的内容，例如“宾客”。",
+        "nameStays": "在笔记或标题中，请写 {name}。该名称永不改变，因此使用它的内容会继续有效。",
+        "kind": "类型",
+        "kinds": {
+          "number": {
+            "name": "数字",
+            "about": "数量、价格、百分比"
+          },
+          "text": {
+            "name": "文本",
+            "about": "几个词"
+          },
+          "date": {
+            "name": "日期",
+            "about": "某一天"
+          },
+          "choice": {
+            "name": "选项",
+            "about": "您列出的选项之一"
+          },
+          "switch": {
+            "name": "是或否",
+            "about": "开启或关闭"
+          },
+          "place": {
+            "name": "地点",
+            "about": "一个城市，用于天气或地图"
+          },
+          "places": {
+            "name": "地点列表",
+            "about": "按顺序排列的多个地点，每个地点都有一天和一条备注"
+          }
+        },
+        "from": "来源",
+        "ways": {
+          "typed": "手动输入",
+          "formula": "公式",
+          "table": "表格"
+        },
+        "waysAbout": {
+          "typed": "您在这里或小组件中输入它。",
+          "formula": "它根据您的其他数据计算得出，并随之更新。",
+          "table": "它统计表格的行数，或对其中一列求和，始终保持最新。"
+        },
+        "formula": "公式",
+        "formulaAbout": "例如 price * guests。还可以使用：round、min、max、avg、if，以及表示当天的 today。日期以天数表示：两个日期相减。",
+        "putIn": "填入：",
+        "viewAbout": "仅限此视图显示的行。",
+        "counted": "统计内容",
+        "rows": "行数",
+        "choices": "选项",
+        "choicesAbout": "输入一个，然后按 Enter。",
+        "unit": "单位",
+        "unitAbout": "选择一个，或输入一个词，例如“guests”。",
+        "unitNone": "无",
+        "units": "单位",
+        "min": "最小值",
+        "max": "最大值",
+        "step": "步长",
+        "limitsAbout": "这些可以留空。设置了最小值和最大值后，会显示滑块。",
+        "worth": "其值",
+        "everywhere": "在所有页面上",
+        "everywhereAbout": "关闭后，只有您选择的页面可以使用它。查看页面的人只能获取该页面使用的数据。",
+        "pages": "可以使用它的页面",
+        "pagesChoose": "选择页面",
+        "yes": "是",
+        "no": "否",
+        "gone": "“{name}”已不在本页面的数据中。",
+        "problem": {
+          "formula": "此公式没有结果：其中某处写错了，或者除以了零。",
+          "missing": "其公式需要的数据为空或已被删除。",
+          "table": "其表格、视图或列已不存在，或者您无法看到它。"
+        },
+        "waits": "正在等待其数据：数据为空或已被删除。",
+        "tableWaits": "其行跟随的数据为空或已被删除。填写数据后即可看到这些行。",
+        "placeAdd": "添加地点",
+        "placeUp": "将“{name}”上移",
+        "placeDown": "将“{name}”下移",
+        "placeRemove": "移除“{name}”",
+        "placeDay": "“{name}”的日期",
+        "placeDayHint": "日期",
+        "placeNote": "关于“{name}”的备注",
+        "placeNoteHint": "备注",
+        "shown": "显示内容",
+        "shownAbout": "除非是计算得出的，否则每一项都可以在小组件中更改。",
+        "choose": "选择",
+        "follows": "其数值所跟随的数据",
+        "followsAbout": "此答案中同名的公式或控件会从那里获取其值。",
+        "noneToFollow": "此页面的数据中没有数字、日期或是否选项。",
+        "whose": "数据来源",
+        "own": {
+          "place": "城市",
+          "date": "日期"
+        },
+        "shared": "页面数据",
+        "followed": "跟随哪一项",
+        "followedAbout": "当它变化时，此小组件也会随之变化。",
+        "where": "仅匹配的行",
+        "whereAbout": "表格跟随此页面的数据：更改它，就会显示其他行。",
+        "whereAdd": "跟随数据",
+        "whereNone": "此页面的数据没有与表格列对应的项。",
+        "whereColumn": "条件 {n} 的列",
+        "whereValue": "条件 {n} 的数据",
+        "whereRemove": "移除条件 {n}"
+      },
       "web": {
         "put": "发布到网上",
         "address": "页面地址",
@@ -39365,6 +41284,26 @@
         "name": "页面名称"
       },
       "arrangeInfo": "移动、调整大小、更改和移除此页面上的内容。每次更改都会立即保存。",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}：总计",
+          "average": "{field}：平均值",
+          "least": "{field}：最低值",
+          "most": "{field}：最高值"
+        }
+      },
+      "currencies": "最常用",
+      "refused": {
+        "required": "此字段为必填项。",
+        "invalid": "此值无效。",
+        "length": "长度错误。",
+        "too_many": "项目过多。",
+        "out_of_range": "数值超出范围。",
+        "value_circle": "此公式直接或通过其他数据引用了自身。",
+        "value_unknown": "此公式引用了不存在的数据。",
+        "value_computed": "这是计算得出的：无法手动输入。",
+        "value_needed": "其他数据由此数据计算得出。请先更改其公式。"
+      },
       "cancel": "取消",
       "turns": "满{age}岁",
       "goal": {
@@ -39425,6 +41364,11 @@
           "title": "将“{name}”从您的列表中移除？",
           "what": "您将不再看到此页面。{owner} 可以再次与您共享。",
           "do": "移除"
+        },
+        "pageValue": {
+          "title": "删除“{name}”？",
+          "what": "{count, plural, =0 {没有页面使用它。} one {# 个页面使用它：该页面的小组件会显示它已不存在。} other {# 个页面使用它：这些页面上的小组件会显示它已不存在。}} 此操作无法撤销。",
+          "do": "删除"
         },
         "publicPage": {
           "title": "将“{name}”从网上撤下？",
@@ -39794,6 +41738,7 @@
       "list_data_copies": "データのコピーを確認",
       "list_pages": "ページを見る",
       "change_page": "ページを作成または変更する",
+      "change_page_data": "ページのデータを作成または変更",
       "find_things": "アドレスまたは名前で何かを探します",
       "delete_things": "ものを削除します",
       "addresses_remove": "アドレスを削除します"
@@ -42200,7 +44145,6 @@
         "last": "最後のカード"
       },
       "form": {
-        "edit": "名前と見た目",
         "name": "名前",
         "icon": "シンボル",
         "iconUsual": "通常のもの",
@@ -42247,6 +44191,10 @@
         "table": {
           "name": "表",
           "about": "自分の表またはそのビューの1つを、常に最新の状態で表示します。"
+        },
+        "values": {
+          "name": "データ",
+          "about": "他のウィジェットが追従する数値、日付、場所、選択肢。ここで1つを変更すると、すべてが変更されます。"
         },
         "app": {
           "name": "アプリ",
@@ -42563,6 +44511,139 @@
         "another": "別の画像を選択"
       },
       "emptySeen": "まだ何もありません。",
+      "settings": {
+        "open": "設定",
+        "title": "このページの設定",
+        "tabs": {
+          "looks": "名前と見た目",
+          "data": "データ",
+          "sharing": "共有"
+        }
+      },
+      "data": {
+        "title": "このページのデータ",
+        "intro": "ゲストの人数、日付、場所：一度書けば、使用しているすべてのウィジェットが、このページと他のページで追従します。リクエストすれば、Bragnanも変更できます。",
+        "introSeen": "このページのウィジェットが共有するもの。各値は、ページを変更できる人がウィジェット内で変更します。",
+        "none": "データはまだありません。",
+        "full": "データは最大 {max} 個あり、これ以上追加できません。追加するには1つ削除してください。",
+        "new": "新しいデータ",
+        "change": "このデータを変更",
+        "make": "作成",
+        "elsewhere": "他のデータ",
+        "here": "ここで使用",
+        "edit": "「{name}」を変更",
+        "delete": "「{name}」を削除",
+        "nothing": "まだ何もありません",
+        "workedOut": "計算済み",
+        "workedOutAbout": "数式または表から算出されます。自動的に変化し、入力できません。",
+        "onEvery": "すべてのページで",
+        "onSome": "{count, plural, =0 {どのページにもありません} one {# ページで} other {# ページで}}",
+        "label": "名前",
+        "labelAbout": "「ゲスト」など、人が読むもの。",
+        "nameStays": "メモやタイトルでは {name} と書きます。この名前は変わらないため、使用しているものが引き続き機能します。",
+        "kind": "種類",
+        "kinds": {
+          "number": {
+            "name": "数値",
+            "about": "数量、価格、割合"
+          },
+          "text": {
+            "name": "テキスト",
+            "about": "短い言葉"
+          },
+          "date": {
+            "name": "日付",
+            "about": "1日"
+          },
+          "choice": {
+            "name": "選択肢",
+            "about": "一覧に表示する選択肢の1つ"
+          },
+          "switch": {
+            "name": "はい / いいえ",
+            "about": "オン / オフ"
+          },
+          "place": {
+            "name": "場所",
+            "about": "天気や地図に使う都市"
+          },
+          "places": {
+            "name": "場所の一覧",
+            "about": "順番に並んだ複数の場所。それぞれに日付とメモを付けられます"
+          }
+        },
+        "from": "データの取得元",
+        "ways": {
+          "typed": "手入力",
+          "formula": "数式",
+          "table": "テーブル"
+        },
+        "waysAbout": {
+          "typed": "ここまたはウィジェットで入力します。",
+          "formula": "他のデータから計算され、そのデータに追従します。",
+          "table": "テーブルの行数を数えたり、列の合計を計算したりします。常に最新の状態です。"
+        },
+        "formula": "数式",
+        "formulaAbout": "例: price * guests。ほかに round、min、max、avg、if、当日を表す today も使えます。日付は日数として扱われ、2つの日付は引き算できます。",
+        "putIn": "入力先:",
+        "viewAbout": "このビューに表示される行のみ。",
+        "counted": "数える対象",
+        "rows": "行数",
+        "choices": "選択肢",
+        "choicesAbout": "1つ入力して Enter を押します。",
+        "unit": "単位",
+        "unitAbout": "選択するか、「guests」などの単語を入力します。",
+        "unitNone": "なし",
+        "units": "単位",
+        "min": "最小",
+        "max": "最大",
+        "step": "間隔",
+        "limitsAbout": "空のままにできます。最小と最大を設定するとスライダーが表示されます。",
+        "worth": "値",
+        "everywhere": "すべてのページで使用",
+        "everywhereAbout": "オフの場合、選択したページでのみ使用できます。ページを閲覧する人には、そのページで使われるデータのみが渡されます。",
+        "pages": "使用できるページ",
+        "pagesChoose": "ページを選択",
+        "yes": "はい",
+        "no": "いいえ",
+        "gone": "「{name}」はこのページのデータに含まれなくなりました。",
+        "problem": {
+          "formula": "この数式は結果を返しません。書き方に誤りがあるか、ゼロで割っています。",
+          "missing": "数式に必要なデータが空か、削除されています。",
+          "table": "テーブル、ビュー、または列が存在しないか、表示できません。"
+        },
+        "waits": "データを待っています: 空か、削除されています。",
+        "tableWaits": "行は空または削除されたデータに追従しています。表示するには入力してください。",
+        "placeAdd": "場所を追加",
+        "placeUp": "「{name}」を上へ移動",
+        "placeDown": "「{name}」を下へ移動",
+        "placeRemove": "「{name}」を削除",
+        "placeDay": "「{name}」での日付",
+        "placeDayHint": "日付",
+        "placeNote": "「{name}」についてのメモ",
+        "placeNoteHint": "メモ",
+        "shown": "表示内容",
+        "shownAbout": "計算されたものでない限り、各項目はウィジェット内で変更できます。",
+        "choose": "選択",
+        "follows": "数値が従うデータ",
+        "followsAbout": "この回答にある同じ名前の数式またはコントロールは、そこから値を取得します。",
+        "noneToFollow": "このページのデータには、数値、日付、またははい/いいえがありません。",
+        "whose": "取得元",
+        "own": {
+          "place": "都市",
+          "date": "日付"
+        },
+        "shared": "ページのデータ",
+        "followed": "対象",
+        "followedAbout": "これが変更されると、このウィジェットも変更されます。",
+        "where": "一致する行のみ",
+        "whereAbout": "テーブルはこのページのデータに従います。変更すると、別の行が表示されます。",
+        "whereAdd": "データに従う",
+        "whereNone": "このページのデータで、このテーブルの列と一致するものはありません。",
+        "whereColumn": "条件 {n} の列",
+        "whereValue": "条件 {n} のデータ",
+        "whereRemove": "条件 {n} を削除"
+      },
       "web": {
         "put": "ウェブに公開",
         "address": "ページのアドレス",
@@ -42666,6 +44747,26 @@
         "name": "ページ名"
       },
       "arrangeInfo": "このページ上のものを移動、サイズ変更、変更、削除します。変更はその都度保存されます。",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: 合計",
+          "average": "{field}: 平均",
+          "least": "{field}: 最小",
+          "most": "{field}: 最大"
+        }
+      },
+      "currencies": "最もよく使われる",
+      "refused": {
+        "required": "このフィールドは必須です。",
+        "invalid": "この値は無効です。",
+        "length": "長さが間違っています。",
+        "too_many": "アイテムが多すぎます。",
+        "out_of_range": "値が範囲外です。",
+        "value_circle": "この数式は、直接的または他のデータを通じて自分自身を必要としています。",
+        "value_unknown": "この数式は存在しないデータを参照しています。",
+        "value_computed": "これは計算された値です。入力できません。",
+        "value_needed": "他のデータがこのデータから計算されています。先にその数式を変更してください。"
+      },
       "cancel": "キャンセル",
       "turns": "{age}歳になる",
       "goal": {
@@ -42726,6 +44827,11 @@
           "title": "「{name}」をリストから外しますか？",
           "what": "このページは表示されなくなります。{owner}はあなたと再度共有できます。",
           "do": "外す"
+        },
+        "pageValue": {
+          "title": "「{name}」を削除しますか？",
+          "what": "{count, plural, =0 {どのページも使用していません。} one {# ページが使用しています。そのウィジェットは削除されたと表示します。} other {# ページが使用しています。それらのウィジェットは削除されたと表示します。}} この操作は元に戻せません。",
+          "do": "削除"
         },
         "publicPage": {
           "title": "「{name}」をウェブから外しますか？",
@@ -43095,6 +45201,7 @@
       "list_data_copies": "데이터 복사본 보기",
       "list_pages": "페이지 보기",
       "change_page": "페이지 만들기 또는 변경",
+      "change_page_data": "페이지 데이터 만들기 또는 변경",
       "find_things": "주소나 이름으로 무언가 찾기",
       "delete_things": "항목 삭제",
       "addresses_remove": "주소 제거"
@@ -45501,7 +47608,6 @@
         "last": "마지막 카드"
       },
       "form": {
-        "edit": "이름과 모양",
         "name": "이름",
         "icon": "기호",
         "iconUsual": "기본 기호",
@@ -45548,6 +47654,10 @@
         "table": {
           "name": "표",
           "about": "항상 최신 상태로 유지되는 내 표 또는 표의 보기 중 하나."
+        },
+        "values": {
+          "name": "데이터",
+          "about": "다른 위젯들이 따라가는 숫자, 날짜, 장소 및 선택 항목. 여기서 하나를 변경하면 모두 변경됩니다."
         },
         "app": {
           "name": "앱",
@@ -45864,6 +47974,139 @@
         "another": "다른 그림 선택"
       },
       "emptySeen": "아직 아무것도 없습니다.",
+      "settings": {
+        "open": "설정",
+        "title": "이 페이지의 설정",
+        "tabs": {
+          "looks": "이름과 모양",
+          "data": "데이터",
+          "sharing": "공유"
+        }
+      },
+      "data": {
+        "title": "이 페이지의 데이터",
+        "intro": "손님 수, 날짜, 장소: 한 번만 입력하면 이를 사용하는 모든 위젯이 이 페이지와 다른 페이지에서 함께 따라갑니다. 요청하면 Bragnan도 변경할 수 있습니다.",
+        "introSeen": "이 페이지의 위젯들이 공유하는 내용입니다. 각 값은 페이지를 변경할 수 있는 사람이 위젯에서 변경합니다.",
+        "none": "아직 데이터가 없습니다.",
+        "full": "데이터가 최대 개수인 {max}개에 도달했습니다. 다른 데이터를 추가하려면 하나를 삭제하세요.",
+        "new": "새 데이터",
+        "change": "이 데이터 변경",
+        "make": "만들기",
+        "elsewhere": "다른 데이터",
+        "here": "여기에서 사용",
+        "edit": "“{name}” 변경",
+        "delete": "“{name}” 삭제",
+        "nothing": "아직 없음",
+        "workedOut": "계산됨",
+        "workedOutAbout": "수식 또는 표에서 나옵니다. 스스로 변경되며 직접 입력할 수 없습니다.",
+        "onEvery": "모든 페이지에서",
+        "onSome": "{count, plural, =0 {사용하는 페이지 없음} one {#개 페이지에서} other {#개 페이지에서}}",
+        "label": "이름",
+        "labelAbout": "사람들이 읽는 이름(예: “손님”).",
+        "nameStays": "메모나 제목에서는 {name}을(를) 쓰세요. 이 이름은 절대 바뀌지 않으므로 이를 사용하는 항목이 계속 작동합니다.",
+        "kind": "종류",
+        "kinds": {
+          "number": {
+            "name": "숫자",
+            "about": "수량, 가격, 백분율"
+          },
+          "text": {
+            "name": "텍스트",
+            "about": "몇 단어"
+          },
+          "date": {
+            "name": "날짜",
+            "about": "하루"
+          },
+          "choice": {
+            "name": "선택",
+            "about": "나열한 선택지 중 하나"
+          },
+          "switch": {
+            "name": "예 또는 아니요",
+            "about": "켜짐 또는 꺼짐"
+          },
+          "place": {
+            "name": "장소",
+            "about": "날씨나 지도에 쓰는 도시"
+          },
+          "places": {
+            "name": "장소 목록",
+            "about": "순서대로 나열된 여러 장소, 각각 날짜와 메모 포함"
+          }
+        },
+        "from": "출처",
+        "ways": {
+          "typed": "직접 입력",
+          "formula": "수식",
+          "table": "표"
+        },
+        "waysAbout": {
+          "typed": "여기 또는 위젯에서 직접 입력합니다.",
+          "formula": "다른 데이터로 계산되며, 그 데이터를 따라갑니다.",
+          "table": "표의 행 수를 세거나 열 하나를 합산하며, 항상 최신 상태로 유지됩니다."
+        },
+        "formula": "수식",
+        "formulaAbout": "예: price * guests. 또한 round, min, max, avg, if, 그리고 오늘 날짜를 뜻하는 today를 쓸 수 있습니다. 날짜는 일 수로 표현되며, 두 날짜는 서로 뺄 수 있습니다.",
+        "putIn": "넣을 위치:",
+        "viewAbout": "이 보기에 표시되는 행만.",
+        "counted": "세는 대상",
+        "rows": "행 수",
+        "choices": "선택지",
+        "choicesAbout": "하나를 입력한 다음 Enter를 누르세요.",
+        "unit": "단위",
+        "unitAbout": "하나를 선택하거나 “guests” 같은 단어를 입력하세요.",
+        "unitNone": "없음",
+        "units": "단위",
+        "min": "최소",
+        "max": "최대",
+        "step": "간격",
+        "limitsAbout": "비워 둘 수 있습니다. 최소와 최대가 있으면 슬라이더가 표시됩니다.",
+        "worth": "값",
+        "everywhere": "모든 페이지에서",
+        "everywhereAbout": "끄면 선택한 페이지에서만 사용할 수 있습니다. 페이지를 보는 사람은 그 페이지가 사용하는 데이터만 받습니다.",
+        "pages": "사용할 수 있는 페이지",
+        "pagesChoose": "페이지 선택",
+        "yes": "예",
+        "no": "아니요",
+        "gone": "“{name}”이(가) 더 이상 이 페이지의 데이터에 없습니다.",
+        "problem": {
+          "formula": "이 수식은 아무것도 반환하지 않습니다. 잘못 쓰인 부분이 있거나 0으로 나눕니다.",
+          "missing": "수식에 비어 있거나 삭제된 데이터가 필요합니다.",
+          "table": "표, 보기 또는 열이 없어졌거나 볼 수 없습니다."
+        },
+        "waits": "데이터를 기다리는 중입니다. 비어 있거나 삭제되었습니다.",
+        "tableWaits": "행이 비어 있거나 삭제된 데이터를 따릅니다. 데이터를 채우면 표시됩니다.",
+        "placeAdd": "장소 추가",
+        "placeUp": "“{name}” 위로 이동",
+        "placeDown": "“{name}” 아래로 이동",
+        "placeRemove": "“{name}” 제거",
+        "placeDay": "“{name}”의 날짜",
+        "placeDayHint": "날짜",
+        "placeNote": "“{name}”에 대한 메모",
+        "placeNoteHint": "메모",
+        "shown": "표시 내용",
+        "shownAbout": "계산된 항목이 아니면 위젯에서 각각 변경할 수 있습니다.",
+        "choose": "선택",
+        "follows": "숫자가 따르는 데이터",
+        "followsAbout": "같은 이름의 수식이나 이 답변의 컨트롤은 여기서 값을 가져옵니다.",
+        "noneToFollow": "이 페이지의 데이터에는 숫자, 날짜 또는 예/아니요가 없습니다.",
+        "whose": "출처",
+        "own": {
+          "place": "도시",
+          "date": "날짜"
+        },
+        "shared": "페이지의 데이터",
+        "followed": "어느 것",
+        "followedAbout": "이것이 변경되면 이 위젯도 변경됩니다.",
+        "where": "일치하는 행만",
+        "whereAbout": "표는 이 페이지의 데이터를 따릅니다. 데이터를 변경하면 다른 행이 표시됩니다.",
+        "whereAdd": "데이터 따르기",
+        "whereNone": "이 페이지의 데이터 중 이 표의 열과 일치하는 것이 없습니다.",
+        "whereColumn": "조건 {n}의 열",
+        "whereValue": "조건 {n}의 데이터",
+        "whereRemove": "조건 {n} 제거"
+      },
       "web": {
         "put": "웹에 올리기",
         "address": "페이지 주소",
@@ -45967,6 +48210,26 @@
         "name": "페이지 이름"
       },
       "arrangeInfo": "이 페이지에 있는 항목을 이동, 크기 조정, 변경 및 제거합니다. 각 변경 사항은 즉시 저장됩니다.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: 합계",
+          "average": "{field}: 평균",
+          "least": "{field}: 최소",
+          "most": "{field}: 최대"
+        }
+      },
+      "currencies": "가장 많이 사용됨",
+      "refused": {
+        "required": "이 필드는 필수입니다.",
+        "invalid": "유효하지 않은 값입니다.",
+        "length": "길이가 잘못되었습니다.",
+        "too_many": "항목이 너무 많습니다.",
+        "out_of_range": "값이 범위를 벗어났습니다.",
+        "value_circle": "이 수식은 직접 또는 다른 데이터를 통해 자기 자신을 필요로 합니다.",
+        "value_unknown": "이 수식은 존재하지 않는 데이터를 참조합니다.",
+        "value_computed": "이 값은 계산된 값이므로 직접 입력할 수 없습니다.",
+        "value_needed": "다른 데이터가 이 값으로부터 계산됩니다. 먼저 해당 수식을 변경하세요."
+      },
       "cancel": "취소",
       "turns": "{age}세가 됨",
       "goal": {
@@ -46027,6 +48290,11 @@
           "title": "“{name}”을(를) 목록에서 제거하시겠습니까?",
           "what": "더 이상 이 페이지를 볼 수 없습니다. {owner}님이 다시 공유할 수 있습니다.",
           "do": "제거"
+        },
+        "pageValue": {
+          "title": "“{name}”을(를) 삭제할까요?",
+          "what": "{count, plural, =0 {사용하는 페이지가 없습니다.} one {#개 페이지에서 사용 중입니다. 해당 위젯에 사라졌다고 표시됩니다.} other {#개 페이지에서 사용 중입니다. 해당 위젯에 사라졌다고 표시됩니다.}} 이 작업은 되돌릴 수 없습니다.",
+          "do": "삭제"
         },
         "publicPage": {
           "title": "“{name}”을(를) 웹에서 내리시겠습니까?",
@@ -46396,6 +48664,7 @@
       "list_data_copies": "عرض نسخ البيانات",
       "list_pages": "الاطلاع على الصفحات",
       "change_page": "إنشاء صفحة أو تغييرها",
+      "change_page_data": "إنشاء بيانات الصفحات أو تغييرها",
       "find_things": "العثور على شيء ما بواسطة عنوانه أو اسمه",
       "delete_things": "حذف الأشياء",
       "addresses_remove": "إزالة عنوان"
@@ -48802,7 +51071,6 @@
         "last": "البطاقات الأخيرة"
       },
       "form": {
-        "edit": "الاسم والمظهر",
         "name": "الاسم",
         "icon": "الرمز",
         "iconUsual": "الرمز المعتاد",
@@ -48849,6 +51117,10 @@
         "table": {
           "name": "جدول",
           "about": "أحد جداولك أو أحد عروضه، محدّث دائمًا."
+        },
+        "values": {
+          "name": "البيانات",
+          "about": "أرقام وتواريخ وأماكن وخيارات تتبعها عناصر الواجهة الأخرى. غيّر واحدة هنا، فتتغيّر جميعها."
         },
         "app": {
           "name": "تطبيق",
@@ -49165,6 +51437,139 @@
         "another": "اختيار صورة أخرى"
       },
       "emptySeen": "لا شيء هنا بعد.",
+      "settings": {
+        "open": "الإعدادات",
+        "title": "إعدادات هذه الصفحة",
+        "tabs": {
+          "looks": "الاسم والمظهر",
+          "data": "البيانات",
+          "sharing": "المشاركة"
+        }
+      },
+      "data": {
+        "title": "بيانات هذه الصفحة",
+        "intro": "عدد الضيوف، تاريخ، مكان: اكتبه مرة واحدة، وستتبعه كل عناصر الواجهة التي تستخدمه، في هذه الصفحة وفي صفحاتك الأخرى. يمكن لـ Bragnan تغييره أيضًا، عندما تطلب ذلك.",
+        "introSeen": "ما تشترك فيه عناصر واجهة هذه الصفحة. تُغيَّر قيمة كل عنصر في عناصر الواجهة، من قِبل من يُسمح لهم بتغيير الصفحة.",
+        "none": "لا توجد بيانات بعد.",
+        "full": "لديك {max} من البيانات، وهو الحد الأقصى الممكن. احذف واحدة لإضافة أخرى.",
+        "new": "بيانات جديدة",
+        "change": "تغيير هذه البيانات",
+        "make": "إنشاء",
+        "elsewhere": "بياناتك الأخرى",
+        "here": "استخدام هنا",
+        "edit": "تغيير “{name}”",
+        "delete": "حذف “{name}”",
+        "nothing": "لا شيء بعد",
+        "workedOut": "محسوبة",
+        "workedOutAbout": "تأتي من صيغة أو من جدول. تتغيّر من تلقاء نفسها، ولا تُكتب.",
+        "onEvery": "في جميع صفحاتك",
+        "onSome": "{count, plural, =0 {ليست في أي صفحة} one {في صفحة واحدة} two {في صفحتين} few {في # صفحات} many {في # صفحة} other {في # صفحة}}",
+        "label": "الاسم",
+        "labelAbout": "ما يقرأه الناس، مثل “الضيوف”.",
+        "nameStays": "في ملاحظة أو عنوان، اكتب {name}. هذا الاسم لا يتغيّر أبدًا، حتى يستمر ما يستخدمه.",
+        "kind": "ما هو",
+        "kinds": {
+          "number": {
+            "name": "رقم",
+            "about": "كمية أو سعر أو نسبة مئوية"
+          },
+          "text": {
+            "name": "نص",
+            "about": "بضع كلمات"
+          },
+          "date": {
+            "name": "تاريخ",
+            "about": "يوم"
+          },
+          "choice": {
+            "name": "خيار",
+            "about": "أحد الخيارات التي تدرجها"
+          },
+          "switch": {
+            "name": "نعم أو لا",
+            "about": "تشغيل أو إيقاف"
+          },
+          "place": {
+            "name": "مكان",
+            "about": "مدينة، للطقس أو للخريطة"
+          },
+          "places": {
+            "name": "قائمة أماكن",
+            "about": "عدة أماكن بالترتيب، لكل منها يوم وملاحظة"
+          }
+        },
+        "from": "من أين يأتي",
+        "ways": {
+          "typed": "مكتوب",
+          "formula": "صيغة",
+          "table": "جدول"
+        },
+        "waysAbout": {
+          "typed": "تكتبه هنا أو في أداة.",
+          "formula": "يُحسب من بياناتك الأخرى، ويتبعها.",
+          "table": "يعد صفوف جدول، أو يجمع أحد أعمدته، دائمًا محدث."
+        },
+        "formula": "الصيغة",
+        "formulaAbout": "مثلًا price * guests. أيضًا: round، min، max، avg، if، وtoday لليوم الحالي. التاريخ هو عدد أيام: يُطرح تاريخان.",
+        "putIn": "ضع في:",
+        "viewAbout": "فقط الصفوف التي يعرضها هذا العرض.",
+        "counted": "ما يُعد",
+        "rows": "عدد الصفوف",
+        "choices": "الخيارات",
+        "choicesAbout": "اكتب خيارًا، ثم اضغط Enter.",
+        "unit": "الوحدة",
+        "unitAbout": "اختر واحدة، أو اكتب كلمة مثل “ضيوف”.",
+        "unitNone": "لا شيء",
+        "units": "الوحدات",
+        "min": "الأقل",
+        "max": "الأكثر",
+        "step": "الخطوة",
+        "limitsAbout": "يمكن أن تبقى هذه فارغة. مع الأقل والأكثر، يظهر شريط تمرير.",
+        "worth": "قيمتها",
+        "everywhere": "في جميع صفحاتك",
+        "everywhereAbout": "عند الإيقاف، يمكن فقط للصفحات التي تختارها استخدامها. من يرى صفحة يحصل فقط على البيانات التي تستخدمها تلك الصفحة.",
+        "pages": "الصفحات التي يمكنها استخدامها",
+        "pagesChoose": "اختيار الصفحات",
+        "yes": "نعم",
+        "no": "لا",
+        "gone": "“{name}” لم يعد في بيانات هذه الصفحة.",
+        "problem": {
+          "formula": "هذه الصيغة لا تعطي شيئًا: هناك خطأ في كتابتها، أو أنها تقسم على صفر.",
+          "missing": "تحتاج صيغتها إلى بيانات فارغة أو محذوفة.",
+          "table": "جدولها أو عرضها أو عمودها مفقود، أو لا يمكنك رؤيته."
+        },
+        "waits": "في انتظار بياناتها: إنها فارغة، أو حُذفت.",
+        "tableWaits": "صفوفه تتبع بيانات فارغة أو محذوفة. املأها لرؤيتها.",
+        "placeAdd": "إضافة مكان",
+        "placeUp": "نقل “{name}” لأعلى",
+        "placeDown": "نقل “{name}” لأسفل",
+        "placeRemove": "إزالة “{name}”",
+        "placeDay": "اليوم في “{name}”",
+        "placeDayHint": "اليوم",
+        "placeNote": "ملاحظة حول “{name}”",
+        "placeNoteHint": "ملاحظة",
+        "shown": "ما تعرضه",
+        "shownAbout": "يمكن تغيير كل منها في الأداة، ما لم تكن محسوبة.",
+        "choose": "اختيار",
+        "follows": "البيانات التي تتبعها أرقامها",
+        "followsAbout": "تأخذ صيغة أو عنصر تحكم في هذه الإجابة يحمل الاسم نفسه قيمته من هناك.",
+        "noneToFollow": "لا يوجد رقم أو تاريخ أو نعم-أو-لا في بيانات هذه الصفحة.",
+        "whose": "من أين تأتي",
+        "own": {
+          "place": "مدينة",
+          "date": "يوم"
+        },
+        "shared": "بيانات الصفحة",
+        "followed": "أي واحدة",
+        "followedAbout": "عندما تتغير، تتغير هذه الأداة أيضًا.",
+        "where": "الصفوف المطابقة فقط",
+        "whereAbout": "يتبع الجدول بيانات هذه الصفحة: غيّرها، وتظهر صفوف أخرى.",
+        "whereAdd": "اتباع البيانات",
+        "whereNone": "لا تتوافق أي بيانات من هذه الصفحة مع عمود في هذا الجدول.",
+        "whereColumn": "عمود الشرط {n}",
+        "whereValue": "بيانات الشرط {n}",
+        "whereRemove": "إزالة الشرط {n}"
+      },
       "web": {
         "put": "نشر على الويب",
         "address": "عنوان الصفحة",
@@ -49268,6 +51673,26 @@
         "name": "اسم الصفحة"
       },
       "arrangeInfo": "ينقل ما في هذه الصفحة ويغيّر حجمه ويعدّله ويحذفه. يُحفظ كل تغيير فورًا.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: الإجمالي",
+          "average": "{field}: المتوسط",
+          "least": "{field}: الأقل",
+          "most": "{field}: الأعلى"
+        }
+      },
+      "currencies": "الأكثر استخدامًا",
+      "refused": {
+        "required": "هذا الحقل مطلوب.",
+        "invalid": "هذه القيمة غير صالحة.",
+        "length": "طول غير صحيح.",
+        "too_many": "عدد كبير جدًا من العناصر.",
+        "out_of_range": "القيمة خارج النطاق.",
+        "value_circle": "هذه الصيغة تحتاج إلى نفسها، مباشرةً أو عبر بيانات أخرى.",
+        "value_unknown": "تشير هذه الصيغة إلى بيانات غير موجودة.",
+        "value_computed": "هذه القيمة محسوبة: لا يمكن كتابتها.",
+        "value_needed": "تُحسب بيانات أخرى من هذه البيانات. غيّر صيغتها أولًا."
+      },
       "cancel": "إلغاء",
       "turns": "يصبح عمره {age}",
       "goal": {
@@ -49328,6 +51753,11 @@
           "title": "هل تريد إزالة “{name}” من قائمتك؟",
           "what": "لن ترى هذه الصفحة بعد الآن. يمكن لـ {owner} مشاركتها معك مرة أخرى.",
           "do": "إزالة"
+        },
+        "pageValue": {
+          "title": "حذف “{name}”؟",
+          "what": "{count, plural, =0 {لا تستخدمها أي صفحة.} one {تستخدمها صفحة واحدة: ستُظهر عناصرها أنها اختفت.} two {تستخدمها صفحتان: ستُظهر عناصرهما أنها اختفت.} few {تستخدمها # صفحات: ستُظهر عناصرها أنها اختفت.} many {تستخدمها # صفحة: ستُظهر عناصرها أنها اختفت.} other {تستخدمها # صفحة: ستُظهر عناصرها أنها اختفت.}} لا يمكن التراجع عن هذا.",
+          "do": "حذف"
         },
         "publicPage": {
           "title": "هل تريد إزالة “{name}” من الويب؟",
@@ -49697,6 +52127,7 @@
       "list_data_copies": "डेटा की प्रतियाँ देखें",
       "list_pages": "पेज देखें",
       "change_page": "पेज बनाएं या बदलें",
+      "change_page_data": "पृष्ठों का डेटा बनाएँ या बदलें",
       "find_things": "किसी चीज़ को उसके पते या नाम से खोजें",
       "delete_things": "चीज़ें हटाएँ",
       "addresses_remove": "एक पता हटाएँ"
@@ -52103,7 +54534,6 @@
         "last": "अंतिम कार्ड"
       },
       "form": {
-        "edit": "नाम और रूप",
         "name": "नाम",
         "icon": "प्रतीक",
         "iconUsual": "सामान्य वाला",
@@ -52150,6 +54580,10 @@
         "table": {
           "name": "तालिका",
           "about": "आपकी एक तालिका, या उसका एक दृश्य, हमेशा अद्यतित।"
+        },
+        "values": {
+          "name": "डेटा",
+          "about": "संख्याएँ, तारीखें, स्थान और विकल्प जिनका अन्य विजेट अनुसरण करते हैं। यहाँ एक को बदलें, और वे सभी बदल जाते हैं।"
         },
         "app": {
           "name": "ऐप",
@@ -52466,6 +54900,139 @@
         "another": "दूसरी तस्वीर चुनें"
       },
       "emptySeen": "यहाँ अभी कुछ नहीं है।",
+      "settings": {
+        "open": "सेटिंग्स",
+        "title": "इस पृष्ठ की सेटिंग्स",
+        "tabs": {
+          "looks": "नाम और रूप",
+          "data": "डेटा",
+          "sharing": "साझाकरण"
+        }
+      },
+      "data": {
+        "title": "इस पृष्ठ का डेटा",
+        "intro": "मेहमानों की संख्या, एक तारीख, एक स्थान: इसे एक बार लिखें, और हर विजेट जो इसे उपयोग करता है वह अनुसरण करता है, इस पृष्ठ पर और आपके अन्य पृष्ठों पर भी। जब आप कहें, तब Bragnan भी इसे बदल सकता है।",
+        "introSeen": "जो इस पृष्ठ के विजेट साझा करते हैं। प्रत्येक का मान विजेटों में उन लोगों द्वारा बदला जाता है जो पृष्ठ को बदल सकते हैं।",
+        "none": "अभी तक कोई डेटा नहीं।",
+        "full": "आपके पास {max} डेटा हैं, जितने हो सकते हैं। दूसरा जोड़ने के लिए एक हटाएँ।",
+        "new": "नया डेटा",
+        "change": "यह डेटा बदलें",
+        "make": "बनाएँ",
+        "elsewhere": "आपका अन्य डेटा",
+        "here": "यहाँ उपयोग करें",
+        "edit": "“{name}” बदलें",
+        "delete": "“{name}” हटाएँ",
+        "nothing": "अभी तक कुछ नहीं",
+        "workedOut": "गणना किया गया",
+        "workedOutAbout": "यह किसी सूत्र या तालिका से आता है। यह अपने आप बदलता है, और टाइप नहीं किया जाता।",
+        "onEvery": "आपके सभी पृष्ठों पर",
+        "onSome": "{count, plural, =0 {किसी भी पृष्ठ पर नहीं} one {# पृष्ठ पर} other {# पृष्ठों पर}}",
+        "label": "नाम",
+        "labelAbout": "जो चीज़ लोग पढ़ते हैं, जैसे “मेहमान”।",
+        "nameStays": "किसी नोट या शीर्षक में, {name} लिखें। वह नाम कभी नहीं बदलता, ताकि जो उसका उपयोग करता है वह चलता रहे।",
+        "kind": "यह क्या है",
+        "kinds": {
+          "number": {
+            "name": "संख्या",
+            "about": "एक मात्रा, एक कीमत, एक प्रतिशत"
+          },
+          "text": {
+            "name": "पाठ",
+            "about": "कुछ शब्द"
+          },
+          "date": {
+            "name": "तारीख",
+            "about": "एक दिन"
+          },
+          "choice": {
+            "name": "विकल्प",
+            "about": "आपके द्वारा सूचीबद्ध विकल्पों में से एक"
+          },
+          "switch": {
+            "name": "हाँ या नहीं",
+            "about": "चालू या बंद"
+          },
+          "place": {
+            "name": "स्थान",
+            "about": "मौसम या नक्शे के लिए एक शहर"
+          },
+          "places": {
+            "name": "स्थानों की सूची",
+            "about": "क्रम में कई स्थान, प्रत्येक में एक दिन और एक नोट"
+          }
+        },
+        "from": "यह कहाँ से आता है",
+        "ways": {
+          "typed": "टाइप किया गया",
+          "formula": "एक सूत्र",
+          "table": "एक तालिका"
+        },
+        "waysAbout": {
+          "typed": "आप इसे यहाँ या किसी विजेट में टाइप करते हैं।",
+          "formula": "इसकी गणना आपके अन्य डेटा से की जाती है और यह उसका अनुसरण करता है।",
+          "table": "यह एक तालिका की पंक्तियों की गणना करता है, या उसके एक स्तंभ का योग करता है, हमेशा अद्यतित रहता है।"
+        },
+        "formula": "सूत्र",
+        "formulaAbout": "उदाहरण के लिए price * guests। साथ ही: round, min, max, avg, if, और आज के दिन के लिए today। एक तारीख दिनों की संख्या है: दो तारीखें घटाई जाती हैं।",
+        "putIn": "इसमें रखें:",
+        "viewAbout": "केवल वे पंक्तियाँ जो यह दृश्य दिखाता है।",
+        "counted": "क्या गिना जाता है",
+        "rows": "पंक्तियों की संख्या",
+        "choices": "विकल्प",
+        "choicesAbout": "एक टाइप करें, फिर Enter दबाएँ।",
+        "unit": "इकाई",
+        "unitAbout": "एक चुनें, या “guests” जैसा कोई शब्द टाइप करें।",
+        "unitNone": "कोई नहीं",
+        "units": "इकाइयाँ",
+        "min": "न्यूनतम",
+        "max": "अधिकतम",
+        "step": "चरण",
+        "limitsAbout": "ये खाली रह सकते हैं। न्यूनतम और अधिकतम के साथ, एक स्लाइडर दिखाया जाता है।",
+        "worth": "इसका मान",
+        "everywhere": "आपके सभी पृष्ठों पर",
+        "everywhereAbout": "बंद होने पर, केवल आपके चुने हुए पृष्ठ ही इसका उपयोग कर सकते हैं। जो पृष्ठ देखते हैं उन्हें केवल वही डेटा मिलता है जो वह पृष्ठ उपयोग करता है।",
+        "pages": "पृष्ठ जो इसका उपयोग कर सकते हैं",
+        "pagesChoose": "पृष्ठ चुनें",
+        "yes": "हाँ",
+        "no": "नहीं",
+        "gone": "“{name}” अब इस पृष्ठ के डेटा में नहीं है।",
+        "problem": {
+          "formula": "यह सूत्र कुछ नहीं देता: इसमें कुछ गलत लिखा है, या यह शून्य से भाग देता है।",
+          "missing": "इसके सूत्र को ऐसे डेटा की आवश्यकता है जो खाली है या हटा दिया गया है।",
+          "table": "इसकी तालिका, इसका दृश्य या इसका स्तंभ चला गया है, या आप इसे नहीं देख सकते।"
+        },
+        "waits": "इसके डेटा की प्रतीक्षा: यह खाली है, या हटा दिया गया है।",
+        "tableWaits": "इसकी पंक्तियाँ ऐसे डेटा का अनुसरण करती हैं जो खाली है या हटा दिया गया है। उन्हें देखने के लिए इसे भरें।",
+        "placeAdd": "एक स्थान जोड़ें",
+        "placeUp": "“{name}” को ऊपर ले जाएँ",
+        "placeDown": "“{name}” को नीचे ले जाएँ",
+        "placeRemove": "“{name}” को हटाएँ",
+        "placeDay": "“{name}” में दिन",
+        "placeDayHint": "दिन",
+        "placeNote": "“{name}” के बारे में नोट",
+        "placeNoteHint": "नोट",
+        "shown": "यह क्या दिखाता है",
+        "shownAbout": "प्रत्येक को विजेट में बदला जा सकता है, जब तक कि उसकी गणना न की गई हो।",
+        "choose": "चुनें",
+        "follows": "जिस डेटा का इसके नंबर अनुसरण करते हैं",
+        "followsAbout": "इस उत्तर का एक सूत्र या नियंत्रण जिसका नाम समान है, अपना मान वहीं से लेता है।",
+        "noneToFollow": "इस पृष्ठ के डेटा में कोई संख्या, तारीख या हाँ/नहीं नहीं है।",
+        "whose": "यह कहाँ से आता है",
+        "own": {
+          "place": "एक शहर",
+          "date": "एक दिन"
+        },
+        "shared": "पृष्ठ का डेटा",
+        "followed": "कौन सा",
+        "followedAbout": "जब यह बदलता है, तो यह विजेट भी बदलता है।",
+        "where": "केवल वे पंक्तियाँ जो मेल खाती हैं",
+        "whereAbout": "तालिका इस पृष्ठ के डेटा का अनुसरण करती है: इसे बदलें, और अन्य पंक्तियाँ दिखाई जाती हैं।",
+        "whereAdd": "डेटा का अनुसरण करें",
+        "whereNone": "इस पृष्ठ का कोई भी डेटा इस तालिका के किसी कॉलम से मेल नहीं खाता।",
+        "whereColumn": "शर्त {n} का कॉलम",
+        "whereValue": "शर्त {n} का डेटा",
+        "whereRemove": "शर्त {n} हटाएँ"
+      },
       "web": {
         "put": "वेब पर डालें",
         "address": "पेज का पता",
@@ -52569,6 +55136,26 @@
         "name": "पेज का नाम"
       },
       "arrangeInfo": "इस पृष्ठ पर जो है उसे खिसकाता, आकार बदलता, बदलता और हटाता है। प्रत्येक परिवर्तन तुरंत सहेजा जाता है।",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: कुल",
+          "average": "{field}: औसत",
+          "least": "{field}: न्यूनतम",
+          "most": "{field}: उच्चतम"
+        }
+      },
+      "currencies": "सबसे अधिक उपयोग किए जाने वाले",
+      "refused": {
+        "required": "यह फ़ील्ड आवश्यक है।",
+        "invalid": "यह मान मान्य नहीं है।",
+        "length": "गलत लंबाई।",
+        "too_many": "बहुत अधिक आइटम।",
+        "out_of_range": "मान सीमा से बाहर है।",
+        "value_circle": "यह सूत्र स्वयं पर निर्भर करता है, सीधे या अन्य डेटा के माध्यम से।",
+        "value_unknown": "यह सूत्र ऐसे डेटा का नाम लेता है जो मौजूद नहीं है।",
+        "value_computed": "यह गणना किया गया है: इसे टाइप नहीं किया जा सकता।",
+        "value_needed": "अन्य डेटा इससे गणना किया जाता है। पहले इसका सूत्र बदलें।"
+      },
       "cancel": "रद्द करें",
       "turns": "{age} वर्ष की आयु हो जाती है",
       "goal": {
@@ -52628,6 +55215,11 @@
         "pageLeave": {
           "title": "“{name}” को अपनी सूची से हटाएँ?",
           "what": "आप इस पृष्ठ को अब नहीं देखेंगे। {owner} इसे आपके साथ फिर से साझा कर सकते हैं।",
+          "do": "हटाएँ"
+        },
+        "pageValue": {
+          "title": "“{name}” हटाएँ?",
+          "what": "{count, plural, =0 {कोई पृष्ठ इसका उपयोग नहीं करता।} one {# पृष्ठ इसका उपयोग करता है: उसके विजेट कहते हैं कि यह चला गया है।} other {# पृष्ठ इसका उपयोग करते हैं: उनके विजेट कहते हैं कि यह चला गया है।}} इसे पूर्ववत नहीं किया जा सकता।",
           "do": "हटाएँ"
         },
         "publicPage": {
@@ -52998,6 +55590,7 @@
       "list_data_copies": "Məlumat köçürmələrinə bax",
       "list_pages": "Səhifələrə baxın",
       "change_page": "Səhifə yaradın və ya dəyişin",
+      "change_page_data": "Səhifələrin məlumatlarını yaradın və ya dəyişin",
       "find_things": "Nəyisə ünvanına və ya adına görə tapın",
       "delete_things": "Şeyləri silin",
       "addresses_remove": "Ünvanı çıxarın"
@@ -55404,7 +57997,6 @@
         "last": "Son kartlar"
       },
       "form": {
-        "edit": "Ad və görünüş",
         "name": "Ad",
         "icon": "Simvol",
         "iconUsual": "Adi olan",
@@ -55451,6 +58043,10 @@
         "table": {
           "name": "Cədvəl",
           "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
+        },
+        "values": {
+          "name": "Məlumat",
+          "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
         },
         "app": {
           "name": "Tətbiq",
@@ -55767,6 +58363,139 @@
         "another": "Başqa şəkil seç"
       },
       "emptySeen": "Burada hələ heç nə yoxdur.",
+      "settings": {
+        "open": "Parametrlər",
+        "title": "Bu səhifənin parametrləri",
+        "tabs": {
+          "looks": "Ad və görünüş",
+          "data": "Məlumat",
+          "sharing": "Paylaşma"
+        }
+      },
+      "data": {
+        "title": "Bu səhifənin məlumatları",
+        "intro": "Qonaq sayı, tarix, yer: bir dəfə yazın, ondan istifadə edən hər bir vidjet bu səhifədə və digər səhifələrinizdə buna uyğun dəyişsin. Bragnan da siz sorğu verdikdə onu dəyişə bilər.",
+        "introSeen": "Bu səhifənin vidjetlərinin paylaşdığı şeylər. Hər birinin dəyəri vidjetlərdə, səhifəni dəyişməyə icazəsi olanlar tərəfindən dəyişdirilir.",
+        "none": "Hələ məlumat yoxdur.",
+        "full": "Sizdə {max} məlumat var, ola biləcəyi qədər çox. Başqa birini əlavə etmək üçün birini silin.",
+        "new": "Yeni məlumat",
+        "change": "Bu məlumatı dəyiş",
+        "make": "Yarat",
+        "elsewhere": "Digər məlumatlarınız",
+        "here": "Burada istifadə et",
+        "edit": "“{name}” dəyişdir",
+        "delete": "“{name}” sil",
+        "nothing": "Hələ heç nə yoxdur",
+        "workedOut": "Hesablanmış",
+        "workedOutAbout": "Bu, düsturdan və ya cədvəldən gəlir. Özü dəyişir və yazılmır.",
+        "onEvery": "Bütün səhifələrinizdə",
+        "onSome": "{count, plural, =0 {Heç bir səhifədə} one {# səhifədə} other {# səhifədə}}",
+        "label": "Ad",
+        "labelAbout": "İnsanların oxuduğu şey, məsələn “Qonaqlar”.",
+        "nameStays": "Qeyddə və ya başlıqda {name} yazın. Bu ad heç vaxt dəyişmir, ona görə də ondan istifadə edən şeylər işləməyə davam edir.",
+        "kind": "Nədir",
+        "kinds": {
+          "number": {
+            "name": "Rəqəm",
+            "about": "Miqdar, qiymət, faiz"
+          },
+          "text": {
+            "name": "Mətn",
+            "about": "Bir neçə söz"
+          },
+          "date": {
+            "name": "Tarix",
+            "about": "Bir gün"
+          },
+          "choice": {
+            "name": "Seçim",
+            "about": "Siyahıda göstərdiyiniz seçimlərdən biri"
+          },
+          "switch": {
+            "name": "Bəli və ya xeyr",
+            "about": "Açıq və ya bağlı"
+          },
+          "place": {
+            "name": "Yer",
+            "about": "Hava proqnozu və ya xəritə üçün şəhər"
+          },
+          "places": {
+            "name": "Yerlərin siyahısı",
+            "about": "Sıra ilə bir neçə yer, hər biri gün və qeydlə"
+          }
+        },
+        "from": "Haradan gəlir",
+        "ways": {
+          "typed": "Yazılmış",
+          "formula": "Düstur",
+          "table": "Cədvəl"
+        },
+        "waysAbout": {
+          "typed": "Siz onu burada və ya vidcetdə yazırsınız.",
+          "formula": "O, digər məlumatlarınızdan hesablanır və onları izləyir.",
+          "table": "O, cədvəlin sətirlərini sayır və ya sütunlarından birini toplayır, həmişə aktualdır."
+        },
+        "formula": "Düstur",
+        "formulaAbout": "Məsələn qiymət * qonaqlar. Həmçinin: round, min, max, avg, if və bugünkü gün üçün today. Tarix günlərin sayıdır: iki tarix çıxılır.",
+        "putIn": "Yerləşdirin:",
+        "viewAbout": "Yalnız bu görünüşün göstərdiyi sətirlər.",
+        "counted": "Nə sayılır",
+        "rows": "Sətirlərin sayı",
+        "choices": "Seçimlər",
+        "choicesAbout": "Birini yazın, sonra Enter basın.",
+        "unit": "Vahid",
+        "unitAbout": "Birini seçin və ya “qonaqlar” kimi bir söz yazın.",
+        "unitNone": "Yoxdur",
+        "units": "Vahidlər",
+        "min": "Ən az",
+        "max": "Ən çox",
+        "step": "Addım",
+        "limitsAbout": "Bunlar boş qala bilər. Ən az və ən çox olduqda sürüşdürmə göstərilir.",
+        "worth": "Dəyəri",
+        "everywhere": "Bütün səhifələrinizdə",
+        "everywhereAbout": "Bağlı olduqda, yalnız seçdiyiniz səhifələr ondan istifadə edə bilər. Səhifəni görənlər yalnız həmin səhifənin istifadə etdiyi məlumatları alır.",
+        "pages": "Ondan istifadə edə bilən səhifələr",
+        "pagesChoose": "Səhifələri seç",
+        "yes": "Bəli",
+        "no": "Xeyr",
+        "gone": "“{name}” artıq bu səhifənin məlumatlarında yoxdur.",
+        "problem": {
+          "formula": "Bu düstur heç nə vermir: içində nəsə səhv yazılıb və ya sıfıra bölür.",
+          "missing": "Onun düsturu boş və ya silinmiş məlumat tələb edir.",
+          "table": "Onun cədvəli, görünüşü və ya sütunu yoxdur və ya siz onu görə bilmirsiniz."
+        },
+        "waits": "Məlumatını gözləyir: boşdur və ya silinib.",
+        "tableWaits": "Onun sətirləri boş və ya silinmiş məlumatı izləyir. Onları görmək üçün doldurun.",
+        "placeAdd": "Yer əlavə et",
+        "placeUp": "“{name}” adlı yeri yuxarı köçür",
+        "placeDown": "“{name}” adlı yeri aşağı köçür",
+        "placeRemove": "“{name}” adlı yeri sil",
+        "placeDay": "“{name}” adlı yerdə gün",
+        "placeDayHint": "Gün",
+        "placeNote": "“{name}” haqqında qeyd",
+        "placeNoteHint": "Qeyd",
+        "shown": "Nə göstərir",
+        "shownAbout": "Hər biri vidcetdə dəyişdirilə bilər, əgər hesablanmırsa.",
+        "choose": "Seç",
+        "follows": "Rəqəmlərinin izlədiyi məlumat",
+        "followsAbout": "Bu cavabın eyni adlı formulu və ya idarə elementi dəyərini oradan alır.",
+        "noneToFollow": "Bu səhifənin məlumatlarında rəqəm, tarix və ya bəli/xeyr yoxdur.",
+        "whose": "Haradan gəlir",
+        "own": {
+          "place": "Bir şəhər",
+          "date": "Bir gün"
+        },
+        "shared": "Səhifənin məlumatları",
+        "followed": "Hansı",
+        "followedAbout": "O dəyişdikdə, bu vidcet də dəyişir.",
+        "where": "Yalnız uyğun gələn sətirlər",
+        "whereAbout": "Cədvəl bu səhifənin məlumatlarını izləyir: onu dəyişin, digər sətirlər göstərilir.",
+        "whereAdd": "Məlumatı izlə",
+        "whereNone": "Bu səhifənin heç bir məlumatı bu cədvəlin sütunu ilə uyğun gəlmir.",
+        "whereColumn": "{n} şərtinin sütunu",
+        "whereValue": "{n} şərtinin məlumatı",
+        "whereRemove": "{n} şərtini sil"
+      },
       "web": {
         "put": "İnternetə qoy",
         "address": "Səhifənin ünvanı",
@@ -55870,6 +58599,26 @@
         "name": "Səhifənin adı"
       },
       "arrangeInfo": "Bu səhifədə olanları köçürür, ölçüsünü dəyişir, dəyişdirir və silir. Hər dəyişiklik dərhal yadda saxlanılır.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: cəmi",
+          "average": "{field}: ortalama",
+          "least": "{field}: ən aşağı",
+          "most": "{field}: ən yüksək"
+        }
+      },
+      "currencies": "Ən çox istifadə olunan",
+      "refused": {
+        "required": "Bu sahə məcburidir.",
+        "invalid": "Bu dəyər etibarlı deyil.",
+        "length": "Yanlış uzunluq.",
+        "too_many": "Çox sayda maddə.",
+        "out_of_range": "Dəyər aralıqdan kənardır.",
+        "value_circle": "Bu düstur özünə ehtiyac duyur, birbaşa və ya digər məlumatlar vasitəsilə.",
+        "value_unknown": "Bu düstur mövcud olmayan məlumatın adını çəkir.",
+        "value_computed": "Bu hesablanır: onu yazmaq olmaz.",
+        "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin."
+      },
       "cancel": "Ləğv et",
       "turns": "{age} yaşı tamam olur",
       "goal": {
@@ -55930,6 +58679,11 @@
           "title": "“{name}” səhifəsini siyahınızdan çıxarasınız?",
           "what": "Bu səhifəni artıq görməyəcəksiniz. {owner} onu sizinlə yenidən paylaşa bilər.",
           "do": "Çıxar"
+        },
+        "pageValue": {
+          "title": "“{name}” silinsin?",
+          "what": "{count, plural, =0 {Heç bir səhifə ondan istifadə etmir.} one {# səhifə ondan istifadə edir: vidjetləri onun artıq olmadığını deyir.} other {# səhifə ondan istifadə edir: vidjetləri onun artıq olmadığını deyir.}} Bu geri qaytarıla bilməz.",
+          "do": "Sil"
         },
         "publicPage": {
           "title": "“{name}” səhifəsini vebdən çıxarasınız?",
@@ -56299,6 +59053,7 @@
       "list_data_copies": "Տեսնել տվյալների պատճենները",
       "list_pages": "Դիտել էջերը",
       "change_page": "Ստեղծել կամ փոխել էջ",
+      "change_page_data": "Ստեղծել կամ փոխել էջերի տվյալները",
       "find_things": "Գտնել ինչ-որ բան ըստ դրա հասցեի կամ անվան",
       "delete_things": "Ջնջել իրեր",
       "addresses_remove": "Հեռացնել հասցե"
@@ -58705,7 +61460,6 @@
         "last": "Վերջին քարտերը"
       },
       "form": {
-        "edit": "Անունը և տեսքը",
         "name": "Անուն",
         "icon": "Նշան",
         "iconUsual": "Սովորականը",
@@ -58752,6 +61506,10 @@
         "table": {
           "name": "Աղյուսակ",
           "about": "Ձեր աղյուսակներից մեկը կամ դրա տեսքերից մեկը՝ միշտ արդիական։"
+        },
+        "values": {
+          "name": "Տվյալներ",
+          "about": "Թվեր, ամսաթվեր, վայրեր և ընտրություններ, որոնց հետևում են մյուս վիջեթները։ Փոխեք մեկը այստեղ, և բոլորը կփոխվեն։"
         },
         "app": {
           "name": "Հավելված",
@@ -59068,6 +61826,139 @@
         "another": "Ընտրել այլ նկար"
       },
       "emptySeen": "Այստեղ դեռ ոչինչ չկա։",
+      "settings": {
+        "open": "Կարգավորումներ",
+        "title": "Այս էջի կարգավորումները",
+        "tabs": {
+          "looks": "Անունը և տեսքը",
+          "data": "Տվյալներ",
+          "sharing": "Կիսում"
+        }
+      },
+      "data": {
+        "title": "Այս էջի տվյալները",
+        "intro": "Հյուրերի թիվ, ամսաթիվ, վայր՝ գրեք մեկ անգամ, և յուրաքանչյուր վիջեթ, որն օգտագործում է այն, կհետևի՝ այս էջում և ձեր մյուս էջերում։ Bragnan-ը նույնպես կարող է փոխել այն, երբ դուք խնդրեք։",
+        "introSeen": "Այն, ինչ կիսում են այս էջի վիջեթները։ Յուրաքանչյուրի արժեքը փոխվում է վիջեթներում՝ նրանց կողմից, ովքեր կարող են փոխել էջը։",
+        "none": "Դեռ տվյալներ չկան։",
+        "full": "Դուք ունեք {max} տվյալ, այնքան, որքան կարող է լինել։ Ջնջեք մեկը՝ մեկ ուրիշն ավելացնելու համար։",
+        "new": "Նոր տվյալ",
+        "change": "Փոխել այս տվյալը",
+        "make": "Ստեղծել",
+        "elsewhere": "Ձեր մյուս տվյալները",
+        "here": "Օգտագործել այստեղ",
+        "edit": "Փոխել «{name}»-ը",
+        "delete": "Ջնջել «{name}»-ը",
+        "nothing": "Դեռ ոչինչ",
+        "workedOut": "Հաշվարկված",
+        "workedOutAbout": "Այն գալիս է բանաձևից կամ աղյուսակից։ Այն փոխվում է ինքն իրեն և չի մուտքագրվում։",
+        "onEvery": "Ձեր բոլոր էջերում",
+        "onSome": "{count, plural, =0 {Ոչ մի էջում} one {# էջում} other {# էջերում}}",
+        "label": "Անուն",
+        "labelAbout": "Այն, ինչ մարդիկ կարդում են, օրինակ՝ «Հյուրեր»։",
+        "nameStays": "Ծանոթագրության կամ վերնագրի մեջ գրեք {name}։ Այդ անունը երբեք չի փոխվում, որպեսզի այն, ինչ օգտագործում է այն, շարունակի աշխատել։",
+        "kind": "Ինչ է այն",
+        "kinds": {
+          "number": {
+            "name": "Թիվ",
+            "about": "Քանակ, գին, տոկոս"
+          },
+          "text": {
+            "name": "Տեքստ",
+            "about": "Մի քանի բառ"
+          },
+          "date": {
+            "name": "Ամսաթիվ",
+            "about": "Օր"
+          },
+          "choice": {
+            "name": "Ընտրություն",
+            "about": "Ձեր նշած ընտրանքներից մեկը"
+          },
+          "switch": {
+            "name": "Այո կամ ոչ",
+            "about": "Միացված կամ անջատված"
+          },
+          "place": {
+            "name": "Վայր",
+            "about": "Քաղաք՝ եղանակի կամ քարտեզի համար"
+          },
+          "places": {
+            "name": "Վայրերի ցանկ",
+            "about": "Մի քանի վայր՝ հերթականությամբ, յուրաքանչյուրը՝ օրով և նշումով"
+          }
+        },
+        "from": "Որտեղից է այն գալիս",
+        "ways": {
+          "typed": "Մուտքագրված",
+          "formula": "Բանաձև",
+          "table": "Աղյուսակ"
+        },
+        "waysAbout": {
+          "typed": "Դուք այն մուտքագրում եք այստեղ կամ վիջեթում։",
+          "formula": "Այն հաշվարկվում է ձեր մյուս տվյալներից և հետևում է դրանց։",
+          "table": "Այն հաշվում է աղյուսակի տողերը կամ գումարում է դրա սյունակներից մեկը՝ միշտ արդիական։"
+        },
+        "formula": "Բանաձև",
+        "formulaAbout": "Օրինակ՝ price * guests։ Նաև՝ round, min, max, avg, if և today՝ ընթացիկ օրվա համար։ Ամսաթիվը օրերի թիվ է։ Երկու ամսաթիվ հանվում են։",
+        "putIn": "Տեղադրեք՝",
+        "viewAbout": "Միայն այն տողերը, որոնք ցույց է տալիս այս տեսքը։",
+        "counted": "Ինչ է հաշվվում",
+        "rows": "Տողերի քանակը",
+        "choices": "Ընտրանքներ",
+        "choicesAbout": "Մուտքագրեք մեկը, ապա սեղմեք Enter։",
+        "unit": "Միավոր",
+        "unitAbout": "Ընտրեք մեկը կամ մուտքագրեք բառ, օրինակ՝ «guests»։",
+        "unitNone": "Ոչ մեկը",
+        "units": "Միավորներ",
+        "min": "Նվազագույն",
+        "max": "Առավելագույն",
+        "step": "Քայլ",
+        "limitsAbout": "Սրանք կարող են դատարկ մնալ։ Նվազագույնի և առավելագույնի դեպքում ցուցադրվում է սահիչ։",
+        "worth": "Դրա արժեքը",
+        "everywhere": "Ձեր բոլոր էջերում",
+        "everywhereAbout": "Անջատված վիճակում միայն ձեր ընտրած էջերը կարող են օգտագործել այն։ Էջը տեսնողները ստանում են միայն այդ էջի օգտագործած տվյալները։",
+        "pages": "Էջեր, որոնք կարող են օգտագործել այն",
+        "pagesChoose": "Ընտրել էջեր",
+        "yes": "Այո",
+        "no": "Ոչ",
+        "gone": "«{name}»-ն այլևս այս էջի տվյալներում չկա։",
+        "problem": {
+          "formula": "Այս բանաձևը ոչինչ չի տալիս՝ դրա մեջ ինչ-որ բան սխալ է գրված, կամ այն բաժանում է զրոյի։",
+          "missing": "Դրա բանաձևին անհրաժեշտ են տվյալներ, որոնք դատարկ են կամ ջնջվել են։",
+          "table": "Դրա աղյուսակը, տեսքը կամ սյունակը չկա, կամ դուք չեք կարող տեսնել այն։"
+        },
+        "waits": "Սպասում է իր տվյալներին՝ դրանք դատարկ են կամ ջնջվել են։",
+        "tableWaits": "Դրա տողերը հետևում են տվյալների, որոնք դատարկ են կամ ջնջվել են։ Լրացրեք դրանք՝ տողերը տեսնելու համար։",
+        "placeAdd": "Ավելացնել վայր",
+        "placeUp": "Տեղափոխել «{name}»-ն վերև",
+        "placeDown": "Տեղափոխել «{name}»-ն ներքև",
+        "placeRemove": "Հեռացնել «{name}»-ն",
+        "placeDay": "Օրը «{name}»-ում",
+        "placeDayHint": "Օր",
+        "placeNote": "Նշում «{name}»-ի մասին",
+        "placeNoteHint": "Նշում",
+        "shown": "Ինչ է ցուցադրում",
+        "shownAbout": "Յուրաքանչյուրը կարող է փոխվել վիջեթում, եթե այն հաշվարկված չէ։",
+        "choose": "Ընտրել",
+        "follows": "Տվյալներ, որոնց հետևում են դրա թվերը",
+        "followsAbout": "Այս պատասխանի նույն անունով բանաձևը կամ կառավարման տարրը իր արժեքը վերցնում է այնտեղից։",
+        "noneToFollow": "Այս էջի տվյալներում թիվ, ամսաթիվ կամ այո-ոչ չկա։",
+        "whose": "Որտեղից է գալիս",
+        "own": {
+          "place": "Քաղաք",
+          "date": "Օր"
+        },
+        "shared": "Էջի տվյալներ",
+        "followed": "Որը",
+        "followedAbout": "Երբ այն փոխվում է, այս վիջեթը նույնպես փոխվում է։",
+        "where": "Միայն համապատասխանող տողերը",
+        "whereAbout": "Աղյուսակը հետևում է այս էջի տվյալներին՝ փոխեք դրանք, և կցուցադրվեն այլ տողեր։",
+        "whereAdd": "Հետևել տվյալներին",
+        "whereNone": "Այս էջի ոչ մի տվյալ չի համապատասխանում այս աղյուսակի սյունակին։",
+        "whereColumn": "Պայման {n}-ի սյունակ",
+        "whereValue": "Պայման {n}-ի տվյալ",
+        "whereRemove": "Հեռացնել պայման {n}"
+      },
       "web": {
         "put": "Տեղադրել ցանցում",
         "address": "Էջի հասցեն",
@@ -59171,6 +62062,26 @@
         "name": "Էջի անվանումը"
       },
       "arrangeInfo": "Տեղափոխում, չափափոխում, փոխում և հեռացնում է այն, ինչ կա այս էջում։ Յուրաքանչյուր փոփոխություն պահվում է անմիջապես։",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: ընդհանուր",
+          "average": "{field}: միջին",
+          "least": "{field}: ամենացածր",
+          "most": "{field}: ամենաբարձր"
+        }
+      },
+      "currencies": "Ամենատարածված",
+      "refused": {
+        "required": "Այս դաշտը պարտադիր է։",
+        "invalid": "Այս արժեքը վավեր չէ։",
+        "length": "Սխալ երկարություն։",
+        "too_many": "Չափազանց շատ տարրեր։",
+        "out_of_range": "Արժեքը դուրս է թույլատրելի սահմանից։",
+        "value_circle": "Այս բանաձևին անհրաժեշտ է ինքն իրեն՝ ուղղակիորեն կամ այլ տվյալների միջոցով։",
+        "value_unknown": "Այս բանաձևը նշում է տվյալներ, որոնք գոյություն չունեն։",
+        "value_computed": "Սա հաշվարկված է՝ այն չի կարող մուտքագրվել։",
+        "value_needed": "Այլ տվյալներ հաշվարկվում են այս տվյալից։ Նախ փոխեք դրա բանաձևը։"
+      },
       "cancel": "Չեղարկել",
       "turns": "դառնում է {age}",
       "goal": {
@@ -59231,6 +62142,11 @@
           "title": "Հանե՞լ «{name}»-ը ձեր ցանկից։",
           "what": "Դուք այլևս չեք տեսնում այս էջը։ {owner}-ը կարող է նորից կիսվել այն ձեզ հետ։",
           "do": "Հանել"
+        },
+        "pageValue": {
+          "title": "Ջնջե՞լ «{name}»-ը։",
+          "what": "{count, plural, =0 {Ոչ մի էջ չի օգտագործում այն։} one {# էջ օգտագործում է այն՝ նրա վիջեթները հայտնում են, որ այն այլևս չկա։} other {# էջ օգտագործում են այն՝ նրանց վիջեթները հայտնում են, որ այն այլևս չկա։}} Սա հնարավոր չէ հետարկել։",
+          "do": "Ջնջել"
         },
         "publicPage": {
           "title": "Հանե՞լ «{name}»-ը վեբից։",
@@ -59600,6 +62516,7 @@
       "list_data_copies": "მონაცემთა ასლების ნახვა",
       "list_pages": "გვერდების ნახვა",
       "change_page": "გვერდის შექმნა ან შეცვლა",
+      "change_page_data": "გვერდების მონაცემების შექმნა ან შეცვლა",
       "find_things": "რამის პოვნა მისი მისამართით ან სახელით",
       "delete_things": "ნივთების წაშლა",
       "addresses_remove": "მისამართის წაშლა"
@@ -62006,7 +64923,6 @@
         "last": "ბოლო ბარათები"
       },
       "form": {
-        "edit": "სახელი და გარეგნობა",
         "name": "სახელი",
         "icon": "სიმბოლო",
         "iconUsual": "ჩვეულებრივი",
@@ -62053,6 +64969,10 @@
         "table": {
           "name": "ცხრილი",
           "about": "თქვენი ერთ-ერთი ცხრილი, ან მისი ერთ-ერთი ხედი, ყოველთვის განახლებული."
+        },
+        "values": {
+          "name": "მონაცემები",
+          "about": "რიცხვები, თარიღები, ადგილები და არჩევანი, რომლებსაც სხვა ვიჯეტები მიჰყვებიან. შეცვალეთ ერთი აქ და ყველა შეიცვლება."
         },
         "app": {
           "name": "აპი",
@@ -62369,6 +65289,139 @@
         "another": "სხვა სურათის არჩევა"
       },
       "emptySeen": "აქ ჯერ არაფერია.",
+      "settings": {
+        "open": "პარამეტრები",
+        "title": "ამ გვერდის პარამეტრები",
+        "tabs": {
+          "looks": "სახელი და გარეგნობა",
+          "data": "მონაცემები",
+          "sharing": "გაზიარება"
+        }
+      },
+      "data": {
+        "title": "ამ გვერდის მონაცემები",
+        "intro": "სტუმრების რაოდენობა, თარიღი, ადგილი: ჩაწერეთ ერთხელ და ყველა ვიჯეტი, რომელიც მას იყენებს, მიჰყვება ამ გვერდზე და თქვენს სხვა გვერდებზეც. Bragnan-საც შეუძლია მისი შეცვლა, როცა ითხოვთ.",
+        "introSeen": "რასაც ამ გვერდის ვიჯეტები იზიარებენ. თითოეულის მნიშვნელობა იცვლება ვიჯეტებში, მათ მიერ, ვისაც გვერდის შეცვლა შეუძლია.",
+        "none": "ჯერ მონაცემები არ არის.",
+        "full": "თქვენ გაქვთ {max} მონაცემი, რამდენიც შეიძლება იყოს. წაშალეთ ერთი, რომ დაამატოთ სხვა.",
+        "new": "ახალი მონაცემები",
+        "change": "ამ მონაცემების შეცვლა",
+        "make": "შექმნა",
+        "elsewhere": "თქვენი სხვა მონაცემები",
+        "here": "აქ გამოყენება",
+        "edit": "„{name}“-ის შეცვლა",
+        "delete": "„{name}“-ის წაშლა",
+        "nothing": "ჯერ არაფერი",
+        "workedOut": "გამოთვლილი",
+        "workedOutAbout": "ის ფორმულიდან ან ცხრილიდან მოდის. თავისით იცვლება და არ იკრეფება.",
+        "onEvery": "ყველა თქვენს გვერდზე",
+        "onSome": "{count, plural, =0 {არცერთ გვერდზე} one {# გვერდზე} other {# გვერდზე}}",
+        "label": "სახელი",
+        "labelAbout": "რასაც ადამიანები კითხულობენ, მაგალითად „სტუმრები“.",
+        "nameStays": "შენიშვნაში ან სათაურში ჩაწერეთ {name}. ეს სახელი არასოდეს იცვლება, რათა ის, რაც მას იყენებს, განაგრძობდეს მუშაობას.",
+        "kind": "რა არის ის",
+        "kinds": {
+          "number": {
+            "name": "რიცხვი",
+            "about": "რაოდენობა, ფასი, პროცენტი"
+          },
+          "text": {
+            "name": "ტექსტი",
+            "about": "რამდენიმე სიტყვა"
+          },
+          "date": {
+            "name": "თარიღი",
+            "about": "დღე"
+          },
+          "choice": {
+            "name": "არჩევანი",
+            "about": "თქვენს მიერ ჩამოთვლილი ვარიანტებიდან ერთი"
+          },
+          "switch": {
+            "name": "დიახ ან არა",
+            "about": "ჩართული ან გამორთული"
+          },
+          "place": {
+            "name": "ადგილი",
+            "about": "ქალაქი, ამინდისთვის ან რუკისთვის"
+          },
+          "places": {
+            "name": "ადგილების სია",
+            "about": "რამდენიმე ადგილი თანმიმდევრობით, თითოეული დღითა და შენიშვნით"
+          }
+        },
+        "from": "საიდან მოდის",
+        "ways": {
+          "typed": "აკრეფილი",
+          "formula": "ფორმულა",
+          "table": "ცხრილი"
+        },
+        "waysAbout": {
+          "typed": "თქვენ აკრეფთ მას აქ ან ვიჯეტში.",
+          "formula": "ის გამოითვლება თქვენი სხვა მონაცემებიდან და მათ მიჰყვება.",
+          "table": "ის ითვლის ცხრილის სტრიქონებს ან აჯამებს მის ერთ-ერთ სვეტს, ყოველთვის აქტუალურია."
+        },
+        "formula": "ფორმულა",
+        "formulaAbout": "მაგალითად price * guests. ასევე: round, min, max, avg, if და today მიმდინარე დღისთვის. თარიღი არის დღეების რაოდენობა: ორი თარიღი აკლდება.",
+        "putIn": "ჩასმა:",
+        "viewAbout": "მხოლოდ ის სტრიქონები, რომლებსაც ეს ხედი აჩვენებს.",
+        "counted": "რა ითვლება",
+        "rows": "სტრიქონების რაოდენობა",
+        "choices": "ვარიანტები",
+        "choicesAbout": "აკრიფეთ ერთი, შემდეგ Enter.",
+        "unit": "ერთეული",
+        "unitAbout": "აირჩიეთ ერთი ან აკრიფეთ სიტყვა, მაგალითად „guests“.",
+        "unitNone": "არცერთი",
+        "units": "ერთეულები",
+        "min": "მინიმუმი",
+        "max": "მაქსიმუმი",
+        "step": "ნაბიჯი",
+        "limitsAbout": "ეს შეიძლება ცარიელი დარჩეს. მინიმუმითა და მაქსიმუმით ნაჩვენებია სლაიდერი.",
+        "worth": "მისი მნიშვნელობა",
+        "everywhere": "ყველა თქვენს გვერდზე",
+        "everywhereAbout": "გამორთულზე მხოლოდ თქვენს მიერ არჩეულ გვერდებს შეუძლიათ მისი გამოყენება. ვინც გვერდს ხედავს, იღებს მხოლოდ იმ მონაცემებს, რომლებსაც ეს გვერდი იყენებს.",
+        "pages": "გვერდები, რომლებსაც შეუძლიათ მისი გამოყენება",
+        "pagesChoose": "გვერდების არჩევა",
+        "yes": "დიახ",
+        "no": "არა",
+        "gone": "„{name}“ აღარ არის ამ გვერდის მონაცემებში.",
+        "problem": {
+          "formula": "ეს ფორმულა არაფერს იძლევა: მასში რაღაც არასწორადაა დაწერილი, ან ის ნულზე ყოფს.",
+          "missing": "მის ფორმულას სჭირდება მონაცემები, რომლებიც ცარიელია ან წაშლილია.",
+          "table": "მისი ცხრილი, ხედი ან სვეტი აღარ არსებობს, ან თქვენ ვერ ხედავთ მას."
+        },
+        "waits": "ელოდება თავის მონაცემებს: ის ცარიელია ან წაშლილია.",
+        "tableWaits": "მისი სტრიქონები მიჰყვება მონაცემებს, რომლებიც ცარიელია ან წაშლილია. შეავსეთ ის, რომ ნახოთ ისინი.",
+        "placeAdd": "ადგილის დამატება",
+        "placeUp": "„{name}“-ის ზემოთ გადატანა",
+        "placeDown": "„{name}“-ის ქვემოთ გადატანა",
+        "placeRemove": "„{name}“-ის წაშლა",
+        "placeDay": "დღე „{name}“-ში",
+        "placeDayHint": "დღე",
+        "placeNote": "შენიშვნა „{name}“-ის შესახებ",
+        "placeNoteHint": "შენიშვნა",
+        "shown": "რას აჩვენებს",
+        "shownAbout": "თითოეული მათგანი შეიძლება შეიცვალოს ვიჯეტში, გარდა გამოთვლილისა.",
+        "choose": "არჩევა",
+        "follows": "მონაცემები, რომლებსაც მისი რიცხვები მიჰყვება",
+        "followsAbout": "ფორმულა ან ამ პასუხის კონტროლი, რომელსაც იგივე სახელი აქვს, თავის მნიშვნელობას იქიდან იღებს.",
+        "noneToFollow": "ამ გვერდის მონაცემებში არ არის რიცხვი, თარიღი ან კი-თუ-არა.",
+        "whose": "საიდან მოდის",
+        "own": {
+          "place": "ქალაქი",
+          "date": "დღე"
+        },
+        "shared": "გვერდის მონაცემები",
+        "followed": "რომელი",
+        "followedAbout": "როცა ის იცვლება, ეს ვიჯეტიც იცვლება.",
+        "where": "მხოლოდ ის რიგები, რომლებიც ემთხვევა",
+        "whereAbout": "ცხრილი მიჰყვება ამ გვერდის მონაცემებს: შეცვალეთ ის და სხვა რიგები გამოჩნდება.",
+        "whereAdd": "მონაცემების მიყოლა",
+        "whereNone": "ამ გვერდის არცერთი მონაცემი არ ემთხვევა ამ ცხრილის სვეტს.",
+        "whereColumn": "პირობის {n} სვეტი",
+        "whereValue": "პირობის {n} მონაცემი",
+        "whereRemove": "პირობის {n} წაშლა"
+      },
       "web": {
         "put": "ვებზე განთავსება",
         "address": "გვერდის მისამართი",
@@ -62472,6 +65525,26 @@
         "name": "გვერდის სახელი"
       },
       "arrangeInfo": "ამ გვერდზე არსებულს გადაადგილებს, ზომას ცვლის, ცვლის და შლის. ყოველი ცვლილება მაშინვე ინახება.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: ჯამი",
+          "average": "{field}: საშუალო",
+          "least": "{field}: ყველაზე დაბალი",
+          "most": "{field}: ყველაზე მაღალი"
+        }
+      },
+      "currencies": "ყველაზე ხშირად გამოყენებული",
+      "refused": {
+        "required": "ეს ველი სავალდებულოა.",
+        "invalid": "ეს მნიშვნელობა არ არის სწორი.",
+        "length": "არასწორი სიგრძე.",
+        "too_many": "ძალიან ბევრი ელემენტი.",
+        "out_of_range": "მნიშვნელობა დიაპაზონს მიღმაა.",
+        "value_circle": "ამ ფორმულას თავისი თავი სჭირდება, პირდაპირ ან სხვა მონაცემების მეშვეობით.",
+        "value_unknown": "ეს ფორმულა ასახელებს მონაცემებს, რომლებიც არ არსებობს.",
+        "value_computed": "ეს გამოთვლილია: მისი აკრეფა შეუძლებელია.",
+        "value_needed": "სხვა მონაცემები ამისგან გამოითვლება. ჯერ მისი ფორმულა შეცვალეთ."
+      },
       "cancel": "გაუქმება",
       "turns": "ხდება {age} წლის",
       "goal": {
@@ -62532,6 +65605,11 @@
           "title": "ამოვიღოთ „{name}“ თქვენი სიიდან?",
           "what": "ამ გვერდს აღარ ხედავთ. {owner}-ს შეუძლია კვლავ გაგიზიაროთ ის.",
           "do": "ამოღება"
+        },
+        "pageValue": {
+          "title": "წავშალოთ „{name}“?",
+          "what": "{count, plural, =0 {არცერთი გვერდი არ იყენებს მას.} one {# გვერდი იყენებს მას: მისი ვიჯეტები ამბობენ, რომ ის აღარ არსებობს.} other {# გვერდი იყენებს მას: მათი ვიჯეტები ამბობენ, რომ ის აღარ არსებობს.}} ამის გაუქმება შეუძლებელია.",
+          "do": "წაშლა"
         },
         "publicPage": {
           "title": "ამოვიღოთ „{name}“ ვებიდან?",
@@ -62901,6 +65979,7 @@
       "list_data_copies": "Veri kopyalarını gör",
       "list_pages": "Sayfalara bakın",
       "change_page": "Bir sayfa oluşturun veya değiştirin",
+      "change_page_data": "Sayfaların verilerini oluşturun veya değiştirin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
       "addresses_remove": "Bir adresi kaldır"
@@ -65307,7 +68386,6 @@
         "last": "Son kartlar"
       },
       "form": {
-        "edit": "Ad ve görünüm",
         "name": "Ad",
         "icon": "Simge",
         "iconUsual": "Her zamanki",
@@ -65354,6 +68432,10 @@
         "table": {
           "name": "Tablo",
           "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
+        },
+        "values": {
+          "name": "Veri",
+          "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi de değişir."
         },
         "app": {
           "name": "Uygulama",
@@ -65670,6 +68752,139 @@
         "another": "Başka bir resim seçin"
       },
       "emptySeen": "Burada henüz hiçbir şey yok.",
+      "settings": {
+        "open": "Ayarlar",
+        "title": "Bu sayfanın ayarları",
+        "tabs": {
+          "looks": "Ad ve görünüm",
+          "data": "Veri",
+          "sharing": "Paylaşım"
+        }
+      },
+      "data": {
+        "title": "Bu sayfanın verileri",
+        "intro": "Bir misafir sayısı, bir tarih, bir yer: bir kez yazın, bunu kullanan her bileşen bu sayfada ve diğer sayfalarınızda buna uyar. İstediğinizde Bragnan da bunu değiştirebilir.",
+        "introSeen": "Bu sayfanın bileşenlerinin paylaştığı şeyler. Her birinin değeri, sayfayı değiştirebilenler tarafından bileşenlerde değiştirilir.",
+        "none": "Henüz veri yok.",
+        "full": "Olabilecek en fazla sayıda, {max} veri parçanız var. Başka bir tane eklemek için birini silin.",
+        "new": "Yeni veri",
+        "change": "Bu veriyi değiştir",
+        "make": "Oluştur",
+        "elsewhere": "Diğer verileriniz",
+        "here": "Burada kullan",
+        "edit": "“{name}” verisini değiştir",
+        "delete": "“{name}” verisini sil",
+        "nothing": "Henüz bir şey yok",
+        "workedOut": "Hesaplanmış",
+        "workedOutAbout": "Bir formülden veya bir tablodan gelir. Kendiliğinden değişir ve yazılamaz.",
+        "onEvery": "Tüm sayfalarınızda",
+        "onSome": "{count, plural, =0 {Hiçbir sayfada} one {# sayfada} other {# sayfada}}",
+        "label": "Ad",
+        "labelAbout": "İnsanların okuduğu şey, örneğin “Misafirler”.",
+        "nameStays": "Bir notta veya başlıkta {name} yazın. Bu ad hiç değişmez, böylece onu kullanan şey devam eder.",
+        "kind": "Ne olduğu",
+        "kinds": {
+          "number": {
+            "name": "Sayı",
+            "about": "Bir miktar, bir fiyat, bir yüzde"
+          },
+          "text": {
+            "name": "Metin",
+            "about": "Birkaç kelime"
+          },
+          "date": {
+            "name": "Tarih",
+            "about": "Bir gün"
+          },
+          "choice": {
+            "name": "Seçenek",
+            "about": "Listelediğiniz seçeneklerden biri"
+          },
+          "switch": {
+            "name": "Evet veya hayır",
+            "about": "Açık veya kapalı"
+          },
+          "place": {
+            "name": "Yer",
+            "about": "Hava durumu veya harita için bir şehir"
+          },
+          "places": {
+            "name": "Yer listesi",
+            "about": "Sırayla birkaç yer, her biri bir gün ve bir notla"
+          }
+        },
+        "from": "Nereden geliyor",
+        "ways": {
+          "typed": "Yazılan",
+          "formula": "Bir formül",
+          "table": "Bir tablo"
+        },
+        "waysAbout": {
+          "typed": "Buraya veya bir bileşene yazarsınız.",
+          "formula": "Diğer verilerinizden hesaplanır ve onları takip eder.",
+          "table": "Bir tablonun satırlarını sayar veya sütunlarından birini toplar, her zaman günceldir."
+        },
+        "formula": "Formül",
+        "formulaAbout": "Örneğin fiyat * misafir. Ayrıca: round, min, max, avg, if ve içinde bulunulan gün için today. Bir tarih bir gün sayısıdır: iki tarih birbirinden çıkarılır.",
+        "putIn": "Yerleştirin:",
+        "viewAbout": "Yalnızca bu görünümün gösterdiği satırlar.",
+        "counted": "Sayılan şey",
+        "rows": "Satır sayısı",
+        "choices": "Seçenekler",
+        "choicesAbout": "Birini yazın, ardından Enter'a basın.",
+        "unit": "Birim",
+        "unitAbout": "Birini seçin veya “misafir” gibi bir kelime yazın.",
+        "unitNone": "Yok",
+        "units": "Birimler",
+        "min": "En az",
+        "max": "En çok",
+        "step": "Adım",
+        "limitsAbout": "Bunlar boş kalabilir. En az ve en çok değerleri belirtildiğinde bir kaydırıcı gösterilir.",
+        "worth": "Değeri",
+        "everywhere": "Tüm sayfalarınızda",
+        "everywhereAbout": "Kapalıysa yalnızca seçtiğiniz sayfalar bunu kullanabilir. Bir sayfayı görenler yalnızca o sayfanın kullandığı verileri alır.",
+        "pages": "Bunu kullanabilecek sayfalar",
+        "pagesChoose": "Sayfaları seçin",
+        "yes": "Evet",
+        "no": "Hayır",
+        "gone": "“{name}” artık bu sayfanın verilerinde yok.",
+        "problem": {
+          "formula": "Bu formül hiçbir şey vermiyor: içinde yanlış yazılmış bir şey var veya sıfıra bölüyor.",
+          "missing": "Formülü boş veya silinmiş verilere ihtiyaç duyuyor.",
+          "table": "Tablosu, görünümü veya sütunu yok ya da onu göremiyorsunuz."
+        },
+        "waits": "Verisini bekliyor: boş veya silinmiş.",
+        "tableWaits": "Satırları boş veya silinmiş verileri takip ediyor. Görmek için doldurun.",
+        "placeAdd": "Yer ekleyin",
+        "placeUp": "“{name}” öğesini yukarı taşıyın",
+        "placeDown": "“{name}” öğesini aşağı taşıyın",
+        "placeRemove": "“{name}” öğesini kaldırın",
+        "placeDay": "“{name}” günü",
+        "placeDayHint": "Gün",
+        "placeNote": "“{name}” hakkında not",
+        "placeNoteHint": "Not",
+        "shown": "Ne gösterir",
+        "shownAbout": "Hesaplanmadığı sürece her biri widget'ta değiştirilebilir.",
+        "choose": "Seçin",
+        "follows": "Sayılarının takip ettiği veri",
+        "followsAbout": "Bu yanıtın aynı ada sahip bir formülü veya kontrolü değerini oradan alır.",
+        "noneToFollow": "Bu sayfanın verilerinde sayı, tarih veya evet-hayır yok.",
+        "whose": "Nereden geliyor",
+        "own": {
+          "place": "Bir şehir",
+          "date": "Bir gün"
+        },
+        "shared": "Sayfanın verileri",
+        "followed": "Hangisi",
+        "followedAbout": "Değiştiğinde bu widget da değişir.",
+        "where": "Yalnızca eşleşen satırlar",
+        "whereAbout": "Tablo bu sayfanın verilerini takip eder: değiştirin, başka satırlar gösterilir.",
+        "whereAdd": "Veriyi takip edin",
+        "whereNone": "Bu sayfanın hiçbir verisi bu tablonun bir sütunuyla eşleşmiyor.",
+        "whereColumn": "{n}. koşulun sütunu",
+        "whereValue": "{n}. koşulun verisi",
+        "whereRemove": "{n}. koşulu kaldırın"
+      },
       "web": {
         "put": "Web'e koy",
         "address": "Sayfanın adresi",
@@ -65773,6 +68988,26 @@
         "name": "Sayfanın adı"
       },
       "arrangeInfo": "Bu sayfadaki öğeleri taşır, boyutlandırır, değiştirir ve kaldırır. Her değişiklik hemen kaydedilir.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: toplam",
+          "average": "{field}: ortalama",
+          "least": "{field}: en düşük",
+          "most": "{field}: en yüksek"
+        }
+      },
+      "currencies": "En çok kullanılan",
+      "refused": {
+        "required": "Bu alan zorunludur.",
+        "invalid": "Bu değer geçerli değil.",
+        "length": "Yanlış uzunluk.",
+        "too_many": "Çok fazla öğe.",
+        "out_of_range": "Değer aralık dışında.",
+        "value_circle": "Bu formül kendisine, doğrudan veya başka veriler aracılığıyla ihtiyaç duyuyor.",
+        "value_unknown": "Bu formül var olmayan bir veriyi adlandırıyor.",
+        "value_computed": "Bu hesaplanmış bir değerdir: yazılamaz.",
+        "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin."
+      },
       "cancel": "İptal",
       "turns": "{age} yaşına giriyor",
       "goal": {
@@ -65833,6 +69068,11 @@
           "title": "“{name}” listenizden kaldırılsın mı?",
           "what": "Bu sayfayı artık görmezsiniz. {owner} onu sizinle yeniden paylaşabilir.",
           "do": "Kaldır"
+        },
+        "pageValue": {
+          "title": "“{name}” silinsin mi?",
+          "what": "{count, plural, =0 {Hiçbir sayfa bunu kullanmıyor.} one {# sayfa bunu kullanıyor: bileşenleri bunun artık olmadığını söylüyor.} other {# sayfa bunu kullanıyor: bileşenleri bunun artık olmadığını söylüyor.}} Bu işlem geri alınamaz.",
+          "do": "Sil"
         },
         "publicPage": {
           "title": "“{name}” web'den kaldırılsın mı?",
@@ -66202,6 +69442,7 @@
       "list_data_copies": "Посмотреть копии данных",
       "list_pages": "Посмотреть страницы",
       "change_page": "Создать или изменить страницу",
+      "change_page_data": "Создание или изменение данных страниц",
       "find_things": "Найти что-либо по его адресу или названию",
       "delete_things": "Удалить что-либо",
       "addresses_remove": "Удалить адрес"
@@ -68608,7 +71849,6 @@
         "last": "Последние карточки"
       },
       "form": {
-        "edit": "Название и внешний вид",
         "name": "Название",
         "icon": "Символ",
         "iconUsual": "Обычный",
@@ -68655,6 +71895,10 @@
         "table": {
           "name": "Таблица",
           "about": "Одна из ваших таблиц или одно из её представлений всегда актуальны."
+        },
+        "values": {
+          "name": "Данные",
+          "about": "Числа, даты, места и варианты выбора, за которыми следуют другие виджеты. Измените что-то одно здесь — и изменятся все."
         },
         "app": {
           "name": "Приложение",
@@ -68971,6 +72215,139 @@
         "another": "Выбрать другую картинку"
       },
       "emptySeen": "Здесь пока ничего нет.",
+      "settings": {
+        "open": "Настройки",
+        "title": "Настройки этой страницы",
+        "tabs": {
+          "looks": "Название и внешний вид",
+          "data": "Данные",
+          "sharing": "Доступ"
+        }
+      },
+      "data": {
+        "title": "Данные этой страницы",
+        "intro": "Число гостей, дата, место: введите один раз, и каждый виджет, который их использует, будет следовать за ними на этой и на других ваших страницах. Bragnan тоже может их изменить, когда вы попросите.",
+        "introSeen": "То, что совместно используют виджеты этой страницы. Значение каждого из них изменяется в виджетах теми, кто может изменять страницу.",
+        "none": "Данных пока нет.",
+        "full": "У вас {max} элементов данных — столько, сколько может быть. Удалите один, чтобы добавить другой.",
+        "new": "Создать данные",
+        "change": "Изменить эти данные",
+        "make": "Создать",
+        "elsewhere": "Ваши другие данные",
+        "here": "Использовать здесь",
+        "edit": "Изменить «{name}»",
+        "delete": "Удалить «{name}»",
+        "nothing": "Пока ничего",
+        "workedOut": "Вычисляемое",
+        "workedOutAbout": "Оно получается из формулы или из таблицы. Оно изменяется само и не вводится вручную.",
+        "onEvery": "На всех ваших страницах",
+        "onSome": "{count, plural, =0 {Ни на одной странице} one {На # странице} few {На # страницах} many {На # страницах} other {На # страницах}}",
+        "label": "Название",
+        "labelAbout": "То, что читают люди, например «Гости».",
+        "nameStays": "В заметке или заголовке напишите {name}. Это имя никогда не меняется, чтобы то, что его использует, продолжало работать.",
+        "kind": "Что это",
+        "kinds": {
+          "number": {
+            "name": "Число",
+            "about": "Количество, цена, процент"
+          },
+          "text": {
+            "name": "Текст",
+            "about": "Несколько слов"
+          },
+          "date": {
+            "name": "Дата",
+            "about": "День"
+          },
+          "choice": {
+            "name": "Выбор",
+            "about": "Один из вариантов, которые вы перечислили"
+          },
+          "switch": {
+            "name": "Да или нет",
+            "about": "Включено или выключено"
+          },
+          "place": {
+            "name": "Место",
+            "about": "Город — для погоды или карты"
+          },
+          "places": {
+            "name": "Список мест",
+            "about": "Несколько мест по порядку, у каждого день и заметка"
+          }
+        },
+        "from": "Откуда берётся",
+        "ways": {
+          "typed": "Вводится вручную",
+          "formula": "Формула",
+          "table": "Таблица"
+        },
+        "waysAbout": {
+          "typed": "Вы вводите его здесь или в виджете.",
+          "formula": "Оно вычисляется из ваших других данных и следует за ними.",
+          "table": "Оно считает строки таблицы или суммирует один из её столбцов и всегда актуально."
+        },
+        "formula": "Формула",
+        "formulaAbout": "Например, price * guests. Также: round, min, max, avg, if и today для текущего дня. Дата — это число дней: из одной даты вычитается другая.",
+        "putIn": "Поместить в:",
+        "viewAbout": "Только строки, которые показывает это представление.",
+        "counted": "Что считается",
+        "rows": "Количество строк",
+        "choices": "Варианты",
+        "choicesAbout": "Введите один вариант, затем нажмите Enter.",
+        "unit": "Единица",
+        "unitAbout": "Выберите одну или введите слово, например «гости».",
+        "unitNone": "Нет",
+        "units": "Единицы",
+        "min": "Минимум",
+        "max": "Максимум",
+        "step": "Шаг",
+        "limitsAbout": "Их можно оставить пустыми. Если заданы минимум и максимум, показывается ползунок.",
+        "worth": "Его значение",
+        "everywhere": "На всех ваших страницах",
+        "everywhereAbout": "Если выключено, его могут использовать только выбранные вами страницы. Те, кто видит страницу, получают только данные, которые она использует.",
+        "pages": "Страницы, которые могут его использовать",
+        "pagesChoose": "Выбрать страницы",
+        "yes": "Да",
+        "no": "Нет",
+        "gone": "«{name}» больше нет в данных этой страницы.",
+        "problem": {
+          "formula": "Эта формула ничего не даёт: в ней что-то написано неправильно или она делит на ноль.",
+          "missing": "Её формуле нужны данные, которые пусты или были удалены.",
+          "table": "Её таблица, представление или столбец отсутствуют, или вы не можете их видеть."
+        },
+        "waits": "Ожидание данных: они пусты или были удалены.",
+        "tableWaits": "Её строки следуют за данными, которые пусты или были удалены. Заполните их, чтобы увидеть строки.",
+        "placeAdd": "Добавить место",
+        "placeUp": "Переместить «{name}» вверх",
+        "placeDown": "Переместить «{name}» вниз",
+        "placeRemove": "Удалить «{name}»",
+        "placeDay": "День в «{name}»",
+        "placeDayHint": "День",
+        "placeNote": "Заметка о «{name}»",
+        "placeNoteHint": "Примечание",
+        "shown": "Что отображается",
+        "shownAbout": "Каждое из них можно изменить в виджете, если оно не вычисляется.",
+        "choose": "Выбрать",
+        "follows": "Данные, за которыми следуют его числа",
+        "followsAbout": "Формула или элемент управления этого ответа с тем же именем берёт оттуда своё значение.",
+        "noneToFollow": "В данных этой страницы нет числа, даты или ответа «да/нет».",
+        "whose": "Откуда это берётся",
+        "own": {
+          "place": "Город",
+          "date": "День"
+        },
+        "shared": "Данные страницы",
+        "followed": "Какие именно",
+        "followedAbout": "Когда они меняются, этот виджет тоже меняется.",
+        "where": "Только строки, соответствующие условию",
+        "whereAbout": "Таблица следует данным этой страницы: измените их, и будут показаны другие строки.",
+        "whereAdd": "Следовать данным",
+        "whereNone": "Никакие данные этой страницы не соответствуют столбцу этой таблицы.",
+        "whereColumn": "Столбец условия {n}",
+        "whereValue": "Данные условия {n}",
+        "whereRemove": "Удалить условие {n}"
+      },
       "web": {
         "put": "Опубликовать в вебе",
         "address": "Адрес страницы",
@@ -69074,6 +72451,26 @@
         "name": "Название страницы"
       },
       "arrangeInfo": "Перемещает, изменяет размер, меняет и удаляет то, что находится на этой странице. Каждое изменение сохраняется сразу.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: сумма",
+          "average": "{field}: среднее",
+          "least": "{field}: минимум",
+          "most": "{field}: максимум"
+        }
+      },
+      "currencies": "Наиболее используемые",
+      "refused": {
+        "required": "Это поле обязательно для заполнения.",
+        "invalid": "Это значение недопустимо.",
+        "length": "Неверная длина.",
+        "too_many": "Слишком много элементов.",
+        "out_of_range": "Значение вне диапазона.",
+        "value_circle": "Эта формула зависит от самой себя — напрямую или через другие данные.",
+        "value_unknown": "Эта формула ссылается на данные, которых не существует.",
+        "value_computed": "Это вычисляемое значение: его нельзя ввести вручную.",
+        "value_needed": "Из этих данных вычисляются другие. Сначала измените формулу этих данных."
+      },
       "cancel": "Отмена",
       "turns": "исполняется {age}",
       "goal": {
@@ -69134,6 +72531,11 @@
           "title": "Убрать «{name}» из вашего списка?",
           "what": "Вы больше не будете видеть эту страницу. {owner} может снова поделиться ею с вами.",
           "do": "Убрать"
+        },
+        "pageValue": {
+          "title": "Удалить «{name}»?",
+          "what": "{count, plural, =0 {Ни одна страница их не использует.} one {Их использует # страница: её виджеты покажут, что данных больше нет.} few {Их используют # страницы: их виджеты покажут, что данных больше нет.} many {Их используют # страниц: их виджеты покажут, что данных больше нет.} other {Их используют # страницы: их виджеты покажут, что данных больше нет.}} Это нельзя отменить.",
+          "do": "Удалить"
         },
         "publicPage": {
           "title": "Убрать «{name}» из интернета?",
@@ -69503,6 +72905,7 @@
       "list_data_copies": "Переглянути копії даних",
       "list_pages": "Переглянути сторінки",
       "change_page": "Створити або змінити сторінку",
+      "change_page_data": "Створити або змінити дані сторінок",
       "find_things": "Знайти щось за його адресою або назвою",
       "delete_things": "Видалити речі",
       "addresses_remove": "Видалити адресу"
@@ -71909,7 +75312,6 @@
         "last": "Останні картки"
       },
       "form": {
-        "edit": "Назва та вигляд",
         "name": "Назва",
         "icon": "Символ",
         "iconUsual": "Звичайний",
@@ -71956,6 +75358,10 @@
         "table": {
           "name": "Таблиця",
           "about": "Одна з ваших таблиць або одне з її подань — завжди актуальне."
+        },
+        "values": {
+          "name": "Дані",
+          "about": "Числа, дати, місця та варіанти вибору, за якими слідують інші віджети. Змініть одне тут — і зміняться всі."
         },
         "app": {
           "name": "Застосунок",
@@ -72272,6 +75678,139 @@
         "another": "Вибрати інше зображення"
       },
       "emptySeen": "Тут ще нічого немає.",
+      "settings": {
+        "open": "Налаштування",
+        "title": "Налаштування цієї сторінки",
+        "tabs": {
+          "looks": "Назва та вигляд",
+          "data": "Дані",
+          "sharing": "Спільний доступ"
+        }
+      },
+      "data": {
+        "title": "Дані цієї сторінки",
+        "intro": "Кількість гостей, дата, місце: напишіть це один раз, і кожен віджет, що їх використовує, оновлюватиметься на цій та інших ваших сторінках. Bragnan також може змінювати їх, коли ви попросите.",
+        "introSeen": "Те, що спільно використовують віджети цієї сторінки. Значення кожного з них змінюють у віджетах ті, хто може змінювати сторінку.",
+        "none": "Даних ще немає.",
+        "full": "У вас {max} елементів даних — стільки, скільки може бути. Видаліть один, щоб додати інший.",
+        "new": "Нові дані",
+        "change": "Змінити ці дані",
+        "make": "Створити",
+        "elsewhere": "Ваші інші дані",
+        "here": "Використовувати тут",
+        "edit": "Змінити «{name}»",
+        "delete": "Видалити «{name}»",
+        "nothing": "Поки нічого",
+        "workedOut": "Обчислюється",
+        "workedOutAbout": "Походить із формули або таблиці. Змінюється саме, його не вводять вручну.",
+        "onEvery": "На всіх ваших сторінках",
+        "onSome": "{count, plural, =0 {На жодній сторінці} one {На # сторінці} few {На # сторінках} many {На # сторінках} other {На # сторінках}}",
+        "label": "Назва",
+        "labelAbout": "Те, що читають люди, наприклад «Гості».",
+        "nameStays": "У примітці або заголовку напишіть {name}. Ця назва ніколи не змінюється, щоб те, що її використовує, продовжувало працювати.",
+        "kind": "Що це",
+        "kinds": {
+          "number": {
+            "name": "Число",
+            "about": "Кількість, ціна, відсоток"
+          },
+          "text": {
+            "name": "Текст",
+            "about": "Кілька слів"
+          },
+          "date": {
+            "name": "Дата",
+            "about": "День"
+          },
+          "choice": {
+            "name": "Вибір",
+            "about": "Один із варіантів, які ви перелічуєте"
+          },
+          "switch": {
+            "name": "Так або ні",
+            "about": "Увімкнено або вимкнено"
+          },
+          "place": {
+            "name": "Місце",
+            "about": "Місто — для погоди або карти."
+          },
+          "places": {
+            "name": "Список місць",
+            "about": "Кілька місць по порядку, кожне з днем і приміткою"
+          }
+        },
+        "from": "Звідки воно береться",
+        "ways": {
+          "typed": "Введене",
+          "formula": "Формула",
+          "table": "Таблиця"
+        },
+        "waysAbout": {
+          "typed": "Ви вводите його тут або у віджеті.",
+          "formula": "Воно обчислюється з ваших інших даних і слідує за ними.",
+          "table": "Воно рахує рядки таблиці або підсумовує один із її стовпців, завжди актуальне."
+        },
+        "formula": "Формула",
+        "formulaAbout": "Наприклад, price * guests. Також: round, min, max, avg, if, а також today для поточного дня. Дата — це кількість днів: дві дати віднімаються.",
+        "putIn": "Помістити в:",
+        "viewAbout": "Лише рядки, які показує цей вигляд.",
+        "counted": "Що рахується",
+        "rows": "Кількість рядків",
+        "choices": "Варіанти",
+        "choicesAbout": "Введіть один, потім Enter.",
+        "unit": "Одиниця",
+        "unitAbout": "Виберіть одну або введіть слово, наприклад «guests».",
+        "unitNone": "Немає",
+        "units": "Одиниці",
+        "min": "Найменше",
+        "max": "Найбільше",
+        "step": "Крок",
+        "limitsAbout": "Ці поля можуть залишатися порожніми. З найменшим і найбільшим значенням показується повзунок.",
+        "worth": "Його значення",
+        "everywhere": "На всіх ваших сторінках",
+        "everywhereAbout": "Вимкнено — використовувати його можуть лише вибрані вами сторінки. Ті, хто бачить сторінку, отримують лише дані, які використовує ця сторінка.",
+        "pages": "Сторінки, які можуть його використовувати",
+        "pagesChoose": "Вибрати сторінки",
+        "yes": "Так",
+        "no": "Ні",
+        "gone": "«{name}» більше немає в даних цієї сторінки.",
+        "problem": {
+          "formula": "Ця формула нічого не дає: у ній щось написано неправильно або вона ділить на нуль.",
+          "missing": "Її формулі потрібні дані, які порожні або були видалені.",
+          "table": "Її таблиці, її вигляду або її стовпця немає, або ви не можете їх побачити."
+        },
+        "waits": "Очікує на свої дані: вони порожні або були видалені.",
+        "tableWaits": "Її рядки слідують за даними, які порожні або були видалені. Заповніть їх, щоб побачити рядки.",
+        "placeAdd": "Додати місце",
+        "placeUp": "Перемістити «{name}» вгору",
+        "placeDown": "Перемістити «{name}» вниз",
+        "placeRemove": "Видалити «{name}»",
+        "placeDay": "День у «{name}»",
+        "placeDayHint": "День",
+        "placeNote": "Примітка про «{name}»",
+        "placeNoteHint": "Примітка",
+        "shown": "Що він показує",
+        "shownAbout": "Кожне з них можна змінити у віджеті, якщо воно не обчислюється.",
+        "choose": "Вибрати",
+        "follows": "Дані, за якими слідують його числа",
+        "followsAbout": "Формула або елемент керування цієї відповіді з такою самою назвою бере своє значення звідти.",
+        "noneToFollow": "У даних цієї сторінки немає числа, дати або «так чи ні».",
+        "whose": "Звідки воно береться",
+        "own": {
+          "place": "Місто",
+          "date": "День"
+        },
+        "shared": "Дані сторінки",
+        "followed": "Яке саме",
+        "followedAbout": "Коли воно змінюється, цей віджет також змінюється.",
+        "where": "Лише рядки, що відповідають",
+        "whereAbout": "Таблиця слідує за даними цієї сторінки: змініть їх, і буде показано інші рядки.",
+        "whereAdd": "Слідувати за даними",
+        "whereNone": "Жодні дані цієї сторінки не відповідають стовпцю цієї таблиці.",
+        "whereColumn": "Стовпець умови {n}",
+        "whereValue": "Дані умови {n}",
+        "whereRemove": "Видалити умову {n}"
+      },
       "web": {
         "put": "Опублікувати в мережі",
         "address": "Адреса сторінки",
@@ -72375,6 +75914,26 @@
         "name": "Назва сторінки"
       },
       "arrangeInfo": "Переміщує, змінює розмір, змінює та видаляє те, що є на цій сторінці. Кожна зміна зберігається одразу.",
+      "measures": {
+        "measureOf": {
+          "sum": "{field}: загальна сума",
+          "average": "{field}: середнє",
+          "least": "{field}: найменше",
+          "most": "{field}: найбільше"
+        }
+      },
+      "currencies": "Найпоширеніші",
+      "refused": {
+        "required": "Це поле обов’язкове.",
+        "invalid": "Це значення недійсне.",
+        "length": "Неправильна довжина.",
+        "too_many": "Забагато елементів.",
+        "out_of_range": "Значення поза діапазоном.",
+        "value_circle": "Ця формула потребує самої себе, прямо або через інші дані.",
+        "value_unknown": "Ця формула називає дані, яких не існує.",
+        "value_computed": "Це обчислюється: його не можна ввести вручну.",
+        "value_needed": "Інші дані обчислюються з цього. Спершу змініть його формулу."
+      },
       "cancel": "Скасувати",
       "turns": "виповнюється {age}",
       "goal": {
@@ -72435,6 +75994,11 @@
           "title": "Прибрати «{name}» зі свого списку?",
           "what": "Ви більше не бачитимете цю сторінку. {owner} може знову поділитися нею з вами.",
           "do": "Прибрати"
+        },
+        "pageValue": {
+          "title": "Видалити «{name}»?",
+          "what": "{count, plural, =0 {Жодна сторінка їх не використовує.} one {Їх використовує # сторінка: її віджети покажуть, що даних більше немає.} few {Їх використовують # сторінки: їхні віджети покажуть, що даних більше немає.} many {Їх використовують # сторінок: їхні віджети покажуть, що даних більше немає.} other {Їх використовують # сторінки: їхні віджети покажуть, що даних більше немає.}} Це не можна скасувати.",
+          "do": "Видалити"
         },
         "publicPage": {
           "title": "Прибрати «{name}» з інтернету?",

@@ -25,7 +25,7 @@ pub const MOVING: &str = "moving";
 /// The tools of such a request: those of the server and of the import, reading the documentation of what is found, and
 /// what makes here what the old assistant did by itself. Nothing that writes to somebody or spends: a program or an
 /// automation only runs once the person has said yes to it.
-pub const TOOLS: [&str; 56] = [
+pub const TOOLS: [&str; 57] = [
     LOOK,
     CHANGE,
     ASK,
@@ -67,6 +67,7 @@ pub const TOOLS: [&str; 56] = [
     "change_table",
     "list_pages",
     "change_page",
+    "change_page_data",
     copies::COPY,
     copies::LIST,
     "write_file",

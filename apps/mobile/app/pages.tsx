@@ -42,7 +42,7 @@ export default function Pages() {
   if (form)
     return (
       <>
-        <Stack.Screen options={{ title: form.page ? t("form.edit") : t("new") }} />
+        <Stack.Screen options={{ title: form.page ? t("settings.tabs.looks") : t("new") }} />
         <PageForm
           page={form.page}
           start={form.start}
@@ -142,7 +142,7 @@ export default function Pages() {
           {
             answers: [
               ...(menu && mayChange(menu)
-                ? [{ value: "edit" as const, icon: "pencil" as const, name: t("form.edit") }]
+                ? [{ value: "edit" as const, icon: "pencil" as const, name: t("settings.tabs.looks") }]
                 : []),
               ...(opening.can
                 ? [

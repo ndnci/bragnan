@@ -310,7 +310,8 @@
     "close": "बंद करें",
     "done": "हो गया",
     "monthBefore": "पिछला महीना",
-    "monthAfter": "अगला महीना"
+    "monthAfter": "अगला महीना",
+    "noDay": "कोई दिन नहीं"
   },
   "api": {
     "title": "{name} से कनेक्ट करें?",

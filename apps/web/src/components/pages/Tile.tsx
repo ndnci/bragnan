@@ -11,11 +11,14 @@ import { panelOfSection } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
 import { AnswerValues } from "../answer/context";
 import { Markdown } from "../Markdown";
+import { useFill } from "./data";
+import { DayOf, Followed, PlaceOf } from "./follow";
 import { iconOf } from "./meta";
 import { AskTile } from "./AskTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
+import { ValuesTile } from "./ValuesTile";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import {
   BankTile,
@@ -130,23 +133,32 @@ export function TileHead({
 export function TileBody({ tile }: { tile: PageTile }) {
   const t = useTranslations("pages");
   const config = configOf(tile.config);
+  const fill = useFill();
   if (!isTileKind(tile.kind)) return <p className="m-0 text-sm text-muted">{t("kinds.unknown.about")}</p>;
   switch (tile.kind) {
     case "answer":
       return (
         // Read as it is under its request: what lives in it is read through that request (ADR-0138).
-        <AnswerValues id={config.run_id ?? ""} asking={false} written over>
-          <Markdown views source={config.text ?? ""} className="answer-text" />
-        </AnswerValues>
+        <Followed names={config.follows}>
+          {(given, change) => (
+            <AnswerValues id={config.run_id ?? ""} asking={false} written over given={given} onGiven={change}>
+              <Markdown views source={config.text ?? ""} className="answer-text" />
+            </AnswerValues>
+          )}
+        </Followed>
       );
     case "note":
       return config.text ? (
-        <Markdown source={config.text} className="answer-text" />
+        <Markdown source={fill.markdown(config.text)} className="answer-text" />
       ) : (
         <p className="m-0 text-sm text-muted">{t("tile.emptyNote")}</p>
       );
     case "table":
-      return config.table_id ? <TableTile id={config.table_id} view={config.view_id} /> : null;
+      return config.table_id ? (
+        <TableTile id={config.table_id} view={config.view_id} where={config.where} />
+      ) : null;
+    case "values":
+      return <ValuesTile names={config.values ?? []} />;
     case "app":
       return config.app ? <AppTile appId={config.app} /> : null;
     case "agenda":
@@ -176,15 +188,17 @@ export function TileBody({ tile }: { tile: PageTile }) {
     case "month":
       return <MonthTile />;
     case "weather":
-      return <WeatherTile config={config} />;
+      return <PlaceOf config={config}>{(found) => <WeatherTile config={found} />}</PlaceOf>;
     case "links":
       return <LinksTile links={config.links ?? []} />;
     case "countdown":
-      return config.day ? <CountdownTile day={config.day} /> : null;
+      return <DayOf config={config}>{(day) => <CountdownTile day={day} />}</DayOf>;
     case "timer":
       return <TimerTile id={tile.id} minutes={config.minutes ?? 25} />;
     case "image":
-      return config.file_id ? <ImageTile id={config.file_id} title={tile.title ?? null} /> : null;
+      return config.file_id ? (
+        <ImageTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
+      ) : null;
     case "spending":
       return <SpendingTile />;
     case "health":

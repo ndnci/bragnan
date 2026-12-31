@@ -76,6 +76,9 @@ pub struct Filter {
     /// Only what happens in these days, besides the conditions: a month of a calendar.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub days: Option<Days>,
+    /// Besides everything above, all of these: what a widget of a page is filtered by (ADR-0285).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub also: Vec<Condition>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
@@ -395,7 +398,7 @@ fn named(f: &Field, given: &[&Value], here: &Here) -> Option<Vec<String>> {
 }
 
 fn wanted(q: &mut Sql, table: Uuid, columns: &[Field], filter: &Filter, here: &Here) -> Result<(), Error> {
-    if filter.conditions.len() > MAX_CONDITIONS {
+    if filter.conditions.len() > MAX_CONDITIONS || filter.also.len() > MAX_CONDITIONS {
         return Err(Error::field("conditions", "too_many"));
     }
     q.push(" WHERE r.table_id = ").push_bind(table);
@@ -421,6 +424,11 @@ fn wanted(q: &mut Sql, table: Uuid, columns: &[Field], filter: &Filter, here: &H
             };
             condition(q, f, &c, here)?;
         }
+    }
+    for c in &filter.also {
+        q.push(" AND ");
+        let f = find(columns, &c.field).ok_or_else(|| Error::field(&c.field, "unknown_field"))?;
+        condition(q, f, c, here)?;
     }
     if filter.conditions.is_empty() {
         return Ok(());

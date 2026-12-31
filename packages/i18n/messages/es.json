@@ -2286,7 +2286,11 @@
       "of_a_space": "Esta página se comparte con todo un espacio: permanece en la lista de todos los que están allí.",
       "with_password": "Una página con contraseña no puede aparecer en los resultados de los motores de búsqueda.",
       "domain_taken": "Ya hay otra página en este dominio.",
-      "for_pages": "Este dominio está reservado para una página: deja de reservarlo primero."
+      "for_pages": "Este dominio está reservado para una página: deja de reservarlo primero.",
+      "value_circle": "Esta fórmula se necesita a sí misma, directamente o a través de otros datos.",
+      "value_unknown": "Esta fórmula nombra datos que no existen.",
+      "value_computed": "Esto se calcula: no se puede escribir.",
+      "value_needed": "Otros datos se calculan a partir de este. Cambia primero su fórmula."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -13521,6 +13525,7 @@
       "list_data_copies": "Ver las copias de datos",
       "list_pages": "Ver las páginas",
       "change_page": "Crear o cambiar una página",
+      "change_page_data": "Crear o cambiar los datos de las páginas",
       "find_things": "Encontrar algo por su dirección o nombre",
       "delete_things": "Eliminar cosas",
       "addresses_remove": "Eliminar una dirección"
@@ -13707,6 +13712,7 @@
       "list_data_copies": "Lee dónde están las copias de tus servicios conectados y por qué una está atascada.",
       "list_pages": "Lee la lista de tus páginas y lo que contiene una de ellas.",
       "change_page": "Crea una página para ti, o añade, cambia y elimina lo que hay en una.",
+      "change_page_data": "Cambia un número, una fecha o un lugar que comparten los widgets de tus páginas.",
       "find_things": "Dice qué hay detrás de una dirección de Bragnan que pegas, o encuentra lo que tienes por su nombre.",
       "delete_things": "Elimina lo que le pides que elimine: elementos de la bóveda, automatizaciones, tablas, páginas, skills, archivos…",
       "addresses_remove": "Elimina uno de tus alias o direcciones temporales."
@@ -13893,6 +13899,7 @@
       "list_data_copies": "Lee la lista de tus propias copias: de qué servicio, en qué tabla, cuántas filas, qué espera y qué no se pudo conservar. No cambia nada.",
       "list_pages": "Lee los nombres de tus páginas y, para una de ellas, lo que muestra cada widget: su tipo, su título, las primeras palabras de una nota o de una respuesta fijada. No cambia nada y nunca ve las páginas de otra persona.",
       "change_page": "Crea una página, le da otro nombre, símbolo o color, pone una de tus imágenes o una foto ya preparada detrás de ella o la quita, y añade, cambia o elimina sus widgets, cuando se lo pides. Cuando otros ven la página, se te pregunta primero. Una nota o una respuesta fijada que elimina se pierde para siempre. Eliminar una página es otra acción, que te pregunta cada vez. No puede mostrar allí nada que tú mismo no pudieras abrir.",
+      "change_page_data": "Crea, cambia o elimina los datos que comparten los widgets de tus páginas, como un número de invitados, una fecha, una ciudad o un total calculado a partir de una tabla, cuando lo pides. Todos los widgets que lo usan se actualizan, en todas tus páginas. Cuando otras personas ven una de estas páginas, se te pregunta primero. Los datos que elimina se pierden para siempre. En una página que alguien comparte contigo, solo cambia el valor de los datos, cuando puedes cambiar esa página.",
       "find_things": "Pega la dirección de algo en Bragnan, o da su nombre: un elemento de la bóveda, un archivo, una tarea, una tabla, una página, una automatización, una skill, una app. Bragnan lee qué tipo de cosa es, su nombre, algunos datos como su estado o su tamaño, y qué lo usa. Nunca lee la contraseña ni la clave de un elemento de la bóveda, y solo ve lo que tú mismo puedes abrir. No cambia nada.",
       "delete_things": "Elimina lo que pides, una cosa o varias a la vez: elementos de la bóveda, automatizaciones, tablas o sus columnas, páginas, personas, skills, paquetes y apps, definitivamente. Los archivos y las carpetas van a la papelera, donde puedes recuperarlos. Primero ves el nombre de cada cosa y qué la usa, y respondes cada vez; para un elemento de la bóveda, ninguna configuración responde por ti. Si uno de ellos no se puede eliminar, no se elimina ninguno. Lo que guarda una app se conserva, por si la vuelves a instalar. Un elemento que proviene de tu gestor de contraseñas, o que alguien compartió contigo, nunca se elimina.",
       "addresses_remove": "Elimina un alias o una dirección temporal en el dominio de este Bragnan, definitivamente: a partir de entonces no recibe nada, y lo que recibió se conserva. Respondes cada vez. Tu dirección principal contiene tu buzón, así que solo tú puedes eliminarla, en Mi Bragnan, Direcciones."
@@ -17023,6 +17030,11 @@
       "what": "Una nota o una respuesta fijada se elimina para siempre. Lo que viene de otro lugar de Bragnan permanece allí.",
       "do": "Quitar"
     },
+    "pageValue": {
+      "title": "¿Eliminar «{name}»?",
+      "what": "{count, plural, =0 {Ninguna página lo usa.} one {# página lo usa: sus widgets indican que ya no existe.} other {# páginas lo usan: sus widgets indican que ya no existe.}} Esto no se puede deshacer.",
+      "do": "Eliminar"
+    },
     "pageShare": {
       "title": "¿Dejar de compartir esta página con {name}?",
       "what": "Desaparece de su lista de inmediato. Puedes volver a compartirla con esa persona más adelante.",
@@ -17469,7 +17481,11 @@
       "invite": "Abre Personas, donde creas un espacio compartido e invitas a alguien a él.",
       "put": "Cualquiera que tenga la dirección ve los widgets listados aquí. Puedes quitar la página en cualquier momento.",
       "update": "Los visitantes ven la página tal como está ahora, en la misma dirección.",
-      "keep": "Guarda estas opciones. La dirección sigue siendo la misma."
+      "keep": "Guarda estas opciones. La dirección sigue siendo la misma.",
+      "settings": "El nombre, la imagen y el color de esta página, los datos que comparten sus widgets y quién la ve.",
+      "dataNew": "Añade un número, una fecha, un lugar o una opción que varios widgets pueden usar.",
+      "dataHere": "Permite que los widgets de esta página lo usen. Siguen siendo los mismos datos: si se cambian aquí, también cambian en las otras páginas.",
+      "dataWhere": "Muestra solo las filas de la tabla que corresponden a los datos de esta página, como las de un municipio. Cuando los datos cambian, las filas también cambian. La tabla en sí conserva todas sus filas."
     },
     "tryWebhook": "Inicia la automatización como si el servicio acabara de llamar. Lo que hace es real: se envía un mensaje, una solicitud cuesta su precio.",
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero.",
@@ -17645,7 +17661,6 @@
       "last": "Últimas tarjetas"
     },
     "form": {
-      "edit": "Nombre y aspecto",
       "name": "Nombre",
       "icon": "Símbolo",
       "iconUsual": "El habitual",
@@ -17680,6 +17695,10 @@
       "table": {
         "name": "Tabla",
         "about": "Una de tus tablas, o una de sus vistas, siempre al día."
+      },
+      "values": {
+        "name": "Datos",
+        "about": "Números, fechas, lugares y opciones que siguen los demás widgets. Cambia uno aquí y todos cambian."
       },
       "app": {
         "name": "App",
@@ -18087,6 +18106,139 @@
     "terminal": {
       "off": "La terminal está desactivada en Administración, Funciones.",
       "notYours": "Solo quienes ejecutan este Bragnan pueden abrir una terminal."
+    },
+    "settings": {
+      "open": "Configuración",
+      "title": "Configuración de esta página",
+      "tabs": {
+        "looks": "Nombre y aspecto",
+        "data": "Datos",
+        "sharing": "Compartir"
+      }
+    },
+    "data": {
+      "title": "Datos de esta página",
+      "intro": "Un número de invitados, una fecha, un lugar: escríbelo una vez y todos los widgets que lo usan se actualizan, en esta página y en tus otras páginas. Bragnan también puede cambiarlo, cuando se lo pides.",
+      "introSeen": "Lo que comparten los widgets de esta página. El valor de cada uno se cambia en los widgets, por quienes pueden cambiar la página.",
+      "none": "Aún no hay datos.",
+      "full": "Tienes {max} datos, tantos como puede haber. Elimina uno para añadir otro.",
+      "new": "Nuevo dato",
+      "change": "Cambiar este dato",
+      "make": "Crear",
+      "elsewhere": "Tus otros datos",
+      "here": "Usar aquí",
+      "edit": "Cambiar «{name}»",
+      "delete": "Eliminar «{name}»",
+      "nothing": "Aún nada",
+      "workedOut": "Calculado",
+      "workedOutAbout": "Proviene de una fórmula o de una tabla. Cambia por sí solo y no se escribe.",
+      "onEvery": "En todas tus páginas",
+      "onSome": "{count, plural, =0 {En ninguna página} one {En # página} other {En # páginas}}",
+      "label": "Nombre",
+      "labelAbout": "Lo que lee la gente, como «Invitados».",
+      "nameStays": "En una nota o un título, escribe {name}. Ese nombre nunca cambia, para que lo que lo usa siga funcionando.",
+      "kind": "Qué es",
+      "kinds": {
+        "number": {
+          "name": "Número",
+          "about": "Una cantidad, un precio, un porcentaje"
+        },
+        "text": {
+          "name": "Texto",
+          "about": "Unas pocas palabras"
+        },
+        "date": {
+          "name": "Fecha",
+          "about": "Un día"
+        },
+        "choice": {
+          "name": "Opción",
+          "about": "Una de las opciones que enumeras"
+        },
+        "switch": {
+          "name": "Sí o no",
+          "about": "Activado o desactivado"
+        },
+        "place": {
+          "name": "Lugar",
+          "about": "Una ciudad, para el tiempo o un mapa"
+        },
+        "places": {
+          "name": "Lista de lugares",
+          "about": "Varios lugares en orden, cada uno con un día y una nota"
+        }
+      },
+      "from": "De dónde viene",
+      "ways": {
+        "typed": "Escrito",
+        "formula": "Una fórmula",
+        "table": "Una tabla"
+      },
+      "waysAbout": {
+        "typed": "Lo escribes aquí o en un widget.",
+        "formula": "Se calcula a partir de tus otros datos y los sigue.",
+        "table": "Cuenta las filas de una tabla o suma una de sus columnas, siempre al día."
+      },
+      "formula": "Fórmula",
+      "formulaAbout": "Por ejemplo price * guests. También: round, min, max, avg, if y today para el día de hoy. Una fecha es un número de días: dos fechas se restan.",
+      "putIn": "Poner en:",
+      "viewAbout": "Solo las filas que muestra esta vista.",
+      "counted": "Qué se cuenta",
+      "rows": "El número de filas",
+      "choices": "Opciones",
+      "choicesAbout": "Escribe una y pulsa Enter.",
+      "unit": "Unidad",
+      "unitAbout": "Elige una o escribe una palabra como «guests».",
+      "unitNone": "Ninguna",
+      "units": "Unidades",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "step": "Paso",
+      "limitsAbout": "Estos pueden quedar vacíos. Con un mínimo y un máximo, se muestra un control deslizante.",
+      "worth": "Su valor",
+      "everywhere": "En todas tus páginas",
+      "everywhereAbout": "Desactivado, solo las páginas que elijas pueden usarlos. Quienes ven una página solo reciben los datos que esa página usa.",
+      "pages": "Páginas que pueden usarlos",
+      "pagesChoose": "Elegir páginas",
+      "yes": "Sí",
+      "no": "No",
+      "gone": "«{name}» ya no está en los datos de esta página.",
+      "problem": {
+        "formula": "Esta fórmula no da nada: algo está mal escrito en ella o divide por cero.",
+        "missing": "Su fórmula necesita datos que están vacíos o se eliminaron.",
+        "table": "Su tabla, su vista o su columna ya no existe, o no puedes verla."
+      },
+      "waits": "Esperando sus datos: están vacíos o se eliminaron.",
+      "tableWaits": "Sus filas siguen datos que están vacíos o se eliminaron. Rellénalos para verlas.",
+      "placeAdd": "Añadir un lugar",
+      "placeUp": "Mover «{name}» hacia arriba",
+      "placeDown": "Mover «{name}» hacia abajo",
+      "placeRemove": "Quitar «{name}»",
+      "placeDay": "Día en «{name}»",
+      "placeDayHint": "Día",
+      "placeNote": "Nota sobre «{name}»",
+      "placeNoteHint": "Nota",
+      "shown": "Qué muestra",
+      "shownAbout": "Cada uno se puede cambiar en el widget, a menos que sea calculado.",
+      "choose": "Elegir",
+      "follows": "Datos que siguen sus números",
+      "followsAbout": "Una fórmula o un control de esta respuesta que tenga el mismo nombre toma su valor de ahí.",
+      "noneToFollow": "No hay ningún número, fecha ni sí o no en los datos de esta página.",
+      "whose": "De dónde viene",
+      "own": {
+        "place": "Una ciudad",
+        "date": "Un día"
+      },
+      "shared": "Datos de la página",
+      "followed": "Cuál",
+      "followedAbout": "Cuando cambia, este widget también cambia.",
+      "where": "Solo las filas que coinciden",
+      "whereAbout": "La tabla sigue los datos de esta página: cámbialos y se mostrarán otras filas.",
+      "whereAdd": "Seguir datos",
+      "whereNone": "Ningún dato de esta página coincide con una columna de esta tabla.",
+      "whereColumn": "Columna de la condición {n}",
+      "whereValue": "Dato de la condición {n}",
+      "whereRemove": "Eliminar condición {n}"
     }
   },
   "signInProtection": {

@@ -141,7 +141,16 @@
     "ask": "Att fråga",
     "question": "Följer hängrännorna med taket? Och vem tar bort de gamla takpannorna?",
     "glance": "En överblick",
-    "trains": "Tåg till Lissabon"
+    "trains": "Tåg till Lissabon",
+    "party": "Trädgårdsfest",
+    "guests": "Gäster",
+    "perGuest": "Pris per gäst",
+    "partyTotal": "Totalt",
+    "partyDay": "Festdag",
+    "town": "Stad",
+    "theParty": "Festen",
+    "order": "Att beställa",
+    "toOrder": "- Stolar för **{guests}**\n- Bröd, sallader och drycker: {total} som mest\n- Fråga grannarna före {party_day}"
   },
   "life": {
     "gardenVisit": "Trädgårdsplan med Leo",

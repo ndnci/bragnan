@@ -22,8 +22,19 @@ import { Actions, Button, Field, Label, Note, Notice, Screen } from "../kit";
 import { Pick } from "../Pick";
 import { mix, useTheme } from "../theme";
 import { Text, TextInput } from "../Text";
-import { DayField, ImageField, LinkFields, MinutesField, PlaceField, type Part } from "./fields";
+import { usePageData } from "./data";
+import {
+  DayField,
+  DegreesField,
+  ImageField,
+  LinkFields,
+  MinutesField,
+  PlaceField,
+  type Part,
+} from "./fields";
+import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { ColourChoice, localized, TILE_ICONS, useInstalled, useTables } from "./looks";
+import { PutIn } from "./ValueForm";
 
 /** The words of a note at most (`MAX_NOTE`). */
 const NOTE = 10_000;
@@ -183,14 +194,18 @@ function Fields({
   const [title, setTitle] = useState(tile?.title ?? "");
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const { values } = usePageData();
+  /** Where what is put in a note goes. */
+  const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
   const lacks =
     (kind === "table" && !config.table_id) ||
     (kind === "app" && !config.app) ||
     (kind === "note" && !config.text?.trim()) ||
-    (kind === "weather" && !config.place) ||
+    (kind === "weather" && !config.place && !config.place_value) ||
+    (kind === "values" && !config.values?.length) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
-    (kind === "countdown" && !config.day) ||
+    (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id);
   const sent =
     kind === "links"
@@ -214,24 +229,87 @@ function Fields({
             maxLength={NOTE}
             value={config.text ?? ""}
             onChangeText={(text) => setConfig({ text })}
+            onSelectionChange={(e) => setCursor(e.nativeEvent.selection.end)}
             style={[
               styles.search,
               styles.long,
               { color: theme.text, borderColor: theme.line, backgroundColor: theme.surface },
             ]}
           />
+          <PutIn
+            values={values}
+            onPut={({ name }) => {
+              const text = config.text ?? "";
+              const at = Math.min(cursor ?? text.length, text.length);
+              const put = `{{${name}}}`;
+              setConfig({ text: `${text.slice(0, at)}${put}${text.slice(at)}`.slice(0, NOTE) });
+              setCursor(at + put.length);
+            }}
+          />
         </View>
       )}
+      {kind === "values" && (
+        <NamesField
+          page={page}
+          names={config.values ?? []}
+          onChange={(names) => setConfig({ values: names })}
+        />
+      )}
+      {kind === "answer" && (
+        <FollowsField
+          names={config.follows ?? []}
+          onChange={(follows) => setConfig({ ...config, follows })}
+        />
+      )}
       {kind === "table" && <TableFields config={config} onChange={setConfig} />}
+      {kind === "table" && config.table_id && (
+        <WhereField
+          table={config.table_id}
+          where={config.where ?? []}
+          onChange={(where) => setConfig({ ...config, where: where.length ? where : undefined })}
+        />
+      )}
       {kind === "app" && <AppField config={config} onChange={setConfig} />}
       {kind === "clock" && <ZoneField config={config} onChange={setConfig} />}
-      {kind === "weather" && <PlaceField config={config} onChange={setConfig} />}
+      {kind === "weather" && (
+        <>
+          <FollowField
+            page={page}
+            kind="place"
+            name={config.place_value}
+            onChange={(name) =>
+              setConfig({
+                ...(name !== undefined && { place_value: name }),
+                ...(config.unit && { unit: config.unit }),
+              })
+            }
+          >
+            <PlaceField config={config} onChange={setConfig} />
+          </FollowField>
+          <DegreesField config={config} onChange={setConfig} />
+        </>
+      )}
       {kind === "links" && <LinkFields links={links} onChange={(now) => setConfig({ links: now })} />}
-      {kind === "countdown" && <DayField config={config} onChange={setConfig} />}
+      {kind === "countdown" && (
+        <FollowField
+          page={page}
+          kind="date"
+          name={config.day_value}
+          onChange={(name) => setConfig(name === undefined ? {} : { day_value: name })}
+        >
+          <DayField config={config} onChange={setConfig} />
+        </FollowField>
+      )}
       {kind === "timer" && <MinutesField config={config} onChange={setConfig} />}
       {kind === "image" && <ImageField config={config} onChange={setConfig} />}
       <Field label={t("title")} value={title} maxLength={120} onChangeText={setTitle} />
       <Note>{t("titleAbout")}</Note>
+      {title.trim() !== "" && (
+        <PutIn
+          values={values}
+          onPut={({ name }) => setTitle((was) => `${was.trimEnd()} {{${name}}}`.slice(0, 120))}
+        />
+      )}
       <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
       {save.isError && <Notice tone="danger">{failure(save.error)}</Notice>}
       <Actions>
@@ -292,7 +370,13 @@ function TableFields({ config, onChange }: Part) {
             ...views.map((v) => ({ value: v.id, label: v.name })),
           ]}
           chosen={[config.view_id ?? ""]}
-          onChange={([one]) => onChange({ table_id: id, ...(one ? { view_id: one } : undefined) })}
+          onChange={([one]) =>
+            onChange({
+              table_id: id,
+              ...(one && { view_id: one }),
+              ...(config.where && { where: config.where }),
+            })
+          }
         />
       )}
     </>

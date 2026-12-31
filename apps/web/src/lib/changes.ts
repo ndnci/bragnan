@@ -18,6 +18,7 @@ import { copyKeys } from "./copies";
 import { pageKeys } from "./pages";
 import { inboxKeys, keys } from "./queryKeys";
 import { tableKeys } from "./tables";
+import { valueKeys } from "./values";
 
 /** What is read again when something of a kind changed; `ids` when it is about these only. */
 const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
@@ -26,10 +27,11 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   automations: () => [automationKeys.all, inboxKeys.reminders],
   computers: () => [computerKeys.all],
   people: () => [peopleKeys.sent, peopleKeys.everyMember, keys.me],
+  // What a value counts in a table is read again with it.
   tables: (ids) =>
     ids.length === 0
-      ? [tableKeys.all]
-      : [tableKeys.lists, tableKeys.pins, tableKeys.imports, ...ids.flatMap(tableKeys.of)],
+      ? [tableKeys.all, valueKeys.all]
+      : [tableKeys.lists, tableKeys.pins, tableKeys.imports, ...ids.flatMap(tableKeys.of), valueKeys.all],
   // The rows it writes are said by the tables; the card of its import is read with it.
   copies: () => [copyKeys.all],
   guidance: () => [guidanceKeys.all, memoryKeys.everyContext],
@@ -51,6 +53,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   goals: () => [goalsKey],
   bank: () => [bankKeys.all],
   spending: () => [billingKeys.budgets, billingKeys.everyUsage],
+  values: () => [valueKeys.all],
   comments: (ids) => (ids.length === 0 ? [fileKeys.everyComment] : ids.map(fileKeys.comments)),
 };
 

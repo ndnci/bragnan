@@ -454,8 +454,9 @@ pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
 
 // ── Columns ────────────────────────────────────────────────────────────────
 
-/// What formulas call a column: its name in plain letters, made its own among `taken`.
-fn key_for(name: &str, taken: &[String]) -> String {
+/// What formulas call a column, or a value of a page: its name in plain letters, made its own among `taken`; begun with
+/// `otherwise` when plain letters do not begin it.
+pub fn key_for(name: &str, taken: &[String], otherwise: &str) -> String {
     let mut key = String::new();
     for c in name.trim().to_lowercase().chars() {
         let plain = match c {
@@ -483,7 +484,7 @@ fn key_for(name: &str, taken: &[String]) -> String {
     let mut key = key.trim_matches('_').chars().take(40).collect::<String>();
     // Another alphabet, a digit first, or a word of the formulas.
     if !key.starts_with(|c: char| c.is_ascii_lowercase()) || matches!(key.as_str(), "e" | "pi" | "if") {
-        key = format!("column_{key}").trim_end_matches('_').to_owned();
+        key = format!("{otherwise}_{key}").trim_end_matches('_').to_owned();
     }
     if !taken.contains(&key) {
         return key;
@@ -555,7 +556,7 @@ pub async fn add_field(tx: &mut Tx, table: Uuid, req: FieldRequest) -> Result<Fi
     let field = Field {
         id: Uuid::now_v7(),
         table_id: table,
-        key: key_for(&name, &keys),
+        key: key_for(&name, &keys, "column"),
         name,
         kind,
         options,
@@ -836,7 +837,7 @@ mod tests {
             ("価格", "column"),
             ("e", "column_e"),
         ] {
-            assert_eq!(key_for(name, &taken), key, "{name}");
+            assert_eq!(key_for(name, &taken, "column"), key, "{name}");
         }
     }
 }

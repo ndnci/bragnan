@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} पृष्ठ देखे गए।",
   "made_the_page": "पृष्ठ “{page}” बनाया गया।",
   "changed_the_page": "पृष्ठ “{page}” बदला गया।",
+  "changed_the_data_of_pages": "पृष्ठों ({n}) का डेटा बदला गया।",
   "found_thing_s_in_bragnan": "Bragnan में {found} वस्तु(एँ) मिलीं।",
   "delete": "हटाएँ:",
   "the_column_of_the_table": "तालिका “{table}” का स्तंभ “{name}”, उसमें जो है उसके साथ",

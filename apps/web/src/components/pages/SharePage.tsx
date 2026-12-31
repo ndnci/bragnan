@@ -116,26 +116,34 @@ export function PageBadges({ page }: { page: Page }) {
 /** Who sees a page: people and spaces of this Bragnan, and anyone on the web (ADR-0270). */
 export function SharePage({ page, onClose }: { page: Page; onClose: () => void }) {
   const t = useTranslations("pages.share");
+  return (
+    <FormModal opened onClose={onClose} title={t("title", { name: page.name })} size="lg">
+      <Sharing page={page} onClose={onClose} />
+    </FormModal>
+  );
+}
+
+/** What that window holds, in the settings of a page too. */
+export function Sharing({ page, onClose }: { page: Page; onClose: () => void }) {
+  const t = useTranslations("pages.share");
   const web = useWeb(page.on_the_web);
   const [where, setWhere] = useState<"people" | "web">("people");
   return (
-    <FormModal opened onClose={onClose} title={t("title", { name: page.name })} size="lg">
-      <div className="flex flex-col gap-5">
-        {web && (
-          <SegmentedControl
-            fullWidth
-            aria-label={t("where")}
-            value={where}
-            onChange={(v) => setWhere(v === "web" ? "web" : "people")}
-            data={[
-              { value: "people", label: t("people") },
-              { value: "web", label: t("web") },
-            ]}
-          />
-        )}
-        {web && where === "web" ? <OnTheWeb page={page} /> : <People page={page} onClose={onClose} />}
-      </div>
-    </FormModal>
+    <div className="flex flex-col gap-5">
+      {web && (
+        <SegmentedControl
+          fullWidth
+          aria-label={t("where")}
+          value={where}
+          onChange={(v) => setWhere(v === "web" ? "web" : "people")}
+          data={[
+            { value: "people", label: t("people") },
+            { value: "web", label: t("web") },
+          ]}
+        />
+      )}
+      {web && where === "web" ? <OnTheWeb page={page} /> : <People page={page} onClose={onClose} />}
+    </div>
   );
 }
 

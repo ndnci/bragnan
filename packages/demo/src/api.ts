@@ -30,6 +30,7 @@ const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
 const PAGES = "/api/v1/pages";
+const VALUES = "/api/v1/values";
 const PUBLIC_PAGES = "/api/v1/me/public-pages";
 const PAGE_DOMAINS = "/api/v1/me/page-domains";
 const VISIT = "/api/v1/shared/page";
@@ -241,7 +242,11 @@ export class DemoApi {
     }
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
     this.tables = new DemoTables(this.state);
-    this.pages = new DemoPages(this.state, options.visited ?? "https://bragnan.example.test/page/demo");
+    this.pages = new DemoPages(
+      this.state,
+      options.visited ?? "https://bragnan.example.test/page/demo",
+      (source) => this.counted(source),
+    );
     this.life = new DemoLife(this.state);
     if (options.cards) {
       this.deal();
@@ -289,6 +294,8 @@ export class DemoApi {
       return this.table(m, url, isItem(input) ? input : {});
     if (m === "POST" && path === VISIT) return this.visit(isItem(input) ? input : {});
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
+    if (path === VALUES || path.startsWith(`${VALUES}/`))
+      return this.value(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
     if (m === "POST" && path === "/api/v1/auth/logout") {
       this.signedIn = false;
@@ -351,6 +358,28 @@ export class DemoApi {
     if (answer instanceof Refused) return refused(answer);
     if (answer === undefined || !op) return problem(404, "No such page.", "not_found");
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  /** Data that the widgets of pages share (ADR-0285). */
+  private value(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.pages.values.answer(method, url, input);
+    if (answer instanceof Refused) return refused(answer);
+    if (answer === undefined || !op) return problem(404, "No such data.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  /** What the rows of a table come to: how many there are, or what a column adds up to. */
+  private counted(source: Item): number | null {
+    const at = new URL(`https://demo.example.test${TABLES}/${String(source.table_id)}/summary`);
+    const { field, measure } = source;
+    const told = this.tables.answer("POST", at, {
+      measures: typeof field === "string" ? [{ field, measure: measure ?? "sum" }] : [],
+    });
+    const total = isItem(told) && isItem(told.total) ? told.total : null;
+    if (!total) return null;
+    const n = typeof field === "string" ? (total.measures as unknown[] | undefined)?.[0] : total.count;
+    return typeof n === "number" ? n : null;
   }
 
   /** The page of somebody, as anyone sees it (ADR-0270). */

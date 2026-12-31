@@ -35,6 +35,13 @@
       "public": true
     },
     {
+      "id": "values",
+      "w": 4,
+      "h": 5,
+      "least": [2, 2],
+      "once": false
+    },
+    {
       "id": "app",
       "w": 6,
       "h": 7,

@@ -246,7 +246,6 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Merge",
   "Move",
   "Move to trash",
-  "Name and looks",
   "Take the picture off",
   "Choose another picture",
   "New",

@@ -8,6 +8,7 @@ import { COLUMNS, type Place } from "@bragnan/client/grid";
 import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
 import type { PictureLooks } from "@bragnan/client/pagePicture";
 import { cityOf } from "@bragnan/client/timeZone";
+import { placeOf } from "@bragnan/client/values";
 import { unwrap } from "@bragnan/sdk";
 import type { Page, PageTile } from "@/pages";
 import { useApi, useApp } from "@/state";
@@ -15,12 +16,14 @@ import { Icon, type IconName } from "../icons";
 import { mix, useTheme } from "../theme";
 import { Text } from "../Text";
 import { Behind } from "./Behind";
+import { useFill, usePageData } from "./data";
 import { SYMBOLS } from "./symbols";
 
 export const TILE_ICONS: Record<TileKind, IconName> = {
   answer: "spark",
   note: "text",
   table: "table",
+  values: "data",
   app: "apps",
   agenda: "calendar",
   tasks: "tasks",
@@ -124,16 +127,27 @@ export function useTileName() {
   const locale = useLocale();
   const tables = useTables().data;
   const apps = useInstalled().data?.apps;
+  const fill = useFill();
+  const { values } = usePageData();
   return (tile: Pick<PageTile, "kind" | "title" | "config">): string => {
-    if (tile.title) return tile.title;
+    if (tile.title) return fill.plain(tile.title);
     if (!isTileKind(tile.kind)) return t("unknown.name");
     const config = configOf(tile.config);
     const table = tables?.find((x) => x.id === config.table_id);
     if (table) return table.name;
     const app = apps?.find((x) => x.app_id === config.app);
     if (app) return localized(app.name as Record<string, string>, locale);
-    const words = firstWords(config.text ?? "", 40);
+    const words = firstWords(fill.plain(config.text ?? ""), 40);
     if (words) return words;
+    // One value alone is called by its own name.
+    if (config.values?.length === 1) {
+      const label = values.find((v) => v.name === config.values?.[0])?.label;
+      if (label) return label;
+    }
+    if (config.place_value) {
+      const place = placeOf(values.find((v) => v.name === config.place_value)?.value);
+      if (place) return place.name;
+    }
     if (config.zone) return cityOf(config.zone);
     if (config.place) return config.place;
     return t(`${tile.kind}.name`);

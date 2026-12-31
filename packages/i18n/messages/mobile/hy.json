@@ -310,7 +310,8 @@
     "close": "Փակել",
     "done": "Կատարված",
     "monthBefore": "Նախորդ ամիս",
-    "monthAfter": "Հաջորդ ամիս"
+    "monthAfter": "Հաջորդ ամիս",
+    "noDay": "Օր չկա։"
   },
   "api": {
     "title": "Միացնել {name}?",

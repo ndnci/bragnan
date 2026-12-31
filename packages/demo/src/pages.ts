@@ -7,6 +7,8 @@ import { LISBON } from "./around";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
+import { DemoValues } from "./values";
+import { namesData } from "./words";
 
 const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture))?(?:\/([^/]+))?$/;
 /** Characters of a note or an answer in the list. */
@@ -21,13 +23,17 @@ const OTHERS = [FAMILY, ELIAS, NORA];
 /** The domain an administrator kept for a page, and which one is there. */
 const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.example.org" };
 
+/** A note that follows the data around it. */
+const PARTY =
+  "- Chairs for **{guests}**\n- Bread, salads and drinks: {total} at most\n- Ask the neighbours before {party_day}";
+
 /** How a picture is shown until somebody says otherwise. */
 const AS_FIRST = { fit: "fill", blurred: false, veil: "medium", gone: false };
 
 type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
 type Web = Item & { page_id: string };
-type Tile = Item & Place & { kind: string; config: Item };
-type Page = Item & { id: string; tiles: Tile[] };
+export type Tile = Item & Place & { kind: string; config: Item };
+export type Page = Item & { id: string; tiles: Tile[] };
 /** What is wrong with a request, by field. */
 export class Refused {
   constructor(
@@ -44,12 +50,16 @@ export class DemoPages {
   private readonly pages: Page[] = [];
   private readonly shares = new Map<string, Share[]>();
   private readonly web = new Map<string, Web>();
+  /** What the widgets share (ADR-0285). */
+  readonly values: DemoValues;
 
   /** `address`: that of the one page a visitor can open. */
   constructor(
     private readonly state: State,
     private readonly address: string,
+    counted: (source: Item) => number | null = () => null,
   ) {
+    this.values = new DemoValues(state, () => this.pages, counted);
     // A recording made before them says nothing of these.
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
@@ -92,6 +102,7 @@ export class DemoPages {
       [0, 5, 8, 5],
       [8, 0, 4, 7],
     ]);
+    this.party();
     const glance = this.make({ name: "At a glance", icon: "heart", colour: "pink" });
     for (const kind of [
       "mail",
@@ -124,6 +135,53 @@ export class DemoPages {
       [4, 8, 4, 3],
       [0, 11, 8, 4],
       [8, 9, 4, 3],
+    ]);
+  }
+
+  /** One number, one day and one place that every widget follows. */
+  private party() {
+    const page = this.make({ name: "Garden party", icon: "star", colour: "green" });
+    const on = { everywhere: false, pages: [page.id] };
+    const day = new Date(Date.parse(this.state.now()) + 40 * 86_400_000).toISOString().slice(0, 10);
+    this.values.make({ label: "Guests", kind: "number", value: 24, shape: { min: 10, max: 60 }, ...on });
+    this.values.make({
+      label: "Price per guest",
+      kind: "number",
+      value: 18,
+      shape: { unit: "EUR", min: 0 },
+      ...on,
+    });
+    this.values.make({
+      label: "Total",
+      kind: "number",
+      shape: { unit: "EUR" },
+      source: { from: "formula", formula: "guests * price_per_guest + 120" },
+      ...on,
+    });
+    this.values.make({ label: "Party day", kind: "date", value: day, ...on });
+    this.values.make({
+      label: "Town",
+      kind: "place",
+      value: { name: LISBON.place, lat: LISBON.lat, lon: LISBON.lon },
+      ...on,
+    });
+    this.add(page, {
+      kind: "values",
+      title: "The party",
+      config: { values: ["guests", "price_per_guest", "party_day", "town", "total"] },
+    });
+    this.add(page, { kind: "countdown", title: "Garden party", config: { day_value: "party_day" } });
+    this.add(page, { kind: "weather", config: { place_value: "town" } });
+    this.add(page, {
+      kind: "note",
+      title: "To order",
+      config: { text: namesData(PARTY) },
+    });
+    this.place(page, [
+      [0, 0, 4, 8],
+      [4, 0, 3, 5],
+      [7, 0, 5, 5],
+      [4, 5, 8, 3],
     ]);
   }
 
@@ -283,7 +341,13 @@ export class DemoPages {
       locked: false,
       page: {
         locale: "en",
-        shown: { name: page.name, icon: page.icon, colour: page.colour, tiles },
+        shown: {
+          name: page.name,
+          icon: page.icon,
+          colour: page.colour,
+          tiles,
+          values: this.values.onTheWeb(page),
+        },
         pictures: {},
         weather: {},
         listed: false,
