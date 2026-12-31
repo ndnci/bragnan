@@ -17931,6 +17931,18 @@
         "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
       }
     },
+    "wish": {
+      "ask": "Vraag Bragnan om die te maken",
+      "about": "Zeg wat je erop wilt zien: je assistent kiest de widgets en rangschikt ze. Je kunt alles achteraf wijzigen.",
+      "example": "Een pagina voor mijn tuin: wat deze week te doen, het weer en de lijst van mijn planten",
+      "ideas": {
+        "week": "Mijn week: agenda, taken en weer",
+        "project": "Een project: de stappen, een tabel en mijn notities",
+        "news": "Elke ochtend: mijn berichten, mijn dag en wat op mij wacht"
+      },
+      "send": "Het verzoek voorbereiden",
+      "request": "Maak een pagina voor mij: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Antwoord",

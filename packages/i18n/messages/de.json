@@ -17931,6 +17931,18 @@
         "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
       }
     },
+    "wish": {
+      "ask": "Bitte Bragnan, sie zu erstellen",
+      "about": "Sag, was du darauf sehen möchtest: Dein Assistent wählt die Widgets aus und ordnet sie an. Du kannst danach alles ändern.",
+      "example": "Eine Seite für meinen Garten: Was diese Woche zu tun ist, das Wetter und die Liste meiner Pflanzen",
+      "ideas": {
+        "week": "Meine Woche: Kalender, Aufgaben und Wetter",
+        "project": "Ein Projekt: seine Schritte, eine Tabelle und meine Notizen",
+        "news": "Jeden Morgen: meine Nachrichten, mein Tag und was auf mich wartet"
+      },
+      "send": "Anfrage vorbereiten",
+      "request": "Erstelle mir eine Seite: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Antwort",

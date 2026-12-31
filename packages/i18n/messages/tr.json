@@ -17931,6 +17931,18 @@
         "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
       }
     },
+    "wish": {
+      "ask": "Bragnan'dan yapmasını isteyin",
+      "about": "Üzerinde görmek istediklerinizi söyleyin: asistanınız bileşenleri seçer ve düzenler. Sonrasında her şeyi değiştirebilirsiniz.",
+      "example": "Bahçem için bir sayfa: bu hafta yapılacaklar, hava durumu ve bitkilerimin listesi",
+      "ideas": {
+        "week": "Haftam: takvim, görevler ve hava durumu",
+        "project": "Bir proje: adımları, bir tablo ve notlarım",
+        "news": "Her sabah: mesajlarım, günüm ve beni bekleyenler"
+      },
+      "send": "İsteği hazırlayın",
+      "request": "Bana bir sayfa yapın: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Yanıt",

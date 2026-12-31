@@ -17931,6 +17931,18 @@
         "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
       }
     },
+    "wish": {
+      "ask": "Be Bragnan att skapa den",
+      "about": "Säg vad du vill se på den: din assistent väljer widgetarna och ordnar dem. Du kan ändra allt efteråt.",
+      "example": "En sida för min trädgård: vad jag ska göra den här veckan, vädret och listan över mina växter",
+      "ideas": {
+        "week": "Min vecka: kalender, uppgifter och väder",
+        "project": "Ett projekt: dess steg, en tabell och mina anteckningar",
+        "news": "Varje morgon: mina meddelanden, min dag och det som väntar på mig"
+      },
+      "send": "Förbered förfrågan",
+      "request": "Skapa en sida åt mig: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Svar",

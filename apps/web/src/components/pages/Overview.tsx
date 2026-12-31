@@ -24,6 +24,7 @@ import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { Alert } from "../Alert";
 import { ListSkeleton, useNotify } from "../panels/ui";
+import { AskForPage } from "./AskForPage";
 import { PageData } from "./data";
 import { PageMark, useTone } from "./meta";
 import { behindUrl } from "./Behind";
@@ -92,7 +93,10 @@ export function Overview() {
       ) : !pages.data ? (
         <ListSkeleton rows={4} />
       ) : all.length === 0 ? (
-        <Starts onStart={(start) => setForm({ start })} />
+        <>
+          <AskForPage />
+          <Starts onStart={(start) => setForm({ start })} />
+        </>
       ) : found.length === 0 ? (
         <p className="m-0 text-sm text-muted">{t("noneFound", { words: search.trim() })}</p>
       ) : (

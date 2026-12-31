@@ -10,6 +10,7 @@ import { isOwn, mayChange, useDeletePage, useLeavePage, usePages, type Page } fr
 import { MenuSheet } from "@/ui/AnswerMenu";
 import { useFailure } from "@/ui/failure";
 import { Badge, Button, Field, IconButton, Note, Notice } from "@/ui/kit";
+import { AskForPage } from "@/ui/pages/AskForPage";
 import { behindPath } from "@/ui/pages/Behind";
 import { Miniature, PageMark } from "@/ui/pages/looks";
 import { PageForm } from "@/ui/pages/PageForm";
@@ -102,6 +103,7 @@ export default function Pages() {
       )}
       {pages.data && all.length === 0 && (
         <>
+          <AskForPage />
           <Text accessibilityRole="header" style={[styles.name, { color: theme.text }]}>
             {t("starts.title")}
           </Text>

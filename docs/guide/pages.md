@@ -21,7 +21,11 @@ holds.
 
 ## Make a page
 
-Press **New page**, and choose what it begins with:
+Press **New page**. The quickest is to say what you want to see on it, under **Ask Bragnan to make it**: "a page for my garden, with what to
+do this week, the weather and the list of my plants". The request is written in the message box, on the web and on the phone; you read it,
+change it and send it, and the assistant chooses the widgets and arranges them.
+
+Or make it yourself, and choose what it begins with:
 
 - **Empty**: you put everything on it yourself.
 - **My day**: a box to ask Bragnan something, your calendar, your tasks, what waits for you and the time.

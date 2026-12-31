@@ -17931,6 +17931,18 @@
         "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
       }
     },
+    "wish": {
+      "ask": "Pyydä Bragnania tekemään se",
+      "about": "Kerro, mitä haluat nähdä sivulla: avustajasi valitsee widgetit ja järjestää ne. Voit muuttaa kaikkea jälkeenpäin.",
+      "example": "Sivu puutarhaani varten: mitä tehdä tällä viikolla, sää ja kasvieni lista",
+      "ideas": {
+        "week": "Viikkoni: kalenteri, tehtävät ja sää",
+        "project": "Projekti: sen vaiheet, taulukko ja muistiinpanoni",
+        "news": "Joka aamu: viestini, päiväni ja se, mikä minua odottaa"
+      },
+      "send": "Valmistele pyyntö",
+      "request": "Tee minulle sivu: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Vastaus",

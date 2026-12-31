@@ -17931,6 +17931,18 @@
         "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
       }
     },
+    "wish": {
+      "ask": "Be Bragnan om å lage den",
+      "about": "Si hva du vil se på den: assistenten din velger widgetene og ordner dem. Du kan endre alt etterpå.",
+      "example": "En side for hagen min: hva jeg skal gjøre denne uken, været og listen over plantene mine",
+      "ideas": {
+        "week": "Min uke: kalender, oppgaver og vær",
+        "project": "Et prosjekt: stegene, en tabell og notatene mine",
+        "news": "Hver morgen: meldingene mine, dagen min og det som venter på meg"
+      },
+      "send": "Forbered forespørselen",
+      "request": "Lag en side til meg: {wish}"
+    },
     "kinds": {
       "answer": {
         "name": "Svar",
