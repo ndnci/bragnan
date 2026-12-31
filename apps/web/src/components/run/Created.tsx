@@ -105,6 +105,7 @@ function Shown({ file: f, by }: { file: Made; by: string }) {
               size="sm"
               variant="subtle"
               aria-label={`${tFiles("download")}: ${f.name}`}
+              data-does={tFiles("download")}
             >
               <IconDownload size={14} aria-hidden="true" />
             </ActionIcon>

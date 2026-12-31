@@ -269,6 +269,7 @@ function WorkRow({
                 variant="subtle"
                 color="red"
                 aria-label={t("stopOf", { what })}
+                data-does={t("stop")}
                 loading={stopping}
                 disabled={!w.can_stop}
                 onClick={() => onStop(w)}

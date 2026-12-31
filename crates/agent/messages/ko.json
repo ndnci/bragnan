@@ -418,5 +418,16 @@
   "marked_email_s_of_as_unread": "{address}의 이메일 {n}개를 읽지 않음으로 표시했습니다.",
   "sorted_emails_of": "{address}의 이메일을 정리했습니다.",
   "no_email_was_moved": "이동된 이메일이 없습니다.",
-  "put_the_rest_of_this_work_off_to": "이 작업의 나머지를 {when}(으)로 미뤘습니다."
+  "put_the_rest_of_this_work_off_to": "이 작업의 나머지를 {when}(으)로 미뤘습니다.",
+  "looked_in_the_trash_of_files": "파일의 휴지통을 살펴봤습니다.",
+  "looked_in_the_folder": "“{name}” 폴더를 살펴봤습니다.",
+  "looked_in_files": "파일을 살펴봤습니다.",
+  "made_the_folder_in_files": "파일에 “{name}” 폴더를 만들었습니다.",
+  "renamed_to": "“{before}”의 이름을 “{now}”로 변경했습니다.",
+  "copied_item_s_in_files": "파일에서 {n}개 항목을 복사했습니다.",
+  "took_item_s_out_of_the_trash": "휴지통에서 {n}개 항목을 꺼냈습니다.",
+  "moved_item_s_in_files": "파일에서 {n}개 항목을 이동했습니다.",
+  "move_to_the_space_whose_people": "“{space}” 스페이스로 이동했습니다. 이 스페이스의 사람들이 볼 것입니다: {names}",
+  "copy_to_the_space_whose_people": "“{space}” 스페이스로 복사했습니다. 이 스페이스의 사람들이 볼 것입니다: {names}",
+  "make_a_folder_in_the_space": "“{space}” 스페이스에 폴더를 만들었습니다: {names}"
 }

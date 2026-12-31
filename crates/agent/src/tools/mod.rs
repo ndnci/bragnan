@@ -71,6 +71,7 @@ pub mod tables;
 pub mod tasks;
 pub mod teaching;
 pub mod things;
+pub mod tidy_files;
 pub mod training;
 pub mod views;
 pub mod virtual_cards;
@@ -1006,7 +1007,7 @@ impl Registry {
         self
     }
 
-    /// Adds the tools that write in Files: text files (ADR-0110), and those of Office (ADR-0162).
+    /// Adds the tools that write in Files: text files (ADR-0110), those of Office (ADR-0162), and the one that tidies (ADR-0276).
     pub fn with_file_writing(
         mut self,
         stores: Arc<bragnan_files::Stores>,
@@ -1016,8 +1017,12 @@ impl Registry {
             stores: stores.clone(),
             limits,
         };
+        let tidy = tidy_files::ArrangeFiles {
+            stores: stores.clone(),
+            limits,
+        };
         let office = office::WriteOffice { stores, limits };
-        for t in [Arc::new(text) as Arc<dyn Tool>, Arc::new(office)] {
+        for t in [Arc::new(text) as Arc<dyn Tool>, Arc::new(office), Arc::new(tidy)] {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");
             }

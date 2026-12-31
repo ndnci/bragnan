@@ -230,6 +230,7 @@ function Tile({
             color="gray"
             size={25}
             aria-label={t("remove", { name: item.label })}
+            data-does={t("attachments.remove")}
             onClick={onRemove}
           >
             <IconX size={15} stroke={1.8} />

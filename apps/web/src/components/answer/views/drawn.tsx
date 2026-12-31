@@ -172,6 +172,7 @@ export function Colors({ title, items }: ColorsView) {
                   <UnstyledButton
                     onClick={copy}
                     aria-label={`${t("copyColor")}: ${item.label ?? item.color}`}
+                    data-does={t(copied ? "copied" : "copyColor")}
                   >
                     <span aria-hidden="true" style={{ background: item.color }} />
                     {item.label && <span className="text-xs font-medium">{item.label}</span>}

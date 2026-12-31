@@ -205,6 +205,7 @@ function Many({ of, quantity }: { of: string; quantity: Quantity }) {
             color="gray"
             radius="xl"
             aria-label={t("lessOf", { title: of })}
+            data-does={t("less")}
             disabled={now <= min}
             onClick={() => move(-1)}
           >
@@ -222,6 +223,7 @@ function Many({ of, quantity }: { of: string; quantity: Quantity }) {
             color="accent"
             radius="xl"
             aria-label={t("moreOf", { title: of })}
+            data-does={t("more")}
             disabled={now >= max}
             onClick={() => move(1)}
           >

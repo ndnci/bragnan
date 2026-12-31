@@ -3608,6 +3608,8 @@ export type FileRuleInput = Schemas["FileRuleInput"];
 export type FileRulePreview = Schemas["FileRulePreview"];
 export type FileSorting = Schemas["FileOrganizeAction"];
 export type FileSortingDecision = Schemas["FileSortingDecision"];
+export type ArrangeFiles = Schemas["ArrangeFiles"];
+export type ArrangedFiles = Schemas["ArrangedFiles"];
 
 export type FileQuery = {
   workspace_id?: string;
@@ -3615,9 +3617,9 @@ export type FileQuery = {
   q?: string;
   tag?: string;
   favorites?: boolean;
-  trash?: boolean;
-  /** The last ones added or changed, across the workspace. */
+  /** The files changed last, wherever they are. */
   recent?: boolean;
+  trash?: boolean;
 };
 
 export const fileKeys = {
@@ -3663,6 +3665,7 @@ export function useFile(id: string | null) {
 export function useFolders(workspace_id?: string) {
   return useQuery({
     queryKey: [...fileKeys.all, "folders", workspace_id ?? ""] as const,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/folders", { params: { query: { workspace_id } } })),
   });
 }
@@ -3714,6 +3717,17 @@ export function useSetFileFavorite() {
   return useFilesMutation(({ id, favorite }: { id: string; favorite: boolean }) =>
     unwrap(api.PUT("/api/v1/files/{id}/favorite", { params: { path: { id } }, body: { favorite } })),
   );
+}
+
+export function useSetFolderFavorite() {
+  return useFilesMutation(({ id, favorite }: { id: string; favorite: boolean }) =>
+    unwrap(api.PUT("/api/v1/folders/{id}/favorite", { params: { path: { id } }, body: { favorite } })),
+  );
+}
+
+/** Several files and folders at once (ADR-0276). */
+export function useArrangeFiles() {
+  return useFilesGone((body: ArrangeFiles) => unwrap(api.POST("/api/v1/files/arrange", { body })));
 }
 
 export function useTrashFile() {

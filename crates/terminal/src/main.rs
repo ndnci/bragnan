@@ -691,6 +691,18 @@ enum FolderCmd {
     },
 }
 
+#[derive(clap::Args)]
+struct FilesTo {
+    #[arg(required = true)]
+    files: Vec<String>,
+    /// The folder they go to, such as Work/2027; without it, outside any folder
+    #[arg(long = "in", value_name = "FOLDER")]
+    folder: Option<String>,
+    /// What to do when a name is already there; without it, nothing is done and you are told
+    #[arg(long, value_name = "WHAT")]
+    same_name: Option<things::SameName>,
+}
+
 #[derive(Subcommand)]
 enum FileCmd {
     /// Bring one to this computer
@@ -713,6 +725,10 @@ enum FileCmd {
     },
     /// Edit a text file in your own editor ($EDITOR), and keep the earlier version
     Edit { file: String },
+    /// Move files and folders to another folder; a folder is written with a `/` at its end, such as Work/2027/
+    Mv(FilesTo),
+    /// Copy files and folders, with everything inside
+    Cp(FilesTo),
     /// Put one in the trash
     Trash { file: String },
     /// The notes a note names between double brackets, and those that name it
@@ -1585,6 +1601,12 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(FileCmd::Put { files, folder }) => things::put(c, &files, folder.as_deref(), out).await?,
             Some(FileCmd::Edit { file }) => things::edit(c, &file, out).await?,
+            Some(FileCmd::Mv(to)) => {
+                things::arrange(c, "move", &to.files, to.folder.as_deref(), to.same_name, out).await?
+            }
+            Some(FileCmd::Cp(to)) => {
+                things::arrange(c, "copy", &to.files, to.folder.as_deref(), to.same_name, out).await?
+            }
             Some(FileCmd::Trash { file }) => things::trash(c, &file, out).await?,
             Some(FileCmd::Linked { file }) => notes::linked(c, &file, out).await?,
             Some(FileCmd::Comments { file }) => notes::comments(c, &file, out).await?,

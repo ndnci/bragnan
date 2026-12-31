@@ -77,6 +77,9 @@ export function useCardsPrivate(): [boolean, (shown: boolean) => void] {
 /** Whether the sphere projects what the assistant is doing (ADR-0126). */
 export const useHologram = () => usePreference("hologram", true);
 
+/** Whether a right-click opens the menu of Bragnan (ADR-0275), or that of the browser. */
+export const useRightClick = () => usePreference("right_click", true);
+
 /** How the home screen is arranged on a wide screen (ADR-0156): on screen, as chosen, and for who chose nothing. */
 export function useWideLayout() {
   const { home_layout: of, layouts: own = NO_LAYOUTS } = useMe().data ?? {};

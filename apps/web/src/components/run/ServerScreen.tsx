@@ -310,6 +310,7 @@ function Screen({ screen }: { screen: McpScreen }) {
             size="sm"
             variant="subtle"
             aria-label={`${full ? tFull("smaller") : tFull("fullScreen")}: ${server}`}
+            data-does={full ? tFull("smaller") : tFull("fullScreen")}
             onClick={() => enlarge(!full)}
           >
             {full ? (

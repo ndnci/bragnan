@@ -89,7 +89,7 @@ export function PanelHost() {
               )}
               <span className="flex flex-col gap-1.5">
                 <span className="flex items-center gap-2.5 text-[19px] font-semibold leading-tight tracking-[-0.4px]">
-                  {t(`menu.items.${panel}.label`)}
+                  <span data-name>{t(`menu.items.${panel}.label`)}</span>
                   {(panel === "account" || panel === "admin") && (
                     <InfoBadge variant="light" size="sm" info={t(`settings.scope.${panel}.info`)}>
                       {t(`settings.scope.${panel}.label`)}

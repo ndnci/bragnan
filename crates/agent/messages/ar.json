@@ -418,5 +418,16 @@
   "marked_email_s_of_as_unread": "تم وضع علامة كغير مقروء على {n} بريد إلكتروني خاص بـ {address}.",
   "sorted_emails_of": "تم فرز رسائل البريد الإلكتروني الخاصة بـ {address}.",
   "no_email_was_moved": "لم يتم نقل أي بريد إلكتروني.",
-  "put_the_rest_of_this_work_off_to": "تم تأجيل بقية هذا العمل إلى {when}."
+  "put_the_rest_of_this_work_off_to": "تم تأجيل بقية هذا العمل إلى {when}.",
+  "looked_in_the_trash_of_files": "تم البحث في سلة مهملات الملفات.",
+  "looked_in_the_folder": "تم البحث في المجلد “{name}”.",
+  "looked_in_files": "تم البحث في الملفات.",
+  "made_the_folder_in_files": "تم إنشاء المجلد “{name}” في الملفات.",
+  "renamed_to": "تمت إعادة تسمية “{before}” إلى “{now}”.",
+  "copied_item_s_in_files": "تم نسخ {n} عنصر في الملفات.",
+  "took_item_s_out_of_the_trash": "تم إخراج {n} عنصر من سلة المهملات.",
+  "moved_item_s_in_files": "تم نقل {n} عنصر في الملفات.",
+  "move_to_the_space_whose_people": "نقل إلى المساحة “{space}”، التي سيرى أعضاؤها هذا العنصر: {names}",
+  "copy_to_the_space_whose_people": "نسخ إلى المساحة “{space}”، التي سيرى أعضاؤها هذا العنصر: {names}",
+  "make_a_folder_in_the_space": "إنشاء مجلد في المساحة “{space}”: {names}"
 }

@@ -1142,6 +1142,73 @@ async fn edited(client: &mut Client, file: &Value, here: &Path) -> Result<Option
     Ok(Some(sent))
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum SameName {
+    /// The one that arrives gets a number
+    KeepBoth,
+    /// The one that was there goes to the trash
+    Replace,
+    /// The one with the same name stays where it is
+    Skip,
+}
+
+impl SameName {
+    fn word(self) -> &'static str {
+        match self {
+            Self::KeepBoth => "keep_both",
+            Self::Replace => "replace",
+            Self::Skip => "skip",
+        }
+    }
+}
+
+/// Moves or copies several files and folders at once (ADR-0276). A folder ends with `/`.
+pub async fn arrange(
+    client: &mut Client,
+    action: &str,
+    said: &[String],
+    to: Option<&str>,
+    same_name: Option<SameName>,
+    out: Out,
+) -> Result<()> {
+    let (mut files, mut folders) = (Vec::new(), Vec::new());
+    for one in said {
+        if one.ends_with('/') {
+            let id = folder(client, Some(one)).await?;
+            folders.push(id.context("name a folder, such as Work/2027/")?);
+        } else {
+            files.push(text(&file(client, one).await?, "id").to_owned());
+        }
+    }
+    let ask = json!({
+        "action": action,
+        "files": files,
+        "folders": folders,
+        "folder_id": folder(client, to).await?,
+        "when_taken": same_name.map(SameName::word),
+    });
+    let done = client.post("/api/v1/files/arrange", &ask).await?;
+    let taken = rows(&done["taken"]);
+    if !taken.is_empty() {
+        let names: Vec<String> = taken.iter().map(|n| clean(text(n, "name"))).collect();
+        bail!(
+            "already there: {}. Nothing was done: say what to do with --same-name keep-both, replace or skip",
+            names.join(", ")
+        );
+    }
+    let failed: Vec<String> = rows(&done["failed"])
+        .iter()
+        .filter_map(Value::as_str)
+        .map(clean)
+        .collect();
+    let what = if action == "copy" { "Copied" } else { "Moved" };
+    out.done(&done, &format!("{what}: {}", done["done"].as_u64().unwrap_or(0)));
+    if !failed.is_empty() {
+        bail!("not copied: {}", failed.join(", "));
+    }
+    Ok(())
+}
+
 pub async fn trash(client: &mut Client, said: &str, out: Out) -> Result<()> {
     let file = file(client, said).await?;
     let gone = client

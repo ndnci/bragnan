@@ -418,5 +418,16 @@
   "marked_email_s_of_as_unread": "Segnate {n} email di {address} come non lette.",
   "sorted_emails_of": "Email di {address} ordinate.",
   "no_email_was_moved": "Nessuna email spostata.",
-  "put_the_rest_of_this_work_off_to": "Il resto di questo lavoro è rimandato a: {when}."
+  "put_the_rest_of_this_work_off_to": "Il resto di questo lavoro è rimandato a: {when}.",
+  "looked_in_the_trash_of_files": "Cestino di File controllato.",
+  "looked_in_the_folder": "Cartella «{name}» controllata.",
+  "looked_in_files": "Controllato in File.",
+  "made_the_folder_in_files": "Cartella «{name}» creata in File.",
+  "renamed_to": "«{before}» rinominato in «{now}».",
+  "copied_item_s_in_files": "Copiati {n} elemento/i in File.",
+  "took_item_s_out_of_the_trash": "Estratti {n} elemento/i dal cestino.",
+  "moved_item_s_in_files": "Spostati {n} elemento/i in File.",
+  "move_to_the_space_whose_people": "Sposta nello spazio «{space}», le cui persone lo vedranno: {names}",
+  "copy_to_the_space_whose_people": "Copia nello spazio «{space}», le cui persone lo vedranno: {names}",
+  "make_a_folder_in_the_space": "Crea una cartella nello spazio «{space}»: {names}"
 }

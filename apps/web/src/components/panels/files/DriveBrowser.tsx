@@ -308,6 +308,7 @@ function EntryRow({
                 variant="subtle"
                 color="gray"
                 aria-label={t("copyToFilesNamed", { name: e.name })}
+                data-does={t("copyToFiles")}
                 loading={copy.isPending}
                 onClick={() =>
                   copy.mutate(
@@ -327,6 +328,7 @@ function EntryRow({
                 variant="subtle"
                 color="gray"
                 aria-label={t("downloadNamed", { name: e.name })}
+                data-does={t("download")}
               >
                 <IconDownload size={16} aria-hidden="true" />
               </ActionIcon>

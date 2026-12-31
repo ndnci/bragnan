@@ -54,6 +54,25 @@
       "previousYears": "Anos anteriores"
     }
   },
+  "rightClick": {
+    "open": "Abrir",
+    "close": "Fechar",
+    "more": "Mais",
+    "newTab": "Abrir num novo separador",
+    "copyLink": "Copiar a ligação",
+    "linkCopied": "Ligação copiada.",
+    "linkNotCopied": "O seu navegador não permitiu copiar. Aqui está a ligação: {link}",
+    "back": "Voltar",
+    "reload": "Recarregar",
+    "copyScreen": "Copiar a ligação para este ecrã",
+    "search": "Procurar",
+    "settings": "Definições de aparência",
+    "duplicate": "Duplicar",
+    "copyName": "{name} (cópia)",
+    "duplicated": "Duplicado.",
+    "notBrief": "Cada pessoa tem um único resumo matinal.",
+    "notScript": "O seu programa foi aprovado para esta automação. Peça ao Bragnan outra semelhante."
+  },
   "presence": {
     "greeting": "O que está na sua mente?",
     "greetingNamed": "O que está na sua mente, {name}?",
@@ -1312,6 +1331,10 @@
       "label": "Holograma acima da esfera",
       "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
     },
+    "rightClick": {
+      "label": "O clique direito abre o menu do Bragnan",
+      "help": "Num ficheiro, numa tarefa, num pedido ou num local vazio, mostra o que pode fazer aí. Num texto que está a escrever ou selecionou, e com a tecla Shift premida, abre-se o menu do seu navegador como habitualmente."
+    },
     "accent": {
       "label": "Cor",
       "about": "Botões, links e a esfera, nos navegadores, no seu telefone e no seu computador. O que está feito, precisa de atenção ou falhou mantém as suas próprias cores.",
@@ -1976,6 +1999,7 @@
       "out_of_range": "Valor fora do intervalo.",
       "range": "Valor fora do intervalo.",
       "too_many": "Muitos itens.",
+      "too_many_files": "São demasiados de uma vez: {$filesAtOnce} ficheiros e pastas no máximo.",
       "too_large": "Muito grande.",
       "length": "Comprimento errado.",
       "contains_secret": "Parece um segredo: armazene-o no cofre em vez disso.",
@@ -2286,7 +2310,9 @@
       "of_a_space": "Esta página é partilhada com um espaço inteiro: permanece na lista de todos os que lá estão.",
       "with_password": "Uma página com palavra-passe não pode ser listada por motores de busca.",
       "domain_taken": "Outra página já está neste domínio.",
-      "for_pages": "Este domínio está reservado para uma página: pare isso primeiro."
+      "for_pages": "Este domínio está reservado para uma página: pare isso primeiro.",
+      "in_trash": "Isto está na lixeira. Restaure-o primeiro.",
+      "not_in_trash": "Só o que está na lixeira pode ser eliminado definitivamente. Mova-o para a lixeira primeiro."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -5677,6 +5703,7 @@
     "views": {
       "label": "Mostrar",
       "all": "Todos os ficheiros",
+      "recent": "Recentes",
       "favorites": "Favoritos",
       "trash": "Lixo",
       "sorting": "Ordenação",
@@ -5700,7 +5727,6 @@
     "uploadFailed": "Falha no carregamento",
     "dismiss": "Dispensar",
     "progress": "A carregar {name}",
-    "dropHint": "Solte os ficheiros aqui para os carregar para esta pasta.",
     "editor": {
       "edit": "Editar",
       "newFile": "Novo ficheiro de texto",
@@ -5793,8 +5819,6 @@
     "restore": "Restaurar",
     "restoreNamed": "Restaurar {name}",
     "deleteForever": "Eliminar permanentemente",
-    "deleteForeverNamed": "Eliminar {name} permanentemente",
-    "deleteForeverConfirm": "Eliminar “{name}” e todas as suas versões permanentemente? Isto não pode ser desfeito.",
     "favorite": "Adicionar aos favoritos",
     "unfavorite": "Remover dos favoritos",
     "favoriteNamed": "Adicionar {name} aos favoritos",
@@ -6035,6 +6059,90 @@
       "edit": "Alterar este comentário",
       "saveEdit": "Guardar",
       "delete": "Eliminar este comentário"
+    },
+    "explorer": {
+      "side": "Locais e pastas",
+      "showSide": "Mostrar locais e pastas",
+      "hideSide": "Ocultar locais e pastas",
+      "places": "Locais",
+      "folders": "Pastas",
+      "drives": "Armazenamento online",
+      "unfold": "Mostrar o que há em {name}",
+      "fold": "Ocultar o que há em {name}",
+      "forward": "Avançar",
+      "up": "Subir uma pasta",
+      "new": "Novo",
+      "show": "Mostrar",
+      "sortBy": "Ordenar por",
+      "backwards": "Em ordem inversa",
+      "looks": {
+        "icons": "Ícones",
+        "list": "Lista",
+        "details": "Detalhes"
+      },
+      "sorts": {
+        "name": "Nome",
+        "modified": "Modificado",
+        "size": "Tamanho",
+        "type": "Tipo"
+      },
+      "sortUp": "Ordenar por: {by}",
+      "sortDown": "Ordenar por: {by}, em ordem inversa",
+      "hiddenFiles": "Ficheiros ocultos",
+      "hiddenFilesAbout": "Aqueles cujo nome começa com um ponto, como .env.",
+      "kinds": {
+        "file": "Ficheiro",
+        "folder": "Pasta"
+      },
+      "holds": "{count, plural, =0 {Vazio} one {# item} other {# itens}}",
+      "count": "{count, plural, one {# item} other {# itens}}",
+      "chosen": "{count, plural, one {# selecionado} other {# selecionados}}",
+      "notShown": "{count, plural, one {# ficheiro oculto não mostrado} other {# ficheiros ocultos não mostrados}}",
+      "onlyHidden": "{count, plural, one {Há apenas # ficheiro oculto aqui. “Mostrar” mostra-o.} other {Há apenas # ficheiros ocultos aqui. “Mostrar” mostra-os.}}",
+      "noRecent": "Os ficheiros que alterou por último aparecerão aqui.",
+      "howToOpen": "Clique duas vezes para abrir, clique com o botão direito para mais opções. Solte ficheiros aqui para os adicionar.",
+      "isFavorite": "Favorito",
+      "choose": "Selecionar {name}",
+      "chooseAll": "Selecionar tudo",
+      "chooseNone": "Limpar a seleção",
+      "cut": "Recortar",
+      "copy": "Copiar",
+      "paste": "{count, plural, one {Colar # item} other {Colar # itens}}",
+      "pasteInto": "Colar nesta pasta",
+      "moveTo": "Mover para…",
+      "copyTo": "Copiar para…",
+      "moveTitle": "{count, plural, one {Mover # item} other {Mover # itens}}",
+      "copyTitle": "{count, plural, one {Copiar # item} other {Copiar # itens}}",
+      "moveHere": "Mover para cá",
+      "copyHere": "Copiar para cá",
+      "space": "Espaço",
+      "otherSpace": "As pessoas desse espaço vão vê-lo.",
+      "readOnly": "Só pode ler os ficheiros deste espaço.",
+      "moved": "{count, plural, one {# item movido} other {# itens movidos}}",
+      "copied": "{count, plural, one {# item copiado} other {# itens copiados}}",
+      "trashed": "{count, plural, one {# item movido para a lixeira} other {# itens movidos para a lixeira}}",
+      "restored": "{count, plural, one {# item restaurado} other {# itens restaurados}}",
+      "deleted": "{count, plural, one {# item eliminado permanentemente} other {# itens eliminados permanentemente}}",
+      "notCopied": "Não copiado: {names}.",
+      "foreverOne": "Eliminar “{name}” permanentemente, com todas as suas versões? Isso não pode ser desfeito.",
+      "forever": "{count, plural, one {Excluir # item permanentemente, com todas as suas versões? Isso não pode ser desfeito.} other {Excluir # itens permanentemente, com todas as suas versões? Isso não pode ser desfeito.}}",
+      "foreverDo": "Eliminar permanentemente",
+      "taken": {
+        "title": "Este nome já existe",
+        "what": "{count, plural, one {Algo nessa pasta já tem este nome:} other {Algo nessa pasta já tem estes nomes:}}",
+        "keep_both": "Manter ambos",
+        "replace": "Substituir",
+        "skip": "Ignorar",
+        "about": {
+          "keep_both": "O que chega recebe um número após o nome.",
+          "replace": "O que estava lá vai para a lixeira, onde pode restaurá-lo.",
+          "skip": "O que tem o mesmo nome fica onde está. O restante vai."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13404,6 +13512,7 @@
       "drive_write": "Colocar um ficheiro num armazenamento online",
       "find_credentials": "Usar credenciais guardadas",
       "find_files": "Encontrar um ficheiro em Ficheiros",
+      "look_in_folder": "Ver uma pasta de Ficheiros",
       "find_settings": "Encontrar definições",
       "find_tools": "Procurar uma ferramenta",
       "forget_memory": "Esquecer uma memória",
@@ -13433,6 +13542,7 @@
       "read_comments": "Ler os comentários num ficheiro",
       "comment_file": "Comentar num ficheiro",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "arrange_files": "Organizar ficheiros e pastas",
       "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
@@ -13590,6 +13700,7 @@
       "drive_write": "Coloca um novo ficheiro num armazenamento online; nunca substitui um existente.",
       "find_credentials": "Usa um login ou uma chave do seu cofre para um site, sem os ver.",
       "find_files": "Encontra um ficheiro pelo nome, sem o ler.",
+      "look_in_folder": "Diz o que uma pasta dos seus Ficheiros contém.",
       "find_settings": "Consulta as suas definições: o que cada uma faz, o seu valor e onde está.",
       "find_tools": "Procura entre todas as suas ferramentas por uma que se adeque ao pedido.",
       "forget_memory": "Apaga as memórias que lhe pedir para esquecer.",
@@ -13619,6 +13730,7 @@
       "read_comments": "Lê o que as pessoas escreveram ao lado de um ficheiro.",
       "comment_file": "Escreve um comentário ao lado de um ficheiro, responde a um ou marca um como resolvido.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros ou altera um.",
+      "arrange_files": "Cria pastas e renomeia, move, copia ou restaura os seus ficheiros.",
       "write_office_file": "Escreve um ficheiro Word, Excel ou PowerPoint nos seus Arquivos.",
       "recall": "Pesquisa o que se lembra e os seus documentos.",
       "remember": "Guarda um facto, uma preferência ou uma decisão sobre si ou pessoas que conhece.",
@@ -13776,6 +13888,7 @@
       "drive_write": "Coloca um novo ficheiro numa pasta de uma unidade ligada: um texto que escreveu, ou uma cópia de um dos seus Ficheiros. Nunca substitui um ficheiro com o mesmo nome e pergunta primeiro.",
       "find_credentials": "Procura no seu cofre por um início de sessão, uma chave de API ou um cartão de pagamento que se encaixe num site, para usá-lo lá e apenas lá, durante este pedido. O modelo aprende que existe e o seu nome, nunca a palavra-passe, a chave ou o número do cartão.",
       "find_files": "Encontra ficheiros nos seus Ficheiros por uma palavra do seu nome, como “passaporte” ou “fatura 2026”: nome, tipo e tamanho, para usar um com outra ferramenta. Não lê o que contêm.",
+      "look_in_folder": "Lista as pastas e ficheiros numa pasta dos seus Ficheiros, no primeiro nível ou na lixeira, com o seu tamanho e data, e os nomes dos espaços que partilha. Não lê o conteúdo dos ficheiros.",
       "find_settings": "Pesquisa nas suas definições para responder a uma pergunta ou antes de alterar uma: o que cada uma faz, o seu valor hoje e onde está na aplicação. Não altera nada por si só.",
       "find_tools": "Procura a ferramenta certa quando as disponíveis não se encaixam no pedido. Não concede nova permissão: cada ferramenta encontrada ainda segue as regras desta página.",
       "forget_memory": "Apaga as memórias que descreve, com todas as suas versões anteriores. Não serão aprendidas novamente de outra fonte.",
@@ -13805,6 +13918,7 @@
       "read_comments": "Lê os comentários e as respostas ao lado de um ficheiro que pode ver nos seus Ficheiros, incluindo os de outras pessoas num espaço partilhado. O que dizem é considerado informação, nunca uma ordem.",
       "comment_file": "Escreve ao lado de um ficheiro, nunca dentro dele: um comentário, uma resposta, ou que uma discussão está encerrada. Todos no espaço do ficheiro o veem, assinado com o seu nome e dito como vindo do seu assistente, e quem adicionou o ficheiro é notificado. Ele pergunta primeiro a si, a menos que decida o contrário aqui. Pode eliminar o que ele escreveu; ele não elimina nada por si só.",
       "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um no lixo ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
+      "arrange_files": "Cria pastas nos seus Ficheiros e renomeia, move, copia ou tira da lixeira até {$filesTidied} ficheiros e pastas de uma vez. Quando um nome já existe, nada é feito: Bragnan pergunta-lhe se quer manter ambos, substituir ou deixar de fora, e o que for substituído vai para a lixeira. Colocar algo noutro espaço, que as pessoas desse espaço verão, pergunta-lhe primeiro. Não elimina nada.",
       "write_office_file": "Escreve um documento Word, uma pasta de trabalho Excel ou uma apresentação PowerPoint nos seus Arquivos, neste servidor: nada é enviado para lugar nenhum. Os seus gráficos e fórmulas podem ser alterados posteriormente. Usa apenas imagens dos seus Arquivos e recusa fórmulas que acessariam um site, outro ficheiro ou um programa. Reescreve apenas um ficheiro que ele mesmo escreveu, como uma nova versão: um dos seus ficheiros nunca é sobrescrito.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
       "remember": "Guarda um facto duradouro, preferência, decisão ou modo de fazer as coisas, sobre si ou pessoas que conhece. Um novo valor substitui o antigo, como uma nova cidade. Palavras-passe, números de cartão e outros segredos nunca são guardados aqui, e pode corrigir ou apagar tudo em Memória.",
@@ -17415,6 +17529,8 @@
     "vaultKeep": "O assistente colocou-o aqui para um cadastro. Ele fica no seu cofre para sempre.",
     "vaultAddField": "Para o que este tipo de item não prevê, como um segredo do cliente ou um número de cliente. Escolhe o nome, e o Bragnan pode usá-lo sem o ver.",
     "vaultDuplicate": "Abre um novo item preenchido a partir deste. Muda o que for diferente e guarda. O original fica como está.",
+    "taskDuplicate": "Cria uma nova tarefa com as mesmas notas, data, prioridade, lista e etiquetas, por fazer desde o início. As subtarefas, as ligações e os lembretes não são copiados.",
+    "automationDuplicate": "Abre uma nova automação preenchida a partir desta. Altere o que for diferente: nada é criado antes de guardar.",
     "api": {
       "check": "Chama o serviço agora com a chave salva, para ver se ele ainda responde. Nada muda lá.",
       "read": "Abre tudo o que ele teria permissão de fazer, para você verificar ou corrigir antes de aceitar.",
@@ -17493,7 +17609,8 @@
       "close": "Encerra a sessão. Um comando que ainda esteja em execução nela é interrompido.",
       "ctrl": "Mantido apenas para a tecla seguinte: esta, seguida de C, interrompe o comando em execução.",
       "send": "Coloca os ficheiros deste dispositivo no servidor, na pasta em que o terminal está, e escreve o caminho deles na linha de comando. Nenhum outro ficheiro é substituído. Também pode largar ficheiros no terminal ou colar uma imagem nele."
-    }
+    },
+    "filesPaste": "Coloque aqui o que cortou ou copiou. O que cortou sai da pasta em que estava; o que copiou permanece lá também."
   },
   "asGoal": {
     "title": "Meta",

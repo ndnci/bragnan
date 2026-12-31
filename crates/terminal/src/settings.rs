@@ -197,6 +197,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "the sphere shows what it is doing, above it: true or false",
     ),
     (
+        "right-click",
+        "preferences.right_click",
+        "a right-click in a browser opens the menu of Bragnan: true or false",
+    ),
+    (
         "layout",
         "preferences.layout",
         "the home screen in a browser: instance, presence, presence-thread, presence-wide, classic, workbench or focus",

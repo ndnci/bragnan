@@ -361,7 +361,12 @@ export function AnswerCard({
       </Modal>
     );
   return (
-    <section aria-label={t("title")} className="answer-card" data-testid="answer-card">
+    <section
+      aria-label={t("title")}
+      className="answer-card"
+      data-thing={t("title")}
+      data-testid="answer-card"
+    >
       <div className="answer-head">
         <span className="answer-name min-w-0 flex-1 text-xs font-medium text-muted">{t("title")}</span>
         {actions}

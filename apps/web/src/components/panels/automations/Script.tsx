@@ -372,6 +372,7 @@ export function ScriptAutomation({
                 variant="subtle"
                 color="gray"
                 aria-label={t("deleteNamed", { name: a.name })}
+                data-does={t("delete")}
                 loading={remove.isPending}
                 onClick={async () => {
                   if (
