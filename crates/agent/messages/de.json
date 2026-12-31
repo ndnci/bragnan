@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "{n} Element(e) in Dateien verschoben.",
   "move_to_the_space_whose_people": "In den Bereich „{space}“ verschoben, dessen Personen es sehen werden: {names}",
   "copy_to_the_space_whose_people": "In den Bereich „{space}“ kopiert, dessen Personen es sehen werden: {names}",
-  "make_a_folder_in_the_space": "Einen Ordner im Bereich „{space}“ erstellt: {names}"
+  "make_a_folder_in_the_space": "Einen Ordner im Bereich „{space}“ erstellt: {names}",
+  "looked_at_the_shared_spaces": "Geteilte Bereiche angesehen: {n}.",
+  "renamed_the_shared_space": "Geteilten Bereich „{was}“ in „{name}“ umbenannt.",
+  "made_the_shared_space": "Geteilten Bereich „{name}“ erstellt.",
+  "invited_to_the_space": "Zu „{space}“ eingeladen: {n}.",
+  "changed_who_is_in_the_space": "Geändert, wer sich in „{space}“ befindet."
 }

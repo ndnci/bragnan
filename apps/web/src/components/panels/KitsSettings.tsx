@@ -11,6 +11,7 @@ import {
   IconStethoscope,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
 import {
   type ScienceKit,
@@ -25,6 +26,7 @@ import { licenseUrl } from "@/lib/licenses";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { DisabledReason, GuideLink } from "../Explain";
+import { InstallKit } from "./InstallKit";
 import { useSizes } from "./localModels/Rating";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -109,6 +111,7 @@ function Kit({ view, kit }: { view: ScienceKits; kit: ScienceKit }) {
   const sure = useSure();
   const remove = useRemoveScienceKit();
   const notify = useNotify();
+  const [shown, setShown] = useState(false);
   const Icon = KIT_ICONS[kit.id] ?? IconFlask;
   const name = t(`names.${kit.id}`);
   const why = cannotInstall(view, kit);
@@ -117,7 +120,7 @@ function Kit({ view, kit }: { view: ScienceKits; kit: ScienceKit }) {
 
   const ask = () =>
     void sure("kit", { name, download: gb(kit.download_mb), disk: gb(kit.disk_mb) }, () =>
-      install.mutate(kit.id, { onError: notify.error }),
+      install.mutate(kit.id, { onSuccess: () => setShown(true), onError: notify.error }),
     );
   const uninstall = async () => {
     const asked = { message: t("removeConfirm", { name }), confirmLabel: t("remove", { name }) };
@@ -188,8 +191,14 @@ function Kit({ view, kit }: { view: ScienceKits; kit: ScienceKit }) {
       </p>
 
       <State kit={kit} />
+      <InstallKit kit={kit} opened={shown} onClose={() => setShown(false)} onRetry={ask} />
 
       <div className="flex flex-wrap items-center gap-2">
+        {(kit.state === "waiting" || kit.state === "installing" || (kit.state === "failed" && kit.said)) && (
+          <Button size="compact-sm" variant="default" onClick={() => setShown(true)}>
+            {t("window.open")}
+          </Button>
+        )}
         {!kit.state && (
           <DisabledReason reason={why ? t(`why.${why}`) : null}>
             <Button

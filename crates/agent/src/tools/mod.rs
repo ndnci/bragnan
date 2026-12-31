@@ -67,6 +67,7 @@ pub mod show;
 pub mod skill_catalog;
 pub mod skill_scripts;
 pub mod skills;
+pub mod spaces;
 pub mod tables;
 pub mod tasks;
 pub mod teaching;
@@ -744,6 +745,12 @@ impl Registry {
         self
     }
 
+    /// Lets the invitations to shared spaces leave by email (ADR-0292).
+    pub fn with_invitations(mut self, mail: spaces::Mail) -> Self {
+        self.tools.insert(spaces::PEOPLE, spaces::with_mail(mail));
+        self
+    }
+
     /// Adds the tools for the web APIs people connect (ADR-0089). `private`: the addresses on
     /// private networks an administrator allowed.
     pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
@@ -1113,6 +1120,7 @@ impl Registry {
             .chain(memory::all())
             .chain(tables::all())
             .chain(pages::all())
+            .chain(spaces::all())
             .chain(things::all())
             .chain(tasks::all())
             .chain(goals::all())
@@ -1207,6 +1215,7 @@ mod tests {
                 + memory::all().len()
                 + tables::all().len()
                 + pages::all().len()
+                + spaces::all().len()
                 + things::all().len()
                 + tasks::all().len()
                 + goals::all().len()

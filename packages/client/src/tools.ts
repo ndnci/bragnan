@@ -71,6 +71,7 @@ export const TOOL_GROUPS = {
     "list_data_copies",
   ],
   pages: ["list_pages", "change_page", "change_page_data"],
+  spaces: ["list_spaces", "change_space", "change_space_people"],
   calendar: [
     "calendar_list_events",
     "calendar_find_free_time",

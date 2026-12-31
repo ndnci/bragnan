@@ -268,13 +268,18 @@ impl Docker {
 
     /// Pulls an image (`name:tag` or `name@digest`), within 15 minutes.
     pub async fn pull(&self, image: &str) -> Result<(), DockerError> {
-        self.pull_within(image, Duration::from_secs(900)).await
+        self.pull_within(image, Duration::from_secs(900), &|_| {}).await
     }
 
     /// Pulls an image within `timeout`. The engine reports progress as a stream of JSON lines,
     /// long for a large image, and a failure on the way as a line with an `error`: the stream is
-    /// read to its end, only its last lines kept.
-    pub async fn pull_within(&self, image: &str, timeout: Duration) -> Result<(), DockerError> {
+    /// read to its end, only its last lines kept. `told` hears how far it is.
+    pub async fn pull_within(
+        &self,
+        image: &str,
+        timeout: Duration,
+        told: &(dyn Fn(crate::pull::Pull) + Send + Sync),
+    ) -> Result<(), DockerError> {
         let path = format!("/images/create?fromImage={}", encode(image));
         let call = async {
             let stream = self.connect().await?;
@@ -297,9 +302,13 @@ impl Docker {
             let status = res.status();
             let mut body = res.into_body();
             let mut tail: Vec<u8> = Vec::new();
+            let mut layers = crate::pull::Layers::default();
             while let Some(frame) = body.frame().await {
                 let frame = frame.map_err(|e| DockerError::Unreachable(e.to_string()))?;
                 if let Some(data) = frame.data_ref() {
+                    if let Some(now) = layers.feed(data) {
+                        told(now);
+                    }
                     tail.extend_from_slice(data);
                     if tail.len() > PULL_TAIL {
                         tail.drain(..tail.len() - PULL_TAIL);

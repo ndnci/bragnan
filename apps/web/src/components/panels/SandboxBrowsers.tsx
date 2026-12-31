@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, Radio, Switch } from "@mantine/core";
+import { Button, Radio, Switch } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconAlertTriangle, IconDeviceDesktop, IconInfoCircle, IconWorldSearch } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -18,6 +18,7 @@ import { confirmAction } from "@/lib/confirm";
 import { BrandLogo } from "../BrandLogo";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { Select } from "../Select";
+import { ImagePull } from "./ImagePull";
 import { useSizes } from "./localModels/Rating";
 import { OptionForm } from "./options/OptionForm";
 import { useNotify } from "./ui";
@@ -224,10 +225,9 @@ function Choice({
         </div>
       )}
       {(b.used || b.helpers) && b.image.state === "downloading" && (
-        <p className="m-0 flex items-center gap-2 ps-8 text-xs text-muted" role="status">
-          <Loader size="xs" />
+        <ImagePull pull={b.image.pull} className="ps-8">
           {t(b.made_here ? "making" : "downloading")}
-        </p>
+        </ImagePull>
       )}
     </div>
   );

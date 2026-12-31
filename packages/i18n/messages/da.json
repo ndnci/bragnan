@@ -1293,6 +1293,10 @@
         "removeTitle": "Fjern {name}?",
         "removeAsk": "Bragnan stopper med at sende programmer dertil, og de browsere, der er åbne der, lukker. Intet afinstalleres på den maskine: guiden fortæller, hvordan man gør.",
         "removeConfirm": "Fjern"
+      },
+      "pull": {
+        "label": "Hvor langt downloadet er nået",
+        "so_far": "{percent} downloadet, {size} indtil videre."
       }
     },
     "groups": {
@@ -2506,7 +2510,17 @@
         "comment_answered": "Besvarer denne kommentar",
         "comment_settled": "Marker som afsluttet",
         "past_limits_on": "Fortsætter forbi grænserne for én anmodning",
-        "past_limits_off": "Stopper ved grænserne for én anmodning"
+        "past_limits_off": "Stopper ved grænserne for én anmodning",
+        "space": "Delt rum",
+        "space_made": "Nyt delt rum",
+        "space_invite_admin": "Inviteret som administratorer",
+        "space_invite_member": "Inviteret som medlemmer",
+        "space_invite_viewer": "Inviteret til kun at se",
+        "space_role_admin": "Bliver administratorer",
+        "space_role_member": "Bliver medlemmer",
+        "space_role_viewer": "Kan kun se fra nu af",
+        "space_remove": "Fjernet fra rummet",
+        "space_cancel": "Invitationer annulleret"
       },
       "oneByOne": "Svar én ad gangen",
       "together": "Svar alle på én gang ({count})",
@@ -13450,7 +13464,8 @@
       "apps": "Skrive apps",
       "general": "Generelt",
       "installed": "Installerede apps",
-      "pages": "Sider"
+      "pages": "Sider",
+      "spaces": "Delte rum"
     },
     "names": {
       "addresses_create": "Opret en adresse",
@@ -13637,6 +13652,9 @@
       "list_pages": "Se på siderne",
       "change_page": "Opret eller ændr en side",
       "change_page_data": "Opret eller ændr sidenes data",
+      "list_spaces": "Se de delte rum",
+      "change_space": "Opret eller omdøb et delt rum",
+      "change_space_people": "Vælg, hvem der er i et delt rum",
       "find_things": "Find noget ud fra dets adresse eller navn",
       "delete_things": "Slet ting",
       "addresses_remove": "Fjern en adresse"
@@ -13826,6 +13844,9 @@
       "list_pages": "Læser listen over dine sider og hvad en af dem indeholder.",
       "change_page": "Opretter en side til dig eller tilføjer, ændrer og fjerner det, der er på den.",
       "change_page_data": "Ændrer et tal, en dato eller et sted, som dine siders widgets deler.",
+      "list_spaces": "Ser på de rum, du deler: hvem der er i dem, og hvem der ikke har svaret endnu.",
+      "change_space": "Opretter et rum, du kan dele med din familie eller dit team, eller giver et rum et nyt navn.",
+      "change_space_people": "Inviterer folk til et delt rum, ændrer, hvad de må gøre der, eller fjerner dem.",
       "find_things": "Fortæller, hvad der ligger bag en adresse på Bragnan, som du indsætter, eller finder det, du har, ud fra dets navn.",
       "delete_things": "Sletter det, du beder den om at slette: boks-elementer, automatiseringer, tabeller, sider, færdigheder, filer…",
       "addresses_remove": "Fjerner et af dine aliaser eller en af dine midlertidige adresser."
@@ -14015,6 +14036,9 @@
       "list_pages": "Læser navnene på dine sider og, for én side, hvad hver widget viser: dens type, dens titel, de første ord i en note eller i et fastgjort svar. Den ændrer intet og ser aldrig siderne hos en anden.",
       "change_page": "Laver en side, giver den et andet navn, symbol eller farve, lægger et af dine billeder eller et klart foto bag den eller tager det af, og tilføjer, ændrer eller fjerner dens widgets, når du beder om det. Når andre ser siden, bliver du spurgt først. En note eller et fastgjort svar, den fjerner, er væk for altid. Sletning af en side er en anden handling, som spørger dig hver gang. Den kan ikke vise noget der, som du ikke selv kunne åbne.",
       "change_page_data": "Opretter, ændrer eller sletter de data, som dine siders widgets deler, såsom et antal gæster, en dato, en by eller en total beregnet ud fra en tabel, når du beder om det. Hver widget, der bruger det, følger med, på alle dine sider. Når andre ser en af disse sider, bliver du spurgt først. Data, det sletter, er væk for altid. På en side, som nogen deler med dig, ændrer det kun, hvad dataene er værd, når du må ændre den side.",
+      "list_spaces": "Læser navnene på dine delte rum, hvem der er i dem med deres e-mailadresse og rolle, og de invitationer, der venter på et svar. Det ændrer intet.",
+      "change_space": "Opretter et delt rum med kun dig i det eller giver et nyt navn til et rum, du styrer. Alle i et rum ser dets navn, så et nyt navn spørger dig først, ligesom Bragnan spørger, før det handler. Det sletter aldrig et rum: det gør du på dets skærm.",
+      "change_space_people": "Inviterer folk via deres e-mailadresse, ændrer rollen for nogen i et rum, fjerner nogen eller annullerer en invitation. Det spørger dig hver gang, med hvert navn og hver rolle, selv i en samtale, hvor du accepterer alt på forhånd. Det virker kun i de rum, du styrer. En e-mail med et link sendes til hver inviteret person; Bragnan ser aldrig selve linket. Det gør aldrig nogen til ejer og gør aldrig dette fra en automatisering.",
       "find_things": "Indsæt adressen på noget i Bragnan, eller angiv dets navn: et boks-element, en fil, en opgave, en tabel, en side, en automatisering, en færdighed, en app. Bragnan læser, hvilken slags ting det er, dens navn, nogle få fakta såsom dens status eller størrelse, og hvad der bruger den. Den læser aldrig adgangskoden eller nøglen til et boks-element, og den ser kun det, du selv kan åbne. Den ændrer intet.",
       "delete_things": "Sletter det, du beder om, én ting eller flere på én gang: boks-elementer, automatiseringer, tabeller eller deres kolonner, sider, personer, færdigheder, pakker og apps, for altid. Filer og mapper ryger i papirkurven, hvor du kan lægge dem tilbage. Du ser først navnet på hver ting og hvad der bruger den, og du svarer hver gang; for et boks-element svarer ingen indstilling for dig. Hvis én af dem ikke kan slettes, slettes ingen af dem. Det, en app gemmer, bliver, i tilfælde af at du installerer den igen. Et element, der kommer fra din adgangskodeadministrator, eller som nogen har delt med dig, slettes aldrig.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domænet for denne Bragnan, for altid: den modtager intet fra da af, og det, den har modtaget, bliver. Du svarer hver gang. Din hovedadresse rummer din postkasse, så kun du kan fjerne den, i Min Bragnan, Adresser."
@@ -16057,6 +16081,15 @@
       "astronomy": "Koordinater, kataloger og positioner på himlen: Astropy, astroquery og Skyfield.",
       "signal": "Billeder, lyd og signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy og FFmpeg.",
       "writing": "Dokumenter og artikler i LaTeX med Tectonic, og konverteringer mellem formater med Pandoc."
+    },
+    "window": {
+      "title": "Installation af {name}",
+      "open": "Vis installationen",
+      "said": "Hvad installationen skriver",
+      "soon": "Hvad den gør, vises her, så snart den begynder.",
+      "ready": "{name} er installeret. Assistenten bruger det af sig selv i de værksteder, der åbnes fra nu af.",
+      "background": "Fortsæt i baggrunden",
+      "backgroundInfo": "Dette vindue lukkes, og installationen fortsætter. Det kan åbnes igen fra kittet."
     }
   },
   "private": {
@@ -17664,7 +17697,7 @@
     "title": "Accepter alt",
     "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
     "chip": "Alt accepteret",
-    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks, inviterer eller fjerner nogen fra et delt rum eller ændrer indstillingerne for instansen, og når en side forsøger at styre den.",
     "remove": "Spørg mig igen",
     "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
     "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
