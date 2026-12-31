@@ -185,6 +185,9 @@
       "list_pages": "Look at the pages",
       "change_page": "Make or change a page",
       "change_page_data": "Make or change the data of pages",
+      "list_spaces": "Look at the shared spaces",
+      "change_space": "Make or rename a shared space",
+      "change_space_people": "Choose who is in a shared space",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
       "addresses_remove": "Remove an address"
@@ -208,7 +211,8 @@
       "apps": "Writing apps",
       "general": "General",
       "installed": "Installed apps",
-      "pages": "Pages"
+      "pages": "Pages",
+      "spaces": "Shared spaces"
     },
     "approval": {
       "title": "Allow: {action}?",
@@ -368,7 +372,17 @@
         "comment_answered": "Answers this comment",
         "comment_settled": "Marks as settled",
         "past_limits_on": "Goes on past the limits of one request",
-        "past_limits_off": "Stops at the limits of one request"
+        "past_limits_off": "Stops at the limits of one request",
+        "space": "Shared space",
+        "space_made": "New shared space",
+        "space_invite_admin": "Invited as administrators",
+        "space_invite_member": "Invited as members",
+        "space_invite_viewer": "Invited to look only",
+        "space_role_admin": "Become administrators",
+        "space_role_member": "Become members",
+        "space_role_viewer": "Can only look from now on",
+        "space_remove": "Removed from the space",
+        "space_cancel": "Invitations cancelled"
       },
       "inWords": "Say something else",
       "inWordsAbout": "Write in the message field what you want instead. What waits will not be done, and Bragnan goes on with your message. A message never allows anything: only the button does."
@@ -1725,7 +1739,7 @@
       "title": "Accept everything",
       "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
       "chip": "Everything accepted",
-      "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+      "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault, invites or removes somebody of a shared space or changes the settings of the instance, and when a page tries to steer it.",
       "remove": "Ask me again",
       "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
       "shared": "Others write in this conversation: what is done there is accepted one by one.",
@@ -3697,6 +3711,9 @@
       "list_pages": "Consulter les pages",
       "change_page": "Créer ou modifier une page",
       "change_page_data": "Créer ou modifier les données des pages",
+      "list_spaces": "Consulter les espaces partagés",
+      "change_space": "Créer ou renommer un espace partagé",
+      "change_space_people": "Choisir qui fait partie d’un espace partagé",
       "find_things": "Trouver quelque chose par son adresse ou son nom",
       "delete_things": "Supprimer des éléments",
       "addresses_remove": "Supprimer une adresse"
@@ -3720,7 +3737,8 @@
       "apps": "Écriture d’apps",
       "general": "Général",
       "installed": "Apps installées",
-      "pages": "Pages"
+      "pages": "Pages",
+      "spaces": "Espaces partagés"
     },
     "approval": {
       "title": "Autoriser : {action} ?",
@@ -3880,7 +3898,17 @@
         "comment_answered": "Répond à ce commentaire",
         "comment_settled": "Marque comme résolu",
         "past_limits_on": "Continue au-delà des limites d’une demande",
-        "past_limits_off": "S’arrête aux limites d’une demande"
+        "past_limits_off": "S’arrête aux limites d’une demande",
+        "space": "Espace partagé",
+        "space_made": "Nouvel espace partagé",
+        "space_invite_admin": "Invités en tant qu’administrateurs",
+        "space_invite_member": "Invités en tant que membres",
+        "space_invite_viewer": "Invités à consulter uniquement",
+        "space_role_admin": "Deviennent administrateurs",
+        "space_role_member": "Deviennent membres",
+        "space_role_viewer": "Peuvent désormais uniquement consulter",
+        "space_remove": "Retiré de l’espace",
+        "space_cancel": "Invitations annulées"
       },
       "inWords": "Dites autre chose",
       "inWordsAbout": "Écrivez dans le champ du message ce que vous voulez à la place. Ce qui est en attente ne sera pas fait, et Bragnan continue avec votre message. Un message n’autorise jamais rien : seul le bouton le fait."
@@ -5237,7 +5265,7 @@
       "title": "Tout accepter",
       "hint": "Dans cette conversation, Bragnan ne demande plus avant d’agir, et ce qui vous attend continue aussitôt.",
       "chip": "Tout est accepté",
-      "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander avant. Il demande encore avant de payer, de supprimer une entrée de votre coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+      "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander au préalable. Il demande toutefois votre accord avant de payer, de supprimer une entrée de votre coffre, d’inviter ou de retirer quelqu’un d’un espace partagé ou de modifier les réglages de l’instance, ainsi que lorsqu’une page tente de l’orienter.",
       "remove": "Me redemander",
       "offAbout": "Dès la prochaine action, Bragnan vous demande avant d’agir dans cette conversation.",
       "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",
@@ -7209,6 +7237,9 @@
       "list_pages": "Ver las páginas",
       "change_page": "Crear o cambiar una página",
       "change_page_data": "Crear o cambiar los datos de las páginas",
+      "list_spaces": "Ver los espacios compartidos",
+      "change_space": "Crear o renombrar un espacio compartido",
+      "change_space_people": "Elegir quién está en un espacio compartido",
       "find_things": "Encontrar algo por su dirección o nombre",
       "delete_things": "Eliminar cosas",
       "addresses_remove": "Eliminar una dirección"
@@ -7232,7 +7263,8 @@
       "apps": "Escribir apps",
       "general": "General",
       "installed": "Apps instaladas",
-      "pages": "Páginas"
+      "pages": "Páginas",
+      "spaces": "Espacios compartidos"
     },
     "approval": {
       "title": "¿Permitir: {action}?",
@@ -7392,7 +7424,17 @@
         "comment_answered": "Responde este comentario",
         "comment_settled": "Marcar como resuelto",
         "past_limits_on": "Continúa más allá de los límites de una solicitud",
-        "past_limits_off": "Se detiene en los límites de una solicitud"
+        "past_limits_off": "Se detiene en los límites de una solicitud",
+        "space": "Espacio compartido",
+        "space_made": "Nuevo espacio compartido",
+        "space_invite_admin": "Invitado como administrador",
+        "space_invite_member": "Invitado como miembro",
+        "space_invite_viewer": "Invitado solo para ver",
+        "space_role_admin": "Convertirse en administrador",
+        "space_role_member": "Convertirse en miembro",
+        "space_role_viewer": "Solo puedes ver a partir de ahora",
+        "space_remove": "Eliminado del espacio",
+        "space_cancel": "Invitaciones canceladas"
       },
       "inWords": "Decir otra cosa",
       "inWordsAbout": "Escribe en el campo del mensaje lo que quieres en su lugar. Lo que está esperando no se hará, y Bragnan continúa con tu mensaje. Un mensaje nunca permite nada: solo el botón lo hace."
@@ -8749,7 +8791,7 @@
       "title": "Aceptar todo",
       "hint": "En esta conversación, Bragnan deja de preguntar antes de actuar, y lo que te espera continúa de inmediato.",
       "chip": "Todo aceptado",
-      "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
+      "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda, invitar o quitar a alguien de un espacio compartido o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
       "remove": "Preguntarme de nuevo",
       "offAbout": "A partir de la siguiente acción, Bragnan te pregunta antes de actuar en esta conversación.",
       "shared": "Otras personas escriben en esta conversación: lo que se hace allí se acepta cosa por cosa.",
@@ -10721,6 +10763,9 @@
       "list_pages": "Guarda le pagine",
       "change_page": "Crea o modifica una pagina",
       "change_page_data": "Crea o modifica i dati delle pagine",
+      "list_spaces": "Visualizza gli spazi condivisi",
+      "change_space": "Crea o rinomina uno spazio condiviso",
+      "change_space_people": "Scegli chi fa parte di uno spazio condiviso",
       "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
       "delete_things": "Elimina elementi",
       "addresses_remove": "Rimuovi un indirizzo"
@@ -10744,7 +10789,8 @@
       "apps": "Scrittura di app",
       "general": "Generale",
       "installed": "App installate",
-      "pages": "Pagine"
+      "pages": "Pagine",
+      "spaces": "Spazi condivisi"
     },
     "approval": {
       "title": "Consentire: {action}?",
@@ -10904,7 +10950,17 @@
         "comment_answered": "Risponde a questo commento",
         "comment_settled": "Segna come risolto",
         "past_limits_on": "Prosegue oltre i limiti di una richiesta",
-        "past_limits_off": "Si ferma ai limiti di una richiesta"
+        "past_limits_off": "Si ferma ai limiti di una richiesta",
+        "space": "Spazio condiviso",
+        "space_made": "Nuovo spazio condiviso",
+        "space_invite_admin": "Invitato come amministratore",
+        "space_invite_member": "Invitato come membro",
+        "space_invite_viewer": "Invitato solo a visualizzare",
+        "space_role_admin": "Diventa amministratore",
+        "space_role_member": "Diventa membro",
+        "space_role_viewer": "D'ora in poi puoi solo visualizzare",
+        "space_remove": "Rimosso dallo spazio",
+        "space_cancel": "Inviti annullati"
       },
       "inWords": "Scrivi qualcos'altro",
       "inWordsAbout": "Scrivi nel campo del messaggio cosa vuoi invece. Ciò che è in attesa non verrà fatto, e Bragnan prosegue con il tuo messaggio. Un messaggio non consente mai nulla: solo il pulsante lo fa."
@@ -12261,7 +12317,7 @@
       "title": "Accetta tutto",
       "hint": "In questa conversazione, Bragnan smette di chiedere prima di agire, e ciò che ti aspetta prosegue subito.",
       "chip": "Tutto accettato",
-      "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, eliminare una voce della tua cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
+      "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, di eliminare una voce dalla tua cassaforte, di invitare o rimuovere qualcuno da uno spazio condiviso o di modificare le impostazioni dell'istanza, e quando una pagina tenta di influenzarlo.",
       "remove": "Chiedimelo di nuovo",
       "offAbout": "Dalla prossima azione in poi, Bragnan ti chiede prima di agire in questa conversazione.",
       "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",
@@ -14233,6 +14289,9 @@
       "list_pages": "Die Seiten ansehen",
       "change_page": "Seiten erstellen und ändern",
       "change_page_data": "Daten von Seiten erstellen oder ändern",
+      "list_spaces": "Gemeinsame Bereiche ansehen",
+      "change_space": "Gemeinsamen Bereich erstellen oder umbenennen",
+      "change_space_people": "Auswählen, wer in einem gemeinsamen Bereich ist",
       "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
       "delete_things": "Dinge löschen",
       "addresses_remove": "Eine Adresse entfernen"
@@ -14256,7 +14315,8 @@
       "apps": "Apps schreiben",
       "general": "Allgemein",
       "installed": "Installierte Apps",
-      "pages": "Seiten"
+      "pages": "Seiten",
+      "spaces": "Gemeinsame Bereiche"
     },
     "approval": {
       "title": "Erlauben: {action}?",
@@ -14416,7 +14476,17 @@
         "comment_answered": "Beantwortet diesen Kommentar",
         "comment_settled": "Markiert als erledigt",
         "past_limits_on": "Geht über die Grenzen einer Anfrage hinaus",
-        "past_limits_off": "Stoppt an den Grenzen einer Anfrage"
+        "past_limits_off": "Stoppt an den Grenzen einer Anfrage",
+        "space": "Gemeinsamer Bereich",
+        "space_made": "Neuer gemeinsamer Bereich",
+        "space_invite_admin": "Als Administratoren eingeladen",
+        "space_invite_member": "Als Mitglieder eingeladen",
+        "space_invite_viewer": "Nur zum Ansehen eingeladen",
+        "space_role_admin": "Administratoren werden",
+        "space_role_member": "Mitglieder werden",
+        "space_role_viewer": "Kannst ab jetzt nur ansehen",
+        "space_remove": "Aus dem Bereich entfernt",
+        "space_cancel": "Einladungen abgebrochen"
       },
       "inWords": "Sag etwas anderes",
       "inWordsAbout": "Schreibe in das Nachrichtenfeld, was du stattdessen möchtest. Was wartet, wird nicht ausgeführt, und Bragnan fährt mit deiner Nachricht fort. Eine Nachricht erlaubt niemals etwas: Nur die Schaltfläche tut das."
@@ -15773,7 +15843,7 @@
       "title": "Alles akzeptieren",
       "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
       "chip": "Alles akzeptiert",
-      "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag deines Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+      "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich vorher zu fragen. Es fragt jedoch weiterhin nach, bevor es bezahlt, einen Eintrag deines Tresors löscht, jemanden in einen geteilten Bereich einlädt oder aus diesem entfernt oder die Einstellungen der Instanz ändert, und auch dann, wenn eine Seite versucht, es zu steuern.",
       "remove": "Wieder fragen",
       "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
       "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",
@@ -17745,6 +17815,9 @@
       "list_pages": "De pagina's bekijken",
       "change_page": "Een pagina maken of wijzigen",
       "change_page_data": "De gegevens van pagina's maken of wijzigen",
+      "list_spaces": "De gedeelde ruimtes bekijken",
+      "change_space": "Een gedeelde ruimte maken of hernoemen",
+      "change_space_people": "Kiezen wie er in een gedeelde ruimte zit",
       "find_things": "Iets vinden op basis van het adres of de naam",
       "delete_things": "Dingen verwijderen",
       "addresses_remove": "Een adres verwijderen"
@@ -17768,7 +17841,8 @@
       "apps": "Apps schrijven",
       "general": "Algemeen",
       "installed": "Geïnstalleerde apps",
-      "pages": "Pagina's"
+      "pages": "Pagina's",
+      "spaces": "Gedeelde ruimtes"
     },
     "approval": {
       "title": "Toestaan: {action}?",
@@ -17928,7 +18002,17 @@
         "comment_answered": "Beantwoorden deze opmerking",
         "comment_settled": "Markeren als afgehandeld",
         "past_limits_on": "Gaat verder voorbij de limieten van één verzoek",
-        "past_limits_off": "Stopt bij de limieten van één verzoek"
+        "past_limits_off": "Stopt bij de limieten van één verzoek",
+        "space": "Gedeelde ruimte",
+        "space_made": "Nieuwe gedeelde ruimte",
+        "space_invite_admin": "Uitgenodigd als beheerder",
+        "space_invite_member": "Uitgenodigd als lid",
+        "space_invite_viewer": "Uitgenodigd om alleen te kijken",
+        "space_role_admin": "Word beheerder",
+        "space_role_member": "Word lid",
+        "space_role_viewer": "Kan vanaf nu alleen kijken",
+        "space_remove": "Verwijderd uit de ruimte",
+        "space_cancel": "Uitnodigingen geannuleerd"
       },
       "inWords": "Zeg iets anders",
       "inWordsAbout": "Schrijf in het berichtveld wat je in plaats daarvan wilt. Wat wacht, zal niet worden gedaan, en Bragnan gaat verder met je bericht. Een bericht staat nooit iets toe: alleen de knop doet dat."
@@ -19285,7 +19369,7 @@
       "title": "Alles accepteren",
       "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
       "chip": "Alles geaccepteerd",
-      "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder je eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit je kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+      "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder het je eerst te vragen. Het vraagt nog steeds om toestemming voordat het betaalt, een item uit je kluis verwijdert, iemand uit een gedeelde ruimte uitnodigt of verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina het probeert te sturen.",
       "remove": "Mij opnieuw vragen",
       "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
       "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",
@@ -21257,6 +21341,9 @@
       "list_pages": "Ver as páginas",
       "change_page": "Criar ou alterar uma página",
       "change_page_data": "Criar ou alterar os dados das páginas",
+      "list_spaces": "Ver os espaços partilhados",
+      "change_space": "Criar ou renomear um espaço partilhado",
+      "change_space_people": "Escolher quem está num espaço partilhado",
       "find_things": "Encontrar algo pelo seu endereço ou nome",
       "delete_things": "Eliminar coisas",
       "addresses_remove": "Remover um endereço"
@@ -21280,7 +21367,8 @@
       "apps": "Escrever aplicações",
       "general": "Geral",
       "installed": "Aplicações instaladas",
-      "pages": "Páginas"
+      "pages": "Páginas",
+      "spaces": "Espaços partilhados"
     },
     "approval": {
       "title": "Permitir: {action}?",
@@ -21440,7 +21528,17 @@
         "comment_answered": "Responde a este comentário",
         "comment_settled": "Marca como resolvido",
         "past_limits_on": "Continua além dos limites de um pedido",
-        "past_limits_off": "Para nos limites de um pedido"
+        "past_limits_off": "Para nos limites de um pedido",
+        "space": "Espaço partilhado",
+        "space_made": "Novo espaço partilhado",
+        "space_invite_admin": "Convidado como administrador",
+        "space_invite_member": "Convidado como membro",
+        "space_invite_viewer": "Convidado apenas para visualizar",
+        "space_role_admin": "Tornar-se administrador",
+        "space_role_member": "Tornar-se membro",
+        "space_role_viewer": "A partir de agora, só pode visualizar",
+        "space_remove": "Removido do espaço",
+        "space_cancel": "Convites cancelados"
       },
       "inWords": "Diga outra coisa",
       "inWordsAbout": "Escreva no campo de mensagem o que quer em vez disso. O que está à espera não será feito, e Bragnan segue com a sua mensagem. Uma mensagem nunca permite nada: só o botão permite."
@@ -22797,7 +22895,7 @@
       "title": "Aceitar tudo",
       "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
       "chip": "Tudo aceite",
-      "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do seu cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+      "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Ele ainda pergunta antes de pagar, de eliminar uma entrada do seu cofre, de convidar ou remover alguém de um espaço partilhado ou de alterar as definições da instância, e quando uma página tenta orientá-lo.",
       "remove": "Perguntar-me novamente",
       "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
       "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
@@ -24769,6 +24867,9 @@
       "list_pages": "Titta på sidorna",
       "change_page": "Skapa eller ändra en sida",
       "change_page_data": "Skapa eller ändra sidornas data",
+      "list_spaces": "Titta på de delade utrymmena",
+      "change_space": "Skapa eller byt namn på ett delat utrymme",
+      "change_space_people": "Välj vilka som är i ett delat utrymme",
       "find_things": "Hitta något via dess adress eller namn",
       "delete_things": "Radera saker",
       "addresses_remove": "Ta bort en adress"
@@ -24792,7 +24893,8 @@
       "apps": "Skriva appar",
       "general": "Allmänt",
       "installed": "Installerade appar",
-      "pages": "Sidor"
+      "pages": "Sidor",
+      "spaces": "Delade utrymmen"
     },
     "approval": {
       "title": "Tillåt: {action}?",
@@ -24952,7 +25054,17 @@
         "comment_answered": "Besvarar denna kommentar",
         "comment_settled": "Markera som avklarad",
         "past_limits_on": "Fortsätter förbi gränserna för en förfrågan",
-        "past_limits_off": "Stannar vid gränserna för en förfrågan"
+        "past_limits_off": "Stannar vid gränserna för en förfrågan",
+        "space": "Delat utrymme",
+        "space_made": "Nytt delat utrymme",
+        "space_invite_admin": "Inbjudna som administratörer",
+        "space_invite_member": "Inbjudna som medlemmar",
+        "space_invite_viewer": "Inbjudna att bara titta",
+        "space_role_admin": "Bli administratörer",
+        "space_role_member": "Bli medlemmar",
+        "space_role_viewer": "Kan bara titta från och med nu",
+        "space_remove": "Borttagen från utrymmet",
+        "space_cancel": "Inbjudningar avbrutna"
       },
       "inWords": "Säg något annat",
       "inWordsAbout": "Skriv i meddelandefältet vad du vill i stället. Det som väntar kommer inte att göras, och Bragnan går vidare med ditt meddelande. Ett meddelande tillåter aldrig något: bara knappen gör det."
@@ -26309,7 +26421,7 @@
       "title": "Acceptera allt",
       "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
       "chip": "Allt accepterat",
-      "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, raderar en post i ditt valv eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+      "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, innan den raderar en post i ditt valv, innan den bjuder in eller tar bort någon från ett delat utrymme, innan den ändrar instansens inställningar och innan en sida försöker styra den.",
       "remove": "Fråga mig igen",
       "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
       "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
@@ -28281,6 +28393,9 @@
       "list_pages": "Se på siderne",
       "change_page": "Opret eller ændr en side",
       "change_page_data": "Opret eller ændr sidenes data",
+      "list_spaces": "Se de delte rum",
+      "change_space": "Opret eller omdøb et delt rum",
+      "change_space_people": "Vælg, hvem der er i et delt rum",
       "find_things": "Find noget ud fra dets adresse eller navn",
       "delete_things": "Slet ting",
       "addresses_remove": "Fjern en adresse"
@@ -28304,7 +28419,8 @@
       "apps": "Skrive apps",
       "general": "Generelt",
       "installed": "Installerede apps",
-      "pages": "Sider"
+      "pages": "Sider",
+      "spaces": "Delte rum"
     },
     "approval": {
       "title": "Tillad: {action}?",
@@ -28464,7 +28580,17 @@
         "comment_answered": "Besvarer denne kommentar",
         "comment_settled": "Marker som afsluttet",
         "past_limits_on": "Fortsætter forbi grænserne for én anmodning",
-        "past_limits_off": "Stopper ved grænserne for én anmodning"
+        "past_limits_off": "Stopper ved grænserne for én anmodning",
+        "space": "Delt rum",
+        "space_made": "Nyt delt rum",
+        "space_invite_admin": "Inviteret som administratorer",
+        "space_invite_member": "Inviteret som medlemmer",
+        "space_invite_viewer": "Inviteret til kun at se",
+        "space_role_admin": "Bliver administratorer",
+        "space_role_member": "Bliver medlemmer",
+        "space_role_viewer": "Kan kun se fra nu af",
+        "space_remove": "Fjernet fra rummet",
+        "space_cancel": "Invitationer annulleret"
       },
       "inWords": "Sig noget andet",
       "inWordsAbout": "Skriv i beskedfeltet, hvad du vil i stedet. Det, der venter, vil ikke blive gjort, og Bragnan går videre med din besked. En besked tillader aldrig noget: kun knappen gør."
@@ -29821,7 +29947,7 @@
       "title": "Accepter alt",
       "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
       "chip": "Alt accepteret",
-      "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+      "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks, inviterer eller fjerner nogen fra et delt rum eller ændrer indstillingerne for instansen, og når en side forsøger at styre den.",
       "remove": "Spørg mig igen",
       "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
       "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
@@ -31793,6 +31919,9 @@
       "list_pages": "Se på sidene",
       "change_page": "Lag eller endre en side",
       "change_page_data": "Lag eller endre dataene til sider",
+      "list_spaces": "Se på de delte områdene",
+      "change_space": "Opprett eller gi nytt navn til et delt område",
+      "change_space_people": "Velg hvem som er i et delt område",
       "find_things": "Finn noe ved hjelp av adressen eller navnet",
       "delete_things": "Slett ting",
       "addresses_remove": "Fjern en adresse"
@@ -31816,7 +31945,8 @@
       "apps": "Skriveapper",
       "general": "Generelt",
       "installed": "Installerte apper",
-      "pages": "Sider"
+      "pages": "Sider",
+      "spaces": "Delte områder"
     },
     "approval": {
       "title": "Tillat: {action}?",
@@ -31976,7 +32106,17 @@
         "comment_answered": "Svarer på denne kommentaren",
         "comment_settled": "Marker som avsluttet",
         "past_limits_on": "Går forbi grensene for én forespørsel",
-        "past_limits_off": "Stopper ved grensene for én forespørsel"
+        "past_limits_off": "Stopper ved grensene for én forespørsel",
+        "space": "Delt område",
+        "space_made": "Nytt delt område",
+        "space_invite_admin": "Invitert som administratorer",
+        "space_invite_member": "Invitert som medlemmer",
+        "space_invite_viewer": "Invitert til kun å se",
+        "space_role_admin": "Bli administratorer",
+        "space_role_member": "Bli medlemmer",
+        "space_role_viewer": "Kan bare se fra nå av",
+        "space_remove": "Fjernet fra området",
+        "space_cancel": "Invitasjoner kansellert"
       },
       "inWords": "Si noe annet",
       "inWordsAbout": "Skriv i meldingsfeltet hva du vil i stedet. Det som venter, vil ikke bli gjort, og Bragnan går videre med meldingen din. En melding tillater aldri noe: bare knappen gjør det."
@@ -33333,7 +33473,7 @@
       "title": "Godta alt",
       "hint": "I denne samtalen slutter Bragnan å spørre før den handler, og det som venter på deg, går videre med en gang.",
       "chip": "Alt godtatt",
-      "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet ditt eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
+      "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, før den sletter en oppføring i hvelvet ditt, før den inviterer eller fjerner noen fra et delt rom, eller før den endrer innstillingene for instansen, og når en side prøver å styre den.",
       "remove": "Spør meg igjen",
       "offAbout": "Fra neste handling av spør Bragnan deg før den handler i denne samtalen.",
       "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",
@@ -35305,6 +35445,9 @@
       "list_pages": "Katso sivuja",
       "change_page": "Tee tai muuta sivua",
       "change_page_data": "Tee tai muuta sivujen tietoja",
+      "list_spaces": "Katso jaettuja tiloja",
+      "change_space": "Luo tai nimeä jaettu tila uudelleen",
+      "change_space_people": "Valitse, ketkä ovat jaetussa tilassa",
       "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
       "delete_things": "Poista asioita",
       "addresses_remove": "Poista osoite"
@@ -35328,7 +35471,8 @@
       "apps": "Sovellusten kirjoitus",
       "general": "Yleinen",
       "installed": "Asennetut sovellukset",
-      "pages": "Sivut"
+      "pages": "Sivut",
+      "spaces": "Jaetut tilat"
     },
     "approval": {
       "title": "Sallitaanko: {action}?",
@@ -35488,7 +35632,17 @@
         "comment_answered": "Vastaa tähän kommenttiin",
         "comment_settled": "Merkitse käsitellyksi",
         "past_limits_on": "Jatkaa yhden pyynnön rajojen yli",
-        "past_limits_off": "Pysähtyy yhden pyynnön rajoille"
+        "past_limits_off": "Pysähtyy yhden pyynnön rajoille",
+        "space": "Jaettu tila",
+        "space_made": "Uusi jaettu tila",
+        "space_invite_admin": "Kutsuttu ylläpitäjiksi",
+        "space_invite_member": "Kutsuttu jäseniksi",
+        "space_invite_viewer": "Kutsuttu vain katsomaan",
+        "space_role_admin": "Ryhtyvät ylläpitäjiksi",
+        "space_role_member": "Ryhtyvät jäseniksi",
+        "space_role_viewer": "Voi tästä lähtien vain katsoa",
+        "space_remove": "Poistettu tilasta",
+        "space_cancel": "Kutsut peruttu"
       },
       "inWords": "Sano jotain muuta",
       "inWordsAbout": "Kirjoita viestikenttään, mitä haluat sen sijaan. Odottavaa ei tehdä, ja Bragnan jatkaa viestilläsi. Viesti ei koskaan salli mitään: vain painike sallii."
@@ -36845,7 +36999,7 @@
       "title": "Hyväksy kaikki",
       "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
       "chip": "Kaikki hyväksytty",
-      "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy silti ennen kuin maksaa, poistaa holvisi merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+      "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy kuitenkin ennen kuin se maksaa, poistaa merkinnän holvistasi, kutsuu tai poistaa jonkun jaetusta tilasta tai muuttaa instanssin asetuksia, ja myös silloin, kun sivu yrittää ohjata sitä.",
       "remove": "Kysy minulta uudelleen",
       "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
       "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
@@ -38817,6 +38971,9 @@
       "list_pages": "查看页面",
       "change_page": "创建或更改页面",
       "change_page_data": "创建或更改页面数据",
+      "list_spaces": "查看共享空间",
+      "change_space": "创建或重命名共享空间",
+      "change_space_people": "选择共享空间中的成员",
       "find_things": "通过地址或名称查找内容",
       "delete_things": "删除内容",
       "addresses_remove": "移除地址"
@@ -38840,7 +38997,8 @@
       "apps": "编写应用",
       "general": "通用",
       "installed": "已安装的应用",
-      "pages": "页面"
+      "pages": "页面",
+      "spaces": "共享空间"
     },
     "approval": {
       "title": "允许：{action}？",
@@ -39000,7 +39158,17 @@
         "comment_answered": "回答此评论",
         "comment_settled": "标记为已解决",
         "past_limits_on": "超出单次请求的限制继续运行",
-        "past_limits_off": "在单次请求的限制处停止"
+        "past_limits_off": "在单次请求的限制处停止",
+        "space": "共享空间",
+        "space_made": "新建共享空间",
+        "space_invite_admin": "受邀成为管理员",
+        "space_invite_member": "受邀成为成员",
+        "space_invite_viewer": "受邀仅可查看",
+        "space_role_admin": "成为管理员",
+        "space_role_member": "成为成员",
+        "space_role_viewer": "从此仅可查看",
+        "space_remove": "已从空间移除",
+        "space_cancel": "邀请已取消"
       },
       "inWords": "说点别的",
       "inWordsAbout": "请在消息栏中写明您希望改为做什么。等待中的事项将不会执行，Bragnan 会继续处理您的消息。消息本身从不授权任何操作：只有按钮才能授权。"
@@ -40357,7 +40525,7 @@
       "title": "全部接受",
       "hint": "在此对话中，Bragnan 行动前不再询问，等待您处理的事项会立即继续。",
       "chip": "已全部接受",
-      "about": "在此对话中，Bragnan 会不经询问直接发送、更改和删除。但在付款、删除您的保险库条目或更改实例设置之前，以及当页面试图操控它时，它仍会先询问。",
+      "about": "在此对话中，Bragnan 会未经事先询问就发送、更改和删除内容。但在付款、删除您保险库中的条目、邀请或移除共享空间中的成员、更改实例设置，以及页面试图引导它时，它仍会先询问您。",
       "remove": "重新询问我",
       "offAbout": "从下一个操作开始，Bragnan 在此对话中行动前会先询问您。",
       "shared": "其他人也会在此对话中发言：其中的操作会逐项接受。",
@@ -42329,6 +42497,9 @@
       "list_pages": "ページを見る",
       "change_page": "ページを作成または変更する",
       "change_page_data": "ページのデータを作成または変更",
+      "list_spaces": "共有スペースを確認する",
+      "change_space": "共有スペースを作成または名前を変更する",
+      "change_space_people": "共有スペースのメンバーを選ぶ",
       "find_things": "アドレスまたは名前で何かを探します",
       "delete_things": "ものを削除します",
       "addresses_remove": "アドレスを削除します"
@@ -42352,7 +42523,8 @@
       "apps": "アプリ作成",
       "general": "一般",
       "installed": "インストール済みアプリ",
-      "pages": "ページ"
+      "pages": "ページ",
+      "spaces": "共有スペース"
     },
     "approval": {
       "title": "{action} を許可しますか？",
@@ -42512,7 +42684,17 @@
         "comment_answered": "このコメントに回答",
         "comment_settled": "解決済みにする",
         "past_limits_on": "1回のリクエストの上限を超えて続行する",
-        "past_limits_off": "1回のリクエストの上限で停止する"
+        "past_limits_off": "1回のリクエストの上限で停止する",
+        "space": "共有スペース",
+        "space_made": "新しい共有スペース",
+        "space_invite_admin": "管理者として招待",
+        "space_invite_member": "メンバーとして招待",
+        "space_invite_viewer": "閲覧のみとして招待",
+        "space_role_admin": "管理者になる",
+        "space_role_member": "メンバーになる",
+        "space_role_viewer": "今後は閲覧のみ可能",
+        "space_remove": "スペースから削除",
+        "space_cancel": "招待をキャンセル"
       },
       "inWords": "別のことを言ってください",
       "inWordsAbout": "代わりにしたいことをメッセージ欄に書いてください。待機中のものは実行されず、Bragnanはあなたのメッセージで続行します。メッセージは決して何も許可しません。許可するのはボタンだけです。"
@@ -43869,7 +44051,7 @@
       "title": "すべてを受け入れる",
       "hint": "この会話では、Bragnanは行動する前に確認しなくなり、あなたを待っているものはすぐに進みます。",
       "chip": "すべて受け入れ済み",
-      "about": "この会話では、Bragnanは確認せずに送信、変更、削除します。ただし、支払い、保管庫の項目の削除、インスタンスの設定変更、およびページが操作しようとする場合は、必ず確認します。",
+      "about": "この会話では、Bragnan はあなたに確認せずに送信、変更、削除を行います。ただし、支払いを行う前、保管庫の項目を削除する前、共有スペースへの招待やメンバーの削除を行う前、インスタンスの設定を変更する前、およびページが操作を誘導しようとする場合は、依然として確認を求めます。",
       "remove": "もう一度確認する",
       "offAbout": "次の操作から、Bragnanはこの会話で行動する前に確認します。",
       "shared": "この会話には他の人も書き込んでいます。そこで行われることは1つずつ受け入れられます。",
@@ -45841,6 +46023,9 @@
       "list_pages": "페이지 보기",
       "change_page": "페이지 만들기 또는 변경",
       "change_page_data": "페이지 데이터 만들기 또는 변경",
+      "list_spaces": "공유 공간 보기",
+      "change_space": "공유 공간 만들기 또는 이름 변경",
+      "change_space_people": "공유 공간에 포함할 사람 선택",
       "find_things": "주소나 이름으로 무언가 찾기",
       "delete_things": "항목 삭제",
       "addresses_remove": "주소 제거"
@@ -45864,7 +46049,8 @@
       "apps": "앱 작성",
       "general": "일반",
       "installed": "설치된 앱",
-      "pages": "페이지"
+      "pages": "페이지",
+      "spaces": "공유 공간"
     },
     "approval": {
       "title": "{action}을(를) 허용하시겠습니까?",
@@ -46024,7 +46210,17 @@
         "comment_answered": "이 댓글에 답변",
         "comment_settled": "해결로 표시",
         "past_limits_on": "한 요청의 한도를 넘어 계속 진행합니다",
-        "past_limits_off": "한 요청의 한도에서 멈춥니다"
+        "past_limits_off": "한 요청의 한도에서 멈춥니다",
+        "space": "공유 공간",
+        "space_made": "새 공유 공간",
+        "space_invite_admin": "관리자로 초대됨",
+        "space_invite_member": "멤버로 초대됨",
+        "space_invite_viewer": "보기 전용으로 초대됨",
+        "space_role_admin": "관리자가 됨",
+        "space_role_member": "멤버가 됨",
+        "space_role_viewer": "이제부터 보기만 가능",
+        "space_remove": "공간에서 제거됨",
+        "space_cancel": "초대 취소됨"
       },
       "inWords": "다른 말을 하세요",
       "inWordsAbout": "메시지 필드에 대신 원하는 내용을 적으세요. 기다리던 일은 실행되지 않으며, Bragnan이 당신의 메시지로 계속 진행합니다. 메시지로는 아무것도 허용되지 않습니다. 오직 버튼만이 허용합니다."
@@ -47381,7 +47577,7 @@
       "title": "모두 수락",
       "hint": "이 대화에서 Bragnan은 행동하기 전에 묻지 않으며, 사용자를 기다리던 작업이 즉시 진행됩니다.",
       "chip": "모두 수락됨",
-      "about": "이 대화에서 Bragnan은 먼저 묻지 않고 보내고, 변경하고, 삭제합니다. 다만 결제하거나, 보관함 항목을 삭제하거나, 인스턴스 설정을 변경할 때, 그리고 페이지가 어시스턴트를 조종하려 할 때는 여전히 먼저 묻습니다.",
+      "about": "이 대화에서 Bragnan은 먼저 묻지 않고 전송하고 변경하고 삭제합니다. 그래도 결제하기 전, 보관함의 항목을 삭제하기 전, 공유 공간에 누군가를 초대하거나 공유 공간에서 누군가를 제거하기 전, 인스턴스 설정을 변경하기 전, 그리고 페이지가 Bragnan을 조종하려 할 때는 여전히 먼저 묻습니다.",
       "remove": "다시 묻기",
       "offAbout": "다음 행동부터 Bragnan은 이 대화에서 행동하기 전에 먼저 묻습니다.",
       "shared": "다른 사람들도 이 대화에 글을 씁니다. 그곳에서 이루어지는 작업은 하나씩 수락됩니다.",
@@ -49353,6 +49549,9 @@
       "list_pages": "الاطلاع على الصفحات",
       "change_page": "إنشاء صفحة أو تغييرها",
       "change_page_data": "إنشاء بيانات الصفحات أو تغييرها",
+      "list_spaces": "عرض المساحات المشتركة",
+      "change_space": "إنشاء مساحة مشتركة أو إعادة تسميتها",
+      "change_space_people": "اختيار من يكون في المساحة المشتركة",
       "find_things": "العثور على شيء ما بواسطة عنوانه أو اسمه",
       "delete_things": "حذف الأشياء",
       "addresses_remove": "إزالة عنوان"
@@ -49376,7 +49575,8 @@
       "apps": "تطبيقات الكتابة",
       "general": "عام",
       "installed": "التطبيقات المثبتة",
-      "pages": "الصفحات"
+      "pages": "الصفحات",
+      "spaces": "المساحات المشتركة"
     },
     "approval": {
       "title": "السماح بـ: {action}؟",
@@ -49536,7 +49736,17 @@
         "comment_answered": "إجابة على هذا التعليق",
         "comment_settled": "وضع علامة كمُسوّى",
         "past_limits_on": "يستمر متجاوزًا حدود طلب واحد",
-        "past_limits_off": "يتوقف عند حدود طلب واحد"
+        "past_limits_off": "يتوقف عند حدود طلب واحد",
+        "space": "مساحة مشتركة",
+        "space_made": "مساحة مشتركة جديدة",
+        "space_invite_admin": "تمت دعوتهم كمسؤولين",
+        "space_invite_member": "تمت دعوتهم كأعضاء",
+        "space_invite_viewer": "تمت دعوتهم للمشاهدة فقط",
+        "space_role_admin": "أصبحوا مسؤولين",
+        "space_role_member": "أصبحوا أعضاء",
+        "space_role_viewer": "يمكنهم المشاهدة فقط من الآن فصاعدًا",
+        "space_remove": "تمت إزالتهم من المساحة",
+        "space_cancel": "تم إلغاء الدعوات"
       },
       "inWords": "قول شيء آخر",
       "inWordsAbout": "اكتب في حقل الرسالة ما تريده بدلاً من ذلك. ما ينتظر لن يُنفَّذ، ويمضي Bragnan برسالتك. الرسالة لا تسمح بأي شيء أبدًا: الزر وحده هو من يسمح."
@@ -50893,7 +51103,7 @@
       "title": "قبول كل شيء",
       "hint": "في هذه المحادثة، يتوقف Bragnan عن السؤال قبل أن يتصرف، وما ينتظرك يمضي فوراً.",
       "chip": "كل شيء مقبول",
-      "about": "في هذه المحادثة، يرسل Bragnan ويغيّر ويحذف دون أن يسألك أولاً. لكنه لا يزال يسأل قبل الدفع أو حذف مدخل من خزنتك أو تغيير إعدادات النسخة، وعندما تحاول صفحة التلاعب به.",
+      "about": "في هذه المحادثة، يرسل Bragnan ويغيّر ويحذف دون أن يسألك أولاً. لكنه لا يزال يسأل قبل أن يدفع، أو يحذف مدخلاً من خزنتك، أو يدعو شخصاً إلى مساحة مشتركة أو يزيله منها، أو يغيّر إعدادات النسخة، وكذلك عندما تحاول صفحة ما توجيهه.",
       "remove": "إعادة السؤال إليّ",
       "offAbout": "من الإجراء التالي فصاعداً، يسألك Bragnan قبل أن يتصرف في هذه المحادثة.",
       "shared": "يكتب آخرون في هذه المحادثة: ما يُفعل هناك يُقبل واحداً تلو الآخر.",
@@ -52865,6 +53075,9 @@
       "list_pages": "पेज देखें",
       "change_page": "पेज बनाएं या बदलें",
       "change_page_data": "पृष्ठों का डेटा बनाएँ या बदलें",
+      "list_spaces": "साझा स्थान देखें",
+      "change_space": "साझा स्थान बनाएं या नाम बदलें",
+      "change_space_people": "चुनें कि साझा स्थान में कौन है",
       "find_things": "किसी चीज़ को उसके पते या नाम से खोजें",
       "delete_things": "चीज़ें हटाएँ",
       "addresses_remove": "एक पता हटाएँ"
@@ -52888,7 +53101,8 @@
       "apps": "ऐप लिखना",
       "general": "सामान्य",
       "installed": "इंस्टॉल किए गए ऐप्स",
-      "pages": "पेज"
+      "pages": "पेज",
+      "spaces": "साझा स्थान"
     },
     "approval": {
       "title": "अनुमति दें: {action}?",
@@ -53048,7 +53262,17 @@
         "comment_answered": "इस टिप्पणी का उत्तर देता है",
         "comment_settled": "निपटाए गए के रूप में चिह्नित करें",
         "past_limits_on": "एक अनुरोध की सीमाओं से आगे बढ़ता है",
-        "past_limits_off": "एक अनुरोध की सीमाओं पर रुक जाता है"
+        "past_limits_off": "एक अनुरोध की सीमाओं पर रुक जाता है",
+        "space": "साझा स्थान",
+        "space_made": "नया साझा स्थान",
+        "space_invite_admin": "प्रशासकों के रूप में आमंत्रित",
+        "space_invite_member": "सदस्यों के रूप में आमंत्रित",
+        "space_invite_viewer": "केवल देखने के लिए आमंत्रित",
+        "space_role_admin": "प्रशासक बनें",
+        "space_role_member": "सदस्य बनें",
+        "space_role_viewer": "अब से केवल देख सकते हैं",
+        "space_remove": "स्थान से हटाया गया",
+        "space_cancel": "आमंत्रण रद्द किए गए"
       },
       "inWords": "कुछ और कहें",
       "inWordsAbout": "संदेश फ़ील्ड में लिखें कि आप इसके बजाय क्या चाहते हैं। जो प्रतीक्षा में है वह नहीं किया जाएगा, और Bragnan आपके संदेश के साथ आगे बढ़ता है। एक संदेश कभी किसी चीज़ की अनुमति नहीं देता: केवल बटन ही अनुमति देता है।"
@@ -54405,7 +54629,7 @@
       "title": "सब कुछ स्वीकार करें",
       "hint": "इस बातचीत में, Bragnan काम करने से पहले पूछना बंद कर देता है, और जो आपका इंतज़ार कर रहा है वह तुरंत आगे बढ़ जाता है।",
       "chip": "सब कुछ स्वीकार किया गया",
-      "about": "इस बातचीत में, Bragnan पहले आपसे पूछे बिना भेजता, बदलता और हटाता है। भुगतान करने, आपके वॉल्ट की कोई प्रविष्टि हटाने या इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे बहकाने की कोशिश करता है, तब भी वह पूछता है।",
+      "about": "इस बातचीत में, Bragnan आपसे पहले पूछे बिना भेजता, बदलता और हटाता है। यह भुगतान करने से पहले, आपके वॉल्ट की किसी प्रविष्टि को हटाने से पहले, किसी साझा स्पेस में किसी को आमंत्रित या हटाने से पहले, इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे दिशा देने की कोशिश करता है, तब भी पूछता है।",
       "remove": "मुझसे फिर पूछें",
       "offAbout": "अगली कार्रवाई से, Bragnan इस बातचीत में काम करने से पहले आपसे पूछेगा।",
       "shared": "इस बातचीत में दूसरे लिखते हैं: वहाँ जो किया जाता है वह एक-एक करके स्वीकार किया जाता है।",
@@ -56377,6 +56601,9 @@
       "list_pages": "Səhifələrə baxın",
       "change_page": "Səhifə yaradın və ya dəyişin",
       "change_page_data": "Səhifələrin məlumatlarını yaradın və ya dəyişin",
+      "list_spaces": "Ortaq məkanlara baxın",
+      "change_space": "Ortaq məkan yaradın və ya adını dəyişin",
+      "change_space_people": "Ortaq məkanda kimin olacağını seçin",
       "find_things": "Nəyisə ünvanına və ya adına görə tapın",
       "delete_things": "Şeyləri silin",
       "addresses_remove": "Ünvanı çıxarın"
@@ -56400,7 +56627,8 @@
       "apps": "Tətbiq yazma",
       "general": "Ümumi",
       "installed": "Quraşdırılmış tətbiqlər",
-      "pages": "Səhifələr"
+      "pages": "Səhifələr",
+      "spaces": "Ortaq məkanlar"
     },
     "approval": {
       "title": "İcazə: {action}?",
@@ -56560,7 +56788,17 @@
         "comment_answered": "Bu şərhə cavab verir",
         "comment_settled": "Həll olunmuş kimi qeyd edir",
         "past_limits_on": "Bir sorğunun hüdudlarını aşaraq davam edir",
-        "past_limits_off": "Bir sorğunun hüdudlarında dayanır"
+        "past_limits_off": "Bir sorğunun hüdudlarında dayanır",
+        "space": "Ortaq məkan",
+        "space_made": "Yeni ortaq məkan",
+        "space_invite_admin": "Administrator kimi dəvət edildilər",
+        "space_invite_member": "Üzv kimi dəvət edildilər",
+        "space_invite_viewer": "Yalnız baxmaq üçün dəvət edildilər",
+        "space_role_admin": "Administrator oldular",
+        "space_role_member": "Üzv oldular",
+        "space_role_viewer": "Bundan sonra yalnız baxa bilərlər",
+        "space_remove": "Məkandan çıxarıldılar",
+        "space_cancel": "Dəvətlər ləğv edildi"
       },
       "inWords": "Başqa bir şey söyləyin",
       "inWordsAbout": "Mesaj sahəsinə əvəzinə nə istədiyinizi yazın. Gözləyən yerinə yetirilməyəcək və Bragnan sizin mesajınızla davam edir. Mesaj heç vaxt heç nəyə icazə vermir: yalnız düymə icazə verir."
@@ -57917,7 +58155,7 @@
       "title": "Hər şeyi qəbul et",
       "hint": "Bu söhbətdə Bragnan hərəkət etməzdən əvvəl soruşmağı dayandırır və sizi gözləyən işlər dərhal davam edir.",
       "chip": "Hər şey qəbul edildi",
-      "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən, seyfinizin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur.",
+      "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən əvvəl, seyfinizdəki bir qeydi silməzdən əvvəl, paylaşılan məkana kimsəni dəvət etməzdən və ya oradan kimsəni çıxarmazdan əvvəl, instansiyanın parametrlərini dəyişməzdən əvvəl və bir səhifə onu yönləndirməyə çalışdıqda soruşur.",
       "remove": "Yenidən soruş",
       "offAbout": "Növbəti hərəkətdən başlayaraq Bragnan bu söhbətdə hərəkət etməzdən əvvəl sizdən soruşacaq.",
       "shared": "Bu söhbətdə başqaları da yazır: orada görülən işlər bir-bir qəbul edilir.",
@@ -59889,6 +60127,9 @@
       "list_pages": "Դիտել էջերը",
       "change_page": "Ստեղծել կամ փոխել էջ",
       "change_page_data": "Ստեղծել կամ փոխել էջերի տվյալները",
+      "list_spaces": "Դիտել ընդհանուր տարածքները",
+      "change_space": "Ստեղծել կամ վերանվանել ընդհանուր տարածք",
+      "change_space_people": "Ընտրել, թե ով է ընդհանուր տարածքում",
       "find_things": "Գտնել ինչ-որ բան ըստ դրա հասցեի կամ անվան",
       "delete_things": "Ջնջել իրեր",
       "addresses_remove": "Հեռացնել հասցե"
@@ -59912,7 +60153,8 @@
       "apps": "Գրել հավելվածներ",
       "general": "Ընդհանուր",
       "installed": "Տեղադրված հավելվածներ",
-      "pages": "Էջեր"
+      "pages": "Էջեր",
+      "spaces": "Ընդհանուր տարածքներ"
     },
     "approval": {
       "title": "Թույլատրել: {action}?",
@@ -60072,7 +60314,17 @@
         "comment_answered": "Պատասխանում է այս մեկնաբանությանը",
         "comment_settled": "Նշում է որպես լուծված",
         "past_limits_on": "Անցնում է մեկ հարցումի սահմանափակումներից այն կողմ",
-        "past_limits_off": "Կանգ է առնում մեկ հարցումի սահմանափակումների հասնելիս"
+        "past_limits_off": "Կանգ է առնում մեկ հարցումի սահմանափակումների հասնելիս",
+        "space": "Ընդհանուր տարածք",
+        "space_made": "Նոր ընդհանուր տարածք",
+        "space_invite_admin": "Հրավիրված որպես ադմինիստրատորներ",
+        "space_invite_member": "Հրավիրված որպես անդամներ",
+        "space_invite_viewer": "Հրավիրված միայն դիտելու համար",
+        "space_role_admin": "Դարձել ադմինիստրատորներ",
+        "space_role_member": "Դարձել անդամներ",
+        "space_role_viewer": "Այսուհետ կարող է միայն դիտել",
+        "space_remove": "Հեռացվել է տարածքից",
+        "space_cancel": "Հրավերները չեղարկվել են"
       },
       "inWords": "Ասեք այլ բան",
       "inWordsAbout": "Հաղորդագրության դաշտում գրեք, թե փոխարենը ինչ եք ուզում։ Այն, ինչ սպասում է, չի կատարվի, և Bragnan-ը շարունակում է ձեր հաղորդագրությամբ։ Հաղորդագրությունը երբեք ոչինչ չի թույլատրում՝ միայն կոճակն է դա անում։"
@@ -61429,7 +61681,7 @@
       "title": "Ընդունել ամեն ինչ",
       "hint": "Այս զրույցում Bragnan-ը դադարում է հարցնել նախքան գործելը, և այն, ինչ սպասում է ձեզ, շարունակվում է անմիջապես։",
       "chip": "Ամեն ինչ ընդունված է",
-      "about": "Այս զրույցում Bragnan-ը ուղարկում, փոխում և ջնջում է առանց ձեզ նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գրառումը ջնջելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև երբ էջը փորձում է մանիպուլացնել այն։",
+      "about": "Այս զրույցում Bragnan-ը ուղարկում, փոփոխում և ջնջում է՝ առանց ձեզ նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գրառումը ջնջելը, ընդհանուր տարածքի որևէ մասնակցի հրավիրելը կամ հեռացնելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև այն դեպքում, երբ էջը փորձում է ուղղորդել այն։",
       "remove": "Կրկին հարցրեք ինձ",
       "offAbout": "Հաջորդ գործողությունից սկսած՝ Bragnan-ը հարցնում է ձեզ նախքան այս զրույցում գործելը։",
       "shared": "Ուրիշներն են գրում այս զրույցում։ Այնտեղ կատարվածն ընդունվում է մեկ առ մեկ։",
@@ -63401,6 +63653,9 @@
       "list_pages": "გვერდების ნახვა",
       "change_page": "გვერდის შექმნა ან შეცვლა",
       "change_page_data": "გვერდების მონაცემების შექმნა ან შეცვლა",
+      "list_spaces": "საერთო სივრცეების ნახვა",
+      "change_space": "საერთო სივრცის შექმნა ან გადარქმევა",
+      "change_space_people": "საერთო სივრცეში მონაწილეების არჩევა",
       "find_things": "რამის პოვნა მისი მისამართით ან სახელით",
       "delete_things": "ნივთების წაშლა",
       "addresses_remove": "მისამართის წაშლა"
@@ -63424,7 +63679,8 @@
       "apps": "აპების წერა",
       "general": "ზოგადი",
       "installed": "დაყენებული აპები",
-      "pages": "გვერდები"
+      "pages": "გვერდები",
+      "spaces": "საერთო სივრცეები"
     },
     "approval": {
       "title": "დაშვება: {action}?",
@@ -63584,7 +63840,17 @@
         "comment_answered": "პასუხობს ამ კომენტარს",
         "comment_settled": "მონიშნავს როგორც მოგვარებულს",
         "past_limits_on": "ერთი მოთხოვნის ლიმიტებს სცდება",
-        "past_limits_off": "ერთი მოთხოვნის ლიმიტებზე ჩერდება"
+        "past_limits_off": "ერთი მოთხოვნის ლიმიტებზე ჩერდება",
+        "space": "საერთო სივრცე",
+        "space_made": "ახალი საერთო სივრცე",
+        "space_invite_admin": "მოწვეულნი არიან ადმინისტრატორებად",
+        "space_invite_member": "მოწვეულნი არიან წევრებად",
+        "space_invite_viewer": "მოწვეულნი არიან მხოლოდ სანახავად",
+        "space_role_admin": "გახდნენ ადმინისტრატორები",
+        "space_role_member": "გახდნენ წევრები",
+        "space_role_viewer": "ამიერიდან მხოლოდ ნახვა შეუძლიათ",
+        "space_remove": "ამოღებულნი არიან სივრციდან",
+        "space_cancel": "მოწვევები გაუქმდა"
       },
       "inWords": "სხვა რამის თქმა",
       "inWordsAbout": "შეტყობინების ველში დაწერეთ, რისი გაკეთება გსურთ ამის ნაცვლად. რაც ელოდება, არ შესრულდება და Bragnan თქვენი შეტყობინებით განაგრძობს. შეტყობინება არასოდეს არაფრის ნებას არ რთავს: მხოლოდ ღილაკი აკეთებს ამას."
@@ -64941,7 +65207,7 @@
       "title": "ყველაფრის მიღება",
       "hint": "ამ საუბარში Bragnan აღარ იკითხავს მოქმედებამდე და ის, რაც თქვენ გელოდებათ, მაშინვე გრძელდება.",
       "chip": "ყველაფერი მიღებულია",
-      "about": "ამ საუბარში Bragnan აგზავნის, ცვლის და შლის ისე, რომ ჯერ არ გკითხავთ. ის მაინც იკითხავს გადახდამდე, თქვენი სეიფის ჩანაწერის წაშლამდე ან ინსტანციის პარამეტრების შეცვლამდე, ასევე მაშინ, როცა გვერდი ცდილობს მის მანიპულირებას.",
+      "about": "ამ საუბარში Bragnan აგზავნის, ცვლის და შლის თქვენგან წინასწარი კითხვის გარეშე. ის მაინც გკითხავთ, სანამ გადაიხდის, წაშლის თქვენი სეიფის ჩანაწერს, მოიწვევს ან ამოიღებს ვინმეს საერთო სივრციდან ან შეცვლის ინსტანციის პარამეტრებს, ასევე მაშინ, როცა გვერდი ცდილობს მის მართვას.",
       "remove": "კვლავ მკითხვა",
       "offAbout": "შემდეგი მოქმედებიდან დაწყებული, Bragnan ამ საუბარში მოქმედებამდე მოგკითხავთ.",
       "shared": "სხვები წერენ ამ საუბარში: რაც იქ კეთდება, მიიღება სათითაოდ.",
@@ -66913,6 +67179,9 @@
       "list_pages": "Sayfalara bakın",
       "change_page": "Bir sayfa oluşturun veya değiştirin",
       "change_page_data": "Sayfaların verilerini oluşturun veya değiştirin",
+      "list_spaces": "Paylaşılan alanlara bakın",
+      "change_space": "Paylaşılan alan oluşturun veya yeniden adlandırın",
+      "change_space_people": "Paylaşılan alanda kimlerin olacağını seçin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
       "addresses_remove": "Bir adresi kaldır"
@@ -66936,7 +67205,8 @@
       "apps": "Uygulama yazma",
       "general": "Genel",
       "installed": "Yüklü uygulamalar",
-      "pages": "Sayfalar"
+      "pages": "Sayfalar",
+      "spaces": "Paylaşılan alanlar"
     },
     "approval": {
       "title": "İzin ver: {action}?",
@@ -67096,7 +67366,17 @@
         "comment_answered": "Bu yorumu yanıtlar",
         "comment_settled": "Çözüldü olarak işaretler",
         "past_limits_on": "Tek bir isteğin sınırlarını aşarak devam eder",
-        "past_limits_off": "Tek bir isteğin sınırlarında durur"
+        "past_limits_off": "Tek bir isteğin sınırlarında durur",
+        "space": "Paylaşılan alan",
+        "space_made": "Yeni paylaşılan alan",
+        "space_invite_admin": "Yönetici olarak davet edildi",
+        "space_invite_member": "Üye olarak davet edildi",
+        "space_invite_viewer": "Yalnızca görüntülemek için davet edildi",
+        "space_role_admin": "Yönetici oldu",
+        "space_role_member": "Üye oldu",
+        "space_role_viewer": "Artık yalnızca görüntüleyebilir",
+        "space_remove": "Alandan çıkarıldı",
+        "space_cancel": "Davetler iptal edildi"
       },
       "inWords": "Başka bir şey söyleyin",
       "inWordsAbout": "Mesaj alanına bunun yerine ne istediğinizi yazın. Bekleyen şey yapılmayacak ve Bragnan mesajınızla devam edecek. Bir mesaj hiçbir şeye izin vermez: yalnızca düğme izin verir."
@@ -68453,7 +68733,7 @@
       "title": "Her şeyi kabul edin",
       "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
       "chip": "Her şey kabul edildi",
-      "about": "Bu konuşmada Bragnan size sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+      "about": "Bu konuşmada Bragnan, size önce sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdaki bir kaydı silmeden, paylaşılan bir alana birini davet etmeden veya çıkarmadan ya da örnek ayarlarını değiştirmeden önce ve bir sayfa onu yönlendirmeye çalıştığında size sorar.",
       "remove": "Bana tekrar sor",
       "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
       "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
@@ -70425,6 +70705,9 @@
       "list_pages": "Посмотреть страницы",
       "change_page": "Создать или изменить страницу",
       "change_page_data": "Создание или изменение данных страниц",
+      "list_spaces": "Посмотреть общие пространства",
+      "change_space": "Создать или переименовать общее пространство",
+      "change_space_people": "Выбрать, кто входит в общее пространство",
       "find_things": "Найти что-либо по его адресу или названию",
       "delete_things": "Удалить что-либо",
       "addresses_remove": "Удалить адрес"
@@ -70448,7 +70731,8 @@
       "apps": "Написание приложений",
       "general": "Общее",
       "installed": "Установленные приложения",
-      "pages": "Страницы"
+      "pages": "Страницы",
+      "spaces": "Общие пространства"
     },
     "approval": {
       "title": "Разрешить: {action}?",
@@ -70608,7 +70892,17 @@
         "comment_answered": "Ответить на этот комментарий",
         "comment_settled": "Отметить как решённый",
         "past_limits_on": "Продолжает работу за пределами лимитов одного запроса",
-        "past_limits_off": "Останавливается при достижении лимитов одного запроса"
+        "past_limits_off": "Останавливается при достижении лимитов одного запроса",
+        "space": "Общее пространство",
+        "space_made": "Новое общее пространство",
+        "space_invite_admin": "Приглашены как администраторы",
+        "space_invite_member": "Приглашены как участники",
+        "space_invite_viewer": "Приглашены только для просмотра",
+        "space_role_admin": "Стали администраторами",
+        "space_role_member": "Стали участниками",
+        "space_role_viewer": "Теперь могут только смотреть",
+        "space_remove": "Удалены из пространства",
+        "space_cancel": "Приглашения отменены"
       },
       "inWords": "Сказать что-то другое",
       "inWordsAbout": "Напишите в поле сообщения, что вы хотите вместо этого. То, что ждёт, выполнено не будет, и Bragnan продолжит с вашим сообщением. Сообщение никогда ничего не разрешает: только кнопка."
@@ -71965,7 +72259,7 @@
       "title": "Принимать всё",
       "hint": "В этом разговоре Bragnan перестаёт спрашивать перед действием, и то, что ждёт вас, выполняется сразу.",
       "chip": "Всё принято",
-      "about": "В этом разговоре Bragnan отправляет, изменяет и удаляет, не спрашивая вас. Он всё равно спрашивает перед оплатой, удалением записи вашего хранилища или изменением настроек экземпляра, а также когда страница пытается им манипулировать.",
+      "about": "В этом диалоге Bragnan отправляет, изменяет и удаляет, не спрашивая вас. Он всё же спрашивает перед оплатой, удалением записи из вашего хранилища, приглашением или удалением кого-либо из общего пространства, изменением настроек экземпляра, а также когда страница пытается им управлять.",
       "remove": "Спрашивать меня снова",
       "offAbout": "Начиная со следующего действия, Bragnan будет спрашивать вас перед действием в этом разговоре.",
       "shared": "В этом разговоре пишут другие: то, что там делается, принимается по отдельности.",
@@ -73937,6 +74231,9 @@
       "list_pages": "Переглянути сторінки",
       "change_page": "Створити або змінити сторінку",
       "change_page_data": "Створити або змінити дані сторінок",
+      "list_spaces": "Переглянути спільні простори",
+      "change_space": "Створити або перейменувати спільний простір",
+      "change_space_people": "Вибрати, хто входить до спільного простору",
       "find_things": "Знайти щось за його адресою або назвою",
       "delete_things": "Видалити речі",
       "addresses_remove": "Видалити адресу"
@@ -73960,7 +74257,8 @@
       "apps": "Написання застосунків",
       "general": "Загальне",
       "installed": "Встановлені застосунки",
-      "pages": "Сторінки"
+      "pages": "Сторінки",
+      "spaces": "Спільні простори"
     },
     "approval": {
       "title": "Дозволити: {action}?",
@@ -74120,7 +74418,17 @@
         "comment_answered": "Відповідає на цей коментар",
         "comment_settled": "Позначити як вирішене",
         "past_limits_on": "Продовжує роботу, виходячи за ліміти одного запиту",
-        "past_limits_off": "Зупиняється на лімітах одного запиту"
+        "past_limits_off": "Зупиняється на лімітах одного запиту",
+        "space": "Спільний простір",
+        "space_made": "Новий спільний простір",
+        "space_invite_admin": "Запрошено як адміністраторів",
+        "space_invite_member": "Запрошено як учасників",
+        "space_invite_viewer": "Запрошено лише для перегляду",
+        "space_role_admin": "Стати адміністраторами",
+        "space_role_member": "Стати учасниками",
+        "space_role_viewer": "Відтепер можуть лише переглядати",
+        "space_remove": "Видалено з простору",
+        "space_cancel": "Запрошення скасовано"
       },
       "inWords": "Сказати щось інше",
       "inWordsAbout": "Напишіть у полі повідомлення, що ви хочете натомість. Те, що очікує, не буде виконано, і Bragnan продовжить із вашим повідомленням. Повідомлення ніколи нічого не дозволяє: лише кнопка."
@@ -75477,7 +75785,7 @@
       "title": "Приймати все",
       "hint": "У цій розмові Bragnan перестає питати перед тим, як діяти, і те, що чекає на вас, виконується одразу.",
       "chip": "Усе прийнято",
-      "about": "У цій розмові Bragnan надсилає, змінює та видаляє, не питаючи вас спочатку. Він усе ще питає перед оплатою, видаленням запису з вашого сховища або зміною налаштувань інстансу, а також коли сторінка намагається ним маніпулювати.",
+      "about": "У цій розмові Bragnan надсилає, змінює та видаляє, не запитуючи вас попередньо. Він усе ще запитує перед тим, як платити, видаляти запис із вашого сховища, запрошувати або вилучати когось зі спільного простору чи змінювати налаштування інстансу, а також коли сторінка намагається ним керувати.",
       "remove": "Запитати мене знову",
       "offAbout": "Починаючи з наступної дії, Bragnan питатиме вас перед тим, як діяти в цій розмові.",
       "shared": "Інші пишуть у цій розмові: те, що там робиться, приймається по одному.",

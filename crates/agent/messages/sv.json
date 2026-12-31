@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Flyttade {n} objekt i Files.",
   "move_to_the_space_whose_people": "Flyttade till utrymmet ”{space}”, vars personer kommer att se det: {names}",
   "copy_to_the_space_whose_people": "Kopierade till utrymmet ”{space}”, vars personer kommer att se det: {names}",
-  "make_a_folder_in_the_space": "Skapade en mapp i utrymmet ”{space}”: {names}"
+  "make_a_folder_in_the_space": "Skapade en mapp i utrymmet ”{space}”: {names}",
+  "looked_at_the_shared_spaces": "Tittade på de delade utrymmena: {n}.",
+  "renamed_the_shared_space": "Bytte namn på det delade utrymmet ”{was}” till ”{name}”.",
+  "made_the_shared_space": "Skapade det delade utrymmet ”{name}”.",
+  "invited_to_the_space": "Bjöd in till ”{space}”: {n}.",
+  "changed_who_is_in_the_space": "Ändrade vilka som är i ”{space}”."
 }
