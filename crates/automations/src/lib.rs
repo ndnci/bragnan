@@ -217,8 +217,9 @@ pub struct Automation {
     pub last_run_at: Option<OffsetDateTime>,
     /// Spent by this automation's agent runs this month (UTC).
     pub spent_micros: i64,
-    /// The webhook secret is set (only for webhook triggers; never returned).
-    pub has_webhook_secret: bool,
+    /// How the service that starts it proves itself (only for webhook triggers), once its secret is set; the secret is
+    /// never returned.
+    pub webhook_scheme: Option<webhook::Scheme>,
     /// The approved version of a script automation's program (none: nothing runs yet).
     pub script_version: Option<i32>,
     /// A version of the program waits for the person's approval.
@@ -286,7 +287,7 @@ const COLUMNS: &str = "a.id, a.workspace_id, a.name, a.description, a.goal, a.tr
     a.next_run_at, a.last_run_at,
     COALESCE((SELECT sum(r.cost_micros) FROM runs r WHERE r.automation_id = a.id
               AND r.created_at >= date_trunc('month', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'), 0)::bigint AS spent_micros,
-    EXISTS (SELECT 1 FROM automation_webhook_keys k WHERE k.id = a.id) AS has_webhook_secret,
+    (SELECT k.scheme FROM automation_webhook_keys k WHERE k.id = a.id) AS webhook_scheme,
     (SELECT s.version FROM automation_scripts s WHERE s.id = a.script_id) AS script_version,
     EXISTS (SELECT 1 FROM automation_scripts s WHERE s.automation_id = a.id AND s.status = 'pending') AS script_pending,
     a.script_always, a.purpose,
@@ -1257,7 +1258,8 @@ pub async fn runs(tx: &mut Tx, automation_id: Uuid, limit: i64) -> Result<Vec<Au
     .map_err(db_err)
 }
 
-async fn get_run(tx: &mut Tx, id: Uuid) -> Result<AutomationRun, Error> {
+/// One run of the caller.
+pub async fn get_run(tx: &mut Tx, id: Uuid) -> Result<AutomationRun, Error> {
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {RUN_COLUMNS} FROM automation_runs WHERE id = $1 AND user_id = app_user()"
     )))

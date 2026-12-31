@@ -31,6 +31,7 @@ pub mod computers;
 pub mod contacts;
 pub mod copies;
 pub mod disk;
+pub mod domain_moves;
 pub mod domains;
 pub mod drives;
 pub mod features;

@@ -116,12 +116,18 @@ async fn upload(
 }
 
 async fn instance() -> (String, Shared) {
-    let key = signature::Ed25519KeyPair::generate().unwrap();
+    serve(&signature::Ed25519KeyPair::generate().unwrap(), None).await
+}
+
+/// An instance with this key, that says its main address is `main`, or its own.
+async fn serve(key: &signature::Ed25519KeyPair, main: Option<&str>) -> (String, Shared) {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
     let public = key.public_key().as_ref();
     let print = digest::digest(&digest::SHA256, public);
     let fingerprint = format!("SHA256:{}", URL_SAFE_NO_PAD.encode(print));
     let document = json!({
-        "protocol": "bragnan/1", "instance_id": "an-instance", "url": "x", "public_key": URL_SAFE_NO_PAD.encode(public),
+        "protocol": "bragnan/1", "instance_id": "an-instance", "url": main.unwrap_or(&url), "public_key": URL_SAFE_NO_PAD.encode(public),
         "fingerprint": fingerprint,
     })
     .to_string();
@@ -205,8 +211,6 @@ async fn instance() -> (String, Shared) {
             get(|State(s): State<Shared>| async move { s.file.lock().unwrap().1.clone() }),
         )
         .with_state(seen.clone());
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let url = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
     (url, seen)
 }
@@ -340,6 +344,78 @@ async fn another_server_gets_no_code() {
     let (code, _, _) = said(&home.run(&["pair", &link], "").await);
     assert_eq!(code, Some(1));
     assert_eq!(seen.last("pair"), Value::Null);
+}
+
+fn kept_address(home: &Home) -> Value {
+    let kept = std::fs::read(home.0.join("kept/session.json")).unwrap();
+    serde_json::from_slice::<Value>(&kept).unwrap()["url"].clone()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn it_follows_the_instance_to_its_new_address() {
+    let key = signature::Ed25519KeyPair::generate().unwrap();
+    let (new, at_new) = serve(&key, None).await;
+    let (old, at_old) = serve(&key, Some(&new)).await;
+    let home = Home::new();
+    paired(&home, &old, &at_old).await;
+    let (code, _, err) = said(&home.run(&["ask", "Hello"], "").await);
+    assert_eq!(code, Some(0), "{err}");
+    assert!(err.contains(&format!("Your Bragnan is now at {new}.")), "{err}");
+    // The tokens were renewed at the new address, and the old one was not asked for anything more.
+    assert_eq!(at_new.last("refresh"), json!({ "refresh_token": "once" }));
+    assert_eq!(at_new.last("run")["text"], "Hello");
+    assert_eq!(at_old.last("refresh"), Value::Null);
+    assert_eq!(kept_address(&home), json!(new));
+    // It is said once.
+    let (_, _, err) = said(&home.run(&["ask", "Again"], "").await);
+    assert!(!err.contains("is now at"), "{err}");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn nobody_else_can_send_it_elsewhere() {
+    let key = signature::Ed25519KeyPair::generate().unwrap();
+    let (other, at_other) = instance().await;
+    let (url, seen) = serve(&key, Some(&other)).await;
+    let home = Home::new();
+    paired(&home, &url, &seen).await;
+    let (code, _, err) = said(&home.run(&["ask", "Hello"], "").await);
+    assert_eq!(code, Some(0), "{err}");
+    assert_eq!(kept_address(&home), json!(url));
+    assert!(at_other.heard.lock().unwrap().is_empty());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn it_follows_a_former_address_that_only_sends_elsewhere() {
+    let key = signature::Ed25519KeyPair::generate().unwrap();
+    let (new, at_new) = serve(&key, None).await;
+    let home = Home::new();
+    paired(&home, &new, &at_new).await;
+    // As a server in front of a former domain does, whatever is asked.
+    let to = new.clone();
+    let everything = move |uri: axum::http::Uri| async move {
+        (
+            StatusCode::MOVED_PERMANENTLY,
+            [(header::LOCATION, format!("{to}{uri}"))],
+        )
+    };
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let old = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, Router::new().fallback(everything))
+            .await
+            .unwrap();
+    });
+    let session = home.0.join("kept/session.json");
+    // The tokens are still good: only the answer to what is asked says that the address changed.
+    let mut kept: Value = serde_json::from_slice(&std::fs::read(&session).unwrap()).unwrap();
+    kept["url"] = json!(old);
+    kept["token"] = json!("second");
+    kept["expires_at"] = json!("2100-01-01T00:00:00Z");
+    std::fs::write(&session, kept.to_string()).unwrap();
+    let (code, _, err) = said(&home.run(&["ask", "Hello"], "").await);
+    assert_eq!(code, Some(0), "{err}");
+    assert_eq!(at_new.last("run")["text"], "Hello");
+    assert_eq!(kept_address(&home), json!(new));
 }
 
 #[tokio::test(flavor = "multi_thread")]

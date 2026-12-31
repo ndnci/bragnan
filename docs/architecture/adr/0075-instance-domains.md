@@ -1,6 +1,6 @@
 # ADR-0075: Domains of an instance
 
-Status: Accepted · Date: 2026-12-18
+Status: Accepted, completed by [ADR-0265](0265-when-the-main-domain-changes.md) · Date: 2026-12-18
 
 ## Context
 An instance has one address, `BRAGNAN_PUBLIC_URL`. People move to a better domain, keep an old

@@ -315,5 +315,21 @@
     "file": "crates/tables/src/sheet.rs",
     "find": "MAX_FILE: usize = "
   },
+  "webhookMinutes": {
+    "value": 5,
+    "file": "crates/automations/src/webhook.rs",
+    "find": "TOLERANCE: Duration = Duration::minutes("
+  },
+  "webhookKb": {
+    "value": 256,
+    "per": 1024,
+    "file": "crates/automations/src/webhook.rs",
+    "find": "MAX_BODY: usize = "
+  },
+  "runsPerHour": {
+    "value": 60,
+    "file": "crates/automations/src/lib.rs",
+    "find": "MAX_RUNS_PER_HOUR: i64 = "
+  },
   "tableRows": { "value": 50000, "file": "crates/tables/src/lib.rs", "find": "MAX_ROWS: i64 = " }
 }

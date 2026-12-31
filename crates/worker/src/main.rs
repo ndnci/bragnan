@@ -72,6 +72,16 @@ async fn serve() -> anyhow::Result<()> {
         Ok(outcome) => tracing::info!(?outcome, "managed model provider"),
         Err(e) => tracing::error!(error = %e.message, "the managed model provider could not be set up"),
     }
+    // Another domain may have become the main one, which restarts this (ADR-0265); the daily check does it again.
+    if let Err(e) = bragnan_github::app::keep_hook(
+        db.system(),
+        &envelope,
+        &bragnan_github::Settings::from_config(&cfg),
+    )
+    .await
+    {
+        tracing::warn!(error = %e.message, "GitHub could not be given the address of this instance");
+    }
     let queue = Queue::new(db.clone());
     let embedders = bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone());
     if let Err(e) = bragnan_agent::embedding_models::clean(queue.db(), embedders.store()).await {
@@ -421,7 +431,10 @@ impl Process {
         .register(bragnan_worker::auto_updates::Auto::from_config(cfg, envelope))
         .register(bragnan_worker::install_count::Count::from_config(cfg))
         .register(bragnan_worker::disk_jobs::ReadDisk::from_config(cfg))
-        .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
+        .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(
+            cfg,
+            envelope.clone(),
+        ))
         .register(bragnan_worker::notify_jobs::Deliver { channels })
         .register(bragnan_worker::notify_jobs::Birthdays)
         .register(bragnan_worker::task_jobs::Alone {

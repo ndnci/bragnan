@@ -81,6 +81,7 @@ export const menu = (adrs: Item[]): Item[] => [
     page("Health data", "/guide/health-data"),
     page("GitHub", "/guide/github"),
     page("Connect an API", "/guide/apis"),
+    page("Webhooks: a service calls Bragnan", "/guide/webhooks"),
     page("MCP servers", "/operations/mcp"),
   ]),
   section("Your devices", [
