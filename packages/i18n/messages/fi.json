@@ -239,7 +239,19 @@
       "quiet": "Mitään ei ole vielä ymmärretty. Puhu hieman lähempänä mikrofonia tai aloita uudelleen.",
       "again": "Aloita uudelleen",
       "againInfo": "Sulkee mikrofonin ja avaa sen uudelleen. Jo ymmärretty sisältö säilytetään.",
-      "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista."
+      "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista.",
+      "device": "Tämän laitteen sanelu ei vastaa. Se on iPhonien ja iPadien vika iOS 27:stä lähtien. Sulje Bragnan kokonaan ja avaa se uudelleen tai käytä näppäimistön mikrofonia. Ylläpitäjä voi myös asentaa puhepalvelun kohdassa Ylläpito, Palvelin: silloin Bragnan kuuntelee itse.",
+      "server": "Sanelu Bragnanilla",
+      "serverInfo": "Tämä palvelin kuuntelee selaimesi sijaan, kunnes suljet sivun. Se, mitä sanot, ei poistu siitä.",
+      "installInfo": "Avaa Ylläpito, Palvelin. Puhepalvelun avulla kaikkien sanelu ymmärretään tällä palvelimella, eikä iPhonen vika haittaa enää.",
+      "kept": "Sanomasi säilytetään tällä sivulla: ei tarvitse sanoa uudelleen.",
+      "keptDevice": "Se, mitä sanoit, säilytetään tällä laitteella, vaikka sulkisit Bragnanin.",
+      "waits": "Jotain saneltua ei ole vielä kirjoitettu muistiin.",
+      "retryInfo": "Lähettää tallenteen uudelleen siitä kohdasta, johon se pysähtyi.",
+      "leave": "Poista tallenne",
+      "leaveInfo": "Poistaa juuri sanomasi. Sitä ei voi palauttaa.",
+      "leaveWords": "Säilytä vain nämä sanat",
+      "leaveWordsInfo": "Lisää yllä olevat sanat viestiisi ja poistaa loput tallenteesta."
     },
     "more": "Malli, syvätutkimus, budjetti…",
     "model": "Valitse malli",
@@ -10329,6 +10341,7 @@
     "conversation": "Jatka keskustelua",
     "conversationHint": "Kun vastaus on luettu, mikrofoni avautuu uudelleen ja sanomasi lähetetään. Älä sano mitään lopettaaksesi.",
     "privacy": "Tallenteita ei säilytetä: ne muunnetaan tekstiksi ja hylätään. Voit peruuttaa mikrofonin käyttöoikeuden milloin tahansa selaimesi sivuston asetuksissa.",
+    "privacyWaits": "Se, jota ei voitu muuttaa tekstiksi, odottaa tällä laitteella enintään viikon, kunnes yrität uudelleen tai poistat sen.",
     "try": "Tallenna ja kokeile",
     "sample": "Hei! Näin minä kuulostan, kun luen vastauksiani sinulle.",
     "local": {
@@ -10378,7 +10391,8 @@
     },
     "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
     "manageModels": "Tämän palvelimen äänimallit",
-    "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi."
+    "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi.",
+    "systemFalters": "Tällä laitteella tämä palvelin kuuntelee selaimen sijaan: iOS 27:stä lähtien iPhonien ja iPadien sanelu lakkaa vastaamasta ensimmäisen kerran jälkeen."
   },
   "wake": {
     "title": "Herätä Bragnan äänellä",

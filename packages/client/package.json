@@ -58,6 +58,7 @@
     "./support": "./src/support.ts",
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
+    "./sound": "./src/sound.ts",
     "./folders": "./src/folders.ts",
     "./imports": "./src/imports.ts",
     "./interpreter": "./src/interpreter.ts",
