@@ -148,6 +148,11 @@ const drawings = {
   /** A voice: it talks and listens. */
   talk: ["M4 10v4", "M8 7v10", "M12 4v16", "M16 8v8", "M20 10v4"],
   plus: ["M12 5l0 14", "M5 12l14 0"],
+  terminal: [
+    "M8 9l3 3l-3 3",
+    "M13 15l3 0",
+    "M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12",
+  ],
   /** Another way to the same place. */
   wayOut: [
     "M8 3h-5v5",
@@ -385,6 +390,11 @@ const drawings = {
     "M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483",
     "M11 4h2",
     "M12 17v.01",
+  ],
+  share: [
+    "M8 9h-1a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-8a2 2 0 0 0 -2 -2h-1",
+    "M12 14v-11",
+    "M9 6l3 -3l3 3",
   ],
   link: [
     "M9 15l6 -6",

@@ -6,12 +6,14 @@ import { useFormatter, useTranslations } from "use-intl";
 import { MOST_PAGES, pagesWith, STARTS, startTiles, type Start } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { useFirstPage } from "@/layout";
-import { useDeletePage, usePages, type Page } from "@/pages";
+import { isOwn, mayChange, useDeletePage, useLeavePage, usePages, type Page } from "@/pages";
 import { MenuSheet } from "@/ui/AnswerMenu";
 import { useFailure } from "@/ui/failure";
 import { Badge, Button, Field, IconButton, Note, Notice } from "@/ui/kit";
+import { behindPath } from "@/ui/pages/Behind";
 import { Miniature, PageMark } from "@/ui/pages/looks";
 import { PageForm } from "@/ui/pages/PageForm";
+import { SharePage } from "@/ui/pages/SharePage";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
@@ -29,10 +31,12 @@ export default function Pages() {
   const pages = usePages();
   const remove = useDeletePage();
   const opening = useFirstPage();
+  const leave = useLeavePage();
   const [search, setSearch] = useState("");
   const [limit, setLimit] = useState(STEP);
   const [form, setForm] = useState<{ page?: Page; start?: Start } | null>(null);
   const [menu, setMenu] = useState<Page | null>(null);
+  const [shared, setShared] = useState<string | null>(null);
   const open = (page: Page) => router.push({ pathname: "/page/[id]", params: { id: page.id } });
 
   if (form)
@@ -51,8 +55,22 @@ export default function Pages() {
       </>
     );
   const all = pages.data ?? [];
+  const sharing = all.find((p) => p.id === shared);
+  if (sharing)
+    return (
+      <>
+        <Stack.Screen
+          options={{
+            title: t("share.title", { name: sharing.name }),
+            headerRight: () => <Button kind="plain" label={t("done")} onPress={() => setShared(null)} />,
+          }}
+        />
+        <SharePage page={sharing} />
+      </>
+    );
   const found = pagesWith(all, search, fold);
-  const full = all.length >= MOST_PAGES;
+  // Those of others are not counted.
+  const full = all.filter(isOwn).length >= MOST_PAGES;
   return (
     <ScrollView
       style={{ backgroundColor: theme.bg }}
@@ -62,11 +80,12 @@ export default function Pages() {
         <RefreshControl refreshing={pages.isRefetching} onRefresh={() => void pages.refetch()} />
       }
     >
-      <Stack.Screen options={{ title: t("title") }} />
+      <Stack.Screen options={{ title: t("title"), headerRight: undefined }} />
       <Note>{t("intro")}</Note>
       {pages.isError && <Notice tone="danger">{failure(pages.error)}</Notice>}
       {opening.failed && <Notice tone="danger">{failure(opening.failed)}</Notice>}
       {remove.isError && <Notice tone="danger">{failure(remove.error)}</Notice>}
+      {leave.isError && <Notice tone="danger">{failure(leave.error)}</Notice>}
       {pages.isPending && <SkeletonRows />}
       {all.length > 0 && <Button icon="plus" label={t("new")} disabled={full} onPress={() => setForm({})} />}
       {full && <Note>{t("full", { max: MOST_PAGES })}</Note>}
@@ -122,7 +141,9 @@ export default function Pages() {
         groups={[
           {
             answers: [
-              { value: "edit" as const, icon: "pencil", name: t("form.edit") },
+              ...(menu && mayChange(menu)
+                ? [{ value: "edit" as const, icon: "pencil" as const, name: t("form.edit") }]
+                : []),
               ...(opening.can
                 ? [
                     menu && opening.first === menu.id
@@ -130,7 +151,12 @@ export default function Pages() {
                       : { value: "first" as const, icon: "home" as const, name: t("first.do") },
                   ]
                 : []),
-              { value: "delete" as const, icon: "trash", name: t("delete") },
+              ...(menu && isOwn(menu)
+                ? [
+                    { value: "share" as const, icon: "share" as const, name: t("share.menu") },
+                    { value: "delete" as const, icon: "trash" as const, name: t("delete") },
+                  ]
+                : [{ value: "leave" as const, icon: "close" as const, name: t("share.leave") }]),
             ],
           },
         ]}
@@ -142,6 +168,20 @@ export default function Pages() {
           if (what === "edit") return setForm({ page });
           if (what === "first") return opening.choose(page.id);
           if (what === "home") return opening.choose("");
+          if (what === "share") return setShared(page.id);
+          if (what === "leave")
+            return Alert.alert(
+              t("sure.pageLeave.title", { name: page.name }),
+              t("sure.pageLeave.what", { owner: page.owner ?? "" }),
+              [
+                { text: t("cancel"), style: "cancel" },
+                {
+                  text: t("sure.pageLeave.do"),
+                  style: "destructive",
+                  onPress: () => leave.mutate(page.id),
+                },
+              ],
+            );
           Alert.alert(t("sure.page.title", { name: page.name }), t("sure.page.what"), [
             { text: t("cancel"), style: "cancel" },
             { text: t("sure.page.do"), style: "destructive", onPress: () => remove.mutate(page.id) },
@@ -167,7 +207,16 @@ function PageCard({
   const t = useTranslations("shared.pages");
   const format = useFormatter();
   const theme = useTheme();
-  const holds = t("holds", { count: page.tiles.length });
+  const path = behindPath(page);
+  const holds = page.owner
+    ? t("share.by", { name: page.owner })
+    : [
+        t("holds", { count: page.tiles.length }),
+        page.shared && t("share.shared"),
+        page.on_the_web && t("share.web"),
+      ]
+        .filter(Boolean)
+        .join(" · ");
   return (
     <View style={[styles.card, { borderColor: theme.line, backgroundColor: theme.surface }]}>
       <Pressable
@@ -176,7 +225,11 @@ function PageCard({
         onPress={onOpen}
         style={({ pressed }) => pressed && { opacity: 0.75 }}
       >
-        <Miniature tiles={page.tiles} colour={page.colour} />
+        <Miniature
+          tiles={page.tiles}
+          colour={page.colour}
+          behind={path && page.picture ? { path, looks: page.picture } : undefined}
+        />
         <View style={styles.under}>
           <PageMark page={page} />
           <View style={styles.said}>

@@ -3,10 +3,13 @@
 use axum::{
     Json,
     extract::{Path, State},
-    http::StatusCode,
+    http::{HeaderValue, StatusCode, header},
+    response::Response,
 };
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
+use bragnan_identity::avatar::StoredPicture;
+use bragnan_pages::picture::{self, PictureRequest, Stored};
 use bragnan_pages::{self as pages, FEATURE, Page, PageRequest, Place, TileRequest};
 use serde::Deserialize;
 use utoipa::ToSchema;
@@ -15,10 +18,14 @@ use uuid::Uuid;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
+    routes::avatars::serve,
     state::AppState,
 };
 
-async fn open(state: &AppState, ctx: &bragnan_identity::session::AuthContext) -> Result<Tx, Error> {
+pub(crate) async fn open(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+) -> Result<Tx, Error> {
     if !state.cfg.features.has(FEATURE) {
         return Err(Error::new(
             ErrorKind::Forbidden,
@@ -165,4 +172,65 @@ pub async fn arrange(
     let page = pages::arrange(&mut tx, id, &req.places).await?;
     commit(tx).await?;
     Ok(Json(page))
+}
+
+/// Puts a picture of Files behind a page, or changes how the one it has is shown.
+#[utoipa::path(put, operation_id = "setPagePicture", path = "/api/v1/pages/{id}/picture", tag = "pages",
+    params(("id" = Uuid, Path)), request_body = PictureRequest,
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 422, body = Problem)))]
+pub async fn set_picture(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<PictureRequest>,
+) -> ApiResult<Json<Page>> {
+    commit(open(&state, &ctx).await?).await?;
+    Ok(Json(
+        picture::put(&state.db, ctx.scope(), &state.files, id, &req).await?,
+    ))
+}
+
+#[utoipa::path(delete, operation_id = "deletePagePicture", path = "/api/v1/pages/{id}/picture", tag = "pages",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn delete_picture(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = picture::remove(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+/// The picture behind a page, for whoever sees the page.
+#[utoipa::path(get, operation_id = "getPagePicture", path = "/api/v1/pages/{id}/picture/{picture_id}", tag = "pages",
+    params(("id" = Uuid, Path), ("picture_id" = Uuid, Path)),
+    responses((status = 200, content_type = "image/jpeg", body = Vec<u8>), (status = 403, body = Problem),
+        (status = 404, body = Problem)))]
+pub async fn get_picture(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, picture)): Path<(Uuid, Uuid)>,
+) -> ApiResult<Response> {
+    let mut tx = open(&state, &ctx).await?;
+    let stored = picture::read(&mut tx, id, picture).await?;
+    commit(tx).await?;
+    Ok(served(stored)?)
+}
+
+/// The bytes of one never change: another picture has another address. A day, and never by what stands between: a page that is no
+/// longer shared, or whose file was deleted, does not show it for long.
+pub(crate) fn served(p: Stored) -> Result<Response, Error> {
+    let mut res = serve(StoredPicture {
+        content_type: p.content_type,
+        bytes: p.bytes,
+    })?;
+    res.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("private, max-age=86400"),
+    );
+    Ok(res)
 }

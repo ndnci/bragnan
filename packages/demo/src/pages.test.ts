@@ -76,6 +76,55 @@ describe("the pages of the demo", () => {
     expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "agenda" }).status).toBe(422);
     expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "nothing" }).status).toBe(422);
   });
+
+  it("shares one, and puts it on the web", async () => {
+    const api = make();
+    const [, house, lisbon] = await said<Page[]>(api, "GET", "");
+    interface Shares {
+      shares: { id: string; name: string; can_change: boolean }[];
+      candidates: { user_id: string | null; workspace_id: string | null; name: string }[];
+    }
+    const shares = `/${house!.id}/shares`;
+    const [{ user_id, workspace_id, name }] = (await said<Shares>(api, "GET", shares)).candidates as [
+      Shares["candidates"][number],
+    ];
+    const shared = await said<Shares>(api, "PUT", shares, { user_id, workspace_id, can_change: true });
+    expect(shared.shares).toMatchObject([{ name, can_change: true }]);
+    expect(shared.candidates.map((c) => c.name)).not.toContain(name);
+    expect(send(api, "DELETE", `${shares}/${shared.shares[0]!.id}`).status).toBe(204);
+    expect((await said<Shares>(api, "GET", shares)).shares).toEqual([]);
+
+    await said(api, "PUT", `/${house!.id}/public`, { follows: true, locked: false, listed: false });
+    const mine = await api.handle("GET", new URL("http://demo.test/api/v1/me/public-pages"), null).json();
+    expect(mine).toMatchObject([{ page_id: house!.id, follows: true }]);
+
+    // A domain opens one page: the second one is refused.
+    const domains = async () =>
+      (await api.handle("GET", new URL("http://demo.test/api/v1/me/page-domains"), null).json()) as {
+        id: string;
+        taken: boolean;
+        page_id: string | null;
+      }[];
+    const [kept] = await domains();
+    expect(kept).toMatchObject({ taken: false, page_id: null });
+    await said(api, "PUT", `/${house!.id}/public`, { domain_id: kept!.id });
+    expect(await domains()).toMatchObject([{ taken: true, page_id: house!.id }]);
+    expect(send(api, "PUT", `/${lisbon!.id}/public`, { domain_id: kept!.id }).status).toBe(422);
+    expect(send(api, "DELETE", `/${house!.id}/public`).status).toBe(204);
+  });
+
+  it("shows a visitor the one page there is, without what is private", async () => {
+    const api = make();
+    const visit = (slug: string) =>
+      api.handle("POST", new URL("http://demo.test/api/v1/shared/page"), JSON.stringify({ slug }));
+    const answer = visit("demo");
+    expect(answer.status).toBe(200);
+    const seen = (await answer.json()) as { locked: boolean; page: { shown: { tiles: Tile[] } } };
+    expect(contract.problem(contract.find("POST", "/api/v1/shared/page")!.answer!, seen)).toBeNull();
+    expect(seen.locked).toBe(false);
+    expect(seen.page.shown.tiles.map((t) => t.kind)).toEqual(["table", "note", "clock"]);
+    expect(visit("another").status).toBe(404);
+  });
 });
 
 describe("the days of the account that has a past", () => {
@@ -170,5 +219,24 @@ describe("the days of the account that has a past", () => {
     );
     expect(added.ok).toBe(true);
     expect(await read("2026-05-01", "2026-05-03")).toEqual(["Train to Lisbon", "Dentist"]);
+  });
+
+  it("has a picture behind the trip, shown otherwise or taken off, and takes no file", async () => {
+    const api = make();
+    const all = await said<(Page & { picture?: { id: string; ready?: string; veil: string } | null })[]>(
+      api,
+      "GET",
+      "",
+    );
+    const trip = all.find((p) => p.picture)!;
+    const at = `/${trip.id}/picture`;
+    expect(trip.picture!.ready).toBe("lisbon");
+    const faded = await said<typeof trip>(api, "PUT", at, { veil: "strong" });
+    expect(faded.picture).toMatchObject({ id: trip.picture!.id, veil: "strong", fit: "fill" });
+    const sea = await said<typeof trip>(api, "PUT", at, { ready: "sea" });
+    expect(sea.picture).toMatchObject({ ready: "sea", veil: "strong" });
+    expect(sea.picture!.id).not.toBe(trip.picture!.id);
+    expect(send(api, "PUT", at, { file_id: trip.id }).status).toBe(422);
+    expect((await said<typeof trip>(api, "DELETE", at)).picture).toBeNull();
   });
 });

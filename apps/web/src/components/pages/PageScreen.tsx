@@ -12,45 +12,33 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useState, type KeyboardEvent, type PointerEvent } from "react";
-import {
-  COLUMNS,
-  inOrder,
-  moved,
-  reordered,
-  resized,
-  samePlaces,
-  stepped,
-  type Way,
-} from "@bragnan/client/grid";
+import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import { inOrder, moved, reordered, resized, samePlaces, stepped, type Way } from "@bragnan/client/grid";
 import { leastOf, MOST_TILES } from "@bragnan/client/pages";
 import { errorMessage } from "@/lib/errors";
-import { useArrange, usePage, useRemoveTile, type Page, type PageTile } from "@/lib/pages";
+import {
+  isOwn,
+  mayChange,
+  useArrange,
+  usePage,
+  useRemovePicture,
+  useRemoveTile,
+  type Page,
+  type PageTile,
+} from "@/lib/pages";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { Alert } from "../Alert";
 import { DisabledReason, Explained } from "../Explain";
+import { Notice } from "../Notice";
 import { ListSkeleton, useNotify } from "../panels/ui";
+import { Behind, behindUrl } from "./Behind";
 import { PageMark, useTileName, useTone } from "./meta";
 import { PageForm } from "./PageForm";
+import { GAP, heightOf, narrow, placed, ROW, useArea } from "./place";
+import { ShareButton, ShownBy } from "./SharePage";
 import { TileBody, TileHead } from "./Tile";
 import { TileWindow } from "./TileWindow";
-
-/** The height of a row, and what is left between two tiles. */
-const ROW = 56;
-const GAP = 12;
-/** The kinds that fill the height they are given: the others take what they need, up to it. */
-const FILLS: Record<string, number> = { app: Infinity, clock: 2, countdown: 3, timer: 3 };
-/** The height of a tile where they are one under the other: an empty calendar does not take a whole screen.
- * The one that asks Bragnan sees to its own. */
-const narrow = ({ kind, h }: PageTile): React.CSSProperties =>
-  kind === "ask"
-    ? {}
-    : kind in FILLS
-      ? { height: Math.min(h, FILLS[kind]!) * ROW }
-      : { maxHeight: h * ROW - GAP };
-/** Narrower than this, the tiles are one under the other, in the order they are read. */
-const WIDE = 760;
 
 /** One page: its tiles, and the ways to arrange them. */
 export function PageScreen({ id }: { id: string }) {
@@ -76,14 +64,23 @@ function Opened({ page }: { page: Page }) {
   const tips = useTranslations("tips.pages");
   const go = useUi((s) => s.go);
   const tone = useTone();
-  const [arranging, setArranging] = useState(false);
+  const changes = mayChange(page);
+  const [asked, setArranging] = useState(false);
+  // Whoever shared it can take the right to change it back while it is being arranged.
+  const arranging = asked && changes;
   const [form, setForm] = useState(false);
   /** The window of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   const full = page.tiles.length >= MOST_TILES;
+  const src = behindUrl(page);
   return (
-    <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-4" style={tone(page.colour)}>
-      <div className="flex flex-wrap items-center gap-2">
+    <div
+      className="mx-auto flex w-full max-w-[1500px] flex-col gap-4"
+      style={tone(page.colour)}
+      data-behind={src ? true : undefined}
+    >
+      {src && page.picture && <Behind src={src} looks={page.picture} />}
+      <div className="page-over flex flex-wrap items-center gap-2">
         <Tooltip label={t("all")}>
           <ActionIcon
             variant="default"
@@ -98,9 +95,13 @@ function Opened({ page }: { page: Page }) {
         <span className={arranging ? "max-sm:hidden" : undefined}>
           <PageMark page={page} size={40} />
         </span>
-        <h1 className="m-0 min-w-0 flex-1 truncate text-[22px] font-medium tracking-[-0.4px]" dir="auto">
-          {page.name}
-        </h1>
+        <div className="min-w-0 flex-1">
+          <h1 className="m-0 truncate text-[22px] font-medium tracking-[-0.4px]" dir="auto">
+            {page.name}
+          </h1>
+          <ShownBy page={page} />
+        </div>
+        {isOwn(page) && !arranging && <ShareButton page={page} />}
         {arranging && (
           <Button
             variant="default"
@@ -111,18 +112,21 @@ function Opened({ page }: { page: Page }) {
             <span className="page-bar-word">{t("form.edit")}</span>
           </Button>
         )}
-        <DisabledReason reason={full ? t("fullPage", { max: MOST_TILES }) : null} info={tips("add")}>
-          <Button
-            variant={arranging ? "light" : "default"}
-            disabled={full}
-            className="page-bar-button"
-            leftSection={<IconPlus size={16} aria-hidden="true" />}
-            onClick={() => setTile("new")}
-          >
-            <span className="page-bar-word">{t("tile.add")}</span>
-          </Button>
-        </DisabledReason>
-        {page.tiles.length > 0 &&
+        {changes && (
+          <DisabledReason reason={full ? t("fullPage", { max: MOST_TILES }) : null} info={tips("add")}>
+            <Button
+              variant={arranging ? "light" : "default"}
+              disabled={full}
+              className="page-bar-button"
+              leftSection={<IconPlus size={16} aria-hidden="true" />}
+              onClick={() => setTile("new")}
+            >
+              <span className="page-bar-word">{t("tile.add")}</span>
+            </Button>
+          </DisabledReason>
+        )}
+        {changes &&
+          page.tiles.length > 0 &&
           (arranging ? (
             <Button
               leftSection={<IconCheck size={16} aria-hidden="true" />}
@@ -143,9 +147,10 @@ function Opened({ page }: { page: Page }) {
             </Explained>
           ))}
       </div>
+      {page.picture?.gone && changes && <Gone page={page} onAnother={() => setForm(true)} />}
       {page.tiles.length === 0 ? (
-        <div className="grid place-items-center gap-3 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
-          <p className="m-0 max-w-md text-sm text-muted">{t("empty")}</p>
+        <div className="page-over grid place-items-center gap-3 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
+          <p className="m-0 max-w-md text-sm text-muted">{changes ? t("empty") : t("emptySeen")}</p>
         </div>
       ) : (
         <Tiles page={page} arranging={arranging} onEdit={setTile} />
@@ -155,6 +160,32 @@ function Opened({ page }: { page: Page }) {
         <TileWindow page={page} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
       )}
     </div>
+  );
+}
+
+/** The file of the picture was deleted: why the page looks otherwise, and what can be done. */
+function Gone({ page, onAnother }: { page: Page; onAnother: () => void }) {
+  const t = useTranslations("pages.behind");
+  const notify = useNotify();
+  const take = useRemovePicture();
+  return (
+    <Notice tone="warn">
+      {t("gone")}
+      <span className="mt-2 flex flex-wrap gap-2">
+        <Button size="compact-sm" variant="light" onClick={onAnother}>
+          {t("another")}
+        </Button>
+        <Button
+          size="compact-sm"
+          variant="subtle"
+          color="gray"
+          loading={take.isPending}
+          onClick={() => take.mutate(page.id, { onError: notify.error })}
+        >
+          {t("off")}
+        </Button>
+      </span>
+    </Notice>
   );
 }
 
@@ -186,23 +217,14 @@ function Tiles({
   const t = useTranslations("pages");
   const notify = useNotify();
   const arrange = useArrange(page.id);
-  const [width, setWidth] = useState(0);
-  const area = useCallback((el: HTMLDivElement | null) => {
-    if (!el) return;
-    const observer = new ResizeObserver(() => setWidth(el.clientWidth));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { area, width, wide, unit } = useArea();
   const [held, setHeld] = useState<Held | null>(null);
   // Said to who does not see the tiles move.
   const [told, setTold] = useState("");
   const name = useTileName();
-  const wide = width >= WIDE;
-  const unit = (width + GAP) / COLUMNS;
-
   const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
   /** The tiles as they would be if the pointer let go now. */
-  const placed = ({ id, corner, by }: Held): PageTile[] => {
+  const pulled = ({ id, corner, by }: Held): PageTile[] => {
     const tile = page.tiles.find((x) => x.id === id);
     if (!tile) return page.tiles;
     const [dx, dy] = [((rtl ? -1 : 1) * by[0]) / unit, by[1] / ROW];
@@ -210,7 +232,7 @@ function Tiles({
       ? resized(page.tiles, id, tile.w + dx, tile.h + dy, leastOf(tile.kind))
       : moved(page.tiles, id, tile.x + dx, tile.y + dy);
   };
-  const shown = held ? placed(held) : page.tiles;
+  const shown = held ? pulled(held) : page.tiles;
   const put = (tiles: PageTile[]) => {
     if (!samePlaces(tiles, page.tiles)) arrange.mutate(tiles, { onError: notify.error });
   };
@@ -229,7 +251,7 @@ function Tiles({
     setHeld({ ...held, by: [e.pageX - held.from[0], e.pageY - held.from[1]] });
   };
   const drop = () => {
-    if (held) put(placed(held));
+    if (held) put(pulled(held));
     setHeld(null);
   };
   const pointer = { onPointerMove: pull, onPointerUp: drop, onPointerCancel: () => setHeld(null) };
@@ -254,7 +276,6 @@ function Tiles({
     setTold(t("tile.at", { name: name(tile), column: at.x + 1, row: at.y + 1, width: at.w, height: at.h }));
   };
 
-  const rows = Math.max(0, ...shown.map((x) => x.y + x.h));
   const order = inOrder(shown);
   return (
     <>
@@ -263,7 +284,7 @@ function Tiles({
         className="page-tiles"
         data-wide={wide || undefined}
         data-arranging={arranging || undefined}
-        style={wide ? { height: rows * ROW - GAP } : undefined}
+        style={wide ? { height: heightOf(shown) } : undefined}
       >
         {width > 0 &&
           order.map((tile, i) => {
@@ -315,7 +336,7 @@ function Tiles({
       <p className="sr-only" role="status">
         {told}
       </p>
-      {arranging && wide && <p className="m-0 text-center text-xs text-muted">{t("tile.keys")}</p>}
+      {arranging && wide && <p className="page-over m-0 text-center text-xs text-muted">{t("tile.keys")}</p>}
     </>
   );
 }
@@ -323,18 +344,7 @@ function Tiles({
 /** Where the tile goes if it is let go now. */
 function Landing({ tile, unit }: { tile: PageTile | undefined; unit: number }) {
   if (!tile) return null;
-  return (
-    <div
-      aria-hidden="true"
-      className="page-landing"
-      style={{
-        insetInlineStart: tile.x * unit,
-        top: tile.y * ROW,
-        width: tile.w * unit - GAP,
-        height: tile.h * ROW - GAP,
-      }}
-    />
-  );
+  return <div aria-hidden="true" className="page-landing" style={placed(tile, unit)} />;
 }
 
 type Handlers = Pick<

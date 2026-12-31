@@ -9,19 +9,21 @@ import {
   IconRefresh,
   IconStar,
   IconTrash,
+  IconWorldShare,
   IconWorldWww,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CopyIcon } from "../Copy";
 import { confirmAction } from "@/components/Confirm";
-import { GuideLink, InfoBadge, SubmitButton, Explained } from "@/components/Explain";
+import { DisabledReason, Explained, GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
 import { Notice } from "@/components/Notice";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   useAddInstanceDomain,
   useCheckInstanceDomain,
   useDomainForMail,
+  useDomainForPages,
   useInstanceDomains,
   useMakeDomainMain,
   useRemoveInstanceDomain,
@@ -33,9 +35,11 @@ import {
   type InstanceDomains,
   type ServerJob,
 } from "@/lib/api";
+import { useOffered } from "@/lib/access";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { useSure } from "@/lib/useSure";
 import { FormerMainCard, WhatChanges } from "./domains/Moves";
 import { JobProgress } from "./server/ServerJob";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
@@ -215,9 +219,13 @@ function DomainRow({
   const openSettings = useUi((s) => s.openSettings);
   const check = useCheckInstanceDomain();
   const mail = useDomainForMail();
+  const pages = useDomainForPages();
+  const pagesOffered = useOffered("public_pages");
+  const sure = useSure();
   const serve = useServeDomainOnPlatform();
   const remove = useRemoveInstanceDomain();
   const verified = d.status === "verified";
+  const keepForPages = (on: boolean) => pages.mutate({ id: d.id, on }, { onError: notify.error });
   const mailDomainElsewhere = Boolean(v.mail_domain && v.mail_domain !== d.domain);
 
   return (
@@ -233,6 +241,16 @@ function DomainRow({
         {d.use_for_mail && (
           <InfoBadge size="sm" variant="light" color="gray" info={t("forMailInfo")}>
             {t("forMail")}
+          </InfoBadge>
+        )}
+        {d.for_pages && (
+          <InfoBadge
+            size="sm"
+            variant="light"
+            color={d.has_page ? "orange" : "gray"}
+            info={t(d.has_page ? "forPages.there" : "forPages.free")}
+          >
+            {t("forPages.badge")}
           </InfoBadge>
         )}
         {d.on_platform && (
@@ -302,7 +320,28 @@ function DomainRow({
             </Button>
           </Explained>
         )}
-        {verified && !byTailscale(v) && (
+        {(verified || d.for_pages) && !byTailscale(v) && (
+          <DisabledReason
+            reason={d.for_pages || pagesOffered ? null : t("forPages.off")}
+            info={tips(d.for_pages ? "domain.pagesStop" : "domain.pages")}
+          >
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconWorldShare size={14} />}
+              disabled={!d.for_pages && !pagesOffered}
+              loading={pages.isPending}
+              onClick={() =>
+                d.has_page
+                  ? void sure("domainPages", { name: d.domain }, () => keepForPages(false))
+                  : keepForPages(!d.for_pages)
+              }
+            >
+              {t(d.for_pages ? "forPages.stop" : "forPages.keep")}
+            </Button>
+          </DisabledReason>
+        )}
+        {verified && !d.for_pages && !byTailscale(v) && (
           <Explained info={tips("domain.main")}>
             <Button
               size="xs"

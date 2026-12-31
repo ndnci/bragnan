@@ -14,6 +14,7 @@ import { Markdown } from "../Markdown";
 import { iconOf } from "./meta";
 import { AskTile } from "./AskTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
+import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import {
@@ -69,13 +70,17 @@ function placeOf(tile: PageTile): Route | null {
       return section("healthData");
     case "bank":
       return section("bank");
+    case "server":
+      return section("server");
+    case "terminal":
+      return section("terminal");
     default:
       return null;
   }
 }
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask", "timer", "image", "month"];
+export const BARE = ["note", "clock", "ask", "timer", "image", "month"];
 
 export function TileHead({
   tile,
@@ -186,5 +191,9 @@ export function TileBody({ tile }: { tile: PageTile }) {
       return <HealthTile />;
     case "bank":
       return <BankTile />;
+    case "server":
+      return <ServerTile />;
+    case "terminal":
+      return <TerminalTile />;
   }
 }

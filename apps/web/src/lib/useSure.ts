@@ -65,6 +65,11 @@ export const ASKED = {
   homeLayout: true,
   page: true,
   pageTile: true,
+  pageShare: true,
+  pageLeave: true,
+  publicPage: true,
+  domainPages: false,
+  serverTerminal: true,
 } as const satisfies Record<string, boolean>;
 
 /** `sure("memory", {}, () => forget.mutate(id))`: asks, and acts only when the person says yes. */

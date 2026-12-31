@@ -409,6 +409,7 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/domains/{id}", delete(routes::domains::remove))
         .route("/admin/domains/{id}/check", post(routes::domains::check))
         .route("/admin/domains/{id}/mail", post(routes::domains::use_for_mail))
+        .route("/admin/domains/{id}/pages", put(routes::domains::for_pages))
         .route("/admin/domains/{id}/main", post(routes::domains::make_main))
         .route("/admin/domains/{id}/settled", post(routes::domains::settle))
         .route(
@@ -431,6 +432,14 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/work", get(routes::work::list_work))
         .route("/admin/work/{source}/{id}/stop", post(routes::work::stop_work))
         .route("/admin/server/jobs", post(routes::server::start_job))
+        .route(
+            "/admin/terminal",
+            get(routes::terminal::about).post(routes::terminal::open),
+        )
+        .route("/admin/terminal/{id}", delete(routes::terminal::close))
+        .route("/admin/terminal/{id}/shown", get(routes::terminal::shown))
+        .route("/admin/terminal/{id}/typed", post(routes::terminal::typed))
+        .route("/admin/terminal/{id}/size", post(routes::terminal::resize))
         .route("/admin/server/jobs/log", get(routes::server::job_log))
         .route(
             "/admin/server/backups",
@@ -920,6 +929,32 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::pages::update_tile).delete(routes::pages::delete_tile),
         )
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
+        .route(
+            "/pages/{id}/picture",
+            axum::routing::put(routes::pages::set_picture).delete(routes::pages::delete_picture),
+        )
+        .route(
+            "/pages/{id}/picture/{picture_id}",
+            get(routes::pages::get_picture),
+        )
+        .route(
+            "/pages/{id}/shares",
+            get(routes::page_sharing::list).put(routes::page_sharing::put),
+        )
+        .route(
+            "/pages/{id}/shares/{share_id}",
+            delete(routes::page_sharing::stop),
+        )
+        .route("/pages/{id}/leave", post(routes::page_sharing::leave))
+        .route(
+            "/pages/{id}/public",
+            axum::routing::put(routes::page_sharing::publish).delete(routes::page_sharing::unpublish),
+        )
+        .route("/me/public-pages", get(routes::page_sharing::list_public))
+        .route("/me/page-domains", get(routes::page_sharing::list_domains))
+        .route("/shared/page", post(routes::page_sharing::visit))
+        .route("/shared/page/{slug}", get(routes::page_sharing::head))
+        .route("/shared/page-picture/{id}", get(routes::page_sharing::picture))
         .route("/tables", get(routes::tables::list).post(routes::tables::create))
         .route("/tables/search", get(routes::tables::search))
         .route("/tables/pins", get(routes::tables::pins))

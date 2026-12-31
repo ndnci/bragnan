@@ -143,9 +143,20 @@ fn settings_the_control_plane_may_set_exist_are_not_secrets_and_parse() {
     let config_source = include_str!("../../core/src/config.rs");
     let schema = read(&contracts().join("data-plane.schema.json"));
     let settings = schema["$defs"]["Settings"]["properties"].as_object().unwrap();
+    let features: BTreeSet<String> = read(&contracts().join("../../features.json"))["features"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["id"].as_str().unwrap().to_owned())
+        .collect();
     for key in settings.keys() {
+        // The switch of a feature is read by the name of the feature.
+        let feature = key.strip_prefix("BRAGNAN_FEATURE_").map(str::to_lowercase);
         assert!(
-            config_source.contains(&format!("\"{key}\"")),
+            match &feature {
+                Some(id) => features.contains(id),
+                None => config_source.contains(&format!("\"{key}\"")),
+            },
             "{key} is not a setting Bragnan reads"
         );
         for word in ["PASSWORD", "SECRET", "TOKEN", "KEY", "DATABASE", "PRIVATE"] {

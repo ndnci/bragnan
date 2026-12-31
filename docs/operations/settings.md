@@ -122,6 +122,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Copies of what was read, kept by a device to open without a connection ([Features](../guide/features.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFLINE_COPIES` |
 | Talking to Bragnan from a chat app ([Chat apps](chat-apps.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CHATS` |
 | The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
+| A page somebody arranged, on the web, for people without an account ([Pages](../guide/pages.md#put-a-page-on-the-web)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_PAGES` |
 | Groups of the chat apps tied to a shared space ([Chat apps](../guide/chat-apps.md#a-group-for-a-shared-space)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_GROUP_SPACES` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
 | Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
@@ -172,6 +173,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | A card with a limit for a payment, that the person approves ([Virtual cards](../guide/virtual-cards.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_VIRTUAL_CARDS` |
 | Signing in with the account of a company or a school ([Single sign-on](single-sign-on.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SINGLE_SIGN_ON` |
 | Roles made by the administrators ([Roles](../guide/roles.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_CUSTOM_ROLES` |
+| A terminal of the server in Administration ([Terminal of the server](server-terminal.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SERVER_TERMINAL` |
 | Asking the phones of people for a place, a contact or calendar events ([The phone app](mobile.md#what-your-assistant-can-ask-your-phone)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_YOUR_PHONE` |
 | Bragnan on the home screen of phones and on an Apple Watch ([The phone app](mobile.md#on-the-home-screen-and-on-a-watch)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_PHONE_WIDGETS` |
 | A message to administrators, once a week, about what is new in the [security check](health.md#security) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SECURITY_CHECK` |
@@ -196,6 +198,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Where [your own browser](sandbox.md#your-own-browser) is, for the choice `own`; it may hold a key, and is encrypted | `BRAGNAN_SANDBOX_OWN_BROWSER` |
 | The [other machines](sandbox-machines.md) where programs and browsers run: the code of each one, encrypted, eight at most; in **Administration → Instance** | `BRAGNAN_SANDBOX_MACHINES`, `BRAGNAN_SANDBOX_MACHINES_FILE` |
 | How a container that fails is started again: `unless-stopped` with Docker, `on-failure:50` with [Podman](podman.md), written by the installer; read by `compose.yml` | `BRAGNAN_RESTART` |
+| What runs Bragnan: `docker`, `podman`, or `none` for an install [without containers](without-containers.md); written by the installer, and not changed afterwards | `BRAGNAN_ENGINE` |
+| Where the worker listens for [a search by your own way out](web-search.md), for the time of that search: every address of its container, or one address of the machine without containers, given by the installer | `BRAGNAN_SEARCH_RELAY_ADDR` |
 | The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose

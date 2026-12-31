@@ -51,10 +51,10 @@ async fn turn() -> (usize, MutexGuard<'static, ()>) {
     (i, turn)
 }
 
-/// Opens a port for one search by `out`; `secret` is shared with the search engine alone.
-pub async fn open(out: &Out, secret: &Secret<String>) -> std::io::Result<Relay> {
+/// Opens a port at `at` for one search by `out`; `secret` is shared with the search engine alone.
+pub async fn open(at: Ipv4Addr, out: &Out, secret: &Secret<String>) -> std::io::Result<Relay> {
     let (i, turn) = turn().await;
-    let listener = TcpListener::bind((Ipv4Addr::UNSPECIFIED, PORTS[i])).await?;
+    let listener = TcpListener::bind((at, PORTS[i])).await?;
     let service = Service {
         rules: Arc::new(Rules::public()),
         out: Some(Arc::new(out.clone())),

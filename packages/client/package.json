@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/client",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -26,6 +26,7 @@
     "./plot": "./src/plot.ts",
     "./scene": "./src/scene.ts",
     "./screens": "./src/screens.ts",
+    "./serverTerminal": "./src/serverTerminal.ts",
     "./table": "./src/table.ts",
     "./stages": "./src/stages.ts",
     "./scan": "./src/scan.ts",
@@ -66,6 +67,7 @@
     "./layouts": "./src/layouts.ts",
     "./grid": "./src/grid.ts",
     "./pages": "./src/pages.ts",
+    "./pagePicture": "./src/pagePicture.ts",
     "./work": "./src/work.ts",
     "./check": "./src/check.ts",
     "./dislike": "./src/dislike.ts",

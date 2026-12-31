@@ -38,8 +38,8 @@ export function Terminal({
   }, [shown]);
 
   return (
-    <figure className="terminal" data-testid="terminal">
-      <figcaption className="terminal-head">
+    <figure className="printed" data-testid="terminal">
+      <figcaption className="printed-head">
         <span id={name} className="min-w-0 truncate">
           {title}
         </span>

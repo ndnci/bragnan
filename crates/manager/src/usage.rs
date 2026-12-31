@@ -191,6 +191,55 @@ pub fn parts(project: &str, listed: &str, stats: &str, processors: u32) -> Vec<P
         .collect()
 }
 
+/// What one unit of systemd holds, and the processor it used since it started.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UnitUse {
+    pub service: String,
+    pub memory_bytes: u64,
+    pub processor_nanoseconds: u64,
+}
+
+/// `systemctl show -p Id,MemoryCurrent,CPUUsageNSec UNIT…`: a paragraph for each. What does not run says `[not set]`.
+pub fn units(project: &str, said: &str) -> Vec<UnitUse> {
+    said.split("\n\n")
+        .filter_map(|unit| {
+            let of = |key: &str| unit.lines().find_map(|l| l.strip_prefix(key)?.strip_prefix('='));
+            Some(UnitUse {
+                service: of("Id")?
+                    .strip_prefix(project)?
+                    .strip_prefix('-')?
+                    .strip_suffix(".service")?
+                    .to_owned(),
+                memory_bytes: of("MemoryCurrent")?.parse().ok()?,
+                processor_nanoseconds: of("CPUUsageNSec")?.parse().ok()?,
+            })
+        })
+        .collect()
+}
+
+pub fn between(
+    before: &[UnitUse],
+    now: &[UnitUse],
+    elapsed: std::time::Duration,
+    processors: u32,
+) -> Vec<Part> {
+    let whole = elapsed.as_nanos().max(1) as f32 * processors.max(1) as f32;
+    now.iter()
+        .map(|n| {
+            // One that was not there a moment ago is measured the next time.
+            let used = before.iter().find(|b| b.service == n.service).map_or(0, |b| {
+                n.processor_nanoseconds.saturating_sub(b.processor_nanoseconds)
+            });
+            Part {
+                name: n.service.clone(),
+                of: PartOf::Bragnan,
+                cpu_percent: (used as f32 / whole * 100.0).clamp(0.0, 100.0),
+                memory_bytes: n.memory_bytes,
+            }
+        })
+        .collect()
+}
+
 /// `nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv,noheader,nounits`.
 pub fn gpus(text: &str) -> Vec<Gpu> {
     text.lines()
@@ -246,5 +295,24 @@ mod tests {
         assert!(first.memory_total_bytes > 0 && first.processors > 0);
         assert!((0.0..=100.0).contains(&first.cpu_percent));
         assert_eq!(first, usage.machine(&std::env::temp_dir()).await);
+    }
+
+    #[test]
+    fn what_a_service_without_a_container_uses_is_read() {
+        let said = |cpu: u64| {
+            format!(
+                "Id=bragnan-api.service\nMemoryCurrent=1048576\nCPUUsageNSec={cpu}\n\n\
+                 Id=bragnan-web.service\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\n"
+            )
+        };
+        let (before, now) = (units("bragnan", &said(0)), units("bragnan", &said(1_000_000_000)));
+        assert_eq!(now.len(), 1);
+        let parts = between(&before, &now, std::time::Duration::from_secs(1), 4);
+        assert_eq!(
+            (parts[0].name.as_str(), parts[0].memory_bytes, parts[0].of),
+            ("api", 1_048_576, PartOf::Bragnan)
+        );
+        assert!((parts[0].cpu_percent - 25.0).abs() < 0.1);
+        assert!(between(&[], &now, std::time::Duration::from_secs(1), 4)[0].cpu_percent < 0.1);
     }
 }

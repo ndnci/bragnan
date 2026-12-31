@@ -5,6 +5,7 @@
 // someone sends in the chat replays a recorded run when its text matches one, and otherwise says
 // it is a demo.
 
+import pageTiles from "../../../contracts/page-tiles.json";
 import { around } from "./around";
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
@@ -29,6 +30,9 @@ const BOARD = `${RUNS}/board`;
 const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
 const PAGES = "/api/v1/pages";
+const PUBLIC_PAGES = "/api/v1/me/public-pages";
+const PAGE_DOMAINS = "/api/v1/me/page-domains";
+const VISIT = "/api/v1/shared/page";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
@@ -177,6 +181,8 @@ export interface DemoOptions {
   emptyLists?: boolean;
   /** What an owner and a member may do, for a recording made before people had roles (ADR-0096). */
   roles?: { owner: readonly string[]; member: readonly string[] };
+  /** The address of the one page of somebody that the demo opens as a visitor sees it. */
+  visited?: string;
   now?: number;
   uuid?: () => string;
 }
@@ -235,7 +241,7 @@ export class DemoApi {
     }
     this.board = new DemoBoard(this.now, (at) => new Date(at).toISOString());
     this.tables = new DemoTables(this.state);
-    this.pages = new DemoPages(this.state);
+    this.pages = new DemoPages(this.state, options.visited ?? "https://bragnan.example.test/page/demo");
     this.life = new DemoLife(this.state);
     if (options.cards) {
       this.deal();
@@ -281,6 +287,7 @@ export class DemoApi {
     const input = parse(body);
     if (path === TABLES || path.startsWith(`${TABLES}/`))
       return this.table(m, url, isItem(input) ? input : {});
+    if (m === "POST" && path === VISIT) return this.visit(isItem(input) ? input : {});
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
     if (m === "POST" && path === "/api/v1/auth/logout") {
@@ -346,10 +353,38 @@ export class DemoApi {
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
+  /** The page of somebody, as anyone sees it (ADR-0270). */
+  private visit(input: Item): Response {
+    const seen = input.slug === "demo" && this.pages.visited((id) => this.copyOf(id));
+    return seen
+      ? json(200, this.inWords(seen))
+      : problem(404, "There is nothing at this address.", "not_found");
+  }
+
+  /** A table as visitors have it: its first columns and rows. */
+  private copyOf(id: string): unknown {
+    const at = new URL(`https://demo.example.test${TABLES}/${id}`);
+    const table = this.tables.answer("GET", at, {});
+    const found = this.tables.answer("POST", new URL(`${at.href}/rows/find`), {
+      limit: pageTiles.table.rows,
+    });
+    if (!isItem(table) || !isItem(found) || !Array.isArray(table.fields) || !Array.isArray(found.rows))
+      return;
+    return {
+      name: table.name,
+      fields: table.fields.slice(0, pageTiles.table.columns),
+      rows: (found.rows as Item[]).map((r) => r.cells),
+      total: found.total,
+      labels: found.labels,
+    };
+  }
+
   private read(url: URL): Response {
     const path = url.pathname;
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
     if (path === BOARD) return json(200, this.cards());
+    if (path === PUBLIC_PAGES) return json(200, this.inWords(this.pages.published()));
+    if (path === PAGE_DOMAINS) return json(200, this.pages.domains());
     if (FILE_USES.test(path)) return json(200, { conversations: 0, rows: 0, robots: 0, places: [] });
     const shown = this.options.shown ?? ((text: string) => text);
     if (path === TOPICS) {

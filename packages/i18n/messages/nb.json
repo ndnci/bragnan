@@ -427,7 +427,8 @@
       "home": "Hjemmeskjerm",
       "offered": "Funksjoner",
       "overview": "Oversikt",
-      "directory": "Firmakatalog"
+      "directory": "Firmakatalog",
+      "terminal": "Terminal"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -2263,7 +2264,12 @@
       "goal_under_way": "Denne samtalen har allerede et mål i gang.",
       "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
       "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
-      "cannot_move": "Denne e-posttjenesten har ingen trygg måte å flytte en e-post på. Ingenting ble flyttet."
+      "cannot_move": "Denne e-posttjenesten har ingen trygg måte å flytte en e-post på. Ingenting ble flyttet.",
+      "nothing": "Ingenting her kan vises til besøkende.",
+      "of_a_space": "Denne siden deles med et helt rom: den blir stående på listen til alle der.",
+      "with_password": "En side med passord kan ikke listes av søkemotorer.",
+      "domain_taken": "En annen side ligger allerede på dette domenet.",
+      "for_pages": "Dette domenet er reservert for en side: stopp det først."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -4891,6 +4897,9 @@
       },
       "call": {
         "over": "Samtale avsluttet"
+      },
+      "page": {
+        "shared": "En side delt med deg"
       }
     },
     "allRead": "Du har lest alt.",
@@ -11305,6 +11314,7 @@
       "title": "Valgfrie deler",
       "onPlatform": "{platform} kjører disse tjenestene. Å slå en av eller på distribuerer Bragnan på nytt der.",
       "machine": "Denne serveren har {memory} minne, {free} ledig nå, og {disk} ledig på disken.",
+      "engine": "Bragnan kjører {engine, select, none {uten containere, som tjenester på denne maskinen} podman {i containere, med Podman} other {i containere, med Docker}}.",
       "needs": "Bruker opptil {need} minne.",
       "memory": "Den bruker opptil {need} minne; {free} er ledig nå.",
       "short": "Det er mer enn det som er ledig: serveren kan bli treg, eller stoppe andre tjenester.",
@@ -12470,6 +12480,9 @@
       "admin_domains_verify": "Verifiserte et domene",
       "admin_domains_mail": "Valgte et domene for e-post",
       "admin_domains_main": "Endret hoveddomenet",
+      "admin_domains_pages": "Endret om et domene beholdes for sider",
+      "admin_terminal_open": "Åpnet en terminal på serveren",
+      "admin_terminal_close": "Lukket en terminal på serveren",
       "admin_domains_settled": "Markerte byttet av hoveddomene som fullført",
       "admin_domains_platform": "Serverte et domene på vertsplattformen",
       "admin_domains_remove": "Fjernet et domene",
@@ -13015,6 +13028,14 @@
         "confirm": "Alt er endret",
         "done": "Notert. Det gamle domenet fungerer fortsatt."
       }
+    },
+    "forPages": {
+      "badge": "For en side",
+      "free": "Reservert for en side: noen i denne Bragnan kan legge en der. Inntil da sender det besøkende til hoveddomenet.",
+      "there": "Noen i denne Bragnan har lagt en side der: besøkende på dette domenet ser den.",
+      "keep": "Reserver for en side",
+      "stop": "Slutt å reservere for en side",
+      "off": "Sider på nettet er slått av i Administrasjon, Funksjoner."
     }
   },
   "github": {
@@ -13820,7 +13841,7 @@
       "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
-      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, og legger til, endrer eller fjerner widgetene når du ber om det. Et notat eller et festet svar den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
+      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Et notat eller et festet svar som den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
       "find_things": "Lim inn adressen til noe i Bragnan, eller oppgi navnet: et hvelv-element, en fil, en oppgave, en tabell, en side, en automatisering, en ferdighet, en app. Bragnan leser hva slags ting det er, navnet, noen fakta som status eller størrelse, og hva som bruker det. Den leser aldri passordet eller nøkkelen til et hvelv-element, og den ser bare det du selv kan åpne. Den endrer ingenting.",
       "delete_things": "Sletter det du ber om, én ting eller flere samtidig: hvelv-elementer, automatiseringer, tabeller eller kolonnene deres, sider, personer, ferdigheter, pakker og apper, for godt. Filer og mapper går til papirkurven, der du kan legge dem tilbake. Du ser først navnet på hver ting og hva som bruker det, og du svarer hver gang; for et hvelv-element svarer ingen innstilling for deg. Hvis én av dem ikke kan slettes, slettes ingen. Det en app beholder, blir værende, i tilfelle du installerer den igjen. Et element som kommer fra passordbehandleren din, eller som noen har delt med deg, slettes aldri.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser."
@@ -15246,6 +15267,18 @@
         "value_on": "På: personer velger det for en forespørsel",
         "value_off": "Av: det kan ikke velges"
       },
+      "feature_public_pages": {
+        "name": "Å legge en side på nettet",
+        "about": "En side noen har satt opp får en adresse som hvem som helst kan åpne uten konto, bak et passord hvis eieren vil ha ett, og til den dagen eieren velger. Besøkende ser ordene, tabellene, bildene, klokkene og lenkene på den, aldri det personen har, som e-poster eller oppgaver. Det krever en rolle som kan dele via lenke. Å vise en side til personer i denne Bragnan trenger det ikke.",
+        "value_on": "På: personer hvis rolle tillater det kan legge sidene sine på nettet",
+        "value_off": "Av: ingen side legges på nettet, og adressene som allerede er gitt åpner ingenting"
+      },
+      "feature_server_terminal": {
+        "name": "Serverens terminal",
+        "about": "Administratorer åpner en terminal for denne serveren i Administrasjon, på en datamaskin eller telefon, for å reparere noe uten å forlate Bragnan. Noen tillater det én gang på selve serveren, deretter ber hver terminal om en kode fra autentiseringsappen deres. Bragnans assistent har aldri tilgang til den.",
+        "value_on": "På: administratorer av serveren kan åpne én",
+        "value_off": "Av: ingen kan åpne én"
+      },
       "feature_accept_all": {
         "name": "Godta alt",
         "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
@@ -15694,7 +15727,8 @@
       "not_offered": "Kodesandkassen på denne serveren tilbyr den ikke ennå.",
       "server": "Den som kjører denne serveren bestemmer det.",
       "role": "Rollen din lar deg ikke endre det.",
-      "in_use": "Noe bruker det nå, og vil slutte å virke. Fjern det på sin egen skjerm først, og slå deretter av dette."
+      "in_use": "Noe bruker det nå, og vil slutte å virke. Fjern det på sin egen skjerm først, og slå deretter av dette.",
+      "no_manager": "Det trenger manageren, som denne serveren ikke har ennå: Administrasjon, Server viser hvordan du legger den til."
     },
     "voice": {
       "name": "Tale på denne serveren",
@@ -16912,6 +16946,31 @@
       "title": "Fjerne «{name}» fra denne siden?",
       "what": "Et notat eller et festet svar slettes for godt. Det som kommer fra andre steder i Bragnan, blir værende der.",
       "do": "Fjern"
+    },
+    "pageShare": {
+      "title": "Slutte å dele denne siden med {name}?",
+      "what": "Den forsvinner fra listen deres med en gang. Du kan dele den med dem igjen senere.",
+      "do": "Slutt å dele"
+    },
+    "pageLeave": {
+      "title": "Ta «{name}» av listen din?",
+      "what": "Du ser ikke denne siden lenger. {owner} kan dele den med deg igjen.",
+      "do": "Ta av"
+    },
+    "publicPage": {
+      "title": "Ta «{name}» av nettet?",
+      "what": "Adressen slutter å virke for alle. Hvis du legger siden på nettet igjen, får den en annen adresse.",
+      "do": "Ta av nettet"
+    },
+    "domainPages": {
+      "title": "Ta siden av {name}?",
+      "what": "Siden blir stående på nettet på sin andre adresse, og dette domenet sender besøkende til hoveddomenet igjen. Lenker personer har fått til dette domenet åpner ikke siden lenger.",
+      "do": "Ta den av dette domenet"
+    },
+    "serverTerminal": {
+      "title": "Lukke terminalen?",
+      "what": "En kommando som fortsatt kjører i den, stoppes, og det som er på skjermen, blir ikke beholdt.",
+      "do": "Lukk"
     }
   },
   "brief": {
@@ -17208,7 +17267,9 @@
       "platform": "Ber plattformen som kjører Bragnan om å svare på denne adressen også, med sitt sertifikat.",
       "mail": "E-postadresser kan da slutte med dette domenet. Neste skjerm viser hva du må legge til for det.",
       "main": "Dette domenet blir adressen til denne Bragnan, den i lenkene og e-postene. Det som endres, vises først.",
-      "settled": "Legger bort denne listen når tjenestene og personene har den nye adressen. Den kommer tilbake av seg selv hvis noe fortsatt bruker den gamle."
+      "settled": "Legger bort denne listen når tjenestene og personene har den nye adressen. Den kommer tilbake av seg selv hvis noe fortsatt bruker den gamle.",
+      "pages": "Alle her som kan legge en side på nettet kan da velge dette domenet for en. Det åpner siden i stedet for å sende besøkende til hoveddomenet.",
+      "pagesStop": "Dette domenet sender besøkende til hoveddomenet igjen."
     },
     "storage": {
       "test": "Skriver, leser og sletter en liten fil der, for å se at alt fungerer.",
@@ -17323,10 +17384,21 @@
       "add": "Setter kalenderen din, en tabell, et notat, en app og mer på denne siden. Det den viser, blir på sitt eget sted.",
       "upload": "Bildet legges i filene dine og deretter på denne siden.",
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
-      "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den."
+      "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den.",
+      "share": "Viser denne siden til personer du velger, eller til hvem som helst på nettet. Ingenting endres før du bekrefter.",
+      "invite": "Åpner Personer, der du oppretter et delt rom og inviterer noen til det.",
+      "put": "Alle som har adressen ser widgetene som er listet her. Du kan ta siden av når som helst.",
+      "update": "Besøkende ser siden slik den er nå, på samme adresse.",
+      "keep": "Beholder disse valgene. Adressen forblir den samme."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
-    "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null."
+    "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
+    "serverTerminal": {
+      "again": "Spør serveren igjen om kommandoen ble kjørt der.",
+      "open": "Starter en økt på serveren, med alt eieren av Bragnan-mappen kan gjøre der. Alle administratorer av serveren blir varslet.",
+      "close": "Avslutter økten. En kommando som fortsatt kjører i den, blir stoppet.",
+      "ctrl": "Holdes bare for neste tast: denne, deretter C, stopper kommandoen som kjører."
+    }
   },
   "asGoal": {
     "title": "Mål",
@@ -17492,7 +17564,7 @@
       "last": "Siste kort"
     },
     "form": {
-      "edit": "Navn og farge",
+      "edit": "Navn og utseende",
       "name": "Navn",
       "icon": "Symbol",
       "iconUsual": "Det vanlige",
@@ -17619,6 +17691,14 @@
       "unknown": {
         "name": "Noe nyere",
         "about": "Dette viser Bragnan når appen din er oppdatert."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Prosessor, minne og disk på serveren, og hva som trenger tilsyn. For dem som driver denne Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Skriv kommandoer på serveren. For dem som driver denne Bragnan, med en kode hver gang."
       }
     },
     "tile": {
@@ -17677,7 +17757,8 @@
       "imageAbout": "De nyeste er listet opp. Søk for å finne et annet.",
       "imageChoose": "Velg et bilde",
       "imageNone": "Ingen bilder samsvarer.",
-      "imageUpload": "Last opp et bilde"
+      "imageUpload": "Last opp et bilde",
+      "someRows": "{shown} av {total} rader."
     },
     "agenda": {
       "none": "Ingen kalender er tilkoblet.",
@@ -17806,6 +17887,125 @@
       "doAbout": "Du ser den når du kommer til Bragnan. Hjemmeskjermen er fortsatt ett trykk unna.",
       "undo": "Åpne hjemmeskjermen først",
       "undoAbout": "Denne siden blir her sammen med de andre."
+    },
+    "emptySeen": "Ingenting her ennå.",
+    "share": {
+      "open": "Del",
+      "menu": "Del…",
+      "title": "Del «{name}»",
+      "where": "Med hvem",
+      "people": "Med personer",
+      "web": "På nettet",
+      "webAbout": "Alle som har adressen åpner denne siden, uten konto.",
+      "shared": "Delt",
+      "sharedAbout": "Personer eller rom du har valgt, ser også denne siden.",
+      "intro": "De finner denne siden ved siden av sine egne. En widget som «Oppgaver» eller «E-post» viser hver person det som er deres, aldri det som er ditt. En tabell, en app eller et bilde vises til dem som kan åpne det.",
+      "with": "Person eller rom",
+      "withWho": "Velg hvem",
+      "spaces": "Delte rom",
+      "persons": "Personer",
+      "whole": "Alle i dette rommet",
+      "right": "Hva de kan gjøre",
+      "rightOf": "Hva {name} kan gjøre",
+      "rights": {
+        "see": {
+          "name": "Se",
+          "about": "De ser på siden og bruker widgetene på den."
+        },
+        "change": {
+          "name": "Endre",
+          "about": "De legger også til, flytter og fjerner widgeter."
+        }
+      },
+      "needsWho": "Velg hvem først.",
+      "alone": "Ingen å dele den med ennå",
+      "aloneBody": "En side deles med personene i de delte rommene dine. Opprett et rom og inviter noen til det først.",
+      "invite": "Inviter noen",
+      "stop": "Slutt å dele med {name}",
+      "by": "Av {name}",
+      "seeing": "Delt av {name}. Du kan se den, men ikke endre den.",
+      "changing": "Delt av {name}. Du kan endre den.",
+      "leave": "Fjern fra listen min"
+    },
+    "public": {
+      "intro": "Siden får en adresse. Alle som har den, åpner siden uten en konto. Du kan fjerne den når som helst, her eller i Min Bragnan, Enheter.",
+      "off": "En administrator har slått av sider på nettet. Du kan bare fjerne denne.",
+      "seen": "Besøkende ser",
+      "kept": "Holdes utenfor",
+      "keptAbout": "Disse viser det som er ditt, eller handler i ditt navn: de forlater aldri kontoen din.",
+      "nothing": "Ingen widget på denne siden kan vises til besøkende. Legg til et notat, en tabell, et bilde eller snarveier først.",
+      "follows": "Følg endringene mine",
+      "followsHint": "Besøkende ser hver endring av siden kort tid etter at du gjør den. Når dette er av, ser de siden slik den er nå, til du viser dem den nye.",
+      "listed": "La søkemotorer liste den",
+      "listedHint": "Den kan da dukke opp i resultatene til Google og andre.",
+      "listedLocked": "En side med passord kan ikke listes.",
+      "ends": "Siste dag på nettet",
+      "endsHint": "Adressen åpner ingenting etter den. Uten en dag blir siden liggende til du fjerner den.",
+      "until": "til {day}",
+      "outdatedBody": "Du har endret siden siden da. Besøkende ser fortsatt den fra {day}.",
+      "update": "Vis den nye versjonen",
+      "noWeather": "Været kan ikke leses akkurat nå.",
+      "mine": "Mine sider på nettet",
+      "noEnd": "Uten en siste dag",
+      "domain": "Adresse",
+      "domainHint": "Med et eget domene åpnes siden der uten noe etter seg. En endring av domene kan ta et minutt.",
+      "ordinary": "På domenet til Bragnan",
+      "ordinaryHint": "En adresse som slutter med navnet på siden.",
+      "domainTaken": "Det ligger en annen side der.",
+      "domainLost": "Dette domenet fører ikke lenger til Bragnan. Inntil det gjør det, gi personer denne adressen.",
+      "domainNone": "For å gi en side et eget domene, holder en administrator av ett for sider under Administrasjon, Domener.",
+      "domainOpen": "Åpne Domener",
+      "behind": "Bildet bak siden"
+    },
+    "behind": {
+      "title": "Bilde bak siden",
+      "about": "En av filene dine, eller en ny. Den som ser siden, ser bildet, men får ikke filen.",
+      "ready": "Klar til bruk",
+      "readyAbout": "Gratis bilder som følger med Bragnan.",
+      "photos": {
+        "lisbon": "Lisboa",
+        "sea": "Hav",
+        "mountains": "Fjell",
+        "forest": "Skog",
+        "ferns": "Bregner",
+        "tulips": "Tulipaner",
+        "desert": "Ørken",
+        "balloon": "Luftballong",
+        "stars": "Stjerner",
+        "aurora": "Nordlys",
+        "city": "By om natten",
+        "lights": "Lys",
+        "facade": "Fargerik vegg",
+        "wood": "Tre",
+        "coffee": "Kaffe"
+      },
+      "own": "Et av dine",
+      "fit": "Hvordan det plasseres",
+      "fits": {
+        "fill": "Fyller",
+        "whole": "Hele",
+        "repeat": "Gjentatt"
+      },
+      "veil": "Hvor mye det falmer",
+      "veilAbout": "Jo mer det falmer, jo roligere blir siden.",
+      "veils": {
+        "light": "Litt",
+        "medium": "Middels",
+        "strong": "Mye"
+      },
+      "blurred": "Uskarp",
+      "off": "Ta bildet bort",
+      "gone": "Bildet på denne siden vises ikke lenger, fordi filen ble slettet. Hvis filen fortsatt er i papirkurven, legg den tilbake, eller velg et annet bilde.",
+      "another": "Velg et annet bilde"
+    },
+    "server": {
+      "notYours": "Bare dem som driver denne Bragnan, ser den.",
+      "good": "Alt som er kontrollert, fungerer.",
+      "care": "{count, plural, one {# ting å se på} other {# ting å se på}}"
+    },
+    "terminal": {
+      "off": "Terminalen er slått av i Administrasjon, Funksjoner.",
+      "notYours": "Bare dem som driver denne Bragnan, kan åpne en terminal."
     }
   },
   "signInProtection": {
@@ -17825,5 +18025,53 @@
     "openMembers": "Åpne medlemmer",
     "troubleKey": "{service} kjenner ikke den hemmelige nøkkelen lenger. Bragnans egen sjekk erstatter den i mellomtiden: oppgi en ny nøkkel ovenfor.",
     "troubleSilent": "{service} svarer ikke. Bragnans egen sjekk erstatter den til den er tilbake."
+  },
+  "serverTerminal": {
+    "title": "Serverens terminal",
+    "intro": "Kommandoer som skrives inn her, kjøres på selve serveren, utenfor Bragnan. Assistenten kan ikke åpne denne terminalen, skrive i den eller lese den.",
+    "off": "Terminalen er slått av. En administrator slår den på i Funksjoner.",
+    "no_manager": "Terminalen åpnes av manageren, som denne serveren ikke har. For å legge den til, kjør denne kommandoen på serveren:",
+    "silent": "Manageren svarer ikke, eller kommer fra en eldre versjon av Bragnan. Denne kommandoen på serveren viser hva som kjører:",
+    "rootless": "Container-motoren på denne serveren kjører uten administratorrettigheter, så den har ikke tilgang til selve serveren. En terminal kan ikke åpnes herfra.",
+    "allow": {
+      "title": "Tillat den én gang, på serveren",
+      "why": "En terminal kan gjøre hva som helst på serveren. Derfor kan ikke Bragnan tillate den av seg selv, selv om noen skulle ha overtatt en administratorkonto: det krever én kommando, skrevet inn på serveren av noen som allerede har tilgang til den.",
+      "run": "Koble til serveren slik du vanligvis gjør, og kjør denne kommandoen:",
+      "scan": "Den viser en QR-kode. Skann den med en autentiseringsapp (Google Authenticator, Aegis, 1Password…). Appen gir deg deretter en ny kode hvert 30. sekund.",
+      "again": "Jeg kjørte den",
+      "notYet": "Serveren har ikke tillatt det ennå."
+    },
+    "code": "Kode fra autentiseringsappen din",
+    "codeAbout": "Linjen for denne serveren i appen, ikke den du logger inn på Bragnan med.",
+    "wrong": "Denne koden er ikke riktig, eller er allerede brukt. Vent på den neste.",
+    "wait": "For mange feil koder. Du kan prøve igjen om {minutes, plural, one {# minutt} other {# minutter}}.",
+    "waitLater": "For mange feil koder. Prøv igjen senere.",
+    "tooMany": "{$terminalsAtOnce} terminaler er allerede åpne på denne serveren. Lukk én først.",
+    "open": "Åpne en terminal",
+    "rules": "Den lukkes av seg selv etter {$terminalIdleMinutes} minutter uten skriving, {$terminalUnseenSeconds} sekunder etter at du forlater denne skjermen, og etter maksimalt {$terminalLongestHours} timer. Alle administratorer av serveren får beskjed om at den ble åpnet, og revisjonsloggen lagrer når og av hvem, aldri hva som ble skrevet.",
+    "screen": "Serverens terminal",
+    "close": "Lukk",
+    "larger": "Større",
+    "smaller": "Mindre",
+    "notSent": "Det du nettopp skrev, nådde ikke serveren. Se på skjermen før du skriver det igjen.",
+    "keys": {
+      "label": "Taster en telefon ikke har",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Opp",
+      "down": "Ned",
+      "left": "Venstre",
+      "right": "Høyre"
+    },
+    "ended": {
+      "left": "Økten på serveren er over.",
+      "closed": "Terminalen ble lukket.",
+      "idle": "Terminalen lukket seg av seg selv: ingenting ble skrevet på {$terminalIdleMinutes} minutter.",
+      "unseen": "Terminalen lukket seg av seg selv: ingen så på den lenger.",
+      "too_long": "Terminalen lukket seg av seg selv: den var åpen i {$terminalLongestHours} timer.",
+      "stopped": "Manageren for denne serveren ble stoppet eller oppdatert, og lukket terminalen."
+    },
+    "again": "Åpne en ny terminal"
   }
 }

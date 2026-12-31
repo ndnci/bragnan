@@ -49,6 +49,46 @@
   }
 }
 
+/* The photos that come with Bragnan. */
+.page-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.page-photos label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  cursor: pointer;
+}
+.page-photos img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.page-photos label:hover img {
+  filter: brightness(1.06);
+}
+.page-photos input:checked + img {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.page-photos input:focus-visible + img {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.page-photos input:checked ~ span {
+  color: var(--text);
+}
+
 /* A page in small. */
 .page-miniature {
   position: relative;
@@ -57,9 +97,12 @@
   background:
     radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
     var(--bg);
-  background-origin: border-box;
-  border: 6px solid transparent;
   container-type: inline-size;
+}
+.page-miniature-tiles {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
 }
 .page-miniature-tile {
   position: absolute;
@@ -106,7 +149,7 @@
 }
 
 /* Too small to be read: the marks are enough. */
-@container (max-width: 210px) {
+@container (max-width: 222px) {
   .page-miniature-name > span,
   .page-miniature-words {
     display: none;
@@ -114,6 +157,59 @@
   .page-miniature-tile > div {
     padding: 4px;
   }
+}
+
+/* The picture behind a page (ADR-0266): it stays where it is while the page moves, under a veil of the colour of the theme. */
+.page-behind {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+.page-behind::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--behind) center / cover no-repeat;
+}
+.page-behind[data-fit="whole"]::before {
+  background-size: contain;
+}
+.page-behind[data-fit="repeat"]::before {
+  background: var(--behind) center top / 340px auto repeat;
+}
+.page-behind[data-blurred]::before {
+  /* Its edges are blurred outside of the screen. */
+  inset: -40px;
+  filter: blur(16px);
+}
+.page-behind::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: var(--veil, 0.45);
+}
+/* What is said around the widgets has a surface of its own over a picture, whatever the picture. */
+[data-behind] .page-over {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  padding: 8px 12px;
+  backdrop-filter: blur(10px);
+}
+.page-miniature .page-behind {
+  position: absolute;
+  z-index: 0;
+}
+.page-miniature .page-behind[data-fit="repeat"]::before {
+  background-size: 60px auto;
+}
+.page-miniature .page-behind[data-blurred]::before {
+  inset: -10px;
+  filter: blur(4px);
 }
 
 /* One page. */
