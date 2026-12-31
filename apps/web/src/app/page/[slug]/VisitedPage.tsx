@@ -12,7 +12,7 @@ import { Outside } from "@/components/answer/outside";
 import { Brand } from "@/components/BrandMark";
 import { GuestLanguage } from "@/components/LanguageSelect";
 import { Markdown } from "@/components/Markdown";
-import { Behind } from "@/components/pages/Behind";
+import { Behind, readyUrl } from "@/components/pages/Behind";
 import { iconOf, PageMark, useTone } from "@/components/pages/meta";
 import { heightOf, narrow, placed, useArea } from "@/components/pages/place";
 import { CountdownTile, LinksTile, TilePicture, TimerTile, Weather } from "@/components/pages/small";

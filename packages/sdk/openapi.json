@@ -66604,6 +66604,13 @@
             "type": "string",
             "format": "uuid"
           },
+          "ready": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of those that come with Bragnan, served by the web app at `/backgrounds/{ready}.webp`."
+          },
           "veil": {
             "type": "string",
             "description": "How much it is covered so that the words on it are read: `light`, `medium` or `strong`."
@@ -66626,13 +66633,20 @@
               "null"
             ],
             "format": "uuid",
-            "description": "A picture of Files, in PNG, JPEG or WebP. Without it, the one the page has."
+            "description": "A picture of Files, in PNG, JPEG or WebP. Without it nor `ready`, the one the page has."
           },
           "fit": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "ready": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "One of those that come with Bragnan, instead of a file."
           },
           "veil": {
             "type": [
@@ -81488,7 +81502,7 @@
               "string",
               "null"
             ],
-            "description": "Where the picture behind the page is, for five minutes."
+            "description": "Where the picture behind the page is, for five minutes; none for one that comes with Bragnan."
           },
           "copied_at": {
             "type": "string",

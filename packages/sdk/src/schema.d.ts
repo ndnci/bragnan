@@ -21047,6 +21047,8 @@ export interface components {
             gone?: boolean;
             /** Format: uuid */
             id: string;
+            /** @description One of those that come with Bragnan, served by the web app at `/backgrounds/{ready}.webp`. */
+            ready?: string | null;
             /** @description How much it is covered so that the words on it are read: `light`, `medium` or `strong`. */
             veil: string;
         };
@@ -21055,10 +21057,12 @@ export interface components {
             blurred?: boolean | null;
             /**
              * Format: uuid
-             * @description A picture of Files, in PNG, JPEG or WebP. Without it, the one the page has.
+             * @description A picture of Files, in PNG, JPEG or WebP. Without it nor `ready`, the one the page has.
              */
             file_id?: string | null;
             fit?: string | null;
+            /** @description One of those that come with Bragnan, instead of a file. */
+            ready?: string | null;
             veil?: string | null;
         };
         PagePlacesRequest: {
@@ -26132,7 +26136,7 @@ export interface components {
             versions: components["schemas"]["PublishedVersion"][];
         };
         VisitedPage: {
-            /** @description Where the picture behind the page is, for five minutes. */
+            /** @description Where the picture behind the page is, for five minutes; none for one that comes with Bragnan. */
             behind?: string | null;
             /** Format: date-time */
             copied_at: string;
