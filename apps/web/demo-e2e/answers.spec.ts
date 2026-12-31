@@ -297,7 +297,8 @@ test("a map shows its streets once asked for, and nothing is asked of their serv
   const streets = card(page).frameLocator("iframe");
   await expect(streets.getByRole("button", { name: "Cathedral" })).toBeVisible();
   // The demo opens in the dark, and so do its streets.
-  expect(asked).toEqual(["/styles/dark"]);
+  expect(asked).toEqual(["/styles/fiord"]);
+  await expect(card(page).locator("iframe")).toBeInViewport({ ratio: 0.9 });
   // The list and the map follow each other.
   await streets.getByRole("button", { name: "Cathedral" }).click();
   await expect(card(page).locator("li[data-chosen]")).toContainText("Cathedral");

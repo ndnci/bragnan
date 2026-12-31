@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apart, placeLinks, straight, wayLinks, type MapLink } from "./map";
+import { apart, framed, namesOf, placeLinks, straight, wayLinks, type MapLink } from "./map";
 
 const castle = {
   lat: 38.71165,
@@ -52,4 +52,18 @@ it("a distance is the one of the earth, leg after leg", () => {
   expect(apart({ lat: 38.7223, lng: -9.1393 }, { lat: 41.1496, lng: -8.611 })).toBeCloseTo(273.7, 0);
   expect(straight([castle, cathedral, castle])).toBeCloseTo(2 * apart(castle, cathedral), 6);
   expect(straight([castle])).toBe(0);
+});
+
+describe("the names on the drawing", () => {
+  const box = framed([castle, cathedral, square], [], null);
+  const texts = (unit: number) => namesOf([castle, cathedral, square], box, unit).map((n) => n?.text ?? null);
+  it("become one with how many more, when they would cover each other", () => {
+    expect(texts(0.2)).toEqual([`${castle.label} +2`, null, null]);
+    expect(texts(0.0001)).toEqual([castle.label, cathedral.label, square.label]);
+  });
+  it("are written before their place at the end of the map", () => {
+    const far = { lat: 38.7, lng: 60, label: "Far" };
+    const names = namesOf([castle, far], framed([castle, far], [], null), 0.2);
+    expect(names.map((n) => n?.before)).toEqual([false, true]);
+  });
 });

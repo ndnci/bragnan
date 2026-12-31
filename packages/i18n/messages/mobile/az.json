@@ -168,6 +168,7 @@
       "drawingAbout": "Bragnan tərəfindən çəkilmiş xəritəni yenidən göstərir, bunun üçün kənardakı heç kimə sorğu edilmir. Bu cihaz onu yadda saxlayır.",
       "way": "{by, select, walk {Piyada} bike {Velosipedlə} car {Avtomobillə} other {İctimai nəqliyyatla}}: {stops, plural, one {# dayanacaq} other {# dayanacaq}}, düz xətt üzrə {km} km",
       "wayIn": "{app} tətbiqində yol",
+      "wayInAbout": "{app} tətbiqini başqa tabda açır, bütün dayanacaqları bu sıra ilə. Sonra onları görür.",
       "openIn": "Aç…",
       "page": "Onun səhifəsi",
       "closer": "Yaxınlaşdır",

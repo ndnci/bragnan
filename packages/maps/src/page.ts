@@ -23,7 +23,7 @@ interface Phone {
 }
 const here = window as Window & Phone;
 const base = document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : location.href;
-setWorkerUrl(new URL("worker.mjs", base).href);
+setWorkerUrl(new URL("worker.js", base).href);
 
 function say(news: News) {
   if (here.ReactNativeWebView) here.ReactNativeWebView.postMessage(JSON.stringify(news));
@@ -78,7 +78,8 @@ function show({ points: spots, way, dark, language, words }: Streets) {
     locale: words,
   });
   map = made;
-  made.setStyle(`${STREETS.origin}/styles/${dark ? "dark" : "liberty"}`, {
+  // Theirs named "dark" has names nobody can read.
+  made.setStyle(`${STREETS.origin}/styles/${dark ? "fiord" : "liberty"}`, {
     transformStyle: (_, style) => ({
       ...style,
       layers: style.layers.map((layer) =>

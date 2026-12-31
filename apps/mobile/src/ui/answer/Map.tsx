@@ -9,6 +9,7 @@ import {
   CREDIT,
   framed,
   MAPS,
+  namesOf,
   placeLinks,
   project,
   shades,
@@ -330,6 +331,7 @@ function World({
   const [wide, onLayout] = useWidth();
   const [x, y, width, height] = useMemo(() => framed(points, countries, world), [points, countries]);
   const unit = width / (wide || 340);
+  const labels = namesOf(points, [x, y, width, height], unit);
   const shade = shades(countries);
   const nameOf = useMemo(() => regionNames(locale), [locale]);
   const said = countries.map((c) =>
@@ -370,8 +372,8 @@ function World({
             )}
             {points.map((p, i) => {
               const [cx, cy] = project(p.lat, p.lng);
-              // Near the end of the map, the name goes on the other side of its place.
-              const before = cx > x + width * 0.7;
+              const label = labels[i];
+              const before = !!label?.before;
               const name = {
                 x: cx + (before ? -8 : 8) * unit,
                 y: cy - 6 * unit,
@@ -384,13 +386,13 @@ function World({
                 <G key={i}>
                   <Circle cx={cx} cy={cy} r={10 * unit} fill={theme.accent} opacity={0.25} />
                   <Circle cx={cx} cy={cy} r={4.5 * unit} fill={theme.accent} />
-                  {points.length <= 12 && (
+                  {points.length <= 12 && label && (
                     <>
                       {/* A little of the background around the letters, under them. */}
                       <Ink {...name} stroke={theme.bg} strokeWidth={3 * unit} strokeLinejoin="round">
-                        {p.label}
+                        {label.text}
                       </Ink>
-                      <Ink {...name}>{p.label}</Ink>
+                      <Ink {...name}>{label.text}</Ink>
                     </>
                   )}
                 </G>

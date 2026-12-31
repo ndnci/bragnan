@@ -7,6 +7,7 @@ import {
   CREDIT,
   framed,
   MAPS,
+  namesOf,
   placeLinks,
   project,
   shades,
@@ -28,7 +29,7 @@ import {
   type Icon,
 } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useMe } from "@/lib/api";
 import { useStreets } from "@/lib/streets";
 import { Explained } from "../../Explain";
@@ -64,17 +65,22 @@ function Drawn({
   const streets = offered && points.length > 0 && countries.length === 0;
   const open = streets && wanted && !failed;
   const numbered = points.length > 1 && (open || !!way);
+  // The streets are taller than the drawing, and what is pressed is under them: they come in sight.
+  const streetsAt = useRef<HTMLDivElement>(null);
+  const see = () => requestAnimationFrame(() => streetsAt.current?.scrollIntoView({ block: "nearest" }));
   return (
     <Frame title={title}>
       {open ? (
-        <StreetPage
-          title={title ?? t("map")}
-          points={points}
-          way={!!way}
-          chosen={chosen}
-          onChoose={setChosen}
-          onFail={() => setFailed(true)}
-        />
+        <div ref={streetsAt}>
+          <StreetPage
+            title={title ?? t("map")}
+            points={points}
+            way={!!way}
+            chosen={chosen}
+            onChoose={setChosen}
+            onFail={() => setFailed(true)}
+          />
+        </div>
       ) : (
         <World title={title} points={points} countries={countries} way={!!way} measure={measure} />
       )}
@@ -95,13 +101,16 @@ function Drawn({
                 onClick={() => {
                   setFailed(false);
                   want(true);
+                  see();
                 }}
               >
                 {tm("streets")}
               </Button>
             </Explained>
           )}
-          {!open && !failed && <span className="min-w-0 flex-1 text-xs text-muted">{tm("before")}</span>}
+          {!open && !failed && (
+            <span className="min-w-0 flex-1 basis-56 text-xs text-muted">{tm("before")}</span>
+          )}
         </div>
       )}
       {failed && (
@@ -118,7 +127,14 @@ function Drawn({
               place={p}
               number={numbered ? i + 1 : undefined}
               chosen={open && chosen === i}
-              onChoose={open ? () => setChosen(i) : undefined}
+              onChoose={
+                open
+                  ? () => {
+                      setChosen(i);
+                      see();
+                    }
+                  : undefined
+              }
             />
           ))}
         </ul>
@@ -302,6 +318,7 @@ function World({
   // Dots and names keep their size on the screen, whatever the part of the world and the width.
   const { ref, width: wide } = useElementSize<HTMLDivElement>();
   const unit = width / (wide || 640);
+  const labels = namesOf(points, [x, y, width, height], unit);
 
   const shade = shades(countries);
   const said = new Map(
@@ -372,14 +389,16 @@ function World({
               <g className="view-point">
                 <circle cx={p.at[0]} cy={p.at[1]} r={11 * unit} />
                 <circle cx={p.at[0]} cy={p.at[1]} r={5 * unit} />
-                {placed.length <= 12 && (
+                {placed.length <= 12 && labels[i] && (
                   <text
-                    x={p.at[0] + 9 * unit}
+                    x={p.at[0] + (labels[i].before ? -9 : 9) * unit}
                     y={p.at[1] - 7 * unit}
+                    textAnchor={labels[i].before ? "end" : "start"}
+                    direction="ltr"
                     fontSize={12 * unit}
                     strokeWidth={3 * unit}
                   >
-                    {p.label}
+                    {labels[i].text}
                   </text>
                 )}
               </g>

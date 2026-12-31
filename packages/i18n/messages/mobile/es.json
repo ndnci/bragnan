@@ -168,6 +168,7 @@
       "drawingAbout": "Muestra de nuevo el mapa dibujado por Bragnan, por el que no se pregunta a nadie de fuera. Este dispositivo lo recuerda.",
       "way": "{by, select, walk {A pie} bike {En bicicleta} car {En coche} other {En transporte público}}: {stops, plural, one {# parada} other {# paradas}}, {km} km en línea recta",
       "wayIn": "Cómo llegar en {app}",
+      "wayInAbout": "Abre {app} en otra pestaña, con todas las paradas en este orden. Luego las ve.",
       "openIn": "Abrir en…",
       "page": "Su página",
       "closer": "Acercar",

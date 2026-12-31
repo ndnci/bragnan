@@ -168,6 +168,7 @@
       "drawingAbout": "Bragnan이 그린 지도를 다시 보여줍니다. 이 지도는 외부에 아무것도 요청하지 않습니다. 이 기기는 이 선택을 기억합니다.",
       "way": "{by, select, walk {도보} bike {자전거} car {자동차} other {대중교통}}: {stops, plural, one {#곳} other {#곳}}, 직선 거리 {km} km",
       "wayIn": "{app}에서 길 찾기",
+      "wayInAbout": "다른 탭에서 {app}을(를) 열고, 이 순서대로 모든 정류장을 표시합니다. 그런 다음 그 정류장들을 봅니다.",
       "openIn": "다음에서 열기…",
       "page": "해당 페이지",
       "closer": "확대",

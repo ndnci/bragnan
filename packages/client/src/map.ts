@@ -80,6 +80,38 @@ export function framed(
   ];
 }
 
+/** A name on the map, and whether it is written before its place: near the end of the map, there is no room after it. */
+export interface Name {
+  text: string;
+  before: boolean;
+}
+
+/**
+ * The name to write beside each place, or nothing when it would cover the one of a place already named: that one then says
+ * how many more are there. `unit` is a pixel of the screen, in the units of the map; `box` is the part that is shown.
+ */
+export function namesOf(
+  places: readonly { lat: number; lng: number; label: string }[],
+  [left, , width]: readonly [number, number, number, number],
+  unit: number,
+): (Name | null)[] {
+  const named: { from: number; to: number; y: number; i: number; before: boolean; more: number }[] = [];
+  places.forEach(({ lat, lng, label }, i) => {
+    const [x, y] = project(lat, lng);
+    const before = x > left + width * 0.7;
+    // As wide as its letters, with room for the number, and one line high.
+    const wide = (label.length * 7 + 30) * unit;
+    const [from, to] = before ? [x - wide, x] : [x, x + wide];
+    const over = named.find((n) => from < n.to && n.from < to && Math.abs(y - n.y) < 17 * unit);
+    if (over) over.more += 1;
+    else named.push({ from, to, y, i, before, more: 0 });
+  });
+  return places.map(({ label }, i) => {
+    const mine = named.find((n) => n.i === i);
+    return mine ? { text: mine.more ? `${label} +${mine.more}` : label, before: mine.before } : null;
+  });
+}
+
 /** How strong the shade of a country is, from 0 to 1. */
 export function shades(countries: readonly { value?: number }[]): (value?: number) => number {
   const values = countries.flatMap((c) => (c.value === undefined ? [] : [c.value]));

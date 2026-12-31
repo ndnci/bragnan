@@ -2956,6 +2956,7 @@
       "drawingAbout": "Toont opnieuw de kaart die door Bragnan is getekend, waarvoor niemand buiten wordt gevraagd. Dit apparaat onthoudt het.",
       "way": "{by, select, walk {Te voet} bike {Met de fiets} car {Met de auto} other {Met het openbaar vervoer}}: {stops, plural, one {# stop} other {# stops}}, {km} km in rechte lijn",
       "wayIn": "Route in {app}",
+      "wayInAbout": "Opent {app} in een ander tabblad, met alle stops in deze volgorde. Vervolgens ziet die ze.",
       "openIn": "Openen in…",
       "page": "De pagina ervan",
       "closer": "Inzoomen",
@@ -4854,9 +4855,9 @@
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
         "domain_failing": "Probleem met een domein",
+        "domain_former": "Oud adres nog in gebruik",
         "setting_request": "Instelling gevraagd",
-        "setting_settled": "Jouw verzoek voor een instelling",
-        "domain_former": "Oud adres nog in gebruik"
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",

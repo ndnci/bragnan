@@ -2956,6 +2956,7 @@
       "drawingAbout": "Bragnanが描いた地図を再び表示します。外部には何も問い合わせません。このデバイスはそれを記憶します。",
       "way": "{by, select, walk {徒歩} bike {自転車} car {車} other {公共交通機関}}：{stops, plural, one {#か所} other {#か所}}、直線距離{km} km",
       "wayIn": "{app}での経路",
+      "wayInAbout": "別のタブで{app}を開き、すべての停留所をこの順序で表示します。その後、それらを確認します。",
       "openIn": "開く…",
       "page": "そのページ",
       "closer": "拡大",
@@ -4854,9 +4855,9 @@
         "feature_request": "リクエストされた機能",
         "feature_settled": "あなたの機能リクエスト",
         "domain_failing": "ドメインの問題",
+        "domain_former": "まだ使われている古いアドレス",
         "setting_request": "設定の要求",
-        "setting_settled": "設定の解決",
-        "domain_former": "まだ使われている古いアドレス"
+        "setting_settled": "設定の解決"
       },
       "apps": {
         "request": "リクエストされたアプリまたはスキル",

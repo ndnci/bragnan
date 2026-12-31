@@ -2956,6 +2956,7 @@
       "drawingAbout": "Bragnan tarafından çizilen haritayı yeniden gösterir; bunun için dışarıdan kimseye sorulmaz. Bu cihaz bunu hatırlar.",
       "way": "{by, select, walk {Yürüyerek} bike {Bisikletle} car {Arabayla} other {Toplu taşımayla}}: {stops, plural, one {# durak} other {# durak}}, kuş uçuşu {km} km",
       "wayIn": "{app} içinde yol tarifi",
+      "wayInAbout": "{app} uygulamasını başka bir sekmede, tüm durakları bu sırayla olacak şekilde açar. Ardından bunları görür.",
       "openIn": "Şurada aç…",
       "page": "Sayfası",
       "closer": "Yakınlaştır",
@@ -4854,9 +4855,9 @@
         "feature_request": "Özellik talebi",
         "feature_settled": "Özellik talebiniz",
         "domain_failing": "Alan adı sorunu",
+        "domain_former": "Eski adres hâlâ kullanılıyor",
         "setting_request": "Ayar istendi",
-        "setting_settled": "Ayar talebiniz",
-        "domain_former": "Eski adres hâlâ kullanılıyor"
+        "setting_settled": "Ayar talebiniz"
       },
       "apps": {
         "request": "Uygulama veya beceri talebi",

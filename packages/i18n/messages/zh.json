@@ -2956,6 +2956,7 @@
       "drawingAbout": "再次显示由 Bragnan 绘制的地图，无需向外部请求任何内容。此设备会记住它。",
       "way": "{by, select, walk {步行} bike {骑自行车} car {驾车} other {乘坐公共交通}}：{stops, plural, one {# 站} other {# 站}}，直线距离 {km} 公里",
       "wayIn": "在 {app} 中查看路线",
+      "wayInAbout": "在另一个标签页中打开 {app}，并按此顺序包含所有站点。随后它便会看到这些站点。",
       "openIn": "在…中打开",
       "page": "其页面",
       "closer": "放大",
@@ -4854,9 +4855,9 @@
         "feature_request": "功能请求",
         "feature_settled": "您的功能请求",
         "domain_failing": "域名问题",
+        "domain_former": "仍在使用的旧地址",
         "setting_request": "请求的设置",
-        "setting_settled": "您对设置的请求",
-        "domain_former": "仍在使用的旧地址"
+        "setting_settled": "您对设置的请求"
       },
       "apps": {
         "request": "请求的应用或技能",

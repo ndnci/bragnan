@@ -2956,6 +2956,7 @@
       "drawingAbout": "Bragnan tərəfindən çəkilmiş xəritəni yenidən göstərir, bunun üçün kənardakı heç kimə sorğu edilmir. Bu cihaz onu yadda saxlayır.",
       "way": "{by, select, walk {Piyada} bike {Velosipedlə} car {Avtomobillə} other {İctimai nəqliyyatla}}: {stops, plural, one {# dayanacaq} other {# dayanacaq}}, düz xətt üzrə {km} km",
       "wayIn": "{app} tətbiqində yol",
+      "wayInAbout": "{app} tətbiqini başqa tabda açır, bütün dayanacaqları bu sıra ilə. Sonra onları görür.",
       "openIn": "Aç…",
       "page": "Onun səhifəsi",
       "closer": "Yaxınlaşdır",
@@ -4854,9 +4855,9 @@
         "feature_request": "İstənilən xüsusiyyət",
         "feature_settled": "Xüsusiyyət üçün sorğunuz",
         "domain_failing": "Domenlə bağlı problem",
+        "domain_former": "Köhnə ünvan hələ də istifadə olunur",
         "setting_request": "Parametr sorğusu",
-        "setting_settled": "Parametr üçün sorğunuz",
-        "domain_former": "Köhnə ünvan hələ də istifadə olunur"
+        "setting_settled": "Parametr üçün sorğunuz"
       },
       "apps": {
         "request": "İstənilən tətbiq və ya bacarıq",

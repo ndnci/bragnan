@@ -2956,6 +2956,7 @@
       "drawingAbout": "Mostra di nuovo la mappa disegnata da Bragnan, per la quale non viene chiesto nulla a nessuno all'esterno. Questo dispositivo ricorda la scelta.",
       "way": "{by, select, walk {A piedi} bike {In bicicletta} car {In auto} other {Con i mezzi pubblici}}: {stops, plural, one {# tappa} other {# tappe}}, {km} km in linea d'aria",
       "wayIn": "Percorso in {app}",
+      "wayInAbout": "Apre {app} in un'altra scheda, con tutte le fermate in questo ordine. Poi le vede.",
       "openIn": "Apri in…",
       "page": "La sua pagina",
       "closer": "Ingrandisci",
@@ -4854,9 +4855,9 @@
         "feature_request": "Funzionalità richiesta",
         "feature_settled": "La tua richiesta di funzionalità",
         "domain_failing": "Problema con un dominio",
+        "domain_former": "Vecchio indirizzo ancora in uso",
         "setting_request": "Richiesta di impostazione",
-        "setting_settled": "La tua richiesta per un'impostazione",
-        "domain_former": "Vecchio indirizzo ancora in uso"
+        "setting_settled": "La tua richiesta per un'impostazione"
       },
       "apps": {
         "request": "App o skill richiesta",

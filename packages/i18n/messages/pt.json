@@ -2956,6 +2956,7 @@
       "drawingAbout": "Mostra novamente o mapa desenhado pelo Bragnan, para o qual ninguém de fora é consultado. Este dispositivo lembra-se da escolha.",
       "way": "{by, select, walk {A pé} bike {De bicicleta} car {De carro} other {De transportes públicos}}: {stops, plural, one {# paragem} other {# paragens}}, {km} km em linha reta",
       "wayIn": "Percurso em {app}",
+      "wayInAbout": "Abre o {app} noutro separador, com todas as paragens nesta ordem. De seguida, vê-as.",
       "openIn": "Abrir em…",
       "page": "A sua página",
       "closer": "Ampliar",
@@ -4854,9 +4855,9 @@
         "feature_request": "Funcionalidade pedida",
         "feature_settled": "O seu pedido de funcionalidade",
         "domain_failing": "Problema com um domínio",
+        "domain_former": "Endereço antigo ainda usado",
         "setting_request": "Configuração solicitada",
-        "setting_settled": "O seu pedido de configuração",
-        "domain_former": "Endereço antigo ainda usado"
+        "setting_settled": "O seu pedido de configuração"
       },
       "apps": {
         "request": "Aplicação ou competência pedida",

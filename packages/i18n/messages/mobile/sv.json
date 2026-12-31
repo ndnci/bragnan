@@ -168,6 +168,7 @@
       "drawingAbout": "Visar igen kartan som Bragnan har ritat, för vilken ingen utanför tillfrågas. Den här enheten kommer ihåg den.",
       "way": "{by, select, walk {Till fots} bike {Med cykel} car {Med bil} other {Med kollektivtrafik}}: {stops, plural, one {# stopp} other {# stopp}}, {km} km i rak linje",
       "wayIn": "Vägen i {app}",
+      "wayInAbout": "Öppnar {app} i en annan flik, med alla stopp i den här ordningen. Sedan ser den dem.",
       "openIn": "Öppna i…",
       "page": "Dess sida",
       "closer": "Zooma in",

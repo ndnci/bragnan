@@ -24,7 +24,8 @@ await build({
   // What MapLibre itself runs on.
   target: ["chrome105", "safari16", "firefox114"],
 });
-copyFileSync(join(library, "dist/maplibre-gl-worker.mjs"), join(out, "worker.mjs"));
+// Named .js: not every server knows .mjs as a script, and a browser refuses a worker that is not one.
+copyFileSync(join(library, "dist/maplibre-gl-worker.mjs"), join(out, "worker.js"));
 copyFileSync(join(library, "LICENSE.txt"), join(out, "LICENSE.txt"));
 writeFileSync(
   join(root, "streets.html"),

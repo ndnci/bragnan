@@ -2956,6 +2956,7 @@
       "drawingAbout": "Viser kartet tegnet av Bragnan igjen, som ingen utenfra blir spurt om. Denne enheten husker det.",
       "way": "{by, select, walk {Til fots} bike {Med sykkel} car {Med bil} other {Med kollektivtransport}}: {stops, plural, one {# stopp} other {# stopp}}, {km} km i rett linje",
       "wayIn": "Veien i {app}",
+      "wayInAbout": "Åpner {app} i en ny fane, med alle stoppene i denne rekkefølgen. Deretter ser den dem.",
       "openIn": "Åpne i…",
       "page": "Siden til stedet",
       "closer": "Zoom inn",
@@ -4854,9 +4855,9 @@
         "feature_request": "Funksjon etterspurt",
         "feature_settled": "Din forespørsel om en funksjon",
         "domain_failing": "Problem med et domene",
+        "domain_former": "Gammel adresse brukes fortsatt",
         "setting_request": "Innstilling forespurt",
-        "setting_settled": "Din forespørsel om en innstilling",
-        "domain_former": "Gammel adresse brukes fortsatt"
+        "setting_settled": "Din forespørsel om en innstilling"
       },
       "apps": {
         "request": "App eller ferdighet etterspurt",
