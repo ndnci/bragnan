@@ -2247,7 +2247,8 @@
       "authorize_url": "Voer het adres van de inlogpagina in (https://).",
       "goal_under_way": "Voor dit gesprek loopt al een doel.",
       "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
-      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
+      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op.",
+      "cannot_move": "Deze e-maildienst heeft geen veilige manier om een e-mail te verplaatsen. Er is niets verplaatst."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -13320,6 +13321,7 @@
       "mail_read": "Lees een e-mail",
       "mail_search": "Zoek e-mail",
       "mail_send": "Verstuur een e-mail",
+      "mail_tidy": "E-mails sorteren",
       "read_file": "Lees een bestand in Bestanden",
       "linked_files": "De notities bekijken die aan een bestand zijn gekoppeld",
       "read_comments": "De opmerkingen bij een bestand lezen",
@@ -13504,6 +13506,7 @@
       "mail_read": "Leest een e-mail, zonder deze als gelezen te markeren.",
       "mail_search": "Zoekt e-mails in je mailbox, op afzender, woorden of datum.",
       "mail_send": "Verzendt een e-mail vanaf je account, nadat je deze goedkeurt.",
+      "mail_tidy": "Archiveert e-mails, plaatst ze in de prullenbak of in een andere map, of markeert ze als gelezen, nadat je hebt gezien welke e-mails het betreft.",
       "read_file": "Leest de tekst van een van je bestanden.",
       "linked_files": "Vindt de notities die een notitie noemt, en de notities die deze notitie noemen.",
       "read_comments": "Leest wat mensen naast een bestand hebben geschreven.",
@@ -13688,6 +13691,7 @@
       "mail_read": "Leest één e-mail uit jouw mailbox: afzender, ontvangers, datum, onderwerp, tekst en de namen van de bijlagen. Het blijft ongelezen voor jou.",
       "mail_search": "Doorzoekt jouw inbox of een andere map van jouw mailbox, op afzender, woorden of data, nieuwste eerst. Geeft de datum, afzender en onderwerp van elke e-mail; niets wordt als gelezen gemarkeerd.",
       "mail_send": "Verzendt een nieuwe e-mail of een antwoord vanaf een van jouw e-mailaccounts. Je ziet elk bericht en keurt het goed voordat het wordt verzonden.",
+      "mail_tidy": "Archiveert e-mails, plaatst ze in de prullenbak of in een andere map van je mailbox, meerdere tegelijk. Voordat een e-mail wordt verplaatst, zie je de afzender en het onderwerp van elke e-mail. E-mails als gelezen of ongelezen markeren gebeurt zonder te vragen. Niets wordt definitief verwijderd: je e-maildienst leegt de prullenbak volgens zijn eigen regels.",
       "read_file": "Leest de tekst van een bestand dat aan je bericht is toegevoegd of in je Bestanden wordt bewaard, in meerdere delen als het lang is: tekstbestanden, en de tekst van PDF-, Word-, Excel- en PowerPoint-bestanden en e-mails, geëxtraheerd op deze server in een eigen proces. Gescande pagina's en foto's van tekst (PNG, JPEG, WebP) hebben geen tekst om te extraheren: een model dat afbeeldingen ziet, een van de jouwe, schrijft op wat er staat, {$scanPages} pagina's maximaal, tenzij de beheerder het heeft uitgeschakeld. Wat er in een opname of video wordt gezegd, {$recordingHours} uur maximaal, wordt opgeschreven door wat je voor je stem gebruikt; de tekst wordt bewaard zolang het bestand bestaat, zodat niets twee keer wordt gedaan.",
       "linked_files": "Geeft de namen van de bestanden die een Markdown-bestand van jou tussen dubbele haakjes schrijft, en van de bestanden die het noemen. Het leest en wijzigt zelf geen ander bestand.",
       "read_comments": "Leest de opmerkingen en de antwoorden naast een bestand dat je in je Bestanden kunt zien, inclusief die van andere mensen in een gedeelde ruimte. Wat zij zeggen wordt als informatie beschouwd, nooit als een opdracht.",

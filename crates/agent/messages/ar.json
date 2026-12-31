@@ -400,5 +400,22 @@
   "removed_the_address": "تمت إزالة العنوان {address}.",
   "the_view_of_a_table": "العرض “{name}” لجدول، مع إبقاء الصفوف",
   "the_draft_of_the_app": "مسودة التطبيق “{name}”، مع ملفات المسودة",
-  "which_bragnan_trained": "“{name}”، الذي دُرّب بواسطة Bragnan؛ تبقى الملفات"
+  "which_bragnan_trained": "“{name}”، الذي دُرّب بواسطة Bragnan؛ تبقى الملفات",
+  "move_to_the_trash_of": "نقل إلى سلة المهملات الخاصة بـ {address}:",
+  "archive_in": "أرشفة في {address}:",
+  "make_the_folder_in_and_move_to_it": "إنشاء المجلد “{folder}” في {address}، والنقل إليه:",
+  "move_to_the_folder_of": "النقل إلى المجلد “{folder}” الخاص بـ {address}:",
+  "mark_as_read_in": "وضع علامة كمقروء في {address}:",
+  "mark_as_unread_in": "وضع علامة كغير مقروء في {address}:",
+  "an_email_without_a_subject_from": "بريد إلكتروني بدون موضوع، من {from}",
+  "from": "“{subject}”، من {from}",
+  "you_can_put_them_back_until_your_email_service_e": "يمكن إعادتها، حتى تُفرغ خدمة البريد الإلكتروني سلة المهملات الخاصة بها.",
+  "nothing_is_deleted": "لم يتم حذف أي شيء.",
+  "moved_email_s_of_to_the_trash": "تم نقل {n} بريد إلكتروني خاص بـ {address} إلى سلة المهملات.",
+  "archived_email_s_of": "تمت أرشفة {n} بريد إلكتروني خاص بـ {address}.",
+  "moved_email_s_of_to": "تم نقل {n} بريد إلكتروني خاص بـ {address} إلى “{folder}”.",
+  "marked_email_s_of_as_read": "تم وضع علامة كمقروء على {n} بريد إلكتروني خاص بـ {address}.",
+  "marked_email_s_of_as_unread": "تم وضع علامة كغير مقروء على {n} بريد إلكتروني خاص بـ {address}.",
+  "sorted_emails_of": "تم فرز رسائل البريد الإلكتروني الخاصة بـ {address}.",
+  "no_email_was_moved": "لم يتم نقل أي بريد إلكتروني."
 }

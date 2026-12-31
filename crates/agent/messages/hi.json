@@ -400,5 +400,22 @@
   "removed_the_address": "पता {address} हटाया गया।",
   "the_view_of_a_table": "तालिका का दृश्य “{name}”, जो उसकी पंक्तियाँ रखता है",
   "the_draft_of_the_app": "ऐप “{name}” का ड्राफ़्ट, उसकी फ़ाइलों के साथ",
-  "which_bragnan_trained": "“{name}”, जिसे Bragnan ने प्रशिक्षित किया; उसकी फ़ाइलें रहती हैं"
+  "which_bragnan_trained": "“{name}”, जिसे Bragnan ने प्रशिक्षित किया; उसकी फ़ाइलें रहती हैं",
+  "move_to_the_trash_of": "{address} के ट्रैश में ले जाएँ:",
+  "archive_in": "{address} में संग्रहित करें:",
+  "make_the_folder_in_and_move_to_it": "{address} में “{folder}” फ़ोल्डर बनाएँ और उसमें ले जाएँ:",
+  "move_to_the_folder_of": "{address} के “{folder}” फ़ोल्डर में ले जाएँ:",
+  "mark_as_read_in": "{address} में पढ़ा हुआ चिह्नित करें:",
+  "mark_as_unread_in": "{address} में अपठित चिह्नित करें:",
+  "an_email_without_a_subject_from": "{from} से बिना विषय वाला एक ईमेल",
+  "from": "“{subject}”, {from} से",
+  "you_can_put_them_back_until_your_email_service_e": "आप उन्हें वापस रख सकते हैं, जब तक आपकी ईमेल सेवा अपना ट्रैश खाली नहीं कर देती।",
+  "nothing_is_deleted": "कुछ भी हटाया नहीं गया है।",
+  "moved_email_s_of_to_the_trash": "{address} के {n} ईमेल ट्रैश में ले जाए गए।",
+  "archived_email_s_of": "{address} के {n} ईमेल संग्रहित किए गए।",
+  "moved_email_s_of_to": "{address} के {n} ईमेल “{folder}” में ले जाए गए।",
+  "marked_email_s_of_as_read": "{address} के {n} ईमेल पढ़े हुए चिह्नित किए गए।",
+  "marked_email_s_of_as_unread": "{address} के {n} ईमेल अपठित चिह्नित किए गए।",
+  "sorted_emails_of": "{address} के ईमेल क्रमबद्ध किए गए।",
+  "no_email_was_moved": "कोई ईमेल नहीं ले जाया गया।"
 }

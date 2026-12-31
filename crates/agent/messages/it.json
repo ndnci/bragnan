@@ -400,5 +400,22 @@
   "removed_the_address": "Rimosso l'indirizzo {address}.",
   "the_view_of_a_table": "La vista «{name}» di una tabella, con le sue righe conservate",
   "the_draft_of_the_app": "La bozza dell'app «{name}», con i suoi file",
-  "which_bragnan_trained": "«{name}», addestrata da Bragnan; i suoi file restano"
+  "which_bragnan_trained": "«{name}», addestrata da Bragnan; i suoi file restano",
+  "move_to_the_trash_of": "Sposta nel cestino di {address}:",
+  "archive_in": "Archivia in {address}:",
+  "make_the_folder_in_and_move_to_it": "Crea la cartella «{folder}» in {address} e sposta lì:",
+  "move_to_the_folder_of": "Sposta nella cartella «{folder}» di {address}:",
+  "mark_as_read_in": "Segna come letta in {address}:",
+  "mark_as_unread_in": "Segna come non letta in {address}:",
+  "an_email_without_a_subject_from": "Un'email senza oggetto, da {from}",
+  "from": "«{subject}», da {from}",
+  "you_can_put_them_back_until_your_email_service_e": "Puoi ripristinarle, finché il tuo servizio email non svuota il cestino.",
+  "nothing_is_deleted": "Nulla viene eliminato.",
+  "moved_email_s_of_to_the_trash": "Spostate {n} email di {address} nel cestino.",
+  "archived_email_s_of": "Archiviate {n} email di {address}.",
+  "moved_email_s_of_to": "Spostate {n} email di {address} in «{folder}».",
+  "marked_email_s_of_as_read": "Segnate {n} email di {address} come lette.",
+  "marked_email_s_of_as_unread": "Segnate {n} email di {address} come non lette.",
+  "sorted_emails_of": "Email di {address} ordinate.",
+  "no_email_was_moved": "Nessuna email spostata."
 }

@@ -400,5 +400,22 @@
   "removed_the_address": "{address} adresi kaldırıldı.",
   "the_view_of_a_table": "Bir tablonun “{name}” görünümü, satırlarını korur",
   "the_draft_of_the_app": "“{name}” uygulamasının taslağı, dosyalarıyla birlikte",
-  "which_bragnan_trained": "Bragnan'ın eğittiği “{name}”; dosyaları kalır"
+  "which_bragnan_trained": "Bragnan'ın eğittiği “{name}”; dosyaları kalır",
+  "move_to_the_trash_of": "{address} adresinin çöp kutusuna taşındı:",
+  "archive_in": "{address} adresinde arşivlendi:",
+  "make_the_folder_in_and_move_to_it": "{address} adresinde “{folder}” klasörü oluşturuldu ve içine taşındı:",
+  "move_to_the_folder_of": "{address} adresinin “{folder}” klasörüne taşındı:",
+  "mark_as_read_in": "{address} adresinde okundu olarak işaretlendi:",
+  "mark_as_unread_in": "{address} adresinde okunmadı olarak işaretlendi:",
+  "an_email_without_a_subject_from": "Konusuz bir e-posta, gönderen: {from}",
+  "from": "“{subject}”, gönderen: {from}",
+  "you_can_put_them_back_until_your_email_service_e": "E-posta hizmetiniz çöp kutusunu boşaltana kadar bunları geri koyabilirsiniz.",
+  "nothing_is_deleted": "Hiçbir şey silinmedi.",
+  "moved_email_s_of_to_the_trash": "{address} adresinin {n} e-postası çöp kutusuna taşındı.",
+  "archived_email_s_of": "{address} adresinin {n} e-postası arşivlendi.",
+  "moved_email_s_of_to": "{address} adresinin {n} e-postası “{folder}” klasörüne taşındı.",
+  "marked_email_s_of_as_read": "{address} adresinin {n} e-postası okundu olarak işaretlendi.",
+  "marked_email_s_of_as_unread": "{address} adresinin {n} e-postası okunmadı olarak işaretlendi.",
+  "sorted_emails_of": "{address} adresinin e-postaları sıralandı.",
+  "no_email_was_moved": "Hiçbir e-posta taşınmadı."
 }

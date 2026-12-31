@@ -400,5 +400,22 @@
   "removed_the_address": "Fjernet adressen {address}.",
   "the_view_of_a_table": "Visningen «{name}» av en tabell, som beholder radene",
   "the_draft_of_the_app": "Utkastet til appen «{name}», med filene",
-  "which_bragnan_trained": "«{name}», som Bragnan trente; filene blir værende"
+  "which_bragnan_trained": "«{name}», som Bragnan trente; filene blir værende",
+  "move_to_the_trash_of": "Flyttet til papirkurven for {address}:",
+  "archive_in": "Arkivert i {address}:",
+  "make_the_folder_in_and_move_to_it": "Opprettet mappen «{folder}» i {address}, og flyttet til den:",
+  "move_to_the_folder_of": "Flyttet til mappen «{folder}» i {address}:",
+  "mark_as_read_in": "Merket som lest i {address}:",
+  "mark_as_unread_in": "Merket som ulest i {address}:",
+  "an_email_without_a_subject_from": "En e-post uten emne, fra {from}",
+  "from": "«{subject}», fra {from}",
+  "you_can_put_them_back_until_your_email_service_e": "Du kan legge dem tilbake, inntil e-posttjenesten din tømmer papirkurven.",
+  "nothing_is_deleted": "Ingenting er slettet.",
+  "moved_email_s_of_to_the_trash": "Flyttet {n} e-post(er) for {address} til papirkurven.",
+  "archived_email_s_of": "Arkivert {n} e-post(er) for {address}.",
+  "moved_email_s_of_to": "Flyttet {n} e-post(er) for {address} til «{folder}».",
+  "marked_email_s_of_as_read": "Merket {n} e-post(er) for {address} som lest.",
+  "marked_email_s_of_as_unread": "Merket {n} e-post(er) for {address} som ulest.",
+  "sorted_emails_of": "Sortert e-poster for {address}.",
+  "no_email_was_moved": "Ingen e-post ble flyttet."
 }

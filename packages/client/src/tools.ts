@@ -83,6 +83,7 @@ export const TOOL_GROUPS = {
     "mail_read",
     "mail_draft",
     "mail_send",
+    "mail_tidy",
     "find_contact",
     "addresses_list",
     "addresses_create",

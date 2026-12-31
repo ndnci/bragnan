@@ -400,5 +400,22 @@
   "removed_the_address": "주소 {address}을(를) 제거했습니다.",
   "the_view_of_a_table": "테이블의 뷰 “{name}”, 행은 유지됨",
   "the_draft_of_the_app": "앱 “{name}”의 초안과 파일",
-  "which_bragnan_trained": "Bragnan이 학습시킨 “{name}”; 파일은 유지됨"
+  "which_bragnan_trained": "Bragnan이 학습시킨 “{name}”; 파일은 유지됨",
+  "move_to_the_trash_of": "{address}의 휴지통으로 이동:",
+  "archive_in": "{address}에 보관:",
+  "make_the_folder_in_and_move_to_it": "{address}에 “{folder}” 폴더를 만들고 그곳으로 이동:",
+  "move_to_the_folder_of": "{address}의 “{folder}” 폴더로 이동:",
+  "mark_as_read_in": "{address}에서 읽음으로 표시:",
+  "mark_as_unread_in": "{address}에서 읽지 않음으로 표시:",
+  "an_email_without_a_subject_from": "제목 없는 이메일, 보낸 사람: {from}",
+  "from": "“{subject}”, 보낸 사람: {from}",
+  "you_can_put_them_back_until_your_email_service_e": "이메일 서비스가 휴지통을 비울 때까지 다시 되돌릴 수 있습니다.",
+  "nothing_is_deleted": "삭제된 항목이 없습니다.",
+  "moved_email_s_of_to_the_trash": "{address}의 이메일 {n}개를 휴지통으로 이동했습니다.",
+  "archived_email_s_of": "{address}의 이메일 {n}개를 보관했습니다.",
+  "moved_email_s_of_to": "{address}의 이메일 {n}개를 “{folder}” 폴더로 이동했습니다.",
+  "marked_email_s_of_as_read": "{address}의 이메일 {n}개를 읽음으로 표시했습니다.",
+  "marked_email_s_of_as_unread": "{address}의 이메일 {n}개를 읽지 않음으로 표시했습니다.",
+  "sorted_emails_of": "{address}의 이메일을 정리했습니다.",
+  "no_email_was_moved": "이동된 이메일이 없습니다."
 }

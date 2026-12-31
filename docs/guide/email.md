@@ -1,7 +1,20 @@
 # Email accounts
 
 Your assistant can search, read and sort your mail and write drafts; it sends a message only after
-you approve it. Add a mailbox in **My Bragnan → Email → Add an account**.
+you approve it, and moves an email only after you have seen which. Add a mailbox in **My Bragnan → Email → Add an account**.
+
+## Sorting your mail
+
+Ask in your own words: "archive the newsletters of this month", "put these three in the trash", "move the bills to
+Accounts", "mark all of this as read".
+
+- **Before any email moves, you see the list**: the sender and the subject of each. One answer covers all of them.
+- **Read or unread** is done without asking.
+- **Nothing is deleted for good.** What goes to the trash stays there until your email service empties it. Ask to put
+  an email back, and it returns to your inbox.
+- With Gmail, archiving takes the email out of the inbox and leaves it in All Mail, and a folder is a label.
+- A folder that does not exist is made when you ask for it. If your mailbox does not say which folder is its trash or
+  its archive, the assistant looks at the names, and asks when none fits.
 
 ## Adding an account
 
