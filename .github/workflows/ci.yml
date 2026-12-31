@@ -88,7 +88,7 @@ jobs:
         with:
           fetch-depth: 0 # the release tooling test writes notes from the history
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
@@ -141,7 +141,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       # One cache for both parts, which compile the same dependencies; the first one saves it.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -216,7 +216,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: local-embeddings
@@ -260,7 +260,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml (with the wasm32 target)
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: |
@@ -385,7 +385,7 @@ jobs:
         part: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: rustup toolchain install
+      - run: sh .github/scripts/toolchain.sh
       # The screenshots workflow builds the same servers and reads this cache (same key, and the
       # same CARGO_* variables, which are part of it).
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
