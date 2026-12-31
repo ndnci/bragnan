@@ -10408,6 +10408,7 @@
       "ttsIntro": "Bu sunucuda yanıtları yüksek sesle okuyan sesler. İnsanların konuştuğu her dil için bir tane yeterlidir. Olmadığında her cihaz kendi sesiyle okur.",
       "absent": "Bu sunucuda henüz ses hizmeti yok. Bu hizmetle konuşma burada yazıya dökülür ve uzun dikte kayıtları dahil hiçbir yere gitmez; Bragnan da kendi sesleriyle okuyabilir.",
       "installService": "Ses hizmetini yükle",
+      "installServiceInfo": "Önce bu sunucuda ne kadar yer kapladığını görürsünüz. Siz onaylayana kadar hiçbir şey yüklenmez.",
       "advised": "Önerilen",
       "advisedInfo": "Bu sunucunun gücünün yettiği, diliniz için en iyi model.",
       "notYours": "Dilinizi bilmiyor ({language}).",

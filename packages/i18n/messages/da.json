@@ -10408,6 +10408,7 @@
       "ttsIntro": "De stemmer, der læser svar højt på denne server. Én for hvert sprog, folk taler, er nok. Uden én læser hver enhed med sin egen.",
       "absent": "Denne server har endnu ingen taletjeneste. Med den bliver tale skrevet ned her og forlader ikke serveren, heller ikke lange dikteringer, og Bragnan kan læse med sine egne stemmer.",
       "installService": "Installer taletjenesten",
+      "installServiceInfo": "Du ser først, hvad den bruger på denne server. Intet installeres, før du bekræfter.",
       "advised": "Anbefalet",
       "advisedInfo": "Den bedste til dit sprog, som denne server har kræfter til.",
       "notYours": "Den kender ikke dit sprog ({language}).",

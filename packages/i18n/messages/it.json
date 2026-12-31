@@ -10408,6 +10408,7 @@
       "ttsIntro": "Le voci che leggono ad alta voce le risposte su questo server. Ne basta una per ogni lingua parlata dalle persone. Senza una, ogni dispositivo legge con la propria.",
       "absent": "Questo server non ha ancora un servizio vocale. Con esso, il parlato viene trascritto qui e non va da nessun’altra parte, comprese le dettature lunghe, e Bragnan può leggere con voci proprie.",
       "installService": "Installa il servizio vocale",
+      "installServiceInfo": "Prima vedi che cosa occupa su questo server. Nulla viene installato finché non confermi.",
       "advised": "Consigliato",
       "advisedInfo": "Il migliore per la tua lingua che questo server ha la potenza di gestire.",
       "notYours": "Non conosce la tua lingua ({language}).",

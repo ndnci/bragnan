@@ -365,6 +365,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "See the other choices",
   "See the page",
   "See the progress",
+  "See the progress / Install",
   "See the progress / See what happened",
   "See the steps",
   "See what happened",

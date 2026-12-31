@@ -10408,6 +10408,7 @@
       "ttsIntro": "De stemmen die antwoorden hardop voorlezen op deze server. Eén per taal die mensen spreken is genoeg. Zonder een stem leest elk apparaat voor met zijn eigen stem.",
       "absent": "Deze server heeft nog geen spraakdienst. Daarmee wordt spraak hier omgezet in tekst en gaat ze nergens anders naartoe, ook lange dicteeropdrachten niet, en kan Bragnan voorlezen met eigen stemmen.",
       "installService": "De spraakdienst installeren",
+      "installServiceInfo": "Je ziet eerst wat deze op deze server inneemt. Er wordt niets geïnstalleerd voordat je bevestigt.",
       "advised": "Aanbevolen",
       "advisedInfo": "Het beste model voor je taal dat deze server aankan.",
       "notYours": "Het kent je taal niet ({language}).",

@@ -10408,6 +10408,7 @@
       "ttsIntro": "Bu serverdə cavabları ucadan oxuyan səslər. İnsanların danışdığı hər dil üçün bir səs kifayətdir. Olmadıqda, hər cihaz öz səsi ilə oxuyur.",
       "absent": "Bu serverdə hələ səs xidməti yoxdur. Onunla nitq burada yazılır və başqa heç yerə çıxmır, uzun diktələr də daxil olmaqla, və Bragnan öz səsləri ilə oxuya bilər.",
       "installService": "Səs xidmətini quraşdırın",
+      "installServiceInfo": "Əvvəlcə onun bu serverdə nə qədər yer tutduğunu görürsünüz. Siz təsdiqləyənə qədər heç nə quraşdırılmır.",
       "advised": "Tövsiyə olunur",
       "advisedInfo": "Bu serverin gücü çatdığı diliniz üçün ən yaxşısı.",
       "notYours": "O, dilinizi bilmir ({language}).",

@@ -96,8 +96,8 @@ describe("a model held by its own program", () => {
   };
 
   it("writes a long recording down piece by piece, and gives its memory back", async () => {
-    const e = await engines(speech(40, [16]));
-    expect(await e.transcribe("ear", Buffer.from("any"), null)).toBe("16s 24s");
+    const e = await engines(speech(38, [16]));
+    expect(await e.transcribe("ear", Buffer.from("any"), null)).toBe("16s 22s");
     expect(e.loadedModel()).toBe("ear");
     e.unload();
     expect(e.loadedModel()).toBeNull();

@@ -1,12 +1,13 @@
 "use client";
 
 import { Button, Collapse } from "@mantine/core";
-import { IconChevronDown, IconDownload } from "@tabler/icons-react";
+import { IconDownload } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { voiceShelf } from "@bragnan/client/voice";
-import { GuideLink } from "@/components/Explain";
+import { Explained, GuideLink } from "@/components/Explain";
 import { Notice } from "@/components/Notice";
+import { Unfold } from "@/components/Unfold";
 import { useLocalVoice, useServer, type LocalVoice, type ServerAction } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { OptionCard, OptionRows } from "../OptionsSettings";
@@ -104,19 +105,9 @@ function Models({ kind, data, models, onInstall }: ListOf & { kind: "stt" | "tts
       {shown.length > 0 && <Rows data={data} models={shown} advised={advised?.id} onInstall={onInstall} />}
       {others.length > 0 && (
         <>
-          <Button
-            size="compact-sm"
-            variant="subtle"
-            className="self-start"
-            aria-expanded={all}
-            aria-controls={id}
-            rightSection={
-              <IconChevronDown size={14} className={all ? "rotate-180" : undefined} aria-hidden="true" />
-            }
-            onClick={() => setAll(!all)}
-          >
+          <Unfold size="compact-sm" className="self-start" open={all} controls={id} onToggle={() => setAll(!all)}>
             {t(kind === "stt" ? "otherModels" : "otherVoices", { count: others.length })}
-          </Button>
+          </Unfold>
           <Collapse expanded={all} id={id}>
             <Rows data={data} models={others} onInstall={onInstall} />
           </Collapse>
@@ -161,17 +152,19 @@ function Absent() {
       <div className="flex flex-wrap items-center gap-2">
         <SeeJob size="xs" />
         {!busy && (
-          <Button
-            size="xs"
-            leftSection={<IconDownload size={14} aria-hidden="true" />}
-            onClick={() =>
-              part && !part.installed
-                ? setAction({ kind: "install", component: "voice" })
-                : openSettings("server")
-            }
-          >
-            {part && !part.installed ? t("installService") : ts("open")}
-          </Button>
+          <Explained info={t("installServiceInfo")}>
+            <Button
+              size="xs"
+              leftSection={<IconDownload size={14} aria-hidden="true" />}
+              onClick={() =>
+                part && !part.installed
+                  ? setAction({ kind: "install", component: "voice" })
+                  : openSettings("server")
+              }
+            >
+              {part && !part.installed ? t("installService") : ts("open")}
+            </Button>
+          </Explained>
         )}
         <GuideLink page="docs/operations/voice#turn-it-on-docker-compose" />
       </div>

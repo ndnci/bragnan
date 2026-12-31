@@ -13,15 +13,16 @@ const STEP = 0.05;
 const PAUSE = 6;
 
 /**
- * Where a sound is cut: in the quietest pause between `from` and `longest`, or at `longest`.
+ * Where a sound is cut: in the quietest pause between `earliest` and `longest`.
  * @param {Float32Array} sound 16 kHz, one channel
  * @param {number} [longest] in seconds
+ * @param {number} [earliest] in seconds
  * @returns {{ at: number, sound: Float32Array }[]} the pieces, `at`: the second each begins
  */
-export function pieces(sound, longest = LONGEST) {
+export function pieces(sound, longest = LONGEST, earliest = FROM) {
   const max = Math.floor(longest * RATE);
   const step = Math.floor(STEP * RATE);
-  const from = Math.floor((longest * FROM) / LONGEST) * RATE;
+  const from = Math.floor(earliest * RATE);
   /** @type {{ at: number, sound: Float32Array }[]} */
   const found = [];
   let begin = 0;
@@ -64,7 +65,7 @@ export async function written(piece, write) {
     if (seconds < 8) throw e;
     /** @type {T[]} */
     const said = [];
-    for (const half of pieces(piece.sound, seconds / 2 + 1))
+    for (const half of pieces(piece.sound, seconds / 2 + 1, seconds / 2 - 1))
       said.push(await write({ at: piece.at + half.at, sound: half.sound }));
     return said;
   }

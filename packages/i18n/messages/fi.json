@@ -10408,6 +10408,7 @@
       "ttsIntro": "Äänet, jotka lukevat vastaukset ääneen tällä palvelimella. Yksi kutakin puhuttua kieltä kohden riittää. Ilman sitä jokainen laite lukee omalla äänellään.",
       "absent": "Tällä palvelimella ei ole vielä puhepalvelua. Sen kanssa puhe kirjoitetaan tänne eikä poistu minnekään muualle, pitkät sanelut mukaan lukien, ja Bragnan voi lukea omilla äänillään.",
       "installService": "Asenna puhepalvelu",
+      "installServiceInfo": "Näet ensin, mitä se vie tällä palvelimella. Mitään ei asenneta ennen kuin vahvistat.",
       "advised": "Suositeltu",
       "advisedInfo": "Paras kielellesi, johon tällä palvelimella on tehoa.",
       "notYours": "Se ei tunne kieltäsi ({language}).",

@@ -10408,6 +10408,7 @@
       "ttsIntro": "Stemmene som leser svar høyt på denne serveren. Én for hvert språk personer snakker er nok. Uten en leser hver enhet med sin egen.",
       "absent": "Denne serveren har ingen taletjeneste ennå. Med den blir tale skrevet ned her og forlater ikke serveren, lange dikteringer inkludert, og Bragnan kan lese med egne stemmer.",
       "installService": "Installer taletjenesten",
+      "installServiceInfo": "Du ser først hva den bruker på denne serveren. Ingenting installeres før du bekrefter.",
       "advised": "Anbefalt",
       "advisedInfo": "Den beste for språket ditt som denne serveren har kraft til.",
       "notYours": "Den kan ikke språket ditt ({language}).",

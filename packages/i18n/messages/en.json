@@ -10408,6 +10408,7 @@
       "ttsIntro": "The voices that read answers aloud on this server. One for each language people speak is enough. Without one, each device reads with its own.",
       "absent": "This server has no voice service yet. With it, speech is written down here and leaves for nowhere else, long dictations included, and Bragnan can read with voices of its own.",
       "installService": "Install the voice service",
+      "installServiceInfo": "You first see what it takes on this server. Nothing is installed until you confirm.",
       "advised": "Advised",
       "advisedInfo": "The best one for your language that this server has the power for.",
       "notYours": "It does not know your language ({language}).",

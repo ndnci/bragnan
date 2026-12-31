@@ -10408,6 +10408,7 @@
       "ttsIntro": "Die Stimmen, die Antworten auf diesem Server vorlesen. Eine für jede Sprache, die Menschen sprechen, reicht. Ohne eine liest jedes Gerät mit seiner eigenen vor.",
       "absent": "Dieser Server hat noch keinen Sprachdienst. Mit ihm wird Sprache hier niedergeschrieben und verlässt ihn nicht, auch lange Diktate nicht, und Bragnan kann mit eigenen Stimmen vorlesen.",
       "installService": "Sprachdienst installieren",
+      "installServiceInfo": "Du siehst zuerst, was er auf diesem Server braucht. Nichts wird installiert, bevor du zustimmst.",
       "advised": "Empfohlen",
       "advisedInfo": "Das beste für deine Sprache, für das dieser Server genug Leistung hat.",
       "notYours": "Es kennt deine Sprache nicht ({language}).",

@@ -90,7 +90,7 @@ export function VoiceModelRow({
         <p className="m-0 text-xs text-muted">{t("ram", { memory: mb(model.ram_mb * 2 ** 20) })}</p>
       )}
       {!knows(model, locale) && model.kind === "stt" && (
-        <p className="m-0 text-xs text-warn">{t("notYours", { language: language(locale) })}</p>
+        <Notice tone="warn">{t("notYours", { language: language(locale) })}</Notice>
       )}
       {model.assessment.reasons.length > 0 && (
         <p className="m-0 text-xs text-muted">

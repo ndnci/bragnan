@@ -10408,6 +10408,7 @@
       "ttsIntro": "Rösterna som läser svar högt på den här servern. En för varje språk som människor talar räcker. Utan en läser varje enhet med sin egen.",
       "absent": "Den här servern har ingen rösttjänst ännu. Med den skrivs tal ner här och lämnar inte servern, långa dikteringar inräknade, och Bragnan kan läsa med egna röster.",
       "installService": "Installera rösttjänsten",
+      "installServiceInfo": "Du ser först vad den tar på den här servern. Inget installeras förrän du bekräftar.",
       "advised": "Rekommenderad",
       "advisedInfo": "Den bästa för ditt språk som den här servern har kraft för.",
       "notYours": "Den kan inte ditt språk ({language}).",
