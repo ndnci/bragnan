@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Dosyalar'da {n} öğe taşındı.",
   "move_to_the_space_whose_people": "“{space}” alanına taşındı; bu alandaki kişiler bunu görecek: {names}",
   "copy_to_the_space_whose_people": "“{space}” alanına kopyalandı; bu alandaki kişiler bunu görecek: {names}",
-  "make_a_folder_in_the_space": "“{space}” alanında bir klasör oluşturuldu: {names}"
+  "make_a_folder_in_the_space": "“{space}” alanında bir klasör oluşturuldu: {names}",
+  "looked_at_the_shared_spaces": "Paylaşılan alanlara bakıldı: {n}.",
+  "renamed_the_shared_space": "Paylaşılan alanın adı “{was}” iken “{name}” olarak değiştirildi.",
+  "made_the_shared_space": "“{name}” adlı paylaşılan alan oluşturuldu.",
+  "invited_to_the_space": "“{space}” alanına davet edildi: {n}.",
+  "changed_who_is_in_the_space": "“{space}” alanındaki kişiler değiştirildi."
 }

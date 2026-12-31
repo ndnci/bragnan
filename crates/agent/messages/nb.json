@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Flyttet {n} element(er) i Files.",
   "move_to_the_space_whose_people": "Flytt til området «{space}», der personene som vil se det, er: {names}",
   "copy_to_the_space_whose_people": "Kopier til området «{space}», der personene som vil se det, er: {names}",
-  "make_a_folder_in_the_space": "Opprett en mappe i området «{space}»: {names}"
+  "make_a_folder_in_the_space": "Opprett en mappe i området «{space}»: {names}",
+  "looked_at_the_shared_spaces": "Sett på de delte områdene: {n}.",
+  "renamed_the_shared_space": "Endret navn på det delte området «{was}» til «{name}».",
+  "made_the_shared_space": "Opprettet det delte området «{name}».",
+  "invited_to_the_space": "Invitert til «{space}»: {n}.",
+  "changed_who_is_in_the_space": "Endret hvem som er i «{space}»."
 }

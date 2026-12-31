@@ -2517,7 +2517,17 @@
         "comment_answered": "Answers this comment",
         "comment_settled": "Marks as settled",
         "past_limits_on": "Goes on past the limits of one request",
-        "past_limits_off": "Stops at the limits of one request"
+        "past_limits_off": "Stops at the limits of one request",
+        "space": "Shared space",
+        "space_made": "New shared space",
+        "space_invite_admin": "Invited as administrators",
+        "space_invite_member": "Invited as members",
+        "space_invite_viewer": "Invited to look only",
+        "space_role_admin": "Become administrators",
+        "space_role_member": "Become members",
+        "space_role_viewer": "Can only look from now on",
+        "space_remove": "Removed from the space",
+        "space_cancel": "Invitations cancelled"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -13474,7 +13484,8 @@
       "apps": "Writing apps",
       "general": "General",
       "installed": "Installed apps",
-      "pages": "Pages"
+      "pages": "Pages",
+      "spaces": "Shared spaces"
     },
     "names": {
       "addresses_create": "Create an address",
@@ -13661,6 +13672,9 @@
       "list_pages": "Look at the pages",
       "change_page": "Make or change a page",
       "change_page_data": "Make or change the data of pages",
+      "list_spaces": "Look at the shared spaces",
+      "change_space": "Make or rename a shared space",
+      "change_space_people": "Choose who is in a shared space",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
       "addresses_remove": "Remove an address"
@@ -13850,6 +13864,9 @@
       "list_pages": "Reads the list of your pages, and what one of them holds.",
       "change_page": "Makes a page for you, or adds, changes and removes what is on one.",
       "change_page_data": "Changes a number, a date or a place that the widgets of your pages share.",
+      "list_spaces": "Looks at the spaces you share: who is in them, and who has not answered yet.",
+      "change_space": "Makes a space to share with your family or your team, or gives one a new name.",
+      "change_space_people": "Invites people to a shared space, changes what they may do there, or removes them.",
       "find_things": "Says what is behind an address of Bragnan that you paste, or finds what you have by its name.",
       "delete_things": "Deletes what you ask it to delete: vault items, automations, tables, pages, skills, files…",
       "addresses_remove": "Removes one of your aliases or temporary addresses."
@@ -14039,6 +14056,9 @@
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
       "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
       "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
+      "list_spaces": "Reads the names of your shared spaces, who is in them with their email address and role, and the invitations that wait for an answer. It changes nothing.",
+      "change_space": "Makes a shared space with you alone in it, or gives a new name to one that you run. Everyone in a space sees its name, so a new name asks you first where Bragnan asks before it acts. It never deletes a space: you do that on its screen.",
+      "change_space_people": "Invites people by their email address, changes the role of somebody in a space, removes somebody, or cancels an invitation. It asks you each time, with each name and each role, even in a conversation where you accept everything beforehand. It works only in the spaces that you run. An email with a link goes to each person invited; Bragnan never sees that link itself. It never makes somebody an owner, and never does this from an automation.",
       "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
       "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
       "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
@@ -17714,7 +17734,7 @@
     "title": "Accept everything",
     "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
     "chip": "Everything accepted",
-    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault, invites or removes somebody of a shared space or changes the settings of the instance, and when a page tries to steer it.",
     "remove": "Ask me again",
     "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
     "shared": "Others write in this conversation: what is done there is accepted one by one.",

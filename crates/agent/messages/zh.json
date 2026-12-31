@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "在“文件”中移动了 {n} 个项目。",
   "move_to_the_space_whose_people": "移动到了空间“{space}”，该空间的成员将看到它：{names}",
   "copy_to_the_space_whose_people": "复制到了空间“{space}”，该空间的成员将看到它：{names}",
-  "make_a_folder_in_the_space": "在空间“{space}”中创建了文件夹：{names}"
+  "make_a_folder_in_the_space": "在空间“{space}”中创建了文件夹：{names}",
+  "looked_at_the_shared_spaces": "查看了共享空间：{n}。",
+  "renamed_the_shared_space": "将共享空间“{was}”重命名为“{name}”。",
+  "made_the_shared_space": "创建了共享空间“{name}”。",
+  "invited_to_the_space": "邀请加入“{space}”：{n}。",
+  "changed_who_is_in_the_space": "更改了“{space}”中的成员。"
 }

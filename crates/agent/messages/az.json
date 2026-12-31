@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Fayllarda {n} element köçürüldü.",
   "move_to_the_space_whose_people": "“{space}” məkanına köçürüldü; oradakı şəxslər bunu görəcək: {names}",
   "copy_to_the_space_whose_people": "“{space}” məkanına kopyalandı; oradakı şəxslər bunu görəcək: {names}",
-  "make_a_folder_in_the_space": "“{space}” məkanında qovluq yaradıldı: {names}"
+  "make_a_folder_in_the_space": "“{space}” məkanında qovluq yaradıldı: {names}",
+  "looked_at_the_shared_spaces": "Ortaq məkanlara baxıldı: {n}.",
+  "renamed_the_shared_space": "“{was}” ortaq məkanının adı “{name}” olaraq dəyişdirildi.",
+  "made_the_shared_space": "“{name}” ortaq məkanı yaradıldı.",
+  "invited_to_the_space": "“{space}” məkanına dəvət edildi: {n}.",
+  "changed_who_is_in_the_space": "“{space}” məkanında kimin olduğu dəyişdirildi."
 }

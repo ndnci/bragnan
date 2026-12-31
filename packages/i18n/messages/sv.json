@@ -2517,7 +2517,17 @@
         "comment_answered": "Besvarar denna kommentar",
         "comment_settled": "Markera som avklarad",
         "past_limits_on": "Fortsätter förbi gränserna för en förfrågan",
-        "past_limits_off": "Stannar vid gränserna för en förfrågan"
+        "past_limits_off": "Stannar vid gränserna för en förfrågan",
+        "space": "Delat utrymme",
+        "space_made": "Nytt delat utrymme",
+        "space_invite_admin": "Inbjudna som administratörer",
+        "space_invite_member": "Inbjudna som medlemmar",
+        "space_invite_viewer": "Inbjudna att bara titta",
+        "space_role_admin": "Bli administratörer",
+        "space_role_member": "Bli medlemmar",
+        "space_role_viewer": "Kan bara titta från och med nu",
+        "space_remove": "Borttagen från utrymmet",
+        "space_cancel": "Inbjudningar avbrutna"
       },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
@@ -13474,7 +13484,8 @@
       "apps": "Skriva appar",
       "general": "Allmänt",
       "installed": "Installerade appar",
-      "pages": "Sidor"
+      "pages": "Sidor",
+      "spaces": "Delade utrymmen"
     },
     "names": {
       "addresses_create": "Skapa en adress",
@@ -13661,6 +13672,9 @@
       "list_pages": "Titta på sidorna",
       "change_page": "Skapa eller ändra en sida",
       "change_page_data": "Skapa eller ändra sidornas data",
+      "list_spaces": "Titta på de delade utrymmena",
+      "change_space": "Skapa eller byt namn på ett delat utrymme",
+      "change_space_people": "Välj vilka som är i ett delat utrymme",
       "find_things": "Hitta något via dess adress eller namn",
       "delete_things": "Radera saker",
       "addresses_remove": "Ta bort en adress"
@@ -13850,6 +13864,9 @@
       "list_pages": "Läser listan över dina sidor, och vad en av dem innehåller.",
       "change_page": "Skapar en sida åt dig, eller lägger till, ändrar och tar bort det som finns på en.",
       "change_page_data": "Ändrar ett tal, ett datum eller en plats som widgetarna på dina sidor delar.",
+      "list_spaces": "Tittar på de utrymmen du delar: vilka som är i dem och vilka som inte har svarat än.",
+      "change_space": "Skapar ett utrymme att dela med din familj eller ditt team, eller ger det ett nytt namn.",
+      "change_space_people": "Bjuder in personer till ett delat utrymme, ändrar vad de får göra där eller tar bort dem.",
       "find_things": "Berättar vad som ligger bakom en adress i Bragnan som du klistrar in, eller hittar det du har efter dess namn.",
       "delete_things": "Raderar det du ber den radera: valvobjekt, automatiseringar, tabeller, sidor, färdigheter, filer…",
       "addresses_remove": "Tar bort ett av dina alias eller en av dina tillfälliga adresser."
@@ -14039,6 +14056,9 @@
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
       "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan frågas du först. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du inte själv skulle kunna öppna.",
       "change_page_data": "Skapar, ändrar eller raderar den data som widgetarna på dina sidor delar, till exempel ett antal gäster, ett datum, en stad eller en summa beräknad från en tabell, när du ber om det. Varje widget som använder den följer med, på alla dina sidor. När andra ser en av dessa sidor tillfrågas du först. Data som raderas är borta för alltid. På en sida som någon delar med dig ändrar det bara vad datan är värd, när du får ändra den sidan.",
+      "list_spaces": "Läser namnen på dina delade utrymmen, vilka som är i dem med deras e-postadress och roll, och inbjudningarna som väntar på svar. Det ändrar ingenting.",
+      "change_space": "Skapar ett delat utrymme med bara dig i det, eller ger ett nytt namn till ett som du styr över. Alla i ett utrymme ser dess namn, så ett nytt namn frågar dig först, precis som Bragnan frågar innan det agerar. Det raderar aldrig ett utrymme: det gör du på dess skärm.",
+      "change_space_people": "Bjuder in personer via deras e-postadress, ändrar rollen för någon i ett utrymme, tar bort någon eller avbryter en inbjudan. Det frågar dig varje gång, med varje namn och varje roll, även i en konversation där du godkänner allt i förväg. Det fungerar bara i de utrymmen som du styr över. Ett e-postmeddelande med en länk skickas till varje inbjuden person; Bragnan ser aldrig den länken själv. Det gör aldrig någon till ägare och gör aldrig detta från en automatisering.",
       "find_things": "Klistra in adressen till något i Bragnan, eller ange dess namn: ett valvobjekt, en fil, en uppgift, en tabell, en sida, en automatisering, en färdighet, en app. Bragnan läser vilken typ av sak det är, dess namn, några fakta som dess status eller storlek, och vad som använder den. Den läser aldrig lösenordet eller nyckeln till ett valvobjekt, och den ser bara det du själv kan öppna. Den ändrar ingenting.",
       "delete_things": "Raderar det du ber om, en sak eller flera samtidigt: valvobjekt, automatiseringar, tabeller eller deras kolumner, sidor, personer, färdigheter, paket och appar, för gott. Filer och mappar hamnar i papperskorgen, där du kan lägga tillbaka dem. Du ser först namnet på varje sak och vad som använder den, och du svarar varje gång; för ett valvobjekt svarar ingen inställning för dig. Om en av dem inte kan raderas, raderas ingen. Det en app behåller stannar kvar, ifall du installerar den igen. Ett objekt som kommer från din lösenordshanterare, eller som någon har delat med dig, raderas aldrig.",
       "addresses_remove": "Tar bort ett alias eller en tillfällig adress på domänen för denna Bragnan, för gott: den tar inte emot något från och med då, och det den har tagit emot stannar kvar. Du svarar varje gång. Din huvudadress håller din brevlåda, så bara du kan ta bort den, i Min Bragnan, Adresser."
@@ -17714,7 +17734,7 @@
     "title": "Acceptera allt",
     "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
     "chip": "Allt accepterat",
-    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, raderar en post i ditt valv eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, innan den raderar en post i ditt valv, innan den bjuder in eller tar bort någon från ett delat utrymme, innan den ändrar instansens inställningar och innan en sida försöker styra den.",
     "remove": "Fråga mig igen",
     "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
     "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",

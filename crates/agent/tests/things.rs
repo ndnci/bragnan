@@ -365,6 +365,8 @@ const DONE_BY: &[(&str, &[&str])] = &[
     ("forget_memory", &["forgetMemoryItem"]),
     ("change_page", &["deletePageTile"]),
     ("change_page_data", &["deletePageValue"]),
+    // It names each person, and asks each time, whatever was accepted beforehand (ADR-0292).
+    ("change_space_people", &["revokeInvitation", "removeMember"]),
     ("cancel_reminder", &["deleteReminder"]),
     ("drive_delete", &["deleteDriveItem"]),
     ("calendar_delete_event", &["deleteCalendarEvent"]),
@@ -384,8 +386,6 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "revoke_session",
             "cancelPairing",
             "leaveComputer",
-            "revokeInvitation",
-            "removeMember",
             "deleteRole",
             "revokeDirectoryKey",
             "resetToolPolicy",

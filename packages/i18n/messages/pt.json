@@ -2517,7 +2517,17 @@
         "comment_answered": "Responde a este comentário",
         "comment_settled": "Marca como resolvido",
         "past_limits_on": "Continua além dos limites de um pedido",
-        "past_limits_off": "Para nos limites de um pedido"
+        "past_limits_off": "Para nos limites de um pedido",
+        "space": "Espaço partilhado",
+        "space_made": "Novo espaço partilhado",
+        "space_invite_admin": "Convidado como administrador",
+        "space_invite_member": "Convidado como membro",
+        "space_invite_viewer": "Convidado apenas para visualizar",
+        "space_role_admin": "Tornar-se administrador",
+        "space_role_member": "Tornar-se membro",
+        "space_role_viewer": "A partir de agora, só pode visualizar",
+        "space_remove": "Removido do espaço",
+        "space_cancel": "Convites cancelados"
       },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
@@ -13474,7 +13484,8 @@
       "apps": "Escrever aplicações",
       "general": "Geral",
       "installed": "Aplicações instaladas",
-      "pages": "Páginas"
+      "pages": "Páginas",
+      "spaces": "Espaços partilhados"
     },
     "names": {
       "addresses_create": "Criar um endereço",
@@ -13661,6 +13672,9 @@
       "list_pages": "Ver as páginas",
       "change_page": "Criar ou alterar uma página",
       "change_page_data": "Criar ou alterar os dados das páginas",
+      "list_spaces": "Ver os espaços partilhados",
+      "change_space": "Criar ou renomear um espaço partilhado",
+      "change_space_people": "Escolher quem está num espaço partilhado",
       "find_things": "Encontrar algo pelo seu endereço ou nome",
       "delete_things": "Eliminar coisas",
       "addresses_remove": "Remover um endereço"
@@ -13850,6 +13864,9 @@
       "list_pages": "Lê a lista das suas páginas e o que uma delas contém.",
       "change_page": "Cria uma página para si ou adiciona, altera e remove o que está numa.",
       "change_page_data": "Altera um número, uma data ou um lugar que os widgets das suas páginas partilham.",
+      "list_spaces": "Mostra os espaços que partilha: quem está neles e quem ainda não respondeu.",
+      "change_space": "Cria um espaço para partilhar com a sua família ou a sua equipa, ou dá um novo nome a um espaço.",
+      "change_space_people": "Convida pessoas para um espaço partilhado, altera o que podem fazer nele ou remove-as.",
       "find_things": "Diz o que está por trás de um endereço do Bragnan que cola, ou encontra o que tem pelo nome.",
       "delete_things": "Elimina o que pedir para eliminar: itens do cofre, automações, tabelas, páginas, competências, ficheiros…",
       "addresses_remove": "Remove um dos seus aliases ou endereços temporários."
@@ -14039,6 +14056,9 @@
       "list_pages": "Lê os nomes das suas páginas e, para uma delas, o que cada widget mostra: o seu tipo, o seu título, as primeiras palavras de uma nota ou de uma resposta fixada. Não altera nada e nunca vê as páginas de outra pessoa.",
       "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca uma das suas imagens ou uma fotografia pronta por trás dela ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pede. Quando outros veem a página, pergunta-se-lhe primeiro. Uma nota ou uma resposta fixada que remove desaparece para sempre. Eliminar uma página é outra ação, que pergunta a cada vez. Não pode mostrar aí nada que não pudesse abrir por si.",
       "change_page_data": "Cria, altera ou elimina os dados que os widgets das suas páginas partilham, como um número de convidados, uma data, uma cidade ou um total calculado a partir de uma tabela, quando o pedir. Todos os widgets que o usam acompanham, em todas as suas páginas. Quando outros veem uma destas páginas, é-lhe perguntado primeiro. Os dados que elimina desaparecem para sempre. Numa página que alguém partilha consigo, só altera o valor dos dados, quando pode alterar essa página.",
+      "list_spaces": "Lê os nomes dos seus espaços partilhados, quem está neles com o seu endereço de e-mail e função, e os convites que aguardam resposta. Não altera nada.",
+      "change_space": "Cria um espaço partilhado só consigo, ou dá um novo nome a um espaço que administra. Todos num espaço veem o seu nome, por isso um novo nome pergunta-lhe primeiro, tal como Bragnan pergunta antes de agir. Nunca elimina um espaço: faz isso no ecrã do espaço.",
+      "change_space_people": "Convida pessoas pelo endereço de e-mail, altera a função de alguém num espaço, remove alguém ou cancela um convite. Pergunta-lhe a cada vez, com cada nome e cada função, mesmo numa conversa em que aceita tudo de antemão. Funciona apenas nos espaços que administra. Um e-mail com uma ligação é enviado a cada pessoa convidada; Bragnan nunca vê essa ligação. Nunca torna alguém proprietário e nunca faz isso a partir de uma automação.",
       "find_things": "Cole o endereço de algo no Bragnan, ou dê o seu nome: um item do cofre, um ficheiro, uma tarefa, uma tabela, uma página, uma automação, uma competência, uma aplicação. O Bragnan lê que tipo de coisa é, o seu nome, alguns factos como o seu estado ou o seu tamanho, e o que o utiliza. Nunca lê a palavra-passe ou a chave de um item do cofre, e vê apenas o que pode abrir. Não altera nada.",
       "delete_things": "Elimina o que pedir, uma coisa ou várias de uma vez: itens do cofre, automações, tabelas ou as suas colunas, páginas, pessoas, competências, pacotes e aplicações, definitivamente. Ficheiros e pastas vão para o lixo, onde pode restaurá-los. Vê primeiro o nome de cada coisa e o que a utiliza, e responde a cada vez; para um item do cofre, nenhuma definição responde por si. Se um deles não puder ser eliminado, nenhum será. O que uma aplicação guarda permanece, caso a instale novamente. Um item que vem do seu gestor de palavras-passe, ou que alguém partilhou consigo, nunca é eliminado.",
       "addresses_remove": "Remove um alias ou um endereço temporário no domínio deste Bragnan, definitivamente: não recebe mais nada a partir de então, e o que recebeu permanece. Responde a cada vez. O seu endereço principal contém a sua caixa de correio, por isso só você o pode remover, em O meu Bragnan, Endereços."
@@ -17714,7 +17734,7 @@
     "title": "Aceitar tudo",
     "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
     "chip": "Tudo aceite",
-    "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do seu cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+    "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Ele ainda pergunta antes de pagar, de eliminar uma entrada do seu cofre, de convidar ou remover alguém de um espaço partilhado ou de alterar as definições da instância, e quando uma página tenta orientá-lo.",
     "remove": "Perguntar-me novamente",
     "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
     "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
