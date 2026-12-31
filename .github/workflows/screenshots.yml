@@ -76,7 +76,7 @@ jobs:
             echo "done=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.reuse.outputs.done != 'true'
-        run: rustup toolchain install
+        run: sh .github/scripts/toolchain.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: steps.reuse.outputs.done != 'true'
         with:

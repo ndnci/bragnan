@@ -61,7 +61,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile --filter @bragnan/desktop
       - name: Toolchain from rust-toolchain.toml
-        run: rustup toolchain install
+        run: sh ../../../.github/scripts/toolchain.sh
       - name: Both processors of a Mac
         if: runner.os == 'macOS'
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
