@@ -599,6 +599,9 @@ jobs:
       - shell: bash
         run: zstd -dc "$RUNNER_TEMP/images.tar.zst" | docker load && rm "$RUNNER_TEMP/images.tar.zst"
       - run: sudo apt-get install -y --no-install-recommends age python3-yaml python3-jsonschema
+      - name: The images on Podman, for the parts that stay in containers
+        run: |
+          for image in server web manager; do docker save "bragnan-$image:dev" | sudo podman load -q; done
       - name: The all-in-one image, which holds what is installed
         run: make docker-build-aio
       - name: The installer without containers (ADR-0262)
