@@ -14787,6 +14787,11 @@ export interface components {
             /** Format: uuid */
             task_id?: string | null;
             trigger: string;
+            /**
+             * Format: uuid
+             * @description What its program did in Bragnan by itself (ADR-0290): the request that shows it.
+             */
+            used_run_id?: string | null;
         };
         /** @enum {string} */
         AutomationRunStatus: "queued" | "running" | "succeeded" | "failed" | "skipped" | "cancelled";
@@ -14827,6 +14832,7 @@ export interface components {
             summary: string;
             /** @description The assistant's last test run: `{ok, ending, log, at}`. */
             test?: Record<string, never> | null;
+            uses: components["schemas"]["AutomationUse"][];
             /** Format: int32 */
             version: number;
             wake_prompt?: string | null;
@@ -14853,6 +14859,25 @@ export interface components {
         AutomationStatus: "active" | "paused";
         /** @enum {string} */
         AutomationTrigger: "schedule" | "once" | "event" | "webhook" | "manual";
+        /** @description One thing a version uses. */
+        AutomationUse: {
+            /** @description Its name when the version was written, for the person. */
+            name?: string | null;
+            /**
+             * @description The table or the API: its name as the assistant gives it, its id once the version is written, so that a new name changes
+             *     nothing.
+             */
+            on?: string | null;
+            /** @description Of an API: a method and a path, whose `{parts}` may be anything. */
+            operation?: string | null;
+            /**
+             * Format: int64
+             * @description What leaves Bragnan: how many times a day (in the time zone of the automation).
+             */
+            per_day?: number | null;
+            /** @description One of the tools a program may use. */
+            tool: string;
+        };
         /** @description A zone other than the one of the account, and how many automations and reminders go by it. */
         AutomationZone: {
             /** Format: int64 */

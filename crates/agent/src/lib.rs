@@ -88,6 +88,7 @@ pub mod own_checks;
 pub mod packs;
 pub mod policy;
 pub mod private;
+pub mod program_uses;
 pub mod proposals;
 pub mod protocol;
 pub mod providers;

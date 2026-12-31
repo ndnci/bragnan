@@ -365,12 +365,81 @@ impl Process {
             },
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
         };
+        // What the assistant can do, and the programs of automations of what they declare (ADR-0290).
+        let tools = bragnan_agent::tools::Registry::builtin()
+            .with_files(stores.clone(), Some(documents.clone()))
+            .with_file_writing(
+                stores.clone(),
+                bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+            )
+            .with_tunnels(bragnan_ways_out::Tunnels::from_config(cfg))
+            .with_web(&cfg.research_sources, documents.clone())
+            .with_teaching(&cfg.teaching)
+            .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
+                cfg,
+                stores.clone(),
+            ))
+            .with_drives(drives.clone(), stores.clone())
+            .with_computers(&bragnan_agent::tools::computer::ComputerAccess {
+                stores: stores.clone(),
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+            })
+            .with_phone(bragnan_agent::calls::Twilio::from_config(
+                cfg.sms.as_ref(),
+                &cfg.public_url,
+            ))
+            .with_calls(bragnan_worker::sound::of_calls(cfg))
+            .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
+                cfg,
+                envelope.clone(),
+                stores.clone(),
+            ))
+            .with_mail(mail_settings.clone())
+            .with_calendar(calendar_settings.clone())
+            .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
+            .with_service_events(bragnan_agent::tools::mcp::McpAccess {
+                private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                oauth: oauth.clone(),
+                ..Default::default()
+            })
+            .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
+                private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
+                oauth: oauth.clone(),
+                agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
+                ..Default::default()
+            })
+            .with_github(bragnan_github::Settings::from_config(cfg))
+            .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
+            .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
+            .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
+                cfg,
+                stores.clone(),
+            ))
+            .with_workshop(bragnan_agent::tools::workshop::WorkshopAccess::from_config(
+                cfg,
+                stores.clone(),
+            ))
+            .with_app_authoring(app_authoring)
+            .with_learning(cfg.learning)
+            .with_filing(cfg.topics)
+            .with_instance_settings(bragnan_settings::Environment::default())
+            .with_feature_requests()
+            .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats))
+            .with_own_checks(app_runtime.clone());
         let automations = bragnan_worker::automation_jobs::Tick {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
             envelope: envelope.clone(),
             tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
             briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
+            tools: tools.clone(),
+            embedders: embedders.clone(),
         };
         let worker = Worker::new(
             self.queue.clone(),
@@ -615,72 +684,7 @@ impl Process {
             reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
             envelope: envelope.clone(),
             mode: cfg.mode,
-            tools: bragnan_agent::tools::Registry::builtin()
-                .with_files(stores.clone(), Some(documents.clone()))
-                .with_file_writing(
-                    stores.clone(),
-                    bragnan_files::Limits {
-                        default_quota: cfg.files.default_quota_bytes,
-                        scanning: cfg.files.clamav_addr.is_some(),
-                    },
-                )
-                .with_tunnels(bragnan_ways_out::Tunnels::from_config(cfg))
-                .with_web(&cfg.research_sources, documents.clone())
-                .with_teaching(&cfg.teaching)
-                .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
-                    cfg,
-                    stores.clone(),
-                ))
-                .with_drives(drives, stores.clone())
-                .with_computers(&bragnan_agent::tools::computer::ComputerAccess {
-                    stores: stores.clone(),
-                    limits: bragnan_files::Limits {
-                        default_quota: cfg.files.default_quota_bytes,
-                        scanning: cfg.files.clamav_addr.is_some(),
-                    },
-                })
-                .with_phone(bragnan_agent::calls::Twilio::from_config(
-                    cfg.sms.as_ref(),
-                    &cfg.public_url,
-                ))
-                .with_calls(bragnan_worker::sound::of_calls(cfg))
-                .with_old_server(&bragnan_agent::imports::remote::Access::from_config(
-                    cfg,
-                    envelope.clone(),
-                    stores.clone(),
-                ))
-                .with_mail(mail_settings.clone())
-                .with_calendar(calendar_settings.clone())
-                .with_apis(std::sync::Arc::new(cfg.api_private.clone()))
-                .with_service_events(bragnan_agent::tools::mcp::McpAccess {
-                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
-                    oauth: oauth.clone(),
-                    ..Default::default()
-                })
-                .with_mcp_servers(bragnan_agent::tools::mcp::McpAccess {
-                    private_origins: std::sync::Arc::new(cfg.mcp_private.clone()),
-                    oauth: oauth.clone(),
-                    agents: cfg.features.has(bragnan_mcp::a2a::FEATURE),
-                    ..Default::default()
-                })
-                .with_github(bragnan_github::Settings::from_config(cfg))
-                .with_addresses(bragnan_addresses::Addresses::from_config(cfg))
-                .with_sandbox(bragnan_sandbox::client::SandboxClient::from_config(cfg))
-                .with_browser(bragnan_agent::tools::browser::BrowserAccess::from_config(
-                    cfg,
-                    stores.clone(),
-                ))
-                .with_workshop(bragnan_agent::tools::workshop::WorkshopAccess::from_config(
-                    cfg,
-                    stores.clone(),
-                ))
-                .with_app_authoring(app_authoring)
-                .with_learning(cfg.learning)
-                .with_filing(cfg.topics)
-                .with_instance_settings(bragnan_settings::Environment::default())
-                .with_feature_requests()
-                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats))
-                .with_own_checks(app_runtime.clone()),
+            tools,
             embedders: embedders.clone(),
             files: Some(stores.clone()),
             apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {

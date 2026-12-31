@@ -66,6 +66,11 @@ fn due_arg(args: &Value) -> Result<Option<Option<Due>>, ToolError> {
     }
 }
 
+fn rfc3339(t: OffsetDateTime) -> String {
+    t.format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_default()
+}
+
 fn repeat_arg(args: &Value) -> Option<Option<Repeat>> {
     str_arg(args, "repeat").map(Repeat::parse)
 }
@@ -220,6 +225,22 @@ impl Tool for ListTasks {
                 .map(|l| (l.id, l.name))
                 .collect();
             tx.commit().await.map_err(db_err)?;
+            ctx.plain.give(|| {
+                let list = |t: &tasks::TaskRow| {
+                    names.iter().find(|(id, _)| Some(*id) == t.list_id).map(|(_, name)| name)
+                };
+                let all: Vec<Value> = found
+                    .iter()
+                    .map(|t| {
+                        json!({
+                            "id": t.id, "title": t.title, "notes": t.notes, "status": t.status, "priority": t.priority,
+                            "due": t.due_at.map(|d| if t.due_has_time { rfc3339(d) } else { d.date().to_string() }),
+                            "list": list(t), "progress": t.progress, "left_to_you": t.assignee_agent,
+                        })
+                    })
+                    .collect();
+                json!({ "tasks": all })
+            });
             if found.is_empty() {
                 return Ok(ToolOutput {
                     content: "No matching tasks.".into(),

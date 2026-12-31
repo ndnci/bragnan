@@ -56,6 +56,7 @@ fn ctx(db: &Db, me: Scope, run_id: Uuid, call: &str) -> ToolCtx {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     }
 }
 

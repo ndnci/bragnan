@@ -187,6 +187,17 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                       {t("retry")}
                     </Button>
                   )}
+                {r.used_run_id && (
+                  <Explained info={tips("openUsed")}>
+                    <Button
+                      size="compact-xs"
+                      variant="subtle"
+                      onClick={() => go({ panel: null, request: r.used_run_id! })}
+                    >
+                      {t("openUsed")}
+                    </Button>
+                  </Explained>
+                )}
                 {r.log && (
                   <Button size="compact-xs" variant="subtle" onClick={() => setLog(r)}>
                     {t("log")}

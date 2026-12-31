@@ -2,6 +2,7 @@
 //! administrator (`BRAGNAN_SANDBOX_URL`), usually on the internal network, so it may be private;
 //! the request still goes through the egress guard (no cloud metadata, no redirects).
 
+use std::collections::BTreeMap;
 use std::future::Future;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
@@ -18,6 +19,7 @@ use bragnan_net::{Policy, Url, reqwest};
 use serde_json::Value;
 use uuid::Uuid;
 
+use crate::asking::{self, Answers};
 use crate::server::WAIT_HEADER;
 use crate::session::{CAMOUFLAGE, MAX_WAIT, MessageReply, MessageRequest, SessionRequest};
 use crate::workshop::{OpenRequest, Reach, Usage};
@@ -658,6 +660,7 @@ impl SandboxClient {
         software: Uuid,
         kits: Vec<String>,
         req: &RunRequest,
+        answers: Option<&dyn Answers>,
     ) -> Result<RunResult, Error> {
         let open = OpenRequest {
             reach: if req.network { Reach::Sites } else { Reach::Nothing },
@@ -667,16 +670,48 @@ impl SandboxClient {
             software_of: Some(software),
         };
         let session = self.open_workshop(home, &open).await?;
-        let done = Self::beside(&session, req).await;
+        // What the last run left is not this one's.
+        let ready = serde_json::json!({ "command": "rm -rf in out && mkdir -p in out" });
+        let done = match session.driver("run", ready).await {
+            Ok(_) => Self::beside(&session, req, true, answers).await,
+            Err(e) => Err(e),
+        };
         // Its place is somebody else's at once, and nothing of it stays in memory.
         session.close().await;
         done
     }
 
-    async fn beside(session: &SandboxSession, req: &RunRequest) -> Result<RunResult, Error> {
+    /// Runs a program that uses Bragnan while it runs (ADR-0290): what [`SandboxClient::run`] does, with somebody to
+    /// answer it.
+    pub async fn run_asking(&self, req: &RunRequest, answers: &dyn Answers) -> Result<RunResult, Error> {
+        let session = self
+            .open_session(&SessionRequest {
+                command: asking::driver(),
+                env: BTreeMap::new(),
+                network: req.network,
+                allow: req.allow.clone(),
+                out: req.out.clone(),
+                browser: false,
+                engine: None,
+                own: None,
+                call: false,
+            })
+            .await?;
+        let done = Self::beside(&session, req, false, Some(answers)).await;
+        session.close().await;
+        done
+    }
+
+    /// Runs a program in a session whose driver knows how to. `modules`: Node.js takes it for a module.
+    async fn beside(
+        session: &SandboxSession,
+        req: &RunRequest,
+        modules: bool,
+        answers: Option<&dyn Answers>,
+    ) -> Result<RunResult, Error> {
         let (file, program) = match req.language {
-            Language::Python => ("main.py", "python"),
-            Language::Node => ("main.mjs", "node"),
+            Language::Python => ("main.py", if modules { "python" } else { "python3" }),
+            Language::Node => (if modules { "main.mjs" } else { "main.js" }, "node"),
             Language::Bash => ("main.sh", "bash"),
             Language::App => {
                 return Err(Error::new(
@@ -689,10 +724,12 @@ impl SandboxClient {
             let params = serde_json::json!({ "path": path, "content_base64": content });
             session.driver("write", params).await
         };
-        // What the last run answered is not this one's answer.
-        let ready = serde_json::json!({ "command": "rm -rf in out && mkdir -p in out" });
-        session.driver("run", ready).await?;
         write(file.into(), &STANDARD.encode(&req.code)).await?;
+        if answers.is_some() {
+            for (name, content) in asking::MODULES {
+                write(name.into(), &STANDARD.encode(content)).await?;
+            }
+        }
         for f in &req.files {
             write(format!("in/{}", f.name), &f.content_base64).await?;
         }
@@ -701,9 +738,18 @@ impl SandboxClient {
         let until = Instant::now() + Duration::from_secs(u64::from(seconds) + 60);
         let start = serde_json::json!({ "command": [program, file], "timeout_secs": seconds });
         session.driver("start", start).await?;
+        let mut desk = answers.map(asking::Desk::new);
         let r = loop {
+            // Somebody who answers looks often; otherwise only the end matters.
+            let wait = match &mut desk {
+                Some(desk) => {
+                    desk.look(session).await?;
+                    0
+                }
+                None => 30,
+            };
             match session
-                .driver("state", serde_json::json!({ "wait_secs": 30 }))
+                .driver("state", serde_json::json!({ "wait_secs": wait }))
                 .await?
             {
                 // Stopped from outside: too much memory, too many files, or no room left on the disk.
@@ -1112,7 +1158,7 @@ impl SandboxSession {
 
     /// One request to the driver of an open workshop, and its answer; `None` when the workshop was stopped. What
     /// the driver refuses is a validation error, with its reason.
-    async fn driver(&self, method: &str, params: Value) -> Result<Option<Value>, Error> {
+    pub(crate) async fn driver(&self, method: &str, params: Value) -> Result<Option<Value>, Error> {
         let request = u64::from(Uuid::new_v4().as_fields().0);
         let message = serde_json::json!({
             "jsonrpc": "2.0", "id": request, "method": method, "params": params

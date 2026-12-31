@@ -26,8 +26,10 @@
 //! - [`workshop`]: a home that stays, for the software a person's assistant installs.
 //! - [`server`]: the controller's HTTP API.
 //! - [`client`]: what the worker uses to ask for a run.
+//! - [`asking`]: programs that use Bragnan while they run.
 
 pub mod archive;
+pub mod asking;
 pub mod client;
 pub mod docker;
 pub mod fit;

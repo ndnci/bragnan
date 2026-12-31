@@ -347,6 +347,7 @@ pub async fn look(
                 wake_prompt: v.wake_prompt.clone(),
                 max_wakes_per_day: Some(v.max_wakes_per_day),
                 permissions: serde_json::from_value(v.permissions.clone()).unwrap_or_default(),
+                uses: v.uses()?,
                 place: v.place,
                 minutes: Some(v.minutes),
             };

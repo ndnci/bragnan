@@ -101,6 +101,15 @@ impl Tool for FindFiles {
             )
             .await?;
             tx.commit().await.map_err(db_err)?;
+            ctx.plain.give(|| {
+                let all: Vec<Value> = listing
+                    .files
+                    .iter()
+                    .filter(|f| f.scan_status != ScanStatus::Infected)
+                    .map(|f| json!({ "id": f.id, "name": f.name, "type": f.mime, "size": f.size }))
+                    .collect();
+                json!({ "files": all })
+            });
             let found: Vec<String> = listing
                 .files
                 .iter()
@@ -255,6 +264,8 @@ impl ReadFile {
                 d.name
             )));
         }
+        ctx.plain
+            .give(|| json!({ "text": documents::part(&text.text, part), "part": part, "parts": parts }));
         let next = if part < parts {
             format!("This is not the whole text: part {} follows.", part + 1)
         } else {
@@ -475,6 +486,8 @@ impl Tool for ReadFile {
                 )));
             }
             let text = self.part(&ctx, &d, part).await?;
+            ctx.plain
+                .give(|| json!({ "text": text, "part": part, "parts": parts }));
             let next = if part < parts {
                 format!("This is not the whole file: part {} follows.", part + 1)
             } else {

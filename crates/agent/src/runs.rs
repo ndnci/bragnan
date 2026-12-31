@@ -1609,6 +1609,25 @@ pub async fn steer(db: &Db, scope: Scope, id: Uuid, text: &str) -> Result<Messag
 /// already running, with no message. These runs share one archived conversation, so the person's
 /// chat is untouched; Activity lists them like any other run.
 pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
+    start_apart(db, scope, "mcp", "Other apps (MCP)", None).await
+}
+
+/// The same for what the program of an automation uses in one of its runs (ADR-0290). What it costs, if something it reads does, counts
+/// in the budget of the automation.
+pub async fn start_program(db: &Db, scope: Scope, automation: Uuid) -> Result<Uuid, Error> {
+    let title = "Programs of automations";
+    start_apart(db, scope, crate::program_uses::TRIGGER, title, Some(automation))
+        .await
+        .map(|run| run.id)
+}
+
+async fn start_apart(
+    db: &Db,
+    scope: Scope,
+    trigger: &str,
+    title: &str,
+    automation: Option<Uuid>,
+) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;
     let (agent_id, workspace_id): (Uuid, Uuid) =
         sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
@@ -1618,9 +1637,10 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
             .map_err(db_err)?
             .ok_or_else(|| Error::new(ErrorKind::Conflict, "Your agent has not been set up yet."))?;
     let existing: Option<Uuid> = sqlx::query_scalar(
-        "SELECT conversation_id FROM runs WHERE user_id = $1 AND trigger = 'mcp' ORDER BY created_at DESC LIMIT 1",
+        "SELECT conversation_id FROM runs WHERE user_id = $1 AND trigger = $2 ORDER BY created_at DESC LIMIT 1",
     )
     .bind(scope.user_id)
+    .bind(trigger)
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -1630,13 +1650,14 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
             let id = new_id();
             sqlx::query(
                 "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, archived_at)
-                 VALUES ($1, $2, $3, $4, $5, 'Other apps (MCP)', now())",
+                 VALUES ($1, $2, $3, $4, $5, $6, now())",
             )
             .bind(id)
             .bind(scope.tenant_id)
             .bind(workspace_id)
             .bind(scope.user_id)
             .bind(agent_id)
+            .bind(title)
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -1645,8 +1666,8 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
     };
     let id = new_id();
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status, started_at)
-         VALUES ($1, $2, $3, $4, $5, $6, 'mcp', 'running', now()) RETURNING {RUN_COLUMNS}"
+        "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status, started_at, automation_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, 'running', now(), $8) RETURNING {RUN_COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -1654,6 +1675,8 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
     .bind(scope.user_id)
     .bind(agent_id)
     .bind(conversation_id)
+    .bind(trigger)
+    .bind(automation)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -1663,7 +1686,7 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
         id,
         None,
         EventType::RunStatus,
-        json!({ "status": "running", "trigger": "mcp" }),
+        json!({ "status": "running", "trigger": trigger }),
     )
     .await?;
     tx.commit().await.map_err(db_err)?;

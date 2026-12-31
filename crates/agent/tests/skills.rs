@@ -38,6 +38,7 @@ async fn proposed_skills_wait_for_review_and_stay_private() {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     };
     let registry = Registry::builtin();
     let save = registry.get("save_skill").expect("registered");
@@ -148,6 +149,7 @@ async fn a_skills_references_are_read_and_its_scripts_run_in_the_sandbox() {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     };
     let files = vec![
         SkillFile {

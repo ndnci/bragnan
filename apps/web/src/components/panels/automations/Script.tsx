@@ -38,12 +38,35 @@ import { SimpleBuilder } from "./Editor";
 import { PastLimits } from "./PastLimits";
 import { describeTrigger } from "./describe";
 
+type Use = { tool: string; name?: string; operation?: string; per_day?: number };
+
+/** What a program does in Bragnan by itself (ADR-0290), in words. */
+function useUsed() {
+  const t = useTranslations("automations.script.uses");
+  return (u: Use) =>
+    t.has(u.tool)
+      ? t(u.tool, { name: u.name ?? "", operation: u.operation ?? "", count: u.per_day ?? 0 })
+      : u.tool;
+}
+
+/** Those that hand the program something of the person's. */
+const READS = new Set([
+  "find_rows",
+  "list_tasks",
+  "find_files",
+  "read_file",
+  "calendar_list_events",
+  "api_read",
+]);
+
 type Permission = { tool: string; per_day: number; label: string };
 
 /** What a version may do: its sites, its wakes of the assistant, its permissions. */
 function Facts({ v }: { v: AutomationScript }) {
   const t = useTranslations("automations.script");
   const permissions = (v.permissions ?? []) as Permission[];
+  const uses = (v.uses ?? []) as Use[];
+  const used = useUsed();
   return (
     <ul className="m-0 flex list-none flex-col gap-1 p-0 text-xs" aria-label={t("factsLabel")}>
       <li>
@@ -55,6 +78,19 @@ function Facts({ v }: { v: AutomationScript }) {
         {v.place === "workshop" ? t("place.workshop", { minutes: v.minutes }) : t("place.sandbox")}
         {v.place === "workshop" && v.sites.length > 0 && ` ${t("place.workshopOnline")}`}
       </li>
+      {uses.length > 0 && (
+        <li>
+          <span className="text-muted">{t("uses.label")}</span>
+          <ul className="m-0 mt-0.5 flex list-disc flex-col gap-0.5 ps-5" data-testid="script-uses">
+            {uses.map((u) => (
+              <li key={[u.tool, u.name, u.operation].join(" ")}>{used(u)}</li>
+            ))}
+          </ul>
+          {v.sites.length > 0 && uses.some((u) => READS.has(u.tool)) && (
+            <p className="m-0 mt-0.5">{t("uses.online")}</p>
+          )}
+        </li>
+      )}
       <li>
         <span className="text-muted">{t("wakes")} </span>
         {v.max_wakes_per_day > 0 ? t("wakesPerDay", { count: v.max_wakes_per_day }) : t("noWakes")}
@@ -91,7 +127,9 @@ function Program({ v, open = false }: { v: AutomationScript; open?: boolean }) {
 function TestResult({ v }: { v: AutomationScript }) {
   const t = useTranslations("automations.script");
   const th = useTranslations("automations.history");
-  const test = v.test as { ok?: boolean; log?: string } | null | undefined;
+  const used = useUsed();
+  const test = v.test as
+    { ok?: boolean; log?: string; would?: (Use & { with: string })[] } | null | undefined;
   if (!test) {
     return (
       <InfoBadge info={t("untestedInfo")} size="xs" variant="light" color="gray">
@@ -109,6 +147,19 @@ function TestResult({ v }: { v: AutomationScript }) {
       >
         {test.ok ? t("tested") : t("testFailed")}
       </InfoBadge>
+      {test.would && test.would.length > 0 && (
+        <div className="text-xs" data-testid="script-would">
+          <p className="m-0">{t("uses.would")}</p>
+          <ul className="m-0 mt-0.5 flex list-disc flex-col gap-1 ps-5">
+            {test.would.map((w, i) => (
+              <li key={i}>
+                {used(w)}
+                <code className="block break-words text-[11px] text-muted">{w.with}</code>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {test.log && <Terminal title={th("log")} text={test.log} />}
     </div>
   );

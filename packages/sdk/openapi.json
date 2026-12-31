@@ -49041,6 +49041,14 @@
           },
           "trigger": {
             "type": "string"
+          },
+          "used_run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "What its program did in Bragnan by itself (ADR-0290): the request that shows it."
           }
         }
       },
@@ -49092,6 +49100,7 @@
           "summary",
           "max_wakes_per_day",
           "permissions",
+          "uses",
           "place",
           "minutes",
           "status",
@@ -49167,6 +49176,12 @@
               "null"
             ],
             "description": "The assistant's last test run: `{ok, ending, log, at}`."
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutomationUse"
+            }
           },
           "version": {
             "type": "integer",
@@ -49245,6 +49260,48 @@
           "webhook",
           "manual"
         ]
+      },
+      "AutomationUse": {
+        "type": "object",
+        "description": "One thing a version uses.",
+        "required": [
+          "tool"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its name when the version was written, for the person."
+          },
+          "on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The table or the API: its name as the assistant gives it, its id once the version is written, so that a new name changes\nnothing."
+          },
+          "operation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of an API: a method and a path, whose `{parts}` may be anything."
+          },
+          "per_day": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "What leaves Bragnan: how many times a day (in the time zone of the automation)."
+          },
+          "tool": {
+            "type": "string",
+            "description": "One of the tools a program may use."
+          }
+        }
       },
       "AutomationZone": {
         "type": "object",

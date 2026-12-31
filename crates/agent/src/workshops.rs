@@ -11,6 +11,7 @@ use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_files::{Download, Stores};
 use bragnan_queue::{NewJob, Queue};
+use bragnan_sandbox::asking::Answers;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::workshop::{OpenRequest, Reach, SNAPSHOTS};
 use bragnan_sandbox::{RunRequest, RunResult};
@@ -283,10 +284,18 @@ impl Bench<'_> {
     }
 
     /// Runs the program of an automation beside the workshop (ADR-0234): `home` holds what it keeps.
-    pub async fn beside(&self, home: Uuid, req: &RunRequest) -> Result<RunResult, Error> {
+    /// `answers`: who answers it while it runs, when it uses Bragnan (ADR-0290).
+    pub async fn beside(
+        &self,
+        home: Uuid,
+        req: &RunRequest,
+        answers: Option<&dyn Answers>,
+    ) -> Result<RunResult, Error> {
         let w = self.workshop().await?;
         let kits = crate::kits::folders(self.db).await?;
-        self.client.run_beside_workshop(home, w.id, kits, req).await
+        self.client
+            .run_beside_workshop(home, w.id, kits, req, answers)
+            .await
     }
 
     /// Archives the home. `before`: what is about to be installed.

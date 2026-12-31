@@ -59,6 +59,7 @@ impl World {
             embedder: None,
             envelope: env(),
             outside: false,
+            plain: Default::default(),
         }
     }
 

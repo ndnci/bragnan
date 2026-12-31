@@ -444,6 +444,11 @@ fn may(v: &Value) -> Vec<String> {
             ),
         },
     ];
+    lines.extend(
+        rows(&v["uses"])
+            .iter()
+            .map(|u| format!("In Bragnan, by itself: {}", used(u))),
+    );
     lines.extend(rows(&v["permissions"]).iter().map(|p| {
         format!(
             "Without asking you: {}, up to {} a day",
@@ -457,6 +462,26 @@ fn may(v: &Value) -> Vec<String> {
         None => "Test: none".to_owned(),
     });
     lines.iter().map(|l| clean(l)).collect()
+}
+
+/// What a program does in Bragnan by itself, in words.
+fn used(u: &Value) -> String {
+    let (name, most) = (text(u, "name"), format!("up to {} a day", u["per_day"]));
+    match text(u, "tool") {
+        "find_rows" => format!("reads the table “{name}”"),
+        "save_rows" => format!("adds and changes rows of the table “{name}”"),
+        "list_tasks" => "reads your tasks".into(),
+        "create_task" => "creates tasks".into(),
+        "update_task" => "changes your tasks".into(),
+        "find_files" => "looks for your files by name".into(),
+        "read_file" => "reads your files".into(),
+        "write_file" => "writes text files in your Files".into(),
+        "calendar_list_events" => "reads your calendars".into(),
+        "calendar_create_event" => format!("adds events to your calendars, {most}"),
+        "api_read" => format!("reads from {name}"),
+        "api_write" => format!("sends to {name} ({}), {most}", text(u, "operation")),
+        other => other.to_owned(),
+    }
 }
 
 /// Answers the change Bragnan proposes, once each part of it was shown.
@@ -604,6 +629,10 @@ mod tests {
         let v = json!({
             "sites": ["a.example", "b.example"], "max_wakes_per_day": 2, "wake_prompt": "Sum it up.",
             "permissions": [{ "tool": "browser_act", "per_day": 3, "label": "job applications" }],
+            "uses": [
+                { "tool": "find_rows", "on": "1", "name": "Offers" },
+                { "tool": "api_write", "on": "2", "name": "Blog", "operation": "POST /posts", "per_day": 2 },
+            ],
             "test": { "ok": false },
         });
         assert_eq!(
@@ -611,6 +640,8 @@ mod tests {
             [
                 "Reaches: a.example, b.example",
                 "Wakes Bragnan: at most 2 a day, and asks: Sum it up.",
+                "In Bragnan, by itself: reads the table “Offers”",
+                "In Bragnan, by itself: sends to Blog (POST /posts), up to 2 a day",
                 "Without asking you: job applications, up to 3 a day",
                 "Test: failed",
             ]
