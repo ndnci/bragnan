@@ -84,6 +84,8 @@ const drawings = {
     "M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06",
     "M15 19l2 2l4 -4",
   ],
+  /** Everything is accepted in this conversation. */
+  acceptAll: ["M7 12l5 5l10 -10", "M2 12l5 5m5 -5l5 -5"],
   goal: [
     "M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
     "M12 7a5 5 0 1 0 5 5",

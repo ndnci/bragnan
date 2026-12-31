@@ -876,6 +876,9 @@ pub struct ResearchSourcesConfig {
     /// Every scientific source at one stand-in, `{url}/{source}` (`BRAGNAN_PAPERS_URL`): tests only,
     /// refused in production.
     pub papers_url: Option<String>,
+    /// `BRAGNAN_PLACES_URL`: a Photon server of the administrator's own, on their network or not, where places are
+    /// looked for (ADR-0280). The public one otherwise.
+    pub places_url: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -3358,6 +3361,15 @@ fn research_sources_from(
         Some(_) => Some(subscription_url_from(get, "BRAGNAN_PAPERS_URL", "", mode)?),
         None => None,
     };
+    let places_url = get("BRAGNAN_PLACES_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty());
+    if places_url.as_deref().is_some_and(|u| !is_base_url(u)) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_PLACES_URL",
+            reason: "must be the address of a Photon server, like http://photon:2322".into(),
+        });
+    }
     let key = |var, file| -> Result<Option<Secret<String>>, ConfigError> {
         Ok(secret_from(get, var, file)?
             .map(|t| Secret::new(t.trim().to_owned()))
@@ -3373,6 +3385,7 @@ fn research_sources_from(
             "BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE",
         )?,
         papers_url,
+        places_url,
     })
 }
 
@@ -5155,6 +5168,10 @@ mod tests {
         .unwrap_or_else(|e| panic!("{e}"));
         assert!(!papers.papers);
         assert_eq!(papers.papers_contact.as_deref(), Some("lab@example.test"));
+        assert!(papers.places_url.is_none());
+        let places =
+            sources(&[("BRAGNAN_PLACES_URL", " http://photon:2322/ ")]).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(places.places_url.as_deref(), Some("http://photon:2322"));
         for bad in [
             [("BRAGNAN_WEB_SEARCH", "bing"), ("", "")],
             [
@@ -5167,6 +5184,7 @@ mod tests {
             ],
             [("BRAGNAN_PAPERS", "maybe"), ("", "")],
             [("BRAGNAN_PAPERS_CONTACT", "not an address"), ("", "")],
+            [("BRAGNAN_PLACES_URL", "photon:2322"), ("", "")],
         ] {
             assert!(sources(&bad).is_err(), "{bad:?}");
         }

@@ -20,6 +20,7 @@ import {
   type DraftItem,
 } from "@bragnan/client/draft";
 import { matching, taken } from "@bragnan/client/commands";
+import type { Accepting } from "@/accepting";
 import type { Opened } from "@/board";
 import { forget, pickFiles, pickPhotos, scanPages, takePicture, textFile, type PhoneFile } from "@/attach";
 import { stopSpeaking, useSpeaking } from "@/speaker";
@@ -32,7 +33,7 @@ import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
 import { Commands, useCommands, type Command } from "./Commands";
 import { MessageChips } from "./Chips";
-import { unchanged, useUsual, type Change, type Message } from "./message";
+import { emptyMessage, unchanged, useAccepts, useUsual, type Change, type Message } from "./message";
 import { More, type Pane } from "./More";
 import { Recent } from "./Recent";
 import { VoiceKept } from "./VoiceKept";
@@ -60,6 +61,7 @@ export function Composer({
   onOpen,
   pane,
   onPane: setPane,
+  accepting,
 }: {
   ref?: Ref<HostInstance>;
   input: RefObject<ComponentRef<typeof TextInput> | null>;
@@ -90,6 +92,8 @@ export function Composer({
   /** What is open of the +: a request that failed opens its list of models. */
   pane: Pane | null;
   onPane: (pane: Pane | null) => void;
+  /** Whether what is done in the conversation on screen is accepted beforehand (ADR-0283). */
+  accepting: Accepting | null;
 }) {
   const t = useTranslations("chat");
   const tc = useTranslations("common");
@@ -104,6 +108,7 @@ export function Composer({
   /** Something to tell the person, until they write again. */
   const [note, setNote] = useState<string | null>(null);
   const { text, draft, edits } = message;
+  const accepts = useAccepts(message, onChange, accepting);
   // While a message is changed, what is written is that message, whatever is being answered.
   const busy = answering && !edits;
   const scanWords = {
@@ -131,6 +136,7 @@ export function Composer({
   const commands = useCommands({
     message,
     onChange,
+    accepts,
     apart,
     working: busy,
     onAlone: onAlone && ((way) => onAlone(way, true)),
@@ -202,8 +208,13 @@ export function Composer({
     >
       {fitting.length > 0 && <Commands commands={fitting} onPick={pick} />}
       {/* What is said while it works is part of the request in progress: it is given nothing. */}
-      {!(busy && message.options === usual) && (
-        <MessageChips message={message} onChange={onChange} onOpen={setPane} />
+      {(accepts.on || !(busy && message.options === usual)) && (
+        <MessageChips
+          message={busy && message.options === usual ? emptyMessage : message}
+          onChange={onChange}
+          onOpen={setPane}
+          accepts={accepts}
+        />
       )}
       {draft.items.length > 0 && (
         <Attachments
@@ -326,6 +337,8 @@ export function Composer({
         onPane={setPane}
         message={message}
         onChange={onChange}
+        accepts={accepts}
+        kept={accepting && !edits ? accepting.on || usual.acceptAll : message.options.acceptAll}
         onPhotos={() => void add(pickPhotos)}
         onCamera={() => void add(takePicture)}
         onScan={() => void add(() => scanPages(scanWords))}

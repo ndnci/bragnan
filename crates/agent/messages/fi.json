@@ -341,6 +341,7 @@
   "the_model_did_not_answer": "Malli ei vastannut.",
   "waiting_for_your_answer": "Odotetaan vastaustasi.",
   "waiting_for_your_approval": "Odotetaan hyväksyntääsi.",
+  "looked_for_places_found": "Paikkoja etsitty: {n} löytyi.",
   "searched_scientific_papers_found": "Haettiin tieteellisiä artikkeleita: {n} löytyi.",
   "read_a_page_on": "Luettiin sivu osoitteessa {host}.",
   "done": "{title}: valmis",

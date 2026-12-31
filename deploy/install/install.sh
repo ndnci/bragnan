@@ -364,6 +364,7 @@ drives|on|||Online storage|People connect their Google Drive, OneDrive, Dropbox 
 edit_messages|on|||Changing a message|People ask an earlier message again in other words, and go from one version of the conversation to the other
 thoughts|on|||What Bragnan thinks|While a request works, people see what the model thinks at each step, when its provider gives it; it stays in the details of the answer
 self_check|on|||Checking before it answers|Bragnan goes over its answer point by point against what was asked, and corrects it before giving it
+accept_all|on|||Accept everything|In a conversation where the person turns it on, Bragnan stops asking before it acts, but for a few things such as paying
 advice|on|||Advice under an answer|When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
@@ -373,6 +374,7 @@ import_assistant|on|||Moving in with the help of the assistant|Bragnan looks at 
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
 pages|on|||Pages|Pages people arrange as they like with answers, tables, apps, notes and what their day holds
 weather|on|||Weather|The weather of a city on a page, read at Open-Meteo, which is free for what is not commercial
+maps|on|||Maps and places|Bragnan looks for real places in OpenStreetMap and shows them on a map whose streets open after a click
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed

@@ -594,20 +594,39 @@ Boxes and arrows: processes, decisions, systems.
 
 ### `view:map`
 
-Places on the world, or countries coloured by value.
+Places on a map, the stops of a way, or countries coloured by value.
 
 ````text
 ```view:map
 {
   "points": [
-    { "lat": 38.72, "lng": -9.14, "label": "Lisbon" }
+    {
+      "lat": 38.71165,
+      "lng": -9.13344,
+      "label": "Castle of São Jorge",
+      "text": "Opens at 9:00",
+      "address": "1100-129 Lisbon, Portugal"
+    },
+    { "lat": 38.71045, "lng": -9.13306, "label": "Cathedral", "rating": 4.5 }
   ],
-  "countries": [
-    { "code": "PT", "label": "Portugal" }
-  ]
+  "way": "walk"
 }
 ```
 ````
+
+The positions come from `find_places` ([the search of places](../operations/web-search.md#places)) or from the person, never from the
+memory of a model. `way` (`walk`, `bike`, `car` or `transit`) makes the points, in their order, the stops of one way. Instead of
+points, `countries` colours countries: `{ "code": "PT", "value": 12 }`.
+
+The map is first a drawing, for which nobody outside is asked. **See the streets** shows a real map, to move and to zoom, and the
+device remembers it. Its streets come from [OpenFreeMap](https://openfreemap.org), from data of
+[OpenStreetMap](https://www.openstreetmap.org/copyright): this free service then sees the address of your connection and the area that is
+shown, never your request.
+
+Each place opens in Google Maps, Apple Maps, Waze or OpenStreetMap, and a way in those that take all its stops: they work out the streets to
+follow. Between two stops, Bragnan draws a straight line, and says so of the distance.
+
+An administrator turns maps and the search of places off in **Administration → Features → Maps and places**: a map is then a drawing.
 
 ### `view:gallery`
 

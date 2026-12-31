@@ -2980,7 +2980,25 @@
     "pros": "Artı",
     "cons": "Eksi",
     "openTitle": "Aç {title}",
-    "openMap": "OpenStreetMap'te aç",
+    "places": {
+      "streets": "Sokakları gör",
+      "streetsAbout": "Taşıyıp yakınlaştırabileceğiniz sokakları içeren bir harita gösterir. Bu cihaz, sonraki haritalar için bunu hatırlar.",
+      "before": "Sokaklar, ücretsiz bir hizmet olan OpenFreeMap'ten gelir: bağlantınızın adresini ve gösterilen alanı görür, isteğinizi asla görmez.",
+      "failed": "Sokaklar yüklenemedi: OpenFreeMap yanıt vermiyor ya da tarayıcınız bunları çizemiyor. Bunun yerine çizim gösteriliyor.",
+      "drawing": "Çizime dön",
+      "drawingAbout": "Bragnan tarafından çizilen haritayı yeniden gösterir; bunun için dışarıdan kimseye sorulmaz. Bu cihaz bunu hatırlar.",
+      "way": "{by, select, walk {Yürüyerek} bike {Bisikletle} car {Arabayla} other {Toplu taşımayla}}: {stops, plural, one {# durak} other {# durak}}, kuş uçuşu {km} km",
+      "wayIn": "{app} içinde yol tarifi",
+      "wayInAbout": "{app} başka bir sekmede, bu yerlerle ve bu sırayla açılır. {app} bundan sonra bu yerleri bilir.",
+      "openIn": "Şurada aç…",
+      "page": "Sayfası",
+      "closer": "Yakınlaştır",
+      "farther": "Uzaklaştır",
+      "whole": "Tam ekran",
+      "notWhole": "Tam ekrandan çık",
+      "wheel": "Haritayı yakınlaştırmak için {key} + kaydırma kullanın",
+      "fingers": "Haritayı taşımak için iki parmağınızı kullanın"
+    },
     "otherDates": "Diğer tarihlerde:",
     "added": "Eklendi",
     "removed": "Kaldırıldı",
@@ -3812,6 +3830,7 @@
     "thinking": "Düşünme",
     "research": "Derin araştırma",
     "check": "Yanıtlamadan önce kontrol edin",
+    "accept": "Her şeyi kabul edin",
     "limits": "Bütçe ve süre",
     "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
     "change": "Değiştir",
@@ -3822,6 +3841,7 @@
     "keep": "Sonrakiler için sakla",
     "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
     "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+    "keepAcceptHint": "Her yeni konuşma her şey kabul edilmiş olarak başlar: Siz değiştirene kadar Bragnan size sormadan hareket eder.",
     "keepNone": "Seçeneksiz başla",
     "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
     "kept": "Sonraki istekler için saklandı"
@@ -12438,6 +12458,7 @@
       "agent_import_run": "Başka bir asistandan içe aktardı",
       "agent_import_archive_deleted": "Bir içe aktarmanın arşivini sildi",
       "agent_import_undo": "Bir içe aktarmanın getirdiklerini geri aldı",
+      "agent_accept_all": "Bir konuşmada her şeyin kabul edilip edilmediği değiştirildi",
       "backups_make": "Kendi verilerinin yedeğini istedi",
       "backups_delete": "Kendi verilerinin bir yedeğini sildi",
       "backups_restore": "Kendi verilerinin bir yedeğine geri döndü",
@@ -13406,6 +13427,7 @@
       "web_search": "Web'de ara",
       "web_read": "Bir web sayfasını oku",
       "paper_search": "Bilimsel makaleleri ara",
+      "find_places": "Yer arayın",
       "cancel_reminder": "Bir hatırlatıcıyı iptal et",
       "card_issue": "Sanal kart oluştur",
       "change_setting": "Bir ayarı değiştir",
@@ -13590,6 +13612,7 @@
       "web_search": "Yöneticinizin seçtiği hizmetle web'de arama yapar.",
       "web_read": "Bir web sayfasının veya web'deki bir belgenin metnini okur.",
       "paper_search": "Beş açık kaynakta bilimsel makaleleri ve ön baskıları arar.",
+      "find_places": "OpenStreetMap'te adresleri, dükkânları ve görülecek yerleri konumlarıyla birlikte bulur.",
       "cancel_reminder": "Hatırlatıcılarınızdan birini iptal eder.",
       "card_issue": "Bir satın alma için, tutarıyla sınırlı bir kart oluşturur.",
       "change_setting": "Tema, dil veya sessiz saatler gibi bir tercihi değiştirir; asla güvenlik veya izinleri değiştirmez.",
@@ -13774,6 +13797,7 @@
       "web_search": "Arama sözcüklerini, başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity veya Serper) gönderir ve başlıklar, adresler ve kısa alıntılar döndürür. Bulduğu şeyler web'den gelir: Bragnan bunları veri olarak işler, hiçbir zaman talimat olarak değil ve sonrasında gönderdiği şeyler için önce size sorar.",
       "web_read": "Bu sunucudan ve tarayıcı olmadan, herkese açık bir https sayfasını veya web'deki bir PDF, Word, Excel ya da PowerPoint dosyasını okur: oturum açma yok, tıklama yok, özel adres yok. Bir istek dışarıdan bir şey okuduğunda, yalnızca kendi sonuçlarının gösterdiği adresleri sormadan açar; diğer herhangi bir adres için önce size sorar, çünkü adresin kendisi verilerinizi dışarı gönderebilir. Rolünüzdeki web tarayıcısını gerektirir.",
       "paper_search": "Arama sözcüklerini arXiv, Europe PMC (PubMed ile birlikte), Crossref, OpenAlex ve Semantic Scholar'a gönderir; başlıkları, yazarları, dergileri, DOI'ları, özetleri ve varsa ücretsiz PDF'leri geri verir. Aramalar, bu hizmetlerin istediği gibi tüm sunucu için hız sınırlandırılmıştır. Sözcükler dışında hiçbir şeyiniz gönderilmez.",
+      "find_places": "Aranan adı, türü ve şehri OpenStreetMap'te ücretsiz bir arama olan Photon'a ya da yöneticinizin belirlediği sunucuya gönderir ve adları, adresleri ve konumları geri verir. Kimin sorduğunu hiçbir şey söylemez. Puanlama ya da açılış saatlerini bilmez ve aramalar tüm kurulum için sınırlıdır.",
       "cancel_reminder": "Gelecek hatırlatıcılarınızdan birini iptal eder: gelmez ve tekrarlanan bir hatırlatıcı kalıcı olarak durur.",
       "card_issue": "Bağladığınız kart çıkarıcıda, tek bir sitede tek bir satın alma için, tutarıyla sınırlı sanal bir kart oluşturur. Model numarayı asla görmez ve kart satın almadan sonra kendi kendine kapanır. Satın alma kurallarınızdan biri siteyi ve tutarı kapsamadığı sürece onaylarsınız.",
       "change_setting": "İstediğinizde tercihlerinizden birini değiştirir: tema, dil, saat dilimi, ad, ses, bildirimler, sessiz saatler, tarayıcı resimleri. Hesabınızı, parolanızı ve bu izinleri koruyan şeyler asla bu şekilde değiştirilemez.",
@@ -14784,6 +14808,12 @@
         "semantic_scholar_key": "Semantic Scholar API anahtarı",
         "semantic_scholar_keyHint": "Ücretsiz, Semantic Scholar web sitesinde istenir; yalnızca bu örnek içindir."
       },
+      "places": {
+        "name": "Yer arama",
+        "about": "Asistanın adresleri, dükkânları ve görülecek yerleri nerede aradığı. Olduğu gibi, ara sıra aramaları kabul eden Photon'un genel sunucusuyla çalışır: bu Bragnan günde {$placesPerDay} aramada durur.",
+        "url": "Kendi Photon'unuzun adresi",
+        "urlHint": "Boş: genel sunucu. Sizinki sınırsızdır ve http://photon:2322 gibi ağınızda olabilir."
+      },
       "together": {
         "name": "Together AI, küçük modeller eğitmek için",
         "about": "Küçük modelleri, insanların yazdığı veya okuduğu örnekler üzerinde eğitir. Örnekler Amerika Birleşik Devletleri'ndeki bu şirkete gönderilir ve her eğitim oradaki hesabınıza yansıtılır.",
@@ -15127,6 +15157,12 @@
         "value_on": "Açık: hava durumu bir sayfaya konabilir",
         "value_off": "Kapalı: Open-Meteo'dan hiçbir şey istenmez"
       },
+      "feature_maps": {
+        "name": "Haritalar ve yerler",
+        "about": "Asistan, OpenStreetMap'te gerçek yerleri (bir adres, bir mahallenin restoranları) bu sunucunun sorduğu ücretsiz bir hizmet olan Photon aracılığıyla arar: yalnızca aranan sözcükler gönderilir, kimin sorduğu asla gönderilmez. Bir yanıt bunları bir haritada gösterir; haritanın sokakları, kişi “Sokakları gör” düğmesine bastıktan sonra tarayıcının kendisinin sorduğu OpenFreeMap'ten gelir.",
+        "value_on": "Açık: yerler bulunur ve sokaklı bir haritada gösterilir",
+        "value_off": "Kapalı: bu hizmetlerden hiçbir şey istenmez ve harita bir çizimdir"
+      },
       "feature_tasks_alone": {
         "name": "Tek başına yapılan görevler",
         "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
@@ -15356,6 +15392,12 @@
         "about": "Yöneticiler, Bragnan'dan ayrılmadan bir şeyi onarmak için Yönetim'de bir bilgisayarda veya telefonda bu sunucunun terminalini açar. Biri sunucunun kendisinde bir kez izin verir, ardından her terminal kimlik doğrulama uygulamasından bir kod ister. Bragnan'ın asistanı buna asla erişemez.",
         "value_on": "Açık: sunucu yöneticileri bir tane açabilir",
         "value_off": "Kapalı: kimse bir tane açamaz"
+      },
+      "feature_accept_all": {
+        "name": "Her şeyi kabul edin",
+        "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+        "value_on": "Açık: her kişi bunu bir konuşmada açabilir",
+        "value_off": "Kapalı: asistan Özerklik'te seçildiği gibi her konuşmada sorar"
       },
       "dictation": {
         "name": "Herkes için dikte",
@@ -17520,6 +17562,19 @@
     "quote": "Yanıtta: “{quote}”",
     "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi.",
     "about": "Bragnan isteğinizi şöyle anladı. Bir taslak yazar, her maddeyle karşılaştırır ve uymayan kısımları düzeltir. Ardından zaten kontrol edilmiş tek bir yanıt görürsünüz. Bunu “Yanıtlamadan önce kontrol et” seçeneğiyle siz seçtiniz."
+  },
+  "acceptAll": {
+    "title": "Her şeyi kabul edin",
+    "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
+    "chip": "Her şey kabul edildi",
+    "about": "Bu konuşmada Bragnan size sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+    "remove": "Bana tekrar sor",
+    "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
+    "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
+    "still": "Bu konuşmada her şey kabul edildi, ancak bu, Bragnan'ın her zaman size sorduğu az sayıdaki şeyden biridir.",
+    "conversation": "Bu konuşmanın tamamında",
+    "usual": "Her yeni konuşma bununla başlar, sohbet uygulamalarında ve e-postayla da. Mesaj kutusu bunu gösterir ve tek bir konuşma için kaldırabilirsiniz.",
+    "usualCare": "Bragnan size sormadan bir şeyler gönderecek, değiştirecek ve silecek. Yanılabilir ve okudukları onu yanıltabilir."
   },
   "dislike": {
     "label": "Bu yanıtı beğenmiyorum",

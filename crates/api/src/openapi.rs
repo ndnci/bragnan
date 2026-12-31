@@ -451,6 +451,7 @@ use crate::{error, routes};
         routes::runs::pause,
         routes::runs::resume,
         routes::runs::set_urgent,
+        routes::runs::set_accept_all,
         routes::runs::retry,
         routes::runs::delete,
         routes::runs::conclude,

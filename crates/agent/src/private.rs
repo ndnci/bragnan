@@ -74,6 +74,7 @@ pub const IMPERSONAL: &[&str] = &[
     WEB_SEARCH,
     "web_read",
     "paper_search",
+    "find_places",
     "browser_open",
     "browser_read",
     "browser_act",

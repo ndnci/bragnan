@@ -1231,6 +1231,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
     // Everything, whatever the action: never for good.
     /^Until this request ends/,
     /^For an hour/,
+    /^In this whole conversation/,
   ]);
   await longer.getByRole("menuitem", { name: /^Always/ }).click();
   await expect(card).toHaveCount(0);

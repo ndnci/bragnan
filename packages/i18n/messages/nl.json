@@ -2980,7 +2980,25 @@
     "pros": "Voor",
     "cons": "Tegen",
     "openTitle": "Open {title}",
-    "openMap": "Open in OpenStreetMap",
+    "places": {
+      "streets": "De straten bekijken",
+      "streetsAbout": "Toont een kaart met straten die je kunt verplaatsen en zoomen. Dit apparaat onthoudt het voor de volgende kaarten.",
+      "before": "De straten komen van OpenFreeMap, een gratis dienst: die ziet het adres van je verbinding en het getoonde gebied, nooit je verzoek.",
+      "failed": "De straten konden niet worden geladen: OpenFreeMap antwoordt niet, of je browser kan ze niet tekenen. In plaats daarvan wordt de tekening getoond.",
+      "drawing": "Terug naar de tekening",
+      "drawingAbout": "Toont opnieuw de kaart die door Bragnan is getekend, waarvoor niemand buiten wordt gevraagd. Dit apparaat onthoudt het.",
+      "way": "{by, select, walk {Te voet} bike {Met de fiets} car {Met de auto} other {Met het openbaar vervoer}}: {stops, plural, one {# stop} other {# stops}}, {km} km in rechte lijn",
+      "wayIn": "Route in {app}",
+      "wayInAbout": "Opent {app} in een ander tabblad, met deze plaatsen in deze volgorde. {app} kent ze dan.",
+      "openIn": "Openen in…",
+      "page": "De pagina ervan",
+      "closer": "Inzoomen",
+      "farther": "Uitzoomen",
+      "whole": "Volledig scherm",
+      "notWhole": "Volledig scherm verlaten",
+      "wheel": "Gebruik {key} + scrollen om de kaart te zoomen",
+      "fingers": "Gebruik twee vingers om de kaart te verplaatsen"
+    },
     "otherDates": "Op andere data:",
     "added": "Toegevoegd",
     "removed": "Verwijderd",
@@ -3812,6 +3830,7 @@
     "thinking": "Denken",
     "research": "Diepgaand onderzoek",
     "check": "Controleren voordat je antwoordt",
+    "accept": "Alles accepteren",
     "limits": "Budget en tijd",
     "noLimits": "Geen eigen limieten: die van de instantie gelden.",
     "change": "Wijzigen",
@@ -3822,6 +3841,7 @@
     "keep": "Bewaren voor de volgende",
     "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
     "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+    "keepAcceptHint": "Elk nieuw gesprek begint met alles geaccepteerd: Bragnan handelt zonder je eerst te vragen, totdat je dit wijzigt.",
     "keepNone": "Beginnen zonder optie",
     "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
     "kept": "Bewaard voor de volgende verzoeken"
@@ -12438,6 +12458,7 @@
       "agent_import_run": "Geïmporteerd van een andere assistent",
       "agent_import_archive_deleted": "Archief van een import verwijderd",
       "agent_import_undo": "Heeft weggehaald wat een import had gebracht",
+      "agent_accept_all": "Gewijzigd of alles wordt geaccepteerd in een gesprek",
       "backups_make": "Heeft een back-up van de eigen gegevens aangevraagd",
       "backups_delete": "Heeft een back-up van de eigen gegevens verwijderd",
       "backups_restore": "Is teruggegaan naar een back-up van de eigen gegevens",
@@ -13406,6 +13427,7 @@
       "web_search": "Zoeken op het web",
       "web_read": "Een webpagina lezen",
       "paper_search": "Wetenschappelijke artikelen zoeken",
+      "find_places": "Plaatsen zoeken",
       "cancel_reminder": "Annuleer een herinnering",
       "card_issue": "Maak een virtuele kaart",
       "change_setting": "Wijzig een instelling",
@@ -13590,6 +13612,7 @@
       "web_search": "Doorzoekt het web met de dienst die je beheerder heeft gekozen.",
       "web_read": "Leest de tekst van een webpagina of van een document op het web.",
       "paper_search": "Zoekt wetenschappelijke artikelen en preprints in vijf open bronnen.",
+      "find_places": "Vindt adressen, winkels en bezienswaardigheden in OpenStreetMap, met waar ze zijn.",
       "cancel_reminder": "Annuleert een van je herinneringen.",
       "card_issue": "Maakt een kaart voor één aankoop, beperkt tot het bedrag ervan.",
       "change_setting": "Wijzigt een voorkeur zoals thema, taal of stille uren; nooit beveiliging of machtigingen.",
@@ -13774,6 +13797,7 @@
       "web_search": "Stuurt de woorden van de zoekopdracht, en niets anders, naar de door je beheerder gekozen zoekdienst (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity of Serper), en geeft titels, adressen en korte uittreksels terug. Wat het vindt komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verstuurt vraagt eerst aan jou.",
       "web_read": "Leest een openbare https-pagina, of een PDF-, Word-, Excel- of PowerPoint-bestand op het web, vanaf deze server en zonder browser: geen inloggen, geen klikken, geen privéadres. Zodra een verzoek iets van buitenaf heeft gelezen, opent het zonder te vragen alleen de adressen die de eigen resultaten toonden; elk ander adres vraagt eerst aan je, omdat het adres zelf je gegevens naar buiten kan sturen. Vereist de webbrowser in je rol.",
       "paper_search": "Stuurt de zoekwoorden naar arXiv, Europe PMC (met PubMed), Crossref, OpenAlex en Semantic Scholar, en geeft titels, auteurs, tijdschriften, DOI's, samenvattingen en gratis PDF's terug als die er zijn. De zoekopdrachten worden getemporiseerd voor de hele instantie, zoals deze diensten vragen. Er wordt niets van jou verzonden behalve de woorden.",
+      "find_places": "Stuurt de naam, het soort en de gezochte plaats naar Photon, een gratis zoekdienst in OpenStreetMap, of naar de server die je beheerder heeft aangewezen, en geeft namen, adressen en posities terug. Niets zegt wie er vraagt. Het kent geen beoordelingen of openingstijden, en zoekopdrachten zijn beperkt voor de hele instantie.",
       "cancel_reminder": "Annuleert een van jouw toekomstige herinneringen: deze zal niet aankomen en een herhalende herinnering stopt definitief.",
       "card_issue": "Maakt een virtuele kaart aan bij de kaartuitgever die je hebt verbonden, voor een enkele aankoop op een enkele site, beperkt tot het bedrag ervan. Het model ziet het nummer nooit en de kaart sluit vanzelf na de aankoop. Jij keurt het goed tenzij een van jouw aankoopregels de site en het bedrag dekt.",
       "change_setting": "Wijzigt een van jouw voorkeuren wanneer je erom vraagt: thema, taal, tijdzone, naam, stem, meldingen, stille uren, afbeeldingen van de browser. Wat jouw account beschermt, jouw wachtwoord en deze machtigingen kunnen nooit op deze manier worden gewijzigd.",
@@ -14784,6 +14808,12 @@
         "semantic_scholar_key": "Semantic Scholar API-sleutel",
         "semantic_scholar_keyHint": "Gratis, aangevraagd op de Semantic Scholar-website; het is alleen voor deze instantie."
       },
+      "places": {
+        "name": "Zoeken naar plaatsen",
+        "about": "Waar de assistent zoekt naar adressen, winkels en bezienswaardigheden. Het werkt zoals het is, met de publieke server van Photon, die incidentele zoekopdrachten accepteert: deze Bragnan stopt bij {$placesPerDay} per dag.",
+        "url": "Adres van je eigen Photon",
+        "urlHint": "Leeg: de publieke server. Die van jou heeft geen limiet en kan op je netwerk staan, zoals http://photon:2322."
+      },
       "together": {
         "name": "Together AI, om kleine modellen te trainen",
         "about": "Traint kleine modellen op voorbeelden die mensen schreven of lazen. De voorbeelden worden naar dit bedrijf in de Verenigde Staten gestuurd, en elke training wordt gefactureerd aan jouw account daar.",
@@ -15127,6 +15157,12 @@
         "value_on": "Aan: het weer kan op een pagina worden gezet",
         "value_off": "Uit: er wordt niets aan Open-Meteo gevraagd"
       },
+      "feature_maps": {
+        "name": "Kaarten en plaatsen",
+        "about": "De assistent zoekt naar echte plaatsen (een adres, de restaurants van een wijk) in OpenStreetMap, via Photon, een gratis dienst die deze server vraagt: alleen de gezochte woorden worden verstuurd, nooit wie er vraagt. Een antwoord toont ze op een kaart; de straten ervan komen van OpenFreeMap, die de browser zelf vraagt, zodra de persoon op “De straten bekijken” heeft gedrukt.",
+        "value_on": "Aan: plaatsen worden gevonden en getoond op een kaart met straten",
+        "value_off": "Uit: er wordt niets aan deze diensten gevraagd, en een kaart is een tekening"
+      },
       "feature_tasks_alone": {
         "name": "Taken alleen uitvoeren",
         "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
@@ -15356,6 +15392,12 @@
         "about": "Beheerders openen een terminal van deze server bij Beheer, op een computer of een telefoon, om iets te repareren zonder Bragnan te verlaten. Iemand staat het één keer toe op de server zelf, daarna vraagt elke terminal om een code uit de authenticator-app van de gebruiker. De assistent van Bragnan heeft er nooit toegang toe.",
         "value_on": "Aan: beheerders van de server mogen er een openen",
         "value_off": "Uit: niemand kan er een openen"
+      },
+      "feature_accept_all": {
+        "name": "Alles accepteren",
+        "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+        "value_on": "Aan: elke persoon kan het in een gesprek inschakelen",
+        "value_off": "Uit: de assistent vraagt in elk gesprek, zoals gekozen in Autonomie"
       },
       "dictation": {
         "name": "Dicteren voor iedereen",
@@ -17520,6 +17562,19 @@
     "quote": "In het antwoord: “{quote}”",
     "unavailable": "Dit antwoord kon niet worden gecontroleerd voordat het werd gegeven.",
     "about": "Dit is wat Bragnan heeft begrepen van je verzoek. Het schrijft een concept, vergelijkt het met elk punt en corrigeert wat niet past. Je ziet dan één antwoord, al gecontroleerd. Je hebt dit gekozen met “Controleren voordat je antwoordt”."
+  },
+  "acceptAll": {
+    "title": "Alles accepteren",
+    "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
+    "chip": "Alles geaccepteerd",
+    "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder je eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit je kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+    "remove": "Mij opnieuw vragen",
+    "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
+    "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",
+    "still": "Alles is geaccepteerd in dit gesprek, maar dit is een van de weinige dingen waarnaar Bragnan je altijd vraagt.",
+    "conversation": "In dit hele gesprek",
+    "usual": "Elk nieuw gesprek begint ermee, ook in chat-apps en via e-mail. Het berichtvak toont het, en je kunt het voor één gesprek weghalen.",
+    "usualCare": "Bragnan zal dingen verzenden, wijzigen en verwijderen zonder je eerst te vragen. Hij kan zich vergissen, en wat hij leest kan hem misleiden."
   },
   "dislike": {
     "label": "Ik vind dit antwoord niet leuk",

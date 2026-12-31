@@ -34,7 +34,7 @@ export function MakeApp({ runId }: { runId: string }) {
   return (
     <View style={styles.way}>
       <Button kind="plain" small label={t("title")} onPress={() => setOpen(true)} />
-      <Sheet open={open} title={t("title")} close={tv("close")} onClose={() => setOpen(false)}>
+      <Sheet scrolls open={open} title={t("title")} close={tv("close")} onClose={() => setOpen(false)}>
         {draft ? (
           <>
             <Note tone="ok">{ta("appMade", { name: draft.name ?? title })}</Note>

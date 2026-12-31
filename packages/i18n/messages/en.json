@@ -2980,7 +2980,25 @@
     "pros": "For",
     "cons": "Against",
     "openTitle": "Open {title}",
-    "openMap": "Open in OpenStreetMap",
+    "places": {
+      "streets": "See the streets",
+      "streetsAbout": "Shows a map with streets that you can move and zoom. This device remembers it for the next maps.",
+      "before": "The streets come from OpenFreeMap, a free service: it sees the address of your connection and the area shown, never your request.",
+      "failed": "The streets did not come: OpenFreeMap does not answer, or your browser cannot draw them. The drawing is shown instead.",
+      "drawing": "Back to the drawing",
+      "drawingAbout": "Shows the map drawn by Bragnan again, for which nobody outside is asked. This device remembers it.",
+      "way": "{by, select, walk {On foot} bike {By bike} car {By car} other {By public transport}}: {stops, plural, one {# stop} other {# stops}}, {km} km in a straight line",
+      "wayIn": "Way in {app}",
+      "wayInAbout": "Opens {app} in another tab, with these places in this order. {app} then knows them.",
+      "openIn": "Open in…",
+      "page": "Its page",
+      "closer": "Zoom in",
+      "farther": "Zoom out",
+      "whole": "Full screen",
+      "notWhole": "Leave full screen",
+      "wheel": "Use {key} + scroll to zoom the map",
+      "fingers": "Use two fingers to move the map"
+    },
     "otherDates": "On other dates:",
     "added": "Added",
     "removed": "Removed",
@@ -3812,6 +3830,7 @@
     "thinking": "Thinking",
     "research": "Deep research",
     "check": "Check before answering",
+    "accept": "Accept everything",
     "limits": "Budget and time",
     "noLimits": "None of their own: those of the instance apply.",
     "change": "Change",
@@ -3822,6 +3841,7 @@
     "keep": "Keep for the next ones",
     "keepHint": "Every new request starts with these options, until you change them.",
     "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+    "keepAcceptHint": "Every new conversation starts with everything accepted: Bragnan acts without asking you first, until you change it.",
     "keepNone": "Start with no option",
     "keepNoneHint": "The next requests are given nothing by default any more.",
     "kept": "Kept for the next requests"
@@ -12438,6 +12458,7 @@
       "agent_import_run": "Imported from another assistant",
       "agent_import_archive_deleted": "Deleted the archive of an import",
       "agent_import_undo": "Took away what an import had brought",
+      "agent_accept_all": "Changed whether everything is accepted in a conversation",
       "backups_make": "Asked for a backup of their own data",
       "backups_delete": "Deleted a backup of their own data",
       "backups_restore": "Went back to a backup of their own data",
@@ -13406,6 +13427,7 @@
       "web_search": "Search the web",
       "web_read": "Read a web page",
       "paper_search": "Search scientific papers",
+      "find_places": "Look for places",
       "cancel_reminder": "Cancel a reminder",
       "card_issue": "Make a virtual card",
       "change_setting": "Change a setting",
@@ -13590,6 +13612,7 @@
       "web_search": "Searches the web with the service your administrator chose.",
       "web_read": "Reads the text of a web page or of a document on the web.",
       "paper_search": "Searches scientific papers and preprints in five open sources.",
+      "find_places": "Finds addresses, shops and sights in OpenStreetMap, with where they are.",
       "cancel_reminder": "Cancels one of your reminders.",
       "card_issue": "Makes a card for one purchase, limited to its amount.",
       "change_setting": "Changes a preference such as the theme, language or quiet hours; never security or permissions.",
@@ -13774,6 +13797,7 @@
       "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity or Serper), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
       "web_read": "Reads a public https page, or a PDF, Word, Excel or PowerPoint file on the web, from this server and without a browser: no sign-in, no clicks, no private address. Once a request has read something from outside, it opens without asking only the addresses its own results showed; any other one asks you first, since the address itself could send your data out. Needs the web browser in your role.",
       "paper_search": "Sends the words of the search to arXiv, Europe PMC (with PubMed), Crossref, OpenAlex and Semantic Scholar, and gives back titles, authors, journals, DOIs, abstracts and free PDFs when there are some. The searches are paced for the whole instance, as these services ask. Nothing of yours is sent besides the words.",
+      "find_places": "Sends the name, the kind and the town looked for to Photon, a free search in OpenStreetMap, or to the server your administrator named, and gives back names, addresses and positions. Nothing says who asks. It knows no rating nor opening hours, and searches are limited for the whole instance.",
       "cancel_reminder": "Cancels one of your coming reminders: it will not arrive, and one that repeats stops for good.",
       "card_issue": "Makes a virtual card at the card issuer you connected, for a single purchase on a single site, limited to its amount. The model never sees the number, and the card closes by itself after the purchase. You approve it unless one of your purchase rules covers the site and the amount.",
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
@@ -14784,6 +14808,12 @@
         "semantic_scholar_key": "Semantic Scholar API key",
         "semantic_scholar_keyHint": "Free, asked for on the Semantic Scholar website; it is only for this instance."
       },
+      "places": {
+        "name": "Search of places",
+        "about": "Where the assistant looks for addresses, shops and sights. It works as it is, with the public server of Photon, which accepts occasional searches: this Bragnan stops at {$placesPerDay} a day.",
+        "url": "Address of your own Photon",
+        "urlHint": "Empty: the public server. Yours has no limit, and may be on your network, like http://photon:2322."
+      },
       "together": {
         "name": "Together AI, to train small models",
         "about": "Trains small models on examples people wrote or read. The examples are sent to this company in the United States, and each training is billed to your account there.",
@@ -15127,6 +15157,12 @@
         "value_on": "On: the weather can be put on a page",
         "value_off": "Off: nothing is asked of Open-Meteo"
       },
+      "feature_maps": {
+        "name": "Maps and places",
+        "about": "The assistant looks for real places (an address, the restaurants of a district) in OpenStreetMap, through Photon, a free service that this server asks: only the words looked for are sent, never who asks. An answer shows them on a map; its streets come from OpenFreeMap, which the browser asks itself, once the person has pressed “See the streets”.",
+        "value_on": "On: places are found and shown on a map with streets",
+        "value_off": "Off: nothing is asked of these services, and a map is a drawing"
+      },
       "feature_tasks_alone": {
         "name": "Tasks done alone",
         "about": "The assistant begins by itself the tasks people leave to it, one at a time for each person, and tells them when they can read the result.",
@@ -15356,6 +15392,12 @@
         "about": "Administrators open a terminal of this server in Administration, on a computer or a phone, to repair something without leaving Bragnan. Somebody allows it once on the server itself, then every terminal asks for a code from their authenticator app. Bragnan’s assistant never has access to it.",
         "value_on": "On: administrators of the server may open one",
         "value_off": "Off: nobody can open one"
+      },
+      "feature_accept_all": {
+        "name": "Accept everything",
+        "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
+        "value_on": "On: each person can turn it on in a conversation",
+        "value_off": "Off: the assistant asks in every conversation, as chosen in Autonomy"
       },
       "dictation": {
         "name": "Dictation for everyone",
@@ -17520,6 +17562,19 @@
     "quote": "In the answer: “{quote}”",
     "unavailable": "This answer could not be checked before it was given.",
     "about": "This is what Bragnan understood of your request. It writes a draft, compares it with each point, and corrects what does not fit. You then see one answer, already checked. You chose this with “Check before answering”."
+  },
+  "acceptAll": {
+    "title": "Accept everything",
+    "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
+    "chip": "Everything accepted",
+    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+    "remove": "Ask me again",
+    "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
+    "shared": "Others write in this conversation: what is done there is accepted one by one.",
+    "still": "Everything is accepted in this conversation, but this is one of the few things Bragnan always asks you.",
+    "conversation": "In this whole conversation",
+    "usual": "Every new conversation starts with it, in chat apps and by email too. The message box shows it, and you can take it away for one conversation.",
+    "usualCare": "Bragnan will send, change and delete things without asking you first. It can be wrong, and what it reads can mislead it."
   },
   "dislike": {
     "label": "I do not like this answer",

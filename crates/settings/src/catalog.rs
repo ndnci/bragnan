@@ -1014,6 +1014,10 @@ pub const UNITS: &[Unit] = &[
         "feature_self_check",
         &[switch("BRAGNAN_FEATURE_SELF_CHECK", "on")],
     ),
+    feature(
+        "feature_accept_all",
+        &[switch("BRAGNAN_FEATURE_ACCEPT_ALL", "on")],
+    ),
     feature("feature_advice", &[switch("BRAGNAN_FEATURE_ADVICE", "on")]),
     feature(
         "feature_compare_models",
@@ -1038,6 +1042,7 @@ pub const UNITS: &[Unit] = &[
     feature("feature_tables", &[switch("BRAGNAN_FEATURE_TABLES", "on")]),
     feature("feature_pages", &[switch("BRAGNAN_FEATURE_PAGES", "on")]),
     feature("feature_weather", &[switch("BRAGNAN_FEATURE_WEATHER", "on")]),
+    feature("feature_maps", &[switch("BRAGNAN_FEATURE_MAPS", "on")]),
     feature(
         "feature_tasks_alone",
         &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
@@ -1351,6 +1356,12 @@ pub const UNITS: &[Unit] = &[
             ),
         ],
     },
+    // Where the assistant looks for places (ADR-0280): the public Photon, unless an administrator has their own.
+    alone(
+        "places",
+        Group::Services,
+        &[field("url", "BRAGNAN_PLACES_URL", Kind::Text)],
+    ),
     // Where small models are trained on examples (ADR-0114). The key only ever goes to Together AI.
     Unit {
         id: "together",
@@ -1725,13 +1736,21 @@ mod tests {
                 Accept::Password => assert!(u.sensitive && !secret, "{}", u.id),
                 // Its screen asks for the password by itself when it must.
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
-                // address is where people's notifications go; whether this installation is counted, and
+                // address is where people's notifications go; the service of places, which is told what people
+                // look for; whether this installation is counted, and
                 // whether the browser hides that a program drives it, which are answered where they
                 // are explained. A feature that opens a way in, or lets something out, is read about first.
                 Accept::Screen => assert!(
                     secret
                         || u.feature().is_some_and(|f| f.sensitive)
-                        || ["signal", "gotify", "install_count", "browser_camouflage"].contains(&u.id),
+                        || [
+                            "signal",
+                            "gotify",
+                            "places",
+                            "install_count",
+                            "browser_camouflage"
+                        ]
+                        .contains(&u.id),
                     "{} could be applied: say so in accept()",
                     u.id
                 ),

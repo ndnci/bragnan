@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/mobile",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "private": true,
   "license": "Apache-2.0",
   "description": "Bragnan for iOS and Android: paired directly with your own instance.",
@@ -29,6 +29,7 @@
     "@bragnan/client": "workspace:*",
     "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
+    "@bragnan/maps": "workspace:*",
     "@bragnan/presence": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@bragnan/wake": "workspace:*",

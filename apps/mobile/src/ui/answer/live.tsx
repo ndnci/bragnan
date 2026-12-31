@@ -200,7 +200,7 @@ function Times({
       return { value: String(seconds), label: seconds ? t(unit, { n }) : none };
     });
   return (
-    <Sheet open={open} title={t("settings")} close={tv("close")} onClose={onClose}>
+    <Sheet scrolls open={open} title={t("settings")} close={tv("close")} onClose={onClose}>
       <Small>{`${api} · ${now.asks}`}</Small>
       <Pick
         label={t("keep")}

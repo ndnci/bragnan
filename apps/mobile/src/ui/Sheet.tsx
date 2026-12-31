@@ -1,6 +1,6 @@
 /** What comes up from the bottom of the screen: a title, a way out, and its content. */
 import { useEffect, useRef, type ReactNode } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "./kit";
 import { useTheme } from "./theme";
@@ -13,6 +13,7 @@ export function Sheet({
   closeLabel,
   onClose,
   onGone,
+  scrolls = false,
   children,
 }: {
   open: boolean;
@@ -24,6 +25,8 @@ export function Sheet({
   onClose: () => void;
   /** Once it has left the screen: an iPhone opens nothing else before. */
   onGone?: () => void;
+  /** Its content is moved under the finger when it is taller than the sheet; without it, it does so by itself. */
+  scrolls?: boolean;
   children: ReactNode;
 }) {
   const theme = useTheme();
@@ -54,7 +57,17 @@ export function Sheet({
             </Text>
             <Button kind="plain" label={close} accessibilityLabel={closeLabel} onPress={onClose} />
           </View>
-          {children}
+          {scrolls ? (
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              style={styles.body}
+              contentContainerStyle={styles.content}
+            >
+              {children}
+            </ScrollView>
+          ) : (
+            children
+          )}
         </SafeAreaView>
       </KeyboardAvoidingView>
     </Modal>
@@ -66,5 +79,7 @@ const styles = StyleSheet.create({
   shade: { flex: 1, backgroundColor: "#0006" },
   sheet: { borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 16, gap: 10, maxHeight: "75%" },
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 },
+  body: { flexShrink: 1, flexGrow: 0 },
+  content: { gap: 10 },
   title: { flex: 1, fontSize: 16, lineHeight: 22, fontWeight: "700" },
 });

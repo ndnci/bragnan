@@ -2980,7 +2980,25 @@
     "pros": "Puolesta",
     "cons": "Vastaan",
     "openTitle": "Avaa {title}",
-    "openMap": "Avaa OpenStreetMapissa",
+    "places": {
+      "streets": "Näytä kadut",
+      "streetsAbout": "Näyttää kartan katuineen, jota voit siirtää ja zoomata. Tämä laite muistaa sen seuraavia karttoja varten.",
+      "before": "Kadut tulevat OpenFreeMapista, ilmaisesta palvelusta: se näkee yhteytesi osoitteen ja näytettävän alueen, ei koskaan pyyntöäsi.",
+      "failed": "Kadut eivät tulleet näkyviin: OpenFreeMap ei vastaa tai selaimesi ei pysty piirtämään niitä. Sen sijaan näytetään piirros.",
+      "drawing": "Takaisin piirrokseen",
+      "drawingAbout": "Näyttää jälleen kartan, jonka Bragnan on piirtänyt ja jota varten keneltäkään ulkopuoliselta ei kysytä. Tämä laite muistaa sen.",
+      "way": "{by, select, walk {Jalan} bike {Pyörällä} car {Autolla} other {Joukkoliikenteellä}}: {stops, plural, one {# kohde} other {# kohdetta}}, {km} km linnuntietä",
+      "wayIn": "Reitti sovelluksessa {app}",
+      "wayInAbout": "Avaa palvelun {app} toiseen välilehteen, paikat tässä järjestyksessä. {app} saa silloin tietää ne.",
+      "openIn": "Avaa…",
+      "page": "Sen sivu",
+      "closer": "Lähennä",
+      "farther": "Loitonna",
+      "whole": "Koko näyttö",
+      "notWhole": "Poistu koko näytöstä",
+      "wheel": "Käytä {key} + vieritystä kartan zoomaamiseen",
+      "fingers": "Käytä kahta sormea kartan siirtämiseen"
+    },
     "otherDates": "Muina päivinä:",
     "added": "Lisätty",
     "removed": "Poistettu",
@@ -3812,6 +3830,7 @@
     "thinking": "Ajattelu",
     "research": "Syvä tutkimus",
     "check": "Tarkista ennen vastaamista",
+    "accept": "Hyväksy kaikki",
     "limits": "Budjetti ja aika",
     "noLimits": "Ei omia rajoja: instanssin rajat ovat voimassa.",
     "change": "Muuta",
@@ -3822,6 +3841,7 @@
     "keep": "Säilytä seuraaville",
     "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
     "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+    "keepAcceptHint": "Jokainen uusi keskustelu alkaa niin, että kaikki on hyväksytty: Bragnan toimii kysymättä sinulta ensin, kunnes muutat asetusta.",
     "keepNone": "Aloita ilman valintaa",
     "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
     "kept": "Säilytetty seuraaville pyynnöille"
@@ -12438,6 +12458,7 @@
       "agent_import_run": "Tuonti toisesta avustajasta",
       "agent_import_archive_deleted": "Poisti tuonnin arkiston",
       "agent_import_undo": "Poisti tuonnin tuomat tiedot",
+      "agent_accept_all": "Muutti sitä, onko kaikki hyväksytty keskustelussa",
       "backups_make": "Pyysi varmuuskopiota omista tiedoistaan",
       "backups_delete": "Poisti varmuuskopion omista tiedoistaan",
       "backups_restore": "Palasi varmuuskopioon omista tiedoistaan",
@@ -13406,6 +13427,7 @@
       "web_search": "Hae verkosta",
       "web_read": "Lue verkkosivu",
       "paper_search": "Hae tieteellisiä artikkeleita",
+      "find_places": "Etsi paikkoja",
       "cancel_reminder": "Peruuta muistutus",
       "card_issue": "Tee virtuaalikortti",
       "change_setting": "Muuta asetusta",
@@ -13590,6 +13612,7 @@
       "web_search": "Hakee verkosta palvelulla, jonka ylläpitäjäsi valitsi.",
       "web_read": "Lukee verkkosivun tai verkossa olevan asiakirjan tekstin.",
       "paper_search": "Etsii tieteellisiä artikkeleita ja esijulkaisuja viidestä avoimesta lähteestä.",
+      "find_places": "Löytää osoitteita, kauppoja ja nähtävyyksiä OpenStreetMapista sekä niiden sijainnit.",
       "cancel_reminder": "Peruuttaa yhden muistutuksistasi.",
       "card_issue": "Luo kortin yhtä ostosta varten, rajoitettuna sen summaan.",
       "change_setting": "Muuttaa asetusta, kuten teemaa, kieltä tai hiljaisia tunteja; ei koskaan turvallisuutta tai käyttöoikeuksia.",
@@ -13774,6 +13797,7 @@
       "web_search": "Lähettää haun sanat, eikä mitään muuta, järjestelmänvalvojasi valitsemaan hakupalveluun (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity tai Serper), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydetyt tiedot tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää sen jälkeen kysyy ensin sinulta.",
       "web_read": "Lukee julkisen https-sivun tai PDF-, Word-, Excel- tai PowerPoint-tiedoston verkossa tältä palvelimelta ja ilman selainta: ei kirjautumista, ei napsautuksia, ei yksityistä osoitetta. Kun pyyntö on lukenut jotain ulkopuolelta, se avaa kysymättä vain osoitteet, jotka sen omat tulokset näyttivät; mikä tahansa muu osoite kysyy sinulta ensin, koska osoite itse voisi lähettää tietosi ulos. Tarvitsee roolissasi olevaa verkkoselainta.",
       "paper_search": "Lähettää hakusanat arXiviin, Europe PMC:hen (johon kuuluu PubMed), Crossrefiin, OpenAlexiin ja Semantic Scholariin, ja palauttaa otsikot, tekijät, lehdet, DOI-tunnukset, tiivistelmät ja ilmaiset PDF-tiedostot, kun niitä on. Hakuja hidastetaan koko instanssin osalta, kuten nämä palvelut pyytävät. Mitään sinun tietojasi ei lähetetä hakusanojen lisäksi.",
+      "find_places": "Lähettää haetun nimen, lajin ja kaupungin Photonille, ilmaiseen OpenStreetMap-hakuun, tai järjestelmänvalvojan nimeämälle palvelimelle, ja palauttaa nimet, osoitteet ja sijainnit. Mikään ei kerro, kuka kysyy. Se ei tunne arvioita eikä aukioloaikoja, ja haut ovat rajoitettuja koko instanssille.",
       "cancel_reminder": "Peruuttaa yhden tulevista muistutuksistasi: se ei saavu, ja toistuva muistutus lakkaa pysyvästi.",
       "card_issue": "Luo virtuaalikortin yhdistämässäsi kortinlaskuttajassa yhtä ostosta varten yhdellä sivustolla, rajoitettuna sen summaan. Malli ei koskaan näe numeroa, ja kortti sulkeutuu itsestään oston jälkeen. Hyväksyt sen, ellei joku ostosäännöistäsi kata sivustoa ja summaa.",
       "change_setting": "Muuttaa yhtä asetuksistasi, kun pyydät: teema, kieli, aikavyöhyke, nimi, ääni, ilmoitukset, hiljaiset tunnit, selaimen kuvat. Sitä, mikä suojaa tiliäsi, salasanaasi ja näitä oikeuksia, ei voi koskaan muuttaa tällä tavalla.",
@@ -14784,6 +14808,12 @@
         "semantic_scholar_key": "Semantic Scholar API -avain",
         "semantic_scholar_keyHint": "Ilmainen, pyydetään Semantic Scholar -verkkosivustolla; se on vain tälle instanssille."
       },
+      "places": {
+        "name": "Paikkojen haku",
+        "about": "Mistä avustaja etsii osoitteita, kauppoja ja nähtävyyksiä. Se toimii sellaisenaan Photonin julkisella palvelimella, joka hyväksyy satunnaisia hakuja: tämä Bragnan pysähtyy {$placesPerDay} hakuun päivässä.",
+        "url": "Oman Photon-palvelimesi osoite",
+        "urlHint": "Tyhjä: julkinen palvelin. Omassasi ei ole rajaa, ja se voi olla verkossasi, kuten http://photon:2322."
+      },
       "together": {
         "name": "Together AI, pienten mallien kouluttamiseen",
         "about": "Kouluttaa pieniä malleja esimerkeillä, jotka ihmiset kirjoittivat tai lukivat. Esimerkit lähetetään tälle yritykselle Yhdysvaltoihin, ja jokainen koulutus veloitetaan tililtäsi siellä.",
@@ -15127,6 +15157,12 @@
         "value_on": "Päällä: sää voidaan laittaa sivulle",
         "value_off": "Pois: Open-Meteolta ei kysytä mitään"
       },
+      "feature_maps": {
+        "name": "Kartat ja paikat",
+        "about": "Avustaja etsii todellisia paikkoja (osoitteen, kaupunginosan ravintolat) OpenStreetMapista Photonin kautta, ilmaisesta palvelusta, jota tämä palvelin kysyy: vain haetut sanat lähetetään, ei koskaan kuka kysyy. Vastaus näyttää ne kartalla; sen kadut tulevat OpenFreeMapista, jota selain kysyy itse, kun henkilö on painanut ”Näytä kadut”.",
+        "value_on": "Päällä: paikat löydetään ja näytetään kartalla katuineen",
+        "value_off": "Pois: näiltä palveluilta ei kysytä mitään, ja kartta on piirros"
+      },
       "feature_tasks_alone": {
         "name": "Yksin tehtävät tehtävät",
         "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
@@ -15356,6 +15392,12 @@
         "about": "Ylläpitäjät avaavat tämän palvelimen päätteen kohdassa Ylläpito tietokoneella tai puhelimella korjatakseen jotain poistumatta Bragnanista. Joku sallii sen kerran itse palvelimella, minkä jälkeen jokainen pääte pyytää koodin käyttäjän todennussovelluksesta. Bragnanin avustajalla ei ole siihen koskaan pääsyä.",
         "value_on": "Päällä: palvelimen ylläpitäjät voivat avata yhden",
         "value_off": "Pois: kukaan ei voi avata yhtään"
+      },
+      "feature_accept_all": {
+        "name": "Hyväksy kaikki",
+        "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+        "value_on": "Päällä: jokainen voi ottaa sen käyttöön keskustelussa",
+        "value_off": "Pois: avustaja kysyy jokaisessa keskustelussa, kuten Autonomiassa on valittu"
       },
       "dictation": {
         "name": "Sanelu kaikille",
@@ -17520,6 +17562,19 @@
     "quote": "Vastauksessa: ”{quote}”",
     "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista.",
     "about": "Tämän Bragnan ymmärsi pyynnöstäsi. Se kirjoittaa luonnoksen, vertaa sitä jokaiseen kohtaan ja korjaa sen, mikä ei sovi. Näet sitten yhden vastauksen, joka on jo tarkistettu. Valitsit tämän valinnalla ”Tarkista ennen vastaamista”."
+  },
+  "acceptAll": {
+    "title": "Hyväksy kaikki",
+    "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
+    "chip": "Kaikki hyväksytty",
+    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy silti ennen kuin maksaa, poistaa holvisi merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+    "remove": "Kysy minulta uudelleen",
+    "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
+    "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
+    "still": "Kaikki on hyväksytty tässä keskustelussa, mutta tämä on yksi niistä harvoista asioista, joista Bragnan kysyy sinulta aina.",
+    "conversation": "Koko tässä keskustelussa",
+    "usual": "Jokainen uusi keskustelu alkaa sillä, myös chat-sovelluksissa ja sähköpostitse. Viestikenttä näyttää sen, ja voit poistaa sen käytöstä yhdessä keskustelussa.",
+    "usualCare": "Bragnan lähettää, muuttaa ja poistaa asioita kysymättä sinulta ensin. Se voi olla väärässä, ja se mitä se lukee voi johtaa sitä harhaan."
   },
   "dislike": {
     "label": "En pidä tästä vastauksesta",

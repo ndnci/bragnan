@@ -74,7 +74,7 @@ impl Reason {
         alone(self.as_str())
     }
 
-    fn as_str(&self) -> &'static str {
+    pub(crate) fn as_str(&self) -> &'static str {
         match self {
             Reason::OutsideContent => OUTSIDE_CONTENT,
             Reason::UnknownAddress(_) => UNKNOWN_ADDRESS,
@@ -83,6 +83,13 @@ impl Reason {
             Reason::SecondOpinion(_) => SECOND_OPINION,
             Reason::OwnCheck(_) => OWN_CHECK,
             Reason::OwnCheckFailed(_) => OWN_CHECK_FAILED,
+        }
+    }
+
+    fn site(&self) -> Option<&str> {
+        match self {
+            Reason::UnknownAddress(site) => Some(site),
+            _ => None,
         }
     }
 
@@ -97,7 +104,7 @@ impl Reason {
     }
 }
 
-fn alone(reason: &str) -> bool {
+pub(crate) fn alone(reason: &str) -> bool {
     matches!(
         reason,
         SECRET | TRAP | SECOND_OPINION | OWN_CHECK | OWN_CHECK_FAILED
@@ -206,6 +213,9 @@ pub enum Remember {
     /// The same, until changed in My Bragnan → Permissions.
     Always,
 }
+
+/// How a call that the person accepted beforehand is written ([`crate::accept_all`]): nobody answers with it.
+const CONVERSATION: &str = "conversation";
 
 impl Remember {
     fn as_str(self) -> &'static str {
@@ -493,6 +503,35 @@ pub async fn request_all(
     Ok(made)
 }
 
+/// Writes that a call was accepted beforehand (ADR-0283): the same trace as an answer, and nobody is told.
+pub(crate) async fn accept(tx: &mut Tx, scope: Scope, run_id: Uuid, ask: &Ask<'_>) -> Result<(), Error> {
+    let made = insert(tx, scope, run_id, ask, None, false).await?;
+    sqlx::query("UPDATE approvals SET status = 'approved', remember = $2, decided_at = now() WHERE id = $1")
+        .bind(made.id)
+        .bind(CONVERSATION)
+        .execute(&mut **tx)
+        .await
+        .map(|_| ())
+        .map_err(db_err)
+}
+
+/// The same for one that was asked about before the person accepted everything. `false`: it was answered meanwhile.
+pub(crate) async fn accept_asked(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<bool, Error> {
+    let settled: Option<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE approvals SET status = 'approved', remember = $2, decided_at = now()
+          WHERE id = $1 AND status = 'pending' RETURNING {COLUMNS}"
+    )))
+    .bind(id)
+    .bind(CONVERSATION)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let Some(a) = settled else { return Ok(false) };
+    requeue(tx, scope, &a, "approved").await?;
+    settle_notification(tx, &a).await?;
+    Ok(true)
+}
+
 /// Creates the approval request for a call, emits `approval.requested` and schedules its expiry.
 async fn request(
     tx: &mut Tx,
@@ -505,17 +544,11 @@ async fn request(
     let Ask {
         step_id,
         def,
-        call_id,
-        args,
         reason,
         said,
+        ..
     } = *ask;
-    let (summary, arguments) = describe(def, args, said);
-    let shown = shown(args, said);
-    let site = match reason {
-        Some(Reason::UnknownAddress(site)) => Some(site.as_str()),
-        _ => None,
-    };
+    let site = reason.and_then(Reason::site);
     let search_missing = !can_search
         && site.is_some()
         && 1 + sqlx::query_scalar::<_, i64>(
@@ -526,9 +559,52 @@ async fn request(
         .await
         .map_err(db_err)?
             >= ADDRESSES_WITHOUT_SEARCH;
-    let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
+    let approval = insert(tx, scope, run_id, ask, batch, search_missing).await?;
+    let service = said
+        .service
+        .as_ref()
+        .map(|s| json!({ "name": s.name, "always": !s.destroys }));
+    events::append(
+        tx,
+        scope.tenant_id,
+        run_id,
+        Some(step_id),
+        EventType::ApprovalRequested,
+        json!({ "approval_id": approval.id, "tool": def.name, "service": service, "title": def.title, "risk": def.risk.as_str(),
+                "summary": approval.summary, "expires_at": approval.expires_at.unix_timestamp(),
+                "can_remember": approval.can_remember(), "reason": approval.reason,
+                "reason_detail": approval.reason_detail, "site": site,
+                "batch_id": approval.batch_id, "search_missing": search_missing, "shown": approval.shown,
+                "automation": approval.automation_name }),
+    )
+    .await?;
+    if batch.is_none() {
+        notify_pending(tx, scope, &approval, def.title).await?;
+    }
+    expire_later(tx, scope, &approval).await?;
+    Ok(approval)
+}
+
+async fn insert(
+    tx: &mut Tx,
+    scope: Scope,
+    run_id: Uuid,
+    ask: &Ask<'_>,
+    batch: Option<Uuid>,
+    search_missing: bool,
+) -> Result<Approval, Error> {
+    let Ask {
+        step_id,
+        def,
+        call_id,
+        args,
+        reason,
+        said,
+    } = *ask;
+    let (summary, arguments) = describe(def, args, said);
+    let shown = shown(args, said);
     let id = new_id();
-    let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
+    sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown, reason_detail,
                                 service_id, service_name, service_always, tool_title)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, left($19, 200), $20, left($21, 300))
@@ -544,9 +620,9 @@ async fn request(
     .bind(def.risk.as_str())
     .bind(&summary)
     .bind(&arguments)
-    .bind(expires_at)
+    .bind(OffsetDateTime::now_utc() + APPROVAL_TTL)
     .bind(reason.map(Reason::as_str))
-    .bind(site)
+    .bind(reason.and_then(Reason::site))
     .bind(batch.unwrap_or(id))
     .bind(search_missing)
     .bind(sqlx::types::Json(&shown))
@@ -557,30 +633,7 @@ async fn request(
     .bind(def.title)
     .fetch_one(&mut **tx)
     .await
-    .map_err(db_err)?;
-    let service = said
-        .service
-        .as_ref()
-        .map(|s| json!({ "name": s.name, "always": !s.destroys }));
-    events::append(
-        tx,
-        scope.tenant_id,
-        run_id,
-        Some(step_id),
-        EventType::ApprovalRequested,
-        json!({ "approval_id": approval.id, "tool": def.name, "service": service, "title": def.title, "risk": def.risk.as_str(),
-                "summary": summary, "expires_at": expires_at.unix_timestamp(),
-                "can_remember": approval.can_remember(), "reason": approval.reason,
-                "reason_detail": approval.reason_detail, "site": site,
-                "batch_id": approval.batch_id, "search_missing": search_missing, "shown": shown,
-                "automation": approval.automation_name }),
-    )
-    .await?;
-    if batch.is_none() {
-        notify_pending(tx, scope, &approval, def.title).await?;
-    }
-    expire_later(tx, scope, &approval).await?;
-    Ok(approval)
+    .map_err(db_err)
 }
 
 /// Lets the run finish by itself if nobody answers.

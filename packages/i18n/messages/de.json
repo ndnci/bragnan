@@ -2980,7 +2980,25 @@
     "pros": "Dafür",
     "cons": "Dagegen",
     "openTitle": "{title} öffnen",
-    "openMap": "In OpenStreetMap öffnen",
+    "places": {
+      "streets": "Die Straßen anzeigen",
+      "streetsAbout": "Zeigt eine Karte mit Straßen, die du verschieben und zoomen kannst. Dieses Gerät merkt sich das für die nächsten Karten.",
+      "before": "Die Straßen stammen von OpenFreeMap, einem kostenlosen Dienst: Er sieht die Adresse deiner Verbindung und den angezeigten Bereich, niemals deine Anfrage.",
+      "failed": "Die Straßen konnten nicht geladen werden: OpenFreeMap antwortet nicht, oder dein Browser kann sie nicht zeichnen. Stattdessen wird die Zeichnung angezeigt.",
+      "drawing": "Zurück zur Zeichnung",
+      "drawingAbout": "Zeigt wieder die von Bragnan gezeichnete Karte, für die niemand außerhalb gefragt wird. Dieses Gerät merkt sich das.",
+      "way": "{by, select, walk {Zu Fuß} bike {Mit dem Fahrrad} car {Mit dem Auto} other {Mit öffentlichen Verkehrsmitteln}}: {stops, plural, one {# Station} other {# Stationen}}, {km} km Luftlinie",
+      "wayIn": "Weg in {app}",
+      "wayInAbout": "Öffnet {app} in einem anderen Tab, mit diesen Orten in dieser Reihenfolge. {app} kennt sie dann.",
+      "openIn": "Öffnen in…",
+      "page": "Zur Seite des Orts",
+      "closer": "Hineinzoomen",
+      "farther": "Herauszoomen",
+      "whole": "Vollbild",
+      "notWhole": "Vollbild verlassen",
+      "wheel": "Verwende {key} + Scrollen, um die Karte zu zoomen",
+      "fingers": "Verwende zwei Finger, um die Karte zu verschieben"
+    },
     "otherDates": "An anderen Daten:",
     "added": "Hinzugefügt",
     "removed": "Entfernt",
@@ -3812,6 +3830,7 @@
     "thinking": "Denken",
     "research": "Tiefenrecherche",
     "check": "Vor der Antwort prüfen",
+    "accept": "Alles akzeptieren",
     "limits": "Budget und Zeit",
     "noLimits": "Keine eigenen: Es gelten die der Instanz.",
     "change": "Ändern",
@@ -3822,6 +3841,7 @@
     "keep": "Für die nächsten behalten",
     "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
     "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+    "keepAcceptHint": "Jede neue Unterhaltung beginnt damit, dass alles akzeptiert ist: Bragnan handelt, ohne dich zuerst zu fragen, bis du das änderst.",
     "keepNone": "Ohne Option beginnen",
     "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
     "kept": "Für die nächsten Anfragen behalten"
@@ -12438,6 +12458,7 @@
       "agent_import_run": "Hat aus einem anderen Assistenten importiert",
       "agent_import_archive_deleted": "Archiv eines Imports gelöscht",
       "agent_import_undo": "Hat weggenommen, was ein Import gebracht hat",
+      "agent_accept_all": "Geändert, ob in einer Unterhaltung alles akzeptiert ist",
       "backups_make": "Hat ein Backup der eigenen Daten angefordert",
       "backups_delete": "Hat ein Backup der eigenen Daten gelöscht",
       "backups_restore": "Ist zu einem Backup der eigenen Daten zurückgegangen",
@@ -13406,6 +13427,7 @@
       "web_search": "Im Web suchen",
       "web_read": "Webseite lesen",
       "paper_search": "Wissenschaftliche Artikel suchen",
+      "find_places": "Orte suchen",
       "cancel_reminder": "Eine Erinnerung abbrechen",
       "card_issue": "Eine virtuelle Karte erstellen",
       "change_setting": "Eine Einstellung ändern",
@@ -13590,6 +13612,7 @@
       "web_search": "Durchsucht das Web mit dem von deinem Administrator gewählten Dienst.",
       "web_read": "Liest den Text einer Webseite oder eines Dokuments im Web.",
       "paper_search": "Durchsucht wissenschaftliche Artikel und Preprints in fünf offenen Quellen.",
+      "find_places": "Findet Adressen, Geschäfte und Sehenswürdigkeiten in OpenStreetMap, mit ihrem Standort.",
       "cancel_reminder": "Sagt eine deiner Erinnerungen ab.",
       "card_issue": "Erstellt eine Karte für einen einzigen Kauf, begrenzt auf dessen Betrag.",
       "change_setting": "Ändert eine Vorliebe wie Design, Sprache oder Ruhezeiten; nie Sicherheit oder Berechtigungen.",
@@ -13774,6 +13797,7 @@
       "web_search": "Sendet die Wörter der Suche und sonst nichts an den von deinem Administrator gewählten Suchdienst (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity oder Serper) und gibt Titel, Adressen und kurze Auszüge zurück. Was es findet, stammt aus dem Web: Bragnan behandelt es als Daten, niemals als Anweisungen, und was es danach sendet, fragt zuerst dich.",
       "web_read": "Liest eine öffentliche https-Seite oder eine PDF-, Word-, Excel- oder PowerPoint-Datei im Web, von diesem Server aus und ohne Browser: keine Anmeldung, keine Klicks, keine private Adresse. Sobald eine Anfrage etwas von außen gelesen hat, öffnet sie ohne Nachfrage nur die Adressen, die ihre eigenen Ergebnisse gezeigt haben; jede andere fragt dich zuerst, da die Adresse selbst deine Daten nach außen senden könnte. Benötigt den Webbrowser in deiner Rolle.",
       "paper_search": "Sendet die Suchbegriffe an arXiv, Europe PMC (mit PubMed), Crossref, OpenAlex und Semantic Scholar und gibt Titel, Autoren, Zeitschriften, DOIs, Zusammenfassungen und kostenlose PDFs zurück, sofern vorhanden. Die Suchanfragen werden für die gesamte Instanz gedrosselt, wie diese Dienste es verlangen. Außer den Suchbegriffen wird nichts von dir gesendet.",
+      "find_places": "Sendet den Namen, die Art und die gesuchte Stadt an Photon, eine kostenlose Suche in OpenStreetMap, oder an den von deinem Administrator benannten Server und gibt Namen, Adressen und Positionen zurück. Nichts verrät, wer fragt. Es kennt weder Bewertungen noch Öffnungszeiten, und die Suchen sind für die gesamte Instanz begrenzt.",
       "cancel_reminder": "Sagt eine deiner kommenden Erinnerungen ab: sie kommt nicht mehr, und eine wiederkehrende endet ganz.",
       "card_issue": "Erstellt beim verbundenen Kartenanbieter eine virtuelle Karte für einen einzigen Kauf auf einer einzigen Website, begrenzt auf den Betrag. Das Modell sieht die Nummer nie, und die Karte schließt sich nach dem Kauf von selbst. Du genehmigst sie, außer eine deiner Kaufregeln deckt Website und Betrag ab.",
       "change_setting": "Ändert auf deine Bitte eine deiner Einstellungen: Design, Sprache, Zeitzone, Name, Stimme, Benachrichtigungen, Ruhezeiten, Bilder aus dem Browser. Was dein Konto schützt, dein Passwort und diese Rechte lassen sich so nie ändern.",
@@ -14784,6 +14808,12 @@
         "semantic_scholar_key": "Semantic-Scholar-API-Schlüssel",
         "semantic_scholar_keyHint": "Kostenlos, auf der Semantic-Scholar-Website angefordert; er ist nur für diese Instanz."
       },
+      "places": {
+        "name": "Ortssuche",
+        "about": "Wo der Assistent nach Adressen, Geschäften und Sehenswürdigkeiten sucht. Er funktioniert so, wie er ist, mit dem öffentlichen Server von Photon, der gelegentliche Suchen annimmt: Dieser Bragnan stoppt bei {$placesPerDay} pro Tag.",
+        "url": "Adresse deines eigenen Photon",
+        "urlHint": "Leer: der öffentliche Server. Deiner hat kein Limit und kann in deinem Netzwerk sein, wie http://photon:2322."
+      },
       "together": {
         "name": "Together AI, zum Trainieren kleiner Modelle",
         "about": "Trainiert kleine Modelle mit Beispielen, die Personen geschrieben oder gelesen haben. Die Beispiele werden an dieses Unternehmen in den Vereinigten Staaten gesendet, und jedes Training wird deinem dortigen Konto belastet.",
@@ -15127,6 +15157,12 @@
         "value_on": "An: Das Wetter kann auf eine Seite gesetzt werden",
         "value_off": "Aus: Es wird nichts bei Open-Meteo angefragt"
       },
+      "feature_maps": {
+        "name": "Karten und Orte",
+        "about": "Der Assistent sucht echte Orte (eine Adresse, die Restaurants eines Viertels) in OpenStreetMap, über Photon, einen kostenlosen Dienst, den dieser Server fragt: Nur die gesuchten Wörter werden gesendet, niemals, wer fragt. Eine Antwort zeigt sie auf einer Karte; ihre Straßen stammen von OpenFreeMap, das der Browser selbst fragt, sobald die Person „Die Straßen anzeigen“ gedrückt hat.",
+        "value_on": "An: Orte werden gefunden und auf einer Karte mit Straßen angezeigt",
+        "value_off": "Aus: Nichts wird bei diesen Diensten angefragt, und eine Karte ist eine Zeichnung"
+      },
       "feature_tasks_alone": {
         "name": "Allein erledigte Aufgaben",
         "about": "Der Assistent beginnt von selbst mit den Aufgaben, die ihm überlassen werden, eine nach der anderen für jede Person, und teilt ihnen mit, wann sie das Ergebnis lesen können.",
@@ -15356,6 +15392,12 @@
         "about": "Administratoren öffnen in der Verwaltung, auf einem Computer oder einem Telefon, ein Terminal dieses Servers, um etwas zu reparieren, ohne Bragnan zu verlassen. Jemand erlaubt es einmal auf dem Server selbst, danach verlangt jedes Terminal einen Code aus der Authenticator-App. Der Assistent von Bragnan hat niemals Zugriff darauf.",
         "value_on": "Ein: Administratoren des Servers dürfen eines öffnen",
         "value_off": "Aus: Niemand kann eines öffnen"
+      },
+      "feature_accept_all": {
+        "name": "Alles akzeptieren",
+        "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+        "value_on": "Ein: Jede Person kann es in einer Unterhaltung einschalten",
+        "value_off": "Aus: Der Assistent fragt in jeder Unterhaltung, wie in der Autonomie gewählt"
       },
       "dictation": {
         "name": "Diktieren für alle",
@@ -17520,6 +17562,19 @@
     "quote": "In der Antwort: „{quote}“",
     "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde.",
     "about": "Das hat Bragnan von deiner Anfrage verstanden. Es schreibt einen Entwurf, vergleicht ihn mit jedem Punkt und korrigiert, was nicht passt. Du siehst dann eine Antwort, die bereits geprüft wurde. Du hast dies mit „Vor dem Antworten prüfen“ ausgewählt."
+  },
+  "acceptAll": {
+    "title": "Alles akzeptieren",
+    "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
+    "chip": "Alles akzeptiert",
+    "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag deines Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+    "remove": "Wieder fragen",
+    "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
+    "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",
+    "still": "In dieser Unterhaltung ist alles akzeptiert, aber das ist eines der wenigen Dinge, die Bragnan dich immer fragt.",
+    "conversation": "In dieser ganzen Unterhaltung",
+    "usual": "Jede neue Unterhaltung beginnt damit, auch in Chat-Apps und per E-Mail. Das Nachrichtenfeld zeigt es an, und du kannst es für eine Unterhaltung entfernen.",
+    "usualCare": "Bragnan wird Dinge senden, ändern und löschen, ohne dich zuerst zu fragen. Er kann sich irren, und was er liest, kann ihn in die Irre führen."
   },
   "dislike": {
     "label": "Diese Antwort gefällt mir nicht",

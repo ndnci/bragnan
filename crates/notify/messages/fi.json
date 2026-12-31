@@ -239,7 +239,8 @@
     "answer_quantities": "Voit muuttaa määriä sanomalla tässä tai käyttämällä Bragnan-sovellusta.",
     "recommended": "suositeltu",
     "more_rows": "Lisää rivejä Bragnan-sovelluksessa: {n}.",
-    "choose": "Valitse"
+    "choose": "Valitse",
+    "whole_way": "Koko reitti Google Mapsissa"
   },
   "chat": {
     "not_linked": "Tämä keskustelu ei ole linkitetty Bragnan-tiliin. Avaa Bragnanissa Oma Bragnan → Keskustelut, luo linkkikoodi ja lähetä se tänne.",

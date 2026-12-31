@@ -27,6 +27,7 @@ fn words() -> Words {
         recommended: "recommended",
         more_rows: "And {n} more.",
         choose: "Choose",
+        whole_way: "The whole way in Google Maps",
     }
 }
 
@@ -394,4 +395,31 @@ fn a_visitor_reads_the_values_that_are_given_and_nothing_of_where_they_come_from
     // What asks nothing stays word for word.
     let quiet = "Two plus two.\n\n```view:stats\n{\"items\":[{\"label\":\"Sum\",\"value\":4}]}\n```\n";
     assert_eq!(for_visitors(quiet, |_| None, &words(), "en"), quiet);
+}
+
+#[test]
+fn a_map_says_its_places_and_opens_the_whole_way() {
+    let places = r#"{"points":[{"lat":38.71165,"lng":-9.13344,"label":"Castle","address":"Rua de Santa Cruz","rating":4.5,"text":"Opens at 9:00","link":"https://castle.example"},{"lat":38.71045,"lng":-9.13306,"label":"Cathedral"},{"lat":38.7075,"lng":-9.1364,"label":"Square"}]"#;
+    let said = text(&block("map", &format!("{places}}}")));
+    assert!(
+        said.contains(
+            "- [Castle](https://www.openstreetmap.org/?mlat=38.71165&mlon=-9.13344#map=17/38.71165/-9.13344) ★ 4.5 · Rua de Santa Cruz: Opens at 9:00 <https://castle.example>"
+        ),
+        "{said}"
+    );
+    assert!(!said.contains("Google"), "{said}");
+    let walk = text(&block("map", &format!(r#"{places},"way":"walk"}}"#)));
+    assert!(walk.contains("2. [Cathedral]("), "{walk}");
+    assert!(
+        walk.contains(
+            "[The whole way in Google Maps](https://www.google.com/maps/dir/?api=1&origin=38.71165%2C-9.13344&destination=38.7075%2C-9.1364&waypoints=38.71045%2C-9.13306&travelmode=walking)"
+        ),
+        "{walk}"
+    );
+    // Google goes by public transport between two places only.
+    let transit = text(&block("map", &format!(r#"{places},"way":"transit"}}"#)));
+    assert!(
+        transit.contains("3. [Square](") && !transit.contains("Google"),
+        "{transit}"
+    );
 }
