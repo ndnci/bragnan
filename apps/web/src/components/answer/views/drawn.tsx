@@ -1,6 +1,7 @@
 "use client";
 
 import { CopyButton, Tooltip, UnstyledButton } from "@mantine/core";
+import { useElementSize } from "@mantine/hooks";
 import { layoutDiagram } from "@bragnan/client/diagram";
 import type { ColorsView, DiagramView, GalleryView } from "@bragnan/client/views";
 import { useTranslations } from "next-intl";

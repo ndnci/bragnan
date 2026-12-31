@@ -51,7 +51,7 @@ export function StreetPage({
     const said = newsOf(e.data);
     if (said?.news === "ready") setReady(true);
     else if (said?.news === "failed") onFail();
-    else if (said) onChoose(said.point);
+    else if (said?.news === "chosen") onChoose(said.point);
   });
 
   useEffect(() => {
