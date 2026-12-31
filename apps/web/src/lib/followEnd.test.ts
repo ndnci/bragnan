@@ -15,6 +15,13 @@ describe("what there is more of around what a box shows", () => {
     });
     expect(endsOf({ scrollHeight: 410, clientHeight: 400, scrollTop: 0 }).below).toBe(false);
   });
+  it("is nothing when only the room of the buttons to its ends makes it scroll", () => {
+    const fits = { scrollHeight: 429, clientHeight: 400 };
+    for (const scrollTop of [0, 18, 29]) {
+      expect(endsOf({ ...fits, scrollTop }, 30)).toEqual({ above: false, below: false });
+    }
+    expect(endsOf({ scrollHeight: 460, clientHeight: 400, scrollTop: 0 }, 30).below).toBe(true);
+  });
 });
 
 describe("whether the end of an answer being written is followed", () => {
