@@ -7540,6 +7540,12 @@
     "changelog": "更新日志",
     "changelogOf": "{version} 的更新日志",
     "whatsNew": "{version} 的新功能",
+    "pictures": {
+      "before": "之前",
+      "after": "之后",
+      "beforeOf": "之前：{caption}",
+      "afterOf": "之后：{caption}"
+    },
     "fullNotes": "完整说明",
     "noNotes": "此版本没有说明。",
     "breaking": "此版本有需要您在更新前注意的更改。请先阅读完整说明。",

@@ -7540,6 +7540,12 @@
     "changelog": "Ändringslogg",
     "changelogOf": "Ändringslogg för {version}",
     "whatsNew": "Vad är nytt i {version}",
+    "pictures": {
+      "before": "Före",
+      "after": "Efter",
+      "beforeOf": "Före: {caption}",
+      "afterOf": "Efter: {caption}"
+    },
     "fullNotes": "Fullständiga anteckningar",
     "noNotes": "Inga anteckningar för denna version.",
     "breaking": "Denna version har ändringar som kräver din uppmärksamhet innan du uppdaterar. Läs de fullständiga anteckningarna först.",

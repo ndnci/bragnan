@@ -7540,6 +7540,12 @@
     "changelog": "변경 로그",
     "changelogOf": "{version}의 변경 로그",
     "whatsNew": "{version}의 새로운 기능",
+    "pictures": {
+      "before": "이전",
+      "after": "이후",
+      "beforeOf": "이전: {caption}",
+      "afterOf": "이후: {caption}"
+    },
     "fullNotes": "전체 노트",
     "noNotes": "이 버전에 대한 노트가 없습니다.",
     "breaking": "이 버전에는 업데이트 전에 주의가 필요한 변경 사항이 있습니다. 먼저 전체 노트를 읽으십시오.",

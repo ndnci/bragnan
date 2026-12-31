@@ -7540,6 +7540,12 @@
     "changelog": "Endringslogg",
     "changelogOf": "Endringslogg for {version}",
     "whatsNew": "Hva er nytt i {version}",
+    "pictures": {
+      "before": "Før",
+      "after": "Etter",
+      "beforeOf": "Før: {caption}",
+      "afterOf": "Etter: {caption}"
+    },
     "fullNotes": "Fullstendige notater",
     "noNotes": "Ingen notater for denne versjonen.",
     "breaking": "Denne versjonen har endringer som krever din oppmerksomhet før du oppdaterer. Les de fullstendige notatene først.",

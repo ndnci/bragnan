@@ -383,6 +383,7 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/updates/check", post(routes::updates::check_now))
         .route("/admin/updates/history", get(routes::updates::history))
         .route("/admin/updates/notes", post(routes::updates::notes))
+        .route("/admin/updates/pictures/{sha256}", get(routes::updates::picture))
         .route(
             "/admin/updates/checks",
             axum::routing::put(routes::updates::set_checks),

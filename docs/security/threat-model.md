@@ -987,6 +987,11 @@ machine.
   needs no password because it changes nothing that runs. Every request is in the audit log.
 - The assistant has no tool that reaches the manager, so no content it reads can start an update.
 
+- **Pictures of the release notes come from outside, and only as pictures** (ADR-0279). Their addresses and SHA-256 are in the
+  signed list. The server downloads one when an administrator looks at it, through the egress guard, at most 2 MB, and
+  serves it only if it is a PNG with that very digest. The page's policy stays `img-src 'self'`: no address of another site
+  was added to it.
+
 **Residual:** images are downloaded by the tag the release list names, and what the registry serves
 for that tag is trusted. A person with a shell on the server bypasses all of this, as before.
 

@@ -1210,3 +1210,7 @@ sockopt
 freebind
 Ottosson
 generationtime
+getextrema
+getpixel
+issuecomment
+tobytes

@@ -7540,6 +7540,12 @@
     "changelog": "変更履歴",
     "changelogOf": "{version} の変更履歴",
     "whatsNew": "{version}の新機能",
+    "pictures": {
+      "before": "変更前",
+      "after": "変更後",
+      "beforeOf": "変更前: {caption}",
+      "afterOf": "変更後: {caption}"
+    },
     "fullNotes": "完全なノート",
     "noNotes": "このバージョンのノートはありません。",
     "breaking": "このバージョンには、アップデート前に注意が必要な変更があります。最初に完全なノートをお読みください。",

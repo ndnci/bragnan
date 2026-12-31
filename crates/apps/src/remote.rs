@@ -64,6 +64,30 @@ static PICTURES: LazyLock<Mutex<Pictures>> = LazyLock::new(Mutex::default);
 static CONNECTIONS: LazyLock<Mutex<HashMap<String, (Instant, reqwest::Client)>>> =
     LazyLock::new(Mutex::default);
 
+/// A picture kept in memory, or brought by `bring` and kept: a few at a time, `PICTURES_KEPT` in all, nothing
+/// on disk. Whatever `key` names never changes. Pictures of the release notes are kept here too (ADR-0279).
+pub async fn picture_kept<E>(
+    key: &str,
+    bring: impl AsyncFnOnce() -> Result<(Vec<u8>, &'static str), E>,
+) -> Result<(Vec<u8>, &'static str), E> {
+    let kept = || PICTURES.lock().unwrap_or_else(PoisonError::into_inner).get(key);
+    if let Some(picture) = kept() {
+        return Ok(picture);
+    }
+    // Never closed: without its turn, it would only be asked for at once.
+    let _turn = PICTURES_TURN.acquire().await;
+    // Another request brought it while this one waited.
+    if let Some(picture) = kept() {
+        return Ok(picture);
+    }
+    let (bytes, kind) = bring().await?;
+    PICTURES
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .put(key.to_owned(), bytes.clone(), kind);
+    Ok((bytes, kind))
+}
+
 /// Pictures the catalog sent. The path of one holds the version of its app, so it never changes.
 #[derive(Default)]
 struct Pictures {
@@ -628,33 +652,19 @@ impl Catalog<'_> {
         if !valid_media_path(path) {
             return Err(RemoteError::NotFound);
         }
-        let url = self.url(path);
-        let kept = || PICTURES.lock().unwrap_or_else(PoisonError::into_inner).get(&url);
-        if let Some(picture) = kept() {
-            return Ok(picture);
-        }
-        let _turn = PICTURES_TURN
-            .acquire()
-            .await
-            .map_err(|_| RemoteError::Unreachable)?;
-        // Another request brought it while this one waited.
-        if let Some(picture) = kept() {
-            return Ok(picture);
-        }
-        let (status, bytes) = self
-            .send(reqwest::Method::GET, path, None, None, MAX_MEDIA, READ_TIMEOUT)
-            .await?;
-        match status.as_u16() {
-            200 => {}
-            404 => return Err(RemoteError::NotFound),
-            other => return Err(RemoteError::Refused(format!("it answered {other}"))),
-        }
-        let kind = image_type(&bytes).ok_or(RemoteError::InvalidResponse)?;
-        PICTURES
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .put(url, bytes.clone(), kind);
-        Ok((bytes, kind))
+        picture_kept(&self.url(path), async || {
+            let (status, bytes) = self
+                .send(reqwest::Method::GET, path, None, None, MAX_MEDIA, READ_TIMEOUT)
+                .await?;
+            match status.as_u16() {
+                200 => {}
+                404 => return Err(RemoteError::NotFound),
+                other => return Err(RemoteError::Refused(format!("it answered {other}"))),
+            }
+            let kind = image_type(&bytes).ok_or(RemoteError::InvalidResponse)?;
+            Ok((bytes, kind))
+        })
+        .await
     }
 
     /// Sends a signed package for review. The catalog's automatic checks may refuse it at once.

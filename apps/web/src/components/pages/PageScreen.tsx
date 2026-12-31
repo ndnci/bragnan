@@ -40,7 +40,7 @@ import { TileWindow } from "./TileWindow";
 const ROW = 56;
 const GAP = 12;
 /** The kinds that fill the height they are given: the others take what they need, up to it. */
-const FILLS: Record<string, number> = { app: Infinity, clock: 2 };
+const FILLS: Record<string, number> = { app: Infinity, clock: 2, countdown: 3, timer: 3 };
 /** The height of a tile where they are one under the other: an empty calendar does not take a whole screen.
  * The one that asks Bragnan sees to its own. */
 const narrow = ({ kind, h }: PageTile): React.CSSProperties =>

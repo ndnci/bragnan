@@ -61,10 +61,26 @@ export function renderInline(text: string): ReactNode[] {
   });
 }
 
-export function ReleaseNotes({ notes }: { notes: string }) {
+/** How many items the lists of the notes have: a picture says which one it goes with (ADR-0279). */
+export const itemsOf = (notes: string) =>
+  parseNotes(notes).reduce((n, b) => n + (b.kind === "list" ? b.items.length : 0), 0);
+
+export function ReleaseNotes({
+  notes,
+  under,
+}: {
+  notes: string;
+  /** What goes under an item, counted from 0 over all the lists: its pictures. */
+  under?: (item: number) => ReactNode;
+}) {
+  const blocks = parseNotes(notes);
+  /** The first item of each list. */
+  const from = blocks.map((_, i) =>
+    blocks.slice(0, i).reduce((n, b) => n + (b.kind === "list" ? b.items.length : 0), 0),
+  );
   return (
     <div className="flex flex-col gap-2 text-sm">
-      {parseNotes(notes).map((b, i) =>
+      {blocks.map((b, i) =>
         b.kind === "heading" ? (
           <h4 key={i} className="m-0 mt-1 text-sm font-semibold">
             {renderInline(b.text)}
@@ -72,7 +88,10 @@ export function ReleaseNotes({ notes }: { notes: string }) {
         ) : b.kind === "list" ? (
           <ul key={i} className="m-0 flex list-disc flex-col gap-1 ps-5">
             {b.items.map((it, j) => (
-              <li key={j}>{renderInline(it)}</li>
+              <li key={j}>
+                {renderInline(it)}
+                {under?.((from[i] ?? 0) + j)}
+              </li>
             ))}
           </ul>
         ) : (
