@@ -17,6 +17,8 @@ interface Answer {
   /** What the sliders and fields of this answer are at, by the name formulas call them. */
   scope: Scope;
   set: (name: string, value: number) => void;
+  /** Those that come from the page around (ADR-0285): a control never puts its first value in the place of theirs. */
+  given: Scope;
   /** Sends the next message of this conversation. */
   ask: Ask;
   asking: boolean;
@@ -30,9 +32,12 @@ interface Answer {
   compared?: Compared;
 }
 
+const NOTHING: Scope = {};
+
 const AnswerContext = createContext<Answer>({
   scope: {},
   set: () => undefined,
+  given: {},
   ask: () => undefined,
   asking: false,
   id: "",
@@ -48,6 +53,8 @@ export function AnswerValues({
   written,
   over = false,
   compared,
+  given = NOTHING,
+  onGiven,
   children,
 }: {
   id: string;
@@ -56,16 +63,23 @@ export function AnswerValues({
   written: boolean;
   over?: boolean;
   compared?: Compared;
+  /** Data of the page that its formulas follow, and what a control of the same name changes there. */
+  given?: Scope;
+  onGiven?: (name: string, value: number) => void;
   children: ReactNode;
 }) {
-  const [scope, setScope] = useState<Scope>({});
+  const [own, setOwn] = useState<Scope>({});
+  const scope = useMemo(() => ({ ...own, ...given }), [own, given]);
   const set = useCallback(
-    (name: string, value: number) => setScope((s) => (s[name] === value ? s : { ...s, [name]: value })),
-    [],
+    (name: string, value: number) =>
+      name in given
+        ? onGiven?.(name, value)
+        : setOwn((s) => (s[name] === value ? s : { ...s, [name]: value })),
+    [given, onGiven],
   );
   const answer = useMemo(
-    () => ({ scope, set, ask, asking, id, written, over, compared }),
-    [scope, set, ask, asking, id, written, over, compared],
+    () => ({ scope, set, given, ask, asking, id, written, over, compared }),
+    [scope, set, given, ask, asking, id, written, over, compared],
   );
   return <AnswerContext.Provider value={answer}>{children}</AnswerContext.Provider>;
 }

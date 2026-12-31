@@ -187,10 +187,13 @@ export function PickFound({
 export function PickDate({
   label,
   value,
+  clearable = false,
   onChange,
 }: {
   label: string;
   value: string;
+  /** There can be none: an empty text is given then. */
+  clearable?: boolean;
   onChange: (value: string) => void;
 }) {
   const t = useTranslations("pick");
@@ -264,6 +267,16 @@ export function PickDate({
               })}
             </View>
           ))}
+          {clearable && value !== "" && (
+            <Button
+              kind="plain"
+              label={t("noDay")}
+              onPress={() => {
+                onChange("");
+                close();
+              }}
+            />
+          )}
         </>
       )}
     </Opener>

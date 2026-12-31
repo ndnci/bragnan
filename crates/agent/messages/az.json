@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} səhifəyə baxıldı.",
   "made_the_page": "“{page}” səhifəsi yaradıldı.",
   "changed_the_page": "“{page}” səhifəsi dəyişdirildi.",
+  "changed_the_data_of_pages": "Səhifələrin məlumatları dəyişdirildi ({n}).",
   "found_thing_s_in_bragnan": "Bragnanda {found} şey tapıldı.",
   "delete": "Sil:",
   "the_column_of_the_table": "“{table}” cədvəlinin “{name}” sütunu, içindəkilərlə birlikdə",

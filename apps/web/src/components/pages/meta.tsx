@@ -12,6 +12,7 @@ import {
   IconChecklist,
   IconClock,
   IconCoins,
+  IconDatabase,
   IconFiles,
   IconFileSymlink,
   IconFolders,
@@ -39,16 +40,19 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { ACCENTS, accentOn } from "@bragnan/client/accents";
 import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
+import { placeOf } from "@bragnan/client/values";
 import { useApps } from "@/lib/api";
 import type { Page, PageTile } from "@/lib/pages";
 import { useTables } from "@/lib/tables";
 import { SYMBOLS } from "@/lib/workspaces";
 import { localized } from "../panels/apps/text";
+import { useFill, usePageData } from "./data";
 
 export const TILE_ICONS: Record<TileKind, Icon> = {
   answer: IconSparkles,
   note: IconNote,
   table: IconTable,
+  values: IconDatabase,
   app: IconApps,
   agenda: IconCalendar,
   tasks: IconChecklist,
@@ -108,8 +112,10 @@ export function useTileName() {
   const locale = useLocale();
   const tables = useTables().data;
   const apps = useApps().data?.apps;
+  const fill = useFill();
+  const { values } = usePageData();
   return (tile: Pick<PageTile, "kind" | "title" | "config">): string => {
-    if (tile.title) return tile.title;
+    if (tile.title) return fill.plain(tile.title);
     if (!isTileKind(tile.kind)) return t("unknown.name");
     const config = configOf(tile.config);
     const table = tables?.find((x) => x.id === config.table_id);
@@ -117,8 +123,17 @@ export function useTileName() {
     const app = apps?.find((x) => x.app_id === config.app);
     if (app) return localized(app.name, locale);
     if (tile.kind === "note" || tile.kind === "answer") {
-      const words = firstWords(config.text ?? "", 40);
+      const words = firstWords(fill.plain(config.text ?? ""), 40);
       if (words) return words;
+    }
+    // One value alone is called by its own name.
+    if (config.values?.length === 1) {
+      const label = values.find((v) => v.name === config.values?.[0])?.label;
+      if (label) return label;
+    }
+    if (config.place_value) {
+      const place = placeOf(values.find((v) => v.name === config.place_value)?.value);
+      if (place) return place.name;
     }
     if (config.place) return config.place;
     if (config.zone) return config.zone.split("/").at(-1)!.replaceAll("_", " ");

@@ -190,13 +190,17 @@ export function titleFrom(text: string): string {
   return capital(words);
 }
 
+const HOLE = /\{(\w+)\}/g;
+/** A note names the data of its page with two braces; the catalogs write one, as for all that fills a text. */
+export const namesData = (text: string): string => text.replace(HOLE, "{{$1}}");
+
 /** What one language of the demo says, each text by its name. */
 function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
   const all = new Map<string, string>();
   for (const [subject, things] of Object.entries(fiction)) {
     for (const [name, said] of Object.entries(things)) {
       const key = `${subject}.${name}`;
-      if (typeof said === "string") all.set(key, said);
+      if (typeof said === "string") all.set(key, subject === "pages" ? namesData(said) : said);
       else {
         all.set(`${key}.title`, said.title);
         all.set(key, documentText(said));
@@ -221,7 +225,6 @@ function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
 /** What one language of the demo says. `steps` is what the tools say they did (crates/agent/messages, ADR-0254). */
 type Spoken = { demo: DemoTexts; fiction: Fiction; steps?: Record<string, string> };
 
-const HOLE = /\{(\w+)\}/g;
 const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** What a step says (“Looked at 6 task(s).”) in the other language, what fills its holes said by `say`. */

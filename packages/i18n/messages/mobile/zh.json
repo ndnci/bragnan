@@ -310,7 +310,8 @@
     "close": "关闭",
     "done": "完成",
     "monthBefore": "上个月",
-    "monthAfter": "下个月"
+    "monthAfter": "下个月",
+    "noDay": "无日期"
   },
   "api": {
     "title": "连接 {name}？",

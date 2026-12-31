@@ -141,7 +141,16 @@
     "ask": "Fragen",
     "question": "Gehören die Dachrinnen zum Dach dazu? Und wer entsorgt die alten Ziegel?",
     "glance": "Auf einen Blick",
-    "trains": "Züge nach Lissabon"
+    "trains": "Züge nach Lissabon",
+    "party": "Gartenparty",
+    "guests": "Gäste",
+    "perGuest": "Preis pro Gast",
+    "partyTotal": "Gesamt",
+    "partyDay": "Tag der Party",
+    "town": "Stadt",
+    "theParty": "Die Party",
+    "order": "Bestellen",
+    "toOrder": "- Stühle für **{guests}**\n- Brot, Salate und Getränke: höchstens {total}\n- Vor {party_day} die Nachbarn fragen"
   },
   "life": {
     "gardenVisit": "Gartenplan mit Leo",

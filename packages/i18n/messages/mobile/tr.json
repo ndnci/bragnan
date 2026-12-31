@@ -310,7 +310,8 @@
     "close": "Kapat",
     "done": "Tamam",
     "monthBefore": "Önceki ay",
-    "monthAfter": "Sonraki ay"
+    "monthAfter": "Sonraki ay",
+    "noDay": "Gün yok"
   },
   "api": {
     "title": "{name} bağlansın mı?",

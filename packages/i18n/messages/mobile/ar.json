@@ -310,7 +310,8 @@
     "close": "إغلاق",
     "done": "تم",
     "monthBefore": "الشهر السابق",
-    "monthAfter": "الشهر التالي"
+    "monthAfter": "الشهر التالي",
+    "noDay": "لا يوجد يوم"
   },
   "api": {
     "title": "الاتصال بـ {name}؟",

@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} sivua katsottu.",
   "made_the_page": "Sivu ”{page}” tehty.",
   "changed_the_page": "Sivua ”{page}” muutettu.",
+  "changed_the_data_of_pages": "Sivujen tietoja muutettu ({n}).",
   "found_thing_s_in_bragnan": "Löytyi {found} asia(a) Bragnanissa.",
   "delete": "Poista:",
   "the_column_of_the_table": "Taulukon ”{table}” sarake ”{name}” sisältöineen",

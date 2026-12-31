@@ -141,7 +141,16 @@
     "ask": "Perguntar",
     "question": "As caleiras vêm com o telhado? E quem leva as telhas velhas?",
     "glance": "Visão geral",
-    "trains": "Comboios para Lisboa"
+    "trains": "Comboios para Lisboa",
+    "party": "Festa no jardim",
+    "guests": "Convidados",
+    "perGuest": "Preço por convidado",
+    "partyTotal": "Total",
+    "partyDay": "Dia da festa",
+    "town": "Vila",
+    "theParty": "A festa",
+    "order": "Para encomendar",
+    "toOrder": "- Cadeiras para **{guests}**\n- Pão, saladas e bebidas: {total} no máximo\n- Pergunte aos vizinhos antes de {party_day}"
   },
   "life": {
     "gardenVisit": "Plano do jardim com o Leo",

@@ -49,12 +49,13 @@ import { Frame, Line, Prose, useAnswer, useWrite } from "./parts";
 /** Values people change: every formula of the answer follows, at once and here. */
 export function Controls({ title, inputs }: ControlsView) {
   const t = useTranslations("views");
-  const { scope, set } = useAnswer();
-  const start = () => inputs.forEach((input) => set(input.name, Number(input.value)));
+  const { scope, set, given } = useAnswer();
+  const own = inputs.filter((i) => !(i.name in given));
+  const start = () => own.forEach((input) => set(input.name, Number(input.value)));
   // Before anything is drawn: formulas have their values from the first picture.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once, with the values it was written with
   useLayoutEffect(start, []);
-  const moved = inputs.some((i) => scope[i.name] !== undefined && scope[i.name] !== Number(i.value));
+  const moved = own.some((i) => scope[i.name] !== undefined && scope[i.name] !== Number(i.value));
   return (
     <Frame
       title={title ?? t("tryValues")}

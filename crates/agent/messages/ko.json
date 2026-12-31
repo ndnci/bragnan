@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n}개의 페이지가 확인되었습니다.",
   "made_the_page": "“{page}” 페이지가 만들어졌습니다.",
   "changed_the_page": "“{page}” 페이지가 변경되었습니다.",
+  "changed_the_data_of_pages": "페이지의 데이터를 변경했습니다({n}).",
   "found_thing_s_in_bragnan": "Bragnan에서 {found}개의 항목을 찾았습니다.",
   "delete": "삭제:",
   "the_column_of_the_table": "테이블 “{table}”의 열 “{name}”과 그 안의 내용",

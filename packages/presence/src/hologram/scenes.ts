@@ -96,6 +96,7 @@ export const SCENE_OF_TOOL = {
 
   list_pages: "pages",
   change_page: "pages",
+  change_page_data: "pages",
   list_tables: "table",
   find_rows: "table",
   save_rows: "table",

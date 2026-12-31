@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} página(s) consultada(s).",
   "made_the_page": "Página “{page}” criada.",
   "changed_the_page": "Página “{page}” alterada.",
+  "changed_the_data_of_pages": "Dados das páginas alterados ({n}).",
   "found_thing_s_in_bragnan": "Encontrada(s) {found} coisa(s) em Bragnan.",
   "delete": "Eliminar:",
   "the_column_of_the_table": "A coluna “{name}” da tabela “{table}”, com o que contém",

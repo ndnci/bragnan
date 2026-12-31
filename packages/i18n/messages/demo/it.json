@@ -141,7 +141,16 @@
     "ask": "Chiedere",
     "question": "Le grondaie sono incluse nel tetto? E chi porta via le vecchie tegole?",
     "glance": "A colpo d'occhio",
-    "trains": "Treni per Lisbona"
+    "trains": "Treni per Lisbona",
+    "party": "Festa in giardino",
+    "guests": "Ospiti",
+    "perGuest": "Prezzo per ospite",
+    "partyTotal": "Totale",
+    "partyDay": "Giorno della festa",
+    "town": "Città",
+    "theParty": "La festa",
+    "order": "Da ordinare",
+    "toOrder": "- Sedie per **{guests}**\n- Pane, insalate e bevande: {total} al massimo\n- Chiedi ai vicini prima del {party_day}"
   },
   "life": {
     "gardenVisit": "Piano del giardino con Leo",

@@ -299,6 +299,7 @@ async fn no_table_is_forgotten() {
         "health_days",
         "pages",
         "packs",
+        "page_values",
         "relations",
         "secrets",
         "subjects",

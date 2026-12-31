@@ -41,6 +41,13 @@ export function writeNumber(n: number, { unit, decimals }: Measure, locale: stri
   return unit ? `${number}\u00a0${unit}` : number;
 }
 
+/** What stands before and after a number that is typed, where this language writes it: `$` before, ` km` after. */
+export function around(unit: string, locale: string): { prefix: string; suffix: string } {
+  const one = new Intl.NumberFormat(locale).format(1);
+  const [prefix = "", suffix = ""] = writeNumber(1, { unit }, locale).split(one);
+  return { prefix, suffix };
+}
+
 /** The size of a file in the unit people read it in: 120 bytes, 34 kB, 5.2 MB. */
 export function inUnit(bytes: number): {
   value: number;

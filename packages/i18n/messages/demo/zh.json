@@ -141,7 +141,16 @@
     "ask": "询问",
     "question": "排水槽是随屋顶一起的吗？旧瓦片由谁运走？",
     "glance": "一览",
-    "trains": "前往里斯本的火车"
+    "trains": "前往里斯本的火车",
+    "party": "花园派对",
+    "guests": "宾客",
+    "perGuest": "每位宾客价格",
+    "partyTotal": "总计",
+    "partyDay": "派对日",
+    "town": "城镇",
+    "theParty": "派对",
+    "order": "订购",
+    "toOrder": "- 供 **{guests}** 位宾客使用的椅子\n- 面包、沙拉和饮料：最多 {total}\n- 在 {party_day} 之前询问邻居"
   },
   "life": {
     "gardenVisit": "与Leo的花园计划",

@@ -310,7 +310,8 @@
     "close": "Sluiten",
     "done": "Gereed",
     "monthBefore": "Vorige maand",
-    "monthAfter": "Volgende maand"
+    "monthAfter": "Volgende maand",
+    "noDay": "Geen dag"
   },
   "api": {
     "title": "{name} verbinden?",

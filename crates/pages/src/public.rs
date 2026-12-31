@@ -7,6 +7,8 @@
 //! - The copy is made in the scope of the owner: what they can no longer read is no longer shown.
 //! - It opens until the day they chose, as long as they are here and may share this way.
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_identity::public_address::{self, Key, MAX_SLUG};
@@ -21,7 +23,7 @@ use time::{Duration, OffsetDateTime};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::{Page, Tile, kind, picture::Picture, sharing::owned, table_part};
+use crate::{Page, Tile, kind, picture::Picture, sharing::owned, table_part, values};
 
 /// The switch of the instance (`contracts/features.json`).
 pub const FEATURE: &str = "public_pages";
@@ -111,6 +113,19 @@ pub struct Shown {
     #[serde(default)]
     pub picture: Option<Picture>,
     pub tiles: Vec<ShownTile>,
+    /// What the texts and the formulas of these widgets name (ADR-0285), by name. Visitors do not change them.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub values: BTreeMap<String, ShownValue>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[schema(as = PublicPageValue)]
+pub struct ShownValue {
+    pub kind: values::Kind,
+    pub label: String,
+    #[schema(value_type = Option<Object>)]
+    pub value: Option<Value>,
+    pub shape: values::Shape,
 }
 
 #[derive(Debug, Clone)]
@@ -184,7 +199,7 @@ fn charted<'a>(fields: &'a [Field], looks: &Config) -> (Option<&'a Field>, Optio
 }
 
 /// What is on the page of a table: its columns on screen with their rows and the names these need, or what its chart counts.
-async fn table(tx: &mut Tx, config: &Value) -> Result<Option<Value>, Error> {
+async fn table(tx: &mut Tx, config: &Value, worth: &[values::Value]) -> Result<Option<Value>, Error> {
     let id = |key: &str| {
         config
             .get(key)
@@ -196,7 +211,12 @@ async fn table(tx: &mut Tx, config: &Value) -> Result<Option<Value>, Error> {
     };
     let detail = bragnan_tables::detail(tx, table).await?;
     let view = id("view_id").and_then(|view| detail.views.iter().find(|v| v.id == view));
-    let looks = view.map(|v| v.config.clone()).unwrap_or_default();
+    let mut looks = view.map(|v| v.config.clone()).unwrap_or_default();
+    // Without what they are compared with, visitors would see every row.
+    let Some(more) = values::conditions(config, worth) else {
+        return Ok(None);
+    };
+    looks.filter.also = more;
     let mut kept = Map::from_iter([("name".to_owned(), json!(detail.table.name))]);
     if view.is_some_and(|v| v.kind == ViewKind::Chart) {
         let (by, measured) = charted(&detail.fields, &looks);
@@ -281,6 +301,8 @@ fn names(cells: &Value, id: &str) -> bool {
 /// The page as visitors see it, read in the scope of its owner.
 async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<Shown, Error> {
     let mut tiles = Vec::new();
+    let worth = values::on_page(tx, page.id).await?;
+    let mut named = BTreeSet::new();
     for tile in sorted(page).0 {
         let mut config = tile.config.as_object().cloned().unwrap_or_default();
         match tile.kind.as_str() {
@@ -292,7 +314,7 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
                 config.insert("text".into(), json!(text));
             }
             "table" => {
-                let table = match table(tx, &tile.config).await {
+                let table = match table(tx, &tile.config, &worth).await {
                     Ok(Some(table)) => table,
                     Ok(None) => continue,
                     // The table is gone, or its view filters by a column that is: nothing is shown, rather than everything.
@@ -317,8 +339,15 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
                 let Some(version) = version else { continue };
                 config.insert("version".into(), json!(version));
             }
+            // Visitors are given the place and the day themselves; without one, there is nothing to show.
+            "weather" | "countdown" => {
+                if !values::settle(&mut config, &worth) {
+                    continue;
+                }
+            }
             _ => {}
         }
+        named.extend(values::said_by(tile.title.as_deref(), &config));
         tiles.push(ShownTile {
             id: tile.id,
             kind: tile.kind.clone(),
@@ -337,6 +366,19 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
         colour: page.colour.clone(),
         picture: page.picture.clone().filter(|p| !p.gone),
         tiles,
+        values: worth
+            .into_iter()
+            .filter(|v| named.contains(&v.name))
+            .map(|v| {
+                let shown = ShownValue {
+                    kind: v.kind,
+                    label: v.label,
+                    value: v.value,
+                    shape: v.shape,
+                };
+                (v.name, shown)
+            })
+            .collect(),
     })
 }
 
