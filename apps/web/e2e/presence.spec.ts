@@ -9520,6 +9520,67 @@ test("offline: a device that keeps a copy opens and reads without a connection, 
   await context.close();
 });
 
+test("sign-in security: the check against robots is turned on, passed by itself, and a wrong password is counted", async ({
+  browser,
+}) => {
+  await page.goto("/admin/sign-in-protection");
+  const dialog = page.getByRole("dialog").first();
+  const check = dialog.getByTestId("option-robot_check");
+  await expect(check).toContainText("None");
+  await expect(dialog.getByText("Nobody is held back.")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/sign-in-security.png" });
+
+  // An outside service has to work here before it is on for everyone.
+  await check.getByRole("button", { name: "Change: Check against robots" }).click();
+  const form = page.getByRole("dialog", { name: "Check against robots" });
+  await form.getByRole("combobox", { name: "Check" }).click();
+  await page.getByRole("option", { name: /^hCaptcha/ }).click();
+  await expect(form.getByRole("region", { name: "Try it here first" })).toContainText("Fill in both keys");
+  await expect(form.getByRole("button", { name: "Save" })).toBeDisabled();
+  await page.screenshot({ path: "e2e/.results/sign-in-check.png" });
+
+  // Bragnan's own asks for nothing.
+  await form.getByRole("combobox", { name: "Check" }).click();
+  await page.getByRole("option", { name: /^Bragnan’s own/ }).click();
+  await form.getByRole("combobox", { name: "When" }).click();
+  await page.getByRole("option", { name: /^At every sign-in/ }).click();
+  const typed = form.getByLabel("Your password");
+  if (await typed.isVisible()) await typed.fill(password);
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(check).toContainText("Bragnan’s own");
+  const results = await (await still()).include('[role="dialog"]').analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  // Another browser: it works the calculation out by itself, a wrong password is refused, then the right one opens.
+  const context = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+  const other = await context.newPage();
+  await other.goto("/login");
+  await other.getByRole("textbox", { name: "Email", exact: true }).fill(email);
+  const secret = other.getByRole("textbox", { name: "Password", exact: true });
+  await secret.fill("not this one");
+  const sent = other.waitForRequest((r) => r.url().endsWith("/api/v1/auth/login"));
+  await secret.press("Enter");
+  expect((await sent).postDataJSON().check).toMatch(/^\d+\.\d+\.\w+\.\w+\.\d+$/);
+  await expect(other.getByRole("alert").filter({ hasText: "Invalid email or password." })).toBeVisible();
+  await secret.fill(password);
+  await secret.press("Enter");
+  await expect(other.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible({ timeout: 20_000 });
+  await context.close();
+
+  await page.reload();
+  await expect(dialog.getByText(/\d+ wrong passwords? in the last 24 hours/)).toBeVisible();
+  await check.getByRole("button", { name: "Back to default: Check against robots" }).click();
+  // The window comes with its field: a look before that would find neither.
+  await expect(form.getByRole("button", { name: "Back to default" })).toBeVisible();
+  const again = form.getByLabel("Your password");
+  if (await again.isVisible()) await again.fill(password);
+  await form.getByRole("button", { name: "Back to default" }).click();
+  await expect(check).toContainText("None");
+  await page.goto("/");
+});
+
 test("signing in: what is typed and sent before the page answers counts", async ({ browser }) => {
   const context = await browser.newContext({ baseURL: test.info().project.use.baseURL });
   const slow = await context.newPage();
@@ -9630,7 +9691,7 @@ test("settings: sections, theme and language", async () => {
       "Server and network",
       "Updates",
     ],
-    members: ["Members", "Roles", "Single sign-on"],
+    members: ["Members", "Roles", "Sign-in security", "Single sign-on"],
     server: ["Server", "Server activity", "File storage", "Network and trust", "Ways out"],
   });
   await page.mouse.move(0, 0);

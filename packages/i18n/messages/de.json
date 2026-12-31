@@ -368,6 +368,19 @@
     "withPasskey": "Mit einem Passkey anmelden",
     "passkeyRefused": "Dieser Passkey ist hier nicht registriert oder wurde entfernt."
   },
+  "robotCheck": {
+    "title": "Prüfung gegen Roboter",
+    "first": "Zeig zuerst, dass du kein Roboter bist.",
+    "working": "Es wird geprüft, dass du kein Roboter bist. Nichts zu tun, es dauert einen Moment…",
+    "failed": "Die Prüfung gegen Roboter wurde nicht geladen. Ein Blocker in deinem Browser kann sie verhindern. Ein Passkey oder eine andere Anmeldeart funktioniert auch ohne sie.",
+    "trialTitle": "Hier zuerst ausprobieren",
+    "trialWhy": "Sie wird erst eingeschaltet, wenn sie unter dieser Adresse funktioniert, damit niemand ausgesperrt wird.",
+    "trialKeys": "Trag beide Schlüssel ein, dann erscheint sie hier.",
+    "trialPassed": "Es funktioniert. Du kannst speichern.",
+    "trialRefused": "Der Dienst hat die Antwort nicht angenommen. Versuch es erneut.",
+    "trialSecret": "Der Dienst kennt diesen geheimen Schlüssel nicht. Prüf, ob beide Schlüssel zur selben Website gehören.",
+    "trialKey": "Der Dienst hat nichts angezeigt. Prüf den Website-Schlüssel und ob diese Adresse dafür beim Dienst zugelassen ist."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -421,6 +434,7 @@
       "githubApp": "GitHub",
       "services": "Verbundene Dienste",
       "signOn": "Single Sign-on",
+      "signInProtection": "Anmeldesicherheit",
       "chatApps": "Chat-Apps und Telefone",
       "retention": "Grenzen und Aufbewahrung",
       "network": "Netzwerk und Vertrauen",
@@ -1944,6 +1958,7 @@
     "not_found": "Nicht gefunden.",
     "conflict": "Das existiert bereits.",
     "rate_limited": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+    "waitMinutes": "Zu viele Versuche. Versuche es in {minutes, plural, one {# Minute} other {# Minuten}} erneut.",
     "validation_failed": "Bitte prüfe die markierten Felder.",
     "invalidCredentials": "E-Mail oder Passwort ungültig.",
     "invalidSetupToken": "Dieser Einrichtungslink funktioniert nicht mehr: Er ist abgelaufen oder wurde durch einen neueren ersetzt. Nutze den zuletzt vom Server ausgegebenen Link oder erzeuge einen neuen mit „bragnan admin bootstrap-token“.",
@@ -7500,6 +7515,13 @@
         "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet.",
         "action": "Single Sign-On einrichten"
       },
+      "robot_check": {
+        "title": "Prüfung gegen Roboter",
+        "ok": "Die Anmeldeseite prüft, dass sie nicht von einem Programm ausgefüllt wird.",
+        "warning": "Der Dienst der Prüfung gegen Roboter funktioniert nicht mehr. Bragnans eigene Prüfung ersetzt ihn inzwischen.",
+        "off": "Die Anmeldeseite hat keine Prüfung gegen Roboter. Falsche Passwörter werden ohnehin begrenzt.",
+        "action": "Anmeldesicherheit öffnen"
+      },
       "updates": {
         "title": "Updates",
         "ok": "Bragnan {current} ist die neueste Version.",
@@ -12455,6 +12477,7 @@
       "auth_api_token_created_by_operator": "Hat ein API-Token über die Kommandozeile erstellt",
       "auth_api_token_revoked": "Hat ein API-Token widerrufen",
       "auth_api_token_revoked_by_operator": "Hat ein API-Token über die Kommandozeile widerrufen",
+      "auth_let_in": "Hat jemanden eingelassen, der bei der Anmeldung zurückgehalten wurde",
       "auth_login": "Hat sich mit einem Passwort angemeldet",
       "auth_mfa_disabled": "Hat die Anmeldung in zwei Schritten ausgeschaltet",
       "auth_mfa_enabled": "Hat die Anmeldung in zwei Schritten eingeschaltet",
@@ -12552,6 +12575,7 @@
       "admin_domains_verify": "Hat eine Domain verifiziert",
       "admin_domains_mail": "Hat eine Domain für E-Mail gewählt",
       "admin_domains_main": "Hat die Hauptdomain geändert",
+      "admin_domains_settled": "Hat den Wechsel der Hauptdomain als abgeschlossen markiert",
       "admin_domains_platform": "Hat eine Domain auf der Hosting-Plattform bereitgestellt",
       "admin_domains_remove": "Hat eine Domain entfernt",
       "admin_models_choice": "Hat geändert, wer pro Nachricht ein Modell wählen darf",
@@ -12616,6 +12640,8 @@
       "health_recheck": "Hat die Gesundheit der Instanz erneut überprüft",
       "instance_mail_removed": "Hat den Mail-Server der Instanz entfernt",
       "instance_mail_set": "Hat den Mail-Server der Instanz geändert",
+      "instance_settings_cleared": "Hat eine Einstellung der Instanz auf den ursprünglichen Wert zurückgesetzt",
+      "instance_settings_set": "Hat eine Einstellung der Instanz geändert",
       "issued_card_close": "Hat eine für einen Einkauf ausgestellte Karte geschlossen",
       "issued_card_request": "Hat eine für einen Einkauf ausgestellte Karte angefordert",
       "mcp_server_approved": "Hat einen vom Assistenten vorgeschlagenen MCP-Server freigegeben",
@@ -12637,6 +12663,33 @@
       "profile_avatar": "Hat das eigene Profilbild geändert",
       "admin_updates_checks": "Hat geändert, ob Bragnan nach Updates sucht",
       "storage_migration_delete_source": "Hat die bei einer Speicherverschiebung zurückgelassenen Dateien gelöscht",
+      "storage_migration_switch": "Ist am Ende eines Umzugs zum neuen Speicherort gewechselt",
+      "storage_migration_retry": "Hat einen Umzug des Speichers erneut versucht",
+      "storage_migration_cancel": "Hat einen Umzug des Speichers gestoppt",
+      "storage_migration_rollback": "Ist zum Speicherort zurückgekehrt, der vor einem Umzug verwendet wurde",
+      "embeddings_model_install": "Hat den Download eines Modells für die Suche nach Bedeutung gestartet",
+      "embeddings_model_cancel": "Hat den Download eines Modells für die Suche nach Bedeutung gestoppt",
+      "embeddings_model_remove": "Hat ein Modell für die Suche nach Bedeutung entfernt",
+      "voice_model_install": "Hat den Download eines Sprachmodells gestartet",
+      "voice_model_removed": "Hat ein Sprachmodell entfernt",
+      "browser_control_taken": "Hat die Kontrolle über den Browser übernommen",
+      "browser_control_returned": "Hat die Kontrolle über den Browser an den Assistenten zurückgegeben",
+      "proposal_asked": "Hat einen Administrator um eine Änderung der Einstellungen gebeten",
+      "proposal_accepted": "Hat eine von Bragnan vorgeschlagene Änderung angenommen",
+      "proposal_declined": "Hat eine von Bragnan vorgeschlagene Änderung abgelehnt",
+      "addresses_create": "Hat eine E-Mail-Adresse erstellt",
+      "addresses_send": "Hat eine E-Mail gesendet",
+      "addresses_remove": "Hat eine E-Mail-Adresse entfernt",
+      "admin_addresses_domain": "Hat die Domain der E-Mail-Adressen festgelegt",
+      "api_connection_signed_in": "Hat sich bei einer verbundenen API angemeldet",
+      "api_connection_corrected": "Hat korrigiert, wie der Schlüssel einer verbundenen API gesendet wird",
+      "admin_platform_connect": "Hat die Hosting-Plattform verbunden",
+      "admin_platform_disconnect": "Hat die Hosting-Plattform getrennt",
+      "admin_platform_update": "Hat eine Aktualisierung über die Hosting-Plattform gestartet",
+      "admin_platform_services": "Hat die optionalen Dienste über die Hosting-Plattform geändert",
+      "admin_platform_change_refused": "Die Hosting-Plattform hat eine Änderung abgelehnt",
+      "workspace_rename": "Hat einen Arbeitsbereich umbenannt",
+      "workspace_icon": "Hat das Symbol eines Arbeitsbereichs geändert",
       "vault_rotate": "Hat den Schlüssel geändert, der den Tresor schützt",
       "admin_server_job": "Hat eine Aktion auf dem Server gestartet",
       "admin_server_backups": "Hat die Sicherungen des Servers geändert",
@@ -13916,6 +13969,7 @@
     "range": "Zwischen {min} und {max}.",
     "suits": "Empfohlen für diesen Server: {value}.",
     "overSuits": "Dieser Server könnte langsamer werden: Aufgrund seines Speichers und seiner Prozessoren wird {value} empfohlen.",
+    "tryFirst": "Zuerst oben ausprobieren.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fülle das aus.",
@@ -13938,6 +13992,10 @@
     "signOn": {
       "title": "Single Sign-on",
       "intro": "Personen melden sich bei Bragnan mit dem Konto an, das sie bereits bei deinem Identitätsanbieter haben (Keycloak, Authentik, Microsoft Entra, Google Workspace oder einem beliebigen OpenID Connect- oder SAML-Anbieter), oder mit ihrem Passwort eines LDAP-Verzeichnisses. Ihr Passwort bleibt dort."
+    },
+    "signInProtection": {
+      "title": "Anmeldesicherheit",
+      "intro": "Was jemanden oder ein Programm daran hindert, auf der Anmeldeseite Passwörter zu erraten."
     },
     "chatApps": {
       "title": "Chat-Apps und Telefone",
@@ -14087,6 +14145,40 @@
         "link_by_emailHint": "Beim ersten Mal meldet sich jemand, dessen Adresse im Verzeichnis mit der eines Kontos hier übereinstimmt, bei diesem Konto an. Schalte es nur ein, wenn Personen ihre eigene Adresse im Verzeichnis nicht ändern können: sonst könnte jeder ein Konto übernehmen. Wenn ausgeschaltet, verknüpfen Personen ihr Konto selbst in Mein Bragnan, Sicherheit.",
         "create_accounts": "Konten für neue Personen erstellen",
         "create_accountsHint": "Jeder, den die Suche findet, erhält bei seiner ersten Anmeldung ein Konto hier. Um es auf eine Gruppe zu beschränken, sag das in der Suchmethode."
+      },
+      "sign_in_tries": {
+        "name": "Falsche Passwörter",
+        "about": "Nach zu vielen muss derjenige, der es versucht, warten, und jedes Mal doppelt so lange, bis zu einer Stunde. Es wird für jede Adresse und für jedes Konto gezählt. Ein Browser, der sich zuvor angemeldet hat, wird getrennt gezählt: Niemand kann dich aussperren, indem er deine E-Mail-Adresse eingibt.",
+        "tries": "Versuche",
+        "triesHint": "Wie viele falsche Passwörter akzeptiert werden, bevor eine Wartezeit beginnt.",
+        "minutes": "Erste Wartezeit, in Minuten",
+        "minutesHint": "Auch wie lange ein falsches Passwort zählt."
+      },
+      "robot_check": {
+        "name": "Prüfung gegen Roboter",
+        "about": "Bevor ein Passwort geprüft wird, prüft die Anmeldeseite, dass sie nicht von einem Programm ausgefüllt wird.",
+        "service": "Prüfung",
+        "service_off": "Keine",
+        "service_offHint": "Nur die Anzahl der falschen Passwörter schützt die Anmeldung.",
+        "service_own": "Bragnans eigene",
+        "service_ownHint": "Empfohlen. Der Browser führt selbst eine kleine Berechnung durch: nichts anzuklicken, kein Konto, und niemand außerhalb erfährt davon.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Kostenlos. Die meisten sehen nur ein Kästchen, das sich selbst ankreuzt.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "Ein Kästchen zum Ankreuzen, manchmal Bilder zum Auswählen.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Version 2, mit dem Kästchen zum Ankreuzen. Google sieht, wer sich von wo anmeldet.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Ebenfalls eine Berechnung, von einem Unternehmen in Deutschland. Kostenpflichtig nach einer Testphase.",
+        "when": "Wann",
+        "when_after_failures": "Nach falschen Passwörtern",
+        "when_after_failuresHint": "Empfohlen. Wer das richtige Passwort eingibt, sieht sie nie.",
+        "when_always": "Bei jeder Anmeldung",
+        "when_alwaysHint": "Alle bestehen sie jedes Mal.",
+        "site_key": "Website-Schlüssel",
+        "site_keyHint": "Der öffentliche. Das Programm dieses Dienstes läuft dann auf der Anmeldeseite, wo Passwörter eingegeben werden: Wähle einen, dem du vertraust.",
+        "secret": "Geheimer Schlüssel",
+        "secretHint": "Verschlüsselt gespeichert. Nur dieser Server verwendet ihn."
       },
       "telegram": {
         "name": "Telegram",
@@ -17341,6 +17433,7 @@
       "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
+    "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
     "filesPaste": "Füge hier ein, was du ausgeschnitten oder kopiert hast. Ausgeschnittenes verlässt den Ordner, in dem es war; Kopiertes bleibt dort ebenfalls."
   },
   "asGoal": {
@@ -17809,5 +17902,23 @@
       "undo": "Den Startbildschirm zuerst öffnen",
       "undoAbout": "Diese Seite bleibt hier bei den anderen."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Jetzt zurückgehalten",
+    "heldIntro": "Wer zu viele falsche Passwörter eingegeben hat und vor dem nächsten Versuch wartet.",
+    "nobody": "Niemand wird zurückgehalten.",
+    "kinds": {
+      "address": "Diese Adresse wartet.",
+      "account": "Dieses Konto wartet, von Browsern, die sich nie damit angemeldet haben.",
+      "known_device": "Dieses Konto wartet, von einem Browser, der sich zuvor damit angemeldet hat."
+    },
+    "left": "{minutes, plural, one {# Minute übrig.} other {# Minuten übrig.}}",
+    "letIn": "Zulassen",
+    "refused": "{count, plural, =0 {Kein falsches Passwort in den letzten 24 Stunden.} one {# falsches Passwort in den letzten 24 Stunden.} other {# falsche Passwörter in den letzten 24 Stunden, von {addresses, plural, one {# Adresse} other {# Adressen}}.}}",
+    "sharedAddress": "Eine Adresse eines privaten Netzwerks wird zurückgehalten. Wenn Besucher über einen Proxy kommen, sieht Bragnan sie möglicherweise alle als eine: Sag ihm, diesem Proxy zu vertrauen, unter Netzwerk und Vertrauen, Proxys.",
+    "secondStep": "{count, plural, =0 {Noch niemand hat einen zweiten Schritt} one {# Konto hat einen zweiten Schritt} other {# Konten haben einen zweiten Schritt}}, von {people}: eine Authentifizierungs-App oder ein Passkey. Das schützt am besten gegen ein gestohlenes Passwort.",
+    "openMembers": "Mitglieder öffnen",
+    "troubleKey": "{service} kennt den geheimen Schlüssel nicht mehr. Bragnans eigene Prüfung springt in der Zwischenzeit ein: Gib oben einen neuen Schlüssel ein.",
+    "troubleSilent": "{service} antwortet nicht. Bragnans eigene Prüfung springt ein, bis der Dienst wieder da ist."
   }
 }

@@ -368,6 +368,19 @@
     "withPasskey": "Sign in with a passkey",
     "passkeyRefused": "That passkey is not registered here, or it was removed."
   },
+  "robotCheck": {
+    "title": "Check against robots",
+    "first": "First show that you are not a robot.",
+    "working": "Checking that you are not a robot. Nothing to do, it takes a moment…",
+    "failed": "The check against robots did not load. A blocker in your browser may stop it. A passkey, or another way to sign in, works without it.",
+    "trialTitle": "Try it here first",
+    "trialWhy": "It is turned on only once it works on this address, so that nobody is kept out.",
+    "trialKeys": "Fill in both keys, and it appears here.",
+    "trialPassed": "It works. You can save.",
+    "trialRefused": "The service did not accept the answer. Try again.",
+    "trialSecret": "The service does not know this secret key. Check that both keys are of the same site.",
+    "trialKey": "The service did not show anything. Check the site key, and that this address is allowed for it at the service."
+  },
   "settings": {
     "tabs": {
       "general": "Profile",
@@ -421,6 +434,7 @@
       "githubApp": "GitHub",
       "services": "Connected services",
       "signOn": "Single sign-on",
+      "signInProtection": "Sign-in security",
       "chatApps": "Chat apps and phones",
       "retention": "Limits and retention",
       "network": "Network and trust",
@@ -1944,6 +1958,7 @@
     "not_found": "Not found.",
     "conflict": "This already exists.",
     "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+    "waitMinutes": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
     "validation_failed": "Please check the highlighted fields.",
     "invalidCredentials": "Invalid email or password.",
     "invalidSetupToken": "This setup link no longer works: it expired, or a newer one replaced it. Use the latest link the server printed, or get a new one with “bragnan admin bootstrap-token”.",
@@ -7500,6 +7515,13 @@
         "off": "Sign-in with an identity provider is not set up.",
         "action": "Set up single sign-on"
       },
+      "robot_check": {
+        "title": "Check against robots",
+        "ok": "The sign-in page checks that it is not filled in by a program.",
+        "warning": "The service of the check against robots does not work any more. Bragnan’s own check replaces it meanwhile.",
+        "off": "The sign-in page has no check against robots. Wrong passwords are limited anyway.",
+        "action": "Open Sign-in security"
+      },
       "updates": {
         "title": "Updates",
         "ok": "Bragnan {current} is the newest version.",
@@ -12455,6 +12477,7 @@
       "auth_api_token_created_by_operator": "Created an API token from the command line",
       "auth_api_token_revoked": "Revoked an API token",
       "auth_api_token_revoked_by_operator": "Revoked an API token from the command line",
+      "auth_let_in": "Let in somebody who was held back at the sign-in",
       "auth_login": "Signed in with a password",
       "auth_mfa_disabled": "Turned off two-step sign-in",
       "auth_mfa_enabled": "Turned on two-step sign-in",
@@ -12552,6 +12575,7 @@
       "admin_domains_verify": "Verified a domain",
       "admin_domains_mail": "Chose a domain for email",
       "admin_domains_main": "Changed the main domain",
+      "admin_domains_settled": "Marked the change of main domain as finished",
       "admin_domains_platform": "Served a domain on the hosting platform",
       "admin_domains_remove": "Removed a domain",
       "admin_models_choice": "Changed who may choose a model per message",
@@ -12616,6 +12640,8 @@
       "health_recheck": "Checked the health of the instance again",
       "instance_mail_removed": "Removed the mail server of the instance",
       "instance_mail_set": "Changed the mail server of the instance",
+      "instance_settings_cleared": "Put a setting of the instance back as it was at first",
+      "instance_settings_set": "Changed a setting of the instance",
       "issued_card_close": "Closed a card made for one purchase",
       "issued_card_request": "Asked for a card made for one purchase",
       "mcp_server_approved": "Approved an MCP server the assistant proposed",
@@ -12637,6 +12663,33 @@
       "profile_avatar": "Changed their picture",
       "admin_updates_checks": "Changed whether Bragnan looks for updates",
       "storage_migration_delete_source": "Deleted the files left behind by a move of the storage",
+      "storage_migration_switch": "Switched to the new storage location at the end of a move",
+      "storage_migration_retry": "Tried a move of the storage again",
+      "storage_migration_cancel": "Stopped a move of the storage",
+      "storage_migration_rollback": "Went back to the storage location used before a move",
+      "embeddings_model_install": "Started the download of a model for search by meaning",
+      "embeddings_model_cancel": "Stopped the download of a model for search by meaning",
+      "embeddings_model_remove": "Removed a model for search by meaning",
+      "voice_model_install": "Started the download of a voice model",
+      "voice_model_removed": "Removed a voice model",
+      "browser_control_taken": "Took control of the browser",
+      "browser_control_returned": "Gave control of the browser back to the assistant",
+      "proposal_asked": "Asked an administrator for a change of settings",
+      "proposal_accepted": "Accepted a change that Bragnan proposed",
+      "proposal_declined": "Declined a change that Bragnan proposed",
+      "addresses_create": "Created an email address",
+      "addresses_send": "Sent an email",
+      "addresses_remove": "Removed an email address",
+      "admin_addresses_domain": "Set the domain of the email addresses",
+      "api_connection_signed_in": "Signed in to a connected API",
+      "api_connection_corrected": "Corrected how the key of a connected API is sent",
+      "admin_platform_connect": "Connected the hosting platform",
+      "admin_platform_disconnect": "Disconnected the hosting platform",
+      "admin_platform_update": "Started an update through the hosting platform",
+      "admin_platform_services": "Changed the optional services through the hosting platform",
+      "admin_platform_change_refused": "The hosting platform refused a change",
+      "workspace_rename": "Renamed a workspace",
+      "workspace_icon": "Changed the icon of a workspace",
       "vault_rotate": "Changed the key that protects the vault",
       "admin_server_job": "Started an action on the server",
       "admin_server_backups": "Changed the backups of the server",
@@ -13916,6 +13969,7 @@
     "range": "Between {min} and {max}.",
     "suits": "Recommended for this server: {value}.",
     "overSuits": "This server may slow down: for its memory and its processors, {value} is recommended.",
+    "tryFirst": "Try it above first.",
     "default": "Default: {value}.",
     "errors": {
       "required": "Fill this in.",
@@ -13938,6 +13992,10 @@
     "signOn": {
       "title": "Single sign-on",
       "intro": "People sign in to Bragnan with the account they already have at your identity provider (Keycloak, Authentik, Microsoft Entra, Google Workspace, or any OpenID Connect or SAML provider), or with their password of an LDAP directory. Their password stays there."
+    },
+    "signInProtection": {
+      "title": "Sign-in security",
+      "intro": "What stops somebody, or a program, from guessing passwords on the sign-in page."
     },
     "chatApps": {
       "title": "Chat apps and phones",
@@ -14087,6 +14145,40 @@
         "link_by_emailHint": "The first time, someone whose address in the directory is the one of an account here signs in to that account. Turn it on only if people cannot change their own address in the directory: otherwise anyone could take over an account. When off, people link their account themselves in My Bragnan, Security.",
         "create_accounts": "Create accounts for new people",
         "create_accountsHint": "Anyone the search finds gets an account here at their first sign-in. To limit it to a group, say so in how somebody is found."
+      },
+      "sign_in_tries": {
+        "name": "Wrong passwords",
+        "about": "After too many, whoever tries has to wait, and twice as long each time, up to an hour. It is counted for each address and for each account. A browser that signed in before is counted apart: nobody can lock you out by typing your email.",
+        "tries": "Tries",
+        "triesHint": "How many wrong passwords are accepted before a wait.",
+        "minutes": "First wait, in minutes",
+        "minutesHint": "Also how long a wrong password counts."
+      },
+      "robot_check": {
+        "name": "Check against robots",
+        "about": "Before a password is looked at, the sign-in page checks that it is not filled in by a program.",
+        "service": "Check",
+        "service_off": "None",
+        "service_offHint": "Only the number of wrong passwords protects the sign-in.",
+        "service_own": "Bragnan’s own",
+        "service_ownHint": "Recommended. The browser makes a small calculation by itself: nothing to click, no account, and nobody outside hears of it.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Free. Most people only see a box that ticks itself.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "A box to tick, sometimes pictures to choose.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Version 2, with the box to tick. Google sees who signs in from where.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "A calculation too, made by a company in Germany. Paid after a trial.",
+        "when": "When",
+        "when_after_failures": "After wrong passwords",
+        "when_after_failuresHint": "Recommended. People who type the right password never see it.",
+        "when_always": "At every sign-in",
+        "when_alwaysHint": "Everybody passes it each time.",
+        "site_key": "Site key",
+        "site_keyHint": "The public one. The program of this service then runs on the sign-in page, where passwords are typed: choose one you trust.",
+        "secret": "Secret key",
+        "secretHint": "Saved encrypted. Only this server uses it."
       },
       "telegram": {
         "name": "Telegram",
@@ -17341,6 +17433,7 @@
       "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
+    "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
     "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too."
   },
   "asGoal": {
@@ -17809,5 +17902,23 @@
       "undo": "Open the home screen first",
       "undoAbout": "This page stays here with the others."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Held back now",
+    "heldIntro": "Who typed too many wrong passwords and waits before the next try.",
+    "nobody": "Nobody is held back.",
+    "kinds": {
+      "address": "This address waits.",
+      "account": "This account waits, from browsers that never signed in to it.",
+      "known_device": "This account waits, from a browser that signed in to it before."
+    },
+    "left": "{minutes, plural, one {# minute left.} other {# minutes left.}}",
+    "letIn": "Let in",
+    "refused": "{count, plural, =0 {No wrong password in the last 24 hours.} one {# wrong password in the last 24 hours.} other {# wrong passwords in the last 24 hours, from {addresses, plural, one {# address} other {# addresses}}.}}",
+    "sharedAddress": "An address of a private network is held back. If visitors come through a proxy, Bragnan may see them all as one: tell it to believe that proxy, in Network and trust, Proxies.",
+    "secondStep": "{count, plural, =0 {Nobody has a second step yet} one {# account has a second step} other {# accounts have a second step}}, of {people}: an authenticator app or a passkey. It is what protects best against a stolen password.",
+    "openMembers": "Open Members",
+    "troubleKey": "{service} does not know the secret key any more. Bragnan’s own check replaces it meanwhile: give a new key above.",
+    "troubleSilent": "{service} does not answer. Bragnan’s own check replaces it until it is back."
   }
 }

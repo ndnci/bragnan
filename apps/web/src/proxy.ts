@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { hostName, mainFor, redirectTarget } from "@/lib/hostRedirect";
 import { playerFrames } from "@/lib/playerFrames";
+import { checkFrame } from "@/lib/robotCheckFrame";
 
 const apiUrl = process.env.BRAGNAN_API_URL ?? "http://127.0.0.1:8080";
 
@@ -41,6 +42,22 @@ export async function proxy(request: NextRequest) {
       "default-src 'none'; script-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     );
     return response;
+  }
+  // The check against robots of an outside service, shown in a frame of the sign-in page and of its setting.
+  if (request.nextUrl.pathname === "/robot-check") {
+    const page = checkFrame(request.nextUrl.searchParams, btoa(crypto.randomUUID()));
+    if (!page) return new NextResponse(null, { status: 404 });
+    return new NextResponse(page.html, {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "content-security-policy": page.csp,
+        "cache-control": "no-store",
+        // The services check for which site they are asked.
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+      },
+    });
   }
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === "development";

@@ -40,7 +40,7 @@ describe("field errors", () => {
   });
 
   it("a refusal by the role names what it does not allow", () => {
-    const t = (key: string, values?: Record<string, string>) =>
+    const t = (key: string, values?: Record<string, string | number>) =>
       values ? `${key} ${Object.values(values).join()}` : key;
     const refused = (code: string) =>
       new ApiError(403, { code: "forbidden", fields: [{ field: "role", code }] } as never);

@@ -33,6 +33,52 @@ const ACTIONS = [
   "vault.reveal",
 ];
 
+/**
+ * Names of the same shape as an action, in files that give the action of an entry to a function of
+ * their own: kinds of notifications, purposes of a secret, fields… A new name goes here only when it
+ * is never written in the log.
+ */
+const NOT_ACTIONS = new Set([
+  "a.currency",
+  "accounts.google.com",
+  "app.bragnan.check",
+  "app.secret",
+  "assistant.two_factor",
+  "bank.key",
+  "billing.country",
+  "card_issuer.billing",
+  "card_issuer.use",
+  "chatgpt.tokens.use.direct",
+  "check.js",
+  "dropbox.com",
+  "emails.value",
+  "instance.feature_request",
+  "instance.feature_settled",
+  "instance.mail",
+  "instance.option",
+  "instance.setting_request",
+  "instance.setting_settled",
+  "mcp.token",
+  "name.familyname",
+  "name.formatted",
+  "name.givenname",
+  "part.sandbox",
+  "part.voice",
+  "platform.token",
+  "provider.call",
+  "provider.key",
+  "registry.decision",
+  "registry.submission",
+  "secret.fields",
+  "updates.check",
+  "user.reveal",
+  "user.totp",
+  "vault_source.read",
+  "webauthn.create",
+  "webauthn.get",
+  "www.dropbox.com",
+]);
+
 /** The actions named where an entry of the log is made, in the Rust code. */
 function written(): string[] {
   const crates = join(__dirname, "../../../../crates");
@@ -44,6 +90,11 @@ function written(): string[] {
       if (!file.endsWith(".rs")) continue;
       const code = readFileSync(join(src, file), "utf8");
       for (const [, action] of code.matchAll(/AuditEntry::new\(\s*"([a-z_.]+)"/g)) found.add(action!);
+      // An entry made by a function that is given its action: every name of the file is looked at.
+      if (!/AuditEntry::new\(\s*[^"\s]/.test(code)) continue;
+      for (const [, name] of code.split("#[cfg(test)]")[0]!.matchAll(/"([a-z_]+(?:\.[a-z_]+)+)"/g)) {
+        if (!NOT_ACTIONS.has(name!)) found.add(name!);
+      }
     }
   }
   return [...found].sort();
