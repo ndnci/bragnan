@@ -460,6 +460,19 @@ kept, and changes are made in 1Password. Give Bragnan a vault of its own with a 
 only that vault.
 ([ADR-0048](../architecture/adr/0048-vault-sources.md))
 
+You can ask Bragnan to delete an item. It shows its name and what uses it, such as a connected API or an automation, and always waits for your
+answer: no setting answers for you.
+
+## Ask about something by its address
+
+Paste the address of anything in Bragnan, such as a vault item, a task, a file, a table or an automation, and Bragnan knows what it is: its name, its
+state, what uses it. It never reads the password or the key behind it, and it sees only what you can open yourself.
+
+Ask it to delete things, one or several at once: it lists them by name, says what uses each and whether it can come back, and waits for your answer. Files and
+folders go to the trash. If one of them cannot be deleted, none is. It never deletes what decides who can sign in, your connected accounts, or what is for
+everyone on this Bragnan: you do that on their screens.
+([ADR-0277](../architecture/adr/0277-the-assistant-finds-and-deletes-by-address.md))
+
 ## Code sandbox and browser
 
 When an administrator runs the sandbox service, the agent can run code in a locked-down container

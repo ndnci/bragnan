@@ -1,7 +1,7 @@
 //! Tools of the tables (ADR-0182): the agent looks at the tables of the user, finds and adds up their rows, writes them
 //! without adding one twice, and makes or changes a table, through the same functions as the API and in the user's scope.
-//! Each change is recorded with the run that made it. Deleting rows asks the user first; a table or a column is deleted by
-//! the user themselves, on their screen.
+//! Each change is recorded with the run that made it. Deleting rows asks the user first; a table or a column is deleted with
+//! [`super::things`], which asks every time.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -619,7 +619,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   stock, readings), or changes one: its name, what it is for, new columns, a column's name, kind or choices. \
                   Choose few columns, with the most precise kind for each: a choice for a status, a link for a page, a date for \
                   a day. Put `unique` on the column that tells rows apart. Look at the tables first: do not make a second one \
-                  for the same thing. Tables and columns are deleted by the user on the screen of the table.",
+                  for the same thing. delete_things deletes a table or a column.",
     parameters: json!({
         "type": "object",
         "properties": {

@@ -54,6 +54,7 @@ export const SCENE_OF_TOOL = {
   share_progress: null,
   find_tools: null,
   about_bragnan: "read",
+  addresses_remove: "mail",
   find_settings: "settings",
   change_setting: "settings",
   instruct_topic: "settings",
@@ -123,6 +124,8 @@ export const SCENE_OF_TOOL = {
   addresses_send: "send",
 
   find_files: "find",
+  find_things: "find",
+  delete_things: "generic",
   read_file: "read",
   linked_files: "find",
   read_comments: "read",

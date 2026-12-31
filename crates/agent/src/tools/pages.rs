@@ -1,6 +1,6 @@
 //! Tools of the pages people arrange (ADR-0260): the agent looks at them, makes one, and adds, changes or takes away what they
-//! hold, through the same functions as the API and in the user's scope. A page is deleted by the user, on their screen, and only
-//! they share it or put it on the web (ADR-0270). A change that others would see at once always asks them first: what was read
+//! hold, through the same functions as the API and in the user's scope. A page is deleted with [`super::things`], and only the
+//! user shares it or puts it on the web (ADR-0270). A change that others would see at once always asks them first: what was read
 //! elsewhere never reaches somebody by a page.
 
 use std::sync::{Arc, LazyLock};
@@ -293,8 +293,8 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         title: "Make or change a page",
         description: "Makes a page for the user, a screen of their own that keeps things in sight, or changes one: its name, \
                       its colour, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
-                      goes where there is room; the user moves them on the page. The user deletes a page, shares it with people or puts it on \
-                      the web on their screen, never you.",
+                      goes where there is room; the user moves them on the page. delete_things deletes a page. The user shares a page with \
+                      people or puts it on the web on their screen, never you.",
         parameters: json!({
             "type": "object",
             "properties": {

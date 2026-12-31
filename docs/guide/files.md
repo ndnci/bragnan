@@ -22,7 +22,8 @@ can ask Bragnan, or, in a terminal, `bragnan settings set sort-files false`.
 
 ## Deleting a file
 
-A file you delete goes to the trash, where you can restore it. A conversation where it is still shows it.
+A file you delete goes to the trash, where you can restore it. A conversation where it is still shows it. Bragnan can put files and folders in
+the trash when you ask; only you empty it.
 
 When you delete it for good, or empty the trash, Bragnan first says where it is used: in how many of your conversations, rows of your
 tables, and robots. **See where** lists them, and a click opens the one you choose without deleting anything. Afterwards, the
