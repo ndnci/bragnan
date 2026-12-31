@@ -1639,6 +1639,7 @@ export function useSetSandboxSites() {
   });
 }
 
+export type SandboxImage = Schemas["SandboxBuildImage"];
 export type SandboxBrowser = Schemas["SandboxBrowserEngine"];
 
 /** Starts the assistant's browser and says what a site sees of it (ADR-0153). It opens no site. */

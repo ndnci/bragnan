@@ -310,7 +310,8 @@
     "close": "Lukk",
     "done": "Ferdig",
     "monthBefore": "Forrige måned",
-    "monthAfter": "Neste måned"
+    "monthAfter": "Neste måned",
+    "noDay": "Ingen dag"
   },
   "api": {
     "title": "Koble til {name}?",

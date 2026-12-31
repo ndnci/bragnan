@@ -377,6 +377,7 @@
   "looked_at_page_s": "დათვალიერდა {n} გვერდი.",
   "made_the_page": "შეიქმნა გვერდი „{page}“.",
   "changed_the_page": "შეიცვალა გვერდი „{page}“.",
+  "changed_the_data_of_pages": "გვერდების მონაცემები შეიცვალა ({n}).",
   "found_thing_s_in_bragnan": "ნაპოვნია {found} ნივთი Bragnan-ში.",
   "delete": "წაშლა:",
   "the_column_of_the_table": "ცხრილის „{table}“ სვეტი „{name}“, მისი შიგთავსით",

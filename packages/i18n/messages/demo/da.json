@@ -141,7 +141,16 @@
     "ask": "At spørge",
     "question": "Følger tagrenderne med taget? Og hvem fjerner de gamle tagsten?",
     "glance": "Overblik",
-    "trains": "Tog til Lissabon"
+    "trains": "Tog til Lissabon",
+    "party": "Havefest",
+    "guests": "Gæster",
+    "perGuest": "Pris pr. gæst",
+    "partyTotal": "I alt",
+    "partyDay": "Festdag",
+    "town": "By",
+    "theParty": "Festen",
+    "order": "At bestille",
+    "toOrder": "- Stole til **{guests}**\n- Brød, salater og drikkevarer: højst {total}\n- Spørg naboerne før {party_day}"
   },
   "life": {
     "gardenVisit": "Haveplan med Leo",

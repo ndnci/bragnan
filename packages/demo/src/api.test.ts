@@ -584,10 +584,10 @@ describe("every write of the API", () => {
     return (Array.isArray(value) ? {} : value) as Item;
   };
 
-  // Tables and pages are no recording: src/tables.test.ts and src/pages.test.ts write to those they made.
+  // Tables, pages and their data are no recording: tables.test.ts, pages.test.ts and values.test.ts write to those they made.
   const RECORDED = contract
     .names(WRITES)
-    .filter((name) => !/\/api\/v1\/(tables|pages|shared\/page)/.test(name));
+    .filter((name) => !/\/api\/v1\/(tables|pages|values|shared\/page)/.test(name));
 
   it.each(RECORDED)("%s answers what it promises, or is refused", async (name) => {
     const api = make(everything(about(name)));

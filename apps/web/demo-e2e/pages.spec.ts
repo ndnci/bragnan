@@ -19,7 +19,7 @@ test("the home screen turns over to the pages, and back to where it was", async 
   await expect(page).toHaveURL(/\/pages\/?$/);
   await expect(composer).toHaveCount(0);
   const cards = page.getByTestId("page-card");
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
   await cards.filter({ hasText: "My day" }).getByRole("button").first().click();
   await expect(page.getByRole("heading", { level: 1, name: "My day" })).toBeVisible();
   await expect(page.getByTestId("page-tile")).toHaveCount(5);
@@ -28,7 +28,7 @@ test("the home screen turns over to the pages, and back to where it was", async 
   await page.keyboard.press("Alt+KeyP");
   await expect(composer).toBeVisible();
   await page.keyboard.press("Alt+KeyP");
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
   await expect(page.getByText("Not part of the demo")).toHaveCount(0);
 });
 
@@ -77,9 +77,8 @@ test("the picture behind a page is seen under its widgets, faded, and taken off"
   const behind = page.getByRole("main").getByTestId("page-behind");
   await expect(behind).toHaveAttribute("data-fit", "fill");
 
-  await page.getByRole("button", { name: "Arrange" }).click();
-  await page.getByRole("button", { name: "Name and looks" }).click();
-  const form = page.getByRole("dialog", { name: "Name and looks" });
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  const form = page.getByRole("dialog", { name: "Settings of this page" });
   await form.getByRole("radiogroup", { name: "How it is placed" }).getByText("Whole").click();
   await form.getByRole("radiogroup", { name: "How much it fades" }).getByText("A lot").click();
   await form.getByRole("switch", { name: "Blurred" }).check({ force: true });
@@ -89,17 +88,50 @@ test("the picture behind a page is seen under its widgets, faded, and taken off"
   await expect(behind).toHaveAttribute("data-blurred", "true");
 
   // One of the photos that come with Bragnan takes its place, shown as the one before was.
-  await page.getByRole("button", { name: "Name and looks" }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
   await expect(form.getByRole("radio", { name: "Lisbon" })).toBeChecked();
   await form.getByRole("radio", { name: "Sea" }).check({ force: true });
   await form.getByRole("button", { name: "Save" }).click();
   await expect(behind).toHaveAttribute("style", /backgrounds\/sea\.webp/);
   await expect(behind).toHaveAttribute("data-fit", "whole");
 
-  await page.getByRole("button", { name: "Name and looks" }).click();
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
   await form.getByRole("button", { name: "Take the picture off" }).click();
   await form.getByRole("button", { name: "Save" }).click();
   await expect(behind).toHaveCount(0);
+});
+
+test("what one widget changes, the others follow at once", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "Garden party" }).getByRole("button").first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Garden party" })).toBeVisible();
+  const note = page.getByTestId("page-tile").filter({ hasText: "Chairs for" });
+  await expect(note).toContainText("Chairs for 24");
+  // 24 at 18 €, and 120 € beside.
+  await expect(note).toContainText("552");
+  await page.getByRole("slider", { name: "Guests" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(note).toContainText("Chairs for 25");
+  await expect(note).toContainText("570");
+
+  // The same data, in the settings of the page.
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  const settings = page.getByRole("dialog", { name: "Settings of this page" });
+  await settings.getByRole("tab", { name: "Data" }).click();
+  await expect(settings.getByRole("listitem").filter({ hasText: "{{guests}}" })).toContainText("25");
+  await settings.getByRole("button", { name: "Change “Guests”" }).click();
+  const form = page.getByRole("dialog", { name: "Change this data" });
+  await form.getByLabel("Most", { exact: true }).fill("80");
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+
+  await settings.getByRole("button", { name: "New data" }).click();
+  const made = page.getByRole("dialog", { name: "New data" });
+  await made.getByRole("textbox", { name: "Name", exact: true }).fill("Tables");
+  await made.getByText("A formula", { exact: true }).click();
+  await made.getByRole("textbox", { name: "Formula", exact: true }).fill("ceil(guests / 6)");
+  await made.getByRole("button", { name: "Create" }).click();
+  await expect(settings.getByRole("listitem").filter({ hasText: "{{tables}}" })).toContainText("5");
 });
 
 test("a page is made, filled, and deleted after a question", async ({ page }) => {
@@ -165,6 +197,41 @@ test("a page opens first when the person says so, and the home screen is back wh
   await menu("My day").click();
   await page.getByRole("menuitem", { name: /^Open the home screen first/ }).click();
   await expect(page.getByText("Opens first")).toHaveCount(0);
+});
+
+test("a page holds the explorer of the files, and a shortcut to one of them @recording", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByRole("button", { name: "New page" }).click();
+  const form = page.getByRole("dialog", { name: "New page" });
+  await form.getByRole("button", { name: /^Empty/ }).click();
+  await form.getByLabel("Name").fill("Desk");
+  await form.getByRole("button", { name: "Create the page" }).click();
+
+  // The explorer, on a folder of its own, that comes back where it was left.
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  const list = page.getByRole("dialog", { name: "Add a widget" });
+  await list.getByRole("button", { name: /^Files and folders/ }).click();
+  const options = page.getByRole("dialog", { name: "Files and folders" });
+  await options.getByRole("combobox", { name: "Folder" }).click();
+  await page.getByRole("option", { name: "Trip to Lisbon" }).click();
+  await options.getByText("Come back to the last folder").click();
+  await options.getByRole("button", { name: "Add a widget" }).click();
+  const explorer = page.getByTestId("page-tile").first();
+  await expect(explorer.getByRole("option", { name: "Packing list.md" })).toBeVisible();
+  await explorer.getByRole("option", { name: "Packing list.md" }).dblclick();
+  await expect(page).toHaveURL(/\/files\//);
+  await page.goBack();
+
+  // One file: a press opens it.
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  await list.getByRole("button", { name: /^Shortcut to a file/ }).click();
+  const shortcut = page.getByRole("dialog", { name: "Shortcut to a file" });
+  await shortcut.getByRole("combobox", { name: "File" }).click();
+  await page.getByRole("option", { name: "Lisbon, day by day.md" }).click();
+  await shortcut.getByRole("button", { name: "Add a widget" }).click();
+  const card = page.getByTestId("page-tile").nth(1);
+  await card.getByRole("button", { name: /^Lisbon, day by day\.md/ }).click();
+  await expect(page.getByRole("dialog", { name: "Files" })).toContainText("Lisbon, day by day");
 });
 
 test("on a phone, widgets are one under the other and arrows change their order", async ({ page }) => {

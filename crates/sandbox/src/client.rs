@@ -895,6 +895,12 @@ impl SandboxClient {
             .await
     }
 
+    /// What the installation in progress has written so far, or the last one.
+    pub async fn kits_said(&self) -> Result<crate::kits::Said, Error> {
+        self.send(reqwest::Method::GET, "v1/kits/said", None::<&Value>, KEEP_WAIT)
+            .await
+    }
+
     /// Starts installing a kit; [`SandboxClient::kits`] says when it ends. Refused (rate limited)
     /// while another one is being installed.
     pub async fn install_kit(&self, recipe: &crate::kits::Recipe) -> Result<(), Error> {

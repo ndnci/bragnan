@@ -1,5 +1,5 @@
 //! Tools of the pages people arrange (ADR-0260): the agent looks at them, makes one, and adds, changes or takes away what they
-//! hold, through the same functions as the API and in the user's scope. A page is deleted with [`super::things`], and only the
+//! hold, through the same functions as the API and in the user's scope; the data widgets share too (ADR-0285). A page is deleted with [`super::things`], and only the
 //! user shares it or puts it on the web (ADR-0270). A change that others would see at once always asks them first: what was read
 //! elsewhere never reaches somebody by a page.
 
@@ -9,7 +9,9 @@ use std::time::Duration;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::{accents, app_links, backgrounds::READY};
 use bragnan_db::{Tx, db_err};
+use bragnan_files::Query;
 use bragnan_pages::picture::{self, FITS, PictureRequest, VEILS};
+use bragnan_pages::values::{self, Kind, Request, Shape, Source};
 use bragnan_pages::{self as pages, Page, PageRequest, Tile, TileRequest};
 use bragnan_providers::BoxFuture;
 use serde_json::{Map, Value, json};
@@ -19,6 +21,7 @@ use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput
 
 pub const LIST: &str = "list_pages";
 pub const CHANGE: &str = "change_page";
+pub const DATA: &str = "change_page_data";
 /// Said by the model of a page that others see: the call then asks the person ([`crate::autonomy::stake`]).
 pub const SEEN: &str = "seen_by_others";
 
@@ -26,7 +29,11 @@ pub const SEEN: &str = "seen_by_others";
 const TOLD: usize = 400;
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(ListPages), Arc::new(ChangePage { stores: None })]
+    vec![
+        Arc::new(ListPages),
+        Arc::new(ChangePage { stores: None }),
+        Arc::new(ChangeData),
+    ]
 }
 
 /// `change_page` where Files can be read: it puts a picture behind a page too (ADR-0266).
@@ -65,6 +72,11 @@ fn explained(e: Error) -> ToolError {
                 "required" => "missing",
                 "too_long" => "too long",
                 "too_many" => "there are already as many as there can be",
+                "out_of_range" => "outside of its limits (`min`, `max`)",
+                "value_circle" => "it would need itself",
+                "value_unknown" => "it names data that does not exist",
+                "value_computed" => "it is computed: change its formula, or what it is computed from",
+                "value_needed" => "other data is computed from it: change that first",
                 "exists" => "one is enough: this page has it already",
                 "too_large" => "too large",
                 "not_image" => "not a picture in PNG, JPEG or WebP",
@@ -104,6 +116,35 @@ async fn page(tx: &mut Tx, wanted: &str) -> Result<Page, ToolError> {
     }
 }
 
+/// A folder of the user, by its name or its id.
+async fn folder(tx: &mut Tx, wanted: &str) -> Result<Uuid, ToolError> {
+    if let Ok(id) = Uuid::parse_str(wanted) {
+        return Ok(id);
+    }
+    let asked = Query {
+        q: Some(wanted.to_owned()),
+        ..Default::default()
+    };
+    let near = bragnan_files::list(tx, &asked).await?.folders;
+    let low = wanted.to_lowercase();
+    let mut found = near.iter().filter(|f| f.name.to_lowercase() == low);
+    match (found.next(), found.next()) {
+        (Some(f), None) => Ok(f.id),
+        (Some(_), Some(_)) => {
+            let ids: Vec<String> = near
+                .iter()
+                .filter(|f| f.name.to_lowercase() == low)
+                .map(|f| format!("{} (made on {})", f.id, f.created_at.date()))
+                .collect();
+            Err(ToolError::Invalid(format!(
+                "several folders are called “{wanted}”: give the id of one: {}",
+                ids.join(", ")
+            )))
+        }
+        _ => Err(ToolError::Invalid(format!("there is no folder “{wanted}”"))),
+    }
+}
+
 fn line(tile: &Tile) -> String {
     let title = tile
         .title
@@ -122,6 +163,43 @@ fn line(tile: &Tile) -> String {
         format!(": {}", Value::Object(shows))
     };
     format!("- {} · {}{title}{shows}", tile.id, tile.kind)
+}
+
+/// One value, as the model reads it and writes it.
+fn datum(v: &values::Value) -> String {
+    let mut said = format!(
+        "- `{}` “{}” · {}",
+        v.name,
+        v.label,
+        json!(v.kind).as_str().unwrap_or_default()
+    );
+    match (&v.value, &v.problem) {
+        (_, Some(p)) => said.push_str(&format!(
+            " · worth nothing now ({})",
+            json!(p).as_str().unwrap_or_default()
+        )),
+        (Some(value), None) => said.push_str(&format!(" · {value}")),
+        (None, None) => said.push_str(" · empty"),
+    }
+    let shape = json!(v.shape);
+    if shape.as_object().is_some_and(|s| !s.is_empty()) {
+        said.push_str(&format!(" · {shape}"));
+    }
+    if let Some(source) = &v.source {
+        said.push_str(&format!(" · computed: {}", json!(source)));
+    }
+    if v.access == "see" {
+        said.push_str(" · the user cannot change it");
+    }
+    said
+}
+
+fn data(all: &[values::Value]) -> String {
+    if all.is_empty() {
+        return String::new();
+    }
+    let lines: Vec<String> = all.iter().map(datum).collect();
+    format!("\nData the widgets share:\n{}", lines.join("\n"))
 }
 
 /// Whose it is, and who else sees it.
@@ -169,7 +247,8 @@ static LIST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: LIST,
     title: "Look at the pages",
     description: "Lists the user's pages (screens of their own in Bragnan, where they put answers, tables, apps, notes and \
-                  what their day holds), or shows what one holds, with the id of each widget. Call it before changing a page.",
+                  what their day holds) and the data their widgets share, or shows what one holds, with the id of each widget. \
+                  Call it before changing a page or its data.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -194,24 +273,27 @@ impl Tool for ListPages {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             if let Some(wanted) = said(&args, "page") {
                 let page = page(&mut tx, wanted).await?;
+                let shared = values::on_page(&mut tx, page.id).await?;
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
-                    content: shown(&page),
+                    content: shown(&page) + &data(&shared),
                     summary: said!("Looked at the page “{page}”.", page = page.name),
                     subject: Subject::new("page", page.id),
                 });
             }
             let all = pages::list(&mut tx).await?;
+            let shared = values::list(&mut tx).await?;
             tx.commit().await.map_err(db_err)?;
+            let said = if all.is_empty() {
+                "The user has no page yet. change_page makes one.".to_owned()
+            } else {
+                all.iter()
+                    .map(|p| format!("- {} · {} widgets{}", link(p), p.tiles.len(), seen_by(p)))
+                    .collect::<Vec<_>>()
+                    .join("\n")
+            };
             Ok(ToolOutput {
-                content: if all.is_empty() {
-                    "The user has no page yet. change_page makes one.".to_owned()
-                } else {
-                    all.iter()
-                        .map(|p| format!("- {} · {} widgets{}", link(p), p.tiles.len(), seen_by(p)))
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                },
+                content: said + &data(&shared),
                 summary: said!("Looked at {n} page(s).", n = all.len()),
                 subject: None,
             })
@@ -233,6 +315,10 @@ const KINDS: &[(&str, &str)] = &[
         "words of yours to keep in sight, in Markdown; a block that draws a view in an answer draws it here too",
     ),
     ("table", "a table (`table`), or one of its views (`view`)"),
+    (
+        "values",
+        "data the widgets share, to read and to change (`values`): the names given by change_page_data",
+    ),
     ("app", "an installed app that has a screen (`app`)"),
     ("agenda", "the events of today and the days after"),
     ("tasks", "the tasks to do"),
@@ -242,6 +328,14 @@ const KINDS: &[(&str, &str)] = &[
     ("ask", "a field to ask you something"),
     ("requests", "the last requests"),
     ("files", "the last files added or changed"),
+    (
+        "folder",
+        "the explorer of the files, open on a `folder`, or on all of them; with `last`, on the folder the user left last",
+    ),
+    (
+        "file",
+        "a shortcut to one file (`file_id`) or one `folder` of the user",
+    ),
     ("mail", "the emails not read yet"),
     ("reminders", "the reminders to come"),
     ("birthdays", "the birthdays to come"),
@@ -292,7 +386,21 @@ fn shows() -> Map<String, Value> {
         },
         "day": { "type": "string", "description": "For countdown: 2027-07-14" },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "For timer" },
-        "file_id": { "type": "string", "description": "For image: the id of the file" }
+        "file_id": { "type": "string", "description": "For image and file: the id of the file" },
+        "values": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For values: the names of the data it shows" },
+        "follows": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For answer: the names of the data that its formulas and its controls follow, `{= guests * 30 | EUR}`" },
+        "where": {
+            "type": "array", "maxItems": 10, "description": "For table: only the rows whose column is what the data is worth now",
+            "items": {
+                "type": "object",
+                "properties": { "field": { "type": "string", "description": "A column" }, "value": { "type": "string", "description": "The name of the data" } },
+                "required": ["field", "value"], "additionalProperties": false
+            }
+        },
+        "place_value": { "type": "string", "description": "For weather: the name of the data with the place, instead of `place`" },
+        "day_value": { "type": "string", "description": "For countdown: the name of the data with the day, instead of `day`" },
+        "folder": { "type": "string", "maxLength": 255, "description": "For folder and file: the name of the folder, or its id" },
+        "last": { "type": "boolean", "description": "For folder" }
     }) else {
         return Map::new();
     };
@@ -323,7 +431,9 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         description: "Makes a page for the user, a screen of their own that keeps things in sight, or changes one: its name, \
                       its colour, the picture behind it, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
                       goes where there is room; the user moves them on the page. delete_things deletes a page. The user shares a page with \
-                      people or puts it on the web on their screen, never you.",
+                      people or puts it on the web on their screen, never you. What several widgets depend on (a number of guests, a date, a \
+                      city) is data: make it first with change_page_data, then name it: `{{guests}}` in a note or a title says what it is \
+                      worth, and the widgets that name it change with it.",
         parameters: json!({
             "type": "object",
             "properties": {
@@ -359,6 +469,23 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
     }
 });
 
+/// One of the views of a table, by its name.
+async fn view_of(tx: &mut Tx, table: Uuid, view: &str) -> Result<Uuid, ToolError> {
+    let views = bragnan_tables::detail(tx, table).await?.views;
+    let low = view.to_lowercase();
+    views
+        .iter()
+        .find(|v| v.name.to_lowercase() == low)
+        .map(|v| v.id)
+        .ok_or_else(|| {
+            let names: Vec<&str> = views.iter().map(|v| v.name.as_str()).collect();
+            ToolError::Invalid(format!(
+                "this table has no view “{view}”; it has: {}",
+                names.join(", ")
+            ))
+        })
+}
+
 /// What the model said of a tile, for the server. `was`: the one it changes, whose other words stay.
 async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileRequest, ToolError> {
     let mut config = was
@@ -366,15 +493,44 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         .unwrap_or_default();
     let before = config.clone();
     for key in [
-        "text", "app", "zone", "place", "lat", "lon", "unit", "links", "day", "minutes", "file_id",
+        "text",
+        "app",
+        "zone",
+        "place",
+        "lat",
+        "lon",
+        "unit",
+        "links",
+        "day",
+        "minutes",
+        "file_id",
+        "values",
+        "follows",
+        "where",
+        "place_value",
+        "day_value",
+        "last",
     ] {
         if let Some(v) = c.get(key).filter(|v| !v.is_null()) {
             config.insert(key.into(), v.clone());
         }
     }
+    // A widget has a place or a day of its own, or follows one: what was said last counts.
+    for (own, shared) in [("place", "place_value"), ("day", "day_value")] {
+        if c.get(own).is_some_and(|v| !v.is_null()) && c.get(shared).is_none_or(Value::is_null) {
+            config.remove(shared);
+        }
+    }
     // Other words are no longer those of the request they came from.
     if config.get("text") != before.get("text") {
         config.remove("run_id");
+    }
+    if let Some(name) = said(c, "folder") {
+        config.insert("folder_id".into(), json!(folder(tx, name).await?));
+        // A shortcut is to one or the other.
+        config.remove("file_id");
+    } else if said(c, "file_id").is_some() {
+        config.remove("folder_id");
     }
     if said(c, "table").is_some() {
         config.insert("table_id".into(), json!(super::tables::table(tx, c).await?.id));
@@ -386,19 +542,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
             .and_then(Value::as_str)
             .and_then(|id| Uuid::parse_str(id).ok())
             .ok_or_else(|| ToolError::Invalid("view: name its table too".into()))?;
-        let views = bragnan_tables::detail(tx, table).await?.views;
-        let low = view.to_lowercase();
-        let found = views
-            .iter()
-            .find(|v| v.name.to_lowercase() == low)
-            .ok_or_else(|| {
-                let names: Vec<&str> = views.iter().map(|v| v.name.as_str()).collect();
-                ToolError::Invalid(format!(
-                    "this table has no view “{view}”; it has: {}",
-                    names.join(", ")
-                ))
-            })?;
-        config.insert("view_id".into(), json!(found.id));
+        config.insert("view_id".into(), json!(view_of(tx, table, view).await?));
     }
     Ok(TileRequest {
         kind: said(c, "kind").map(str::to_owned),
@@ -530,6 +674,249 @@ fn tile<'a>(page: &'a Page, id: Option<&str>) -> Result<&'a Tile, ToolError> {
     page.tiles.iter().find(|t| Some(t.id) == wanted).ok_or_else(|| {
         ToolError::Invalid("there is no such widget on this page: list_pages gives their ids".into())
     })
+}
+
+// ── change_page_data ────────────────────────────────────────────────────────
+
+struct ChangeData;
+
+static DATA_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    name: DATA,
+    title: "Make or change the data of pages",
+    description: "Makes or changes the data that the widgets of the user's pages share: a number of guests, a date, a city, a \
+                      budget. Every widget that names it follows at once, on every page: change the data, never each widget. Use it when the user \
+                      says that one of these changed (\"we will be five\"), and before making a page whose widgets depend on the same thing. \
+                      Gives back the name of each, to write as `{{name}}` in the text or the title of a widget, or in a formula.",
+    parameters: json!({
+        "type": "object",
+        "properties": {
+            "set": {
+                "type": "array", "maxItems": 30,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "name": { "type": "string", "maxLength": 60, "description": "Of the data to change, from list_pages; leave it out to make new data" },
+                        "label": { "type": "string", "maxLength": 80, "description": "What people read: Guests" },
+                        "kind": { "type": "string", "enum": ["number", "text", "date", "choice", "switch", "place", "places"], "description": "Of new data" },
+                        "value": { "description": "A number, a text, a day (2027-05-01), one of the choices, true or false, a place { name, lat, lon }, or a list of places in order, each with a `day` and a `note` when they help; null empties it" },
+                        "unit": { "type": "string", "maxLength": 20, "description": "Of a number: EUR, km, %, guests" },
+                        "min": { "type": "number" },
+                        "max": { "type": "number", "description": "With `min`, it is a slider" },
+                        "step": { "type": "number" },
+                        "choices": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 80 }, "description": "Of a choice" },
+                        "formula": { "type": "string", "maxLength": 500, "description": "Of a number, a date or a switch that is computed from other data: `price * guests`, `start + 7`, `round(total / 3)`; `today` is the day it is. An empty text makes it typed again" },
+                        "table": { "type": "string", "maxLength": 120, "description": "Of a number read in a table: its name or id" },
+                        "view": { "type": "string", "maxLength": 120, "description": "Only the rows of this view of the table" },
+                        "field": { "type": "string", "maxLength": 120, "description": "The column that is added up; without it, the rows are counted" },
+                        "measure": { "type": "string", "enum": ["sum", "average", "least", "most"] },
+                        "pages": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 80 }, "description": "Only on these pages, by name or id; without it, on all of them" }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "remove": { "type": "array", "maxItems": 30, "items": { "type": "string" }, "description": "Names of data to delete for good: only when the user asks" },
+            SEEN: { "type": "boolean", "description": "true when others see a page that shows it: the user is asked first" }
+        },
+        "additionalProperties": false
+    }),
+    effect: Effect::Write,
+    risk: Risk::Low,
+    timeout: Duration::from_secs(30),
+    internal: false,
+    core: false,
+});
+
+/// What the model said of one value, for the server. `was`: the one it changes, whose other words stay.
+async fn worth(tx: &mut Tx, c: &Value, was: Option<&values::Value>) -> Result<Request, ToolError> {
+    let kind = match (was, said(c, "kind")) {
+        (Some(v), _) => v.kind,
+        (None, Some(k)) => Kind::try_from(k.to_owned())
+            .map_err(|_| ToolError::Invalid(format!("kind: there is no “{k}”")))?,
+        (None, None) => return Err(ToolError::Invalid("kind: say what new data is".into())),
+    };
+    let mut shape = was.map(|v| v.shape.clone()).unwrap_or_default();
+    if let Some(unit) = c.get("unit").and_then(Value::as_str) {
+        shape.unit = Some(unit.to_owned()).filter(|u| !u.trim().is_empty());
+    }
+    let limit = |key: &str, now: Option<f64>| match c.get(key) {
+        Some(Value::Null) => None,
+        Some(v) => v.as_f64().or(now),
+        None => now,
+    };
+    shape = Shape {
+        min: limit("min", shape.min),
+        max: limit("max", shape.max),
+        step: limit("step", shape.step),
+        ..shape
+    };
+    if let Some(choices) = c.get("choices").and_then(Value::as_array) {
+        shape.choices = choices
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::to_owned)
+            .collect();
+    }
+    let source = if let Some(formula) = c.get("formula").and_then(Value::as_str) {
+        Some(
+            Some(formula.trim())
+                .filter(|f| !f.is_empty())
+                .map(|f| Source::Formula {
+                    formula: f.to_owned(),
+                }),
+        )
+    } else if said(c, "table").is_some() {
+        let table = super::tables::table(tx, c).await?.id;
+        let view_id = match said(c, "view") {
+            Some(view) => Some(view_of(tx, table, view).await?),
+            None => None,
+        };
+        let measure = match c.get("measure").filter(|m| !m.is_null()) {
+            Some(m) => Some(
+                serde_json::from_value(m.clone())
+                    .map_err(|_| ToolError::Invalid("measure: sum, average, least or most".into()))?,
+            ),
+            None => None,
+        };
+        Some(Some(Source::Table {
+            table_id: table,
+            view_id,
+            field: said(c, "field").map(str::to_owned),
+            measure,
+        }))
+    } else {
+        None
+    };
+    let mut on = None;
+    if let Some(names) = c.get("pages").and_then(Value::as_array) {
+        let mut ids = Vec::new();
+        for name in names.iter().filter_map(Value::as_str) {
+            ids.push(page(tx, name).await?.id);
+        }
+        on = Some(ids);
+    }
+    Ok(Request {
+        label: said(c, "label").map(str::to_owned),
+        kind: Some(kind),
+        value: c.get("value").map(|v| Some(v.clone()).filter(|v| !v.is_null())),
+        // Left out when nothing was said of it: whoever may only change what it is worth is not refused.
+        shape: was.is_none_or(|v| v.shape != shape).then_some(shape),
+        source,
+        everywhere: on.as_ref().map(|p| p.is_empty()),
+        pages: on.filter(|p| !p.is_empty()),
+    })
+}
+
+/// Of the caller, by its name or by what people read. One that others share with them has to be on a page they see.
+fn known<'a>(all: &'a [values::Value], name: &str) -> Result<&'a values::Value, ToolError> {
+    let name = name.trim().trim_matches(['{', '}']).trim();
+    let low = name.to_lowercase();
+    all.iter()
+        .find(|v| v.name == name)
+        .or_else(|| all.iter().find(|v| v.label.to_lowercase() == low))
+        .ok_or_else(|| {
+            let names: Vec<&str> = all.iter().map(|v| v.name.as_str()).collect();
+            ToolError::Invalid(if names.is_empty() {
+                format!("there is no data “{name}”, nor any other: leave `name` out to make some")
+            } else {
+                format!("there is no data “{name}”; there is: {}", names.join(", "))
+            })
+        })
+}
+
+/// Whether somebody else sees a page that shows it.
+async fn others_see(tx: &mut Tx, id: Uuid) -> Result<bool, ToolError> {
+    for page in values::shown_on(tx, id).await? {
+        let page = pages::get(tx, page).await?;
+        if pages::public::seen_by_others(tx, &page).await? {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+/// The caller's own, then those of the pages that were shared with them.
+async fn every(tx: &mut Tx) -> Result<Vec<values::Value>, ToolError> {
+    let mut all = values::list(tx).await?;
+    for p in pages::list(tx).await?.iter().filter(|p| p.access != "own") {
+        for v in values::on_page(tx, p.id).await? {
+            if !all.iter().any(|x| x.id == v.id) {
+                all.push(v);
+            }
+        }
+    }
+    Ok(all)
+}
+
+impl Tool for ChangeData {
+    fn def(&self) -> &ToolDef {
+        &DATA_DEF
+    }
+
+    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async move {
+            if list(&args, "set").is_empty() && list(&args, "remove").is_empty() {
+                return Err(ToolError::Invalid("set: say what to make or to change".into()));
+            }
+            let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let all = every(&mut tx).await?;
+            let seen = |name: &str| {
+                ToolError::Invalid(format!(
+                    "others see a page that shows “{name}”: call again with {SEEN} true, and the user is asked first"
+                ))
+            };
+            let mut now = Vec::new();
+            for c in list(&args, "set") {
+                let was = match said(c, "name") {
+                    Some(name) => Some(known(&all, name)?),
+                    None => None,
+                };
+                if let Some(v) = was
+                    && args[SEEN] != true
+                    && others_see(&mut tx, v.id).await?
+                {
+                    return Err(seen(&v.label));
+                }
+                let req = worth(&mut tx, c, was).await?;
+                now.push(
+                    match was {
+                        Some(v) => values::update(&mut tx, v.id, &req).await,
+                        None => values::create(&mut tx, &req).await,
+                    }
+                    .map_err(explained)?
+                    .id,
+                );
+            }
+            let mut gone = Vec::new();
+            for name in list(&args, "remove").iter().filter_map(Value::as_str) {
+                let v = known(&all, name)?;
+                if args[SEEN] != true && others_see(&mut tx, v.id).await? {
+                    return Err(seen(&v.label));
+                }
+                values::delete(&mut tx, v.id).await.map_err(explained)?;
+                gone.push(v.label.as_str());
+            }
+            // Read again at the end: one may be computed from another that came after it.
+            let after = every(&mut tx).await?;
+            tx.commit().await.map_err(db_err)?;
+            let lines: Vec<String> = after.iter().filter(|v| now.contains(&v.id)).map(datum).collect();
+            let mut content = if lines.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    "Done. Name them `{{{{name}}}}` in the text or the title of a widget:\n{}",
+                    lines.join("\n")
+                )
+            };
+            if !gone.is_empty() {
+                content.push_str(&format!("\nDeleted: {}", gone.join(", ")));
+            }
+            Ok(ToolOutput {
+                content: content.trim().to_owned(),
+                summary: said!("Changed the data of pages ({n}).", n = now.len() + gone.len()),
+                subject: None,
+            })
+        })
+    }
 }
 
 #[cfg(test)]

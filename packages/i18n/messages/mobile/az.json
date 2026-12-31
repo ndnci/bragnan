@@ -310,7 +310,8 @@
     "close": "Bağla",
     "done": "Tamam",
     "monthBefore": "Əvvəlki ay",
-    "monthAfter": "Növbəti ay"
+    "monthAfter": "Növbəti ay",
+    "noDay": "Gün yoxdur"
   },
   "api": {
     "title": "{name} bağlantısı qurulsun?",

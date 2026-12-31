@@ -4125,6 +4125,9 @@ async fn people_arrange_pages_of_their_own() {
         json!({ "kind": "countdown", "config": { "day": "2027-02-30" } }),
         json!({ "kind": "timer", "config": { "minutes": 0 } }),
         json!({ "kind": "image", "config": { "file_id": uuid::Uuid::nil() } }),
+        json!({ "kind": "file", "config": {} }),
+        json!({ "kind": "file", "config": { "folder_id": uuid::Uuid::nil() } }),
+        json!({ "kind": "folder", "config": { "folder_id": uuid::Uuid::nil() } }),
     ] {
         let (s, _, refused) = ada("POST", &tiles, wrong.clone()).await;
         assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{wrong}: {refused}");
@@ -4146,6 +4149,7 @@ async fn people_arrange_pages_of_their_own() {
             json!({ "day": "2027-07-14" }),
         ),
         ("timer", json!({}), json!({ "minutes": 25 })),
+        ("folder", json!({ "last": true }), json!({ "last": true })),
     ] {
         let (s, _, page) = ada("POST", &tiles, json!({ "kind": kind, "config": said })).await;
         assert_eq!(s, StatusCode::CREATED, "{page}");

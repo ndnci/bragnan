@@ -1293,6 +1293,10 @@
         "removeTitle": "{name} entfernen?",
         "removeAsk": "Bragnan sendet keine Programme mehr dorthin, und die dort geöffneten Browser schließen sich. Auf dieser Maschine wird nichts deinstalliert: Die Anleitung sagt, wie es geht.",
         "removeConfirm": "Entfernen"
+      },
+      "pull": {
+        "label": "Wie weit der Download fortgeschritten ist",
+        "so_far": "{percent} heruntergeladen, bisher {size}."
       }
     },
     "groups": {
@@ -2312,7 +2316,11 @@
       "domain_taken": "Eine andere Seite ist bereits unter dieser Domain.",
       "for_pages": "Diese Domain ist für eine Seite reserviert: Hebe das zuerst auf.",
       "in_trash": "Dies befindet sich im Papierkorb. Stelle es zuerst wieder her.",
-      "not_in_trash": "Nur was im Papierkorb ist, kann endgültig gelöscht werden. Verschiebe es zuerst in den Papierkorb."
+      "not_in_trash": "Nur was im Papierkorb ist, kann endgültig gelöscht werden. Verschiebe es zuerst in den Papierkorb.",
+      "value_circle": "Diese Formel braucht sich selbst, direkt oder über andere Daten.",
+      "value_unknown": "Diese Formel nennt Daten, die es nicht gibt.",
+      "value_computed": "Dies ist berechnet: Es kann nicht eingegeben werden.",
+      "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -13650,6 +13658,7 @@
       "list_data_copies": "Die Datenkopien ansehen",
       "list_pages": "Die Seiten ansehen",
       "change_page": "Seiten erstellen und ändern",
+      "change_page_data": "Daten von Seiten erstellen oder ändern",
       "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
       "delete_things": "Dinge löschen",
       "addresses_remove": "Eine Adresse entfernen"
@@ -13838,6 +13847,7 @@
       "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt.",
       "list_pages": "Liest die Liste deiner Seiten und was darauf steht.",
       "change_page": "Erstellt Seiten für dich und fügt hinzu, ändert oder entfernt, was darauf steht.",
+      "change_page_data": "Ändert eine Zahl, ein Datum oder einen Ort, den die Widgets deiner Seiten gemeinsam nutzen.",
       "find_things": "Sagt, was hinter einer Adresse von Bragnan steckt, die du einfügst, oder findet, was du hast, anhand seines Namens.",
       "delete_things": "Löscht, worum du bittest: Tresor-Elemente, Automatisierungen, Tabellen, Seiten, Skills, Dateien…",
       "addresses_remove": "Entfernt einen deiner Aliase oder eine deiner temporären Adressen."
@@ -14026,6 +14036,7 @@
       "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
       "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Eine Notiz oder eine angeheftete Antwort, die es entfernt, ist endgültig weg. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Es kann dort nichts anzeigen, was du nicht selbst öffnen könntest.",
+      "change_page_data": "Erstellt, ändert oder löscht die Daten, die die Widgets deiner Seiten gemeinsam nutzen, wie eine Gästezahl, ein Datum, eine Stadt oder eine aus einer Tabelle berechnete Summe, wenn du danach fragst. Jedes Widget, das sie verwendet, folgt, auf allen deinen Seiten. Wenn andere eine dieser Seiten sehen, wirst du zuerst gefragt. Gelöschte Daten sind endgültig weg. Auf einer Seite, die jemand mit dir teilt, ändert es nur den Wert der Daten, wenn du diese Seite ändern darfst.",
       "find_things": "Füge die Adresse von etwas in Bragnan ein oder gib seinen Namen an: ein Tresor-Element, eine Datei, eine Aufgabe, eine Tabelle, eine Seite, eine Automatisierung, einen Skill, eine App. Bragnan liest, um welche Art von Ding es sich handelt, seinen Namen, einige Fakten wie seinen Status oder seine Größe und was es verwendet. Es liest niemals das Passwort oder den Schlüssel eines Tresor-Elements und sieht nur, was du selbst öffnen kannst. Es ändert nichts.",
       "delete_things": "Löscht, worum du bittest, ein Ding oder mehrere auf einmal: Tresor-Elemente, Automatisierungen, Tabellen oder deren Spalten, Seiten, Personen, Skills, Packs und Apps, endgültig. Dateien und Ordner landen im Papierkorb, wo du sie wiederherstellen kannst. Du siehst zuerst den Namen jedes Dings und was es verwendet, und du antwortest jedes Mal; für ein Tresor-Element antwortet keine Einstellung für dich. Wenn eines davon nicht gelöscht werden kann, wird keines gelöscht. Was eine App behält, bleibt, falls du sie erneut installierst. Ein Element, das aus deinem Passwortmanager stammt oder das jemand mit dir geteilt hat, wird niemals gelöscht.",
       "addresses_remove": "Entfernt einen Alias oder eine temporäre Adresse auf der Domain dieses Bragnan endgültig: Sie empfängt ab dann nichts mehr, und was sie empfangen hat, bleibt. Du antwortest jedes Mal. Deine Hauptadresse enthält dein Postfach, daher kannst nur du sie entfernen, in Mein Bragnan, Adressen."
@@ -16062,6 +16073,15 @@
       "astronomy": "Koordinaten, Kataloge und Positionen am Himmel: Astropy, astroquery und Skyfield.",
       "signal": "Bilder, Ton und Signale: scikit-image, OpenCV, PyWavelets, librosa, SciPy und FFmpeg.",
       "writing": "Dokumente und Artikel in LaTeX mit Tectonic, und Konvertierungen zwischen Formaten mit Pandoc."
+    },
+    "window": {
+      "title": "Installation von {name}",
+      "open": "Installation anzeigen",
+      "said": "Was die Installation schreibt",
+      "soon": "Was sie tut, erscheint hier, sobald sie beginnt.",
+      "ready": "{name} ist installiert. Der Assistent verwendet es von selbst in den ab jetzt geöffneten Werkstätten.",
+      "background": "Im Hintergrund fortsetzen",
+      "backgroundInfo": "Dieses Fenster schließt sich und die Installation läuft weiter. Es lässt sich über das Kit wieder öffnen."
     }
   },
   "private": {
@@ -17156,6 +17176,11 @@
       "what": "Eine Notiz oder eine angeheftete Antwort wird endgültig gelöscht. Was von anderswo in Bragnan kommt, bleibt dort.",
       "do": "Entfernen"
     },
+    "pageValue": {
+      "title": "„{name}“ löschen?",
+      "what": "{count, plural, =0 {Keine Seite verwendet es.} one {# Seite verwendet es: ihre Widgets melden, dass es nicht mehr da ist.} other {# Seiten verwenden es: ihre Widgets melden, dass es nicht mehr da ist.}} Dies kann nicht rückgängig gemacht werden.",
+      "do": "Löschen"
+    },
     "pageShare": {
       "title": "Diese Seite nicht mehr mit {name} teilen?",
       "what": "Sie verschwindet sofort von deren Liste. Du kannst sie später wieder mit ihnen teilen.",
@@ -17604,7 +17629,11 @@
       "invite": "Öffnet Personen, wo du einen geteilten Bereich erstellst und jemanden dazu einlädst.",
       "put": "Jeder, der die Adresse hat, sieht die hier aufgeführten Widgets. Du kannst die Seite jederzeit wieder vom Web nehmen.",
       "update": "Besucher sehen die Seite so, wie sie jetzt ist, unter derselben Adresse.",
-      "keep": "Behält diese Auswahl. Die Adresse bleibt gleich."
+      "keep": "Behält diese Auswahl. Die Adresse bleibt gleich.",
+      "settings": "Der Name, das Bild und die Farbe dieser Seite, die Daten, die ihre Widgets gemeinsam nutzen, und wer sie sieht.",
+      "dataNew": "Fügt eine Zahl, ein Datum, einen Ort oder eine Auswahl hinzu, die mehrere Widgets verwenden können.",
+      "dataHere": "Lässt die Widgets dieser Seite es verwenden. Es bleiben dieselben Daten: Hier geändert, ändert es sich auch auf den anderen Seiten.",
+      "dataWhere": "Zeigt nur die Zeilen der Tabelle an, die zu den Daten dieser Seite gehören, etwa die einer Stadt. Wenn sich die Daten ändern, ändern sich auch die Zeilen. Die Tabelle selbst behält alle ihre Zeilen."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -17782,7 +17811,6 @@
       "last": "Letzte Karten"
     },
     "form": {
-      "edit": "Name und Aussehen",
       "name": "Name",
       "icon": "Symbol",
       "iconUsual": "Das Übliche",
@@ -17817,6 +17845,10 @@
       "table": {
         "name": "Tabelle",
         "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell."
+      },
+      "values": {
+        "name": "Daten",
+        "about": "Zahlen, Daten, Orte und Auswahlen, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich."
       },
       "app": {
         "name": "App",
@@ -17853,6 +17885,14 @@
       "files": {
         "name": "Neueste Dateien",
         "about": "Die zuletzt hinzugefügten oder geänderten Dateien."
+      },
+      "folder": {
+        "name": "Dateien und Ordner",
+        "about": "Der Explorer für deine Dateien, geöffnet im von dir gewählten Ordner."
+      },
+      "file": {
+        "name": "Verknüpfung zu einer Datei",
+        "about": "Eine Datei oder ein Ordner in Reichweite: Ein Klick öffnet das Gewählte."
       },
       "mail": {
         "name": "Ungelesene E-Mails",
@@ -17976,7 +18016,18 @@
       "imageChoose": "Bild auswählen",
       "imageNone": "Kein Bild passt.",
       "imageUpload": "Bild hochladen",
-      "someRows": "{shown} von {total} Zeilen."
+      "someRows": "{shown} von {total} Zeilen.",
+      "folder": "Ordner",
+      "folderAbout": "Der Ordner, in dem er geöffnet wird.",
+      "folderChoose": "Ordner auswählen",
+      "folderNone": "Kein Ordner passt.",
+      "last": "Zum letzten Ordner zurückkehren",
+      "lastAbout": "Auf jedem Gerät öffnet er sich wieder dort, wo du aufgehört hast.",
+      "what": "Was geöffnet wird",
+      "file": "Datei",
+      "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
+      "fileChoose": "Datei auswählen",
+      "fileNone": "Keine Datei passt."
     },
     "agenda": {
       "none": "Kein Kalender ist verbunden.",
@@ -18224,6 +18275,142 @@
     "terminal": {
       "off": "Das Terminal ist in Verwaltung, Funktionen ausgeschaltet.",
       "notYours": "Nur die, die dieses Bragnan betreiben, können ein Terminal öffnen."
+    },
+    "file": {
+      "gone": "Sie ist nicht mehr vorhanden oder wird nicht mit dir geteilt."
+    },
+    "settings": {
+      "open": "Einstellungen",
+      "title": "Einstellungen dieser Seite",
+      "tabs": {
+        "looks": "Name und Aussehen",
+        "data": "Daten",
+        "sharing": "Teilen"
+      }
+    },
+    "data": {
+      "title": "Daten dieser Seite",
+      "intro": "Eine Gästezahl, ein Datum, ein Ort: Einmal schreiben, und jedes Widget, das es verwendet, folgt, auf dieser Seite und auf deinen anderen. Bragnan kann es auch ändern, wenn du danach fragst.",
+      "introSeen": "Was die Widgets dieser Seite gemeinsam nutzen. Was jedes davon wert ist, wird in den Widgets von denen geändert, die die Seite ändern dürfen.",
+      "none": "Noch keine Daten.",
+      "full": "Du hast {max} Datenpunkte, so viele wie es geben kann. Lösche einen, um einen weiteren hinzuzufügen.",
+      "new": "Neue Daten",
+      "change": "Diese Daten ändern",
+      "make": "Erstellen",
+      "elsewhere": "Deine anderen Daten",
+      "here": "Hier verwenden",
+      "edit": "„{name}“ ändern",
+      "delete": "„{name}“ löschen",
+      "nothing": "Noch nichts",
+      "workedOut": "Berechnet",
+      "workedOutAbout": "Es stammt aus einer Formel oder einer Tabelle. Es ändert sich von selbst und wird nicht eingegeben.",
+      "onEvery": "Auf allen deinen Seiten",
+      "onSome": "{count, plural, =0 {Auf keiner Seite} one {Auf # Seite} other {Auf # Seiten}}",
+      "label": "Name",
+      "labelAbout": "Was die Leute lesen, wie „Gäste“.",
+      "nameStays": "Schreibe in einer Notiz oder einem Titel {name}. Dieser Name ändert sich nie, damit das, was ihn verwendet, weiter funktioniert.",
+      "kind": "Was es ist",
+      "kinds": {
+        "number": {
+          "name": "Zahl",
+          "about": "Eine Menge, ein Preis, ein Prozentsatz"
+        },
+        "text": {
+          "name": "Text",
+          "about": "Ein paar Worte"
+        },
+        "date": {
+          "name": "Datum",
+          "about": "Ein Tag"
+        },
+        "choice": {
+          "name": "Auswahl",
+          "about": "Eine der Optionen, die du auflistest"
+        },
+        "switch": {
+          "name": "Ja oder nein",
+          "about": "An oder aus"
+        },
+        "place": {
+          "name": "Ort",
+          "about": "Eine Stadt, für das Wetter oder eine Karte"
+        },
+        "places": {
+          "name": "Liste von Orten",
+          "about": "Mehrere Orte in Reihenfolge, jeweils mit einem Tag und einer Notiz"
+        }
+      },
+      "from": "Woher es kommt",
+      "ways": {
+        "typed": "Eingetippt",
+        "formula": "Eine Formel",
+        "table": "Eine Tabelle"
+      },
+      "waysAbout": {
+        "typed": "Du tippst es hier oder in einem Widget ein.",
+        "formula": "Es wird aus deinen anderen Daten berechnet und folgt ihnen.",
+        "table": "Es zählt die Zeilen einer Tabelle oder summiert eine ihrer Spalten, immer aktuell."
+      },
+      "formula": "Formel",
+      "formulaAbout": "Zum Beispiel price * guests. Auch: round, min, max, avg, if und today für den heutigen Tag. Ein Datum ist eine Anzahl von Tagen: zwei Daten werden voneinander abgezogen.",
+      "putIn": "Eintragen in:",
+      "viewAbout": "Nur die Zeilen, die diese Ansicht zeigt.",
+      "counted": "Was gezählt wird",
+      "rows": "Die Anzahl der Zeilen",
+      "choices": "Optionen",
+      "choicesAbout": "Tippe eine ein, dann Enter.",
+      "unit": "Einheit",
+      "unitAbout": "Wähle eine aus oder tippe ein Wort wie „guests“ ein.",
+      "unitNone": "Keine",
+      "units": "Einheiten",
+      "min": "Minimum",
+      "max": "Maximum",
+      "step": "Schritt",
+      "limitsAbout": "Diese können leer bleiben. Mit einem Minimum und einem Maximum wird ein Schieberegler angezeigt.",
+      "worth": "Sein Wert",
+      "everywhere": "Auf allen deinen Seiten",
+      "everywhereAbout": "Aus: Nur die Seiten, die du auswählst, können es verwenden. Wer eine Seite sieht, erhält nur die Daten, die diese Seite verwendet.",
+      "pages": "Seiten, die es verwenden können",
+      "pagesChoose": "Seiten auswählen",
+      "yes": "Ja",
+      "no": "Nein",
+      "gone": "„{name}“ ist nicht mehr in den Daten dieser Seite.",
+      "problem": {
+        "formula": "Diese Formel liefert nichts: Etwas ist darin falsch geschrieben, oder sie teilt durch null.",
+        "missing": "Seine Formel benötigt Daten, die leer sind oder gelöscht wurden.",
+        "table": "Seine Tabelle, seine Ansicht oder seine Spalte ist weg, oder du kannst sie nicht sehen."
+      },
+      "waits": "Wartet auf seine Daten: Sie sind leer oder wurden gelöscht.",
+      "tableWaits": "Seine Zeilen folgen Daten, die leer sind oder gelöscht wurden. Fülle sie aus, um sie zu sehen.",
+      "placeAdd": "Ort hinzufügen",
+      "placeUp": "„{name}“ nach oben verschieben",
+      "placeDown": "„{name}“ nach unten verschieben",
+      "placeRemove": "„{name}“ entfernen",
+      "placeDay": "Tag in „{name}“",
+      "placeDayHint": "Tag",
+      "placeNote": "Notiz zu „{name}“",
+      "placeNoteHint": "Notiz",
+      "shown": "Was es anzeigt",
+      "shownAbout": "Jedes davon kann im Widget geändert werden, sofern es nicht berechnet wird.",
+      "choose": "Auswählen",
+      "follows": "Daten, denen seine Zahlen folgen",
+      "followsAbout": "Eine Formel oder ein Steuerelement dieser Antwort mit demselben Namen übernimmt seinen Wert von dort.",
+      "noneToFollow": "Es gibt keine Zahl, kein Datum und kein Ja oder Nein in den Daten dieser Seite.",
+      "whose": "Woher es stammt",
+      "own": {
+        "place": "Eine Stadt",
+        "date": "Ein Tag"
+      },
+      "shared": "Daten der Seite",
+      "followed": "Welche",
+      "followedAbout": "Wenn sie sich ändert, ändert sich auch dieses Widget.",
+      "where": "Nur die Zeilen, die übereinstimmen",
+      "whereAbout": "Die Tabelle folgt den Daten dieser Seite: Ändere sie, und andere Zeilen werden angezeigt.",
+      "whereAdd": "Daten folgen",
+      "whereNone": "Keine Daten dieser Seite passen zu einer Spalte dieser Tabelle.",
+      "whereColumn": "Spalte der Bedingung {n}",
+      "whereValue": "Daten der Bedingung {n}",
+      "whereRemove": "Bedingung {n} entfernen"
     }
   },
   "signInProtection": {

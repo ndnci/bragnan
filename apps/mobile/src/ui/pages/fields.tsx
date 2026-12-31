@@ -25,8 +25,17 @@ export interface Part {
   onChange: (config: TileConfig) => void;
 }
 
-/** Where the weather is wanted: a place found by its name, never typed as it is. */
-export function PlaceField({ config, onChange }: Part) {
+/** A place found by its name, never typed as it is. */
+export function FindPlace({
+  label,
+  value,
+  onPick,
+}: {
+  label: string;
+  /** The name of the one that is chosen. */
+  value: string;
+  onPick: (place: { name: string; lat: number; lon: number }) => void;
+}) {
   const t = useTranslations("shared.pages.tile");
   const failure = useFailure();
   const locale = useLocale();
@@ -45,43 +54,58 @@ export function PlaceField({ config, onChange }: Part) {
     (p, i, all) => all.findIndex((o) => key(o) === key(p)) === i,
   );
   return (
+    <PickFound
+      label={label}
+      value={value}
+      nothing={found.isError ? failure(found.error) : t(q.length < 2 ? "placeType" : "placeNone")}
+      options={places.map((p) => ({
+        value: key(p),
+        label: p.name,
+        note: [p.region, p.country].filter(Boolean).join(", ") || undefined,
+      }))}
+      onSearch={setQ}
+      onPick={(value) => {
+        const p = places.find((o) => key(o) === value);
+        if (p) onPick({ name: p.name, lat: p.lat, lon: p.lon });
+      }}
+    />
+  );
+}
+
+/** Where the weather is wanted. */
+export function PlaceField({ config, onChange }: Part) {
+  const t = useTranslations("shared.pages.tile");
+  return (
     <View style={styles.field}>
       <Label>{t("place")}</Label>
-      <PickFound
+      <FindPlace
         label={t("place")}
         value={config.place ?? ""}
-        nothing={found.isError ? failure(found.error) : t(q.length < 2 ? "placeType" : "placeNone")}
-        options={places.map((p) => ({
-          value: key(p),
-          label: p.name,
-          note: [p.region, p.country].filter(Boolean).join(", ") || undefined,
-        }))}
-        onSearch={setQ}
-        onPick={(value) => {
-          const p = places.find((o) => key(o) === value);
-          if (p)
-            onChange({
-              place: p.name,
-              lat: p.lat,
-              lon: p.lon,
-              ...(config.unit ? { unit: config.unit } : null),
-            });
-        }}
+        onPick={({ name, lat, lon }) =>
+          onChange({ place: name, lat, lon, ...(config.unit ? { unit: config.unit } : null) })
+        }
       />
       <Note>{t("placeAbout")}</Note>
-      <Segments
-        label={t("unit")}
-        value={config.unit ?? "celsius"}
-        options={[
-          { value: "celsius", label: t("celsius") },
-          { value: "fahrenheit", label: t("fahrenheit") },
-        ]}
-        onChange={(unit) => {
-          const { unit: _, ...rest } = config;
-          onChange(unit === "fahrenheit" ? { ...rest, unit } : rest);
-        }}
-      />
     </View>
+  );
+}
+
+/** How the weather is written. */
+export function DegreesField({ config, onChange }: Part) {
+  const t = useTranslations("shared.pages.tile");
+  return (
+    <Segments
+      label={t("unit")}
+      value={config.unit ?? "celsius"}
+      options={[
+        { value: "celsius", label: t("celsius") },
+        { value: "fahrenheit", label: t("fahrenheit") },
+      ]}
+      onChange={(unit) => {
+        const { unit: _, ...rest } = config;
+        onChange(unit === "fahrenheit" ? { ...rest, unit } : rest);
+      }}
+    />
   );
 }
 

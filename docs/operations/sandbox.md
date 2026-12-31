@@ -284,7 +284,7 @@ locked down like a run, and it reaches pages through the same egress proxy as co
 access, so the same allowlist applies to every page and to everything a page loads.
 
 Turn **Browser** on in **Administration → Instance → Code sandbox**, or approve it when the assistant asks:
-the sandbox downloads its image, which takes a few minutes, and the switch shows when it is ready. Turning it
+the sandbox downloads its image, which takes a few minutes, and the switch shows how far it is. Turning it
 off removes the image. The installer names the image of the release; set it yourself on other installs:
 
 ```

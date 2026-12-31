@@ -698,3 +698,208 @@ async fn a_picture_behind_a_page_is_seen_with_it_and_goes_with_its_file() {
     let (s, now) = send(&app, &ada, "DELETE", &picture, Value::Null).await;
     assert_eq!((s, &now["picture"]), (StatusCode::OK, &Value::Null));
 }
+
+/// What a value is worth, by its name, for who asks.
+async fn worth(app: &Router, w: &Who, page: &str) -> serde_json::Map<String, Value> {
+    let id = page.rsplit('/').next().unwrap();
+    let (s, all) = send(app, w, "GET", &format!("/api/v1/values?page={id}"), Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{all}");
+    let all = all.as_array().unwrap().iter();
+    all.map(|v| (v["name"].as_str().unwrap().to_owned(), v["value"].clone()))
+        .collect()
+}
+
+#[tokio::test]
+async fn widgets_share_data_and_so_do_those_who_see_the_page() {
+    let (app, ada, bob, home) = instance(true).await;
+    let (page, table) = trip(&app, &ada, &home).await;
+    let page_id = page.rsplit('/').next().unwrap().to_owned();
+    const VALUES: &str = "/api/v1/values";
+    let make = async |body: Value| send(&app, &ada, "POST", VALUES, body).await;
+
+    let (s, people) = make(
+        json!({ "label": "Number of travellers", "kind": "number", "value": 2,
+                                   "shape": { "min": 1, "max": 8 } }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{people}");
+    assert_eq!(people["name"], "number_of_travellers");
+    let people_at = format!("{VALUES}/{}", people["id"].as_str().unwrap());
+    // From the table, then from both.
+    let of_table = json!({ "from": "table", "table_id": table, "field": "Price", "measure": "sum" });
+    let (s, price) = make(json!({ "label": "Price", "kind": "number", "source": of_table })).await;
+    assert_eq!(
+        (s, &price["value"]),
+        (StatusCode::CREATED, &json!(68.0)),
+        "{price}"
+    );
+    let formula = |f: &str| json!({ "from": "formula", "formula": f });
+    let (s, total) = make(
+        json!({ "label": "Total", "kind": "number", "shape": { "unit": "€" },
+                                  "source": formula("= price * number_of_travellers") }),
+    )
+    .await;
+    assert_eq!(
+        (s, &total["value"]),
+        (StatusCode::CREATED, &json!(136.0)),
+        "{total}"
+    );
+    let (_, secret) = make(json!({ "label": "Surprise", "kind": "text", "value": "A balloon" })).await;
+    assert_eq!(secret["access"], "own");
+
+    // What cannot be is refused, and says where.
+    for (body, field, code) in [
+        (json!({ "kind": "number" }), "label", "required"),
+        (json!({ "label": "X", "kind": "choice" }), "choices", "required"),
+        (
+            json!({ "label": "X", "kind": "date", "value": "soon" }),
+            "value",
+            "invalid",
+        ),
+        (
+            json!({ "label": "X", "kind": "number", "source": formula("nobody + 1") }),
+            "formula",
+            "value_unknown",
+        ),
+        (
+            json!({ "label": "X", "kind": "number", "source": formula("1 +") }),
+            "formula",
+            "invalid",
+        ),
+        (
+            json!({ "label": "X", "kind": "number",
+                 "source": { "from": "table", "table_id": uuid::Uuid::now_v7() } }),
+            "table_id",
+            "invalid",
+        ),
+    ] {
+        let (s, v) = make(body).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code)),
+            "{v}"
+        );
+    }
+    let total_at = format!("{VALUES}/{}", total["id"].as_str().unwrap());
+    let round = json!({ "source": formula("total + 1") });
+    let (s, v) = send(&app, &ada, "PATCH", &total_at, round).await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::UNPROCESSABLE_ENTITY, &json!("value_circle")),
+        "{v}"
+    );
+    let (s, v) = send(&app, &ada, "PATCH", &people_at, json!({ "value": 9 })).await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::UNPROCESSABLE_ENTITY, &json!("out_of_range")),
+        "{v}"
+    );
+    let (s, _) = send(&app, &ada, "DELETE", &people_at, Value::Null).await;
+    assert_eq!(s, StatusCode::CONFLICT, "the total needs it");
+
+    // A note names the total: whoever sees the page sees it and what it comes from, never the rest.
+    let note = json!({ "kind": "note", "config": { "text": "It costs {{total}}" } });
+    let (s, v) = send(&app, &ada, "POST", &format!("{page}/tiles"), note).await;
+    assert!(s.is_success(), "{v}");
+    let (_, who) = send(&app, &ada, "GET", &format!("{page}/shares"), Value::Null).await;
+    let people_there = who["candidates"].as_array().unwrap();
+    let bob_id = people_there.iter().find(|c| c["name"] == "Bob").unwrap()["user_id"].clone();
+    let (s, _) = send(
+        &app,
+        &bob,
+        "GET",
+        &format!("{VALUES}?page={page_id}"),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let shares = format!("{page}/shares");
+    send(&app, &ada, "PUT", &shares, json!({ "user_id": bob_id })).await;
+    let seen = worth(&app, &bob, &page).await;
+    assert_eq!(
+        seen.keys().collect::<Vec<_>>(),
+        ["number_of_travellers", "price", "total"],
+        "{seen:?}"
+    );
+    assert_eq!(seen["total"], json!(136.0));
+    let (_, mine) = send(&app, &bob, "GET", VALUES, Value::Null).await;
+    assert_eq!(mine, json!([]), "they are hers");
+    let (s, _) = send(&app, &bob, "PATCH", &people_at, json!({ "value": 3 })).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    // Who may change the page changes what one is worth, and the rest follows; never what it is.
+    send(
+        &app,
+        &ada,
+        "PUT",
+        &shares,
+        json!({ "user_id": bob_id, "can_change": true }),
+    )
+    .await;
+    let (s, v) = send(&app, &bob, "PATCH", &people_at, json!({ "value": 3 })).await;
+    assert_eq!((s, &v["value"]), (StatusCode::OK, &json!(3)), "{v}");
+    for wrong in [
+        json!({ "label": "Mine" }),
+        json!({ "source": formula("1") }),
+        json!({ "everywhere": false }),
+    ] {
+        let (s, v) = send(&app, &bob, "PATCH", &people_at, wrong).await;
+        assert_eq!(s, StatusCode::FORBIDDEN, "{v}");
+    }
+    let (s, _) = send(&app, &bob, "DELETE", &people_at, Value::Null).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    assert_eq!(worth(&app, &ada, &page).await["total"], json!(204.0));
+
+    // Visitors of the web see what the texts name, and nothing more.
+    let (s, put) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{put}");
+    let (_, v) = visit(&app, json!({ "slug": slug(&put) })).await;
+    let shown = &v["page"]["shown"]["values"];
+    assert_eq!(shown["total"]["value"], json!(204.0), "{v}");
+    assert_eq!(shown.as_object().unwrap().len(), 1, "{shown}");
+    assert!(!v.to_string().contains("balloon"));
+
+    // A table shows the rows that go with a value, on the web too.
+    let (_, kind) = make(json!({ "label": "Way", "kind": "text", "value": "Boat" })).await;
+    let (_, now) = send(&app, &ada, "GET", &page, Value::Null).await;
+    let tile = now["tiles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["kind"] == "table")
+        .unwrap();
+    let at = format!("{page}/tiles/{}", tile["id"].as_str().unwrap());
+    let by =
+        json!({ "config": { "table_id": table, "where": [{ "field": "What", "value": kind["name"] }] } });
+    let (s, v) = send(&app, &ada, "PATCH", &at, by).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let (_, put) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    let (_, v) = visit(&app, json!({ "slug": slug(&put) })).await;
+    let tiles = v["page"]["shown"]["tiles"].as_array().unwrap();
+    let table_shown = tiles.iter().find(|t| t["kind"] == "table").unwrap();
+    assert_eq!(table_shown["config"]["table"]["total"], 0, "{v}");
+
+    // On chosen pages only.
+    let secret_at = format!("{VALUES}/{}", secret["id"].as_str().unwrap());
+    assert!(worth(&app, &ada, &page).await.contains_key("surprise"));
+    send(
+        &app,
+        &ada,
+        "PATCH",
+        &secret_at,
+        json!({ "everywhere": false, "pages": [] }),
+    )
+    .await;
+    assert!(!worth(&app, &ada, &page).await.contains_key("surprise"));
+    let (s, v) = send(&app, &ada, "PATCH", &secret_at, json!({ "pages": [page_id] })).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert!(worth(&app, &ada, &page).await.contains_key("surprise"));
+
+    // Taken back, nothing is seen any more.
+    let (_, v) = send(&app, &ada, "GET", &shares, Value::Null).await;
+    let share = v["shares"][0]["id"].as_str().unwrap();
+    send(&app, &ada, "DELETE", &format!("{shares}/{share}"), Value::Null).await;
+    let (s, _) = send(&app, &bob, "PATCH", &people_at, json!({ "value": 4 })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

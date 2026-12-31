@@ -24,8 +24,8 @@ calendar beside their tasks, a table, a chart Bragnan made for them, a note. Eac
   seven on. The picture is drawn from what the list already says: nothing is photographed nor kept.
 - **A page is a grid of twelve columns**, with widgets (`tile` in the code) of the kinds in `contracts/page-tiles.json`: a pinned answer, a
   note, a table or one of its views, an app; what the person has (calendar, month, tasks, what waits, automations, requests, files, unread
-  email, reminders, birthdays, goals, spending, health, bank accounts); and small ones (clock, weather, shortcuts, countdown, timer,
-  picture). A page starts empty or from one of two examples, and never with invented data.
+  email, reminders, birthdays, goals, spending, health, bank accounts); their files (ADR-0276:
+  the explorer, and a shortcut to one file or folder); and small ones (clock, weather, shortcuts, countdown, timer, picture). A page starts empty or from one of two examples, and never with invented data.
 - **"Ask Bragnan" is the message box of the home screen itself**, not a second one: files, commands and options are the same code
   (`Composer`, `useSend`), and the answer is the same component, in the widget. A private request goes to the home screen, so that nothing
   of it stays on a page. The phone app, whose home screen is one press away, opens it.

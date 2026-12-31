@@ -377,6 +377,7 @@
   "looked_at_page_s": "查看了 {n} 个页面。",
   "made_the_page": "创建了页面“{page}”。",
   "changed_the_page": "更改了页面“{page}”。",
+  "changed_the_data_of_pages": "更改了页面（{n}）的数据。",
   "found_thing_s_in_bragnan": "在 Bragnan 中找到 {found} 个事物。",
   "delete": "删除：",
   "the_column_of_the_table": "表“{table}”的列“{name}”，及其包含的内容",

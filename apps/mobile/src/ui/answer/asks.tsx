@@ -1,6 +1,5 @@
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Switch, View } from "react-native";
-import Slider from "@react-native-community/slider";
 import { useTranslations } from "use-intl";
 import { mix, niceStep } from "@bragnan/client/chart";
 import { namedValues } from "@bragnan/client/live";
@@ -23,6 +22,7 @@ import {
 } from "@bragnan/client/views";
 import { Button } from "../kit";
 import { Pick, PickDate } from "../Pick";
+import { Slide } from "../Slide";
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Bar } from "./figures";
@@ -33,14 +33,15 @@ import { Text, TextInput } from "@/ui/Text";
 /** Values people change: every formula of the answer follows, at once and here. */
 export function Controls({ title, inputs }: ControlsView) {
   const t = useTranslations("views");
-  const { scope, set } = useAnswer();
-  // The slider of the phone keeps its own place: going back to the first values makes new ones.
+  const { scope, set, given } = useAnswer();
+  const own = inputs.filter((i) => !(i.name in given));
+  // What was typed in a field stays as it was typed: going back to the first values makes new ones.
   const [round, setRound] = useState(0);
-  const start = () => inputs.forEach((input) => set(input.name, Number(input.value)));
+  const start = () => own.forEach((input) => set(input.name, Number(input.value)));
   // Before anything is drawn: formulas have their values from the first picture.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once, with the values it was written with
   useLayoutEffect(start, []);
-  const moved = inputs.some((i) => scope[i.name] !== undefined && scope[i.name] !== Number(i.value));
+  const moved = own.some((i) => scope[i.name] !== undefined && scope[i.name] !== Number(i.value));
   return (
     <Frame
       title={title ?? t("tryValues")}
@@ -114,25 +115,15 @@ function Control({
       );
     case "slider":
       return (
-        <View>
-          <View style={styles.between}>
-            <Text style={[styles.label, { color: theme.text }]}>{label}</Text>
-            <Text style={[styles.label, { color: theme.accent }]}>{write(value, { unit })}</Text>
-          </View>
-          <Slider
-            accessibilityLabel={label}
-            accessibilityValue={{ text: write(value, { unit }) }}
-            style={styles.slider}
-            value={Number(input.value)}
-            minimumValue={min}
-            maximumValue={max}
-            step={step ?? niceStep(max - min)}
-            onValueChange={onChange}
-            minimumTrackTintColor={theme.accent}
-            maximumTrackTintColor={theme.line}
-            thumbTintColor={theme.accent}
-          />
-        </View>
+        <Slide
+          label={label}
+          said={write(value, { unit })}
+          value={value}
+          min={min}
+          max={max}
+          step={step ?? niceStep(max - min)}
+          onChange={onChange}
+        />
       );
   }
 }
@@ -639,7 +630,6 @@ const styles = StyleSheet.create({
   label: { fontSize: 15, fontWeight: "500", flexShrink: 1 },
   grow: { flex: 1 },
   between: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  slider: { width: "100%", height: 40 },
   asked: { gap: 6 },
   input: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
   long: { minHeight: 88, paddingVertical: 10, textAlignVertical: "top" },

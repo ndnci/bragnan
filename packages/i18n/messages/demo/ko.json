@@ -141,7 +141,16 @@
     "ask": "질문하기",
     "question": "홈통은 지붕과 함께 제공되나요? 그리고 오래된 기와는 누가 치워 가나요?",
     "glance": "한눈에 보기",
-    "trains": "리스본행 기차"
+    "trains": "리스본행 기차",
+    "party": "가든 파티",
+    "guests": "손님",
+    "perGuest": "손님당 가격",
+    "partyTotal": "총액",
+    "partyDay": "파티 날짜",
+    "town": "마을",
+    "theParty": "파티",
+    "order": "주문하기",
+    "toOrder": "- **{guests}**명을 위한 의자\n- 빵, 샐러드, 음료: 최대 {total}\n- {party_day} 전에 이웃에게 문의하세요"
   },
   "life": {
     "gardenVisit": "레오와 정원 계획",

@@ -31,6 +31,7 @@
     "@bragnan/i18n": "workspace:*",
     "@bragnan/maps": "workspace:*",
     "@bragnan/presence": "workspace:*",
+    "@bragnan/reference": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@bragnan/wake": "workspace:*",
     "@formatjs/intl-locale": "5.5.3",

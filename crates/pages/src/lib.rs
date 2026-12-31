@@ -9,6 +9,7 @@ mod kinds;
 pub mod picture;
 pub mod public;
 pub mod sharing;
+pub mod values;
 
 use bragnan_core::accents;
 use bragnan_core::error::{Error, ErrorKind};
@@ -435,6 +436,10 @@ pub async fn add(tx: &mut Tx, page: Uuid, req: &TileRequest) -> Result<(Page, Uu
         (x, y, kind.w, kind.h),
     )
     .await?;
+    let used = values::used((!title.is_empty()).then_some(&title), &config);
+    if !used.is_empty() {
+        values::link(tx, page, id, &used).await?;
+    }
     Ok((get(tx, page).await?, id))
 }
 
@@ -465,6 +470,10 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    if req.title.is_some() || req.config.is_some() {
+        let used = values::used(tile.title.as_deref(), &tile.config);
+        values::link(tx, page, id, &used).await?;
+    }
     get(tx, page).await
 }
 

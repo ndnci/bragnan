@@ -365,6 +365,7 @@ const DONE_BY: &[(&str, &[&str])] = &[
     ("delete_requests", &["deleteRun"]),
     ("forget_memory", &["forgetMemoryItem"]),
     ("change_page", &["deletePageTile"]),
+    ("change_page_data", &["deletePageValue"]),
     ("cancel_reminder", &["deleteReminder"]),
     ("drive_delete", &["deleteDriveItem"]),
     ("calendar_delete_event", &["deleteCalendarEvent"]),
