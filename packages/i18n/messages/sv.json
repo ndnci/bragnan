@@ -239,7 +239,19 @@
       "quiet": "Inget har uppfattats än. Tala lite närmare mikrofonen eller börja om.",
       "again": "Börja om",
       "againInfo": "Stänger mikrofonen och öppnar den en gång till. Det som redan har uppfattats behålls.",
-      "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar."
+      "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar.",
+      "device": "Dikteringen på den här enheten svarar inte. Det är ett fel på iPhones och iPads sedan iOS 27. Stäng Bragnan helt och öppna den igen, eller använd tangentbordets mikrofon. En administratör kan också installera rösttjänsten under Administration, Server: Bragnan lyssnar då på egen hand.",
+      "server": "Diktera med Bragnan",
+      "serverInfo": "Den här servern lyssnar i stället för din webbläsare, tills du stänger sidan. Det du säger lämnar den inte.",
+      "installInfo": "Öppnar Administration, Server. Med rösttjänsten förstås det som alla dikterar på den här servern, och felet med iPhone spelar inte längre någon roll.",
+      "kept": "Det du sa sparas på den här sidan: du behöver inte säga det igen.",
+      "keptDevice": "Det du sa sparas på den här enheten, även om du stänger Bragnan.",
+      "waits": "Något som du dikterade har inte skrivits ned ännu.",
+      "retryInfo": "Skickar din inspelning igen, från där den avbröts.",
+      "leave": "Radera inspelningen",
+      "leaveInfo": "Raderar det du just sa. Det går inte att få tillbaka.",
+      "leaveWords": "Behåll bara dessa ord",
+      "leaveWordsInfo": "Lägger in orden ovan i ditt meddelande och raderar resten av inspelningen."
     },
     "more": "Modell, djup forskning, budget…",
     "model": "Välj en modell",
@@ -10329,6 +10341,7 @@
     "conversation": "Fortsätt konversationen",
     "conversationHint": "Efter att ett svar har lästs upp öppnas mikrofonen igen och det du säger skickas. Säg inget för att stoppa.",
     "privacy": "Inspelningar sparas inte: de omvandlas till text och kasseras. Du kan återkalla mikrofonåtkomst när som helst i din webbläsares webbplatsinställningar.",
+    "privacyWaits": "En inspelning som inte kunde omvandlas till text väntar på den här enheten, i högst en vecka, tills du försöker igen eller raderar den.",
     "try": "Spara och prova",
     "sample": "Hej! Så här kommer jag att låta när jag läser upp mina svar till dig.",
     "local": {
@@ -10378,7 +10391,8 @@
     },
     "conversationNeeds": "Slå på Läs svar högt först.",
     "manageModels": "Röstmodeller på denna server",
-    "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha."
+    "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha.",
+    "systemFalters": "På den här enheten lyssnar den här servern i stället för webbläsaren: sedan iOS 27 slutar dikteringen på iPhones och iPads att svara efter första gången."
   },
   "wake": {
     "title": "Väck Bragnan med rösten",

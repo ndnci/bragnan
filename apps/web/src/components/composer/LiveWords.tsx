@@ -22,7 +22,8 @@ export function LiveWords({ written, interim }: { written: string; interim: stri
       onScroll={(e) => (following.current = !endsOf(e.currentTarget).below)}
       className="max-h-[min(11rem,30dvh)] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm whitespace-pre-wrap"
     >
-      {written} <span className="text-muted">{interim}</span>
+      {written && `${written} `}
+      <span className="text-muted">{interim}</span>
     </div>
   );
 }

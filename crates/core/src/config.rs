@@ -50,7 +50,7 @@ pub struct RunLimits {
     /// Calls to the model that decide what to do next.
     pub turns: u32,
     pub actions: u32,
-    /// Read and written, its helpers included.
+    /// Read and written, its helpers included; what the provider still had of the call before counts for a tenth.
     pub tokens: u64,
     /// Sub-tasks given to helpers, and how many work at the same time.
     pub helpers: u32,
@@ -120,9 +120,21 @@ impl RequestLimits {
     /// How many times a request may go on by itself.
     pub const GO_ON_TIMES: [u16; 5] = [1, 2, 3, 5, 10];
 
-    /// The limits of a request: those of a deep research when `research`.
+    /// The limits of a request: those of a deep research when `research`, which never gives less than an ordinary
+    /// request has. Its time stays its own: an ordinary request has none.
     pub fn of(&self, research: bool) -> RunLimits {
-        if research { self.research } else { self.ordinary }
+        let (ordinary, deep) = (self.ordinary, self.research);
+        if !research {
+            return ordinary;
+        }
+        RunLimits {
+            turns: deep.turns.max(ordinary.turns),
+            actions: deep.actions.max(ordinary.actions),
+            tokens: deep.tokens.max(ordinary.tokens),
+            helpers: deep.helpers.max(ordinary.helpers),
+            helpers_at_once: deep.helpers_at_once.max(ordinary.helpers_at_once),
+            minutes: deep.minutes,
+        }
     }
 
     fn from_env(get: &impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
@@ -4739,6 +4751,18 @@ mod tests {
             .map(|(k, v)| (k.to_string(), v.to_string()))
             .collect();
         Config::from_lookup(|k| map.get(k).cloned())
+    }
+
+    #[test]
+    fn deep_research_never_has_less_than_an_ordinary_request() {
+        let mut limits = RequestLimits::DEFAULT;
+        assert_eq!(limits.of(true), limits.research);
+        limits.ordinary.tokens = 8_000_000;
+        limits.ordinary.turns = 150;
+        let deep = limits.of(true);
+        assert_eq!((deep.tokens, deep.turns), (8_000_000, 150));
+        assert_eq!((deep.actions, deep.minutes), (300, Some(120)));
+        assert_eq!(limits.of(false), limits.ordinary);
     }
 
     #[test]

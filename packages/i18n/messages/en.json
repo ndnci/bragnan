@@ -239,7 +239,19 @@
       "quiet": "Nothing was understood yet. Speak a little closer to the microphone, or start again.",
       "again": "Start again",
       "againInfo": "Closes the microphone and opens it once more. What was already understood is kept.",
-      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
+      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings.",
+      "device": "The dictation of this device does not answer. It is a fault of iPhones and iPads since iOS 27. Close Bragnan completely and open it again, or use the microphone of the keyboard. An administrator can also install the voice service in Administration, Server: Bragnan then listens by itself.",
+      "server": "Dictate with Bragnan",
+      "serverInfo": "This server listens instead of your browser, until you close the page. What you say does not leave it.",
+      "installInfo": "Opens Administration, Server. With the voice service, what everyone dictates is understood on this server, and the fault of the iPhone does not matter any more.",
+      "kept": "What you said is kept on this page: nothing to say again.",
+      "keptDevice": "What you said is kept on this device, even if you close Bragnan.",
+      "waits": "Something you dictated is not written down yet.",
+      "retryInfo": "Sends your recording again, from where it stopped.",
+      "leave": "Delete the recording",
+      "leaveInfo": "Deletes what you just said. It cannot be brought back.",
+      "leaveWords": "Keep these words only",
+      "leaveWordsInfo": "Puts the words above in your message, and deletes the rest of the recording."
     },
     "more": "Model, deep research, budget…",
     "model": "Choose a model",
@@ -10329,6 +10341,7 @@
     "conversation": "Keep the conversation going",
     "conversationHint": "After an answer is read, the microphone opens again and what you say is sent. Say nothing to stop.",
     "privacy": "Recordings are not kept: they are turned into text and dropped. You can take back microphone access at any time in your browser’s site settings.",
+    "privacyWaits": "One that could not be turned into text waits on this device, for a week at most, until you try again or delete it.",
     "try": "Save and try",
     "sample": "Hello! This is how I will sound when I read my answers to you.",
     "local": {
@@ -10378,7 +10391,8 @@
     },
     "conversationNeeds": "Turn on Read answers aloud first.",
     "manageModels": "Voice models of this server",
-    "voicesNone": "This provider gives no list of its voices: type the name of the one you want."
+    "voicesNone": "This provider gives no list of its voices: type the name of the one you want.",
+    "systemFalters": "On this device, this server listens instead of the browser: since iOS 27, the dictation of iPhones and iPads stops answering after the first time."
   },
   "wake": {
     "title": "Wake Bragnan by voice",

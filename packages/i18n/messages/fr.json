@@ -239,7 +239,19 @@
       "quiet": "Rien n’a encore été compris. Parlez un peu plus près du microphone, ou recommencez.",
       "again": "Recommencer",
       "againInfo": "Ferme le microphone et l’ouvre à nouveau. Ce qui a déjà été compris est conservé.",
-      "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les réglages."
+      "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les réglages.",
+      "device": "La dictée de cet appareil ne répond pas. C’est un défaut de l’iPhone et de l’iPad depuis iOS 27. Fermez complètement Bragnan et rouvrez-le, ou utilisez le microphone du clavier. Un administrateur peut aussi installer le service vocal dans Administration, Serveur : Bragnan écoute alors tout seul.",
+      "server": "Dicter avec Bragnan",
+      "serverInfo": "Ce serveur écoute à la place de votre navigateur, jusqu’à ce que vous fermiez la page. Ce que vous dites ne le quitte pas.",
+      "installInfo": "Ouvre Administration, Serveur. Avec le service vocal, ce que chacun dicte est compris sur ce serveur, et le défaut de l’iPhone ne compte plus.",
+      "kept": "Ce que vous avez dit est conservé sur cette page : inutile de le répéter.",
+      "keptDevice": "Ce que vous avez dit est conservé sur cet appareil, même si vous fermez Bragnan.",
+      "waits": "Quelque chose que vous avez dicté n’est pas encore transcrit.",
+      "retryInfo": "Renvoie votre enregistrement, à partir de l’endroit où il s’est arrêté.",
+      "leave": "Supprimer l’enregistrement",
+      "leaveInfo": "Cela supprime ce que vous venez de dire. Il est impossible de le récupérer.",
+      "leaveWords": "Conserver uniquement ces mots",
+      "leaveWordsInfo": "Cela insère les mots ci-dessus dans votre message et supprime le reste de l’enregistrement."
     },
     "more": "Modèle, recherche approfondie, budget…",
     "model": "Choisir un modèle",
@@ -10329,6 +10341,7 @@
     "conversation": "Poursuivre la conversation",
     "conversationHint": "Après la lecture d’une réponse, le micro se rouvre et ce que vous dites est envoyé. Ne dites rien pour arrêter.",
     "privacy": "Les enregistrements ne sont pas conservés : ils sont transcrits puis effacés. Vous pouvez retirer l’accès au micro à tout moment dans les réglages du site de votre navigateur.",
+    "privacyWaits": "Un enregistrement qui n’a pas pu être converti en texte attend sur cet appareil, pendant une semaine au maximum, jusqu’à ce que vous réessayiez ou le supprimiez.",
     "try": "Enregistrer et essayer",
     "sample": "Bonjour ! Voici ma voix quand je vous lis mes réponses.",
     "local": {
@@ -10378,7 +10391,8 @@
     },
     "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute.",
     "manageModels": "Modèles vocaux de ce serveur",
-    "voicesNone": "Ce fournisseur ne donne pas de liste de ses voix : tapez le nom de celle que vous voulez."
+    "voicesNone": "Ce fournisseur ne donne pas de liste de ses voix : tapez le nom de celle que vous voulez.",
+    "systemFalters": "Sur cet appareil, ce serveur écoute à la place du navigateur : depuis iOS 27, la dictée de l’iPhone et de l’iPad cesse de répondre après la première fois."
   },
   "wake": {
     "title": "Réveiller Bragnan par la voix",

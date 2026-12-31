@@ -5,6 +5,7 @@
  * screens are told of it.
  */
 import { create } from "zustand";
+import { dropVoices } from "../keptVoice";
 import { Copies } from "./copies";
 import { dropShell } from "./shell";
 import { Device } from "./store";
@@ -31,7 +32,7 @@ function chosen(): boolean | null {
   }
 }
 
-function refused(): boolean {
+export function refused(): boolean {
   try {
     return localStorage.getItem(REFUSED) !== null;
   } catch {
@@ -81,6 +82,7 @@ export const isCut = () =>
 /** Nothing of the person stays on this device; what they chose for it does. */
 export async function forgetHere() {
   useOffline.setState({ since: null, missing: false });
+  await dropVoices();
   if (!canKeep()) return;
   localStorage.removeItem(FETCHED);
   await Promise.all([copies.forget(), dropShell()]);
