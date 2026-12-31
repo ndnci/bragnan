@@ -24,6 +24,7 @@ import {
   type LocalVoice,
   type VoiceSettings as VoiceSettingsDto,
 } from "@/lib/api";
+import { recognitionFalters } from "@/lib/dictation";
 import { fieldErrors } from "@/lib/errors";
 import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
@@ -133,6 +134,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
   const [speakReplies, setSpeakReplies] = useState(initial.speak_replies);
   const [conversation, setConversation] = useState(initial.conversation);
   const errs = fieldErrors(save.error, tc);
+  const [falters] = useState(() => recognitionFalters(navigator));
 
   // Providers that can do voice, as their kind says.
   const voiceProviders = useMemo(() => {
@@ -215,6 +217,13 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
           {t("systemPrivacy")}
         </p>
       )}
+      {mode === "system" &&
+        falters &&
+        (initial.local_available ? (
+          <p className="m-0 text-xs text-muted">{t("systemFalters")}</p>
+        ) : (
+          <Notice tone="warn">{tc("composer.voice.device")}</Notice>
+        ))}
 
       {mode === "provider" && (
         <div className="flex flex-col gap-3">
@@ -341,7 +350,9 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
         </DisabledReason>
       </div>
 
-      <p className="m-0 text-xs text-muted">{t("privacy")}</p>
+      <p className="m-0 text-xs text-muted">
+        {t("privacy")} {t("privacyWaits")}
+      </p>
 
       <div className="flex flex-wrap gap-2">
         <Button

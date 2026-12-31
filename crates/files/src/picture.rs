@@ -98,6 +98,31 @@ pub fn fitted_from(raw: &[u8], side: u32, most: usize) -> Result<(Picture, (u32,
     Ok((encoded(&img)?, (img.width(), img.height())))
 }
 
+/// The largest file a picture behind a page is made from.
+pub const MAX_BEHIND_BYTES: usize = 40 * 1024 * 1024;
+/// What such a picture weighs at most, so that a phone gets it quickly (`page_pictures`).
+pub const BEHIND_BYTES: usize = 1536 * 1024;
+/// Its longest side, then what it comes down to when it would still weigh too much.
+const BEHIND_SIDES: [u32; 5] = [1920, 1440, 1080, 720, 480];
+
+/// The light picture that is shown behind a page, made from one of Files. CPU-bound: run it on a blocking thread.
+pub fn behind(raw: &[u8]) -> Result<Picture, Error> {
+    let mut img = decoded_from(raw, MAX_BEHIND_BYTES)?;
+    for side in BEHIND_SIDES {
+        if img.width() > side * 4 || img.height() > side * 4 {
+            img = img.thumbnail(side * 4, side * 4);
+        }
+        if img.width() > side || img.height() > side {
+            img = img.resize(side, side, FilterType::Lanczos3);
+        }
+        let made = encoded(&img)?;
+        if made.bytes.len() <= BEHIND_BYTES {
+            return Ok(made);
+        }
+    }
+    Err(refused("too_large"))
+}
+
 /// How the icon of a website starts when it is in the format of Windows, which only they still use.
 const ICO: [u8; 4] = [0, 0, 1, 0];
 /// The largest file read for such an icon.
@@ -202,6 +227,23 @@ mod tests {
             ("image/jpeg", 640, 320)
         );
         assert_eq!(code(&fitted(b"<svg xmlns='x'/>", 640).unwrap_err()), "not_image");
+    }
+
+    #[test]
+    fn a_picture_behind_a_page_is_light_and_keeps_its_shape() {
+        // Noise is what weighs the most: it comes down in size until it is light enough.
+        let mut seed = 7u32;
+        let mut noise = || {
+            seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            (seed >> 24) as u8
+        };
+        let photo = RgbImage::from_fn(2600, 1300, |_, _| Rgb([noise(), noise(), noise()]));
+        let p = behind(&encode(DynamicImage::ImageRgb8(photo), ImageFormat::Png)).unwrap();
+        assert!(p.bytes.len() <= BEHIND_BYTES);
+        let img = decoded(&p);
+        assert!(img.width() <= 1920);
+        assert_eq!(img.width(), img.height() * 2);
+        assert_eq!(code(&behind(b"<svg xmlns='x'/>").unwrap_err()), "not_image");
     }
 
     #[test]

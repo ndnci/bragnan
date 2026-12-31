@@ -252,6 +252,7 @@ function Ask({
   const tc = useTranslations("common");
   return (
     <Sheet
+      scrolls
       open={!!backup}
       title={backup ? t("title", { date: moment(backup.created_at) }) : ""}
       close={tc("cancel")}

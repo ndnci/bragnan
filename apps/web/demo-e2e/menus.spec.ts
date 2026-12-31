@@ -6,7 +6,15 @@ import { eachMenu, openSection } from "../e2e/sections";
 
 const ALL = contract.features.map((f) => f.id);
 /** Off on a new instance, and those that need something set up. */
-const OFF = ["training", "github", "single_sign_on", "custom_roles", "local_models", "science_kits"];
+const OFF = [
+  "training",
+  "github",
+  "single_sign_on",
+  "custom_roles",
+  "server_terminal",
+  "local_models",
+  "science_kits",
+];
 
 /** Opens an address of the demo, for somebody who has these features off, and may be no administrator. */
 async function open(

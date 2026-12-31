@@ -236,6 +236,9 @@ const OPEN: &[&str] = &[
     "GET /share/{token}",
     "POST /shared/answer",
     "POST /shared/app",
+    "POST /shared/page",
+    "GET /shared/page-picture/{id}",
+    "GET /shared/page/{slug}",
 ];
 /// Refuse a wrong signature, or a wrong secret in the address, as they would refuse a stranger.
 const SIGNED: &[&str] = &["POST /hooks/{id}", "POST /hooks/{id}/{token}"];
@@ -311,6 +314,11 @@ async fn one_capability_opens_its_part_of_administration_and_no_other() {
             }
             let (s, v) = i.send(&eve, "GET", &path, Value::Null).await;
             if access::needs(&method, &template).check(has).is_ok() {
+                // Off until somebody turns it on: refused to everybody, whatever their role.
+                if v["title"] == "The terminal is turned off." {
+                    assert!(path.starts_with("/admin/terminal/"), "{path}");
+                    continue;
+                }
                 assert_ne!(s, StatusCode::FORBIDDEN, "{} should read {path}: {v}", c.as_str());
                 assert_ne!(
                     s,

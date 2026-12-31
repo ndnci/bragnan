@@ -1992,8 +1992,9 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   background: var(--color-surface);
 }
 
-/* What a program printed (Terminal): the same dark in both themes, darker than any window it is in. */
-.terminal {
+/* What a program printed (Terminal): the same dark in both themes, darker than any window it is in. Not
+   named `terminal`, a class that xterm.js gives to its own. */
+.printed {
   margin: 0;
   overflow: hidden;
   border: 1px solid #ffffff24;
@@ -2002,7 +2003,7 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   color: #d9dbe6;
   color-scheme: dark;
 }
-.terminal-head {
+.printed-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2013,14 +2014,14 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   color: #b3b6c6;
   font-size: 0.75rem;
 }
-.terminal-head button {
+.printed-head button {
   color: #b3b6c6;
 }
-.terminal-head button:hover {
+.printed-head button:hover {
   background: #ffffff1f;
   color: #ffffff;
 }
-.terminal pre {
+.printed pre {
   margin: 0;
   overflow: auto;
   padding: 0.625rem 0.75rem;
@@ -2032,21 +2033,21 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   user-select: text;
 }
 /* A line too long for the window goes on under its own words, not under its mark. */
-.terminal pre > span {
+.printed pre > span {
   display: block;
   padding-inline-start: 4ch;
   text-indent: -4ch;
 }
-.terminal [data-kind="part"] {
+.printed [data-kind="part"] {
   color: #ffffff;
   font-weight: 600;
 }
-.terminal [data-kind="ok"] {
+.printed [data-kind="ok"] {
   color: #8fdcb4;
 }
-.terminal [data-kind="warn"] {
+.printed [data-kind="warn"] {
   color: #f2cd7c;
 }
-.terminal [data-kind="bad"] {
+.printed [data-kind="bad"] {
   color: #ff9d9d;
 }

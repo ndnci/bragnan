@@ -6,7 +6,7 @@ members = ["crates/*"]
 exclude = ["sdk", "examples", "runtimes"]
 
 [workspace.package]
-version = "0.31.0"
+version = "0.32.1"
 edition = "2024"
 rust-version = "1.101"
 license = "Apache-2.0"
@@ -128,6 +128,9 @@ getrandom = "0.4"
 base64 = "0.23"
 ciborium = "0.2"
 aws-lc-rs = "1.19"
+# The terminal of the machine (ADR-0263): a command with a terminal of its own, and a code to scan in one.
+pty-process = { version = "0.5", features = ["async"] }
+qrcode = { version = "0.15", default-features = false }
 semver = "1"
 lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "hostname", "tokio1-rustls", "aws-lc-rs", "rustls-platform-verifier"] }
 subtle = "2.6"

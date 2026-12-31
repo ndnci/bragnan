@@ -3,6 +3,7 @@
 import { Skeleton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import type { ChartView } from "@bragnan/client/views";
+import type { Schemas } from "@bragnan/sdk";
 import { utc } from "@bragnan/client/calendar";
 import { IconChartBar, IconChartLine, IconChartPie } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -29,12 +30,12 @@ const SHAPES = { bars: "bar", line: "line", pie: "pie" } as const;
 type Shape = keyof typeof SHAPES;
 const SHAPE_ICONS = { bars: IconChartBar, line: IconChartLine, pie: IconChartPie } as const;
 
-export const shapeOf = (config: ViewConfig): Shape =>
+export const shapeOf = (config: Pick<ViewConfig, "chart">): Shape =>
   config.chart === "line" || config.chart === "pie" ? config.chart : "bars";
-export const periodOf = (config: ViewConfig): Period => config.period ?? "month";
+export const periodOf = (config: Pick<ViewConfig, "period">): Period => config.period ?? "month";
 
 /** What the chart of a table measures; nothing when it counts its rows. */
-export function measureOf(config: ViewConfig, fields: readonly Field[]) {
+export function measureOf(config: Pick<ViewConfig, "measure">, fields: readonly Field[]) {
   const field = numberFields(fields).find((f) => f.key === config.measure?.field);
   return field && config.measure ? { field, measure: config.measure.measure } : null;
 }
@@ -71,11 +72,9 @@ export function TableChart({
   config: ViewConfig;
   filter: ViewConfig["filter"];
 }) {
-  const t = useTranslations("tables");
   const tc = useTranslations();
   const by = chosenField(partFields(table.fields), config.group_by);
   const period = periodOf(config);
-  const shape = shapeOf(config);
   const measured = measureOf(config, table.fields);
   const summary = useSummary(
     table.id,
@@ -87,11 +86,43 @@ export function TableChart({
     },
     !!by,
   );
-  const nameOf = usePartName(by ?? table.fields[0]!, period, summary.data?.labels ?? {});
   if (!by) return null;
   if (summary.isError && !summary.data) return <Alert color="red">{errorMessage(summary.error, tc)}</Alert>;
   if (!summary.data) return <Skeleton height={300} radius="lg" />;
-  const groups: Part[] = summary.data.groups.map((g) => ({
+  return <DrawnChart fields={table.fields} config={config} summary={summary.data} />;
+}
+
+/** The chart of what was counted already: for visitors, who read no table. */
+export function DrawnChart({
+  fields,
+  config,
+  summary,
+}: {
+  fields: readonly Field[];
+  config: Pick<ViewConfig, "chart" | "group_by" | "period" | "measure">;
+  summary: Schemas["TableSummary"];
+}) {
+  const by = chosenField(partFields(fields), config.group_by);
+  return by ? <Counted by={by} fields={fields} config={config} summary={summary} /> : null;
+}
+
+function Counted({
+  by,
+  fields,
+  config,
+  summary,
+}: {
+  by: Field;
+  fields: readonly Field[];
+  config: Pick<ViewConfig, "chart" | "group_by" | "period" | "measure">;
+  summary: Schemas["TableSummary"];
+}) {
+  const t = useTranslations("tables");
+  const period = periodOf(config);
+  const shape = shapeOf(config);
+  const measured = measureOf(config, fields);
+  const nameOf = usePartName(by, period, summary.labels);
+  const groups: Part[] = summary.groups.map((g) => ({
     value: g.value ?? null,
     amount: measured ? (g.measures[0] ?? null) : g.count,
   }));

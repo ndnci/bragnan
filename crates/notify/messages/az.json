@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnanı aç: {url}",
+  "page_shared": "{name} bu səhifəni sizinlə paylaşdı.",
   "email_footer": "Bu e-poçtu bildirişlər aktiv olduğu üçün alırsınız. Bunu Mənim Bragnan, Bildirişlər bölməsində dəyişə bilərsiniz.",
   "digest_subject": "Bragnan: {n} bildiriş",
   "digest_intro": "Son xülasənizdən bəri baş verənlər:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Eyni anda çox sayda emalatxana açıq olur, buna görə bəzi sorğular gözləməli olur. “Sağlamlıq”, bu serverin neçə emalatxana ola biləcəyini və onu harada dəyişdirəcəyini deyir.",
   "limit_worker_body": "Sorğular tez-tez gözləyir, çünki server artıq bacardığı qədər işləyir. “Sağlamlıq”, nə edilə biləcəyini deyir.",
   "sandbox_off_body": "Artıq heç bir proqram işə salmır, ona görə də Bragnan serveri qorumaq üçün cəhd etməyi dayandırdı. Konteyner mühərriki deyir: {reason}. Sağlamlıq nə edəcəyini göstərir.",
+  "terminal_title": "{person} serverdə terminal açdı",
+  "terminal_body": "Serverin hər bir administratoruna məlumat verilir. Əgər bunu heç kim gözləmirdisə, İdarəetmə, Funksiyalar bölməsində terminalı söndürün və bu hesabın cihazlarını hesabdan çıxarın.",
   "model_ending_title": "{model} {date} tarixində bitir",
   "model_ending_body": "{provider} bunu elan etdi və siz bu modeli seçdiniz. Həmin gündən əvvəl başqa birini seçin.",
   "model_gone_title": "{model} artıq təklif edilmir",

@@ -190,7 +190,9 @@ pub async fn proposals(tx: &mut Tx, limits: &RequestLimits) -> Result<Vec<Propos
                     AS turns,
                 (SELECT count(*) FROM run_turns t, jsonb_array_elements(t.message -> 'parts') p
                   WHERE t.run_id = r.id AND p ->> 'type' = 'tool_call') AS actions,
-                (SELECT coalesce(sum(x.tokens_in + x.tokens_out), 0)::bigint / 1000 FROM runs x
+                (SELECT coalesce(sum(u.tokens_in + u.tokens_out - u.cached_tokens * 9 / 10), 0)::bigint / 1000
+                   FROM runs x JOIN usage_records u ON u.run_id = x.id AND u.tenant_id = x.tenant_id
+                        AND u.user_id = x.user_id AND u.created_at >= r.created_at
                   WHERE x.id = r.id OR x.parent_run_id = r.id) AS ktokens,
                 r.worked_ms / 60000 AS minutes
            FROM runs r JOIN conversations v ON v.id = r.conversation_id AND v.private IS NULL

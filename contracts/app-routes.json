@@ -151,6 +151,7 @@
     "/admin/server",
     "/admin/work",
     "/admin/locations",
+    "/admin/terminal",
     "/admin/retention",
     "/admin/network",
     "/admin/shared-ways-out",
@@ -162,7 +163,8 @@
     "/import",
     "/connect",
     "/shared",
-    "/p/{address}"
+    "/p/{address}",
+    "/page/{address}"
   ],
   "sections": {
     "general": "/account/general",
@@ -225,6 +227,7 @@
     "server": "/admin/server",
     "work": "/admin/work",
     "locations": "/admin/locations",
+    "terminal": "/admin/terminal",
     "retention": "/admin/retention",
     "network": "/admin/network",
     "sharedWaysOut": "/admin/shared-ways-out",

@@ -201,6 +201,61 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # What an install without containers downloads (ADR-0262): one folder per processor, taken out of
+  # the images just built (by digest). The release list names their checksums and publishes them.
+  native:
+    name: version without containers (${{ matrix.arch }})
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, aio]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+            processor: x86_64
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            processor: aarch64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: digests-aio-${{ matrix.arch }}
+          path: ${{ runner.temp }}/aio
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: digests-manager-${{ matrix.arch }}
+          path: ${{ runner.temp }}/manager
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Make the folder
+        env:
+          OWNER: ${{ github.repository_owner }}
+          PROCESSOR: ${{ matrix.processor }}
+        run: |
+          prefix="ghcr.io/${OWNER,,}"
+          mkdir -p "$RUNNER_TEMP/native"
+          scripts/native-archive.sh "$prefix/bragnan@sha256:$(ls "$RUNNER_TEMP/aio")" \
+            "$prefix/bragnan-manager@sha256:$(ls "$RUNNER_TEMP/manager")" \
+            "$RUNNER_TEMP/native/bragnan-native-${GITHUB_REF_NAME#v}-linux-$PROCESSOR.tar.gz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-${{ matrix.arch }}
+          path: ${{ runner.temp }}/native/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
   # What a pull request builds of the server image (ci.yml, ADR-0130): the same file with the
   # `release-quick` profile. Its dependencies are compiled here and kept in the build cache under a
   # tag of their own, so that a pull request compiles Bragnan's crates only. Nothing is published,
@@ -371,8 +426,8 @@ jobs:
   # and the deployment files of release.yml, which it waits for. Published with the release.
   release-list:
     name: release list
-    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.publish.result == 'success' }}
-    needs: [publish]
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.publish.result == 'success' && needs.native.result == 'success' }}
+    needs: [publish, native]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -400,6 +455,13 @@ jobs:
           done
           echo "::error::the release $TAG has no bragnan-deploy-$version.tar.gz after 30 minutes"
           exit 1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/native
+          pattern: native-*
+          merge-multiple: true
+      - name: The versions without containers, published with the release
+        run: gh release upload "$TAG" "$RUNNER_TEMP"/native/bragnan-native-* --clobber
       - name: Write the list
         env:
           OWNER: ${{ github.repository_owner }}
@@ -409,6 +471,9 @@ jobs:
           for image in server web voice tunnels manager sandbox-runtime; do
             digest="$(docker buildx imagetools inspect "ghcr.io/${OWNER,,}/bragnan-$image:$version" --format '{{json .Manifest}}' | jq -r .digest)"
             args+=(--image "$image=$digest")
+          done
+          for processor in x86_64 aarch64; do
+            args+=(--native "$processor=$(cut -d' ' -f1 "$RUNNER_TEMP/native/bragnan-native-$version-linux-$processor.tar.gz.sha256")")
           done
           # The newest earlier list keeps the files of older versions.
           for t in $(gh release list --limit 30 --json tagName --jq '.[].tagName'); do

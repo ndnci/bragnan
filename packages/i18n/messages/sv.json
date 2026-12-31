@@ -239,7 +239,19 @@
       "quiet": "Inget har uppfattats än. Tala lite närmare mikrofonen eller börja om.",
       "again": "Börja om",
       "againInfo": "Stänger mikrofonen och öppnar den en gång till. Det som redan har uppfattats behålls.",
-      "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar."
+      "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar.",
+      "device": "Dikteringen på den här enheten svarar inte. Det är ett fel på iPhones och iPads sedan iOS 27. Stäng Bragnan helt och öppna den igen, eller använd tangentbordets mikrofon. En administratör kan också installera rösttjänsten under Administration, Server: Bragnan lyssnar då på egen hand.",
+      "server": "Diktera med Bragnan",
+      "serverInfo": "Den här servern lyssnar i stället för din webbläsare, tills du stänger sidan. Det du säger lämnar den inte.",
+      "installInfo": "Öppnar Administration, Server. Med rösttjänsten förstås det som alla dikterar på den här servern, och felet med iPhone spelar inte längre någon roll.",
+      "kept": "Det du sa sparas på den här sidan: du behöver inte säga det igen.",
+      "keptDevice": "Det du sa sparas på den här enheten, även om du stänger Bragnan.",
+      "waits": "Något som du dikterade har inte skrivits ned ännu.",
+      "retryInfo": "Skickar din inspelning igen, från där den avbröts.",
+      "leave": "Radera inspelningen",
+      "leaveInfo": "Raderar det du just sa. Det går inte att få tillbaka.",
+      "leaveWords": "Behåll bara dessa ord",
+      "leaveWordsInfo": "Lägger in orden ovan i ditt meddelande och raderar resten av inspelningen."
     },
     "more": "Modell, djup forskning, budget…",
     "model": "Välj en modell",
@@ -427,7 +439,8 @@
       "home": "Startskärm",
       "offered": "Funktioner",
       "overview": "Översikt",
-      "directory": "Företagskatalog"
+      "directory": "Företagskatalog",
+      "terminal": "Terminal"
     },
     "appearance": "Utseende",
     "theme": "Tema",
@@ -2263,7 +2276,12 @@
       "goal_under_way": "Den här konversationen har redan ett mål på gång.",
       "goal_private": "En privat konversation har inget mål: inget av den sparas.",
       "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
-      "cannot_move": "Den här e-posttjänsten har inget säkert sätt att flytta ett e-postmeddelande. Inget flyttades."
+      "cannot_move": "Den här e-posttjänsten har inget säkert sätt att flytta ett e-postmeddelande. Inget flyttades.",
+      "nothing": "Inget här kan visas för besökare.",
+      "of_a_space": "Den här sidan delas med ett helt utrymme: den stannar på listan hos alla där.",
+      "with_password": "En sida med lösenord kan inte listas av sökmotorer.",
+      "domain_taken": "En annan sida finns redan på den här domänen.",
+      "for_pages": "Den här domänen är reserverad för en sida: sluta reservera den först."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -3795,6 +3813,7 @@
     "thinking": "Tänkande",
     "research": "Djupgående forskning",
     "check": "Kontrollera innan du svarar",
+    "accept": "Acceptera allt",
     "limits": "Budget och tid",
     "noLimits": "Inga egna: instansens gäller.",
     "change": "Ändra",
@@ -3805,6 +3824,7 @@
     "keep": "Behåll för de nästa",
     "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
     "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+    "keepAcceptHint": "Varje ny konversation börjar med att allt är accepterat: Bragnan agerar utan att fråga dig först, tills du ändrar det.",
     "keepNone": "Börja utan alternativ",
     "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
     "kept": "Behålls för de nästa förfrågningarna"
@@ -4889,6 +4909,9 @@
       },
       "call": {
         "over": "Samtal avslutat"
+      },
+      "page": {
+        "shared": "En sida som delats med dig"
       }
     },
     "allRead": "Du har läst allt.",
@@ -10327,6 +10350,7 @@
     "conversation": "Fortsätt konversationen",
     "conversationHint": "Efter att ett svar har lästs upp öppnas mikrofonen igen och det du säger skickas. Säg inget för att stoppa.",
     "privacy": "Inspelningar sparas inte: de omvandlas till text och kasseras. Du kan återkalla mikrofonåtkomst när som helst i din webbläsares webbplatsinställningar.",
+    "privacyWaits": "En inspelning som inte kunde omvandlas till text väntar på den här enheten, i högst en vecka, tills du försöker igen eller raderar den.",
     "try": "Spara och prova",
     "sample": "Hej! Så här kommer jag att låta när jag läser upp mina svar till dig.",
     "local": {
@@ -10376,7 +10400,8 @@
     },
     "conversationNeeds": "Slå på Läs svar högt först.",
     "manageModels": "Röstmodeller på denna server",
-    "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha."
+    "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha.",
+    "systemFalters": "På den här enheten lyssnar den här servern i stället för webbläsaren: sedan iOS 27 slutar dikteringen på iPhones och iPads att svara efter första gången."
   },
   "wake": {
     "title": "Väck Bragnan med rösten",
@@ -11310,6 +11335,7 @@
       "title": "Valfria delar",
       "onPlatform": "{platform} kör dessa tjänster. Att slå på eller av en distribuerar Bragnan igen där.",
       "machine": "Denna server har {memory} minne, {free} ledigt nu och {disk} ledigt på disken.",
+      "engine": "Bragnan körs {engine, select, none {utan containrar, som tjänster på den här datorn} podman {i containrar, med Podman} other {i containrar, med Docker}}.",
       "needs": "Använder upp till {need} minne.",
       "memory": "Den använder upp till {need} minne; {free} är ledigt nu.",
       "short": "Det är mer än vad som är ledigt: servern kan bli långsam eller stoppa andra tjänster.",
@@ -12354,6 +12380,7 @@
       "agent_import_run": "Importerade från en annan assistent",
       "agent_import_archive_deleted": "Raderade arkivet för en import",
       "agent_import_undo": "Tog bort det en import hade fört med sig",
+      "agent_accept_all": "Ändrade om allt är accepterat i en konversation",
       "backups_make": "Begärde en säkerhetskopia av sina egna data",
       "backups_delete": "Tog bort en säkerhetskopia av sina egna data",
       "backups_restore": "Gick tillbaka till en säkerhetskopia av sina egna data",
@@ -12474,6 +12501,9 @@
       "admin_domains_verify": "Verifierade en domän",
       "admin_domains_mail": "Valde en domän för e-post",
       "admin_domains_main": "Ändrade huvuddomenen",
+      "admin_domains_pages": "Ändrade om en domän behålls för sidor",
+      "admin_terminal_open": "Öppnade en terminal på servern",
+      "admin_terminal_close": "Stängde en terminal på servern",
       "admin_domains_settled": "Markerade bytet av huvuddomän som klart",
       "admin_domains_platform": "Betjänade en domän på hostingplattformen",
       "admin_domains_remove": "Tog bort en domän",
@@ -13019,6 +13049,14 @@
         "confirm": "Allt är ändrat",
         "done": "Noterat. Den gamla domänen fungerar fortfarande."
       }
+    },
+    "forPages": {
+      "badge": "För en sida",
+      "free": "Reserverad för en sida: någon i den här Bragnan kan lägga en där. Tills dess skickar den besökare till huvuddomänen.",
+      "there": "Någon i den här Bragnan har lagt en sida där: besökare på den här domänen ser den.",
+      "keep": "Reservera för en sida",
+      "stop": "Sluta reservera för en sida",
+      "off": "Sidor på webben är avstängda i Administration, Funktioner."
     }
   },
   "github": {
@@ -13827,7 +13865,7 @@
       "copy_data": "Kopierar en hel lista från en tjänst du anslutit i API:er, till exempel en Notion-databas eller en Airtable-tabell, till en av dina tabeller. Den läser den första sidan innan den börjar, sedan fortsätter servern i bakgrunden, tillräckligt långsamt för tjänsten. Efter ett fel fortsätter den från den sista raden, och ingen rad läggs till två gånger. Det är en kopia: senare ändringar i tjänsten kommer inte med. Inget skrivs eller raderas i tjänsten, och din nyckel går ingen annanstans. I ett delat utrymme ser de andra raderna.",
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
-      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, och lägger till, ändrar eller tar bort dess widgetar när du ber om det. En anteckning eller ett fäst svar som den tar bort är borta för gott. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du själv inte kunde öppna.",
+      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan frågas du först. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du inte själv skulle kunna öppna.",
       "find_things": "Klistra in adressen till något i Bragnan, eller ange dess namn: ett valvobjekt, en fil, en uppgift, en tabell, en sida, en automatisering, en färdighet, en app. Bragnan läser vilken typ av sak det är, dess namn, några fakta som dess status eller storlek, och vad som använder den. Den läser aldrig lösenordet eller nyckeln till ett valvobjekt, och den ser bara det du själv kan öppna. Den ändrar ingenting.",
       "delete_things": "Raderar det du ber om, en sak eller flera samtidigt: valvobjekt, automatiseringar, tabeller eller deras kolumner, sidor, personer, färdigheter, paket och appar, för gott. Filer och mappar hamnar i papperskorgen, där du kan lägga tillbaka dem. Du ser först namnet på varje sak och vad som använder den, och du svarar varje gång; för ett valvobjekt svarar ingen inställning för dig. Om en av dem inte kan raderas, raderas ingen. Det en app behåller stannar kvar, ifall du installerar den igen. Ett objekt som kommer från din lösenordshanterare, eller som någon har delat med dig, raderas aldrig.",
       "addresses_remove": "Tar bort ett alias eller en tillfällig adress på domänen för denna Bragnan, för gott: den tar inte emot något från och med då, och det den har tagit emot stannar kvar. Du svarar varje gång. Din huvudadress håller din brevlåda, så bara du kan ta bort den, i Min Bragnan, Adresser."
@@ -15252,6 +15290,24 @@
         "about": "Folk kan be Bragnan att gå igenom sitt svar punkt för punkt mot vad de bad om, och att rätta det innan de ser det. Det föreslår detta själv när en förfrågan har många villkor. Varje kontroll använder modellen igen, högst {$answerCorrections} rättelser.",
         "value_on": "På: folk väljer det för en förfrågan",
         "value_off": "Av: det kan inte väljas"
+      },
+      "feature_public_pages": {
+        "name": "Lägga en sida på webben",
+        "about": "En sida som någon har ordnat får en adress som vem som helst kan öppna utan konto, bakom ett lösenord om ägaren vill ha ett, och fram till den dag ägaren väljer. Besökare ser orden, tabellerna, bilderna, klockorna och länkarna på den, aldrig vad personen har, till exempel e-post eller uppgifter. Det krävs en roll som får dela via länk. Att visa en sida för personer i den här Bragnan kräver inte det.",
+        "value_on": "På: personer vars roll tillåter det kan lägga sina sidor på webben",
+        "value_off": "Av: ingen sida läggs på webben, och adresser som redan getts öppnar ingenting"
+      },
+      "feature_server_terminal": {
+        "name": "Serverns terminal",
+        "about": "Administratörer öppnar en terminal för denna server i Administration, på en dator eller telefon, för att reparera något utan att lämna Bragnan. Någon tillåter det en gång på själva servern, sedan ber varje terminal om en kod från sin autentiseringsapp. Bragnans assistent har aldrig åtkomst till den.",
+        "value_on": "På: administratörer på servern får öppna en",
+        "value_off": "Av: ingen kan öppna en"
+      },
+      "feature_accept_all": {
+        "name": "Acceptera allt",
+        "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+        "value_on": "På: varje person kan slå på det i en konversation",
+        "value_off": "Av: assistenten frågar i varje konversation, enligt valet i Autonomi"
       }
     },
     "amounts": {
@@ -15695,7 +15751,8 @@
       "not_offered": "Kodsandlådan på denna server erbjuder den inte än.",
       "server": "Den som driver denna server bestämmer det.",
       "role": "Din roll tillåter dig inte att ändra det.",
-      "in_use": "Något använder det nu och skulle sluta fungera. Ta bort det på dess egen skärm först och stäng sedan av detta."
+      "in_use": "Något använder det nu och skulle sluta fungera. Ta bort det på dess egen skärm först och stäng sedan av detta.",
+      "no_manager": "Det behöver hanteraren, som denna server inte har ännu: Administration, Server säger hur man lägger till den."
     },
     "voice": {
       "name": "Tal på denna server",
@@ -16913,6 +16970,31 @@
       "title": "Ta bort ”{name}” från denna sida?",
       "what": "En anteckning eller ett fäst svar raderas för alltid. Det som kommer från annat håll i Bragnan finns kvar där.",
       "do": "Ta bort"
+    },
+    "pageShare": {
+      "title": "Sluta dela den här sidan med {name}?",
+      "what": "Den lämnar deras lista direkt. Du kan dela den med dem igen senare.",
+      "do": "Sluta dela"
+    },
+    "pageLeave": {
+      "title": "Ta bort ”{name}” från din lista?",
+      "what": "Du ser inte den här sidan längre. {owner} kan dela den med dig igen.",
+      "do": "Ta bort"
+    },
+    "publicPage": {
+      "title": "Ta bort ”{name}” från webben?",
+      "what": "Dess adress slutar fungera för alla. Om du lägger sidan på webben igen får den en annan adress.",
+      "do": "Ta bort från webben"
+    },
+    "domainPages": {
+      "title": "Ta bort sidan från {name}?",
+      "what": "Sidan stannar på webben på sin andra adress, och den här domänen skickar sina besökare till huvuddomänen igen. Länkar som personer har fått till den här domänen öppnar inte längre sidan.",
+      "do": "Ta bort den från den här domänen"
+    },
+    "serverTerminal": {
+      "title": "Stäng terminalen?",
+      "what": "Ett kommando som fortfarande körs i den stoppas, och det som finns på skärmen sparas inte.",
+      "do": "Stäng"
     }
   },
   "brief": {
@@ -17209,7 +17291,9 @@
       "platform": "Ber plattformen som kör Bragnan att svara på den här adressen också, med sitt certifikat.",
       "mail": "E-postadresser kan då sluta med den här domänen. Nästa skärm visar vad som ska läggas till för det.",
       "main": "Den här domänen blir adressen till den här Bragnan, den i dess länkar och e-post. Vad det ändrar visas först.",
-      "settled": "Lägger undan den här listan när tjänsterna och personerna har den nya adressen. Den kommer tillbaka av sig själv om något fortfarande använder den gamla."
+      "settled": "Lägger undan den här listan när tjänsterna och personerna har den nya adressen. Den kommer tillbaka av sig själv om något fortfarande använder den gamla.",
+      "pages": "Vem som helst här som får lägga en sida på webben kan sedan välja den här domänen för en. Den öppnar sidan i stället för att skicka besökare till huvuddomänen.",
+      "pagesStop": "Den här domänen skickar sina besökare till huvuddomänen igen."
     },
     "storage": {
       "test": "Skriver, läser och raderar en liten fil där, för att se att allt fungerar.",
@@ -17325,10 +17409,21 @@
       "add": "Lägger din kalender, en tabell, en anteckning, en app och mer på denna sida. Det den visar stannar på sin egen plats.",
       "upload": "Bilden hamnar i dina filer och sedan på den här sidan.",
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
-      "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
+      "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den.",
+      "share": "Visar den här sidan för personer du väljer, eller för vem som helst på webben. Inget ändras förrän du bekräftar.",
+      "invite": "Öppnar Personer, där du skapar ett delat utrymme och bjuder in någon till det.",
+      "put": "Alla som har adressen ser widgetarna som listas här. Du kan ta bort sidan från webben när som helst.",
+      "update": "Besökare ser sidan som den är nu, på samma adress.",
+      "keep": "Behåller de här valen. Adressen förblir densamma."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
-    "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll."
+    "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
+    "serverTerminal": {
+      "again": "Frågar servern igen om kommandot kördes där.",
+      "open": "Startar en session på servern, med allt som ägaren av Bragnan-mappen får göra där. Varje administratör på servern informeras.",
+      "close": "Avslutar sessionen. Ett kommando som fortfarande körs i den stoppas.",
+      "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs."
+    }
   },
   "asGoal": {
     "title": "Mål",
@@ -17367,6 +17462,19 @@
     "quote": "I svaret: ”{quote}”",
     "unavailable": "Detta svar kunde inte kontrolleras innan det gavs.",
     "about": "Det här är vad Bragnan förstod av din förfrågan. Den skriver ett utkast, jämför det med varje punkt och rättar det som inte stämmer. Sedan ser du ett svar som redan är kontrollerat. Du valde detta med ”Kontrollera innan du svarar”."
+  },
+  "acceptAll": {
+    "title": "Acceptera allt",
+    "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
+    "chip": "Allt accepterat",
+    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, raderar en post i ditt valv eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+    "remove": "Fråga mig igen",
+    "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
+    "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
+    "still": "Allt är accepterat i den här konversationen, men detta är en av de få saker Bragnan alltid frågar dig om.",
+    "conversation": "I hela den här konversationen",
+    "usual": "Varje ny konversation börjar med det, även i chattappar och via e-post. Meddelanderutan visar det, och du kan ta bort det för en konversation.",
+    "usualCare": "Bragnan kommer att skicka, ändra och radera saker utan att fråga dig först. Den kan ha fel, och det den läser kan vilseleda den."
   },
   "dislike": {
     "label": "Jag gillar inte detta svar",
@@ -17481,7 +17589,7 @@
       "last": "Sista korten"
     },
     "form": {
-      "edit": "Namn och färg",
+      "edit": "Namn och utseende",
       "name": "Namn",
       "icon": "Symbol",
       "iconUsual": "Den vanliga",
@@ -17608,6 +17716,14 @@
       "unknown": {
         "name": "Något nyare",
         "about": "Det visar Bragnan när din app är uppdaterad."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, minne och disk på servern, och vad som behöver ses över. För de som kör den här Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Skriv kommandon på servern. För de som kör den här Bragnan, med en kod varje gång."
       }
     },
     "tile": {
@@ -17666,7 +17782,8 @@
       "imageAbout": "De senaste visas. Sök för att hitta en annan.",
       "imageChoose": "Välj en bild",
       "imageNone": "Ingen bild matchar.",
-      "imageUpload": "Ladda upp en bild"
+      "imageUpload": "Ladda upp en bild",
+      "someRows": "{shown} av {total} rader."
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -17795,6 +17912,125 @@
       "doAbout": "Du ser den när du kommer till Bragnan. Startskärmen är bara ett tryck bort.",
       "undo": "Öppna startskärmen först",
       "undoAbout": "Den här sidan stannar här tillsammans med de andra."
+    },
+    "emptySeen": "Inget här ännu.",
+    "share": {
+      "open": "Dela",
+      "menu": "Dela…",
+      "title": "Dela ”{name}”",
+      "where": "Med vem",
+      "people": "Med personer",
+      "web": "På webben",
+      "webAbout": "Vem som helst som har adressen öppnar den här sidan, utan konto.",
+      "shared": "Delad",
+      "sharedAbout": "Personer eller utrymmen du valde ser också den här sidan.",
+      "intro": "De hittar den här sidan bredvid sina egna. En widget som ”Uppgifter” eller ”E-post” visar varje person vad som är deras, aldrig vad som är ditt. En tabell, en app eller en bild visas för dem som får öppna den.",
+      "with": "Person eller utrymme",
+      "withWho": "Välj vem",
+      "spaces": "Delade utrymmen",
+      "persons": "Personer",
+      "whole": "Alla i detta utrymme",
+      "right": "Vad de kan göra",
+      "rightOf": "Vad {name} kan göra",
+      "rights": {
+        "see": {
+          "name": "Se",
+          "about": "De tittar på sidan och använder dess widgetar."
+        },
+        "change": {
+          "name": "Ändra",
+          "about": "De lägger också till, flyttar och tar bort widgetar."
+        }
+      },
+      "needsWho": "Välj vem först.",
+      "alone": "Ingen att dela den med ännu",
+      "aloneBody": "En sida delas med personerna i dina delade utrymmen. Skapa ett utrymme och bjud in någon till det först.",
+      "invite": "Bjud in någon",
+      "stop": "Sluta dela med {name}",
+      "by": "Av {name}",
+      "seeing": "Delad av {name}. Du kan se den, inte ändra den.",
+      "changing": "Delad av {name}. Du kan ändra den.",
+      "leave": "Ta bort från min lista"
+    },
+    "public": {
+      "intro": "Sidan får en adress. Alla som har den öppnar sidan, utan konto. Du kan ta bort den när som helst, här eller i Min Bragnan, Enheter.",
+      "off": "En administratör har stängt av sidor på webben. Du kan bara ta bort den här.",
+      "seen": "Besökare ser",
+      "kept": "Stannar utanför",
+      "keptAbout": "Dessa visar vad som är ditt, eller agerar i ditt namn: de lämnar aldrig ditt konto.",
+      "nothing": "Ingen widget på den här sidan kan visas för besökare. Lägg till en anteckning, en tabell, en bild eller genvägar först.",
+      "follows": "Följ mina ändringar",
+      "followsHint": "Besökare ser varje ändring av sidan strax efter att du gör den. När det är avstängt ser de sidan som den är nu, tills du visar dem den nya.",
+      "listed": "Låt sökmotorer lista den",
+      "listedHint": "Den kan då visas i resultaten från Google och andra.",
+      "listedLocked": "En sida med lösenord kan inte listas.",
+      "ends": "Sista dagen på webben",
+      "endsHint": "Adressen öppnar ingenting efter den. Utan en dag stannar sidan tills du tar bort den.",
+      "until": "till {day}",
+      "outdatedBody": "Du har ändrat sidan sedan dess. Besökare ser fortfarande den från {day}.",
+      "update": "Visa den nya versionen",
+      "noWeather": "Vädret kan inte läsas just nu.",
+      "mine": "Mina sidor på webben",
+      "noEnd": "Utan sista dag",
+      "domain": "Adress",
+      "domainHint": "Med en egen domän öppnas sidan där utan något efter. En ändring av domän kan ta en minut.",
+      "ordinary": "På Bragnans domän",
+      "ordinaryHint": "En adress som slutar med sidans namn.",
+      "domainTaken": "En annan sida finns där.",
+      "domainLost": "Denna domän leder inte längre till Bragnan. Tills den gör det, ge folk denna adress.",
+      "domainNone": "För att ge en sida en egen domän reserverar en administratör en för sidor i Administration, Domäner.",
+      "domainOpen": "Öppna Domäner",
+      "behind": "Bilden bakom sidan"
+    },
+    "behind": {
+      "title": "Bild bakom sidan",
+      "about": "En av dina filer, eller en ny. Den som ser sidan ser bilden, men får inte filen.",
+      "ready": "Redo att använda",
+      "readyAbout": "Gratis foton som följer med Bragnan.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Hav",
+        "mountains": "Berg",
+        "forest": "Skog",
+        "ferns": "Ormbunkar",
+        "tulips": "Tulpaner",
+        "desert": "Öken",
+        "balloon": "Luftballong",
+        "stars": "Stjärnor",
+        "aurora": "Norrsken",
+        "city": "Stad på natten",
+        "lights": "Ljus",
+        "facade": "Färgstark vägg",
+        "wood": "Trä",
+        "coffee": "Kaffe"
+      },
+      "own": "En av dina egna",
+      "fit": "Hur den placeras",
+      "fits": {
+        "fill": "Fyller",
+        "whole": "Hela",
+        "repeat": "Upprepad"
+      },
+      "veil": "Hur mycket den tonas",
+      "veilAbout": "Ju mer den tonas, desto lugnare blir sidan.",
+      "veils": {
+        "light": "Lite",
+        "medium": "Medel",
+        "strong": "Mycket"
+      },
+      "blurred": "Suddig",
+      "off": "Ta bort bilden",
+      "gone": "Bilden till den här sidan visas inte längre, eftersom dess fil har raderats. Om filen fortfarande finns i papperskorgen kan du lägga tillbaka den eller välja en annan bild.",
+      "another": "Välj en annan bild"
+    },
+    "server": {
+      "notYours": "Endast de som kör den här Bragnan ser den.",
+      "good": "Allt som kontrollerades fungerar.",
+      "care": "{count, plural, one {# sak att titta på} other {# saker att titta på}}"
+    },
+    "terminal": {
+      "off": "Terminalen är avstängd i Administration, Funktioner.",
+      "notYours": "Endast de som kör den här Bragnan kan öppna en terminal."
     }
   },
   "signInProtection": {
@@ -17814,5 +18050,53 @@
     "openMembers": "Öppna medlemmar",
     "troubleKey": "{service} känner inte längre till den hemliga nyckeln. Bragnans egen kontroll ersätter den under tiden: ange en ny nyckel ovan.",
     "troubleSilent": "{service} svarar inte. Bragnans egen kontroll ersätter den tills den är tillbaka."
+  },
+  "serverTerminal": {
+    "title": "Serverns terminal",
+    "intro": "Kommandon som skrivs här körs på själva servern, utanför Bragnan. Assistenten kan inte öppna denna terminal, skriva i den eller läsa den.",
+    "off": "Terminalen är avstängd. En administratör slår på den i Funktioner.",
+    "no_manager": "Terminalen öppnas av hanteraren, som denna server inte har. För att lägga till den, kör detta kommando på servern:",
+    "silent": "Hanteraren svarar inte, eller kommer från en äldre version av Bragnan. Detta kommando, på servern, säger vad som körs:",
+    "rootless": "Denna servers containermotor körs utan administratörsrättigheter, så den har ingen åtkomst till själva servern. En terminal kan inte öppnas härifrån.",
+    "allow": {
+      "title": "Tillåt det en gång, på servern",
+      "why": "En terminal kan göra vad som helst på servern. Så Bragnan kan inte tillåta det av sig själv, även om någon tog över ett administratörskonto: det krävs ett kommando, skrivet på servern av någon som redan har åtkomst till den.",
+      "run": "Anslut till servern på det sätt du brukar göra, och kör detta kommando:",
+      "scan": "Det visar en QR-kod. Skanna den med en autentiseringsapp (Google Authenticator, Aegis, 1Password…). Appen ger sedan en ny kod var 30:e sekund.",
+      "again": "Jag körde det",
+      "notYet": "Servern har inte tillåtit det ännu."
+    },
+    "code": "Kod från din autentiseringsapp",
+    "codeAbout": "Raden för denna server i appen, inte den du loggar in på Bragnan med.",
+    "wrong": "Denna kod är inte rätt, eller har redan använts. Vänta på nästa.",
+    "wait": "För många felaktiga koder. Du kan försöka igen om {minutes, plural, one {# minut} other {# minuter}}.",
+    "waitLater": "För många felaktiga koder. Försök igen senare.",
+    "tooMany": "{$terminalsAtOnce} terminaler är redan öppna på denna server. Stäng en först.",
+    "open": "Öppna en terminal",
+    "rules": "Den stängs av sig själv efter {$terminalIdleMinutes} minuter utan att du skriver, {$terminalUnseenSeconds} sekunder efter att du lämnar denna skärm, och efter högst {$terminalLongestHours} timmar. Alla administratörer på servern får veta att den öppnades, och granskningsloggen sparar när och av vem, aldrig vad som skrevs.",
+    "screen": "Serverns terminal",
+    "close": "Stäng",
+    "larger": "Större",
+    "smaller": "Mindre",
+    "notSent": "Det du just skrev nådde inte servern. Titta på skärmen innan du skriver det igen.",
+    "keys": {
+      "label": "Tangenter som en telefon inte har",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Upp",
+      "down": "Ner",
+      "left": "Vänster",
+      "right": "Höger"
+    },
+    "ended": {
+      "left": "Sessionen på servern är över.",
+      "closed": "Terminalen stängdes.",
+      "idle": "Terminalen stängdes av sig själv: inget skrevs in på {$terminalIdleMinutes} minuter.",
+      "unseen": "Terminalen stängdes av sig själv: ingen tittade på den längre.",
+      "too_long": "Terminalen stängdes av sig själv: den var öppen i {$terminalLongestHours} timmar.",
+      "stopped": "Hanteraren för denna server stoppades eller uppdaterades och stängde terminalen."
+    },
+    "again": "Öppna en annan terminal"
   }
 }

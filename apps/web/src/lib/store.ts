@@ -38,6 +38,8 @@ export interface ShownRequest {
   fresh?: boolean;
   /** Its conversation is private (ADR-0118): what follows is too. */
   private?: Private | null;
+  /** What is done in its conversation was accepted beforehand when it was sent (ADR-0283). */
+  acceptAll?: boolean;
   /** The request whose message it asks again in other words (ADR-0199): it comes in its place. */
   edits?: string;
 }

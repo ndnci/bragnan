@@ -16,7 +16,7 @@ While it is on, the request:
 - tells you how it is going now and then, in the app and in the [chat app](chat-apps.md) the request came from;
 - aims for a whole answer in about fifteen minutes, and goes beyond only for what would change it;
 - gives each helper eight minutes at most: it then gives what it has, so that one slow part does not hold up the others;
-- takes notes of its older work when it grows long, so that the model keeps what it found and your
+- takes short notes of its older work when it grows long, so that the model keeps what it found and your
   instructions stay word for word.
 
 To find and read its sources, the assistant searches the web and scientific papers, and reads pages, PDF
@@ -101,5 +101,7 @@ opens it, for those who may change it):
 | Helpers at once | 3 | 4 |
 | Minutes of work | none | 120 |
 
-and whether the assistant may turn deep research on by itself (on by default). See
+and whether the assistant may turn deep research on by itself (on by default). A deep research never has less than an ordinary request: when
+you raise a limit of the ordinary ones above its own, it has it too. Each step sends the whole work to the model again: what
+the provider still had of the step before counts for a tenth. See
 [Settings](../operations/settings.md).

@@ -6,6 +6,7 @@ import { IconPlus, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
 import { MOST_LINKS, siteAddress, type TileConfig, type TileLink } from "@bragnan/client/pages";
 import { fileContentUrl, fileKeys, uploadFile, useFile, useFiles, useWeatherPlaces } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
@@ -145,17 +146,20 @@ export function LinkFields({
   );
 }
 
-/** A picture of the files, or one brought now. */
+/** A picture of the files, or one brought now. `behind`: for the back of a page, which shows it in small itself. */
 export function ImageField({
   id,
+  behind,
   error,
   onChange,
 }: {
   id?: string;
+  behind?: boolean;
   error?: string;
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.tile");
+  const tb = useTranslations("pages.behind");
   const tips = useTranslations("tips.pages");
   const tc = useTranslations();
   const qc = useQueryClient();
@@ -170,14 +174,16 @@ export function ImageField({
       onChange({ file_id: file.id });
     },
   });
-  const pictures = (found.data?.files ?? []).filter((f) => f.mime.startsWith("image/"));
+  const pictures = (found.data?.files ?? []).filter((f) =>
+    behind ? PICTURE_TYPES.includes(f.mime) : f.mime.startsWith("image/"),
+  );
   const all = chosen && !pictures.some((f) => f.id === chosen.id) ? [chosen, ...pictures] : pictures;
   return (
     <div className="flex flex-col gap-2">
       <Select
-        data-autofocus
-        label={t("image")}
-        description={t("imageAbout")}
+        data-autofocus={behind ? undefined : true}
+        label={behind ? tb("own") : t("image")}
+        description={behind ? tb("about") : t("imageAbout")}
         placeholder={t("imageChoose")}
         nothingFoundMessage={t("imageNone")}
         allowDeselect={false}
@@ -189,7 +195,10 @@ export function ImageField({
         data={all.map((f) => ({ value: f.id, label: f.name }))}
         onChange={(file_id) => onChange(file_id ? { file_id } : {})}
       />
-      <FileButton accept="image/*" onChange={(file) => file && send.mutate(file)}>
+      <FileButton
+        accept={behind ? PICTURE_TYPES.join(",") : "image/*"}
+        onChange={(file) => file && send.mutate(file)}
+      >
         {(props) => (
           <Explained info={tips("upload")}>
             <Button
@@ -205,7 +214,7 @@ export function ImageField({
           </Explained>
         )}
       </FileButton>
-      {id && (
+      {id && !behind && (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
         <img
           src={fileContentUrl(id)}

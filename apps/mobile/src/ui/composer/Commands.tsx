@@ -12,7 +12,16 @@ import { Icon, type IconName } from "../icons";
 import { Note } from "../kit";
 import { mix, useTheme } from "../theme";
 import type { OtherWay } from "./Composer";
-import { useFeature, useMay, useModels, useUrgentRule, useUsual, type Change, type Message } from "./message";
+import {
+  useFeature,
+  useMay,
+  useModels,
+  useUrgentRule,
+  useUsual,
+  type Accepts,
+  type Change,
+  type Message,
+} from "./message";
 import type { Pane } from "./More";
 import { Text } from "@/ui/Text";
 
@@ -28,6 +37,7 @@ export interface Command extends Named {
 export function useCommands({
   message,
   onChange,
+  accepts,
   apart,
   working,
   onAlone,
@@ -37,6 +47,7 @@ export function useCommands({
 }: {
   message: Message;
   onChange: Change;
+  accepts: Accepts;
   /** There is a conversation to leave. */
   apart: boolean;
   working: boolean;
@@ -53,6 +64,7 @@ export function useCommands({
   const tu = useTranslations("shared.urgent");
   const tv = useTranslations("shared.selfCheck");
   const tg = useTranslations("shared.asGoal");
+  const ta = useTranslations("shared.acceptAll");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
   const goals = useFeature("goals");
@@ -121,6 +133,20 @@ export function useCommands({
       off: urgent === "off" ? tu("hint.off") : null,
       run: set({ urgent: true }),
     },
+    accept: accepts.offered && {
+      title: ta("title"),
+      about: ta("hint"),
+      icon: "acceptAll",
+      off: accepts.shared ? ta("shared") : null,
+      run: () => accepts.set(true),
+    },
+    "accept off": accepts.offered &&
+      accepts.on && {
+        title: ta("remove"),
+        about: ta("offAbout"),
+        icon: "shield",
+        run: () => accepts.set(false),
+      },
     plain: !sameUsual(usual, NO_OPTIONS) && {
       title: t("plain.name"),
       about: t("plain.about"),

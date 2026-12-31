@@ -30,6 +30,7 @@ fn fixed(feature: &Value) -> String {
         ),
         "no_sandbox" => "needs the code sandbox, which this server does not have".into(),
         "not_offered" => "the code sandbox of this server does not offer it".into(),
+        "no_manager" => "needs the manager, which this install does not have".into(),
         "server" => "decided by whoever runs this server".into(),
         "role" => "your role does not cover it".into(),
         "in_use" => format!(

@@ -1,22 +1,31 @@
 //! The manager's HTTP API, for Bragnan's API only: `GET /healthz`, and behind a bearer token
-//! `GET /v1/status`, `GET /v1/use`, `POST /v1/jobs` and `GET /v1/jobs/log`.
+//! `GET /v1/status`, `GET /v1/use`, `POST /v1/jobs`, `GET /v1/jobs/log` and the terminals (`/v1/terminal`, ADR-0263).
 
+use std::convert::Infallible;
 use std::sync::Arc;
+use std::time::Duration;
 
 use axum::{
     Json, Router,
-    extract::{DefaultBodyLimit, Request, State},
-    http::{StatusCode, header},
+    extract::{DefaultBodyLimit, Path, Query, Request, State},
+    http::{HeaderMap, StatusCode, header},
     middleware::Next,
-    response::{IntoResponse, Response},
+    response::{
+        IntoResponse, Response,
+        sse::{Event, KeepAlive, Sse},
+    },
     routing::{get, post},
 };
+use base64::{Engine as _, engine::general_purpose::STANDARD};
+use serde::Deserialize;
 use serde_json::json;
 use tokio::sync::Mutex;
+use uuid::Uuid;
 use zeroize::Zeroizing;
 
 use crate::install::{self, Install};
 use crate::job::{self, StartError};
+use crate::terminal::{self, End, Part, Terminal, Terminals, Why};
 use crate::usage::Usage;
 use crate::{Order, Status, Use};
 
@@ -30,6 +39,7 @@ pub struct Manager {
     pub starting: Mutex<()>,
     pub usage: Usage,
     pub reading_disk: Mutex<()>,
+    pub terminals: Arc<Terminals>,
 }
 
 pub fn router(m: Arc<Manager>) -> Router {
@@ -39,6 +49,13 @@ pub fn router(m: Arc<Manager>) -> Router {
         .route("/v1/disk", get(held))
         .route("/v1/jobs", post(start))
         .route("/v1/jobs/log", get(log))
+        .route("/v1/terminal", get(about_terminals).post(open_terminal))
+        .route("/v1/terminal/{id}", get(show).delete(close))
+        .route(
+            "/v1/terminal/{id}/typed",
+            post(typed).layer(DefaultBodyLimit::max(terminal::MOST_TYPED)),
+        )
+        .route("/v1/terminal/{id}/size", post(resize))
         .layer(axum::middleware::from_fn_with_state(m.clone(), with_token))
         .route("/healthz", get(|| async { StatusCode::OK }))
         .layer(DefaultBodyLimit::max(4096))
@@ -84,6 +101,7 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         backups: m.install.backups(),
         can_reboot: !install::rootless().await,
         memory: m.install.memory(memory_bytes),
+        engine: Some(m.install.engine()),
         job: job::current(&m.install).await,
     })
 }
@@ -142,5 +160,115 @@ async fn log(State(m): State<Arc<Manager>>) -> Response {
             String::from_utf8_lossy(tail).into_owned().into_response()
         }
         Err(_) => String::new().into_response(),
+    }
+}
+
+/// Which session asks: a terminal belongs to the one that opened it.
+pub const OWNER: &str = "x-bragnan-session";
+
+async fn about_terminals(State(m): State<Arc<Manager>>) -> Json<terminal::About> {
+    Json(m.terminals.about().await)
+}
+
+async fn open_terminal(State(m): State<Arc<Manager>>, Json(asked): Json<terminal::Open>) -> Response {
+    match m.terminals.open(asked).await {
+        Ok(opened) => (StatusCode::CREATED, Json(opened)).into_response(),
+        Err(why) => {
+            let status = match why {
+                Why::Failed => StatusCode::INTERNAL_SERVER_ERROR,
+                _ => StatusCode::CONFLICT,
+            };
+            (status, Json(json!({ "why": why }))).into_response()
+        }
+    }
+}
+
+fn mine(m: &Manager, id: Uuid, headers: &HeaderMap) -> Result<Arc<Terminal>, Response> {
+    headers
+        .get(OWNER)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|owner| m.terminals.get(id, owner))
+        .ok_or_else(|| problem(StatusCode::NOT_FOUND, "no such terminal"))
+}
+
+#[derive(Deserialize)]
+struct After {
+    #[serde(default)]
+    after: u64,
+}
+
+/// What it shows, as it comes: the id of each event is its place, to go on from there after a lost connection.
+async fn show(
+    State(m): State<Arc<Manager>>,
+    Path(id): Path<Uuid>,
+    Query(from): Query<After>,
+    headers: HeaderMap,
+) -> Response {
+    let mut viewer = match mine(&m, id, &headers) {
+        Ok(t) => t.view(from.after),
+        Err(no) => return no,
+    };
+    let stream = async_stream::stream! {
+        while let Some(part) = viewer.read().await {
+            yield Ok::<Event, Infallible>(match part {
+                Part::Text(place, text) => Event::default().id(place.to_string()).event("text").data(STANDARD.encode(text)),
+                Part::End(why) => {
+                    let why = serde_json::to_value(why).unwrap_or_default();
+                    Event::default().event("end").data(why.as_str().unwrap_or_default())
+                }
+            });
+        }
+    };
+    // Also how the manager learns that nobody is there any more: what is sent to a closed connection fails.
+    Sse::new(stream)
+        .keep_alive(KeepAlive::new().interval(Duration::from_secs(10)))
+        .into_response()
+}
+
+async fn typed(
+    State(m): State<Arc<Manager>>,
+    Path(id): Path<Uuid>,
+    headers: HeaderMap,
+    body: axum::body::Bytes,
+) -> Response {
+    let terminal = match mine(&m, id, &headers) {
+        Ok(t) => t,
+        Err(no) => return no,
+    };
+    match terminal.write(&body).await {
+        Ok(()) => StatusCode::NO_CONTENT.into_response(),
+        Err(e) => problem(StatusCode::CONFLICT, &e),
+    }
+}
+
+#[derive(Deserialize)]
+struct Resize {
+    cols: u16,
+    rows: u16,
+}
+
+async fn resize(
+    State(m): State<Arc<Manager>>,
+    Path(id): Path<Uuid>,
+    headers: HeaderMap,
+    Json(to): Json<Resize>,
+) -> Response {
+    let terminal = match mine(&m, id, &headers) {
+        Ok(t) => t,
+        Err(no) => return no,
+    };
+    match terminal.resize(to.cols, to.rows).await {
+        Ok(()) => StatusCode::NO_CONTENT.into_response(),
+        Err(e) => problem(StatusCode::CONFLICT, &e),
+    }
+}
+
+async fn close(State(m): State<Arc<Manager>>, Path(id): Path<Uuid>, headers: HeaderMap) -> Response {
+    match mine(&m, id, &headers) {
+        Ok(t) => {
+            t.close(End::Closed);
+            StatusCode::NO_CONTENT.into_response()
+        }
+        Err(no) => no,
     }
 }

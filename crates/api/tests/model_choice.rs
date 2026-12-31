@@ -647,3 +647,44 @@ async fn a_request_is_given_what_its_person_usually_gives_when_it_asks_for_it() 
     let (_, v) = bob.ask(json!({ "usual": true, "thinking": "quick" })).await;
     assert_eq!(given(&v), json!(["quick", 500_000, 30]));
 }
+
+#[tokio::test]
+async fn a_conversation_is_accepted_beforehand_by_its_person_until_they_take_it_back() {
+    let (db, ada, bob, _, _) = instance().await;
+    let (_, v) = bob.ask(json!({ "accept_all": true })).await;
+    assert_eq!(v["run"]["accept_all"], true, "{v}");
+    let conversation = v["run"]["conversation_id"].clone();
+    let uri = format!("/runs/{}/accept-all", v["run"]["id"].as_str().unwrap());
+    settle(&db).await;
+
+    // What follows keeps it; another conversation does not have it.
+    let (_, v) = bob.ask(json!({ "conversation_id": conversation })).await;
+    assert_eq!(v["run"]["accept_all"], true, "{v}");
+    settle(&db).await;
+    let (_, v) = bob.ask(json!({ "new_topic": true })).await;
+    assert_eq!(v["run"]["accept_all"], false, "{v}");
+    settle(&db).await;
+
+    let (s, _) = ada.send("PUT", &uri, json!({ "accept_all": false })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, v) = bob.send("PUT", &uri, json!({ "accept_all": false })).await;
+    assert_eq!((s, &v["accept_all"]), (StatusCode::OK, &json!(false)), "{v}");
+    let (_, v) = bob.ask(json!({ "conversation_id": conversation })).await;
+    assert_eq!(v["run"]["accept_all"], false, "{v}");
+}
+
+#[tokio::test]
+async fn an_administrator_can_turn_off_accepting_everything() {
+    let (_, _, bob, _, _) = instance_with(&[("BRAGNAN_FEATURE_ACCEPT_ALL", "off")]).await;
+    let refused = (StatusCode::UNPROCESSABLE_ENTITY, ("accept_all", "feature_off"));
+    let (s, v) = bob.ask(json!({ "accept_all": true })).await;
+    assert_eq!((s, field(&v)), refused);
+    // Taking it back is never refused.
+    let (s, v) = bob.ask(json!({ "accept_all": false })).await;
+    assert_eq!(s, StatusCode::CREATED);
+    let uri = format!("/runs/{}/accept-all", v["run"]["id"].as_str().unwrap());
+    let (s, v) = bob.send("PUT", &uri, json!({ "accept_all": true })).await;
+    assert_eq!((s, field(&v)), refused);
+    let (s, _) = bob.send("PUT", &uri, json!({ "accept_all": false })).await;
+    assert_eq!(s, StatusCode::OK);
+}

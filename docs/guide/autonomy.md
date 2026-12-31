@@ -41,6 +41,11 @@ An administrator can take each one off the list. The screen says what it risks, 
 Two things ask in every mode: turning on a feature that is off, and changing a setting of the instance. A
 [program written for an automation](inbox-subjects.md) also waits for its owner's approval.
 
+## Stop the questions in one conversation
+
+Wherever Bragnan asks, each person can turn **[Accept everything](accept-everything.md)** on for a conversation: it then stops asking, but for a few
+things such as paying. An administrator can turn this off in **Administration → Features**.
+
 ## Answering in your own words
 
 When Bragnan waits for you, you can also **write what you want instead** in the message field, or dictate it: "not this one, the cheaper one". What waits is
