@@ -214,7 +214,7 @@ test("a page holds the explorer of the files, and a shortcut to one of them @rec
   const options = page.getByRole("dialog", { name: "Files and folders" });
   await options.getByRole("combobox", { name: "Folder" }).click();
   await page.getByRole("option", { name: "Trip to Lisbon" }).click();
-  await options.getByText("Come back to the last folder").click();
+  await options.getByRole("switch", { name: /^Come back to the last folder/ }).click();
   await options.getByRole("button", { name: "Add a widget" }).click();
   const explorer = page.getByTestId("page-tile").first();
   await expect(explorer.getByRole("option", { name: "Packing list.md" })).toBeVisible();
