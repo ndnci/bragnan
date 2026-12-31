@@ -83,7 +83,7 @@ function ToAllow({ command }: { command: string }) {
     <div className="flex flex-col gap-3 text-sm">
       <h4 className="m-0 text-sm font-semibold">{t("allow.title")}</h4>
       <p className="m-0">{t("allow.why")}</p>
-      <ol className="m-0 flex flex-col gap-3 ps-5">
+      <ol className="m-0 list-decimal space-y-3 ps-5">
         <li>
           <p className="m-0 mb-1.5">{t("allow.run")}</p>
           <Command>{command}</Command>

@@ -4313,6 +4313,8 @@ export function useOpenServerTerminal() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: Schemas["OpenServerTerminal"]) => unwrap(api.POST("/api/v1/admin/terminal", { body })),
+    // Said under the code, in the words of this screen.
+    meta: { quiet: true },
     // Too many wrong codes, or forbidden meanwhile: the screen says so.
     onError: () => qc.invalidateQueries({ queryKey: ["server", "terminal"] }),
   });

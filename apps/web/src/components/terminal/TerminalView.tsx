@@ -91,6 +91,8 @@ export function TerminalView({
       scrollback: 5_000,
       screenReaderMode: true,
       theme: COLOURS,
+      // Dark blue and dark red are read on a dark screen too.
+      minimumContrastRatio: 4.5,
       // A program could write a link that says one address and leads to another.
       linkHandler: { activate: () => {} },
     });
@@ -222,7 +224,7 @@ export function TerminalView({
         dir="ltr"
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className={`overflow-hidden rounded-xl border border-line p-2 ${full ? "min-h-0 flex-1" : "h-[min(60dvh,520px)]"}`}
+        className={`overflow-hidden rounded-xl border border-line p-2 ${full ? "min-h-0 flex-1" : "h-[clamp(240px,calc(100dvh-420px),520px)]"}`}
         style={{ background: COLOURS.background }}
       />
       {phone && (

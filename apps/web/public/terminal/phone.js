@@ -10,6 +10,8 @@
     cursorBlink: true,
     scrollback: 5000,
     screenReaderMode: true,
+    // Dark blue and dark red are read on a dark screen too.
+    minimumContrastRatio: 4.5,
     theme: {
       background: "#10141b",
       foreground: "#e6e9ef",
