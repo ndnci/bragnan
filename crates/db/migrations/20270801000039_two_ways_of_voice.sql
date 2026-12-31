@@ -20,7 +20,7 @@ LANGUAGE sql IMMUTABLE SET search_path = public AS $$
                         'zulip', 'matrix', 'teams', 'google_chat', 'messenger', 'line', 'viber',
                         'sms', 'signal', 'irc', 'xmpp', 'nextcloud_talk', 'zalo', 'feishu', 'wecom',
                         'dingtalk', 'ntfy', 'gotify', 'pushover', 'webhooks', 'together',
-                        'tuning_localai', 'traces') THEN 'connections'
+                        'tuning_localai', 'traces', 'places') THEN 'connections'
         WHEN p_unit IN ('model_retries', 'model_failover', 'learning', 'request_limits', 'research',
                         'topics', 'private_hours', 'private_listed', 'wake_phrase', 'thinking',
                         'go_on_alone', 'compaction', 'memory_by_itself', 'dictation') THEN 'models'
