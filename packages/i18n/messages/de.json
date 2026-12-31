@@ -3813,6 +3813,7 @@
     "thinking": "Denken",
     "research": "Tiefenrecherche",
     "check": "Vor der Antwort prüfen",
+    "accept": "Alles akzeptieren",
     "limits": "Budget und Zeit",
     "noLimits": "Keine eigenen: Es gelten die der Instanz.",
     "change": "Ändern",
@@ -3823,6 +3824,7 @@
     "keep": "Für die nächsten behalten",
     "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
     "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+    "keepAcceptHint": "Jede neue Unterhaltung beginnt damit, dass alles akzeptiert ist: Bragnan handelt, ohne dich zuerst zu fragen, bis du das änderst.",
     "keepNone": "Ohne Option beginnen",
     "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
     "kept": "Für die nächsten Anfragen behalten"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Hat aus einem anderen Assistenten importiert",
       "agent_import_archive_deleted": "Archiv eines Imports gelöscht",
       "agent_import_undo": "Hat weggenommen, was ein Import gebracht hat",
+      "agent_accept_all": "Geändert, ob in einer Unterhaltung alles akzeptiert ist",
       "backups_make": "Hat ein Backup der eigenen Daten angefordert",
       "backups_delete": "Hat ein Backup der eigenen Daten gelöscht",
       "backups_restore": "Ist zu einem Backup der eigenen Daten zurückgegangen",
@@ -15291,6 +15294,12 @@
         "value_on": "Ein: Administratoren des Servers dürfen eines öffnen",
         "value_off": "Aus: Niemand kann eines öffnen"
       },
+      "feature_accept_all": {
+        "name": "Alles akzeptieren",
+        "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+        "value_on": "Ein: Jede Person kann es in einer Unterhaltung einschalten",
+        "value_off": "Aus: Der Assistent fragt in jeder Unterhaltung, wie in der Autonomie gewählt"
+      },
       "server_terminal_code": {
         "name": "Wie lange ein Code gültig ist",
         "about": "Nach dem Code deiner Authenticator-App fragen die Terminals, die du im selben Browser oder auf demselben Telefon öffnest, während dieser Zeit nicht nach einem weiteren. Ein Code wird früher erneut abgefragt, wenn ein Terminal geschlossen wurde, weil niemand etwas eingegeben hat, und nachdem du dich abgemeldet hast.",
@@ -17457,6 +17466,19 @@
     "quote": "In der Antwort: „{quote}“",
     "unavailable": "Diese Antwort konnte nicht geprüft werden, bevor sie gegeben wurde.",
     "about": "Das hat Bragnan von deiner Anfrage verstanden. Es schreibt einen Entwurf, vergleicht ihn mit jedem Punkt und korrigiert, was nicht passt. Du siehst dann eine Antwort, die bereits geprüft wurde. Du hast dies mit „Vor dem Antworten prüfen“ ausgewählt."
+  },
+  "acceptAll": {
+    "title": "Alles akzeptieren",
+    "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
+    "chip": "Alles akzeptiert",
+    "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag deines Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+    "remove": "Wieder fragen",
+    "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
+    "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",
+    "still": "In dieser Unterhaltung ist alles akzeptiert, aber das ist eines der wenigen Dinge, die Bragnan dich immer fragt.",
+    "conversation": "In dieser ganzen Unterhaltung",
+    "usual": "Jede neue Unterhaltung beginnt damit, auch in Chat-Apps und per E-Mail. Das Nachrichtenfeld zeigt es an, und du kannst es für eine Unterhaltung entfernen.",
+    "usualCare": "Bragnan wird Dinge senden, ändern und löschen, ohne dich zuerst zu fragen. Er kann sich irren, und was er liest, kann ihn in die Irre führen."
   },
   "dislike": {
     "label": "Diese Antwort gefällt mir nicht",

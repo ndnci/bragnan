@@ -23,11 +23,13 @@ export function UsualSettings() {
   const tc = useTranslations("composer");
   const tk = useTranslations("thinking");
   const tv = useTranslations("selfCheck");
+  const ta = useTranslations("acceptAll");
   const format = useFormatter();
   const currency = useCurrency();
   const choice = useModelChoice(null).data;
   const mayResearch = useCan("deep_research");
   const checks = useOffered("self_check");
+  const mayAccept = useOffered("accept_all");
   const [usual, keep] = useUsual();
   const [editing, setEditing] = useState(false);
   const set = (change: Partial<RequestOptions>) => keep(asUsual({ ...usual, ...change }));
@@ -72,6 +74,15 @@ export function UsualSettings() {
             onChange={(e) => set({ check: e.currentTarget.checked })}
           />
         )}
+        {mayAccept && (
+          <Switch
+            label={t("accept")}
+            description={ta("usual")}
+            checked={usual.acceptAll}
+            onChange={(e) => set({ acceptAll: e.currentTarget.checked })}
+          />
+        )}
+        {mayAccept && usual.acceptAll && <Notice tone="warn">{ta("usualCare")}</Notice>}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="flex min-w-0 flex-col text-sm">
             <span>{t("limits")}</span>

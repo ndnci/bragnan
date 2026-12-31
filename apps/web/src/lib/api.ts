@@ -357,6 +357,8 @@ export function useStartRun() {
       urgent?: boolean;
       /** It checks its answer before it gives it (ADR-0237). */
       check?: boolean;
+      /** What is done in its conversation is accepted beforehand, or not any more (ADR-0283). */
+      accept_all?: boolean;
       /** It is a goal: other turns follow by themselves until it is reached (ADR-0193). */
       goal?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
@@ -488,6 +490,23 @@ export function useSetUrgent() {
     mutationFn: ({ id, urgent }: { id: string; urgent: boolean }) =>
       unwrap(api.PUT("/api/v1/runs/{id}/urgent", { params: { path: { id } }, body: { urgent } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
+/** Accepts beforehand what is done in the conversation of a request, or not any more (ADR-0283). What waited there may go on. */
+export function useSetAcceptAll() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, accept_all }: { id: string; accept_all: boolean }) =>
+      unwrap(api.PUT("/api/v1/runs/{id}/accept-all", { params: { path: { id } }, body: { accept_all } })),
+    onSuccess: (run) => {
+      const { queryKey } = requestQuery(run.id);
+      qc.setQueryData<typeof run>(queryKey, (was) => was && { ...was, accept_all: run.accept_all });
+      return Promise.all([
+        qc.invalidateQueries({ queryKey: ["runs"] }),
+        qc.invalidateQueries({ queryKey: inboxKeys.all }),
+      ]);
+    },
   });
 }
 

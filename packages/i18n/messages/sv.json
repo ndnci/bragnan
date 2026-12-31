@@ -3813,6 +3813,7 @@
     "thinking": "Tänkande",
     "research": "Djupgående forskning",
     "check": "Kontrollera innan du svarar",
+    "accept": "Acceptera allt",
     "limits": "Budget och tid",
     "noLimits": "Inga egna: instansens gäller.",
     "change": "Ändra",
@@ -3823,6 +3824,7 @@
     "keep": "Behåll för de nästa",
     "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
     "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+    "keepAcceptHint": "Varje ny konversation börjar med att allt är accepterat: Bragnan agerar utan att fråga dig först, tills du ändrar det.",
     "keepNone": "Börja utan alternativ",
     "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
     "kept": "Behålls för de nästa förfrågningarna"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Importerade från en annan assistent",
       "agent_import_archive_deleted": "Raderade arkivet för en import",
       "agent_import_undo": "Tog bort det en import hade fört med sig",
+      "agent_accept_all": "Ändrade om allt är accepterat i en konversation",
       "backups_make": "Begärde en säkerhetskopia av sina egna data",
       "backups_delete": "Tog bort en säkerhetskopia av sina egna data",
       "backups_restore": "Gick tillbaka till en säkerhetskopia av sina egna data",
@@ -15291,6 +15294,12 @@
         "value_on": "På: administratörer på servern får öppna en",
         "value_off": "Av: ingen kan öppna en"
       },
+      "feature_accept_all": {
+        "name": "Acceptera allt",
+        "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+        "value_on": "På: varje person kan slå på det i en konversation",
+        "value_off": "Av: assistenten frågar i varje konversation, enligt valet i Autonomi"
+      },
       "server_terminal_code": {
         "name": "Hur länge en kod är giltig",
         "about": "Efter koden från din autentiseringsapp ber terminalerna du öppnar från samma webbläsare eller samma telefon inte om en ny kod under denna tid. Du får ange en ny kod tidigare om en terminal stängdes eftersom ingen skrev i den, och efter att du loggat ut.",
@@ -17457,6 +17466,19 @@
     "quote": "I svaret: ”{quote}”",
     "unavailable": "Detta svar kunde inte kontrolleras innan det gavs.",
     "about": "Det här är vad Bragnan förstod av din förfrågan. Den skriver ett utkast, jämför det med varje punkt och rättar det som inte stämmer. Sedan ser du ett svar som redan är kontrollerat. Du valde detta med ”Kontrollera innan du svarar”."
+  },
+  "acceptAll": {
+    "title": "Acceptera allt",
+    "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
+    "chip": "Allt accepterat",
+    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, raderar en post i ditt valv eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+    "remove": "Fråga mig igen",
+    "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
+    "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
+    "still": "Allt är accepterat i den här konversationen, men detta är en av de få saker Bragnan alltid frågar dig om.",
+    "conversation": "I hela den här konversationen",
+    "usual": "Varje ny konversation börjar med det, även i chattappar och via e-post. Meddelanderutan visar det, och du kan ta bort det för en konversation.",
+    "usualCare": "Bragnan kommer att skicka, ändra och radera saker utan att fråga dig först. Den kan ha fel, och det den läser kan vilseleda den."
   },
   "dislike": {
     "label": "Jag gillar inte detta svar",

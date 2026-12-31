@@ -37,6 +37,11 @@
       "where": ["web", "phone", "terminal"]
     },
     {
+      "name": "accept",
+      "with": ["off"],
+      "where": ["web", "phone", "terminal"]
+    },
+    {
       "name": "plain",
       "where": ["web", "phone", "terminal"]
     },

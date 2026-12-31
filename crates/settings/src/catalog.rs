@@ -1036,6 +1036,10 @@ pub const UNITS: &[Unit] = &[
         "feature_self_check",
         &[switch("BRAGNAN_FEATURE_SELF_CHECK", "on")],
     ),
+    feature(
+        "feature_accept_all",
+        &[switch("BRAGNAN_FEATURE_ACCEPT_ALL", "on")],
+    ),
     feature("feature_advice", &[switch("BRAGNAN_FEATURE_ADVICE", "on")]),
     feature(
         "feature_compare_models",

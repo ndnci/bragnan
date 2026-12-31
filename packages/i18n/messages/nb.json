@@ -3813,6 +3813,7 @@
     "thinking": "Tenking",
     "research": "Dyp research",
     "check": "Sjekk før du svarer",
+    "accept": "Godta alt",
     "limits": "Budsjett og tid",
     "noLimits": "Ingen egne: instansens gjelder.",
     "change": "Endre",
@@ -3823,6 +3824,7 @@
     "keep": "Behold for de neste",
     "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
     "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+    "keepAcceptHint": "Hver nye samtale starter med at alt er godtatt: Bragnan handler uten å spørre deg først, helt til du endrer det.",
     "keepNone": "Start uten noe valg",
     "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
     "kept": "Beholdt for de neste forespørslene"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Importerte fra en annen assistent",
       "agent_import_archive_deleted": "Slettet arkivet til en import",
       "agent_import_undo": "Tok bort det en import hadde brakt",
+      "agent_accept_all": "Endret om alt er godtatt i en samtale",
       "backups_make": "Ba om en sikkerhetskopi av egne data",
       "backups_delete": "Slettet en sikkerhetskopi av egne data",
       "backups_restore": "Gikk tilbake til en sikkerhetskopi av egne data",
@@ -15291,6 +15294,12 @@
         "value_on": "På: administratorer av serveren kan åpne én",
         "value_off": "Av: ingen kan åpne én"
       },
+      "feature_accept_all": {
+        "name": "Godta alt",
+        "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
+        "value_on": "På: hver person kan slå det på i en samtale",
+        "value_off": "Av: assistenten spør i hver samtale, slik det er valgt i Autonomi"
+      },
       "server_terminal_code": {
         "name": "Hvor lenge en kode er gyldig",
         "about": "Etter at du har skrevet inn koden fra autentiseringsappen din, ber ikke terminalene du åpner fra samme nettleser eller samme telefon, om en ny kode i løpet av denne tiden. Du blir bedt om en ny kode tidligere hvis en terminal lukkes fordi ingen skrev i den, og etter at du logger ut.",
@@ -17457,6 +17466,19 @@
     "quote": "I svaret: «{quote}»",
     "unavailable": "Dette svaret kunne ikke kontrolleres før det ble gitt.",
     "about": "Dette er hva Bragnan forsto av forespørselen din. Den skriver et utkast, sammenligner det med hvert punkt og retter det som ikke passer. Deretter ser du ett svar som allerede er sjekket. Du valgte dette med «Sjekk før svar»."
+  },
+  "acceptAll": {
+    "title": "Godta alt",
+    "hint": "I denne samtalen slutter Bragnan å spørre før den handler, og det som venter på deg, går videre med en gang.",
+    "chip": "Alt godtatt",
+    "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet ditt eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
+    "remove": "Spør meg igjen",
+    "offAbout": "Fra neste handling av spør Bragnan deg før den handler i denne samtalen.",
+    "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",
+    "still": "Alt er godtatt i denne samtalen, men dette er en av de få tingene Bragnan alltid spør deg om.",
+    "conversation": "I hele denne samtalen",
+    "usual": "Hver nye samtale starter med det, også i chatteapper og på e-post. Meldingsboksen viser det, og du kan fjerne det for én samtale.",
+    "usualCare": "Bragnan vil sende, endre og slette ting uten å spørre deg først. Den kan ta feil, og det den leser, kan villede den."
   },
   "dislike": {
     "label": "Jeg liker ikke dette svaret",

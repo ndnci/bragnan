@@ -3813,6 +3813,7 @@
     "thinking": "Ajattelu",
     "research": "Syvä tutkimus",
     "check": "Tarkista ennen vastaamista",
+    "accept": "Hyväksy kaikki",
     "limits": "Budjetti ja aika",
     "noLimits": "Ei omia rajoja: instanssin rajat ovat voimassa.",
     "change": "Muuta",
@@ -3823,6 +3824,7 @@
     "keep": "Säilytä seuraaville",
     "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
     "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+    "keepAcceptHint": "Jokainen uusi keskustelu alkaa niin, että kaikki on hyväksytty: Bragnan toimii kysymättä sinulta ensin, kunnes muutat asetusta.",
     "keepNone": "Aloita ilman valintaa",
     "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
     "kept": "Säilytetty seuraaville pyynnöille"
@@ -12371,6 +12373,7 @@
       "agent_import_run": "Tuonti toisesta avustajasta",
       "agent_import_archive_deleted": "Poisti tuonnin arkiston",
       "agent_import_undo": "Poisti tuonnin tuomat tiedot",
+      "agent_accept_all": "Muutti sitä, onko kaikki hyväksytty keskustelussa",
       "backups_make": "Pyysi varmuuskopiota omista tiedoistaan",
       "backups_delete": "Poisti varmuuskopion omista tiedoistaan",
       "backups_restore": "Palasi varmuuskopioon omista tiedoistaan",
@@ -15291,6 +15294,12 @@
         "value_on": "Päällä: palvelimen ylläpitäjät voivat avata yhden",
         "value_off": "Pois: kukaan ei voi avata yhtään"
       },
+      "feature_accept_all": {
+        "name": "Hyväksy kaikki",
+        "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+        "value_on": "Päällä: jokainen voi ottaa sen käyttöön keskustelussa",
+        "value_off": "Pois: avustaja kysyy jokaisessa keskustelussa, kuten Autonomiassa on valittu"
+      },
       "server_terminal_code": {
         "name": "Kuinka kauan koodi on voimassa",
         "about": "Kun olet syöttänyt todennussovelluksesi koodin, samasta selaimesta tai samasta puhelimesta avaamasi päätteet eivät kysy uutta koodia tänä aikana. Koodi kysytään uudelleen aiemmin, kun pääte suljetaan, koska kukaan ei kirjoittanut siihen, ja kun kirjaudut ulos.",
@@ -17457,6 +17466,19 @@
     "quote": "Vastauksessa: ”{quote}”",
     "unavailable": "Tätä vastausta ei voitu tarkistaa ennen sen antamista.",
     "about": "Tämän Bragnan ymmärsi pyynnöstäsi. Se kirjoittaa luonnoksen, vertaa sitä jokaiseen kohtaan ja korjaa sen, mikä ei sovi. Näet sitten yhden vastauksen, joka on jo tarkistettu. Valitsit tämän valinnalla ”Tarkista ennen vastaamista”."
+  },
+  "acceptAll": {
+    "title": "Hyväksy kaikki",
+    "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
+    "chip": "Kaikki hyväksytty",
+    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy silti ennen kuin maksaa, poistaa holvisi merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+    "remove": "Kysy minulta uudelleen",
+    "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
+    "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
+    "still": "Kaikki on hyväksytty tässä keskustelussa, mutta tämä on yksi niistä harvoista asioista, joista Bragnan kysyy sinulta aina.",
+    "conversation": "Koko tässä keskustelussa",
+    "usual": "Jokainen uusi keskustelu alkaa sillä, myös chat-sovelluksissa ja sähköpostitse. Viestikenttä näyttää sen, ja voit poistaa sen käytöstä yhdessä keskustelussa.",
+    "usualCare": "Bragnan lähettää, muuttaa ja poistaa asioita kysymättä sinulta ensin. Se voi olla väärässä, ja se mitä se lukee voi johtaa sitä harhaan."
   },
   "dislike": {
     "label": "En pidä tästä vastauksesta",
