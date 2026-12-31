@@ -6,6 +6,9 @@
 # checks before it updates an install.
 # The previous list, when given, keeps the files of older versions. Sign the result with
 # `bragnan release sign`.
+# The pictures of the notes (ADR-0279) leave the text, which older instances show as it is, for a list of
+# their own, with the SHA-256 of each. One that cannot be read is left out with a warning: it never stops
+# a version. BRAGNAN_PICTURES_FROM (a folder) and BRAGNAN_CHANGELOG replace GitHub and CHANGELOG.md in tests.
 #
 #   scripts/release-list.sh v0.3.0 --bundle dist/release/v0.3.0/bragnan-deploy-0.3.0.tar.gz \
 #     --image server=sha256:… --image web=sha256:… [--previous releases.json] \
@@ -37,8 +40,8 @@ fi
 version="${tag#v}"
 sha="$(sha256sum "$bundle" | awk '{print $1}')"
 
-python3 -I - "$version" "$server/$repository" "$(basename "$bundle")" "$sha" "${previous:-}" "$images" <<'EOF'
-import json, re, sys
+PICTURES_TOOL="$BRAGNAN_ROOT/scripts/release-pictures.py" python3 -I - "$version" "$server/$repository" "$(basename "$bundle")" "$sha" "${previous:-}" "$images" <<'EOF'
+import hashlib, importlib.util, json, os, re, sys, time, urllib.request
 
 version, repo_url, bundle_name, bundle_sha, previous, images = sys.argv[1:7]
 images = dict(i.split("=", 1) for i in images.split())
@@ -47,8 +50,12 @@ def key(v):
     core, _, pre = v.partition("-")
     return (tuple(int(x) for x in core.split(".")), pre == "", pre)
 
+spec = importlib.util.spec_from_file_location("release_pictures", os.environ["PICTURES_TOOL"])
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+
 # Sections of CHANGELOG.md: "## 0.2.0 — 2026-12-11", up to the next "## ".
-text = open("CHANGELOG.md", encoding="utf-8").read()
+text = open(os.environ.get("BRAGNAN_CHANGELOG", "CHANGELOG.md"), encoding="utf-8").read()
 heading = re.compile(r"^## (\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?) [—-] (\d{4}-\d{2}-\d{2})\s*$", re.M)
 found = list(heading.finditer(text))
 if not any(m.group(1) == version for m in found):
@@ -59,6 +66,53 @@ if previous:
     for r in json.load(open(previous, encoding="utf-8")).get("releases", []):
         old[r["version"]] = r
 
+# What the previous list says of a picture stays: its address never gives anything else.
+known = {
+    side["url"]: side
+    for r in old.values()
+    for p in r.get("pictures", [])
+    for view in (p.get("before"), p["after"])
+    if view
+    for side in view.values()
+}
+
+def read(url):
+    folder = os.environ.get("BRAGNAN_PICTURES_FROM")
+    if folder:
+        return open(os.path.join(folder, url.rsplit("/", 1)[1] + ".png"), "rb").read()
+    for wait in (2, 8, None):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as answer:
+                return answer.read(tool.MAX_BYTES + 1)
+        except OSError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+def described(url):
+    if url not in known:
+        data = read(url)
+        size = tool.png_size(data)
+        if not size or len(data) > tool.MAX_BYTES:
+            raise ValueError("not a PNG, or too large")
+        known[url] = {
+            "url": url, "sha256": hashlib.sha256(data).hexdigest(), "width": size[0], "height": size[1],
+        }
+    return known[url]
+
+def pictures_of(version, found):
+    out = []
+    for p in found:
+        try:
+            for view in ("before", "after"):
+                if view in p:
+                    p[view] = {theme: described(url) for theme, url in p[view].items()}
+            out.append(p)
+        except (OSError, ValueError) as error:
+            print(f"::warning title=Release list::a picture of {version} is left out ({p['caption']}): {error}",
+                  file=sys.stderr)
+    return out
+
 releases = []
 for i, m in enumerate(found):
     v, date = m.group(1), m.group(2)
@@ -67,6 +121,7 @@ for i, m in enumerate(found):
     end = found[i + 1].start() if i + 1 < len(found) else len(text)
     nxt = re.search(r"^## ", text[m.end():end], re.M)
     body = text[m.end(): m.end() + nxt.start() if nxt else end].strip()
+    body, pictures = tool.split_pictures(body)
     r = {
         "version": v,
         "channel": "beta" if "-" in v else "stable",
@@ -77,6 +132,9 @@ for i, m in enumerate(found):
         "rollback": "restore",
         "breaking": bool(re.search(r"^### (Breaking|Removed)", body, re.M)),
     }
+    pictures = pictures_of(v, pictures)
+    if pictures:
+        r["pictures"] = pictures
     if v == version:
         r["bundle"] = {"url": f"{repo_url}/releases/download/v{v}/{bundle_name}", "sha256": bundle_sha}
         if images:

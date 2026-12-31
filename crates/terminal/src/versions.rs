@@ -69,15 +69,28 @@ pub async fn notes(client: &mut Client, version: &str, locale: &str, out: Out) -
     };
     let notes = &found["notes"];
     let written = [locale, "en"].into_iter().find_map(|l| notes[l].as_str());
-    out.done(
-        found,
-        &show::plain(
-            written.unwrap_or("No notes for this version."),
-            locale,
-            client.site(),
-        ),
+    let mut said = show::plain(
+        written.unwrap_or("No notes for this version."),
+        locale,
+        client.site(),
     );
+    if let Some(shown) = pictures(found, client.site()) {
+        said = format!("{}\n\n{shown}", said.trim_end());
+    }
+    out.done(found, &said);
     Ok(())
+}
+
+/// Where the pictures of its notes are seen: a terminal only says that there are some.
+fn pictures(release: &Value, site: &str) -> Option<String> {
+    let count = rows(&release["pictures"]).len();
+    let what = if count == 1 { "picture" } else { "pictures" };
+    (count > 0).then(|| {
+        format!(
+            "{count} {what}: {}/admin/updates/versions",
+            site.trim_end_matches('/')
+        )
+    })
 }
 
 /// Has the assistant translate or sum up its notes; the request to follow.
@@ -96,6 +109,17 @@ pub async fn asked(client: &mut Client, version: &str, wanted: &str) -> Result<S
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_notes_say_where_their_pictures_are() {
+        let site = "https://bragnan.example.test/";
+        assert_eq!(pictures(&json!({}), site), None);
+        assert_eq!(pictures(&json!({ "pictures": [] }), site), None);
+        assert_eq!(
+            pictures(&json!({ "pictures": [{}, {}] }), site).unwrap(),
+            "2 pictures: https://bragnan.example.test/admin/updates/versions"
+        );
+    }
 
     #[test]
     fn the_list_says_what_runs_and_what_is_available() {

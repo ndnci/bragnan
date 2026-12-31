@@ -11,10 +11,11 @@ import { DisabledReason } from "@/components/Explain";
 import { FormModal } from "@/components/FormModal";
 import { api, useAgentReady, type Release } from "@/lib/api";
 import { keepNotes, keptNotes, type NotesAs } from "@/lib/notesKept";
-import { ReleaseNotes } from "@/lib/releaseNotes";
 import { isTerminal, useRunStream } from "@/lib/runStream";
+import { itemsOf } from "@/lib/releaseNotes";
 import { usePhone } from "@/lib/screen";
 import { useNotify } from "../ui";
+import { PicturedNotes } from "./PicturedNotes";
 
 const WAYS: Record<NotesAs, Icon> = { translation: IconLanguage, summary: IconListCheck };
 
@@ -48,7 +49,7 @@ function Notes({ release, about }: { release: Release; about?: ReactNode }) {
   const locale = useLocale();
   const notify = useNotify();
   const agent = useAgentReady();
-  const { version, notes: all } = release;
+  const { version, notes: all, pictures } = release;
   const written = all[locale] ?? all.en ?? Object.values(all)[0];
   const [shown, setShown] = useState<NotesAs | null>(null);
   /** The requests made in this window, by what they are for. */
@@ -67,6 +68,10 @@ function Notes({ release, about }: { release: Release; about?: ReactNode }) {
   const run = shown && asked[shown];
   // Nothing to translate for who reads the language they are written in.
   const ways = (["translation", "summary"] as const).filter((w) => w === "summary" || !all[locale]);
+
+  const items = itemsOf(written ?? "");
+  // A summary has points of its own: the pictures come after it.
+  const places = shown === "summary" ? null : items;
 
   if (!written) return <p className="m-0 text-sm text-muted">{t("noNotes")}</p>;
   return (
@@ -91,9 +96,9 @@ function Notes({ release, about }: { release: Release; about?: ReactNode }) {
         </div>
       </div>
       {!shown ? (
-        <ReleaseNotes notes={written} />
+        <PicturedNotes notes={written} pictures={pictures} place={items} />
       ) : kept ? (
-        <Read text={kept} />
+        <Read text={kept} pictures={pictures} place={places} />
       ) : (
         run && (
           <Asked
@@ -101,6 +106,8 @@ function Notes({ release, about }: { release: Release; about?: ReactNode }) {
             id={run}
             working={t(`notes.${shown}Working`)}
             failed={t("notes.failed")}
+            pictures={pictures}
+            place={places}
             onDone={(text) => keepNotes(version, shown, locale, text)}
             onAgain={() => ask.mutate(shown)}
           />
@@ -124,13 +131,19 @@ function Notes({ release, about }: { release: Release; about?: ReactNode }) {
   );
 }
 
+interface Shows {
+  pictures: Release["pictures"];
+  /** How many items the notes these pictures were made for have; null when the text has others. */
+  place: number | null;
+}
+
 /** What the assistant wrote, said to be its own words. */
-function Read({ text }: { text: string }) {
+function Read({ text, pictures, place }: { text: string } & Shows) {
   const t = useTranslations("updates.notes");
   return (
     <>
       <div data-testid="notes-asked">
-        <ReleaseNotes notes={text} />
+        <PicturedNotes notes={text} pictures={pictures} place={place} />
       </div>
       <p className="m-0 text-xs text-muted">{t("byBragnan")}</p>
     </>
@@ -144,13 +157,14 @@ function Asked({
   failed,
   onDone,
   onAgain,
+  ...shows
 }: {
   id: string;
   working: string;
   failed: string;
   onDone: (text: string) => void;
   onAgain: () => void;
-}) {
+} & Shows) {
   const t = useTranslations("common");
   const run = useRunStream(id, { quiet: true });
   const over = isTerminal(run.phase);
@@ -163,7 +177,8 @@ function Asked({
   return (
     <div className="flex flex-col gap-3" aria-busy={!over}>
       <AskProgress id={id} run={run} working={working} failed={failed} stopped={null} />
-      {run.text.trim() && <Read text={run.text} />}
+      {/* The pictures come with the last word: before it, their items are not all there. */}
+      {run.text.trim() && <Read text={run.text} {...shows} pictures={done ? shows.pictures : []} />}
       {over && !done && (
         <Button size="xs" variant="default" className="self-start" onClick={onAgain}>
           {t("retry")}

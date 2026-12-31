@@ -7579,6 +7579,12 @@
     "changelog": "Änderungsprotokoll",
     "changelogOf": "Änderungsprotokoll von {version}",
     "whatsNew": "Neu in {version}",
+    "pictures": {
+      "before": "Vorher",
+      "after": "Nachher",
+      "beforeOf": "Vorher: {caption}",
+      "afterOf": "Nachher: {caption}"
+    },
     "fullNotes": "Vollständige Hinweise",
     "noNotes": "Keine Hinweise zu dieser Version.",
     "breaking": "Diese Version enthält Änderungen, die du vor dem Update prüfen solltest. Lies zuerst die vollständigen Hinweise.",

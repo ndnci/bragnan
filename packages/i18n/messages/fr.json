@@ -7579,6 +7579,12 @@
     "changelog": "Journal des modifications",
     "changelogOf": "Journal des modifications de {version}",
     "whatsNew": "Nouveautés de la {version}",
+    "pictures": {
+      "before": "Avant",
+      "after": "Après",
+      "beforeOf": "Avant : {caption}",
+      "afterOf": "Après : {caption}"
+    },
     "fullNotes": "Notes complètes",
     "noNotes": "Pas de notes pour cette version.",
     "breaking": "Cette version contient des changements à examiner avant de mettre à jour. Lisez d’abord les notes complètes.",

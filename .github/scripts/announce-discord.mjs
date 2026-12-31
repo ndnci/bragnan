@@ -34,6 +34,29 @@ export function sectionOf(changelog, version) {
     .trim();
 }
 
+/** The pictures of the notes (ADR-0279), as release-pictures.py writes them: one to a line, or a Before / After table. */
+const PICTURE =
+  /<picture><source media="\(prefers-color-scheme: dark\)" srcset="(https:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]{36})"><img [^<>]*><\/picture>/g;
+
+/** The first picture of a section, dark like most of Discord; what is after when it shows a change. */
+export function pictureOf(section) {
+  const line = section.split("\n").find((l) => l.match(PICTURE));
+  return line ? [...line.matchAll(PICTURE)].at(-1)[1] : null;
+}
+
+/** A section without its pictures, nor the tables that only hold them. */
+export function withoutPictures(section) {
+  const kept = [];
+  for (const line of section.split("\n")) {
+    if (!line.match(PICTURE)) {
+      kept.push(line);
+      continue;
+    }
+    while (/^\s*(\||$)/.test(kept.at(-1) ?? "end")) kept.pop();
+  }
+  return kept.join("\n").trim();
+}
+
 /** Discord shows every line break of a text: the lines the changelog only cut for their width are joined. */
 export function toDiscord(section) {
   const out = [];
@@ -95,16 +118,24 @@ export const titleOf = (version) => `Bragnan ${version}`;
 /** The messages of a version, as Discord takes them. */
 export function messagesOf({ version, section, repository }) {
   const url = `https://github.com/${repository}/releases/tag/v${version}`;
-  let parts = chunks(toDiscord(section), EMBED_CHARS);
+  let parts = chunks(toDiscord(withoutPictures(section)), EMBED_CHARS);
   if (parts.length > MAX_MESSAGES) {
     const more = `\n${REST} [Read the rest](${url})`;
     parts = parts.slice(0, MAX_MESSAGES);
     parts[MAX_MESSAGES - 1] = chunks(parts[MAX_MESSAGES - 1], EMBED_CHARS - more.length)[0] + more;
   }
+  const picture = pictureOf(section);
   return parts.map((description, i) => ({
     // Nothing in the text can notify anybody.
     allowed_mentions: { parse: [] },
-    embeds: [{ ...(i === 0 ? { title: titleOf(version), url } : {}), description, color: COLOR }],
+    embeds: [
+      {
+        ...(i === 0 ? { title: titleOf(version), url } : {}),
+        ...(i === 0 && picture ? { image: { url: picture } } : {}),
+        description,
+        color: COLOR,
+      },
+    ],
   }));
 }
 

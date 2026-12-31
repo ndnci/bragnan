@@ -7579,6 +7579,12 @@
     "changelog": "Registro de cambios",
     "changelogOf": "Registro de cambios de {version}",
     "whatsNew": "Novedades de {version}",
+    "pictures": {
+      "before": "Antes",
+      "after": "Después",
+      "beforeOf": "Antes: {caption}",
+      "afterOf": "Después: {caption}"
+    },
     "fullNotes": "Notas completas",
     "noNotes": "No hay notas para esta versión.",
     "breaking": "Esta versión tiene cambios que debes revisar antes de actualizar. Lee primero las notas completas.",

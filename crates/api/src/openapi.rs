@@ -32,6 +32,7 @@ use crate::{error, routes};
         routes::updates::check_now,
         routes::updates::history,
         routes::updates::notes,
+        routes::updates::picture,
         routes::updates::set_checks,
         routes::hosting::get,
         routes::domains::list,
