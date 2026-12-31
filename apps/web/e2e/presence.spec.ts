@@ -9096,10 +9096,17 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   // Back to the browser's speech, nothing read aloud, for the stories that follow.
   await openAccount("My Bragnan");
   await openSection(page, "Voice");
-  await voice.getByRole("radio", { name: "Your browser" }).check();
-  await voice.getByRole("switch", { name: "Read answers aloud" }).uncheck();
+  const kept = () =>
+    page.waitForResponse((r) => r.url().includes("/api/v1/voice/settings") && r.request().method() === "PUT");
+  await voice.getByRole("radio", { name: "As decided for everyone" }).check();
+  const heardBy = kept();
   await voice.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByText("Saved").first()).toBeVisible();
+  expect((await heardBy).ok()).toBe(true);
+  await reads.getByRole("radio", { name: "Your browser" }).check();
+  await reads.getByRole("switch", { name: "Read answers aloud" }).uncheck();
+  const readBy = kept();
+  await reads.getByRole("button", { name: "Save", exact: true }).click();
+  expect((await readBy).ok()).toBe(true);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -9110,7 +9117,16 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
   const before = await (await page.request.get("/api/v1/voice/settings")).json();
   const providers = await (await page.request.get("/api/v1/providers")).json();
   const offline = providers.find((p: { kind: string }) => p.kind === "fake");
-  const settings = { ...before, mode: "provider", provider_id: offline.id, stt_model: null, tts_model: null };
+  const settings = {
+    ...before,
+    as_instance: false,
+    mode: "provider",
+    provider_id: offline.id,
+    stt_model: null,
+    speak_mode: "provider",
+    speak_provider_id: offline.id,
+    tts_model: null,
+  };
   const set = (data: object) => page.request.put("/api/v1/voice/settings", { headers, data });
   expect((await set(settings)).ok()).toBe(true);
   // A browser of its own, which lets a page play sound: its microphone is somebody who speaks.
