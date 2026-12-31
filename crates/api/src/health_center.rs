@@ -754,7 +754,8 @@ async fn voice(state: &AppState) -> Check {
         .map(|m| m.name.as_str())
         .collect();
     let facts = json!({ "stt": stt, "tts": tts, "installed": installed.len(), "unfit": unfit.join(", ") });
-    if stt == 0 || tts == 0 || !unfit.is_empty() {
+    // Without a voice, each device reads aloud with its own.
+    if stt == 0 || !unfit.is_empty() {
         check(ID, Category::Optional, Status::Warning, facts)
     } else {
         check(ID, Category::Optional, Status::Ok, facts)

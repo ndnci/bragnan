@@ -288,7 +288,7 @@ export function ButtonsTile({ buttons }: { buttons: readonly TileButton[] }) {
       case "ask":
         return {
           info: `${t("does.ask")} “${b.text ?? ""}”`,
-          run: () => router.navigate({ pathname: "/chat", params: { say: b.text ?? "" } }),
+          run: () => router.navigate({ pathname: "/chat", params: { write: b.text ?? "" } }),
         };
       case "value": {
         const v = values.find((x) => x.name === b.value);

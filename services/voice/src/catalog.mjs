@@ -8,7 +8,7 @@ import os from "node:os";
 
 /**
  * @typedef {{ name: string, url: string, sha256: string, size: number }} ModelFile
- * @typedef {{ id: string, kind: "stt" | "tts" | "who", name: string, languages: string[], gender?: string,
+ * @typedef {{ id: string, kind: "stt" | "tts" | "who", engine?: "parakeet", name: string, languages: string[], gender?: string,
  *   license: string, source: string, ram_mb: number, cores: number, files: ModelFile[] }} Model
  * @typedef {{ arch: string, cores: number, memory_mb: number, disk_free_mb: number | null,
  *   gpu: boolean }} Hardware
@@ -33,6 +33,8 @@ export function parseCatalog(text) {
       throw new Error(`catalog: bad id ${m.id}`);
     seen.add(m.id);
     if (!["stt", "tts", "who"].includes(m.kind)) throw new Error(`catalog: bad kind for ${m.id}`);
+    if (m.engine !== undefined && !(m.kind === "stt" && m.engine === "parakeet"))
+      throw new Error(`catalog: bad engine for ${m.id}`);
     if (!Array.isArray(m.files) || m.files.length === 0) throw new Error(`catalog: no files for ${m.id}`);
     for (const f of m.files) {
       if (!FILE.test(f.name) || !HEX.test(f.sha256) || !Number.isSafeInteger(f.size) || f.size <= 0) {
@@ -103,7 +105,8 @@ export function assess(m, hw, installed) {
   if (hw.memory_mb < m.ram_mb + 256) {
     reasons.push("memory_low");
     lower("not_recommended");
-  } else if (hw.memory_mb < m.ram_mb * 2 + 512) {
+  } else if (hw.memory_mb < m.ram_mb + 768) {
+    // One model works at a time, beside the service and the sound that is read.
     reasons.push("memory_tight");
     lower("limited");
   }

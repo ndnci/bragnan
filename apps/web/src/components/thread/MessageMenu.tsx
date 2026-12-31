@@ -10,6 +10,8 @@ import {
   IconDots,
   IconFileText,
   IconPencil,
+  IconRefresh,
+  IconRotateClockwise,
   IconTrash,
   type Icon,
 } from "@tabler/icons-react";
@@ -39,7 +41,18 @@ interface Action {
   danger?: boolean;
   /** Why it cannot be done now. */
   off?: string;
+  /** What it does, when its name alone does not say it. */
+  about?: string;
   run: () => void;
+}
+
+/** How a request is launched again. */
+export interface Again {
+  /** It failed or was stopped: it can go on with what it had found. */
+  goesOn: boolean;
+  /** Its message can be answered from the beginning. */
+  anew: boolean;
+  launch: (anew: boolean) => void;
 }
 
 /** The menu of a message, and what its bubble needs so that a long press opens it on a touch screen. */
@@ -98,6 +111,7 @@ export function MessageTools({
   cut = isCut(question),
   menu,
   onEdit,
+  again,
 }: {
   runId: string;
   question: string;
@@ -108,6 +122,8 @@ export function MessageTools({
   menu: Omit<ReturnType<typeof useMessageMenu>, "press">;
   /** Opens the message to change it; none for words that the person did not write. */
   onEdit?: () => void;
+  /** Launches the request again; none while nothing is known of how it ended. */
+  again?: Again;
 }) {
   const t = useTranslations("message");
   const tc = useTranslations("answer.copy");
@@ -135,6 +151,28 @@ export function MessageTools({
           return "copied";
         }),
     },
+    ...(again?.goesOn && !busy
+      ? [
+          {
+            id: "goOn",
+            label: t("again.name"),
+            icon: IconRefresh,
+            about: t("again.goesOn"),
+            run: () => again.launch(false),
+          },
+        ]
+      : []),
+    ...(again?.anew && !busy
+      ? [
+          {
+            id: "anew",
+            label: t(again.goesOn ? "again.anew" : "again.name"),
+            icon: again.goesOn ? IconRotateClockwise : IconRefresh,
+            about: t("again.about"),
+            run: () => again.launch(true),
+          },
+        ]
+      : []),
     ...(canEdit && onEdit
       ? [
           {
@@ -196,7 +234,7 @@ export function MessageTools({
           </Menu.Target>
         </Tooltip>
         <Menu.Dropdown>
-          {actions.map(({ id, label, icon: Sign, danger, off, run }) => (
+          {actions.map(({ id, label, icon: Sign, danger, off, about, run }) => (
             <Menu.Item
               key={id}
               color={danger ? "red" : undefined}
@@ -206,7 +244,9 @@ export function MessageTools({
               onClick={run}
             >
               {label}
-              {off && <small className="block text-[11px]">{off}</small>}
+              {(off ?? about) && (
+                <small className="block max-w-64 text-[11px] whitespace-normal">{off ?? about}</small>
+              )}
             </Menu.Item>
           ))}
         </Menu.Dropdown>

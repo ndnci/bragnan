@@ -1328,9 +1328,9 @@ pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     Ok(run)
 }
 
-/// Takes a request that failed up again: the same one, with what it had already found, and nothing said
-/// twice in its conversation. `model` is the one the person chose for this try; without it, their kept
-/// choice or the settings apply, as they are now.
+/// Takes a request that failed, or that the person stopped, up again: the same one, with what it had already
+/// found, and nothing said twice in its conversation. `model` is the one the person chose for this try; without
+/// it, their kept choice or the settings apply, as they are now.
 pub async fn retry(
     db: &Db,
     scope: Scope,
@@ -1345,13 +1345,13 @@ pub async fn retry(
         .require(Capability::Ask)?;
     let status = status_for_update(&mut tx, id).await?;
     let run = get(&mut tx, id).await?;
-    if status != RunStatus::Failed
+    if !matches!(status, RunStatus::Failed | RunStatus::Cancelled)
         || run.parent_run_id.is_some()
         || !RUN_BY_JOB.contains(&run.trigger.as_str())
     {
         return Err(Error::new(
             ErrorKind::Conflict,
-            "Only a request that failed can be tried again.",
+            "Only a request that failed or was stopped can go on.",
         ));
     }
     let going: bool = sqlx::query_scalar("SELECT forget_at IS NOT NULL FROM conversations WHERE id = $1")
@@ -1380,7 +1380,7 @@ pub async fn retry(
     };
     sqlx::query(
         "UPDATE runs SET error_code = NULL, error_message = NULL, finished_at = NULL, cancel_requested = false,
-                         chosen_provider_id = $2, chosen_model = $3, model_chosen_by = $4, choice_workspace_id = $5
+                         conclude = false, chosen_provider_id = $2, chosen_model = $3, model_chosen_by = $4, choice_workspace_id = $5
          WHERE id = $1",
     )
     .bind(id)
@@ -1391,6 +1391,13 @@ pub async fn retry(
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
+    // The beginning of an answer it was writing when it was stopped: it writes the whole of it now.
+    sqlx::query("DELETE FROM messages WHERE run_id = $1 AND role = 'agent' AND id IS DISTINCT FROM $2")
+        .bind(id)
+        .bind(run.input_message_id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
     sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
         .bind(run.conversation_id)
         .execute(&mut *tx)
@@ -1400,6 +1407,41 @@ pub async fn retry(
     let run = get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(run)
+}
+
+/// Asks a message again from the beginning, as it was: with its files and what the person gave it, a goal or its urgency
+/// included. The new answer is another version of the first one, which stays (ADR-0199); the message is there once.
+/// `goals`: the instance has them.
+pub async fn ask_anew(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    model: Option<(Uuid, String)>,
+    workspace_id: Option<Uuid>,
+    goals: bool,
+) -> Result<Run, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let run = versions::editable(&mut tx, id).await?;
+    let asked = question(&mut tx, &run).await?.ok_or_else(Error::not_found)?;
+    let shows_guides = sqlx::query_scalar("SELECT shows_guides FROM runs WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    // An administrator may have turned it off since.
+    let urgent = run.urgent && crate::urgent::allowed(&mut tx).await.is_ok();
+    tx.commit().await.map_err(db_err)?;
+    let input = StartRun {
+        text: asked.content,
+        shows_guides,
+        urgent,
+        goal: (goals && run.goal).then_some(crate::goals::Towards::Said),
+        model,
+        workspace_id: workspace_id.or(run.choice_workspace_id),
+        edits: Some(id),
+        ..StartRun::default()
+    };
+    start(db, scope, input).await.map(|(run, _)| run)
 }
 
 /// Queues a paused run again, its reason to stop forgotten.
@@ -1413,7 +1455,14 @@ pub(crate) async fn go_on(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Err
     .await
     .map_err(db_err)?;
     bragnan_notify::follow::settled(tx, &format!("run.limit:{id}")).await?;
-    set_status(tx, scope, id, RunStatus::Queued, json!({})).await?;
+    set_status(
+        tx,
+        scope,
+        id,
+        RunStatus::Queued,
+        json!({ "cancel_requested": false }),
+    )
+    .await?;
     let seq: i64 = sqlx::query_scalar("SELECT last_seq FROM runs WHERE id = $1")
         .bind(id)
         .fetch_one(&mut **tx)

@@ -101,6 +101,24 @@ test("the picture behind a page is seen under its widgets, faded, and taken off"
   await expect(behind).toHaveCount(0);
 });
 
+test("a page is asked of Bragnan where one is made, and the request is read before it leaves", async ({
+  page,
+}) => {
+  await open(page, "./pages/");
+  await page.getByRole("button", { name: "New page" }).click();
+  const ask = page.getByRole("form", { name: "Ask Bragnan to make it" });
+  await expect(ask.getByRole("button", { name: "Prepare the request" })).toBeDisabled();
+  // An idea is a beginning: it is changed like what one writes.
+  await ask.getByRole("button", { name: /^My week/ }).click();
+  const wish = ask.getByRole("textbox");
+  await expect(wish).toHaveValue("My week: calendar, tasks and weather");
+  await wish.fill("My garden and the weather");
+  await ask.getByRole("button", { name: "Prepare the request" }).click();
+  // On the home screen, written and not sent.
+  await expect(page).not.toHaveURL(/\/pages\//);
+  await expect(page.getByText("Make me a page: My garden and the weather")).toBeVisible();
+});
+
 test("what one widget changes, the others follow at once", async ({ page }) => {
   await open(page, "./pages/");
   await page.getByTestId("page-card").filter({ hasText: "Garden party" }).getByRole("button").first().click();

@@ -120,7 +120,7 @@ Some things need no sentence: Bragnan answers these by itself, at once, without 
 | ✨ `/new` | Starts a new conversation. Words after it are its first message: `/new Plan a weekend in Rome`. |
 | ⏹️ `/stop` | Stops what is being done in this chat. |
 | ⏳ `/status` | Shows what is going on, here and in the app. |
-| 🔁 `/retry` | Tries your last request again when it failed. |
+| 🔁 `/retry` | Launches your last request again, without writing it a second time: one that failed or was stopped goes on with what it had found, one that was answered gets another answer. |
 | ✅ `/tasks` | Your tasks for today and the late ones, each with a button to mark it done. |
 | 📅 `/agenda` | Your calendar, today and tomorrow. |
 | 🔔 `/inbox` | Your unread messages. |

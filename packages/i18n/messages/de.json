@@ -264,10 +264,9 @@
       "again": "Erneut starten",
       "againInfo": "Schließt das Mikrofon und öffnet es noch einmal. Was bereits verstanden wurde, bleibt erhalten.",
       "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme.",
-      "device": "Die Diktierfunktion dieses Geräts antwortet nicht. Das ist ein Fehler von iPhones und iPads seit iOS 27. Schließe Bragnan vollständig und öffne es erneut, oder verwende das Mikrofon der Tastatur. Ein Administrator kann den Sprachdienst auch in der Verwaltung unter Server installieren: Bragnan hört dann von selbst zu.",
+      "device": "Die Diktierfunktion dieses Geräts antwortet nicht. Das ist ein Fehler bei iPhones und iPads seit iOS 27. Schließe Bragnan vollständig und öffne es erneut, oder verwende das Mikrofon der Tastatur. Mit dem Sprachdienst dieses Servers hört Bragnan von selbst zu, und der Fehler spielt keine Rolle mehr.",
       "server": "Mit Bragnan diktieren",
       "serverInfo": "Dieser Server hört statt deines Browsers zu, bis du die Seite schließt. Was du sagst, verlässt ihn nicht.",
-      "installInfo": "Öffnet Verwaltung, Server. Mit dem Sprachdienst wird auf diesem Server verstanden, was alle diktieren, und der Fehler des iPhones spielt keine Rolle mehr.",
       "kept": "Was du gesagt hast, bleibt auf dieser Seite: Du musst es nicht noch einmal sagen.",
       "keptDevice": "Was du gesagt hast, wird auf diesem Gerät gespeichert, auch wenn du Bragnan schließt.",
       "waits": "Etwas, das du diktiert hast, ist noch nicht aufgeschrieben.",
@@ -428,7 +427,7 @@
       "backups": "Backups",
       "providers": "Geteilte Modelle",
       "limits": "Limits und Preise",
-      "voices": "Sprachmodelle",
+      "voices": "Sprache",
       "outgoing": "Ausgehende E-Mails",
       "server": "Server",
       "calendars": "Kalender",
@@ -7607,7 +7606,7 @@
         "ok": "Spracherkennung und Stimmen laufen auf diesem Server ({stt} und {tts} installiert); Audio verlässt ihn nicht.",
         "off": "Kein Sprachdienst auf diesem Server; genutzt werden die Sprache des Browsers oder ein Modellanbieter.",
         "unreachable": "Der Sprachdienst antwortet nicht unter seiner Adresse. Bis dahin läuft Sprache über den Browser oder einen Anbieter.",
-        "missing": "Der Sprachdienst antwortet, aber es fehlt ein Spracherkennungsmodell oder eine Stimme. Installiere sie unter Verwaltung <arrow></arrow> Sprachmodelle.",
+        "missing": "Der Sprachdienst antwortet, aber es ist kein Modell installiert, das Sprache in Text umwandelt. Wähle eines unter Verwaltung <arrow></arrow> Sprache.",
         "unfit": "Dieser Server ist für einige installierte Modelle zu klein ({unfit}): Sprache kann sehr langsam sein. Wähle ein kleineres Modell.",
         "actionOff": "Sprachdienst installieren"
       },
@@ -10467,9 +10466,6 @@
     "deleted": "{count, plural, =0 {Nichts zu löschen.} one {# Bild gelöscht.} other {# Bilder gelöscht.}}"
   },
   "voice": {
-    "title": "Sprache",
-    "intro": "Wie dein Assistent dich hört und mit dir spricht.",
-    "mode": "Sprache wird verarbeitet von",
     "modes": {
       "system": "Deinem Browser",
       "systemHint": "Kostenlos, nichts einzurichten. Qualität und Sprachen hängen von Browser und Gerät ab.",
@@ -10477,7 +10473,7 @@
       "localHint": "Deine Stimme bleibt auf diesem Server: Nichts wird anderswohin gesendet. Die Geschwindigkeit hängt von der Hardware des Servers ab.",
       "localMissing": "Nicht verfügbar: Dieser Server hat keinen Sprachdienst.",
       "provider": "Einem Modellanbieter",
-      "providerHint": "Deine Aufnahmen und die vorzulesenden Antworten gehen an den gewählten Anbieter, der sie abrechnet.",
+      "providerHint": "Was du sagst, geht an den von dir gewählten Anbieter, der es in Rechnung stellt.",
       "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
     },
     "systemPrivacy": "Die Spracherkennung deines Browsers kann das Gesagte an den Hersteller senden (zum Beispiel Google, Apple oder Microsoft). Das ist nicht vertraulich: Wähle diesen Server, wenn du das brauchst.",
@@ -10486,7 +10482,6 @@
     "ttsModel": "Sprachmodell",
     "voiceName": "Stimme",
     "usual": "Das übliche des Anbieters",
-    "providerCost": "Jede Aufnahme und jede vorgelesene Antwort rechnet der Anbieter ab. Sprache wird nicht in deine Budgets eingerechnet.",
     "automatic": "Das beste installierte",
     "automaticVoice": "Automatisch (eine weibliche Stimme, wenn vorhanden)",
     "noneInstalled": "Noch nichts installiert",
@@ -10504,18 +10499,13 @@
     "try": "Speichern und testen",
     "sample": "Hallo! So klinge ich, wenn ich dir meine Antworten vorlese.",
     "local": {
-      "title": "Die Stimme dieses Servers",
-      "intro": "Modelle, die auf diesem Server laufen. Nichts wird heruntergeladen, bevor eine Administratorin oder ein Administrator es anfordert; jede Datei wird mit ihrer veröffentlichten Prüfsumme geprüft.",
-      "notConfigured": "Dieser Server hat keinen Sprachdienst. Installiere ihn in der Verwaltung, Server.",
       "unreachable": "Der Sprachdienst antwortet gerade nicht.",
       "hardware": "Dieser Server: {cores} Kerne ({arch}), {memory} Arbeitsspeicher, {disk} frei für Modelle.",
       "gpuUnused": "Eine Grafikkarte ist vorhanden, wird aber nicht genutzt: Sprache läuft auf dem Prozessor.",
-      "honest": "Ein kleiner Server kann kurze Nachrichten umwandeln, aber keinem flüssigen Gespräch folgen: Nutze die Messung unten, bevor du dich darauf verlässt.",
-      "sttTitle": "Spracherkennung",
-      "ttsTitle": "Stimmen",
-      "whoTitle": "Wer spricht in einer Aufnahme",
+      "sttTitle": "Verstehen, was Menschen sagen",
+      "ttsTitle": "Vorlesen",
+      "whoTitle": "Stimmen in einer Aufnahme unterscheiden",
       "whoIntro": "In den Notizen einer Aufnahme oder eines Anrufs, an dem Bragnan teilgenommen hat, wird jeder Satz einer Stimme zugeordnet: „Stimme 1“, „Stimme 2“. Dies geschieht auf diesem Server, auch wenn ein Anbieter die Wörter niederschreibt. Was von einer Stimme gespeichert wird, um sie eine Minute später wiederzuerkennen, wird vergessen, sobald die Aufnahme niedergeschrieben ist.",
-      "multilingual": "viele Sprachen",
       "reasons": {
         "memory_low": "Nicht genug Arbeitsspeicher für dieses Modell.",
         "memory_tight": "Knapper Arbeitsspeicher: Andere Aufgaben können es bremsen.",
@@ -10533,7 +10523,6 @@
       "waiting": "Wartet auf Download",
       "failed": "Der Download ist fehlgeschlagen: {error}",
       "install": "Installieren",
-      "installConfirm": "{name} ({size}) von {host} herunterladen? Lizenz: {license}.",
       "notRecommendedWarning": "Dieser Server wird für dieses Modell nicht empfohlen: Es kann sehr langsam sein oder scheitern.",
       "remove": "Entfernen",
       "removeConfirm": "{name} von diesem Server entfernen?",
@@ -10546,12 +10535,89 @@
         "not_recommended": "Dieser Server ist zu klein für dieses Modell. Die Gründe stehen hier."
       },
       "installedInfo": "Dieses Modell liegt auf dem Server und ist einsatzbereit.",
-      "receivingInfo": "Der Server lädt dieses Modell. Du kannst diese Seite verlassen."
+      "receivingInfo": "Der Server lädt dieses Modell. Du kannst diese Seite verlassen.",
+      "sttIntro": "Wandelt Sprache in Text um: Diktat, über Telegram und andere Apps gesendete Sprachnachrichten, Notizen von Aufnahmen und Anrufen.",
+      "sttModels": "Modelle auf diesem Server",
+      "oneIsEnough": "Ein Modell reicht für all das. Es arbeitet auf diesem Server: Nichts Gesagtes verlässt ihn. Jede Datei wird gegen ihre veröffentlichte Prüfsumme geprüft.",
+      "ttsIntro": "Die Stimmen, die Antworten auf diesem Server vorlesen. Eine für jede Sprache, die Menschen sprechen, reicht. Ohne eine liest jedes Gerät mit seiner eigenen vor.",
+      "absent": "Dieser Server hat noch keinen Sprachdienst. Mit ihm wird Sprache hier niedergeschrieben und verlässt ihn nicht, auch lange Diktate nicht, und Bragnan kann mit eigenen Stimmen vorlesen.",
+      "installService": "Sprachdienst installieren",
+      "installServiceInfo": "Du siehst zuerst, was er auf diesem Server braucht. Nichts wird installiert, bevor du zustimmst.",
+      "advised": "Empfohlen",
+      "advisedInfo": "Das beste für deine Sprache, für das dieser Server genug Leistung hat.",
+      "notYours": "Es kennt deine Sprache nicht ({language}).",
+      "otherModels": "{count, plural, one {# weiteres Modell} other {# weitere Modelle}}",
+      "otherVoices": "{count, plural, one {# Stimme in einer anderen Sprache} other {# Stimmen in anderen Sprachen}}",
+      "size": "{size} zum Herunterladen",
+      "ram": "Belegt während der Arbeit etwa {memory} Arbeitsspeicher und gibt ihn {$voiceRestMinutes} Minuten später zurück.",
+      "follow": "Fortschritt ansehen",
+      "measureInfo": "Lässt es ein paar Sekunden schreiben oder lesen, um zu wissen, wie schnell es auf diesem Server ist. Nichts ändert sich.",
+      "good": {
+        "parakeet-ultra": "Das genaueste und selbst auf einem kleinen Server schnell. Es kennt 25 Sprachen Europas.",
+        "whisper-tiny": "Das leichteste, mit vielen Fehlern: für einen sehr kleinen Server. Etwa hundert Sprachen.",
+        "whisper-base": "Leicht, mit einigen Fehlern. Etwa hundert Sprachen.",
+        "whisper-small": "Genauer als Whisper base und langsamer. Etwa hundert Sprachen."
+      },
+      "window": {
+        "title": "{name} installieren",
+        "before": "{size} werden von {host} heruntergeladen und dann geprüft. Lizenz: {license}.",
+        "waiting": "Der Download beginnt gleich…",
+        "receiving": "Wird heruntergeladen…",
+        "checking": "Die Dateien werden geprüft…",
+        "received": "{done} von {total}",
+        "background": "Im Hintergrund fortsetzen",
+        "backgroundInfo": "Der Server läuft von selbst weiter. Du kannst diese Seite verlassen und den Fortschritt später wieder beim Modell ansehen.",
+        "ready": "{name} ist installiert.",
+        "notYet": "Bisher schreibt der Browser oder das Telefon jeder Person nieder, was sie sagt. Dieser Server kann es ab jetzt tun.",
+        "useForAll": "Für alle verwenden",
+        "useForAllInfo": "Was Menschen sagen, wird ab jetzt von diesem Server niedergeschrieben, es sei denn, sie haben für sich selbst etwas anderes gewählt. Du kannst es auf diesem Bildschirm ändern.",
+        "uses": {
+          "stt": "Es wird ab jetzt für das verwendet, was dieser Server niederschreibt.",
+          "tts": "Es liest für die Personen vor, die diesen Server gewählt haben, in Mein Bragnan, Sprache.",
+          "who": "Die nächsten Aufnahmen sagen, wer spricht: „Stimme 1“, „Stimme 2“."
+        }
+      }
     },
     "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein.",
-    "manageModels": "Sprachmodelle dieses Servers",
     "voicesNone": "Dieser Anbieter gibt keine Liste seiner Stimmen an: Gib den Namen der gewünschten Stimme ein.",
-    "systemFalters": "Auf diesem Gerät hört dieser Server statt des Browsers zu: Seit iOS 27 antwortet die Diktierfunktion von iPhones und iPads nach dem ersten Mal nicht mehr."
+    "systemFalters": "Auf diesem Gerät hört dieser Server statt des Browsers zu: Seit iOS 27 antwortet die Diktierfunktion von iPhones und iPads nach dem ersten Mal nicht mehr.",
+    "listen": {
+      "title": "Wenn du sprichst",
+      "intro": "Was dein Diktat, deine Sprachnachrichten und deine Aufnahmen niederschreibt.",
+      "by": "Niedergeschrieben von",
+      "instance": "Wie für alle festgelegt",
+      "now": {
+        "system": "Jetzt: der Browser oder das Telefon jeder Person.",
+        "local": "Jetzt: dieser Server. Was du sagst, bleibt auf ihm.",
+        "provider": "Jetzt: {provider}. Du brauchst keinen eigenen Schlüssel, und was es kostet, zählt in deinen Budgets."
+      },
+      "forAll": "Für alle",
+      "forAllInfo": "Öffnet Verwaltung, Sprache: was Sprache für alle niederschreibt, und die Modelle dieses Servers.",
+      "cost": "Der Anbieter berechnet jede Aufnahme. Sie zählt in deinen Budgets, wenn ihr Preis bekannt ist."
+    },
+    "speak": {
+      "title": "Wenn Bragnan spricht",
+      "intro": "Was dir die Antworten vorliest und wie.",
+      "by": "Vorgelesen von",
+      "hints": {
+        "system": "Kostenlos, keine Einrichtung erforderlich. Die Stimmen sind die deines Geräts.",
+        "local": "Dieser Server liest die Antworten vor: Sie werden dafür nirgendwo anders hingeschickt. Die Stimmen sind die auf ihm installierten.",
+        "provider": "Die vorzulesenden Antworten gehen an den von dir gewählten Anbieter, der sie in Rechnung stellt."
+      },
+      "cost": "Der Anbieter berechnet jede vorgelesene Antwort. Sie zählt in deinen Budgets, sobald ihr Preis bekannt ist.",
+      "none": "Dieser Server hat noch keine Stimme: Dein Gerät liest mit einer eigenen vor. Ein Administrator fügt eine unter Verwaltung, Sprache hinzu."
+    },
+    "everyone": {
+      "deviceHint": "Kostenlos, nichts zu installieren. Auf manchen iPhones reagiert das Diktieren nicht mehr.",
+      "devicePrivacy": "Der Browser oder das Telefon kann das Gesagte an seinen Hersteller senden, zum Beispiel Google, Apple oder Microsoft.",
+      "serverHint": "Kostenlos. Was gesagt wird, bleibt auf diesem Server, auch ein langes Diktat.",
+      "serviceMissing": "Dieser Server hat noch keinen Sprachdienst. Er wird auf diesem Bildschirm installiert.",
+      "serverMissing": "Es ist noch kein Modell installiert, das Sprache verschriftlicht. Wähle eines auf diesem Bildschirm: Das empfohlene steht oben.",
+      "providerHint": "Niemand braucht einen eigenen Schlüssel. Der Anbieter rechnet über sein Konto ab, und die Nutzung jeder Person zählt in ihren Budgets.",
+      "providerMissing": "Keiner der für alle freigegebenen Anbieter verschriftlicht Sprache. Füge einen hinzu oder gib einen frei unter Verwaltung, Geteilte Modelle.",
+      "providerFirst": "Wähle zuerst den Anbieter.",
+      "providerGone": "Dieser Anbieter ist ausgeschaltet oder nicht mehr freigegeben: Stattdessen verschriftlicht der Browser oder das Telefon jeder Person. Wähle einen anderen."
+    }
   },
   "wake": {
     "title": "Bragnan per Sprache wecken",
@@ -11488,7 +11554,7 @@
       "engine": "Bragnan läuft {engine, select, none {ohne Container, als Dienste dieses Rechners} podman {in Containern, mit Podman} other {in Containern, mit Docker}}.",
       "needs": "Braucht bis zu {need} Arbeitsspeicher.",
       "memory": "Es braucht bis zu {need} Arbeitsspeicher; gerade sind {free} frei.",
-      "short": "Das ist mehr als frei ist: Der Server kann langsam werden oder andere Dienste beenden.",
+      "short": "Sein Höchstwert übersteigt das, was jetzt frei ist: In solchen Momenten kann der Server langsam werden oder andere Dienste anhalten.",
       "running": "Läuft",
       "stopped": "Gestoppt",
       "absent": "Nicht installiert",
@@ -11549,6 +11615,13 @@
         "name": "Tunnel (WireGuard, Tailscale)",
         "what": "Lässt den Assistenten Websites über eine Verbindung zu Hause oder ein VPN erreichen, wenn eine Website die Adresse dieses Servers ablehnt. Sobald es läuft, richtet jeder seinen eigenen Ausgang unter „Mein Bragnan“, „Internet-Ausgänge“ ein.",
         "removing": "Die Internet-Ausgänge über WireGuard oder Tailscale funktionieren dann nicht mehr, und was nur über sie läuft, hört mit ihnen auf: Nichts geht stattdessen direkt hinaus. Sie kommen zurück, wenn du es wieder installierst."
+      },
+      "needsRest": "Etwa {rest} Arbeitsspeicher im Ruhezustand, höchstens {need}.",
+      "memoryRest": "Es braucht etwa {rest} Arbeitsspeicher im Ruhezustand und höchstens {need}, während es arbeitet; jetzt sind {free} frei.",
+      "most": {
+        "voice": "Der Höchstwert hängt von den Modellen ab, die du danach wählst: Jedes belegt seinen Arbeitsspeicher, während es arbeitet, und gibt ihn dann zurück. Ein Modell reicht für das Diktieren.",
+        "antivirus": "Der Höchstwert wird nur für einen Moment erreicht, wenn es seine neuen Listen lädt.",
+        "sandbox": "Jedes von ihm ausgeführte Programm oder jeder von ihm ausgeführte Browser fügt seinen eigenen Arbeitsspeicher hinzu, für die Dauer der Ausführung."
       }
     },
     "memory": {
@@ -15133,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Nachricht ändern",
-        "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
-        "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten",
+        "about": "Personen ändern eine von ihnen gesendete Nachricht oder starten sie erneut so, wie sie war, und Bragnan antwortet darauf wieder von dort aus. Die erste Version der Unterhaltung bleibt bestehen, und Pfeile unter der Nachricht führen von einer zur anderen. Ist dies ausgeschaltet, kann keine Nachricht mehr geändert werden, und eine von Anfang an erneut gestartete wird ein zweites Mal gesendet; die bereits vorhandenen Versionen können weiterhin gelesen werden.",
+        "value_on": "Ein: Personen ändern die von ihnen gesendeten Nachrichten oder starten sie erneut",
         "value_off": "Aus: Eine Nachricht bleibt so, wie sie gesendet wurde"
       },
       "feature_thoughts": {
@@ -15509,6 +15582,16 @@
         "minutes_60": "Nach 1 Stunde",
         "minutes_240": "Nach 4 Stunden",
         "minutes_480": "Nach 8 Stunden"
+      },
+      "dictation": {
+        "name": "Diktieren für alle",
+        "about": "Was das Gesagte verschriftlicht, wenn Menschen diktieren oder eine Sprachnachricht senden, sofern sie nicht etwas anderes in Mein Bragnan, Sprache gewählt haben.",
+        "by": "Verschriftlicht von",
+        "by_device": "Der Browser oder das Telefon jeder Person",
+        "by_server": "Dieser Server",
+        "by_provider": "Ein freigegebener Anbieter",
+        "provider": "Anbieter",
+        "model": "Modell"
       }
     },
     "amounts": {
@@ -16847,6 +16930,12 @@
     "options": "Optionen für diese Nachricht",
     "whole": "Die gesamte Nachricht anzeigen",
     "yours": "Deine Anfrage",
+    "again": {
+      "name": "Erneut starten",
+      "anew": "Von Anfang an erneut starten",
+      "goesOn": "Dieselbe Anfrage wird mit dem fortgesetzt, was sie bereits gefunden hat. Nichts wird ein zweites Mal gesendet.",
+      "about": "Ich beantworte dieselbe Nachricht von Anfang an. Diese Antwort bleibt bestehen: Die Pfeile unter deiner Nachricht führen von einer zur anderen. Es kostet so viel wie eine neue Anfrage."
+    },
     "edit": "Bearbeiten",
     "editing": "Du änderst eine Nachricht",
     "editLeave": "Unverändert lassen",
@@ -17393,7 +17482,8 @@
     "askedOff": "Um das Ausschalten gebeten",
     "askedOffInfo": "Du hast {when} um das Ausschalten gebeten. Du wirst informiert, sobald ein Administrator antwortet.",
     "whyOff": "Warum sollte es ausgeschaltet werden?",
-    "sentOff": "Um das Ausschalten gebeten: {name}. Du wirst über die Antwort informiert."
+    "sentOff": "Um das Ausschalten gebeten: {name}. Du wirst über die Antwort informiert.",
+    "askAdministrators": "Die Administratoren fragen"
   },
   "tips": {
     "kept": {
@@ -17844,6 +17934,18 @@
         "name": "Bei der Arbeit",
         "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
       }
+    },
+    "wish": {
+      "ask": "Bitte Bragnan, sie zu erstellen",
+      "about": "Sag, was du darauf sehen möchtest: Dein Assistent wählt die Widgets aus und ordnet sie an. Du kannst danach alles ändern.",
+      "example": "Eine Seite für meinen Garten: Was diese Woche zu tun ist, das Wetter und die Liste meiner Pflanzen",
+      "ideas": {
+        "week": "Meine Woche: Kalender, Aufgaben und Wetter",
+        "project": "Ein Projekt: seine Schritte, eine Tabelle und meine Notizen",
+        "news": "Jeden Morgen: meine Nachrichten, mein Tag und was auf mich wartet"
+      },
+      "send": "Anfrage vorbereiten",
+      "request": "Erstelle mir eine Seite: {wish}"
     },
     "kinds": {
       "answer": {

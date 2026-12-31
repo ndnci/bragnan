@@ -2,11 +2,9 @@
 
 import { Textarea, TextInput, UnstyledButton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
-import { IconSparkles } from "@tabler/icons-react";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useBudgets, useMe } from "@/lib/api";
-import { useCan } from "@/lib/access";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import {
@@ -17,6 +15,7 @@ import {
   type TableRequest,
 } from "@/lib/tables";
 import { pickWorkspace, SYMBOLS, useChosenWorkspace } from "@/lib/workspaces";
+import { AskToMake } from "../../AskToMake";
 import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Select } from "../../Select";
@@ -71,8 +70,6 @@ export function NewTable({ onClose }: { onClose: () => void }) {
   const tc = useTranslations();
   const locale = useLocale();
   const go = useUi((s) => s.go);
-  const draftRequest = useUi((s) => s.draftRequest);
-  const asks = useCan("ask");
   const me = useMe().data;
   const chosen = useChosenWorkspace();
   const label = useWorkspaceLabel();
@@ -84,7 +81,6 @@ export function NewTable({ onClose }: { onClose: () => void }) {
   const [named, setNamed] = useState(false);
   const spaces = me?.workspaces ?? [];
   const [space, setSpace] = useState(() => pickWorkspace(spaces, chosen)?.id ?? null);
-  const [wish, setWish] = useState("");
   const errors = fieldErrors(make.error, tc);
 
   const pick = (to: TemplateId | "empty") => {
@@ -94,37 +90,13 @@ export function NewTable({ onClose }: { onClose: () => void }) {
   return (
     <FormModal opened onClose={onClose} title={t("new.title")} size="xl">
       <div className="flex flex-col gap-6">
-        {asks && (
-          <form
-            className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4"
-            aria-label={t("new.ask")}
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (wish.trim()) draftRequest(t("new.request", { wish: wish.trim() }));
-            }}
-          >
-            <Textarea
-              label={t("new.ask")}
-              description={t("new.askAbout")}
-              placeholder={t("new.askExample")}
-              autosize
-              minRows={2}
-              maxRows={6}
-              maxLength={2000}
-              value={wish}
-              onChange={(e) => setWish(e.currentTarget.value)}
-            />
-            <div className="flex justify-end">
-              <SubmitButton
-                variant="light"
-                disabled={!wish.trim()}
-                leftSection={<IconSparkles size={15} aria-hidden="true" />}
-              >
-                {t("new.askSend")}
-              </SubmitButton>
-            </div>
-          </form>
-        )}
+        <AskToMake
+          label={t("new.ask")}
+          about={t("new.askAbout")}
+          example={t("new.askExample")}
+          send={t("new.askSend")}
+          request={(wish) => t("new.request", { wish })}
+        />
         <form
           className="flex flex-col gap-4"
           aria-label={t("new.title")}

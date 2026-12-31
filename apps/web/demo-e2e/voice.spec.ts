@@ -149,8 +149,8 @@ test.describe("an iPhone whose recognition is at fault", () => {
     const trouble = page.getByTestId("voice-trouble");
     await expect(trouble).toContainText("a fault of iPhones and iPads since iOS 27");
     await expect(trouble.getByRole("button", { name: "Dictate with Bragnan" })).toHaveCount(0);
-    await trouble.getByRole("button", { name: "Install the voice service" }).click();
-    await expect(page).toHaveURL(/\/admin\/server/);
+    await trouble.getByRole("button", { name: "Turn on" }).click();
+    await expect(page).toHaveURL(/\/admin\/voices/);
   });
 
   test("does not use it when this server can listen", async ({ page }) => {
@@ -192,7 +192,7 @@ async function speaksToTheServer(page: Page) {
   await expect(page.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening");
 }
 
-/** What the server writes down, recording after recording; then nothing more is heard. */
+/** What the server writes down, recording after recording; then nothing more is heard. What it is only asked to look at is not one of them. */
 const answers = (page: Page, texts: string[]) =>
   page.evaluate((words) => {
     const told = window as unknown as { down: boolean; slow: boolean; received: number };
@@ -201,6 +201,7 @@ const answers = (page: Page, texts: string[]) =>
     window.fetch = async (input, init) => {
       const to = input instanceof Request ? input.url : String(input);
       if (!to.includes("/voice/transcribe")) return ask(input, init);
+      if (to.includes("preview=true") && !told.down) return Response.json({ text: "Buy bre" });
       const type = new Headers(input instanceof Request ? input.headers : init?.headers).get("content-type");
       if (told.down || (told.slow && type !== "audio/wav")) throw new TypeError("Failed to fetch");
       return Response.json({ text: words[told.received++] ?? "" });
@@ -218,6 +219,8 @@ const down = (page: Page, is: boolean) =>
 
 test("a long dictation is written down while the person still speaks", async ({ page }) => {
   await speaksToTheServer(page);
+  // The words appear while they are said, before the piece is over.
+  await expect(words(page)).toHaveText("Buy bre");
   await speaksOn(page);
   // The first half minute is there, and it still listens.
   await expect(words(page)).toContainText("Buy bread");
@@ -228,10 +231,47 @@ test("a long dictation is written down while the person still speaks", async ({ 
   await expect(message(page)).toHaveValue("Buy bread and milk tonight.");
 });
 
+/** Every recording is a real sound of sixteen seconds, however slowly this computer plays and records. */
+const recordsSixteenSeconds = (page: Page) =>
+  page.addInitScript(() => {
+    const [rate, samples] = [16_000, 16_000 * 16];
+    const file = new DataView(new ArrayBuffer(44 + samples * 2));
+    const word = (at: number, text: string) => {
+      for (let i = 0; i < text.length; i++) file.setUint8(at + i, text.charCodeAt(i));
+    };
+    word(0, "RIFF");
+    file.setUint32(4, 36 + samples * 2, true);
+    word(8, "WAVEfmt ");
+    file.setUint32(16, 16, true);
+    file.setUint16(20, 1, true);
+    file.setUint16(22, 1, true);
+    file.setUint32(24, rate, true);
+    file.setUint32(28, rate * 2, true);
+    file.setUint16(32, 2, true);
+    file.setUint16(34, 16, true);
+    word(36, "data");
+    file.setUint32(40, samples * 2, true);
+    for (let i = 0; i < samples; i++) file.setInt16(44 + i * 2, 9000 * Math.sin(i / 6), true);
+    window.MediaRecorder = class {
+      static isTypeSupported = () => true;
+      state = "inactive";
+      ondataavailable?: (e: { data: Blob }) => void;
+      onstop?: () => void;
+      start() {
+        this.state = "recording";
+      }
+      stop() {
+        this.state = "inactive";
+        this.ondataavailable?.({ data: new Blob([file]) });
+        this.onstop?.();
+      }
+    } as unknown as typeof MediaRecorder;
+  });
+
 test("what is too much at once for the server is sent again in smaller parts", async ({ page }) => {
+  await recordsSixteenSeconds(page);
   await speaksToTheServer(page);
   await page.evaluate(() => Object.assign(window, { slow: true }));
-  await page.waitForTimeout(12_000);
   await finish(page).click();
   await expect(message(page)).toHaveValue("Buy bread and milk");
   await expect(page.getByTestId("voice-kept")).toHaveCount(0);

@@ -94,6 +94,9 @@ pub struct LocalModel {
     pub source: String,
     /// Download size in bytes.
     pub size: u64,
+    /// The memory it takes while it works, in megabytes; given back when nobody asks for it any more.
+    #[serde(default)]
+    pub ram_mb: Option<u32>,
     pub installed: bool,
     /// Progress while the files are being received.
     pub receiving: Option<Receiving>,
@@ -247,9 +250,11 @@ impl LocalVoice {
         model: &str,
         audio: Vec<u8>,
         language: Option<&str>,
+        preview: bool,
     ) -> Result<String, Error> {
         let mut asked = vec![("model", model)];
         asked.extend(language.map(|l| ("language", l)));
+        asked.extend(preview.then_some(("preview", "1")));
         let v: Value = self
             .heard("v1/transcribe", &asked, audio, Duration::from_secs(300))
             .await?;
@@ -342,28 +347,37 @@ pub fn pick_who(status: &LocalStatus) -> Option<String> {
     Some(m.id.clone())
 }
 
-/// The speech-to-text model to use: the one chosen when installed, else the best installed one.
-pub fn pick_stt(status: &LocalStatus, chosen: Option<&str>) -> Option<String> {
-    let installed = |id: &str| {
-        status
-            .models
-            .iter()
-            .any(|m| m.id == id && m.kind == "stt" && m.installed)
+/// The speech-to-text models, the one to use first: fast and exact before slow, and exact before light.
+const EARS: [&str; 4] = ["parakeet-ultra", "whisper-base", "whisper-small", "whisper-tiny"];
+
+/// Whether a model understands a language. Nothing is known of a language nobody named: only a model that understands
+/// them all is sure to.
+fn understands(m: &LocalModel, language: Option<&str>) -> bool {
+    m.languages
+        .iter()
+        .any(|l| l == "multi" || language.is_some_and(|spoken| same_speech(l, spoken)))
+}
+
+/// The speech-to-text model to use: the one chosen when it is installed and understands this language, else the best
+/// installed one that does. When none does, one that does not is no better than none, unless the language is not known.
+pub fn pick_stt(status: &LocalStatus, chosen: Option<&str>, language: Option<&str>) -> Option<String> {
+    let ears = || status.models.iter().filter(|m| m.kind == "stt" && m.installed);
+    let fit = || ears().filter(|m| understands(m, language));
+    let best = |of: Vec<&LocalModel>| {
+        EARS.iter()
+            .find_map(|id| of.iter().find(|m| m.id == *id))
+            .or_else(|| of.first())
+            .map(|m| m.id.clone())
     };
-    if let Some(c) = chosen.filter(|c| installed(c)) {
-        return Some(c.to_owned());
-    }
-    ["whisper-base", "whisper-small", "whisper-tiny"]
-        .into_iter()
-        .find(|id| installed(id))
-        .map(str::to_owned)
-        .or_else(|| {
-            status
-                .models
-                .iter()
-                .find(|m| m.kind == "stt" && m.installed)
-                .map(|m| m.id.clone())
-        })
+    let named = chosen.and_then(|c| {
+        fit()
+            .find(|m| m.id == c)
+            .or_else(|| ears().find(|m| m.id == c && language.is_none()))
+    });
+    named
+        .map(|m| m.id.clone())
+        .or_else(|| best(fit().collect()))
+        .or_else(|| language.is_none().then(|| best(ears().collect())).flatten())
 }
 
 /// The voice to use: the one chosen when installed, else an installed voice of the language,
@@ -474,6 +488,7 @@ mod tests {
                     license: "CC0".into(),
                     source: String::new(),
                     size: 1,
+                    ram_mb: None,
                     installed: true,
                     receiving: None,
                     assessment: Assessment {
@@ -510,13 +525,13 @@ mod tests {
             ("gilles", "tts", "fr", "male"),
             ("siwis", "tts", "fr", "female"),
         ]);
-        assert_eq!(pick_stt(&s, None).as_deref(), Some("whisper-base"));
+        assert_eq!(pick_stt(&s, None, None).as_deref(), Some("whisper-base"));
         assert_eq!(
-            pick_stt(&s, Some("whisper-tiny")).as_deref(),
+            pick_stt(&s, Some("whisper-tiny"), Some("ja")).as_deref(),
             Some("whisper-tiny")
         );
         assert_eq!(
-            pick_stt(&s, Some("whisper-small")).as_deref(),
+            pick_stt(&s, Some("whisper-small"), None).as_deref(),
             Some("whisper-base")
         );
         assert_eq!(pick_voice(&s, None, Some("fr")).as_deref(), Some("siwis"));
@@ -527,10 +542,42 @@ mod tests {
         assert_eq!(pick_voice(&s, None, Some("en")).as_deref(), Some("joe"));
         // No voice of the language: any installed one rather than silence.
         assert_eq!(pick_voice(&s, None, Some("de")).as_deref(), Some("joe"));
-        assert_eq!(pick_stt(&status(&[]), None), None);
+        assert_eq!(pick_stt(&status(&[]), None, None), None);
         // For somebody who understands nothing else, no voice rather than one of another language.
         assert_eq!(voice_of(&s, Some("gilles"), "fr").as_deref(), Some("gilles"));
         assert_eq!(voice_of(&s, Some("gilles"), "en").as_deref(), Some("joe"));
         assert_eq!(voice_of(&s, Some("gilles"), "de"), None);
+    }
+
+    #[test]
+    fn a_model_is_not_asked_for_a_language_it_does_not_know() {
+        let both = status(&[
+            ("whisper-tiny", "stt", "multi", ""),
+            ("parakeet-ultra", "stt", "fr", ""),
+        ]);
+        let ear = |s: &LocalStatus, chosen, language| pick_stt(s, chosen, language);
+        assert_eq!(ear(&both, None, Some("fr")).as_deref(), Some("parakeet-ultra"));
+        assert_eq!(ear(&both, None, Some("ja")).as_deref(), Some("whisper-tiny"));
+        // Chosen by somebody who speaks another language now.
+        assert_eq!(
+            ear(&both, Some("parakeet-ultra"), Some("ja")).as_deref(),
+            Some("whisper-tiny")
+        );
+        assert_eq!(
+            ear(&both, Some("parakeet-ultra"), None).as_deref(),
+            Some("parakeet-ultra")
+        );
+        // Nobody said which language it is.
+        assert_eq!(ear(&both, None, None).as_deref(), Some("whisper-tiny"));
+        let alone = status(&[("parakeet-ultra", "stt", "fr", "")]);
+        assert_eq!(ear(&alone, None, None).as_deref(), Some("parakeet-ultra"));
+        assert_eq!(ear(&alone, None, Some("ja")), None);
+    }
+
+    #[test]
+    fn the_models_that_listen_are_those_of_the_catalog() {
+        for id in EARS {
+            assert_eq!(model(id).map(|m| m.kind.as_str()), Some("stt"), "{id}");
+        }
     }
 }

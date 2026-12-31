@@ -264,10 +264,9 @@
       "again": "Começar novamente",
       "againInfo": "Fecha o microfone e abre-o mais uma vez. O que já foi entendido é mantido.",
       "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições.",
-      "device": "O ditado deste dispositivo não responde. É uma falha dos iPhones e iPads desde o iOS 27. Feche o Bragnan completamente e abra-o novamente, ou use o microfone do teclado. Um administrador também pode instalar o serviço de voz em Administração, Servidor: o Bragnan então escuta por conta própria.",
+      "device": "O ditado deste dispositivo não responde. É uma falha dos iPhones e iPads desde o iOS 27. Feche o Bragnan por completo e abra-o novamente, ou use o microfone do teclado. Com o serviço de voz deste servidor, o Bragnan escuta por si próprio, e a falha deixa de importar.",
       "server": "Ditar com o Bragnan",
       "serverInfo": "Este servidor escuta em vez do seu navegador, até fechar a página. O que diz não sai dele.",
-      "installInfo": "Abre Administração, Servidor. Com o serviço de voz, o que todos ditam é compreendido neste servidor, e a falha do iPhone deixa de importar.",
       "kept": "O que disse fica nesta página: não há nada a dizer de novo.",
       "keptDevice": "O que disse fica guardado neste dispositivo, mesmo que feche o Bragnan.",
       "waits": "Algo que ditou ainda não foi escrito.",
@@ -428,7 +427,7 @@
       "backups": "Cópias de segurança",
       "providers": "Modelos partilhados",
       "limits": "Limites e preços",
-      "voices": "Modelos de voz",
+      "voices": "Voz",
       "outgoing": "E-mail de saída",
       "server": "Servidor",
       "calendars": "Calendários",
@@ -7607,7 +7606,7 @@
         "ok": "A conversão de fala em texto e as vozes são executadas neste servidor ({stt} e {tts} instalados); o áudio não sai dele.",
         "off": "Nenhum serviço de voz neste servidor; as pessoas usam a fala do navegador ou um fornecedor de modelo.",
         "unreachable": "O serviço de voz não responde no seu endereço. A voz volta para o navegador ou um fornecedor até que responda.",
-        "missing": "O serviço de voz responde, mas falta um modelo de fala para texto ou uma voz. Instale-os em Administração <arrow></arrow> Modelos de voz.",
+        "missing": "O serviço de voz responde, mas não há nenhum modelo instalado que transcreva a fala. Escolha um em Administração <arrow></arrow> Voz.",
         "unfit": "Este servidor é muito pequeno para alguns modelos instalados ({unfit}): a fala pode ser muito lenta. Escolha um modelo menor.",
         "actionOff": "Instalar o serviço de voz"
       },
@@ -10467,9 +10466,6 @@
     "deleted": "{count, plural, =0 {Nada a eliminar.} one {# imagem eliminada.} other {# imagens eliminadas.}}"
   },
   "voice": {
-    "title": "Voz",
-    "intro": "Como o seu assistente o ouve e lhe fala.",
-    "mode": "Fala processada por",
     "modes": {
       "system": "O seu navegador",
       "systemHint": "Grátis, nada para configurar. Qualidade e idiomas dependem do seu navegador e dispositivo.",
@@ -10477,7 +10473,7 @@
       "localHint": "A sua voz permanece neste servidor: nada é enviado para outro lugar. A velocidade depende do hardware do servidor.",
       "localMissing": "Indisponível: este servidor não possui serviço de voz.",
       "provider": "Um fornecedor de modelo",
-      "providerHint": "As suas gravações e as respostas para leitura vão para o fornecedor que escolher, que as cobra.",
+      "providerHint": "O que disser vai para o fornecedor que escolher, que cobra por isso.",
       "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos."
     },
     "systemPrivacy": "O reconhecimento de fala do seu navegador pode enviar o que diz ao seu fornecedor (por exemplo, Google, Apple ou Microsoft). Não é privado: escolha este servidor se precisar disso.",
@@ -10486,7 +10482,6 @@
     "ttsModel": "Modelo de fala",
     "voiceName": "Voz",
     "usual": "A usual do fornecedor",
-    "providerCost": "Cada gravação e cada resposta lida em voz alta são cobradas pelo fornecedor. O uso de voz não é contado nos seus orçamentos.",
     "automatic": "A melhor instalada",
     "automaticVoice": "Automática (uma voz feminina quando houver uma)",
     "noneInstalled": "Nada instalado ainda",
@@ -10504,18 +10499,13 @@
     "try": "Guardar e testar",
     "sample": "Olá! É assim que soarei quando ler as minhas respostas para si.",
     "local": {
-      "title": "Voz deste servidor",
-      "intro": "Modelos que são executados neste servidor. Nada é transferido até que um administrador solicite; cada ficheiro é verificado em relação ao seu checksum publicado.",
-      "notConfigured": "Este servidor não tem serviço de voz. Instale-o em Administração, Servidor.",
       "unreachable": "O serviço de voz não responde de momento.",
       "hardware": "Este servidor: {cores} núcleos ({arch}), {memory} de memória, {disk} livres para modelos.",
       "gpuUnused": "Uma placa gráfica está presente, mas não é utilizada: a fala é processada no processador.",
-      "honest": "Um servidor pequeno pode transcrever mensagens curtas, mas não acompanhar uma conversa fluente: use a medição abaixo antes de confiar nele.",
-      "sttTitle": "Fala para texto",
-      "ttsTitle": "Vozes",
-      "whoTitle": "Quem fala em uma gravação",
+      "sttTitle": "Compreender o que as pessoas dizem",
+      "ttsTitle": "Ler em voz alta",
+      "whoTitle": "Distingir vozes numa gravação",
       "whoIntro": "Nas notas de uma gravação, ou de uma chamada da qual Bragnan participou, cada frase é atribuída à sua voz: “Voz 1”, “Voz 2”. Isso acontece neste servidor, mesmo quando um provedor transcreve as palavras. O que é mantido de uma voz, para reconhecê-la novamente um minuto depois, é esquecido assim que a gravação é transcrita.",
-      "multilingual": "vários idiomas",
       "reasons": {
         "memory_low": "Memória insuficiente para este modelo.",
         "memory_tight": "A memória está apertada: outros trabalhos podem torná-lo mais lento.",
@@ -10533,7 +10523,6 @@
       "waiting": "A aguardar transferência",
       "failed": "A transferência falhou: {error}",
       "install": "Instalar",
-      "installConfirm": "Transferir {name} ({size}) de {host}? Licença: {license}.",
       "notRecommendedWarning": "Este servidor não é recomendado para este modelo: pode ser muito lento ou falhar.",
       "remove": "Remover",
       "removeConfirm": "Remover {name} deste servidor?",
@@ -10546,12 +10535,89 @@
         "not_recommended": "Este servidor é muito pequeno para este modelo. Os motivos estão listados aqui."
       },
       "installedInfo": "Este modelo está no servidor e pronto para uso.",
-      "receivingInfo": "O servidor está a obter este modelo. Pode sair desta página."
+      "receivingInfo": "O servidor está a obter este modelo. Pode sair desta página.",
+      "sttIntro": "Transforma a fala em texto: ditado, mensagens de voz enviadas pelo Telegram e outras aplicações, notas de gravações e chamadas.",
+      "sttModels": "Modelos neste servidor",
+      "oneIsEnough": "Um modelo basta para tudo isto. Funciona neste servidor: nada do que é dito sai dele. Cada ficheiro é verificado com a sua soma de verificação publicada.",
+      "ttsIntro": "As vozes que leem respostas em voz alta neste servidor. Basta uma por cada língua que as pessoas falam. Sem nenhuma, cada dispositivo lê com a sua própria.",
+      "absent": "Este servidor ainda não tem serviço de voz. Com ele, a fala é transcrita aqui e não sai para lado nenhum, incluindo ditados longos, e o Bragnan pode ler com vozes próprias.",
+      "installService": "Instalar o serviço de voz",
+      "installServiceInfo": "Primeiro, você vê o que ele ocupa neste servidor. Nada é instalado até você confirmar.",
+      "advised": "Recomendado",
+      "advisedInfo": "O melhor para a sua língua que este servidor tem capacidade para suportar.",
+      "notYours": "Não conhece a sua língua ({language}).",
+      "otherModels": "{count, plural, one {# outro modelo} other {# outros modelos}}",
+      "otherVoices": "{count, plural, one {# voz noutra língua} other {# vozes noutras línguas}}",
+      "size": "{size} para transferir",
+      "ram": "Ocupa cerca de {memory} de memória enquanto funciona, e devolve-a {$voiceRestMinutes} minutos depois.",
+      "follow": "Ver o progresso",
+      "measureInfo": "Faz com que escreva ou leia alguns segundos, para saber quão rápido é neste servidor. Nada muda.",
+      "good": {
+        "parakeet-ultra": "O mais exato, e rápido mesmo num servidor pequeno. Conhece 25 línguas da Europa.",
+        "whisper-tiny": "O mais leve, com muitos erros: para um servidor muito pequeno. Cerca de cem línguas.",
+        "whisper-base": "Leve, com alguns erros. Cerca de cem línguas.",
+        "whisper-small": "Mais exato do que o Whisper base, e mais lento. Cerca de cem línguas."
+      },
+      "window": {
+        "title": "Instalar {name}",
+        "before": "{size} são transferidos de {host}, depois verificados. Licença: {license}.",
+        "waiting": "A transferência está prestes a começar…",
+        "receiving": "A transferir…",
+        "checking": "A verificar os ficheiros…",
+        "received": "{done} de {total}",
+        "background": "Continuar em segundo plano",
+        "backgroundInfo": "O servidor continua por si próprio. Pode sair desta página e ver o progresso novamente a partir do modelo.",
+        "ready": "{name} está instalado.",
+        "notYet": "Por agora, o navegador ou o telefone de cada pessoa transcreve o que dizem. Este servidor pode fazê-lo a partir de agora.",
+        "useForAll": "Usar para todos",
+        "useForAllInfo": "O que as pessoas dizem passa a ser transcrito por este servidor, a menos que tenham escolhido outra coisa para si próprias. Pode alterá-lo neste ecrã.",
+        "uses": {
+          "stt": "Passa a ser usado para o que este servidor transcreve.",
+          "tts": "Lê para as pessoas que escolheram este servidor, em O meu Bragnan, Voz.",
+          "who": "As próximas gravações dizem quem fala: “Voz 1”, “Voz 2”."
+        }
+      }
     },
     "conversationNeeds": "Ative 'Ler respostas em voz alta' primeiro.",
-    "manageModels": "Modelos de voz deste servidor",
     "voicesNone": "Este fornecedor não fornece uma lista das suas vozes: digite o nome da que deseja.",
-    "systemFalters": "Neste dispositivo, este servidor escuta em vez do navegador: desde o iOS 27, o ditado dos iPhones e iPads para de responder após a primeira vez."
+    "systemFalters": "Neste dispositivo, este servidor escuta em vez do navegador: desde o iOS 27, o ditado dos iPhones e iPads para de responder após a primeira vez.",
+    "listen": {
+      "title": "Quando fala",
+      "intro": "O que transcreve o seu ditado, as suas mensagens de voz e as suas gravações.",
+      "by": "Transcrito por",
+      "instance": "Conforme decidido para todos",
+      "now": {
+        "system": "Agora: o navegador ou o telefone de cada pessoa.",
+        "local": "Agora: este servidor. O que diz fica nele.",
+        "provider": "Agora: {provider}. Não precisa de chave própria, e o que custa conta nos seus orçamentos."
+      },
+      "forAll": "Para todos",
+      "forAllInfo": "Abre Administração, Voz: o que transcreve a fala para todos, e os modelos deste servidor.",
+      "cost": "O fornecedor cobra por cada gravação. Conta nos seus orçamentos quando o preço é conhecido."
+    },
+    "speak": {
+      "title": "Quando o Bragnan fala",
+      "intro": "O que lhe lê as respostas e como.",
+      "by": "Lido em voz alta por",
+      "hints": {
+        "system": "Grátis, nada para configurar. As vozes são as do seu dispositivo.",
+        "local": "Este servidor lê as respostas: elas não são enviadas para nenhum outro lugar para isso. As vozes são as instaladas nele.",
+        "provider": "As respostas a ler vão para o fornecedor que escolher, que cobra por elas."
+      },
+      "cost": "O fornecedor cobra por cada resposta lida em voz alta. Isso conta nos seus orçamentos quando o preço é conhecido.",
+      "none": "Este servidor ainda não tem voz: o seu dispositivo lê com uma voz própria. Um administrador adiciona uma em Administração, Voz."
+    },
+    "everyone": {
+      "deviceHint": "Grátis, nada para instalar. Em alguns iPhones, o ditado para de responder.",
+      "devicePrivacy": "O navegador ou o telefone pode enviar o que as pessoas dizem ao fabricante, por exemplo Google, Apple ou Microsoft.",
+      "serverHint": "Grátis. O que as pessoas dizem fica neste servidor, mesmo um ditado longo.",
+      "serviceMissing": "Este servidor ainda não tem serviço de voz. É instalado neste ecrã.",
+      "serverMissing": "Ainda não há nenhum modelo instalado que transcreva a fala. Escolha um neste ecrã: o recomendado está no topo.",
+      "providerHint": "Ninguém precisa de uma chave própria. O fornecedor cobra à conta dele, e o uso de cada pessoa conta nos seus orçamentos.",
+      "providerMissing": "Nenhum dos fornecedores partilhados com todos transcreve a fala. Adicione ou partilhe um em Administração, Modelos partilhados.",
+      "providerFirst": "Escolha o fornecedor primeiro.",
+      "providerGone": "Este fornecedor está desativado ou já não é partilhado: o navegador ou o telefone de cada pessoa passa a transcrever. Escolha outro."
+    }
   },
   "wake": {
     "title": "Acordar o Bragnan por voz",
@@ -11488,7 +11554,7 @@
       "engine": "O Bragnan funciona {engine, select, none {sem contêineres, como serviços desta máquina} podman {em contêineres, com Podman} other {em contêineres, com Docker}}.",
       "needs": "Usa até {need} de memória.",
       "memory": "Usa até {need} de memória; {free} estão livres agora.",
-      "short": "Isso é mais do que está livre: o servidor pode ficar lento ou parar outros serviços.",
+      "short": "O seu máximo é mais do que o que está livre agora: nesses momentos, o servidor pode ficar lento ou interromper outros serviços.",
       "running": "Em execução",
       "stopped": "Parado",
       "absent": "Não instalado",
@@ -11549,6 +11615,13 @@
         "name": "Túneis (WireGuard, Tailscale)",
         "what": "Permite que o assistente chegue a sites por uma ligação de casa ou uma VPN, quando um site recusa o endereço deste servidor. Depois de ativo, cada pessoa configura a sua em O meu Bragnan, Vias de saída.",
         "removing": "As vias de saída por WireGuard ou Tailscale deixam de funcionar, e o que passa apenas por elas para com elas: nada sai diretamente em vez disso. Voltam se o instalar novamente."
+      },
+      "needsRest": "Cerca de {rest} de memória em repouso, {need} no máximo.",
+      "memoryRest": "Ocupa cerca de {rest} de memória em repouso e {need} no máximo enquanto trabalha; {free} estão livres agora.",
+      "most": {
+        "voice": "O máximo depende dos modelos que escolher depois: cada um ocupa a sua memória enquanto trabalha e depois a devolve. Um modelo é suficiente para ditado.",
+        "antivirus": "O máximo só é atingido por um momento, quando ele carrega as suas novas listas.",
+        "sandbox": "Cada programa ou navegador que ele executa adiciona a sua própria memória, enquanto estiver em execução."
       }
     },
     "memory": {
@@ -15133,8 +15206,8 @@
       },
       "feature_edit_messages": {
         "name": "Alterar uma mensagem",
-        "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas.",
-        "value_on": "Ativado: as pessoas alteram as mensagens que enviaram",
+        "about": "As pessoas alteram uma mensagem que enviaram, ou relançam-na tal como estava, e o Bragnan responde-lhe outra vez a partir daí. A primeira versão da conversa mantém-se, e as setas por baixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode ser alterada, e uma relançada desde o início é enviada uma segunda vez; as versões já existentes continuam a poder ser lidas.",
+        "value_on": "Ativado: as pessoas alteram as mensagens que enviaram, ou relançam-nas",
         "value_off": "Desativado: uma mensagem permanece como foi enviada"
       },
       "feature_thoughts": {
@@ -15509,6 +15582,16 @@
         "minutes_60": "Depois de 1 hora",
         "minutes_240": "Depois de 4 horas",
         "minutes_480": "Depois de 8 horas"
+      },
+      "dictation": {
+        "name": "Ditado para todos",
+        "about": "O que transcreve o que as pessoas dizem quando ditam ou enviam uma mensagem de voz, a menos que tenham escolhido outra coisa em O meu Bragnan, Voz.",
+        "by": "Transcrito por",
+        "by_device": "O navegador ou o telefone de cada pessoa",
+        "by_server": "Este servidor",
+        "by_provider": "Um fornecedor partilhado",
+        "provider": "Fornecedor",
+        "model": "Modelo"
       }
     },
     "amounts": {
@@ -16847,6 +16930,12 @@
     "options": "Opções para esta mensagem",
     "whole": "Ver a mensagem completa",
     "yours": "Seu pedido",
+    "again": {
+      "name": "Relançar",
+      "anew": "Relançar desde o início",
+      "goesOn": "O mesmo pedido continua com o que já tinha encontrado. Nada é enviado uma segunda vez.",
+      "about": "Respondo à mesma mensagem desde o início. Esta resposta mantém-se: as setas por baixo da sua mensagem vão de uma para a outra. Custa tanto como um novo pedido."
+    },
     "edit": "Editar",
     "editing": "Está a alterar uma mensagem",
     "editLeave": "Deixar como estava",
@@ -17393,7 +17482,8 @@
     "askedOff": "Pedido para desativar",
     "askedOffInfo": "Pediu para o desativar {when}. Será informado assim que um administrador responder.",
     "whyOff": "Porque deveria ser desativado?",
-    "sentOff": "Pedido para desativar: {name}. Será informado da resposta."
+    "sentOff": "Pedido para desativar: {name}. Será informado da resposta.",
+    "askAdministrators": "Pedir aos administradores"
   },
   "tips": {
     "kept": {
@@ -17844,6 +17934,18 @@
         "name": "No trabalho",
         "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
       }
+    },
+    "wish": {
+      "ask": "Peça ao Bragnan para o fazer",
+      "about": "Diga o que quer ver nela: o seu assistente escolhe os widgets e organiza-os. Pode mudar tudo depois.",
+      "example": "Uma página para o meu jardim: o que fazer esta semana, o tempo e a lista das minhas plantas",
+      "ideas": {
+        "week": "A minha semana: calendário, tarefas e tempo",
+        "project": "Um projeto: as suas etapas, uma tabela e as minhas notas",
+        "news": "Todas as manhãs: as minhas mensagens, o meu dia e o que me espera"
+      },
+      "send": "Preparar o pedido",
+      "request": "Faça uma página para mim: {wish}"
     },
     "kinds": {
       "answer": {

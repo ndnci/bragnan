@@ -171,22 +171,41 @@ async fn instance(voice: Option<String>) -> Instance {
 }
 
 async fn instance_with(voice: Option<String>, wake: &'static str, interpreter: &'static str) -> Instance {
-    let db = fresh_db().await;
+    instance_told(
+        voice,
+        &[
+            ("BRAGNAN_WAKE_PHRASE", wake),
+            ("BRAGNAN_FEATURE_INTERPRETER", interpreter),
+        ],
+    )
+    .await
+}
+
+/// The API over a database, set up with these variables.
+fn api(db: &bragnan_db::Db, voice: Option<&str>, told: &[(&str, &str)]) -> Router {
     let storage = std::env::temp_dir().join(format!("bragnan-voice-{}", Uuid::now_v7()));
-    let cfg = Config::from_lookup(move |k| match k {
-        "BRAGNAN_MODE" => Some("test".into()),
-        "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
-        "DATABASE_URL" => Some("postgres://unused".into()),
-        "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
-        "BRAGNAN_WAKE_PHRASE" => Some(wake.to_owned()),
-        "BRAGNAN_FEATURE_INTERPRETER" => Some(interpreter.to_owned()),
-        "BRAGNAN_VOICE_URL" => voice.clone(),
-        "BRAGNAN_VOICE_TOKEN" => voice.as_ref().map(|_| TOKEN.to_owned()),
-        _ => None,
-    })
-    .expect("config");
+    let mut vars: std::collections::HashMap<String, String> = [
+        ("BRAGNAN_MODE", "test"),
+        ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
+        ("DATABASE_URL", "postgres://unused"),
+        ("BRAGNAN_STORAGE_DIR", &storage.to_string_lossy()),
+    ]
+    .iter()
+    .chain(told)
+    .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+    .collect();
+    if let Some(url) = voice {
+        vars.insert("BRAGNAN_VOICE_URL".into(), url.into());
+        vars.insert("BRAGNAN_VOICE_TOKEN".into(), TOKEN.into());
+    }
+    let cfg = Config::from_lookup(move |k| vars.get(k).cloned()).expect("config");
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
-    let app = router(AppState::new(cfg, db.clone(), envelope));
+    router(AppState::new(cfg, db.clone(), envelope))
+}
+
+async fn instance_told(voice: Option<String>, told: &[(&str, &str)]) -> Instance {
+    let db = fresh_db().await;
+    let app = api(&db, voice.as_deref(), told);
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
         .await
         .unwrap()
@@ -369,6 +388,110 @@ async fn speech_goes_where_each_person_chose() {
     )
     .await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+}
+
+/// What an administrator chose writes down what people say (ADR-0287), until one of them chooses otherwise.
+#[tokio::test]
+async fn what_writes_speech_down_is_chosen_for_everyone() {
+    let heard: Heard = Arc::default();
+    let service = voice_service(heard.clone()).await;
+    let mut i = instance_told(Some(service.clone()), &[("BRAGNAN_DICTATION", "server")]).await;
+    let settings = "/api/v1/voice/settings";
+    let (_, v) = json_call(&i.app, i.web("GET", settings, Value::Null)).await;
+    assert_eq!(
+        (
+            &v["as_instance"],
+            &v["mode"],
+            &v["everyone"]["mode"],
+            &v["speak_mode"]
+        ),
+        (&json!(true), &json!("local"), &json!("local"), &json!("system"))
+    );
+    let (s, v) = json_call(&i.app, i.audio("/api/v1/voice/transcribe", "audio/webm")).await;
+    assert_eq!((s, &v["text"]), (StatusCode::OK, &json!("bonjour")));
+    // The words so far, while the person still speaks.
+    let (s, _) = json_call(
+        &i.app,
+        i.audio("/api/v1/voice/transcribe?preview=true", "audio/webm"),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(heard.lock().unwrap().len(), 2);
+    // Listening and reading aloud are two choices.
+    let hello = json!({ "text": "Bonjour", "language": "fr" });
+    let (s, _, _) = call(&i.app, i.web("POST", "/api/v1/voice/speak", hello.clone())).await;
+    assert_eq!(s, StatusCode::CONFLICT);
+    let aloud = json!({ "as_instance": true, "mode": "system", "speak_mode": "local", "rate": 1.0,
+                        "speak_replies": true, "conversation": false });
+    let (s, v) = json_call(&i.app, i.web("PUT", settings, aloud)).await;
+    assert_eq!(
+        (s, &v["mode"], &v["speak_mode"]),
+        (StatusCode::OK, &json!("local"), &json!("local"))
+    );
+    let (s, _, _) = call(&i.app, i.web("POST", "/api/v1/voice/speak", hello)).await;
+    assert_eq!(s, StatusCode::OK);
+
+    // One person prefers their own device, and leaves it to the administrators again.
+    let mine = |as_instance: bool| {
+        json!({ "as_instance": as_instance, "mode": "system", "speak_mode": "system", "rate": 1.0,
+                "speak_replies": false, "conversation": false })
+    };
+    for (as_instance, status) in [(false, StatusCode::CONFLICT), (true, StatusCode::OK)] {
+        let (s, _) = json_call(&i.app, i.web("PUT", settings, mine(as_instance))).await;
+        assert_eq!(s, StatusCode::OK);
+        let (s, _) = json_call(&i.app, i.audio("/api/v1/voice/transcribe", "audio/webm")).await;
+        assert_eq!(s, status, "{as_instance}");
+    }
+
+    // A provider shared with everyone: nobody needs a key of their own.
+    let (_, p) = json_call(
+        &i.app,
+        i.web(
+            "POST",
+            "/api/v1/providers",
+            json!({ "kind": "fake", "shared": true }),
+        ),
+    )
+    .await;
+    let id = p["id"].as_str().unwrap().to_owned();
+    let told = [
+        ("BRAGNAN_DICTATION", "provider"),
+        ("BRAGNAN_DICTATION_PROVIDER", id.as_str()),
+    ];
+    i.app = api(&i.db, Some(&service), &told);
+    let (_, v) = json_call(&i.app, i.web("GET", settings, Value::Null)).await;
+    assert_eq!(
+        (&v["everyone"]["mode"], &v["everyone"]["provider_id"], &v["mode"]),
+        (&json!("provider"), &p["id"], &json!("provider"))
+    );
+    let (s, v) = json_call(
+        &i.app,
+        i.audio("/api/v1/voice/transcribe?seconds=12", "audio/webm"),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert!(v["text"].as_str().unwrap().starts_with("Offline test transcript"));
+    // The words so far would be paid each time: only this server gives them.
+    let (s, v) = json_call(
+        &i.app,
+        i.audio("/api/v1/voice/transcribe?preview=true", "audio/webm"),
+    )
+    .await;
+    assert_eq!(
+        (s, &v["fields"][0]["code"]),
+        (StatusCode::UNPROCESSABLE_ENTITY, &json!("not_allowed")),
+        "{v}"
+    );
+    // Turned off, it leaves people with their own device rather than with an error.
+    sqlx::query("UPDATE model_providers SET enabled = false")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let (_, v) = json_call(&i.app, i.web("GET", settings, Value::Null)).await;
+    assert_eq!(
+        (&v["everyone"]["mode"], &v["mode"]),
+        (&json!("system"), &json!("system"))
+    );
 }
 
 #[tokio::test]

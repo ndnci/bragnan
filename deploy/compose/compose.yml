@@ -612,7 +612,7 @@ services:
       start_period: 10s
       retries: 3
     networks: [internal]
-    # Whisper small needs about 1.2 GB; tiny and base, and the voices, much less.
+    # A ceiling, not what it takes: about 75 MB while nobody speaks. Parakeet needs about 1.2 GB while it writes, as Whisper small.
     mem_limit: ${BRAGNAN_VOICE_MEMORY:-2g}
     cpus: ${BRAGNAN_VOICE_CPUS:-2}
     pids_limit: 128

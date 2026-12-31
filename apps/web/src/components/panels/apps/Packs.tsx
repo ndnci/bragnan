@@ -40,6 +40,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option } from "@/lib/options";
 import { useSkillText } from "@/lib/skills";
 import { usePanelRoute, useUi } from "@/lib/store";
+import { AskAdministrators } from "../../AskAdministrators";
 import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { MultiSelect } from "../../Select";
@@ -76,7 +77,6 @@ export function Packs({ views }: { views: ReactNode }) {
   const { entry } = usePanelRoute("skills");
   const go = useUi((s) => s.go);
   const role = useMe().data?.role;
-  const openSettings = useUi((s) => s.openSettings);
   const list = usePacks();
   const read = useReadPack();
   const [file, setFile] = useState<Read | null>(null);
@@ -128,11 +128,7 @@ export function Packs({ views }: { views: ReactNode }) {
         <Alert color="yellow">
           <div className="flex flex-col items-start gap-2">
             {t(opens(role, "features") ? "off" : "offForYou")}
-            {opens(role, "features") && (
-              <Button size="xs" variant="default" onClick={() => openSettings("features")}>
-                {t("turnOn")}
-              </Button>
-            )}
+            <AskAdministrators feature="packs" />
           </div>
         </Alert>
       )}

@@ -83,8 +83,8 @@ const USED: &str = "
         UNION SELECT provider_id, model, user_id, workspace_id, 'models' FROM media_routes
         UNION SELECT provider_id, stt_model, user_id, NULL::uuid, 'voice' FROM voice_settings
                WHERE mode = 'provider' AND stt_model IS NOT NULL
-        UNION SELECT provider_id, tts_model, user_id, NULL::uuid, 'voice' FROM voice_settings
-               WHERE mode = 'provider' AND tts_model IS NOT NULL
+        UNION SELECT speak_provider_id, tts_model, user_id, NULL::uuid, 'voice' FROM voice_settings
+               WHERE speak_mode = 'provider' AND tts_model IS NOT NULL
         UNION SELECT embedding_provider_id, embedding_model, NULL::uuid, NULL::uuid, 'memory' FROM instance_settings
                WHERE embedding_provider_id IS NOT NULL AND embedding_model IS NOT NULL
     ), told AS (

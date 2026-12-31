@@ -807,7 +807,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
         givesWay: givesWay(p),
         handedBy: handedBy(p) ?? v.handedBy,
-        cancelRequested: p.cancel_requested ?? v.cancelRequested,
+        // It stopped: taken up again, nothing asks it to stop any more.
+        cancelRequested: !terminal.has(phase) && (p.cancel_requested ?? v.cancelRequested),
       }));
       if (phase === "paused") setPresence(now.stopped?.limit ? "waitingConfirmation" : "idle");
       if (phase === "waiting_user") setPresence("waitingConfirmation");

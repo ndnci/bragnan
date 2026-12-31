@@ -152,6 +152,12 @@ describe("limiter", () => {
     const first = l.run(() => new Promise((r) => (release = () => r(1))));
     const second = l.run(async () => 2);
     await expect(l.run(async () => 3)).rejects.toBeInstanceOf(BusyError);
+    const patient = new Limiter(1, 8);
+    const under = patient.run(() => new Promise((r) => setTimeout(() => r(1), 20)));
+    // Something to look at does not stand in line.
+    await expect(patient.run(async () => 2, false)).rejects.toBeInstanceOf(BusyError);
+    await under;
+    expect(await patient.run(async () => 2, false)).toBe(2);
     release();
     expect(await Promise.all([first, second])).toEqual([1, 2]);
   });

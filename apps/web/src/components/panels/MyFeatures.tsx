@@ -1,12 +1,13 @@
 "use client";
 
-import { Button, SegmentedControl, Textarea, TextInput } from "@mantine/core";
-import { IconEye, IconEyeOff, IconSearch, IconSend } from "@tabler/icons-react";
+import { Button, SegmentedControl, TextInput } from "@mantine/core";
+import { IconEye, IconEyeOff, IconSearch } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Alert } from "@/components/Alert";
+import { AskForFeature } from "@/components/AskAdministrators";
 import { useCan } from "@/lib/access";
-import { type OfferedFeature, useAskForFeature, useOfferedFeatures } from "@/lib/api";
+import { type OfferedFeature, useOfferedFeatures } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { FEATURE_GROUPS, type FeatureFilter, shownFeatures, useFeatureWords } from "@/lib/features";
 import { useHiddenFeatures } from "@/lib/preferences";
@@ -14,10 +15,7 @@ import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { Explained, InfoBadge } from "../Explain";
 import { FeatureIcon } from "../FeatureIcon";
-import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
-
-/** The server keeps no more (`feature_requests::MAX_NOTE`). */
-const MOST = 500;
+import { Card, Empty, PanelSkeleton } from "./ui";
 
 /**
  * My Bragnan → Features (ADR-0238): everything Bragnan can do here. What is on can be taken out of one's own menus;
@@ -162,7 +160,7 @@ function Feature({
         </div>
       </div>
       {asking ? (
-        <Ask id={f.id} on={f.on} name={name} onClose={() => setAsking(false)} />
+        <AskForFeature id={f.id} on={f.on} name={name} onClose={() => setAsking(false)} />
       ) : (
         <div className="mt-auto flex flex-wrap gap-2 empty:hidden">
           {f.on && f.menus && <Hide id={f.id} name={name} hidden={hidden} />}
@@ -218,56 +216,5 @@ function Hide({ id, name, hidden }: { id: string; name: string; hidden: boolean 
         {word}
       </Button>
     </Explained>
-  );
-}
-
-/** The reason goes with the request: the administrators decide with it. */
-function Ask({ id, on, name, onClose }: { id: string; on: boolean; name: string; onClose: () => void }) {
-  const t = useTranslations("offered");
-  const all = useTranslations("common");
-  const notify = useNotify();
-  const ask = useAskForFeature();
-  const [note, setNote] = useState("");
-  return (
-    <form
-      className="flex flex-col gap-2"
-      onSubmit={(e) => {
-        e.preventDefault();
-        ask.mutate(
-          { id, note: note.trim() },
-          {
-            onSuccess: () => (notify.saved(t(on ? "sentOff" : "sent", { name })), onClose()),
-            onError: notify.error,
-          },
-        );
-      }}
-    >
-      <Textarea
-        data-autofocus
-        autoFocus
-        label={t(on ? "whyOff" : "why")}
-        description={t("whyHelp")}
-        maxLength={MOST}
-        autosize
-        minRows={2}
-        value={note}
-        onChange={(e) => setNote(e.currentTarget.value)}
-      />
-      <div className="flex flex-wrap gap-2">
-        <Explained info={t("sendInfo")}>
-          <Button
-            type="submit"
-            size="xs"
-            loading={ask.isPending}
-            leftSection={<IconSend size={14} aria-hidden="true" />}
-          >
-            {t("send")}
-          </Button>
-        </Explained>
-        <Button size="xs" variant="subtle" color="gray" onClick={onClose}>
-          {all("cancel")}
-        </Button>
-      </div>
-    </form>
   );
 }

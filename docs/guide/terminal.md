@@ -96,7 +96,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 
 | Command | What it does |
 |---|---|
-| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (one that failed), `cancel` |
+| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (launches one again: where it stopped, or from the beginning with `--anew`), `cancel` |
 | `bragnan requests accept <id>` | in its conversation, your assistant [stops asking before it acts](accept-everything.md), and what waits goes on; `--off` takes it back |
 | `bragnan requests fast <id>` | it answers now with what it has found, in [fast mode](fast-mode.md); `--off` gives it its time back |
 | `bragnan requests urgent <id>` | this one goes first; the others go on by themselves after it, or at once with `--off` |

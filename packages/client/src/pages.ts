@@ -100,6 +100,8 @@ export function leastOf(kind: string): readonly [number, number] {
 }
 
 export const STARTS = ["blank", "day", "work"] as const;
+/** Wishes offered to who asks Bragnan for a page: `pages.wish.ideas` has their words. */
+export const WISHES = ["week", "project", "news"] as const;
 export type Start = (typeof STARTS)[number];
 
 /** The kinds a page can still take. An answer comes from under an answer, never from the list. */

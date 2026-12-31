@@ -60,6 +60,7 @@
     "./support": "./src/support.ts",
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
+    "./voice": "./src/voice.ts",
     "./sound": "./src/sound.ts",
     "./folders": "./src/folders.ts",
     "./imports": "./src/imports.ts",
