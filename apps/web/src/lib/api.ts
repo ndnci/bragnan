@@ -29,7 +29,6 @@ import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
-import { goesOn as goalGoesOn } from "@bragnan/client/goals";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
 import { copies, forgetHere } from "./offline/device";
@@ -1774,6 +1773,7 @@ export const billingKeys = {
   uses: ["models", "uses"] as const,
   prices: ["models", "prices"] as const,
   budgets: ["budgets"] as const,
+  everyUsage: ["usage"] as const,
   usage: (days: number) => ["usage", days] as const,
 };
 
@@ -2009,6 +2009,7 @@ export function useSetCurrency() {
 export function useUsage(days: number) {
   return useQuery({
     queryKey: billingKeys.usage(days),
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/usage", { params: { query: { days } } })),
   });
 }
@@ -2018,6 +2019,7 @@ export function useUsage(days: number) {
 export const memoryKeys = {
   all: ["memory"] as const,
   status: ["memory", "status"] as const,
+  everyItem: ["memory", "items"] as const,
   items: (filter: object) => ["memory", "items", filter] as const,
   item: (id: string) => ["memory", "item", id] as const,
   everyContext: ["memory", "contexts"] as const,
@@ -2031,6 +2033,7 @@ export const memoryKeys = {
   graph: (center: string | null, kinds: string, depth = 2) =>
     ["memory", "graph", center, kinds, depth] as const,
   universe: ["memory", "universe"] as const,
+  everyPerson: ["memory", "people"] as const,
   people: (q: string) => ["memory", "people", q] as const,
   duplicates: ["memory", "people-duplicates"] as const,
   birthdays: ["memory", "birthdays"] as const,
@@ -2602,6 +2605,7 @@ export function useMergePerson() {
 export function useBirthdays() {
   return useQuery({
     queryKey: memoryKeys.birthdays,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/people/birthdays", { params: { query: { days: 60 } } })),
   });
 }
@@ -2677,6 +2681,7 @@ export type TaskQuery = {
 export function useTasks(q: TaskQuery) {
   return useQuery({
     queryKey: taskKeys.list(q),
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query: q } })),
   });
 }
@@ -2983,6 +2988,7 @@ export function useReminders(enabled: boolean) {
   return useQuery({
     queryKey: inboxKeys.reminders,
     enabled,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/reminders")),
   });
 }
@@ -3614,7 +3620,7 @@ export const filesQuery = (q: FileQuery) => ({
 });
 
 export function useFiles(q: FileQuery) {
-  return useQuery(filesQuery(q));
+  return useQuery({ ...filesQuery(q), refetchInterval: LIVE_REREAD_MS });
 }
 
 export function useFile(id: string | null) {
@@ -6382,6 +6388,7 @@ export function useCalendarEvents(from: string, to: string) {
     queryKey: calendarKeys.events(from, to),
     queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: { from, to } } })),
     placeholderData: (previous) => previous,
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -6474,14 +6481,14 @@ export function useStartCalendarOAuth() {
 
 // Goals the assistant keeps at (ADR-0193).
 
-const goalsKey = ["goals"] as const;
+export const goalsKey = ["goals"] as const;
 
 /** The person's goals; followed while one of them goes on by itself. */
 export function useGoals() {
   return useQuery({
     queryKey: goalsKey,
     queryFn: () => unwrap(api.GET("/api/v1/goals")),
-    refetchInterval: (q) => (q.state.data?.goals.some(goalGoesOn) ? 5_000 : false),
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -6715,23 +6722,23 @@ export interface BankFilter {
   to: string;
 }
 
-const bankKeys = {
+export const bankKeys = {
   all: ["bank"] as const,
   overview: ["bank", "overview"] as const,
   lines: (f: BankFilter) => ["bank", "lines", f] as const,
   banks: (country: string) => ["bank-choices", country] as const,
 };
 
-/** The banks and their accounts, looked at again while one of them is being read. */
+/** The banks and their accounts. */
 export function useBank() {
   return useQuery({
     queryKey: bankKeys.overview,
     queryFn: () => unwrap(api.GET("/api/v1/bank")),
-    refetchInterval: (q) => (q.state.data?.sources.some((s) => s.reading) ? 3000 : false),
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
-const healthKeys = { all: ["health-data"] as const };
+export const healthKeys = { all: ["health-data"] as const };
 
 /** What the person's phones sent, and who may read it (ADR-0217). */
 export function useHealthData() {
@@ -6744,6 +6751,7 @@ export function useHealthData() {
 export function useHealthDays(from: string, to: string) {
   return useQuery({
     queryKey: [...healthKeys.all, "days", from, to],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/health-data/days", { params: { query: { from, to } } })),
   });
 }

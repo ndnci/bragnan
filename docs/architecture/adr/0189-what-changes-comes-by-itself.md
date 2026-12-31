@@ -29,6 +29,15 @@ the same thing to everyone who had a page open, whether something had changed or
   some work and ends with it (it is decided from what was read), when it is the slow one, or when it is listed there with why nothing can
   tell of it: the load of the processor, a clock, a browser in another service.
 
+### Since 2026-12-31: the rest of what widgets show
+
+- **Tasks, files, calendars, what is remembered, health, goals, bank accounts and spending** have their word too (`tasks`, `files`, `calendar`,
+  `memory`, `health`, `goals`, `bank`, `spending`): the widgets of a page (ADR-0260) follow each other, on every device.
+- **Only what somebody sees is told.** What Bragnan writes for itself on the same rows, such as when a memory was last used or where a
+  synchronization stopped, says nothing.
+- **What is being typed is not taken away.** A form over something that changes elsewhere starts again from what is new only when nothing in it is
+  unsaved; otherwise it stays and says so (`KeptForm`). A task saves the fields that were changed, not all of them.
+
 ## Not chosen
 
 - **WebSockets**: they serve two sides that both talk all the time. Here the server talks and the page calls its ordinary addresses, which

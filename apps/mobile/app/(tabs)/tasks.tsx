@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
@@ -37,6 +38,7 @@ export default function Tasks() {
   };
   const tasks = useQuery({
     queryKey: ["tasks", instance?.id, query],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query } })),
     placeholderData: (before) => before,
   });

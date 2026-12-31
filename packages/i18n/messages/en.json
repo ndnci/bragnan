@@ -16,6 +16,11 @@
     "copied": "Copied",
     "save": "Save",
     "saved": "Saved",
+    "kept": {
+      "title": "This has just changed elsewhere",
+      "about": "Somebody else, your assistant or another device changed it. What you wrote here is not saved yet, and is still here: save it to keep it.",
+      "take": "Show the new version"
+    },
     "back": "Back",
     "continue": "Continue",
     "finish": "Finish",
