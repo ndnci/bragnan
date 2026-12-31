@@ -605,8 +605,9 @@ said name bragnan.example.ts.net"
 
 echo "Whether everything runs, on both engines"
 {
-  sed -n '/^wait_healthy() {/,/^}/p' "$tmp/install.sh"
+  sed -n '/^states_of() {/,/^}/p; /^wait_healthy() {/,/^}/p' "$tmp/install.sh"
   cat <<'EOF'
+without_containers() { return 1; }
 dc() { echo id; }
 sleep() { exit 9; } # it waits
 docker() { printf '%s\n' "$SAYS"; }

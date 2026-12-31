@@ -685,7 +685,7 @@
     {
       "id": "server_terminal",
       "name": "Terminal of the server",
-      "about": "Administrators open a terminal of the server in the app, with a code from their authenticator app",
+      "about": "Administrators open a terminal of the server in the app, with a code from their authenticator app; install.sh terminal on allows it first",
       "group": "access",
       "switch": "own",
       "default": false,

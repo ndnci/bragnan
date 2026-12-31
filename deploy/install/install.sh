@@ -399,9 +399,9 @@ outside_agents|off||sensitive|Agents outside Bragnan|People add agents that run 
 virtual_cards|off||sensitive|Virtual cards|Bragnan makes a card with a limit for one payment, that the person approves
 single_sign_on|off|||Single sign-on|People sign in with the account of their company or school
 custom_roles|off|||Roles of your own|Roles besides the six that come with Bragnan, with the rights you choose
-server_terminal|off||sensitive|Terminal of the server|Administrators open a terminal of this server in the app, with a code from their authenticator app; install.sh terminal on allows it first
 your_phone|on|||Asking people's phones|Bragnan asks the phone app for a place, a contact or calendar events, and the person sends it or not
 phone_widgets|on|||Phone widgets and watch|Ask Bragnan from the home screen of a phone, and see what waits and the tasks of the day; on an Apple Watch, ask by voice
+server_terminal|off||sensitive|Terminal of the server|Administrators open a terminal of the server in the app, with a code from their authenticator app; install.sh terminal on allows it first
 security_check|on|||Weekly security check|Once a week, administrators are told of what is new in how the instance is set up and could let somebody in; Health has the checks at any time
 second_opinion|on|||A second opinion|Before a weighty action that nobody is asked about, the model checks that it fits what was asked, and asks if not
 own_checks|off|||Your own checks|People write a few lines of JavaScript that run before or after an action, and can have Bragnan ask, refuse, or hide part of a result
