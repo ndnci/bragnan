@@ -58,6 +58,7 @@ const NOT_ACTIONS = new Set([
   "instance.option",
   "instance.setting_request",
   "instance.setting_settled",
+  "instance.terminal",
   "mcp.token",
   "name.familyname",
   "name.formatted",
