@@ -234,7 +234,8 @@
     "answer_quantities": "要更改数量，请在此处说明或使用Bragnan应用。",
     "recommended": "推荐",
     "more_rows": "在 Bragnan 应用中增加更多行：{n}。",
-    "choose": "选择"
+    "choose": "选择",
+    "whole_way": "在 Google Maps 中查看完整路线"
   },
   "chat": {
     "not_linked": "此聊天未关联到Bragnan账户。在Bragnan中，打开我的Bragnan → 聊天，生成链接代码并发送至此。",

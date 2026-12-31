@@ -234,7 +234,8 @@
     "answer_quantities": "För att ändra kvantiteterna, säg till här eller använd Bragnan-appen.",
     "recommended": "rekommenderad",
     "more_rows": "Fler rader i Bragnan-appen: {n}.",
-    "choose": "Välj"
+    "choose": "Välj",
+    "whole_way": "Hela vägen i Google Maps"
   },
   "chat": {
     "not_linked": "Denna chatt är inte kopplad till ett Bragnan-konto. Öppna Bragnan, gå till Mitt Bragnan → Chattar, skapa en länkkod och skicka den hit.",

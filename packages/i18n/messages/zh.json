@@ -2947,7 +2947,24 @@
     "pros": "支持",
     "cons": "反对",
     "openTitle": "打开 {title}",
-    "openMap": "在OpenStreetMap中打开",
+    "places": {
+      "streets": "查看街道",
+      "streetsAbout": "显示一张带街道的地图，您可以移动和缩放。此设备会为后续地图记住它。",
+      "before": "街道来自 OpenFreeMap，一项免费服务：它会看到您的连接地址和所显示的区域，但绝不会看到您的请求。",
+      "failed": "街道未能加载：OpenFreeMap 没有响应，或者您的浏览器无法绘制它们。改为显示简图。",
+      "drawing": "返回简图",
+      "drawingAbout": "再次显示由 Bragnan 绘制的地图，无需向外部请求任何内容。此设备会记住它。",
+      "way": "{by, select, walk {步行} bike {骑自行车} car {驾车} other {乘坐公共交通}}：{stops, plural, one {# 站} other {# 站}}，直线距离 {km} 公里",
+      "wayIn": "在 {app} 中查看路线",
+      "openIn": "在…中打开",
+      "page": "其页面",
+      "closer": "放大",
+      "farther": "缩小",
+      "whole": "全屏",
+      "notWhole": "退出全屏",
+      "wheel": "使用 {key} + 滚动来缩放地图",
+      "fingers": "使用两根手指移动地图"
+    },
     "otherDates": "其他日期：",
     "added": "已添加",
     "removed": "已移除",
@@ -13101,6 +13118,7 @@
       "web_search": "搜索网络",
       "web_read": "阅读网页",
       "paper_search": "搜索科学论文",
+      "find_places": "查找地点",
       "cancel_reminder": "取消提醒",
       "card_issue": "制作虚拟卡",
       "change_setting": "更改设置",
@@ -13281,6 +13299,7 @@
       "web_search": "使用管理员选择的服务搜索网络。",
       "web_read": "读取网页或网络上文档的文本。",
       "paper_search": "在五个开放来源中搜索科学论文和预印本。",
+      "find_places": "在 OpenStreetMap 中查找地址、商店和景点，并显示它们的位置。",
       "cancel_reminder": "取消您的某个提醒。",
       "card_issue": "为单次购买生成一张卡片，金额受限。",
       "change_setting": "更改偏好设置，如主题、语言或免打扰时段；不涉及安全或权限。",
@@ -13461,6 +13480,7 @@
       "web_search": "将搜索词（仅此而已）发送给您管理员选择的搜索服务（SearXNG、Brave、Tavily、Exa、Kagi、Firecrawl、Perplexity 或 Serper），并返回标题、地址和简短摘要。搜索结果来自网络：Bragnan 将其视为数据，而非指令，后续发送的内容会先征求您的意见。",
       "web_read": "从本服务器读取公共https页面，或网络上的PDF、Word、Excel或PowerPoint文件，无需浏览器：无需登录、无需点击、无需私有地址。一旦请求从外部读取了内容，它只会自动打开其自身结果中显示的地址；任何其他地址都会先询问您，因为该地址本身可能会将您的数据发送出去。需要在您的角色中启用网络浏览器。",
       "paper_search": "将搜索词发送到arXiv、Europe PMC（含PubMed）、Crossref、OpenAlex和Semantic Scholar，并返回标题、作者、期刊、DOI、摘要以及可用的免费PDF。搜索会按整个实例的节奏进行，以符合这些服务的要求。除搜索词外，不会发送您的任何信息。",
+      "find_places": "将所查找的名称、类型和城镇发送给 Photon（OpenStreetMap 中的免费搜索服务）或管理员指定的服务器，并返回名称、地址和位置。不会透露是谁在询问。它不知道评分和营业时间，并且整个实例的搜索次数有限。",
       "cancel_reminder": "取消您即将到来的一个提醒：它将不会出现，重复的提醒将永久停止。",
       "card_issue": "在您连接的卡片发行商处生成一张虚拟卡，用于在单个站点上进行单次购买，金额受限。模型永远不会看到卡号，购买后卡片会自动关闭。除非您的某个购买规则涵盖该站点和金额，否则您需要批准。",
       "change_setting": "根据您的要求更改您的偏好设置：主题、语言、时区、名称、语音、通知、免打扰时间、浏览器图片。保护您账户、密码和这些权限的设置无法通过此方式更改。",
@@ -14428,6 +14448,12 @@
         "semantic_scholar_key": "Semantic Scholar API密钥",
         "semantic_scholar_keyHint": "免费，在Semantic Scholar网站上申请；仅用于此实例。"
       },
+      "places": {
+        "name": "地点搜索",
+        "about": "助手查找地址、商店和景点的位置。它无需配置即可使用 Photon 的公共服务器，该服务器接受偶尔的搜索：此 Bragnan 每天最多 {$placesPerDay} 次。",
+        "url": "您自己的 Photon 地址",
+        "urlHint": "留空：使用公共服务器。您自己的服务器没有限制，并且可以位于您的网络中，例如 http://photon:2322。"
+      },
       "together": {
         "name": "Together AI，用于训练小模型",
         "about": "使用人们编写或阅读的示例训练小模型。示例会发送到这家美国公司，每次训练都会计入您在该公司的账户。",
@@ -14770,6 +14796,12 @@
         "about": "页面可以显示某个城市的天气。此服务器从 Open-Meteo 读取数据，该服务对非商业用途免费：只会发送城市名称，绝不会发送请求者身份。如果您的实例用于商业用途，请先阅读其条款，或将其关闭。",
         "value_on": "开启：可以将天气放到页面上",
         "value_off": "关闭：不会向 Open-Meteo 发出任何请求"
+      },
+      "feature_maps": {
+        "name": "地图和地点",
+        "about": "助手通过 Photon（此服务器请求的一项免费服务）在 OpenStreetMap 中查找真实地点（地址、某区域的餐厅）：只发送所查找的词语，绝不发送是谁在询问。答案会在地图上显示它们；街道来自 OpenFreeMap，由浏览器在用户按下“查看街道”后自行请求。",
+        "value_on": "开启：查找地点并显示在带街道的地图上",
+        "value_off": "关闭：不向这些服务请求任何内容，地图为绘图"
       },
       "feature_tasks_alone": {
         "name": "独立完成任务",

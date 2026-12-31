@@ -165,6 +165,7 @@ workflow builds the web app around it. To try a recording locally, after `script
 
 ```sh
 cp apps/web/screenshots/.results/demo-data.json apps/web/public/
+pnpm --filter @bragnan/maps files
 cd apps/web && BRAGNAN_DEMO_BUILD=1 pnpm exec next build
 mkdir -p ../../.demo-site && rm -rf ../../.demo-site/demo && cp -R out ../../.demo-site/demo
 python3 -m http.server -d ../../.demo-site 8000   # then open http://localhost:8000/demo/

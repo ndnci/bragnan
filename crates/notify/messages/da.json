@@ -234,7 +234,8 @@
     "answer_quantities": "For at ændre mængderne, så sig det her eller brug Bragnan-appen.",
     "recommended": "anbefalet",
     "more_rows": "Flere rækker i Bragnan-appen: {n}.",
-    "choose": "Vælg"
+    "choose": "Vælg",
+    "whole_way": "Hele turen i Google Maps"
   },
   "chat": {
     "not_linked": "Denne chat er ikke forbundet til en Bragnan-konto. I Bragnan skal du åbne Min Bragnan → Chats, oprette en forbindelseskode og sende den her.",

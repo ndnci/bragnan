@@ -234,7 +234,8 @@
     "answer_quantities": "Miktarları değiştirmek için bunu burada belirtin veya Bragnan uygulamasını kullanın.",
     "recommended": "önerilen",
     "more_rows": "Bragnan uygulamasında daha fazla satır: {n}.",
-    "choose": "Seç"
+    "choose": "Seç",
+    "whole_way": "Tüm güzergâh Google Maps’te"
   },
   "chat": {
     "not_linked": "Bu sohbet bir Bragnan hesabına bağlı değil. Bragnan'da, Bragnan'ım → Sohbetler bölümünü açın, bir bağlantı kodu oluşturun ve buraya gönderin.",

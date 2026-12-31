@@ -39,6 +39,7 @@ const demoConfig: NextConfig = {
   transpilePackages: [
     "@bragnan/client",
     "@bragnan/i18n",
+    "@bragnan/maps",
     "@bragnan/presence",
     "@bragnan/sdk",
     "@bragnan/wake",
@@ -54,6 +55,7 @@ const config: NextConfig = {
   transpilePackages: [
     "@bragnan/client",
     "@bragnan/i18n",
+    "@bragnan/maps",
     "@bragnan/presence",
     "@bragnan/sdk",
     "@bragnan/wake",
@@ -82,6 +84,15 @@ const config: NextConfig = {
         source,
         headers: [{ key: "Cache-Control", value: "no-cache" }],
       })),
+      // The page of the streets (packages/maps) is shown inside an answer; its files are in a folder named by the
+      // version of the library, and ours among them change with a version of Bragnan.
+      {
+        source: "/maps/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Cache-Control", value: "no-cache" },
+        ],
+      },
     ];
   },
 };

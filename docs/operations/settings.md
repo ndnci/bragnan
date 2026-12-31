@@ -142,6 +142,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | [Tables](../guide/tables.md) people make, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, what is in them stays | `BRAGNAN_FEATURE_TABLES` |
 | [Pages](../guide/pages.md) people arrange with answers, tables, apps, notes and what their day holds, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, they are kept | `BRAGNAN_FEATURE_PAGES` |
 | The weather of a city on a [page](../guide/pages.md#the-weather), read by the server at [Open-Meteo](https://open-meteo.com/), which is free without a key for what is not commercial (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_WEATHER` |
+| Places the assistant looks for in OpenStreetMap, and [maps](../guide/answers.md#view-map) with their streets (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MAPS` |
 | The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | The assistant proposes better automations and repairs their programs ([Automations](automations.md#automations-that-improve)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_AUTOMATION_CARE` |
 | The assistant keeps at a goal, turn after turn ([Goals](../guide/goals.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_GOALS` |
@@ -178,6 +179,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
+| The [search of places](web-search.md#places): the address of a Photon of your own | `BRAGNAN_PLACES_URL` |
 | Together AI, to train small models: key, the most for everyone over thirty days | `BRAGNAN_TOGETHER_API_KEY_FILE`, `BRAGNAN_TOGETHER_MONTHLY_USD` |
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
 | Traces for a tracking tool (`off`, `langfuse` or `otlp`), its address, the project and the secret key of Langfuse, or the header that opens another tool and its value ([Traces](traces.md)) | `BRAGNAN_TRACES`, `BRAGNAN_TRACES_URL`, `BRAGNAN_TRACES_LANGFUSE_PROJECT`, `BRAGNAN_TRACES_LANGFUSE_KEY_FILE`, `BRAGNAN_TRACES_HEADER`, `BRAGNAN_TRACES_HEADER_VALUE_FILE` |

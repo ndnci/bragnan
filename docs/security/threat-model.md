@@ -378,6 +378,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - A player of another site (ADR-0180) opens only from a closed list of platforms, on an address made here from an identifier,
   after a click, in a sandboxed frame of another origin; `frame-src` names those addresses only. A page the assistant read can
   have a link written, not a frame opened, and cannot add a server to the list: that asks an administrator for the password.
+- The streets of a map (ADR-0280) are drawn after a press by a page of its own, whose policy lets it reach OpenFreeMap and nothing else; it is told points
+  and labels, as text, and nothing of the session. That service sees the address of the connection and the area shown, which is said beside the
+  button. `find_places` sends the words of a search to Photon from the server, so a steered model could put a secret in them, as in a
+  search on the web: the address it asks is fixed by the instance, and nobody else can read what is sent there.
 - A preview of a link (ADR-0235) is asked for without a click, so an address made by a steered model could carry a secret out. A page is read
   only when a search, a page or the person gave its address in the same conversation; for any other, only the home page of its
   registrable domain is, and nothing but the name and the icon of the site is shown. It is read by the server, through the guard of the network, by

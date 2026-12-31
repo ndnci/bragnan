@@ -234,7 +234,8 @@
     "answer_quantities": "لتغيير الكميات، قل ذلك هنا أو استخدم تطبيق Bragnan.",
     "recommended": "موصى به",
     "more_rows": "المزيد من الصفوف في تطبيق Bragnan: {n}.",
-    "choose": "اختر"
+    "choose": "اختر",
+    "whole_way": "المسار كاملاً في Google Maps"
   },
   "chat": {
     "not_linked": "هذه الدردشة غير مرتبطة بحساب Bragnan. في Bragnan، افتح Bragnan الخاص بي ← المحادثات، أنشئ رمز ربط وأرسله هنا.",

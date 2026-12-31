@@ -341,6 +341,7 @@
   "the_model_did_not_answer": "لم يجب النموذج.",
   "waiting_for_your_answer": "في انتظار إجابتك.",
   "waiting_for_your_approval": "في انتظار موافقتك.",
+  "looked_for_places_found": "تم البحث عن الأماكن: تم العثور على {n}.",
   "searched_scientific_papers_found": "تم البحث في الأوراق العلمية: تم العثور على {n}.",
   "read_a_page_on": "تمت قراءة صفحة على {host}.",
   "done": "{title}: تم",

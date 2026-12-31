@@ -341,6 +341,7 @@
   "the_model_did_not_answer": "Aucune réponse du modèle.",
   "waiting_for_your_answer": "En attente de votre réponse.",
   "waiting_for_your_approval": "En attente de votre approbation.",
+  "looked_for_places_found": "Lieux recherchés : {n} trouvé(s).",
   "searched_scientific_papers_found": "Articles scientifiques recherchés : {n} trouvé(s).",
   "read_a_page_on": "Page lue sur {host}.",
   "done": "{title} : fait",

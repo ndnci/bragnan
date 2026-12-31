@@ -234,7 +234,8 @@
     "answer_quantities": "数量を変更するには、ここでその旨を伝えるか、Bragnanアプリを使用してください。",
     "recommended": "おすすめ",
     "more_rows": "Bragnanアプリでさらに{n}行。",
-    "choose": "選択"
+    "choose": "選択",
+    "whole_way": "ルート全体を Google Maps で開く"
   },
   "chat": {
     "not_linked": "このチャットはBragnanアカウントにリンクされていません。Bragnanで「マイBragnan」→「チャット」を開き、リンクコードを作成してここに送信してください。",

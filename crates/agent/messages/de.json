@@ -341,6 +341,7 @@
   "the_model_did_not_answer": "Das Modell hat nicht geantwortet.",
   "waiting_for_your_answer": "Wartet auf deine Antwort.",
   "waiting_for_your_approval": "Wartet auf deine Freigabe.",
+  "looked_for_places_found": "Nach Orten gesucht: {n} gefunden.",
   "searched_scientific_papers_found": "Wissenschaftliche Artikel durchsucht: {n} gefunden.",
   "read_a_page_on": "Eine Seite auf {host} gelesen.",
   "done": "{title}: erledigt",

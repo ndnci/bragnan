@@ -1331,7 +1331,7 @@
       }
     },
     "map": {
-      "about": "places on the world, or countries coloured by value",
+      "about": "real places on a map (positions from find_places or the person, never from memory), the stops of a way in their order, or countries coloured by value",
       "schema": {
         "type": "object",
         "properties": {
@@ -1364,9 +1364,27 @@
                 "text": {
                   "type": "string",
                   "maxLength": 500
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "rating": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "description": "Out of five, only when a source said it"
+                },
+                "link": {
+                  "$ref": "#/$defs/link"
                 }
               }
             }
+          },
+          "way": {
+            "type": "string",
+            "enum": ["walk", "bike", "car", "transit"],
+            "description": "The points in their order are stops, gone through this way"
           },
           "countries": {
             "type": "array",
@@ -1402,17 +1420,20 @@
       "example": {
         "points": [
           {
-            "lat": 38.72,
-            "lng": -9.14,
-            "label": "Lisbon"
+            "lat": 38.71165,
+            "lng": -9.13344,
+            "label": "Castle of São Jorge",
+            "text": "Opens at 9:00",
+            "address": "Rua de Santa Cruz do Castelo, Lisboa"
+          },
+          {
+            "lat": 38.71045,
+            "lng": -9.13306,
+            "label": "Cathedral",
+            "rating": 4.5
           }
         ],
-        "countries": [
-          {
-            "code": "PT",
-            "label": "Portugal"
-          }
-        ]
+        "way": "walk"
       }
     },
     "diff": {
