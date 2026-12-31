@@ -253,9 +253,10 @@ async fn an_installation_shows_what_it_writes() {
     }
     let (_, v) = i.ask("GET", "/admin/kits", Value::Null).await;
     assert_eq!(shown(&v, "maths"), Value::Null);
-    for state in ["installing", "failed"] {
-        sqlx::query("UPDATE instance_kits SET state = $1")
+    for (state, error) in [("installing", None), ("failed", Some("The disk is full."))] {
+        sqlx::query("UPDATE instance_kits SET state = $1, error = $2")
             .bind(state)
+            .bind(error)
             .execute(i.db.system())
             .await
             .unwrap();
