@@ -1020,7 +1020,12 @@ enum PageCmd {
         kind: String,
         /// What it shows, such as text=Milk, table=Prospects, zone=Asia/Tokyo, city=Lyon, day=2027-07-14, minutes=25,
         /// file=<id> or link="News https://example.com" (one for each); data=guests,start for what widgets share, and
-        /// where=City:destination for the rows of a table that match it; title= and colour= for its looks
+        /// where=City:destination for the rows of a table that match it; for a map, city= once for each place and way=walk;
+        /// for a timeline, step="2027-07-14 09:30 Train to Porto" once for each, or table=, when= for its column with the day, what= and
+        /// note=, calendar=yes for your events, and coming=yes for only what is to come; for a chart, table=, chart=bars, line or pie,
+        /// by= for its column, period=month and measure=sum:Price; for a video or a sound, file=<id> or url=https://…;
+        /// for a checklist or a poll, item= once for each line; for an album, folder=<id>; for buttons,
+        /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,
     },
@@ -1029,6 +1034,22 @@ enum PageCmd {
         page: String,
         #[arg(value_name = "WIDGET")]
         tile: String,
+    },
+    /// Tick a line of a checklist, or vote in a poll; --off takes it back
+    Tick {
+        page: String,
+        #[arg(value_name = "WIDGET")]
+        tile: String,
+        /// Its words, or the first ones
+        line: String,
+        #[arg(long, conflicts_with_all = ["new", "remove"])]
+        off: bool,
+        /// Write it as a new line of the checklist
+        #[arg(long, conflicts_with = "remove")]
+        new: bool,
+        /// Take the line away from the checklist
+        #[arg(long)]
+        remove: bool,
     },
     /// The data that the widgets share: a number of guests, a date, a place; of one page, or all of them
     Data { page: Option<String> },
@@ -1735,6 +1756,22 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::Tick {
+                page,
+                tile,
+                line,
+                off,
+                new,
+                remove,
+            }) => {
+                let act = match (new, remove, off) {
+                    (true, ..) => pages::Act::New,
+                    (_, true, _) => pages::Act::Remove,
+                    (.., true) => pages::Act::Off,
+                    _ => pages::Act::On,
+                };
+                pages::tick(c, &page, &tile, &line, act, out).await?;
+            }
             Some(PageCmd::Data { page }) => pages::data(c, page.as_deref(), out).await?,
             Some(PageCmd::Set {
                 name,

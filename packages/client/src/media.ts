@@ -27,6 +27,9 @@ const platforms = (contract.players as Platform[]).map((p) => ({
   rules: p.rules.map((r) => ({ ...r, link: new RegExp(r.link) })),
 }));
 
+/** The names of the sites that play here, for people. */
+export const PLAYERS: readonly string[] = platforms.map((p) => p.name);
+
 export interface Player {
   platform: string;
   /** As people call it: YouTube. */

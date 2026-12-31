@@ -122,6 +122,7 @@ export function PickFound({
   value,
   options,
   nothing,
+  more,
   onSearch,
   onPick,
 }: {
@@ -130,6 +131,8 @@ export function PickFound({
   value: string;
   options: PickOption[];
   nothing: string;
+  /** Another way to look for what is typed, at the end of the list. */
+  more?: { label: string; run: () => void };
   /** What is typed, once the person has stopped for an instant. */
   onSearch: (words: string) => void;
   onPick: (value: string) => void;
@@ -176,6 +179,11 @@ export function PickFound({
               </Pressable>
             ))}
             {options.length === 0 && <Text style={[styles.text, { color: theme.muted }]}>{nothing}</Text>}
+            {more && (
+              <Pressable accessibilityRole="button" onPress={more.run} style={styles.option}>
+                <Text style={[styles.text, { color: theme.accent }]}>{more.label}</Text>
+              </Pressable>
+            )}
           </ScrollView>
         </>
       )}

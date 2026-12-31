@@ -281,3 +281,70 @@ test("who runs the server sees its state on a page", async ({ page }) => {
   await server.getByRole("button", { name: /to look at|is working/ }).click();
   await expect(page).toHaveURL(/health/);
 });
+
+test("a list is ticked on its page, and a map follows the data it shows", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "Lisbon" }).getByRole("button").first().click();
+  const list = tile(page, "To pack");
+  await list.getByRole("textbox", { name: "Add a line" }).fill("Tickets");
+  await page.keyboard.press("Enter");
+  const tickets = list.getByRole("checkbox", { name: "Tickets" });
+  await tickets.click();
+  await expect(tickets).toBeChecked();
+  await expect(list.getByText("3 done")).toBeVisible();
+
+  const map = tile(page, "What to see");
+  await expect(map.getByText("Belém Tower").first()).toBeVisible();
+  await expect(map.getByRole("button", { name: "See where I am" })).toBeVisible();
+});
+
+test("a button changes data, and every widget that shows it follows", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "Garden party" }).getByRole("button").first().click();
+  await expect(tile(page, "To order").getByText("Chairs for 24")).toBeVisible();
+  const more = page.getByRole("button", { name: "One more guest" });
+  await more.hover();
+  await expect(page.getByRole("tooltip")).toContainText("Changes “Guests” by +1");
+  await more.click();
+  await expect(tile(page, "To order").getByText("Chairs for 25")).toBeVisible();
+  // One vote each: another choice takes the place of the first.
+  await page.getByRole("radio", { name: "Jazz" }).click();
+  await expect(page.getByRole("radio", { name: "Jazz" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Songs everyone knows" })).not.toBeChecked();
+  await expect(page.getByText("3 votes")).toBeVisible();
+  // A question is only written: the person sends it.
+  await page.getByRole("button", { name: "Ideas for the menu" }).click();
+  await expect(page.getByRole("textbox").first()).toHaveValue(/Which dishes can I prepare/);
+});
+
+test("the rows of a table are drawn, a film waits to be asked for, and a timeline has the calendar", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  await page.route("https://www.youtube-nocookie.com/**", (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ contentType: "text/html", body: "<p>The player</p>" });
+  });
+  await open(page, "./pages/");
+  await page
+    .getByTestId("page-card")
+    .filter({ hasText: "House repairs" })
+    .getByRole("button")
+    .first()
+    .click();
+  const chart = tile(page, "The prices side by side");
+  await expect(chart.getByText("Atelier Moreau").first()).toBeVisible();
+
+  await page.goBack();
+  await page.getByTestId("page-card").filter({ hasText: "At a glance" }).getByRole("button").first().click();
+  await expect(tile(page, "The weeks to come").getByRole("button").first()).toBeVisible();
+  const film = tile(page, "Film for tonight");
+  await expect(film.locator("iframe")).toHaveCount(0);
+  await expect(film.getByRole("button", { name: "Play here" })).toBeVisible();
+  expect(asked).toEqual([]);
+  await film.getByRole("button", { name: "Play here" }).click();
+  await expect(film.locator('iframe[title="Film for tonight"]')).toHaveCount(1);
+  await expect.poll(() => asked.length).toBe(1);
+  await film.getByRole("button", { name: "Close the player" }).click();
+  await expect(film.locator("iframe")).toHaveCount(0);
+});

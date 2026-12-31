@@ -5,10 +5,13 @@
 //! It can be shown to others: to people and spaces of the instance (`sharing`), and on the web (`public`, ADR-0270).
 //! Everything runs in the caller's scope; the agent uses the same functions through its tools.
 
+mod chart;
+pub mod items;
 mod kinds;
 pub mod picture;
 pub mod public;
 pub mod sharing;
+mod timeline;
 pub mod values;
 
 use bragnan_core::accents;
@@ -50,6 +53,9 @@ pub struct Tile {
     pub y: i32,
     pub w: i32,
     pub h: i32,
+    /// Of a checklist or a poll: what was ticked, and who voted. Not in a list of pages.
+    #[sqlx(skip)]
+    pub marks: Vec<items::Mark>,
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
@@ -165,6 +171,13 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Page, Error> {
         .map_err(db_err)?
         .ok_or_else(Error::not_found)?;
     page.tiles = tiles(tx, id).await?;
+    if page.tiles.iter().any(|t| items::has_items(&t.kind)) {
+        for mark in items::marks(tx, id).await? {
+            if let Some(tile) = page.tiles.iter_mut().find(|t| t.id == mark.tile_id) {
+                tile.marks.push(mark);
+            }
+        }
+    }
     Ok(page)
 }
 
@@ -473,6 +486,9 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
     if req.title.is_some() || req.config.is_some() {
         let used = values::used(tile.title.as_deref(), &tile.config);
         values::link(tx, page, id, &used).await?;
+    }
+    if req.config.is_some() && items::has_items(&tile.kind) {
+        items::forget(tx, &tile).await?;
     }
     get(tx, page).await
 }

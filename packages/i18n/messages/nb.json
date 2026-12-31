@@ -17632,6 +17632,7 @@
       "new": "En side starter tom, eller med widgeter som allerede ligger på den. Bare du ser den.",
       "add": "Setter kalenderen din, en tabell, et notat, en app og mer på denne siden. Det den viser, blir på sitt eget sted.",
       "upload": "Bildet legges i filene dine og deretter på denne siden.",
+      "uploadMedia": "Videoen eller lyden går til filene dine, og deretter vises den på denne siden.",
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
       "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den.",
       "share": "Viser denne siden til personer du velger, eller til hvem som helst på nettet. Ingenting endres før du bekrefter.",
@@ -17642,7 +17643,10 @@
       "settings": "Navnet, bildet og fargen på denne siden, dataene widgetene deler, og hvem som ser den.",
       "dataNew": "Legger til et tall, en dato, et sted eller et valg som flere widgeter kan bruke.",
       "dataHere": "Lar widgetene på denne siden bruke det. Det forblir de samme dataene: endret her, endres det også på de andre sidene.",
-      "dataWhere": "Viser bare radene i tabellen som hører til dataene på denne siden, for eksempel de fra én by. Når dataene endres, endres radene også. Selve tabellen beholder alle radene sine."
+      "dataWhere": "Viser bare radene i tabellen som hører til dataene på denne siden, for eksempel de fra én by. Når dataene endres, endres radene også. Selve tabellen beholder alle radene sine.",
+      "seeMe": "Nettleseren spør først om posisjonen din. Den blir på denne enheten og følger deg mens denne siden er åpen.",
+      "buttonNew": "Legger til en knapp i denne widgeten: den åpner en side, endrer data, spør Bragnan eller kjører en automatisering når den trykkes.",
+      "stepNew": "Legger til en linje for å skrive hva som skjer, med dag, tid og et notat."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -17854,9 +17858,37 @@
         "name": "Tabell",
         "about": "En av tabellene dine, eller en av visningene til den, alltid oppdatert."
       },
+      "chart": {
+        "name": "Diagram",
+        "about": "Radene i en tabell talt opp eller summert, som søyler, en linje eller andeler, alltid oppdatert."
+      },
       "values": {
         "name": "Data",
         "about": "Tall, datoer, steder og valg som de andre widgetene følger. Endre ett her, og de endres alle."
+      },
+      "map": {
+        "name": "Kart",
+        "about": "Steder på et kart: en reise, adresser eller stedene for dataene dine, og veien mellom dem."
+      },
+      "timeline": {
+        "name": "Tidslinje",
+        "about": "Hva som skjer, dag for dag: dine egne steg, datoene i dataene dine, radene i en tabell eller kalenderen din."
+      },
+      "checklist": {
+        "name": "Sjekkliste",
+        "about": "Ting å gjøre eller ta med. Alle på siden krysser av samme liste."
+      },
+      "poll": {
+        "name": "Avstemning",
+        "about": "Et spørsmål med valg. Alle som ser siden kan stemme."
+      },
+      "buttons": {
+        "name": "Knapper",
+        "about": "Ett trykk endrer data, åpner en side, kjører en automatisering eller forbereder et spørsmål."
+      },
+      "album": {
+        "name": "Album",
+        "about": "Alle bildene i en av mappene dine."
       },
       "app": {
         "name": "App",
@@ -17942,6 +17974,10 @@
         "name": "Bilde",
         "about": "Et bilde fra filene dine, så stort du vil."
       },
+      "media": {
+        "name": "Video eller musikk",
+        "about": "En av filene dine, eller en video, en sang eller en spilleliste fra YouTube, Spotify, SoundCloud og andre, klar til avspilling."
+      },
       "spending": {
         "name": "Forbruk",
         "about": "Hva modellene kostet denne måneden, og hvor nær grensene dine er."
@@ -17983,6 +18019,7 @@
       "colour": "Farge",
       "table": "Tabell",
       "tableChoose": "Velg en tabell",
+      "tableNone": "Ingen tabell",
       "noTable": "Ingen tabell samsvarer.",
       "newTable": "Opprett en tabell",
       "view": "Visning",
@@ -18035,7 +18072,8 @@
       "file": "Fil",
       "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
       "fileChoose": "Velg en fil",
-      "fileNone": "Ingen filer samsvarer."
+      "fileNone": "Ingen filer samsvarer.",
+      "placeMore": "Søk i adresser og steder etter «{text}»"
     },
     "agenda": {
       "none": "Ingen kalender er tilkoblet.",
@@ -18075,7 +18113,9 @@
     },
     "phone": {
       "app": "Denne appen åpnes foreløpig på en datamaskin.",
-      "ask": "Ett trykk fører til meldingsboksen på startskjermen."
+      "ask": "Ett trykk fører til meldingsboksen på startskjermen.",
+      "play": "Spill av «{name}»",
+      "pause": "Sett «{name}» på pause"
     },
     "files": {
       "none": "Ingen filer ennå."
@@ -18419,6 +18459,167 @@
       "whereColumn": "Kolonne for betingelse {n}",
       "whereValue": "Data for betingelse {n}",
       "whereRemove": "Fjern betingelse {n}"
+    },
+    "map": {
+      "places": "Steder på dette kartet",
+      "shared": "Steder for dataene",
+      "sharedAbout": "Når disse dataene endres, endres kartet også.",
+      "way": "Veien mellom stedene",
+      "wayAbout": "I rekkefølgen på listen.",
+      "ways": {
+        "none": "Ingen",
+        "walk": "Til fots",
+        "bike": "Med sykkel",
+        "car": "Med bil",
+        "transit": "Med kollektivtransport"
+      },
+      "me": "Vis hvor jeg er",
+      "meAbout": "Hver person ser sin egen posisjon, på sin egen enhet. Den sendes ikke til Bragnan eller til de andre.",
+      "see": "Se hvor jeg er",
+      "here": "Du er her",
+      "none": "Ingen steder ennå.",
+      "refused": "Denne enheten gir ikke posisjonen sin. Tillat det for dette nettstedet i innstillingene i nettleseren.",
+      "refusedPhone": "Denne telefonen gir ikke posisjonen sin. Tillat det for Bragnan i innstillingene på telefonen.",
+      "insecure": "En nettleser gir bare posisjonen til et nettsted hvis adresse starter med https.",
+      "late": "Posisjonen kom ikke. Prøv igjen om et øyeblikk."
+    },
+    "timeline": {
+      "steps": "Steg",
+      "stepsAbout": "Dagene setter dem i rekkefølge. Et steg uten dag kommer sist.",
+      "text": "Steg {n}",
+      "textHint": "Hva som skjer",
+      "when": "Dag og tid for steg {n}",
+      "whenHint": "Dag",
+      "noteOf": "Notat om steg {n}",
+      "noteHint": "Notat",
+      "add": "Legg til et steg",
+      "remove": "Fjern steg {n}",
+      "up": "Flytt steg {n} opp",
+      "down": "Flytt steg {n} ned",
+      "shared": "Datoer i dataene",
+      "sharedAbout": "Datoer og steder som har en dag. Når disse dataene endres, endres tidslinjen også.",
+      "table": "Rader i en tabell",
+      "tableAbout": "Hver rad som har en dag, er et steg. En ny rad kommer hit av seg selv.",
+      "day": "Kolonne med dagen",
+      "noDay": "Denne tabellen har ingen kolonne med en dato for denne tidslinjen.",
+      "what": "Kolonne som sier hva som skjer",
+      "whatFirst": "Den første teksten i tabellen",
+      "note": "Kolonne med et notat",
+      "noNote": "Ingen",
+      "calendar": "Hendelsene i kalenderen min",
+      "calendarAbout": "De fra de siste ukene og de kommende ukene. På en side du deler, ser hver person sine egne hendelser, aldri dine.",
+      "coming": "Bare det som kommer",
+      "comingAbout": "Det som ligger bak, vises ikke lenger. Ingenting slettes.",
+      "none": "Ingenting på denne tidslinjen ennå.",
+      "noneComing": "Ingenting som kommer.",
+      "noDate": "Uten dag",
+      "behind": "{count, plural, one {# steg bak} other {# steg bak}}"
+    },
+    "chart": {
+      "preview": "Diagrammet slik det vil bli"
+    },
+    "media": {
+      "from": "Hvor det kommer fra",
+      "link": "En lenke",
+      "file": "Mine filer",
+      "url": "Adressen til videoen eller musikken",
+      "urlAbout": "Disse spilles av på siden: {sites}. Alle andre nettsteder vises som en lenke.",
+      "noPlayer": "Denne adressen har ingen avspiller her. Siden viser en lenke som åpner den.",
+      "off": "Denne Bragnan spiller ikke av videoer og musikk fra andre nettsteder. Siden viser en lenke som åpner den.",
+      "own": "Video eller lyd",
+      "choose": "Velg en video eller en lyd",
+      "none": "Ingen video eller lyd samsvarer.",
+      "upload": "Last opp en video eller en lyd",
+      "gone": "Denne filen er ikke lenger der, eller kan ikke spilles av her."
+    },
+    "lines": {
+      "about": "Én per linje.",
+      "many": "Det kan være {max} maksimalt.",
+      "long": "En linje kan ha {max} tegn maksimalt."
+    },
+    "checklist": {
+      "items": "Linjer",
+      "none": "Ingenting på denne listen ennå.",
+      "add": "Legg til en linje",
+      "done": "{count, plural, one {# fullført} other {# fullført}}",
+      "by": "Krysset av av {name}",
+      "remove": "Fjern «{name}»",
+      "full": "Denne listen har {max} linjer, så mange som det kan være."
+    },
+    "poll": {
+      "question": "Spørsmål",
+      "choices": "Valg",
+      "choicesAbout": "Én per linje, minst to.",
+      "many": "Flere valg hver",
+      "manyAbout": "Av, en ny stemme tar plassen til den forrige.",
+      "votes": "{count, plural, =0 {Ingen stemmer ennå} one {# stemme} other {# stemmer}}",
+      "you": "Du"
+    },
+    "buttons": {
+      "title": "Knapper",
+      "name": "Navn på knapp {n}",
+      "nameHint": "Navn",
+      "act": "Hva knapp {n} gjør",
+      "acts": {
+        "page": {
+          "name": "Åpne en side",
+          "about": "En av sidene dine"
+        },
+        "value": {
+          "name": "Endre data",
+          "about": "Widgetene som bruker dem, følger etter"
+        },
+        "ask": {
+          "name": "Spør Bragnan",
+          "about": "Spørsmålet er klart til å sendes"
+        },
+        "automation": {
+          "name": "Kjør en automatisering",
+          "about": "Med en gang, uansett tidsplan"
+        }
+      },
+      "page": "Side",
+      "automation": "Automatisering",
+      "data": "Data",
+      "choose": "Velg",
+      "noPage": "Ingen side samsvarer.",
+      "noAutomation": "Ingen automatisering samsvarer.",
+      "noData": "Ingen data som kan skrives inn.",
+      "how": "Hvordan knapp {n} endrer dem",
+      "plus": "Legg til",
+      "put": "Sett",
+      "turn": "Veksler den fra ja til nei, og tilbake.",
+      "amount": "Hvor mye",
+      "amountAbout": "Et minus trekker fra.",
+      "worth": "Ny verdi",
+      "question": "Spørsmål",
+      "add": "Legg til en knapp",
+      "remove": "Fjern knapp {n}",
+      "does": {
+        "page": "Åpner siden «{name}».",
+        "plus": "Endrer «{name}» med {amount}. Den er verdt {worth} nå.",
+        "put": "Setter «{name}» til {worth}.",
+        "turn": "Veksler «{name}» fra ja til nei, eller tilbake.",
+        "ask": "Legger dette i meldingen til Bragnan. Ingenting sendes før du trykker «Send».",
+        "automation": "Kjører automatiseringen «{name}» nå."
+      },
+      "gone": {
+        "page": "Denne siden ble slettet, eller er ikke delt med deg.",
+        "value": "Disse dataene ble slettet, er beregnet, eller er ikke dine å endre.",
+        "automation": "Bare personen denne automatiseringen tilhører, kan kjøre den, mens den eksisterer."
+      },
+      "ran": "«{name}» kjører. Resultatet kommer der det alltid kommer.",
+      "nothing": "Ingenting"
+    },
+    "album": {
+      "folder": "Mappe",
+      "folderAbout": "Bildene i den vises, det siste først. Et bilde som legges til i den, kommer hit av seg selv.",
+      "choose": "Velg en mappe",
+      "noFolder": "Ingen mappe samsvarer.",
+      "new": "Åpne filene dine",
+      "none": "Ingen bilder i denne mappen ennå.",
+      "more": "{shown} av {total} bilder. De andre er i mappen.",
+      "open": "Åpne «{name}» i filene dine"
     }
   },
   "signInProtection": {

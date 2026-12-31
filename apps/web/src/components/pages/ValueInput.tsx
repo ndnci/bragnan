@@ -184,6 +184,7 @@ function PlaceOne({
   return (
     <PlaceField
       focused={false}
+      streets
       label={label}
       description=""
       error={error}
@@ -194,7 +195,7 @@ function PlaceOne({
 }
 
 /** Places in the order they are visited, each with a day and a word about it. */
-function Places({
+export function Places({
   places,
   label,
   error,
@@ -268,6 +269,7 @@ function Places({
           // Empty again once the place is in the list.
           key={places.length}
           focused={false}
+          streets
           label={t("placeAdd")}
           description=""
           error={error}

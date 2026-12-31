@@ -6,6 +6,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { BASE } from "@/lib/history";
 
+const spotOf = (written: string | null) => (written ? (JSON.parse(written) as Spot) : null);
+
 /**
  * The streets, in a page of their own (ADR-0280): what draws them is read only then, and only that page may ask the service
  * they come from.
@@ -13,6 +15,7 @@ import { BASE } from "@/lib/history";
 export function StreetPage({
   title,
   points,
+  here,
   way,
   chosen,
   onChoose,
@@ -20,6 +23,8 @@ export function StreetPage({
 }: {
   title: string;
   points: Spot[];
+  /** Where the person is, on a page that shows it. */
+  here?: Spot;
   way: boolean;
   chosen?: number;
   onChoose: (point: number) => void;
@@ -32,6 +37,7 @@ export function StreetPage({
   const [ready, setReady] = useState(false);
   // An answer being written makes new points of the same places again and again.
   const spots = JSON.stringify(points.map(({ lat, lng, label }) => ({ lat, lng, label })));
+  const at = here ? JSON.stringify(here) : null;
   const words = useMemo(
     () => ({
       "Map.Title": title,
@@ -65,9 +71,16 @@ export function StreetPage({
     const over = window.setTimeout(late, PATIENCE_MS);
     return () => window.clearTimeout(over);
   }, [ready]);
+  const standing = useEffectEvent(() => at);
   useEffect(() => {
-    if (ready) tell({ show: { points: JSON.parse(spots) as Spot[], way, dark, language, words } });
+    if (ready)
+      tell({
+        show: { points: JSON.parse(spots) as Spot[], here: spotOf(standing()), way, dark, language, words },
+      });
   }, [ready, spots, way, dark, language, words]);
+  useEffect(() => {
+    if (ready) tell({ here: spotOf(at) });
+  }, [ready, at]);
   useEffect(() => {
     if (ready && chosen !== undefined) tell({ go: chosen });
   }, [ready, chosen]);

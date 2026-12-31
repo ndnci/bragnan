@@ -71,6 +71,7 @@ pub mod page_sharing;
 pub mod pages;
 pub mod pairing;
 pub mod passkeys;
+pub mod places;
 pub mod platform;
 pub mod players;
 pub mod proposals;

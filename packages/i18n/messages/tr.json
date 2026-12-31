@@ -17632,6 +17632,7 @@
       "new": "Bir sayfa boş başlar veya üzerinde widget'lar hazır bulunur. Onu yalnızca siz görürsünüz.",
       "add": "Takviminizi, bir tabloyu, bir notu, bir uygulamayı ve daha fazlasını bu sayfaya koyar. Gösterdiği şey kendi yerinde kalır.",
       "upload": "Resim dosyalarınıza gider, ardından bu sayfaya eklenir.",
+      "uploadMedia": "Video veya ses dosyalarınıza gider, ardından bu sayfada görünür.",
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir.",
       "share": "Bu sayfayı seçtiğiniz kişilere veya web'deki herkese gösterir. Onaylayana kadar hiçbir şey değişmez.",
@@ -17642,7 +17643,10 @@
       "settings": "Bu sayfanın adı, resmi ve rengi, bileşenlerinin paylaştığı veriler ve kimlerin görebileceği.",
       "dataNew": "Birkaç bileşenin kullanabileceği bir sayı, tarih, yer veya seçenek ekler.",
       "dataHere": "Bu sayfanın bileşenlerinin bunu kullanmasını sağlar. Aynı veri olarak kalır: burada değiştirilirse diğer sayfalarda da değişir.",
-      "dataWhere": "Yalnızca bu sayfanın verilerine karşılık gelen tablo satırlarını gösterir; örneğin tek bir kasabanın satırları gibi. Veriler değiştiğinde satırlar da değişir. Tablonun kendisi tüm satırlarını korur."
+      "dataWhere": "Yalnızca bu sayfanın verilerine karşılık gelen tablo satırlarını gösterir; örneğin tek bir kasabanın satırları gibi. Veriler değiştiğinde satırlar da değişir. Tablonun kendisi tüm satırlarını korur.",
+      "seeMe": "Tarayıcı önce konumunuzu ister. Konum bu cihazda kalır ve bu sayfa açık olduğu sürece sizi takip eder.",
+      "buttonNew": "Bu widget'a bir düğme ekler: basıldığında bir sayfa açar, verileri değiştirir, Bragnan'a sorar veya bir otomasyon çalıştırır.",
+      "stepNew": "Ne olduğunu yazmak için günü, saati ve notuyla birlikte bir satır ekler."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -17854,9 +17858,37 @@
         "name": "Tablo",
         "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
       },
+      "chart": {
+        "name": "Grafik",
+        "about": "Bir tablonun satırları sayılır veya toplanır; çubuklar, çizgi veya paylar olarak, her zaman güncel."
+      },
       "values": {
         "name": "Veri",
         "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi de değişir."
+      },
+      "map": {
+        "name": "Harita",
+        "about": "Haritadaki yerler: bir gezi, adresler veya verilerinizin yerleri ve aralarındaki yol."
+      },
+      "timeline": {
+        "name": "Zaman Çizelgesi",
+        "about": "Gün be gün neler oluyor: kendi adımlarınız, verilerinizin tarihleri, bir tablonun satırları veya takviminiz."
+      },
+      "checklist": {
+        "name": "Kontrol Listesi",
+        "about": "Yapılacak veya getirilecek şeyler. Sayfadaki herkes aynı listeyi işaretler."
+      },
+      "poll": {
+        "name": "Anket",
+        "about": "Seçenekli bir soru. Sayfayı gören herkes oy verebilir."
+      },
+      "buttons": {
+        "name": "Düğmeler",
+        "about": "Bir basış veriyi değiştirir, bir sayfa açar, bir otomasyon çalıştırır veya bir soru hazırlar."
+      },
+      "album": {
+        "name": "Albüm",
+        "about": "Klasörlerinizden birinin tüm resimleri."
       },
       "app": {
         "name": "Uygulama",
@@ -17942,6 +17974,10 @@
         "name": "Resim",
         "about": "Dosyalarınızdan bir resim, istediğiniz kadar büyük."
       },
+      "media": {
+        "name": "Video veya müzik",
+        "about": "Dosyalarınızdan biri ya da YouTube, Spotify, SoundCloud ve diğerlerinden bir video, şarkı veya çalma listesi, oynatılmaya hazır."
+      },
       "spending": {
         "name": "Harcama",
         "about": "Modellerin bu ay ne kadar tuttuğu ve limitlerinize ne kadar yakın olduğunuz."
@@ -17983,6 +18019,7 @@
       "colour": "Renk",
       "table": "Tablo",
       "tableChoose": "Bir tablo seçin",
+      "tableNone": "Tablo yok",
       "noTable": "Hiçbir tablo eşleşmiyor.",
       "newTable": "Bir tablo oluştur",
       "view": "Görünüm",
@@ -18035,7 +18072,8 @@
       "file": "Dosya",
       "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
       "fileChoose": "Bir dosya seçin",
-      "fileNone": "Eşleşen dosya yok."
+      "fileNone": "Eşleşen dosya yok.",
+      "placeMore": "“{text}” için adres ve yer arayın"
     },
     "agenda": {
       "none": "Bağlı takvim yok.",
@@ -18075,7 +18113,9 @@
     },
     "phone": {
       "app": "Bu uygulama şimdilik bir bilgisayarda açılır.",
-      "ask": "Ana ekrandaki mesaj kutusuna tek basış."
+      "ask": "Ana ekrandaki mesaj kutusuna tek basış.",
+      "play": "“{name}” oynat",
+      "pause": "“{name}” duraklat"
     },
     "files": {
       "none": "Henüz dosya yok."
@@ -18419,6 +18459,167 @@
       "whereColumn": "{n}. koşulun sütunu",
       "whereValue": "{n}. koşulun verisi",
       "whereRemove": "{n}. koşulu kaldırın"
+    },
+    "map": {
+      "places": "Bu haritanın yerleri",
+      "shared": "Verilerin yerleri",
+      "sharedAbout": "Bu veriler değiştiğinde harita da değişir.",
+      "way": "Yerler arasındaki yol",
+      "wayAbout": "Listenin sırasına göre.",
+      "ways": {
+        "none": "Yok",
+        "walk": "Yürüyerek",
+        "bike": "Bisikletle",
+        "car": "Arabayla",
+        "transit": "Toplu taşımayla"
+      },
+      "me": "Nerede olduğumu gösterin",
+      "meAbout": "Her kişi kendi konumunu kendi cihazında görür. Bragnan'a veya diğerlerine gönderilmez.",
+      "see": "Nerede olduğumu görün",
+      "here": "Buradasınız",
+      "none": "Henüz yer yok.",
+      "refused": "Bu cihaz konumunu vermiyor. Tarayıcının ayarlarında bu site için izin verin.",
+      "refusedPhone": "Bu telefon konumunu vermiyor. Telefonun ayarlarında Bragnan için izin verin.",
+      "insecure": "Bir tarayıcı konumu yalnızca adresi https ile başlayan bir siteye verir.",
+      "late": "Konum gelmedi. Biraz sonra tekrar deneyin."
+    },
+    "timeline": {
+      "steps": "Adımlar",
+      "stepsAbout": "Günler onları sıraya koyar. Günü olmayan bir adım en sona gelir.",
+      "text": "Adım {n}",
+      "textHint": "Ne oluyor",
+      "when": "Adım {n}'in günü ve saati",
+      "whenHint": "Gün",
+      "noteOf": "Adım {n} hakkında not",
+      "noteHint": "Not",
+      "add": "Adım ekle",
+      "remove": "Adım {n}'i kaldır",
+      "up": "Adım {n}'i yukarı taşı",
+      "down": "Adım {n}'i aşağı taşı",
+      "shared": "Verilerin tarihleri",
+      "sharedAbout": "Tarihler ve günü olan yerler. Bu veriler değiştiğinde zaman çizelgesi de değişir.",
+      "table": "Bir tablonun satırları",
+      "tableAbout": "Günü olan her satır bir adımdır. Yeni bir satır kendiliğinden buraya gelir.",
+      "day": "Günü içeren sütun",
+      "noDay": "Bu tabloda bu zaman çizelgesi için tarih içeren bir sütun yok.",
+      "what": "Ne olduğunu söyleyen sütun",
+      "whatFirst": "Tablonun ilk metni",
+      "note": "Not içeren sütun",
+      "noNote": "Yok",
+      "calendar": "Takvimimdeki etkinlikler",
+      "calendarAbout": "Son haftaların ve gelecek haftaların etkinlikleri. Paylaştığınız bir sayfada herkes kendi etkinliklerini görür, asla sizinkileri değil.",
+      "coming": "Yalnızca gelecek olanlar",
+      "comingAbout": "Geride kalanlar artık gösterilmez. Hiçbir şey silinmez.",
+      "none": "Bu zaman çizelgesinde henüz bir şey yok.",
+      "noneComing": "Gelecek bir şey yok.",
+      "noDate": "Günü olmayan",
+      "behind": "{count, plural, one {# adım geride} other {# adım geride}}"
+    },
+    "chart": {
+      "preview": "Grafiğin olacağı hali"
+    },
+    "media": {
+      "from": "Nereden geliyor",
+      "link": "Bir bağlantı",
+      "file": "Dosyalarım",
+      "url": "Videonun veya müziğin adresi",
+      "urlAbout": "Bunlar sayfada oynatılır: {sites}. Diğer tüm siteler bağlantı olarak gösterilir.",
+      "noPlayer": "Bu adresin burada oynatıcısı yok. Sayfa, onu açan bir bağlantı gösterir.",
+      "off": "Bu Bragnan, diğer sitelerin videolarını ve müziklerini oynatmaz. Sayfa, onu açan bir bağlantı gösterir.",
+      "own": "Video veya ses",
+      "choose": "Bir video veya ses seçin",
+      "none": "Eşleşen video veya ses yok.",
+      "upload": "Bir video veya ses yükleyin",
+      "gone": "Bu dosya artık orada değil veya burada oynatılamıyor."
+    },
+    "lines": {
+      "about": "Her satıra bir tane.",
+      "many": "En fazla {max} tane olabilir.",
+      "long": "Bir satır en fazla {max} karakter olabilir."
+    },
+    "checklist": {
+      "items": "Satırlar",
+      "none": "Bu listede henüz bir şey yok.",
+      "add": "Satır ekleyin",
+      "done": "{count, plural, one {# tamamlandı} other {# tamamlandı}}",
+      "by": "{name} tarafından işaretlendi",
+      "remove": "“{name}” öğesini kaldır",
+      "full": "Bu listede olabilecek en fazla sayıda, {max} satır var."
+    },
+    "poll": {
+      "question": "Soru",
+      "choices": "Seçenekler",
+      "choicesAbout": "Her satıra bir tane, en az iki tane.",
+      "many": "Her biri birden çok seçenek seçebilir",
+      "manyAbout": "Kapalıyken, yeni bir oy son oyun yerini alır.",
+      "votes": "{count, plural, =0 {Henüz oy yok} one {# oy} other {# oy}}",
+      "you": "Siz"
+    },
+    "buttons": {
+      "title": "Düğmeler",
+      "name": "{n}. düğmenin adı",
+      "nameHint": "Ad",
+      "act": "{n}. düğme ne yapar",
+      "acts": {
+        "page": {
+          "name": "Bir sayfa aç",
+          "about": "Sayfalarınızdan biri"
+        },
+        "value": {
+          "name": "Veriyi değiştir",
+          "about": "Onu kullanan bileşenler de değişir"
+        },
+        "ask": {
+          "name": "Bragnan'a sor",
+          "about": "Soru gönderilmeye hazır"
+        },
+        "automation": {
+          "name": "Bir otomasyon çalıştır",
+          "about": "Zamanlaması ne olursa olsun, hemen"
+        }
+      },
+      "page": "Sayfa",
+      "automation": "Otomasyon",
+      "data": "Veri",
+      "choose": "Seç",
+      "noPage": "Eşleşen sayfa yok.",
+      "noAutomation": "Eşleşen otomasyon yok.",
+      "noData": "Yazılabilecek veri yok.",
+      "how": "{n}. düğme bunu nasıl değiştirir",
+      "plus": "Ekle",
+      "put": "Ayarla",
+      "turn": "Evetten hayıra, hayırdan evete çevirir.",
+      "amount": "Ne kadar",
+      "amountAbout": "Eksi işareti çıkarır.",
+      "worth": "Yeni değer",
+      "question": "Soru",
+      "add": "Bir düğme ekle",
+      "remove": "{n}. düğmeyi kaldır",
+      "does": {
+        "page": "“{name}” sayfasını açar.",
+        "plus": "“{name}” değerini {amount} kadar değiştirir. Şimdi değeri {worth}.",
+        "put": "“{name}” değerini {worth} olarak ayarlar.",
+        "turn": "“{name}” değerini evetten hayıra veya tersine çevirir.",
+        "ask": "Bunu Bragnan'a gidecek mesaja koyar. Siz “Gönder”e basmadan önce hiçbir şey gönderilmez.",
+        "automation": "“{name}” otomasyonunu şimdi çalıştırır."
+      },
+      "gone": {
+        "page": "Bu sayfa silindi veya sizinle paylaşılmıyor.",
+        "value": "Bu veri silindi, hesaplanıyor veya değiştirmek sizin yetkinizde değil.",
+        "automation": "Bu otomasyonu yalnızca sahibi, var olduğu sürece çalıştırabilir."
+      },
+      "ran": "“{name}” çalışıyor. Sonucu her zamanki yerine gelir.",
+      "nothing": "Hiçbir şey"
+    },
+    "album": {
+      "folder": "Klasör",
+      "folderAbout": "Resimleri gösterilir, en sonuncusu ilk sırada. Klasöre eklenen bir resim kendiliğinden buraya gelir.",
+      "choose": "Bir klasör seçin",
+      "noFolder": "Eşleşen klasör yok.",
+      "new": "Dosyalarınızı açın",
+      "none": "Bu klasörde henüz resim yok.",
+      "more": "{total} resimden {shown} tanesi. Diğerleri klasörde.",
+      "open": "“{name}” klasörünü dosyalarınızda açın"
     }
   },
   "signInProtection": {

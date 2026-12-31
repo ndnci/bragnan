@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   addable,
+  buttonsReady,
   configOf,
   isTileKind,
   LONGEST_TIMER,
@@ -12,12 +13,12 @@ import {
   type TileConfig,
   type TileKind,
 } from "@bragnan/client/pages";
+import { timelineReady } from "@bragnan/client/timeline";
 import { fold } from "@bragnan/client/table";
 import { useApps, useMe } from "@/lib/api";
 import { can, offers, type Capability } from "@/lib/access";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useAddTile, useUpdateTile, type Page, type PageTile } from "@/lib/pages";
-import { useTable, useTables } from "@/lib/tables";
 import { useUi } from "@/lib/store";
 import { useTimeZone } from "@/lib/zoned";
 import { Alert } from "../Alert";
@@ -27,12 +28,16 @@ import { localized } from "../panels/apps/text";
 import { Select } from "../Select";
 import { TimeZoneSelect } from "../TimeZoneSelect";
 import { DateField } from "../DateField";
+import { ChartFields } from "./ChartTile";
 import { ColourChoice } from "./ColourChoice";
 import { usePageData } from "./data";
-import { ImageField, LinkFields, PlaceField } from "./fields";
+import { ImageField, LinkFields, PlaceField, TableFields } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
+import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
+import { MediaFields } from "./MediaTile";
 import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
+import { TimelineFields } from "./TimelineFields";
 import { PutIn } from "./ValueWindow";
 
 /** The words of a note at most (`MAX_NOTE`). */
@@ -60,6 +65,7 @@ const AT_ONCE: readonly TileKind[] = [
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
   table: "tables",
+  chart: "tables",
   app: "apps",
   agenda: "calendar",
   tasks: "tasks",
@@ -192,7 +198,7 @@ function TileForm({
   const saving = tile ? update : add;
   const errors = fieldErrors(saving.error, tc);
   const lacks =
-    (kind === "table" && !config.table_id) ||
+    ((kind === "table" || kind === "chart") && !config.table_id) ||
     (kind === "app" && !config.app) ||
     (kind === "note" && !config.text?.trim()) ||
     (kind === "weather" && !config.place && !config.place_value) ||
@@ -200,6 +206,12 @@ function TileForm({
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id) ||
+    (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
+    (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
+    (kind === "timeline" && !timelineReady(config)) ||
+    (kind === "poll" && (!config.text?.trim() || (config.items?.length ?? 0) < 2)) ||
+    (kind === "buttons" && !buttonsReady(config.buttons)) ||
+    (kind === "album" && !config.folder_id) ||
     (kind === "file" && !config.file_id && !config.folder_id);
   const known = [
     "title",
@@ -218,7 +230,16 @@ function TileForm({
     "where",
     "place_value",
     "day_value",
+    "places",
+    "way",
+    "items",
+    "buttons",
     "folder_id",
+    "steps",
+    "day_field",
+    "what_field",
+    "note_field",
+    "url",
   ].some((f) => errors[f]);
   return (
     <form
@@ -233,7 +254,9 @@ function TileForm({
                   return url ? [{ name: l.name.trim(), url }] : [];
                 }),
               }
-            : config;
+            : kind === "media" && config.url
+              ? { url: siteAddress(config.url) }
+              : config;
         const body = { title: title.trim(), colour: colour ?? "", config: sent as Record<string, never> };
         if (tile) update.mutate({ tile: tile.id, ...body }, { onSuccess: onClose });
         else add.mutate({ page: page.id, kind, ...body }, { onSuccess: onClose });
@@ -293,6 +316,7 @@ function TileForm({
           onChange={(where) => setConfig({ ...config, where: where.length ? where : undefined })}
         />
       )}
+      {kind === "chart" && <ChartFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "app" && <AppField config={config} error={errors.app} onChange={setConfig} />}
       {kind === "clock" && (
         <TimeZoneSelect
@@ -367,6 +391,21 @@ function TileForm({
           onChange={(n) => setConfig(typeof n === "number" ? { minutes: n } : {})}
         />
       )}
+      {kind === "map" && <MapFields page={page} config={config} errors={errors} onChange={setConfig} />}
+      {kind === "timeline" && <TimelineFields config={config} errors={errors} onChange={setConfig} />}
+      {(kind === "checklist" || kind === "poll") && (
+        <LinesField kind={kind} config={config} errors={errors} onChange={setConfig} />
+      )}
+      {kind === "buttons" && (
+        <ButtonFields
+          page={page}
+          buttons={config.buttons}
+          error={errors.buttons}
+          onChange={(buttons) => setConfig({ buttons })}
+        />
+      )}
+      {kind === "album" && <AlbumField id={config.folder_id} error={errors.folder_id} onChange={setConfig} />}
+      {kind === "media" && <MediaFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "folder" && <FolderFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "file" && <FileFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
@@ -392,58 +431,6 @@ function TileForm({
         </SubmitButton>
       </FormActions>
     </form>
-  );
-}
-
-function TableFields({
-  config,
-  errors,
-  onChange,
-}: {
-  config: TileConfig;
-  errors: Record<string, string>;
-  onChange: (config: TileConfig) => void;
-}) {
-  const t = useTranslations("pages.tile");
-  const go = useUi((s) => s.go);
-  const tables = useTables();
-  const views = useTable(config.table_id).data?.views ?? [];
-  return (
-    <>
-      <Select
-        data-autofocus
-        label={t("table")}
-        placeholder={t("tableChoose")}
-        nothingFoundMessage={t("noTable")}
-        allowDeselect={false}
-        value={config.table_id ?? null}
-        error={errors.table_id}
-        data={(tables.data ?? []).map((x) => ({
-          value: x.id,
-          label: x.name,
-          hint: x.description ?? undefined,
-        }))}
-        actions={[{ label: t("newTable"), run: () => go({ panel: "tables" }) }]}
-        onChange={(table_id) => onChange(table_id ? { table_id } : {})}
-      />
-      {views.length > 0 && (
-        <Select
-          label={t("view")}
-          clearable
-          placeholder={t("viewAll")}
-          value={config.view_id ?? null}
-          error={errors.view_id}
-          data={views.map((v) => ({ value: v.id, label: v.name }))}
-          onChange={(view_id) =>
-            onChange({
-              table_id: config.table_id,
-              ...(view_id && { view_id }),
-              ...(config.where && { where: config.where }),
-            })
-          }
-        />
-      )}
-    </>
   );
 }
 

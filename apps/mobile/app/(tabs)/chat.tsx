@@ -514,7 +514,7 @@ export default function Chat() {
   };
 
   /** Another screen opens a request here: `/chat?request=…`. */
-  const { request: asked } = useLocalSearchParams<{ request?: string }>();
+  const { request: asked, say: prepared } = useLocalSearchParams<{ request?: string; say?: string }>();
   const openAsked = useEffectEvent(async (id: string) => {
     // Once: coming back to this screen later shows what was left on it.
     router.setParams({ request: undefined });
@@ -529,6 +529,14 @@ export default function Chat() {
   useEffect(() => {
     if (asked) void openAsked(asked);
   }, [asked]);
+  /** A button of a page has something to ask (ADR-0288): it joins what is being written, and the person sends it. */
+  const writeSaid = useEffectEvent((words: string) => {
+    router.setParams({ say: undefined });
+    setMessage((m) => ({ ...m, text: [m.text.trimEnd(), words].filter(Boolean).join("\n") }));
+  });
+  useEffect(() => {
+    if (prepared) writeSaid(prepared);
+  }, [prepared]);
 
   /** Reads the requests before the first one here; one page further back, that is the one shown. */
   const readEarlier = async (show = false) => {

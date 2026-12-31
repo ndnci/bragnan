@@ -19,7 +19,13 @@ import { type KeyboardEvent, type ReactNode, useEffect, useState } from "react";
 import { filterOptions, hasSearch, type Option, type OptionData, optionsOf } from "@/lib/options";
 
 /** `run` gets what was being searched: the name of what to make, most often. */
-export type ListAction = { label: string; icon?: ReactNode; run: (search: string) => void };
+export type ListAction = {
+  label: string;
+  icon?: ReactNode;
+  /** What it brings is in the list itself, which stays open. */
+  stays?: boolean;
+  run: (search: string) => void;
+};
 
 /** The value of the option an action is, which no real option has. */
 const ACTION = "bragnan:action:";
@@ -317,8 +323,9 @@ function useList(
     actions,
     act: (value) => {
       if (!value.startsWith(ACTION)) return false;
-      store.closeDropdown();
-      actions[Number(value.slice(ACTION.length))]?.run(typed);
+      const action = actions[Number(value.slice(ACTION.length))];
+      if (!action?.stays) store.closeDropdown();
+      action?.run(typed);
       return true;
     },
     // Typing on the closed field searches at once; a short list goes to the option it starts.

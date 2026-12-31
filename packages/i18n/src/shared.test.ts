@@ -383,7 +383,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data map timeline chart media lines checklist poll buttons album",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -415,6 +415,13 @@ function shared() {
               noRowYet: web.tables.empty,
               ...only(web.tables, "rows search yes no gone without untitled addRow noRow missing deleteRow"),
               ...web.tables.phone,
+              looks: {
+                ...only(
+                  web.tables.looks,
+                  "by measure count measureOf chartOf shape shapes period periods nothingToDraw",
+                ),
+                lacks: only(web.tables.looks.lacks as Texts, "part"),
+              },
             },
             copies: only(
               web.copies,

@@ -9,6 +9,7 @@ use axum::{
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_identity::avatar::StoredPicture;
+use bragnan_pages::items::ItemRequest;
 use bragnan_pages::picture::{self, PictureRequest, Stored};
 use bragnan_pages::{self as pages, FEATURE, Page, PageRequest, Place, TileRequest};
 use serde::Deserialize;
@@ -147,6 +148,22 @@ pub async fn delete_tile(
 ) -> ApiResult<Json<Page>> {
     let mut tx = open(&state, &ctx).await?;
     let page = pages::remove(&mut tx, id, tile).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+#[utoipa::path(patch, operation_id = "changePageItem", path = "/api/v1/pages/{id}/tiles/{tile_id}/items", tag = "pages",
+    params(("id" = Uuid, Path), ("tile_id" = Uuid, Path)), request_body = ItemRequest,
+    responses((status = 200, body = Page, description = "Ticks, adds or takes away one line of a checklist, or votes in a poll"),
+        (status = 403, body = Problem), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn change_item(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, tile)): Path<(Uuid, Uuid)>,
+    Json(req): Json<ItemRequest>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::items::act(&mut tx, id, tile, &req).await?;
     commit(tx).await?;
     Ok(Json(page))
 }

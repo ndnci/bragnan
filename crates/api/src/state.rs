@@ -83,6 +83,8 @@ pub struct AppState {
     pub hosting: Arc<crate::hosting::Reader>,
     /// The weather of the places people put on their pages, as last read.
     pub weather: Arc<crate::weather::Reader>,
+    /// The addresses people look for, to put them on the map of a page.
+    pub places: Arc<bragnan_agent::tools::places::PlaceFinder>,
     /// The emails not read yet, as last read (`routes::mail::unread`).
     pub unread_mail: Arc<crate::routes::mail::LastUnread>,
     /// Addresses on the instance's own domain, through Relaynest (ADR-0074).
@@ -140,6 +142,9 @@ impl AppState {
             usage: Arc::default(),
             hosting: Arc::default(),
             weather: Arc::default(),
+            places: Arc::new(bragnan_agent::tools::places::PlaceFinder::new(
+                &cfg.research_sources,
+            )),
             unread_mail: Arc::default(),
             addresses: bragnan_addresses::Addresses::from_config(&cfg),
             model_stand_in: None,

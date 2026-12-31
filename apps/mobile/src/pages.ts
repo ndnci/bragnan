@@ -76,6 +76,19 @@ export const useSaveTile = () =>
     ),
   );
 
+/** One tick, one vote, a new line or one that goes (ADR-0288). */
+export type ItemChange = Schemas["PageItemRequest"] & { tile: string };
+
+export const useChangeItem = (page: string) =>
+  usePageChange((api, { tile, ...body }: ItemChange) =>
+    unwrap(
+      api.PATCH("/api/v1/pages/{id}/tiles/{tile_id}/items", {
+        params: { path: { id: page, tile_id: tile } },
+        body,
+      }),
+    ),
+  );
+
 export const useRemoveTile = (page: string) =>
   usePageChange((api, tile: string) =>
     unwrap(

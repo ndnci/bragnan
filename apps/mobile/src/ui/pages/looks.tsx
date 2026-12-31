@@ -23,7 +23,14 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   answer: "spark",
   note: "text",
   table: "table",
+  chart: "chart",
   values: "data",
+  map: "place",
+  timeline: "timeline",
+  checklist: "checklist",
+  poll: "compare",
+  buttons: "point",
+  album: "picture",
   app: "apps",
   agenda: "calendar",
   tasks: "tasks",
@@ -45,6 +52,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   countdown: "hourglass",
   timer: "stopwatch",
   image: "picture",
+  media: "movie",
   spending: "budget",
   health: "heartbeat",
   bank: "bank",
@@ -136,7 +144,7 @@ export function useTileName() {
     if (!isTileKind(tile.kind)) return t("unknown.name");
     const config = configOf(tile.config);
     const table = tables?.find((x) => x.id === config.table_id);
-    if (table) return table.name;
+    if (table && !config.steps?.length) return table.name;
     const app = apps?.find((x) => x.app_id === config.app);
     if (app) return localized(app.name as Record<string, string>, locale);
     const words = firstWords(fill.plain(config.text ?? ""), 40);

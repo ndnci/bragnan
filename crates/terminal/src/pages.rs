@@ -64,7 +64,7 @@ async fn one(client: &mut Client, said: &str) -> Result<Value> {
 /// What a tile shows, in one line.
 fn holds(tile: &Value) -> String {
     let config = &tile["config"];
-    let said = ["text", "app", "zone", "place", "day", "table_id"]
+    let said = ["text", "app", "zone", "place", "day", "url", "table_id"]
         .iter()
         .map(|key| text(config, key))
         .find(|t| !t.is_empty())
@@ -76,7 +76,56 @@ fn holds(tile: &Value) -> String {
         .collect::<Vec<_>>()
         .join(", ");
     let said = if said.is_empty() { data.as_str() } else { said };
-    short(if title.is_empty() { said } else { title }, 70)
+    let said = if title.is_empty() { said } else { title };
+    let steps = rows(&config["steps"])
+        .iter()
+        .map(|s| {
+            [text(s, "day"), text(s, "time"), text(s, "text")]
+                .into_iter()
+                .filter(|t| !t.is_empty())
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .collect::<Vec<_>>();
+    if !steps.is_empty() {
+        let steps = steps.join(", ");
+        return short(
+            &if title.is_empty() {
+                steps
+            } else {
+                format!("{title}: {steps}")
+            },
+            120,
+        );
+    }
+    let lines = rows(&config["items"]);
+    if lines.is_empty() {
+        return short(said, 70);
+    }
+    // How far a checklist is, or what a poll says.
+    let lines = lines
+        .iter()
+        .map(|l| {
+            let n = rows(&tile["marks"])
+                .iter()
+                .filter(|m| m["item"] == l["id"])
+                .count();
+            match (text(tile, "kind"), n) {
+                ("poll", n) => format!("{} {n}", text(l, "text")),
+                (_, 0) => format!("☐ {}", text(l, "text")),
+                _ => format!("☑ {}", text(l, "text")),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(", ");
+    short(
+        &if said.is_empty() {
+            lines
+        } else {
+            format!("{said}: {lines}")
+        },
+        120,
+    )
 }
 
 pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
@@ -134,7 +183,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     json!(text(pick(rows(&all), value, "id", "name")?, "id")),
                 );
             }
-            "text" | "app" | "zone" | "day" => {
+            "text" | "app" | "zone" | "day" | "chart" | "period" => {
                 config.insert(key.trim().to_owned(), json!(value));
             }
             // What the widgets share (ADR-0285): the names of `bragnan pages data`.
@@ -167,6 +216,77 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             "file" => {
                 config.insert("file_id".into(), json!(value.trim()));
             }
+            "city" if kind == "map" => {
+                let found = place(client, value).await?;
+                let all = config.entry("places").or_insert_with(|| json!([]));
+                if let Some(all) = all.as_array_mut() {
+                    all.push(json!({ "name": found["name"], "lat": found["lat"], "lon": found["lon"] }));
+                }
+            }
+            "step" => {
+                let all = config.entry("steps").or_insert_with(|| json!([]));
+                if let Some(all) = all.as_array_mut() {
+                    all.push(step(value)?);
+                }
+            }
+            // The columns of the table a timeline reads.
+            "when" => {
+                config.insert("day_field".into(), json!(value.trim()));
+            }
+            "what" => {
+                config.insert("what_field".into(), json!(value.trim()));
+            }
+            "note" => {
+                config.insert("note_field".into(), json!(value.trim()));
+            }
+            // What a chart counts, and for each what.
+            "by" => {
+                config.insert("group_by".into(), json!(value.trim()));
+            }
+            "measure" => {
+                let (measure, field) = value.split_once(':').context(
+                    "measure is sum, average, least or most, and a column, such as measure=sum:Price",
+                )?;
+                config.insert(
+                    "measure".into(),
+                    json!({ "field": field.trim(), "measure": measure.trim() }),
+                );
+            }
+            // The page of a video or a sound.
+            "url" => {
+                config.insert("url".into(), json!(value.trim()));
+            }
+            "coming" | "calendar" => {
+                config.insert(
+                    key.trim().to_owned(),
+                    json!(matches!(value.trim(), "yes" | "true" | "on")),
+                );
+            }
+            "way" => {
+                config.insert("way".into(), json!(value.trim()));
+            }
+            "many" => {
+                config.insert(
+                    "many".into(),
+                    json!(matches!(value.trim(), "yes" | "true" | "on")),
+                );
+            }
+            "folder" => {
+                config.insert("folder_id".into(), json!(value.trim()));
+            }
+            "item" => {
+                let all = config.entry("items").or_insert_with(|| json!([]));
+                if let Some(all) = all.as_array_mut() {
+                    all.push(json!({ "text": value.trim() }));
+                }
+            }
+            "button" => {
+                let made = button(client, value).await?;
+                let all = config.entry("buttons").or_insert_with(|| json!([]));
+                if let Some(all) = all.as_array_mut() {
+                    all.push(made);
+                }
+            }
             "city" => {
                 let found = place(client, value).await?;
                 config.insert("place".into(), found["name"].clone());
@@ -186,7 +306,8 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             }
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
-                 minutes, file, data or where",
+                 minutes, file, url, data, where, chart, by, measure, period, way, step, when, what, note, coming, calendar, item, \
+                 many, folder or button",
                 clean(other)
             ),
         }
@@ -196,6 +317,115 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
         .post(&format!("{}/tiles", at(text(&page, "id"))), &Value::Object(tile))
         .await?;
     out.done(&now, &format!("Added to “{}”.", clean(text(&page, "name"))));
+    Ok(())
+}
+
+/// `2027-07-14 09:30 Train to Porto`: the day and the time may be left out.
+fn step(said: &str) -> Result<Value> {
+    let is = |word: &str, sign: char, parts: &[usize]| {
+        let all: Vec<&str> = word.split(sign).collect();
+        all.len() == parts.len()
+            && all
+                .iter()
+                .zip(parts)
+                .all(|(p, n)| p.len() == *n && p.chars().all(|c| c.is_ascii_digit()))
+    };
+    let mut made = Map::new();
+    let mut rest = said.trim();
+    for (key, sign, parts) in [("day", '-', &[4, 2, 2][..]), ("time", ':', &[2, 2][..])] {
+        let word = rest.split_whitespace().next().unwrap_or_default();
+        if !is(word, sign, parts) {
+            break;
+        }
+        made.insert(key.into(), json!(word));
+        rest = rest[word.len()..].trim_start();
+    }
+    ensure!(
+        !rest.is_empty(),
+        "a step says what happens, such as step=\"2027-07-14 09:30 Train to Porto\""
+    );
+    made.insert("text".into(), json!(rest));
+    Ok(Value::Object(made))
+}
+
+/// `Name=page:Trip`, `Name=run:Morning news`, `Name=ask:What is left to do?` or `Name=data:guests+1`.
+async fn button(client: &mut Client, said: &str) -> Result<Value> {
+    let (name, rest) = said
+        .split_once('=')
+        .context("a button is its name and what it does, such as button=\"Trip=page:Trip\"")?;
+    let (act, what) = rest.split_once(':').unwrap_or((rest, ""));
+    let (name, what) = (name.trim(), what.trim());
+    Ok(match act.trim() {
+        "page" => json!({ "name": name, "act": "page", "page_id": one(client, what).await?["id"] }),
+        "run" => {
+            let all = client.get("/api/v1/automations").await?;
+            let id = text(pick(rows(&all), what, "id", "name")?, "id");
+            json!({ "name": name, "act": "automation", "automation_id": id })
+        }
+        "ask" => json!({ "name": name, "act": "ask", "text": what }),
+        "data" => {
+            // `guests+1` and `guests-1` add, `guests=30` puts, and `music` alone turns a yes or no.
+            if let Some((data, set)) = what.split_once('=') {
+                let data = data.trim();
+                let kind = data_kind(client, data).await?;
+                json!({ "name": name, "act": "value", "value": data, "set": typed(client, &kind, set).await? })
+            } else if let Some(at) = what.rfind(['+', '-']) {
+                let add: f64 = what[at..]
+                    .replace(' ', "")
+                    .parse()
+                    .context("add a number, such as guests+1")?;
+                json!({ "name": name, "act": "value", "value": what[..at].trim(), "add": add })
+            } else {
+                json!({ "name": name, "act": "value", "value": what })
+            }
+        }
+        other => bail!(
+            "“{}” is not what a button does: page, run, ask or data",
+            clean(other)
+        ),
+    })
+}
+
+async fn data_kind(client: &mut Client, name: &str) -> Result<String> {
+    let all = client.get(VALUES).await?;
+    rows(&all)
+        .iter()
+        .find(|v| text(v, "name") == name)
+        .map(|v| text(v, "kind").to_owned())
+        .with_context(|| format!("there is no data “{}”", clean(name)))
+}
+
+/// What is done with one line.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Act {
+    On,
+    Off,
+    New,
+    Remove,
+}
+
+/// Ticks a line of a checklist, votes in a poll, or writes or takes away a line.
+pub async fn tick(client: &mut Client, said: &str, tile: &str, line: &str, act: Act, out: Out) -> Result<()> {
+    let page = one(client, said).await?;
+    let tile = pick(rows(&page["tiles"]), tile, "id", "title")?;
+    let body = if act == Act::New {
+        json!({ "add": line })
+    } else {
+        let item = pick(rows(&tile["config"]["items"]), line, "id", "text")?;
+        match act {
+            Act::Remove => json!({ "item": item["id"], "remove": true }),
+            _ => json!({ "item": item["id"], "on": act == Act::On }),
+        }
+    };
+    let path = format!("{}/tiles/{}/items", at(text(&page, "id")), part(text(tile, "id")));
+    let now = client.call(Method::PATCH, &path, Some(&body)).await?;
+    let done = match act {
+        Act::On => "Ticked",
+        Act::Off => "Taken back",
+        Act::New => "Added",
+        Act::Remove => "Taken away",
+    };
+    out.done(&now, &format!("{done}: {}.", clean(line)));
     Ok(())
 }
 
@@ -703,4 +933,29 @@ pub async fn web(client: &mut Client, said: &str, how: Web, out: Out) -> Result<
     }
     out.done(&there, &lines.join("\n"));
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_step_is_read_as_it_is_typed() {
+        for (typed, read) in [
+            (
+                "2027-07-14 09:30 Train to Porto",
+                json!({ "day": "2027-07-14", "time": "09:30", "text": "Train to Porto" }),
+            ),
+            (
+                " 2027-07-14  Tower ",
+                json!({ "day": "2027-07-14", "text": "Tower" }),
+            ),
+            ("Buy a map", json!({ "text": "Buy a map" })),
+            ("09:30 is early", json!({ "text": "09:30 is early" })),
+        ] {
+            assert_eq!(step(typed).unwrap(), read, "{typed}");
+        }
+        assert!(step("2027-07-14 09:30").is_err());
+        assert!(step("  ").is_err());
+    }
 }

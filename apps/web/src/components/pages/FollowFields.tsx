@@ -14,7 +14,7 @@ import { usePageData, useWriteValue } from "./data";
 import { kindIcon, ValueWindow } from "./ValueWindow";
 
 /** The data of the page as options of a list, with what each is worth now. */
-function useOptions(kinds?: readonly string[]): Option[] {
+export function useOptions(kinds?: readonly string[]): Option[] {
   const { values } = usePageData();
   const write = useWriteValue();
   return values

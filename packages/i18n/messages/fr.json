@@ -17632,6 +17632,7 @@
       "new": "Une page commence vide, ou avec des widgets déjà dessus. Vous seul la voyez.",
       "add": "Placez votre calendrier, un tableau, une note, une app et plus encore sur cette page. Ce qu’elle affiche reste à sa propre place.",
       "upload": "L’image est ajoutée à vos fichiers, puis affichée sur cette page.",
+      "uploadMedia": "La vidéo ou le son va dans vos fichiers, puis sur cette page.",
       "askNew": "Effacez ce widget pour un autre sujet. La conversation reste dans vos demandes.",
       "askOpen": "Affichez cette conversation sur l’écran d’accueil, avec tout ce que Bragnan a fait pour elle.",
       "share": "Montrez cette page aux personnes que vous choisissez, ou à n’importe qui sur le web. Rien ne change avant votre confirmation.",
@@ -17642,7 +17643,10 @@
       "settings": "Le nom, l’image et la couleur de cette page, les données que partagent ses widgets, et qui la voit.",
       "dataNew": "Ajoute un nombre, une date, un lieu ou un choix que plusieurs widgets peuvent utiliser.",
       "dataHere": "Permet aux widgets de cette page de l’utiliser. Ce sont les mêmes données : modifiées ici, elles changent aussi sur les autres pages.",
-      "dataWhere": "Affiche uniquement les lignes du tableau qui correspondent aux données de cette page, comme celles d’une ville. Lorsque les données changent, les lignes changent aussi. Le tableau lui-même conserve toutes ses lignes."
+      "dataWhere": "Affiche uniquement les lignes du tableau qui correspondent aux données de cette page, comme celles d’une ville. Lorsque les données changent, les lignes changent aussi. Le tableau lui-même conserve toutes ses lignes.",
+      "seeMe": "Le navigateur demande d’abord votre position. Elle reste sur cet appareil et vous suit tant que cette page est ouverte.",
+      "buttonNew": "Ajoute un bouton à ce widget : il ouvre une page, modifie des données, demande à Bragnan ou exécute une automatisation lorsqu’on appuie dessus.",
+      "stepNew": "Ajoute une ligne pour écrire ce qui se passe, avec son jour, son heure et une note."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -17854,9 +17858,37 @@
         "name": "Tableau",
         "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour."
       },
+      "chart": {
+        "name": "Graphique",
+        "about": "Les lignes d’un tableau comptées ou additionnées, sous forme de barres, de courbe ou de parts, toujours à jour."
+      },
       "values": {
         "name": "Données",
         "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous."
+      },
+      "map": {
+        "name": "Carte",
+        "about": "Des lieux sur une carte : un trajet, des adresses ou les lieux de vos données, et le chemin entre eux."
+      },
+      "timeline": {
+        "name": "Chronologie",
+        "about": "Ce qui se passe, jour après jour : vos propres étapes, les dates de vos données, les lignes d’un tableau ou votre agenda."
+      },
+      "checklist": {
+        "name": "Liste à cocher",
+        "about": "Des choses à faire ou à emporter. Toutes les personnes sur la page cochent la même liste."
+      },
+      "poll": {
+        "name": "Sondage",
+        "about": "Une question avec des choix. Toutes les personnes qui voient la page peuvent voter."
+      },
+      "buttons": {
+        "name": "Boutons",
+        "about": "Un appui modifie des données, ouvre une page, lance une automatisation ou prépare une question."
+      },
+      "album": {
+        "name": "Album",
+        "about": "Toutes les images d’un de vos dossiers."
       },
       "app": {
         "name": "App",
@@ -17942,6 +17974,10 @@
         "name": "Image",
         "about": "Une image de vos fichiers, aussi grande que vous le souhaitez."
       },
+      "media": {
+        "name": "Vidéo ou musique",
+        "about": "Un de vos fichiers, ou une vidéo, une chanson ou une playlist de YouTube, Spotify, SoundCloud et d’autres, prêt à être lu."
+      },
       "spending": {
         "name": "Dépenses",
         "about": "Ce que les modèles ont coûté ce mois-ci, et à quel point vous êtes proche de vos limites."
@@ -17983,6 +18019,7 @@
       "colour": "Couleur",
       "table": "Tableau",
       "tableChoose": "Choisir un tableau",
+      "tableNone": "Aucun tableau",
       "noTable": "Aucun tableau ne correspond.",
       "newTable": "Créer un tableau",
       "view": "Vue",
@@ -18035,7 +18072,8 @@
       "file": "Fichier",
       "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
       "fileChoose": "Choisir un fichier",
-      "fileNone": "Aucun fichier ne correspond."
+      "fileNone": "Aucun fichier ne correspond.",
+      "placeMore": "Rechercher des adresses et des lieux pour « {text} »"
     },
     "agenda": {
       "none": "Aucun calendrier n’est connecté.",
@@ -18075,7 +18113,9 @@
     },
     "phone": {
       "app": "Cette app s’ouvre sur un ordinateur, pour l’instant.",
-      "ask": "Une pression sur la boîte de message de l’écran d’accueil."
+      "ask": "Une pression sur la boîte de message de l’écran d’accueil.",
+      "play": "Lire « {name} »",
+      "pause": "Mettre en pause « {name} »"
     },
     "files": {
       "none": "Aucun fichier pour l’instant."
@@ -18419,6 +18459,167 @@
       "whereColumn": "Colonne de la condition {n}",
       "whereValue": "Donnée de la condition {n}",
       "whereRemove": "Supprimer la condition {n}"
+    },
+    "map": {
+      "places": "Lieux de cette carte",
+      "shared": "Lieux des données",
+      "sharedAbout": "Quand ces données changent, la carte change aussi.",
+      "way": "Chemin entre les lieux",
+      "wayAbout": "Dans l’ordre de la liste.",
+      "ways": {
+        "none": "Aucun",
+        "walk": "À pied",
+        "bike": "À vélo",
+        "car": "En voiture",
+        "transit": "En transports en commun"
+      },
+      "me": "Afficher où je suis",
+      "meAbout": "Chaque personne voit sa propre position, sur son propre appareil. Elle n’est envoyée ni à Bragnan ni aux autres.",
+      "see": "Voir où je suis",
+      "here": "Vous êtes ici",
+      "none": "Aucun lieu pour l’instant.",
+      "refused": "Cet appareil ne donne pas sa position. Autorisez-la pour ce site dans les réglages du navigateur.",
+      "refusedPhone": "Ce téléphone ne donne pas sa position. Autorisez-la pour Bragnan dans les réglages du téléphone.",
+      "insecure": "Un navigateur ne donne la position qu’à un site dont l’adresse commence par https.",
+      "late": "La position n’est pas arrivée. Réessayez dans un instant."
+    },
+    "timeline": {
+      "steps": "Étapes",
+      "stepsAbout": "Les jours les mettent en ordre. Une étape sans jour vient en dernier.",
+      "text": "Étape {n}",
+      "textHint": "Ce qui se passe",
+      "when": "Jour et heure de l’étape {n}",
+      "whenHint": "Jour",
+      "noteOf": "Note sur l’étape {n}",
+      "noteHint": "Note",
+      "add": "Ajouter une étape",
+      "remove": "Supprimer l’étape {n}",
+      "up": "Déplacer l’étape {n} vers le haut",
+      "down": "Déplacer l’étape {n} vers le bas",
+      "shared": "Dates des données",
+      "sharedAbout": "Dates et lieux qui ont un jour. Quand ces données changent, la chronologie change aussi.",
+      "table": "Lignes d’un tableau",
+      "tableAbout": "Chaque ligne qui a un jour est une étape. Une nouvelle ligne arrive ici d’elle-même.",
+      "day": "Colonne avec le jour",
+      "noDay": "Ce tableau n’a aucune colonne avec une date pour cette chronologie.",
+      "what": "Colonne qui dit ce qui se passe",
+      "whatFirst": "Le premier texte du tableau",
+      "note": "Colonne avec une note",
+      "noNote": "Aucune",
+      "calendar": "Les événements de mon agenda",
+      "calendarAbout": "Ceux des dernières semaines et des semaines à venir. Sur une page que vous partagez, chaque personne voit ses propres événements, jamais les vôtres.",
+      "coming": "Seulement ce qui est à venir",
+      "comingAbout": "Ce qui est passé n’est plus affiché. Rien n’est supprimé.",
+      "none": "Rien sur cette chronologie pour l’instant.",
+      "noneComing": "Rien à venir.",
+      "noDate": "Sans jour",
+      "behind": "{count, plural, one {# étape passée} other {# étapes passées}}"
+    },
+    "chart": {
+      "preview": "Le graphique tel qu’il sera"
+    },
+    "media": {
+      "from": "D’où cela vient",
+      "link": "Un lien",
+      "file": "Mes fichiers",
+      "url": "Adresse de la vidéo ou de la musique",
+      "urlAbout": "Ceux-ci se lisent sur la page : {sites}. Tout autre site est affiché sous forme de lien.",
+      "noPlayer": "Cette adresse n’a pas de lecteur ici. La page affiche un lien qui l’ouvre.",
+      "off": "Ce Bragnan ne lit pas les vidéos et la musique d’autres sites. La page affiche un lien qui l’ouvre.",
+      "own": "Vidéo ou son",
+      "choose": "Choisir une vidéo ou un son",
+      "none": "Aucune vidéo ni aucun son ne correspond.",
+      "upload": "Téléverser une vidéo ou un son",
+      "gone": "Ce fichier n’est plus là, ou ne peut pas être lu ici."
+    },
+    "lines": {
+      "about": "Une par ligne.",
+      "many": "Il peut y en avoir {max} au maximum.",
+      "long": "Une ligne peut avoir {max} caractères au maximum."
+    },
+    "checklist": {
+      "items": "Lignes",
+      "none": "Rien sur cette liste pour l’instant.",
+      "add": "Ajouter une ligne",
+      "done": "{count, plural, one {# fait} other {# faits}}",
+      "by": "Cochée par {name}",
+      "remove": "Supprimer « {name} »",
+      "full": "Cette liste a {max} lignes, autant qu’il peut y en avoir."
+    },
+    "poll": {
+      "question": "Question",
+      "choices": "Choix",
+      "choicesAbout": "Un par ligne, deux au moins.",
+      "many": "Plusieurs choix chacun",
+      "manyAbout": "Désactivé, un nouveau vote prend la place du dernier.",
+      "votes": "{count, plural, =0 {Aucun vote pour l’instant} one {# vote} other {# votes}}",
+      "you": "Vous"
+    },
+    "buttons": {
+      "title": "Boutons",
+      "name": "Nom du bouton {n}",
+      "nameHint": "Nom",
+      "act": "Ce que fait le bouton {n}",
+      "acts": {
+        "page": {
+          "name": "Ouvrir une page",
+          "about": "Une de vos pages"
+        },
+        "value": {
+          "name": "Modifier des données",
+          "about": "Les widgets qui les utilisent suivent"
+        },
+        "ask": {
+          "name": "Demander à Bragnan",
+          "about": "La question est prête à être envoyée"
+        },
+        "automation": {
+          "name": "Lancer une automatisation",
+          "about": "Immédiatement, quel que soit son planning"
+        }
+      },
+      "page": "Page",
+      "automation": "Automatisation",
+      "data": "Données",
+      "choose": "Choisir",
+      "noPage": "Aucune page ne correspond.",
+      "noAutomation": "Aucune automatisation ne correspond.",
+      "noData": "Aucune donnée saisissable.",
+      "how": "Ce que le bouton {n} change",
+      "plus": "Ajouter",
+      "put": "Définir",
+      "turn": "Passe de oui à non, et inversement.",
+      "amount": "Combien",
+      "amountAbout": "Un moins retire.",
+      "worth": "Nouvelle valeur",
+      "question": "Question",
+      "add": "Ajouter un bouton",
+      "remove": "Supprimer le bouton {n}",
+      "does": {
+        "page": "Ouvre la page « {name} ».",
+        "plus": "Modifie « {name} » de {amount}. Valeur actuelle : {worth}.",
+        "put": "Définit « {name} » à {worth}.",
+        "turn": "Fait passer « {name} » de oui à non, ou inversement.",
+        "ask": "Place ceci dans le message à Bragnan. Rien n’est envoyé avant que vous n’appuyiez sur « Envoyer ».",
+        "automation": "Lance l’automatisation « {name} » maintenant."
+      },
+      "gone": {
+        "page": "Cette page a été supprimée, ou n’est pas partagée avec vous.",
+        "value": "Ces données ont été supprimées, sont calculées, ou vous ne pouvez pas les modifier.",
+        "automation": "Seule la personne à qui appartient cette automatisation peut la lancer, tant qu’elle existe."
+      },
+      "ran": "« {name} » est en cours d’exécution. Son résultat arrive là où il arrive toujours.",
+      "nothing": "Rien"
+    },
+    "album": {
+      "folder": "Dossier",
+      "folderAbout": "Ses images sont affichées, la dernière en premier. Une image qui y est ajoutée arrive ici d’elle-même.",
+      "choose": "Choisir un dossier",
+      "noFolder": "Aucun dossier ne correspond.",
+      "new": "Ouvrir vos fichiers",
+      "none": "Aucune image dans ce dossier pour l’instant.",
+      "more": "{shown} images sur {total}. Les autres sont dans le dossier.",
+      "open": "Ouvrir « {name} » dans vos fichiers"
     }
   },
   "signInProtection": {

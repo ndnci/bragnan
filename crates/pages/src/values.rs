@@ -499,7 +499,7 @@ fn checked_shape(kind: Kind, shape: Shape) -> Result<Shape, Error> {
 }
 
 /// A place somebody can be sent to: its name, and where it is.
-fn place(said: &Json, more: bool) -> Option<Json> {
+pub(crate) fn place(said: &Json, more: bool) -> Option<Json> {
     let text = |key: &str, most: usize| {
         said.get(key)
             .and_then(Json::as_str)
@@ -868,6 +868,14 @@ pub(crate) fn used(title: Option<&str>, config: &Json) -> BTreeSet<String> {
     if let Some(text) = config.get("text").and_then(Json::as_str) {
         out.extend(in_text(text));
     }
+    // The steps of a timeline are texts too. One that comes from a row has an instant, and says only what is written there.
+    let steps = config.get("steps").and_then(Json::as_array).into_iter().flatten();
+    for step in steps.filter(|s| s.get("at").is_none()) {
+        let said = ["text", "note"]
+            .into_iter()
+            .filter_map(|key| step.get(key)?.as_str());
+        out.extend(said.flat_map(in_text));
+    }
     for key in ["values", "follows"] {
         let names = config.get(key).and_then(Json::as_array).into_iter().flatten();
         out.extend(names.filter_map(Json::as_str).map(str::to_owned));
@@ -881,6 +889,16 @@ pub(crate) fn used(title: Option<&str>, config: &Json) -> BTreeSet<String> {
     for key in ["place_value", "day_value"] {
         out.extend(config.get(key).and_then(Json::as_str).map(str::to_owned));
     }
+    let buttons = config
+        .get("buttons")
+        .and_then(Json::as_array)
+        .into_iter()
+        .flatten();
+    out.extend(
+        buttons
+            .filter_map(|b| b.get("value").and_then(Json::as_str))
+            .map(str::to_owned),
+    );
     out
 }
 

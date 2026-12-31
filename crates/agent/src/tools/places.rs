@@ -3,8 +3,8 @@
 //! public server of its authors, who accept occasional searches, or the one an administrator named.
 //!
 //! - The words looked for leave this server, nothing says who asks.
-//! - One question a second at most and [`MOST_A_DAY`] a day for the whole instance, and what was answered is kept a
-//!   day: the public server is shared with everybody.
+//! - The assistant asks one question a second at most, so do the people who type a place for a map, and all of them
+//!   [`MOST_A_DAY`] a day for the whole instance. What was answered is kept a day: the public server is shared with everybody.
 
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
@@ -30,6 +30,8 @@ const PUBLIC_SERVER: &str = "https://photon.komoot.io";
 pub const MAX_PLACES: u64 = 20;
 /// Questions to the public server in a day, for the whole instance.
 const MOST_A_DAY: u32 = 500;
+/// Those of them that people type for the map of a page (ADR-0288); the assistant has the rest.
+const TYPED_A_DAY: u32 = 100;
 const DAY: Duration = Duration::from_secs(24 * 3600);
 const PACE: Duration = Duration::from_secs(1);
 /// The longest a search waits for its turn.
@@ -122,10 +124,55 @@ pub fn all(config: &ResearchSourcesConfig, tunnels: Option<Tunnels>) -> Vec<Arc<
         server: config.places_url.clone(),
         tunnels,
         state: Mutex::default(),
+        most: MOST_A_DAY - TYPED_A_DAY,
     })]
 }
 
+/// The search of places for people, who type an address or a name themselves.
+pub struct PlaceFinder(Places);
+
+/// What a person chooses for a map.
+pub struct FoundPlace {
+    pub name: String,
+    pub address: String,
+    pub lat: f64,
+    pub lon: f64,
+}
+
+impl PlaceFinder {
+    pub fn new(config: &ResearchSourcesConfig) -> Self {
+        Self(Places {
+            server: config.places_url.clone(),
+            tunnels: None,
+            state: Mutex::default(),
+            most: TYPED_A_DAY,
+        })
+    }
+
+    pub async fn named(&self, words: &str) -> Result<Vec<FoundPlace>, ToolError> {
+        let found = self
+            .0
+            .ask("api", &[("q", words.to_owned()), ("limit", "8".into())], None)
+            .await?;
+        Ok(found
+            .into_iter()
+            .map(|p| FoundPlace {
+                name: one_line(p.name.as_deref().unwrap_or(&p.address))
+                    .chars()
+                    .take(120)
+                    .collect(),
+                address: one_line(&p.address),
+                lat: p.lat,
+                lon: p.lng,
+            })
+            .filter(|p| !p.name.is_empty())
+            .collect())
+    }
+}
+
 struct Places {
+    /// Questions to the public server in a day.
+    most: u32,
     /// The server an administrator named.
     server: Option<String>,
     tunnels: Option<Tunnels>,
@@ -165,12 +212,12 @@ impl State {
     }
 
     /// Takes the next turn at the public server.
-    fn turn(&mut self, now: Instant) -> Turn {
+    fn turn(&mut self, now: Instant, most: u32) -> Turn {
         let (began, asked) = self
             .day
             .filter(|(began, _)| now.duration_since(*began) < DAY)
             .unwrap_or((now, 0));
-        if asked >= MOST_A_DAY {
+        if asked >= most {
             return Turn::Spent;
         }
         let at = self.next.unwrap_or(now).max(now);
@@ -400,7 +447,7 @@ impl Places {
         let policy = match self.server {
             Some(_) => Policy::AllowPrivate,
             None => {
-                let turn = self.state().turn(Instant::now());
+                let turn = self.state().turn(Instant::now(), self.most);
                 match turn {
                     Turn::In(wait) => tokio::time::sleep(wait).await,
                     Turn::Busy => {
@@ -485,15 +532,15 @@ mod tests {
     fn the_public_server_is_asked_slowly_and_so_many_times_a_day() {
         let mut state = State::default();
         let now = Instant::now();
-        assert_eq!(state.turn(now), Turn::In(Duration::ZERO));
-        assert_eq!(state.turn(now), Turn::In(PACE));
+        assert_eq!(state.turn(now, MOST_A_DAY), Turn::In(Duration::ZERO));
+        assert_eq!(state.turn(now, MOST_A_DAY), Turn::In(PACE));
         state.next = Some(now + LONGEST_WAIT + PACE);
-        assert_eq!(state.turn(now), Turn::Busy);
+        assert_eq!(state.turn(now, MOST_A_DAY), Turn::Busy);
         state.next = None;
         state.day = Some((now, MOST_A_DAY));
-        assert_eq!(state.turn(now), Turn::Spent);
+        assert_eq!(state.turn(now, MOST_A_DAY), Turn::Spent);
         // The next day.
-        assert_eq!(state.turn(now + DAY), Turn::In(Duration::ZERO));
+        assert_eq!(state.turn(now + DAY, MOST_A_DAY), Turn::In(Duration::ZERO));
         assert_eq!(state.day, Some((now + DAY, 1)));
     }
 

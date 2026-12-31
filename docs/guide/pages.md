@@ -46,7 +46,14 @@ back by itself.
 |---|---|
 | Note | A text you write |
 | Table | One of [your tables](tables.md), or one of its views, a chart for instance |
+| Chart | The rows of one of your tables, counted or added up, as bars, a line or a pie: see [below](#a-chart) |
 | Data | Numbers, dates, places and choices that the other widgets follow: see [below](#data-that-widgets-share) |
+| Map | Places of your own or of your data, the way between them, and where you are: see [below](#a-map) |
+| Timeline | What happens, day after day: steps you write, the days of your data, the rows of a table that has a date, or your calendar: see [below](#a-timeline) |
+| Checklist | Things to do or to bring. Tick a line, add one or take it away on the page itself |
+| Poll | A question with choices. Each person who sees the page votes, and everyone sees who chose what |
+| Buttons | One press changes data, opens another page, runs an automation or prepares a question for Bragnan |
+| Album | The pictures of one of your folders, the last one first |
 | App | The screen of an app you installed |
 | Calendar | Today and the days after |
 | Tasks | What you have to do, the closest day first |
@@ -68,6 +75,7 @@ back by itself.
 | Countdown | The days left until a day that counts |
 | Timer | Counts down the minutes you choose |
 | Picture | One of your files, or one you bring |
+| Video or music | One of your files, or the page of a video, a song or a playlist: see [below](#a-video-or-music) |
 | Spending | What the models cost this month, and how close your limits are |
 | Health | Steps, sleep, heart and weight, when [a phone sends them](health-data.md) |
 | Accounts | What is on your bank accounts, once a bank is connected |
@@ -79,6 +87,57 @@ What is off on your Bragnan is not in the list. Unread email reads your inboxes 
 **An answer of Bragnan** is pinned from under it: open the arrow beside **Copy**, then **Pin on a page**. You can pin the whole answer, or
 one of its views only. It stays as it was, even if you delete the request; what it reads by itself goes on being read as long as the
 request is there.
+
+### A map
+
+Add places one after the other: type a city, or an address or the name of a museum, then press **Search addresses and places** at the end of the list. Give each a day and a note if you like,
+and choose how you go from one to the next. A list of places of [the data](#data-that-widgets-share) can be on the map too: change it once, and the map follows.
+
+The map is the one of Bragnan's answers: drawn by Bragnan at first, with streets once you ask for them, and each place or the whole way opens in Google Maps, Apple Maps, Waze or OpenStreetMap.
+
+With **Show where I am**, a button on the map asks your browser or your phone for your position, then a blue dot follows you while the page is open. Each person sees their own, on their
+own device: it is not sent to Bragnan, nor to the others. A browser only gives it to a site whose address starts with `https`.
+
+### A timeline
+
+It puts in one order what is written in several places:
+
+- **Steps** you write: what happens, its day, its time and a note. A step without a day comes last.
+- **Dates of the data**: a date, or a list of places that have a day, of [the data](#data-that-widgets-share). Change one there, and the timeline follows.
+- **Rows of a table**: choose [a table](tables.md) or one of its views, the column with the day, and the ones that say what happens. A new row comes by itself, and pressing one opens it.
+- **My calendar**: your events, with those of the calendars you connected to Bragnan. On a page you share, each person sees their own, and visitors on the web see none.
+
+Today stands out, and what is behind folds under one line that you open when you want it. **Only what is to come** leaves it out. A page you share shows the rows of a table only to
+those who can see this table.
+
+### A chart
+
+Choose [a table](tables.md), or one of its views to count only its rows. Then say what the rows are put together by, such as a choice, a person or a date, and what is counted: how many rows there are,
+or the sum, the average, the least or the most of a column of numbers. Dates are put together by day, week, month or year.
+
+The chart is drawn in the window while you choose, and follows the table afterwards. It can show only the rows that go with [the data](#data-that-widgets-share) of the page, as the Table widget does.
+
+### A video or music
+
+Choose one of your files, or paste the address of a page of YouTube, Spotify, SoundCloud, Vimeo or Dailymotion, or of a PeerTube site that
+[your administrator named](../operations/settings.md).
+
+- **A file** plays from your Bragnan. On a page you share, it plays for those who may open this file.
+- **A page of another site** asks nothing of this site until you press **Play here**. When an administrator turned these players off, or when the site has none here, the widget
+  opens the page of the site instead.
+
+This widget stays out of [pages on the web](#put-a-page-on-the-web).
+
+### Buttons
+
+Give each button a name, and choose what it does:
+
+- **Change data**: "One more guest" adds 1 to the guests, and every widget that uses them follows.
+- **Open a page**: go from the page of the trip to the page of its budget.
+- **Run an automation**: at once, whatever its schedule.
+- **Ask Bragnan**: the question you wrote is put in the message box. Nothing is sent before you press **Send**.
+
+What a button does is said when you point at it. On a page you share, a button only does what the person who presses it may do.
 
 ### Ask Bragnan without leaving the page
 
@@ -128,6 +187,8 @@ has, or what a column adds up to. These change by themselves and are not typed.
 
 - **Data**: a widget that shows the ones you choose, with a slider, a list or a calendar to change them.
 - **A note, or the title of a widget**: press the name of the data under the text. `{{guests}}` is put there, and people read what it is worth.
+- **A map**: choose the place or the list of places under **Places of the data**.
+- **A button**: it adds to a number, takes away from it, or sets another value.
 - **The weather and a countdown**: choose **Data of the page** instead of a city or a day.
 - **A table**: under **Only the rows that match**, choose a column and the data it follows. Change the data, and other rows are shown.
 - **A pinned answer**: under **Data that its numbers follow**. A formula or a slider of the answer that has the same name takes its value from there, and the slider changes
@@ -177,6 +238,15 @@ bragnan pages set Total --kind number --unit EUR --formula "guests * 18 + 120"
 bragnan pages set Guests 32                     # every widget that uses it follows
 bragnan pages put "Party" values --with data=guests,total
 bragnan pages put "Party" countdown --with data=party_day
+bragnan pages put "Party" checklist --with "item=Chairs" --with "item=Bread"
+bragnan pages tick "Party" <widget> Bread       # or --off, --new, --remove
+bragnan pages put "Party" buttons --with "button=One more guest=data:guests+1"
+bragnan pages put "Trip" timeline --with "step=2027-05-01 09:30 Train to Porto" --with "step=2027-05-02 Tower"
+bragnan pages put "Work" timeline --with "table=Projects" --with "when=Deadline" --with coming=yes
+bragnan pages put "Week" timeline --with calendar=yes --with coming=yes
+bragnan pages put "Work" chart --with "table=Projects" --with "by=State" --with "measure=sum:Budget" --with chart=pie
+bragnan pages put "Work" media --with "url=https://vimeo.com/76979871"
+bragnan pages put "Trip" map --with "city=Porto" --with "city=Lisbon" --with way=transit
 bragnan pages forget Guests
 bragnan pages first "Move"                      # opens when you come to Bragnan
 bragnan pages first                             # the home screen does again
@@ -213,7 +283,7 @@ You alone share the page, put it on the web and delete it. The others take it of
 An administrator turns this on first, in **Administration → Features**: **Pages on the web**. Then, in **Share**, open **On the web**. The page gets an
 address, with a QR code, that anyone opens without an account.
 
-Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, pictures, the weather, shortcuts, clocks,
+Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, charts, pictures, maps, timelines, checklists, the weather, shortcuts, clocks,
 countdowns and timers are shown, and so is the picture behind the page. What is yours alone, such as your tasks, your emails, your calendar or your spending, never is, and neither is the box to
 ask Bragnan.
 

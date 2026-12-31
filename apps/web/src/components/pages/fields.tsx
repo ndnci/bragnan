@@ -2,14 +2,25 @@
 
 import { ActionIcon, Button, FileButton, Input, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { IconPlus, IconTrash, IconUpload } from "@tabler/icons-react";
+import { IconMapPin, IconPlus, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
 import { MOST_LINKS, siteAddress, type TileConfig, type TileLink } from "@bragnan/client/pages";
-import { fileContentUrl, fileKeys, uploadFile, useFile, useFiles, useWeatherPlaces } from "@/lib/api";
+import {
+  fileContentUrl,
+  fileKeys,
+  uploadFile,
+  useFile,
+  useFiles,
+  useFoundPlaces,
+  useMe,
+  useWeatherPlaces,
+} from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { useUi } from "@/lib/store";
+import { useTable, useTables } from "@/lib/tables";
 import { Explained } from "../Explain";
 import { Select } from "../Select";
 
@@ -20,6 +31,7 @@ export function PlaceField({
   label,
   description,
   focused = true,
+  streets = false,
   onChange,
 }: {
   config: TileConfig;
@@ -28,6 +40,8 @@ export function PlaceField({
   label?: string;
   description?: string;
   focused?: boolean;
+  /** Addresses and places too, not only cities: for a map. */
+  streets?: boolean;
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.tile");
@@ -36,6 +50,10 @@ export function PlaceField({
   const [search, setSearch] = useState("");
   const [q] = useDebouncedValue(search.trim(), 300);
   const found = useWeatherPlaces(q, locale);
+  const maps = !!useMe().data?.features?.includes("maps");
+  /** What was asked of OpenStreetMap, until something else is typed. */
+  const [asked, setAsked] = useState<string | null>(null);
+  const more = useFoundPlaces(asked);
   const key = (p: { lat: number; lon: number }) => `${p.lat}/${p.lon}`;
   const now =
     config.place && config.lat !== undefined && config.lon !== undefined
@@ -44,11 +62,17 @@ export function PlaceField({
   const places = (q.length >= 2 ? (found.data ?? []) : []).filter(
     (p, i, all) => all.findIndex((o) => key(o) === key(p)) === i,
   );
-  const data = places.map((p) => ({
-    value: key(p),
-    label: p.name,
-    hint: [p.region, p.country].filter(Boolean).join(", ") || undefined,
-  }));
+  const addresses = asked && asked === search.trim() ? (more.data ?? []) : [];
+  const data = [
+    ...addresses.map((p) => ({ value: key(p), label: p.name, hint: p.address || undefined })),
+    ...places
+      .filter((p) => !addresses.some((a) => key(a) === key(p)))
+      .map((p) => ({
+        value: key(p),
+        label: p.name,
+        hint: [p.region, p.country].filter(Boolean).join(", ") || undefined,
+      })),
+  ];
   if (now && !data.some((d) => d.value === key(now)) && !q)
     data.unshift({ value: key(now), label: now.name, hint: undefined });
   return (
@@ -58,7 +82,9 @@ export function PlaceField({
       description={description ?? t("placeAbout")}
       placeholder={t("placeChoose")}
       nothingFoundMessage={
-        found.isError ? errorMessage(found.error, tc) : t(q.length < 2 ? "placeType" : "placeNone")
+        (more.isError && asked) || found.isError
+          ? errorMessage(more.error ?? found.error, tc)
+          : t(q.length < 2 ? "placeType" : "placeNone")
       }
       allowDeselect={false}
       filter={() => true}
@@ -67,8 +93,20 @@ export function PlaceField({
       value={now && key(now)}
       error={error}
       data={data}
+      actions={
+        streets && maps && q.length >= 2 && asked !== search.trim()
+          ? [
+              {
+                label: t("placeMore", { text: search.trim() }),
+                icon: <IconMapPin size={15} aria-hidden="true" />,
+                stays: true,
+                run: () => setAsked(search.trim()),
+              },
+            ]
+          : undefined
+      }
       onChange={(value) => {
-        const p = places.find((o) => key(o) === value);
+        const p = [...addresses, ...places].find((o) => key(o) === value);
         if (p)
           onChange({
             place: p.name,
@@ -153,6 +191,89 @@ export function LinkFields({
   );
 }
 
+/** One of the files, or one brought now. */
+export function FileField({
+  id,
+  label,
+  description,
+  placeholder,
+  nothing,
+  upload,
+  uploadInfo,
+  accept,
+  fits,
+  focused = false,
+  error,
+  onChange,
+}: {
+  id?: string;
+  label: string;
+  description: string;
+  placeholder: string;
+  /** When no file matches what is searched. */
+  nothing: string;
+  /** The button that brings one, and what it does. */
+  upload: string;
+  uploadInfo: string;
+  /** Of the window that chooses a file on the computer. */
+  accept: string;
+  fits: (mime: string) => boolean;
+  focused?: boolean;
+  error?: string;
+  onChange: (file: string | null) => void;
+}) {
+  const tc = useTranslations();
+  const qc = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [q] = useDebouncedValue(search.trim(), 200);
+  const found = useFiles(q ? { q } : { recent: true });
+  const chosen = useFile(id ?? null).data;
+  const send = useMutation({
+    mutationFn: (file: File) => uploadFile(file, { name: file.name }),
+    onSuccess: (file) => {
+      void qc.invalidateQueries({ queryKey: fileKeys.all });
+      onChange(file.id);
+    },
+  });
+  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime));
+  const all = chosen && !fitting.some((f) => f.id === chosen.id) ? [chosen, ...fitting] : fitting;
+  return (
+    <div className="flex flex-col gap-2">
+      <Select
+        data-autofocus={focused || undefined}
+        label={label}
+        description={description}
+        placeholder={placeholder}
+        nothingFoundMessage={nothing}
+        allowDeselect={false}
+        filter={() => true}
+        searchValue={search}
+        onSearchChange={setSearch}
+        value={id ?? null}
+        error={error ?? (send.isError ? errorMessage(send.error, tc) : undefined)}
+        data={all.map((f) => ({ value: f.id, label: f.name }))}
+        onChange={onChange}
+      />
+      <FileButton accept={accept} onChange={(file) => file && send.mutate(file)}>
+        {(props) => (
+          <Explained info={uploadInfo}>
+            <Button
+              {...props}
+              className="self-start"
+              size="compact-sm"
+              variant="light"
+              loading={send.isPending}
+              leftSection={<IconUpload size={14} aria-hidden="true" />}
+            >
+              {upload}
+            </Button>
+          </Explained>
+        )}
+      </FileButton>
+    </div>
+  );
+}
+
 /** A picture of the files, or one brought now. `behind`: for the back of a page, which shows it in small itself. */
 export function ImageField({
   id,
@@ -168,59 +289,23 @@ export function ImageField({
   const t = useTranslations("pages.tile");
   const tb = useTranslations("pages.behind");
   const tips = useTranslations("tips.pages");
-  const tc = useTranslations();
-  const qc = useQueryClient();
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 200);
-  const found = useFiles(q ? { q } : { recent: true });
   const chosen = useFile(id ?? null).data;
-  const send = useMutation({
-    mutationFn: (file: File) => uploadFile(file, { name: file.name }),
-    onSuccess: (file) => {
-      void qc.invalidateQueries({ queryKey: fileKeys.all });
-      onChange({ file_id: file.id });
-    },
-  });
-  const pictures = (found.data?.files ?? []).filter((f) =>
-    behind ? PICTURE_TYPES.includes(f.mime) : f.mime.startsWith("image/"),
-  );
-  const all = chosen && !pictures.some((f) => f.id === chosen.id) ? [chosen, ...pictures] : pictures;
   return (
     <div className="flex flex-col gap-2">
-      <Select
-        data-autofocus={behind ? undefined : true}
+      <FileField
+        focused={!behind}
+        id={id}
         label={behind ? tb("own") : t("image")}
         description={behind ? tb("about") : t("imageAbout")}
         placeholder={t("imageChoose")}
-        nothingFoundMessage={t("imageNone")}
-        allowDeselect={false}
-        filter={() => true}
-        searchValue={search}
-        onSearchChange={setSearch}
-        value={id ?? null}
-        error={error ?? (send.isError ? errorMessage(send.error, tc) : undefined)}
-        data={all.map((f) => ({ value: f.id, label: f.name }))}
+        nothing={t("imageNone")}
+        upload={t("imageUpload")}
+        uploadInfo={tips("upload")}
+        accept={behind ? PICTURE_TYPES.join(",") : "image/*"}
+        fits={(mime) => (behind ? PICTURE_TYPES.includes(mime) : mime.startsWith("image/"))}
+        error={error}
         onChange={(file_id) => onChange(file_id ? { file_id } : {})}
       />
-      <FileButton
-        accept={behind ? PICTURE_TYPES.join(",") : "image/*"}
-        onChange={(file) => file && send.mutate(file)}
-      >
-        {(props) => (
-          <Explained info={tips("upload")}>
-            <Button
-              {...props}
-              className="self-start"
-              size="compact-sm"
-              variant="light"
-              loading={send.isPending}
-              leftSection={<IconUpload size={14} aria-hidden="true" />}
-            >
-              {t("imageUpload")}
-            </Button>
-          </Explained>
-        )}
-      </FileButton>
       {id && !behind && (
         // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
         <img
@@ -230,5 +315,64 @@ export function ImageField({
         />
       )}
     </div>
+  );
+}
+
+/** The table a widget shows, and one of its views. `label` when it is only a part of the widget: then it may have none. */
+export function TableFields({
+  label,
+  about,
+  config,
+  errors,
+  onChange,
+}: {
+  label?: string;
+  about?: string;
+  config: TileConfig;
+  errors: Record<string, string>;
+  onChange: (config: TileConfig) => void;
+}) {
+  const t = useTranslations("pages.tile");
+  const go = useUi((s) => s.go);
+  const tables = useTables();
+  const views = useTable(config.table_id).data?.views ?? [];
+  return (
+    <>
+      <Select
+        data-autofocus={label ? undefined : true}
+        label={label ?? t("table")}
+        description={about}
+        placeholder={t("tableChoose")}
+        nothingFoundMessage={t("noTable")}
+        allowDeselect={!!label}
+        clearable={!!label}
+        value={config.table_id ?? null}
+        error={errors.table_id}
+        data={(tables.data ?? []).map((x) => ({
+          value: x.id,
+          label: x.name,
+          hint: x.description ?? undefined,
+        }))}
+        actions={[{ label: t("newTable"), run: () => go({ panel: "tables" }) }]}
+        onChange={(table_id) => onChange(table_id ? { table_id } : {})}
+      />
+      {views.length > 0 && (
+        <Select
+          label={t("view")}
+          clearable
+          placeholder={t("viewAll")}
+          value={config.view_id ?? null}
+          error={errors.view_id}
+          data={views.map((v) => ({ value: v.id, label: v.name }))}
+          onChange={(view_id) =>
+            onChange({
+              table_id: config.table_id,
+              ...(view_id && { view_id }),
+              ...(config.where && { where: config.where }),
+            })
+          }
+        />
+      )}
+    </>
   );
 }

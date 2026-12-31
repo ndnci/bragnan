@@ -31,6 +31,7 @@ function say(news: News) {
 let map: StreetMap | null = null;
 let pins: Marker[] = [];
 let points: Spot[] = [];
+let person: Marker | null = null;
 
 function around(spots: Spot[]) {
   const all = new LngLatBounds();
@@ -51,6 +52,23 @@ function pin(spot: Spot, i: number, numbered: boolean): Marker {
     .setPopup(new Popup({ offset: 30, closeButton: false, maxWidth: "240px" }).setText(spot.label));
 }
 
+/** Where the person is: a dot that nothing presses, moved as they move. */
+function stand(spot: Spot | null | undefined) {
+  if (!spot || !map) {
+    person?.remove();
+    person = null;
+    return;
+  }
+  if (!person) {
+    const dot = document.createElement("div");
+    dot.className = "here";
+    dot.setAttribute("role", "img");
+    person = new Marker({ element: dot }).setLngLat([spot.lng, spot.lat]).addTo(map);
+  }
+  person.getElement().setAttribute("aria-label", spot.label);
+  person.setLngLat([spot.lng, spot.lat]);
+}
+
 function choose(i: number) {
   pins.forEach((p, n) => {
     p.getElement().classList.toggle("chosen", n === i);
@@ -58,14 +76,15 @@ function choose(i: number) {
   });
 }
 
-function show({ points: spots, way, dark, language, words }: Streets) {
+function show({ points: spots, here: at, way, dark, language, words }: Streets) {
+  stand(null);
   map?.remove();
   points = spots;
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.lang = language;
   const made = new StreetMap({
     container: "map",
-    bounds: around(spots),
+    bounds: around(spots.length > 0 ? spots : at ? [at] : []),
     fitBoundsOptions: { padding: { top: 60, bottom: 40, left: 50, right: 50 }, maxZoom: CLOSEST },
     // The page around it scrolls: the wheel and one finger stay with it.
     cooperativeGestures: true,
@@ -107,6 +126,8 @@ function show({ points: spots, way, dark, language, words }: Streets) {
     }),
   );
 
+  stand(at);
+
   const late = window.setTimeout(() => say({ news: "failed" }), PATIENCE_MS);
   made.once("style.load", () => {
     window.clearTimeout(late);
@@ -131,6 +152,7 @@ function show({ points: spots, way, dark, language, words }: Streets) {
 
 function take(order: Order) {
   if ("show" in order) return show(order.show);
+  if ("here" in order) return stand(order.here);
   const spot = points[order.go];
   if (!map || !spot) return;
   choose(order.go);
