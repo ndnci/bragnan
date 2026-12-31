@@ -28,6 +28,8 @@ import { useNotify } from "./panels/ui";
 import { AskBragnan, FoundByBragnan } from "./SearchWithBragnan";
 
 const [store, spotlight] = createSpotlight();
+/** From elsewhere than its button (components/RightClick.tsx). */
+export const openSearch = () => spotlight.open();
 
 const visuallyHidden: CSSProperties = {
   position: "absolute",

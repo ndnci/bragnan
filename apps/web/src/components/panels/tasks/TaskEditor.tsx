@@ -17,6 +17,7 @@ import {
 } from "@mantine/core";
 import {
   IconBell,
+  IconCopy,
   IconExternalLink,
   IconInbox,
   IconLink,
@@ -35,7 +36,6 @@ import {
   useAddTaskLink,
   useAssignables,
   useCreateTask,
-  useDeleteTask,
   useMe,
   useRemoveDependency,
   useRemoveReminder,
@@ -52,15 +52,15 @@ import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
-import { confirmAction } from "../../Confirm";
 import { DateTimeField } from "../../DateField";
-import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
+import { DisabledReason, Explained, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { NewLabel, NewList } from "./ListsManager";
 import { mantineColor, PriorityIcon, REPEATS, type Repeat, StatusIcon, STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
 import { TaskWork, useBegunAlone } from "./TaskWork";
+import { useAskDeleteTask, useDuplicateTask } from "./useTaskActs";
 import { KeptForm, useUnsaved } from "../../KeptForm";
 import { MultiSelect, Select } from "../../Select";
 
@@ -104,17 +104,10 @@ function Editor({
 }) {
   const t = useTranslations("tasks");
   const tc = useTranslations("common");
-  const remove = useDeleteTask();
-  const notify = useNotify();
-  const askDelete = async () => {
-    const ok = await confirmAction({
-      message: d.subtasks.length
-        ? t("editor.deleteWithSubtasks", { title: d.title, count: d.subtasks.length })
-        : t("editor.deleteAsk", { title: d.title }),
-      confirmLabel: t("editor.delete"),
-    });
-    if (ok) remove.mutate(d.id, { onError: notify.error, onSuccess: onClose });
-  };
+  const tr = useTranslations("rightClick");
+  const tips = useTranslations("tips");
+  const { ask, deleting } = useAskDeleteTask();
+  const { duplicate, duplicating } = useDuplicateTask();
   return (
     <Card
       id="task-editor-title"
@@ -123,13 +116,26 @@ function Editor({
       actions={
         <>
           {d.can_edit && (
+            <Explained info={tips("taskDuplicate")}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                aria-label={tr("duplicate")}
+                loading={duplicating}
+                onClick={() => duplicate(d, onOpen)}
+              >
+                <IconCopy size={16} />
+              </ActionIcon>
+            </Explained>
+          )}
+          {d.can_edit && (
             <Tooltip label={t("editor.delete")}>
               <ActionIcon
                 variant="subtle"
                 color="red"
                 aria-label={t("editor.delete")}
-                loading={remove.isPending}
-                onClick={() => void askDelete()}
+                loading={deleting}
+                onClick={() => void ask({ ...d, subtasks_total: d.subtasks.length }, onClose)}
               >
                 <IconTrash size={16} />
               </ActionIcon>

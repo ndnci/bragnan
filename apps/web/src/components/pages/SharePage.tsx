@@ -633,6 +633,7 @@ export function PublicPages() {
                 variant="subtle"
                 color="gray"
                 aria-label={`${ta("remove")}: ${p.name}`}
+                data-does={ta("remove")}
                 loading={remove.isPending && remove.variables === p.page_id}
                 onClick={() =>
                   void sure("publicPage", { name: p.name }, () =>

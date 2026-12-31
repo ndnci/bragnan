@@ -2,11 +2,12 @@
  * The person's files, as on the web: folders, favorites and the trash, a search, and for each file what can be done with
  * it. A file opens in another app of the phone.
  */
-import { useDeferredValue, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { useCallback, useDeferredValue, useState } from "react";
+import { BackHandler, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
 import { inUnit } from "@bragnan/client/measure";
 import { unwrap, type Schemas } from "@bragnan/sdk";
@@ -16,6 +17,7 @@ import { useApi, useApp } from "@/state";
 import { MenuSheet, type Answer } from "@/ui/AnswerMenu";
 import { useFailure } from "@/ui/failure";
 import { FileMark } from "@/ui/FileMark";
+import { FilesTo, type Going } from "@/ui/FilesTo";
 import { Icon } from "@/ui/icons";
 import { Actions, Badge, Button, Field, IconButton, Note, Notice } from "@/ui/kit";
 import { Segments } from "@/ui/Segments";
@@ -25,8 +27,10 @@ import { useTheme } from "@/ui/theme";
 import { Text, TextInput } from "@/ui/Text";
 
 type Entry = Schemas["FileEntry"];
-type Shown = "all" | "favorites" | "trash";
-type Way = "notes" | "edit" | "favorite" | "trash" | "restore";
+type Folder = Schemas["Folder"];
+const VIEWS = ["all", "recent", "favorites", "trash"] as const;
+type Shown = (typeof VIEWS)[number];
+type Way = "notes" | "edit" | "move" | "copy" | "favorite" | "trash" | "restore";
 
 const byAssistant = (f: Entry) =>
   ["agent", "created"].includes((f.provenance as { source?: string } | null)?.source ?? "");
@@ -34,6 +38,7 @@ const byAssistant = (f: Entry) =>
 export default function Files() {
   const t = useTranslations("files");
   const ts = useTranslations("shared.files");
+  const te = useTranslations("shared.files.explorer");
   const tc = useTranslations("common");
   const failure = useFailure();
   const format = useFormatter();
@@ -47,22 +52,26 @@ export default function Files() {
   const [words, setWords] = useState("");
   const q = useDeferredValue(words.trim());
   const [note, setNote] = useState<{ text: string; tone: "danger" | "ok" }>();
-  const [asked, setAsked] = useState<Entry>();
+  const [asked, setAsked] = useState<{ file: Entry } | { folder: Folder }>();
+  const [going, setGoing] = useState<Going>();
   const [naming, setNaming] = useState(false);
   const [folderName, setFolderName] = useState("");
   const [pulled, setPulled] = useState(false);
   const query =
     view === "favorites"
       ? { favorites: true }
-      : view === "trash"
-        ? { trash: true }
-        : q
-          ? { q }
-          : { folder_id: here };
+      : view === "recent"
+        ? { recent: true }
+        : view === "trash"
+          ? { trash: true }
+          : q
+            ? { q }
+            : { folder_id: here };
   const listing = useQuery({
     queryKey: ["files", instance?.id, query],
     queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query } })),
     placeholderData: (before) => before,
+    refetchInterval: LIVE_REREAD_MS,
   });
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
   const commented = me.data?.features?.includes("linked_notes") ?? false;
@@ -99,12 +108,22 @@ export default function Files() {
     },
   });
   const change = useMutation({
-    mutationFn: async ({ file: f, way }: { file: Entry; way: "favorite" | "trash" | "restore" }) => {
-      const params = { params: { path: { id: f.id } } };
+    mutationFn: async ({ of, way }: { of: Entry | Folder; way: "favorite" | "trash" | "restore" }) => {
+      const params = { params: { path: { id: of.id } } };
+      const favorite = { ...params, body: { favorite: !of.favorite } };
+      const folder = !("mime" in of);
       if (way === "favorite")
-        await unwrap(api.PUT("/api/v1/files/{id}/favorite", { ...params, body: { favorite: !f.favorite } }));
-      else if (way === "trash") await unwrap(api.DELETE("/api/v1/files/{id}", params));
-      else await unwrap(api.POST("/api/v1/files/{id}/restore", params));
+        await (folder
+          ? unwrap(api.PUT("/api/v1/folders/{id}/favorite", favorite))
+          : unwrap(api.PUT("/api/v1/files/{id}/favorite", favorite)));
+      else if (way === "trash")
+        await (folder
+          ? unwrap(api.DELETE("/api/v1/folders/{id}", params))
+          : unwrap(api.DELETE("/api/v1/files/{id}", params)));
+      else
+        await (folder
+          ? unwrap(api.POST("/api/v1/folders/{id}/restore", params))
+          : unwrap(api.POST("/api/v1/files/{id}/restore", params)));
     },
     onSuccess: (_, { way }) => {
       if (way === "trash") setNote({ text: ts("trashed"), tone: "ok" });
@@ -117,32 +136,79 @@ export default function Files() {
   const inFolder = view === "all" && !q;
   const path = [...(listing.data?.path ?? []), ...(listing.data?.folder ? [listing.data.folder] : [])];
 
-  const waysOf = (f: Entry): Answer<Way>[] => {
+  const goTo = useCallback((folder: string | null) => {
+    setNote(undefined);
+    setHere(folder);
+  }, []);
+  // The way back of the phone goes up one folder first, as in the files of the phone itself.
+  const inside = inFolder && here !== null;
+  const above = path.at(-2)?.id ?? null;
+  useFocusEffect(
+    useCallback(() => {
+      if (!inside) return;
+      const back = BackHandler.addEventListener("hardwareBackPress", () => {
+        goTo(above);
+        return true;
+      });
+      return () => back.remove();
+    }, [inside, above, goTo]),
+  );
+
+  /** What is done to a file and to a folder alike. */
+  const commonWays = (f: Entry | Folder): (Answer<Way> | false)[] => [
+    f.can_edit && { value: "move", icon: "folderMove", name: te("moveTo") },
+    f.can_edit && { value: "copy", icon: "copy", name: te("copyTo") },
+    {
+      value: "favorite",
+      icon: "star",
+      name: ts(f.favorite ? "unfavoriteNamed" : "favoriteNamed", { name: f.name }),
+    },
+    f.can_edit && { value: "trash", icon: "trash", name: ts("trashNamed", { name: f.name }) },
+  ];
+  const waysOf = (one: { file: Entry } | { folder: Folder }): Answer<Way>[] => {
+    const f = "file" in one ? one.file : one.folder;
     if (f.deleted_at)
       return f.can_edit
         ? [{ value: "restore", icon: "restore", name: ts("restoreNamed", { name: f.name }) }]
         : [];
-    const clean = f.scan_status !== "infected";
+    if ("folder" in one) return commonWays(f).filter((w) => w !== false);
+    const { file } = one;
+    const clean = file.scan_status !== "infected";
     const ways: (Answer<Way> | false)[] = [
       commented && clean && { value: "notes", icon: "message", name: t("notesNamed", { name: f.name }) },
       f.can_edit &&
         clean &&
-        isEditable(f.mime) &&
-        f.size <= MAX_EDIT_BYTES && { value: "edit", icon: "pencil", name: t("editNamed", { name: f.name }) },
-      {
-        value: "favorite",
-        icon: "star",
-        name: ts(f.favorite ? "unfavoriteNamed" : "favoriteNamed", { name: f.name }),
-      },
-      f.can_edit && { value: "trash", icon: "trash", name: ts("trashNamed", { name: f.name }) },
+        isEditable(file.mime) &&
+        file.size <= MAX_EDIT_BYTES && {
+          value: "edit",
+          icon: "pencil",
+          name: t("editNamed", { name: f.name }),
+        },
+      ...commonWays(f),
     ];
     return ways.filter((w) => w !== false);
   };
-  const doIt = (f: Entry, way: Way) => {
+  const doIt = (one: { file: Entry } | { folder: Folder }, way: Way) => {
+    const of = "file" in one ? one.file : one.folder;
     setNote(undefined);
-    if (way === "notes") router.push({ pathname: "/file/notes/[id]", params: { id: f.id } });
-    else if (way === "edit") router.push({ pathname: "/file/[id]", params: { id: f.id } });
-    else change.mutate({ file: f, way });
+    if (way === "notes") router.push({ pathname: "/file/notes/[id]", params: { id: of.id } });
+    else if (way === "edit") router.push({ pathname: "/file/[id]", params: { id: of.id } });
+    else if (way === "move" || way === "copy")
+      setGoing({ how: way, id: of.id, name: of.name, folder: "folder" in one });
+    else change.mutate({ of, way });
+  };
+  const more = (one: { file: Entry } | { folder: Folder }) => {
+    const of = "file" in one ? one.file : one.folder;
+    return (
+      waysOf(one).length > 0 && (
+        <IconButton
+          icon="more"
+          label={ts("waysOf", { name: of.name })}
+          busy={change.isPending && change.variables.of.id === of.id}
+          onPress={() => setAsked(one)}
+        />
+      )
+    );
   };
 
   return (
@@ -167,7 +233,7 @@ export default function Files() {
           setView(v);
           setNote(undefined);
         }}
-        options={(["all", "favorites", "trash"] as const).map((v) => ({ value: v, label: ts(`views.${v}`) }))}
+        options={VIEWS.map((v) => ({ value: v, label: ts(`views.${v}`) }))}
       />
       {view === "all" && (
         <View style={[styles.search, { borderColor: theme.line, backgroundColor: theme.surface }]}>
@@ -218,7 +284,7 @@ export default function Files() {
                   accessibilityState={{ selected: last }}
                   disabled={last}
                   hitSlop={10}
-                  onPress={() => setHere(p.id)}
+                  onPress={() => goTo(p.id)}
                   style={styles.step}
                 >
                   <Text numberOfLines={1} style={[styles.place, { color: last ? theme.text : theme.accent }]}>
@@ -231,27 +297,29 @@ export default function Files() {
         </View>
       )}
       {folders.map((f) => (
-        <Pressable
-          key={f.id}
-          accessibilityRole="button"
-          accessibilityLabel={f.name}
-          disabled={view === "trash"}
-          onPress={() => {
-            setWords("");
-            setView("all");
-            setHere(f.id);
-          }}
-          style={[styles.line, { borderColor: theme.line, backgroundColor: theme.surface }]}
-        >
-          <Icon name="files" color={theme.accent} />
-          <Text style={[styles.name, styles.grow, { color: theme.text }]} numberOfLines={1}>
-            {f.name}
-          </Text>
-        </Pressable>
+        <View key={f.id} style={[styles.line, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={f.name}
+            disabled={view === "trash"}
+            onPress={() => {
+              setWords("");
+              setView("all");
+              goTo(f.id);
+            }}
+            style={styles.opens}
+          >
+            <Icon name="files" color={theme.accent} />
+            <Text style={[styles.name, styles.grow, { color: theme.text }]} numberOfLines={1}>
+              {f.name}
+            </Text>
+            {f.favorite && <Icon name="star" color={theme.warn} size={16} />}
+          </Pressable>
+          {more({ folder: f })}
+        </View>
       ))}
       {files.map((f) => {
         const size = inUnit(f.size);
-        const ways = waysOf(f);
         return (
           <View key={f.id} style={[styles.line, { borderColor: theme.line, backgroundColor: theme.surface }]}>
             <Pressable
@@ -296,14 +364,7 @@ export default function Files() {
               </View>
               {f.favorite && <Icon name="star" color={theme.warn} size={16} />}
             </Pressable>
-            {ways.length > 0 && (
-              <IconButton
-                icon="more"
-                label={ts("waysOf", { name: f.name })}
-                busy={change.isPending && change.variables.file.id === f.id}
-                onPress={() => setAsked(f)}
-              />
-            )}
+            {more({ file: f })}
           </View>
         );
       })}
@@ -313,18 +374,29 @@ export default function Files() {
             ? ts("emptyFavorites")
             : view === "trash"
               ? ts("emptyTrash")
-              : q
-                ? ts("noMatch")
-                : t("empty")}
+              : view === "recent"
+                ? te("noRecent")
+                : q
+                  ? ts("noMatch")
+                  : t("empty")}
         </Note>
       )}
       {listing.isLoading && <SkeletonRows />}
       <MenuSheet
         open={!!asked}
-        title={asked?.name ?? ""}
+        title={asked ? ("file" in asked ? asked.file : asked.folder).name : ""}
         groups={[{ answers: asked ? waysOf(asked) : [] }]}
         onClose={() => setAsked(undefined)}
         onPick={(way) => asked && doIt(asked, way)}
+      />
+      <FilesTo
+        going={going}
+        onClose={() => setGoing(undefined)}
+        onDone={(text) => {
+          setGoing(undefined);
+          setNote({ text, tone: "ok" });
+          void refresh();
+        }}
       />
       <Sheet open={naming} title={ts("newFolder")} close={tc("cancel")} onClose={() => setNaming(false)}>
         <Field

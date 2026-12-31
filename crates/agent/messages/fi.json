@@ -418,5 +418,16 @@
   "marked_email_s_of_as_unread": "Merkitty {n} sähköposti(a) tilistä {address} lukemattomaksi.",
   "sorted_emails_of": "Lajiteltu tilin {address} sähköpostit.",
   "no_email_was_moved": "Yhtään sähköpostia ei siirretty.",
-  "put_the_rest_of_this_work_off_to": "Loput tästä työstä lykättiin: {when}."
+  "put_the_rest_of_this_work_off_to": "Loput tästä työstä lykättiin: {when}.",
+  "looked_in_the_trash_of_files": "Katsottu Tiedostot-sovelluksen roskakoriin.",
+  "looked_in_the_folder": "Katsottu kansioon ”{name}”.",
+  "looked_in_files": "Katsottu Tiedostot-sovellukseen.",
+  "made_the_folder_in_files": "Luotu kansio ”{name}” Tiedostot-sovellukseen.",
+  "renamed_to": "Nimetty ”{before}” uudelleen muotoon ”{now}”.",
+  "copied_item_s_in_files": "Kopioitu {n} kohde(tta) Tiedostot-sovelluksessa.",
+  "took_item_s_out_of_the_trash": "Otettu {n} kohde(tta) roskakorista.",
+  "moved_item_s_in_files": "Siirretty {n} kohde(tta) Tiedostot-sovelluksessa.",
+  "move_to_the_space_whose_people": "Siirretty tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
+  "copy_to_the_space_whose_people": "Kopioitu tilaan ”{space}”, jonka ihmiset näkevät sen: {names}",
+  "make_a_folder_in_the_space": "Luotu kansio tilaan ”{space}”: {names}"
 }

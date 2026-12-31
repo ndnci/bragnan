@@ -8,6 +8,7 @@
 //!   (`storage_orphans`), so a database rollback never leaves a file without its bytes.
 //! - The content type is sniffed from the bytes. Quarantined (infected) files are never served.
 
+pub mod arrange;
 pub mod backends;
 pub mod comments;
 pub mod links;
@@ -52,8 +53,14 @@ pub struct Folder {
     pub workspace_id: Uuid,
     pub parent_id: Option<Uuid>,
     pub name: String,
+    /// Files and folders in it, not counting what is inside those.
+    pub items: i64,
+    pub favorite: bool,
+    pub can_edit: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
+    #[serde(with = "time::serde::rfc3339")]
+    pub updated_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
     pub deleted_at: Option<OffsetDateTime>,
 }
@@ -94,7 +101,12 @@ const FILE_COLUMNS: &str =
     app_can_write(f.workspace_id) AS can_edit,
     f.created_by, f.created_at, f.updated_at, f.deleted_at";
 
-const FOLDER_COLUMNS: &str = "d.id, d.workspace_id, d.parent_id, d.name, d.created_at, d.deleted_at";
+const FOLDER_COLUMNS: &str = "d.id, d.workspace_id, d.parent_id, d.name,
+    (SELECT count(*) FROM files x WHERE x.folder_id = d.id AND x.deleted_at IS NOT DISTINCT FROM d.deleted_at)
+      + (SELECT count(*) FROM folders x WHERE x.parent_id = d.id AND x.deleted_at IS NOT DISTINCT FROM d.deleted_at) AS items,
+    EXISTS (SELECT 1 FROM folder_favorites df WHERE df.folder_id = d.id AND df.user_id = app_user()) AS favorite,
+    app_can_write(d.workspace_id) AS can_edit,
+    d.created_at, d.updated_at, d.deleted_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, utoipa::ToSchema)]
 #[schema(as = FileVersion)]
@@ -179,12 +191,12 @@ pub struct Query {
     /// Only the caller's favorites, across the workspace.
     #[serde(default)]
     pub favorites: bool,
+    /// The files changed last, across the workspace, the latest first.
+    #[serde(default)]
+    pub recent: bool,
     /// The trash instead of live files.
     #[serde(default)]
     pub trash: bool,
-    /// The last ones added or changed, across the workspace, newest first.
-    #[serde(default)]
-    pub recent: bool,
 }
 
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -254,24 +266,7 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
         None => Vec::new(),
     };
     let search = q.q.as_deref().map(str::trim).filter(|s| !s.is_empty());
-    let across = search.is_some() || q.tag.is_some() || q.favorites || q.trash || q.recent;
-    let folders: Vec<Folder> = if across && !q.trash {
-        Vec::new()
-    } else {
-        sqlx::query_as(sqlx::AssertSqlSafe(format!(
-            "SELECT {FOLDER_COLUMNS} FROM folders d WHERE d.workspace_id = $1
-               AND CASE WHEN $3 THEN d.deleted_at IS NOT NULL
-                          AND (d.parent_id IS NULL OR NOT EXISTS (SELECT 1 FROM folders p WHERE p.id = d.parent_id AND p.deleted_at IS NOT NULL))
-                        ELSE d.deleted_at IS NULL AND d.parent_id IS NOT DISTINCT FROM $2 END
-             ORDER BY lower(d.name) LIMIT 1000"
-        )))
-        .bind(ws)
-        .bind(q.folder_id)
-        .bind(q.trash)
-        .fetch_all(&mut **tx)
-        .await
-        .map_err(db_err)?
-    };
+    let across = search.is_some() || q.tag.is_some() || q.favorites || q.recent || q.trash;
     let patterns: Option<Vec<String>> = search.map(|s| {
         s.to_lowercase()
             .replace('\\', "\\\\")
@@ -281,6 +276,28 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
             .map(|word| format!("%{word}%"))
             .collect()
     });
+    let folders: Vec<Folder> = if q.recent || (across && !q.trash && !q.favorites && search.is_none()) {
+        Vec::new()
+    } else {
+        sqlx::query_as(sqlx::AssertSqlSafe(format!(
+            "SELECT {FOLDER_COLUMNS} FROM folders d WHERE d.workspace_id = $1
+               AND CASE WHEN $3 THEN d.deleted_at IS NOT NULL
+                          AND (d.parent_id IS NULL OR NOT EXISTS (SELECT 1 FROM folders p WHERE p.id = d.parent_id AND p.deleted_at IS NOT NULL))
+                        ELSE d.deleted_at IS NULL AND ($4 OR d.parent_id IS NOT DISTINCT FROM $2) END
+               AND ($5::text[] IS NULL OR lower(d.name) LIKE ALL ($5))
+               AND (NOT $6 OR EXISTS (SELECT 1 FROM folder_favorites df WHERE df.folder_id = d.id AND df.user_id = app_user()))
+             ORDER BY lower(d.name) LIMIT 1000"
+        )))
+        .bind(ws)
+        .bind(q.folder_id)
+        .bind(q.trash)
+        .bind(across)
+        .bind(&patterns)
+        .bind(q.favorites)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?
+    };
     let files: Vec<File> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "SELECT {FILE_COLUMNS} FROM files f WHERE (f.workspace_id = $1 OR ($8 AND f.workspace_id = ANY (app_workspaces())))
            AND CASE WHEN $3 THEN f.deleted_at IS NOT NULL
@@ -290,14 +307,15 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
            AND ($5::text[] IS NULL OR lower(f.name) LIKE ALL ($5))
            AND ($6::text IS NULL OR $6 = ANY (f.tags))
            AND (NOT $7 OR EXISTS (SELECT 1 FROM file_favorites ff WHERE ff.file_id = f.id AND ff.user_id = app_user()))
-         ORDER BY {}",
+         ORDER BY {} LIMIT {}",
         if q.trash {
-            "f.deleted_at DESC LIMIT 2000"
+            "f.deleted_at DESC"
         } else if q.recent {
-            "f.updated_at DESC, f.id LIMIT 30"
+            "f.updated_at DESC"
         } else {
-            "lower(f.name) LIMIT 2000"
-        }
+            "lower(f.name)"
+        },
+        if q.recent { 100 } else { 2000 }
     )))
     .bind(ws)
     .bind(q.folder_id)
@@ -588,6 +606,8 @@ pub struct Upload {
     /// It is sent with a message: without a folder of its own nor a rule, it goes with the others that were
     /// ([`places`]).
     pub for_message: bool,
+    /// It goes where it is said, even without a folder: no sorting rule moves it.
+    pub as_it_is: bool,
 }
 
 /// The largest text people and the assistant change in place, in bytes; past it, a file is changed
@@ -622,6 +642,22 @@ fn mb(bytes: i64) -> u32 {
     u32::try_from(bytes / (1024 * 1024)).unwrap_or(0)
 }
 
+/// Refuses `bytes` more than the caller's quota has room for.
+async fn room_for(tx: &mut Tx, default_quota: Option<u64>, bytes: i64) -> Result<(), Error> {
+    let u = usage(tx, default_quota).await?;
+    if let Some(q) = u.quota
+        && u.used + bytes > q
+    {
+        let mut e = Error::new(ErrorKind::PayloadTooLarge, "Your storage is full.");
+        e.fields.push(bragnan_core::error::FieldError {
+            field: "file".into(),
+            code: "quota".into(),
+        });
+        return Err(e.blocked(Blocked::new(Kind::StorageQuota).at(mb(u.used), mb(q))));
+    }
+    Ok(())
+}
+
 /// Stores a staged upload and records it. The staged file is left for the caller to discard.
 pub async fn store_upload(
     db: &Db,
@@ -636,17 +672,7 @@ pub async fn store_upload(
 
     // Checks first (cheap, and before any bytes move).
     let mut tx = db.scoped(scope).await?;
-    let u = usage(&mut tx, limits.default_quota).await?;
-    if let Some(q) = u.quota
-        && u.used + staged.size as i64 > q
-    {
-        let mut e = Error::new(ErrorKind::PayloadTooLarge, "Your storage is full.");
-        e.fields.push(bragnan_core::error::FieldError {
-            field: "file".into(),
-            code: "quota".into(),
-        });
-        return Err(e.blocked(Blocked::new(Kind::StorageQuota).at(mb(u.used), mb(q))));
-    }
+    room_for(&mut tx, limits.default_quota, staged.size as i64).await?;
     let target = match up.replace {
         Some(id) => {
             let f = get(&mut tx, id).await?;
@@ -775,7 +801,7 @@ async fn record(
             .await
             .map_err(db_err)?;
             insert_version(&mut tx, id, 1, backend, key, staged, mime).await?;
-            if up.folder_id.is_none() {
+            if up.folder_id.is_none() && !up.as_it_is {
                 // Opt-in sorting rules of the workspace (S-005): a suggestion, or a move to undo.
                 organize::on_new_file(&mut tx, id).await?;
                 if up.for_message {
@@ -931,6 +957,22 @@ pub async fn set_favorite(tx: &mut Tx, id: Uuid, favorite: bool) -> Result<File,
             .map_err(db_err)?;
     }
     get(tx, id).await
+}
+
+pub async fn set_folder_favorite(tx: &mut Tx, id: Uuid, favorite: bool) -> Result<Folder, Error> {
+    folder(tx, id).await?;
+    let sql = if favorite {
+        "INSERT INTO folder_favorites (user_id, folder_id, tenant_id) VALUES (app_user(), $1, app_tenant())
+         ON CONFLICT DO NOTHING"
+    } else {
+        "DELETE FROM folder_favorites WHERE user_id = app_user() AND folder_id = $1"
+    };
+    sqlx::query(sql)
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    folder(tx, id).await
 }
 
 pub async fn trash(tx: &mut Tx, id: Uuid) -> Result<File, Error> {

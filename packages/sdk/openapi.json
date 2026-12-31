@@ -16397,18 +16397,18 @@
             }
           },
           {
-            "name": "trash",
+            "name": "recent",
             "in": "query",
-            "description": "The trash instead of live files.",
+            "description": "The files changed last, across the workspace, the latest first.",
             "required": false,
             "schema": {
               "type": "boolean"
             }
           },
           {
-            "name": "recent",
+            "name": "trash",
             "in": "query",
-            "description": "The last ones added or changed, across the workspace, newest first.",
+            "description": "The trash instead of live files.",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -16426,6 +16426,45 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/files/arrange": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Moves, copies, trashes, restores or deletes several files and folders at once (at most 500).",
+        "operationId": "arrangeFiles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArrangeFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArrangedFiles"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -18636,6 +18675,46 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/folders/{id}/favorite": {
+      "put": {
+        "tags": [
+          "files"
+        ],
+        "operationId": "setFolderFavorite",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
                 }
               }
             }
@@ -47761,6 +47840,115 @@
           }
         }
       },
+      "ArrangeAction": {
+        "type": "string",
+        "enum": [
+          "move",
+          "copy",
+          "trash",
+          "restore",
+          "delete"
+        ]
+      },
+      "ArrangeFiles": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/ArrangeAction"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "folder_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Where they go; without one, the root of the space."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "when_taken": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WhenTaken",
+                "description": "Without it, nothing is done when a name is taken, and the answer says which."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The space, for its root; the caller's own without one."
+          }
+        }
+      },
+      "ArrangedFiles": {
+        "type": "object",
+        "required": [
+          "done",
+          "taken",
+          "failed",
+          "files",
+          "folders"
+        ],
+        "properties": {
+          "done": {
+            "type": "integer",
+            "format": "int32",
+            "description": "What was asked for and is done, counted as it was chosen: a folder is one.",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Files that could not be copied, by name."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Those that are there now: what moved, or the copies."
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "taken": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TakenName"
+            },
+            "description": "Nothing was done: these names are taken, and nobody said what to do then."
+          }
+        }
+      },
       "AskAboutAutomation": {
         "type": "object",
         "required": [
@@ -56629,9 +56817,16 @@
           "id",
           "workspace_id",
           "name",
-          "created_at"
+          "items",
+          "favorite",
+          "can_edit",
+          "created_at",
+          "updated_at"
         ],
         "properties": {
+          "can_edit": {
+            "type": "boolean"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -56643,9 +56838,17 @@
             ],
             "format": "date-time"
           },
+          "favorite": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "items": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Files and folders in it, not counting what is inside those."
           },
           "name": {
             "type": "string"
@@ -56656,6 +56859,10 @@
               "null"
             ],
             "format": "uuid"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
           },
           "workspace_id": {
             "type": "string",
@@ -68669,6 +68876,7 @@
           "cards_hours",
           "cards_private",
           "hologram",
+          "right_click",
           "layout",
           "layout_phone",
           "first_page",
@@ -68844,6 +69052,10 @@
           "memory_tidy_every": {
             "type": "string",
             "description": "How often it is tidied: `day`, `week` or `month`."
+          },
+          "right_click": {
+            "type": "boolean",
+            "description": "A right-click opens the menu of Bragnan in a browser, not that of the browser."
           },
           "second_opinion": {
             "type": "string",
@@ -78461,6 +78673,22 @@
           }
         }
       },
+      "TakenName": {
+        "type": "object",
+        "description": "A name that is already where something goes.",
+        "required": [
+          "name",
+          "folder"
+        ],
+        "properties": {
+          "folder": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "TalkChoice": {
         "type": "object",
         "description": "With which service, and which of its models and voices; what is empty is the usual one.",
@@ -81243,6 +81471,12 @@
               "null"
             ]
           },
+          "right_click": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "second_opinion": {
             "type": [
               "string",
@@ -83401,6 +83635,15 @@
             "description": "What the service would send; an example when it is left out."
           }
         }
+      },
+      "WhenTaken": {
+        "type": "string",
+        "description": "What to do with a name that is already there.",
+        "enum": [
+          "keep_both",
+          "replace",
+          "skip"
+        ]
       },
       "WorkSource": {
         "type": "string",

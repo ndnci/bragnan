@@ -418,5 +418,16 @@
   "marked_email_s_of_as_unread": "{n} e-mail(s) van {address} als ongelezen gemarkeerd.",
   "sorted_emails_of": "E-mails van {address} gesorteerd.",
   "no_email_was_moved": "Er is geen e-mail verplaatst.",
-  "put_the_rest_of_this_work_off_to": "De rest van dit werk uitgesteld tot {when}."
+  "put_the_rest_of_this_work_off_to": "De rest van dit werk uitgesteld tot {when}.",
+  "looked_in_the_trash_of_files": "In de prullenbak van Bestanden gekeken.",
+  "looked_in_the_folder": "In de map “{name}” gekeken.",
+  "looked_in_files": "In Bestanden gekeken.",
+  "made_the_folder_in_files": "De map “{name}” in Bestanden gemaakt.",
+  "renamed_to": "“{before}” hernoemd naar “{now}”.",
+  "copied_item_s_in_files": "{n} item(s) in Bestanden gekopieerd.",
+  "took_item_s_out_of_the_trash": "{n} item(s) uit de prullenbak gehaald.",
+  "moved_item_s_in_files": "{n} item(s) in Bestanden verplaatst.",
+  "move_to_the_space_whose_people": "Verplaatsen naar de ruimte “{space}”, waarvan de mensen het zullen zien: {names}",
+  "copy_to_the_space_whose_people": "Kopiëren naar de ruimte “{space}”, waarvan de mensen het zullen zien: {names}",
+  "make_a_folder_in_the_space": "Een map maken in de ruimte “{space}”: {names}"
 }

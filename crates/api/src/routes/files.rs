@@ -18,6 +18,7 @@ use bragnan_core::{Error, error::ErrorKind};
 use bragnan_db::{AuditEntry, Scope, db_err};
 use bragnan_files::{
     self as files, Download, File, Folder, Limits, Listing, Patch, Upload, Usage, Version,
+    arrange::{self, Arrange, Arranged},
     backends::{self, Backend, NewS3},
     links::{self, Created, Link, NewLink, UrlSigner},
     migrate::{self, Migration, Preview as MigrationPreview, Request as MigrationRequest},
@@ -410,6 +411,59 @@ pub async fn restore_folder(
     Ok(Json(f))
 }
 
+#[utoipa::path(put, operation_id = "setFolderFavorite", path = "/api/v1/folders/{id}/favorite", tag = "files",
+    params(("id" = Uuid, Path)), request_body = FavoriteRequest, responses((status = 200, body = Folder)))]
+pub async fn set_folder_favorite(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<FavoriteRequest>,
+) -> ApiResult<Json<Folder>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let f = files::set_folder_favorite(&mut tx, id, req.favorite).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(f))
+}
+
+/// Moves, copies, trashes, restores or deletes several files and folders at once (at most 500).
+#[utoipa::path(post, operation_id = "arrangeFiles", path = "/api/v1/files/arrange", tag = "files",
+    request_body = Arrange, responses((status = 200, body = Arranged), (status = 422, body = Problem)))]
+pub async fn arrange(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Json(ask): Json<Arrange>,
+) -> ApiResult<Json<Arranged>> {
+    let scope = ctx.scope();
+    // What the person moves by hand teaches where the next ones go, as when they move one.
+    let mut before = Vec::new();
+    if ask.action == arrange::Action::Move && ask.files.len() <= LEARNT {
+        let mut tx = state.db.scoped(scope).await?;
+        for id in &ask.files {
+            before.push(files::get(&mut tx, *id).await?);
+        }
+        tx.commit().await.map_err(db_err)?;
+    }
+    let done = arrange::arrange(&state.db, &state.files, scope, &ask, limits(&state)).await?;
+    let mut tx = state.db.scoped(scope).await?;
+    for was in before.iter().filter(|f| done.files.contains(&f.id)) {
+        let now = files::get(&mut tx, was.id).await?;
+        bragnan_agent::habits::file_moved(&mut tx, scope, was, &now).await?;
+    }
+    if ask.action == arrange::Action::Delete {
+        for id in &ask.files {
+            audit(&mut tx, scope, "file.delete", "file", *id).await?;
+        }
+        for id in &ask.folders {
+            audit(&mut tx, scope, "file.delete", "folder", *id).await?;
+        }
+    }
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(done))
+}
+
+/// More files than this at once are an arrangement, not a habit.
+const LEARNT: usize = 20;
+
 // ── Upload ──────────────────────────────────────────────────────────────────
 
 #[derive(Deserialize, IntoParams)]
@@ -462,6 +516,7 @@ pub async fn upload(
         base: q.base,
         provenance: None,
         for_message: q.for_message,
+        as_it_is: false,
     };
     let r = files::store_upload(&state.db, &state.files, ctx.scope(), &up, &staged, limits(&state)).await;
     staged.discard().await;

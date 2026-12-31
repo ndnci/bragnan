@@ -53,7 +53,7 @@ interface Web {
   work: { use: Texts };
   serverTerminal: Texts;
   healthData: Texts & { days: Texts };
-  files: Texts & { linked: Texts; comments: Texts };
+  files: Texts & { linked: Texts; comments: Texts; explorer: Texts };
   menu: { items: { tables: { label: string } } };
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
   tips: { pages: Texts; goal: Record<string, string> };
@@ -160,6 +160,10 @@ function shared() {
               ...only(
                 web.files,
                 "search noMatch emptyFavorites emptyTrash byAgent deletedOn newFolder folderName create favoriteNamed unfavoriteNamed trashNamed trashed restoreNamed views scan scanInfo path",
+              ),
+              explorer: only(
+                web.files.explorer,
+                "moveTo copyTo moveTitle copyTitle moved copied notCopied noRecent taken",
               ),
             },
             memory: web.memory.statuses,

@@ -59,6 +59,12 @@ understood. Once you agree, and not before, it remembers it, fills in your own c
 
 Answer as little as you like, or ask for something else: it follows you. In the terminal, `/start` does the same.
 
+## Right-click
+
+On the web, a right-click on a file, a task, an automation or a request opens what you can do with it. On an empty place it offers what the screen
+can do: a new folder, reload, copy the link to this screen. The menu key of the keyboard does the same, and so does a long press on a touch screen. In a
+field, on text you have selected and with **Shift** held, the menu of your browser opens. **My Bragnan → Profile** turns it off.
+
 ## Invite people
 
 In **My Bragnan → People**, an administrator invites people. Bragnan sends them the link from the server's

@@ -81,7 +81,7 @@ export default function TasksPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="flex flex-wrap items-end gap-3" data-place-acts="screen">
         {!goals && (
           <>
             <Select

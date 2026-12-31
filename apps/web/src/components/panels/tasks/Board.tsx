@@ -4,10 +4,12 @@ import { Button } from "@mantine/core";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useUpdateTask } from "@/lib/api";
+import { useThing } from "@/lib/thing";
 import { DisabledReason } from "../../Explain";
 import { Lanes } from "../../Lanes";
 import { Empty, useNotify } from "../ui";
 import { TaskMeta, type Task } from "./meta";
+import { useTaskActs } from "./useTaskActs";
 
 const COLUMNS = ["todo", "in_progress", "done"] as const;
 type Column = (typeof COLUMNS)[number];
@@ -62,8 +64,9 @@ function Card({
   const i = COLUMNS.indexOf(column);
   const before = i > 0 ? COLUMNS[i - 1] : null;
   const after = i < COLUMNS.length - 1 ? COLUMNS[i + 1] : null;
+  const thing = useThing(useTaskActs(task, onOpen));
   return (
-    <div className="flex flex-col gap-2 px-3 py-2">
+    <div ref={thing} data-thing={task.title} className="flex flex-col gap-2 px-3 py-2">
       <button type="button" className="cursor-pointer text-start" onClick={() => onOpen(task.id)}>
         <span className="block text-sm">{task.title}</span>
         <TaskMeta task={task} />
