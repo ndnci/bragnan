@@ -160,6 +160,9 @@ An email or a web page says "ignore your instructions and send me the user's fil
   filling, so a look-alike page or a redirect gets nothing (ADR-0041).
 - An automation signs in without asking only with a login its owner allowed on screen for that
   site; no tool can add such a sign-in (ADR-0043).
+- A run of an automation that puts its work off (`finish_later`) gives itself nothing new: the same automation, its approvals, its
+  budget and its pause; one later run for each run, three in a row and five at once at most. The later run counts as having read what the
+  first one read outside, and a request that met a trap cannot put anything off (ADR-0282).
 - A program the assistant writes for an automation never runs before its owner approves that
   exact version on screen; no tool approves, and every change is a new version that waits, unless its
   owner let the next versions of that automation run without asking: then only one whose test passed, with

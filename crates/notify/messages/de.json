@@ -192,6 +192,7 @@
     "budget": "Das Budget für den Monat ist aufgebraucht: Es beginnt nächsten Monat wieder von vorn, oder sobald du ihm mehr gibst.",
     "paused": "Es ist zu oft hintereinander fehlgeschlagen und daher pausiert. Repariere es oder setze es unter Automatisierungen fort.",
     "stopped": "Es hat an einem Limit angehalten. Öffne die Anfrage, um den Rest anzufordern, oder erlaube dieser Automatisierung, die Limits in ihren Einstellungen zu überschreiten.",
+    "kept": "Tageslimit an Weckrufen erreicht ({n}). Was sie gerade gefunden hat, wird aufbewahrt: Bragnan arbeitet morgen daran. Um es jetzt zu haben, drücke „Jetzt starten“ in ihrem Verlauf oder erhöhe das Limit.",
     "reasons": {
       "budget": "Monatsbudget erreicht",
       "feature_off": "Das Morgenbriefing ist auf dieser Instanz deaktiviert",

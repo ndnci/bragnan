@@ -29,6 +29,10 @@ const COLORS: Record<AutomationRun["status"], string> = {
   cancelled: "gray",
 };
 
+/** The end of a work that was put off, or what a program found, which waits for its time: no longer once it was asked for now. */
+const waits = (r: AutomationRun) =>
+  r.trigger === "later" && r.status === "queued" && Date.parse(r.scheduled_for) > Date.now();
+
 /** The last runs of an automation: when, why, outcome and cost, with retry and cancel. */
 export function RunHistory({ automation: a }: { automation: Automation }) {
   const t = useTranslations("automations.history");
@@ -93,17 +97,19 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   </span>
                 </span>
                 <InfoBadge
-                  info={t(`statusesInfo.${r.status}`)}
+                  info={t(waits(r) ? "putOffInfo" : `statusesInfo.${r.status}`)}
                   size="xs"
                   className="shrink-0"
                   variant="light"
                   // Done, but stopped at a limit before its end.
                   color={r.status === "succeeded" && r.error_code ? "yellow" : COLORS[r.status]}
                 >
-                  {t(`statuses.${r.status}`)}
+                  {waits(r) ? t("putOff") : t(`statuses.${r.status}`)}
                 </InfoBadge>
               </div>
-              {r.ending && r.status !== "failed" && (
+              {r.note && <span className="line-clamp-4 whitespace-pre-line text-ink">{r.note}</span>}
+              {waits(r) && !r.note && <span className="text-ink">{t("putOffFound")}</span>}
+              {r.ending && r.status !== "failed" && r.status !== "queued" && r.status !== "skipped" && (
                 <span className="text-muted">{t(`endings.${r.ending}`)}</span>
               )}
               {r.error_code && (r.status !== "cancelled" || r.error_code === "not_approved") && (
@@ -146,6 +152,18 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                     </Button>
                   </Explained>
                 )}
+                {waits(r) && (
+                  <Explained info={tips("startPutOff")}>
+                    <Button
+                      size="compact-xs"
+                      variant="light"
+                      loading={act.isPending}
+                      onClick={() => act.mutate({ runId: r.id, action: "now" }, { onError: notify.error })}
+                    >
+                      {t("startNow")}
+                    </Button>
+                  </Explained>
+                )}
                 {(r.status === "queued" || r.status === "running") && (
                   <Button
                     size="compact-xs"
@@ -157,6 +175,8 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
                   </Button>
                 )}
                 {(r.status === "failed" || r.status === "skipped" || r.status === "cancelled") &&
+                  // What it found waits for its turn, on a line of its own.
+                  !(r.status === "skipped" && r.ending === "wake") &&
                   a.status === "active" && (
                     <Button
                       size="compact-xs"

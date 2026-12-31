@@ -5355,6 +5355,10 @@
       "cost": "Kosten",
       "retry": "Erneut",
       "cancel": "Abbrechen",
+      "startNow": "Jetzt starten",
+      "putOff": "Wartet auf seine Zeit",
+      "putOffInfo": "Bragnan nimmt diese Arbeit zu dieser Zeit wieder auf, mit denselben Berechtigungen. Du kannst sie jetzt starten oder abbrechen.",
+      "putOffFound": "Was sie gefunden hat, bleibt bis dahin erhalten.",
       "causes": {
         "schedule": "Zeitplan",
         "catch_up": "Nachholen",
@@ -5362,7 +5366,8 @@
         "event": "Ereignis",
         "webhook": "Webhook",
         "manual": "Du",
-        "retry": "Wiederholung"
+        "retry": "Wiederholung",
+        "later": "Früherer Lauf"
       },
       "statuses": {
         "queued": "Wartend",
@@ -5389,6 +5394,8 @@
         "result_invalid": "sein Ergebnis war nicht lesbar",
         "state_too_large": "es hat zu viele Daten behalten (höchstens {$scriptStateKb} KB)",
         "wake_limit": "Tageslimit an Weckrufen erreicht",
+        "agent_busy": "Bragnan war bereits beschäftigt",
+        "kept_too_long": "es hat zu lange gewartet",
         "wake_not_allowed": "dieses Programm darf Bragnan nicht wecken",
         "internet_off": "die Sandbox hat keinen Internetzugang",
         "no_sandbox": "keine Code-Sandbox auf dieser Instanz",
@@ -12648,7 +12655,8 @@
       "drive_added": "Hat einen Online-Speicher verbunden",
       "drive_removed": "Hat einen Online-Speicher getrennt",
       "drive_shared": "Hat geändert, wer einen Online-Speicher nutzen darf",
-      "import_server_command": "Hat für einen Import einen Befehl auf dem alten Server ausgeführt"
+      "import_server_command": "Hat für einen Import einen Befehl auf dem alten Server ausgeführt",
+      "admin_terminal_file": "Hat eine Datei von seinem Terminal an den Server gesendet"
     },
     "areas": {
       "admin": "die Verwaltung",
@@ -13374,6 +13382,7 @@
       "create_automation": "Eine Automation anlegen",
       "read_automation": "Eine Automatisierung lesen",
       "change_automation": "Eine Automatisierung ändern",
+      "finish_later": "Später erledigen",
       "set_morning_brief": "Morgenbriefing einrichten",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
@@ -13559,6 +13568,7 @@
       "create_automation": "Richtet Arbeit nach Zeitplan oder bei einem Ereignis ein, nach deiner Zustimmung.",
       "read_automation": "Liest eine deiner Automatisierungen mit ihren letzten Durchläufen, um herauszufinden, warum sie fehlschlägt oder wie sie verbessert werden kann.",
       "change_automation": "Ändert eine deiner Automatisierungen, nachdem du sie genehmigt hast.",
+      "finish_later": "Verschiebt den Rest der Arbeit einer Automatisierung auf einen besseren Zeitpunkt.",
       "set_morning_brief": "Richtet dein Morgenbriefing ein, ändert es oder pausiert es, nachdem du es freigegeben hast.",
       "create_automation_script": "Schreibt ein kleines Programm für eine Automatisierung; du gibst es vorher frei.",
       "create_credential": "Erstellt ein starkes Passwort für ein neues Konto und legt es in deinen Tresor.",
@@ -13744,6 +13754,7 @@
       "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach einem Zeitplan, einmalig zu einem Datum, wenn eine Aufgabe erstellt, abgeschlossen oder zugewiesen wird, wenn du bestimmte Wörter an Bragnan schreibst oder wenn etwas in einem von dir verbundenen Dienst passiert. Es kann dann Bragnan etwas fragen, eine Aufgabe hinzufügen oder dich benachrichtigen. Du genehmigst jede Automatisierung, bevor sie startet.",
       "read_automation": "Liest eine deiner Automatisierungen: ihre Einstellungen, ihr Programm, wie ihre letzten Durchläufe endeten, was sie geantwortet oder ausgegeben haben, und die Änderung, die auf deine Antwort wartet. Es ändert nichts.",
       "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Worte einer Automatisierung, ob du nur von dem hörst, was neu ist, ob sie über die Grenzen einer Anfrage hinausgeht, pausiert wird oder wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt nie ein Programm frei und akzeptiert nie für dich eine Änderung, die Bragnan vorschlägt.",
+      "finish_later": "Eine Automatisierung, die auf einen besseren Zeitpunkt warten muss, etwa den Morgen, nimmt ihre Arbeit dann wieder auf, innerhalb von {$putOffDays} Tagen. Sie behält dieselben Berechtigungen und dasselbe Budget und erstellt nie eine weitere Automatisierung. Dieselbe Arbeit kann {$putOffTimes} Mal hintereinander aufgeschoben werden. Was wartet, steht im Verlauf der Automatisierung, wo du es jetzt starten oder abbrechen kannst.",
       "set_morning_brief": "Legt die Zeit und die Tage deiner Morgenübersicht fest, worauf sie schaut (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan), was du mehr möchtest und ob sie über die Grenzen einer Anfrage hinausgeht oder pausiert wird. Es gibt eine für jede Person. Du gibst jede Änderung frei, bevor sie gilt, und jede Übersicht ist eine Anfrage an dein Modell. Sie entfernt nie deine Übersicht oder ihren Verlauf: Das machst du auf ihrem Bildschirm.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Du liest das Programm und gibst es frei, bevor es jemals läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
@@ -15343,6 +15354,16 @@
         "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
         "value_on": "Ein: Jede Person kann es in einer Unterhaltung einschalten",
         "value_off": "Aus: Der Assistent fragt in jeder Unterhaltung, wie in der Autonomie gewählt"
+      },
+      "server_terminal_code": {
+        "name": "Wie lange ein Code gültig ist",
+        "about": "Nach dem Code deiner Authenticator-App fragen die Terminals, die du im selben Browser oder auf demselben Telefon öffnest, während dieser Zeit nicht nach einem weiteren. Ein Code wird früher erneut abgefragt, wenn ein Terminal geschlossen wurde, weil niemand etwas eingegeben hat, und nachdem du dich abgemeldet hast.",
+        "minutes": "Erneut nach einem Code fragen",
+        "minutes_0": "Für jedes Terminal",
+        "minutes_15": "Nach 15 Minuten",
+        "minutes_60": "Nach 1 Stunde",
+        "minutes_240": "Nach 4 Stunden",
+        "minutes_480": "Nach 8 Stunden"
       }
     },
     "amounts": {
@@ -15371,6 +15392,9 @@
     "home": {
       "title": "Startbildschirm",
       "intro": "Womit jeder hier beginnt. Jede Person kann in Mein Bragnan, Profil, etwas anderes wählen."
+    },
+    "terminal": {
+      "title": "Code des Terminals"
     }
   },
   "licenses": {
@@ -17443,6 +17467,7 @@
     "tryBrowser": "Öffnet eine leere Seite in diesem Browser, um zu sehen, ob er startet und was die Websites von ihm sehen.",
     "openStopped": "Lies alles, was es gefunden hat, bevor es stoppte, und schreibe dort, um den Rest anzufordern.",
     "goPast": "Ab seinem nächsten Lauf geht es an einer Grenze von selbst weiter, statt dort zu stoppen. Es kann mehr kosten. Die Budgets stoppen es weiterhin.",
+    "startPutOff": "Startet diese Arbeit innerhalb einer Minute, ohne auf ihre Zeit zu warten.",
     "putInBrief": "Ab dem nächsten Briefing teilt es mit, was sie finden. An den Tagen, an denen das Briefing nicht kommt, kommen sie allein.",
     "keepApart": "Nichts ändert sich, und Bragnan schlägt es für diese nicht erneut vor.",
     "pages": {
@@ -17466,7 +17491,8 @@
       "again": "Fragt den Server erneut, ob der Befehl dort ausgeführt wurde.",
       "open": "Startet eine Sitzung auf dem Server, mit allen Rechten, die der Besitzer des Bragnan-Ordners dort hat. Alle Administratoren des Servers werden benachrichtigt.",
       "close": "Beendet die Sitzung. Ein Befehl, der noch darin läuft, wird gestoppt.",
-      "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl."
+      "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl.",
+      "send": "Legt Dateien dieses Geräts auf dem Server im Ordner ab, in dem sich das Terminal befindet, und schreibt ihren Pfad in die Befehlszeile. Keine andere Datei wird ersetzt. Du kannst Dateien auch auf das Terminal ziehen oder ein Bild hineinkopieren."
     }
   },
   "asGoal": {
@@ -18117,7 +18143,7 @@
     "waitLater": "Zu viele falsche Codes. Versuche es später erneut.",
     "tooMany": "{$terminalsAtOnce} Terminals sind bereits auf diesem Server geöffnet. Schließe zuerst eines.",
     "open": "Terminal öffnen",
-    "rules": "Es schließt sich von selbst nach {$terminalIdleMinutes} Minuten ohne Eingabe, {$terminalUnseenSeconds} Sekunden, nachdem du diesen Bildschirm verlassen hast, und nach höchstens {$terminalLongestHours} Stunden. Alle Administratoren des Servers werden darüber informiert, dass es geöffnet wurde, und das Audit-Protokoll hält fest, wann und von wem, niemals, was eingegeben wurde.",
+    "rules": "Es schließt sich von selbst nach {$terminalIdleMinutes} Minuten ohne Eingabe, {$terminalUnseenSeconds} Sekunden, nachdem du diesen Bildschirm verlassen hast, und spätestens nach {$terminalLongestHours} Stunden. Jeder Administrator des Servers wird darüber informiert, dass es geöffnet wurde. Das Audit-Protokoll speichert, wann und von wem es geöffnet wurde, sowie die gesendeten Dateien, niemals aber das Getippte.",
     "screen": "Terminal des Servers",
     "close": "Schließen",
     "larger": "Größer",
@@ -18141,7 +18167,28 @@
       "too_long": "Das Terminal hat sich von selbst geschlossen: Es war {$terminalLongestHours} Stunden lang geöffnet.",
       "stopped": "Der Manager dieses Servers wurde gestoppt oder aktualisiert und hat das Terminal geschlossen."
     },
-    "again": "Ein weiteres Terminal öffnen"
+    "opening": "Terminal wird geöffnet…",
+    "enter": "Drücke die Eingabetaste, um ein Terminal zu öffnen",
+    "trusted": "Kein Code erforderlich: Der letzte ist noch {time} lang gültig.",
+    "goodFor": "Er ist dann {time} lang gültig.",
+    "files": {
+      "label": "An den Server gesendete Dateien",
+      "send": "Datei senden",
+      "drop": "Hier ablegen, um sie auf dem Server im Ordner abzulegen, in dem sich das Terminal befindet",
+      "sending": "{name} wird gesendet",
+      "stop": "Senden von {name} stoppen",
+      "putAway": "{name} ausblenden",
+      "here": "Auf dem Server: {path}",
+      "home": "Du kannst nicht in den Ordner des Terminals schreiben, daher liegt sie in deinem Home-Ordner: {path}",
+      "apart": "In einem temporären Ordner des Servers: {path}",
+      "failed": "{name} wurde nicht gesendet. {why}",
+      "tooLarge": "Sie ist größer, als dieses Bragnan akzeptiert. Ein Administrator legt das Limit unter Verwaltung, Limits und Aufbewahrung fest.",
+      "no_room": "Der Server hat nicht genügend freien Speicherplatz dafür.",
+      "no_folder": "Du kannst weder in den Ordner des Terminals noch in deinen Home-Ordner schreiben.",
+      "cut": "Sie ist nicht vollständig angekommen, daher wurde nichts davon behalten. Versuche es erneut.",
+      "where": "Fotos und Dateien gelangen in den Ordner, in dem sich das Terminal befindet, und ihr Pfad wird in die Befehlszeile geschrieben. Keine andere Datei wird ersetzt."
+    },
+    "press": "Hier drücken, um ein Terminal zu öffnen"
   },
   "fast": {
     "title": "Schnellmodus",

@@ -247,7 +247,8 @@ pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), To
     if by_itself {
         return Err(ToolError::Failed(
             "what runs without the user cannot give itself more to do without them: suggest it to the user \
-             instead"
+             instead. Only the rest of this same work can wait for another time, with finish_later, when an automation \
+             started it"
                 .into(),
         ));
     }

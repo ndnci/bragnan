@@ -5,6 +5,7 @@ import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { changesOf, COUNTED, underWay } from "@bragnan/client/backups";
+import { passwordDue, saysNoPassword } from "@bragnan/client";
 import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
@@ -222,6 +223,7 @@ function Ask({
 }) {
   const t = useTranslations("shared.backups.ask");
   const api = useApi();
+  const qc = useQueryClient();
   const why = useWhy();
   const moment = useMoment();
   const theme = useTheme();
@@ -237,6 +239,10 @@ function Ask({
     onSuccess: () => {
       setPassword("");
       onStarted();
+    },
+    // The sign-in was recent when the list was read: the field comes with what is read now.
+    onError: (e) => {
+      if (passwordDue(e)) void qc.invalidateQueries({ predicate: (q) => saysNoPassword(q.state.data) });
     },
   });
   const close = () => {

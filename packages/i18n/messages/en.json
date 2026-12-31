@@ -5355,6 +5355,10 @@
       "cost": "Cost",
       "retry": "Retry",
       "cancel": "Cancel",
+      "startNow": "Start now",
+      "putOff": "Waits for its time",
+      "putOffInfo": "Bragnan takes this work up again at this time, with the same permissions. You can start it now or cancel it.",
+      "putOffFound": "What it found is kept until then.",
       "causes": {
         "schedule": "Schedule",
         "catch_up": "Catch-up",
@@ -5362,7 +5366,8 @@
         "event": "Event",
         "webhook": "Webhook",
         "manual": "You",
-        "retry": "Retry"
+        "retry": "Retry",
+        "later": "Earlier run"
       },
       "statuses": {
         "queued": "Queued",
@@ -5389,6 +5394,8 @@
         "result_invalid": "its result could not be read",
         "state_too_large": "it kept too much data ({$scriptStateKb} KB at most)",
         "wake_limit": "daily limit of wakes reached",
+        "agent_busy": "Bragnan was already busy",
+        "kept_too_long": "it waited too long",
         "wake_not_allowed": "this program may not wake Bragnan",
         "internet_off": "the sandbox has no internet access",
         "no_sandbox": "no code sandbox on this instance",
@@ -12648,7 +12655,8 @@
       "drive_added": "Connected an online drive",
       "drive_removed": "Disconnected an online drive",
       "drive_shared": "Changed who may use an online drive",
-      "import_server_command": "Ran a command on the old server, for an import"
+      "import_server_command": "Ran a command on the old server, for an import",
+      "admin_terminal_file": "Sent a file to the server from its terminal"
     },
     "areas": {
       "admin": "administration",
@@ -13374,6 +13382,7 @@
       "create_automation": "Create an automation",
       "read_automation": "Read an automation",
       "change_automation": "Change an automation",
+      "finish_later": "Finish later",
       "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
@@ -13559,6 +13568,7 @@
       "create_automation": "Sets up work done on a schedule or on an event, after you approve it.",
       "read_automation": "Reads one of your automations with its last runs, to find why it fails or how to make it better.",
       "change_automation": "Changes one of your automations, after you approve it.",
+      "finish_later": "Puts the rest of an automation’s work off to a better time.",
       "set_morning_brief": "Sets up, changes or pauses your morning brief, after you approve it.",
       "create_automation_script": "Writes a small program for an automation; you approve it before it runs.",
       "create_credential": "Makes a strong password for a new account and keeps it in your vault.",
@@ -13744,6 +13754,7 @@
       "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, when you write certain words to Bragnan, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, what they answered or printed, and the change that waits for your answer. It changes nothing.",
       "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
+      "finish_later": "An automation that has to wait for a better time, such as the morning, takes its work up again then, within {$putOffDays} days. It keeps the same permissions and the same budget, and never creates another automation. The same work can be put off {$putOffTimes} times in a row. What waits is in the history of the automation, where you can start it now or cancel it.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
@@ -15343,6 +15354,16 @@
         "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
         "value_on": "On: each person can turn it on in a conversation",
         "value_off": "Off: the assistant asks in every conversation, as chosen in Autonomy"
+      },
+      "server_terminal_code": {
+        "name": "How long a code is good",
+        "about": "After the code of your authenticator app, the terminals you open from the same browser or the same phone do not ask for another one during this time. A code is asked again sooner when a terminal closed because nobody typed in it, and after you sign out.",
+        "minutes": "Ask for another code",
+        "minutes_0": "For each terminal",
+        "minutes_15": "After 15 minutes",
+        "minutes_60": "After 1 hour",
+        "minutes_240": "After 4 hours",
+        "minutes_480": "After 8 hours"
       }
     },
     "amounts": {
@@ -15371,6 +15392,9 @@
     "home": {
       "title": "Home screen",
       "intro": "What everyone here starts with. Each person can choose otherwise in My Bragnan, Profile."
+    },
+    "terminal": {
+      "title": "Code of the terminal"
     }
   },
   "licenses": {
@@ -17443,6 +17467,7 @@
     "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it.",
     "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
     "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it.",
+    "startPutOff": "Starts this work within a minute, without waiting for its time.",
     "putInBrief": "From the next brief, it tells what they find. On the days the brief does not come, they come alone.",
     "keepApart": "Nothing changes, and Bragnan does not propose it again for these.",
     "pages": {
@@ -17466,7 +17491,8 @@
       "again": "Asks the server again whether the command was run there.",
       "open": "Starts a session on the server, with everything the owner of the Bragnan folder may do there. Every administrator of the server is told.",
       "close": "Ends the session. A command that still runs in it is stopped.",
-      "ctrl": "Held for the next key only: this one, then C, stops the command that runs."
+      "ctrl": "Held for the next key only: this one, then C, stops the command that runs.",
+      "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
     }
   },
   "asGoal": {
@@ -18117,7 +18143,7 @@
     "waitLater": "Too many wrong codes. Try again later.",
     "tooMany": "{$terminalsAtOnce} terminals are already open on this server. Close one first.",
     "open": "Open a terminal",
-    "rules": "It closes by itself after {$terminalIdleMinutes} minutes without typing, {$terminalUnseenSeconds} seconds after you leave this screen, and after {$terminalLongestHours} hours at most. Every administrator of the server is told that it was opened, and the audit log keeps when and by whom, never what was typed.",
+    "rules": "It closes by itself after {$terminalIdleMinutes} minutes without typing, {$terminalUnseenSeconds} seconds after you leave this screen, and after {$terminalLongestHours} hours at most. Every administrator of the server is told that it was opened. The audit log keeps when and by whom, and the files that were sent, never what was typed.",
     "screen": "Terminal of the server",
     "close": "Close",
     "larger": "Larger",
@@ -18141,7 +18167,28 @@
       "too_long": "The terminal closed by itself: it was open for {$terminalLongestHours} hours.",
       "stopped": "The manager of this server stopped or was updated, and closed the terminal."
     },
-    "again": "Open another terminal"
+    "opening": "Opening the terminal…",
+    "enter": "Press Enter to open a terminal",
+    "trusted": "No code is needed: the last one is still good for {time}.",
+    "goodFor": "It is then good for {time}.",
+    "files": {
+      "label": "Files sent to the server",
+      "send": "Send a file",
+      "drop": "Drop it to put it on the server, in the folder the terminal is in",
+      "sending": "Sending {name}",
+      "stop": "Stop sending {name}",
+      "putAway": "Hide {name}",
+      "here": "On the server: {path}",
+      "home": "You cannot write in the folder of the terminal, so it is in your home folder: {path}",
+      "apart": "In a temporary folder of the server: {path}",
+      "failed": "{name} was not sent. {why}",
+      "tooLarge": "It is larger than this Bragnan accepts. An administrator sets the limit in Administration, Limits and retention.",
+      "no_room": "The server does not have enough free space for it.",
+      "no_folder": "You cannot write in the folder of the terminal, nor in your home folder.",
+      "cut": "It did not arrive whole, so nothing of it was kept. Try again.",
+      "where": "Photos and files go to the folder the terminal is in, and their path is written on the command line. No other file is replaced."
+    },
+    "press": "Press here to open a terminal"
   },
   "fast": {
     "title": "Fast mode",

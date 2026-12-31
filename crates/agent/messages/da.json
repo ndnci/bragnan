@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "Markeret {n} e-mail(s) for {address} som læst.",
   "marked_email_s_of_as_unread": "Markeret {n} e-mail(s) for {address} som ulæst.",
   "sorted_emails_of": "Sorteret e-mails for {address}.",
-  "no_email_was_moved": "Ingen e-mail flyttet."
+  "no_email_was_moved": "Ingen e-mail flyttet.",
+  "put_the_rest_of_this_work_off_to": "Resten af dette arbejde er udsat til {when}."
 }

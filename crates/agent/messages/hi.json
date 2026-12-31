@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "{address} के {n} ईमेल पढ़े हुए चिह्नित किए गए।",
   "marked_email_s_of_as_unread": "{address} के {n} ईमेल अपठित चिह्नित किए गए।",
   "sorted_emails_of": "{address} के ईमेल क्रमबद्ध किए गए।",
-  "no_email_was_moved": "कोई ईमेल नहीं ले जाया गया।"
+  "no_email_was_moved": "कोई ईमेल नहीं ले जाया गया।",
+  "put_the_rest_of_this_work_off_to": "इस काम का बाकी हिस्सा {when} तक स्थगित किया गया।"
 }

@@ -13,12 +13,14 @@ import {
   readPage,
   type TerminalEnd,
   type TerminalKey,
+  typedPath,
   Typing,
   withCtrl,
 } from "@bragnan/client/serverTerminal";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Actions, Button, Notice } from "@/ui/kit";
+import { Button, Notice } from "@/ui/kit";
+import { TerminalFiles } from "@/ui/TerminalFiles";
 
 const ROW: readonly TerminalKey[] = ["esc", "tab", "left", "up", "down", "right"];
 const SIGNS: Partial<Record<TerminalKey, string>> = { left: "←", up: "↑", down: "↓", right: "→" };
@@ -159,9 +161,18 @@ export function TerminalPage({
           />
         ))}
       </View>
-      <Actions end>
+      <View style={styles.ends}>
+        <View style={styles.files}>
+          <TerminalFiles
+            id={id}
+            onThere={(path) => {
+              const typed = typedPath(path);
+              if (typed) run(`bragnan.paste?.(${JSON.stringify(typed)})`);
+            }}
+          />
+        </View>
         <Button small kind="light" icon="stop" label={t("close")} onPress={close} />
-      </Actions>
+      </View>
     </View>
   );
 }
@@ -171,5 +182,7 @@ const styles = StyleSheet.create({
   around: { flex: 1, borderRadius: 12, overflow: "hidden" },
   // The colour of the page, before it is there.
   screen: { flex: 1, backgroundColor: "#10141b" },
+  ends: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 10 },
+  files: { flex: 1, alignItems: "flex-start" },
   keys: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
 });

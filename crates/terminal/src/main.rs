@@ -782,6 +782,14 @@ enum AutomationCmd {
     Resume { automation: String },
     /// Runs one now
     Run { automation: String },
+    /// What one put off to a later time: starts it now, or cancels it (`show` lists them)
+    Later {
+        automation: String,
+        #[arg(value_parser = ["start", "cancel"])]
+        action: String,
+        /// The end of its id, when several wait; the next one otherwise
+        run: Option<String>,
+    },
     /// Shows what waits for you, the change Bragnan proposes or a program, and approves it
     Approve {
         automation: String,
@@ -1620,6 +1628,11 @@ async fn run(cli: Cli) -> Result<u8> {
                 automations::pause(c, &automation, false, out).await?;
             }
             Some(AutomationCmd::Run { automation }) => automations::run(c, &automation, out).await?,
+            Some(AutomationCmd::Later {
+                automation,
+                action,
+                run,
+            }) => automations::later(c, &automation, action == "start", run.as_deref(), out).await?,
             Some(AutomationCmd::Approve {
                 automation,
                 always,

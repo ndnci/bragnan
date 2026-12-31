@@ -1,28 +1,25 @@
 "use client";
 
-import { Button, TextInput } from "@mantine/core";
-import { IconRefresh, IconTerminal2 } from "@tabler/icons-react";
+import { Button } from "@mantine/core";
+import { IconRefresh } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { type FormEvent, useState } from "react";
+import { useState } from "react";
 import { create } from "zustand";
 import { installerOf, type TerminalEnd } from "@bragnan/client/serverTerminal";
-import { ApiError } from "@bragnan/sdk";
-import { type ServerTerminal, useOpenServerTerminal, useServer, useServerTerminal } from "@/lib/api";
+import { type ServerTerminal, useServer, useServerTerminal } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { Command } from "../Copy";
-import { DisabledReason, Explained } from "../Explain";
+import { Explained } from "../Explain";
 import { Notice } from "../Notice";
+import { TerminalPrompt } from "../terminal/TerminalPrompt";
+import { OptionCard } from "./OptionsSettings";
 import { Card, PanelSkeleton } from "./ui";
 
 const TerminalView = dynamic(() => import("../terminal/TerminalView").then((m) => m.TerminalView), {
   ssr: false,
   loading: () => <PanelSkeleton rows={4} />,
 });
-
-const DIGITS = 6;
-/** What the terminal is opened with: its own size is told as soon as it is on screen. */
-const FIRST = { cols: 80, rows: 24 };
 
 /** The one this page opened: it goes on for a moment without a screen, so that coming back finds it again. */
 const useOpened = create<{ id: string | null; ended: TerminalEnd | null }>(() => ({ id: null, ended: null }));
@@ -35,13 +32,16 @@ export function TerminalSettings() {
   if (about.isPending) return <PanelSkeleton />;
   if (!about.data) return <Notice>{errorMessage(about.error, tc)}</Notice>;
   return (
-    <Card id="server-terminal" title={t("title")} intro={t("intro")}>
-      <OneTerminal about={about.data} />
-    </Card>
+    <div className="flex flex-col gap-4">
+      <Card id="server-terminal" title={t("title")} intro={t("intro")}>
+        <OneTerminal about={about.data} />
+      </Card>
+      {about.data.state !== "off" && <OptionCard id="terminal" />}
+    </div>
   );
 }
 
-/** What there is to do now: allow it on the server, give a code, or type in it. */
+/** What there is to do now: allow it on the server, or the terminal itself, which asks for a code first. */
 export function OneTerminal({
   about,
   fill,
@@ -53,17 +53,27 @@ export function OneTerminal({
   const { id, ended } = useOpened();
   // Whether it was open before this was on screen.
   const [found] = useState(id);
+  const [full, setFull] = useState(false);
+  const size = { fill, full, onFull: setFull };
   if (id)
     return (
       <TerminalView
         key={id}
         id={id}
         back={found === id}
-        fill={fill}
+        size={size}
         onEnd={(why) => useOpened.setState({ id: null, ended: why })}
       />
     );
-  if (about.state === "ready") return <WithCode wait={about.wait} ended={ended} />;
+  if (about.state === "ready")
+    return (
+      <TerminalPrompt
+        about={about}
+        ended={ended}
+        size={size}
+        onOpen={(opened) => useOpened.setState({ id: opened, ended: null })}
+      />
+    );
   return <NotHere state={about.state} />;
 }
 
@@ -114,77 +124,5 @@ function ToAllow({ command }: { command: string }) {
         </Notice>
       )}
     </div>
-  );
-}
-
-function WithCode({ wait, ended }: { wait: number; ended: TerminalEnd | null }) {
-  const t = useTranslations("serverTerminal");
-  const tips = useTranslations("tips.serverTerminal");
-  const tc = useTranslations();
-  const open = useOpenServerTerminal();
-  const [code, setCode] = useState("");
-  const [wrong, setWrong] = useState(false);
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    useOpened.setState({ ended: null });
-    open.mutate(
-      { code, ...FIRST },
-      {
-        onSuccess: ({ id }) => useOpened.setState({ id, ended: null }),
-        onError: (e) => {
-          setCode("");
-          setWrong(e instanceof ApiError && e.fields.some((f) => f.field === "code"));
-        },
-      },
-    );
-  };
-  const said = () => {
-    const e = open.error;
-    if (!e || wrong) return null;
-    if (e instanceof ApiError && e.status === 429) return t("waitLater");
-    if (e instanceof ApiError && e.fields.some((f) => f.code === "too_many")) return t("tooMany");
-    return errorMessage(e, tc);
-  };
-  const problem = wait > 0 ? t("wait", { minutes: Math.ceil(wait / 60) }) : said();
-
-  return (
-    <form onSubmit={submit} className="flex flex-col gap-3">
-      {ended && (
-        <Notice tone={ended === "left" || ended === "closed" ? "ok" : "warn"} role="status">
-          {t(`ended.${ended}`)}
-        </Notice>
-      )}
-      <TextInput
-        className="max-w-sm"
-        label={t("code")}
-        description={t("codeAbout")}
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        required
-        value={code}
-        onChange={(e) => {
-          setWrong(false);
-          setCode(e.currentTarget.value.replace(/\D/g, "").slice(0, DIGITS));
-        }}
-        error={wrong ? t("wrong") : undefined}
-      />
-      {problem && <Notice role="alert">{problem}</Notice>}
-      <DisabledReason
-        className="self-start"
-        reason={wait > 0 ? problem : code.length === DIGITS ? null : tc("security.codeNeeds")}
-        info={tips("open")}
-      >
-        <Button
-          type="submit"
-          leftSection={<IconTerminal2 size={16} aria-hidden="true" />}
-          loading={open.isPending}
-          disabled={code.length !== DIGITS || wait > 0}
-        >
-          {t(ended ? "again" : "open")}
-        </Button>
-      </DisabledReason>
-      <p className="m-0 text-xs text-muted">{t("rules")}</p>
-    </form>
   );
 }

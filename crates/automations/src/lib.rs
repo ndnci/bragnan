@@ -18,6 +18,7 @@ pub mod brief;
 pub mod care;
 pub mod engine;
 pub mod gather;
+pub mod later;
 pub mod reminders;
 pub mod schedule;
 pub mod script;
@@ -893,6 +894,23 @@ pub async fn occurrences(
             at,
         }));
     }
+    // What one of them put off to a time.
+    let put_off: Vec<(Uuid, String, OffsetDateTime)> = sqlx::query_as(
+        "SELECT a.id, a.name, r.next_attempt_at FROM automation_runs r JOIN automations a ON a.id = r.automation_id
+         WHERE a.user_id = app_user() AND a.status = 'active' AND r.trigger = $1 AND r.status = 'queued'
+           AND r.next_attempt_at >= $2 AND r.next_attempt_at < $3",
+    )
+    .bind(later::TRIGGER)
+    .bind(start)
+    .bind(to)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    out.extend(put_off.into_iter().map(|(automation_id, name, at)| Occurrence {
+        automation_id,
+        name,
+        at,
+    }));
     out.sort_by_key(|o| o.at);
     Ok((out, truncated))
 }
@@ -1233,6 +1251,8 @@ pub struct AutomationRun {
     pub script_version: Option<i32>,
     pub ending: Option<String>,
     pub log: Option<String>,
+    /// What the assistant put off (ADR-0282): what is left to do then, in its words.
+    pub note: Option<String>,
     #[serde(with = "time::serde::rfc3339::option")]
     pub started_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -1242,14 +1262,17 @@ pub struct AutomationRun {
 }
 
 const RUN_COLUMNS: &str =
-    "id, automation_id, trigger, scheduled_for, status, attempt, run_id, task_id, notification_id,
-    cost_micros, error_code, script_version, ending, log, started_at, finished_at, created_at";
+    "id, automation_id, trigger, CASE WHEN trigger = 'later' THEN next_attempt_at ELSE scheduled_for END AS scheduled_for, status, attempt, run_id, task_id, notification_id,
+    cost_micros, error_code, script_version, ending, log,
+    CASE WHEN trigger = 'later' THEN input->'finish'->>'note' END AS note, started_at, finished_at, created_at";
 
 /// History, newest first.
 pub async fn runs(tx: &mut Tx, automation_id: Uuid, limit: i64) -> Result<Vec<AutomationRun>, Error> {
     get(tx, automation_id).await?;
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT {RUN_COLUMNS} FROM automation_runs WHERE automation_id = $1 ORDER BY created_at DESC LIMIT $2"
+        "SELECT {RUN_COLUMNS} FROM automation_runs WHERE automation_id = $1 AND error_code IS DISTINCT FROM '{}'
+         ORDER BY created_at DESC LIMIT $2",
+        later::REPLACED
     )))
     .bind(automation_id)
     .bind(limit.clamp(1, 200))
@@ -1315,6 +1338,11 @@ pub async fn retry(tx: &mut Tx, run_id: Uuid, now: OffsetDateTime) -> Result<Aut
             ErrorKind::Conflict,
             "Only a failed, skipped or cancelled run can be retried.",
         ));
+    }
+    if get(tx, r.automation_id).await?.status != Status::Paused
+        && let Some(again) = later::again(tx, &r, now).await?
+    {
+        return Ok(again);
     }
     run_now(tx, r.automation_id, "retry", now).await
 }

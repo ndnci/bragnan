@@ -141,6 +141,8 @@
     "file": "crates/automations/src/script.rs",
     "find": "MAX_STATE: usize = "
   },
+  "putOffDays": { "value": 7, "file": "crates/automations/src/later.rs", "find": "MOST_DAYS: i64 = " },
+  "putOffTimes": { "value": 3, "file": "crates/automations/src/later.rs", "find": "TIMES: i64 = " },
   "taskMorning": { "value": 8, "file": "crates/agent/src/alone.rs", "find": "MORNING: i32 = " },
   "tasksAloneADay": { "value": 20, "file": "crates/agent/src/alone.rs", "find": "PER_DAY: i64 = " },
   "phoneCallMinutes": {

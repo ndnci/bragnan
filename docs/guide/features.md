@@ -288,7 +288,8 @@ shows each automation's program and history, pauses it, runs it now or changes h
 runs. A request sent to the assistant on a schedule can still be written by hand. It can tell you
 only what is new, or wait for words you write ("when I speak of the visa, remind me of the photos").
 After a few runs, Bragnan proposes a better request or a calmer schedule, and it writes a corrected
-version of a program that keeps failing: nothing changes before you accept. On an
+version of a program that keeps failing: nothing changes before you accept. An automation that works at night can
+[put the rest of its work off](../operations/automations.md#finishing-later) to the morning. On an
 automation's screen you can let it sign in to a site with a saved login without asking you each
 time; only there, and only you can give it.
 ([Automations](../operations/automations.md),
