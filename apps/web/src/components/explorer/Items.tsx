@@ -107,12 +107,12 @@ function Rename({ item, onDone }: { item: Item; onDone: () => void }) {
       onBlur={save}
       onClick={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
+      data-mantine-stop-propagation="true" // Escape leaves the name, not the window.
       onKeyDown={(e) => {
-        // The keys of the explorer are not for the one who writes a name; Escape does not close the screen.
+        // The keys of the explorer are not for the one who writes a name.
         e.stopPropagation();
         if (e.key === "Enter") save();
         if (e.key === "Escape") {
-          e.nativeEvent.stopImmediatePropagation();
           leaving.current = true;
           onDone();
         }

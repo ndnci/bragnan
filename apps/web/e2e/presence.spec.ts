@@ -3535,7 +3535,9 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await list.getByRole("option", { name: /chart\.png/ }).click({ modifiers: ["ControlOrMeta"] });
   await expect(list.getByRole("option", { selected: true })).toHaveCount(2);
   await page.keyboard.press("ControlOrMeta+c");
+  // Escape lets the choice go, and leaves the window open.
   await page.keyboard.press("Escape");
+  await expect(list.getByRole("option", { selected: true })).toHaveCount(0);
   await dialog.getByRole("button", { name: "New", exact: true }).click();
   await page.getByRole("menuitem", { name: "New folder" }).click();
   await dialog.getByRole("textbox", { name: "Folder name" }).fill("Copies");
@@ -3566,6 +3568,10 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await expect(list.getByRole("option", { name: "Copies" })).toHaveCount(0);
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/files-list.png", fullPage: true });
+  // First what was copied, then the window.
+  await list.focus();
+  await page.keyboard.press("Escape");
+  await expect(dialog.getByRole("button", { name: /^Paste/ })).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
