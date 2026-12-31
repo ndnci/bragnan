@@ -54,6 +54,16 @@ see the button turned off, with the reason. An icon is either:
 Your personal space is called **Personal** in your language until you rename it; from then on it
 shows the name you gave it. Renaming it back to "Personal" brings the translated name back.
 
+### Ask Bragnan to do it
+
+"Make a space for the book club, invite sam@example.org and kim@example.org, and put a table of the books in it." Bragnan makes the space, asks you before it invites
+anybody, then makes the table there. You can also ask who is in a space, who has not answered, or to change a role, remove somebody or cancel an invitation.
+
+- **It asks you each time**, with each name and each role, even in a conversation where you [accept everything](accept-everything.md).
+- **It can do what you can do**: it invites only to the spaces that you run. It makes nobody an owner, and deletes no space.
+- **The email with the link leaves from your instance.** If it cannot send email, Bragnan says so: the link is beside the invitation in **My Bragnan → People**, for you to give.
+- An automation never invites anybody.
+
 ### Switching spaces
 
 When you are in more than one space, the menu of the avatar lists them under **Spaces**. The one

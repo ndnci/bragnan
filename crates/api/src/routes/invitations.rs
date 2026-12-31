@@ -11,7 +11,6 @@ use bragnan_core::{Error, ErrorKind};
 use bragnan_identity::PersonName;
 use bragnan_identity::invitations::{self, NewAccount, NewInvitation, Role};
 use bragnan_identity::session::AuthContext;
-use bragnan_notify::email::{Mailer, SmtpMailer};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -130,11 +129,7 @@ async fn hand_over(
     new: NewInvitation,
     send_email: bool,
 ) -> Result<NewInvitationDto, Error> {
-    let link = format!(
-        "{}/invite#token={}",
-        state.cfg.public_url.trim_end_matches('/'),
-        new.token.expose()
-    );
+    let link = invitations::link(&state.cfg.public_url, &new.token);
     let mut invitation = new.invitation;
     let mut email = None;
     if send_email {
@@ -156,35 +151,27 @@ async fn hand_over(
     })
 }
 
-/// Sends the link in the language of whoever invites, the only one known here. `None`: it left.
+/// Sends the link from the instance's outgoing email. `None`: it left.
 async fn send(
     state: &AppState,
     ctx: &AuthContext,
     invitation: &invitations::Invitation,
     link: &str,
 ) -> Result<Option<&'static str>, Error> {
-    let Some(account) = state.outgoing.load(state.db.system(), &state.envelope).await? else {
-        return Ok(Some("unavailable"));
-    };
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    let locale: String = bragnan_db::sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(bragnan_db::db_err)?;
-    tx.commit().await.map_err(bragnan_db::db_err)?;
-    let email = bragnan_notify::invitation::email(
-        &locale,
-        &invitation.email,
-        invitation.invited_by_name.as_deref().unwrap_or("Bragnan"),
-        invitation.workspace_name.as_deref(),
-        link,
-        invitations::INVITE_TTL.whole_days(),
-    );
-    Ok(SmtpMailer::new(account)
-        .send(&email)
-        .await
-        .err()
-        .map(|e| e.code()))
+    bragnan_notify::invitation::send(
+        &state.outgoing,
+        &state.db,
+        &state.envelope,
+        ctx.scope(),
+        &bragnan_notify::invitation::Invited {
+            to: &invitation.email,
+            inviter: invitation.invited_by_name.as_deref().unwrap_or("Bragnan"),
+            space: invitation.workspace_name.as_deref(),
+            link,
+            days: invitations::INVITE_TTL.whole_days(),
+        },
+    )
+    .await
 }
 
 #[utoipa::path(post, operation_id = "createInvitation", path = "/api/v1/invitations", tag = "workspaces", request_body = CreateRequest,

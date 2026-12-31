@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "{n} item(s) in Bestanden verplaatst.",
   "move_to_the_space_whose_people": "Verplaatsen naar de ruimte “{space}”, waarvan de mensen het zullen zien: {names}",
   "copy_to_the_space_whose_people": "Kopiëren naar de ruimte “{space}”, waarvan de mensen het zullen zien: {names}",
-  "make_a_folder_in_the_space": "Een map maken in de ruimte “{space}”: {names}"
+  "make_a_folder_in_the_space": "Een map maken in de ruimte “{space}”: {names}",
+  "looked_at_the_shared_spaces": "Gedeelde ruimtes bekeken: {n}.",
+  "renamed_the_shared_space": "Gedeelde ruimte “{was}” hernoemd naar “{name}”.",
+  "made_the_shared_space": "Gedeelde ruimte “{name}” aangemaakt.",
+  "invited_to_the_space": "Uitgenodigd voor “{space}”: {n}.",
+  "changed_who_is_in_the_space": "Gewijzigd wie er in “{space}” zit."
 }

@@ -2509,7 +2509,17 @@
         "comment_answered": "Bu şərhə cavab verir",
         "comment_settled": "Həll olunmuş kimi qeyd edir",
         "past_limits_on": "Bir sorğunun hüdudlarını aşaraq davam edir",
-        "past_limits_off": "Bir sorğunun hüdudlarında dayanır"
+        "past_limits_off": "Bir sorğunun hüdudlarında dayanır",
+        "space": "Ortaq məkan",
+        "space_made": "Yeni ortaq məkan",
+        "space_invite_admin": "Administrator kimi dəvət edildilər",
+        "space_invite_member": "Üzv kimi dəvət edildilər",
+        "space_invite_viewer": "Yalnız baxmaq üçün dəvət edildilər",
+        "space_role_admin": "Administrator oldular",
+        "space_role_member": "Üzv oldular",
+        "space_role_viewer": "Bundan sonra yalnız baxa bilərlər",
+        "space_remove": "Məkandan çıxarıldılar",
+        "space_cancel": "Dəvətlər ləğv edildi"
       },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
@@ -13526,7 +13536,8 @@
       "apps": "Tətbiq yazma",
       "general": "Ümumi",
       "installed": "Quraşdırılmış tətbiqlər",
-      "pages": "Səhifələr"
+      "pages": "Səhifələr",
+      "spaces": "Ortaq məkanlar"
     },
     "names": {
       "addresses_create": "Ünvan yarat",
@@ -13713,6 +13724,9 @@
       "list_pages": "Səhifələrə baxın",
       "change_page": "Səhifə yaradın və ya dəyişin",
       "change_page_data": "Səhifələrin məlumatlarını yaradın və ya dəyişin",
+      "list_spaces": "Ortaq məkanlara baxın",
+      "change_space": "Ortaq məkan yaradın və ya adını dəyişin",
+      "change_space_people": "Ortaq məkanda kimin olacağını seçin",
       "find_things": "Nəyisə ünvanına və ya adına görə tapın",
       "delete_things": "Şeyləri silin",
       "addresses_remove": "Ünvanı çıxarın"
@@ -13902,6 +13916,9 @@
       "list_pages": "Səhifələrinizin siyahısını və onlardan birinin nə saxladığını oxuyur.",
       "change_page": "Sizin üçün səhifə yaradır və ya səhifədə olanları əlavə edir, dəyişir və silir.",
       "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı bir rəqəmi, tarixi və ya yeri dəyişir.",
+      "list_spaces": "Paylaşdığınız məkanlara baxır: kimin orada olduğunu və kimin hələ cavab vermədiyini göstərir.",
+      "change_space": "Ailəniz və ya komandanızla paylaşmaq üçün məkan yaradır və ya ona yeni ad verir.",
+      "change_space_people": "İnsanları ortaq məkana dəvət edir, orada nə edə biləcəklərini dəyişir və ya onları çıxarır.",
       "find_things": "Yapışdırdığınız Bragnan ünvanının arxasında nə olduğunu deyir və ya adına görə nəyə sahib olduğunuzu tapır.",
       "delete_things": "Silməyi xahiş etdiyiniz şeyləri silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər, səhifələr, bacarıqlar, fayllar…",
       "addresses_remove": "Ləqəblərinizdən birini və ya müvəqqəti ünvanlarınızı çıxarır."
@@ -14091,6 +14108,9 @@
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
       "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
       "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayını, tarixi, şəhəri və ya cədvəldən hesablanan cəmi, siz sorğu verdikdə yaradır, dəyişir və ya silir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə buna uyğun dəyişir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Sildiyi məlumat birdəfəlik itir. Kiminsə sizinlə paylaşdığı səhifədə, yalnız həmin səhifəni dəyişməyə icazəniz olduqda, məlumatın dəyərini dəyişir.",
+      "list_spaces": "Ortaq məkanlarınızın adlarını, orada kimin e-poçt ünvanı və rolu ilə birlikdə olduğunu və cavab gözləyən dəvətləri oxuyur. Heç nəyi dəyişmir.",
+      "change_space": "Yalnız sizin olduğunuz ortaq məkan yaradır və ya idarə etdiyiniz məkana yeni ad verir. Məkandakı hər kəs onun adını görür, buna görə yeni ad üçün Bragnan hərəkət etməzdən əvvəl sizdən soruşur. O, heç vaxt məkanı silmir: bunu siz onun ekranında edirsiniz.",
+      "change_space_people": "İnsanları e-poçt ünvanı ilə dəvət edir, məkanda kiminsə rolunu dəyişir, kimisə çıxarır və ya dəvəti ləğv edir. Hər dəfə, hər ad və hər rol üçün sizdən soruşur, hətta əvvəlcədən hər şeyi qəbul etdiyiniz söhbətdə belə. Yalnız sizin idarə etdiyiniz məkanlarda işləyir. Dəvət edilən hər bir şəxsə link olan e-poçt gedir; Bragnan o linki özü heç vaxt görmür. O, heç vaxt kimisə sahib etmir və bunu heç vaxt avtomatlaşdırma ilə etmir.",
       "find_things": "Bragnan-da nəyinsə ünvanını yapışdırın və ya adını verin: seyf elementi, fayl, tapşırıq, cədvəl, səhifə, avtomatlaşdırma, bacarıq, tətbiq. Bragnan onun nə cür şey olduğunu, adını, statusu və ya ölçüsü kimi bir neçə faktı və ondan nəyin istifadə etdiyini oxuyur. Seyf elementinin şifrəsini və ya açarını heç vaxt oxumur və yalnız özünüz aça biləcəyiniz şeyləri görür. Heç nəyi dəyişmir.",
       "delete_things": "Xahiş etdiyiniz şeyləri, birini və ya bir neçəsini eyni vaxtda həmişəlik silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər və ya onların sütunları, səhifələr, insanlar, bacarıqlar, paketlər və tətbiqlər. Fayllar və qovluqlar zibil qutusuna gedir, oradan onları geri qaytara bilərsiniz. Əvvəlcə hər şeyin adını və ondan nəyin istifadə etdiyini görürsünüz və hər dəfə cavab verirsiniz; seyf elementi üçün heç bir parametr sizin əvəzinizə cavab vermir. Onlardan biri silinə bilmirsə, heç biri silinmir. Tətbiqin saxladığı şeylər qalır, yenidən quraşdırsanız da. Şifrə menecerindən gələn və ya kimsənin sizinlə paylaşdığı element heç vaxt silinmir.",
       "addresses_remove": "Bu Bragnan domenindəki ləqəbi və ya müvəqqəti ünvanı həmişəlik çıxarır: bundan sonra heç nə qəbul etmir və qəbul etdiyi şeylər qalır. Hər dəfə cavab verirsiniz. Əsas ünvanınız poçt qutunuzu saxlayır, ona görə də onu yalnız siz Mənim Bragnan, Ünvanlar bölməsində çıxara bilərsiniz."
@@ -17753,7 +17773,7 @@
     "title": "Hər şeyi qəbul et",
     "hint": "Bu söhbətdə Bragnan hərəkət etməzdən əvvəl soruşmağı dayandırır və sizi gözləyən işlər dərhal davam edir.",
     "chip": "Hər şey qəbul edildi",
-    "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən, seyfinizin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur.",
+    "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən əvvəl, seyfinizdəki bir qeydi silməzdən əvvəl, paylaşılan məkana kimsəni dəvət etməzdən və ya oradan kimsəni çıxarmazdan əvvəl, instansiyanın parametrlərini dəyişməzdən əvvəl və bir səhifə onu yönləndirməyə çalışdıqda soruşur.",
     "remove": "Yenidən soruş",
     "offAbout": "Növbəti hərəkətdən başlayaraq Bragnan bu söhbətdə hərəkət etməzdən əvvəl sizdən soruşacaq.",
     "shared": "Bu söhbətdə başqaları da yazır: orada görülən işlər bir-bir qəbul edilir.",

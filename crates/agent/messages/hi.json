@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "फ़ाइल्स में {n} आइटम ले जाए गए।",
   "move_to_the_space_whose_people": "स्पेस “{space}” में ले जाया गया, जिसके लोग इसे देखेंगे: {names}",
   "copy_to_the_space_whose_people": "स्पेस “{space}” में कॉपी किया गया, जिसके लोग इसे देखेंगे: {names}",
-  "make_a_folder_in_the_space": "स्पेस “{space}” में एक फ़ोल्डर बनाया गया: {names}"
+  "make_a_folder_in_the_space": "स्पेस “{space}” में एक फ़ोल्डर बनाया गया: {names}",
+  "looked_at_the_shared_spaces": "साझा स्थान देखे गए: {n}।",
+  "renamed_the_shared_space": "साझा स्थान “{was}” का नाम बदलकर “{name}” किया गया।",
+  "made_the_shared_space": "साझा स्थान “{name}” बनाया गया।",
+  "invited_to_the_space": "“{space}” में आमंत्रित किया गया: {n}।",
+  "changed_who_is_in_the_space": "“{space}” में कौन है, यह बदला गया।"
 }

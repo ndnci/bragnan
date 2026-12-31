@@ -262,6 +262,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("call_by_phone", Stake::Person),
         ("card_issue", Stake::Pay),
         ("change_instance_setting", Stake::Person),
+        ("change_space_people", Stake::Person),
         ("computer_act", Stake::Person),
         ("computer_change", Stake::Person),
         ("computer_code", Stake::Person),

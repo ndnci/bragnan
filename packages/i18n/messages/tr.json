@@ -2509,7 +2509,17 @@
         "comment_answered": "Bu yorumu yanıtlar",
         "comment_settled": "Çözüldü olarak işaretler",
         "past_limits_on": "Tek bir isteğin sınırlarını aşarak devam eder",
-        "past_limits_off": "Tek bir isteğin sınırlarında durur"
+        "past_limits_off": "Tek bir isteğin sınırlarında durur",
+        "space": "Paylaşılan alan",
+        "space_made": "Yeni paylaşılan alan",
+        "space_invite_admin": "Yönetici olarak davet edildi",
+        "space_invite_member": "Üye olarak davet edildi",
+        "space_invite_viewer": "Yalnızca görüntülemek için davet edildi",
+        "space_role_admin": "Yönetici oldu",
+        "space_role_member": "Üye oldu",
+        "space_role_viewer": "Artık yalnızca görüntüleyebilir",
+        "space_remove": "Alandan çıkarıldı",
+        "space_cancel": "Davetler iptal edildi"
       },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
@@ -13526,7 +13536,8 @@
       "apps": "Uygulama yazma",
       "general": "Genel",
       "installed": "Yüklü uygulamalar",
-      "pages": "Sayfalar"
+      "pages": "Sayfalar",
+      "spaces": "Paylaşılan alanlar"
     },
     "names": {
       "addresses_create": "Adres oluştur",
@@ -13713,6 +13724,9 @@
       "list_pages": "Sayfalara bakın",
       "change_page": "Bir sayfa oluşturun veya değiştirin",
       "change_page_data": "Sayfaların verilerini oluşturun veya değiştirin",
+      "list_spaces": "Paylaşılan alanlara bakın",
+      "change_space": "Paylaşılan alan oluşturun veya yeniden adlandırın",
+      "change_space_people": "Paylaşılan alanda kimlerin olacağını seçin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
       "addresses_remove": "Bir adresi kaldır"
@@ -13902,6 +13916,9 @@
       "list_pages": "Sayfalarınızın listesini ve birinin içeriğini okur.",
       "change_page": "Sizin için bir sayfa oluşturur veya bir sayfadaki içeriği ekler, değiştirir ve kaldırır.",
       "change_page_data": "Sayfalarınızın bileşenlerinin paylaştığı bir sayıyı, tarihi veya yeri değiştirir.",
+      "list_spaces": "Paylaştığınız alanlara bakar: içlerinde kimlerin olduğunu ve kimlerin henüz yanıt vermediğini gösterir.",
+      "change_space": "Ailenizle veya ekibinizle paylaşmak için bir alan oluşturur ya da bir alana yeni bir ad verir.",
+      "change_space_people": "İnsanları paylaşılan bir alana davet eder, orada neler yapabileceklerini değiştirir veya onları çıkarır.",
       "find_things": "Yapıştırdığınız bir Bragnan adresinin arkasında ne olduğunu söyler veya adından neye sahip olduğunuzu bulur.",
       "delete_things": "Silmesini istediğiniz şeyleri siler: kasa öğeleri, otomasyonlar, tablolar, sayfalar, beceriler, dosyalar…",
       "addresses_remove": "Takma adlarınızdan birini veya geçici adreslerinizden birini kaldırır."
@@ -14091,6 +14108,9 @@
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
       "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini ya da hazır bir fotoğrafı koyar veya kaldırır ve bileşenlerini ekler, değiştirir ya da kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
       "change_page_data": "İstediğinizde, sayfalarınızın bileşenlerinin paylaştığı verileri oluşturur, değiştirir veya siler; örneğin misafir sayısı, bir tarih, bir şehir ya da bir tablodan hesaplanan bir toplam. Bunu kullanan her bileşen, tüm sayfalarınızda buna uyar. Başkaları bu sayfalardan birini gördüğünde önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
+      "list_spaces": "Paylaşılan alanlarınızın adlarını, e-posta adresleri ve rolleriyle birlikte içlerinde kimlerin olduğunu ve yanıt bekleyen davetleri okur. Hiçbir şeyi değiştirmez.",
+      "change_space": "İçinde yalnızca sizin olduğunuz bir paylaşılan alan oluşturur veya yönettiğiniz bir alana yeni bir ad verir. Bir alandaki herkes adını görür; bu nedenle yeni bir ad, tıpkı Bragnan'ın harekete geçmeden önce sorduğu gibi, önce size sorar. Bir alanı asla silmez: bunu onun ekranından siz yaparsınız.",
+      "change_space_people": "İnsanları e-posta adresleriyle davet eder, bir alandaki birinin rolünü değiştirir, birini çıkarır veya bir daveti iptal eder. Her seferinde, her ad ve her rol için sizden onay ister; her şeyi önceden kabul ettiğiniz bir konuşmada bile. Yalnızca yönettiğiniz alanlarda çalışır. Davet edilen her kişiye bağlantı içeren bir e-posta gider; Bragnan bu bağlantıyı kendisi hiçbir zaman görmez. Hiç kimseyi sahip yapmaz ve bunu bir otomasyondan asla yapmaz.",
       "find_things": "Bragnan'daki bir şeyin adresini yapıştırın veya adını verin: bir kasa öğesi, bir dosya, bir görev, bir tablo, bir sayfa, bir otomasyon, bir beceri, bir uygulama. Bragnan bunun ne tür bir şey olduğunu, adını, durumu veya boyutu gibi birkaç bilgiyi ve onu neyin kullandığını okur. Bir kasa öğesinin parolasını veya anahtarını asla okumaz ve yalnızca kendiniz açabileceğiniz şeyleri görür. Hiçbir şeyi değiştirmez.",
       "delete_things": "İstediğiniz şeyleri, birini veya birkaçını birden kalıcı olarak siler: kasa öğeleri, otomasyonlar, tablolar veya sütunları, sayfalar, kişiler, beceriler, paketler ve uygulamalar. Dosyalar ve klasörler, geri koyabileceğiniz çöp kutusuna gider. Önce her şeyin adını ve onu neyin kullandığını görürsünüz ve her seferinde yanıt verirsiniz; bir kasa öğesi için hiçbir ayar sizin adınıza yanıt vermez. Bunlardan biri silinemezse hiçbiri silinmez. Bir uygulamanın sakladığı şeyler, yeniden yüklerseniz diye kalır. Parola yöneticinizden gelen veya birinin sizinle paylaştığı bir öğe asla silinmez.",
       "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz."
@@ -17753,7 +17773,7 @@
     "title": "Her şeyi kabul edin",
     "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
     "chip": "Her şey kabul edildi",
-    "about": "Bu konuşmada Bragnan size sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+    "about": "Bu konuşmada Bragnan, size önce sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdaki bir kaydı silmeden, paylaşılan bir alana birini davet etmeden veya çıkarmadan ya da örnek ayarlarını değiştirmeden önce ve bir sayfa onu yönlendirmeye çalıştığında size sorar.",
     "remove": "Bana tekrar sor",
     "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
     "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
