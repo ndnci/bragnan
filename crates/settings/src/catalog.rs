@@ -162,9 +162,17 @@ impl Unit {
             "oidc" | "saml" | "ldap" | "robot_check" | "app_registries" | "app_publishers"
             | "trusted_proxies" | "webhooks" | "sandbox_machines" | "video_sites" => Accept::Never,
             // What Bragnan may reach on the private network, and when its own version changes.
-            // How many wrong passwords are accepted.
-            "sign_in_tries" | "private_mail" | "private_calendars" | "private_apis" | "private_mcp"
-            | "private_vaults" | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
+            // How many wrong passwords are accepted, and how long a code opens the terminal of the server.
+            "sign_in_tries"
+            | "server_terminal_code"
+            | "private_mail"
+            | "private_calendars"
+            | "private_apis"
+            | "private_mcp"
+            | "private_vaults"
+            | "private_ssh"
+            | "update_channel"
+            | "auto_updates" => Accept::Password,
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
