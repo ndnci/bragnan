@@ -66,7 +66,7 @@ export class DemoPages {
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "public_pages", "weather", "maps", "outside_media"])
+      for (const one of ["pages", "public_pages", "weather", "maps"])
         if (!features.includes(one)) features.push(one);
   }
 

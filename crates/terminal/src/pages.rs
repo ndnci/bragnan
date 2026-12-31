@@ -953,7 +953,7 @@ mod tests {
             ("Buy a map", json!({ "text": "Buy a map" })),
             ("09:30 is early", json!({ "text": "09:30 is early" })),
         ] {
-            assert_eq!(step(typed).unwrap(), read, "{typed}");
+            assert_eq!(step(typed).ok(), Some(read), "{typed}");
         }
         assert!(step("2027-07-14 09:30").is_err());
         assert!(step("  ").is_err());
