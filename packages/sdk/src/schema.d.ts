@@ -23601,6 +23601,7 @@ export interface components {
         SandboxBuildImage: {
             /** @description Why the last download or removal failed, as the container engine said. */
             error?: string | null;
+            pull?: components["schemas"]["SandboxImagePull"] | null;
             /** @description `absent`, `downloading`, `ready`, `failed` or `no_room` (the server's disk is nearly full). */
             state: string;
         };
@@ -23675,6 +23676,20 @@ export interface components {
              *     there reach the sites only when `internet` is on too.
              */
             workshop?: boolean;
+        };
+        /** @description Where the download of an image is. */
+        SandboxImagePull: {
+            /**
+             * Format: int32
+             * @description The parts of the image, and those that are in place.
+             */
+            parts: number;
+            /** Format: int32 */
+            parts_done: number;
+            /** Format: int32 */
+            percent: number;
+            /** Format: int64 */
+            received_bytes: number;
         };
         SandboxLimit: {
             /** @description The field of the setting it is. */
@@ -23806,6 +23821,8 @@ export interface components {
             /** @description The version workshops have now. */
             installed_version?: string | null;
             reasons: components["schemas"]["KitFitReason"][];
+            /** @description What its installation has written so far, or wrote before it failed: its last lines. */
+            said?: string | null;
             state?: components["schemas"]["KitState"] | null;
             /** @description The catalog has a newer version than the one installed. */
             update: boolean;

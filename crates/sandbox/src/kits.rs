@@ -118,6 +118,53 @@ pub struct KitsState {
     pub free_bytes: u64,
 }
 
+/// What an installation has written so far: its last lines.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Said {
+    pub folder: String,
+    pub lines: Vec<String>,
+}
+
+/// The lines of an installation that are kept, and what is kept of each.
+const LINES: usize = 300;
+const LINE: usize = 300;
+
+impl Said {
+    /// Takes the whole lines out of what was read, without what only a real terminal understands.
+    fn take(&mut self, read: &mut Vec<u8>) {
+        let Some(end) = read.iter().rposition(|b| *b == b'\n') else {
+            return;
+        };
+        let whole: Vec<u8> = read.drain(..=end).collect();
+        for line in String::from_utf8_lossy(&whole).lines() {
+            // A line written over itself: what it ended as.
+            let line = line.trim_end().rsplit('\r').next().unwrap_or_default();
+            let line: String = plain(line).take(LINE).collect();
+            if !line.trim().is_empty() {
+                self.lines.push(line);
+            }
+        }
+        let over = self.lines.len().saturating_sub(LINES);
+        self.lines.drain(..over);
+    }
+}
+
+/// The characters of a line, without its colours (`ESC [ … letter`) and what else is not written.
+fn plain(line: &str) -> impl Iterator<Item = char> + '_ {
+    let mut chars = line.chars().peekable();
+    std::iter::from_fn(move || {
+        loop {
+            let c = chars.next()?;
+            if c == '\u{1b}' && chars.next_if_eq(&'[').is_some() {
+                // Up to the letter that ends it.
+                chars.by_ref().find(|c| ('@'..='~').contains(c));
+            } else if !c.is_control() {
+                return Some(c);
+            }
+        }
+    })
+}
+
 /// The disk that holds the kits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Space {
@@ -129,6 +176,7 @@ pub struct Space {
 pub struct Kits {
     installing: Arc<StdMutex<Option<String>>>,
     failed: Arc<StdMutex<Option<Failure>>>,
+    said: Arc<StdMutex<Said>>,
 }
 
 fn lock<T>(m: &StdMutex<T>) -> std::sync::MutexGuard<'_, T> {
@@ -220,6 +268,12 @@ impl Kits {
             .ok_or(RunError::Failed)
     }
 
+    /// What the installation in progress has written, or the last one: read from memory, as a screen asks for it
+    /// every few seconds.
+    pub fn said(&self) -> Said {
+        lock(&self.said).clone()
+    }
+
     /// Starts installing a kit, and returns: [`Kits::state`] says when it ends.
     pub async fn install(
         &self,
@@ -269,6 +323,11 @@ impl Kits {
             }
         };
         *lock(&self.failed) = None;
+        *lock(&self.said) = Said {
+            folder: folder.clone(),
+            ..Said::default()
+        };
+        let said = self.said.clone();
         let (docker, installing, failed) = (docker.clone(), self.installing.clone(), self.failed.clone());
         tokio::spawn(async move {
             let read = async {
@@ -279,6 +338,7 @@ impl Kits {
                         break;
                     }
                     demux.feed(&buf[..n], 64 * 1024, 64 * 1024);
+                    lock(&said).take(&mut demux.stderr);
                 }
                 let status = docker.wait(&container, Duration::from_secs(30)).await;
                 (demux, status)
@@ -437,6 +497,24 @@ mod tests {
         assert!(with(&|r| r.packages.clear()));
         assert!(with(&|r| r.packages = vec!["--channel=evil".into()]));
         assert!(with(&|r| r.version = "latest".into()));
+    }
+
+    #[test]
+    fn what_an_installation_writes_is_read_line_by_line_and_only_its_end_kept() {
+        let mut said = Said::default();
+        let mut read = b"Linking numpy\n10%\r90%\rDownloaded scipy\n\nLink".to_vec();
+        said.take(&mut read);
+        assert_eq!(said.lines, ["Linking numpy", "Downloaded scipy"]);
+        // The rest of the line comes later.
+        assert_eq!(read, b"Link");
+        read.extend(b"ing\x1b[1;32m scipy\x1b[0m\n");
+        said.take(&mut read);
+        assert_eq!(said.lines[2], "Linking scipy");
+        for n in 0..LINES + 5 {
+            said.take(&mut format!("{n} {}\n", "x".repeat(LINE * 2)).into_bytes());
+        }
+        assert_eq!(said.lines.len(), LINES);
+        assert!(said.lines[0].starts_with("5 ") && said.lines[0].chars().count() == LINE);
     }
 
     #[test]

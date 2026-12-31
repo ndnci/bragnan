@@ -1292,6 +1292,10 @@
         "removeTitle": "{name}을(를) 제거하시겠습니까?",
         "removeAsk": "Bragnan이 더 이상 프로그램을 보내지 않으며, 해당 기기에서 열린 브라우저는 닫힙니다. 해당 기기에서 아무것도 제거되지 않습니다: 가이드에서 방법을 확인하세요.",
         "removeConfirm": "제거"
+      },
+      "pull": {
+        "label": "다운로드 진행 정도",
+        "so_far": "{percent} 다운로드되었고, 지금까지 {size}입니다."
       }
     },
     "groups": {
@@ -16133,6 +16137,15 @@
       "astronomy": "좌표, 카탈로그 및 하늘 위치: Astropy, astroquery, Skyfield.",
       "signal": "이미지, 사운드 및 신호: scikit-image, OpenCV, PyWavelets, librosa, SciPy, FFmpeg.",
       "writing": "Tectonic을 사용한 LaTeX 문서 및 기사, Pandoc을 사용한 형식 간 변환."
+    },
+    "window": {
+      "title": "{name} 설치",
+      "open": "설치 보기",
+      "said": "설치가 기록하는 내용",
+      "soon": "설치가 시작되면 수행 내용이 여기에 표시됩니다.",
+      "ready": "{name}이(가) 설치되었습니다. 이제부터 열리는 작업실에서 어시스턴트가 자동으로 사용합니다.",
+      "background": "백그라운드에서 계속하기",
+      "backgroundInfo": "이 창이 닫히고 설치가 계속됩니다. 키트에서 다시 열 수 있습니다."
     }
   },
   "private": {

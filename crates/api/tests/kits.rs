@@ -218,6 +218,58 @@ async fn a_controller_slow_to_measure_the_disk_does_not_hold_the_screen() {
     assert!(!v["kits"].as_array().unwrap().is_empty());
 }
 
+/// Whoever waits for a kit sees what its installation writes, and why it stopped.
+#[tokio::test]
+async fn an_installation_shows_what_it_writes() {
+    let health = json!({ "engine": true, "isolation": "gvisor", "free_slots": 1, "workshop": true,
+                         "workshop_image": { "state": "downloading",
+                                             "pull": { "received_bytes": 80, "parts": 2, "parts_done": 1, "percent": 86 } } });
+    let maths = bragnan_agent::kits::find("maths").unwrap().folder();
+    let said = json!({ "folder": maths, "lines": ["Linking numpy", "Linking scipy"] });
+    let controller = Router::new()
+        .route("/healthz", get(move || async move { Json(health) }))
+        .route("/v1/kits/said", get(move || async move { Json(said) }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, controller).await.unwrap() });
+    let i = instance_with(format!("http://{address}")).await;
+    let shown = |v: &Value, id: &str| {
+        v["kits"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|k| k["id"] == id)
+            .unwrap()["said"]
+            .clone()
+    };
+
+    let features = json!({ "internet": false, "browser": false, "app_builds": false, "workshop": true });
+    assert_eq!(i.ask("PUT", "/admin/sandbox", features).await.0, StatusCode::OK);
+    for kit in ["maths", "data"] {
+        assert_eq!(
+            i.ask("POST", &format!("/admin/kits/{kit}"), Value::Null).await.0,
+            StatusCode::OK
+        );
+    }
+    let (_, v) = i.ask("GET", "/admin/kits", Value::Null).await;
+    assert_eq!(shown(&v, "maths"), Value::Null);
+    for (state, error) in [("installing", None), ("failed", Some("The disk is full."))] {
+        sqlx::query("UPDATE instance_kits SET state = $1, error = $2")
+            .bind(state)
+            .bind(error)
+            .execute(i.db.system())
+            .await
+            .unwrap();
+        let (_, v) = i.ask("GET", "/admin/kits", Value::Null).await;
+        assert_eq!(shown(&v, "maths"), json!("Linking numpy\nLinking scipy"));
+        // The words are those of one kit.
+        assert_eq!(shown(&v, "data"), Value::Null);
+    }
+
+    let (_, v) = i.ask("GET", "/admin/sandbox", Value::Null).await;
+    assert_eq!(v["controller"]["workshop_image"]["pull"]["percent"], json!(86));
+}
+
 async fn model_downloads(db: &Db) -> i64 {
     sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = $1")
         .bind(bragnan_agent::embedding_models::INSTALL_KIND)

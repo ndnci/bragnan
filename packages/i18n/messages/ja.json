@@ -1292,6 +1292,10 @@
         "removeTitle": "{name} を削除しますか？",
         "removeAsk": "Bragnanはそこへのプログラム送信を停止し、そこで開かれているブラウザは閉じられます。そのマシンでは何もアンインストールされません。ガイドにその方法が記載されています。",
         "removeConfirm": "削除"
+      },
+      "pull": {
+        "label": "ダウンロードの進捗",
+        "so_far": "{percent} ダウンロード済み、現在 {size}。"
       }
     },
     "groups": {
@@ -16133,6 +16137,15 @@
       "astronomy": "座標、カタログ、空の位置：Astropy、astroquery、Skyfield。",
       "signal": "画像、音声、信号：scikit-image、OpenCV、PyWavelets、librosa、SciPy、FFmpeg。",
       "writing": "TectonicによるLaTeX文書と記事、Pandocによる形式変換。"
+    },
+    "window": {
+      "title": "{name} のインストール",
+      "open": "インストールを表示",
+      "said": "インストールの出力",
+      "soon": "開始されると、実行内容がここに表示されます。",
+      "ready": "{name} がインストールされました。今後開く工房では、アシスタントが自動的にこれを使用します。",
+      "background": "バックグラウンドで続行",
+      "backgroundInfo": "このウィンドウは閉じられ、インストールは続行されます。キットから再度開くことができます。"
     }
   },
   "private": {

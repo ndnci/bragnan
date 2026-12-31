@@ -1292,6 +1292,10 @@
         "removeTitle": "{name} silinsin?",
         "removeAsk": "Bragnan ora proqram göndərməyi dayandırır və orada açıq olan brauzerlər bağlanır. Həmin maşında heç nə silinmir: təlimat bunu necə edəcəyini deyir.",
         "removeConfirm": "Sil"
+      },
+      "pull": {
+        "label": "Yükləmənin nə qədər irəlilədiyi",
+        "so_far": "{percent} yükləndi, indiyə qədər {size}."
       }
     },
     "groups": {
@@ -16133,6 +16137,15 @@
       "astronomy": "Koordinatlar, kataloqlar və səmadakı mövqelər: Astropy, astroquery və Skyfield.",
       "signal": "Şəkillər, səs və siqnallar: scikit-image, OpenCV, PyWavelets, librosa, SciPy və FFmpeg.",
       "writing": "LaTeX-də Tectonic ilə sənədlər və məqalələr, Pandoc ilə formatlar arasında çevirmələr."
+    },
+    "window": {
+      "title": "{name} quraşdırılması",
+      "open": "Quraşdırmanı göstər",
+      "said": "Quraşdırmanın yazdıqları",
+      "soon": "Nə etdiyi başlayan kimi burada görünəcək.",
+      "ready": "{name} quraşdırıldı. Köməkçi bundan sonra açılan emalatxanalarda ondan özü istifadə edir.",
+      "background": "Arxa planda davam et",
+      "backgroundInfo": "Bu pəncərə bağlanır və quraşdırma davam edir. O, dəstdən yenidən açıla bilər."
     }
   },
   "private": {

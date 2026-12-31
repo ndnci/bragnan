@@ -57,7 +57,9 @@ memory of one workshop), so it does not need the part that runs local models.
 
 **Install** asks for the kit. The worker installs kits one at a time, in the background, in a container
 of the workshop image that reaches the package registries only (conda-forge and Bioconda). It takes a
-few minutes per kit; the screen follows it. A failed installation says why and can be tried again.
+few minutes per kit. A window shows what the installation writes, line by line; close it and the installation goes
+on, **Show the installation** opens it again. A failed installation says why, keeps what it wrote until the next one,
+and can be tried again.
 
 When a new version of Bragnan brings a newer version of a kit, the kit shows **Update**. Workshops keep
 the version they have until the new one is ready, and workshops already open keep theirs until they
