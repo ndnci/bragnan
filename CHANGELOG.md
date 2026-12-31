@@ -6,17 +6,17 @@ its Conventional Commits.
 
 ## Unreleased
 
-### What every request starts with
-- **Choose once what you tick each time**: more thinking, a deep research, a check of the answer, a budget and a time. Choose them in the **+**, then **Keep for the
-  next ones**, or in My Bragnan. The message box shows them before you send, and a cross takes one away for this message.
-  ([What every request starts with](https://github.com/ndnci/bragnan/blob/main/docs/guide/usual-options.md))
-- Your chat apps, your commands by email and the terminal follow them. `/plain` sends one message without them.
+Nothing yet.
+
+## 0.30.0 — 2026-12-31
 
 ### Pages
 - **Pages of your own**, on the other side of the home screen: put on them what you want to see at a glance, such as your day, your tasks, your messages, a table, an
   app, a note, or a view of an answer that stays up to date. One button, or Alt+P, goes from one side to the other.
   ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
 - **All your pages at once**, as cards with a small picture of each, and a search.
+- **Open Bragnan on one of them**: from the menu of its card, "Open this page first". The home screen stays one press away, and takes its place
+  back when you want.
 - **You arrange them** by dragging and resizing, or you ask Bragnan: "make me a page for the trip". Under a view of an answer, a button puts it on a page.
 - **Widgets for what you look at most**: calendar, month, tasks, unread email, last requests, recent files, reminders, birthdays, goals, weather, shortcuts, countdown, timer,
   picture, spending, health, bank accounts and more.
@@ -25,9 +25,39 @@ its Conventional Commits.
 - The weather comes from Open-Meteo, asked by your server. An administrator can turn it off, which a company has to do or pay for: its free service is for
   uses that are not commercial.
 
+### Goals
+- **Goal in the message box**: in the + menu, or with `/goal`, your message becomes a goal. Bragnan goes on by itself in the same conversation, turn after turn, checks
+  after each one, and tells you when it is reached. On the web, on the phone and in the terminal.
+  ([Goals](https://github.com/ndnci/bragnan/blob/main/docs/guide/goals.md))
+- **On the phone**, a goal is under its answer as on the web: where it stands, its latest turn, and buttons to hold it, let it go on or give it up.
+- After an answer that did only a part of long work, Bragnan can offer to keep at it until it is done.
+
+### What every request starts with
+- **Choose once what you tick each time**: more thinking, a deep research, a check of the answer, a budget and a time. Choose them in the **+**, then **Keep for the
+  next ones**, or in My Bragnan. The message box shows them before you send, and a cross takes one away for this message.
+  ([What every request starts with](https://github.com/ndnci/bragnan/blob/main/docs/guide/usual-options.md))
+- Your chat apps, your commands by email and the terminal follow them. `/plain` sends one message without them.
+
+### Vault
+- **Add your own fields to an item**, under the name you choose: a client secret beside a client ID, the customer number of your bank. One item is enough where it took
+  two. Your assistant can use them without seeing them, in a call, in a header of an API or on a sign-in page.
+- **Duplicate an item**: a new one opens filled in from it, you change what differs, and save.
+- **Imports keep the custom fields** of Bitwarden, 1Password and Proton Pass, which were left out until now. Exports write them too.
+- Changing the key of an API no longer erases what you had written beside it in the vault.
+
+### Going back to the version before
+- **Going back after an update works again.** The app said to restore the backup, then to start the earlier version: that version then refused the data,
+  already changed by the newer one. Nothing was lost, but nobody could go back.
+- **A button does it**: "Go back to …" in Administration, Updates puts back the backup made before the update together with its version. If it does not
+  start, what you have now comes back by itself. ([Going back](https://github.com/ndnci/bragnan/blob/main/docs/operations/updates.md#going-back))
+- Updates no longer shows an update as failed when that version runs.
+
 ### Answers
 - **The steps above an answer can be read again**: on a computer, pressing "Worked for 6 minutes" above a long answer opened an empty space. They keep the room they need, and
   the answer scrolls in what is left.
+
+### Email
+- Searching a mailbox no longer counts a message twice when it was marked as read at the same moment.
 
 ### Documentation
 - **[Get started](https://docs.bragnan.com/guide/quickstart) begins with where you want to install Bragnan**: a server, your own computer, a platform such

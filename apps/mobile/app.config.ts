@@ -53,7 +53,7 @@ const buildOf = (version: string) => {
   return ((major * 100 + minor) * 100 + patch) * 10 + Number(process.env.BRAGNAN_APP_BUILD ?? 0);
 };
 
-const app = { version: "0.29.1" };
+const app = { version: "0.30.0" };
 
 const config: ExpoConfig = {
   name: "Bragnan",
