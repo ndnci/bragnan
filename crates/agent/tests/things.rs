@@ -465,6 +465,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "forgetDataCopy",
             "clearModelChoice",
             "removeMemoryFolder",
+            "closeServerTerminal",
         ],
     ),
     (
