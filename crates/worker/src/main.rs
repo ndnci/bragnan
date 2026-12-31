@@ -371,7 +371,7 @@ impl Process {
         };
         // What the assistant can do, and the programs of automations of what they declare (ADR-0290).
         let tools = bragnan_agent::tools::Registry::builtin()
-        .with_invitations(invitations)
+            .with_invitations(invitations)
             .with_files(stores.clone(), Some(documents.clone()))
             .with_file_writing(
                 stores.clone(),
