@@ -127,9 +127,9 @@ test("what one widget changes, the others follow at once", async ({ page }) => {
 
   await settings.getByRole("button", { name: "New data" }).click();
   const made = page.getByRole("dialog", { name: "New data" });
-  await made.getByLabel("Name", { exact: true }).fill("Tables");
+  await made.getByRole("textbox", { name: "Name", exact: true }).fill("Tables");
   await made.getByText("A formula", { exact: true }).click();
-  await made.getByLabel("Formula", { exact: true }).fill("ceil(guests / 6)");
+  await made.getByRole("textbox", { name: "Formula", exact: true }).fill("ceil(guests / 6)");
   await made.getByRole("button", { name: "Create" }).click();
   await expect(settings.getByRole("listitem").filter({ hasText: "{{tables}}" })).toContainText("5");
 });
