@@ -1,6 +1,8 @@
 //! Pairing this computer (ADR-0033, as the phone does it): the instance proves its key by its signed
 //! document before the code is sent, and the code becomes a session of this device.
 
+use std::time::Duration;
+
 use anyhow::{Context as _, Result, anyhow};
 use aws_lc_rs::{digest, rand, signature};
 use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -102,6 +104,11 @@ pub fn read_link(text: &str) -> Option<Link> {
     })
 }
 
+/// Where an instance says who it is.
+const DISCOVERY: &str = "/.well-known/bragnan";
+/// It is a few lines.
+const LONGEST: Duration = Duration::from_secs(20);
+
 /// The address without its end, HTTPS unless it is this same computer, where a Bragnan answers in HTTP.
 pub fn address(raw: &str) -> Result<String> {
     let raw = raw.trim();
@@ -150,6 +157,9 @@ pub struct Discovery {
     pub instance_id: String,
     public_key: String,
     pub fingerprint: String,
+    /// The main address of the instance, which another domain may have become (ADR-0265).
+    #[serde(default)]
+    url: Option<String>,
 }
 
 impl Discovery {
@@ -198,7 +208,8 @@ pub fn verify(signed: &Value, pinned: Option<&str>) -> Result<Discovery> {
 
 pub async fn inspect(http: &reqwest::Client, url: &str, pinned: Option<&str>) -> Result<Discovery> {
     let answer = http
-        .get(format!("{url}/.well-known/bragnan"))
+        .get(format!("{url}{DISCOVERY}"))
+        .timeout(LONGEST)
         .send()
         .await
         .map_err(|e| because(Kind::Unreachable, format!("{url} does not answer"), e))?;
@@ -209,6 +220,37 @@ pub async fn inspect(http: &reqwest::Client, url: &str, pinned: Option<&str>) ->
     let signed = whole(answer, SHORT).await.map_err(|_| other())?;
     let signed: Value = serde_json::from_slice(&signed).map_err(|_| other())?;
     verify(&signed, pinned)
+}
+
+/// Where the instance is now, when it is no longer at `url`. Followed only when both addresses prove the key this
+/// computer was paired with: nobody else can send it, with its tokens, anywhere.
+pub async fn moved(http: &reqwest::Client, url: &str, pinned: &str) -> Option<String> {
+    let mut at = url.to_owned();
+    let mut found = inspect(http, &at, Some(pinned)).await;
+    if found.as_ref().err().and_then(kind_of) == Some(Kind::NotBragnan) {
+        // A server in front may send everything of a former address to the new one.
+        let sent = http
+            .get(format!("{at}{DISCOVERY}"))
+            .timeout(LONGEST)
+            .send()
+            .await
+            .ok()?;
+        if !sent.status().is_redirection() {
+            return None;
+        }
+        let to = sent.headers().get(reqwest::header::LOCATION)?.to_str().ok()?;
+        at = address(to.strip_suffix(DISCOVERY)?).ok()?;
+        found = inspect(http, &at, Some(pinned)).await;
+    }
+    let says = address(found.ok()?.url.as_deref()?).ok()?;
+    // A Bragnan of this same computer stays there, whatever its public address is.
+    if says == url || (url.starts_with("http://") && !says.starts_with("http://")) {
+        return None;
+    }
+    if says != at {
+        inspect(http, &says, Some(pinned)).await.ok()?;
+    }
+    Some(says)
 }
 
 /// A secret of this program, and the hash of it that is given with the request for a code: the code is

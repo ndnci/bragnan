@@ -4864,7 +4864,8 @@
         "feature_settled": "您的功能请求",
         "domain_failing": "域名问题",
         "setting_request": "请求的设置",
-        "setting_settled": "您对设置的请求"
+        "setting_settled": "您对设置的请求",
+        "domain_former": "仍在使用的旧地址"
       },
       "apps": {
         "request": "请求的应用或技能",
@@ -5142,7 +5143,7 @@
       "monthly": "{interval, plural, one {每月} other {每 # 个月}} 在第 {day} 天 {time}",
       "custom": "计划 {rule}",
       "once": "一次",
-      "webhook": "通过签名的 Webhook",
+      "webhook": "当服务调用时（webhook）",
       "manual": "手动",
       "minutes": "{count, plural, one {每分钟} other {每 # 分钟}}",
       "service": "当 {service} 中发生“{event}”时",
@@ -5220,20 +5221,80 @@
       "taskTitle": "第一个任务：“{title}”"
     },
     "webhook": {
-      "intro": "外部系统通过签名的 HTTP 请求启动此自动化。保存后创建密钥。",
-      "title": "Webhook 密钥",
-      "noSecret": "尚无密钥：投递被拒绝。",
-      "hasSecret": "已设置密钥。密钥不会再次显示。",
+      "intro": "当其他服务发生某些事情时，由该服务启动此自动化：一笔付款、一个新问题、一份已提交的表单。请先保存，然后选择由哪个服务调用。",
+      "title": "发起调用的服务",
+      "noSecret": "尚无密钥：调用会被拒绝。",
       "create": "创建密钥",
-      "rotate": "轮换密钥",
-      "rotateConfirm": "当前密钥立即失效。是否继续？",
+      "rotate": "更换密钥",
+      "rotateConfirm": "服务当前使用的密钥会立即失效，直到您向它提供新密钥。是否继续？",
       "shownOnce": "立即复制：密钥将不再显示",
-      "url": "URL",
+      "url": "地址",
       "secret": "密钥",
       "howTo": "使用 X-Bragnan-Timestamp（Unix 秒数）和 X-Bragnan-Signature 对正文进行 POST：v1='<使用密钥对“timestamp.body”进行 HMAC-SHA256 的十六进制结果>'。",
       "copy": "复制{what}",
       "copyShort": "复制",
-      "copied": "已复制"
+      "copied": "已复制",
+      "help": "它会将发生的事情发送到此 Bragnan 的一个地址，并证明该调用来自该服务。",
+      "who": "由哪个服务调用？",
+      "whoPlaceholder": "选择一个服务",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "标准 Webhooks",
+        "address": "其他服务（无签名）",
+        "bragnan": "您自己的程序"
+      },
+      "schemesHint": {
+        "github": "仓库或组织的推送、问题、发布等，由 GitHub 签名。",
+        "stripe": "付款、订阅、发票等，由 Stripe 签名。",
+        "standard": "遵循此通用标准的服务，或通过 Svix 发送的服务。",
+        "address": "适用于只需要地址的服务：表单、智能家居、监控器。地址本身就是密钥。",
+        "bragnan": "您编写的脚本或应用，使用密钥为每次调用签名。"
+      },
+      "steps": {
+        "github": "在此处创建密钥。然后在 GitHub 中打开 Settings、Webhooks、Add webhook：粘贴地址和密钥，并选择 application/json 作为内容类型。",
+        "stripe": "在 Stripe 控制台中，使用此地址添加一个端点（事件目标）并选择其事件。Stripe 随后会显示一个签名密钥，以 whsec_ 开头：将其粘贴到此处。",
+        "standard": "将此地址提供给该服务。它随后会显示一个签名密钥，通常以 whsec_ 开头：将其粘贴到此处。",
+        "address": "创建地址，然后将其粘贴到服务中名为 webhook 或 URL 的字段里。",
+        "bragnan": "创建密钥，然后用它为您的程序的每次调用签名。"
+      },
+      "addressLessSafe": "不如签名安全：任何读到该地址的人都可以启动此自动化。请仅将其提供给此服务，如果地址已泄露，请创建另一个。",
+      "given": "服务提供的密钥",
+      "givenWrong": "这看起来不像是此服务的密钥。请重新完整复制一遍。",
+      "save": "保存密钥",
+      "saved": "密钥已保存。下一次调用将用它进行校验。",
+      "createAddress": "创建地址",
+      "newAddress": "创建另一个地址",
+      "tryBody": "它将发送的内容（可选）",
+      "try": "试一下",
+      "tried": "它会在一分钟内启动，就像该服务调用了一样。",
+      "calls": "最近的调用",
+      "noCalls": "尚未收到任何内容。请在此处试一下，或从该服务发送测试。",
+      "otherHost": "它通过 {host} 到达，这是此 Bragnan 的另一个地址。这样也能用，但请向该服务提供上面的地址。",
+      "outcomes": {
+        "started": "已启动",
+        "ping": "地址已检查",
+        "test": "测试",
+        "repeated": "已收到",
+        "unsigned": "已拒绝：未签名",
+        "signature": "已拒绝：密钥错误",
+        "late": "已拒绝：时间错误",
+        "too_large": "已拒绝：过大",
+        "too_many": "已拒绝：过多",
+        "paused": "已拒绝：已暂停"
+      },
+      "outcomesInfo": {
+        "started": "该调用已被接受并启动了此自动化。",
+        "ping": "该服务仅检查了地址是否可用：没有启动任何内容。",
+        "test": "您从这里进行了测试。",
+        "repeated": "该服务再次发送了相同的内容：没有重复启动任何内容。",
+        "unsigned": "调用中没有任何内容能证明其来源。请检查上方选择的服务是否正确，以及是否已向其提供密钥。",
+        "signature": "该调用使用了另一个密钥。请重新复制密钥，或在两端都更换密钥。",
+        "late": "调用中声明的时间与本服务器时钟相差超过 {$webhookMinutes} 分钟。请检查双方的时钟。",
+        "too_large": "该调用超过 {$webhookKb} KB。请在服务中选择更少的事件或更少的详细信息。",
+        "too_many": "一个自动化每小时通过 webhook 最多启动 {$runsPerHour} 次。请在服务中选择更少的事件。",
+        "paused": "该自动化已暂停。请恢复它以再次接受调用。"
+      }
     },
     "signIns": {
       "title": "可使用的登录信息",
@@ -12906,10 +12967,7 @@
     "main": {
       "title": "将 {domain} 设为主域名",
       "intro": "{domain} 成为此 Bragnan 的地址，取代 {main}。",
-      "passkeys": "通行密钥属于某个域名：用户使用密码或其他方式登录一次，然后再次添加通行密钥。",
-      "signIn": "在 Google、Microsoft、Dropbox 或单点登录提供商处注册的登录应用需要此新的返回地址：",
-      "webhooks": "提供给其他服务（Webhook、邮件提供商）的地址将更改为新域名。",
-      "former": "{main} 保持为已验证域名，并将其访问者发送到新域名，因此旧链接仍然有效。",
+      "former": "保留 {main}：它作为已验证的域名留在这里。它会把访客引导到新地址，Bragnan 仍会响应调用它的服务和设备。更改后，此屏幕会显示哪些仍在调用它。",
       "confirmTitle": "将 {domain} 设为主域名？",
       "confirm": "设为主域名",
       "platformStarted": "{platform} 在 {domain} 上重新启动 Bragnan。几分钟后请在那里登录。",
@@ -12923,6 +12981,91 @@
       "password": "您的密码",
       "passwordWhy": "更改 Bragnan 的地址会重新启动它：系统会再次要求您输入密码。",
       "start": "将其设为主域名"
+    },
+    "moves": {
+      "title": "哪些对象仍在使用 {domain}",
+      "intro": "{main} 现在是主域名。{domain} 仍然有效，因此在您更改下方地址期间不会丢失任何内容。",
+      "keep": "只要有对象仍在调用 {domain}，就请保留并续订它：否则，在您之后购买它的人将收到仍发送到该域名的内容。",
+      "by": {
+        "administrator": "需在各服务中更改",
+        "people": "需由每个人完成",
+        "itself": "Bragnan 会自动完成"
+      },
+      "called": "使用旧地址",
+      "calledInfo": "它上次通过 {domain} 访问是在 {when}。请向其提供新地址。",
+      "openPage": "打开 {name}",
+      "chat": "在 {name} 的应用设置中，替换接收消息的地址。",
+      "chatItself": "Bragnan 会在 {name} 重启时向其提供新地址。",
+      "what": {
+        "passkeys_alone": {
+          "name": "仅使用通行密钥且没有密码的用户",
+          "text": "{count, plural, one {# 人仅使用通行密钥登录} other {# 人仅使用通行密钥登录}}，而通行密钥只在一个域名上有效。他们需要密码或其他登录方式才能在新地址登录，否则将无法重新登录。"
+        },
+        "passkeys": {
+          "name": "通行密钥",
+          "text": "通行密钥仅在一个域名上有效。{count, plural, one {# 人} other {# 人}}需先使用密码或其他方式登录一次，然后重新添加通行密钥。"
+        },
+        "oidc": {
+          "name": "单点登录（OpenID Connect）",
+          "text": "请在登录提供商处添加此返回地址。在此之前，用户无法通过该方式在新地址登录。"
+        },
+        "saml": {
+          "name": "单点登录（SAML）",
+          "text": "请向登录提供商提供 Bragnan 的新描述或新的应答地址。"
+        },
+        "scim": {
+          "name": "公司目录",
+          "text": "替换目录发送其人员和群组的地址。"
+        },
+        "google": {
+          "name": "Google",
+          "text": "请在 Google Cloud 控制台的 OAuth 客户端中添加此返回地址。已连接的账户将继续正常工作。"
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "请在 Microsoft Entra 的应用注册中添加此返回地址。已连接的账户将继续正常工作。"
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "请在 Dropbox 控制台的应用中添加此返回地址。已连接的账户将继续正常工作。"
+        },
+        "github_sign_in": {
+          "name": "连接 GitHub 账户",
+          "text": "请在 GitHub 应用的设置中替换返回地址和设置地址。"
+        },
+        "github": {
+          "name": "GitHub 上会发生什么",
+          "text": "GitHub 会将其事件发送到新地址。Bragnan 会在 GitHub 上更改该地址；如果无法更改，此处会显示需要填入应用设置的地址。"
+        },
+        "mail": {
+          "name": "接收电子邮件",
+          "text": "请在承载您域名电子邮件的服务中，替换接收传入消息的地址开头部分。"
+        },
+        "hooks": {
+          "name": "由服务启动的自动化",
+          "text": "{count, plural, one {# 个自动化} other {# 个自动化}}拥有提供给其他服务的地址。每个人可在该自动化上找到新地址，并将其提供给该服务。"
+        },
+        "banks": {
+          "name": "银行账户",
+          "text": "{count, plural, one {# 人} other {# 人}}在银行服务中使用自己的密钥：他们需在再次连接银行之前在那里添加此返回地址。"
+        },
+        "programs": {
+          "name": "使用密钥的程序",
+          "text": "{count, plural, one {# 个密钥} other {# 个密钥}}正在使用中。请在使用它们的程序中替换地址开头部分。"
+        },
+        "devices": {
+          "name": "手机、电脑和扩展程序",
+          "text": "{count, plural, one {# 台设备已} other {# 台设备已}}登录。电脑会自动跟随新地址；手机和浏览器扩展会提供新地址，由用户确认接受。"
+        }
+      },
+      "settle": {
+        "button": "一切都已更改",
+        "title": "一切都已更改了吗？",
+        "message": "此列表将消失。{domain} 会保留，如果有东西再次调用它，列表会重新出现。",
+        "late": "{count, plural, one {# 个东西仍然通过} other {# 个东西仍然通过}} {domain} 到达。列表会消失，下次有东西调用它时会重新出现。",
+        "confirm": "一切都已更改",
+        "done": "已记录。旧域名仍然有效。"
+      }
     }
   },
   "github": {
@@ -17064,7 +17207,8 @@
       "check": "立即检查域名是否指向这里，无需等待下一次自动检查。",
       "platform": "请求运行 Bragnan 的平台也在此地址上应答，并附带其证书。",
       "mail": "电子邮件地址随后可以以此域名结尾。下一个屏幕显示需要为此添加的内容。",
-      "main": "此域名成为此 Bragnan 的地址，即其链接和电子邮件中的地址。首先显示它会更改什么。"
+      "main": "此域名成为此 Bragnan 的地址，即其链接和电子邮件中的地址。首先显示它会更改什么。",
+      "settled": "在服务和人员都获得新地址后，将此列表收起。如果有东西仍在使用旧地址，它会自动重新出现。"
     },
     "storage": {
       "test": "在那里写入、读取并删除一个小文件，以查看一切是否正常。",
@@ -17093,8 +17237,9 @@
       "save": "保存当前工坊的副本，以便稍后恢复。"
     },
     "secret": {
-      "create": "生成其他服务在其调用中加入的密钥，以证明这些调用来自该服务。该密钥只显示一次。",
-      "rotate": "生成新密钥。必须向调用此自动化的服务提供新密钥：旧密钥将失效。"
+      "create": "生成用于证明调用来源的密钥。它只显示一次。",
+      "rotate": "生成新密钥。必须向调用此自动化的服务提供新密钥：旧密钥将失效。",
+      "save": "Bragnan 用它检查每次调用。它会被加密保存，且不再显示。"
     },
     "repair": "Bragnan 找出此次运行失败的原因，并提出修复方案。您批准每项更改。",
     "antivirus": "文件由您已有的防病毒软件检查，该软件位于此服务器或另一台服务器上。",
@@ -17182,6 +17327,7 @@
       "askNew": "清空此小组件以处理另一个主题。对话仍保留在您的请求中。",
       "askOpen": "在主屏幕上显示此对话，以及 Bragnan 为此所做的所有内容。"
     },
+    "tryWebhook": "像服务刚刚调用过一样启动自动化。其操作是真实的：会发送消息，请求会产生相应费用。",
     "filesPaste": "将您剪切或复制的内容粘贴到这里。剪切的内容会离开原来的文件夹；复制的内容仍会保留在原处。"
   },
   "asGoal": {

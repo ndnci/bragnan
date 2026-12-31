@@ -480,6 +480,7 @@ mod tests {
             format!("Bearer {}", test_keys::token(&microsoft, "m1", &claims)),
         )];
         let hook = Hook {
+            at: None,
             get: false,
             headers: &headers,
             query: &[],

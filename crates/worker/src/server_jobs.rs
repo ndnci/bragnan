@@ -70,11 +70,16 @@ pub const DOMAINS_HOUR: u8 = 4;
 pub struct DomainsRecheck {
     pub dns_json_url: String,
     pub main: String,
+    /// GitHub is given the main address when it changed.
+    pub github: bragnan_github::Settings,
+    pub envelope: bragnan_vault::Envelope,
 }
 
 impl DomainsRecheck {
-    pub fn from_config(cfg: &Config) -> Self {
+    pub fn from_config(cfg: &Config, envelope: bragnan_vault::Envelope) -> Self {
         Self {
+            github: bragnan_github::Settings::from_config(cfg),
+            envelope,
             dns_json_url: cfg.dns_json_url.clone(),
             main: bragnan_core::hostname::host_of(&cfg.public_url).unwrap_or_default(),
         }
@@ -89,38 +94,69 @@ impl Handler for DomainsRecheck {
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let dns = self.dns_json_url.clone();
         let main = self.main.clone();
+        let (github, envelope) = (self.github.clone(), self.envelope.clone());
         Box::pin(async move {
             let pool = ctx.db().system();
+            if let Err(e) = bragnan_github::app::keep_hook(pool, &envelope, &github).await {
+                tracing::warn!(error = %e.message, "GitHub could not be given the address of this instance");
+            }
             let lost = bragnan_domains::recheck(pool, &dns, &main)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
-            if lost.is_empty() {
+            let former = bragnan_domains::moves::still_called(pool, &main)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
+            if lost.is_empty() && former.is_empty() {
                 return Ok(());
             }
             let admins = bragnan_db::who_can(pool, bragnan_core::access::Capability::Connections, None)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
             let day = time::OffsetDateTime::now_utc().date();
+            let (year, week, _) = day.to_iso_week_date();
             for l in &lost {
                 tracing::warn!(domain = %l.domain, error = %l.error, "a domain no longer reaches the server");
-                for (id, locale) in &admins {
-                    let t = bragnan_notify::text::texts(locale);
-                    bragnan_notify::notify_system(
-                        pool,
-                        bragnan_notify::New {
-                            user_id: *id,
-                            kind: "instance.domain_failing",
-                            title: bragnan_notify::text::fill(t.domain_failing_title, &[("domain", &l.domain)]),
-                            body: Some(t.domain_failing_body.to_owned()),
-                            // Opens Administration, Domains.
-                            subject: serde_json::json!({ "kind": "settings", "id": "domains", "domain": l.domain }),
-                            priority: bragnan_notify::Priority::High,
-                            group_key: None,
-                            dedup_key: Some(format!("domain_failing:{}:{day}", l.domain)),
-                        },
+            }
+            for (id, locale) in &admins {
+                let t = bragnan_notify::text::texts(locale);
+                // Opens Administration, Domains.
+                let about = |domain: &str, kind, title: &str, body: &str, priority, key: String| {
+                    bragnan_notify::New {
+                        user_id: *id,
+                        kind,
+                        title: bragnan_notify::text::fill(title, &[("domain", domain)]),
+                        body: Some(body.to_owned()),
+                        subject: serde_json::json!({ "kind": "settings", "id": "domains", "domain": domain }),
+                        priority,
+                        group_key: None,
+                        dedup_key: Some(key),
+                    }
+                };
+                let failing = lost.iter().map(|l| {
+                    about(
+                        &l.domain,
+                        "instance.domain_failing",
+                        t.domain_failing_title,
+                        t.domain_failing_body,
+                        bragnan_notify::Priority::High,
+                        format!("domain_failing:{}:{day}", l.domain),
                     )
-                    .await
-                    .map_err(|e| JobError::Retryable(e.message))?;
+                });
+                // Once a week, until the services have the new address.
+                let called = former.iter().map(|domain| {
+                    about(
+                        domain,
+                        "instance.domain_former",
+                        t.domain_former_title,
+                        t.domain_former_body,
+                        bragnan_notify::Priority::Normal,
+                        format!("domain_former:{domain}:{year}-{week}"),
+                    )
+                });
+                for new in failing.chain(called) {
+                    bragnan_notify::notify_system(pool, new)
+                        .await
+                        .map_err(|e| JobError::Retryable(e.message))?;
                 }
             }
             Ok(())

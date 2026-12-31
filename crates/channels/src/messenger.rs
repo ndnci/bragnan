@@ -384,6 +384,7 @@ mod tests {
             ("hub.challenge".to_owned(), "42".to_owned()),
         ];
         let check = Hook {
+            at: None,
             get: true,
             headers: &[],
             query: &query,
@@ -400,6 +401,7 @@ mod tests {
             format!("sha256={}", hex(hmac::sign(&key, body).as_ref())),
         )];
         let post = Hook {
+            at: None,
             get: false,
             headers: &headers,
             query: &[],

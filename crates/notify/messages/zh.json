@@ -46,6 +46,8 @@
   "model_instead": "{provider} 推荐 {model}。",
   "domain_failing_title": "{domain} 不再能访问 Bragnan",
   "domain_failing_body": "其 DNS 记录已更改：它不再指向此服务器。请在“管理”的“域名”中检查。",
+  "domain_former_title": "仍有内容在使用 {domain}",
+  "domain_former_body": "它已不再是 Bragnan 的主地址。没有任何内容丢失。“管理 > 域名”中会显示仍在使用它的内容，以及应改用的地址。",
   "submission_title": "{app} {version} 等待审核",
   "submission_body": "请在“应用”的“发布”中审核：那里列出了检查项、权限和文件。",
   "published_title": "{app} {version} 已发布",

@@ -46,6 +46,8 @@
   "model_instead": "{provider}は{model}をおすすめします。",
   "domain_failing_title": "{domain}がBragnanに到達しなくなりました",
   "domain_failing_body": "DNSレコードが変更され、このサーバーを指さなくなりました。「管理」の「ドメイン」で確認してください。",
+  "domain_former_title": "まだ{domain}を使用しているものがあります",
+  "domain_former_body": "これはBragnanのメインアドレスではなくなりました。失われたものはありません。「管理」の「ドメイン」で、まだこれを使用しているものと、代わりに指定すべきアドレスを確認できます。",
   "submission_title": "{app} {version}のレビュー待ち",
   "submission_body": "「アプリ」の「公開」でレビューしてください。チェック、権限、ファイルが一覧表示されます。",
   "published_title": "{app} {version}が公開されました",

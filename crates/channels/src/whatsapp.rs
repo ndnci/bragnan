@@ -506,6 +506,7 @@ mod tests {
             ("hub.challenge".to_owned(), "1158201444".to_owned()),
         ];
         let check = Hook {
+            at: None,
             get: true,
             headers: &[],
             query: &query,
@@ -517,6 +518,7 @@ mod tests {
         );
         let headers = [("x-hub-signature-256".to_owned(), good.clone())];
         let post = Hook {
+            at: None,
             get: false,
             headers: &headers,
             query: &[],

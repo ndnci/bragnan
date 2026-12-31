@@ -46,6 +46,8 @@
   "model_instead": "{provider} {model} modelini tövsiyə edir.",
   "domain_failing_title": "{domain} artıq Bragnan-a çatmır",
   "domain_failing_body": "Onun DNS qeydləri dəyişib: artıq bu serverə işarə etmir. Onları İdarəetmə, Domenlər bölməsində yoxlayın.",
+  "domain_former_title": "Hələ də {domain} istifadə edən bir şey var",
+  "domain_former_body": "Bu, artıq Bragnanın əsas ünvanı deyil. Heç nə itirilməyib. İdarəetmə, Domenlər bölməsi ondan hələ də nəyin istifadə etdiyini və əvəzinə hansı ünvanın verilməli olduğunu göstərir.",
   "submission_title": "{app} {version} nəzərdən keçirilməyi gözləyir",
   "submission_body": "Onu Tətbiqlər, Dərc et bölməsində nəzərdən keçirin: yoxlamalar, icazələr və fayllar orada qeyd olunub.",
   "published_title": "{app} {version} dərc olundu",
