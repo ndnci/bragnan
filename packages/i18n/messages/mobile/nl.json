@@ -168,7 +168,7 @@
       "drawingAbout": "Toont opnieuw de kaart die door Bragnan is getekend, waarvoor niemand buiten wordt gevraagd. Dit apparaat onthoudt het.",
       "way": "{by, select, walk {Te voet} bike {Met de fiets} car {Met de auto} other {Met het openbaar vervoer}}: {stops, plural, one {# stop} other {# stops}}, {km} km in rechte lijn",
       "wayIn": "Route in {app}",
-      "wayInAbout": "Opent {app} in een ander tabblad, met alle stops in deze volgorde. Vervolgens ziet die ze.",
+      "wayInAbout": "Opent {app} in een ander tabblad, met deze plaatsen in deze volgorde. {app} kent ze dan.",
       "openIn": "Openen in…",
       "page": "De pagina ervan",
       "closer": "Inzoomen",

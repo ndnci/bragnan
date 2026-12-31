@@ -2956,7 +2956,7 @@
       "drawingAbout": "再次显示由 Bragnan 绘制的地图，无需向外部请求任何内容。此设备会记住它。",
       "way": "{by, select, walk {步行} bike {骑自行车} car {驾车} other {乘坐公共交通}}：{stops, plural, one {# 站} other {# 站}}，直线距离 {km} 公里",
       "wayIn": "在 {app} 中查看路线",
-      "wayInAbout": "在另一个标签页中打开 {app}，并按此顺序包含所有站点。随后它便会看到这些站点。",
+      "wayInAbout": "在另一个标签页中打开 {app}，并按此顺序显示这些地点。之后 {app} 便会知道这些地点。",
       "openIn": "在…中打开",
       "page": "其页面",
       "closer": "放大",

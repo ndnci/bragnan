@@ -2956,7 +2956,7 @@
       "drawingAbout": "Affiche à nouveau la carte dessinée par Bragnan, pour laquelle personne à l’extérieur n’est sollicité. Cet appareil s’en souvient.",
       "way": "{by, select, walk {À pied} bike {À vélo} car {En voiture} other {En transports en commun}} : {stops, plural, one {# étape} other {# étapes}}, {km} km à vol d’oiseau",
       "wayIn": "Itinéraire dans {app}",
-      "wayInAbout": "Ouvre {app} dans un autre onglet, avec tous les arrêts dans cet ordre. Il les voit ensuite.",
+      "wayInAbout": "Ouvre {app} dans un autre onglet, avec ces lieux dans cet ordre. {app} les connaît alors.",
       "openIn": "Ouvrir dans…",
       "page": "Sa page",
       "closer": "Zoomer",

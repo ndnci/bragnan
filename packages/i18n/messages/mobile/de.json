@@ -168,7 +168,7 @@
       "drawingAbout": "Zeigt wieder die von Bragnan gezeichnete Karte, für die niemand außerhalb gefragt wird. Dieses Gerät merkt sich das.",
       "way": "{by, select, walk {Zu Fuß} bike {Mit dem Fahrrad} car {Mit dem Auto} other {Mit öffentlichen Verkehrsmitteln}}: {stops, plural, one {# Station} other {# Stationen}}, {km} km Luftlinie",
       "wayIn": "Weg in {app}",
-      "wayInAbout": "Öffnet {app} in einem anderen Tab mit allen Haltestellen in dieser Reihenfolge. Danach sieht es sie.",
+      "wayInAbout": "Öffnet {app} in einem anderen Tab, mit diesen Orten in dieser Reihenfolge. {app} kennt sie dann.",
       "openIn": "Öffnen in…",
       "page": "Zur Seite des Orts",
       "closer": "Hineinzoomen",

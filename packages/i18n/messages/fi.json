@@ -2956,7 +2956,7 @@
       "drawingAbout": "Näyttää jälleen kartan, jonka Bragnan on piirtänyt ja jota varten keneltäkään ulkopuoliselta ei kysytä. Tämä laite muistaa sen.",
       "way": "{by, select, walk {Jalan} bike {Pyörällä} car {Autolla} other {Joukkoliikenteellä}}: {stops, plural, one {# kohde} other {# kohdetta}}, {km} km linnuntietä",
       "wayIn": "Reitti sovelluksessa {app}",
-      "wayInAbout": "Avaa {app} toisessa välilehdessä, jossa kaikki pysähdykset ovat tässä järjestyksessä. Sen jälkeen se näkee ne.",
+      "wayInAbout": "Avaa palvelun {app} toiseen välilehteen, paikat tässä järjestyksessä. {app} saa silloin tietää ne.",
       "openIn": "Avaa…",
       "page": "Sen sivu",
       "closer": "Lähennä",

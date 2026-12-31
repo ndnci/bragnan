@@ -2956,7 +2956,7 @@
       "drawingAbout": "Mostra di nuovo la mappa disegnata da Bragnan, per la quale non viene chiesto nulla a nessuno all'esterno. Questo dispositivo ricorda la scelta.",
       "way": "{by, select, walk {A piedi} bike {In bicicletta} car {In auto} other {Con i mezzi pubblici}}: {stops, plural, one {# tappa} other {# tappe}}, {km} km in linea d'aria",
       "wayIn": "Percorso in {app}",
-      "wayInAbout": "Apre {app} in un'altra scheda, con tutte le fermate in questo ordine. Poi le vede.",
+      "wayInAbout": "Apre {app} in un'altra scheda, con questi luoghi in quest'ordine. Da quel momento {app} li conosce.",
       "openIn": "Apri in…",
       "page": "La sua pagina",
       "closer": "Ingrandisci",

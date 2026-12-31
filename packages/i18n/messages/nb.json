@@ -2956,7 +2956,7 @@
       "drawingAbout": "Viser kartet tegnet av Bragnan igjen, som ingen utenfra blir spurt om. Denne enheten husker det.",
       "way": "{by, select, walk {Til fots} bike {Med sykkel} car {Med bil} other {Med kollektivtransport}}: {stops, plural, one {# stopp} other {# stopp}}, {km} km i rett linje",
       "wayIn": "Veien i {app}",
-      "wayInAbout": "Åpner {app} i en ny fane, med alle stoppene i denne rekkefølgen. Deretter ser den dem.",
+      "wayInAbout": "Åpner {app} i en annen fane, med disse stedene i denne rekkefølgen. {app} kjenner dem deretter.",
       "openIn": "Åpne i…",
       "page": "Siden til stedet",
       "closer": "Zoom inn",

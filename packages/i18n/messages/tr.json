@@ -2956,7 +2956,7 @@
       "drawingAbout": "Bragnan tarafından çizilen haritayı yeniden gösterir; bunun için dışarıdan kimseye sorulmaz. Bu cihaz bunu hatırlar.",
       "way": "{by, select, walk {Yürüyerek} bike {Bisikletle} car {Arabayla} other {Toplu taşımayla}}: {stops, plural, one {# durak} other {# durak}}, kuş uçuşu {km} km",
       "wayIn": "{app} içinde yol tarifi",
-      "wayInAbout": "{app} uygulamasını başka bir sekmede, tüm durakları bu sırayla olacak şekilde açar. Ardından bunları görür.",
+      "wayInAbout": "{app} başka bir sekmede, bu yerlerle ve bu sırayla açılır. {app} bundan sonra bu yerleri bilir.",
       "openIn": "Şurada aç…",
       "page": "Sayfası",
       "closer": "Yakınlaştır",

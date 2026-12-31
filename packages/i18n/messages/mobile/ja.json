@@ -168,7 +168,7 @@
       "drawingAbout": "Bragnanが描いた地図を再び表示します。外部には何も問い合わせません。このデバイスはそれを記憶します。",
       "way": "{by, select, walk {徒歩} bike {自転車} car {車} other {公共交通機関}}：{stops, plural, one {#か所} other {#か所}}、直線距離{km} km",
       "wayIn": "{app}での経路",
-      "wayInAbout": "別のタブで{app}を開き、すべての停留所をこの順序で表示します。その後、それらを確認します。",
+      "wayInAbout": "別のタブで {app} を開き、これらの場所をこの順番で表示します。{app} にはこれらの場所が伝わります。",
       "openIn": "開く…",
       "page": "そのページ",
       "closer": "拡大",
