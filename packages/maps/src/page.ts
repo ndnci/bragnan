@@ -9,10 +9,8 @@ import {
   setWorkerUrl,
 } from "maplibre-gl";
 import "./page.css";
-import { named, STREETS, type News, type Order, type Spot, type Streets } from "./index";
+import { named, PATIENCE_MS, STREETS, type News, type Order, type Spot, type Streets } from "./index";
 
-/** Without its style by then, the map is said to have failed. */
-const PATIENCE_MS = 15_000;
 /** As close as it opens by itself: the streets around, not a door. */
 const CLOSEST = 15;
 

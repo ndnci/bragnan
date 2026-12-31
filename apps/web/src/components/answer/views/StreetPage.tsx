@@ -1,7 +1,7 @@
 "use client";
 
 import { useComputedColorScheme } from "@mantine/core";
-import { newsOf, PAGE, type Order, type Spot } from "@bragnan/maps";
+import { newsOf, PAGE, PATIENCE_MS, type Order, type Spot } from "@bragnan/maps";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { BASE } from "@/lib/history";
@@ -59,6 +59,12 @@ export function StreetPage({
     window.addEventListener("message", listen);
     return () => window.removeEventListener("message", listen);
   }, []);
+  const late = useEffectEvent(onFail);
+  useEffect(() => {
+    if (ready) return;
+    const over = window.setTimeout(late, PATIENCE_MS);
+    return () => window.clearTimeout(over);
+  }, [ready]);
   useEffect(() => {
     if (ready) tell({ show: { points: JSON.parse(spots) as Spot[], way, dark, language, words } });
   }, [ready, spots, way, dark, language, words]);

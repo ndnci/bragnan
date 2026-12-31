@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
+import { memo, useEffect, useEffectEvent, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Linking, Pressable, StyleSheet, useColorScheme, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import Svg, { Circle, G, Path, Polyline, Text as Ink } from "react-native-svg";
@@ -20,7 +20,7 @@ import {
 } from "@bragnan/client/map";
 import type { MapPoint, MapView, Measure } from "@bragnan/client/views";
 import shapes from "@bragnan/client/world.json";
-import { newsOf, PAGE, type Order } from "@bragnan/maps";
+import { newsOf, PAGE, PATIENCE_MS, type Order } from "@bragnan/maps";
 import { unwrap } from "@bragnan/sdk";
 import { secureStore } from "@/secure";
 import { useApi, useApp } from "@/state";
@@ -253,6 +253,12 @@ function Streets({
     },
   } satisfies Order);
   const tell = (order: string) => web.current?.injectJavaScript(`window.bragnanMap(${order});true`);
+  const late = useEffectEvent(onFail);
+  useEffect(() => {
+    if (ready) return;
+    const over = setTimeout(late, PATIENCE_MS);
+    return () => clearTimeout(over);
+  }, [ready]);
   useEffect(() => {
     if (ready) tell(show);
   }, [ready, show]);

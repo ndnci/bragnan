@@ -4,6 +4,11 @@
 export const STREETS = { name: "OpenFreeMap", origin: "https://tiles.openfreemap.org" } as const;
 /** The page, whose address does not change with a version: an app installed long ago finds it. */
 export const PAGE = "/maps/streets.html";
+/**
+ * How long the page has to say that it is ready, and then the map to have its style: after that it has failed. A page
+ * that cannot even start, in a phone whose browser is too old for the map, says nothing by itself.
+ */
+export const PATIENCE_MS = 15_000;
 
 export interface Spot {
   lat: number;
