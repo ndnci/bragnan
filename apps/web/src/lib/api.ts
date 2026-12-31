@@ -7277,10 +7277,19 @@ export function useBenchmarkVoiceModel() {
 }
 
 /** Turns a recording into text with the caller's voice settings (the audio is not kept). */
-export async function transcribeAudio(audio: Blob, language?: string): Promise<string> {
+export async function transcribeAudio(
+  audio: Blob,
+  language?: string,
+  /**
+   * `seconds`: how long it lasts, which a provider's price is counted with. `preview`: it goes on, and its words so
+   * far are only looked at.
+   */
+  { seconds, preview }: { seconds?: number; preview?: boolean } = {},
+): Promise<string> {
+  const query = { language: language ?? null, seconds: seconds ?? null, preview: preview || undefined };
   const res = await unwrap(
     api.POST("/api/v1/voice/transcribe", {
-      params: { query: { language: language ?? null } },
+      params: { query },
       body: audio as unknown as number[],
       bodySerializer: (b: unknown) => b as BodyInit,
       headers: { "content-type": audio.type || "audio/webm" },

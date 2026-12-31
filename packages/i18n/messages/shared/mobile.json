@@ -1172,7 +1172,11 @@
         "finish": "Finish",
         "cancel": "Cancel voice input",
         "elapsed": "Time spent listening",
-        "nothing": "Nothing was heard. Check the microphone and try again."
+        "nothing": "Nothing was heard. Check the microphone and try again.",
+        "waits": "Something you dictated is not written down yet.",
+        "keptDevice": "What you said is kept on this device, even if you close Bragnan.",
+        "leave": "Delete the recording",
+        "leaveWords": "Keep these words only"
       }
     },
     "guidance": {
@@ -1993,8 +1997,25 @@
       "conversationNeeds": "Turn on Read answers aloud first.",
       "provider": "Provider",
       "localHint": "Your voice stays on this server: nothing is sent anywhere else. Speed depends on the server’s hardware.",
-      "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them.",
-      "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
+      "providerHint": "What you say goes to the provider you choose, which bills it.",
+      "providerMissing": "Not available: none of your model providers offers speech. Add one in Models.",
+      "listen": {
+        "title": "When you speak",
+        "instance": "As decided for everyone",
+        "now": {
+          "system": "Now: the browser or phone of each person.",
+          "local": "Now: this server. What you say stays on it.",
+          "provider": "Now: {provider}. You need no key of your own, and what it costs counts in your budgets."
+        }
+      },
+      "speak": {
+        "title": "When Bragnan speaks",
+        "hints": {
+          "system": "Free, nothing to set up. The voices are those of your device.",
+          "local": "This server reads the answers: they are sent nowhere else for that. The voices are the ones installed on it.",
+          "provider": "The answers to read go to the provider you choose, which bills them."
+        }
+      }
     },
     "phoneWant": {
       "where": "Where your phone is, within about a kilometer",
@@ -4719,7 +4740,11 @@
         "finish": "Terminer",
         "cancel": "Annuler la saisie vocale",
         "elapsed": "Durée d’écoute",
-        "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez."
+        "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
+        "waits": "Quelque chose que vous avez dicté n’est pas encore transcrit.",
+        "keptDevice": "Ce que vous avez dit est conservé sur cet appareil, même si vous fermez Bragnan.",
+        "leave": "Supprimer l’enregistrement",
+        "leaveWords": "Conserver uniquement ces mots"
       }
     },
     "guidance": {
@@ -5540,8 +5565,25 @@
       "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute.",
       "provider": "Fournisseur",
       "localHint": "Votre voix reste sur ce serveur : rien n’est envoyé ailleurs. La rapidité dépend du matériel du serveur.",
-      "providerHint": "Vos enregistrements et les réponses à lire partent chez le fournisseur choisi, qui les facture.",
-      "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles."
+      "providerHint": "Ce que vous dites est transmis au fournisseur que vous choisissez, qui vous le facture.",
+      "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles.",
+      "listen": {
+        "title": "Quand vous parlez",
+        "instance": "Comme décidé pour tout le monde",
+        "now": {
+          "system": "Maintenant : le navigateur ou le téléphone de chaque personne.",
+          "local": "Maintenant : ce serveur. Ce que vous dites y reste.",
+          "provider": "Maintenant : {provider}. Vous n’avez besoin d’aucune clé personnelle, et ce que cela coûte compte dans vos budgets."
+        }
+      },
+      "speak": {
+        "title": "Quand Bragnan parle",
+        "hints": {
+          "system": "Gratuit, rien à configurer. Les voix sont celles de votre appareil.",
+          "local": "Ce serveur lit les réponses : elles ne sont envoyées nulle part ailleurs pour cela. Les voix sont celles qui y sont installées.",
+          "provider": "Les réponses à lire sont transmises au fournisseur que vous choisissez, qui vous les facture."
+        }
+      }
     },
     "phoneWant": {
       "where": "Où se trouve votre téléphone, à environ un kilomètre près",
@@ -8266,7 +8308,11 @@
         "finish": "Terminar",
         "cancel": "Cancelar la entrada de voz",
         "elapsed": "Tiempo de escucha",
-        "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo."
+        "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo.",
+        "waits": "Algo que dictaste aún no se ha transcrito.",
+        "keptDevice": "Lo que dijiste se guarda en este dispositivo, incluso si cierras Bragnan.",
+        "leave": "Eliminar la grabación",
+        "leaveWords": "Conservar solo estas palabras"
       }
     },
     "guidance": {
@@ -9087,8 +9133,25 @@
       "conversationNeeds": "Activa primero la lectura de las respuestas en voz alta.",
       "provider": "Proveedor",
       "localHint": "Tu voz se queda en este servidor: no se envía a ningún otro sitio. La velocidad depende del hardware del servidor.",
-      "providerHint": "Tus grabaciones y las respuestas que se leen van al proveedor que elijas, que las cobra.",
-      "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
+      "providerHint": "Lo que dices va al proveedor que elijas, que te lo factura.",
+      "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos.",
+      "listen": {
+        "title": "Cuando hablas",
+        "instance": "Según lo decidido para todos",
+        "now": {
+          "system": "Ahora: el navegador o el teléfono de cada persona.",
+          "local": "Ahora: este servidor. Lo que dices se queda en él.",
+          "provider": "Ahora: {provider}. No necesitas ninguna clave propia y lo que cuesta cuenta en tus presupuestos."
+        }
+      },
+      "speak": {
+        "title": "Cuando Bragnan habla",
+        "hints": {
+          "system": "Gratis, no hay nada que configurar. Las voces son las de tu dispositivo.",
+          "local": "Este servidor lee las respuestas: no se envían a ningún otro sitio para eso. Las voces son las instaladas en él.",
+          "provider": "Las respuestas que se van a leer van al proveedor que elijas, que te las factura."
+        }
+      }
     },
     "phoneWant": {
       "where": "Dónde está tu teléfono, aproximadamente a un kilómetro",
@@ -11813,7 +11876,11 @@
         "finish": "Termina",
         "cancel": "Annulla l’input vocale",
         "elapsed": "Tempo di ascolto",
-        "nothing": "Non si è sentito nulla. Controlla il microfono e riprova."
+        "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
+        "waits": "Qualcosa che hai dettato non è ancora stato trascritto.",
+        "keptDevice": "Ciò che hai detto viene conservato su questo dispositivo, anche se chiudi Bragnan.",
+        "leave": "Elimina la registrazione",
+        "leaveWords": "Mantieni solo queste parole"
       }
     },
     "guidance": {
@@ -12634,8 +12701,25 @@
       "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
       "provider": "Fornitore",
       "localHint": "La tua voce resta su questo server: non viene inviata altrove. La velocità dipende dall’hardware del server.",
-      "providerHint": "Le tue registrazioni e le risposte da leggere vanno al fornitore che scegli, che le fattura.",
-      "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
+      "providerHint": "Ciò che dici va al fornitore che scegli, che te lo fattura.",
+      "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli.",
+      "listen": {
+        "title": "Quando parli",
+        "instance": "Come deciso per tutti",
+        "now": {
+          "system": "Ora: il browser o il telefono di ciascuna persona.",
+          "local": "Ora: questo server. Ciò che dici resta su di esso.",
+          "provider": "Ora: {provider}. Non ti serve una chiave propria e ciò che costa conta nei tuoi budget."
+        }
+      },
+      "speak": {
+        "title": "Quando Bragnan parla",
+        "hints": {
+          "system": "Gratuito, nessuna configurazione. Le voci sono quelle del tuo dispositivo.",
+          "local": "Questo server legge le risposte: non vengono inviate altrove per questo. Le voci sono quelle installate su di esso.",
+          "provider": "Le risposte da leggere vanno al fornitore che scegli, che te le fattura."
+        }
+      }
     },
     "phoneWant": {
       "where": "Dov'è il tuo telefono, entro circa un chilometro",
@@ -15360,7 +15444,11 @@
         "finish": "Fertig",
         "cancel": "Spracheingabe abbrechen",
         "elapsed": "Dauer des Zuhörens",
-        "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal."
+        "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal.",
+        "waits": "Etwas, das du diktiert hast, ist noch nicht aufgeschrieben.",
+        "keptDevice": "Was du gesagt hast, wird auf diesem Gerät gespeichert, auch wenn du Bragnan schließt.",
+        "leave": "Aufnahme löschen",
+        "leaveWords": "Nur diese Wörter behalten"
       }
     },
     "guidance": {
@@ -16181,8 +16269,25 @@
       "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein.",
       "provider": "Anbieter",
       "localHint": "Deine Stimme bleibt auf diesem Server: Nichts wird anderswohin gesendet. Die Geschwindigkeit hängt von der Hardware des Servers ab.",
-      "providerHint": "Deine Aufnahmen und die vorzulesenden Antworten gehen an den gewählten Anbieter, der sie abrechnet.",
-      "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
+      "providerHint": "Was du sagst, geht an den von dir gewählten Anbieter, der es in Rechnung stellt.",
+      "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu.",
+      "listen": {
+        "title": "Wenn du sprichst",
+        "instance": "Wie für alle festgelegt",
+        "now": {
+          "system": "Jetzt: der Browser oder das Telefon jeder Person.",
+          "local": "Jetzt: dieser Server. Was du sagst, bleibt auf ihm.",
+          "provider": "Jetzt: {provider}. Du brauchst keinen eigenen Schlüssel, und was es kostet, zählt in deinen Budgets."
+        }
+      },
+      "speak": {
+        "title": "Wenn Bragnan spricht",
+        "hints": {
+          "system": "Kostenlos, keine Einrichtung erforderlich. Die Stimmen sind die deines Geräts.",
+          "local": "Dieser Server liest die Antworten vor: Sie werden dafür nirgendwo anders hingeschickt. Die Stimmen sind die auf ihm installierten.",
+          "provider": "Die vorzulesenden Antworten gehen an den von dir gewählten Anbieter, der sie in Rechnung stellt."
+        }
+      }
     },
     "phoneWant": {
       "where": "Wo sich dein Telefon befindet, auf etwa einen Kilometer genau",
@@ -18907,7 +19012,11 @@
         "finish": "Voltooien",
         "cancel": "Spraakinvoer annuleren",
         "elapsed": "Luistertijd",
-        "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw."
+        "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw.",
+        "waits": "Iets wat je hebt gedicteerd, is nog niet opgeschreven.",
+        "keptDevice": "Wat je hebt gezegd, blijft op dit apparaat staan, ook als je Bragnan sluit.",
+        "leave": "Opname verwijderen",
+        "leaveWords": "Alleen deze woorden behouden"
       }
     },
     "guidance": {
@@ -19728,8 +19837,25 @@
       "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
       "provider": "Provider",
       "localHint": "Je stem blijft op deze server: er wordt niets elders naartoe gestuurd. Snelheid hangt af van de hardware van de server.",
-      "providerHint": "Je opnames en de voor te lezen antwoorden gaan naar de door jou gekozen provider, die deze factureert.",
-      "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen."
+      "providerHint": "Wat je zegt, gaat naar de provider die je kiest, en die brengt het in rekening.",
+      "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen.",
+      "listen": {
+        "title": "Wanneer je spreekt",
+        "instance": "Zoals voor iedereen is besloten",
+        "now": {
+          "system": "Nu: de browser of telefoon van elke persoon.",
+          "local": "Nu: deze server. Wat je zegt blijft erop.",
+          "provider": "Nu: {provider}. Je hebt geen eigen sleutel nodig, en wat het kost telt mee in je budgetten."
+        }
+      },
+      "speak": {
+        "title": "Wanneer Bragnan spreekt",
+        "hints": {
+          "system": "Gratis, niets in te stellen. De stemmen zijn die van je apparaat.",
+          "local": "Deze server leest de antwoorden voor: ze worden daarvoor nergens anders naartoe gestuurd. De stemmen zijn de stemmen die erop zijn geïnstalleerd.",
+          "provider": "De voor te lezen antwoorden gaan naar de provider die je kiest, en die brengt ze in rekening."
+        }
+      }
     },
     "phoneWant": {
       "where": "Waar je telefoon is, binnen ongeveer een kilometer",
@@ -22454,7 +22580,11 @@
         "finish": "Concluir",
         "cancel": "Cancelar entrada de voz",
         "elapsed": "Tempo gasto a ouvir",
-        "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente."
+        "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente.",
+        "waits": "Algo que ditou ainda não foi escrito.",
+        "keptDevice": "O que disse fica guardado neste dispositivo, mesmo que feche o Bragnan.",
+        "leave": "Eliminar a gravação",
+        "leaveWords": "Manter apenas estas palavras"
       }
     },
     "guidance": {
@@ -23275,8 +23405,25 @@
       "conversationNeeds": "Ative 'Ler respostas em voz alta' primeiro.",
       "provider": "Fornecedor",
       "localHint": "A sua voz permanece neste servidor: nada é enviado para outro lugar. A velocidade depende do hardware do servidor.",
-      "providerHint": "As suas gravações e as respostas para leitura vão para o fornecedor que escolher, que as cobra.",
-      "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos."
+      "providerHint": "O que disser vai para o fornecedor que escolher, que cobra por isso.",
+      "providerMissing": "Indisponível: nenhum dos seus fornecedores de modelo oferece fala. Adicione um em Modelos.",
+      "listen": {
+        "title": "Quando fala",
+        "instance": "Conforme decidido para todos",
+        "now": {
+          "system": "Agora: o navegador ou o telefone de cada pessoa.",
+          "local": "Agora: este servidor. O que diz fica nele.",
+          "provider": "Agora: {provider}. Não precisa de chave própria, e o que custa conta nos seus orçamentos."
+        }
+      },
+      "speak": {
+        "title": "Quando o Bragnan fala",
+        "hints": {
+          "system": "Grátis, nada para configurar. As vozes são as do seu dispositivo.",
+          "local": "Este servidor lê as respostas: elas não são enviadas para nenhum outro lugar para isso. As vozes são as instaladas nele.",
+          "provider": "As respostas a ler vão para o fornecedor que escolher, que cobra por elas."
+        }
+      }
     },
     "phoneWant": {
       "where": "Onde o seu telefone está, dentro de cerca de um quilómetro",
@@ -26001,7 +26148,11 @@
         "finish": "Avsluta",
         "cancel": "Avbryt röstinmatning",
         "elapsed": "Tid som spenderats på att lyssna",
-        "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen."
+        "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen.",
+        "waits": "Något som du dikterade har inte skrivits ned ännu.",
+        "keptDevice": "Det du sa sparas på den här enheten, även om du stänger Bragnan.",
+        "leave": "Radera inspelningen",
+        "leaveWords": "Behåll bara dessa ord"
       }
     },
     "guidance": {
@@ -26822,8 +26973,25 @@
       "conversationNeeds": "Slå på Läs svar högt först.",
       "provider": "Leverantör",
       "localHint": "Din röst stannar på denna server: inget skickas någon annanstans. Hastigheten beror på serverns hårdvara.",
-      "providerHint": "Dina inspelningar och svaren som ska läsas upp går till den leverantör du väljer, som fakturerar dem.",
-      "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
+      "providerHint": "Det du säger skickas till den leverantör du väljer, som fakturerar dig för det.",
+      "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller.",
+      "listen": {
+        "title": "När du talar",
+        "instance": "Som bestämt för alla",
+        "now": {
+          "system": "Nu: varje persons webbläsare eller telefon.",
+          "local": "Nu: den här servern. Det du säger stannar på den.",
+          "provider": "Nu: {provider}. Du behöver ingen egen nyckel, och det den kostar räknas in i dina budgetar."
+        }
+      },
+      "speak": {
+        "title": "När Bragnan talar",
+        "hints": {
+          "system": "Gratis, inget att ställa in. Rösterna är enhetens egna.",
+          "local": "Den här servern läser upp svaren: de skickas inte någon annanstans för det. Rösterna är de som är installerade på den.",
+          "provider": "Svaren som ska läsas upp skickas till den leverantör du väljer, som fakturerar dig för dem."
+        }
+      }
     },
     "phoneWant": {
       "where": "Var din telefon är, inom ungefär en kilometer",
@@ -29548,7 +29716,11 @@
         "finish": "Afslut",
         "cancel": "Annuller taleinput",
         "elapsed": "Tid brugt på at lytte",
-        "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen."
+        "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen.",
+        "waits": "Noget, du har dikteret, er ikke skrevet ned endnu.",
+        "keptDevice": "Det, du har sagt, gemmes på denne enhed, selvom du lukker Bragnan.",
+        "leave": "Slet optagelsen",
+        "leaveWords": "Behold kun disse ord"
       }
     },
     "guidance": {
@@ -30369,8 +30541,25 @@
       "conversationNeeds": "Slå Læs svar højt til først.",
       "provider": "Udbyder",
       "localHint": "Din stemme forbliver på denne server: intet sendes andre steder hen. Hastighed afhænger af serverens hardware.",
-      "providerHint": "Dine optagelser og de svar, der skal læses op, sendes til den udbyder, du vælger, som fakturerer dem.",
-      "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
+      "providerHint": "Det, du siger, sendes til den udbyder, du vælger, og som fakturerer det.",
+      "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller.",
+      "listen": {
+        "title": "Når du taler",
+        "instance": "Som besluttet for alle",
+        "now": {
+          "system": "Nu: hver persons browser eller telefon.",
+          "local": "Nu: denne server. Det, du siger, bliver på den.",
+          "provider": "Nu: {provider}. Du behøver ingen egen nøgle, og det, det koster, tæller med i dine budgetter."
+        }
+      },
+      "speak": {
+        "title": "Når Bragnan taler",
+        "hints": {
+          "system": "Gratis, intet at opsætte. Stemmerne er dem på din enhed.",
+          "local": "Denne server læser svarene op: de sendes ikke andre steder hen til det formål. Stemmerne er dem, der er installeret på den.",
+          "provider": "De svar, der skal læses op, sendes til den udbyder, du vælger, og som fakturerer dem."
+        }
+      }
     },
     "phoneWant": {
       "where": "Hvor din telefon er, inden for cirka en kilometer",
@@ -33095,7 +33284,11 @@
         "finish": "Fullfør",
         "cancel": "Avbryt taleinntasting",
         "elapsed": "Tid brukt på lytting",
-        "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen."
+        "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen.",
+        "waits": "Noe du har diktert er ikke skrevet ned ennå.",
+        "keptDevice": "Det du sa blir lagret på denne enheten, selv om du lukker Bragnan.",
+        "leave": "Slett opptaket",
+        "leaveWords": "Behold bare disse ordene"
       }
     },
     "guidance": {
@@ -33916,8 +34109,25 @@
       "conversationNeeds": "Slå på Les svar høyt først.",
       "provider": "Leverandør",
       "localHint": "Stemmen din forblir på denne serveren: ingenting sendes noe annet sted. Hastigheten avhenger av serverens maskinvare.",
-      "providerHint": "Opptakene dine og svarene som skal leses sendes til leverandøren du velger, som fakturerer dem.",
-      "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
+      "providerHint": "Det du sier, går til leverandøren du velger, som fakturerer det.",
+      "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller.",
+      "listen": {
+        "title": "Når du snakker",
+        "instance": "Som bestemt for alle",
+        "now": {
+          "system": "Nå: nettleseren eller telefonen til hver person.",
+          "local": "Nå: denne serveren. Det du sier blir værende på den.",
+          "provider": "Nå: {provider}. Du trenger ingen egen nøkkel, og det det koster, teller med i budsjettene dine."
+        }
+      },
+      "speak": {
+        "title": "Når Bragnan snakker",
+        "hints": {
+          "system": "Gratis, ingenting å sette opp. Stemmene er enhetens egne.",
+          "local": "Denne serveren leser opp svarene: de sendes ingen andre steder for det. Stemmene er de som er installert på den.",
+          "provider": "Svarene som skal leses opp, går til leverandøren du velger, som fakturerer dem."
+        }
+      }
     },
     "phoneWant": {
       "where": "Hvor telefonen din er, innenfor omtrent en kilometer",
@@ -36642,7 +36852,11 @@
         "finish": "Valmis",
         "cancel": "Peruuta äänisyöte",
         "elapsed": "Kuunteluaika",
-        "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen."
+        "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen.",
+        "waits": "Jotain saneltua ei ole vielä kirjoitettu muistiin.",
+        "keptDevice": "Se, mitä sanoit, säilytetään tällä laitteella, vaikka sulkisit Bragnanin.",
+        "leave": "Poista tallenne",
+        "leaveWords": "Säilytä vain nämä sanat"
       }
     },
     "guidance": {
@@ -37463,8 +37677,25 @@
       "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
       "provider": "Palveluntarjoaja",
       "localHint": "Äänesi pysyy tällä palvelimella: mitään ei lähetetä muualle. Nopeus riippuu palvelimen laitteistosta.",
-      "providerHint": "Tallenteesi ja luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä.",
-      "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
+      "providerHint": "Se, mitä sanot, menee valitsemallesi palveluntarjoajalle, joka laskuttaa siitä.",
+      "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit.",
+      "listen": {
+        "title": "Kun puhut",
+        "instance": "Kuten kaikille on päätetty",
+        "now": {
+          "system": "Nyt: jokaisen ihmisen selain tai puhelin.",
+          "local": "Nyt: tämä palvelin. Se, mitä sanot, pysyy sillä.",
+          "provider": "Nyt: {provider}. Et tarvitse omaa avainta, ja sen hinta lasketaan budjetteihisi."
+        }
+      },
+      "speak": {
+        "title": "Kun Bragnan puhuu",
+        "hints": {
+          "system": "Ilmainen, ei mitään säätämistä. Äänet ovat laitteesi omia.",
+          "local": "Tämä palvelin lukee vastaukset: niitä ei lähetetä muualle tätä tarkoitusta varten. Äänet ovat palvelimelle asennetut.",
+          "provider": "Luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä."
+        }
+      }
     },
     "phoneWant": {
       "where": "Missä puhelimesi on, noin kilometrin tarkkuudella",
@@ -40189,7 +40420,11 @@
         "finish": "完成",
         "cancel": "取消语音输入",
         "elapsed": "已聆听时间",
-        "nothing": "未听到任何内容。请检查麦克风并重试。"
+        "nothing": "未听到任何内容。请检查麦克风并重试。",
+        "waits": "您口述的某项内容尚未记录下来。",
+        "keptDevice": "您所说的内容会保留在此设备上，即使您关闭 Bragnan。",
+        "leave": "删除录音",
+        "leaveWords": "仅保留这些文字"
       }
     },
     "guidance": {
@@ -41010,8 +41245,25 @@
       "conversationNeeds": "请先开启朗读回答。",
       "provider": "提供商",
       "localHint": "您的语音保留在此服务器上：不会发送到其他地方。速度取决于服务器的硬件。",
-      "providerHint": "您的录音和要朗读的答案会发送到您选择的提供商，该提供商会对此收费。",
-      "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。"
+      "providerHint": "您所说的内容会发送给您选择的服务提供商，并由其计费。",
+      "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。",
+      "listen": {
+        "title": "当您说话时",
+        "instance": "按为所有人设定的方式",
+        "now": {
+          "system": "现在：每个人的浏览器或手机。",
+          "local": "现在：此服务器。您说的话会保留在此服务器上。",
+          "provider": "现在：{provider}。您无需自己的密钥，其费用会计入您的预算。"
+        }
+      },
+      "speak": {
+        "title": "当 Bragnan 说话时",
+        "hints": {
+          "system": "免费，无需设置。使用的是您设备自带的语音。",
+          "local": "此服务器会朗读回答：回答不会为此发送到其他任何地方。使用的是该服务器上安装的语音。",
+          "provider": "要朗读的回答会发送给您选择的服务提供商，并由其计费。"
+        }
+      }
     },
     "phoneWant": {
       "where": "您手机的大致位置（约一公里范围内）",
@@ -43736,7 +43988,11 @@
         "finish": "完了",
         "cancel": "音声入力をキャンセル",
         "elapsed": "録音時間",
-        "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。"
+        "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。",
+        "waits": "音声入力した内容がまだ書き起こされていません。",
+        "keptDevice": "発言内容は、Bragnanを閉じてもこのデバイスに保存されます。",
+        "leave": "録音を削除",
+        "leaveWords": "この言葉だけを残す"
       }
     },
     "guidance": {
@@ -44557,8 +44813,25 @@
       "conversationNeeds": "最初に「回答を読み上げる」をオンにしてください。",
       "provider": "プロバイダー",
       "localHint": "あなたの音声はこのサーバーに留まり、他の場所には送信されません。速度はサーバーのハードウェアに依存します。",
-      "providerHint": "あなたの録音と読み上げられる回答は、選択したプロバイダーに送信され、そのプロバイダーが課金します。",
-      "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。"
+      "providerHint": "発言内容は選択したプロバイダーに送信され、そのプロバイダーから課金されます。",
+      "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。",
+      "listen": {
+        "title": "話すとき",
+        "instance": "全員向けの設定どおり",
+        "now": {
+          "system": "現在：各自のブラウザまたは電話。",
+          "local": "現在：このサーバー。話した内容はサーバー内に留まります。",
+          "provider": "現在：{provider}。独自のキーは不要で、その費用は予算に計上されます。"
+        }
+      },
+      "speak": {
+        "title": "Bragnanが話すとき",
+        "hints": {
+          "system": "無料で設定不要です。音声はお使いのデバイスのものです。",
+          "local": "このサーバーが回答を読み上げます。そのために他の場所へ送信されることはありません。音声はサーバーにインストールされているものです。",
+          "provider": "読み上げる回答は選択したプロバイダーに送信され、そのプロバイダーから課金されます。"
+        }
+      }
     },
     "phoneWant": {
       "where": "あなたの電話の位置（約1キロメートル以内）",
@@ -47283,7 +47556,11 @@
         "finish": "완료",
         "cancel": "음성 입력 취소",
         "elapsed": "듣는 데 소요된 시간",
-        "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요."
+        "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요.",
+        "waits": "말씀하신 내용 중 아직 기록되지 않은 것이 있습니다.",
+        "keptDevice": "말씀하신 내용은 Bragnan을 닫아도 이 기기에 보관됩니다.",
+        "leave": "녹음 삭제",
+        "leaveWords": "이 단어들만 남기기"
       }
     },
     "guidance": {
@@ -48104,8 +48381,25 @@
       "conversationNeeds": "먼저 '답변을 소리내어 읽기'를 켜세요.",
       "provider": "제공업체",
       "localHint": "음성 데이터는 이 서버에만 저장되며 외부로 전송되지 않습니다. 속도는 서버 하드웨어에 따라 다릅니다.",
-      "providerHint": "녹음 내용과 읽어 줄 답변은 선택한 제공업체로 전송되며, 해당 제공업체에서 요금을 청구합니다.",
-      "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요."
+      "providerHint": "말씀하신 내용은 선택하신 제공업체로 전송되며, 해당 제공업체에서 요금이 청구됩니다.",
+      "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요.",
+      "listen": {
+        "title": "말할 때",
+        "instance": "모두에게 정해진 대로",
+        "now": {
+          "system": "현재: 각자의 브라우저 또는 휴대폰.",
+          "local": "현재: 이 서버. 말한 내용이 서버에 남습니다.",
+          "provider": "현재: {provider}. 별도의 키가 필요 없으며, 비용은 예산에 반영됩니다."
+        }
+      },
+      "speak": {
+        "title": "Bragnan이 말할 때",
+        "hints": {
+          "system": "무료이며 설정할 것이 없습니다. 기기에 내장된 음성을 사용합니다.",
+          "local": "이 서버가 답변을 읽어 줍니다. 이를 위해 다른 곳으로 전송되지 않습니다. 음성은 서버에 설치된 것을 사용합니다.",
+          "provider": "읽어 줄 답변은 선택하신 제공업체로 전송되며, 해당 제공업체에서 요금이 청구됩니다."
+        }
+      }
     },
     "phoneWant": {
       "where": "휴대폰 위치(약 1km 이내)",
@@ -50830,7 +51124,11 @@
         "finish": "إنهاء",
         "cancel": "إلغاء الإدخال الصوتي",
         "elapsed": "الوقت المستغرق في الاستماع",
-        "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى."
+        "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى.",
+        "waits": "هناك شيء أمللته لم يُكتب بعد.",
+        "keptDevice": "ما قلته محفوظ على هذا الجهاز، حتى لو أغلقت Bragnan.",
+        "leave": "حذف التسجيل",
+        "leaveWords": "الاحتفاظ بهذه الكلمات فقط"
       }
     },
     "guidance": {
@@ -51651,8 +51949,25 @@
       "conversationNeeds": "قم بتشغيل قراءة الإجابات بصوت عالٍ أولاً.",
       "provider": "المزود",
       "localHint": "يبقى صوتك على هذا الخادم: لا يتم إرسال أي شيء إلى أي مكان آخر. تعتمد السرعة على أجهزة الخادم.",
-      "providerHint": "تذهب تسجيلاتك والإجابات المقروءة إلى المزود الذي تختاره، والذي يقوم بفوترتها.",
-      "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج."
+      "providerHint": "ما تقوله يُرسل إلى المزوّد الذي تختاره، وهو من يتولى فوترته.",
+      "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج.",
+      "listen": {
+        "title": "عندما تتحدث",
+        "instance": "كما تقرر للجميع",
+        "now": {
+          "system": "الآن: متصفح أو هاتف كل شخص.",
+          "local": "الآن: هذا الخادم. ما تقوله يبقى عليه.",
+          "provider": "الآن: {provider}. لا تحتاج إلى مفتاح خاص بك، وما يكلفه يُحتسب في ميزانياتك."
+        }
+      },
+      "speak": {
+        "title": "عندما يتحدث Bragnan",
+        "hints": {
+          "system": "مجاني، ولا يتطلب أي إعداد. الأصوات هي أصوات جهازك.",
+          "local": "هذا الخادم هو من يقرأ الإجابات: ولا تُرسل إلى أي مكان آخر لهذا الغرض. الأصوات هي المثبتة عليه.",
+          "provider": "الإجابات المطلوب قراءتها تُرسل إلى المزوّد الذي تختاره، وهو من يتولى فوترتها."
+        }
+      }
     },
     "phoneWant": {
       "where": "مكان هاتفك، ضمن حوالي كيلومتر",
@@ -54377,7 +54692,11 @@
         "finish": "समाप्त करें",
         "cancel": "ध्वनि इनपुट रद्द करें",
         "elapsed": "सुनने में बिताया गया समय",
-        "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।"
+        "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।",
+        "waits": "आपने जो डिक्टेट किया है वह अभी लिखा नहीं गया है।",
+        "keptDevice": "आपने जो कहा वह इस डिवाइस पर सुरक्षित रहता है, भले ही आप Bragnan बंद कर दें।",
+        "leave": "रिकॉर्डिंग हटाएँ",
+        "leaveWords": "केवल ये शब्द रखें"
       }
     },
     "guidance": {
@@ -55198,8 +55517,25 @@
       "conversationNeeds": "पहले उत्तर जोर से पढ़ें चालू करें।",
       "provider": "प्रदाता",
       "localHint": "आपकी आवाज़ इस सर्वर पर रहती है: कहीं और नहीं भेजी जाती। गति सर्वर के हार्डवेयर पर निर्भर करती है।",
-      "providerHint": "आपकी रिकॉर्डिंग और पढ़ने के उत्तर आपके द्वारा चुने गए प्रदाता के पास जाते हैं, जो उन्हें बिल करता है।",
-      "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।"
+      "providerHint": "आप जो कहते हैं वह आपके चुने हुए प्रदाता के पास जाता है, जो उसका बिल बनाता है।",
+      "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।",
+      "listen": {
+        "title": "जब आप बोलते हैं",
+        "instance": "सभी के लिए तय के अनुसार",
+        "now": {
+          "system": "अभी: हर व्यक्ति का ब्राउज़र या फ़ोन।",
+          "local": "अभी: यह सर्वर। आप जो कहते हैं वह इसी पर रहता है।",
+          "provider": "अभी: {provider}। आपको अपनी कोई कुंजी नहीं चाहिए, और इसकी लागत आपके बजट में गिनी जाती है।"
+        }
+      },
+      "speak": {
+        "title": "जब Bragnan बोलता है",
+        "hints": {
+          "system": "मुफ़्त, कुछ सेट करने की ज़रूरत नहीं। आवाज़ें आपके डिवाइस की होती हैं।",
+          "local": "यह सर्वर जवाब पढ़ता है: इसके लिए वे कहीं और नहीं भेजे जाते। आवाज़ें इसी पर इंस्टॉल की गई होती हैं।",
+          "provider": "पढ़े जाने वाले जवाब आपके चुने हुए प्रदाता के पास जाते हैं, जो उनका बिल बनाता है।"
+        }
+      }
     },
     "phoneWant": {
       "where": "आपका फ़ोन कहाँ है, लगभग एक किलोमीटर के भीतर",
@@ -57924,7 +58260,11 @@
         "finish": "Bitir",
         "cancel": "Səs girişini ləğv et",
         "elapsed": "Dinləməyə sərf olunan vaxt",
-        "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin."
+        "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin.",
+        "waits": "Diktə etdiyiniz nəsə hələ yazılmayıb.",
+        "keptDevice": "Dedikləriniz Bragnanı bağlasanız belə, bu cihazda saxlanılır.",
+        "leave": "Yazını sil",
+        "leaveWords": "Yalnız bu sözləri saxla"
       }
     },
     "guidance": {
@@ -58745,8 +59085,25 @@
       "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
       "provider": "Təminatçı",
       "localHint": "Səsiniz bu serverdə qalır: başqa heç yerə göndərilmir. Sürət serverin aparatından asılıdır.",
-      "providerHint": "Yazılarınız və oxunacaq cavablar seçdiyiniz təminatçıya gedir, o da onları hesablayır.",
-      "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
+      "providerHint": "Dedikləriniz seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır.",
+      "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin.",
+      "listen": {
+        "title": "Danışdığınız zaman",
+        "instance": "Hamı üçün qərara alındığı kimi",
+        "now": {
+          "system": "İndi: hər kəsin brauzeri və ya telefonu.",
+          "local": "İndi: bu server. Dedikləriniz onun üzərində qalır.",
+          "provider": "İndi: {provider}. Öz açarınıza ehtiyac yoxdur və onun xərci büdcələrinizdə hesablanır."
+        }
+      },
+      "speak": {
+        "title": "Bragnan danışdığı zaman",
+        "hints": {
+          "system": "Pulsuzdur, heç nə qurmaq lazım deyil. Səslər cihazınızın səsləridir.",
+          "local": "Bu server cavabları oxuyur: bunun üçün başqa yerə göndərilmir. Səslər serverdə quraşdırılmış olanlardır.",
+          "provider": "Oxunacaq cavablar seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır."
+        }
+      }
     },
     "phoneWant": {
       "where": "Telefonunuzun təxminən bir kilometr daxilində olduğu yer",
@@ -60549,7 +60906,7 @@
         "noDoubtAbout": "Bragnan-ը դեռ հարցնում է նախքան գաղտնիքը դուրս գալը կամ այն բանից հետո, երբ տեքստ է ստեղծվել այն ուղղորդելու համար։",
         "alwaysAbout": "Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
         "whatever": "Ամեն ինչ՝ անկախ գործողությունից",
-        "whateverAbout": "Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գաղտնիքն օգտագործելը, ինչ-որ բան ընդմիշտ ջնջելը կամ ձեր համակարգչում գործողություններ կատարելը, ինչպես նաև այն քիչ գործողությունների դեպքում, որոնց համար միշտ հարցնում է։ Ադմինիստրատորը կարող է ամեն ինչ մշտապես թույլատրել «Կառավարում» բաժնի «Ինքնավարություն» էջում։",
+        "whateverAbout": "Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գաղտնիքն օգտագործելը, ինչ-որ բան ընդմիշտ ջնջելը կամ ձեր համակարգչում գործողություններ կատարելը, ինչպես նաև այն քիչ գործողությունների դեպքում, որոնց համար միշտ հարցնում է։ Ադմինիստրատորը կարող է ամեն ինչ մշտապես թույլատրել «Ադմինիստրացիա» բաժնի «Ինքնավարություն» էջում։",
         "everything": "Ամեն ինչ {service}-ով",
         "everythingAbout": "{service}-ի յուրաքանչյուր գործողություն, նույնիսկ այն, որը չի կարող հետարկվել։",
         "everythingAlways": "{service}-ի յուրաքանչյուր գործողություն, բացի նրանցից, որոնք, ըստ դրա, ոչնչացնում են ինչ-որ բան։ Կարող եք հետ վերցնել Իմ Bragnan-ում, Թույլտվություններ բաժնում։",
@@ -61471,7 +61828,11 @@
         "finish": "Ավարտել",
         "cancel": "Չեղարկել ձայնային մուտքագրումը",
         "elapsed": "Լսելու վրա ծախսված ժամանակ",
-        "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։"
+        "nothing": "Ոչինչ չի լսվել։ Ստուգեք խոսափողը և փորձեք կրկին։",
+        "waits": "Ձեր թելադրածից ինչ-որ բան դեռ գրված չէ։",
+        "keptDevice": "Ձեր ասածը պահվում է այս սարքում, նույնիսկ եթե փակեք Bragnan-ը։",
+        "leave": "Ջնջել ձայնագրությունը",
+        "leaveWords": "Պահել միայն այս բառերը"
       }
     },
     "guidance": {
@@ -61580,7 +61941,7 @@
       "sent": "Խնդրված է՝ {name}։ Ձեզ կտեղեկացնեն պատասխանի մասին։",
       "sentOff": "Խնդրվել է անջատել՝ {name}։ Ձեզ կտեղեկացնեն պատասխանի մասին։",
       "turnOn": "Միացնել",
-      "turnOnInfo": "Բացում է Կառավարումը, որտեղ դուք միացնում եք այն բոլորի համար։",
+      "turnOnInfo": "Բացում է Ադմինիստրացիան, որտեղ դուք միացնում եք այն բոլորի համար։",
       "tab": "Հնարավորություններ",
       "search": "Որոնել հատկություն",
       "none": "Ոչ մի հատկություն չի համապատասխանում։",
@@ -62292,8 +62653,25 @@
       "conversationNeeds": "Նախ միացրեք «Կարդալ պատասխանները բարձրաձայն» տարբերակը։",
       "provider": "Մատակարար",
       "localHint": "Ձեր ձայնը մնում է այս սերվերում. ոչինչ չի ուղարկվում այլ տեղ։ Արագությունը կախված է սերվերի ապարատային ապահովումից։",
-      "providerHint": "Ձեր ձայնագրությունները և կարդալու պատասխանները գնում են ձեր ընտրած մատակարարին, որը դրանք հաշվարկում է։",
-      "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում։ Ավելացրեք մեկը Մոդելներ բաժնում։"
+      "providerHint": "Այն, ինչ դուք ասում եք, ուղարկվում է ձեր ընտրած մատակարարին, որը դրա համար հաշիվ է ներկայացնում։",
+      "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում։ Ավելացրեք մեկը Մոդելներ բաժնում։",
+      "listen": {
+        "title": "Երբ դուք խոսում եք",
+        "instance": "Ինչպես որոշված է բոլորի համար",
+        "now": {
+          "system": "Հիմա՝ յուրաքանչյուր մարդու զննարկիչը կամ հեռախոսը։",
+          "local": "Հիմա՝ այս սերվերը։ Ասածը մնում է դրա վրա։",
+          "provider": "Հիմա՝ {provider}։ Ձեզ սեփական բանալի պետք չէ, և դրա արժեքը հաշվվում է ձեր բյուջեներում։"
+        }
+      },
+      "speak": {
+        "title": "Երբ Bragnan-ը խոսում է",
+        "hints": {
+          "system": "Անվճար է, ոչինչ կարգավորելու կարիք չկա։ Ձայները ձեր սարքի ձայներն են։",
+          "local": "Այս սերվերը կարդում է պատասխանները։ Դրանք այդ նպատակով այլ տեղ չեն ուղարկվում։ Ձայները դրա վրա տեղադրվածներն են։",
+          "provider": "Կարդացվելիք պատասխանները ուղարկվում են ձեր ընտրած մատակարարին, որը դրանց համար հաշիվ է ներկայացնում։"
+        }
+      }
     },
     "phoneWant": {
       "where": "Որտեղ է ձեր հեռախոսը, մոտավորապես մեկ կիլոմետրի սահմաններում",
@@ -65018,7 +65396,11 @@
         "finish": "დასრულება",
         "cancel": "ხმოვანი შეყვანის გაუქმება",
         "elapsed": "მოსმენაზე დახარჯული დრო",
-        "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა."
+        "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა.",
+        "waits": "თქვენ მიერ ნაკარნახევი რაღაც ჯერ არ არის ჩაწერილი.",
+        "keptDevice": "რაც თქვით, ამ მოწყობილობაზეა შენახული, Bragnan-ის დახურვის შემთხვევაშიც კი.",
+        "leave": "ჩანაწერის წაშლა",
+        "leaveWords": "მხოლოდ ამ სიტყვების დატოვება"
       }
     },
     "guidance": {
@@ -65839,8 +66221,25 @@
       "conversationNeeds": "ჯერ ჩართეთ პასუხების ხმამაღლა წაკითხვა.",
       "provider": "პროვაიდერი",
       "localHint": "თქვენი ხმა რჩება ამ სერვერზე: არაფერი იგზავნება სხვაგან. სიჩქარე დამოკიდებულია სერვერის აპარატურაზე.",
-      "providerHint": "თქვენი ჩანაწერები და წასაკითხი პასუხები მიდიან თქვენს მიერ არჩეულ პროვაიდერთან, რომელიც მათ ბილინგს უწევს.",
-      "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში."
+      "providerHint": "რასაც ამბობთ, გადაეცემა თქვენ მიერ არჩეულ პროვაიდერს, რომელიც ამისთვის დაგირიცხავთ.",
+      "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში.",
+      "listen": {
+        "title": "როცა თქვენ ლაპარაკობთ",
+        "instance": "როგორც ყველასთვის გადაწყდა",
+        "now": {
+          "system": "ახლა: თითოეული ადამიანის ბრაუზერი ან ტელეფონი.",
+          "local": "ახლა: ეს სერვერი. რასაც ამბობთ, მასზე რჩება.",
+          "provider": "ახლა: {provider}. საკუთარი გასაღები არ გჭირდებათ და მისი ღირებულება თქვენს ბიუჯეტებში ითვლება."
+        }
+      },
+      "speak": {
+        "title": "როცა Bragnan ლაპარაკობს",
+        "hints": {
+          "system": "უფასოა, არაფრის მოწყობა არ სჭირდება. ხმები თქვენი მოწყობილობის ხმებია.",
+          "local": "ეს სერვერი კითხულობს პასუხებს: ამისთვის ისინი სხვაგან არ იგზავნება. ხმები მასზე დაყენებულია.",
+          "provider": "წასაკითხი პასუხები გადაეცემა თქვენ მიერ არჩეულ პროვაიდერს, რომელიც ამისთვის დაგირიცხავთ."
+        }
+      }
     },
     "phoneWant": {
       "where": "სად არის თქვენი ტელეფონი, დაახლოებით ერთი კილომეტრის ფარგლებში",
@@ -68565,7 +68964,11 @@
         "finish": "Bitir",
         "cancel": "Sesli girişi iptal et",
         "elapsed": "Dinleme süresi",
-        "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin."
+        "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin.",
+        "waits": "Dikte ettiğiniz bir şey henüz yazıya dökülmedi.",
+        "keptDevice": "Söyledikleriniz, Bragnan'ı kapatsanız bile bu cihazda saklanır.",
+        "leave": "Kaydı sil",
+        "leaveWords": "Yalnızca bu kelimeleri tut"
       }
     },
     "guidance": {
@@ -69386,8 +69789,25 @@
       "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
       "provider": "Sağlayıcı",
       "localHint": "Sesiniz bu sunucuda kalır: başka hiçbir yere gönderilmez. Hız, sunucunun donanımına bağlıdır.",
-      "providerHint": "Kayıtlarınız ve okunacak yanıtlar, seçtiğiniz sağlayıcıya gider ve sağlayıcı bunları faturalandırır.",
-      "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
+      "providerHint": "Söyledikleriniz, bunun ücretini faturalandıran seçtiğiniz sağlayıcıya gider.",
+      "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin.",
+      "listen": {
+        "title": "Siz konuştuğunuzda",
+        "instance": "Herkes için kararlaştırıldığı gibi",
+        "now": {
+          "system": "Şimdi: her kişinin tarayıcısı veya telefonu.",
+          "local": "Şimdi: bu sunucu. Söyledikleriniz bu sunucuda kalır.",
+          "provider": "Şimdi: {provider}. Kendi anahtarınıza ihtiyacınız yok ve maliyeti bütçelerinize yansır."
+        }
+      },
+      "speak": {
+        "title": "Bragnan konuştuğunda",
+        "hints": {
+          "system": "Ücretsiz, kurulum gerektirmez. Sesler cihazınızın sesleridir.",
+          "local": "Bu sunucu yanıtları okur: bunun için başka hiçbir yere gönderilmez. Sesler sunucuda yüklü olanlardır.",
+          "provider": "Okunacak yanıtlar, ücretlerini faturalandıran seçtiğiniz sağlayıcıya gider."
+        }
+      }
     },
     "phoneWant": {
       "where": "Telefonunuzun yaklaşık bir kilometre içinde olduğu yer",
@@ -72112,7 +72532,11 @@
         "finish": "Завершить",
         "cancel": "Отменить голосовой ввод",
         "elapsed": "Время прослушивания",
-        "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова."
+        "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова.",
+        "waits": "Что-то из продиктованного вами ещё не записано.",
+        "keptDevice": "То, что вы сказали, сохранено на этом устройстве, даже если вы закроете Bragnan.",
+        "leave": "Удалить запись",
+        "leaveWords": "Оставить только эти слова"
       }
     },
     "guidance": {
@@ -72933,8 +73357,25 @@
       "conversationNeeds": "Сначала включите «Читать ответы вслух».",
       "provider": "Поставщик",
       "localHint": "Ваш голос остаётся на этом сервере: ничего не отправляется вовне. Скорость зависит от аппаратного обеспечения сервера.",
-      "providerHint": "Ваши записи и ответы для озвучивания отправляются выбранному поставщику, который выставляет счёт за них.",
-      "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели."
+      "providerHint": "То, что вы говорите, передаётся выбранному вами провайдеру, который выставляет за это счёт.",
+      "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели.",
+      "listen": {
+        "title": "Когда вы говорите",
+        "instance": "Как решено для всех",
+        "now": {
+          "system": "Сейчас: браузер или телефон каждого человека.",
+          "local": "Сейчас: этот сервер. То, что вы говорите, остаётся на нём.",
+          "provider": "Сейчас: {provider}. Вам не нужен собственный ключ, а его стоимость учитывается в ваших бюджетах."
+        }
+      },
+      "speak": {
+        "title": "Когда Bragnan говорит",
+        "hints": {
+          "system": "Бесплатно, ничего настраивать не нужно. Используются голоса вашего устройства.",
+          "local": "Этот сервер озвучивает ответы: для этого они больше никуда не отправляются. Используются голоса, установленные на нём.",
+          "provider": "Ответы для озвучивания передаются выбранному вами провайдеру, который выставляет за них счёт."
+        }
+      }
     },
     "phoneWant": {
       "where": "Где находится ваш телефон, с точностью до километра",
@@ -75659,7 +76100,11 @@
         "finish": "Завершити",
         "cancel": "Скасувати голосове введення",
         "elapsed": "Час прослуховування",
-        "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз."
+        "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз.",
+        "waits": "Дещо з продиктованого вами ще не записано.",
+        "keptDevice": "Те, що ви сказали, збережено на цьому пристрої, навіть якщо ви закриєте Bragnan.",
+        "leave": "Видалити запис",
+        "leaveWords": "Залишити лише ці слова"
       }
     },
     "guidance": {
@@ -76480,8 +76925,25 @@
       "conversationNeeds": "Спочатку увімкніть «Читати відповіді вголос».",
       "provider": "Постачальник",
       "localHint": "Ваш голос залишається на цьому сервері: нікуди більше не надсилається. Швидкість залежить від апаратного забезпечення сервера.",
-      "providerHint": "Ваші записи та відповіді для читання надсилаються обраному постачальнику, який їх тарифікує.",
-      "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях."
+      "providerHint": "Те, що ви говорите, надсилається обраному вами постачальнику, який виставляє за це рахунок.",
+      "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях.",
+      "listen": {
+        "title": "Коли ви говорите",
+        "instance": "Як вирішено для всіх",
+        "now": {
+          "system": "Зараз: браузер або телефон кожної людини.",
+          "local": "Зараз: цей сервер. Те, що ви кажете, залишається на ньому.",
+          "provider": "Зараз: {provider}. Вам не потрібен власний ключ, а його вартість враховується у ваших бюджетах."
+        }
+      },
+      "speak": {
+        "title": "Коли Bragnan говорить",
+        "hints": {
+          "system": "Безкоштовно, нічого налаштовувати не потрібно. Голоси — це голоси вашого пристрою.",
+          "local": "Цей сервер озвучує відповіді: для цього вони більше нікуди не надсилаються. Голоси — ті, що встановлені на ньому.",
+          "provider": "Відповіді для озвучення надсилаються обраному вами постачальнику, який виставляє за них рахунок."
+        }
+      }
     },
     "phoneWant": {
       "where": "Де знаходиться ваш телефон, приблизно в межах кілометра",

@@ -23,6 +23,7 @@ import {
   type StreamingFetch,
 } from "@bragnan/client";
 import { fetch as streamingFetch } from "expo/fetch";
+import { forgetVoices } from "./keptVoice";
 import { openDemo, type Demo } from "./demo";
 import { forgetGlance } from "./glance";
 import { deviceLocale } from "./i18n";
@@ -147,6 +148,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await stopHealth(id);
       await forgetGlance(id);
       forgetPictures();
+      forgetVoices();
       qc.clear();
       setNotice(null);
       await reload();

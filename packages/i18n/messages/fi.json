@@ -264,10 +264,9 @@
       "again": "Aloita uudelleen",
       "againInfo": "Sulkee mikrofonin ja avaa sen uudelleen. Jo ymmärretty sisältö säilytetään.",
       "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista.",
-      "device": "Tämän laitteen sanelu ei vastaa. Se on iPhonien ja iPadien vika iOS 27:stä lähtien. Sulje Bragnan kokonaan ja avaa se uudelleen tai käytä näppäimistön mikrofonia. Ylläpitäjä voi myös asentaa puhepalvelun kohdassa Ylläpito, Palvelin: silloin Bragnan kuuntelee itse.",
+      "device": "Tämän laitteen sanelu ei vastaa. Se on iPhonien ja iPadien vika iOS 27:stä lähtien. Sulje Bragnan kokonaan ja avaa se uudelleen tai käytä näppäimistön mikrofonia. Tämän palvelimen puhepalvelun kanssa Bragnan kuuntelee itse, eikä vika haittaa enää.",
       "server": "Sanelu Bragnanilla",
       "serverInfo": "Tämä palvelin kuuntelee selaimesi sijaan, kunnes suljet sivun. Se, mitä sanot, ei poistu siitä.",
-      "installInfo": "Avaa Ylläpito, Palvelin. Puhepalvelun avulla kaikkien sanelu ymmärretään tällä palvelimella, eikä iPhonen vika haittaa enää.",
       "kept": "Sanomasi säilytetään tällä sivulla: ei tarvitse sanoa uudelleen.",
       "keptDevice": "Se, mitä sanoit, säilytetään tällä laitteella, vaikka sulkisit Bragnanin.",
       "waits": "Jotain saneltua ei ole vielä kirjoitettu muistiin.",
@@ -428,7 +427,7 @@
       "backups": "Varmuuskopiot",
       "providers": "Jaetut mallit",
       "limits": "Rajoitukset ja hinnat",
-      "voices": "Äänimallit",
+      "voices": "Ääni",
       "outgoing": "Lähtevä sähköposti",
       "server": "Palvelin",
       "calendars": "Kalenterit",
@@ -7607,7 +7606,7 @@
         "ok": "Puhe tekstiksi ja äänet toimivat tällä palvelimella ({stt} ja {tts} asennettu); ääni ei poistu siltä.",
         "off": "Tällä palvelimella ei ole äänipalvelua; ihmiset käyttävät selaimensa puhetta tai mallipalveluntarjoajaa.",
         "unreachable": "Äänipalvelu ei vastaa osoitteessaan. Ääni palautuu selaimeen tai palveluntarjoajaan, kunnes se vastaa.",
-        "missing": "Äänipalvelu vastaa, mutta puhetekstimalli tai ääni puuttuu. Asenna ne hallinnassa <arrow></arrow> Äänimallit.",
+        "missing": "Puhepalvelu vastaa, mutta yhtään puhetta kirjoittavaa mallia ei ole asennettu. Valitse sellainen kohdasta Hallinta <arrow></arrow> Ääni.",
         "unfit": "Tämä palvelin on liian pieni joillekin asennetuille malleille ({unfit}): puhe voi olla hyvin hidasta. Valitse pienempi malli.",
         "actionOff": "Asenna äänipalvelu"
       },
@@ -10467,9 +10466,6 @@
     "deleted": "{count, plural, =0 {Ei mitään poistettavaa.} one {# kuva poistettu.} other {# kuvaa poistettu.}}"
   },
   "voice": {
-    "title": "Ääni",
-    "intro": "Miten avustajasi kuulee sinua ja puhuu sinulle.",
-    "mode": "Puheen käsittely",
     "modes": {
       "system": "Selaimesi",
       "systemHint": "Ilmainen, ei vaadi asetuksia. Laatu ja kielet riippuvat selaimestasi ja laitteestasi.",
@@ -10477,7 +10473,7 @@
       "localHint": "Äänesi pysyy tällä palvelimella: mitään ei lähetetä muualle. Nopeus riippuu palvelimen laitteistosta.",
       "localMissing": "Ei saatavilla: tällä palvelimella ei ole äänipalvelua.",
       "provider": "Mallipalveluntarjoaja",
-      "providerHint": "Tallenteesi ja luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä.",
+      "providerHint": "Se, mitä sanot, menee valitsemallesi palveluntarjoajalle, joka laskuttaa siitä.",
       "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
     },
     "systemPrivacy": "Selaimesi puheentunnistus saattaa lähettää sanomasi sen toimittajalle (esim. Google, Apple tai Microsoft). Se ei ole yksityinen: valitse tämä palvelin, jos tarvitset sitä.",
@@ -10486,7 +10482,6 @@
     "ttsModel": "Puhemalli",
     "voiceName": "Ääni",
     "usual": "Palveluntarjoajan tavallinen",
-    "providerCost": "Jokaisesta tallenteesta ja jokaisesta ääneen luetusta vastauksesta laskutetaan palveluntarjoajan toimesta. Äänen käyttöä ei lasketa budjetteihisi.",
     "automatic": "Paras asennettu",
     "automaticVoice": "Automaattinen (naisääni, kun sellainen on)",
     "noneInstalled": "Ei vielä mitään asennettuna",
@@ -10504,18 +10499,13 @@
     "try": "Tallenna ja kokeile",
     "sample": "Hei! Näin minä kuulostan, kun luen vastauksiani sinulle.",
     "local": {
-      "title": "Tämän palvelimen ääni",
-      "intro": "Mallit, jotka toimivat tällä palvelimella. Mitään ei ladata ennen kuin ylläpitäjä pyytää; jokainen tiedosto tarkistetaan julkaistua tarkistussummaa vasten.",
-      "notConfigured": "Tällä palvelimella ei ole äänipalvelua. Asenna se kohdasta Hallinta, Palvelin.",
       "unreachable": "Äänipalvelu ei vastaa tällä hetkellä.",
       "hardware": "Tämä palvelin: {cores} ydintä ({arch}), {memory} muistia, {disk} vapaata malleille.",
       "gpuUnused": "Näytönohjain on läsnä, mutta sitä ei käytetä: puhe toimii suorittimella.",
-      "honest": "Pieni palvelin voi transkriboida lyhyitä viestejä, mutta ei pysy sujuvan keskustelun tahdissa: käytä alla olevaa mittaria ennen kuin luotat siihen.",
-      "sttTitle": "Puheesta tekstiksi",
-      "ttsTitle": "Äänet",
-      "whoTitle": "Kuka puhuu tallenteessa",
+      "sttTitle": "Ihmisten puheen ymmärtäminen",
+      "ttsTitle": "Ääneen lukeminen",
+      "whoTitle": "Äänien erottaminen tallenteessa",
       "whoIntro": "Tallenteen tai puhelun, johon Bragnan osallistui, muistiinpanoissa jokainen lause annetaan sen äänelle: ”Ääni 1”, ”Ääni 2”. Tämä tapahtuu tällä palvelimella, vaikka palveluntarjoaja kirjoittaisi sanat. Se, mitä äänestä säilytetään, jotta se tunnistetaan minuuttia myöhemmin, unohdetaan, kun tallenne on kirjoitettu.",
-      "multilingual": "monia kieliä",
       "reasons": {
         "memory_low": "Ei tarpeeksi muistia tälle mallille.",
         "memory_tight": "Muisti on tiukalla: muu työ voi hidastaa sitä.",
@@ -10533,7 +10523,6 @@
       "waiting": "Odotetaan latausta",
       "failed": "Lataus epäonnistui: {error}",
       "install": "Asenna",
-      "installConfirm": "Ladataanko {name} ({size}) palvelimelta {host}? Lisenssi: {license}.",
       "notRecommendedWarning": "Tätä palvelinta ei suositella tälle mallille: se voi olla erittäin hidas tai epäonnistua.",
       "remove": "Poista",
       "removeConfirm": "Poistetaanko {name} tältä palvelimelta?",
@@ -10546,12 +10535,89 @@
         "not_recommended": "Tämä palvelin on liian pieni tälle mallille. Syyt on lueteltu tässä."
       },
       "installedInfo": "Tämä malli on palvelimella ja valmis käytettäväksi.",
-      "receivingInfo": "Palvelin hakee tätä mallia. Voit poistua tältä sivulta."
+      "receivingInfo": "Palvelin hakee tätä mallia. Voit poistua tältä sivulta.",
+      "sttIntro": "Muuttaa puheen tekstiksi: sanelu, Telegramista ja muista sovelluksista lähetetyt ääniviestit, tallenteiden ja puheluiden muistiinpanot.",
+      "sttModels": "Mallit tällä palvelimella",
+      "oneIsEnough": "Yksi malli riittää kaikkeen tähän. Se toimii tällä palvelimella: mikään sanottu ei poistu siltä. Jokainen tiedosto tarkistetaan sen julkaistua tarkistussummaa vasten.",
+      "ttsIntro": "Äänet, jotka lukevat vastaukset ääneen tällä palvelimella. Yksi kutakin puhuttua kieltä kohden riittää. Ilman sitä jokainen laite lukee omalla äänellään.",
+      "absent": "Tällä palvelimella ei ole vielä puhepalvelua. Sen kanssa puhe kirjoitetaan tänne eikä poistu minnekään muualle, pitkät sanelut mukaan lukien, ja Bragnan voi lukea omilla äänillään.",
+      "installService": "Asenna puhepalvelu",
+      "installServiceInfo": "Näet ensin, mitä se vie tällä palvelimella. Mitään ei asenneta ennen kuin vahvistat.",
+      "advised": "Suositeltu",
+      "advisedInfo": "Paras kielellesi, johon tällä palvelimella on tehoa.",
+      "notYours": "Se ei tunne kieltäsi ({language}).",
+      "otherModels": "{count, plural, one {# muu malli} other {# muuta mallia}}",
+      "otherVoices": "{count, plural, one {# ääni toisella kielellä} other {# ääntä muilla kielillä}}",
+      "size": "{size} ladattavaksi",
+      "ram": "Vie noin {memory} muistia työskennellessään ja palauttaa sen {$voiceRestMinutes} minuuttia myöhemmin.",
+      "follow": "Seuraa edistymistä",
+      "measureInfo": "Anna sen kirjoittaa tai lukea muutaman sekunnin ajan, jotta tiedät, kuinka nopea se on tällä palvelimella. Mikään ei muutu.",
+      "good": {
+        "parakeet-ultra": "Tarkin ja nopea myös pienellä palvelimella. Se tuntee 25 Euroopan kieltä.",
+        "whisper-tiny": "Kevyin, monia virheitä: hyvin pienelle palvelimelle. Noin sata kieltä.",
+        "whisper-base": "Kevyt, muutamia virheitä. Noin sata kieltä.",
+        "whisper-small": "Tarkempi kuin Whisper base ja hitaampi. Noin sata kieltä."
+      },
+      "window": {
+        "title": "Asenna {name}",
+        "before": "{size} ladataan palvelimelta {host} ja tarkistetaan sitten. Lisenssi: {license}.",
+        "waiting": "Lataus on alkamaisillaan…",
+        "receiving": "Ladataan…",
+        "checking": "Tarkistetaan tiedostoja…",
+        "received": "{done} / {total}",
+        "background": "Jatka taustalla",
+        "backgroundInfo": "Palvelin jatkaa itsestään. Voit poistua tältä sivulta ja nähdä edistymisen uudelleen mallista.",
+        "ready": "{name} on asennettu.",
+        "notYet": "Toistaiseksi jokaisen ihmisen selain tai puhelin kirjoittaa sen, mitä hän sanoo. Tämä palvelin voi tehdä sen tästä lähtien.",
+        "useForAll": "Käytä sitä kaikille",
+        "useForAllInfo": "Tämä palvelin kirjoittaa tästä lähtien sen, mitä ihmiset sanovat, elleivät he ole valinneet itselleen jotain muuta. Voit muuttaa sitä tällä näytöllä.",
+        "uses": {
+          "stt": "Sitä käytetään tästä lähtien siihen, mitä tämä palvelin kirjoittaa.",
+          "tts": "Se lukee ihmisille, jotka valitsivat tämän palvelimen, kohdassa Oma Bragnan, Ääni.",
+          "who": "Seuraavat tallenteet kertovat, kuka puhuu: ”Ääni 1”, ”Ääni 2”."
+        }
+      }
     },
     "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
-    "manageModels": "Tämän palvelimen äänimallit",
     "voicesNone": "Tämä tarjoaja ei anna listaa äänistään: kirjoita haluamasi äänen nimi.",
-    "systemFalters": "Tällä laitteella tämä palvelin kuuntelee selaimen sijaan: iOS 27:stä lähtien iPhonien ja iPadien sanelu lakkaa vastaamasta ensimmäisen kerran jälkeen."
+    "systemFalters": "Tällä laitteella tämä palvelin kuuntelee selaimen sijaan: iOS 27:stä lähtien iPhonien ja iPadien sanelu lakkaa vastaamasta ensimmäisen kerran jälkeen.",
+    "listen": {
+      "title": "Kun puhut",
+      "intro": "Mikä kirjoittaa muistiin sanelusi, ääniviestisi ja tallenteidesi puheen.",
+      "by": "Kirjoittanut",
+      "instance": "Kuten kaikille on päätetty",
+      "now": {
+        "system": "Nyt: jokaisen ihmisen selain tai puhelin.",
+        "local": "Nyt: tämä palvelin. Se, mitä sanot, pysyy sillä.",
+        "provider": "Nyt: {provider}. Et tarvitse omaa avainta, ja sen hinta lasketaan budjetteihisi."
+      },
+      "forAll": "Kaikille",
+      "forAllInfo": "Avaa Hallinta, Ääni: mikä kirjoittaa puhetta muistiin kaikille, ja tämän palvelimen mallit.",
+      "cost": "Palveluntarjoaja laskuttaa jokaisesta tallenteesta. Se lasketaan budjetteihisi, kun sen hinta tiedetään."
+    },
+    "speak": {
+      "title": "Kun Bragnan puhuu",
+      "intro": "Mikä lukee vastaukset sinulle ja miten.",
+      "by": "Lukee ääneen",
+      "hints": {
+        "system": "Ilmainen, ei mitään säätämistä. Äänet ovat laitteesi omia.",
+        "local": "Tämä palvelin lukee vastaukset: niitä ei lähetetä muualle tätä tarkoitusta varten. Äänet ovat palvelimelle asennetut.",
+        "provider": "Luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä."
+      },
+      "cost": "Palveluntarjoaja laskuttaa jokaisesta ääneen luetusta vastauksesta. Se lasketaan budjetteihisi, kun sen hinta tiedetään.",
+      "none": "Tällä palvelimella ei ole vielä ääntä: laitteesi lukee omallaan. Ylläpitäjä lisää äänen kohdassa Hallinta, Ääni."
+    },
+    "everyone": {
+      "deviceHint": "Ilmainen, mitään ei tarvitse asentaa. Joissakin iPhoneissa sanelu lakkaa vastaamasta.",
+      "devicePrivacy": "Selain tai puhelin voi lähettää sen, mitä ihmiset sanovat, valmistajalleen, esimerkiksi Googlelle, Applelle tai Microsoftille.",
+      "serverHint": "Ilmainen. Se, mitä ihmiset sanovat, pysyy tällä palvelimella, jopa pitkä sanelu.",
+      "serviceMissing": "Tällä palvelimella ei ole vielä puhepalvelua. Se asennetaan tältä näytöltä.",
+      "serverMissing": "Puhetta kirjoittavaa mallia ei ole vielä asennettu. Valitse sellainen tältä näytöltä: suositeltu on ylimpänä.",
+      "providerHint": "Kukaan ei tarvitse omaa avainta. Palveluntarjoaja laskuttaa tiliään, ja jokaisen käyttö lasketaan hänen budjetteihinsa.",
+      "providerMissing": "Yksikään kaikille jaetuista palveluntarjoajista ei kirjoita puhetta muistiin. Lisää tai jaa sellainen kohdassa Hallinta, Jaetut mallit.",
+      "providerFirst": "Valitse ensin palveluntarjoaja.",
+      "providerGone": "Tämä palveluntarjoaja on poistettu käytöstä tai sitä ei enää jaeta: jokaisen selain tai puhelin kirjoittaa sen sijaan. Valitse toinen."
+    }
   },
   "wake": {
     "title": "Herätä Bragnan äänellä",
@@ -11488,7 +11554,7 @@
       "engine": "Bragnan toimii {engine, select, none {ilman kontteja, tämän koneen palveluina} podman {konteissa, Podmanin avulla} other {konteissa, Dockerin avulla}}.",
       "needs": "Käyttää jopa {need} muistia.",
       "memory": "Se käyttää jopa {need} muistia; nyt on vapaana {free}.",
-      "short": "Se on enemmän kuin on vapaana: palvelin voi hidastua tai pysäyttää muita palveluita.",
+      "short": "Sen enimmäismäärä on enemmän kuin mitä nyt on vapaana: sellaisina hetkinä palvelin voi hidastua tai pysäyttää muita palveluja.",
       "running": "Käynnissä",
       "stopped": "Pysäytetty",
       "absent": "Ei asennettu",
@@ -11549,6 +11615,13 @@
         "name": "Tunnelit (WireGuard, Tailscale)",
         "what": "Antaa avustajan päästä verkkosivustoille kotiyhteyden tai VPN:n kautta, kun sivusto torjuu tämän palvelimen osoitteen. Kun se on käynnissä, jokainen määrittää omansa kohdassa Oma Bragnan, Internet-reitit.",
         "removing": "WireGuardin tai Tailscalen kautta kulkevat internet-reitit lakkaavat toimimasta, ja vain niiden kautta kulkeva liikenne pysähtyy: mikään ei mene sen sijaan suoraan. Ne palaavat, jos asennat tämän uudelleen."
+      },
+      "needsRest": "Noin {rest} muistia levossa, enintään {need}.",
+      "memoryRest": "Se vie noin {rest} muistia levossa ja enintään {need} työskennellessään; nyt vapaana on {free}.",
+      "most": {
+        "voice": "Enimmäismäärä riippuu myöhemmin valitsemistasi malleista: kukin vie muistinsa työskennellessään ja palauttaa sen sitten. Yksi malli riittää saneluun.",
+        "antivirus": "Enimmäismäärä saavutetaan vain hetkeksi, kun se lataa uudet listansa.",
+        "sandbox": "Jokainen sen käynnistämä ohjelma tai selain lisää oman muistinsa niin kauan kuin se on käynnissä."
       }
     },
     "memory": {
@@ -15509,6 +15582,16 @@
         "minutes_60": "1 tunnin kuluttua",
         "minutes_240": "4 tunnin kuluttua",
         "minutes_480": "8 tunnin kuluttua"
+      },
+      "dictation": {
+        "name": "Sanelu kaikille",
+        "about": "Mikä kirjoittaa muistiin sen, mitä ihmiset sanovat, kun he sanelevat tai lähettävät ääniviestin, elleivät he valinneet jotain muuta kohdassa Oma Bragnan, Ääni.",
+        "by": "Kirjoittanut",
+        "by_device": "Jokaisen selain tai puhelin",
+        "by_server": "Tämä palvelin",
+        "by_provider": "Jaettu palveluntarjoaja",
+        "provider": "Palveluntarjoaja",
+        "model": "Malli"
       }
     },
     "amounts": {
@@ -17393,7 +17476,8 @@
     "askedOff": "Pyydetty poistettavaksi käytöstä",
     "askedOffInfo": "Pyysit sen poistamista käytöstä {when}. Sinulle kerrotaan heti, kun ylläpitäjä vastaa.",
     "whyOff": "Miksi se pitäisi poistaa käytöstä?",
-    "sentOff": "Pyydetty poistettavaksi käytöstä: {name}. Sinulle kerrotaan vastauksesta."
+    "sentOff": "Pyydetty poistettavaksi käytöstä: {name}. Sinulle kerrotaan vastauksesta.",
+    "askAdministrators": "Kysy ylläpitäjiltä"
   },
   "tips": {
     "kept": {

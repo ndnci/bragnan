@@ -30,8 +30,10 @@ OpenStreetMap contributors, under the Open Database License, and are in no part 
 OpenFreeMap and of Photon when somebody needs them.
 
 The image of the voice service contains sherpa-onnx too, with ONNX Runtime, under the same licenses, to tell the voices of a
-recording apart. The models it uses are downloaded when an administrator asks for
-them: pyannote segmentation 3.0 (MIT License) and WeSpeaker CAM++ trained on VoxCeleb (Creative Commons Attribution 4.0).
+recording apart and to write speech down. The models it uses are downloaded when an administrator asks for
+them: pyannote segmentation 3.0 (MIT License), WeSpeaker CAM++ trained on VoxCeleb (Creative Commons Attribution 4.0), and
+Parakeet Ultra by Moondream, made from parakeet-tdt-0.6b-v3 by NVIDIA (both Creative Commons Attribution 4.0), in the form that
+the authors of sherpa-onnx gave it.
 
 The web app, the browser extension, the phone app and the app for computers contain the Inter font (Copyright The
 Inter Project Authors), cut to the letters they use and with its zero slashed (scripts/inter-font.py), under the SIL

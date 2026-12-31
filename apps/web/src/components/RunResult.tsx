@@ -166,7 +166,7 @@ export function RunResult({
     void speechText(text, t("codeOmitted")).then((words) => {
       if (left.current) return;
       void speaker.speak(words, {
-        mode: s.mode,
+        mode: s.speak_mode ?? s.mode,
         lang: locale,
         rate: s.rate,
         voice: s.voice,

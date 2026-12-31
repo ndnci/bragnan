@@ -264,10 +264,9 @@
       "again": "Yenidən başla",
       "againInfo": "Mikrofonu bağlayır və bir daha açır. Artıq anlaşılanlar saxlanılır.",
       "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin.",
-      "device": "Bu cihazın diktəsi cavab vermir. Bu, iOS 27-dən bəri iPhone və iPad-lərin xətasıdır. Bragnanı tamamilə bağlayın və yenidən açın və ya klaviaturanın mikrofonundan istifadə edin. Administrator həmçinin İdarəetmə, Server bölməsində səs xidmətini quraşdıra bilər: Bragnan sonra özü dinləyir.",
+      "device": "Bu cihazın diktəsi cavab vermir. Bu, iOS 27-dən bəri iPhone və iPad-lərin xətasıdır. Bragnan-ı tamamilə bağlayın və yenidən açın və ya klaviaturanın mikrofonundan istifadə edin. Bu serverin səs xidməti ilə Bragnan özü dinləyir və xəta artıq əhəmiyyət kəsb etmir.",
       "server": "Bragnan ilə diktə edin",
       "serverInfo": "Səhifəni bağlayana qədər brauzerinizin əvəzinə bu server dinləyir. Dedikləriniz ondan çıxmır.",
-      "installInfo": "İdarəetmə, Server bölməsini açır. Səs xidməti ilə hər kəsin diktə etdiyi bu serverdə anlaşılır və iPhone-un xətası artıq əhəmiyyət kəsb etmir.",
       "kept": "Dedikləriniz bu səhifədə saxlanılır: yenidən deməyə ehtiyac yoxdur.",
       "keptDevice": "Dedikləriniz Bragnanı bağlasanız belə, bu cihazda saxlanılır.",
       "waits": "Diktə etdiyiniz nəsə hələ yazılmayıb.",
@@ -428,7 +427,7 @@
       "backups": "Ehtiyat nüsxələri",
       "providers": "Paylaşılan modellər",
       "limits": "Limitlər və qiymətlər",
-      "voices": "Səs modelləri",
+      "voices": "Səs",
       "outgoing": "Gedən e-poçt",
       "server": "Server",
       "calendars": "Təqvimlər",
@@ -7607,7 +7606,7 @@
         "ok": "Nitqdən mətnə və səslər bu serverdə işləyir ({stt} və {tts} quraşdırılıb); audio onu tərk etmir.",
         "off": "Bu serverdə səs xidməti yoxdur; insanlar brauzerinin nitqindən və ya model təminatçısından istifadə edir.",
         "unreachable": "Səs xidməti ünvanında cavab vermir. Səs, cavab verənə qədər brauzerə və ya təminatçıya qayıdır.",
-        "missing": "Səs xidməti cavab verir, lakin nitqdən mətnə modeli və ya səs yoxdur. Onları İdarəetmə <arrow></arrow> Səs modelləri bölməsində quraşdırın.",
+        "missing": "Səs xidməti cavab verir, lakin nitqi yazıya çevirən heç bir model quraşdırılmayıb. İdarəetmə <arrow></arrow> Səs bölməsindən birini seçin.",
         "unfit": "Bu server bəzi quraşdırılmış modellər üçün çox kiçikdir ({unfit}): nitq çox yavaş ola bilər. Daha kiçik bir model seçin.",
         "actionOff": "Səs xidmətini quraşdırın"
       },
@@ -10467,9 +10466,6 @@
     "deleted": "{count, plural, =0 {Silinəcək heç nə yoxdur.} one {# şəkil silindi.} other {# şəkil silindi.}}"
   },
   "voice": {
-    "title": "Səs",
-    "intro": "Köməkçinizin sizi necə eşitməsi və sizinlə danışması.",
-    "mode": "Nitqin idarə olunması",
     "modes": {
       "system": "Brauzeriniz",
       "systemHint": "Pulsuz, heç nə qurmaq lazım deyil. Keyfiyyət və dillər brauzerinizdən və cihazınızdan asılıdır.",
@@ -10477,7 +10473,7 @@
       "localHint": "Səsiniz bu serverdə qalır: başqa heç yerə göndərilmir. Sürət serverin aparatından asılıdır.",
       "localMissing": "Mövcud deyil: bu serverdə səs xidməti yoxdur.",
       "provider": "Model təminatçısı",
-      "providerHint": "Yazılarınız və oxunacaq cavablar seçdiyiniz təminatçıya gedir, o da onları hesablayır.",
+      "providerHint": "Dedikləriniz seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır.",
       "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
     },
     "systemPrivacy": "Brauzerinizin nitq tanıma sistemi dediklərinizi öz satıcısına (məsələn, Google, Apple və ya Microsoft) göndərə bilər. Bu məxfi deyil: ehtiyacınız varsa, bu serveri seçin.",
@@ -10486,7 +10482,6 @@
     "ttsModel": "Nitq modeli",
     "voiceName": "Səs",
     "usual": "Təminatçının adi səsi",
-    "providerCost": "Hər yazı və hər ucadan oxunan cavab təminatçı tərəfindən hesablanır. Səs istifadəsi büdcələrinizə daxil deyil.",
     "automatic": "Quraşdırılmış ən yaxşısı",
     "automaticVoice": "Avtomatik (varsa qadın səsi)",
     "noneInstalled": "Hələ heç nə quraşdırılmayıb",
@@ -10504,18 +10499,13 @@
     "try": "Yadda saxla və sına",
     "sample": "Salam! Cavablarımı sizə oxuyanda belə səslənəcəyəm.",
     "local": {
-      "title": "Bu serverin səsi",
-      "intro": "Bu serverdə işləyən modellər. Administrator tələb etməyincə heç nə endirilmir; hər fayl dərc edilmiş yoxlama cəminə qarşı yoxlanılır.",
-      "notConfigured": "Bu serverdə səs xidməti yoxdur. Onu İdarəetmə, Server bölməsində quraşdırın.",
       "unreachable": "Səs xidməti hazırda cavab vermir.",
       "hardware": "Bu server: {cores} nüvə ({arch}), {memory} yaddaş, modellər üçün {disk} boş yer.",
       "gpuUnused": "Qrafik kartı mövcuddur, lakin istifadə edilmir: nitq prosessorda işləyir.",
-      "honest": "Kiçik server qısa mesajları yazıya çevirə bilər, lakin səlis söhbəti davam etdirə bilməz: ona güvənməzdən əvvəl aşağıdakı ölçüdən istifadə edin.",
-      "sttTitle": "Nitqdən mətnə",
-      "ttsTitle": "Səslər",
-      "whoTitle": "Səsyazmada kim danışır",
+      "sttTitle": "İnsanların nə dediyini anlamaq",
+      "ttsTitle": "Ucadan oxumaq",
+      "whoTitle": "Səsyazmada səsləri bir-birindən ayırmaq",
       "whoIntro": "Səsyazmanın və ya Bragnanın qoşulduğu zəngin qeydlərində hər bir cümlə öz səsinə aid edilir: “Səs 1”, “Səs 2”. Bu, provayder sözləri yazsa belə, bu serverdə baş verir. Səsin nəyi saxlanılır ki, bir dəqiqə sonra yenidən tanınsın, səsyazma yazıldıqdan sonra unudulur.",
-      "multilingual": "çox dillər",
       "reasons": {
         "memory_low": "Bu model üçün kifayət qədər yaddaş yoxdur.",
         "memory_tight": "Yaddaş sıxdır: digər iş onu yavaşlada bilər.",
@@ -10533,7 +10523,6 @@
       "waiting": "Endirilməyi gözləyir",
       "failed": "Endirmə uğursuz oldu: {error}",
       "install": "Quraşdır",
-      "installConfirm": "{name} ({size}) {host} -dən endirilsin? Lisenziya: {license}.",
       "notRecommendedWarning": "Bu server bu model üçün tövsiyə edilmir: çox yavaş ola və ya uğursuz ola bilər.",
       "remove": "Sil",
       "removeConfirm": "{name} bu serverdən silinsin?",
@@ -10546,12 +10535,89 @@
         "not_recommended": "Bu server bu model üçün çox kiçikdir. Səbəblər burada sadalanıb."
       },
       "installedInfo": "Bu model serverdədir və istifadəyə hazırdır.",
-      "receivingInfo": "Server bu modeli yükləyir. Bu səhifəni tərk edə bilərsiniz."
+      "receivingInfo": "Server bu modeli yükləyir. Bu səhifəni tərk edə bilərsiniz.",
+      "sttIntro": "Nitqi mətnə çevirir: diktə, Telegram və digər tətbiqlərdən göndərilən səsli mesajlar, səsyazma və zəng qeydləri.",
+      "sttModels": "Bu serverdəki modellər",
+      "oneIsEnough": "Bütün bunlar üçün bir model kifayətdir. O, bu serverdə işləyir: deyilən heç nə ondan kənara çıxmır. Hər fayl dərc edilmiş yoxlama cəmi ilə yoxlanılır.",
+      "ttsIntro": "Bu serverdə cavabları ucadan oxuyan səslər. İnsanların danışdığı hər dil üçün bir səs kifayətdir. Olmadıqda, hər cihaz öz səsi ilə oxuyur.",
+      "absent": "Bu serverdə hələ səs xidməti yoxdur. Onunla nitq burada yazılır və başqa heç yerə çıxmır, uzun diktələr də daxil olmaqla, və Bragnan öz səsləri ilə oxuya bilər.",
+      "installService": "Səs xidmətini quraşdırın",
+      "installServiceInfo": "Əvvəlcə onun bu serverdə nə qədər yer tutduğunu görürsünüz. Siz təsdiqləyənə qədər heç nə quraşdırılmır.",
+      "advised": "Tövsiyə olunur",
+      "advisedInfo": "Bu serverin gücü çatdığı diliniz üçün ən yaxşısı.",
+      "notYours": "O, dilinizi bilmir ({language}).",
+      "otherModels": "{count, plural, one {# digər model} other {# digər model}}",
+      "otherVoices": "{count, plural, one {# başqa dildə səs} other {# başqa dillərdə səs}}",
+      "size": "Yükləmək üçün {size}",
+      "ram": "İşləyərkən təxminən {memory} yaddaş tutur və {$voiceRestMinutes} dəqiqə sonra onu geri qaytarır.",
+      "follow": "Gedişatı izləyin",
+      "measureInfo": "Bu serverdə nə qədər sürətli olduğunu bilmək üçün bir neçə saniyə yazdırın və ya oxudun. Heç nə dəyişmir.",
+      "good": {
+        "parakeet-ultra": "Ən dəqiqi və kiçik serverdə belə sürətli. Avropanın 25 dilini bilir.",
+        "whisper-tiny": "Ən yüngülü, çoxlu səhvlərlə: çox kiçik server üçün. Təxminən yüz dil.",
+        "whisper-base": "Yüngül, bir neçə səhvlə. Təxminən yüz dil.",
+        "whisper-small": "Whisper base-dən daha dəqiq və daha yavaş. Təxminən yüz dil."
+      },
+      "window": {
+        "title": "{name} quraşdırın",
+        "before": "{size} {host} ünvanından yüklənir, sonra yoxlanılır. Lisenziya: {license}.",
+        "waiting": "Yükləmə başlamaq üzrədir…",
+        "receiving": "Yüklənir…",
+        "checking": "Fayllar yoxlanılır…",
+        "received": "{done} / {total}",
+        "background": "Fonda davam etdirin",
+        "backgroundInfo": "Server özü davam edir. Bu səhifəni tərk edə bilərsiniz və gedişatı yenidən modeldən görə bilərsiniz.",
+        "ready": "{name} quraşdırıldı.",
+        "notYet": "Hələlik hər kəsin brauzeri və ya telefonu dediklərini yazır. Bu server bundan sonra bunu edə bilər.",
+        "useForAll": "Hamı üçün istifadə edin",
+        "useForAllInfo": "İnsanların dedikləri bundan sonra bu server tərəfindən yazılır, əgər onlar özləri üçün başqa bir şey seçməyiblərsə. Bunu bu ekranda dəyişə bilərsiniz.",
+        "uses": {
+          "stt": "Bundan sonra bu serverin yazdığı şeylər üçün istifadə olunur.",
+          "tts": "Mənim Bragnan, Səs bölməsində bu serveri seçən insanlar üçün oxuyur.",
+          "who": "Növbəti səsyazmalar kimin danışdığını deyir: “Səs 1”, “Səs 2”."
+        }
+      }
     },
     "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
-    "manageModels": "Bu serverin səs modelləri",
     "voicesNone": "Bu provayder səslərinin siyahısını vermir: istədiyinizin adını yazın.",
-    "systemFalters": "Bu cihazda brauzerin əvəzinə bu server dinləyir: iOS 27-dən bəri iPhone və iPad-lərin diktəsi ilk dəfədən sonra cavab verməyi dayandırır."
+    "systemFalters": "Bu cihazda brauzerin əvəzinə bu server dinləyir: iOS 27-dən bəri iPhone və iPad-lərin diktəsi ilk dəfədən sonra cavab verməyi dayandırır.",
+    "listen": {
+      "title": "Danışdığınız zaman",
+      "intro": "Diktənizi, səsli mesajlarınızı və səsyazmalarınızı yazıya çevirən şey.",
+      "by": "Yazıya çevirən",
+      "instance": "Hamı üçün qərara alındığı kimi",
+      "now": {
+        "system": "İndi: hər kəsin brauzeri və ya telefonu.",
+        "local": "İndi: bu server. Dedikləriniz onun üzərində qalır.",
+        "provider": "İndi: {provider}. Öz açarınıza ehtiyac yoxdur və onun xərci büdcələrinizdə hesablanır."
+      },
+      "forAll": "Hamı üçün",
+      "forAllInfo": "İdarəetmə, Səs bölməsini açır: hamı üçün nitqi yazıya çevirən şey və bu serverin modelləri.",
+      "cost": "Provayder hər səsyazma üçün haqq alır. Qiyməti məlum olduqda bu, büdcələrinizdə nəzərə alınır."
+    },
+    "speak": {
+      "title": "Bragnan danışdığı zaman",
+      "intro": "Cavabları sizə nə oxuyur və necə oxuyur.",
+      "by": "Səslə oxuyan",
+      "hints": {
+        "system": "Pulsuzdur, heç nə qurmaq lazım deyil. Səslər cihazınızın səsləridir.",
+        "local": "Bu server cavabları oxuyur: bunun üçün başqa yerə göndərilmir. Səslər serverdə quraşdırılmış olanlardır.",
+        "provider": "Oxunacaq cavablar seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır."
+      },
+      "cost": "Provayder səslə oxunan hər cavab üçün hesab yazır. Qiyməti məlum olduqda bu, büdcələrinizdə nəzərə alınır.",
+      "none": "Bu serverdə hələ səs yoxdur: cihazınız öz səslərindən biri ilə oxuyur. Administrator İdarəetmə, Səs bölməsində birini əlavə edir."
+    },
+    "everyone": {
+      "deviceHint": "Pulsuzdur, heç nə quraşdırmaq lazım deyil. Bəzi iPhone-larda diktə cavab verməyi dayandırır.",
+      "devicePrivacy": "Brauzer və ya telefon insanların dediklərini istehsalçısına, məsələn Google, Apple və ya Microsoft-a göndərə bilər.",
+      "serverHint": "Pulsuzdur. İnsanların dedikləri bu serverdə qalır, hətta uzun diktə belə.",
+      "serviceMissing": "Bu serverdə hələ səs xidməti yoxdur. O, bu ekrandan quraşdırılır.",
+      "serverMissing": "Nitqi yazıya çevirən model hələ quraşdırılmayıb. Bu ekranda birini seçin: tövsiyə olunan ən yuxarıdadır.",
+      "providerHint": "Heç kimin öz açarı lazım deyil. Provayder öz hesabına hesab yazır və hər bir şəxsin istifadəsi onun büdcələrində nəzərə alınır.",
+      "providerMissing": "Hər kəslə paylaşılan provayderlərdən heç biri nitqi yazıya çevirmir. İdarəetmə, Paylaşılan modellər bölməsində birini əlavə edin və ya paylaşın.",
+      "providerFirst": "Əvvəlcə provayderi seçin.",
+      "providerGone": "Bu provayder söndürülüb və ya artıq paylaşılmır: əvəzinə hər bir şəxsin brauzeri və ya telefonu yazır. Başqasını seçin."
+    }
   },
   "wake": {
     "title": "Bragnan-ı səslə oyat",
@@ -11488,7 +11554,7 @@
       "engine": "Bragnan {engine, select, none {konteynersiz, bu maşının xidmətləri kimi} podman {konteynerlərdə, Podman ilə} other {konteynerlərdə, Docker ilə}} işləyir.",
       "needs": "{need} qədər yaddaş istifadə edir.",
       "memory": "{need} qədər yaddaş istifadə edir; hazırda {free} boşdur.",
-      "short": "Bu, boş olandan çoxdur: server yavaşlaya və ya digər xidmətləri dayandıra bilər.",
+      "short": "Onun ən çoxu indi boş olanı aşır: o anlarda server yavaşlaya və ya digər xidmətləri dayandıra bilər.",
       "running": "İşləyir",
       "stopped": "Dayandırılıb",
       "absent": "Quraşdırılmayıb",
@@ -11549,6 +11615,13 @@
         "name": "Tunellər (WireGuard, Tailscale)",
         "what": "Sayt bu serverin ünvanını rədd etdikdə köməkçinin saytlara ev bağlantısı və ya VPN vasitəsilə çatmasına imkan verir. İşə düşdükdən sonra hər kəs özününkünü Mənim Bragnan, İnternet çıxışları bölməsində qurur.",
         "removing": "WireGuard və ya Tailscale ilə internet çıxışları işləmir və yalnız onlardan keçənlər də dayanır: əvəzinə heç nə birbaşa çıxmır. Yenidən quraşdırsanız, geri qayıdırlar."
+      },
+      "needsRest": "İstirahət zamanı təxminən {rest} yaddaş, ən çoxu {need}.",
+      "memoryRest": "İstirahət zamanı təxminən {rest} yaddaş tutur, işləyərkən ən çoxu {need}; indi {free} boşdur.",
+      "most": {
+        "voice": "Ən çoxu sonradan seçdiyiniz modellərdən asılıdır: hər biri işləyərkən öz yaddaşını tutur, sonra geri qaytarır. Diktə üçün bir model kifayətdir.",
+        "antivirus": "Ən çoxuna yalnız bir anlıq, yeni siyahılarını yükləyərkən çatılır.",
+        "sandbox": "İşlətdiyi hər proqram və ya brauzer, işlədiyi müddət ərzində öz yaddaşını əlavə edir."
       }
     },
     "memory": {
@@ -15509,6 +15582,16 @@
         "minutes_60": "1 saatdan sonra",
         "minutes_240": "4 saatdan sonra",
         "minutes_480": "8 saatdan sonra"
+      },
+      "dictation": {
+        "name": "Hər kəs üçün diktə",
+        "about": "İnsanların diktə edərkən və ya səsli mesaj göndərərkən dediklərini yazıya çevirən şey, əgər onlar Mənim Bragnan, Səs bölməsində başqa bir şey seçməyiblərsə.",
+        "by": "Yazıya çevirən",
+        "by_device": "Hər bir şəxsin brauzeri və ya telefonu",
+        "by_server": "Bu server",
+        "by_provider": "Paylaşılan provayder",
+        "provider": "Provayder",
+        "model": "Model"
       }
     },
     "amounts": {
@@ -17393,7 +17476,8 @@
     "askedOff": "Söndürmək üçün sorğu göndərilib",
     "askedOffInfo": "Siz {when} onun söndürülməsi üçün sorğu göndərdiniz. Administrator cavab verən kimi sizə bildiriləcək.",
     "whyOff": "Niyə söndürülməlidir?",
-    "sentOff": "Söndürmək üçün sorğu göndərildi: {name}. Cavab sizə bildiriləcək."
+    "sentOff": "Söndürmək üçün sorğu göndərildi: {name}. Cavab sizə bildiriləcək.",
+    "askAdministrators": "Administratorlardan soruşun"
   },
   "tips": {
     "kept": {

@@ -12,6 +12,7 @@ use base64::Engine as _;
 use bragnan_agent::browser_sessions::DriverError;
 use bragnan_agent::meetings::{self, Asked, Attendant, AttendedCall, Booth};
 use bragnan_agent::recordings::{Ears, Measured, Sound, Unheard};
+use bragnan_agent::voice::Means;
 use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::testing::fresh_db;
@@ -149,7 +150,7 @@ impl World {
         std::fs::create_dir_all(&dir).unwrap();
         Self {
             stores: Stores::new(env(), dir),
-            ears: Ears::new(Arc::new(NoFile), None, Mode::Test),
+            ears: Ears::new(Arc::new(NoFile), Means::new(Mode::Test, None)),
             db,
             me,
             run,
@@ -399,7 +400,7 @@ async fn an_engine_that_always_fails_ends_the_call() {
     let call = w.join("one").await.unwrap();
     let there = There::new("in", &[0.0]);
     w.look(&there, call.id).await;
-    let deaf = Ears::new(Arc::new(NoFile), None, Mode::Production);
+    let deaf = Ears::new(Arc::new(NoFile), Means::new(Mode::Production, None));
     let w = World { ears: deaf, ..w };
     let looks = w.to_the_end(&there, call.id).await;
     assert!(looks <= 5, "{looks} looks");
