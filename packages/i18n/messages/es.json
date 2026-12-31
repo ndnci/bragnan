@@ -5354,6 +5354,10 @@
       "cost": "Coste",
       "retry": "Reintentar",
       "cancel": "Cancelar",
+      "startNow": "Iniciar ahora",
+      "putOff": "Espera su momento",
+      "putOffInfo": "Bragnan retoma este trabajo a esta hora, con los mismos permisos. Puedes empezarlo ahora o cancelarlo.",
+      "putOffFound": "Lo que encontró se conserva hasta entonces.",
       "causes": {
         "schedule": "Horario",
         "catch_up": "Recuperación",
@@ -5361,7 +5365,8 @@
         "event": "Evento",
         "webhook": "Webhook",
         "manual": "Tú",
-        "retry": "Reintento"
+        "retry": "Reintento",
+        "later": "Ejecución anterior"
       },
       "statuses": {
         "queued": "En cola",
@@ -5388,6 +5393,8 @@
         "result_invalid": "no se pudo leer su resultado",
         "state_too_large": "guardó demasiados datos ({$scriptStateKb} KB como máximo)",
         "wake_limit": "límite diario de despertares alcanzado",
+        "agent_busy": "Bragnan ya estaba ocupado",
+        "kept_too_long": "esperó demasiado tiempo",
         "wake_not_allowed": "este programa no puede despertar a Bragnan",
         "internet_off": "el entorno aislado no tiene acceso a internet",
         "no_sandbox": "no hay entorno aislado de código en esta instancia",
@@ -13373,6 +13380,7 @@
       "create_automation": "Crear una automatización",
       "read_automation": "Leer una automatización",
       "change_automation": "Cambiar una automatización",
+      "finish_later": "Terminar más tarde",
       "set_morning_brief": "Configurar el resumen matutino",
       "create_automation_script": "Escribir un programa de automatización",
       "create_credential": "Guardar un nuevo acceso",
@@ -13558,6 +13566,7 @@
       "create_automation": "Prepara un trabajo a una hora fija o ante un evento, con tu aprobación.",
       "read_automation": "Lee una de tus automatizaciones con sus últimas ejecuciones, para descubrir por qué falla o cómo mejorarla.",
       "change_automation": "Cambia una de tus automatizaciones, después de que la apruebes.",
+      "finish_later": "Aplaza el resto del trabajo de una automatización para un mejor momento.",
       "set_morning_brief": "Configura, cambia o pausa tu resumen matutino, después de que lo apruebes.",
       "create_automation_script": "Escribe un pequeño programa para una automatización; lo apruebas antes.",
       "create_credential": "Crea una contraseña segura para una cuenta nueva y la guarda en tu bóveda.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Configura algo que sucede sin ti: según un horario, una vez en una fecha, cuando se crea, completa o asigna una tarea, cuando escribes ciertas palabras a Bragnan, o cuando ocurre algo en un servicio que has conectado. Puede entonces preguntarle algo a Bragnan, añadir una tarea o notificarte. Apruebas cada automatización antes de que comience.",
       "read_automation": "Lee una de tus automatizaciones: su configuración, su programa, cómo terminaron sus últimas ejecuciones, qué respondieron o imprimieron, y el cambio que espera tu respuesta. No cambia nada.",
       "change_automation": "Cambia el nombre, la solicitud, el tiempo o las palabras de una automatización, si te enteras solo de lo nuevo, si supera los límites de una solicitud, o la pausa y la vuelve a activar. Ves lo que era y en qué se convierte, y apruebas cada cambio antes de que se haga. Nunca aprueba un programa ni acepta por ti un cambio que Bragnan propone.",
+      "finish_later": "Una automatización que tiene que esperar un mejor momento, como la mañana, retoma su trabajo entonces, dentro de {$putOffDays} días. Conserva los mismos permisos y el mismo presupuesto, y nunca crea otra automatización. El mismo trabajo se puede aplazar {$putOffTimes} veces seguidas. Lo que espera está en el historial de la automatización, donde puedes empezarlo ahora o cancelarlo.",
       "set_morning_brief": "Establece la hora y los días de tu resumen matutino, qué revisa (calendario, tareas, recordatorios, correo, la bandeja de entrada de Bragnan), de qué quieres más, y si supera los límites de una solicitud, o lo pausa. Hay uno para cada persona. Apruebas cada cambio antes de que se aplique, y cada resumen es una solicitud a tu modelo. Nunca elimina tu resumen ni su historial: lo haces en su pantalla.",
       "create_automation_script": "Escribe un pequeño programa que vigila algo por ti, como un precio, un stock o nuevas ofertas de empleo, y se ejecuta por sí solo según un horario. Se ejecuta de forma aislada y solo accede a los sitios indicados. Cuando necesita software instalado, archivos que permanezcan o más de un minuto, se ejecuta junto a tu taller, que puede leer y nunca modificar. Lees el programa y lo apruebas antes de que se ejecute.",
       "create_credential": "Prepara una cuenta nueva en un sitio: crea una contraseña segura en el servidor y guarda el acceso en tu bóveda. El modelo nunca ve la contraseña; solo puede hacer que se rellene en ese sitio.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Abre una página en blanco en este navegador, para ver que se inicia y qué ven los sitios de él.",
     "openStopped": "Lee todo lo que encontró antes de detenerse y escribe allí para pedir el resto.",
     "goPast": "Desde su próxima ejecución, continúa por sí sola al alcanzar un límite en lugar de detenerse ahí. Puede costar más. Los presupuestos siguen deteniéndola.",
+    "startPutOff": "Empieza este trabajo en menos de un minuto, sin esperar su momento.",
     "putInBrief": "Desde el próximo resumen, cuenta lo que encuentran. En los días en que no llega el resumen, llegan solas.",
     "keepApart": "Nada cambia, y Bragnan no lo vuelve a proponer para estas.",
     "pages": {

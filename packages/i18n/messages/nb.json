@@ -5354,6 +5354,10 @@
       "cost": "Kostnad",
       "retry": "Prøv på nytt",
       "cancel": "Avbryt",
+      "startNow": "Start nå",
+      "putOff": "Venter til sin tid",
+      "putOffInfo": "Bragnan tar opp dette arbeidet igjen på dette tidspunktet, med de samme tillatelsene. Du kan starte det nå eller avbryte det.",
+      "putOffFound": "Det den fant, blir tatt vare på til da.",
       "causes": {
         "schedule": "Tidsplan",
         "catch_up": "Innhenting",
@@ -5361,7 +5365,8 @@
         "event": "Hendelse",
         "webhook": "Webhook",
         "manual": "Du",
-        "retry": "Prøv på nytt"
+        "retry": "Prøv på nytt",
+        "later": "Tidligere kjøring"
       },
       "statuses": {
         "queued": "I kø",
@@ -5388,6 +5393,8 @@
         "result_invalid": "resultatet kunne ikke leses",
         "state_too_large": "det beholdt for mye data (maks {$scriptStateKb} KB)",
         "wake_limit": "daglig grense for vekkinger nådd",
+        "agent_busy": "Bragnan var allerede opptatt",
+        "kept_too_long": "det ventet for lenge",
         "wake_not_allowed": "dette programmet kan ikke vekke Bragnan",
         "internet_off": "sandkassen har ingen internettilgang",
         "no_sandbox": "ingen kodesandkasse på denne instansen",
@@ -13373,6 +13380,7 @@
       "create_automation": "Opprett en automatisering",
       "read_automation": "Les en automatisering",
       "change_automation": "Endre en automatisering",
+      "finish_later": "Fullfør senere",
       "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
@@ -13558,6 +13566,7 @@
       "create_automation": "Setter opp arbeid som gjøres etter en tidsplan eller ved en hendelse, etter at du har godkjent det.",
       "read_automation": "Leser én av automatiseringene dine med de siste kjøringene, for å finne hvorfor den feiler eller hvordan den kan bli bedre.",
       "change_automation": "Endrer én av automatiseringene dine, etter at du godkjenner det.",
+      "finish_later": "Utsetter resten av en automasjons arbeid til et bedre tidspunkt.",
       "set_morning_brief": "Setter opp, endrer eller setter morgenbriefingen på pause, etter at du godkjenner den.",
       "create_automation_script": "Skriver et lite program for en automasjon; du godkjenner det før det kjører.",
       "create_credential": "Lager et sterkt passord for en ny konto og lagrer det i hvelvet ditt.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Setter opp noe som skjer uten deg: på en tidsplan, én gang på en dato, når en oppgave opprettes, fullføres eller tildeles, når du skriver bestemte ord til Bragnan, eller når noe skjer i en tjeneste du har koblet til. Den kan deretter spørre Bragnan om noe, legge til en oppgave eller varsle deg. Du godkjenner hver automatisering før den starter.",
       "read_automation": "Leser én av automatiseringene dine: innstillingene, programmet, hvordan de siste kjøringene endte, hva de svarte eller skrev ut, og endringen som venter på svaret ditt. Den endrer ingenting.",
       "change_automation": "Endrer navnet, forespørselen, tiden eller ordene til en automatisering, om du bare hører om det som er nytt, om den går forbi grensene for én forespørsel, eller setter den på pause og slår den på igjen. Du ser hva den var og hva den blir, og godkjenner hver endring før den gjøres. Den godkjenner aldri et program og godtar aldri for deg en endring som Bragnan foreslår.",
+      "finish_later": "En automasjon som må vente på et bedre tidspunkt, for eksempel morgenen, tar opp arbeidet sitt igjen da, innen {$putOffDays} dager. Den beholder de samme tillatelsene og det samme budsjettet, og oppretter aldri en ny automasjon. Det samme arbeidet kan utsettes {$putOffTimes} ganger på rad. Det som venter, ligger i automasjonens historikk, der du kan starte det nå eller avbryte det.",
       "set_morning_brief": "Setter tiden og dagene for morgenbriefen din, hva den ser på (kalender, oppgaver, påminnelser, e-post, innboksen til Bragnan), hva du vil ha mer av, og om den går forbi grensene for én forespørsel, eller setter den på pause. Det er én for hver person. Du godkjenner hver endring før den gjelder, og hver brief er en forespørsel til modellen din. Den fjerner aldri briefen din eller historikken dens: det gjør du på skjermen dens.",
       "create_automation_script": "Skriver et lite program som overvåker noe for deg, for eksempel en pris, en lagerbeholdning eller nye jobbtilbud, og kjører av seg selv etter en tidsplan. Det kjører isolert og når bare nettstedene som er oppført. Når det trenger installert programvare, filer som blir liggende eller mer enn ett minutt, kjører det ved siden av verkstedet ditt, som det kan lese og aldri endre. Du leser programmet og godkjenner det før det noen gang kjører.",
       "create_credential": "Forbereder en ny konto på et nettsted: lager et sterkt passord på serveren og holder påloggingen i hvelvet ditt. Modellen ser aldri passordet; den kan bare få det fylt inn på det nettstedet.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Åpner en tom side i denne nettleseren, for å se at den starter og hva nettstedene ser av den.",
     "openStopped": "Les alt den fant før den stoppet, og skriv der for å be om resten.",
     "goPast": "Fra neste kjøring går den videre av seg selv ved en grense i stedet for å stoppe der. Det kan koste mer. Budsjettene stopper den fortsatt.",
+    "startPutOff": "Starter dette arbeidet innen ett minutt, uten å vente til dets tidspunkt.",
     "putInBrief": "Fra neste oppsummering forteller den hva de finner. På dagene oppsummeringen ikke kommer, kommer de alene.",
     "keepApart": "Ingenting endres, og Bragnan foreslår det ikke igjen for disse.",
     "pages": {

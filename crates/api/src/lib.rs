@@ -1211,6 +1211,10 @@ pub fn router(state: AppState) -> Router {
             "/automations/runs/{run_id}/cancel",
             post(routes::automations::cancel),
         )
+        .route(
+            "/automations/runs/{run_id}/now",
+            post(routes::automations::start_now),
+        )
         .route("/hooks/{id}", post(routes::automations::receive))
         .route("/hooks/{id}/{token}", post(routes::automations::receive_at))
         .route(

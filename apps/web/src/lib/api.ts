@@ -3448,12 +3448,12 @@ export function useRemoveAutomationSignIn(id: string) {
 export function useAutomationRunAction() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" }) =>
-      action === "retry"
-        ? unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", { params: { path: { run_id: runId } } }))
-        : unwrap(
-            api.POST("/api/v1/automations/runs/{run_id}/cancel", { params: { path: { run_id: runId } } }),
-          ),
+    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" | "now" }) => {
+      const run = { params: { path: { run_id: runId } } };
+      if (action === "now") return unwrap(api.POST("/api/v1/automations/runs/{run_id}/now", run));
+      if (action === "cancel") return unwrap(api.POST("/api/v1/automations/runs/{run_id}/cancel", run));
+      return unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", run));
+    },
     onSuccess: (r) => qc.invalidateQueries({ queryKey: automationKeys.runs(r.automation_id) }),
   });
 }

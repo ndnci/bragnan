@@ -5354,6 +5354,10 @@
       "cost": "Kustannus",
       "retry": "Yritä uudelleen",
       "cancel": "Peruuta",
+      "startNow": "Aloita nyt",
+      "putOff": "Odottaa aikaansa",
+      "putOffInfo": "Bragnan ottaa tämän työn uudelleen käsittelyyn tähän aikaan samoilla käyttöoikeuksilla. Voit aloittaa sen nyt tai peruuttaa sen.",
+      "putOffFound": "Se, mitä se löysi, säilyy siihen asti.",
       "causes": {
         "schedule": "Aikataulu",
         "catch_up": "Kiinniottaminen",
@@ -5361,7 +5365,8 @@
         "event": "Tapahtuma",
         "webhook": "Webhook",
         "manual": "Sinä",
-        "retry": "Uudelleenyritys"
+        "retry": "Uudelleenyritys",
+        "later": "Aiempi ajo"
       },
       "statuses": {
         "queued": "Jonossa",
@@ -5388,6 +5393,8 @@
         "result_invalid": "sen tulosta ei voitu lukea",
         "state_too_large": "se säilytti liikaa tietoa (enintään {$scriptStateKb} kt)",
         "wake_limit": "päivittäinen herätysraja saavutettu",
+        "agent_busy": "Bragnan oli jo kiireinen",
+        "kept_too_long": "se odotti liian kauan",
         "wake_not_allowed": "tämä ohjelma ei saa herättää Bragnania",
         "internet_off": "hiekkalaatikolla ei ole internetyhteyttä",
         "no_sandbox": "tässä instanssissa ei ole koodihiekkalaatikkoa",
@@ -13373,6 +13380,7 @@
       "create_automation": "Luo automaatio",
       "read_automation": "Lue automaatio",
       "change_automation": "Muuta automaatiota",
+      "finish_later": "Viimeistele myöhemmin",
       "set_morning_brief": "Aseta aamukatsaus",
       "create_automation_script": "Kirjoita automaatio-ohjelma",
       "create_credential": "Tallenna uusi kirjautuminen",
@@ -13558,6 +13566,7 @@
       "create_automation": "Määrittää aikataulun tai tapahtuman perusteella tehtävän työn, kun olet hyväksynyt sen.",
       "read_automation": "Lukee yhden automaatiosi viimeisimpine suorituksineen selvittääkseen, miksi se epäonnistuu tai miten sitä voidaan parantaa.",
       "change_automation": "Muuttaa yhtä automaatiotasi hyväksyntäsi jälkeen.",
+      "finish_later": "Lykkää automaation jäljellä olevan työn parempaan aikaan.",
       "set_morning_brief": "Määrittää, muuttaa tai keskeyttää aamukatsauksesi, kun olet hyväksynyt sen.",
       "create_automation_script": "Kirjoittaa pienen ohjelman automaatiota varten; hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Luo vahvan salasanan uudelle tilille ja säilyttää sen holvissasi.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä, kun tehtävä luodaan, valmistuu tai määrätään, kun kirjoitat tiettyjä sanoja Bragnanille, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
       "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten sen viimeisimmät suoritukset päättyivät, mitä ne vastasivat tai tulostivat, ja muutoksen, joka odottaa vastaustasi. Se ei muuta mitään.",
       "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, kuuletko vain uudesta, meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen ja kytkee sen takaisin päälle. Näet, mitä se oli ja mitä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
+      "finish_later": "Automaatio, jonka on odotettava parempaa aikaa, kuten aamua, ottaa työnsä uudelleen käsittelyyn tuolloin, {$putOffDays} päivän kuluessa. Se säilyttää samat käyttöoikeudet ja saman budjetin eikä koskaan luo toista automaatiota. Saman työn voi lykätä {$putOffTimes} kertaa peräkkäin. Odottava työ on automaation historiassa, jossa voit aloittaa sen nyt tai peruuttaa sen.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se katsoo (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet), mitä haluat lisää, ja meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen. Jokaiselle henkilölle on yksi. Hyväksyt jokaisen muutoksen ennen kuin se tulee voimaan, ja jokainen katsaus on pyyntö mallillesi. Se ei koskaan poista katsaustasi tai sen historiaa: teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Avaa tyhjän sivun tässä selaimessa nähdäkseen, että se käynnistyy ja mitä sivustot näkevät siitä.",
     "openStopped": "Lue kaikki, mitä se löysi ennen pysähtymistään, ja kirjoita sinne pyytääksesi loput.",
     "goPast": "Seuraavasta ajostaan lähtien se jatkaa itsestään rajalla sen sijaan että pysähtyisi siihen. Se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen.",
+    "startPutOff": "Aloittaa tämän työn minuutin kuluessa odottamatta sen aikaa.",
     "putInBrief": "Seuraavasta raportista lähtien se kertoo, mitä ne löytävät. Niinä päivinä, kun raporttia ei tule, ne tulevat yksin.",
     "keepApart": "Mikään ei muutu, eikä Bragnan ehdota sitä uudelleen näille.",
     "pages": {

@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "Markerat {n} e-postmeddelande(n) i {address} som läst(a).",
   "marked_email_s_of_as_unread": "Markerat {n} e-postmeddelande(n) i {address} som oläst(a).",
   "sorted_emails_of": "Sorterat e-postmeddelanden i {address}.",
-  "no_email_was_moved": "Inget e-postmeddelande flyttades."
+  "no_email_was_moved": "Inget e-postmeddelande flyttades.",
+  "put_the_rest_of_this_work_off_to": "Resten av arbetet skjuts upp till {when}."
 }

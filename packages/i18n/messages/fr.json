@@ -5354,6 +5354,10 @@
       "cost": "Coût",
       "retry": "Relancer",
       "cancel": "Annuler",
+      "startNow": "Démarrer maintenant",
+      "putOff": "En attente de son heure",
+      "putOffInfo": "Bragnan reprend ce travail à cette heure, avec les mêmes autorisations. Vous pouvez le démarrer maintenant ou l’annuler.",
+      "putOffFound": "Ce qu’elle a trouvé est conservé jusque-là.",
       "causes": {
         "schedule": "Horaire",
         "catch_up": "Rattrapage",
@@ -5361,7 +5365,8 @@
         "event": "Événement",
         "webhook": "Webhook",
         "manual": "Vous",
-        "retry": "Relance"
+        "retry": "Relance",
+        "later": "Exécution précédente"
       },
       "statuses": {
         "queued": "En attente",
@@ -5388,6 +5393,8 @@
         "result_invalid": "son résultat n’a pas pu être lu",
         "state_too_large": "il a gardé trop de données ({$scriptStateKb} Ko au plus)",
         "wake_limit": "limite quotidienne de réveils atteinte",
+        "agent_busy": "Bragnan était déjà occupé",
+        "kept_too_long": "il a attendu trop longtemps",
         "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
         "internet_off": "le bac à sable n’a pas accès à internet",
         "no_sandbox": "pas de bac à sable de code sur cette instance",
@@ -13373,6 +13380,7 @@
       "create_automation": "Créer une automatisation",
       "read_automation": "Lire une automatisation",
       "change_automation": "Modifier une automatisation",
+      "finish_later": "Terminer plus tard",
       "set_morning_brief": "Configurer le résumé matinal",
       "create_automation_script": "Écrire un programme d’automatisation",
       "create_credential": "Enregistrer un nouvel identifiant",
@@ -13558,6 +13566,7 @@
       "create_automation": "Prépare un travail fait à heure fixe ou sur un événement, après votre accord.",
       "read_automation": "Lit une de vos automatisations avec ses dernières exécutions, pour trouver pourquoi elle échoue ou comment l’améliorer.",
       "change_automation": "Modifie une de vos automatisations, après votre approbation.",
+      "finish_later": "Reporte le reste du travail d’une automatisation à un moment plus propice.",
       "set_morning_brief": "Configure, modifie ou met en pause votre résumé matinal, après votre approbation.",
       "create_automation_script": "Écrit un petit programme pour une automatisation ; vous l’approuvez avant.",
       "create_credential": "Crée un mot de passe solide pour un nouveau compte et le garde dans votre coffre.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Configure quelque chose qui se produit sans vous : selon un calendrier, une fois à une date, lorsqu’une tâche est créée, terminée ou attribuée, lorsque vous écrivez certains mots à Bragnan, ou lorsque quelque chose se produit dans un service que vous avez connecté. Il peut ensuite demander quelque chose à Bragnan, ajouter une tâche ou vous notifier. Vous approuvez chaque automatisation avant qu’elle ne démarre.",
       "read_automation": "Lit une de vos automatisations : ses réglages, son programme, comment ses dernières exécutions se sont terminées, ce qu’elles ont répondu ou imprimé, et la modification qui attend votre réponse. Il ne change rien.",
       "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, que vous ne soyez informé que de ce qui est nouveau, qu’elle dépasse les limites d’une demande, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque changement avant qu’il soit effectué. Il n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
+      "finish_later": "Une automatisation qui doit attendre un moment plus propice, comme le matin, reprend son travail à ce moment-là, dans un délai de {$putOffDays} jours. Elle conserve les mêmes autorisations et le même budget, et ne crée jamais une autre automatisation. Le même travail peut être reporté {$putOffTimes} fois de suite. Ce qui est en attente se trouve dans l’historique de l’automatisation, où vous pouvez le démarrer maintenant ou l’annuler.",
       "set_morning_brief": "Définit l’heure et les jours de votre résumé du matin, ce qu’il examine (calendrier, tâches, rappels, e-mails, la boîte de réception de Bragnan), ce que vous voulez de plus, et s’il dépasse les limites d’une demande, ou le met en pause. Il y en a un pour chaque personne. Vous approuvez chaque changement avant qu’il s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
       "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et s’exécute tout seul selon un planning. Il s’exécute de manière isolée et n’accède qu’aux sites listés. Lorsqu’il a besoin de logiciels installés, de fichiers persistants ou de plus d’une minute, il s’exécute à côté de votre atelier, qu’il peut lire sans jamais le modifier. Vous lisez le programme et l’approuvez avant sa première exécution.",
       "create_credential": "Prépare un nouveau compte sur un site : crée un mot de passe solide sur le serveur et garde l’identifiant dans votre coffre. Le modèle ne voit jamais le mot de passe ; il peut seulement le faire remplir sur ce site.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Ouvre une page vide dans ce navigateur, pour voir s’il démarre et ce que les sites voient de lui.",
     "openStopped": "Lisez tout ce qu’il a trouvé avant de s’arrêter, et écrivez-y pour demander le reste.",
     "goPast": "Dès sa prochaine exécution, il continue tout seul à une limite au lieu de s’y arrêter. Cela peut coûter plus cher. Les budgets l’arrêtent toujours.",
+    "startPutOff": "Démarre ce travail dans la minute, sans attendre son heure.",
     "putInBrief": "À partir du prochain résumé, il donne ce qu’elles trouvent. Les jours sans résumé, elles arrivent seules.",
     "keepApart": "Rien ne change, et Bragnan ne le propose plus pour celles-ci.",
     "pages": {

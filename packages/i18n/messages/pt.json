@@ -5354,6 +5354,10 @@
       "cost": "Custo",
       "retry": "Repetir",
       "cancel": "Cancelar",
+      "startNow": "Iniciar agora",
+      "putOff": "Aguarda a sua hora",
+      "putOffInfo": "Bragnan retoma este trabalho nesta hora, com as mesmas permissões. Pode iniciá-lo agora ou cancelá-lo.",
+      "putOffFound": "O que encontrou fica guardado até lá.",
       "causes": {
         "schedule": "Agendamento",
         "catch_up": "Recuperação",
@@ -5361,7 +5365,8 @@
         "event": "Evento",
         "webhook": "Webhook",
         "manual": "O utilizador",
-        "retry": "Repetir"
+        "retry": "Repetir",
+        "later": "Execução anterior"
       },
       "statuses": {
         "queued": "Na fila",
@@ -5388,6 +5393,8 @@
         "result_invalid": "o resultado não pôde ser lido",
         "state_too_large": "manteve muitos dados (máx. {$scriptStateKb} KB)",
         "wake_limit": "limite diário de ativações atingido",
+        "agent_busy": "Bragnan já estava ocupado",
+        "kept_too_long": "esperou demasiado tempo",
         "wake_not_allowed": "este programa não pode acordar Bragnan",
         "internet_off": "o sandbox não tem acesso à internet",
         "no_sandbox": "nenhum sandbox nesta instância",
@@ -13373,6 +13380,7 @@
       "create_automation": "Criar uma automação",
       "read_automation": "Ler uma automação",
       "change_automation": "Alterar uma automação",
+      "finish_later": "Terminar mais tarde",
       "set_morning_brief": "Definir o resumo matinal",
       "create_automation_script": "Escrever um programa de automação",
       "create_credential": "Guardar um novo início de sessão",
@@ -13558,6 +13566,7 @@
       "create_automation": "Configura um trabalho feito num cronograma ou num evento, após a sua aprovação.",
       "read_automation": "Lê uma das suas automações com as suas últimas execuções, para descobrir por que falha ou como melhorá-la.",
       "change_automation": "Altera uma das suas automações, após a sua aprovação.",
+      "finish_later": "Adia o resto do trabalho de uma automação para uma altura mais adequada.",
       "set_morning_brief": "Configura, altera ou pausa o seu resumo matinal, após a sua aprovação.",
       "create_automation_script": "Escreve um pequeno programa para uma automação; aprova-o antes de executar.",
       "create_credential": "Cria uma palavra-passe forte para uma nova conta e mantém-na no seu cofre.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Configura algo que acontece sem si: num agendamento, uma vez numa data, quando uma tarefa é criada, concluída ou atribuída, quando escreve certas palavras para Bragnan, ou quando algo acontece num serviço que conectou. Pode então perguntar algo a Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de ela começar.",
       "read_automation": "Lê uma das suas automações: as suas definições, o seu programa, como terminaram as suas últimas execuções, o que responderam ou imprimiram, e a mudança que aguarda a sua resposta. Não altera nada.",
       "change_automation": "Altera o nome, o pedido, o horário ou as palavras de uma automação, se apenas ouve o que é novo, se ultrapassa os limites de um pedido, ou a pausa e a liga novamente. Vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Nunca aprova um programa e nunca aceita por si uma alteração que Bragnan propõe.",
+      "finish_later": "Uma automação que tem de esperar por uma altura mais adequada, como a manhã, retoma o seu trabalho nessa altura, dentro de {$putOffDays} dias. Mantém as mesmas permissões e o mesmo orçamento e nunca cria outra automação. O mesmo trabalho pode ser adiado {$putOffTimes} vezes seguidas. O que está em espera fica no histórico da automação, onde o pode iniciar agora ou cancelar.",
       "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele examina (calendário, tarefas, lembretes, e-mail, a caixa de entrada de Bragnan), o que quer mais, e se ele ultrapassa os limites de um pedido, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes que se aplique, e cada resumo é um pedido ao seu modelo. Nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente num horário definido. É executado em isolamento e acede apenas aos sites listados. Quando precisa de software instalado, de ficheiros persistentes ou de mais de um minuto, é executado ao lado da sua oficina, que pode ler e nunca alterar. Lê o programa e aprova-o antes de ele ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Abre uma página em branco neste navegador, para ver se ele inicia e o que os sites veem dele.",
     "openStopped": "Leia tudo o que ele encontrou antes de parar, e escreva ali para pedir o restante.",
     "goPast": "A partir da próxima execução, ele continua por conta própria num limite em vez de parar ali. Pode custar mais. Os orçamentos continuam a pará-lo.",
+    "startPutOff": "Inicia este trabalho dentro de um minuto, sem esperar pela sua hora.",
     "putInBrief": "A partir do próximo resumo, informa o que elas encontram. Nos dias em que o resumo não vem, elas vêm sozinhas.",
     "keepApart": "Nada muda, e o Bragnan não volta a propor isto para estas.",
     "pages": {

@@ -5354,6 +5354,10 @@
       "cost": "Cost",
       "retry": "Retry",
       "cancel": "Cancel",
+      "startNow": "Start now",
+      "putOff": "Waits for its time",
+      "putOffInfo": "Bragnan takes this work up again at this time, with the same permissions. You can start it now or cancel it.",
+      "putOffFound": "What it found is kept until then.",
       "causes": {
         "schedule": "Schedule",
         "catch_up": "Catch-up",
@@ -5361,7 +5365,8 @@
         "event": "Event",
         "webhook": "Webhook",
         "manual": "You",
-        "retry": "Retry"
+        "retry": "Retry",
+        "later": "Earlier run"
       },
       "statuses": {
         "queued": "Queued",
@@ -5388,6 +5393,8 @@
         "result_invalid": "its result could not be read",
         "state_too_large": "it kept too much data ({$scriptStateKb} KB at most)",
         "wake_limit": "daily limit of wakes reached",
+        "agent_busy": "Bragnan was already busy",
+        "kept_too_long": "it waited too long",
         "wake_not_allowed": "this program may not wake Bragnan",
         "internet_off": "the sandbox has no internet access",
         "no_sandbox": "no code sandbox on this instance",
@@ -13373,6 +13380,7 @@
       "create_automation": "Create an automation",
       "read_automation": "Read an automation",
       "change_automation": "Change an automation",
+      "finish_later": "Finish later",
       "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
@@ -13558,6 +13566,7 @@
       "create_automation": "Sets up work done on a schedule or on an event, after you approve it.",
       "read_automation": "Reads one of your automations with its last runs, to find why it fails or how to make it better.",
       "change_automation": "Changes one of your automations, after you approve it.",
+      "finish_later": "Puts the rest of an automation’s work off to a better time.",
       "set_morning_brief": "Sets up, changes or pauses your morning brief, after you approve it.",
       "create_automation_script": "Writes a small program for an automation; you approve it before it runs.",
       "create_credential": "Makes a strong password for a new account and keeps it in your vault.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, when you write certain words to Bragnan, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, what they answered or printed, and the change that waits for your answer. It changes nothing.",
       "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
+      "finish_later": "An automation that has to wait for a better time, such as the morning, takes its work up again then, within {$putOffDays} days. It keeps the same permissions and the same budget, and never creates another automation. The same work can be put off {$putOffTimes} times in a row. What waits is in the history of the automation, where you can start it now or cancel it.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it.",
     "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
     "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it.",
+    "startPutOff": "Starts this work within a minute, without waiting for its time.",
     "putInBrief": "From the next brief, it tells what they find. On the days the brief does not come, they come alone.",
     "keepApart": "Nothing changes, and Bragnan does not propose it again for these.",
     "pages": {

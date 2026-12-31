@@ -5354,6 +5354,10 @@
       "cost": "Xərc",
       "retry": "Təkrar cəhd",
       "cancel": "Ləğv et",
+      "startNow": "İndi başlat",
+      "putOff": "Öz vaxtını gözləyir",
+      "putOffInfo": "Bragnan bu işi həmin vaxt eyni icazələrlə yenidən götürür. Siz onu indi başlada və ya ləğv edə bilərsiniz.",
+      "putOffFound": "Tapdığı o vaxta qədər saxlanılır.",
       "causes": {
         "schedule": "Cədvəl",
         "catch_up": "Yaxalama",
@@ -5361,7 +5365,8 @@
         "event": "Hadisə",
         "webhook": "Vebhook",
         "manual": "Siz",
-        "retry": "Təkrar cəhd"
+        "retry": "Təkrar cəhd",
+        "later": "Əvvəlki işə salma"
       },
       "statuses": {
         "queued": "Növbədə",
@@ -5388,6 +5393,8 @@
         "result_invalid": "nəticəsi oxuna bilmədi",
         "state_too_large": "çox məlumat saxladı (ən çoxu {$scriptStateKb} KB)",
         "wake_limit": "gündəlik oyanma limitinə çatıldı",
+        "agent_busy": "Bragnan artıq məşğul idi",
+        "kept_too_long": "çox uzun gözlədi",
         "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
         "internet_off": "sandboxun internetə çıxışı yoxdur",
         "no_sandbox": "bu nüsxədə kod sandboxu yoxdur",
@@ -13373,6 +13380,7 @@
       "create_automation": "Avtomatlaşdırma yarat",
       "read_automation": "Avtomatlaşdırmanı oxu",
       "change_automation": "Avtomatlaşdırmanı dəyiş",
+      "finish_later": "Sonra bitir",
       "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
@@ -13558,6 +13566,7 @@
       "create_automation": "Siz təsdiq etdikdən sonra cədvəl və ya hadisə əsasında iş qurur.",
       "read_automation": "Avtomatlaşdırmalarınızdan birini son işləmələri ilə oxuyur, niyə uğursuz olduğunu və ya onu necə yaxşılaşdıracağını tapmaq üçün.",
       "change_automation": "Siz təsdiq etdikdən sonra avtomatlaşdırmalarınızdan birini dəyişir.",
+      "finish_later": "Avtomatlaşdırmanın qalan işini daha əlverişli vaxta təxirə salır.",
       "set_morning_brief": "Səhər brifinqinizi təsdiq etdikdən sonra qurur, dəyişir və ya dayandırır.",
       "create_automation_script": "Avtomatlaşdırma üçün kiçik proqram yazır; işə düşməzdən əvvəl siz təsdiq edirsiniz.",
       "create_credential": "Yeni hesab üçün güclü şifrə yaradır və onu seyfinizdə saxlayır.",
@@ -13743,6 +13752,7 @@
       "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir dəfə müəyyən tarixdə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, Bragnana müəyyən sözlər yazdıqda və ya qoşduğunuz xidmətdə bir şey baş verdikdə. Daha sonra Bragnana bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
       "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi, nə cavab verdikləri və ya çap etdikləri və cavabınızı gözləyən dəyişiklik. Heç nəyi dəyişmir.",
       "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, yalnız yeni olanı eşitmək istədiyinizi, bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə salıb yenidən işə saldığını dəyişir. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan qəbul etmir.",
+      "finish_later": "Daha əlverişli vaxtı, məsələn, səhəri gözləməli olan avtomatlaşdırma işini həmin vaxt {$putOffDays} gün ərzində yenidən götürür. O, eyni icazələri və eyni büdcəni saxlayır və heç vaxt başqa avtomatlaşdırma yaratmır. Eyni iş ardıcıl olaraq {$putOffTimes} dəfə təxirə salına bilər. Gözləyən iş avtomatlaşdırmanın tarixçəsində olur, orada onu indi başlada və ya ləğv edə bilərsiniz.",
       "set_morning_brief": "Səhər brifinqinizin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələnlər qutusu), nədən daha çox istədiyinizi və bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə saldığını təyin edir. Hər şəxs üçün biri var. Hər dəyişikliyi tətbiq olunmazdan əvvəl təsdiq edirsiniz və hər brifinq modelinizə bir sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında siz edirsiniz.",
       "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
@@ -17429,6 +17439,7 @@
     "tryBrowser": "Bu brauzerdə boş səhifə açır ki, onun başladığını və saytların ondan nə gördüyünü görəsiniz.",
     "openStopped": "Dayanmazdan əvvəl tapdığı hər şeyi oxuyun və qalanını istəmək üçün orada yazın.",
     "goPast": "Növbəti işə salınmasından etibarən o, hüdudda dayanmaq əvəzinə özü davam edir. Daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
+    "startPutOff": "Bu işi vaxtını gözləmədən bir dəqiqə ərzində başladır.",
     "putInBrief": "Növbəti xülasədən etibarən onların tapdıqlarını deyir. Xülasənin gəlmədiyi günlərdə tək gəlirlər.",
     "keepApart": "Heç nə dəyişmir və Bragnan bunlar üçün bir daha təklif etmir.",
     "pages": {
