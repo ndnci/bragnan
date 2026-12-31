@@ -182,7 +182,7 @@ test("a page holds the explorer of the files, and a shortcut to one of them @rec
   const options = page.getByRole("dialog", { name: "Files and folders" });
   await options.getByRole("combobox", { name: "Folder" }).click();
   await page.getByRole("option", { name: "Trip to Lisbon" }).click();
-  await options.getByText("Come back to the last folder").click();
+  await options.getByRole("switch", { name: /^Come back to the last folder/ }).click();
   await options.getByRole("button", { name: "Add a widget" }).click();
   const explorer = page.getByTestId("page-tile").first();
   await expect(explorer.getByRole("option", { name: "Packing list.md" })).toBeVisible();
@@ -195,7 +195,7 @@ test("a page holds the explorer of the files, and a shortcut to one of them @rec
   await list.getByRole("button", { name: /^Shortcut to a file/ }).click();
   const shortcut = page.getByRole("dialog", { name: "Shortcut to a file" });
   await shortcut.getByRole("combobox", { name: "File" }).click();
-  await page.getByRole("option", { name: "Lisbon, day by day.md" }).click();
+  await page.getByRole("option", { name: "Lisbon, day by day.md", exact: true }).click();
   await shortcut.getByRole("button", { name: "Add a widget" }).click();
   const card = page.getByTestId("page-tile").nth(1);
   await card.getByRole("button", { name: /^Lisbon, day by day\.md/ }).click();
