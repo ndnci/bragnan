@@ -41,39 +41,27 @@ Things to know:
 
 ## Webhooks
 
-A webhook automation gets a URL and a secret. The secret is shown once, when created or rotated.
-It is stored encrypted by the vault, and key rotation re-wraps it like every other sealed value.
+A service that calls Bragnan starts a webhook automation. What people do on the screen is in the guide,
+[Webhooks](../guide/webhooks.md); this is what matters to those who run the server.
 
-The URL is `https://<your instance>/api/v1/hooks/<automation id>`. It must be reachable by the
-sender: if the instance is not public, expose only `/api/v1/hooks/` through your reverse proxy.
-
-The sender signs each request:
-
-```text
-X-Bragnan-Timestamp: <Unix seconds>
-X-Bragnan-Signature: v1=<hex HMAC-SHA256 of "<timestamp>.<raw body>" keyed with the secret>
-```
-
-For example, in a shell:
-
-```sh
-ts=$(date +%s)
-body='{"order":42}'
-sig=$(printf '%s.%s' "$ts" "$body" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.* //')
-curl -sS -X POST "$URL" -H 'Content-Type: application/json' \
-  -H "X-Bragnan-Timestamp: $ts" -H "X-Bragnan-Signature: v1=$sig" --data "$body"
-```
+- The address is `https://<your instance>/api/v1/hooks/<automation id>`, with the secret after it for a service that signs
+  nothing. It must be reachable by the service: if the instance is not public, let only `/api/v1/hooks/` through your reverse
+  proxy.
+- A reverse proxy often logs the addresses it is asked for. Bragnan leaves the secret out of its own logs; leave `/api/v1/hooks/`
+  out of those of the proxy, or read them as you would read a password.
+- Secrets are stored encrypted by the vault, and key rotation re-wraps them like every other sealed value.
+- The clock of the server must be right: a signature that says its time is refused beyond 5 minutes.
 
 | Answer | Meaning |
 | --- | --- |
-| `202` | Accepted: a run is queued. |
-| `401` | Bad or missing signature, stale timestamp, or the automation is unknown, paused or not a webhook. All look the same. |
-| `409` | This exact delivery was already received (replay). |
-| `413` | The body is over 64 KiB. |
-| `429` | More than 60 deliveries in the last hour for this automation. |
+| `202` | Accepted: a run is queued. Also for a call that already arrived and for GitHub's check of the address, which start nothing. |
+| `401` | Nothing proves where the call comes from, or the automation is unknown, paused or not a webhook. All look the same to the caller; the owner reads the reason on the automation. |
+| `409` | This exact call was already received, from a program that signs Bragnan's own way. |
+| `413` | The body is over 256 KiB. |
+| `429` | The automation already started 60 times in the last hour. |
 
-The body reaches the agent as quoted data, never as instructions. JSON stays JSON; anything else
-is kept as text, cut at 16 000 characters.
+The body reaches the agent as quoted data, never as instructions. JSON stays JSON, a form becomes an object, and anything else is
+kept as text; the agent reads the first 16 000 characters.
 
 ## Programs
 

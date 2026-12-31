@@ -487,12 +487,16 @@ pub async fn webhook(
     else {
         return Err(Error::not_found().into());
     };
+    let at = crate::other_domain::called(&state, &headers)
+        .await
+        .map(|name| bragnan_channels::webhook_url(&format!("https://{name}"), channel.as_str()));
     let headers: Vec<(String, String)> = headers
         .iter()
         .filter_map(|(k, v)| Some((k.as_str().to_owned(), v.to_str().ok()?.to_owned())))
         .collect();
     let query = pairs(query.as_deref())?;
     let hook = Hook {
+        at: at.as_deref(),
         get: method == Method::GET,
         headers: &headers,
         query: &query,

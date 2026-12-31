@@ -4838,7 +4838,8 @@
         "feature_settled": "Xüsusiyyət üçün sorğunuz",
         "domain_failing": "Domenlə bağlı problem",
         "setting_request": "Parametr sorğusu",
-        "setting_settled": "Parametr üçün sorğunuz"
+        "setting_settled": "Parametr üçün sorğunuz",
+        "domain_former": "Köhnə ünvan hələ də istifadə olunur"
       },
       "apps": {
         "request": "İstənilən tətbiq və ya bacarıq",
@@ -5116,7 +5117,7 @@
       "monthly": "{interval, plural, one {Hər ay} other {Hər # ay}} {day} günündə {time}-da",
       "custom": "Planlaşdır {rule}",
       "once": "Bir dəfə",
-      "webhook": "İmzalanmış webhook-da",
+      "webhook": "Xidmət zəng edəndə (webhook)",
       "manual": "Əllə",
       "minutes": "{count, plural, one {Hər dəqiqə} other {Hər # dəqiqə}}",
       "service": "{service} xidmətində “{event}” baş verdikdə",
@@ -5194,20 +5195,80 @@
       "taskTitle": "İlk tapşırıq: “{title}”"
     },
     "webhook": {
-      "intro": "Xarici sistem bu avtomatlaşdırmanı imzalı HTTP sorğusu ilə işə salır. Saxladıqdan sonra sirri yaradın.",
-      "title": "Vebhook sirri",
-      "noSecret": "Hələ sirr yoxdur: çatdırılmalar rədd edilir.",
-      "hasSecret": "Bir sirr təyin edilib. Bir daha göstərilməyəcək.",
+      "intro": "Başqa bir xidmət orada nəsə baş verəndə bu avtomatlaşdırmanı başladır: ödəniş, yeni məsələ, göndərilmiş forma. Əvvəlcə onu yadda saxlayın, sonra hansı xidmətin zəng edəcəyini seçin.",
+      "title": "Zəng edən xidmət",
+      "noSecret": "Hələ sirr yoxdur: zənglər rədd edilir.",
       "create": "Sirri yaradın",
-      "rotate": "Sirri dəyişdirin",
-      "rotateConfirm": "Cari sirr dərhal işləməyi dayandırır. Davam edilsin?",
+      "rotate": "Sirri dəyişdir",
+      "rotateConfirm": "Xidmətin hazırda malik olduğu şey dərhal işləməyi dayandıracaq, siz ona yenisini verənə qədər. Davam edilsin?",
       "shownOnce": "İndi kopyalayın: bir daha göstərilməyəcək",
-      "url": "URL",
+      "url": "Ünvan",
       "secret": "Sirr",
       "howTo": "Bədəni X-Bragnan-Timestamp (Unix saniyələri) və X-Bragnan-Signature ilə POST edin: v1='<sirrlə “timestamp.body” nin hex HMAC-SHA256-sı>'.",
       "copy": "{what} kopyalayın",
       "copyShort": "Kopyala",
-      "copied": "Kopyalandı"
+      "copied": "Kopyalandı",
+      "help": "Baş verəni bu Bragnanın ünvanına göndərir və zəngin ondan gəldiyini sübut edir.",
+      "who": "Hansı xidmət zəng edir?",
+      "whoPlaceholder": "Xidmət seçin",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standart Webhooks",
+        "address": "İmzasız başqa xidmət",
+        "bragnan": "Sizin proqramınız"
+      },
+      "schemesHint": {
+        "github": "Depo və ya təşkilatın push, məsələ, buraxılış… hadisələri, GitHub tərəfindən imzalanır.",
+        "stripe": "Ödənişlər, abunələr, fakturalar… Stripe tərəfindən imzalanır.",
+        "standard": "Bu ümumi standarta əməl edən və ya Svix vasitəsilə göndərən xidmətlər.",
+        "address": "Yalnız ünvan istəyənlər üçün: forma, qoşulmuş ev, monitor. Ünvanın özü sirrdir.",
+        "bragnan": "Yazdığınız skript və ya tətbiq, hər zəngi bir sirlə imzalayır."
+      },
+      "steps": {
+        "github": "Sirri burada yaradın. Sonra GitHub-da Settings, Webhooks, Add webhook bölməsini açın: ünvanı və sirri yapışdırın, məzmun növü kimi application/json seçin.",
+        "stripe": "Stripe idarə panelində bu ünvanla bir endpoint (hadisə təyinatı) əlavə edin və hadisələrini seçin. Stripe sonra whsec_ ilə başlayan imzalama sirri göstərir: onu buraya yapışdırın.",
+        "standard": "Bu ünvanı xidmətə verin. O, sonra ən çox whsec_ ilə başlayan imzalama sirri göstərir: onu buraya yapışdırın.",
+        "address": "Ünvanı yaradın, sonra onu xidmətdə webhook və ya URL adlanan sahəyə yapışdırın.",
+        "bragnan": "Sirri yaradın, sonra proqramınızın hər zəngini onunla imzalayın."
+      },
+      "addressLessSafe": "İmzadan daha az təhlükəsizdir: bu ünvanı oxuyan hər kəs avtomatlaşdırmanı başlada bilər. Onu yalnız bu xidmətə verin və görünübsə, başqasını yaradın.",
+      "given": "Xidmətin verdiyi sirr",
+      "givenWrong": "Bu, bu xidmətin sirrinə oxşamır. Onu tam şəkildə yenidən kopyalayın.",
+      "save": "Sirri yadda saxla",
+      "saved": "Sirr yadda saxlanıldı. Növbəti zəng onunla yoxlanılacaq.",
+      "createAddress": "Ünvanı yarat",
+      "newAddress": "Başqa ünvan yarat",
+      "tryBody": "Göndərəcəyi şey (istəyə bağlı)",
+      "try": "Sına",
+      "tried": "Xidmət zəng etmiş kimi bir dəqiqə ərzində başlayır.",
+      "calls": "Son zənglər",
+      "noCalls": "Hələ heç nə gəlməyib. Burada sınayın və ya xidmətdən test göndərin.",
+      "otherHost": "Bu, bu Bragnanın başqa ünvanı olan {host} vasitəsilə gəldi. İşləyir, amma xidmətə yuxarıdakı ünvanı verin.",
+      "outcomes": {
+        "started": "Başladı",
+        "ping": "Ünvan yoxlanıldı",
+        "test": "Test",
+        "repeated": "Artıq alınıb",
+        "unsigned": "Rədd edildi: imzalanmayıb",
+        "signature": "Rədd edildi: yanlış gizli açar",
+        "late": "Rədd edildi: yanlış vaxt",
+        "too_large": "Rədd edildi: çox böyük",
+        "too_many": "Rədd edildi: çox sayda",
+        "paused": "Rədd edildi: dayandırılıb"
+      },
+      "outcomesInfo": {
+        "started": "Çağırış qəbul edildi və avtomatlaşdırmanı başlatdı.",
+        "ping": "Xidmət yalnız ünvanın işlədiyini yoxladı: heç nə başladılmadı.",
+        "test": "Siz bunu buradan sınadınız.",
+        "repeated": "Xidmət eyni şeyi yenidən göndərdi: heç nə iki dəfə başladılmadı.",
+        "unsigned": "Çağırışda onun haradan gəldiyini sübut edən heç nə yoxdur. Yuxarıda seçilmiş xidmətin düzgün olduğunu və ona gizli açarın verildiyini yoxlayın.",
+        "signature": "Çağırış başqa bir gizli açarla edildi. Gizli açarı yenidən kopyalayın və ya hər iki tərəfdə dəyişdirin.",
+        "late": "Çağırış bu serverin saatından {$webhookMinutes} dəqiqədən çox fərqli bir vaxt göstərir. Hər ikisinin saatını yoxlayın.",
+        "too_large": "Çağırış {$webhookKb} KB-dan böyükdür. Xidmətdə daha az hadisə və ya daha az təfərrüat seçin.",
+        "too_many": "Avtomatlaşdırma webhook vasitəsilə saatda ən çox {$runsPerHour} dəfə başlayır. Xidmətdə daha az hadisə seçin.",
+        "paused": "Avtomatlaşdırma dayandırılıb. Çağırışları yenidən qəbul etmək üçün onu davam etdirin."
+      }
     },
     "signIns": {
       "title": "İstifadə edə biləcəyi girişlər",
@@ -12798,10 +12859,7 @@
     "main": {
       "title": "{domain}-i əsas domain et",
       "intro": "{domain} {main} əvəzinə bu Bragnanın ünvanı olur.",
-      "passkeys": "Passkeylər bir domainə aiddir: insanlar bir dəfə şifrələri və ya başqa üsulla daxil olur, sonra yenidən passkey əlavə edir.",
-      "signIn": "Google, Microsoft, Dropbox və ya tək giriş provayderində qeydiyyatdan keçmiş giriş tətbiqləri bu yeni qayıdış ünvanına ehtiyac duyur:",
-      "webhooks": "Digər xidmətlərə verilən ünvanlar (webhooklar, poçt provayderləri) yeni domainə dəyişir.",
-      "former": "{main} təsdiqlənmiş domain olaraq qalır və ziyarətçilərini yenisinə yönləndirir, beləliklə köhnə linklər işləməyə davam edir.",
+      "former": "{main} saxlayın: o, təsdiqlənmiş domen kimi burada qalır. Ziyarətçiləri yeni ünvana yönləndirir və Bragnan hələ də ona müraciət edən xidmətlərə və cihazlara cavab verir. Dəyişiklikdən sonra bu ekran hansıların hələ də bunu etdiyini göstərir.",
       "confirmTitle": "{domain}-i əsas domain etmək?",
       "confirm": "Onu əsas domain et",
       "platformStarted": "{platform} Bragnanı {domain} ünvanında yenidən başladır. Bir neçə dəqiqə ərzində orada daxil olun.",
@@ -12815,6 +12873,91 @@
       "password": "Şifrəniz",
       "passwordWhy": "Bragnan'ın ünvanını dəyişdirmək onu yenidən başladır: şifrəniz yenidən tələb olunur.",
       "start": "Əsas domen et"
+    },
+    "moves": {
+      "title": "Hələ də {domain} bilənlər",
+      "intro": "{main} indi əsas domendir. {domain} hələ də işləyir, ona görə də aşağıdakı ünvanları dəyişdirdiyiniz müddətdə heç nə itmir.",
+      "keep": "Nə qədər ki, ona müraciət edən bir şey var, {domain} saxlayın və yeniləyin: sizdən sonra onu alan şəxs oraya hələ də göndərilənləri alacaq.",
+      "by": {
+        "administrator": "Hər xidmətdə dəyişdirmək üçün",
+        "people": "Hər bir şəxsin etməsi üçün",
+        "itself": "Bragnan bunu özü edir"
+      },
+      "called": "Köhnə ünvandan istifadə edir",
+      "calledInfo": "O, sonuncu dəfə {when} {domain} vasitəsilə gəldi. Ona yeni ünvanı verin.",
+      "openPage": "{name} səhifəsini açın",
+      "chat": "{name} tətbiqinin parametrlərində mesajları qəbul edən ünvanı dəyişdirin.",
+      "chatItself": "Bragnan yenidən başladıqda {name} tətbiqinə yeni ünvanı verir.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Şifrəsi olmayan, yalnız keçid açarı olan şəxslər",
+          "text": "{count, plural, one {# nəfər yalnız keçid açarı ilə daxil olur} other {# nəfər yalnız keçid açarı ilə daxil olur}}, və keçid açarı yalnız bir domen üzərində işləyir. Onlara yeni ünvanda daxil olmaq üçün şifrə və ya başqa bir üsul lazımdır, əks halda geri daxil ola bilməzlər."
+        },
+        "passkeys": {
+          "name": "Keçid açarları",
+          "text": "Keçid açarı bir domendə işləyir. {count, plural, one {# şəxs} other {# şəxs}} bir dəfə öz şifrəsi ilə və ya başqa üsulla daxil olmalı, sonra keçid açarını yenidən əlavə etməlidir."
+        },
+        "oidc": {
+          "name": "Vahid giriş (OpenID Connect)",
+          "text": "Bu qayıdış ünvanını giriş provayderində əlavə edin. O vaxta qədər insanlar yeni ünvanda bu üsulla daxil ola bilməzlər."
+        },
+        "saml": {
+          "name": "Vahid giriş (SAML)",
+          "text": "Giriş provayderinə Bragnanın yeni təsvirini və ya onun yeni cavab ünvanını verin."
+        },
+        "scim": {
+          "name": "Şirkət kataloqu",
+          "text": "Kataloqun öz insanlarını və qruplarını göndərdiyi ünvanı dəyişdirin."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Bu qayıdış ünvanını Google Cloud konsolunda OAuth müştərisinə əlavə edin. Artıq qoşulmuş hesablar işləməyə davam edir."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Bu qayıdış ünvanını Microsoft Entra-da tətbiq qeydiyyatına əlavə edin. Artıq qoşulmuş hesablar işləməyə davam edir."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Bu qayıdış ünvanını Dropbox konsolunda tətbiqə əlavə edin. Artıq qoşulmuş hesablar işləməyə davam edir."
+        },
+        "github_sign_in": {
+          "name": "GitHub hesabının qoşulması",
+          "text": "GitHub tətbiqinin parametrlərində qayıdış ünvanını və quraşdırma ünvanını dəyişdirin."
+        },
+        "github": {
+          "name": "GitHub-da nə baş verir",
+          "text": "GitHub öz hadisələrini yeni ünvana göndərir. Bragnan bunu GitHub-da dəyişir; əgər dəyişə bilməyibsə, tətbiqin parametrlərinə yazılmalı olan ünvan burada göstərilir."
+        },
+        "mail": {
+          "name": "Gələn e-poçt",
+          "text": "Domeninizin e-poçtunu daşıyan xidmətdə gələn mesajları qəbul edən ünvanın başlanğıcını dəyişdirin."
+        },
+        "hooks": {
+          "name": "Xidmətin başlatdığı avtomatlaşdırmalar",
+          "text": "{count, plural, one {# avtomatlaşdırmanın} other {# avtomatlaşdırmanın}} başqa bir xidmətə verilmiş ünvanı var. Hər bir şəxs yenisini avtomatlaşdırmada tapır və xidmətə verir."
+        },
+        "banks": {
+          "name": "Bank hesabları",
+          "text": "{count, plural, one {# şəxs} other {# şəxs}} bank xidmətində öz açarından istifadə edir: bankı yenidən qoşmazdan əvvəl bu qayıdış ünvanını orada əlavə edir."
+        },
+        "programs": {
+          "name": "Açardan istifadə edən proqramlar",
+          "text": "{count, plural, one {# açar} other {# açar}} istifadədədir. Onlardan istifadə edən proqramlarda ünvanın başlanğıcını dəyişdirin."
+        },
+        "devices": {
+          "name": "Telefonlar, kompüterlər və genişləndirmələr",
+          "text": "{count, plural, one {# cihaz} other {# cihaz}} daxil olub. Kompüterlər yeni ünvana özləri keçir; telefonlar və brauzer genişlənmələri onu təklif edir, şəxs qəbul edir."
+        }
+      },
+      "settle": {
+        "button": "Hər şey dəyişdirildi",
+        "title": "Hər şey dəyişdirildi?",
+        "message": "Bu siyahı yox olur. {domain} qalır və kimsə onu yenidən çağırsa, siyahı geri qayıdır.",
+        "late": "{count, plural, one {# şey hələ də} other {# şey hələ də}} {domain} vasitəsilə gəldi. Siyahı yox olur və növbəti dəfə kimsə onu çağıranda geri qayıdır.",
+        "confirm": "Hər şey dəyişdirildi",
+        "done": "Qeyd edildi. Köhnə domen hələ də işləyir."
+      }
     }
   },
   "github": {
@@ -16950,7 +17093,8 @@
       "check": "Növbəti avtomatik yoxlamanı gözləmədən, domenin indi buraya yönləndirib-yönləndirmədiyinə baxır.",
       "platform": "Bragnanı işlədən platformadan bu ünvanda da öz sertifikatı ilə cavab verməsini xahiş edir.",
       "mail": "E-poçt ünvanları bundan sonra bu domenlə bitə bilər. Növbəti ekran bunun üçün nə əlavə ediləcəyini göstərir.",
-      "main": "Bu domen bu Bragnanın ünvanı olur, linklərində və e-poçtlarında olan. Nəyin dəyişdiyi əvvəlcə göstərilir."
+      "main": "Bu domen bu Bragnanın ünvanı olur, linklərində və e-poçtlarında olan. Nəyin dəyişdiyi əvvəlcə göstərilir.",
+      "settled": "Xidmətlər və insanlar yeni ünvanı aldıqdan sonra bu siyahını kənara qoyur. Əgər nəsə hələ də köhnədən istifadə edirsə, o, özü geri qayıdır."
     },
     "storage": {
       "test": "Hər şeyin işlədiyini görmək üçün orada kiçik bir fayl yazır, oxuyur və silir.",
@@ -16979,8 +17123,9 @@
       "save": "Emalatxananın indiki vəziyyətinin nüsxəsini saxlayır ki, sonra ona qayıda biləsiniz."
     },
     "secret": {
-      "create": "Digər xidmətin zənglərinə qoşduğu sirri yaradır ki, onların ondan gəldiyini sübut etsin. Bir dəfə göstərilir.",
-      "rotate": "Yeni sirr yaradır. Bu avtomatlaşdırmanı çağıran xidmətə onu vermək lazımdır: köhnəsi işləməyi dayandırır."
+      "create": "Zənglərin haradan gəldiyini sübut edən sirri yaradır. O, bir dəfə göstərilir.",
+      "rotate": "Yeni sirr yaradır. Bu avtomatlaşdırmanı çağıran xidmətə onu vermək lazımdır: köhnəsi işləməyi dayandırır.",
+      "save": "Bragnan hər zəngi onunla yoxlayır. O, şifrələnmiş şəkildə saxlanılır və bir daha göstərilmir."
     },
     "repair": "Bragnan bu işləmənin niyə uğursuz olduğunu tapır və təmir təklif edir. Hər dəyişikliyi siz təsdiq edirsiniz.",
     "antivirus": "Fayllar artıq malik olduğunuz antivirusla, bu serverdə və ya başqa bir serverdə yoxlanılır.",
@@ -17065,7 +17210,8 @@
       "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
-    }
+    },
+    "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir."
   },
   "asGoal": {
     "title": "Məqsəd",

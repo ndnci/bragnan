@@ -197,7 +197,11 @@ impl ChatChannel for Sms {
         let fields: Vec<(String, String)> = url::form_urlencoded::parse(hook.body)
             .map(|(k, v)| (k.into_owned(), v.into_owned()))
             .collect();
-        if !self.signed(&self.webhook, &fields, hook.header("x-twilio-signature")) {
+        if !self.signed(
+            hook.at.unwrap_or(&self.webhook),
+            &fields,
+            hook.header("x-twilio-signature"),
+        ) {
             return Err(Error::new(
                 ErrorKind::Unauthenticated,
                 "Invalid or missing signature.",
@@ -321,6 +325,7 @@ mod tests {
         let sig = STANDARD.encode(hmac::sign(&key, data.as_bytes()).as_ref());
         let headers = [("x-twilio-signature".to_owned(), sig)];
         let hook = Hook {
+            at: None,
             get: false,
             headers: &headers,
             query: &[],
@@ -354,6 +359,28 @@ mod tests {
             ..hook
         };
         assert!(ChatChannel::webhook(&s, &forged).is_err());
+
+        // Twilio signs the address it calls, which may be another domain of the instance (ADR-0265).
+        let old = "https://old.example.test/api/v1/channels/sms/webhook";
+        let data = data.replace("https://b.example.test/api/v1/channels/sms/webhook", old);
+        let sig = STANDARD.encode(hmac::sign(&key, data.as_bytes()).as_ref());
+        let headers = [("x-twilio-signature".to_owned(), sig)];
+        let by_the_old = Hook {
+            at: Some(old),
+            headers: &headers,
+            ..hook
+        };
+        assert!(ChatChannel::webhook(&s, &by_the_old).is_ok());
+        assert!(
+            ChatChannel::webhook(
+                &s,
+                &Hook {
+                    at: None,
+                    ..by_the_old
+                }
+            )
+            .is_err()
+        );
     }
 
     #[test]

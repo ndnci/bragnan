@@ -218,6 +218,7 @@ const OPEN: &[&str] = &[
     "GET /github/setup",
     "POST /github/webhook",
     "POST /hooks/{id}",
+    "POST /hooks/{id}/{token}",
     "POST /invitations/accept",
     "POST /invitations/preview",
     "GET /oauth/callback",
@@ -235,8 +236,8 @@ const OPEN: &[&str] = &[
     "POST /shared/answer",
     "POST /shared/app",
 ];
-/// Refuses a wrong signature as it would refuse a stranger.
-const SIGNED: &str = "POST /hooks/{id}";
+/// Refuse a wrong signature, or a wrong secret in the address, as they would refuse a stranger.
+const SIGNED: &[&str] = &["POST /hooks/{id}", "POST /hooks/{id}/{token}"];
 
 #[tokio::test]
 async fn a_member_reaches_nothing_of_administration_and_a_guest_changes_nothing() {
@@ -254,7 +255,7 @@ async fn a_member_reaches_nothing_of_administration_and_a_guest_changes_nothing(
         // What answers without an account has no role to look at.
         let (s, _) = i.send(&nobody, method.as_str(), &path, json!({})).await;
         let name = format!("{method} {}", &template["/api/v1".len()..]);
-        if s != StatusCode::UNAUTHORIZED || name == SIGNED {
+        if s != StatusCode::UNAUTHORIZED || SIGNED.contains(&name.as_str()) {
             open.push(name);
             continue;
         }

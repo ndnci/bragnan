@@ -175,6 +175,9 @@ pub struct Hook<'a> {
     pub headers: &'a [(String, String)],
     pub query: &'a [(String, String)],
     pub body: &'a [u8],
+    /// Its address, when the app called another domain of this instance than the main one: some sign it, and the app
+    /// was not given the new one yet (ADR-0265).
+    pub at: Option<&'a str>,
 }
 
 impl Hook<'_> {
