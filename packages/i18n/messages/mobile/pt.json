@@ -310,7 +310,8 @@
     "close": "Fechar",
     "done": "Concluído",
     "monthBefore": "Mês anterior",
-    "monthAfter": "Próximo mês"
+    "monthAfter": "Próximo mês",
+    "noDay": "Nenhum dia"
   },
   "api": {
     "title": "Ligar {name}?",

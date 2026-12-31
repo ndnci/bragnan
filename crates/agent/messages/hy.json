@@ -377,6 +377,7 @@
   "looked_at_page_s": "Դիտվել է {n} էջ։",
   "made_the_page": "Ստեղծվել է «{page}» էջը։",
   "changed_the_page": "Փոփոխվել է «{page}» էջը։",
+  "changed_the_data_of_pages": "Փոխվել են էջերի տվյալները ({n})։",
   "found_thing_s_in_bragnan": "Bragnan-ում գտնվել է {found} իր։",
   "delete": "Ջնջել՝",
   "the_column_of_the_table": "«{table}» աղյուսակի «{name}» սյունակը՝ իր պարունակությամբ",

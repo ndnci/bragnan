@@ -2312,7 +2312,11 @@
       "domain_taken": "Een andere pagina staat al op dit domein.",
       "for_pages": "Dit domein is gereserveerd voor een pagina: stop daar eerst mee.",
       "in_trash": "Dit bevindt zich in de prullenbak. Zet het eerst terug.",
-      "not_in_trash": "Alleen wat in de prullenbak zit, kan definitief worden verwijderd. Verplaats het eerst naar de prullenbak."
+      "not_in_trash": "Alleen wat in de prullenbak zit, kan definitief worden verwijderd. Verplaats het eerst naar de prullenbak.",
+      "value_circle": "Deze formule heeft zichzelf nodig, direct of via andere gegevens.",
+      "value_unknown": "Deze formule noemt gegevens die niet bestaan.",
+      "value_computed": "Dit is berekend: het kan niet worden ingetypt.",
+      "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -13632,6 +13636,7 @@
       "list_data_copies": "De kopieën van gegevens bekijken",
       "list_pages": "De pagina's bekijken",
       "change_page": "Een pagina maken of wijzigen",
+      "change_page_data": "De gegevens van pagina's maken of wijzigen",
       "find_things": "Iets vinden op basis van het adres of de naam",
       "delete_things": "Dingen verwijderen",
       "addresses_remove": "Een adres verwijderen"
@@ -13820,6 +13825,7 @@
       "list_data_copies": "Leest waar de kopieën van je verbonden services zijn, en waarom een kopie vastzit.",
       "list_pages": "Leest de lijst van je pagina's, en wat een ervan bevat.",
       "change_page": "Maakt een pagina voor je, of voegt toe, wijzigt en verwijdert wat erop staat.",
+      "change_page_data": "Wijzigt een getal, een datum of een plaats die de widgets van je pagina's delen.",
       "find_things": "Zegt wat er achter een adres van Bragnan zit dat je plakt, of vindt wat je hebt op basis van de naam.",
       "delete_things": "Verwijdert wat je vraagt te verwijderen: kluisitems, automatiseringen, tabellen, pagina's, vaardigheden, bestanden…",
       "addresses_remove": "Verwijdert een van je aliassen of tijdelijke adressen."
@@ -14008,6 +14014,7 @@
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
       "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je eigen foto's of een kant-en-klare foto erachter of haalt deze weg, en voegt widgets toe, wijzigt of verwijdert ze, wanneer je erom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet zou kunnen openen.",
+      "change_page_data": "Maakt, wijzigt of verwijdert de gegevens die de widgets van je pagina's delen, zoals een aantal gasten, een datum, een stad of een totaal dat uit een tabel wordt berekend, wanneer je erom vraagt. Elke widget die ze gebruikt, volgt, op al je pagina's. Wanneer anderen een van deze pagina's zien, word je eerst gevraagd. Gegevens die het verwijdert, zijn voorgoed weg. Op een pagina die iemand met je deelt, wijzigt het alleen de waarde van de gegevens, wanneer je die pagina mag wijzigen.",
       "find_things": "Plak het adres van iets in Bragnan, of geef de naam: een kluisitem, een bestand, een taak, een tabel, een pagina, een automatisering, een vaardigheid, een app. Bragnan leest wat voor soort ding het is, de naam, een paar feiten zoals de status of de grootte, en wat er gebruik van maakt. Het leest nooit het wachtwoord of de sleutel van een kluisitem, en het ziet alleen wat je zelf kunt openen. Het verandert niets.",
       "delete_things": "Verwijdert wat je vraagt, één ding of meerdere tegelijk: kluisitems, automatiseringen, tabellen of hun kolommen, pagina's, mensen, vaardigheden, pakketten en apps, definitief. Bestanden en mappen gaan naar de prullenbak, waar je ze kunt terugzetten. Je ziet eerst de naam van elk ding en wat er gebruik van maakt, en je antwoordt elke keer; voor een kluisitem antwoordt geen enkele instelling voor je. Als een van hen niet kan worden verwijderd, wordt geen enkele verwijderd. Wat een app bewaart, blijft, voor het geval je die opnieuw installeert. Een item dat uit je wachtwoordbeheerder komt, of dat iemand met je heeft gedeeld, wordt nooit verwijderd.",
       "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen."
@@ -17144,6 +17151,11 @@
       "what": "Een notitie of een vastgezet antwoord wordt voorgoed verwijderd. Wat ergens anders in Bragnan vandaan komt, blijft daar.",
       "do": "Verwijderen"
     },
+    "pageValue": {
+      "title": "“{name}” verwijderen?",
+      "what": "{count, plural, =0 {Geen enkele pagina gebruikt het.} one {# pagina gebruikt het: de widgets ervan zeggen dat het weg is.} other {# pagina's gebruiken het: de widgets ervan zeggen dat het weg is.}} Dit kan niet ongedaan worden gemaakt.",
+      "do": "Verwijderen"
+    },
     "pageShare": {
       "title": "Deze pagina niet meer delen met {name}?",
       "what": "Hij verdwijnt onmiddellijk van hun lijst. Je kunt hem later weer met hen delen.",
@@ -17593,7 +17605,11 @@
       "invite": "Opent Mensen, waar je een gedeelde ruimte maakt en iemand daarvoor uitnodigt.",
       "put": "Iedereen die het adres heeft, ziet de hier vermelde widgets. Je kunt de pagina op elk moment van het web halen.",
       "update": "Bezoekers zien de pagina zoals hij nu is, op hetzelfde adres.",
-      "keep": "Bewaart deze keuzes. Het adres blijft hetzelfde."
+      "keep": "Bewaart deze keuzes. Het adres blijft hetzelfde.",
+      "settings": "De naam, de afbeelding en de kleur van deze pagina, de gegevens die de widgets ervan delen, en wie ze ziet.",
+      "dataNew": "Voegt een getal, een datum, een plaats of een keuze toe die meerdere widgets kunnen gebruiken.",
+      "dataHere": "Laat de widgets van deze pagina het gebruiken. Het blijven dezelfde gegevens: hier gewijzigd, verandert het ook op de andere pagina's.",
+      "dataWhere": "Toont alleen de rijen van de tabel die bij de gegevens van deze pagina horen, zoals die van één stad. Wanneer de gegevens veranderen, veranderen de rijen ook. De tabel zelf behoudt al zijn rijen."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -17770,7 +17786,6 @@
       "last": "Laatste kaarten"
     },
     "form": {
-      "edit": "Naam en uiterlijk",
       "name": "Naam",
       "icon": "Symbool",
       "iconUsual": "Het gebruikelijke",
@@ -17805,6 +17820,10 @@
       "table": {
         "name": "Tabel",
         "about": "Een van je tabellen, of een van zijn weergaven, altijd up-to-date."
+      },
+      "values": {
+        "name": "Gegevens",
+        "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Wijzig er hier een, en ze veranderen allemaal."
       },
       "app": {
         "name": "App",
@@ -18234,6 +18253,139 @@
     },
     "file": {
       "gone": "Het is er niet meer, of het is niet met je gedeeld."
+    },
+    "settings": {
+      "open": "Instellingen",
+      "title": "Instellingen van deze pagina",
+      "tabs": {
+        "looks": "Naam en uiterlijk",
+        "data": "Gegevens",
+        "sharing": "Delen"
+      }
+    },
+    "data": {
+      "title": "Gegevens van deze pagina",
+      "intro": "Een aantal gasten, een datum, een plaats: schrijf het één keer, en elke widget die het gebruikt, volgt, op deze pagina en op je andere. Bragnan kan het ook wijzigen, wanneer je erom vraagt.",
+      "introSeen": "Wat de widgets van deze pagina delen. Wat elk ervan waard is, wordt in de widgets gewijzigd, door degenen die de pagina mogen wijzigen.",
+      "none": "Nog geen gegevens.",
+      "full": "Je hebt {max} gegevens, zoveel als er kunnen zijn. Verwijder er een om een andere toe te voegen.",
+      "new": "Nieuwe gegevens",
+      "change": "Deze gegevens wijzigen",
+      "make": "Aanmaken",
+      "elsewhere": "Je andere gegevens",
+      "here": "Hier gebruiken",
+      "edit": "“{name}” wijzigen",
+      "delete": "“{name}” verwijderen",
+      "nothing": "Nog niets",
+      "workedOut": "Berekend",
+      "workedOutAbout": "Het komt uit een formule of uit een tabel. Het verandert vanzelf en wordt niet ingetypt.",
+      "onEvery": "Op al je pagina's",
+      "onSome": "{count, plural, =0 {Op geen enkele pagina} one {Op # pagina} other {Op # pagina's}}",
+      "label": "Naam",
+      "labelAbout": "Wat mensen lezen, zoals “Gasten”.",
+      "nameStays": "Schrijf in een notitie of een titel {name}. Die naam verandert nooit, zodat wat het gebruikt, blijft werken.",
+      "kind": "Wat het is",
+      "kinds": {
+        "number": {
+          "name": "Getal",
+          "about": "Een hoeveelheid, een prijs, een percentage"
+        },
+        "text": {
+          "name": "Tekst",
+          "about": "Een paar woorden"
+        },
+        "date": {
+          "name": "Datum",
+          "about": "Een dag"
+        },
+        "choice": {
+          "name": "Keuze",
+          "about": "Een van de keuzes die je opgeeft"
+        },
+        "switch": {
+          "name": "Ja of nee",
+          "about": "Aan of uit"
+        },
+        "place": {
+          "name": "Plaats",
+          "about": "Een stad, voor het weer of een kaart"
+        },
+        "places": {
+          "name": "Lijst van plaatsen",
+          "about": "Meerdere plaatsen op volgorde, elk met een dag en een notitie"
+        }
+      },
+      "from": "Waar het vandaan komt",
+      "ways": {
+        "typed": "Getypt",
+        "formula": "Een formule",
+        "table": "Een tabel"
+      },
+      "waysAbout": {
+        "typed": "Je typt het hier of in een widget.",
+        "formula": "Het wordt berekend uit je andere gegevens en volgt die.",
+        "table": "Het telt de rijen van een tabel, of telt een van de kolommen op, altijd actueel."
+      },
+      "formula": "Formule",
+      "formulaAbout": "Bijvoorbeeld prijs * gasten. Ook: round, min, max, avg, if, en today voor de dag van vandaag. Een datum is een aantal dagen: twee datums worden van elkaar afgetrokken.",
+      "putIn": "Invullen:",
+      "viewAbout": "Alleen de rijen die deze weergave toont.",
+      "counted": "Wat er geteld wordt",
+      "rows": "Het aantal rijen",
+      "choices": "Keuzes",
+      "choicesAbout": "Typ er een en druk op Enter.",
+      "unit": "Eenheid",
+      "unitAbout": "Kies er een, of typ een woord zoals “gasten”.",
+      "unitNone": "Geen",
+      "units": "Eenheden",
+      "min": "Minimum",
+      "max": "Maximum",
+      "step": "Stap",
+      "limitsAbout": "Deze kunnen leeg blijven. Met een minimum en een maximum wordt een schuifbalk getoond.",
+      "worth": "Zijn waarde",
+      "everywhere": "Op al je pagina's",
+      "everywhereAbout": "Uit: alleen de pagina's die je kiest kunnen het gebruiken. Wie een pagina ziet, krijgt alleen de gegevens die die pagina gebruikt.",
+      "pages": "Pagina's die het kunnen gebruiken",
+      "pagesChoose": "Pagina's kiezen",
+      "yes": "Ja",
+      "no": "Nee",
+      "gone": "“{name}” staat niet meer in de gegevens van deze pagina.",
+      "problem": {
+        "formula": "Deze formule geeft niets: er staat iets verkeerd in, of ze deelt door nul.",
+        "missing": "De formule heeft gegevens nodig die leeg zijn of verwijderd zijn.",
+        "table": "De tabel, de weergave of de kolom is weg, of je kunt die niet zien."
+      },
+      "waits": "Wacht op zijn gegevens: ze zijn leeg of verwijderd.",
+      "tableWaits": "De rijen volgen gegevens die leeg zijn of verwijderd zijn. Vul ze in om ze te zien.",
+      "placeAdd": "Een plaats toevoegen",
+      "placeUp": "“{name}” omhoog verplaatsen",
+      "placeDown": "“{name}” omlaag verplaatsen",
+      "placeRemove": "“{name}” verwijderen",
+      "placeDay": "Dag bij “{name}”",
+      "placeDayHint": "Dag",
+      "placeNote": "Notitie over “{name}”",
+      "placeNoteHint": "Notitie",
+      "shown": "Wat het toont",
+      "shownAbout": "Elk ervan kan in de widget worden gewijzigd, tenzij het berekend is.",
+      "choose": "Kiezen",
+      "follows": "Gegevens die de getallen ervan volgen",
+      "followsAbout": "Een formule of een besturingselement van dit antwoord met dezelfde naam haalt daar zijn waarde vandaan.",
+      "noneToFollow": "Er is geen getal, datum of ja-of-nee in de gegevens van deze pagina.",
+      "whose": "Waar het vandaan komt",
+      "own": {
+        "place": "Een stad",
+        "date": "Een dag"
+      },
+      "shared": "Gegevens van de pagina",
+      "followed": "Welke",
+      "followedAbout": "Wanneer die verandert, verandert deze widget ook.",
+      "where": "Alleen de rijen die overeenkomen",
+      "whereAbout": "De tabel volgt de gegevens van deze pagina: wijzig ze en er worden andere rijen getoond.",
+      "whereAdd": "Gegevens volgen",
+      "whereNone": "Geen gegevens van deze pagina horen bij een kolom van deze tabel.",
+      "whereColumn": "Kolom van voorwaarde {n}",
+      "whereValue": "Gegevens van voorwaarde {n}",
+      "whereRemove": "Voorwaarde {n} verwijderen"
     }
   },
   "signInProtection": {

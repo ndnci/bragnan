@@ -2312,7 +2312,11 @@
       "domain_taken": "Another page is already at this domain.",
       "for_pages": "This domain is kept for a page: stop that first.",
       "in_trash": "This is in the trash. Restore it first.",
-      "not_in_trash": "Only what is in the trash can be deleted for good. Move it to the trash first."
+      "not_in_trash": "Only what is in the trash can be deleted for good. Move it to the trash first.",
+      "value_circle": "This formula needs itself, directly or through other data.",
+      "value_unknown": "This formula names data that does not exist.",
+      "value_computed": "This is computed: it cannot be typed.",
+      "value_needed": "Other data is computed from this one. Change its formula first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -13632,6 +13636,7 @@
       "list_data_copies": "See the copies of data",
       "list_pages": "Look at the pages",
       "change_page": "Make or change a page",
+      "change_page_data": "Make or change the data of pages",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
       "addresses_remove": "Remove an address"
@@ -13820,6 +13825,7 @@
       "list_data_copies": "Reads where the copies from your connected services are, and why one is stuck.",
       "list_pages": "Reads the list of your pages, and what one of them holds.",
       "change_page": "Makes a page for you, or adds, changes and removes what is on one.",
+      "change_page_data": "Changes a number, a date or a place that the widgets of your pages share.",
       "find_things": "Says what is behind an address of Bragnan that you paste, or finds what you have by its name.",
       "delete_things": "Deletes what you ask it to delete: vault items, automations, tables, pages, skills, files…",
       "addresses_remove": "Removes one of your aliases or temporary addresses."
@@ -14008,6 +14014,7 @@
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
       "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
       "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
       "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
       "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
@@ -17144,6 +17151,11 @@
       "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
       "do": "Remove"
     },
+    "pageValue": {
+      "title": "Delete “{name}”?",
+      "what": "{count, plural, =0 {No page uses it.} one {# page uses it: its widgets say that it is gone.} other {# pages use it: their widgets say that it is gone.}} This cannot be undone.",
+      "do": "Delete"
+    },
     "pageShare": {
       "title": "Stop sharing this page with {name}?",
       "what": "It leaves their list at once. You can share it with them again later.",
@@ -17593,7 +17605,11 @@
       "invite": "Opens People, where you create a shared space and invite somebody to it.",
       "put": "Anyone who has the address sees the widgets listed here. You can take the page off at any time.",
       "update": "Visitors see the page as it is now, at the same address.",
-      "keep": "Keeps these choices. The address stays the same."
+      "keep": "Keeps these choices. The address stays the same.",
+      "settings": "The name, the picture and the colour of this page, the data its widgets share, and who sees it.",
+      "dataNew": "Adds a number, a date, a place or a choice that several widgets can use.",
+      "dataHere": "Lets the widgets of this page use it. It stays the same data: changed here, it changes on the other pages too.",
+      "dataWhere": "Shows only the rows of the table that go with data of this page, such as those of one town. When the data changes, the rows change too. The table itself keeps all its rows."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -17770,7 +17786,6 @@
       "last": "Last cards"
     },
     "form": {
-      "edit": "Name and looks",
       "name": "Name",
       "icon": "Symbol",
       "iconUsual": "The usual one",
@@ -17805,6 +17820,10 @@
       "table": {
         "name": "Table",
         "about": "One of your tables, or one of its views, always up to date."
+      },
+      "values": {
+        "name": "Data",
+        "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change."
       },
       "app": {
         "name": "App",
@@ -18234,6 +18253,139 @@
     },
     "file": {
       "gone": "It is no longer there, or it is not shared with you."
+    },
+    "settings": {
+      "open": "Settings",
+      "title": "Settings of this page",
+      "tabs": {
+        "looks": "Name and looks",
+        "data": "Data",
+        "sharing": "Sharing"
+      }
+    },
+    "data": {
+      "title": "Data of this page",
+      "intro": "A number of guests, a date, a place: write it once, and every widget that uses it follows, on this page and on your others. Bragnan can change it too, when you ask.",
+      "introSeen": "What the widgets of this page share. What each one is worth is changed in the widgets, by those who may change the page.",
+      "none": "No data yet.",
+      "full": "You have {max} pieces of data, as many as there can be. Delete one to add another.",
+      "new": "New data",
+      "change": "Change this data",
+      "make": "Create",
+      "elsewhere": "Your other data",
+      "here": "Use here",
+      "edit": "Change “{name}”",
+      "delete": "Delete “{name}”",
+      "nothing": "Nothing yet",
+      "workedOut": "Computed",
+      "workedOutAbout": "It comes from a formula or from a table. It changes by itself, and is not typed.",
+      "onEvery": "On all your pages",
+      "onSome": "{count, plural, =0 {On no page} one {On # page} other {On # pages}}",
+      "label": "Name",
+      "labelAbout": "What people read, such as “Guests”.",
+      "nameStays": "In a note or a title, write {name}. That name never changes, so that what uses it goes on.",
+      "kind": "What it is",
+      "kinds": {
+        "number": {
+          "name": "Number",
+          "about": "A quantity, a price, a percentage"
+        },
+        "text": {
+          "name": "Text",
+          "about": "A few words"
+        },
+        "date": {
+          "name": "Date",
+          "about": "A day"
+        },
+        "choice": {
+          "name": "Choice",
+          "about": "One of the choices you list"
+        },
+        "switch": {
+          "name": "Yes or no",
+          "about": "On or off"
+        },
+        "place": {
+          "name": "Place",
+          "about": "A city, for the weather or a map"
+        },
+        "places": {
+          "name": "List of places",
+          "about": "Several places in order, each with a day and a note"
+        }
+      },
+      "from": "Where it comes from",
+      "ways": {
+        "typed": "Typed",
+        "formula": "A formula",
+        "table": "A table"
+      },
+      "waysAbout": {
+        "typed": "You type it here or in a widget.",
+        "formula": "It is computed from your other data, and follows it.",
+        "table": "It counts the rows of a table, or adds up one of its columns, always up to date."
+      },
+      "formula": "Formula",
+      "formulaAbout": "For example price * guests. Also: round, min, max, avg, if, and today for the day it is. A date is a number of days: two dates are subtracted.",
+      "putIn": "Put in:",
+      "viewAbout": "Only the rows this view shows.",
+      "counted": "What is counted",
+      "rows": "The number of rows",
+      "choices": "Choices",
+      "choicesAbout": "Type one, then Enter.",
+      "unit": "Unit",
+      "unitAbout": "Choose one, or type a word such as “guests”.",
+      "unitNone": "None",
+      "units": "Units",
+      "min": "Least",
+      "max": "Most",
+      "step": "Step",
+      "limitsAbout": "These can stay empty. With a least and a most, a slider is shown.",
+      "worth": "Its value",
+      "everywhere": "On all your pages",
+      "everywhereAbout": "Off, only the pages you choose can use it. Those who see a page only get the data that page uses.",
+      "pages": "Pages that can use it",
+      "pagesChoose": "Choose pages",
+      "yes": "Yes",
+      "no": "No",
+      "gone": "“{name}” is not in the data of this page any more.",
+      "problem": {
+        "formula": "This formula gives nothing: something is written wrong in it, or it divides by zero.",
+        "missing": "Its formula needs data that is empty or was deleted.",
+        "table": "Its table, its view or its column is gone, or you cannot see it."
+      },
+      "waits": "Waiting for its data: it is empty, or was deleted.",
+      "tableWaits": "Its rows follow data that is empty or was deleted. Fill it in to see them.",
+      "placeAdd": "Add a place",
+      "placeUp": "Move “{name}” up",
+      "placeDown": "Move “{name}” down",
+      "placeRemove": "Remove “{name}”",
+      "placeDay": "Day at “{name}”",
+      "placeDayHint": "Day",
+      "placeNote": "Note about “{name}”",
+      "placeNoteHint": "Note",
+      "shown": "What it shows",
+      "shownAbout": "Each one can be changed in the widget, unless it is computed.",
+      "choose": "Choose",
+      "follows": "Data that its numbers follow",
+      "followsAbout": "A formula or a control of this answer that has the same name takes its value from there.",
+      "noneToFollow": "There is no number, date or yes-or-no in the data of this page.",
+      "whose": "Where it comes from",
+      "own": {
+        "place": "A city",
+        "date": "A day"
+      },
+      "shared": "Data of the page",
+      "followed": "Which one",
+      "followedAbout": "When it changes, this widget changes too.",
+      "where": "Only the rows that match",
+      "whereAbout": "The table follows the data of this page: change it, and other rows are shown.",
+      "whereAdd": "Follow data",
+      "whereNone": "No data of this page goes with a column of this table.",
+      "whereColumn": "Column of condition {n}",
+      "whereValue": "Data of condition {n}",
+      "whereRemove": "Remove condition {n}"
     }
   },
   "signInProtection": {

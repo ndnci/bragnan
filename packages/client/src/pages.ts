@@ -3,12 +3,14 @@
 import contract from "../../../contracts/page-tiles.json";
 import { inOrder, type Place } from "./grid";
 import { parseMarkdown } from "./markdown";
+import { blankNames, type FollowedColumn } from "./values";
 import { readView } from "./views";
 
 export const TILE_KINDS = [
   "answer",
   "note",
   "table",
+  "values",
   "app",
   "agenda",
   "tasks",
@@ -111,6 +113,14 @@ export interface TileConfig {
   /** Of a timer. */
   minutes?: number;
   file_id?: string;
+  /** Data that widgets share, by name (`values.ts`): what a widget of data shows, and what the formulas of an answer follow. */
+  values?: string[];
+  follows?: string[];
+  /** Of a table: only the rows whose column is what the value is worth. */
+  where?: FollowedColumn[];
+  /** Of the weather and of a countdown, in the place of their own. */
+  place_value?: string;
+  day_value?: string;
   folder_id?: string;
   /** Of the explorer: it opens on the folder left last, on this device. */
   last?: true;
@@ -189,7 +199,7 @@ export const configOf = (config: unknown): TileConfig =>
 
 /** The first words of a text, without what draws it: for a small picture of the tile. */
 export function firstWords(text: string, most = 90): string {
-  const plain = text
+  const plain = blankNames(text)
     .replace(/(`{3,}|~{3,})[\s\S]*?(\1|$)/g, " ")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^[\s>#*+-]+|[*_`|]/gm, " ")

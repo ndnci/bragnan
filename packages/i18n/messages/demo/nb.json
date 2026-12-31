@@ -141,7 +141,16 @@
     "ask": "Å spørre",
     "question": "Følger takrennene med taket? Og hvem tar bort de gamle taksteinene?",
     "glance": "I et blikk",
-    "trains": "Tog til Lisboa"
+    "trains": "Tog til Lisboa",
+    "party": "Hagefest",
+    "guests": "Gjester",
+    "perGuest": "Pris per gjest",
+    "partyTotal": "Totalt",
+    "partyDay": "Festdag",
+    "town": "By",
+    "theParty": "Festen",
+    "order": "Å bestille",
+    "toOrder": "- Stoler til **{guests}**\n- Brød, salater og drikke: {total} maksimalt\n- Spør naboene før {party_day}"
   },
   "life": {
     "gardenVisit": "Hageplan med Leo",

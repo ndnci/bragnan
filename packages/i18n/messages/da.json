@@ -2312,7 +2312,11 @@
       "domain_taken": "En anden side ligger allerede på dette domæne.",
       "for_pages": "Dette domæne er reserveret til en side: stop det først.",
       "in_trash": "Dette ligger i papirkurven. Gendan det først.",
-      "not_in_trash": "Kun det, der ligger i papirkurven, kan slettes permanent. Flyt det til papirkurven først."
+      "not_in_trash": "Kun det, der ligger i papirkurven, kan slettes permanent. Flyt det til papirkurven først.",
+      "value_circle": "Denne formel har brug for sig selv, direkte eller gennem andre data.",
+      "value_unknown": "Denne formel nævner data, der ikke findes.",
+      "value_computed": "Dette er beregnet: det kan ikke skrives ind.",
+      "value_needed": "Andre data beregnes ud fra dette. Ændr først dets formel."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -13632,6 +13636,7 @@
       "list_data_copies": "Se kopierne af data",
       "list_pages": "Se på siderne",
       "change_page": "Opret eller ændr en side",
+      "change_page_data": "Opret eller ændr sidenes data",
       "find_things": "Find noget ud fra dets adresse eller navn",
       "delete_things": "Slet ting",
       "addresses_remove": "Fjern en adresse"
@@ -13820,6 +13825,7 @@
       "list_data_copies": "Læser, hvor kopierne fra dine tilknyttede tjenester er, og hvorfor en sidder fast.",
       "list_pages": "Læser listen over dine sider og hvad en af dem indeholder.",
       "change_page": "Opretter en side til dig eller tilføjer, ændrer og fjerner det, der er på den.",
+      "change_page_data": "Ændrer et tal, en dato eller et sted, som dine siders widgets deler.",
       "find_things": "Fortæller, hvad der ligger bag en adresse på Bragnan, som du indsætter, eller finder det, du har, ud fra dets navn.",
       "delete_things": "Sletter det, du beder den om at slette: boks-elementer, automatiseringer, tabeller, sider, færdigheder, filer…",
       "addresses_remove": "Fjerner et af dine aliaser eller en af dine midlertidige adresser."
@@ -14008,6 +14014,7 @@
       "list_data_copies": "Læser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabel, hvor mange rækker, hvad den venter på, og hvad der ikke kunne gemmes. Den ændrer intet.",
       "list_pages": "Læser navnene på dine sider og, for én side, hvad hver widget viser: dens type, dens titel, de første ord i en note eller i et fastgjort svar. Den ændrer intet og ser aldrig siderne hos en anden.",
       "change_page": "Laver en side, giver den et andet navn, symbol eller farve, lægger et af dine billeder eller et klart foto bag den eller tager det af, og tilføjer, ændrer eller fjerner dens widgets, når du beder om det. Når andre ser siden, bliver du spurgt først. En note eller et fastgjort svar, den fjerner, er væk for altid. Sletning af en side er en anden handling, som spørger dig hver gang. Den kan ikke vise noget der, som du ikke selv kunne åbne.",
+      "change_page_data": "Opretter, ændrer eller sletter de data, som dine siders widgets deler, såsom et antal gæster, en dato, en by eller en total beregnet ud fra en tabel, når du beder om det. Hver widget, der bruger det, følger med, på alle dine sider. Når andre ser en af disse sider, bliver du spurgt først. Data, det sletter, er væk for altid. På en side, som nogen deler med dig, ændrer det kun, hvad dataene er værd, når du må ændre den side.",
       "find_things": "Indsæt adressen på noget i Bragnan, eller angiv dets navn: et boks-element, en fil, en opgave, en tabel, en side, en automatisering, en færdighed, en app. Bragnan læser, hvilken slags ting det er, dens navn, nogle få fakta såsom dens status eller størrelse, og hvad der bruger den. Den læser aldrig adgangskoden eller nøglen til et boks-element, og den ser kun det, du selv kan åbne. Den ændrer intet.",
       "delete_things": "Sletter det, du beder om, én ting eller flere på én gang: boks-elementer, automatiseringer, tabeller eller deres kolonner, sider, personer, færdigheder, pakker og apps, for altid. Filer og mapper ryger i papirkurven, hvor du kan lægge dem tilbage. Du ser først navnet på hver ting og hvad der bruger den, og du svarer hver gang; for et boks-element svarer ingen indstilling for dig. Hvis én af dem ikke kan slettes, slettes ingen af dem. Det, en app gemmer, bliver, i tilfælde af at du installerer den igen. Et element, der kommer fra din adgangskodeadministrator, eller som nogen har delt med dig, slettes aldrig.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domænet for denne Bragnan, for altid: den modtager intet fra da af, og det, den har modtaget, bliver. Du svarer hver gang. Din hovedadresse rummer din postkasse, så kun du kan fjerne den, i Min Bragnan, Adresser."
@@ -17144,6 +17151,11 @@
       "what": "En note eller et fastgjort svar slettes for altid. Det, der kommer fra andre steder i Bragnan, bliver der.",
       "do": "Fjern"
     },
+    "pageValue": {
+      "title": "Slet “{name}”?",
+      "what": "{count, plural, =0 {Ingen side bruger det.} one {# side bruger det: dens widgets siger, at det er væk.} other {# sider bruger det: deres widgets siger, at det er væk.}} Dette kan ikke fortrydes.",
+      "do": "Slet"
+    },
     "pageShare": {
       "title": "Stop med at dele denne side med {name}?",
       "what": "Den forsvinder fra deres liste med det samme. Du kan dele den med dem igen senere.",
@@ -17593,7 +17605,11 @@
       "invite": "Åbner Folk, hvor du opretter et delt rum og inviterer nogen til det.",
       "put": "Alle, der har adressen, ser de widgets, der er listet her. Du kan tage siden af når som helst.",
       "update": "Besøgende ser siden, som den er nu, på samme adresse.",
-      "keep": "Bevarer disse valg. Adressen forbliver den samme."
+      "keep": "Bevarer disse valg. Adressen forbliver den samme.",
+      "settings": "Navnet, billedet og farven på denne side, de data, dens widgets deler, og hvem der ser den.",
+      "dataNew": "Tilføjer et tal, en dato, et sted eller et valg, som flere widgets kan bruge.",
+      "dataHere": "Lader denne sides widgets bruge det. Det forbliver de samme data: ændret her, ændres det også på de andre sider.",
+      "dataWhere": "Viser kun de rækker i tabellen, der hører til data fra denne side, f.eks. dem fra én by. Når dataene ændres, ændres rækkerne også. Selve tabellen beholder alle sine rækker."
     },
     "tryWebhook": "Starter automatiseringen, som om tjenesten lige havde kaldt. Det, den gør, er rigtigt: en besked sendes, en anmodning koster sin pris.",
     "letSignIn": "Afslutter denne ventetid: næste forsøg accepteres med det samme. Tællingen starter igen fra nul.",
@@ -17770,7 +17786,6 @@
       "last": "Sidste kort"
     },
     "form": {
-      "edit": "Navn og udseende",
       "name": "Navn",
       "icon": "Symbol",
       "iconUsual": "Det sædvanlige",
@@ -17805,6 +17820,10 @@
       "table": {
         "name": "Tabel",
         "about": "En af dine tabeller eller en af dens visninger, altid opdateret."
+      },
+      "values": {
+        "name": "Data",
+        "about": "Tal, datoer, steder og valg, som de andre widgets følger. Ændr ét her, og de ændres alle."
       },
       "app": {
         "name": "App",
@@ -18234,6 +18253,139 @@
     },
     "file": {
       "gone": "Den er der ikke længere, eller den er ikke delt med dig."
+    },
+    "settings": {
+      "open": "Indstillinger",
+      "title": "Indstillinger for denne side",
+      "tabs": {
+        "looks": "Navn og udseende",
+        "data": "Data",
+        "sharing": "Deling"
+      }
+    },
+    "data": {
+      "title": "Data på denne side",
+      "intro": "Et antal gæster, en dato, et sted: skriv det én gang, og hver widget, der bruger det, følger med, på denne side og på dine andre. Bragnan kan også ændre det, når du beder om det.",
+      "introSeen": "Det, som denne sides widgets deler. Hvad hvert enkelt er værd, ændres i widgetsene af dem, der må ændre siden.",
+      "none": "Ingen data endnu.",
+      "full": "Du har {max} stykker data, så mange som der kan være. Slet ét for at tilføje et andet.",
+      "new": "Nye data",
+      "change": "Ændr disse data",
+      "make": "Opret",
+      "elsewhere": "Dine andre data",
+      "here": "Brug her",
+      "edit": "Ændr “{name}”",
+      "delete": "Slet “{name}”",
+      "nothing": "Intet endnu",
+      "workedOut": "Beregnet",
+      "workedOutAbout": "Det kommer fra en formel eller fra en tabel. Det ændrer sig af sig selv og skrives ikke ind.",
+      "onEvery": "På alle dine sider",
+      "onSome": "{count, plural, =0 {På ingen side} one {På # side} other {På # sider}}",
+      "label": "Navn",
+      "labelAbout": "Det, folk læser, såsom “Gæster”.",
+      "nameStays": "I en note eller en titel skal du skrive {name}. Det navn ændrer sig aldrig, så det, der bruger det, fortsætter.",
+      "kind": "Hvad det er",
+      "kinds": {
+        "number": {
+          "name": "Tal",
+          "about": "En mængde, en pris, en procentdel"
+        },
+        "text": {
+          "name": "Tekst",
+          "about": "Et par ord"
+        },
+        "date": {
+          "name": "Dato",
+          "about": "En dag"
+        },
+        "choice": {
+          "name": "Valg",
+          "about": "En af de valgmuligheder, du angiver"
+        },
+        "switch": {
+          "name": "Ja eller nej",
+          "about": "Til eller fra"
+        },
+        "place": {
+          "name": "Sted",
+          "about": "En by, til vejret eller et kort"
+        },
+        "places": {
+          "name": "Liste over steder",
+          "about": "Flere steder i rækkefølge, hver med en dag og en note"
+        }
+      },
+      "from": "Hvor det kommer fra",
+      "ways": {
+        "typed": "Indtastet",
+        "formula": "En formel",
+        "table": "En tabel"
+      },
+      "waysAbout": {
+        "typed": "Du indtaster det her eller i en widget.",
+        "formula": "Det beregnes ud fra dine andre data og følger dem.",
+        "table": "Det tæller rækkerne i en tabel eller lægger en af dens kolonner sammen, altid opdateret."
+      },
+      "formula": "Formel",
+      "formulaAbout": "For eksempel pris * gæster. Også: round, min, max, avg, if og today for den dag, det er. En dato er et antal dage: to datoer trækkes fra hinanden.",
+      "putIn": "Sæt ind:",
+      "viewAbout": "Kun de rækker, denne visning viser.",
+      "counted": "Hvad der tælles",
+      "rows": "Antallet af rækker",
+      "choices": "Valgmuligheder",
+      "choicesAbout": "Skriv én, og tryk derefter på Enter.",
+      "unit": "Enhed",
+      "unitAbout": "Vælg én, eller skriv et ord som “gæster”.",
+      "unitNone": "Ingen",
+      "units": "Enheder",
+      "min": "Mindst",
+      "max": "Højst",
+      "step": "Trin",
+      "limitsAbout": "Disse kan stå tomme. Med en minimumsværdi og en maksimumsværdi vises en skyder.",
+      "worth": "Dens værdi",
+      "everywhere": "På alle dine sider",
+      "everywhereAbout": "Fra: kun de sider, du vælger, kan bruge det. De, der ser en side, får kun de data, som siden bruger.",
+      "pages": "Sider, der kan bruge det",
+      "pagesChoose": "Vælg sider",
+      "yes": "Ja",
+      "no": "Nej",
+      "gone": "“{name}” er ikke længere i dataene på denne side.",
+      "problem": {
+        "formula": "Denne formel giver intet: noget er skrevet forkert i den, eller den dividerer med nul.",
+        "missing": "Dens formel kræver data, der er tomme eller blev slettet.",
+        "table": "Dens tabel, dens visning eller dens kolonne er væk, eller du kan ikke se den."
+      },
+      "waits": "Venter på sine data: de er tomme eller blev slettet.",
+      "tableWaits": "Dens rækker følger data, der er tomme eller blev slettet. Udfyld dem for at se dem.",
+      "placeAdd": "Tilføj et sted",
+      "placeUp": "Flyt “{name}” op",
+      "placeDown": "Flyt “{name}” ned",
+      "placeRemove": "Fjern “{name}”",
+      "placeDay": "Dag på “{name}”",
+      "placeDayHint": "Dag",
+      "placeNote": "Note om “{name}”",
+      "placeNoteHint": "Note",
+      "shown": "Hvad den viser",
+      "shownAbout": "Hver enkelt kan ændres i widgetten, medmindre den er beregnet.",
+      "choose": "Vælg",
+      "follows": "Data, som dens tal følger",
+      "followsAbout": "En formel eller en kontrol af dette svar med samme navn tager sin værdi derfra.",
+      "noneToFollow": "Der er intet tal, ingen dato og intet ja-eller-nej i dataene på denne side.",
+      "whose": "Hvor den kommer fra",
+      "own": {
+        "place": "En by",
+        "date": "En dag"
+      },
+      "shared": "Data på siden",
+      "followed": "Hvilken",
+      "followedAbout": "Når den ændres, ændres denne widget også.",
+      "where": "Kun de rækker, der matcher",
+      "whereAbout": "Tabellen følger dataene på denne side: ændr dem, og andre rækker vises.",
+      "whereAdd": "Følg data",
+      "whereNone": "Ingen data på denne side passer til en kolonne i denne tabel.",
+      "whereColumn": "Kolonne for betingelse {n}",
+      "whereValue": "Data for betingelse {n}",
+      "whereRemove": "Fjern betingelse {n}"
     }
   },
   "signInProtection": {

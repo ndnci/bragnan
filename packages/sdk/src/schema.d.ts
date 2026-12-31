@@ -11725,6 +11725,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/values": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPageValues"];
+        put?: never;
+        post: operations["createPageValue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/values/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deletePageValue"];
+        options?: never;
+        head?: never;
+        /** Changes what it is worth, or what it is: that is for its owner alone. */
+        patch: operations["updatePageValue"];
+        trace?: never;
+    };
     "/api/v1/vault/card-limits": {
         parameters: {
             query?: never;
@@ -21485,6 +21518,91 @@ export interface components {
             /** @description An empty one takes it off. */
             title?: string | null;
         };
+        PageValue: {
+            /** @description What the caller may do with it: `own`, `change` what it is worth, or only `see` it. */
+            access: string;
+            /** @description On every page of its owner; otherwise on `pages` only. */
+            everywhere: boolean;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["PageValueKind"];
+            label: string;
+            /** @description What texts and formulas call it. It never changes. */
+            name: string;
+            pages: string[];
+            problem?: components["schemas"]["PageValueProblem"] | null;
+            shape: components["schemas"]["PageValueShape"];
+            source?: components["schemas"]["PageValueSource"] | null;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The pages with a widget that uses it. */
+            used_on: string[];
+            /** @description What it is worth now; nothing when nothing was said, or when it cannot be worked out. */
+            value?: unknown;
+        };
+        /** @enum {string} */
+        PageValueKind: "number" | "text" | "date" | "choice" | "switch" | "place" | "places";
+        /**
+         * @description Why a value is worth nothing now.
+         * @enum {string}
+         */
+        PageValueProblem: "formula" | "missing" | "table";
+        /** @description What is left out stays as it is. */
+        PageValueRequest: {
+            everywhere?: boolean | null;
+            kind?: components["schemas"]["PageValueKind"] | null;
+            label?: string | null;
+            /** @description Where it is, when it is not everywhere: pages of the caller. */
+            pages?: string[] | null;
+            shape?: components["schemas"]["PageValueShape"] | null;
+            source?: components["schemas"]["PageValueSource"] | null;
+            /** @description `null` empties it. */
+            value?: unknown;
+        };
+        /** @description How a value is written and chosen. */
+        PageValueShape: {
+            /** @default [] */
+            choices: string[];
+            /**
+             * Format: double
+             * @default null
+             */
+            max: number | null;
+            /**
+             * Format: double
+             * @default null
+             */
+            min: number | null;
+            /**
+             * Format: double
+             * @default null
+             */
+            step: number | null;
+            /**
+             * @description Of a number: `€`, `km`, `people`.
+             * @default null
+             */
+            unit: string | null;
+        };
+        /** @description Where a value that nobody types comes from. */
+        PageValueSource: {
+            formula: string;
+            /** @enum {string} */
+            from: "formula";
+        } | {
+            /** @description The key or the name of a column; without it, the rows are counted. */
+            field?: string | null;
+            /** @enum {string} */
+            from: "table";
+            measure?: components["schemas"]["TableMeasure"] | null;
+            /** Format: uuid */
+            table_id: string;
+            /**
+             * Format: uuid
+             * @description One of its views: only the rows it shows.
+             */
+            view_id?: string | null;
+        };
         PairedDevice: {
             /** Format: date-time */
             expires_at: string;
@@ -22338,6 +22456,10 @@ export interface components {
             name: string;
             picture?: components["schemas"]["PagePicture"] | null;
             tiles: components["schemas"]["PublicPageTile"][];
+            /** @description What the texts and the formulas of these widgets name (ADR-0285), by name. Visitors do not change them. */
+            values?: {
+                [key: string]: components["schemas"]["PublicPageValue"];
+            };
         };
         /** @description A widget as visitors see it. */
         PublicPageTile: {
@@ -22359,6 +22481,12 @@ export interface components {
             x: number;
             /** Format: int32 */
             y: number;
+        };
+        PublicPageValue: {
+            kind: components["schemas"]["PageValueKind"];
+            label: string;
+            shape: components["schemas"]["PageValueShape"];
+            value?: Record<string, never> | null;
         };
         /** @description One version of the signed list, and what it is here. */
         PublishedVersion: {
@@ -24968,6 +25096,8 @@ export interface components {
         };
         /** @description Which rows. */
         TableFilter: {
+            /** @description Besides everything above, all of these: what a widget of a page is filtered by (ADR-0285). */
+            also?: components["schemas"]["TableCondition"][];
             /** @description One condition is enough, instead of all of them. */
             any?: boolean;
             conditions?: components["schemas"]["TableCondition"][];
@@ -57126,6 +57256,177 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPageValues: {
+        parameters: {
+            query?: {
+                /** @description Only what this page can use; of somebody else's, only what it uses. */
+                page?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description With what each is worth now */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createPageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageValueRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Another one is worked out from it */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updatePageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageValueRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

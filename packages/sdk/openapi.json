@@ -39572,6 +39572,220 @@
         }
       }
     },
+    "/api/v1/values": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "listPageValues",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Only what this page can use; of somebody else's, only what it uses.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "With what each is worth now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PageValue"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "createPageValue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageValue"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/values/{id}": {
+      "delete": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "deletePageValue",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another one is worked out from it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Changes what it is worth, or what it is: that is for its owner alone.",
+        "operationId": "updatePageValue",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageValueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageValue"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/vault/card-limits": {
       "get": {
         "tags": [
@@ -67919,6 +68133,291 @@
           }
         }
       },
+      "PageValue": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "label",
+          "kind",
+          "shape",
+          "everywhere",
+          "pages",
+          "used_on",
+          "access",
+          "updated_at"
+        ],
+        "properties": {
+          "access": {
+            "type": "string",
+            "description": "What the caller may do with it: `own`, `change` what it is worth, or only `see` it."
+          },
+          "everywhere": {
+            "type": "boolean",
+            "description": "On every page of its owner; otherwise on `pages` only."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PageValueKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "What texts and formulas call it. It never changes."
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "problem": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageValueProblem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shape": {
+            "$ref": "#/components/schemas/PageValueShape"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageValueSource",
+                "description": "Nothing when it is typed."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "used_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The pages with a widget that uses it."
+          },
+          "value": {
+            "description": "What it is worth now; nothing when nothing was said, or when it cannot be worked out."
+          }
+        }
+      },
+      "PageValueKind": {
+        "type": "string",
+        "enum": [
+          "number",
+          "text",
+          "date",
+          "choice",
+          "switch",
+          "place",
+          "places"
+        ]
+      },
+      "PageValueProblem": {
+        "type": "string",
+        "description": "Why a value is worth nothing now.",
+        "enum": [
+          "formula",
+          "missing",
+          "table"
+        ]
+      },
+      "PageValueRequest": {
+        "type": "object",
+        "description": "What is left out stays as it is.",
+        "properties": {
+          "everywhere": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageValueKind",
+                "description": "Of a new one; it never changes."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pages": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Where it is, when it is not everywhere: pages of the caller."
+          },
+          "shape": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageValueShape"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageValueSource",
+                "description": "`null`: it is typed from now on, and begins with what it was worth."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "description": "`null` empties it."
+          }
+        }
+      },
+      "PageValueShape": {
+        "type": "object",
+        "description": "How a value is written and chosen.",
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "max": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "default": null
+          },
+          "min": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "default": null
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "default": null
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of a number: `€`, `km`, `people`.",
+            "default": null
+          }
+        },
+        "additionalProperties": false
+      },
+      "PageValueSource": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "With the names of other values: `price * travellers`. A switch is 1 or 0, a date a number of days, `today` too.",
+            "required": [
+              "formula",
+              "from"
+            ],
+            "properties": {
+              "formula": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string",
+                "enum": [
+                  "formula"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Of the rows of a table: how many there are, or what a column comes to.",
+            "required": [
+              "table_id",
+              "from"
+            ],
+            "properties": {
+              "field": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The key or the name of a column; without it, the rows are counted."
+              },
+              "from": {
+                "type": "string",
+                "enum": [
+                  "table"
+                ]
+              },
+              "measure": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TableMeasure"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "table_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "view_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "One of its views: only the rows it shows."
+              }
+            }
+          }
+        ],
+        "description": "Where a value that nobody types comes from."
+      },
       "PairedDevice": {
         "type": "object",
         "required": [
@@ -70273,6 +70772,16 @@
             "items": {
               "$ref": "#/components/schemas/PublicPageTile"
             }
+          },
+          "values": {
+            "type": "object",
+            "description": "What the texts and the formulas of these widgets name (ADR-0285), by name. Visitors do not change them.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PublicPageValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           }
         }
       },
@@ -70327,6 +70836,31 @@
           "y": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "PublicPageValue": {
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "shape"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/PageValueKind"
+          },
+          "label": {
+            "type": "string"
+          },
+          "shape": {
+            "$ref": "#/components/schemas/PageValueShape"
+          },
+          "value": {
+            "type": [
+              "object",
+              "null"
+            ]
           }
         }
       },
@@ -77737,6 +78271,13 @@
         "type": "object",
         "description": "Which rows.",
         "properties": {
+          "also": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableCondition"
+            },
+            "description": "Besides everything above, all of these: what a widget of a page is filtered by (ADR-0285)."
+          },
           "any": {
             "type": "boolean",
             "description": "One condition is enough, instead of all of them."

@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { configOf, isTileKind } from "@bragnan/client/pages";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
+import { followed, type FollowedColumn } from "@bragnan/client/values";
 import { unwrap } from "@bragnan/sdk";
 import { useInboxCount } from "@/board";
 import type { PageTile } from "@/pages";
@@ -20,6 +21,8 @@ import { TaskRow } from "../TaskRow";
 import { titleField, useWords, type Labels, type Row } from "../tables/cells";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
+import { useFill, usePageData } from "./data";
+import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
@@ -36,6 +39,7 @@ import {
   RequestsTile,
   SpendingTile,
 } from "./things";
+import { ValuesTile } from "./ValuesTile";
 
 /** Columns beside the name of a row. */
 const BESIDE = 2;
@@ -83,19 +87,40 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
   const t = useTranslations("shared.pages");
   const router = useRouter();
   const config = configOf(tile.config);
+  const fill = useFill();
   if (!isTileKind(tile.kind)) return <Note>{t("kinds.unknown.about")}</Note>;
   switch (tile.kind) {
     case "answer":
       return (
         // Read as it is under its request: what lives in it is read through that request (ADR-0138).
-        <AnswerValues id={config.run_id ?? ""} ask={() => undefined} asking={false} written over>
-          <Markdown source={config.text ?? ""} />
-        </AnswerValues>
+        <Followed names={config.follows}>
+          {(given, change) => (
+            <AnswerValues
+              id={config.run_id ?? ""}
+              ask={() => undefined}
+              asking={false}
+              written
+              over
+              given={given}
+              onGiven={change}
+            >
+              <Markdown source={config.text ?? ""} />
+            </AnswerValues>
+          )}
+        </Followed>
       );
     case "note":
-      return config.text ? <Markdown source={config.text} /> : <Note>{t("tile.emptyNote")}</Note>;
+      return config.text ? (
+        <Markdown source={fill.markdown(config.text)} />
+      ) : (
+        <Note>{t("tile.emptyNote")}</Note>
+      );
     case "table":
-      return config.table_id ? <TableTile id={config.table_id} view={config.view_id} /> : null;
+      return config.table_id ? (
+        <TableTile id={config.table_id} view={config.view_id} where={config.where} />
+      ) : null;
+    case "values":
+      return <ValuesTile names={config.values ?? []} />;
     case "app":
       return <Note>{t("phone.app")}</Note>;
     case "agenda":
@@ -131,15 +156,17 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
     case "month":
       return <MonthTile tone={tone} />;
     case "weather":
-      return <WeatherTile config={config} tone={tone} />;
+      return <PlaceOf config={config}>{(found) => <WeatherTile config={found} tone={tone} />}</PlaceOf>;
     case "links":
       return <LinksTile links={config.links ?? []} tone={tone} />;
     case "countdown":
-      return config.day ? <CountdownTile day={config.day} /> : null;
+      return <DayOf config={config}>{(day) => <CountdownTile day={day} />}</DayOf>;
     case "timer":
       return <TimerTile id={tile.id} minutes={config.minutes ?? USUAL_MINUTES} tone={tone} />;
     case "image":
-      return config.file_id ? <ImageTile id={config.file_id} title={tile.title ?? null} /> : null;
+      return config.file_id ? (
+        <ImageTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
+      ) : null;
     case "spending":
       return <SpendingTile tone={tone} />;
     case "health":
@@ -153,8 +180,20 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
   }
 }
 
-function TableTile({ id, view }: { id: string; view?: string }) {
+function TableTile({
+  id,
+  view,
+  where,
+}: {
+  id: string;
+  view?: string;
+  /** Only the rows whose column is what a value of the page is worth (ADR-0285). */
+  where?: readonly FollowedColumn[];
+}) {
   const t = useTranslations("shared.pages.tile");
+  const td = useTranslations("shared.pages.data");
+  const { values } = usePageData();
+  const also = followed(where, values);
   const tt = useTranslations("shared.tables");
   const format = useFormatter();
   const router = useRouter();
@@ -174,16 +213,19 @@ function TableTile({ id, view }: { id: string; view?: string }) {
   const body = {
     conditions: config.filter?.conditions ?? [],
     any: config.filter?.any ?? false,
+    also: (also ?? []) as never[],
     sort: config.sort ?? [],
     limit: LINES,
     offset: 0,
   };
   const rows = useQuery({
     queryKey: ["tables", instance?.id, id, "rows", body],
-    enabled: !!table.data,
+    enabled: !!table.data && !!also,
     queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/rows/find", { params: { path: { id } }, body })),
   });
   if (table.isError) return <Failed error={table.error} />;
+  // Without what the rows are compared with, all of them would be there.
+  if (!also) return <Note>{td("tableWaits")}</Note>;
   if (rows.isError) return <Failed error={rows.error} />;
   if (!table.data || !rows.data) return <SkeletonRows />;
   const title = titleField(table.data.fields);

@@ -17,10 +17,17 @@ import { Select } from "../Select";
 export function PlaceField({
   config,
   error,
+  label,
+  description,
+  focused = true,
   onChange,
 }: {
   config: TileConfig;
   error?: string;
+  /** What is said of it, when it is not the weather's. */
+  label?: string;
+  description?: string;
+  focused?: boolean;
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.tile");
@@ -46,9 +53,9 @@ export function PlaceField({
     data.unshift({ value: key(now), label: now.name, hint: undefined });
   return (
     <Select
-      data-autofocus
-      label={t("place")}
-      description={t("placeAbout")}
+      data-autofocus={focused || undefined}
+      label={label ?? t("place")}
+      description={description ?? t("placeAbout")}
       placeholder={t("placeChoose")}
       nothingFoundMessage={
         found.isError ? errorMessage(found.error, tc) : t(q.length < 2 ? "placeType" : "placeNone")

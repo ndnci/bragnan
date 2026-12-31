@@ -377,6 +377,7 @@
   "looked_at_page_s": "Sett på {n} side(r).",
   "made_the_page": "Opprettet siden «{page}».",
   "changed_the_page": "Endret siden «{page}».",
+  "changed_the_data_of_pages": "Endret dataene for sider ({n}).",
   "found_thing_s_in_bragnan": "Fant {found} ting i Bragnan.",
   "delete": "Slett:",
   "the_column_of_the_table": "Kolonnen «{name}» i tabellen «{table}», med det den inneholder",

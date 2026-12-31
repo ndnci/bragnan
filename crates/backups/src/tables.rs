@@ -94,6 +94,9 @@ pub const TABLES: &[Table] = &[
     t("home_layouts", Member),
     t("pages", Member),
     t("page_tiles", Row("page_id", "pages")),
+    t("page_values", Member),
+    t("page_value_pages", Row("value_id", "page_values")),
+    t("page_tile_values", Row("tile_id", "page_tiles")),
     // An earlier picture is only there for the visitors of a page on the web.
     Table {
         only: Some("current"),

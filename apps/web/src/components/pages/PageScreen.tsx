@@ -33,8 +33,9 @@ import { DisabledReason, Explained } from "../Explain";
 import { Notice } from "../Notice";
 import { ListSkeleton, useNotify } from "../panels/ui";
 import { Behind, behindUrl } from "./Behind";
+import { PageData } from "./data";
 import { PageMark, useTileName, useTone } from "./meta";
-import { PageForm } from "./PageForm";
+import { PageSettings } from "./PageSettings";
 import { GAP, heightOf, narrow, placed, ROW, useArea } from "./place";
 import { ShareButton, ShownBy } from "./SharePage";
 import { TileBody, TileHead } from "./Tile";
@@ -56,7 +57,11 @@ export function PageScreen({ id }: { id: string }) {
       </div>
     );
   if (!page.data) return <ListSkeleton rows={5} />;
-  return <Opened page={page.data} />;
+  return (
+    <PageData page={page.data}>
+      <Opened page={page.data} />
+    </PageData>
+  );
 }
 
 function Opened({ page }: { page: Page }) {
@@ -68,7 +73,7 @@ function Opened({ page }: { page: Page }) {
   const [asked, setArranging] = useState(false);
   // Whoever shared it can take the right to change it back while it is being arranged.
   const arranging = asked && changes;
-  const [form, setForm] = useState(false);
+  const [settings, setSettings] = useState(false);
   /** The window of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   const full = page.tiles.length >= MOST_TILES;
@@ -96,21 +101,28 @@ function Opened({ page }: { page: Page }) {
           <PageMark page={page} size={40} />
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="m-0 truncate text-[22px] font-medium tracking-[-0.4px]" dir="auto">
+          <h1 className="m-0 truncate text-[22px] font-medium tracking-[-0.4px] max-sm:text-lg" dir="auto">
             {page.name}
           </h1>
           <ShownBy page={page} />
         </div>
-        {isOwn(page) && !arranging && <ShareButton page={page} />}
-        {arranging && (
-          <Button
-            variant="default"
-            className="page-bar-button"
-            leftSection={<IconSettings size={16} aria-hidden="true" />}
-            onClick={() => setForm(true)}
-          >
-            <span className="page-bar-word">{t("form.edit")}</span>
-          </Button>
+        {/* On a phone, sharing is in the settings: the name of the page needs the room. */}
+        {isOwn(page) && !arranging && (
+          <span className="max-sm:hidden">
+            <ShareButton page={page} />
+          </span>
+        )}
+        {changes && (
+          <Explained info={tips("settings")}>
+            <Button
+              variant="default"
+              className="page-bar-button"
+              leftSection={<IconSettings size={16} aria-hidden="true" />}
+              onClick={() => setSettings(true)}
+            >
+              <span className="page-bar-word">{t("settings.open")}</span>
+            </Button>
+          </Explained>
         )}
         {changes && (
           <DisabledReason reason={full ? t("fullPage", { max: MOST_TILES }) : null} info={tips("add")}>
@@ -147,7 +159,7 @@ function Opened({ page }: { page: Page }) {
             </Explained>
           ))}
       </div>
-      {page.picture?.gone && changes && <Gone page={page} onAnother={() => setForm(true)} />}
+      {page.picture?.gone && changes && <Gone page={page} onAnother={() => setSettings(true)} />}
       {page.tiles.length === 0 ? (
         <div className="page-over grid place-items-center gap-3 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
           <p className="m-0 max-w-md text-sm text-muted">{changes ? t("empty") : t("emptySeen")}</p>
@@ -155,7 +167,7 @@ function Opened({ page }: { page: Page }) {
       ) : (
         <Tiles page={page} arranging={arranging} onEdit={setTile} />
       )}
-      {form && <PageForm page={page} onClose={() => setForm(false)} />}
+      {settings && <PageSettings page={page} onClose={() => setSettings(false)} />}
       {tile && (
         <TileWindow page={page} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
       )}

@@ -141,7 +141,16 @@
     "ask": "Demander",
     "question": "Les gouttières sont-elles fournies avec le toit ? Et qui emporte les vieilles tuiles ?",
     "glance": "En un coup d’œil",
-    "trains": "Trains pour Lisbonne"
+    "trains": "Trains pour Lisbonne",
+    "party": "Fête au jardin",
+    "guests": "Invités",
+    "perGuest": "Prix par invité",
+    "partyTotal": "Total",
+    "partyDay": "Jour de la fête",
+    "town": "Ville",
+    "theParty": "La fête",
+    "order": "Commander",
+    "toOrder": "- Chaises pour **{guests}**\n- Pain, salades et boissons : {total} au maximum\n- Demander aux voisins avant le {party_day}"
   },
   "life": {
     "gardenVisit": "Plan du jardin avec Leo",

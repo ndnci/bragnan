@@ -2312,7 +2312,11 @@
       "domain_taken": "Bu alan adında zaten başka bir sayfa var.",
       "for_pages": "Bu alan adı bir sayfa için ayrılmış: önce bunu durdurun.",
       "in_trash": "Bu çöp kutusunda. Önce geri yükleyin.",
-      "not_in_trash": "Yalnızca çöp kutusunda olanlar kalıcı olarak silinebilir. Önce çöp kutusuna taşıyın."
+      "not_in_trash": "Yalnızca çöp kutusunda olanlar kalıcı olarak silinebilir. Önce çöp kutusuna taşıyın.",
+      "value_circle": "Bu formül kendisine, doğrudan veya başka veriler aracılığıyla ihtiyaç duyuyor.",
+      "value_unknown": "Bu formül var olmayan bir veriyi adlandırıyor.",
+      "value_computed": "Bu hesaplanmış bir değerdir: yazılamaz.",
+      "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -13632,6 +13636,7 @@
       "list_data_copies": "Veri kopyalarını gör",
       "list_pages": "Sayfalara bakın",
       "change_page": "Bir sayfa oluşturun veya değiştirin",
+      "change_page_data": "Sayfaların verilerini oluşturun veya değiştirin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
       "addresses_remove": "Bir adresi kaldır"
@@ -13820,6 +13825,7 @@
       "list_data_copies": "Bağlı hizmetlerinizden gelen kopyaların nerede olduğunu ve birinin neden takıldığını okur.",
       "list_pages": "Sayfalarınızın listesini ve birinin içeriğini okur.",
       "change_page": "Sizin için bir sayfa oluşturur veya bir sayfadaki içeriği ekler, değiştirir ve kaldırır.",
+      "change_page_data": "Sayfalarınızın bileşenlerinin paylaştığı bir sayıyı, tarihi veya yeri değiştirir.",
       "find_things": "Yapıştırdığınız bir Bragnan adresinin arkasında ne olduğunu söyler veya adından neye sahip olduğunuzu bulur.",
       "delete_things": "Silmesini istediğiniz şeyleri siler: kasa öğeleri, otomasyonlar, tablolar, sayfalar, beceriler, dosyalar…",
       "addresses_remove": "Takma adlarınızdan birini veya geçici adreslerinizden birini kaldırır."
@@ -14008,6 +14014,7 @@
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
       "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini ya da hazır bir fotoğrafı koyar veya kaldırır ve bileşenlerini ekler, değiştirir ya da kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
+      "change_page_data": "İstediğinizde, sayfalarınızın bileşenlerinin paylaştığı verileri oluşturur, değiştirir veya siler; örneğin misafir sayısı, bir tarih, bir şehir ya da bir tablodan hesaplanan bir toplam. Bunu kullanan her bileşen, tüm sayfalarınızda buna uyar. Başkaları bu sayfalardan birini gördüğünde önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
       "find_things": "Bragnan'daki bir şeyin adresini yapıştırın veya adını verin: bir kasa öğesi, bir dosya, bir görev, bir tablo, bir sayfa, bir otomasyon, bir beceri, bir uygulama. Bragnan bunun ne tür bir şey olduğunu, adını, durumu veya boyutu gibi birkaç bilgiyi ve onu neyin kullandığını okur. Bir kasa öğesinin parolasını veya anahtarını asla okumaz ve yalnızca kendiniz açabileceğiniz şeyleri görür. Hiçbir şeyi değiştirmez.",
       "delete_things": "İstediğiniz şeyleri, birini veya birkaçını birden kalıcı olarak siler: kasa öğeleri, otomasyonlar, tablolar veya sütunları, sayfalar, kişiler, beceriler, paketler ve uygulamalar. Dosyalar ve klasörler, geri koyabileceğiniz çöp kutusuna gider. Önce her şeyin adını ve onu neyin kullandığını görürsünüz ve her seferinde yanıt verirsiniz; bir kasa öğesi için hiçbir ayar sizin adınıza yanıt vermez. Bunlardan biri silinemezse hiçbiri silinmez. Bir uygulamanın sakladığı şeyler, yeniden yüklerseniz diye kalır. Parola yöneticinizden gelen veya birinin sizinle paylaştığı bir öğe asla silinmez.",
       "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz."
@@ -17144,6 +17151,11 @@
       "what": "Bir not veya sabitlenmiş bir yanıt kalıcı olarak silinir. Bragnan'ın başka bir yerinden gelenler orada kalır.",
       "do": "Kaldır"
     },
+    "pageValue": {
+      "title": "“{name}” silinsin mi?",
+      "what": "{count, plural, =0 {Hiçbir sayfa bunu kullanmıyor.} one {# sayfa bunu kullanıyor: bileşenleri bunun artık olmadığını söylüyor.} other {# sayfa bunu kullanıyor: bileşenleri bunun artık olmadığını söylüyor.}} Bu işlem geri alınamaz.",
+      "do": "Sil"
+    },
     "pageShare": {
       "title": "Bu sayfayı {name} ile paylaşmayı durdurmak istiyor musunuz?",
       "what": "Sayfa hemen onların listesinden çıkar. Daha sonra onlarla yeniden paylaşabilirsiniz.",
@@ -17593,7 +17605,11 @@
       "invite": "Kişiler bölümünü açar; burada paylaşılan bir alan oluşturup birini davet edebilirsiniz.",
       "put": "Adresi olan herkes burada listelenen bileşenleri görür. Sayfayı istediğiniz zaman kaldırabilirsiniz.",
       "update": "Ziyaretçiler sayfayı şu anki haliyle, aynı adreste görür.",
-      "keep": "Bu seçimleri korur. Adres aynı kalır."
+      "keep": "Bu seçimleri korur. Adres aynı kalır.",
+      "settings": "Bu sayfanın adı, resmi ve rengi, bileşenlerinin paylaştığı veriler ve kimlerin görebileceği.",
+      "dataNew": "Birkaç bileşenin kullanabileceği bir sayı, tarih, yer veya seçenek ekler.",
+      "dataHere": "Bu sayfanın bileşenlerinin bunu kullanmasını sağlar. Aynı veri olarak kalır: burada değiştirilirse diğer sayfalarda da değişir.",
+      "dataWhere": "Yalnızca bu sayfanın verilerine karşılık gelen tablo satırlarını gösterir; örneğin tek bir kasabanın satırları gibi. Veriler değiştiğinde satırlar da değişir. Tablonun kendisi tüm satırlarını korur."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -17770,7 +17786,6 @@
       "last": "Son kartlar"
     },
     "form": {
-      "edit": "Ad ve görünüm",
       "name": "Ad",
       "icon": "Simge",
       "iconUsual": "Her zamanki",
@@ -17805,6 +17820,10 @@
       "table": {
         "name": "Tablo",
         "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
+      },
+      "values": {
+        "name": "Veri",
+        "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi de değişir."
       },
       "app": {
         "name": "Uygulama",
@@ -18234,6 +18253,139 @@
     },
     "file": {
       "gone": "Artık orada değil ya da sizinle paylaşılmıyor."
+    },
+    "settings": {
+      "open": "Ayarlar",
+      "title": "Bu sayfanın ayarları",
+      "tabs": {
+        "looks": "Ad ve görünüm",
+        "data": "Veri",
+        "sharing": "Paylaşım"
+      }
+    },
+    "data": {
+      "title": "Bu sayfanın verileri",
+      "intro": "Bir misafir sayısı, bir tarih, bir yer: bir kez yazın, bunu kullanan her bileşen bu sayfada ve diğer sayfalarınızda buna uyar. İstediğinizde Bragnan da bunu değiştirebilir.",
+      "introSeen": "Bu sayfanın bileşenlerinin paylaştığı şeyler. Her birinin değeri, sayfayı değiştirebilenler tarafından bileşenlerde değiştirilir.",
+      "none": "Henüz veri yok.",
+      "full": "Olabilecek en fazla sayıda, {max} veri parçanız var. Başka bir tane eklemek için birini silin.",
+      "new": "Yeni veri",
+      "change": "Bu veriyi değiştir",
+      "make": "Oluştur",
+      "elsewhere": "Diğer verileriniz",
+      "here": "Burada kullan",
+      "edit": "“{name}” verisini değiştir",
+      "delete": "“{name}” verisini sil",
+      "nothing": "Henüz bir şey yok",
+      "workedOut": "Hesaplanmış",
+      "workedOutAbout": "Bir formülden veya bir tablodan gelir. Kendiliğinden değişir ve yazılamaz.",
+      "onEvery": "Tüm sayfalarınızda",
+      "onSome": "{count, plural, =0 {Hiçbir sayfada} one {# sayfada} other {# sayfada}}",
+      "label": "Ad",
+      "labelAbout": "İnsanların okuduğu şey, örneğin “Misafirler”.",
+      "nameStays": "Bir notta veya başlıkta {name} yazın. Bu ad hiç değişmez, böylece onu kullanan şey devam eder.",
+      "kind": "Ne olduğu",
+      "kinds": {
+        "number": {
+          "name": "Sayı",
+          "about": "Bir miktar, bir fiyat, bir yüzde"
+        },
+        "text": {
+          "name": "Metin",
+          "about": "Birkaç kelime"
+        },
+        "date": {
+          "name": "Tarih",
+          "about": "Bir gün"
+        },
+        "choice": {
+          "name": "Seçenek",
+          "about": "Listelediğiniz seçeneklerden biri"
+        },
+        "switch": {
+          "name": "Evet veya hayır",
+          "about": "Açık veya kapalı"
+        },
+        "place": {
+          "name": "Yer",
+          "about": "Hava durumu veya harita için bir şehir"
+        },
+        "places": {
+          "name": "Yer listesi",
+          "about": "Sırayla birkaç yer, her biri bir gün ve bir notla"
+        }
+      },
+      "from": "Nereden geliyor",
+      "ways": {
+        "typed": "Yazılan",
+        "formula": "Bir formül",
+        "table": "Bir tablo"
+      },
+      "waysAbout": {
+        "typed": "Buraya veya bir bileşene yazarsınız.",
+        "formula": "Diğer verilerinizden hesaplanır ve onları takip eder.",
+        "table": "Bir tablonun satırlarını sayar veya sütunlarından birini toplar, her zaman günceldir."
+      },
+      "formula": "Formül",
+      "formulaAbout": "Örneğin fiyat * misafir. Ayrıca: round, min, max, avg, if ve içinde bulunulan gün için today. Bir tarih bir gün sayısıdır: iki tarih birbirinden çıkarılır.",
+      "putIn": "Yerleştirin:",
+      "viewAbout": "Yalnızca bu görünümün gösterdiği satırlar.",
+      "counted": "Sayılan şey",
+      "rows": "Satır sayısı",
+      "choices": "Seçenekler",
+      "choicesAbout": "Birini yazın, ardından Enter'a basın.",
+      "unit": "Birim",
+      "unitAbout": "Birini seçin veya “misafir” gibi bir kelime yazın.",
+      "unitNone": "Yok",
+      "units": "Birimler",
+      "min": "En az",
+      "max": "En çok",
+      "step": "Adım",
+      "limitsAbout": "Bunlar boş kalabilir. En az ve en çok değerleri belirtildiğinde bir kaydırıcı gösterilir.",
+      "worth": "Değeri",
+      "everywhere": "Tüm sayfalarınızda",
+      "everywhereAbout": "Kapalıysa yalnızca seçtiğiniz sayfalar bunu kullanabilir. Bir sayfayı görenler yalnızca o sayfanın kullandığı verileri alır.",
+      "pages": "Bunu kullanabilecek sayfalar",
+      "pagesChoose": "Sayfaları seçin",
+      "yes": "Evet",
+      "no": "Hayır",
+      "gone": "“{name}” artık bu sayfanın verilerinde yok.",
+      "problem": {
+        "formula": "Bu formül hiçbir şey vermiyor: içinde yanlış yazılmış bir şey var veya sıfıra bölüyor.",
+        "missing": "Formülü boş veya silinmiş verilere ihtiyaç duyuyor.",
+        "table": "Tablosu, görünümü veya sütunu yok ya da onu göremiyorsunuz."
+      },
+      "waits": "Verisini bekliyor: boş veya silinmiş.",
+      "tableWaits": "Satırları boş veya silinmiş verileri takip ediyor. Görmek için doldurun.",
+      "placeAdd": "Yer ekleyin",
+      "placeUp": "“{name}” öğesini yukarı taşıyın",
+      "placeDown": "“{name}” öğesini aşağı taşıyın",
+      "placeRemove": "“{name}” öğesini kaldırın",
+      "placeDay": "“{name}” günü",
+      "placeDayHint": "Gün",
+      "placeNote": "“{name}” hakkında not",
+      "placeNoteHint": "Not",
+      "shown": "Ne gösterir",
+      "shownAbout": "Hesaplanmadığı sürece her biri widget'ta değiştirilebilir.",
+      "choose": "Seçin",
+      "follows": "Sayılarının takip ettiği veri",
+      "followsAbout": "Bu yanıtın aynı ada sahip bir formülü veya kontrolü değerini oradan alır.",
+      "noneToFollow": "Bu sayfanın verilerinde sayı, tarih veya evet-hayır yok.",
+      "whose": "Nereden geliyor",
+      "own": {
+        "place": "Bir şehir",
+        "date": "Bir gün"
+      },
+      "shared": "Sayfanın verileri",
+      "followed": "Hangisi",
+      "followedAbout": "Değiştiğinde bu widget da değişir.",
+      "where": "Yalnızca eşleşen satırlar",
+      "whereAbout": "Tablo bu sayfanın verilerini takip eder: değiştirin, başka satırlar gösterilir.",
+      "whereAdd": "Veriyi takip edin",
+      "whereNone": "Bu sayfanın hiçbir verisi bu tablonun bir sütunuyla eşleşmiyor.",
+      "whereColumn": "{n}. koşulun sütunu",
+      "whereValue": "{n}. koşulun verisi",
+      "whereRemove": "{n}. koşulu kaldırın"
     }
   },
   "signInProtection": {

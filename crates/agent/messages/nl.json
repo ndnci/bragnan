@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} pagina('s) bekeken.",
   "made_the_page": "De pagina “{page}” gemaakt.",
   "changed_the_page": "De pagina “{page}” gewijzigd.",
+  "changed_the_data_of_pages": "De gegevens van {n} pagina('s) gewijzigd.",
   "found_thing_s_in_bragnan": "{found} ding(en) in Bragnan gevonden.",
   "delete": "Verwijderen:",
   "the_column_of_the_table": "De kolom “{name}” van de tabel “{table}”, met wat deze bevat",
