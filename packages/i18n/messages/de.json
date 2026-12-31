@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Etwas Neueres",
         "about": "Bragnan zeigt es an, sobald deine App aktuell ist."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Prozessor, Arbeitsspeicher und Festplatte des Servers und was Aufmerksamkeit braucht. Für die, die dieses Bragnan betreiben."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Befehle auf dem Server eingeben. Für die, die dieses Bragnan betreiben, jedes Mal mit einem Code."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Bild entfernen",
       "gone": "Das Bild dieser Seite wird nicht mehr angezeigt, weil seine Datei gelöscht wurde. Wenn die Datei noch im Papierkorb ist, stelle sie wieder her oder wähle ein anderes Bild.",
       "another": "Anderes Bild wählen"
+    },
+    "server": {
+      "notYours": "Nur die, die dieses Bragnan betreiben, sehen es.",
+      "good": "Alles Geprüfte funktioniert.",
+      "care": "{count, plural, one {# Sache anzusehen} other {# Sachen anzusehen}}"
+    },
+    "terminal": {
+      "off": "Das Terminal ist in Verwaltung, Funktionen ausgeschaltet.",
+      "notYours": "Nur die, die dieses Bragnan betreiben, können ein Terminal öffnen."
     }
   },
   "serverTerminal": {

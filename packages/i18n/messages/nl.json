@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Iets nieuwers",
         "about": "Deze Bragnan toont het zodra je app up-to-date is."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, geheugen en schijf van de server, en wat aandacht nodig heeft. Voor wie deze Bragnan draait."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Typ opdrachten op de server. Voor wie deze Bragnan draait, met elke keer een code."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "De afbeelding weghalen",
       "gone": "De afbeelding van deze pagina wordt niet meer getoond, omdat het bestand is verwijderd. Als het bestand nog in de prullenbak zit, zet het dan terug, of kies een andere afbeelding.",
       "another": "Een andere afbeelding kiezen"
+    },
+    "server": {
+      "notYours": "Alleen wie deze Bragnan draait, ziet dit.",
+      "good": "Alles wat gecontroleerd is, werkt.",
+      "care": "{count, plural, one {# ding om naar te kijken} other {# dingen om naar te kijken}}"
+    },
+    "terminal": {
+      "off": "De terminal is uitgeschakeld in Beheer, Functies.",
+      "notYours": "Alleen wie deze Bragnan draait, kan een terminal openen."
     }
   },
   "serverTerminal": {

@@ -43,6 +43,8 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   spending: "budget",
   health: "heartbeat",
   bank: "bank",
+  server: "computer",
+  terminal: "terminal",
 };
 export const iconOf = (kind: string): IconName => (isTileKind(kind) ? TILE_ICONS[kind] : "puzzle");
 

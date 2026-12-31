@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Quelque chose de plus récent",
         "about": "Bragnan l’affiche une fois votre app à jour."
+      },
+      "server": {
+        "name": "Serveur",
+        "about": "Processeur, mémoire vive et disque du serveur, et ce qui demande attention. Pour ceux qui gèrent ce Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Tapez des commandes sur le serveur. Pour ceux qui gèrent ce Bragnan, avec un code à chaque fois."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Retirer l’image",
       "gone": "L’image de cette page n’est plus affichée, car son fichier a été supprimé. Si le fichier est encore dans la corbeille, restaurez-le, ou choisissez une autre image.",
       "another": "Choisir une autre image"
+    },
+    "server": {
+      "notYours": "Seuls ceux qui gèrent ce Bragnan le voient.",
+      "good": "Tout ce qui a été vérifié fonctionne.",
+      "care": "{count, plural, one {# point à vérifier} other {# points à vérifier}}"
+    },
+    "terminal": {
+      "off": "Le terminal est désactivé dans Administration, Fonctionnalités.",
+      "notYours": "Seuls ceux qui gèrent ce Bragnan peuvent ouvrir un terminal."
     }
   },
   "serverTerminal": {

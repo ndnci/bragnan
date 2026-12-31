@@ -31,6 +31,8 @@ export const TILE_KINDS = [
   "spending",
   "health",
   "bank",
+  "server",
+  "terminal",
 ] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
@@ -230,3 +232,9 @@ export function pagesWith<T extends { name: string; tiles: readonly { title?: st
 }
 
 export { inOrder };
+
+/** Of the checks of Health, how many need care, and whether one of them cannot wait: what the widget of the server says. */
+export function careOf(checks: readonly { status: string }[]): { count: number; critical: boolean } {
+  const found = checks.filter((c) => c.status === "critical" || c.status === "warning");
+  return { count: found.length, critical: found.some((c) => c.status === "critical") };
+}

@@ -200,3 +200,17 @@ test("on a phone, a countdown is whole", async ({ page }) => {
   const edge = (await body.boundingBox())!;
   expect(words.y + words.height).toBeLessThanOrEqual(edge.y + edge.height);
 });
+
+test("who runs the server sees its state on a page", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "My day" }).getByRole("button").first().click();
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  const list = page.getByRole("dialog", { name: "Add a widget" });
+  // The demo has no server to type on: its terminal is off, so it is not offered.
+  await expect(list.getByRole("button", { name: /^Terminal/ })).toHaveCount(0);
+  await list.getByRole("button", { name: /^Server/ }).click();
+  const server = tile(page, "Server");
+  await expect(server.getByRole("progressbar")).toHaveCount(3);
+  await server.getByRole("button", { name: /to look at|is working/ }).click();
+  await expect(page).toHaveURL(/health/);
+});

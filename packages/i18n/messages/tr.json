@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Daha yeni bir şey",
         "about": "Uygulamanız güncel olduğunda Bragnan bunu gösterir."
+      },
+      "server": {
+        "name": "Sunucu",
+        "about": "Sunucunun işlemcisi, belleği, diski ve ilgilenilmesi gerekenler. Bu Bragnan'ı çalıştıranlar için."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Sunucuda komut yazın. Bu Bragnan'ı çalıştıranlar için, her seferinde bir kodla."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Resmi kaldırın",
       "gone": "Bu sayfanın resmi artık gösterilmiyor, çünkü dosyası silindi. Dosya hâlâ çöp kutusundaysa geri koyun veya başka bir resim seçin.",
       "another": "Başka bir resim seçin"
+    },
+    "server": {
+      "notYours": "Bunu yalnızca bu Bragnan'ı çalıştıranlar görür.",
+      "good": "Denetlenen her şey çalışıyor.",
+      "care": "{count, plural, one {# bakılacak şey} other {# bakılacak şey}}"
+    },
+    "terminal": {
+      "off": "Terminal, Yönetim, Özellikler'de kapalı.",
+      "notYours": "Yalnızca bu Bragnan'ı çalıştıranlar bir terminal açabilir."
     }
   },
   "serverTerminal": {

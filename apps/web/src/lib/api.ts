@@ -4185,12 +4185,13 @@ export type ServerWorkState = Schemas["WorkState"];
 
 const workKey = ["server", "work"] as const;
 
-/** What the machine uses, read every two seconds while a screen shows it. */
-export function useServerUse() {
+/** What the machine uses, read every two seconds while its screen is open, and every ten on a page that shows it. */
+export function useServerUse(every = 2000, enabled = true) {
   return useQuery({
     queryKey: ["server", "use"],
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/server/use")),
-    refetchInterval: 2000,
+    refetchInterval: every,
   });
 }
 

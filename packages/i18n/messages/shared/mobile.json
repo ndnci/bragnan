@@ -2688,6 +2688,14 @@
         "unknown": {
           "name": "Something newer",
           "about": "This Bragnan shows it once your app is up to date."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Processor, memory and disk of the server, and what needs care. For those who run this Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Type commands on the server. For those who run this Bragnan, with a code each time."
         }
       },
       "agenda": {
@@ -2784,6 +2792,15 @@
         "notYet": "No bank account is connected yet.",
         "connect": "Connect a bank",
         "unknown": "Not known"
+      },
+      "server": {
+        "notYours": "Only those who run this Bragnan see it.",
+        "good": "Everything checked is working.",
+        "care": "{count, plural, one {# thing to look at} other {# things to look at}}"
+      },
+      "terminal": {
+        "off": "The terminal is turned off in Administration, Features.",
+        "notYours": "Only those who run this Bragnan can open a terminal."
       },
       "share": {
         "open": "Share",
@@ -2971,6 +2988,13 @@
         "imageNone": "No picture matches.",
         "imageUpload": "Upload a picture",
         "someRows": "{shown} of {total} rows."
+      },
+      "use": {
+        "processor": "Processor",
+        "processors": "{count, plural, one {# core} other {# cores}}",
+        "memory": "Memory",
+        "disk": "Disk",
+        "of": "{used} of {total}"
       },
       "ask": {
         "label": "Ask Bragnan"
@@ -5926,6 +5950,14 @@
         "unknown": {
           "name": "Quelque chose de plus récent",
           "about": "Bragnan l’affiche une fois votre app à jour."
+        },
+        "server": {
+          "name": "Serveur",
+          "about": "Processeur, mémoire vive et disque du serveur, et ce qui demande attention. Pour ceux qui gèrent ce Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Tapez des commandes sur le serveur. Pour ceux qui gèrent ce Bragnan, avec un code à chaque fois."
         }
       },
       "agenda": {
@@ -6022,6 +6054,15 @@
         "notYet": "Aucun compte bancaire n’est encore connecté.",
         "connect": "Connecter une banque",
         "unknown": "Inconnu"
+      },
+      "server": {
+        "notYours": "Seuls ceux qui gèrent ce Bragnan le voient.",
+        "good": "Tout ce qui a été vérifié fonctionne.",
+        "care": "{count, plural, one {# point à vérifier} other {# points à vérifier}}"
+      },
+      "terminal": {
+        "off": "Le terminal est désactivé dans Administration, Fonctionnalités.",
+        "notYours": "Seuls ceux qui gèrent ce Bragnan peuvent ouvrir un terminal."
       },
       "share": {
         "open": "Partager",
@@ -6209,6 +6250,13 @@
         "imageNone": "Aucune image ne correspond.",
         "imageUpload": "Téléverser une image",
         "someRows": "{shown} lignes sur {total}."
+      },
+      "use": {
+        "processor": "Processeur",
+        "processors": "{count, plural, one {# cœur} other {# cœurs}}",
+        "memory": "Mémoire",
+        "disk": "Disque",
+        "of": "{used} sur {total}"
       },
       "ask": {
         "label": "Demander à Bragnan"
@@ -9164,6 +9212,14 @@
         "unknown": {
           "name": "Algo más nuevo",
           "about": "Este Bragnan lo muestra cuando tu app esté actualizada."
+        },
+        "server": {
+          "name": "Servidor",
+          "about": "Procesador, memoria y disco del servidor, y lo que necesita atención. Para quienes ejecutan este Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Escribe comandos en el servidor. Para quienes ejecutan este Bragnan, con un código cada vez."
         }
       },
       "agenda": {
@@ -9260,6 +9316,15 @@
         "notYet": "Todavía no hay ninguna cuenta bancaria conectada.",
         "connect": "Conectar un banco",
         "unknown": "Desconocido"
+      },
+      "server": {
+        "notYours": "Solo lo ven quienes ejecutan este Bragnan.",
+        "good": "Todo lo comprobado funciona.",
+        "care": "{count, plural, one {# cosa que revisar} other {# cosas que revisar}}"
+      },
+      "terminal": {
+        "off": "La terminal está desactivada en Administración, Funciones.",
+        "notYours": "Solo quienes ejecutan este Bragnan pueden abrir una terminal."
       },
       "share": {
         "open": "Compartir",
@@ -9447,6 +9512,13 @@
         "imageNone": "Ninguna imagen coincide.",
         "imageUpload": "Subir una imagen",
         "someRows": "{shown} de {total} filas."
+      },
+      "use": {
+        "processor": "Procesador",
+        "processors": "{count, plural, one {# núcleo} other {# núcleos}}",
+        "memory": "Memoria",
+        "disk": "Disco",
+        "of": "{used} de {total}"
       },
       "ask": {
         "label": "Preguntar a Bragnan"
@@ -12402,6 +12474,14 @@
         "unknown": {
           "name": "Qualcosa di più recente",
           "about": "Bragnan lo mostra quando la tua app è aggiornata."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Processore, memoria e disco del server, e ciò che richiede attenzione. Per chi gestisce questo Bragnan."
+        },
+        "terminal": {
+          "name": "Terminale",
+          "about": "Digita comandi sul server. Per chi gestisce questo Bragnan, con un codice ogni volta."
         }
       },
       "agenda": {
@@ -12498,6 +12578,15 @@
         "notYet": "Nessun conto bancario è ancora collegato.",
         "connect": "Collega una banca",
         "unknown": "Sconosciuto"
+      },
+      "server": {
+        "notYours": "Lo vedono solo coloro che gestiscono questo Bragnan.",
+        "good": "Tutto ciò che è stato controllato funziona.",
+        "care": "{count, plural, one {# cosa da controllare} other {# cose da controllare}}"
+      },
+      "terminal": {
+        "off": "Il terminale è disattivato in Amministrazione, Funzionalità.",
+        "notYours": "Solo coloro che gestiscono questo Bragnan possono aprire un terminale."
       },
       "share": {
         "open": "Condividi",
@@ -12685,6 +12774,13 @@
         "imageNone": "Nessuna immagine corrisponde.",
         "imageUpload": "Carica un'immagine",
         "someRows": "{shown} di {total} righe."
+      },
+      "use": {
+        "processor": "Processore",
+        "processors": "{count, plural, one {# nucleo} other {# nuclei}}",
+        "memory": "Memoria",
+        "disk": "Disco",
+        "of": "{used} di {total}"
       },
       "ask": {
         "label": "Chiedi a Bragnan"
@@ -15640,6 +15736,14 @@
         "unknown": {
           "name": "Etwas Neueres",
           "about": "Bragnan zeigt es an, sobald deine App aktuell ist."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Prozessor, Arbeitsspeicher und Festplatte des Servers und was Aufmerksamkeit braucht. Für die, die dieses Bragnan betreiben."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Befehle auf dem Server eingeben. Für die, die dieses Bragnan betreiben, jedes Mal mit einem Code."
         }
       },
       "agenda": {
@@ -15736,6 +15840,15 @@
         "notYet": "Noch kein Bankkonto verbunden.",
         "connect": "Bank verbinden",
         "unknown": "Unbekannt"
+      },
+      "server": {
+        "notYours": "Nur die, die dieses Bragnan betreiben, sehen es.",
+        "good": "Alles Geprüfte funktioniert.",
+        "care": "{count, plural, one {# Sache anzusehen} other {# Sachen anzusehen}}"
+      },
+      "terminal": {
+        "off": "Das Terminal ist in Verwaltung, Funktionen ausgeschaltet.",
+        "notYours": "Nur die, die dieses Bragnan betreiben, können ein Terminal öffnen."
       },
       "share": {
         "open": "Teilen",
@@ -15923,6 +16036,13 @@
         "imageNone": "Kein Bild passt.",
         "imageUpload": "Bild hochladen",
         "someRows": "{shown} von {total} Zeilen."
+      },
+      "use": {
+        "processor": "Prozessor",
+        "processors": "{count, plural, one {# Kern} other {# Kerne}}",
+        "memory": "Speicher",
+        "disk": "Festplatte",
+        "of": "{used} von {total}"
       },
       "ask": {
         "label": "Bragnan fragen"
@@ -18878,6 +18998,14 @@
         "unknown": {
           "name": "Iets nieuwers",
           "about": "Deze Bragnan toont het zodra je app up-to-date is."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Processor, geheugen en schijf van de server, en wat aandacht nodig heeft. Voor wie deze Bragnan draait."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Typ opdrachten op de server. Voor wie deze Bragnan draait, met elke keer een code."
         }
       },
       "agenda": {
@@ -18974,6 +19102,15 @@
         "notYet": "Er is nog geen bankrekening verbonden.",
         "connect": "Een bank verbinden",
         "unknown": "Onbekend"
+      },
+      "server": {
+        "notYours": "Alleen wie deze Bragnan draait, ziet dit.",
+        "good": "Alles wat gecontroleerd is, werkt.",
+        "care": "{count, plural, one {# ding om naar te kijken} other {# dingen om naar te kijken}}"
+      },
+      "terminal": {
+        "off": "De terminal is uitgeschakeld in Beheer, Functies.",
+        "notYours": "Alleen wie deze Bragnan draait, kan een terminal openen."
       },
       "share": {
         "open": "Delen",
@@ -19161,6 +19298,13 @@
         "imageNone": "Geen afbeelding gevonden.",
         "imageUpload": "Een afbeelding uploaden",
         "someRows": "{shown} van {total} rijen."
+      },
+      "use": {
+        "processor": "Processor",
+        "processors": "{count, plural, one {# kern} other {# kernen}}",
+        "memory": "Geheugen",
+        "disk": "Schijf",
+        "of": "{used} van {total}"
       },
       "ask": {
         "label": "Vraag Bragnan"
@@ -22116,6 +22260,14 @@
         "unknown": {
           "name": "Algo mais novo",
           "about": "Este Bragnan mostra-o assim que a sua aplicação estiver atualizada."
+        },
+        "server": {
+          "name": "Servidor",
+          "about": "Processador, memória e disco do servidor, e o que precisa de atenção. Para quem gere este Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Escreva comandos no servidor. Para quem gere este Bragnan, com um código de cada vez."
         }
       },
       "agenda": {
@@ -22212,6 +22364,15 @@
         "notYet": "Ainda nenhuma conta bancária está ligada.",
         "connect": "Ligar um banco",
         "unknown": "Desconhecido"
+      },
+      "server": {
+        "notYours": "Só quem gere este Bragnan o vê.",
+        "good": "Tudo o que foi verificado está a funcionar.",
+        "care": "{count, plural, one {# coisa a ver} other {# coisas a ver}}"
+      },
+      "terminal": {
+        "off": "O terminal está desligado em Administração, Funcionalidades.",
+        "notYours": "Só quem gere este Bragnan pode abrir um terminal."
       },
       "share": {
         "open": "Partilhar",
@@ -22399,6 +22560,13 @@
         "imageNone": "Nenhuma imagem corresponde.",
         "imageUpload": "Carregar uma imagem",
         "someRows": "{shown} de {total} linhas."
+      },
+      "use": {
+        "processor": "Processador",
+        "processors": "{count, plural, one {# núcleo} other {# núcleos}}",
+        "memory": "Memória",
+        "disk": "Disco",
+        "of": "{used} de {total}"
       },
       "ask": {
         "label": "Pergunte ao Bragnan"
@@ -25354,6 +25522,14 @@
         "unknown": {
           "name": "Något nyare",
           "about": "Det visar Bragnan när din app är uppdaterad."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Processor, minne och disk på servern, och vad som behöver ses över. För de som kör den här Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Skriv kommandon på servern. För de som kör den här Bragnan, med en kod varje gång."
         }
       },
       "agenda": {
@@ -25450,6 +25626,15 @@
         "notYet": "Inget bankkonto är anslutet ännu.",
         "connect": "Anslut en bank",
         "unknown": "Okänt"
+      },
+      "server": {
+        "notYours": "Endast de som kör den här Bragnan ser den.",
+        "good": "Allt som kontrollerades fungerar.",
+        "care": "{count, plural, one {# sak att titta på} other {# saker att titta på}}"
+      },
+      "terminal": {
+        "off": "Terminalen är avstängd i Administration, Funktioner.",
+        "notYours": "Endast de som kör den här Bragnan kan öppna en terminal."
       },
       "share": {
         "open": "Dela",
@@ -25637,6 +25822,13 @@
         "imageNone": "Ingen bild matchar.",
         "imageUpload": "Ladda upp en bild",
         "someRows": "{shown} av {total} rader."
+      },
+      "use": {
+        "processor": "Processor",
+        "processors": "{count, plural, one {# kärna} other {# kärnor}}",
+        "memory": "Minne",
+        "disk": "Disk",
+        "of": "{used} av {total}"
       },
       "ask": {
         "label": "Fråga Bragnan"
@@ -28592,6 +28784,14 @@
         "unknown": {
           "name": "Noget nyere",
           "about": "Det viser denne Bragnan, når din app er opdateret."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Processor, hukommelse og disk på serveren, og hvad der kræver opmærksomhed. For dem, der driver denne Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Skriv kommandoer på serveren. For dem, der driver denne Bragnan, med en kode hver gang."
         }
       },
       "agenda": {
@@ -28688,6 +28888,15 @@
         "notYet": "Ingen bankkonto er tilknyttet endnu.",
         "connect": "Tilknyt en bank",
         "unknown": "Ikke kendt"
+      },
+      "server": {
+        "notYours": "Kun de, der driver denne Bragnan, ser den.",
+        "good": "Alt, der er kontrolleret, virker.",
+        "care": "{count, plural, one {# ting at se på} other {# ting at se på}}"
+      },
+      "terminal": {
+        "off": "Terminalen er slået fra i Administration, Funktioner.",
+        "notYours": "Kun de, der driver denne Bragnan, kan åbne en terminal."
       },
       "share": {
         "open": "Del",
@@ -28875,6 +29084,13 @@
         "imageNone": "Intet billede matcher.",
         "imageUpload": "Upload et billede",
         "someRows": "{shown} af {total} rækker."
+      },
+      "use": {
+        "processor": "Processor",
+        "processors": "{count, plural, one {# kerne} other {# kerner}}",
+        "memory": "Hukommelse",
+        "disk": "Disk",
+        "of": "{used} af {total}"
       },
       "ask": {
         "label": "Spørg Bragnan"
@@ -31830,6 +32046,14 @@
         "unknown": {
           "name": "Noe nyere",
           "about": "Dette viser Bragnan når appen din er oppdatert."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Prosessor, minne og disk på serveren, og hva som trenger tilsyn. For dem som driver denne Bragnan."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Skriv kommandoer på serveren. For dem som driver denne Bragnan, med en kode hver gang."
         }
       },
       "agenda": {
@@ -31926,6 +32150,15 @@
         "notYet": "Ingen bankkonto er tilkoblet ennå.",
         "connect": "Koble til en bank",
         "unknown": "Ukjent"
+      },
+      "server": {
+        "notYours": "Bare dem som driver denne Bragnan, ser den.",
+        "good": "Alt som er kontrollert, fungerer.",
+        "care": "{count, plural, one {# ting å se på} other {# ting å se på}}"
+      },
+      "terminal": {
+        "off": "Terminalen er slått av i Administrasjon, Funksjoner.",
+        "notYours": "Bare dem som driver denne Bragnan, kan åpne en terminal."
       },
       "share": {
         "open": "Del",
@@ -32113,6 +32346,13 @@
         "imageNone": "Ingen bilder samsvarer.",
         "imageUpload": "Last opp et bilde",
         "someRows": "{shown} av {total} rader."
+      },
+      "use": {
+        "processor": "Prosessor",
+        "processors": "{count, plural, one {# kjerne} other {# kjerner}}",
+        "memory": "Minne",
+        "disk": "Disk",
+        "of": "{used} av {total}"
       },
       "ask": {
         "label": "Spør Bragnan"
@@ -35068,6 +35308,14 @@
         "unknown": {
           "name": "Jotain uudempaa",
           "about": "Bragnan näyttää tämän, kun sovelluksesi on ajan tasalla."
+        },
+        "server": {
+          "name": "Palvelin",
+          "about": "Palvelimen suoritin, muisti ja levy, sekä se, mikä vaatii huomiota. Niille, jotka ylläpitävät tätä Bragnania."
+        },
+        "terminal": {
+          "name": "Pääte",
+          "about": "Kirjoita komentoja palvelimella. Niille, jotka ylläpitävät tätä Bragnania, koodilla joka kerta."
         }
       },
       "agenda": {
@@ -35164,6 +35412,15 @@
         "notYet": "Pankkitiliä ei ole vielä yhdistetty.",
         "connect": "Yhdistä pankki",
         "unknown": "Ei tiedossa"
+      },
+      "server": {
+        "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, näkevät sen.",
+        "good": "Kaikki tarkistettu toimii.",
+        "care": "{count, plural, one {# asia tarkistettavana} other {# asiaa tarkistettavana}}"
+      },
+      "terminal": {
+        "off": "Pääte on poistettu käytöstä kohdassa Hallinta, Ominaisuudet.",
+        "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, voivat avata päätteen."
       },
       "share": {
         "open": "Jaa",
@@ -35351,6 +35608,13 @@
         "imageNone": "Mikään kuva ei vastaa.",
         "imageUpload": "Lataa kuva",
         "someRows": "{shown} / {total} riviä."
+      },
+      "use": {
+        "processor": "Prosessori",
+        "processors": "{count, plural, one {# ydin} other {# ydintä}}",
+        "memory": "Muisti",
+        "disk": "Levy",
+        "of": "{used} / {total}"
       },
       "ask": {
         "label": "Kysy Bragnanilta"
@@ -38306,6 +38570,14 @@
         "unknown": {
           "name": "更新的内容",
           "about": "您的应用更新后，此 Bragnan 会显示它。"
+        },
+        "server": {
+          "name": "服务器",
+          "about": "服务器的处理器、内存和磁盘，以及需要注意的事项。供运行此 Bragnan 的人员使用。"
+        },
+        "terminal": {
+          "name": "终端",
+          "about": "在服务器上输入命令。供运行此 Bragnan 的人员使用，每次都需要验证码。"
         }
       },
       "agenda": {
@@ -38402,6 +38674,15 @@
         "notYet": "还没有已连接的银行账户。",
         "connect": "连接银行",
         "unknown": "未知"
+      },
+      "server": {
+        "notYours": "只有运行此 Bragnan 的人员才能看到。",
+        "good": "所有已检查的项目均运行正常。",
+        "care": "{count, plural, other {# 项需要注意}}"
+      },
+      "terminal": {
+        "off": "终端已在“管理”的“功能”中关闭。",
+        "notYours": "只有运行此 Bragnan 的人员才能打开终端。"
       },
       "share": {
         "open": "共享",
@@ -38589,6 +38870,13 @@
         "imageNone": "没有匹配的图片。",
         "imageUpload": "上传图片",
         "someRows": "{total} 行中的 {shown} 行。"
+      },
+      "use": {
+        "processor": "处理器",
+        "processors": "{count, plural, one {# 核心} other {# 核心}}",
+        "memory": "内存",
+        "disk": "磁盘",
+        "of": "{used} / {total}"
       },
       "ask": {
         "label": "询问 Bragnan"
@@ -41544,6 +41832,14 @@
         "unknown": {
           "name": "もっと新しいもの",
           "about": "アプリが最新になると、このBragnanがそれを表示します。"
+        },
+        "server": {
+          "name": "サーバー",
+          "about": "サーバーのプロセッサー、メモリ、ディスク、および注意が必要な項目。このBragnanを運用する人向けです。"
+        },
+        "terminal": {
+          "name": "ターミナル",
+          "about": "サーバーでコマンドを入力します。このBragnanを運用する人向けで、毎回コードが必要です。"
         }
       },
       "agenda": {
@@ -41640,6 +41936,15 @@
         "notYet": "まだ接続済みの銀行口座はありません。",
         "connect": "銀行を接続する",
         "unknown": "不明"
+      },
+      "server": {
+        "notYours": "このBragnanを運用する人だけが閲覧できます。",
+        "good": "確認された項目はすべて正常に動作しています。",
+        "care": "{count, plural, one {確認すべき項目が#件} other {確認すべき項目が#件}}"
+      },
+      "terminal": {
+        "off": "ターミナルは管理画面の機能でオフになっています。",
+        "notYours": "このBragnanを運用する人だけがターミナルを開けます。"
       },
       "share": {
         "open": "共有",
@@ -41827,6 +42132,13 @@
         "imageNone": "一致する画像はありません。",
         "imageUpload": "画像をアップロード",
         "someRows": "{total}行中{shown}行。"
+      },
+      "use": {
+        "processor": "プロセッサ",
+        "processors": "{count, plural, one {# コア} other {# コア}}",
+        "memory": "メモリ",
+        "disk": "ディスク",
+        "of": "{used} / {total}"
       },
       "ask": {
         "label": "Bragnanに質問"
@@ -44782,6 +45094,14 @@
         "unknown": {
           "name": "더 새로운 것",
           "about": "앱이 최신 상태가 되면 Bragnan이 이것을 보여줍니다."
+        },
+        "server": {
+          "name": "서버",
+          "about": "서버의 프로세서, 메모리, 디스크와 주의가 필요한 항목입니다. 이 Bragnan을 운영하는 사람을 위한 것입니다."
+        },
+        "terminal": {
+          "name": "터미널",
+          "about": "서버에서 명령을 입력합니다. 이 Bragnan을 운영하는 사람을 위한 것이며, 매번 코드가 필요합니다."
         }
       },
       "agenda": {
@@ -44878,6 +45198,15 @@
         "notYet": "아직 연결된 은행 계좌가 없습니다.",
         "connect": "은행 연결하기",
         "unknown": "알 수 없음"
+      },
+      "server": {
+        "notYours": "이 Bragnan을 운영하는 사람만 볼 수 있습니다.",
+        "good": "확인한 항목이 모두 정상 작동합니다.",
+        "care": "{count, plural, one {확인할 항목 #개} other {확인할 항목 #개}}"
+      },
+      "terminal": {
+        "off": "터미널이 관리 > 기능에서 꺼져 있습니다.",
+        "notYours": "이 Bragnan을 운영하는 사람만 터미널을 열 수 있습니다."
       },
       "share": {
         "open": "공유",
@@ -45065,6 +45394,13 @@
         "imageNone": "일치하는 사진이 없습니다.",
         "imageUpload": "사진 업로드",
         "someRows": "{total}개 행 중 {shown}개."
+      },
+      "use": {
+        "processor": "프로세서",
+        "processors": "{count, plural, one {#코어} other {#코어}}",
+        "memory": "메모리",
+        "disk": "디스크",
+        "of": "{used} / {total}"
       },
       "ask": {
         "label": "Bragnan에게 묻기"
@@ -48020,6 +48356,14 @@
         "unknown": {
           "name": "شيء أحدث",
           "about": "يعرضه هذا Bragnan بمجرد تحديث تطبيقك."
+        },
+        "server": {
+          "name": "الخادم",
+          "about": "المعالج والذاكرة والقرص في الخادم، وما يحتاج إلى عناية. لمن يشغّلون Bragnan هذا."
+        },
+        "terminal": {
+          "name": "الطرفية",
+          "about": "اكتب الأوامر على الخادم. لمن يشغّلون Bragnan هذا، مع رمز في كل مرة."
         }
       },
       "agenda": {
@@ -48116,6 +48460,15 @@
         "notYet": "لم يتم ربط أي حساب بنكي بعد.",
         "connect": "ربط حساب بنكي",
         "unknown": "غير معروف"
+      },
+      "server": {
+        "notYours": "يراه فقط من يشغّلون Bragnan هذا.",
+        "good": "كل ما تم فحصه يعمل.",
+        "care": "{count, plural, one {شيء واحد يستحق النظر} two {شيئان يستحقان النظر} few {# أشياء تستحق النظر} many {# شيئًا يستحق النظر} other {# شيء يستحق النظر}}"
+      },
+      "terminal": {
+        "off": "الطرفية معطّلة في الإدارة، الميزات.",
+        "notYours": "يمكن فقط لمن يشغّلون Bragnan هذا فتح طرفية."
       },
       "share": {
         "open": "مشاركة",
@@ -48303,6 +48656,13 @@
         "imageNone": "لا توجد صورة مطابقة.",
         "imageUpload": "رفع صورة",
         "someRows": "{shown} من {total} صفوف."
+      },
+      "use": {
+        "processor": "المعالج",
+        "processors": "{count, plural, zero {لا أنوية} one {نواة واحدة} two {نواتان} few {# أنوية} many {# نواة} other {# نواة}}",
+        "memory": "الذاكرة",
+        "disk": "القرص",
+        "of": "{used} من {total}"
       },
       "ask": {
         "label": "اسأل Bragnan"
@@ -51258,6 +51618,14 @@
         "unknown": {
           "name": "कुछ नया",
           "about": "आपका ऐप अप टू डेट होने पर Bragnan इसे दिखाएगा।"
+        },
+        "server": {
+          "name": "सर्वर",
+          "about": "सर्वर का प्रोसेसर, मेमोरी और डिस्क, और किस पर ध्यान देने की ज़रूरत है। उनके लिए जो इस Bragnan को चलाते हैं।"
+        },
+        "terminal": {
+          "name": "टर्मिनल",
+          "about": "सर्वर पर कमांड टाइप करें। उनके लिए जो इस Bragnan को चलाते हैं, हर बार एक कोड के साथ।"
         }
       },
       "agenda": {
@@ -51354,6 +51722,15 @@
         "notYet": "अभी तक कोई बैंक खाता कनेक्टेड नहीं है।",
         "connect": "बैंक कनेक्ट करें",
         "unknown": "ज्ञात नहीं"
+      },
+      "server": {
+        "notYours": "इसे केवल वे लोग देखते हैं जो इस Bragnan को चलाते हैं।",
+        "good": "जाँची गई हर चीज़ ठीक चल रही है।",
+        "care": "{count, plural, one {# चीज़ पर ध्यान दें} other {# चीज़ों पर ध्यान दें}}"
+      },
+      "terminal": {
+        "off": "टर्मिनल प्रशासन, सुविधाओं में बंद है।",
+        "notYours": "केवल वे लोग टर्मिनल खोल सकते हैं जो इस Bragnan को चलाते हैं।"
       },
       "share": {
         "open": "साझा करें",
@@ -51541,6 +51918,13 @@
         "imageNone": "कोई चित्र मेल नहीं खाता।",
         "imageUpload": "चित्र अपलोड करें",
         "someRows": "{total} में से {shown} पंक्तियाँ।"
+      },
+      "use": {
+        "processor": "प्रोसेसर",
+        "processors": "{count, plural, one {# कोर} other {# कोर}}",
+        "memory": "मेमोरी",
+        "disk": "डिस्क",
+        "of": "{used} में से {total}"
       },
       "ask": {
         "label": "Bragnan से पूछें"
@@ -54496,6 +54880,14 @@
         "unknown": {
           "name": "Daha yeni bir şey",
           "about": "Tətbiqiniz yeniləndikdən sonra Bragnan bunu göstərəcək."
+        },
+        "server": {
+          "name": "Server",
+          "about": "Serverin prosessoru, yaddaşı və diski, həmçinin diqqət tələb edən şeylər. Bu Bragnanı idarə edənlər üçün."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Serverdə əmrlər yazın. Bu Bragnanı idarə edənlər üçün, hər dəfə kodla."
         }
       },
       "agenda": {
@@ -54592,6 +54984,15 @@
         "notYet": "Hələ heç bir bank hesabı qoşulmayıb.",
         "connect": "Bank qoş",
         "unknown": "Məlum deyil"
+      },
+      "server": {
+        "notYours": "Bunu yalnız bu Bragnanı idarə edənlər görür.",
+        "good": "Yoxlanılan hər şey işləyir.",
+        "care": "{count, plural, one {Baxılmalı # şey} other {Baxılmalı # şey}}"
+      },
+      "terminal": {
+        "off": "Terminal İdarəetmə, Xüsusiyyətlərdə söndürülüb.",
+        "notYours": "Terminalı yalnız bu Bragnanı idarə edənlər aça bilər."
       },
       "share": {
         "open": "Paylaş",
@@ -54779,6 +55180,13 @@
         "imageNone": "Uyğun şəkil yoxdur.",
         "imageUpload": "Şəkil yüklə",
         "someRows": "{total} sətirdən {shown}."
+      },
+      "use": {
+        "processor": "Prosessor",
+        "processors": "{count, plural, one {# nüvə} other {# nüvə}}",
+        "memory": "Yaddaş",
+        "disk": "Disk",
+        "of": "{used} / {total}"
       },
       "ask": {
         "label": "Bragnandan soruşun"
@@ -57734,6 +58142,14 @@
         "unknown": {
           "name": "Ինչ-որ ավելի նոր բան",
           "about": "Bragnan-ը սա ցույց կտա, երբ ձեր հավելվածը թարմացված լինի։"
+        },
+        "server": {
+          "name": "Սերվեր",
+          "about": "Սերվերի պրոցեսորը, հիշողությունը և սկավառակը, և այն, ինչ ուշադրության կարիք ունի։ Նրանց համար, ովքեր աշխատեցնում են այս Bragnan-ը։"
+        },
+        "terminal": {
+          "name": "Տերմինալ",
+          "about": "Մուտքագրեք հրամաններ սերվերի վրա։ Նրանց համար, ովքեր աշխատեցնում են այս Bragnan-ը՝ ամեն անգամ կոդով։"
         }
       },
       "agenda": {
@@ -57830,6 +58246,15 @@
         "notYet": "Դեռ ոչ մի բանկային հաշիվ միացված չէ։",
         "connect": "Միացնել բանկ",
         "unknown": "Անհայտ"
+      },
+      "server": {
+        "notYours": "Սա տեսնում են միայն նրանք, ովքեր աշխատեցնում են այս Bragnan-ը։",
+        "good": "Ստուգված ամեն ինչ աշխատում է։",
+        "care": "{count, plural, one {# բան՝ ուշադրության համար} other {# բան՝ ուշադրության համար}}"
+      },
+      "terminal": {
+        "off": "Տերմինալն անջատված է «Ադմինիստրացիա» բաժնի «Հատկություններ» էջում։",
+        "notYours": "Տերմինալ կարող են բացել միայն նրանք, ովքեր աշխատեցնում են այս Bragnan-ը։"
       },
       "share": {
         "open": "Կիսվել",
@@ -58017,6 +58442,13 @@
         "imageNone": "Ոչ մի նկար չի համապատասխանում։",
         "imageUpload": "Վերբեռնել նկար",
         "someRows": "{shown}՝ {total} տողից։"
+      },
+      "use": {
+        "processor": "Պրոցեսոր",
+        "processors": "{count, plural, one {# միջուկ} other {# միջուկներ}}",
+        "memory": "Հիշողություն",
+        "disk": "Սկավառակ",
+        "of": "{used}-ը {total}-ից"
       },
       "ask": {
         "label": "Հարցրեք Bragnan-ին"
@@ -60972,6 +61404,14 @@
         "unknown": {
           "name": "რაღაც უფრო ახალი",
           "about": "Bragnan ამას აჩვენებს, როგორც კი თქვენი აპი განახლდება."
+        },
+        "server": {
+          "name": "სერვერი",
+          "about": "სერვერის პროცესორი, მეხსიერება და დისკი, და რასაც ყურადღება სჭირდება. მათთვის, ვინც ამ Bragnan-ს მართავს."
+        },
+        "terminal": {
+          "name": "ტერმინალი",
+          "about": "აკრიფეთ ბრძანებები სერვერზე. მათთვის, ვინც ამ Bragnan-ს მართავს, ყოველ ჯერზე კოდით."
         }
       },
       "agenda": {
@@ -61068,6 +61508,15 @@
         "notYet": "ჯერ არცერთი საბანკო ანგარიში არ არის დაკავშირებული.",
         "connect": "ბანკის დაკავშირება",
         "unknown": "უცნობია"
+      },
+      "server": {
+        "notYours": "მხოლოდ მათ უჩანთ, ვინც ამ Bragnan-ს მართავს.",
+        "good": "ყველა შემოწმებული მუშაობს.",
+        "care": "{count, plural, one {# სანახავი რამ} other {# სანახავი რამ}}"
+      },
+      "terminal": {
+        "off": "ტერმინალი გამორთულია ადმინისტრირებაში, ფუნქციებში.",
+        "notYours": "მხოლოდ მათ შეუძლიათ ტერმინალის გახსნა, ვინც ამ Bragnan-ს მართავს."
       },
       "share": {
         "open": "გაზიარება",
@@ -61255,6 +61704,13 @@
         "imageNone": "არცერთი სურათი არ ემთხვევა.",
         "imageUpload": "სურათის ატვირთვა",
         "someRows": "{shown} / {total} სტრიქონი."
+      },
+      "use": {
+        "processor": "პროცესორი",
+        "processors": "{count, plural, one {# ბირთვი} other {# ბირთვი}}",
+        "memory": "მეხსიერება",
+        "disk": "დისკი",
+        "of": "{used} {total}-დან"
       },
       "ask": {
         "label": "ჰკითხეთ Bragnan-ს"
@@ -64210,6 +64666,14 @@
         "unknown": {
           "name": "Daha yeni bir şey",
           "about": "Uygulamanız güncel olduğunda Bragnan bunu gösterir."
+        },
+        "server": {
+          "name": "Sunucu",
+          "about": "Sunucunun işlemcisi, belleği, diski ve ilgilenilmesi gerekenler. Bu Bragnan'ı çalıştıranlar için."
+        },
+        "terminal": {
+          "name": "Terminal",
+          "about": "Sunucuda komut yazın. Bu Bragnan'ı çalıştıranlar için, her seferinde bir kodla."
         }
       },
       "agenda": {
@@ -64306,6 +64770,15 @@
         "notYet": "Henüz bağlı bir banka hesabı yok.",
         "connect": "Banka bağlayın",
         "unknown": "Bilinmiyor"
+      },
+      "server": {
+        "notYours": "Bunu yalnızca bu Bragnan'ı çalıştıranlar görür.",
+        "good": "Denetlenen her şey çalışıyor.",
+        "care": "{count, plural, one {# bakılacak şey} other {# bakılacak şey}}"
+      },
+      "terminal": {
+        "off": "Terminal, Yönetim, Özellikler'de kapalı.",
+        "notYours": "Yalnızca bu Bragnan'ı çalıştıranlar bir terminal açabilir."
       },
       "share": {
         "open": "Paylaş",
@@ -64493,6 +64966,13 @@
         "imageNone": "Eşleşen resim yok.",
         "imageUpload": "Resim yükle",
         "someRows": "{total} satırın {shown} tanesi."
+      },
+      "use": {
+        "processor": "İşlemci",
+        "processors": "{count, plural, one {# çekirdek} other {# çekirdek}}",
+        "memory": "Bellek",
+        "disk": "Disk",
+        "of": "{used} / {total}"
       },
       "ask": {
         "label": "Bragnan'a sorun"
@@ -67448,6 +67928,14 @@
         "unknown": {
           "name": "Что-то новое",
           "about": "Bragnan покажет это, как только ваше приложение будет обновлено."
+        },
+        "server": {
+          "name": "Сервер",
+          "about": "Процессор, память и диск сервера, а также то, что требует внимания. Для тех, кто обслуживает этот Bragnan."
+        },
+        "terminal": {
+          "name": "Терминал",
+          "about": "Вводите команды на сервере. Для тех, кто обслуживает этот Bragnan, с кодом каждый раз."
         }
       },
       "agenda": {
@@ -67544,6 +68032,15 @@
         "notYet": "Пока ни один банковский счёт не подключён.",
         "connect": "Подключить банк",
         "unknown": "Неизвестно"
+      },
+      "server": {
+        "notYours": "Это видят только те, кто обслуживает этот Bragnan.",
+        "good": "Всё проверенное работает.",
+        "care": "{count, plural, one {# вещь требует внимания} few {# вещи требуют внимания} many {# вещей требуют внимания} other {# вещей требуют внимания}}"
+      },
+      "terminal": {
+        "off": "Терминал выключен в разделе «Администрирование», «Функции».",
+        "notYours": "Открыть терминал могут только те, кто обслуживает этот Bragnan."
       },
       "share": {
         "open": "Поделиться",
@@ -67731,6 +68228,13 @@
         "imageNone": "Нет подходящих изображений.",
         "imageUpload": "Загрузить изображение",
         "someRows": "{shown} из {total} строк."
+      },
+      "use": {
+        "processor": "Процессор",
+        "processors": "{count, plural, one {# ядро} few {# ядра} many {# ядер} other {# ядра}}",
+        "memory": "Память",
+        "disk": "Диск",
+        "of": "{used} из {total}"
       },
       "ask": {
         "label": "Спросить Bragnan"
@@ -70686,6 +71190,14 @@
         "unknown": {
           "name": "Щось новіше",
           "about": "Bragnan покаже це, щойно ваш застосунок буде оновлено."
+        },
+        "server": {
+          "name": "Сервер",
+          "about": "Процесор, пам’ять і диск сервера, а також те, що потребує уваги. Для тих, хто керує цим Bragnan."
+        },
+        "terminal": {
+          "name": "Термінал",
+          "about": "Введення команд на сервері. Для тих, хто керує цим Bragnan, щоразу з кодом."
         }
       },
       "agenda": {
@@ -70782,6 +71294,15 @@
         "notYet": "Ще жоден банківський рахунок не підключено.",
         "connect": "Підключити банк",
         "unknown": "Невідомо"
+      },
+      "server": {
+        "notYours": "Це бачать лише ті, хто керує цим Bragnan.",
+        "good": "Усе перевірене працює.",
+        "care": "{count, plural, one {# річ, на яку варто звернути увагу} few {# речі, на які варто звернути увагу} many {# речей, на які варто звернути увагу} other {# речі, на які варто звернути увагу}}"
+      },
+      "terminal": {
+        "off": "Термінал вимкнено в розділі «Адміністрування», «Функції».",
+        "notYours": "Відкрити термінал можуть лише ті, хто керує цим Bragnan."
       },
       "share": {
         "open": "Поділитися",
@@ -70969,6 +71490,13 @@
         "imageNone": "Жодне зображення не відповідає.",
         "imageUpload": "Завантажити зображення",
         "someRows": "{shown} з {total} рядків."
+      },
+      "use": {
+        "processor": "Процесор",
+        "processors": "{count, plural, one {# ядро} few {# ядра} many {# ядер} other {# ядра}}",
+        "memory": "Пам’ять",
+        "disk": "Диск",
+        "of": "{used} з {total}"
       },
       "ask": {
         "label": "Запитати Bragnan"

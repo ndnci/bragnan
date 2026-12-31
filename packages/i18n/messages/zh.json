@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "更新的内容",
         "about": "您的应用更新后，此 Bragnan 会显示它。"
+      },
+      "server": {
+        "name": "服务器",
+        "about": "服务器的处理器、内存和磁盘，以及需要注意的事项。供运行此 Bragnan 的人员使用。"
+      },
+      "terminal": {
+        "name": "终端",
+        "about": "在服务器上输入命令。供运行此 Bragnan 的人员使用，每次都需要验证码。"
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "移除图片",
       "gone": "此页面的图片不再显示，因为其文件已被删除。如果该文件仍在回收站中，请将其恢复，或选择另一张图片。",
       "another": "选择另一张图片"
+    },
+    "server": {
+      "notYours": "只有运行此 Bragnan 的人员才能看到。",
+      "good": "所有已检查的项目均运行正常。",
+      "care": "{count, plural, other {# 项需要注意}}"
+    },
+    "terminal": {
+      "off": "终端已在“管理”的“功能”中关闭。",
+      "notYours": "只有运行此 Bragnan 的人员才能打开终端。"
     }
   },
   "serverTerminal": {

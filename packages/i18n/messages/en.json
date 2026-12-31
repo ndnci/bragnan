@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Something newer",
         "about": "This Bragnan shows it once your app is up to date."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, memory and disk of the server, and what needs care. For those who run this Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Type commands on the server. For those who run this Bragnan, with a code each time."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Take the picture off",
       "gone": "The picture of this page is no longer shown, because its file was deleted. If the file is still in the trash, put it back, or choose another picture.",
       "another": "Choose another picture"
+    },
+    "server": {
+      "notYours": "Only those who run this Bragnan see it.",
+      "good": "Everything checked is working.",
+      "care": "{count, plural, one {# thing to look at} other {# things to look at}}"
+    },
+    "terminal": {
+      "off": "The terminal is turned off in Administration, Features.",
+      "notYours": "Only those who run this Bragnan can open a terminal."
     }
   },
   "serverTerminal": {

@@ -52,11 +52,14 @@ const ARROWS = { up: IconArrowUp, down: IconArrowDown, left: IconArrowLeft, righ
 export function TerminalView({
   id,
   back,
+  fill,
   onEnd,
 }: {
   id: string;
   /** It was open before this screen: what it showed is written again first. */
   back: boolean;
+  /** It takes the height there is. */
+  fill?: boolean;
   onEnd: (why: TerminalEnd) => void;
 }) {
   const t = useTranslations("serverTerminal");
@@ -136,7 +139,8 @@ export function TerminalView({
     watch.observe(surface.current);
     fit.fit();
     tellSize();
-    screen.focus();
+    // On a page with other widgets, one that was open already does not take the keyboard.
+    if (!(fill && back)) screen.focus();
 
     source.addEventListener("text", (e) =>
       screen.write(bytesOf((e as MessageEvent<string>).data), () => {
@@ -155,7 +159,7 @@ export function TerminalView({
       screen.dispose();
       term.current = null;
     };
-  }, [id, back]);
+  }, [id, back, fill]);
 
   const enlarge = (on: boolean) => {
     const el = box.current;
@@ -189,7 +193,7 @@ export function TerminalView({
       className={
         full
           ? "fixed inset-0 m-0 flex h-dvh max-h-none w-dvw max-w-none flex-col gap-2 border-0 bg-bg p-3 text-ink"
-          : "m-0 flex flex-col gap-2"
+          : `m-0 flex flex-col gap-2 ${fill ? "h-full min-h-[220px]" : ""}`
       }
     >
       <figcaption className="flex items-center gap-2 text-sm">
@@ -224,7 +228,7 @@ export function TerminalView({
         dir="ltr"
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className={`overflow-hidden rounded-xl border border-line p-2 ${full ? "min-h-0 flex-1" : "h-[clamp(240px,calc(100dvh-420px),520px)]"}`}
+        className={`overflow-hidden rounded-xl border border-line p-2 ${full || fill ? "min-h-0 flex-1" : "h-[clamp(240px,calc(100dvh-420px),520px)]"}`}
         style={{ background: COLOURS.background }}
       />
       {phone && (

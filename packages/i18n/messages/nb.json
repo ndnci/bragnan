@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Noe nyere",
         "about": "Dette viser Bragnan når appen din er oppdatert."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Prosessor, minne og disk på serveren, og hva som trenger tilsyn. For dem som driver denne Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Skriv kommandoer på serveren. For dem som driver denne Bragnan, med en kode hver gang."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Ta bildet bort",
       "gone": "Bildet på denne siden vises ikke lenger, fordi filen ble slettet. Hvis filen fortsatt er i papirkurven, legg den tilbake, eller velg et annet bilde.",
       "another": "Velg et annet bilde"
+    },
+    "server": {
+      "notYours": "Bare dem som driver denne Bragnan, ser den.",
+      "good": "Alt som er kontrollert, fungerer.",
+      "care": "{count, plural, one {# ting å se på} other {# ting å se på}}"
+    },
+    "terminal": {
+      "off": "Terminalen er slått av i Administrasjon, Funksjoner.",
+      "notYours": "Bare dem som driver denne Bragnan, kan åpne en terminal."
     }
   },
   "serverTerminal": {

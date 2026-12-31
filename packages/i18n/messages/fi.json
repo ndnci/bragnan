@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Jotain uudempaa",
         "about": "Bragnan näyttää tämän, kun sovelluksesi on ajan tasalla."
+      },
+      "server": {
+        "name": "Palvelin",
+        "about": "Palvelimen suoritin, muisti ja levy, sekä se, mikä vaatii huomiota. Niille, jotka ylläpitävät tätä Bragnania."
+      },
+      "terminal": {
+        "name": "Pääte",
+        "about": "Kirjoita komentoja palvelimella. Niille, jotka ylläpitävät tätä Bragnania, koodilla joka kerta."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Ota kuva pois",
       "gone": "Tämän sivun kuvaa ei enää näytetä, koska sen tiedosto poistettiin. Jos tiedosto on vielä roskakorissa, palauta se tai valitse toinen kuva.",
       "another": "Valitse toinen kuva"
+    },
+    "server": {
+      "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, näkevät sen.",
+      "good": "Kaikki tarkistettu toimii.",
+      "care": "{count, plural, one {# asia tarkistettavana} other {# asiaa tarkistettavana}}"
+    },
+    "terminal": {
+      "off": "Pääte on poistettu käytöstä kohdassa Hallinta, Ominaisuudet.",
+      "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, voivat avata päätteen."
     }
   },
   "serverTerminal": {

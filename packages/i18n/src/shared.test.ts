@@ -50,6 +50,7 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  work: { use: Texts };
   serverTerminal: Texts;
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts };
@@ -365,7 +366,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank share public behind emptySeen",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -375,6 +376,7 @@ function shared() {
               saved: web.common.saved,
               save: web.common.save,
               tile: web.pages.tile,
+              use: only(web.work.use, "processor processors memory disk of"),
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
               arrangeInfo: web.tips.pages.arrange,

@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Algo mais novo",
         "about": "Este Bragnan mostra-o assim que a sua aplicação estiver atualizada."
+      },
+      "server": {
+        "name": "Servidor",
+        "about": "Processador, memória e disco do servidor, e o que precisa de atenção. Para quem gere este Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Escreva comandos no servidor. Para quem gere este Bragnan, com um código de cada vez."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Retirar a imagem",
       "gone": "A imagem desta página já não é mostrada, porque o seu ficheiro foi eliminado. Se o ficheiro ainda estiver no lixo, restaure-o ou escolha outra imagem.",
       "another": "Escolher outra imagem"
+    },
+    "server": {
+      "notYours": "Só quem gere este Bragnan o vê.",
+      "good": "Tudo o que foi verificado está a funcionar.",
+      "care": "{count, plural, one {# coisa a ver} other {# coisas a ver}}"
+    },
+    "terminal": {
+      "off": "O terminal está desligado em Administração, Funcionalidades.",
+      "notYours": "Só quem gere este Bragnan pode abrir um terminal."
     }
   },
   "serverTerminal": {

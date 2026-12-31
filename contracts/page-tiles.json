@@ -193,6 +193,20 @@
       "h": 4,
       "least": [3, 3],
       "once": true
+    },
+    {
+      "id": "server",
+      "w": 4,
+      "h": 5,
+      "least": [3, 4],
+      "once": true
+    },
+    {
+      "id": "terminal",
+      "w": 8,
+      "h": 8,
+      "least": [5, 5],
+      "once": true
     }
   ],
   "starts": [

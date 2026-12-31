@@ -258,6 +258,14 @@ const KINDS: &[(&str, &str)] = &[
     ("spending", "what the models cost this month"),
     ("health", "the health data of the last days"),
     ("bank", "the balance of the accounts"),
+    (
+        "server",
+        "for who runs the instance: what its server uses, and what needs care",
+    ),
+    (
+        "terminal",
+        "for who runs the instance: a terminal of its server, which asks for a code",
+    ),
 ];
 
 /// What a tile shows, as the model says it.

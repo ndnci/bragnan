@@ -42,7 +42,14 @@ export function TerminalSettings() {
 }
 
 /** What there is to do now: allow it on the server, give a code, or type in it. */
-export function OneTerminal({ about }: { about: ServerTerminal }) {
+export function OneTerminal({
+  about,
+  fill,
+}: {
+  about: ServerTerminal;
+  /** It takes the height there is: in a widget. */
+  fill?: boolean;
+}) {
   const { id, ended } = useOpened();
   // Whether it was open before this was on screen.
   const [found] = useState(id);
@@ -52,6 +59,7 @@ export function OneTerminal({ about }: { about: ServerTerminal }) {
         key={id}
         id={id}
         back={found === id}
+        fill={fill}
         onEnd={(why) => useOpened.setState({ id: null, ended: why })}
       />
     );

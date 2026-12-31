@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Något nyare",
         "about": "Det visar Bragnan när din app är uppdaterad."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, minne och disk på servern, och vad som behöver ses över. För de som kör den här Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Skriv kommandon på servern. För de som kör den här Bragnan, med en kod varje gång."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Ta bort bilden",
       "gone": "Bilden till den här sidan visas inte längre, eftersom dess fil har raderats. Om filen fortfarande finns i papperskorgen kan du lägga tillbaka den eller välja en annan bild.",
       "another": "Välj en annan bild"
+    },
+    "server": {
+      "notYours": "Endast de som kör den här Bragnan ser den.",
+      "good": "Allt som kontrollerades fungerar.",
+      "care": "{count, plural, one {# sak att titta på} other {# saker att titta på}}"
+    },
+    "terminal": {
+      "off": "Terminalen är avstängd i Administration, Funktioner.",
+      "notYours": "Endast de som kör den här Bragnan kan öppna en terminal."
     }
   },
   "serverTerminal": {

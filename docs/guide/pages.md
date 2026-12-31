@@ -68,6 +68,8 @@ back by itself.
 | Spending | What the models cost this month, and how close your limits are |
 | Health | Steps, sleep, heart and weight, when [a phone sends them](health-data.md) |
 | Accounts | What is on your bank accounts, once a bank is connected |
+| Server | For administrators: the processor, the memory and the disk of the server, and what its checks found |
+| Terminal | For administrators: a terminal of the server, once **Terminal** is on in Administration. On the phone app, a button opens it whole |
 
 What is off on your Bragnan is not in the list. Unread email reads your inboxes without marking anything as read.
 

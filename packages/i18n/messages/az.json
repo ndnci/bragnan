@@ -17569,6 +17569,14 @@
       "unknown": {
         "name": "Daha yeni bir şey",
         "about": "Tətbiqiniz yeniləndikdən sonra Bragnan bunu göstərəcək."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Serverin prosessoru, yaddaşı və diski, həmçinin diqqət tələb edən şeylər. Bu Bragnanı idarə edənlər üçün."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Serverdə əmrlər yazın. Bu Bragnanı idarə edənlər üçün, hər dəfə kodla."
       }
     },
     "tile": {
@@ -17867,6 +17875,15 @@
       "off": "Şəkli götür",
       "gone": "Bu səhifənin şəkli artıq göstərilmir, çünki onun faylı silinib. Əgər fayl hələ də zibil qutusundadırsa, onu geri qaytarın və ya başqa şəkil seçin.",
       "another": "Başqa şəkil seç"
+    },
+    "server": {
+      "notYours": "Bunu yalnız bu Bragnanı idarə edənlər görür.",
+      "good": "Yoxlanılan hər şey işləyir.",
+      "care": "{count, plural, one {Baxılmalı # şey} other {Baxılmalı # şey}}"
+    },
+    "terminal": {
+      "off": "Terminal İdarəetmə, Xüsusiyyətlərdə söndürülüb.",
+      "notYours": "Terminalı yalnız bu Bragnanı idarə edənlər aça bilər."
     }
   },
   "serverTerminal": {
