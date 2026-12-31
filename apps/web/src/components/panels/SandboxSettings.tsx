@@ -103,9 +103,7 @@ export function SandboxSettings() {
                   );
                 }}
               />
-              {f.id !== "internet" && s.features[f.id] && image && (
-                <FeatureImage feature={f.id} {...image} />
-              )}
+              {f.id !== "internet" && s.features[f.id] && image && <FeatureImage feature={f.id} {...image} />}
               {f.id === "browser" && s.features.browser && controller?.browser_image && (
                 <div className="mt-2">
                   {controller.browsers.length > 0 ? (
