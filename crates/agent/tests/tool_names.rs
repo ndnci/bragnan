@@ -256,6 +256,7 @@ const NEEDS_NOTHING: &[&str] = &[
 async fn what_every_critical_tool_puts_at_stake_was_decided() {
     use bragnan_agent::autonomy::{ASKED_ELSEWHERE, Stake, stake};
     let sorted = [
+        ("addresses_remove", Stake::Erase),
         ("browser_handover", Stake::Person),
         ("calendar_delete_event", Stake::Erase),
         ("call_by_phone", Stake::Person),

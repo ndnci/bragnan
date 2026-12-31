@@ -13447,7 +13447,10 @@
       "copy_data": "Copia dati in una tabella",
       "list_data_copies": "Vedi le copie dei dati",
       "list_pages": "Guarda le pagine",
-      "change_page": "Crea o modifica una pagina"
+      "change_page": "Crea o modifica una pagina",
+      "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
+      "delete_things": "Elimina elementi",
+      "addresses_remove": "Rimuovi un indirizzo"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -13627,7 +13630,10 @@
       "copy_data": "Copia in background in una delle tue tabelle ciò che contiene un servizio connesso.",
       "list_data_copies": "Legge dove sono le copie dai tuoi servizi connessi e perché una è bloccata.",
       "list_pages": "Legge l'elenco delle tue pagine e cosa contiene una di esse.",
-      "change_page": "Crea una pagina per te, oppure aggiunge, modifica e rimuove ciò che contiene."
+      "change_page": "Crea una pagina per te, oppure aggiunge, modifica e rimuove ciò che contiene.",
+      "find_things": "Dice cosa c'è dietro un indirizzo di Bragnan che incolli, oppure trova ciò che hai tramite il suo nome.",
+      "delete_things": "Elimina ciò che gli chiedi di eliminare: elementi della cassaforte, automazioni, tabelle, pagine, skill, file…",
+      "addresses_remove": "Rimuove uno dei tuoi alias o indirizzi temporanei."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -13789,8 +13795,8 @@
       "list_tables": "Legge i nomi delle tue tabelle e di quelle condivise nei tuoi spazi, quante righe hanno e le colonne di una. Non modifica nulla.",
       "find_rows": "Trova righe di una delle tue tabelle con condizioni, parole e un ordine, oppure le conta e somma i loro numeri. Legge le tue tabelle e quelle condivise nei tuoi spazi e non modifica nulla.",
       "save_rows": "Aggiunge righe a una delle tue tabelle o modifica quelle esistenti: tutte, o nessuna se una è sbagliata. Una riga già presente viene modificata invece di essere aggiunta di nuovo. Ogni modifica rimane nella cronologia della riga, con la richiesta che l'ha generata. In uno spazio condiviso, gli altri la vedono. Una password o una chiave viene rifiutata.",
-      "delete_rows": "Elimina definitivamente le righe di una tabella, con la loro cronologia: non possono essere recuperate. Prima vedi i nomi delle righe. Le colonne e la tabella stessa vengono eliminate solo da te, nella loro schermata.",
-      "change_table": "Crea una nuova tabella con le colonne adatte a ciò che segui, o ne modifica una: il nome, le colonne, le loro scelte. Non svuota mai una cella e non elimina mai una colonna o una tabella: lo fai tu nella loro schermata.",
+      "delete_rows": "Elimina definitivamente le righe di una tabella, con la loro cronologia: non possono essere ripristinate. Vedi prima i nomi delle righe. Mantiene la tabella e le sue colonne.",
+      "change_table": "Crea una nuova tabella con le colonne adatte a ciò che segui, oppure ne modifica una: il nome, le colonne, le loro scelte. Non svuota mai una cella. Eliminare una colonna o una tabella è un'altra azione, che ti chiede conferma ogni volta.",
       "my_browser_read": "Elenca le schede che mostrano un sito che hai autorizzato, apre una pagina di tale sito in una nuova scheda e ne legge il testo. È il tuo browser: il sito ti riconosce come quando lo visiti. Solo i siti che hai scelto nell'estensione Bragnan; non vede le altre schede, la cronologia o i cookie. Ti chiede come hai scelto per ogni sito, lì o in Bragnan, e il tuo sì vale per quella richiesta, al massimo {$computerLookMinutes} minuti. Non legge mai ciò che è in un campo per una password, un codice o una carta bancaria.",
       "my_browser_act": "Preme un pulsante, compila un campo, sceglie in un elenco, scorre o torna indietro in una pagina del tuo browser, una cosa alla volta, e legge la pagina dopo ciascuna. Solo sui siti dove lo hai autorizzato, nell'estensione Bragnan. Chiede sempre: il tuo sì, nel browser o in Bragnan, vale per quella richiesta e quel sito, al massimo {$computerLookMinutes} minuti, e copre tutto ciò che fa lì per essa. Ciò che puoi fare su quel sito, può farlo anche lui: inviare, acquistare o eliminare. Una cornice intorno alla pagina indica quando funziona, con un pulsante per fermarlo. Non compila mai una password, un codice o una carta bancaria, e non invia mai un modulo che ne contenga uno: quella parte la fai tu.",
       "my_phone": "Chiede all'app Bragnan sul tuo telefono una cosa: dove si trova, un contatto che scegli, cosa contengono i suoi calendari per al massimo {$phoneDays} giorni, o un evento da aggiungere. L'app spiega il motivo, mostra cosa verrebbe inviato e lo invia solo quando premi il pulsante: nulla viene dato da solo e funziona solo mentre usi l'app. Se non viene richiesta la tua posizione esatta, viene arrotondata a circa un chilometro. La domanda attende un giorno, poi la richiesta prosegue senza di essa.",
@@ -13807,7 +13813,10 @@
       "copy_data": "Copia un intero elenco di un servizio che hai connesso in API, come un database Notion o una tabella Airtable, in una delle tue tabelle. Legge la prima pagina prima di iniziare, poi questo server prosegue in background, abbastanza lentamente per il servizio. Dopo un errore riprende dall'ultima riga e nessuna riga viene aggiunta due volte. È una sola copia: le modifiche successive nel servizio non arrivano. Nulla viene scritto o eliminato nel servizio e la tua chiave non va altrove. In uno spazio condiviso, gli altri vedono le righe.",
       "list_data_copies": "Legge l'elenco delle tue copie: da quale servizio, in quale tabella, quante righe, cosa aspetta e cosa non è stato possibile conservare. Non modifica nulla.",
       "list_pages": "Legge i nomi delle tue pagine e, per una di esse, cosa mostra ciascun widget: il tipo, il titolo, le prime parole di una nota o di una risposta fissata. Non cambia nulla e non vede mai le pagine di qualcun altro.",
-      "change_page": "Crea una pagina, le assegna un altro nome, simbolo o colore e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Una nota o una risposta fissata che rimuove è persa per sempre. Non elimina mai una pagina: lo fai tu dalla schermata delle tue pagine. Non può mostrarti lì nulla che tu stesso non potresti aprire."
+      "change_page": "Crea una pagina, le assegna un altro nome, simbolo o colore e aggiunge, modifica o rimuove i suoi widget, quando glielo chiedi. Una nota o una risposta fissata che rimuove è persa per sempre. Eliminare una pagina è un'altra azione, che ti chiede conferma ogni volta. Non può mostrarti nulla che tu stesso non possa aprire.",
+      "find_things": "Incolla l'indirizzo di qualcosa in Bragnan, oppure dà il suo nome: un elemento della cassaforte, un file, un'attività, una tabella, una pagina, un'automazione, una skill, un'app. Bragnan legge che tipo di elemento è, il suo nome, alcuni dati come lo stato o la dimensione e cosa lo utilizza. Non legge mai la password o la chiave di un elemento della cassaforte e vede solo ciò che tu stesso puoi aprire. Non cambia nulla.",
+      "delete_things": "Elimina ciò che chiedi, uno o più elementi alla volta: elementi della cassaforte, automazioni, tabelle o le loro colonne, pagine, persone, skill, pacchetti e app, definitivamente. File e cartelle vanno nel cestino, da dove puoi ripristinarli. Vedi prima il nome di ciascun elemento e cosa lo utilizza, e rispondi ogni volta; per un elemento della cassaforte, nessuna impostazione risponde al posto tuo. Se uno di essi non può essere eliminato, nessuno lo è. Ciò che un'app conserva rimane, nel caso la installi di nuovo. Un elemento che proviene dal tuo gestore di password, o che qualcuno ha condiviso con te, non viene mai eliminato.",
+      "addresses_remove": "Rimuove definitivamente un alias o un indirizzo temporaneo sul dominio di questo Bragnan: da quel momento non riceve più nulla e ciò che ha ricevuto rimane. Rispondi ogni volta. Il tuo indirizzo principale contiene la tua casella di posta, quindi solo tu puoi rimuoverlo, in Il mio Bragnan, Indirizzi."
     }
   },
   "notFound": {

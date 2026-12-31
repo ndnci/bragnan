@@ -192,6 +192,11 @@ static PATHS: LazyLock<Vec<String>> = LazyLock::new(|| {
         .unwrap_or_default()
 });
 
+/// Whether `link` is a screen of the app that names nothing the person has: `/files/trash`, `/vault`.
+pub fn is_screen(link: &str) -> bool {
+    PATHS.iter().any(|p| p == link)
+}
+
 /// Whether `link` is an address of the app: `/files`, `/tasks/{id}`… Without a query or a fragment.
 pub fn known(link: &str) -> bool {
     if !link.starts_with('/') {

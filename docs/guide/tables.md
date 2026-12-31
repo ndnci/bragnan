@@ -99,8 +99,8 @@ In the title and the text of the task or of the notification, the name of a colu
 
 A row that an automation wrote starts no other one, so nothing ever goes round in circles. The rows of a file you import start nothing either.
 
-It adds and changes rows without asking you, as it does for your tasks; it always asks before it deletes any. You can change this in
-**My Bragnan → Permissions**.
+It adds and changes rows without asking you, as it does for your tasks; it always asks before it deletes any, or a column,
+a view or the whole table. You can change this in **My Bragnan → Permissions**.
 
 ## Take it elsewhere
 
