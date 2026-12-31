@@ -395,6 +395,8 @@ check "all of it" test "$(cat "$dir/received/two words.txt")" = "from my compute
 check "and it belongs to the person who has the shell" test "$(stat -c %U "$dir/received/two words.txt")" = "$(stat -c %U "$dir")"
 again="$(send_file "two%20words.txt" here | field path)"
 check "one with the same name replaces nothing" test "$again" != "$(field path <<<"$sent")"
+dollar="$(send_file "%24HOME" here | field path)"
+check "a name with a dollar in it stays as it is" test "$dollar" = "$dir/received/\$HOME"
 apart="$(send_file picture.png apart | field path)"
 check "a pasted picture lands in a folder of its own" test "$(cat "$apart")" = "from my computer"
 rm -rf "${apart%/*}" "$dir/received"

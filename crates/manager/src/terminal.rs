@@ -19,6 +19,7 @@ use tokio::time::Instant;
 use uuid::Uuid;
 
 use crate::install::{self, Install};
+use crate::native::as_it_is;
 use crate::proof::{Proof, Refused};
 use crate::received::{self, Lost, Place, Reach, Received};
 
@@ -317,6 +318,7 @@ impl Way {
             program: program.into(),
             args,
             first,
+            by_systemd: matches!(self, Self::Unit(_)),
         })
     }
 }
@@ -398,9 +400,9 @@ fn by_unit(unit: &str, dir: &str) -> Shell {
             "--",
             "/bin/sh",
             "-c",
-            AS_THE_OWNER,
+            &as_it_is(AS_THE_OWNER),
             "terminal",
-            dir,
+            &as_it_is(dir),
             "machine",
         ]),
         gone: Some(("systemctl".into(), words(["stop", unit]))),
@@ -911,5 +913,9 @@ mod tests {
         assert_eq!(shell.gone.unwrap().1, ["rm", "--force", "bragnan-terminal-1"]);
         let shell = by_unit("bragnan-terminal-1", "/opt/bragnan");
         assert_eq!(shell.args[shell.args.len() - 2..], ["/opt/bragnan", "machine"]);
+        // systemd reads each word for variables of its own: every dollar is doubled for it.
+        let shell = by_unit("bragnan-terminal-1", "/opt/$HOME");
+        assert_eq!(shell.args[shell.args.len() - 2], "/opt/$$HOME");
+        assert!(shell.args.iter().all(|a| !a.replace("$$", "").contains('$')));
     }
 }

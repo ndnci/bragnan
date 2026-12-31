@@ -9,6 +9,8 @@ use futures_util::{Stream, StreamExt as _};
 use serde::{Deserialize, Serialize};
 use tokio::io::AsyncWriteExt as _;
 
+use crate::native::as_it_is;
+
 /// The largest one.
 pub const MOST_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 /// Nothing more comes of it.
@@ -69,6 +71,8 @@ pub struct Reach {
     pub args: Vec<String>,
     /// The first process of the terminal, as the machine counts them.
     pub first: u32,
+    /// It is `systemd-run` that gives the words: a dollar of the script, or of a name, is not a variable for it.
+    pub by_systemd: bool,
 }
 
 /// `$1` the folder of the install, `$2` the first process of the terminal, `$3` the name, `$4` its bytes, `$5` where, `$6` a word
@@ -173,14 +177,23 @@ pub async fn receive<E>(
         tracing::error!(error = %e, "a file sent to a terminal could not be written");
         Lost::Failed
     };
+    let mut words = vec![
+        "-c".to_owned(),
+        RECEIVE.into(),
+        "receive".into(),
+        install.into(),
+        reach.first.to_string(),
+        plain(name),
+        size.to_string(),
+        if place == Place::Apart { "apart" } else { "here" }.into(),
+        uuid::Uuid::now_v7().simple().to_string(),
+    ];
+    if reach.by_systemd {
+        words = words.iter().map(|w| as_it_is(w)).collect();
+    }
     let mut child = tokio::process::Command::new(&reach.program)
         .args(&reach.args)
-        .args(["-c", RECEIVE, "receive", install])
-        .arg(reach.first.to_string())
-        .arg(plain(name))
-        .arg(size.to_string())
-        .arg(if place == Place::Apart { "apart" } else { "here" })
-        .arg(uuid::Uuid::now_v7().simple().to_string())
+        .args(words)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -263,6 +276,7 @@ mod tests {
             program: "/bin/sh".into(),
             args: Vec::new(),
             first: child.id().unwrap(),
+            by_systemd: false,
         };
         (child, reach)
     }
