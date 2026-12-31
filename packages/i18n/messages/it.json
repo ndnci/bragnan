@@ -17150,6 +17150,9 @@
     "sentOff": "Richiesta di disattivazione: {name}. Riceverai la risposta."
   },
   "tips": {
+    "kept": {
+      "take": "Mostra ciò che è stato salvato altrove. Ciò che non hai salvato qui è perso."
+    },
     "habit": {
       "allow": "Da ora in poi, Bragnan lo fa senza chiedertelo. Puoi cambiare idea in Autorizzazioni.",
       "ask": "Nulla cambia: Bragnan te lo chiede ogni volta, come oggi.",

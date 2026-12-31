@@ -17150,6 +17150,9 @@
     "sentOff": "Söndürmək üçün sorğu göndərildi: {name}. Cavab sizə bildiriləcək."
   },
   "tips": {
+    "kept": {
+      "take": "Başqa yerdə saxlanılanları göstərir. Burada saxlamadığınız itir."
+    },
     "habit": {
       "allow": "Bundan sonra Bragnan bunu sizdən soruşmadan edir. İcazələrdə bunu geri qaytara bilərsiniz.",
       "ask": "Heç nə dəyişmir: Bragnan hər dəfə, bu gün olduğu kimi, sizdən soruşur.",

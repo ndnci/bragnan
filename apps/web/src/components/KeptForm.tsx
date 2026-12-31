@@ -4,6 +4,7 @@ import { Button } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { createContext, Fragment, useContext, useEffect, useState, type ReactNode } from "react";
 import { Alert } from "./Alert";
+import { Explained } from "./Explain";
 
 const Typed = createContext<(unsaved: boolean) => void>(() => undefined);
 
@@ -28,6 +29,7 @@ export function KeptForm<T>({
   children: (value: T) => ReactNode;
 }) {
   const t = useTranslations("common.kept");
+  const tips = useTranslations("tips.kept");
   const [held, setHeld] = useState({ value, version });
   const [unsaved, setUnsaved] = useState(false);
   const same = held.version === version;
@@ -44,9 +46,11 @@ export function KeptForm<T>({
         >
           <div className="flex flex-col items-start gap-2 text-sm">
             {t("about")}
-            <Button size="compact-sm" variant="default" onClick={() => setUnsaved(false)}>
-              {t("take")}
-            </Button>
+            <Explained info={tips("take")}>
+              <Button size="compact-sm" variant="default" onClick={() => setUnsaved(false)}>
+                {t("take")}
+              </Button>
+            </Explained>
           </div>
         </Alert>
       )}

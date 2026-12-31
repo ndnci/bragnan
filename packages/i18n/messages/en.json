@@ -17150,6 +17150,9 @@
     "sentOff": "Asked to turn off: {name}. You are told of the answer."
   },
   "tips": {
+    "kept": {
+      "take": "Shows what was saved elsewhere. What you have not saved here is lost."
+    },
     "habit": {
       "allow": "From now on, Bragnan does this without asking you. You can go back on it in Permissions.",
       "ask": "Nothing changes: Bragnan asks you each time, as today.",

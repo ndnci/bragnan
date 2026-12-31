@@ -17150,6 +17150,9 @@
     "sentOff": "Pedido para desativar: {name}. Será informado da resposta."
   },
   "tips": {
+    "kept": {
+      "take": "Mostra o que foi guardado noutro lugar. O que não foi guardado aqui está perdido."
+    },
     "habit": {
       "allow": "A partir de agora, o Bragnan faz isso sem lhe perguntar. Pode voltar atrás em Permissões.",
       "ask": "Nada muda: o Bragnan pergunta-lhe a cada vez, como hoje.",

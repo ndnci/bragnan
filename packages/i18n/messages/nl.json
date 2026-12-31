@@ -17150,6 +17150,9 @@
     "sentOff": "Gevraagd om uit te zetten: {name}. Je krijgt bericht van het antwoord."
   },
   "tips": {
+    "kept": {
+      "take": "Toont wat elders is opgeslagen. Wat je hier niet hebt opgeslagen, is verloren."
+    },
     "habit": {
       "allow": "Vanaf nu doet Bragnan dit zonder het je te vragen. Je kunt hierop terugkomen bij Rechten.",
       "ask": "Er verandert niets: Bragnan vraagt het je elke keer, zoals vandaag.",

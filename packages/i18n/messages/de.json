@@ -17150,6 +17150,9 @@
     "sentOff": "Um das Ausschalten gebeten: {name}. Du wirst über die Antwort informiert."
   },
   "tips": {
+    "kept": {
+      "take": "Zeigt, was anderswo gespeichert wurde. Was du hier nicht gespeichert hast, ist verloren."
+    },
     "habit": {
       "allow": "Ab jetzt tut Bragnan dies, ohne dich zu fragen. Du kannst es in den Berechtigungen rückgängig machen.",
       "ask": "Nichts ändert sich: Bragnan fragt dich jedes Mal, wie heute.",

@@ -17150,6 +17150,9 @@
     "sentOff": "Anmodet om at slå fra: {name}. Du får besked om svaret."
   },
   "tips": {
+    "kept": {
+      "take": "Viser, hvad der blev gemt andre steder. Det, du ikke har gemt her, er gået tabt."
+    },
     "habit": {
       "allow": "Fra nu af gør Bragnan dette uden at spørge dig. Du kan fortryde det under Tilladelser.",
       "ask": "Intet ændres: Bragnan spørger dig hver gang, som i dag.",

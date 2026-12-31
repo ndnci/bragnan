@@ -17150,6 +17150,9 @@
     "sentOff": "Pyydetty poistettavaksi käytöstä: {name}. Sinulle kerrotaan vastauksesta."
   },
   "tips": {
+    "kept": {
+      "take": "Näyttää, mitä on tallennettu muualle. Se, mitä et ole tallentanut tänne, menetetään."
+    },
     "habit": {
       "allow": "Tästä lähtien Bragnan tekee tämän kysymättä sinulta. Voit perua sen kohdassa Käyttöoikeudet.",
       "ask": "Mikään ei muutu: Bragnan kysyy sinulta joka kerta, kuten tänään.",

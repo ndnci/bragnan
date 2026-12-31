@@ -17150,6 +17150,9 @@
     "sentOff": "Förfrågan om att stänga av: {name}. Du får besked om svaret."
   },
   "tips": {
+    "kept": {
+      "take": "Visar vad som sparades någon annanstans. Det du inte har sparat här går förlorat."
+    },
     "habit": {
       "allow": "Från och med nu gör Bragnan detta utan att fråga dig. Du kan ångra det under Behörigheter.",
       "ask": "Inget ändras: Bragnan frågar dig varje gång, som i dag.",
