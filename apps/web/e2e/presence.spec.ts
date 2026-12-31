@@ -3528,7 +3528,8 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   // Its details say its tags.
   await dialog.getByRole("button", { name: "Show", exact: true }).click();
   await page.getByRole("menuitemradio", { name: "Details" }).click();
-  await page.keyboard.press("Escape");
+  // A choice closes the menu: Escape would close the window.
+  await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(list).toContainText("finance");
 
   // As on a computer: two chosen, copied with the keyboard, pasted in a folder made there, and one renamed.
