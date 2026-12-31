@@ -254,7 +254,7 @@ async fn accounts_are_checked_before_they_are_saved() {
     // The agent has the email tools.
     let (_, _, body) = call(&app, req("GET", "/api/v1/tools", &who, Value::Null)).await;
     let tools = String::from_utf8_lossy(&body);
-    for t in ["mail_search", "mail_read", "mail_draft", "mail_send"] {
+    for t in ["mail_search", "mail_read", "mail_draft", "mail_send", "mail_tidy"] {
         assert!(tools.contains(t), "{t} missing");
     }
 
