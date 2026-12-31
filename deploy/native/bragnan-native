@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs Bragnan's manager on the machine itself, with the libraries of this version's folder: whatever the distribution's are.
+root="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
+for loader in "$root"/lib64/ld-linux-x86-64.so.2 "$root"/lib/ld-linux-aarch64.so.1; do
+  [ -e "$loader" ] && break
+done
+[ -n "${SSL_CERT_FILE:-}" ] || export SSL_CERT_FILE="$root/etc/ssl/certs/ca-certificates.crt"
+for libraries in "$root"/usr/lib/*-linux-gnu; do :; done
+exec "$loader" --library-path "$libraries" "$root/usr/local/lib/bragnan/bragnan-manager" "$@"

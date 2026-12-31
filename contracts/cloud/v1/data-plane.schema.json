@@ -109,6 +109,10 @@
           "description": "An instance that the control plane runs is not counted among the installations people make themselves (ADR-0125).",
           "enum": ["off"]
         },
+        "BRAGNAN_FEATURE_WEATHER": {
+          "description": "The weather of a page comes from Open-Meteo, which is free only for what is not commercial: a control plane that sells instances turns it off (ADR-0260).",
+          "enum": ["off"]
+        },
         "BRAGNAN_SMTP_HOST": { "type": "string", "maxLength": 255 },
         "BRAGNAN_SMTP_PORT": { "type": "string", "pattern": "^[0-9]{1,5}$" },
         "BRAGNAN_SMTP_SECURITY": { "enum": ["starttls", "tls", "none"] },

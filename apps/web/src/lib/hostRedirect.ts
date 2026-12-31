@@ -4,6 +4,8 @@
  * on an extra domain reach this app, which asks the API whether the host is a verified extra
  * domain and answers with a permanent redirect to the main address, path and query kept.
  *
+ * A domain with a page of its own (ADR-0270) opens it at its root, and redirects everything else.
+ *
  * Answers are kept a minute per host, in a bounded map, so a page view costs no API call and a
  * flood of made-up hosts cannot grow the memory. When the API cannot answer, the page is served.
  */
@@ -12,7 +14,9 @@ const KEEP_MS = 60_000;
 const MAX_HOSTS = 500;
 const ASK_TIMEOUT_MS = 2_000;
 
-type Answer = { main: string | null; until: number };
+/** What is at an extra domain: where it redirects, and the page it opens at its root when it has one. */
+export type Elsewhere = { main: string; page: string | null };
+type Answer = { found: Elsewhere | null; until: number };
 
 const answers = new Map<string, Answer>();
 
@@ -41,16 +45,16 @@ export function redirectTarget(main: string, path: string): string | null {
   return `${origin}${kept}`;
 }
 
-/** The main address when `host` is a verified extra domain, from the cache or the API. */
-export async function mainFor(
+/** What `host` opens when it is a verified extra domain, from the cache or the API. */
+export async function elsewhere(
   host: string,
   api: string,
   fetcher: typeof fetch = fetch,
   now: number = Date.now(),
-): Promise<string | null> {
+): Promise<Elsewhere | null> {
   const known = answers.get(host);
-  if (known && known.until > now) return known.main;
-  let main: string | null = null;
+  if (known && known.until > now) return known.found;
+  let found: Elsewhere | null = null;
   let keep = true;
   try {
     const res = await fetcher(`${api}/api/v1/domains/allowed?domain=${encodeURIComponent(host)}`, {
@@ -58,8 +62,9 @@ export async function mainFor(
       cache: "no-store",
     });
     if (res.ok) {
-      const body = (await res.json()) as { main?: unknown };
-      main = typeof body.main === "string" ? body.main : null;
+      const body = (await res.json()) as { main?: unknown; page?: unknown };
+      const page = typeof body.page === "string" && /^[a-z0-9-]{10,64}$/.test(body.page) ? body.page : null;
+      found = typeof body.main === "string" ? { main: body.main, page } : null;
     } else if (res.status !== 404) {
       // Busy or unavailable: no answer is kept, the next page asks again.
       keep = false;
@@ -69,9 +74,9 @@ export async function mainFor(
   }
   if (keep) {
     if (answers.size >= MAX_HOSTS) answers.clear();
-    answers.set(host, { main, until: now + KEEP_MS });
+    answers.set(host, { found, until: now + KEEP_MS });
   }
-  return main;
+  return found;
 }
 
 /** Forgets the kept answers (tests). */

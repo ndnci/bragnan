@@ -10,6 +10,7 @@ import {
   type TileConfig,
   type TileLink,
 } from "@bragnan/client/pages";
+import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
 import { unwrap } from "@bragnan/sdk";
 import { forget, pickPhotos, uploadFile } from "@/attach";
 import { useApi, useApp } from "@/state";
@@ -179,8 +180,16 @@ export function MinutesField({ config, onChange }: Part) {
 }
 
 /** A picture of the files, or one of this phone, which goes there first. */
-export function ImageField({ config, onChange }: Part) {
+export function ImageField({
+  config,
+  onChange,
+  behind = false,
+}: Part & {
+  /** For the back of a page, which shows it in small itself. */
+  behind?: boolean;
+}) {
   const t = useTranslations("shared.pages.tile");
+  const tb = useTranslations("shared.pages.behind");
   const failure = useFailure();
   const api = useApi();
   const qc = useQueryClient();
@@ -199,7 +208,9 @@ export function ImageField({ config, onChange }: Part) {
     enabled: !!id && !name,
     queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id: id! } } })),
   });
-  const pictures = (found.data?.files ?? []).filter((f) => f.mime.startsWith("image/"));
+  const pictures = (found.data?.files ?? []).filter((f) =>
+    behind ? PICTURE_TYPES.includes(f.mime) : f.mime.startsWith("image/"),
+  );
   const send = useMutation({
     mutationFn: async () => {
       const picked = await pickPhotos();
@@ -219,9 +230,9 @@ export function ImageField({ config, onChange }: Part) {
   });
   return (
     <View style={styles.field}>
-      <Label>{t("image")}</Label>
+      {!behind && <Label>{t("image")}</Label>}
       <PickFound
-        label={t("image")}
+        label={t(behind ? "imageChoose" : "image")}
         value={id ? name || chosen.data?.name || "" : ""}
         nothing={found.isError ? failure(found.error) : t("imageNone")}
         options={pictures.map((f) => ({ value: f.id, label: f.name }))}
@@ -231,7 +242,7 @@ export function ImageField({ config, onChange }: Part) {
           onChange({ file_id });
         }}
       />
-      <Note>{t("imageAbout")}</Note>
+      <Note>{behind ? tb("about") : t("imageAbout")}</Note>
       {send.isError && <Notice tone="danger">{failure(send.error)}</Notice>}
       <Actions>
         <Button
@@ -243,7 +254,7 @@ export function ImageField({ config, onChange }: Part) {
           onPress={() => send.mutate()}
         />
       </Actions>
-      {id && <Picture key={id} picture={{ file: id, caption: name }} small />}
+      {id && !behind && <Picture key={id} picture={{ file: id, caption: name }} small />}
     </View>
   );
 }

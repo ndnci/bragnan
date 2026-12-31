@@ -87,6 +87,10 @@
     {
       "filename": "README.md",
       "ignoreRegExpList": ["<!-- languages -->[^]*<!-- /languages -->"]
+    },
+    {
+      "filename": "contracts/backgrounds.json",
+      "ignoreRegExpList": ["\"author\": \"[^\"]*\""]
     }
   ],
   "ignorePaths": [

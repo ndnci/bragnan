@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { hostName, mainFor, redirectTarget } from "@/lib/hostRedirect";
+import { elsewhere, hostName, redirectTarget } from "@/lib/hostRedirect";
 import { playerFrames } from "@/lib/playerFrames";
 import { checkFrame } from "@/lib/robotCheckFrame";
 
@@ -11,13 +11,21 @@ const apiUrl = process.env.BRAGNAN_API_URL ?? "http://127.0.0.1:8080";
  * Styles allow inline: Mantine sets CSS variables through style attributes, which nonces cannot
  * cover. The API sets its own, stricter policy on its responses.
  *
- * A page asked on an extra domain of the instance goes to the main one first (lib/hostRedirect).
+ * A page asked on an extra domain of the instance goes to the main one first (lib/hostRedirect), but for the root of a domain
+ * that opens a page of its own.
  */
 export async function proxy(request: NextRequest) {
   const host = hostName(request.headers.get("host"));
+  // What a domain of its own opens, in the place of the home screen.
+  let page: URL | null = null;
   if (host) {
-    const main = await mainFor(host, apiUrl);
-    const target = main ? redirectTarget(main, request.nextUrl.pathname + request.nextUrl.search) : null;
+    const there = await elsewhere(host, apiUrl);
+    if (there?.page && request.nextUrl.pathname === "/") {
+      page = request.nextUrl.clone();
+      page.pathname = `/page/${there.page}`;
+    }
+    const target =
+      there && !page ? redirectTarget(there.main, request.nextUrl.pathname + request.nextUrl.search) : null;
     if (target && new URL(target).hostname !== host) {
       // 301 for reads; 308 keeps the method and body of anything else.
       const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
@@ -40,6 +48,16 @@ export async function proxy(request: NextRequest) {
     response.headers.set(
       "content-security-policy",
       "default-src 'none'; script-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    return response;
+  }
+  // The page on which the phone app draws a terminal of the server (ADR-0263): the app gives it everything, and it
+  // may reach nothing. xterm.js writes the styles of its lines.
+  if (request.nextUrl.pathname === "/terminal/phone.html") {
+    const response = NextResponse.next();
+    response.headers.set(
+      "content-security-policy",
+      "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     );
     return response;
   }
@@ -87,7 +105,9 @@ export async function proxy(request: NextRequest) {
   // Which address was asked for: a layout is not told, and signing in comes back to it.
   headers.set("x-bragnan-path", request.nextUrl.pathname + request.nextUrl.search);
   headers.set("content-security-policy", csp);
-  const response = NextResponse.next({ request: { headers } });
+  const response = page
+    ? NextResponse.rewrite(page, { request: { headers } })
+    : NextResponse.next({ request: { headers } });
   response.headers.set("content-security-policy", csp);
   return response;
 }
@@ -95,9 +115,9 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Pages only: not the API, static assets, the service worker or probes.
+      // Pages only: not the API, static assets, the photos behind pages (a page can have a domain of its own), the service worker or probes.
       source:
-        "/((?!api|_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|healthz|readyz|\\.well-known).*)",
+        "/((?!api|_next/static|_next/image|backgrounds/|favicon.ico|sw.js|manifest.webmanifest|healthz|readyz|\\.well-known).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

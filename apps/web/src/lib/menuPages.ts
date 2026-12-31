@@ -135,7 +135,7 @@ export const menuPages: readonly MenuPage[] = [
     panel: "admin",
     group: "server",
     icon: IconServerCog,
-    sections: ["server", "work", "locations", "network", "sharedWaysOut"],
+    sections: ["server", "work", "locations", "network", "sharedWaysOut", "terminal"],
   },
   { id: "updates", panel: "admin", group: "server", sections: ["updates"] },
 ];

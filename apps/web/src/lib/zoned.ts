@@ -1,10 +1,14 @@
 "use client";
 
-import { useMe } from "./api";
+import { useQuery } from "@tanstack/react-query";
+import { useContext } from "react";
+import { Outside } from "@/components/answer/outside";
+import { meQuery } from "./api";
 
 /** The user's time zone from their profile (falls back to the browser's). */
 export function useTimeZone(): string {
-  const me = useMe();
+  // A visitor without an account has the zone of their device.
+  const me = useQuery({ ...meQuery, enabled: !useContext(Outside) });
   return me.data?.user.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 }
 

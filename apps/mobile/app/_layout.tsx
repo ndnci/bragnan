@@ -116,6 +116,7 @@ function Navigation() {
           <Stack.Screen name="pages" options={{ title: t("shared.pages.title") }} />
           <Stack.Screen name="page/[id]" options={{ title: "" }} />
           <Stack.Screen name="backups" options={{ title: t("shared.backups.title") }} />
+          <Stack.Screen name="terminal" options={{ title: t("shared.serverTerminal.title") }} />
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
           <Stack.Screen name="layouts" options={{ title: t("shared.layout.label") }} />
           <Stack.Screen name="layout-make" options={{ title: t("shared.layout.make.title") }} />

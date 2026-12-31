@@ -91,7 +91,12 @@ const SORTS: [Sort; 23] = [
         path: "/pages/{}",
         paths: &["/pages/{id}"],
         rows: "SELECT p.id, p.name,
-                      jsonb_build_object('widgets', (SELECT count(*) FROM page_tiles t WHERE t.page_id = p.id)) AS facts
+                      jsonb_build_object('widgets', (SELECT count(*) FROM page_tiles t WHERE t.page_id = p.id),
+                        'used_by', (SELECT jsonb_agg(u.name ORDER BY u.name) FROM (
+                            SELECT coalesce(o.display_name, w.name) AS name FROM page_shares s
+                                   LEFT JOIN users o ON o.id = s.user_id LEFT JOIN workspaces w ON w.id = s.workspace_id
+                                  WHERE s.page_id = p.id
+                            UNION SELECT '/page/' || w.slug FROM public_pages w WHERE w.page_id = p.id) u)) AS facts
                FROM pages p WHERE p.user_id = app_user()",
         named: true,
         uuid: true,
@@ -341,7 +346,7 @@ const SORTS: [Sort; 23] = [
 ];
 
 /// Addresses with something in them that is not one of [`SORTS`], and what the model is told instead.
-const OTHERS: [(&str, &str); 6] = [
+const OTHERS: [(&str, &str); 7] = [
     (
         "/skills/catalog/{app}",
         "a skill of the catalog: skill_catalog_search reads it",
@@ -365,6 +370,10 @@ const OTHERS: [(&str, &str); 6] = [
     (
         "/p/{address}",
         "an app that somebody put on the web: anyone with the address opens it",
+    ),
+    (
+        "/page/{address}",
+        "a page that somebody put on the web: anyone with the address opens it",
     ),
 ];
 

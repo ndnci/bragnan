@@ -19,6 +19,7 @@ pub mod passkeys;
 pub mod password;
 pub mod preferences;
 pub mod profile;
+pub mod public_address;
 pub mod roles;
 pub mod saml;
 pub mod scim;

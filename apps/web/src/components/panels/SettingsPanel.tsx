@@ -51,6 +51,7 @@ import { SignInProtectionSettings } from "./SignInProtection";
 import { AnswerLinks } from "./AnswerLinks";
 import { ApiTokens } from "./ApiTokens";
 import { AvatarSettings } from "./AvatarSettings";
+import { PublicPages } from "../pages/SharePage";
 import { PublicApps } from "./apps/PublicApp";
 import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
@@ -115,6 +116,7 @@ import { NotHere } from "./NotHere";
 import { SectionsList } from "./SectionsList";
 import { SideMenu } from "./SideMenu";
 import { PanelSkeleton } from "./ui";
+import { TerminalSettings } from "./TerminalSettings";
 import { Select } from "../Select";
 import { LanguageSelect } from "../LanguageSelect";
 import { TimeZoneSelect } from "../TimeZoneSelect";
@@ -182,6 +184,7 @@ export const sections: Record<string, React.ComponentType> = {
   retention: RetentionSettings,
   network: NetworkSettings,
   sharedWaysOut: SharedWaysOutSettings,
+  terminal: TerminalSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,
   directory: CompanyDirectory,
@@ -608,6 +611,7 @@ function Sessions() {
       <ApiTokens />
       <AnswerLinks />
       <PublicApps />
+      <PublicPages />
     </div>
   );
 }

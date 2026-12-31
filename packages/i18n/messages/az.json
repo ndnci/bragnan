@@ -427,7 +427,8 @@
       "home": "Əsas ekran",
       "offered": "Funksiyalar",
       "overview": "Ümumi baxış",
-      "directory": "Şirkət kataloqu"
+      "directory": "Şirkət kataloqu",
+      "terminal": "Terminal"
     },
     "appearance": "Görünüş",
     "theme": "Mövzu",
@@ -2263,7 +2264,12 @@
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
       "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
-      "cannot_move": "Bu e-poçt xidmətində məktubu təhlükəsiz köçürmək imkanı yoxdur. Heç nə köçürülmədi."
+      "cannot_move": "Bu e-poçt xidmətində məktubu təhlükəsiz köçürmək imkanı yoxdur. Heç nə köçürülmədi.",
+      "nothing": "Burada ziyarətçilərə göstərilə bilən heç nə yoxdur.",
+      "of_a_space": "Bu səhifə bütöv bir məkanla paylaşılır: oradakı hər kəsin siyahısında qalır.",
+      "with_password": "Şifrəsi olan səhifəni axtarış sistemləri siyahıya ala bilməz.",
+      "domain_taken": "Bu domen ünvanında artıq başqa səhifə var.",
+      "for_pages": "Bu domen bir səhifə üçün saxlanılır: əvvəlcə onu dayandırın."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -4889,6 +4895,9 @@
       },
       "call": {
         "over": "Zəng bitdi"
+      },
+      "page": {
+        "shared": "Sizinlə paylaşılan səhifə"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -11303,6 +11312,7 @@
       "title": "İstəyə bağlı hissələr",
       "onPlatform": "{platform} bu xidmətləri işlədir. Birini yandırmaq və ya söndürmək Bragnan-ı yenidən orada yerləşdirir.",
       "machine": "Bu serverdə {memory} yaddaş var, hazırda {free} boşdur və diskdə {disk} boş yer var.",
+      "engine": "Bragnan {engine, select, none {konteynersiz, bu maşının xidmətləri kimi} podman {konteynerlərdə, Podman ilə} other {konteynerlərdə, Docker ilə}} işləyir.",
       "needs": "{need} qədər yaddaş istifadə edir.",
       "memory": "{need} qədər yaddaş istifadə edir; hazırda {free} boşdur.",
       "short": "Bu, boş olandan çoxdur: server yavaşlaya və ya digər xidmətləri dayandıra bilər.",
@@ -12467,6 +12477,9 @@
       "admin_domains_verify": "Domeni təsdiqlədi",
       "admin_domains_mail": "E-poçt üçün domen seçdi",
       "admin_domains_main": "Əsas domeni dəyişdi",
+      "admin_domains_pages": "Domenin səhifələr üçün saxlanılıb-saxlanılmadığını dəyişdi",
+      "admin_terminal_open": "Serverin terminalını açdı",
+      "admin_terminal_close": "Serverin terminalını bağladı",
       "admin_domains_settled": "Əsas domen dəyişikliyini tamamlanmış kimi qeyd etdi",
       "admin_domains_platform": "Domeni hostinq platformasında yerləşdirdi",
       "admin_domains_remove": "Domeni sildi",
@@ -13012,6 +13025,14 @@
         "confirm": "Hər şey dəyişdirildi",
         "done": "Qeyd edildi. Köhnə domen hələ də işləyir."
       }
+    },
+    "forPages": {
+      "badge": "Səhifə üçün",
+      "free": "Səhifə üçün saxlanılır: bu Bragnan-dan kimsə orada səhifə yerləşdirə bilər. O vaxta qədər ziyarətçiləri əsas domenə yönləndirir.",
+      "there": "Bu Bragnan-dan kimsə orada səhifə yerləşdirib: bu domenin ziyarətçiləri onu görür.",
+      "keep": "Səhifə üçün saxla",
+      "stop": "Səhifə üçün saxlamağı dayandır",
+      "off": "Vebdə səhifələr İdarəetmə, Funksiyalar bölməsində söndürülüb."
     }
   },
   "github": {
@@ -13817,7 +13838,7 @@
       "copy_data": "APIs-də qoşduğunuz xidmətin bütün siyahısını, məsələn Notion verilənlər bazası və ya Airtable cədvəlini, cədvəllərinizdən birinə köçürür. Başlamazdan əvvəl ilk səhifəni oxuyur, sonra bu server xidmət üçün kifayət qədər yavaş, arxa planda davam edir. Xətadan sonra son sətirdən davam edir və heç bir sətir iki dəfə əlavə edilmir. Bu bir köçürmədir: xidmətdə sonrakı dəyişikliklər gəlmir. Xidmətdə heç nə yazılmır və silinmir, açarınız başqa yerə getmir. Paylaşılan məkanda digərləri sətirləri görür.",
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
-      "change_page": "Səhifə yaradır, ona başqa ad, simvol və ya rəng verir və xahiş etdiyiniz zaman onun vidjetlərini əlavə edir, dəyişir və ya çıxarır. Çıxardığı qeyd və ya bərkidilmiş cavab həmişəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. Özünüz aça bilmədiyiniz heç nəyi orada göstərə bilməz.",
+      "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
       "find_things": "Bragnan-da nəyinsə ünvanını yapışdırın və ya adını verin: seyf elementi, fayl, tapşırıq, cədvəl, səhifə, avtomatlaşdırma, bacarıq, tətbiq. Bragnan onun nə cür şey olduğunu, adını, statusu və ya ölçüsü kimi bir neçə faktı və ondan nəyin istifadə etdiyini oxuyur. Seyf elementinin şifrəsini və ya açarını heç vaxt oxumur və yalnız özünüz aça biləcəyiniz şeyləri görür. Heç nəyi dəyişmir.",
       "delete_things": "Xahiş etdiyiniz şeyləri, birini və ya bir neçəsini eyni vaxtda həmişəlik silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər və ya onların sütunları, səhifələr, insanlar, bacarıqlar, paketlər və tətbiqlər. Fayllar və qovluqlar zibil qutusuna gedir, oradan onları geri qaytara bilərsiniz. Əvvəlcə hər şeyin adını və ondan nəyin istifadə etdiyini görürsünüz və hər dəfə cavab verirsiniz; seyf elementi üçün heç bir parametr sizin əvəzinizə cavab vermir. Onlardan biri silinə bilmirsə, heç biri silinmir. Tətbiqin saxladığı şeylər qalır, yenidən quraşdırsanız da. Şifrə menecerindən gələn və ya kimsənin sizinlə paylaşdığı element heç vaxt silinmir.",
       "addresses_remove": "Bu Bragnan domenindəki ləqəbi və ya müvəqqəti ünvanı həmişəlik çıxarır: bundan sonra heç nə qəbul etmir və qəbul etdiyi şeylər qalır. Hər dəfə cavab verirsiniz. Əsas ünvanınız poçt qutunuzu saxlayır, ona görə də onu yalnız siz Mənim Bragnan, Ünvanlar bölməsində çıxara bilərsiniz."
@@ -15242,6 +15263,18 @@
         "about": "İnsanlar Bragnandan cavabını soruşduqları şeylərlə bənd-bənd müqayisə etməsini və onu görməzdən əvvəl düzəltməsini xahiş edə bilərlər. Sorğuda çoxlu şərt olduqda o, bunu özü təklif edir. Hər yoxlama modeli yenidən istifadə edir, ən çoxu {$answerCorrections} düzəliş.",
         "value_on": "Aktiv: insanlar sorğu üçün bunu seçir",
         "value_off": "Deaktiv: seçilə bilməz"
+      },
+      "feature_public_pages": {
+        "name": "Səhifəni vebdə yerləşdirmək",
+        "about": "Kimsənin hazırladığı səhifə hesab olmadan hər kəsin aça biləcəyi ünvan alır, sahibi istəsə şifrə arxasında olur və seçdikləri günə qədər açıq qalır. Ziyarətçilər onun üzərindəki sözləri, cədvəlləri, şəkilləri, saatları və keçidləri görür, heç vaxt şəxsin nəyə sahib olduğunu, məsələn e-poçtları və ya tapşırıqları görmür. Bunun üçün keçidlə paylaşmağa icazəsi olan rol tələb olunur. Səhifəni bu Bragnan-dakı insanlara göstərmək üçün bu lazım deyil.",
+        "value_on": "Açıq: rolu buna icazə verən insanlar səhifələrini vebdə yerləşdirə bilər",
+        "value_off": "Bağlı: heç bir səhifə vebdə yerləşdirilmir və artıq verilmiş ünvanlar heç nə açmır"
+      },
+      "feature_server_terminal": {
+        "name": "Serverin terminalı",
+        "about": "Administratorlar Bragnandan çıxmadan nəyisə təmir etmək üçün İdarəetmə bölməsində kompüterdən və ya telefondan bu serverin terminalını açırlar. Kimsə serverin özündə bir dəfə icazə verir, sonra hər terminal öz autentifikasiya tətbiqindən kod tələb edir. Bragnanın köməkçisinin ona heç vaxt çıxışı olmur.",
+        "value_on": "Açıq: serverin administratorları birini aça bilər",
+        "value_off": "Bağlı: heç kim aça bilməz"
       }
     },
     "amounts": {
@@ -15685,7 +15718,8 @@
       "not_offered": "Bu serverin kod qum qutusu hələ onu təklif etmir.",
       "server": "Bu serveri kim idarə edirsə, o qərar verir.",
       "role": "Rolunuz onu dəyişməyə icazə vermir.",
-      "in_use": "İndi nəsə ondan istifadə edir və işləməyi dayandırar. Əvvəlcə onu öz ekranında silin, sonra bunu söndürün."
+      "in_use": "İndi nəsə ondan istifadə edir və işləməyi dayandırar. Əvvəlcə onu öz ekranında silin, sonra bunu söndürün.",
+      "no_manager": "Bunun üçün menecer lazımdır, bu serverdə isə hələ yoxdur: İdarəetmə, Server onu necə əlavə etməyi göstərir."
     },
     "voice": {
       "name": "Bu serverdə nitq",
@@ -16903,6 +16937,31 @@
       "title": "“{name}” bu səhifədən çıxarılsın?",
       "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
       "do": "Çıxar"
+    },
+    "pageShare": {
+      "title": "Bu səhifəni {name} ilə paylaşmağı dayandırasınız?",
+      "what": "Dərhal onların siyahısından çıxır. Sonra yenidən onlarla paylaşa bilərsiniz.",
+      "do": "Paylaşmağı dayandır"
+    },
+    "pageLeave": {
+      "title": "“{name}” səhifəsini siyahınızdan çıxarasınız?",
+      "what": "Bu səhifəni artıq görməyəcəksiniz. {owner} onu sizinlə yenidən paylaşa bilər.",
+      "do": "Çıxar"
+    },
+    "publicPage": {
+      "title": "“{name}” səhifəsini vebdən çıxarasınız?",
+      "what": "Onun ünvanı hər kəs üçün işləməyi dayandırır. Səhifəni yenidən vebdə yerləşdirsəniz, başqa ünvan alacaq.",
+      "do": "Vebdən çıxar"
+    },
+    "domainPages": {
+      "title": "Səhifəni {name} domenindən çıxarasınız?",
+      "what": "Səhifə digər ünvanında vebdə qalır və bu domen ziyarətçilərini yenidən əsas domenə yönləndirir. İnsanlara bu domen üçün verilmiş keçidlər artıq səhifəni açmır.",
+      "do": "Bu domendən çıxar"
+    },
+    "serverTerminal": {
+      "title": "Terminal bağlansın?",
+      "what": "Orada hələ işləyən əmr dayandırılır və ekranda olanlar saxlanılmır.",
+      "do": "Bağla"
     }
   },
   "brief": {
@@ -17199,7 +17258,9 @@
       "platform": "Bragnanı işlədən platformadan bu ünvanda da öz sertifikatı ilə cavab verməsini xahiş edir.",
       "mail": "E-poçt ünvanları bundan sonra bu domenlə bitə bilər. Növbəti ekran bunun üçün nə əlavə ediləcəyini göstərir.",
       "main": "Bu domen bu Bragnanın ünvanı olur, linklərində və e-poçtlarında olan. Nəyin dəyişdiyi əvvəlcə göstərilir.",
-      "settled": "Xidmətlər və insanlar yeni ünvanı aldıqdan sonra bu siyahını kənara qoyur. Əgər nəsə hələ də köhnədən istifadə edirsə, o, özü geri qayıdır."
+      "settled": "Xidmətlər və insanlar yeni ünvanı aldıqdan sonra bu siyahını kənara qoyur. Əgər nəsə hələ də köhnədən istifadə edirsə, o, özü geri qayıdır.",
+      "pages": "Burada səhifəni vebdə yerləşdirə bilən hər kəs sonra bir səhifə üçün bu domeni seçə bilər. O, ziyarətçiləri əsas domenə yönləndirmək əvəzinə səhifəni açır.",
+      "pagesStop": "Bu domen ziyarətçilərini yenidən əsas domenə yönləndirir."
     },
     "storage": {
       "test": "Hər şeyin işlədiyini görmək üçün orada kiçik bir fayl yazır, oxuyur və silir.",
@@ -17314,10 +17375,21 @@
       "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
       "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
-      "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
+      "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə.",
+      "share": "Bu səhifəni seçdiyiniz insanlara və ya vebdə hər kəsə göstərir. Təsdiqləyənə qədər heç nə dəyişmir.",
+      "invite": "İnsanlar bölməsini açır, orada paylaşılan məkan yaradıb kimsəni dəvət edirsiniz.",
+      "put": "Ünvanı olan hər kəs burada sadalanan vidjetləri görür. Səhifəni istənilən vaxt çıxara bilərsiniz.",
+      "update": "Ziyarətçilər səhifəni indiki vəziyyətində, eyni ünvanda görür.",
+      "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
-    "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır."
+    "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
+    "serverTerminal": {
+      "again": "Serverdən əmrin orada işlədilib-işlədilmədiyini yenidən soruşur.",
+      "open": "Serverdə sessiya başladır və Bragnan qovluğunun sahibinin orada edə biləcəyi hər şeyi etməyə imkan verir. Serverin hər administratoruna bu barədə məlumat verilir.",
+      "close": "Sessiyanı bitirir. Hələ də orada işləyən əmr dayandırılır.",
+      "ctrl": "Yalnız növbəti düymə üçün saxlanılır: əvvəlcə bu, sonra C işləyən əmri dayandırır."
+    }
   },
   "asGoal": {
     "title": "Məqsəd",
@@ -17470,7 +17542,7 @@
       "last": "Son kartlar"
     },
     "form": {
-      "edit": "Ad və rəng",
+      "edit": "Ad və görünüş",
       "name": "Ad",
       "icon": "Simvol",
       "iconUsual": "Adi olan",
@@ -17597,6 +17669,14 @@
       "unknown": {
         "name": "Daha yeni bir şey",
         "about": "Tətbiqiniz yeniləndikdən sonra Bragnan bunu göstərəcək."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Serverin prosessoru, yaddaşı və diski, həmçinin diqqət tələb edən şeylər. Bu Bragnanı idarə edənlər üçün."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Serverdə əmrlər yazın. Bu Bragnanı idarə edənlər üçün, hər dəfə kodla."
       }
     },
     "tile": {
@@ -17655,7 +17735,8 @@
       "imageAbout": "Ən son olanlar siyahıdadır. Başqasını tapmaq üçün axtarın.",
       "imageChoose": "Şəkil seç",
       "imageNone": "Uyğun şəkil yoxdur.",
-      "imageUpload": "Şəkil yüklə"
+      "imageUpload": "Şəkil yüklə",
+      "someRows": "{total} sətirdən {shown}."
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -17784,6 +17865,125 @@
       "doAbout": "Bragnan-a gəldiyinizdə onu görürsünüz. Əsas ekran bir toxunuş uzaqlıqda qalır.",
       "undo": "Əsas ekranı ilk aç",
       "undoAbout": "Bu səhifə digərləri ilə birlikdə burada qalır."
+    },
+    "emptySeen": "Burada hələ heç nə yoxdur.",
+    "share": {
+      "open": "Paylaş",
+      "menu": "Paylaş…",
+      "title": "“{name}” səhifəsini paylaşın",
+      "where": "Kiminlə",
+      "people": "İnsanlarla",
+      "web": "Vebdə",
+      "webAbout": "Ünvanı olan hər kəs hesabı olmadan bu səhifəni açır.",
+      "shared": "Paylaşılıb",
+      "sharedAbout": "Seçdiyiniz insanlar və ya məkanlar da bu səhifəni görür.",
+      "intro": "Bu səhifəni öz səhifələrinin yanında tapırlar. “Tapşırıqlar” və ya “E-poçt” kimi vidjet hər kəsə özününkünü göstərir, heç vaxt sizinkini yox. Cədvəl, tətbiq və ya şəkil onu aça bilənlərə göstərilir.",
+      "with": "Şəxs və ya məkan",
+      "withWho": "Kimi seç",
+      "spaces": "Paylaşılan məkanlar",
+      "persons": "İnsanlar",
+      "whole": "Bu məkandakı hər kəs",
+      "right": "Onlar nə edə bilər",
+      "rightOf": "{name} nə edə bilər",
+      "rights": {
+        "see": {
+          "name": "Görmək",
+          "about": "Səhifəyə baxır və onun vidjetlərindən istifadə edirlər."
+        },
+        "change": {
+          "name": "Dəyişmək",
+          "about": "Həmçinin vidjetlər əlavə edir, köçürür və silirlər."
+        }
+      },
+      "needsWho": "Əvvəlcə kimi seçin.",
+      "alone": "Hələ paylaşmaq üçün heç kim yoxdur",
+      "aloneBody": "Səhifə paylaşılan məkanlarınızdakı insanlarla paylaşılır. Əvvəlcə bir məkan yaradın və kimisə ora dəvət edin.",
+      "invite": "Kimisə dəvət et",
+      "stop": "{name} ilə paylaşmanı dayandır",
+      "by": "{name} tərəfindən",
+      "seeing": "{name} tərəfindən paylaşılıb. Onu görə bilərsiniz, dəyişə bilməzsiniz.",
+      "changing": "{name} tərəfindən paylaşılıb. Onu dəyişə bilərsiniz.",
+      "leave": "Siyahımdan çıxar"
+    },
+    "public": {
+      "intro": "Səhifə ünvan alır. Ünvanı olan hər kəs hesabı olmadan səhifəni aça bilər. İstənilən vaxt burada və ya Mənim Bragnan, Cihazlar bölməsində onu söndürə bilərsiniz.",
+      "off": "Administrator vebdə səhifələri söndürüb. Siz yalnız bunu söndürə bilərsiniz.",
+      "seen": "Ziyarətçilər görür",
+      "kept": "Kənarda qalır",
+      "keptAbout": "Bunlar sizə aid olanı göstərir və ya sizin adınızdan fəaliyyət göstərir: heç vaxt hesabınızdan çıxmır.",
+      "nothing": "Bu səhifənin heç bir vidjeti ziyarətçilərə göstərilə bilməz. Əvvəlcə qeyd, cədvəl, şəkil və ya qısayol əlavə edin.",
+      "follows": "Dəyişikliklərimi izləyin",
+      "followsHint": "Ziyarətçilər səhifədəki hər dəyişikliyi siz etdikdən qısa müddət sonra görür. Söndürüldükdə, siz onlara yenisini göstərənə qədər səhifəni indiki vəziyyətində görürlər.",
+      "listed": "Axtarış sistemləri onu siyahıya alsın",
+      "listedHint": "Onda Google və digərlərinin nəticələrində görünə bilər.",
+      "listedLocked": "Şifrəsi olan səhifə siyahıya alına bilməz.",
+      "ends": "Vebdə son gün",
+      "endsHint": "Bu gündən sonra ünvan heç nə açmır. Gün olmadan səhifə siz onu söndürənə qədər qalır.",
+      "until": "{day} tarixinə qədər",
+      "outdatedBody": "O vaxtdan bəri səhifəni dəyişmisiniz. Ziyarətçilər hələ də {day} tarixli versiyanı görür.",
+      "update": "Yeni versiyanı göstər",
+      "noWeather": "Hava indi oxuna bilmir.",
+      "mine": "Vebdəki səhifələrim",
+      "noEnd": "Son gün olmadan",
+      "domain": "Ünvan",
+      "domainHint": "Öz domeni ilə səhifə orada heç bir əlavə olmadan açılır. Domen dəyişikliyi bir dəqiqə çəkə bilər.",
+      "ordinary": "Bragnan domenində",
+      "ordinaryHint": "Səhifənin adı ilə bitən ünvan.",
+      "domainTaken": "Orada başqa səhifə var.",
+      "domainLost": "Bu domen artıq Bragnana yönləndirmir. Yönləndirənə qədər insanlara bu ünvanı verin.",
+      "domainNone": "Səhifəyə öz domenini vermək üçün administrator İdarəetmə, Domenlər bölməsində səhifələr üçün bir domen saxlayır.",
+      "domainOpen": "Domenləri aç",
+      "behind": "Səhifənin arxasındakı şəkil"
+    },
+    "behind": {
+      "title": "Səhifənin arxasındakı şəkil",
+      "about": "Fayllarınızdan biri və ya yeni bir fayl. Səhifəni görən hər kəs şəkli görür, lakin faylın özünü almır.",
+      "ready": "İstifadəyə hazır",
+      "readyAbout": "Bragnan ilə gələn pulsuz fotolar.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Dəniz",
+        "mountains": "Dağlar",
+        "forest": "Meşə",
+        "ferns": "Qıjılar",
+        "tulips": "Lalələr",
+        "desert": "Səhra",
+        "balloon": "Hava şarı",
+        "stars": "Ulduzlar",
+        "aurora": "Şimal işıqları",
+        "city": "Gecə şəhəri",
+        "lights": "İşıqlar",
+        "facade": "Rəngarəng divar",
+        "wood": "Taxta",
+        "coffee": "Qəhvə"
+      },
+      "own": "Sizinkilərdən biri",
+      "fit": "Necə yerləşdirilir",
+      "fits": {
+        "fill": "Doldurur",
+        "whole": "Tam",
+        "repeat": "Təkrarlanır"
+      },
+      "veil": "Nə qədər solğunlaşır",
+      "veilAbout": "Nə qədər çox solğunlaşsa, səhifə bir o qədər sakit olur.",
+      "veils": {
+        "light": "Bir az",
+        "medium": "Orta",
+        "strong": "Çox"
+      },
+      "blurred": "Bulanıq",
+      "off": "Şəkli götür",
+      "gone": "Bu səhifənin şəkli artıq göstərilmir, çünki onun faylı silinib. Əgər fayl hələ də zibil qutusundadırsa, onu geri qaytarın və ya başqa şəkil seçin.",
+      "another": "Başqa şəkil seç"
+    },
+    "server": {
+      "notYours": "Bunu yalnız bu Bragnanı idarə edənlər görür.",
+      "good": "Yoxlanılan hər şey işləyir.",
+      "care": "{count, plural, one {Baxılmalı # şey} other {Baxılmalı # şey}}"
+    },
+    "terminal": {
+      "off": "Terminal İdarəetmə, Xüsusiyyətlərdə söndürülüb.",
+      "notYours": "Terminalı yalnız bu Bragnanı idarə edənlər aça bilər."
     }
   },
   "signInProtection": {
@@ -17803,5 +18003,53 @@
     "openMembers": "Üzvləri aç",
     "troubleKey": "{service} artıq gizli açarı bilmir. Bu arada Bragnanın öz yoxlaması onu əvəz edir: yuxarıda yeni açar verin.",
     "troubleSilent": "{service} cavab vermir. Qayıdana qədər Bragnanın öz yoxlaması onu əvəz edir."
+  },
+  "serverTerminal": {
+    "title": "Serverin terminalı",
+    "intro": "Burada yazılan əmrlər Bragnandan kənarda, serverin özündə işləyir. Köməkçi bu terminalı aça, orada yaza və ya onu oxuya bilməz.",
+    "off": "Terminal söndürülüb. Administrator onu Funksiyalar bölməsində yandırır.",
+    "no_manager": "Terminalı menecer açır, bu serverdə isə menecer yoxdur. Onu əlavə etmək üçün serverdə bu əmri işlədin:",
+    "silent": "Menecer cavab vermir və ya Bragnanın köhnə versiyasındandır. Serverdə bu əmr nəyin işlədiyini göstərir:",
+    "rootless": "Bu serverin konteyner mühərriki administrator hüquqları olmadan işləyir, ona görə də serverin özünə çıxışı yoxdur. Buradan terminal açmaq mümkün deyil.",
+    "allow": {
+      "title": "Serverdə bir dəfə icazə verin",
+      "why": "Terminal serverdə hər şeyi edə bilər. Buna görə Bragnan özü buna icazə verə bilməz, hətta kimsə administrator hesabını ələ keçirsə belə: bunun üçün serverə artıq çıxışı olan birinin serverdə yazdığı bir əmr lazımdır.",
+      "run": "Serverə adətən qoşulduğunuz kimi qoşulun və bu əmri işlədin:",
+      "scan": "O QR kodu göstərir. Onu autentifikasiya tətbiqi ilə skan edin (Google Authenticator, Aegis, 1Password…). Tətbiq bundan sonra hər 30 saniyədən bir yeni kod verir.",
+      "again": "İşlətdim",
+      "notYet": "Server hələ buna icazə verməyib."
+    },
+    "code": "Autentifikasiya tətbiqinizdən kod",
+    "codeAbout": "Tətbiqdə bu serverin sətri, Bragnana daxil olmaq üçün istifadə etdiyiniz sətir deyil.",
+    "wrong": "Bu kod düzgün deyil və ya artıq istifadə olunub. Növbətisini gözləyin.",
+    "wait": "Çox sayda yanlış kod. {minutes, plural, one {# dəqiqə} other {# dəqiqə}} sonra yenidən cəhd edə bilərsiniz.",
+    "waitLater": "Çox sayda yanlış kod. Daha sonra yenidən cəhd edin.",
+    "tooMany": "Bu serverdə artıq {$terminalsAtOnce} terminal açıqdır. Əvvəlcə birini bağlayın.",
+    "open": "Terminal aç",
+    "rules": "Yazma olmadan {$terminalIdleMinutes} dəqiqədən sonra, bu ekrandan çıxdıqdan {$terminalUnseenSeconds} saniyə sonra və ən çox {$terminalLongestHours} saatdan sonra özü bağlanır. Serverin hər administratoruna onun açıldığı bildirilir, audit jurnalı isə nə vaxt və kim tərəfindən açıldığını saxlayır, nəyin yazıldığını heç vaxt saxlamır.",
+    "screen": "Serverin terminalı",
+    "close": "Bağla",
+    "larger": "Böyüt",
+    "smaller": "Kiçilt",
+    "notSent": "İndicə yazdığınız şey serverə çatmadı. Yenidən yazmazdan əvvəl ekrana baxın.",
+    "keys": {
+      "label": "Telefonda olmayan düymələr",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Yuxarı",
+      "down": "Aşağı",
+      "left": "Sol",
+      "right": "Sağ"
+    },
+    "ended": {
+      "left": "Serverdəki sessiya bitdi.",
+      "closed": "Terminal bağlandı.",
+      "idle": "Terminal özü bağlandı: {$terminalIdleMinutes} dəqiqə heç nə yazılmadı.",
+      "unseen": "Terminal özü bağlandı: artıq heç kim ona baxmırdı.",
+      "too_long": "Terminal özü bağlandı: {$terminalLongestHours} saat açıq idi.",
+      "stopped": "Bu serverin meneceri dayandı və ya yeniləndi və terminalı bağladı."
+    },
+    "again": "Başqa terminal aç"
   }
 }

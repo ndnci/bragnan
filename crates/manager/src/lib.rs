@@ -15,8 +15,13 @@ pub use disk::Held;
 pub mod install;
 pub mod job;
 pub mod memory;
+pub mod native;
 pub use memory::{Service, ServiceMemory};
+pub mod proof;
 pub mod server;
+#[cfg(target_os = "linux")]
+pub mod services;
+pub mod terminal;
 pub mod usage;
 pub use usage::Use;
 
@@ -291,8 +296,22 @@ pub struct Status {
     /// The memory each service may use. Empty from managers older than this field, which cannot change it.
     #[serde(default)]
     pub memory: Vec<ServiceMemory>,
+    /// What runs Bragnan. Unknown from managers older than this field.
+    #[serde(default)]
+    pub engine: Option<Engine>,
     /// The job that runs, or the last one.
     pub job: Option<Job>,
+}
+
+/// What runs Bragnan on its machine (`BRAGNAN_ENGINE`), chosen when it was installed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = ServerEngine)]
+pub enum Engine {
+    Docker,
+    Podman,
+    /// Services of the machine (ADR-0262).
+    None,
 }
 
 /// The shortest token accepted between the API and the manager.

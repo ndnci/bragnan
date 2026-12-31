@@ -825,6 +825,9 @@ pub struct WebSearchConfig {
     /// `BRAGNAN_SEARXNG_SECRET`, written by the installer. `None` for a SearXNG somewhere else, which goes out by
     /// itself.
     pub away: Option<Secret<String>>,
+    /// Where the search part of this server reaches Bragnan for such a search: `BRAGNAN_SEARCH_RELAY_ADDR`. Every
+    /// address of a container, and one address of the machine without containers (ADR-0262).
+    pub away_at: std::net::Ipv4Addr,
 }
 
 /// Expo's endpoint for sending push notifications.
@@ -3217,12 +3220,23 @@ fn research_sources_from(
                     .filter(|_| ours.as_deref() == Some(url))
                     .map(Secret::new)
             };
+            let away_at = match given("BRAGNAN_SEARCH_RELAY_ADDR").map(|a| a.parse()) {
+                None => std::net::Ipv4Addr::UNSPECIFIED,
+                Some(Ok(at)) => at,
+                Some(Err(_)) => {
+                    return Err(ConfigError::Invalid {
+                        key: "BRAGNAN_SEARCH_RELAY_ADDR",
+                        reason: "must be an IPv4 address".into(),
+                    });
+                }
+            };
             match given("BRAGNAN_SEARXNG_URL").or_else(|| ours.clone()) {
                 // Without an address, nothing to search with: the setting says so.
                 None => None,
                 Some(url) if is_base_url(&url) => Some(WebSearchConfig {
                     service: SearchService::Searxng,
                     away: away(&url),
+                    away_at,
                     url,
                     api_key: None,
                 }),
@@ -3245,6 +3259,7 @@ fn research_sources_from(
                 },
                 api_key: Some(api_key),
                 away: None,
+                away_at: std::net::Ipv4Addr::UNSPECIFIED,
             }),
         },
     };
@@ -5024,6 +5039,17 @@ mod tests {
         ])
         .unwrap_or_else(|e| panic!("{e}"));
         assert!(off.web.is_none());
+        // It listens where it is told to, and nowhere else.
+        let here = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "searxng"),
+            ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+            ("BRAGNAN_SEARCH_RELAY_ADDR", "127.83.4.4"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            here.web.map(|w| w.away_at.to_string()).as_deref(),
+            Some("127.83.4.4")
+        );
         // Without any address, it is not offered.
         let nowhere = sources(&[("BRAGNAN_WEB_SEARCH", "searxng")]).unwrap_or_else(|e| panic!("{e}"));
         assert!(nowhere.web.is_none());
@@ -5050,6 +5076,10 @@ mod tests {
         assert_eq!(papers.papers_contact.as_deref(), Some("lab@example.test"));
         for bad in [
             [("BRAGNAN_WEB_SEARCH", "bing"), ("", "")],
+            [
+                ("BRAGNAN_WEB_SEARCH", "searxng"),
+                ("BRAGNAN_SEARCH_RELAY_ADDR", "worker"),
+            ],
             [
                 ("BRAGNAN_WEB_SEARCH", "searxng"),
                 ("BRAGNAN_SEARXNG_URL", "search:8080"),

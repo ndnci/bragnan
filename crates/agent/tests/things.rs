@@ -466,6 +466,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "forgetDataCopy",
             "clearModelChoice",
             "removeMemoryFolder",
+            "closeServerTerminal",
         ],
     ),
     (
@@ -491,11 +492,18 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "removeTaskLink",
             "removeTaskReminder",
             "forgetAttendedCall",
+            "deletePagePicture",
         ],
     ),
     (
         "what others see from outside: whoever shared it stops it",
-        &["revokeFileLink", "stopAnswerLink", "removePublicApp"],
+        &[
+            "revokeFileLink",
+            "stopAnswerLink",
+            "removePublicApp",
+            "stopSharingPage",
+            "removePublicPage",
+        ],
     ),
 ];
 

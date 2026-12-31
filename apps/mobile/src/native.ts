@@ -56,7 +56,8 @@ export function forgetPictures(): void {
  * this phone's access.
  */
 export async function keepPicture(session: Session, path: string): Promise<string> {
-  const r = await session.fetch(`${session.instance.url}/api/v1/${path}`);
+  // One that starts with `/` is served by the web app itself.
+  const r = await session.fetch(`${session.instance.url}${path.startsWith("/") ? path : `/api/v1/${path}`}`);
   if (!r.ok) throw new ApiError(r.status, undefined);
   const bytes = new Uint8Array(await r.arrayBuffer());
   if (kept === 0) forgetPictures();

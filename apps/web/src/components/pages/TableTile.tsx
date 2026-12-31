@@ -2,17 +2,23 @@
 
 import { Alert } from "@/components/Alert";
 import { useFormatter, useTranslations } from "next-intl";
+import { TABLE_COLUMNS, TABLE_ROWS } from "@bragnan/client/pages";
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
-import { useRows, useTable, type Row, type TableDetail, type View } from "@/lib/tables";
+import {
+  useRows,
+  useTable,
+  type Cells,
+  type Field,
+  type Labels,
+  type Row,
+  type TableDetail,
+  type View,
+} from "@/lib/tables";
 import { CellView } from "../panels/tables/CellView";
 import { TableChart } from "../panels/tables/TableChart";
 import { configOf, shownFields } from "../panels/tables/useView";
 import { Empty, ListSkeleton } from "../panels/ui";
-
-/** Rows and columns on a page: all of them are on the screen of the table. */
-const ROWS = 30;
-const COLUMNS = 6;
 
 /** A table, or one of its views, as it is now. */
 export function TableTile({ id, view }: { id: string; view?: string }) {
@@ -29,18 +35,45 @@ export function TableTile({ id, view }: { id: string; view?: string }) {
 }
 
 function Rows({ table, view }: { table: TableDetail; view: View | undefined }) {
-  const t = useTranslations("pages.tile");
-  const tt = useTranslations("tables");
   const tc = useTranslations();
-  const format = useFormatter();
   const go = useUi((s) => s.go);
   const config = configOf(view);
-  const found = useRows(table.id, { filter: config.filter, sort: config.sort, limit: ROWS, offset: 0 });
-  const fields = shownFields(table.fields, config).slice(0, COLUMNS);
+  const found = useRows(table.id, {
+    filter: config.filter,
+    sort: config.sort,
+    limit: TABLE_ROWS,
+    offset: 0,
+  });
   if (found.isError && !found.data) return <Alert color="red">{errorMessage(found.error, tc)}</Alert>;
   if (!found.data) return <ListSkeleton rows={3} />;
-  const { labels, total } = found.data;
-  const rows = found.data.rows as Row[];
+  return (
+    <TableRows
+      fields={shownFields(table.fields, config).slice(0, TABLE_COLUMNS)}
+      rows={found.data.rows as Row[]}
+      total={found.data.total}
+      labels={found.data.labels}
+      onOpen={(row) => go({ panel: "tables", table: table.id, row })}
+    />
+  );
+}
+
+/** The first rows of a table. `onOpen` opens one; without it, as for visitors, a row is only read. */
+export function TableRows({
+  fields,
+  rows,
+  total,
+  labels,
+  onOpen,
+}: {
+  fields: readonly Field[];
+  rows: readonly { id: string; cells: Cells }[];
+  total: number;
+  labels: Labels;
+  onOpen?: (row: string) => void;
+}) {
+  const t = useTranslations("pages.tile");
+  const tt = useTranslations("tables");
+  const format = useFormatter();
   if (rows.length === 0) return <Empty>{tt("empty")}</Empty>;
   return (
     <>
@@ -49,7 +82,7 @@ function Rows({ table, view }: { table: TableDetail; view: View | undefined }) {
           <tr>
             {fields.map((f) => (
               <th
-                key={f.id}
+                key={f.key}
                 scope="col"
                 className="sticky -top-1 z-[1] whitespace-nowrap bg-surface px-2 py-1.5 text-start text-xs font-medium text-muted"
                 dir="auto"
@@ -63,19 +96,23 @@ function Rows({ table, view }: { table: TableDetail; view: View | undefined }) {
           {rows.map((r) => (
             <tr
               key={r.id}
-              className="cursor-pointer border-0 border-t border-solid border-line hover:bg-[color-mix(in_srgb,var(--accent)_7%,transparent)]"
-              onClick={(e) => {
-                if (!(e.target as HTMLElement).closest("a, button"))
-                  go({ panel: "tables", table: table.id, row: r.id });
-              }}
+              className={`border-0 border-t border-solid border-line ${
+                onOpen ? "cursor-pointer hover:bg-[color-mix(in_srgb,var(--accent)_7%,transparent)]" : ""
+              }`}
+              onClick={
+                onOpen &&
+                ((e) => {
+                  if (!(e.target as HTMLElement).closest("a, button")) onOpen(r.id);
+                })
+              }
             >
               {fields.map((f, i) => (
-                <td key={f.id} className="max-w-[240px] truncate px-2 py-1.5 align-top" dir="auto">
-                  {i === 0 ? (
+                <td key={f.key} className="max-w-[240px] truncate px-2 py-1.5 align-top" dir="auto">
+                  {i === 0 && onOpen ? (
                     <button
                       type="button"
                       className="max-w-full cursor-pointer truncate text-start"
-                      onClick={() => go({ panel: "tables", table: table.id, row: r.id })}
+                      onClick={() => onOpen(r.id)}
                     >
                       <CellView field={f} value={r.cells[f.key]} labels={labels} links={false} />
                       {(r.cells[f.key] ?? "") === "" && <span className="text-muted">–</span>}
@@ -91,7 +128,9 @@ function Rows({ table, view }: { table: TableDetail; view: View | undefined }) {
       </table>
       {total > rows.length && (
         <p className="m-0 px-2 pt-2 text-xs text-muted">
-          {t("firstRows", { shown: format.number(rows.length), total: format.number(total) })}
+          {onOpen
+            ? t("firstRows", { shown: format.number(rows.length), total: format.number(total) })
+            : t("someRows", { shown: format.number(rows.length), total: format.number(total) })}
         </p>
       )}
     </>

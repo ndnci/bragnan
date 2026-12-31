@@ -427,7 +427,8 @@
       "home": "Aloitusnäyttö",
       "offered": "Ominaisuudet",
       "overview": "Yleiskatsaus",
-      "directory": "Yrityshakemisto"
+      "directory": "Yrityshakemisto",
+      "terminal": "Pääte"
     },
     "appearance": "Ulkoasu",
     "theme": "Teema",
@@ -2263,7 +2264,12 @@
       "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
       "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
       "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
-      "cannot_move": "Tässä sähköpostipalvelussa ei ole turvallista tapaa siirtää sähköpostia. Mitään ei siirretty."
+      "cannot_move": "Tässä sähköpostipalvelussa ei ole turvallista tapaa siirtää sähköpostia. Mitään ei siirretty.",
+      "nothing": "Täällä ei ole mitään, mitä voitaisiin näyttää vierailijoille.",
+      "of_a_space": "Tämä sivu on jaettu koko tilan kanssa: se pysyy kaikkien siellä olevien listalla.",
+      "with_password": "Hakukoneet eivät voi listata salasanalla suojattua sivua.",
+      "domain_taken": "Toinen sivu on jo tällä verkkotunnuksella.",
+      "for_pages": "Tämä verkkotunnus on varattu sivulle: lopeta se ensin."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -4889,6 +4895,9 @@
       },
       "call": {
         "over": "Puhelu päättyi"
+      },
+      "page": {
+        "shared": "Kanssasi jaettu sivu"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -11303,6 +11312,7 @@
       "title": "Valinnaiset osat",
       "onPlatform": "{platform} pyörittää näitä palveluita. Yhden päälle tai pois kytkeminen ottaa Bragnanin uudelleen käyttöön siellä.",
       "machine": "Tällä palvelimella on {memory} muistia, nyt vapaana {free} ja levytilaa {disk}.",
+      "engine": "Bragnan toimii {engine, select, none {ilman kontteja, tämän koneen palveluina} podman {konteissa, Podmanin avulla} other {konteissa, Dockerin avulla}}.",
       "needs": "Käyttää jopa {need} muistia.",
       "memory": "Se käyttää jopa {need} muistia; nyt on vapaana {free}.",
       "short": "Se on enemmän kuin on vapaana: palvelin voi hidastua tai pysäyttää muita palveluita.",
@@ -12467,6 +12477,9 @@
       "admin_domains_verify": "Vahvisti verkkotunnuksen",
       "admin_domains_mail": "Valitsi verkkotunnuksen sähköpostille",
       "admin_domains_main": "Muutti pääverkkotunnusta",
+      "admin_domains_pages": "Muutti, säilytetäänkö verkkotunnus sivuja varten",
+      "admin_terminal_open": "Avasi palvelimen päätteen",
+      "admin_terminal_close": "Sulki palvelimen päätteen",
       "admin_domains_settled": "Merkitsi pääverkkotunnuksen vaihdon valmiiksi",
       "admin_domains_platform": "Palveli verkkotunnusta hosting-alustalla",
       "admin_domains_remove": "Poisti verkkotunnuksen",
@@ -13012,6 +13025,14 @@
         "confirm": "Kaikki on muutettu",
         "done": "Merkitty. Vanha verkkotunnus toimii edelleen."
       }
+    },
+    "forPages": {
+      "badge": "Sivulle",
+      "free": "Varattu sivulle: joku tämän Bragnanin jäsen voi laittaa sellaisen sinne. Siihen asti se ohjaa vierailijat pääverkkotunnukseen.",
+      "there": "Joku tämän Bragnanin jäsen on laittanut sivun sinne: tämän verkkotunnuksen vierailijat näkevät sen.",
+      "keep": "Varaa sivulle",
+      "stop": "Lopeta varaaminen sivulle",
+      "off": "Verkkosivut on poistettu käytöstä kohdassa Hallinta, Ominaisuudet."
     }
   },
   "github": {
@@ -13817,7 +13838,7 @@
       "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
-      "change_page": "Luo sivun, antaa sille toisen nimen, symbolin tai värin ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on mennyttä pysyvästi. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
+      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin valokuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgettejä, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on lopullisesti poissa. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
       "find_things": "Liitä jonkin Bragnanissa olevan asian osoite tai anna sen nimi: holvin kohde, tiedosto, tehtävä, taulukko, sivu, automaatio, taito, sovellus. Bragnan selvittää, minkälainen asia se on, sen nimen, muutamia tietoja kuten tilan tai koon, ja mikä sitä käyttää. Se ei koskaan lue holvin kohteen salasanaa tai avainta, ja se näkee vain sen, mitä voit itse avata. Se ei muuta mitään.",
       "delete_things": "Poistaa sen, mitä pyydät, yhden tai useita kerralla: holvin kohteet, automaatiot, taulukot tai niiden sarakkeet, sivut, ihmiset, taidot, paketit ja sovellukset, pysyvästi. Tiedostot ja kansiot menevät roskakoriin, josta voit palauttaa ne. Näet ensin jokaisen asian nimen ja mikä sitä käyttää, ja vastaat joka kerta; holvin kohteen kohdalla mikään asetus ei vastaa puolestasi. Jos jotain niistä ei voi poistaa, mitään ei poisteta. Sovelluksen säilyttämä sisältö jää, siltä varalta että asennat sen uudelleen. Salasananhallinnastasi peräisin olevaa kohdetta tai jonkun sinulle jakamaa kohdetta ei koskaan poisteta.",
       "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet."
@@ -15242,6 +15263,18 @@
         "about": "Ihmiset voivat pyytää Bragnania käymään vastauksensa läpi kohta kohdalta sen suhteen, mitä he pyysivät, ja korjaamaan sen ennen kuin he näkevät sen. Se ehdottaa tätä itse, kun pyynnössä on monia ehtoja. Jokainen tarkistus käyttää mallia uudelleen, enintään {$answerCorrections} korjausta.",
         "value_on": "Päällä: ihmiset valitsevat sen pyyntöä varten",
         "value_off": "Pois: sitä ei voi valita"
+      },
+      "feature_public_pages": {
+        "name": "Sivun laittaminen verkkoon",
+        "about": "Sivu, jonka joku on järjestänyt, saa osoitteen, jonka kuka tahansa voi avata ilman tiliä, salasanan takana jos omistaja haluaa, ja valitsemaansa päivään asti. Vierailijat näkevät sivulla olevat sanat, taulukot, kuvat, kellot ja linkit, eivät koskaan sitä, mitä henkilöllä on, kuten sähköposteja tai tehtäviä. Se vaatii roolin, joka saa jakaa linkillä. Sivun näyttäminen tämän Bragnanin jäsenille ei vaadi sitä.",
+        "value_on": "Päällä: henkilöt, joiden rooli sen sallii, voivat laittaa sivunsa verkkoon",
+        "value_off": "Pois: mitään sivua ei laiteta verkkoon, eivätkä jo annetut osoitteet avaa mitään"
+      },
+      "feature_server_terminal": {
+        "name": "Palvelimen pääte",
+        "about": "Ylläpitäjät avaavat tämän palvelimen päätteen kohdassa Ylläpito tietokoneella tai puhelimella korjatakseen jotain poistumatta Bragnanista. Joku sallii sen kerran itse palvelimella, minkä jälkeen jokainen pääte pyytää koodin käyttäjän todennussovelluksesta. Bragnanin avustajalla ei ole siihen koskaan pääsyä.",
+        "value_on": "Päällä: palvelimen ylläpitäjät voivat avata yhden",
+        "value_off": "Pois: kukaan ei voi avata yhtään"
       }
     },
     "amounts": {
@@ -15685,7 +15718,8 @@
       "not_offered": "Tämän palvelimen koodihiekkalaatikko ei vielä tarjoa sitä.",
       "server": "Kuka tahansa tätä palvelinta ylläpitää päättää siitä.",
       "role": "Roolisi ei salli sinun muuttaa sitä.",
-      "in_use": "Jokin käyttää sitä nyt, ja se lakkaisi toimimasta. Poista se ensin omalla näytöllään ja poista sitten tämä käytöstä."
+      "in_use": "Jokin käyttää sitä nyt, ja se lakkaisi toimimasta. Poista se ensin omalla näytöllään ja poista sitten tämä käytöstä.",
+      "no_manager": "Se tarvitsee hallintaohjelman, jota tällä palvelimella ei vielä ole: Ylläpito, Palvelin kertoo, miten se lisätään."
     },
     "voice": {
       "name": "Puhe tällä palvelimella",
@@ -16903,6 +16937,31 @@
       "title": "Poistetaanko ”{name}” tältä sivulta?",
       "what": "Muistiinpano tai kiinnitetty vastaus poistetaan lopullisesti. Muualta Bragnanista tuleva jää sinne.",
       "do": "Poista"
+    },
+    "pageShare": {
+      "title": "Lopetetaanko tämän sivun jakaminen käyttäjän {name} kanssa?",
+      "what": "Se poistuu hänen listaltaan heti. Voit jakaa sen hänen kanssaan uudelleen myöhemmin.",
+      "do": "Lopeta jakaminen"
+    },
+    "pageLeave": {
+      "title": "Poistetaanko ”{name}” listaltasi?",
+      "what": "Et enää näe tätä sivua. {owner} voi jakaa sen kanssasi uudelleen.",
+      "do": "Poista"
+    },
+    "publicPage": {
+      "title": "Poistetaanko ”{name}” verkosta?",
+      "what": "Sen osoite lakkaa toimimasta kaikille. Jos laitat sivun uudelleen verkkoon, se saa toisen osoitteen.",
+      "do": "Poista verkosta"
+    },
+    "domainPages": {
+      "title": "Poistetaanko sivu verkkotunnukselta {name}?",
+      "what": "Sivu pysyy verkossa toisessa osoitteessaan, ja tämä verkkotunnus ohjaa vierailijansa jälleen pääverkkotunnukseen. Linkit, jotka ihmisille on annettu tähän verkkotunnukseen, eivät enää avaa sivua.",
+      "do": "Poista tältä verkkotunnukselta"
+    },
+    "serverTerminal": {
+      "title": "Suljetaanko pääte?",
+      "what": "Siinä vielä käynnissä oleva komento pysäytetään, eikä näytöllä olevaa säilytetä.",
+      "do": "Sulje"
     }
   },
   "brief": {
@@ -17199,7 +17258,9 @@
       "platform": "Pyytää Bragnania ylläpitävää alustaa vastaamaan myös tässä osoitteessa sertifikaatteineen.",
       "mail": "Sähköpostiosoitteet voivat sitten päättyä tähän verkkotunnukseen. Seuraava näyttö näyttää, mitä siihen lisätään.",
       "main": "Tästä verkkotunnuksesta tulee tämän Bragnanin osoite, se, joka on sen linkeissä ja sähköposteissa. Muutokset näytetään ensin.",
-      "settled": "Poistaa tämän listan, kun palvelut ja ihmiset ovat saaneet uuden osoitteen. Se palaa itsestään, jos jokin käyttää vielä vanhaa."
+      "settled": "Poistaa tämän listan, kun palvelut ja ihmiset ovat saaneet uuden osoitteen. Se palaa itsestään, jos jokin käyttää vielä vanhaa.",
+      "pages": "Kuka tahansa täällä, joka saa laittaa sivun verkkoon, voi sitten valita tämän verkkotunnuksen sivulleen. Se avaa sivun sen sijaan, että ohjaisi vierailijat pääverkkotunnukseen.",
+      "pagesStop": "Tämä verkkotunnus ohjaa vierailijansa jälleen pääverkkotunnukseen."
     },
     "storage": {
       "test": "Kirjoittaa, lukee ja poistaa pienen tiedoston siellä, jotta nähdään, että kaikki toimii.",
@@ -17314,10 +17375,21 @@
       "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan.",
       "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
-      "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen."
+      "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen.",
+      "share": "Näyttää tämän sivun valitsemillesi henkilöille tai kenelle tahansa verkossa. Mikään ei muutu ennen kuin vahvistat.",
+      "invite": "Avaa Ihmiset, jossa voit luoda jaetun tilan ja kutsua jonkun siihen.",
+      "put": "Kuka tahansa, jolla on osoite, näkee tässä luetellut widgetit. Voit poistaa sivun milloin tahansa.",
+      "update": "Vierailijat näkevät sivun sellaisena kuin se on nyt, samassa osoitteessa.",
+      "keep": "Säilyttää nämä valinnat. Osoite pysyy samana."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
-    "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta."
+    "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
+    "serverTerminal": {
+      "again": "Kysyy palvelimelta uudelleen, suoritettiinko komento siellä.",
+      "open": "Aloittaa istunnon palvelimella, ja siellä voi tehdä kaiken, mitä Bragnan-kansion omistaja voi tehdä. Jokaiselle palvelimen ylläpitäjälle ilmoitetaan.",
+      "close": "Lopettaa istunnon. Siinä vielä käynnissä oleva komento pysäytetään.",
+      "ctrl": "Pidetään vain seuraavan näppäimen ajan: tämä, sitten C, pysäyttää käynnissä olevan komennon."
+    }
   },
   "asGoal": {
     "title": "Tavoite",
@@ -17470,7 +17542,7 @@
       "last": "Viimeiset kortit"
     },
     "form": {
-      "edit": "Nimi ja väri",
+      "edit": "Nimi ja ulkoasu",
       "name": "Nimi",
       "icon": "Symboli",
       "iconUsual": "Tavallinen",
@@ -17597,6 +17669,14 @@
       "unknown": {
         "name": "Jotain uudempaa",
         "about": "Bragnan näyttää tämän, kun sovelluksesi on ajan tasalla."
+      },
+      "server": {
+        "name": "Palvelin",
+        "about": "Palvelimen suoritin, muisti ja levy, sekä se, mikä vaatii huomiota. Niille, jotka ylläpitävät tätä Bragnania."
+      },
+      "terminal": {
+        "name": "Pääte",
+        "about": "Kirjoita komentoja palvelimella. Niille, jotka ylläpitävät tätä Bragnania, koodilla joka kerta."
       }
     },
     "tile": {
@@ -17655,7 +17735,8 @@
       "imageAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
       "imageChoose": "Valitse kuva",
       "imageNone": "Mikään kuva ei vastaa.",
-      "imageUpload": "Lataa kuva"
+      "imageUpload": "Lataa kuva",
+      "someRows": "{shown} / {total} riviä."
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -17784,6 +17865,125 @@
       "doAbout": "Näet sen, kun avaat Bragnanin. Aloitusnäyttö pysyy yhden painalluksen päässä.",
       "undo": "Avaa aloitusnäyttö ensin",
       "undoAbout": "Tämä sivu pysyy täällä muiden kanssa."
+    },
+    "emptySeen": "Täällä ei ole vielä mitään.",
+    "share": {
+      "open": "Jaa",
+      "menu": "Jaa…",
+      "title": "Jaa ”{name}”",
+      "where": "Kenelle",
+      "people": "Ihmisille",
+      "web": "Verkossa",
+      "webAbout": "Kuka tahansa, jolla on sen osoite, avaa tämän sivun ilman tiliä.",
+      "shared": "Jaettu",
+      "sharedAbout": "Valitsemasi ihmiset tai tilat näkevät myös tämän sivun.",
+      "intro": "He löytävät tämän sivun omiensa vierestä. Widget, kuten ”Tehtävät” tai ”Sähköposti”, näyttää kullekin henkilölle sen, mikä on hänen omaansa, ei koskaan sitä, mikä on sinun. Taulukko, sovellus tai kuva näkyy niille, jotka saavat avata sen.",
+      "with": "Henkilö tai tila",
+      "withWho": "Valitse kenelle",
+      "spaces": "Jaetut tilat",
+      "persons": "Ihmiset",
+      "whole": "Kaikki tässä tilassa",
+      "right": "Mitä he voivat tehdä",
+      "rightOf": "Mitä {name} voi tehdä",
+      "rights": {
+        "see": {
+          "name": "Nähdä",
+          "about": "He katsovat sivua ja käyttävät sen widgettejä."
+        },
+        "change": {
+          "name": "Muuttaa",
+          "about": "He myös lisäävät, siirtävät ja poistavat widgettejä."
+        }
+      },
+      "needsWho": "Valitse ensin kenelle.",
+      "alone": "Ei vielä ketään, jonka kanssa jakaa",
+      "aloneBody": "Sivu jaetaan yhteisissä tiloissasi olevien ihmisten kanssa. Luo ensin tila ja kutsu joku siihen.",
+      "invite": "Kutsu joku",
+      "stop": "Lopeta jakaminen käyttäjälle {name}",
+      "by": "Tekijä: {name}",
+      "seeing": "Jakanut {name}. Voit nähdä sen, mutta et muuttaa sitä.",
+      "changing": "Jakanut {name}. Voit muuttaa sitä.",
+      "leave": "Poista omasta listastani"
+    },
+    "public": {
+      "intro": "Sivu saa osoitteen. Kuka tahansa, jolla se on, avaa sivun ilman tiliä. Voit poistaa sen milloin tahansa täällä tai kohdassa Oma Bragnan, Laitteet.",
+      "off": "Ylläpitäjä on poistanut verkkosivut käytöstä. Voit vain poistaa tämän sivun.",
+      "seen": "Vierailijat näkevät",
+      "kept": "Pysyy piilossa",
+      "keptAbout": "Nämä näyttävät sinun tietojasi tai toimivat nimissäsi: ne eivät koskaan poistu tililtäsi.",
+      "nothing": "Tämän sivun widgettejä ei voi näyttää vierailijoille. Lisää ensin muistiinpano, taulukko, kuva tai pikakuvake.",
+      "follows": "Seuraa muutoksiani",
+      "followsHint": "Vierailijat näkevät sivun jokaisen muutoksen pian sen jälkeen, kun teet sen. Kun asetus on pois päältä, he näkevät sivun sellaisena kuin se on nyt, kunnes näytät heille uuden.",
+      "listed": "Anna hakukoneiden listata se",
+      "listedHint": "Se voi silloin näkyä Googlen ja muiden hakutuloksissa.",
+      "listedLocked": "Salasanalla suojattua sivua ei voi listata.",
+      "ends": "Viimeinen päivä verkossa",
+      "endsHint": "Osoite ei avaa mitään sen jälkeen. Ilman päivämäärää sivu pysyy, kunnes poistat sen.",
+      "until": "{day} asti",
+      "outdatedBody": "Olet muuttanut sivua sen jälkeen. Vierailijat näkevät yhä {day} päivätyn version.",
+      "update": "Näytä uusi versio",
+      "noWeather": "Säätietoja ei voi lukea juuri nyt.",
+      "mine": "Omat verkkosivuni",
+      "noEnd": "Ilman viimeistä päivää",
+      "domain": "Osoite",
+      "domainHint": "Omalla verkkotunnuksella sivu avautuu siellä ilman mitään sen perässä. Verkkotunnuksen muutos voi kestää minuutin.",
+      "ordinary": "Bragnanin verkkotunnuksella",
+      "ordinaryHint": "Osoite, joka päättyy sivun nimeen.",
+      "domainTaken": "Toinen sivu on siellä.",
+      "domainLost": "Tämä verkkotunnus ei enää johda Bragnaniin. Kunnes se johtaa, anna ihmisille tämä osoite.",
+      "domainNone": "Jotta sivulle voidaan antaa oma verkkotunnus, ylläpitäjä varaa sellaisen sivuille kohdassa Ylläpito, Verkkotunnukset.",
+      "domainOpen": "Avaa Verkkotunnukset",
+      "behind": "Sivun taustalla oleva kuva"
+    },
+    "behind": {
+      "title": "Sivun taustalla oleva kuva",
+      "about": "Yksi tiedostoistasi tai uusi. Jokainen, joka näkee sivun, näkee kuvan, mutta ei saa tiedostoa.",
+      "ready": "Valmis käytettäväksi",
+      "readyAbout": "Ilmaiset valokuvat, jotka tulevat Bragnanin mukana.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Meri",
+        "mountains": "Vuoret",
+        "forest": "Metsä",
+        "ferns": "Saniaiset",
+        "tulips": "Tulppaanit",
+        "desert": "Aavikko",
+        "balloon": "Kuumailmapallo",
+        "stars": "Tähdet",
+        "aurora": "Revontulet",
+        "city": "Kaupunki yöllä",
+        "lights": "Valot",
+        "facade": "Värikäs seinä",
+        "wood": "Puu",
+        "coffee": "Kahvi"
+      },
+      "own": "Yksi omistasi",
+      "fit": "Miten se sijoitetaan",
+      "fits": {
+        "fill": "Täyttää",
+        "whole": "Kokonaan",
+        "repeat": "Toistettuna"
+      },
+      "veil": "Kuinka paljon se haalistuu",
+      "veilAbout": "Mitä enemmän se haalistuu, sitä rauhallisempi sivu on.",
+      "veils": {
+        "light": "Hieman",
+        "medium": "Keskitaso",
+        "strong": "Paljon"
+      },
+      "blurred": "Sumennettu",
+      "off": "Ota kuva pois",
+      "gone": "Tämän sivun kuvaa ei enää näytetä, koska sen tiedosto poistettiin. Jos tiedosto on vielä roskakorissa, palauta se tai valitse toinen kuva.",
+      "another": "Valitse toinen kuva"
+    },
+    "server": {
+      "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, näkevät sen.",
+      "good": "Kaikki tarkistettu toimii.",
+      "care": "{count, plural, one {# asia tarkistettavana} other {# asiaa tarkistettavana}}"
+    },
+    "terminal": {
+      "off": "Pääte on poistettu käytöstä kohdassa Hallinta, Ominaisuudet.",
+      "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, voivat avata päätteen."
     }
   },
   "signInProtection": {
@@ -17803,5 +18003,53 @@
     "openMembers": "Avaa jäsenet",
     "troubleKey": "{service} ei enää tunne salaista avainta. Bragnanin oma tarkistus korvaa sen sillä välin: anna uusi avain yllä.",
     "troubleSilent": "{service} ei vastaa. Bragnanin oma tarkistus korvaa sen, kunnes se palaa."
+  },
+  "serverTerminal": {
+    "title": "Palvelimen pääte",
+    "intro": "Tässä kirjoitetut komennot suoritetaan palvelimella itsellään, Bragnanin ulkopuolella. Avustaja ei voi avata tätä päätettä, kirjoittaa siihen tai lukea sitä.",
+    "off": "Pääte on poistettu käytöstä. Ylläpitäjä ottaa sen käyttöön kohdassa Ominaisuudet.",
+    "no_manager": "Päätteen avaa hallintaohjelma, jota tällä palvelimella ei ole. Voit lisätä sen suorittamalla tämän komennon palvelimella:",
+    "silent": "Hallintaohjelma ei vastaa tai se on peräisin Bragnanin vanhemmasta versiosta. Tämä komento palvelimella kertoo, mitä on käynnissä:",
+    "rootless": "Tämän palvelimen konttimoottori toimii ilman ylläpitäjän oikeuksia, joten sillä ei ole pääsyä itse palvelimeen. Päätettä ei voi avata täältä.",
+    "allow": {
+      "title": "Salli se kerran palvelimella",
+      "why": "Pääte voi tehdä palvelimella mitä tahansa. Siksi Bragnan ei voi sallia sitä itse, vaikka joku olisi kaapannut ylläpitäjän tilin: se vaatii yhden komennon, jonka kirjoittaa palvelimella joku, jolla on jo pääsy sinne.",
+      "run": "Yhdistä palvelimeen tavalliseen tapaan ja suorita tämä komento:",
+      "scan": "Se näyttää QR-koodin. Skannaa se todennussovelluksella (Google Authenticator, Aegis, 1Password…). Sovellus antaa tämän jälkeen uuden koodin 30 sekunnin välein.",
+      "again": "Suoritin sen",
+      "notYet": "Palvelin ei ole vielä sallinut sitä."
+    },
+    "code": "Koodi todennussovelluksestasi",
+    "codeAbout": "Tämän palvelimen rivi sovelluksessa, ei se, jolla kirjaudut Bragnaniin.",
+    "wrong": "Tämä koodi ei ole oikea tai se on jo käytetty. Odota seuraavaa.",
+    "wait": "Liian monta väärää koodia. Voit yrittää uudelleen {minutes, plural, one {# minute} other {# minutes}} kuluttua.",
+    "waitLater": "Liian monta väärää koodia. Yritä myöhemmin uudelleen.",
+    "tooMany": "Tällä palvelimella on jo avoinna {$terminalsAtOnce} päätettä. Sulje ensin yksi.",
+    "open": "Avaa pääte",
+    "rules": "Se sulkeutuu itsestään {$terminalIdleMinutes} minuutin kirjoittamattomuuden jälkeen, {$terminalUnseenSeconds} sekuntia sen jälkeen, kun poistut tältä näytöltä, ja viimeistään {$terminalLongestHours} tunnin kuluttua. Jokaiselle palvelimen ylläpitäjälle kerrotaan, että se avattiin, ja valvontaloki tallentaa milloin ja kuka sen avasi, ei koskaan sitä, mitä kirjoitettiin.",
+    "screen": "Palvelimen pääte",
+    "close": "Sulje",
+    "larger": "Suurempi",
+    "smaller": "Pienempi",
+    "notSent": "Juuri kirjoittamasi ei päässyt palvelimelle. Katso näyttöä ennen kuin kirjoitat sen uudelleen.",
+    "keys": {
+      "label": "Näppäimet, joita puhelimessa ei ole",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Ylös",
+      "down": "Alas",
+      "left": "Vasen",
+      "right": "Oikea"
+    },
+    "ended": {
+      "left": "Istunto palvelimella on päättynyt.",
+      "closed": "Pääte suljettiin.",
+      "idle": "Pääte sulkeutui itsestään: mitään ei kirjoitettu {$terminalIdleMinutes} minuuttiin.",
+      "unseen": "Pääte sulkeutui itsestään: kukaan ei enää katsonut sitä.",
+      "too_long": "Pääte sulkeutui itsestään: se oli avoinna {$terminalLongestHours} tuntia.",
+      "stopped": "Tämän palvelimen hallintaohjelma pysäytettiin tai päivitettiin, ja se sulki päätteen."
+    },
+    "again": "Avaa toinen pääte"
   }
 }
