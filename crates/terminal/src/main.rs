@@ -85,6 +85,9 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// It stops asking you before it acts in this conversation, but for a few things such as paying
+    #[arg(long)]
+    accept_all: bool,
     /// The message is a goal: your assistant goes on by itself, turn after turn, until it is reached
     #[arg(long, conflicts_with = "private")]
     goal: bool,
@@ -440,6 +443,13 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// In its conversation, what your assistant does is accepted beforehand, but for a few things such as paying; what waits goes on
+    Accept {
+        request: String,
+        /// It asks you again before it acts
+        #[arg(long)]
+        off: bool,
+    },
     /// It cannot wait: your other requests stop where they are, and go on by themselves after it
     Urgent {
         request: String,
@@ -1200,6 +1210,7 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        accept: args.accept_all.then_some(true),
         goal: args.goal,
         budget: args.budget,
         minutes: args.minutes,
@@ -1340,6 +1351,16 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Accept { request, off }) => {
+                let id = things::request(c, Some(&request)).await?;
+                things::accept_all(c, &id, !off).await?;
+                let words = if off {
+                    "It asks you again before it acts."
+                } else {
+                    "It acts without asking you in this conversation, but for a few things such as paying."
+                };
+                out.done(&serde_json::json!({ "id": id, "accept_all": !off }), words);
+            }
             Some(RequestCmd::Urgent { request, off }) => {
                 things::urgent(c, &request, !off, out).await?;
             }

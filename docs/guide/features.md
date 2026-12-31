@@ -325,6 +325,12 @@ already did is not done twice. If you leave five in a row, it stops for a month.
 you, and an administrator for everyone in **Administration → Features**. In the terminal, the command to use is written after the answer.
 ([ADR-0230](../architecture/adr/0230-advice-under-an-answer.md))
 
+## Accept everything
+
+Tired of saying yes? In the **+** of the message box, **Accept everything** stops the questions in one conversation, at any moment: Bragnan sends, changes and
+deletes without asking you first. A label shows it as long as it is on. It still asks before it pays, and for a few other things.
+([Accept everything](accept-everything.md), [ADR-0283](../architecture/adr/0283-accept-everything-in-a-conversation.md))
+
 ## Quick or deep thinking
 
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the

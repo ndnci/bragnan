@@ -27,6 +27,8 @@ export interface RequestOptions {
   urgent: boolean;
   /** It checks its answer against what was asked before it gives it (ADR-0237). */
   check: boolean;
+  /** What is done in its conversation is accepted beforehand: Bragnan stops asking (ADR-0283). */
+  acceptAll: boolean;
   /** The message is a goal: Bragnan goes on by itself until it is reached (ADR-0193). */
   goal: boolean;
   budgetMicros: number | null;
@@ -40,6 +42,7 @@ export const NO_OPTIONS: RequestOptions = {
   thinking: null,
   urgent: false,
   check: false,
+  acceptAll: false,
   goal: false,
   budgetMicros: null,
   minutes: null,
@@ -55,6 +58,7 @@ export const optionsOf = (run: {
   research?: string | null;
   thinking?: string | null;
   check?: boolean;
+  accept_all?: boolean | null;
   budget_micros?: number | null;
   time_limit_min?: number | null;
 }): RequestOptions => ({
@@ -62,6 +66,7 @@ export const optionsOf = (run: {
   research: run.research === "person",
   thinking: run.thinking === "quick" || run.thinking === "deep" ? run.thinking : null,
   check: run.check === true,
+  acceptAll: run.accept_all === true,
   budgetMicros: run.budget_micros ?? null,
   minutes: run.time_limit_min ?? null,
 });
@@ -71,6 +76,7 @@ export interface Usual {
   usual_thinking?: string;
   usual_research?: boolean;
   usual_check?: boolean;
+  usual_accept_all?: boolean;
   usual_budget_micros?: number;
   usual_minutes?: number;
 }
@@ -78,7 +84,7 @@ export interface Usual {
 /** The options a message box starts with. What the instance or their role does not allow now is left out. */
 export const usualOptions = (
   usual: Usual | undefined,
-  may: { thinking: boolean; research: boolean; check: boolean },
+  may: { thinking: boolean; research: boolean; check: boolean; acceptAll: boolean },
 ): RequestOptions => ({
   ...NO_OPTIONS,
   thinking:
@@ -87,6 +93,7 @@ export const usualOptions = (
       : null,
   research: may.research && usual?.usual_research === true,
   check: may.check && usual?.usual_check === true,
+  acceptAll: may.acceptAll && usual?.usual_accept_all === true,
   budgetMicros: usual?.usual_budget_micros || null,
   minutes: usual?.usual_minutes || null,
 });
@@ -96,6 +103,7 @@ export const asUsual = (options: RequestOptions): Required<Usual> => ({
   usual_thinking: options.thinking ?? "auto",
   usual_research: options.research,
   usual_check: options.check,
+  usual_accept_all: options.acceptAll,
   usual_budget_micros: options.budgetMicros ?? 0,
   usual_minutes: options.minutes ?? 0,
 });

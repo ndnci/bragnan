@@ -13,7 +13,7 @@ use axum::{
     },
 };
 use bragnan_agent::{
-    advice, answer_pictures, compare,
+    accept_all, advice, answer_pictures, compare,
     events::{self, RunEvent},
     goals,
     hub::HubMessage,
@@ -111,6 +111,10 @@ pub struct CreateRunRequest {
     /// `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
     #[serde(default)]
     pub goal: bool,
+    /// What the assistant does in this conversation is accepted beforehand (ADR-0283), from this message on: it stops asking, but
+    /// for a few things such as paying. `false` takes it back; without it, the conversation stays as it is. Refused with
+    /// `feature_off` (field `accept_all`) when an administrator turned it off.
+    pub accept_all: Option<bool>,
     /// The most it may cost, its helpers included, in millionths of the instance currency unit
     /// (1 to 10^12). Reached, the request waits for the person (`stop_reason` `request_budget`).
     pub budget_micros: Option<i64>,
@@ -201,6 +205,8 @@ pub struct RunDto {
     pub urgent: bool,
     /// It checks its answer before it gives it (ADR-0237).
     pub check: bool,
+    /// What the assistant does in its conversation is accepted beforehand (ADR-0283). `null` where it cannot be: others write there.
+    pub accept_all: Option<bool>,
     /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
     /// words say that it cannot wait, and it could go before their other requests.
     pub advice: Option<String>,
@@ -313,6 +319,7 @@ impl From<Run> for RunDto {
             thinking_unheard: r.thinking_unheard,
             urgent: r.urgent,
             check: r.self_check,
+            accept_all: r.space_id.is_none().then_some(r.accept_all),
             advice: r.advice,
             gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
                 id,
@@ -447,6 +454,9 @@ pub async fn create(
     if req.check && !state.cfg.features.has(bragnan_agent::self_check::FEATURE) {
         return Err(Error::field("check", "feature_off").into());
     }
+    if req.accept_all == Some(true) && !state.cfg.features.has(accept_all::FEATURE) {
+        return Err(Error::field("accept_all", "feature_off").into());
+    }
     if req.goal && !state.cfg.features.has(goals::FEATURE) {
         return Err(Error::field("goal", "feature_off").into());
     }
@@ -470,6 +480,7 @@ pub async fn create(
         thinking: req.thinking.map(Into::into),
         urgent: req.urgent,
         self_check: req.check,
+        accept_all: req.accept_all,
         handed: None,
         budget_micros: req.budget_micros,
         time_limit_min: req.time_limit_min,
@@ -659,6 +670,30 @@ pub async fn set_urgent(
         advice::taken(&mut tx, id, "urgent").await?;
         tx.commit().await.map_err(bragnan_db::db_err)?;
     }
+    Ok(Json(run.into()))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct AcceptAllRequest {
+    pub accept_all: bool,
+}
+
+/// Accepts beforehand what the assistant does in the conversation of this request (ADR-0283), or not any more. What
+/// already waits for the person there goes on, but for the few things that always wait, such as paying.
+#[utoipa::path(put, operation_id = "setAcceptAll", path = "/api/v1/runs/{id}/accept-all", tag = "runs", params(("id" = Uuid, Path)),
+    request_body = AcceptAllRequest,
+    responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
+              (status = 422, body = Problem)))]
+pub async fn set_accept_all(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<AcceptAllRequest>,
+) -> ApiResult<Json<RunDto>> {
+    if req.accept_all && !state.cfg.features.has(accept_all::FEATURE) {
+        return Err(Error::field("accept_all", "feature_off").into());
+    }
+    let run = accept_all::set(&state.db, ctx.scope(), id, req.accept_all).await?;
     Ok(Json(run.into()))
 }
 

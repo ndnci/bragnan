@@ -3795,6 +3795,7 @@
     "thinking": "Düşünme",
     "research": "Derin araştırma",
     "check": "Yanıtlamadan önce kontrol edin",
+    "accept": "Her şeyi kabul edin",
     "limits": "Bütçe ve süre",
     "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
     "change": "Değiştir",
@@ -3805,6 +3806,7 @@
     "keep": "Sonrakiler için sakla",
     "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
     "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+    "keepAcceptHint": "Her yeni konuşma her şey kabul edilmiş olarak başlar: Siz değiştirene kadar Bragnan size sormadan hareket eder.",
     "keepNone": "Seçeneksiz başla",
     "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
     "kept": "Sonraki istekler için saklandı"
@@ -12347,6 +12349,7 @@
       "agent_import_run": "Başka bir asistandan içe aktardı",
       "agent_import_archive_deleted": "Bir içe aktarmanın arşivini sildi",
       "agent_import_undo": "Bir içe aktarmanın getirdiklerini geri aldı",
+      "agent_accept_all": "Bir konuşmada her şeyin kabul edilip edilmediği değiştirildi",
       "backups_make": "Kendi verilerinin yedeğini istedi",
       "backups_delete": "Kendi verilerinin bir yedeğini sildi",
       "backups_restore": "Kendi verilerinin bir yedeğine geri döndü",
@@ -15242,6 +15245,12 @@
         "about": "İnsanlar Bragnan'dan yanıtını istedikleriyle madde madde karşılaştırmasını ve görmeden önce düzeltmesini isteyebilir. Bir istekte çok sayıda koşul olduğunda bunu kendisi önerir. Her kontrol modeli yeniden kullanır, en fazla {$answerCorrections} düzeltme yapılır.",
         "value_on": "Açık: insanlar bir istek için bunu seçebilir",
         "value_off": "Kapalı: seçilemez"
+      },
+      "feature_accept_all": {
+        "name": "Her şeyi kabul edin",
+        "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+        "value_on": "Açık: her kişi bunu bir konuşmada açabilir",
+        "value_off": "Kapalı: asistan Özerklik'te seçildiği gibi her konuşmada sorar"
       }
     },
     "amounts": {
@@ -17356,6 +17365,19 @@
     "quote": "Yanıtta: “{quote}”",
     "unavailable": "Bu yanıt verilmeden önce kontrol edilemedi.",
     "about": "Bragnan isteğinizi şöyle anladı. Bir taslak yazar, her maddeyle karşılaştırır ve uymayan kısımları düzeltir. Ardından zaten kontrol edilmiş tek bir yanıt görürsünüz. Bunu “Yanıtlamadan önce kontrol et” seçeneğiyle siz seçtiniz."
+  },
+  "acceptAll": {
+    "title": "Her şeyi kabul edin",
+    "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
+    "chip": "Her şey kabul edildi",
+    "about": "Bu konuşmada Bragnan size sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+    "remove": "Bana tekrar sor",
+    "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
+    "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
+    "still": "Bu konuşmada her şey kabul edildi, ancak bu, Bragnan'ın her zaman size sorduğu az sayıdaki şeyden biridir.",
+    "conversation": "Bu konuşmanın tamamında",
+    "usual": "Her yeni konuşma bununla başlar, sohbet uygulamalarında ve e-postayla da. Mesaj kutusu bunu gösterir ve tek bir konuşma için kaldırabilirsiniz.",
+    "usualCare": "Bragnan size sormadan bir şeyler gönderecek, değiştirecek ve silecek. Yanılabilir ve okudukları onu yanıltabilir."
   },
   "dislike": {
     "label": "Bu yanıtı beğenmiyorum",

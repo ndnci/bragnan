@@ -4,6 +4,7 @@ import { ActionIcon, Tooltip } from "@mantine/core";
 import {
   IconBolt,
   IconBulb,
+  IconChecks,
   IconCoins,
   IconShieldCheck,
   IconTargetArrow,
@@ -80,6 +81,21 @@ function Chip({
         </ActionIcon>
       </Tooltip>
     </span>
+  );
+}
+
+/** What is done in this conversation is accepted beforehand (ADR-0283): said as long as it is on, whatever is on screen. */
+export function AcceptChip({ onRemove }: { onRemove: () => void }) {
+  const t = useTranslations("acceptAll");
+  return (
+    <Chip
+      testId="accept-chip"
+      icon={<IconChecks size={14} aria-hidden="true" />}
+      label={t("chip")}
+      about={t("about")}
+      remove={t("remove")}
+      onRemove={onRemove}
+    />
   );
 }
 

@@ -51,6 +51,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/goal` | the next message is a [goal](goals.md): Bragnan goes on by itself, turn after turn, until it is reached |
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
 | `/check` | the answer to the next message is [checked](answers.md#check-before-answering) against what you asked before you get it |
+| `/accept`, `/accept off` | in this conversation, your assistant [stops asking before it acts](accept-everything.md), or asks again |
 | `/urgent` | the next message goes first; your other requests go on by themselves after it |
 | `/plain` | the next message goes without [what your requests usually start with](usual-options.md) |
 | `/budget 2 30` | the most the next request may spend and, if you want, how many minutes it may work |
@@ -95,6 +96,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | Command | What it does |
 |---|---|
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (one that failed), `cancel` |
+| `bragnan requests accept <id>` | in its conversation, your assistant [stops asking before it acts](accept-everything.md), and what waits goes on; `--off` takes it back |
 | `bragnan requests urgent <id>` | this one goes first; the others go on by themselves after it, or at once with `--off` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |

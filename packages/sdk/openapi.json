@@ -30765,6 +30765,74 @@
         }
       }
     },
+    "/api/v1/runs/{id}/accept-all": {
+      "put": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Accepts beforehand what the assistant does in the conversation of this request (ADR-0283), or not any more. What\nalready waits for the person there goes on, but for the few things that always wait, such as paying.",
+        "operationId": "setAcceptAll",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptAllRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/answer": {
       "get": {
         "tags": [
@@ -41343,6 +41411,17 @@
   },
   "components": {
     "schemas": {
+      "AcceptAllRequest": {
+        "type": "object",
+        "required": [
+          "accept_all"
+        ],
+        "properties": {
+          "accept_all": {
+            "type": "boolean"
+          }
+        }
+      },
       "AcceptCheckRequest": {
         "type": "object",
         "description": "What a check that needs care becomes.",
@@ -52099,6 +52178,13 @@
           "text"
         ],
         "properties": {
+          "accept_all": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "What the assistant does in this conversation is accepted beforehand (ADR-0283), from this message on: it stops asking, but\nfor a few things such as paying. `false` takes it back; without it, the conversation stays as it is. Refused with\n`feature_off` (field `accept_all`) when an administrator turned it off."
+          },
           "as_sent": {
             "type": "boolean",
             "description": "With `edits`: only what is said here goes with the message. Its earlier files, its deep research, its thinking,\nits budget and its time are not taken again, for a client that showed them and let the person change them."
@@ -66951,6 +67037,7 @@
           "usual_thinking",
           "usual_research",
           "usual_check",
+          "usual_accept_all",
           "usual_budget_micros",
           "usual_minutes",
           "hide_personal",
@@ -67133,6 +67220,10 @@
           "urgent": {
             "type": "string",
             "description": "Which of their requests give way to one they mark as urgent: `all`, `needed` (as few as it takes for it\nto start at once) or `off` (no request is urgent)."
+          },
+          "usual_accept_all": {
+            "type": "boolean",
+            "description": "What the assistant does in it is accepted beforehand (ADR-0283)."
           },
           "usual_budget_micros": {
             "type": "integer",
@@ -70621,6 +70712,13 @@
           "created_at"
         ],
         "properties": {
+          "accept_all": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "What the assistant does in its conversation is accepted beforehand (ADR-0283). `null` where it cannot be: others write there."
+          },
           "advice": {
             "type": [
               "string",
@@ -79150,6 +79248,13 @@
               "null"
             ],
             "description": "`all`, `needed` or `off`."
+          },
+          "usual_accept_all": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "What the assistant does in it is accepted beforehand (ADR-0283)."
           },
           "usual_budget_micros": {
             "type": [

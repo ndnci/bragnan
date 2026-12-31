@@ -3795,6 +3795,7 @@
     "thinking": "Réflexion",
     "research": "Recherche approfondie",
     "check": "Vérifier avant de répondre",
+    "accept": "Tout accepter",
     "limits": "Budget et temps",
     "noLimits": "Aucune propre : celles de l’instance s’appliquent.",
     "change": "Modifier",
@@ -3805,6 +3806,7 @@
     "keep": "Conserver pour les prochaines",
     "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
     "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+    "keepAcceptHint": "Dans chaque nouvelle conversation, tout est accepté : Bragnan agit sans vous demander avant, jusqu’à ce que vous le changiez.",
     "keepNone": "Commencer sans option",
     "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
     "kept": "Conservé pour les prochaines demandes"
@@ -4853,9 +4855,9 @@
         "feature_request": "Fonctionnalité demandée",
         "feature_settled": "Votre demande de fonctionnalité",
         "domain_failing": "Problème avec un domaine",
+        "domain_former": "Ancienne adresse encore utilisée",
         "setting_request": "Réglage demandé",
-        "setting_settled": "Votre demande de réglage",
-        "domain_former": "Ancienne adresse encore utilisée"
+        "setting_settled": "Votre demande de réglage"
       },
       "apps": {
         "request": "App ou skill demandé",
@@ -12347,6 +12349,7 @@
       "agent_import_run": "A importé depuis un autre assistant",
       "agent_import_archive_deleted": "A supprimé l’archive d’un import",
       "agent_import_undo": "A annulé ce qu’une importation avait apporté",
+      "agent_accept_all": "A changé si tout est accepté dans une conversation",
       "backups_make": "A demandé une sauvegarde de ses propres données",
       "backups_delete": "A supprimé une sauvegarde de ses propres données",
       "backups_restore": "Est revenu à une sauvegarde de ses propres données",
@@ -15242,6 +15245,12 @@
         "about": "Chacun peut demander à Bragnan de relire sa réponse point par point par rapport à la demande, et de la corriger avant de la donner. Il le propose lui-même quand une demande a beaucoup de conditions. Chaque vérification utilise de nouveau le modèle, avec {$answerCorrections} corrections au plus.",
         "value_on": "Activé : chacun le choisit pour une demande",
         "value_off": "Désactivé : on ne peut pas le choisir"
+      },
+      "feature_accept_all": {
+        "name": "Tout accepter",
+        "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+        "value_on": "Activé : chacun peut l’activer dans une conversation",
+        "value_off": "Désactivé : l’assistant demande dans chaque conversation, comme choisi dans Autonomie"
       }
     },
     "amounts": {
@@ -17356,6 +17365,19 @@
     "quote": "Dans la réponse : « {quote} »",
     "unavailable": "Cette réponse n’a pas pu être vérifiée avant d’être donnée.",
     "about": "Voici ce que Bragnan a compris de votre demande. Il écrit un brouillon, le compare à chaque point et corrige ce qui ne va pas. Vous voyez ensuite une seule réponse, déjà vérifiée. Vous l’avez choisi avec « Vérifier avant de répondre »."
+  },
+  "acceptAll": {
+    "title": "Tout accepter",
+    "hint": "Dans cette conversation, Bragnan ne demande plus avant d’agir, et ce qui vous attend continue aussitôt.",
+    "chip": "Tout est accepté",
+    "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander avant. Il demande encore avant de payer, de supprimer une entrée de votre coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+    "remove": "Me redemander",
+    "offAbout": "Dès la prochaine action, Bragnan vous demande avant d’agir dans cette conversation.",
+    "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",
+    "still": "Tout est accepté dans cette conversation, mais ceci fait partie des rares choses que Bragnan vous demande toujours.",
+    "conversation": "Dans toute cette conversation",
+    "usual": "Chaque nouvelle conversation commence ainsi, dans les apps de chat et par e-mail aussi. La zone de message l’affiche, et vous pouvez le retirer pour une conversation.",
+    "usualCare": "Bragnan enverra, modifiera et supprimera des choses sans vous demander avant. Il peut se tromper, et ce qu’il lit peut l’induire en erreur."
   },
   "dislike": {
     "label": "Je n’aime pas cette réponse",

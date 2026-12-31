@@ -3795,6 +3795,7 @@
     "thinking": "Tænkning",
     "research": "Dybdegående research",
     "check": "Tjek før svar",
+    "accept": "Accepter alt",
     "limits": "Budget og tid",
     "noLimits": "Ingen egne: instansens gælder.",
     "change": "Skift",
@@ -3805,6 +3806,7 @@
     "keep": "Behold til de næste",
     "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
     "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+    "keepAcceptHint": "Hver ny samtale starter med alt accepteret: Bragnan handler uden først at spørge dig, indtil du ændrer det.",
     "keepNone": "Start uden valgmuligheder",
     "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
     "kept": "Beholdt til de næste anmodninger"
@@ -12347,6 +12349,7 @@
       "agent_import_run": "Importerede fra en anden assistent",
       "agent_import_archive_deleted": "Slettede arkivet for en import",
       "agent_import_undo": "Fjernede, hvad en import havde bragt",
+      "agent_accept_all": "Ændrede om alt er accepteret i en samtale",
       "backups_make": "Bad om en sikkerhedskopi af egne data",
       "backups_delete": "Slettede en sikkerhedskopi af egne data",
       "backups_restore": "Gik tilbage til en sikkerhedskopi af egne data",
@@ -15242,6 +15245,12 @@
         "about": "Folk kan bede Bragnan om at gennemgå sit svar punkt for punkt i forhold til det, de bad om, og rette det, før de ser det. Bragnan foreslår det selv, når en anmodning har mange betingelser. Hvert tjek bruger modellen igen, højst {$answerCorrections} rettelser.",
         "value_on": "Til: folk vælger det til en anmodning",
         "value_off": "Fra: det kan ikke vælges"
+      },
+      "feature_accept_all": {
+        "name": "Accepter alt",
+        "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+        "value_on": "Til: hver person kan slå det til i en samtale",
+        "value_off": "Fra: assistenten spørger i hver samtale, som valgt i Autonomi"
       }
     },
     "amounts": {
@@ -17356,6 +17365,19 @@
     "quote": "I svaret: “{quote}”",
     "unavailable": "Dette svar kunne ikke tjekkes, før det blev givet.",
     "about": "Dette er, hvad Bragnan forstod af din anmodning. Den skriver et udkast, sammenligner det med hvert punkt og retter det, der ikke passer. Du ser derefter ét svar, som allerede er tjekket. Du valgte dette med “Tjek før du svarer”."
+  },
+  "acceptAll": {
+    "title": "Accepter alt",
+    "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
+    "chip": "Alt accepteret",
+    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+    "remove": "Spørg mig igen",
+    "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
+    "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
+    "still": "Alt er accepteret i denne samtale, men dette er en af de få ting, Bragnan altid spørger dig om.",
+    "conversation": "I hele denne samtale",
+    "usual": "Hver ny samtale starter med det, også i chatapps og via e-mail. Meldingsboksen viser det, og du kan fjerne det for én samtale.",
+    "usualCare": "Bragnan vil sende, ændre og slette ting uden først at spørge dig. Den kan tage fejl, og det, den læser, kan vildlede den."
   },
   "dislike": {
     "label": "Jeg kan ikke lide dette svar",

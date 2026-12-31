@@ -583,6 +583,10 @@ style attributes. A style injection could change how a page looks, but it cannot
   request, the draft and what was done as data, without the secrets in them, and can only say that a point does not hold with words that are in the draft. What it says is shown as words
   alone. It is not one of the protections: the rules on what may be done are the same with and without it, and an action is never made again
   because of it without the usual questions. What stays: a page that misleads the writer and the check alike.
+- **Everything accepted in a conversation** ([ADR-0283](../architecture/adr/0283-accept-everything-in-a-conversation.md)): the person answers yes beforehand, for one
+  conversation. No tool turns it on, a group of a shared space is left out, and the instance can turn it off. Paying, the settings and features of the instance, an entry of the
+  vault, a secret on its way out, a request that met a trap, and the person's own rules and checks still wait. What stays: a page that misleads the assistant without
+  being recognized as a trap can have it send or delete something before the person has looked.
 - **Your own checks** ([ADR-0212](../architecture/adr/0212-own-checks.md)) are programs that people write. They run in the WebAssembly runtime
   of apps without any permission, 32 MB and two seconds, and are forgotten after each run. They can only tighten what the rules decided; one that fails
   has the person decide. No tool writes one, and those of the instance are written by its administrators, who learn that one failed but not in whose
