@@ -17853,6 +17853,14 @@
         "name": "最近的文件",
         "about": "最近添加或更改的文件。"
       },
+      "folder": {
+        "name": "文件和文件夹",
+        "about": "您的文件资源管理器，会在您选择的文件夹中打开。"
+      },
+      "file": {
+        "name": "文件快捷方式",
+        "about": "触手可及的一个文件或一个文件夹：单击即可打开。"
+      },
       "mail": {
         "name": "未读邮件",
         "about": "来自您各个收件箱的邮件，显示谁给您写了信、谈的是什么事。不会将任何邮件标记为已读。"
@@ -17975,7 +17983,18 @@
       "imageChoose": "选择图片",
       "imageNone": "没有匹配的图片。",
       "imageUpload": "上传图片",
-      "someRows": "{total} 行中的 {shown} 行。"
+      "someRows": "{total} 行中的 {shown} 行。",
+      "folder": "文件夹",
+      "folderAbout": "它打开时所在的文件夹。",
+      "folderChoose": "选择文件夹",
+      "folderNone": "没有匹配的文件夹。",
+      "last": "返回上一个文件夹",
+      "lastAbout": "在每台设备上，它都会在您上次离开的位置重新打开。",
+      "what": "打开的内容",
+      "file": "文件",
+      "fileAbout": "已列出最近的文件。搜索可查找其他文件。",
+      "fileChoose": "选择文件",
+      "fileNone": "没有匹配的文件。"
     },
     "agenda": {
       "none": "未连接日历。",
@@ -18223,6 +18242,9 @@
     "terminal": {
       "off": "终端已在“管理”的“功能”中关闭。",
       "notYours": "只有运行此 Bragnan 的人员才能打开终端。"
+    },
+    "file": {
+      "gone": "它已不存在，或未与您共享。"
     },
     "settings": {
       "open": "设置",

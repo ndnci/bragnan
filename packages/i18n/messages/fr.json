@@ -17853,6 +17853,14 @@
         "name": "Fichiers récents",
         "about": "Les fichiers ajoutés ou modifiés en dernier."
       },
+      "folder": {
+        "name": "Fichiers et dossiers",
+        "about": "L’explorateur de vos fichiers, ouvert sur le dossier de votre choix."
+      },
+      "file": {
+        "name": "Raccourci vers un fichier",
+        "about": "Un fichier ou un dossier sous la main : un clic l’ouvre."
+      },
       "mail": {
         "name": "E-mails non lus",
         "about": "Qui vous a écrit et à quel sujet, depuis chacune de vos boîtes de réception. Rien n’est marqué comme lu."
@@ -17975,7 +17983,18 @@
       "imageChoose": "Choisir une image",
       "imageNone": "Aucune image ne correspond.",
       "imageUpload": "Téléverser une image",
-      "someRows": "{shown} lignes sur {total}."
+      "someRows": "{shown} lignes sur {total}.",
+      "folder": "Dossier",
+      "folderAbout": "Celui sur lequel il s’ouvre.",
+      "folderChoose": "Choisir un dossier",
+      "folderNone": "Aucun dossier ne correspond.",
+      "last": "Revenir au dernier dossier",
+      "lastAbout": "Sur chaque appareil, il s’ouvre à nouveau là où vous l’avez laissé.",
+      "what": "Ce qu’il ouvre",
+      "file": "Fichier",
+      "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
+      "fileChoose": "Choisir un fichier",
+      "fileNone": "Aucun fichier ne correspond."
     },
     "agenda": {
       "none": "Aucun calendrier n’est connecté.",
@@ -18223,6 +18242,9 @@
     "terminal": {
       "off": "Le terminal est désactivé dans Administration, Fonctionnalités.",
       "notYours": "Seuls ceux qui gèrent ce Bragnan peuvent ouvrir un terminal."
+    },
+    "file": {
+      "gone": "Il n’y est plus, ou il n’est pas partagé avec vous."
     },
     "settings": {
       "open": "Réglages",

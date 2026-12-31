@@ -17853,6 +17853,14 @@
         "name": "Nylige filer",
         "about": "Filene som ble lagt til eller endret sist."
       },
+      "folder": {
+        "name": "Filer og mapper",
+        "about": "Utforskeren av filene dine, åpnet i mappen du velger."
+      },
+      "file": {
+        "name": "Snarvei til en fil",
+        "about": "Én fil eller én mappe innen rekkevidde: ett klikk åpner den."
+      },
       "mail": {
         "name": "Ulest e-post",
         "about": "Hvem som skrev til deg og om hva, fra hver av innboksene dine. Ingenting merkes som lest."
@@ -17975,7 +17983,18 @@
       "imageChoose": "Velg et bilde",
       "imageNone": "Ingen bilder samsvarer.",
       "imageUpload": "Last opp et bilde",
-      "someRows": "{shown} av {total} rader."
+      "someRows": "{shown} av {total} rader.",
+      "folder": "Mappe",
+      "folderAbout": "Mappen den åpnes i.",
+      "folderChoose": "Velg en mappe",
+      "folderNone": "Ingen mapper samsvarer.",
+      "last": "Gå tilbake til den siste mappen",
+      "lastAbout": "På hver enhet åpnes den igjen der du forlot den.",
+      "what": "Hva den åpner",
+      "file": "Fil",
+      "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
+      "fileChoose": "Velg en fil",
+      "fileNone": "Ingen filer samsvarer."
     },
     "agenda": {
       "none": "Ingen kalender er tilkoblet.",
@@ -18223,6 +18242,9 @@
     "terminal": {
       "off": "Terminalen er slått av i Administrasjon, Funksjoner.",
       "notYours": "Bare dem som driver denne Bragnan, kan åpne en terminal."
+    },
+    "file": {
+      "gone": "Den er ikke lenger der, eller den er ikke delt med deg."
     },
     "settings": {
       "open": "Innstillinger",

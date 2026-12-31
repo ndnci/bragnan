@@ -17853,6 +17853,14 @@
         "name": "Senaste filer",
         "about": "Filerna som lades till eller ändrades senast."
       },
+      "folder": {
+        "name": "Filer och mappar",
+        "about": "Utforskaren för dina filer, öppnad i mappen du väljer."
+      },
+      "file": {
+        "name": "Genväg till en fil",
+        "about": "En fil eller en mapp inom räckhåll: ett klick öppnar den."
+      },
       "mail": {
         "name": "Oläst e-post",
         "about": "Vem som skrev till dig och om vad, från var och en av dina inkorgar. Inget markeras som läst."
@@ -17975,7 +17983,18 @@
       "imageChoose": "Välj en bild",
       "imageNone": "Ingen bild matchar.",
       "imageUpload": "Ladda upp en bild",
-      "someRows": "{shown} av {total} rader."
+      "someRows": "{shown} av {total} rader.",
+      "folder": "Mapp",
+      "folderAbout": "Den som den öppnas i.",
+      "folderChoose": "Välj en mapp",
+      "folderNone": "Ingen mapp matchar.",
+      "last": "Återvänd till den senaste mappen",
+      "lastAbout": "På varje enhet öppnas den igen där du lämnade den.",
+      "what": "Vad den öppnar",
+      "file": "Fil",
+      "fileAbout": "De senaste listas. Sök för att hitta en annan.",
+      "fileChoose": "Välj en fil",
+      "fileNone": "Ingen fil matchar."
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -18223,6 +18242,9 @@
     "terminal": {
       "off": "Terminalen är avstängd i Administration, Funktioner.",
       "notYours": "Endast de som kör den här Bragnan kan öppna en terminal."
+    },
+    "file": {
+      "gone": "Den finns inte längre där, eller så är den inte delad med dig."
     },
     "settings": {
       "open": "Inställningar",

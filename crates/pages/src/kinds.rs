@@ -19,6 +19,9 @@ const MAX_MINUTES: i64 = 1440;
 /// Data that one widget names, and conditions of a table that follow some (ADR-0285).
 const MAX_NAMES: usize = 40;
 const MAX_WHERE: usize = 10;
+/// Those the caller can see.
+const FILE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)";
+const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
 pub struct Kind {
@@ -252,14 +255,29 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
         }
         "image" => {
             let file = id("file_id")?.ok_or_else(|| Error::field("file_id", "required"))?;
-            there(
-                tx,
-                "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)",
-                file,
-                "file_id",
-            )
-            .await?;
+            there(tx, FILE, file, "file_id").await?;
             kept.insert("file_id".into(), json!(file));
+        }
+        // One file or one folder, that a press opens.
+        "file" => {
+            if let Some(file) = id("file_id")? {
+                there(tx, FILE, file, "file_id").await?;
+                kept.insert("file_id".into(), json!(file));
+            } else {
+                let folder = id("folder_id")?.ok_or_else(|| Error::field("file_id", "required"))?;
+                there(tx, FOLDER, folder, "folder_id").await?;
+                kept.insert("folder_id".into(), json!(folder));
+            }
+        }
+        // The explorer, on the folder it opens with: the root of the files without one.
+        "folder" => {
+            if let Some(folder) = id("folder_id")? {
+                there(tx, FOLDER, folder, "folder_id").await?;
+                kept.insert("folder_id".into(), json!(folder));
+            }
+            if given.get("last").and_then(Value::as_bool) == Some(true) {
+                kept.insert("last".into(), json!(true));
+            }
         }
         // The others show what the person has: there is nothing to say.
         _ => {}

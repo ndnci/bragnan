@@ -33,6 +33,7 @@ import {
   type Part,
 } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
+import { FileFields, FolderFields } from "./files";
 import { ColourChoice, localized, TILE_ICONS, useInstalled, useTables } from "./looks";
 import { PutIn } from "./ValueForm";
 
@@ -206,7 +207,8 @@ function Fields({
     (kind === "values" && !config.values?.length) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
-    (kind === "image" && !config.file_id);
+    (kind === "image" && !config.file_id) ||
+    (kind === "file" && !config.file_id && !config.folder_id);
   const sent =
     kind === "links"
       ? {
@@ -302,6 +304,8 @@ function Fields({
       )}
       {kind === "timer" && <MinutesField config={config} onChange={setConfig} />}
       {kind === "image" && <ImageField config={config} onChange={setConfig} />}
+      {kind === "folder" && <FolderFields config={config} onChange={setConfig} />}
+      {kind === "file" && <FileFields config={config} onChange={setConfig} />}
       <Field label={t("title")} value={title} maxLength={120} onChangeText={setTitle} />
       <Note>{t("titleAbout")}</Note>
       {title.trim() !== "" && (
@@ -350,7 +354,8 @@ function TableFields({ config, onChange }: Part) {
   });
   const views = table.data?.views ?? [];
   return (
-    <>
+    <View style={styles.field}>
+      <Label>{t("table")}</Label>
       <Pick
         label={t("table")}
         options={(tables.data ?? []).map((x) => ({
@@ -363,23 +368,26 @@ function TableFields({ config, onChange }: Part) {
       />
       {tables.data?.length === 0 && <Note>{t("noTable")}</Note>}
       {views.length > 0 && (
-        <Pick
-          label={t("view")}
-          options={[
-            { value: "", label: t("viewAll") },
-            ...views.map((v) => ({ value: v.id, label: v.name })),
-          ]}
-          chosen={[config.view_id ?? ""]}
-          onChange={([one]) =>
-            onChange({
-              table_id: id,
-              ...(one && { view_id: one }),
-              ...(config.where && { where: config.where }),
-            })
-          }
-        />
+        <>
+          <Label>{t("view")}</Label>
+          <Pick
+            label={t("view")}
+            options={[
+              { value: "", label: t("viewAll") },
+              ...views.map((v) => ({ value: v.id, label: v.name })),
+            ]}
+            chosen={[config.view_id ?? ""]}
+            onChange={([one]) =>
+              onChange({
+                table_id: id,
+                ...(one && { view_id: one }),
+                ...(config.where && { where: config.where }),
+              })
+            }
+          />
+        </>
       )}
-    </>
+    </View>
   );
 }
 
@@ -393,6 +401,7 @@ function AppField({ config, onChange }: Part) {
   });
   return (
     <View style={styles.field}>
+      <Label>{t("app")}</Label>
       <Pick
         label={t("app")}
         options={withScreen.map((a) => ({
@@ -417,6 +426,7 @@ function ZoneField({ config, onChange }: Part) {
   }, [mine, config.zone]);
   return (
     <View style={styles.field}>
+      <Label>{t("zone")}</Label>
       <Pick
         label={t("zone")}
         options={zones.map((z) => ({ value: z, label: cityOf(z), note: z }))}

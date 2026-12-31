@@ -17853,6 +17853,14 @@
         "name": "Archivos recientes",
         "about": "Los archivos añadidos o modificados más recientemente."
       },
+      "folder": {
+        "name": "Archivos y carpetas",
+        "about": "El explorador de tus archivos, abierto en la carpeta que elijas."
+      },
+      "file": {
+        "name": "Acceso directo a un archivo",
+        "about": "Un archivo o una carpeta a mano: un clic lo abre."
+      },
       "mail": {
         "name": "Correo sin leer",
         "about": "Quién te escribió y sobre qué, de cada una de tus bandejas de entrada. Nada se marca como leído."
@@ -17975,7 +17983,18 @@
       "imageChoose": "Elegir una imagen",
       "imageNone": "Ninguna imagen coincide.",
       "imageUpload": "Subir una imagen",
-      "someRows": "{shown} de {total} filas."
+      "someRows": "{shown} de {total} filas.",
+      "folder": "Carpeta",
+      "folderAbout": "La carpeta en la que se abre.",
+      "folderChoose": "Elegir una carpeta",
+      "folderNone": "Ninguna carpeta coincide.",
+      "last": "Volver a la última carpeta",
+      "lastAbout": "En cada dispositivo, se abre de nuevo donde lo dejaste.",
+      "what": "Qué abre",
+      "file": "Archivo",
+      "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
+      "fileChoose": "Elegir un archivo",
+      "fileNone": "Ningún archivo coincide."
     },
     "agenda": {
       "none": "No hay ningún calendario conectado.",
@@ -18223,6 +18242,9 @@
     "terminal": {
       "off": "La terminal está desactivada en Administración, Funciones.",
       "notYours": "Solo quienes ejecutan este Bragnan pueden abrir una terminal."
+    },
+    "file": {
+      "gone": "Ya no está ahí o no se ha compartido contigo."
     },
     "settings": {
       "open": "Configuración",

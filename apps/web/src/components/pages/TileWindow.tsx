@@ -31,6 +31,7 @@ import { ColourChoice } from "./ColourChoice";
 import { usePageData } from "./data";
 import { ImageField, LinkFields, PlaceField } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
+import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
 import { PutIn } from "./ValueWindow";
 
@@ -198,7 +199,8 @@ function TileForm({
     (kind === "values" && !config.values?.length) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
-    (kind === "image" && !config.file_id);
+    (kind === "image" && !config.file_id) ||
+    (kind === "file" && !config.file_id && !config.folder_id);
   const known = [
     "title",
     "text",
@@ -216,6 +218,7 @@ function TileForm({
     "where",
     "place_value",
     "day_value",
+    "folder_id",
   ].some((f) => errors[f]);
   return (
     <form
@@ -364,6 +367,8 @@ function TileForm({
           onChange={(n) => setConfig(typeof n === "number" ? { minutes: n } : {})}
         />
       )}
+      {kind === "folder" && <FolderFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "file" && <FileFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
       <TextInput
         label={t("title")}
