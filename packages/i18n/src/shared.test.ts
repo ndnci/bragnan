@@ -232,7 +232,10 @@ function shared() {
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
             },
-            usual: only(web.usual, "keep keepHint keepResearchHint keepAcceptHint keepNone keepNoneHint kept"),
+            usual: only(
+              web.usual,
+              "keep keepHint keepResearchHint keepAcceptHint keepNone keepNoneHint kept",
+            ),
             commands: only(web.commands, "label new topic plain budget model attach stop help"),
             privately: web.private.send,
             limits: only(
