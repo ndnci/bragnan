@@ -7,3 +7,5 @@
   PICTURE
 - **What you chose is written above your question**: fast mode, deep research, goal, urgent, the check of the answer, and how much Bragnan thinks. When Bragnan
   chose a deep research by itself, the label says so and gives its reason.
+- **A long action no longer loses a minute each time**: when one did not fit in a reply (a long program to write, for instance), Bragnan gives itself more room
+  for the rest of the request.

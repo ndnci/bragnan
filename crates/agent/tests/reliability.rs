@@ -1984,6 +1984,32 @@ async fn a_conclusion_has_its_views_corrected_as_any_answer() {
 }
 
 #[tokio::test]
+async fn a_request_with_long_actions_does_not_lose_a_reply_at_each_of_them() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => FullCall("get_current_time", "{\"timezone\": \"Eur"),
+            1 | 2 => Call("get_current_time", json!({})),
+            _ => Say("Both are done."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("two long actions", FIVE).await;
+    assert_eq!(w.answer(&r).await, "Both are done.");
+    let room = |n| {
+        let asked: Value = serde_json::from_str(&w.models.request("main", n)).unwrap();
+        asked["max_tokens"].as_u64().unwrap()
+    };
+    assert!(room(1) > room(0));
+    assert_eq!(
+        (room(2), room(3)),
+        (room(1), room(1)),
+        "the longer length is kept"
+    );
+}
+
+#[tokio::test]
 async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
     let room = |w: &World, n| {
         let asked: Value = serde_json::from_str(&w.models.request("main", n)).unwrap();

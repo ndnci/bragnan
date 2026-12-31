@@ -2333,6 +2333,8 @@ struct Thought {
     hidden: Mutex<BTreeSet<String>>,
     /// The person will read in the details which model could not follow.
     told: AtomicBool,
+    /// An action of this request did not fit in the first length: the next ones have the longer one at once.
+    long_actions: AtomicBool,
 }
 
 impl Thought {
@@ -2344,15 +2346,20 @@ impl Thought {
             refused: Mutex::default(),
             hidden: Mutex::default(),
             told: AtomicBool::new(false),
+            long_actions: AtomicBool::new(false),
         }
     }
 
     /// The longest reply asked for at first, and once one was cut before it said anything.
     fn room(&self) -> (u32, u32) {
-        match self.asked {
+        let (first, more) = match self.asked {
             Some(Thinking::Deep) => (MORE_OUTPUT_TOKENS, DEEP_OUTPUT_TOKENS),
             _ => (MAX_OUTPUT_TOKENS, MORE_OUTPUT_TOKENS),
+        };
+        if self.long_actions.load(Ordering::Relaxed) {
+            return (more, more);
         }
+        (first, more)
     }
 
     fn hide(&self, model: &str) {
@@ -4308,6 +4315,9 @@ impl AgentLoop<'_> {
                     continue;
                 }
                 if !said && room < more_room {
+                    if calls.last().is_some_and(is_broken) {
+                        self.thought.long_actions.store(true, Ordering::Relaxed);
+                    }
                     room = more_room;
                     kept = Some(ModelTurn {
                         text: format!("{before}{text}"),
