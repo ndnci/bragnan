@@ -688,3 +688,71 @@ async fn imap_signs_in_with_xoauth2() {
     assert_eq!(seen.len(), 2);
     assert_eq!(seen[0], expected);
 }
+
+/// A server without MOVE: the emails are copied, then these very ones leave the folder. One that cannot name which
+/// ones leave is refused before anything changes.
+#[tokio::test]
+async fn emails_move_without_the_move_command() {
+    use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
+    for (can, wanted) in [
+        (
+            "MOVE UIDPLUS",
+            vec!["SELECT \"INBOX\"", "UID MOVE 3,5 \"Archive\""],
+        ),
+        (
+            "UIDPLUS",
+            vec![
+                "SELECT \"INBOX\"",
+                "UID COPY 3,5 \"Archive\"",
+                "UID STORE 3,5 +FLAGS.SILENT (\\Deleted)",
+                "UID EXPUNGE 3,5",
+            ],
+        ),
+        ("IDLE", vec![]),
+    ] {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let server = tokio::spawn(async move {
+            let (stream, _) = listener.accept().await.unwrap();
+            let (r, mut w) = stream.into_split();
+            let mut lines = BufReader::new(r).lines();
+            w.write_all(b"* OK ready\r\n").await.unwrap();
+            let mut heard = Vec::new();
+            while let Ok(Some(line)) = lines.next_line().await {
+                let (tag, command) = line.split_once(' ').unwrap();
+                let news = match command.split(' ').next().unwrap() {
+                    "CAPABILITY" => format!("* CAPABILITY IMAP4rev1 {can}\r\n"),
+                    "LOGIN" | "LOGOUT" => String::new(),
+                    _ => {
+                        heard.push(command.to_owned());
+                        String::new()
+                    }
+                };
+                w.write_all(format!("{news}{tag} OK done\r\n").as_bytes())
+                    .await
+                    .unwrap();
+                if command == "LOGOUT" {
+                    break;
+                }
+            }
+            heard
+        });
+        let at = Server {
+            host: "127.0.0.1".into(),
+            port,
+            security: Security::None,
+        };
+        let settings = Settings {
+            private_hosts: vec![format!("127.0.0.1:{port}")],
+            ..Default::default()
+        };
+        let mut s = Session::open(&at, &creds("ada", "pw"), &settings).await.unwrap();
+        let moved = s.put("INBOX", &[3, 5], "Archive").await;
+        s.logout().await;
+        assert_eq!(moved.is_ok(), !wanted.is_empty(), "{can}");
+        if let Err(e) = moved {
+            assert_eq!(e.fields[0].code, "cannot_move");
+        }
+        assert_eq!(server.await.unwrap(), wanted, "{can}");
+    }
+}

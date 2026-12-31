@@ -113,6 +113,7 @@ export const SCENE_OF_TOOL = {
   mail_read: "mail",
   mail_draft: "write",
   mail_send: "send",
+  mail_tidy: "mail",
   call_by_phone: "send",
   join_call: "send",
   leave_call: "send",
