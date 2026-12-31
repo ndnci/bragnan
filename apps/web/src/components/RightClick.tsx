@@ -3,7 +3,6 @@
 import { Menu } from "@mantine/core";
 import {
   IconArrowLeft,
-  IconCheck,
   IconExternalLink,
   IconEye,
   IconLink,
@@ -25,6 +24,7 @@ import { browsersOwn, inGroups, placeAt, thingAt, type Act, type Thing } from "@
 import { pathOf } from "@/lib/routes";
 import { useUi } from "@/lib/store";
 import { THEMES, useTheme } from "./Header";
+import { MenuChoice } from "./MenuChoice";
 import { useNotify } from "./panels/ui";
 import { openSearch } from "./Search";
 
@@ -243,6 +243,26 @@ function OneAct({ act }: { act: Act }) {
       </Menu.Sub>
     );
   const under = act.off ?? act.hint;
+  const said = (
+    <>
+      {act.label}
+      {under && <small className="block whitespace-normal text-[11px] text-muted">{under}</small>}
+    </>
+  );
+  // Once this menu is away: what the button opens takes the focus.
+  const run = () => act.run && window.setTimeout(act.run);
+  if (act.on !== undefined)
+    return (
+      <MenuChoice
+        on={act.on}
+        disabled={act.off !== undefined}
+        data-reason-shown
+        leftSection={<Drawn act={act} />}
+        onClick={run}
+      >
+        {said}
+      </MenuChoice>
+    );
   return (
     <Menu.Item
       color={act.danger ? "red" : undefined}
@@ -250,19 +270,11 @@ function OneAct({ act }: { act: Act }) {
       data-reason-shown
       leftSection={<Drawn act={act} />}
       rightSection={
-        act.on ? (
-          <IconCheck size={14} aria-hidden="true" />
-        ) : act.keys ? (
-          <kbd className="ps-3 font-sans text-[11px] text-muted">{act.keys}</kbd>
-        ) : undefined
+        act.keys ? <kbd className="ps-3 font-sans text-[11px] text-muted">{act.keys}</kbd> : undefined
       }
-      aria-checked={act.on}
-      role={act.on === undefined ? undefined : "menuitemcheckbox"}
-      // Once this menu is away: what the button opens takes the focus.
-      onClick={() => act.run && window.setTimeout(act.run)}
+      onClick={run}
     >
-      {act.label}
-      {under && <small className="block whitespace-normal text-[11px] text-muted">{under}</small>}
+      {said}
     </Menu.Item>
   );
 }
@@ -345,16 +357,15 @@ function OfScreen() {
         </Menu.Sub.Target>
         <Menu.Sub.Dropdown data-right-click>
           {THEMES.map(({ value, icon: Sign }) => (
-            <Menu.Item
+            <MenuChoice
               key={value}
-              role="menuitemradio"
-              aria-checked={theme === value}
+              one
+              on={theme === value}
               leftSection={<Sign size={16} stroke={1.7} aria-hidden="true" />}
-              rightSection={theme === value ? <IconCheck size={14} aria-hidden="true" /> : undefined}
               onClick={() => setTheme(value)}
             >
               {ts(`themes.${value}`)}
-            </Menu.Item>
+            </MenuChoice>
           ))}
         </Menu.Sub.Dropdown>
       </Menu.Sub>

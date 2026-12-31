@@ -6,7 +6,6 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconArrowUp,
-  IconCheck,
   IconClipboard,
   IconCopy,
   IconCopyPlus,
@@ -53,6 +52,7 @@ import type { Act } from "@/lib/rightClick";
 import { useThing } from "@/lib/thing";
 import { Explained } from "../Explain";
 import { FormModal } from "../FormModal";
+import { MenuChoice } from "../MenuChoice";
 import { formatBytes } from "../panels/files/format";
 import { Empty, ListSkeleton, useNotify } from "../panels/ui";
 import { NewFile, NewFolder } from "./forms";
@@ -908,7 +908,6 @@ function New({ acts }: { acts: Act[] }) {
 function Looks() {
   const te = useTranslations("files.explorer");
   const look = useLook();
-  const tick = (on: boolean) => (on ? <IconCheck size={14} aria-hidden="true" /> : null);
   const Now = VIEW_ICONS[look.view];
   return (
     <Menu position="bottom-end" withinPortal closeOnItemClick={false} width={230}>
@@ -925,48 +924,31 @@ function Looks() {
       </Menu.Target>
       <Menu.Dropdown>
         {(["icons", "list", "details"] as const).map((view) => (
-          <Menu.Item
+          <MenuChoice
             key={view}
-            role="menuitemradio"
-            aria-checked={look.view === view}
+            one
+            on={look.view === view}
             leftSection={iconOf(VIEW_ICONS[view])}
-            rightSection={tick(look.view === view)}
             onClick={() => changeLook({ view })}
           >
             {te(`looks.${view}`)}
-          </Menu.Item>
+          </MenuChoice>
         ))}
         <Menu.Divider />
         <Menu.Label>{te("sortBy")}</Menu.Label>
         {SORTS.map((sort) => (
-          <Menu.Item
-            key={sort}
-            role="menuitemradio"
-            aria-checked={look.sort === sort}
-            rightSection={tick(look.sort === sort)}
-            onClick={() => changeLook({ sort })}
-          >
+          <MenuChoice key={sort} one on={look.sort === sort} onClick={() => changeLook({ sort })}>
             {te(`sorts.${sort}`)}
-          </Menu.Item>
+          </MenuChoice>
         ))}
-        <Menu.Item
-          role="menuitemcheckbox"
-          aria-checked={look.down}
-          rightSection={tick(look.down)}
-          onClick={() => changeLook({ down: !look.down })}
-        >
+        <MenuChoice on={look.down} onClick={() => changeLook({ down: !look.down })}>
           {te("backwards")}
-        </Menu.Item>
+        </MenuChoice>
         <Menu.Divider />
-        <Menu.Item
-          role="menuitemcheckbox"
-          aria-checked={look.hidden}
-          rightSection={tick(look.hidden)}
-          onClick={() => changeLook({ hidden: !look.hidden })}
-        >
+        <MenuChoice on={look.hidden} onClick={() => changeLook({ hidden: !look.hidden })}>
           {te("hiddenFiles")}
           <small className="block text-[11px] whitespace-normal text-muted">{te("hiddenFilesAbout")}</small>
-        </Menu.Item>
+        </MenuChoice>
       </Menu.Dropdown>
     </Menu>
   );

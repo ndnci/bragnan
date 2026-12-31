@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, Checkbox, Menu, Pagination, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Menu, Pagination, TextInput, Tooltip } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { useDebouncedValue } from "@mantine/hooks";
 import {
@@ -58,6 +58,7 @@ import {
 } from "@/lib/tables";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { MenuChoice } from "../../MenuChoice";
 import { Select } from "../../Select";
 import { Empty, ListSkeleton, useNotify } from "../ui";
 import { CalendarView } from "./CalendarView";
@@ -528,28 +529,21 @@ function Columns({ table, viewing }: { table: TableDetail; viewing: Viewing }) {
           const on = !hidden.includes(f.key);
           const last = on && gone === table.fields.length - 1;
           return (
-            <Menu.Item
+            <MenuChoice
               key={f.id}
-              role="menuitemcheckbox"
-              aria-checked={on}
+              box
+              on={on}
               disabled={last}
-              data-reason-shown // In its description.
+              data-reason-shown // Under its name.
               onClick={() =>
                 viewing.change({ hidden: on ? [...hidden, f.key] : hidden.filter((k) => k !== f.key) })
               }
             >
-              <Checkbox
-                size="xs"
-                checked={on}
-                readOnly
-                tabIndex={-1}
-                disabled={last}
-                data-reason-shown
-                label={f.name}
-                description={last ? t("lastColumn") : undefined}
-                styles={{ root: { pointerEvents: "none" } }}
-              />
-            </Menu.Item>
+              {f.name}
+              {last && (
+                <small className="block text-[11px] whitespace-normal text-muted">{t("lastColumn")}</small>
+              )}
+            </MenuChoice>
           );
         })}
       </Menu.Dropdown>
