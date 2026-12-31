@@ -16,6 +16,11 @@
     "copied": "Kopyalandı",
     "save": "Kaydet",
     "saved": "Kaydedildi",
+    "kept": {
+      "title": "Bu az önce başka bir yerde değişti",
+      "about": "Başka biri, asistanınız veya başka bir cihaz bunu değiştirdi. Buraya yazdığınız henüz kaydedilmedi ve hâlâ burada: saklamak için kaydedin.",
+      "take": "Yeni sürümü gösterin"
+    },
     "back": "Geri",
     "continue": "Devam",
     "finish": "Bitir",
@@ -17211,6 +17216,9 @@
     "sentOff": "Kapatılması istendi: {name}. Yanıt size bildirilecek."
   },
   "tips": {
+    "kept": {
+      "take": "Başka bir yerde kaydedilenleri gösterir. Burada kaydetmediğiniz şeyler kaybolur."
+    },
     "habit": {
       "allow": "Artık Bragnan bunu size sormadan yapar. Bunu İzinler bölümünden geri alabilirsiniz.",
       "ask": "Hiçbir şey değişmez: Bragnan bugün olduğu gibi her seferinde size sorar.",

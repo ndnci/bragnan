@@ -16,6 +16,11 @@
     "copied": "Copiato",
     "save": "Salva",
     "saved": "Salvato",
+    "kept": {
+      "title": "Questo è appena cambiato altrove",
+      "about": "Qualcun altro, il tuo assistente o un altro dispositivo l'ha modificato. Ciò che hai scritto qui non è ancora salvato ed è ancora qui: salvalo per conservarlo.",
+      "take": "Mostra la nuova versione"
+    },
     "back": "Indietro",
     "continue": "Continua",
     "finish": "Fine",
@@ -17211,6 +17216,9 @@
     "sentOff": "Richiesta di disattivazione: {name}. Riceverai la risposta."
   },
   "tips": {
+    "kept": {
+      "take": "Mostra ciò che è stato salvato altrove. Ciò che non hai salvato qui è perso."
+    },
     "habit": {
       "allow": "Da ora in poi, Bragnan lo fa senza chiedertelo. Puoi cambiare idea in Autorizzazioni.",
       "ask": "Nulla cambia: Bragnan te lo chiede ogni volta, come oggi.",
