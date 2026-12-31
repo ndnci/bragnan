@@ -141,7 +141,16 @@
     "ask": "Kysy",
     "question": "Tulevatko räystäskourut katon mukana? Ja kuka vie vanhat tiilet pois?",
     "glance": "Yhdellä silmäyksellä",
-    "trains": "Junat Lissaboniin"
+    "trains": "Junat Lissaboniin",
+    "party": "Puutarhajuhla",
+    "guests": "Vieraat",
+    "perGuest": "Hinta per vieras",
+    "partyTotal": "Yhteensä",
+    "partyDay": "Juhlapäivä",
+    "town": "Kaupunki",
+    "theParty": "Juhla",
+    "order": "Tilattavaa",
+    "toOrder": "- Tuolit **{guests}** vieraalle\n- Leipää, salaatteja ja juomia: enintään {total}\n- Kysy naapureilta ennen {party_day}"
   },
   "life": {
     "gardenVisit": "Puutarhasuunnitelma Leon kanssa",

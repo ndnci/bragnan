@@ -13,6 +13,8 @@ interface Answer {
   /** What the sliders and fields of this answer are at, by the name formulas call them. */
   scope: Scope;
   set: (name: string, value: number) => void;
+  /** Those that come from the page around (ADR-0285): a control never puts its first value in the place of theirs. */
+  given: Scope;
   /** Sends the next message of this conversation; absent where an answer is only read. */
   ask?: Ask;
   asking: boolean;
@@ -25,9 +27,12 @@ interface Answer {
   over?: boolean;
 }
 
+const NOTHING: Scope = {};
+
 const AnswerContext = createContext<Answer>({
   scope: {},
   set: () => undefined,
+  given: {},
   asking: false,
   id: "",
   written: false,
@@ -47,6 +52,8 @@ export function AnswerValues({
   asking,
   written,
   over = false,
+  given = NOTHING,
+  onGiven,
   children,
 }: {
   id: string;
@@ -54,16 +61,23 @@ export function AnswerValues({
   asking: boolean;
   written: boolean;
   over?: boolean;
+  /** Data of the page that its formulas follow, and what a control of the same name changes there. */
+  given?: Scope;
+  onGiven?: (name: string, value: number) => void;
   children: ReactNode;
 }) {
-  const [scope, setScope] = useState<Scope>({});
+  const [own, setOwn] = useState<Scope>({});
+  const scope = useMemo(() => ({ ...own, ...given }), [own, given]);
   const set = useCallback(
-    (name: string, value: number) => setScope((s) => (s[name] === value ? s : { ...s, [name]: value })),
-    [],
+    (name: string, value: number) =>
+      name in given
+        ? onGiven?.(name, value)
+        : setOwn((s) => (s[name] === value ? s : { ...s, [name]: value })),
+    [given, onGiven],
   );
   const answer = useMemo(
-    () => ({ scope, set, ask, asking, id, written, over }),
-    [scope, set, ask, asking, id, written, over],
+    () => ({ scope, set, given, ask, asking, id, written, over }),
+    [scope, set, given, ask, asking, id, written, over],
   );
   return <AnswerContext.Provider value={answer}>{children}</AnswerContext.Provider>;
 }

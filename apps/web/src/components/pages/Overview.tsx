@@ -4,9 +4,9 @@ import { ActionIcon, Button, Menu, Pagination, TextInput, Tooltip, UnstyledButto
 import {
   IconDots,
   IconHome,
-  IconPencil,
   IconPlus,
   IconSearch,
+  IconSettings,
   IconShare2,
   IconTrash,
   IconUserMinus,
@@ -24,10 +24,12 @@ import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { Alert } from "../Alert";
 import { ListSkeleton, useNotify } from "../panels/ui";
+import { PageData } from "./data";
 import { PageMark, useTone } from "./meta";
 import { behindUrl } from "./Behind";
 import { Miniature } from "./Miniature";
 import { PageForm } from "./PageForm";
+import { PageSettings } from "./PageSettings";
 import { PageBadges, SharePage } from "./SharePage";
 
 /** Cards on one page of the list. */
@@ -43,7 +45,7 @@ export function Overview() {
   const pages = usePages();
   const [search, setSearch] = useState("");
   const [at, setAt] = useState(1);
-  const [form, setForm] = useState<{ page?: Page; start?: Start } | null>(null);
+  const [form, setForm] = useState<{ start?: Start } | null>(null);
   const all = pages.data ?? [];
   const found = pagesWith(all, search, fold);
   const last = Math.max(1, Math.ceil(found.length / PER_PAGE));
@@ -96,7 +98,7 @@ export function Overview() {
       ) : (
         <ul className="page-cards" aria-label={t("title")}>
           {found.slice((shown - 1) * PER_PAGE, shown * PER_PAGE).map((p) => (
-            <PageCard key={p.id} page={p} onEdit={() => setForm({ page: p })} />
+            <PageCard key={p.id} page={p} />
           ))}
         </ul>
       )}
@@ -110,7 +112,7 @@ export function Overview() {
           getControlProps={(control) => ({ "aria-label": t(`list.${control}`) })}
         />
       )}
-      {form && <PageForm page={form.page} start={form.start} onClose={() => setForm(null)} />}
+      {form && <PageForm start={form.start} onClose={() => setForm(null)} />}
     </div>
   );
 }
@@ -140,7 +142,7 @@ function Starts({ onStart }: { onStart: (start: Start) => void }) {
   );
 }
 
-function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
+function PageCard({ page }: { page: Page }) {
   const t = useTranslations("pages");
   const ago = useRelativeTime();
   const go = useUi((s) => s.go);
@@ -152,6 +154,7 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
   const [first, setFirst] = useFirstPage();
   const opens = first === page.id;
   const [sharing, setSharing] = useState(false);
+  const [settings, setSettings] = useState(false);
   const own = isOwn(page);
   const src = behindUrl(page, true);
   return (
@@ -202,8 +205,11 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
         </Tooltip>
         <Menu.Dropdown>
           {mayChange(page) && (
-            <Menu.Item leftSection={<IconPencil size={16} aria-hidden="true" />} onClick={onEdit}>
-              {t("form.edit")}
+            <Menu.Item
+              leftSection={<IconSettings size={16} aria-hidden="true" />}
+              onClick={() => setSettings(true)}
+            >
+              {t("settings.open")}
             </Menu.Item>
           )}
           <Menu.Item
@@ -251,6 +257,11 @@ function PageCard({ page, onEdit }: { page: Page; onEdit: () => void }) {
         </Menu.Dropdown>
       </Menu>
       {sharing && <SharePage page={page} onClose={() => setSharing(false)} />}
+      {settings && (
+        <PageData page={page}>
+          <PageSettings page={page} onClose={() => setSettings(false)} />
+        </PageData>
+      )}
     </li>
   );
 }

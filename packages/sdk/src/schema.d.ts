@@ -4939,6 +4939,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/arrange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Moves, copies, trashes, restores or deletes several files and folders at once (at most 500). */
+        post: operations["arrangeFiles"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/comments/{id}": {
         parameters: {
             query?: never;
@@ -5574,6 +5591,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updateFolder"];
+        trace?: never;
+    };
+    "/api/v1/folders/{id}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setFolderFavorite"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/folders/{id}/restore": {
@@ -11692,6 +11725,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/values": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPageValues"];
+        put?: never;
+        post: operations["createPageValue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/values/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deletePageValue"];
+        options?: never;
+        head?: never;
+        /** Changes what it is worth, or what it is: that is for its owner alone. */
+        patch: operations["updatePageValue"];
+        trace?: never;
+    };
     "/api/v1/vault/card-limits": {
         parameters: {
             query?: never;
@@ -14342,6 +14408,38 @@ export interface components {
             apps: components["schemas"]["App"][];
             /** @description Blocked apps, versions and publishers (administrators only). */
             blocks: components["schemas"]["AppBlock"][];
+        };
+        /** @enum {string} */
+        ArrangeAction: "move" | "copy" | "trash" | "restore" | "delete";
+        ArrangeFiles: {
+            action: components["schemas"]["ArrangeAction"];
+            files?: string[];
+            /**
+             * Format: uuid
+             * @description Where they go; without one, the root of the space.
+             */
+            folder_id?: string | null;
+            folders?: string[];
+            when_taken?: components["schemas"]["WhenTaken"] | null;
+            /**
+             * Format: uuid
+             * @description The space, for its root; the caller's own without one.
+             */
+            workspace_id?: string | null;
+        };
+        ArrangedFiles: {
+            /**
+             * Format: int32
+             * @description What was asked for and is done, counted as it was chosen: a folder is one.
+             */
+            done: number;
+            /** @description Files that could not be copied, by name. */
+            failed: string[];
+            /** @description Those that are there now: what moved, or the copies. */
+            files: string[];
+            folders: string[];
+            /** @description Nothing was done: these names are taken, and nobody said what to do then. */
+            taken: components["schemas"]["TakenName"][];
         };
         AskAboutAutomation: {
             /**
@@ -17540,15 +17638,24 @@ export interface components {
             question: string;
         };
         Folder: {
+            can_edit: boolean;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
             deleted_at?: string | null;
+            favorite: boolean;
             /** Format: uuid */
             id: string;
+            /**
+             * Format: int64
+             * @description Files and folders in it, not counting what is inside those.
+             */
+            items: number;
             name: string;
             /** Format: uuid */
             parent_id?: string | null;
+            /** Format: date-time */
+            updated_at: string;
             /** Format: uuid */
             workspace_id: string;
         };
@@ -21413,6 +21520,91 @@ export interface components {
             /** @description An empty one takes it off. */
             title?: string | null;
         };
+        PageValue: {
+            /** @description What the caller may do with it: `own`, `change` what it is worth, or only `see` it. */
+            access: string;
+            /** @description On every page of its owner; otherwise on `pages` only. */
+            everywhere: boolean;
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["PageValueKind"];
+            label: string;
+            /** @description What texts and formulas call it. It never changes. */
+            name: string;
+            pages: string[];
+            problem?: components["schemas"]["PageValueProblem"] | null;
+            shape: components["schemas"]["PageValueShape"];
+            source?: components["schemas"]["PageValueSource"] | null;
+            /** Format: date-time */
+            updated_at: string;
+            /** @description The pages with a widget that uses it. */
+            used_on: string[];
+            /** @description What it is worth now; nothing when nothing was said, or when it cannot be worked out. */
+            value?: unknown;
+        };
+        /** @enum {string} */
+        PageValueKind: "number" | "text" | "date" | "choice" | "switch" | "place" | "places";
+        /**
+         * @description Why a value is worth nothing now.
+         * @enum {string}
+         */
+        PageValueProblem: "formula" | "missing" | "table";
+        /** @description What is left out stays as it is. */
+        PageValueRequest: {
+            everywhere?: boolean | null;
+            kind?: components["schemas"]["PageValueKind"] | null;
+            label?: string | null;
+            /** @description Where it is, when it is not everywhere: pages of the caller. */
+            pages?: string[] | null;
+            shape?: components["schemas"]["PageValueShape"] | null;
+            source?: components["schemas"]["PageValueSource"] | null;
+            /** @description `null` empties it. */
+            value?: unknown;
+        };
+        /** @description How a value is written and chosen. */
+        PageValueShape: {
+            /** @default [] */
+            choices: string[];
+            /**
+             * Format: double
+             * @default null
+             */
+            max: number | null;
+            /**
+             * Format: double
+             * @default null
+             */
+            min: number | null;
+            /**
+             * Format: double
+             * @default null
+             */
+            step: number | null;
+            /**
+             * @description Of a number: `€`, `km`, `people`.
+             * @default null
+             */
+            unit: string | null;
+        };
+        /** @description Where a value that nobody types comes from. */
+        PageValueSource: {
+            formula: string;
+            /** @enum {string} */
+            from: "formula";
+        } | {
+            /** @description The key or the name of a column; without it, the rows are counted. */
+            field?: string | null;
+            /** @enum {string} */
+            from: "table";
+            measure?: components["schemas"]["TableMeasure"] | null;
+            /** Format: uuid */
+            table_id: string;
+            /**
+             * Format: uuid
+             * @description One of its views: only the rows it shows.
+             */
+            view_id?: string | null;
+        };
         PairedDevice: {
             /** Format: date-time */
             expires_at: string;
@@ -21791,6 +21983,8 @@ export interface components {
             memory_tidy: string;
             /** @description How often it is tidied: `day`, `week` or `month`. */
             memory_tidy_every: string;
+            /** @description A right-click opens the menu of Bragnan in a browser, not that of the browser. */
+            right_click: boolean;
             /**
              * @description Where a weighty action that nobody is asked about is looked at once more (ADR-0195): `free` (where the
              *     assistant acts without asking), `always` or `never`.
@@ -22262,6 +22456,10 @@ export interface components {
             name: string;
             picture?: components["schemas"]["PagePicture"] | null;
             tiles: components["schemas"]["PublicPageTile"][];
+            /** @description What the texts and the formulas of these widgets name (ADR-0285), by name. Visitors do not change them. */
+            values?: {
+                [key: string]: components["schemas"]["PublicPageValue"];
+            };
         };
         /** @description A widget as visitors see it. */
         PublicPageTile: {
@@ -22283,6 +22481,12 @@ export interface components {
             x: number;
             /** Format: int32 */
             y: number;
+        };
+        PublicPageValue: {
+            kind: components["schemas"]["PageValueKind"];
+            label: string;
+            shape: components["schemas"]["PageValueShape"];
+            value?: Record<string, never> | null;
         };
         /** @description One version of the signed list, and what it is here. */
         PublishedVersion: {
@@ -24888,6 +25092,8 @@ export interface components {
         };
         /** @description Which rows. */
         TableFilter: {
+            /** @description Besides everything above, all of these: what a widget of a page is filtered by (ADR-0285). */
+            also?: components["schemas"]["TableCondition"][];
             /** @description One condition is enough, instead of all of them. */
             any?: boolean;
             conditions?: components["schemas"]["TableCondition"][];
@@ -25191,6 +25397,11 @@ export interface components {
             name?: string | null;
             /** Format: double */
             position?: number | null;
+        };
+        /** @description A name that is already where something goes. */
+        TakenName: {
+            folder: boolean;
+            name: string;
         };
         /** @description With which service, and which of its models and voices; what is empty is the usual one. */
         TalkChoice: {
@@ -26034,6 +26245,7 @@ export interface components {
             memory_reread?: string | null;
             memory_tidy?: string | null;
             memory_tidy_every?: string | null;
+            right_click?: boolean | null;
             second_opinion?: string | null;
             sort_files?: boolean | null;
             /** @description `layout`, `on` or `off`. */
@@ -26783,6 +26995,11 @@ export interface components {
             /** @description What the service would send; an example when it is left out. */
             body?: string | null;
         };
+        /**
+         * @description What to do with a name that is already there.
+         * @enum {string}
+         */
+        WhenTaken: "keep_both" | "replace" | "skip";
         /**
          * @description Where something the server works on comes from: what stops it depends on that.
          * @enum {string}
@@ -39744,10 +39961,10 @@ export interface operations {
                 tag?: string | null;
                 /** @description Only the caller's favorites, across the workspace. */
                 favorites?: boolean;
+                /** @description The files changed last, across the workspace, the latest first. */
+                recent?: boolean;
                 /** @description The trash instead of live files. */
                 trash?: boolean;
-                /** @description The last ones added or changed, across the workspace, newest first. */
-                recent?: boolean;
             };
             header?: never;
             path?: never;
@@ -39764,6 +39981,37 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    arrangeFiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArrangeFiles"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArrangedFiles"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -41303,6 +41551,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setFolderFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FavoriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folder"];
                 };
             };
         };
@@ -56989,6 +57262,177 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPageValues: {
+        parameters: {
+            query?: {
+                /** @description Only what this page can use; of somebody else's, only what it uses. */
+                page?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description With what each is worth now */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createPageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageValueRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deletePageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Another one is worked out from it */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updatePageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageValueRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

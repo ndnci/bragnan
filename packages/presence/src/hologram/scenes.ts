@@ -96,6 +96,7 @@ export const SCENE_OF_TOOL = {
 
   list_pages: "pages",
   change_page: "pages",
+  change_page_data: "pages",
   list_tables: "table",
   find_rows: "table",
   save_rows: "table",
@@ -125,6 +126,7 @@ export const SCENE_OF_TOOL = {
   addresses_send: "send",
 
   find_files: "find",
+  look_in_folder: "find",
   find_things: "find",
   delete_things: "generic",
   read_file: "read",
@@ -132,6 +134,7 @@ export const SCENE_OF_TOOL = {
   read_comments: "read",
   comment_file: "write",
   write_file: "write",
+  arrange_files: "find",
   write_office_file: "write",
   drive_list: "find",
   drive_search: "find",

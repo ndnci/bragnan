@@ -70,7 +70,7 @@ export const TOOL_GROUPS = {
     "copy_data",
     "list_data_copies",
   ],
-  pages: ["list_pages", "change_page"],
+  pages: ["list_pages", "change_page", "change_page_data"],
   calendar: [
     "calendar_list_events",
     "calendar_find_free_time",
@@ -97,11 +97,13 @@ export const TOOL_GROUPS = {
   ],
   files: [
     "find_files",
+    "look_in_folder",
     "read_file",
     "linked_files",
     "read_comments",
     "comment_file",
     "write_file",
+    "arrange_files",
     "write_office_file",
     "drive_list",
     "drive_search",

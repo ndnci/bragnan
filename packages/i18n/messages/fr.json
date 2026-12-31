@@ -54,6 +54,25 @@
       "previousYears": "Années antérieures"
     }
   },
+  "rightClick": {
+    "open": "Ouvrir",
+    "close": "Fermer",
+    "more": "Plus",
+    "newTab": "Ouvrir dans un nouvel onglet",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié.",
+    "linkNotCopied": "Votre navigateur n’a pas permis la copie. Voici le lien : {link}",
+    "back": "Retour",
+    "reload": "Actualiser",
+    "copyScreen": "Copier le lien de cet écran",
+    "search": "Rechercher",
+    "settings": "Réglages d’apparence",
+    "duplicate": "Dupliquer",
+    "copyName": "{name} (copie)",
+    "duplicated": "Dupliqué.",
+    "notBrief": "Chaque personne a un seul résumé matinal.",
+    "notScript": "Son programme a été approuvé pour cette automatisation. Demandez-en une autre du même genre à Bragnan."
+  },
   "presence": {
     "greeting": "À quoi pensez-vous ?",
     "greetingNamed": "À quoi pensez-vous, {name} ?",
@@ -1311,6 +1330,10 @@
       "label": "Hologramme au-dessus de la sphère",
       "help": "Pendant que Bragnan travaille, la sphère projette ce qu’il fait : chercher, écrire, envoyer… C’est votre appareil qui le dessine, pas le serveur."
     },
+    "rightClick": {
+      "label": "Le clic droit ouvre le menu de Bragnan",
+      "help": "Sur un fichier, une tâche, une demande ou un endroit vide, il montre ce que vous pouvez y faire. Sur un texte que vous écrivez ou avez sélectionné, et avec la touche Maj enfoncée, le menu de votre navigateur s’ouvre comme d’habitude."
+    },
     "accent": {
       "label": "Couleur",
       "about": "Les boutons, les liens et la sphère, dans les navigateurs, sur votre téléphone et sur votre ordinateur. Ce qui est fait, ce qui demande de l’attention ou ce qui a échoué garde ses propres couleurs.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Valeur hors limites.",
       "range": "Valeur hors limites.",
       "too_many": "Trop d’éléments.",
+      "too_many_files": "C’est trop en une fois : {$filesAtOnce} fichiers et dossiers au maximum.",
       "too_large": "Trop grand.",
       "length": "Longueur incorrecte.",
       "contains_secret": "Ressemble à un secret : rangez-le plutôt dans le coffre.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "Cette page est partagée avec tout un espace : elle reste sur la liste de tous ses membres.",
       "with_password": "Une page protégée par un mot de passe ne peut pas être référencée par les moteurs de recherche.",
       "domain_taken": "Une autre page se trouve déjà à ce domaine.",
-      "for_pages": "Ce domaine est réservé à une page : arrêtez d’abord cette réservation."
+      "for_pages": "Ce domaine est réservé à une page : arrêtez d’abord cette réservation.",
+      "in_trash": "Cet élément est dans la corbeille. Restaurez-le d’abord.",
+      "not_in_trash": "Seul ce qui se trouve dans la corbeille peut être supprimé définitivement. Déplacez-le d’abord dans la corbeille.",
+      "value_circle": "Cette formule a besoin d’elle-même, directement ou par d’autres données.",
+      "value_unknown": "Cette formule nomme des données qui n’existent pas.",
+      "value_computed": "Ceci est calculé : il ne peut pas être saisi.",
+      "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Afficher",
       "all": "Tous les fichiers",
+      "recent": "Récents",
       "favorites": "Favoris",
       "trash": "Corbeille",
       "sorting": "Rangement",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Échec de l’import",
     "dismiss": "Masquer",
     "progress": "Import de {name}",
-    "dropHint": "Déposez des fichiers ici pour les importer dans ce dossier.",
     "editor": {
       "edit": "Modifier",
       "newFile": "Nouveau fichier texte",
@@ -5791,8 +5821,6 @@
     "restore": "Restaurer",
     "restoreNamed": "Restaurer {name}",
     "deleteForever": "Supprimer définitivement",
-    "deleteForeverNamed": "Supprimer définitivement {name}",
-    "deleteForeverConfirm": "Supprimer définitivement « {name} » et toutes ses versions ? Cette action est irréversible.",
     "favorite": "Ajouter aux favoris",
     "unfavorite": "Retirer des favoris",
     "favoriteNamed": "Ajouter {name} aux favoris",
@@ -6033,6 +6061,90 @@
       "edit": "Modifier ce commentaire",
       "saveEdit": "Enregistrer",
       "delete": "Supprimer ce commentaire"
+    },
+    "explorer": {
+      "side": "Emplacements et dossiers",
+      "showSide": "Afficher les emplacements et dossiers",
+      "hideSide": "Masquer les emplacements et dossiers",
+      "places": "Emplacements",
+      "folders": "Dossiers",
+      "drives": "Stockages en ligne",
+      "unfold": "Afficher le contenu de {name}",
+      "fold": "Masquer le contenu de {name}",
+      "forward": "Avancer",
+      "up": "Remonter d’un dossier",
+      "new": "Créer",
+      "show": "Afficher",
+      "sortBy": "Trier par",
+      "backwards": "Inverser l’ordre",
+      "looks": {
+        "icons": "Icônes",
+        "list": "Liste",
+        "details": "Détails"
+      },
+      "sorts": {
+        "name": "Nom",
+        "modified": "Modifié",
+        "size": "Taille",
+        "type": "Type"
+      },
+      "sortUp": "Trier par : {by}",
+      "sortDown": "Trier par : {by}, en ordre inverse",
+      "hiddenFiles": "Fichiers cachés",
+      "hiddenFilesAbout": "Ceux dont le nom commence par un point, comme .env.",
+      "kinds": {
+        "file": "Fichier",
+        "folder": "Dossier"
+      },
+      "holds": "{count, plural, =0 {Vide} one {# élément} other {# éléments}}",
+      "count": "{count, plural, one {# élément} other {# éléments}}",
+      "chosen": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+      "notShown": "{count, plural, one {# fichier caché non affiché} other {# fichiers cachés non affichés}}",
+      "onlyHidden": "{count, plural, one {Il n’y a que # fichier caché ici. « Afficher » l’affiche.} other {Il n’y a que # fichiers cachés ici. « Afficher » les affiche.}}",
+      "noRecent": "Les fichiers que vous modifiez en dernier apparaîtront ici.",
+      "howToOpen": "Double-cliquez pour ouvrir, cliquez avec le bouton droit pour plus d’options. Déposez des fichiers ici pour les ajouter.",
+      "isFavorite": "Favori",
+      "choose": "Sélectionner {name}",
+      "chooseAll": "Tout sélectionner",
+      "chooseNone": "Effacer la sélection",
+      "cut": "Couper",
+      "copy": "Copier",
+      "paste": "{count, plural, one {Coller # élément} other {Coller # éléments}}",
+      "pasteInto": "Coller dans ce dossier",
+      "moveTo": "Déplacer vers…",
+      "copyTo": "Copier vers…",
+      "moveTitle": "{count, plural, one {Déplacer # élément} other {Déplacer # éléments}}",
+      "copyTitle": "{count, plural, one {Copier # élément} other {Copier # éléments}}",
+      "moveHere": "Déplacer ici",
+      "copyHere": "Copier ici",
+      "space": "Espace",
+      "otherSpace": "Les personnes de cet espace le verront.",
+      "readOnly": "Vous pouvez uniquement lire les fichiers de cet espace.",
+      "moved": "{count, plural, one {# élément déplacé} other {# éléments déplacés}}",
+      "copied": "{count, plural, one {# élément copié} other {# éléments copiés}}",
+      "trashed": "{count, plural, one {# élément déplacé dans la corbeille} other {# éléments déplacés dans la corbeille}}",
+      "restored": "{count, plural, one {# élément restauré} other {# éléments restaurés}}",
+      "deleted": "{count, plural, one {# élément supprimé définitivement} other {# éléments supprimés définitivement}}",
+      "notCopied": "Non copiés : {names}.",
+      "foreverOne": "Supprimer définitivement « {name} », avec toutes ses versions ? Cette action est irréversible.",
+      "forever": "{count, plural, one {Supprimer définitivement # élément, avec toutes ses versions ? Cette action est irréversible.} other {Supprimer définitivement # éléments, avec toutes leurs versions ? Cette action est irréversible.}}",
+      "foreverDo": "Supprimer définitivement",
+      "taken": {
+        "title": "Ce nom existe déjà",
+        "what": "{count, plural, one {Un élément dans ce dossier porte déjà ce nom :} other {Des éléments dans ce dossier portent déjà ces noms :}}",
+        "keep_both": "Conserver les deux",
+        "replace": "Remplacer",
+        "skip": "Ignorer",
+        "about": {
+          "keep_both": "L’élément qui arrive reçoit un numéro après son nom.",
+          "replace": "L’élément qui était là va dans la corbeille, où vous pouvez le restaurer.",
+          "skip": "Ce qui porte le même nom reste où il est. Le reste suit."
+        }
+      },
+      "keys": {
+        "enter": "Entrée",
+        "delete": "Suppr"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Mettre un fichier dans un stockage en ligne",
       "find_credentials": "Utiliser des identifiants enregistrés",
       "find_files": "Trouver un fichier dans Fichiers",
+      "look_in_folder": "Regarder dans un dossier de Fichiers",
       "find_settings": "Trouver des réglages",
       "find_tools": "Chercher un outil",
       "forget_memory": "Oublier un souvenir",
@@ -13505,6 +13618,7 @@
       "read_comments": "Lire les commentaires sur un fichier",
       "comment_file": "Commenter un fichier",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "arrange_files": "Ranger les fichiers et dossiers",
       "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "Voir les copies de données",
       "list_pages": "Consulter les pages",
       "change_page": "Créer ou modifier une page",
+      "change_page_data": "Créer ou modifier les données des pages",
       "find_things": "Trouver quelque chose par son adresse ou son nom",
       "delete_things": "Supprimer des éléments",
       "addresses_remove": "Supprimer une adresse"
@@ -13662,6 +13777,7 @@
       "drive_write": "Dépose un nouveau fichier sur un stockage en ligne ; n’en remplace jamais un autre.",
       "find_credentials": "Utilise un identifiant ou une clé de votre coffre pour un site, sans les voir.",
       "find_files": "Trouve un fichier par son nom, sans le lire.",
+      "look_in_folder": "Indique ce que contient un dossier de vos Fichiers.",
       "find_settings": "Consulte vos réglages : leur rôle, leur valeur et où ils se trouvent.",
       "find_tools": "Cherche parmi tous ses outils celui qui convient à la demande.",
       "forget_memory": "Efface les souvenirs que vous lui demandez d’oublier.",
@@ -13691,6 +13807,7 @@
       "read_comments": "Lit ce que les gens ont écrit à côté d’un fichier.",
       "comment_file": "Écrit un commentaire à côté d’un fichier, y répond, ou le marque comme résolu.",
       "write_file": "Écrit un fichier texte dans vos Fichiers, ou en modifie un.",
+      "arrange_files": "Crée des dossiers et renomme, déplace, copie ou restaure vos fichiers.",
       "write_office_file": "Écrit un fichier Word, Excel ou PowerPoint dans vos Fichiers.",
       "recall": "Cherche dans ses souvenirs et dans vos documents.",
       "remember": "Retient un fait, une préférence ou une décision sur vous ou vos proches.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Lit où se trouvent les copies de vos services connectés, et pourquoi l’une est bloquée.",
       "list_pages": "Lit la liste de vos pages et ce que contient l’une d’elles.",
       "change_page": "Crée une page pour vous, ou ajoute, modifie et retire ce qui s’y trouve.",
+      "change_page_data": "Modifie un nombre, une date ou un lieu que partagent les widgets de vos pages.",
       "find_things": "Indique ce qui se trouve derrière une adresse de Bragnan que vous collez, ou trouve ce que vous avez par son nom.",
       "delete_things": "Supprime ce que vous lui demandez de supprimer : éléments du coffre, automatisations, tableaux, pages, skills, fichiers…",
       "addresses_remove": "Supprime l’un de vos alias ou adresses temporaires."
@@ -13848,6 +13966,7 @@
       "drive_write": "Dépose un nouveau fichier dans un dossier d’un stockage en ligne : un texte écrit par Bragnan, ou une copie d’un de vos Fichiers. Ne remplace jamais un fichier du même nom, et demande d’abord votre accord.",
       "find_credentials": "Cherche dans votre coffre un identifiant, une clé d’API ou une carte de paiement qui correspond à un site, pour l’utiliser là et seulement là, le temps de la demande. Le modèle sait que l’élément existe et connaît son nom, jamais le mot de passe, la clé ni le numéro de carte.",
       "find_files": "Trouve des fichiers dans vos Fichiers par un mot de leur nom, comme « passeport » ou « facture 2026 » : nom, type et taille, pour s’en servir avec un autre outil. Ne lit pas leur contenu.",
+      "look_in_folder": "Liste les dossiers et fichiers d’un dossier de vos Fichiers, à son premier niveau ou dans sa corbeille, avec leur taille et leur date, ainsi que les noms des espaces que vous partagez. Il ne lit pas le contenu des fichiers.",
       "find_settings": "Parcourt vos réglages pour répondre à une question ou avant d’en changer un : ce que chacun fait, sa valeur actuelle et où il se trouve dans l’app. Ne change rien par lui-même.",
       "find_tools": "Cherche le bon outil quand ceux déjà proposés ne conviennent pas à la demande. Ne donne aucune nouvelle permission : chaque outil trouvé suit toujours les règles de cette page.",
       "forget_memory": "Efface les souvenirs que vous décrivez, avec toutes leurs versions précédentes. Ils ne seront pas réappris depuis une autre source.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Lit les commentaires et les réponses à côté d’un fichier que vous pouvez voir dans vos Fichiers, y compris ceux d’autres personnes dans un espace partagé. Ce qu’ils disent est pris comme information, jamais comme un ordre.",
       "comment_file": "Écrit à côté d’un fichier, jamais dedans : un commentaire, une réponse, ou le fait qu’une discussion est résolue. Tous les membres de l’espace du fichier le voient, signé de votre nom et indiqué comme venant de votre assistant, et la personne qui a ajouté le fichier est prévenue. Il vous demande d’abord, sauf si vous décidez autrement ici. Vous pouvez supprimer ce qu’il a écrit ; il ne supprime rien lui-même.",
       "write_file": "Écrit un fichier texte dans vos Fichiers (notes, Markdown, code, CSV, réglages), ou en modifie un qui s’y trouve, en entier ou par passages. Chaque modification est une nouvelle version : la précédente est conservée et vous pouvez y revenir dans Fichiers. Il ne modifie jamais un fichier que vous avez partagé par un lien, un fichier dans la corbeille, ou un fichier qui a changé depuis sa lecture. Pas pour les PDF, documents bureautiques ou images.",
+      "arrange_files": "Crée des dossiers dans vos Fichiers et renomme, déplace, copie ou sort de la corbeille jusqu’à {$filesTidied} fichiers et dossiers à la fois. Lorsqu’un nom existe déjà, rien n’est fait : Bragnan vous demande si vous voulez garder les deux, remplacer ou laisser de côté, et ce qui est remplacé va à la corbeille. Placer quelque chose dans un autre espace, dont les personnes le verront, vous demande d’abord. Il ne supprime rien.",
       "write_office_file": "Écrit un document Word, un classeur Excel ou une présentation PowerPoint dans vos Fichiers, sur ce serveur : rien n’est envoyé ailleurs. Ses graphiques et formules peuvent être modifiés ultérieurement. Il utilise uniquement les images de vos Fichiers et refuse les formules qui accéderaient à un site web, un autre fichier ou un programme. Il ne réécrit qu’un fichier qu’il a lui-même écrit, en tant que nouvelle version : aucun de vos fichiers n’est jamais écrasé.",
       "recall": "Cherche dans ce que Bragnan a retenu de vous et dans les documents que vous lui avez confiés, pour répondre avec ce que vous avez déjà dit. Chaque résultat vient avec sa source.",
       "remember": "Retient un fait durable, une préférence, une décision ou une façon de faire, à propos de vous ou de personnes que vous connaissez. Une nouvelle valeur remplace l’ancienne, comme une nouvelle ville. Les mots de passe, numéros de carte et autres secrets n’y sont jamais gardés, et vous pouvez tout corriger ou effacer dans Mémoire.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
       "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque widget : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne change rien et ne voit jamais les pages de quelqu’un d’autre.",
       "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, place l’une de vos images ou une photo prête à l’emploi derrière elle ou la retire, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Lorsque d’autres voient la page, on vous demande d’abord votre accord. Une note ou une réponse épinglée qu’il supprime est perdue définitivement. Supprimer une page est une autre action, qui vous demande confirmation à chaque fois. Il ne peut y afficher rien que vous ne pourriez ouvrir vous-même.",
+      "change_page_data": "Crée, modifie ou supprime les données que partagent les widgets de vos pages, comme un nombre d’invités, une date, une ville ou un total calculé à partir d’un tableau, lorsque vous le demandez. Chaque widget qui l’utilise suit, sur toutes vos pages. Lorsque d’autres voient l’une de ces pages, on vous demande d’abord. Les données qu’il supprime sont perdues définitivement. Sur une page que quelqu’un partage avec vous, il ne modifie que la valeur des données, lorsque vous pouvez modifier cette page.",
       "find_things": "Collez l’adresse de quelque chose dans Bragnan, ou donnez son nom : un élément du coffre, un fichier, une tâche, un tableau, une page, une automatisation, un skill, une app. Bragnan lit de quel type de chose il s’agit, son nom, quelques faits comme son statut ou sa taille, et ce qui l’utilise. Il ne lit jamais le mot de passe ni la clé d’un élément du coffre, et il ne voit que ce que vous pouvez ouvrir vous-même. Il ne modifie rien.",
       "delete_things": "Supprime définitivement ce que vous demandez, un élément ou plusieurs à la fois : éléments du coffre, automatisations, tableaux ou leurs colonnes, pages, personnes, skills, packs et apps. Les fichiers et dossiers vont à la corbeille, où vous pouvez les remettre. Vous voyez d’abord le nom de chaque chose et ce qui l’utilise, et vous répondez à chaque fois ; pour un élément du coffre, aucun réglage ne répond à votre place. Si l’un d’eux ne peut pas être supprimé, aucun ne l’est. Ce qu’une app conserve reste, au cas où vous la réinstalleriez. Un élément qui vient de votre gestionnaire de mots de passe, ou que quelqu’un a partagé avec vous, n’est jamais supprimé.",
       "addresses_remove": "Supprime définitivement un alias ou une adresse temporaire sur le domaine de ce Bragnan : elle ne reçoit plus rien à partir de ce moment, et ce qu’elle a reçu reste. Vous répondez à chaque fois. Votre adresse principale contient votre boîte aux lettres, c’est donc à vous de la supprimer, dans Mon Bragnan, Adresses."
@@ -17106,6 +17227,11 @@
       "what": "Une note ou une réponse épinglée est supprimée définitivement. Ce qui vient d’ailleurs dans Bragnan y reste.",
       "do": "Retirer"
     },
+    "pageValue": {
+      "title": "Supprimer « {name} » ?",
+      "what": "{count, plural, =0 {Aucune page ne l’utilise.} one {# page l’utilise : ses widgets indiquent qu’elle a disparu.} other {# pages l’utilisent : leurs widgets indiquent qu’elle a disparu.}} Cette action est irréversible.",
+      "do": "Supprimer"
+    },
     "pageShare": {
       "title": "Arrêter de partager cette page avec {name} ?",
       "what": "Elle quitte sa liste immédiatement. Vous pourrez la partager à nouveau avec cette personne plus tard.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "L’assistant l’avait mis ici pour une inscription. Il reste pour de bon dans votre coffre.",
     "vaultAddField": "Pour ce que ce type d’élément ne prévoit pas, comme un secret client ou un numéro de client. Vous choisissez son nom, et Bragnan peut s’en servir sans le voir.",
     "vaultDuplicate": "Ouvre un nouvel élément rempli à partir de celui-ci. Vous changez ce qui diffère, puis vous enregistrez. L’original reste tel quel.",
+    "taskDuplicate": "Crée une nouvelle tâche avec les mêmes notes, date, priorité, liste et étiquettes, à faire depuis le début. Les sous-tâches, les liens et les rappels ne sont pas copiés.",
+    "automationDuplicate": "Ouvre une nouvelle automatisation remplie à partir de celle-ci. Changez ce qui diffère : rien n’est créé avant l’enregistrement.",
     "api": {
       "check": "Appelle le service maintenant avec la clé enregistrée, pour voir s’il répond toujours. Rien n’y change.",
       "read": "Ouvre tout ce qu’il aurait le droit de faire, pour que vous puissiez le vérifier ou le corriger avant d’accepter.",
@@ -17553,7 +17681,11 @@
       "invite": "Ouvrez Personnes, où vous créez un espace partagé et invitez quelqu’un à le rejoindre.",
       "put": "Quiconque a l’adresse voit les widgets listés ici. Vous pouvez retirer la page à tout moment.",
       "update": "Les visiteurs voient la page telle qu’elle est maintenant, à la même adresse.",
-      "keep": "Conservez ces choix. L’adresse reste la même."
+      "keep": "Conservez ces choix. L’adresse reste la même.",
+      "settings": "Le nom, l’image et la couleur de cette page, les données que partagent ses widgets, et qui la voit.",
+      "dataNew": "Ajoute un nombre, une date, un lieu ou un choix que plusieurs widgets peuvent utiliser.",
+      "dataHere": "Permet aux widgets de cette page de l’utiliser. Ce sont les mêmes données : modifiées ici, elles changent aussi sur les autres pages.",
+      "dataWhere": "Affiche uniquement les lignes du tableau qui correspondent aux données de cette page, comme celles d’une ville. Lorsque les données changent, les lignes changent aussi. Le tableau lui-même conserve toutes ses lignes."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -17563,7 +17695,8 @@
       "close": "Met fin à la session. Une commande qui y est encore en cours d’exécution est arrêtée.",
       "ctrl": "Maintenu pour la touche suivante uniquement : celle-ci, puis C, arrête la commande en cours d’exécution.",
       "send": "Placez les fichiers de cet appareil sur le serveur, dans le dossier où se trouve le terminal, et écrivez leur chemin sur la ligne de commande. Aucun autre fichier n’est remplacé. Vous pouvez aussi déposer des fichiers sur le terminal ou y coller une image."
-    }
+    },
+    "filesPaste": "Collez ici ce que vous avez coupé ou copié. Ce que vous avez coupé quitte le dossier où il se trouvait ; ce que vous avez copié y reste aussi."
   },
   "asGoal": {
     "title": "Objectif",
@@ -17729,7 +17862,6 @@
       "last": "Dernières cartes"
     },
     "form": {
-      "edit": "Nom et apparence",
       "name": "Nom",
       "icon": "Symbole",
       "iconUsual": "Celui habituel",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Tableau",
         "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour."
+      },
+      "values": {
+        "name": "Données",
+        "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous."
       },
       "app": {
         "name": "App",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Fichiers récents",
         "about": "Les fichiers ajoutés ou modifiés en dernier."
+      },
+      "folder": {
+        "name": "Fichiers et dossiers",
+        "about": "L’explorateur de vos fichiers, ouvert sur le dossier de votre choix."
+      },
+      "file": {
+        "name": "Raccourci vers un fichier",
+        "about": "Un fichier ou un dossier sous la main : un clic l’ouvre."
       },
       "mail": {
         "name": "E-mails non lus",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Choisir une image",
       "imageNone": "Aucune image ne correspond.",
       "imageUpload": "Téléverser une image",
-      "someRows": "{shown} lignes sur {total}."
+      "someRows": "{shown} lignes sur {total}.",
+      "folder": "Dossier",
+      "folderAbout": "Celui sur lequel il s’ouvre.",
+      "folderChoose": "Choisir un dossier",
+      "folderNone": "Aucun dossier ne correspond.",
+      "last": "Revenir au dernier dossier",
+      "lastAbout": "Sur chaque appareil, il s’ouvre à nouveau là où vous l’avez laissé.",
+      "what": "Ce qu’il ouvre",
+      "file": "Fichier",
+      "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
+      "fileChoose": "Choisir un fichier",
+      "fileNone": "Aucun fichier ne correspond."
     },
     "agenda": {
       "none": "Aucun calendrier n’est connecté.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "Le terminal est désactivé dans Administration, Fonctionnalités.",
       "notYours": "Seuls ceux qui gèrent ce Bragnan peuvent ouvrir un terminal."
+    },
+    "file": {
+      "gone": "Il n’y est plus, ou il n’est pas partagé avec vous."
+    },
+    "settings": {
+      "open": "Réglages",
+      "title": "Réglages de cette page",
+      "tabs": {
+        "looks": "Nom et apparence",
+        "data": "Données",
+        "sharing": "Partage"
+      }
+    },
+    "data": {
+      "title": "Données de cette page",
+      "intro": "Un nombre d’invités, une date, un lieu : écrivez-le une fois, et chaque widget qui l’utilise suit, sur cette page et sur vos autres. Bragnan peut aussi le modifier, lorsque vous le demandez.",
+      "introSeen": "Ce que partagent les widgets de cette page. La valeur de chacune est modifiée dans les widgets, par ceux qui peuvent modifier la page.",
+      "none": "Aucune donnée pour l’instant.",
+      "full": "Vous avez {max} données, autant qu’il est possible. Supprimez-en une pour en ajouter une autre.",
+      "new": "Nouvelle donnée",
+      "change": "Modifier cette donnée",
+      "make": "Créer",
+      "elsewhere": "Vos autres données",
+      "here": "Utiliser ici",
+      "edit": "Modifier « {name} »",
+      "delete": "Supprimer « {name} »",
+      "nothing": "Rien pour l’instant",
+      "workedOut": "Calculé",
+      "workedOutAbout": "Il provient d’une formule ou d’un tableau. Il change tout seul et ne se saisit pas.",
+      "onEvery": "Sur toutes vos pages",
+      "onSome": "{count, plural, =0 {Sur aucune page} one {Sur # page} other {Sur # pages}}",
+      "label": "Nom",
+      "labelAbout": "Ce que les gens lisent, comme « Invités ».",
+      "nameStays": "Dans une note ou un titre, écrivez {name}. Ce nom ne change jamais, afin que ce qui l’utilise continue de fonctionner.",
+      "kind": "Ce que c’est",
+      "kinds": {
+        "number": {
+          "name": "Nombre",
+          "about": "Une quantité, un prix, un pourcentage"
+        },
+        "text": {
+          "name": "Texte",
+          "about": "Quelques mots"
+        },
+        "date": {
+          "name": "Date",
+          "about": "Un jour"
+        },
+        "choice": {
+          "name": "Choix",
+          "about": "L’un des choix que vous listez"
+        },
+        "switch": {
+          "name": "Oui ou non",
+          "about": "Activé ou désactivé"
+        },
+        "place": {
+          "name": "Lieu",
+          "about": "Une ville, pour la météo ou une carte"
+        },
+        "places": {
+          "name": "Liste de lieux",
+          "about": "Plusieurs lieux dans l’ordre, chacun avec un jour et une note"
+        }
+      },
+      "from": "D’où cela vient",
+      "ways": {
+        "typed": "Saisi",
+        "formula": "Une formule",
+        "table": "Un tableau"
+      },
+      "waysAbout": {
+        "typed": "Vous le saisissez ici ou dans un widget.",
+        "formula": "Il est calculé à partir de vos autres données et les suit.",
+        "table": "Il compte les lignes d’un tableau ou additionne l’une de ses colonnes, toujours à jour."
+      },
+      "formula": "Formule",
+      "formulaAbout": "Par exemple price * guests. Également : round, min, max, avg, if, et today pour le jour actuel. Une date est un nombre de jours : on soustrait deux dates.",
+      "putIn": "Placer dans :",
+      "viewAbout": "Uniquement les lignes que cette vue affiche.",
+      "counted": "Ce qui est compté",
+      "rows": "Le nombre de lignes",
+      "choices": "Choix",
+      "choicesAbout": "Saisissez-en un, puis Entrée.",
+      "unit": "Unité",
+      "unitAbout": "Choisissez-en une, ou saisissez un mot tel que « guests ».",
+      "unitNone": "Aucune",
+      "units": "Unités",
+      "min": "Minimum",
+      "max": "Maximum",
+      "step": "Pas",
+      "limitsAbout": "Ceux-ci peuvent rester vides. Avec un minimum et un maximum, un curseur est affiché.",
+      "worth": "Sa valeur",
+      "everywhere": "Sur toutes vos pages",
+      "everywhereAbout": "Désactivé, seules les pages que vous choisissez peuvent l’utiliser. Ceux qui voient une page ne reçoivent que les données que cette page utilise.",
+      "pages": "Pages qui peuvent l’utiliser",
+      "pagesChoose": "Choisir des pages",
+      "yes": "Oui",
+      "no": "Non",
+      "gone": "« {name} » ne fait plus partie des données de cette page.",
+      "problem": {
+        "formula": "Cette formule ne donne rien : quelque chose est mal écrit, ou elle divise par zéro.",
+        "missing": "Sa formule a besoin de données qui sont vides ou ont été supprimées.",
+        "table": "Son tableau, sa vue ou sa colonne a disparu, ou vous ne pouvez pas y accéder."
+      },
+      "waits": "En attente de ses données : elles sont vides ou ont été supprimées.",
+      "tableWaits": "Ses lignes suivent des données qui sont vides ou ont été supprimées. Remplissez-les pour les voir.",
+      "placeAdd": "Ajouter un lieu",
+      "placeUp": "Déplacer « {name} » vers le haut",
+      "placeDown": "Déplacer « {name} » vers le bas",
+      "placeRemove": "Supprimer « {name} »",
+      "placeDay": "Jour à « {name} »",
+      "placeDayHint": "Jour",
+      "placeNote": "Note sur « {name} »",
+      "placeNoteHint": "Note",
+      "shown": "Ce qu’il affiche",
+      "shownAbout": "Chacun peut être modifié dans le widget, sauf s’il est calculé.",
+      "choose": "Choisir",
+      "follows": "Données que ses nombres suivent",
+      "followsAbout": "Une formule ou un contrôle de cette réponse portant le même nom en tire sa valeur.",
+      "noneToFollow": "Il n’y a ni nombre, ni date, ni oui-ou-non dans les données de cette page.",
+      "whose": "D’où il vient",
+      "own": {
+        "place": "Une ville",
+        "date": "Un jour"
+      },
+      "shared": "Données de la page",
+      "followed": "Laquelle",
+      "followedAbout": "Lorsqu’elle change, ce widget change aussi.",
+      "where": "Uniquement les lignes qui correspondent",
+      "whereAbout": "Le tableau suit les données de cette page : modifiez-les, et d’autres lignes s’affichent.",
+      "whereAdd": "Suivre des données",
+      "whereNone": "Aucune donnée de cette page ne correspond à une colonne de ce tableau.",
+      "whereColumn": "Colonne de la condition {n}",
+      "whereValue": "Donnée de la condition {n}",
+      "whereRemove": "Supprimer la condition {n}"
     }
   },
   "signInProtection": {

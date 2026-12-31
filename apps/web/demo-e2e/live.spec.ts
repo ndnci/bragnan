@@ -88,7 +88,7 @@ async function withBrowser(page: Page, asks: object = ASKS) {
           onerror = null;
           constructor() {
             super();
-            // eslint-disable-next-line @typescript-eslint/no-this-alias -- the page speaks through it
+            // The page speaks through it.
             frames = this;
             setTimeout(() => this.dispatchEvent(new MessageEvent("frame", { data: JSON.stringify(frame) })));
           }

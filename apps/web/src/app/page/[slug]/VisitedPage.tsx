@@ -4,15 +4,17 @@ import "@/components/pages/pages.css";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
-import { createElement } from "react";
+import { createElement, useMemo } from "react";
 import { inOrder } from "@bragnan/client/grid";
 import { configOf, isTileKind } from "@bragnan/client/pages";
+import { scopeOf, type Worth } from "@bragnan/client/values";
 import { AnswerValues } from "@/components/answer/context";
 import { Outside } from "@/components/answer/outside";
 import { Brand } from "@/components/BrandMark";
 import { GuestLanguage } from "@/components/LanguageSelect";
 import { Markdown } from "@/components/Markdown";
 import { Behind, readyUrl } from "@/components/pages/Behind";
+import { ShownData, useFill, usePageData } from "@/components/pages/data";
 import { iconOf, PageMark, useTone } from "@/components/pages/meta";
 import { heightOf, narrow, placed, useArea } from "@/components/pages/place";
 import { CountdownTile, LinksTile, TilePicture, TimerTile, Weather } from "@/components/pages/small";
@@ -39,6 +41,10 @@ interface TableCopy {
 }
 const tableOf = (tile: Tile) => (tile.config as unknown as { table?: TableCopy }).table;
 
+/** What its widgets name (ADR-0285), as it was when the page was put on the web. */
+const valuesOf = (page: Visited): Worth[] =>
+  Object.entries(page.shown.values ?? {}).map(([name, v]) => ({ ...v, name }));
+
 /** A page on the web, for people without an account (ADR-0270). */
 export function VisitedPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -50,7 +56,11 @@ export function VisitedPage() {
         open={async (body) => (await unwrap(api.POST("/api/v1/shared/page", { body }))).page}
         titleOf={(page) => page.shown.name}
       >
-        {(page) => <Opened page={page} />}
+        {(page) => (
+          <ShownData values={valuesOf(page)}>
+            <Opened page={page} />
+          </ShownData>
+        )}
       </PublicDoor>
     </Outside.Provider>
   );
@@ -110,7 +120,9 @@ function Shown({ tile, page, style }: { tile: Tile; page: Visited; style: React.
   const t = useTranslations("pages.kinds");
   const tone = useTone();
   const kind = isTileKind(tile.kind) ? t(`${tile.kind}.name`) : t("unknown.name");
-  const name = tile.title ?? tableOf(tile)?.name ?? configOf(tile.config).place ?? kind;
+  const fill = useFill();
+  const name =
+    (tile.title && fill.plain(tile.title)) || (tableOf(tile)?.name ?? configOf(tile.config).place ?? kind);
   // One that says what it is by itself has no title, unless its owner gave one.
   const bare = !tile.title && (BARE.includes(tile.kind) || tile.kind === "answer");
   return (
@@ -146,15 +158,18 @@ function Shown({ tile, page, style }: { tile: Tile; page: Visited; style: React.
 function Body({ tile, page }: { tile: Tile; page: Visited }) {
   const t = useTranslations("pages.public");
   const config = configOf(tile.config);
+  const fill = useFill();
+  const { values } = usePageData();
+  const given = useMemo(() => scopeOf(values, config.follows ?? []), [values, config.follows]);
   switch (tile.kind) {
     case "answer":
       return (
-        <AnswerValues id="" asking={false} written over>
+        <AnswerValues id="" asking={false} written over given={given}>
           <Markdown views source={config.text ?? ""} className="answer-text" />
         </AnswerValues>
       );
     case "note":
-      return <Markdown source={config.text ?? ""} className="answer-text" />;
+      return <Markdown source={fill.markdown(config.text ?? "")} className="answer-text" />;
     case "table": {
       const table = tableOf(tile);
       if (table?.chart && table.summary)
@@ -186,7 +201,7 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
       return <TimerTile id={tile.id} minutes={config.minutes ?? 25} />;
     case "image": {
       const src = page.pictures[tile.id];
-      return src ? <TilePicture src={src} alt={tile.title ?? ""} /> : null;
+      return src ? <TilePicture src={src} alt={tile.title ? fill.plain(tile.title) : ""} /> : null;
     }
     default:
       return null;

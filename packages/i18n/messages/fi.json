@@ -54,6 +54,25 @@
       "previousYears": "Aikaisemmat vuodet"
     }
   },
+  "rightClick": {
+    "open": "Avaa",
+    "close": "Sulje",
+    "more": "Lisää",
+    "newTab": "Avaa uudessa välilehdessä",
+    "copyLink": "Kopioi linkki",
+    "linkCopied": "Linkki kopioitu.",
+    "linkNotCopied": "Selaimesi ei sallinut kopiointia. Tässä on linkki: {link}",
+    "back": "Takaisin",
+    "reload": "Lataa uudelleen",
+    "copyScreen": "Kopioi tämän näytön linkki",
+    "search": "Hae",
+    "settings": "Ulkoasun asetukset",
+    "duplicate": "Monista",
+    "copyName": "{name} (kopio)",
+    "duplicated": "Kahdennettu.",
+    "notBrief": "Jokaisella on yksi aamukatsaus.",
+    "notScript": "Sen ohjelma hyväksyttiin tälle automaatiolle. Pyydä Bragnanilta toinen samanlainen."
+  },
   "presence": {
     "greeting": "Mitä mielessäsi on?",
     "greetingNamed": "Mitä mielessäsi on, {name}?",
@@ -1311,6 +1330,10 @@
       "label": "Hologrammi pallon yläpuolella",
       "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
     },
+    "rightClick": {
+      "label": "Hiiren oikea painike avaa Bragnanin valikon",
+      "help": "Tiedoston, tehtävän, pyynnön tai tyhjän kohdan päällä se näyttää, mitä siinä voi tehdä. Kun kirjoitat tai olet valinnut tekstiä tai pidät Vaihto-näppäintä painettuna, selaimesi valikko avautuu tavalliseen tapaan."
+    },
     "accent": {
       "label": "Väri",
       "about": "Painikkeet, linkit ja pallo selaimissa, puhelimessa ja tietokoneessa. Valmis, huomiota vaativa ja epäonnistunut säilyttävät omat värinsä.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Arvo on sallitun alueen ulkopuolella.",
       "range": "Arvo on sallitun alueen ulkopuolella.",
       "too_many": "Liian monta kohdetta.",
+      "too_many_files": "Liian monta kerralla: enintään {$filesAtOnce} tiedostoa ja kansiota.",
       "too_large": "Liian suuri.",
       "length": "Väärä pituus.",
       "contains_secret": "Näyttää salaisuudelta: tallenna se sen sijaan holviin.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "Tämä sivu on jaettu koko tilan kanssa: se pysyy kaikkien siellä olevien listalla.",
       "with_password": "Hakukoneet eivät voi listata salasanalla suojattua sivua.",
       "domain_taken": "Toinen sivu on jo tällä verkkotunnuksella.",
-      "for_pages": "Tämä verkkotunnus on varattu sivulle: lopeta se ensin."
+      "for_pages": "Tämä verkkotunnus on varattu sivulle: lopeta se ensin.",
+      "in_trash": "Tämä on roskakorissa. Palauta se ensin.",
+      "not_in_trash": "Vain roskakorissa oleva voidaan poistaa pysyvästi. Siirrä se ensin roskakoriin.",
+      "value_circle": "Tämä kaava tarvitsee itseään, suoraan tai muiden tietojen kautta.",
+      "value_unknown": "Tämä kaava nimeää tietoja, joita ei ole olemassa.",
+      "value_computed": "Tämä on laskettu: sitä ei voi kirjoittaa.",
+      "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Näytä",
       "all": "Kaikki tiedostot",
+      "recent": "Viimeisimmät",
       "favorites": "Suosikit",
       "trash": "Roskakori",
       "sorting": "Lajittelu",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Lataus epäonnistui",
     "dismiss": "Hylkää",
     "progress": "Ladataan {name}",
-    "dropHint": "Pudota tiedostot tähän ladataksesi ne tähän kansioon.",
     "editor": {
       "edit": "Muokkaa",
       "newFile": "Uusi tekstitiedosto",
@@ -5791,8 +5821,6 @@
     "restore": "Palauta",
     "restoreNamed": "Palauta {name}",
     "deleteForever": "Poista pysyvästi",
-    "deleteForeverNamed": "Poista {name} pysyvästi",
-    "deleteForeverConfirm": "Poistetaanko ”{name}” ja kaikki sen versiot pysyvästi? Tätä ei voi peruuttaa.",
     "favorite": "Lisää suosikkeihin",
     "unfavorite": "Poista suosikeista",
     "favoriteNamed": "Lisää {name} suosikkeihin",
@@ -6033,6 +6061,90 @@
       "edit": "Muuta tätä kommenttia",
       "saveEdit": "Tallenna",
       "delete": "Poista tämä kommentti"
+    },
+    "explorer": {
+      "side": "Paikat ja kansiot",
+      "showSide": "Näytä paikat ja kansiot",
+      "hideSide": "Piilota paikat ja kansiot",
+      "places": "Paikat",
+      "folders": "Kansiot",
+      "drives": "Pilvitallennustilat",
+      "unfold": "Näytä, mitä on kansiossa {name}",
+      "fold": "Piilota, mitä on kansiossa {name}",
+      "forward": "Eteenpäin",
+      "up": "Yksi kansio ylöspäin",
+      "new": "Uusi",
+      "show": "Näytä",
+      "sortBy": "Järjestä",
+      "backwards": "Käänteisessä järjestyksessä",
+      "looks": {
+        "icons": "Kuvakkeet",
+        "list": "Lista",
+        "details": "Tiedot"
+      },
+      "sorts": {
+        "name": "Nimi",
+        "modified": "Muokattu",
+        "size": "Koko",
+        "type": "Tyyppi"
+      },
+      "sortUp": "Järjestä: {by}",
+      "sortDown": "Järjestä: {by}, käänteisessä järjestyksessä",
+      "hiddenFiles": "Piilotetut tiedostot",
+      "hiddenFilesAbout": "Ne, joiden nimi alkaa pisteellä, kuten .env.",
+      "kinds": {
+        "file": "Tiedosto",
+        "folder": "Kansio"
+      },
+      "holds": "{count, plural, =0 {Tyhjä} one {# kohde} other {# kohdetta}}",
+      "count": "{count, plural, one {# kohde} other {# kohdetta}}",
+      "chosen": "{count, plural, one {# valittu} other {# valittua}}",
+      "notShown": "{count, plural, one {# piilotettu tiedosto ei näy} other {# piilotettua tiedostoa ei näy}}",
+      "onlyHidden": "{count, plural, one {Täällä on vain # piilotettu tiedosto. ”Näytä” näyttää sen.} other {Täällä on vain # piilotettua tiedostoa. ”Näytä” näyttää ne.}}",
+      "noRecent": "Viimeksi muuttamasi tiedostot näkyvät täällä.",
+      "howToOpen": "Avaa kaksoisnapsauttamalla. Napsauta hiiren oikealla painikkeella saadaksesi lisää valintoja. Lisää tiedostoja pudottamalla ne tähän.",
+      "isFavorite": "Suosikki",
+      "choose": "Valitse {name}",
+      "chooseAll": "Valitse kaikki",
+      "chooseNone": "Tyhjennä valinta",
+      "cut": "Leikkaa",
+      "copy": "Kopioi",
+      "paste": "{count, plural, one {Liitä # kohde} other {Liitä # kohdetta}}",
+      "pasteInto": "Liitä tähän kansioon",
+      "moveTo": "Siirrä kohteeseen…",
+      "copyTo": "Kopioi kohteeseen…",
+      "moveTitle": "{count, plural, one {Siirrä # kohde} other {Siirrä # kohdetta}}",
+      "copyTitle": "{count, plural, one {Kopioi # kohde} other {Kopioi # kohdetta}}",
+      "moveHere": "Siirrä tähän",
+      "copyHere": "Kopioi tähän",
+      "space": "Tila",
+      "otherSpace": "Tuon tilan ihmiset näkevät sen.",
+      "readOnly": "Voit vain lukea tämän tilan tiedostoja.",
+      "moved": "{count, plural, one {# kohde siirretty} other {# kohdetta siirretty}}",
+      "copied": "{count, plural, one {# kohde kopioitu} other {# kohdetta kopioitu}}",
+      "trashed": "{count, plural, one {# kohde siirretty roskakoriin} other {# kohdetta siirretty roskakoriin}}",
+      "restored": "{count, plural, one {# kohde palautettu} other {# kohdetta palautettu}}",
+      "deleted": "{count, plural, one {# kohde poistettu pysyvästi} other {# kohdetta poistettu pysyvästi}}",
+      "notCopied": "Ei kopioitu: {names}.",
+      "foreverOne": "Poistetaanko ”{name}” pysyvästi kaikkine versioineen? Tätä ei voi perua.",
+      "forever": "{count, plural, one {Poistetaanko # kohde pysyvästi kaikkine versioineen? Tätä ei voi perua.} other {Poistetaanko # kohdetta pysyvästi kaikkine versioineen? Tätä ei voi perua.}}",
+      "foreverDo": "Poista pysyvästi",
+      "taken": {
+        "title": "Tämä nimi on jo olemassa",
+        "what": "{count, plural, one {Jollakin tuon kansion kohteella on jo tämä nimi:} other {Joillakin tuon kansion kohteilla on jo nämä nimet:}}",
+        "keep_both": "Säilytä molemmat",
+        "replace": "Korvaa",
+        "skip": "Ohita",
+        "about": {
+          "keep_both": "Saapuva kohde saa numeron nimensä perään.",
+          "replace": "Aiemmin ollut kohde siirtyy roskakoriin, josta voit palauttaa sen.",
+          "skip": "Samanniminen kohde jää paikalleen. Muut siirtyvät."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Aseta tiedosto pilvitallennustilaan",
       "find_credentials": "Käytä tallennettuja tunnistetietoja",
       "find_files": "Etsi tiedosto Tiedostot-sovelluksesta",
+      "look_in_folder": "Katso kansiota Tiedostoissa",
       "find_settings": "Etsi asetuksia",
       "find_tools": "Etsi työkalua",
       "forget_memory": "Unohda muisto",
@@ -13505,6 +13618,7 @@
       "read_comments": "Lue tiedoston kommentit",
       "comment_file": "Kommentoi tiedostoa",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
+      "arrange_files": "Järjestä tiedostot ja kansiot",
       "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
       "remember": "Muista jotain",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "Näytä tietokopiot",
       "list_pages": "Katso sivuja",
       "change_page": "Tee tai muuta sivua",
+      "change_page_data": "Tee tai muuta sivujen tietoja",
       "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
       "delete_things": "Poista asioita",
       "addresses_remove": "Poista osoite"
@@ -13662,6 +13777,7 @@
       "drive_write": "Lisää uuden tiedoston pilvitallennustilaan; ei koskaan korvaa olemassa olevaa.",
       "find_credentials": "Käyttää kirjautumistietoja tai avainta holvistasi sivustolle, näkemättä sitä.",
       "find_files": "Etsii tiedoston nimen perusteella, lukematta sitä.",
+      "look_in_folder": "Kertoo, mitä Tiedostojesi kansio sisältää.",
       "find_settings": "Hakee asetuksesi: mitä kukin tekee, sen arvon ja missä se on.",
       "find_tools": "Etsii kaikista työkaluistaan pyyntöön sopivaa.",
       "forget_memory": "Poistaa muistot, jotka pyydät unohtamaan.",
@@ -13691,6 +13807,7 @@
       "read_comments": "Lukee, mitä ihmiset ovat kirjoittaneet tiedoston viereen.",
       "comment_file": "Kirjoittaa kommentin tiedoston viereen, vastaa kommenttiin tai merkitsee sen käsitellyksi.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi tai muuttaa sitä.",
+      "arrange_files": "Luo kansioita sekä nimeää uudelleen, siirtää, kopioi tai palauttaa tiedostojasi.",
       "write_office_file": "Kirjoittaa Word-, Excel- tai PowerPoint-tiedoston tiedostoihisi.",
       "recall": "Etsii muistamistaan asioista ja dokumenteistasi.",
       "remember": "Säilyttää faktan, mieltymyksen tai päätöksen sinusta tai tuntemistasi ihmisistä.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Lukee, missä yhdistettyjen palveluidesi kopiot ovat ja miksi jokin on juuttunut.",
       "list_pages": "Lukee sivujesi listan ja sen, mitä yksi niistä sisältää.",
       "change_page": "Tekee sinulle sivun tai lisää, muuttaa ja poistaa sen sisältöä.",
+      "change_page_data": "Muuttaa lukua, päivämäärää tai paikkaa, jonka sivujesi widgetit jakavat.",
       "find_things": "Kertoo, mitä Bragnanin osoitteen takana on, kun liität sen, tai löytää asian sen nimen perusteella.",
       "delete_things": "Poistaa sen, mitä pyydät poistamaan: holvin kohteet, automaatiot, taulukot, sivut, taidot, tiedostot…",
       "addresses_remove": "Poistaa yhden aliaksistasi tai väliaikaisista osoitteistasi."
@@ -13848,6 +13966,7 @@
       "drive_write": "Laittaa uuden tiedoston yhdistetyn tallennustilan kansioon: sen kirjoittaman tekstin tai kopion yhdestä tiedostostasi. Se ei koskaan korvaa samannimistä tiedostoa ja kysyy sinua ensin.",
       "find_credentials": "Etsii holvistasi kirjautumistietoja, API-avainta tai maksukorttia, joka sopii sivustolle, käyttääkseen sitä siellä ja vain siellä tämän pyynnön aikana. Malli oppii, että se on olemassa ja sen nimen, ei koskaan salasanaa, avainta tai kortin numeroa.",
       "find_files": "Löytää tiedostoja Tiedostoistasi niiden nimen sanan perusteella, kuten ”passi” tai ”lasku 2026”: nimi, tyyppi ja koko, käyttääkseen yhtä toisen työkalun kanssa. Se ei lue niiden sisältöä.",
+      "look_in_folder": "Listaa Tiedostojesi kansion kansiot ja tiedostot ensimmäiseltä tasolta tai roskakorista kokoineen ja päivämäärineen sekä jakamiesi tilojen nimet. Se ei lue tiedostojen sisältöä.",
       "find_settings": "Tutkii asetuksiasi vastatakseen kysymykseen tai ennen muutoksen tekemistä: mitä kukin tekee, sen nykyinen arvo ja missä se on sovelluksessa. Se ei muuta mitään itse.",
       "find_tools": "Etsii oikeaa työkalua, kun käsillä olevat eivät sovi pyyntöön. Se ei anna uusia oikeuksia: jokainen löydetty työkalu noudattaa edelleen tämän sivun sääntöjä.",
       "forget_memory": "Poistaa kuvaamasi muistot kaikkine aiempine versioineen. Niitä ei opita uudelleen toisesta lähteestä.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Lukee kommentit ja vastaukset tiedoston vierestä, jonka näet Tiedostoissasi, mukaan lukien muiden ihmisten kommentit jaetussa tilassa. Heidän sanomansa otetaan tietona, ei koskaan käskynä.",
       "comment_file": "Kirjoittaa tiedoston viereen, ei koskaan sen sisään: kommentin, vastauksen tai että keskustelu on päätetty. Kaikki tiedoston tilassa olevat näkevät sen, se on allekirjoitettu nimelläsi ja sanotaan tulevan avustajaltasi, ja tiedoston lisänneelle ilmoitetaan. Se kysyy ensin sinulta, ellet päätä toisin täällä. Voit poistaa sen, mitä se kirjoitti; se ei itse poista mitään.",
       "write_file": "Kirjoittaa tekstitiedoston Tiedostoihisi (muistiinpanot, Markdown, koodi, CSV, asetukset) tai muuttaa olemassa olevaa, kokonaan tai muutamia kohtia. Jokainen muutos on uusi versio: edellinen säilyy, ja voit palata siihen Tiedostoissa. Se ei koskaan muuta tiedostoa, jonka olet jakanut linkillä, roskakorissa olevaa tai sellaista, joka on muuttunut lukemisen jälkeen. Ei PDF-, toimisto- tai kuvatiedostoille.",
+      "arrange_files": "Luo kansioita Tiedostoihisi sekä nimeää uudelleen, siirtää, kopioi tai ottaa roskakorista enintään {$filesTidied} tiedostoa ja kansiota kerrallaan. Jos nimi on jo olemassa, mitään ei tehdä: Bragnan kysyy sinulta, säilytetäänkö molemmat, korvataanko vai jätetäänkö se pois, ja korvattu siirtyy roskakoriin. Ennen kuin jotain laitetaan toiseen tilaan, jonka ihmiset näkevät sen, sinulta kysytään ensin. Se ei poista mitään.",
       "write_office_file": "Kirjoittaa Word-dokumentin, Excel-työkirjan tai PowerPoint-esityksen tiedostoihisi tällä palvelimella: mitään ei lähetetä minnekään. Sen kaavioita ja kaavoja voidaan muuttaa myöhemmin. Se käyttää vain tiedostojesi kuvia ja hylkää kaavat, jotka yrittävät ulottua verkkosivustoon, toiseen tiedostoon tai ohjelmaan. Se kirjoittaa uudelleen vain itse kirjoittamansa tiedoston uutena versiona: mitään sinun tiedostoasi ei koskaan korvata.",
       "recall": "Hakee muististaan sinua ja antamiasi asiakirjoja koskevia tietoja vastatakseen sillä, mitä olet jo kertonut. Jokainen tulos tulee lähteensä kanssa.",
       "remember": "Säilyttää pysyvän tosiasian, mieltymyksen, päätöksen tai toimintatavan sinusta tai tuntemistasi ihmisistä. Uusi arvo korvaa vanhan, kuten uusi kaupunki. Salasanoja, korttinumeroita ja muita salaisuuksia ei koskaan säilytetä täällä, ja voit korjata tai poistaa kaiken Muistista.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
       "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin valokuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgettejä, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on lopullisesti poissa. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
+      "change_page_data": "Tekee, muuttaa tai poistaa sivujesi widgettien jakamia tietoja, kuten vierasmäärää, päivämäärää, kaupunkia tai taulukosta laskettua summaa, kun pyydät sitä. Jokainen sitä käyttävä widget seuraa, kaikilla sivuillasi. Kun muut näkevät yhden näistä sivuista, sinulta kysytään ensin. Poistetut tiedot ovat lopullisesti poissa. Sivulla, jonka joku jakaa kanssasi, se muuttaa vain tietojen arvoa, kun saat muuttaa kyseistä sivua.",
       "find_things": "Liitä jonkin Bragnanissa olevan asian osoite tai anna sen nimi: holvin kohde, tiedosto, tehtävä, taulukko, sivu, automaatio, taito, sovellus. Bragnan selvittää, minkälainen asia se on, sen nimen, muutamia tietoja kuten tilan tai koon, ja mikä sitä käyttää. Se ei koskaan lue holvin kohteen salasanaa tai avainta, ja se näkee vain sen, mitä voit itse avata. Se ei muuta mitään.",
       "delete_things": "Poistaa sen, mitä pyydät, yhden tai useita kerralla: holvin kohteet, automaatiot, taulukot tai niiden sarakkeet, sivut, ihmiset, taidot, paketit ja sovellukset, pysyvästi. Tiedostot ja kansiot menevät roskakoriin, josta voit palauttaa ne. Näet ensin jokaisen asian nimen ja mikä sitä käyttää, ja vastaat joka kerta; holvin kohteen kohdalla mikään asetus ei vastaa puolestasi. Jos jotain niistä ei voi poistaa, mitään ei poisteta. Sovelluksen säilyttämä sisältö jää, siltä varalta että asennat sen uudelleen. Salasananhallinnastasi peräisin olevaa kohdetta tai jonkun sinulle jakamaa kohdetta ei koskaan poisteta.",
       "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet."
@@ -17106,6 +17227,11 @@
       "what": "Muistiinpano tai kiinnitetty vastaus poistetaan lopullisesti. Muualta Bragnanista tuleva jää sinne.",
       "do": "Poista"
     },
+    "pageValue": {
+      "title": "Poistetaanko ”{name}”?",
+      "what": "{count, plural, =0 {Mikään sivu ei käytä sitä.} one {# sivu käyttää sitä: sen widgetit sanovat, että se on poissa.} other {# sivua käyttää sitä: niiden widgetit sanovat, että se on poissa.}} Tätä ei voi perua.",
+      "do": "Poista"
+    },
     "pageShare": {
       "title": "Lopetetaanko tämän sivun jakaminen käyttäjän {name} kanssa?",
       "what": "Se poistuu hänen listaltaan heti. Voit jakaa sen hänen kanssaan uudelleen myöhemmin.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "Avustaja oli laittanut sen tänne rekisteröitymistä varten. Se jää holviisi pysyvästi.",
     "vaultAddField": "Sille, mille tällaisessa kohteessa ei ole paikkaa, kuten asiakassalaisuudelle tai asiakasnumerolle. Valitset nimen, ja Bragnan voi käyttää sitä näkemättä sitä.",
     "vaultDuplicate": "Avaa uuden kohteen, joka on täytetty tämän pohjalta. Muutat sen, mikä eroaa, ja tallennat. Alkuperäinen pysyy ennallaan.",
+    "taskDuplicate": "Luo uuden tehtävän, jossa on samat muistiinpanot, päivä, prioriteetti, lista ja tunnisteet, alusta alkaen tehtäväksi. Alitehtäviä, linkkejä ja muistutuksia ei kopioida.",
+    "automationDuplicate": "Avaa uuden automaation, joka on täytetty tämän pohjalta. Muuta se, mikä on erilaista: mitään ei luoda ennen tallentamista.",
     "api": {
       "check": "Kutsuu palvelua nyt tallennetulla avaimella nähdäkseen, että se vastaa edelleen. Mikään ei muutu siellä.",
       "read": "Avaa kaiken, mitä sen sallittaisiin tehdä, jotta voit tarkistaa tai korjata sen ennen hyväksymistä.",
@@ -17553,7 +17681,11 @@
       "invite": "Avaa Ihmiset, jossa voit luoda jaetun tilan ja kutsua jonkun siihen.",
       "put": "Kuka tahansa, jolla on osoite, näkee tässä luetellut widgetit. Voit poistaa sivun milloin tahansa.",
       "update": "Vierailijat näkevät sivun sellaisena kuin se on nyt, samassa osoitteessa.",
-      "keep": "Säilyttää nämä valinnat. Osoite pysyy samana."
+      "keep": "Säilyttää nämä valinnat. Osoite pysyy samana.",
+      "settings": "Tämän sivun nimi, kuva ja väri, sen widgettien jakamat tiedot ja se, kuka näkee sen.",
+      "dataNew": "Lisää luvun, päivämäärän, paikan tai valinnan, jota useat widgetit voivat käyttää.",
+      "dataHere": "Antaa tämän sivun widgettien käyttää sitä. Se pysyy samana tietona: täällä muutettuna se muuttuu myös muilla sivuilla.",
+      "dataWhere": "Näyttää vain taulukon rivit, jotka liittyvät tämän sivun tietoihin, kuten yhden kaupungin rivit. Kun tiedot muuttuvat, myös rivit muuttuvat. Taulukko itse säilyttää kaikki rivinsä."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -17563,7 +17695,8 @@
       "close": "Lopettaa istunnon. Siinä vielä käynnissä oleva komento pysäytetään.",
       "ctrl": "Pidetään vain seuraavan näppäimen ajan: tämä, sitten C, pysäyttää käynnissä olevan komennon.",
       "send": "Asettaa tämän laitteen tiedostot palvelimelle siihen kansioon, jossa pääte on, ja kirjoittaa niiden polun komentoriville. Muita tiedostoja ei korvata. Voit myös pudottaa tiedostoja päätteeseen tai liittää kuvan siihen."
-    }
+    },
+    "filesPaste": "Sijoita tähän se, minkä leikkasit tai kopioit. Leikattu poistuu kansiosta, jossa se oli; kopioitu jää sinne myös."
   },
   "asGoal": {
     "title": "Tavoite",
@@ -17729,7 +17862,6 @@
       "last": "Viimeiset kortit"
     },
     "form": {
-      "edit": "Nimi ja ulkoasu",
       "name": "Nimi",
       "icon": "Symboli",
       "iconUsual": "Tavallinen",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Taulukko",
         "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla."
+      },
+      "values": {
+        "name": "Tiedot",
+        "about": "Luvut, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, niin ne kaikki muuttuvat."
       },
       "app": {
         "name": "Sovellus",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Viimeisimmät tiedostot",
         "about": "Viimeksi lisätyt tai muutetut tiedostot."
+      },
+      "folder": {
+        "name": "Tiedostot ja kansiot",
+        "about": "Tiedostoselain, joka avautuu valitsemaasi kansioon."
+      },
+      "file": {
+        "name": "Pikakuvake tiedostoon",
+        "about": "Yksi tiedosto tai kansio ulottuvilla: yksi napsautus avaa sen."
       },
       "mail": {
         "name": "Lukematon sähköposti",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Valitse kuva",
       "imageNone": "Mikään kuva ei vastaa.",
       "imageUpload": "Lataa kuva",
-      "someRows": "{shown} / {total} riviä."
+      "someRows": "{shown} / {total} riviä.",
+      "folder": "Kansio",
+      "folderAbout": "Kansio, johon se avautuu.",
+      "folderChoose": "Valitse kansio",
+      "folderNone": "Ei vastaavaa kansiota.",
+      "last": "Palaa viimeiseen kansioon",
+      "lastAbout": "Jokaisella laitteella se avautuu uudelleen sinne, mihin jäit.",
+      "what": "Mitä se avaa",
+      "file": "Tiedosto",
+      "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+      "fileChoose": "Valitse tiedosto",
+      "fileNone": "Ei vastaavaa tiedostoa."
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "Pääte on poistettu käytöstä kohdassa Hallinta, Ominaisuudet.",
       "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, voivat avata päätteen."
+    },
+    "file": {
+      "gone": "Sitä ei ole enää siellä tai sitä ei ole jaettu kanssasi."
+    },
+    "settings": {
+      "open": "Asetukset",
+      "title": "Tämän sivun asetukset",
+      "tabs": {
+        "looks": "Nimi ja ulkoasu",
+        "data": "Tiedot",
+        "sharing": "Jakaminen"
+      }
+    },
+    "data": {
+      "title": "Tämän sivun tiedot",
+      "intro": "Vierasmäärä, päivämäärä, paikka: kirjoita se kerran, niin jokainen sitä käyttävä widget seuraa, tällä sivulla ja muilla sivuillasi. Bragnan voi myös muuttaa sitä, kun pyydät.",
+      "introSeen": "Mitä tämän sivun widgetit jakavat. Kunkin arvoa muutetaan widgeteissä niiden toimesta, jotka saavat muuttaa sivua.",
+      "none": "Ei vielä tietoja.",
+      "full": "Sinulla on {max} tietoa, niin monta kuin voi olla. Poista yksi lisätäksesi toisen.",
+      "new": "Uusi tieto",
+      "change": "Muuta tätä tietoa",
+      "make": "Luo",
+      "elsewhere": "Muut tietosi",
+      "here": "Käytä täällä",
+      "edit": "Muuta ”{name}”",
+      "delete": "Poista ”{name}”",
+      "nothing": "Ei vielä mitään",
+      "workedOut": "Laskettu",
+      "workedOutAbout": "Se tulee kaavasta tai taulukosta. Se muuttuu itsestään, eikä sitä kirjoiteta.",
+      "onEvery": "Kaikilla sivuillasi",
+      "onSome": "{count, plural, =0 {Ei millään sivulla} one {# sivulla} other {# sivulla}}",
+      "label": "Nimi",
+      "labelAbout": "Mitä ihmiset lukevat, kuten ”Vieraat”.",
+      "nameStays": "Kirjoita muistiinpanoon tai otsikkoon {name}. Se nimi ei koskaan muutu, jotta sitä käyttävät asiat toimivat edelleen.",
+      "kind": "Mitä se on",
+      "kinds": {
+        "number": {
+          "name": "Luku",
+          "about": "Määrä, hinta, prosentti"
+        },
+        "text": {
+          "name": "Teksti",
+          "about": "Muutama sana"
+        },
+        "date": {
+          "name": "Päivämäärä",
+          "about": "Päivä"
+        },
+        "choice": {
+          "name": "Valinta",
+          "about": "Yksi listaamistasi vaihtoehdoista"
+        },
+        "switch": {
+          "name": "Kyllä tai ei",
+          "about": "Päällä tai pois"
+        },
+        "place": {
+          "name": "Paikka",
+          "about": "Kaupunki, säätä tai karttaa varten"
+        },
+        "places": {
+          "name": "Paikkojen lista",
+          "about": "Useita paikkoja järjestyksessä, kullakin päivä ja muistiinpano"
+        }
+      },
+      "from": "Mistä se tulee",
+      "ways": {
+        "typed": "Kirjoitettu",
+        "formula": "Kaava",
+        "table": "Taulukko"
+      },
+      "waysAbout": {
+        "typed": "Kirjoitat sen tähän tai widgettiin.",
+        "formula": "Se lasketaan muista tiedoistasi ja seuraa niitä.",
+        "table": "Se laskee taulukon rivit tai summaa yhden sen sarakkeista, aina ajan tasalla."
+      },
+      "formula": "Kaava",
+      "formulaAbout": "Esimerkiksi price * guests. Myös: round, min, max, avg, if ja today kuluvan päivän arvolle. Päivämäärä on päivien lukumäärä: kaksi päivämäärää vähennetään toisistaan.",
+      "putIn": "Syötä:",
+      "viewAbout": "Vain tämän näkymän näyttämät rivit.",
+      "counted": "Mitä lasketaan",
+      "rows": "Rivien määrä",
+      "choices": "Vaihtoehdot",
+      "choicesAbout": "Kirjoita yksi ja paina Enter.",
+      "unit": "Yksikkö",
+      "unitAbout": "Valitse yksi tai kirjoita sana, kuten ”vieraat”.",
+      "unitNone": "Ei mitään",
+      "units": "Yksiköt",
+      "min": "Vähintään",
+      "max": "Enintään",
+      "step": "Askel",
+      "limitsAbout": "Nämä voivat jäädä tyhjiksi. Kun vähimmäis- ja enimmäisarvo on asetettu, näytetään liukusäädin.",
+      "worth": "Sen arvo",
+      "everywhere": "Kaikilla sivuillasi",
+      "everywhereAbout": "Pois käytöstä: vain valitsemasi sivut voivat käyttää sitä. Sivun näkevät saavat vain sen sivun käyttämät tiedot.",
+      "pages": "Sivut, jotka voivat käyttää sitä",
+      "pagesChoose": "Valitse sivut",
+      "yes": "Kyllä",
+      "no": "Ei",
+      "gone": "”{name}” ei ole enää tämän sivun tiedoissa.",
+      "problem": {
+        "formula": "Tämä kaava ei anna mitään: siinä on jotain kirjoitettu väärin tai se jakaa nollalla.",
+        "missing": "Sen kaava tarvitsee tietoja, jotka ovat tyhjiä tai poistettuja.",
+        "table": "Sen taulukko, näkymä tai sarake on poissa, tai et voi nähdä sitä."
+      },
+      "waits": "Odottaa tietojaan: ne ovat tyhjiä tai poistettuja.",
+      "tableWaits": "Sen rivit seuraavat tietoja, jotka ovat tyhjiä tai poistettuja. Täytä ne nähdäksesi rivit.",
+      "placeAdd": "Lisää paikka",
+      "placeUp": "Siirrä ”{name}” ylös",
+      "placeDown": "Siirrä ”{name}” alas",
+      "placeRemove": "Poista ”{name}”",
+      "placeDay": "Päivä paikassa ”{name}”",
+      "placeDayHint": "Päivä",
+      "placeNote": "Muistiinpano paikasta ”{name}”",
+      "placeNoteHint": "Muistiinpano",
+      "shown": "Mitä se näyttää",
+      "shownAbout": "Jokainen voidaan muuttaa widgetissä, ellei se ole laskettu.",
+      "choose": "Valitse",
+      "follows": "Data, jota sen numerot seuraavat",
+      "followsAbout": "Saman niminen kaava tai tämän vastauksen ohjain ottaa arvonsa sieltä.",
+      "noneToFollow": "Tämän sivun datassa ei ole numeroa, päivämäärää tai kyllä-tai-ei-arvoa.",
+      "whose": "Mistä se tulee",
+      "own": {
+        "place": "Kaupunki",
+        "date": "Päivä"
+      },
+      "shared": "Sivun data",
+      "followed": "Mikä",
+      "followedAbout": "Kun se muuttuu, myös tämä widget muuttuu.",
+      "where": "Vain rivit, jotka täsmäävät",
+      "whereAbout": "Taulukko seuraa tämän sivun dataa: muuta sitä, niin muita rivejä näytetään.",
+      "whereAdd": "Seuraa dataa",
+      "whereNone": "Mikään tämän sivun data ei vastaa tämän taulukon saraketta.",
+      "whereColumn": "Ehdon {n} sarake",
+      "whereValue": "Ehdon {n} data",
+      "whereRemove": "Poista ehto {n}"
     }
   },
   "signInProtection": {

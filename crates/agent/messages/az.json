@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} səhifəyə baxıldı.",
   "made_the_page": "“{page}” səhifəsi yaradıldı.",
   "changed_the_page": "“{page}” səhifəsi dəyişdirildi.",
+  "changed_the_data_of_pages": "Səhifələrin məlumatları dəyişdirildi ({n}).",
   "found_thing_s_in_bragnan": "Bragnanda {found} şey tapıldı.",
   "delete": "Sil:",
   "the_column_of_the_table": "“{table}” cədvəlinin “{name}” sütunu, içindəkilərlə birlikdə",
@@ -418,5 +419,16 @@
   "marked_email_s_of_as_unread": "{address} ünvanının {n} e-poçtu oxunmamış kimi işarələndi.",
   "sorted_emails_of": "{address} ünvanının e-poçtları sıralandı.",
   "no_email_was_moved": "Heç bir e-poçt köçürülmədi.",
-  "put_the_rest_of_this_work_off_to": "Bu işin qalan hissəsi təxirə salındı: {when}."
+  "put_the_rest_of_this_work_off_to": "Bu işin qalan hissəsi təxirə salındı: {when}.",
+  "looked_in_the_trash_of_files": "Faylların zibil qutusuna baxıldı.",
+  "looked_in_the_folder": "“{name}” qovluğuna baxıldı.",
+  "looked_in_files": "Fayllara baxıldı.",
+  "made_the_folder_in_files": "Fayllarda “{name}” qovluğu yaradıldı.",
+  "renamed_to": "“{before}” adı “{now}” olaraq dəyişdirildi.",
+  "copied_item_s_in_files": "Fayllarda {n} element kopyalandı.",
+  "took_item_s_out_of_the_trash": "Zibil qutusundan {n} element çıxarıldı.",
+  "moved_item_s_in_files": "Fayllarda {n} element köçürüldü.",
+  "move_to_the_space_whose_people": "“{space}” məkanına köçürüldü; oradakı şəxslər bunu görəcək: {names}",
+  "copy_to_the_space_whose_people": "“{space}” məkanına kopyalandı; oradakı şəxslər bunu görəcək: {names}",
+  "make_a_folder_in_the_space": "“{space}” məkanında qovluq yaradıldı: {names}"
 }

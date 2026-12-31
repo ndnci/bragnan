@@ -54,6 +54,25 @@
       "previousYears": "Əvvəlki illər"
     }
   },
+  "rightClick": {
+    "open": "Aç",
+    "close": "Bağla",
+    "more": "Daha çox",
+    "newTab": "Yeni vərəqdə aç",
+    "copyLink": "Keçidi kopyala",
+    "linkCopied": "Keçid kopyalandı.",
+    "linkNotCopied": "Brauzeriniz kopyalamağa icazə vermədi. Keçid budur: {link}",
+    "back": "Geri",
+    "reload": "Yenilə",
+    "copyScreen": "Bu ekranın keçidini kopyala",
+    "search": "Axtar",
+    "settings": "Görünüş ayarları",
+    "duplicate": "Dublikat yarat",
+    "copyName": "{name} (surət)",
+    "duplicated": "Surəti yaradıldı.",
+    "notBrief": "Hər kəsin bir səhər brifinqi var.",
+    "notScript": "Proqramı bu avtomatlaşdırma üçün təsdiqlənib. Bragnan-dan buna bənzər birini də istəyin."
+  },
   "presence": {
     "greeting": "Nə düşünürsünüz?",
     "greetingNamed": "Nə düşünürsünüz, {name}?",
@@ -1311,6 +1330,10 @@
       "label": "Sferanın üstündəki holoqram",
       "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
     },
+    "rightClick": {
+      "label": "Sağ klik Bragnan menyusunu açır",
+      "help": "Faylın, tapşırığın, sorğunun və ya boş yerin üzərində orada nə edə biləcəyinizi göstərir. Yazdığınız və ya seçdiyiniz mətndə, həmçinin Shift basılı olduqda brauzerinizin menyusu həmişəki kimi açılır."
+    },
     "accent": {
       "label": "Rəng",
       "about": "Düymələr, keçidlər və sfera, brauzerlərdə, telefonunuzda və kompüterinizdə. Görülən, diqqət tələb edən və ya uğursuz olan öz rənglərini saxlayır.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Dəyər aralıqdan kənardır.",
       "range": "Dəyər aralıqdan kənardır.",
       "too_many": "Çox sayda maddə.",
+      "too_many_files": "Bir dəfəyə çox oldu: ən çoxu {$filesAtOnce} fayl və qovluq.",
       "too_large": "Çox böyük.",
       "length": "Yanlış uzunluq.",
       "contains_secret": "Gizli məlumata bənzəyir: onu əvəzinə seyfdə saxlayın.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "Bu səhifə bütöv bir məkanla paylaşılır: oradakı hər kəsin siyahısında qalır.",
       "with_password": "Şifrəsi olan səhifəni axtarış sistemləri siyahıya ala bilməz.",
       "domain_taken": "Bu domen ünvanında artıq başqa səhifə var.",
-      "for_pages": "Bu domen bir səhifə üçün saxlanılır: əvvəlcə onu dayandırın."
+      "for_pages": "Bu domen bir səhifə üçün saxlanılır: əvvəlcə onu dayandırın.",
+      "in_trash": "Bu zibil qutusundadır. Əvvəlcə onu bərpa edin.",
+      "not_in_trash": "Yalnız zibil qutusunda olanı həmişəlik silmək olar. Əvvəlcə onu zibil qutusuna köçürün.",
+      "value_circle": "Bu düstur özünə ehtiyac duyur, birbaşa və ya digər məlumatlar vasitəsilə.",
+      "value_unknown": "Bu düstur mövcud olmayan məlumatın adını çəkir.",
+      "value_computed": "Bu hesablanır: onu yazmaq olmaz.",
+      "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Göstər",
       "all": "Bütün fayllar",
+      "recent": "Son",
       "favorites": "Sevimlilər",
       "trash": "Zibil qutusu",
       "sorting": "Sıralama",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Yükləmə uğursuz oldu",
     "dismiss": "Bağla",
     "progress": "{name} yüklənir",
-    "dropHint": "Faylları bu qovluğa yükləmək üçün buraya sürükləyin.",
     "editor": {
       "edit": "Redaktə et",
       "newFile": "Yeni mətn faylı",
@@ -5791,8 +5821,6 @@
     "restore": "Bərpa et",
     "restoreNamed": "{name} bərpa et",
     "deleteForever": "Həmişəlik sil",
-    "deleteForeverNamed": "{name} həmişəlik sil",
-    "deleteForeverConfirm": "“{name}” və onun bütün versiyalarını həmişəlik sil? Bu geri qaytarıla bilməz.",
     "favorite": "Sevimlilərə əlavə et",
     "unfavorite": "Sevimlilərdən çıxar",
     "favoriteNamed": "{name} sevimlilərə əlavə et",
@@ -6033,6 +6061,90 @@
       "edit": "Bu şərhi dəyiş",
       "saveEdit": "Saxla",
       "delete": "Bu şərhi sil"
+    },
+    "explorer": {
+      "side": "Yerlər və qovluqlar",
+      "showSide": "Yerləri və qovluqları göstər",
+      "hideSide": "Yerləri və qovluqları gizlət",
+      "places": "Yerlər",
+      "folders": "Qovluqlar",
+      "drives": "Bulud yaddaşları",
+      "unfold": "{name} daxilindəkiləri göstər",
+      "fold": "{name} daxilindəkiləri gizlət",
+      "forward": "İrəli",
+      "up": "Bir qovluq yuxarı",
+      "new": "Yeni",
+      "show": "Göstər",
+      "sortBy": "Sıralama",
+      "backwards": "Əks sıra ilə",
+      "looks": {
+        "icons": "İkonlar",
+        "list": "Siyahı",
+        "details": "Təfərrüatlar"
+      },
+      "sorts": {
+        "name": "Ad",
+        "modified": "Dəyişdirilmə tarixi",
+        "size": "Ölçü",
+        "type": "Növ"
+      },
+      "sortUp": "Sıralama: {by}",
+      "sortDown": "Sıralama: {by}, əks sıra ilə",
+      "hiddenFiles": "Gizli fayllar",
+      "hiddenFilesAbout": "Adı nöqtə ilə başlayanlar, məsələn .env.",
+      "kinds": {
+        "file": "Fayl",
+        "folder": "Qovluq"
+      },
+      "holds": "{count, plural, =0 {Boş} one {# element} other {# element}}",
+      "count": "{count, plural, one {# element} other {# element}}",
+      "chosen": "{count, plural, one {# seçilib} other {# seçilib}}",
+      "notShown": "{count, plural, one {# gizli fayl göstərilmir} other {# gizli fayl göstərilmir}}",
+      "onlyHidden": "{count, plural, one {Burada yalnız # gizli fayl var. “Göstər” onu göstərir.} other {Burada yalnız # gizli fayl var. “Göstər” onları göstərir.}}",
+      "noRecent": "Son dəyişdirdiyiniz fayllar burada olacaq.",
+      "howToOpen": "Açmaq üçün iki dəfə klikləyin, əlavə seçimlər üçün sağ klikləyin. Əlavə etmək üçün faylları buraya atın.",
+      "isFavorite": "Sevimli",
+      "choose": "{name} seçin",
+      "chooseAll": "Hamısını seç",
+      "chooseNone": "Seçimi təmizlə",
+      "cut": "Kəs",
+      "copy": "Kopyala",
+      "paste": "{count, plural, one {# elementi yapışdır} other {# elementi yapışdır}}",
+      "pasteInto": "Bu qovluğa yapışdır",
+      "moveTo": "Köçür…",
+      "copyTo": "Kopyala…",
+      "moveTitle": "{count, plural, one {# elementi köçür} other {# elementi köçür}}",
+      "copyTitle": "{count, plural, one {# elementi kopyala} other {# elementi kopyala}}",
+      "moveHere": "Bura köçür",
+      "copyHere": "Bura kopyala",
+      "space": "Məkan",
+      "otherSpace": "Həmin məkanın insanları bunu görəcək.",
+      "readOnly": "Bu məkanın fayllarını yalnız oxuya bilərsiniz.",
+      "moved": "{count, plural, one {# element köçürüldü} other {# element köçürüldü}}",
+      "copied": "{count, plural, one {# element kopyalandı} other {# element kopyalandı}}",
+      "trashed": "{count, plural, one {# element zibil qutusuna köçürüldü} other {# element zibil qutusuna köçürüldü}}",
+      "restored": "{count, plural, one {# element bərpa edildi} other {# element bərpa edildi}}",
+      "deleted": "{count, plural, one {# element həmişəlik silindi} other {# element həmişəlik silindi}}",
+      "notCopied": "Kopyalanmadı: {names}.",
+      "foreverOne": "“{name}” bütün versiyaları ilə birlikdə həmişəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.",
+      "forever": "{count, plural, one {# element bütün versiyaları ilə birlikdə həmişəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.} other {# element bütün versiyaları ilə birlikdə həmişəlik silinsin? Bu əməliyyat geri qaytarıla bilməz.}}",
+      "foreverDo": "Həmişəlik sil",
+      "taken": {
+        "title": "Bu ad artıq mövcuddur",
+        "what": "{count, plural, one {Həmin qovluqda artıq bu adla bir şey var:} other {Həmin qovluqda artıq bu adlarla şeylər var:}}",
+        "keep_both": "Hər ikisini saxla",
+        "replace": "Əvəz et",
+        "skip": "Ötür",
+        "about": {
+          "keep_both": "Gələnin adının sonuna nömrə əlavə olunur.",
+          "replace": "Orada olan zibil qutusuna köçürülür, oradan bərpa edə bilərsiniz.",
+          "skip": "Eyni adlı olan yerində qalır. Qalanları köçürülür."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Diskə fayl qoy",
       "find_credentials": "Saxlanmış etimadnamələrdən istifadə et",
       "find_files": "Fayllarda fayl tap",
+      "look_in_folder": "Fayllar bölməsindəki qovluğa bax",
       "find_settings": "Tənzimləmələri tap",
       "find_tools": "Alət axtar",
       "forget_memory": "Yaddaşı unut",
@@ -13505,6 +13618,7 @@
       "read_comments": "Fayldakı şərhləri oxuyun",
       "comment_file": "Fayla şərh edin",
       "write_file": "Fayllarda mətn faylı yaz",
+      "arrange_files": "Fayl və qovluqları səliqəyə sal",
       "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "Məlumat köçürmələrinə bax",
       "list_pages": "Səhifələrə baxın",
       "change_page": "Səhifə yaradın və ya dəyişin",
+      "change_page_data": "Səhifələrin məlumatlarını yaradın və ya dəyişin",
       "find_things": "Nəyisə ünvanına və ya adına görə tapın",
       "delete_things": "Şeyləri silin",
       "addresses_remove": "Ünvanı çıxarın"
@@ -13662,6 +13777,7 @@
       "drive_write": "Bulud yaddaşına yeni fayl yerləşdirir; mövcud faylı heç vaxt əvəz etmir.",
       "find_credentials": "Sayt üçün seyfinizdəki giriş məlumatından və ya açardan istifadə edir, onu göstərmədən.",
       "find_files": "Faylı adına görə tapır, oxumadan.",
+      "look_in_folder": "Fayllarınızdakı bir qovluğun nə saxladığını deyir.",
       "find_settings": "Tənzimləmələrinizi axtarır: hər birinin nə etdiyi, dəyəri və harada olduğu.",
       "find_tools": "Bütün alətlər arasında sorğuya uyğun olanı axtarır.",
       "forget_memory": "Unutmağı istədiyiniz xatirələri silir.",
@@ -13691,6 +13807,7 @@
       "read_comments": "İnsanların faylın yanında yazdıqlarını oxuyur.",
       "comment_file": "Faylın yanında şərh yazır, birinə cavab verir və ya birini həll olunmuş kimi qeyd edir.",
       "write_file": "Fayllarınızda mətn faylı yazır və ya birini dəyişir.",
+      "arrange_files": "Qovluqlar yaradır və fayllarınızın adını dəyişir, onları köçürür, kopyalayır və ya bərpa edir.",
       "write_office_file": "Fayllarınızda Word, Excel və ya PowerPoint faylı yazır.",
       "recall": "Xatırladıqlarını və sənədlərinizi axtarır.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında bir fakt, üstünlük və ya qərarı saxlayır.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Qoşulmuş xidmətlərinizdən köçürmələrin harada olduğunu və birinin niyə ilişdiyini oxuyur.",
       "list_pages": "Səhifələrinizin siyahısını və onlardan birinin nə saxladığını oxuyur.",
       "change_page": "Sizin üçün səhifə yaradır və ya səhifədə olanları əlavə edir, dəyişir və silir.",
+      "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı bir rəqəmi, tarixi və ya yeri dəyişir.",
       "find_things": "Yapışdırdığınız Bragnan ünvanının arxasında nə olduğunu deyir və ya adına görə nəyə sahib olduğunuzu tapır.",
       "delete_things": "Silməyi xahiş etdiyiniz şeyləri silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər, səhifələr, bacarıqlar, fayllar…",
       "addresses_remove": "Ləqəblərinizdən birini və ya müvəqqəti ünvanlarınızı çıxarır."
@@ -13848,6 +13966,7 @@
       "drive_write": "Qoşulmuş diskin qovluğuna yeni fayl qoyur: yazdığı mətn və ya Fayllarınızdan birinin surəti. Eyni adlı faylı heç vaxt əvəz etmir və əvvəlcə sizdən soruşur.",
       "find_credentials": "Anbarınızda sayta uyğun giriş, API açarı və ya ödəniş kartı axtarır, onu yalnız həmin saytda, bu sorğu zamanı istifadə etmək üçün. Model onun mövcud olduğunu və adını öyrənir, heç vaxt şifrəni, açarı və ya kart nömrəsini öyrənmir.",
       "find_files": "Fayllarınızda adının bir sözü ilə faylları tapır, məsələn “pasport” və ya “faktura 2026”: ad, növ və ölçü, başqa alətlə istifadə etmək üçün. Onların nə ehtiva etdiyini oxumur.",
+      "look_in_folder": "Fayllarınızdakı bir qovluğun içindəki qovluq və faylları, onun birinci səviyyəsində və ya zibil qutusunda, ölçüləri və tarixləri ilə, həmçinin paylaşdığınız iş sahələrinin adlarını siyahıya alır. Faylların içində nə olduğunu oxumur.",
       "find_settings": "Parametrlərinizə baxaraq suala cavab vermək və ya dəyişiklik etməzdən əvvəl: hər birinin nə etdiyi, bugünkü dəyəri və tətbiqin harasında olduğunu tapır. Öz-özünə heç nəyi dəyişmir.",
       "find_tools": "Əldə olan alətlər sorğuya uyğun gəlmədikdə uyğun aləti axtarır. Heç bir yeni icazə vermir: tapılan hər alət hələ də bu səhifədəki qaydalara əməl edir.",
       "forget_memory": "Təsvir etdiyiniz xatirələri, bütün əvvəlki versiyaları ilə birlikdə silir. Onlar başqa mənbədən yenidən öyrənilməyəcək.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Fayllarınızda gördüyünüz bir faylın yanındakı şərhləri və cavabları oxuyur, paylaşılan məkanda olan digər insanların şərhləri də daxil olmaqla. Dedikləri məlumat kimi qəbul edilir, heç vaxt əmr kimi deyil.",
       "comment_file": "Bir faylın yanında, heç vaxt içərisində yazmır: şərh, cavab və ya müzakirənin həll olunduğunu bildirir. Faylın məkanındakı hər kəs onu görür, adınızla imzalanmış və köməkçinizdən gəldiyi deyilir və faylı əlavə edən şəxsə xəbər verilir. Burada başqa cür qərar verməsəniz, əvvəlcə sizdən soruşur. Yazdığını silə bilər; özü heç nə silmir.",
       "write_file": "Fayllarınızda mətn faylı yazır (qeydlər, Markdown, kod, CSV, parametrlər) və ya mövcud olan birini tamamilə və ya bir neçə hissəni dəyişir. Hər dəyişiklik yeni bir versiyadır: əvvəlki saxlanılır və siz Fayllarda ona qayıda bilərsiniz. Heç vaxt link ilə paylaşdığınız, zibil qutusundakı və ya oxunduqdan sonra dəyişən faylı dəyişmir. PDF, ofis sənədləri və ya şəkillər üçün deyil.",
+      "arrange_files": "Fayllarınızda qovluqlar yaradır və bir dəfəyə {$filesTidied} fayl və qovluğa qədər onların adını dəyişir, köçürür, kopyalayır və ya zibil qutusundan çıxarır. Ad artıq mövcud olduqda heç nə edilmir: Bragnan sizdən hər ikisini saxlamaq, əvəz etmək və ya kənarda qoymaq istədiyinizi soruşur və əvəz edilən zibil qutusuna gedir. Başqa bir iş sahəsinə, insanlarının görəcəyi bir yerə, bir şey qoymazdan əvvəl sizdən soruşur. Heç nə silmir.",
       "write_office_file": "Fayllarınızda, bu serverdə Word sənədi, Excel iş kitabı və ya PowerPoint təqdimatı yazır: heç bir yerə heç nə göndərilmir. Onun diaqramları və düsturları sonradan dəyişdirilə bilər. Yalnız Fayllarınızdakı şəkillərdən istifadə edir və vebsayta, başqa fayla və ya proqrama çatan düsturları rədd edir. O, yalnız özünün yazdığı faylı yeni versiya kimi yenidən yazır: sizin fayllarınızdan heç biri üzərinə yazılmır.",
       "recall": "Sizin haqqınızda və ona verdiyiniz sənədlər haqqında xatırladıqlarını axtarır, artıq söylədiklərinizlə cavab vermək üçün. Hər nəticə mənbəyi ilə gəlir.",
       "remember": "Sizin və ya tanıdığınız insanlar haqqında davamlı bir fakt, üstünlük, qərar və ya iş üsulunu saxlayır. Yeni dəyər köhnəsini əvəz edir, məsələn, yeni şəhər. Parollar, kart nömrələri və digər sirlər heç vaxt burada saxlanmır və Yaddaşda hər şeyi düzəldə və ya silə bilərsiniz.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
       "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
+      "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayını, tarixi, şəhəri və ya cədvəldən hesablanan cəmi, siz sorğu verdikdə yaradır, dəyişir və ya silir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə buna uyğun dəyişir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Sildiyi məlumat birdəfəlik itir. Kiminsə sizinlə paylaşdığı səhifədə, yalnız həmin səhifəni dəyişməyə icazəniz olduqda, məlumatın dəyərini dəyişir.",
       "find_things": "Bragnan-da nəyinsə ünvanını yapışdırın və ya adını verin: seyf elementi, fayl, tapşırıq, cədvəl, səhifə, avtomatlaşdırma, bacarıq, tətbiq. Bragnan onun nə cür şey olduğunu, adını, statusu və ya ölçüsü kimi bir neçə faktı və ondan nəyin istifadə etdiyini oxuyur. Seyf elementinin şifrəsini və ya açarını heç vaxt oxumur və yalnız özünüz aça biləcəyiniz şeyləri görür. Heç nəyi dəyişmir.",
       "delete_things": "Xahiş etdiyiniz şeyləri, birini və ya bir neçəsini eyni vaxtda həmişəlik silir: seyf elementləri, avtomatlaşdırmalar, cədvəllər və ya onların sütunları, səhifələr, insanlar, bacarıqlar, paketlər və tətbiqlər. Fayllar və qovluqlar zibil qutusuna gedir, oradan onları geri qaytara bilərsiniz. Əvvəlcə hər şeyin adını və ondan nəyin istifadə etdiyini görürsünüz və hər dəfə cavab verirsiniz; seyf elementi üçün heç bir parametr sizin əvəzinizə cavab vermir. Onlardan biri silinə bilmirsə, heç biri silinmir. Tətbiqin saxladığı şeylər qalır, yenidən quraşdırsanız da. Şifrə menecerindən gələn və ya kimsənin sizinlə paylaşdığı element heç vaxt silinmir.",
       "addresses_remove": "Bu Bragnan domenindəki ləqəbi və ya müvəqqəti ünvanı həmişəlik çıxarır: bundan sonra heç nə qəbul etmir və qəbul etdiyi şeylər qalır. Hər dəfə cavab verirsiniz. Əsas ünvanınız poçt qutunuzu saxlayır, ona görə də onu yalnız siz Mənim Bragnan, Ünvanlar bölməsində çıxara bilərsiniz."
@@ -17106,6 +17227,11 @@
       "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
       "do": "Çıxar"
     },
+    "pageValue": {
+      "title": "“{name}” silinsin?",
+      "what": "{count, plural, =0 {Heç bir səhifə ondan istifadə etmir.} one {# səhifə ondan istifadə edir: vidjetləri onun artıq olmadığını deyir.} other {# səhifə ondan istifadə edir: vidjetləri onun artıq olmadığını deyir.}} Bu geri qaytarıla bilməz.",
+      "do": "Sil"
+    },
     "pageShare": {
       "title": "Bu səhifəni {name} ilə paylaşmağı dayandırasınız?",
       "what": "Dərhal onların siyahısından çıxır. Sonra yenidən onlarla paylaşa bilərsiniz.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "Köməkçi bunu qeydiyyat üçün buraya qoymuşdu. O, həmişəlik sizin seyfinizdə qalır.",
     "vaultAddField": "Bu növ elementdə yeri olmayanlar üçün, məsələn, kliyent sirri və ya müştəri nömrəsi. Adını siz seçirsiniz, Bragnan isə onu görmədən istifadə edə bilir.",
     "vaultDuplicate": "Bu elementə əsasən doldurulmuş yeni element açır. Fərqli olanı dəyişib yadda saxlayırsınız. Orijinal olduğu kimi qalır.",
+    "taskDuplicate": "Eyni qeydlər, tarix, prioritet, siyahı və etiketlərlə, əvvəldən görüləcək yeni tapşırıq yaradır. Alt tapşırıqlar, keçidlər və xatırlatmalar kopyalanmır.",
+    "automationDuplicate": "Bundan doldurulmuş yeni avtomatlaşdırma açır. Fərqli olanı dəyişin: yadda saxlayana qədər heç nə yaradılmır.",
     "api": {
       "check": "Xidmətə indi saxlanılmış açarla zəng edir ki, onun hələ də cavab verdiyini görsün. Orada heç nə dəyişmir.",
       "read": "İcazə veriləcək hər şeyi açır ki, qəbul etməzdən əvvəl yoxlayasınız və ya düzəldəsiniz.",
@@ -17553,7 +17681,11 @@
       "invite": "İnsanlar bölməsini açır, orada paylaşılan məkan yaradıb kimsəni dəvət edirsiniz.",
       "put": "Ünvanı olan hər kəs burada sadalanan vidjetləri görür. Səhifəni istənilən vaxt çıxara bilərsiniz.",
       "update": "Ziyarətçilər səhifəni indiki vəziyyətində, eyni ünvanda görür.",
-      "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır."
+      "keep": "Bu seçimləri saxlayır. Ünvan eyni qalır.",
+      "settings": "Bu səhifənin adı, şəkli və rəngi, vidjetlərinin paylaşdığı məlumatlar və onu kimin gördüyü.",
+      "dataNew": "Bir neçə vidjetin istifadə edə biləcəyi rəqəm, tarix, yer və ya seçim əlavə edir.",
+      "dataHere": "Bu səhifənin vidjetlərinə ondan istifadə etməyə imkan verir. Eyni məlumat olaraq qalır: burada dəyişdirilsə, digər səhifələrdə də dəyişir.",
+      "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -17563,7 +17695,8 @@
       "close": "Sessiyanı bitirir. Hələ də orada işləyən əmr dayandırılır.",
       "ctrl": "Yalnız növbəti düymə üçün saxlanılır: əvvəlcə bu, sonra C işləyən əmri dayandırır.",
       "send": "Bu cihazın fayllarını serverə, terminalın yerləşdiyi qovluğa qoyur və onların yolunu əmr sətrində yazır. Başqa heç bir fayl dəyişdirilmir. Faylları terminala da ata bilərsiniz və ya ona şəkil yapışdıra bilərsiniz."
-    }
+    },
+    "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır."
   },
   "asGoal": {
     "title": "Məqsəd",
@@ -17729,7 +17862,6 @@
       "last": "Son kartlar"
     },
     "form": {
-      "edit": "Ad və görünüş",
       "name": "Ad",
       "icon": "Simvol",
       "iconUsual": "Adi olan",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Cədvəl",
         "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
+      },
+      "values": {
+        "name": "Məlumat",
+        "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
       },
       "app": {
         "name": "Tətbiq",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Son fayllar",
         "about": "Ən son əlavə edilən və ya dəyişdirilən fayllar."
+      },
+      "folder": {
+        "name": "Fayllar və qovluqlar",
+        "about": "Fayllarınızın bələdçisi, seçdiyiniz qovluqda açılır."
+      },
+      "file": {
+        "name": "Fayla qısayol",
+        "about": "Əlçatan bir fayl və ya bir qovluq: bir kliklə açılır."
       },
       "mail": {
         "name": "Oxunmamış e-poçt",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Şəkil seç",
       "imageNone": "Uyğun şəkil yoxdur.",
       "imageUpload": "Şəkil yüklə",
-      "someRows": "{total} sətirdən {shown}."
+      "someRows": "{total} sətirdən {shown}.",
+      "folder": "Qovluq",
+      "folderAbout": "Açıldığı qovluq.",
+      "folderChoose": "Qovluq seçin",
+      "folderNone": "Uyğun qovluq yoxdur.",
+      "last": "Son qovluğa qayıdın",
+      "lastAbout": "Hər cihazda, qaldığınız yerdən yenidən açılır.",
+      "what": "Nəyi açır",
+      "file": "Fayl",
+      "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+      "fileChoose": "Fayl seçin",
+      "fileNone": "Uyğun fayl yoxdur."
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "Terminal İdarəetmə, Xüsusiyyətlərdə söndürülüb.",
       "notYours": "Terminalı yalnız bu Bragnanı idarə edənlər aça bilər."
+    },
+    "file": {
+      "gone": "Artıq orada deyil və ya sizinlə paylaşılmır."
+    },
+    "settings": {
+      "open": "Parametrlər",
+      "title": "Bu səhifənin parametrləri",
+      "tabs": {
+        "looks": "Ad və görünüş",
+        "data": "Məlumat",
+        "sharing": "Paylaşma"
+      }
+    },
+    "data": {
+      "title": "Bu səhifənin məlumatları",
+      "intro": "Qonaq sayı, tarix, yer: bir dəfə yazın, ondan istifadə edən hər bir vidjet bu səhifədə və digər səhifələrinizdə buna uyğun dəyişsin. Bragnan da siz sorğu verdikdə onu dəyişə bilər.",
+      "introSeen": "Bu səhifənin vidjetlərinin paylaşdığı şeylər. Hər birinin dəyəri vidjetlərdə, səhifəni dəyişməyə icazəsi olanlar tərəfindən dəyişdirilir.",
+      "none": "Hələ məlumat yoxdur.",
+      "full": "Sizdə {max} məlumat var, ola biləcəyi qədər çox. Başqa birini əlavə etmək üçün birini silin.",
+      "new": "Yeni məlumat",
+      "change": "Bu məlumatı dəyiş",
+      "make": "Yarat",
+      "elsewhere": "Digər məlumatlarınız",
+      "here": "Burada istifadə et",
+      "edit": "“{name}” dəyişdir",
+      "delete": "“{name}” sil",
+      "nothing": "Hələ heç nə yoxdur",
+      "workedOut": "Hesablanmış",
+      "workedOutAbout": "Bu, düsturdan və ya cədvəldən gəlir. Özü dəyişir və yazılmır.",
+      "onEvery": "Bütün səhifələrinizdə",
+      "onSome": "{count, plural, =0 {Heç bir səhifədə} one {# səhifədə} other {# səhifədə}}",
+      "label": "Ad",
+      "labelAbout": "İnsanların oxuduğu şey, məsələn “Qonaqlar”.",
+      "nameStays": "Qeyddə və ya başlıqda {name} yazın. Bu ad heç vaxt dəyişmir, ona görə də ondan istifadə edən şeylər işləməyə davam edir.",
+      "kind": "Nədir",
+      "kinds": {
+        "number": {
+          "name": "Rəqəm",
+          "about": "Miqdar, qiymət, faiz"
+        },
+        "text": {
+          "name": "Mətn",
+          "about": "Bir neçə söz"
+        },
+        "date": {
+          "name": "Tarix",
+          "about": "Bir gün"
+        },
+        "choice": {
+          "name": "Seçim",
+          "about": "Siyahıda göstərdiyiniz seçimlərdən biri"
+        },
+        "switch": {
+          "name": "Bəli və ya xeyr",
+          "about": "Açıq və ya bağlı"
+        },
+        "place": {
+          "name": "Yer",
+          "about": "Hava proqnozu və ya xəritə üçün şəhər"
+        },
+        "places": {
+          "name": "Yerlərin siyahısı",
+          "about": "Sıra ilə bir neçə yer, hər biri gün və qeydlə"
+        }
+      },
+      "from": "Haradan gəlir",
+      "ways": {
+        "typed": "Yazılmış",
+        "formula": "Düstur",
+        "table": "Cədvəl"
+      },
+      "waysAbout": {
+        "typed": "Siz onu burada və ya vidcetdə yazırsınız.",
+        "formula": "O, digər məlumatlarınızdan hesablanır və onları izləyir.",
+        "table": "O, cədvəlin sətirlərini sayır və ya sütunlarından birini toplayır, həmişə aktualdır."
+      },
+      "formula": "Düstur",
+      "formulaAbout": "Məsələn qiymət * qonaqlar. Həmçinin: round, min, max, avg, if və bugünkü gün üçün today. Tarix günlərin sayıdır: iki tarix çıxılır.",
+      "putIn": "Yerləşdirin:",
+      "viewAbout": "Yalnız bu görünüşün göstərdiyi sətirlər.",
+      "counted": "Nə sayılır",
+      "rows": "Sətirlərin sayı",
+      "choices": "Seçimlər",
+      "choicesAbout": "Birini yazın, sonra Enter basın.",
+      "unit": "Vahid",
+      "unitAbout": "Birini seçin və ya “qonaqlar” kimi bir söz yazın.",
+      "unitNone": "Yoxdur",
+      "units": "Vahidlər",
+      "min": "Ən az",
+      "max": "Ən çox",
+      "step": "Addım",
+      "limitsAbout": "Bunlar boş qala bilər. Ən az və ən çox olduqda sürüşdürmə göstərilir.",
+      "worth": "Dəyəri",
+      "everywhere": "Bütün səhifələrinizdə",
+      "everywhereAbout": "Bağlı olduqda, yalnız seçdiyiniz səhifələr ondan istifadə edə bilər. Səhifəni görənlər yalnız həmin səhifənin istifadə etdiyi məlumatları alır.",
+      "pages": "Ondan istifadə edə bilən səhifələr",
+      "pagesChoose": "Səhifələri seç",
+      "yes": "Bəli",
+      "no": "Xeyr",
+      "gone": "“{name}” artıq bu səhifənin məlumatlarında yoxdur.",
+      "problem": {
+        "formula": "Bu düstur heç nə vermir: içində nəsə səhv yazılıb və ya sıfıra bölür.",
+        "missing": "Onun düsturu boş və ya silinmiş məlumat tələb edir.",
+        "table": "Onun cədvəli, görünüşü və ya sütunu yoxdur və ya siz onu görə bilmirsiniz."
+      },
+      "waits": "Məlumatını gözləyir: boşdur və ya silinib.",
+      "tableWaits": "Onun sətirləri boş və ya silinmiş məlumatı izləyir. Onları görmək üçün doldurun.",
+      "placeAdd": "Yer əlavə et",
+      "placeUp": "“{name}” adlı yeri yuxarı köçür",
+      "placeDown": "“{name}” adlı yeri aşağı köçür",
+      "placeRemove": "“{name}” adlı yeri sil",
+      "placeDay": "“{name}” adlı yerdə gün",
+      "placeDayHint": "Gün",
+      "placeNote": "“{name}” haqqında qeyd",
+      "placeNoteHint": "Qeyd",
+      "shown": "Nə göstərir",
+      "shownAbout": "Hər biri vidcetdə dəyişdirilə bilər, əgər hesablanmırsa.",
+      "choose": "Seç",
+      "follows": "Rəqəmlərinin izlədiyi məlumat",
+      "followsAbout": "Bu cavabın eyni adlı formulu və ya idarə elementi dəyərini oradan alır.",
+      "noneToFollow": "Bu səhifənin məlumatlarında rəqəm, tarix və ya bəli/xeyr yoxdur.",
+      "whose": "Haradan gəlir",
+      "own": {
+        "place": "Bir şəhər",
+        "date": "Bir gün"
+      },
+      "shared": "Səhifənin məlumatları",
+      "followed": "Hansı",
+      "followedAbout": "O dəyişdikdə, bu vidcet də dəyişir.",
+      "where": "Yalnız uyğun gələn sətirlər",
+      "whereAbout": "Cədvəl bu səhifənin məlumatlarını izləyir: onu dəyişin, digər sətirlər göstərilir.",
+      "whereAdd": "Məlumatı izlə",
+      "whereNone": "Bu səhifənin heç bir məlumatı bu cədvəlin sütunu ilə uyğun gəlmir.",
+      "whereColumn": "{n} şərtinin sütunu",
+      "whereValue": "{n} şərtinin məlumatı",
+      "whereRemove": "{n} şərtini sil"
     }
   },
   "signInProtection": {

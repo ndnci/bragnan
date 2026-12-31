@@ -168,7 +168,17 @@ async fn serve(key: &signature::Ed25519KeyPair, main: Option<&str>) -> (String, 
     let files = |State(seen): State<Shared>| async move {
         let version = seen.file.lock().unwrap().0;
         let file = json!({ "id": FILE, "name": "notes.md", "size": 4, "current_version": version });
-        Json(json!({ "files": [file], "folders": [] }))
+        Json(json!({ "files": [file], "folders": [{ "id": "work", "name": "Work" }] }))
+    };
+    // The name is taken until somebody says what to do then.
+    let arrange = |State(seen): State<Shared>, Json(sent): Json<Value>| async move {
+        let told = !sent["when_taken"].is_null();
+        seen.hear("arrange", sent);
+        Json(if told {
+            json!({ "done": 2, "taken": [], "failed": [] })
+        } else {
+            json!({ "done": 0, "taken": [{ "name": "notes.md", "folder": false }], "failed": [] })
+        })
     };
     let app = Router::new()
         .route(
@@ -195,6 +205,7 @@ async fn serve(key: &signature::Ed25519KeyPair, main: Option<&str>) -> (String, 
         .route("/api/v1/runs/{id}/cancel", post(cancel))
         .route("/api/v1/files", get(files))
         .route("/api/v1/files/upload", post(upload))
+        .route("/api/v1/files/arrange", post(arrange))
         .route(
             "/api/v1/files/{id}/content",
             get(|State(s): State<Shared>| async move { s.file.lock().unwrap().1.clone() }),
@@ -405,6 +416,30 @@ async fn it_follows_a_former_address_that_only_sends_elsewhere() {
     assert_eq!(code, Some(0), "{err}");
     assert_eq!(at_new.last("run")["text"], "Hello");
     assert_eq!(kept_address(&home), json!(new));
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn files_move_and_a_name_already_there_is_asked_about() {
+    let (url, seen) = instance().await;
+    let home = Home::new();
+    paired(&home, &url, &seen).await;
+    let (code, _, err) = said(
+        &home
+            .run(&["files", "mv", "notes.md", "Work/", "--in", "Work"], "")
+            .await,
+    );
+    assert!(
+        code == Some(1) && err.contains("notes.md") && err.contains("--same-name"),
+        "{err}"
+    );
+    let copy = ["files", "cp", "notes.md", "Work/", "--same-name", "keep-both"];
+    let (code, _, err) = said(&home.run(&copy, "").await);
+    assert_eq!(code, Some(0), "{err}");
+    assert!(err.contains("Copied: 2"), "{err}");
+    let asked = json!({
+        "action": "copy", "files": [FILE], "folders": ["work"], "folder_id": null, "when_taken": "keep_both",
+    });
+    assert_eq!(seen.last("arrange"), asked);
 }
 
 #[tokio::test(flavor = "multi_thread")]

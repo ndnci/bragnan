@@ -675,6 +675,18 @@ enum FolderCmd {
     },
 }
 
+#[derive(clap::Args)]
+struct FilesTo {
+    #[arg(required = true)]
+    files: Vec<String>,
+    /// The folder they go to, such as Work/2027; without it, outside any folder
+    #[arg(long = "in", value_name = "FOLDER")]
+    folder: Option<String>,
+    /// What to do when a name is already there; without it, nothing is done and you are told
+    #[arg(long, value_name = "WHAT")]
+    same_name: Option<things::SameName>,
+}
+
 #[derive(Subcommand)]
 enum FileCmd {
     /// Bring one to this computer
@@ -697,6 +709,10 @@ enum FileCmd {
     },
     /// Edit a text file in your own editor ($EDITOR), and keep the earlier version
     Edit { file: String },
+    /// Move files and folders to another folder; a folder is written with a `/` at its end, such as Work/2027/
+    Mv(FilesTo),
+    /// Copy files and folders, with everything inside
+    Cp(FilesTo),
     /// Put one in the trash
     Trash { file: String },
     /// The notes a note names between double brackets, and those that name it
@@ -988,12 +1004,13 @@ enum PageCmd {
         #[arg(long)]
         start: Option<String>,
     },
-    /// Put something on one: note, table, app, agenda, tasks, inbox, automations, clock, ask
+    /// Put something on one: note, table, values, app, agenda, tasks, inbox, automations, clock, ask
     Put {
         page: String,
         kind: String,
         /// What it shows, such as text=Milk, table=Prospects, zone=Asia/Tokyo, city=Lyon, day=2027-07-14, minutes=25,
-        /// file=<id> or link="News https://example.com" (one for each); title= and colour= for its looks
+        /// file=<id> or link="News https://example.com" (one for each); data=guests,start for what widgets share, and
+        /// where=City:destination for the rows of a table that match it; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,
     },
@@ -1002,6 +1019,42 @@ enum PageCmd {
         page: String,
         #[arg(value_name = "WIDGET")]
         tile: String,
+    },
+    /// The data that the widgets share: a number of guests, a date, a place; of one page, or all of them
+    Data { page: Option<String> },
+    /// Change what some data is worth: every widget that uses it follows. With --kind, make it
+    Set {
+        #[arg(value_name = "DATA")]
+        name: String,
+        /// 4, 2027-05-01, yes, a city, or cities separated by ; and "" to empty it
+        value: Option<String>,
+        /// What new data is
+        #[arg(long, value_parser = ["number", "text", "date", "choice", "switch", "place", "places"])]
+        kind: Option<String>,
+        /// Of a number: EUR, km, guests
+        #[arg(long)]
+        unit: Option<String>,
+        #[arg(long)]
+        min: Option<f64>,
+        #[arg(long)]
+        max: Option<f64>,
+        /// Of a choice, separated by commas
+        #[arg(long, value_delimiter = ',')]
+        choices: Vec<String>,
+        /// Compute it from other data: "price * guests"; "" to type it again
+        #[arg(long, conflicts_with = "value")]
+        formula: Option<String>,
+        /// Only for this page (one for each); without it, all of them can use it
+        #[arg(long, value_name = "PAGE")]
+        on: Vec<String>,
+    },
+    /// Delete some data of pages
+    Forget {
+        #[arg(value_name = "DATA")]
+        name: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
     },
     /// Choose the one that opens when you come to Bragnan; without a page, the home screen does
     First { page: Option<String> },
@@ -1556,6 +1609,12 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(FileCmd::Put { files, folder }) => things::put(c, &files, folder.as_deref(), out).await?,
             Some(FileCmd::Edit { file }) => things::edit(c, &file, out).await?,
+            Some(FileCmd::Mv(to)) => {
+                things::arrange(c, "move", &to.files, to.folder.as_deref(), to.same_name, out).await?
+            }
+            Some(FileCmd::Cp(to)) => {
+                things::arrange(c, "copy", &to.files, to.folder.as_deref(), to.same_name, out).await?
+            }
             Some(FileCmd::Trash { file }) => things::trash(c, &file, out).await?,
             Some(FileCmd::Linked { file }) => notes::linked(c, &file, out).await?,
             Some(FileCmd::Comments { file }) => notes::comments(c, &file, out).await?,
@@ -1653,6 +1712,30 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::Data { page }) => pages::data(c, page.as_deref(), out).await?,
+            Some(PageCmd::Set {
+                name,
+                value,
+                kind,
+                unit,
+                min,
+                max,
+                choices,
+                formula,
+                on,
+            }) => {
+                let how = pages::Datum {
+                    kind,
+                    unit,
+                    min,
+                    max,
+                    choices,
+                    formula,
+                    on,
+                };
+                pages::set(c, &name, value.as_deref(), how, out).await?
+            }
+            Some(PageCmd::Forget { name, yes }) => pages::forget(c, &name, yes, out).await?,
             Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
             Some(PageCmd::Picture {
                 page,

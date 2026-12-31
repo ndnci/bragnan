@@ -17,7 +17,7 @@ import { AccentPicker } from "@/components/AccentPicker";
 import { HomeLayout } from "@/components/layouts/HomeLayout";
 import { FirstPage } from "@/components/pages/FirstPage";
 import { canKeep, keeps, setKeeps, useOffline } from "@/lib/offline/device";
-import { CARD_HOURS, useAccentChoice, useCardHours, useHologram } from "@/lib/preferences";
+import { CARD_HOURS, useAccentChoice, useCardHours, useHologram, useRightClick } from "@/lib/preferences";
 import { menuFor, sectionsFor, useOffered } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import { lastSeen } from "@/lib/sections";
@@ -338,6 +338,7 @@ function General() {
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
           mb="sm"
         />
+        <RightClickSwitch />
         <OfflineSwitch />
       </section>
       <ProfileForm
@@ -394,6 +395,22 @@ function HologramSwitch() {
       onChange={(e) => setOn(e.currentTarget.checked)}
       mb="sm"
       data-testid="hologram-switch"
+    />
+  );
+}
+
+/** Whether a right-click opens the menu of Bragnan. */
+function RightClickSwitch() {
+  const t = useTranslations("settings.rightClick");
+  const [on, setOn] = useRightClick();
+  return (
+    <Switch
+      label={t("label")}
+      description={t("help")}
+      checked={on}
+      onChange={(e) => setOn(e.currentTarget.checked)}
+      mb="sm"
+      data-testid="right-click-switch"
     />
   );
 }

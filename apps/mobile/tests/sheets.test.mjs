@@ -6,6 +6,13 @@ import { test } from "node:test";
 
 const root = join(import.meta.dirname, "..");
 
+/** A sheet with the components of its own file that it shows. */
+const whole = (sheet, text) =>
+  [...sheet.matchAll(/<([A-Z]\w*)/g)].reduce(
+    (seen, [, name]) => seen + (text.match(new RegExp(`function ${name}\\b[^]*?\\n}\\n`))?.[0] ?? ""),
+    sheet,
+  );
+
 test("every sheet scrolls, or holds a list that does", () => {
   const cut = ["app", "src"].flatMap((dir) =>
     readdirSync(join(root, dir), { recursive: true })
@@ -14,7 +21,9 @@ test("every sheet scrolls, or holds a list that does", () => {
         const text = readFileSync(join(root, dir, file), "utf8");
         const sheets = text.match(/<Sheet\b[^]*?<\/Sheet>/g) ?? [];
         const lists = /<ScrollView\b/.test(text);
-        return sheets.some((s) => !/^<Sheet\s[^]*?\bscrolls\b/.test(s) && !lists && !/<PickList\b/.test(s));
+        return sheets.some(
+          (s) => !/^<Sheet\s[^]*?\bscrolls\b/.test(s) && !lists && !/<PickList\b/.test(whole(s, text)),
+        );
       }),
   );
   assert.deepEqual(cut, []);

@@ -69,6 +69,7 @@ export function GuidanceLine({ place, name }: { place: GuidancePlace; name: stri
           leftSection={<IconPencil size={14} aria-hidden="true" />}
           // Its words first, or who speaks to their computer could not press what they read.
           aria-label={`${change}: ${t("editWho", { name })}`}
+          data-info={tips(`guidance.${place.kind}`)}
           disabled={!g.can_change}
           onClick={() => setEditing(true)}
         >

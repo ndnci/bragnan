@@ -377,6 +377,7 @@
   "looked_at_page_s": "Se consultaron {n} página(s).",
   "made_the_page": "Se creó la página «{page}».",
   "changed_the_page": "Se modificó la página «{page}».",
+  "changed_the_data_of_pages": "Se cambiaron los datos de las páginas ({n}).",
   "found_thing_s_in_bragnan": "Se encontraron {found} cosa(s) en Bragnan.",
   "delete": "Eliminar:",
   "the_column_of_the_table": "La columna «{name}» de la tabla «{table}», con lo que contiene",
@@ -418,5 +419,16 @@
   "marked_email_s_of_as_unread": "Se marcaron {n} correo(s) de {address} como no leídos.",
   "sorted_emails_of": "Se ordenaron correos de {address}.",
   "no_email_was_moved": "No se movió ningún correo.",
-  "put_the_rest_of_this_work_off_to": "El resto de este trabajo se aplaza hasta: {when}."
+  "put_the_rest_of_this_work_off_to": "El resto de este trabajo se aplaza hasta: {when}.",
+  "looked_in_the_trash_of_files": "Papelera de Archivos consultada.",
+  "looked_in_the_folder": "Carpeta «{name}» consultada.",
+  "looked_in_files": "Archivos consultados.",
+  "made_the_folder_in_files": "Carpeta «{name}» creada en Archivos.",
+  "renamed_to": "Cambiado el nombre de «{before}» a «{now}».",
+  "copied_item_s_in_files": "Copiado(s) {n} elemento(s) en Archivos.",
+  "took_item_s_out_of_the_trash": "Sacado(s) {n} elemento(s) de la papelera.",
+  "moved_item_s_in_files": "Movido(s) {n} elemento(s) en Archivos.",
+  "move_to_the_space_whose_people": "Mover al espacio «{space}», cuyas personas lo verán: {names}",
+  "copy_to_the_space_whose_people": "Copiar al espacio «{space}», cuyas personas lo verán: {names}",
+  "make_a_folder_in_the_space": "Crear una carpeta en el espacio «{space}»: {names}"
 }

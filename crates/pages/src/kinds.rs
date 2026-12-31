@@ -16,6 +16,12 @@ const MAX_NOTE: usize = 10_000;
 /// Shortcuts of one tile, and the minutes of a timer (`packages/client/src/pages.ts`).
 const MAX_LINKS: usize = 24;
 const MAX_MINUTES: i64 = 1440;
+/// Data that one widget names, and conditions of a table that follow some (ADR-0285).
+const MAX_NAMES: usize = 40;
+const MAX_WHERE: usize = 10;
+/// Those the caller can see.
+const FILE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)";
+const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
 pub struct Kind {
@@ -120,6 +126,18 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 .await?;
                 kept.insert("run_id".into(), json!(run));
             }
+            // Its controls and its formulas follow the data of the same name.
+            let follows = names(given, "follows")?;
+            if !follows.is_empty() {
+                kept.insert("follows".into(), json!(follows));
+            }
+        }
+        "values" => {
+            let shown = names(given, "values")?;
+            if shown.is_empty() {
+                return Err(Error::field("values", "required"));
+            }
+            kept.insert("values".into(), json!(shown));
         }
         "note" => {
             kept.insert("text".into(), json!(long(MAX_NOTE)?));
@@ -148,6 +166,10 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 }
                 kept.insert("view_id".into(), json!(view));
             }
+            let conditions = follows_in(given, &bragnan_tables::fields(tx, table).await?)?;
+            if !conditions.is_empty() {
+                kept.insert("where".into(), json!(conditions));
+            }
         }
         "app" => {
             let app = text("app").ok_or_else(|| Error::field("app", "required"))?;
@@ -174,6 +196,16 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 }
                 kept.insert("zone".into(), json!(zone));
             }
+        }
+        // The place or the day of a value that others follow too (ADR-0285).
+        "weather" if given.contains_key("place_value") => {
+            kept.insert("place_value".into(), json!(name(given, "place_value")?));
+            if text("unit") == Some("fahrenheit") {
+                kept.insert("unit".into(), json!("fahrenheit"));
+            }
+        }
+        "countdown" if given.contains_key("day_value") => {
+            kept.insert("day_value".into(), json!(name(given, "day_value")?));
         }
         "weather" => {
             let place = text("place").ok_or_else(|| Error::field("place", "required"))?;
@@ -223,19 +255,86 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
         }
         "image" => {
             let file = id("file_id")?.ok_or_else(|| Error::field("file_id", "required"))?;
-            there(
-                tx,
-                "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)",
-                file,
-                "file_id",
-            )
-            .await?;
+            there(tx, FILE, file, "file_id").await?;
             kept.insert("file_id".into(), json!(file));
+        }
+        // One file or one folder, that a press opens.
+        "file" => {
+            if let Some(file) = id("file_id")? {
+                there(tx, FILE, file, "file_id").await?;
+                kept.insert("file_id".into(), json!(file));
+            } else {
+                let folder = id("folder_id")?.ok_or_else(|| Error::field("file_id", "required"))?;
+                there(tx, FOLDER, folder, "folder_id").await?;
+                kept.insert("folder_id".into(), json!(folder));
+            }
+        }
+        // The explorer, on the folder it opens with: the root of the files without one.
+        "folder" => {
+            if let Some(folder) = id("folder_id")? {
+                there(tx, FOLDER, folder, "folder_id").await?;
+                kept.insert("folder_id".into(), json!(folder));
+            }
+            if given.get("last").and_then(Value::as_bool) == Some(true) {
+                kept.insert("last".into(), json!(true));
+            }
         }
         // The others show what the person has: there is nothing to say.
         _ => {}
     }
     Ok(Value::Object(kept))
+}
+
+/// The one value a widget follows.
+fn name<'a>(given: &'a Map<String, Value>, key: &str) -> Result<&'a str, Error> {
+    given
+        .get(key)
+        .and_then(Value::as_str)
+        .filter(|n| crate::values::is_name(n))
+        .ok_or_else(|| Error::field(key, "invalid"))
+}
+
+/// The names of the data a widget uses, each once.
+fn names(given: &Map<String, Value>, key: &str) -> Result<Vec<String>, Error> {
+    let mut out: Vec<String> = Vec::new();
+    let said = given.get(key).and_then(Value::as_array).into_iter().flatten();
+    for name in said {
+        let name = name
+            .as_str()
+            .filter(|n| crate::values::is_name(n))
+            .ok_or_else(|| Error::field(key, "invalid"))?;
+        if !out.iter().any(|n| n == name) {
+            out.push(name.to_owned());
+        }
+    }
+    if out.len() > MAX_NAMES {
+        return Err(Error::field(key, "too_many"));
+    }
+    Ok(out)
+}
+
+/// Only the rows whose column is what a value is worth: `[{ "field", "value" }]`.
+fn follows_in(given: &Map<String, Value>, columns: &[bragnan_tables::Field]) -> Result<Vec<Value>, Error> {
+    let said: Vec<&Value> = given
+        .get("where")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .collect();
+    if said.len() > MAX_WHERE {
+        return Err(Error::field("where", "too_many"));
+    }
+    said.into_iter()
+        .map(|c| {
+            let text = |key: &str| c.get(key).and_then(Value::as_str);
+            let field = text("field").and_then(|f| bragnan_tables::find(columns, f));
+            let value = text("value").filter(|v| crate::values::is_name(v));
+            match (field, value) {
+                (Some(f), Some(v)) => Ok(json!({ "field": f.key, "value": v })),
+                _ => Err(Error::field("where", "invalid")),
+            }
+        })
+        .collect()
 }
 
 /// A shortcut: a site, never a script nor an address with a password in it.

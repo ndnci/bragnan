@@ -3,9 +3,11 @@
 import { Checkbox } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useUpdateTask } from "@/lib/api";
+import { useThing } from "@/lib/thing";
 import { DisabledReason } from "../../Explain";
 import { Empty, useNotify } from "../ui";
 import { TaskMeta, type Task } from "./meta";
+import { useTaskActs } from "./useTaskActs";
 
 /** Tasks as a list: tick to finish, select to open. */
 export function TaskRows({
@@ -33,8 +35,13 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (id: string) => 
   const update = useUpdateTask();
   const notify = useNotify();
   const done = task.status === "done";
+  const thing = useThing(useTaskActs(task, onOpen));
   return (
-    <li className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+    <li
+      ref={thing}
+      data-thing={task.title}
+      className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+    >
       <DisabledReason
         reason={!task.can_edit ? t("editor.readOnly") : task.blocked && !done ? t("blockedInfo") : null}
       >
@@ -45,6 +52,7 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (id: string) => 
           checked={done}
           disabled={!task.can_edit || (task.blocked && !done) || update.isPending}
           aria-label={done ? t("reopen", { title: task.title }) : t("complete", { title: task.title })}
+          data-does={done ? undefined : t("alone.done")}
           onChange={() =>
             update.mutate({ id: task.id, status: done ? "todo" : "done" }, { onError: notify.error })
           }

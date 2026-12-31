@@ -310,7 +310,8 @@
     "close": "Chiudi",
     "done": "Fatto",
     "monthBefore": "Mese precedente",
-    "monthAfter": "Mese successivo"
+    "monthAfter": "Mese successivo",
+    "noDay": "Nessun giorno"
   },
   "api": {
     "title": "Collegare {name}?",

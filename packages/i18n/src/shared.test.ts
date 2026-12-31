@@ -13,7 +13,7 @@ const demoFile = join(messages, "shared", "mobile-demo.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
-  common: { copy: string; cancel: string; save: string; saved: string };
+  common: { copy: string; cancel: string; save: string; saved: string; currencies: { common: string } };
   apps: { public: Texts };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
@@ -53,13 +53,13 @@ interface Web {
   work: { use: Texts };
   serverTerminal: Texts;
   healthData: Texts & { days: Texts };
-  files: Texts & { linked: Texts; comments: Texts };
+  files: Texts & { linked: Texts; comments: Texts; explorer: Texts };
   menu: { items: { tables: { label: string } } };
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
   tips: { pages: Texts; goal: Record<string, string> };
   workspaces: { symbols: Texts };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
-  tables: Texts & { phone: Texts; empty: string; none: { about: string } };
+  tables: Texts & { phone: Texts; looks: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
   inbox: Texts & { kinds: Texts; subjects: Texts & { delivery: Texts }; reminders: Texts };
   drives: { more: string };
@@ -158,6 +158,10 @@ function shared() {
               ...only(
                 web.files,
                 "search noMatch emptyFavorites emptyTrash byAgent deletedOn newFolder folderName create favoriteNamed unfavoriteNamed trashNamed trashed restoreNamed views scan scanInfo path",
+              ),
+              explorer: only(
+                web.files.explorer,
+                "moveTo copyTo moveTitle copyTitle moved copied notCopied noRecent taken holds up",
               ),
             },
             memory: web.memory.statuses,
@@ -380,7 +384,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -394,11 +398,17 @@ function shared() {
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
               arrangeInfo: web.tips.pages.arrange,
+              measures: only(web.tables.looks, "measureOf"),
+              currencies: web.common.currencies.common,
+              refused: only(
+                web.errors.fields,
+                "required invalid length too_many out_of_range value_circle value_unknown value_computed value_needed",
+              ),
               cancel: web.common.cancel,
               turns: web.memory.people.turns,
               goal: only(web.goals, "turn states"),
               symbols: web.workspaces.symbols,
-              sure: only(web.confirms, "page pageTile pageShare pageLeave publicPage"),
+              sure: only(web.confirms, "page pageTile pageShare pageLeave pageValue publicPage"),
             },
             tables: {
               title: web.menu.items.tables.label,

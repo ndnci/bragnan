@@ -90,6 +90,7 @@ pub const CATALOG: &[Setting] = &[
     setting("language", "general", "settings.language", "Language of the app and of Bragnan's answers.", Kind::Choice { values: validate::LOCALES }),
     setting("theme", "general", "settings.theme", "Light or dark appearance, or the system's.", Kind::Choice { values: validate::THEMES }),
     setting("hologram", "home", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
+    setting("right_click", "general", "settings.rightClick.label", "A right-click in a browser opens the menu of Bragnan, with what can be done with the thing under the pointer. Off: the menu of the browser opens everywhere. With Shift held, the browser's always opens.", TOGGLE),
     setting("layout", "home", "settings.layout.label", "How the home screen is arranged in a browser. instance: as the administrators chose for who chooses nothing. presence: the sphere, and one answer at a time. presence-thread: the sphere, and under it every exchange of the topic, one after the other, as in a messaging app. presence-wide: on a wide screen, the sphere and what it is doing on the left, a large answer on the right. classic: the requests in a column on the left, the conversation as a thread, no sphere. workbench: the requests, the conversation, and on the right the live view with the answer under it. focus: one large answer and nothing else, the requests behind a button.", Kind::Choice { values: layouts::CHOICES }),
     setting("layout_phone", "home", "settings.layout.phoneLabel", "How the home screen is arranged on a phone: in the phone app, and in the browser of a phone. same: as on a wide screen, in the room there is. presence: the sphere, and one answer at a time. presence-thread: a conversation as in a messaging app, with a small sphere at the top. classic: the same without the sphere. focus: one answer at a time, over the whole screen; a swipe goes to the other questions of the topic.", Kind::Choice { values: layouts::PHONES }),
     setting("first_page", "home", "pages.first.label", "What opens when the person comes to Bragnan, in a browser and in the phone app: one of their pages, by its name, or `none` for the ordinary home screen, which stays one press away. A page that is deleted, or no longer shown to them, gives way to the home screen.", Kind::Page),
@@ -291,6 +292,7 @@ impl Snapshot {
             "language" => json!(u.locale),
             "theme" => json!(u.theme),
             "hologram" => json!(u.preferences.hologram),
+            "right_click" => json!(u.preferences.right_click),
             "layout" => json!(u.preferences.layout),
             "layout_phone" => json!(u.preferences.layout_phone),
             "first_page" => json!(match u.preferences.first_page.as_str() {
@@ -527,6 +529,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "language"
         | "theme"
         | "hologram"
+        | "right_click"
         | "layout"
         | "layout_phone"
         | "first_page"
@@ -565,6 +568,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "hologram" => {
                     u.preferences = Some(PreferencesUpdate {
                         hologram: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "right_click" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        right_click: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

@@ -310,7 +310,8 @@
     "close": "Sulje",
     "done": "Valmis",
     "monthBefore": "Edellinen kuukausi",
-    "monthAfter": "Seuraava kuukausi"
+    "monthAfter": "Seuraava kuukausi",
+    "noDay": "Ei päivää"
   },
   "api": {
     "title": "Yhdistä {name}?",

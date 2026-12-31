@@ -54,6 +54,25 @@
       "previousYears": "Earlier years"
     }
   },
+  "rightClick": {
+    "open": "Open",
+    "close": "Close",
+    "more": "More",
+    "newTab": "Open in a new tab",
+    "copyLink": "Copy the link",
+    "linkCopied": "Link copied.",
+    "linkNotCopied": "Your browser did not allow copying. Here is the link: {link}",
+    "back": "Back",
+    "reload": "Reload",
+    "copyScreen": "Copy the link to this screen",
+    "search": "Search",
+    "settings": "Appearance settings",
+    "duplicate": "Duplicate",
+    "copyName": "{name} (copy)",
+    "duplicated": "Duplicated.",
+    "notBrief": "Each person has one morning brief.",
+    "notScript": "Its program was approved for this automation. Ask Bragnan for another one like it."
+  },
   "presence": {
     "greeting": "What’s on your mind?",
     "greetingNamed": "What’s on your mind, {name}?",
@@ -1311,6 +1330,10 @@
       "label": "Hologram above the sphere",
       "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
     },
+    "rightClick": {
+      "label": "Right-click opens the menu of Bragnan",
+      "help": "On a file, a task, a request or an empty place, it shows what you can do there. On text you are writing or have selected, and with Shift held, the menu of your browser opens as usual."
+    },
     "accent": {
       "label": "Colour",
       "about": "Buttons, links and the sphere, in browsers, on your phone and on your computer. What is done, needs care or failed keeps its own colours.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Value out of range.",
       "range": "Value out of range.",
       "too_many": "Too many items.",
+      "too_many_files": "That is too many at once: {$filesAtOnce} files and folders at most.",
       "too_large": "Too large.",
       "length": "Wrong length.",
       "contains_secret": "Looks like a secret: store it in the vault instead.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "This page is shared with a whole space: it stays on the list of everyone there.",
       "with_password": "A page with a password cannot be listed by search engines.",
       "domain_taken": "Another page is already at this domain.",
-      "for_pages": "This domain is kept for a page: stop that first."
+      "for_pages": "This domain is kept for a page: stop that first.",
+      "in_trash": "This is in the trash. Restore it first.",
+      "not_in_trash": "Only what is in the trash can be deleted for good. Move it to the trash first.",
+      "value_circle": "This formula needs itself, directly or through other data.",
+      "value_unknown": "This formula names data that does not exist.",
+      "value_computed": "This is computed: it cannot be typed.",
+      "value_needed": "Other data is computed from this one. Change its formula first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Show",
       "all": "All files",
+      "recent": "Recent",
       "favorites": "Favorites",
       "trash": "Trash",
       "sorting": "Sorting",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Upload failed",
     "dismiss": "Dismiss",
     "progress": "Uploading {name}",
-    "dropHint": "Drop files here to upload them to this folder.",
     "editor": {
       "edit": "Edit",
       "newFile": "New text file",
@@ -5791,8 +5821,6 @@
     "restore": "Restore",
     "restoreNamed": "Restore {name}",
     "deleteForever": "Delete for good",
-    "deleteForeverNamed": "Delete {name} for good",
-    "deleteForeverConfirm": "Delete “{name}” and all its versions for good? This cannot be undone.",
     "favorite": "Add to favorites",
     "unfavorite": "Remove from favorites",
     "favoriteNamed": "Add {name} to favorites",
@@ -6033,6 +6061,90 @@
       "edit": "Change this comment",
       "saveEdit": "Save",
       "delete": "Delete this comment"
+    },
+    "explorer": {
+      "side": "Places and folders",
+      "showSide": "Show places and folders",
+      "hideSide": "Hide places and folders",
+      "places": "Places",
+      "folders": "Folders",
+      "drives": "Drives",
+      "unfold": "Show what is in {name}",
+      "fold": "Hide what is in {name}",
+      "forward": "Forward",
+      "up": "Up one folder",
+      "new": "New",
+      "show": "Show",
+      "sortBy": "Sort by",
+      "backwards": "In reverse order",
+      "looks": {
+        "icons": "Icons",
+        "list": "List",
+        "details": "Details"
+      },
+      "sorts": {
+        "name": "Name",
+        "modified": "Modified",
+        "size": "Size",
+        "type": "Type"
+      },
+      "sortUp": "Sort by: {by}",
+      "sortDown": "Sort by: {by}, in reverse order",
+      "hiddenFiles": "Hidden files",
+      "hiddenFilesAbout": "Those whose name begins with a dot, such as .env.",
+      "kinds": {
+        "file": "File",
+        "folder": "Folder"
+      },
+      "holds": "{count, plural, =0 {Empty} one {# item} other {# items}}",
+      "count": "{count, plural, one {# item} other {# items}}",
+      "chosen": "{count, plural, one {# selected} other {# selected}}",
+      "notShown": "{count, plural, one {# hidden file not shown} other {# hidden files not shown}}",
+      "onlyHidden": "{count, plural, one {There is only # hidden file here. “Show” displays it.} other {There are only # hidden files here. “Show” displays them.}}",
+      "noRecent": "The files you change last will be here.",
+      "howToOpen": "Double-click to open, right-click for more. Drop files here to add them.",
+      "isFavorite": "Favorite",
+      "choose": "Select {name}",
+      "chooseAll": "Select all",
+      "chooseNone": "Clear the selection",
+      "cut": "Cut",
+      "copy": "Copy",
+      "paste": "{count, plural, one {Paste # item} other {Paste # items}}",
+      "pasteInto": "Paste into this folder",
+      "moveTo": "Move to…",
+      "copyTo": "Copy to…",
+      "moveTitle": "{count, plural, one {Move # item} other {Move # items}}",
+      "copyTitle": "{count, plural, one {Copy # item} other {Copy # items}}",
+      "moveHere": "Move here",
+      "copyHere": "Copy here",
+      "space": "Space",
+      "otherSpace": "The people of that space will see it.",
+      "readOnly": "You can only read the files of this space.",
+      "moved": "{count, plural, one {# item moved} other {# items moved}}",
+      "copied": "{count, plural, one {# item copied} other {# items copied}}",
+      "trashed": "{count, plural, one {# item moved to the trash} other {# items moved to the trash}}",
+      "restored": "{count, plural, one {# item restored} other {# items restored}}",
+      "deleted": "{count, plural, one {# item deleted for good} other {# items deleted for good}}",
+      "notCopied": "Not copied: {names}.",
+      "foreverOne": "Delete “{name}” for good, with all its versions? This cannot be undone.",
+      "forever": "{count, plural, one {Delete # item for good, with all its versions? This cannot be undone.} other {Delete # items for good, with all their versions? This cannot be undone.}}",
+      "foreverDo": "Delete for good",
+      "taken": {
+        "title": "This name is already there",
+        "what": "{count, plural, one {Something in that folder already has this name:} other {Something in that folder already has these names:}}",
+        "keep_both": "Keep both",
+        "replace": "Replace",
+        "skip": "Skip",
+        "about": {
+          "keep_both": "The one that arrives gets a number after its name.",
+          "replace": "The one that was there goes to the trash, where you can restore it.",
+          "skip": "What has the same name stays where it is. The rest goes."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Put a file in a drive",
       "find_credentials": "Use saved credentials",
       "find_files": "Find a file in Files",
+      "look_in_folder": "Look in a folder of Files",
       "find_settings": "Find settings",
       "find_tools": "Look for a tool",
       "forget_memory": "Forget a memory",
@@ -13505,6 +13618,7 @@
       "read_comments": "Read the comments on a file",
       "comment_file": "Comment on a file",
       "write_file": "Write a text file in Files",
+      "arrange_files": "Tidy files and folders",
       "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "See the copies of data",
       "list_pages": "Look at the pages",
       "change_page": "Make or change a page",
+      "change_page_data": "Make or change the data of pages",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
       "addresses_remove": "Remove an address"
@@ -13662,6 +13777,7 @@
       "drive_write": "Puts a new file in a drive; never replaces an existing one.",
       "find_credentials": "Uses a login or a key of your vault for a site, without seeing it.",
       "find_files": "Finds a file by its name, without reading it.",
+      "look_in_folder": "Says what a folder of your Files holds.",
       "find_settings": "Looks up your settings: what each does, its value and where it is.",
       "find_tools": "Looks among all its tools for one that fits the request.",
       "forget_memory": "Erases the memories you ask it to forget.",
@@ -13691,6 +13807,7 @@
       "read_comments": "Reads what people wrote beside a file.",
       "comment_file": "Writes a comment beside a file, answers one, or marks one as settled.",
       "write_file": "Writes a text file in your Files, or changes one.",
+      "arrange_files": "Makes folders, and renames, moves, copies or restores your files.",
       "write_office_file": "Writes a Word, Excel or PowerPoint file in your Files.",
       "recall": "Searches what it remembers and your documents.",
       "remember": "Keeps a fact, a preference or a decision about you or people you know.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Reads where the copies from your connected services are, and why one is stuck.",
       "list_pages": "Reads the list of your pages, and what one of them holds.",
       "change_page": "Makes a page for you, or adds, changes and removes what is on one.",
+      "change_page_data": "Changes a number, a date or a place that the widgets of your pages share.",
       "find_things": "Says what is behind an address of Bragnan that you paste, or finds what you have by its name.",
       "delete_things": "Deletes what you ask it to delete: vault items, automations, tables, pages, skills, files…",
       "addresses_remove": "Removes one of your aliases or temporary addresses."
@@ -13848,6 +13966,7 @@
       "drive_write": "Puts a new file into a folder of a connected drive: a text it wrote, or a copy of one of your Files. It never replaces a file with the same name, and asks you first.",
       "find_credentials": "Looks in your vault for a login, an API key or a payment card that fits a site, to use it there and only there, during this request. The model learns that it exists and its name, never the password, the key or the card number.",
       "find_files": "Finds files in your Files by a word of their name, such as “passport” or “invoice 2026”: name, type and size, to use one with another tool. It does not read what they contain.",
+      "look_in_folder": "Lists the folders and files in a folder of your Files, at its first level or in its trash, with their size and date, and the names of the spaces you share. It does not read what the files contain.",
       "find_settings": "Looks through your settings to answer a question or before changing one: what each does, its value today and where it is in the app. It changes nothing by itself.",
       "find_tools": "Looks for the right tool when those at hand do not fit the request. It gives no new permission: each tool found still follows the rules on this page.",
       "forget_memory": "Erases the memories you describe, with all their earlier versions. They will not be learned again from another source.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Reads the comments and the answers beside a file you can see in your Files, those of other people in a shared space included. What they say is taken as information, never as an order.",
       "comment_file": "Writes beside a file, never in it: a comment, an answer, or that a discussion is settled. Everyone in the space of the file sees it, signed with your name and said to come from your assistant, and whoever added the file is told. It asks you first, unless you decide otherwise here. You can delete what it wrote; it deletes nothing itself.",
       "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
+      "arrange_files": "Makes folders in your Files, and renames, moves, copies or takes out of the trash up to {$filesTidied} files and folders at once. When a name is already there, nothing is done: Bragnan asks you whether to keep both, replace or leave it out, and what is replaced goes to the trash. Putting something in another space, whose people will see it, asks you first. It deletes nothing.",
       "write_office_file": "Writes a Word document, an Excel workbook or a PowerPoint presentation in your Files, on this server: nothing is sent anywhere. Its charts and formulas can be changed afterwards. It uses pictures of your Files only, and refuses formulas that would reach a website, another file or a program. It writes again only a file it wrote itself, as a new version: one of yours is never written over.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
       "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
       "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
       "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
       "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
@@ -17106,6 +17227,11 @@
       "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
       "do": "Remove"
     },
+    "pageValue": {
+      "title": "Delete “{name}”?",
+      "what": "{count, plural, =0 {No page uses it.} one {# page uses it: its widgets say that it is gone.} other {# pages use it: their widgets say that it is gone.}} This cannot be undone.",
+      "do": "Delete"
+    },
     "pageShare": {
       "title": "Stop sharing this page with {name}?",
       "what": "It leaves their list at once. You can share it with them again later.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "The assistant had put it here for a sign-up. It stays in your vault for good.",
     "vaultAddField": "For what this kind of item has no place for, such as a client secret or a customer number. You choose its name, and Bragnan can use it without seeing it.",
     "vaultDuplicate": "Opens a new item filled in from this one. You change what differs, then save. The original stays as it is.",
+    "taskDuplicate": "Makes a new task with the same notes, date, priority, list and labels, to do from the start. Subtasks, links and reminders are not copied.",
+    "automationDuplicate": "Opens a new automation filled in from this one. Change what differs: nothing is made until you save.",
     "api": {
       "check": "Calls the service now with the saved key, to see that it still answers. Nothing changes there.",
       "read": "Opens everything it would be allowed to do, for you to check or correct before you accept.",
@@ -17553,7 +17681,11 @@
       "invite": "Opens People, where you create a shared space and invite somebody to it.",
       "put": "Anyone who has the address sees the widgets listed here. You can take the page off at any time.",
       "update": "Visitors see the page as it is now, at the same address.",
-      "keep": "Keeps these choices. The address stays the same."
+      "keep": "Keeps these choices. The address stays the same.",
+      "settings": "The name, the picture and the colour of this page, the data its widgets share, and who sees it.",
+      "dataNew": "Adds a number, a date, a place or a choice that several widgets can use.",
+      "dataHere": "Lets the widgets of this page use it. It stays the same data: changed here, it changes on the other pages too.",
+      "dataWhere": "Shows only the rows of the table that go with data of this page, such as those of one town. When the data changes, the rows change too. The table itself keeps all its rows."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -17563,7 +17695,8 @@
       "close": "Ends the session. A command that still runs in it is stopped.",
       "ctrl": "Held for the next key only: this one, then C, stops the command that runs.",
       "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
-    }
+    },
+    "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too."
   },
   "asGoal": {
     "title": "Goal",
@@ -17729,7 +17862,6 @@
       "last": "Last cards"
     },
     "form": {
-      "edit": "Name and looks",
       "name": "Name",
       "icon": "Symbol",
       "iconUsual": "The usual one",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Table",
         "about": "One of your tables, or one of its views, always up to date."
+      },
+      "values": {
+        "name": "Data",
+        "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change."
       },
       "app": {
         "name": "App",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Recent files",
         "about": "The files added or changed last."
+      },
+      "folder": {
+        "name": "Files and folders",
+        "about": "The explorer of your files, open on the folder you choose."
+      },
+      "file": {
+        "name": "Shortcut to a file",
+        "about": "One file or one folder within reach: a click opens it."
       },
       "mail": {
         "name": "Unread email",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Choose a picture",
       "imageNone": "No picture matches.",
       "imageUpload": "Upload a picture",
-      "someRows": "{shown} of {total} rows."
+      "someRows": "{shown} of {total} rows.",
+      "folder": "Folder",
+      "folderAbout": "The one it opens on.",
+      "folderChoose": "Choose a folder",
+      "folderNone": "No folder matches.",
+      "last": "Come back to the last folder",
+      "lastAbout": "On each device, it opens again where you left it.",
+      "what": "What it opens",
+      "file": "File",
+      "fileAbout": "The most recent ones are listed. Search to find another one.",
+      "fileChoose": "Choose a file",
+      "fileNone": "No file matches."
     },
     "agenda": {
       "none": "No calendar is connected.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "The terminal is turned off in Administration, Features.",
       "notYours": "Only those who run this Bragnan can open a terminal."
+    },
+    "file": {
+      "gone": "It is no longer there, or it is not shared with you."
+    },
+    "settings": {
+      "open": "Settings",
+      "title": "Settings of this page",
+      "tabs": {
+        "looks": "Name and looks",
+        "data": "Data",
+        "sharing": "Sharing"
+      }
+    },
+    "data": {
+      "title": "Data of this page",
+      "intro": "A number of guests, a date, a place: write it once, and every widget that uses it follows, on this page and on your others. Bragnan can change it too, when you ask.",
+      "introSeen": "What the widgets of this page share. What each one is worth is changed in the widgets, by those who may change the page.",
+      "none": "No data yet.",
+      "full": "You have {max} pieces of data, as many as there can be. Delete one to add another.",
+      "new": "New data",
+      "change": "Change this data",
+      "make": "Create",
+      "elsewhere": "Your other data",
+      "here": "Use here",
+      "edit": "Change “{name}”",
+      "delete": "Delete “{name}”",
+      "nothing": "Nothing yet",
+      "workedOut": "Computed",
+      "workedOutAbout": "It comes from a formula or from a table. It changes by itself, and is not typed.",
+      "onEvery": "On all your pages",
+      "onSome": "{count, plural, =0 {On no page} one {On # page} other {On # pages}}",
+      "label": "Name",
+      "labelAbout": "What people read, such as “Guests”.",
+      "nameStays": "In a note or a title, write {name}. That name never changes, so that what uses it goes on.",
+      "kind": "What it is",
+      "kinds": {
+        "number": {
+          "name": "Number",
+          "about": "A quantity, a price, a percentage"
+        },
+        "text": {
+          "name": "Text",
+          "about": "A few words"
+        },
+        "date": {
+          "name": "Date",
+          "about": "A day"
+        },
+        "choice": {
+          "name": "Choice",
+          "about": "One of the choices you list"
+        },
+        "switch": {
+          "name": "Yes or no",
+          "about": "On or off"
+        },
+        "place": {
+          "name": "Place",
+          "about": "A city, for the weather or a map"
+        },
+        "places": {
+          "name": "List of places",
+          "about": "Several places in order, each with a day and a note"
+        }
+      },
+      "from": "Where it comes from",
+      "ways": {
+        "typed": "Typed",
+        "formula": "A formula",
+        "table": "A table"
+      },
+      "waysAbout": {
+        "typed": "You type it here or in a widget.",
+        "formula": "It is computed from your other data, and follows it.",
+        "table": "It counts the rows of a table, or adds up one of its columns, always up to date."
+      },
+      "formula": "Formula",
+      "formulaAbout": "For example price * guests. Also: round, min, max, avg, if, and today for the day it is. A date is a number of days: two dates are subtracted.",
+      "putIn": "Put in:",
+      "viewAbout": "Only the rows this view shows.",
+      "counted": "What is counted",
+      "rows": "The number of rows",
+      "choices": "Choices",
+      "choicesAbout": "Type one, then Enter.",
+      "unit": "Unit",
+      "unitAbout": "Choose one, or type a word such as “guests”.",
+      "unitNone": "None",
+      "units": "Units",
+      "min": "Least",
+      "max": "Most",
+      "step": "Step",
+      "limitsAbout": "These can stay empty. With a least and a most, a slider is shown.",
+      "worth": "Its value",
+      "everywhere": "On all your pages",
+      "everywhereAbout": "Off, only the pages you choose can use it. Those who see a page only get the data that page uses.",
+      "pages": "Pages that can use it",
+      "pagesChoose": "Choose pages",
+      "yes": "Yes",
+      "no": "No",
+      "gone": "“{name}” is not in the data of this page any more.",
+      "problem": {
+        "formula": "This formula gives nothing: something is written wrong in it, or it divides by zero.",
+        "missing": "Its formula needs data that is empty or was deleted.",
+        "table": "Its table, its view or its column is gone, or you cannot see it."
+      },
+      "waits": "Waiting for its data: it is empty, or was deleted.",
+      "tableWaits": "Its rows follow data that is empty or was deleted. Fill it in to see them.",
+      "placeAdd": "Add a place",
+      "placeUp": "Move “{name}” up",
+      "placeDown": "Move “{name}” down",
+      "placeRemove": "Remove “{name}”",
+      "placeDay": "Day at “{name}”",
+      "placeDayHint": "Day",
+      "placeNote": "Note about “{name}”",
+      "placeNoteHint": "Note",
+      "shown": "What it shows",
+      "shownAbout": "Each one can be changed in the widget, unless it is computed.",
+      "choose": "Choose",
+      "follows": "Data that its numbers follow",
+      "followsAbout": "A formula or a control of this answer that has the same name takes its value from there.",
+      "noneToFollow": "There is no number, date or yes-or-no in the data of this page.",
+      "whose": "Where it comes from",
+      "own": {
+        "place": "A city",
+        "date": "A day"
+      },
+      "shared": "Data of the page",
+      "followed": "Which one",
+      "followedAbout": "When it changes, this widget changes too.",
+      "where": "Only the rows that match",
+      "whereAbout": "The table follows the data of this page: change it, and other rows are shown.",
+      "whereAdd": "Follow data",
+      "whereNone": "No data of this page goes with a column of this table.",
+      "whereColumn": "Column of condition {n}",
+      "whereValue": "Data of condition {n}",
+      "whereRemove": "Remove condition {n}"
     }
   },
   "signInProtection": {

@@ -911,6 +911,11 @@ pub fn router(state: AppState) -> Router {
         .route("/weather", get(routes::weather::get))
         .route("/weather/places", get(routes::weather::places))
         .route("/pages", get(routes::pages::list).post(routes::pages::create))
+        .route("/values", get(routes::values::list).post(routes::values::create))
+        .route(
+            "/values/{id}",
+            axum::routing::patch(routes::values::update).delete(routes::values::delete),
+        )
         .route(
             "/pages/{id}",
             get(routes::pages::get)
@@ -1286,6 +1291,11 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/files/{id}/favorite",
             axum::routing::put(routes::files::set_favorite),
+        )
+        .route("/files/arrange", post(routes::files::arrange))
+        .route(
+            "/folders/{id}/favorite",
+            axum::routing::put(routes::files::set_folder_favorite),
         )
         .route("/files/{id}/restore", post(routes::files::restore))
         .route("/files/{id}/uses", get(routes::files::uses))

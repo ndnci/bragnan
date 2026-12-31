@@ -310,7 +310,8 @@
     "close": "Stäng",
     "done": "Klar",
     "monthBefore": "Föregående månad",
-    "monthAfter": "Nästa månad"
+    "monthAfter": "Nästa månad",
+    "noDay": "Ingen dag"
   },
   "api": {
     "title": "Anslut {name}?",

@@ -54,6 +54,25 @@
       "previousYears": "Önceki yıllar"
     }
   },
+  "rightClick": {
+    "open": "Aç",
+    "close": "Kapat",
+    "more": "Daha fazla",
+    "newTab": "Yeni sekmede aç",
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Bağlantı kopyalandı.",
+    "linkNotCopied": "Tarayıcınız kopyalamaya izin vermedi. Bağlantı burada: {link}",
+    "back": "Geri",
+    "reload": "Yenile",
+    "copyScreen": "Bu ekranın bağlantısını kopyala",
+    "search": "Ara",
+    "settings": "Görünüm ayarları",
+    "duplicate": "Çoğalt",
+    "copyName": "{name} (kopya)",
+    "duplicated": "Çoğaltıldı.",
+    "notBrief": "Her kişinin tek bir sabah özeti vardır.",
+    "notScript": "Programı bu otomasyon için onaylandı. Bragnan’dan buna benzer bir tane daha isteyin."
+  },
   "presence": {
     "greeting": "Ne düşünüyorsunuz?",
     "greetingNamed": "Ne düşünüyorsunuz, {name}?",
@@ -1311,6 +1330,10 @@
       "label": "Kürenin üzerindeki hologram",
       "help": "Bragnan çalışırken, küre ne yaptığını yansıtır: arama, yazma, gönderme… Bunu cihazınız çizer, sunucu değil."
     },
+    "rightClick": {
+      "label": "Sağ tıklama Bragnan menüsünü açar",
+      "help": "Bir dosyada, görevde, istekte veya boş bir yerde, orada neler yapabileceğinizi gösterir. Yazdığınız veya seçtiğiniz bir metinde ve Shift tuşu basılıyken tarayıcınızın menüsü her zamanki gibi açılır."
+    },
     "accent": {
       "label": "Renk",
       "about": "Düğmeler, bağlantılar ve küre; tarayıcılarda, telefonunuzda ve bilgisayarınızda. Yapılan, dikkat gerektiren veya başarısız olan şeyler kendi renklerini korur.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Değer aralık dışında.",
       "range": "Değer aralık dışında.",
       "too_many": "Çok fazla öğe.",
+      "too_many_files": "Tek seferde çok fazla: en çok {$filesAtOnce} dosya ve klasör.",
       "too_large": "Çok büyük.",
       "length": "Yanlış uzunluk.",
       "contains_secret": "Bir sır gibi görünüyor: bunu kasada saklayın.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "Bu sayfa bütün bir alanla paylaşılıyor: oradaki herkesin listesinde kalır.",
       "with_password": "Parolalı bir sayfa arama motorlarında listelenemez.",
       "domain_taken": "Bu alan adında zaten başka bir sayfa var.",
-      "for_pages": "Bu alan adı bir sayfa için ayrılmış: önce bunu durdurun."
+      "for_pages": "Bu alan adı bir sayfa için ayrılmış: önce bunu durdurun.",
+      "in_trash": "Bu çöp kutusunda. Önce geri yükleyin.",
+      "not_in_trash": "Yalnızca çöp kutusunda olanlar kalıcı olarak silinebilir. Önce çöp kutusuna taşıyın.",
+      "value_circle": "Bu formül kendisine, doğrudan veya başka veriler aracılığıyla ihtiyaç duyuyor.",
+      "value_unknown": "Bu formül var olmayan bir veriyi adlandırıyor.",
+      "value_computed": "Bu hesaplanmış bir değerdir: yazılamaz.",
+      "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Göster",
       "all": "Tüm dosyalar",
+      "recent": "Son kullanılanlar",
       "favorites": "Favoriler",
       "trash": "Çöp kutusu",
       "sorting": "Sıralama",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Yükleme başarısız",
     "dismiss": "Kapat",
     "progress": "{name} yükleniyor",
-    "dropHint": "Dosyaları bu klasöre yüklemek için buraya sürükleyin.",
     "editor": {
       "edit": "Düzenle",
       "newFile": "Yeni metin dosyası",
@@ -5791,8 +5821,6 @@
     "restore": "Geri yükle",
     "restoreNamed": "{name} dosyasını geri yükle",
     "deleteForever": "Kalıcı olarak sil",
-    "deleteForeverNamed": "{name} dosyasını kalıcı olarak sil",
-    "deleteForeverConfirm": "“{name}” ve tüm sürümleri kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
     "favorite": "Favorilere ekle",
     "unfavorite": "Favorilerden çıkar",
     "favoriteNamed": "{name} dosyasını favorilere ekle",
@@ -6033,6 +6061,90 @@
       "edit": "Bu yorumu değiştirin",
       "saveEdit": "Kaydet",
       "delete": "Bu yorumu silin"
+    },
+    "explorer": {
+      "side": "Konumlar ve klasörler",
+      "showSide": "Konumları ve klasörleri göster",
+      "hideSide": "Konumları ve klasörleri gizle",
+      "places": "Konumlar",
+      "folders": "Klasörler",
+      "drives": "Çevrimiçi depolama",
+      "unfold": "{name} içindekileri göster",
+      "fold": "{name} içindekileri gizle",
+      "forward": "İleri",
+      "up": "Bir üst klasör",
+      "new": "Yeni",
+      "show": "Göster",
+      "sortBy": "Sıralama ölçütü",
+      "backwards": "Ters sırada",
+      "looks": {
+        "icons": "Simgeler",
+        "list": "Liste",
+        "details": "Ayrıntılar"
+      },
+      "sorts": {
+        "name": "Ad",
+        "modified": "Değiştirilme",
+        "size": "Boyut",
+        "type": "Tür"
+      },
+      "sortUp": "Sıralama: {by}",
+      "sortDown": "Sıralama: {by}, ters sırada",
+      "hiddenFiles": "Gizli dosyalar",
+      "hiddenFilesAbout": "Adı noktayla başlayanlar, örneğin .env.",
+      "kinds": {
+        "file": "Dosya",
+        "folder": "Klasör"
+      },
+      "holds": "{count, plural, =0 {Boş} one {# öğe} other {# öğe}}",
+      "count": "{count, plural, one {# öğe} other {# öğe}}",
+      "chosen": "{count, plural, one {# seçili} other {# seçili}}",
+      "notShown": "{count, plural, one {# gizli dosya gösterilmiyor} other {# gizli dosya gösterilmiyor}}",
+      "onlyHidden": "{count, plural, one {Burada yalnızca # gizli dosya var. “Göster” onu görüntüler.} other {Burada yalnızca # gizli dosya var. “Göster” onları görüntüler.}}",
+      "noRecent": "En son değiştirdiğiniz dosyalar burada görünecek.",
+      "howToOpen": "Açmak için çift tıklayın, daha fazlası için sağ tıklayın. Eklemek için dosyaları buraya bırakın.",
+      "isFavorite": "Favori",
+      "choose": "{name} öğesini seçin",
+      "chooseAll": "Tümünü seç",
+      "chooseNone": "Seçimi temizle",
+      "cut": "Kes",
+      "copy": "Kopyala",
+      "paste": "{count, plural, one {# öğeyi yapıştır} other {# öğeyi yapıştır}}",
+      "pasteInto": "Bu klasöre yapıştır",
+      "moveTo": "Taşı…",
+      "copyTo": "Kopyala…",
+      "moveTitle": "{count, plural, one {# öğeyi taşı} other {# öğeyi taşı}}",
+      "copyTitle": "{count, plural, one {# öğeyi kopyala} other {# öğeyi kopyala}}",
+      "moveHere": "Buraya taşı",
+      "copyHere": "Buraya kopyala",
+      "space": "Alan",
+      "otherSpace": "O alandaki kişiler bunu görecek.",
+      "readOnly": "Bu alandaki dosyaları yalnızca okuyabilirsiniz.",
+      "moved": "{count, plural, one {# öğe taşındı} other {# öğe taşındı}}",
+      "copied": "{count, plural, one {# öğe kopyalandı} other {# öğe kopyalandı}}",
+      "trashed": "{count, plural, one {# öğe çöp kutusuna taşındı} other {# öğe çöp kutusuna taşındı}}",
+      "restored": "{count, plural, one {# öğe geri yüklendi} other {# öğe geri yüklendi}}",
+      "deleted": "{count, plural, one {# öğe kalıcı olarak silindi} other {# öğe kalıcı olarak silindi}}",
+      "notCopied": "Kopyalanmadı: {names}.",
+      "foreverOne": "“{name}” öğesi tüm sürümleriyle birlikte kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+      "forever": "{count, plural, one {# öğe tüm sürümleriyle birlikte kalıcı olarak silinsin mi? Bu işlem geri alınamaz.} other {# öğe tüm sürümleriyle birlikte kalıcı olarak silinsin mi? Bu işlem geri alınamaz.}}",
+      "foreverDo": "Kalıcı olarak sil",
+      "taken": {
+        "title": "Bu ad zaten mevcut",
+        "what": "{count, plural, one {Bu klasördeki bir şeyin zaten bu adı var:} other {Bu klasördeki bir şeyin zaten bu adları var:}}",
+        "keep_both": "İkisini de tut",
+        "replace": "Değiştir",
+        "skip": "Atla",
+        "about": {
+          "keep_both": "Gelen öğenin adının sonuna bir numara eklenir.",
+          "replace": "Orada bulunan öğe çöp kutusuna gider, oradan geri yükleyebilirsiniz.",
+          "skip": "Aynı ada sahip olan olduğu yerde kalır. Geri kalanı gider."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Bir sürücüye dosya koy",
       "find_credentials": "Kaydedilmiş kimlik bilgilerini kullan",
       "find_files": "Dosyalar'da bir dosya bul",
+      "look_in_folder": "Dosyalar'daki bir klasörün içine bakın",
       "find_settings": "Ayarları bul",
       "find_tools": "Bir araç ara",
       "forget_memory": "Bir anıyı unut",
@@ -13505,6 +13618,7 @@
       "read_comments": "Bir dosyadaki yorumları okuyun",
       "comment_file": "Bir dosyaya yorum yapın",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "arrange_files": "Dosyaları ve klasörleri düzenleyin",
       "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "Veri kopyalarını gör",
       "list_pages": "Sayfalara bakın",
       "change_page": "Bir sayfa oluşturun veya değiştirin",
+      "change_page_data": "Sayfaların verilerini oluşturun veya değiştirin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
       "addresses_remove": "Bir adresi kaldır"
@@ -13662,6 +13777,7 @@
       "drive_write": "Bir çevrimiçi depolamaya yeni bir dosya koyar; var olanı asla değiştirmez.",
       "find_credentials": "Bir site için kasanızdaki bir giriş bilgisini veya anahtarı, onu görmeden kullanır.",
       "find_files": "Bir dosyayı adına göre bulur, içeriğini okumaz.",
+      "look_in_folder": "Dosyalarınızdaki bir klasörün içinde neler olduğunu söyler.",
       "find_settings": "Ayarlarınızı arar: her birinin ne işe yaradığını, değerini ve nerede olduğunu.",
       "find_tools": "Tüm araçlar arasından isteğe uygun olanı arar.",
       "forget_memory": "Unutmasını istediğiniz anıları siler.",
@@ -13691,6 +13807,7 @@
       "read_comments": "İnsanların bir dosyanın yanına yazdıklarını okur.",
       "comment_file": "Bir dosyanın yanına yorum yazar, bir yanıt verir veya birini çözüldü olarak işaretler.",
       "write_file": "Dosyalarınıza bir metin dosyası yazar veya birini değiştirir.",
+      "arrange_files": "Klasörler oluşturur ve dosyalarınızı yeniden adlandırır, taşır, kopyalar veya geri yükler.",
       "write_office_file": "Dosyalarınıza bir Word, Excel veya PowerPoint dosyası yazar.",
       "recall": "Hatırladıklarında ve belgelerinizde arama yapar.",
       "remember": "Sizin veya tanıdığınız kişiler hakkında bir bilgiyi, tercihi veya kararı saklar.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Bağlı hizmetlerinizden gelen kopyaların nerede olduğunu ve birinin neden takıldığını okur.",
       "list_pages": "Sayfalarınızın listesini ve birinin içeriğini okur.",
       "change_page": "Sizin için bir sayfa oluşturur veya bir sayfadaki içeriği ekler, değiştirir ve kaldırır.",
+      "change_page_data": "Sayfalarınızın bileşenlerinin paylaştığı bir sayıyı, tarihi veya yeri değiştirir.",
       "find_things": "Yapıştırdığınız bir Bragnan adresinin arkasında ne olduğunu söyler veya adından neye sahip olduğunuzu bulur.",
       "delete_things": "Silmesini istediğiniz şeyleri siler: kasa öğeleri, otomasyonlar, tablolar, sayfalar, beceriler, dosyalar…",
       "addresses_remove": "Takma adlarınızdan birini veya geçici adreslerinizden birini kaldırır."
@@ -13848,6 +13966,7 @@
       "drive_write": "Bağlı bir sürücünün bir klasörüne yeni bir dosya koyar: yazdığı bir metin veya Dosyalarınızdan birinin kopyası. Aynı ada sahip bir dosyayı asla değiştirmez ve önce size sorar.",
       "find_credentials": "Kasanızda bir siteye uyan bir giriş, bir API anahtarı veya bir ödeme kartı arar, bu istek sırasında yalnızca orada ve yalnızca orada kullanmak üzere. Model, var olduğunu ve adını öğrenir, asla parolayı, anahtarı veya kart numarasını öğrenmez.",
       "find_files": "Dosyalarınızda adında bir kelime olan dosyaları bulur, örneğin “pasaport” veya “fatura 2026”: ad, tür ve boyut, başka bir araçla kullanmak üzere. İçerdiklerini okumaz.",
+      "look_in_folder": "Dosyalarınızdaki bir klasörün ilk düzeyindeki veya çöp kutusundaki klasörleri ve dosyaları; boyutları, tarihleri ve paylaştığınız alanların adlarıyla birlikte listeler. Dosyaların içeriğini okumaz.",
       "find_settings": "Bir soruyu yanıtlamak veya birini değiştirmeden önce ayarlarınıza bakar: her birinin ne yaptığı, bugünkü değeri ve uygulamada nerede olduğu. Kendi başına hiçbir şeyi değiştirmez.",
       "find_tools": "Mevcut araçlar isteğe uymadığında doğru aracı arar. Yeni bir izin vermez: bulunan her araç yine de bu sayfadaki kurallara uyar.",
       "forget_memory": "Tanımladığınız anıları, tüm önceki sürümleriyle birlikte siler. Başka bir kaynaktan tekrar öğrenilmezler.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Dosyalarınızda görebildiğiniz bir dosyanın yanındaki yorumları ve yanıtları okur, paylaşılan bir alandaki diğer kişilerinkiler de dahil. Söyledikleri bilgi olarak alınır, asla bir emir olarak alınmaz.",
       "comment_file": "Bir dosyanın yanına, asla içine değil: bir yorum, bir yanıt veya bir tartışmanın sona erdiğini yazar. Dosyanın bulunduğu alandaki herkes bunu görür, adınızla imzalanmış ve asistanınızdan geldiği söylenir ve dosyayı ekleyen kişiye bildirilir. Burada aksine karar vermediğiniz sürece önce size sorar. Yazdıklarını silebilirsiniz; kendisi hiçbir şey silmez.",
       "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
+      "arrange_files": "Dosyalarınızda klasörler oluşturur ve aynı anda {$filesTidied} adede kadar dosya ve klasörü yeniden adlandırır, taşır, kopyalar veya çöp kutusundan çıkarır. Bir ad zaten varsa hiçbir şey yapılmaz: Bragnan size ikisini de tutmayı mı, değiştirmeyi mi yoksa dışarıda bırakmayı mı istediğinizi sorar ve değiştirilen şey çöp kutusuna gider. Bir şeyi, insanlarının göreceği başka bir alana koymadan önce size sorar. Hiçbir şeyi silmez.",
       "write_office_file": "Bu sunucuda, Dosyalarınıza bir Word belgesi, Excel çalışma kitabı veya PowerPoint sunumu yazar: hiçbir şey başka bir yere gönderilmez. Grafikleri ve formülleri daha sonra değiştirilebilir. Yalnızca Dosyalarınızdaki resimleri kullanır ve bir web sitesine, başka bir dosyaya veya bir programa erişecek formülleri reddeder. Yalnızca kendi yazdığı bir dosyayı yeni bir sürüm olarak yeniden yazar: sizin dosyalarınızdan biri asla üzerine yazılmaz.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
       "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini ya da hazır bir fotoğrafı koyar veya kaldırır ve bileşenlerini ekler, değiştirir ya da kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
+      "change_page_data": "İstediğinizde, sayfalarınızın bileşenlerinin paylaştığı verileri oluşturur, değiştirir veya siler; örneğin misafir sayısı, bir tarih, bir şehir ya da bir tablodan hesaplanan bir toplam. Bunu kullanan her bileşen, tüm sayfalarınızda buna uyar. Başkaları bu sayfalardan birini gördüğünde önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
       "find_things": "Bragnan'daki bir şeyin adresini yapıştırın veya adını verin: bir kasa öğesi, bir dosya, bir görev, bir tablo, bir sayfa, bir otomasyon, bir beceri, bir uygulama. Bragnan bunun ne tür bir şey olduğunu, adını, durumu veya boyutu gibi birkaç bilgiyi ve onu neyin kullandığını okur. Bir kasa öğesinin parolasını veya anahtarını asla okumaz ve yalnızca kendiniz açabileceğiniz şeyleri görür. Hiçbir şeyi değiştirmez.",
       "delete_things": "İstediğiniz şeyleri, birini veya birkaçını birden kalıcı olarak siler: kasa öğeleri, otomasyonlar, tablolar veya sütunları, sayfalar, kişiler, beceriler, paketler ve uygulamalar. Dosyalar ve klasörler, geri koyabileceğiniz çöp kutusuna gider. Önce her şeyin adını ve onu neyin kullandığını görürsünüz ve her seferinde yanıt verirsiniz; bir kasa öğesi için hiçbir ayar sizin adınıza yanıt vermez. Bunlardan biri silinemezse hiçbiri silinmez. Bir uygulamanın sakladığı şeyler, yeniden yüklerseniz diye kalır. Parola yöneticinizden gelen veya birinin sizinle paylaştığı bir öğe asla silinmez.",
       "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz."
@@ -17106,6 +17227,11 @@
       "what": "Bir not veya sabitlenmiş bir yanıt kalıcı olarak silinir. Bragnan'ın başka bir yerinden gelenler orada kalır.",
       "do": "Kaldır"
     },
+    "pageValue": {
+      "title": "“{name}” silinsin mi?",
+      "what": "{count, plural, =0 {Hiçbir sayfa bunu kullanmıyor.} one {# sayfa bunu kullanıyor: bileşenleri bunun artık olmadığını söylüyor.} other {# sayfa bunu kullanıyor: bileşenleri bunun artık olmadığını söylüyor.}} Bu işlem geri alınamaz.",
+      "do": "Sil"
+    },
     "pageShare": {
       "title": "Bu sayfayı {name} ile paylaşmayı durdurmak istiyor musunuz?",
       "what": "Sayfa hemen onların listesinden çıkar. Daha sonra onlarla yeniden paylaşabilirsiniz.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "Asistan bunu bir kayıt için buraya koymuştu. Kasanızda kalıcı olarak kalır.",
     "vaultAddField": "Bu tür bir öğede yeri olmayanlar için, örneğin bir istemci sırrı veya müşteri numarası. Adını siz seçersiniz; Bragnan onu görmeden kullanabilir.",
     "vaultDuplicate": "Bu öğeye göre doldurulmuş yeni bir öğe açar. Farklı olanı değiştirip kaydedersiniz. Asıl öğe olduğu gibi kalır.",
+    "taskDuplicate": "Aynı notlar, tarih, öncelik, liste ve etiketlerle, baştan yapılacak yeni bir görev oluşturur. Alt görevler, bağlantılar ve hatırlatıcılar kopyalanmaz.",
+    "automationDuplicate": "Bundan doldurulmuş yeni bir otomasyon açar. Farklı olanı değiştirin: kaydedene kadar hiçbir şey oluşturulmaz.",
     "api": {
       "check": "Kaydedilen anahtarla şimdi hizmeti çağırır, hâlâ yanıt verip vermediğini görmek için. Orada hiçbir şey değişmez.",
       "read": "İzin verilecek her şeyi açar, kabul etmeden önce kontrol etmeniz veya düzeltmeniz için.",
@@ -17553,7 +17681,11 @@
       "invite": "Kişiler bölümünü açar; burada paylaşılan bir alan oluşturup birini davet edebilirsiniz.",
       "put": "Adresi olan herkes burada listelenen bileşenleri görür. Sayfayı istediğiniz zaman kaldırabilirsiniz.",
       "update": "Ziyaretçiler sayfayı şu anki haliyle, aynı adreste görür.",
-      "keep": "Bu seçimleri korur. Adres aynı kalır."
+      "keep": "Bu seçimleri korur. Adres aynı kalır.",
+      "settings": "Bu sayfanın adı, resmi ve rengi, bileşenlerinin paylaştığı veriler ve kimlerin görebileceği.",
+      "dataNew": "Birkaç bileşenin kullanabileceği bir sayı, tarih, yer veya seçenek ekler.",
+      "dataHere": "Bu sayfanın bileşenlerinin bunu kullanmasını sağlar. Aynı veri olarak kalır: burada değiştirilirse diğer sayfalarda da değişir.",
+      "dataWhere": "Yalnızca bu sayfanın verilerine karşılık gelen tablo satırlarını gösterir; örneğin tek bir kasabanın satırları gibi. Veriler değiştiğinde satırlar da değişir. Tablonun kendisi tüm satırlarını korur."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -17563,7 +17695,8 @@
       "close": "Oturumu sonlandırır. İçinde hâlâ çalışan bir komut durdurulur.",
       "ctrl": "Yalnızca bir sonraki tuş için basılı tutulur: bu tuş ve ardından C, çalışan komutu durdurur.",
       "send": "Bu cihazdaki dosyaları sunucuya, terminalin bulunduğu klasöre koyar ve yollarını komut satırına yazar. Başka hiçbir dosya değiştirilmez. Dosyaları terminale sürükleyip bırakabilir veya içine bir resim yapıştırabilirsiniz."
-    }
+    },
+    "filesPaste": "Kestiğiniz veya kopyaladığınız şeyi buraya koyar. Kestiğiniz şey bulunduğu klasörden ayrılır; kopyaladığınız şey orada da kalır."
   },
   "asGoal": {
     "title": "Hedef",
@@ -17729,7 +17862,6 @@
       "last": "Son kartlar"
     },
     "form": {
-      "edit": "Ad ve görünüm",
       "name": "Ad",
       "icon": "Simge",
       "iconUsual": "Her zamanki",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Tablo",
         "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
+      },
+      "values": {
+        "name": "Veri",
+        "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi de değişir."
       },
       "app": {
         "name": "Uygulama",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Son dosyalar",
         "about": "En son eklenen veya değiştirilen dosyalar."
+      },
+      "folder": {
+        "name": "Dosyalar ve klasörler",
+        "about": "Dosyalarınızın gezgini, seçtiğiniz klasörde açılır."
+      },
+      "file": {
+        "name": "Bir dosyaya kısayol",
+        "about": "Elinizin altında bir dosya veya bir klasör: bir tıklamayla açılır."
       },
       "mail": {
         "name": "Okunmamış e-posta",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Bir resim seç",
       "imageNone": "Eşleşen resim yok.",
       "imageUpload": "Resim yükle",
-      "someRows": "{total} satırın {shown} tanesi."
+      "someRows": "{total} satırın {shown} tanesi.",
+      "folder": "Klasör",
+      "folderAbout": "Açıldığı klasör.",
+      "folderChoose": "Bir klasör seçin",
+      "folderNone": "Eşleşen klasör yok.",
+      "last": "Son klasöre geri dönün",
+      "lastAbout": "Her cihazda, bıraktığınız yerden yeniden açılır.",
+      "what": "Neyi açar",
+      "file": "Dosya",
+      "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
+      "fileChoose": "Bir dosya seçin",
+      "fileNone": "Eşleşen dosya yok."
     },
     "agenda": {
       "none": "Bağlı takvim yok.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "Terminal, Yönetim, Özellikler'de kapalı.",
       "notYours": "Yalnızca bu Bragnan'ı çalıştıranlar bir terminal açabilir."
+    },
+    "file": {
+      "gone": "Artık orada değil ya da sizinle paylaşılmıyor."
+    },
+    "settings": {
+      "open": "Ayarlar",
+      "title": "Bu sayfanın ayarları",
+      "tabs": {
+        "looks": "Ad ve görünüm",
+        "data": "Veri",
+        "sharing": "Paylaşım"
+      }
+    },
+    "data": {
+      "title": "Bu sayfanın verileri",
+      "intro": "Bir misafir sayısı, bir tarih, bir yer: bir kez yazın, bunu kullanan her bileşen bu sayfada ve diğer sayfalarınızda buna uyar. İstediğinizde Bragnan da bunu değiştirebilir.",
+      "introSeen": "Bu sayfanın bileşenlerinin paylaştığı şeyler. Her birinin değeri, sayfayı değiştirebilenler tarafından bileşenlerde değiştirilir.",
+      "none": "Henüz veri yok.",
+      "full": "Olabilecek en fazla sayıda, {max} veri parçanız var. Başka bir tane eklemek için birini silin.",
+      "new": "Yeni veri",
+      "change": "Bu veriyi değiştir",
+      "make": "Oluştur",
+      "elsewhere": "Diğer verileriniz",
+      "here": "Burada kullan",
+      "edit": "“{name}” verisini değiştir",
+      "delete": "“{name}” verisini sil",
+      "nothing": "Henüz bir şey yok",
+      "workedOut": "Hesaplanmış",
+      "workedOutAbout": "Bir formülden veya bir tablodan gelir. Kendiliğinden değişir ve yazılamaz.",
+      "onEvery": "Tüm sayfalarınızda",
+      "onSome": "{count, plural, =0 {Hiçbir sayfada} one {# sayfada} other {# sayfada}}",
+      "label": "Ad",
+      "labelAbout": "İnsanların okuduğu şey, örneğin “Misafirler”.",
+      "nameStays": "Bir notta veya başlıkta {name} yazın. Bu ad hiç değişmez, böylece onu kullanan şey devam eder.",
+      "kind": "Ne olduğu",
+      "kinds": {
+        "number": {
+          "name": "Sayı",
+          "about": "Bir miktar, bir fiyat, bir yüzde"
+        },
+        "text": {
+          "name": "Metin",
+          "about": "Birkaç kelime"
+        },
+        "date": {
+          "name": "Tarih",
+          "about": "Bir gün"
+        },
+        "choice": {
+          "name": "Seçenek",
+          "about": "Listelediğiniz seçeneklerden biri"
+        },
+        "switch": {
+          "name": "Evet veya hayır",
+          "about": "Açık veya kapalı"
+        },
+        "place": {
+          "name": "Yer",
+          "about": "Hava durumu veya harita için bir şehir"
+        },
+        "places": {
+          "name": "Yer listesi",
+          "about": "Sırayla birkaç yer, her biri bir gün ve bir notla"
+        }
+      },
+      "from": "Nereden geliyor",
+      "ways": {
+        "typed": "Yazılan",
+        "formula": "Bir formül",
+        "table": "Bir tablo"
+      },
+      "waysAbout": {
+        "typed": "Buraya veya bir bileşene yazarsınız.",
+        "formula": "Diğer verilerinizden hesaplanır ve onları takip eder.",
+        "table": "Bir tablonun satırlarını sayar veya sütunlarından birini toplar, her zaman günceldir."
+      },
+      "formula": "Formül",
+      "formulaAbout": "Örneğin fiyat * misafir. Ayrıca: round, min, max, avg, if ve içinde bulunulan gün için today. Bir tarih bir gün sayısıdır: iki tarih birbirinden çıkarılır.",
+      "putIn": "Yerleştirin:",
+      "viewAbout": "Yalnızca bu görünümün gösterdiği satırlar.",
+      "counted": "Sayılan şey",
+      "rows": "Satır sayısı",
+      "choices": "Seçenekler",
+      "choicesAbout": "Birini yazın, ardından Enter'a basın.",
+      "unit": "Birim",
+      "unitAbout": "Birini seçin veya “misafir” gibi bir kelime yazın.",
+      "unitNone": "Yok",
+      "units": "Birimler",
+      "min": "En az",
+      "max": "En çok",
+      "step": "Adım",
+      "limitsAbout": "Bunlar boş kalabilir. En az ve en çok değerleri belirtildiğinde bir kaydırıcı gösterilir.",
+      "worth": "Değeri",
+      "everywhere": "Tüm sayfalarınızda",
+      "everywhereAbout": "Kapalıysa yalnızca seçtiğiniz sayfalar bunu kullanabilir. Bir sayfayı görenler yalnızca o sayfanın kullandığı verileri alır.",
+      "pages": "Bunu kullanabilecek sayfalar",
+      "pagesChoose": "Sayfaları seçin",
+      "yes": "Evet",
+      "no": "Hayır",
+      "gone": "“{name}” artık bu sayfanın verilerinde yok.",
+      "problem": {
+        "formula": "Bu formül hiçbir şey vermiyor: içinde yanlış yazılmış bir şey var veya sıfıra bölüyor.",
+        "missing": "Formülü boş veya silinmiş verilere ihtiyaç duyuyor.",
+        "table": "Tablosu, görünümü veya sütunu yok ya da onu göremiyorsunuz."
+      },
+      "waits": "Verisini bekliyor: boş veya silinmiş.",
+      "tableWaits": "Satırları boş veya silinmiş verileri takip ediyor. Görmek için doldurun.",
+      "placeAdd": "Yer ekleyin",
+      "placeUp": "“{name}” öğesini yukarı taşıyın",
+      "placeDown": "“{name}” öğesini aşağı taşıyın",
+      "placeRemove": "“{name}” öğesini kaldırın",
+      "placeDay": "“{name}” günü",
+      "placeDayHint": "Gün",
+      "placeNote": "“{name}” hakkında not",
+      "placeNoteHint": "Not",
+      "shown": "Ne gösterir",
+      "shownAbout": "Hesaplanmadığı sürece her biri widget'ta değiştirilebilir.",
+      "choose": "Seçin",
+      "follows": "Sayılarının takip ettiği veri",
+      "followsAbout": "Bu yanıtın aynı ada sahip bir formülü veya kontrolü değerini oradan alır.",
+      "noneToFollow": "Bu sayfanın verilerinde sayı, tarih veya evet-hayır yok.",
+      "whose": "Nereden geliyor",
+      "own": {
+        "place": "Bir şehir",
+        "date": "Bir gün"
+      },
+      "shared": "Sayfanın verileri",
+      "followed": "Hangisi",
+      "followedAbout": "Değiştiğinde bu widget da değişir.",
+      "where": "Yalnızca eşleşen satırlar",
+      "whereAbout": "Tablo bu sayfanın verilerini takip eder: değiştirin, başka satırlar gösterilir.",
+      "whereAdd": "Veriyi takip edin",
+      "whereNone": "Bu sayfanın hiçbir verisi bu tablonun bir sütunuyla eşleşmiyor.",
+      "whereColumn": "{n}. koşulun sütunu",
+      "whereValue": "{n}. koşulun verisi",
+      "whereRemove": "{n}. koşulu kaldırın"
     }
   },
   "signInProtection": {

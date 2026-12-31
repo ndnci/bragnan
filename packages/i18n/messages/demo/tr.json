@@ -141,7 +141,16 @@
     "ask": "Sormak",
     "question": "Oluklar çatıyla birlikte mi geliyor? Peki eski kiremitleri kim götürüyor?",
     "glance": "Bir bakışta",
-    "trains": "Lizbon'a giden trenler"
+    "trains": "Lizbon'a giden trenler",
+    "party": "Bahçe partisi",
+    "guests": "Misafirler",
+    "perGuest": "Misafir başına fiyat",
+    "partyTotal": "Toplam",
+    "partyDay": "Parti günü",
+    "town": "Şehir",
+    "theParty": "Parti",
+    "order": "Sipariş vermek için",
+    "toOrder": "- **{guests}** kişilik sandalye\n- Ekmek, salata ve içecekler: en fazla {total}\n- {party_day} tarihinden önce komşulara sorun"
   },
   "life": {
     "gardenVisit": "Leo ile bahçe planı",

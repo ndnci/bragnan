@@ -35,6 +35,13 @@
       "public": true
     },
     {
+      "id": "values",
+      "w": 4,
+      "h": 5,
+      "least": [2, 2],
+      "once": false
+    },
+    {
       "id": "app",
       "w": 6,
       "h": 7,
@@ -97,6 +104,20 @@
       "h": 5,
       "least": [3, 3],
       "once": true
+    },
+    {
+      "id": "folder",
+      "w": 8,
+      "h": 8,
+      "least": [3, 5],
+      "once": false
+    },
+    {
+      "id": "file",
+      "w": 3,
+      "h": 3,
+      "least": [2, 2],
+      "once": false
     },
     {
       "id": "mail",

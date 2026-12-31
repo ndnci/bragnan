@@ -242,6 +242,7 @@ export function PublicApps() {
                 variant="subtle"
                 color="gray"
                 aria-label={`${t("remove")}: ${p.title}`}
+                data-does={t("remove")}
                 loading={remove.isPending && remove.variables === p.app_id}
                 onClick={() =>
                   sure("publicApp", { name: p.title }, () =>

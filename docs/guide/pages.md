@@ -46,6 +46,7 @@ back by itself.
 |---|---|
 | Note | A text you write |
 | Table | One of [your tables](tables.md), or one of its views, a chart for instance |
+| Data | Numbers, dates, places and choices that the other widgets follow: see [below](#data-that-widgets-share) |
 | App | The screen of an app you installed |
 | Calendar | Today and the days after |
 | Tasks | What you have to do, the closest day first |
@@ -55,6 +56,8 @@ back by itself.
 | Ask Bragnan | The message box of the home screen, with your files and the [commands](commands.md), and the answer under your eyes |
 | Last requests | What you asked last, to open it again |
 | Recent files | The files added or changed last |
+| Files and folders | [The explorer of your files](files.md), open on the folder you choose, or on the one you left last |
+| Shortcut to a file | One file or one folder: a click opens it |
 | Unread email | Who wrote to you and about what, from each of your inboxes |
 | Reminders | The next ones, and when they come |
 | Birthdays | Those of the people Bragnan knows |
@@ -97,11 +100,50 @@ Press **Arrange**:
 - With the keyboard, go to a widget, then use the arrows to move it, and Shift with the arrows to resize it.
 - The pencil changes what a widget shows, its title and its colour; the cross takes it away.
 
+The name, the symbol and the colour of the page are in **Settings**, beside **Arrange**, with its data and who sees it.
+
 On a phone the widgets are one under the other, and arrows change their order. Every change is saved at once, and appears on your other devices.
+
+## Data that widgets share
+
+A page for a party has a note with the shopping, a countdown and the weather. All of them depend on the same few things: how many guests, which day, which town.
+Write each of these once, and every widget follows it.
+
+Press **Settings** at the top of the page, open **Data**, then **New data**. Give it a name and say what it is:
+
+| What it is | For example |
+|---|---|
+| Number | Guests, a budget, a price, with a unit; with a least and a most, it is a slider |
+| Text | The name of the contact |
+| Date | The day of the party |
+| Choice | A menu: fish, meat, vegetables |
+| Yes or no | Outside |
+| Place | The town, for the weather |
+| List of places | The stops of a trip, in order, each with a day and a note |
+
+A number, a date and a yes-or-no can also **come from a formula**, such as `guests * price + 120` or `party_day - today`, or a number **from a table**: how many rows it
+has, or what a column adds up to. These change by themselves and are not typed.
+
+### Use it in a widget
+
+- **Data**: a widget that shows the ones you choose, with a slider, a list or a calendar to change them.
+- **A note, or the title of a widget**: press the name of the data under the text. `{{guests}}` is put there, and people read what it is worth.
+- **The weather and a countdown**: choose **Data of the page** instead of a city or a day.
+- **A table**: under **Only the rows that match**, choose a column and the data it follows. Change the data, and other rows are shown.
+- **A pinned answer**: under **Data that its numbers follow**. A formula or a slider of the answer that has the same name takes its value from there, and the slider changes
+  it for every widget.
+
+Change it in one place, and every widget follows at once, on this page, on your others, and on your other devices. Ask Bragnan too: "we will be 30 at the party" changes the
+number, and not one widget after the other.
+
+### Which pages can use it
+
+Data is on all your pages, unless you turn **On all your pages** off and choose some. When you share a page, the people who see it get only the data that this page uses. Those who may
+change the page can change what it is worth; you alone rename it, change its formula or delete it. Visitors of a page on the web read it, and change nothing.
 
 ## A picture behind it
 
-In **Name and looks** (press **Arrange** first, or open the menu of its card), choose one of the photos that come with Bragnan, a picture of your files, or bring
+In **Settings**, at the top of the page or in the menu of its card, choose one of the photos that come with Bragnan, a picture of your files, or bring
 one: PNG, JPEG or WebP. The small page beside the choices shows how it will be.
 
 - **How it is placed**: it fills the page, is seen whole, or is repeated.
@@ -116,7 +158,7 @@ colour again and says why; put the file back from the trash, and the picture is 
 
 ## Ask Bragnan to do it
 
-"Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
+"We will be 30 at the party" changes the number of guests wherever it is shown. "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
 is on it. "Open my page for the move first" works too. Asked to delete a page, it shows you its name and waits for your answer.
 
 ## In a terminal
@@ -129,6 +171,13 @@ bragnan pages put "Move" note --with "text=12 boxes left"
 bragnan pages put "Move" countdown --with "day=2027-03-01"
 bragnan pages put "Move" weather --with "city=Lisbon"
 bragnan pages take "Move" <widget>
+bragnan pages data                              # what the widgets share, with what each is worth
+bragnan pages set Guests 30 --kind number --min 10 --max 60
+bragnan pages set Total --kind number --unit EUR --formula "guests * 18 + 120"
+bragnan pages set Guests 32                     # every widget that uses it follows
+bragnan pages put "Party" values --with data=guests,total
+bragnan pages put "Party" countdown --with data=party_day
+bragnan pages forget Guests
 bragnan pages first "Move"                      # opens when you come to Bragnan
 bragnan pages first                             # the home screen does again
 bragnan pages picture "Move" "new house.jpg" --veil strong --blur on

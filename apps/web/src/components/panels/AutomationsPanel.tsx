@@ -1,7 +1,7 @@
 "use client";
 
 import { ActionIcon, Button, Switch, Tooltip } from "@mantine/core";
-import { IconMessagePlus, IconPlayerPlay, IconSparkles, IconTrash } from "@tabler/icons-react";
+import { IconCopy, IconMessagePlus, IconPlayerPlay, IconSparkles, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -14,6 +14,7 @@ import {
 } from "@/lib/api";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
+import { useThing } from "@/lib/thing";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { AskBar, AskWindow } from "./automations/Ask";
 import { AutomationCare } from "./automations/Care";
@@ -41,6 +42,17 @@ export default function AutomationsPanel() {
   const setSelected = (automation?: string) => go({ panel: "automations", automation });
   const openTemplates = useUi((s) => s.openAutomationTemplates);
   const [creating, setCreating] = useState(false);
+  /** The one a new one starts from. */
+  const [from, setFrom] = useState<Automation | null>(null);
+  const duplicate = (a: Automation) => {
+    setFrom(a);
+    setCreating(true);
+    setSelected();
+  };
+  const made = () => {
+    setCreating(false);
+    setFrom(null);
+  };
   const current = list.data?.find((a) => a.id === selected) ?? null;
   // Reminders are kept in the inbox, under Reminders (ADR-0068).
   const shown = list.data?.filter((a) => a.purpose !== "reminder") ?? [];
@@ -74,24 +86,27 @@ export default function AutomationsPanel() {
   }
 
   if (creating || current) {
+    const shownNow = creating ? null : current;
     return (
       <div className="flex flex-col gap-4">
         {asking}
-        {current && <AutomationCare automation={current} />}
+        {shownNow && <AutomationCare automation={shownNow} />}
         <AutomationEditor
-          key={current ? current.id + current.updated_at : "new"}
-          automation={current}
+          key={shownNow ? shownNow.id + shownNow.updated_at : `new${from?.id ?? ""}`}
+          automation={shownNow}
+          from={from}
           onDone={(id) => {
-            setCreating(false);
+            made();
             setSelected(id);
           }}
           onClose={() => {
-            setCreating(false);
+            made();
             setSelected();
           }}
+          onDuplicate={duplicate}
         />
-        {current && <SignIns automation={current} />}
-        {current && <RunHistory automation={current} />}
+        {shownNow && <SignIns automation={shownNow} />}
+        {shownNow && <RunHistory automation={shownNow} />}
       </div>
     );
   }
@@ -135,6 +150,7 @@ export default function AutomationsPanel() {
                 key={a.id}
                 automation={a}
                 onOpen={() => setSelected(a.id)}
+                onDuplicate={() => duplicate(a)}
                 onAsk={() => go({ panel: "automations", automation: a.id, ask: true })}
               />
             ))}
@@ -178,10 +194,12 @@ function ServiceState({ automation: a }: { automation: Automation }) {
 function Row({
   automation: a,
   onOpen,
+  onDuplicate,
   onAsk,
 }: {
   automation: Automation;
   onOpen: () => void;
+  onDuplicate: () => void;
   onAsk: () => void;
 }) {
   const t = useTranslations("automations");
@@ -196,8 +214,24 @@ function Row({
     : a.action === "script" && a.script_version == null
       ? t("script.runNotApproved")
       : null;
+  const tr = useTranslations("rightClick");
+  const tips = useTranslations("tips");
+  const thing = useThing(() => [
+    {
+      id: "duplicate",
+      label: tr("duplicate"),
+      hint: tips("automationDuplicate"),
+      sign: <IconCopy size={16} stroke={1.7} />,
+      // The brief is one for each person, and a program is approved for its own automation.
+      off: a.purpose === "brief" ? tr("notBrief") : a.action === "script" ? tr("notScript") : undefined,
+      run: onDuplicate,
+    },
+  ]);
   return (
-    <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+    <li
+      ref={thing}
+      className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+    >
       <Switch
         size="sm"
         color="accent"
@@ -269,6 +303,7 @@ function Row({
             variant="subtle"
             color="gray"
             aria-label={t("ask.named", { name: a.name })}
+            data-does={t("ask.button")}
             onClick={onAsk}
           >
             <IconSparkles size={16} aria-hidden="true" />
@@ -280,6 +315,7 @@ function Row({
               variant="subtle"
               color="gray"
               aria-label={t("runNowNamed", { name: a.name })}
+              data-does={t("runNow")}
               disabled={runReason !== null}
               loading={run.isPending}
               onClick={() =>
@@ -295,6 +331,7 @@ function Row({
             variant="subtle"
             color="gray"
             aria-label={t("deleteNamed", { name: a.name })}
+            data-does={t("delete")}
             loading={remove.isPending}
             onClick={async () => {
               if (

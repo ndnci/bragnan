@@ -54,6 +54,25 @@
       "previousYears": "Tidligere år"
     }
   },
+  "rightClick": {
+    "open": "Åpne",
+    "close": "Lukk",
+    "more": "Mer",
+    "newTab": "Åpne i en ny fane",
+    "copyLink": "Kopier lenken",
+    "linkCopied": "Lenken er kopiert.",
+    "linkNotCopied": "Nettleseren din tillot ikke kopiering. Her er lenken: {link}",
+    "back": "Tilbake",
+    "reload": "Last inn på nytt",
+    "copyScreen": "Kopier lenken til denne skjermen",
+    "search": "Søk",
+    "settings": "Innstillinger for utseende",
+    "duplicate": "Dupliser",
+    "copyName": "{name} (kopi)",
+    "duplicated": "Duplisert.",
+    "notBrief": "Hver person har én morgenbriefing.",
+    "notScript": "Programmet ble godkjent for denne automatiseringen. Be Bragnan om en til av samme slag."
+  },
   "presence": {
     "greeting": "Hva tenker du på?",
     "greetingNamed": "Hva tenker du på, {name}?",
@@ -1311,6 +1330,10 @@
       "label": "Hologram over sfæren",
       "help": "Mens Bragnan jobber, projiserer sfæren hva den gjør: søker, skriver, sender… Enheten din tegner det, ikke serveren."
     },
+    "rightClick": {
+      "label": "Høyreklikk åpner menyen til Bragnan",
+      "help": "På en fil, en oppgave, en forespørsel eller et tomt sted viser den hva du kan gjøre der. På tekst du skriver eller har merket, og med Shift holdt nede, åpnes menyen til nettleseren din som vanlig."
+    },
     "accent": {
       "label": "Farge",
       "about": "Knapper, lenker og sfæren, i nettlesere, på telefonen og på datamaskinen. Det som er gjort, trenger tilsyn eller mislyktes, beholder sine egne farger.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Verdi utenfor rekkevidde.",
       "range": "Verdi utenfor rekkevidde.",
       "too_many": "For mange elementer.",
+      "too_many_files": "Det er for mange på én gang: høyst {$filesAtOnce} filer og mapper.",
       "too_large": "For stor.",
       "length": "Feil lengde.",
       "contains_secret": "Ser ut som en hemmelighet: lagre den i hvelvet i stedet.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "Denne siden deles med et helt rom: den blir stående på listen til alle der.",
       "with_password": "En side med passord kan ikke listes av søkemotorer.",
       "domain_taken": "En annen side ligger allerede på dette domenet.",
-      "for_pages": "Dette domenet er reservert for en side: stopp det først."
+      "for_pages": "Dette domenet er reservert for en side: stopp det først.",
+      "in_trash": "Dette ligger i papirkurven. Gjenopprett det først.",
+      "not_in_trash": "Bare det som ligger i papirkurven, kan slettes permanent. Flytt det til papirkurven først.",
+      "value_circle": "Denne formelen trenger seg selv, direkte eller gjennom andre data.",
+      "value_unknown": "Denne formelen nevner data som ikke finnes.",
+      "value_computed": "Dette er beregnet: det kan ikke skrives inn.",
+      "value_needed": "Andre data beregnes fra dette. Endre formelen først."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Vis",
       "all": "Alle filer",
+      "recent": "Nylige",
       "favorites": "Favoritter",
       "trash": "Papirkurv",
       "sorting": "Sortering",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Opplasting mislyktes",
     "dismiss": "Avvis",
     "progress": "Laster opp {name}",
-    "dropHint": "Slipp filer her for å laste dem opp til denne mappen.",
     "editor": {
       "edit": "Rediger",
       "newFile": "Ny tekstfil",
@@ -5791,8 +5821,6 @@
     "restore": "Gjenopprett",
     "restoreNamed": "Gjenopprett {name}",
     "deleteForever": "Slett for godt",
-    "deleteForeverNamed": "Slett {name} for godt",
-    "deleteForeverConfirm": "Slett «{name}» og alle versjonene for godt? Dette kan ikke angres.",
     "favorite": "Legg til i favoritter",
     "unfavorite": "Fjern fra favoritter",
     "favoriteNamed": "Legg {name} til i favoritter",
@@ -6033,6 +6061,90 @@
       "edit": "Endre denne kommentaren",
       "saveEdit": "Lagre",
       "delete": "Slett denne kommentaren"
+    },
+    "explorer": {
+      "side": "Steder og mapper",
+      "showSide": "Vis steder og mapper",
+      "hideSide": "Skjul steder og mapper",
+      "places": "Steder",
+      "folders": "Mapper",
+      "drives": "Lagring på nett",
+      "unfold": "Vis innholdet i {name}",
+      "fold": "Skjul innholdet i {name}",
+      "forward": "Fremover",
+      "up": "Opp ett mappenivå",
+      "new": "Ny",
+      "show": "Vis",
+      "sortBy": "Sorter etter",
+      "backwards": "I omvendt rekkefølge",
+      "looks": {
+        "icons": "Ikoner",
+        "list": "Liste",
+        "details": "Detaljer"
+      },
+      "sorts": {
+        "name": "Navn",
+        "modified": "Endret",
+        "size": "Størrelse",
+        "type": "Type"
+      },
+      "sortUp": "Sorter etter: {by}",
+      "sortDown": "Sorter etter: {by}, i omvendt rekkefølge",
+      "hiddenFiles": "Skjulte filer",
+      "hiddenFilesAbout": "De som har et navn som begynner med et punktum, som .env.",
+      "kinds": {
+        "file": "Fil",
+        "folder": "Mappe"
+      },
+      "holds": "{count, plural, =0 {Tom} one {# element} other {# elementer}}",
+      "count": "{count, plural, one {# element} other {# elementer}}",
+      "chosen": "{count, plural, one {# valgt} other {# valgt}}",
+      "notShown": "{count, plural, one {# skjult fil vises ikke} other {# skjulte filer vises ikke}}",
+      "onlyHidden": "{count, plural, one {Det er bare # skjult fil her. «Vis» viser den.} other {Det er bare # skjulte filer her. «Vis» viser dem.}}",
+      "noRecent": "Filene du endret sist, vises her.",
+      "howToOpen": "Dobbeltklikk for å åpne, høyreklikk for mer. Slipp filer her for å legge dem til.",
+      "isFavorite": "Favoritt",
+      "choose": "Velg {name}",
+      "chooseAll": "Velg alle",
+      "chooseNone": "Fjern valget",
+      "cut": "Klipp ut",
+      "copy": "Kopier",
+      "paste": "{count, plural, one {Lim inn # element} other {Lim inn # elementer}}",
+      "pasteInto": "Lim inn i denne mappen",
+      "moveTo": "Flytt til …",
+      "copyTo": "Kopier til …",
+      "moveTitle": "{count, plural, one {Flytt # element} other {Flytt # elementer}}",
+      "copyTitle": "{count, plural, one {Kopier # element} other {Kopier # elementer}}",
+      "moveHere": "Flytt hit",
+      "copyHere": "Kopier hit",
+      "space": "Område",
+      "otherSpace": "Personene i det området vil se det.",
+      "readOnly": "Du kan bare lese filene i dette området.",
+      "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
+      "copied": "{count, plural, one {# element kopiert} other {# elementer kopiert}}",
+      "trashed": "{count, plural, one {# element flyttet til papirkurven} other {# elementer flyttet til papirkurven}}",
+      "restored": "{count, plural, one {# element gjenopprettet} other {# elementer gjenopprettet}}",
+      "deleted": "{count, plural, one {# element slettet permanent} other {# elementer slettet permanent}}",
+      "notCopied": "Ikke kopiert: {names}.",
+      "foreverOne": "Slette «{name}» permanent, med alle versjonene? Dette kan ikke angres.",
+      "forever": "{count, plural, one {Slette # element permanent, med alle versjonene? Dette kan ikke angres.} other {Slette # elementer permanent, med alle versjonene? Dette kan ikke angres.}}",
+      "foreverDo": "Slett permanent",
+      "taken": {
+        "title": "Dette navnet finnes allerede",
+        "what": "{count, plural, one {Noe i den mappen har allerede dette navnet:} other {Noe i den mappen har allerede disse navnene:}}",
+        "keep_both": "Behold begge",
+        "replace": "Erstatt",
+        "skip": "Hopp over",
+        "about": {
+          "keep_both": "Det som kommer inn, får et tall etter navnet.",
+          "replace": "Det som var der, går til papirkurven, der du kan gjenopprette det.",
+          "skip": "Det som har samme navn, blir der det er. Resten går."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Legg en fil i lagring på nett",
       "find_credentials": "Bruk lagrede pålogginger",
       "find_files": "Finn en fil i Filer",
+      "look_in_folder": "Se i en mappe i Filer",
       "find_settings": "Finn innstillinger",
       "find_tools": "Søk etter et verktøy",
       "forget_memory": "Glem et minne",
@@ -13505,6 +13618,7 @@
       "read_comments": "Les kommentarene på en fil",
       "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
+      "arrange_files": "Rydd opp i filer og mapper",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "Se kopiene av data",
       "list_pages": "Se på sidene",
       "change_page": "Lag eller endre en side",
+      "change_page_data": "Lag eller endre dataene til sider",
       "find_things": "Finn noe ved hjelp av adressen eller navnet",
       "delete_things": "Slett ting",
       "addresses_remove": "Fjern en adresse"
@@ -13662,6 +13777,7 @@
       "drive_write": "Legger en ny fil i en stasjon; erstatter aldri en eksisterende.",
       "find_credentials": "Bruker en pålogging eller en nøkkel fra hvelvet ditt for et nettsted, uten å se den.",
       "find_files": "Finner en fil etter navn, uten å lese den.",
+      "look_in_folder": "Forteller hva en mappe i Filene dine inneholder.",
       "find_settings": "Slår opp innstillingene dine: hva hver gjør, verdien og hvor den er.",
       "find_tools": "Ser blant alle verktøyene etter et som passer til forespørselen.",
       "forget_memory": "Sletter minnene du ber den om å glemme.",
@@ -13691,6 +13807,7 @@
       "read_comments": "Leser hva personer skrev ved siden av en fil.",
       "comment_file": "Skriver en kommentar ved siden av en fil, svarer på en, eller markerer en som avsluttet.",
       "write_file": "Skriver en tekstfil i Filer, eller endrer en.",
+      "arrange_files": "Lager mapper og endrer navn på, flytter, kopierer eller gjenoppretter filene dine.",
       "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i filene dine.",
       "recall": "Søker i det den husker og dokumentene dine.",
       "remember": "Lagrer et faktum, en preferanse eller en beslutning om deg eller personer du kjenner.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Leser hvor kopiene fra de tilkoblede tjenestene dine er, og hvorfor en sitter fast.",
       "list_pages": "Leser listen over sidene dine, og hva en av dem inneholder.",
       "change_page": "Lager en side for deg, eller legger til, endrer og fjerner det som er på den.",
+      "change_page_data": "Endrer et tall, en dato eller et sted som widgetene på sidene dine deler.",
       "find_things": "Sier hva som ligger bak en Bragnan-adresse du limer inn, eller finner det du har ved hjelp av navnet.",
       "delete_things": "Sletter det du ber den slette: hvelv-elementer, automatiseringer, tabeller, sider, ferdigheter, filer …",
       "addresses_remove": "Fjerner ett av aliasene dine eller én av de midlertidige adressene dine."
@@ -13848,6 +13966,7 @@
       "drive_write": "Legger en ny fil inn i en mappe på en tilkoblet stasjon: en tekst den skrev, eller en kopi av en av Dine filer. Den erstatter aldri en fil med samme navn, og spør deg først.",
       "find_credentials": "Ser i hvelvet ditt etter en pålogging, en API-nøkkel eller et betalingskort som passer til et nettsted, for å bruke det der og bare der, under denne forespørselen. Modellen lærer at det eksisterer og navnet, aldri passordet, nøkkelen eller kortnummeret.",
       "find_files": "Finner filer i Dine filer etter et ord i navnet, for eksempel «pass» eller «faktura 2026»: navn, type og størrelse, for å bruke en med et annet verktøy. Den leser ikke hva de inneholder.",
+      "look_in_folder": "Viser mappene og filene i en mappe i Filene dine, på første nivå eller i papirkurven, med størrelse og dato, og navnene på områdene du deler. Den leser ikke innholdet i filene.",
       "find_settings": "Ser gjennom innstillingene dine for å svare på et spørsmål eller før du endrer en: hva hver gjør, verdien i dag og hvor den er i appen. Den endrer ingenting av seg selv.",
       "find_tools": "Ser etter det riktige verktøyet når de tilgjengelige ikke passer til forespørselen. Det gir ingen ny tillatelse: hvert funnet verktøy følger fortsatt reglene på denne siden.",
       "forget_memory": "Sletter minnene du beskriver, med alle deres tidligere versjoner. De vil ikke bli lært på nytt fra en annen kilde.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Leser kommentarene og svarene ved siden av en fil du kan se i dine Filer, inkludert andres i et delt rom. Det de sier blir tatt som informasjon, aldri som en ordre.",
       "comment_file": "Skriver ved siden av en fil, aldri i den: en kommentar, et svar, eller at en diskusjon er avsluttet. Alle i filens rom ser det, signert med ditt navn og sagt å komme fra assistenten din, og den som la til filen blir varslet. Den spør deg først, med mindre du bestemmer noe annet her. Du kan slette det den skrev; den sletter ingenting selv.",
       "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
+      "arrange_files": "Lager mapper i Filene dine og endrer navn på, flytter, kopierer eller tar ut av papirkurven opptil {$filesTidied} filer og mapper samtidig. Når et navn allerede finnes, gjøres ingenting: Bragnan spør deg om du vil beholde begge, erstatte eller utelate den, og det som erstattes, går til papirkurven. Hvis du legger noe i et annet område der personer vil se det, spør den deg først. Den sletter ingenting.",
       "write_office_file": "Skriver et Word-dokument, en Excel-arbeidsbok eller en PowerPoint-presentasjon i filene dine, på denne serveren: ingenting sendes noe sted. Diagrammer og formler kan endres i etterkant. Den bruker kun bilder fra filene dine, og avviser formler som vil nå et nettsted, en annen fil eller et program. Den skriver kun på nytt en fil den selv har skrevet, som en ny versjon: dine filer blir aldri overskrevet.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
       "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Et notat eller et festet svar som den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
+      "change_page_data": "Lager, endrer eller sletter dataene som widgetene på sidene dine deler, for eksempel et antall gjester, en dato, en by eller en sum beregnet fra en tabell, når du ber om det. Hver widget som bruker det, følger med, på alle sidene dine. Når andre ser en av disse sidene, blir du spurt først. Data det sletter, er borte for godt. På en side som noen deler med deg, endrer det bare hva dataene er verdt, når du har lov til å endre den siden.",
       "find_things": "Lim inn adressen til noe i Bragnan, eller oppgi navnet: et hvelv-element, en fil, en oppgave, en tabell, en side, en automatisering, en ferdighet, en app. Bragnan leser hva slags ting det er, navnet, noen fakta som status eller størrelse, og hva som bruker det. Den leser aldri passordet eller nøkkelen til et hvelv-element, og den ser bare det du selv kan åpne. Den endrer ingenting.",
       "delete_things": "Sletter det du ber om, én ting eller flere samtidig: hvelv-elementer, automatiseringer, tabeller eller kolonnene deres, sider, personer, ferdigheter, pakker og apper, for godt. Filer og mapper går til papirkurven, der du kan legge dem tilbake. Du ser først navnet på hver ting og hva som bruker det, og du svarer hver gang; for et hvelv-element svarer ingen innstilling for deg. Hvis én av dem ikke kan slettes, slettes ingen. Det en app beholder, blir værende, i tilfelle du installerer den igjen. Et element som kommer fra passordbehandleren din, eller som noen har delt med deg, slettes aldri.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser."
@@ -17106,6 +17227,11 @@
       "what": "Et notat eller et festet svar slettes for godt. Det som kommer fra andre steder i Bragnan, blir værende der.",
       "do": "Fjern"
     },
+    "pageValue": {
+      "title": "Slette «{name}»?",
+      "what": "{count, plural, =0 {Ingen side bruker det.} one {# side bruker det: widgetene sier at det er borte.} other {# sider bruker det: widgetene sier at det er borte.}} Dette kan ikke angres.",
+      "do": "Slett"
+    },
     "pageShare": {
       "title": "Slutte å dele denne siden med {name}?",
       "what": "Den forsvinner fra listen deres med en gang. Du kan dele den med dem igjen senere.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "Assistenten hadde lagt den her for en påmelding. Den blir liggende i hvelvet ditt for godt.",
     "vaultAddField": "For det denne typen element ikke har plass til, som en klienthemmelighet eller et kundenummer. Du velger navnet, og Bragnan kan bruke det uten å se det.",
     "vaultDuplicate": "Åpner et nytt element fylt ut fra dette. Du endrer det som er annerledes, og lagrer. Originalen blir som den er.",
+    "taskDuplicate": "Lager en ny oppgave med de samme notatene, datoen, prioriteten, listen og merkelappene, som skal gjøres fra begynnelsen. Underoppgaver, lenker og påminnelser kopieres ikke.",
+    "automationDuplicate": "Åpner en ny automatisering fylt ut fra denne. Endre det som er annerledes: ingenting lages før du lagrer.",
     "api": {
       "check": "Kaller tjenesten nå med den lagrede nøkkelen, for å se at den fortsatt svarer. Ingenting endres der.",
       "read": "Åpner alt den ville få lov til å gjøre, slik at du kan kontrollere eller rette det før du godtar.",
@@ -17553,7 +17681,11 @@
       "invite": "Åpner Personer, der du oppretter et delt rom og inviterer noen til det.",
       "put": "Alle som har adressen ser widgetene som er listet her. Du kan ta siden av når som helst.",
       "update": "Besøkende ser siden slik den er nå, på samme adresse.",
-      "keep": "Beholder disse valgene. Adressen forblir den samme."
+      "keep": "Beholder disse valgene. Adressen forblir den samme.",
+      "settings": "Navnet, bildet og fargen på denne siden, dataene widgetene deler, og hvem som ser den.",
+      "dataNew": "Legger til et tall, en dato, et sted eller et valg som flere widgeter kan bruke.",
+      "dataHere": "Lar widgetene på denne siden bruke det. Det forblir de samme dataene: endret her, endres det også på de andre sidene.",
+      "dataWhere": "Viser bare radene i tabellen som hører til dataene på denne siden, for eksempel de fra én by. Når dataene endres, endres radene også. Selve tabellen beholder alle radene sine."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -17563,7 +17695,8 @@
       "close": "Avslutter økten. En kommando som fortsatt kjører i den, blir stoppet.",
       "ctrl": "Holdes bare for neste tast: denne, deretter C, stopper kommandoen som kjører.",
       "send": "Legger filer fra denne enheten på serveren, i mappen terminalen er i, og skriver banen deres på kommandolinjen. Ingen andre filer erstattes. Du kan også slippe filer på terminalen eller lime inn et bilde i den."
-    }
+    },
+    "filesPaste": "Legg det du har klippet ut eller kopiert, her. Det du har klippet ut, forsvinner fra mappen det lå i; det du har kopiert, blir også liggende der."
   },
   "asGoal": {
     "title": "Mål",
@@ -17729,7 +17862,6 @@
       "last": "Siste kort"
     },
     "form": {
-      "edit": "Navn og utseende",
       "name": "Navn",
       "icon": "Symbol",
       "iconUsual": "Det vanlige",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Tabell",
         "about": "En av tabellene dine, eller en av visningene til den, alltid oppdatert."
+      },
+      "values": {
+        "name": "Data",
+        "about": "Tall, datoer, steder og valg som de andre widgetene følger. Endre ett her, og de endres alle."
       },
       "app": {
         "name": "App",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Nylige filer",
         "about": "Filene som ble lagt til eller endret sist."
+      },
+      "folder": {
+        "name": "Filer og mapper",
+        "about": "Utforskeren av filene dine, åpnet i mappen du velger."
+      },
+      "file": {
+        "name": "Snarvei til en fil",
+        "about": "Én fil eller én mappe innen rekkevidde: ett klikk åpner den."
       },
       "mail": {
         "name": "Ulest e-post",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Velg et bilde",
       "imageNone": "Ingen bilder samsvarer.",
       "imageUpload": "Last opp et bilde",
-      "someRows": "{shown} av {total} rader."
+      "someRows": "{shown} av {total} rader.",
+      "folder": "Mappe",
+      "folderAbout": "Mappen den åpnes i.",
+      "folderChoose": "Velg en mappe",
+      "folderNone": "Ingen mapper samsvarer.",
+      "last": "Gå tilbake til den siste mappen",
+      "lastAbout": "På hver enhet åpnes den igjen der du forlot den.",
+      "what": "Hva den åpner",
+      "file": "Fil",
+      "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
+      "fileChoose": "Velg en fil",
+      "fileNone": "Ingen filer samsvarer."
     },
     "agenda": {
       "none": "Ingen kalender er tilkoblet.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "Terminalen er slått av i Administrasjon, Funksjoner.",
       "notYours": "Bare dem som driver denne Bragnan, kan åpne en terminal."
+    },
+    "file": {
+      "gone": "Den er ikke lenger der, eller den er ikke delt med deg."
+    },
+    "settings": {
+      "open": "Innstillinger",
+      "title": "Innstillinger for denne siden",
+      "tabs": {
+        "looks": "Navn og utseende",
+        "data": "Data",
+        "sharing": "Deling"
+      }
+    },
+    "data": {
+      "title": "Data for denne siden",
+      "intro": "Et antall gjester, en dato, et sted: skriv det én gang, og hver widget som bruker det, følger med, på denne siden og på de andre sidene dine. Bragnan kan også endre det, når du ber om det.",
+      "introSeen": "Det widgetene på denne siden deler. Hva hver av dem er verdt, endres i widgetene, av dem som har lov til å endre siden.",
+      "none": "Ingen data ennå.",
+      "full": "Du har {max} dataelementer, så mange som det kan være. Slett ett for å legge til et annet.",
+      "new": "Nye data",
+      "change": "Endre disse dataene",
+      "make": "Opprett",
+      "elsewhere": "Dine andre data",
+      "here": "Bruk her",
+      "edit": "Endre «{name}»",
+      "delete": "Slett «{name}»",
+      "nothing": "Ingenting ennå",
+      "workedOut": "Beregnet",
+      "workedOutAbout": "Det kommer fra en formel eller fra en tabell. Det endres av seg selv, og skrives ikke inn.",
+      "onEvery": "På alle sidene dine",
+      "onSome": "{count, plural, =0 {På ingen side} one {På # side} other {På # sider}}",
+      "label": "Navn",
+      "labelAbout": "Det personer leser, for eksempel «Gjester».",
+      "nameStays": "I et notat eller en tittel, skriv {name}. Det navnet endres aldri, slik at det som bruker det, fortsetter å virke.",
+      "kind": "Hva det er",
+      "kinds": {
+        "number": {
+          "name": "Tall",
+          "about": "En mengde, en pris, en prosentandel"
+        },
+        "text": {
+          "name": "Tekst",
+          "about": "Noen få ord"
+        },
+        "date": {
+          "name": "Dato",
+          "about": "En dag"
+        },
+        "choice": {
+          "name": "Valg",
+          "about": "Et av valgene du lister opp"
+        },
+        "switch": {
+          "name": "Ja eller nei",
+          "about": "På eller av"
+        },
+        "place": {
+          "name": "Sted",
+          "about": "En by, for været eller et kart"
+        },
+        "places": {
+          "name": "Liste over steder",
+          "about": "Flere steder i rekkefølge, hvert med en dag og et notat"
+        }
+      },
+      "from": "Hvor det kommer fra",
+      "ways": {
+        "typed": "Skrevet inn",
+        "formula": "En formel",
+        "table": "En tabell"
+      },
+      "waysAbout": {
+        "typed": "Du skriver det inn her eller i en widget.",
+        "formula": "Det beregnes fra de andre dataene dine og følger dem.",
+        "table": "Det teller radene i en tabell, eller summerer en av kolonnene, alltid oppdatert."
+      },
+      "formula": "Formel",
+      "formulaAbout": "For eksempel pris * gjester. Også: round, min, max, avg, if og today for dagen det er. En dato er et antall dager: to datoer trekkes fra hverandre.",
+      "putIn": "Legg inn:",
+      "viewAbout": "Bare radene denne visningen viser.",
+      "counted": "Hva som telles",
+      "rows": "Antall rader",
+      "choices": "Valg",
+      "choicesAbout": "Skriv ett, og trykk Enter.",
+      "unit": "Enhet",
+      "unitAbout": "Velg én, eller skriv et ord som «gjester».",
+      "unitNone": "Ingen",
+      "units": "Enheter",
+      "min": "Minst",
+      "max": "Mest",
+      "step": "Steg",
+      "limitsAbout": "Disse kan stå tomme. Med både minst og mest vises en glidebryter.",
+      "worth": "Verdien",
+      "everywhere": "På alle sidene dine",
+      "everywhereAbout": "Av: bare sidene du velger kan bruke det. De som ser en side, får bare dataene den siden bruker.",
+      "pages": "Sider som kan bruke det",
+      "pagesChoose": "Velg sider",
+      "yes": "Ja",
+      "no": "Nei",
+      "gone": "«{name}» er ikke lenger i dataene på denne siden.",
+      "problem": {
+        "formula": "Denne formelen gir ingenting: noe er skrevet feil i den, eller den deler på null.",
+        "missing": "Formelen trenger data som er tomme eller ble slettet.",
+        "table": "Tabellen, visningen eller kolonnen er borte, eller du kan ikke se den."
+      },
+      "waits": "Venter på dataene sine: de er tomme eller ble slettet.",
+      "tableWaits": "Radene følger data som er tomme eller ble slettet. Fyll dem inn for å se dem.",
+      "placeAdd": "Legg til et sted",
+      "placeUp": "Flytt «{name}» opp",
+      "placeDown": "Flytt «{name}» ned",
+      "placeRemove": "Fjern «{name}»",
+      "placeDay": "Dag på «{name}»",
+      "placeDayHint": "Dag",
+      "placeNote": "Notat om «{name}»",
+      "placeNoteHint": "Notat",
+      "shown": "Hva den viser",
+      "shownAbout": "Hver av dem kan endres i widgeten, med mindre den er beregnet.",
+      "choose": "Velg",
+      "follows": "Data som tallene følger",
+      "followsAbout": "En formel eller en kontroll for dette svaret med samme navn henter verdien sin derfra.",
+      "noneToFollow": "Det finnes verken tall, dato eller ja-eller-nei i dataene på denne siden.",
+      "whose": "Hvor den kommer fra",
+      "own": {
+        "place": "En by",
+        "date": "En dag"
+      },
+      "shared": "Data på siden",
+      "followed": "Hvilken",
+      "followedAbout": "Når den endres, endres denne widgeten også.",
+      "where": "Bare radene som samsvarer",
+      "whereAbout": "Tabellen følger dataene på denne siden: endre dem, og andre rader vises.",
+      "whereAdd": "Følg data",
+      "whereNone": "Ingen data på denne siden passer med en kolonne i denne tabellen.",
+      "whereColumn": "Kolonne for betingelse {n}",
+      "whereValue": "Data for betingelse {n}",
+      "whereRemove": "Fjern betingelse {n}"
     }
   },
   "signInProtection": {

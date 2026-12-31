@@ -54,6 +54,25 @@
       "previousYears": "Tidigare år"
     }
   },
+  "rightClick": {
+    "open": "Öppna",
+    "close": "Stäng",
+    "more": "Mer",
+    "newTab": "Öppna i en ny flik",
+    "copyLink": "Kopiera länken",
+    "linkCopied": "Länken är kopierad.",
+    "linkNotCopied": "Din webbläsare tillät inte kopiering. Här är länken: {link}",
+    "back": "Tillbaka",
+    "reload": "Läs in igen",
+    "copyScreen": "Kopiera länken till den här skärmen",
+    "search": "Sök",
+    "settings": "Inställningar för utseende",
+    "duplicate": "Duplicera",
+    "copyName": "{name} (kopia)",
+    "duplicated": "Duplicerad.",
+    "notBrief": "Varje person har en enda morgonbriefing.",
+    "notScript": "Dess program godkändes för den här automatiseringen. Be Bragnan om en till av samma slag."
+  },
   "presence": {
     "greeting": "Vad tänker du på?",
     "greetingNamed": "Vad tänker du på, {name}?",
@@ -1311,6 +1330,10 @@
       "label": "Hologram ovanför sfären",
       "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
     },
+    "rightClick": {
+      "label": "Högerklick öppnar Bragnans meny",
+      "help": "På en fil, en uppgift, en förfrågan eller ett tomt ställe visar den vad du kan göra där. På text som du skriver eller har markerat, och med Skift nedtryckt, öppnas webbläsarens meny som vanligt."
+    },
     "accent": {
       "label": "Färg",
       "about": "Knappar, länkar och sfären, i webbläsare, på din telefon och på din dator. Det som är klart, behöver omsorg eller har misslyckats behåller sina egna färger.",
@@ -1975,6 +1998,7 @@
       "out_of_range": "Värdet är utanför intervallet.",
       "range": "Värdet är utanför intervallet.",
       "too_many": "För många objekt.",
+      "too_many_files": "Det är för många på en gång: högst {$filesAtOnce} filer och mappar.",
       "too_large": "För stor.",
       "length": "Fel längd.",
       "contains_secret": "Ser ut som en hemlighet: förvara den i valvet istället.",
@@ -2285,7 +2309,13 @@
       "of_a_space": "Den här sidan delas med ett helt utrymme: den stannar på listan hos alla där.",
       "with_password": "En sida med lösenord kan inte listas av sökmotorer.",
       "domain_taken": "En annan sida finns redan på den här domänen.",
-      "for_pages": "Den här domänen är reserverad för en sida: sluta reservera den först."
+      "for_pages": "Den här domänen är reserverad för en sida: sluta reservera den först.",
+      "in_trash": "Detta ligger i papperskorgen. Återställ det först.",
+      "not_in_trash": "Endast det som ligger i papperskorgen kan raderas permanent. Flytta det till papperskorgen först.",
+      "value_circle": "Denna formel behöver sig själv, direkt eller via annan data.",
+      "value_unknown": "Denna formel anger data som inte finns.",
+      "value_computed": "Detta är beräknat: det kan inte skrivas in.",
+      "value_needed": "Annan data beräknas från denna. Ändra dess formel först."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -5675,6 +5705,7 @@
     "views": {
       "label": "Visa",
       "all": "Alla filer",
+      "recent": "Senaste",
       "favorites": "Favoriter",
       "trash": "Papperskorgen",
       "sorting": "Sortering",
@@ -5698,7 +5729,6 @@
     "uploadFailed": "Uppladdning misslyckades",
     "dismiss": "Avfärda",
     "progress": "Laddar upp {name}",
-    "dropHint": "Släpp filer här för att ladda upp dem till denna mapp.",
     "editor": {
       "edit": "Redigera",
       "newFile": "Ny textfil",
@@ -5791,8 +5821,6 @@
     "restore": "Återställ",
     "restoreNamed": "Återställ {name}",
     "deleteForever": "Radera permanent",
-    "deleteForeverNamed": "Radera {name} permanent",
-    "deleteForeverConfirm": "Radera ”{name}” och alla dess versioner permanent? Detta kan inte ångras.",
     "favorite": "Lägg till i favoriter",
     "unfavorite": "Ta bort från favoriter",
     "favoriteNamed": "Lägg till {name} i favoriter",
@@ -6033,6 +6061,90 @@
       "edit": "Ändra denna kommentar",
       "saveEdit": "Spara",
       "delete": "Ta bort denna kommentar"
+    },
+    "explorer": {
+      "side": "Platser och mappar",
+      "showSide": "Visa platser och mappar",
+      "hideSide": "Dölj platser och mappar",
+      "places": "Platser",
+      "folders": "Mappar",
+      "drives": "Onlinelagring",
+      "unfold": "Visa vad som finns i {name}",
+      "fold": "Dölj vad som finns i {name}",
+      "forward": "Framåt",
+      "up": "Upp en mapp",
+      "new": "Ny",
+      "show": "Visa",
+      "sortBy": "Sortera efter",
+      "backwards": "I omvänd ordning",
+      "looks": {
+        "icons": "Ikoner",
+        "list": "Lista",
+        "details": "Detaljer"
+      },
+      "sorts": {
+        "name": "Namn",
+        "modified": "Ändrad",
+        "size": "Storlek",
+        "type": "Typ"
+      },
+      "sortUp": "Sortera efter: {by}",
+      "sortDown": "Sortera efter: {by}, i omvänd ordning",
+      "hiddenFiles": "Dolda filer",
+      "hiddenFilesAbout": "De vars namn börjar med en punkt, till exempel .env.",
+      "kinds": {
+        "file": "Fil",
+        "folder": "Mapp"
+      },
+      "holds": "{count, plural, =0 {Tom} one {# objekt} other {# objekt}}",
+      "count": "{count, plural, one {# objekt} other {# objekt}}",
+      "chosen": "{count, plural, one {# vald} other {# valda}}",
+      "notShown": "{count, plural, one {# dold fil visas inte} other {# dolda filer visas inte}}",
+      "onlyHidden": "{count, plural, one {Det finns bara # dold fil här. ”Visa” visar den.} other {Det finns bara # dolda filer här. ”Visa” visar dem.}}",
+      "noRecent": "Filerna du ändrade senast visas här.",
+      "howToOpen": "Dubbelklicka för att öppna, högerklicka för fler alternativ. Släpp filer här för att lägga till dem.",
+      "isFavorite": "Favorit",
+      "choose": "Välj {name}",
+      "chooseAll": "Välj alla",
+      "chooseNone": "Rensa markeringen",
+      "cut": "Klipp ut",
+      "copy": "Kopiera",
+      "paste": "{count, plural, one {Klistra in # objekt} other {Klistra in # objekt}}",
+      "pasteInto": "Klistra in i den här mappen",
+      "moveTo": "Flytta till…",
+      "copyTo": "Kopiera till…",
+      "moveTitle": "{count, plural, one {Flytta # objekt} other {Flytta # objekt}}",
+      "copyTitle": "{count, plural, one {Kopiera # objekt} other {Kopiera # objekt}}",
+      "moveHere": "Flytta hit",
+      "copyHere": "Kopiera hit",
+      "space": "Utrymme",
+      "otherSpace": "Personerna i det utrymmet kommer att se det.",
+      "readOnly": "Du kan bara läsa filerna i det här utrymmet.",
+      "moved": "{count, plural, one {# objekt flyttat} other {# objekt flyttade}}",
+      "copied": "{count, plural, one {# objekt kopierat} other {# objekt kopierade}}",
+      "trashed": "{count, plural, one {# objekt flyttat till papperskorgen} other {# objekt flyttade till papperskorgen}}",
+      "restored": "{count, plural, one {# objekt återställt} other {# objekt återställda}}",
+      "deleted": "{count, plural, one {# objekt raderat permanent} other {# objekt raderade permanent}}",
+      "notCopied": "Inte kopierade: {names}.",
+      "foreverOne": "Radera ”{name}” permanent, med alla dess versioner? Detta kan inte ångras.",
+      "forever": "{count, plural, one {Radera # objekt permanent, med alla dess versioner? Detta kan inte ångras.} other {Radera # objekt permanent, med alla deras versioner? Detta kan inte ångras.}}",
+      "foreverDo": "Radera permanent",
+      "taken": {
+        "title": "Det här namnet finns redan",
+        "what": "{count, plural, one {Något i den mappen har redan det här namnet:} other {Något i den mappen har redan de här namnen:}}",
+        "keep_both": "Behåll båda",
+        "replace": "Ersätt",
+        "skip": "Hoppa över",
+        "about": {
+          "keep_both": "Den som kommer får en siffra efter sitt namn.",
+          "replace": "Den som fanns där flyttas till papperskorgen, där du kan återställa den.",
+          "skip": "Det som har samma namn stannar där det är. Resten går."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13476,6 +13588,7 @@
       "drive_write": "Lägg en fil i onlinelagring",
       "find_credentials": "Använd sparade inloggningsuppgifter",
       "find_files": "Hitta en fil i Filer",
+      "look_in_folder": "Titta i en mapp i Filer",
       "find_settings": "Hitta inställningar",
       "find_tools": "Sök efter ett verktyg",
       "forget_memory": "Glöm ett minne",
@@ -13505,6 +13618,7 @@
       "read_comments": "Läs kommentarerna på en fil",
       "comment_file": "Kommentera en fil",
       "write_file": "Skriv en textfil i Filer",
+      "arrange_files": "Ordna filer och mappar",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
@@ -13594,6 +13708,7 @@
       "list_data_copies": "Se kopiorna av data",
       "list_pages": "Titta på sidorna",
       "change_page": "Skapa eller ändra en sida",
+      "change_page_data": "Skapa eller ändra sidornas data",
       "find_things": "Hitta något via dess adress eller namn",
       "delete_things": "Radera saker",
       "addresses_remove": "Ta bort en adress"
@@ -13662,6 +13777,7 @@
       "drive_write": "Lägger en ny fil på en enhet; ersätter aldrig en befintlig.",
       "find_credentials": "Använder en inloggning eller en nyckel från ditt valv för en webbplats, utan att visa den.",
       "find_files": "Hittar en fil efter dess namn, utan att läsa den.",
+      "look_in_folder": "Berättar vad en mapp i dina Filer innehåller.",
       "find_settings": "Slår upp dina inställningar: vad varje gör, dess värde och var den finns.",
       "find_tools": "Söker bland alla sina verktyg efter ett som passar förfrågan.",
       "forget_memory": "Raderar de minnen du ber den att glömma.",
@@ -13691,6 +13807,7 @@
       "read_comments": "Läser vad folk har skrivit bredvid en fil.",
       "comment_file": "Skriver en kommentar bredvid en fil, besvarar en, eller markerar en som avklarad.",
       "write_file": "Skriver en textfil i dina Filer, eller ändrar en.",
+      "arrange_files": "Skapar mappar och byter namn på, flyttar, kopierar eller återställer dina filer.",
       "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dina Filer.",
       "recall": "Söker i det den kommer ihåg och dina dokument.",
       "remember": "Behåller ett faktum, en preferens eller ett beslut om dig eller personer du känner.",
@@ -13780,6 +13897,7 @@
       "list_data_copies": "Läser var kopiorna från dina anslutna tjänster finns, och varför en har fastnat.",
       "list_pages": "Läser listan över dina sidor, och vad en av dem innehåller.",
       "change_page": "Skapar en sida åt dig, eller lägger till, ändrar och tar bort det som finns på en.",
+      "change_page_data": "Ändrar ett tal, ett datum eller en plats som widgetarna på dina sidor delar.",
       "find_things": "Berättar vad som ligger bakom en adress i Bragnan som du klistrar in, eller hittar det du har efter dess namn.",
       "delete_things": "Raderar det du ber den radera: valvobjekt, automatiseringar, tabeller, sidor, färdigheter, filer…",
       "addresses_remove": "Tar bort ett av dina alias eller en av dina tillfälliga adresser."
@@ -13848,6 +13966,7 @@
       "drive_write": "Lägger en ny fil i en mapp på en ansluten enhet: en text den skrev, eller en kopia av en av dina Filer. Den ersätter aldrig en fil med samma namn, och frågar dig först.",
       "find_credentials": "Letar i ditt valv efter en inloggning, en API-nyckel eller ett betalkort som passar en webbplats, för att använda det där och endast där, under denna förfrågan. Modellen lär sig att det finns och dess namn, aldrig lösenordet, nyckeln eller kortnumret.",
       "find_files": "Hittar filer i dina Filer efter ett ord i deras namn, till exempel ”pass” eller ”faktura 2026”: namn, typ och storlek, för att använda en med ett annat verktyg. Den läser inte vad de innehåller.",
+      "look_in_folder": "Listar mapparna och filerna i en mapp i dina Filer, på dess första nivå eller i dess papperskorg, med deras storlek och datum, samt namnen på de utrymmen du delar. Den läser inte vad filerna innehåller.",
       "find_settings": "Söker igenom dina inställningar för att svara på en fråga eller innan du ändrar en: vad varje gör, dess värde idag och var det finns i appen. Den ändrar inget av sig själv.",
       "find_tools": "Letar efter rätt verktyg när de till hands inte passar förfrågan. Det ger ingen ny behörighet: varje funnet verktyg följer fortfarande reglerna på denna sida.",
       "forget_memory": "Raderar de minnen du beskriver, med alla deras tidigare versioner. De kommer inte att läras in igen från en annan källa.",
@@ -13877,6 +13996,7 @@
       "read_comments": "Läser kommentarerna och svaren bredvid en fil du kan se i dina Filer, inklusive andras i ett delat utrymme. Vad de säger tas som information, aldrig som en order.",
       "comment_file": "Skriver bredvid en fil, aldrig i den: en kommentar, ett svar, eller att en diskussion är avslutad. Alla i filens utrymme ser det, signerat med ditt namn och sagt komma från din assistent, och den som lade till filen meddelas. Den frågar dig först, om du inte bestämmer annat här. Du kan ta bort det den skrev; den tar inget bort själv.",
       "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
+      "arrange_files": "Skapar mappar i dina Filer och byter namn på, flyttar, kopierar eller tar ut upp till {$filesTidied} filer och mappar ur papperskorgen åt gången. När ett namn redan finns där görs ingenting: Bragnan frågar dig om du vill behålla båda, ersätta eller utelämna det, och det som ersätts hamnar i papperskorgen. Innan något läggs i ett annat utrymme, där personerna kommer att se det, frågar den dig först. Den raderar ingenting.",
       "write_office_file": "Skriver ett Word-dokument, en Excel-arbetsbok eller en PowerPoint-presentation i dina Filer, på den här servern: ingenting skickas någonstans. Dess diagram och formler kan ändras i efterhand. Den använder endast bilder från dina Filer, och vägrar formler som skulle nå en webbplats, en annan fil eller ett program. Den skriver bara om en fil som den själv har skrivit, som en ny version: en av dina skrivs aldrig över.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
       "remember": "Behåller en bestående uppgift, preferens, beslut eller arbetssätt, om dig eller personer du känner. Ett nytt värde ersätter det gamla, till exempel en ny stad. Lösenord, kortnummer och andra hemligheter sparas aldrig här, och du kan rätta eller radera allt i Minne.",
@@ -13966,6 +14086,7 @@
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
       "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan frågas du först. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du inte själv skulle kunna öppna.",
+      "change_page_data": "Skapar, ändrar eller raderar den data som widgetarna på dina sidor delar, till exempel ett antal gäster, ett datum, en stad eller en summa beräknad från en tabell, när du ber om det. Varje widget som använder den följer med, på alla dina sidor. När andra ser en av dessa sidor tillfrågas du först. Data som raderas är borta för alltid. På en sida som någon delar med dig ändrar det bara vad datan är värd, när du får ändra den sidan.",
       "find_things": "Klistra in adressen till något i Bragnan, eller ange dess namn: ett valvobjekt, en fil, en uppgift, en tabell, en sida, en automatisering, en färdighet, en app. Bragnan läser vilken typ av sak det är, dess namn, några fakta som dess status eller storlek, och vad som använder den. Den läser aldrig lösenordet eller nyckeln till ett valvobjekt, och den ser bara det du själv kan öppna. Den ändrar ingenting.",
       "delete_things": "Raderar det du ber om, en sak eller flera samtidigt: valvobjekt, automatiseringar, tabeller eller deras kolumner, sidor, personer, färdigheter, paket och appar, för gott. Filer och mappar hamnar i papperskorgen, där du kan lägga tillbaka dem. Du ser först namnet på varje sak och vad som använder den, och du svarar varje gång; för ett valvobjekt svarar ingen inställning för dig. Om en av dem inte kan raderas, raderas ingen. Det en app behåller stannar kvar, ifall du installerar den igen. Ett objekt som kommer från din lösenordshanterare, eller som någon har delat med dig, raderas aldrig.",
       "addresses_remove": "Tar bort ett alias eller en tillfällig adress på domänen för denna Bragnan, för gott: den tar inte emot något från och med då, och det den har tagit emot stannar kvar. Du svarar varje gång. Din huvudadress håller din brevlåda, så bara du kan ta bort den, i Min Bragnan, Adresser."
@@ -17106,6 +17227,11 @@
       "what": "En anteckning eller ett fäst svar raderas för alltid. Det som kommer från annat håll i Bragnan finns kvar där.",
       "do": "Ta bort"
     },
+    "pageValue": {
+      "title": "Radera ”{name}”?",
+      "what": "{count, plural, =0 {Ingen sida använder den.} one {# sida använder den: dess widgetar säger att den är borta.} other {# sidor använder den: deras widgetar säger att den är borta.}} Detta kan inte ångras.",
+      "do": "Radera"
+    },
     "pageShare": {
       "title": "Sluta dela den här sidan med {name}?",
       "what": "Den lämnar deras lista direkt. Du kan dela den med dem igen senare.",
@@ -17485,6 +17611,8 @@
     "vaultKeep": "Assistenten hade lagt den här för en registrering. Den stannar i valvet för gott.",
     "vaultAddField": "För det som den här typen av objekt saknar plats för, som en klienthemlighet eller ett kundnummer. Du väljer namnet, och Bragnan kan använda det utan att se det.",
     "vaultDuplicate": "Öppnar ett nytt objekt ifyllt från det här. Du ändrar det som skiljer sig och sparar. Originalet förblir som det är.",
+    "taskDuplicate": "Skapar en ny uppgift med samma anteckningar, datum, prioritet, lista och etiketter, att göra från början. Underuppgifter, länkar och påminnelser kopieras inte.",
+    "automationDuplicate": "Öppnar en ny automatisering ifylld utifrån den här. Ändra det som skiljer sig: inget skapas förrän du sparar.",
     "api": {
       "check": "Anropar tjänsten nu med den sparade nyckeln, för att se att den fortfarande svarar. Inget ändras där.",
       "read": "Öppnar allt den skulle få göra, så att du kan kontrollera eller rätta det innan du godkänner.",
@@ -17553,7 +17681,11 @@
       "invite": "Öppnar Personer, där du skapar ett delat utrymme och bjuder in någon till det.",
       "put": "Alla som har adressen ser widgetarna som listas här. Du kan ta bort sidan från webben när som helst.",
       "update": "Besökare ser sidan som den är nu, på samma adress.",
-      "keep": "Behåller de här valen. Adressen förblir densamma."
+      "keep": "Behåller de här valen. Adressen förblir densamma.",
+      "settings": "Namnet, bilden och färgen på denna sida, datan som dess widgetar delar och vem som ser den.",
+      "dataNew": "Lägger till ett tal, ett datum, en plats eller ett val som flera widgetar kan använda.",
+      "dataHere": "Låter widgetarna på denna sida använda den. Det är samma data: ändras den här ändras den på de andra sidorna också.",
+      "dataWhere": "Visar endast de rader i tabellen som hör ihop med data på den här sidan, till exempel de från en stad. När data ändras ändras raderna också. Själva tabellen behåller alla sina rader."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -17563,7 +17695,8 @@
       "close": "Avslutar sessionen. Ett kommando som fortfarande körs i den stoppas.",
       "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs.",
       "send": "Lägger filer från den här enheten på servern, i mappen som terminalen är i, och skriver deras sökväg på kommandoraden. Ingen annan fil ersätts. Du kan också släppa filer på terminalen eller klistra in en bild i den."
-    }
+    },
+    "filesPaste": "Lägg här det du klippte ut eller kopierade. Det du klippte ut lämnar mappen det låg i; det du kopierade finns kvar där också."
   },
   "asGoal": {
     "title": "Mål",
@@ -17729,7 +17862,6 @@
       "last": "Sista korten"
     },
     "form": {
-      "edit": "Namn och utseende",
       "name": "Namn",
       "icon": "Symbol",
       "iconUsual": "Den vanliga",
@@ -17764,6 +17896,10 @@
       "table": {
         "name": "Tabell",
         "about": "En av dina tabeller, eller en av dess vyer, alltid uppdaterad."
+      },
+      "values": {
+        "name": "Data",
+        "about": "Tal, datum, platser och val som de andra widgetarna följer. Ändra en här, och de ändras alla."
       },
       "app": {
         "name": "App",
@@ -17800,6 +17936,14 @@
       "files": {
         "name": "Senaste filer",
         "about": "Filerna som lades till eller ändrades senast."
+      },
+      "folder": {
+        "name": "Filer och mappar",
+        "about": "Utforskaren för dina filer, öppnad i mappen du väljer."
+      },
+      "file": {
+        "name": "Genväg till en fil",
+        "about": "En fil eller en mapp inom räckhåll: ett klick öppnar den."
       },
       "mail": {
         "name": "Oläst e-post",
@@ -17923,7 +18067,18 @@
       "imageChoose": "Välj en bild",
       "imageNone": "Ingen bild matchar.",
       "imageUpload": "Ladda upp en bild",
-      "someRows": "{shown} av {total} rader."
+      "someRows": "{shown} av {total} rader.",
+      "folder": "Mapp",
+      "folderAbout": "Den som den öppnas i.",
+      "folderChoose": "Välj en mapp",
+      "folderNone": "Ingen mapp matchar.",
+      "last": "Återvänd till den senaste mappen",
+      "lastAbout": "På varje enhet öppnas den igen där du lämnade den.",
+      "what": "Vad den öppnar",
+      "file": "Fil",
+      "fileAbout": "De senaste listas. Sök för att hitta en annan.",
+      "fileChoose": "Välj en fil",
+      "fileNone": "Ingen fil matchar."
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -18171,6 +18326,142 @@
     "terminal": {
       "off": "Terminalen är avstängd i Administration, Funktioner.",
       "notYours": "Endast de som kör den här Bragnan kan öppna en terminal."
+    },
+    "file": {
+      "gone": "Den finns inte längre där, eller så är den inte delad med dig."
+    },
+    "settings": {
+      "open": "Inställningar",
+      "title": "Inställningar för denna sida",
+      "tabs": {
+        "looks": "Namn och utseende",
+        "data": "Data",
+        "sharing": "Delning"
+      }
+    },
+    "data": {
+      "title": "Data för denna sida",
+      "intro": "Ett antal gäster, ett datum, en plats: skriv det en gång, och varje widget som använder det följer med, på denna sida och på dina andra sidor. Bragnan kan ändra det också, när du ber om det.",
+      "introSeen": "Det som widgetarna på denna sida delar. Vad var och en är värd ändras i widgetarna, av dem som får ändra sidan.",
+      "none": "Ingen data än.",
+      "full": "Du har {max} dataposter, så många som det kan finnas. Radera en för att lägga till en annan.",
+      "new": "Ny data",
+      "change": "Ändra denna data",
+      "make": "Skapa",
+      "elsewhere": "Din andra data",
+      "here": "Använd här",
+      "edit": "Ändra ”{name}”",
+      "delete": "Radera ”{name}”",
+      "nothing": "Inget än",
+      "workedOut": "Beräknad",
+      "workedOutAbout": "Den kommer från en formel eller från en tabell. Den ändras av sig själv och skrivs inte in.",
+      "onEvery": "På alla dina sidor",
+      "onSome": "{count, plural, =0 {På ingen sida} one {På # sida} other {På # sidor}}",
+      "label": "Namn",
+      "labelAbout": "Det folk läser, till exempel ”Gäster”.",
+      "nameStays": "I en anteckning eller en titel, skriv {name}. Det namnet ändras aldrig, så att det som använder det fortsätter.",
+      "kind": "Vad det är",
+      "kinds": {
+        "number": {
+          "name": "Tal",
+          "about": "En mängd, ett pris, en procentandel"
+        },
+        "text": {
+          "name": "Text",
+          "about": "Några ord"
+        },
+        "date": {
+          "name": "Datum",
+          "about": "En dag"
+        },
+        "choice": {
+          "name": "Val",
+          "about": "Ett av valen du listar"
+        },
+        "switch": {
+          "name": "Ja eller nej",
+          "about": "På eller av"
+        },
+        "place": {
+          "name": "Plats",
+          "about": "En stad, för vädret eller en karta"
+        },
+        "places": {
+          "name": "Lista över platser",
+          "about": "Flera platser i ordning, var och en med en dag och en anteckning"
+        }
+      },
+      "from": "Var det kommer ifrån",
+      "ways": {
+        "typed": "Inskrivet",
+        "formula": "En formel",
+        "table": "En tabell"
+      },
+      "waysAbout": {
+        "typed": "Du skriver in det här eller i en widget.",
+        "formula": "Det beräknas från dina andra data och följer dem.",
+        "table": "Det räknar raderna i en tabell, eller summerar en av dess kolumner, alltid uppdaterat."
+      },
+      "formula": "Formel",
+      "formulaAbout": "Till exempel price * guests. Även: round, min, max, avg, if och today för den dag det är. Ett datum är ett antal dagar: två datum subtraheras.",
+      "putIn": "Lägg in:",
+      "viewAbout": "Endast de rader som denna vy visar.",
+      "counted": "Vad som räknas",
+      "rows": "Antalet rader",
+      "choices": "Val",
+      "choicesAbout": "Skriv ett, tryck sedan Enter.",
+      "unit": "Enhet",
+      "unitAbout": "Välj en, eller skriv ett ord som ”gäster”.",
+      "unitNone": "Ingen",
+      "units": "Enheter",
+      "min": "Minst",
+      "max": "Mest",
+      "step": "Steg",
+      "limitsAbout": "Dessa kan lämnas tomma. Med ett minsta och ett största värde visas ett skjutreglage.",
+      "worth": "Dess värde",
+      "everywhere": "På alla dina sidor",
+      "everywhereAbout": "Av, endast de sidor du väljer kan använda det. De som ser en sida får bara de data som sidan använder.",
+      "pages": "Sidor som kan använda det",
+      "pagesChoose": "Välj sidor",
+      "yes": "Ja",
+      "no": "Nej",
+      "gone": "”{name}” finns inte längre i denna sidas data.",
+      "problem": {
+        "formula": "Denna formel ger ingenting: något är fel skrivet i den, eller den dividerar med noll.",
+        "missing": "Dess formel behöver data som är tomma eller har raderats.",
+        "table": "Dess tabell, dess vy eller dess kolumn är borta, eller du kan inte se den."
+      },
+      "waits": "Väntar på sina data: de är tomma eller har raderats.",
+      "tableWaits": "Dess rader följer data som är tomma eller har raderats. Fyll i dem för att se dem.",
+      "placeAdd": "Lägg till en plats",
+      "placeUp": "Flytta ”{name}” uppåt",
+      "placeDown": "Flytta ”{name}” nedåt",
+      "placeRemove": "Ta bort ”{name}”",
+      "placeDay": "Dag på ”{name}”",
+      "placeDayHint": "Dag",
+      "placeNote": "Anteckning om ”{name}”",
+      "placeNoteHint": "Anteckning",
+      "shown": "Vad den visar",
+      "shownAbout": "Var och en kan ändras i widgeten, om den inte är beräknad.",
+      "choose": "Välj",
+      "follows": "Data som dess siffror följer",
+      "followsAbout": "En formel eller en kontroll i detta svar som har samma namn tar sitt värde därifrån.",
+      "noneToFollow": "Det finns inget tal, datum eller ja-eller-nejsvar i denna sidas data.",
+      "whose": "Varifrån den kommer",
+      "own": {
+        "place": "En stad",
+        "date": "En dag"
+      },
+      "shared": "Sidans data",
+      "followed": "Vilken",
+      "followedAbout": "När den ändras ändras även denna widget.",
+      "where": "Endast de rader som matchar",
+      "whereAbout": "Tabellen följer denna sidas data: ändra dem, och andra rader visas.",
+      "whereAdd": "Följ data",
+      "whereNone": "Inga data från denna sida passar ihop med en kolumn i denna tabell.",
+      "whereColumn": "Kolumn för villkor {n}",
+      "whereValue": "Data för villkor {n}",
+      "whereRemove": "Ta bort villkor {n}"
     }
   },
   "signInProtection": {

@@ -377,6 +377,7 @@
   "looked_at_page_s": "Просмотрено страниц: {n}.",
   "made_the_page": "Создана страница «{page}».",
   "changed_the_page": "Изменена страница «{page}».",
+  "changed_the_data_of_pages": "Изменены данные страниц ({n}).",
   "found_thing_s_in_bragnan": "Найдено {found} объект(ов) в Bragnan.",
   "delete": "Удалить:",
   "the_column_of_the_table": "Столбец «{name}» таблицы «{table}» вместе с его содержимым",
@@ -418,5 +419,16 @@
   "marked_email_s_of_as_unread": "Отмечено {n} писем учётной записи {address} как непрочитанные.",
   "sorted_emails_of": "Письма учётной записи {address} отсортированы.",
   "no_email_was_moved": "Не перемещено ни одного письма.",
-  "put_the_rest_of_this_work_off_to": "Остаток этой работы отложен: {when}."
+  "put_the_rest_of_this_work_off_to": "Остаток этой работы отложен: {when}.",
+  "looked_in_the_trash_of_files": "Просмотрена корзина в Файлах.",
+  "looked_in_the_folder": "Просмотрена папка «{name}».",
+  "looked_in_files": "Просмотрено в Файлах.",
+  "made_the_folder_in_files": "Создана папка «{name}» в Файлах.",
+  "renamed_to": "Переименовано «{before}» в «{now}».",
+  "copied_item_s_in_files": "Скопировано элементов в Файлах: {n}.",
+  "took_item_s_out_of_the_trash": "Извлечено элементов из корзины: {n}.",
+  "moved_item_s_in_files": "Перемещено элементов в Файлах: {n}.",
+  "move_to_the_space_whose_people": "Переместить в пространство «{space}», участники которого увидят это: {names}",
+  "copy_to_the_space_whose_people": "Скопировать в пространство «{space}», участники которого увидят это: {names}",
+  "make_a_folder_in_the_space": "Создать папку в пространстве «{space}»: {names}"
 }

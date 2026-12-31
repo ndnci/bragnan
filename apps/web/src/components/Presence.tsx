@@ -77,6 +77,7 @@ import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
 import { CardNews } from "./requests/RequestCards";
 import { RequestPill } from "./requests/RequestPill";
+import { RightClick } from "./RightClick";
 import { NewConversation, RequestRail, useRequestsThere } from "./requests/RequestRail";
 import { RunResult } from "./RunResult";
 import { Beside } from "./thread/Beside";
@@ -792,6 +793,7 @@ export function Presence({ opening }: { opening?: string }) {
       <WakeWatcher />
       <PointerLight color={stateColor} />
       <PanelHost />
+      <RightClick />
       {interpreting && <Interpreter />}
       {talking && <TalkWindow />}
       <ServerState />
