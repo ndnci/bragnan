@@ -1992,6 +1992,93 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   background: var(--color-surface);
 }
 
+/* A terminal of the server before its shell (TerminalPrompt): the same letters and the same dark as the shell that follows. */
+.server-prompt {
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color-scheme: dark;
+  cursor: text;
+}
+.server-prompt p {
+  margin: 0 0 0.75rem;
+}
+.server-prompt [data-kind="quiet"] {
+  color: #a3abba;
+}
+.server-prompt [data-kind="ok"] {
+  color: #8fdcb4;
+}
+.server-prompt [data-kind="warn"] {
+  color: #f2cd7c;
+}
+.server-prompt [data-kind="bad"] {
+  color: #ff9d9d;
+}
+.server-prompt input,
+.server-prompt button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  text-align: start;
+}
+/* The cursor says where the keyboard goes, as in any terminal. */
+.server-prompt input:focus,
+.server-prompt button:focus-visible {
+  outline: none;
+}
+.server-prompt button {
+  cursor: pointer;
+}
+.server-prompt input {
+  caret-color: transparent;
+}
+.server-cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1.2em;
+  margin-inline-start: 1px;
+  vertical-align: text-bottom;
+  border: 1px solid #e6e9ef;
+}
+.server-prompt :focus .server-cursor,
+.server-prompt :focus ~ .server-cursor,
+.server-prompt [role="status"] .server-cursor {
+  background: #e6e9ef;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .server-prompt :focus .server-cursor,
+  .server-prompt :focus ~ .server-cursor,
+  .server-prompt [role="status"] .server-cursor {
+    animation: server-cursor 1.1s steps(1) infinite;
+  }
+}
+@keyframes server-cursor {
+  50% {
+    background: transparent;
+  }
+}
+/* A file held above the terminal. */
+.server-drop {
+  position: absolute;
+  inset: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px dashed #8fa4d8;
+  border-radius: 0.5rem;
+  background: #10141be6;
+  color: #ffffff;
+  font-size: 0.875rem;
+  text-align: center;
+  pointer-events: none;
+}
+
 /* What a program printed (Terminal): the same dark in both themes, darker than any window it is in. Not
    named `terminal`, a class that xterm.js gives to its own. */
 .printed {

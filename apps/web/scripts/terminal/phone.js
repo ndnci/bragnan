@@ -61,6 +61,11 @@ import { isAndroid, softKeyboard } from "./keyboard.js";
       screen.input(other ? text.replace("[", "O") : text);
       screen.focus();
     },
+    /** As a paste: the program that runs sees a text, not keys. */
+    paste(text) {
+      screen.paste(text);
+      screen.focus();
+    },
     focus() {
       screen.focus();
     },

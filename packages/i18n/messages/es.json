@@ -12654,7 +12654,8 @@
       "drive_added": "Conectó un almacenamiento en línea",
       "drive_removed": "Desconectó un almacenamiento en línea",
       "drive_shared": "Cambió quién puede usar un almacenamiento en línea",
-      "import_server_command": "Ejecutó un comando en el servidor antiguo, para una importación"
+      "import_server_command": "Ejecutó un comando en el servidor antiguo, para una importación",
+      "admin_terminal_file": "Envió un archivo al servidor desde su terminal"
     },
     "areas": {
       "admin": "la administración",
@@ -15346,6 +15347,16 @@
         "about": "Las personas pueden detener las preguntas en una conversación: el asistente entonces actúa sin preguntarles primero. Sigue preguntando antes de pagar, eliminar una entrada de la bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
         "value_on": "Activado: cada persona puede activarlo en una conversación",
         "value_off": "Desactivado: el asistente pregunta en cada conversación, según lo elegido en Autonomía"
+      },
+      "server_terminal_code": {
+        "name": "Cuánto tiempo es válido un código",
+        "about": "Después del código de tu app de autenticación, las terminales que abras desde el mismo navegador o el mismo teléfono no piden otro durante este tiempo. Se vuelve a pedir un código antes si una terminal se cerró porque nadie escribió en ella, y después de cerrar sesión.",
+        "minutes": "Pedir otro código",
+        "minutes_0": "Para cada terminal",
+        "minutes_15": "Después de 15 minutos",
+        "minutes_60": "Después de 1 hora",
+        "minutes_240": "Después de 4 horas",
+        "minutes_480": "Después de 8 horas"
       }
     },
     "amounts": {
@@ -15374,6 +15385,9 @@
     "home": {
       "title": "Pantalla de inicio",
       "intro": "Con lo que todos aquí comienzan. Cada persona puede elegir de otra manera en Mi Bragnan, Perfil."
+    },
+    "terminal": {
+      "title": "Código de la terminal"
     }
   },
   "licenses": {
@@ -17463,7 +17477,8 @@
       "again": "Pregunta de nuevo al servidor si el comando se ejecutó allí.",
       "open": "Inicia una sesión en el servidor, con todo lo que el propietario de la carpeta Bragnan puede hacer allí. Se avisa a todos los administradores del servidor.",
       "close": "Finaliza la sesión. Un comando que aún se esté ejecutando en ella se detiene.",
-      "ctrl": "Se mantiene solo para la siguiente tecla: esta, y luego C, detiene el comando que se está ejecutando."
+      "ctrl": "Se mantiene solo para la siguiente tecla: esta, y luego C, detiene el comando que se está ejecutando.",
+      "send": "Pone los archivos de este dispositivo en el servidor, en la carpeta en la que está la terminal, y escribe su ruta en la línea de comandos. No se reemplaza ningún otro archivo. También puedes soltar archivos en la terminal o pegar una imagen en ella."
     }
   },
   "asGoal": {
@@ -18114,7 +18129,7 @@
     "waitLater": "Demasiados códigos incorrectos. Inténtalo de nuevo más tarde.",
     "tooMany": "Ya hay {$terminalsAtOnce} terminales abiertos en este servidor. Cierra uno primero.",
     "open": "Abrir un terminal",
-    "rules": "Se cierra solo tras {$terminalIdleMinutes} minutos sin escribir, {$terminalUnseenSeconds} segundos después de que salgas de esta pantalla y, como máximo, tras {$terminalLongestHours} horas. Se avisa a todos los administradores del servidor de que se ha abierto, y el registro de auditoría guarda cuándo y quién lo abrió, nunca lo que se escribió.",
+    "rules": "Se cierra por sí mismo tras {$terminalIdleMinutes} minutos sin escribir, {$terminalUnseenSeconds} segundos después de que salgas de esta pantalla y, como máximo, tras {$terminalLongestHours} horas. Se avisa a todos los administradores del servidor de que se abrió. El registro de auditoría conserva cuándo y quién lo abrió, y los archivos que se enviaron, nunca lo que se escribió.",
     "screen": "Terminal del servidor",
     "close": "Cerrar",
     "larger": "Aumentar",
@@ -18138,6 +18153,27 @@
       "too_long": "El terminal se ha cerrado solo: estuvo abierto durante {$terminalLongestHours} horas.",
       "stopped": "El gestor de este servidor se detuvo o se actualizó y cerró el terminal."
     },
-    "again": "Abrir otro terminal"
+    "opening": "Abriendo la terminal…",
+    "enter": "Pulsa Intro para abrir una terminal",
+    "trusted": "No se necesita código: el último sigue siendo válido durante {time}.",
+    "goodFor": "Luego es válido durante {time}.",
+    "files": {
+      "label": "Archivos enviados al servidor",
+      "send": "Enviar un archivo",
+      "drop": "Suéltalo para ponerlo en el servidor, en la carpeta en la que está la terminal",
+      "sending": "Enviando {name}",
+      "stop": "Detener el envío de {name}",
+      "putAway": "Ocultar {name}",
+      "here": "En el servidor: {path}",
+      "home": "No puedes escribir en la carpeta de la terminal, así que está en tu carpeta personal: {path}",
+      "apart": "En una carpeta temporal del servidor: {path}",
+      "failed": "{name} no se envió. {why}",
+      "tooLarge": "Es más grande de lo que acepta este Bragnan. Un administrador establece el límite en Administración, Límites y retención.",
+      "no_room": "El servidor no tiene suficiente espacio libre para ello.",
+      "no_folder": "No puedes escribir en la carpeta de la terminal ni en tu carpeta personal.",
+      "cut": "No llegó completo, así que no se conservó nada de él. Inténtalo de nuevo.",
+      "where": "Las fotos y los archivos van a la carpeta en la que está la terminal, y su ruta se escribe en la línea de comandos. No se reemplaza ningún otro archivo."
+    },
+    "press": "Pulsa aquí para abrir una terminal"
   }
 }

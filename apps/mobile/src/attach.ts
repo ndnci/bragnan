@@ -177,6 +177,23 @@ export function uploadImport(
   return send(session, `/api/v1/imports?${new URLSearchParams({ name: file.name })}`, file, onProgress);
 }
 
+/** To the server, where its terminal is (ADR-0284). What was photographed has no folder to go to: a temporary one of its own. */
+export function sendToTerminal(
+  session: Session,
+  id: string,
+  file: PhoneFile,
+  apart: boolean,
+  onProgress?: (share: number) => void,
+): Promise<Schemas["ServerTerminalFile"]> {
+  const q = new URLSearchParams({
+    name: file.name,
+    // The one it really has: the server compares it with what comes.
+    size: String(new File(file.uri).size || file.size),
+    place: apart ? "apart" : "here",
+  });
+  return send(session, `/api/v1/admin/terminal/${id}/files?${q.toString()}`, file, onProgress);
+}
+
 async function send<T>(
   session: Session,
   path: string,

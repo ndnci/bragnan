@@ -354,7 +354,10 @@ print(f"{(struct.unpack('>I', mac[at:at + 4])[0] & 0x7FFFFFFF) % 10**6:06d}")
 CODE
 }
 field() { python3 -c 'import json, sys; print(json.load(sys.stdin).get(sys.argv[1], ""))' "$1"; }
-ask_terminal() { manager_api -X POST -H "Content-Type: application/json" -d "{\"owner\":\"test\",\"who\":\"test\",\"code\":\"$1\",\"cols\":80,\"rows\":24}" /v1/terminal; }
+ask_terminal() { # the code
+  manager_api -X POST -H "Content-Type: application/json" \
+    -d "{\"owner\":\"test\",\"who\":\"test\",\"code\":\"$1\",\"keep\":600,\"cols\":80,\"rows\":24}" /v1/terminal
+}
 check "none is allowed at first" test "$(manager_api /v1/terminal | field can)" = not_allowed
 check "nor opened" bash -c "! manager_api -X POST -H 'Content-Type: application/json' -d '{\"owner\":\"test\",\"who\":\"test\",\"code\":\"000000\",\"cols\":80,\"rows\":24}' /v1/terminal >/dev/null 2>&1"
 "$dir/install.sh" terminal on --yes >"$log" 2>&1
@@ -375,6 +378,29 @@ shown="$(python3 -c 'import base64, sys
 print(b"".join(base64.b64decode(l[6:]) for l in sys.stdin if l.startswith("data: ") and l.strip() not in ("data: left",)).decode(errors="replace"))' <"$tmp/terminal.said")"
 check "it is a shell of this machine, as the owner of the folder" grep -q "it is $(hostname) $(stat -c %U "$dir") at" <<<"$shown"
 check "its log is on the machine" grep -q " opened test" "$dir/manager/terminal.log"
+check "the code is still good for the same session" test "$(manager_api -H "x-bragnan-session: test" "/v1/terminal?keep=600" | field trusted)" -gt 0
+check "and for no other" bash -c "! manager_api -X POST -H 'Content-Type: application/json' -d '{\"owner\":\"another\",\"who\":\"test\",\"code\":\"\",\"keep\":600,\"cols\":80,\"rows\":24}' /v1/terminal >/dev/null 2>&1"
+terminal="$(ask_terminal "" | field id)"
+check "another terminal opens without one" test -n "$terminal"
+manager_api -X POST -H "x-bragnan-session: test" --data-binary "mkdir -p '$dir/received' && cd '$dir/received'
+" "/v1/terminal/$terminal/typed"
+sleep 2
+send_file() { # the name, then where it should land
+  manager_api -X POST -H "x-bragnan-session: test" --data-binary "from my computer" \
+    "/v1/terminal/$terminal/files?who=test&name=$1&size=16&place=$2"
+}
+sent="$(send_file "two%20words.txt" here)"
+check "a file lands in the folder the terminal is in" test "$(field landed <<<"$sent")" = here
+check "all of it" test "$(cat "$dir/received/two words.txt")" = "from my computer"
+check "and it belongs to the person who has the shell" test "$(stat -c %U "$dir/received/two words.txt")" = "$(stat -c %U "$dir")"
+again="$(send_file "two%20words.txt" here | field path)"
+check "one with the same name replaces nothing" test "$again" != "$(field path <<<"$sent")"
+dollar="$(send_file "%24HOME" here | field path)"
+check "a name with a dollar in it stays as it is" test "$dollar" = "$dir/received/\$HOME"
+apart="$(send_file picture.png apart | field path)"
+check "a pasted picture lands in a folder of its own" test "$(cat "$apart")" = "from my computer"
+rm -rf "${apart%/*}" "$dir/received"
+manager_api -X DELETE -H "x-bragnan-session: test" "/v1/terminal/$terminal"
 "$dir/install.sh" terminal off --yes >"$log" 2>&1
 check "and none is allowed any more" test "$(manager_api /v1/terminal | field can)" = not_allowed
 

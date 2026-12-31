@@ -12654,7 +12654,8 @@
       "drive_added": "Een online opslag aangesloten",
       "drive_removed": "Een online opslag losgekoppeld",
       "drive_shared": "Gewijzigd wie een online opslag mag gebruiken",
-      "import_server_command": "Voerde een opdracht uit op de oude server, voor een import"
+      "import_server_command": "Voerde een opdracht uit op de oude server, voor een import",
+      "admin_terminal_file": "Een bestand vanaf de terminal naar de server verzonden"
     },
     "areas": {
       "admin": "administratie",
@@ -15346,6 +15347,16 @@
         "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
         "value_on": "Aan: elke persoon kan het in een gesprek inschakelen",
         "value_off": "Uit: de assistent vraagt in elk gesprek, zoals gekozen in Autonomie"
+      },
+      "server_terminal_code": {
+        "name": "Hoe lang een code geldig is",
+        "about": "Na de code van je authenticator-app vragen de terminals die je opent vanuit dezelfde browser of dezelfde telefoon gedurende deze tijd niet om een nieuwe code. Er wordt eerder opnieuw om een code gevraagd wanneer een terminal is gesloten omdat er niemand iets in heeft getypt, en nadat je je hebt afgemeld.",
+        "minutes": "Om een nieuwe code vragen",
+        "minutes_0": "Voor elke terminal",
+        "minutes_15": "Na 15 minuten",
+        "minutes_60": "Na 1 uur",
+        "minutes_240": "Na 4 uur",
+        "minutes_480": "Na 8 uur"
       }
     },
     "amounts": {
@@ -15374,6 +15385,9 @@
     "home": {
       "title": "Startscherm",
       "intro": "Waar iedereen hier mee begint. Elke persoon kan anders kiezen in Mijn Bragnan, Profiel."
+    },
+    "terminal": {
+      "title": "Code van de terminal"
     }
   },
   "licenses": {
@@ -17463,7 +17477,8 @@
       "again": "Vraagt de server opnieuw of de opdracht daar is uitgevoerd.",
       "open": "Start een sessie op de server, met alles wat de eigenaar van de Bragnan-map daar mag doen. Elke beheerder van de server wordt op de hoogte gebracht.",
       "close": "Beëindigt de sessie. Een opdracht die er nog in draait, wordt gestopt.",
-      "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait."
+      "ctrl": "Alleen ingedrukt voor de volgende toets: deze, dan C, stopt de opdracht die draait.",
+      "send": "Zet bestanden van dit apparaat op de server, in de map waarin de terminal zich bevindt, en schrijft hun pad op de opdrachtregel. Er wordt geen ander bestand vervangen. Je kunt ook bestanden op de terminal slepen of er een afbeelding in plakken."
     }
   },
   "asGoal": {
@@ -18114,7 +18129,7 @@
     "waitLater": "Te veel verkeerde codes. Probeer het later opnieuw.",
     "tooMany": "Er zijn al {$terminalsAtOnce} terminals geopend op deze server. Sluit er eerst een.",
     "open": "Een terminal openen",
-    "rules": "Hij sluit vanzelf na {$terminalIdleMinutes} minuten zonder typen, {$terminalUnseenSeconds} seconden nadat je dit scherm verlaat, en na maximaal {$terminalLongestHours} uur. Elke beheerder van de server krijgt te horen dat de terminal is geopend, en het auditlogboek houdt bij wanneer en door wie, nooit wat er is getypt.",
+    "rules": "Hij sluit vanzelf na {$terminalIdleMinutes} minuten zonder te typen, {$terminalUnseenSeconds} seconden nadat je dit scherm verlaat, en na maximaal {$terminalLongestHours} uur. Elke beheerder van de server krijgt te horen dat deze is geopend. Het auditlog houdt bij wanneer en door wie, en de bestanden die zijn verzonden, nooit wat er is getypt.",
     "screen": "Terminal van de server",
     "close": "Sluiten",
     "larger": "Vergroten",
@@ -18138,6 +18153,27 @@
       "too_long": "De terminal is vanzelf gesloten: hij was {$terminalLongestHours} uur geopend.",
       "stopped": "De manager van deze server is gestopt of bijgewerkt en heeft de terminal gesloten."
     },
-    "again": "Nog een terminal openen"
+    "opening": "Terminal wordt geopend…",
+    "enter": "Druk op Enter om een terminal te openen",
+    "trusted": "Er is geen code nodig: de laatste is nog geldig voor {time}.",
+    "goodFor": "Daarna is hij geldig voor {time}.",
+    "files": {
+      "label": "Bestanden verzonden naar de server",
+      "send": "Een bestand verzenden",
+      "drop": "Zet het neer om het op de server te plaatsen, in de map waarin de terminal zich bevindt",
+      "sending": "{name} wordt verzonden",
+      "stop": "Verzenden van {name} stoppen",
+      "putAway": "{name} verbergen",
+      "here": "Op de server: {path}",
+      "home": "Je kunt niet schrijven in de map van de terminal, dus het staat in je thuismap: {path}",
+      "apart": "In een tijdelijke map van de server: {path}",
+      "failed": "{name} is niet verzonden. {why}",
+      "tooLarge": "Het is groter dan deze Bragnan accepteert. Een beheerder stelt de limiet in bij Beheer, Limieten en bewaring.",
+      "no_room": "De server heeft niet genoeg vrije ruimte voor dit bestand.",
+      "no_folder": "Je kunt niet schrijven in de map van de terminal, noch in je thuismap.",
+      "cut": "Het is niet volledig aangekomen, dus er is niets van bewaard. Probeer het opnieuw.",
+      "where": "Foto's en bestanden gaan naar de map waarin de terminal zich bevindt, en hun pad wordt op de opdrachtregel geschreven. Er wordt geen ander bestand vervangen."
+    },
+    "press": "Druk hier om een terminal te openen"
   }
 }

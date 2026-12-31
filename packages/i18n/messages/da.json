@@ -12654,7 +12654,8 @@
       "drive_added": "Forbandt et onlinelager",
       "drive_removed": "Afbrød et onlinelager",
       "drive_shared": "Ændrede, hvem der må bruge et onlinelager",
-      "import_server_command": "Kørte en kommando på den gamle server til en import"
+      "import_server_command": "Kørte en kommando på den gamle server til en import",
+      "admin_terminal_file": "Sendte en fil til serveren fra dens terminal"
     },
     "areas": {
       "admin": "administration",
@@ -15346,6 +15347,16 @@
         "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
         "value_on": "Til: hver person kan slå det til i en samtale",
         "value_off": "Fra: assistenten spørger i hver samtale, som valgt i Autonomi"
+      },
+      "server_terminal_code": {
+        "name": "Hvor længe en kode er gyldig",
+        "about": "Efter koden fra din autentificeringsapp beder de terminaler, du åbner fra samme browser eller samme telefon, ikke om en ny kode i dette tidsrum. Der bliver spurgt om en ny kode tidligere, når en terminal er blevet lukket, fordi ingen skrev i den, og efter du logger ud.",
+        "minutes": "Bed om en ny kode",
+        "minutes_0": "For hver terminal",
+        "minutes_15": "Efter 15 minutter",
+        "minutes_60": "Efter 1 time",
+        "minutes_240": "Efter 4 timer",
+        "minutes_480": "Efter 8 timer"
       }
     },
     "amounts": {
@@ -15374,6 +15385,9 @@
     "home": {
       "title": "Startskærm",
       "intro": "Det, som alle her starter med. Hver person kan vælge anderledes i Min Bragnan, Profil."
+    },
+    "terminal": {
+      "title": "Terminalens kode"
     }
   },
   "licenses": {
@@ -17463,7 +17477,8 @@
       "again": "Spørger serveren igen, om kommandoen blev kørt der.",
       "open": "Starter en session på serveren med alt, hvad ejeren af Bragnan-mappen må gøre der. Alle serverens administratorer får besked.",
       "close": "Afslutter sessionen. En kommando, der stadig kører i den, stoppes.",
-      "ctrl": "Holdes kun til næste tast: denne, derefter C, stopper den kommando, der kører."
+      "ctrl": "Holdes kun til næste tast: denne, derefter C, stopper den kommando, der kører.",
+      "send": "Lægger filer fra denne enhed på serveren i den mappe, terminalen er i, og skriver deres sti på kommandolinjen. Ingen andre filer erstattes. Du kan også trække filer hen på terminalen eller indsætte et billede i den."
     }
   },
   "asGoal": {
@@ -18114,7 +18129,7 @@
     "waitLater": "For mange forkerte koder. Prøv igen senere.",
     "tooMany": "{$terminalsAtOnce} terminaler er allerede åbne på denne server. Luk en først.",
     "open": "Åbn en terminal",
-    "rules": "Den lukker af sig selv efter {$terminalIdleMinutes} minutter uden indtastning, {$terminalUnseenSeconds} sekunder efter at du forlader denne skærm, og efter højst {$terminalLongestHours} timer. Alle administratorer af serveren får besked om, at den blev åbnet, og revisionsloggen gemmer hvornår og af hvem, aldrig hvad der blev skrevet.",
+    "rules": "Den lukker sig selv efter {$terminalIdleMinutes} minutter uden indtastning, {$terminalUnseenSeconds} sekunder efter at du forlader denne skærm, og efter højst {$terminalLongestHours} timer. Alle serverens administratorer får besked om, at den blev åbnet. Revisionsloggen gemmer hvornår og af hvem den blev åbnet, samt de filer, der blev sendt, men aldrig hvad der blev indtastet.",
     "screen": "Serverens terminal",
     "close": "Luk",
     "larger": "Større",
@@ -18138,6 +18153,27 @@
       "too_long": "Terminalen lukkede af sig selv: den var åben i {$terminalLongestHours} timer.",
       "stopped": "Manageren for denne server stoppede eller blev opdateret og lukkede terminalen."
     },
-    "again": "Åbn en anden terminal"
+    "opening": "Åbner terminalen…",
+    "enter": "Tryk på Enter for at åbne en terminal",
+    "trusted": "Ingen kode er nødvendig: den sidste er stadig gyldig i {time}.",
+    "goodFor": "Den er derefter gyldig i {time}.",
+    "files": {
+      "label": "Filer sendt til serveren",
+      "send": "Send en fil",
+      "drop": "Slip den for at lægge den på serveren i den mappe, terminalen er i",
+      "sending": "Sender {name}",
+      "stop": "Stop med at sende {name}",
+      "putAway": "Skjul {name}",
+      "here": "På serveren: {path}",
+      "home": "Du kan ikke skrive i terminalens mappe, så den er i din hjemmemappe: {path}",
+      "apart": "I en midlertidig mappe på serveren: {path}",
+      "failed": "{name} blev ikke sendt. {why}",
+      "tooLarge": "Den er større, end denne Bragnan accepterer. En administrator indstiller grænsen i Administration, Grænser og opbevaring.",
+      "no_room": "Serveren har ikke nok ledig plads til den.",
+      "no_folder": "Du kan ikke skrive i terminalens mappe eller i din hjemmemappe.",
+      "cut": "Den ankom ikke hel, så intet af den blev gemt. Prøv igen.",
+      "where": "Fotos og filer går til den mappe, terminalen er i, og deres sti skrives på kommandolinjen. Ingen andre filer erstattes."
+    },
+    "press": "Tryk her for at åbne en terminal"
   }
 }

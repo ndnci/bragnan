@@ -12654,7 +12654,8 @@
       "drive_added": "Ligou um armazenamento online",
       "drive_removed": "Desligou um armazenamento online",
       "drive_shared": "Alterou quem pode usar um armazenamento online",
-      "import_server_command": "Executou um comando no servidor antigo, para uma importação"
+      "import_server_command": "Executou um comando no servidor antigo, para uma importação",
+      "admin_terminal_file": "Enviou um ficheiro para o servidor a partir do seu terminal"
     },
     "areas": {
       "admin": "administração",
@@ -15346,6 +15347,16 @@
         "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
         "value_on": "Ativado: cada pessoa pode ativá-lo numa conversa",
         "value_off": "Desativado: o assistente pergunta em todas as conversas, conforme escolhido em Autonomia"
+      },
+      "server_terminal_code": {
+        "name": "Por quanto tempo um código é válido",
+        "about": "Depois do código da sua aplicação autenticadora, os terminais que abre no mesmo navegador ou no mesmo telemóvel não pedem outro durante esse tempo. Um código é pedido novamente mais cedo quando um terminal é fechado porque ninguém digitou nele, e depois de terminar sessão.",
+        "minutes": "Pedir outro código",
+        "minutes_0": "Para cada terminal",
+        "minutes_15": "Depois de 15 minutos",
+        "minutes_60": "Depois de 1 hora",
+        "minutes_240": "Depois de 4 horas",
+        "minutes_480": "Depois de 8 horas"
       }
     },
     "amounts": {
@@ -15374,6 +15385,9 @@
     "home": {
       "title": "Ecrã inicial",
       "intro": "Com o que todos aqui começam. Cada pessoa pode escolher de outra forma em O meu Bragnan, Perfil."
+    },
+    "terminal": {
+      "title": "Código do terminal"
     }
   },
   "licenses": {
@@ -17463,7 +17477,8 @@
       "again": "Pergunta novamente ao servidor se o comando foi executado lá.",
       "open": "Inicia uma sessão no servidor, com tudo o que o proprietário da pasta Bragnan pode fazer lá. Todos os administradores do servidor são notificados.",
       "close": "Encerra a sessão. Um comando que ainda esteja em execução nela é interrompido.",
-      "ctrl": "Mantido apenas para a tecla seguinte: esta, seguida de C, interrompe o comando em execução."
+      "ctrl": "Mantido apenas para a tecla seguinte: esta, seguida de C, interrompe o comando em execução.",
+      "send": "Coloca os ficheiros deste dispositivo no servidor, na pasta em que o terminal está, e escreve o caminho deles na linha de comando. Nenhum outro ficheiro é substituído. Também pode largar ficheiros no terminal ou colar uma imagem nele."
     }
   },
   "asGoal": {
@@ -18114,7 +18129,7 @@
     "waitLater": "Demasiados códigos incorretos. Tente novamente mais tarde.",
     "tooMany": "{$terminalsAtOnce} terminais já estão abertos neste servidor. Feche primeiro um deles.",
     "open": "Abrir um terminal",
-    "rules": "Fecha-se sozinho após {$terminalIdleMinutes} minutos sem escrever, {$terminalUnseenSeconds} segundos depois de sair deste ecrã e após no máximo {$terminalLongestHours} horas. Todos os administradores do servidor são avisados de que foi aberto, e o registo de auditoria guarda quando e por quem, nunca o que foi escrito.",
+    "rules": "Fecha-se sozinho após {$terminalIdleMinutes} minutos sem escrever, {$terminalUnseenSeconds} segundos depois de sair deste ecrã e após, no máximo, {$terminalLongestHours} horas. Todos os administradores do servidor são informados de que foi aberto. O registo de auditoria guarda quando e por quem, e os ficheiros que foram enviados, nunca o que foi escrito.",
     "screen": "Terminal do servidor",
     "close": "Fechar",
     "larger": "Maior",
@@ -18138,6 +18153,27 @@
       "too_long": "O terminal fechou-se sozinho: esteve aberto durante {$terminalLongestHours} horas.",
       "stopped": "O gestor deste servidor foi interrompido ou atualizado e fechou o terminal."
     },
-    "again": "Abrir outro terminal"
+    "opening": "A abrir o terminal…",
+    "enter": "Prima Enter para abrir um terminal",
+    "trusted": "Nenhum código é necessário: o último ainda é válido por {time}.",
+    "goodFor": "Depois disso, ele é válido por {time}.",
+    "files": {
+      "label": "Ficheiros enviados para o servidor",
+      "send": "Enviar um ficheiro",
+      "drop": "Solte-o para colocá-lo no servidor, na pasta em que o terminal está",
+      "sending": "A enviar {name}",
+      "stop": "Parar de enviar {name}",
+      "putAway": "Ocultar {name}",
+      "here": "No servidor: {path}",
+      "home": "Não pode escrever na pasta do terminal, por isso ele está na sua pasta pessoal: {path}",
+      "apart": "Numa pasta temporária do servidor: {path}",
+      "failed": "{name} não foi enviado. {why}",
+      "tooLarge": "É maior do que este Bragnan aceita. Um administrador define o limite em Administração, Limites e retenção.",
+      "no_room": "O servidor não tem espaço livre suficiente para ele.",
+      "no_folder": "Não pode escrever na pasta do terminal nem na sua pasta pessoal.",
+      "cut": "Não chegou inteiro, então nada dele foi mantido. Tente novamente.",
+      "where": "Fotos e ficheiros vão para a pasta em que o terminal está, e o caminho deles é escrito na linha de comando. Nenhum outro ficheiro é substituído."
+    },
+    "press": "Prima aqui para abrir um terminal"
   }
 }

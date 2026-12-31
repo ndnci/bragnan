@@ -104,6 +104,7 @@ const ICONS: Record<string, Icon> = {
   saml: IconBuilding,
   ldap: IconAddressBook,
   sign_in_tries: IconLock,
+  server_terminal_code: IconClockCheck,
   robot_check: IconRobotOff,
   telegram: IconBrandTelegram,
   whatsapp: IconBrandWhatsapp,
@@ -199,6 +200,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     services: { title: t("services.title"), intro: t("services.intro") },
     signOn: { title: t("signOn.title"), intro: t("signOn.intro") },
     signInProtection: { title: t("signInProtection.title"), intro: t("signInProtection.intro") },
+    terminal: { title: t("terminal.title") },
     chatApps: { title: t("chatApps.title"), intro: t("chatApps.intro") },
     retention: { title: t("retention.title"), intro: t("retention.intro") },
     private: { title: t("network.private"), intro: t("network.intro") },
@@ -436,7 +438,7 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
   const amount = AMOUNTS[s.id];
   const said =
     field.kind === "choice"
-      ? t(`units.${s.id}.value_${value}`)
+      ? t(`units.${s.id}.${field.name}_${value}`)
       : amount
         ? field.zero && value === "0"
           ? t("unlimited")
