@@ -1331,7 +1331,7 @@
       }
     },
     "map": {
-      "about": "places, stops of a way, or countries by value",
+      "about": "places, a way, or countries by value",
       "schema": {
         "type": "object",
         "properties": {
