@@ -1966,7 +1966,7 @@
       "out_of_range": "Valeur hors limites.",
       "range": "Valeur hors limites.",
       "too_many": "Trop d’éléments.",
-      "too_many_files": "C’est trop en une fois : {$filesAtOnce} fichiers et dossiers au maximum.",
+      "too_many_files": "C’est trop en une fois : {$filesAtOnce} fichiers et dossiers au maximum.",
       "too_large": "Trop grand.",
       "length": "Longueur incorrecte.",
       "contains_secret": "Ressemble à un secret : rangez-le plutôt dans le coffre.",
