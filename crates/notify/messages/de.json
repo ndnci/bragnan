@@ -240,7 +240,8 @@
     "answer_quantities": "Um die Mengen zu ändern, sag es hier oder nutze die Bragnan-App.",
     "recommended": "empfohlen",
     "more_rows": "Mehr Zeilen in der Bragnan-App: {n}.",
-    "choose": "Wähle"
+    "choose": "Wähle",
+    "whole_way": "Die ganze Strecke in Google Maps"
   },
   "chat": {
     "not_linked": "Dieser Chat ist nicht mit einem Bragnan-Konto verknüpft. Öffne in Bragnan „Mein Bragnan → Chats“, erstelle einen Verknüpfungscode und sende ihn hierher.",

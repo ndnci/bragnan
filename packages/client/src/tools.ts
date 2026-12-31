@@ -112,6 +112,7 @@ export const TOOL_GROUPS = {
   web: [
     "web_search",
     "paper_search",
+    "find_places",
     "web_read",
     "browser_open",
     "browser_read",

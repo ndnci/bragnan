@@ -211,6 +211,7 @@
     "file": "crates/vault/src/transfer.rs",
     "find": "MAX_FILE: usize = "
   },
+  "placesPerDay": { "value": 500, "file": "crates/agent/src/tools/places.rs", "find": "MOST_A_DAY: u32 = " },
   "vaultItems": { "value": 5000, "file": "crates/vault/src/transfer.rs", "find": "MAX_ITEMS: usize = " },
   "apiDocumentMb": {
     "value": 12,

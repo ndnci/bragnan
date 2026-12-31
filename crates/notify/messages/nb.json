@@ -240,7 +240,8 @@
     "answer_quantities": "For å endre mengdene, si ifra her eller bruk Bragnan-appen.",
     "recommended": "anbefalt",
     "more_rows": "Flere rader i Bragnan-appen: {n}.",
-    "choose": "Velg"
+    "choose": "Velg",
+    "whole_way": "Hele turen i Google Maps"
   },
   "chat": {
     "not_linked": "Denne chatten er ikke koblet til en Bragnan-konto. I Bragnan, åpne Min Bragnan → Samtaler, lag en koblingskode og send den hit.",

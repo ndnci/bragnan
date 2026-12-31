@@ -240,7 +240,8 @@
     "answer_quantities": "Om de hoeveelheden te wijzigen, zeg dat hier of gebruik de Bragnan-app.",
     "recommended": "aanbevolen",
     "more_rows": "Meer rijen in de Bragnan-app: {n}.",
-    "choose": "Kies"
+    "choose": "Kies",
+    "whole_way": "De hele route in Google Maps"
   },
   "chat": {
     "not_linked": "Deze chat is niet gekoppeld aan een Bragnan-account. Open in Bragnan: Mijn Bragnan → Chats, maak een koppelcode en stuur die hier.",

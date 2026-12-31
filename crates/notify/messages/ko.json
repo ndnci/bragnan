@@ -240,7 +240,8 @@
     "answer_quantities": "수량을 변경하려면 여기서 말하거나 Bragnan 앱을 사용하세요.",
     "recommended": "추천",
     "more_rows": "Bragnan 앱에서 더 많은 행: {n}.",
-    "choose": "선택"
+    "choose": "선택",
+    "whole_way": "전체 경로를 Google Maps에서 보기"
   },
   "chat": {
     "not_linked": "이 채팅이 Bragnan 계정에 연결되어 있지 않습니다. Bragnan에서 내 Bragnan → 채팅을 열고 링크 코드를 만들어 여기로 보내주세요.",
