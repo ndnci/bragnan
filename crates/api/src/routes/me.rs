@@ -88,6 +88,8 @@ pub struct PreferencesDto {
     pub cards_private: bool,
     /// The sphere projects what the assistant is doing, above it.
     pub hologram: bool,
+    /// A right-click opens the menu of Bragnan in a browser, not that of the browser.
+    pub right_click: bool,
     /// How the home screen of the web app is arranged: `instance` (as `home_layout` says), one of
     /// `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout: String,
@@ -258,6 +260,7 @@ impl From<Me> for MeDto {
                     cards_hours: m.user.preferences.cards_hours,
                     cards_private: m.user.preferences.cards_private,
                     hologram: m.user.preferences.hologram,
+                    right_click: m.user.preferences.right_click,
                     layout: m.user.preferences.layout,
                     layout_phone: m.user.preferences.layout_phone,
                     first_page: m.user.preferences.first_page,
@@ -395,6 +398,7 @@ pub struct UpdatePreferencesRequest {
     pub cards_hours: Option<i32>,
     pub cards_private: Option<bool>,
     pub hologram: Option<bool>,
+    pub right_click: Option<bool>,
     /// `instance`, one of `contracts/layouts.json`, or `own:` and the id of one they made.
     pub layout: Option<String>,
     /// `same`, one of the `phones` of `contracts/layouts.json`, or `own:` and the id of one they made.
@@ -480,6 +484,7 @@ pub async fn update_me(
                 cards_hours: p.cards_hours,
                 cards_private: p.cards_private,
                 hologram: p.hologram,
+                right_click: p.right_click,
                 layout: p.layout,
                 layout_phone: p.layout_phone,
                 first_page: p.first_page,

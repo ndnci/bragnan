@@ -97,7 +97,7 @@ export default function AppsPanel() {
   const catalog = first?.catalog;
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="flex flex-wrap items-end gap-2" data-place-acts="screen">
         <TextInput
           className="min-w-0 flex-[1_1_220px]"
           aria-label={t("search")}

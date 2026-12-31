@@ -235,6 +235,7 @@ function MoveMenu({
             color="gray"
             size="sm"
             aria-label={t("moveOne", { name })}
+            data-does={t("move")}
           >
             <IconArrowsTransferDown size={14} aria-hidden="true" />
           </ActionIcon>

@@ -87,7 +87,7 @@ export default function VaultPanel() {
               value={q}
               onChange={(e) => setQ(e.currentTarget.value)}
             />
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2" data-place-acts="screen">
               <Button
                 data-guide="vault.add"
                 size="xs"

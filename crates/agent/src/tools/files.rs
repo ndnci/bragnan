@@ -31,7 +31,7 @@ pub const READ_FILE: &str = "read_file";
 pub const PART_BYTES: i64 = 15_000;
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(FindFiles)]
+    vec![Arc::new(FindFiles), Arc::new(super::tidy_files::LookInFolder)]
 }
 
 /// The tools that need the file stores (see [`super::Registry::with_files`]); with `documents`,

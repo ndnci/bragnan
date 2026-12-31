@@ -42,6 +42,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/activity", Command("requests")),
     ("/activity/{id}", Command("requests follow <request>")),
     ("/files", Command("files")),
+    ("/files/recent", Api("GET /files?recent=true")),
     ("/files/favorites", Api("GET /files?favorites=true")),
     ("/files/trash", Command("files --trash")),
     ("/files/sorting", Api("GET /files/sorting")),

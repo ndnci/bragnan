@@ -332,6 +332,7 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
                   size="compact-sm"
                   variant="default"
                   aria-label={t("takeBackOf", { action: name })}
+                  data-info={tips("takeBack")}
                   loading={revoke.isPending && revoke.variables === g.id}
                   onClick={() =>
                     void sure("permission", { action: name }, () => revoke.mutate(g.id, { onError }))

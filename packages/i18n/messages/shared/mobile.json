@@ -64,6 +64,7 @@
       "drive_write": "Put a file in a drive",
       "find_credentials": "Use saved credentials",
       "find_files": "Find a file in Files",
+      "look_in_folder": "Look in a folder of Files",
       "find_settings": "Find settings",
       "find_tools": "Look for a tool",
       "forget_memory": "Forget a memory",
@@ -93,6 +94,7 @@
       "read_comments": "Read the comments on a file",
       "comment_file": "Comment on a file",
       "write_file": "Write a text file in Files",
+      "arrange_files": "Tidy files and folders",
       "write_office_file": "Write a Word, Excel or PowerPoint file",
       "recall": "Search memory",
       "remember": "Remember something",
@@ -501,6 +503,7 @@
       "views": {
         "label": "Show",
         "all": "All files",
+        "recent": "Recent",
         "favorites": "Favorites",
         "trash": "Trash",
         "sorting": "Sorting",
@@ -515,7 +518,29 @@
         "infected": "A malware scan flagged this file: it cannot be opened, downloaded or shared.",
         "pending": "The file is being checked for malware."
       },
-      "path": "Folder path"
+      "path": "Folder path",
+      "explorer": {
+        "moveTo": "Move to…",
+        "copyTo": "Copy to…",
+        "moveTitle": "{count, plural, one {Move # item} other {Move # items}}",
+        "copyTitle": "{count, plural, one {Copy # item} other {Copy # items}}",
+        "moved": "{count, plural, one {# item moved} other {# items moved}}",
+        "copied": "{count, plural, one {# item copied} other {# items copied}}",
+        "notCopied": "Not copied: {names}.",
+        "noRecent": "The files you change last will be here.",
+        "taken": {
+          "title": "This name is already there",
+          "what": "{count, plural, one {Something in that folder already has this name:} other {Something in that folder already has these names:}}",
+          "keep_both": "Keep both",
+          "replace": "Replace",
+          "skip": "Skip",
+          "about": {
+            "keep_both": "The one that arrives gets a number after its name.",
+            "replace": "The one that was there goes to the trash, where you can restore it.",
+            "skip": "What has the same name stays where it is. The rest goes."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmed",
@@ -3365,6 +3390,7 @@
       "drive_write": "Mettre un fichier dans un stockage en ligne",
       "find_credentials": "Utiliser des identifiants enregistrés",
       "find_files": "Trouver un fichier dans Fichiers",
+      "look_in_folder": "Regarder dans un dossier de Fichiers",
       "find_settings": "Trouver des réglages",
       "find_tools": "Chercher un outil",
       "forget_memory": "Oublier un souvenir",
@@ -3394,6 +3420,7 @@
       "read_comments": "Lire les commentaires sur un fichier",
       "comment_file": "Commenter un fichier",
       "write_file": "Écrire un fichier texte dans Fichiers",
+      "arrange_files": "Ranger les fichiers et dossiers",
       "write_office_file": "Écrire un fichier Word, Excel ou PowerPoint",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
@@ -3802,6 +3829,7 @@
       "views": {
         "label": "Afficher",
         "all": "Tous les fichiers",
+        "recent": "Récents",
         "favorites": "Favoris",
         "trash": "Corbeille",
         "sorting": "Rangement",
@@ -3816,7 +3844,29 @@
         "infected": "Une analyse antivirus a signalé ce fichier : impossible de l’ouvrir, de le télécharger ou de le partager.",
         "pending": "Le fichier passe une analyse antivirus."
       },
-      "path": "Chemin du dossier"
+      "path": "Chemin du dossier",
+      "explorer": {
+        "moveTo": "Déplacer vers…",
+        "copyTo": "Copier vers…",
+        "moveTitle": "{count, plural, one {Déplacer # élément} other {Déplacer # éléments}}",
+        "copyTitle": "{count, plural, one {Copier # élément} other {Copier # éléments}}",
+        "moved": "{count, plural, one {# élément déplacé} other {# éléments déplacés}}",
+        "copied": "{count, plural, one {# élément copié} other {# éléments copiés}}",
+        "notCopied": "Non copiés : {names}.",
+        "noRecent": "Les fichiers que vous modifiez en dernier apparaîtront ici.",
+        "taken": {
+          "title": "Ce nom existe déjà",
+          "what": "{count, plural, one {Un élément dans ce dossier porte déjà ce nom :} other {Des éléments dans ce dossier portent déjà ces noms :}}",
+          "keep_both": "Conserver les deux",
+          "replace": "Remplacer",
+          "skip": "Ignorer",
+          "about": {
+            "keep_both": "L’élément qui arrive reçoit un numéro après son nom.",
+            "replace": "L’élément qui était là va dans la corbeille, où vous pouvez le restaurer.",
+            "skip": "Ce qui porte le même nom reste où il est. Le reste suit."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmé",
@@ -6666,6 +6716,7 @@
       "drive_write": "Poner un archivo en el almacenamiento en línea",
       "find_credentials": "Usar accesos guardados",
       "find_files": "Buscar un archivo en Archivos",
+      "look_in_folder": "Mirar en una carpeta de Archivos",
       "find_settings": "Buscar ajustes",
       "find_tools": "Buscar una herramienta",
       "forget_memory": "Olvidar un recuerdo",
@@ -6695,6 +6746,7 @@
       "read_comments": "Leer los comentarios en un archivo",
       "comment_file": "Comentar en un archivo",
       "write_file": "Escribir un archivo de texto en Archivos",
+      "arrange_files": "Ordenar archivos y carpetas",
       "write_office_file": "Escribir un archivo de Word, Excel o PowerPoint",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
@@ -7103,6 +7155,7 @@
       "views": {
         "label": "Mostrar",
         "all": "Todos los archivos",
+        "recent": "Recientes",
         "favorites": "Favoritos",
         "trash": "Papelera",
         "sorting": "Orden",
@@ -7117,7 +7170,29 @@
         "infected": "Un análisis de malware marcó este archivo: no se puede abrir, descargar ni compartir.",
         "pending": "Se está analizando el archivo en busca de malware."
       },
-      "path": "Ruta de la carpeta"
+      "path": "Ruta de la carpeta",
+      "explorer": {
+        "moveTo": "Mover a…",
+        "copyTo": "Copiar a…",
+        "moveTitle": "{count, plural, one {Mover # elemento} other {Mover # elementos}}",
+        "copyTitle": "{count, plural, one {Copiar # elemento} other {Copiar # elementos}}",
+        "moved": "{count, plural, one {# elemento movido} other {# elementos movidos}}",
+        "copied": "{count, plural, one {# elemento copiado} other {# elementos copiados}}",
+        "notCopied": "No copiado: {names}.",
+        "noRecent": "Los archivos que modifiques recientemente aparecerán aquí.",
+        "taken": {
+          "title": "Este nombre ya existe",
+          "what": "{count, plural, one {Algo en esa carpeta ya tiene este nombre:} other {Algo en esa carpeta ya tiene estos nombres:}}",
+          "keep_both": "Conservar ambos",
+          "replace": "Reemplazar",
+          "skip": "Omitir",
+          "about": {
+            "keep_both": "El que llega recibe un número después de su nombre.",
+            "replace": "El que ya estaba se mueve a la papelera, donde puedes restaurarlo.",
+            "skip": "Lo que tiene el mismo nombre se queda donde está. El resto sigue."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmado",
@@ -9967,6 +10042,7 @@
       "drive_write": "Mettere un file in un archivio cloud",
       "find_credentials": "Usare credenziali salvate",
       "find_files": "Trovare un file in File",
+      "look_in_folder": "Guarda in una cartella di File",
       "find_settings": "Trovare impostazioni",
       "find_tools": "Cercare uno strumento",
       "forget_memory": "Dimenticare un ricordo",
@@ -9996,6 +10072,7 @@
       "read_comments": "Leggi i commenti su un file",
       "comment_file": "Commenta un file",
       "write_file": "Scrivi un file di testo in Files",
+      "arrange_files": "Riordina file e cartelle",
       "write_office_file": "Scrivi un file Word, Excel o PowerPoint",
       "recall": "Cercare nella memoria",
       "remember": "Ricordare qualcosa",
@@ -10404,6 +10481,7 @@
       "views": {
         "label": "Mostra",
         "all": "Tutti i file",
+        "recent": "Recenti",
         "favorites": "Preferiti",
         "trash": "Cestino",
         "sorting": "Riordino",
@@ -10418,7 +10496,29 @@
         "infected": "Una scansione antimalware ha segnalato questo file: non si può aprire, scaricare o condividere.",
         "pending": "Il file è in fase di scansione antimalware."
       },
-      "path": "Percorso della cartella"
+      "path": "Percorso della cartella",
+      "explorer": {
+        "moveTo": "Sposta in…",
+        "copyTo": "Copia in…",
+        "moveTitle": "{count, plural, one {Sposta # elemento} other {Sposta # elementi}}",
+        "copyTitle": "{count, plural, one {Copia # elemento} other {Copia # elementi}}",
+        "moved": "{count, plural, one {# elemento spostato} other {# elementi spostati}}",
+        "copied": "{count, plural, one {# elemento copiato} other {# elementi copiati}}",
+        "notCopied": "Non copiati: {names}.",
+        "noRecent": "I file modificati di recente appariranno qui.",
+        "taken": {
+          "title": "Questo nome è già presente",
+          "what": "{count, plural, one {Qualcosa in quella cartella ha già questo nome:} other {Qualcosa in quella cartella ha già questi nomi:}}",
+          "keep_both": "Mantieni entrambi",
+          "replace": "Sostituisci",
+          "skip": "Salta",
+          "about": {
+            "keep_both": "Quello che arriva riceve un numero dopo il nome.",
+            "replace": "Quello che c'era va nel cestino, da dove puoi ripristinarlo.",
+            "skip": "Quello con lo stesso nome resta dov'è. Il resto prosegue."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confermato",
@@ -13268,6 +13368,7 @@
       "drive_write": "Eine Datei in einen Cloud-Speicher legen",
       "find_credentials": "Gespeicherte Zugangsdaten verwenden",
       "find_files": "Eine Datei in „Dateien“ finden",
+      "look_in_folder": "In einen Ordner der Dateien schauen",
       "find_settings": "Einstellungen finden",
       "find_tools": "Ein Werkzeug suchen",
       "forget_memory": "Eine Erinnerung vergessen",
@@ -13297,6 +13398,7 @@
       "read_comments": "Lies die Kommentare zu einer Datei",
       "comment_file": "Kommentiere eine Datei",
       "write_file": "Eine Textdatei in Dateien schreiben",
+      "arrange_files": "Dateien und Ordner aufräumen",
       "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
       "remember": "Sich etwas merken",
@@ -13705,6 +13807,7 @@
       "views": {
         "label": "Anzeigen",
         "all": "Alle Dateien",
+        "recent": "Zuletzt verwendet",
         "favorites": "Favoriten",
         "trash": "Papierkorb",
         "sorting": "Sortieren",
@@ -13719,7 +13822,29 @@
         "infected": "Ein Malware-Scan hat diese Datei gemeldet: Sie lässt sich nicht öffnen, herunterladen oder teilen.",
         "pending": "Die Datei wird auf Malware geprüft."
       },
-      "path": "Ordnerpfad"
+      "path": "Ordnerpfad",
+      "explorer": {
+        "moveTo": "Verschieben nach…",
+        "copyTo": "Kopieren nach…",
+        "moveTitle": "{count, plural, one {# Element verschieben} other {# Elemente verschieben}}",
+        "copyTitle": "{count, plural, one {# Element kopieren} other {# Elemente kopieren}}",
+        "moved": "{count, plural, one {# Element verschoben} other {# Elemente verschoben}}",
+        "copied": "{count, plural, one {# Element kopiert} other {# Elemente kopiert}}",
+        "notCopied": "Nicht kopiert: {names}.",
+        "noRecent": "Die zuletzt geänderten Dateien werden hier angezeigt.",
+        "taken": {
+          "title": "Dieser Name ist bereits vorhanden",
+          "what": "{count, plural, one {Etwas in diesem Ordner hat bereits diesen Namen:} other {Etwas in diesem Ordner hat bereits diese Namen:}}",
+          "keep_both": "Beide behalten",
+          "replace": "Ersetzen",
+          "skip": "Überspringen",
+          "about": {
+            "keep_both": "Das ankommende Element erhält eine Nummer nach seinem Namen.",
+            "replace": "Das vorhandene Element wird in den Papierkorb verschoben, wo du es wiederherstellen kannst.",
+            "skip": "Was denselben Namen hat, bleibt, wo es ist. Der Rest wird übertragen."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bestätigt",
@@ -16569,6 +16694,7 @@
       "drive_write": "Plaats een bestand op een schijf",
       "find_credentials": "Gebruik opgeslagen inloggegevens",
       "find_files": "Vind een bestand in Bestanden",
+      "look_in_folder": "In een map van Bestanden kijken",
       "find_settings": "Vind instellingen",
       "find_tools": "Zoek een hulpmiddel",
       "forget_memory": "Vergeet een herinnering",
@@ -16598,6 +16724,7 @@
       "read_comments": "De opmerkingen bij een bestand lezen",
       "comment_file": "Opmerking plaatsen bij een bestand",
       "write_file": "Een tekstbestand schrijven in Bestanden",
+      "arrange_files": "Bestanden en mappen ordenen",
       "write_office_file": "Een Word-, Excel- of PowerPoint-bestand schrijven",
       "recall": "Doorzoek geheugen",
       "remember": "Iets onthouden",
@@ -17006,6 +17133,7 @@
       "views": {
         "label": "Weergeven",
         "all": "Alle bestanden",
+        "recent": "Recent",
         "favorites": "Favorieten",
         "trash": "Prullenbak",
         "sorting": "Sorteren",
@@ -17020,7 +17148,29 @@
         "infected": "Een malwarescan heeft dit bestand gemarkeerd: het kan niet worden geopend, gedownload of gedeeld.",
         "pending": "Het bestand wordt gecontroleerd op malware."
       },
-      "path": "Mappad"
+      "path": "Mappad",
+      "explorer": {
+        "moveTo": "Verplaatsen naar…",
+        "copyTo": "Kopiëren naar…",
+        "moveTitle": "{count, plural, one {# item verplaatsen} other {# items verplaatsen}}",
+        "copyTitle": "{count, plural, one {# item kopiëren} other {# items kopiëren}}",
+        "moved": "{count, plural, one {# item verplaatst} other {# items verplaatst}}",
+        "copied": "{count, plural, one {# item gekopieerd} other {# items gekopieerd}}",
+        "notCopied": "Niet gekopieerd: {names}.",
+        "noRecent": "De bestanden die je het laatst hebt gewijzigd, verschijnen hier.",
+        "taken": {
+          "title": "Deze naam bestaat al",
+          "what": "{count, plural, one {Iets in die map heeft al deze naam:} other {Iets in die map heeft al deze namen:}}",
+          "keep_both": "Beide behouden",
+          "replace": "Vervangen",
+          "skip": "Overslaan",
+          "about": {
+            "keep_both": "Het item dat aankomt krijgt een nummer achter de naam.",
+            "replace": "Het item dat er al was gaat naar de prullenbak, waar je het kunt herstellen.",
+            "skip": "Wat dezelfde naam heeft, blijft waar het is. De rest gaat door."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bevestigd",
@@ -19870,6 +20020,7 @@
       "drive_write": "Colocar um ficheiro num armazenamento online",
       "find_credentials": "Usar credenciais guardadas",
       "find_files": "Encontrar um ficheiro em Ficheiros",
+      "look_in_folder": "Ver uma pasta de Ficheiros",
       "find_settings": "Encontrar definições",
       "find_tools": "Procurar uma ferramenta",
       "forget_memory": "Esquecer uma memória",
@@ -19899,6 +20050,7 @@
       "read_comments": "Ler os comentários num ficheiro",
       "comment_file": "Comentar num ficheiro",
       "write_file": "Escrever um ficheiro de texto em Ficheiros",
+      "arrange_files": "Organizar ficheiros e pastas",
       "write_office_file": "Escrever um ficheiro Word, Excel ou PowerPoint",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
@@ -20307,6 +20459,7 @@
       "views": {
         "label": "Mostrar",
         "all": "Todos os ficheiros",
+        "recent": "Recentes",
         "favorites": "Favoritos",
         "trash": "Lixo",
         "sorting": "Ordenação",
@@ -20321,7 +20474,29 @@
         "infected": "Uma verificação de malware sinalizou este ficheiro: não pode ser aberto, transferido ou partilhado.",
         "pending": "O ficheiro está a ser verificado quanto a malware."
       },
-      "path": "Caminho da pasta"
+      "path": "Caminho da pasta",
+      "explorer": {
+        "moveTo": "Mover para…",
+        "copyTo": "Copiar para…",
+        "moveTitle": "{count, plural, one {Mover # item} other {Mover # itens}}",
+        "copyTitle": "{count, plural, one {Copiar # item} other {Copiar # itens}}",
+        "moved": "{count, plural, one {# item movido} other {# itens movidos}}",
+        "copied": "{count, plural, one {# item copiado} other {# itens copiados}}",
+        "notCopied": "Não copiado: {names}.",
+        "noRecent": "Os ficheiros que alterou por último aparecerão aqui.",
+        "taken": {
+          "title": "Este nome já existe",
+          "what": "{count, plural, one {Algo nessa pasta já tem este nome:} other {Algo nessa pasta já tem estes nomes:}}",
+          "keep_both": "Manter ambos",
+          "replace": "Substituir",
+          "skip": "Ignorar",
+          "about": {
+            "keep_both": "O que chega recebe um número após o nome.",
+            "replace": "O que estava lá vai para a lixeira, onde pode restaurá-lo.",
+            "skip": "O que tem o mesmo nome fica onde está. O restante vai."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Confirmado",
@@ -23171,6 +23346,7 @@
       "drive_write": "Lägg en fil i onlinelagring",
       "find_credentials": "Använd sparade inloggningsuppgifter",
       "find_files": "Hitta en fil i Filer",
+      "look_in_folder": "Titta i en mapp i Filer",
       "find_settings": "Hitta inställningar",
       "find_tools": "Sök efter ett verktyg",
       "forget_memory": "Glöm ett minne",
@@ -23200,6 +23376,7 @@
       "read_comments": "Läs kommentarerna på en fil",
       "comment_file": "Kommentera en fil",
       "write_file": "Skriv en textfil i Filer",
+      "arrange_files": "Ordna filer och mappar",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
@@ -23608,6 +23785,7 @@
       "views": {
         "label": "Visa",
         "all": "Alla filer",
+        "recent": "Senaste",
         "favorites": "Favoriter",
         "trash": "Papperskorgen",
         "sorting": "Sortering",
@@ -23622,7 +23800,29 @@
         "infected": "En skadlig programvara-skanning flaggade denna fil: den kan inte öppnas, laddas ner eller delas.",
         "pending": "Filen kontrolleras för skadlig programvara."
       },
-      "path": "Mappsökväg"
+      "path": "Mappsökväg",
+      "explorer": {
+        "moveTo": "Flytta till…",
+        "copyTo": "Kopiera till…",
+        "moveTitle": "{count, plural, one {Flytta # objekt} other {Flytta # objekt}}",
+        "copyTitle": "{count, plural, one {Kopiera # objekt} other {Kopiera # objekt}}",
+        "moved": "{count, plural, one {# objekt flyttat} other {# objekt flyttade}}",
+        "copied": "{count, plural, one {# objekt kopierat} other {# objekt kopierade}}",
+        "notCopied": "Inte kopierade: {names}.",
+        "noRecent": "Filerna du ändrade senast visas här.",
+        "taken": {
+          "title": "Det här namnet finns redan",
+          "what": "{count, plural, one {Något i den mappen har redan det här namnet:} other {Något i den mappen har redan de här namnen:}}",
+          "keep_both": "Behåll båda",
+          "replace": "Ersätt",
+          "skip": "Hoppa över",
+          "about": {
+            "keep_both": "Den som kommer får en siffra efter sitt namn.",
+            "replace": "Den som fanns där flyttas till papperskorgen, där du kan återställa den.",
+            "skip": "Det som har samma namn stannar där det är. Resten går."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bekräftad",
@@ -26472,6 +26672,7 @@
       "drive_write": "Læg en fil på et drev",
       "find_credentials": "Brug gemte loginoplysninger",
       "find_files": "Find en fil i Filer",
+      "look_in_folder": "Se i en mappe i Filer",
       "find_settings": "Find indstillinger",
       "find_tools": "Søg efter et værktøj",
       "forget_memory": "Glem en erindring",
@@ -26501,6 +26702,7 @@
       "read_comments": "Læs kommentarerne på en fil",
       "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
+      "arrange_files": "Ryd op i filer og mapper",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
@@ -26909,6 +27111,7 @@
       "views": {
         "label": "Vis",
         "all": "Alle filer",
+        "recent": "Seneste",
         "favorites": "Favoritter",
         "trash": "Papirkurv",
         "sorting": "Sortering",
@@ -26923,7 +27126,29 @@
         "infected": "En malware-scanning markerede denne fil: den kan ikke åbnes, downloades eller deles.",
         "pending": "Filen bliver tjekket for malware."
       },
-      "path": "Mappesti"
+      "path": "Mappesti",
+      "explorer": {
+        "moveTo": "Flyt til…",
+        "copyTo": "Kopiér til…",
+        "moveTitle": "{count, plural, one {Flyt # element} other {Flyt # elementer}}",
+        "copyTitle": "{count, plural, one {Kopiér # element} other {Kopiér # elementer}}",
+        "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
+        "copied": "{count, plural, one {# element kopieret} other {# elementer kopieret}}",
+        "notCopied": "Ikke kopieret: {names}.",
+        "noRecent": "De filer, du senest har ændret, vises her.",
+        "taken": {
+          "title": "Dette navn findes allerede",
+          "what": "{count, plural, one {Noget i den mappe har allerede dette navn:} other {Noget i den mappe har allerede disse navne:}}",
+          "keep_both": "Behold begge",
+          "replace": "Erstat",
+          "skip": "Spring over",
+          "about": {
+            "keep_both": "Det, der ankommer, får et tal efter sit navn.",
+            "replace": "Det, der var der, flyttes til papirkurven, hvor du kan gendanne det.",
+            "skip": "Det, der har samme navn, bliver hvor det er. Resten går."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bekræftet",
@@ -29773,6 +29998,7 @@
       "drive_write": "Legg en fil i lagring på nett",
       "find_credentials": "Bruk lagrede pålogginger",
       "find_files": "Finn en fil i Filer",
+      "look_in_folder": "Se i en mappe i Filer",
       "find_settings": "Finn innstillinger",
       "find_tools": "Søk etter et verktøy",
       "forget_memory": "Glem et minne",
@@ -29802,6 +30028,7 @@
       "read_comments": "Les kommentarene på en fil",
       "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
+      "arrange_files": "Rydd opp i filer og mapper",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søk i minne",
       "remember": "Huske noe",
@@ -30210,6 +30437,7 @@
       "views": {
         "label": "Vis",
         "all": "Alle filer",
+        "recent": "Nylige",
         "favorites": "Favoritter",
         "trash": "Papirkurv",
         "sorting": "Sortering",
@@ -30224,7 +30452,29 @@
         "infected": "En skanning for skadelig programvare flagget denne filen: den kan ikke åpnes, lastes ned eller deles.",
         "pending": "Filen blir sjekket for skadelig programvare."
       },
-      "path": "Mappesti"
+      "path": "Mappesti",
+      "explorer": {
+        "moveTo": "Flytt til …",
+        "copyTo": "Kopier til …",
+        "moveTitle": "{count, plural, one {Flytt # element} other {Flytt # elementer}}",
+        "copyTitle": "{count, plural, one {Kopier # element} other {Kopier # elementer}}",
+        "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
+        "copied": "{count, plural, one {# element kopiert} other {# elementer kopiert}}",
+        "notCopied": "Ikke kopiert: {names}.",
+        "noRecent": "Filene du endret sist, vises her.",
+        "taken": {
+          "title": "Dette navnet finnes allerede",
+          "what": "{count, plural, one {Noe i den mappen har allerede dette navnet:} other {Noe i den mappen har allerede disse navnene:}}",
+          "keep_both": "Behold begge",
+          "replace": "Erstatt",
+          "skip": "Hopp over",
+          "about": {
+            "keep_both": "Det som kommer inn, får et tall etter navnet.",
+            "replace": "Det som var der, går til papirkurven, der du kan gjenopprette det.",
+            "skip": "Det som har samme navn, blir der det er. Resten går."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Bekreftet",
@@ -33074,6 +33324,7 @@
       "drive_write": "Aseta tiedosto pilvitallennustilaan",
       "find_credentials": "Käytä tallennettuja tunnistetietoja",
       "find_files": "Etsi tiedosto Tiedostot-sovelluksesta",
+      "look_in_folder": "Katso kansiota Tiedostoissa",
       "find_settings": "Etsi asetuksia",
       "find_tools": "Etsi työkalua",
       "forget_memory": "Unohda muisto",
@@ -33103,6 +33354,7 @@
       "read_comments": "Lue tiedoston kommentit",
       "comment_file": "Kommentoi tiedostoa",
       "write_file": "Kirjoita tekstitiedosto Tiedostoihin",
+      "arrange_files": "Järjestä tiedostot ja kansiot",
       "write_office_file": "Kirjoita Word-, Excel- tai PowerPoint-tiedosto",
       "recall": "Hae muistista",
       "remember": "Muista jotain",
@@ -33511,6 +33763,7 @@
       "views": {
         "label": "Näytä",
         "all": "Kaikki tiedostot",
+        "recent": "Viimeisimmät",
         "favorites": "Suosikit",
         "trash": "Roskakori",
         "sorting": "Lajittelu",
@@ -33525,7 +33778,29 @@
         "infected": "Haittaohjelmatarkistus merkitsi tämän tiedoston: sitä ei voi avata, ladata tai jakaa.",
         "pending": "Tiedostoa tarkistetaan haittaohjelmien varalta."
       },
-      "path": "Kansion polku"
+      "path": "Kansion polku",
+      "explorer": {
+        "moveTo": "Siirrä kohteeseen…",
+        "copyTo": "Kopioi kohteeseen…",
+        "moveTitle": "{count, plural, one {Siirrä # kohde} other {Siirrä # kohdetta}}",
+        "copyTitle": "{count, plural, one {Kopioi # kohde} other {Kopioi # kohdetta}}",
+        "moved": "{count, plural, one {# kohde siirretty} other {# kohdetta siirretty}}",
+        "copied": "{count, plural, one {# kohde kopioitu} other {# kohdetta kopioitu}}",
+        "notCopied": "Ei kopioitu: {names}.",
+        "noRecent": "Viimeksi muuttamasi tiedostot näkyvät täällä.",
+        "taken": {
+          "title": "Tämä nimi on jo olemassa",
+          "what": "{count, plural, one {Jollakin tuon kansion kohteella on jo tämä nimi:} other {Joillakin tuon kansion kohteilla on jo nämä nimet:}}",
+          "keep_both": "Säilytä molemmat",
+          "replace": "Korvaa",
+          "skip": "Ohita",
+          "about": {
+            "keep_both": "Saapuva kohde saa numeron nimensä perään.",
+            "replace": "Aiemmin ollut kohde siirtyy roskakoriin, josta voit palauttaa sen.",
+            "skip": "Samanniminen kohde jää paikalleen. Muut siirtyvät."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Vahvistettu",
@@ -36375,6 +36650,7 @@
       "drive_write": "上传文件到云端",
       "find_credentials": "使用已保存的凭据",
       "find_files": "在文件应用中查找文件",
+      "look_in_folder": "查看“文件”中的文件夹",
       "find_settings": "查找设置",
       "find_tools": "查找工具",
       "forget_memory": "忘记记忆",
@@ -36404,6 +36680,7 @@
       "read_comments": "阅读文件上的评论",
       "comment_file": "评论文件",
       "write_file": "在文件中写入文本文件",
+      "arrange_files": "整理文件和文件夹",
       "write_office_file": "编写 Word、Excel 或 PowerPoint 文件",
       "recall": "搜索记忆",
       "remember": "记住某事",
@@ -36812,6 +37089,7 @@
       "views": {
         "label": "显示",
         "all": "所有文件",
+        "recent": "最近",
         "favorites": "收藏夹",
         "trash": "回收站",
         "sorting": "排序",
@@ -36826,7 +37104,29 @@
         "infected": "恶意软件扫描标记了此文件：无法打开、下载或共享。",
         "pending": "文件正在接受恶意软件检查。"
       },
-      "path": "文件夹路径"
+      "path": "文件夹路径",
+      "explorer": {
+        "moveTo": "移动到…",
+        "copyTo": "复制到…",
+        "moveTitle": "{count, plural, other {移动 # 个项目}}",
+        "copyTitle": "{count, plural, other {复制 # 个项目}}",
+        "moved": "{count, plural, other {已移动 # 个项目}}",
+        "copied": "{count, plural, other {已复制 # 个项目}}",
+        "notCopied": "未复制：{names}。",
+        "noRecent": "您最近更改的文件将显示在这里。",
+        "taken": {
+          "title": "此名称已存在",
+          "what": "{count, plural, other {该文件夹中已有项目使用以下名称：}}",
+          "keep_both": "保留两者",
+          "replace": "替换",
+          "skip": "跳过",
+          "about": {
+            "keep_both": "新到达的项目将在名称后添加数字。",
+            "replace": "原有项目将移至回收站，您可以在那里恢复它。",
+            "skip": "同名项目保持原位，其余项目继续处理。"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "已确认",
@@ -39676,6 +39976,7 @@
       "drive_write": "オンラインストレージにファイルを置く",
       "find_credentials": "保存された認証情報を使用する",
       "find_files": "ファイルアプリでファイルを探す",
+      "look_in_folder": "ファイル内のフォルダを調べる",
       "find_settings": "設定を探す",
       "find_tools": "ツールを探す",
       "forget_memory": "記憶を忘れる",
@@ -39705,6 +40006,7 @@
       "read_comments": "ファイルのコメントを読む",
       "comment_file": "ファイルにコメントする",
       "write_file": "ファイルにテキストファイルを書き込む",
+      "arrange_files": "ファイルとフォルダを整理する",
       "write_office_file": "Word、Excel、PowerPointファイルを作成",
       "recall": "記憶を検索する",
       "remember": "何かを記憶する",
@@ -40113,6 +40415,7 @@
       "views": {
         "label": "表示",
         "all": "すべてのファイル",
+        "recent": "最近",
         "favorites": "お気に入り",
         "trash": "ゴミ箱",
         "sorting": "並び替え",
@@ -40127,7 +40430,29 @@
         "infected": "マルウェアスキャンでこのファイルに問題が検出されました: 開く、ダウンロード、共有はできません。",
         "pending": "ファイルのマルウェアチェックを実行中です。"
       },
-      "path": "フォルダパス"
+      "path": "フォルダパス",
+      "explorer": {
+        "moveTo": "移動先…",
+        "copyTo": "コピー先…",
+        "moveTitle": "{count, plural, other {# 項目を移動}}",
+        "copyTitle": "{count, plural, other {# 項目をコピー}}",
+        "moved": "{count, plural, other {# 件を移動しました}}",
+        "copied": "{count, plural, other {# 件をコピーしました}}",
+        "notCopied": "コピーされませんでした: {names}。",
+        "noRecent": "最近変更したファイルがここに表示されます。",
+        "taken": {
+          "title": "この名前はすでに存在します",
+          "what": "{count, plural, other {そのフォルダーにはすでに次の名前の項目があります:}}",
+          "keep_both": "両方保持",
+          "replace": "置き換える",
+          "skip": "スキップ",
+          "about": {
+            "keep_both": "新しく追加される項目の名前の後ろに番号が付きます。",
+            "replace": "元の項目はゴミ箱に移動され、そこから復元できます。",
+            "skip": "同じ名前の項目はそのまま残ります。それ以外は移動されます。"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "確認済み",
@@ -42977,6 +43302,7 @@
       "drive_write": "온라인 저장소에 파일 넣기",
       "find_credentials": "저장된 자격 증명 사용",
       "find_files": "파일에서 파일 찾기",
+      "look_in_folder": "Files의 폴더 살펴보기",
       "find_settings": "설정 찾기",
       "find_tools": "도구 찾기",
       "forget_memory": "메모리 잊기",
@@ -43006,6 +43332,7 @@
       "read_comments": "파일의 댓글 읽기",
       "comment_file": "파일에 댓글 달기",
       "write_file": "파일에 텍스트 파일 쓰기",
+      "arrange_files": "파일 및 폴더 정리",
       "write_office_file": "Word, Excel 또는 PowerPoint 파일 쓰기",
       "recall": "메모리 검색",
       "remember": "무언가 메모리하기",
@@ -43414,6 +43741,7 @@
       "views": {
         "label": "보기",
         "all": "모든 파일",
+        "recent": "최근",
         "favorites": "즐겨찾기",
         "trash": "휴지통",
         "sorting": "정렬",
@@ -43428,7 +43756,29 @@
         "infected": "멀웨어 검사에서 이 파일이 문제 있는 것으로 표시되어 열기, 다운로드 또는 공유할 수 없습니다.",
         "pending": "파일의 멀웨어 검사가 진행 중입니다."
       },
-      "path": "폴더 경로"
+      "path": "폴더 경로",
+      "explorer": {
+        "moveTo": "이동…",
+        "copyTo": "복사…",
+        "moveTitle": "{count, plural, other {항목 #개 이동}}",
+        "copyTitle": "{count, plural, other {항목 #개 복사}}",
+        "moved": "{count, plural, other {#개 항목 이동됨}}",
+        "copied": "{count, plural, other {#개 항목 복사됨}}",
+        "notCopied": "복사되지 않음: {names}.",
+        "noRecent": "최근에 변경한 파일이 여기에 표시됩니다.",
+        "taken": {
+          "title": "이 이름이 이미 있습니다",
+          "what": "{count, plural, other {해당 폴더에 이미 같은 이름이 있는 항목:}}",
+          "keep_both": "둘 다 유지",
+          "replace": "바꾸기",
+          "skip": "건너뛰기",
+          "about": {
+            "keep_both": "새로 들어오는 항목의 이름 뒤에 번호가 붙습니다.",
+            "replace": "기존 항목은 휴지통으로 이동되며, 휴지통에서 복원할 수 있습니다.",
+            "skip": "같은 이름의 항목은 그대로 두고 나머지만 이동합니다."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "확인됨",
@@ -46278,6 +46628,7 @@
       "drive_write": "وضع ملف في التخزين السحابي",
       "find_credentials": "استخدام بيانات الاعتماد المحفوظة",
       "find_files": "البحث عن ملف في الملفات",
+      "look_in_folder": "البحث في مجلد من الملفات",
       "find_settings": "البحث عن الإعدادات",
       "find_tools": "البحث عن أداة",
       "forget_memory": "نسيان ذاكرة",
@@ -46307,6 +46658,7 @@
       "read_comments": "قراءة التعليقات على ملف",
       "comment_file": "التعليق على ملف",
       "write_file": "كتابة ملف نصي في الملفات",
+      "arrange_files": "ترتيب الملفات والمجلدات",
       "write_office_file": "كتابة ملف Word أو Excel أو PowerPoint",
       "recall": "البحث في الذاكرة",
       "remember": "تذكر شيئًا",
@@ -46715,6 +47067,7 @@
       "views": {
         "label": "عرض",
         "all": "جميع الملفات",
+        "recent": "الأخيرة",
         "favorites": "المفضلة",
         "trash": "سلة المهملات",
         "sorting": "الترتيب",
@@ -46729,7 +47082,29 @@
         "infected": "تم وضع علامة على هذا الملف بواسطة فحص البرامج الضارة: لا يمكن فتحه أو تنزيله أو مشاركته.",
         "pending": "يتم فحص الملف بحثًا عن البرامج الضارة."
       },
-      "path": "مسار المجلد"
+      "path": "مسار المجلد",
+      "explorer": {
+        "moveTo": "نقل إلى…",
+        "copyTo": "نسخ إلى…",
+        "moveTitle": "{count, plural, one {نقل عنصر واحد} two {نقل عنصرين} few {نقل # عناصر} many {نقل # عنصرًا} other {نقل # عنصر}}",
+        "copyTitle": "{count, plural, one {نسخ عنصر واحد} two {نسخ عنصرين} few {نسخ # عناصر} many {نسخ # عنصرًا} other {نسخ # عنصر}}",
+        "moved": "{count, plural, one {تم نقل عنصر واحد} two {تم نقل عنصرين} few {تم نقل # عناصر} many {تم نقل # عنصرًا} other {تم نقل # عنصر}}",
+        "copied": "{count, plural, one {تم نسخ عنصر واحد} two {تم نسخ عنصرين} few {تم نسخ # عناصر} many {تم نسخ # عنصرًا} other {تم نسخ # عنصر}}",
+        "notCopied": "لم يتم النسخ: {names}.",
+        "noRecent": "ستظهر هنا الملفات التي عدّلتها مؤخرًا.",
+        "taken": {
+          "title": "هذا الاسم موجود بالفعل",
+          "what": "{count, plural, one {يوجد شيء في ذلك المجلد يحمل هذا الاسم بالفعل:} two {يوجد شيئان في ذلك المجلد يحملان هذين الاسمين بالفعل:} few {توجد أشياء في ذلك المجلد تحمل هذه الأسماء بالفعل:} many {توجد أشياء في ذلك المجلد تحمل هذه الأسماء بالفعل:} other {توجد أشياء في ذلك المجلد تحمل هذه الأسماء بالفعل:}}",
+          "keep_both": "الاحتفاظ بكليهما",
+          "replace": "استبدال",
+          "skip": "تخطي",
+          "about": {
+            "keep_both": "سيحصل العنصر الوارد على رقم بعد اسمه.",
+            "replace": "سينتقل العنصر الموجود إلى سلة المحذوفات، حيث يمكنك استعادته.",
+            "skip": "سيبقى ما يحمل الاسم نفسه في مكانه. وسينتقل الباقي."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "مؤكد",
@@ -49579,6 +49954,7 @@
       "drive_write": "क्लाउड स्टोरेज में फ़ाइल डालें",
       "find_credentials": "सहेजे गए क्रेडेंशियल का उपयोग करें",
       "find_files": "फ़ाइलों में फ़ाइल खोजें",
+      "look_in_folder": "फ़ाइलों के फ़ोल्डर में देखें",
       "find_settings": "सेटिंग खोजें",
       "find_tools": "उपकरण खोजें",
       "forget_memory": "मेमोरी भूल जाएं",
@@ -49608,6 +49984,7 @@
       "read_comments": "किसी फ़ाइल पर टिप्पणियाँ पढ़ें",
       "comment_file": "किसी फ़ाइल पर टिप्पणी करें",
       "write_file": "फ़ाइलों में एक टेक्स्ट फ़ाइल लिखें",
+      "arrange_files": "फ़ाइलें और फ़ोल्डर व्यवस्थित करें",
       "write_office_file": "Word, Excel या PowerPoint फ़ाइल लिखें",
       "recall": "मेमोरी खोजें",
       "remember": "कुछ याद रखें",
@@ -50016,6 +50393,7 @@
       "views": {
         "label": "दिखाएँ",
         "all": "सभी फ़ाइलें",
+        "recent": "हाल के",
         "favorites": "पसंदीदा",
         "trash": "ट्रैश",
         "sorting": "क्रमबद्ध करना",
@@ -50030,7 +50408,29 @@
         "infected": "मैलवेयर स्कैन ने इस फ़ाइल को चिह्नित किया: इसे खोला, डाउनलोड या साझा नहीं किया जा सकता।",
         "pending": "फ़ाइल की मैलवेयर के लिए जाँच की जा रही है।"
       },
-      "path": "फ़ोल्डर पथ"
+      "path": "फ़ोल्डर पथ",
+      "explorer": {
+        "moveTo": "कहाँ ले जाएँ…",
+        "copyTo": "कहाँ कॉपी करें…",
+        "moveTitle": "{count, plural, one {# आइटम ले जाएँ} other {# आइटम ले जाएँ}}",
+        "copyTitle": "{count, plural, one {# आइटम कॉपी करें} other {# आइटम कॉपी करें}}",
+        "moved": "{count, plural, one {# आइटम स्थानांतरित किया गया} other {# आइटम स्थानांतरित किए गए}}",
+        "copied": "{count, plural, one {# आइटम कॉपी किया गया} other {# आइटम कॉपी किए गए}}",
+        "notCopied": "कॉपी नहीं किया गया: {names}।",
+        "noRecent": "आपने जिन फ़ाइलों को सबसे हाल में बदला है, वे यहाँ होंगी।",
+        "taken": {
+          "title": "यह नाम पहले से मौजूद है",
+          "what": "{count, plural, one {उस फ़ोल्डर में किसी चीज़ का यह नाम पहले से है:} other {उस फ़ोल्डर में किसी चीज़ के ये नाम पहले से हैं:}}",
+          "keep_both": "दोनों रखें",
+          "replace": "बदलें",
+          "skip": "छोड़ें",
+          "about": {
+            "keep_both": "जो आ रहा है, उसके नाम के बाद एक संख्या जोड़ दी जाएगी।",
+            "replace": "जो पहले से था वह ट्रैश में चला जाएगा, जहाँ से आप उसे पुनर्स्थापित कर सकते हैं।",
+            "skip": "जिसका नाम समान है वह वहीं रहेगा। बाकी चले जाएँगे।"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "पुष्टि की गई",
@@ -52880,6 +53280,7 @@
       "drive_write": "Diskə fayl qoy",
       "find_credentials": "Saxlanmış etimadnamələrdən istifadə et",
       "find_files": "Fayllarda fayl tap",
+      "look_in_folder": "Fayllar bölməsindəki qovluğa bax",
       "find_settings": "Tənzimləmələri tap",
       "find_tools": "Alət axtar",
       "forget_memory": "Yaddaşı unut",
@@ -52909,6 +53310,7 @@
       "read_comments": "Fayldakı şərhləri oxuyun",
       "comment_file": "Fayla şərh edin",
       "write_file": "Fayllarda mətn faylı yaz",
+      "arrange_files": "Fayl və qovluqları səliqəyə sal",
       "write_office_file": "Word, Excel və ya PowerPoint faylı yazın",
       "recall": "Yaddaşda axtar",
       "remember": "Bir şeyi xatırla",
@@ -53317,6 +53719,7 @@
       "views": {
         "label": "Göstər",
         "all": "Bütün fayllar",
+        "recent": "Son",
         "favorites": "Sevimlilər",
         "trash": "Zibil qutusu",
         "sorting": "Sıralama",
@@ -53331,7 +53734,29 @@
         "infected": "Zərərli proqram skanı bu faylı işarələdi: onu açmaq, yükləmək və ya paylaşmaq mümkün deyil.",
         "pending": "Fayl zərərli proqram üçün yoxlanılır."
       },
-      "path": "Qovluq yolu"
+      "path": "Qovluq yolu",
+      "explorer": {
+        "moveTo": "Köçür…",
+        "copyTo": "Kopyala…",
+        "moveTitle": "{count, plural, one {# elementi köçür} other {# elementi köçür}}",
+        "copyTitle": "{count, plural, one {# elementi kopyala} other {# elementi kopyala}}",
+        "moved": "{count, plural, one {# element köçürüldü} other {# element köçürüldü}}",
+        "copied": "{count, plural, one {# element kopyalandı} other {# element kopyalandı}}",
+        "notCopied": "Kopyalanmadı: {names}.",
+        "noRecent": "Son dəyişdirdiyiniz fayllar burada olacaq.",
+        "taken": {
+          "title": "Bu ad artıq mövcuddur",
+          "what": "{count, plural, one {Həmin qovluqda artıq bu adla bir şey var:} other {Həmin qovluqda artıq bu adlarla şeylər var:}}",
+          "keep_both": "Hər ikisini saxla",
+          "replace": "Əvəz et",
+          "skip": "Ötür",
+          "about": {
+            "keep_both": "Gələnin adının sonuna nömrə əlavə olunur.",
+            "replace": "Orada olan zibil qutusuna köçürülür, oradan bərpa edə bilərsiniz.",
+            "skip": "Eyni adlı olan yerində qalır. Qalanları köçürülür."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Təsdiqləndi",
@@ -56181,6 +56606,7 @@
       "drive_write": "Տեղադրել ֆայլ առցանց պահեստում",
       "find_credentials": "Օգտագործել պահպանված հավատարմագրերը",
       "find_files": "Գտնել ֆայլ Ֆայլերում",
+      "look_in_folder": "Դիտել Ֆայլերի պանակներից մեկը",
       "find_settings": "Գտնել կարգավորումներ",
       "find_tools": "Փնտրել գործիք",
       "forget_memory": "Մոռանալ հիշողություն",
@@ -56210,6 +56636,7 @@
       "read_comments": "Կարդալ ֆայլի մեկնաբանությունները",
       "comment_file": "Մեկնաբանել ֆայլը",
       "write_file": "Գրել տեքստային ֆայլ Ֆայլերում",
+      "arrange_files": "Կարգի բերել ֆայլերն ու պանակները",
       "write_office_file": "Գրել Word, Excel կամ PowerPoint ֆայլ",
       "recall": "Որոնել հիշողություն",
       "remember": "Հիշել ինչ-որ բան",
@@ -56618,6 +57045,7 @@
       "views": {
         "label": "Ցուցադրել",
         "all": "Բոլոր ֆայլերը",
+        "recent": "Վերջին",
         "favorites": "Ընտրյալներ",
         "trash": "Աղբարկղ",
         "sorting": "Դասավորում",
@@ -56632,7 +57060,29 @@
         "infected": "Չարամիտ ծրագրերի սկանավորումը նշել է այս ֆայլը. այն չի կարող բացվել, ներբեռնվել կամ տարածվել։",
         "pending": "Ֆայլը ստուգվում է չարամիտ ծրագրերի համար։"
       },
-      "path": "Թղթապանակի ուղին"
+      "path": "Թղթապանակի ուղին",
+      "explorer": {
+        "moveTo": "Տեղափոխել…",
+        "copyTo": "Պատճենել…",
+        "moveTitle": "{count, plural, one {Տեղափոխել # տարր} other {Տեղափոխել # տարր}}",
+        "copyTitle": "{count, plural, one {Պատճենել # տարր} other {Պատճենել # տարր}}",
+        "moved": "{count, plural, one {# տարր տեղափոխվեց} other {# տարր տեղափոխվեց}}",
+        "copied": "{count, plural, one {# տարր պատճենվեց} other {# տարր պատճենվեց}}",
+        "notCopied": "Չպատճենվեց՝ {names}։",
+        "noRecent": "Ձեր վերջին փոփոխած ֆայլերը կլինեն այստեղ։",
+        "taken": {
+          "title": "Այս անունն արդեն կա",
+          "what": "{count, plural, one {Այդ պանակում ինչ-որ բան արդեն ունի այս անունը՝} other {Այդ պանակում ինչ-որ բան արդեն ունի այս անունները՝}}",
+          "keep_both": "Պահել երկուսն էլ",
+          "replace": "Փոխարինել",
+          "skip": "Բաց թողնել",
+          "about": {
+            "keep_both": "Եկողը իր անվանից հետո կստանա համար։",
+            "replace": "Այն, ինչ կար, գնում է աղբարկղ, որտեղից կարող եք վերականգնել այն։",
+            "skip": "Նույն անուն ունեցողը մնում է իր տեղում։ Մնացածը գնում է։"
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Հաստատված",
@@ -59482,6 +59932,7 @@
       "drive_write": "დრაივში ფაილის განთავსება",
       "find_credentials": "შენახული რწმუნებათა მოწმობების გამოყენება",
       "find_files": "ფაილების ძებნა",
+      "look_in_folder": "ფაილების საქაღალდის დათვალიერება",
       "find_settings": "პარამეტრების ძებნა",
       "find_tools": "ხელსაწყოს ძებნა",
       "forget_memory": "მეხსიერების დავიწყება",
@@ -59511,6 +59962,7 @@
       "read_comments": "ფაილზე კომენტარების წაკითხვა",
       "comment_file": "ფაილზე კომენტირება",
       "write_file": "ტექსტური ფაილის დაწერა ფაილებში",
+      "arrange_files": "ფაილებისა და საქაღალდეების მოწესრიგება",
       "write_office_file": "Word, Excel ან PowerPoint ფაილის შექმნა",
       "recall": "მეხსიერების ძებნა",
       "remember": "რაღაცის დამახსოვრება",
@@ -59919,6 +60371,7 @@
       "views": {
         "label": "ჩვენება",
         "all": "ყველა ფაილი",
+        "recent": "ბოლო",
         "favorites": "რჩეულები",
         "trash": "ნაგავი",
         "sorting": "დალაგება",
@@ -59933,7 +60386,29 @@
         "infected": "მავნე პროგრამების სკანირებამ მონიშნა ეს ფაილი: მისი გახსნა, ჩამოტვირთვა ან გაზიარება შეუძლებელია.",
         "pending": "ფაილი მოწმდება მავნე პროგრამებზე."
       },
-      "path": "საქაღალდის გზა"
+      "path": "საქაღალდის გზა",
+      "explorer": {
+        "moveTo": "გადატანა…",
+        "copyTo": "კოპირება…",
+        "moveTitle": "{count, plural, one {# ელემენტის გადატანა} other {# ელემენტის გადატანა}}",
+        "copyTitle": "{count, plural, one {# ელემენტის კოპირება} other {# ელემენტის კოპირება}}",
+        "moved": "{count, plural, one {# ელემენტი გადატანილია} other {# ელემენტი გადატანილია}}",
+        "copied": "{count, plural, one {# ელემენტი დაკოპირებულია} other {# ელემენტი დაკოპირებულია}}",
+        "notCopied": "არ დაკოპირდა: {names}.",
+        "noRecent": "ბოლოს შეცვლილი ფაილები აქ იქნება.",
+        "taken": {
+          "title": "ეს სახელი უკვე არსებობს",
+          "what": "{count, plural, one {იმ საქაღალდეში უკვე არსებობს ამ სახელის მქონე ელემენტი:} other {იმ საქაღალდეში უკვე არსებობს ამ სახელების მქონე ელემენტები:}}",
+          "keep_both": "ორივეს შენახვა",
+          "replace": "ჩანაცვლება",
+          "skip": "გამოტოვება",
+          "about": {
+            "keep_both": "მოსულ ელემენტს სახელის შემდეგ რიცხვი დაემატება.",
+            "replace": "ადგილზე არსებული ელემენტი ნაგვის ურნაში გადავა, საიდანაც მისი აღდგენა შეგიძლიათ.",
+            "skip": "იგივე სახელის მქონე ელემენტი ადგილზე დარჩება. დანარჩენი გადავა."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "დადასტურებული",
@@ -62783,6 +63258,7 @@
       "drive_write": "Bir sürücüye dosya koy",
       "find_credentials": "Kaydedilmiş kimlik bilgilerini kullan",
       "find_files": "Dosyalar'da bir dosya bul",
+      "look_in_folder": "Dosyalar'daki bir klasörün içine bakın",
       "find_settings": "Ayarları bul",
       "find_tools": "Bir araç ara",
       "forget_memory": "Bir anıyı unut",
@@ -62812,6 +63288,7 @@
       "read_comments": "Bir dosyadaki yorumları okuyun",
       "comment_file": "Bir dosyaya yorum yapın",
       "write_file": "Dosyalar'da bir metin dosyası yaz",
+      "arrange_files": "Dosyaları ve klasörleri düzenleyin",
       "write_office_file": "Word, Excel veya PowerPoint dosyası yaz",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
@@ -63220,6 +63697,7 @@
       "views": {
         "label": "Göster",
         "all": "Tüm dosyalar",
+        "recent": "Son kullanılanlar",
         "favorites": "Favoriler",
         "trash": "Çöp kutusu",
         "sorting": "Sıralama",
@@ -63234,7 +63712,29 @@
         "infected": "Kötü amaçlı yazılım taraması bu dosyayı işaretledi: açılamaz, indirilemez veya paylaşılamaz.",
         "pending": "Dosya kötü amaçlı yazılım açısından kontrol ediliyor."
       },
-      "path": "Klasör yolu"
+      "path": "Klasör yolu",
+      "explorer": {
+        "moveTo": "Taşı…",
+        "copyTo": "Kopyala…",
+        "moveTitle": "{count, plural, one {# öğeyi taşı} other {# öğeyi taşı}}",
+        "copyTitle": "{count, plural, one {# öğeyi kopyala} other {# öğeyi kopyala}}",
+        "moved": "{count, plural, one {# öğe taşındı} other {# öğe taşındı}}",
+        "copied": "{count, plural, one {# öğe kopyalandı} other {# öğe kopyalandı}}",
+        "notCopied": "Kopyalanmadı: {names}.",
+        "noRecent": "En son değiştirdiğiniz dosyalar burada görünecek.",
+        "taken": {
+          "title": "Bu ad zaten mevcut",
+          "what": "{count, plural, one {Bu klasördeki bir şeyin zaten bu adı var:} other {Bu klasördeki bir şeyin zaten bu adları var:}}",
+          "keep_both": "İkisini de tut",
+          "replace": "Değiştir",
+          "skip": "Atla",
+          "about": {
+            "keep_both": "Gelen öğenin adının sonuna bir numara eklenir.",
+            "replace": "Orada bulunan öğe çöp kutusuna gider, oradan geri yükleyebilirsiniz.",
+            "skip": "Aynı ada sahip olan olduğu yerde kalır. Geri kalanı gider."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Onaylanmış",
@@ -66084,6 +66584,7 @@
       "drive_write": "Поместить файл в облачное хранилище",
       "find_credentials": "Использовать сохранённые учётные данные",
       "find_files": "Найти файл в Файлах",
+      "look_in_folder": "Посмотреть папку в Файлах",
       "find_settings": "Найти настройки",
       "find_tools": "Найти инструмент",
       "forget_memory": "Забыть воспоминание",
@@ -66113,6 +66614,7 @@
       "read_comments": "Прочитать комментарии к файлу",
       "comment_file": "Прокомментировать файл",
       "write_file": "Написать текстовый файл в Файлах",
+      "arrange_files": "Навести порядок в файлах и папках",
       "write_office_file": "Создать файл Word, Excel или PowerPoint",
       "recall": "Поиск в памяти",
       "remember": "Запомнить что-то",
@@ -66521,6 +67023,7 @@
       "views": {
         "label": "Показать",
         "all": "Все файлы",
+        "recent": "Недавние",
         "favorites": "Избранное",
         "trash": "Корзина",
         "sorting": "Сортировка",
@@ -66535,7 +67038,29 @@
         "infected": "Сканирование на вредоносное ПО пометило этот файл: его нельзя открыть, скачать или поделиться.",
         "pending": "Файл проверяется на вредоносное ПО."
       },
-      "path": "Путь к папке"
+      "path": "Путь к папке",
+      "explorer": {
+        "moveTo": "Переместить в…",
+        "copyTo": "Копировать в…",
+        "moveTitle": "{count, plural, one {Переместить # элемент} few {Переместить # элемента} many {Переместить # элементов} other {Переместить # элементов}}",
+        "copyTitle": "{count, plural, one {Копировать # элемент} few {Копировать # элемента} many {Копировать # элементов} other {Копировать # элементов}}",
+        "moved": "{count, plural, one {# элемент перемещён} few {# элемента перемещено} many {# элементов перемещено} other {# элементов перемещено}}",
+        "copied": "{count, plural, one {# элемент скопирован} few {# элемента скопировано} many {# элементов скопировано} other {# элементов скопировано}}",
+        "notCopied": "Не скопировано: {names}.",
+        "noRecent": "Здесь будут файлы, которые вы недавно изменили.",
+        "taken": {
+          "title": "Это имя уже занято",
+          "what": "{count, plural, one {В этой папке уже есть объект с таким именем:} few {В этой папке уже есть объекты с такими именами:} many {В этой папке уже есть объекты с такими именами:} other {В этой папке уже есть объекты с такими именами:}}",
+          "keep_both": "Сохранить оба",
+          "replace": "Заменить",
+          "skip": "Пропустить",
+          "about": {
+            "keep_both": "К имени нового файла будет добавлен номер.",
+            "replace": "Существующий файл будет перемещён в корзину, откуда его можно восстановить.",
+            "skip": "Файл с таким же именем останется на месте. Остальные будут обработаны."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Подтверждено",
@@ -69385,6 +69910,7 @@
       "drive_write": "Помістити файл у хмарне сховище",
       "find_credentials": "Використати збережені облікові дані",
       "find_files": "Знайти файл у Файлах",
+      "look_in_folder": "Переглянути папку у Файлах",
       "find_settings": "Знайти налаштування",
       "find_tools": "Знайти інструмент",
       "forget_memory": "Забути спогад",
@@ -69414,6 +69940,7 @@
       "read_comments": "Читати коментарі до файлу",
       "comment_file": "Прокоментувати файл",
       "write_file": "Записати текстовий файл у Файлах",
+      "arrange_files": "Упорядкувати файли та папки",
       "write_office_file": "Створити файл Word, Excel або PowerPoint",
       "recall": "Пошук у пам’яті",
       "remember": "Запам’ятати щось",
@@ -69822,6 +70349,7 @@
       "views": {
         "label": "Показати",
         "all": "Усі файли",
+        "recent": "Останні",
         "favorites": "Улюблені",
         "trash": "Кошик",
         "sorting": "Сортування",
@@ -69836,7 +70364,29 @@
         "infected": "Сканування на шкідливе ПЗ виявило цей файл: його не можна відкрити, завантажити або поділитися.",
         "pending": "Файл перевіряється на наявність шкідливого ПЗ."
       },
-      "path": "Шлях до папки"
+      "path": "Шлях до папки",
+      "explorer": {
+        "moveTo": "Перемістити до…",
+        "copyTo": "Копіювати до…",
+        "moveTitle": "{count, plural, one {Перемістити # елемент} few {Перемістити # елементи} many {Перемістити # елементів} other {Перемістити # елементів}}",
+        "copyTitle": "{count, plural, one {Копіювати # елемент} few {Копіювати # елементи} many {Копіювати # елементів} other {Копіювати # елементів}}",
+        "moved": "{count, plural, one {# елемент переміщено} few {# елементи переміщено} many {# елементів переміщено} other {# елементів переміщено}}",
+        "copied": "{count, plural, one {# елемент скопійовано} few {# елементи скопійовано} many {# елементів скопійовано} other {# елементів скопійовано}}",
+        "notCopied": "Не скопійовано: {names}.",
+        "noRecent": "Тут будуть файли, які ви змінювали останніми.",
+        "taken": {
+          "title": "Ця назва вже існує",
+          "what": "{count, plural, =1 {Щось у тій папці вже має цю назву:} other {Щось у тій папці вже має ці назви:}}",
+          "keep_both": "Зберегти обидва",
+          "replace": "Замінити",
+          "skip": "Пропустити",
+          "about": {
+            "keep_both": "Той, що надходить, отримає номер після своєї назви.",
+            "replace": "Той, що був там, переміщується до кошика, звідки його можна відновити.",
+            "skip": "Те, що має таку саму назву, залишається на місці. Решта переміщується."
+          }
+        }
+      }
     },
     "memory": {
       "confirmed": "Підтверджено",

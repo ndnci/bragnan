@@ -180,6 +180,7 @@ export function Grid({
                           color="gray"
                           size="sm"
                           aria-label={t("openRow", { name: title })}
+                          data-does={t("open")}
                           onClick={() => onOpen(row.id)}
                         >
                           <IconArrowsMaximize size={13} aria-hidden="true" />

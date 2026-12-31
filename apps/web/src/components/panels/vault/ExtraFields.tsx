@@ -85,6 +85,7 @@ export function ExtraFields({
                   color="gray"
                   size={30}
                   aria-label={row.label.trim() ? `${t("remove")} (${row.label.trim()})` : t("remove")}
+                  data-does={t("remove")}
                   onClick={() => onChange(rows.filter((_, x) => x !== i))}
                 >
                   <IconTrash size={14} aria-hidden="true" />

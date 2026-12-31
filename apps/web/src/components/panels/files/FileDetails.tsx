@@ -545,6 +545,7 @@ function Versions({ file: f }: { file: FileEntry }) {
                         variant="subtle"
                         color="gray"
                         aria-label={t("versions.downloadNamed", { n: v.version })}
+                        data-does={t("download")}
                       >
                         <IconDownload size={16} aria-hidden="true" />
                       </ActionIcon>
@@ -557,6 +558,7 @@ function Versions({ file: f }: { file: FileEntry }) {
                           variant="subtle"
                           color="gray"
                           aria-label={t("versions.restoreNamed", { n: v.version })}
+                          data-does={t("versions.restore")}
                           loading={restore.isPending}
                           onClick={() =>
                             void sure("fileVersion", { n: String(v.version) }, () =>
@@ -572,6 +574,7 @@ function Versions({ file: f }: { file: FileEntry }) {
                           variant="subtle"
                           color="gray"
                           aria-label={t("versions.deleteNamed", { n: v.version })}
+                          data-does={t("versions.delete")}
                           loading={remove.isPending}
                           onClick={async () => {
                             const asked = {

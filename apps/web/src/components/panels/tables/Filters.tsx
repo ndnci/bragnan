@@ -80,6 +80,7 @@ export function Filters({
                       color="gray"
                       size={36}
                       aria-label={t("filter.removeOne", { field: field.name })}
+                      data-does={t("filter.remove")}
                       onClick={() => put(conditions.filter((_, at) => at !== i))}
                     >
                       <IconX size={15} aria-hidden="true" />

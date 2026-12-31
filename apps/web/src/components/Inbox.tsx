@@ -527,6 +527,7 @@ function ComingReminders() {
                   variant="subtle"
                   color="gray"
                   aria-label={t("deleteNamed", { text: r.text })}
+                  data-does={t("delete")}
                   loading={remove.isPending && remove.variables === r.id}
                   onClick={async () => {
                     const asked = {

@@ -13,6 +13,7 @@ use crate::tools::files::{FIND_FILES, READ_FILE};
 use crate::tools::notes::{COMMENT, LINKED, READ as READ_COMMENTS};
 use crate::tools::office::WRITE_OFFICE_FILE;
 use crate::tools::tasks::{CREATE_TASK, DELETE_TASK, LIST_TASKS, UPDATE_TASK};
+use crate::tools::tidy_files::{ARRANGE_FILES, LOOK_IN_FOLDER};
 use crate::tools::web::WEB_SEARCH;
 use crate::tools::write_file::WRITE_FILE;
 
@@ -41,6 +42,8 @@ pub const TOOLS: &[&str] = &[
     READ_COMMENTS,
     COMMENT,
     WRITE_FILE,
+    LOOK_IN_FOLDER,
+    ARRANGE_FILES,
     WRITE_OFFICE_FILE,
     LIST_TASKS,
     CREATE_TASK,

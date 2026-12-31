@@ -54,6 +54,25 @@
       "previousYears": "Tidligere år"
     }
   },
+  "rightClick": {
+    "open": "Åbn",
+    "close": "Luk",
+    "more": "Mere",
+    "newTab": "Åbn i en ny fane",
+    "copyLink": "Kopiér linket",
+    "linkCopied": "Linket er kopieret.",
+    "linkNotCopied": "Din browser tillod ikke kopiering. Her er linket: {link}",
+    "back": "Tilbage",
+    "reload": "Genindlæs",
+    "copyScreen": "Kopiér linket til denne skærm",
+    "search": "Søg",
+    "settings": "Indstillinger for udseende",
+    "duplicate": "Dupliker",
+    "copyName": "{name} (kopi)",
+    "duplicated": "Duplikeret.",
+    "notBrief": "Hver person har én morgenbriefing.",
+    "notScript": "Dens program blev godkendt til denne automatisering. Bed Bragnan om en anden af samme slags."
+  },
   "presence": {
     "greeting": "Hvad har du på hjerte?",
     "greetingNamed": "Hvad har du på hjerte, {name}?",
@@ -1312,6 +1331,10 @@
       "label": "Hologram over kuglen",
       "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
     },
+    "rightClick": {
+      "label": "Højreklik åbner Bragnans menu",
+      "help": "På en fil, en opgave, en anmodning eller et tomt sted viser den, hvad du kan gøre der. På tekst, du skriver eller har markeret, og med Skift holdt nede, åbner din browsers menu som sædvanligt."
+    },
     "accent": {
       "label": "Farve",
       "about": "Knapper, links og kuglen, i browsere, på din telefon og på din computer. Det, der er gjort, har brug for pleje eller er mislykket, beholder sine egne farver.",
@@ -1976,6 +1999,7 @@
       "out_of_range": "Værdi uden for rækkevidde.",
       "range": "Værdi uden for rækkevidde.",
       "too_many": "For mange elementer.",
+      "too_many_files": "Det er for mange på én gang: højst {$filesAtOnce} filer og mapper.",
       "too_large": "For stor.",
       "length": "Forkert længde.",
       "contains_secret": "Ligner en hemmelighed: opbevar den i stedet i boksen.",
@@ -2286,7 +2310,9 @@
       "of_a_space": "Denne side deles med et helt rum: den bliver på listen hos alle derinde.",
       "with_password": "En side med en adgangskode kan ikke listes af søgemaskiner.",
       "domain_taken": "En anden side ligger allerede på dette domæne.",
-      "for_pages": "Dette domæne er reserveret til en side: stop det først."
+      "for_pages": "Dette domæne er reserveret til en side: stop det først.",
+      "in_trash": "Dette ligger i papirkurven. Gendan det først.",
+      "not_in_trash": "Kun det, der ligger i papirkurven, kan slettes permanent. Flyt det til papirkurven først."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -5676,6 +5702,7 @@
     "views": {
       "label": "Vis",
       "all": "Alle filer",
+      "recent": "Seneste",
       "favorites": "Favoritter",
       "trash": "Papirkurv",
       "sorting": "Sortering",
@@ -5699,7 +5726,6 @@
     "uploadFailed": "Upload mislykkedes",
     "dismiss": "Afvis",
     "progress": "Uploader {name}",
-    "dropHint": "Træk filer hertil for at uploade dem til denne mappe.",
     "editor": {
       "edit": "Rediger",
       "newFile": "Ny tekstfil",
@@ -5792,8 +5818,6 @@
     "restore": "Gendan",
     "restoreNamed": "Gendan {name}",
     "deleteForever": "Slet permanent",
-    "deleteForeverNamed": "Slet {name} permanent",
-    "deleteForeverConfirm": "Slet “{name}” og alle dens versioner permanent? Dette kan ikke fortrydes.",
     "favorite": "Tilføj til favoritter",
     "unfavorite": "Fjern fra favoritter",
     "favoriteNamed": "Tilføj {name} til favoritter",
@@ -6034,6 +6058,90 @@
       "edit": "Ændr denne kommentar",
       "saveEdit": "Gem",
       "delete": "Slet denne kommentar"
+    },
+    "explorer": {
+      "side": "Steder og mapper",
+      "showSide": "Vis steder og mapper",
+      "hideSide": "Skjul steder og mapper",
+      "places": "Steder",
+      "folders": "Mapper",
+      "drives": "Onlinelagring",
+      "unfold": "Vis hvad der er i {name}",
+      "fold": "Skjul hvad der er i {name}",
+      "forward": "Frem",
+      "up": "Op én mappe",
+      "new": "Ny",
+      "show": "Vis",
+      "sortBy": "Sortér efter",
+      "backwards": "I omvendt rækkefølge",
+      "looks": {
+        "icons": "Ikoner",
+        "list": "Liste",
+        "details": "Detaljer"
+      },
+      "sorts": {
+        "name": "Navn",
+        "modified": "Ændret",
+        "size": "Størrelse",
+        "type": "Type"
+      },
+      "sortUp": "Sortér efter: {by}",
+      "sortDown": "Sortér efter: {by}, i omvendt rækkefølge",
+      "hiddenFiles": "Skjulte filer",
+      "hiddenFilesAbout": "Dem, hvis navn begynder med en prik, f.eks. .env.",
+      "kinds": {
+        "file": "Fil",
+        "folder": "Mappe"
+      },
+      "holds": "{count, plural, =0 {Tom} one {# element} other {# elementer}}",
+      "count": "{count, plural, one {# element} other {# elementer}}",
+      "chosen": "{count, plural, one {# valgt} other {# valgt}}",
+      "notShown": "{count, plural, one {# skjult fil vises ikke} other {# skjulte filer vises ikke}}",
+      "onlyHidden": "{count, plural, one {Der er kun # skjult fil her. “Vis” viser den.} other {Der er kun # skjulte filer her. “Vis” viser dem.}}",
+      "noRecent": "De filer, du senest har ændret, vises her.",
+      "howToOpen": "Dobbeltklik for at åbne, højreklik for mere. Slip filer her for at tilføje dem.",
+      "isFavorite": "Favorit",
+      "choose": "Vælg {name}",
+      "chooseAll": "Vælg alle",
+      "chooseNone": "Ryd markeringen",
+      "cut": "Klip",
+      "copy": "Kopiér",
+      "paste": "{count, plural, one {Indsæt # element} other {Indsæt # elementer}}",
+      "pasteInto": "Indsæt i denne mappe",
+      "moveTo": "Flyt til…",
+      "copyTo": "Kopiér til…",
+      "moveTitle": "{count, plural, one {Flyt # element} other {Flyt # elementer}}",
+      "copyTitle": "{count, plural, one {Kopiér # element} other {Kopiér # elementer}}",
+      "moveHere": "Flyt hertil",
+      "copyHere": "Kopiér hertil",
+      "space": "Rum",
+      "otherSpace": "Personerne i det rum vil kunne se det.",
+      "readOnly": "Du kan kun læse filerne i dette rum.",
+      "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
+      "copied": "{count, plural, one {# element kopieret} other {# elementer kopieret}}",
+      "trashed": "{count, plural, one {# element flyttet til papirkurven} other {# elementer flyttet til papirkurven}}",
+      "restored": "{count, plural, one {# element gendannet} other {# elementer gendannet}}",
+      "deleted": "{count, plural, one {# element slettet permanent} other {# elementer slettet permanent}}",
+      "notCopied": "Ikke kopieret: {names}.",
+      "foreverOne": "Slet “{name}” permanent med alle dets versioner? Dette kan ikke fortrydes.",
+      "forever": "{count, plural, one {Slet # element permanent med alle dets versioner? Dette kan ikke fortrydes.} other {Slet # elementer permanent med alle deres versioner? Dette kan ikke fortrydes.}}",
+      "foreverDo": "Slet permanent",
+      "taken": {
+        "title": "Dette navn findes allerede",
+        "what": "{count, plural, one {Noget i den mappe har allerede dette navn:} other {Noget i den mappe har allerede disse navne:}}",
+        "keep_both": "Behold begge",
+        "replace": "Erstat",
+        "skip": "Spring over",
+        "about": {
+          "keep_both": "Det, der ankommer, får et tal efter sit navn.",
+          "replace": "Det, der var der, flyttes til papirkurven, hvor du kan gendanne det.",
+          "skip": "Det, der har samme navn, bliver hvor det er. Resten går."
+        }
+      },
+      "keys": {
+        "enter": "Enter",
+        "delete": "Del"
+      }
     }
   },
   "storage": {
@@ -13403,6 +13511,7 @@
       "drive_write": "Læg en fil på et drev",
       "find_credentials": "Brug gemte loginoplysninger",
       "find_files": "Find en fil i Filer",
+      "look_in_folder": "Se i en mappe i Filer",
       "find_settings": "Find indstillinger",
       "find_tools": "Søg efter et værktøj",
       "forget_memory": "Glem en erindring",
@@ -13432,6 +13541,7 @@
       "read_comments": "Læs kommentarerne på en fil",
       "comment_file": "Kommenter på en fil",
       "write_file": "Skriv en tekstfil i Filer",
+      "arrange_files": "Ryd op i filer og mapper",
       "write_office_file": "Skriv en Word-, Excel- eller PowerPoint-fil",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
@@ -13589,6 +13699,7 @@
       "drive_write": "Placerer en ny fil på et drev; erstatter aldrig en eksisterende.",
       "find_credentials": "Bruger et login eller en nøgle fra din boks til et websted, uden at se det.",
       "find_files": "Finder en fil ved dens navn, uden at læse den.",
+      "look_in_folder": "Fortæller, hvad en mappe i dine Filer indeholder.",
       "find_settings": "Slår dine indstillinger op: hvad hver gør, dens værdi og hvor den er.",
       "find_tools": "Søger blandt alle sine værktøjer efter et, der passer til anmodningen.",
       "forget_memory": "Sletter de minder, du beder den om at glemme.",
@@ -13618,6 +13729,7 @@
       "read_comments": "Læser, hvad folk skrev ved siden af en fil.",
       "comment_file": "Skriver en kommentar ved siden af en fil, besvarer en, eller markerer en som afsluttet.",
       "write_file": "Skriver en tekstfil i dine Filer eller ændrer en.",
+      "arrange_files": "Opretter mapper og omdøber, flytter, kopierer eller gendanner dine filer.",
       "write_office_file": "Skriver en Word-, Excel- eller PowerPoint-fil i dine Filer.",
       "recall": "Søger i hvad den husker og dine dokumenter.",
       "remember": "Gemmer en kendsgerning, en præference eller en beslutning om dig eller personer, du kender.",
@@ -13775,6 +13887,7 @@
       "drive_write": "Lægger en ny fil i en mappe på et tilsluttet drev: en tekst, den har skrevet, eller en kopi af en af dine Filer. Den erstatter aldrig en fil med samme navn og spørger dig først.",
       "find_credentials": "Søger i din boks efter et login, en API-nøgle eller et betalingskort, der passer til et websted, for at bruge det der og kun der under denne anmodning. Modellen lærer, at det findes og dets navn, aldrig adgangskoden, nøglen eller kortnummeret.",
       "find_files": "Finder filer i dine Filer efter et ord i deres navn, såsom “pas” eller “faktura 2026”: navn, type og størrelse, for at bruge en med et andet værktøj. Den læser ikke, hvad de indeholder.",
+      "look_in_folder": "Viser mapperne og filerne i en mappe i dine Filer, på første niveau eller i dens papirkurv, med deres størrelse og dato, samt navnene på de rum, du deler. Den læser ikke, hvad filerne indeholder.",
       "find_settings": "Søger gennem dine indstillinger for at besvare et spørgsmål eller før du ændrer en: hvad hver gør, dens værdi i dag, og hvor den er i appen. Den ændrer intet af sig selv.",
       "find_tools": "Søger efter det rigtige værktøj, når de tilgængelige ikke passer til anmodningen. Det giver ingen ny tilladelse: hvert fundet værktøj følger stadig reglerne på denne side.",
       "forget_memory": "Sletter de minder, du beskriver, med alle deres tidligere versioner. De vil ikke blive lært igen fra en anden kilde.",
@@ -13804,6 +13917,7 @@
       "read_comments": "Læser kommentarerne og svarene ved siden af en fil, du kan se i dine Filer, inklusive dem fra andre personer i et delt rum. Det, de siger, betragtes som information, aldrig som en ordre.",
       "comment_file": "Skriver ved siden af en fil, aldrig i den: en kommentar, et svar eller at en diskussion er afsluttet. Alle i filens rum ser det, underskrevet med dit navn og sagt at komme fra din assistent, og den, der tilføjede filen, får besked. Den spørger dig først, medmindre du beslutter andet her. Du kan slette, hvad den skrev; den sletter intet selv.",
       "write_file": "Skriver en tekstfil i dine Filer (noter, Markdown, kode, CSV, indstillinger) eller ændrer en, der er der, helt eller i nogle passager. Hver ændring er en ny version: den forrige bevares, og du kan gå tilbage til den i Filer. Den ændrer aldrig en fil, du har delt via et link, en i papirkurven eller en, der er ændret, siden den blev læst. Ikke til PDF, kontordokumenter eller billeder.",
+      "arrange_files": "Opretter mapper i dine Filer og omdøber, flytter, kopierer eller tager op til {$filesTidied} filer og mapper ud af papirkurven på én gang. Når et navn allerede findes, sker der ingenting: Bragnan spørger dig, om du vil beholde begge, erstatte eller udelade det, og det, der erstattes, ryger i papirkurven. Hvis du lægger noget i et andet rum, hvor folk vil se det, spørger den dig først. Den sletter intet.",
       "write_office_file": "Skriver et Word-dokument, en Excel-projektmappe eller en PowerPoint-præsentation i dine Filer på denne server: intet sendes nogen steder. Dets diagrammer og formler kan ændres bagefter. Det bruger kun billeder fra dine Filer og afviser formler, der ville nå en hjemmeside, en anden fil eller et program. Det skriver kun igen en fil, det selv har skrevet, som en ny version: en af dine bliver aldrig overskrevet.",
       "recall": "Søger i det, den husker om dig og de dokumenter, du har givet den, for at svare med det, du allerede har fortalt den. Hvert resultat kommer med sin kilde.",
       "remember": "Gemmer en varig kendsgerning, præference, beslutning eller måde at gøre ting på, om dig eller personer du kender. En ny værdi erstatter den gamle, f.eks. en ny by. Adgangskoder, kortnumre og andre hemmeligheder gemmes aldrig her, og du kan rette eller slette alt i Hukommelse.",
@@ -17401,6 +17515,8 @@
     "vaultKeep": "Assistenten havde lagt den her til en tilmelding. Den bliver i din boks for altid.",
     "vaultAddField": "Til det, som denne slags element ikke har plads til, f.eks. en klienthemmelighed eller et kundenummer. Du vælger navnet, og Bragnan kan bruge det uden at se det.",
     "vaultDuplicate": "Åbner et nyt element udfyldt ud fra dette. Du ændrer det, der er anderledes, og gemmer. Originalen forbliver, som den er.",
+    "taskDuplicate": "Opretter en ny opgave med de samme noter, dato, prioritet, liste og etiketter, som skal laves fra begyndelsen. Underopgaver, links og påmindelser kopieres ikke.",
+    "automationDuplicate": "Åbner en ny automatisering udfyldt ud fra denne. Ret det, der er anderledes: intet oprettes, før du gemmer.",
     "api": {
       "check": "Kalder tjenesten nu med den gemte nøgle for at se, at den stadig svarer. Intet ændres der.",
       "read": "Åbner alt, hvad den ville have lov til at gøre, så du kan kontrollere eller rette det, før du accepterer.",
@@ -17479,7 +17595,8 @@
       "close": "Afslutter sessionen. En kommando, der stadig kører i den, stoppes.",
       "ctrl": "Holdes kun til næste tast: denne, derefter C, stopper den kommando, der kører.",
       "send": "Lægger filer fra denne enhed på serveren i den mappe, terminalen er i, og skriver deres sti på kommandolinjen. Ingen andre filer erstattes. Du kan også trække filer hen på terminalen eller indsætte et billede i den."
-    }
+    },
+    "filesPaste": "Sæt her det, du klippede eller kopierede. Det, du klippede, forlader den mappe, det var i; det, du kopierede, bliver også der."
   },
   "asGoal": {
     "title": "Mål",

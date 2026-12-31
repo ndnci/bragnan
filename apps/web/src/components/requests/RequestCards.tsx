@@ -79,6 +79,7 @@ function Card({ card, current, onOpen }: { card: RequestCard; current: boolean; 
             size={24}
             radius="xl"
             aria-label={t("openLabel", { title: card.title, state })}
+            data-does={t("open")}
             onClick={onOpen}
           >
             <IconArrowRight size={16} aria-hidden="true" />
@@ -99,6 +100,7 @@ function Card({ card, current, onOpen }: { card: RequestCard; current: boolean; 
               size={20}
               radius="xl"
               aria-label={`${secretly("deleteNow")}: ${card.title}`}
+              data-does={secretly("deleteNow")}
               onClick={() => void forget(card.conversation_id)}
             >
               <IconTrash size={13} aria-hidden="true" />
@@ -114,6 +116,7 @@ function Card({ card, current, onOpen }: { card: RequestCard; current: boolean; 
               size={20}
               radius="xl"
               aria-label={t("putAway", { title: card.title })}
+              data-info={t("putAwayAbout")}
               onClick={() => away.mutate(card.id, { onError: notify.error })}
             >
               <IconX size={13} aria-hidden="true" />

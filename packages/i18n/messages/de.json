@@ -54,6 +54,25 @@
       "previousYears": "Frühere Jahre"
     }
   },
+  "rightClick": {
+    "open": "Öffnen",
+    "close": "Schließen",
+    "more": "Mehr",
+    "newTab": "In neuem Tab öffnen",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert.",
+    "linkNotCopied": "Dein Browser hat das Kopieren nicht erlaubt. Hier ist der Link: {link}",
+    "back": "Zurück",
+    "reload": "Neu laden",
+    "copyScreen": "Link zu dieser Ansicht kopieren",
+    "search": "Suchen",
+    "settings": "Darstellung einstellen",
+    "duplicate": "Duplizieren",
+    "copyName": "{name} (Kopie)",
+    "duplicated": "Dupliziert.",
+    "notBrief": "Jede Person hat ein einziges Morgenbriefing.",
+    "notScript": "Ihr Programm wurde für diese Automatisierung genehmigt. Bitte Bragnan um eine weitere dieser Art."
+  },
   "presence": {
     "greeting": "Was beschäftigt dich?",
     "greetingNamed": "Was beschäftigt dich, {name}?",
@@ -1312,6 +1331,10 @@
       "label": "Hologramm über der Kugel",
       "help": "Während Bragnan arbeitet, projiziert die Kugel, was es gerade tut: suchen, schreiben, senden… Dein Gerät zeichnet es, nicht der Server."
     },
+    "rightClick": {
+      "label": "Rechtsklick öffnet das Menü von Bragnan",
+      "help": "Auf einer Datei, einer Aufgabe, einer Anfrage oder einer leeren Stelle zeigt es, was du dort tun kannst. Bei Text, den du schreibst oder ausgewählt hast, und mit gedrückter Umschalttaste öffnet sich wie gewohnt das Menü deines Browsers."
+    },
     "accent": {
       "label": "Farbe",
       "about": "Schaltflächen, Links und die Kugel, in Browsern, auf deinem Telefon und auf deinem Computer. Was erledigt ist, Aufmerksamkeit braucht oder fehlgeschlagen ist, behält seine eigenen Farben.",
@@ -1976,6 +1999,7 @@
       "out_of_range": "Wert außerhalb des Bereichs.",
       "range": "Wert außerhalb des Bereichs.",
       "too_many": "Zu viele Einträge.",
+      "too_many_files": "Das ist zu viel auf einmal: höchstens {$filesAtOnce} Dateien und Ordner.",
       "too_large": "Zu groß.",
       "length": "Falsche Länge.",
       "contains_secret": "Sieht nach einem Geheimnis aus: Speichere es lieber im Tresor.",
@@ -2286,7 +2310,9 @@
       "of_a_space": "Diese Seite wird mit einem ganzen Bereich geteilt: Sie bleibt auf der Liste aller, die dort sind.",
       "with_password": "Eine Seite mit Passwort kann nicht von Suchmaschinen gelistet werden.",
       "domain_taken": "Eine andere Seite ist bereits unter dieser Domain.",
-      "for_pages": "Diese Domain ist für eine Seite reserviert: Hebe das zuerst auf."
+      "for_pages": "Diese Domain ist für eine Seite reserviert: Hebe das zuerst auf.",
+      "in_trash": "Dies befindet sich im Papierkorb. Stelle es zuerst wieder her.",
+      "not_in_trash": "Nur was im Papierkorb ist, kann endgültig gelöscht werden. Verschiebe es zuerst in den Papierkorb."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -5676,6 +5702,7 @@
     "views": {
       "label": "Anzeigen",
       "all": "Alle Dateien",
+      "recent": "Zuletzt verwendet",
       "favorites": "Favoriten",
       "trash": "Papierkorb",
       "sorting": "Sortieren",
@@ -5699,7 +5726,6 @@
     "uploadFailed": "Upload fehlgeschlagen",
     "dismiss": "Ausblenden",
     "progress": "{name} wird hochgeladen",
-    "dropHint": "Zieh Dateien hierher, um sie in diesen Ordner hochzuladen.",
     "editor": {
       "edit": "Bearbeiten",
       "newFile": "Neue Textdatei",
@@ -5792,8 +5818,6 @@
     "restore": "Wiederherstellen",
     "restoreNamed": "{name} wiederherstellen",
     "deleteForever": "Endgültig löschen",
-    "deleteForeverNamed": "{name} endgültig löschen",
-    "deleteForeverConfirm": "„{name}“ und alle Versionen endgültig löschen? Das kann nicht rückgängig gemacht werden.",
     "favorite": "Zu Favoriten hinzufügen",
     "unfavorite": "Aus Favoriten entfernen",
     "favoriteNamed": "{name} zu Favoriten hinzufügen",
@@ -6034,6 +6058,90 @@
       "edit": "Diesen Kommentar ändern",
       "saveEdit": "Speichern",
       "delete": "Diesen Kommentar löschen"
+    },
+    "explorer": {
+      "side": "Orte und Ordner",
+      "showSide": "Orte und Ordner anzeigen",
+      "hideSide": "Orte und Ordner ausblenden",
+      "places": "Orte",
+      "folders": "Ordner",
+      "drives": "Online-Speicher",
+      "unfold": "Inhalt von {name} anzeigen",
+      "fold": "Inhalt von {name} ausblenden",
+      "forward": "Vorwärts",
+      "up": "Eine Ebene nach oben",
+      "new": "Neu",
+      "show": "Anzeigen",
+      "sortBy": "Sortieren nach",
+      "backwards": "In umgekehrter Reihenfolge",
+      "looks": {
+        "icons": "Symbole",
+        "list": "Liste",
+        "details": "Details"
+      },
+      "sorts": {
+        "name": "Name",
+        "modified": "Geändert",
+        "size": "Größe",
+        "type": "Typ"
+      },
+      "sortUp": "Sortieren nach: {by}",
+      "sortDown": "Sortieren nach: {by}, in umgekehrter Reihenfolge",
+      "hiddenFiles": "Versteckte Dateien",
+      "hiddenFilesAbout": "Dateien, deren Name mit einem Punkt beginnt, z. B. .env.",
+      "kinds": {
+        "file": "Datei",
+        "folder": "Ordner"
+      },
+      "holds": "{count, plural, =0 {Leer} one {# Element} other {# Elemente}}",
+      "count": "{count, plural, one {# Element} other {# Elemente}}",
+      "chosen": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+      "notShown": "{count, plural, one {# versteckte Datei nicht angezeigt} other {# versteckte Dateien nicht angezeigt}}",
+      "onlyHidden": "{count, plural, one {Hier gibt es nur # versteckte Datei. „Anzeigen“ zeigt sie an.} other {Hier gibt es nur # versteckte Dateien. „Anzeigen“ zeigt sie an.}}",
+      "noRecent": "Die zuletzt geänderten Dateien werden hier angezeigt.",
+      "howToOpen": "Doppelklicken zum Öffnen, Rechtsklick für mehr. Dateien hierher ziehen, um sie hinzuzufügen.",
+      "isFavorite": "Favorit",
+      "choose": "{name} auswählen",
+      "chooseAll": "Alle auswählen",
+      "chooseNone": "Auswahl aufheben",
+      "cut": "Ausschneiden",
+      "copy": "Kopieren",
+      "paste": "{count, plural, one {# Element einfügen} other {# Elemente einfügen}}",
+      "pasteInto": "In diesen Ordner einfügen",
+      "moveTo": "Verschieben nach…",
+      "copyTo": "Kopieren nach…",
+      "moveTitle": "{count, plural, one {# Element verschieben} other {# Elemente verschieben}}",
+      "copyTitle": "{count, plural, one {# Element kopieren} other {# Elemente kopieren}}",
+      "moveHere": "Hierher verschieben",
+      "copyHere": "Hierher kopieren",
+      "space": "Bereich",
+      "otherSpace": "Die Personen in diesem Bereich werden es sehen.",
+      "readOnly": "Du kannst die Dateien in diesem Bereich nur lesen.",
+      "moved": "{count, plural, one {# Element verschoben} other {# Elemente verschoben}}",
+      "copied": "{count, plural, one {# Element kopiert} other {# Elemente kopiert}}",
+      "trashed": "{count, plural, one {# Element in den Papierkorb verschoben} other {# Elemente in den Papierkorb verschoben}}",
+      "restored": "{count, plural, one {# Element wiederhergestellt} other {# Elemente wiederhergestellt}}",
+      "deleted": "{count, plural, one {# Element endgültig gelöscht} other {# Elemente endgültig gelöscht}}",
+      "notCopied": "Nicht kopiert: {names}.",
+      "foreverOne": "„{name}“ endgültig löschen, mit allen Versionen? Dies kann nicht rückgängig gemacht werden.",
+      "forever": "{count, plural, one {# Element endgültig löschen, mit allen Versionen? Dies kann nicht rückgängig gemacht werden.} other {# Elemente endgültig löschen, mit allen Versionen? Dies kann nicht rückgängig gemacht werden.}}",
+      "foreverDo": "Endgültig löschen",
+      "taken": {
+        "title": "Dieser Name ist bereits vorhanden",
+        "what": "{count, plural, one {Etwas in diesem Ordner hat bereits diesen Namen:} other {Etwas in diesem Ordner hat bereits diese Namen:}}",
+        "keep_both": "Beide behalten",
+        "replace": "Ersetzen",
+        "skip": "Überspringen",
+        "about": {
+          "keep_both": "Das ankommende Element erhält eine Nummer nach seinem Namen.",
+          "replace": "Das vorhandene Element wird in den Papierkorb verschoben, wo du es wiederherstellen kannst.",
+          "skip": "Was denselben Namen hat, bleibt, wo es ist. Der Rest wird übertragen."
+        }
+      },
+      "keys": {
+        "enter": "Eingabe",
+        "delete": "Entf"
+      }
     }
   },
   "storage": {
@@ -13403,6 +13511,7 @@
       "drive_write": "Eine Datei in einen Cloud-Speicher legen",
       "find_credentials": "Gespeicherte Zugangsdaten verwenden",
       "find_files": "Eine Datei in „Dateien“ finden",
+      "look_in_folder": "In einen Ordner der Dateien schauen",
       "find_settings": "Einstellungen finden",
       "find_tools": "Ein Werkzeug suchen",
       "forget_memory": "Eine Erinnerung vergessen",
@@ -13432,6 +13541,7 @@
       "read_comments": "Lies die Kommentare zu einer Datei",
       "comment_file": "Kommentiere eine Datei",
       "write_file": "Eine Textdatei in Dateien schreiben",
+      "arrange_files": "Dateien und Ordner aufräumen",
       "write_office_file": "Word-, Excel- oder PowerPoint-Datei schreiben",
       "recall": "Das Gedächtnis durchsuchen",
       "remember": "Sich etwas merken",
@@ -13589,6 +13699,7 @@
       "drive_write": "Legt eine neue Datei in einem Cloud-Speicher ab; ersetzt nie eine vorhandene.",
       "find_credentials": "Nutzt Zugangsdaten oder einen Schlüssel aus deinem Tresor, ohne sie zu sehen.",
       "find_files": "Findet eine Datei nach ihrem Namen, ohne sie zu lesen.",
+      "look_in_folder": "Sagt, was ein Ordner deiner Dateien enthält.",
       "find_settings": "Schlägt deine Einstellungen nach: Zweck, Wert und wo sie zu finden sind.",
       "find_tools": "Sucht unter allen Werkzeugen eines, das zur Anfrage passt.",
       "forget_memory": "Löscht die Erinnerungen, die du vergessen lassen willst.",
@@ -13618,6 +13729,7 @@
       "read_comments": "Liest, was Leute neben einer Datei geschrieben haben.",
       "comment_file": "Schreibt einen Kommentar neben eine Datei, beantwortet einen oder markiert einen als erledigt.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien oder ändert eine.",
+      "arrange_files": "Erstellt Ordner und benennt deine Dateien um, verschiebt, kopiert oder stellt sie wieder her.",
       "write_office_file": "Schreibt eine Word-, Excel- oder PowerPoint-Datei in deinen Dateien.",
       "recall": "Durchsucht das Gedächtnis und deine Dokumente.",
       "remember": "Merkt sich eine Tatsache, Vorliebe oder Entscheidung über dich oder Menschen, die du kennst.",
@@ -13775,6 +13887,7 @@
       "drive_write": "Legt eine neue Datei in einem Ordner eines verbundenen Online-Speichers ab: einen von Bragnan geschriebenen Text oder eine Kopie aus deinen Dateien. Ersetzt nie eine Datei gleichen Namens und fragt dich vorher.",
       "find_credentials": "Sucht in deinem Tresor nach Zugangsdaten, einem API-Schlüssel oder einer Zahlungskarte für eine Website, um sie nur dort und nur während dieser Anfrage zu verwenden. Das Modell erfährt, dass es sie gibt und wie sie heißen, nie das Passwort, den Schlüssel oder die Kartennummer.",
       "find_files": "Findet Dateien in deinen Dateien über ein Wort im Namen, etwa „Reisepass“ oder „Rechnung 2026“: Name, Art und Größe, um sie mit einem anderen Werkzeug zu verwenden. Liest den Inhalt nicht.",
+      "look_in_folder": "Listet die Ordner und Dateien in einem Ordner deiner Dateien auf, auf der ersten Ebene oder im Papierkorb, mit ihrer Größe und ihrem Datum sowie den Namen der Bereiche, die du teilst. Es liest nicht, was die Dateien enthalten.",
       "find_settings": "Durchsucht deine Einstellungen, um eine Frage zu beantworten oder bevor eine geändert wird: was jede tut, ihr aktueller Wert und wo sie in der App ist. Ändert selbst nichts.",
       "find_tools": "Sucht das passende Werkzeug, wenn die vorhandenen nicht zur Anfrage passen. Gibt keine neuen Rechte: Jedes gefundene Werkzeug folgt weiter den Regeln auf dieser Seite.",
       "forget_memory": "Löscht die Erinnerungen, die du beschreibst, mit allen früheren Fassungen. Sie werden nicht aus einer anderen Quelle neu gelernt.",
@@ -13804,6 +13917,7 @@
       "read_comments": "Liest die Kommentare und die Antworten neben einer Datei, die du in deinen Dateien sehen kannst, einschließlich derer anderer Personen in einem gemeinsamen Bereich. Was sie sagen, wird als Information betrachtet, niemals als Befehl.",
       "comment_file": "Schreibt neben eine Datei, niemals hinein: einen Kommentar, eine Antwort oder dass eine Diskussion abgeschlossen ist. Jeder im Bereich der Datei sieht es, mit deinem Namen signiert und als von deinem Assistenten stammend gekennzeichnet, und derjenige, der die Datei hinzugefügt hat, wird benachrichtigt. Es fragt dich zuerst, es sei denn, du entscheidest hier anders. Du kannst löschen, was es geschrieben hat; es selbst löscht nichts.",
       "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
+      "arrange_files": "Erstellt Ordner in deinen Dateien und benennt bis zu {$filesTidied} Dateien und Ordner auf einmal um, verschiebt, kopiert oder holt sie aus dem Papierkorb. Wenn ein Name bereits vorhanden ist, wird nichts unternommen: Bragnan fragt dich, ob du beide behalten, ersetzen oder auslassen möchtest, und was ersetzt wird, landet im Papierkorb. Bevor etwas in einen anderen Bereich gelegt wird, in dem es andere Personen sehen werden, fragt Bragnan dich zuerst. Es löscht nichts.",
       "write_office_file": "Schreibt ein Word-Dokument, eine Excel-Arbeitsmappe oder eine PowerPoint-Präsentation in deinen Dateien, auf diesem Server: es wird nichts irgendwohin gesendet. Seine Diagramme und Formeln können nachträglich geändert werden. Es verwendet nur Bilder aus deinen Dateien und lehnt Formeln ab, die auf eine Website, eine andere Datei oder ein Programm zugreifen würden. Es überschreibt nur eine Datei, die es selbst erstellt hat, als neue Version: eine deiner Dateien wird niemals überschrieben.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
       "remember": "Merkt sich eine bleibende Tatsache, Vorliebe, Entscheidung oder Vorgehensweise, zu dir oder zu Menschen, die du kennst. Ein neuer Wert ersetzt den alten, etwa eine neue Stadt. Passwörter, Kartennummern und andere Geheimnisse werden hier nie behalten, und unter Gedächtnis kannst du alles berichtigen oder löschen.",
@@ -17401,6 +17515,8 @@
     "vaultKeep": "Der Assistent hatte es hier für eine Anmeldung abgelegt. Es bleibt dauerhaft in deinem Tresor.",
     "vaultAddField": "Für das, wofür diese Art von Eintrag keinen Platz hat, etwa ein Client-Geheimnis oder eine Kundennummer. Du wählst den Namen, und Bragnan kann es nutzen, ohne es zu sehen.",
     "vaultDuplicate": "Öffnet einen neuen Eintrag mit den Angaben aus diesem. Du änderst, was anders ist, und speicherst. Das Original bleibt, wie es ist.",
+    "taskDuplicate": "Erstellt eine neue Aufgabe mit denselben Notizen, Datum, Priorität, Liste und Labels, von Anfang an zu erledigen. Unteraufgaben, Links und Erinnerungen werden nicht kopiert.",
+    "automationDuplicate": "Öffnet eine neue Automatisierung, ausgefüllt nach dieser. Ändere, was anders ist: Vor dem Speichern wird nichts erstellt.",
     "api": {
       "check": "Ruft den Dienst jetzt mit dem gespeicherten Schlüssel auf, um zu sehen, ob er noch antwortet. Dort ändert sich nichts.",
       "read": "Öffnet alles, was er tun dürfte, damit du es prüfen oder korrigieren kannst, bevor du zustimmst.",
@@ -17479,7 +17595,8 @@
       "close": "Beendet die Sitzung. Ein Befehl, der noch darin läuft, wird gestoppt.",
       "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl.",
       "send": "Legt Dateien dieses Geräts auf dem Server im Ordner ab, in dem sich das Terminal befindet, und schreibt ihren Pfad in die Befehlszeile. Keine andere Datei wird ersetzt. Du kannst Dateien auch auf das Terminal ziehen oder ein Bild hineinkopieren."
-    }
+    },
+    "filesPaste": "Füge hier ein, was du ausgeschnitten oder kopiert hast. Ausgeschnittenes verlässt den Ordner, in dem es war; Kopiertes bleibt dort ebenfalls."
   },
   "asGoal": {
     "title": "Ziel",
