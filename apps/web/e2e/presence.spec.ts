@@ -9527,8 +9527,10 @@ test("sign-in security: the check against robots is turned on, passed by itself,
   await page.reload();
   await expect(dialog.getByText(/\d+ wrong passwords? in the last 24 hours/)).toBeVisible();
   await check.getByRole("button", { name: "Back to default: Check against robots" }).click();
-  if (await form.getByLabel("Your password").isVisible())
-    await form.getByLabel("Your password").fill(password);
+  // The window comes with its field: a look before that would find neither.
+  await expect(form.getByRole("button", { name: "Back to default" })).toBeVisible();
+  const again = form.getByLabel("Your password");
+  if (await again.isVisible()) await again.fill(password);
   await form.getByRole("button", { name: "Back to default" }).click();
   await expect(check).toContainText("None");
   await page.goto("/");
