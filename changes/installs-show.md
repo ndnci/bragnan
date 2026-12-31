@@ -4,4 +4,4 @@
   what was received so far, on this server and on your other machines.
   ([Science kits](https://docs.bragnan.com/operations/kits))
 
-  PICTURE
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f1b1d425-658e-498b-8c2d-f823f06967b7"><img src="https://github.com/user-attachments/assets/01c7b4c8-87ac-48da-b257-7c7ab062ae27" alt="The installation of a science kit, with what it writes as it happens" width="720"></picture>
