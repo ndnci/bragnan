@@ -189,6 +189,7 @@
     "budget": "O orçamento dela para o mês está gasto: ela recomeça no próximo mês, ou assim que lhe der mais.",
     "paused": "Ela falhou demasiadas vezes seguidas, então está em espera. Repare-a ou retome-a em Automações.",
     "stopped": "Ela parou num limite. Abra o pedido para pedir o resto, ou deixe esta automação ultrapassar os limites nas definições dela.",
+    "kept": "Limite diário de ativações atingido ({n}). O que acabou de encontrar fica guardado: Bragnan trabalha nisso amanhã. Para o ter agora, prima “Iniciar agora” no histórico ou aumente o limite.",
     "reasons": {
       "budget": "orçamento mensal atingido",
       "feature_off": "o resumo matinal está desativado nesta instância",

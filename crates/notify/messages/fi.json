@@ -189,6 +189,7 @@
     "budget": "Sen kuukausibudjetti on käytetty: se uusiutuu ensi kuussa tai heti, kun annat sille lisää.",
     "paused": "Se epäonnistui liian monta kertaa peräkkäin, joten se on pidossa. Korjaa se tai jatka sitä kohdassa Automaatiot.",
     "stopped": "Se pysähtyi rajaan. Avaa pyyntö ja pyydä loput, tai anna tämän automaation ylittää asetustensa rajat.",
+    "kept": "Päivittäinen herätysraja saavutettu ({n}). Se, mitä se juuri löysi, on tallessa: Bragnan työstää sitä huomenna. Jos haluat sen nyt, paina ”Aloita nyt” sen historiassa tai nosta rajaa.",
     "reasons": {
       "budget": "kuukausibudjetti saavutettu",
       "feature_off": "aamukatsaus on poistettu käytöstä tässä instanssissa",

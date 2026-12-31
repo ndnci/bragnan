@@ -416,5 +416,6 @@
   "marked_email_s_of_as_read": "{n} e-mail(s) de {address} marqué(s) comme lu(s).",
   "marked_email_s_of_as_unread": "{n} e-mail(s) de {address} marqué(s) comme non lu(s).",
   "sorted_emails_of": "E-mails de {address} triés.",
-  "no_email_was_moved": "Aucun e-mail déplacé."
+  "no_email_was_moved": "Aucun e-mail déplacé.",
+  "put_the_rest_of_this_work_off_to": "La suite de ce travail est remise à plus tard : {when}."
 }

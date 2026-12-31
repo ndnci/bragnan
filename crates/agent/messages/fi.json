@@ -416,5 +416,6 @@
   "marked_email_s_of_as_read": "Merkitty {n} sähköposti(a) tilistä {address} luetuksi.",
   "marked_email_s_of_as_unread": "Merkitty {n} sähköposti(a) tilistä {address} lukemattomaksi.",
   "sorted_emails_of": "Lajiteltu tilin {address} sähköpostit.",
-  "no_email_was_moved": "Yhtään sähköpostia ei siirretty."
+  "no_email_was_moved": "Yhtään sähköpostia ei siirretty.",
+  "put_the_rest_of_this_work_off_to": "Loput tästä työstä lykättiin: {when}."
 }

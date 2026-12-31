@@ -416,5 +416,6 @@
   "marked_email_s_of_as_read": "{address}의 이메일 {n}개를 읽음으로 표시했습니다.",
   "marked_email_s_of_as_unread": "{address}의 이메일 {n}개를 읽지 않음으로 표시했습니다.",
   "sorted_emails_of": "{address}의 이메일을 정리했습니다.",
-  "no_email_was_moved": "이동된 이메일이 없습니다."
+  "no_email_was_moved": "이동된 이메일이 없습니다.",
+  "put_the_rest_of_this_work_off_to": "이 작업의 나머지를 {when}(으)로 미뤘습니다."
 }

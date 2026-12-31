@@ -189,6 +189,7 @@
     "budget": "Il suo budget mensile è esaurito: riparte il mese prossimo, oppure non appena gliene dai di più.",
     "paused": "Non è riuscita troppe volte di seguito, quindi è in pausa. Riparala o riprendila in Automazioni.",
     "stopped": "Si è fermata a un limite. Apri la richiesta per chiedere il resto, oppure consenti a questa automazione di superare i limiti nelle sue impostazioni.",
+    "kept": "Limite giornaliero di risvegli raggiunto ({n}). Ciò che ha appena trovato viene conservato: Bragnan ci lavorerà domani. Per averlo subito, premi «Avvia ora» nella sua cronologia oppure aumenta il limite.",
     "reasons": {
       "budget": "budget mensile raggiunto",
       "feature_off": "il riepilogo mattutino è disattivato su questa istanza",

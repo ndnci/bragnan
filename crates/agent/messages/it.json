@@ -416,5 +416,6 @@
   "marked_email_s_of_as_read": "Segnate {n} email di {address} come lette.",
   "marked_email_s_of_as_unread": "Segnate {n} email di {address} come non lette.",
   "sorted_emails_of": "Email di {address} ordinate.",
-  "no_email_was_moved": "Nessuna email spostata."
+  "no_email_was_moved": "Nessuna email spostata.",
+  "put_the_rest_of_this_work_off_to": "Il resto di questo lavoro è rimandato a: {when}."
 }

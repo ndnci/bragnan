@@ -9174,6 +9174,55 @@
         }
       }
     },
+    "/api/v1/automations/runs/{run_id}/now": {
+      "post": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "Starts now what waits for its time: the end of a work that was put off, or what a program found after its last wake\nof the day (ADR-0282).",
+        "operationId": "startAutomationRunNow",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomationRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/runs/{run_id}/retry": {
       "post": {
         "tags": [
@@ -47437,6 +47486,13 @@
               "string",
               "null"
             ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the assistant put off (ADR-0282): what is left to do then, in its words."
           },
           "notification_id": {
             "type": [

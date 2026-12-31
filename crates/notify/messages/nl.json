@@ -189,6 +189,7 @@
     "budget": "Het budget voor de maand is op: het begint volgende maand opnieuw, of zodra je het meer geeft.",
     "paused": "Het is te vaak achter elkaar mislukt, dus het is gepauzeerd. Repareer het of hervat het in Automatiseringen.",
     "stopped": "Het is gestopt bij een limiet. Open het verzoek om de rest aan te vragen, of laat deze automatisering de limieten in de instellingen overschrijden.",
+    "kept": "Dagelijkse limiet van wekkingen bereikt ({n}). Wat ze zojuist heeft gevonden, wordt bewaard: Bragnan werkt er morgen aan. Om het nu te hebben, druk je op ‘Nu starten’ in de geschiedenis of verhoog je de limiet.",
     "reasons": {
       "budget": "maandelijks budget bereikt",
       "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",

@@ -416,5 +416,6 @@
   "marked_email_s_of_as_read": "{address}の{n}件のメールを既読にしました。",
   "marked_email_s_of_as_unread": "{address}の{n}件のメールを未読にしました。",
   "sorted_emails_of": "{address}のメールを仕分けしました。",
-  "no_email_was_moved": "メールは移動されませんでした。"
+  "no_email_was_moved": "メールは移動されませんでした。",
+  "put_the_rest_of_this_work_off_to": "この作業の残りを{when}に延期しました。"
 }

@@ -189,6 +189,7 @@
     "budget": "Su presupuesto del mes está agotado: se reinicia el próximo mes, o cuando le des más.",
     "paused": "Falló demasiadas veces seguidas, así que está en pausa. Repárala o reanúdala en Automatizaciones.",
     "stopped": "Se detuvo en un límite. Abre la solicitud para pedir el resto, o deja que esta automatización supere los límites en su configuración.",
+    "kept": "Límite diario de despertares alcanzado ({n}). Lo que acaba de encontrar se conserva: Bragnan trabajará en ello mañana. Para tenerlo ahora, pulsa «Iniciar ahora» en su historial o sube el límite.",
     "reasons": {
       "budget": "presupuesto mensual alcanzado",
       "feature_off": "el resumen matutino está desactivado en esta instancia",

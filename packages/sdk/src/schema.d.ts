@@ -2982,6 +2982,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/runs/{run_id}/now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Starts now what waits for its time: the end of a work that was put off, or what a program found after its last wake
+         *     of the day (ADR-0282).
+         */
+        post: operations["startAutomationRunNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/runs/{run_id}/retry": {
         parameters: {
             query?: never;
@@ -14348,6 +14368,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             log?: string | null;
+            /** @description What the assistant put off (ADR-0282): what is left to do then, in its words. */
+            note?: string | null;
             /** Format: uuid */
             notification_id?: string | null;
             /** Format: uuid */
@@ -33629,6 +33651,43 @@ export interface operations {
         requestBody?: never;
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutomationRun"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    startAutomationRunNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };

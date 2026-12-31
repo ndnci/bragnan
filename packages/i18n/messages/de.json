@@ -5308,6 +5308,10 @@
       "cost": "Kosten",
       "retry": "Erneut",
       "cancel": "Abbrechen",
+      "startNow": "Jetzt starten",
+      "putOff": "Wartet auf seine Zeit",
+      "putOffInfo": "Bragnan nimmt diese Arbeit zu dieser Zeit wieder auf, mit denselben Berechtigungen. Du kannst sie jetzt starten oder abbrechen.",
+      "putOffFound": "Was sie gefunden hat, bleibt bis dahin erhalten.",
       "causes": {
         "schedule": "Zeitplan",
         "catch_up": "Nachholen",
@@ -5315,7 +5319,8 @@
         "event": "Ereignis",
         "webhook": "Webhook",
         "manual": "Du",
-        "retry": "Wiederholung"
+        "retry": "Wiederholung",
+        "later": "Früherer Lauf"
       },
       "statuses": {
         "queued": "Wartend",
@@ -5342,6 +5347,8 @@
         "result_invalid": "sein Ergebnis war nicht lesbar",
         "state_too_large": "es hat zu viele Daten behalten (höchstens {$scriptStateKb} KB)",
         "wake_limit": "Tageslimit an Weckrufen erreicht",
+        "agent_busy": "Bragnan war bereits beschäftigt",
+        "kept_too_long": "es hat zu lange gewartet",
         "wake_not_allowed": "dieses Programm darf Bragnan nicht wecken",
         "internet_off": "die Sandbox hat keinen Internetzugang",
         "no_sandbox": "keine Code-Sandbox auf dieser Instanz",
@@ -13311,6 +13318,7 @@
       "create_automation": "Eine Automation anlegen",
       "read_automation": "Eine Automatisierung lesen",
       "change_automation": "Eine Automatisierung ändern",
+      "finish_later": "Später erledigen",
       "set_morning_brief": "Morgenbriefing einrichten",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
@@ -13495,6 +13503,7 @@
       "create_automation": "Richtet Arbeit nach Zeitplan oder bei einem Ereignis ein, nach deiner Zustimmung.",
       "read_automation": "Liest eine deiner Automatisierungen mit ihren letzten Durchläufen, um herauszufinden, warum sie fehlschlägt oder wie sie verbessert werden kann.",
       "change_automation": "Ändert eine deiner Automatisierungen, nachdem du sie genehmigt hast.",
+      "finish_later": "Verschiebt den Rest der Arbeit einer Automatisierung auf einen besseren Zeitpunkt.",
       "set_morning_brief": "Richtet dein Morgenbriefing ein, ändert es oder pausiert es, nachdem du es freigegeben hast.",
       "create_automation_script": "Schreibt ein kleines Programm für eine Automatisierung; du gibst es vorher frei.",
       "create_credential": "Erstellt ein starkes Passwort für ein neues Konto und legt es in deinen Tresor.",
@@ -13679,6 +13688,7 @@
       "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach einem Zeitplan, einmalig zu einem Datum, wenn eine Aufgabe erstellt, abgeschlossen oder zugewiesen wird, wenn du bestimmte Wörter an Bragnan schreibst oder wenn etwas in einem von dir verbundenen Dienst passiert. Es kann dann Bragnan etwas fragen, eine Aufgabe hinzufügen oder dich benachrichtigen. Du genehmigst jede Automatisierung, bevor sie startet.",
       "read_automation": "Liest eine deiner Automatisierungen: ihre Einstellungen, ihr Programm, wie ihre letzten Durchläufe endeten, was sie geantwortet oder ausgegeben haben, und die Änderung, die auf deine Antwort wartet. Es ändert nichts.",
       "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Worte einer Automatisierung, ob du nur von dem hörst, was neu ist, ob sie über die Grenzen einer Anfrage hinausgeht, pausiert wird oder wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt nie ein Programm frei und akzeptiert nie für dich eine Änderung, die Bragnan vorschlägt.",
+      "finish_later": "Eine Automatisierung, die auf einen besseren Zeitpunkt warten muss, etwa den Morgen, nimmt ihre Arbeit dann wieder auf, innerhalb von {$putOffDays} Tagen. Sie behält dieselben Berechtigungen und dasselbe Budget und erstellt nie eine weitere Automatisierung. Dieselbe Arbeit kann {$putOffTimes} Mal hintereinander aufgeschoben werden. Was wartet, steht im Verlauf der Automatisierung, wo du es jetzt starten oder abbrechen kannst.",
       "set_morning_brief": "Legt die Zeit und die Tage deiner Morgenübersicht fest, worauf sie schaut (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan), was du mehr möchtest und ob sie über die Grenzen einer Anfrage hinausgeht oder pausiert wird. Es gibt eine für jede Person. Du gibst jede Änderung frei, bevor sie gilt, und jede Übersicht ist eine Anfrage an dein Modell. Sie entfernt nie deine Übersicht oder ihren Verlauf: Das machst du auf ihrem Bildschirm.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Du liest das Programm und gibst es frei, bevor es jemals läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
@@ -17304,6 +17314,7 @@
     "tryBrowser": "Öffnet eine leere Seite in diesem Browser, um zu sehen, ob er startet und was die Websites von ihm sehen.",
     "openStopped": "Lies alles, was es gefunden hat, bevor es stoppte, und schreibe dort, um den Rest anzufordern.",
     "goPast": "Ab seinem nächsten Lauf geht es an einer Grenze von selbst weiter, statt dort zu stoppen. Es kann mehr kosten. Die Budgets stoppen es weiterhin.",
+    "startPutOff": "Startet diese Arbeit innerhalb einer Minute, ohne auf ihre Zeit zu warten.",
     "putInBrief": "Ab dem nächsten Briefing teilt es mit, was sie finden. An den Tagen, an denen das Briefing nicht kommt, kommen sie allein.",
     "keepApart": "Nichts ändert sich, und Bragnan schlägt es für diese nicht erneut vor.",
     "pages": {

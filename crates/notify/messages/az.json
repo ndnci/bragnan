@@ -189,6 +189,7 @@
     "budget": "Onun aylıq büdcəsi xərclənib: növbəti ayda yenidən başlayacaq və ya ona daha çox verdikdə.",
     "paused": "Ardıcıl olaraq çox dəfə uğursuz oldu, buna görə dayandırılıb. Avtomatlaşdırmalar bölməsində onu bərpa edin və ya davam etdirin.",
     "stopped": "Bir limitdə dayandı. Qalanını istəmək üçün sorğunu açın və ya bu avtomatlaşdırmanın parametrlərindəki limitləri aşmasına icazə verin.",
+    "kept": "Gündəlik oyanma limitinə çatıldı ({n}). İndicə tapdığı saxlanılır: Bragnan sabah onun üzərində işləyəcək. İndi əldə etmək üçün tarixçəsində “İndi başlat” düyməsini basın və ya limiti artırın.",
     "reasons": {
       "budget": "aylıq büdcəyə çatıldı",
       "feature_off": "bu instansiyada səhər brifinqi söndürülüb",

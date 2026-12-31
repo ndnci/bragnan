@@ -41,6 +41,7 @@
       "create_automation": "Create an automation",
       "read_automation": "Read an automation",
       "change_automation": "Change an automation",
+      "finish_later": "Finish later",
       "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
@@ -3075,6 +3076,7 @@
       "create_automation": "Créer une automatisation",
       "read_automation": "Lire une automatisation",
       "change_automation": "Modifier une automatisation",
+      "finish_later": "Terminer plus tard",
       "set_morning_brief": "Configurer le résumé matinal",
       "create_automation_script": "Écrire un programme d’automatisation",
       "create_credential": "Enregistrer un nouvel identifiant",
@@ -3635,9 +3637,9 @@
           "feature_request": "Fonctionnalité demandée",
           "feature_settled": "Votre demande de fonctionnalité",
           "domain_failing": "Problème avec un domaine",
+          "domain_former": "Ancienne adresse encore utilisée",
           "setting_request": "Réglage demandé",
-          "setting_settled": "Votre demande de réglage",
-          "domain_former": "Ancienne adresse encore utilisée"
+          "setting_settled": "Votre demande de réglage"
         },
         "apps": {
           "request": "App ou skill demandé",
@@ -6109,6 +6111,7 @@
       "create_automation": "Crear una automatización",
       "read_automation": "Leer una automatización",
       "change_automation": "Cambiar una automatización",
+      "finish_later": "Terminar más tarde",
       "set_morning_brief": "Configurar el resumen matutino",
       "create_automation_script": "Escribir un programa de automatización",
       "create_credential": "Guardar un nuevo acceso",
@@ -6669,9 +6672,9 @@
           "feature_request": "Función solicitada",
           "feature_settled": "Tu solicitud de una función",
           "domain_failing": "Problema con un dominio",
+          "domain_former": "Dirección antigua que aún se usa",
           "setting_request": "Configuración solicitada",
-          "setting_settled": "Tu solicitud de configuración",
-          "domain_former": "Dirección antigua que aún se usa"
+          "setting_settled": "Tu solicitud de configuración"
         },
         "apps": {
           "request": "App o skill solicitada",
@@ -9143,6 +9146,7 @@
       "create_automation": "Creare un’automazione",
       "read_automation": "Leggi un'automazione",
       "change_automation": "Modifica un'automazione",
+      "finish_later": "Termina più tardi",
       "set_morning_brief": "Imposta il riepilogo mattutino",
       "create_automation_script": "Scrivere un programma di automazione",
       "create_credential": "Salvare un nuovo accesso",
@@ -9703,9 +9707,9 @@
           "feature_request": "Funzionalità richiesta",
           "feature_settled": "La tua richiesta di funzionalità",
           "domain_failing": "Problema con un dominio",
+          "domain_former": "Vecchio indirizzo ancora in uso",
           "setting_request": "Richiesta di impostazione",
-          "setting_settled": "La tua richiesta per un'impostazione",
-          "domain_former": "Vecchio indirizzo ancora in uso"
+          "setting_settled": "La tua richiesta per un'impostazione"
         },
         "apps": {
           "request": "App o skill richiesta",
@@ -12177,6 +12181,7 @@
       "create_automation": "Eine Automation anlegen",
       "read_automation": "Eine Automatisierung lesen",
       "change_automation": "Eine Automatisierung ändern",
+      "finish_later": "Später erledigen",
       "set_morning_brief": "Morgenbriefing einrichten",
       "create_automation_script": "Ein Automationsprogramm schreiben",
       "create_credential": "Neue Zugangsdaten speichern",
@@ -12737,9 +12742,9 @@
           "feature_request": "Gewünschte Funktion",
           "feature_settled": "Deine Anfrage für eine Funktion",
           "domain_failing": "Problem mit einer Domain",
+          "domain_former": "Alte Adresse wird noch verwendet",
           "setting_request": "Einstellung angefragt",
-          "setting_settled": "Deine Anfrage für eine Einstellung",
-          "domain_former": "Alte Adresse wird noch verwendet"
+          "setting_settled": "Deine Anfrage für eine Einstellung"
         },
         "apps": {
           "request": "Gewünschte App oder Skill",
@@ -15211,6 +15216,7 @@
       "create_automation": "Maak een automatisering",
       "read_automation": "Een automatisering lezen",
       "change_automation": "Een automatisering wijzigen",
+      "finish_later": "Later afmaken",
       "set_morning_brief": "Ochtendbriefing instellen",
       "create_automation_script": "Schrijf een automatiseringsprogramma",
       "create_credential": "Bewaar een nieuwe login",
@@ -15771,9 +15777,9 @@
           "feature_request": "Gevraagde functie",
           "feature_settled": "Jouw functieaanvraag",
           "domain_failing": "Probleem met een domein",
+          "domain_former": "Oud adres nog in gebruik",
           "setting_request": "Instelling gevraagd",
-          "setting_settled": "Jouw verzoek voor een instelling",
-          "domain_former": "Oud adres nog in gebruik"
+          "setting_settled": "Jouw verzoek voor een instelling"
         },
         "apps": {
           "request": "Gevraagde app of vaardigheid",
@@ -18245,6 +18251,7 @@
       "create_automation": "Criar uma automação",
       "read_automation": "Ler uma automação",
       "change_automation": "Alterar uma automação",
+      "finish_later": "Terminar mais tarde",
       "set_morning_brief": "Definir o resumo matinal",
       "create_automation_script": "Escrever um programa de automação",
       "create_credential": "Guardar um novo início de sessão",
@@ -18805,9 +18812,9 @@
           "feature_request": "Funcionalidade pedida",
           "feature_settled": "O seu pedido de funcionalidade",
           "domain_failing": "Problema com um domínio",
+          "domain_former": "Endereço antigo ainda usado",
           "setting_request": "Configuração solicitada",
-          "setting_settled": "O seu pedido de configuração",
-          "domain_former": "Endereço antigo ainda usado"
+          "setting_settled": "O seu pedido de configuração"
         },
         "apps": {
           "request": "Aplicação ou competência pedida",
@@ -21279,6 +21286,7 @@
       "create_automation": "Skapa en automatisering",
       "read_automation": "Läs en automatisering",
       "change_automation": "Ändra en automatisering",
+      "finish_later": "Avsluta senare",
       "set_morning_brief": "Ställ in morgonbriefingen",
       "create_automation_script": "Skriv ett automatiseringsprogram",
       "create_credential": "Spara en ny inloggning",
@@ -21839,9 +21847,9 @@
           "feature_request": "Funktion efterfrågad",
           "feature_settled": "Din förfrågan om en funktion",
           "domain_failing": "Problem med en domän",
+          "domain_former": "Gammal adress används fortfarande",
           "setting_request": "Inställning efterfrågad",
-          "setting_settled": "Din förfrågan om en inställning",
-          "domain_former": "Gammal adress används fortfarande"
+          "setting_settled": "Din förfrågan om en inställning"
         },
         "apps": {
           "request": "App eller färdighet efterfrågad",
@@ -24313,6 +24321,7 @@
       "create_automation": "Opret en automatisering",
       "read_automation": "Læs en automation",
       "change_automation": "Ændr en automation",
+      "finish_later": "Færdiggør senere",
       "set_morning_brief": "Indstil morgenbriefing",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Gem et nyt login",
@@ -24873,9 +24882,9 @@
           "feature_request": "Funktion forespurgt",
           "feature_settled": "Din forespørgsel om en funktion",
           "domain_failing": "Problem med et domæne",
+          "domain_former": "Gammel adresse bruges stadig",
           "setting_request": "Indstilling anmodet om",
-          "setting_settled": "Din anmodning om en indstilling",
-          "domain_former": "Gammel adresse bruges stadig"
+          "setting_settled": "Din anmodning om en indstilling"
         },
         "apps": {
           "request": "App eller færdighed forespurgt",
@@ -27347,6 +27356,7 @@
       "create_automation": "Opprett en automatisering",
       "read_automation": "Les en automatisering",
       "change_automation": "Endre en automatisering",
+      "finish_later": "Fullfør senere",
       "set_morning_brief": "Sett morgenbriefingen",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Lagre en ny pålogging",
@@ -27907,9 +27917,9 @@
           "feature_request": "Funksjon etterspurt",
           "feature_settled": "Din forespørsel om en funksjon",
           "domain_failing": "Problem med et domene",
+          "domain_former": "Gammel adresse brukes fortsatt",
           "setting_request": "Innstilling forespurt",
-          "setting_settled": "Din forespørsel om en innstilling",
-          "domain_former": "Gammel adresse brukes fortsatt"
+          "setting_settled": "Din forespørsel om en innstilling"
         },
         "apps": {
           "request": "App eller ferdighet etterspurt",
@@ -30381,6 +30391,7 @@
       "create_automation": "Luo automaatio",
       "read_automation": "Lue automaatio",
       "change_automation": "Muuta automaatiota",
+      "finish_later": "Viimeistele myöhemmin",
       "set_morning_brief": "Aseta aamukatsaus",
       "create_automation_script": "Kirjoita automaatio-ohjelma",
       "create_credential": "Tallenna uusi kirjautuminen",
@@ -30941,9 +30952,9 @@
           "feature_request": "Ominaisuutta pyydetty",
           "feature_settled": "Pyyntösi ominaisuudesta",
           "domain_failing": "Ongelma verkkotunnuksen kanssa",
+          "domain_former": "Vanha osoite yhä käytössä",
           "setting_request": "Asetuksen pyyntö",
-          "setting_settled": "Pyyntösi asetuksesta",
-          "domain_former": "Vanha osoite yhä käytössä"
+          "setting_settled": "Pyyntösi asetuksesta"
         },
         "apps": {
           "request": "Sovellusta tai taitoa pyydetty",
@@ -33415,6 +33426,7 @@
       "create_automation": "创建自动化",
       "read_automation": "读取自动化",
       "change_automation": "更改自动化",
+      "finish_later": "稍后完成",
       "set_morning_brief": "设置晨间简报",
       "create_automation_script": "编写自动化程序",
       "create_credential": "保存新登录",
@@ -33975,9 +33987,9 @@
           "feature_request": "功能请求",
           "feature_settled": "您的功能请求",
           "domain_failing": "域名问题",
+          "domain_former": "仍在使用的旧地址",
           "setting_request": "请求的设置",
-          "setting_settled": "您对设置的请求",
-          "domain_former": "仍在使用的旧地址"
+          "setting_settled": "您对设置的请求"
         },
         "apps": {
           "request": "请求的应用或技能",
@@ -36449,6 +36461,7 @@
       "create_automation": "自動化を作成する",
       "read_automation": "自動化を読む",
       "change_automation": "自動化を変更する",
+      "finish_later": "後で完了",
       "set_morning_brief": "朝のブリーフを設定します",
       "create_automation_script": "自動化プログラムを書く",
       "create_credential": "新しいログインを保存する",
@@ -37009,9 +37022,9 @@
           "feature_request": "リクエストされた機能",
           "feature_settled": "あなたの機能リクエスト",
           "domain_failing": "ドメインの問題",
+          "domain_former": "まだ使われている古いアドレス",
           "setting_request": "設定の要求",
-          "setting_settled": "設定の解決",
-          "domain_former": "まだ使われている古いアドレス"
+          "setting_settled": "設定の解決"
         },
         "apps": {
           "request": "リクエストされたアプリまたはスキル",
@@ -39483,6 +39496,7 @@
       "create_automation": "자동화 만들기",
       "read_automation": "자동화 읽기",
       "change_automation": "자동화 변경",
+      "finish_later": "나중에 마치기",
       "set_morning_brief": "아침 브리핑 설정",
       "create_automation_script": "자동화 프로그램 작성",
       "create_credential": "새 로그인 저장",
@@ -40043,9 +40057,9 @@
           "feature_request": "요청된 기능",
           "feature_settled": "기능 요청",
           "domain_failing": "도메인 문제",
+          "domain_former": "아직 사용 중인 이전 주소",
           "setting_request": "설정 요청",
-          "setting_settled": "설정 요청 처리됨",
-          "domain_former": "아직 사용 중인 이전 주소"
+          "setting_settled": "설정 요청 처리됨"
         },
         "apps": {
           "request": "요청된 앱 또는 스킬",
@@ -42517,6 +42531,7 @@
       "create_automation": "إنشاء أتمتة",
       "read_automation": "قراءة أتمتة",
       "change_automation": "تغيير أتمتة",
+      "finish_later": "أكمل لاحقًا",
       "set_morning_brief": "ضبط موجز الصباح",
       "create_automation_script": "كتابة برنامج أتمتة",
       "create_credential": "حفظ تسجيل دخول جديد",
@@ -43077,9 +43092,9 @@
           "feature_request": "ميزة مطلوبة",
           "feature_settled": "طلبك لميزة",
           "domain_failing": "مشكلة في نطاق",
+          "domain_former": "العنوان القديم لا يزال مستخدمًا",
           "setting_request": "طلب إعداد",
-          "setting_settled": "طلبك لإعداد",
-          "domain_former": "العنوان القديم لا يزال مستخدمًا"
+          "setting_settled": "طلبك لإعداد"
         },
         "apps": {
           "request": "تطبيق أو مهارة مطلوبة",
@@ -45551,6 +45566,7 @@
       "create_automation": "ऑटोमेशन बनाएं",
       "read_automation": "एक ऑटोमेशन पढ़ें",
       "change_automation": "एक ऑटोमेशन बदलें",
+      "finish_later": "बाद में पूरा करें",
       "set_morning_brief": "सुबह का सारांश सेट करें",
       "create_automation_script": "ऑटोमेशन प्रोग्राम लिखें",
       "create_credential": "नया लॉगिन सहेजें",
@@ -46111,9 +46127,9 @@
           "feature_request": "सुविधा का अनुरोध किया गया",
           "feature_settled": "सुविधा के लिए आपका अनुरोध",
           "domain_failing": "डोमेन में समस्या",
+          "domain_former": "पुराना पता अभी भी उपयोग हो रहा है",
           "setting_request": "सेटिंग का अनुरोध किया गया",
-          "setting_settled": "सेटिंग के लिए आपका अनुरोध",
-          "domain_former": "पुराना पता अभी भी उपयोग हो रहा है"
+          "setting_settled": "सेटिंग के लिए आपका अनुरोध"
         },
         "apps": {
           "request": "ऐप या कौशल का अनुरोध किया गया",
@@ -48585,6 +48601,7 @@
       "create_automation": "Avtomatlaşdırma yarat",
       "read_automation": "Avtomatlaşdırmanı oxu",
       "change_automation": "Avtomatlaşdırmanı dəyiş",
+      "finish_later": "Sonra bitir",
       "set_morning_brief": "Səhər brifinqini qurun",
       "create_automation_script": "Avtomatlaşdırma proqramı yaz",
       "create_credential": "Yeni girişi yadda saxla",
@@ -49145,9 +49162,9 @@
           "feature_request": "İstənilən xüsusiyyət",
           "feature_settled": "Xüsusiyyət üçün sorğunuz",
           "domain_failing": "Domenlə bağlı problem",
+          "domain_former": "Köhnə ünvan hələ də istifadə olunur",
           "setting_request": "Parametr sorğusu",
-          "setting_settled": "Parametr üçün sorğunuz",
-          "domain_former": "Köhnə ünvan hələ də istifadə olunur"
+          "setting_settled": "Parametr üçün sorğunuz"
         },
         "apps": {
           "request": "İstənilən tətbiq və ya bacarıq",
@@ -51619,6 +51636,7 @@
       "create_automation": "Ստեղծել ավտոմատացում",
       "read_automation": "Կարդալ ավտոմատացում",
       "change_automation": "Փոխել ավտոմատացում",
+      "finish_later": "Ավարտել ավելի ուշ",
       "set_morning_brief": "Սահմանել առավոտյան ամփոփումը",
       "create_automation_script": "Գրել ավտոմատացման ծրագիր",
       "create_credential": "Պահպանել նոր մուտք",
@@ -52179,9 +52197,9 @@
           "feature_request": "Պահանջված հատկություն",
           "feature_settled": "Ձեր հարցումը հատկության համար",
           "domain_failing": "Դոմենի հետ կապված խնդիր",
+          "domain_former": "Հին հասցեն դեռ օգտագործվում է",
           "setting_request": "Կարգավորում է պահանջվել",
-          "setting_settled": "Ձեր հարցումը կարգավորման համար",
-          "domain_former": "Հին հասցեն դեռ օգտագործվում է"
+          "setting_settled": "Ձեր հարցումը կարգավորման համար"
         },
         "apps": {
           "request": "Պահանջված հավելված կամ հմտություն",
@@ -54653,6 +54671,7 @@
       "create_automation": "ავტომატიზაციის შექმნა",
       "read_automation": "ავტომატიზაციის წაკითხვა",
       "change_automation": "ავტომატიზაციის შეცვლა",
+      "finish_later": "მოგვიანებით დასრულება",
       "set_morning_brief": "დილის მოკლე ინფორმაციის დაყენება",
       "create_automation_script": "ავტომატიზაციის პროგრამის დაწერა",
       "create_credential": "ახალი შესვლის შენახვა",
@@ -55213,9 +55232,9 @@
           "feature_request": "მოთხოვნილი ფუნქცია",
           "feature_settled": "თქვენი მოთხოვნა ფუნქციაზე",
           "domain_failing": "პრობლემა დომენთან",
+          "domain_former": "ძველი მისამართი ჯერ კიდევ გამოიყენება",
           "setting_request": "მოთხოვნილი პარამეტრი",
-          "setting_settled": "თქვენი მოთხოვნა პარამეტრზე",
-          "domain_former": "ძველი მისამართი ჯერ კიდევ გამოიყენება"
+          "setting_settled": "თქვენი მოთხოვნა პარამეტრზე"
         },
         "apps": {
           "request": "მოთხოვნილი აპი ან უნარი",
@@ -57687,6 +57706,7 @@
       "create_automation": "Bir otomasyon oluştur",
       "read_automation": "Bir otomasyonu okuyun",
       "change_automation": "Bir otomasyonu değiştirin",
+      "finish_later": "Daha sonra bitir",
       "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
@@ -58247,9 +58267,9 @@
           "feature_request": "Özellik talebi",
           "feature_settled": "Özellik talebiniz",
           "domain_failing": "Alan adı sorunu",
+          "domain_former": "Eski adres hâlâ kullanılıyor",
           "setting_request": "Ayar istendi",
-          "setting_settled": "Ayar talebiniz",
-          "domain_former": "Eski adres hâlâ kullanılıyor"
+          "setting_settled": "Ayar talebiniz"
         },
         "apps": {
           "request": "Uygulama veya beceri talebi",
@@ -60721,6 +60741,7 @@
       "create_automation": "Создать автоматизацию",
       "read_automation": "Прочитать автоматизацию",
       "change_automation": "Изменить автоматизацию",
+      "finish_later": "Завершить позже",
       "set_morning_brief": "Настроить утреннюю сводку",
       "create_automation_script": "Написать программу автоматизации",
       "create_credential": "Сохранить новый логин",
@@ -61281,9 +61302,9 @@
           "feature_request": "Запрос функции",
           "feature_settled": "Ваш запрос функции",
           "domain_failing": "Проблема с доменом",
+          "domain_former": "Старый адрес всё ещё используется",
           "setting_request": "Запрошенная настройка",
-          "setting_settled": "Ваш запрос настройки",
-          "domain_former": "Старый адрес всё ещё используется"
+          "setting_settled": "Ваш запрос настройки"
         },
         "apps": {
           "request": "Запрос приложения или навыка",
@@ -63755,6 +63776,7 @@
       "create_automation": "Створити автоматизацію",
       "read_automation": "Читати автоматизацію",
       "change_automation": "Змінити автоматизацію",
+      "finish_later": "Завершити пізніше",
       "set_morning_brief": "Налаштувати ранкове зведення",
       "create_automation_script": "Написати програму автоматизації",
       "create_credential": "Зберегти новий вхід",
@@ -64315,9 +64337,9 @@
           "feature_request": "Запит функції",
           "feature_settled": "Ваш запит на функцію",
           "domain_failing": "Проблема з доменом",
+          "domain_former": "Стара адреса все ще використовується",
           "setting_request": "Запит налаштування",
-          "setting_settled": "Ваш запит налаштування",
-          "domain_former": "Стара адреса все ще використовується"
+          "setting_settled": "Ваш запит налаштування"
         },
         "apps": {
           "request": "Запит застосунку або навички",

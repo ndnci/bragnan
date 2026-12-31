@@ -189,6 +189,7 @@
     "budget": "Budsjettet for måneden er brukt opp: det starter på nytt neste måned, eller når du gir den mer.",
     "paused": "Den mislyktes for mange ganger på rad, så den er satt på pause. Reparer den eller gjenoppta den under Automatiseringer.",
     "stopped": "Den stoppet ved en grense. Åpne forespørselen for å be om resten, eller la denne automatiseringen gå forbi grensene i innstillingene.",
+    "kept": "Daglig grense for vekkinger nådd ({n}). Det den nettopp fant, er tatt vare på: Bragnan jobber med det i morgen. For å få det nå, trykk på «Start nå» i historikken, eller øk grensen.",
     "reasons": {
       "budget": "månedlig budsjett nådd",
       "feature_off": "morgenbriefingen er slått av på denne instansen",

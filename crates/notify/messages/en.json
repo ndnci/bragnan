@@ -189,6 +189,7 @@
     "budget": "Its budget for the month is spent: it starts again next month, or once you give it more.",
     "paused": "It failed too many times in a row, so it is on hold. Repair it or resume it in Automations.",
     "stopped": "It stopped at a limit. Open the request to ask for the rest, or let this automation go past the limits in its settings.",
+    "kept": "Daily limit of wakes reached ({n}). What it just found is kept: Bragnan works on it tomorrow. To have it now, press “Start now” in its history, or raise the limit.",
     "reasons": {
       "budget": "monthly budget reached",
       "feature_off": "the morning brief is turned off on this instance",

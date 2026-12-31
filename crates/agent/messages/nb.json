@@ -416,5 +416,6 @@
   "marked_email_s_of_as_read": "Merket {n} e-post(er) for {address} som lest.",
   "marked_email_s_of_as_unread": "Merket {n} e-post(er) for {address} som ulest.",
   "sorted_emails_of": "Sortert e-poster for {address}.",
-  "no_email_was_moved": "Ingen e-post ble flyttet."
+  "no_email_was_moved": "Ingen e-post ble flyttet.",
+  "put_the_rest_of_this_work_off_to": "Resten av dette arbeidet er utsatt til {when}."
 }

@@ -674,6 +674,7 @@ use crate::{error, routes};
         routes::automations::runs,
         routes::automations::retry,
         routes::automations::cancel,
+        routes::automations::start_now,
         routes::automations::rotate_webhook_secret,
         routes::automations::webhook_calls,
         routes::automations::test_webhook,

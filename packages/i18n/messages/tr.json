@@ -5308,6 +5308,10 @@
       "cost": "Maliyet",
       "retry": "Yeniden dene",
       "cancel": "İptal",
+      "startNow": "Şimdi başlat",
+      "putOff": "Zamanını bekliyor",
+      "putOffInfo": "Bragnan bu işi aynı izinlerle bu saatte yeniden ele alır. Şimdi başlatabilir veya iptal edebilirsiniz.",
+      "putOffFound": "Bulduğu şey o zamana kadar saklanır.",
       "causes": {
         "schedule": "Zamanlama",
         "catch_up": "Yakalama",
@@ -5315,7 +5319,8 @@
         "event": "Olay",
         "webhook": "Webhook",
         "manual": "Siz",
-        "retry": "Yeniden deneme"
+        "retry": "Yeniden deneme",
+        "later": "Önceki çalıştırma"
       },
       "statuses": {
         "queued": "Sırada",
@@ -5342,6 +5347,8 @@
         "result_invalid": "sonucu okunamadı",
         "state_too_large": "çok fazla veri tuttu (en fazla {$scriptStateKb} KB)",
         "wake_limit": "günlük uyandırma sınırına ulaşıldı",
+        "agent_busy": "Bragnan zaten meşguldü",
+        "kept_too_long": "çok uzun süre bekledi",
         "wake_not_allowed": "bu program Bragnan'ı uyandıramaz",
         "internet_off": "korumalı alanın internet erişimi yok",
         "no_sandbox": "bu örnekte kod korumalı alanı yok",
@@ -13311,6 +13318,7 @@
       "create_automation": "Bir otomasyon oluştur",
       "read_automation": "Bir otomasyonu okuyun",
       "change_automation": "Bir otomasyonu değiştirin",
+      "finish_later": "Daha sonra bitir",
       "set_morning_brief": "Sabah özetini ayarlayın",
       "create_automation_script": "Bir otomasyon programı yaz",
       "create_credential": "Yeni bir giriş kaydet",
@@ -13495,6 +13503,7 @@
       "create_automation": "Bir zamanlamaya veya olaya göre yapılan işi ayarlar, siz onayladıktan sonra.",
       "read_automation": "Son çalıştırmalarıyla birlikte otomasyonlarınızdan birini okur, neden başarısız olduğunu veya nasıl daha iyi hale getirileceğini bulur.",
       "change_automation": "Onayınızdan sonra otomasyonlarınızdan birini değiştirir.",
+      "finish_later": "Bir otomasyonun işinin geri kalanını daha uygun bir zamana erteler.",
       "set_morning_brief": "Onayınızdan sonra sabah özetinizi kurar, değiştirir veya duraklatır.",
       "create_automation_script": "Bir otomasyon için küçük bir program yazar; çalıştırmadan önce siz onaylarsınız.",
       "create_credential": "Yeni bir hesap için güçlü bir parola oluşturur ve kasanızda saklar.",
@@ -13679,6 +13688,7 @@
       "create_automation": "Siz olmadan gerçekleşen bir şey kurar: bir programa göre, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında, Bragnan'a belirli kelimeler yazdığınızda veya bağladığınız bir hizmette bir şey olduğunda. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
       "read_automation": "Otomasyonlarınızdan birini okur: ayarları, programı, son çalıştırmalarının nasıl bittiği, ne yanıtladıkları veya yazdırdıkları ve yanıtınızı bekleyen değişiklik. Hiçbir şeyi değiştirmez.",
       "change_automation": "Bir otomasyonun adını, isteğini, zamanını veya sözlerini değiştirir; yalnızca yeni olanı mı duyacağınızı, tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp yeniden açıp açmayacağını belirler. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz ve Bragnan'ın önerdiği bir değişikliği sizin adınıza asla kabul etmez.",
+      "finish_later": "Sabah gibi daha uygun bir zamanı beklemesi gereken bir otomasyon, işini o zaman {$putOffDays} gün içinde yeniden ele alır. Aynı izinleri ve aynı bütçeyi korur ve asla başka bir otomasyon oluşturmaz. Aynı iş üst üste {$putOffTimes} kez ertelenebilir. Bekleyen iş, otomasyonun geçmişinde yer alır; buradan şimdi başlatabilir veya iptal edebilirsiniz.",
       "set_morning_brief": "Sabah özetinizin saatini ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan'ın gelen kutusu), nelerden daha fazla istediğinizi ve tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp duraklatmayacağını ayarlar. Her kişi için bir tane vardır. Her değişikliği uygulanmadan önce onaylarsınız ve her özet modelinize bir istektir. Özetinizi veya geçmişini asla silmez: bunu kendi ekranında siz yaparsınız.",
       "create_automation_script": "Sizin için bir şeyi (örneğin bir fiyatı, stok durumunu veya yeni iş ilanlarını) izleyen ve bir zamanlamaya göre kendi kendine çalışan küçük bir program yazar. İzole bir ortamda çalışır ve yalnızca listelenen sitelere erişir. Yüklü yazılıma, kalıcı dosyalara veya bir dakikadan fazla süreye ihtiyaç duyduğunda atölyenizin yanında çalışır; atölyenizi okuyabilir ancak asla değiştiremez. Programı çalışmadan önce okur ve onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
@@ -17304,6 +17314,7 @@
     "tryBrowser": "Bu tarayıcıda boş bir sayfa açar, başladığını ve sitelerin ondan ne gördüğünü görmek için.",
     "openStopped": "Durmadan önce bulduğu her şeyi okuyun ve geri kalanını istemek için oraya yazın.",
     "goPast": "Bir sonraki çalışmasından itibaren, bir sınırda durmak yerine kendi kendine devam eder. Daha pahalıya mal olabilir. Bütçeler yine de onu durdurur.",
+    "startPutOff": "Bu işi zamanını beklemeden bir dakika içinde başlatır.",
     "putInBrief": "Bir sonraki özetten itibaren bulduklarını söyler. Özetin gelmediği günlerde tek başlarına gelirler.",
     "keepApart": "Hiçbir şey değişmez ve Bragnan bunlar için bir daha önermez.",
     "pages": {

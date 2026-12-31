@@ -189,6 +189,7 @@
     "budget": "Aylık bütçesi tükendi: gelecek ay ya da ona daha fazla verdiğinizde yeniden başlar.",
     "paused": "Üst üste çok fazla kez başarısız oldu, bu yüzden beklemede. Otomasyonlar bölümünde onarın veya devam ettirin.",
     "stopped": "Bir limitte durdu. Kalanını istemek için isteği açın veya bu otomasyonun ayarlarındaki limitleri aşmasına izin verin.",
+    "kept": "Günlük uyandırma sınırına ulaşıldı ({n}). Az önce bulduğu şey saklanıyor: Bragnan yarın bunun üzerinde çalışacak. Şimdi almak için geçmişinde “Şimdi başlat” düğmesine basın veya sınırı yükseltin.",
     "reasons": {
       "budget": "aylık bütçeye ulaşıldı",
       "feature_off": "bu örnekte sabah özeti kapalı",

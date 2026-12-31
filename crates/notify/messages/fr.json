@@ -189,6 +189,7 @@
     "budget": "Son budget du mois est épuisé : il repart le mois prochain, ou dès que vous lui en donnez davantage.",
     "paused": "Elle a échoué trop de fois de suite, elle est donc en pause. Réparez-la ou reprenez-la dans Automatisations.",
     "stopped": "Elle s’est arrêtée à une limite. Ouvrez la demande pour demander le reste, ou autorisez cette automatisation à dépasser les limites dans ses réglages.",
+    "kept": "Limite quotidienne de réveils atteinte ({n}). Ce qu’elle vient de trouver est conservé : Bragnan s’en occupe demain. Pour l’avoir maintenant, appuyez sur « Démarrer maintenant » dans son historique, ou augmentez la limite.",
     "reasons": {
       "budget": "budget mensuel atteint",
       "feature_off": "le résumé matinal est désactivé sur cette instance",
