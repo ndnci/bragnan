@@ -6,6 +6,7 @@ import { siteOf } from "@bragnan/client/views";
 import { IconChevronLeft, IconChevronRight, IconExternalLink } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { type KeyboardEvent, type TouchEvent, useRef } from "react";
+import { useHoldsEscape } from "../FormModal";
 import { Picture, type Shown } from "./Picture";
 import "./pictures.css";
 
@@ -29,6 +30,8 @@ export function Viewer({
   const from = useRef<number | null>(null);
   const shown = at === null ? undefined : pictures[at];
   const many = pictures.length > 1;
+  // Escape closes the picture, never the window it was opened from.
+  useHoldsEscape(shown !== undefined, () => onAt(null));
   const go = (by: number) => {
     const to = (at ?? 0) + by;
     if (to >= 0 && to < pictures.length) onAt(to);
@@ -48,6 +51,7 @@ export function Viewer({
     <Modal
       opened={shown !== undefined}
       onClose={() => onAt(null)}
+      closeOnEscape={false}
       onKeyDown={keys}
       fullScreen={phone}
       size="auto"

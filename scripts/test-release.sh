@@ -110,10 +110,13 @@ check "how to check the files and the images" bash -c "
   grep -q 'gh attestation verify install.sh --repo $repo' '$tmp/notes.md' &&
   grep -q 'workflows/release.yml@refs/tags/v$version' '$tmp/notes.md'"
 
+step "pictures of the notes"
+check "they are read, marked, gathered and listed as they should" python3 scripts/test-release-pictures.py
+
 step "preparing releases in a throwaway clone"
 git clone -q "$BRAGNAN_ROOT" "$tmp/repo"
 # The scripts as they are in the working tree, so that uncommitted changes are tested too.
-cp scripts/lib.sh scripts/release-prepare.sh scripts/release-assets.sh scripts/release-notes.sh "$tmp/repo/scripts/"
+cp scripts/lib.sh scripts/release-prepare.sh scripts/release-assets.sh scripts/release-notes.sh scripts/release-pictures.py "$tmp/repo/scripts/"
 cd "$tmp/repo"
 # The clone plays a repository before its first release, whatever this one has published: no
 # tags, and a changelog (this one's introduction) whose Unreleased section has the first version.
@@ -122,8 +125,9 @@ git tag -l | xargs -r git tag -d >/dev/null
   awk '/^## Unreleased/ { exit } { print }' "$BRAGNAN_ROOT/CHANGELOG.md"
   printf '## Unreleased\n\nThe first version, not yet released.\n\n### Assistant\n\n- Runs streamed as typed steps.\n'
 } >CHANGELOG.md
+rm -rf changes && mkdir changes && cp "$BRAGNAN_ROOT/changes/README.md" changes/
 gitc() { git -c user.name=Test -c user.email=test@example.test "$@"; }
-git add scripts CHANGELOG.md
+git add -A scripts CHANGELOG.md changes
 gitc commit -qm "chore: the scripts under test" --allow-empty
 prettier="$BRAGNAN_ROOT/node_modules/.bin/prettier"
 
@@ -150,7 +154,10 @@ gitc tag -a "v$version" -m "v$version"
 check "a released version cannot be prepared again" fails scripts/release-prepare.sh "$version"
 next="$(echo "$version" | awk -F. '{ printf "%d.%d.0", $1, $2 + 1 }')"
 check "nothing in Unreleased: refused" fails scripts/release-prepare.sh "$next"
-sed -i 's/^Nothing yet\.$/- Something better./' CHANGELOG.md
+echo "- Something better." >changes/better.md
+printf '### Pages\n- A page.\n' >changes/page.md
+printf '### Pages\n- Its widgets.\n' >changes/widgets.md
+git add changes
 echo "// changed" >>crates/core/src/lib.rs
 gitc commit -qam "feat(core)!: a change that breaks clients"
 scripts/release-prepare.sh "$next" >"$tmp/prepare.log"
@@ -165,6 +172,9 @@ lock_agrees() {
   cargo_run metadata --locked --offline --format-version 1 >/dev/null 2>&1 ||
     cargo_run metadata --locked --format-version 1 >/dev/null
 }
+check "the files of changes/ are gathered in the changelog, and gone" bash -c "
+  test -z \"\$(find changes -name '*.md' ! -name README.md)\" &&
+  awk '/^## $next /,0' CHANGELOG.md | head -n 8 | grep -A2 -x '### Pages' | xargs | grep -qx '### Pages - A page. - Its widgets.'"
 check "the lock file agrees with the new version" lock_agrees
 check "the app SDK keeps its own version" bash -c "! git diff --quiet HEAD -- Cargo.toml && git diff --quiet HEAD -- sdk"
 gitc commit -qam "chore(release): v$next"
