@@ -106,6 +106,8 @@ export function More({
   }[shown];
   return (
     <Sheet
+      // The models and the limits have a list of their own, under what stays in place.
+      scrolls={shown !== "model" && shown !== "budget"}
       open={pane !== null}
       title={title}
       close={tp("close")}

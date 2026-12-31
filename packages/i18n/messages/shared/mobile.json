@@ -1149,6 +1149,7 @@
       "keep": "Keep for the next ones",
       "keepHint": "Every new request starts with these options, until you change them.",
       "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+      "keepAcceptHint": "Every new conversation starts with everything accepted: Bragnan acts without asking you first, until you change it.",
       "keepNone": "Start with no option",
       "keepNoneHint": "The next requests are given nothing by default any more.",
       "kept": "Kept for the next requests"
@@ -4198,6 +4199,7 @@
       "keep": "Conserver pour les prochaines",
       "keepHint": "Chaque nouvelle demande commence avec ces options, jusqu’à ce que vous les modifiiez.",
       "keepResearchHint": "Chaque nouvelle demande devient une recherche approfondie, beaucoup plus lente et plus coûteuse, jusqu’à ce que vous la modifiiez.",
+      "keepAcceptHint": "Dans chaque nouvelle conversation, tout est accepté : Bragnan agit sans vous demander avant, jusqu’à ce que vous le changiez.",
       "keepNone": "Commencer sans option",
       "keepNoneHint": "Les prochaines demandes ne reçoivent plus rien par défaut.",
       "kept": "Conservé pour les prochaines demandes"
@@ -7247,6 +7249,7 @@
       "keep": "Mantener para las siguientes",
       "keepHint": "Cada nueva solicitud empieza con estas opciones, hasta que las cambies.",
       "keepResearchHint": "Cada nueva solicitud se convierte en una investigación profunda, mucho más lenta y costosa, hasta que la cambies.",
+      "keepAcceptHint": "Cada nueva conversación comienza con todo aceptado: Bragnan actúa sin preguntarte primero, hasta que lo cambies.",
       "keepNone": "Empezar sin ninguna opción",
       "keepNoneHint": "Las próximas solicitudes ya no reciben nada por defecto.",
       "kept": "Mantenido para las próximas solicitudes"
@@ -10296,6 +10299,7 @@
       "keep": "Mantieni per le prossime",
       "keepHint": "Ogni nuova richiesta inizia con queste opzioni, finché non le modifichi.",
       "keepResearchHint": "Ogni nuova richiesta diventa una ricerca approfondita, molto più lenta e costosa, finché non la modifichi.",
+      "keepAcceptHint": "Ogni nuova conversazione inizia con tutto accettato: Bragnan agisce senza chiedertelo prima, finché non lo cambi.",
       "keepNone": "Inizia senza opzioni",
       "keepNoneHint": "Le prossime richieste non ricevono più nulla per impostazione predefinita.",
       "kept": "Mantenute per le prossime richieste"
@@ -13345,6 +13349,7 @@
       "keep": "Für die nächsten behalten",
       "keepHint": "Jede neue Anfrage beginnt mit diesen Optionen, bis du sie änderst.",
       "keepResearchHint": "Jede neue Anfrage wird zu einer Tiefenrecherche, viel langsamer und teurer, bis du das änderst.",
+      "keepAcceptHint": "Jede neue Unterhaltung beginnt damit, dass alles akzeptiert ist: Bragnan handelt, ohne dich zuerst zu fragen, bis du das änderst.",
       "keepNone": "Ohne Option beginnen",
       "keepNoneHint": "Die nächsten Anfragen erhalten standardmäßig nichts mehr.",
       "kept": "Für die nächsten Anfragen behalten"
@@ -16394,6 +16399,7 @@
       "keep": "Bewaren voor de volgende",
       "keepHint": "Elk nieuw verzoek begint met deze opties, totdat je ze wijzigt.",
       "keepResearchHint": "Elk nieuw verzoek wordt een diepgaand onderzoek, veel langzamer en duurder, totdat je het wijzigt.",
+      "keepAcceptHint": "Elk nieuw gesprek begint met alles geaccepteerd: Bragnan handelt zonder je eerst te vragen, totdat je dit wijzigt.",
       "keepNone": "Beginnen zonder optie",
       "keepNoneHint": "De volgende verzoeken krijgen standaard niets meer mee.",
       "kept": "Bewaard voor de volgende verzoeken"
@@ -19443,6 +19449,7 @@
       "keep": "Manter para os próximos",
       "keepHint": "Todos os novos pedidos começam com estas opções, até que as altere.",
       "keepResearchHint": "Cada novo pedido torna-se uma pesquisa aprofundada, muito mais lenta e dispendiosa, até que a altere.",
+      "keepAcceptHint": "Cada nova conversa começa com tudo aceite: o Bragnan age sem perguntar primeiro, até que isso seja alterado.",
       "keepNone": "Começar sem opção",
       "keepNoneHint": "Os próximos pedidos já não recebem nada por defeito.",
       "kept": "Mantido para os próximos pedidos"
@@ -22492,6 +22499,7 @@
       "keep": "Behåll för de nästa",
       "keepHint": "Varje ny förfrågan börjar med dessa alternativ, tills du ändrar dem.",
       "keepResearchHint": "Varje ny förfrågan blir en djupgående forskning, mycket långsammare och dyrare, tills du ändrar den.",
+      "keepAcceptHint": "Varje ny konversation börjar med att allt är accepterat: Bragnan agerar utan att fråga dig först, tills du ändrar det.",
       "keepNone": "Börja utan alternativ",
       "keepNoneHint": "De nästa förfrågningarna får inget som standard längre.",
       "kept": "Behålls för de nästa förfrågningarna"
@@ -25541,6 +25549,7 @@
       "keep": "Behold til de næste",
       "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
       "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+      "keepAcceptHint": "Hver ny samtale starter med alt accepteret: Bragnan handler uden først at spørge dig, indtil du ændrer det.",
       "keepNone": "Start uden valgmuligheder",
       "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
       "kept": "Beholdt til de næste anmodninger"
@@ -28590,6 +28599,7 @@
       "keep": "Behold for de neste",
       "keepHint": "Hver ny forespørsel starter med disse valgene, til du endrer dem.",
       "keepResearchHint": "Hver ny forespørsel blir en dyp research, mye tregere og dyrere, til du endrer det.",
+      "keepAcceptHint": "Hver nye samtale starter med at alt er godtatt: Bragnan handler uten å spørre deg først, helt til du endrer det.",
       "keepNone": "Start uten noe valg",
       "keepNoneHint": "De neste forespørslene får ikke lenger noe som standard.",
       "kept": "Beholdt for de neste forespørslene"
@@ -31639,6 +31649,7 @@
       "keep": "Säilytä seuraaville",
       "keepHint": "Jokainen uusi pyyntö alkaa näillä valinnoilla, kunnes muutat niitä.",
       "keepResearchHint": "Jokaisesta uudesta pyynnöstä tulee syvä tutkimus, paljon hitaampi ja kalliimpi, kunnes muutat sitä.",
+      "keepAcceptHint": "Jokainen uusi keskustelu alkaa niin, että kaikki on hyväksytty: Bragnan toimii kysymättä sinulta ensin, kunnes muutat asetusta.",
       "keepNone": "Aloita ilman valintaa",
       "keepNoneHint": "Seuraaville pyynnöille ei enää anneta mitään oletuksena.",
       "kept": "Säilytetty seuraaville pyynnöille"
@@ -34688,6 +34699,7 @@
       "keep": "保留给后续请求",
       "keepHint": "每个新请求都会以这些选项开头，直到您更改它们。",
       "keepResearchHint": "每个新请求都会变成深度研究，速度慢得多且费用更高，直到您更改此设置。",
+      "keepAcceptHint": "每个新对话一开始都处于“全部接受”状态：Bragnan 会不经询问直接行动，直到您更改此设置。",
       "keepNone": "不启用任何选项",
       "keepNoneHint": "后续请求不再默认附带任何内容。",
       "kept": "已为后续请求保留"
@@ -37737,6 +37749,7 @@
       "keep": "次のリクエスト用に保持する",
       "keepHint": "変更するまで、新しいリクエストはすべてこれらのオプションで始まります。",
       "keepResearchHint": "変更するまで、新しいリクエストはすべてディープリサーチになり、ずっと遅くなり、費用も大幅に高くなります。",
+      "keepAcceptHint": "新しい会話はすべて、すべてを受け入れた状態で始まります。変更するまで、Bragnanは確認せずに行動します。",
       "keepNone": "オプションなしで開始",
       "keepNoneHint": "次のリクエストには、デフォルトで何も付かなくなります。",
       "kept": "次のリクエスト用に保持済み"
@@ -40786,6 +40799,7 @@
       "keep": "다음 요청에도 유지",
       "keepHint": "변경할 때까지 모든 새 요청이 이 옵션으로 시작합니다.",
       "keepResearchHint": "변경할 때까지 모든 새 요청이 훨씬 느리고 비용이 많이 드는 심층 리서치가 됩니다.",
+      "keepAcceptHint": "모든 새 대화는 모두 수락된 상태로 시작합니다. 변경하기 전까지 Bragnan은 먼저 묻지 않고 행동합니다.",
       "keepNone": "옵션 없이 시작",
       "keepNoneHint": "이제 다음 요청에는 기본적으로 아무것도 주어지지 않습니다.",
       "kept": "다음 요청에도 유지됨"
@@ -43835,6 +43849,7 @@
       "keep": "الاحتفاظ بها للطلبات التالية",
       "keepHint": "يبدأ كل طلب جديد بهذه الخيارات، حتى تغيّرها.",
       "keepResearchHint": "يصبح كل طلب جديد بحثًا معمّقًا، أبطأ وأكثر تكلفة بكثير، حتى تغيّره.",
+      "keepAcceptHint": "تبدأ كل محادثة جديدة بقبول كل شيء: يتصرف Bragnan دون أن يسألك أولاً، إلى أن تغيّر ذلك.",
       "keepNone": "البدء بدون أي خيار",
       "keepNoneHint": "لم تعد الطلبات التالية تحصل على أي شيء افتراضيًا.",
       "kept": "تم الاحتفاظ بها للطلبات التالية"
@@ -46884,6 +46899,7 @@
       "keep": "अगले अनुरोधों के लिए रखें",
       "keepHint": "हर नया अनुरोध इन विकल्पों के साथ शुरू होता है, जब तक आप उन्हें बदल नहीं देते।",
       "keepResearchHint": "हर नया अनुरोध गहन शोध बन जाता है, जो बहुत धीमा और अधिक महँगा है, जब तक आप इसे बदल नहीं देते।",
+      "keepAcceptHint": "हर नई बातचीत सब कुछ स्वीकार किए हुए शुरू होती है: जब तक आप इसे बदल नहीं देते, Bragnan पहले आपसे पूछे बिना काम करता है।",
       "keepNone": "बिना किसी विकल्प के शुरू करें",
       "keepNoneHint": "अब अगले अनुरोधों को डिफ़ॉल्ट रूप से कुछ भी नहीं दिया जाता।",
       "kept": "अगले अनुरोधों के लिए रखा गया"
@@ -49933,6 +49949,7 @@
       "keep": "Növbəti sorğular üçün saxla",
       "keepHint": "Hər yeni sorğu bu seçimlərlə başlayır, siz onları dəyişənə qədər.",
       "keepResearchHint": "Hər yeni sorğu dərin araşdırmaya çevrilir, daha yavaş və daha bahalıdır, siz onu dəyişənə qədər.",
+      "keepAcceptHint": "Hər yeni söhbət hər şey qəbul edilmiş vəziyyətdə başlayır: siz dəyişənə qədər Bragnan sizdən soruşmadan hərəkət edir.",
       "keepNone": "Heç bir seçim olmadan başla",
       "keepNoneHint": "Növbəti sorğulara artıq standart olaraq heç nə verilmir.",
       "kept": "Növbəti sorğular üçün saxlanıldı"
@@ -52982,6 +52999,7 @@
       "keep": "Պահել հաջորդների համար",
       "keepHint": "Յուրաքանչյուր նոր հարցում սկսվում է այս ընտրանքներով, մինչև դուք փոխեք դրանք։",
       "keepResearchHint": "Յուրաքանչյուր նոր հարցում դառնում է խորը հետազոտություն՝ շատ ավելի դանդաղ և թանկ, մինչև դուք փոխեք այն։",
+      "keepAcceptHint": "Յուրաքանչյուր նոր զրույց սկսվում է ամեն ինչի ընդունմամբ։ Bragnan-ը գործում է առանց ձեզ նախապես հարցնելու, մինչև դուք փոխեք դա։",
       "keepNone": "Սկսել առանց ընտրանքի",
       "keepNoneHint": "Հաջորդ հարցումներին այլևս ոչինչ չի տրվում լռելյայն։",
       "kept": "Պահված է հաջորդ հարցումների համար"
@@ -56031,6 +56049,7 @@
       "keep": "შემდგომებისთვის შენახვა",
       "keepHint": "ყველა ახალი მოთხოვნა ამ პარამეტრებით იწყება, სანამ მათ არ შეცვლით.",
       "keepResearchHint": "ყველა ახალი მოთხოვნა ღრმა კვლევად იქცევა, რაც გაცილებით ნელი და ძვირია, სანამ ამას არ შეცვლით.",
+      "keepAcceptHint": "ყოველი ახალი საუბარი იწყება ყველაფრის მიღებით: Bragnan მოქმედებს ისე, რომ ჯერ არ გკითხავთ, სანამ ამას არ შეცვლით.",
       "keepNone": "პარამეტრის გარეშე დაწყება",
       "keepNoneHint": "შემდგომ მოთხოვნებს ნაგულისხმევად აღარაფერი ეძლევა.",
       "kept": "შემდგომი მოთხოვნებისთვის შენახულია"
@@ -59080,6 +59099,7 @@
       "keep": "Sonrakiler için sakla",
       "keepHint": "Siz değiştirene kadar her yeni istek bu seçeneklerle başlar.",
       "keepResearchHint": "Siz değiştirene kadar her yeni istek, çok daha yavaş ve pahalı olan bir derin araştırmaya dönüşür.",
+      "keepAcceptHint": "Her yeni konuşma her şey kabul edilmiş olarak başlar: Siz değiştirene kadar Bragnan size sormadan hareket eder.",
       "keepNone": "Seçeneksiz başla",
       "keepNoneHint": "Sonraki isteklere artık varsayılan olarak hiçbir şey verilmez.",
       "kept": "Sonraki istekler için saklandı"
@@ -62129,6 +62149,7 @@
       "keep": "Сохранить для следующих",
       "keepHint": "Каждый новый запрос начинается с этих опций, пока вы их не измените.",
       "keepResearchHint": "Каждый новый запрос становится глубоким исследованием, гораздо более медленным и дорогим, пока вы это не измените.",
+      "keepAcceptHint": "Каждый новый разговор начинается с принятия всего: Bragnan действует, не спрашивая вас, пока вы это не измените.",
       "keepNone": "Начинать без опций",
       "keepNoneHint": "Следующим запросам больше ничего не задаётся по умолчанию.",
       "kept": "Сохранено для следующих запросов"
@@ -65178,6 +65199,7 @@
       "keep": "Зберегти для наступних",
       "keepHint": "Кожен новий запит починається з цих параметрів, доки ви їх не зміните.",
       "keepResearchHint": "Кожен новий запит стає глибоким дослідженням, набагато повільнішим і дорожчим, доки ви це не зміните.",
+      "keepAcceptHint": "Кожна нова розмова починається з прийняття всього: Bragnan діє, не питаючи вас спочатку, доки ви це не зміните.",
       "keepNone": "Починати без параметрів",
       "keepNoneHint": "Наступні запити більше не отримують нічого за замовчуванням.",
       "kept": "Збережено для наступних запитів"
