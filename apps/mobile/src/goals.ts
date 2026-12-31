@@ -1,17 +1,16 @@
 /** The person's goals (ADR-0193): where they stand, and what may be done with one. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { goesOn } from "@bragnan/client/goals";
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "./state";
 
-/** Followed while one of them goes on by itself. */
 export function useGoals() {
   const api = useApi();
   const { instance } = useApp();
   return useQuery({
     queryKey: ["goals", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/goals")),
-    refetchInterval: (q) => (q.state.data?.goals.some(goesOn) ? 5_000 : false),
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 

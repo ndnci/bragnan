@@ -43,6 +43,7 @@ import { useSure } from "@/lib/useSure";
 import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { GoneFile } from "../../answer/GoneFile";
 import { CopyLine } from "../../CopyLine";
+import { KeptForm, useUnsaved } from "../../KeptForm";
 import { FormActions, FormModal } from "../../FormModal";
 import { Markdown } from "../../Markdown";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
@@ -126,7 +127,9 @@ function Content({
           }
         />
       </Notes.Provider>
-      <Details key={f.updated_at} file={f} onOpenFolder={onOpenFolder} onEdit={onEdit} />
+      <KeptForm key={f.id} value={f} version={f.updated_at}>
+        {(file) => <Details file={file} onOpenFolder={onOpenFolder} onEdit={onEdit} />}
+      </KeptForm>
       {names && <LinkedNotes file={f} names={names} />}
       {offered && (
         <Comments
@@ -298,6 +301,7 @@ function Details({
 
   const dirty =
     name.trim() !== f.name || folder !== (f.folder_id ?? "") || tags.join("\u0000") !== f.tags.join("\u0000");
+  useUnsaved(dirty && !update.isPending && !update.isSuccess);
   const from = f.provenance as { source?: string; model?: string; service?: string } | null;
   const source = from?.source ?? "upload";
   const created = source === "created";

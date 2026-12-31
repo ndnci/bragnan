@@ -16,6 +16,11 @@
     "copied": "Kopiert",
     "save": "Lagre",
     "saved": "Lagret",
+    "kept": {
+      "title": "Dette har nettopp blitt endret et annet sted",
+      "about": "Noen andre, assistenten din eller en annen enhet endret det. Det du skrev her er ikke lagret ennå, og er fortsatt her: lagre det for å beholde det.",
+      "take": "Vis den nye versjonen"
+    },
     "back": "Tilbake",
     "continue": "Fortsett",
     "finish": "Fullfør",
@@ -17315,6 +17320,9 @@
     "sentOff": "Bedt om å slå av: {name}. Du får beskjed om svaret."
   },
   "tips": {
+    "kept": {
+      "take": "Viser det som ble lagret et annet sted. Det du ikke har lagret her, går tapt."
+    },
     "habit": {
       "allow": "Fra nå av gjør Bragnan dette uten å spørre deg. Du kan ombestemme deg under Tillatelser.",
       "ask": "Ingenting endres: Bragnan spør deg hver gang, som i dag.",

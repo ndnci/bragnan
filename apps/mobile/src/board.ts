@@ -76,16 +76,25 @@ export function useCards(): RequestCard[] {
 /** What is read again when something of a kind changed (ADR-0189). */
 const READ: Record<ChangeKind, QueryKey[]> = {
   inbox: [["inbox"]],
-  automations: [["automations"]],
+  // A reminder is an automation that runs once.
+  automations: [["automations"], ["inbox", "reminders"]],
   computers: [["settings"]],
   people: [["me"]],
   tables: [["tables"]],
   copies: [["copies"]],
-  // The screen of the file that is open, with its comments.
+  // The screen of the notes of a file, with its comments; not the text being written ("file-text").
   comments: [["file"]],
   guidance: [["guidance"]],
   files: [["files"]],
   pages: [["pages"]],
+  tasks: [["tasks"], ["inbox"]],
+  files: [["files"], ["file"]],
+  calendar: [["calendar"]],
+  memory: [["memory"]],
+  health: [["health"]],
+  goals: [["goals"]],
+  bank: [["bank"]],
+  spending: [["billing"]],
 };
 
 /**

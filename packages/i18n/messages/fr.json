@@ -16,6 +16,11 @@
     "copied": "Copié",
     "save": "Enregistrer",
     "saved": "Enregistré",
+    "kept": {
+      "title": "Ceci vient de changer ailleurs",
+      "about": "Quelqu’un d’autre, votre assistant ou un autre appareil l’a modifié. Ce que vous avez écrit ici n’est pas encore enregistré et se trouve toujours ici : enregistrez-le pour le conserver.",
+      "take": "Afficher la nouvelle version"
+    },
     "back": "Retour",
     "continue": "Continuer",
     "finish": "Terminer",
@@ -17315,6 +17320,9 @@
     "sentOff": "Désactivation demandée : {name}. Vous serez prévenu de la réponse."
   },
   "tips": {
+    "kept": {
+      "take": "Afficher ce qui a été enregistré ailleurs. Ce que vous n’avez pas enregistré ici est perdu."
+    },
     "habit": {
       "allow": "À partir de maintenant, Bragnan le fait sans vous demander. Vous pouvez revenir dessus dans Permissions.",
       "ask": "Rien ne change : Bragnan vous demande à chaque fois, comme aujourd’hui.",

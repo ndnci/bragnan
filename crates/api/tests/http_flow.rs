@@ -3736,6 +3736,28 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
                      INSERT INTO file_comments (id, tenant_id, file_id, author_id, body)
                        SELECT gen_random_uuid(), $2, id, $3, 'Which day?' FROM f"
                 }
+                "tasks" => {
+                    "INSERT INTO tasks (id, tenant_id, workspace_id, title, created_by) VALUES ($1, $2, $4, 'Water them', $3)"
+                }
+                "health" => {
+                    "INSERT INTO health_days (id, tenant_id, user_id, source, day, steps)
+                       SELECT $1, $2, $3, 'android', '2027-05-01', 4000 WHERE $4::uuid IS NOT NULL"
+                }
+                "health again" => {
+                    "UPDATE health_days SET steps = 5000 WHERE tenant_id = $2 AND user_id = $3 AND id <> $1 AND $4::uuid IS NOT NULL"
+                }
+                "goals" => {
+                    "INSERT INTO goals (id, tenant_id, workspace_id, user_id, goal, max_turns) VALUES ($1, $2, $4, $3, 'A garden', 3)"
+                }
+                "memory" => {
+                    "INSERT INTO memory_items (id, tenant_id, workspace_id, user_id, layer, content, status, author, content_hash)
+                       VALUES ($1, $2, $4, $3, 'semantic', 'Has a garden', 'confirmed', 'user', 'h')"
+                }
+                // What Bragnan writes for itself: nobody is told.
+                "memory read" => {
+                    "UPDATE memory_items SET last_used_at = now()
+                       WHERE tenant_id = $2 AND user_id = $3 AND workspace_id = $4 AND id <> $1"
+                }
                 _ => {
                     "INSERT INTO notifications (id, tenant_id, user_id, kind, title) SELECT $1, $2, $3, 'task.reminder', 'Water them' WHERE $4::uuid IS NOT NULL"
                 }
@@ -3768,10 +3790,21 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
     }
     // The stream says `all` once when the server has just begun to listen.
     seen.remove("all");
+    // The comment came with its file.
     assert_eq!(
         json!(seen),
         json!({ "inbox": [], "tables": [table], "comments": [file], "files": [] })
     );
+
+    for kind in ["tasks", "health", "goals", "memory"] {
+        told(kind).await;
+        let seen = next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await;
+        assert_eq!(json!(seen), json!({ kind: [] }));
+    }
+    told("memory read").await;
+    told("health again").await;
+    let seen = next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await;
+    assert_eq!(json!(seen), json!({ "health": [] }));
 }
 
 #[tokio::test]
