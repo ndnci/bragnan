@@ -74,7 +74,7 @@ test("the picture behind a page is seen under its widgets, faded, and taken off"
   await expect(card.getByTestId("page-behind")).toBeVisible();
   await card.getByRole("button").first().click();
   await expect(page.getByRole("heading", { level: 1, name: "Lisbon" })).toBeVisible();
-  const behind = page.getByTestId("page-behind");
+  const behind = page.getByRole("main").getByTestId("page-behind");
   await expect(behind).toHaveAttribute("data-fit", "fill");
 
   await page.getByRole("button", { name: "Arrange" }).click();
