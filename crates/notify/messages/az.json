@@ -309,7 +309,7 @@
       "unknown": "Bu əmri tanımıram. Siyahı üçün {help} göndərin.",
       "fresh": "Burada yeni söhbət başlayır. Nə etmək istərdiniz?",
       "nothing_to_stop": "Bu söhbətdə heç nə edilmir. Onu ayırmaq üçün {unlink} göndərin.",
-      "nothing_to_retry": "Son sorğunuz uğursuz olmadı: təkrar sınamaq üçün heç nə yoxdur.",
+      "nothing_to_retry": "Burada təkrar sınamağa heç nə yoxdur: son sorğunuz hələ davam edir və ya hələ heç nə soruşmamısınız.",
       "retried": "Təkrar sınayıram.",
       "open": "Bragnan-ınız: {url}",
       "nothing_going": "Davam edən heç nə yoxdur.",

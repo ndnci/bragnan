@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Viestin muuttaminen",
-        "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea.",
-        "value_on": "Päällä: ihmiset muuttavat lähettämiään viestejä",
+        "about": "Ihmiset muokkaavat lähettämäänsä viestiä tai käynnistävät sen uudelleen sellaisenaan, ja Bragnan vastaa siihen jälleen siitä kohdasta. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet vievät versiosta toiseen. Kun asetus on poistettu käytöstä, mitään viestiä ei voi enää muokata, ja alusta uudelleen käynnistetty viesti lähetetään toisen kerran; jo olemassa olevia versioita voi silti lukea.",
+        "value_on": "Päällä: ihmiset muokkaavat lähettämiään viestejä tai käynnistävät ne uudelleen",
         "value_off": "Pois: viesti pysyy sellaisena kuin se lähetettiin"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Tämän viestin asetukset",
     "whole": "Näe koko viesti",
     "yours": "Pyyntösi",
+    "again": {
+      "name": "Käynnistä uudelleen",
+      "anew": "Käynnistä uudelleen alusta",
+      "goesOn": "Sama pyyntö jatkuu sillä, mitä se oli jo löytänyt. Mitään ei lähetetä toisen kerran.",
+      "about": "Vastaan samaan viestiin alusta. Tämä vastaus säilyy: viestisi alla olevat nuolet vievät vastauksesta toiseen. Se maksaa yhtä paljon kuin uusi pyyntö."
+    },
     "edit": "Muokkaa",
     "editing": "Olet muokkaamassa viestiä",
     "editLeave": "Jätä se ennalleen",

@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Ändra ett meddelande",
-        "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas.",
-        "value_on": "På: personer ändrar meddelanden de har skickat",
+        "about": "Människor ändrar ett meddelande de skickat, eller startar det igen som det var, och Bragnan svarar på det igen därifrån. Den första versionen av konversationen finns kvar, och pilarna under meddelandet går från den ena till den andra. Avstängt kan inget meddelande längre ändras, och ett som startas igen från början skickas en andra gång; de versioner som redan finns kan fortfarande läsas.",
+        "value_on": "På: människor ändrar meddelanden de skickat, eller startar dem igen",
         "value_off": "Av: ett meddelande förblir som det skickades"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Alternativ för detta meddelande",
     "whole": "Se hela meddelandet",
     "yours": "Din förfrågan",
+    "again": {
+      "name": "Starta igen",
+      "anew": "Starta igen från början",
+      "goesOn": "Samma förfrågan fortsätter med det den redan hade hittat. Inget skickas en andra gång.",
+      "about": "Jag svarar på samma meddelande från början. Detta svar finns kvar: pilarna under ditt meddelande går från den ena till den andra. Det kostar lika mycket som en ny förfrågan."
+    },
     "edit": "Redigera",
     "editing": "Du ändrar ett meddelande",
     "editLeave": "Låt det vara som det var",

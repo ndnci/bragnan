@@ -924,6 +924,7 @@ export const EFFECTS: Record<string, Effect> = {
   "POST /api/v1/runs/{id}/cancel": run({ cancel_requested: true }),
   "POST /api/v1/runs/{id}/pause": run({ pause_requested: true }),
   "POST /api/v1/runs/{id}/resume": run({ pause_requested: false }),
+  // One that goes on: from the beginning, it is a request of its own (`api.ts`).
   "POST /api/v1/runs/{id}/retry": run({
     status: "queued",
     error_code: null,

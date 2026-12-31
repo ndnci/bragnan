@@ -309,7 +309,7 @@
       "unknown": "我不认识此命令。发送 {help} 查看命令列表。",
       "fresh": "新对话已开始。您想做什么？",
       "nothing_to_stop": "此聊天中没有正在进行的操作。要取消关联，请发送 {unlink}。",
-      "nothing_to_retry": "您在此的上一次请求并未失败：无需重试。",
+      "nothing_to_retry": "这里没有可重试的内容：您的上一个请求仍在进行中，或者您还没有提出任何请求。",
       "retried": "我正在重试。",
       "open": "您的 Bragnan：{url}",
       "nothing_going": "当前没有进行中的任务。",

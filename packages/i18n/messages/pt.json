@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Alterar uma mensagem",
-        "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas.",
-        "value_on": "Ativado: as pessoas alteram as mensagens que enviaram",
+        "about": "As pessoas alteram uma mensagem que enviaram, ou relançam-na tal como estava, e o Bragnan responde-lhe outra vez a partir daí. A primeira versão da conversa mantém-se, e as setas por baixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode ser alterada, e uma relançada desde o início é enviada uma segunda vez; as versões já existentes continuam a poder ser lidas.",
+        "value_on": "Ativado: as pessoas alteram as mensagens que enviaram, ou relançam-nas",
         "value_off": "Desativado: uma mensagem permanece como foi enviada"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Opções para esta mensagem",
     "whole": "Ver a mensagem completa",
     "yours": "Seu pedido",
+    "again": {
+      "name": "Relançar",
+      "anew": "Relançar desde o início",
+      "goesOn": "O mesmo pedido continua com o que já tinha encontrado. Nada é enviado uma segunda vez.",
+      "about": "Respondo à mesma mensagem desde o início. Esta resposta mantém-se: as setas por baixo da sua mensagem vão de uma para a outra. Custa tanto como um novo pedido."
+    },
     "edit": "Editar",
     "editing": "Está a alterar uma mensagem",
     "editLeave": "Deixar como estava",

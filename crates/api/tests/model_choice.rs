@@ -688,3 +688,45 @@ async fn an_administrator_can_turn_off_accepting_everything() {
     let (s, _) = bob.send("PUT", &uri, json!({ "accept_all": false })).await;
     assert_eq!(s, StatusCode::OK);
 }
+
+#[tokio::test]
+async fn a_request_is_launched_again_without_its_message_being_sent_twice() {
+    let (db, ada, bob, _, _) = instance().await;
+    let (_, v) = bob.ask(json!({})).await;
+    let first = v["run"]["id"].clone();
+    let uri = format!("/runs/{}/retry", first.as_str().unwrap());
+    // Not while it works, whichever way.
+    for anew in [false, true] {
+        let (s, v) = bob.send("POST", &uri, json!({ "anew": anew })).await;
+        assert_eq!(s, StatusCode::CONFLICT, "{v}");
+    }
+    settle(&db).await;
+    let (s, _) = ada.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    // It was stopped: the same request goes on.
+    let (s, v) = bob.send("POST", &uri, json!({})).await;
+    assert_eq!(
+        (s, &v["id"], &v["status"]),
+        (StatusCode::OK, &first, &json!("queued")),
+        "{v}"
+    );
+    settle(&db).await;
+    // From the beginning, it is another one.
+    let (s, now) = bob.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!(s, StatusCode::OK, "{now}");
+    assert_ne!(now["id"], first);
+    assert_eq!(now["status"], "queued", "{now}");
+}
+
+#[tokio::test]
+async fn a_request_is_not_answered_anew_where_messages_have_no_versions() {
+    let (db, _, bob, _, _) = instance_with(&[("BRAGNAN_FEATURE_EDIT_MESSAGES", "off")]).await;
+    let (_, v) = bob.ask(json!({})).await;
+    settle(&db).await;
+    let uri = format!("/runs/{}/retry", v["run"]["id"].as_str().unwrap());
+    let (s, v) = bob.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("anew", "feature_off"))
+    );
+}

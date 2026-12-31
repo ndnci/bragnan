@@ -152,6 +152,9 @@ message (“2 of 3”) go from one version to the other, and what you ask then g
 is changed once its answer is over, or stopped. In the terminal: `/edit` and `/back`. An administrator turns it off in
 **Administration → Features**. ([ADR-0199](../architecture/adr/0199-versions-of-a-conversation.md))
 
+**The same words again?** **Launch again**, in the same menu and at the top of the answer: a request that failed or was stopped goes on with what
+it had found, and one that was answered gets another answer beside the first. ([Launch a request again](answers.md#launch-a-request-again))
+
 ## Settings from the chat
 
 Ask "is there a dark mode?" or "no notifications after 10 pm": Bragnan finds the setting, says

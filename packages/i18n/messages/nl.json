@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Bericht wijzigen",
-        "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen.",
-        "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden",
+        "about": "Mensen wijzigen een bericht dat ze hebben verzonden, of starten het opnieuw zoals het was, en Bragnan beantwoordt het vanaf daar opnieuw. De eerste versie van het gesprek blijft staan, en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan geen enkel bericht meer worden gewijzigd, en een bericht dat opnieuw vanaf het begin wordt gestart, wordt een tweede keer verzonden; de versies die er al zijn, kunnen nog steeds worden gelezen.",
+        "value_on": "Aan: mensen wijzigen de berichten die ze hebben verzonden, of starten ze opnieuw",
         "value_off": "Uit: een bericht blijft zoals het is verzonden"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Opties voor dit bericht",
     "whole": "Bekijk het volledige bericht",
     "yours": "Uw verzoek",
+    "again": {
+      "name": "Opnieuw starten",
+      "anew": "Opnieuw starten vanaf het begin",
+      "goesOn": "Hetzelfde verzoek gaat verder met wat het al had gevonden. Er wordt niets een tweede keer verzonden.",
+      "about": "Ik beantwoord hetzelfde bericht vanaf het begin. Dit antwoord blijft staan: de pijlen onder je bericht gaan van de ene naar de andere. Het kost evenveel als een nieuw verzoek."
+    },
     "edit": "Bewerken",
     "editing": "Je bent een bericht aan het wijzigen",
     "editLeave": "Laten zoals het was",

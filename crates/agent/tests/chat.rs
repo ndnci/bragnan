@@ -968,18 +968,29 @@ async fn a_new_conversation_a_stop_and_a_second_try_from_a_chat() {
     assert_ne!(seen[1], seen[2]);
     assert_eq!(seen[2], seen[3]);
 
-    // A second try is only for a request that failed, and its answer comes to the chat.
-    assert!(said(&told(&db, &cl, &calls, 6, "/retry").await).contains("did not fail"));
+    // A second try of a request that was answered is another answer to the same message, in the chat too.
     let run = chat_run(&db).await;
-    sqlx::query("UPDATE runs SET status = 'failed' WHERE id = $1")
-        .bind(run)
-        .execute(db.system())
-        .await
-        .unwrap();
-    told(&db, &cl, &calls, 7, "/retry").await;
-    run_once(&db, ada, run).await;
-    assert_eq!(status(&db, ada, run).await, "succeeded");
+    told(&db, &cl, &calls, 6, "/retry").await;
+    let anew = chat_run(&db).await;
+    assert_ne!(anew, run);
+    assert!(said(&told(&db, &cl, &calls, 7, "/retry").await).contains("is still working"));
+    run_once(&db, ada, anew).await;
     assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    assert_eq!(conversation(&db, anew).await, seen[3]);
+    // One that failed or was stopped goes on: the same one.
+    for (id, ended) in [(71, "failed"), (72, "cancelled")] {
+        sqlx::query("UPDATE runs SET status = $2::run_status WHERE id = $1")
+            .bind(anew)
+            .bind(ended)
+            .execute(db.system())
+            .await
+            .unwrap();
+        told(&db, &cl, &calls, id, "/retry").await;
+        assert_eq!(chat_run(&db).await, anew);
+        run_once(&db, ada, anew).await;
+        assert_eq!(status(&db, ada, anew).await, "succeeded");
+        assert_eq!(chat::relay(&db, &cl).await.unwrap(), 1);
+    }
 
     // Stopping keeps the link, and is said once by the relay.
     told(&db, &cl, &calls, 8, "Something long").await;

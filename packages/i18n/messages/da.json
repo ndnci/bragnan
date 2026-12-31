@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Ændring af en besked",
-        "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses.",
-        "value_on": "Til: folk ændrer de beskeder, de har sendt",
+        "about": "Folk ændrer en besked, de har sendt, eller starter den igen, som den var, og Bragnan besvarer den igen derfra. Den første version af samtalen bliver stående, og pilene under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres, og en, der startes igen fra begyndelsen, sendes en anden gang; de versioner, der allerede er der, kan stadig læses.",
+        "value_on": "Til: folk ændrer de beskeder, de har sendt, eller starter dem igen",
         "value_off": "Fra: en besked forbliver, som den blev sendt"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Indstillinger for denne besked",
     "whole": "Se hele beskeden",
     "yours": "Din anmodning",
+    "again": {
+      "name": "Start igen",
+      "anew": "Start igen fra begyndelsen",
+      "goesOn": "Den samme anmodning fortsætter med det, den allerede havde fundet. Intet sendes en anden gang.",
+      "about": "Jeg besvarer den samme besked fra begyndelsen. Dette svar bliver stående: pilene under din besked går fra den ene til den anden. Det koster lige så meget som en ny anmodning."
+    },
     "edit": "Rediger",
     "editing": "Du ændrer en besked",
     "editLeave": "Lad det være som det var",

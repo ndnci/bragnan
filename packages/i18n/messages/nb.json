@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Endre en melding",
-        "about": "Personer endrer en melding de har sendt, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir værende, og piler under meldingen går fra den ene til den andre. Slått av, kan ingen melding lenger endres; versjonene som allerede finnes kan fortsatt leses.",
-        "value_on": "På: personer endrer meldingene de har sendt",
+        "about": "Personer endrer en melding de har sendt, eller starter den på nytt slik den var, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir stående, og pilene under meldingen går fra den ene til den andre. Slått av, kan ingen melding endres lenger, og en som startes på nytt fra begynnelsen, sendes en gang til; versjonene som allerede finnes, kan fortsatt leses.",
+        "value_on": "På: personer endrer meldingene de har sendt, eller starter dem på nytt",
         "value_off": "Av: en melding forblir slik den ble sendt"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Alternativer for denne meldingen",
     "whole": "Se hele meldingen",
     "yours": "Din forespørsel",
+    "again": {
+      "name": "Start på nytt",
+      "anew": "Start på nytt fra begynnelsen",
+      "goesOn": "Den samme forespørselen fortsetter med det den allerede hadde funnet. Ingenting sendes en gang til.",
+      "about": "Jeg svarer på den samme meldingen fra begynnelsen. Dette svaret blir stående: pilene under meldingen din går fra det ene til det andre. Det koster like mye som en ny forespørsel."
+    },
     "edit": "Rediger",
     "editing": "Du endrer en melding",
     "editLeave": "La det være som det var",

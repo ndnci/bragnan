@@ -309,7 +309,7 @@
       "unknown": "Ik ken dit commando niet. Stuur {help} voor de lijst.",
       "fresh": "Hier begint een nieuw gesprek. Wat wil je doen?",
       "nothing_to_stop": "Er wordt niets gedaan in deze chat. Stuur {unlink} om deze te ontkoppelen.",
-      "nothing_to_retry": "Je laatste verzoek hier is niet mislukt: er is niets om opnieuw te proberen.",
+      "nothing_to_retry": "Er is hier niets om opnieuw te proberen: je laatste verzoek is nog bezig, of je hebt nog niets gevraagd.",
       "retried": "Ik probeer het opnieuw.",
       "open": "Jouw Bragnan: {url}",
       "nothing_going": "Er is niets gaande.",

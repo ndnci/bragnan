@@ -309,7 +309,7 @@
       "unknown": "I do not know this command. Send {help} for the list.",
       "fresh": "A new conversation starts here. What would you like to do?",
       "nothing_to_stop": "Nothing is being done in this chat. To unlink it, send {unlink}.",
-      "nothing_to_retry": "Your last request here did not fail: there is nothing to try again.",
+      "nothing_to_retry": "There is nothing to try again here: your last request is still working, or you have not asked anything yet.",
       "retried": "I am trying again.",
       "open": "Your Bragnan: {url}",
       "nothing_going": "Nothing is under way.",

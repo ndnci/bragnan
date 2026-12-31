@@ -104,6 +104,20 @@ Press the thumb down under it. Say why with a press (not what you asked, somethi
 you like, then choose **Answer again**, or **Answer again and check**. It becomes your next message, in the same conversation. Nothing else is kept of
 it, and nobody else sees it.
 
+## Launch a request again
+
+You never have to write "go on" or send the same message twice. The round arrow at the top of an answer, and **Launch again** in the menu of your
+message, do it:
+
+- a request that failed, or that you stopped, **goes on** with what it had already found;
+- one that was answered gets **another answer** from the beginning. The first one stays: the arrows under your message (2 of 3) go from
+  one to the other. It costs as much as a new request.
+
+For a request that failed or was stopped, the menu also has **Launch again from the beginning**. In a chat app it is `/retry`, in a terminal
+`bragnan requests retry`, with `--anew` to begin again. What was already done, such as a file or a message sent, is not undone.
+
+An administrator can turn the versions of a message off (**Features**, Changing a message): a request that was answered is then sent a second time.
+
 ## Videos and sounds of other sites
 
 A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify, alone on its line in an answer, has a **Play here** button. PeerTube has it

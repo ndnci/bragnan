@@ -15,7 +15,7 @@ import { mix, overSky, useTheme } from "../theme";
 import { CompareModels } from "./CompareModels";
 import { FirstNote } from "./FirstNote";
 import { MessageVersions, type Versions } from "./MessageVersions";
-import { MessageMenu } from "./MessageMenu";
+import { MessageMenu, type Again } from "./MessageMenu";
 import { Text } from "@/ui/Text";
 
 /** How far the tail goes out of the bubble. */
@@ -72,6 +72,7 @@ export function Asked({
   id,
   busy,
   onDeleted,
+  again,
   onEdit,
   edited = false,
   onCompared,
@@ -85,6 +86,8 @@ export function Asked({
   busy: boolean;
   /** The request is no more: something else takes its place. The conversation hears of it by itself (`useDeleted`). */
   onDeleted?: () => void;
+  /** Launches the request again; none while nothing is known of how it ended. */
+  again?: Again;
   /** Takes it back where messages are written, to change it. */
   onEdit?: () => void;
   /** It is being changed there. */
@@ -176,6 +179,7 @@ export function Asked({
           busy={busy}
           onWhole={cut ? () => void show() : undefined}
           onCopy={() => void copy()}
+          again={again}
           onEdit={onEdit}
           onCompare={onCompared && (() => setComparing(true))}
           onDeleted={onDeleted}

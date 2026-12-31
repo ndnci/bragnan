@@ -14944,8 +14944,8 @@
       },
       "feature_edit_messages": {
         "name": "Modificare un messaggio",
-        "about": "Le persone modificano un messaggio che hanno inviato, e Bragnan risponde di nuovo da lì. La prima versione della conversazione rimane, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato; le versioni già presenti possono ancora essere lette.",
-        "value_on": "Attivo: le persone modificano i messaggi che hanno inviato",
+        "about": "Le persone modificano un messaggio che hanno inviato, oppure lo rilanciano così com'era, e Bragnan risponde di nuovo da lì. La prima versione della conversazione resta, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato, e uno rilanciato dall'inizio viene inviato una seconda volta; le versioni già presenti possono comunque essere lette.",
+        "value_on": "Attivo: le persone modificano i messaggi che hanno inviato, oppure li rilanciano",
         "value_off": "Disattivo: un messaggio rimane come inviato"
       },
       "feature_thoughts": {
@@ -16624,6 +16624,12 @@
     "options": "Opzioni per questo messaggio",
     "whole": "Vedi il messaggio completo",
     "yours": "La tua richiesta",
+    "again": {
+      "name": "Rilancia",
+      "anew": "Rilancia dall'inizio",
+      "goesOn": "La stessa richiesta prosegue con ciò che aveva già trovato. Nulla viene inviato una seconda volta.",
+      "about": "Rispondo allo stesso messaggio dall'inizio. Questa risposta resta: le frecce sotto il tuo messaggio vanno dall'una all'altra. Costa quanto una nuova richiesta."
+    },
     "edit": "Modifica",
     "editing": "Stai modificando un messaggio",
     "editLeave": "Lascia com’era",

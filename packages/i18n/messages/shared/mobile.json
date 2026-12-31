@@ -680,6 +680,12 @@
       "options": "Options for this message",
       "whole": "See the whole message",
       "yours": "Your request",
+      "again": {
+        "name": "Launch again",
+        "anew": "Launch again from the beginning",
+        "goesOn": "The same request goes on with what it had already found. Nothing is sent a second time.",
+        "about": "I answer the same message from the beginning. This answer stays: the arrows under your message go from one to the other. It costs as much as a new request."
+      },
       "edit": "Edit",
       "editing": "You are changing a message",
       "editLeave": "Leave it as it was",
@@ -1356,7 +1362,7 @@
         },
         "edit_messages": {
           "name": "Changing a message",
-          "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read."
+          "about": "People change a message they sent, or launch it again as it was, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more, and one launched again from the beginning is sent a second time; the versions already there can still be read."
         },
         "thoughts": {
           "name": "What Bragnan thinks",
@@ -3959,6 +3965,12 @@
       "options": "Options de ce message",
       "whole": "Voir le message complet",
       "yours": "Votre demande",
+      "again": {
+        "name": "Relancer",
+        "anew": "Relancer depuis le début",
+        "goesOn": "La même demande continue avec ce qu’elle avait déjà trouvé. Rien n’est envoyé une deuxième fois.",
+        "about": "Je réponds au même message depuis le début. Cette réponse reste : les flèches sous votre message vont de l’une à l’autre. Cela coûte autant qu’une nouvelle demande."
+      },
       "edit": "Modifier",
       "editing": "Vous modifiez un message",
       "editLeave": "Le laisser tel quel",
@@ -4635,7 +4647,7 @@
         },
         "edit_messages": {
           "name": "Modifier un message",
-          "about": "Chacun peut modifier un message déjà envoyé, et Bragnan y répond à nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message permettent de passer de l’une à l’autre. Désactivé, aucun message ne peut plus être modifié ; les versions déjà existantes peuvent encore être lues."
+          "about": "Chacun modifie un message qu’il a envoyé, ou le relance tel quel, et Bragnan y répond de nouveau à partir de là. La première version de la conversation reste, et des flèches sous le message vont de l’une à l’autre. Désactivé, plus aucun message ne peut être modifié, et un message relancé depuis le début est envoyé une deuxième fois ; les versions déjà là restent lisibles."
         },
         "thoughts": {
           "name": "Ce que Bragnan pense",
@@ -7238,6 +7250,12 @@
       "options": "Opciones para este mensaje",
       "whole": "Ver el mensaje completo",
       "yours": "Tu solicitud",
+      "again": {
+        "name": "Lanzar de nuevo",
+        "anew": "Lanzar de nuevo desde el principio",
+        "goesOn": "La misma solicitud continúa con lo que ya había encontrado. No se envía nada por segunda vez.",
+        "about": "Respondo el mismo mensaje desde el principio. Esta respuesta se conserva: las flechas debajo de tu mensaje van de una a la otra. Cuesta lo mismo que una nueva solicitud."
+      },
       "edit": "Editar",
       "editing": "Estás cambiando un mensaje",
       "editLeave": "Dejarlo como estaba",
@@ -7914,7 +7932,7 @@
         },
         "edit_messages": {
           "name": "Cambiar un mensaje",
-          "about": "Las personas cambian un mensaje que enviaron, y Bragnan lo responde nuevamente desde allí. La primera versión de la conversación permanece, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje; las versiones ya existentes aún se pueden leer."
+          "about": "Las personas cambian un mensaje que enviaron, o lo lanzan de nuevo tal como estaba, y Bragnan lo responde otra vez desde ahí. La primera versión de la conversación se conserva, y las flechas debajo del mensaje van de una a la otra. Desactivado, ya no se puede cambiar ningún mensaje, y uno lanzado de nuevo desde el principio se envía por segunda vez; las versiones que ya están se pueden seguir leyendo."
         },
         "thoughts": {
           "name": "Lo que piensa Bragnan",
@@ -10517,6 +10535,12 @@
       "options": "Opzioni per questo messaggio",
       "whole": "Vedi il messaggio completo",
       "yours": "La tua richiesta",
+      "again": {
+        "name": "Rilancia",
+        "anew": "Rilancia dall'inizio",
+        "goesOn": "La stessa richiesta prosegue con ciò che aveva già trovato. Nulla viene inviato una seconda volta.",
+        "about": "Rispondo allo stesso messaggio dall'inizio. Questa risposta resta: le frecce sotto il tuo messaggio vanno dall'una all'altra. Costa quanto una nuova richiesta."
+      },
       "edit": "Modifica",
       "editing": "Stai modificando un messaggio",
       "editLeave": "Lascia com’era",
@@ -11193,7 +11217,7 @@
         },
         "edit_messages": {
           "name": "Modificare un messaggio",
-          "about": "Le persone modificano un messaggio che hanno inviato, e Bragnan risponde di nuovo da lì. La prima versione della conversazione rimane, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato; le versioni già presenti possono ancora essere lette."
+          "about": "Le persone modificano un messaggio che hanno inviato, oppure lo rilanciano così com'era, e Bragnan risponde di nuovo da lì. La prima versione della conversazione resta, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato, e uno rilanciato dall'inizio viene inviato una seconda volta; le versioni già presenti possono comunque essere lette."
         },
         "thoughts": {
           "name": "Cosa pensa Bragnan",
@@ -13796,6 +13820,12 @@
       "options": "Optionen für diese Nachricht",
       "whole": "Die gesamte Nachricht anzeigen",
       "yours": "Deine Anfrage",
+      "again": {
+        "name": "Erneut starten",
+        "anew": "Von Anfang an erneut starten",
+        "goesOn": "Dieselbe Anfrage wird mit dem fortgesetzt, was sie bereits gefunden hat. Nichts wird ein zweites Mal gesendet.",
+        "about": "Ich beantworte dieselbe Nachricht von Anfang an. Diese Antwort bleibt bestehen: Die Pfeile unter deiner Nachricht führen von einer zur anderen. Es kostet so viel wie eine neue Anfrage."
+      },
       "edit": "Bearbeiten",
       "editing": "Du änderst eine Nachricht",
       "editLeave": "Unverändert lassen",
@@ -14472,7 +14502,7 @@
         },
         "edit_messages": {
           "name": "Nachricht ändern",
-          "about": "Personen ändern eine von ihnen gesendete Nachricht, und Bragnan antwortet erneut von dort aus. Die erste Version der Unterhaltung bleibt erhalten, und Pfeile unter der Nachricht zeigen von einer zur anderen. Wenn deaktiviert, kann keine Nachricht mehr geändert werden; die bereits vorhandenen Versionen können weiterhin gelesen werden."
+          "about": "Personen ändern eine von ihnen gesendete Nachricht oder starten sie erneut so, wie sie war, und Bragnan antwortet darauf wieder von dort aus. Die erste Version der Unterhaltung bleibt bestehen, und Pfeile unter der Nachricht führen von einer zur anderen. Ist dies ausgeschaltet, kann keine Nachricht mehr geändert werden, und eine von Anfang an erneut gestartete wird ein zweites Mal gesendet; die bereits vorhandenen Versionen können weiterhin gelesen werden."
         },
         "thoughts": {
           "name": "Was Bragnan denkt",
@@ -17075,6 +17105,12 @@
       "options": "Opties voor dit bericht",
       "whole": "Bekijk het volledige bericht",
       "yours": "Uw verzoek",
+      "again": {
+        "name": "Opnieuw starten",
+        "anew": "Opnieuw starten vanaf het begin",
+        "goesOn": "Hetzelfde verzoek gaat verder met wat het al had gevonden. Er wordt niets een tweede keer verzonden.",
+        "about": "Ik beantwoord hetzelfde bericht vanaf het begin. Dit antwoord blijft staan: de pijlen onder je bericht gaan van de ene naar de andere. Het kost evenveel als een nieuw verzoek."
+      },
       "edit": "Bewerken",
       "editing": "Je bent een bericht aan het wijzigen",
       "editLeave": "Laten zoals het was",
@@ -17751,7 +17787,7 @@
         },
         "edit_messages": {
           "name": "Bericht wijzigen",
-          "about": "Mensen wijzigen een bericht dat ze hebben verzonden, en Bragnan antwoordt opnieuw vanaf dat punt. De eerste versie van het gesprek blijft behouden en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan er geen bericht meer worden gewijzigd; de reeds aanwezige versies kunnen nog worden gelezen."
+          "about": "Mensen wijzigen een bericht dat ze hebben verzonden, of starten het opnieuw zoals het was, en Bragnan beantwoordt het vanaf daar opnieuw. De eerste versie van het gesprek blijft staan, en pijlen onder het bericht gaan van de ene naar de andere. Uitgeschakeld kan geen enkel bericht meer worden gewijzigd, en een bericht dat opnieuw vanaf het begin wordt gestart, wordt een tweede keer verzonden; de versies die er al zijn, kunnen nog steeds worden gelezen."
         },
         "thoughts": {
           "name": "Wat Bragnan denkt",
@@ -20354,6 +20390,12 @@
       "options": "Opções para esta mensagem",
       "whole": "Ver a mensagem completa",
       "yours": "Seu pedido",
+      "again": {
+        "name": "Relançar",
+        "anew": "Relançar desde o início",
+        "goesOn": "O mesmo pedido continua com o que já tinha encontrado. Nada é enviado uma segunda vez.",
+        "about": "Respondo à mesma mensagem desde o início. Esta resposta mantém-se: as setas por baixo da sua mensagem vão de uma para a outra. Custa tanto como um novo pedido."
+      },
       "edit": "Editar",
       "editing": "Está a alterar uma mensagem",
       "editLeave": "Deixar como estava",
@@ -21030,7 +21072,7 @@
         },
         "edit_messages": {
           "name": "Alterar uma mensagem",
-          "about": "As pessoas alteram uma mensagem que enviaram, e o Bragnan responde novamente a partir daí. A primeira versão da conversa permanece, e setas abaixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode mais ser alterada; as versões já existentes ainda podem ser lidas."
+          "about": "As pessoas alteram uma mensagem que enviaram, ou relançam-na tal como estava, e o Bragnan responde-lhe outra vez a partir daí. A primeira versão da conversa mantém-se, e as setas por baixo da mensagem vão de uma para a outra. Desativado, nenhuma mensagem pode ser alterada, e uma relançada desde o início é enviada uma segunda vez; as versões já existentes continuam a poder ser lidas."
         },
         "thoughts": {
           "name": "O que Bragnan pensa",
@@ -23633,6 +23675,12 @@
       "options": "Alternativ för detta meddelande",
       "whole": "Se hela meddelandet",
       "yours": "Din förfrågan",
+      "again": {
+        "name": "Starta igen",
+        "anew": "Starta igen från början",
+        "goesOn": "Samma förfrågan fortsätter med det den redan hade hittat. Inget skickas en andra gång.",
+        "about": "Jag svarar på samma meddelande från början. Detta svar finns kvar: pilarna under ditt meddelande går från den ena till den andra. Det kostar lika mycket som en ny förfrågan."
+      },
       "edit": "Redigera",
       "editing": "Du ändrar ett meddelande",
       "editLeave": "Låt det vara som det var",
@@ -24309,7 +24357,7 @@
         },
         "edit_messages": {
           "name": "Ändra ett meddelande",
-          "about": "Personer ändrar ett meddelande de har skickat, och Bragnan svarar igen från det. Den första versionen av konversationen finns kvar, och pilar under meddelandet går från en till den andra. Stängs av, inget meddelande kan ändras längre; de versioner som redan finns kan fortfarande läsas."
+          "about": "Människor ändrar ett meddelande de skickat, eller startar det igen som det var, och Bragnan svarar på det igen därifrån. Den första versionen av konversationen finns kvar, och pilarna under meddelandet går från den ena till den andra. Avstängt kan inget meddelande längre ändras, och ett som startas igen från början skickas en andra gång; de versioner som redan finns kan fortfarande läsas."
         },
         "thoughts": {
           "name": "Vad Bragnan tänker",
@@ -26912,6 +26960,12 @@
       "options": "Indstillinger for denne besked",
       "whole": "Se hele beskeden",
       "yours": "Din anmodning",
+      "again": {
+        "name": "Start igen",
+        "anew": "Start igen fra begyndelsen",
+        "goesOn": "Den samme anmodning fortsætter med det, den allerede havde fundet. Intet sendes en anden gang.",
+        "about": "Jeg besvarer den samme besked fra begyndelsen. Dette svar bliver stående: pilene under din besked går fra den ene til den anden. Det koster lige så meget som en ny anmodning."
+      },
       "edit": "Rediger",
       "editing": "Du ændrer en besked",
       "editLeave": "Lad det være som det var",
@@ -27588,7 +27642,7 @@
         },
         "edit_messages": {
           "name": "Ændring af en besked",
-          "about": "Folk ændrer en besked, de har sendt, og Bragnan svarer igen derfra. Den første version af samtalen forbliver, og pile under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres; de allerede eksisterende versioner kan stadig læses."
+          "about": "Folk ændrer en besked, de har sendt, eller starter den igen, som den var, og Bragnan besvarer den igen derfra. Den første version af samtalen bliver stående, og pilene under beskeden går fra den ene til den anden. Slået fra kan ingen besked længere ændres, og en, der startes igen fra begyndelsen, sendes en anden gang; de versioner, der allerede er der, kan stadig læses."
         },
         "thoughts": {
           "name": "Hvad Bragnan tænker",
@@ -30191,6 +30245,12 @@
       "options": "Alternativer for denne meldingen",
       "whole": "Se hele meldingen",
       "yours": "Din forespørsel",
+      "again": {
+        "name": "Start på nytt",
+        "anew": "Start på nytt fra begynnelsen",
+        "goesOn": "Den samme forespørselen fortsetter med det den allerede hadde funnet. Ingenting sendes en gang til.",
+        "about": "Jeg svarer på den samme meldingen fra begynnelsen. Dette svaret blir stående: pilene under meldingen din går fra det ene til det andre. Det koster like mye som en ny forespørsel."
+      },
       "edit": "Rediger",
       "editing": "Du endrer en melding",
       "editLeave": "La det være som det var",
@@ -30867,7 +30927,7 @@
         },
         "edit_messages": {
           "name": "Endre en melding",
-          "about": "Personer endrer en melding de har sendt, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir værende, og piler under meldingen går fra den ene til den andre. Slått av, kan ingen melding lenger endres; versjonene som allerede finnes kan fortsatt leses."
+          "about": "Personer endrer en melding de har sendt, eller starter den på nytt slik den var, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir stående, og pilene under meldingen går fra den ene til den andre. Slått av, kan ingen melding endres lenger, og en som startes på nytt fra begynnelsen, sendes en gang til; versjonene som allerede finnes, kan fortsatt leses."
         },
         "thoughts": {
           "name": "Hva Bragnan tenker",
@@ -33470,6 +33530,12 @@
       "options": "Tämän viestin asetukset",
       "whole": "Näe koko viesti",
       "yours": "Pyyntösi",
+      "again": {
+        "name": "Käynnistä uudelleen",
+        "anew": "Käynnistä uudelleen alusta",
+        "goesOn": "Sama pyyntö jatkuu sillä, mitä se oli jo löytänyt. Mitään ei lähetetä toisen kerran.",
+        "about": "Vastaan samaan viestiin alusta. Tämä vastaus säilyy: viestisi alla olevat nuolet vievät vastauksesta toiseen. Se maksaa yhtä paljon kuin uusi pyyntö."
+      },
       "edit": "Muokkaa",
       "editing": "Olet muokkaamassa viestiä",
       "editLeave": "Jätä se ennalleen",
@@ -34146,7 +34212,7 @@
         },
         "edit_messages": {
           "name": "Viestin muuttaminen",
-          "about": "Ihmiset muuttavat lähettämäänsä viestiä, ja Bragnan vastaa siihen uudelleen. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet osoittavat versiosta toiseen. Pois päältä kytkettynä viestiä ei voi enää muuttaa; jo olemassa olevia versioita voi edelleen lukea."
+          "about": "Ihmiset muokkaavat lähettämäänsä viestiä tai käynnistävät sen uudelleen sellaisenaan, ja Bragnan vastaa siihen jälleen siitä kohdasta. Keskustelun ensimmäinen versio säilyy, ja viestin alla olevat nuolet vievät versiosta toiseen. Kun asetus on poistettu käytöstä, mitään viestiä ei voi enää muokata, ja alusta uudelleen käynnistetty viesti lähetetään toisen kerran; jo olemassa olevia versioita voi silti lukea."
         },
         "thoughts": {
           "name": "Mitä Bragnan ajattelee",
@@ -36749,6 +36815,12 @@
       "options": "此消息的选项",
       "whole": "查看完整消息",
       "yours": "您的请求",
+      "again": {
+        "name": "重新发起",
+        "anew": "从头重新发起",
+        "goesOn": "同一请求会基于已找到的内容继续进行。不会再次发送任何内容。",
+        "about": "我会从头回答同一条消息。此回答会保留：您消息下方的箭头可在两者之间切换。费用与一次新请求相同。"
+      },
       "edit": "编辑",
       "editing": "您正在修改消息",
       "editLeave": "保持原样",
@@ -37425,7 +37497,7 @@
         },
         "edit_messages": {
           "name": "修改消息",
-          "about": "用户可以修改已发送的消息，Bragnan 会从修改后的消息重新回答。对话的第一个版本会保留，消息下方的箭头会指向不同版本。关闭后，消息将无法再修改，但已有的版本仍可查看。"
+          "about": "人们可以修改自己发送的消息，或按原样重新发起，Bragnan 会从那里再次回答。对话的第一个版本会保留，消息下方的箭头可在各版本之间切换。关闭后，任何消息都无法再修改，从头重新发起的消息会再次发送；已有的版本仍可阅读。"
         },
         "thoughts": {
           "name": "Bragnan 的思考内容",
@@ -40028,6 +40100,12 @@
       "options": "このメッセージのオプション",
       "whole": "メッセージ全体を見てください",
       "yours": "あなたのリクエスト",
+      "again": {
+        "name": "再実行",
+        "anew": "最初から再実行",
+        "goesOn": "同じリクエストが、すでに見つけた内容を引き継いで続行されます。二度目に送信されることはありません。",
+        "about": "同じメッセージに最初から回答します。この回答は残ります：メッセージの下の矢印で一方から他方へ移動できます。新しいリクエストと同じコストがかかります。"
+      },
       "edit": "編集",
       "editing": "メッセージを変更しています",
       "editLeave": "元のままにする",
@@ -40704,7 +40782,7 @@
         },
         "edit_messages": {
           "name": "メッセージの変更",
-          "about": "人々は送信したメッセージを変更し、Bragnanがそれに基づいて再度応答します。会話の最初のバージョンは保持され、メッセージの下にある矢印が一方から他方へ向かいます。オフにすると、これ以降メッセージを変更できなくなりますが、既存のバージョンは引き続き読めます。"
+          "about": "人が送信したメッセージを編集したり、元の内容のまま再実行したりすると、Bragnanはそこから再び回答します。会話の最初のバージョンは残り、メッセージの下の矢印で一方から他方へ移動できます。オフにすると、メッセージは編集できなくなり、最初から再実行されたものは二度目に送信されます。既存のバージョンは引き続き閲覧できます。"
         },
         "thoughts": {
           "name": "Bragnanの思考",
@@ -43307,6 +43385,12 @@
       "options": "이 메시지의 옵션",
       "whole": "전체 메시지 보기",
       "yours": "귀하의 요청",
+      "again": {
+        "name": "다시 시작",
+        "anew": "처음부터 다시 시작",
+        "goesOn": "같은 요청이 이미 찾은 내용과 함께 계속됩니다. 아무것도 두 번째로 전송되지 않습니다.",
+        "about": "같은 메시지에 처음부터 다시 답합니다. 이 답변은 남아 있으며, 메시지 아래의 화살표로 서로 오갈 수 있습니다. 새 요청만큼 비용이 듭니다."
+      },
       "edit": "수정",
       "editing": "메시지를 수정 중입니다",
       "editLeave": "그대로 두기",
@@ -43983,7 +44067,7 @@
         },
         "edit_messages": {
           "name": "메시지 변경",
-          "about": "사용자가 보낸 메시지를 변경하면 Bragnan이 그 지점부터 다시 답변합니다. 대화의 첫 번째 버전은 유지되며, 메시지 아래의 화살표가 한 버전에서 다른 버전으로 연결됩니다. 기능을 끄면 더 이상 메시지를 변경할 수 없지만, 이미 존재하는 버전은 계속 읽을 수 있습니다."
+          "about": "사람들이 보낸 메시지를 수정하거나 원래대로 다시 시작하면, Bragnan이 그 지점부터 다시 답합니다. 대화의 첫 번째 버전은 그대로 남고, 메시지 아래의 화살표로 서로 오갈 수 있습니다. 꺼져 있으면 더 이상 메시지를 수정할 수 없으며, 처음부터 다시 시작한 메시지는 두 번째로 전송됩니다. 이미 있는 버전들은 여전히 읽을 수 있습니다."
         },
         "thoughts": {
           "name": "Bragnan이 생각하는 것",
@@ -46586,6 +46670,12 @@
       "options": "خيارات هذه الرسالة",
       "whole": "عرض الرسالة كاملة",
       "yours": "طلبك",
+      "again": {
+        "name": "إعادة الإطلاق",
+        "anew": "إعادة الإطلاق من البداية",
+        "goesOn": "يستمر الطلب نفسه بما وجده بالفعل. لا يُرسل شيء مرة ثانية.",
+        "about": "أجيب على الرسالة نفسها من البداية. تبقى هذه الإجابة: الأسهم أسفل رسالتك تنتقل من واحدة إلى الأخرى. تكلّف بقدر طلب جديد."
+      },
       "edit": "تعديل",
       "editing": "أنت تقوم بتغيير رسالة",
       "editLeave": "تركها كما كانت",
@@ -47262,7 +47352,7 @@
         },
         "edit_messages": {
           "name": "تغيير رسالة",
-          "about": "يغير الأشخاص رسالة أرسلوها، ويجيب Bragnan عليها من هناك. يظل الإصدار الأول من المحادثة، وتنتقل الأسهم تحت الرسالة من واحد إلى الآخر. عند إيقاف التشغيل، لا يمكن تغيير أي رسالة بعد الآن؛ لا يزال بالإمكان قراءة الإصدارات الموجودة."
+          "about": "يغيّر الأشخاص رسالة أرسلوها، أو يعيدون إطلاقها كما كانت، فيجيب عليها Bragnan مرة أخرى من هناك. تبقى النسخة الأولى من المحادثة، والأسهم أسفل الرسالة تنتقل من واحدة إلى الأخرى. عند الإيقاف، لا يمكن تغيير أي رسالة بعد الآن، والرسالة التي تُعاد من البداية تُرسل مرة ثانية؛ ويمكن مع ذلك قراءة النسخ الموجودة بالفعل."
         },
         "thoughts": {
           "name": "ما يفكر فيه Bragnan",
@@ -49865,6 +49955,12 @@
       "options": "इस संदेश के विकल्प",
       "whole": "पूरा संदेश देखें",
       "yours": "आपका अनुरोध",
+      "again": {
+        "name": "फिर से शुरू करें",
+        "anew": "शुरुआत से फिर से शुरू करें",
+        "goesOn": "वही अनुरोध उसी के साथ आगे बढ़ता है जो उसे पहले ही मिल चुका था। कुछ भी दूसरी बार नहीं भेजा जाता।",
+        "about": "मैं उसी संदेश का जवाब शुरुआत से देता हूँ। यह जवाब बना रहता है: आपके संदेश के नीचे के तीर एक से दूसरे की ओर जाते हैं। इसकी लागत एक नए अनुरोध जितनी होती है।"
+      },
       "edit": "संपादित करें",
       "editing": "आप एक संदेश बदल रहे हैं",
       "editLeave": "इसे जैसा था वैसा ही रहने दें",
@@ -50541,7 +50637,7 @@
         },
         "edit_messages": {
           "name": "संदेश बदलना",
-          "about": "लोग अपने भेजे गए संदेश को बदलते हैं, और Bragnan वहाँ से फिर से उत्तर देता है। बातचीत का पहला संस्करण रहता है, और संदेश के नीचे तीर एक से दूसरे तक जाते हैं। बंद करने पर, कोई भी संदेश अब नहीं बदला जा सकता; पहले से मौजूद संस्करण अभी भी पढ़े जा सकते हैं।"
+          "about": "लोग अपने भेजे गए संदेश को बदलते हैं, या उसे वैसे ही फिर से शुरू करते हैं, और Bragnan वहीं से उसका फिर से जवाब देता है। बातचीत का पहला संस्करण बना रहता है, और संदेश के नीचे के तीर एक से दूसरे की ओर जाते हैं। बंद होने पर, कोई भी संदेश अब बदला नहीं जा सकता, और शुरुआत से फिर से शुरू किया गया संदेश दूसरी बार भेजा जाता है; पहले से मौजूद संस्करण अभी भी पढ़े जा सकते हैं।"
         },
         "thoughts": {
           "name": "Bragnan क्या सोचता है",
@@ -53144,6 +53240,12 @@
       "options": "Bu mesaj üçün seçimlər",
       "whole": "Bütün mesajı gör",
       "yours": "Sizin sorğunuz",
+      "again": {
+        "name": "Yenidən işə sal",
+        "anew": "Əvvəldən yenidən işə sal",
+        "goesOn": "Eyni sorğu artıq tapdığı ilə davam edir. Heç nə ikinci dəfə göndərilmir.",
+        "about": "Eyni mesaja əvvəldən cavab verirəm. Bu cavab qalır: mesajınızın altındakı oxlar birindən digərinə keçir. Yeni sorğu qədər xərc tələb edir."
+      },
       "edit": "Redaktə et",
       "editing": "Siz mesajı dəyişirsiniz",
       "editLeave": "Olduğu kimi saxla",
@@ -53820,7 +53922,7 @@
         },
         "edit_messages": {
           "name": "Mesajı dəyişmək",
-          "about": "İnsanlar göndərdikləri mesajı dəyişir və Bragnan yenidən oradan cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə, heç bir mesaj dəyişdirilə bilməz; artıq mövcud olan versiyalar hələ də oxuna bilər."
+          "about": "İnsanlar göndərdikləri mesajı dəyişdirir və ya olduğu kimi yenidən işə salır, Bragnan da oradan yenidən cavab verir. Söhbətin ilk versiyası qalır və mesajın altındakı oxlar birindən digərinə keçir. Söndürüldükdə heç bir mesaj artıq dəyişdirilə bilməz və əvvəldən yenidən işə salınan mesaj ikinci dəfə göndərilir; artıq mövcud olan versiyalar hələ də oxuna bilər."
         },
         "thoughts": {
           "name": "Bragnan nə düşünür",
@@ -56423,6 +56525,12 @@
       "options": "Այս հաղորդագրության ընտրանքները",
       "whole": "Տեսնել ամբողջ հաղորդագրությունը",
       "yours": "Ձեր հարցումը",
+      "again": {
+        "name": "Նորից գործարկել",
+        "anew": "Նորից գործարկել սկզբից",
+        "goesOn": "Նույն հարցումը շարունակվում է արդեն գտնվածով։ Ոչինչ երկրորդ անգամ չի ուղարկվում։",
+        "about": "Ես պատասխանում եմ նույն հաղորդագրությանը սկզբից։ Այս պատասխանը մնում է՝ ձեր հաղորդագրության տակ գտնվող սլաքները տանում են մեկից մյուսը։ Այն արժե այնքան, որքան նոր հարցումը։"
+      },
       "edit": "Խմբագրել",
       "editing": "Դուք փոխում եք հաղորդագրություն",
       "editLeave": "Թողնել այնպես, ինչպես կար",
@@ -57099,7 +57207,7 @@
         },
         "edit_messages": {
           "name": "Հաղորդագրության փոփոխում",
-          "about": "Մարդիկ փոխում են իրենց ուղարկած հաղորդագրությունը, և Bragnan-ը նորից պատասխանում է այնտեղից։ Զրույցի առաջին տարբերակը մնում է, և հաղորդագրության տակ գտնվող սլաքները գնում են մեկից մյուսին։ Անջատված վիճակում ոչ մի հաղորդագրություն այլևս չի կարող փոփոխվել; արդեն գոյություն ունեցող տարբերակները դեռ կարելի է կարդալ։"
+          "about": "Մարդիկ փոխում են իրենց ուղարկած հաղորդագրությունը կամ այն նորից գործարկում են այնպես, ինչպես եղել է, և Bragnan-ը դրան նորից պատասխանում է այդտեղից։ Զրույցի առաջին տարբերակը մնում է, և հաղորդագրության տակ գտնվող սլաքները տանում են մեկից մյուսը։ Անջատված վիճակում ոչ մի հաղորդագրություն այլևս չի կարող փոխվել, և սկզբից նորից գործարկվածը երկրորդ անգամ է ուղարկվում։ Արդեն առկա տարբերակները դեռ կարելի է կարդալ։"
         },
         "thoughts": {
           "name": "Ինչ է մտածում Bragnan-ը",
@@ -59702,6 +59810,12 @@
       "options": "ამ შეტყობინების ვარიანტები",
       "whole": "იხილეთ მთელი შეტყობინება",
       "yours": "თქვენი მოთხოვნა",
+      "again": {
+        "name": "ხელახლა გაშვება",
+        "anew": "თავიდან ხელახლა გაშვება",
+        "goesOn": "იგივე მოთხოვნა აგრძელებს მუშაობას იმით, რაც უკვე იპოვა. მეორედ არაფერი იგზავნება.",
+        "about": "მე ვპასუხობ იმავე შეტყობინებას თავიდან. ეს პასუხი რჩება: თქვენი შეტყობინების ქვეშ არსებული ისრები ერთიდან მეორეზე გადადის. ეს იმდენივე ღირს, რამდენიც ახალი მოთხოვნა."
+      },
       "edit": "რედაქტირება",
       "editing": "თქვენ ცვლით შეტყობინებას",
       "editLeave": "დატოვება ისე, როგორც იყო",
@@ -60378,7 +60492,7 @@
         },
         "edit_messages": {
           "name": "შეტყობინების შეცვლა",
-          "about": "ადამიანები ცვლიან მათ მიერ გაგზავნილ შეტყობინებას, და Bragnan პასუხობს მას იქიდან. საუბრის პირველი ვერსია რჩება, და შეტყობინების ქვეშ ისრები მიდის ერთიდან მეორეზე. გამორთვის შემთხვევაში, არცერთი შეტყობინების შეცვლა აღარ შეიძლება; უკვე არსებული ვერსიების წაკითხვა მაინც შეიძლება."
+          "about": "ადამიანები ცვლიან გაგზავნილ შეტყობინებას ან ხელახლა უშვებენ მას ისე, როგორც იყო, და Bragnan კვლავ პასუხობს მას იქიდან. საუბრის პირველი ვერსია რჩება, ხოლო შეტყობინების ქვეშ არსებული ისრები ერთიდან მეორეზე გადადის. გამორთულ მდგომარეობაში ვერცერთი შეტყობინების შეცვლა აღარ შეიძლება, ხოლო თავიდან ხელახლა გაშვებული შეტყობინება მეორედ იგზავნება; უკვე არსებული ვერსიების წაკითხვა კვლავ შესაძლებელია."
         },
         "thoughts": {
           "name": "რას ფიქრობს Bragnan",
@@ -62981,6 +63095,12 @@
       "options": "Bu mesaj için seçenekler",
       "whole": "Mesajın tamamını gör",
       "yours": "Talebiniz",
+      "again": {
+        "name": "Yeniden başlat",
+        "anew": "Baştan yeniden başlat",
+        "goesOn": "Aynı istek, zaten bulduğu şeyle devam eder. Hiçbir şey ikinci kez gönderilmez.",
+        "about": "Aynı mesajı baştan yanıtlıyorum. Bu yanıt kalır: mesajınızın altındaki oklar birinden diğerine gider. Yeni bir istek kadar maliyetlidir."
+      },
       "edit": "Düzenle",
       "editing": "Bir mesajı değiştiriyorsunuz",
       "editLeave": "Olduğu gibi bırak",
@@ -63657,7 +63777,7 @@
         },
         "edit_messages": {
           "name": "Mesajı değiştirme",
-          "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir."
+          "about": "İnsanlar gönderdikleri bir mesajı değiştirir ya da olduğu gibi yeniden başlatır ve Bragnan oradan tekrar yanıtlar. Konuşmanın ilk sürümü kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken hiçbir mesaj artık değiştirilemez ve baştan yeniden başlatılan bir mesaj ikinci kez gönderilir; orada bulunan sürümler yine de okunabilir."
         },
         "thoughts": {
           "name": "Bragnan'ın düşündükleri",
@@ -66260,6 +66380,12 @@
       "options": "Параметры этого сообщения",
       "whole": "Посмотреть всё сообщение",
       "yours": "Ваш запрос",
+      "again": {
+        "name": "Запустить снова",
+        "anew": "Запустить снова с начала",
+        "goesOn": "Тот же запрос продолжается с тем, что уже было найдено. Ничего не отправляется второй раз.",
+        "about": "Я отвечаю на то же сообщение с начала. Этот ответ сохраняется: стрелки под вашим сообщением ведут от одного к другому. Это стоит столько же, сколько новый запрос."
+      },
       "edit": "Изменить",
       "editing": "Вы изменяете сообщение",
       "editLeave": "Оставить как было",
@@ -66936,7 +67062,7 @@
         },
         "edit_messages": {
           "name": "Изменение сообщения",
-          "about": "Люди изменяют отправленное сообщение, и Bragnan отвечает на него заново. Первая версия беседы сохраняется, а стрелки под сообщением ведут от одной к другой. Если выключено, ни одно сообщение больше нельзя изменить; уже существующие версии по-прежнему можно прочитать."
+          "about": "Люди изменяют отправленное сообщение или запускают его снова в исходном виде, и Bragnan отвечает на него заново. Первая версия разговора сохраняется, а стрелки под сообщением ведут от одной к другой. Если выключено, сообщения больше нельзя изменять, а сообщение, запущенное снова с начала, отправляется второй раз; уже существующие версии по-прежнему можно читать."
         },
         "thoughts": {
           "name": "Что думает Bragnan",
@@ -69539,6 +69665,12 @@
       "options": "Параметри цього повідомлення",
       "whole": "Переглянути все повідомлення",
       "yours": "Ваш запит",
+      "again": {
+        "name": "Запустити знову",
+        "anew": "Запустити знову з початку",
+        "goesOn": "Той самий запит продовжується з тим, що вже було знайдено. Нічого не надсилається вдруге.",
+        "about": "Я відповідаю на те саме повідомлення з початку. Ця відповідь залишається: стрілки під вашим повідомленням ведуть від однієї до іншої. Це коштує стільки ж, скільки новий запит."
+      },
       "edit": "Редагувати",
       "editing": "Ви редагуєте повідомлення",
       "editLeave": "Залишити як було",
@@ -70215,7 +70347,7 @@
         },
         "edit_messages": {
           "name": "Зміна повідомлення",
-          "about": "Люди змінюють надіслане повідомлення, і Bragnan відповідає на нього знову з цього місця. Перша версія розмови залишається, а стрілки під повідомленням ведуть від однієї до іншої. Якщо вимкнено, жодне повідомлення більше не можна змінити; вже наявні версії все ще можна читати."
+          "about": "Люди змінюють надіслане повідомлення або запускають його знову таким, яким воно було, і Bragnan відповідає на нього знову з цього місця. Перша версія розмови залишається, а стрілки під повідомленням ведуть від однієї до іншої. Якщо вимкнено, жодне повідомлення більше не можна змінити, а запущене знову з початку надсилається вдруге; наявні версії все ще можна прочитати."
         },
         "thoughts": {
           "name": "Що думає Bragnan",
