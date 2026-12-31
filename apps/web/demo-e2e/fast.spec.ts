@@ -7,6 +7,7 @@ const ME = { features: ["fast", "self_check", "accept_all"] };
 const more = (page: Page) => page.getByRole("button", { name: "Model, deep research, budget…" }).click();
 const box = (page: Page) => page.getByRole("textbox", { name: "Message Bragnan" });
 const send = (page: Page) => page.getByRole("button", { name: "Send", exact: true }).click();
+const marked = (page: Page) => page.getByTestId("marks").locator("[data-mark=fast]");
 const line = (page: Page) => page.getByRole("menuitemcheckbox", { name: /Fast mode/ });
 
 for (const [where, size] of Object.entries({
@@ -34,7 +35,7 @@ for (const [where, size] of Object.entries({
     await expect.poll(async () => (await sent()).length).toBe(2);
     expect((await sent())[1]).toMatchObject({ fast: true });
     expect((await sent())[1]).not.toHaveProperty("research", true);
-    await expect(page.getByTestId("marks").getByText("Fast mode", { exact: true })).toBeVisible();
+    await expect(marked(page)).toBeVisible();
 
     // It is the message's: the next one takes the time it needs.
     await expect(chip).toBeHidden();
@@ -54,7 +55,7 @@ test("the request at work is asked for a fast answer, and given its time back", 
   await line(page).click();
   const chip = page.getByTestId("fast-chip");
   await expect(chip).toBeVisible();
-  await expect(page.getByTestId("marks").getByText("Fast mode", { exact: true })).toBeVisible();
+  await expect(marked(page)).toBeVisible();
   await chip.getByRole("button", { name: "Take the time it needs" }).click();
   await expect(chip).toBeHidden();
   await expect(page.getByTestId("marks")).toBeHidden();
@@ -68,7 +69,7 @@ test("it is offered to a request that has worked for more than ten minutes", asy
   await expect(offer).toContainText("12 minutes");
   await offer.getByRole("button", { name: "Answer in fast mode" }).click();
   await expect(offer).toBeHidden();
-  await expect(page.getByTestId("marks").getByText("Fast mode", { exact: true })).toBeVisible();
+  await expect(marked(page)).toBeVisible();
 });
 
 test("an administrator who turned it off leaves nothing of it", async ({ page }) => {
