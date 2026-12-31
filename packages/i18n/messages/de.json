@@ -239,7 +239,19 @@
       "quiet": "Es wurde noch nichts verstanden. Sprich etwas näher ans Mikrofon oder starte erneut.",
       "again": "Erneut starten",
       "againInfo": "Schließt das Mikrofon und öffnet es noch einmal. Was bereits verstanden wurde, bleibt erhalten.",
-      "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme."
+      "failed": "Die Spracherkennung des Browsers hat nicht geantwortet. Versuche es noch einmal oder wähle in den Einstellungen eine andere Stimme.",
+      "device": "Die Diktierfunktion dieses Geräts antwortet nicht. Das ist ein Fehler von iPhones und iPads seit iOS 27. Schließe Bragnan vollständig und öffne es erneut, oder verwende das Mikrofon der Tastatur. Ein Administrator kann den Sprachdienst auch in der Verwaltung unter Server installieren: Bragnan hört dann von selbst zu.",
+      "server": "Mit Bragnan diktieren",
+      "serverInfo": "Dieser Server hört statt deines Browsers zu, bis du die Seite schließt. Was du sagst, verlässt ihn nicht.",
+      "installInfo": "Öffnet Verwaltung, Server. Mit dem Sprachdienst wird auf diesem Server verstanden, was alle diktieren, und der Fehler des iPhones spielt keine Rolle mehr.",
+      "kept": "Was du gesagt hast, bleibt auf dieser Seite: Du musst es nicht noch einmal sagen.",
+      "keptDevice": "Was du gesagt hast, wird auf diesem Gerät gespeichert, auch wenn du Bragnan schließt.",
+      "waits": "Etwas, das du diktiert hast, ist noch nicht aufgeschrieben.",
+      "retryInfo": "Sendet deine Aufnahme erneut, ab der Stelle, an der sie unterbrochen wurde.",
+      "leave": "Aufnahme löschen",
+      "leaveInfo": "Löscht, was du gerade gesagt hast. Es kann nicht wiederhergestellt werden.",
+      "leaveWords": "Nur diese Wörter behalten",
+      "leaveWordsInfo": "Fügt die Wörter oben in deine Nachricht ein und löscht den Rest der Aufnahme."
     },
     "more": "Modell, Deep Research, Budget…",
     "model": "Modell wählen",
@@ -10331,6 +10343,7 @@
     "conversation": "Unterhaltung fortsetzen",
     "conversationHint": "Nach dem Vorlesen einer Antwort öffnet sich das Mikrofon wieder und das Gesagte wird gesendet. Sag nichts, um aufzuhören.",
     "privacy": "Aufnahmen werden nicht aufbewahrt: Sie werden in Text umgewandelt und verworfen. Den Mikrofonzugriff kannst du jederzeit in den Website-Einstellungen deines Browsers entziehen.",
+    "privacyWaits": "Eine Aufnahme, die nicht in Text umgewandelt werden konnte, wartet auf diesem Gerät, höchstens eine Woche lang, bis du es erneut versuchst oder sie löschst.",
     "try": "Speichern und testen",
     "sample": "Hallo! So klinge ich, wenn ich dir meine Antworten vorlese.",
     "local": {
@@ -10380,7 +10393,8 @@
     },
     "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein.",
     "manageModels": "Sprachmodelle dieses Servers",
-    "voicesNone": "Dieser Anbieter gibt keine Liste seiner Stimmen an: Gib den Namen der gewünschten Stimme ein."
+    "voicesNone": "Dieser Anbieter gibt keine Liste seiner Stimmen an: Gib den Namen der gewünschten Stimme ein.",
+    "systemFalters": "Auf diesem Gerät hört dieser Server statt des Browsers zu: Seit iOS 27 antwortet die Diktierfunktion von iPhones und iPads nach dem ersten Mal nicht mehr."
   },
   "wake": {
     "title": "Bragnan per Sprache wecken",

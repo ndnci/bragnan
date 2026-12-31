@@ -3,18 +3,21 @@
 import { useReducedMotion } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { memoryKeys, useUniverse } from "@/lib/api";
 import type { OrbSpin } from "@bragnan/presence/orbSpin";
 import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { onUniverseSignal, universe, type Planet } from "@bragnan/presence/universe";
 import { useTint } from "@/lib/accent";
-import { useWebGL } from "@/lib/webgl";
+import { useWebGL, withoutWebGL } from "@/lib/webgl";
 import type { Projection } from "@bragnan/presence/projection";
 import type { SphereTheme } from "@bragnan/presence/states";
 import type { Projector } from "@bragnan/presence/stage";
 import { UniverseStill } from "./UniverseStill";
+
+/** How many times the scene is made again when the device takes the graphics back, before it is drawn without them. */
+const MOST_AGAIN = 3;
 
 const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false });
 
@@ -53,6 +56,11 @@ export function Universe({
     [graph.data],
   );
   const projectRef = useRef<Projector | null>(null);
+  const [again, setAgain] = useState(0);
+  const onLost = useCallback(() => {
+    if (again < MOST_AGAIN) setAgain(again + 1);
+    else withoutWebGL();
+  }, [again]);
 
   const qc = useQueryClient();
   useEffect(
@@ -68,6 +76,8 @@ export function Universe({
       <div aria-hidden="true" className="universe pointer-events-none fixed inset-0 z-0 overflow-hidden">
         {webgl === true && (
           <UniverseCanvas
+            key={again}
+            onLost={onLost}
             state={state}
             theme={theme}
             tint={tint}

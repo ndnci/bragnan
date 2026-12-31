@@ -239,7 +239,19 @@
       "quiet": "Henüz hiçbir şey anlaşılmadı. Mikrofona biraz daha yakın konuşun veya yeniden başlatın.",
       "again": "Yeniden başlat",
       "againInfo": "Mikrofonu kapatır ve bir kez daha açar. Daha önce anlaşılanlar korunur.",
-      "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin."
+      "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin.",
+      "device": "Bu cihazın dikte özelliği yanıt vermiyor. Bu, iOS 27'den beri iPhone ve iPad'lerde görülen bir hatadır. Bragnan'ı tamamen kapatıp yeniden açın veya klavyenin mikrofonunu kullanın. Bir yönetici ayrıca Yönetim, Sunucu bölümünden ses hizmetini kurabilir; böylece Bragnan kendi başına dinler.",
+      "server": "Bragnan ile dikte edin",
+      "serverInfo": "Sayfayı kapatana kadar tarayıcınız yerine bu sunucu dinler. Söyledikleriniz sunucudan dışarı çıkmaz.",
+      "installInfo": "Yönetim, Sunucu bölümünü açar. Ses hizmetiyle herkesin dikte ettikleri bu sunucuda anlaşılır ve iPhone hatası artık önemli olmaz.",
+      "kept": "Söyledikleriniz bu sayfada saklanır: tekrar söylemenize gerek yok.",
+      "keptDevice": "Söyledikleriniz, Bragnan'ı kapatsanız bile bu cihazda saklanır.",
+      "waits": "Dikte ettiğiniz bir şey henüz yazıya dökülmedi.",
+      "retryInfo": "Kaydınızı kaldığı yerden yeniden gönderir.",
+      "leave": "Kaydı sil",
+      "leaveInfo": "Az önce söylediklerinizi siler. Geri getirilemez.",
+      "leaveWords": "Yalnızca bu kelimeleri tut",
+      "leaveWordsInfo": "Yukarıdaki kelimeleri mesajınıza koyar ve kaydın geri kalanını siler."
     },
     "more": "Model, derin araştırma, bütçe…",
     "model": "Bir model seçin",
@@ -10331,6 +10343,7 @@
     "conversation": "Sohbete devam et",
     "conversationHint": "Bir yanıt okunduktan sonra mikrofon tekrar açılır ve söyledikleriniz gönderilir. Durdurmak için hiçbir şey söylemeyin.",
     "privacy": "Kayıtlar saklanmaz: metne dönüştürülür ve atılır. Mikrofon erişimini istediğiniz zaman tarayıcınızın site ayarlarından geri alabilirsiniz.",
+    "privacyWaits": "Metne dönüştürülemeyen bir kayıt, tekrar denemenize veya silmenize kadar en fazla bir hafta boyunca bu cihazda bekler.",
     "try": "Kaydet ve dene",
     "sample": "Merhaba! Yanıtlarımı size okuduğumda sesim böyle olacak.",
     "local": {
@@ -10380,7 +10393,8 @@
     },
     "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
     "manageModels": "Bu sunucunun ses modelleri",
-    "voicesNone": "Bu sağlayıcı seslerinin listesini vermiyor: istediğiniz sesin adını yazın."
+    "voicesNone": "Bu sağlayıcı seslerinin listesini vermiyor: istediğiniz sesin adını yazın.",
+    "systemFalters": "Bu cihazda tarayıcı yerine bu sunucu dinler: iOS 27'den beri iPhone ve iPad'lerin dikte özelliği ilk seferden sonra yanıt vermeyi bırakır."
   },
   "wake": {
     "title": "Bragnan'ı sesle uyandır",
