@@ -46,6 +46,8 @@
   "model_instead": "{provider} rekommenderar {model}.",
   "domain_failing_title": "{domain} når inte längre Bragnan",
   "domain_failing_body": "Dess DNS-poster har ändrats: den pekar inte längre till denna server. Kontrollera dem i Administration, Domäner.",
+  "domain_former_title": "Något använder fortfarande {domain}",
+  "domain_former_body": "Det är inte längre huvudadressen för Bragnan. Inget har gått förlorat. Under Administration, Domäner visas vad som fortfarande använder den och vilken adress du ska ange i stället.",
   "submission_title": "{app} {version} väntar på granskning",
   "submission_body": "Granska den i Appar, Publicera: kontrollerna, behörigheterna och filerna listas där.",
   "published_title": "{app} {version} är publicerad",

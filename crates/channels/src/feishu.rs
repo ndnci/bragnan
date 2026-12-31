@@ -491,6 +491,7 @@ mod tests {
         let call = |plain: &Value, headers: &[(String, String)]| {
             let body = json!({ "encrypt": encrypt("test key", plain.to_string().as_bytes()) }).to_string();
             f.webhook(&Hook {
+                at: None,
                 get: false,
                 headers,
                 query: &[],
@@ -517,6 +518,7 @@ mod tests {
         ];
         let signed = f
             .webhook(&Hook {
+                at: None,
                 get: false,
                 headers: &headers,
                 query: &[],

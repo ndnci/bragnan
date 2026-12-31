@@ -90,6 +90,8 @@ struct Shared {
     pulls: Vec<Value>,
     comments: Vec<Value>,
     log: Vec<String>,
+    /// Where the app sends its webhooks.
+    hook_url: Option<String>,
 }
 
 #[derive(Clone)]
@@ -105,6 +107,11 @@ fn sha(data: &str) -> String {
 }
 
 impl Standin {
+    /// Where the app was last told to send its webhooks.
+    pub fn hook_url(&self) -> Option<String> {
+        self.shared.lock().unwrap().hook_url.clone()
+    }
+
     pub async fn start() -> Standin {
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let url = format!("http://{}", listener.local_addr().unwrap());
@@ -387,6 +394,20 @@ async fn handle(
                 json!({ "message": "A JSON web token could not be decoded" }),
             )
         };
+    }
+
+    if method == Method::PATCH && path == "/app/hook/config" {
+        if !bearer(&headers).is_some_and(|t| jwt_ok(&g, &t)) {
+            return reply(
+                StatusCode::UNAUTHORIZED,
+                json!({ "message": "A JSON web token could not be decoded" }),
+            );
+        }
+        g.hook_url = json_body["url"].as_str().map(str::to_owned);
+        return reply(
+            StatusCode::OK,
+            json!({ "url": json_body["url"], "content_type": "json" }),
+        );
     }
 
     // ── The web flow ──

@@ -46,6 +46,8 @@
   "model_instead": "{provider} يوصي بـ {model}.",
   "domain_failing_title": "{domain} لم يعد يصل إلى Bragnan",
   "domain_failing_body": "تغيرت سجلات DNS الخاصة به: لم يعد يشير إلى هذا الخادم. تحقق منها في الإدارة، النطاقات.",
+  "domain_former_title": "لا يزال هناك شيء يستخدم {domain}",
+  "domain_former_body": "لم يعد العنوان الرئيسي لـ Bragnan. لم يُفقد شيء. تعرض الإدارة ← النطاقات ما لا يزال يستخدمه، والعنوان الذي يجب تقديمه بدلاً منه.",
   "submission_title": "{app} {version} ينتظر المراجعة",
   "submission_body": "راجعه في التطبيقات، النشر: الفحوصات والأذونات والملفات مدرجة هناك.",
   "published_title": "تم نشر {app} {version}",

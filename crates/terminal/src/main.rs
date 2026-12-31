@@ -785,6 +785,19 @@ enum AutomationCmd {
         #[arg(value_parser = ["in", "out", "auto"])]
         state: String,
     },
+    /// The service that starts one with a webhook: its address, its last calls and why some were refused
+    Webhook {
+        automation: String,
+        /// Which service calls: makes its secret, or asks for the one that the service gave you
+        #[arg(long, value_parser = ["github", "stripe", "standard", "address", "program"])]
+        from: Option<String>,
+        /// Starts it as if the service had called
+        #[arg(long = "try", conflicts_with = "from")]
+        try_it: bool,
+        /// Without asking, when another secret is replaced
+        #[arg(long)]
+        yes: bool,
+    },
     /// Asks Bragnan to repair or change one: it knows its settings and its last runs, and shows you each change first
     Ask {
         automation: String,
@@ -1527,6 +1540,16 @@ async fn run(cli: Cli) -> Result<u8> {
                 };
                 automations::in_brief(c, &automation, told, out).await?;
             }
+            Some(AutomationCmd::Webhook {
+                automation,
+                from,
+                try_it,
+                yes,
+            }) => match from {
+                Some(from) => automations::called_by(c, &automation, &from, yes, out).await?,
+                None if try_it => automations::try_webhook(c, &automation, out).await?,
+                None => automations::webhook(c, &automation, out).await?,
+            },
             Some(AutomationCmd::Ask { automation, words }) => {
                 return automations::ask(c, &automation, &words.join(" "), out).await;
             }

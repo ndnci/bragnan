@@ -600,6 +600,7 @@
           "feature_request": "Feature asked for",
           "feature_settled": "Your request for a feature",
           "domain_failing": "Problem with a domain",
+          "domain_former": "Old address still used",
           "setting_request": "Setting asked for",
           "setting_settled": "Your request for a setting"
         },
@@ -3632,6 +3633,7 @@
           "feature_request": "Fonctionnalité demandée",
           "feature_settled": "Votre demande de fonctionnalité",
           "domain_failing": "Problème avec un domaine",
+          "domain_former": "Ancienne adresse encore utilisée",
           "setting_request": "Réglage demandé",
           "setting_settled": "Votre demande de réglage"
         },
@@ -6664,6 +6666,7 @@
           "feature_request": "Función solicitada",
           "feature_settled": "Tu solicitud de una función",
           "domain_failing": "Problema con un dominio",
+          "domain_former": "Dirección antigua que aún se usa",
           "setting_request": "Configuración solicitada",
           "setting_settled": "Tu solicitud de configuración"
         },
@@ -9696,6 +9699,7 @@
           "feature_request": "Funzionalità richiesta",
           "feature_settled": "La tua richiesta di funzionalità",
           "domain_failing": "Problema con un dominio",
+          "domain_former": "Vecchio indirizzo ancora in uso",
           "setting_request": "Richiesta di impostazione",
           "setting_settled": "La tua richiesta per un'impostazione"
         },
@@ -12728,6 +12732,7 @@
           "feature_request": "Gewünschte Funktion",
           "feature_settled": "Deine Anfrage für eine Funktion",
           "domain_failing": "Problem mit einer Domain",
+          "domain_former": "Alte Adresse wird noch verwendet",
           "setting_request": "Einstellung angefragt",
           "setting_settled": "Deine Anfrage für eine Einstellung"
         },
@@ -15760,6 +15765,7 @@
           "feature_request": "Gevraagde functie",
           "feature_settled": "Jouw functieaanvraag",
           "domain_failing": "Probleem met een domein",
+          "domain_former": "Oud adres nog in gebruik",
           "setting_request": "Instelling gevraagd",
           "setting_settled": "Jouw verzoek voor een instelling"
         },
@@ -18792,6 +18798,7 @@
           "feature_request": "Funcionalidade pedida",
           "feature_settled": "O seu pedido de funcionalidade",
           "domain_failing": "Problema com um domínio",
+          "domain_former": "Endereço antigo ainda usado",
           "setting_request": "Configuração solicitada",
           "setting_settled": "O seu pedido de configuração"
         },
@@ -21824,6 +21831,7 @@
           "feature_request": "Funktion efterfrågad",
           "feature_settled": "Din förfrågan om en funktion",
           "domain_failing": "Problem med en domän",
+          "domain_former": "Gammal adress används fortfarande",
           "setting_request": "Inställning efterfrågad",
           "setting_settled": "Din förfrågan om en inställning"
         },
@@ -24856,6 +24864,7 @@
           "feature_request": "Funktion forespurgt",
           "feature_settled": "Din forespørgsel om en funktion",
           "domain_failing": "Problem med et domæne",
+          "domain_former": "Gammel adresse bruges stadig",
           "setting_request": "Indstilling anmodet om",
           "setting_settled": "Din anmodning om en indstilling"
         },
@@ -27888,6 +27897,7 @@
           "feature_request": "Funksjon etterspurt",
           "feature_settled": "Din forespørsel om en funksjon",
           "domain_failing": "Problem med et domene",
+          "domain_former": "Gammel adresse brukes fortsatt",
           "setting_request": "Innstilling forespurt",
           "setting_settled": "Din forespørsel om en innstilling"
         },
@@ -30920,6 +30930,7 @@
           "feature_request": "Ominaisuutta pyydetty",
           "feature_settled": "Pyyntösi ominaisuudesta",
           "domain_failing": "Ongelma verkkotunnuksen kanssa",
+          "domain_former": "Vanha osoite yhä käytössä",
           "setting_request": "Asetuksen pyyntö",
           "setting_settled": "Pyyntösi asetuksesta"
         },
@@ -33952,6 +33963,7 @@
           "feature_request": "功能请求",
           "feature_settled": "您的功能请求",
           "domain_failing": "域名问题",
+          "domain_former": "仍在使用的旧地址",
           "setting_request": "请求的设置",
           "setting_settled": "您对设置的请求"
         },
@@ -36984,6 +36996,7 @@
           "feature_request": "リクエストされた機能",
           "feature_settled": "あなたの機能リクエスト",
           "domain_failing": "ドメインの問題",
+          "domain_former": "まだ使われている古いアドレス",
           "setting_request": "設定の要求",
           "setting_settled": "設定の解決"
         },
@@ -40016,6 +40029,7 @@
           "feature_request": "요청된 기능",
           "feature_settled": "기능 요청",
           "domain_failing": "도메인 문제",
+          "domain_former": "아직 사용 중인 이전 주소",
           "setting_request": "설정 요청",
           "setting_settled": "설정 요청 처리됨"
         },
@@ -43048,6 +43062,7 @@
           "feature_request": "ميزة مطلوبة",
           "feature_settled": "طلبك لميزة",
           "domain_failing": "مشكلة في نطاق",
+          "domain_former": "العنوان القديم لا يزال مستخدمًا",
           "setting_request": "طلب إعداد",
           "setting_settled": "طلبك لإعداد"
         },
@@ -46080,6 +46095,7 @@
           "feature_request": "सुविधा का अनुरोध किया गया",
           "feature_settled": "सुविधा के लिए आपका अनुरोध",
           "domain_failing": "डोमेन में समस्या",
+          "domain_former": "पुराना पता अभी भी उपयोग हो रहा है",
           "setting_request": "सेटिंग का अनुरोध किया गया",
           "setting_settled": "सेटिंग के लिए आपका अनुरोध"
         },
@@ -49112,6 +49128,7 @@
           "feature_request": "İstənilən xüsusiyyət",
           "feature_settled": "Xüsusiyyət üçün sorğunuz",
           "domain_failing": "Domenlə bağlı problem",
+          "domain_former": "Köhnə ünvan hələ də istifadə olunur",
           "setting_request": "Parametr sorğusu",
           "setting_settled": "Parametr üçün sorğunuz"
         },
@@ -52144,6 +52161,7 @@
           "feature_request": "Պահանջված հատկություն",
           "feature_settled": "Ձեր հարցումը հատկության համար",
           "domain_failing": "Դոմենի հետ կապված խնդիր",
+          "domain_former": "Հին հասցեն դեռ օգտագործվում է",
           "setting_request": "Կարգավորում է պահանջվել",
           "setting_settled": "Ձեր հարցումը կարգավորման համար"
         },
@@ -55176,6 +55194,7 @@
           "feature_request": "მოთხოვნილი ფუნქცია",
           "feature_settled": "თქვენი მოთხოვნა ფუნქციაზე",
           "domain_failing": "პრობლემა დომენთან",
+          "domain_former": "ძველი მისამართი ჯერ კიდევ გამოიყენება",
           "setting_request": "მოთხოვნილი პარამეტრი",
           "setting_settled": "თქვენი მოთხოვნა პარამეტრზე"
         },
@@ -58208,6 +58227,7 @@
           "feature_request": "Özellik talebi",
           "feature_settled": "Özellik talebiniz",
           "domain_failing": "Alan adı sorunu",
+          "domain_former": "Eski adres hâlâ kullanılıyor",
           "setting_request": "Ayar istendi",
           "setting_settled": "Ayar talebiniz"
         },
@@ -61240,6 +61260,7 @@
           "feature_request": "Запрос функции",
           "feature_settled": "Ваш запрос функции",
           "domain_failing": "Проблема с доменом",
+          "domain_former": "Старый адрес всё ещё используется",
           "setting_request": "Запрошенная настройка",
           "setting_settled": "Ваш запрос настройки"
         },
@@ -64272,6 +64293,7 @@
           "feature_request": "Запит функції",
           "feature_settled": "Ваш запит на функцію",
           "domain_failing": "Проблема з доменом",
+          "domain_former": "Стара адреса все ще використовується",
           "setting_request": "Запит налаштування",
           "setting_settled": "Ваш запит налаштування"
         },
