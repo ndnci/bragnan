@@ -21,6 +21,7 @@ export function VoiceSettings() {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
   const tv = useTranslations("shared.voice");
+  const chat = useTranslations("chat");
   const theme = useTheme();
   const api = useApi();
   const { instance } = useApp();
@@ -63,6 +64,7 @@ export function VoiceSettings() {
       <Title>{tv("listen.title")}</Title>
       <Ways
         ways={everyone ? ["instance", ...MODES] : MODES}
+        hints={{ system: chat("voicePrivacy"), local: tv("localHint"), provider: tv("providerHint") }}
         chosen={v.as_instance ? "instance" : v.mode}
         provider={v.as_instance ? null : (v.provider_id ?? null)}
         providers={able}
@@ -104,6 +106,11 @@ export function VoiceSettings() {
       {everyone && (
         <Ways
           ways={MODES}
+          hints={{
+            system: tv("speak.hints.system"),
+            local: tv("speak.hints.local"),
+            provider: tv("speak.hints.provider"),
+          }}
           chosen={v.speak_mode ?? v.mode}
           provider={v.speak_provider_id ?? null}
           providers={able}
@@ -124,6 +131,7 @@ export function VoiceSettings() {
 /** One choice among the phone, the instance and the providers, each with what it means. */
 function Ways({
   ways,
+  hints,
   chosen,
   provider,
   providers,
@@ -133,6 +141,8 @@ function Ways({
   onChoose,
 }: {
   ways: readonly Way[];
+  /** What each means for what it does here: writing down, or reading aloud. */
+  hints: Record<Settings["mode"], string>;
   chosen: Way;
   provider: string | null;
   providers: { value: string; label: string }[] | undefined;
@@ -145,7 +155,6 @@ function Ways({
 }) {
   const t = useTranslations("settings");
   const tv = useTranslations("shared.voice");
-  const chat = useTranslations("chat");
   const theme = useTheme();
   /** `provider`, until it is said which one. */
   const [asked, setAsked] = useState(false);
@@ -163,9 +172,8 @@ function Ways({
   };
   const hint: Record<Way, string | undefined> = {
     instance,
-    system: chat("voicePrivacy"),
-    local: tv("localHint"),
-    provider: providers?.length === 0 ? tv("providerMissing") : tv("providerHint"),
+    ...hints,
+    provider: providers?.length === 0 ? tv("providerMissing") : hints.provider,
   };
   const name = (way: Way) => (way === "instance" ? tv("listen.instance") : t(`voiceMode.${way}`));
   return (

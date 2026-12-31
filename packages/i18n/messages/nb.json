@@ -10346,7 +10346,7 @@
       "localHint": "Stemmen din forblir på denne serveren: ingenting sendes noe annet sted. Hastigheten avhenger av serverens maskinvare.",
       "localMissing": "Ikke tilgjengelig: denne serveren har ingen taletjeneste.",
       "provider": "En modellleverandør",
-      "providerHint": "Opptakene dine og svarene som skal leses sendes til leverandøren du velger, som fakturerer dem.",
+      "providerHint": "Det du sier, går til leverandøren du velger, som fakturerer det.",
       "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
     },
     "systemPrivacy": "Nettleserens talegjenkjenning kan sende det du sier til leverandøren (for eksempel Google, Apple eller Microsoft). Det er ikke privat: velg denne serveren hvis du trenger det.",
@@ -10472,6 +10472,11 @@
       "title": "Når Bragnan snakker",
       "intro": "Det som leser opp svarene for deg, og hvordan.",
       "by": "Lest opp av",
+      "hints": {
+        "system": "Gratis, ingenting å sette opp. Stemmene er enhetens egne.",
+        "local": "Denne serveren leser opp svarene: de sendes ingen andre steder for det. Stemmene er de som er installert på den.",
+        "provider": "Svarene som skal leses opp, går til leverandøren du velger, som fakturerer dem."
+      },
       "cost": "Leverandøren fakturerer for hvert svar som leses opp. Det teller med i budsjettene dine når prisen er kjent.",
       "none": "Denne serveren har ingen stemme ennå: enheten din leser opp med en av sine egne. En administrator legger til en under Administrasjon, Stemme."
     },

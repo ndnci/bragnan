@@ -10346,7 +10346,7 @@
       "localHint": "Je stem blijft op deze server: er wordt niets elders naartoe gestuurd. Snelheid hangt af van de hardware van de server.",
       "localMissing": "Niet beschikbaar: deze server heeft geen spraakdienst.",
       "provider": "Een modelprovider",
-      "providerHint": "Je opnames en de voor te lezen antwoorden gaan naar de door jou gekozen provider, die deze factureert.",
+      "providerHint": "Wat je zegt, gaat naar de provider die je kiest, en die brengt het in rekening.",
       "providerMissing": "Niet beschikbaar: geen van je modelproviders biedt spraak aan. Voeg er een toe in Modellen."
     },
     "systemPrivacy": "De spraakherkenning van je browser kan wat je zegt naar de leverancier sturen (bijvoorbeeld Google, Apple of Microsoft). Het is niet privé: kies deze server als je dat nodig hebt.",
@@ -10472,6 +10472,11 @@
       "title": "Wanneer Bragnan spreekt",
       "intro": "Wat leest de antwoorden aan je voor, en hoe.",
       "by": "Voorgelezen door",
+      "hints": {
+        "system": "Gratis, niets in te stellen. De stemmen zijn die van je apparaat.",
+        "local": "Deze server leest de antwoorden voor: ze worden daarvoor nergens anders naartoe gestuurd. De stemmen zijn de stemmen die erop zijn geïnstalleerd.",
+        "provider": "De voor te lezen antwoorden gaan naar de provider die je kiest, en die brengt ze in rekening."
+      },
       "cost": "De aanbieder rekent voor elk voorgelezen antwoord. Het telt mee in je budgetten wanneer de prijs bekend is.",
       "none": "Deze server heeft nog geen stem: je apparaat leest voor met een eigen stem. Een beheerder voegt er een toe in Beheer, Spraak."
     },

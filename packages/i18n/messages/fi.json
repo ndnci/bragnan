@@ -10346,7 +10346,7 @@
       "localHint": "Äänesi pysyy tällä palvelimella: mitään ei lähetetä muualle. Nopeus riippuu palvelimen laitteistosta.",
       "localMissing": "Ei saatavilla: tällä palvelimella ei ole äänipalvelua.",
       "provider": "Mallipalveluntarjoaja",
-      "providerHint": "Tallenteesi ja luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä.",
+      "providerHint": "Se, mitä sanot, menee valitsemallesi palveluntarjoajalle, joka laskuttaa siitä.",
       "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
     },
     "systemPrivacy": "Selaimesi puheentunnistus saattaa lähettää sanomasi sen toimittajalle (esim. Google, Apple tai Microsoft). Se ei ole yksityinen: valitse tämä palvelin, jos tarvitset sitä.",
@@ -10472,6 +10472,11 @@
       "title": "Kun Bragnan puhuu",
       "intro": "Mikä lukee vastaukset sinulle ja miten.",
       "by": "Lukee ääneen",
+      "hints": {
+        "system": "Ilmainen, ei mitään säätämistä. Äänet ovat laitteesi omia.",
+        "local": "Tämä palvelin lukee vastaukset: niitä ei lähetetä muualle tätä tarkoitusta varten. Äänet ovat palvelimelle asennetut.",
+        "provider": "Luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä."
+      },
       "cost": "Palveluntarjoaja laskuttaa jokaisesta ääneen luetusta vastauksesta. Se lasketaan budjetteihisi, kun sen hinta tiedetään.",
       "none": "Tällä palvelimella ei ole vielä ääntä: laitteesi lukee omallaan. Ylläpitäjä lisää äänen kohdassa Hallinta, Ääni."
     },

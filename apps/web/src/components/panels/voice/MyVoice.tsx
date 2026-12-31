@@ -121,6 +121,7 @@ function Ways({
   onChange,
   error,
   first,
+  hints,
   local,
   providers,
 }: {
@@ -129,6 +130,8 @@ function Ways({
   onChange: (v: string) => void;
   error?: string;
   first?: ReactNode;
+  /** What each means for what it does here: writing down, or reading aloud. */
+  hints: Record<Mode, string>;
   /** Whether this server has a voice service. */
   local: boolean;
   providers: number;
@@ -138,18 +141,18 @@ function Ways({
     <Radio.Group label={label} value={value} onChange={onChange} error={error}>
       <div className="mt-2 flex flex-col gap-3">
         {first}
-        <Radio value="system" label={t("system")} description={t("systemHint")} />
+        <Radio value="system" label={t("system")} description={hints.system} />
         <Radio
           value="local"
           label={t("local")}
-          description={local ? t("localHint") : t("localMissing")}
+          description={local ? hints.local : t("localMissing")}
           data-reason-shown
           disabled={!local}
         />
         <Radio
           value="provider"
           label={t("provider")}
-          description={providers === 0 ? t("providerMissing") : t("providerHint")}
+          description={providers === 0 ? t("providerMissing") : hints.provider}
           data-reason-shown
           disabled={providers === 0}
         />
@@ -212,6 +215,11 @@ function Listening({ now }: { now: VoiceSettingsDto }) {
     >
       <Ways
         label={t("listen.by")}
+        hints={{
+          system: t("modes.systemHint"),
+          local: t("modes.localHint"),
+          provider: t("modes.providerHint"),
+        }}
         value={by}
         onChange={(v) => {
           setBy(v as Listens);
@@ -407,6 +415,11 @@ function Speaking({ now }: { now: VoiceSettingsDto }) {
       </div>
       <Ways
         label={t("speak.by")}
+        hints={{
+          system: t("speak.hints.system"),
+          local: t("speak.hints.local"),
+          provider: t("speak.hints.provider"),
+        }}
         value={mode}
         onChange={(v) => {
           setMode(v as Mode);

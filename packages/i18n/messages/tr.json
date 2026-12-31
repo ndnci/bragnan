@@ -10346,7 +10346,7 @@
       "localHint": "Sesiniz bu sunucuda kalır: başka hiçbir yere gönderilmez. Hız, sunucunun donanımına bağlıdır.",
       "localMissing": "Kullanılamıyor: bu sunucuda ses hizmeti yok.",
       "provider": "Bir model sağlayıcı",
-      "providerHint": "Kayıtlarınız ve okunacak yanıtlar, seçtiğiniz sağlayıcıya gider ve sağlayıcı bunları faturalandırır.",
+      "providerHint": "Söyledikleriniz, bunun ücretini faturalandıran seçtiğiniz sağlayıcıya gider.",
       "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
     },
     "systemPrivacy": "Tarayıcınızın konuşma tanıma özelliği, söylediklerinizi satıcısına (örneğin Google, Apple veya Microsoft) gönderebilir. Özel değildir: buna ihtiyacınız varsa bu sunucuyu seçin.",
@@ -10472,6 +10472,11 @@
       "title": "Bragnan konuştuğunda",
       "intro": "Yanıtları size neyin okuduğu ve nasıl okuduğu.",
       "by": "Sesli okuyan",
+      "hints": {
+        "system": "Ücretsiz, kurulum gerektirmez. Sesler cihazınızın sesleridir.",
+        "local": "Bu sunucu yanıtları okur: bunun için başka hiçbir yere gönderilmez. Sesler sunucuda yüklü olanlardır.",
+        "provider": "Okunacak yanıtlar, ücretlerini faturalandıran seçtiğiniz sağlayıcıya gider."
+      },
       "cost": "Sağlayıcı, sesli okunan her yanıt için ücret alır. Fiyatı bilindiğinde bütçelerinize yansır.",
       "none": "Bu sunucuda henüz ses yok: cihazınız kendi seslerinden biriyle okur. Bir yönetici, Yönetim, Ses bölümünden bir tane ekler."
     },

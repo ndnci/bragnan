@@ -10346,7 +10346,7 @@
       "localHint": "Deine Stimme bleibt auf diesem Server: Nichts wird anderswohin gesendet. Die Geschwindigkeit hängt von der Hardware des Servers ab.",
       "localMissing": "Nicht verfügbar: Dieser Server hat keinen Sprachdienst.",
       "provider": "Einem Modellanbieter",
-      "providerHint": "Deine Aufnahmen und die vorzulesenden Antworten gehen an den gewählten Anbieter, der sie abrechnet.",
+      "providerHint": "Was du sagst, geht an den von dir gewählten Anbieter, der es in Rechnung stellt.",
       "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
     },
     "systemPrivacy": "Die Spracherkennung deines Browsers kann das Gesagte an den Hersteller senden (zum Beispiel Google, Apple oder Microsoft). Das ist nicht vertraulich: Wähle diesen Server, wenn du das brauchst.",
@@ -10472,6 +10472,11 @@
       "title": "Wenn Bragnan spricht",
       "intro": "Was dir die Antworten vorliest und wie.",
       "by": "Vorgelesen von",
+      "hints": {
+        "system": "Kostenlos, keine Einrichtung erforderlich. Die Stimmen sind die deines Geräts.",
+        "local": "Dieser Server liest die Antworten vor: Sie werden dafür nirgendwo anders hingeschickt. Die Stimmen sind die auf ihm installierten.",
+        "provider": "Die vorzulesenden Antworten gehen an den von dir gewählten Anbieter, der sie in Rechnung stellt."
+      },
       "cost": "Der Anbieter berechnet jede vorgelesene Antwort. Sie zählt in deinen Budgets, sobald ihr Preis bekannt ist.",
       "none": "Dieser Server hat noch keine Stimme: Dein Gerät liest mit einer eigenen vor. Ein Administrator fügt eine unter Verwaltung, Sprache hinzu."
     },

@@ -10346,7 +10346,7 @@
       "localHint": "Din stemme forbliver på denne server: intet sendes andre steder hen. Hastighed afhænger af serverens hardware.",
       "localMissing": "Ikke tilgængelig: denne server har ingen stemmetjeneste.",
       "provider": "En modeludbyder",
-      "providerHint": "Dine optagelser og de svar, der skal læses op, sendes til den udbyder, du vælger, som fakturerer dem.",
+      "providerHint": "Det, du siger, sendes til den udbyder, du vælger, og som fakturerer det.",
       "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
     },
     "systemPrivacy": "Din browsers talegenkendelse kan sende, hvad du siger, til dens leverandør (f.eks. Google, Apple eller Microsoft). Det er ikke privat: vælg denne server, hvis du har brug for det.",
@@ -10472,6 +10472,11 @@
       "title": "Når Bragnan taler",
       "intro": "Hvad læser svarene op for dig, og hvordan.",
       "by": "Læst højt af",
+      "hints": {
+        "system": "Gratis, intet at opsætte. Stemmerne er dem på din enhed.",
+        "local": "Denne server læser svarene op: de sendes ikke andre steder hen til det formål. Stemmerne er dem, der er installeret på den.",
+        "provider": "De svar, der skal læses op, sendes til den udbyder, du vælger, og som fakturerer dem."
+      },
       "cost": "Udbyderen fakturerer for hvert svar, der læses højt. Det tæller med i dine budgetter, når prisen er kendt.",
       "none": "Denne server har endnu ingen stemme: din enhed læser op med en af sine egne. En administrator tilføjer en under Administration, Stemme."
     },

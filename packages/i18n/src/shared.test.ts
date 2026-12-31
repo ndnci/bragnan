@@ -299,7 +299,7 @@ function shared() {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
               listen: only(web.voice.listen as Texts, "title instance now"),
-              speak: only(web.voice.speak as Texts, "title"),
+              speak: only(web.voice.speak as Texts, "title hints"),
             },
             phoneWant: web.run.phone.want,
             computers: {

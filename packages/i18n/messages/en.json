@@ -10346,7 +10346,7 @@
       "localHint": "Your voice stays on this server: nothing is sent anywhere else. Speed depends on the server’s hardware.",
       "localMissing": "Not available: this server has no voice service.",
       "provider": "A model provider",
-      "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them.",
+      "providerHint": "What you say goes to the provider you choose, which bills it.",
       "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
     },
     "systemPrivacy": "Your browser’s speech recognition may send what you say to its vendor (for example Google, Apple or Microsoft). It is not private: choose this server if you need that.",
@@ -10472,6 +10472,11 @@
       "title": "When Bragnan speaks",
       "intro": "What reads the answers to you, and how.",
       "by": "Read aloud by",
+      "hints": {
+        "system": "Free, nothing to set up. The voices are those of your device.",
+        "local": "This server reads the answers: they are sent nowhere else for that. The voices are the ones installed on it.",
+        "provider": "The answers to read go to the provider you choose, which bills them."
+      },
       "cost": "The provider bills each answer read aloud. It counts in your budgets when its price is known.",
       "none": "This server has no voice yet: your device reads with one of its own. An administrator adds one in Administration, Voice."
     },

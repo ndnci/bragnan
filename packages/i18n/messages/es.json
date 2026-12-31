@@ -10346,7 +10346,7 @@
       "localHint": "Tu voz se queda en este servidor: no se envía a ningún otro sitio. La velocidad depende del hardware del servidor.",
       "localMissing": "No disponible: este servidor no tiene servicio de voz.",
       "provider": "Un proveedor de modelos",
-      "providerHint": "Tus grabaciones y las respuestas que se leen van al proveedor que elijas, que las cobra.",
+      "providerHint": "Lo que dices va al proveedor que elijas, que te lo factura.",
       "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
     },
     "systemPrivacy": "El reconocimiento de voz de tu navegador puede enviar lo que dices a su fabricante (por ejemplo Google, Apple o Microsoft). No es privado: elige este servidor si lo necesitas.",
@@ -10472,6 +10472,11 @@
       "title": "Cuando Bragnan habla",
       "intro": "Qué te lee las respuestas y cómo.",
       "by": "Leído en voz alta por",
+      "hints": {
+        "system": "Gratis, no hay nada que configurar. Las voces son las de tu dispositivo.",
+        "local": "Este servidor lee las respuestas: no se envían a ningún otro sitio para eso. Las voces son las instaladas en él.",
+        "provider": "Las respuestas que se van a leer van al proveedor que elijas, que te las factura."
+      },
       "cost": "El proveedor cobra por cada respuesta leída en voz alta. Cuenta en tus presupuestos cuando se conoce su precio.",
       "none": "Este servidor aún no tiene voz: tu dispositivo lee con una propia. Un administrador añade una en Administración, Voz."
     },

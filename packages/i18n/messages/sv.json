@@ -10346,7 +10346,7 @@
       "localHint": "Din röst stannar på denna server: inget skickas någon annanstans. Hastigheten beror på serverns hårdvara.",
       "localMissing": "Inte tillgänglig: denna server har ingen rösttjänst.",
       "provider": "En modellleverantör",
-      "providerHint": "Dina inspelningar och svaren som ska läsas upp går till den leverantör du väljer, som fakturerar dem.",
+      "providerHint": "Det du säger skickas till den leverantör du väljer, som fakturerar dig för det.",
       "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
     },
     "systemPrivacy": "Din webbläsares taligenkänning kan skicka vad du säger till dess leverantör (till exempel Google, Apple eller Microsoft). Det är inte privat: välj denna server om du behöver det.",
@@ -10472,6 +10472,11 @@
       "title": "När Bragnan talar",
       "intro": "Vad läser upp svaren för dig, och hur.",
       "by": "Uppläst av",
+      "hints": {
+        "system": "Gratis, inget att ställa in. Rösterna är enhetens egna.",
+        "local": "Den här servern läser upp svaren: de skickas inte någon annanstans för det. Rösterna är de som är installerade på den.",
+        "provider": "Svaren som ska läsas upp skickas till den leverantör du väljer, som fakturerar dig för dem."
+      },
       "cost": "Leverantören debiterar för varje svar som läses upp. Det räknas in i dina budgetar när priset är känt.",
       "none": "Den här servern har ingen röst ännu: din enhet läser med en av sina egna. En administratör lägger till en under Administration, Röst."
     },

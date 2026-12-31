@@ -10346,7 +10346,7 @@
       "localHint": "Səsiniz bu serverdə qalır: başqa heç yerə göndərilmir. Sürət serverin aparatından asılıdır.",
       "localMissing": "Mövcud deyil: bu serverdə səs xidməti yoxdur.",
       "provider": "Model təminatçısı",
-      "providerHint": "Yazılarınız və oxunacaq cavablar seçdiyiniz təminatçıya gedir, o da onları hesablayır.",
+      "providerHint": "Dedikləriniz seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır.",
       "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
     },
     "systemPrivacy": "Brauzerinizin nitq tanıma sistemi dediklərinizi öz satıcısına (məsələn, Google, Apple və ya Microsoft) göndərə bilər. Bu məxfi deyil: ehtiyacınız varsa, bu serveri seçin.",
@@ -10472,6 +10472,11 @@
       "title": "Bragnan danışdığı zaman",
       "intro": "Cavabları sizə nə oxuyur və necə oxuyur.",
       "by": "Səslə oxuyan",
+      "hints": {
+        "system": "Pulsuzdur, heç nə qurmaq lazım deyil. Səslər cihazınızın səsləridir.",
+        "local": "Bu server cavabları oxuyur: bunun üçün başqa yerə göndərilmir. Səslər serverdə quraşdırılmış olanlardır.",
+        "provider": "Oxunacaq cavablar seçdiyiniz provayderə gedir və o, bunun üçün sizə hesab yazır."
+      },
       "cost": "Provayder səslə oxunan hər cavab üçün hesab yazır. Qiyməti məlum olduqda bu, büdcələrinizdə nəzərə alınır.",
       "none": "Bu serverdə hələ səs yoxdur: cihazınız öz səslərindən biri ilə oxuyur. Administrator İdarəetmə, Səs bölməsində birini əlavə edir."
     },
