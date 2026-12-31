@@ -37,7 +37,11 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (id: string) => 
   const done = task.status === "done";
   const thing = useThing(useTaskActs(task, onOpen));
   return (
-    <li ref={thing} className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+    <li
+      ref={thing}
+      data-thing={task.title}
+      className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3 py-2"
+    >
       <DisabledReason
         reason={!task.can_edit ? t("editor.readOnly") : task.blocked && !done ? t("blockedInfo") : null}
       >
@@ -48,6 +52,7 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (id: string) => 
           checked={done}
           disabled={!task.can_edit || (task.blocked && !done) || update.isPending}
           aria-label={done ? t("reopen", { title: task.title }) : t("complete", { title: task.title })}
+          data-does={done ? undefined : t("alone.done")}
           onChange={() =>
             update.mutate({ id: task.id, status: done ? "todo" : "done" }, { onError: notify.error })
           }

@@ -35,6 +35,12 @@ describe("the menu of a right-click", () => {
     ]);
   });
 
+  it("keeps the spaces that hold a sign to its word", () => {
+    document.body.innerHTML = `<ul><li id="row" data-thing="x"><button>Marquer «\u00a0Passeport\u00a0»
+      comme terminée</button></li></ul>`;
+    expect(labels("#row")).toEqual(["Marquer «\u00a0Passeport\u00a0» comme terminée"]);
+  });
+
   it("says why something is off, and leaves out what waits for the server", () => {
     document.body.innerHTML = `<ul><li id="row">
       <span data-disabled-reason="Only its owner can."><button disabled>Share</button></span>

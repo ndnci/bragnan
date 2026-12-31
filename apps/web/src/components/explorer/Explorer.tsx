@@ -14,6 +14,7 @@ import {
   IconEye,
   IconFilePlus,
   IconFolderPlus,
+  IconFolders,
   IconFolderSymlink,
   IconLayoutGrid,
   IconLayoutList,
@@ -261,7 +262,7 @@ export function Explorer(p: ExplorerProps) {
       act("moveTo", te("moveTo"), IconFolderSymlink, () => setGoing({ how: "move", items: some }), {
         off: locked,
       }),
-      act("copyTo", te("copyTo"), IconCopy, () => setGoing({ how: "copy", items: some })),
+      act("copyTo", te("copyTo"), IconFolders, () => setGoing({ how: "copy", items: some })),
       ...(single
         ? [
             act("rename", t("rename"), IconPencil, () => setRenaming(one.key), {
@@ -674,6 +675,11 @@ export function Explorer(p: ExplorerProps) {
                             }
                             // A right-click on something that is not chosen is about it alone.
                             acts={() => actsOf(isChosen ? picked : [item])}
+                            called={
+                              isChosen && picked.length > 1
+                                ? te("chosen", { count: picked.length })
+                                : item.name
+                            }
                             onRenamed={() => {
                               setRenaming(null);
                               list.current?.focus();

@@ -61,7 +61,7 @@ test("the files open, are written in and are saved on the computer @recording", 
   await page.goto("./files/");
   const dialog = page.getByRole("dialog", { name: "Files" });
   await dialog.getByRole("option", { name: "Trip to Lisbon" }).dblclick();
-  await expect(dialog.getByText("Lisbon, day by day.md")).toBeVisible();
+  await expect(dialog.getByRole("option", { name: "Lisbon, day by day.md" })).toBeVisible();
   await dialog.getByRole("option", { name: "Packing list.md" }).dblclick();
   await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("Good walking shoes.");
 
