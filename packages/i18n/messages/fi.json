@@ -2247,7 +2247,8 @@
       "authorize_url": "Anna kirjautumissivun osoite (https://).",
       "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
       "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
-      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä."
+      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
+      "cannot_move": "Tässä sähköpostipalvelussa ei ole turvallista tapaa siirtää sähköpostia. Mitään ei siirretty."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -13301,6 +13302,7 @@
       "mail_read": "Lue sähköposti",
       "mail_search": "Hae sähköpostia",
       "mail_send": "Lähetä sähköposti",
+      "mail_tidy": "Järjestä sähköpostit",
       "read_file": "Lue tiedosto Tiedostot-sovelluksesta",
       "linked_files": "Näe tiedostoon linkitetyt muistiinpanot",
       "read_comments": "Lue tiedoston kommentit",
@@ -13484,6 +13486,7 @@
       "mail_read": "Lukee sähköpostin merkitsemättä sitä luetuksi.",
       "mail_search": "Etsii sähköposteja postilaatikostasi lähettäjän, sanojen tai päivämäärän perusteella.",
       "mail_send": "Lähettää sähköpostin tililtäsi, kun olet hyväksynyt sen.",
+      "mail_tidy": "Arkistoi sähköpostit, siirtää ne roskakoriin tai toiseen kansioon tai merkitsee ne luetuiksi näytettyään sinulle ensin, mitkä viestit kyseessä ovat.",
       "read_file": "Lukee yhden tiedostosi tekstin.",
       "linked_files": "Löytää muistiinpanot, jotka muistiinpano nimeää, ja ne, jotka nimeävät sen.",
       "read_comments": "Lukee, mitä ihmiset ovat kirjoittaneet tiedoston viereen.",
@@ -13667,6 +13670,7 @@
       "mail_read": "Lukee yhden sähköpostin postilaatikostasi: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Se pysyy sinulle lukemattomana.",
       "mail_search": "Hakee sähköpostisi saapuneesta tai toisesta kansiosta lähettäjän, sanojen tai päivämäärien perusteella, uusin ensin. Antaa jokaisen sähköpostin päivämäärän, lähettäjän ja aiheen; mitään ei merkitä luetuksi.",
       "mail_send": "Lähettää uuden sähköpostin tai vastauksen yhdeltä sähköpostitililtäsi. Näet jokaisen viestin ja hyväksyt sen ennen kuin se lähtee.",
+      "mail_tidy": "Arkistoi sähköpostit, siirtää ne roskakoriin tai postilaatikkosi toiseen kansioon useita kerralla. Ennen kuin yksikään sähköposti siirtyy, näet kunkin lähettäjän ja aiheen. Sähköpostien merkitseminen luetuiksi tai lukemattomiksi tehdään kysymättä. Mitään ei poisteta lopullisesti: sähköpostipalvelusi tyhjentää roskakorinsa omien sääntöjensä mukaan.",
       "read_file": "Lukee viestiisi liitetyn tai Tiedostoissasi olevan tiedoston tekstin, useassa osassa jos se on pitkä: tekstitiedostot sekä PDF-, Word-, Excel- ja PowerPoint-tiedostojen ja sähköpostien teksti, joka on erotettu tällä palvelimella omassa prosessissaan. Skannatuilla sivuilla ja tekstivalokuvilla (PNG, JPEG, WebP) ei ole tekstiä erotettavaksi: malli, joka näkee kuvia, yksi sinun malleistasi, kirjoittaa ylös mitä ne sanovat, enintään {$scanPages} sivua, ellei ylläpitäjä ole poistanut sitä käytöstä. Mitä tallenteessa tai videossa sanotaan, enintään {$recordingHours} tuntia, kirjoitetaan ylös sillä, mitä käytät äänellesi; teksti säilytetään niin kauan kuin tiedosto, jotta mitään ei tehdä kahdesti.",
       "linked_files": "Antaa niiden tiedostojen nimet, jotka Markdown-tiedostosi kirjoittaa kaksoissulkeiden väliin, ja niiden tiedostojen nimet, jotka nimeävät sen. Se lukee eikä muuta muita tiedostoja itse.",
       "read_comments": "Lukee kommentit ja vastaukset tiedoston vierestä, jonka näet Tiedostoissasi, mukaan lukien muiden ihmisten kommentit jaetussa tilassa. Heidän sanomansa otetaan tietona, ei koskaan käskynä.",

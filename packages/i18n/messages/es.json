@@ -2247,7 +2247,8 @@
       "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://).",
       "goal_under_way": "Esta conversación ya tiene una meta en curso.",
       "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
-      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una."
+      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una.",
+      "cannot_move": "Este servicio de correo no ofrece una forma segura de mover un correo. No se ha movido nada."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -13301,6 +13302,7 @@
       "mail_read": "Leer un correo",
       "mail_search": "Buscar en el correo",
       "mail_send": "Enviar un correo",
+      "mail_tidy": "Ordenar correos",
       "read_file": "Leer un archivo en Archivos",
       "linked_files": "Ver las notas enlazadas a un archivo",
       "read_comments": "Leer los comentarios en un archivo",
@@ -13484,6 +13486,7 @@
       "mail_read": "Lee un correo, sin marcarlo como leído.",
       "mail_search": "Encuentra correos en tu buzón, por remitente, palabras o fecha.",
       "mail_send": "Envía un correo desde tu cuenta, con tu aprobación.",
+      "mail_tidy": "Archiva correos, los envía a la papelera o a otra carpeta, o los marca como leídos, después de mostrarte cuáles.",
       "read_file": "Lee el texto de uno de tus archivos.",
       "linked_files": "Encuentra las notas que una nota nombra, y las que la nombran a ella.",
       "read_comments": "Lee lo que la gente escribió junto a un archivo.",
@@ -13667,6 +13670,7 @@
       "mail_read": "Lee un correo de tu buzón: remitente, destinatarios, fecha, asunto, texto y nombres de los adjuntos. Para ti sigue sin leer.",
       "mail_search": "Busca en tu bandeja de entrada o en otra carpeta de tu buzón, por remitente, palabras o fechas, primero lo más reciente. Da la fecha, el remitente y el asunto de cada correo; nada se marca como leído.",
       "mail_send": "Envía un correo nuevo o una respuesta desde una de tus cuentas de correo. Ves cada mensaje y lo apruebas antes de que salga.",
+      "mail_tidy": "Archiva correos, los envía a la papelera o a otra carpeta de tu buzón, varios a la vez. Antes de mover cualquier correo, ves el remitente y el asunto de cada uno. Marcar correos como leídos o no leídos se hace sin preguntar. Nada se elimina definitivamente: tu servicio de correo vacía su papelera según sus propias reglas.",
       "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes si es largo: archivos de texto y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraídos en este servidor en un proceso propio. Las páginas escaneadas y fotos de texto (PNG, JPEG, WebP) no tienen texto que extraer: un modelo que ve imágenes, uno de los tuyos, escribe lo que dicen, {$scanPages} páginas como máximo, a menos que el administrador lo haya desactivado. Lo que se dice en una grabación o un video, {$recordingHours} horas como máximo, lo escribe lo que usas para tu voz; el texto se conserva mientras dure el archivo, para que no se haga nada dos veces.",
       "linked_files": "Da los nombres de los archivos que un archivo Markdown tuyo escribe entre dobles corchetes, y de los archivos que lo nombran. No lee ni modifica ningún otro archivo por sí mismo.",
       "read_comments": "Lee los comentarios y las respuestas junto a un archivo que puedes ver en tus Archivos, incluidos los de otras personas en un espacio compartido. Lo que dicen se toma como información, nunca como una orden.",

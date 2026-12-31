@@ -399,5 +399,22 @@
   "removed_the_address": "Tog bort adressen {address}.",
   "the_view_of_a_table": "Vyn ”{name}” för en tabell, som behåller dess rader",
   "the_draft_of_the_app": "Utkastet till appen ”{name}”, med dess filer",
-  "which_bragnan_trained": "”{name}”, som Bragnan tränade; dess filer stannar kvar"
+  "which_bragnan_trained": "”{name}”, som Bragnan tränade; dess filer stannar kvar",
+  "move_to_the_trash_of": "Flyttat till papperskorgen för {address}:",
+  "archive_in": "Arkiverat i {address}:",
+  "make_the_folder_in_and_move_to_it": "Skapat mappen ”{folder}” i {address} och flyttat till den:",
+  "move_to_the_folder_of": "Flyttat till mappen ”{folder}” i {address}:",
+  "mark_as_read_in": "Markerat som läst i {address}:",
+  "mark_as_unread_in": "Markerat som oläst i {address}:",
+  "an_email_without_a_subject_from": "Ett e-postmeddelande utan ämne, från {from}",
+  "from": "”{subject}”, från {from}",
+  "you_can_put_them_back_until_your_email_service_e": "Du kan lägga tillbaka dem tills din e-posttjänst tömmer sin papperskorg.",
+  "nothing_is_deleted": "Inget raderas.",
+  "moved_email_s_of_to_the_trash": "Flyttat {n} e-postmeddelande(n) i {address} till papperskorgen.",
+  "archived_email_s_of": "Arkiverat {n} e-postmeddelande(n) i {address}.",
+  "moved_email_s_of_to": "Flyttat {n} e-postmeddelande(n) i {address} till ”{folder}”.",
+  "marked_email_s_of_as_read": "Markerat {n} e-postmeddelande(n) i {address} som läst(a).",
+  "marked_email_s_of_as_unread": "Markerat {n} e-postmeddelande(n) i {address} som oläst(a).",
+  "sorted_emails_of": "Sorterat e-postmeddelanden i {address}.",
+  "no_email_was_moved": "Inget e-postmeddelande flyttades."
 }

@@ -297,7 +297,7 @@ pub const THINGS: &[Thing] = &[
     thing("What OpenRouter is told of Bragnan", "/account/models", "With the person's own OpenRouter key, each request says that it comes from Bragnan: the name, the website and the category of the project, the same for everybody, which OpenRouter counts on a public page about the project. No personal data is in it: nothing of the person, of what they write or of this server. On when OpenRouter is added, and turned off on its card in My Bragnan, Models, or in Administration for a shared one. The other services are never told."),
     thing("Images, videos, music and speech", "/account/models", "Creates images, videos, music, sounds and speech with the services connected in Models.").role(Capability::Media),
     // Accounts.
-    thing("Email", "/account/email", "Reads, sorts, drafts and sends email from the person's accounts.").needs(Needs::Account(Account::Email)).role(Capability::Connect),
+    thing("Email", "/account/email", "Reads, drafts and sends email from the person's accounts, and sorts it: archive, trash, another folder, read or unread, several at once (mail_tidy).").needs(Needs::Account(Account::Email)).role(Capability::Connect),
     thing("Own email addresses", "/account/addresses", "Addresses on this server's own domain: a main one, aliases, temporary ones.").needs(Needs::Tool("addresses_send")).role(Capability::Connect),
     thing("Drives", "/account/drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3 and others, beside Files.").needs(Needs::Account(Account::Drive)).role(Capability::Connect),
     thing("GitHub", "/account/github", "Issues, pull requests and code of the person's repositories.").needs(Needs::Account(Account::Github)).role(Capability::Connect),

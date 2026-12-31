@@ -2247,7 +2247,8 @@
       "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
-      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
+      "cannot_move": "Bu e-poçt xidmətində məktubu təhlükəsiz köçürmək imkanı yoxdur. Heç nə köçürülmədi."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -13301,6 +13302,7 @@
       "mail_read": "E-poçt oxu",
       "mail_search": "E-poçt axtar",
       "mail_send": "E-poçt göndər",
+      "mail_tidy": "E-poçtları sırala",
       "read_file": "Fayllarda faylı oxu",
       "linked_files": "Fayla keçid edilmiş qeydlərə baxın",
       "read_comments": "Fayldakı şərhləri oxuyun",
@@ -13484,6 +13486,7 @@
       "mail_read": "E-poçtu oxunmuş kimi qeyd etmədən oxuyur.",
       "mail_search": "Poçt qutunuzda e-poçtları göndərən, sözlər və ya tarixə görə tapır.",
       "mail_send": "Hesabınızdan e-poçt göndərir, siz təsdiq etdikdən sonra.",
+      "mail_tidy": "Sizə hansı e-poçtları göstərdikdən sonra onları arxivləşdirir, zibil qutusuna və ya başqa qovluğa yerləşdirir və ya oxunmuş kimi işarələyir.",
       "read_file": "Fayllarınızdan birinin mətnini oxuyur.",
       "linked_files": "Bir qeydin adlandırdığı qeydləri və onu adlandıranları tapır.",
       "read_comments": "İnsanların faylın yanında yazdıqlarını oxuyur.",
@@ -13667,6 +13670,7 @@
       "mail_read": "Poçt qutunuzdakı bir e-poçtu oxuyur: göndərən, alıcılar, tarix, mövzu, mətn və əlavələrinin adları. Sizin üçün oxunmamış olaraq qalır.",
       "mail_search": "Gələn qutusunda və ya poçt qutusunun başqa bir qovluğunda göndərən, söz və ya tarixlərə görə, ən yenisi ilk olmaqla axtarış aparır. Hər e-poçtun tarixini, göndərənini və mövzusunu göstərir; heç nə oxunmuş kimi qeyd olunmur.",
       "mail_send": "E-poçt hesablarınızdan birindən yeni e-poçt göndərir və ya cavab verir. Hər mesajı görür və göndərilməzdən əvvəl təsdiq edirsiniz.",
+      "mail_tidy": "E-poçtları arxivləşdirir, bir neçəsini eyni vaxtda zibil qutusuna və ya poçt qutunuzun başqa qovluğuna yerləşdirir. Hər hansı e-poçt köçürülməzdən əvvəl hər birinin göndərənini və mövzusunu görürsünüz. E-poçtların oxunmuş və ya oxunmamış kimi işarələnməsi soruşulmadan həyata keçirilir. Heç nə həmişəlik silinmir: e-poçt xidmətiniz zibil qutusunu öz qaydalarına uyğun boşaldır.",
       "read_file": "Mesajınıza əlavə edilmiş və ya Fayllarınızda saxlanılan faylın mətnini, uzun olduqda bir neçə hissədə oxuyur: mətn faylları, həmçinin PDF, Word, Excel və PowerPoint fayllarının və e-poçtların mətni, bu serverdə öz prosesində çıxarılır. Skan edilmiş səhifələr və mətn fotoşəkilləri (PNG, JPEG, WebP) çıxarılacaq mətnə malik deyil: şəkilləri görən bir model, sizin modellərinizdən biri, onların dediklərini yazır, ən çox {$scanPages} səhifə, administrator onu söndürməyibsə. Bir yazı və ya videoda deyilənlər, ən çox {$recordingHours} saat, səsiniz üçün istifadə etdiyiniz şey tərəfindən yazılır; mətn faylın özü qədər saxlanılır ki, heç nə iki dəfə edilməsin.",
       "linked_files": "Markdown faylınızın ikiqat mötərizə arasında yazdığı faylların adlarını və onu adlandıran faylların adlarını verir. Özbaşına başqa heç bir faylı oxumur və dəyişdirmir.",
       "read_comments": "Fayllarınızda gördüyünüz bir faylın yanındakı şərhləri və cavabları oxuyur, paylaşılan məkanda olan digər insanların şərhləri də daxil olmaqla. Dedikləri məlumat kimi qəbul edilir, heç vaxt əmr kimi deyil.",

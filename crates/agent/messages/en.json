@@ -399,5 +399,22 @@
   "removed_the_address": "Removed the address {address}.",
   "the_view_of_a_table": "The view “{name}” of a table, which keeps its rows",
   "the_draft_of_the_app": "The draft of the app “{name}”, with its files",
-  "which_bragnan_trained": "“{name}”, which Bragnan trained; its files stay"
+  "which_bragnan_trained": "“{name}”, which Bragnan trained; its files stay",
+  "move_to_the_trash_of": "Move to the trash of {address}:",
+  "archive_in": "Archive in {address}:",
+  "make_the_folder_in_and_move_to_it": "Make the folder “{folder}” in {address}, and move to it:",
+  "move_to_the_folder_of": "Move to the folder “{folder}” of {address}:",
+  "mark_as_read_in": "Mark as read in {address}:",
+  "mark_as_unread_in": "Mark as unread in {address}:",
+  "an_email_without_a_subject_from": "An email without a subject, from {from}",
+  "from": "“{subject}”, from {from}",
+  "you_can_put_them_back_until_your_email_service_e": "You can put them back, until your email service empties its trash.",
+  "nothing_is_deleted": "Nothing is deleted.",
+  "moved_email_s_of_to_the_trash": "Moved {n} email(s) of {address} to the trash.",
+  "archived_email_s_of": "Archived {n} email(s) of {address}.",
+  "moved_email_s_of_to": "Moved {n} email(s) of {address} to “{folder}”.",
+  "marked_email_s_of_as_read": "Marked {n} email(s) of {address} as read.",
+  "marked_email_s_of_as_unread": "Marked {n} email(s) of {address} as unread.",
+  "sorted_emails_of": "Sorted emails of {address}.",
+  "no_email_was_moved": "No email was moved."
 }

@@ -2247,7 +2247,8 @@
       "authorize_url": "Skriv inn adressen til innloggingssiden (https://).",
       "goal_under_way": "Denne samtalen har allerede et mål i gang.",
       "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
-      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett."
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
+      "cannot_move": "Denne e-posttjenesten har ingen trygg måte å flytte en e-post på. Ingenting ble flyttet."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -13301,6 +13302,7 @@
       "mail_read": "Les en e-post",
       "mail_search": "Søk i e-post",
       "mail_send": "Send en e-post",
+      "mail_tidy": "Sorter e-poster",
       "read_file": "Les en fil i Filer",
       "linked_files": "Se notatene lenket til en fil",
       "read_comments": "Les kommentarene på en fil",
@@ -13484,6 +13486,7 @@
       "mail_read": "Leser en e-post, uten å markere den som lest.",
       "mail_search": "Finner e-poster i innboksen din, etter avsender, ord eller dato.",
       "mail_send": "Sender en e-post fra kontoen din, etter at du godkjenner den.",
+      "mail_tidy": "Arkiverer e-poster, legger dem i papirkurven eller en annen mappe, eller merker dem som lest, etter å ha vist deg hvilke.",
       "read_file": "Leser teksten i en av filene dine.",
       "linked_files": "Finner notatene et notat navngir, og de som navngir det.",
       "read_comments": "Leser hva personer skrev ved siden av en fil.",
@@ -13667,6 +13670,7 @@
       "mail_read": "Leser én e-post i postkassen din: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Den forblir ulest for deg.",
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
+      "mail_tidy": "Arkiverer e-poster, legger dem i papirkurven eller i en annen mappe i postkassen din, flere samtidig. Før noen e-post flyttes, ser du avsenderen og emnet for hver enkelt. Merking av e-poster som lest eller ulest gjøres uten å spørre. Ingenting slettes for godt: e-posttjenesten din tømmer papirkurven etter sine egne regler.",
       "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten fra PDF-, Word-, Excel- og PowerPoint-filer og e-poster, hentet ut på denne serveren i en egen prosess. Skannede sider og bilder av tekst (PNG, JPEG, WebP) har ingen tekst å hente ut: en modell som ser bilder, en av dine, skriver ned hva de sier, {$scanPages} sider maksimalt, med mindre administratoren har slått det av. Det som sies i et opptak eller en video, {$recordingHours} timer maksimalt, skrives ned av det du bruker for stemmen din; teksten beholdes like lenge som filen, slik at ingenting gjøres to ganger.",
       "linked_files": "Gir navnene på filene som en Markdown-fil av deg skriver mellom doble parenteser, og på filene som navngir den. Den leser og endrer ingen annen fil av seg selv.",
       "read_comments": "Leser kommentarene og svarene ved siden av en fil du kan se i dine Filer, inkludert andres i et delt rom. Det de sier blir tatt som informasjon, aldri som en ordre.",

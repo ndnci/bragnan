@@ -56,6 +56,7 @@ message cannot be taken back.
 | `mail_read` | read | low | text (20,000 characters at most), header fields, attachment names |
 | `mail_draft` | external | low | appended to the drafts folder with `\Draft`; nothing is sent |
 | `mail_send` | external | critical | the person approves every message, seeing recipients and text |
+| `mail_tidy` | external | low, sensitive when emails move | archive, trash, another folder, read, unread ([ADR-0281](0281-emails-are-sorted-never-deleted.md)) |
 
 - Reading uses `BODY.PEEK` and `EXAMINE`: nothing is marked read by the agent.
 - Message content reaches the model framed as data, not instructions.
