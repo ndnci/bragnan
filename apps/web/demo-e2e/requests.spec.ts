@@ -880,6 +880,7 @@ test("after a doubt, an answer can count for longer too", async ({ page }) => {
     // Everything, never for good.
     /^Until this request/,
     /^For an hour/,
+    /^In this whole conversation/,
   ]);
   const covers = page.getByTestId("approval-longer").getByRole("group");
   await expect(covers.first()).toContainText("No second look before this: Send an email.");
