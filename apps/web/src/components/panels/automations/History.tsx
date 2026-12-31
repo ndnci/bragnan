@@ -109,9 +109,12 @@ export function RunHistory({ automation: a }: { automation: Automation }) {
               </div>
               {r.note && <span className="line-clamp-4 whitespace-pre-line text-ink">{r.note}</span>}
               {waits(r) && !r.note && <span className="text-ink">{t("putOffFound")}</span>}
-              {r.ending && r.status !== "failed" && r.status !== "queued" && r.status !== "skipped" && (
-                <span className="text-muted">{t(`endings.${r.ending}`)}</span>
-              )}
+              {/* "Nothing new" would deny what the button below shows. */}
+              {r.ending &&
+                !(r.ending === "nothing" && r.used_run_id) &&
+                r.status !== "failed" &&
+                r.status !== "queued" &&
+                r.status !== "skipped" && <span className="text-muted">{t(`endings.${r.ending}`)}</span>}
               {r.error_code && (r.status !== "cancelled" || r.error_code === "not_approved") && (
                 <span className="text-muted">
                   {t.has(`errors.${r.error_code}`)

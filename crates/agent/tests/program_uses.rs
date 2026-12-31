@@ -323,12 +323,18 @@ async fn a_test_reads_for_real_and_changes_nothing() {
     ask(&desk, "api_write", note).await.unwrap();
     let did = desk.end().await.unwrap();
     assert_eq!(did.run, None);
-    let would: Vec<(&str, bool)> = did
+    let would: Vec<(&str, &str)> = did
         .would
         .iter()
-        .map(|x| (x.what.tool.as_str(), x.with.contains("Dune")))
+        .map(|x| (x.what.tool.as_str(), x.with.as_str()))
         .collect();
-    assert_eq!(would, [("save_rows", true), ("api_write", true)]);
+    assert_eq!(
+        would,
+        [
+            ("save_rows", "name: Dune"),
+            ("api_write", r#"body: {"text":"Dune"}"#)
+        ]
+    );
     assert_eq!(w.count("SELECT count(*) FROM data_rows").await, 0);
     assert_eq!(
         w.count("SELECT count(*) FROM runs WHERE trigger = 'program'")

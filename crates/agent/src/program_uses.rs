@@ -96,7 +96,7 @@ pub fn told(uses: &[Use]) -> String {
 pub struct Would {
     #[serde(flatten)]
     pub what: Use,
-    /// With which arguments, cut when they are long.
+    /// With what, one thing a line, cut when it is long. What the use says already is left out.
     pub with: String,
 }
 
@@ -419,7 +419,7 @@ impl<'a> Desk<'a> {
         if does != Does::Reads {
             self.state().did.would.push(Would {
                 what: u.clone(),
-                with: args.to_string().chars().take(300).collect(),
+                with: with_what(u, &args),
             });
             return Ok(match u.tool.as_str() {
                 crate::tools::tables::SAVE => {
@@ -444,6 +444,46 @@ impl<'a> Desk<'a> {
             Err(_) => Err(No::Refused("It took too long.".into())),
         }
     }
+}
+
+/// The arguments of a use as a person reads them: `title: Water the ferns`.
+fn with_what(u: &Use, args: &Value) -> String {
+    let plain = |v: &Value| v.as_str().map_or_else(|| v.to_string(), str::to_owned);
+    let named = |of: &Value| {
+        let all = of.as_object().into_iter().flatten();
+        let said = all.filter(|(k, v)| match k.as_str() {
+            "table" | "api" | "method" | "user_requested" => false,
+            // Of `/pages/{id}`, which page.
+            "path" => !u
+                .operation
+                .as_deref()
+                .is_some_and(|o| o.ends_with(v.as_str().unwrap_or_default())),
+            _ => true,
+        });
+        said.map(|(k, v)| format!("{k}: {}", plain(v)))
+            .collect::<Vec<_>>()
+            .join("\n")
+    };
+    let words = match (u.tool.as_str(), args["rows"].as_array()) {
+        (crate::tools::tables::SAVE, Some(rows)) => {
+            let cells = |r: &Value| {
+                match r.get("cells") {
+                    Some(cells) => cells.as_object().into_iter().flatten(),
+                    None => r.as_object().into_iter().flatten(),
+                }
+                .map(|(k, v)| format!("{k}: {}", plain(v)))
+                .collect::<Vec<_>>()
+                .join(", ")
+            };
+            rows.iter().map(cells).collect::<Vec<_>>().join("\n")
+        }
+        _ => named(args),
+    };
+    let mut cut: String = words.chars().take(300).collect();
+    if cut.len() < words.len() {
+        cut.push('…');
+    }
+    cut
 }
 
 /// For a tool that gives no fields: what it made, and its words.

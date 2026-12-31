@@ -148,13 +148,15 @@ function TestResult({ v }: { v: AutomationScript }) {
         {test.ok ? t("tested") : t("testFailed")}
       </InfoBadge>
       {test.would && test.would.length > 0 && (
-        <div className="text-xs" data-testid="script-would">
+        <div className="mb-1 text-xs" data-testid="script-would">
           <p className="m-0">{t("uses.would")}</p>
           <ul className="m-0 mt-0.5 flex list-disc flex-col gap-1 ps-5">
             {test.would.map((w, i) => (
               <li key={i}>
                 {used(w)}
-                <code className="block break-words text-[11px] text-muted">{w.with}</code>
+                <code className="block w-fit max-w-full whitespace-pre-wrap break-words text-[11px] text-muted">
+                  {w.with}
+                </code>
               </li>
             ))}
           </ul>

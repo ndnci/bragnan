@@ -549,7 +549,7 @@ fn would(did: &Did) -> String {
     let mut out = String::from("\nNothing was changed nor sent. When it runs, it would have done this:");
     for w in did.would.iter().take(WOULD) {
         let what = program_uses::told(std::slice::from_ref(&w.what));
-        out.push_str(&format!("\n- {what}: {}", w.with));
+        out.push_str(&format!("\n- {what}: {}", w.with.replace('\n', "; ")));
     }
     if let more @ 1.. = did.would.len().saturating_sub(WOULD) {
         out.push_str(&format!("\n- and {more} more"));
