@@ -1,4 +1,4 @@
-// Names in another language are sorted and found here. cspell:ignore Éclair
+// Names in another language are sorted and found here. cspell:ignore Éclair fbills fzoo
 import { describe, expect, it } from "vitest";
 import type { FileEntry, Folder } from "@/lib/api";
 import {
