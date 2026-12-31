@@ -20,6 +20,7 @@ import { TaskRow } from "../TaskRow";
 import { titleField, useWords, type Labels, type Row } from "../tables/cells";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
+import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import { ServerTile, TerminalTile } from "./server";
@@ -47,6 +48,7 @@ const USUAL_MINUTES = 25;
 /** The screen of the phone a widget is a part of; nothing when it has none. */
 export function useWayTo(tile: PageTile): (() => void) | null {
   const router = useRouter();
+  const openFolder = useOpenFolder();
   const config = configOf(tile.config);
   switch (tile.kind) {
     case "answer":
@@ -64,6 +66,8 @@ export function useWayTo(tile: PageTile): (() => void) | null {
       return () => router.navigate("/inbox");
     case "files":
       return () => router.navigate("/files");
+    case "folder":
+      return () => openFolder(config.folder_id ?? "");
     case "health":
       return () => router.push("/health");
     case "image":
@@ -112,6 +116,10 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       return <RequestsTile />;
     case "files":
       return <FilesTile />;
+    case "folder":
+      return <FolderTile id={tile.id} config={config} tone={tone} />;
+    case "file":
+      return <FileTile config={config} tone={tone} />;
     case "mail":
       return <MailTile tone={tone} />;
     case "reminders":

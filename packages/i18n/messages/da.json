@@ -17834,6 +17834,14 @@
         "name": "Seneste filer",
         "about": "De filer, der sidst blev tilføjet eller ændret."
       },
+      "folder": {
+        "name": "Filer og mapper",
+        "about": "Stifinder til dine filer, åbnet på den mappe, du vælger."
+      },
+      "file": {
+        "name": "Genvej til en fil",
+        "about": "Én fil eller én mappe inden for rækkevidde: et klik åbner den."
+      },
       "mail": {
         "name": "Ulæst e-mail",
         "about": "Hvem der skrev til dig og om hvad, fra hver af dine indbakker. Intet markeres som læst."
@@ -17956,7 +17964,18 @@
       "imageChoose": "Vælg et billede",
       "imageNone": "Intet billede matcher.",
       "imageUpload": "Upload et billede",
-      "someRows": "{shown} af {total} rækker."
+      "someRows": "{shown} af {total} rækker.",
+      "folder": "Mappe",
+      "folderAbout": "Den, den åbner på.",
+      "folderChoose": "Vælg en mappe",
+      "folderNone": "Ingen mappe matcher.",
+      "last": "Vend tilbage til den sidste mappe",
+      "lastAbout": "På hver enhed åbner den igen, hvor du forlod den.",
+      "what": "Hvad den åbner",
+      "file": "Fil",
+      "fileAbout": "De nyeste er listet. Søg for at finde en anden.",
+      "fileChoose": "Vælg en fil",
+      "fileNone": "Ingen fil matcher."
     },
     "agenda": {
       "none": "Ingen kalender er tilknyttet.",
@@ -18204,6 +18223,9 @@
     "terminal": {
       "off": "Terminalen er slået fra i Administration, Funktioner.",
       "notYours": "Kun de, der driver denne Bragnan, kan åbne en terminal."
+    },
+    "file": {
+      "gone": "Den er der ikke længere, eller den er ikke delt med dig."
     }
   },
   "signInProtection": {

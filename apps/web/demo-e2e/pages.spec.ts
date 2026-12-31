@@ -167,6 +167,41 @@ test("a page opens first when the person says so, and the home screen is back wh
   await expect(page.getByText("Opens first")).toHaveCount(0);
 });
 
+test("a page holds the explorer of the files, and a shortcut to one of them @recording", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByRole("button", { name: "New page" }).click();
+  const form = page.getByRole("dialog", { name: "New page" });
+  await form.getByRole("button", { name: /^Empty/ }).click();
+  await form.getByLabel("Name").fill("Desk");
+  await form.getByRole("button", { name: "Create the page" }).click();
+
+  // The explorer, on a folder of its own, that comes back where it was left.
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  const list = page.getByRole("dialog", { name: "Add a widget" });
+  await list.getByRole("button", { name: /^Files and folders/ }).click();
+  const options = page.getByRole("dialog", { name: "Files and folders" });
+  await options.getByRole("combobox", { name: "Folder" }).click();
+  await page.getByRole("option", { name: "Trip to Lisbon" }).click();
+  await options.getByText("Come back to the last folder").click();
+  await options.getByRole("button", { name: "Add a widget" }).click();
+  const explorer = page.getByTestId("page-tile").first();
+  await expect(explorer.getByRole("option", { name: "Packing list.md" })).toBeVisible();
+  await explorer.getByRole("option", { name: "Packing list.md" }).dblclick();
+  await expect(page).toHaveURL(/\/files\//);
+  await page.goBack();
+
+  // One file: a press opens it.
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  await list.getByRole("button", { name: /^Shortcut to a file/ }).click();
+  const shortcut = page.getByRole("dialog", { name: "Shortcut to a file" });
+  await shortcut.getByRole("combobox", { name: "File" }).click();
+  await page.getByRole("option", { name: "Lisbon, day by day.md" }).click();
+  await shortcut.getByRole("button", { name: "Add a widget" }).click();
+  const card = page.getByTestId("page-tile").nth(1);
+  await card.getByRole("button", { name: /^Lisbon, day by day\.md/ }).click();
+  await expect(page.getByRole("dialog", { name: "Files" })).toContainText("Lisbon, day by day");
+});
+
 test("on a phone, widgets are one under the other and arrows change their order", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, "./pages/");

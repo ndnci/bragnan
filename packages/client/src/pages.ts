@@ -18,6 +18,8 @@ export const TILE_KINDS = [
   "ask",
   "requests",
   "files",
+  "folder",
+  "file",
   "mail",
   "reminders",
   "birthdays",
@@ -109,6 +111,9 @@ export interface TileConfig {
   /** Of a timer. */
   minutes?: number;
   file_id?: string;
+  folder_id?: string;
+  /** Of the explorer: it opens on the folder left last, on this device. */
+  last?: true;
 }
 /** A site of a widget of shortcuts. */
 export interface TileLink {

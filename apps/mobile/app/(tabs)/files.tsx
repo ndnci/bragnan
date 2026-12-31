@@ -6,7 +6,7 @@ import { useCallback, useDeferredValue, useState } from "react";
 import { BackHandler, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
 import { inUnit } from "@bragnan/client/measure";
@@ -50,6 +50,15 @@ export default function Files() {
   const [view, setView] = useState<Shown>("all");
   const [here, setHere] = useState<string | null>(null);
   const [words, setWords] = useState("");
+  // A widget of a page leads to a folder: each press goes there, wherever this screen was left.
+  const { folder: wanted, asked: press } = useLocalSearchParams<{ folder?: string; asked?: string }>();
+  const [followed, setFollowed] = useState<string>();
+  if (press && press !== followed) {
+    setFollowed(press);
+    setView("all");
+    setHere(wanted || null);
+    setWords("");
+  }
   const q = useDeferredValue(words.trim());
   const [note, setNote] = useState<{ text: string; tone: "danger" | "ok" }>();
   const [asked, setAsked] = useState<{ file: Entry } | { folder: Folder }>();

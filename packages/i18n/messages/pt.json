@@ -17834,6 +17834,14 @@
         "name": "Arquivos recentes",
         "about": "Os arquivos adicionados ou alterados por último."
       },
+      "folder": {
+        "name": "Ficheiros e pastas",
+        "about": "O explorador dos seus ficheiros, aberto na pasta que escolher."
+      },
+      "file": {
+        "name": "Atalho para um ficheiro",
+        "about": "Um ficheiro ou uma pasta ao alcance: basta um clique para abrir."
+      },
       "mail": {
         "name": "E-mails não lidos",
         "about": "Quem escreveu para você e sobre o quê, de cada uma de suas caixas de entrada. Nada é marcado como lido."
@@ -17956,7 +17964,18 @@
       "imageChoose": "Escolher uma imagem",
       "imageNone": "Nenhuma imagem corresponde.",
       "imageUpload": "Carregar uma imagem",
-      "someRows": "{shown} de {total} linhas."
+      "someRows": "{shown} de {total} linhas.",
+      "folder": "Pasta",
+      "folderAbout": "A pasta em que abre.",
+      "folderChoose": "Escolha uma pasta",
+      "folderNone": "Nenhuma pasta corresponde.",
+      "last": "Voltar à última pasta",
+      "lastAbout": "Em cada dispositivo, volta a abrir onde parou.",
+      "what": "O que abre",
+      "file": "Ficheiro",
+      "fileAbout": "Os mais recentes estão listados. Pesquise para encontrar outro.",
+      "fileChoose": "Escolha um ficheiro",
+      "fileNone": "Nenhum ficheiro corresponde."
     },
     "agenda": {
       "none": "Nenhum calendário está ligado.",
@@ -18204,6 +18223,9 @@
     "terminal": {
       "off": "O terminal está desligado em Administração, Funcionalidades.",
       "notYours": "Só quem gere este Bragnan pode abrir um terminal."
+    },
+    "file": {
+      "gone": "Já não está lá, ou não foi partilhado consigo."
     }
   },
   "signInProtection": {

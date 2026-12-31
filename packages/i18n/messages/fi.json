@@ -17834,6 +17834,14 @@
         "name": "Viimeisimmät tiedostot",
         "about": "Viimeksi lisätyt tai muutetut tiedostot."
       },
+      "folder": {
+        "name": "Tiedostot ja kansiot",
+        "about": "Tiedostoselain, joka avautuu valitsemaasi kansioon."
+      },
+      "file": {
+        "name": "Pikakuvake tiedostoon",
+        "about": "Yksi tiedosto tai kansio ulottuvilla: yksi napsautus avaa sen."
+      },
       "mail": {
         "name": "Lukematon sähköposti",
         "about": "Kuka kirjoitti sinulle ja mistä, jokaisesta postilaatikostasi. Mitään ei merkitä luetuksi."
@@ -17956,7 +17964,18 @@
       "imageChoose": "Valitse kuva",
       "imageNone": "Mikään kuva ei vastaa.",
       "imageUpload": "Lataa kuva",
-      "someRows": "{shown} / {total} riviä."
+      "someRows": "{shown} / {total} riviä.",
+      "folder": "Kansio",
+      "folderAbout": "Kansio, johon se avautuu.",
+      "folderChoose": "Valitse kansio",
+      "folderNone": "Ei vastaavaa kansiota.",
+      "last": "Palaa viimeiseen kansioon",
+      "lastAbout": "Jokaisella laitteella se avautuu uudelleen sinne, mihin jäit.",
+      "what": "Mitä se avaa",
+      "file": "Tiedosto",
+      "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+      "fileChoose": "Valitse tiedosto",
+      "fileNone": "Ei vastaavaa tiedostoa."
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -18204,6 +18223,9 @@
     "terminal": {
       "off": "Pääte on poistettu käytöstä kohdassa Hallinta, Ominaisuudet.",
       "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, voivat avata päätteen."
+    },
+    "file": {
+      "gone": "Sitä ei ole enää siellä tai sitä ei ole jaettu kanssasi."
     }
   },
   "signInProtection": {

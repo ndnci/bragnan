@@ -17834,6 +17834,14 @@
         "name": "Neueste Dateien",
         "about": "Die zuletzt hinzugefügten oder geänderten Dateien."
       },
+      "folder": {
+        "name": "Dateien und Ordner",
+        "about": "Der Explorer für deine Dateien, geöffnet im von dir gewählten Ordner."
+      },
+      "file": {
+        "name": "Verknüpfung zu einer Datei",
+        "about": "Eine Datei oder ein Ordner in Reichweite: Ein Klick öffnet das Gewählte."
+      },
       "mail": {
         "name": "Ungelesene E-Mails",
         "about": "Wer dir geschrieben hat und worüber, aus jedem deiner Postfächer. Nichts wird als gelesen markiert."
@@ -17956,7 +17964,18 @@
       "imageChoose": "Bild auswählen",
       "imageNone": "Kein Bild passt.",
       "imageUpload": "Bild hochladen",
-      "someRows": "{shown} von {total} Zeilen."
+      "someRows": "{shown} von {total} Zeilen.",
+      "folder": "Ordner",
+      "folderAbout": "Der Ordner, in dem er geöffnet wird.",
+      "folderChoose": "Ordner auswählen",
+      "folderNone": "Kein Ordner passt.",
+      "last": "Zum letzten Ordner zurückkehren",
+      "lastAbout": "Auf jedem Gerät öffnet er sich wieder dort, wo du aufgehört hast.",
+      "what": "Was geöffnet wird",
+      "file": "Datei",
+      "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
+      "fileChoose": "Datei auswählen",
+      "fileNone": "Keine Datei passt."
     },
     "agenda": {
       "none": "Kein Kalender ist verbunden.",
@@ -18204,6 +18223,9 @@
     "terminal": {
       "off": "Das Terminal ist in Verwaltung, Funktionen ausgeschaltet.",
       "notYours": "Nur die, die dieses Bragnan betreiben, können ein Terminal öffnen."
+    },
+    "file": {
+      "gone": "Sie ist nicht mehr vorhanden oder wird nicht mit dir geteilt."
     }
   },
   "signInProtection": {

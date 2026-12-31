@@ -17834,6 +17834,14 @@
         "name": "Recente bestanden",
         "about": "De bestanden die het laatst zijn toegevoegd of gewijzigd."
       },
+      "folder": {
+        "name": "Bestanden en mappen",
+        "about": "De verkenner van je bestanden, geopend op de map die je kiest."
+      },
+      "file": {
+        "name": "Snelkoppeling naar een bestand",
+        "about": "Eén bestand of één map binnen handbereik: één klik opent het."
+      },
       "mail": {
         "name": "Ongelezen e-mail",
         "about": "Wie je een bericht stuurde en waarover, uit elk van je inboxen. Niets wordt als gelezen gemarkeerd."
@@ -17956,7 +17964,18 @@
       "imageChoose": "Kies een afbeelding",
       "imageNone": "Geen afbeelding gevonden.",
       "imageUpload": "Een afbeelding uploaden",
-      "someRows": "{shown} van {total} rijen."
+      "someRows": "{shown} van {total} rijen.",
+      "folder": "Map",
+      "folderAbout": "De map waarop het opent.",
+      "folderChoose": "Een map kiezen",
+      "folderNone": "Geen map komt overeen.",
+      "last": "Terug naar de laatste map",
+      "lastAbout": "Op elk apparaat opent het weer waar je gebleven was.",
+      "what": "Wat het opent",
+      "file": "Bestand",
+      "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
+      "fileChoose": "Een bestand kiezen",
+      "fileNone": "Geen bestand komt overeen."
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -18204,6 +18223,9 @@
     "terminal": {
       "off": "De terminal is uitgeschakeld in Beheer, Functies.",
       "notYours": "Alleen wie deze Bragnan draait, kan een terminal openen."
+    },
+    "file": {
+      "gone": "Het is er niet meer, of het is niet met je gedeeld."
     }
   },
   "signInProtection": {

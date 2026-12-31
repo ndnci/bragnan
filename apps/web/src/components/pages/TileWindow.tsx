@@ -29,6 +29,7 @@ import { TimeZoneSelect } from "../TimeZoneSelect";
 import { DateField } from "../DateField";
 import { ColourChoice } from "./ColourChoice";
 import { ImageField, LinkFields, PlaceField } from "./fields";
+import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
 
 /** The words of a note at most (`MAX_NOTE`). */
@@ -191,7 +192,8 @@ function TileForm({
     (kind === "weather" && !config.place) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day) ||
-    (kind === "image" && !config.file_id);
+    (kind === "image" && !config.file_id) ||
+    (kind === "file" && !config.file_id && !config.folder_id);
   const known = [
     "title",
     "text",
@@ -204,6 +206,7 @@ function TileForm({
     "day",
     "minutes",
     "file_id",
+    "folder_id",
   ].some((f) => errors[f]);
   return (
     <form
@@ -292,6 +295,8 @@ function TileForm({
           onChange={(n) => setConfig(typeof n === "number" ? { minutes: n } : {})}
         />
       )}
+      {kind === "folder" && <FolderFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "file" && <FileFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
       <TextInput
         label={t("title")}

@@ -17834,6 +17834,14 @@
         "name": "File recenti",
         "about": "Gli ultimi file aggiunti o modificati."
       },
+      "folder": {
+        "name": "File e cartelle",
+        "about": "L'esploratore dei tuoi file, aperto sulla cartella che scegli."
+      },
+      "file": {
+        "name": "Collegamento a un file",
+        "about": "Un file o una cartella a portata di mano: un clic e si apre."
+      },
       "mail": {
         "name": "Email non lette",
         "about": "Chi ti ha scritto e di cosa, da ciascuna delle tue caselle di posta. Nulla viene segnato come letto."
@@ -17956,7 +17964,18 @@
       "imageChoose": "Scegli un'immagine",
       "imageNone": "Nessuna immagine corrisponde.",
       "imageUpload": "Carica un'immagine",
-      "someRows": "{shown} di {total} righe."
+      "someRows": "{shown} di {total} righe.",
+      "folder": "Cartella",
+      "folderAbout": "Quella su cui si apre.",
+      "folderChoose": "Scegli una cartella",
+      "folderNone": "Nessuna cartella corrisponde.",
+      "last": "Torna all’ultima cartella",
+      "lastAbout": "Su ogni dispositivo, si riapre dove l'hai lasciata.",
+      "what": "Cosa apre",
+      "file": "File",
+      "fileAbout": "Sono elencati i più recenti. Cerca per trovarne un altro.",
+      "fileChoose": "Scegli un file",
+      "fileNone": "Nessun file corrisponde."
     },
     "agenda": {
       "none": "Nessun calendario è collegato.",
@@ -18204,6 +18223,9 @@
     "terminal": {
       "off": "Il terminale è disattivato in Amministrazione, Funzionalità.",
       "notYours": "Solo coloro che gestiscono questo Bragnan possono aprire un terminale."
+    },
+    "file": {
+      "gone": "Non è più presente o non è condiviso con te."
     }
   },
   "signInProtection": {
