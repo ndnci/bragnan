@@ -17842,6 +17842,14 @@
         "name": "Son fayllar",
         "about": "Ən son əlavə edilən və ya dəyişdirilən fayllar."
       },
+      "folder": {
+        "name": "Fayllar və qovluqlar",
+        "about": "Fayllarınızın bələdçisi, seçdiyiniz qovluqda açılır."
+      },
+      "file": {
+        "name": "Fayla qısayol",
+        "about": "Əlçatan bir fayl və ya bir qovluq: bir kliklə açılır."
+      },
       "mail": {
         "name": "Oxunmamış e-poçt",
         "about": "Gələn qutularınızın hər birindən kimin və nə haqqında yazdığı. Heç nə oxunmuş kimi işarələnmir."
@@ -17964,7 +17972,18 @@
       "imageChoose": "Şəkil seç",
       "imageNone": "Uyğun şəkil yoxdur.",
       "imageUpload": "Şəkil yüklə",
-      "someRows": "{total} sətirdən {shown}."
+      "someRows": "{total} sətirdən {shown}.",
+      "folder": "Qovluq",
+      "folderAbout": "Açıldığı qovluq.",
+      "folderChoose": "Qovluq seçin",
+      "folderNone": "Uyğun qovluq yoxdur.",
+      "last": "Son qovluğa qayıdın",
+      "lastAbout": "Hər cihazda, qaldığınız yerdən yenidən açılır.",
+      "what": "Nəyi açır",
+      "file": "Fayl",
+      "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+      "fileChoose": "Fayl seçin",
+      "fileNone": "Uyğun fayl yoxdur."
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -18212,6 +18231,9 @@
     "terminal": {
       "off": "Terminal İdarəetmə, Xüsusiyyətlərdə söndürülüb.",
       "notYours": "Terminalı yalnız bu Bragnanı idarə edənlər aça bilər."
+    },
+    "file": {
+      "gone": "Artıq orada deyil və ya sizinlə paylaşılmır."
     }
   },
   "signInProtection": {

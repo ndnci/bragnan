@@ -12,6 +12,7 @@ export const LINES = 6;
 
 export function Line({
   icon,
+  mark,
   tone,
   name,
   about,
@@ -19,6 +20,8 @@ export function Line({
   onPress,
 }: {
   icon?: IconName;
+  /** In the place of the icon. */
+  mark?: ReactNode;
   tone?: string;
   name: string;
   about?: string | null;
@@ -29,6 +32,7 @@ export function Line({
   const inside = (
     <>
       {icon && <Icon name={icon} color={tone ?? theme.accent} size={18} />}
+      {mark}
       <View style={styles.said}>
         <Text numberOfLines={1} style={[styles.name, { color: theme.text }]}>
           {name}
