@@ -2510,7 +2510,17 @@
         "comment_answered": "Vastaa tähän kommenttiin",
         "comment_settled": "Merkitse käsitellyksi",
         "past_limits_on": "Jatkaa yhden pyynnön rajojen yli",
-        "past_limits_off": "Pysähtyy yhden pyynnön rajoille"
+        "past_limits_off": "Pysähtyy yhden pyynnön rajoille",
+        "space": "Jaettu tila",
+        "space_made": "Uusi jaettu tila",
+        "space_invite_admin": "Kutsuttu ylläpitäjiksi",
+        "space_invite_member": "Kutsuttu jäseniksi",
+        "space_invite_viewer": "Kutsuttu vain katsomaan",
+        "space_role_admin": "Ryhtyvät ylläpitäjiksi",
+        "space_role_member": "Ryhtyvät jäseniksi",
+        "space_role_viewer": "Voi tästä lähtien vain katsoa",
+        "space_remove": "Poistettu tilasta",
+        "space_cancel": "Kutsut peruttu"
       },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
@@ -13472,7 +13482,8 @@
       "apps": "Sovellusten kirjoitus",
       "general": "Yleinen",
       "installed": "Asennetut sovellukset",
-      "pages": "Sivut"
+      "pages": "Sivut",
+      "spaces": "Jaetut tilat"
     },
     "names": {
       "addresses_create": "Luo osoite",
@@ -13659,6 +13670,9 @@
       "list_pages": "Katso sivuja",
       "change_page": "Tee tai muuta sivua",
       "change_page_data": "Tee tai muuta sivujen tietoja",
+      "list_spaces": "Katso jaettuja tiloja",
+      "change_space": "Luo tai nimeä jaettu tila uudelleen",
+      "change_space_people": "Valitse, ketkä ovat jaetussa tilassa",
       "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
       "delete_things": "Poista asioita",
       "addresses_remove": "Poista osoite"
@@ -13848,6 +13862,9 @@
       "list_pages": "Lukee sivujesi listan ja sen, mitä yksi niistä sisältää.",
       "change_page": "Tekee sinulle sivun tai lisää, muuttaa ja poistaa sen sisältöä.",
       "change_page_data": "Muuttaa lukua, päivämäärää tai paikkaa, jonka sivujesi widgetit jakavat.",
+      "list_spaces": "Katsoo tiloja, jotka jaat: ketkä niissä ovat ja ketkä eivät ole vielä vastanneet.",
+      "change_space": "Luo tilan jaettavaksi perheesi tai tiimisi kanssa tai antaa sille uuden nimen.",
+      "change_space_people": "Kutsuu ihmisiä jaettuun tilaan, muuttaa heidän oikeuksiaan siellä tai poistaa heidät.",
       "find_things": "Kertoo, mitä Bragnanin osoitteen takana on, kun liität sen, tai löytää asian sen nimen perusteella.",
       "delete_things": "Poistaa sen, mitä pyydät poistamaan: holvin kohteet, automaatiot, taulukot, sivut, taidot, tiedostot…",
       "addresses_remove": "Poistaa yhden aliaksistasi tai väliaikaisista osoitteistasi."
@@ -14037,6 +14054,9 @@
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
       "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin valokuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgettejä, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on lopullisesti poissa. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
       "change_page_data": "Tekee, muuttaa tai poistaa sivujesi widgettien jakamia tietoja, kuten vierasmäärää, päivämäärää, kaupunkia tai taulukosta laskettua summaa, kun pyydät sitä. Jokainen sitä käyttävä widget seuraa, kaikilla sivuillasi. Kun muut näkevät yhden näistä sivuista, sinulta kysytään ensin. Poistetut tiedot ovat lopullisesti poissa. Sivulla, jonka joku jakaa kanssasi, se muuttaa vain tietojen arvoa, kun saat muuttaa kyseistä sivua.",
+      "list_spaces": "Lukee jaettujen tilojesi nimet, ketkä niissä ovat sähköpostiosoitteineen ja rooleineen sekä vastausta odottavat kutsut. Se ei muuta mitään.",
+      "change_space": "Luo jaetun tilan, jossa olet yksin, tai antaa uuden nimen tilalle, jota hallitset. Kaikki tilassa olevat näkevät sen nimen, joten uusi nimi kysyy sinulta ensin, kuten Bragnan kysyy ennen kuin se toimii. Se ei koskaan poista tilaa: teet sen sen näytöllä.",
+      "change_space_people": "Kutsuu ihmisiä sähköpostiosoitteellaan, muuttaa jonkun roolia tilassa, poistaa jonkun tai peruu kutsun. Se kysyy sinulta joka kerta, jokaisen nimen ja roolin kohdalla, myös keskustelussa, jossa hyväksyt kaiken etukäteen. Se toimii vain tiloissa, joita hallitset. Jokaiselle kutsutulle lähtee sähköposti, jossa on linkki; Bragnan ei itse koskaan näe sitä linkkiä. Se ei koskaan tee kenestäkään omistajaa eikä tee tätä koskaan automaation kautta.",
       "find_things": "Liitä jonkin Bragnanissa olevan asian osoite tai anna sen nimi: holvin kohde, tiedosto, tehtävä, taulukko, sivu, automaatio, taito, sovellus. Bragnan selvittää, minkälainen asia se on, sen nimen, muutamia tietoja kuten tilan tai koon, ja mikä sitä käyttää. Se ei koskaan lue holvin kohteen salasanaa tai avainta, ja se näkee vain sen, mitä voit itse avata. Se ei muuta mitään.",
       "delete_things": "Poistaa sen, mitä pyydät, yhden tai useita kerralla: holvin kohteet, automaatiot, taulukot tai niiden sarakkeet, sivut, ihmiset, taidot, paketit ja sovellukset, pysyvästi. Tiedostot ja kansiot menevät roskakoriin, josta voit palauttaa ne. Näet ensin jokaisen asian nimen ja mikä sitä käyttää, ja vastaat joka kerta; holvin kohteen kohdalla mikään asetus ei vastaa puolestasi. Jos jotain niistä ei voi poistaa, mitään ei poisteta. Sovelluksen säilyttämä sisältö jää, siltä varalta että asennat sen uudelleen. Salasananhallinnastasi peräisin olevaa kohdetta tai jonkun sinulle jakamaa kohdetta ei koskaan poisteta.",
       "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet."
@@ -17689,7 +17709,7 @@
     "title": "Hyväksy kaikki",
     "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
     "chip": "Kaikki hyväksytty",
-    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy silti ennen kuin maksaa, poistaa holvisi merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy kuitenkin ennen kuin se maksaa, poistaa merkinnän holvistasi, kutsuu tai poistaa jonkun jaetusta tilasta tai muuttaa instanssin asetuksia, ja myös silloin, kun sivu yrittää ohjata sitä.",
     "remove": "Kysy minulta uudelleen",
     "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
     "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",

@@ -232,9 +232,9 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
-/// What runs without the person never sets up more work of the kind, nor takes a task for itself.
-pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
-    let by_itself: bool = sqlx::query_scalar(
+/// Whether the request runs without the person: an automation started it, or a goal, or a task done alone.
+pub(super) async fn by_itself(tx: &mut Tx, run: Uuid) -> Result<bool, ToolError> {
+    Ok(sqlx::query_scalar(
         "SELECT EXISTS (SELECT 1 FROM runs r LEFT JOIN runs p ON p.id = r.parent_run_id
                         WHERE r.id = $1 AND (coalesce(p.automation_id, r.automation_id) IS NOT NULL
                                              OR coalesce(p.trigger, r.trigger) = ANY ($2)))",
@@ -243,8 +243,12 @@ pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), To
     .bind([crate::alone::TRIGGER, crate::goals::TRIGGER])
     .fetch_one(&mut **tx)
     .await
-    .map_err(db_err)?;
-    if by_itself {
+    .map_err(db_err)?)
+}
+
+/// What runs without the person never sets up more work of the kind, nor takes a task for itself.
+pub(super) async fn asked_by_the_person(tx: &mut Tx, run: Uuid) -> Result<(), ToolError> {
+    if by_itself(tx, run).await? {
         return Err(ToolError::Failed(
             "what runs without the user cannot give itself more to do without them: suggest it to the user \
              instead. Only the rest of this same work can wait for another time, with finish_later, when an automation \

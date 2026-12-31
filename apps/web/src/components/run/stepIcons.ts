@@ -34,6 +34,7 @@ import {
   IconTool,
   IconUser,
   IconUsers,
+  IconUsersGroup,
   IconWorld,
   type Icon,
 } from "@tabler/icons-react";
@@ -87,6 +88,7 @@ export const SUBJECT_ICONS: Record<Subject, Icon> = {
   workshop: IconTool,
   installed: IconPuzzle,
   helper: IconUsers,
+  spaces: IconUsersGroup,
 };
 
 /** The colour that goes with each subject: a name of the palette of Mantine. */
@@ -111,6 +113,7 @@ const SUBJECT_COLORS: Record<Subject, string> = {
   workshop: "orange",
   installed: "indigo",
   helper: "teal",
+  spaces: "blue",
 };
 
 /** What a request does besides its actions. */

@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "{n} élément(s) déplacé(s) dans Fichiers.",
   "move_to_the_space_whose_people": "Déplacer vers l’espace « {space} », dont les personnes le verront : {names}",
   "copy_to_the_space_whose_people": "Copier vers l’espace « {space} », dont les personnes le verront : {names}",
-  "make_a_folder_in_the_space": "Créer un dossier dans l’espace « {space} » : {names}"
+  "make_a_folder_in_the_space": "Créer un dossier dans l’espace « {space} » : {names}",
+  "looked_at_the_shared_spaces": "Espaces partagés consultés : {n}.",
+  "renamed_the_shared_space": "Espace partagé « {was} » renommé en « {name} ».",
+  "made_the_shared_space": "Espace partagé « {name} » créé.",
+  "invited_to_the_space": "Invité dans « {space} » : {n}.",
+  "changed_who_is_in_the_space": "Membres de « {space} » modifiés."
 }

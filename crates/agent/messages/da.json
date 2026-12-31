@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Flyttet {n} element(er) i Filer.",
   "move_to_the_space_whose_people": "Flyttet til rummet “{space}”, hvis personer vil se det: {names}",
   "copy_to_the_space_whose_people": "Kopieret til rummet “{space}”, hvis personer vil se det: {names}",
-  "make_a_folder_in_the_space": "Oprettet en mappe i rummet “{space}”: {names}"
+  "make_a_folder_in_the_space": "Oprettet en mappe i rummet “{space}”: {names}",
+  "looked_at_the_shared_spaces": "Kigget på de delte rum: {n}.",
+  "renamed_the_shared_space": "Omdøbt det delte rum “{was}” til “{name}”.",
+  "made_the_shared_space": "Oprettet det delte rum “{name}”.",
+  "invited_to_the_space": "Inviteret til “{space}”: {n}.",
+  "changed_who_is_in_the_space": "Ændret, hvem der er i “{space}”."
 }

@@ -2510,7 +2510,17 @@
         "comment_answered": "Beantwoorden deze opmerking",
         "comment_settled": "Markeren als afgehandeld",
         "past_limits_on": "Gaat verder voorbij de limieten van één verzoek",
-        "past_limits_off": "Stopt bij de limieten van één verzoek"
+        "past_limits_off": "Stopt bij de limieten van één verzoek",
+        "space": "Gedeelde ruimte",
+        "space_made": "Nieuwe gedeelde ruimte",
+        "space_invite_admin": "Uitgenodigd als beheerder",
+        "space_invite_member": "Uitgenodigd als lid",
+        "space_invite_viewer": "Uitgenodigd om alleen te kijken",
+        "space_role_admin": "Word beheerder",
+        "space_role_member": "Word lid",
+        "space_role_viewer": "Kan vanaf nu alleen kijken",
+        "space_remove": "Verwijderd uit de ruimte",
+        "space_cancel": "Uitnodigingen geannuleerd"
       },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
@@ -13472,7 +13482,8 @@
       "apps": "Apps schrijven",
       "general": "Algemeen",
       "installed": "Geïnstalleerde apps",
-      "pages": "Pagina's"
+      "pages": "Pagina's",
+      "spaces": "Gedeelde ruimtes"
     },
     "names": {
       "addresses_create": "Een adres aanmaken",
@@ -13659,6 +13670,9 @@
       "list_pages": "De pagina's bekijken",
       "change_page": "Een pagina maken of wijzigen",
       "change_page_data": "De gegevens van pagina's maken of wijzigen",
+      "list_spaces": "De gedeelde ruimtes bekijken",
+      "change_space": "Een gedeelde ruimte maken of hernoemen",
+      "change_space_people": "Kiezen wie er in een gedeelde ruimte zit",
       "find_things": "Iets vinden op basis van het adres of de naam",
       "delete_things": "Dingen verwijderen",
       "addresses_remove": "Een adres verwijderen"
@@ -13848,6 +13862,9 @@
       "list_pages": "Leest de lijst van je pagina's, en wat een ervan bevat.",
       "change_page": "Maakt een pagina voor je, of voegt toe, wijzigt en verwijdert wat erop staat.",
       "change_page_data": "Wijzigt een getal, een datum of een plaats die de widgets van je pagina's delen.",
+      "list_spaces": "Bekijkt de ruimtes die je deelt: wie erin zit en wie nog niet heeft geantwoord.",
+      "change_space": "Maakt een ruimte om te delen met je familie of je team, of geeft er een nieuwe naam aan.",
+      "change_space_people": "Nodigt mensen uit voor een gedeelde ruimte, wijzigt wat ze daar mogen doen of verwijdert ze.",
       "find_things": "Zegt wat er achter een adres van Bragnan zit dat je plakt, of vindt wat je hebt op basis van de naam.",
       "delete_things": "Verwijdert wat je vraagt te verwijderen: kluisitems, automatiseringen, tabellen, pagina's, vaardigheden, bestanden…",
       "addresses_remove": "Verwijdert een van je aliassen of tijdelijke adressen."
@@ -14037,6 +14054,9 @@
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
       "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je eigen foto's of een kant-en-klare foto erachter of haalt deze weg, en voegt widgets toe, wijzigt of verwijdert ze, wanneer je erom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet zou kunnen openen.",
       "change_page_data": "Maakt, wijzigt of verwijdert de gegevens die de widgets van je pagina's delen, zoals een aantal gasten, een datum, een stad of een totaal dat uit een tabel wordt berekend, wanneer je erom vraagt. Elke widget die ze gebruikt, volgt, op al je pagina's. Wanneer anderen een van deze pagina's zien, word je eerst gevraagd. Gegevens die het verwijdert, zijn voorgoed weg. Op een pagina die iemand met je deelt, wijzigt het alleen de waarde van de gegevens, wanneer je die pagina mag wijzigen.",
+      "list_spaces": "Leest de namen van je gedeelde ruimtes, wie erin zitten met hun e-mailadres en rol, en de uitnodigingen die op een antwoord wachten. Het verandert niets.",
+      "change_space": "Maakt een gedeelde ruimte met alleen jou erin, of geeft een nieuwe naam aan een ruimte die je beheert. Iedereen in een ruimte ziet de naam, dus bij een nieuwe naam word je eerst om toestemming gevraagd, terwijl Bragnan eerst vraagt alvorens te handelen. Het verwijdert nooit een ruimte: dat doe je op het scherm ervan.",
+      "change_space_people": "Nodigt mensen uit via hun e-mailadres, wijzigt de rol van iemand in een ruimte, verwijdert iemand of annuleert een uitnodiging. Het vraagt je elke keer, met elke naam en elke rol, zelfs in een gesprek waarin je alles vooraf accepteert. Het werkt alleen in de ruimtes die je beheert. Naar elke uitgenodigde persoon gaat een e-mail met een link; Bragnan ziet die link zelf nooit. Het maakt nooit iemand eigenaar en doet dit nooit vanuit een automatisering.",
       "find_things": "Plak het adres van iets in Bragnan, of geef de naam: een kluisitem, een bestand, een taak, een tabel, een pagina, een automatisering, een vaardigheid, een app. Bragnan leest wat voor soort ding het is, de naam, een paar feiten zoals de status of de grootte, en wat er gebruik van maakt. Het leest nooit het wachtwoord of de sleutel van een kluisitem, en het ziet alleen wat je zelf kunt openen. Het verandert niets.",
       "delete_things": "Verwijdert wat je vraagt, één ding of meerdere tegelijk: kluisitems, automatiseringen, tabellen of hun kolommen, pagina's, mensen, vaardigheden, pakketten en apps, definitief. Bestanden en mappen gaan naar de prullenbak, waar je ze kunt terugzetten. Je ziet eerst de naam van elk ding en wat er gebruik van maakt, en je antwoordt elke keer; voor een kluisitem antwoordt geen enkele instelling voor je. Als een van hen niet kan worden verwijderd, wordt geen enkele verwijderd. Wat een app bewaart, blijft, voor het geval je die opnieuw installeert. Een item dat uit je wachtwoordbeheerder komt, of dat iemand met je heeft gedeeld, wordt nooit verwijderd.",
       "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen."
@@ -17689,7 +17709,7 @@
     "title": "Alles accepteren",
     "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
     "chip": "Alles geaccepteerd",
-    "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder je eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit je kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+    "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder het je eerst te vragen. Het vraagt nog steeds om toestemming voordat het betaalt, een item uit je kluis verwijdert, iemand uit een gedeelde ruimte uitnodigt of verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina het probeert te sturen.",
     "remove": "Mij opnieuw vragen",
     "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
     "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",

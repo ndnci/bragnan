@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "파일에서 {n}개 항목을 이동했습니다.",
   "move_to_the_space_whose_people": "“{space}” 스페이스로 이동했습니다. 이 스페이스의 사람들이 볼 것입니다: {names}",
   "copy_to_the_space_whose_people": "“{space}” 스페이스로 복사했습니다. 이 스페이스의 사람들이 볼 것입니다: {names}",
-  "make_a_folder_in_the_space": "“{space}” 스페이스에 폴더를 만들었습니다: {names}"
+  "make_a_folder_in_the_space": "“{space}” 스페이스에 폴더를 만들었습니다: {names}",
+  "looked_at_the_shared_spaces": "공유 공간을 확인했습니다: {n}.",
+  "renamed_the_shared_space": "공유 공간 “{was}”의 이름을 “{name}”(으)로 변경했습니다.",
+  "made_the_shared_space": "공유 공간 “{name}”을(를) 만들었습니다.",
+  "invited_to_the_space": "“{space}”에 초대했습니다: {n}.",
+  "changed_who_is_in_the_space": "“{space}”의 참여자를 변경했습니다."
 }

@@ -289,6 +289,10 @@ impl Process {
         bragnan_vault::sources::allow_private_origins(cfg.vault_import_private.clone());
         let outgoing =
             bragnan_notify::outgoing::Outgoing::from_config(cfg).map_err(|e| anyhow::anyhow!(e.message))?;
+        let invitations = bragnan_agent::tools::spaces::Mail {
+            outgoing: outgoing.clone(),
+            public_url: cfg.public_url.clone(),
+        };
         let chats = bragnan_channels::Clients::from_config(cfg)
             .map_err(|e| anyhow::anyhow!(e.message))?
             .with_db(self.queue.db().clone());
@@ -367,6 +371,7 @@ impl Process {
         };
         // What the assistant can do, and the programs of automations of what they declare (ADR-0290).
         let tools = bragnan_agent::tools::Registry::builtin()
+        .with_invitations(invitations)
             .with_files(stores.clone(), Some(documents.clone()))
             .with_file_writing(
                 stores.clone(),

@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "Files-ში {n} ელემენტი გადატანილია.",
   "move_to_the_space_whose_people": "გადატანა სივრცეში „{space}“, რომლის ადამიანებიც მას დაინახავენ: {names}",
   "copy_to_the_space_whose_people": "კოპირება სივრცეში „{space}“, რომლის ადამიანებიც მას დაინახავენ: {names}",
-  "make_a_folder_in_the_space": "საქაღალდის შექმნა სივრცეში „{space}“: {names}"
+  "make_a_folder_in_the_space": "საქაღალდის შექმნა სივრცეში „{space}“: {names}",
+  "looked_at_the_shared_spaces": "საერთო სივრცეები ნანახია: {n}.",
+  "renamed_the_shared_space": "საერთო სივრცე „{was}“ გადარქმეულია „{name}“-ად.",
+  "made_the_shared_space": "საერთო სივრცე „{name}“ შექმნილია.",
+  "invited_to_the_space": "„{space}“-ში მიწვეულია: {n}.",
+  "changed_who_is_in_the_space": "შეცვლილია, ვინ იმყოფება „{space}“-ში."
 }

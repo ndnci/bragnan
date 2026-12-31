@@ -212,6 +212,7 @@ impl Tool for ListTables {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             if said(&args, "table").is_none() {
                 let all = tables::list(&mut tx, false).await?;
+                let spaces = super::spaces::spaces(&mut tx).await?;
                 tx.commit().await.map_err(db_err)?;
                 let content = if all.is_empty() {
                     "The user has no table yet. change_table makes one.".to_owned()
@@ -223,7 +224,12 @@ impl Tool for ListTables {
                                 .as_deref()
                                 .map(|d| format!(": {d}"))
                                 .unwrap_or_default();
-                            format!("- {} · {} rows{about}", link(t), t.rows)
+                            let shared = spaces
+                                .iter()
+                                .find(|s| s.id == t.workspace_id)
+                                .map(|s| format!(" · shared in “{}”", s.name))
+                                .unwrap_or_default();
+                            format!("- {} · {} rows{shared}{about}", link(t), t.rows)
                         })
                         .collect::<Vec<_>>()
                         .join("\n")
@@ -677,6 +683,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "table": { "type": "string", "maxLength": 120, "description": "The table to change, by its name or id; leave it out to make a new one" },
             "name": { "type": "string", "minLength": 1, "maxLength": 120, "description": "Of the new table, or its new name" },
             "description": { "type": "string", "maxLength": 1000, "description": "What it is for, in one sentence" },
+            "space": { "type": "string", "maxLength": 120, "description": "For a new table that other people use too: the name or id of their shared space, from list_spaces. Leave it out for a table of the user alone" },
             "columns": {
                 "type": "array", "maxItems": 40,
                 "items": {
@@ -787,6 +794,10 @@ impl Tool for ChangeTable {
             let columns = args.get("columns").and_then(Value::as_array).unwrap_or(&empty);
             let actor = Actor::agent(ctx.scope.user_id, ctx.run_id);
             let (t, verb) = if said(&args, "table").is_none() {
+                let space = match said(&args, "space") {
+                    Some(wanted) => Some(super::spaces::named(&mut tx, wanted).await?),
+                    None => None,
+                };
                 let mut fields = Vec::new();
                 for c in columns {
                     fields.push(wanted(&mut tx, c, None).await?);
@@ -794,6 +805,7 @@ impl Tool for ChangeTable {
                 let req = TableRequest {
                     name: said(&args, "name").map(str::to_owned),
                     description: said(&args, "description").map(str::to_owned),
+                    workspace_id: space.map(|s| s.id),
                     fields,
                     ..TableRequest::default()
                 };
@@ -802,6 +814,11 @@ impl Tool for ChangeTable {
                     .map_err(|e| explained(e, &[]))?;
                 (made.table, "Made")
             } else {
+                if said(&args, "space").is_some() {
+                    return Err(ToolError::Invalid(
+                        "space is for a new table: one that is there stays where it is".into(),
+                    ));
+                }
                 let t = table(&mut tx, &args).await?;
                 if said(&args, "name").is_some() || said(&args, "description").is_some() {
                     let req = TableRequest {
@@ -844,7 +861,7 @@ impl Tool for ChangeTable {
             let lines: Vec<String> = fields.iter().map(|f| column(f, &all)).collect();
             Ok(ToolOutput {
                 content: format!("{verb}: {}\nColumns:\n{}", link(&t), lines.join("\n")),
-                summary: if verb == "Created" {
+                summary: if verb == "Made" {
                     said!("Created the table “{name}”.", name = t.name)
                 } else {
                     said!("Changed the table “{name}”.", name = t.name)

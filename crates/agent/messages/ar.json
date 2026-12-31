@@ -430,5 +430,10 @@
   "moved_item_s_in_files": "تم نقل {n} عنصر في الملفات.",
   "move_to_the_space_whose_people": "نقل إلى المساحة “{space}”، التي سيرى أعضاؤها هذا العنصر: {names}",
   "copy_to_the_space_whose_people": "نسخ إلى المساحة “{space}”، التي سيرى أعضاؤها هذا العنصر: {names}",
-  "make_a_folder_in_the_space": "إنشاء مجلد في المساحة “{space}”: {names}"
+  "make_a_folder_in_the_space": "إنشاء مجلد في المساحة “{space}”: {names}",
+  "looked_at_the_shared_spaces": "اطُّلِع على المساحات المشتركة: {n}.",
+  "renamed_the_shared_space": "أُعيدت تسمية المساحة المشتركة “{was}” إلى “{name}”.",
+  "made_the_shared_space": "أُنشئت المساحة المشتركة “{name}”.",
+  "invited_to_the_space": "دُعِيَ إلى “{space}”: {n}.",
+  "changed_who_is_in_the_space": "غُيِّر من هم في “{space}”."
 }
