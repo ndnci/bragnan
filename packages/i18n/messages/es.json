@@ -18225,7 +18225,7 @@
       "notYours": "Solo quienes ejecutan este Bragnan pueden abrir una terminal."
     },
     "file": {
-      "gone": "Ya no está ahí."
+      "gone": "Ya no está ahí o no se ha compartido contigo."
     }
   },
   "signInProtection": {

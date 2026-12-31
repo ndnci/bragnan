@@ -2795,7 +2795,7 @@
         "none": "No file yet."
       },
       "file": {
-        "gone": "It is no longer there."
+        "gone": "It is no longer there, or it is not shared with you."
       },
       "mail": {
         "none": "Everything is read.",
@@ -6145,7 +6145,7 @@
         "none": "Aucun fichier pour l’instant."
       },
       "file": {
-        "gone": "Il n’est plus là."
+        "gone": "Il n’y est plus, ou il n’est pas partagé avec vous."
       },
       "mail": {
         "none": "Tout est lu.",
@@ -9495,7 +9495,7 @@
         "none": "Aún no hay archivos."
       },
       "file": {
-        "gone": "Ya no está ahí."
+        "gone": "Ya no está ahí o no se ha compartido contigo."
       },
       "mail": {
         "none": "Todo está leído.",
@@ -12845,7 +12845,7 @@
         "none": "Ancora nessun file."
       },
       "file": {
-        "gone": "Non è più lì."
+        "gone": "Non è più presente o non è condiviso con te."
       },
       "mail": {
         "none": "È tutto letto.",
@@ -16195,7 +16195,7 @@
         "none": "Noch keine Datei."
       },
       "file": {
-        "gone": "Nicht mehr vorhanden."
+        "gone": "Sie ist nicht mehr vorhanden oder wird nicht mit dir geteilt."
       },
       "mail": {
         "none": "Alles ist gelesen.",
@@ -19545,7 +19545,7 @@
         "none": "Nog geen bestand."
       },
       "file": {
-        "gone": "Het is er niet meer."
+        "gone": "Het is er niet meer, of het is niet met je gedeeld."
       },
       "mail": {
         "none": "Alles is gelezen.",
@@ -22895,7 +22895,7 @@
         "none": "Ainda não há nenhum ficheiro."
       },
       "file": {
-        "gone": "Já não está lá."
+        "gone": "Já não está lá, ou não foi partilhado consigo."
       },
       "mail": {
         "none": "Tudo está lido.",
@@ -26245,7 +26245,7 @@
         "none": "Ingen fil ännu."
       },
       "file": {
-        "gone": "Den finns inte längre där."
+        "gone": "Den finns inte längre där, eller så är den inte delad med dig."
       },
       "mail": {
         "none": "Allt är läst.",
@@ -29595,7 +29595,7 @@
         "none": "Ingen fil endnu."
       },
       "file": {
-        "gone": "Den er der ikke længere."
+        "gone": "Den er der ikke længere, eller den er ikke delt med dig."
       },
       "mail": {
         "none": "Alt er læst.",
@@ -32945,7 +32945,7 @@
         "none": "Ingen filer ennå."
       },
       "file": {
-        "gone": "Den er ikke der lenger."
+        "gone": "Den er ikke lenger der, eller den er ikke delt med deg."
       },
       "mail": {
         "none": "Alt er lest.",
@@ -36295,7 +36295,7 @@
         "none": "Ei vielä tiedostoja."
       },
       "file": {
-        "gone": "Sitä ei ole enää siellä."
+        "gone": "Sitä ei ole enää siellä tai sitä ei ole jaettu kanssasi."
       },
       "mail": {
         "none": "Kaikki on luettu.",
@@ -39645,7 +39645,7 @@
         "none": "还没有文件。"
       },
       "file": {
-        "gone": "它已不存在。"
+        "gone": "它已不存在，或未与您共享。"
       },
       "mail": {
         "none": "全部已读。",
@@ -42995,7 +42995,7 @@
         "none": "ファイルはまだありません。"
       },
       "file": {
-        "gone": "もう存在しません。"
+        "gone": "ファイルはすでに存在しないか、あなたと共有されていません。"
       },
       "mail": {
         "none": "すべて既読です。",
@@ -46345,7 +46345,7 @@
         "none": "아직 파일이 없습니다."
       },
       "file": {
-        "gone": "더 이상 존재하지 않습니다."
+        "gone": "더 이상 존재하지 않거나 귀하와 공유되지 않았습니다."
       },
       "mail": {
         "none": "모두 읽었습니다.",
@@ -49695,7 +49695,7 @@
         "none": "لا يوجد ملف بعد."
       },
       "file": {
-        "gone": "لم يعد موجودًا."
+        "gone": "لم يعد موجودًا، أو أنه غير مُشارَك معك."
       },
       "mail": {
         "none": "تمت قراءة كل شيء.",
@@ -53045,7 +53045,7 @@
         "none": "अभी तक कोई फ़ाइल नहीं।"
       },
       "file": {
-        "gone": "यह अब वहाँ नहीं है।"
+        "gone": "यह अब वहाँ नहीं है, या यह आपके साथ साझा नहीं है।"
       },
       "mail": {
         "none": "सब कुछ पढ़ लिया गया है।",
@@ -56395,7 +56395,7 @@
         "none": "Hələ fayl yoxdur."
       },
       "file": {
-        "gone": "Artıq orada deyil."
+        "gone": "Artıq orada deyil və ya sizinlə paylaşılmır."
       },
       "mail": {
         "none": "Hər şey oxunub.",
@@ -59745,7 +59745,7 @@
         "none": "Դեռ ոչ մի ֆայլ չկա։"
       },
       "file": {
-        "gone": "Այն այլևս այնտեղ չէ։"
+        "gone": "Այն այլևս այնտեղ չէ կամ ձեզ հետ չի կիսվել։"
       },
       "mail": {
         "none": "Ամեն ինչ կարդացված է։",
@@ -63095,7 +63095,7 @@
         "none": "ჯერ არცერთი ფაილი არ არის."
       },
       "file": {
-        "gone": "ის აღარ არის იქ."
+        "gone": "ის იქ აღარ არის, ან თქვენთვის არ არის გაზიარებული."
       },
       "mail": {
         "none": "ყველაფერი წაკითხულია.",
@@ -66445,7 +66445,7 @@
         "none": "Henüz dosya yok."
       },
       "file": {
-        "gone": "Artık orada değil."
+        "gone": "Artık orada değil ya da sizinle paylaşılmıyor."
       },
       "mail": {
         "none": "Her şey okundu.",
@@ -69795,7 +69795,7 @@
         "none": "Файлов пока нет."
       },
       "file": {
-        "gone": "Его там больше нет."
+        "gone": "Его больше нет или вам не предоставлен доступ к нему."
       },
       "mail": {
         "none": "Всё прочитано.",
@@ -73145,7 +73145,7 @@
         "none": "Ще немає файлів."
       },
       "file": {
-        "gone": "Його більше немає."
+        "gone": "Його більше немає або ним з вами не поділилися."
       },
       "mail": {
         "none": "Усе прочитано.",

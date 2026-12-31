@@ -18225,7 +18225,7 @@
       "notYours": "Vain ne, jotka ylläpitävät tätä Bragnania, voivat avata päätteen."
     },
     "file": {
-      "gone": "Sitä ei ole enää siellä."
+      "gone": "Sitä ei ole enää siellä tai sitä ei ole jaettu kanssasi."
     }
   },
   "signInProtection": {

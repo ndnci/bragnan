@@ -18225,7 +18225,7 @@
       "notYours": "只有运行此 Bragnan 的人员才能打开终端。"
     },
     "file": {
-      "gone": "它已不存在。"
+      "gone": "它已不存在，或未与您共享。"
     }
   },
   "signInProtection": {

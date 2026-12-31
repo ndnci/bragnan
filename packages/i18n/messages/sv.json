@@ -18225,7 +18225,7 @@
       "notYours": "Endast de som kör den här Bragnan kan öppna en terminal."
     },
     "file": {
-      "gone": "Den finns inte längre där."
+      "gone": "Den finns inte längre där, eller så är den inte delad med dig."
     }
   },
   "signInProtection": {

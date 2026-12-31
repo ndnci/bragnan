@@ -18225,7 +18225,7 @@
       "notYours": "Alleen wie deze Bragnan draait, kan een terminal openen."
     },
     "file": {
-      "gone": "Het is er niet meer."
+      "gone": "Het is er niet meer, of het is niet met je gedeeld."
     }
   },
   "signInProtection": {

@@ -18225,7 +18225,7 @@
       "notYours": "Nur die, die dieses Bragnan betreiben, können ein Terminal öffnen."
     },
     "file": {
-      "gone": "Nicht mehr vorhanden."
+      "gone": "Sie ist nicht mehr vorhanden oder wird nicht mit dir geteilt."
     }
   },
   "signInProtection": {

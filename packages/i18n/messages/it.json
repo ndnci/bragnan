@@ -18225,7 +18225,7 @@
       "notYours": "Solo coloro che gestiscono questo Bragnan possono aprire un terminale."
     },
     "file": {
-      "gone": "Non è più lì."
+      "gone": "Non è più presente o non è condiviso con te."
     }
   },
   "signInProtection": {
