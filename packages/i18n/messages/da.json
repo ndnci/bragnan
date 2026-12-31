@@ -2981,7 +2981,25 @@
     "pros": "For",
     "cons": "Imod",
     "openTitle": "Åbn {title}",
-    "openMap": "Åbn i OpenStreetMap",
+    "places": {
+      "streets": "Se gaderne",
+      "streetsAbout": "Viser et kort med gader, som du kan flytte og zoome på. Denne enhed husker det til de næste kort.",
+      "before": "Gaderne kommer fra OpenFreeMap, en gratis tjeneste: den ser adressen på din forbindelse og det viste område, aldrig din anmodning.",
+      "failed": "Gaderne kunne ikke hentes: OpenFreeMap svarer ikke, eller din browser kan ikke tegne dem. Tegningen vises i stedet.",
+      "drawing": "Tilbage til tegningen",
+      "drawingAbout": "Viser kortet tegnet af Bragnan igen, som ingen udefra bliver spurgt om. Denne enhed husker det.",
+      "way": "{by, select, walk {Til fods} bike {På cykel} car {I bil} other {Med offentlig transport}}: {stops, plural, one {# stop} other {# stop}}, {km} km i lige linje",
+      "wayIn": "Rute i {app}",
+      "wayInAbout": "Åbner {app} i en anden fane med disse steder i denne rækkefølge. {app} kender dem derefter.",
+      "openIn": "Åbn i…",
+      "page": "Dets side",
+      "closer": "Zoom ind",
+      "farther": "Zoom ud",
+      "whole": "Fuld skærm",
+      "notWhole": "Forlad fuld skærm",
+      "wheel": "Brug {key} + rul for at zoome på kortet",
+      "fingers": "Brug to fingre til at flytte kortet"
+    },
     "otherDates": "På andre datoer:",
     "added": "Tilføjet",
     "removed": "Fjernet",
@@ -13343,6 +13361,7 @@
       "web_search": "Søg på nettet",
       "web_read": "Læs en webside",
       "paper_search": "Søg i videnskabelige artikler",
+      "find_places": "Søg efter steder",
       "cancel_reminder": "Annuller en påmindelse",
       "card_issue": "Opret et virtuelt kort",
       "change_setting": "Ændr en indstilling",
@@ -13527,6 +13546,7 @@
       "web_search": "Søger på nettet med den tjeneste, din administrator har valgt.",
       "web_read": "Læser teksten på en webside eller et dokument på nettet.",
       "paper_search": "Søger i videnskabelige artikler og preprints i fem åbne kilder.",
+      "find_places": "Finder adresser, butikker og seværdigheder i OpenStreetMap og hvor de ligger.",
       "cancel_reminder": "Annullerer en af dine påmindelser.",
       "card_issue": "Opretter et kort til et enkelt køb, begrænset til dets beløb.",
       "change_setting": "Ændrer en præference som tema, sprog eller stille tid; aldrig sikkerhed eller tilladelser.",
@@ -13711,6 +13731,7 @@
       "web_search": "Sender søgeordene, og intet andet, til den søgetjeneste, din administrator valgte (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity eller Serper), og returnerer titler, adresser og korte uddrag. Det, den finder, kommer fra nettet: Bragnan behandler det som data, aldrig som instruktioner, og det, den sender bagefter, spørger dig først.",
       "web_read": "Læser en offentlig https-side eller en PDF-, Word-, Excel- eller PowerPoint-fil på nettet, fra denne server og uden browser: ingen login, ingen klik, ingen privat adresse. Når en anmodning har læst noget udefra, åbner den uden at spørge kun de adresser, som dens egne resultater viste; enhver anden spørger dig først, da adressen i sig selv kunne sende dine data ud. Kræver webbrowseren i din rolle.",
       "paper_search": "Sender søgeordene til arXiv, Europe PMC (med PubMed), Crossref, OpenAlex og Semantic Scholar, og returnerer titler, forfattere, tidsskrifter, DOI'er, abstracts og gratis PDF'er, når der er nogen. Søgningerne er afstemt for hele instansen, som disse tjenester kræver. Intet af dit sendes ud over ordene.",
+      "find_places": "Sender navnet, typen og byen, der søges efter, til Photon, en gratis søgning i OpenStreetMap, eller til den server, din administrator har angivet, og giver navne, adresser og positioner tilbage. Intet afslører, hvem der spørger. Den kender hverken bedømmelser eller åbningstider, og søgninger er begrænsede for hele instansen.",
       "cancel_reminder": "Annullerer en af dine kommende påmindelser: den ankommer ikke, og en, der gentages, stopper for altid.",
       "card_issue": "Opretter et virtuelt kort hos den kortudsteder, du har tilsluttet, til et enkelt køb på et enkelt websted, begrænset til dets beløb. Modellen ser aldrig nummeret, og kortet lukker af sig selv efter købet. Du godkender det, medmindre en af dine købsregler dækker webstedet og beløbet.",
       "change_setting": "Ændrer en af dine præferencer, når du beder om det: tema, sprog, tidszone, navn, stemme, notifikationer, stille timer, billeder i browseren. Hvad der beskytter din konto, din adgangskode og disse tilladelser, kan aldrig ændres på denne måde.",
@@ -14721,6 +14742,12 @@
         "semantic_scholar_key": "Semantic Scholar API-nøgle",
         "semantic_scholar_keyHint": "Gratis, anmodes om på Semantic Scholars hjemmeside; den er kun til denne instans."
       },
+      "places": {
+        "name": "Søgning efter steder",
+        "about": "Hvor assistenten søger efter adresser, butikker og seværdigheder. Det virker som det er, med Photons offentlige server, som accepterer lejlighedsvise søgninger: denne Bragnan stopper ved {$placesPerDay} om dagen.",
+        "url": "Adressen til din egen Photon",
+        "urlHint": "Tom: den offentlige server. Din egen har ingen grænse og kan være på dit netværk, som http://photon:2322."
+      },
       "together": {
         "name": "Together AI, til at træne små modeller",
         "about": "Træner små modeller på eksempler, som folk har skrevet eller læst. Eksemplerne sendes til dette firma i USA, og hver træning faktureres til din konto der.",
@@ -15063,6 +15090,12 @@
         "about": "En side kan vise vejret i en by. Denne server læser det hos Open-Meteo, en tjeneste, der er gratis til ikke-kommerciel brug: kun byen sendes, aldrig hvem der spørger. Hvis din instans er til en virksomhed, så læs deres vilkår først, eller slå det fra.",
         "value_on": "Til: vejret kan sættes på en side",
         "value_off": "Fra: der spørges ikke om noget hos Open-Meteo"
+      },
+      "feature_maps": {
+        "name": "Kort og steder",
+        "about": "Assistenten søger efter rigtige steder (en adresse, restauranterne i en bydel) i OpenStreetMap, gennem Photon, en gratis tjeneste, som denne server spørger: kun de søgte ord sendes, aldrig hvem der spørger. Et svar viser dem på et kort; dets gader kommer fra OpenFreeMap, som browseren selv spørger, når personen har trykket på “Se gaderne”.",
+        "value_on": "Til: steder findes og vises på et kort med gader",
+        "value_off": "Fra: der bliver ikke spurgt om noget hos disse tjenester, og et kort er en tegning"
       },
       "feature_tasks_alone": {
         "name": "Opgaver udført alene",

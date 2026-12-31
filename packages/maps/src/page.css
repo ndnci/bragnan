@@ -1,0 +1,103 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --pin: #5b4bdb;
+  --words: #fff;
+  --paper: #fff;
+  --ink: #1d1b2e;
+}
+.dark {
+  color-scheme: dark;
+  --pin: #a79bff;
+  --words: #14121f;
+  --paper: #1d1b2e;
+  --ink: #f2f0ff;
+}
+html,
+body,
+#map {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  font-family: system-ui, sans-serif;
+}
+
+/* A drop whose point is on the place: turned, and what is in it is not. */
+.pin {
+  width: 30px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pin span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 2px;
+  isolation: isolate;
+  color: var(--words);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.pin span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--paper);
+  border-radius: 50% 50% 50% 0;
+  box-sizing: border-box;
+  background: var(--pin);
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+}
+.pin span:empty::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.pin:focus-visible {
+  outline: 3px solid var(--pin);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.chosen {
+  z-index: 2;
+}
+.chosen span {
+  scale: 1.2;
+  transform-origin: bottom;
+}
+
+.maplibregl-popup-content {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--paper);
+}
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--paper);
+}
+.dark .maplibregl-ctrl-group,
+.dark .maplibregl-ctrl-attrib {
+  background: rgb(29 27 46 / 90%);
+  color: var(--ink);
+}
+.dark .maplibregl-ctrl-attrib a {
+  color: var(--ink);
+}
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}

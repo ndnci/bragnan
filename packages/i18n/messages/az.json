@@ -2981,7 +2981,25 @@
     "pros": "Lehinə",
     "cons": "Əleyhinə",
     "openTitle": "{title} aç",
-    "openMap": "OpenStreetMap-də aç",
+    "places": {
+      "streets": "Küçələrə bax",
+      "streetsAbout": "Hərəkət etdirə və yaxınlaşdıra biləcəyiniz, küçələri olan xəritəni göstərir. Bu cihaz onu növbəti xəritələr üçün yadda saxlayır.",
+      "before": "Küçələr OpenFreeMap-dən, pulsuz bir xidmətdən gəlir: o, bağlantınızın ünvanını və göstərilən ərazini görür, sorğunuzu heç vaxt görmür.",
+      "failed": "Küçələr yüklənmədi: OpenFreeMap cavab vermir və ya brauzeriniz onları çəkə bilmir. Əvəzində rəsm göstərilir.",
+      "drawing": "Rəsmə qayıt",
+      "drawingAbout": "Bragnan tərəfindən çəkilmiş xəritəni yenidən göstərir, bunun üçün kənardakı heç kimə sorğu edilmir. Bu cihaz onu yadda saxlayır.",
+      "way": "{by, select, walk {Piyada} bike {Velosipedlə} car {Avtomobillə} other {İctimai nəqliyyatla}}: {stops, plural, one {# dayanacaq} other {# dayanacaq}}, düz xətt üzrə {km} km",
+      "wayIn": "{app} tətbiqində yol",
+      "wayInAbout": "{app} başqa vərəqdə, bu yerlərlə və bu ardıcıllıqla açılır. {app} bundan sonra bu yerləri bilir.",
+      "openIn": "Aç…",
+      "page": "Onun səhifəsi",
+      "closer": "Yaxınlaşdır",
+      "farther": "Uzaqlaşdır",
+      "whole": "Tam ekran",
+      "notWhole": "Tam ekrandan çıx",
+      "wheel": "Xəritəni yaxınlaşdırmaq üçün {key} + sürüşdürmədən istifadə edin",
+      "fingers": "Xəritəni hərəkət etdirmək üçün iki barmaqdan istifadə edin"
+    },
     "otherDates": "Digər tarixlərdə:",
     "added": "Əlavə edildi",
     "removed": "Silindi",
@@ -13343,6 +13361,7 @@
       "web_search": "Vebi axtar",
       "web_read": "Veb səhifəsini oxu",
       "paper_search": "Elmi məqalələri axtar",
+      "find_places": "Yerləri axtarın",
       "cancel_reminder": "Xatırlatmanı ləğv et",
       "card_issue": "Virtual kart yarat",
       "change_setting": "Tənzimləməni dəyiş",
@@ -13527,6 +13546,7 @@
       "web_search": "Administratorunuzun seçdiyi xidmətlə vebi axtarır.",
       "web_read": "Veb səhifəsinin və ya vebdəki sənədin mətnini oxuyur.",
       "paper_search": "Beş açıq mənbədə elmi məqalələri və preprintləri axtarır.",
+      "find_places": "OpenStreetMap-də ünvanları, mağazaları və görməli yerləri, onların harada olduğu ilə birlikdə tapır.",
       "cancel_reminder": "Xatırlatmalarınızdan birini ləğv edir.",
       "card_issue": "Bir alış üçün məbləği ilə məhdud kart yaradır.",
       "change_setting": "Mövzu, dil və ya sakit saatlar kimi seçimi dəyişir; heç vaxt təhlükəsizlik və ya icazələri deyil.",
@@ -13711,6 +13731,7 @@
       "web_search": "Axtarış sözlərini və başqa heç nəyi administratorunuzun seçdiyi axtarış xidmətinə (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity və ya Serper) göndərir və başlıqlar, ünvanlar və qısa çıxarışlar qaytarır. Tapdıqları internetdən gəlir: Bragnan onu məlumat kimi qəbul edir, heç vaxt təlimat kimi deyil və sonra göndərdikləri əvvəlcə sizdən soruşur.",
       "web_read": "İctimai https səhifəsini və ya vebdə olan PDF, Word, Excel və ya PowerPoint faylını, bu serverdən və brauzer olmadan oxuyur: daxil olma, klik və ya şəxsi ünvan tələb olunmur. Sorğu kənardan bir şey oxuduqdan sonra, öz nəticələrində göstərdiyi ünvanları soruşmadan açır; hər hansı digər ünvanı əvvəlcə sizdən soruşur, çünki ünvanın özü məlumatlarınızı kənara göndərə bilər. Rolunuzda veb brauzer tələb olunur.",
       "paper_search": "Axtarış sözlərini arXiv, Europe PMC (PubMed ilə), Crossref, OpenAlex və Semantic Scholar-a göndərir və başlıqları, müəllifləri, jurnalları, DOI-ları, xülasələri və mövcud olduqda pulsuz PDF-ləri qaytarır. Axtarışlar bütün instansiya üçün tənzimlənir, bu xidmətlərin tələb etdiyi kimi. Sözlərdən başqa heç bir məlumatınız göndərilmir.",
+      "find_places": "Axtarılan adı, növü və şəhəri OpenStreetMap-də pulsuz axtarış olan Photon-a və ya administratorunuzun adlandırdığı serverə göndərir və adları, ünvanları və mövqeləri qaytarır. Heç nə kimin soruşduğunu demir. O, nə reytinq, nə də iş saatlarını bilir və axtarışlar bütün instansiya üçün məhduddur.",
       "cancel_reminder": "Gələcək xatırlatmalarınızdan birini ləğv edir: gəlməyəcək və təkrarlanan birdəfəlik dayanır.",
       "card_issue": "Qoşduğunuz kart verənində virtual kart yaradır, tək bir saytda tək bir satınalma üçün, məbləği ilə məhdudlaşdırılmışdır. Model nömrəni heç vaxt görmür və kart satınalmadan sonra öz-özünə bağlanır. Satınalma qaydalarınızdan biri saytı və məbləği əhatə etmədikdə, siz təsdiq edirsiniz.",
       "change_setting": "İstədiyiniz zaman parametrlərinizdən birini dəyişir: mövzu, dil, saat qurşağı, ad, səs, bildirişlər, sakit saatlar, brauzerin şəkilləri. Hesabınızı, şifrənizi və bu icazələri qoruyan şeylər heç vaxt bu yolla dəyişdirilə bilməz.",
@@ -14721,6 +14742,12 @@
         "semantic_scholar_key": "Semantic Scholar API açarı",
         "semantic_scholar_keyHint": "Pulsuz, Semantic Scholar vebsaytında tələb olunur; yalnız bu nümunə üçündür."
       },
+      "places": {
+        "name": "Yerlərin axtarışı",
+        "about": "Köməkçinin ünvanları, mağazaları və görməli yerləri harada axtardığı. O, olduğu kimi, Photon-un ictimai serveri ilə işləyir, hansı ki, təsadüfi axtarışları qəbul edir: bu Bragnan gündə {$placesPerDay} axtarışdan sonra dayanır.",
+        "url": "Öz Photon-unuzun ünvanı",
+        "urlHint": "Boş: ictimai server. Sizinki limitsizdir və şəbəkənizdə ola bilər, məsələn http://photon:2322."
+      },
       "together": {
         "name": "Together AI, kiçik modelləri öyrətmək üçün",
         "about": "İnsanların yazdığı və ya oxuduğu nümunələr üzərində kiçik modelləri öyrədir. Nümunələr ABŞ-dakı bu şirkətə göndərilir və hər təlim hesabınıza orada yazılır.",
@@ -15063,6 +15090,12 @@
         "about": "Səhifə bir şəhərin havasını göstərə bilər. Bu server onu Open-Meteo-dan oxuyur; bu, kommersiya olmayan istifadə üçün pulsuz olan bir xidmətdir: yalnız şəhər göndərilir, soruşan heç vaxt göndərilmir. Əgər instansınız biznes üçündürsə, əvvəlcə onların şərtlərini oxuyun və ya onu söndürün.",
         "value_on": "Açıq: hava səhifəyə yerləşdirilə bilər",
         "value_off": "Bağlı: Open-Meteo-dan heç nə soruşulmur"
+      },
+      "feature_maps": {
+        "name": "Xəritələr və yerlər",
+        "about": "Köməkçi OpenStreetMap-də real yerləri (bir ünvan, bir rayonun restoranları) Photon vasitəsilə axtarır, bu serverin sorğu göndərdiyi pulsuz bir xidmətdir: yalnız axtarılan sözlər göndərilir, kimin soruşduğu heç vaxt göndərilmir. Cavab onları xəritədə göstərir; onun küçələri OpenFreeMap-dən gəlir, hansı ki, şəxs “Küçələrə bax” düyməsini basdıqdan sonra brauzerin özü sorğu edir.",
+        "value_on": "Aktiv: yerlər tapılır və küçələri olan xəritədə göstərilir",
+        "value_off": "Deaktiv: bu xidmətlərdən heç nə soruşulmur və xəritə bir rəsmdir"
       },
       "feature_tasks_alone": {
         "name": "Tək yerinə yetirilən tapşırıqlar",

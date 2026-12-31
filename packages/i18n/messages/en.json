@@ -2981,7 +2981,25 @@
     "pros": "For",
     "cons": "Against",
     "openTitle": "Open {title}",
-    "openMap": "Open in OpenStreetMap",
+    "places": {
+      "streets": "See the streets",
+      "streetsAbout": "Shows a map with streets that you can move and zoom. This device remembers it for the next maps.",
+      "before": "The streets come from OpenFreeMap, a free service: it sees the address of your connection and the area shown, never your request.",
+      "failed": "The streets did not come: OpenFreeMap does not answer, or your browser cannot draw them. The drawing is shown instead.",
+      "drawing": "Back to the drawing",
+      "drawingAbout": "Shows the map drawn by Bragnan again, for which nobody outside is asked. This device remembers it.",
+      "way": "{by, select, walk {On foot} bike {By bike} car {By car} other {By public transport}}: {stops, plural, one {# stop} other {# stops}}, {km} km in a straight line",
+      "wayIn": "Way in {app}",
+      "wayInAbout": "Opens {app} in another tab, with these places in this order. {app} then knows them.",
+      "openIn": "Open in…",
+      "page": "Its page",
+      "closer": "Zoom in",
+      "farther": "Zoom out",
+      "whole": "Full screen",
+      "notWhole": "Leave full screen",
+      "wheel": "Use {key} + scroll to zoom the map",
+      "fingers": "Use two fingers to move the map"
+    },
     "otherDates": "On other dates:",
     "added": "Added",
     "removed": "Removed",
@@ -13343,6 +13361,7 @@
       "web_search": "Search the web",
       "web_read": "Read a web page",
       "paper_search": "Search scientific papers",
+      "find_places": "Look for places",
       "cancel_reminder": "Cancel a reminder",
       "card_issue": "Make a virtual card",
       "change_setting": "Change a setting",
@@ -13527,6 +13546,7 @@
       "web_search": "Searches the web with the service your administrator chose.",
       "web_read": "Reads the text of a web page or of a document on the web.",
       "paper_search": "Searches scientific papers and preprints in five open sources.",
+      "find_places": "Finds addresses, shops and sights in OpenStreetMap, with where they are.",
       "cancel_reminder": "Cancels one of your reminders.",
       "card_issue": "Makes a card for one purchase, limited to its amount.",
       "change_setting": "Changes a preference such as the theme, language or quiet hours; never security or permissions.",
@@ -13711,6 +13731,7 @@
       "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity or Serper), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
       "web_read": "Reads a public https page, or a PDF, Word, Excel or PowerPoint file on the web, from this server and without a browser: no sign-in, no clicks, no private address. Once a request has read something from outside, it opens without asking only the addresses its own results showed; any other one asks you first, since the address itself could send your data out. Needs the web browser in your role.",
       "paper_search": "Sends the words of the search to arXiv, Europe PMC (with PubMed), Crossref, OpenAlex and Semantic Scholar, and gives back titles, authors, journals, DOIs, abstracts and free PDFs when there are some. The searches are paced for the whole instance, as these services ask. Nothing of yours is sent besides the words.",
+      "find_places": "Sends the name, the kind and the town looked for to Photon, a free search in OpenStreetMap, or to the server your administrator named, and gives back names, addresses and positions. Nothing says who asks. It knows no rating nor opening hours, and searches are limited for the whole instance.",
       "cancel_reminder": "Cancels one of your coming reminders: it will not arrive, and one that repeats stops for good.",
       "card_issue": "Makes a virtual card at the card issuer you connected, for a single purchase on a single site, limited to its amount. The model never sees the number, and the card closes by itself after the purchase. You approve it unless one of your purchase rules covers the site and the amount.",
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
@@ -14721,6 +14742,12 @@
         "semantic_scholar_key": "Semantic Scholar API key",
         "semantic_scholar_keyHint": "Free, asked for on the Semantic Scholar website; it is only for this instance."
       },
+      "places": {
+        "name": "Search of places",
+        "about": "Where the assistant looks for addresses, shops and sights. It works as it is, with the public server of Photon, which accepts occasional searches: this Bragnan stops at {$placesPerDay} a day.",
+        "url": "Address of your own Photon",
+        "urlHint": "Empty: the public server. Yours has no limit, and may be on your network, like http://photon:2322."
+      },
       "together": {
         "name": "Together AI, to train small models",
         "about": "Trains small models on examples people wrote or read. The examples are sent to this company in the United States, and each training is billed to your account there.",
@@ -15063,6 +15090,12 @@
         "about": "A page can show the weather of a city. This server reads it at Open-Meteo, a service that is free for what is not commercial: only the city is sent, never who asks. If your instance is for a business, read their terms first, or turn it off.",
         "value_on": "On: the weather can be put on a page",
         "value_off": "Off: nothing is asked of Open-Meteo"
+      },
+      "feature_maps": {
+        "name": "Maps and places",
+        "about": "The assistant looks for real places (an address, the restaurants of a district) in OpenStreetMap, through Photon, a free service that this server asks: only the words looked for are sent, never who asks. An answer shows them on a map; its streets come from OpenFreeMap, which the browser asks itself, once the person has pressed “See the streets”.",
+        "value_on": "On: places are found and shown on a map with streets",
+        "value_off": "Off: nothing is asked of these services, and a map is a drawing"
       },
       "feature_tasks_alone": {
         "name": "Tasks done alone",

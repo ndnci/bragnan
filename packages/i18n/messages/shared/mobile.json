@@ -34,6 +34,7 @@
       "web_search": "Search the web",
       "web_read": "Read a web page",
       "paper_search": "Search scientific papers",
+      "find_places": "Look for places",
       "cancel_reminder": "Cancel a reminder",
       "card_issue": "Make a virtual card",
       "change_setting": "Change a setting",
@@ -1409,6 +1410,10 @@
         "weather": {
           "name": "Weather",
           "about": "A page can show the weather of a city. This server reads it at Open-Meteo, a service that is free for what is not commercial: only the city is sent, never who asks. If your instance is for a business, read their terms first, or turn it off."
+        },
+        "maps": {
+          "name": "Maps and places",
+          "about": "The assistant looks for real places (an address, the restaurants of a district) in OpenStreetMap, through Photon, a free service that this server asks: only the words looked for are sent, never who asks. An answer shows them on a map; its streets come from OpenFreeMap, which the browser asks itself, once the person has pressed “See the streets”."
         },
         "tasks_alone": {
           "name": "Tasks done alone",
@@ -3334,6 +3339,7 @@
       "web_search": "Rechercher sur le web",
       "web_read": "Lire une page web",
       "paper_search": "Rechercher des articles scientifiques",
+      "find_places": "Chercher des lieux",
       "cancel_reminder": "Annuler un rappel",
       "card_issue": "Créer une carte virtuelle",
       "change_setting": "Changer un réglage",
@@ -4709,6 +4715,10 @@
         "weather": {
           "name": "Météo",
           "about": "Une page peut afficher la météo d’une ville. Ce serveur la lit sur Open-Meteo, un service gratuit pour les usages non commerciaux : seule la ville est envoyée, jamais qui la demande. Si votre instance est destinée à une entreprise, lisez d’abord leurs conditions, ou désactivez cette option."
+        },
+        "maps": {
+          "name": "Cartes et lieux",
+          "about": "L’assistant cherche des lieux réels (une adresse, les restaurants d’un quartier) dans OpenStreetMap, via Photon, un service gratuit que ce serveur interroge : seuls les mots recherchés sont envoyés, jamais qui demande. Une réponse les affiche sur une carte ; ses rues proviennent d’OpenFreeMap, que le navigateur interroge lui-même, une fois que la personne a appuyé sur « Voir les rues »."
         },
         "tasks_alone": {
           "name": "Tâches réalisées seules",
@@ -6634,6 +6644,7 @@
       "web_search": "Buscar en la web",
       "web_read": "Leer una página web",
       "paper_search": "Buscar artículos científicos",
+      "find_places": "Buscar lugares",
       "cancel_reminder": "Cancelar un recordatorio",
       "card_issue": "Crear una tarjeta virtual",
       "change_setting": "Cambiar un ajuste",
@@ -8009,6 +8020,10 @@
         "weather": {
           "name": "Tiempo",
           "about": "Una página puede mostrar el tiempo de una ciudad. Este servidor lo consulta en Open-Meteo, un servicio gratuito para lo que no es comercial: solo se envía la ciudad, nunca quién pregunta. Si tu instancia es para un negocio, lee primero sus términos o desactívalo."
+        },
+        "maps": {
+          "name": "Mapas y lugares",
+          "about": "El asistente busca lugares reales (una dirección, los restaurantes de un barrio) en OpenStreetMap, a través de Photon, un servicio gratuito al que pregunta este servidor: solo se envían las palabras buscadas, nunca quién pregunta. Una respuesta los muestra en un mapa; sus calles provienen de OpenFreeMap, al que pregunta el propio navegador, una vez que la persona ha pulsado «Ver las calles»."
         },
         "tasks_alone": {
           "name": "Tareas realizadas solas",
@@ -9934,6 +9949,7 @@
       "web_search": "Cerca sul web",
       "web_read": "Leggi una pagina web",
       "paper_search": "Cerca articoli scientifici",
+      "find_places": "Cerca luoghi",
       "cancel_reminder": "Annullare un promemoria",
       "card_issue": "Creare una carta virtuale",
       "change_setting": "Cambiare un’impostazione",
@@ -11309,6 +11325,10 @@
         "weather": {
           "name": "Meteo",
           "about": "Una pagina può mostrare il meteo di una città. Questo server lo legge da Open-Meteo, un servizio gratuito per gli usi non commerciali: viene inviata solo la città, mai chi fa la richiesta. Se la tua istanza è per un'azienda, leggi prima i loro termini, oppure disattivala."
+        },
+        "maps": {
+          "name": "Mappe e luoghi",
+          "about": "L'assistente cerca luoghi reali (un indirizzo, i ristoranti di un quartiere) in OpenStreetMap, tramite Photon, un servizio gratuito che questo server interroga: vengono inviate solo le parole cercate, mai chi fa la richiesta. Una risposta li mostra su una mappa; le sue strade provengono da OpenFreeMap, che il browser interroga direttamente, dopo che la persona ha premuto «Vedi le strade»."
         },
         "tasks_alone": {
           "name": "Attività eseguite da sole",
@@ -13234,6 +13254,7 @@
       "web_search": "Im Web suchen",
       "web_read": "Webseite lesen",
       "paper_search": "Wissenschaftliche Artikel suchen",
+      "find_places": "Orte suchen",
       "cancel_reminder": "Eine Erinnerung abbrechen",
       "card_issue": "Eine virtuelle Karte erstellen",
       "change_setting": "Eine Einstellung ändern",
@@ -14609,6 +14630,10 @@
         "weather": {
           "name": "Wetter",
           "about": "Eine Seite kann das Wetter einer Stadt anzeigen. Dieser Server liest es bei Open-Meteo, einem Dienst, der für nicht-kommerzielle Nutzung kostenlos ist: Es wird nur die Stadt gesendet, nie, wer fragt. Wenn deine Instanz für ein Unternehmen ist, lies zuerst deren Bedingungen oder schalte es aus."
+        },
+        "maps": {
+          "name": "Karten und Orte",
+          "about": "Der Assistent sucht echte Orte (eine Adresse, die Restaurants eines Viertels) in OpenStreetMap, über Photon, einen kostenlosen Dienst, den dieser Server fragt: Nur die gesuchten Wörter werden gesendet, niemals, wer fragt. Eine Antwort zeigt sie auf einer Karte; ihre Straßen stammen von OpenFreeMap, das der Browser selbst fragt, sobald die Person „Die Straßen anzeigen“ gedrückt hat."
         },
         "tasks_alone": {
           "name": "Allein erledigte Aufgaben",
@@ -16534,6 +16559,7 @@
       "web_search": "Zoeken op het web",
       "web_read": "Een webpagina lezen",
       "paper_search": "Wetenschappelijke artikelen zoeken",
+      "find_places": "Plaatsen zoeken",
       "cancel_reminder": "Annuleer een herinnering",
       "card_issue": "Maak een virtuele kaart",
       "change_setting": "Wijzig een instelling",
@@ -17909,6 +17935,10 @@
         "weather": {
           "name": "Weer",
           "about": "Een pagina kan het weer van een stad tonen. Deze server leest het bij Open-Meteo, een dienst die gratis is voor niet-commercieel gebruik: alleen de stad wordt verzonden, nooit wie er vraagt. Als je instantie voor een bedrijf is, lees dan eerst hun voorwaarden, of schakel het uit."
+        },
+        "maps": {
+          "name": "Kaarten en plaatsen",
+          "about": "De assistent zoekt naar echte plaatsen (een adres, de restaurants van een wijk) in OpenStreetMap, via Photon, een gratis dienst die deze server vraagt: alleen de gezochte woorden worden verstuurd, nooit wie er vraagt. Een antwoord toont ze op een kaart; de straten ervan komen van OpenFreeMap, die de browser zelf vraagt, zodra de persoon op “De straten bekijken” heeft gedrukt."
         },
         "tasks_alone": {
           "name": "Taken alleen uitvoeren",
@@ -19834,6 +19864,7 @@
       "web_search": "Pesquisar na web",
       "web_read": "Ler uma página web",
       "paper_search": "Pesquisar artigos científicos",
+      "find_places": "Procurar lugares",
       "cancel_reminder": "Cancelar um lembrete",
       "card_issue": "Criar um cartão virtual",
       "change_setting": "Alterar uma definição",
@@ -21209,6 +21240,10 @@
         "weather": {
           "name": "Clima",
           "about": "Uma página pode mostrar o clima de uma cidade. Este servidor lê os dados no Open-Meteo, um serviço gratuito para uso não comercial: apenas a cidade é enviada, nunca quem pergunta. Se sua instância for para uma empresa, leia os termos deles primeiro ou desative esta opção."
+        },
+        "maps": {
+          "name": "Mapas e lugares",
+          "about": "O assistente procura lugares reais (um endereço, os restaurantes de um bairro) no OpenStreetMap, através do Photon, um serviço gratuito que este servidor consulta: só as palavras procuradas são enviadas, nunca quem pergunta. Uma resposta mostra-os num mapa; as suas ruas vêm do OpenFreeMap, que o navegador consulta diretamente, depois de a pessoa ter carregado em “Ver as ruas”."
         },
         "tasks_alone": {
           "name": "Tarefas realizadas sozinhas",
@@ -23134,6 +23169,7 @@
       "web_search": "Sök på webben",
       "web_read": "Läs en webbsida",
       "paper_search": "Sök vetenskapliga artiklar",
+      "find_places": "Sök platser",
       "cancel_reminder": "Avbryt en påminnelse",
       "card_issue": "Skapa ett virtuellt kort",
       "change_setting": "Ändra en inställning",
@@ -24509,6 +24545,10 @@
         "weather": {
           "name": "Väder",
           "about": "En sida kan visa vädret i en stad. Den här servern läser det hos Open-Meteo, en tjänst som är gratis för det som inte är kommersiellt: bara staden skickas, aldrig vem som frågar. Om din instans är för ett företag, läs deras villkor först, eller stäng av det."
+        },
+        "maps": {
+          "name": "Kartor och platser",
+          "about": "Assistenten söker efter verkliga platser (en adress, restaurangerna i ett distrikt) i OpenStreetMap, via Photon, en gratis tjänst som denna server frågar: bara orden som söks skickas, aldrig vem som frågar. Ett svar visar dem på en karta; dess gator kommer från OpenFreeMap, som webbläsaren frågar själv, efter att personen har tryckt på ”Se gatorna”."
         },
         "tasks_alone": {
           "name": "Uppgifter som utförs på egen hand",
@@ -26434,6 +26474,7 @@
       "web_search": "Søg på nettet",
       "web_read": "Læs en webside",
       "paper_search": "Søg i videnskabelige artikler",
+      "find_places": "Søg efter steder",
       "cancel_reminder": "Annuller en påmindelse",
       "card_issue": "Opret et virtuelt kort",
       "change_setting": "Ændr en indstilling",
@@ -27809,6 +27850,10 @@
         "weather": {
           "name": "Vejr",
           "about": "En side kan vise vejret i en by. Denne server læser det hos Open-Meteo, en tjeneste, der er gratis til ikke-kommerciel brug: kun byen sendes, aldrig hvem der spørger. Hvis din instans er til en virksomhed, så læs deres vilkår først, eller slå det fra."
+        },
+        "maps": {
+          "name": "Kort og steder",
+          "about": "Assistenten søger efter rigtige steder (en adresse, restauranterne i en bydel) i OpenStreetMap, gennem Photon, en gratis tjeneste, som denne server spørger: kun de søgte ord sendes, aldrig hvem der spørger. Et svar viser dem på et kort; dets gader kommer fra OpenFreeMap, som browseren selv spørger, når personen har trykket på “Se gaderne”."
         },
         "tasks_alone": {
           "name": "Opgaver udført alene",
@@ -29734,6 +29779,7 @@
       "web_search": "Søk på nettet",
       "web_read": "Les en nettside",
       "paper_search": "Søk i vitenskapelige artikler",
+      "find_places": "Søk etter steder",
       "cancel_reminder": "Avbryt en påminnelse",
       "card_issue": "Lag et virtuelt kort",
       "change_setting": "Endre en innstilling",
@@ -31109,6 +31155,10 @@
         "weather": {
           "name": "Vær",
           "about": "En side kan vise været i en by. Denne serveren leser det hos Open-Meteo, en tjeneste som er gratis for det som ikke er kommersielt: bare byen sendes, aldri hvem som spør. Hvis din instans er for en bedrift, les vilkårene deres først, eller slå det av."
+        },
+        "maps": {
+          "name": "Kart og steder",
+          "about": "Assistenten leter etter virkelige steder (en adresse, restaurantene i et distrikt) i OpenStreetMap, gjennom Photon, en gratis tjeneste som denne serveren spør: bare ordene det søkes etter sendes, aldri hvem som spør. Et svar viser dem på et kart; gatene kommer fra OpenFreeMap, som nettleseren spør selv, etter at personen har trykket «Se gatene»."
         },
         "tasks_alone": {
           "name": "Oppgaver utført alene",
@@ -33034,6 +33084,7 @@
       "web_search": "Hae verkosta",
       "web_read": "Lue verkkosivu",
       "paper_search": "Hae tieteellisiä artikkeleita",
+      "find_places": "Etsi paikkoja",
       "cancel_reminder": "Peruuta muistutus",
       "card_issue": "Tee virtuaalikortti",
       "change_setting": "Muuta asetusta",
@@ -34409,6 +34460,10 @@
         "weather": {
           "name": "Sää",
           "about": "Sivulla voidaan näyttää kaupungin sää. Tämä palvelin lukee sen Open-Meteosta, palvelusta, joka on ilmainen ei-kaupalliseen käyttöön: vain kaupunki lähetetään, ei koskaan sitä, kuka kysyy. Jos instanssisi on yrityskäytössä, lue ensin heidän ehdot tai poista ominaisuus käytöstä."
+        },
+        "maps": {
+          "name": "Kartat ja paikat",
+          "about": "Avustaja etsii todellisia paikkoja (osoitteen, kaupunginosan ravintolat) OpenStreetMapista Photonin kautta, ilmaisesta palvelusta, jota tämä palvelin kysyy: vain haetut sanat lähetetään, ei koskaan kuka kysyy. Vastaus näyttää ne kartalla; sen kadut tulevat OpenFreeMapista, jota selain kysyy itse, kun henkilö on painanut ”Näytä kadut”."
         },
         "tasks_alone": {
           "name": "Yksin tehtävät tehtävät",
@@ -36334,6 +36389,7 @@
       "web_search": "搜索网络",
       "web_read": "阅读网页",
       "paper_search": "搜索科学论文",
+      "find_places": "查找地点",
       "cancel_reminder": "取消提醒",
       "card_issue": "制作虚拟卡",
       "change_setting": "更改设置",
@@ -37709,6 +37765,10 @@
         "weather": {
           "name": "天气",
           "about": "页面可以显示某个城市的天气。此服务器从 Open-Meteo 读取数据，该服务对非商业用途免费：只会发送城市名称，绝不会发送请求者身份。如果您的实例用于商业用途，请先阅读其条款，或将其关闭。"
+        },
+        "maps": {
+          "name": "地图和地点",
+          "about": "助手通过 Photon（此服务器请求的一项免费服务）在 OpenStreetMap 中查找真实地点（地址、某区域的餐厅）：只发送所查找的词语，绝不发送是谁在询问。答案会在地图上显示它们；街道来自 OpenFreeMap，由浏览器在用户按下“查看街道”后自行请求。"
         },
         "tasks_alone": {
           "name": "独立完成任务",
@@ -39634,6 +39694,7 @@
       "web_search": "ウェブ検索",
       "web_read": "ウェブページを読む",
       "paper_search": "科学論文を検索",
+      "find_places": "場所を探す",
       "cancel_reminder": "リマインダーをキャンセルする",
       "card_issue": "バーチャルカードを作成する",
       "change_setting": "設定を変更する",
@@ -41009,6 +41070,10 @@
         "weather": {
           "name": "天気",
           "about": "ページに都市の天気を表示できます。このサーバーはOpen-Meteoから天気を取得します。Open-Meteoは非商用であれば無料のサービスで、送信されるのは都市名のみで、誰が尋ねたかは決して送信されません。ビジネス用途のインスタンスの場合は、まず利用規約をお読みいただくか、この機能をオフにしてください。"
+        },
+        "maps": {
+          "name": "地図と場所",
+          "about": "アシスタントはOpenStreetMapで実際の場所（住所、地区のレストランなど）を、このサーバーが問い合わせる無料サービスPhotonを通じて探します。検索した言葉だけが送信され、誰が尋ねたかは決して送信されません。回答はそれらを地図上に表示します。地図の通りはOpenFreeMapから取得されます。OpenFreeMapには、利用者が「通りを見る」を押した後にブラウザ自身が問い合わせます。"
         },
         "tasks_alone": {
           "name": "単独実行タスク",
@@ -42934,6 +42999,7 @@
       "web_search": "웹 검색",
       "web_read": "웹 페이지 읽기",
       "paper_search": "과학 논문 검색",
+      "find_places": "장소 찾기",
       "cancel_reminder": "알림 취소",
       "card_issue": "가상 카드 만들기",
       "change_setting": "설정 변경",
@@ -44309,6 +44375,10 @@
         "weather": {
           "name": "날씨",
           "about": "페이지에 도시의 날씨를 표시할 수 있습니다. 이 서버는 비상업적 용도로 무료인 Open-Meteo에서 날씨를 읽어옵니다. 도시 이름만 전송되며, 요청한 사람은 절대 전송되지 않습니다. 비즈니스 용도로 사용하는 인스턴스라면 먼저 해당 약관을 확인하거나 이 기능을 끄세요."
+        },
+        "maps": {
+          "name": "지도 및 장소",
+          "about": "어시스턴트는 이 서버가 요청하는 무료 서비스인 Photon을 통해 OpenStreetMap에서 실제 장소(주소, 지역의 식당 등)를 찾습니다. 검색한 단어만 전송되며 누가 요청하는지는 절대 전송되지 않습니다. 답변은 그 장소들을 지도에 표시하며, 거리는 사용자가 “거리 보기”를 누른 후 브라우저가 직접 OpenFreeMap에 요청합니다."
         },
         "tasks_alone": {
           "name": "혼자 수행하는 작업",
@@ -46234,6 +46304,7 @@
       "web_search": "البحث في الويب",
       "web_read": "قراءة صفحة ويب",
       "paper_search": "البحث في الأوراق العلمية",
+      "find_places": "البحث عن الأماكن",
       "cancel_reminder": "إلغاء تذكير",
       "card_issue": "إنشاء بطاقة افتراضية",
       "change_setting": "تغيير إعداد",
@@ -47609,6 +47680,10 @@
         "weather": {
           "name": "الطقس",
           "about": "يمكن للصفحة أن تعرض طقس مدينة. يقرأ هذا الخادم البيانات من Open-Meteo، وهي خدمة مجانية للاستخدام غير التجاري: لا يُرسل سوى اسم المدينة، ولا يُرسل أبدًا من يطلب. إذا كانت نسختك للاستخدام التجاري، فاقرأ شروطهم أولًا، أو أوقف هذه الميزة."
+        },
+        "maps": {
+          "name": "الخرائط والأماكن",
+          "about": "يبحث المساعد عن أماكن حقيقية (عنوان، مطاعم حي) في OpenStreetMap، عبر Photon، وهي خدمة مجانية يسألها هذا الخادم: تُرسل الكلمات المبحوث عنها فقط، ولا يُرسل من يسأل أبدًا. تعرضها الإجابة على خريطة؛ تأتي شوارعها من OpenFreeMap، الذي يسأله المتصفح نفسه، بعد أن يضغط الشخص على “عرض الشوارع”."
         },
         "tasks_alone": {
           "name": "المهام المنفذة بمفردها",
@@ -49534,6 +49609,7 @@
       "web_search": "वेब खोजें",
       "web_read": "वेब पृष्ठ पढ़ें",
       "paper_search": "वैज्ञानिक पेपर खोजें",
+      "find_places": "स्थान खोजें",
       "cancel_reminder": "रिमाइंडर रद्द करें",
       "card_issue": "वर्चुअल कार्ड बनाएं",
       "change_setting": "सेटिंग बदलें",
@@ -50909,6 +50985,10 @@
         "weather": {
           "name": "मौसम",
           "about": "एक पृष्ठ किसी शहर का मौसम दिखा सकता है। यह सर्वर इसे Open-Meteo से पढ़ता है, जो गैर-व्यावसायिक उपयोग के लिए मुफ़्त सेवा है: केवल शहर भेजा जाता है, कौन पूछ रहा है यह कभी नहीं। यदि आपका इंस्टेंस किसी व्यवसाय के लिए है, तो पहले उनकी शर्तें पढ़ें, या इसे बंद कर दें।"
+        },
+        "maps": {
+          "name": "नक्शे और स्थान",
+          "about": "सहायक OpenStreetMap में वास्तविक स्थान (एक पता, एक ज़िले के रेस्तरां) Photon के माध्यम से ढूँढता है, एक मुफ़्त सेवा जिससे यह सर्वर पूछता है: केवल खोजे गए शब्द भेजे जाते हैं, कभी नहीं कि कौन पूछ रहा है। एक उत्तर उन्हें नक्शे पर दिखाता है; इसकी सड़कें OpenFreeMap से आती हैं, जिससे ब्राउज़र स्वयं पूछता है, एक बार जब व्यक्ति ने “सड़कें देखें” दबाया हो।"
         },
         "tasks_alone": {
           "name": "अकेले किए जाने वाले कार्य",
@@ -52834,6 +52914,7 @@
       "web_search": "Vebi axtar",
       "web_read": "Veb səhifəsini oxu",
       "paper_search": "Elmi məqalələri axtar",
+      "find_places": "Yerləri axtarın",
       "cancel_reminder": "Xatırlatmanı ləğv et",
       "card_issue": "Virtual kart yarat",
       "change_setting": "Tənzimləməni dəyiş",
@@ -54209,6 +54290,10 @@
         "weather": {
           "name": "Hava",
           "about": "Səhifə bir şəhərin havasını göstərə bilər. Bu server onu Open-Meteo-dan oxuyur; bu, kommersiya olmayan istifadə üçün pulsuz olan bir xidmətdir: yalnız şəhər göndərilir, soruşan heç vaxt göndərilmir. Əgər instansınız biznes üçündürsə, əvvəlcə onların şərtlərini oxuyun və ya onu söndürün."
+        },
+        "maps": {
+          "name": "Xəritələr və yerlər",
+          "about": "Köməkçi OpenStreetMap-də real yerləri (bir ünvan, bir rayonun restoranları) Photon vasitəsilə axtarır, bu serverin sorğu göndərdiyi pulsuz bir xidmətdir: yalnız axtarılan sözlər göndərilir, kimin soruşduğu heç vaxt göndərilmir. Cavab onları xəritədə göstərir; onun küçələri OpenFreeMap-dən gəlir, hansı ki, şəxs “Küçələrə bax” düyməsini basdıqdan sonra brauzerin özü sorğu edir."
         },
         "tasks_alone": {
           "name": "Tək yerinə yetirilən tapşırıqlar",
@@ -56134,6 +56219,7 @@
       "web_search": "Որոնել համացանցում",
       "web_read": "Կարդալ վեբ էջ",
       "paper_search": "Որոնել գիտական հոդվածներ",
+      "find_places": "Փնտրել վայրեր",
       "cancel_reminder": "Չեղարկել հիշեցում",
       "card_issue": "Ստեղծել վիրտուալ քարտ",
       "change_setting": "Փոխել կարգավորում",
@@ -57509,6 +57595,10 @@
         "weather": {
           "name": "Եղանակ",
           "about": "Էջը կարող է ցույց տալ քաղաքի եղանակը։ Այս սերվերը այն կարդում է Open-Meteo-ից՝ ծառայություն, որն անվճար է ոչ առևտրային օգտագործման համար։ Ուղարկվում է միայն քաղաքը, երբեք՝ ով է հարցնում։ Եթե ձեր օրինակը բիզնեսի համար է, նախ կարդացեք նրանց պայմանները կամ անջատեք այն։"
+        },
+        "maps": {
+          "name": "Քարտեզներ և վայրեր",
+          "about": "Օգնականը փնտրում է իրական վայրեր (հասցե, թաղամասի ռեստորաններ) OpenStreetMap-ում՝ Photon-ի միջոցով՝ անվճար ծառայության, որին հարցնում է այս սերվերը։ Ուղարկվում են միայն փնտրվող բառերը, երբեք՝ թե ով է հարցնում։ Պատասխանը ցույց է տալիս դրանք քարտեզի վրա։ Դրա փողոցները գալիս են OpenFreeMap-ից, որին զննարկիչն ինքն է հարցնում՝ այն բանից հետո, երբ մարդը սեղմել է «Տեսնել փողոցները»։"
         },
         "tasks_alone": {
           "name": "Ինքնուրույն կատարվող առաջադրանքներ",
@@ -59434,6 +59524,7 @@
       "web_search": "ინტერნეტში ძებნა",
       "web_read": "ვებ-გვერდის წაკითხვა",
       "paper_search": "სამეცნიერო ნაშრომების ძებნა",
+      "find_places": "ადგილების ძიება",
       "cancel_reminder": "შეხსენების გაუქმება",
       "card_issue": "ვირტუალური ბარათის გაკეთება",
       "change_setting": "პარამეტრის შეცვლა",
@@ -60809,6 +60900,10 @@
         "weather": {
           "name": "ამინდი",
           "about": "გვერდს შეუძლია ქალაქის ამინდის ჩვენება. ეს სერვერი მას Open-Meteo-დან კითხულობს, სერვისიდან, რომელიც უფასოა არაკომერციული გამოყენებისთვის: იგზავნება მხოლოდ ქალაქი, არასოდეს — ვინც ითხოვს. თუ თქვენი ინსტანცია ბიზნესისთვისაა, ჯერ მათი პირობები წაიკითხეთ, ან გამორთეთ."
+        },
+        "maps": {
+          "name": "რუკები და ადგილები",
+          "about": "ასისტენტი ეძებს რეალურ ადგილებს (მისამართი, უბნის რესტორნები) OpenStreetMap-ში, Photon-ის მეშვეობით, უფასო სერვისით, რომელსაც ეს სერვერი ეკითხება: იგზავნება მხოლოდ საძიებო სიტყვები, არასოდეს ის, თუ ვინ ეკითხება. პასუხი აჩვენებს მათ რუკაზე; მისი ქუჩები მოდის OpenFreeMap-იდან, რომელსაც ბრაუზერი თავად ეკითხება, მას შემდეგ, რაც ადამიანმა დააჭირა „ქუჩების ნახვა“."
         },
         "tasks_alone": {
           "name": "დამოუკიდებლად შესრულებული დავალებები",
@@ -62734,6 +62829,7 @@
       "web_search": "Web'de ara",
       "web_read": "Bir web sayfasını oku",
       "paper_search": "Bilimsel makaleleri ara",
+      "find_places": "Yer arayın",
       "cancel_reminder": "Bir hatırlatıcıyı iptal et",
       "card_issue": "Sanal kart oluştur",
       "change_setting": "Bir ayarı değiştir",
@@ -64109,6 +64205,10 @@
         "weather": {
           "name": "Hava Durumu",
           "about": "Bir sayfa bir şehrin hava durumunu gösterebilir. Bu sunucu bunu Open-Meteo'dan okur; bu hizmet ticari olmayan kullanım için ücretsizdir: yalnızca şehir gönderilir, kimin sorduğu asla gönderilmez. Örneğiniz bir işletme içinse önce onların şartlarını okuyun ya da bu özelliği kapatın."
+        },
+        "maps": {
+          "name": "Haritalar ve yerler",
+          "about": "Asistan, OpenStreetMap'te gerçek yerleri (bir adres, bir mahallenin restoranları) bu sunucunun sorduğu ücretsiz bir hizmet olan Photon aracılığıyla arar: yalnızca aranan sözcükler gönderilir, kimin sorduğu asla gönderilmez. Bir yanıt bunları bir haritada gösterir; haritanın sokakları, kişi “Sokakları gör” düğmesine bastıktan sonra tarayıcının kendisinin sorduğu OpenFreeMap'ten gelir."
         },
         "tasks_alone": {
           "name": "Tek başına yapılan görevler",
@@ -66034,6 +66134,7 @@
       "web_search": "Поискать в Интернете",
       "web_read": "Прочитать веб-страницу",
       "paper_search": "Поиск научных статей",
+      "find_places": "Поиск мест",
       "cancel_reminder": "Отменить напоминание",
       "card_issue": "Создать виртуальную карту",
       "change_setting": "Изменить настройку",
@@ -67409,6 +67510,10 @@
         "weather": {
           "name": "Погода",
           "about": "Страница может показывать погоду в городе. Этот сервер получает её от Open-Meteo — сервиса, бесплатного для некоммерческого использования: отправляется только название города, а данные о том, кто спрашивает, — никогда. Если ваш экземпляр используется для бизнеса, сначала ознакомьтесь с их условиями или отключите эту функцию."
+        },
+        "maps": {
+          "name": "Карты и места",
+          "about": "Ассистент ищет реальные места (адрес, рестораны района) в OpenStreetMap через Photon, бесплатный сервис, к которому обращается этот сервер: отправляются только искомые слова, никогда — кто спрашивает. Ответ показывает их на карте; её улицы берутся из OpenFreeMap, к которому браузер обращается сам, после того как человек нажал «Показать улицы»."
         },
         "tasks_alone": {
           "name": "Задачи, выполняемые самостоятельно",
@@ -69334,6 +69439,7 @@
       "web_search": "Шукати в Інтернеті",
       "web_read": "Прочитати веб-сторінку",
       "paper_search": "Шукати наукові статті",
+      "find_places": "Пошук місць",
       "cancel_reminder": "Скасувати нагадування",
       "card_issue": "Створити віртуальну картку",
       "change_setting": "Змінити налаштування",
@@ -70709,6 +70815,10 @@
         "weather": {
           "name": "Погода",
           "about": "Сторінка може показувати погоду в місті. Цей сервер отримує її з Open-Meteo — сервісу, безкоштовного для некомерційного використання: надсилається лише місто, ніколи не вказується, хто запитує. Якщо ваш екземпляр призначено для бізнесу, спершу прочитайте їхні умови або вимкніть цю функцію."
+        },
+        "maps": {
+          "name": "Карти та місця",
+          "about": "Помічник шукає реальні місця (адресу, ресторани району) в OpenStreetMap через Photon, безкоштовний сервіс, до якого звертається цей сервер: надсилаються лише шукані слова, ніколи не той, хто запитує. Відповідь показує їх на карті; її вулиці надходять з OpenFreeMap, до якого браузер звертається сам, щойно людина натиснула «Показати вулиці»."
         },
         "tasks_alone": {
           "name": "Завдання, що виконуються самостійно",

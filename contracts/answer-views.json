@@ -1331,7 +1331,7 @@
       }
     },
     "map": {
-      "about": "places on the world, or countries coloured by value",
+      "about": "places, a way, or countries by value",
       "schema": {
         "type": "object",
         "properties": {
@@ -1341,6 +1341,7 @@
           },
           "points": {
             "type": "array",
+            "description": "Positions from find_places or from the person, never from memory",
             "minItems": 1,
             "maxItems": 200,
             "items": {
@@ -1364,9 +1365,27 @@
                 "text": {
                   "type": "string",
                   "maxLength": 500
+                },
+                "address": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "rating": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "description": "Out of five, only when a source said it"
+                },
+                "link": {
+                  "$ref": "#/$defs/link"
                 }
               }
             }
+          },
+          "way": {
+            "type": "string",
+            "enum": ["walk", "bike", "car", "transit"],
+            "description": "The points in their order are stops, gone through this way"
           },
           "countries": {
             "type": "array",
@@ -1402,17 +1421,20 @@
       "example": {
         "points": [
           {
-            "lat": 38.72,
-            "lng": -9.14,
-            "label": "Lisbon"
+            "lat": 38.71165,
+            "lng": -9.13344,
+            "label": "Castle of São Jorge",
+            "text": "Opens at 9:00",
+            "address": "1100-129 Lisbon, Portugal"
+          },
+          {
+            "lat": 38.71045,
+            "lng": -9.13306,
+            "label": "Cathedral",
+            "rating": 4.5
           }
         ],
-        "countries": [
-          {
-            "code": "PT",
-            "label": "Portugal"
-          }
-        ]
+        "way": "walk"
       }
     },
     "diff": {
