@@ -16,6 +16,11 @@
     "copied": "Kopierat",
     "save": "Spara",
     "saved": "Sparat",
+    "kept": {
+      "title": "Detta har just ändrats någon annanstans",
+      "about": "Någon annan, din assistent eller en annan enhet har ändrat det. Det du skrev här är inte sparat ännu och finns fortfarande kvar här: spara det för att behålla det.",
+      "take": "Visa den nya versionen"
+    },
     "back": "Tillbaka",
     "continue": "Fortsätt",
     "finish": "Slutför",

@@ -16,6 +16,11 @@
     "copied": "Kopioitu",
     "save": "Tallenna",
     "saved": "Tallennettu",
+    "kept": {
+      "title": "Tämä on juuri muuttunut jossain muualla",
+      "about": "Joku muu, avustajasi tai toinen laite muutti sen. Kirjoittamaasi ei ole vielä tallennettu, ja se on yhä tässä: tallenna se säilyttääksesi sen.",
+      "take": "Näytä uusi versio"
+    },
     "back": "Takaisin",
     "continue": "Jatka",
     "finish": "Valmis",

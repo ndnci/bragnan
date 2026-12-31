@@ -16,6 +16,11 @@
     "copied": "Gekopieerd",
     "save": "Opslaan",
     "saved": "Opgeslagen",
+    "kept": {
+      "title": "Dit is zojuist elders gewijzigd",
+      "about": "Iemand anders, je assistent of een ander apparaat heeft het gewijzigd. Wat je hier hebt geschreven, is nog niet opgeslagen en staat er nog: sla het op om het te behouden.",
+      "take": "De nieuwe versie tonen"
+    },
     "back": "Terug",
     "continue": "Doorgaan",
     "finish": "Voltooien",

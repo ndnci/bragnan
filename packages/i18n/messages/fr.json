@@ -16,6 +16,11 @@
     "copied": "Copié",
     "save": "Enregistrer",
     "saved": "Enregistré",
+    "kept": {
+      "title": "Ceci vient de changer ailleurs",
+      "about": "Quelqu’un d’autre, votre assistant ou un autre appareil l’a modifié. Ce que vous avez écrit ici n’est pas encore enregistré et se trouve toujours ici : enregistrez-le pour le conserver.",
+      "take": "Afficher la nouvelle version"
+    },
     "back": "Retour",
     "continue": "Continuer",
     "finish": "Terminer",

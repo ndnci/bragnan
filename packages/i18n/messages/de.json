@@ -16,6 +16,11 @@
     "copied": "Kopiert",
     "save": "Speichern",
     "saved": "Gespeichert",
+    "kept": {
+      "title": "Dies wurde gerade anderswo geändert",
+      "about": "Jemand anderes, dein Assistent oder ein anderes Gerät hat es geändert. Was du hier geschrieben hast, ist noch nicht gespeichert und noch hier: Speichere es, um es zu behalten.",
+      "take": "Die neue Version anzeigen"
+    },
     "back": "Zurück",
     "continue": "Weiter",
     "finish": "Fertig",

@@ -16,6 +16,11 @@
     "copied": "Copiado",
     "save": "Guardar",
     "saved": "Guardado",
+    "kept": {
+      "title": "Isto acabou de mudar noutro lugar",
+      "about": "Outra pessoa, o seu assistente ou outro dispositivo alterou-o. O que escreveu aqui ainda não foi guardado e continua aqui: guarde-o para o manter.",
+      "take": "Mostrar a nova versão"
+    },
     "back": "Voltar",
     "continue": "Continuar",
     "finish": "Concluir",
