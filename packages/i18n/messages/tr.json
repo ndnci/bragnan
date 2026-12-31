@@ -368,6 +368,19 @@
     "withPasskey": "Bir parola anahtarı ile giriş yap",
     "passkeyRefused": "Bu parola anahtarı burada kayıtlı değil veya kaldırılmış."
   },
+  "robotCheck": {
+    "title": "Robotlara karşı kontrol",
+    "first": "Önce robot olmadığınızı gösterin.",
+    "working": "Robot olmadığınız kontrol ediliyor. Yapmanız gereken bir şey yok, biraz sürer…",
+    "failed": "Robotlara karşı kontrol yüklenemedi. Tarayıcınızdaki bir engelleyici bunu durduruyor olabilir. Bir geçiş anahtarı veya başka bir oturum açma yöntemi buna ihtiyaç duymadan çalışır.",
+    "trialTitle": "Önce burada deneyin",
+    "trialWhy": "Kimsenin dışarıda kalmaması için yalnızca bu adreste çalıştığında açılır.",
+    "trialKeys": "İki anahtarı da girin, burada görünecektir.",
+    "trialPassed": "Çalışıyor. Kaydedebilirsiniz.",
+    "trialRefused": "Hizmet yanıtı kabul etmedi. Tekrar deneyin.",
+    "trialSecret": "Hizmet bu gizli anahtarı tanımıyor. İki anahtarın da aynı siteye ait olduğunu kontrol edin.",
+    "trialKey": "Hizmet hiçbir şey göstermedi. Site anahtarını ve hizmette bu adrese bunun için izin verilip verilmediğini kontrol edin."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -421,6 +434,7 @@
       "githubApp": "GitHub",
       "services": "Bağlı hizmetler",
       "signOn": "Tek oturum açma",
+      "signInProtection": "Oturum açma güvenliği",
       "chatApps": "Sohbet uygulamaları ve telefonlar",
       "retention": "Sınırlar ve saklama",
       "network": "Ağ ve güven",
@@ -1944,6 +1958,7 @@
     "not_found": "Bulunamadı.",
     "conflict": "Bu zaten mevcut.",
     "rate_limited": "Çok fazla deneme. Birkaç dakika bekleyin ve tekrar deneyin.",
+    "waitMinutes": "Çok fazla deneme. {minutes, plural, one {# dakika} other {# dakika}} sonra tekrar deneyin.",
     "validation_failed": "Lütfen vurgulanan alanları kontrol edin.",
     "invalidCredentials": "Geçersiz e-posta veya parola.",
     "invalidSetupToken": "Bu kurulum bağlantısı artık çalışmıyor: süresi doldu veya yenisiyle değiştirildi. Sunucunun yazdırdığı en son bağlantıyı kullanın veya “bragnan admin bootstrap-token” ile yeni bir tane alın.",
@@ -7500,6 +7515,13 @@
         "off": "Bir kimlik sağlayıcı ile oturum açma ayarlanmadı.",
         "action": "Tek oturum açmayı ayarla"
       },
+      "robot_check": {
+        "title": "Robotlara karşı kontrol",
+        "ok": "Oturum açma sayfası, bir program tarafından doldurulmadığını kontrol eder.",
+        "warning": "Robotlara karşı kontrol hizmeti artık çalışmıyor. Bu arada Bragnan’ın kendi kontrolü onun yerini alıyor.",
+        "off": "Oturum açma sayfasında robotlara karşı kontrol yok. Yanlış parolalar yine de sınırlandırılıyor.",
+        "action": "Oturum açma güvenliğini aç"
+      },
       "updates": {
         "title": "Güncellemeler",
         "ok": "Bragnan {current} en yeni sürümdür.",
@@ -12455,6 +12477,7 @@
       "auth_api_token_created_by_operator": "Komut satırından bir API belirteci oluşturdu",
       "auth_api_token_revoked": "Bir API belirtecini iptal etti",
       "auth_api_token_revoked_by_operator": "Komut satırından bir API belirtecini iptal etti",
+      "auth_let_in": "Girişte bekletilen birini içeri aldı",
       "auth_login": "Parola ile oturum açtı",
       "auth_mfa_disabled": "İki adımlı oturum açmayı kapattı",
       "auth_mfa_enabled": "İki adımlı oturum açmayı açtı",
@@ -12552,6 +12575,7 @@
       "admin_domains_verify": "Bir alan adını doğruladı",
       "admin_domains_mail": "E-posta için bir alan adı seçti",
       "admin_domains_main": "Ana alan adını değiştirdi",
+      "admin_domains_settled": "Ana alan adı değişikliğini tamamlandı olarak işaretledi",
       "admin_domains_platform": "Bir alan adını barındırma platformunda hizmete sundu",
       "admin_domains_remove": "Bir alan adını kaldırdı",
       "admin_models_choice": "Mesaj başına model seçebilecek kişileri değiştirdi",
@@ -12616,6 +12640,8 @@
       "health_recheck": "Instance'ın sağlığını tekrar kontrol etti",
       "instance_mail_removed": "Bragnan'ın posta sunucusunu kaldırdı",
       "instance_mail_set": "Bragnan'ın posta sunucusunu değiştirdi",
+      "instance_settings_cleared": "Bragnan'ın bir ayarını ilk hâline döndürdü",
+      "instance_settings_set": "Bragnan'ın bir ayarını değiştirdi",
       "issued_card_close": "Tek bir satın alma için yapılmış bir kartı kapattı",
       "issued_card_request": "Tek bir satın alma için yapılmış bir kart istedi",
       "mcp_server_approved": "Yardımcının önerdiği bir MCP sunucusunu onayladı",
@@ -12637,6 +12663,33 @@
       "profile_avatar": "Profil resmini değiştirdi",
       "admin_updates_checks": "Bragnan'ın güncellemeleri arayıp aramayacağını değiştirdi",
       "storage_migration_delete_source": "Depolamanın taşınması sonucu kalan dosyaları sildi",
+      "storage_migration_switch": "Bir taşımanın sonunda yeni depolama konumuna geçildi",
+      "storage_migration_retry": "Depolama taşıması yeniden denendi",
+      "storage_migration_cancel": "Depolama taşıması durduruldu",
+      "storage_migration_rollback": "Bir taşımadan önce kullanılan depolama konumuna geri dönüldü",
+      "embeddings_model_install": "Anlama göre arama için bir modelin indirilmesi başlatıldı",
+      "embeddings_model_cancel": "Anlama göre arama için bir modelin indirilmesi durduruldu",
+      "embeddings_model_remove": "Anlama göre arama için bir model kaldırıldı",
+      "voice_model_install": "Bir ses modelinin indirilmesi başlatıldı",
+      "voice_model_removed": "Bir ses modeli kaldırıldı",
+      "browser_control_taken": "Tarayıcının kontrolü alındı",
+      "browser_control_returned": "Tarayıcının kontrolü asistana geri verildi",
+      "proposal_asked": "Bir yöneticiden ayar değişikliği istendi",
+      "proposal_accepted": "Bragnan'ın önerdiği bir değişiklik kabul edildi",
+      "proposal_declined": "Bragnan'ın önerdiği bir değişiklik reddedildi",
+      "addresses_create": "Bir e-posta adresi oluşturdu",
+      "addresses_send": "Bir e-posta gönderdi",
+      "addresses_remove": "Bir e-posta adresi kaldırıldı",
+      "admin_addresses_domain": "E-posta adreslerinin alan adı ayarlandı",
+      "api_connection_signed_in": "Bağlı bir API'ye oturum açıldı",
+      "api_connection_corrected": "Bağlı bir API'nin anahtarının gönderilme şekli düzeltildi",
+      "admin_platform_connect": "Barındırma platformu bağlandı",
+      "admin_platform_disconnect": "Barındırma platformunun bağlantısı kesildi",
+      "admin_platform_update": "Barındırma platformu üzerinden bir güncelleme başlatıldı",
+      "admin_platform_services": "Barındırma platformu üzerinden isteğe bağlı hizmetler değiştirildi",
+      "admin_platform_change_refused": "Barındırma platformu bir değişikliği reddetti",
+      "workspace_rename": "Bir çalışma alanı yeniden adlandırıldı",
+      "workspace_icon": "Bir çalışma alanının simgesi değiştirildi",
       "vault_rotate": "Kasanın koruma anahtarını değiştirdi",
       "admin_server_job": "Sunucuda bir eylem başlattı",
       "admin_server_backups": "Sunucunun yedeklerini değiştirdi",
@@ -13916,6 +13969,7 @@
     "range": "{min} ile {max} arasında.",
     "suits": "Bu sunucu için önerilen: {value}.",
     "overSuits": "Bu sunucu yavaşlayabilir: belleği ve işlemcileri için {value} önerilir.",
+    "tryFirst": "Önce yukarıda deneyin.",
     "default": "Varsayılan: {value}.",
     "errors": {
       "required": "Bunu doldurun.",
@@ -13938,6 +13992,10 @@
     "signOn": {
       "title": "Tek oturum açma",
       "intro": "Kişiler Bragnan'a, kimlik sağlayıcınızdaki (Keycloak, Authentik, Microsoft Entra, Google Workspace veya herhangi bir OpenID Connect ya da SAML sağlayıcısı) mevcut hesaplarıyla veya bir LDAP dizininin parolasıyla giriş yapar. Parolaları orada kalır."
+    },
+    "signInProtection": {
+      "title": "Oturum açma güvenliği",
+      "intro": "Birinin veya bir programın oturum açma sayfasında parolaları tahmin etmesini ne engeller."
     },
     "chatApps": {
       "title": "Sohbet uygulamaları ve telefonlar",
@@ -14087,6 +14145,40 @@
         "link_by_emailHint": "İlk seferde, dizindeki adresi buradaki bir hesabın adresiyle aynı olan kişi o hesaba giriş yapar. Bunu yalnızca kişiler dizinde kendi adreslerini değiştiremiyorsa açın: aksi takdirde herhangi biri bir hesabı ele geçirebilir. Kapalıyken, kişiler hesaplarını Bragnan'ım, Güvenlik bölümünde kendileri bağlar.",
         "create_accounts": "Yeni kişiler için hesap oluştur",
         "create_accountsHint": "Aramanın bulduğu herkes, ilk girişinde burada bir hesap alır. Bir grupla sınırlamak için, birinin nasıl bulunduğu kısmında belirtin."
+      },
+      "sign_in_tries": {
+        "name": "Yanlış parolalar",
+        "about": "Çok fazla denemeden sonra, deneyen kişi beklemek zorunda kalır ve her seferinde bu süre iki katına çıkar; süre en fazla bir saattir. Her adres ve her hesap için ayrı ayrı sayılır. Daha önce oturum açmış bir tarayıcı ayrı sayılır: kimse e-postanızı yazarak sizi dışarıda bırakamaz.",
+        "tries": "Deneme sayısı",
+        "triesHint": "Bekleme süresinden önce kaç yanlış parolanın kabul edileceği.",
+        "minutes": "İlk bekleme, dakika cinsinden",
+        "minutesHint": "Ayrıca bir yanlış parolanın ne kadar süre sayılacağı."
+      },
+      "robot_check": {
+        "name": "Robotlara karşı kontrol",
+        "about": "Bir parolaya bakılmadan önce, oturum açma sayfası bunun bir program tarafından doldurulmadığını kontrol eder.",
+        "service": "Kontrol",
+        "service_off": "Yok",
+        "service_offHint": "Oturum açmayı yalnızca yanlış parola sayısı korur.",
+        "service_own": "Bragnan’ın kendi kontrolü",
+        "service_ownHint": "Önerilir. Tarayıcı kendi başına küçük bir hesaplama yapar: tıklanacak bir şey yok, hesap yok ve dışarıdaki kimse bundan haberdar olmaz.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Ücretsiz. Çoğu kişi yalnızca kendiliğinden işaretlenen bir kutu görür.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "İşaretlenecek bir kutu, bazen seçilecek resimler.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "İşaretlenecek kutulu 2. sürüm. Google kimin nereden oturum açtığını görür.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Bu da bir hesaplama, Almanya’daki bir şirket tarafından yapılır. Deneme süresinden sonra ücretlidir.",
+        "when": "Ne zaman",
+        "when_after_failures": "Yanlış parolalardan sonra",
+        "when_after_failuresHint": "Önerilir. Doğru parolayı yazan kişiler bunu hiç görmez.",
+        "when_always": "Her oturum açmada",
+        "when_alwaysHint": "Herkes her seferinde bunu geçer.",
+        "site_key": "Site anahtarı",
+        "site_keyHint": "Herkese açık olan. Bu hizmetin programı daha sonra parolaların yazıldığı oturum açma sayfasında çalışır: güvendiğiniz birini seçin.",
+        "secret": "Gizli anahtar",
+        "secretHint": "Şifrelenmiş olarak kaydedilir. Yalnızca bu sunucu kullanır."
       },
       "telegram": {
         "name": "Telegram",
@@ -17341,6 +17433,7 @@
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
+    "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
     "filesPaste": "Kestiğiniz veya kopyaladığınız şeyi buraya koyar. Kestiğiniz şey bulunduğu klasörden ayrılır; kopyaladığınız şey orada da kalır."
   },
   "asGoal": {
@@ -17831,5 +17924,23 @@
     "file": {
       "gone": "Artık orada değil."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Şu anda bekletiliyor",
+    "heldIntro": "Çok fazla yanlış parola yazan ve bir sonraki denemeden önce bekleyenler.",
+    "nobody": "Kimse bekletilmiyor.",
+    "kinds": {
+      "address": "Bu adres bekliyor.",
+      "account": "Bu hesap, ona hiç oturum açmamış tarayıcılardan bekliyor.",
+      "known_device": "Bu hesap, daha önce ona oturum açmış bir tarayıcıdan bekliyor."
+    },
+    "left": "{minutes, plural, one {# dakika kaldı.} other {# dakika kaldı.}}",
+    "letIn": "İçeri al",
+    "refused": "{count, plural, =0 {Son 24 saatte yanlış parola yok.} one {Son 24 saatte # yanlış parola.} other {Son 24 saatte {addresses, plural, one {# adresten} other {# adresten}} # yanlış parola.}}",
+    "sharedAddress": "Özel bir ağın adresi bekletiliyor. Ziyaretçiler bir proxy üzerinden geliyorsa Bragnan hepsini tek kişi olarak görebilir: Ağ ve güven, Proxy'ler bölümünde o proxy'ye güvenmesini söyleyin.",
+    "secondStep": "{count, plural, =0 {Henüz kimsenin ikinci adımı yok} one {# hesabın ikinci adımı var} other {# hesabın ikinci adımı var}}, {people} kişiden: bir kimlik doğrulayıcı uygulama veya bir geçiş anahtarı. Çalınan bir parolaya karşı en iyi koruma budur.",
+    "openMembers": "Üyeleri aç",
+    "troubleKey": "{service} artık gizli anahtarı bilmiyor. Bu arada Bragnan'ın kendi kontrolü onun yerini alır: yukarıda yeni bir anahtar verin.",
+    "troubleSilent": "{service} yanıt vermiyor. Geri dönene kadar Bragnan'ın kendi kontrolü onun yerini alır."
   }
 }

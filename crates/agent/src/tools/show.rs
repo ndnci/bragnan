@@ -114,6 +114,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.kits", "science kits for everyone's workshop: install, update, uninstall"),
     ("section.githubApp", "the instance's GitHub App: create, test or remove it"),
     ("section.services", "Google, Microsoft and Dropbox sign-in for everyone: register Bragnan there"),
+    ("section.signInProtection", "wrong passwords: how many are allowed, who is held back, and the check against robots of the sign-in page"),
     ("section.signOn", "single sign-on with an identity provider (OpenID Connect)"),
     ("section.chatApps", "this server's Telegram bot, WhatsApp number and phone notifications"),
     ("section.retention", "file sizes, space per person, trash, how long a sign-in lasts, request limit"),

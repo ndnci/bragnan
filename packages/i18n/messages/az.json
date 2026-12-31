@@ -368,6 +368,19 @@
     "withPasskey": "Açar kodla daxil olun",
     "passkeyRefused": "Bu açar kod burada qeydiyyatdan keçməyib və ya silinib."
   },
+  "robotCheck": {
+    "title": "Robotlara qarşı yoxlama",
+    "first": "Əvvəlcə robot olmadığınızı göstərin.",
+    "working": "Robot olmadığınız yoxlanılır. Heç nə etmək lazım deyil, bir an çəkir…",
+    "failed": "Robotlara qarşı yoxlama yüklənmədi. Brauzerinizdəki bloklayıcı bunun qarşısını ala bilər. Keçid açarı və ya başqa giriş üsulu onsuz işləyir.",
+    "trialTitle": "Əvvəlcə burada sınayın",
+    "trialWhy": "Yalnız bu ünvanda işlədikdən sonra aktivləşdirilir ki, heç kəs kənarda qalmasın.",
+    "trialKeys": "Hər iki açarı doldurun, o zaman burada görünəcək.",
+    "trialPassed": "İşləyir. Yadda saxlaya bilərsiniz.",
+    "trialRefused": "Xidmət cavabı qəbul etmədi. Yenidən cəhd edin.",
+    "trialSecret": "Xidmət bu gizli açarı tanımır. Hər iki açarın eyni sayta aid olduğunu yoxlayın.",
+    "trialKey": "Xidmət heç nə göstərmədi. Sayt açarını və bu ünvanın xidmətdə ona icazə verildiyini yoxlayın."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -421,6 +434,7 @@
       "githubApp": "GitHub",
       "services": "Qoşulmuş xidmətlər",
       "signOn": "Tək giriş",
+      "signInProtection": "Giriş təhlükəsizliyi",
       "chatApps": "Söhbət tətbiqləri və telefonlar",
       "retention": "Limitlər və saxlama",
       "network": "Şəbəkə və etibar",
@@ -1944,6 +1958,7 @@
     "not_found": "Tapılmadı.",
     "conflict": "Bu artıq mövcuddur.",
     "rate_limited": "Çox sayda cəhd. Bir neçə dəqiqə gözləyin və yenidən cəhd edin.",
+    "waitMinutes": "Həddindən artıq cəhd. {minutes, plural, one {# dəqiqə} other {# dəqiqə}} sonra yenidən cəhd edin.",
     "validation_failed": "Zəhmət olmasa, vurğulanmış sahələri yoxlayın.",
     "invalidCredentials": "Yanlış e-poçt və ya şifrə.",
     "invalidSetupToken": "Bu quraşdırma linki artıq işləmir: müddəti bitdi və ya daha yenisi ilə əvəz olundu. Serverin çap etdiyi ən son linki istifadə edin və ya “bragnan admin bootstrap-token” ilə yenisini əldə edin.",
@@ -7500,6 +7515,13 @@
         "off": "Şəxsiyyət təminatçısı ilə giriş qurulmayıb.",
         "action": "Tək girişi qurun"
       },
+      "robot_check": {
+        "title": "Robotlara qarşı yoxlama",
+        "ok": "Giriş səhifəsi onun proqram tərəfindən doldurulmadığını yoxlayır.",
+        "warning": "Robotlara qarşı yoxlama xidməti artıq işləmir. Bu arada onu Bragnanın öz yoxlaması əvəz edir.",
+        "off": "Giriş səhifəsində robotlara qarşı yoxlama yoxdur. Səhv şifrələr hər halda məhdudlaşdırılır.",
+        "action": "Giriş təhlükəsizliyini açın"
+      },
       "updates": {
         "title": "Yeniləmələr",
         "ok": "Bragnan {current} ən son versiyadır.",
@@ -12455,6 +12477,7 @@
       "auth_api_token_created_by_operator": "Komanda sətrindən API tokeni yaratdı",
       "auth_api_token_revoked": "API tokeni ləğv etdi",
       "auth_api_token_revoked_by_operator": "Komanda sətrindən API tokeni ləğv etdi",
+      "auth_let_in": "Girişdə saxlanılan birini içəri buraxdı",
       "auth_login": "Şifrə ilə daxil oldu",
       "auth_mfa_disabled": "İki addımlı girişi söndürdü",
       "auth_mfa_enabled": "İki addımlı girişi yandırdı",
@@ -12552,6 +12575,7 @@
       "admin_domains_verify": "Domeni təsdiqlədi",
       "admin_domains_mail": "E-poçt üçün domen seçdi",
       "admin_domains_main": "Əsas domeni dəyişdi",
+      "admin_domains_settled": "Əsas domen dəyişikliyini tamamlanmış kimi qeyd etdi",
       "admin_domains_platform": "Domeni hostinq platformasında yerləşdirdi",
       "admin_domains_remove": "Domeni sildi",
       "admin_models_choice": "Hər mesaj üçün modeli kimin seçə biləcəyini dəyişdi",
@@ -12616,6 +12640,8 @@
       "health_recheck": "İnstansiyanın sağlamlığını yenidən yoxladı",
       "instance_mail_removed": "İnstansiyanın poçt serverini sildi",
       "instance_mail_set": "İnstansiyanın poçt serverini dəyişdirdi",
+      "instance_settings_cleared": "İnstansiyanın bir parametrini ilkin vəziyyətinə qaytardı",
+      "instance_settings_set": "İnstansiyanın bir parametrini dəyişdirdi",
       "issued_card_close": "Bir alış üçün hazırlanmış kartı bağladı",
       "issued_card_request": "Bir alış üçün hazırlanmış kart istədi",
       "mcp_server_approved": "Köməkçinin təklif etdiyi MCP serverini təsdiqlədi",
@@ -12637,6 +12663,33 @@
       "profile_avatar": "Şəklini dəyişdirdi",
       "admin_updates_checks": "Bragnanın yeniləmələri axtarıb-axtarmamasını dəyişdirdi",
       "storage_migration_delete_source": "Yaddaşın köçürülməsi nəticəsində qalan faylları sildi",
+      "storage_migration_switch": "Köçürmənin sonunda yeni yaddaş yerinə keçildi",
+      "storage_migration_retry": "Yaddaşın köçürülməsinə yenidən cəhd edildi",
+      "storage_migration_cancel": "Yaddaşın köçürülməsi dayandırıldı",
+      "storage_migration_rollback": "Köçürmədən əvvəl istifadə olunan yaddaş yerinə qayıdıldı",
+      "embeddings_model_install": "Məna üzrə axtarış üçün modelin yüklənməsinə başlanıldı",
+      "embeddings_model_cancel": "Məna üzrə axtarış üçün modelin yüklənməsi dayandırıldı",
+      "embeddings_model_remove": "Məna üzrə axtarış üçün model silindi",
+      "voice_model_install": "Səs modelinin yüklənməsinə başlanıldı",
+      "voice_model_removed": "Səs modeli silindi",
+      "browser_control_taken": "Brauzerin idarəsi ələ alındı",
+      "browser_control_returned": "Brauzerin idarəsi köməkçiyə qaytarıldı",
+      "proposal_asked": "Administratordan parametrlərin dəyişdirilməsi xahiş edildi",
+      "proposal_accepted": "Bragnanın təklif etdiyi dəyişiklik qəbul edildi",
+      "proposal_declined": "Bragnanın təklif etdiyi dəyişiklik rədd edildi",
+      "addresses_create": "E-poçt ünvanı yaratdı",
+      "addresses_send": "E-məktub göndərdi",
+      "addresses_remove": "E-poçt ünvanı silindi",
+      "admin_addresses_domain": "E-poçt ünvanlarının domeni təyin edildi",
+      "api_connection_signed_in": "Qoşulmuş API-yə daxil olundu",
+      "api_connection_corrected": "Qoşulmuş API-nin açarının göndərilmə qaydası düzəldildi",
+      "admin_platform_connect": "Hostinq platforması qoşuldu",
+      "admin_platform_disconnect": "Hostinq platforması ayrıldı",
+      "admin_platform_update": "Hostinq platforması vasitəsilə yeniləməyə başlanıldı",
+      "admin_platform_services": "Hostinq platforması vasitəsilə istəyə bağlı xidmətlər dəyişdirildi",
+      "admin_platform_change_refused": "Hostinq platforması dəyişikliyi rədd etdi",
+      "workspace_rename": "İş sahəsinin adı dəyişdirildi",
+      "workspace_icon": "İş sahəsinin ikonu dəyişdirildi",
       "vault_rotate": "Seyfi qoruyan açarı dəyişdirdi",
       "admin_server_job": "Serverdə bir əməliyyat başlatdı",
       "admin_server_backups": "Serverin ehtiyat nüsxələrini dəyişdi",
@@ -13916,6 +13969,7 @@
     "range": "{min} və {max} arasında.",
     "suits": "Bu server üçün tövsiyə olunur: {value}.",
     "overSuits": "Bu server yavaşlaya bilər: yaddaşı və prosessorları üçün {value} tövsiyə olunur.",
+    "tryFirst": "Əvvəlcə yuxarıda sınayın.",
     "default": "Defolt: {value}.",
     "errors": {
       "required": "Bunu doldurun.",
@@ -13938,6 +13992,10 @@
     "signOn": {
       "title": "Tək daxil olma",
       "intro": "İnsanlar Bragnan-a öz şəxsiyyət provayderlərində (Keycloak, Authentik, Microsoft Entra, Google Workspace və ya hər hansı OpenID Connect və ya SAML provayderi) artıq mövcud olan hesabla və ya LDAP kataloqunun şifrəsi ilə daxil olurlar. Onların şifrəsi orada qalır."
+    },
+    "signInProtection": {
+      "title": "Giriş təhlükəsizliyi",
+      "intro": "Giriş səhifəsində kiminsə və ya proqramın şifrələri təxmin etməsinin qarşısını nə alır."
     },
     "chatApps": {
       "title": "Söhbət tətbiqləri və telefonlar",
@@ -14087,6 +14145,40 @@
         "link_by_emailHint": "İlk dəfə, kataloqda ünvanı buradakı hesabın ünvanı ilə eyni olan biri həmin hesaba daxil olur. Bunu yalnız insanlar kataloqda öz ünvanlarını dəyişə bilmədikdə aktiv edin: əks halda hər kəs hesabı ələ keçirə bilər. Söndürüldükdə, insanlar öz hesablarını Mənim Bragnan, Təhlükəsizlik bölməsində özləri əlaqələndirirlər.",
         "create_accounts": "Yeni insanlar üçün hesablar yaradın",
         "create_accountsHint": "Axtarışın tapdığı hər kəs ilk girişində burada hesab alır. Bunu bir qrupla məhdudlaşdırmaq üçün, birinin necə tapılması bölməsində qeyd edin."
+      },
+      "sign_in_tries": {
+        "name": "Səhv şifrələr",
+        "about": "Çox sayda cəhddən sonra cəhd edən şəxs gözləməli olur və hər dəfə iki dəfə uzun, bir saata qədər. Bu, hər ünvan və hər hesab üçün sayılır. Əvvəllər daxil olmuş brauzer ayrıca sayılır: heç kəs e-poçtunuzu yazmaqla sizi kilidləyə bilməz.",
+        "tries": "Cəhdlər",
+        "triesHint": "Gözləmədən əvvəl neçə səhv şifrə qəbul edilir.",
+        "minutes": "İlk gözləmə, dəqiqə ilə",
+        "minutesHint": "Həm də səhv şifrənin nə qədər müddət sayıldığı."
+      },
+      "robot_check": {
+        "name": "Robotlara qarşı yoxlama",
+        "about": "Şifrəyə baxılmazdan əvvəl giriş səhifəsi onun proqram tərəfindən doldurulmadığını yoxlayır.",
+        "service": "Yoxlama",
+        "service_off": "Yoxdur",
+        "service_offHint": "Girişi yalnız səhv şifrələrin sayı qoruyur.",
+        "service_own": "Bragnanın öz yoxlaması",
+        "service_ownHint": "Tövsiyə olunur. Brauzer özü kiçik bir hesablama aparır: klikləmək lazım deyil, hesab tələb olunmur və kənarda heç kəs bundan xəbər tutmur.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Pulsuz. Əksər insanlar yalnız özü işarələnən bir qutu görür.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "İşarələnəcək qutu, bəzən seçiləcək şəkillər.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "2-ci versiya, işarələnəcək qutu ilə. Google kimin haradan daxil olduğunu görür.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Həm də hesablama, Almaniyada bir şirkət tərəfindən hazırlanır. Sınaqdan sonra ödənişlidir.",
+        "when": "Nə vaxt",
+        "when_after_failures": "Səhv şifrələrdən sonra",
+        "when_after_failuresHint": "Tövsiyə olunur. Düzgün şifrə yazan insanlar onu heç vaxt görmür.",
+        "when_always": "Hər girişdə",
+        "when_alwaysHint": "Hər kəs hər dəfə ondan keçir.",
+        "site_key": "Sayt açarı",
+        "site_keyHint": "Açıq olan. Bu xidmətin proqramı sonra şifrələrin yazıldığı giriş səhifəsində işləyir: etibar etdiyinizi seçin.",
+        "secret": "Gizli açar",
+        "secretHint": "Şifrələnmiş saxlanılır. Yalnız bu server ondan istifadə edir."
       },
       "telegram": {
         "name": "Telegram",
@@ -17341,6 +17433,7 @@
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
+    "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
     "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır."
   },
   "asGoal": {
@@ -17831,5 +17924,23 @@
     "file": {
       "gone": "Artıq orada deyil."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Hazırda saxlanılır",
+    "heldIntro": "Çox sayda yanlış şifrə yazan və növbəti cəhddən əvvəl gözləyənlər.",
+    "nobody": "Heç kim saxlanılmır.",
+    "kinds": {
+      "address": "Bu ünvan gözləyir.",
+      "account": "Bu hesab gözləyir, ona heç vaxt daxil olmamış brauzerlərdən.",
+      "known_device": "Bu hesab gözləyir, əvvəllər ona daxil olmuş brauzerdən."
+    },
+    "left": "{minutes, plural, one {# dəqiqə qalıb.} other {# dəqiqə qalıb.}}",
+    "letIn": "Burax",
+    "refused": "{count, plural, =0 {Son 24 saatda yanlış şifrə yoxdur.} one {Son 24 saatda # yanlış şifrə.} other {Son 24 saatda # yanlış şifrə, {addresses, plural, one {# ünvandan} other {# ünvandan}}.}}",
+    "sharedAddress": "Şəxsi şəbəkənin ünvanı saxlanılır. Ziyarətçilər proksi vasitəsilə gəlirsə, Bragnan onların hamısını bir kimi görə bilər: Şəbəkə və etimad, Proksilər bölməsində ona həmin proksiyə inanmasını deyin.",
+    "secondStep": "{count, plural, =0 {Hələ heç kimin ikinci addımı yoxdur} one {# hesabın ikinci addımı var} other {# hesabın ikinci addımı var}}, {people} nəfərdən: autentifikasiya tətbiqi və ya keçid açarı. Oğurlanmış şifrədən ən yaxşı qoruyan budur.",
+    "openMembers": "Üzvləri aç",
+    "troubleKey": "{service} artıq gizli açarı bilmir. Bu arada Bragnanın öz yoxlaması onu əvəz edir: yuxarıda yeni açar verin.",
+    "troubleSilent": "{service} cavab vermir. Qayıdana qədər Bragnanın öz yoxlaması onu əvəz edir."
   }
 }

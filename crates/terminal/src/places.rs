@@ -177,6 +177,12 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/admin/autonomy", Api("GET /admin/autonomy")),
     ("/admin/instance", Command("admin settings")),
     ("/admin/instance", Api("GET /admin/sandbox/machines")),
+    (
+        "/admin/sign-in-protection",
+        Command("admin settings sign_in_tries"),
+    ),
+    ("/admin/sign-in-protection", Command("admin settings robot_check")),
+    ("/admin/sign-in-protection", Api("GET /admin/sign-in-protection")),
     ("/admin/sign-on", Command("admin settings oidc")),
     ("/admin/sign-on", Command("admin settings saml")),
     ("/admin/sign-on", Command("admin settings ldap")),

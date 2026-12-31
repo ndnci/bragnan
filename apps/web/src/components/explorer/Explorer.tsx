@@ -528,10 +528,10 @@ export function Explorer(p: ExplorerProps) {
                   size="xs"
                   value={search}
                   onChange={(e) => setSearch(e.currentTarget.value)}
+                  data-mantine-stop-propagation={search ? "true" : undefined}
                   onKeyDown={(e) => {
                     if (e.key !== "Escape" || !search) return;
                     e.stopPropagation();
-                    e.nativeEvent.stopImmediatePropagation();
                     setSearch("");
                   }}
                   placeholder={t("search")}
@@ -628,6 +628,10 @@ export function Explorer(p: ExplorerProps) {
                       aria-label={t("title")}
                       aria-activedescendant={chosen.at ? `${ids}${chosen.at}` : undefined}
                       tabIndex={0}
+                      // The window hears Escape before this list, and leaves it when the list has something to do with it.
+                      data-mantine-stop-propagation={
+                        picked.length > 0 || clipboard.taken ? "true" : undefined
+                      }
                       className={`group/list relative flex-1 content-start p-1 outline-none ${isEmpty ? "" : GRID[look.view]}`}
                       onKeyDown={onKey}
                       onClick={(e) => e.target === e.currentTarget && !band.drawn() && setChosen(NOTHING)}

@@ -94,6 +94,7 @@ const LINES: &[(On, &str, Needs)] = &[
     ),
     (All, "/admin/platform", One(C::Server)),
     (All, "/admin/server", One(C::Server)),
+    (All, "/admin/sign-in-protection", One(C::Server)),
     (All, "/admin/install-count", One(C::Server)),
     (All, "/admin/work", One(C::Server)),
     (All, "/admin/storage", One(C::Server)),
