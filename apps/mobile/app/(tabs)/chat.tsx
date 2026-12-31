@@ -72,6 +72,7 @@ import { ServerScreen } from "@/ui/ServerScreen";
 import { PicturesNote, RunFailed } from "@/ui/ModelTrouble";
 import { SitesRefused } from "@/ui/SitesRefused";
 import { useAccepting } from "@/accepting";
+import { useHurrying } from "@/hurrying";
 import { Composer, type OtherWay } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { HabitProposalCard, useHabits } from "@/ui/HabitProposals";
@@ -101,6 +102,7 @@ import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { RunDone, RunHeld, RunNow } from "@/ui/run/RunNow";
 import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
+import { LateNote } from "@/ui/run/Marks";
 import { RunSteps } from "@/ui/run/RunSteps";
 import { Checked } from "@/ui/run/Checked";
 import { WorkLog } from "@/ui/run/WorkLog";
@@ -582,6 +584,7 @@ export default function Chat() {
   const accepting = useAccepting(
     last ? { id: last.runId, said: last.view.acceptAll, sent: last.acceptAll } : null,
   );
+  const hurrying = useHurrying(last ? { id: last.runId, view: last.view } : null);
   /** It waits for the person: what they write answers it, and what waits is not done (ADR-0241). */
   const awaited = busy && !!waitsFor;
 
@@ -608,6 +611,7 @@ export default function Chat() {
     thinking: options.thinking ?? undefined,
     urgent: options.urgent || undefined,
     check: options.check || undefined,
+    fast: options.fast || undefined,
     goal: options.goal || undefined,
     budget_micros: options.budgetMicros ?? undefined,
     time_limit_min: options.minutes ?? undefined,
@@ -1050,7 +1054,7 @@ export default function Chat() {
                 >
                   <Asked
                     id={turn.runId}
-                    busy={!isTerminal(turn.view.phase)}
+                    view={turn.view}
                     handedBy={turn.view.handedBy}
                     onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
                     edited={message.edits?.id === turn.runId}
@@ -1076,6 +1080,9 @@ export default function Chat() {
                       <WorkLog view={turn.view} done={isTerminal(turn.view.phase)} />
                       <Checked check={turn.view.check} done={isTerminal(turn.view.phase)} />
                     </>
+                  )}
+                  {turn === last && hurrying?.late && (
+                    <LateNote hurrying={hurrying} minutes={hurrying.late} />
                   )}
                   {small && turn === last && busy && !turn.view.text && (
                     <LivePreview view={turn.view} wished={preview} />
@@ -1248,6 +1255,7 @@ export default function Chat() {
             onTalk={talk}
             onOpen={(r) => void openCard(r)}
             accepting={accepting}
+            hurrying={hurrying}
           />
         </View>
       </AboveKeyboard>

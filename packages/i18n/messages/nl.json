@@ -3879,6 +3879,7 @@
     "thinking": "Denken",
     "research": "Diepgaand onderzoek",
     "check": "Controleren voordat je antwoordt",
+    "fast": "Snelle modus",
     "accept": "Alles accepteren",
     "limits": "Budget en tijd",
     "noLimits": "Geen eigen limieten: die van de instantie gelden.",
@@ -15560,6 +15561,12 @@
         "value_on": "Aan: beheerders van de server mogen er een openen",
         "value_off": "Uit: niemand kan er een openen"
       },
+      "feature_fast": {
+        "name": "Snelle modus",
+        "about": "Mensen kunnen voor een verzoek een snel antwoord kiezen, met minder zoekopdrachten en minder controle. Wanneer een verzoek lang duurt, biedt Bragnan aan om direct te antwoorden met wat het heeft gevonden.",
+        "value_on": "Aan: mensen kiezen het voor een verzoek",
+        "value_off": "Uit: het kan niet worden gekozen"
+      },
       "feature_accept_all": {
         "name": "Alles accepteren",
         "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
@@ -15982,7 +15989,7 @@
     },
     "quick": {
       "name": "Snel",
-      "chip": "Snel antwoord",
+      "chip": "Weinig nadenken",
       "about": "Het antwoordt met weinig of geen nadenken. Sneller en goedkoper; minder zeker bij een moeilijke vraag."
     },
     "deep": {
@@ -17495,7 +17502,8 @@
     },
     "slow": {
       "look": "Opent de lijst van waar de server aan werkt, met het gebruikte geheugen en de processors.",
-      "tell": "De beheerders krijgen te horen dat een van je verzoeken lang duurt, met je naam. Ze zien niet wat je gevraagd hebt."
+      "tell": "De beheerders krijgen te horen dat een van je verzoeken lang duurt, met je naam. Ze zien niet wat je gevraagd hebt.",
+      "fast": "Niets van wat tot nu toe is gevonden, gaat verloren. Bragnan beëindigt de lopende stap en schrijft dan zijn antwoord, minder volledig dan wanneer je het laat afmaken."
     },
     "siteWay": "Wat Bragnan op het web leest, kan dan via deze andere verbinding naar buiten gaan wanneer een site het weigert. Je kunt dit wijzigen in Mijn Bragnan, Uitgangen.",
     "goOn": "Vertelt Bragnan dat het klaar is, zodat het je verzoek weer oppakt.",
@@ -18583,5 +18591,22 @@
       "where": "Foto's en bestanden gaan naar de map waarin de terminal zich bevindt, en hun pad wordt op de opdrachtregel geschreven. Er wordt geen ander bestand vervangen."
     },
     "press": "Druk hier om een terminal te openen"
+  },
+  "fast": {
+    "title": "Snelle modus",
+    "hint": "Een antwoord binnen ongeveer {$fastMinutes} minuten: minder zoekopdrachten en minder controle.",
+    "now": "Bragnan antwoordt zo snel als het kan, met wat het tot nu toe heeft gevonden.",
+    "about": "Bragnan doet minder zoekopdrachten, controleert minder en antwoordt binnen ongeveer {$fastMinutes} minuten. Het zegt wat het niet heeft gecontroleerd.",
+    "remove": "De tijd nemen die het nodig heeft",
+    "offAbout": "Bragnan zoekt en controleert zoveel als het verzoek nodig heeft.",
+    "late": {
+      "said": "Bragnan werkt al {minutes, plural, one {# minuut} other {# minuten}} aan dit verzoek. In snelle modus antwoordt het nu met wat het heeft gevonden, en zegt het wat het niet heeft gecontroleerd.",
+      "do": "Antwoorden in snelle modus"
+    }
+  },
+  "marks": {
+    "label": "Waarmee dit verzoek werkt",
+    "byBragnan": "Diepgaand onderzoek, ingeschakeld door Bragnan",
+    "reason": "Bragnan heeft het om deze reden ingeschakeld: {reason}"
   }
 }

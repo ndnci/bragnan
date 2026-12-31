@@ -3879,6 +3879,7 @@
     "thinking": "Ragionamento",
     "research": "Ricerca approfondita",
     "check": "Verifica prima di rispondere",
+    "fast": "Modalità veloce",
     "accept": "Accetta tutto",
     "limits": "Budget e tempo",
     "noLimits": "Nessuno proprio: si applicano quelli dell'istanza.",
@@ -15560,6 +15561,12 @@
         "value_on": "Attivo: gli amministratori del server possono aprirne uno",
         "value_off": "Disattivo: nessuno può aprirne uno"
       },
+      "feature_fast": {
+        "name": "Modalità veloce",
+        "about": "Le persone possono scegliere una risposta veloce per una richiesta, con meno ricerche e meno verifiche. Quando una richiesta richiede molto tempo, Bragnan propone di rispondere subito con ciò che ha trovato.",
+        "value_on": "Attiva: le persone la scelgono per una richiesta",
+        "value_off": "Disattivata: non può essere scelta"
+      },
       "feature_accept_all": {
         "name": "Accetta tutto",
         "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
@@ -15982,7 +15989,7 @@
     },
     "quick": {
       "name": "Rapido",
-      "chip": "Risposta rapida",
+      "chip": "Poco ragionamento",
       "about": "Risponde con poco o nessun pensiero. Più veloce ed economico; meno sicuro su una domanda difficile."
     },
     "deep": {
@@ -17495,7 +17502,8 @@
     },
     "slow": {
       "look": "Apre l'elenco di ciò su cui sta lavorando il server, con la memoria e i processori in uso.",
-      "tell": "Gli amministratori vengono avvisati che una delle tue richieste sta impiegando molto tempo, con il tuo nome. Non vedono cosa hai chiesto."
+      "tell": "Gli amministratori vengono avvisati che una delle tue richieste sta impiegando molto tempo, con il tuo nome. Non vedono cosa hai chiesto.",
+      "fast": "Nulla di quanto trovato finora va perso. Bragnan conclude il passaggio in corso, poi scrive la sua risposta, meno completa rispetto a lasciarlo finire."
     },
     "siteWay": "Ciò che Bragnan legge sul web può poi uscire da quest'altra connessione quando un sito lo rifiuta. Puoi cambiarlo in Il mio Bragnan, Vie d'uscita.",
     "goOn": "Dice a Bragnan che è fatto, così che riprenda la tua richiesta.",
@@ -18583,5 +18591,22 @@
       "where": "Le foto e i file vanno nella cartella in cui si trova il terminale, e il loro percorso viene scritto sulla riga di comando. Nessun altro file viene sostituito."
     },
     "press": "Premi qui per aprire un terminale"
+  },
+  "fast": {
+    "title": "Modalità veloce",
+    "hint": "Una risposta entro circa {$fastMinutes} minuti: meno ricerche e meno verifiche.",
+    "now": "Bragnan risponde appena può, con ciò che ha trovato finora.",
+    "about": "Bragnan fa meno ricerche, verifica meno e risponde entro circa {$fastMinutes} minuti. Dice cosa non ha verificato.",
+    "remove": "Prenditi il tempo che serve",
+    "offAbout": "Bragnan cerca e verifica quanto serve alla richiesta.",
+    "late": {
+      "said": "Bragnan sta lavorando a questa richiesta da {minutes, plural, one {# minuto} other {# minuti}}. In modalità veloce, risponde ora con ciò che ha trovato e dice cosa non ha verificato.",
+      "do": "Rispondi in modalità veloce"
+    }
+  },
+  "marks": {
+    "label": "Con cosa lavora questa richiesta",
+    "byBragnan": "Ricerca approfondita, attivata da Bragnan",
+    "reason": "Bragnan l'ha attivata per questo motivo: {reason}"
   }
 }

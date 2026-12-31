@@ -95,6 +95,7 @@ export const OPTION_CARDS = {
     "feature_edit_messages",
     "feature_thoughts",
     "feature_self_check",
+    "feature_fast",
     "feature_accept_all",
     "feature_advice",
     "feature_compare_models",

@@ -3879,6 +3879,7 @@
     "thinking": "Thinking",
     "research": "Deep research",
     "check": "Check before answering",
+    "fast": "Fast mode",
     "accept": "Accept everything",
     "limits": "Budget and time",
     "noLimits": "None of their own: those of the instance apply.",
@@ -15560,6 +15561,12 @@
         "value_on": "On: administrators of the server may open one",
         "value_off": "Off: nobody can open one"
       },
+      "feature_fast": {
+        "name": "Fast mode",
+        "about": "People can choose a fast answer for a request, with fewer searches and less checked. When a request works for a long time, Bragnan offers to answer at once with what it has found.",
+        "value_on": "On: people choose it for a request",
+        "value_off": "Off: it cannot be chosen"
+      },
       "feature_accept_all": {
         "name": "Accept everything",
         "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
@@ -15982,7 +15989,7 @@
     },
     "quick": {
       "name": "Quick",
-      "chip": "Quick answer",
+      "chip": "Little thinking",
       "about": "It answers with little thinking, or none. Faster and cheaper; less sure on a hard question."
     },
     "deep": {
@@ -17495,7 +17502,8 @@
     },
     "slow": {
       "look": "Opens the list of what the server is working on, with the memory and processors in use.",
-      "tell": "The administrators are told that one of your requests is taking long, with your name. They do not see what you asked."
+      "tell": "The administrators are told that one of your requests is taking long, with your name. They do not see what you asked.",
+      "fast": "Nothing found so far is lost. Bragnan ends the step in progress, then writes its answer, less complete than if you let it finish."
     },
     "siteWay": "What Bragnan reads on the web may then go out by this other connection when a site refuses it. You can change it in My Bragnan, Ways out.",
     "goOn": "Tells Bragnan that it is done, so that it takes your request up again.",
@@ -18583,5 +18591,22 @@
       "where": "Photos and files go to the folder the terminal is in, and their path is written on the command line. No other file is replaced."
     },
     "press": "Press here to open a terminal"
+  },
+  "fast": {
+    "title": "Fast mode",
+    "hint": "An answer within about {$fastMinutes} minutes: fewer searches, and less checked.",
+    "now": "Bragnan answers as soon as it can, with what it has found so far.",
+    "about": "Bragnan makes fewer searches, checks less, and answers within about {$fastMinutes} minutes. It says what it did not check.",
+    "remove": "Take the time it needs",
+    "offAbout": "Bragnan searches and checks as much as the request needs.",
+    "late": {
+      "said": "Bragnan has been working on this for {minutes, plural, one {# minute} other {# minutes}}. In fast mode, it answers now with what it has found, and says what it did not check.",
+      "do": "Answer in fast mode"
+    }
+  },
+  "marks": {
+    "label": "What this request works with",
+    "byBragnan": "Deep research, turned on by Bragnan",
+    "reason": "Bragnan turned it on for this reason: {reason}"
   }
 }

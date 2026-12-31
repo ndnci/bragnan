@@ -279,6 +279,15 @@
       "tools": []
     },
     {
+      "id": "fast",
+      "name": "Fast mode",
+      "about": "A person can choose a fast answer, also for a request that takes long: fewer searches, and less checked",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "accept_all",
       "name": "Accept everything",
       "about": "In a conversation where the person turns it on, Bragnan stops asking before it acts, but for a few things such as paying",

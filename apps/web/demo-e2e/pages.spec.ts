@@ -227,7 +227,7 @@ test("a page holds the explorer of the files, and a shortcut to one of them @rec
   await list.getByRole("button", { name: /^Shortcut to a file/ }).click();
   const shortcut = page.getByRole("dialog", { name: "Shortcut to a file" });
   await shortcut.getByRole("combobox", { name: "File" }).click();
-  await page.getByRole("option", { name: "Lisbon, day by day.md" }).click();
+  await page.getByRole("option", { name: "Lisbon, day by day.md", exact: true }).click();
   await shortcut.getByRole("button", { name: "Add a widget" }).click();
   const card = page.getByTestId("page-tile").nth(1);
   await card.getByRole("button", { name: /^Lisbon, day by day\.md/ }).click();

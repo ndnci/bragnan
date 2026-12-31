@@ -5,7 +5,7 @@ import { IconPencil } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { formatMoney } from "@bragnan/client/money";
-import { asUsual, formatMinutes, type RequestOptions } from "@bragnan/client/requestLimits";
+import { asUsual, formatMinutes, withOption, type RequestOptions } from "@bragnan/client/requestLimits";
 import { offersThinking, THINKING, type Thinking } from "@bragnan/client/thinking";
 import { useCan, useOffered } from "@/lib/access";
 import { useModelChoice } from "@/lib/api";
@@ -24,15 +24,17 @@ export function UsualSettings() {
   const tk = useTranslations("thinking");
   const tv = useTranslations("selfCheck");
   const ta = useTranslations("acceptAll");
+  const tf = useTranslations("fast");
   const format = useFormatter();
   const currency = useCurrency();
   const choice = useModelChoice(null).data;
   const mayResearch = useCan("deep_research");
   const checks = useOffered("self_check");
   const mayAccept = useOffered("accept_all");
+  const mayHurry = useOffered("fast");
   const [usual, keep] = useUsual();
   const [editing, setEditing] = useState(false);
-  const set = (change: Partial<RequestOptions>) => keep(asUsual({ ...usual, ...change }));
+  const set = (change: Partial<RequestOptions>) => keep(asUsual(withOption(usual, change)));
   const thinks = offersThinking(choice) && choice?.thinking?.allowed !== false;
   const limits = [
     usual.budgetMicros !== null && currency && formatMoney(format, usual.budgetMicros, currency),
@@ -72,6 +74,14 @@ export function UsualSettings() {
             description={tv("hint")}
             checked={usual.check}
             onChange={(e) => set({ check: e.currentTarget.checked })}
+          />
+        )}
+        {mayHurry && (
+          <Switch
+            label={t("fast")}
+            description={tf("hint")}
+            checked={usual.fast}
+            onChange={(e) => set({ fast: e.currentTarget.checked })}
           />
         )}
         {mayAccept && (

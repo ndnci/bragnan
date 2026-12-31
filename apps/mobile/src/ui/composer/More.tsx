@@ -8,7 +8,7 @@ import { useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
-import { asUsual, NO_OPTIONS, sameUsual } from "@bragnan/client/requestLimits";
+import { asUsual, NO_OPTIONS, sameUsual, withOption } from "@bragnan/client/requestLimits";
 import { fold } from "@bragnan/client/table";
 import { offersThinking, THINKING, thinkingOff } from "@bragnan/client/thinking";
 import { Icon, type IconName } from "../icons";
@@ -27,6 +27,7 @@ import {
   useUsual,
   type Accepts,
   type Change,
+  type Hurries,
   type Message,
 } from "./message";
 import { Text } from "@/ui/Text";
@@ -39,6 +40,7 @@ export function More({
   message,
   onChange,
   accepts,
+  hurries,
   kept,
   onPhotos,
   onCamera,
@@ -51,6 +53,7 @@ export function More({
   message: Message;
   onChange: Change;
   accepts: Accepts;
+  hurries: Hurries;
   /** Whether everything would be accepted in the next conversations too, if what is chosen here is kept for them. */
   kept: boolean;
   onPhotos: () => void;
@@ -68,6 +71,7 @@ export function More({
   const tv = useTranslations("shared.selfCheck");
   const tg = useTranslations("shared.asGoal");
   const ta = useTranslations("shared.acceptAll");
+  const tfa = useTranslations("shared.fast");
   const mayResearch = useMay("deep_research");
   const checks = useFeature("self_check");
   const goals = useFeature("goals");
@@ -139,6 +143,16 @@ export function More({
               onPress={() => accepts.set(!accepts.on)}
             />
           )}
+          {hurries.offered && (
+            <Line
+              icon="fast"
+              label={tfa("title")}
+              hint={tfa(hurries.now ? "now" : "hint")}
+              toggle
+              on={hurries.on}
+              onPress={() => hurries.set(!hurries.on)}
+            />
+          )}
           <Line
             icon="research"
             label={ts("research")}
@@ -146,7 +160,7 @@ export function More({
             on={options.research}
             off={!mayResearch}
             onPress={() => {
-              onChange((m) => ({ ...m, options: { ...m.options, research: !m.options.research } }));
+              onChange((m) => ({ ...m, options: withOption(m.options, { research: !m.options.research }) }));
               close();
             }}
           />
@@ -158,7 +172,7 @@ export function More({
               on={options.goal}
               off={!mayGoOn}
               onPress={() => {
-                onChange((m) => ({ ...m, options: { ...m.options, goal: !m.options.goal } }));
+                onChange((m) => ({ ...m, options: withOption(m.options, { goal: !m.options.goal }) }));
                 close();
               }}
             />
@@ -170,7 +184,7 @@ export function More({
               hint={tv("hint")}
               on={options.check}
               onPress={() => {
-                onChange((m) => ({ ...m, options: { ...m.options, check: !m.options.check } }));
+                onChange((m) => ({ ...m, options: withOption(m.options, { check: !m.options.check }) }));
                 close();
               }}
             />
@@ -249,7 +263,7 @@ export function More({
                 on={options.thinking === how}
                 off={Boolean(off)}
                 onPress={() => {
-                  onChange((m) => ({ ...m, options: { ...m.options, thinking: how } }));
+                  onChange((m) => ({ ...m, options: withOption(m.options, { thinking: how }) }));
                   close();
                 }}
               />

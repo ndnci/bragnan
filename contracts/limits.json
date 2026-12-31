@@ -362,5 +362,6 @@
     "per": 60000,
     "file": "services/voice/src/engines.mjs",
     "find": "IDLE_MS = "
-  }
+  },
+  "fastMinutes": { "value": 3, "file": "crates/core/src/config.rs", "find": "FAST_MINUTES: u32 = " }
 }
