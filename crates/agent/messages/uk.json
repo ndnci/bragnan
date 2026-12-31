@@ -399,5 +399,22 @@
   "removed_the_address": "Видалено адресу {address}.",
   "the_view_of_a_table": "Подання «{name}» таблиці, яке зберігає її рядки",
   "the_draft_of_the_app": "Чернетка застосунку «{name}» разом із її файлами",
-  "which_bragnan_trained": "«{name}», яку навчав Bragnan; її файли залишаються"
+  "which_bragnan_trained": "«{name}», яку навчав Bragnan; її файли залишаються",
+  "move_to_the_trash_of": "Перемістити до кошика {address}:",
+  "archive_in": "Архівувати в {address}:",
+  "make_the_folder_in_and_move_to_it": "Створити папку «{folder}» в {address} і перемістити до неї:",
+  "move_to_the_folder_of": "Перемістити до папки «{folder}» в {address}:",
+  "mark_as_read_in": "Позначити як прочитане в {address}:",
+  "mark_as_unread_in": "Позначити як непрочитане в {address}:",
+  "an_email_without_a_subject_from": "Лист без теми, від {from}",
+  "from": "«{subject}», від {from}",
+  "you_can_put_them_back_until_your_email_service_e": "Їх можна повернути, доки ваша поштова служба не очистить кошик.",
+  "nothing_is_deleted": "Нічого не видалено.",
+  "moved_email_s_of_to_the_trash": "Переміщено {n} лист(ів) з {address} до кошика.",
+  "archived_email_s_of": "Заархівовано {n} лист(ів) з {address}.",
+  "moved_email_s_of_to": "Переміщено {n} лист(ів) з {address} до «{folder}».",
+  "marked_email_s_of_as_read": "Позначено {n} лист(ів) з {address} як прочитані.",
+  "marked_email_s_of_as_unread": "Позначено {n} лист(ів) з {address} як непрочитані.",
+  "sorted_emails_of": "Відсортовано листи з {address}.",
+  "no_email_was_moved": "Жодного листа не переміщено."
 }

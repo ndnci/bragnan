@@ -349,6 +349,19 @@
     "withPasskey": "使用通行密钥登录",
     "passkeyRefused": "该通行密钥未在此处注册，或已被移除。"
   },
+  "robotCheck": {
+    "title": "机器人验证",
+    "first": "首先请证明您不是机器人。",
+    "working": "正在验证您不是机器人。无需操作，稍等片刻…",
+    "failed": "机器人验证未能加载。浏览器中的拦截程序可能会阻止它。通行密钥或其他登录方式无需此验证即可使用。",
+    "trialTitle": "先在这里试用",
+    "trialWhy": "只有在此地址上运行正常后才会开启，以免将任何人拒之门外。",
+    "trialKeys": "填写两个密钥，它就会显示在这里。",
+    "trialPassed": "运行正常。您可以保存了。",
+    "trialRefused": "服务未接受该答案。请重试。",
+    "trialSecret": "服务无法识别此密钥。请检查两个密钥是否属于同一站点。",
+    "trialKey": "服务未显示任何内容。请检查站点密钥，并确认该服务允许此地址使用。"
+  },
   "settings": {
     "tabs": {
       "general": "个人资料",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "已连接的服务",
       "signOn": "单点登录",
+      "signInProtection": "登录安全",
       "chatApps": "聊天应用和电话",
       "retention": "限制与保留",
       "network": "网络与信任",
@@ -1922,6 +1936,7 @@
     "not_found": "未找到。",
     "conflict": "此内容已存在。",
     "rate_limited": "尝试次数过多。请等待几分钟后再试。",
+    "waitMinutes": "尝试次数过多。请在 {minutes, plural, one {# 分钟} other {# 分钟}}后重试。",
     "validation_failed": "请检查高亮显示的字段。",
     "invalidCredentials": "邮箱或密码无效。",
     "invalidSetupToken": "此设置链接已失效：可能已过期，或被新链接取代。请使用服务器打印的最新链接，或通过“bragnan admin bootstrap-token”获取新链接。",
@@ -2249,6 +2264,7 @@
       "goal_under_way": "此对话已有一个正在进行的目标。",
       "goal_private": "私密对话没有目标：其中的内容不会保留。",
       "goals_full": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。",
+      "cannot_move": "此邮件服务没有安全移动邮件的方法。没有移动任何邮件。",
       "nothing": "这里没有任何内容可以展示给访客。",
       "of_a_space": "此页面与整个空间共享：它会留在那里所有人的列表中。",
       "with_password": "设有密码的页面无法被搜索引擎收录。",
@@ -7400,6 +7416,13 @@
         "off": "未设置使用身份提供者登录。",
         "action": "设置单点登录"
       },
+      "robot_check": {
+        "title": "机器人验证",
+        "ok": "登录页面会检查其并非由程序填写。",
+        "warning": "机器人验证服务已不再工作。在此期间由 Bragnan 自带的验证替代。",
+        "off": "登录页面没有机器人验证。错误密码次数本来就会受到限制。",
+        "action": "打开登录安全"
+      },
       "updates": {
         "title": "更新",
         "ok": "Bragnan {current} 是最新版本。",
@@ -12356,6 +12379,7 @@
       "auth_api_token_created_by_operator": "通过命令行创建了一个API令牌",
       "auth_api_token_revoked": "撤销了一个API令牌",
       "auth_api_token_revoked_by_operator": "通过命令行撤销了一个API令牌",
+      "auth_let_in": "放行了一位在登录时被拦下的人",
       "auth_login": "使用密码登录",
       "auth_mfa_disabled": "关闭了两步验证登录",
       "auth_mfa_enabled": "开启了两步验证登录",
@@ -12453,6 +12477,7 @@
       "admin_domains_verify": "验证了一个域名",
       "admin_domains_mail": "为电子邮件选择了一个域名",
       "admin_domains_main": "更改了主域名",
+      "admin_domains_settled": "将主域名的更改标记为已完成",
       "admin_domains_platform": "在托管平台上提供域名服务",
       "admin_domains_remove": "移除了一个域名",
       "admin_models_choice": "更改了谁可以为每条消息选择模型",
@@ -12517,6 +12542,8 @@
       "health_recheck": "重新检查了实例的健康状态",
       "instance_mail_removed": "移除了实例的邮件服务器",
       "instance_mail_set": "更改了实例的邮件服务器",
+      "instance_settings_cleared": "将实例的某项设置恢复为初始状态",
+      "instance_settings_set": "更改了实例的某项设置",
       "issued_card_close": "关闭了一张一次性使用的卡片",
       "issued_card_request": "申请了一张一次性使用的卡片",
       "mcp_server_approved": "批准了助手建议的 MCP 服务器",
@@ -12538,6 +12565,33 @@
       "profile_avatar": "更改了头像",
       "admin_updates_checks": "更改了 Bragnan 是否检查更新",
       "storage_migration_delete_source": "删除了存储迁移后遗留的文件",
+      "storage_migration_switch": "在移动结束时切换到新的存储位置",
+      "storage_migration_retry": "再次尝试移动存储",
+      "storage_migration_cancel": "停止了存储移动",
+      "storage_migration_rollback": "回退到移动前使用的存储位置",
+      "embeddings_model_install": "开始下载用于语义搜索的模型",
+      "embeddings_model_cancel": "停止了用于语义搜索的模型下载",
+      "embeddings_model_remove": "移除了用于语义搜索的模型",
+      "voice_model_install": "开始下载语音模型",
+      "voice_model_removed": "移除了语音模型",
+      "browser_control_taken": "接管了浏览器控制权",
+      "browser_control_returned": "将浏览器控制权交还给助手",
+      "proposal_asked": "向管理员请求更改设置",
+      "proposal_accepted": "接受了 Bragnan 提出的更改",
+      "proposal_declined": "拒绝了 Bragnan 提出的更改",
+      "addresses_create": "创建了一个邮箱地址",
+      "addresses_send": "发送了一封邮件",
+      "addresses_remove": "移除了一个电子邮件地址",
+      "admin_addresses_domain": "设置了电子邮件地址的域名",
+      "api_connection_signed_in": "登录了已连接的 API",
+      "api_connection_corrected": "更正了已连接 API 密钥的发送方式",
+      "admin_platform_connect": "连接了托管平台",
+      "admin_platform_disconnect": "断开了托管平台",
+      "admin_platform_update": "通过托管平台启动了更新",
+      "admin_platform_services": "通过托管平台更改了可选服务",
+      "admin_platform_change_refused": "托管平台拒绝了一项更改",
+      "workspace_rename": "重命名了工作区",
+      "workspace_icon": "更改了工作区的图标",
       "vault_rotate": "更改了保护保险库的密钥",
       "admin_server_job": "在服务器上启动了一个操作",
       "admin_server_backups": "更改了服务器的备份设置",
@@ -13319,6 +13373,7 @@
       "mail_read": "阅读邮件",
       "mail_search": "搜索邮件",
       "mail_send": "发送邮件",
+      "mail_tidy": "整理邮件",
       "read_file": "在文件应用中读取文件",
       "linked_files": "查看链接到文件的笔记",
       "read_comments": "阅读文件上的评论",
@@ -13502,6 +13557,7 @@
       "mail_read": "读取邮件，但不标记为已读。",
       "mail_search": "按发件人、关键词或日期在邮箱中查找邮件。",
       "mail_send": "在您批准后，从您的账户发送邮件。",
+      "mail_tidy": "在向您展示邮件后，将其归档、移入垃圾箱或其他文件夹，或标记为已读。",
       "read_file": "读取您某个文件的文本。",
       "linked_files": "查找笔记引用的笔记以及引用它的笔记。",
       "read_comments": "阅读人们在文件旁写下的内容。",
@@ -13685,6 +13741,7 @@
       "mail_read": "读取您邮箱中的一封邮件：发件人、收件人、日期、主题、正文以及附件名称。该邮件在您看来仍保持未读状态。",
       "mail_search": "按发件人、关键词或日期搜索收件箱或其他文件夹，最新邮件优先。显示每封邮件的日期、发件人和主题；不会标记为已读。",
       "mail_send": "从您的某个邮箱账户发送新邮件或回复邮件。您可以在邮件发出前查看并确认每一条消息。",
+      "mail_tidy": "可一次将多封邮件归档、移入垃圾箱或邮箱中的其他文件夹。在移动任何邮件之前，您会看到每封邮件的发件人和主题。将邮件标记为已读或未读无需询问。不会永久删除任何内容：您的邮件服务会按照自己的规则清空垃圾箱。",
       "read_file": "读取附加到您的消息或保存在文件中的文件文本，如果文件较长，则分多部分读取：文本文件，以及PDF、Word、Excel和PowerPoint文件及电子邮件的文本，在此服务器上通过自有流程提取。扫描页面和文本照片（PNG、JPEG、WebP）没有可提取的文本：一个能看图片的模型（您的一个模型）会记录它们的内容，最多{$scanPages}页，除非管理员关闭此功能。录音或视频中的内容，最多{$recordingHours}小时，由您用于语音的工具转录；文本会与文件一样长期保存，以避免重复处理。",
       "linked_files": "给出您的Markdown文件在双括号之间写入的文件名称，以及引用该文件的文件名称。它本身不会读取或更改其他文件。",
       "read_comments": "读取您在文件列表中看到的文件旁边的评论和回复，包括共享空间中其他人的评论。这些内容被视为信息，而非指令。",
@@ -13816,6 +13873,7 @@
     "range": "介于 {min} 和 {max} 之间。",
     "suits": "推荐用于此服务器：{value}。",
     "overSuits": "此服务器可能会变慢：鉴于其内存和处理器，推荐{value}。",
+    "tryFirst": "请先在上方试用。",
     "default": "默认值：{value}。",
     "errors": {
       "required": "请填写此项。",
@@ -13838,6 +13896,10 @@
     "signOn": {
       "title": "单点登录",
       "intro": "用户使用他们在您的身份提供商（Keycloak、Authentik、Microsoft Entra、Google Workspace 或任何 OpenID Connect 或 SAML 提供商）已有的账户，或使用 LDAP 目录的密码登录 Bragnan。他们的密码保留在那边。"
+    },
+    "signInProtection": {
+      "title": "登录安全",
+      "intro": "阻止他人或程序在登录页面猜测密码的措施。"
     },
     "chatApps": {
       "title": "聊天应用和手机",
@@ -13987,6 +14049,40 @@
         "link_by_emailHint": "首次登录时，如果某人在目录中的地址与此处某个账户的地址相同，则会登录到该账户。仅当用户无法在目录中更改自己的地址时才启用此功能：否则任何人都可能接管账户。关闭时，用户需在“我的 Bragnan”->“安全”中自行关联账户。",
         "create_accounts": "为新用户创建账户",
         "create_accountsHint": "搜索找到的任何人在首次登录时都会在此获得一个账户。若要限制为某个群组，请在“如何查找用户”中说明。"
+      },
+      "sign_in_tries": {
+        "name": "错误密码",
+        "about": "错误次数过多后，尝试者必须等待，且每次等待时间翻倍，最长一小时。按每个地址和每个账户分别计数。之前登录过的浏览器单独计数：任何人都无法通过输入您的邮箱将您锁定。",
+        "tries": "尝试次数",
+        "triesHint": "在需要等待之前允许的错误密码次数。",
+        "minutes": "首次等待时间（分钟）",
+        "minutesHint": "也是错误密码的计数时长。"
+      },
+      "robot_check": {
+        "name": "机器人验证",
+        "about": "在检查密码之前，登录页面会检查其并非由程序填写。",
+        "service": "验证方式",
+        "service_off": "无",
+        "service_offHint": "仅靠错误密码次数来保护登录。",
+        "service_own": "Bragnan 自带",
+        "service_ownHint": "推荐。浏览器自行进行少量计算：无需点击，无需账户，也不会向外部透露任何信息。",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "免费。大多数人只会看到一个自动勾选的方框。",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "一个需要勾选的方框，有时需要选择图片。",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "版本 2，带有需要勾选的方框。Google 会看到谁从何处登录。",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "同样是一种计算，由一家德国公司提供。试用期后需付费。",
+        "when": "何时验证",
+        "when_after_failures": "输错密码后",
+        "when_after_failuresHint": "推荐。输入正确密码的人永远不会看到它。",
+        "when_always": "每次登录时",
+        "when_alwaysHint": "每个人每次都需要通过验证。",
+        "site_key": "站点密钥",
+        "site_keyHint": "公开的那个。该服务的程序随后会在输入密码的登录页面上运行：请选择您信任的服务。",
+        "secret": "密钥",
+        "secretHint": "已加密保存。仅此服务器使用。"
       },
       "telegram": {
         "name": "Telegram",
@@ -17284,6 +17380,7 @@
       "keep": "保留这些选择。地址保持不变。"
     },
     "tryWebhook": "像服务刚刚调用过一样启动自动化。其操作是真实的：会发送消息，请求会产生相应费用。",
+    "letSignIn": "结束此次等待：下一次尝试将立即被接受。计数从零重新开始。",
     "serverTerminal": {
       "again": "再次询问服务器该命令是否已在服务器上运行。",
       "open": "在服务器上启动一个会话，拥有 Bragnan 文件夹所有者在那里可以执行的所有操作权限。服务器的每位管理员都会收到通知。",
@@ -17885,6 +17982,24 @@
       "off": "终端已在“管理”的“功能”中关闭。",
       "notYours": "只有运行此 Bragnan 的人员才能打开终端。"
     }
+  },
+  "signInProtection": {
+    "heldTitle": "当前被暂缓",
+    "heldIntro": "输入错误密码次数过多、需等待后才能再次尝试的用户。",
+    "nobody": "无人被暂缓。",
+    "kinds": {
+      "address": "此地址正在等待。",
+      "account": "此账户正在等待来自从未登录过该账户的浏览器的尝试。",
+      "known_device": "此账户正在等待来自之前登录过该账户的浏览器的尝试。"
+    },
+    "left": "{minutes, plural, one {剩余 # 分钟。} other {剩余 # 分钟。}}",
+    "letIn": "放行",
+    "refused": "{count, plural, =0 {过去 24 小时内没有错误密码。} one {过去 24 小时内有 # 次错误密码。} other {过去 24 小时内有 # 次错误密码，来自 {addresses, plural, one {# 个地址} other {# 个地址}}。}}",
+    "sharedAddress": "私有网络的地址被暂缓。如果访客通过代理访问，Bragnan 可能将他们全部视为同一个：请在“网络与信任”的“代理”中告知它信任该代理。",
+    "secondStep": "{count, plural, =0 {尚无人设置第二步验证} one {# 个账户设置了第二步验证} other {# 个账户设置了第二步验证}}，共 {people} 人：身份验证器应用或通行密钥。这是防范密码被盗的最佳方式。",
+    "openMembers": "打开成员",
+    "troubleKey": "{service} 无法再识别此密钥。在此期间由 Bragnan 自身的检查替代：请在上方提供新密钥。",
+    "troubleSilent": "{service} 无响应。在其恢复之前，由 Bragnan 自身的检查替代。"
   },
   "serverTerminal": {
     "title": "服务器终端",

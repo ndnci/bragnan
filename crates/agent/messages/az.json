@@ -399,5 +399,22 @@
   "removed_the_address": "{address} ünvanı silindi.",
   "the_view_of_a_table": "Cədvəlin “{name}” görünüşü, sətirlərini saxlayır",
   "the_draft_of_the_app": "“{name}” tətbiqinin qaralaması, faylları ilə",
-  "which_bragnan_trained": "“{name}”, Bragnan tərəfindən öyrədilib; faylları qalır"
+  "which_bragnan_trained": "“{name}”, Bragnan tərəfindən öyrədilib; faylları qalır",
+  "move_to_the_trash_of": "{address} ünvanının zibil qutusuna köçürüldü:",
+  "archive_in": "{address} ünvanında arxivləşdirildi:",
+  "make_the_folder_in_and_move_to_it": "{address} ünvanında “{folder}” qovluğu yaradıldı və ora köçürüldü:",
+  "move_to_the_folder_of": "{address} ünvanının “{folder}” qovluğuna köçürüldü:",
+  "mark_as_read_in": "{address} ünvanında oxunmuş kimi işarələndi:",
+  "mark_as_unread_in": "{address} ünvanında oxunmamış kimi işarələndi:",
+  "an_email_without_a_subject_from": "Mövzusuz e-poçt, göndərən: {from}",
+  "from": "“{subject}”, göndərən: {from}",
+  "you_can_put_them_back_until_your_email_service_e": "E-poçt xidmətiniz zibil qutusunu boşaldana qədər onları geri qaytara bilərsiniz.",
+  "nothing_is_deleted": "Heç nə silinmədi.",
+  "moved_email_s_of_to_the_trash": "{address} ünvanının {n} e-poçtu zibil qutusuna köçürüldü.",
+  "archived_email_s_of": "{address} ünvanının {n} e-poçtu arxivləşdirildi.",
+  "moved_email_s_of_to": "{address} ünvanının {n} e-poçtu “{folder}” qovluğuna köçürüldü.",
+  "marked_email_s_of_as_read": "{address} ünvanının {n} e-poçtu oxunmuş kimi işarələndi.",
+  "marked_email_s_of_as_unread": "{address} ünvanının {n} e-poçtu oxunmamış kimi işarələndi.",
+  "sorted_emails_of": "{address} ünvanının e-poçtları sıralandı.",
+  "no_email_was_moved": "Heç bir e-poçt köçürülmədi."
 }

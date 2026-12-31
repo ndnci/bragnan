@@ -1444,6 +1444,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/sign-in-protection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSignInProtection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sign-in-protection/held/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Lets somebody who waits try again at once. */
+        delete: operations["letSignIn"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sign-in-protection/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tries a check before it is on, with what is typed in its form and an answer it gave in this browser. Nothing is saved.
+         *     `check: refused` when the service refuses the answer, `secret: refused` when it does not know the secret key,
+         *     `setting: unreachable` when it does not answer.
+         */
+        post: operations["tryRobotCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/storage": {
         parameters: {
             query?: never;
@@ -2819,6 +2873,22 @@ export interface paths {
          *     token works once; using one twice signs the device out.
          */
         post: operations["refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/robot-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["signInRobotCheck"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -17891,6 +17961,22 @@ export interface components {
             /** Format: int32 */
             minutes: number;
         };
+        /** @description Somebody who waits before the next try. */
+        HeldBack: {
+            id: string;
+            kind: components["schemas"]["HeldBackKind"];
+            /** @description The address, or the email. */
+            name: string;
+            /**
+             * @description An address of a private network: that of a proxy which does not say who is behind it, most of the time. Then
+             *     everybody shares it.
+             */
+            private: boolean;
+            /** Format: int64 */
+            seconds: number;
+        };
+        /** @enum {string} */
+        HeldBackKind: "address" | "account" | "known_device";
         /**
          * @description Where a helper stands, as people group them.
          * @enum {string}
@@ -19066,6 +19152,8 @@ export interface components {
             status?: components["schemas"]["LocalStatus"] | null;
         };
         LoginRequest: {
+            /** @description The answer to the check against robots (`/auth/robot-check`), when one is asked for. */
+            check?: string | null;
             /** @description `web` (cookie session) or `mobile`/`extension`/`cli` (bearer token returned in the body). */
             client?: string | null;
             email: string;
@@ -21783,6 +21871,11 @@ export interface components {
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
             code: string;
             fields?: components["schemas"]["ProblemField"][];
+            /**
+             * Format: int64
+             * @description Seconds before the next try is accepted, when that is known (also in `Retry-After`).
+             */
+            retry_after?: number | null;
             /** Format: int32 */
             status: number;
             title: string;
@@ -22791,6 +22884,15 @@ export interface components {
             task: components["schemas"]["RobotTask"];
             /** @description It also learns in worlds that are a little different. */
             varied: boolean;
+        };
+        /**
+         * @description Why the service of the check could not say anything.
+         * @enum {string}
+         */
+        RobotCheckTrouble: "silent" | "key";
+        RobotCheckTry: components["schemas"]["InstanceSettingInput"] & {
+            /** @description What the check gave the page. */
+            answer: string;
         };
         /**
          * @description Whether it does as well in worlds that are a little different.
@@ -23995,6 +24097,50 @@ export interface components {
             retired: boolean;
             /** @description They changed it, and Bragnan now has a newer one. */
             update: boolean;
+        };
+        SignInProtection: {
+            /** @description The check that is set, and what is wrong with its service now. */
+            check?: string | null;
+            held: components["schemas"]["HeldBack"][];
+            /** Format: int64 */
+            minutes: number;
+            /**
+             * Format: int64
+             * @description Accounts in use, and those with a second step: an authenticator or a passkey.
+             */
+            people: number;
+            /**
+             * Format: int64
+             * @description Sign-ins refused because of a wrong password during the last 24 hours, and from how many addresses.
+             */
+            refused: number;
+            /** Format: int64 */
+            refused_from: number;
+            /** Format: int32 */
+            tries: number;
+            trouble?: components["schemas"]["RobotCheckTrouble"] | null;
+            /** Format: int64 */
+            with_second_step: number;
+        };
+        /** @description What the sign-in page shows before somebody signs in. */
+        SignInRobotCheck: {
+            /**
+             * @description Whether this address has to pass it now. An account may need it although the address does not: signing in
+             *     answers `check: required` then.
+             */
+            needed: boolean;
+            /**
+             * @description With `own`: what to work on. Send it back followed by `.` and a number such that the SHA-256 of the whole
+             *     begins with as many zero bits as its second part says.
+             */
+            puzzle?: string | null;
+            /**
+             * @description `own`, `turnstile`, `hcaptcha`, `recaptcha` or `friendly_captcha`; absent when nothing is asked. `own` also
+             *     replaces a service that does not answer.
+             */
+            service?: string | null;
+            /** @description The public key of the service. */
+            site_key?: string | null;
         };
         SignInStart: {
             /** @description Where to send the browser. */
@@ -30563,6 +30709,113 @@ export interface operations {
             };
         };
     };
+    getSignInProtection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInProtection"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    letSignIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tryRobotCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RobotCheckTry"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listStorageBackends: {
         parameters: {
             query?: never;
@@ -33932,6 +34185,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    signInRobotCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInRobotCheck"];
                 };
             };
         };

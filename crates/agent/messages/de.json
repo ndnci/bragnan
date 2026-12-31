@@ -399,5 +399,22 @@
   "removed_the_address": "Die Adresse {address} entfernt.",
   "the_view_of_a_table": "Die Ansicht „{name}“ einer Tabelle, die ihre Zeilen behält",
   "the_draft_of_the_app": "Der Entwurf der App „{name}“, mit seinen Dateien",
-  "which_bragnan_trained": "„{name}“, das Bragnan trainiert hat; seine Dateien bleiben"
+  "which_bragnan_trained": "„{name}“, das Bragnan trainiert hat; seine Dateien bleiben",
+  "move_to_the_trash_of": "In den Papierkorb von {address} verschieben:",
+  "archive_in": "In {address} archivieren:",
+  "make_the_folder_in_and_move_to_it": "Den Ordner „{folder}“ in {address} erstellen und dorthin verschieben:",
+  "move_to_the_folder_of": "In den Ordner „{folder}“ von {address} verschieben:",
+  "mark_as_read_in": "In {address} als gelesen markieren:",
+  "mark_as_unread_in": "In {address} als ungelesen markieren:",
+  "an_email_without_a_subject_from": "Eine E-Mail ohne Betreff von {from}",
+  "from": "„{subject}“, von {from}",
+  "you_can_put_them_back_until_your_email_service_e": "Du kannst sie wiederherstellen, bis dein E-Mail-Dienst seinen Papierkorb leert.",
+  "nothing_is_deleted": "Nichts gelöscht.",
+  "moved_email_s_of_to_the_trash": "{n} E-Mail(s) von {address} in den Papierkorb verschoben.",
+  "archived_email_s_of": "{n} E-Mail(s) von {address} archiviert.",
+  "moved_email_s_of_to": "{n} E-Mail(s) von {address} nach „{folder}“ verschoben.",
+  "marked_email_s_of_as_read": "{n} E-Mail(s) von {address} als gelesen markiert.",
+  "marked_email_s_of_as_unread": "{n} E-Mail(s) von {address} als ungelesen markiert.",
+  "sorted_emails_of": "E-Mails von {address} sortiert.",
+  "no_email_was_moved": "Keine E-Mail verschoben."
 }

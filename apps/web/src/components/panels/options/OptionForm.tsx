@@ -2,7 +2,7 @@
 
 import { Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
-import { useMediaQuery } from "@mantine/hooks";
+import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconWorldOff } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
@@ -31,12 +31,14 @@ import {
   valuesOf,
 } from "@/lib/instanceOptions";
 import { OPTION_EDITORS } from "@/lib/optionEditors";
+import { isOutside } from "@/lib/robotCheck";
 import { PHONE } from "@/lib/screen";
 import { GuideLink, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { QrCode } from "../../QrCode";
 import { Select } from "../../Select";
 import { useNotify } from "../ui";
+import { needsTrial, RobotCheckTrial } from "./RobotCheckTrial";
 
 /** What a refusal says under each field; `setting` is about the whole form. */
 function useOptionErrors(error: unknown): Record<string, string> {
@@ -126,6 +128,12 @@ function Fields({
   const errors = useOptionErrors(save.error);
   const [draft, setDraft] = useState(() => draftOf(setting, proposed));
   const [removed, setRemoved] = useState<ReadonlySet<string>>(new Set());
+  // The check against robots works here once with these keys before it is on for everyone.
+  const trial = needsTrial(setting, draft);
+  const [typed] = useDebouncedValue(draft, 600);
+  const keys = JSON.stringify([typed.service, typed.site_key, typed.secret]);
+  const [passed, setPassed] = useState<string | null>(null);
+  const untried = trial && (typed !== draft || passed !== keys);
   const set = (name: string, value: string) => setDraft((d) => ({ ...d, [name]: value }));
 
   if (check.signInAgain) return <SignInAgain onClose={onClose} />;
@@ -164,11 +172,25 @@ function Fields({
               onRemove={() => setRemoved((r) => new Set(r).add(f.name))}
             />
           ))}
+        {trial && isOutside(typed.service) && (
+          <RobotCheckTrial
+            key={keys}
+            service={typed.service}
+            siteKey={typed.site_key?.trim() ?? ""}
+            values={valuesOf(setting, typed, removed)}
+            ready={!isMissing(setting, typed)}
+            onPassed={() => setPassed(keys)}
+          />
+        )}
         {check.field(errors.password)}
       </div>
       {errors.setting && <Alert color="red">{errors.setting}</Alert>}
       <FormActions onCancel={onClose}>
-        <SubmitButton disabled={isMissing(setting, draft) || check.missing} loading={save.isPending}>
+        <SubmitButton
+          disabled={isMissing(setting, draft) || check.missing || untried}
+          reason={untried && !isMissing(setting, draft) ? t("tryFirst") : undefined}
+          loading={save.isPending}
+        >
           {t("save")}
         </SubmitButton>
       </FormActions>

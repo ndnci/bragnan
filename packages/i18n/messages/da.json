@@ -349,6 +349,19 @@
     "withPasskey": "Log ind med en adgangsnøgle",
     "passkeyRefused": "Den adgangsnøgle er ikke registreret her, eller den er blevet fjernet."
   },
+  "robotCheck": {
+    "title": "Kontrol mod robotter",
+    "first": "Vis først, at du ikke er en robot.",
+    "working": "Kontrollerer, at du ikke er en robot. Intet at gøre, det tager et øjeblik…",
+    "failed": "Kontrollen mod robotter blev ikke indlæst. En blokering i din browser kan stoppe den. En adgangsnøgle eller en anden måde at logge ind på virker uden den.",
+    "trialTitle": "Prøv det her først",
+    "trialWhy": "Det slås kun til, når det virker på denne adresse, så ingen holdes ude.",
+    "trialKeys": "Udfyld begge nøgler, så vises det her.",
+    "trialPassed": "Det virker. Du kan gemme.",
+    "trialRefused": "Tjenesten accepterede ikke svaret. Prøv igen.",
+    "trialSecret": "Tjenesten kender ikke denne hemmelige nøgle. Kontroller, at begge nøgler er fra samme websted.",
+    "trialKey": "Tjenesten viste intet. Kontroller webstedsnøglen, og at denne adresse er tilladt for den hos tjenesten."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "Tilsluttede tjenester",
       "signOn": "Single sign-on",
+      "signInProtection": "Loginsikkerhed",
       "chatApps": "Chat-apps og telefoner",
       "retention": "Grænser og opbevaring",
       "network": "Netværk og tillid",
@@ -1922,6 +1936,7 @@
     "not_found": "Ikke fundet.",
     "conflict": "Dette findes allerede.",
     "rate_limited": "For mange forsøg. Vent et par minutter og prøv igen.",
+    "waitMinutes": "For mange forsøg. Prøv igen om {minutes, plural, one {# minut} other {# minutter}}.",
     "validation_failed": "Kontroller venligst de markerede felter.",
     "invalidCredentials": "Ugyldig e-mail eller adgangskode.",
     "invalidSetupToken": "Dette opsætningslink virker ikke længere: det er udløbet, eller et nyere har erstattet det. Brug det seneste link, serveren udskrev, eller få et nyt med “bragnan admin bootstrap-token”.",
@@ -2249,6 +2264,7 @@
       "goal_under_way": "Denne samtale har allerede et mål i gang.",
       "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
       "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et.",
+      "cannot_move": "Denne e-mailtjeneste har ingen sikker måde at flytte en e-mail på. Intet blev flyttet.",
       "nothing": "Intet her kan vises til besøgende.",
       "of_a_space": "Denne side deles med et helt rum: den bliver på listen hos alle derinde.",
       "with_password": "En side med en adgangskode kan ikke listes af søgemaskiner.",
@@ -7400,6 +7416,13 @@
         "off": "Login med en identitetsudbyder er ikke opsat.",
         "action": "Opsæt single sign-on"
       },
+      "robot_check": {
+        "title": "Kontrol mod robotter",
+        "ok": "Login-siden kontrollerer, at den ikke udfyldes af et program.",
+        "warning": "Tjenesten for kontrollen mod robotter virker ikke længere. Bragnans egen kontrol erstatter den i mellemtiden.",
+        "off": "Login-siden har ingen kontrol mod robotter. Forkerte adgangskoder begrænses alligevel.",
+        "action": "Åbn Loginsikkerhed"
+      },
       "updates": {
         "title": "Opdateringer",
         "ok": "Bragnan {current} er den nyeste version.",
@@ -12356,6 +12379,7 @@
       "auth_api_token_created_by_operator": "Oprettede et API-token fra kommandolinjen",
       "auth_api_token_revoked": "Tilbagekaldte et API-token",
       "auth_api_token_revoked_by_operator": "Tilbagekaldte et API-token fra kommandolinjen",
+      "auth_let_in": "Lukkede nogen ind, som blev holdt tilbage ved login",
       "auth_login": "Logget ind med adgangskode",
       "auth_mfa_disabled": "Slået totrinslogin fra",
       "auth_mfa_enabled": "Slået totrinslogin til",
@@ -12453,6 +12477,7 @@
       "admin_domains_verify": "Bekræftede et domæne",
       "admin_domains_mail": "Valgte et domæne til e-mail",
       "admin_domains_main": "Ændrede hoveddomænet",
+      "admin_domains_settled": "Markerede skiftet af hoveddomæne som afsluttet",
       "admin_domains_platform": "Betjente et domæne på hostingplatformen",
       "admin_domains_remove": "Fjernede et domæne",
       "admin_models_choice": "Ændrede, hvem der må vælge en model pr. besked",
@@ -12517,6 +12542,8 @@
       "health_recheck": "Tjekkede instansens helbred igen",
       "instance_mail_removed": "Fjernede instansens mailserver",
       "instance_mail_set": "Ændrede instansens mailserver",
+      "instance_settings_cleared": "Nulstillede en indstilling for instansen til dens oprindelige værdi",
+      "instance_settings_set": "Ændrede en indstilling for instansen",
       "issued_card_close": "Lukkede et kort oprettet til ét køb",
       "issued_card_request": "Bad om et kort oprettet til ét køb",
       "mcp_server_approved": "Godkendte en MCP-server, som assistenten foreslog",
@@ -12538,6 +12565,33 @@
       "profile_avatar": "Ændrede deres billede",
       "admin_updates_checks": "Ændrede, om Bragnan leder efter opdateringer",
       "storage_migration_delete_source": "Slettede filerne efter en flytning af lageret",
+      "storage_migration_switch": "Skiftede til den nye lagerplacering ved afslutningen af en flytning",
+      "storage_migration_retry": "Forsøgte at flytte lageret igen",
+      "storage_migration_cancel": "Stoppede en flytning af lageret",
+      "storage_migration_rollback": "Gik tilbage til den lagerplacering, der blev brugt før en flytning",
+      "embeddings_model_install": "Startede download af en model til søgning efter betydning",
+      "embeddings_model_cancel": "Stoppede download af en model til søgning efter betydning",
+      "embeddings_model_remove": "Fjernede en model til søgning efter betydning",
+      "voice_model_install": "Startede download af en talemodel",
+      "voice_model_removed": "Fjernede en talemodel",
+      "browser_control_taken": "Overtog kontrollen over browseren",
+      "browser_control_returned": "Gav kontrollen over browseren tilbage til assistenten",
+      "proposal_asked": "Bad en administrator om en ændring af indstillinger",
+      "proposal_accepted": "Accepterede en ændring, som Bragnan foreslog",
+      "proposal_declined": "Afviste en ændring, som Bragnan foreslog",
+      "addresses_create": "Oprettede en e-mailadresse",
+      "addresses_send": "Sendte en e-mail",
+      "addresses_remove": "Fjernede en e-mailadresse",
+      "admin_addresses_domain": "Indstillede domænet for e-mailadresserne",
+      "api_connection_signed_in": "Loggede ind på et tilknyttet API",
+      "api_connection_corrected": "Rettede, hvordan nøglen til et tilknyttet API sendes",
+      "admin_platform_connect": "Tilsluttede hostingplatformen",
+      "admin_platform_disconnect": "Afbrød forbindelsen til hostingplatformen",
+      "admin_platform_update": "Startede en opdatering via hostingplatformen",
+      "admin_platform_services": "Ændrede de valgfrie tjenester via hostingplatformen",
+      "admin_platform_change_refused": "Hostingplatformen afviste en ændring",
+      "workspace_rename": "Omdøbte et arbejdsområde",
+      "workspace_icon": "Ændrede ikonet for et arbejdsområde",
       "vault_rotate": "Ændrede nøglen, der beskytter boksen",
       "admin_server_job": "Startede en handling på serveren",
       "admin_server_backups": "Ændrede serverens sikkerhedskopier",
@@ -13319,6 +13373,7 @@
       "mail_read": "Læs en e-mail",
       "mail_search": "Søg i e-mail",
       "mail_send": "Send en e-mail",
+      "mail_tidy": "Sortér e-mails",
       "read_file": "Læs en fil i Filer",
       "linked_files": "Se noterne linket til en fil",
       "read_comments": "Læs kommentarerne på en fil",
@@ -13502,6 +13557,7 @@
       "mail_read": "Læser en e-mail uden at markere den som læst.",
       "mail_search": "Finder e-mails i din postkasse efter afsender, ord eller dato.",
       "mail_send": "Sender en e-mail fra din konto, efter du har godkendt den.",
+      "mail_tidy": "Arkiverer e-mails, lægger dem i papirkurven eller en anden mappe eller markerer dem som læst, efter at have vist dig hvilke.",
       "read_file": "Læser teksten i en af dine filer.",
       "linked_files": "Finder de noter, en note navngiver, og dem, der navngiver den.",
       "read_comments": "Læser, hvad folk skrev ved siden af en fil.",
@@ -13685,6 +13741,7 @@
       "mail_read": "Læser en e-mail i din postkasse: afsender, modtagere, dato, emne, tekst og navnene på dens vedhæftninger. Den forbliver ulæst for dig.",
       "mail_search": "Søger i din indbakke eller en anden mappe i din postkasse, efter afsender, ord eller datoer, nyeste først. Giver dato, afsender og emne for hver e-mail; intet markeres som læst.",
       "mail_send": "Sender en ny e-mail eller et svar fra en af dine e-mail-konti. Du ser hver besked og godkender den, før den sendes.",
+      "mail_tidy": "Arkiverer e-mails, lægger dem i papirkurven eller i en anden mappe i din postkasse, flere på én gang. Før en e-mail flyttes, ser du afsenderen og emnet for hver enkelt. Markering af e-mails som læst eller ulæst sker uden at spørge. Intet slettes permanent: din e-mailtjeneste tømmer sin papirkurv efter sine egne regler.",
       "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele når den er lang: tekstfiler, og teksten fra PDF-, Word-, Excel- og PowerPoint-filer og e-mails, udtrukket på denne server i en separat proces. Scanninger og fotos af tekst (PNG, JPEG, WebP) har ingen tekst at udtrække: en model, der ser billeder, en af dine, skriver ned, hvad de siger, {$scanPages} sider højst, medmindre administratoren har slået det fra. Hvad der siges i en optagelse eller en video, {$recordingHours} timer højst, skrives ned af det, du bruger til din stemme; teksten gemmes lige så længe som filen, så intet gøres to gange.",
       "linked_files": "Giver navnene på de filer, som en af dine Markdown-filer skriver mellem dobbelte parenteser, og på de filer, der navngiver den. Den læser og ændrer ingen anden fil af sig selv.",
       "read_comments": "Læser kommentarerne og svarene ved siden af en fil, du kan se i dine Filer, inklusive dem fra andre personer i et delt rum. Det, de siger, betragtes som information, aldrig som en ordre.",
@@ -13816,6 +13873,7 @@
     "range": "Mellem {min} og {max}.",
     "suits": "Anbefalet til denne server: {value}.",
     "overSuits": "Denne server kan blive langsommere: for dens hukommelse og processorer anbefales {value}.",
+    "tryFirst": "Prøv det ovenfor først.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Udfyld dette.",
@@ -13838,6 +13896,10 @@
     "signOn": {
       "title": "Single sign-on",
       "intro": "Folk logger ind på Bragnan med den konto, de allerede har hos din identitetsudbyder (Keycloak, Authentik, Microsoft Entra, Google Workspace eller en hvilken som helst OpenID Connect- eller SAML-udbyder), eller med deres adgangskode fra en LDAP-mappe. Deres adgangskode bliver der."
+    },
+    "signInProtection": {
+      "title": "Loginsikkerhed",
+      "intro": "Hvad forhindrer nogen, eller et program, i at gætte adgangskoder på login-siden."
     },
     "chatApps": {
       "title": "Chat-apps og telefoner",
@@ -13987,6 +14049,40 @@
         "link_by_emailHint": "Første gang logger en person, hvis adresse i mappen er den samme som en konto her, ind på den konto. Slå det kun til, hvis folk ikke kan ændre deres egen adresse i mappen: ellers kunne enhver overtage en konto. Når det er slået fra, linker folk selv deres konto i Min Bragnan, Sikkerhed.",
         "create_accounts": "Opret konti til nye personer",
         "create_accountsHint": "Alle, som søgningen finder, får en konto her ved deres første login. For at begrænse det til en gruppe, angiv det i, hvordan nogen findes."
+      },
+      "sign_in_tries": {
+        "name": "Forkerte adgangskoder",
+        "about": "Efter for mange skal den, der prøver, vente, og dobbelt så længe hver gang, op til en time. Det tælles for hver adresse og for hver konto. En browser, der har logget ind før, tælles separat: ingen kan låse dig ude ved at skrive din e-mail.",
+        "tries": "Forsøg",
+        "triesHint": "Hvor mange forkerte adgangskoder der accepteres, før der skal ventes.",
+        "minutes": "Første ventetid, i minutter",
+        "minutesHint": "Også hvor længe en forkert adgangskode tæller."
+      },
+      "robot_check": {
+        "name": "Kontrol mod robotter",
+        "about": "Før en adgangskode ses på, kontrollerer login-siden, at den ikke udfyldes af et program.",
+        "service": "Kontrol",
+        "service_off": "Ingen",
+        "service_offHint": "Kun antallet af forkerte adgangskoder beskytter login.",
+        "service_own": "Bragnans egen",
+        "service_ownHint": "Anbefales. Browseren laver en lille beregning af sig selv: intet at klikke på, ingen konto, og ingen udenfor hører om det.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Gratis. De fleste ser kun en boks, der sætter flueben i sig selv.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "En boks at sætte flueben i, nogle gange billeder at vælge.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Version 2, med boksen at sætte flueben i. Google ser, hvem der logger ind fra hvor.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Også en beregning, lavet af en virksomhed i Tyskland. Betalt efter en prøveperiode.",
+        "when": "Hvornår",
+        "when_after_failures": "Efter forkerte adgangskoder",
+        "when_after_failuresHint": "Anbefales. Folk, der skriver den rigtige adgangskode, ser den aldrig.",
+        "when_always": "Ved hvert login",
+        "when_alwaysHint": "Alle gennemgår den hver gang.",
+        "site_key": "Webstedsnøgle",
+        "site_keyHint": "Den offentlige. Programmet fra denne tjeneste kører derefter på login-siden, hvor adgangskoder skrives: vælg en, du stoler på.",
+        "secret": "Hemmelig nøgle",
+        "secretHint": "Gemt krypteret. Kun denne server bruger den."
       },
       "telegram": {
         "name": "Telegram",
@@ -17284,6 +17380,7 @@
       "keep": "Bevarer disse valg. Adressen forbliver den samme."
     },
     "tryWebhook": "Starter automatiseringen, som om tjenesten lige havde kaldt. Det, den gør, er rigtigt: en besked sendes, en anmodning koster sin pris.",
+    "letSignIn": "Afslutter denne ventetid: næste forsøg accepteres med det samme. Tællingen starter igen fra nul.",
     "serverTerminal": {
       "again": "Spørger serveren igen, om kommandoen blev kørt der.",
       "open": "Starter en session på serveren med alt, hvad ejeren af Bragnan-mappen må gøre der. Alle serverens administratorer får besked.",
@@ -17885,6 +17982,24 @@
       "off": "Terminalen er slået fra i Administration, Funktioner.",
       "notYours": "Kun de, der driver denne Bragnan, kan åbne en terminal."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Tilbageholdt nu",
+    "heldIntro": "Dem, der har indtastet for mange forkerte adgangskoder og venter før næste forsøg.",
+    "nobody": "Ingen er tilbageholdt.",
+    "kinds": {
+      "address": "Denne adresse venter.",
+      "account": "Denne konto venter, fra browsere der aldrig har logget ind på den.",
+      "known_device": "Denne konto venter, fra en browser der har logget ind på den før."
+    },
+    "left": "{minutes, plural, one {# minut tilbage.} other {# minutter tilbage.}}",
+    "letIn": "Luk ind",
+    "refused": "{count, plural, =0 {Ingen forkerte adgangskoder i de sidste 24 timer.} one {# forkert adgangskode i de sidste 24 timer.} other {# forkerte adgangskoder i de sidste 24 timer, fra {addresses, plural, one {# adresse} other {# adresser}}.}}",
+    "sharedAddress": "En adresse på et privat netværk er tilbageholdt. Hvis besøgende kommer gennem en proxy, kan Bragnan se dem alle som én: bed den om at stole på den proxy, under Netværk og tillid, Proxyer.",
+    "secondStep": "{count, plural, =0 {Ingen har et andet trin endnu} one {# konto har et andet trin} other {# konti har et andet trin}}, af {people}: en autentificeringsapp eller en adgangsnøgle. Det er det, der beskytter bedst mod en stjålet adgangskode.",
+    "openMembers": "Åbn medlemmer",
+    "troubleKey": "{service} kender ikke længere den hemmelige nøgle. Bragnans egen kontrol erstatter den i mellemtiden: angiv en ny nøgle ovenfor.",
+    "troubleSilent": "{service} svarer ikke. Bragnans egen kontrol erstatter den, indtil den er tilbage."
   },
   "serverTerminal": {
     "title": "Serverens terminal",

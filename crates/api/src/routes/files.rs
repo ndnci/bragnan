@@ -638,7 +638,7 @@ pub async fn picture(
     })?)
 }
 
-async fn signer(state: &AppState) -> Result<&UrlSigner, Error> {
+pub(super) async fn signer(state: &AppState) -> Result<&UrlSigner, Error> {
     state
         .url_signer
         .get_or_try_init(|| UrlSigner::load(state.db.system(), &state.envelope))

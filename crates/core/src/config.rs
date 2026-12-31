@@ -467,6 +467,12 @@ pub struct Config {
     pub trusted_proxies: TrustedProxies,
     /// Requests per minute that one client address may make to the API; 0 turns the limit off.
     pub api_rate_limit: u32,
+    /// Wrong passwords accepted before a wait (`BRAGNAN_SIGN_IN_TRIES`).
+    pub sign_in_tries: u32,
+    /// How long they count, and the first wait (`BRAGNAN_SIGN_IN_WAIT_MINUTES`); each wait is twice as long as the one before.
+    pub sign_in_wait: std::time::Duration,
+    /// The check against robots of the sign-in (`BRAGNAN_ROBOT_CHECK`); `None`: nobody is asked.
+    pub robot_check: Option<RobotCheck>,
     /// Lifetime of web sessions.
     pub session_ttl: time::Duration,
     /// How long a paired device (mobile, extension, CLI) may stay unused before it must sign in
@@ -1406,6 +1412,62 @@ pub struct SamlConfig {
     pub create_accounts: bool,
 }
 
+/// Who tells people from robots at the sign-in (ADR-0278).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RobotService {
+    /// A calculation in the browser, which nobody outside hears of.
+    Own,
+    Turnstile,
+    Hcaptcha,
+    Recaptcha,
+    FriendlyCaptcha,
+}
+
+impl RobotService {
+    pub const ALL: [RobotService; 5] = [
+        RobotService::Own,
+        RobotService::Turnstile,
+        RobotService::Hcaptcha,
+        RobotService::Recaptcha,
+        RobotService::FriendlyCaptcha,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            RobotService::Own => "own",
+            RobotService::Turnstile => "turnstile",
+            RobotService::Hcaptcha => "hcaptcha",
+            RobotService::Recaptcha => "recaptcha",
+            RobotService::FriendlyCaptcha => "friendly_captcha",
+        }
+    }
+
+    /// Where the server asks what an answer is worth. Nothing is asked for one's own.
+    pub fn verify_url(self) -> &'static str {
+        match self {
+            RobotService::Own | RobotService::Turnstile => {
+                "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+            }
+            RobotService::Hcaptcha => "https://api.hcaptcha.com/siteverify",
+            RobotService::Recaptcha => "https://www.google.com/recaptcha/api/siteverify",
+            RobotService::FriendlyCaptcha => "https://global.frcapi.com/api/v2/captcha/siteverify",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct RobotCheck {
+    pub service: RobotService,
+    /// The public key of the page (`BRAGNAN_ROBOT_CHECK_SITE_KEY`).
+    pub site_key: String,
+    /// `BRAGNAN_ROBOT_CHECK_SECRET` or `_FILE`.
+    pub secret: Option<Secret<String>>,
+    /// Asked for only once a few passwords were wrong (`BRAGNAN_ROBOT_CHECK_WHEN`).
+    pub only_after_failures: bool,
+    /// Set only by tests.
+    pub verify_url: String,
+}
+
 #[derive(Debug, Clone)]
 pub struct LdapConfig {
     pub host: String,
@@ -1811,6 +1873,9 @@ impl Config {
             networks: networks_from(&get, "BRAGNAN_TRUSTED_PROXIES")?,
         };
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
+        let sign_in_tries = number_within(&get, "BRAGNAN_SIGN_IN_TRIES", 10, 3, 100)?;
+        let sign_in_minutes = number_within(&get, "BRAGNAN_SIGN_IN_WAIT_MINUTES", 5, 1, 1440)?;
+        let robot_check = robot_check_from(&get, mode)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
         let bootstrap_minutes: i64 = parse_or(&get, "BRAGNAN_BOOTSTRAP_TTL_MINUTES", 60)?;
@@ -2163,6 +2228,9 @@ impl Config {
             trust_proxy_headers,
             trusted_proxies,
             api_rate_limit,
+            sign_in_tries,
+            sign_in_wait: std::time::Duration::from_secs(u64::from(sign_in_minutes) * 60),
+            robot_check,
             session_ttl: time::Duration::hours(session_hours),
             device_ttl: time::Duration::days(device_days),
             bootstrap_ttl: time::Duration::minutes(bootstrap_minutes),
@@ -4304,6 +4372,79 @@ fn saml_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<Option
         name: plain_from(get, "BRAGNAN_SAML_NAME").unwrap_or_else(|| "single sign-on".into()),
         link_by_email: parse_or(get, "BRAGNAN_SAML_LINK_BY_EMAIL", false)?,
         create_accounts: parse_or(get, "BRAGNAN_SAML_CREATE_ACCOUNTS", false)?,
+    }))
+}
+
+fn number_within(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+    default: u32,
+    least: u32,
+    most: u32,
+) -> Result<u32, ConfigError> {
+    let n: u32 = parse_or(get, key, default)?;
+    if (least..=most).contains(&n) {
+        Ok(n)
+    } else {
+        Err(ConfigError::Invalid {
+            key,
+            reason: format!("must be between {least} and {most}"),
+        })
+    }
+}
+
+fn robot_check_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+) -> Result<Option<RobotCheck>, ConfigError> {
+    let invalid = |key, reason: &str| ConfigError::Invalid {
+        key,
+        reason: reason.into(),
+    };
+    let service = match plain_from(get, "BRAGNAN_ROBOT_CHECK").as_deref() {
+        None | Some("off") => return Ok(None),
+        Some(name) => RobotService::ALL
+            .into_iter()
+            .find(|s| s.as_str() == name)
+            .ok_or_else(|| {
+                invalid(
+                    "BRAGNAN_ROBOT_CHECK",
+                    "must be off, own, turnstile, hcaptcha, recaptcha or friendly_captcha",
+                )
+            })?,
+    };
+    let only_after_failures = match plain_from(get, "BRAGNAN_ROBOT_CHECK_WHEN").as_deref() {
+        None | Some("after_failures") => true,
+        Some("always") => false,
+        Some(_) => {
+            return Err(invalid(
+                "BRAGNAN_ROBOT_CHECK_WHEN",
+                "must be after_failures or always",
+            ));
+        }
+    };
+    let site_key = plain_from(get, "BRAGNAN_ROBOT_CHECK_SITE_KEY");
+    let secret = secret_from(
+        get,
+        "BRAGNAN_ROBOT_CHECK_SECRET",
+        "BRAGNAN_ROBOT_CHECK_SECRET_FILE",
+    )?
+    .map(|s| s.trim().to_owned())
+    .filter(|s| !s.is_empty());
+    if service != RobotService::Own {
+        if site_key.is_none() {
+            return Err(ConfigError::Missing("BRAGNAN_ROBOT_CHECK_SITE_KEY"));
+        }
+        if secret.is_none() {
+            return Err(ConfigError::Missing("BRAGNAN_ROBOT_CHECK_SECRET"));
+        }
+    }
+    Ok(Some(RobotCheck {
+        service,
+        site_key: site_key.unwrap_or_default(),
+        secret: secret.map(Secret::new),
+        only_after_failures,
+        verify_url: api_url_from(get, "BRAGNAN_ROBOT_CHECK_VERIFY_URL", service.verify_url(), mode)?,
     }))
 }
 

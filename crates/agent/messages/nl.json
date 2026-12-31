@@ -399,5 +399,22 @@
   "removed_the_address": "Het adres {address} verwijderd.",
   "the_view_of_a_table": "De weergave “{name}” van een tabel, die de rijen ervan behoudt",
   "the_draft_of_the_app": "Het concept van de app “{name}”, met de bestanden ervan",
-  "which_bragnan_trained": "“{name}”, die Bragnan heeft getraind; de bestanden ervan blijven"
+  "which_bragnan_trained": "“{name}”, die Bragnan heeft getraind; de bestanden ervan blijven",
+  "move_to_the_trash_of": "Verplaatsen naar de prullenbak van {address}:",
+  "archive_in": "Archiveren in {address}:",
+  "make_the_folder_in_and_move_to_it": "De map “{folder}” in {address} aanmaken en ernaartoe verplaatsen:",
+  "move_to_the_folder_of": "Verplaatsen naar de map “{folder}” van {address}:",
+  "mark_as_read_in": "Als gelezen markeren in {address}:",
+  "mark_as_unread_in": "Als ongelezen markeren in {address}:",
+  "an_email_without_a_subject_from": "Een e-mail zonder onderwerp, van {from}",
+  "from": "“{subject}”, van {from}",
+  "you_can_put_them_back_until_your_email_service_e": "Ze kunnen worden teruggezet, totdat je e-maildienst de prullenbak leegt.",
+  "nothing_is_deleted": "Er wordt niets verwijderd.",
+  "moved_email_s_of_to_the_trash": "{n} e-mail(s) van {address} naar de prullenbak verplaatst.",
+  "archived_email_s_of": "{n} e-mail(s) van {address} gearchiveerd.",
+  "moved_email_s_of_to": "{n} e-mail(s) van {address} naar “{folder}” verplaatst.",
+  "marked_email_s_of_as_read": "{n} e-mail(s) van {address} als gelezen gemarkeerd.",
+  "marked_email_s_of_as_unread": "{n} e-mail(s) van {address} als ongelezen gemarkeerd.",
+  "sorted_emails_of": "E-mails van {address} gesorteerd.",
+  "no_email_was_moved": "Er is geen e-mail verplaatst."
 }

@@ -10,7 +10,9 @@ pub mod metrics;
 pub mod openapi;
 pub mod other_domain;
 pub mod ratelimit;
+pub mod robot_check;
 pub mod routes;
+pub mod sign_in_guard;
 pub mod state;
 pub mod weather;
 
@@ -47,6 +49,19 @@ pub fn router(state: AppState) -> Router {
         .route("/setup/bootstrap", post(routes::setup::bootstrap))
         .route("/auth/login", post(routes::auth::login))
         .route("/auth/login/second-factor", post(routes::auth::second_factor))
+        .route("/auth/robot-check", get(routes::sign_in_protection::robot_check))
+        .route(
+            "/admin/sign-in-protection",
+            get(routes::sign_in_protection::get_protection),
+        )
+        .route(
+            "/admin/sign-in-protection/held/{id}",
+            delete(routes::sign_in_protection::let_in),
+        )
+        .route(
+            "/admin/sign-in-protection/try",
+            post(routes::sign_in_protection::try_check),
+        )
         .route("/auth/refresh", post(routes::auth::refresh))
         .route("/auth/pair", post(routes::pairing::redeem))
         .route("/auth/passkey/options", post(routes::passkeys::login_options))

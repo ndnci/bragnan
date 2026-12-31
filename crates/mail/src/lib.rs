@@ -12,6 +12,7 @@
 pub mod accounts;
 pub mod auth;
 pub mod compose;
+pub mod folder_names;
 pub mod imap;
 pub mod inbound;
 pub mod parse;

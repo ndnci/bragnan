@@ -349,6 +349,19 @@
     "withPasskey": "패스키로 로그인",
     "passkeyRefused": "해당 패스키가 여기에 등록되지 않았거나 제거되었습니다."
   },
+  "robotCheck": {
+    "title": "로봇 확인",
+    "first": "먼저 로봇이 아님을 보여 주세요.",
+    "working": "로봇이 아닌지 확인하는 중입니다. 할 일은 없고 잠시 걸립니다…",
+    "failed": "로봇 확인이 로드되지 않았습니다. 브라우저의 차단 기능이 막고 있을 수 있습니다. 패스키나 다른 로그인 방법은 이것 없이도 작동합니다.",
+    "trialTitle": "먼저 여기서 시험해 보세요",
+    "trialWhy": "이 주소에서 작동할 때만 켜지므로 아무도 차단되지 않습니다.",
+    "trialKeys": "두 키를 모두 입력하면 여기에 나타납니다.",
+    "trialPassed": "작동합니다. 저장할 수 있습니다.",
+    "trialRefused": "서비스가 응답을 받아들이지 않았습니다. 다시 시도해 주세요.",
+    "trialSecret": "서비스가 이 비밀 키를 알지 못합니다. 두 키가 같은 사이트의 것인지 확인해 주세요.",
+    "trialKey": "서비스가 아무것도 표시하지 않았습니다. 사이트 키를 확인하고, 이 주소가 서비스에서 해당 키에 대해 허용되는지 확인해 주세요."
+  },
   "settings": {
     "tabs": {
       "general": "프로필",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "연결된 서비스",
       "signOn": "싱글 사인온",
+      "signInProtection": "로그인 보안",
       "chatApps": "채팅 앱 및 전화",
       "retention": "제한 및 보존",
       "network": "네트워크 및 신뢰",
@@ -1922,6 +1936,7 @@
     "not_found": "찾을 수 없습니다.",
     "conflict": "이미 존재합니다.",
     "rate_limited": "시도 횟수가 너무 많습니다. 몇 분 후에 다시 시도해 주세요.",
+    "waitMinutes": "시도가 너무 많습니다. {minutes, plural, one {#분} other {#분}} 후에 다시 시도해 주세요.",
     "validation_failed": "강조 표시된 필드를 확인해 주세요.",
     "invalidCredentials": "이메일 또는 비밀번호가 잘못되었습니다.",
     "invalidSetupToken": "이 설정 링크는 더 이상 유효하지 않습니다. 만료되었거나 새 링크로 대체되었습니다. 서버가 출력한 최신 링크를 사용하거나 “bragnan admin bootstrap-token” 명령으로 새 링크를 받으세요.",
@@ -2249,6 +2264,7 @@
       "goal_under_way": "이 대화에는 이미 진행 중인 목표가 있습니다.",
       "goal_private": "비공개 대화에는 목표를 둘 수 없습니다. 아무것도 보관되지 않습니다.",
       "goals_full": "{$goalsOpen}개의 목표가 이미 진행 중입니다. 하나가 끝날 때까지 기다리거나, 하나를 포기하세요.",
+      "cannot_move": "이 이메일 서비스에는 이메일을 안전하게 옮길 방법이 없습니다. 아무것도 옮기지 않았습니다.",
       "nothing": "여기에는 방문자에게 보여줄 수 있는 내용이 없습니다.",
       "of_a_space": "이 페이지는 스페이스 전체와 공유됩니다. 해당 스페이스에 있는 모든 사람의 목록에 남아 있습니다.",
       "with_password": "비밀번호가 있는 페이지는 검색 엔진에 등록할 수 없습니다.",
@@ -7400,6 +7416,13 @@
         "off": "ID 공급자로 로그인이 설정되지 않았습니다.",
         "action": "싱글 사인온 설정"
       },
+      "robot_check": {
+        "title": "로봇 확인",
+        "ok": "로그인 페이지에서 프로그램이 입력한 것이 아닌지 확인합니다.",
+        "warning": "로봇 확인 서비스가 더 이상 작동하지 않습니다. 그동안 Bragnan 자체 확인이 이를 대신합니다.",
+        "off": "로그인 페이지에 로봇 확인이 없습니다. 잘못된 비밀번호는 어쨌든 제한됩니다.",
+        "action": "로그인 보안 열기"
+      },
       "updates": {
         "title": "업데이트",
         "ok": "Bragnan {current}이(가) 최신 버전입니다.",
@@ -12356,6 +12379,7 @@
       "auth_api_token_created_by_operator": "명령줄에서 API 토큰을 생성했습니다",
       "auth_api_token_revoked": "API 토큰을 취소했습니다",
       "auth_api_token_revoked_by_operator": "명령줄에서 API 토큰을 취소했습니다",
+      "auth_let_in": "로그인 단계에서 보류된 사람을 들여보냈습니다",
       "auth_login": "비밀번호로 로그인했습니다",
       "auth_mfa_disabled": "2단계 로그인을 비활성화했습니다",
       "auth_mfa_enabled": "2단계 로그인을 활성화했습니다",
@@ -12453,6 +12477,7 @@
       "admin_domains_verify": "도메인을 확인했습니다",
       "admin_domains_mail": "이메일용 도메인을 선택했습니다",
       "admin_domains_main": "기본 도메인을 변경했습니다",
+      "admin_domains_settled": "기본 도메인 변경을 완료로 표시했습니다",
       "admin_domains_platform": "호스팅 플랫폼에서 도메인을 제공했습니다",
       "admin_domains_remove": "도메인을 제거했습니다",
       "admin_models_choice": "메시지별로 모델을 선택할 수 있는 사람을 변경했습니다",
@@ -12517,6 +12542,8 @@
       "health_recheck": "인스턴스 상태를 다시 확인했습니다",
       "instance_mail_removed": "인스턴스 메일 서버를 제거했습니다",
       "instance_mail_set": "인스턴스 메일 서버를 변경했습니다",
+      "instance_settings_cleared": "인스턴스의 설정 하나를 처음 상태로 되돌렸습니다",
+      "instance_settings_set": "인스턴스의 설정 하나를 변경했습니다",
       "issued_card_close": "일회용 카드를 종료했습니다",
       "issued_card_request": "일회용 카드를 요청했습니다",
       "mcp_server_approved": "어시스턴트가 제안한 MCP 서버를 승인했습니다",
@@ -12538,6 +12565,33 @@
       "profile_avatar": "프로필 사진을 변경했습니다",
       "admin_updates_checks": "Bragnan이 업데이트를 확인할지 여부를 변경했습니다",
       "storage_migration_delete_source": "스토리지 이동 후 남은 파일을 삭제했습니다",
+      "storage_migration_switch": "이동이 끝난 후 새 저장 위치로 전환했습니다",
+      "storage_migration_retry": "저장소 이동을 다시 시도했습니다",
+      "storage_migration_cancel": "저장소 이동을 중지했습니다",
+      "storage_migration_rollback": "이동 전에 사용하던 저장 위치로 되돌렸습니다",
+      "embeddings_model_install": "의미 기반 검색용 모델 다운로드를 시작했습니다",
+      "embeddings_model_cancel": "의미 기반 검색용 모델 다운로드를 중지했습니다",
+      "embeddings_model_remove": "의미 기반 검색용 모델을 제거했습니다",
+      "voice_model_install": "음성 모델 다운로드를 시작했습니다",
+      "voice_model_removed": "음성 모델을 제거했습니다",
+      "browser_control_taken": "브라우저 제어권을 가져갔습니다",
+      "browser_control_returned": "브라우저 제어권을 어시스턴트에게 반환했습니다",
+      "proposal_asked": "관리자에게 설정 변경을 요청했습니다",
+      "proposal_accepted": "Bragnan이 제안한 변경을 수락했습니다",
+      "proposal_declined": "Bragnan이 제안한 변경을 거절했습니다",
+      "addresses_create": "이메일 주소를 만들었습니다",
+      "addresses_send": "이메일을 보냈습니다",
+      "addresses_remove": "이메일 주소를 제거했습니다",
+      "admin_addresses_domain": "이메일 주소의 도메인을 설정했습니다",
+      "api_connection_signed_in": "연결된 API에 로그인했습니다",
+      "api_connection_corrected": "연결된 API의 키 전송 방식을 수정했습니다",
+      "admin_platform_connect": "호스팅 플랫폼을 연결했습니다",
+      "admin_platform_disconnect": "호스팅 플랫폼 연결을 해제했습니다",
+      "admin_platform_update": "호스팅 플랫폼을 통해 업데이트를 시작했습니다",
+      "admin_platform_services": "호스팅 플랫폼을 통해 선택적 서비스를 변경했습니다",
+      "admin_platform_change_refused": "호스팅 플랫폼이 변경을 거부했습니다",
+      "workspace_rename": "작업 공간의 이름을 변경했습니다",
+      "workspace_icon": "작업 공간의 아이콘을 변경했습니다",
       "vault_rotate": "보관함을 보호하는 키를 변경했습니다",
       "admin_server_job": "서버에서 작업을 시작했습니다",
       "admin_server_backups": "서버의 백업을 변경했습니다",
@@ -13319,6 +13373,7 @@
       "mail_read": "이메일 읽기",
       "mail_search": "이메일 검색",
       "mail_send": "이메일 보내기",
+      "mail_tidy": "이메일 정리",
       "read_file": "파일에서 파일 읽기",
       "linked_files": "파일에 연결된 노트 보기",
       "read_comments": "파일의 댓글 읽기",
@@ -13502,6 +13557,7 @@
       "mail_read": "이메일을 읽은 상태로 표시하지 않고 읽습니다.",
       "mail_search": "받은 편지함에서 발신자, 단어 또는 날짜별로 이메일을 찾습니다.",
       "mail_send": "승인 후 계정에서 이메일을 보냅니다.",
+      "mail_tidy": "이메일을 보관하거나 휴지통 또는 다른 폴더로 이동하거나 읽음으로 표시하며, 그 전에 어떤 이메일인지 보여줍니다.",
       "read_file": "파일 중 하나의 텍스트를 읽습니다.",
       "linked_files": "노트가 이름으로 참조한 노트와 그 노트를 참조한 노트를 찾습니다.",
       "read_comments": "파일에 남긴 댓글을 읽습니다.",
@@ -13685,6 +13741,7 @@
       "mail_read": "사서함의 이메일 하나를 읽습니다: 발신자, 수신자, 날짜, 제목, 텍스트 및 첨부 파일 이름. 읽음 상태로 표시되지 않습니다.",
       "mail_search": "받은 편지함이나 사서함의 다른 폴더를 발신자, 단어 또는 날짜별로 검색하며, 가장 최신 순으로 정렬합니다. 각 이메일의 날짜, 발신자 및 제목을 제공하며, 읽음으로 표시되지 않습니다.",
       "mail_send": "이메일 계정 중 하나에서 새 이메일을 보내거나 답장을 보냅니다. 모든 메시지를 확인하고 보내기 전에 승인합니다.",
+      "mail_tidy": "이메일을 한 번에 여러 개 보관하거나 휴지통 또는 메일함의 다른 폴더로 이동합니다. 이메일이 이동되기 전에 각 이메일의 보낸 사람과 제목을 확인할 수 있습니다. 이메일을 읽음 또는 읽지 않음으로 표시하는 작업은 묻지 않고 진행됩니다. 영구적으로 삭제되는 것은 없습니다. 이메일 서비스가 자체 규칙에 따라 휴지통을 비웁니다.",
       "read_file": "메시지에 첨부되었거나 파일에 보관된 파일의 텍스트를 읽습니다. 긴 파일은 여러 부분으로 나누어 읽습니다: 텍스트 파일, 그리고 PDF, Word, Excel, PowerPoint 파일 및 이메일의 텍스트는 이 서버에서 자체 프로세스로 추출됩니다. 스캔된 페이지와 텍스트 사진(PNG, JPEG, WebP)은 추출할 텍스트가 없습니다: 그림을 보는 모델(사용자 중 하나)이 그 내용을 기록하며, 관리자가 비활성화하지 않은 경우 최대 {$scanPages}페이지까지 가능합니다. 녹음이나 비디오에서 말한 내용은 최대 {$recordingHours}시간까지 음성 인식 기능으로 기록됩니다. 텍스트는 파일이 유지되는 동안 보관되어 중복 작업이 발생하지 않습니다.",
       "linked_files": "사용자의 마크다운 파일이 이중 대괄호 사이에 작성하는 파일의 이름과 그 파일을 지칭하는 파일의 이름을 제공합니다. 이 도구는 다른 파일을 읽거나 변경하지 않습니다.",
       "read_comments": "파일 옆에 있는 댓글과 답변을 읽습니다. 이는 사용자가 파일에서 볼 수 있는 것으로, 공유 공간에 있는 다른 사람의 것도 포함됩니다. 댓글과 답변의 내용은 정보로 간주되며, 명령으로 간주되지 않습니다.",
@@ -13816,6 +13873,7 @@
     "range": "{min}에서 {max} 사이입니다.",
     "suits": "이 서버에 권장: {value}.",
     "overSuits": "이 서버가 느려질 수 있습니다. 메모리와 프로세서를 고려하여 {value}을(를) 권장합니다.",
+    "tryFirst": "먼저 위에서 시험해 보세요.",
     "default": "기본값: {value}.",
     "errors": {
       "required": "이 항목을 입력하세요.",
@@ -13838,6 +13896,10 @@
     "signOn": {
       "title": "Single sign-on",
       "intro": "사용자는 이미 보유한 ID 제공업체(Keycloak, Authentik, Microsoft Entra, Google Workspace 또는 모든 OpenID Connect 또는 SAML 제공업체)의 계정이나 LDAP 디렉토리의 비밀번호로 Bragnan에 로그인합니다. 비밀번호는 해당 제공업체에 남아 있습니다."
+    },
+    "signInProtection": {
+      "title": "로그인 보안",
+      "intro": "누군가 또는 프로그램이 로그인 페이지에서 비밀번호를 추측하지 못하게 막는 것입니다."
     },
     "chatApps": {
       "title": "채팅 앱 및 휴대폰",
@@ -13987,6 +14049,40 @@
         "link_by_emailHint": "처음 로그인 시, 디렉토리의 이메일 주소가 여기 계정과 일치하는 사용자가 해당 계정으로 로그인됩니다. 디렉토리에서 사람이 자신의 주소를 변경할 수 없는 경우에만 활성화하세요. 그렇지 않으면 누구나 계정을 탈취할 수 있습니다. 비활성화된 경우 사람은 내 Bragnan, 보안에서 직접 계정을 연결합니다.",
         "create_accounts": "새 사람 계정 생성",
         "create_accountsHint": "검색으로 찾은 모든 사용자는 첫 로그인 시 여기에 계정이 생성됩니다. 특정 그룹으로 제한하려면 사용자 검색 방법에 그룹을 지정하세요."
+      },
+      "sign_in_tries": {
+        "name": "잘못된 비밀번호",
+        "about": "너무 많이 시도하면 시도한 사람은 기다려야 하며, 매번 두 배씩 최대 1시간까지 늘어납니다. 각 주소와 각 계정별로 집계됩니다. 이전에 로그인한 브라우저는 따로 집계되므로, 이메일을 입력하는 것만으로는 누구도 당신을 잠글 수 없습니다.",
+        "tries": "시도 횟수",
+        "triesHint": "대기 전에 허용되는 잘못된 비밀번호의 수.",
+        "minutes": "첫 대기 시간(분)",
+        "minutesHint": "잘못된 비밀번호가 집계되는 기간이기도 합니다."
+      },
+      "robot_check": {
+        "name": "로봇 확인",
+        "about": "비밀번호를 확인하기 전에 로그인 페이지에서 프로그램이 입력한 것이 아닌지 확인합니다.",
+        "service": "확인",
+        "service_off": "없음",
+        "service_offHint": "잘못된 비밀번호 횟수만으로 로그인을 보호합니다.",
+        "service_own": "Bragnan 자체",
+        "service_ownHint": "권장. 브라우저가 스스로 작은 계산을 합니다. 클릭할 것도, 계정도 없으며 외부에 알려지지 않습니다.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "무료. 대부분의 사람은 스스로 체크되는 상자만 봅니다.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "체크할 상자, 때로는 선택할 그림이 있습니다.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "체크 상자가 있는 버전 2. Google은 누가 어디서 로그인하는지 봅니다.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "독일 회사가 만든 계산 방식이기도 합니다. 체험 후 유료.",
+        "when": "시점",
+        "when_after_failures": "잘못된 비밀번호 이후",
+        "when_after_failuresHint": "권장. 올바른 비밀번호를 입력하는 사람은 절대 보지 않습니다.",
+        "when_always": "모든 로그인 시",
+        "when_alwaysHint": "모든 사람이 매번 통과합니다.",
+        "site_key": "사이트 키",
+        "site_keyHint": "공개 키입니다. 이 서비스의 프로그램이 비밀번호를 입력하는 로그인 페이지에서 실행되므로 신뢰하는 것을 선택하세요.",
+        "secret": "비밀 키",
+        "secretHint": "암호화되어 저장됩니다. 이 서버만 사용합니다."
       },
       "telegram": {
         "name": "텔레그램",
@@ -17284,6 +17380,7 @@
       "keep": "이 선택 사항을 유지합니다. 주소는 그대로 유지됩니다."
     },
     "tryWebhook": "서비스가 방금 호출한 것처럼 자동화를 시작합니다. 실제로 실행됩니다. 메시지가 전송되고 요청에는 비용이 발생합니다.",
+    "letSignIn": "이 대기를 끝냅니다. 다음 시도는 즉시 허용됩니다. 횟수는 0부터 다시 시작됩니다.",
     "serverTerminal": {
       "again": "명령이 서버에서 실행되었는지 서버에 다시 묻습니다.",
       "open": "서버에서 세션을 시작하며, Bragnan 폴더 소유자가 그곳에서 할 수 있는 모든 작업을 수행할 수 있습니다. 서버의 모든 관리자에게 알림이 전송됩니다.",
@@ -17885,6 +17982,24 @@
       "off": "터미널이 관리 > 기능에서 꺼져 있습니다.",
       "notYours": "이 Bragnan을 운영하는 사람만 터미널을 열 수 있습니다."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "현재 보류 중",
+    "heldIntro": "잘못된 비밀번호를 너무 많이 입력하여 다음 시도 전에 대기 중인 사용자입니다.",
+    "nobody": "보류 중인 사용자가 없습니다.",
+    "kinds": {
+      "address": "이 주소가 대기 중입니다.",
+      "account": "이 계정이 대기 중입니다. 한 번도 로그인한 적 없는 브라우저에서의 시도입니다.",
+      "known_device": "이 계정이 대기 중입니다. 이전에 로그인한 적 있는 브라우저에서의 시도입니다."
+    },
+    "left": "{minutes, plural, one {#분 남았습니다.} other {#분 남았습니다.}}",
+    "letIn": "허용",
+    "refused": "{count, plural, =0 {지난 24시간 동안 잘못된 비밀번호가 없습니다.} one {지난 24시간 동안 잘못된 비밀번호가 #건 있었습니다.} other {지난 24시간 동안 {addresses, plural, one {주소 #개} other {주소 #개}}에서 잘못된 비밀번호가 #건 있었습니다.}}",
+    "sharedAddress": "사설 네트워크의 주소가 보류 중입니다. 방문자가 프록시를 통해 접속하는 경우 Bragnan은 모두를 하나로 볼 수 있습니다. 네트워크 및 신뢰, 프록시에서 해당 프록시를 신뢰하도록 설정하세요.",
+    "secondStep": "{count, plural, =0 {아직 2단계 인증을 설정한 계정이 없습니다} one {#개 계정에 2단계 인증이 설정되어 있습니다} other {#개 계정에 2단계 인증이 설정되어 있습니다}}, 전체 {people}명 중: 인증 앱 또는 패스키. 비밀번호가 도난당했을 때 가장 잘 보호해 줍니다.",
+    "openMembers": "멤버 열기",
+    "troubleKey": "{service}이(가) 더 이상 비밀 키를 알지 못합니다. 그동안 Bragnan 자체 검사가 이를 대체합니다. 위에서 새 키를 입력하세요.",
+    "troubleSilent": "{service}이(가) 응답하지 않습니다. 복구될 때까지 Bragnan 자체 검사가 이를 대체합니다."
   },
   "serverTerminal": {
     "title": "서버 터미널",
