@@ -383,6 +383,16 @@
       "section": "features"
     },
     {
+      "id": "maps",
+      "name": "Maps and places",
+      "about": "Bragnan looks for real places in OpenStreetMap and shows them on a map whose streets open after a click",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "tools": ["find_places"]
+    },
+    {
       "id": "tasks_alone",
       "name": "Tasks done alone",
       "about": "The assistant begins by itself the tasks people leave to it, and tells them when they can read the result",

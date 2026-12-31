@@ -55,6 +55,7 @@ pub mod packs;
 pub mod pages;
 pub mod papers;
 pub mod phone;
+pub mod places;
 pub mod propose;
 pub mod reminders;
 pub mod research;
@@ -1027,7 +1028,7 @@ impl Registry {
         self
     }
 
-    /// Adds the tools that search the web and scientific papers and read pages (ADR-0099).
+    /// Adds the tools that search the web and scientific papers, read pages (ADR-0099) and look for places (ADR-0280).
     pub fn with_web(
         mut self,
         sources: &bragnan_core::config::ResearchSourcesConfig,
@@ -1043,6 +1044,7 @@ impl Registry {
         for t in web::all(access)
             .into_iter()
             .chain(papers::all(sources.clone(), seen, self.tunnels.clone()))
+            .chain(places::all(sources, self.tunnels.clone()))
         {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "web tool rejected");

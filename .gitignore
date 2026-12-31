@@ -53,6 +53,8 @@ apps/web/demo-e2e/.results/
 apps/web/public/wake/
 # The page of a terminal for the phone app, made by apps/web/scripts/phone-terminal.mjs (ADR-0263)
 apps/web/public/terminal/
+# The page of the streets of a map, made by packages/maps/scripts/build.mjs (ADR-0280)
+apps/web/public/maps/
 # The pictures of the arrangements of the home screen, copied in to build the app (scripts/screenshots/layouts.sh)
 apps/web/public/layouts/
 # The static demo's recording, copied in to build the demo (ADR-0047)

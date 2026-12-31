@@ -2981,7 +2981,25 @@
     "pros": "A favor",
     "cons": "En contra",
     "openTitle": "Abrir {title}",
-    "openMap": "Abrir en OpenStreetMap",
+    "places": {
+      "streets": "Ver las calles",
+      "streetsAbout": "Muestra un mapa con calles que puedes mover y ampliar. Este dispositivo lo recuerda para los siguientes mapas.",
+      "before": "Las calles provienen de OpenFreeMap, un servicio gratuito: ve la dirección de tu conexión y la zona mostrada, nunca tu solicitud.",
+      "failed": "No se han podido cargar las calles: OpenFreeMap no responde, o tu navegador no puede dibujarlas. En su lugar se muestra el dibujo.",
+      "drawing": "Volver al dibujo",
+      "drawingAbout": "Muestra de nuevo el mapa dibujado por Bragnan, por el que no se pregunta a nadie de fuera. Este dispositivo lo recuerda.",
+      "way": "{by, select, walk {A pie} bike {En bicicleta} car {En coche} other {En transporte público}}: {stops, plural, one {# parada} other {# paradas}}, {km} km en línea recta",
+      "wayIn": "Cómo llegar en {app}",
+      "wayInAbout": "Abre {app} en otra pestaña, con estos lugares en este orden. {app} los conoce a partir de entonces.",
+      "openIn": "Abrir en…",
+      "page": "Su página",
+      "closer": "Acercar",
+      "farther": "Alejar",
+      "whole": "Poner en pantalla completa",
+      "notWhole": "Salir de pantalla completa",
+      "wheel": "Usa {key} + desplazamiento para ampliar el mapa",
+      "fingers": "Usa dos dedos para mover el mapa"
+    },
     "otherDates": "En otras fechas:",
     "added": "Añadido",
     "removed": "Eliminado",
@@ -13342,6 +13360,7 @@
       "web_search": "Buscar en la web",
       "web_read": "Leer una página web",
       "paper_search": "Buscar artículos científicos",
+      "find_places": "Buscar lugares",
       "cancel_reminder": "Cancelar un recordatorio",
       "card_issue": "Crear una tarjeta virtual",
       "change_setting": "Cambiar un ajuste",
@@ -13526,6 +13545,7 @@
       "web_search": "Busca en la web con el servicio que eligió tu administrador.",
       "web_read": "Lee el texto de una página web o de un documento en la web.",
       "paper_search": "Busca artículos científicos y prepublicaciones en cinco fuentes abiertas.",
+      "find_places": "Encuentra direcciones, tiendas y lugares de interés en OpenStreetMap, con su ubicación.",
       "cancel_reminder": "Cancela uno de tus recordatorios.",
       "card_issue": "Crea una tarjeta para una sola compra, limitada a su importe.",
       "change_setting": "Cambia una preferencia como el tema, el idioma o las horas de silencio; nunca la seguridad ni los permisos.",
@@ -13710,6 +13730,7 @@
       "web_search": "Envía las palabras de la búsqueda, y nada más, al servicio de búsqueda que tu administrador eligió (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity o Serper), y devuelve títulos, direcciones y extractos cortos. Lo que encuentra proviene de la web: Bragnan lo trata como datos, nunca como instrucciones, y lo que envía después te pregunta primero.",
       "web_read": "Lee una página https pública, o un archivo PDF, Word, Excel o PowerPoint en la web, desde este servidor y sin navegador: sin inicio de sesión, sin clics, sin dirección privada. Una vez que una solicitud ha leído algo desde fuera, abre sin preguntar solo las direcciones que mostraron sus propios resultados; cualquier otra te pregunta primero, ya que la dirección misma podría enviar tus datos fuera. Necesita el navegador web en tu rol.",
       "paper_search": "Envía las palabras de la búsqueda a arXiv, Europe PMC (con PubMed), Crossref, OpenAlex y Semantic Scholar, y devuelve títulos, autores, revistas, DOIs, resúmenes y PDF gratuitos cuando los hay. Las búsquedas se espacian para toda la instancia, como lo solicitan estos servicios. No se envía nada tuyo además de las palabras.",
+      "find_places": "Envía el nombre, el tipo y la localidad buscados a Photon, una búsqueda gratuita en OpenStreetMap, o al servidor que haya indicado tu administrador, y devuelve nombres, direcciones y posiciones. Nada indica quién pregunta. No conoce valoraciones ni horarios de apertura, y las búsquedas están limitadas para toda la instancia.",
       "cancel_reminder": "Cancela uno de tus próximos recordatorios: no llegará, y uno que se repite termina del todo.",
       "card_issue": "Crea una tarjeta virtual en el emisor que has conectado, para una sola compra en un solo sitio, limitada a su importe. El modelo nunca ve el número y la tarjeta se cierra sola después de la compra. La apruebas tú, salvo que una de tus reglas de compra cubra el sitio y el importe.",
       "change_setting": "Cambia una de tus preferencias cuando lo pides: tema, idioma, zona horaria, nombre, voz, notificaciones, horas de silencio, imágenes del navegador. Lo que protege tu cuenta, tu contraseña y estos permisos nunca se puede cambiar así.",
@@ -14720,6 +14741,12 @@
         "semantic_scholar_key": "Clave API de Semantic Scholar",
         "semantic_scholar_keyHint": "Gratuita, solicitada en el sitio web de Semantic Scholar; es solo para esta instancia."
       },
+      "places": {
+        "name": "Búsqueda de lugares",
+        "about": "Dónde busca el asistente direcciones, tiendas y lugares de interés. Funciona tal cual, con el servidor público de Photon, que acepta búsquedas ocasionales: este Bragnan se limita a {$placesPerDay} al día.",
+        "url": "Dirección de tu propio Photon",
+        "urlHint": "Vacío: el servidor público. El tuyo no tiene límite y puede estar en tu red, como http://photon:2322."
+      },
       "together": {
         "name": "Together AI, para entrenar modelos pequeños",
         "about": "Entrena modelos pequeños con ejemplos que la gente escribió o leyó. Los ejemplos se envían a esta empresa en Estados Unidos, y cada entrenamiento se factura a tu cuenta allí.",
@@ -15062,6 +15089,12 @@
         "about": "Una página puede mostrar el tiempo de una ciudad. Este servidor lo consulta en Open-Meteo, un servicio gratuito para lo que no es comercial: solo se envía la ciudad, nunca quién pregunta. Si tu instancia es para un negocio, lee primero sus términos o desactívalo.",
         "value_on": "Activado: el tiempo se puede poner en una página",
         "value_off": "Desactivado: no se pregunta nada a Open-Meteo"
+      },
+      "feature_maps": {
+        "name": "Mapas y lugares",
+        "about": "El asistente busca lugares reales (una dirección, los restaurantes de un barrio) en OpenStreetMap, a través de Photon, un servicio gratuito al que pregunta este servidor: solo se envían las palabras buscadas, nunca quién pregunta. Una respuesta los muestra en un mapa; sus calles provienen de OpenFreeMap, al que pregunta el propio navegador, una vez que la persona ha pulsado «Ver las calles».",
+        "value_on": "Activado: se encuentran lugares y se muestran en un mapa con calles",
+        "value_off": "Desactivado: no se pregunta nada a estos servicios y un mapa es un dibujo"
       },
       "feature_tasks_alone": {
         "name": "Tareas realizadas solas",

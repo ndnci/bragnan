@@ -374,6 +374,7 @@ import_assistant|on|||Moving in with the help of the assistant|Bragnan looks at 
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
 pages|on|||Pages|Pages people arrange as they like with answers, tables, apps, notes and what their day holds
 weather|on|||Weather|The weather of a city on a page, read at Open-Meteo, which is free for what is not commercial
+maps|on|||Maps and places|Bragnan looks for real places in OpenStreetMap and shows them on a map whose streets open after a click
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed

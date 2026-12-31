@@ -175,8 +175,22 @@ export interface DiagramView extends Titled {
   nodes: { id: string; label: string; kind?: NodeKind }[];
   links: { from: string; to: string; label?: string }[];
 }
+export type Way = "walk" | "bike" | "car" | "transit";
+export interface MapPoint {
+  lat: number;
+  lng: number;
+  label: string;
+  text?: string;
+  address?: string;
+  /** Out of five. */
+  rating?: number;
+  /** The page of the place. */
+  link?: string;
+}
 export interface MapView extends Titled, Measure {
-  points?: { lat: number; lng: number; label: string; text?: string }[];
+  points?: MapPoint[];
+  /** The points in their order are stops, gone through this way. */
+  way?: Way;
   countries?: { code: string; value?: number; label?: string }[];
 }
 export interface DiffView extends Titled {
