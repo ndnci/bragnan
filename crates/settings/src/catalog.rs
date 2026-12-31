@@ -1759,8 +1759,8 @@ mod tests {
                 // Its screen asks for the password by itself when it must.
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
                 // address is where people's notifications go; the service of places, which is told what people
-                // look for; whether this installation is counted, and
-                // whether the browser hides that a program drives it, which are answered where they
+                // look for; what writes down speech, which decides who hears everyone; whether this
+                // installation is counted, and whether the browser hides that a program drives it, which are answered where they
                 // are explained. A feature that opens a way in, or lets something out, is read about first.
                 Accept::Screen => assert!(
                     secret
@@ -1769,6 +1769,7 @@ mod tests {
                             "signal",
                             "gotify",
                             "places",
+                            "dictation",
                             "install_count",
                             "browser_camouflage"
                         ]
