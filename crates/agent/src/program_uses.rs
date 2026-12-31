@@ -223,7 +223,7 @@ impl<'a> Desk<'a> {
             Value::Object(_) => ask.args.clone(),
             _ => return Err("The arguments are named.".to_owned().into()),
         };
-        let mine = self.uses.iter().filter(|u| u.tool == ask.tool);
+        let mut mine = self.uses.iter().filter(|u| u.tool == ask.tool);
         let undeclared = || {
             No::Refused(format!(
                 "This version does not declare {} on that. It uses: {}.",
@@ -234,7 +234,7 @@ impl<'a> Desk<'a> {
         let text = |k: &str| ask.args.get(k).and_then(Value::as_str).unwrap_or_default().trim();
         match known.on {
             On::All => {
-                let u = mine.cloned().next().ok_or_else(undeclared)?;
+                let u = mine.next().cloned().ok_or_else(undeclared)?;
                 Ok((u, args))
             }
             On::Table => {
@@ -244,7 +244,7 @@ impl<'a> Desk<'a> {
                     u.on.as_deref() == Some(said.as_str())
                         || u.name.as_ref().is_some_and(|n| n.to_lowercase() == said)
                 };
-                let u = mine.cloned().find(|u| is(&u)).ok_or_else(undeclared)?;
+                let u = mine.find(is).cloned().ok_or_else(undeclared)?;
                 args["table"] = json!(u.on);
                 Ok((u, args))
             }
