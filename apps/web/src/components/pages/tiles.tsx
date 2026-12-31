@@ -81,7 +81,7 @@ export function AgendaTile() {
                   timeZone: "UTC",
                 })}
           </h3>
-          <ul className="m-0 grid list-none grid-cols-[minmax(64px,max-content)_minmax(0,1fr)] gap-x-3 gap-y-1 p-0">
+          <ul className="m-0 grid list-none grid-cols-[minmax(72px,max-content)_minmax(0,1fr)] gap-x-3 gap-y-1 p-0">
             {list.map((e) => (
               <li key={`${e.event_id}/${e.start}`} className="col-span-2 grid grid-cols-subgrid">
                 <button

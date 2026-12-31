@@ -66,11 +66,11 @@ export function ServerTile() {
 function Care() {
   const t = useTranslations("pages.server");
   const checks = useHealth().data?.checks;
-  const openSettings = useUi((s) => s.openSettings);
+  const go = useUi((s) => s.go);
   if (!checks) return null;
   const { count, critical } = careOf(checks);
   return (
-    <button type="button" className={`${ROW} -mx-2`} onClick={() => openSettings("health")}>
+    <button type="button" className={`${ROW} -mx-2`} onClick={() => go({ panel: "health" })}>
       {count > 0 ? (
         <IconAlertTriangle
           size={17}
