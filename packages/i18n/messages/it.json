@@ -4855,7 +4855,8 @@
         "feature_settled": "La tua richiesta di funzionalità",
         "domain_failing": "Problema con un dominio",
         "setting_request": "Richiesta di impostazione",
-        "setting_settled": "La tua richiesta per un'impostazione"
+        "setting_settled": "La tua richiesta per un'impostazione",
+        "domain_former": "Vecchio indirizzo ancora in uso"
       },
       "apps": {
         "request": "App o skill richiesta",
@@ -5133,7 +5134,7 @@
       "monthly": "{interval, plural, one {Ogni mese} other {Ogni # mesi}} il giorno {day} alle {time}",
       "custom": "Orario {rule}",
       "once": "Una volta",
-      "webhook": "Tramite un webhook firmato",
+      "webhook": "Quando un servizio chiama (webhook)",
       "manual": "A mano",
       "minutes": "{count, plural, one {Ogni minuto} other {Ogni # minuti}}",
       "service": "Quando «{event}» accade in {service}",
@@ -5211,20 +5212,80 @@
       "taskTitle": "Prima attività: «{title}»"
     },
     "webhook": {
-      "intro": "Un sistema esterno avvia questa automazione con una richiesta HTTP firmata. Crea il segreto dopo aver salvato.",
-      "title": "Segreto del webhook",
-      "noSecret": "Ancora nessun segreto: gli invii vengono rifiutati.",
-      "hasSecret": "Un segreto è impostato. Non verrà più mostrato.",
+      "intro": "Un altro servizio avvia questa automazione quando succede qualcosa lì: un pagamento, un nuovo problema, un modulo inviato. Salvala prima, poi scegli quale servizio chiama.",
+      "title": "Il servizio che chiama",
+      "noSecret": "Ancora nessun segreto: le chiamate vengono rifiutate.",
       "create": "Crea il segreto",
-      "rotate": "Rinnova il segreto",
-      "rotateConfirm": "Il segreto attuale smetterà subito di funzionare. Continuare?",
+      "rotate": "Sostituisci il segreto",
+      "rotateConfirm": "Ciò che il servizio ha ora smette di funzionare subito, finché non gli dai quello nuovo. Continuare?",
       "shownOnce": "Copialo ora: non verrà più mostrato",
-      "url": "URL",
+      "url": "Indirizzo",
       "secret": "Segreto",
       "howTo": "Invia il corpo in POST con X-Bragnan-Timestamp (secondi Unix) e X-Bragnan-Signature: v1='<HMAC-SHA256 esadecimale di «timestamp.corpo» con il segreto>'.",
       "copy": "Copia: {what}",
       "copyShort": "Copia",
-      "copied": "Copiato"
+      "copied": "Copiato",
+      "help": "Invia ciò che è successo a un indirizzo di questo Bragnan e dimostra che la chiamata proviene da esso.",
+      "who": "Quale servizio chiama?",
+      "whoPlaceholder": "Scegli un servizio",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standard Webhooks",
+        "address": "Un altro servizio, senza firma",
+        "bragnan": "Un tuo programma"
+      },
+      "schemesHint": {
+        "github": "Push, problemi, release… di un repository o di un'organizzazione, firmati da GitHub.",
+        "stripe": "Pagamenti, abbonamenti, fatture… firmati da Stripe.",
+        "standard": "I servizi che seguono questo standard comune o che inviano tramite Svix.",
+        "address": "Per ciò che chiede solo un indirizzo: un modulo, una casa connessa, un monitor. L'indirizzo stesso è il segreto.",
+        "bragnan": "Uno script o un'app che scrivi tu, che firma ogni chiamata con un segreto."
+      },
+      "steps": {
+        "github": "Crea qui il segreto. Poi in GitHub, apri Impostazioni, Webhook, Aggiungi webhook: incolla l'indirizzo e il segreto e scegli application/json come tipo di contenuto.",
+        "stripe": "Nella dashboard di Stripe, aggiungi un endpoint (una destinazione di eventi) con questo indirizzo e scegli i suoi eventi. Stripe mostra poi un segreto di firma, che inizia con whsec_: incollalo qui.",
+        "standard": "Dai questo indirizzo al servizio. Esso mostra poi un segreto di firma, che il più delle volte inizia con whsec_: incollalo qui.",
+        "address": "Crea l'indirizzo, poi incollalo nel servizio, nel campo chiamato webhook o URL.",
+        "bragnan": "Crea il segreto, poi firma con esso ogni chiamata del tuo programma."
+      },
+      "addressLessSafe": "Meno sicuro di una firma: chiunque legga questo indirizzo può avviare l'automazione. Dallo solo a questo servizio e creane un altro se è stato visto.",
+      "given": "Segreto fornito dal servizio",
+      "givenWrong": "Questo non sembra il segreto di questo servizio. Copialo di nuovo, per intero.",
+      "save": "Salva il segreto",
+      "saved": "Il segreto è salvato. La prossima chiamata viene verificata con esso.",
+      "createAddress": "Crea l'indirizzo",
+      "newAddress": "Crea un altro indirizzo",
+      "tryBody": "Cosa invierebbe (facoltativo)",
+      "try": "Provalo",
+      "tried": "Si avvia entro un minuto, come se il servizio avesse chiamato.",
+      "calls": "Ultime chiamate",
+      "noCalls": "Non è ancora arrivato nulla. Provalo qui o invia un test dal servizio.",
+      "otherHost": "È arrivato tramite {host}, un altro indirizzo di questo Bragnan. Funziona, ma dai al servizio l'indirizzo qui sopra.",
+      "outcomes": {
+        "started": "Avviata",
+        "ping": "Indirizzo verificato",
+        "test": "Test",
+        "repeated": "Già ricevuta",
+        "unsigned": "Rifiutata: non firmata",
+        "signature": "Rifiutata: segreto errato",
+        "late": "Rifiutata: orario errato",
+        "too_large": "Rifiutata: troppo grande",
+        "too_many": "Rifiutata: troppe",
+        "paused": "Rifiutata: in pausa"
+      },
+      "outcomesInfo": {
+        "started": "La chiamata è stata accettata e ha avviato l'automazione.",
+        "ping": "Il servizio ha solo verificato che l'indirizzo funzioni: non è stato avviato nulla.",
+        "test": "L'hai provato da qui.",
+        "repeated": "Il servizio ha inviato di nuovo la stessa cosa: nulla è stato avviato due volte.",
+        "unsigned": "Nella chiamata non c'è nulla che provi da dove proviene. Verifica che il servizio scelto sopra sia quello giusto e che gli sia stato fornito il segreto.",
+        "signature": "La chiamata è stata effettuata con un altro segreto. Copia di nuovo il segreto o sostituiscilo su entrambi i lati.",
+        "late": "La chiamata indica un orario che dista più di {$webhookMinutes} minuti dall'orologio di questo server. Controlla l'orologio di entrambi.",
+        "too_large": "La chiamata supera {$webhookKb} KB. Scegli meno eventi o meno dettagli nel servizio.",
+        "too_many": "Un'automazione si avvia al massimo {$runsPerHour} volte all'ora tramite webhook. Scegli meno eventi nel servizio.",
+        "paused": "L'automazione è in pausa. Riprendila per accettare di nuovo le chiamate."
+      }
     },
     "signIns": {
       "title": "Accessi che può usare",
@@ -12815,10 +12876,7 @@
     "main": {
       "title": "Rendi {domain} il dominio principale",
       "intro": "{domain} diventa l'indirizzo di questo Bragnan, al posto di {main}.",
-      "passkeys": "Le passkey appartengono a un dominio: ognuno accede una volta con la password o in altro modo, poi aggiunge di nuovo una passkey.",
-      "signIn": "Le app di accesso registrate presso Google, Microsoft, Dropbox o un provider di single sign-on hanno bisogno di questo nuovo indirizzo di ritorno:",
-      "webhooks": "Gli indirizzi dati ad altri servizi (webhook, provider email) passano al nuovo dominio.",
-      "former": "{main} resta un dominio verificato e manda i suoi visitatori al nuovo, così i vecchi link continuano a funzionare.",
+      "former": "Mantieni {main}: resta qui come dominio verificato. Invia i visitatori al nuovo indirizzo e Bragnan risponde ancora ai servizi e ai dispositivi che lo chiamano. Dopo la modifica, questa schermata indica quali lo fanno ancora.",
       "confirmTitle": "Rendere {domain} il dominio principale?",
       "confirm": "Rendilo principale",
       "platformStarted": "{platform} riavvia Bragnan su {domain}. Accedi lì tra qualche minuto.",
@@ -12832,6 +12890,91 @@
       "password": "La tua password",
       "passwordWhy": "Cambiare l'indirizzo di Bragnan lo riavvia: la password viene chiesta di nuovo.",
       "start": "Rendilo principale"
+    },
+    "moves": {
+      "title": "Chi conosce ancora {domain}",
+      "intro": "{main} è ora il dominio principale. {domain} funziona ancora, quindi non si perde nulla mentre modifichi gli indirizzi qui sotto.",
+      "keep": "Mantieni {domain} finché qualcosa lo chiama e rinnovalo: chi lo acquistasse dopo di te riceverebbe ciò che vi viene ancora inviato.",
+      "by": {
+        "administrator": "Da modificare in ciascun servizio",
+        "people": "Da fare per ciascuna persona",
+        "itself": "Bragnan lo fa da solo"
+      },
+      "called": "Usa il vecchio indirizzo",
+      "calledInfo": "È arrivato l'ultima volta tramite {domain}, {when}. Forniscigli il nuovo indirizzo.",
+      "openPage": "Apri {name}",
+      "chat": "Nelle impostazioni dell'app su {name}, sostituisci l'indirizzo che riceve i messaggi.",
+      "chatItself": "Bragnan fornisce a {name} il nuovo indirizzo quando si riavvia.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Persone con una passkey e senza password",
+          "text": "{count, plural, one {# persona accede} other {# persone accedono}} solo con una passkey, e una passkey funziona su un solo dominio. Hanno bisogno di una password o di un altro modo per accedere al nuovo indirizzo, altrimenti non potranno più rientrare."
+        },
+        "passkeys": {
+          "name": "Passkey",
+          "text": "Una passkey funziona su un solo dominio. {count, plural, one {# persona accede} other {# persone accedono}} una volta con la password o un altro metodo, poi va aggiunta di nuovo una passkey."
+        },
+        "oidc": {
+          "name": "Accesso singolo (OpenID Connect)",
+          "text": "Aggiungi questo indirizzo di ritorno presso il provider di accesso. Fino ad allora, le persone non potranno accedere in quel modo al nuovo indirizzo."
+        },
+        "saml": {
+          "name": "Accesso singolo (SAML)",
+          "text": "Fornisci al provider di accesso la nuova descrizione di Bragnan o il suo nuovo indirizzo di risposta."
+        },
+        "scim": {
+          "name": "Directory aziendale",
+          "text": "Sostituisci l'indirizzo a cui la directory invia le persone e i gruppi."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Aggiungi questo indirizzo di ritorno al client OAuth nella console di Google Cloud. Gli account già collegati continuano a funzionare."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Aggiungi questo indirizzo di ritorno alla registrazione dell'app in Microsoft Entra. Gli account già collegati continuano a funzionare."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Aggiungi questo indirizzo di ritorno all'app nella console di Dropbox. Gli account già collegati continuano a funzionare."
+        },
+        "github_sign_in": {
+          "name": "Collegamento di un account GitHub",
+          "text": "Nelle impostazioni dell'app GitHub, sostituisci l'indirizzo di ritorno e l'indirizzo di configurazione."
+        },
+        "github": {
+          "name": "Cosa succede su GitHub",
+          "text": "GitHub invia i suoi eventi al nuovo indirizzo. Bragnan lo modifica su GitHub; se non è stato possibile, qui viene mostrato l'indirizzo da inserire nelle impostazioni dell'app."
+        },
+        "mail": {
+          "name": "Email in arrivo",
+          "text": "Presso il servizio che gestisce l'email del tuo dominio, sostituisci l'inizio dell'indirizzo che riceve i messaggi in arrivo."
+        },
+        "hooks": {
+          "name": "Automazioni avviate da un servizio",
+          "text": "{count, plural, one {# automazione ha} other {# automazioni hanno}} un indirizzo fornito a un altro servizio. Ciascuna persona trova quello nuovo sull'automazione e lo fornisce al servizio."
+        },
+        "banks": {
+          "name": "Conti bancari",
+          "text": "{count, plural, one {# persona usa} other {# persone usano}} una chiave propria presso il servizio bancario: questo indirizzo di ritorno va aggiunto lì prima di collegare di nuovo una banca."
+        },
+        "programs": {
+          "name": "Programmi che usano una chiave",
+          "text": "{count, plural, one {# chiave è} other {# chiavi sono}} in uso. Sostituisci l'inizio dell'indirizzo nei programmi che ne fanno uso."
+        },
+        "devices": {
+          "name": "Telefoni, computer ed estensioni",
+          "text": "{count, plural, one {# dispositivo ha} other {# dispositivi hanno}} effettuato l'accesso. I computer seguono il nuovo indirizzo da soli; i telefoni e le estensioni del browser lo offrono, e la persona accetta."
+        }
+      },
+      "settle": {
+        "button": "È tutto cambiato",
+        "title": "È tutto cambiato?",
+        "message": "Questo elenco scompare. {domain} resta, e l'elenco torna se qualcosa lo chiama di nuovo.",
+        "late": "{count, plural, one {# cosa è comunque arrivata} other {# cose sono comunque arrivate}} da {domain}. L'elenco scompare e torna la prossima volta che qualcosa lo chiama.",
+        "confirm": "È tutto cambiato",
+        "done": "Annotato. Il vecchio dominio funziona ancora."
+      }
     }
   },
   "github": {
@@ -16982,7 +17125,8 @@
       "check": "Verifica subito se il dominio punta qui, senza attendere il prossimo controllo automatico.",
       "platform": "Chiede alla piattaforma che esegue Bragnan di rispondere anche a questo indirizzo, con il suo certificato.",
       "mail": "Gli indirizzi email potranno poi terminare con questo dominio. La schermata successiva mostra cosa aggiungere per questo.",
-      "main": "Questo dominio diventa l'indirizzo di questo Bragnan, quello nei suoi link e nelle sue email. Prima viene mostrato cosa cambia."
+      "main": "Questo dominio diventa l'indirizzo di questo Bragnan, quello nei suoi link e nelle sue email. Prima viene mostrato cosa cambia.",
+      "settled": "Mette da parte questo elenco una volta che i servizi e le persone hanno il nuovo indirizzo. Torna da solo se qualcosa usa ancora quello vecchio."
     },
     "storage": {
       "test": "Scrive, legge ed elimina un piccolo file lì, per verificare che tutto funzioni.",
@@ -17011,8 +17155,9 @@
       "save": "Conserva una copia dell'officina così com'è ora, per tornarci in seguito."
     },
     "secret": {
-      "create": "Crea il segreto che l'altro servizio aggiunge alle sue chiamate, per dimostrare che provengono da esso. Viene mostrato una sola volta.",
-      "rotate": "Crea un nuovo segreto. Il servizio che chiama questa automazione deve riceverlo: il vecchio smette di funzionare."
+      "create": "Crea il segreto che dimostra da dove arrivano le chiamate. Viene mostrato una sola volta.",
+      "rotate": "Crea un nuovo segreto. Il servizio che chiama questa automazione deve riceverlo: il vecchio smette di funzionare.",
+      "save": "Bragnan verifica ogni chiamata con esso. Viene conservato crittografato e non viene mai più mostrato."
     },
     "repair": "Bragnan scopre perché questa esecuzione è fallita e propone una riparazione. Approvi ogni modifica.",
     "antivirus": "I file vengono controllati da un antivirus che hai già, su questo server o su un altro.",
@@ -17097,7 +17242,8 @@
       "upload": "L'immagine va nei tuoi file, poi su questa pagina.",
       "askNew": "Svuota questo widget per un altro argomento. La conversazione resta nelle tue richieste.",
       "askOpen": "Mostra questa conversazione nella schermata iniziale, con tutto ciò che Bragnan ha fatto per essa."
-    }
+    },
+    "tryWebhook": "Avvia l'automazione come se il servizio avesse appena chiamato. Ciò che fa è reale: viene inviato un messaggio, una richiesta ha un costo."
   },
   "asGoal": {
     "title": "Obiettivo",

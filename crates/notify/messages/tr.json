@@ -46,6 +46,8 @@
   "model_instead": "{provider} {model} öneriyor.",
   "domain_failing_title": "{domain} artık Bragnan'a ulaşamıyor",
   "domain_failing_body": "DNS kayıtları değişti: artık bu sunucuyu göstermiyor. Bunları Yönetim, Alan Adları bölümünde kontrol edin.",
+  "domain_former_title": "{domain} hâlâ bir şey tarafından kullanılıyor",
+  "domain_former_body": "Artık Bragnan'ın ana adresi değil. Hiçbir şey kaybolmadı. Yönetim > Alan Adları bölümü, onu hâlâ neyin kullandığını ve bunun yerine verilmesi gereken adresi gösterir.",
   "submission_title": "{app} {version} inceleme bekliyor",
   "submission_body": "Uygulamalar, Yayınla bölümünde inceleyin: kontroller, izinler ve dosyalar orada listelenir.",
   "published_title": "{app} {version} yayınlandı",

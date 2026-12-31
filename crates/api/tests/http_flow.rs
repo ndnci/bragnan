@@ -1738,7 +1738,7 @@ async fn automations_crud_preview_and_signed_webhooks() {
     });
     let (_, _, h) = call(&app, send("POST", "/api/v1/automations", hook)).await;
     let hid = h["id"].as_str().unwrap().to_owned();
-    assert_eq!(h["has_webhook_secret"], false);
+    assert_eq!(h["webhook_scheme"], Value::Null);
     let (s, _, secret) = call(
         &app,
         send(
@@ -1752,7 +1752,7 @@ async fn automations_crud_preview_and_signed_webhooks() {
     assert_eq!(secret["url"], format!("http://localhost:3000/api/v1/hooks/{hid}"));
     let key = secret["secret"].as_str().unwrap().to_owned();
     let (_, _, h) = call(&app, get(&format!("/api/v1/automations/{hid}"))).await;
-    assert_eq!(h["has_webhook_secret"], true);
+    assert_eq!(h["webhook_scheme"], "bragnan");
     assert!(!h.to_string().contains(&key));
 
     let body = r#"{"order":42}"#;
@@ -1778,6 +1778,65 @@ async fn automations_crud_preview_and_signed_webhooks() {
     let (_, _, history) = call(&app, get(&format!("/api/v1/automations/{hid}/runs"))).await;
     assert_eq!(history.as_array().unwrap().len(), 1);
     assert_eq!(history[0]["trigger"], "webhook");
+
+    // What arrived, and why the rest was refused.
+    let (s, _, last) = call(&app, get(&format!("/api/v1/automations/{hid}/webhook-calls"))).await;
+    assert_eq!(s, StatusCode::OK, "{last}");
+    let outcomes: Vec<&str> = last["calls"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["outcome"].as_str().unwrap())
+        .collect();
+    assert_eq!(outcomes, ["signature", "repeated", "started"]);
+
+    // A service that signs nothing gets an address with its secret at the end, shown once.
+    let (s, _, at) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/automations/{hid}/webhook-secret"),
+            json!({ "scheme": "address" }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{at}");
+    assert_eq!(at["secret"], Value::Null);
+    let path = at["url"]
+        .as_str()
+        .unwrap()
+        .strip_prefix("http://localhost:3000")
+        .unwrap();
+    let bare = |uri: &str| Request::post(uri).body(Body::from("the door opened")).unwrap();
+    let (s, _, r) = call(&app, bare(path)).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{r}");
+    let (s, _, _) = call(&app, bare(&format!("/api/v1/hooks/{hid}"))).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+    let (_, _, last) = call(&app, get(&format!("/api/v1/automations/{hid}/webhook-calls"))).await;
+    assert!(!last.to_string().contains(path), "the secret is not shown again");
+
+    // Tried from the screen.
+    let (s, _, run) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/automations/{hid}/webhook-test"),
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{run}");
+    assert_eq!(run["trigger"], "webhook");
+    let (s, _, _) = call(
+        &app,
+        send(
+            "POST",
+            &format!("/api/v1/automations/{id}/webhook-test"),
+            json!({}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT, "not a webhook");
 
     let (s, _, _) = call(
         &app,

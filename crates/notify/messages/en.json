@@ -46,6 +46,8 @@
   "model_instead": "{provider} recommends {model}.",
   "domain_failing_title": "{domain} no longer reaches Bragnan",
   "domain_failing_body": "Its DNS records changed: it no longer points to this server. Check them in Administration, Domains.",
+  "domain_former_title": "Something still uses {domain}",
+  "domain_former_body": "It is no longer the main address of Bragnan. Nothing is lost. Administration, Domains shows what still uses it, and the address to give instead.",
   "submission_title": "{app} {version} waits for review",
   "submission_body": "Review it in Apps, Publish: the checks, permissions and files are listed there.",
   "published_title": "{app} {version} is published",

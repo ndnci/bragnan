@@ -323,6 +323,7 @@ mod tests {
                 ("x-nextcloud-talk-signature".to_owned(), signature.to_owned()),
             ];
             t.webhook(&Hook {
+                at: None,
                 get: false,
                 headers: &headers,
                 query: &[],

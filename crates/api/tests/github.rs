@@ -538,6 +538,43 @@ async fn an_administrator_makes_the_app_and_people_connect_with_their_own_token(
     assert_eq!(left, 0);
 }
 
+/// Another domain became the main one: GitHub is told where to send its events (ADR-0265).
+#[tokio::test]
+async fn github_is_given_the_new_address() {
+    let github = Standin::start().await;
+    let i = instance(&github).await;
+    make_app(&i, &github).await;
+    let url = github.url.clone();
+    let cfg = Config::from_lookup(move |k| match k {
+        "BRAGNAN_MODE" => Some("test".into()),
+        "BRAGNAN_FEATURE_GITHUB" => Some("on".into()),
+        "BRAGNAN_PUBLIC_URL" => Some("https://new.example.test".into()),
+        "DATABASE_URL" => Some("postgres://unused".into()),
+        "BRAGNAN_GITHUB_URL" | "BRAGNAN_GITHUB_API_URL" => Some(url.clone()),
+        _ => None,
+    })
+    .unwrap();
+    let settings = bragnan_github::Settings::from_config(&cfg);
+    let keep = || bragnan_github::app::keep_hook(i.db.system(), &i.envelope, &settings);
+    // An app that receives no events has no address to change.
+    keep().await.unwrap();
+    assert_eq!(github.hook_url(), None);
+    bragnan_db::sqlx::query("UPDATE github_apps SET webhooks = true")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    keep().await.unwrap();
+    assert_eq!(
+        github.hook_url().as_deref(),
+        Some("https://new.example.test/api/v1/github/webhook")
+    );
+    let kept: Option<String> = bragnan_db::sqlx::query_scalar("SELECT hook_url FROM github_apps")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, github.hook_url());
+}
+
 #[tokio::test]
 async fn drafts_are_pushed_one_commit_per_revision() {
     let github = Standin::start().await;

@@ -3404,11 +3404,40 @@ export function useAutomationRunAction() {
   });
 }
 
+export type WebhookScheme = Schemas["WebhookScheme"];
+export type WebhookCall = Schemas["WebhookDelivery"];
+
+const webhookKey = (id: string) => [...automationKeys.all, id, "webhook"] as const;
+
+/** How a service proves that it calls (ADR-0264); `secret`: the one it made itself. */
 export function useRotateWebhookSecret() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) =>
-      unwrap(api.POST("/api/v1/automations/{id}/webhook-secret", { params: { path: { id } } })),
+    mutationFn: ({ id, ...body }: { id: string; scheme: WebhookScheme; secret?: string }) =>
+      unwrap(api.POST("/api/v1/automations/{id}/webhook-secret", { params: { path: { id } }, body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
+/** The address of a webhook automation and its last calls. */
+export function useWebhookCalls(id: string) {
+  return useQuery({
+    queryKey: webhookKey(id),
+    queryFn: () => unwrap(api.GET("/api/v1/automations/{id}/webhook-calls", { params: { path: { id } } })),
+    refetchInterval: LIVE_REREAD_MS,
+  });
+}
+
+export function useTestWebhook(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: string) =>
+      unwrap(
+        api.POST("/api/v1/automations/{id}/webhook-test", {
+          params: { path: { id } },
+          body: { body: body.trim() || null },
+        }),
+      ),
     onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
@@ -7400,6 +7429,7 @@ export function useSendFromAddress() {
 
 export type InstanceDomains = Schemas["InstanceDomains"];
 export type InstanceDomain = Schemas["InstanceDomain"];
+export type DomainToChange = Schemas["DomainToChange"];
 export type DomainRecord = Schemas["DomainRecord"];
 export type DomainRecordCheck = Schemas["DomainRecordCheck"];
 
@@ -7467,6 +7497,16 @@ export function useMakeDomainMain() {
       // The email domain's form offers the instance's domains.
       void qc.invalidateQueries({ queryKey: addressesAdminKey });
     },
+  });
+}
+
+/** Everything that knew the former main domain was changed. */
+export function useSettleFormerDomain() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST("/api/v1/admin/domains/{id}/settled", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
   });
 }
 

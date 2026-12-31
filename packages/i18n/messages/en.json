@@ -4855,6 +4855,7 @@
         "feature_request": "Feature asked for",
         "feature_settled": "Your request for a feature",
         "domain_failing": "Problem with a domain",
+        "domain_former": "Old address still used",
         "setting_request": "Setting asked for",
         "setting_settled": "Your request for a setting"
       },
@@ -5134,7 +5135,7 @@
       "monthly": "{interval, plural, one {Every month} other {Every # months}} on day {day} at {time}",
       "custom": "Schedule {rule}",
       "once": "Once",
-      "webhook": "On a signed webhook",
+      "webhook": "When a service calls (webhook)",
       "manual": "By hand",
       "minutes": "{count, plural, one {Every minute} other {Every # minutes}}",
       "service": "When “{event}” happens in {service}",
@@ -5212,20 +5213,80 @@
       "taskTitle": "First task: “{title}”"
     },
     "webhook": {
-      "intro": "An external system starts this automation with a signed HTTP request. Create the secret after saving.",
-      "title": "Webhook secret",
-      "noSecret": "No secret yet: deliveries are refused.",
-      "hasSecret": "A secret is set. It is never shown again.",
+      "intro": "Another service starts this automation when something happens there: a payment, a new issue, a form that was sent. Save it first, then choose which service calls.",
+      "title": "The service that calls",
+      "noSecret": "No secret yet: calls are refused.",
       "create": "Create the secret",
-      "rotate": "Rotate the secret",
-      "rotateConfirm": "The current secret stops working immediately. Continue?",
+      "rotate": "Replace the secret",
+      "rotateConfirm": "What the service has now stops working at once, until you give it the new one. Continue?",
       "shownOnce": "Copy it now: it will not be shown again",
-      "url": "URL",
+      "url": "Address",
       "secret": "Secret",
       "howTo": "POST the body with X-Bragnan-Timestamp (Unix seconds) and X-Bragnan-Signature: v1='<hex HMAC-SHA256 of “timestamp.body” with the secret>'.",
       "copy": "Copy the {what}",
       "copyShort": "Copy",
-      "copied": "Copied"
+      "copied": "Copied",
+      "help": "It sends what happened to an address of this Bragnan, and proves that the call comes from it.",
+      "who": "Which service calls?",
+      "whoPlaceholder": "Choose a service",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standard Webhooks",
+        "address": "Another service, without signature",
+        "bragnan": "A program of yours"
+      },
+      "schemesHint": {
+        "github": "Pushes, issues, releases… of a repository or an organization, signed by GitHub.",
+        "stripe": "Payments, subscriptions, invoices… signed by Stripe.",
+        "standard": "The services that follow this common standard, or that send through Svix.",
+        "address": "For what only asks for an address: a form, a connected home, a monitor. The address itself is the secret.",
+        "bragnan": "A script or an app that you write, which signs each call with a secret."
+      },
+      "steps": {
+        "github": "Create the secret here. Then in GitHub, open Settings, Webhooks, Add webhook: paste the address and the secret, and choose application/json as the content type.",
+        "stripe": "In the Stripe dashboard, add an endpoint (an event destination) with this address and choose its events. Stripe then shows a signing secret, which starts with whsec_: paste it here.",
+        "standard": "Give this address to the service. It then shows a signing secret, which most often starts with whsec_: paste it here.",
+        "address": "Create the address, then paste it in the service, in the field called webhook or URL.",
+        "bragnan": "Create the secret, then sign each call of your program with it."
+      },
+      "addressLessSafe": "Less safe than a signature: whoever reads this address can start the automation. Give it to this service only, and make another one if it was seen.",
+      "given": "Secret given by the service",
+      "givenWrong": "This does not look like the secret of this service. Copy it again, whole.",
+      "save": "Save the secret",
+      "saved": "The secret is saved. The next call is checked with it.",
+      "createAddress": "Create the address",
+      "newAddress": "Make another address",
+      "tryBody": "What it would send (optional)",
+      "try": "Try it",
+      "tried": "It starts within a minute, as if the service had called.",
+      "calls": "Last calls",
+      "noCalls": "Nothing arrived yet. Try it here, or send a test from the service.",
+      "otherHost": "It came by {host}, another address of this Bragnan. It works, but give the service the address above.",
+      "outcomes": {
+        "started": "Started",
+        "ping": "Address checked",
+        "test": "Test",
+        "repeated": "Already received",
+        "unsigned": "Refused: not signed",
+        "signature": "Refused: wrong secret",
+        "late": "Refused: wrong time",
+        "too_large": "Refused: too large",
+        "too_many": "Refused: too many",
+        "paused": "Refused: paused"
+      },
+      "outcomesInfo": {
+        "started": "The call was accepted and started the automation.",
+        "ping": "The service only checked that the address works: nothing was started.",
+        "test": "You tried it from here.",
+        "repeated": "The service sent the same thing again: nothing was started twice.",
+        "unsigned": "Nothing in the call proves where it comes from. Check that the service chosen above is the right one, and that it was given the secret.",
+        "signature": "The call was made with another secret. Copy the secret again, or replace it on both sides.",
+        "late": "The call says a time that is more than {$webhookMinutes} minutes away from the clock of this server. Check the clock of both.",
+        "too_large": "The call is over {$webhookKb} KB. Choose fewer events or fewer details in the service.",
+        "too_many": "An automation starts at most {$runsPerHour} times an hour by webhook. Choose fewer events in the service.",
+        "paused": "The automation is paused. Resume it to accept calls again."
+      }
     },
     "signIns": {
       "title": "Sign-ins it may use",
@@ -12816,10 +12877,7 @@
     "main": {
       "title": "Make {domain} the main domain",
       "intro": "{domain} becomes the address of this Bragnan, instead of {main}.",
-      "passkeys": "Passkeys belong to a domain: people sign in with their password or another way once, then add a passkey again.",
-      "signIn": "Sign-in apps registered at Google, Microsoft, Dropbox or a single sign-on provider need this new return address:",
-      "webhooks": "Addresses given to other services (webhooks, mail providers) change to the new domain.",
-      "former": "{main} stays as a verified domain and sends its visitors to the new one, so old links keep working.",
+      "former": "Keep {main}: it stays here as a verified domain. It sends visitors to the new address, and Bragnan still answers the services and devices that call it. After the change, this screen says which ones still do.",
       "confirmTitle": "Make {domain} the main domain?",
       "confirm": "Make it the main domain",
       "platformStarted": "{platform} restarts Bragnan at {domain}. Sign in there in a few minutes.",
@@ -12833,6 +12891,91 @@
       "password": "Your password",
       "passwordWhy": "Changing the address of Bragnan restarts it: your password is asked again.",
       "start": "Make it the main domain"
+    },
+    "moves": {
+      "title": "What still knows {domain}",
+      "intro": "{main} is the main domain now. {domain} still works, so nothing is lost while you change the addresses below.",
+      "keep": "Keep {domain} for as long as something calls it, and renew it: whoever bought it after you would receive what is still sent there.",
+      "by": {
+        "administrator": "To change at each service",
+        "people": "For each person to do",
+        "itself": "Bragnan does it by itself"
+      },
+      "called": "Uses the old address",
+      "calledInfo": "It last came by {domain}, {when}. Give it the new address.",
+      "openPage": "Open {name}",
+      "chat": "In the settings of the app at {name}, replace the address that receives the messages.",
+      "chatItself": "Bragnan gives {name} the new address when it restarts.",
+      "what": {
+        "passkeys_alone": {
+          "name": "People with a passkey and no password",
+          "text": "{count, plural, one {# person signs} other {# people sign}} in with a passkey only, and a passkey works on one domain. They need a password or another way to sign in at the new address, or they cannot come back in."
+        },
+        "passkeys": {
+          "name": "Passkeys",
+          "text": "A passkey works on one domain. {count, plural, one {# person signs} other {# people sign}} in with their password or another way once, then add a passkey again."
+        },
+        "oidc": {
+          "name": "Single sign-on (OpenID Connect)",
+          "text": "Add this return address at the sign-on provider. Until then, people cannot sign in that way at the new address."
+        },
+        "saml": {
+          "name": "Single sign-on (SAML)",
+          "text": "Give the sign-on provider the new description of Bragnan, or its new answer address."
+        },
+        "scim": {
+          "name": "Company directory",
+          "text": "Replace the address where the directory sends its people and groups."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Add this return address to the OAuth client in the Google Cloud console. Accounts already connected keep working."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Add this return address to the app registration in Microsoft Entra. Accounts already connected keep working."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Add this return address to the app in the Dropbox console. Accounts already connected keep working."
+        },
+        "github_sign_in": {
+          "name": "Connecting a GitHub account",
+          "text": "In the settings of the GitHub app, replace the return address and the setup address."
+        },
+        "github": {
+          "name": "What happens on GitHub",
+          "text": "GitHub sends its events to the new address. Bragnan changes it at GitHub; if it could not, the address to put in the settings of the app is shown here."
+        },
+        "mail": {
+          "name": "Incoming email",
+          "text": "At the service that carries the email of your domain, replace the start of the address that receives incoming messages."
+        },
+        "hooks": {
+          "name": "Automations that a service starts",
+          "text": "{count, plural, one {# automation has} other {# automations have}} an address given to another service. Each person finds the new one on the automation and gives it to the service."
+        },
+        "banks": {
+          "name": "Bank accounts",
+          "text": "{count, plural, one {# person uses} other {# people use}} a key of their own at the banking service: they add this return address there before connecting a bank again."
+        },
+        "programs": {
+          "name": "Programs that use a key",
+          "text": "{count, plural, one {# key is} other {# keys are}} in use. Replace the start of the address in the programs that use them."
+        },
+        "devices": {
+          "name": "Phones, computers and extensions",
+          "text": "{count, plural, one {# device is} other {# devices are}} signed in. Computers follow the new address by themselves; phones and browser extensions offer it, and the person accepts."
+        }
+      },
+      "settle": {
+        "button": "Everything is changed",
+        "title": "Is everything changed?",
+        "message": "This list goes away. {domain} stays, and the list comes back if something calls it again.",
+        "late": "{count, plural, one {# thing still came} other {# things still came}} by {domain}. The list goes away, and comes back the next time something calls it.",
+        "confirm": "Everything is changed",
+        "done": "Noted. The old domain still works."
+      }
     }
   },
   "github": {
@@ -16983,7 +17126,8 @@
       "check": "Looks now whether the domain leads here, without waiting for the next automatic check.",
       "platform": "Asks the platform that runs Bragnan to answer at this address too, with its certificate.",
       "mail": "Email addresses can then end with this domain. The next screen shows what to add for it.",
-      "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first."
+      "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first.",
+      "settled": "Puts this list away once the services and people have the new address. It comes back by itself if something still uses the old one."
     },
     "storage": {
       "test": "Writes, reads and deletes a small file there, to see that everything works.",
@@ -17012,8 +17156,9 @@
       "save": "Keeps a copy of the workshop as it is now, to come back to it later."
     },
     "secret": {
-      "create": "Makes the secret that the other service joins to its calls, to prove that they come from it. It is shown once.",
-      "rotate": "Makes a new secret. The service that calls this automation has to be given it: the old one stops working."
+      "create": "Makes the secret that proves where the calls come from. It is shown once.",
+      "rotate": "Makes a new secret. The service that calls this automation has to be given it: the old one stops working.",
+      "save": "Bragnan checks each call with it. It is kept encrypted, and never shown again."
     },
     "repair": "Bragnan finds out why this run failed, and proposes a repair. You approve each change.",
     "antivirus": "Files are looked at by an antivirus that you already have, on this server or another one.",
@@ -17098,7 +17243,8 @@
       "upload": "The picture goes to your files, then on this page.",
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
       "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
-    }
+    },
+    "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price."
   },
   "asGoal": {
     "title": "Goal",

@@ -25,10 +25,13 @@ proxy, add it there too. The details are in [Domains](../operations/domains.md).
 
 ## Making it the main domain
 
-**Make it the main domain** changes the address of Bragnan. It tells you first what that changes:
-passkeys need to be added again, sign-in apps at Google or Microsoft need the new return address,
-and services that call Bragnan get the new one. The old domain keeps working: it sends visitors to
-the new one.
+**Make it the main domain** changes the address of Bragnan. It shows you first everything that knows
+the old one, with the new address to copy for each service: sign-in at Google or Microsoft, chat
+apps, webhooks. Passkeys need to be added again. Bragnan changes by itself what it can.
+
+**Keep the old domain.** It sends visitors to the new one, and Bragnan still answers the services
+that call it, so you can change them one after the other. The screen marks those that still use the
+old address, until you say that everything is changed.
 
 ## Using it for email
 

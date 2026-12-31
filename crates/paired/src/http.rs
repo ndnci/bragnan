@@ -95,6 +95,8 @@ impl Client {
         if !about_to_end(&self.session) {
             return Ok(());
         }
+        // Asked at the same time as new tokens: rarely, and before they are sent anywhere.
+        self.follow_the_instance().await?;
         let answer = self
             .http
             .post(format!("{}/api/v1/auth/refresh", self.session.url))
@@ -118,6 +120,26 @@ impl Client {
         self.session.expires_at = part("expires_at")?;
         self.session.refresh_token = part("refresh_token")?;
         self.store.save(&self.session)
+    }
+
+    /// Another domain may have become the main one of the instance. The lock of the session is held.
+    async fn follow_the_instance(&mut self) -> Result<bool> {
+        let Some(url) = crate::pair::moved(&self.http, &self.session.url, &self.session.fingerprint).await
+        else {
+            return Ok(false);
+        };
+        eprintln!("Your Bragnan is now at {}.", clean(&url));
+        self.session.url = url;
+        self.store.save(&self.session)?;
+        Ok(true)
+    }
+
+    /// The server in front of a former address sends everything to the new one.
+    async fn sent_elsewhere(&mut self) -> Result<bool> {
+        let store = self.store.clone();
+        let _held = tokio::task::spawn_blocking(move || store.lock()).await??;
+        let before = std::mem::replace(&mut self.session, self.store.load()?).url;
+        Ok(self.session.url != before || self.follow_the_instance().await?)
     }
 
     pub async fn request(&mut self, method: Method, path: &str) -> Result<RequestBuilder> {
@@ -155,6 +177,10 @@ impl Client {
                 .with_context(|| format!("{} does not answer", self.session.url))?;
             self.gone = answer.status() == StatusCode::UNAUTHORIZED;
             if self.gone && std::mem::take(&mut again) && self.renewed() {
+                continue;
+            }
+            if answer.status().is_redirection() && std::mem::take(&mut again) && self.sent_elsewhere().await?
+            {
                 continue;
             }
             return self.checked(answer).await;

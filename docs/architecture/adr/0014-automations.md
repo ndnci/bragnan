@@ -1,6 +1,6 @@
 # ADR-0014: Automations
 
-Status: Accepted, amended by ADR-0066 · Date: 2026-12-10
+Status: Accepted, amended by ADR-0066 and [ADR-0264](0264-webhooks-from-anyone.md) · Date: 2026-12-10
 
 ## Context
 People want the agent to work without being asked each time: a review every Monday, a task

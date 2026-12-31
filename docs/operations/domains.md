@@ -44,7 +44,8 @@ Bragnan says which case it is in under the list.
 
 Nothing to do. Caddy gets a certificate for a verified domain at its first visit, after asking
 Bragnan (`on_demand_tls` with `ask http://web:3000/api/v1/domains/allowed`), and sends its visitors
-to the main domain. Names Bragnan does not know get no certificate. Ports 80 and 443 must reach
+to the main domain. Services and devices that call `/api/` there are answered, without the cookies
+of a browser. Names Bragnan does not know get no certificate. Ports 80 and 443 must reach
 Caddy for the new names too, which they do when the DNS points to the server.
 
 If you installed before this version, update: the update installs the new `Caddyfile`.
@@ -69,8 +70,8 @@ yourself, with HTTPS: the screen shows the steps. The web app then redirects its
 Send the verified domain to Bragnan's web app, like the main domain, with a certificate. Bragnan's
 web app redirects its visitors to the main domain by itself: it asks the API whether the host is a
 verified domain (once a minute per host) and answers with a `301` (`308` for anything but a read),
-path and query kept. Requests under `/api/` are not redirected; they are served on the main domain
-only.
+path and query kept. Requests under `/api/` are not redirected: they are answered, for the services
+and the devices that still have a former main domain.
 
 With Caddy of your own, the [Caddyfile](../../deploy/compose/Caddyfile) of the installer shows the
 `on_demand_tls` and catch-all blocks to copy.
@@ -90,16 +91,28 @@ or changing the main one is refused on the instance itself. The menu of the owne
 
 ## Making a domain the main one
 
-**Make it the main domain** on a verified domain lists what changes, before anything is done:
+**Make it the main domain** on a verified domain lists what changes, before anything is done. The
+list is made from what this instance really uses, with the exact address to give and a button to
+copy it:
 
-- **Passkeys** belong to a domain: people sign in once with their password or another way, then
-  add a passkey again.
-- **Sign-in apps** registered at Google, Microsoft, Dropbox or a single sign-on provider need the
-  new return addresses, which the window shows (`https://<new domain>/api/v1/oauth/callback` and
-  `https://<new domain>/api/v1/auth/oidc/callback`). Add them before people sign in that way.
-- **Addresses given to other services** (webhooks, mail providers) change to the new domain.
-- **The former main domain** stays as a verified domain that redirects to the new one, so old links
-  keep working.
+- **To change at each service**, by an administrator: the return address at Google, Microsoft,
+  Dropbox or a sign-on provider, the company directory, the chat apps that call Bragnan, the email
+  service of the domain. A return address can be added before the change, beside the current one,
+  so that nobody waits.
+- **For each person to do**: passkeys belong to a domain, so people sign in once another way, then
+  add a passkey again. The list says how many people have a passkey and nothing else: they set a
+  password first, or they cannot come back in. Automations that a service starts, bank accounts and
+  programs that use a key are here too.
+- **What Bragnan does by itself**: Telegram, Viber, Zalo and the events of GitHub get the new
+  address, and computers follow it. Phones and browser extensions offer it.
+
+**Keep the former domain.** It stays as a verified domain, sends its visitors to the new one, and
+Bragnan still answers the services and the devices that call it
+([ADR-0265](../architecture/adr/0265-when-the-main-domain-changes.md)). After the change, the same
+list stays on the screen, and marks **Uses the old address** beside what still comes by it; administrators are also told once a week. Once
+everything is changed, choose **Everything is changed**: the list goes away, and comes back by
+itself if something calls the former domain again. With a proxy of your own, keep sending the
+former domain to Bragnan's web app.
 
 Then your password is asked again when your sign-in is not recent, and:
 
@@ -122,8 +135,8 @@ mail records (MX, SPF, DKIM, DMARC), shown there. One email domain per instance.
 
 ## The audit log
 
-Adding, verifying, using for email, serving on a platform, making main and removing a domain are
-recorded (`admin.domains.*`), with who did it.
+Adding, verifying, using for email, serving on a platform, making main, saying that
+everything is changed and removing a domain are recorded (`admin.domains.*`), with who did it.
 
 ## Troubleshooting
 

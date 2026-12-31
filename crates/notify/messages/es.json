@@ -46,6 +46,8 @@
   "model_instead": "{provider} recomienda {model}.",
   "domain_failing_title": "{domain} ya no lleva a Bragnan",
   "domain_failing_body": "Sus registros DNS han cambiado: ya no apunta a este servidor. Revísalos en Administración, Dominios.",
+  "domain_former_title": "Algo sigue usando {domain}",
+  "domain_former_body": "Ya no es la dirección principal de Bragnan. No se pierde nada. En Administración, Dominios se muestra qué sigue usándola y la dirección que se debe dar en su lugar.",
   "submission_title": "{app} {version} espera revisión",
   "submission_body": "Revísala en Apps, Publicar: allí se listan las comprobaciones, los permisos y los archivos.",
   "published_title": "{app} {version} está publicada",

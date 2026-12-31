@@ -46,6 +46,8 @@
   "model_instead": "{provider} beveelt {model} aan.",
   "domain_failing_title": "{domain} bereikt Bragnan niet langer",
   "domain_failing_body": "De DNS-records zijn gewijzigd: het verwijst niet langer naar deze server. Controleer ze in Beheer, Domeinen.",
+  "domain_former_title": "Iets gebruikt nog steeds {domain}",
+  "domain_former_body": "Het is niet langer het hoofdadres van Bragnan. Er gaat niets verloren. Beheer, Domeinen toont wat er nog gebruik van maakt en welk adres je in plaats daarvan moet opgeven.",
   "submission_title": "{app} {version} wacht op beoordeling",
   "submission_body": "Beoordeel het in Apps, Publiceren: de controles, machtigingen en bestanden staan daar vermeld.",
   "published_title": "{app} {version} is gepubliceerd",
