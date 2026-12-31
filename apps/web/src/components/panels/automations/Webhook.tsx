@@ -91,13 +91,12 @@ export function Webhook({ automation: a }: { automation: Automation }) {
       className="flex flex-col gap-3 border-t border-line pt-4"
       aria-labelledby="automation-webhook-title"
     >
-      <div>
+      <div className="flex flex-col items-start gap-2">
         <h4 id="automation-webhook-title" className="m-0 text-sm font-semibold">
           {t("title")}
         </h4>
-        <p className="m-0 mt-1 text-xs text-muted">
-          {t("help")} <GuideLink page="docs/guide/webhooks" />
-        </p>
+        <p className="m-0 text-xs text-muted">{t("help")}</p>
+        <GuideLink page="docs/guide/webhooks" />
       </div>
       <Select
         size="xs"
@@ -128,7 +127,7 @@ export function Webhook({ automation: a }: { automation: Automation }) {
             {theirs && (
               <PasswordInput
                 size="xs"
-                className="min-w-0 flex-1 sm:max-w-md"
+                className="w-full min-w-0 sm:w-auto sm:max-w-md sm:flex-1"
                 label={t("given")}
                 placeholder="whsec_…"
                 autoComplete="off"
@@ -254,8 +253,8 @@ function Calls({ automation: a }: { automation: Automation }) {
 function Field({ label, value }: { label: string; value: string }) {
   const t = useTranslations("automations.webhook");
   return (
-    <div className="flex items-center gap-2 text-xs">
-      <span className="w-16 shrink-0 font-semibold">{label}</span>
+    <div className="flex flex-wrap items-center gap-2 text-xs sm:flex-nowrap">
+      <span className="w-full shrink-0 font-semibold sm:w-16">{label}</span>
       <code className="min-w-0 flex-1 break-all rounded-md bg-surface px-2 py-1">{value}</code>
       <CopyButton value={value}>
         {({ copied, copy }) => (
