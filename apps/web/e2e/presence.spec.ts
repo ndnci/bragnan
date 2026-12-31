@@ -4283,6 +4283,9 @@ test("drives: a WebDAV drive is connected, browsed in Files, searched and copied
   await placeIn(files, "All files");
   await files.getByRole("textbox", { name: "Search by name" }).fill("Garden");
   await expect(filesIn(files)).toContainText("Garden plan.txt");
+  // First what was searched, then the window.
+  await page.keyboard.press("Escape");
+  await expect(files.getByRole("textbox", { name: "Search by name" })).toHaveValue("");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
