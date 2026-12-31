@@ -2247,7 +2247,8 @@
       "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://).",
       "goal_under_way": "Esta conversación ya tiene una meta en curso.",
       "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
-      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una."
+      "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una.",
+      "cannot_move": "Este servicio de correo no ofrece una forma segura de mover un correo. No se ha movido nada."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."

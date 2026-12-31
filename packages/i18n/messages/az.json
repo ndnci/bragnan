@@ -2247,7 +2247,8 @@
       "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
-      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin."
+      "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
+      "cannot_move": "Bu e-poçt xidmətində məktubu təhlükəsiz köçürmək imkanı yoxdur. Heç nə köçürülmədi."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."

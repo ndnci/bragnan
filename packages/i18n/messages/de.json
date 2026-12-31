@@ -2247,7 +2247,8 @@
       "authorize_url": "Gib die Adresse der Anmeldeseite ein (https://).",
       "goal_under_way": "Für diese Unterhaltung ist bereits ein Ziel in Bearbeitung.",
       "goal_private": "Eine private Unterhaltung hat kein Ziel: Nichts davon wird aufbewahrt.",
-      "goals_full": "{$goalsOpen} Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf."
+      "goals_full": "{$goalsOpen} Ziele sind bereits in Bearbeitung. Warte, bis eines endet, oder gib eines auf.",
+      "cannot_move": "Dieser E-Mail-Dienst bietet keine sichere Möglichkeit, eine E-Mail zu verschieben. Es wurde nichts verschoben."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."

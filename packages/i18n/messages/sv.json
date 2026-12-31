@@ -2247,7 +2247,8 @@
       "authorize_url": "Ange adressen till inloggningssidan (https://).",
       "goal_under_way": "Den här konversationen har redan ett mål på gång.",
       "goal_private": "En privat konversation har inget mål: inget av den sparas.",
-      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett."
+      "goals_full": "{$goalsOpen} mål pågår redan. Vänta på att ett avslutas, eller ge upp ett.",
+      "cannot_move": "Den här e-posttjänsten har inget säkert sätt att flytta ett e-postmeddelande. Inget flyttades."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."

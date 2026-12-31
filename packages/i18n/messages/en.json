@@ -2247,7 +2247,8 @@
       "authorize_url": "Enter the address of the sign-in page (https://).",
       "goal_under_way": "This conversation already has a goal under way.",
       "goal_private": "A private conversation has no goal: nothing of it is kept.",
-      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up."
+      "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
+      "cannot_move": "This email service has no safe way to move an email. Nothing was moved."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."

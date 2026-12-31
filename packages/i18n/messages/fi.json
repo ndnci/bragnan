@@ -2247,7 +2247,8 @@
       "authorize_url": "Anna kirjautumissivun osoite (https://).",
       "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
       "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
-      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä."
+      "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
+      "cannot_move": "Tässä sähköpostipalvelussa ei ole turvallista tapaa siirtää sähköpostia. Mitään ei siirretty."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."

@@ -2247,7 +2247,8 @@
       "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
       "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
       "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
-      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin."
+      "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
+      "cannot_move": "Bu e-posta hizmetinde bir e-postayı güvenle taşımanın yolu yok. Hiçbir şey taşınmadı."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."

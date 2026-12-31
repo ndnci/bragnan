@@ -2247,7 +2247,8 @@
       "authorize_url": "Skriv inn adressen til innloggingssiden (https://).",
       "goal_under_way": "Denne samtalen har allerede et mål i gang.",
       "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
-      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett."
+      "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
+      "cannot_move": "Denne e-posttjenesten har ingen trygg måte å flytte en e-post på. Ingenting ble flyttet."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."

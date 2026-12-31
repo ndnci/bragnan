@@ -2247,7 +2247,8 @@
       "authorize_url": "Voer het adres van de inlogpagina in (https://).",
       "goal_under_way": "Voor dit gesprek loopt al een doel.",
       "goal_private": "Een privégesprek heeft geen doel: er wordt niets van bewaard.",
-      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op."
+      "goals_full": "Er lopen al {$goalsOpen} doelen. Wacht tot er een eindigt, of geef er een op.",
+      "cannot_move": "Deze e-maildienst heeft geen veilige manier om een e-mail te verplaatsen. Er is niets verplaatst."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."

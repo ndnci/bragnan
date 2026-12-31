@@ -2247,7 +2247,8 @@
       "authorize_url": "Inserisci l'indirizzo della pagina di accesso (https://).",
       "goal_under_way": "Questa conversazione ha già un obiettivo in corso.",
       "goal_private": "Una conversazione privata non ha obiettivi: non se ne conserva nulla.",
-      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno."
+      "goals_full": "{$goalsOpen} obiettivi sono già in corso. Aspetta che uno finisca o rinuncia a uno.",
+      "cannot_move": "Questo servizio email non offre un modo sicuro per spostare un’email. Non è stato spostato nulla."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."

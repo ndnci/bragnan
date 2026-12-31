@@ -2247,7 +2247,8 @@
       "authorize_url": "请输入登录页面的地址（https://）。",
       "goal_under_way": "此对话已有一个正在进行的目标。",
       "goal_private": "私密对话没有目标：其中的内容不会保留。",
-      "goals_full": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。"
+      "goals_full": "已有 {$goalsOpen} 个目标正在进行中。请等待其中一个结束，或放弃一个。",
+      "cannot_move": "此邮件服务没有安全移动邮件的方法。没有移动任何邮件。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"

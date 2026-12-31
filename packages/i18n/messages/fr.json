@@ -2247,7 +2247,8 @@
       "authorize_url": "Saisissez l’adresse de la page de connexion (https://).",
       "goal_under_way": "Cette conversation a déjà un objectif en cours.",
       "goal_private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
-      "goals_full": "{$goalsOpen} objectifs sont déjà en cours. Attendez la fin de l’un d’eux, ou abandonnez-en un."
+      "goals_full": "{$goalsOpen} objectifs sont déjà en cours. Attendez la fin de l’un d’eux, ou abandonnez-en un.",
+      "cannot_move": "Ce service d’e-mail n’a pas de moyen sûr de déplacer un e-mail. Rien n’a été déplacé."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
