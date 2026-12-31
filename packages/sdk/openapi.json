@@ -5245,6 +5245,69 @@
         }
       }
     },
+    "/api/v1/admin/updates/pictures/{sha256}": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "A picture of the release notes. The server downloads it when somebody looks at it, never beforehand, checks\nthat it is the one of the signed list and keeps it in memory for a while: nothing is written on disk, and\nthe browser never speaks to where it comes from.",
+        "operationId": "getReleasePicture",
+        "parameters": [
+          {
+            "name": "sha256",
+            "in": "path",
+            "description": "Its SHA-256, from the notes of a version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/users": {
       "get": {
         "tags": [
@@ -68608,6 +68671,13 @@
               "type": "string"
             }
           },
+          "pictures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleasePicture"
+            },
+            "description": "What the notes show, each under one of their items."
+          },
           "rollback": {
             "type": "string",
             "description": "`safe`: the previous version can run on the updated database. `restore`: going back means\nrestoring the backup made before updating."
@@ -68659,6 +68729,80 @@
           "wanted": {
             "$ref": "#/components/schemas/ReleaseNotesAs",
             "description": "What is wanted of its notes, in the language of the person's app."
+          }
+        }
+      },
+      "ReleasePicture": {
+        "type": "object",
+        "description": "A screen of a version, or what it was and what it became.",
+        "required": [
+          "item",
+          "caption",
+          "after"
+        ],
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/ReleaseShot"
+          },
+          "before": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ReleaseShot",
+                "description": "The same screen before the change; none for something new."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "caption": {
+            "type": "string",
+            "description": "What it shows, in English."
+          },
+          "item": {
+            "type": "integer",
+            "description": "The item of the notes it goes with, counted from 0 over all their lists.",
+            "minimum": 0
+          }
+        }
+      },
+      "ReleasePictureFile": {
+        "type": "object",
+        "description": "A picture this instance serves: `getReleasePicture` gives it by its SHA-256.",
+        "required": [
+          "sha256",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "ReleaseShot": {
+        "type": "object",
+        "description": "The same screen in both themes.",
+        "required": [
+          "light",
+          "dark"
+        ],
+        "properties": {
+          "dark": {
+            "$ref": "#/components/schemas/ReleasePictureFile"
+          },
+          "light": {
+            "$ref": "#/components/schemas/ReleasePictureFile"
           }
         }
       },

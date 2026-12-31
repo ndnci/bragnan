@@ -5,8 +5,9 @@ use std::collections::BTreeMap;
 
 use axum::{
     Json,
-    extract::{Query, State},
+    extract::{Path, Query, State},
     http::StatusCode,
+    response::IntoResponse,
 };
 use bragnan_agent::private::Private;
 use bragnan_agent::release_notes::Wanted;
@@ -22,7 +23,7 @@ use utoipa::{IntoParams, ToSchema};
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
-    routes::runs::CreatedRun,
+    routes::{app_store::picture_headers, runs::CreatedRun},
     state::AppState,
 };
 
@@ -39,6 +40,9 @@ pub struct ReleaseDto {
     pub date: String,
     /// Release notes by language (`en`, `fr`, …), plain text.
     pub notes: BTreeMap<String, String>,
+    /// What the notes show, each under one of their items.
+    #[serde(default)]
+    pub pictures: Vec<PictureDto>,
     /// Image digests (`sha256:…`) by image (`server`, `web`).
     pub images: BTreeMap<String, String>,
     pub url: Option<String>,
@@ -48,6 +52,37 @@ pub struct ReleaseDto {
     /// restoring the backup made before updating.
     pub rollback: String,
     pub breaking: bool,
+}
+
+/// A screen of a version, or what it was and what it became.
+#[derive(Serialize, Deserialize, ToSchema)]
+#[schema(as = ReleasePicture)]
+pub struct PictureDto {
+    /// The item of the notes it goes with, counted from 0 over all their lists.
+    pub item: usize,
+    /// What it shows, in English.
+    pub caption: String,
+    /// The same screen before the change; none for something new.
+    #[serde(default)]
+    pub before: Option<ShotDto>,
+    pub after: ShotDto,
+}
+
+/// The same screen in both themes.
+#[derive(Serialize, Deserialize, ToSchema)]
+#[schema(as = ReleaseShot)]
+pub struct ShotDto {
+    pub light: PictureFileDto,
+    pub dark: PictureFileDto,
+}
+
+/// A picture this instance serves: `getReleasePicture` gives it by its SHA-256.
+#[derive(Serialize, Deserialize, ToSchema)]
+#[schema(as = ReleasePictureFile)]
+pub struct PictureFileDto {
+    pub sha256: String,
+    pub width: u32,
+    pub height: u32,
 }
 
 #[derive(Serialize, Deserialize, ToSchema)]
@@ -467,6 +502,55 @@ pub async fn history(
         pages,
         total,
     }))
+}
+
+/// The pictures of the last verified list, with where each is kept.
+async fn pictured(state: &AppState) -> Result<Vec<bragnan_releases::PictureFile>, Error> {
+    let (published, releases): (Value, Value) =
+        sqlx::query_as("SELECT published, releases FROM update_status")
+            .fetch_one(state.db.system())
+            .await
+            .map_err(db_err)?;
+    Ok([published, releases]
+        .into_iter()
+        .filter_map(|list| serde_json::from_value::<Vec<bragnan_releases::Release>>(list).ok())
+        .flatten()
+        .flat_map(|r| r.pictures)
+        .flat_map(|p| p.files().cloned().collect::<Vec<_>>())
+        .collect())
+}
+
+/// A picture of the release notes. The server downloads it when somebody looks at it, never beforehand, checks
+/// that it is the one of the signed list and keeps it in memory for a while: nothing is written on disk, and
+/// the browser never speaks to where it comes from.
+#[utoipa::path(get, operation_id = "getReleasePicture", path = "/api/v1/admin/updates/pictures/{sha256}", tag = "health",
+    params(("sha256" = String, Path, description = "Its SHA-256, from the notes of a version")),
+    responses((status = 200, content_type = "image/png", body = Vec<u8>), (status = 403, body = Problem),
+              (status = 404, body = Problem), (status = 503, body = Problem)))]
+pub async fn picture(
+    State(state): State<AppState>,
+    _: Authed,
+    Path(sha256): Path<String>,
+) -> ApiResult<impl IntoResponse> {
+    let file = pictured(&state)
+        .await?
+        .into_iter()
+        .find(|f| f.sha256 == sha256)
+        .ok_or_else(Error::not_found)?;
+    let production = state.cfg.mode == bragnan_core::config::Mode::Production;
+    let (bytes, kind) = bragnan_apps::remote::picture_kept(&format!("sha256:{sha256}"), async || {
+        bragnan_releases::picture(&file, production)
+            .await
+            .map(|bytes| (bytes, "image/png"))
+    })
+    .await
+    .map_err(|_| {
+        Error::new(
+            bragnan_core::ErrorKind::Unavailable,
+            "This picture could not be downloaded.",
+        )
+    })?;
+    Ok((picture_headers(kind), bytes))
 }
 
 #[derive(Deserialize, ToSchema)]
