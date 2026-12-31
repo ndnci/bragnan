@@ -2,11 +2,11 @@
  * The person's files, as on the web: folders, favorites and the trash, a search, and for each file what can be done with
  * it. A file opens in another app of the phone.
  */
-import { useDeferredValue, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { useCallback, useDeferredValue, useState } from "react";
+import { BackHandler, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
 import { inUnit } from "@bragnan/client/measure";
@@ -135,6 +135,24 @@ export default function Files() {
   const files = listing.data?.files ?? [];
   const inFolder = view === "all" && !q;
   const path = [...(listing.data?.path ?? []), ...(listing.data?.folder ? [listing.data.folder] : [])];
+
+  const goTo = useCallback((folder: string | null) => {
+    setNote(undefined);
+    setHere(folder);
+  }, []);
+  // The way back of the phone goes up one folder first, as in the files of the phone itself.
+  const inside = inFolder && here !== null;
+  const above = path.at(-2)?.id ?? null;
+  useFocusEffect(
+    useCallback(() => {
+      if (!inside) return;
+      const back = BackHandler.addEventListener("hardwareBackPress", () => {
+        goTo(above);
+        return true;
+      });
+      return () => back.remove();
+    }, [inside, above, goTo]),
+  );
 
   /** What is done to a file and to a folder alike. */
   const commonWays = (f: Entry | Folder): (Answer<Way> | false)[] => [
@@ -266,7 +284,7 @@ export default function Files() {
                   accessibilityState={{ selected: last }}
                   disabled={last}
                   hitSlop={10}
-                  onPress={() => setHere(p.id)}
+                  onPress={() => goTo(p.id)}
                   style={styles.step}
                 >
                   <Text numberOfLines={1} style={[styles.place, { color: last ? theme.text : theme.accent }]}>
@@ -287,7 +305,7 @@ export default function Files() {
             onPress={() => {
               setWords("");
               setView("all");
-              setHere(f.id);
+              goTo(f.id);
             }}
             style={styles.opens}
           >
