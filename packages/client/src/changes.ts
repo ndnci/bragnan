@@ -15,7 +15,6 @@ const KINDS = [
   "copies",
   "comments",
   "guidance",
-  "files",
   "pages",
   "tasks",
   "files",

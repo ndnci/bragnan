@@ -85,7 +85,6 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   // The screen of the notes of a file, with its comments; not the text being written ("file-text").
   comments: [["file"]],
   guidance: [["guidance"]],
-  files: [["files"]],
   pages: [["pages"]],
   tasks: [["tasks"], ["inbox"]],
   files: [["files"], ["file"]],
