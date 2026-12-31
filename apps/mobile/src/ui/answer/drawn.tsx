@@ -1,20 +1,16 @@
-import { memo, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useMemo, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import Svg, { Circle, Defs, G, Marker, Path, Rect, Text as Ink, TSpan } from "react-native-svg";
-import { useLocale, useTranslations } from "use-intl";
+import Svg, { Defs, G, Marker, Path, Rect, Text as Ink, TSpan } from "react-native-svg";
+import { useTranslations } from "use-intl";
 import { mix } from "@bragnan/client/chart";
 import { layoutDiagram } from "@bragnan/client/diagram";
-import { framed, mapLink, project, shades, WORLD, type World } from "@bragnan/client/map";
-import type { ColorsView, DiagramView, GalleryView, MapView } from "@bragnan/client/views";
-import shapes from "@bragnan/client/world.json";
+import type { ColorsView, DiagramView, GalleryView } from "@bragnan/client/views";
 import { Carousel, Grid, type Shown, webPicture } from "../pictures";
 import { useTheme } from "../theme";
-import { useAnswer, useWrite } from "./context";
-import { Act, Frame, Line, Small, useWidth } from "./parts";
+import { useAnswer } from "./context";
+import { Frame, Small, useWidth } from "./parts";
 import { Text } from "@/ui/Text";
-
-const world = shapes as unknown as World;
 
 /** Boxes and arrows. */
 export function Diagram(view: DiagramView) {
@@ -125,110 +121,6 @@ export function Diagram(view: DiagramView) {
   );
 }
 
-/** The countries a map has no word on: drawn once, whatever is over them. */
-const Land = memo(function Land({ fill, stroke, line }: { fill: string; stroke: string; line: number }) {
-  return Object.entries(world.shapes).map(([code, d]) => (
-    <Path key={code} d={d} fill={fill} stroke={stroke} strokeWidth={line} />
-  ));
-});
-
-/** Places on the world, drawn on the phone: no map service learns what is looked at. */
-export function MapOf({ title, points = [], countries = [], ...measure }: MapView) {
-  const t = useTranslations("views");
-  const locale = useLocale();
-  const theme = useTheme();
-  const write = useWrite();
-  const [wide, onLayout] = useWidth();
-  const [x, y, width, height] = useMemo(() => framed(points, countries, world), [points, countries]);
-  const unit = width / (wide || 340);
-  const shade = shades(countries);
-  const nameOf = useMemo(() => regionNames(locale), [locale]);
-  const said = countries.map((c) =>
-    [c.label ?? nameOf(c.code), c.value !== undefined && write(c.value, measure)].filter(Boolean).join(": "),
-  );
-  return (
-    <Frame title={title}>
-      <View
-        onLayout={onLayout}
-        accessible
-        accessibilityRole="image"
-        accessibilityLabel={[title ?? t("map"), ...points.map((p) => p.label), ...said].join(". ")}
-        style={[styles.map, { aspectRatio: WORLD.width / WORLD.height, backgroundColor: theme.bg }]}
-      >
-        {wide > 0 && (
-          <Svg
-            width={wide}
-            height={(wide * WORLD.height) / WORLD.width}
-            viewBox={`${x} ${y} ${width} ${height}`}
-          >
-            <Land fill={theme.line} stroke={theme.surface} line={0.7 * unit} />
-            {countries.map((c, i) => {
-              const fill = mix(theme.chart[0]!, theme.surface, shade(c.value));
-              const [shape, dot] = [world.shapes[c.code], world.dots[c.code]];
-              if (shape)
-                return <Path key={i} d={shape} fill={fill} stroke={theme.surface} strokeWidth={0.7 * unit} />;
-              return dot && <Circle key={i} cx={dot[0]} cy={dot[1]} r={5 * unit} fill={fill} />;
-            })}
-            {points.map((p, i) => {
-              const [cx, cy] = project(p.lat, p.lng);
-              // Near the end of the map, the name goes on the other side of its place.
-              const before = cx > x + width * 0.7;
-              const name = {
-                x: cx + (before ? -8 : 8) * unit,
-                y: cy - 6 * unit,
-                textAnchor: before ? ("end" as const) : ("start" as const),
-                fontSize: 11.5 * unit,
-                fontWeight: "600" as const,
-                fill: theme.text,
-              };
-              return (
-                <G key={i}>
-                  <Circle cx={cx} cy={cy} r={10 * unit} fill={theme.accent} opacity={0.25} />
-                  <Circle cx={cx} cy={cy} r={4.5 * unit} fill={theme.accent} />
-                  {points.length <= 12 && (
-                    <>
-                      {/* A little of the background around the letters, under them. */}
-                      <Ink {...name} stroke={theme.bg} strokeWidth={3 * unit} strokeLinejoin="round">
-                        {p.label}
-                      </Ink>
-                      <Ink {...name}>{p.label}</Ink>
-                    </>
-                  )}
-                </G>
-              );
-            })}
-          </Svg>
-        )}
-      </View>
-      {points.map((p, i) => (
-        <View key={i} style={styles.place}>
-          <View style={styles.grow}>
-            <Text style={[styles.strong, { color: theme.text }]}>{p.label}</Text>
-            {p.text && <Line style={{ color: theme.muted }}>{p.text}</Line>}
-          </View>
-          <Act label={t("openMap")} onPress={() => void Linking.openURL(mapLink(p)).catch(() => undefined)} />
-        </View>
-      ))}
-      {said.length > 0 && (
-        <Small>
-          {said.slice(0, 12).join(" · ")}
-          {said.length > 12 ? "…" : ""}
-        </Small>
-      )}
-    </Frame>
-  );
-}
-
-/** The name of a country from its code; the code itself where the phone does not know them. */
-function regionNames(locale: string): (code: string) => string {
-  try {
-    const names = new Intl.DisplayNames(locale, { type: "region" });
-    return (code) => names.of(code) ?? code;
-  } catch {
-    return (code) => code;
-  }
-}
-
 /** Pictures of Files or of pages; one press shows a picture as large as the screen. */
 export function Gallery({ title, items, layout }: GalleryView) {
   const { id } = useAnswer();
@@ -273,9 +165,6 @@ export function Colors({ title, items }: ColorsView) {
 
 const styles = StyleSheet.create({
   diagram: { flexGrow: 1, justifyContent: "center" },
-  map: { width: "100%", overflow: "hidden", borderRadius: 8, direction: "ltr" },
-  place: { flexDirection: "row", alignItems: "center", gap: 10 },
-  grow: { flex: 1 },
   strong: { fontSize: 14, fontWeight: "600" },
   gallery: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   color: { flexBasis: "29%", flexGrow: 1, maxWidth: "48%", gap: 3 },

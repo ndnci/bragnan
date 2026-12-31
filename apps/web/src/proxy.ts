@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { PAGE, STREETS } from "@bragnan/maps";
 import { elsewhere, hostName, redirectTarget } from "@/lib/hostRedirect";
 import { playerFrames } from "@/lib/playerFrames";
 import { checkFrame } from "@/lib/robotCheckFrame";
@@ -58,6 +59,16 @@ export async function proxy(request: NextRequest) {
     response.headers.set(
       "content-security-policy",
       "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    return response;
+  }
+  // The page of the streets of a map (ADR-0280), in a frame of an answer or in the phone app: its script, and the one
+  // service its streets come from.
+  if (request.nextUrl.pathname === PAGE) {
+    const response = NextResponse.next();
+    response.headers.set(
+      "content-security-policy",
+      `default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src ${STREETS.origin}; frame-ancestors 'self'; base-uri 'none'; form-action 'none'`,
     );
     return response;
   }

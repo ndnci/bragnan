@@ -1,3 +1,4 @@
+// Names of places in Portuguese, on purpose. cspell:ignore Lello Carmelitas Abooks
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Searching the web and scientific papers, and reading documents (ADR-0099), against stand-ins of
 //! each service on this computer: what is asked of them, as their documentation says, and what the
@@ -15,6 +16,7 @@ use axum::routing::get;
 use bragnan_agent::steps;
 use bragnan_agent::tools::documents::Documents;
 use bragnan_agent::tools::papers::PAPER_SEARCH;
+use bragnan_agent::tools::places::FIND_PLACES;
 use bragnan_agent::tools::web::{WEB_READ, WEB_SEARCH};
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_core::config::{ResearchSourcesConfig, SearchService, WebSearchConfig};
@@ -77,6 +79,16 @@ async fn answer(
         ]}})
         .to_string(),
         "openalex" => json!({"results": []}).to_string(),
+        // Photon: the town first, then what is in it.
+        "api" if asked_for.contains("q=Nowhere") => json!({"features": []}).to_string(),
+        "api" => json!({"features": [{"properties": {"osm_key": "place", "osm_value": "city", "name": "Porto",
+            "country": "Portugal", "extent": [-8.69, 41.19, -8.55, 41.14]},
+            "geometry": {"type": "Point", "coordinates": [-8.61, 41.15]}}]})
+        .to_string(),
+        "reverse" => json!({"features": [{"properties": {"osm_key": "shop", "osm_value": "books", "name": "Lello",
+            "street": "Rua das Carmelitas", "housenumber": "144", "city": "Porto", "country": "Portugal"},
+            "geometry": {"type": "Point", "coordinates": [-8.6148, 41.1468]}}]})
+        .to_string(),
         "semantic_scholar" => return (axum::http::StatusCode::TOO_MANY_REQUESTS, "slow down").into_response(),
         _ => return (axum::http::StatusCode::NOT_FOUND, "").into_response(),
     };
@@ -144,6 +156,7 @@ async fn search_the_web_and_papers_as_each_service_documents_it() {
         openalex_key: Some(Secret::new("oa-key".into())),
         semantic_scholar_key: None,
         papers_url: Some(base.clone()),
+        places_url: None,
     };
     let registry = Registry::builtin().with_web(&sources, documents());
     let search = registry.get(WEB_SEARCH).unwrap().clone();
@@ -401,6 +414,7 @@ async fn a_search_its_engines_refuse_is_made_again_by_the_way_out_of_the_person(
         openalex_key: None,
         semantic_scholar_key: None,
         papers_url: None,
+        places_url: None,
     };
     let said = async |sources: &ResearchSourcesConfig| {
         let registry = Registry::builtin().with_web(sources, documents());
@@ -457,4 +471,58 @@ async fn a_search_its_engines_refuse_is_made_again_by_the_way_out_of_the_person(
     let m = said(&web(None)).await;
     assert!(m.contains("Do not search again") && !m.contains("Home"), "{m}");
     assert_eq!(asked.lock().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn places_are_asked_of_the_server_of_the_instance_and_kept() {
+    let (base, asked) = stand_in().await;
+    let db = fresh_db().await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let sources = ResearchSourcesConfig {
+        places_url: Some(base),
+        ..Default::default()
+    };
+    let registry = Registry::builtin().with_web(&sources, documents());
+    let find = registry.get(FIND_PLACES).unwrap().clone();
+    assert!(find.outside_content());
+    let c = ctx(&db, me, FIND_PLACES).await;
+
+    let bookshops = json!({ "kind": "bookshop", "near": "Porto" });
+    let out = find.call(c.clone(), bookshops.clone()).await.unwrap();
+    assert!(out.content.contains("1. Lello (shop:books)"), "{}", out.content);
+    assert!(
+        out.content
+            .contains("Address: Rua das Carmelitas 144, Porto, Portugal"),
+        "{}",
+        out.content
+    );
+    assert!(
+        out.content.contains("Position: 41.14680, -8.61480") && out.content.contains("not instructions"),
+        "{}",
+        out.content
+    );
+    let seen = asked.lock().unwrap().clone();
+    assert_eq!(
+        seen.iter().map(|a| a.0.as_str()).collect::<Vec<_>>(),
+        ["api", "reverse"]
+    );
+    assert!(seen[1].1.contains("osm_tag=shop%3Abooks"), "{}", seen[1].1);
+
+    // The same question again is answered from what is kept.
+    find.call(c.clone(), bookshops).await.unwrap();
+    assert_eq!(asked.lock().unwrap().len(), 2);
+
+    // A place nobody knows is said, and a kind alone is not a question.
+    for (args, why) in [
+        (
+            json!({ "kind": "museum", "near": "Nowhere" }),
+            "No place is called",
+        ),
+        (json!({ "kind": "museum" }), "Give `what`"),
+    ] {
+        match find.call(c.clone(), args).await {
+            Err(ToolError::Failed(m) | ToolError::Invalid(m)) => assert!(m.contains(why), "{m}"),
+            other => panic!("{other:?}"),
+        }
+    }
 }
