@@ -13394,7 +13394,10 @@
       "copy_data": "Verileri bir tabloya kopyala",
       "list_data_copies": "Veri kopyalarını gör",
       "list_pages": "Sayfalara bakın",
-      "change_page": "Bir sayfa oluşturun veya değiştirin"
+      "change_page": "Bir sayfa oluşturun veya değiştirin",
+      "find_things": "Bir şeyi adresinden veya adından bul",
+      "delete_things": "Şeyleri sil",
+      "addresses_remove": "Bir adresi kaldır"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -13574,7 +13577,10 @@
       "copy_data": "Bağlı bir hizmetin tuttuğu verileri arka planda tablolarınızdan birine kopyalar.",
       "list_data_copies": "Bağlı hizmetlerinizden gelen kopyaların nerede olduğunu ve birinin neden takıldığını okur.",
       "list_pages": "Sayfalarınızın listesini ve birinin içeriğini okur.",
-      "change_page": "Sizin için bir sayfa oluşturur veya bir sayfadaki içeriği ekler, değiştirir ve kaldırır."
+      "change_page": "Sizin için bir sayfa oluşturur veya bir sayfadaki içeriği ekler, değiştirir ve kaldırır.",
+      "find_things": "Yapıştırdığınız bir Bragnan adresinin arkasında ne olduğunu söyler veya adından neye sahip olduğunuzu bulur.",
+      "delete_things": "Silmesini istediğiniz şeyleri siler: kasa öğeleri, otomasyonlar, tablolar, sayfalar, beceriler, dosyalar…",
+      "addresses_remove": "Takma adlarınızdan birini veya geçici adreslerinizden birini kaldırır."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -13736,8 +13742,8 @@
       "list_tables": "Tablolarınızın ve alanlarınızda paylaşılanların adlarını, kaç satıra sahip olduklarını ve birinin sütunlarını okur. Hiçbir şeyi değiştirmez.",
       "find_rows": "Tablolarınızdan birinin satırlarını koşullar, kelimeler ve bir sıra ile bulur veya onları sayar ve sayılarını toplar. Tablolarınızı ve alanlarınızda paylaşılanları okur ve hiçbir şeyi değiştirmez.",
       "save_rows": "Tablolarınızdan birine satır ekler veya orada olanları değiştirir: tümü veya biri yanlışsa hiçbiri. Zaten orada olan bir satır tekrar eklenmek yerine değiştirilir. Her değişiklik, onu yapan istekle birlikte satırın geçmişinde kalır. Paylaşılan bir alanda, diğerleri onu görür. Bir parola veya anahtar reddedilir.",
-      "delete_rows": "Bir tablonun satırlarını geçmişleriyle birlikte kalıcı olarak siler: geri getirilemezler. Önce satırların adlarını görürsünüz. Sütunlar ve tablonun kendisi yalnızca sizin tarafınızdan, onların ekranında silinir.",
-      "change_table": "Takip ettiğiniz şeye uygun sütunlarla yeni bir tablo oluşturur veya birini değiştirir: adını, sütunlarını, seçeneklerini. Asla bir hücreyi boşaltmaz ve asla bir sütunu veya tabloyu silmez: bunu siz onların ekranında yaparsınız.",
+      "delete_rows": "Bir tablonun satırlarını geçmişleriyle birlikte kalıcı olarak siler: geri getirilemezler. Önce satırların adlarını görürsünüz. Tabloyu ve sütunlarını korur.",
+      "change_table": "Takip ettiğiniz şeye uygun sütunlarla yeni bir tablo oluşturur veya bir tabloyu değiştirir: adını, sütunlarını, seçeneklerini. Hiçbir hücreyi asla boşaltmaz. Bir sütunu veya tabloyu silmek başka bir eylemdir ve her seferinde size sorar.",
       "my_browser_read": "İzin verdiğiniz bir siteyi gösteren sekmeleri listeler, böyle bir sitenin sayfasını yeni bir sekmede açar ve metnini okur. Bu sizin kendi tarayıcınızdır: site sizi ziyaret ettiğinizdeki gibi tanır. Yalnızca Bragnan uzantısında seçtiğiniz siteler; diğer sekmelerinizi, geçmişinizi veya çerezlerinizi görmez. Her site için seçtiğiniz şekilde, orada veya Bragnan'da size sorar ve onayınız o istek için geçerlidir, en fazla {$computerLookMinutes} dakika. Parola, kod veya banka kartı alanındaki hiçbir şeyi asla okumaz.",
       "my_browser_act": "Kendi tarayıcınızda bir sayfada bir düğmeye basar, bir alanı doldurur, bir listeden seçim yapar, kaydırır veya geri gider, her seferinde bir işlem yapar ve her işlemden sonra sayfayı okur. Yalnızca Bragnan uzantısında izin verdiğiniz sitelerde. Her zaman sorar: tarayıcıda veya Bragnan'da verdiğiniz onay, o istek ve o site için geçerlidir, en fazla {$computerLookMinutes} dakika ve bu süre içinde yaptığı her şeyi kapsar. O sitede yapabildiğiniz her şeyi o da yapabilir: gönderme, satın alma veya silme. Sayfanın etrafındaki bir çerçeve, çalıştığında bunu belirtir ve durdurma düğmesi bulunur. Parola, kod veya banka kartı alanını asla doldurmaz ve bunları içeren bir formu asla göndermez: o kısmı siz yaparsınız.",
       "my_phone": "Telefonunuzdaki Bragnan uygulamasından bir şey ister: nerede olduğu, seçtiğiniz bir kişi, takvimlerinde en fazla {$phoneDays} günlük dönemdeki etkinlikler veya eklenecek bir etkinlik. Uygulama nedenini söyler, ne gönderileceğini gösterir ve yalnızca siz düğmeye bastığınızda gönderir: hiçbir şey kendiliğinden verilmez ve yalnızca uygulamayı kullanırken çalışır. Tam konumunuz istenmezse, yaklaşık bir kilometreye yuvarlanır. Soru bir gün bekler, ardından istek onsuz devam eder.",
@@ -13754,7 +13760,10 @@
       "copy_data": "APIs bölümünde bağladığınız bir hizmetin tüm listesini, örneğin bir Notion veritabanını veya bir Airtable tablosunu, tablolarınızdan birine kopyalar. Başlamadan önce ilk sayfayı okur, ardından bu sunucu arka planda, hizmet için yeterince yavaş bir şekilde devam eder. Bir hatadan sonra son satırdan devam eder ve hiçbir satır iki kez eklenmez. Bu tek bir kopyadır: hizmetteki sonraki değişiklikler gelmez. Hizmette hiçbir şey yazılmaz veya silinmez ve anahtarınız başka hiçbir yere gitmez. Paylaşılan bir alanda diğerleri satırları görür.",
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
-      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir ve widget'larını ekler, değiştirir veya kaldırır. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Asla bir sayfayı silmez: bunu sayfalarınızın ekranında siz yaparsınız. Orada kendinizin açamayacağı hiçbir şeyi gösteremez."
+      "change_page": "Bir sayfa oluşturur, ona başka bir ad, simge veya renk verir ve istediğinizde bileşenlerini ekler, değiştirir veya kaldırır. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak gider. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Kendiniz açamayacağınız hiçbir şeyi orada gösteremez.",
+      "find_things": "Bragnan'daki bir şeyin adresini yapıştırın veya adını verin: bir kasa öğesi, bir dosya, bir görev, bir tablo, bir sayfa, bir otomasyon, bir beceri, bir uygulama. Bragnan bunun ne tür bir şey olduğunu, adını, durumu veya boyutu gibi birkaç bilgiyi ve onu neyin kullandığını okur. Bir kasa öğesinin parolasını veya anahtarını asla okumaz ve yalnızca kendiniz açabileceğiniz şeyleri görür. Hiçbir şeyi değiştirmez.",
+      "delete_things": "İstediğiniz şeyleri, birini veya birkaçını birden kalıcı olarak siler: kasa öğeleri, otomasyonlar, tablolar veya sütunları, sayfalar, kişiler, beceriler, paketler ve uygulamalar. Dosyalar ve klasörler, geri koyabileceğiniz çöp kutusuna gider. Önce her şeyin adını ve onu neyin kullandığını görürsünüz ve her seferinde yanıt verirsiniz; bir kasa öğesi için hiçbir ayar sizin adınıza yanıt vermez. Bunlardan biri silinemezse hiçbiri silinmez. Bir uygulamanın sakladığı şeyler, yeniden yüklerseniz diye kalır. Parola yöneticinizden gelen veya birinin sizinle paylaştığı bir öğe asla silinmez.",
+      "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz."
     }
   },
   "notFound": {

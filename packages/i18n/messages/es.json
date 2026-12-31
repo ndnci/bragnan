@@ -13394,7 +13394,10 @@
       "copy_data": "Copiar datos en una tabla",
       "list_data_copies": "Ver las copias de datos",
       "list_pages": "Ver las páginas",
-      "change_page": "Crear o cambiar una página"
+      "change_page": "Crear o cambiar una página",
+      "find_things": "Encontrar algo por su dirección o nombre",
+      "delete_things": "Eliminar cosas",
+      "addresses_remove": "Eliminar una dirección"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -13574,7 +13577,10 @@
       "copy_data": "Copia lo que contiene un servicio conectado en una de tus tablas, en segundo plano.",
       "list_data_copies": "Lee dónde están las copias de tus servicios conectados y por qué una está atascada.",
       "list_pages": "Lee la lista de tus páginas y lo que contiene una de ellas.",
-      "change_page": "Crea una página para ti, o añade, cambia y elimina lo que hay en una."
+      "change_page": "Crea una página para ti, o añade, cambia y elimina lo que hay en una.",
+      "find_things": "Dice qué hay detrás de una dirección de Bragnan que pegas, o encuentra lo que tienes por su nombre.",
+      "delete_things": "Elimina lo que le pides que elimine: elementos de la bóveda, automatizaciones, tablas, páginas, skills, archivos…",
+      "addresses_remove": "Elimina uno de tus alias o direcciones temporales."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -13736,8 +13742,8 @@
       "list_tables": "Lee los nombres de tus tablas y de las compartidas en tus espacios, cuántas filas tienen y las columnas de una. No cambia nada.",
       "find_rows": "Busca filas de una de tus tablas con condiciones, palabras y un orden, o las cuenta y suma sus números. Lee tus tablas y las compartidas en tus espacios, y no cambia nada.",
       "save_rows": "Añade filas a una de tus tablas, o modifica las que ya están: todas, o ninguna si una es incorrecta. Una fila que ya existe se modifica en lugar de añadirse de nuevo. Cada cambio queda en el historial de la fila, con la solicitud que lo hizo. En un espacio compartido, los demás lo ven. Se rechaza una contraseña o una clave.",
-      "delete_rows": "Elimina filas de una tabla de forma permanente, con su historial: no se pueden recuperar. Primero ves los nombres de las filas. Las columnas y la tabla en sí solo las eliminas tú, en su pantalla.",
-      "change_table": "Crea una nueva tabla con las columnas que se adapten a lo que sigues, o modifica una: su nombre, sus columnas, sus opciones. Nunca vacía una celda, y nunca elimina una columna o una tabla: lo haces tú en su pantalla.",
+      "delete_rows": "Elimina filas de una tabla definitivamente, con su historial: no se pueden recuperar. Primero ves los nombres de las filas. Conserva la tabla y sus columnas.",
+      "change_table": "Crea una nueva tabla con las columnas que se adapten a lo que sigues, o cambia una: su nombre, sus columnas, sus opciones. Nunca vacía una celda. Eliminar una columna o una tabla es otra acción, que te pregunta cada vez.",
       "my_browser_read": "Enumera las pestañas que muestran un sitio que permitiste, abre una página de dicho sitio en una nueva pestaña y lee su texto. Es tu propio navegador: el sitio te conoce como cuando lo visitas. Solo los sitios que elegiste en la extensión Bragnan; no ve tus otras pestañas, tu historial ni tus cookies. Te pregunta según elegiste para cada sitio, allí o en Bragnan, y tu sí vale para esa solicitud, {$computerLookMinutes} minutos como máximo. Nunca lee lo que hay en un campo de contraseña, código o tarjeta bancaria.",
       "my_browser_act": "Presiona un botón, rellena un campo, elige en una lista, se desplaza o retrocede en una página de tu propio navegador, una cosa a la vez, y lee la página después de cada una. Solo en los sitios donde lo permitiste, en la extensión Bragnan. Siempre pregunta: tu sí, en el navegador o en Bragnan, vale para esa solicitud y ese sitio, {$computerLookMinutes} minutos como máximo, y cubre todo lo que haga allí para ello. Lo que puedas hacer en ese sitio, también puede hacerlo: enviar, comprar o eliminar. Un marco alrededor de la página indica cuando está funcionando, con un botón para detenerlo. Nunca rellena una contraseña, un código o una tarjeta bancaria, y nunca envía un formulario que contenga uno: tú haces esa parte.",
       "my_phone": "Pide a la app Bragnan en tu teléfono una cosa: dónde está, un contacto que elijas, lo que contienen sus calendarios durante un máximo de {$phoneDays} días, o un evento para añadir. La app explica el motivo, muestra lo que se enviaría y lo envía solo cuando presionas el botón: nada se entrega por sí solo, y funciona solo mientras usas la app. Si no se solicita tu ubicación exacta, se redondea aproximadamente a un kilómetro. La pregunta espera un día, luego la solicitud continúa sin ella.",
@@ -13754,7 +13760,10 @@
       "copy_data": "Copia una lista completa de un servicio que conectaste en APIs, como una base de datos de Notion o una tabla de Airtable, en una de tus tablas. Lee la primera página antes de empezar; luego este servidor continúa en segundo plano, lo bastante despacio para el servicio. Tras un error, continúa desde la última fila y ninguna fila se añade dos veces. Es una sola copia: los cambios posteriores en el servicio no vienen. Nada se escribe ni se borra en el servicio, y tu clave no va a ningún otro lado. En un espacio compartido, los demás ven las filas.",
       "list_data_copies": "Lee la lista de tus propias copias: de qué servicio, en qué tabla, cuántas filas, qué espera y qué no se pudo conservar. No cambia nada.",
       "list_pages": "Lee los nombres de tus páginas y, para una de ellas, lo que muestra cada widget: su tipo, su título, las primeras palabras de una nota o de una respuesta fijada. No cambia nada y nunca ve las páginas de otra persona.",
-      "change_page": "Crea una página, le da otro nombre, símbolo o color, y añade, cambia o elimina sus widgets cuando se lo pides. Una nota o una respuesta fijada que elimina desaparece para siempre. Nunca elimina una página: lo haces tú en la pantalla de tus páginas. No puede mostrar allí nada que tú mismo no pudieras abrir."
+      "change_page": "Crea una página, le da otro nombre, símbolo o color, y añade, cambia o elimina sus widgets, cuando se lo pides. Una nota o una respuesta fijada que elimina se pierde para siempre. Eliminar una página es otra acción, que te pregunta cada vez. No puede mostrar allí nada que tú mismo no pudieras abrir.",
+      "find_things": "Pega la dirección de algo en Bragnan, o da su nombre: un elemento de la bóveda, un archivo, una tarea, una tabla, una página, una automatización, una skill, una app. Bragnan lee qué tipo de cosa es, su nombre, algunos datos como su estado o su tamaño, y qué lo usa. Nunca lee la contraseña ni la clave de un elemento de la bóveda, y solo ve lo que tú mismo puedes abrir. No cambia nada.",
+      "delete_things": "Elimina lo que pides, una cosa o varias a la vez: elementos de la bóveda, automatizaciones, tablas o sus columnas, páginas, personas, skills, paquetes y apps, definitivamente. Los archivos y las carpetas van a la papelera, donde puedes recuperarlos. Primero ves el nombre de cada cosa y qué la usa, y respondes cada vez; para un elemento de la bóveda, ninguna configuración responde por ti. Si uno de ellos no se puede eliminar, no se elimina ninguno. Lo que guarda una app se conserva, por si la vuelves a instalar. Un elemento que proviene de tu gestor de contraseñas, o que alguien compartió contigo, nunca se elimina.",
+      "addresses_remove": "Elimina un alias o una dirección temporal en el dominio de este Bragnan, definitivamente: a partir de entonces no recibe nada, y lo que recibió se conserva. Respondes cada vez. Tu dirección principal contiene tu buzón, así que solo tú puedes eliminarla, en Mi Bragnan, Direcciones."
     }
   },
   "notFound": {

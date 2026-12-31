@@ -13394,7 +13394,10 @@
       "copy_data": "Copier des données dans une table",
       "list_data_copies": "Voir les copies de données",
       "list_pages": "Consulter les pages",
-      "change_page": "Créer ou modifier une page"
+      "change_page": "Créer ou modifier une page",
+      "find_things": "Trouver quelque chose par son adresse ou son nom",
+      "delete_things": "Supprimer des éléments",
+      "addresses_remove": "Supprimer une adresse"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -13574,7 +13577,10 @@
       "copy_data": "Copie ce que contient un service connecté dans l’une de vos tables, en arrière-plan.",
       "list_data_copies": "Lit où se trouvent les copies de vos services connectés, et pourquoi l’une est bloquée.",
       "list_pages": "Lit la liste de vos pages et ce que contient l’une d’elles.",
-      "change_page": "Crée une page pour vous, ou ajoute, modifie et retire ce qui s’y trouve."
+      "change_page": "Crée une page pour vous, ou ajoute, modifie et retire ce qui s’y trouve.",
+      "find_things": "Indique ce qui se trouve derrière une adresse de Bragnan que vous collez, ou trouve ce que vous avez par son nom.",
+      "delete_things": "Supprime ce que vous lui demandez de supprimer : éléments du coffre, automatisations, tableaux, pages, skills, fichiers…",
+      "addresses_remove": "Supprime l’un de vos alias ou adresses temporaires."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -13736,8 +13742,8 @@
       "list_tables": "Lit les noms de vos tableaux et de ceux partagés dans vos espaces, leur nombre de lignes et les colonnes de l’un d’eux. Ne change rien.",
       "find_rows": "Trouve des lignes d’un de vos tableaux par conditions, par mots et dans un ordre, ou les compte et additionne leurs nombres. Lit vos tableaux et ceux partagés dans vos espaces, et ne change rien.",
       "save_rows": "Ajoute des lignes à un de vos tableaux ou modifie celles qui y sont : toutes, ou aucune si l’une est fausse. Une ligne déjà présente est modifiée au lieu d’être ajoutée une seconde fois. Chaque changement reste dans l’historique de la ligne, avec la demande qui l’a fait. Dans un espace partagé, les autres le voient. Un mot de passe ou une clé est refusé.",
-      "delete_rows": "Supprime pour de bon des lignes d’un tableau, avec leur historique : impossible de les retrouver. Vous voyez d’abord le nom des lignes. Les colonnes et le tableau lui-même ne sont supprimés que par vous, sur leur écran.",
-      "change_table": "Crée un tableau avec les colonnes qui conviennent à ce que vous suivez, ou en modifie un : son nom, ses colonnes, leurs choix. Ne vide jamais une case, et ne supprime jamais une colonne ni un tableau : c’est vous qui le faites, sur leur écran.",
+      "delete_rows": "Supprime définitivement des lignes d’un tableau, avec leur historique : elles ne peuvent pas être récupérées. Vous voyez d’abord les noms des lignes. Le tableau et ses colonnes sont conservés.",
+      "change_table": "Crée un nouveau tableau avec les colonnes adaptées à ce que vous suivez, ou en modifie un : son nom, ses colonnes, leurs choix. Il ne vide jamais une cellule. Supprimer une colonne ou un tableau est une autre action, qui vous demande confirmation à chaque fois.",
       "my_browser_read": "Liste les onglets qui affichent un site que vous avez autorisé, ouvre une page d’un tel site dans un nouvel onglet et lit son texte. C’est votre propre navigateur : le site vous connaît comme lorsque vous le visitez. Seulement les sites que vous avez choisis dans l’extension Bragnan ; il ne voit pas vos autres onglets, votre historique ni vos cookies. Il vous demande comme vous l’avez choisi pour chaque site, là ou dans Bragnan, et votre oui vaut pour cette demande, {$computerLookMinutes} minutes au maximum. Il ne lit jamais ce qui se trouve dans un champ de mot de passe, de code ou de carte bancaire.",
       "my_browser_act": "Appuie sur un bouton, remplit un champ, choisit dans une liste, fait défiler ou revient en arrière dans une page de votre propre navigateur, une chose à la fois, et lit la page après chaque action. Uniquement sur les sites où vous l’avez autorisé, dans l’extension Bragnan. Il demande toujours : votre oui, dans le navigateur ou dans Bragnan, vaut pour cette demande et ce site, {$computerLookMinutes} minutes au maximum, et couvre tout ce qu’il y fait pour cela. Ce que vous pouvez faire sur ce site, il peut le faire aussi : envoyer, acheter ou supprimer. Un cadre autour de la page indique quand il travaille, avec un bouton pour l’arrêter. Il ne remplit jamais un mot de passe, un code ou une carte bancaire, et n’envoie jamais un formulaire qui en contient : vous faites cette partie.",
       "my_phone": "Demande à l’app Bragnan sur votre téléphone une chose : où il se trouve, un contact de votre choix, ce que contiennent ses calendriers pour {$phoneDays} jours au maximum, ou un événement à ajouter. L’app explique pourquoi, montre ce qui serait envoyé, et ne l’envoie que lorsque vous appuyez sur le bouton : rien n’est donné automatiquement, et cela ne fonctionne que pendant que vous utilisez l’app. Sans que votre position exacte soit demandée, elle est arrondie à environ un kilomètre. La question attend un jour, puis la demande continue sans elle.",
@@ -13754,7 +13760,10 @@
       "copy_data": "Copie toute une liste d’un service que vous avez connecté dans APIs, comme une base de données Notion ou une table Airtable, dans l’une de vos tables. Il lit la première page avant de commencer, puis ce serveur continue en arrière-plan, assez lentement pour le service. Après une erreur, il reprend à partir de la dernière ligne, et aucune ligne n’est ajoutée deux fois. C’est une seule copie : les modifications ultérieures dans le service ne sont pas reprises. Rien n’est écrit ni supprimé dans le service, et votre clé ne va nulle part ailleurs. Dans un espace partagé, les autres voient les lignes.",
       "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
       "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque widget : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne change rien et ne voit jamais les pages de quelqu’un d’autre.",
-      "change_page": "Crée une page, lui donne un autre nom, un autre symbole ou une autre couleur, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Une note ou une réponse épinglée qu’il supprime est perdue définitivement. Il ne supprime jamais de page : vous le faites sur l’écran de vos pages. Il ne peut y afficher rien que vous ne puissiez ouvrir vous-même."
+      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, et ajoute, modifie ou retire ses widgets, lorsque vous le demandez. Une note ou une réponse épinglée qu’il retire est perdue définitivement. Supprimer une page est une autre action, qui vous demande confirmation à chaque fois. Il ne peut y afficher rien que vous ne puissiez ouvrir vous-même.",
+      "find_things": "Collez l’adresse de quelque chose dans Bragnan, ou donnez son nom : un élément du coffre, un fichier, une tâche, un tableau, une page, une automatisation, un skill, une app. Bragnan lit de quel type de chose il s’agit, son nom, quelques faits comme son statut ou sa taille, et ce qui l’utilise. Il ne lit jamais le mot de passe ni la clé d’un élément du coffre, et il ne voit que ce que vous pouvez ouvrir vous-même. Il ne modifie rien.",
+      "delete_things": "Supprime définitivement ce que vous demandez, un élément ou plusieurs à la fois : éléments du coffre, automatisations, tableaux ou leurs colonnes, pages, personnes, skills, packs et apps. Les fichiers et dossiers vont à la corbeille, où vous pouvez les remettre. Vous voyez d’abord le nom de chaque chose et ce qui l’utilise, et vous répondez à chaque fois ; pour un élément du coffre, aucun réglage ne répond à votre place. Si l’un d’eux ne peut pas être supprimé, aucun ne l’est. Ce qu’une app conserve reste, au cas où vous la réinstalleriez. Un élément qui vient de votre gestionnaire de mots de passe, ou que quelqu’un a partagé avec vous, n’est jamais supprimé.",
+      "addresses_remove": "Supprime définitivement un alias ou une adresse temporaire sur le domaine de ce Bragnan : elle ne reçoit plus rien à partir de ce moment, et ce qu’elle a reçu reste. Vous répondez à chaque fois. Votre adresse principale contient votre boîte aux lettres, c’est donc à vous de la supprimer, dans Mon Bragnan, Adresses."
     }
   },
   "notFound": {

@@ -13394,7 +13394,10 @@
       "copy_data": "Daten in eine Tabelle kopieren",
       "list_data_copies": "Die Datenkopien ansehen",
       "list_pages": "Die Seiten ansehen",
-      "change_page": "Seiten erstellen und ändern"
+      "change_page": "Seiten erstellen und ändern",
+      "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
+      "delete_things": "Dinge löschen",
+      "addresses_remove": "Eine Adresse entfernen"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -13574,7 +13577,10 @@
       "copy_data": "Kopiert im Hintergrund, was ein verbundener Dienst enthält, in eine deiner Tabellen.",
       "list_data_copies": "Liest, wo die Kopien deiner verbundenen Dienste sind und warum eine hängt.",
       "list_pages": "Liest die Liste deiner Seiten und was darauf steht.",
-      "change_page": "Erstellt Seiten für dich und fügt hinzu, ändert oder entfernt, was darauf steht."
+      "change_page": "Erstellt Seiten für dich und fügt hinzu, ändert oder entfernt, was darauf steht.",
+      "find_things": "Sagt, was hinter einer Adresse von Bragnan steckt, die du einfügst, oder findet, was du hast, anhand seines Namens.",
+      "delete_things": "Löscht, worum du bittest: Tresor-Elemente, Automatisierungen, Tabellen, Seiten, Skills, Dateien…",
+      "addresses_remove": "Entfernt einen deiner Aliase oder eine deiner temporären Adressen."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -13736,8 +13742,8 @@
       "list_tables": "Liest die Namen deiner Tabellen und der in deinen Räumen geteilten, wie viele Zeilen sie haben, und die Spalten einer. Es ändert nichts.",
       "find_rows": "Findet Zeilen einer deiner Tabellen mit Bedingungen, Wörtern und einer Reihenfolge, oder zählt sie und summiert ihre Zahlen. Es liest deine Tabellen und die in deinen Räumen geteilten und ändert nichts.",
       "save_rows": "Fügt Zeilen zu einer deiner Tabellen hinzu oder ändert die vorhandenen: alle oder keine, wenn eine falsch ist. Eine bereits vorhandene Zeile wird geändert, anstatt erneut hinzugefügt zu werden. Jede Änderung bleibt im Verlauf der Zeile, mit der Anfrage, die sie ausgelöst hat. In einem geteilten Raum sehen die anderen sie. Ein Passwort oder ein Schlüssel wird abgelehnt.",
-      "delete_rows": "Löscht Zeilen einer Tabelle endgültig, mit ihrem Verlauf: Sie können nicht wiederhergestellt werden. Du siehst zuerst die Namen der Zeilen. Die Spalten und die Tabelle selbst werden nur von dir auf deren Bildschirm gelöscht.",
-      "change_table": "Erstellt eine neue Tabelle mit den Spalten, die zu dem passen, was du verfolgst, oder ändert eine: ihren Namen, ihre Spalten, deren Auswahlmöglichkeiten. Es leert nie eine Zelle und löscht nie eine Spalte oder eine Tabelle: Du tust dies auf deren Bildschirm.",
+      "delete_rows": "Löscht Zeilen einer Tabelle endgültig, samt ihrer Historie: Sie können nicht wiederhergestellt werden. Du siehst zuerst die Namen der Zeilen. Die Tabelle und ihre Spalten bleiben erhalten.",
+      "change_table": "Erstellt eine neue Tabelle mit den Spalten, die zu dem passen, was du verfolgst, oder ändert eine: ihren Namen, ihre Spalten, deren Auswahlmöglichkeiten. Es leert niemals eine Zelle. Das Löschen einer Spalte oder einer Tabelle ist eine andere Aktion, die dich jedes Mal fragt.",
       "my_browser_read": "Listet die Tabs auf, die eine von dir erlaubte Seite zeigen, öffnet eine Seite einer solchen Seite in einem neuen Tab und liest deren Text. Es ist dein eigener Browser: Die Seite kennt dich wie bei deinem Besuch. Nur die von dir in der Bragnan-Erweiterung ausgewählten Seiten; es sieht deine anderen Tabs, deinen Verlauf oder deine Cookies nicht. Es fragt dich, wie du es für jede Seite gewählt hast, dort oder in Bragnan, und dein Ja gilt für diese Anfrage, höchstens {$computerLookMinutes} Minuten. Es liest nie, was in einem Feld für ein Passwort, einen Code oder eine Bankkarte steht.",
       "my_browser_act": "Drückt einen Knopf, füllt ein Feld aus, wählt in einer Liste, scrollt oder geht in einer Seite deines eigenen Browsers zurück, eine Sache nach der anderen, und liest die Seite nach jeder. Nur auf den Seiten, auf denen du es in der Bragnan-Erweiterung erlaubt hast. Es fragt immer: dein Ja, im Browser oder in Bragnan, gilt für diese Anfrage und diese Seite, höchstens {$computerLookMinutes} Minuten, und deckt alles ab, was es dort dafür tut. Was du auf dieser Seite tun kannst, kann es auch tun: senden, kaufen oder löschen. Ein Rahmen um die Seite zeigt an, wann es arbeitet, mit einem Knopf zum Stoppen. Es füllt nie ein Passwort, einen Code oder eine Bankkarte aus und sendet nie ein Formular, das eines enthält: diesen Teil machst du.",
       "my_phone": "Fragt die Bragnan-App auf deinem Telefon nach einer Sache: wo es ist, einem Kontakt, den du auswählst, was seine Kalender für höchstens {$phoneDays} Tage enthalten, oder einem Ereignis, das hinzugefügt werden soll. Die App erklärt den Grund, zeigt an, was gesendet würde, und sendet es erst, wenn du die Taste drückst: Nichts wird von selbst gegeben, und es funktioniert nur, während du die App nutzt. Ohne dass nach deinem genauen Standort gefragt wird, wird er auf etwa einen Kilometer gerundet. Die Frage wartet einen Tag, dann wird die Anfrage ohne sie fortgesetzt.",
@@ -13754,7 +13760,10 @@
       "copy_data": "Kopiert eine ganze Liste eines Dienstes, den du in APIs verbunden hast, wie eine Notion-Datenbank oder eine Airtable-Tabelle, in eine deiner Tabellen. Es liest die erste Seite, bevor es beginnt, dann arbeitet dieser Server im Hintergrund weiter, langsam genug für den Dienst. Nach einem Fehler macht er bei der letzten Zeile weiter, und keine Zeile wird doppelt hinzugefügt. Es ist eine Kopie: Spätere Änderungen im Dienst kommen nicht mit. Im Dienst wird nichts geschrieben oder gelöscht, und dein Schlüssel geht nirgendwo anders hin. In einem gemeinsamen Bereich sehen die anderen die Zeilen.",
       "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
-      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe und fügt Widgets hinzu, ändert oder entfernt sie, wenn du es verlangst. Eine Notiz oder eine angeheftete Antwort, die es entfernt, ist endgültig weg. Es löscht niemals eine Seite: Das tust du auf dem Bildschirm deiner Seiten. Es kann dort nichts anzeigen, was du nicht selbst öffnen könntest."
+      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe und fügt ihre Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Eine Notiz oder eine angeheftete Antwort, die sie entfernt, ist endgültig weg. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Sie kann dort nichts anzeigen, was du selbst nicht öffnen könntest.",
+      "find_things": "Füge die Adresse von etwas in Bragnan ein oder gib seinen Namen an: ein Tresor-Element, eine Datei, eine Aufgabe, eine Tabelle, eine Seite, eine Automatisierung, einen Skill, eine App. Bragnan liest, um welche Art von Ding es sich handelt, seinen Namen, einige Fakten wie seinen Status oder seine Größe und was es verwendet. Es liest niemals das Passwort oder den Schlüssel eines Tresor-Elements und sieht nur, was du selbst öffnen kannst. Es ändert nichts.",
+      "delete_things": "Löscht, worum du bittest, ein Ding oder mehrere auf einmal: Tresor-Elemente, Automatisierungen, Tabellen oder deren Spalten, Seiten, Personen, Skills, Packs und Apps, endgültig. Dateien und Ordner landen im Papierkorb, wo du sie wiederherstellen kannst. Du siehst zuerst den Namen jedes Dings und was es verwendet, und du antwortest jedes Mal; für ein Tresor-Element antwortet keine Einstellung für dich. Wenn eines davon nicht gelöscht werden kann, wird keines gelöscht. Was eine App behält, bleibt, falls du sie erneut installierst. Ein Element, das aus deinem Passwortmanager stammt oder das jemand mit dir geteilt hat, wird niemals gelöscht.",
+      "addresses_remove": "Entfernt einen Alias oder eine temporäre Adresse auf der Domain dieses Bragnan endgültig: Sie empfängt ab dann nichts mehr, und was sie empfangen hat, bleibt. Du antwortest jedes Mal. Deine Hauptadresse enthält dein Postfach, daher kannst nur du sie entfernen, in Mein Bragnan, Adressen."
     }
   },
   "notFound": {

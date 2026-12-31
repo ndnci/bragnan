@@ -13394,7 +13394,10 @@
       "copy_data": "Gegevens naar een tabel kopiëren",
       "list_data_copies": "De kopieën van gegevens bekijken",
       "list_pages": "De pagina's bekijken",
-      "change_page": "Een pagina maken of wijzigen"
+      "change_page": "Een pagina maken of wijzigen",
+      "find_things": "Iets vinden op basis van het adres of de naam",
+      "delete_things": "Dingen verwijderen",
+      "addresses_remove": "Een adres verwijderen"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -13574,7 +13577,10 @@
       "copy_data": "Kopieert wat een verbonden service bevat naar een van je tabellen, op de achtergrond.",
       "list_data_copies": "Leest waar de kopieën van je verbonden services zijn, en waarom een kopie vastzit.",
       "list_pages": "Leest de lijst van je pagina's, en wat een ervan bevat.",
-      "change_page": "Maakt een pagina voor je, of voegt toe, wijzigt en verwijdert wat erop staat."
+      "change_page": "Maakt een pagina voor je, of voegt toe, wijzigt en verwijdert wat erop staat.",
+      "find_things": "Zegt wat er achter een adres van Bragnan zit dat je plakt, of vindt wat je hebt op basis van de naam.",
+      "delete_things": "Verwijdert wat je vraagt te verwijderen: kluisitems, automatiseringen, tabellen, pagina's, vaardigheden, bestanden…",
+      "addresses_remove": "Verwijdert een van je aliassen of tijdelijke adressen."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -13736,8 +13742,8 @@
       "list_tables": "Leest de namen van je tabellen en van de tabellen die in je ruimtes worden gedeeld, hoeveel rijen ze hebben, en de kolommen van één. Het verandert niets.",
       "find_rows": "Vindt rijen van een van je tabellen met voorwaarden, woorden en een volgorde, of telt ze en telt hun getallen op. Het leest je tabellen en de tabellen die in je ruimtes worden gedeeld, en verandert niets.",
       "save_rows": "Voegt rijen toe aan een van je tabellen, of wijzigt de rijen die er zijn: allemaal, of geen als er een fout is. Een rij die er al is, wordt gewijzigd in plaats van opnieuw toegevoegd. Elke wijziging blijft in de geschiedenis van de rij, met het verzoek dat de wijziging heeft veroorzaakt. In een gedeelde ruimte zien de anderen het. Een wachtwoord of een sleutel wordt geweigerd.",
-      "delete_rows": "Verwijdert rijen van een tabel voorgoed, met hun geschiedenis: ze kunnen niet worden teruggehaald. Je ziet eerst de namen van de rijen. De kolommen en de tabel zelf worden alleen door jou verwijderd, op hun scherm.",
-      "change_table": "Maakt een nieuwe tabel met de kolommen die passen bij wat je bijhoudt, of wijzigt een tabel: de naam, de kolommen, hun keuzes. Het leegt nooit een cel, en verwijdert nooit een kolom of een tabel: jij doet dat op hun scherm.",
+      "delete_rows": "Verwijdert rijen van een tabel definitief, met hun geschiedenis: ze kunnen niet worden teruggehaald. Je ziet eerst de namen van de rijen. De tabel en de kolommen blijven behouden.",
+      "change_table": "Maakt een nieuwe tabel met kolommen die passen bij wat je volgt, of wijzigt er een: de naam, de kolommen, de keuzes daarin. Het maakt nooit een cel leeg. Een kolom of een tabel verwijderen is een andere actie, die je elke keer om bevestiging vraagt.",
       "my_browser_read": "Toont de tabbladen die een door jou toegestane site weergeven, opent een pagina van zo'n site in een nieuw tabblad en leest de tekst ervan. Het is je eigen browser: de site kent jou zoals wanneer je deze bezoekt. Alleen de sites die je in de Bragnan-extensie hebt gekozen; het ziet je andere tabbladen, je geschiedenis of je cookies niet. Het vraagt je zoals je voor elke site hebt gekozen, daar of in Bragnan, en je ja geldt voor dat verzoek, maximaal {$computerLookMinutes} minuten. Het leest nooit wat er in een veld voor een wachtwoord, een code of een bankkaart staat.",
       "my_browser_act": "Drukt op een knop, vult een veld in, kiest in een lijst, scrollt of gaat terug in een pagina van je eigen browser, één ding tegelijk, en leest de pagina na elke handeling. Alleen op de sites waar je het hebt toegestaan, in de Bragnan-extensie. Het vraagt altijd: je ja, in de browser of in Bragnan, geldt voor dat verzoek en die site, maximaal {$computerLookMinutes} minuten, en dekt alles wat het daar voor doet. Wat jij op die site kunt doen, kan het ook: verzenden, kopen of verwijderen. Een kader rond de pagina geeft aan wanneer het werkt, met een knop om het te stoppen. Het vult nooit een wachtwoord, een code of een bankkaart in, en verzendt nooit een formulier dat er een bevat: dat doe jij zelf.",
       "my_phone": "Vraagt de Bragnan-app op je telefoon om één ding: waar het is, een contact dat je kiest, wat de agenda's bevatten voor maximaal {$phoneDays} dagen, of een evenement om toe te voegen. De app geeft de reden aan, laat zien wat er verzonden zou worden, en verzendt het pas wanneer je op de knop drukt: niets wordt vanzelf gegeven, en het werkt alleen terwijl je de app gebruikt. Zonder dat je exacte locatie wordt gevraagd, wordt deze afgerond op ongeveer een kilometer. De vraag wacht een dag, waarna het verzoek zonder antwoord verdergaat.",
@@ -13754,7 +13760,10 @@
       "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
-      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur en voegt widgets toe, wijzigt of verwijdert ze wanneer je daarom vraagt. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Het verwijdert nooit een pagina: dat doe je op het scherm van je pagina's. Het kan daar niets tonen wat je zelf niet kunt openen."
+      "change_page": "Maakt een pagina, geeft die een andere naam, symbool of kleur, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je daarom vraagt. Een notitie of een vastgezet antwoord dat het verwijdert, is definitief weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet kunt openen.",
+      "find_things": "Plak het adres van iets in Bragnan, of geef de naam: een kluisitem, een bestand, een taak, een tabel, een pagina, een automatisering, een vaardigheid, een app. Bragnan leest wat voor soort ding het is, de naam, een paar feiten zoals de status of de grootte, en wat er gebruik van maakt. Het leest nooit het wachtwoord of de sleutel van een kluisitem, en het ziet alleen wat je zelf kunt openen. Het verandert niets.",
+      "delete_things": "Verwijdert wat je vraagt, één ding of meerdere tegelijk: kluisitems, automatiseringen, tabellen of hun kolommen, pagina's, mensen, vaardigheden, pakketten en apps, definitief. Bestanden en mappen gaan naar de prullenbak, waar je ze kunt terugzetten. Je ziet eerst de naam van elk ding en wat er gebruik van maakt, en je antwoordt elke keer; voor een kluisitem antwoordt geen enkele instelling voor je. Als een van hen niet kan worden verwijderd, wordt geen enkele verwijderd. Wat een app bewaart, blijft, voor het geval je die opnieuw installeert. Een item dat uit je wachtwoordbeheerder komt, of dat iemand met je heeft gedeeld, wordt nooit verwijderd.",
+      "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen."
     }
   },
   "notFound": {
