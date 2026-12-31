@@ -1,15 +1,6 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Checkbox, Menu } from "@mantine/core";
 import { IconCheck } from "@tabler/icons-react";
-
-// The item of Mantine says "menuitem" whatever it is given, and then nobody hears which one is chosen.
-type Line = ComponentProps<"button">;
-const One = ({ "aria-checked": on, ...props }: Line) => (
-  <button type="button" {...props} role="menuitemradio" aria-checked={on} />
-);
-const Any = ({ "aria-checked": on, ...props }: Line) => (
-  <button type="button" {...props} role="menuitemcheckbox" aria-checked={on} />
-);
 
 /**
  * A line of a menu that is chosen or not: one among several (`one`), or on and off by itself. In a list where most are
@@ -34,17 +25,29 @@ export function MenuChoice({
   onClick: () => void;
   children: ReactNode;
 }) {
-  return (
-    <Menu.Item
-      component={one ? One : Any}
-      aria-checked={on}
-      disabled={disabled}
-      data-reason-shown // Said by who writes the line.
-      leftSection={box ? <Checkbox.Indicator size="xs" checked={on} aria-hidden="true" /> : leftSection}
-      rightSection={on && !box ? <IconCheck size={14} aria-hidden="true" /> : undefined}
-      onClick={onClick}
-    >
-      {children}
-    </Menu.Item>
-  );
+  const mark = box ? <Checkbox.Indicator size="xs" checked={on} aria-hidden="true" /> : leftSection;
+  const line = {
+    checked: on,
+    disabled,
+    closeMenuOnClick: true,
+    rightSection: on && !box ? <IconCheck size={14} aria-hidden="true" /> : undefined,
+    onClick,
+    "data-reason-shown": true, // Said by who writes the line.
+    // The mark of Mantine is another one for each kind, and leaves an empty place before those that are off.
+    styles: {
+      itemIndicator: { display: "none" },
+      itemLabel: { display: "flex", alignItems: "center" },
+    },
+    children: (
+      <>
+        {mark && (
+          <span className={`mantine-Menu-itemSection ${Menu.Item.classes.itemSection}`} data-position="left">
+            {mark}
+          </span>
+        )}
+        <span className="min-w-0 flex-1">{children}</span>
+      </>
+    ),
+  };
+  return one ? <Menu.RadioItem value="" {...line} /> : <Menu.CheckboxItem {...line} />;
 }
