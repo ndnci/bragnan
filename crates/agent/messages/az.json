@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "{address} ünvanının {n} e-poçtu oxunmuş kimi işarələndi.",
   "marked_email_s_of_as_unread": "{address} ünvanının {n} e-poçtu oxunmamış kimi işarələndi.",
   "sorted_emails_of": "{address} ünvanının e-poçtları sıralandı.",
-  "no_email_was_moved": "Heç bir e-poçt köçürülmədi."
+  "no_email_was_moved": "Heç bir e-poçt köçürülmədi.",
+  "put_the_rest_of_this_work_off_to": "Bu işin qalan hissəsi təxirə salındı: {when}."
 }

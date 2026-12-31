@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "已将 {address} 的 {n} 封邮件标记为已读。",
   "marked_email_s_of_as_unread": "已将 {address} 的 {n} 封邮件标记为未读。",
   "sorted_emails_of": "已整理 {address} 的邮件。",
-  "no_email_was_moved": "没有移动任何邮件。"
+  "no_email_was_moved": "没有移动任何邮件。",
+  "put_the_rest_of_this_work_off_to": "已将这项工作的剩余部分推迟到 {when}。"
 }

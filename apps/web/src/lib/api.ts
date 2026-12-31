@@ -3449,12 +3449,12 @@ export function useRemoveAutomationSignIn(id: string) {
 export function useAutomationRunAction() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" }) =>
-      action === "retry"
-        ? unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", { params: { path: { run_id: runId } } }))
-        : unwrap(
-            api.POST("/api/v1/automations/runs/{run_id}/cancel", { params: { path: { run_id: runId } } }),
-          ),
+    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" | "now" }) => {
+      const run = { params: { path: { run_id: runId } } };
+      if (action === "now") return unwrap(api.POST("/api/v1/automations/runs/{run_id}/now", run));
+      if (action === "cancel") return unwrap(api.POST("/api/v1/automations/runs/{run_id}/cancel", run));
+      return unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", run));
+    },
     onSuccess: (r) => qc.invalidateQueries({ queryKey: automationKeys.runs(r.automation_id) }),
   });
 }
@@ -4371,8 +4371,8 @@ export function useOpenServerTerminal() {
     mutationFn: (body: Schemas["OpenServerTerminal"]) => unwrap(api.POST("/api/v1/admin/terminal", { body })),
     // Said under the code, in the words of this screen.
     meta: { quiet: true },
-    // Too many wrong codes, or forbidden meanwhile: the screen says so.
-    onError: () => qc.invalidateQueries({ queryKey: ["server", "terminal"] }),
+    // Too many wrong codes, or forbidden meanwhile: the screen says so. A code that was right is good for a while.
+    onSettled: () => qc.invalidateQueries({ queryKey: ["server", "terminal"] }),
   });
 }
 
@@ -4381,6 +4381,27 @@ export const typeInServerTerminal = (id: string, text: string) =>
 
 export const resizeServerTerminal = (id: string, size: Schemas["ServerTerminalSize"]) =>
   unwrap(api.POST("/api/v1/admin/terminal/{id}/size", { params: { path: { id } }, body: size }));
+
+/** Sends a file to the server, where the terminal is. `apart`: in a temporary folder of its own. */
+export const sendToServerTerminal = (
+  id: string,
+  file: File,
+  apart: boolean,
+  onProgress: (fraction: number) => void,
+  signal: AbortSignal,
+) => {
+  const q = new URLSearchParams({
+    name: file.name,
+    size: String(file.size),
+    place: apart ? "apart" : "here",
+  });
+  return sendFile<Schemas["ServerTerminalFile"]>(
+    `/api/v1/admin/terminal/${id}/files?${q.toString()}`,
+    file,
+    onProgress,
+    signal,
+  );
+};
 
 export const closeServerTerminal = (id: string) =>
   unwrap(api.DELETE("/api/v1/admin/terminal/{id}", { params: { path: { id } } }));

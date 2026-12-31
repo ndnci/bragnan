@@ -5358,6 +5358,10 @@
       "cost": "Kostnad",
       "retry": "Försök igen",
       "cancel": "Avbryt",
+      "startNow": "Starta nu",
+      "putOff": "Väntar på sin tid",
+      "putOffInfo": "Bragnan tar upp det här arbetet igen vid den här tiden, med samma behörigheter. Du kan starta det nu eller avbryta det.",
+      "putOffFound": "Det den hittade sparas till dess.",
       "causes": {
         "schedule": "Schema",
         "catch_up": "I kapp",
@@ -5365,7 +5369,8 @@
         "event": "Händelse",
         "webhook": "Webhook",
         "manual": "Du",
-        "retry": "Försök igen"
+        "retry": "Försök igen",
+        "later": "Tidigare körning"
       },
       "statuses": {
         "queued": "I kö",
@@ -5392,6 +5397,8 @@
         "result_invalid": "dess resultat kunde inte läsas",
         "state_too_large": "det behöll för mycket data (max {$scriptStateKb} KB)",
         "wake_limit": "daglig gräns för uppvaknanden nådd",
+        "agent_busy": "Bragnan var redan upptagen",
+        "kept_too_long": "det väntade för länge",
         "wake_not_allowed": "detta program får inte väcka Bragnan",
         "internet_off": "sandlådan har ingen internetåtkomst",
         "no_sandbox": "ingen kod-sandlåda på denna instans",
@@ -12651,7 +12658,8 @@
       "drive_added": "Anslöt en onlinelagring",
       "drive_removed": "Kopplade bort en onlinelagring",
       "drive_shared": "Ändrade vem som får använda en onlinelagring",
-      "import_server_command": "Körde ett kommando på den gamla servern, för en import"
+      "import_server_command": "Körde ett kommando på den gamla servern, för en import",
+      "admin_terminal_file": "Skickade en fil till servern från dess terminal"
     },
     "areas": {
       "admin": "administration",
@@ -13377,6 +13385,7 @@
       "create_automation": "Skapa en automatisering",
       "read_automation": "Läs en automatisering",
       "change_automation": "Ändra en automatisering",
+      "finish_later": "Avsluta senare",
       "set_morning_brief": "Ställ in morgonbriefingen",
       "create_automation_script": "Skriv ett automatiseringsprogram",
       "create_credential": "Spara en ny inloggning",
@@ -13562,6 +13571,7 @@
       "create_automation": "Ställer in arbete som utförs enligt ett schema eller vid en händelse, efter att du godkänt det.",
       "read_automation": "Läser en av dina automatiseringar med dess senaste körningar, för att hitta varför den misslyckas eller hur man kan göra den bättre.",
       "change_automation": "Ändrar en av dina automatiseringar, efter att du godkänner det.",
+      "finish_later": "Skjuter upp resten av arbetet i en automatisering till en bättre tid.",
       "set_morning_brief": "Ställer in, ändrar eller pausar din morgonbriefing, efter att du godkänt den.",
       "create_automation_script": "Skriver ett litet program för en automatisering; du godkänner det innan det körs.",
       "create_credential": "Skapar ett starkt lösenord för ett nytt konto och sparar det i ditt valv.",
@@ -13747,6 +13757,7 @@
       "create_automation": "Skapar något som händer utan dig: enligt schema, en gång vid ett datum, när en uppgift skapas, slutförs eller tilldelas, när du skriver vissa ord till Bragnan, eller när något händer i en tjänst du kopplat. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
       "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade, vad de svarade eller skrev ut, och ändringen som väntar på ditt svar. Den ändrar ingenting.",
       "change_automation": "Ändrar namnet, förfrågan, tiden eller orden för en automatisering, om du bara hör om det som är nytt, om den går förbi gränserna för en förfrågan, eller pausar den och slår på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program och accepterar aldrig å dina vägnar en ändring som Bragnan föreslår.",
+      "finish_later": "En automatisering som måste vänta på en bättre tid, till exempel på morgonen, tar upp sitt arbete igen då, inom {$putOffDays} dagar. Den behåller samma behörigheter och samma budget och skapar aldrig en ny automatisering. Samma arbete kan skjutas upp {$putOffTimes} gånger i rad. Det som väntar finns i automatiseringens historik, där du kan starta det nu eller avbryta det.",
       "set_morning_brief": "Ställer in tiden och dagarna för din morgonbrief, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg), vad du vill ha mer av, och om den går förbi gränserna för en förfrågan, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: det gör du på dess skärm.",
       "create_automation_script": "Skriver ett litet program som bevakar något åt dig, till exempel ett pris, ett lager eller nya jobbannonser, och körs av sig självt enligt ett schema. Det körs isolerat och når bara de listade webbplatserna. När det behöver installerad programvara, filer som stannar kvar eller mer än en minut körs det bredvid din verkstad, som det kan läsa men aldrig ändra. Du läser programmet och godkänner det innan det någonsin körs.",
       "create_credential": "Förbereder ett nytt konto på en webbplats: skapar ett starkt lösenord på servern och sparar inloggningen i ditt valv. Modellen ser aldrig lösenordet; den kan bara få det ifyllt på den webbplatsen.",
@@ -15340,6 +15351,16 @@
         "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
         "value_on": "På: varje person kan slå på det i en konversation",
         "value_off": "Av: assistenten frågar i varje konversation, enligt valet i Autonomi"
+      },
+      "server_terminal_code": {
+        "name": "Hur länge en kod är giltig",
+        "about": "Efter koden från din autentiseringsapp ber terminalerna du öppnar från samma webbläsare eller samma telefon inte om en ny kod under denna tid. Du får ange en ny kod tidigare om en terminal stängdes eftersom ingen skrev i den, och efter att du loggat ut.",
+        "minutes": "Begär en ny kod",
+        "minutes_0": "För varje terminal",
+        "minutes_15": "Efter 15 minuter",
+        "minutes_60": "Efter 1 timme",
+        "minutes_240": "Efter 4 timmar",
+        "minutes_480": "Efter 8 timmar"
       }
     },
     "amounts": {
@@ -15368,6 +15389,9 @@
     "home": {
       "title": "Startsida",
       "intro": "Vad alla här börjar med. Varje person kan välja annorlunda i Min Bragnan, Profil."
+    },
+    "terminal": {
+      "title": "Terminalens kod"
     }
   },
   "licenses": {
@@ -17442,6 +17466,7 @@
     "tryBrowser": "Öppnar en tom sida i den här webbläsaren, för att se att den startar och vad webbplatserna ser av den.",
     "openStopped": "Läs allt den hittade innan den stannade, och skriv där för att be om resten.",
     "goPast": "Från och med nästa körning fortsätter den av sig själv vid en gräns i stället för att stanna där. Det kan kosta mer. Budgetarna stoppar den fortfarande.",
+    "startPutOff": "Startar det här arbetet inom en minut, utan att vänta på dess tid.",
     "putInBrief": "Från nästa brief berättar den vad de hittar. De dagar briefen inte kommer kommer de ensamma.",
     "keepApart": "Inget ändras, och Bragnan föreslår det inte igen för dessa.",
     "pages": {
@@ -17465,7 +17490,8 @@
       "again": "Frågar servern igen om kommandot kördes där.",
       "open": "Startar en session på servern, med allt som ägaren av Bragnan-mappen får göra där. Varje administratör på servern informeras.",
       "close": "Avslutar sessionen. Ett kommando som fortfarande körs i den stoppas.",
-      "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs."
+      "ctrl": "Hålls nedtryckt endast för nästa tangent: denna, sedan C, stoppar kommandot som körs.",
+      "send": "Lägger filer från den här enheten på servern, i mappen som terminalen är i, och skriver deras sökväg på kommandoraden. Ingen annan fil ersätts. Du kan också släppa filer på terminalen eller klistra in en bild i den."
     }
   },
   "asGoal": {
@@ -18116,7 +18142,7 @@
     "waitLater": "För många felaktiga koder. Försök igen senare.",
     "tooMany": "{$terminalsAtOnce} terminaler är redan öppna på denna server. Stäng en först.",
     "open": "Öppna en terminal",
-    "rules": "Den stängs av sig själv efter {$terminalIdleMinutes} minuter utan att du skriver, {$terminalUnseenSeconds} sekunder efter att du lämnar denna skärm, och efter högst {$terminalLongestHours} timmar. Alla administratörer på servern får veta att den öppnades, och granskningsloggen sparar när och av vem, aldrig vad som skrevs.",
+    "rules": "Den stängs av sig själv efter {$terminalIdleMinutes} minuter utan att du skriver, {$terminalUnseenSeconds} sekunder efter att du lämnar den här skärmen och efter högst {$terminalLongestHours} timmar. Alla administratörer för servern informeras om att den öppnades. Granskningsloggen sparar när och av vem, samt filerna som skickades, aldrig vad som skrevs.",
     "screen": "Serverns terminal",
     "close": "Stäng",
     "larger": "Större",
@@ -18140,6 +18166,27 @@
       "too_long": "Terminalen stängdes av sig själv: den var öppen i {$terminalLongestHours} timmar.",
       "stopped": "Hanteraren för denna server stoppades eller uppdaterades och stängde terminalen."
     },
-    "again": "Öppna en annan terminal"
+    "opening": "Öppnar terminalen…",
+    "enter": "Tryck på Enter för att öppna en terminal",
+    "trusted": "Ingen kod behövs: den senaste är fortfarande giltig i {time}.",
+    "goodFor": "Den är sedan giltig i {time}.",
+    "files": {
+      "label": "Filer skickade till servern",
+      "send": "Skicka en fil",
+      "drop": "Släpp den för att lägga den på servern, i mappen som terminalen är i",
+      "sending": "Skickar {name}",
+      "stop": "Sluta skicka {name}",
+      "putAway": "Dölj {name}",
+      "here": "På servern: {path}",
+      "home": "Du kan inte skriva i terminalens mapp, så den ligger i din hemkatalog: {path}",
+      "apart": "I en tillfällig mapp på servern: {path}",
+      "failed": "{name} skickades inte. {why}",
+      "tooLarge": "Den är större än vad denna Bragnan accepterar. En administratör ställer in gränsen i Administration, Gränser och lagring.",
+      "no_room": "Servern har inte tillräckligt med ledigt utrymme för den.",
+      "no_folder": "Du kan inte skriva i terminalens mapp, och inte heller i din hemkatalog.",
+      "cut": "Den kom inte fram hel, så inget av den behölls. Försök igen.",
+      "where": "Foton och filer hamnar i mappen som terminalen är i, och deras sökväg skrivs på kommandoraden. Ingen annan fil ersätts."
+    },
+    "press": "Tryck här för att öppna en terminal"
   }
 }

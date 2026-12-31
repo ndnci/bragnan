@@ -1211,6 +1211,10 @@ pub fn router(state: AppState) -> Router {
             "/automations/runs/{run_id}/cancel",
             post(routes::automations::cancel),
         )
+        .route(
+            "/automations/runs/{run_id}/now",
+            post(routes::automations::start_now),
+        )
         .route("/hooks/{id}", post(routes::automations::receive))
         .route("/hooks/{id}/{token}", post(routes::automations::receive_at))
         .route(
@@ -1584,6 +1588,7 @@ pub fn router(state: AppState) -> Router {
             "/runs/{id}/browser/files/stored",
             post(routes::browser_files::from_files),
         )
+        .route("/admin/terminal/{id}/files", post(routes::terminal::receive))
         .layer(axum::extract::DefaultBodyLimit::disable())
         .layer(RequestBodyLimitLayer::new(
             usize::try_from(state.cfg.files.max_upload_bytes).unwrap_or(usize::MAX),

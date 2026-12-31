@@ -342,6 +342,8 @@ pub struct AutomationTexts {
     pub paused: &'static str,
     /// After the answer of a run that a limit stopped.
     pub stopped: &'static str,
+    /// A program found something after its last wake of the day: `{n}`
+    pub kept: &'static str,
     /// Why a run failed, by its code.
     pub reasons: BTreeMap<&'static str, &'static str>,
 }

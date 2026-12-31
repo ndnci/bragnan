@@ -192,6 +192,7 @@
     "budget": "Dess budget för månaden är förbrukad: den börjar om nästa månad, eller så snart du ger den mer.",
     "paused": "Den misslyckades för många gånger i rad, så den är pausad. Reparera den eller återuppta den i Automatiseringar.",
     "stopped": "Den stannade vid en gräns. Öppna förfrågan för att be om resten, eller låt den här automatiseringen gå förbi gränserna i dess inställningar.",
+    "kept": "Daglig gräns för uppvaknanden nådd ({n}). Det den just hittade sparas: Bragnan arbetar med det i morgon. För att få det nu, tryck på ”Starta nu” i historiken eller höj gränsen.",
     "reasons": {
       "budget": "månadsbudget nådd",
       "feature_off": "morgonbriefingen är avstängd på denna instans",

@@ -175,6 +175,7 @@ export const SCENE_OF_TOOL = {
   read_automation: "automation",
   create_automation: "automation",
   change_automation: "automation",
+  finish_later: "automation",
   set_morning_brief: "automation",
   create_automation_script: "automation",
   update_automation_script: "automation",

@@ -11,6 +11,7 @@ use serde::Deserialize;
 use serde_json::json;
 use uuid::Uuid;
 
+use crate::received::{Lost, Place, Received};
 use crate::terminal::{About, Open, Opened, Why};
 use crate::{Action, Held, Job, Keep, Order, Status, Use};
 
@@ -18,6 +19,8 @@ use crate::{Action, Held, Job, Keep, Order, Status, Use};
 const SOON: Duration = Duration::from_secs(30);
 /// Longer than a terminal stays open.
 const LONG: Duration = Duration::from_secs(9 * 60 * 60);
+/// The largest file over a slow line. The manager stops waiting long before when nothing comes.
+const FILE: Duration = Duration::from_secs(2 * 60 * 60);
 /// The largest event of a terminal: all that is kept of what it showed, in Base64.
 const MOST_SHOWN: usize = 1024 * 1024;
 
@@ -211,14 +214,13 @@ impl ManagerClient {
         }
     }
 
-    /// Whether a terminal can be opened. A manager older than this has no answer.
-    pub async fn terminals(&self) -> Result<About, Error> {
+    /// Whether a terminal can be opened, and whether the session `owner` needs a code, when one is good for `keep` seconds.
+    /// A manager older than this has no answer.
+    pub async fn terminals(&self, owner: &str, keep: u64) -> Result<About, Error> {
+        let path = format!("/v1/terminal?keep={keep}");
         let res = self
-            .send(reqwest::Method::GET, "/v1/terminal", None, SOON)
+            .on_terminal(reqwest::Method::GET, &path, owner, SOON, |r| r)
             .await?;
-        if !res.status().is_success() {
-            return Err(Self::unavailable());
-        }
         res.json().await.map_err(|_| Self::unavailable())
     }
 
@@ -258,6 +260,45 @@ impl ManagerClient {
         self.on_terminal(reqwest::Method::POST, &path, owner, SOON, |r| r.body(text))
             .await?;
         Ok(())
+    }
+
+    /// Sends a file to where the terminal is: `name`, `size` bytes, sent by `who`.
+    pub async fn send_to_terminal(
+        &self,
+        (id, owner, who): (Uuid, &str, &str),
+        (name, size, place): (&str, u64, Place),
+        body: impl Stream<Item = Result<axum::body::Bytes, axum::Error>> + Send + 'static,
+    ) -> Result<Result<Received, Lost>, Error> {
+        #[derive(Deserialize)]
+        struct No {
+            lost: Lost,
+        }
+        let mut url = self
+            .url
+            .join(&format!("/v1/terminal/{id}/files"))
+            .map_err(|_| Self::unavailable())?;
+        url.query_pairs_mut()
+            .append_pair("who", who)
+            .append_pair("name", name)
+            .append_pair("size", &size.to_string())
+            .append_pair("place", if place == Place::Apart { "apart" } else { "here" });
+        let client = bragnan_net::client_for(&url, Policy::AllowPrivate, FILE)
+            .await
+            .map_err(|_| Self::unavailable())?;
+        let sent = client
+            .post(url)
+            .bearer_auth(self.token.expose())
+            .header(crate::server::OWNER, owner)
+            .body(reqwest::Body::wrap_stream(body));
+        let res = sent.send().await.map_err(|_| Self::unavailable())?;
+        match res.status().as_u16() {
+            201 => Ok(Ok(res.json().await.map_err(|_| Self::unavailable())?)),
+            404 => Err(Error::not_found()),
+            _ => {
+                let no: No = res.json().await.map_err(|_| Self::unavailable())?;
+                Ok(Err(no.lost))
+            }
+        }
     }
 
     pub async fn resize_terminal(&self, id: Uuid, owner: &str, cols: u16, rows: u16) -> Result<(), Error> {

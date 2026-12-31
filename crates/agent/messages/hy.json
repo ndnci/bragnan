@@ -417,5 +417,6 @@
   "marked_email_s_of_as_read": "{address}-ի {n} նամակ նշվել է որպես կարդացված։",
   "marked_email_s_of_as_unread": "{address}-ի {n} նամակ նշվել է որպես չկարդացված։",
   "sorted_emails_of": "{address}-ի նամակները դասավորվել են։",
-  "no_email_was_moved": "Ոչ մի նամակ չի տեղափոխվել։"
+  "no_email_was_moved": "Ոչ մի նամակ չի տեղափոխվել։",
+  "put_the_rest_of_this_work_off_to": "Այս աշխատանքի մնացած մասը հետաձգվել է՝ {when}։"
 }

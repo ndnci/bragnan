@@ -7,6 +7,7 @@ use std::time::Duration;
 
 use axum::{
     Json,
+    body::Body,
     extract::{Path, Query, State},
     http::{HeaderMap, HeaderName, StatusCode, header},
     response::{
@@ -20,11 +21,12 @@ use bragnan_core::error::ErrorKind;
 use bragnan_db::{AuditEntry, audit, db_err, sqlx};
 use bragnan_identity::session::AuthContext;
 use bragnan_manager::ManagerClient;
+use bragnan_manager::received::{Landed, Lost, Place};
 use bragnan_manager::terminal::{Can, MOST_TYPED, Open, Why};
 use bragnan_notify::{New, Priority, notify_system, text};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
-use utoipa::ToSchema;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
 use crate::{
@@ -61,6 +63,10 @@ pub struct AboutDto {
     pub state: Now,
     /// Seconds during which every code is refused, after too many wrong ones.
     pub wait: i64,
+    /// Seconds during which this session needs no other code.
+    pub trusted: u64,
+    /// How many minutes a code is good for, for this session: 0 when each terminal asks for one.
+    pub code_minutes: u64,
     /// The folder of the install on the server, for the command that allows it.
     pub folder: Option<String>,
 }
@@ -68,8 +74,9 @@ pub struct AboutDto {
 #[derive(Deserialize, ToSchema)]
 #[schema(as = OpenServerTerminal)]
 pub struct OpenRequest {
-    /// The six digits the authenticator app shows for this server.
-    pub code: String,
+    /// The six digits the authenticator app shows for this server; none while the one before is still good.
+    #[serde(default)]
+    pub code: Option<String>,
     pub cols: u16,
     pub rows: u16,
 }
@@ -91,6 +98,26 @@ pub struct Typed {
 pub struct Size {
     pub cols: u16,
     pub rows: u16,
+}
+
+/// A file for the server.
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct NewFile {
+    pub name: String,
+    /// Its bytes: a file that did not come whole is not kept.
+    pub size: u64,
+    #[serde(default)]
+    #[param(inline)]
+    pub place: Place,
+}
+
+#[derive(Serialize, ToSchema)]
+#[schema(as = ServerTerminalFile)]
+pub struct FileDto {
+    /// Where it is on the server, whole.
+    pub path: String,
+    pub landed: Landed,
 }
 
 #[derive(Deserialize)]
@@ -128,6 +155,15 @@ async fn in_person(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
     }
 }
 
+/// The address and the name of who asks.
+async fn person(state: &AppState, ctx: &AuthContext) -> Result<(String, String), Error> {
+    sqlx::query_as("SELECT email::text, display_name FROM users WHERE id = $1")
+        .bind(ctx.user_id)
+        .fetch_one(state.db.system())
+        .await
+        .map_err(db_err)
+}
+
 async fn record(
     state: &AppState,
     ctx: &AuthContext,
@@ -150,10 +186,13 @@ async fn record(
 
 #[utoipa::path(get, operation_id = "getServerTerminal", path = "/api/v1/admin/terminal", tag = "health",
     responses((status = 200, body = AboutDto), (status = 403, body = Problem)))]
-pub async fn about(State(state): State<AppState>, _: Authed) -> ApiResult<Json<AboutDto>> {
+pub async fn about(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<AboutDto>> {
+    let keep = state.cfg.server_terminal_code.as_secs();
     let is = |state| AboutDto {
         state,
         wait: 0,
+        trusted: 0,
+        code_minutes: keep / 60,
         folder: None,
     };
     if !state.cfg.features.has(FEATURE) {
@@ -162,18 +201,22 @@ pub async fn about(State(state): State<AppState>, _: Authed) -> ApiResult<Json<A
     let Some(manager) = &state.manager else {
         return Ok(Json(is(Now::NoManager)));
     };
-    Ok(Json(match manager.terminals().await {
-        Err(_) => is(Now::Silent),
-        Ok(a) => AboutDto {
-            state: match a.can {
-                Can::Ready => Now::Ready,
-                Can::NotAllowed => Now::NotAllowed,
-                Can::Rootless => Now::Rootless,
+    Ok(Json(
+        match manager.terminals(&ctx.session_id.to_string(), keep).await {
+            Err(_) => is(Now::Silent),
+            Ok(a) => AboutDto {
+                state: match a.can {
+                    Can::Ready => Now::Ready,
+                    Can::NotAllowed => Now::NotAllowed,
+                    Can::Rootless => Now::Rootless,
+                },
+                wait: a.wait,
+                trusted: a.trusted,
+                folder: Some(a.folder),
+                ..is(Now::Ready)
             },
-            wait: a.wait,
-            folder: Some(a.folder),
         },
-    }))
+    ))
 }
 
 /// Who administers the server learns that somebody opened one, the person included: it may not have been them.
@@ -207,16 +250,12 @@ pub async fn open(
 ) -> ApiResult<(StatusCode, Json<OpenedDto>)> {
     let manager = manager(&state)?;
     in_person(&state, &ctx).await?;
-    let (email, name): (String, String) =
-        sqlx::query_as("SELECT email::text, display_name FROM users WHERE id = $1")
-            .bind(ctx.user_id)
-            .fetch_one(state.db.system())
-            .await
-            .map_err(db_err)?;
+    let (email, name) = person(&state, &ctx).await?;
     let asked = Open {
         owner: ctx.session_id.to_string(),
         who: email,
-        code: req.code,
+        code: req.code.unwrap_or_default(),
+        keep: state.cfg.server_terminal_code.as_secs(),
         cols: req.cols,
         rows: req.rows,
     };
@@ -235,6 +274,8 @@ pub async fn open(
             }
             return Ok((StatusCode::CREATED, Json(OpenedDto { id: opened.id })));
         }
+        // The time ran out between the screen and here: nobody tried anything.
+        Err(Why::CodeNeeded) => return Err(Error::field("code", "required").into()),
         Err(why) => why,
     };
     record(
@@ -246,7 +287,7 @@ pub async fn open(
     )
     .await?;
     Err(match why {
-        Why::WrongCode => Error::field("code", "incorrect"),
+        Why::WrongCode | Why::CodeNeeded => Error::field("code", "incorrect"),
         Why::Wait => Error::new(ErrorKind::RateLimited, "Too many wrong codes. Try again later."),
         Why::TooMany => Error::conflict(
             "terminal",
@@ -370,6 +411,51 @@ pub async fn resize(
         .resize_terminal(id, &ctx.session_id.to_string(), req.cols, req.rows)
         .await?;
     Ok(StatusCode::NO_CONTENT)
+}
+
+/// Sends a file to the server, as the raw body: to the folder the terminal is in, with the rights of who has its shell.
+#[utoipa::path(post, operation_id = "sendToServerTerminal", path = "/api/v1/admin/terminal/{id}/files", tag = "health",
+    params(("id" = Uuid, Path), NewFile), request_body(content = Vec<u8>, content_type = "application/octet-stream"),
+    responses((status = 201, body = FileDto), (status = 403, body = Problem), (status = 404, body = Problem),
+              (status = 409, body = Problem), (status = 413, body = Problem), (status = 503, body = Problem)))]
+pub async fn receive(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(file): Query<NewFile>,
+    body: Body,
+) -> ApiResult<(StatusCode, Json<FileDto>)> {
+    let manager = manager(&state)?;
+    in_person(&state, &ctx).await?;
+    let (email, _) = person(&state, &ctx).await?;
+    let got = manager
+        .send_to_terminal(
+            (id, &ctx.session_id.to_string(), &email),
+            (&file.name, file.size, file.place),
+            body.into_data_stream(),
+        )
+        .await?;
+    let refused = |code, message| Error::conflict("file", code, message);
+    let got = got.map_err(|lost| match lost {
+        Lost::TooLarge => Error::new(ErrorKind::PayloadTooLarge, "The file is too large."),
+        Lost::NoRoom => refused("no_room", "The server has not enough room for this file."),
+        Lost::NoFolder => refused("no_folder", "There is no folder of the server to write it in."),
+        Lost::Cut => refused("cut", "The file did not come whole. Nothing was kept of it."),
+        Lost::Failed => Error::new(ErrorKind::Unavailable, "The file could not be written."),
+    })?;
+    record(
+        &state,
+        &ctx,
+        "admin.terminal.file",
+        "success",
+        json!({ "terminal": id, "path": got.path, "bytes": file.size }),
+    )
+    .await?;
+    let sent = FileDto {
+        path: got.path,
+        landed: got.landed,
+    };
+    Ok((StatusCode::CREATED, Json(sent)))
 }
 
 #[utoipa::path(delete, operation_id = "closeServerTerminal", path = "/api/v1/admin/terminal/{id}", tag = "health",

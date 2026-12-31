@@ -35,6 +35,7 @@
     "own_browser": "where a browser of one's own is, not a limit",
     "push_contact": "an address, not a limit",
     "sandbox_builds": "what compiling an app may take: a program that takes more says so itself",
+    "server_terminal_code": "how long a code is good for the terminal of the server, which then asks for another one",
     "session": "how long a sign-in lasts, after which it is asked again",
     "trash": "how long the trash is kept",
     "usage_detail": "how long the detail of the spending is kept"

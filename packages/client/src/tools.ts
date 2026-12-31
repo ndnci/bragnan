@@ -145,6 +145,7 @@ export const TOOL_GROUPS = {
     "read_automation",
     "create_automation",
     "change_automation",
+    "finish_later",
     "set_morning_brief",
     "create_automation_script",
     "update_automation_script",
