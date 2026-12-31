@@ -108,6 +108,9 @@ const MAX_OUTPUT_TOKENS: u32 = 4096;
 const MORE_OUTPUT_TOKENS: u32 = 16_384;
 /// How many times an answer cut by that limit is gone on with.
 const MAX_CONTINUATIONS: usize = 6;
+/// The longest notes of a request's work: the person waits while they are written, and they are read again at each
+/// step. What does not fit is left out.
+const NOTES_TOKENS: u32 = 3_000;
 /// The same for a request asked to think more, whose thoughts are part of it (ADR-0170).
 const DEEP_OUTPUT_TOKENS: u32 = 32_768;
 const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
@@ -2190,6 +2193,17 @@ fn is_cut(finish_reason: Option<&str>) -> bool {
     )
 }
 
+/// An action whose arguments are not whole: they could not be read, and are kept as they came.
+fn is_broken(call: &Part) -> bool {
+    matches!(
+        call,
+        Part::ToolCall {
+            arguments: Value::String(_),
+            ..
+        }
+    )
+}
+
 enum CallsOutcome {
     /// Results to give back to the model, and the stop rule that fired, if any.
     Results(ChatMessage, Option<StopRule>),
@@ -2646,11 +2660,17 @@ impl AgentLoop<'_> {
         Ok(())
     }
 
-    /// Tokens used by the top-level run and all its helpers (one shared budget).
+    /// Tokens used by the top-level run and all its helpers (one shared budget). Each call sends the whole work again:
+    /// what the provider still had of the one before counts for a tenth, about what it costs.
     async fn run_tokens(&self) -> Result<u64, JobError> {
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
         let total: i64 = sqlx::query_scalar(
-            "SELECT coalesce(sum(tokens_in + tokens_out), 0)::bigint FROM runs WHERE id = $1 OR parent_run_id = $1",
+            "SELECT coalesce(sum(u.tokens_in + u.tokens_out - u.cached_tokens * 9 / 10), 0)::bigint
+               FROM runs top
+               JOIN runs r ON r.id = top.id OR r.parent_run_id = top.id
+               JOIN usage_records u ON u.run_id = r.id AND u.tenant_id = r.tenant_id AND u.user_id = r.user_id
+                                   AND u.created_at >= top.created_at
+              WHERE top.id = $1",
         )
         .bind(self.control_run)
         .fetch_one(&mut *tx)
@@ -2704,11 +2724,12 @@ impl AgentLoop<'_> {
         push_merged(&mut messages, ChatMessage::text(Role::User, TAKE_NOTES));
         let publish = std::mem::replace(&mut self.publish_deltas, false);
         let taken = self
-            .call_model(
+            .call_model_within(
                 run,
                 flatten(messages),
                 Vec::new(),
                 "Taking notes of what was found",
+                Some(NOTES_TOKENS),
             )
             .await;
         self.publish_deltas = publish;
@@ -3847,12 +3868,24 @@ impl AgentLoop<'_> {
     async fn call_model(
         &self,
         run: &Run,
-        mut messages: Vec<ChatMessage>,
+        messages: Vec<ChatMessage>,
         tools: Vec<ToolSpec>,
         title: &str,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
+        self.call_model_within(run, messages, tools, title, None).await
+    }
+
+    /// [`Self::call_model`]; with `at_most`, one reply of that many tokens, written without thinking and never gone on with.
+    async fn call_model_within(
+        &self,
+        run: &Run,
+        mut messages: Vec<ChatMessage>,
+        tools: Vec<ToolSpec>,
+        title: &str,
+        at_most: Option<u32>,
+    ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
         let mut again = Again::default();
-        let (first_room, more_room) = self.thought.room();
+        let (first_room, more_room) = at_most.map_or_else(|| self.thought.room(), |n| (n, n));
         let mut room = first_room;
         // What was written before the reply was cut, and what there is if going on fails.
         let mut before = String::new();
@@ -3898,7 +3931,11 @@ impl AgentLoop<'_> {
                 sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
             };
             let sent = if answer_now { told_to_answer(sent) } else { sent };
-            let level = if answer_now { None } else { self.level(cand).await? };
+            let level = if answer_now || at_most.is_some() {
+                None
+            } else {
+                self.level(cand).await?
+            };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
@@ -3942,7 +3979,7 @@ impl AgentLoop<'_> {
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
                 // Two people wait for it, face to face.
-                brief: answer_now || run.interprets.is_some(),
+                brief: answer_now || at_most.is_some() || run.interprets.is_some(),
                 thinking: level,
                 show_thoughts: asks,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
@@ -4165,7 +4202,10 @@ impl AgentLoop<'_> {
             let cut = !cancelled
                 && provider_error.is_none()
                 && (is_cut(finish_reason.as_deref())
-                    || (!produced && any_usage && reported.tokens_out >= u64::from(room)));
+                    // Some say that it ended with an action when it was cut in the middle of one.
+                    || (any_usage
+                        && reported.tokens_out >= u64::from(room)
+                        && (!produced || calls.last().is_some_and(is_broken))));
             let step_usage = StepUsage {
                 tokens_in: call_usage.tokens_in as i64,
                 tokens_out: call_usage.tokens_out as i64,
@@ -4230,7 +4270,7 @@ impl AgentLoop<'_> {
             )
             .await
             .map_err(retry)?;
-            if cut {
+            if cut && at_most.is_none() {
                 let said = !text.trim().is_empty() && calls.is_empty();
                 if said && continued < MAX_CONTINUATIONS {
                     continued += 1;
@@ -6101,8 +6141,9 @@ const HELPER_RESEARCH: &str = "\n\nThis sub-task is part of a deep research, who
 const TAKE_NOTES: &str = "[System notice] This request has run long. Write notes that will replace the older \
                           part of your work above: everything you still need, as a dense list: facts found with \
                           their exact sources (titles, links, file names, numbers, dates), what was tried and \
-                          failed and why, decisions taken, and what remains to do. Do not answer the user, call \
-                          no tool: write only the notes. They are all you will keep of this part.";
+                          failed and why, decisions taken, and what remains to do. At most 1,000 words, the most \
+                          useful first: what was not useful is left out, and nothing is said twice. Do not answer \
+                          the user, call no tool: write only the notes. They are all you will keep of this part.";
 
 /// The notes of a long run, with the user's instructions given in the part they stand for, word
 /// for word.
