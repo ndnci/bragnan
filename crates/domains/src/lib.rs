@@ -13,6 +13,7 @@
 //! email addresses (ADR-0074) without being proved again.
 
 pub mod check;
+pub mod moves;
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::hostname;
@@ -315,9 +316,9 @@ pub async fn keep_former_main(tx: &mut Tx, scope: Scope, former: &str) -> Result
         return Ok(());
     }
     sqlx::query(
-        "INSERT INTO instance_domains (id, tenant_id, domain, token, status, verified_at, checked_at, created_by)
-         VALUES ($1, $2, $3, $4, 'verified', now(), now(), $5)
-         ON CONFLICT (domain) DO UPDATE SET status = 'verified', last_error = NULL,
+        "INSERT INTO instance_domains (id, tenant_id, domain, token, status, verified_at, checked_at, main_until, created_by)
+         VALUES ($1, $2, $3, $4, 'verified', now(), now(), now(), $5)
+         ON CONFLICT (domain) DO UPDATE SET status = 'verified', last_error = NULL, main_until = now(), settled_at = NULL,
              verified_at = coalesce(instance_domains.verified_at, now()), updated_at = now()",
     )
     .bind(Uuid::now_v7())

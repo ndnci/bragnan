@@ -45,6 +45,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("goal.reached", Follow::Opened),
     ("import.copy", Follow::Opened),
     ("instance.domain_failing", Follow::Opened),
+    ("instance.domain_former", Follow::Opened),
     ("instance.feature_request", Follow::Settled),
     ("instance.feature_settled", Follow::Opened),
     ("instance.limit_reached", Follow::Opened),

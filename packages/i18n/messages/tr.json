@@ -4853,7 +4853,8 @@
         "feature_settled": "Özellik talebiniz",
         "domain_failing": "Alan adı sorunu",
         "setting_request": "Ayar istendi",
-        "setting_settled": "Ayar talebiniz"
+        "setting_settled": "Ayar talebiniz",
+        "domain_former": "Eski adres hâlâ kullanılıyor"
       },
       "apps": {
         "request": "Uygulama veya beceri talebi",
@@ -5131,7 +5132,7 @@
       "monthly": "{interval, plural, one {Her ay} other {Her # ay}} {day}. günü {time}",
       "custom": "Zamanlama: {rule}",
       "once": "Bir kez",
-      "webhook": "İmzalı bir web kancasında",
+      "webhook": "Bir hizmet çağırdığında (webhook)",
       "manual": "Elle",
       "minutes": "{count, plural, one {Her dakika} other {Her # dakika}}",
       "service": "{service} hizmetinde “{event}” olduğunda",
@@ -5209,20 +5210,80 @@
       "taskTitle": "İlk görev: “{title}”"
     },
     "webhook": {
-      "intro": "Harici bir sistem, imzalı bir HTTP isteği ile bu otomasyonu başlatır. Kaydettikten sonra sırrı oluşturun.",
-      "title": "Webhook sırrı",
-      "noSecret": "Henüz sır yok: teslimatlar reddediliyor.",
-      "hasSecret": "Bir sır belirlendi. Bir daha asla gösterilmez.",
+      "intro": "Başka bir hizmet, orada bir şey olduğunda bu otomasyonu başlatır: bir ödeme, yeni bir sorun, gönderilmiş bir form. Önce kaydedin, ardından hangi hizmetin çağıracağını seçin.",
+      "title": "Çağıran hizmet",
+      "noSecret": "Henüz sır yok: çağrılar reddedilir.",
       "create": "Sırrı oluştur",
-      "rotate": "Sırrı döndür",
-      "rotateConfirm": "Mevcut sır hemen çalışmayı durdurur. Devam edilsin mi?",
+      "rotate": "Sırrı değiştir",
+      "rotateConfirm": "Hizmetin şu anda sahip olduğu şey, yenisini verene kadar hemen çalışmayı durdurur. Devam edilsin mi?",
       "shownOnce": "Şimdi kopyalayın: bir daha gösterilmeyecek",
-      "url": "URL",
+      "url": "Adres",
       "secret": "Sır",
       "howTo": "Gövdeyi X-Bragnan-Timestamp (Unix saniye) ve X-Bragnan-Signature ile POST edin: v1='<sır ile “timestamp.body”nin onaltılık HMAC-SHA256 değeri>'.",
       "copy": "{what} kopyala",
       "copyShort": "Kopyala",
-      "copied": "Kopyalandı"
+      "copied": "Kopyalandı",
+      "help": "Ne olduğunu bu Bragnan'ın bir adresine gönderir ve çağrının kendisinden geldiğini kanıtlar.",
+      "who": "Hangi hizmet çağırıyor?",
+      "whoPlaceholder": "Bir hizmet seçin",
+      "schemes": {
+        "github": "GitHub",
+        "stripe": "Stripe",
+        "standard": "Standart Webhooks",
+        "address": "İmzasız başka bir hizmet",
+        "bragnan": "Kendi programınız"
+      },
+      "schemesHint": {
+        "github": "Bir deponun veya kuruluşun push'ları, sorunları, sürümleri… GitHub tarafından imzalanır.",
+        "stripe": "Ödemeler, abonelikler, faturalar… Stripe tarafından imzalanır.",
+        "standard": "Bu ortak standardı izleyen veya Svix üzerinden gönderen hizmetler.",
+        "address": "Yalnızca bir adres isteyenler için: bir form, bağlı bir ev, bir izleyici. Adresin kendisi sırdır.",
+        "bragnan": "Yazdığınız ve her çağrıyı bir sırla imzalayan bir betik veya uygulama."
+      },
+      "steps": {
+        "github": "Sırrı burada oluşturun. Ardından GitHub'da Ayarlar, Webhooks, Webhook ekle bölümünü açın: adresi ve sırrı yapıştırın ve içerik türü olarak application/json seçin.",
+        "stripe": "Stripe panosunda bu adresle bir uç nokta (olay hedefi) ekleyin ve olaylarını seçin. Stripe ardından whsec_ ile başlayan bir imzalama sırrı gösterir: buraya yapıştırın.",
+        "standard": "Bu adresi hizmete verin. Hizmet ardından çoğunlukla whsec_ ile başlayan bir imzalama sırrı gösterir: buraya yapıştırın.",
+        "address": "Adresi oluşturun, ardından hizmette webhook veya URL adlı alana yapıştırın.",
+        "bragnan": "Sırrı oluşturun, ardından programınızın her çağrısını onunla imzalayın."
+      },
+      "addressLessSafe": "İmzadan daha az güvenli: bu adresi okuyan herkes otomasyonu başlatabilir. Yalnızca bu hizmete verin ve görüldüyse başka bir tane oluşturun.",
+      "given": "Hizmetin verdiği sır",
+      "givenWrong": "Bu, bu hizmetin sırrına benzemiyor. Tamamını yeniden kopyalayın.",
+      "save": "Kaydet",
+      "saved": "Sır kaydedildi. Sonraki çağrı onunla denetlenecek.",
+      "createAddress": "Adresi oluştur",
+      "newAddress": "Başka bir adres oluştur",
+      "tryBody": "Göndereceği şey (isteğe bağlı)",
+      "try": "Dene",
+      "tried": "Hizmet çağırmış gibi bir dakika içinde başlar.",
+      "calls": "Son çağrılar",
+      "noCalls": "Henüz hiçbir şey gelmedi. Burada deneyin veya hizmetten bir test gönderin.",
+      "otherHost": "{host} üzerinden geldi, bu Bragnan'ın başka bir adresi. Çalışıyor, ancak hizmete yukarıdaki adresi verin.",
+      "outcomes": {
+        "started": "Başlatıldı",
+        "ping": "Adres denetlendi",
+        "test": "Test",
+        "repeated": "Zaten alındı",
+        "unsigned": "Reddedildi: imzasız",
+        "signature": "Reddedildi: yanlış gizli anahtar",
+        "late": "Reddedildi: yanlış zaman",
+        "too_large": "Reddedildi: çok büyük",
+        "too_many": "Reddedildi: çok fazla",
+        "paused": "Reddedildi: duraklatıldı"
+      },
+      "outcomesInfo": {
+        "started": "Çağrı kabul edildi ve otomasyonu başlattı.",
+        "ping": "Hizmet yalnızca adresin çalıştığını kontrol etti: hiçbir şey başlatılmadı.",
+        "test": "Buradan siz denediniz.",
+        "repeated": "Hizmet aynı şeyi tekrar gönderdi: hiçbir şey iki kez başlatılmadı.",
+        "unsigned": "Çağrıda nereden geldiğini kanıtlayan hiçbir şey yok. Yukarıda seçilen hizmetin doğru olduğunu ve ona gizli anahtarın verildiğini kontrol edin.",
+        "signature": "Çağrı başka bir gizli anahtarla yapıldı. Gizli anahtarı tekrar kopyalayın veya her iki tarafta da değiştirin.",
+        "late": "Çağrı, bu sunucunun saatinden {$webhookMinutes} dakikadan fazla uzakta bir zaman belirtiyor. Her ikisinin saatini kontrol edin.",
+        "too_large": "Çağrı {$webhookKb} KB'yi aşıyor. Hizmette daha az olay veya daha az ayrıntı seçin.",
+        "too_many": "Bir otomasyon webhook ile saatte en fazla {$runsPerHour} kez başlar. Hizmette daha az olay seçin.",
+        "paused": "Otomasyon duraklatıldı. Çağrıları tekrar kabul etmek için devam ettirin."
+      }
     },
     "signIns": {
       "title": "Kullanabileceği oturum açmalar",
@@ -12850,10 +12911,7 @@
     "main": {
       "title": "{domain} alan adını ana alan adı yap",
       "intro": "{domain}, {main} yerine bu Bragnan'ın adresi olur.",
-      "passkeys": "Geçiş anahtarları bir alan adına aittir: kişiler bir kez şifreleriyle veya başka bir yöntemle giriş yapar, ardından tekrar geçiş anahtarı ekler.",
-      "signIn": "Google, Microsoft, Dropbox veya tek oturum açma sağlayıcısına kayıtlı oturum açma uygulamaları bu yeni dönüş adresine ihtiyaç duyar:",
-      "webhooks": "Diğer hizmetlere verilen adresler (webhook'lar, e-posta sağlayıcıları) yeni alan adına değişir.",
-      "former": "{main} doğrulanmış bir alan adı olarak kalır ve ziyaretçilerini yenisine yönlendirir, böylece eski bağlantılar çalışmaya devam eder.",
+      "former": "{main} adresini koruyun: doğrulanmış bir alan adı olarak burada kalır. Ziyaretçileri yeni adrese yönlendirir ve Bragnan, ona çağrı yapan hizmetlere ve cihazlara hâlâ yanıt verir. Değişiklikten sonra bu ekran hangilerinin hâlâ yaptığını gösterir.",
       "confirmTitle": "{domain} alan adını ana alan adı yapmak istiyor musunuz?",
       "confirm": "Ana alan adı yap",
       "platformStarted": "{platform}, Bragnan'ı {domain} adresinde yeniden başlatır. Birkaç dakika içinde buradan giriş yapın.",
@@ -12867,6 +12925,91 @@
       "password": "Parolanız",
       "passwordWhy": "Bragnan'ın adresini değiştirmek onu yeniden başlatır: parolanız tekrar sorulur.",
       "start": "Ana alan adı yap"
+    },
+    "moves": {
+      "title": "{domain} adresini hâlâ bilenler",
+      "intro": "{main} artık ana alan adı. {domain} hâlâ çalışıyor, bu yüzden aşağıdaki adresleri değiştirirken hiçbir şey kaybolmaz.",
+      "keep": "Bir şey ona çağrı yaptığı sürece {domain} adresini koruyun ve yenileyin: sizden sonra satın alan kişi, oraya hâlâ gönderilenleri alacaktır.",
+      "by": {
+        "administrator": "Her hizmette değiştirmek için",
+        "people": "Her kişinin yapması için",
+        "itself": "Bragnan bunu kendisi yapar"
+      },
+      "called": "Eski adresi kullanıyor",
+      "calledInfo": "En son {domain} üzerinden, {when} geldi. Ona yeni adresi verin.",
+      "openPage": "{name} sayfasını aç",
+      "chat": "{name} uygulamasının ayarlarında, mesajları alan adresi değiştirin.",
+      "chatItself": "Bragnan yeniden başladığında {name} uygulamasına yeni adresi verir.",
+      "what": {
+        "passkeys_alone": {
+          "name": "Parolası olmayan, geçiş anahtarı kullanan kişiler",
+          "text": "{count, plural, one {# kişi yalnızca geçiş anahtarıyla} other {# kişi yalnızca geçiş anahtarıyla}} oturum açar ve bir geçiş anahtarı tek bir alan adında çalışır. Yeni adreste oturum açmak için bir parolaya veya başka bir yönteme ihtiyaçları vardır; aksi takdirde geri dönemezler."
+        },
+        "passkeys": {
+          "name": "Geçiş anahtarları",
+          "text": "Bir geçiş anahtarı tek bir alan adında çalışır. {count, plural, one {# kişi} other {# kişi}} bir kez parolasıyla veya başka bir yöntemle oturum açmalı, ardından geçiş anahtarını yeniden eklemelidir."
+        },
+        "oidc": {
+          "name": "Tek oturum açma (OpenID Connect)",
+          "text": "Bu dönüş adresini oturum açma sağlayıcısında ekleyin. O zamana kadar kişiler yeni adreste bu şekilde oturum açamaz."
+        },
+        "saml": {
+          "name": "Tek oturum açma (SAML)",
+          "text": "Oturum açma sağlayıcısına Bragnan'ın yeni açıklamasını veya yeni yanıt adresini verin."
+        },
+        "scim": {
+          "name": "Şirket dizini",
+          "text": "Dizinin kişilerini ve gruplarını gönderdiği adresi değiştirin."
+        },
+        "google": {
+          "name": "Google",
+          "text": "Bu dönüş adresini Google Cloud konsolundaki OAuth istemcisine ekleyin. Zaten bağlı hesaplar çalışmaya devam eder."
+        },
+        "microsoft": {
+          "name": "Microsoft",
+          "text": "Bu dönüş adresini Microsoft Entra'daki uygulama kaydına ekleyin. Zaten bağlı hesaplar çalışmaya devam eder."
+        },
+        "dropbox": {
+          "name": "Dropbox",
+          "text": "Bu dönüş adresini Dropbox konsolundaki uygulamaya ekleyin. Zaten bağlı hesaplar çalışmaya devam eder."
+        },
+        "github_sign_in": {
+          "name": "GitHub hesabı bağlama",
+          "text": "GitHub uygulamasının ayarlarında dönüş adresini ve kurulum adresini değiştirin."
+        },
+        "github": {
+          "name": "GitHub'da neler olur",
+          "text": "GitHub olaylarını yeni adrese gönderir. Bragnan bunu GitHub'da değiştirir; değiştiremediyse uygulamanın ayarlarına girilecek adres burada gösterilir."
+        },
+        "mail": {
+          "name": "Gelen e-posta",
+          "text": "Alan adınızın e-postasını taşıyan hizmette, gelen mesajları alan adresin başlangıcını değiştirin."
+        },
+        "hooks": {
+          "name": "Bir hizmetin başlattığı otomasyonlar",
+          "text": "{count, plural, one {# otomasyonun} other {# otomasyonun}} başka bir hizmete verilmiş bir adresi var. Her kişi yenisini otomasyonda bulur ve hizmete verir."
+        },
+        "banks": {
+          "name": "Banka hesapları",
+          "text": "{count, plural, one {# kişi} other {# kişi}} bankacılık hizmetinde kendi anahtarını kullanıyor: bir bankayı yeniden bağlamadan önce bu dönüş adresini oraya eklemeli."
+        },
+        "programs": {
+          "name": "Anahtar kullanan programlar",
+          "text": "{count, plural, one {# anahtar} other {# anahtar}} kullanımda. Bunları kullanan programlarda adresin başlangıcını değiştirin."
+        },
+        "devices": {
+          "name": "Telefonlar, bilgisayarlar ve uzantılar",
+          "text": "{count, plural, one {# cihazda oturum açık} other {# cihazda oturum açık}}. Bilgisayarlar yeni adresi kendiliğinden izler; telefonlar ve tarayıcı uzantıları adresi önerir ve kişi kabul eder."
+        }
+      },
+      "settle": {
+        "button": "Her şey değişti",
+        "title": "Her şey değişti mi?",
+        "message": "Bu liste kaldırılır. {domain} kalır ve bir şey onu tekrar çağırırsa liste geri gelir.",
+        "late": "{count, plural, one {# şey hâlâ} other {# şey hâlâ}} {domain} üzerinden geldi. Liste kaldırılır ve bir dahaki sefere bir şey onu çağırdığında geri gelir.",
+        "confirm": "Her şey değişti",
+        "done": "Not edildi. Eski alan adı hâlâ çalışıyor."
+      }
     }
   },
   "github": {
@@ -17041,7 +17184,8 @@
       "check": "Bir sonraki otomatik kontrolü beklemeden alan adının buraya yönlendirip yönlendirmediğine şimdi bakar.",
       "platform": "Bragnan'ı çalıştıran platformdan bu adreste de sertifikasıyla yanıt vermesini ister.",
       "mail": "E-posta adresleri artık bu alan adıyla bitebilir. Sonraki ekran bunun için eklenecekleri gösterir.",
-      "main": "Bu alan adı, bağlantılarında ve e-postalarında görünen bu Bragnan'ın adresi olur. Neyi değiştireceği önce gösterilir."
+      "main": "Bu alan adı, bağlantılarında ve e-postalarında görünen bu Bragnan'ın adresi olur. Neyi değiştireceği önce gösterilir.",
+      "settled": "Hizmetler ve kişiler yeni adresi aldığında bu listeyi kaldırır. Bir şey hâlâ eski adresi kullanıyorsa kendiliğinden geri gelir."
     },
     "storage": {
       "test": "Her şeyin çalıştığını görmek için oraya küçük bir dosya yazar, okur ve siler.",
@@ -17070,8 +17214,9 @@
       "save": "Atölyenin şu anki halinin bir kopyasını saklar, daha sonra geri dönmek için."
     },
     "secret": {
-      "create": "Diğer hizmetin çağrılarına ekleyerek bunların ondan geldiğini kanıtlaması için sırrı oluşturur. Bir kez gösterilir.",
-      "rotate": "Yeni bir sır oluşturur. Bu otomasyonu çağıran hizmete verilmesi gerekir: eski sır çalışmayı bırakır."
+      "create": "Çağrıların nereden geldiğini kanıtlayan gizli anahtarı oluşturur. Yalnızca bir kez gösterilir.",
+      "rotate": "Yeni bir sır oluşturur. Bu otomasyonu çağıran hizmete verilmesi gerekir: eski sır çalışmayı bırakır.",
+      "save": "Bragnan her çağrıyı bununla doğrular. Şifrelenmiş olarak saklanır ve bir daha asla gösterilmez."
     },
     "repair": "Bragnan bu çalışmanın neden başarısız olduğunu bulur ve bir onarım önerir. Her değişikliği siz onaylarsınız.",
     "antivirus": "Dosyalara, bu sunucuda veya başka bir sunucuda zaten sahip olduğunuz bir antivirüs tarafından bakılır.",
@@ -17157,6 +17302,7 @@
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir."
     },
+    "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar."
   },
   "asGoal": {

@@ -8,6 +8,7 @@ pub mod hosting;
 pub mod live;
 pub mod metrics;
 pub mod openapi;
+pub mod other_domain;
 pub mod ratelimit;
 pub mod robot_check;
 pub mod routes;
@@ -409,6 +410,7 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/domains/{id}/check", post(routes::domains::check))
         .route("/admin/domains/{id}/mail", post(routes::domains::use_for_mail))
         .route("/admin/domains/{id}/main", post(routes::domains::make_main))
+        .route("/admin/domains/{id}/settled", post(routes::domains::settle))
         .route(
             "/admin/domains/{id}/platform",
             post(routes::domains::serve_on_platform),
@@ -1161,6 +1163,14 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::rotate_webhook_secret),
         )
         .route(
+            "/automations/{id}/webhook-calls",
+            get(routes::automations::webhook_calls),
+        )
+        .route(
+            "/automations/{id}/webhook-test",
+            post(routes::automations::test_webhook),
+        )
+        .route(
             "/automations/runs/{run_id}/retry",
             post(routes::automations::retry),
         )
@@ -1169,6 +1179,7 @@ pub fn router(state: AppState) -> Router {
             post(routes::automations::cancel),
         )
         .route("/hooks/{id}", post(routes::automations::receive))
+        .route("/hooks/{id}/{token}", post(routes::automations::receive_at))
         .route(
             "/ways-out",
             get(routes::ways_out::list).post(routes::ways_out::add),
@@ -1666,6 +1677,7 @@ pub fn router(state: AppState) -> Router {
             "/api/v1",
             api.layer(middleware::from_fn_with_state(state.clone(), api_rate_limit)),
         )
+        .layer(middleware::from_fn_with_state(state.clone(), other_domain::note))
         .layer(middleware::from_fn(move |req, next| security_headers(req, next, hsts)))
         .layer(
             ServiceBuilder::new()
@@ -1678,7 +1690,7 @@ pub fn router(state: AppState) -> Router {
                             .get(REQUEST_ID)
                             .and_then(|v| v.to_str().ok())
                             .unwrap_or_default();
-                        tracing::info_span!("http", method = %req.method(), path = %req.uri().path(), request_id = %id)
+                        tracing::info_span!("http", method = %req.method(), path = %logged_path(req.uri().path()), request_id = %id)
                     }),
                 )
                 .layer(PropagateRequestIdLayer::new(REQUEST_ID)),
@@ -1689,6 +1701,17 @@ pub fn router(state: AppState) -> Router {
         app
     };
     app.with_state(state)
+}
+
+/// A path as it is logged: the address of a webhook may end with its secret (ADR-0264).
+fn logged_path(path: &str) -> std::borrow::Cow<'_, str> {
+    match path
+        .strip_prefix("/api/v1/hooks/")
+        .and_then(|rest| rest.split_once('/'))
+    {
+        Some((id, _)) => format!("/api/v1/hooks/{id}/…").into(),
+        None => path.into(),
+    }
 }
 
 /// Refuses a client address that makes more than `BRAGNAN_API_RATE_LIMIT` requests a minute.
@@ -1752,4 +1775,16 @@ async fn security_headers(req: Request, next: Next, hsts: bool) -> Response {
         );
     }
     res
+}
+
+#[cfg(test)]
+mod tests {
+    use super::logged_path;
+
+    #[test]
+    fn the_secret_of_an_address_is_never_logged() {
+        assert_eq!(logged_path("/api/v1/hooks/17/a-secret"), "/api/v1/hooks/17/…");
+        assert_eq!(logged_path("/api/v1/hooks/17"), "/api/v1/hooks/17");
+        assert_eq!(logged_path("/api/v1/tasks/17/done"), "/api/v1/tasks/17/done");
+    }
 }

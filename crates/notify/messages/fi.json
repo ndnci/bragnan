@@ -46,6 +46,8 @@
   "model_instead": "{provider} suosittelee {model}.",
   "domain_failing_title": "{domain} ei enää tavoita Bragnania",
   "domain_failing_body": "Sen DNS-tietueet ovat muuttuneet: se ei enää osoita tähän palvelimeen. Tarkista ne kohdasta Hallinta, Verkkotunnukset.",
+  "domain_former_title": "Jokin käyttää yhä osoitetta {domain}",
+  "domain_former_body": "Se ei ole enää Bragnanin pääosoite. Mitään ei ole menetetty. Hallinta, Verkkotunnukset -osiosta näet, mikä sitä yhä käyttää, ja minkä osoitteen voit antaa sen sijaan.",
   "submission_title": "{app} {version} odottaa arviointia",
   "submission_body": "Arvioi se kohdasta Sovellukset, Julkaise: tarkistukset, luvat ja tiedostot on lueteltu siellä.",
   "published_title": "{app} {version} on julkaistu",

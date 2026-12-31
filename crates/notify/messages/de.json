@@ -46,6 +46,8 @@
   "model_instead": "{provider} empfiehlt {model}.",
   "domain_failing_title": "{domain} führt nicht mehr zu Bragnan",
   "domain_failing_body": "Seine DNS-Einträge haben sich geändert: Er zeigt nicht mehr auf diesen Server. Prüfe sie unter Verwaltung, Domains.",
+  "domain_former_title": "Etwas verwendet {domain} noch",
+  "domain_former_body": "Es ist nicht mehr die Hauptadresse von Bragnan. Nichts geht verloren. Unter Verwaltung, Domains siehst du, was sie noch verwendet, und welche Adresse du stattdessen angeben solltest.",
   "submission_title": "{app} {version} wartet auf Prüfung",
   "submission_body": "Prüfe sie unter Apps, Veröffentlichen: Prüfungen, Berechtigungen und Dateien sind dort aufgeführt.",
   "published_title": "{app} {version} ist veröffentlicht",

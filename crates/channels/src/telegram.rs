@@ -894,6 +894,7 @@ mod tests {
             ChatChannel::webhook(
                 &t,
                 &Hook {
+                    at: None,
                     get: false,
                     headers: &headers,
                     query: &[],

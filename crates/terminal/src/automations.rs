@@ -247,6 +247,117 @@ pub async fn run(client: &mut Client, said: &str, out: Out) -> Result<()> {
     Ok(())
 }
 
+/// Who calls, in words.
+fn caller(scheme: &str) -> &'static str {
+    match scheme {
+        "github" => "GitHub",
+        "stripe" => "Stripe",
+        "standard" => "a service that follows Standard Webhooks",
+        "address" => "a service without signature: the address itself is the secret",
+        "bragnan" => "a program of yours",
+        _ => "nobody yet: calls are refused",
+    }
+}
+
+/// What became of a call, and what to do about it.
+fn arrived(outcome: &str) -> &'static str {
+    match outcome {
+        "started" => "started",
+        "ping" => "the service only checked the address",
+        "test" => "tried by you",
+        "repeated" => "already received: nothing started twice",
+        "unsigned" => {
+            "refused: nothing proves where it comes from (is it the right service, and does it have the secret?)"
+        }
+        "signature" => "refused: made with another secret (copy it again, or replace it on both sides)",
+        "late" => "refused: its time is too far from this server's (check both clocks)",
+        "too_large" => "refused: too large (choose fewer events or details in the service)",
+        "too_many" => "refused: too many this hour (choose fewer events in the service)",
+        "paused" => "refused: the automation is paused",
+        _ => "",
+    }
+}
+
+async fn hook(client: &mut Client, said: &str) -> Result<Value> {
+    let a = one(client, said).await?;
+    ensure!(
+        text(&a, "trigger") == "webhook",
+        "no service starts this one: it runs {}",
+        when(&a)
+    );
+    Ok(a)
+}
+
+/// Where a service calls to start it, and what arrived lately.
+pub async fn webhook(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let a = hook(client, said).await?;
+    let hook = client.get(&path_of(&a, "/webhook-calls")).await?;
+    let mut lines = vec![
+        format!("Called by: {}", caller(text(&a, "webhook_scheme"))),
+        format!("Address: {}", clean(text(&hook, "url"))),
+    ];
+    if rows(&hook["calls"]).is_empty() {
+        lines.push("Nothing arrived yet.".to_owned());
+    }
+    for c in rows(&hook["calls"]) {
+        let named = |key: &str, before: &str| match text(c, key) {
+            "" => String::new(),
+            said => format!("{before}{said}"),
+        };
+        lines.push(clean(&format!(
+            "  {}{}: {}{}",
+            text(c, "received_at"),
+            named("event", " "),
+            arrived(text(c, "outcome")),
+            named("host", ", by the other address "),
+        )));
+    }
+    out.done(&hook, &lines.join("\n"));
+    Ok(())
+}
+
+/// Says which service calls, with its secret: made here, or typed when the service makes it.
+pub async fn called_by(client: &mut Client, said: &str, from: &str, yes: bool, out: Out) -> Result<()> {
+    let a = hook(client, said).await?;
+    let replaces = !text(&a, "webhook_scheme").is_empty();
+    if replaces && !yes && !ask::sure("What the service has now stops working at once. Go on?")? {
+        return Ok(());
+    }
+    let mut body = json!({ "scheme": if from == "program" { "bragnan" } else { from } });
+    let theirs = matches!(from, "stripe" | "standard");
+    if theirs {
+        let hook = client.get(&path_of(&a, "/webhook-calls")).await?;
+        eprintln!(
+            "Give this address to the service, which then shows a secret: {}",
+            clean(text(&hook, "url"))
+        );
+        body["secret"] = ask::password("Its secret (whsec_…): ")?.into();
+    }
+    let made = client.post(&path_of(&a, "/webhook-secret"), &body).await?;
+    let mut lines = vec![format!("Address: {}", clean(text(&made, "url")))];
+    match text(&made, "secret") {
+        "" if theirs => lines.push("The secret is saved.".to_owned()),
+        "" => lines.push("The address holds the secret: copy it now, it is not shown again.".to_owned()),
+        secret => lines.push(format!(
+            "Secret: {}\nCopy it now: it is not shown again.",
+            clean(secret)
+        )),
+    }
+    out.done(&made, &lines.join("\n"));
+    Ok(())
+}
+
+/// Starts it as if the service had called.
+pub async fn try_webhook(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let a = hook(client, said).await?;
+    let queued = client.post(&path_of(&a, "/webhook-test"), &json!({})).await?;
+    out.done(
+        &queued,
+        "It starts within a minute, as if the service had called.",
+    );
+    Ok(())
+}
+
 /// What a version of a program may do, one thing a line.
 fn may(v: &Value) -> Vec<String> {
     let list = |v: &Value| {
