@@ -44,7 +44,7 @@ export function lacks(look: Look, fields: readonly Field[]): "choice" | "date" |
 
 export type Period = NonNullable<ViewConfig["period"]>;
 export const PERIODS = ["day", "week", "month", "year"] as const satisfies readonly Period[];
-export const MEASURES = ["sum", "average", "least", "most"] as const;
+export { MEASURES } from "@bragnan/client/values";
 
 /** The first day of the period after this one. */
 function after(day: string, period: Period): string {

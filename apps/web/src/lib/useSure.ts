@@ -65,6 +65,7 @@ export const ASKED = {
   homeLayout: true,
   page: true,
   pageTile: true,
+  pageValue: true,
   pageShare: true,
   pageLeave: true,
   publicPage: true,

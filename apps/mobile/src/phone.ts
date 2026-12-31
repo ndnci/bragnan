@@ -31,6 +31,8 @@ const DEFAULTS = {
   widgetTitles: false,
   /** The timers of pages (ADR-0260), by widget: when one that runs is over, or the seconds that stay of one that is held. */
   timers: {} as Record<string, { ends?: number; left?: number }>,
+  /** The folder that was left last in a widget of a page (ADR-0276); "" is all of the files. */
+  folders: {} as Record<string, string>,
 };
 export type Choices = typeof DEFAULTS;
 
@@ -68,6 +70,13 @@ export async function setTimer(id: string, state: Choices["timers"][string] | nu
   await loading;
   const others = Object.entries((choices ?? DEFAULTS).timers).filter(([one]) => one !== id);
   await choose({ timers: Object.fromEntries([...others, ...(state ? [[id, state]] : [])].slice(-20)) });
+}
+
+/** The folder a widget comes back to. Few are kept, as for the notes. */
+export async function keepFolder(id: string, folder: string) {
+  await loading;
+  const others = Object.entries((choices ?? DEFAULTS).folders).filter(([one]) => one !== id);
+  await choose({ folders: Object.fromEntries([...others, [id, folder]].slice(-10)) });
 }
 
 /** A page opens first on this instance, or no longer does. */

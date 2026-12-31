@@ -28,8 +28,12 @@ import { Select } from "../Select";
 import { TimeZoneSelect } from "../TimeZoneSelect";
 import { DateField } from "../DateField";
 import { ColourChoice } from "./ColourChoice";
+import { usePageData } from "./data";
 import { ImageField, LinkFields, PlaceField } from "./fields";
+import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
+import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
+import { PutIn } from "./ValueWindow";
 
 /** The words of a note at most (`MAX_NOTE`). */
 const NOTE = 10_000;
@@ -181,6 +185,9 @@ function TileForm({
   const [title, setTitle] = useState(tile?.title ?? "");
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const { values } = usePageData();
+  /** Where what is put in a note goes. */
+  const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
   const saving = tile ? update : add;
   const errors = fieldErrors(saving.error, tc);
@@ -188,10 +195,12 @@ function TileForm({
     (kind === "table" && !config.table_id) ||
     (kind === "app" && !config.app) ||
     (kind === "note" && !config.text?.trim()) ||
-    (kind === "weather" && !config.place) ||
+    (kind === "weather" && !config.place && !config.place_value) ||
+    (kind === "values" && !config.values?.length) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
-    (kind === "countdown" && !config.day) ||
-    (kind === "image" && !config.file_id);
+    (kind === "countdown" && !config.day && !config.day_value) ||
+    (kind === "image" && !config.file_id) ||
+    (kind === "file" && !config.file_id && !config.folder_id);
   const known = [
     "title",
     "text",
@@ -204,6 +213,12 @@ function TileForm({
     "day",
     "minutes",
     "file_id",
+    "values",
+    "follows",
+    "where",
+    "place_value",
+    "day_value",
+    "folder_id",
   ].some((f) => errors[f]);
   return (
     <form
@@ -225,20 +240,59 @@ function TileForm({
       }}
     >
       {kind === "note" && (
-        <Textarea
-          data-autofocus
-          label={t("note")}
-          description={t("noteAbout")}
-          autosize
-          minRows={6}
-          maxRows={16}
-          maxLength={NOTE}
-          value={config.text ?? ""}
-          error={errors.text}
-          onChange={(e) => setConfig({ text: e.currentTarget.value })}
+        <div className="flex flex-col gap-2">
+          <Textarea
+            data-autofocus
+            label={t("note")}
+            description={t("noteAbout")}
+            autosize
+            minRows={6}
+            maxRows={16}
+            maxLength={NOTE}
+            value={config.text ?? ""}
+            error={errors.text}
+            onChange={(e) => {
+              setConfig({ text: e.currentTarget.value });
+              setCursor(e.currentTarget.selectionStart);
+            }}
+            onSelect={(e) => setCursor(e.currentTarget.selectionStart)}
+          />
+          <PutIn
+            values={values}
+            onPut={({ name }) => {
+              const text = config.text ?? "";
+              const at = Math.min(cursor ?? text.length, text.length);
+              const put = `{{${name}}}`;
+              setConfig({ text: `${text.slice(0, at)}${put}${text.slice(at)}`.slice(0, NOTE) });
+              setCursor(at + put.length);
+            }}
+          />
+        </div>
+      )}
+      {kind === "values" && (
+        <NamesField
+          page={page}
+          names={config.values ?? []}
+          error={errors.values}
+          onChange={(names) => setConfig({ values: names })}
+        />
+      )}
+      {kind === "answer" && (
+        <FollowsField
+          names={config.follows ?? []}
+          error={errors.follows}
+          onChange={(follows) => setConfig({ ...config, follows })}
         />
       )}
       {kind === "table" && <TableFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "table" && config.table_id && (
+        <WhereField
+          table={config.table_id}
+          where={config.where ?? []}
+          error={errors.where}
+          onChange={(where) => setConfig({ ...config, where: where.length ? where : undefined })}
+        />
+      )}
       {kind === "app" && <AppField config={config} error={errors.app} onChange={setConfig} />}
       {kind === "clock" && (
         <TimeZoneSelect
@@ -251,7 +305,20 @@ function TileForm({
       )}
       {kind === "weather" && (
         <>
-          <PlaceField config={config} error={errors.place} onChange={setConfig} />
+          <FollowField
+            page={page}
+            kind="place"
+            name={config.place_value}
+            error={errors.place_value}
+            onChange={(name) =>
+              setConfig({
+                ...(name !== undefined && { place_value: name }),
+                ...(config.unit && { unit: config.unit }),
+              })
+            }
+          >
+            <PlaceField config={config} error={errors.place} onChange={setConfig} />
+          </FollowField>
           <SegmentedControl
             className="self-start"
             size="xs"
@@ -271,13 +338,21 @@ function TileForm({
         <LinkFields links={links} error={errors.links} onChange={(now) => setConfig({ links: now })} />
       )}
       {kind === "countdown" && (
-        <DateField
-          label={t("day")}
-          description={t("dayAbout")}
-          value={config.day ?? ""}
-          error={errors.day}
-          onChange={(day) => setConfig(day ? { day } : {})}
-        />
+        <FollowField
+          page={page}
+          kind="date"
+          name={config.day_value}
+          error={errors.day_value}
+          onChange={(name) => setConfig(name === undefined ? {} : { day_value: name })}
+        >
+          <DateField
+            label={t("day")}
+            description={t("dayAbout")}
+            value={config.day ?? ""}
+            error={errors.day}
+            onChange={(day) => setConfig(day ? { day } : {})}
+          />
+        </FollowField>
       )}
       {kind === "timer" && (
         <NumberInput
@@ -292,6 +367,8 @@ function TileForm({
           onChange={(n) => setConfig(typeof n === "number" ? { minutes: n } : {})}
         />
       )}
+      {kind === "folder" && <FolderFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "file" && <FileFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
       <TextInput
         label={t("title")}
@@ -301,6 +378,12 @@ function TileForm({
         error={errors.title}
         onChange={(e) => setTitle(e.currentTarget.value)}
       />
+      {title.trim() !== "" && (
+        <PutIn
+          values={values}
+          onPut={({ name }) => setTitle((was) => `${was.trimEnd()} {{${name}}}`.slice(0, 120))}
+        />
+      )}
       <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
       {saving.isError && !known && <Alert color="red">{errorMessage(saving.error, tc)}</Alert>}
       <FormActions onCancel={tile ? onClose : onBack}>
@@ -352,7 +435,11 @@ function TableFields({
           error={errors.view_id}
           data={views.map((v) => ({ value: v.id, label: v.name }))}
           onChange={(view_id) =>
-            onChange({ table_id: config.table_id, ...(view_id ? { view_id } : undefined) })
+            onChange({
+              table_id: config.table_id,
+              ...(view_id && { view_id }),
+              ...(config.where && { where: config.where }),
+            })
           }
         />
       )}

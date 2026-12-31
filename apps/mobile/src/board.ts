@@ -80,12 +80,14 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   automations: [["automations"], ["inbox", "reminders"]],
   computers: [["settings"]],
   people: [["me"]],
-  tables: [["tables"]],
+  // What is counted in a table can be data of the pages.
+  tables: [["tables"], ["values"]],
   copies: [["copies"]],
   // The screen of the notes of a file, with its comments; not the text being written ("file-text").
   comments: [["file"]],
   guidance: [["guidance"]],
   pages: [["pages"]],
+  values: [["values"]],
   tasks: [["tasks"], ["inbox"]],
   files: [["files"], ["file"]],
   calendar: [["calendar"]],

@@ -55,7 +55,9 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         // Somebody is spoken to in their name (ADR-0205).
         crate::tools::phone::CALL | crate::tools::meetings::JOIN => Some(Stake::Person),
         // What others see of the person, on the web too (ADR-0270).
-        crate::tools::pages::CHANGE if args.is_some_and(|a| a[crate::tools::pages::SEEN] == true) => {
+        crate::tools::pages::CHANGE | crate::tools::pages::DATA
+            if args.is_some_and(|a| a[crate::tools::pages::SEEN] == true) =>
+        {
             Some(Stake::Person)
         }
         "card_issue" => Some(Stake::Pay),

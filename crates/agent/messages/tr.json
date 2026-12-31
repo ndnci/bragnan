@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n} sayfaya bakıldı.",
   "made_the_page": "“{page}” sayfası oluşturuldu.",
   "changed_the_page": "“{page}” sayfası değiştirildi.",
+  "changed_the_data_of_pages": "Sayfaların verileri değiştirildi ({n}).",
   "found_thing_s_in_bragnan": "Bragnan'da {found} öğe bulundu.",
   "delete": "Sil:",
   "the_column_of_the_table": "“{table}” tablosunun “{name}” sütunu, içerdikleriyle birlikte",

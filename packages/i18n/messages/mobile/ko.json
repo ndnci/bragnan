@@ -310,7 +310,8 @@
     "close": "닫기",
     "done": "완료",
     "monthBefore": "이전 달",
-    "monthAfter": "다음 달"
+    "monthAfter": "다음 달",
+    "noDay": "요일 없음"
   },
   "api": {
     "title": "{name}에 연결하시겠습니까?",

@@ -377,6 +377,7 @@
   "looked_at_page_s": "{n}件のページを閲覧しました。",
   "made_the_page": "ページ「{page}」を作成しました。",
   "changed_the_page": "ページ「{page}」を変更しました。",
+  "changed_the_data_of_pages": "ページのデータを変更しました（{n}）。",
   "found_thing_s_in_bragnan": "Bragnanで{found}件見つかりました。",
   "delete": "削除:",
   "the_column_of_the_table": "テーブル「{table}」の列「{name}」とその内容",

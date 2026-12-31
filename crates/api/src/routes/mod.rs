@@ -105,6 +105,7 @@ pub mod together;
 pub mod training;
 pub mod two_factor;
 pub mod updates;
+pub mod values;
 pub mod vault;
 pub mod vault_sources;
 pub mod voice;

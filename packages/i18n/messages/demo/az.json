@@ -141,7 +141,16 @@
     "ask": "Soruşmaq",
     "question": "Novlar dam ilə birlikdə gəlirmi? Köhnə kirəmitləri isə kim aparır?",
     "glance": "Bir baxışda",
-    "trains": "Lissabona qatarlar"
+    "trains": "Lissabona qatarlar",
+    "party": "Bağ ziyafəti",
+    "guests": "Qonaqlar",
+    "perGuest": "Hər qonaq üçün qiymət",
+    "partyTotal": "Cəmi",
+    "partyDay": "Ziyafət günü",
+    "town": "Şəhər",
+    "theParty": "Ziyafət",
+    "order": "Sifariş vermək",
+    "toOrder": "- **{guests}** nəfər üçün stullar\n- Çörək, salatlar və içkilər: ən çox {total}\n- {party_day} tarixindən əvvəl qonşulardan soruşun"
   },
   "life": {
     "gardenVisit": "Leo ilə bağ planı",

@@ -141,6 +141,14 @@ manager_url() {
 manager_api() { # curl's options, then the path
   compose exec -T manager curl -fsS -H "Authorization: Bearer $(cat "$dir/manager/token")" "${@:1:$#-1}" "$(manager_url "${*: -1}")"
 }
+# Waits for what a slow machine does later: a command, tried until it succeeds, for 30 seconds at most.
+comes() {
+  for _ in $(seq 120); do
+    if "$@"; then return 0; fi
+    sleep 0.25
+  done
+  return 1
+}
 # How the manager's job ended. It does not answer while a restore replaces it.
 job_state() {
   local state=running
@@ -368,9 +376,9 @@ terminal="$(ask_terminal "$(code "$key")" | field id)"
 check "a code opens one" test -n "$terminal"
 check "that nobody else can use" bash -c "! manager_api -H 'x-bragnan-session: another' /v1/terminal/$terminal >/dev/null 2>&1"
 # Looked at before anything is typed: a shell that has ended is gone, with what it said.
-manager_api --max-time 60 -H "x-bragnan-session: test" "/v1/terminal/$terminal" >"$tmp/terminal.said" &
+manager_api --no-buffer --max-time 60 -H "x-bragnan-session: test" "/v1/terminal/$terminal" >"$tmp/terminal.said" &
 looks=$!
-sleep 1
+check "it says what is on its screen" comes test -s "$tmp/terminal.said"
 manager_api -X POST -H "x-bragnan-session: test" --data-binary "echo \"it is \$(hostname) \$(id -un) at \$PWD\"; exit
 " "/v1/terminal/$terminal/typed"
 wait "$looks" || true
@@ -382,9 +390,11 @@ check "the code is still good for the same session" test "$(manager_api -H "x-br
 check "and for no other" bash -c "! manager_api -X POST -H 'Content-Type: application/json' -d '{\"owner\":\"another\",\"who\":\"test\",\"code\":\"\",\"keep\":600,\"cols\":80,\"rows\":24}' /v1/terminal >/dev/null 2>&1"
 terminal="$(ask_terminal "" | field id)"
 check "another terminal opens without one" test -n "$terminal"
-manager_api -X POST -H "x-bragnan-session: test" --data-binary "mkdir -p '$dir/received' && cd '$dir/received'
+# The shell may still be starting: the file goes once it says that it is there.
+manager_api -X POST -H "x-bragnan-session: test" --data-binary "mkdir -p '$dir/received' && cd '$dir/received' && : >'$dir/in-received'
 " "/v1/terminal/$terminal/typed"
-sleep 2
+check "a terminal changes its folder" comes test -e "$dir/in-received"
+rm -f "$dir/in-received"
 send_file() { # the name, then where it should land
   manager_api -X POST -H "x-bragnan-session: test" --data-binary "from my computer" \
     "/v1/terminal/$terminal/files?who=test&name=$1&size=16&place=$2"

@@ -377,6 +377,7 @@
   "looked_at_page_s": "Переглянуто сторінок: {n}.",
   "made_the_page": "Створено сторінку «{page}».",
   "changed_the_page": "Змінено сторінку «{page}».",
+  "changed_the_data_of_pages": "Змінено дані сторінок ({n}).",
   "found_thing_s_in_bragnan": "Знайдено {found} об’єкт(ів) у Bragnan.",
   "delete": "Видалити:",
   "the_column_of_the_table": "Стовпець «{name}» таблиці «{table}» разом із його вмістом",

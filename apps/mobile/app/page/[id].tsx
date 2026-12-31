@@ -21,16 +21,16 @@ import { Icon } from "@/ui/icons";
 import { Actions, Button, IconButton, Note, Notice, Screen } from "@/ui/kit";
 import { Behind, behindPath } from "@/ui/pages/Behind";
 import { iconOf, PageMark, useTileName, useTone } from "@/ui/pages/looks";
-import { PageForm } from "@/ui/pages/PageForm";
+import { PageData } from "@/ui/pages/data";
+import { PageSettings, type PageTab } from "@/ui/pages/PageSettings";
 import { TileBody, useWayTo } from "@/ui/pages/Tile";
-import { SharePage } from "@/ui/pages/SharePage";
 import { TileForm } from "@/ui/pages/TileForm";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask", "timer", "image", "month"];
+const BARE = ["note", "clock", "ask", "timer", "image", "month", "file"];
 
 export default function OnePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -39,8 +39,8 @@ export default function OnePage() {
   const page = usePage(id);
   // Being told that it is shared has nothing left to say.
   useSeen("page", id);
-  const [form, setForm] = useState(false);
-  const [sharing, setSharing] = useState(false);
+  /** The settings, and where they open. */
+  const [settings, setSettings] = useState<PageTab | null>(null);
   /** The form of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   if (!page.data)
@@ -50,41 +50,27 @@ export default function OnePage() {
         {page.isError ? <Notice tone="danger">{failure(page.error)}</Notice> : <SkeletonRows />}
       </Screen>
     );
-  if (form)
-    return (
-      <>
-        <Stack.Screen options={{ title: t("form.edit") }} />
-        <PageForm page={page.data} onClose={() => setForm(false)} onSaved={() => setForm(false)} />
-      </>
-    );
-  if (sharing)
-    return (
-      <>
-        <Stack.Screen
-          options={{
-            title: t("share.title", { name: page.data.name }),
-            headerRight: () => <Button kind="plain" label={t("done")} onPress={() => setSharing(false)} />,
-          }}
-        />
-        <SharePage page={page.data} />
-      </>
-    );
-  if (tile)
-    return (
-      <>
-        <Stack.Screen options={{ title: t(tile === "new" ? "tile.add" : "tile.change") }} />
-        <TileForm page={page.data} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
-      </>
-    );
   return (
-    <Opened
-      page={page.data}
-      refreshing={page.isRefetching}
-      onRefresh={() => void page.refetch()}
-      onForm={() => setForm(true)}
-      onShare={() => setSharing(true)}
-      onTile={setTile}
-    />
+    <PageData page={page.data}>
+      {settings ? (
+        <PageSettings page={page.data} tab={settings} onClose={() => setSettings(null)} />
+      ) : tile ? (
+        <>
+          <Stack.Screen
+            options={{ title: t(tile === "new" ? "tile.add" : "tile.change"), headerRight: undefined }}
+          />
+          <TileForm page={page.data} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
+        </>
+      ) : (
+        <Opened
+          page={page.data}
+          refreshing={page.isRefetching}
+          onRefresh={() => void page.refetch()}
+          onSettings={setSettings}
+          onTile={setTile}
+        />
+      )}
+    </PageData>
   );
 }
 
@@ -92,15 +78,13 @@ function Opened({
   page,
   refreshing,
   onRefresh,
-  onForm,
-  onShare,
+  onSettings,
   onTile,
 }: {
   page: Page;
   refreshing: boolean;
   onRefresh: () => void;
-  onForm: () => void;
-  onShare: () => void;
+  onSettings: (tab: PageTab) => void;
   onTile: (tile: PageTile | "new") => void;
 }) {
   const t = useTranslations("shared.pages");
@@ -133,36 +117,25 @@ function Opened({
         contentContainerStyle={styles.body}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
-        <Stack.Screen options={{ title: page.name }} />
+        <Stack.Screen options={{ title: page.name, headerRight: undefined }} />
         <View style={[styles.top, over]}>
           <PageMark page={page} size={40} />
           <View style={styles.ways}>
             {isOwn(page) && !arranging && (
-              <IconButton icon="share" label={t("share.open")} onPress={onShare} />
+              <IconButton icon="share" label={t("share.open")} onPress={() => onSettings("sharing")} />
             )}
-            {/* Three of them only fit on one line as their icons, as on a narrow screen of the web. */}
-            {arranging ? (
-              <>
-                <IconButton icon="settings" label={t("form.edit")} onPress={onForm} />
-                <IconButton
-                  icon="plus"
-                  tone="accent"
-                  label={t("tile.add")}
-                  disabled={full}
-                  onPress={() => onTile("new")}
-                />
-              </>
-            ) : (
-              changes && (
-                <Button
-                  small
-                  kind="neutral"
-                  icon="plus"
-                  label={t("tile.add")}
-                  disabled={full}
-                  onPress={() => onTile("new")}
-                />
-              )
+            {changes && (
+              <IconButton icon="settings" label={t("settings.open")} onPress={() => onSettings("looks")} />
+            )}
+            {changes && (
+              // Three of them only fit on one line as their icons, as on a narrow screen of the web.
+              <IconButton
+                icon="plus"
+                tone="accent"
+                label={t("tile.add")}
+                disabled={full}
+                onPress={() => onTile("new")}
+              />
             )}
             {changes && order.length > 0 && (
               <Button
@@ -190,7 +163,7 @@ function Opened({
           <>
             <Notice>{t("behind.gone")}</Notice>
             <Actions>
-              <Button small kind="light" label={t("behind.another")} onPress={onForm} />
+              <Button small kind="light" label={t("behind.another")} onPress={() => onSettings("looks")} />
               <Button
                 small
                 kind="neutral"

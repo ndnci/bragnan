@@ -310,7 +310,8 @@
     "close": "Luk",
     "done": "Færdig",
     "monthBefore": "Forrige måned",
-    "monthAfter": "Næste måned"
+    "monthAfter": "Næste måned",
+    "noDay": "Ingen dag"
   },
   "api": {
     "title": "Forbind {name}?",
