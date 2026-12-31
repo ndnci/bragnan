@@ -3801,6 +3801,7 @@
     "thinking": "Tenking",
     "research": "Dyp research",
     "check": "Sjekk før du svarer",
+    "fast": "Hurtigmodus",
     "accept": "Godta alt",
     "limits": "Budsjett og tid",
     "noLimits": "Ingen egne: instansens gjelder.",
@@ -15279,6 +15280,12 @@
         "value_on": "På: administratorer av serveren kan åpne én",
         "value_off": "Av: ingen kan åpne én"
       },
+      "feature_fast": {
+        "name": "Hurtigmodus",
+        "about": "Personer kan velge et raskt svar på en forespørsel, med færre søk og mindre kontroll. Når en forespørsel tar lang tid, tilbyr Bragnan å svare med en gang med det den har funnet.",
+        "value_on": "På: personer velger det for en forespørsel",
+        "value_off": "Av: det kan ikke velges"
+      },
       "feature_accept_all": {
         "name": "Godta alt",
         "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
@@ -15678,7 +15685,7 @@
     },
     "quick": {
       "name": "Rask",
-      "chip": "Raskt svar",
+      "chip": "Lite tenking",
       "about": "Den svarer med lite tenkning, eller ingen. Raskere og billigere; mindre sikker på et vanskelig spørsmål."
     },
     "deep": {
@@ -17173,7 +17180,8 @@
     },
     "slow": {
       "look": "Åpner listen over det serveren jobber med, med minnet og prosessorene som er i bruk.",
-      "tell": "Administratorene får beskjed om at en av dine forespørsler tar lang tid, med navnet ditt. De ser ikke hva du spurte om."
+      "tell": "Administratorene får beskjed om at en av dine forespørsler tar lang tid, med navnet ditt. De ser ikke hva du spurte om.",
+      "fast": "Ingenting som er funnet så langt, går tapt. Bragnan avslutter trinnet som pågår, og skriver deretter svaret sitt, mindre fullstendig enn hvis du lar den fullføre."
     },
     "siteWay": "Det Bragnan leser på nettet kan da gå ut via denne andre tilkoblingen når et nettsted avviser det. Du kan endre det i Min Bragnan, Utganger.",
     "goOn": "Sier til Bragnan at det er gjort, slik at det tar opp forespørselen din igjen.",
@@ -18073,5 +18081,22 @@
       "stopped": "Manageren for denne serveren ble stoppet eller oppdatert, og lukket terminalen."
     },
     "again": "Åpne en ny terminal"
+  },
+  "fast": {
+    "title": "Hurtigmodus",
+    "hint": "Et svar innen omtrent {$fastMinutes} minutter: færre søk og mindre kontroll.",
+    "now": "Bragnan svarer så snart den kan, med det den har funnet så langt.",
+    "about": "Bragnan gjør færre søk, kontrollerer mindre og svarer innen omtrent {$fastMinutes} minutter. Den sier hva den ikke kontrollerte.",
+    "remove": "Ta den tiden den trenger",
+    "offAbout": "Bragnan søker og kontrollerer så mye som forespørselen trenger.",
+    "late": {
+      "said": "Bragnan har jobbet med dette i {minutes, plural, one {# minutt} other {# minutter}}. I hurtigmodus svarer den nå med det den har funnet, og sier hva den ikke kontrollerte.",
+      "do": "Svar i hurtigmodus"
+    }
+  },
+  "marks": {
+    "label": "Hva denne forespørselen jobber med",
+    "byBragnan": "Dyp research, slått på av Bragnan",
+    "reason": "Bragnan slo det på av denne grunnen: {reason}"
   }
 }

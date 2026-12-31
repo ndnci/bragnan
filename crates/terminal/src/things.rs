@@ -426,6 +426,23 @@ pub async fn accept_all(client: &mut Client, id: &str, on: bool) -> Result<()> {
     Ok(())
 }
 
+/// Asks a request at work for a quick answer, or not any more. `false`: it is over.
+pub async fn fast(client: &mut Client, id: &str, on: bool) -> Result<bool> {
+    let path = format!("/api/v1/runs/{}", part(id));
+    let run = client.get(&path).await?;
+    if ["succeeded", "failed", "cancelled"].contains(&text(&run, "status")) {
+        return Ok(false);
+    }
+    client
+        .call(
+            Method::PATCH,
+            &format!("{path}/limits"),
+            Some(&json!({ "fast": on })),
+        )
+        .await?;
+    Ok(true)
+}
+
 /// Marks a request in progress as urgent, or not any more.
 pub async fn urgent(client: &mut Client, said: &str, urgent: bool, out: Out) -> Result<()> {
     let id = request(client, Some(said)).await?;

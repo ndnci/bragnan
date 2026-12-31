@@ -3801,6 +3801,7 @@
     "thinking": "Denken",
     "research": "Tiefenrecherche",
     "check": "Vor der Antwort prüfen",
+    "fast": "Schnellmodus",
     "accept": "Alles akzeptieren",
     "limits": "Budget und Zeit",
     "noLimits": "Keine eigenen: Es gelten die der Instanz.",
@@ -15279,6 +15280,12 @@
         "value_on": "Ein: Administratoren des Servers dürfen eines öffnen",
         "value_off": "Aus: Niemand kann eines öffnen"
       },
+      "feature_fast": {
+        "name": "Schnellmodus",
+        "about": "Personen können für eine Anfrage eine schnelle Antwort wählen, mit weniger Suchen und weniger Prüfungen. Wenn eine Anfrage lange dauert, bietet Bragnan an, sofort mit dem zu antworten, was es gefunden hat.",
+        "value_on": "Ein: Personen wählen ihn für eine Anfrage",
+        "value_off": "Aus: Er kann nicht gewählt werden"
+      },
       "feature_accept_all": {
         "name": "Alles akzeptieren",
         "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
@@ -15678,7 +15685,7 @@
     },
     "quick": {
       "name": "Schnell",
-      "chip": "Schnelle Antwort",
+      "chip": "Wenig Nachdenken",
       "about": "Es antwortet mit wenig oder gar keinem Nachdenken. Schneller und günstiger; bei schwierigen Fragen weniger sicher."
     },
     "deep": {
@@ -17173,7 +17180,8 @@
     },
     "slow": {
       "look": "Öffnet die Liste dessen, woran der Server arbeitet, mit dem verwendeten Arbeitsspeicher und den Prozessoren.",
-      "tell": "Den Administratoren wird mit deinem Namen mitgeteilt, dass eine deiner Anfragen lange dauert. Sie sehen nicht, was du gefragt hast."
+      "tell": "Den Administratoren wird mit deinem Namen mitgeteilt, dass eine deiner Anfragen lange dauert. Sie sehen nicht, was du gefragt hast.",
+      "fast": "Nichts bisher Gefundenes geht verloren. Bragnan beendet den laufenden Schritt und schreibt dann seine Antwort, weniger vollständig, als wenn du es zu Ende bringen lässt."
     },
     "siteWay": "Was Bragnan im Web liest, kann dann über diese andere Verbindung hinausgehen, wenn eine Website sie ablehnt. Du kannst es in Mein Bragnan, Ausgänge ändern.",
     "goOn": "Teilt Bragnan mit, dass es erledigt ist, damit es deine Anfrage wieder aufnimmt.",
@@ -18073,5 +18081,22 @@
       "stopped": "Der Manager dieses Servers wurde gestoppt oder aktualisiert und hat das Terminal geschlossen."
     },
     "again": "Ein weiteres Terminal öffnen"
+  },
+  "fast": {
+    "title": "Schnellmodus",
+    "hint": "Eine Antwort in etwa {$fastMinutes} Minuten: weniger Suchen und weniger Prüfungen.",
+    "now": "Bragnan antwortet so bald wie möglich mit dem, was es bisher gefunden hat.",
+    "about": "Bragnan führt weniger Suchen durch, prüft weniger und antwortet in etwa {$fastMinutes} Minuten. Es sagt, was es nicht geprüft hat.",
+    "remove": "Nimm dir die Zeit, die es braucht",
+    "offAbout": "Bragnan sucht und prüft so viel, wie die Anfrage erfordert.",
+    "late": {
+      "said": "Bragnan arbeitet seit {minutes, plural, one {# Minute} other {# Minuten}} an dieser Anfrage. Im Schnellmodus antwortet es jetzt mit dem, was es gefunden hat, und sagt, was es nicht geprüft hat.",
+      "do": "Im Schnellmodus antworten"
+    }
+  },
+  "marks": {
+    "label": "Womit diese Anfrage arbeitet",
+    "byBragnan": "Tiefenrecherche, von Bragnan eingeschaltet",
+    "reason": "Bragnan hat sie aus folgendem Grund eingeschaltet: {reason}"
   }
 }

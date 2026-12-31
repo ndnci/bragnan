@@ -3801,6 +3801,7 @@
     "thinking": "Ajattelu",
     "research": "Syvä tutkimus",
     "check": "Tarkista ennen vastaamista",
+    "fast": "Nopea tila",
     "accept": "Hyväksy kaikki",
     "limits": "Budjetti ja aika",
     "noLimits": "Ei omia rajoja: instanssin rajat ovat voimassa.",
@@ -15279,6 +15280,12 @@
         "value_on": "Päällä: palvelimen ylläpitäjät voivat avata yhden",
         "value_off": "Pois: kukaan ei voi avata yhtään"
       },
+      "feature_fast": {
+        "name": "Nopea tila",
+        "about": "Ihmiset voivat valita pyyntöön nopean vastauksen, jossa on vähemmän hakuja ja vähemmän tarkistuksia. Kun pyynnön käsittely kestää pitkään, Bragnan tarjoaa vastata heti sillä, mitä se on löytänyt.",
+        "value_on": "Päällä: ihmiset valitsevat sen pyyntöä varten",
+        "value_off": "Pois: sitä ei voi valita"
+      },
       "feature_accept_all": {
         "name": "Hyväksy kaikki",
         "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
@@ -15678,7 +15685,7 @@
     },
     "quick": {
       "name": "Nopea",
-      "chip": "Nopea vastaus",
+      "chip": "Vähän ajattelua",
       "about": "Se vastaa vähällä tai ilman ajattelua. Nopeampi ja halvempi; vähemmän varma vaikeassa kysymyksessä."
     },
     "deep": {
@@ -17173,7 +17180,8 @@
     },
     "slow": {
       "look": "Avaa listan siitä, mitä palvelin työstää, sekä käytössä olevasta muistista ja prosessoreista.",
-      "tell": "Ylläpitäjille kerrotaan nimelläsi, että yksi pyynnöistäsi kestää kauan. He eivät näe, mitä kysyit."
+      "tell": "Ylläpitäjille kerrotaan nimelläsi, että yksi pyynnöistäsi kestää kauan. He eivät näe, mitä kysyit.",
+      "fast": "Mikään tähän mennessä löydetty ei mene hukkaan. Bragnan päättää käynnissä olevan vaiheen ja kirjoittaa sitten vastauksensa, joka on vähemmän täydellinen kuin jos antaisit sen viimeistellä."
     },
     "siteWay": "Se, mitä Bragnan lukee verkosta, voi sitten kulkea tämän toisen yhteyden kautta, kun sivusto hylkää sen. Voit muuttaa sitä kohdassa Oma Bragnan, Ulostulot.",
     "goOn": "Kertoo Bragnanille, että se on valmis, jotta se ottaa pyyntösi uudelleen käsittelyyn.",
@@ -18044,7 +18052,7 @@
     "code": "Koodi todennussovelluksestasi",
     "codeAbout": "Tämän palvelimen rivi sovelluksessa, ei se, jolla kirjaudut Bragnaniin.",
     "wrong": "Tämä koodi ei ole oikea tai se on jo käytetty. Odota seuraavaa.",
-    "wait": "Liian monta väärää koodia. Voit yrittää uudelleen {minutes, plural, one {# minute} other {# minutes}} kuluttua.",
+    "wait": "Liian monta väärää koodia. Voit yrittää uudelleen {minutes, plural, one {# minuutin} other {# minuutin}} kuluttua.",
     "waitLater": "Liian monta väärää koodia. Yritä myöhemmin uudelleen.",
     "tooMany": "Tällä palvelimella on jo avoinna {$terminalsAtOnce} päätettä. Sulje ensin yksi.",
     "open": "Avaa pääte",
@@ -18073,5 +18081,22 @@
       "stopped": "Tämän palvelimen hallintaohjelma pysäytettiin tai päivitettiin, ja se sulki päätteen."
     },
     "again": "Avaa toinen pääte"
+  },
+  "fast": {
+    "title": "Nopea tila",
+    "hint": "Vastaus noin {$fastMinutes} minuutissa: vähemmän hakuja ja vähemmän tarkistuksia.",
+    "now": "Bragnan vastaa heti kun pystyy sillä, mitä se on tähän mennessä löytänyt.",
+    "about": "Bragnan tekee vähemmän hakuja, tarkistaa vähemmän ja vastaa noin {$fastMinutes} minuutissa. Se kertoo, mitä se ei tarkistanut.",
+    "remove": "Anna sille tarvitsemansa aika",
+    "offAbout": "Bragnan hakee ja tarkistaa niin paljon kuin pyyntö vaatii.",
+    "late": {
+      "said": "Bragnan on työskennellyt tämän parissa {minutes, plural, one {# minuutin} other {# minuuttia}}. Nopeassa tilassa se vastaa nyt sillä, mitä se on löytänyt, ja kertoo, mitä se ei tarkistanut.",
+      "do": "Vastaa nopeassa tilassa"
+    }
+  },
+  "marks": {
+    "label": "Mitä tämä pyyntö käyttää",
+    "byBragnan": "Syvä tutkimus, jonka Bragnan kytki päälle",
+    "reason": "Bragnan kytki sen päälle tästä syystä: {reason}"
   }
 }

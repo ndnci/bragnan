@@ -81,6 +81,8 @@ interface Web {
   selfCheck: Texts;
   asGoal: Texts;
   acceptAll: Texts;
+  fast: Texts;
+  marks: Texts;
   dislike: Texts;
   together: Texts;
   thread: Texts;
@@ -269,6 +271,8 @@ function shared() {
               cancel: web.common.cancel,
             },
             acceptAll: only(web.acceptAll, "title hint chip about remove offAbout shared still conversation"),
+            fast: web.fast,
+            marks: web.marks,
             asGoal: {
               ...web.asGoal,
               refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),

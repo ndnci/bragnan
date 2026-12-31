@@ -331,6 +331,12 @@ Tired of saying yes? In the **+** of the message box, **Accept everything** stop
 deletes without asking you first. A label shows it as long as it is on. It still asks before it pays, and for a few other things.
 ([Accept everything](accept-everything.md), [ADR-0283](../architecture/adr/0283-accept-everything-in-a-conversation.md))
 
+## Fast mode
+
+In the **+** of the message box, **Fast mode** gives you an answer in a few minutes: fewer searches, less checked, and Bragnan says what it did not check. It can be
+turned on while a request works, and Bragnan offers it by itself after ten minutes of work.
+([Fast mode](fast-mode.md), [ADR-0286](../architecture/adr/0286-fast-mode.md))
+
 ## Quick or deep thinking
 
 In the **+** of the composer, **Thinking** asks for a quick answer, or for more thought on a hard question. Without a choice, the
