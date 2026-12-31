@@ -271,7 +271,9 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   await expect(wizard.getByRole("heading", { name: "Step 7 of 21 · Memory search" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   await expect(wizard.getByRole("heading", { name: "Step 8 of 21 · Voice" })).toBeVisible();
-  await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
+  await expect(wizard.getByRole("radio", { name: "As decided for everyone" })).toBeChecked();
+  const reads = wizard.getByRole("radiogroup", { name: "Read aloud by" });
+  await expect(reads.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
   await expect(wizard.getByRole("heading", { name: "Step 1 of 9 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
