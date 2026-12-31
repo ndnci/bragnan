@@ -254,7 +254,12 @@ function Place({
       <Menu position="bottom-end" withinPortal>
         <Menu.Target>
           <Tooltip label={tm("openIn")}>
-            <ActionIcon variant="subtle" color="gray" aria-label={`${tm("openIn")}: ${label}`}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              aria-label={`${tm("openIn")}: ${label}`}
+              data-does={tm("openIn")}
+            >
               <IconExternalLink size={16} aria-hidden="true" />
             </ActionIcon>
           </Tooltip>
