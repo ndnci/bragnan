@@ -239,7 +239,19 @@
       "quiet": "Nada foi entendido ainda. Fale um pouco mais perto do microfone ou comece novamente.",
       "again": "Começar novamente",
       "againInfo": "Fecha o microfone e abre-o mais uma vez. O que já foi entendido é mantido.",
-      "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições."
+      "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições.",
+      "device": "O ditado deste dispositivo não responde. É uma falha dos iPhones e iPads desde o iOS 27. Feche o Bragnan completamente e abra-o novamente, ou use o microfone do teclado. Um administrador também pode instalar o serviço de voz em Administração, Servidor: o Bragnan então escuta por conta própria.",
+      "server": "Ditar com o Bragnan",
+      "serverInfo": "Este servidor escuta em vez do seu navegador, até fechar a página. O que diz não sai dele.",
+      "installInfo": "Abre Administração, Servidor. Com o serviço de voz, o que todos ditam é compreendido neste servidor, e a falha do iPhone deixa de importar.",
+      "kept": "O que disse fica nesta página: não há nada a dizer de novo.",
+      "keptDevice": "O que disse fica guardado neste dispositivo, mesmo que feche o Bragnan.",
+      "waits": "Algo que ditou ainda não foi escrito.",
+      "retryInfo": "Envia a sua gravação novamente, a partir do ponto onde parou.",
+      "leave": "Eliminar a gravação",
+      "leaveInfo": "Elimina o que acabou de dizer. Não é possível recuperá-lo.",
+      "leaveWords": "Manter apenas estas palavras",
+      "leaveWordsInfo": "Coloca as palavras acima na sua mensagem e elimina o resto da gravação."
     },
     "more": "Modelo, pesquisa aprofundada, orçamento…",
     "model": "Escolher um modelo",
@@ -10329,6 +10341,7 @@
     "conversation": "Manter a conversa a decorrer",
     "conversationHint": "Após uma resposta ser lida, o microfone abre novamente e o que diz é enviado. Não diga nada para parar.",
     "privacy": "As gravações não são mantidas: são convertidas em texto e descartadas. Pode retirar o acesso ao microfone a qualquer momento nas definições do site do seu navegador.",
+    "privacyWaits": "Uma gravação que não pôde ser convertida em texto fica a aguardar neste dispositivo, durante uma semana no máximo, até que tente novamente ou a elimine.",
     "try": "Guardar e testar",
     "sample": "Olá! É assim que soarei quando ler as minhas respostas para si.",
     "local": {
@@ -10378,7 +10391,8 @@
     },
     "conversationNeeds": "Ative 'Ler respostas em voz alta' primeiro.",
     "manageModels": "Modelos de voz deste servidor",
-    "voicesNone": "Este fornecedor não fornece uma lista das suas vozes: digite o nome da que deseja."
+    "voicesNone": "Este fornecedor não fornece uma lista das suas vozes: digite o nome da que deseja.",
+    "systemFalters": "Neste dispositivo, este servidor escuta em vez do navegador: desde o iOS 27, o ditado dos iPhones e iPads para de responder após a primeira vez."
   },
   "wake": {
     "title": "Acordar o Bragnan por voz",

@@ -3,6 +3,8 @@
 //! the `system` mode the browser does both and nothing comes here but text. Audio is passed
 //! through and never stored or logged.
 
+use std::time::Duration;
+
 use axum::{
     Json,
     body::Bytes,
@@ -172,6 +174,10 @@ fn no_local() -> Error {
         "The instance's voice service is not set up.",
     )
 }
+
+/// How long speech may take: a little more than the voice service is given, so that its own answer says what went
+/// wrong. The web server in front waits a little longer still (`API_WAIT_MS` of `apps/web/next.config.ts`).
+pub const ANSWERS_WITHIN: Duration = Duration::from_secs(310);
 
 /// Turns a recording (the request body, an `audio/*` type) into text, with the caller's voice
 /// settings. The audio is not kept.

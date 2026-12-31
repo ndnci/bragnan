@@ -239,7 +239,19 @@
       "quiet": "Er is nog niets verstaan. Spreek wat dichter bij de microfoon of start opnieuw.",
       "again": "Opnieuw starten",
       "againInfo": "Deze knop sluit de microfoon en opent deze nog een keer. Wat al verstaan is, blijft behouden.",
-      "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen."
+      "failed": "De spraakherkenning van de browser reageerde niet. Probeer het opnieuw of kies een andere stem in Instellingen.",
+      "device": "De dicteerfunctie van dit apparaat reageert niet. Het is een fout van iPhones en iPads sinds iOS 27. Sluit Bragnan volledig af en open het opnieuw, of gebruik de microfoon van het toetsenbord. Een beheerder kan ook de spraakdienst installeren in Beheer, Server: Bragnan luistert dan zelf.",
+      "server": "Dicteren met Bragnan",
+      "serverInfo": "Deze server luistert in plaats van je browser, totdat je de pagina sluit. Wat je zegt verlaat hem niet.",
+      "installInfo": "Opent Beheer, Server. Met de spraakdienst wordt wat iedereen dicteert op deze server verstaan, en de fout van de iPhone maakt niet meer uit.",
+      "kept": "Wat je hebt gezegd, blijft op deze pagina staan: je hoeft het niet opnieuw te zeggen.",
+      "keptDevice": "Wat je hebt gezegd, blijft op dit apparaat staan, ook als je Bragnan sluit.",
+      "waits": "Iets wat je hebt gedicteerd, is nog niet opgeschreven.",
+      "retryInfo": "Verstuurt je opname opnieuw, vanaf het punt waar het is gestopt.",
+      "leave": "Opname verwijderen",
+      "leaveInfo": "Verwijdert wat je zojuist hebt gezegd. Dit kan niet ongedaan worden gemaakt.",
+      "leaveWords": "Alleen deze woorden behouden",
+      "leaveWordsInfo": "Zet de woorden hierboven in je bericht en verwijdert de rest van de opname."
     },
     "more": "Model, diepgaand onderzoek, budget…",
     "model": "Kies een model",
@@ -10329,6 +10341,7 @@
     "conversation": "Het gesprek gaande houden",
     "conversationHint": "Nadat een antwoord is voorgelezen, gaat de microfoon weer open en wordt wat je zegt verzonden. Zeg niets om te stoppen.",
     "privacy": "Opnames worden niet bewaard: ze worden omgezet in tekst en verwijderd. Je kunt de microfoontoegang op elk moment intrekken in de site-instellingen van je browser.",
+    "privacyWaits": "Een opname die niet naar tekst kon worden omgezet, blijft maximaal een week op dit apparaat staan, tot je de opname opnieuw probeert om te zetten of verwijdert.",
     "try": "Opslaan en proberen",
     "sample": "Hallo! Zo zal ik klinken wanneer ik mijn antwoorden aan je voorlees.",
     "local": {
@@ -10378,7 +10391,8 @@
     },
     "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
     "manageModels": "Spraakmodellen van deze server",
-    "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt."
+    "voicesNone": "Deze provider geeft geen lijst van zijn stemmen: typ de naam van de stem die je wilt.",
+    "systemFalters": "Op dit apparaat luistert deze server in plaats van de browser: sinds iOS 27 stopt de dicteerfunctie van iPhones en iPads na de eerste keer met reageren."
   },
   "wake": {
     "title": "Bragnan wakker maken met je stem",
