@@ -35,6 +35,7 @@ pub const TOOLS: &[&str] = &[
     WEB_SEARCH,
     "web_read",
     "paper_search",
+    "find_places",
     FIND_FILES,
     READ_FILE,
     LINKED,

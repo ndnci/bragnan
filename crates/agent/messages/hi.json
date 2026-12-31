@@ -341,6 +341,7 @@
   "the_model_did_not_answer": "मॉडल द्वारा जवाब नहीं दिया गया।",
   "waiting_for_your_answer": "आपके जवाब का इंतज़ार है।",
   "waiting_for_your_approval": "आपकी मंज़ूरी का इंतज़ार है।",
+  "looked_for_places_found": "स्थान खोजे गए: {n} मिले।",
   "searched_scientific_papers_found": "वैज्ञानिक पेपर खोजे गए: {n} पाए गए।",
   "read_a_page_on": "{host} पर एक पेज पढ़ा गया।",
   "done": "{title}: पूरा हुआ",

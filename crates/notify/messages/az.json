@@ -239,7 +239,8 @@
     "answer_quantities": "Kəmiyyətləri dəyişmək üçün bunu burada deyin və ya Bragnan tətbiqindən istifadə edin.",
     "recommended": "tövsiyə olunan",
     "more_rows": "Bragnan tətbiqində daha çox sətir: {n}.",
-    "choose": "Seçin"
+    "choose": "Seçin",
+    "whole_way": "Bütün marşrut Google Maps-də"
   },
   "chat": {
     "not_linked": "Bu söhbət Bragnan hesabına bağlı deyil. Bragnan'da Mənim Bragnan → Söhbətlər bölməsinə keçin, bir əlaqə kodu yaradın və buraya göndərin.",
