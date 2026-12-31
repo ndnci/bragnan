@@ -1257,6 +1257,10 @@
         "removeTitle": "移除 {name}？",
         "removeAsk": "Bragnan 将停止向该机器发送程序，并且在该机器上打开的浏览器将关闭。该机器上的内容不会被卸载：指南说明了如何操作。",
         "removeConfirm": "移除"
+      },
+      "pull": {
+        "label": "下载进度",
+        "so_far": "已下载 {percent}，目前 {size}。"
       }
     },
     "groups": {
@@ -15844,6 +15848,15 @@
       "astronomy": "坐标、星表与天体位置：Astropy、astroquery 和 Skyfield。",
       "signal": "图像、声音与信号：scikit-image、OpenCV、PyWavelets、librosa、SciPy 和 FFmpeg。",
       "writing": "使用 Tectonic 进行 LaTeX 文档与文章排版，以及使用 Pandoc 进行格式转换。"
+    },
+    "window": {
+      "title": "安装 {name}",
+      "open": "显示安装",
+      "said": "安装输出内容",
+      "soon": "安装开始后，其操作会显示在这里。",
+      "ready": "{name} 已安装。从现在起打开的工坊中，助手会自动使用它。",
+      "background": "在后台继续",
+      "backgroundInfo": "此窗口将关闭，安装继续进行。可从套件中再次打开。"
     }
   },
   "private": {

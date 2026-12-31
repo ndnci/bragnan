@@ -1257,6 +1257,10 @@
         "removeTitle": "Poista {name}?",
         "removeAsk": "Bragnan lopettaa ohjelmien lähettämisen sinne, ja siellä avoinna olevat selaimet sulkeutuvat. Mitään ei poisteta asennuksesta kyseisellä koneella: opas kertoo, miten se tehdään.",
         "removeConfirm": "Poista"
+      },
+      "pull": {
+        "label": "Kuinka pitkällä lataus on",
+        "so_far": "{percent} ladattu, {size} tähän mennessä."
       }
     },
     "groups": {
@@ -15844,6 +15848,15 @@
       "astronomy": "Koordinaatit, luettelot ja sijainnit taivaalla: Astropy, astroquery ja Skyfield.",
       "signal": "Kuvat, ääni ja signaalit: scikit-image, OpenCV, PyWavelets, librosa, SciPy ja FFmpeg.",
       "writing": "Asiakirjat ja artikkelit LaTeXilla Tectonicin avulla, ja muunnokset formaattien välillä Pandocilla."
+    },
+    "window": {
+      "title": "Kohteen {name} asennus",
+      "open": "Näytä asennus",
+      "said": "Mitä asennus kirjoittaa",
+      "soon": "Mitä se tekee, näkyy tässä heti kun se alkaa.",
+      "ready": "{name} on asennettu. Avustaja käyttää sitä itsestään tästä eteenpäin avatuissa verstaissa.",
+      "background": "Jatka taustalla",
+      "backgroundInfo": "Tämä ikkuna sulkeutuu ja asennus jatkuu. Sen voi avata uudelleen paketista."
     }
   },
   "private": {

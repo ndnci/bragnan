@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, SegmentedControl, Switch, Textarea } from "@mantine/core";
+import { Button, SegmentedControl, Switch, Textarea } from "@mantine/core";
 import { ApiError } from "@bragnan/sdk";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -9,6 +9,7 @@ import {
   type FeatureRequest,
   type SandboxFeature,
   type SandboxFeatures,
+  type SandboxImage,
   useAnswerFeatureRequests,
   useFeatureRequests,
   useSandboxSettings,
@@ -18,6 +19,7 @@ import {
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import { DisabledReason, GuideLink, InfoBadge, Explained } from "../Explain";
+import { ImagePull } from "./ImagePull";
 import { useSizes } from "./localModels/Rating";
 import { OwnBrowserImage, SandboxBrowsers } from "./SandboxBrowsers";
 import { SandboxLimits } from "./SandboxLimits";
@@ -102,7 +104,7 @@ export function SandboxSettings() {
                 }}
               />
               {f.id !== "internet" && s.features[f.id] && image && (
-                <FeatureImage feature={f.id} state={image.state} error={image.error} />
+                <FeatureImage feature={f.id} {...image} />
               )}
               {f.id === "browser" && s.features.browser && controller?.browser_image && (
                 <div className="mt-2">
@@ -282,11 +284,8 @@ function FeatureImage({
   feature,
   state,
   error,
-}: {
-  feature: "browser" | "app_builds" | "workshop";
-  state: string;
-  error?: string | null;
-}) {
+  pull,
+}: SandboxImage & { feature: "browser" | "app_builds" | "workshop" }) {
   const all = useTranslations("settings.sandbox");
   const t = useTranslations(`settings.sandbox.${feature}`);
   if (state === "ready") {
@@ -304,10 +303,9 @@ function FeatureImage({
     );
   }
   return (
-    <p className="m-0 flex items-center gap-2 ps-12 text-xs text-muted" role="status">
-      <Loader size="xs" />
+    <ImagePull pull={pull} className="ps-12">
       {t("downloading")}
-    </p>
+    </ImagePull>
   );
 }
 

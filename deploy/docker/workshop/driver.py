@@ -168,7 +168,28 @@ def kept(stream):
     return f"{head}\n[… {size - HEAD - TAIL} bytes left out …]\n{tail}", True
 
 
-def execute(command, cwd, seconds, env=None, scratch=None):
+def follow(p, out, seconds):
+    """Waits for a program, and says on the way what it writes: the controller shows it to whoever waits."""
+    ends = time.monotonic() + seconds
+    read = 0
+    while True:
+        left = ends - time.monotonic()
+        try:
+            p.wait(min(1, max(left, 0)))
+            ended = True
+        except subprocess.TimeoutExpired:
+            ended = False
+        # Where the program writes in the file is its own: reading does not move it.
+        while piece := os.pread(out.fileno(), 65536, read):
+            read += len(piece)
+            os.write(2, piece)
+        if ended:
+            return
+        if left <= 0:
+            raise subprocess.TimeoutExpired(p.args, seconds)
+
+
+def execute(command, cwd, seconds, env=None, scratch=None, aloud=False):
     """Runs a command to its end or its time limit, then ends every process it left."""
     scratch = scratch or f"{CACHE}/tmp"
     os.makedirs(scratch, exist_ok=True)
@@ -188,7 +209,10 @@ def execute(command, cwd, seconds, env=None, scratch=None):
             raise Refused(f"The command could not be started: {e.strerror}.") from e
         timed_out = False
         try:
-            p.wait(seconds)
+            if aloud:
+                follow(p, out, seconds)
+            else:
+                p.wait(seconds)
         except subprocess.TimeoutExpired:
             timed_out = True
         try:
@@ -469,7 +493,7 @@ def install_kit(folder, recipe):
     for channel in channels:
         command += ["--channel", channel]
     try:
-        done = execute([*command, *names], KITS, KIT_SECONDS, env, f"{KITS}/.tmp")
+        done = execute([*command, *names], KITS, KIT_SECONDS, env, f"{KITS}/.tmp", aloud=True)
         if done["exit_code"] != 0:
             shutil.rmtree(root, ignore_errors=True)
             return {"installed": False, **done}
@@ -525,7 +549,7 @@ def answer(line):
 
 def main():
     # `kit-install FOLDER RECIPE`: the container the controller starts to install a kit, which
-    # prints one line, the result.
+    # prints one line, the result, and says on its other output what the installation writes.
     if len(sys.argv) == 4 and sys.argv[1] == "kit-install":
         try:
             result = install_kit(sys.argv[2], json.loads(sys.argv[3]))

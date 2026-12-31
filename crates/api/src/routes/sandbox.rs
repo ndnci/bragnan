@@ -299,6 +299,19 @@ pub struct BuildImage {
     pub state: String,
     /// Why the last download or removal failed, as the container engine said.
     pub error: Option<String>,
+    /// How far its download is, while the engine says it.
+    pub pull: Option<BuildImagePull>,
+}
+
+/// Where the download of an image is.
+#[derive(Serialize, ToSchema)]
+#[schema(as = SandboxImagePull)]
+pub struct BuildImagePull {
+    pub received_bytes: u64,
+    /// The parts of the image, and those that are in place.
+    pub parts: u32,
+    pub parts_done: u32,
+    pub percent: u8,
 }
 
 impl From<bragnan_sandbox::images::ImageStatus> for BuildImage {
@@ -313,6 +326,12 @@ impl From<bragnan_sandbox::images::ImageStatus> for BuildImage {
             }
             .into(),
             error: b.error,
+            pull: b.pull.map(|p| BuildImagePull {
+                received_bytes: p.received_bytes,
+                parts: p.parts,
+                parts_done: p.parts_done,
+                percent: p.percent,
+            }),
         }
     }
 }

@@ -1257,6 +1257,10 @@
         "removeTitle": "{name} entfernen?",
         "removeAsk": "Bragnan sendet keine Programme mehr dorthin, und die dort geöffneten Browser schließen sich. Auf dieser Maschine wird nichts deinstalliert: Die Anleitung sagt, wie es geht.",
         "removeConfirm": "Entfernen"
+      },
+      "pull": {
+        "label": "Wie weit der Download fortgeschritten ist",
+        "so_far": "{percent} heruntergeladen, bisher {size}."
       }
     },
     "groups": {
@@ -15844,6 +15848,15 @@
       "astronomy": "Koordinaten, Kataloge und Positionen am Himmel: Astropy, astroquery und Skyfield.",
       "signal": "Bilder, Ton und Signale: scikit-image, OpenCV, PyWavelets, librosa, SciPy und FFmpeg.",
       "writing": "Dokumente und Artikel in LaTeX mit Tectonic, und Konvertierungen zwischen Formaten mit Pandoc."
+    },
+    "window": {
+      "title": "Installation von {name}",
+      "open": "Installation anzeigen",
+      "said": "Was die Installation schreibt",
+      "soon": "Was sie tut, erscheint hier, sobald sie beginnt.",
+      "ready": "{name} ist installiert. Der Assistent verwendet es von selbst in den ab jetzt geöffneten Werkstätten.",
+      "background": "Im Hintergrund fortsetzen",
+      "backgroundInfo": "Dieses Fenster schließt sich und die Installation läuft weiter. Es lässt sich über das Kit wieder öffnen."
     }
   },
   "private": {

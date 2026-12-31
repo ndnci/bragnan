@@ -1257,6 +1257,10 @@
         "removeTitle": "{name} kaldırılsın mı?",
         "removeAsk": "Bragnan oraya program göndermeyi durdurur ve orada açık olan tarayıcılar kapanır. O makinede hiçbir şey kaldırılmaz: kılavuz nasıl yapılacağını söyler.",
         "removeConfirm": "Kaldır"
+      },
+      "pull": {
+        "label": "İndirmenin ne kadar ilerlediği",
+        "so_far": "{percent} indirildi, şu ana kadar {size}."
       }
     },
     "groups": {
@@ -15844,6 +15848,15 @@
       "astronomy": "Gökyüzünde koordinatlar, kataloglar ve konumlar: Astropy, astroquery ve Skyfield.",
       "signal": "Görüntüler, ses ve sinyaller: scikit-image, OpenCV, PyWavelets, librosa, SciPy ve FFmpeg.",
       "writing": "Tectonic ile LaTeX'te belgeler ve makaleler ve Pandoc ile formatlar arası dönüşümler."
+    },
+    "window": {
+      "title": "{name} kurulumu",
+      "open": "Kurulumu göster",
+      "said": "Kurulumun yazdıkları",
+      "soon": "Yaptıkları, başlar başlamaz burada görünür.",
+      "ready": "{name} kuruldu. Asistan, bundan sonra açılan atölyelerde bunu kendiliğinden kullanır.",
+      "background": "Arka planda devam edin",
+      "backgroundInfo": "Bu pencere kapanır ve kurulum devam eder. Kitten yeniden açılabilir."
     }
   },
   "private": {
