@@ -9,10 +9,13 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import { AuthShell } from "@/components/AuthShell";
+import { SubmitButton } from "@/components/Explain";
+import { OutsideCheck } from "@/components/OutsideCheck";
 import { api, keys, useOidcStatus, useSetupStatus } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { keepNext, takeNext } from "@/lib/nextPage";
 import { afterSignIn } from "@/lib/routes";
+import { aboutCheck, useRobotCheck } from "@/lib/useRobotCheck";
 
 type Fragment = { challenge?: string; oidc?: "no_account" | "failed" };
 const EMPTY: Fragment = {};
@@ -70,6 +73,7 @@ export default function LoginPage() {
     setFragmentUsed(true);
     captured = undefined;
   };
+  const robots = useRobotCheck();
   const [useRecovery, setUseRecovery] = useState(false);
   const [code, setCode] = useState("");
 
@@ -135,13 +139,25 @@ export default function LoginPage() {
     }
   };
 
+  /** Signs in, with the answer to the check against robots when there is one to give. */
+  const enter = async () => {
+    const check = await robots.take();
+    return unwrap(api.POST("/api/v1/auth/login", { body: { email, password, client: "web", check } }));
+  };
+
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     forgetFragment();
     setPending(true);
     setMessage(null);
     try {
-      const res = await unwrap(api.POST("/api/v1/auth/login", { body: { email, password, client: "web" } }));
+      const res = await enter().catch(async (err: unknown) => {
+        if (!aboutCheck(err)) throw err;
+        // It was not known to be needed for this account. Bragnan's own asks nothing of the person: once more, by itself.
+        const asked = await robots.again(true);
+        if (asked?.service !== "own") throw err;
+        return enter();
+      });
       if (res.status === "second_factor_required" && res.challenge) {
         setPassword("");
         setCode("");
@@ -150,14 +166,18 @@ export default function LoginPage() {
       }
       await signedIn();
     } catch (err) {
+      // An answer works once, and one more wrong password may be what makes the check needed.
+      if (!aboutCheck(err)) void robots.again();
       const refused = err instanceof ApiError && err.status === 401;
       const stranger = err instanceof ApiError && err.fields.some((f) => f.code === "no_account");
       setMessage(
-        refused
-          ? t(directory ? "login.directoryRefused" : "errors.invalidCredentials")
-          : stranger
-            ? t("login.directoryNoAccount", { name: directory ?? "" })
-            : errorMessage(err, t),
+        aboutCheck(err)
+          ? t("robotCheck.first")
+          : refused
+            ? t(directory ? "login.directoryRefused" : "errors.invalidCredentials")
+            : stranger
+              ? t("login.directoryNoAccount", { name: directory ?? "" })
+              : errorMessage(err, t),
       );
     } finally {
       setPending(false);
@@ -274,9 +294,40 @@ export default function LoginPage() {
           required
           autoComplete="current-password"
         />
-        <Button type="submit" variant={hosted ? "default" : "filled"} loading={pending} mt="xs">
+        {robots.outside && !robots.failed && (
+          <OutsideCheck
+            key={robots.outside.round}
+            service={robots.outside.service}
+            siteKey={robots.outside.siteKey}
+            onAnswer={robots.setAnswer}
+            onFailed={robots.setBroken}
+          />
+        )}
+        {robots.outside && robots.failed && (
+          <Alert color="yellow" variant="light">
+            <div className="flex flex-col items-start gap-2">
+              {t("robotCheck.failed")}
+              <Button size="xs" variant="default" onClick={() => void robots.again(true)}>
+                {t("common.retry")}
+              </Button>
+            </div>
+          </Alert>
+        )}
+        {robots.own && pending && (
+          <p role="status" className="m-0 text-[13px] text-muted">
+            {t("robotCheck.working")}
+          </p>
+        )}
+        <SubmitButton
+          fullWidth
+          variant={hosted ? "default" : "filled"}
+          loading={pending}
+          disabled={robots.waiting}
+          reason={t("robotCheck.first")}
+          mt="xs"
+        >
           {t("login.submit")}
-        </Button>
+        </SubmitButton>
       </form>
       {(passkeys || company || (provider && !hosted)) && (
         <>

@@ -59,7 +59,7 @@ pub struct Check {
 }
 
 /// The checks about security, besides those of [`security_check`].
-const SECURITY: [&str; 7] = [
+const SECURITY: [&str; 8] = [
     "own_sign_in",
     "own_access",
     "https",
@@ -67,6 +67,7 @@ const SECURITY: [&str; 7] = [
     "code_sandbox",
     "malware_scan",
     "updates",
+    "robot_check",
 ];
 
 fn check(id: &'static str, category: Category, status: Status, facts: Value) -> Check {
@@ -118,6 +119,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         voice(state).await,
         local_models(state).await,
         single_sign_on(state),
+        robot_check(state),
         updates(state).await,
     ];
     out.extend(security(state).await);
@@ -817,6 +819,25 @@ fn single_sign_on(state: &AppState) -> Check {
         Category::Optional,
         Status::Ok,
         json!({ "name": names.join(", ") }),
+    )
+}
+
+/// The check against robots of the sign-in (ADR-0278): Bragnan's own replaces its service while that one is in trouble.
+fn robot_check(state: &AppState) -> Check {
+    let Some(set) = state.cfg.robot_check.as_ref() else {
+        return check("robot_check", Category::Optional, Status::Off, json!({}));
+    };
+    let trouble = state.robot_checks.trouble();
+    let status = if trouble.is_some() {
+        Status::Warning
+    } else {
+        Status::Ok
+    };
+    check(
+        "robot_check",
+        Category::Optional,
+        status,
+        json!({ "service": set.service.as_str(), "trouble": trouble }),
     )
 }
 

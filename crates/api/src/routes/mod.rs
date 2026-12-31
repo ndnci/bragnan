@@ -88,6 +88,7 @@ pub mod sandbox_machines;
 pub mod scim;
 pub mod server;
 pub mod setup;
+pub mod sign_in_protection;
 pub mod skill_catalog;
 pub mod skills;
 pub mod stats;

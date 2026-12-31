@@ -3,7 +3,7 @@ import { ApiError } from "@bragnan/sdk";
 import { CAPABILITIES } from "./capabilities";
 import { CHOICE_FIELD_CODES } from "./modelChoice";
 
-type Translator = ((key: string, values?: Record<string, string>) => string) & {
+type Translator = ((key: string, values?: Record<string, string | number>) => string) & {
   has?: (key: string) => boolean;
 };
 
@@ -79,6 +79,8 @@ export function errorMessage(err: unknown, t: Translator): string {
     // Refused because of what is going on now: the server says what.
     const why = err.code === "conflict" && err.fields.find((f) => t.has?.(`errors.fields.${f.code}`));
     if (why) return t(`errors.fields.${why.code}`);
+    if (err.code === "rate_limited" && err.retryAfter)
+      return t("errors.waitMinutes", { minutes: Math.ceil(err.retryAfter / 60) });
     return t(`errors.${known.has(err.code) ? err.code : "generic"}`);
   }
   return t("errors.generic");

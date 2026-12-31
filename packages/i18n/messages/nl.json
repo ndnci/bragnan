@@ -349,6 +349,19 @@
     "withPasskey": "Inloggen met een passkey",
     "passkeyRefused": "Die passkey is hier niet geregistreerd of is verwijderd."
   },
+  "robotCheck": {
+    "title": "Controle tegen robots",
+    "first": "Laat eerst zien dat je geen robot bent.",
+    "working": "We controleren of je geen robot bent. Je hoeft niets te doen, het duurt even…",
+    "failed": "De controle tegen robots is niet geladen. Een blokkeerder in je browser kan dit tegenhouden. Een passkey of een andere manier om in te loggen werkt zonder.",
+    "trialTitle": "Probeer het hier eerst",
+    "trialWhy": "Het wordt pas ingeschakeld als het op dit adres werkt, zodat niemand buitengesloten wordt.",
+    "trialKeys": "Vul beide sleutels in, dan verschijnt het hier.",
+    "trialPassed": "Het werkt. Je kunt opslaan.",
+    "trialRefused": "De dienst heeft het antwoord niet geaccepteerd. Probeer het opnieuw.",
+    "trialSecret": "De dienst kent deze geheime sleutel niet. Controleer of beide sleutels van dezelfde site zijn.",
+    "trialKey": "De dienst heeft niets getoond. Controleer de sitesleutel en of dit adres daarvoor is toegestaan bij de dienst."
+  },
   "settings": {
     "tabs": {
       "general": "Profiel",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "Verbonden diensten",
       "signOn": "Eenmalige aanmelding",
+      "signInProtection": "Inlogbeveiliging",
       "chatApps": "Chat-apps en telefoons",
       "retention": "Limieten en retentie",
       "network": "Netwerk en vertrouwen",
@@ -1921,6 +1935,7 @@
     "not_found": "Niet gevonden.",
     "conflict": "Dit bestaat al.",
     "rate_limited": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
+    "waitMinutes": "Te veel pogingen. Probeer het opnieuw over {minutes, plural, one {# minuut} other {# minuten}}.",
     "validation_failed": "Controleer de gemarkeerde velden.",
     "invalidCredentials": "Ongeldig e-mailadres of wachtwoord.",
     "invalidSetupToken": "Deze installatielink werkt niet meer: hij is verlopen of vervangen door een nieuwere. Gebruik de nieuwste link die de server heeft afgedrukt, of haal een nieuwe op met “bragnan admin bootstrap-token”.",
@@ -4838,9 +4853,9 @@
         "feature_request": "Gevraagde functie",
         "feature_settled": "Jouw functieaanvraag",
         "domain_failing": "Probleem met een domein",
+        "domain_former": "Oud adres nog in gebruik",
         "setting_request": "Instelling gevraagd",
-        "setting_settled": "Jouw verzoek voor een instelling",
-        "domain_former": "Oud adres nog in gebruik"
+        "setting_settled": "Jouw verzoek voor een instelling"
       },
       "apps": {
         "request": "Gevraagde app of vaardigheid",
@@ -7391,6 +7406,13 @@
         "ok": "Aanmelden met {name} is ingesteld.",
         "off": "Aanmelden met een identiteitsprovider is niet ingesteld.",
         "action": "Single sign-on instellen"
+      },
+      "robot_check": {
+        "title": "Controle tegen robots",
+        "ok": "De inlogpagina controleert dat deze niet door een programma wordt ingevuld.",
+        "warning": "De dienst van de controle tegen robots werkt niet meer. Bragnans eigen controle vervangt deze voorlopig.",
+        "off": "De inlogpagina heeft geen controle tegen robots. Verkeerde wachtwoorden worden sowieso beperkt.",
+        "action": "Inlogbeveiliging openen"
       },
       "updates": {
         "title": "Updates",
@@ -12347,6 +12369,7 @@
       "auth_api_token_created_by_operator": "Een API-token aangemaakt vanaf de opdrachtregel",
       "auth_api_token_revoked": "Een API-token ingetrokken",
       "auth_api_token_revoked_by_operator": "Een API-token ingetrokken vanaf de opdrachtregel",
+      "auth_let_in": "Iemand binnengelaten die bij het inloggen was tegengehouden",
       "auth_login": "Ingelogd met een wachtwoord",
       "auth_mfa_disabled": "Tweestapsinloggen uitgeschakeld",
       "auth_mfa_enabled": "Tweestapsinloggen ingeschakeld",
@@ -12444,6 +12467,7 @@
       "admin_domains_verify": "Een domein geverifieerd",
       "admin_domains_mail": "Een domein voor e-mail gekozen",
       "admin_domains_main": "Het hoofddomein gewijzigd",
+      "admin_domains_settled": "De wijziging van het hoofddomein als afgerond gemarkeerd",
       "admin_domains_platform": "Een domein op het hostingplatform geplaatst",
       "admin_domains_remove": "Een domein verwijderd",
       "admin_models_choice": "Gewijzigd wie per bericht een model mag kiezen",
@@ -12508,6 +12532,8 @@
       "health_recheck": "De gezondheid van de instantie opnieuw gecontroleerd",
       "instance_mail_removed": "De mailserver van de instantie verwijderd",
       "instance_mail_set": "De mailserver van de instantie gewijzigd",
+      "instance_settings_cleared": "Een instelling van de instantie teruggezet naar de oorspronkelijke waarde",
+      "instance_settings_set": "Een instelling van de instantie gewijzigd",
       "issued_card_close": "Een kaart voor eenmalig gebruik gesloten",
       "issued_card_request": "Een kaart voor eenmalig gebruik aangevraagd",
       "mcp_server_approved": "Een MCP-server goedgekeurd die de assistent voorstelde",
@@ -12529,6 +12555,33 @@
       "profile_avatar": "Hun profielfoto gewijzigd",
       "admin_updates_checks": "Gewijzigd of Bragnan naar updates zoekt",
       "storage_migration_delete_source": "De achtergebleven bestanden van een verplaatsing van de opslag verwijderd",
+      "storage_migration_switch": "Overgeschakeld naar de nieuwe opslaglocatie aan het einde van een verplaatsing",
+      "storage_migration_retry": "Opnieuw geprobeerd de opslag te verplaatsen",
+      "storage_migration_cancel": "Een verplaatsing van de opslag gestopt",
+      "storage_migration_rollback": "Teruggegaan naar de opslaglocatie die vóór een verplaatsing werd gebruikt",
+      "embeddings_model_install": "De download van een model voor zoeken op betekenis gestart",
+      "embeddings_model_cancel": "De download van een model voor zoeken op betekenis gestopt",
+      "embeddings_model_remove": "Een model voor zoeken op betekenis verwijderd",
+      "voice_model_install": "De download van een stemmodel gestart",
+      "voice_model_removed": "Een stemmodel verwijderd",
+      "browser_control_taken": "De controle over de browser overgenomen",
+      "browser_control_returned": "De controle over de browser teruggegeven aan de assistent",
+      "proposal_asked": "Een beheerder om een wijziging van instellingen gevraagd",
+      "proposal_accepted": "Een wijziging die Bragnan voorstelde geaccepteerd",
+      "proposal_declined": "Een wijziging die Bragnan voorstelde afgewezen",
+      "addresses_create": "Een e-mailadres gemaakt",
+      "addresses_send": "Een e-mail verzonden",
+      "addresses_remove": "Een e-mailadres verwijderd",
+      "admin_addresses_domain": "Het domein van de e-mailadressen ingesteld",
+      "api_connection_signed_in": "Aangemeld bij een verbonden API",
+      "api_connection_corrected": "Gecorrigeerd hoe de sleutel van een verbonden API wordt verzonden",
+      "admin_platform_connect": "Het hostingplatform verbonden",
+      "admin_platform_disconnect": "Het hostingplatform losgekoppeld",
+      "admin_platform_update": "Een update via het hostingplatform gestart",
+      "admin_platform_services": "De optionele services via het hostingplatform gewijzigd",
+      "admin_platform_change_refused": "Het hostingplatform weigerde een wijziging",
+      "workspace_rename": "Een werkruimte hernoemd",
+      "workspace_icon": "Het pictogram van een werkruimte gewijzigd",
       "vault_rotate": "De sleutel die de kluis beschermt gewijzigd",
       "admin_server_job": "Een actie op de server gestart",
       "admin_server_backups": "De back-ups van de server gewijzigd",
@@ -13802,6 +13855,7 @@
     "range": "Tussen {min} en {max}.",
     "suits": "Aanbevolen voor deze server: {value}.",
     "overSuits": "Deze server kan trager worden: voor zijn geheugen en processors wordt {value} aanbevolen.",
+    "tryFirst": "Probeer het eerst hierboven.",
     "default": "Standaard: {value}.",
     "errors": {
       "required": "Vul dit in.",
@@ -13824,6 +13878,10 @@
     "signOn": {
       "title": "Eenmalige aanmelding",
       "intro": "Mensen loggen in bij Bragnan met het account dat ze al hebben bij je identiteitsprovider (Keycloak, Authentik, Microsoft Entra, Google Workspace of een OpenID Connect- of SAML-provider), of met hun wachtwoord van een LDAP-register. Hun wachtwoord blijft daar."
+    },
+    "signInProtection": {
+      "title": "Inlogbeveiliging",
+      "intro": "Wat voorkomt dat iemand, of een programma, wachtwoorden raadt op de inlogpagina."
     },
     "chatApps": {
       "title": "Chat-apps en telefoons",
@@ -13973,6 +14031,40 @@
         "link_by_emailHint": "De eerste keer logt iemand wiens adres in het register hetzelfde is als dat van een account hier in op dat account. Schakel het alleen in als mensen hun eigen adres niet kunnen wijzigen in het register: anders kan iedereen een account overnemen. Indien uitgeschakeld, koppelen mensen hun account zelf in Mijn Bragnan, Beveiliging.",
         "create_accounts": "Accounts aanmaken voor nieuwe mensen",
         "create_accountsHint": "Iedereen die de zoekopdracht vindt, krijgt hier een account bij de eerste inlog. Om het te beperken tot een groep, geef dat aan in hoe iemand wordt gevonden."
+      },
+      "sign_in_tries": {
+        "name": "Verkeerde wachtwoorden",
+        "about": "Na te veel pogingen moet degene die het probeert wachten, en elke keer twee keer zo lang, tot een uur. Het wordt geteld per adres en per account. Een browser die eerder is ingelogd wordt apart geteld: niemand kan je buitensluiten door je e-mailadres te typen.",
+        "tries": "Pogingen",
+        "triesHint": "Hoeveel verkeerde wachtwoorden worden geaccepteerd voordat er gewacht moet worden.",
+        "minutes": "Eerste wachttijd, in minuten",
+        "minutesHint": "Ook hoe lang een verkeerd wachtwoord meetelt."
+      },
+      "robot_check": {
+        "name": "Controle tegen robots",
+        "about": "Voordat een wachtwoord wordt bekeken, controleert de inlogpagina dat deze niet door een programma wordt ingevuld.",
+        "service": "Controle",
+        "service_off": "Geen",
+        "service_offHint": "Alleen het aantal verkeerde wachtwoorden beveiligt het inloggen.",
+        "service_own": "Bragnans eigen",
+        "service_ownHint": "Aanbevolen. De browser maakt zelf een kleine berekening: niets om op te klikken, geen account, en niemand buiten hoort ervan.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Gratis. De meeste mensen zien alleen een vakje dat zichzelf aanvinkt.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "Een vakje om aan te vinken, soms plaatjes om te kiezen.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Versie 2, met het vakje om aan te vinken. Google ziet wie van waar inlogt.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Ook een berekening, gemaakt door een bedrijf in Duitsland. Betaald na een proefperiode.",
+        "when": "Wanneer",
+        "when_after_failures": "Na verkeerde wachtwoorden",
+        "when_after_failuresHint": "Aanbevolen. Mensen die het juiste wachtwoord typen zien het nooit.",
+        "when_always": "Bij elke keer dat je inlogt",
+        "when_alwaysHint": "Iedereen doorloopt het elke keer.",
+        "site_key": "Sitesleutel",
+        "site_keyHint": "De openbare. Het programma van deze dienst draait dan op de inlogpagina, waar wachtwoorden worden getypt: kies er een die je vertrouwt.",
+        "secret": "Geheime sleutel",
+        "secretHint": "Versleuteld opgeslagen. Alleen deze server gebruikt hem."
       },
       "telegram": {
         "name": "Telegram",
@@ -17224,7 +17316,8 @@
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
       "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan."
     },
-    "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld."
+    "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
+    "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul."
   },
   "asGoal": {
     "title": "Doel",
@@ -17692,5 +17785,23 @@
       "undo": "Het startscherm als eerste openen",
       "undoAbout": "Deze pagina blijft hier bij de andere pagina's."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Nu tegengehouden",
+    "heldIntro": "Wie te vaak een verkeerd wachtwoord heeft ingetypt en wacht op de volgende poging.",
+    "nobody": "Niemand wordt tegengehouden.",
+    "kinds": {
+      "address": "Dit adres wacht.",
+      "account": "Dit account wacht, vanuit browsers die er nooit op zijn ingelogd.",
+      "known_device": "Dit account wacht, vanuit een browser die er eerder op is ingelogd."
+    },
+    "left": "{minutes, plural, one {# minuut over.} other {# minuten over.}}",
+    "letIn": "Toelaten",
+    "refused": "{count, plural, =0 {Geen verkeerd wachtwoord in de afgelopen 24 uur.} one {# verkeerd wachtwoord in de afgelopen 24 uur.} other {# verkeerde wachtwoorden in de afgelopen 24 uur, van {addresses, plural, one {# adres} other {# adressen}}.}}",
+    "sharedAddress": "Een adres van een privénetwerk wordt tegengehouden. Als bezoekers via een proxy komen, kan Bragnan ze allemaal als één zien: vertel het die proxy te vertrouwen, in Netwerk en vertrouwen, Proxy's.",
+    "secondStep": "{count, plural, =0 {Nog niemand heeft een tweede stap} one {# account heeft een tweede stap} other {# accounts hebben een tweede stap}}, van {people}: een authenticator-app of een passkey. Dat beschermt het best tegen een gestolen wachtwoord.",
+    "openMembers": "Leden openen",
+    "troubleKey": "{service} kent de geheime sleutel niet meer. Bragnans eigen controle vervangt die intussen: geef hierboven een nieuwe sleutel op.",
+    "troubleSilent": "{service} antwoordt niet. Bragnans eigen controle vervangt die tot de dienst weer terug is."
   }
 }

@@ -20,6 +20,8 @@ use uuid::Uuid;
 use crate::{
     auth::{Authed, ClientMeta, clear_cookies, limit_key, session_cookies},
     error::{ApiResult, Problem},
+    routes::sign_in_protection as protection,
+    sign_in_guard::Who,
     state::AppState,
 };
 
@@ -30,6 +32,9 @@ pub struct LoginRequest {
     /// `web` (cookie session) or `mobile`/`extension`/`cli` (bearer token returned in the body).
     #[serde(default)]
     pub client: Option<String>,
+    /// The answer to the check against robots (`/auth/robot-check`), when one is asked for.
+    #[serde(default)]
+    pub check: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -106,14 +111,10 @@ pub async fn login(
     jar: CookieJar,
     Json(req): Json<LoginRequest>,
 ) -> ApiResult<(CookieJar, Json<LoginResponse>)> {
-    if !state.auth_limiter.check(&limit_key(&meta, "login"))
-        || !state
-            .auth_limiter
-            .check(&format!("email|{}", req.email.trim().to_lowercase()))
-    {
-        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
-    }
     let kind = parse_kind(req.client.as_deref())?;
+    let known = protection::is_known(&state, &jar, &req.email).await?;
+    let who = Who::of(meta.ip.as_deref(), &req.email, known);
+    protection::begin(&state, &who, known, req.check.as_deref()).await?;
     let outcome = bragnan_identity::auth::login_with(
         &state.db,
         state.ldap.as_deref(),
@@ -124,6 +125,13 @@ pub async fn login(
         &meta,
     )
     .await?;
+    state.guard.passed(&who);
+    // The password was right, whatever comes next: what strangers try no longer concerns this device.
+    let jar = if kind == SessionKind::Web && !matches!(outcome, LoginOutcome::NoAccount) {
+        protection::remember(&state, jar, &req.email).await?
+    } else {
+        jar
+    };
     match outcome {
         LoginOutcome::SecondFactorRequired { challenge, .. } => Ok((
             jar,
@@ -174,10 +182,12 @@ pub async fn second_factor(
     jar: CookieJar,
     Json(req): Json<SecondFactorRequest>,
 ) -> ApiResult<(CookieJar, Json<LoginResponse>)> {
-    if !state.auth_limiter.check(&limit_key(&meta, "second-factor")) {
-        return Err(Error::new(ErrorKind::RateLimited, "Too many attempts. Try again later.").into());
-    }
     let factor = factor_of(req.code, req.recovery_code)?;
+    let who = Who::address(meta.ip.as_deref());
+    state
+        .guard
+        .begin(&who, protection::rules(&state))
+        .map_err(Error::wait)?;
     let (s, kind) = mfa::complete_login(
         &state.db,
         &state.envelope,
@@ -187,6 +197,7 @@ pub async fn second_factor(
         &meta,
     )
     .await?;
+    state.guard.passed(&who);
     Ok(signed_in(&state, jar, kind, &s))
 }
 

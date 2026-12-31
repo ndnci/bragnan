@@ -235,6 +235,16 @@ impl UrlSigner {
         Ok(Self::from_secret(&secret))
     }
 
+    /// Signs a few words for a purpose of its own: what is signed for one is worth nothing for another.
+    pub fn sign_words(&self, purpose: &str, words: &str) -> String {
+        B64.encode(hmac::sign(&self.key, format!("{purpose}|{words}").as_bytes()).as_ref())
+    }
+
+    pub fn signed_words(&self, purpose: &str, words: &str, sig: &str) -> bool {
+        B64.decode(sig)
+            .is_ok_and(|sig| hmac::verify(&self.key, format!("{purpose}|{words}").as_bytes(), &sig).is_ok())
+    }
+
     fn message(file: Uuid, version: i32, expires: i64, attachment: bool) -> String {
         format!("{file}.{version}.{expires}.{}", u8::from(attachment))
     }

@@ -349,6 +349,19 @@
     "withPasskey": "Logga in med en passnyckel",
     "passkeyRefused": "Den passnyckeln är inte registrerad här, eller så har den tagits bort."
   },
+  "robotCheck": {
+    "title": "Kontroll mot robotar",
+    "first": "Visa först att du inte är en robot.",
+    "working": "Kontrollerar att du inte är en robot. Inget att göra, det tar en stund…",
+    "failed": "Kontrollen mot robotar laddades inte. En blockerare i din webbläsare kan stoppa den. En lösennyckel, eller ett annat sätt att logga in, fungerar utan den.",
+    "trialTitle": "Prova här först",
+    "trialWhy": "Den slås bara på när den fungerar på den här adressen, så att ingen stängs ute.",
+    "trialKeys": "Fyll i båda nycklarna, så visas den här.",
+    "trialPassed": "Det fungerar. Du kan spara.",
+    "trialRefused": "Tjänsten godtog inte svaret. Försök igen.",
+    "trialSecret": "Tjänsten känner inte till den här hemliga nyckeln. Kontrollera att båda nycklarna hör till samma webbplats.",
+    "trialKey": "Tjänsten visade ingenting. Kontrollera webbplatsnyckeln och att den här adressen är tillåten för den hos tjänsten."
+  },
   "settings": {
     "tabs": {
       "general": "Profil",
@@ -402,6 +415,7 @@
       "githubApp": "GitHub",
       "services": "Anslutna tjänster",
       "signOn": "Enkel inloggning",
+      "signInProtection": "Inloggningssäkerhet",
       "chatApps": "Chattappar och telefoner",
       "retention": "Gränser och lagring",
       "network": "Nätverk och förtroende",
@@ -1921,6 +1935,7 @@
     "not_found": "Hittades inte.",
     "conflict": "Detta finns redan.",
     "rate_limited": "För många försök. Vänta några minuter och försök igen.",
+    "waitMinutes": "För många försök. Försök igen om {minutes, plural, one {# minut} other {# minuter}}.",
     "validation_failed": "Kontrollera de markerade fälten.",
     "invalidCredentials": "Ogiltig e-post eller lösenord.",
     "invalidSetupToken": "Denna installationslänk fungerar inte längre: den har upphört att gälla, eller en nyare har ersatt den. Använd den senaste länken som servern skrev ut, eller få en ny med ”bragnan admin bootstrap-token”.",
@@ -4838,9 +4853,9 @@
         "feature_request": "Funktion efterfrågad",
         "feature_settled": "Din förfrågan om en funktion",
         "domain_failing": "Problem med en domän",
+        "domain_former": "Gammal adress används fortfarande",
         "setting_request": "Inställning efterfrågad",
-        "setting_settled": "Din förfrågan om en inställning",
-        "domain_former": "Gammal adress används fortfarande"
+        "setting_settled": "Din förfrågan om en inställning"
       },
       "apps": {
         "request": "App eller färdighet efterfrågad",
@@ -7391,6 +7406,13 @@
         "ok": "Inloggning med {name} är konfigurerad.",
         "off": "Inloggning med en identitetsleverantör är inte konfigurerad.",
         "action": "Konfigurera enkel inloggning"
+      },
+      "robot_check": {
+        "title": "Kontroll mot robotar",
+        "ok": "Inloggningssidan kontrollerar att den inte fylls i av ett program.",
+        "warning": "Tjänsten för kontrollen mot robotar fungerar inte längre. Bragnans egen kontroll ersätter den under tiden.",
+        "off": "Inloggningssidan har ingen kontroll mot robotar. Felaktiga lösenord begränsas ändå.",
+        "action": "Öppna Inloggningssäkerhet"
       },
       "updates": {
         "title": "Uppdateringar",
@@ -12347,6 +12369,7 @@
       "auth_api_token_created_by_operator": "Skapade en API-token från kommandoraden",
       "auth_api_token_revoked": "Återkallade en API-token",
       "auth_api_token_revoked_by_operator": "Återkallade en API-token från kommandoraden",
+      "auth_let_in": "Släppte in någon som hölls kvar vid inloggningen",
       "auth_login": "Loggade in med lösenord",
       "auth_mfa_disabled": "Stängde av tvåstegsinloggning",
       "auth_mfa_enabled": "Aktiverade tvåstegsinloggning",
@@ -12444,6 +12467,7 @@
       "admin_domains_verify": "Verifierade en domän",
       "admin_domains_mail": "Valde en domän för e-post",
       "admin_domains_main": "Ändrade huvuddomenen",
+      "admin_domains_settled": "Markerade bytet av huvuddomän som klart",
       "admin_domains_platform": "Betjänade en domän på hostingplattformen",
       "admin_domains_remove": "Tog bort en domän",
       "admin_models_choice": "Ändrade vem som kan välja en modell per meddelande",
@@ -12508,6 +12532,8 @@
       "health_recheck": "Kontrollerade instansens hälsa igen",
       "instance_mail_removed": "Tog bort instansens e-postserver",
       "instance_mail_set": "Ändrade instansens e-postserver",
+      "instance_settings_cleared": "Återställde en inställning för instansen till ursprungligt värde",
+      "instance_settings_set": "Ändrade en inställning för instansen",
       "issued_card_close": "Stängde ett kort som skapats för ett köp",
       "issued_card_request": "Bad om ett kort som skapats för ett köp",
       "mcp_server_approved": "Godkände en MCP-server som assistenten föreslog",
@@ -12529,6 +12555,33 @@
       "profile_avatar": "Ändrade sin profilbild",
       "admin_updates_checks": "Ändrade om Bragnan söker efter uppdateringar",
       "storage_migration_delete_source": "Raderade filerna som blev kvar efter en flytt av lagringen",
+      "storage_migration_switch": "Bytte till den nya lagringsplatsen i slutet av en flytt",
+      "storage_migration_retry": "Försökte flytta lagringen igen",
+      "storage_migration_cancel": "Stoppade en flytt av lagringen",
+      "storage_migration_rollback": "Gick tillbaka till lagringsplatsen som användes före en flytt",
+      "embeddings_model_install": "Startade nedladdningen av en modell för sökning efter betydelse",
+      "embeddings_model_cancel": "Stoppade nedladdningen av en modell för sökning efter betydelse",
+      "embeddings_model_remove": "Tog bort en modell för sökning efter betydelse",
+      "voice_model_install": "Startade nedladdningen av en röstmodell",
+      "voice_model_removed": "Tog bort en röstmodell",
+      "browser_control_taken": "Tog kontroll över webbläsaren",
+      "browser_control_returned": "Gav tillbaka kontrollen över webbläsaren till assistenten",
+      "proposal_asked": "Bad en administratör om en ändring av inställningar",
+      "proposal_accepted": "Godkände en ändring som Bragnan föreslog",
+      "proposal_declined": "Avböjde en ändring som Bragnan föreslog",
+      "addresses_create": "Skapade en e-postadress",
+      "addresses_send": "Skickade ett e-postmeddelande",
+      "addresses_remove": "Tog bort en e-postadress",
+      "admin_addresses_domain": "Angav domänen för e-postadresserna",
+      "api_connection_signed_in": "Loggade in på ett anslutet API",
+      "api_connection_corrected": "Korrigerade hur nyckeln för ett anslutet API skickas",
+      "admin_platform_connect": "Anslöt webbhotellsplattformen",
+      "admin_platform_disconnect": "Kopplade bort webbhotellsplattformen",
+      "admin_platform_update": "Startade en uppdatering via webbhotellsplattformen",
+      "admin_platform_services": "Ändrade de valfria tjänsterna via webbhotellsplattformen",
+      "admin_platform_change_refused": "Webbhotellsplattformen nekade en ändring",
+      "workspace_rename": "Bytte namn på en arbetsyta",
+      "workspace_icon": "Ändrade ikonen för en arbetsyta",
       "vault_rotate": "Ändrade nyckeln som skyddar valvet",
       "admin_server_job": "Startade en åtgärd på servern",
       "admin_server_backups": "Ändrade säkerhetskopiorna av servern",
@@ -13802,6 +13855,7 @@
     "range": "Mellan {min} och {max}.",
     "suits": "Rekommenderas för denna server: {value}.",
     "overSuits": "Denna server kan bli långsammare: för dess minne och processorer rekommenderas {value}.",
+    "tryFirst": "Prova ovan först.",
     "default": "Standard: {value}.",
     "errors": {
       "required": "Fyll i detta.",
@@ -13824,6 +13878,10 @@
     "signOn": {
       "title": "Enkel inloggning",
       "intro": "Personer loggar in på Bragnan med kontot de redan har hos din identitetsleverantör (Keycloak, Authentik, Microsoft Entra, Google Workspace eller någon OpenID Connect- eller SAML-leverantör), eller med sitt lösenord från en LDAP-katalog. Deras lösenord stannar där."
+    },
+    "signInProtection": {
+      "title": "Inloggningssäkerhet",
+      "intro": "Vad som hindrar någon, eller ett program, från att gissa lösenord på inloggningssidan."
     },
     "chatApps": {
       "title": "Chattappar och telefoner",
@@ -13973,6 +14031,40 @@
         "link_by_emailHint": "Första gången loggar någon vars adress i katalogen är densamma som ett konto här in på det kontot. Aktivera endast om personer inte kan ändra sin egen adress i katalogen: annars skulle vem som helst kunna ta över ett konto. När avstängd, länkar personer sitt konto själva i Min Bragnan, Säkerhet.",
         "create_accounts": "Skapa konton för nya personer",
         "create_accountsHint": "Alla som sökningen hittar får ett konto här vid sin första inloggning. För att begränsa till en grupp, ange det i hur någon hittas."
+      },
+      "sign_in_tries": {
+        "name": "Felaktiga lösenord",
+        "about": "Efter för många måste den som försöker vänta, och dubbelt så länge varje gång, upp till en timme. Det räknas för varje adress och för varje konto. En webbläsare som har loggat in tidigare räknas separat: ingen kan låsa ute dig genom att skriva din e-postadress.",
+        "tries": "Försök",
+        "triesHint": "Hur många felaktiga lösenord som godtas innan en väntetid.",
+        "minutes": "Första väntetiden, i minuter",
+        "minutesHint": "Även hur länge ett felaktigt lösenord räknas."
+      },
+      "robot_check": {
+        "name": "Kontroll mot robotar",
+        "about": "Innan ett lösenord granskas kontrollerar inloggningssidan att den inte fylls i av ett program.",
+        "service": "Kontroll",
+        "service_off": "Ingen",
+        "service_offHint": "Endast antalet felaktiga lösenord skyddar inloggningen.",
+        "service_own": "Bragnans egen",
+        "service_ownHint": "Rekommenderas. Webbläsaren gör en liten beräkning själv: inget att klicka på, inget konto, och ingen utomstående får veta om det.",
+        "service_turnstile": "Cloudflare Turnstile",
+        "service_turnstileHint": "Gratis. De flesta ser bara en ruta som bockar av sig själv.",
+        "service_hcaptcha": "hCaptcha",
+        "service_hcaptchaHint": "En ruta att bocka av, ibland bilder att välja.",
+        "service_recaptcha": "Google reCAPTCHA",
+        "service_recaptchaHint": "Version 2, med rutan att bocka av. Google ser vem som loggar in varifrån.",
+        "service_friendly_captcha": "Friendly Captcha",
+        "service_friendly_captchaHint": "Även en beräkning, gjord av ett företag i Tyskland. Betald efter en provperiod.",
+        "when": "När",
+        "when_after_failures": "Efter felaktiga lösenord",
+        "when_after_failuresHint": "Rekommenderas. Personer som skriver rätt lösenord ser den aldrig.",
+        "when_always": "Vid varje inloggning",
+        "when_alwaysHint": "Alla klarar den varje gång.",
+        "site_key": "Webbplatsnyckel",
+        "site_keyHint": "Den offentliga. Tjänstens program körs sedan på inloggningssidan, där lösenord skrivs in: välj en som du litar på.",
+        "secret": "Hemlig nyckel",
+        "secretHint": "Sparad krypterad. Endast denna server använder den."
       },
       "telegram": {
         "name": "Telegram",
@@ -17224,7 +17316,8 @@
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
       "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den."
     },
-    "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris."
+    "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
+    "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll."
   },
   "asGoal": {
     "title": "Mål",
@@ -17692,5 +17785,23 @@
       "undo": "Öppna startskärmen först",
       "undoAbout": "Den här sidan stannar här tillsammans med de andra."
     }
+  },
+  "signInProtection": {
+    "heldTitle": "Hålls tillbaka nu",
+    "heldIntro": "Den som skrev in för många felaktiga lösenord och väntar innan nästa försök.",
+    "nobody": "Ingen hålls tillbaka.",
+    "kinds": {
+      "address": "Denna adress väntar.",
+      "account": "Detta konto väntar, från webbläsare som aldrig har loggat in på det.",
+      "known_device": "Detta konto väntar, från en webbläsare som har loggat in på det tidigare."
+    },
+    "left": "{minutes, plural, one {# minut kvar.} other {# minuter kvar.}}",
+    "letIn": "Släpp in",
+    "refused": "{count, plural, =0 {Inget felaktigt lösenord under de senaste 24 timmarna.} one {# felaktigt lösenord under de senaste 24 timmarna.} other {# felaktiga lösenord under de senaste 24 timmarna, från {addresses, plural, one {# adress} other {# adresser}}.}}",
+    "sharedAddress": "En adress i ett privat nätverk hålls tillbaka. Om besökare kommer via en proxy kan Bragnan se dem alla som en: be den att lita på den proxyn, under Nätverk och förtroende, Proxyservrar.",
+    "secondStep": "{count, plural, =0 {Ingen har ett andra steg ännu} one {# konto har ett andra steg} other {# konton har ett andra steg}}, av {people}: en autentiseringsapp eller en lösennyckel. Det är det som skyddar bäst mot ett stulet lösenord.",
+    "openMembers": "Öppna medlemmar",
+    "troubleKey": "{service} känner inte längre till den hemliga nyckeln. Bragnans egen kontroll ersätter den under tiden: ange en ny nyckel ovan.",
+    "troubleSilent": "{service} svarar inte. Bragnans egen kontroll ersätter den tills den är tillbaka."
   }
 }

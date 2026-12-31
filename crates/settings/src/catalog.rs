@@ -159,11 +159,12 @@ impl Unit {
             // Who signs in, whose code is trusted, who is believed about where a visitor comes from, whose
             // pages show inside an answer, and whether anyone may have the server call an address: a page
             // the assistant read must not even be able to have it filled in.
-            "oidc" | "saml" | "ldap" | "app_registries" | "app_publishers" | "trusted_proxies"
-            | "webhooks" | "sandbox_machines" | "video_sites" => Accept::Never,
+            "oidc" | "saml" | "ldap" | "robot_check" | "app_registries" | "app_publishers"
+            | "trusted_proxies" | "webhooks" | "sandbox_machines" | "video_sites" => Accept::Never,
             // What Bragnan may reach on the private network, and when its own version changes.
-            "private_mail" | "private_calendars" | "private_apis" | "private_mcp" | "private_vaults"
-            | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
+            // How many wrong passwords are accepted.
+            "sign_in_tries" | "private_mail" | "private_calendars" | "private_apis" | "private_mcp"
+            | "private_vaults" | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
@@ -248,6 +249,9 @@ const fn service(id: &'static str, fields: &'static [Field]) -> Unit {
     }
 }
 
+/// The outside services of the check against robots, which give two keys.
+const ROBOT_SERVICES: &[&str] = &["turnstile", "hcaptcha", "recaptcha", "friendly_captcha"];
+
 const fn number(min: u64, max: u64) -> Kind {
     Kind::Number {
         min,
@@ -329,6 +333,54 @@ pub const UNITS: &[Unit] = &[
             .required(),
         ],
     ),
+    Unit {
+        id: "sign_in_tries",
+        group: Group::SignIn,
+        sensitive: true,
+        anchor: None,
+        fields: &[
+            field("tries", "BRAGNAN_SIGN_IN_TRIES", number(3, 100)).or("10"),
+            field("minutes", "BRAGNAN_SIGN_IN_WAIT_MINUTES", number(1, 1440)).or("5"),
+        ],
+    },
+    Unit {
+        id: "robot_check",
+        group: Group::SignIn,
+        sensitive: true,
+        // The secret key was given by one service, for one site key.
+        anchor: Some("site_key"),
+        fields: &[
+            field(
+                "service",
+                "BRAGNAN_ROBOT_CHECK",
+                Kind::Choice(&[
+                    "off",
+                    "own",
+                    "turnstile",
+                    "hcaptcha",
+                    "recaptcha",
+                    "friendly_captcha",
+                ]),
+            )
+            .or("off"),
+            field(
+                "when",
+                "BRAGNAN_ROBOT_CHECK_WHEN",
+                Kind::Choice(&["after_failures", "always"]),
+            )
+            .or("after_failures"),
+            field("site_key", "BRAGNAN_ROBOT_CHECK_SITE_KEY", Kind::Text)
+                .required()
+                .when("service", ROBOT_SERVICES),
+            secret(
+                "secret",
+                "BRAGNAN_ROBOT_CHECK_SECRET",
+                "BRAGNAN_ROBOT_CHECK_SECRET_FILE",
+            )
+            .required()
+            .when("service", ROBOT_SERVICES),
+        ],
+    },
     Unit {
         id: "oidc",
         group: Group::SignIn,
@@ -1669,6 +1721,7 @@ mod tests {
         assert_eq!(
             of(Accept::Never),
             [
+                "robot_check",
                 "oidc",
                 "saml",
                 "ldap",

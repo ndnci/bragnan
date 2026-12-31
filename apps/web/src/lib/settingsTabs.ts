@@ -401,6 +401,18 @@ export const settingsTabs: SettingsTab[] = [
     ],
   },
   {
+    id: "signInProtection",
+    panel: "admin",
+    needs: "server",
+    icon: IconLock,
+    search: [
+      "signInProtection",
+      "options.signInProtection",
+      "options.units.sign_in_tries",
+      "options.units.robot_check",
+    ],
+  },
+  {
     id: "signOn",
     panel: "admin",
     offered: "single_sign_on",

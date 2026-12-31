@@ -502,7 +502,12 @@ style attributes. A style injection could change how a page looks, but it cannot
 
 - Session and refresh tokens are stored hashed. Web cookies are `HttpOnly`, `Secure` in
   production and `SameSite=Lax`. Every state-changing request needs a double-submit CSRF token.
-- Sign-in attempts are rate limited. Two-step sign-in (TOTP) and passkeys are available. Adding a
+- Wrong passwords are counted for the address and for the account; too many mean a wait that doubles, up to an hour. A device that signed in
+  before, known by a signed cookie that opens nothing, has a count of its own: typing somebody's email does not keep them out (ADR-0278).
+- A check against robots can be turned on. Bragnan's own asks nobody outside. The program of an outside service runs with the origin of the
+  sign-in page and could read what is typed there: it comes from a closed list, is chosen by an administrator with a recent sign-in, and is loaded by
+  one page only.
+- Two-step sign-in (TOTP) and passkeys are available. Adding a
   passkey or linking a sign-in provider asks for the password again.
 - Users see every signed-in device and can sign it out. Each device pairing uses a one-time code,
   and the device verifies the instance's signed identity.
