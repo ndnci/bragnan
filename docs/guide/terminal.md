@@ -51,6 +51,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/goal` | the next message is a [goal](goals.md): Bragnan goes on by itself, turn after turn, until it is reached |
 | `/think quick`, `/think deep` | answer the next message at once, or think about it longer |
 | `/check` | the answer to the next message is [checked](answers.md#check-before-answering) against what you asked before you get it |
+| `/accept`, `/accept off` | in this conversation, your assistant [stops asking before it acts](accept-everything.md), or asks again |
 | `/urgent` | the next message goes first; your other requests go on by themselves after it |
 | `/plain` | the next message goes without [what your requests usually start with](usual-options.md) |
 | `/budget 2 30` | the most the next request may spend and, if you want, how many minutes it may work |
@@ -95,6 +96,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | Command | What it does |
 |---|---|
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `retry` (one that failed), `cancel` |
+| `bragnan requests accept <id>` | in its conversation, your assistant [stops asking before it acts](accept-everything.md), and what waits goes on; `--off` takes it back |
 | `bragnan requests urgent <id>` | this one goes first; the others go on by themselves after it, or at once with `--off` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
@@ -116,7 +118,7 @@ itself: see [Bragnan in your code editor](coding-agents.md#bragnan-in-your-code-
 | `bragnan topics` | your topics |
 | `bragnan automations` | your [automations](../operations/automations.md); `automations show "Weekly review"`, `pause`, `resume`, `run`; `limits "Weekly review" stop` (or `past`) for what it does at the [limits of one request](../operations/automations.md#past-the-limits-of-one-request); `brief "Weekly review" in` (or `out`, `auto`) for whether the [morning brief](../operations/automations.md#told-in-the-morning-brief) tells it; `approve` shows what waits for you, a change Bragnan proposes or a program, and approves it (`--always` for the next versions too, `automations always "Weekly review" off` to be asked again), `decline`; `automations ask "Weekly review" on Tuesdays rather` asks Bragnan to change it, and without words to repair it |
 | `bragnan tables` | your tables; `tables show applications --view "To follow up"`, `tables add applications company=Acme state=Waiting`, `tables set`, `tables import prospects.csv`, `tables export`; `tables copies` says where the copies from connected services are, `--go-on` and `--stop` one |
-| `bragnan pages` | your [pages](pages.md); `pages show <page>`, `add "Trip" --start day`, `put <page> weather --with city=Lyon`, `take <page> <widget>`, `first <page>`, `delete` |
+| `bragnan pages` | your [pages](pages.md); `pages show <page>`, `add "Trip" --start day`, `put <page> weather --with city=Lyon`, `take <page> <widget>`, `first <page>`, `picture <page> <file>` or `--ready sea`, `delete`; `share <page> Nora --change`, `leave <page>`; `web <page> --follow on --until 2027-07-14`, `web <page> --stop` |
 | `bragnan chats` | your chat apps, and the groups and topics where your assistant answers; `chats answer <group> all` or `mention`, `chats space <group> <space>`, `chats subject <topic> <subject>`, `chats leave <group>` |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash`; `files mv notes.md Photos/ --in Work/2027` and `files cp` for several at once, folders with a `/` at their end (`--same-name keep-both`, `replace` or `skip`); `files linked <file>` for the [notes](notes.md) around one, `files comments <file>`, `files comment <file> <words>` (`--about "words of the file"`, `--answers <id>`), `files settle <id>` (`--open`) |
 | `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen`; `tasks leave <task>` leaves one to Bragnan (`--on-its-day`: on the day it is due), `tasks stop <task>` stops it |

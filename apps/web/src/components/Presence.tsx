@@ -18,6 +18,7 @@ import {
   type ComponentProps,
 } from "react";
 import { can, useOffered } from "@/lib/access";
+import { useAccepting } from "@/lib/accepting";
 import {
   useAgentReady,
   useCancelRun,
@@ -266,6 +267,7 @@ export function Presence({ opening }: { opening?: string }) {
   });
   // A question proposed under an answer goes with what they usually give, as one they write.
   const [usual] = useUsual();
+  const accepting = useAccepting(run);
 
   /** Out of the private conversation on screen: what is written next is an ordinary request. */
   const leavePrivate = () => useUi.getState().go(HOME);
@@ -730,6 +732,7 @@ export function Presence({ opening }: { opening?: string }) {
           </div>
         }
         onTopic={run !== null}
+        accepting={accepting}
         secret={
           run?.private
             ? { how: run.private, onLeave: leavePrivate, onDelete: () => void deletePrivate() }

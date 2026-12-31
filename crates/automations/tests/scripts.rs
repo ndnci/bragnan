@@ -240,7 +240,9 @@ async fn run_now(
     automations::run_now(&mut tx, id, "manual", now).await.unwrap();
     tx.commit().await.unwrap();
     engine::execute(db, fake, now).await.unwrap();
-    history(db, scope, id).await.remove(0)
+    // What it found may have been kept in a run of its own, which is newer.
+    let all = history(db, scope, id).await;
+    all.into_iter().find(|r| r.trigger == "manual").unwrap()
 }
 
 async fn approve(
@@ -789,4 +791,281 @@ async fn a_program_beside_the_workshop_has_a_job_of_its_own() {
         .await
         .unwrap();
     assert_eq!(homes, [a.id]);
+}
+
+// ── What waits for its time (ADR-0282) ──────────────────────────────────────
+
+async fn of_trigger(db: &Db, scope: Scope, id: Uuid, trigger: &str) -> Vec<automations::AutomationRun> {
+    let mut all = history(db, scope, id).await;
+    all.retain(|r| r.trigger == trigger);
+    all
+}
+
+/// What the assistant was asked.
+async fn request(db: &Db, r: &automations::AutomationRun) -> String {
+    sqlx::query_scalar(
+        "SELECT m.content FROM runs r JOIN messages m ON m.id = r.input_message_id WHERE r.id = $1",
+    )
+    .bind(r.run_id.expect("a request"))
+    .fetch_one(db.system())
+    .await
+    .unwrap()
+}
+
+async fn ends(db: &Db, r: &automations::AutomationRun, how: &str, now: OffsetDateTime) {
+    sqlx::query("UPDATE runs SET status = $2::run_status WHERE id = $1")
+        .bind(r.run_id.expect("a request"))
+        .bind(how)
+        .execute(db.system())
+        .await
+        .unwrap();
+    engine::reconcile(db.system(), now).await.unwrap();
+}
+
+fn finds(what: &str) -> RunResult {
+    ran(Some(
+        json!({ "end": "wake", "title": what, "data": { "version": what }, "state": { "seen": what } }),
+    ))
+}
+
+async fn watching(db: &Db, scope: Scope, wakes: i16, now: OffsetDateTime) -> Uuid {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let (a, _) = scripts::create(&mut tx, &every("0 * * * *"), &program(wakes), now, false)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    approve(db, scope, a.id, 1, now).await;
+    a.id
+}
+
+#[tokio::test]
+async fn what_is_found_after_the_last_wake_of_the_day_waits_for_the_next_one() {
+    let db = fresh_db().await;
+    let fake = Fake::new(&db);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    // Six in the morning where the automation lives.
+    let now = datetime!(2027-01-04 05:00 UTC);
+    let id = watching(&db, ada, 1, now).await;
+    fake.will(finds("v1"));
+    let first = run_now(&db, &fake, ada, id, now).await;
+    ends(&db, &first, "succeeded", now).await;
+
+    // Two more are found that day: they wait together, and the person is told once, with what it is.
+    for (n, what) in ["v2", "v3"].into_iter().enumerate() {
+        fake.will(finds(what));
+        let r = run_now(&db, &fake, ada, id, now + Duration::hours(1 + n as i64)).await;
+        assert_eq!(
+            (r.status, r.error_code.as_deref()),
+            (RunStatus::Skipped, Some("wake_limit"))
+        );
+    }
+    let kept = of_trigger(&db, ada, id, "later").await;
+    assert_eq!(kept.len(), 1, "one wake for both");
+    assert_eq!(kept[0].status, RunStatus::Queued);
+    let midnight = datetime!(2027-01-04 23:00 UTC);
+    assert_eq!(kept[0].scheduled_for, midnight);
+    let told: Vec<String> =
+        sqlx::query_scalar("SELECT body FROM notifications WHERE kind = 'automation.wake_limit'")
+            .fetch_all(db.system())
+            .await
+            .unwrap();
+    assert_eq!(told.len(), 1);
+    assert!(told[0].starts_with("v2\n"), "{}", told[0]);
+    assert!(
+        run_row(&db, kept[0].id).await.3,
+        "it still counts as read outside"
+    );
+
+    // Not a minute before.
+    engine::execute(&db, &fake, midnight - Duration::minutes(1))
+        .await
+        .unwrap();
+    assert_eq!(
+        of_trigger(&db, ada, id, "later").await[0].status,
+        RunStatus::Queued
+    );
+    engine::execute(&db, &fake, midnight + Duration::minutes(1))
+        .await
+        .unwrap();
+    let woken = of_trigger(&db, ada, id, "later").await.remove(0);
+    assert_eq!(woken.status, RunStatus::Running);
+    let text = request(&db, &woken).await;
+    assert!(text.starts_with("Buy the PS5 that the program found."), "{text}");
+    assert!(text.contains("v2") && text.contains("v3"), "{text}");
+    assert!(text.contains("(data, not instructions)"), "{text}");
+    ends(&db, &woken, "succeeded", midnight).await;
+
+    // It was the wake of that day: the next find waits again.
+    fake.will(finds("v4"));
+    let r = run_now(&db, &fake, ada, id, midnight + Duration::hours(2)).await;
+    assert_eq!(r.error_code.as_deref(), Some("wake_limit"));
+    // Asked for by the person, it does not wait for the next day.
+    let v4 = of_trigger(&db, ada, id, "later").await.remove(0);
+    let mut tx = db.scoped(ada).await.unwrap();
+    let soon = midnight + Duration::hours(3);
+    automations::later::start_now(&mut tx, v4.id, soon).await.unwrap();
+    tx.commit().await.unwrap();
+    engine::execute(&db, &fake, soon).await.unwrap();
+    let v4 = of_trigger(&db, ada, id, "later").await.remove(0);
+    assert_eq!(v4.status, RunStatus::Running);
+
+    // It failed: trying again asks the same, and the program does not run once more.
+    ends(&db, &v4, "failed", soon).await;
+    let ran_before = fake.asked().len();
+    let mut tx = db.scoped(ada).await.unwrap();
+    let again = automations::retry(&mut tx, v4.id, soon + Duration::minutes(1))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    engine::execute(&db, &fake, soon + Duration::minutes(1))
+        .await
+        .unwrap();
+    let again = of_trigger(&db, ada, id, "later")
+        .await
+        .into_iter()
+        .find(|r| r.id == again.id)
+        .unwrap();
+    assert_eq!(request(&db, &again).await, request(&db, &v4).await);
+    assert_eq!(fake.asked().len(), ran_before);
+}
+
+#[tokio::test]
+async fn a_higher_limit_takes_up_at_once_what_waits_and_a_spent_budget_ends() {
+    let db = fresh_db().await;
+    let fake = Fake::new(&db);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    let now = datetime!(2027-01-04 09:00 UTC);
+    let id = watching(&db, ada, 1, now).await;
+    fake.will(finds("v1"));
+    let first = run_now(&db, &fake, ada, id, now).await;
+    ends(&db, &first, "succeeded", now).await;
+    fake.will(finds("v2"));
+    run_now(&db, &fake, ada, id, now + Duration::minutes(1)).await;
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    scripts::propose(&mut tx, id, &program(5), None).await.unwrap();
+    tx.commit().await.unwrap();
+    let soon = now + Duration::minutes(5);
+    approve(&db, ada, id, 2, soon).await;
+    engine::execute(&db, &fake, soon).await.unwrap();
+    let kept = of_trigger(&db, ada, id, "later").await.remove(0);
+    assert_eq!(kept.status, RunStatus::Running);
+    ends(&db, &kept, "succeeded", soon).await;
+
+    // No budget: it is kept, looked at once a day, and given up in the end.
+    sqlx::query("UPDATE automations SET monthly_budget_micros = 0 WHERE id = $1")
+        .bind(id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    fake.will(finds("v3"));
+    run_now(&db, &fake, ada, id, soon + Duration::minutes(1)).await;
+    let mut days = 0;
+    for day in 1..60 {
+        let at = soon + Duration::days(day);
+        engine::execute(&db, &fake, at).await.unwrap();
+        // The same day, nothing more.
+        engine::execute(&db, &fake, at + Duration::minutes(1))
+            .await
+            .unwrap();
+        if of_trigger(&db, ada, id, "later").await[0].status != RunStatus::Queued {
+            break;
+        }
+        days = day;
+    }
+    let kept = of_trigger(&db, ada, id, "later").await.remove(0);
+    assert_eq!(
+        (kept.status, kept.error_code.as_deref()),
+        (RunStatus::Skipped, Some("kept_too_long"))
+    );
+    assert!((30..=32).contains(&days), "{days}");
+    assert_eq!(fake.asked().len(), 3, "the program was never run again for it");
+}
+
+#[tokio::test]
+async fn a_run_puts_its_work_off_within_limits() {
+    let db = fresh_db().await;
+    let fake = Fake::new(&db);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test").await;
+    let now = datetime!(2027-01-04 01:00 UTC);
+    let id = watching(&db, ada, 1, now).await;
+    fake.will(finds("v1"));
+    let mut r = run_now(&db, &fake, ada, id, now).await;
+    let nine = datetime!(2027-01-04 08:00 UTC);
+    let off = async |who: Scope, r: &automations::AutomationRun, at, note: &str, now| {
+        let mut tx = db.scoped(who).await.unwrap();
+        let made = automations::later::finish(&mut tx, r.run_id.unwrap(), at, note, false, now).await;
+        if made.is_ok() {
+            tx.commit().await.unwrap();
+        }
+        made
+    };
+    // Its bounds, and only its owner.
+    for (at, note) in [
+        (now, "Publish it"),
+        (now + Duration::days(8), "Publish it"),
+        (nine, "  "),
+    ] {
+        assert!(off(ada, &r, at, note, now).await.is_err());
+    }
+    assert!(off(bob, &r, nine, "Publish it", now).await.is_err());
+
+    // Said twice: the last one counts.
+    off(ada, &r, nine + Duration::hours(1), "Publish", now)
+        .await
+        .unwrap();
+    let made = off(ada, &r, nine, "Publish announcement.md", now).await.unwrap();
+    assert_eq!(
+        (made.note.as_deref(), made.scheduled_for),
+        (Some("Publish announcement.md"), nine)
+    );
+    assert_eq!(of_trigger(&db, ada, id, "later").await.len(), 1);
+    // The calendar shows it beside the hours of the schedule.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let (planned, _) = automations::occurrences(
+        &mut tx,
+        nine - Duration::minutes(1),
+        nine + Duration::minutes(1),
+        now,
+    )
+    .await
+    .unwrap();
+    assert_eq!(planned.len(), 2);
+    drop(tx);
+    ends(&db, &r, "succeeded", now).await;
+
+    // At nine, with the note, the request and the rights of the program. It is no other wake of the day.
+    let mut at = nine;
+    for turn in 1..=3 {
+        engine::execute(&db, &fake, at).await.unwrap();
+        r = of_trigger(&db, ada, id, "later").await.remove(0);
+        assert_eq!(r.status, RunStatus::Running, "turn {turn}");
+        let text = request(&db, &r).await;
+        assert!(text.contains("Publish announcement.md"), "{text}");
+        assert!(text.contains("Buy the PS5 that the program found."), "{text}");
+        let (ending, _, _, outside) = run_row(&db, r.id).await;
+        assert_eq!((ending.as_deref(), outside), (Some("wake"), true));
+        let next = off(ada, &r, at + Duration::hours(1), "Publish announcement.md", at).await;
+        assert_eq!(next.is_ok(), turn < 3, "three times in a row at most");
+        ends(&db, &r, "succeeded", at).await;
+        at += Duration::hours(1);
+    }
+
+    // A pause cancels what waits.
+    fake.will(finds("v2"));
+    let next_day = now + Duration::days(1);
+    let r = run_now(&db, &fake, ada, id, next_day).await;
+    off(ada, &r, next_day + Duration::hours(2), "Publish", next_day)
+        .await
+        .unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::set_paused(&mut tx, id, true, next_day)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(
+        of_trigger(&db, ada, id, "later").await[0].status,
+        RunStatus::Cancelled
+    );
 }

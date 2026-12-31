@@ -33,6 +33,25 @@ async function still() {
   return new AxeBuilder({ page });
 }
 
+/**
+ * Presses the button of a window that may ask for the password. A sign-in stops being recent at any moment of the story, also
+ * between the window and its button: the field then comes after the first press, and the button is pressed again.
+ */
+async function confirmed(window: Locator, name: string, done: () => Promise<void>) {
+  const button = window.getByRole("button", { name, exact: true });
+  const typed = window.getByLabel("Your password");
+  await expect(button).toBeVisible();
+  if (await typed.isVisible()) await typed.fill(password);
+  await button.click();
+  await expect(async () => {
+    if ((await typed.isVisible()) && (await typed.inputValue()) === "") {
+      await typed.fill(password);
+      await button.click();
+    }
+    await done();
+  }).toPass({ timeout: 30_000 });
+}
+
 test.beforeAll(async ({ browser }) => {
   page = await (await browser.newContext({ permissions: ["notifications", "microphone"] })).newPage();
   page.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
@@ -1231,6 +1250,7 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
     // Everything, whatever the action: never for good.
     /^Until this request ends/,
     /^For an hour/,
+    /^In this whole conversation/,
   ]);
   await longer.getByRole("menuitem", { name: /^Always/ }).click();
   await expect(card).toHaveCount(0);
@@ -2781,6 +2801,32 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(editor.getByRole("button", { name: "Remove the reminder" })).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/tasks-editor.png", fullPage: true });
+
+  // It changes elsewhere while something is being written here: what is written stays, and both changes are kept.
+  await editor.getByLabel("Notes").fill("A window seat");
+  const found = await page.request.get("/api/v1/tasks", { params: { place: "all", q: "Book the train" } });
+  const train = ((await found.json()) as { id: string; title: string }[]).find(
+    (x) => x.title === "Book the train",
+  )!;
+  const elsewhere = await page.request.patch(`/api/v1/tasks/${train.id}`, {
+    headers: { "x-csrf-token": await csrfToken() },
+    data: { title: "Book the night train" },
+  });
+  expect(elsewhere.ok()).toBe(true);
+  const kept = dialog.getByRole("region", { name: "Book the night train" });
+  await expect(kept.getByText("This has just changed elsewhere")).toBeVisible();
+  await expect(kept.getByLabel("Notes")).toHaveValue("A window seat");
+  await page.screenshot({ path: "e2e/.results/tasks-changed-elsewhere.png" });
+  await kept.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(kept.getByText("This has just changed elsewhere")).toHaveCount(0);
+  await expect(kept.getByLabel("Title")).toHaveValue("Book the night train");
+  await expect(kept.getByLabel("Notes")).toHaveValue("A window seat");
+  // With nothing unsaved, what is new is simply there.
+  await page.request.patch(`/api/v1/tasks/${train.id}`, {
+    headers: { "x-csrf-token": await csrfToken() },
+    data: { title: "Book the train" },
+  });
+  await expect(editor.getByLabel("Title")).toHaveValue("Book the train");
   await editor.getByRole("button", { name: "Close" }).click();
 
   // Board: move a card to the next column.
@@ -3527,7 +3573,8 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   // Its details say its tags.
   await dialog.getByRole("button", { name: "Show", exact: true }).click();
   await page.getByRole("menuitemradio", { name: "Details" }).click();
-  await page.keyboard.press("Escape");
+  // A choice closes the menu: Escape would close the window.
+  await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(list).toContainText("finance");
 
   // As on a computer: two chosen, copied with the keyboard, pasted in a folder made there, and one renamed.
@@ -6398,10 +6445,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   // Installing asks for the password when the sign-in is not recent, then follows the job.
   await antivirus.getByRole("button", { name: "Install" }).click();
   const job = page.getByRole("dialog", { name: "Install: Antivirus (ClamAV)" });
-  const typed = job.getByLabel("Your password");
-  if (await typed.isVisible()) await typed.fill(password);
-  await job.getByRole("button", { name: "Start" }).click();
-  await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await confirmed(job, "Start", () => expect(job.getByText("Done.")).toBeVisible({ timeout: 2_000 }));
   await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(antivirus).toContainText("Running", { timeout: 10_000 });
 
@@ -6414,10 +6458,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await most.fill("100");
   await expect(change.getByRole("button", { name: "Save" })).toBeDisabled();
   await most.fill("3072");
-  const again = change.getByLabel("Your password");
-  if (await again.isVisible()) await again.fill(password);
-  await change.getByRole("button", { name: "Save" }).click();
-  await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await confirmed(change, "Save", () => expect(change.getByText("Done.")).toBeVisible({ timeout: 2_000 }));
   await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(worker).toContainText("3 GB", { timeout: 10_000 });
   await expect(worker).toContainText("Chosen here.");
@@ -9553,10 +9594,7 @@ test("sign-in security: the check against robots is turned on, passed by itself,
   await page.getByRole("option", { name: /^Bragnan’s own/ }).click();
   await form.getByRole("combobox", { name: "When" }).click();
   await page.getByRole("option", { name: /^At every sign-in/ }).click();
-  const typed = form.getByLabel("Your password");
-  if (await typed.isVisible()) await typed.fill(password);
-  await form.getByRole("button", { name: "Save" }).click();
-  await expect(form).toHaveCount(0);
+  await confirmed(form, "Save", () => expect(form).toHaveCount(0, { timeout: 2_000 }));
   await expect(check).toContainText("Bragnan’s own");
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
@@ -9578,15 +9616,40 @@ test("sign-in security: the check against robots is turned on, passed by itself,
   await expect(other.getByRole("heading", { name: /on your mind, Ada/ })).toBeVisible({ timeout: 20_000 });
   await context.close();
 
+  // The sign-in stops being recent while the page is open: the window has no field for the password yet. It comes with the
+  // refusal, and the change is made.
+  let recent = true;
+  await page.route("**/api/v1/admin/settings", async (route) => {
+    const answer = await route.fetch();
+    await route.fulfill({ response: answer, json: { ...(await answer.json()), needs_password: !recent } });
+  });
+  await page.route("**/api/v1/admin/settings/robot_check", async (route) => {
+    if (route.request().postDataJSON()?.password) return route.continue();
+    recent = false;
+    await route.fulfill({
+      status: 422,
+      contentType: "application/problem+json",
+      json: {
+        title: "One or more fields are invalid.",
+        status: 422,
+        code: "validation_failed",
+        fields: [{ field: "password", code: "required" }],
+      },
+    });
+  });
   await page.reload();
   await expect(dialog.getByText(/\d+ wrong passwords? in the last 24 hours/)).toBeVisible();
   await check.getByRole("button", { name: "Back to default: Check against robots" }).click();
-  // The window comes with its field: a look before that would find neither.
-  await expect(form.getByRole("button", { name: "Back to default" })).toBeVisible();
-  const again = form.getByLabel("Your password");
-  if (await again.isVisible()) await again.fill(password);
-  await form.getByRole("button", { name: "Back to default" }).click();
+  const back = form.getByRole("button", { name: "Back to default" });
+  await expect(back).toBeVisible();
+  await expect(form.getByLabel("Your password")).toHaveCount(0);
+  await back.click();
+  await form.getByLabel("Your password").fill(password);
+  await back.click();
+  await expect(form).toHaveCount(0);
   await expect(check).toContainText("None");
+  await page.unroute("**/api/v1/admin/settings/robot_check");
+  await page.unroute("**/api/v1/admin/settings");
   await page.goto("/");
 });
 

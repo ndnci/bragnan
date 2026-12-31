@@ -13,12 +13,17 @@ const MARKS = new RegExp(`<Icon(Alert\\w+|Exclamation\\w+)\\b[^>]*?\\btext-${COL
 /** The same with the texts of Mantine. */
 const TEXTS = /<(Text|Title)\b[^>]*?\bc="(red|orange|yellow)\b/g;
 
-/** Not a message: a mark or a chip that shows a state, with its words beside it or in its tooltip. */
+/**
+ * Not a message: a mark or a chip that shows a state, with its words beside it or in its tooltip. Or a line of the terminal itself, which
+ * answers there as `sudo` does (ADR-0284).
+ */
 const STATES: Record<string, string> = {
   "components/composer/ModelChip.tsx": "the chip of the model of the next message",
+  "components/pages/server.tsx": "the mark of the checks of the server, beside their number",
   "components/panels/PermissionsSettings.tsx": "the mark of a switch that lets everything through",
   "components/panels/agentImport/ImportCards.tsx": "the mark of a card whose list is cut",
   "components/panels/server/WorkInProgress.tsx": "the clock beside a job that is late",
+  "components/terminal/TerminalPrompt.tsx": "the line of the terminal that says the code is wrong",
 };
 
 function byHand(dir: string, root = dir): [string, number][] {

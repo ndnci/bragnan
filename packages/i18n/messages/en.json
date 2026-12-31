@@ -16,6 +16,11 @@
     "copied": "Copied",
     "save": "Save",
     "saved": "Saved",
+    "kept": {
+      "title": "This has just changed elsewhere",
+      "about": "Somebody else, your assistant or another device changed it. What you wrote here is not saved yet, and is still here: save it to keep it.",
+      "take": "Show the new version"
+    },
     "back": "Back",
     "continue": "Continue",
     "finish": "Finish",
@@ -258,7 +263,19 @@
       "quiet": "Nothing was understood yet. Speak a little closer to the microphone, or start again.",
       "again": "Start again",
       "againInfo": "Closes the microphone and opens it once more. What was already understood is kept.",
-      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
+      "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings.",
+      "device": "The dictation of this device does not answer. It is a fault of iPhones and iPads since iOS 27. Close Bragnan completely and open it again, or use the microphone of the keyboard. An administrator can also install the voice service in Administration, Server: Bragnan then listens by itself.",
+      "server": "Dictate with Bragnan",
+      "serverInfo": "This server listens instead of your browser, until you close the page. What you say does not leave it.",
+      "installInfo": "Opens Administration, Server. With the voice service, what everyone dictates is understood on this server, and the fault of the iPhone does not matter any more.",
+      "kept": "What you said is kept on this page: nothing to say again.",
+      "keptDevice": "What you said is kept on this device, even if you close Bragnan.",
+      "waits": "Something you dictated is not written down yet.",
+      "retryInfo": "Sends your recording again, from where it stopped.",
+      "leave": "Delete the recording",
+      "leaveInfo": "Deletes what you just said. It cannot be brought back.",
+      "leaveWords": "Keep these words only",
+      "leaveWordsInfo": "Puts the words above in your message, and deletes the rest of the recording."
     },
     "more": "Model, deep research, budget…",
     "model": "Choose a model",
@@ -446,7 +463,8 @@
       "home": "Home screen",
       "offered": "Features",
       "overview": "Overview",
-      "directory": "Company directory"
+      "directory": "Company directory",
+      "terminal": "Terminal"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -2288,6 +2306,11 @@
       "goal_private": "A private conversation has no goal: nothing of it is kept.",
       "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
       "cannot_move": "This email service has no safe way to move an email. Nothing was moved.",
+      "nothing": "Nothing here can be shown to visitors.",
+      "of_a_space": "This page is shared with a whole space: it stays on the list of everyone there.",
+      "with_password": "A page with a password cannot be listed by search engines.",
+      "domain_taken": "Another page is already at this domain.",
+      "for_pages": "This domain is kept for a page: stop that first.",
       "in_trash": "This is in the trash. Restore it first.",
       "not_in_trash": "Only what is in the trash can be deleted for good. Move it to the trash first."
     },
@@ -2989,7 +3012,25 @@
     "pros": "For",
     "cons": "Against",
     "openTitle": "Open {title}",
-    "openMap": "Open in OpenStreetMap",
+    "places": {
+      "streets": "See the streets",
+      "streetsAbout": "Shows a map with streets that you can move and zoom. This device remembers it for the next maps.",
+      "before": "The streets come from OpenFreeMap, a free service: it sees the address of your connection and the area shown, never your request.",
+      "failed": "The streets did not come: OpenFreeMap does not answer, or your browser cannot draw them. The drawing is shown instead.",
+      "drawing": "Back to the drawing",
+      "drawingAbout": "Shows the map drawn by Bragnan again, for which nobody outside is asked. This device remembers it.",
+      "way": "{by, select, walk {On foot} bike {By bike} car {By car} other {By public transport}}: {stops, plural, one {# stop} other {# stops}}, {km} km in a straight line",
+      "wayIn": "Way in {app}",
+      "wayInAbout": "Opens {app} in another tab, with these places in this order. {app} then knows them.",
+      "openIn": "Open in…",
+      "page": "Its page",
+      "closer": "Zoom in",
+      "farther": "Zoom out",
+      "whole": "Full screen",
+      "notWhole": "Leave full screen",
+      "wheel": "Use {key} + scroll to zoom the map",
+      "fingers": "Use two fingers to move the map"
+    },
     "otherDates": "On other dates:",
     "added": "Added",
     "removed": "Removed",
@@ -3821,6 +3862,7 @@
     "thinking": "Thinking",
     "research": "Deep research",
     "check": "Check before answering",
+    "accept": "Accept everything",
     "limits": "Budget and time",
     "noLimits": "None of their own: those of the instance apply.",
     "change": "Change",
@@ -3831,6 +3873,7 @@
     "keep": "Keep for the next ones",
     "keepHint": "Every new request starts with these options, until you change them.",
     "keepResearchHint": "Every new request becomes a deep research, much slower and more expensive, until you change it.",
+    "keepAcceptHint": "Every new conversation starts with everything accepted: Bragnan acts without asking you first, until you change it.",
     "keepNone": "Start with no option",
     "keepNoneHint": "The next requests are given nothing by default any more.",
     "kept": "Kept for the next requests"
@@ -4915,6 +4958,9 @@
       },
       "call": {
         "over": "Call over"
+      },
+      "page": {
+        "shared": "A page shared with you"
       }
     },
     "allRead": "You have read everything.",
@@ -5334,6 +5380,10 @@
       "cost": "Cost",
       "retry": "Retry",
       "cancel": "Cancel",
+      "startNow": "Start now",
+      "putOff": "Waits for its time",
+      "putOffInfo": "Bragnan takes this work up again at this time, with the same permissions. You can start it now or cancel it.",
+      "putOffFound": "What it found is kept until then.",
       "causes": {
         "schedule": "Schedule",
         "catch_up": "Catch-up",
@@ -5341,7 +5391,8 @@
         "event": "Event",
         "webhook": "Webhook",
         "manual": "You",
-        "retry": "Retry"
+        "retry": "Retry",
+        "later": "Earlier run"
       },
       "statuses": {
         "queued": "Queued",
@@ -5368,6 +5419,8 @@
         "result_invalid": "its result could not be read",
         "state_too_large": "it kept too much data ({$scriptStateKb} KB at most)",
         "wake_limit": "daily limit of wakes reached",
+        "agent_busy": "Bragnan was already busy",
+        "kept_too_long": "it waited too long",
         "wake_not_allowed": "this program may not wake Bragnan",
         "internet_off": "the sandbox has no internet access",
         "no_sandbox": "no code sandbox on this instance",
@@ -10428,6 +10481,7 @@
     "conversation": "Keep the conversation going",
     "conversationHint": "After an answer is read, the microphone opens again and what you say is sent. Say nothing to stop.",
     "privacy": "Recordings are not kept: they are turned into text and dropped. You can take back microphone access at any time in your browser’s site settings.",
+    "privacyWaits": "One that could not be turned into text waits on this device, for a week at most, until you try again or delete it.",
     "try": "Save and try",
     "sample": "Hello! This is how I will sound when I read my answers to you.",
     "local": {
@@ -10477,7 +10531,8 @@
     },
     "conversationNeeds": "Turn on Read answers aloud first.",
     "manageModels": "Voice models of this server",
-    "voicesNone": "This provider gives no list of its voices: type the name of the one you want."
+    "voicesNone": "This provider gives no list of its voices: type the name of the one you want.",
+    "systemFalters": "On this device, this server listens instead of the browser: since iOS 27, the dictation of iPhones and iPads stops answering after the first time."
   },
   "wake": {
     "title": "Wake Bragnan by voice",
@@ -11411,6 +11466,7 @@
       "title": "Optional parts",
       "onPlatform": "{platform} runs these services. Turning one on or off deploys Bragnan again there.",
       "machine": "This server has {memory} of memory, {free} free now, and {disk} free on its disk.",
+      "engine": "Bragnan runs {engine, select, none {without containers, as services of this machine} podman {in containers, with Podman} other {in containers, with Docker}}.",
       "needs": "Uses up to {need} of memory.",
       "memory": "It uses up to {need} of memory; {free} are free now.",
       "short": "That is more than is free: the server may become slow, or stop other services.",
@@ -12455,6 +12511,7 @@
       "agent_import_run": "Imported from another assistant",
       "agent_import_archive_deleted": "Deleted the archive of an import",
       "agent_import_undo": "Took away what an import had brought",
+      "agent_accept_all": "Changed whether everything is accepted in a conversation",
       "backups_make": "Asked for a backup of their own data",
       "backups_delete": "Deleted a backup of their own data",
       "backups_restore": "Went back to a backup of their own data",
@@ -12575,6 +12632,9 @@
       "admin_domains_verify": "Verified a domain",
       "admin_domains_mail": "Chose a domain for email",
       "admin_domains_main": "Changed the main domain",
+      "admin_domains_pages": "Changed whether a domain is kept for pages",
+      "admin_terminal_open": "Opened a terminal of the server",
+      "admin_terminal_close": "Closed a terminal of the server",
       "admin_domains_settled": "Marked the change of main domain as finished",
       "admin_domains_platform": "Served a domain on the hosting platform",
       "admin_domains_remove": "Removed a domain",
@@ -12702,7 +12762,8 @@
       "drive_added": "Connected an online drive",
       "drive_removed": "Disconnected an online drive",
       "drive_shared": "Changed who may use an online drive",
-      "import_server_command": "Ran a command on the old server, for an import"
+      "import_server_command": "Ran a command on the old server, for an import",
+      "admin_terminal_file": "Sent a file to the server from its terminal"
     },
     "areas": {
       "admin": "administration",
@@ -13120,6 +13181,14 @@
         "confirm": "Everything is changed",
         "done": "Noted. The old domain still works."
       }
+    },
+    "forPages": {
+      "badge": "For a page",
+      "free": "Kept for a page: somebody of this Bragnan can put one there. Until then, it sends visitors to the main domain.",
+      "there": "Somebody of this Bragnan put a page there: visitors of this domain see it.",
+      "keep": "Keep for a page",
+      "stop": "Stop keeping for a page",
+      "off": "Pages on the web are turned off in Administration, Features."
     }
   },
   "github": {
@@ -13412,6 +13481,7 @@
       "web_search": "Search the web",
       "web_read": "Read a web page",
       "paper_search": "Search scientific papers",
+      "find_places": "Look for places",
       "cancel_reminder": "Cancel a reminder",
       "card_issue": "Make a virtual card",
       "change_setting": "Change a setting",
@@ -13419,6 +13489,7 @@
       "create_automation": "Create an automation",
       "read_automation": "Read an automation",
       "change_automation": "Change an automation",
+      "finish_later": "Finish later",
       "set_morning_brief": "Set the morning brief",
       "create_automation_script": "Write an automation program",
       "create_credential": "Save a new login",
@@ -13598,6 +13669,7 @@
       "web_search": "Searches the web with the service your administrator chose.",
       "web_read": "Reads the text of a web page or of a document on the web.",
       "paper_search": "Searches scientific papers and preprints in five open sources.",
+      "find_places": "Finds addresses, shops and sights in OpenStreetMap, with where they are.",
       "cancel_reminder": "Cancels one of your reminders.",
       "card_issue": "Makes a card for one purchase, limited to its amount.",
       "change_setting": "Changes a preference such as the theme, language or quiet hours; never security or permissions.",
@@ -13605,6 +13677,7 @@
       "create_automation": "Sets up work done on a schedule or on an event, after you approve it.",
       "read_automation": "Reads one of your automations with its last runs, to find why it fails or how to make it better.",
       "change_automation": "Changes one of your automations, after you approve it.",
+      "finish_later": "Puts the rest of an automation’s work off to a better time.",
       "set_morning_brief": "Sets up, changes or pauses your morning brief, after you approve it.",
       "create_automation_script": "Writes a small program for an automation; you approve it before it runs.",
       "create_credential": "Makes a strong password for a new account and keeps it in your vault.",
@@ -13784,6 +13857,7 @@
       "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity or Serper), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
       "web_read": "Reads a public https page, or a PDF, Word, Excel or PowerPoint file on the web, from this server and without a browser: no sign-in, no clicks, no private address. Once a request has read something from outside, it opens without asking only the addresses its own results showed; any other one asks you first, since the address itself could send your data out. Needs the web browser in your role.",
       "paper_search": "Sends the words of the search to arXiv, Europe PMC (with PubMed), Crossref, OpenAlex and Semantic Scholar, and gives back titles, authors, journals, DOIs, abstracts and free PDFs when there are some. The searches are paced for the whole instance, as these services ask. Nothing of yours is sent besides the words.",
+      "find_places": "Sends the name, the kind and the town looked for to Photon, a free search in OpenStreetMap, or to the server your administrator named, and gives back names, addresses and positions. Nothing says who asks. It knows no rating nor opening hours, and searches are limited for the whole instance.",
       "cancel_reminder": "Cancels one of your coming reminders: it will not arrive, and one that repeats stops for good.",
       "card_issue": "Makes a virtual card at the card issuer you connected, for a single purchase on a single site, limited to its amount. The model never sees the number, and the card closes by itself after the purchase. You approve it unless one of your purchase rules covers the site and the amount.",
       "change_setting": "Changes one of your preferences when you ask: theme, language, time zone, name, voice, notifications, quiet hours, pictures of the browser. What protects your account, your password and these permissions can never be changed this way.",
@@ -13791,6 +13865,7 @@
       "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, when you write certain words to Bragnan, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, what they answered or printed, and the change that waits for your answer. It changes nothing.",
       "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
+      "finish_later": "An automation that has to wait for a better time, such as the morning, takes its work up again then, within {$putOffDays} days. It keeps the same permissions and the same budget, and never creates another automation. The same work can be put off {$putOffTimes} times in a row. What waits is in the history of the automation, where you can start it now or cancel it.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
@@ -13931,7 +14006,7 @@
       "copy_data": "Copies a whole list of a service you connected in APIs, such as a Notion database or an Airtable table, into one of your tables. It reads the first page before it starts, then this server goes on in the background, slowly enough for the service. After an error it goes on from the last row, and no row is added twice. It is one copy: later changes in the service do not come. Nothing is written or deleted in the service, and your key goes nowhere else. In a shared space, the others see the rows.",
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
-      "change_page": "Makes a page, gives it another name, symbol or colour, and adds, changes or removes its widgets, when you ask for it. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
       "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
       "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
       "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
@@ -14796,6 +14871,12 @@
         "semantic_scholar_key": "Semantic Scholar API key",
         "semantic_scholar_keyHint": "Free, asked for on the Semantic Scholar website; it is only for this instance."
       },
+      "places": {
+        "name": "Search of places",
+        "about": "Where the assistant looks for addresses, shops and sights. It works as it is, with the public server of Photon, which accepts occasional searches: this Bragnan stops at {$placesPerDay} a day.",
+        "url": "Address of your own Photon",
+        "urlHint": "Empty: the public server. Yours has no limit, and may be on your network, like http://photon:2322."
+      },
       "together": {
         "name": "Together AI, to train small models",
         "about": "Trains small models on examples people wrote or read. The examples are sent to this company in the United States, and each training is billed to your account there.",
@@ -15139,6 +15220,12 @@
         "value_on": "On: the weather can be put on a page",
         "value_off": "Off: nothing is asked of Open-Meteo"
       },
+      "feature_maps": {
+        "name": "Maps and places",
+        "about": "The assistant looks for real places (an address, the restaurants of a district) in OpenStreetMap, through Photon, a free service that this server asks: only the words looked for are sent, never who asks. An answer shows them on a map; its streets come from OpenFreeMap, which the browser asks itself, once the person has pressed “See the streets”.",
+        "value_on": "On: places are found and shown on a map with streets",
+        "value_off": "Off: nothing is asked of these services, and a map is a drawing"
+      },
       "feature_tasks_alone": {
         "name": "Tasks done alone",
         "about": "The assistant begins by itself the tasks people leave to it, one at a time for each person, and tells them when they can read the result.",
@@ -15356,6 +15443,34 @@
         "about": "People can ask Bragnan to go over its answer point by point against what they asked, and to correct it before they see it. It proposes this itself when a request has many conditions. Each check uses the model again, {$answerCorrections} corrections at most.",
         "value_on": "On: people choose it for a request",
         "value_off": "Off: it cannot be chosen"
+      },
+      "feature_public_pages": {
+        "name": "Putting a page on the web",
+        "about": "A page somebody arranged gets an address that anyone can open without an account, behind a password if its owner wants one, and until the day they choose. Visitors see the words, tables, pictures, clocks and links on it, never what the person has, such as emails or tasks. It needs a role that may share by link. Showing a page to people of this Bragnan does not need it.",
+        "value_on": "On: people whose role allows it can put their pages on the web",
+        "value_off": "Off: no page is put on the web, and the addresses given already open nothing"
+      },
+      "feature_server_terminal": {
+        "name": "Terminal of the server",
+        "about": "Administrators open a terminal of this server in Administration, on a computer or a phone, to repair something without leaving Bragnan. Somebody allows it once on the server itself, then every terminal asks for a code from their authenticator app. Bragnan’s assistant never has access to it.",
+        "value_on": "On: administrators of the server may open one",
+        "value_off": "Off: nobody can open one"
+      },
+      "feature_accept_all": {
+        "name": "Accept everything",
+        "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
+        "value_on": "On: each person can turn it on in a conversation",
+        "value_off": "Off: the assistant asks in every conversation, as chosen in Autonomy"
+      },
+      "server_terminal_code": {
+        "name": "How long a code is good",
+        "about": "After the code of your authenticator app, the terminals you open from the same browser or the same phone do not ask for another one during this time. A code is asked again sooner when a terminal closed because nobody typed in it, and after you sign out.",
+        "minutes": "Ask for another code",
+        "minutes_0": "For each terminal",
+        "minutes_15": "After 15 minutes",
+        "minutes_60": "After 1 hour",
+        "minutes_240": "After 4 hours",
+        "minutes_480": "After 8 hours"
       }
     },
     "amounts": {
@@ -15384,6 +15499,9 @@
     "home": {
       "title": "Home screen",
       "intro": "What everyone here starts with. Each person can choose otherwise in My Bragnan, Profile."
+    },
+    "terminal": {
+      "title": "Code of the terminal"
     }
   },
   "licenses": {
@@ -15799,7 +15917,8 @@
       "not_offered": "The code sandbox of this server does not offer it yet.",
       "server": "Whoever runs this server decides it.",
       "role": "Your role does not let you change it.",
-      "in_use": "Something uses it now, and would stop working. Remove it on its own screen first, then turn this off."
+      "in_use": "Something uses it now, and would stop working. Remove it on its own screen first, then turn this off.",
+      "no_manager": "It needs the manager, which this server does not have yet: Administration, Server says how to add it."
     },
     "voice": {
       "name": "Speech on this server",
@@ -17017,6 +17136,31 @@
       "title": "Remove “{name}” from this page?",
       "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
       "do": "Remove"
+    },
+    "pageShare": {
+      "title": "Stop sharing this page with {name}?",
+      "what": "It leaves their list at once. You can share it with them again later.",
+      "do": "Stop sharing"
+    },
+    "pageLeave": {
+      "title": "Take “{name}” off your list?",
+      "what": "You no longer see this page. {owner} can share it with you again.",
+      "do": "Take off"
+    },
+    "publicPage": {
+      "title": "Take “{name}” off the web?",
+      "what": "Its address stops working for everyone. If you put the page on the web again, it gets another address.",
+      "do": "Take off the web"
+    },
+    "domainPages": {
+      "title": "Take the page off {name}?",
+      "what": "The page stays on the web at its other address, and this domain sends its visitors to the main domain again. Links people were given to this domain no longer open the page.",
+      "do": "Take it off this domain"
+    },
+    "serverTerminal": {
+      "title": "Close the terminal?",
+      "what": "A command that still runs in it is stopped, and what is on screen is not kept.",
+      "do": "Close"
     }
   },
   "brief": {
@@ -17200,6 +17344,9 @@
     "sentOff": "Asked to turn off: {name}. You are told of the answer."
   },
   "tips": {
+    "kept": {
+      "take": "Shows what was saved elsewhere. What you have not saved here is lost."
+    },
     "habit": {
       "allow": "From now on, Bragnan does this without asking you. You can go back on it in Permissions.",
       "ask": "Nothing changes: Bragnan asks you each time, as today.",
@@ -17313,7 +17460,9 @@
       "platform": "Asks the platform that runs Bragnan to answer at this address too, with its certificate.",
       "mail": "Email addresses can then end with this domain. The next screen shows what to add for it.",
       "main": "This domain becomes the address of this Bragnan, the one in its links and emails. What it changes is shown first.",
-      "settled": "Puts this list away once the services and people have the new address. It comes back by itself if something still uses the old one."
+      "settled": "Puts this list away once the services and people have the new address. It comes back by itself if something still uses the old one.",
+      "pages": "Anybody here who may put a page on the web can then choose this domain for one. It opens the page instead of sending visitors to the main domain.",
+      "pagesStop": "This domain sends its visitors to the main domain again."
     },
     "storage": {
       "test": "Writes, reads and deletes a small file there, to see that everything works.",
@@ -17420,20 +17569,33 @@
     "tryBrowser": "Opens a blank page in this browser, to see that it starts and what the sites see of it.",
     "openStopped": "Read all it found before it stopped, and write there to ask for the rest.",
     "goPast": "From its next run, it goes on by itself at a limit instead of stopping there. It can cost more. The budgets still stop it.",
+    "startPutOff": "Starts this work within a minute, without waiting for its time.",
     "putInBrief": "From the next brief, it tells what they find. On the days the brief does not come, they come alone.",
     "keepApart": "Nothing changes, and Bragnan does not propose it again for these.",
     "pages": {
       "turn": "Turns Bragnan over: on the other side, the pages you arrange yourself. Alt+P does the same.",
       "back": "Shows Bragnan again, where you left it. Alt+P does the same.",
       "arrange": "Moves, resizes, changes and removes what is on this page. Each change is saved at once.",
-      "new": "A page starts empty, or with widgets already on it. Only you see it.",
+      "new": "A page starts empty, or with widgets already on it. Only you see it, until you share it.",
       "add": "Puts your calendar, a table, a note, an app and more on this page. What it shows stays in its own place.",
       "upload": "The picture goes to your files, then on this page.",
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
-      "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it."
+      "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it.",
+      "share": "Shows this page to people you choose, or to anyone on the web. Nothing changes until you confirm.",
+      "invite": "Opens People, where you create a shared space and invite somebody to it.",
+      "put": "Anyone who has the address sees the widgets listed here. You can take the page off at any time.",
+      "update": "Visitors see the page as it is now, at the same address.",
+      "keep": "Keeps these choices. The address stays the same."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
+    "serverTerminal": {
+      "again": "Asks the server again whether the command was run there.",
+      "open": "Starts a session on the server, with everything the owner of the Bragnan folder may do there. Every administrator of the server is told.",
+      "close": "Ends the session. A command that still runs in it is stopped.",
+      "ctrl": "Held for the next key only: this one, then C, stops the command that runs.",
+      "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
+    },
     "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too."
   },
   "asGoal": {
@@ -17473,6 +17635,19 @@
     "quote": "In the answer: “{quote}”",
     "unavailable": "This answer could not be checked before it was given.",
     "about": "This is what Bragnan understood of your request. It writes a draft, compares it with each point, and corrects what does not fit. You then see one answer, already checked. You chose this with “Check before answering”."
+  },
+  "acceptAll": {
+    "title": "Accept everything",
+    "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
+    "chip": "Everything accepted",
+    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault or changes the settings of the instance, and when a page tries to steer it.",
+    "remove": "Ask me again",
+    "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
+    "shared": "Others write in this conversation: what is done there is accepted one by one.",
+    "still": "Everything is accepted in this conversation, but this is one of the few things Bragnan always asks you.",
+    "conversation": "In this whole conversation",
+    "usual": "Every new conversation starts with it, in chat apps and by email too. The message box shows it, and you can take it away for one conversation.",
+    "usualCare": "Bragnan will send, change and delete things without asking you first. It can be wrong, and what it reads can mislead it."
   },
   "dislike": {
     "label": "I do not like this answer",
@@ -17587,7 +17762,7 @@
       "last": "Last cards"
     },
     "form": {
-      "edit": "Name and colour",
+      "edit": "Name and looks",
       "name": "Name",
       "icon": "Symbol",
       "iconUsual": "The usual one",
@@ -17722,6 +17897,14 @@
       "unknown": {
         "name": "Something newer",
         "about": "This Bragnan shows it once your app is up to date."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, memory and disk of the server, and what needs care. For those who run this Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Type commands on the server. For those who run this Bragnan, with a code each time."
       }
     },
     "tile": {
@@ -17781,6 +17964,7 @@
       "imageChoose": "Choose a picture",
       "imageNone": "No picture matches.",
       "imageUpload": "Upload a picture",
+      "someRows": "{shown} of {total} rows.",
       "folder": "Folder",
       "folderAbout": "The one it opens on.",
       "folderChoose": "Choose a folder",
@@ -17921,6 +18105,125 @@
       "undo": "Open the home screen first",
       "undoAbout": "This page stays here with the others."
     },
+    "emptySeen": "Nothing here yet.",
+    "share": {
+      "open": "Share",
+      "menu": "Share…",
+      "title": "Share “{name}”",
+      "where": "Who with",
+      "people": "With people",
+      "web": "On the web",
+      "webAbout": "Anyone who has its address opens this page, without an account.",
+      "shared": "Shared",
+      "sharedAbout": "People or spaces you chose see this page too.",
+      "intro": "They find this page beside their own. A widget such as “Tasks” or “Email” shows each person what is theirs, never what is yours. A table, an app or a picture shows to those who may open it.",
+      "with": "Person or space",
+      "withWho": "Choose who",
+      "spaces": "Shared spaces",
+      "persons": "People",
+      "whole": "Everyone in this space",
+      "right": "What they can do",
+      "rightOf": "What {name} can do",
+      "rights": {
+        "see": {
+          "name": "See",
+          "about": "They look at the page and use its widgets."
+        },
+        "change": {
+          "name": "Change",
+          "about": "They also add, move and remove widgets."
+        }
+      },
+      "needsWho": "Choose who first.",
+      "alone": "Nobody to share it with yet",
+      "aloneBody": "A page is shared with the people of your shared spaces. Create a space and invite somebody to it first.",
+      "invite": "Invite somebody",
+      "stop": "Stop sharing with {name}",
+      "by": "By {name}",
+      "seeing": "Shared by {name}. You can see it, not change it.",
+      "changing": "Shared by {name}. You can change it.",
+      "leave": "Take off my list"
+    },
+    "public": {
+      "intro": "The page gets an address. Anyone who has it opens the page, without an account. You can take it off at any time, here or in My Bragnan, Devices.",
+      "off": "An administrator has turned off pages on the web. You can only take this one off.",
+      "seen": "Visitors see",
+      "kept": "Stays out",
+      "keptAbout": "These show what is yours, or act in your name: they never leave your account.",
+      "nothing": "No widget of this page can be shown to visitors. Add a note, a table, a picture or shortcuts first.",
+      "follows": "Follow my changes",
+      "followsHint": "Visitors see each change of the page soon after you make it. Off, they see the page as it is now, until you show them the new one.",
+      "listed": "Let search engines list it",
+      "listedHint": "It can then appear in the results of Google and others.",
+      "listedLocked": "A page with a password cannot be listed.",
+      "ends": "Last day on the web",
+      "endsHint": "The address opens nothing after it. Without a day, the page stays until you take it off.",
+      "until": "until {day}",
+      "outdatedBody": "You changed the page since. Visitors still see the one of {day}.",
+      "update": "Show the new version",
+      "noWeather": "The weather cannot be read right now.",
+      "mine": "My pages on the web",
+      "noEnd": "Without a last day",
+      "domain": "Address",
+      "domainHint": "With a domain of its own, the page opens there without anything after it. A change of domain can take a minute.",
+      "ordinary": "On the domain of Bragnan",
+      "ordinaryHint": "An address that ends with the name of the page.",
+      "domainTaken": "Another page is there.",
+      "domainLost": "This domain no longer leads to Bragnan. Until it does, give people this address.",
+      "domainNone": "To give a page a domain of its own, an administrator keeps one for pages in Administration, Domains.",
+      "domainOpen": "Open Domains",
+      "behind": "The picture behind the page"
+    },
+    "behind": {
+      "title": "Picture behind the page",
+      "about": "One of your files, or a new one. Whoever sees the page sees the picture, but does not get the file.",
+      "ready": "Ready to use",
+      "readyAbout": "Free photos that come with Bragnan.",
+      "photos": {
+        "lisbon": "Lisbon",
+        "sea": "Sea",
+        "mountains": "Mountains",
+        "forest": "Forest",
+        "ferns": "Ferns",
+        "tulips": "Tulips",
+        "desert": "Desert",
+        "balloon": "Hot-air balloon",
+        "stars": "Stars",
+        "aurora": "Northern lights",
+        "city": "City at night",
+        "lights": "Lights",
+        "facade": "Colourful wall",
+        "wood": "Wood",
+        "coffee": "Coffee"
+      },
+      "own": "One of yours",
+      "fit": "How it is placed",
+      "fits": {
+        "fill": "Fills",
+        "whole": "Whole",
+        "repeat": "Repeated"
+      },
+      "veil": "How much it fades",
+      "veilAbout": "The more it fades, the calmer the page.",
+      "veils": {
+        "light": "A little",
+        "medium": "Medium",
+        "strong": "A lot"
+      },
+      "blurred": "Blurred",
+      "off": "Take the picture off",
+      "gone": "The picture of this page is no longer shown, because its file was deleted. If the file is still in the trash, put it back, or choose another picture.",
+      "another": "Choose another picture"
+    },
+    "server": {
+      "notYours": "Only those who run this Bragnan see it.",
+      "good": "Everything checked is working.",
+      "care": "{count, plural, one {# thing to look at} other {# things to look at}}"
+    },
+    "terminal": {
+      "off": "The terminal is turned off in Administration, Features.",
+      "notYours": "Only those who run this Bragnan can open a terminal."
+    },
     "file": {
       "gone": "It is no longer there."
     }
@@ -17942,5 +18245,74 @@
     "openMembers": "Open Members",
     "troubleKey": "{service} does not know the secret key any more. Bragnan’s own check replaces it meanwhile: give a new key above.",
     "troubleSilent": "{service} does not answer. Bragnan’s own check replaces it until it is back."
+  },
+  "serverTerminal": {
+    "title": "Terminal of the server",
+    "intro": "Commands typed here run on the server itself, outside Bragnan. The assistant cannot open this terminal, type in it or read it.",
+    "off": "The terminal is turned off. An administrator turns it on in Features.",
+    "no_manager": "The terminal is opened by the manager, which this server does not have. To add it, run this command on the server:",
+    "silent": "The manager does not answer, or comes from an older version of Bragnan. This command, on the server, says what runs:",
+    "rootless": "The container engine of this server runs without administrator rights, so it has no access to the server itself. A terminal cannot be opened from here.",
+    "allow": {
+      "title": "Allow it once, on the server",
+      "why": "A terminal can do anything on the server. So Bragnan cannot allow it by itself, even if somebody took over an administrator’s account: it takes one command, typed on the server by somebody who already has access to it.",
+      "run": "Connect to the server the way you usually do, and run this command:",
+      "scan": "It shows a QR code. Scan it with an authenticator app (Google Authenticator, Aegis, 1Password…). The app then gives a new code every 30 seconds.",
+      "again": "I ran it",
+      "notYet": "The server has not allowed it yet."
+    },
+    "code": "Code from your authenticator app",
+    "codeAbout": "The line of this server in the app, not the one you sign in to Bragnan with.",
+    "wrong": "This code is not the right one, or was already used. Wait for the next one.",
+    "wait": "Too many wrong codes. You can try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "waitLater": "Too many wrong codes. Try again later.",
+    "tooMany": "{$terminalsAtOnce} terminals are already open on this server. Close one first.",
+    "open": "Open a terminal",
+    "rules": "It closes by itself after {$terminalIdleMinutes} minutes without typing, {$terminalUnseenSeconds} seconds after you leave this screen, and after {$terminalLongestHours} hours at most. Every administrator of the server is told that it was opened. The audit log keeps when and by whom, and the files that were sent, never what was typed.",
+    "screen": "Terminal of the server",
+    "close": "Close",
+    "larger": "Larger",
+    "smaller": "Smaller",
+    "notSent": "What you just typed did not reach the server. Look at the screen before you type it again.",
+    "keys": {
+      "label": "Keys a phone does not have",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right"
+    },
+    "ended": {
+      "left": "The session on the server is over.",
+      "closed": "The terminal was closed.",
+      "idle": "The terminal closed by itself: nothing was typed for {$terminalIdleMinutes} minutes.",
+      "unseen": "The terminal closed by itself: nobody was looking at it any more.",
+      "too_long": "The terminal closed by itself: it was open for {$terminalLongestHours} hours.",
+      "stopped": "The manager of this server stopped or was updated, and closed the terminal."
+    },
+    "opening": "Opening the terminal…",
+    "enter": "Press Enter to open a terminal",
+    "trusted": "No code is needed: the last one is still good for {time}.",
+    "goodFor": "It is then good for {time}.",
+    "files": {
+      "label": "Files sent to the server",
+      "send": "Send a file",
+      "drop": "Drop it to put it on the server, in the folder the terminal is in",
+      "sending": "Sending {name}",
+      "stop": "Stop sending {name}",
+      "putAway": "Hide {name}",
+      "here": "On the server: {path}",
+      "home": "You cannot write in the folder of the terminal, so it is in your home folder: {path}",
+      "apart": "In a temporary folder of the server: {path}",
+      "failed": "{name} was not sent. {why}",
+      "tooLarge": "It is larger than this Bragnan accepts. An administrator sets the limit in Administration, Limits and retention.",
+      "no_room": "The server does not have enough free space for it.",
+      "no_folder": "You cannot write in the folder of the terminal, nor in your home folder.",
+      "cut": "It did not arrive whole, so nothing of it was kept. Try again.",
+      "where": "Photos and files go to the folder the terminal is in, and their path is written on the command line. No other file is replaced."
+    },
+    "press": "Press here to open a terminal"
   }
 }

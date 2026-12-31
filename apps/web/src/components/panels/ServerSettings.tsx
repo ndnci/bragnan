@@ -5,6 +5,7 @@ import { Alert } from "@/components/Alert";
 import { IconDatabaseExport, IconDownload, IconPower, IconRefresh, IconTrash } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { installerOf } from "@bragnan/client/serverTerminal";
 import { Notice } from "@/components/Notice";
 import { DisabledReason, InfoBadge, SubmitButton, Explained } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
@@ -16,7 +17,6 @@ import {
   useSetPlatformServices,
   type ServerAction,
   type ServerInfo,
-  type ServerStatus,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useSure } from "@/lib/useSure";
@@ -28,15 +28,6 @@ import { RunningJob, useServerBusy } from "./server/RunningJob";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { ServicesMemory } from "./server/ServicesMemory";
 import { Card, PanelSkeleton, useNotify } from "./ui";
-
-/** The installer of this server as a command: from any folder, by who owns the install. */
-function installer(status: ServerStatus) {
-  const { folder, folder_of_root } = status;
-  if (!folder) return "./install.sh"; // An older manager does not say where it is.
-  const path = `${folder}/install.sh`;
-  const quoted = /^[\w./-]+$/.test(path) ? path : `'${path.replaceAll("'", "'\\''")}'`;
-  return folder_of_root ? `sudo ${quoted}` : quoted;
-}
 
 /** Administration → Server (ADR-0063): the optional parts, the backups and the antivirus. */
 export function ServerSettings() {
@@ -164,11 +155,16 @@ function Parts({
     <Card
       id="server-parts"
       title={t("parts.title")}
-      intro={t("parts.machine", {
-        memory: gib(st.memory_bytes),
-        free: gib(st.memory_available_bytes),
-        disk: gib(st.disk_free_bytes),
-      })}
+      intro={[
+        t("parts.machine", {
+          memory: gib(st.memory_bytes),
+          free: gib(st.memory_available_bytes),
+          disk: gib(st.disk_free_bytes),
+        }),
+        st.engine && t("parts.engine", { engine: st.engine }),
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {st.components.map((c) => {
@@ -208,7 +204,7 @@ function Parts({
                   {noGvisor && (
                     <div className="mt-1 flex flex-col gap-1.5 text-xs">
                       <span>{t("parts.sandbox.noGvisor")}</span>
-                      <Command>{`${installer(st)} component add sandbox --install-deps`}</Command>
+                      <Command>{`${installerOf(st)} component add sandbox --install-deps`}</Command>
                     </div>
                   )}
                 </div>
@@ -335,7 +331,7 @@ function Backups({
       {st && (
         <InstanceBackups
           backups={st.backups ?? []}
-          installer={installer(st)}
+          installer={installerOf(st)}
           folder={st.folder ?? ""}
           busy={busy}
           onAction={onAction}

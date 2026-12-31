@@ -34,6 +34,7 @@ pub mod documents;
 pub mod drives;
 pub mod features;
 pub mod files;
+pub mod finish_later;
 pub mod github;
 pub mod goals;
 pub mod health_data;
@@ -55,6 +56,7 @@ pub mod packs;
 pub mod pages;
 pub mod papers;
 pub mod phone;
+pub mod places;
 pub mod propose;
 pub mod reminders;
 pub mod research;
@@ -987,6 +989,9 @@ impl Registry {
         stores: Arc<bragnan_files::Stores>,
         documents: Option<Arc<documents::Documents>>,
     ) -> Self {
+        if let Some(tool) = self.tools.get_mut(pages::CHANGE) {
+            *tool = pages::with_pictures(stores.clone());
+        }
         for t in files::reading(stores, documents) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");
@@ -1029,7 +1034,7 @@ impl Registry {
         self
     }
 
-    /// Adds the tools that search the web and scientific papers and read pages (ADR-0099).
+    /// Adds the tools that search the web and scientific papers, read pages (ADR-0099) and look for places (ADR-0280).
     pub fn with_web(
         mut self,
         sources: &bragnan_core::config::ResearchSourcesConfig,
@@ -1045,6 +1050,7 @@ impl Registry {
         for t in web::all(access)
             .into_iter()
             .chain(papers::all(sources.clone(), seen, self.tunnels.clone()))
+            .chain(places::all(sources, self.tunnels.clone()))
         {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "web tool rejected");
@@ -1109,6 +1115,7 @@ impl Registry {
             .chain(automations::all())
             .chain(automation_changes::all())
             .chain(reminders::all())
+            .chain(finish_later::all())
             .chain(credentials::all())
             .chain(virtual_cards::all())
             .chain(files::all())
@@ -1202,6 +1209,7 @@ mod tests {
                 + automations::all().len()
                 + automation_changes::all().len()
                 + reminders::all().len()
+                + finish_later::all().len()
                 + credentials::all().len()
                 + virtual_cards::all().len()
                 + files::all().len()

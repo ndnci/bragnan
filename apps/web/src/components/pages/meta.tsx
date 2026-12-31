@@ -26,11 +26,13 @@ import {
   IconPhoto,
   IconPuzzle,
   IconRepeat,
+  IconServer,
   IconSparkles,
   IconStopwatch,
   IconSun,
   IconTable,
   IconTargetArrow,
+  IconTerminal2,
   type Icon,
 } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -71,6 +73,8 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   spending: IconCoins,
   health: IconHeartbeat,
   bank: IconBuildingBank,
+  server: IconServer,
+  terminal: IconTerminal2,
 };
 export const iconOf = (kind: string): Icon => (isTileKind(kind) ? TILE_ICONS[kind] : IconPuzzle);
 

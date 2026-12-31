@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnan öffnen: {url}",
+  "page_shared": "{name} hat diese Seite mit dir geteilt.",
   "email_footer": "Du erhältst diese E-Mail, weil E-Mail-Benachrichtigungen aktiviert sind. Ändere es unter Mein Bragnan, Benachrichtigungen.",
   "digest_subject": "Bragnan: {n} Benachrichtigungen",
   "digest_intro": "Das ist seit deiner letzten Zusammenfassung passiert:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Es sind oft zu viele Werkstätten gleichzeitig geöffnet, sodass einige Anfragen warten müssen. „Zustand“ zeigt an, wie viele dieser Server haben könnte und wo dies geändert werden kann.",
   "limit_worker_body": "Anfragen warten oft, weil der Server bereits so viele bearbeitet, wie er kann. „Zustand“ zeigt an, was getan werden kann.",
   "sandbox_off_body": "Sie startet keine Programme mehr, daher hat Bragnan aufgehört, es zu versuchen, um den Server zu schonen. Die Container-Engine sagt: {reason}. Der Gesundheitszustand sagt, was zu tun ist.",
+  "terminal_title": "{person} hat ein Terminal auf dem Server geöffnet",
+  "terminal_body": "Alle Administratoren des Servers werden benachrichtigt. Falls niemand dies erwartet hat, schalte das Terminal unter Verwaltung > Funktionen aus und melde die Geräte dieses Kontos ab.",
   "model_ending_title": "{model} endet am {date}",
   "model_ending_body": "{provider} hat es angekündigt, und du hast dieses Modell gewählt. Wähle vor diesem Tag ein anderes aus.",
   "model_gone_title": "{model} wird nicht mehr angeboten",
@@ -189,6 +192,7 @@
     "budget": "Das Budget für den Monat ist aufgebraucht: Es beginnt nächsten Monat wieder von vorn, oder sobald du ihm mehr gibst.",
     "paused": "Es ist zu oft hintereinander fehlgeschlagen und daher pausiert. Repariere es oder setze es unter Automatisierungen fort.",
     "stopped": "Es hat an einem Limit angehalten. Öffne die Anfrage, um den Rest anzufordern, oder erlaube dieser Automatisierung, die Limits in ihren Einstellungen zu überschreiten.",
+    "kept": "Tageslimit an Weckrufen erreicht ({n}). Was sie gerade gefunden hat, wird aufbewahrt: Bragnan arbeitet morgen daran. Um es jetzt zu haben, drücke „Jetzt starten“ in ihrem Verlauf oder erhöhe das Limit.",
     "reasons": {
       "budget": "Monatsbudget erreicht",
       "feature_off": "Das Morgenbriefing ist auf dieser Instanz deaktiviert",
@@ -236,7 +240,8 @@
     "answer_quantities": "Um die Mengen zu ändern, sag es hier oder nutze die Bragnan-App.",
     "recommended": "empfohlen",
     "more_rows": "Mehr Zeilen in der Bragnan-App: {n}.",
-    "choose": "Wähle"
+    "choose": "Wähle",
+    "whole_way": "Die ganze Strecke in Google Maps"
   },
   "chat": {
     "not_linked": "Dieser Chat ist nicht mit einem Bragnan-Konto verknüpft. Öffne in Bragnan „Mein Bragnan → Chats“, erstelle einen Verknüpfungscode und sende ihn hierher.",

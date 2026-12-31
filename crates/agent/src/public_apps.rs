@@ -1,4 +1,3 @@
-// cspell:ignore abcdefghijkmnpqrstuvwxyz
 //! The page of an app on the web, for people without an account (ADR-0202).
 //!
 //! - It is a copy of the page, made when the person puts it there. A later version of the app is shown once they say so.
@@ -7,14 +6,13 @@
 //!   read as for them, and kept: any number of visitors asks an API once every few minutes at most.
 //! - It opens as long as the person is here and may share by link, and the app is installed and on.
 
-use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD as B64};
 use bragnan_apps::{manifest::localized, page};
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
-use bragnan_identity::password;
+pub use bragnan_identity::public_address::Key;
+use bragnan_identity::public_address::{self, MAX_SLUG};
 use bragnan_views::{Words, live};
 use futures_util::{StreamExt, stream};
-use sha2::{Digest, Sha256};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
@@ -24,11 +22,6 @@ use crate::live::{Live, Place, State, Why};
 pub const FEATURE: &str = "public_apps";
 /// Pages of a person on the web, at once.
 pub const MOST: i64 = 50;
-/// The shortest password: it is told to people, and tried a few times at most.
-pub const MIN_PASSWORD: usize = 6;
-const MAX_PASSWORD: usize = 128;
-/// Letters and figures that nobody takes for another, at the end of an address: 50 bits.
-const LETTERS: &[u8; 32] = b"abcdefghijkmnpqrstuvwxyz23456789";
 /// Views read at the same time for a visitor.
 const READ_AT_ONCE: usize = 4;
 
@@ -84,43 +77,6 @@ const COLUMNS: &str =
     p.checksum <> i.checksum AS outdated, p.created_at, p.updated_at";
 const FROM: &str = "public_apps p JOIN app_installs i USING (tenant_id, user_id, app_id)";
 
-/// The name of the app as an address says it, and what nobody guesses.
-fn slug(name: &str) -> Result<String, Error> {
-    let mut random = [0u8; 10];
-    getrandom::fill(&mut random).map_err(|_| Error::new(ErrorKind::Internal, "random generation failed"))?;
-    let end: String = random
-        .iter()
-        .map(|b| char::from(LETTERS[usize::from(b % 32)]))
-        .collect();
-    let mut out = String::new();
-    for word in name
-        .to_ascii_lowercase()
-        .split(|c: char| !c.is_ascii_alphanumeric())
-        .filter(|w| !w.is_empty())
-    {
-        if out.len() + word.len() > 40 {
-            break;
-        }
-        out.push_str(word);
-        out.push('-');
-    }
-    Ok(out + &end)
-}
-
-/// Shows that the password was given once. It is made with the hash, which never leaves the server: another password
-/// makes another one.
-fn pass(id: Uuid, hash: &str) -> String {
-    let mut h = Sha256::new();
-    h.update(b"public-app\0");
-    h.update(id.as_bytes());
-    h.update(hash.as_bytes());
-    B64.encode(h.finalize())
-}
-
-fn same(a: &str, b: &str) -> bool {
-    a.len() == b.len() && a.bytes().zip(b.bytes()).fold(0, |d, (x, y)| d | (x ^ y)) == 0
-}
-
 fn refused(code: &'static str, message: &'static str) -> Error {
     Error {
         fields: vec![FieldError {
@@ -152,22 +108,7 @@ pub async fn put(db: &Db, scope: Scope, app_id: &str, how: Shared) -> Result<Pub
     if before.is_none() && there >= MOST {
         return Err(refused("too_many", "Take a page off the web first."));
     }
-    let hash = match (how.locked, how.password) {
-        (false, _) => None,
-        (true, Some(new)) => {
-            match new.chars().count() {
-                n if n < MIN_PASSWORD => return Err(Error::field("password", "too_short")),
-                n if n > MAX_PASSWORD => return Err(Error::field("password", "too_long")),
-                _ => {}
-            }
-            Some(password::hash(new).await?)
-        }
-        (true, None) => Some(
-            before
-                .and_then(|(hash,)| hash)
-                .ok_or_else(|| Error::field("password", "required"))?,
-        ),
-    };
+    let hash = public_address::locked(how.locked, how.password, before.and_then(|(hash,)| hash)).await?;
     let title = localized(&installed.name, &locale);
     let mut tx = db.scoped(scope).await?;
     sqlx::query(
@@ -180,7 +121,7 @@ pub async fn put(db: &Db, scope: Scope, app_id: &str, how: Shared) -> Result<Pub
     )
     .bind(Uuid::now_v7())
     .bind(app_id)
-    .bind(slug(title)?)
+    .bind(public_address::slug(title)?)
     .bind(title)
     .bind(&installed.checksum)
     .bind(&installed.markdown)
@@ -241,17 +182,10 @@ pub struct Found {
     updated_at: OffsetDateTime,
 }
 
-/// What a visitor gives with the address.
-#[derive(Debug, Clone, Default)]
-pub struct Key {
-    pub password: Option<String>,
-    pub pass: Option<String>,
-}
-
 /// The page at an address, to anyone. An unknown one, one taken off, and one whose person may no longer share this way
 /// all answer "not found".
 pub async fn find(db: &Db, slug: &str) -> Result<Found, Error> {
-    if slug.len() > 64 {
+    if slug.len() > MAX_SLUG {
         return Err(Error::not_found());
     }
     sqlx::query_as(
@@ -293,22 +227,11 @@ impl Found {
 
     /// What the visitor sees. `reads`: what reads the APIs of the person.
     pub async fn open(self, reads: Live<'_>, key: Key, words: &Words) -> Result<Opened, Error> {
-        let mut opens = None;
-        if let Some(hash) = &self.password_hash {
-            let mine = pass(self.id, hash);
-            match (key.pass, key.password) {
-                (Some(given), _) if same(&given, &mine) => {}
-                (_, Some(password)) => {
-                    if password.len() > 4 * MAX_PASSWORD
-                        || !password::verify(password, Some(hash.clone())).await
-                    {
-                        return Err(Error::field("password", "incorrect"));
-                    }
-                }
-                _ => return Ok(Opened::Locked),
-            }
-            opens = Some(mine);
-        }
+        let Some(pass) =
+            public_address::opens(self.id, self.password_hash.as_deref(), key, "public-app").await?
+        else {
+            return Ok(Opened::Locked);
+        };
         let views = if self.live {
             live::all(&self.markdown)
         } else {
@@ -350,37 +273,7 @@ impl Found {
             markdown,
             updated_at: self.updated_at,
             read_at: values.iter().filter_map(|(_, _, at)| *at).min(),
-            pass: opens,
+            pass,
         }))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    #![allow(clippy::unwrap_used)]
-    use super::*;
-
-    #[test]
-    fn an_address_says_the_name_and_is_not_guessed() {
-        let one = slug("Cost of a Trip!").unwrap();
-        assert!(one.starts_with("cost-of-a-trip-") && one.len() == 25, "{one}");
-        assert_ne!(one, slug("Cost of a Trip!").unwrap());
-        for name in ["", "旅行の費用", &"word ".repeat(40), &"x".repeat(200)] {
-            let slug = slug(name).unwrap();
-            assert!((10..=64).contains(&slug.len()), "{slug}");
-            assert!(
-                slug.bytes()
-                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
-            );
-        }
-    }
-
-    #[test]
-    fn another_password_is_another_pass() {
-        let id = Uuid::now_v7();
-        assert_eq!(pass(id, "a"), pass(id, "a"));
-        assert_ne!(pass(id, "a"), pass(id, "b"));
-        assert_ne!(pass(id, "a"), pass(Uuid::now_v7(), "a"));
-        assert!(same("ab", "ab") && !same("ab", "ac") && !same("ab", "abc"));
     }
 }

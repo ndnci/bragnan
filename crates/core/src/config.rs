@@ -50,7 +50,7 @@ pub struct RunLimits {
     /// Calls to the model that decide what to do next.
     pub turns: u32,
     pub actions: u32,
-    /// Read and written, its helpers included.
+    /// Read and written, its helpers included; what the provider still had of the call before counts for a tenth.
     pub tokens: u64,
     /// Sub-tasks given to helpers, and how many work at the same time.
     pub helpers: u32,
@@ -120,9 +120,21 @@ impl RequestLimits {
     /// How many times a request may go on by itself.
     pub const GO_ON_TIMES: [u16; 5] = [1, 2, 3, 5, 10];
 
-    /// The limits of a request: those of a deep research when `research`.
+    /// The limits of a request: those of a deep research when `research`, which never gives less than an ordinary
+    /// request has. Its time stays its own: an ordinary request has none.
     pub fn of(&self, research: bool) -> RunLimits {
-        if research { self.research } else { self.ordinary }
+        let (ordinary, deep) = (self.ordinary, self.research);
+        if !research {
+            return ordinary;
+        }
+        RunLimits {
+            turns: deep.turns.max(ordinary.turns),
+            actions: deep.actions.max(ordinary.actions),
+            tokens: deep.tokens.max(ordinary.tokens),
+            helpers: deep.helpers.max(ordinary.helpers),
+            helpers_at_once: deep.helpers_at_once.max(ordinary.helpers_at_once),
+            minutes: deep.minutes,
+        }
     }
 
     fn from_env(get: &impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
@@ -471,6 +483,8 @@ pub struct Config {
     pub sign_in_tries: u32,
     /// How long they count, and the first wait (`BRAGNAN_SIGN_IN_WAIT_MINUTES`); each wait is twice as long as the one before.
     pub sign_in_wait: std::time::Duration,
+    /// How long a code is good for other terminals of the server (`BRAGNAN_SERVER_TERMINAL_CODE_MINUTES`); zero for none.
+    pub server_terminal_code: std::time::Duration,
     /// The check against robots of the sign-in (`BRAGNAN_ROBOT_CHECK`); `None`: nobody is asked.
     pub robot_check: Option<RobotCheck>,
     /// Lifetime of web sessions.
@@ -809,6 +823,9 @@ pub struct ResearchSourcesConfig {
     /// Every scientific source at one stand-in, `{url}/{source}` (`BRAGNAN_PAPERS_URL`): tests only,
     /// refused in production.
     pub papers_url: Option<String>,
+    /// `BRAGNAN_PLACES_URL`: a Photon server of the administrator's own, on their network or not, where places are
+    /// looked for (ADR-0280). The public one otherwise.
+    pub places_url: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -825,6 +842,9 @@ pub struct WebSearchConfig {
     /// `BRAGNAN_SEARXNG_SECRET`, written by the installer. `None` for a SearXNG somewhere else, which goes out by
     /// itself.
     pub away: Option<Secret<String>>,
+    /// Where the search part of this server reaches Bragnan for such a search: `BRAGNAN_SEARCH_RELAY_ADDR`. Every
+    /// address of a container, and one address of the machine without containers (ADR-0262).
+    pub away_at: std::net::Ipv4Addr,
 }
 
 /// Expo's endpoint for sending push notifications.
@@ -1872,6 +1892,7 @@ impl Config {
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let sign_in_tries = number_within(&get, "BRAGNAN_SIGN_IN_TRIES", 10, 3, 100)?;
         let sign_in_minutes = number_within(&get, "BRAGNAN_SIGN_IN_WAIT_MINUTES", 5, 1, 1440)?;
+        let terminal_minutes = number_within(&get, "BRAGNAN_SERVER_TERMINAL_CODE_MINUTES", 60, 0, 480)?;
         let robot_check = robot_check_from(&get, mode)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
@@ -2227,6 +2248,7 @@ impl Config {
             api_rate_limit,
             sign_in_tries,
             sign_in_wait: std::time::Duration::from_secs(u64::from(sign_in_minutes) * 60),
+            server_terminal_code: std::time::Duration::from_secs(u64::from(terminal_minutes) * 60),
             robot_check,
             session_ttl: time::Duration::hours(session_hours),
             device_ttl: time::Duration::days(device_days),
@@ -3217,12 +3239,23 @@ fn research_sources_from(
                     .filter(|_| ours.as_deref() == Some(url))
                     .map(Secret::new)
             };
+            let away_at = match given("BRAGNAN_SEARCH_RELAY_ADDR").map(|a| a.parse()) {
+                None => std::net::Ipv4Addr::UNSPECIFIED,
+                Some(Ok(at)) => at,
+                Some(Err(_)) => {
+                    return Err(ConfigError::Invalid {
+                        key: "BRAGNAN_SEARCH_RELAY_ADDR",
+                        reason: "must be an IPv4 address".into(),
+                    });
+                }
+            };
             match given("BRAGNAN_SEARXNG_URL").or_else(|| ours.clone()) {
                 // Without an address, nothing to search with: the setting says so.
                 None => None,
                 Some(url) if is_base_url(&url) => Some(WebSearchConfig {
                     service: SearchService::Searxng,
                     away: away(&url),
+                    away_at,
                     url,
                     api_key: None,
                 }),
@@ -3245,6 +3278,7 @@ fn research_sources_from(
                 },
                 api_key: Some(api_key),
                 away: None,
+                away_at: std::net::Ipv4Addr::UNSPECIFIED,
             }),
         },
     };
@@ -3274,6 +3308,15 @@ fn research_sources_from(
         Some(_) => Some(subscription_url_from(get, "BRAGNAN_PAPERS_URL", "", mode)?),
         None => None,
     };
+    let places_url = get("BRAGNAN_PLACES_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty());
+    if places_url.as_deref().is_some_and(|u| !is_base_url(u)) {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_PLACES_URL",
+            reason: "must be the address of a Photon server, like http://photon:2322".into(),
+        });
+    }
     let key = |var, file| -> Result<Option<Secret<String>>, ConfigError> {
         Ok(secret_from(get, var, file)?
             .map(|t| Secret::new(t.trim().to_owned()))
@@ -3289,6 +3332,7 @@ fn research_sources_from(
             "BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE",
         )?,
         papers_url,
+        places_url,
     })
 }
 
@@ -4723,6 +4767,18 @@ mod tests {
     }
 
     #[test]
+    fn deep_research_never_has_less_than_an_ordinary_request() {
+        let mut limits = RequestLimits::DEFAULT;
+        assert_eq!(limits.of(true), limits.research);
+        limits.ordinary.tokens = 8_000_000;
+        limits.ordinary.turns = 150;
+        let deep = limits.of(true);
+        assert_eq!((deep.tokens, deep.turns), (8_000_000, 150));
+        assert_eq!((deep.actions, deep.minutes), (300, Some(120)));
+        assert_eq!(limits.of(false), limits.ordinary);
+    }
+
+    #[test]
     fn the_kits_of_the_installer_are_a_list_of_names() {
         let kits = |value: &str| {
             cfg(&[
@@ -5024,6 +5080,17 @@ mod tests {
         ])
         .unwrap_or_else(|e| panic!("{e}"));
         assert!(off.web.is_none());
+        // It listens where it is told to, and nowhere else.
+        let here = sources(&[
+            ("BRAGNAN_WEB_SEARCH", "searxng"),
+            ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+            ("BRAGNAN_SEARCH_RELAY_ADDR", "127.83.4.4"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(
+            here.web.map(|w| w.away_at.to_string()).as_deref(),
+            Some("127.83.4.4")
+        );
         // Without any address, it is not offered.
         let nowhere = sources(&[("BRAGNAN_WEB_SEARCH", "searxng")]).unwrap_or_else(|e| panic!("{e}"));
         assert!(nowhere.web.is_none());
@@ -5048,14 +5115,23 @@ mod tests {
         .unwrap_or_else(|e| panic!("{e}"));
         assert!(!papers.papers);
         assert_eq!(papers.papers_contact.as_deref(), Some("lab@example.test"));
+        assert!(papers.places_url.is_none());
+        let places =
+            sources(&[("BRAGNAN_PLACES_URL", " http://photon:2322/ ")]).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(places.places_url.as_deref(), Some("http://photon:2322"));
         for bad in [
             [("BRAGNAN_WEB_SEARCH", "bing"), ("", "")],
+            [
+                ("BRAGNAN_WEB_SEARCH", "searxng"),
+                ("BRAGNAN_SEARCH_RELAY_ADDR", "worker"),
+            ],
             [
                 ("BRAGNAN_WEB_SEARCH", "searxng"),
                 ("BRAGNAN_SEARXNG_URL", "search:8080"),
             ],
             [("BRAGNAN_PAPERS", "maybe"), ("", "")],
             [("BRAGNAN_PAPERS_CONTACT", "not an address"), ("", "")],
+            [("BRAGNAN_PLACES_URL", "photon:2322"), ("", "")],
         ] {
             assert!(sources(&bad).is_err(), "{bad:?}");
         }

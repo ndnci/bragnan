@@ -215,6 +215,11 @@ async fn only_administrators_manage_the_domains() {
         ("POST", format!("/api/v1/admin/domains/{id}/check"), Value::Null),
         ("POST", format!("/api/v1/admin/domains/{id}/mail"), Value::Null),
         (
+            "PUT",
+            format!("/api/v1/admin/domains/{id}/pages"),
+            json!({ "on": true }),
+        ),
+        (
             "POST",
             format!("/api/v1/admin/domains/{id}/main"),
             json!({ "password": PASSWORD }),

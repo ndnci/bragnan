@@ -13,7 +13,8 @@ const demoFile = join(messages, "shared", "mobile-demo.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
-  common: { copy: string; cancel: string };
+  common: { copy: string; cancel: string; save: string; saved: string };
+  apps: { public: Texts };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
     approval: Texts;
@@ -49,6 +50,8 @@ interface Web {
   memberBackups: Texts;
   blocks: Texts;
   waysOut: Texts;
+  work: { use: Texts };
+  serverTerminal: Texts;
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts; explorer: Texts };
   menu: { items: { tables: { label: string } } };
@@ -77,6 +80,7 @@ interface Web {
   advice: Texts;
   selfCheck: Texts;
   asGoal: Texts;
+  acceptAll: Texts;
   dislike: Texts;
   together: Texts;
   thread: Texts;
@@ -90,6 +94,7 @@ interface Web {
     homeLayout: Texts;
     fileComment: Texts;
     schedules: Texts;
+    serverTerminal: Texts;
   };
   agentImports: Texts &
     Record<"preview" | "folder" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
@@ -231,7 +236,10 @@ function shared() {
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
             },
-            usual: only(web.usual, "keep keepHint keepResearchHint keepNone keepNoneHint kept"),
+            usual: only(
+              web.usual,
+              "keep keepHint keepResearchHint keepAcceptHint keepNone keepNoneHint kept",
+            ),
             commands: only(web.commands, "label new topic plain budget model attach stop help"),
             privately: web.private.send,
             limits: only(
@@ -264,6 +272,7 @@ function shared() {
               moreInfo: web.tips.goal.more,
               cancel: web.common.cancel,
             },
+            acceptAll: only(web.acceptAll, "title hint chip about remove offAbout shared still conversation"),
             asGoal: {
               ...web.asGoal,
               refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),
@@ -341,6 +350,17 @@ function shared() {
               sureWhat: web.confirms.fileComment.what,
               sureDo: web.confirms.fileComment.do,
             },
+            serverTerminal: {
+              ...only(
+                web.serverTerminal,
+                "title intro off no_manager silent rootless allow code codeAbout wrong wait waitLater tooMany open opening trusted goodFor press rules screen close notSent keys ended",
+              ),
+              files: only(
+                web.serverTerminal.files as Texts,
+                "send sending where here home apart failed tooLarge no_room no_folder cut",
+              ),
+              sure: only(web.confirms.serverTerminal, "title what"),
+            },
             waysOut: {
               // The empty screen, the notes for administrators and the marks explained by a pointer are the web's.
               ...Object.fromEntries(
@@ -359,9 +379,17 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen",
               ),
+              // What the page of an app on the web says too.
+              web: only(
+                web.apps.public,
+                "put address facts see outdated locked lockedHint password passwordHint newPassword newPasswordHint same needsPassword remove",
+              ),
+              saved: web.common.saved,
+              save: web.common.save,
               tile: web.pages.tile,
+              use: only(web.work.use, "processor processors memory disk of"),
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
               arrangeInfo: web.tips.pages.arrange,
@@ -369,7 +397,7 @@ function shared() {
               turns: web.memory.people.turns,
               goal: only(web.goals, "turn states"),
               symbols: web.workspaces.symbols,
-              sure: { page: web.confirms.page, pageTile: web.confirms.pageTile },
+              sure: only(web.confirms, "page pageTile pageShare pageLeave publicPage"),
             },
             tables: {
               title: web.menu.items.tables.label,

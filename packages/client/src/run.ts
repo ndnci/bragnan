@@ -160,6 +160,8 @@ export interface RunView {
   stopping: boolean;
   /** Asked to answer with what it found. */
   concluding: boolean;
+  /** What its stream said last of its conversation: everything is accepted there, or not any more (ADR-0283). */
+  acceptAll: boolean | null;
   filed: Filed | null;
   /** What it thought, said and did on the way, and how long it worked. */
   work: Work;
@@ -183,6 +185,7 @@ export const emptyRun: RunView = {
   handedBy: null,
   stopping: false,
   concluding: false,
+  acceptAll: null,
   filed: null,
   work: NO_WORK,
   check: null,
@@ -368,6 +371,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         handedBy: handedBy(p) ?? v.handedBy,
         stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),
         concluding: told(p.conclude, works && v.concluding),
+        acceptAll: typeof p.accept_all === "boolean" ? p.accept_all : v.acceptAll,
       };
     }
     default:

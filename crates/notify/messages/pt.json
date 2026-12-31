@@ -1,5 +1,6 @@
 {
   "open_link": "Abrir Bragnan: {url}",
+  "page_shared": "{name} compartilhou esta página com você.",
   "email_footer": "Recebe este e-mail porque as notificações por e-mail estão ativadas. Altere em O meu Bragnan, Notificações.",
   "digest_subject": "Bragnan: {n} notificações",
   "digest_intro": "Aqui está o que aconteceu desde o seu último resumo:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Há muitas vezes demasiadas oficinas abertas ao mesmo tempo, e alguns pedidos têm de esperar. “Saúde” diz quantas este servidor poderia ter, e onde mudar isso.",
   "limit_worker_body": "Os pedidos esperam muitas vezes porque o servidor já trabalha em tantos quantos consegue. “Saúde” diz o que pode ser feito.",
   "sandbox_off_body": "Ela não inicia mais nenhum programa, então Bragnan parou de tentar para poupar o servidor. O mecanismo de contentor diz: {reason}. Saúde diz o que fazer.",
+  "terminal_title": "{person} abriu um terminal no servidor",
+  "terminal_body": "Todos os administradores do servidor são notificados. Se ninguém estava à espera disso, desligue o terminal em Administração, Funcionalidades, e termine sessão nos dispositivos desta conta.",
   "model_ending_title": "{model} termina em {date}",
   "model_ending_body": "{provider} anunciou isso, e o utilizador escolheu este modelo. O utilizador deve escolher outro antes desse dia.",
   "model_gone_title": "{model} não é mais oferecido",
@@ -189,6 +192,7 @@
     "budget": "O orçamento dela para o mês está gasto: ela recomeça no próximo mês, ou assim que lhe der mais.",
     "paused": "Ela falhou demasiadas vezes seguidas, então está em espera. Repare-a ou retome-a em Automações.",
     "stopped": "Ela parou num limite. Abra o pedido para pedir o resto, ou deixe esta automação ultrapassar os limites nas definições dela.",
+    "kept": "Limite diário de ativações atingido ({n}). O que acabou de encontrar fica guardado: Bragnan trabalha nisso amanhã. Para o ter agora, prima “Iniciar agora” no histórico ou aumente o limite.",
     "reasons": {
       "budget": "orçamento mensal atingido",
       "feature_off": "o resumo matinal está desativado nesta instância",
@@ -236,7 +240,8 @@
     "answer_quantities": "Para alterar as quantidades, diga isso aqui ou use a aplicação Bragnan.",
     "recommended": "recomendado",
     "more_rows": "Mais linhas na aplicação Bragnan: {n}.",
-    "choose": "Escolher"
+    "choose": "Escolher",
+    "whole_way": "Todo o percurso no Google Maps"
   },
   "chat": {
     "not_linked": "Este chat não está ligado a uma conta Bragnan. No Bragnan, abra o Meu Bragnan → Conversas, crie um código de ligação e envie-o aqui.",

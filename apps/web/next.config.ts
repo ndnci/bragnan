@@ -39,6 +39,7 @@ const demoConfig: NextConfig = {
   transpilePackages: [
     "@bragnan/client",
     "@bragnan/i18n",
+    "@bragnan/maps",
     "@bragnan/presence",
     "@bragnan/sdk",
     "@bragnan/wake",
@@ -46,14 +47,22 @@ const demoConfig: NextConfig = {
   env: { ...env, NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
+/**
+ * How long this server waits for the API, which has its own limits: a little more than the longest of them (what the
+ * voice service writes down, 300 s). Without it, everything that takes more than 30 s is cut.
+ */
+const API_WAIT_MS = 330_000;
+
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   env,
   output: "standalone",
+  experimental: { proxyTimeout: API_WAIT_MS },
   transpilePackages: [
     "@bragnan/client",
     "@bragnan/i18n",
+    "@bragnan/maps",
     "@bragnan/presence",
     "@bragnan/sdk",
     "@bragnan/wake",
@@ -83,6 +92,15 @@ const config: NextConfig = {
         source,
         headers: [{ key: "Cache-Control", value: "no-cache" }],
       })),
+      // The page of the streets (packages/maps) is shown inside an answer; its files are in a folder named by the
+      // version of the library, and ours among them change with a version of Bragnan.
+      {
+        source: "/maps/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Cache-Control", value: "no-cache" },
+        ],
+      },
     ];
   },
 };

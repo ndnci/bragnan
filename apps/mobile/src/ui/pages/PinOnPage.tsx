@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
 import { MOST_PAGES, MOST_TILES, piecesOf } from "@bragnan/client/pages";
-import { usePages, useSavePage, useSaveTile, type Page } from "@/pages";
+import { isOwn, mayChange, usePages, useSavePage, useSaveTile, type Page } from "@/pages";
 import { useFailure } from "../failure";
 import { Actions, Button, Field, Note, Notice } from "../kit";
 import { Pick } from "../Pick";
@@ -27,7 +27,7 @@ export function PinOnPage({ runId, text, onClose }: { runId: string; text: strin
   const [chosen, setChosen] = useState<string | null>(null);
   const [name, setName] = useState(t("madeName"));
   const [pinned, setPinned] = useState<Page | null>(null);
-  const room = (pages.data ?? []).filter((p) => p.tiles.length < MOST_TILES);
+  const room = (pages.data ?? []).filter((p) => mayChange(p) && p.tiles.length < MOST_TILES);
   const where = chosen ?? room[0]?.id ?? NEW;
   const error = pages.error ?? create.error ?? add.error;
   const pin = async () => {
@@ -45,7 +45,7 @@ export function PinOnPage({ runId, text, onClose }: { runId: string; text: strin
     );
   };
   return (
-    <Sheet open title={t("title")} close={tv("close")} onClose={onClose}>
+    <Sheet scrolls open title={t("title")} close={tv("close")} onClose={onClose}>
       {pinned ? (
         <>
           <Note tone="ok">{t("done", { page: pinned.name })}</Note>
@@ -81,7 +81,9 @@ export function PinOnPage({ runId, text, onClose }: { runId: string; text: strin
                 label: p.name,
                 note: tp("holds", { count: p.tiles.length }),
               })),
-              ...((pages.data?.length ?? 0) < MOST_PAGES ? [{ value: NEW, label: t("make") }] : []),
+              ...((pages.data ?? []).filter(isOwn).length < MOST_PAGES
+                ? [{ value: NEW, label: t("make") }]
+                : []),
             ]}
             chosen={[where]}
             onChange={([one]) => setChosen(one ?? NEW)}

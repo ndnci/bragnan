@@ -109,6 +109,8 @@ pub struct Run {
     pub urgent: bool,
     /// It checks its answer before it gives it (ADR-0237).
     pub self_check: bool,
+    /// The person accepts beforehand what is done in its conversation (ADR-0283).
+    pub accept_all: bool,
     /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, or `urgent` for the request itself.
     pub advice: Option<String>,
     /// The urgent request it lets go first; it goes on by itself after it.
@@ -178,6 +180,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      time_limit_min, research, research_reason, thinking, thinking_unheard, rounds, went_on, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
      (SELECT v.space_id FROM conversations v WHERE v.id = runs.conversation_id) AS space_id, asked_in,
+     coalesce((SELECT v.accept_all FROM conversations v WHERE v.id = runs.conversation_id), false) AS accept_all,
      purpose, branch_id, compared, interprets, urgent, self_check, advice, gives_way_to,
      (SELECT left(m.content, 120) FROM runs u JOIN messages m ON m.id = u.input_message_id
       WHERE u.id = runs.gives_way_to AND NOT m.ephemeral) AS gives_way_to_request,
@@ -276,6 +279,9 @@ pub struct StartRun {
     pub urgent: bool,
     /// It checks its answer against what was asked, and corrects it, before it gives it (ADR-0237).
     pub self_check: bool,
+    /// What is done in its conversation is accepted beforehand, or not any more; `None`: as the conversation says
+    /// already (ADR-0283).
+    pub accept_all: Option<bool>,
     /// The most it may cost, in millionths of the instance currency unit.
     pub budget_micros: Option<i64>,
     /// How long it may work, in minutes.
@@ -517,8 +523,11 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             let id = new_id();
             sqlx::query(
                 "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private, automation_id,
-                                            space_id, place_id)
-                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+                                            space_id, place_id, accept_all)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
+                         -- What a request hands over is still what the person asked there.
+                         coalesce((SELECT v.accept_all FROM runs r JOIN conversations v ON v.id = r.conversation_id
+                                    WHERE r.id = $11), false))",
             )
             .bind(id)
             .bind(scope.tenant_id)
@@ -530,6 +539,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .bind(input.about_automation)
             .bind(input.space.map(|s| s.space))
             .bind(input.space.map(|s| s.place))
+            .bind(input.handed.as_ref().map(|h| h.by))
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -537,6 +547,20 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         }
     };
 
+    if let Some(on) = input.accept_all.filter(|_| input.space.is_none()) {
+        let changed = sqlx::query(
+            "UPDATE conversations SET accept_all = $2 WHERE id = $1 AND accept_all <> $2 AND space_id IS NULL",
+        )
+        .bind(conversation_id)
+        .bind(on)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+        if changed > 0 {
+            crate::accept_all::note(&mut tx, scope, conversation_id, on).await?;
+        }
+    }
     if let Some(server) = input.moving {
         crate::imports::remote::give(&mut tx, server, conversation_id).await?;
     }
@@ -599,7 +623,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(topic)
     .bind(match (&input.handed, input.automation, &input.task, &input.goal) {
         (Some(_), ..) => crate::together::TRIGGER,
-        (None, Some(_), ..) => "automation",
+        (None, Some(_), ..) => BY_AUTOMATION,
         (None, None, Some(_), _) => crate::alone::TRIGGER,
         (None, None, None, Some(crate::goals::Towards::Turn(_))) => crate::goals::TRIGGER,
         (None, None, None, _) => "user",
@@ -1323,7 +1347,7 @@ pub async fn retry(
         model,
         workspace_id: workspace_id.or(run.choice_workspace_id),
         // One of an automation follows the settings, not the choice the person keeps for their messages.
-        automation: (run.trigger == "automation").then_some((id, id)),
+        automation: (run.trigger == BY_AUTOMATION).then_some((id, id)),
         ..StartRun::default()
     };
     let chosen = match choose(&mut tx, &input, run.workspace_id).await? {
@@ -2127,11 +2151,14 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     Ok(run)
 }
 
+/// What started a request that an automation asks.
+pub const BY_AUTOMATION: &str = "automation";
+
 /// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
 pub(crate) const RUN_BY_JOB: [&str; 6] = [
     "user",
     "channel",
-    "automation",
+    BY_AUTOMATION,
     crate::alone::TRIGGER,
     crate::goals::TRIGGER,
     crate::together::TRIGGER,
@@ -2421,7 +2448,7 @@ pub async fn add_answer(
 ) -> Result<Message, Error> {
     let content = bragnan_views::repaired(&open.only(content));
     let mut tx = db.scoped(scope).await?;
-    let content = match run.trigger == "automation" {
+    let content = match run.trigger == BY_AUTOMATION {
         true => crate::automation_care::answered(&mut tx, run.id, &content).await?,
         false => content,
     };

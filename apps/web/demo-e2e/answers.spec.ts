@@ -264,3 +264,46 @@ test("where the players of other sites are off, their links stay links", async (
   await expect(card(page).getByRole("link", { name: /youtu\.be/ })).toBeVisible();
   await expect(card(page).getByRole("button", { name: "Play here" })).toHaveCount(0);
 });
+
+test("a map shows its streets once asked for, and nothing is asked of their service before", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  await page.route("https://tiles.openfreemap.org/**", (route) => {
+    asked.push(new URL(route.request().url()).pathname);
+    return route.fulfill({ json: { version: 8, sources: {}, layers: [] } });
+  });
+  const map = {
+    points: [
+      { lat: 38.71165, lng: -9.13344, label: "Castle", address: "Rua de Santa Cruz, Lisbon", rating: 4.6 },
+      { lat: 38.71045, lng: -9.13306, label: "Cathedral" },
+      { lat: 38.7078, lng: -9.1366, label: "Square" },
+    ],
+    way: "walk",
+  };
+  const text = `\`\`\`view:map\n${JSON.stringify(map)}\n\`\`\``;
+  await ask(page, [...started, answer(text), succeeded], undefined, undefined, { features: ["maps"] });
+  await expect(card(page)).toContainText("On foot: 3 stops");
+  await expect(card(page).getByRole("link", { name: "Way in Google Maps" })).toHaveAttribute(
+    "href",
+    /waypoints=38\.71045%2C-9\.13306/,
+  );
+  await card(page).getByRole("button", { name: "Open in…: Castle" }).click();
+  await expect(page.getByRole("menuitem", { name: "Waze" })).toHaveAttribute("href", /^https:\/\/waze\.com/);
+  await page.keyboard.press("Escape");
+  expect(asked).toEqual([]);
+
+  await card(page).getByRole("button", { name: "See the streets" }).click();
+  const streets = card(page).frameLocator("iframe");
+  await expect(streets.getByRole("button", { name: "Cathedral" })).toBeVisible();
+  // The demo opens in the dark, and so do its streets.
+  expect(asked).toEqual(["/styles/fiord"]);
+  await expect(card(page).locator("iframe")).toBeInViewport({ ratio: 0.9 });
+  // The list and the map follow each other.
+  await streets.getByRole("button", { name: "Cathedral" }).click();
+  await expect(card(page).locator("li[data-chosen]")).toContainText("Cathedral");
+  await card(page).getByRole("button", { name: "Castle", exact: true }).click();
+  await expect(streets.locator(".pin.chosen")).toHaveAccessibleName("Castle");
+  await card(page).getByRole("button", { name: "Back to the drawing" }).click();
+  await expect(card(page).locator("iframe")).toHaveCount(0);
+});

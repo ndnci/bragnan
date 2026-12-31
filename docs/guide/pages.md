@@ -70,6 +70,8 @@ back by itself.
 | Spending | What the models cost this month, and how close your limits are |
 | Health | Steps, sleep, heart and weight, when [a phone sends them](health-data.md) |
 | Accounts | What is on your bank accounts, once a bank is connected |
+| Server | For administrators: the processor, the memory and the disk of the server, and what its checks found |
+| Terminal | For administrators: a terminal of the server, once **Terminal** is on in Administration. On the phone app, a button opens it whole |
 
 What is off on your Bragnan is not in the list. Unread email reads your inboxes without marking anything as read.
 
@@ -99,6 +101,21 @@ Press **Arrange**:
 
 On a phone the widgets are one under the other, and arrows change their order. Every change is saved at once, and appears on your other devices.
 
+## A picture behind it
+
+In **Name and looks** (press **Arrange** first, or open the menu of its card), choose one of the photos that come with Bragnan, a picture of your files, or bring
+one: PNG, JPEG or WebP. The small page beside the choices shows how it will be.
+
+- **How it is placed**: it fills the page, is seen whole, or is repeated.
+- **How much it fades**: the more it fades, the calmer the page. The widgets and the name of the page keep a surface of their own, so they are read over any picture,
+  in light and in dark.
+- **Blurred**: for a photo with many details.
+
+The photos that come with Bragnan are in the public domain: [who took them, and where they come from](https://github.com/ndnci/bragnan/blob/main/apps/web/public/backgrounds/README.md).
+
+Of a picture of yours, Bragnan keeps a light copy with the page. Those who see the page see the picture, on the web too, and never get the file. If the file is deleted, the page has its
+colour again and says why; put the file back from the trash, and the picture is back.
+
 ## Ask Bragnan to do it
 
 "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
@@ -116,11 +133,56 @@ bragnan pages put "Move" weather --with "city=Lisbon"
 bragnan pages take "Move" <widget>
 bragnan pages first "Move"                      # opens when you come to Bragnan
 bragnan pages first                             # the home screen does again
+bragnan pages picture "Move" "new house.jpg" --veil strong --blur on
+bragnan pages picture "Move" --ready sea         # a photo that comes with Bragnan
+bragnan pages picture "Move" none               # its colour again
 bragnan pages delete "Move"
+bragnan pages share "Move"                      # who sees it, and who it can be shared with
+bragnan pages share "Move" Nora --change
+bragnan pages share "Move" Nora --stop
+bragnan pages web "Move" --password --until 2027-07-14
+bragnan pages web                               # those on the web
+bragnan pages web "Move" --domain trip.example.org  # at a domain kept for pages
+bragnan pages web "Move" --stop
 ```
 
-## Who sees them
+## Share a page with people
 
-Only you. A table of a shared space is shown with your own rights: if you lose access to it, its widget says so.
+Only you see a page, until you share it. Press **Share** at its top, choose a person or a whole [shared space](profile-and-spaces.md), and what they can do:
 
-An administrator can turn pages off for everyone ([settings](../operations/settings.md)). They are kept, and come back with the switch.
+- **See**: they look at the page and use its widgets.
+- **Change**: they also add, move and remove widgets.
+
+The people you can choose are those of your shared spaces: invite somebody to one first if they are not in the list. The page appears beside
+their own, with your name.
+
+A widget such as "Tasks" or "Unread email" shows each person **their own**, never yours. A table, an app or a picture shows to those who may open it:
+sharing a page does not share the table. What you write on the page, in a note or a pinned answer, is read by everyone.
+
+You alone share the page, put it on the web and delete it. The others take it off their list from its menu.
+
+## Put a page on the web
+
+An administrator turns this on first, in **Administration → Features**: **Pages on the web**. Then, in **Share**, open **On the web**. The page gets an
+address, with a QR code, that anyone opens without an account.
+
+Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, pictures, the weather, shortcuts, clocks,
+countdowns and timers are shown, and so is the picture behind the page. What is yours alone, such as your tasks, your emails, your calendar or your spending, never is, and neither is the box to
+ask Bragnan.
+
+You choose:
+
+- **Follow my changes**: visitors see each change soon after you make it, new rows of a table included. Off, they see the page as it was, until you press
+  **Show the new version**.
+- **Ask for a password**: give it to your visitors with the address.
+- **Last day on the web**: the address opens nothing after it. Without a day, the page stays.
+- **Let search engines list it**: off, they are told not to.
+- **Address**: the page opens on the domain of Bragnan, or on a domain of its own, such as `trip.example.org`, when an administrator
+  [keeps one for a page](../operations/domains.md#a-domain-for-one-page). One page for each domain; one that another page has is shown as taken.
+
+Take it off at any time, in the same window or in **My Bragnan → Devices**, where all your pages on the web are listed. Its address then opens nothing.
+
+## What administrators decide
+
+An administrator can turn pages off for everyone, or pages on the web alone ([settings](../operations/settings.md)). Those people made are kept, and come
+back with the switch.

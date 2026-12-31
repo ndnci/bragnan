@@ -33,6 +33,8 @@ export const TILE_KINDS = [
   "spending",
   "health",
   "bank",
+  "server",
+  "terminal",
 ] as const;
 export type TileKind = (typeof TILE_KINDS)[number];
 
@@ -44,6 +46,8 @@ interface TileRule {
   least: readonly number[];
   /** One per page is enough. */
   once: boolean;
+  /** Visitors of a page on the web see it. */
+  public?: boolean;
 }
 
 /** Pages of a person at most, and tiles on one. */
@@ -54,6 +58,15 @@ const RULES = new Map<string, TileRule>(contract.tiles.map((t) => [t.id, t]));
 /** One of a later version of the server is not known here. */
 export const isTileKind = (kind: string): kind is TileKind =>
   (TILE_KINDS as readonly string[]).includes(kind);
+
+/** Columns and rows of a table that are on a page: all of them are on its own screen. */
+export const { columns: TABLE_COLUMNS, rows: TABLE_ROWS } = contract.table;
+
+/** What visitors of a page on the web would see, and what stays out of it (ADR-0270). */
+export function forVisitors<T extends { kind: string }>(tiles: readonly T[]): { seen: T[]; kept: T[] } {
+  const seen = (t: T) => RULES.get(t.kind)?.public === true;
+  return { seen: tiles.filter(seen), kept: tiles.filter((t) => !seen(t)) };
+}
 
 export function leastOf(kind: string): readonly [number, number] {
   const [w = 1, h = 1] = RULES.get(kind)?.least ?? [];
@@ -224,3 +237,9 @@ export function pagesWith<T extends { name: string; tiles: readonly { title?: st
 }
 
 export { inOrder };
+
+/** Of the checks of Health, how many need care, and whether one of them cannot wait: what the widget of the server says. */
+export function careOf(checks: readonly { status: string }[]): { count: number; critical: boolean } {
+  const found = checks.filter((c) => c.status === "critical" || c.status === "warning");
+  return { count: found.length, critical: found.some((c) => c.status === "critical") };
+}

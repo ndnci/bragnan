@@ -14,7 +14,7 @@ import {
 } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { useApps, useMe } from "@/lib/api";
-import { offers } from "@/lib/access";
+import { can, offers, type Capability } from "@/lib/access";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useAddTile, useUpdateTile, type Page, type PageTile } from "@/lib/pages";
 import { useTable, useTables } from "@/lib/tables";
@@ -51,6 +51,8 @@ const AT_ONCE: readonly TileKind[] = [
   "spending",
   "health",
   "bank",
+  "server",
+  "terminal",
 ];
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
@@ -67,7 +69,10 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   weather: "weather",
   health: "health_data",
   bank: "bank_accounts",
+  terminal: "server_terminal",
 };
+/** What the role of the person must allow. */
+const ROLE: Partial<Record<TileKind, Capability>> = { server: "server", terminal: "server" };
 
 /** Something new on a page, or what one of its tiles shows. */
 export function TileWindow({ page, tile, onClose }: { page: Page; tile?: PageTile; onClose: () => void }) {
@@ -103,10 +108,12 @@ function Kinds({
   const kinds = addable(page.tiles).filter((k) => {
     const part = PART[k];
     const needs = SWITCH[k];
+    const role = ROLE[k];
     const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)}`);
     return (
       (!part || offers(me, part)) &&
       (!needs || !!me?.features?.includes(needs)) &&
+      (!role || can(me?.role, role)) &&
       words.every((w) => text.includes(w))
     );
   });

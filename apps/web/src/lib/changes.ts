@@ -1,6 +1,19 @@
 import { EVERYTHING, type ChangeKind, type Changes } from "@bragnan/client/changes";
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
-import { automationKeys, computerKeys, fileKeys, guidanceKeys, memoryKeys, peopleKeys } from "./api";
+import {
+  automationKeys,
+  bankKeys,
+  billingKeys,
+  calendarKeys,
+  computerKeys,
+  fileKeys,
+  goalsKey,
+  guidanceKeys,
+  healthKeys,
+  memoryKeys,
+  peopleKeys,
+  taskKeys,
+} from "./api";
 import { copyKeys } from "./copies";
 import { pageKeys } from "./pages";
 import { inboxKeys, keys } from "./queryKeys";
@@ -9,7 +22,8 @@ import { tableKeys } from "./tables";
 /** What is read again when something of a kind changed; `ids` when it is about these only. */
 const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   inbox: () => [inboxKeys.all],
-  automations: () => [automationKeys.all],
+  // A reminder is an automation that runs once.
+  automations: () => [automationKeys.all, inboxKeys.reminders],
   computers: () => [computerKeys.all],
   people: () => [peopleKeys.sent, peopleKeys.everyMember, keys.me],
   tables: (ids) =>
@@ -19,8 +33,24 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   // The rows it writes are said by the tables; the card of its import is read with it.
   copies: () => [copyKeys.all],
   guidance: () => [guidanceKeys.all, memoryKeys.everyContext],
-  files: () => [fileKeys.all],
   pages: (ids) => (ids.length === 0 ? [pageKeys.all] : [pageKeys.list, ...ids.map(pageKeys.one)]),
+  // One that an agent proposes waits in the inbox.
+  tasks: () => [taskKeys.all, inboxKeys.all],
+  files: () => [fileKeys.all],
+  calendar: () => [calendarKeys.all],
+  // The map of what is remembered is read when it is opened: it is long to draw, and an import would draw it without end.
+  memory: () => [
+    memoryKeys.status,
+    memoryKeys.everyItem,
+    memoryKeys.finds,
+    memoryKeys.everyPerson,
+    memoryKeys.duplicates,
+    memoryKeys.birthdays,
+  ],
+  health: () => [healthKeys.all],
+  goals: () => [goalsKey],
+  bank: () => [bankKeys.all],
+  spending: () => [billingKeys.budgets, billingKeys.everyUsage],
   comments: (ids) => (ids.length === 0 ? [fileKeys.everyComment] : ids.map(fileKeys.comments)),
 };
 

@@ -1,4 +1,5 @@
 /** What a widget of a page shows (ADR-0260), read as on its own screen. */
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
@@ -22,6 +23,7 @@ import { Text } from "../Text";
 import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import { ServerTile, TerminalTile } from "./server";
 import {
   BankTile,
   BirthdaysTile,
@@ -144,6 +146,10 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       return <HealthTile tone={tone} />;
     case "bank":
       return <BankTile />;
+    case "server":
+      return <ServerTile tone={tone} />;
+    case "terminal":
+      return <TerminalTile />;
   }
 }
 
@@ -222,6 +228,7 @@ function AgendaTile({ tone }: { tone: string }) {
   });
   const events = useQuery({
     queryKey: ["calendar", instance?.id, "events", range],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: range } })),
   });
   if (accounts.data?.accounts.length === 0) return <Note>{t("none")}</Note>;
@@ -270,6 +277,7 @@ function TasksTile() {
   const query = { place: "all", review: false, status: "todo,in_progress", sort: "due" };
   const tasks = useQuery({
     queryKey: ["tasks", instance?.id, query],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query } })),
   });
   const labels = useQuery({

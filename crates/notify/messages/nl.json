@@ -1,5 +1,6 @@
 {
   "open_link": "Open Bragnan: {url}",
+  "page_shared": "{name} heeft deze pagina met je gedeeld.",
   "email_footer": "Je ontvangt deze e-mail omdat e-mailmeldingen aan staan. Wijzig dit in Mijn Bragnan, Meldingen.",
   "digest_subject": "Bragnan: {n} meldingen",
   "digest_intro": "Hier is wat er is gebeurd sinds je laatste samenvatting:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Er zijn vaak te veel werkplaatsen tegelijkertijd open, waardoor sommige verzoeken moeten wachten. “Gezondheid” geeft aan hoeveel deze server zou kunnen hebben en waar dit te wijzigen.",
   "limit_worker_body": "Verzoeken wachten vaak omdat de server al zoveel mogelijk verwerkt. “Gezondheid” geeft aan wat er gedaan kan worden.",
   "sandbox_off_body": "Het start geen programma's meer, dus Bragnan is gestopt met proberen om de server te sparen. De container-engine zegt: {reason}. Gezondheid vertelt wat te doen.",
+  "terminal_title": "{person} heeft een terminal op de server geopend",
+  "terminal_body": "Elke beheerder van de server wordt hiervan op de hoogte gesteld. Als niemand dit verwachtte, schakel de terminal dan uit bij Beheer, Functies en meld de apparaten van dit account af.",
   "model_ending_title": "{model} eindigt op {date}",
   "model_ending_body": "{provider} heeft het aangekondigd en je hebt dit model gekozen. Kies voor die dag een ander model.",
   "model_gone_title": "{model} wordt niet meer aangeboden",
@@ -189,6 +192,7 @@
     "budget": "Het budget voor de maand is op: het begint volgende maand opnieuw, of zodra je het meer geeft.",
     "paused": "Het is te vaak achter elkaar mislukt, dus het is gepauzeerd. Repareer het of hervat het in Automatiseringen.",
     "stopped": "Het is gestopt bij een limiet. Open het verzoek om de rest aan te vragen, of laat deze automatisering de limieten in de instellingen overschrijden.",
+    "kept": "Dagelijkse limiet van wekkingen bereikt ({n}). Wat ze zojuist heeft gevonden, wordt bewaard: Bragnan werkt er morgen aan. Om het nu te hebben, druk je op ‘Nu starten’ in de geschiedenis of verhoog je de limiet.",
     "reasons": {
       "budget": "maandelijks budget bereikt",
       "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",
@@ -236,7 +240,8 @@
     "answer_quantities": "Om de hoeveelheden te wijzigen, zeg dat hier of gebruik de Bragnan-app.",
     "recommended": "aanbevolen",
     "more_rows": "Meer rijen in de Bragnan-app: {n}.",
-    "choose": "Kies"
+    "choose": "Kies",
+    "whole_way": "De hele route in Google Maps"
   },
   "chat": {
     "not_linked": "Deze chat is niet gekoppeld aan een Bragnan-account. Open in Bragnan: Mijn Bragnan → Chats, maak een koppelcode en stuur die hier.",

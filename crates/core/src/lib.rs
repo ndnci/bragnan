@@ -3,6 +3,7 @@
 pub mod accents;
 pub mod access;
 pub mod app_links;
+pub mod backgrounds;
 pub mod blocks;
 pub mod browser_engines;
 pub mod config;

@@ -1,5 +1,6 @@
 {
   "open_link": "Öppna Bragnan: {url}",
+  "page_shared": "{name} har delat den här sidan med dig.",
   "email_footer": "Du får detta e-postmeddelande eftersom e-postaviseringar är påslagna. Ändra det i Min Bragnan, Aviseringar.",
   "digest_subject": "Bragnan: {n} aviseringar",
   "digest_intro": "Här är vad som har hänt sedan din senaste sammanfattning:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "För många verkstäder är ofta öppna samtidigt, så vissa förfrågningar måste vänta. ”Hälsa” anger hur många denna server skulle kunna ha, och var du ändrar det.",
   "limit_worker_body": "Förfrågningar väntar ofta eftersom servern redan arbetar med så många den kan. ”Hälsa” anger vad som kan göras.",
   "sandbox_off_body": "Den startar inga program längre, så Bragnan slutade försöka för att skona servern. Behållarmotorn säger: {reason}. Hälsa säger vad du ska göra.",
+  "terminal_title": "{person} öppnade en terminal på servern",
+  "terminal_body": "Alla administratörer för servern informeras. Om ingen förväntade sig det, stäng av terminalen under Administration, Funktioner och logga ut enheterna från det här kontot.",
   "model_ending_title": "{model} upphör den {date}",
   "model_ending_body": "{provider} meddelade det, och du valde denna modell. Välj en annan före den dagen.",
   "model_gone_title": "{model} erbjuds inte längre",
@@ -189,6 +192,7 @@
     "budget": "Dess budget för månaden är förbrukad: den börjar om nästa månad, eller så snart du ger den mer.",
     "paused": "Den misslyckades för många gånger i rad, så den är pausad. Reparera den eller återuppta den i Automatiseringar.",
     "stopped": "Den stannade vid en gräns. Öppna förfrågan för att be om resten, eller låt den här automatiseringen gå förbi gränserna i dess inställningar.",
+    "kept": "Daglig gräns för uppvaknanden nådd ({n}). Det den just hittade sparas: Bragnan arbetar med det i morgon. För att få det nu, tryck på ”Starta nu” i historiken eller höj gränsen.",
     "reasons": {
       "budget": "månadsbudget nådd",
       "feature_off": "morgonbriefingen är avstängd på denna instans",
@@ -236,7 +240,8 @@
     "answer_quantities": "För att ändra kvantiteterna, säg till här eller använd Bragnan-appen.",
     "recommended": "rekommenderad",
     "more_rows": "Fler rader i Bragnan-appen: {n}.",
-    "choose": "Välj"
+    "choose": "Välj",
+    "whole_way": "Hela vägen i Google Maps"
   },
   "chat": {
     "not_linked": "Denna chatt är inte kopplad till ett Bragnan-konto. Öppna Bragnan, gå till Mitt Bragnan → Chattar, skapa en länkkod och skicka den hit.",

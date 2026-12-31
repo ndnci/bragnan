@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnanı aç: {url}",
+  "page_shared": "{name} bu səhifəni sizinlə paylaşdı.",
   "email_footer": "Bu e-poçtu bildirişlər aktiv olduğu üçün alırsınız. Bunu Mənim Bragnan, Bildirişlər bölməsində dəyişə bilərsiniz.",
   "digest_subject": "Bragnan: {n} bildiriş",
   "digest_intro": "Son xülasənizdən bəri baş verənlər:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Eyni anda çox sayda emalatxana açıq olur, buna görə bəzi sorğular gözləməli olur. “Sağlamlıq”, bu serverin neçə emalatxana ola biləcəyini və onu harada dəyişdirəcəyini deyir.",
   "limit_worker_body": "Sorğular tez-tez gözləyir, çünki server artıq bacardığı qədər işləyir. “Sağlamlıq”, nə edilə biləcəyini deyir.",
   "sandbox_off_body": "Artıq heç bir proqram işə salmır, ona görə də Bragnan serveri qorumaq üçün cəhd etməyi dayandırdı. Konteyner mühərriki deyir: {reason}. Sağlamlıq nə edəcəyini göstərir.",
+  "terminal_title": "{person} serverdə terminal açdı",
+  "terminal_body": "Serverin hər bir administratoruna məlumat verilir. Əgər bunu heç kim gözləmirdisə, İdarəetmə, Funksiyalar bölməsində terminalı söndürün və bu hesabın cihazlarını hesabdan çıxarın.",
   "model_ending_title": "{model} {date} tarixində bitir",
   "model_ending_body": "{provider} bunu elan etdi və siz bu modeli seçdiniz. Həmin gündən əvvəl başqa birini seçin.",
   "model_gone_title": "{model} artıq təklif edilmir",
@@ -189,6 +192,7 @@
     "budget": "Onun aylıq büdcəsi xərclənib: növbəti ayda yenidən başlayacaq və ya ona daha çox verdikdə.",
     "paused": "Ardıcıl olaraq çox dəfə uğursuz oldu, buna görə dayandırılıb. Avtomatlaşdırmalar bölməsində onu bərpa edin və ya davam etdirin.",
     "stopped": "Bir limitdə dayandı. Qalanını istəmək üçün sorğunu açın və ya bu avtomatlaşdırmanın parametrlərindəki limitləri aşmasına icazə verin.",
+    "kept": "Gündəlik oyanma limitinə çatıldı ({n}). İndicə tapdığı saxlanılır: Bragnan sabah onun üzərində işləyəcək. İndi əldə etmək üçün tarixçəsində “İndi başlat” düyməsini basın və ya limiti artırın.",
     "reasons": {
       "budget": "aylıq büdcəyə çatıldı",
       "feature_off": "bu instansiyada səhər brifinqi söndürülüb",
@@ -236,7 +240,8 @@
     "answer_quantities": "Kəmiyyətləri dəyişmək üçün bunu burada deyin və ya Bragnan tətbiqindən istifadə edin.",
     "recommended": "tövsiyə olunan",
     "more_rows": "Bragnan tətbiqində daha çox sətir: {n}.",
-    "choose": "Seçin"
+    "choose": "Seçin",
+    "whole_way": "Bütün marşrut Google Maps-də"
   },
   "chat": {
     "not_linked": "Bu söhbət Bragnan hesabına bağlı deyil. Bragnan'da Mənim Bragnan → Söhbətlər bölməsinə keçin, bir əlaqə kodu yaradın və buraya göndərin.",

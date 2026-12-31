@@ -285,7 +285,8 @@ shows each automation's program and history, pauses it, runs it now or changes h
 runs. A request sent to the assistant on a schedule can still be written by hand. It can tell you
 only what is new, or wait for words you write ("when I speak of the visa, remind me of the photos").
 After a few runs, Bragnan proposes a better request or a calmer schedule, and it writes a corrected
-version of a program that keeps failing: nothing changes before you accept. On an
+version of a program that keeps failing: nothing changes before you accept. An automation that works at night can
+[put the rest of its work off](../operations/automations.md#finishing-later) to the morning. On an
 automation's screen you can let it sign in to a site with a saved login without asking you each
 time; only there, and only you can give it.
 ([Automations](../operations/automations.md),
@@ -324,6 +325,12 @@ Nothing happens until you press, and most answers have no advice at all. The but
 already did is not done twice. If you leave five in a row, it stops for a month. **My Bragnan → Assistant → Advice** turns it off for
 you, and an administrator for everyone in **Administration → Features**. In the terminal, the command to use is written after the answer.
 ([ADR-0230](../architecture/adr/0230-advice-under-an-answer.md))
+
+## Accept everything
+
+Tired of saying yes? In the **+** of the message box, **Accept everything** stops the questions in one conversation, at any moment: Bragnan sends, changes and
+deletes without asking you first. A label shows it as long as it is on. It still asks before it pays, and for a few other things.
+([Accept everything](accept-everything.md), [ADR-0283](../architecture/adr/0283-accept-everything-in-a-conversation.md))
 
 ## Quick or deep thinking
 
@@ -508,6 +515,10 @@ administrators a request and is told of their answer.
   to show it; the values are then read again every few minutes at most, however many visitors there are. When you change the app, you
   decide when visitors see it. Take a page off from the same button, or in **My Bragnan → Devices**. An administrator
   turns this on in **Administration → Features**. ([ADR-0202](../architecture/adr/0202-an-app-on-the-web.md))
+- **A page of yours can be seen by others**: **Share** invites people, or a shared space, to see it or to change it with you. It can
+  also have its own address on the web, with a password and an end if you want them; what it would show to everyone is said before. Your
+  email, your bank, your health and the box to ask Bragnan are never on it. An administrator turns the web part on in **Administration →
+  Features**. ([Pages](pages.md), [ADR-0270](../architecture/adr/0270-pages-shown-to-others.md))
 - **Skills** are reusable procedures. Fifty-nine come with Bragnan, for email, meetings, writing,
   money, travel, home, study and code, kept up to date unless you change them. Others are written by
   you, proposed by Bragnan, imported as a `SKILL.md` or a skill folder with references and scripts, or

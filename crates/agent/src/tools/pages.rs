@@ -1,13 +1,16 @@
 //! Tools of the pages people arrange (ADR-0260): the agent looks at them, makes one, and adds, changes or takes away what they
-//! hold, through the same functions as the API and in the user's scope. A page is deleted with [`super::things`].
+//! hold, through the same functions as the API and in the user's scope. A page is deleted with [`super::things`], and only the
+//! user shares it or puts it on the web (ADR-0270). A change that others would see at once always asks them first: what was read
+//! elsewhere never reaches somebody by a page.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_core::{accents, app_links};
+use bragnan_core::{accents, app_links, backgrounds::READY};
 use bragnan_db::{Tx, db_err};
 use bragnan_files::Query;
+use bragnan_pages::picture::{self, FITS, PictureRequest, VEILS};
 use bragnan_pages::{self as pages, Page, PageRequest, Tile, TileRequest};
 use bragnan_providers::BoxFuture;
 use serde_json::{Map, Value, json};
@@ -17,12 +20,19 @@ use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput
 
 pub const LIST: &str = "list_pages";
 pub const CHANGE: &str = "change_page";
+/// Said by the model of a page that others see: the call then asks the person ([`crate::autonomy::stake`]).
+pub const SEEN: &str = "seen_by_others";
 
 /// Characters of a note or an answer given back.
 const TOLD: usize = 400;
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(ListPages), Arc::new(ChangePage)]
+    vec![Arc::new(ListPages), Arc::new(ChangePage { stores: None })]
+}
+
+/// `change_page` where Files can be read: it puts a picture behind a page too (ADR-0266).
+pub fn with_pictures(stores: Arc<bragnan_files::Stores>) -> Arc<dyn Tool> {
+    Arc::new(ChangePage { stores: Some(stores) })
 }
 
 fn said<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
@@ -57,6 +67,9 @@ fn explained(e: Error) -> ToolError {
                 "too_long" => "too long",
                 "too_many" => "there are already as many as there can be",
                 "exists" => "one is enough: this page has it already",
+                "too_large" => "too large",
+                "not_image" => "not a picture in PNG, JPEG or WebP",
+                "unreadable" => "it cannot be read",
                 _ => "not valid, or not there",
             };
             format!("{}: {why}", f.field)
@@ -141,12 +154,40 @@ fn line(tile: &Tile) -> String {
     format!("- {} · {}{title}{shows}", tile.id, tile.kind)
 }
 
+/// Whose it is, and who else sees it.
+fn seen_by(page: &Page) -> String {
+    let mut said = String::new();
+    if let Some(owner) = &page.owner {
+        said.push_str(&format!(" · shared by {owner}"));
+        if page.access == "see" {
+            said.push_str(", the user can only look at it");
+        }
+    }
+    if page.shared {
+        said.push_str(" · shared with others");
+    }
+    if page.on_the_web {
+        said.push_str(" · on the web");
+    }
+    match &page.picture {
+        Some(p) if p.gone => said.push_str(" · the file of the picture behind it was deleted"),
+        Some(p) => said.push_str(&format!(
+            " · a picture behind it ({}, {}, veil {})",
+            p.ready.as_deref().unwrap_or("from their files"),
+            p.fit,
+            p.veil
+        )),
+        None => {}
+    }
+    said
+}
+
 fn shown(page: &Page) -> String {
     let tiles: Vec<String> = page.tiles.iter().map(line).collect();
     if tiles.is_empty() {
-        format!("{} · empty", link(page))
+        format!("{}{} · empty", link(page), seen_by(page))
     } else {
-        format!("{}\n{}", link(page), tiles.join("\n"))
+        format!("{}{}\n{}", link(page), seen_by(page), tiles.join("\n"))
     }
 }
 
@@ -197,7 +238,7 @@ impl Tool for ListPages {
                     "The user has no page yet. change_page makes one.".to_owned()
                 } else {
                     all.iter()
-                        .map(|p| format!("- {} · {} widgets", link(p), p.tiles.len()))
+                        .map(|p| format!("- {} · {} widgets{}", link(p), p.tiles.len(), seen_by(p)))
                         .collect::<Vec<_>>()
                         .join("\n")
                 },
@@ -210,7 +251,9 @@ impl Tool for ListPages {
 
 // ── change_page ─────────────────────────────────────────────────────────────
 
-struct ChangePage;
+struct ChangePage {
+    stores: Option<Arc<bragnan_files::Stores>>,
+}
 
 /// What each kind shows, for the model: a new kind says it here, a test looks.
 const KINDS: &[(&str, &str)] = &[
@@ -253,6 +296,14 @@ const KINDS: &[(&str, &str)] = &[
     ("spending", "what the models cost this month"),
     ("health", "the health data of the last days"),
     ("bank", "the balance of the accounts"),
+    (
+        "server",
+        "for who runs the instance: what its server uses, and what needs care",
+    ),
+    (
+        "terminal",
+        "for who runs the instance: a terminal of its server, which asks for a code",
+    ),
 ];
 
 /// What a tile shows, as the model says it.
@@ -310,17 +361,32 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         name: CHANGE,
         title: "Make or change a page",
         description: "Makes a page for the user, a screen of their own that keeps things in sight, or changes one: its name, \
-                      its colour, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
-                      goes where there is room; the user moves them on the page. delete_things deletes a page.",
+                      its colour, the picture behind it, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
+                      goes where there is room; the user moves them on the page. delete_things deletes a page. The user shares a page with \
+                      people or puts it on the web on their screen, never you.",
         parameters: json!({
             "type": "object",
             "properties": {
                 "page": { "type": "string", "maxLength": 80, "description": "The page to change, by its name or id; leave it out to make a new one" },
                 "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Of the new page, or its new name" },
                 "colour": { "type": "string", "enum": accents::ACCENTS },
+                "picture": {
+                    "type": "object",
+                    "description": "A picture behind the page. Those who see the page see it, without the file",
+                    "properties": {
+                        "file_id": { "type": "string", "description": "A PNG, JPEG or WebP picture of the user's files, from find_files; leave it out to change how the one there is shown" },
+                        "ready": { "type": "string", "enum": READY, "description": "A photo that comes with Bragnan, instead of a file: when they want a picture and name none of theirs" },
+                        "fit": { "type": "string", "enum": FITS, "description": "fill: covers the page; whole: seen whole; repeat: small and repeated" },
+                        "blurred": { "type": "boolean" },
+                        "veil": { "type": "string", "enum": VEILS, "description": "How much it is covered so that the words are read" },
+                        "remove": { "type": "boolean", "description": "true takes it off" }
+                    },
+                    "additionalProperties": false
+                },
                 "start": { "type": "string", "enum": starts, "description": "What a new page begins with: nothing, what the day holds, or the work under way" },
                 "add": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": add, "required": ["kind"], "additionalProperties": false } },
                 "change": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": change, "required": ["id"], "additionalProperties": false } },
+                SEEN: { "type": "boolean", "description": "true when list_pages says that others see this page: the user is asked first" },
                 "remove": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "Ids of widgets to take away: only when the user asks" }
             },
             "additionalProperties": false
@@ -412,6 +478,11 @@ impl Tool for ChangePage {
             let (mut now, made) = match said(&args, "page") {
                 Some(name) => {
                     let page = page(&mut tx, name).await?;
+                    if args[SEEN] != true && pages::public::seen_by_others(&mut tx, &page).await? {
+                        return Err(ToolError::Invalid(format!(
+                            "others see what is on this page at once: call again with {SEEN} true, and the user is asked first"
+                        )));
+                    }
                     let page = pages::update(&mut tx, page.id, &looks).await.map_err(explained)?;
                     (page, false)
                 }
@@ -438,10 +509,28 @@ impl Tool for ChangePage {
                 let req = wanted(&mut tx, c, None).await?;
                 now = pages::add(&mut tx, now.id, &req).await.map_err(explained)?.0;
             }
+            if args["picture"]["remove"] == true {
+                now = picture::remove(&mut tx, now.id).await.map_err(explained)?;
+            }
             tx.commit().await.map_err(db_err)?;
+            // Read from Files once the rest is done: what is wrong with a picture takes nothing else back.
+            let mut wrong = String::new();
+            if let Some(behind) = args["picture"].as_object()
+                && args["picture"]["remove"] != true
+            {
+                match self.behind(&ctx, now.id, behind).await {
+                    Ok(page) => now = page,
+                    Err(e) => {
+                        wrong = format!(
+                            "\nThe picture was NOT put behind it: {}. Say so, and what is needed.",
+                            e.told()
+                        );
+                    }
+                }
+            }
             Ok(ToolOutput {
                 content: format!(
-                    "{}. Give the user its link.\n{}",
+                    "{}. Give the user its link.\n{}{wrong}",
                     if made { "Made" } else { "Changed" },
                     shown(&now)
                 ),
@@ -453,6 +542,33 @@ impl Tool for ChangePage {
                 subject: Subject::new("page", now.id),
             })
         })
+    }
+}
+
+impl ChangePage {
+    async fn behind(&self, ctx: &ToolCtx, page: Uuid, said: &Map<String, Value>) -> Result<Page, ToolError> {
+        let stores = self
+            .stores
+            .as_ref()
+            .ok_or_else(|| ToolError::Failed("the files cannot be read here".into()))?;
+        let word = |key: &str| said.get(key).and_then(Value::as_str).map(str::to_owned);
+        let file_id = match word("file_id") {
+            Some(id) => Some(
+                Uuid::parse_str(id.trim())
+                    .map_err(|_| ToolError::Invalid("file_id: the id of a file, from find_files".into()))?,
+            ),
+            None => None,
+        };
+        let req = PictureRequest {
+            file_id,
+            ready: word("ready"),
+            fit: word("fit"),
+            blurred: said.get("blurred").and_then(Value::as_bool),
+            veil: word("veil"),
+        };
+        picture::put(&ctx.db, ctx.scope, stores, page, &req)
+            .await
+            .map_err(explained)
     }
 }
 

@@ -1,5 +1,6 @@
 {
   "open_link": "Apri Bragnan: {url}",
+  "page_shared": "{name} ha condiviso questa pagina con te.",
   "email_footer": "Ricevi questa email perché le notifiche via email sono attive. Puoi cambiarlo in Il mio Bragnan, Notifiche.",
   "digest_subject": "Bragnan: {n} notifiche",
   "digest_intro": "Ecco cosa è successo dall'ultimo riepilogo:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Troppe officine sono spesso aperte contemporaneamente, quindi alcune richieste devono attendere. «Salute» indica quante questo server potrebbe avere e dove modificarle.",
   "limit_worker_body": "Le richieste spesso attendono perché il server sta già lavorando al massimo delle sue capacità. «Salute» indica cosa si può fare.",
   "sandbox_off_body": "Non avvia più alcun programma, quindi Bragnan ha smesso di provare per risparmiare il server. Il motore del contenitore dice: {reason}. Salute dice cosa fare.",
+  "terminal_title": "{person} ha aperto un terminale sul server",
+  "terminal_body": "Tutti gli amministratori del server vengono avvisati. Se nessuno se lo aspettava, disattiva il terminale in Amministrazione, Funzionalità e disconnetti i dispositivi di questo account.",
   "model_ending_title": "{model} termina il {date}",
   "model_ending_body": "{provider} lo ha annunciato e tu hai scelto questo modello. Scegline un altro prima di quel giorno.",
   "model_gone_title": "{model} non è più offerto",
@@ -189,6 +192,7 @@
     "budget": "Il suo budget mensile è esaurito: riparte il mese prossimo, oppure non appena gliene dai di più.",
     "paused": "Non è riuscita troppe volte di seguito, quindi è in pausa. Riparala o riprendila in Automazioni.",
     "stopped": "Si è fermata a un limite. Apri la richiesta per chiedere il resto, oppure consenti a questa automazione di superare i limiti nelle sue impostazioni.",
+    "kept": "Limite giornaliero di risvegli raggiunto ({n}). Ciò che ha appena trovato viene conservato: Bragnan ci lavorerà domani. Per averlo subito, premi «Avvia ora» nella sua cronologia oppure aumenta il limite.",
     "reasons": {
       "budget": "budget mensile raggiunto",
       "feature_off": "il riepilogo mattutino è disattivato su questa istanza",
@@ -236,7 +240,8 @@
     "answer_quantities": "Per modificare le quantità, dillo qui o usa l'app Bragnan.",
     "recommended": "consigliato",
     "more_rows": "Più righe nell'app Bragnan: {n}.",
-    "choose": "Scegli"
+    "choose": "Scegli",
+    "whole_way": "Tutto il percorso in Google Maps"
   },
   "chat": {
     "not_linked": "Questa chat non è collegata a un account Bragnan. In Bragnan, apri Il mio Bragnan → Chat, genera un codice di collegamento e invialo qui.",

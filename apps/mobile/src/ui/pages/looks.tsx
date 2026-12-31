@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ACCENTS, accentOn } from "@bragnan/client/accents";
 import { COLUMNS, type Place } from "@bragnan/client/grid";
 import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
+import type { PictureLooks } from "@bragnan/client/pagePicture";
 import { cityOf } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
 import type { Page, PageTile } from "@/pages";
@@ -13,6 +14,7 @@ import { useApi, useApp } from "@/state";
 import { Icon, type IconName } from "../icons";
 import { mix, useTheme } from "../theme";
 import { Text } from "../Text";
+import { Behind } from "./Behind";
 import { SYMBOLS } from "./symbols";
 
 export const TILE_ICONS: Record<TileKind, IconName> = {
@@ -43,6 +45,8 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   spending: "budget",
   health: "heartbeat",
   bank: "bank",
+  server: "computer",
+  terminal: "terminal",
 };
 export const iconOf = (kind: string): IconName => (isTileKind(kind) ? TILE_ICONS[kind] : "puzzle");
 
@@ -145,9 +149,12 @@ const ROWS = 12;
 export function Miniature({
   tiles,
   colour,
+  behind,
 }: {
   tiles: readonly (Place & { kind: string; colour?: string | null })[];
   colour?: string | null;
+  /** The picture it has behind it. */
+  behind?: { path: string; looks: PictureLooks };
 }) {
   const theme = useTheme();
   const tone = useTone();
@@ -158,6 +165,7 @@ export function Miniature({
       importantForAccessibility="no-hide-descendants"
       style={[styles.miniature, { backgroundColor: mix(around, theme.bg, 0.1) }]}
     >
+      {behind && <Behind small {...behind} />}
       {tiles
         .filter((t) => t.y < ROWS)
         .map((tile) => {

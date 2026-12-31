@@ -1,5 +1,23 @@
 {
   "$comment": "Numbers the texts of the apps give. A text writes {$documentMb}, and its catalog gets the value when it is loaded, written as its language writes numbers (packages/i18n/src/limits.ts). The value lives in the code: `file` and `find` say where, and a test compares them (packages/i18n/src/limits.test.ts). `per` divides what the code says (bytes in a megabyte). Those with `measured` come from no constant: a download, what a service needs. When one changes, read the sentences again in the languages whose words follow the number.",
+  "terminalIdleMinutes": {
+    "value": 15,
+    "per": 60,
+    "file": "crates/manager/src/terminal.rs",
+    "find": "IDLE: Duration = Duration::from_secs("
+  },
+  "terminalUnseenSeconds": {
+    "value": 60,
+    "file": "crates/manager/src/terminal.rs",
+    "find": "UNSEEN: Duration = Duration::from_secs("
+  },
+  "terminalLongestHours": {
+    "value": 8,
+    "per": 3600,
+    "file": "crates/manager/src/terminal.rs",
+    "find": "LONGEST: Duration = Duration::from_secs("
+  },
+  "terminalsAtOnce": { "value": 3, "file": "crates/manager/src/terminal.rs", "find": "MOST: usize = " },
   "backupsAsked": { "value": 10, "file": "crates/backups/src/lib.rs", "find": "ASKED: i64 = " },
   "backupsByItself": { "value": 5, "file": "crates/backups/src/lib.rs", "find": "BY_ITSELF: i64 = " },
   "offlineDays": { "value": 30, "file": "apps/web/src/lib/offline/copies.ts", "find": "KEPT_DAYS = " },
@@ -129,6 +147,8 @@
     "file": "crates/automations/src/script.rs",
     "find": "MAX_STATE: usize = "
   },
+  "putOffDays": { "value": 7, "file": "crates/automations/src/later.rs", "find": "MOST_DAYS: i64 = " },
+  "putOffTimes": { "value": 3, "file": "crates/automations/src/later.rs", "find": "TIMES: i64 = " },
   "taskMorning": { "value": 8, "file": "crates/agent/src/alone.rs", "find": "MORNING: i32 = " },
   "tasksAloneADay": { "value": 20, "file": "crates/agent/src/alone.rs", "find": "PER_DAY: i64 = " },
   "phoneCallMinutes": {
@@ -197,6 +217,7 @@
     "file": "crates/vault/src/transfer.rs",
     "find": "MAX_FILE: usize = "
   },
+  "placesPerDay": { "value": 500, "file": "crates/agent/src/tools/places.rs", "find": "MOST_A_DAY: u32 = " },
   "vaultItems": { "value": 5000, "file": "crates/vault/src/transfer.rs", "find": "MAX_ITEMS: usize = " },
   "apiDocumentMb": {
     "value": 12,

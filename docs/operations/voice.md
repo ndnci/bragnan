@@ -16,7 +16,12 @@ The microphone of the message field works in two ways. **Click it** and it liste
 long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
 conversation mode, where nobody presses anything, a pause ends what you say.
 
-When the microphone does not open, or nothing is understood, a message above the message field says so, with **Start again**.
+With this server or a provider, a long dictation is sent in pieces of about half a minute, cut where you pause: its words appear while you still
+speak. A piece that fails is sent again by itself, in parts of about ten seconds. If the server still does not answer, your recording is kept with **Try again**: on your device, so you can close Bragnan and come back. It is
+deleted once its words are there, when you delete it or sign out, and after a week. It is not kept on a device when an administrator turned off
+**Opening without a connection**: it then stays in the page only.
+
+When the microphone does not open, or nothing is understood, a message above the message field says so, with **Start again**. With the voice service, **Dictate with Bragnan** is beside it: this server listens until the page is closed.
 
 **Nothing is recorded on an iPhone or iPad?** With **Your browser**, Safari and the app added to the home screen use the speech
 recognition of the device:
@@ -24,6 +29,11 @@ recognition of the device:
 - turn on **Dictation** in **Settings → General → Keyboard**;
 - allow the microphone and the speech recognition when the device asks. The app added to the home screen may ask again;
 - if it still fails, choose **This server** or a provider in **My Bragnan → Voice**: the device then only records.
+
+**Since iOS 27**, that recognition has a fault: it understands the first dictation, then stops answering until the browser or the app is closed
+([WebKit bug 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)). With the [voice service](#the-voice-service) installed, Bragnan does not use it on
+these iPhones and iPads: this server listens, without anything to choose. Without it, close Bragnan completely and open it again, or use the
+microphone of the keyboard.
 
 ## Talking in real time
 

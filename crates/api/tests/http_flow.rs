@@ -158,7 +158,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "right_click": true, "layout": "instance", "layout_phone": "same", "first_page": "", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "usual_thinking": "auto", "usual_research": false, "usual_check": false, "usual_budget_micros": 0, "usual_minutes": 0, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "right_click": true, "layout": "instance", "layout_phone": "same", "first_page": "", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "usual_thinking": "auto", "usual_research": false, "usual_check": false, "usual_accept_all": false, "usual_budget_micros": 0, "usual_minutes": 0, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -276,7 +276,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "right_click": true, "layout": "instance", "layout_phone": "same", "first_page": "", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "usual_thinking": "auto", "usual_research": false, "usual_check": false, "usual_budget_micros": 0, "usual_minutes": 0, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "right_click": true, "layout": "instance", "layout_phone": "same", "first_page": "", "accent": "instance", "sphere": "layout", "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "corrections_limits": true, "go_on_alone": 0, "tasks_alone": true, "urgent": "all", "together": true, "helpers_talk": true, "memory_tidy": "propose", "memory_tidy_every": "day", "memory_reread": "apply", "memory_daily": 0, "automation_care": true, "sort_files": true, "second_opinion": "free", "advice": true, "usual_thinking": "auto", "usual_research": false, "usual_check": false, "usual_accept_all": false, "usual_budget_micros": 0, "usual_minutes": 0, "hide_personal": false, "hidden_features": [], "hidden_words": [], "health_online": false, "header": [], "timezone_guessed": false, "timezone_kept": "" })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");
@@ -3736,6 +3736,28 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
                      INSERT INTO file_comments (id, tenant_id, file_id, author_id, body)
                        SELECT gen_random_uuid(), $2, id, $3, 'Which day?' FROM f"
                 }
+                "tasks" => {
+                    "INSERT INTO tasks (id, tenant_id, workspace_id, title, created_by) VALUES ($1, $2, $4, 'Water them', $3)"
+                }
+                "health" => {
+                    "INSERT INTO health_days (id, tenant_id, user_id, source, day, steps)
+                       SELECT $1, $2, $3, 'android', '2027-05-01', 4000 WHERE $4::uuid IS NOT NULL"
+                }
+                "health again" => {
+                    "UPDATE health_days SET steps = 5000 WHERE tenant_id = $2 AND user_id = $3 AND id <> $1 AND $4::uuid IS NOT NULL"
+                }
+                "goals" => {
+                    "INSERT INTO goals (id, tenant_id, workspace_id, user_id, goal, max_turns) VALUES ($1, $2, $4, $3, 'A garden', 3)"
+                }
+                "memory" => {
+                    "INSERT INTO memory_items (id, tenant_id, workspace_id, user_id, layer, content, status, author, content_hash)
+                       VALUES ($1, $2, $4, $3, 'semantic', 'Has a garden', 'confirmed', 'user', 'h')"
+                }
+                // What Bragnan writes for itself: nobody is told.
+                "memory read" => {
+                    "UPDATE memory_items SET last_used_at = now()
+                       WHERE tenant_id = $2 AND user_id = $3 AND workspace_id = $4 AND id <> $1"
+                }
                 _ => {
                     "INSERT INTO notifications (id, tenant_id, user_id, kind, title) SELECT $1, $2, $3, 'task.reminder', 'Water them' WHERE $4::uuid IS NOT NULL"
                 }
@@ -3768,10 +3790,21 @@ async fn what_changed_is_told_to_whom_it_concerns_and_to_nobody_else() {
     }
     // The stream says `all` once when the server has just begun to listen.
     seen.remove("all");
+    // The comment came with its file.
     assert_eq!(
         json!(seen),
         json!({ "inbox": [], "tables": [table], "comments": [file], "files": [] })
     );
+
+    for kind in ["tasks", "health", "goals", "memory"] {
+        told(kind).await;
+        let seen = next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await;
+        assert_eq!(json!(seen), json!({ kind: [] }));
+    }
+    told("memory read").await;
+    told("health again").await;
+    let seen = next_event::<serde_json::Map<String, Value>>(&mut stream, "changed").await;
+    assert_eq!(json!(seen), json!({ "health": [] }));
 }
 
 #[tokio::test]

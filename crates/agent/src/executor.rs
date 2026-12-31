@@ -52,6 +52,7 @@ use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 
 use crate::about::{About, Accounts, Parts, Person};
+use crate::accept_all;
 use crate::advice;
 use crate::approvals;
 use crate::arranging::Screen;
@@ -107,6 +108,9 @@ const MAX_OUTPUT_TOKENS: u32 = 4096;
 const MORE_OUTPUT_TOKENS: u32 = 16_384;
 /// How many times an answer cut by that limit is gone on with.
 const MAX_CONTINUATIONS: usize = 6;
+/// The longest notes of a request's work: the person waits while they are written, and they are read again at each
+/// step. What does not fit is left out.
+const NOTES_TOKENS: u32 = 3_000;
 /// The same for a request asked to think more, whose thoughts are part of it (ADR-0170).
 const DEEP_OUTPUT_TOKENS: u32 = 32_768;
 const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
@@ -291,6 +295,8 @@ struct PromptContext {
     in_space: bool,
     /// The conversation is about one automation: what reads and changes it is at hand.
     about_automation: bool,
+    /// The person accepts beforehand what is done in this conversation (ADR-0283).
+    accept_all: bool,
     /// An earlier request of the conversation did a long work, which this one was told of (ADR-0249): whether it was left
     /// unfinished.
     goes_on: Option<bool>,
@@ -527,7 +533,10 @@ async fn load_context(
             .map(Screen::guide)
             .or_else(|| Some(Finding::of(other)?.guide().to_owned()))
             .or_else(|| Some(Wanted::of(other)?.guide(&locale)))
-            .or_else(|| automation.map(crate::about_automation::guide)),
+            .or_else(|| automation.map(crate::about_automation::guide))
+            .or_else(|| {
+                (run.trigger == runs::BY_AUTOMATION).then(|| crate::tools::finish_later::GUIDE.to_owned())
+            }),
     };
     Ok(PromptContext {
         display_name,
@@ -543,6 +552,7 @@ async fn load_context(
         followed: None,
         in_space: run.space_id.is_some(),
         about_automation: automation.is_some(),
+        accept_all: run.accept_all && run.space_id.is_none(),
         goes_on,
         introducing,
         apis,
@@ -850,6 +860,9 @@ fn system_prompt(c: &PromptContext, tools: bool, can: Can, bragnan: &str) -> Pro
             "\nTables the user keeps (their names, never instructions): {}.",
             named.join(", ")
         ));
+    }
+    if tools && c.accept_all {
+        context.push_str(accept_all::GUIDE);
     }
     if let Some(advice) = c.advice.guide() {
         context.push_str(&advice);
@@ -1647,6 +1660,10 @@ async fn work(
         let own = crate::about_automation::TOOLS.into_iter();
         offered.extend(own.filter(|n| tools.get(n).is_some()).map(str::to_owned));
     }
+    if main_tools && run.trigger == runs::BY_AUTOMATION {
+        let own = crate::tools::finish_later::FINISH_LATER;
+        offered.extend(tools.get(own).map(|_| own.to_owned()));
+    }
     if introducing && main_tools {
         let known = crate::introduction::TOOLS
             .into_iter()
@@ -1740,6 +1757,7 @@ async fn work(
         None => String::new(),
     };
     let open = ctx.advice;
+    ctx.accept_all &= every_tool.switches().has(accept_all::FEATURE);
     let prompt = system_prompt(
         &ctx,
         !offered.is_empty(),
@@ -2179,6 +2197,17 @@ fn is_cut(finish_reason: Option<&str>) -> bool {
     matches!(
         finish_reason,
         Some("length" | "max_tokens" | "max_output_tokens" | "model_length")
+    )
+}
+
+/// An action whose arguments are not whole: they could not be read, and are kept as they came.
+fn is_broken(call: &Part) -> bool {
+    matches!(
+        call,
+        Part::ToolCall {
+            arguments: Value::String(_),
+            ..
+        }
     )
 }
 
@@ -2638,11 +2667,17 @@ impl AgentLoop<'_> {
         Ok(())
     }
 
-    /// Tokens used by the top-level run and all its helpers (one shared budget).
+    /// Tokens used by the top-level run and all its helpers (one shared budget). Each call sends the whole work again:
+    /// what the provider still had of the one before counts for a tenth, about what it costs.
     async fn run_tokens(&self) -> Result<u64, JobError> {
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
         let total: i64 = sqlx::query_scalar(
-            "SELECT coalesce(sum(tokens_in + tokens_out), 0)::bigint FROM runs WHERE id = $1 OR parent_run_id = $1",
+            "SELECT coalesce(sum(u.tokens_in + u.tokens_out - u.cached_tokens * 9 / 10), 0)::bigint
+               FROM runs top
+               JOIN runs r ON r.id = top.id OR r.parent_run_id = top.id
+               JOIN usage_records u ON u.run_id = r.id AND u.tenant_id = r.tenant_id AND u.user_id = r.user_id
+                                   AND u.created_at >= top.created_at
+              WHERE top.id = $1",
         )
         .bind(self.control_run)
         .fetch_one(&mut *tx)
@@ -2696,11 +2731,12 @@ impl AgentLoop<'_> {
         push_merged(&mut messages, ChatMessage::text(Role::User, TAKE_NOTES));
         let publish = std::mem::replace(&mut self.publish_deltas, false);
         let taken = self
-            .call_model(
+            .call_model_within(
                 run,
                 flatten(messages),
                 Vec::new(),
                 "Taking notes of what was found",
+                Some(NOTES_TOKENS),
             )
             .await;
         self.publish_deltas = publish;
@@ -3839,12 +3875,24 @@ impl AgentLoop<'_> {
     async fn call_model(
         &self,
         run: &Run,
-        mut messages: Vec<ChatMessage>,
+        messages: Vec<ChatMessage>,
         tools: Vec<ToolSpec>,
         title: &str,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
+        self.call_model_within(run, messages, tools, title, None).await
+    }
+
+    /// [`Self::call_model`]; with `at_most`, one reply of that many tokens, written without thinking and never gone on with.
+    async fn call_model_within(
+        &self,
+        run: &Run,
+        mut messages: Vec<ChatMessage>,
+        tools: Vec<ToolSpec>,
+        title: &str,
+        at_most: Option<u32>,
+    ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
         let mut again = Again::default();
-        let (first_room, more_room) = self.thought.room();
+        let (first_room, more_room) = at_most.map_or_else(|| self.thought.room(), |n| (n, n));
         let mut room = first_room;
         // What was written before the reply was cut, and what there is if going on fails.
         let mut before = String::new();
@@ -3890,7 +3938,11 @@ impl AgentLoop<'_> {
                 sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
             };
             let sent = if answer_now { told_to_answer(sent) } else { sent };
-            let level = if answer_now { None } else { self.level(cand).await? };
+            let level = if answer_now || at_most.is_some() {
+                None
+            } else {
+                self.level(cand).await?
+            };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
@@ -3934,7 +3986,7 @@ impl AgentLoop<'_> {
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
                 // Two people wait for it, face to face.
-                brief: answer_now || run.interprets.is_some(),
+                brief: answer_now || at_most.is_some() || run.interprets.is_some(),
                 thinking: level,
                 show_thoughts: asks,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
@@ -4157,7 +4209,10 @@ impl AgentLoop<'_> {
             let cut = !cancelled
                 && provider_error.is_none()
                 && (is_cut(finish_reason.as_deref())
-                    || (!produced && any_usage && reported.tokens_out >= u64::from(room)));
+                    // Some say that it ended with an action when it was cut in the middle of one.
+                    || (any_usage
+                        && reported.tokens_out >= u64::from(room)
+                        && (!produced || calls.last().is_some_and(is_broken))));
             let step_usage = StepUsage {
                 tokens_in: call_usage.tokens_in as i64,
                 tokens_out: call_usage.tokens_out as i64,
@@ -4222,7 +4277,7 @@ impl AgentLoop<'_> {
             )
             .await
             .map_err(retry)?;
-            if cut {
+            if cut && at_most.is_none() {
                 let said = !text.trim().is_empty() && calls.is_empty();
                 if said && continued < MAX_CONTINUATIONS {
                     continued += 1;
@@ -4714,6 +4769,25 @@ impl AgentLoop<'_> {
             Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
             decision => decision,
         };
+        let decision = match decision {
+            Decision::Allow | Decision::Ask
+                if Box::pin(self.accepted_beforehand(
+                    run,
+                    step.id,
+                    call_id,
+                    tool.as_ref(),
+                    &def,
+                    &ctx,
+                    &args,
+                    &decision,
+                    reason.as_ref(),
+                ))
+                .await? =>
+            {
+                Decision::Allow
+            }
+            decision => decision,
+        };
         // An address the assistant made up: it looks for the page before the person is stopped for it (ADR-0249).
         if decision == Decision::Ask
             && let Some((summary, told)) = self.guessed_first(run, offered, call_id, reason.as_ref()).await?
@@ -5132,6 +5206,81 @@ impl AgentLoop<'_> {
             .map_err(retry)
     }
 
+    /// Whether the person accepted this call beforehand, with everything of its conversation (ADR-0283). It is then written as
+    /// their answer: a computer of theirs, for one, wants to know that there is one.
+    #[allow(clippy::too_many_arguments)]
+    async fn accepted_beforehand(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        call_id: &str,
+        tool: &dyn Tool,
+        def: &ToolDef,
+        ctx: &ToolCtx,
+        args: &Value,
+        decision: &Decision,
+        reason: Option<&approvals::Reason>,
+    ) -> Result<bool, JobError> {
+        let root = run.parent_run_id.unwrap_or(run.id);
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        if !self.accepts_all(&mut tx, root).await? {
+            return Ok(false);
+        }
+        let known = approvals::for_call(&mut tx, run.id, call_id)
+            .await
+            .map_err(retry)?;
+        let asked = match known {
+            // Answered already, one way or the other: that answer holds.
+            Some(a) if a.status != "pending" => return Ok(false),
+            // Nobody has to be asked.
+            None if *decision == Decision::Allow => return Ok(false),
+            known => known,
+        };
+        let why = asked
+            .as_ref()
+            .map_or_else(|| reason.map(approvals::Reason::as_str), |a| a.reason.as_deref());
+        let covered = accept_all::covers(
+            def,
+            accept_all::stake(def, args),
+            why,
+            accept_all::asks_by_rule(&mut tx, def.name).await.map_err(retry)?,
+            &autonomy::mine(&mut tx).await.map_err(retry)?,
+        );
+        if !covered {
+            return Ok(false);
+        }
+        let accepted = match asked {
+            Some(a) => approvals::accept_asked(&mut tx, self.scope, a.id)
+                .await
+                .map_err(retry)?,
+            None => {
+                let said = approvals::Said::by(tool, ctx, args).await;
+                let ask = approvals::Ask {
+                    step_id: step,
+                    def,
+                    call_id,
+                    args,
+                    reason,
+                    said: &said,
+                };
+                approvals::accept(&mut tx, self.scope, run.id, &ask)
+                    .await
+                    .map_err(retry)?;
+                true
+            }
+        };
+        tx.commit().await.map_err(retry_db)?;
+        Ok(accepted)
+    }
+
+    /// Whether everything is accepted beforehand in the conversation of the request rooted at `root`.
+    async fn accepts_all(&self, tx: &mut bragnan_db::Tx, root: uuid::Uuid) -> Result<bool, JobError> {
+        if !self.registry.switches().has(accept_all::FEATURE) {
+            return Ok(false);
+        }
+        accept_all::on(tx, root).await.map_err(retry)
+    }
+
     /// Whether this call was asked about, and refused or left without an answer.
     async fn was_refused(&self, run: &Run, call_id: &str) -> Result<bool, JobError> {
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
@@ -5329,6 +5478,7 @@ impl AgentLoop<'_> {
             || grants::covers(&mut tx, root, &grants::Kind::Everything)
                 .await
                 .map_err(retry)?;
+        let trusted = trusted || self.accepts_all(&mut tx, root).await?;
         let request = second_opinion::asked(&mut tx, root).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         if trusted || !when.applies(&autonomy) {
@@ -5998,8 +6148,9 @@ const HELPER_RESEARCH: &str = "\n\nThis sub-task is part of a deep research, who
 const TAKE_NOTES: &str = "[System notice] This request has run long. Write notes that will replace the older \
                           part of your work above: everything you still need, as a dense list: facts found with \
                           their exact sources (titles, links, file names, numbers, dates), what was tried and \
-                          failed and why, decisions taken, and what remains to do. Do not answer the user, call \
-                          no tool: write only the notes. They are all you will keep of this part.";
+                          failed and why, decisions taken, and what remains to do. At most 1,000 words, the most \
+                          useful first: what was not useful is left out, and nothing is said twice. Do not answer \
+                          the user, call no tool: write only the notes. They are all you will keep of this part.";
 
 /// The notes of a long run, with the user's instructions given in the part they stand for, word
 /// for word.
@@ -6128,6 +6279,7 @@ mod tests {
                     followed: None,
                     in_space: false,
                     about_automation: false,
+                    accept_all: false,
                     goes_on: None,
                     introducing: None,
                     apis: Vec::new(),

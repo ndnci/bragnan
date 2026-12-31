@@ -162,9 +162,17 @@ impl Unit {
             "oidc" | "saml" | "ldap" | "robot_check" | "app_registries" | "app_publishers"
             | "trusted_proxies" | "webhooks" | "sandbox_machines" | "video_sites" => Accept::Never,
             // What Bragnan may reach on the private network, and when its own version changes.
-            // How many wrong passwords are accepted.
-            "sign_in_tries" | "private_mail" | "private_calendars" | "private_apis" | "private_mcp"
-            | "private_vaults" | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
+            // How many wrong passwords are accepted, and how long a code opens the terminal of the server.
+            "sign_in_tries"
+            | "server_terminal_code"
+            | "private_mail"
+            | "private_calendars"
+            | "private_apis"
+            | "private_mcp"
+            | "private_vaults"
+            | "private_ssh"
+            | "update_channel"
+            | "auto_updates" => Accept::Password,
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
@@ -342,6 +350,20 @@ pub const UNITS: &[Unit] = &[
             field("tries", "BRAGNAN_SIGN_IN_TRIES", number(3, 100)).or("10"),
             field("minutes", "BRAGNAN_SIGN_IN_WAIT_MINUTES", number(1, 1440)).or("5"),
         ],
+    },
+    // How long a code of the authenticator app is good for other terminals of the server (ADR-0284). The manager never
+    // goes past the last one, whatever this says.
+    Unit {
+        id: "server_terminal_code",
+        group: Group::Limits,
+        sensitive: true,
+        anchor: None,
+        fields: &[field(
+            "minutes",
+            "BRAGNAN_SERVER_TERMINAL_CODE_MINUTES",
+            Kind::Choice(&["0", "15", "60", "240", "480"]),
+        )
+        .or("60")],
     },
     Unit {
         id: "robot_check",
@@ -968,6 +990,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_PUBLIC_APPS", "off")],
     ),
     feature(
+        "feature_public_pages",
+        &[switch("BRAGNAN_FEATURE_PUBLIC_PAGES", "off")],
+    ),
+    feature(
         "feature_group_spaces",
         &[switch("BRAGNAN_FEATURE_GROUP_SPACES", "off")],
     ),
@@ -1010,6 +1036,10 @@ pub const UNITS: &[Unit] = &[
         "feature_self_check",
         &[switch("BRAGNAN_FEATURE_SELF_CHECK", "on")],
     ),
+    feature(
+        "feature_accept_all",
+        &[switch("BRAGNAN_FEATURE_ACCEPT_ALL", "on")],
+    ),
     feature("feature_advice", &[switch("BRAGNAN_FEATURE_ADVICE", "on")]),
     feature(
         "feature_compare_models",
@@ -1034,6 +1064,7 @@ pub const UNITS: &[Unit] = &[
     feature("feature_tables", &[switch("BRAGNAN_FEATURE_TABLES", "on")]),
     feature("feature_pages", &[switch("BRAGNAN_FEATURE_PAGES", "on")]),
     feature("feature_weather", &[switch("BRAGNAN_FEATURE_WEATHER", "on")]),
+    feature("feature_maps", &[switch("BRAGNAN_FEATURE_MAPS", "on")]),
     feature(
         "feature_tasks_alone",
         &[switch("BRAGNAN_FEATURE_TASKS_ALONE", "on")],
@@ -1124,6 +1155,10 @@ pub const UNITS: &[Unit] = &[
     feature(
         "feature_phone_widgets",
         &[switch("BRAGNAN_FEATURE_PHONE_WIDGETS", "on")],
+    ),
+    feature(
+        "feature_server_terminal",
+        &[switch("BRAGNAN_FEATURE_SERVER_TERMINAL", "off")],
     ),
     feature(
         "feature_security_check",
@@ -1331,6 +1366,12 @@ pub const UNITS: &[Unit] = &[
             ),
         ],
     },
+    // Where the assistant looks for places (ADR-0280): the public Photon, unless an administrator has their own.
+    alone(
+        "places",
+        Group::Services,
+        &[field("url", "BRAGNAN_PLACES_URL", Kind::Text)],
+    ),
     // Where small models are trained on examples (ADR-0114). The key only ever goes to Together AI.
     Unit {
         id: "together",
@@ -1705,13 +1746,21 @@ mod tests {
                 Accept::Password => assert!(u.sensitive && !secret, "{}", u.id),
                 // Its screen asks for the password by itself when it must.
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
-                // address is where people's notifications go; whether this installation is counted, and
+                // address is where people's notifications go; the service of places, which is told what people
+                // look for; whether this installation is counted, and
                 // whether the browser hides that a program drives it, which are answered where they
                 // are explained. A feature that opens a way in, or lets something out, is read about first.
                 Accept::Screen => assert!(
                     secret
                         || u.feature().is_some_and(|f| f.sensitive)
-                        || ["signal", "gotify", "install_count", "browser_camouflage"].contains(&u.id),
+                        || [
+                            "signal",
+                            "gotify",
+                            "places",
+                            "install_count",
+                            "browser_camouflage"
+                        ]
+                        .contains(&u.id),
                     "{} could be applied: say so in accept()",
                     u.id
                 ),

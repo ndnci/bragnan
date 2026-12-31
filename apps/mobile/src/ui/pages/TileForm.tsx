@@ -45,6 +45,8 @@ const AT_ONCE: readonly TileKind[] = [
   "spending",
   "health",
   "bank",
+  "server",
+  "terminal",
 ];
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
@@ -61,7 +63,10 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   weather: "weather",
   health: "health_data",
   bank: "bank_accounts",
+  terminal: "server_terminal",
 };
+/** Those for who runs the instance. */
+const RUNS_IT: readonly TileKind[] = ["server", "terminal"];
 /** The parts that are always there when the instance does not name them. */
 const NAMED = ["tables"];
 
@@ -108,6 +113,7 @@ function Kinds({
     const part = PART[k];
     const here = !part || !NAMED.includes(part) || !!me.data?.features?.includes(part);
     const needs = SWITCH[k];
+    if (RUNS_IT.includes(k) && !me.data?.role.capabilities.includes("server")) return false;
     const text = fold(`${t(`kinds.${k}.name`)} ${aboutOf(k)}`);
     return here && (!needs || !!me.data?.features?.includes(needs)) && words.every((w) => text.includes(w));
   });

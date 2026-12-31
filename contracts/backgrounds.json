@@ -1,0 +1,81 @@
+{
+  "note": "The photos that come with Bragnan, to put behind a page (ADR-0266). All are CC0 1.0, dedicated to the public domain. The web app serves them from apps/web/public/backgrounds; an id is never taken away, because pages keep it.",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "pictures": [
+    {
+      "id": "lisbon",
+      "author": "David Marcu",
+      "source": "https://commons.wikimedia.org/wiki/File:Lisbon,_Portugal_(Unsplash_Brj1YY8FoD4).jpg"
+    },
+    {
+      "id": "sea",
+      "author": "Ameen Fahmy",
+      "source": "https://commons.wikimedia.org/wiki/File:Ocean_foam_on_a_sand_beach_(Unsplash).jpg"
+    },
+    {
+      "id": "mountains",
+      "author": "Aman Dhakal",
+      "source": "https://commons.wikimedia.org/wiki/File:Mountain_High_(Unsplash).jpg"
+    },
+    {
+      "id": "forest",
+      "author": "Alex Holyoake",
+      "source": "https://commons.wikimedia.org/wiki/File:Forest_path_in_Scotland_(Unsplash).jpg"
+    },
+    {
+      "id": "ferns",
+      "author": "Jan Erik Waider",
+      "source": "https://commons.wikimedia.org/wiki/File:Fern,_New_Zealand_(Unsplash).jpg"
+    },
+    {
+      "id": "tulips",
+      "author": "Gábor Juhász",
+      "source": "https://commons.wikimedia.org/wiki/File:Tulip-bouquet-vienna_(Unsplash).jpg"
+    },
+    {
+      "id": "desert",
+      "author": "Piotr Chrobot",
+      "source": "https://commons.wikimedia.org/wiki/File:Desert_(Unsplash).jpg"
+    },
+    {
+      "id": "balloon",
+      "author": "Aaron Burden",
+      "source": "https://commons.wikimedia.org/wiki/File:Colorful_hot_air_balloon_in_flight_(Unsplash).jpg"
+    },
+    {
+      "id": "stars",
+      "author": "Jeremy Thomas",
+      "source": "https://commons.wikimedia.org/wiki/File:Colorful_galaxy_(Unsplash).jpg"
+    },
+    {
+      "id": "aurora",
+      "author": "Alan Labisch",
+      "source": "https://commons.wikimedia.org/wiki/File:Colorful_aurora_borealis_(Unsplash).jpg"
+    },
+    {
+      "id": "city",
+      "author": "Zoltan Kovacs",
+      "source": "https://commons.wikimedia.org/wiki/File:City_from_docks_at_night_(Unsplash).jpg"
+    },
+    {
+      "id": "lights",
+      "author": "Gabriel Santiago",
+      "source": "https://commons.wikimedia.org/wiki/File:Bokeh_effect_(Unsplash).jpg"
+    },
+    {
+      "id": "facade",
+      "author": "Scott Webb",
+      "source": "https://commons.wikimedia.org/wiki/File:Colorful_(Unsplash).jpg"
+    },
+    {
+      "id": "wood",
+      "author": "Steve Richey",
+      "source": "https://commons.wikimedia.org/wiki/File:Leaves@planks(bySteveRichey).JPG"
+    },
+    {
+      "id": "coffee",
+      "author": "Ali Inay",
+      "source": "https://commons.wikimedia.org/wiki/File:Coffee_on_a_concrete_surface_(Unsplash).jpg"
+    }
+  ]
+}

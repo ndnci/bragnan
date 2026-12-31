@@ -35,9 +35,11 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use anyhow::{Context as _, Result, bail};
+use bragnan_core::backgrounds::READY;
 use bragnan_paired::http::{self, Client};
 use bragnan_paired::store::Store;
 use bragnan_paired::{Program, pair};
+use clap::builder::PossibleValuesParser;
 use clap::{Args, Parser, Subcommand};
 
 use crate::show::{Ink, clean};
@@ -85,6 +87,9 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// It stops asking you before it acts in this conversation, but for a few things such as paying
+    #[arg(long)]
+    accept_all: bool,
     /// The message is a goal: your assistant goes on by itself, turn after turn, until it is reached
     #[arg(long, conflicts_with = "private")]
     goal: bool,
@@ -440,6 +445,13 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// In its conversation, what your assistant does is accepted beforehand, but for a few things such as paying; what waits goes on
+    Accept {
+        request: String,
+        /// It asks you again before it acts
+        #[arg(long)]
+        off: bool,
+    },
     /// It cannot wait: your other requests stop where they are, and go on by themselves after it
     Urgent {
         request: String,
@@ -770,6 +782,14 @@ enum AutomationCmd {
     Resume { automation: String },
     /// Runs one now
     Run { automation: String },
+    /// What one put off to a later time: starts it now, or cancels it (`show` lists them)
+    Later {
+        automation: String,
+        #[arg(value_parser = ["start", "cancel"])]
+        action: String,
+        /// The end of its id, when several wait; the next one otherwise
+        run: Option<String>,
+    },
     /// Shows what waits for you, the change Bragnan proposes or a program, and approves it
     Approve {
         automation: String,
@@ -1001,12 +1021,69 @@ enum PageCmd {
     },
     /// Choose the one that opens when you come to Bragnan; without a page, the home screen does
     First { page: Option<String> },
+    /// Put a picture behind one, of Files or ready to use, or none; without one, change how the one there is shown
+    Picture {
+        page: String,
+        /// Its name or its id, or none to take the picture off
+        #[arg(value_name = "FILE|none")]
+        file: Option<String>,
+        /// A photo that comes with Bragnan
+        #[arg(long, conflicts_with = "file", value_parser = PossibleValuesParser::new(READY))]
+        ready: Option<String>,
+        /// How it is placed: it covers the page, is seen whole, or is repeated
+        #[arg(long, value_parser = ["fill", "whole", "repeat"])]
+        fit: Option<String>,
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        blur: Option<String>,
+        /// How much it is covered, so that the words on it are read
+        #[arg(long, value_parser = ["light", "medium", "strong"])]
+        veil: Option<String>,
+    },
     /// Delete one, with what is on it
     Delete {
         page: String,
         /// Without asking
         #[arg(long)]
         yes: bool,
+    },
+    /// Share one with a person or a shared space; without a name, who sees it and who it can be shared with
+    Share {
+        page: String,
+        #[arg(value_name = "PERSON|SPACE")]
+        with: Option<String>,
+        /// They may change it too, and not only see it
+        #[arg(long)]
+        change: bool,
+        /// Stop sharing it with them
+        #[arg(long, requires = "with", conflicts_with = "change")]
+        stop: bool,
+    },
+    /// Take one that somebody shared with you off your list
+    Leave { page: String },
+    /// Put one on the web, where anyone who has its address opens it; without one, those that are there
+    Web {
+        page: Option<String>,
+        /// Whether visitors see each change you make to it
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        follow: Option<String>,
+        /// Ask visitors for a password, which you type now
+        #[arg(long)]
+        password: bool,
+        /// Ask for none any more
+        #[arg(long, conflicts_with = "password")]
+        no_password: bool,
+        /// Whether search engines may list it
+        #[arg(long, value_name = "on|off", value_parser = ["on", "off"])]
+        listed: Option<String>,
+        /// The last day it is there, such as 2027-07-14, or never
+        #[arg(long, value_name = "DAY|never")]
+        until: Option<String>,
+        /// Open it at one of the domains kept for pages, or none for its address on the main one
+        #[arg(long, value_name = "NAME|none")]
+        domain: Option<String>,
+        /// Take it off the web
+        #[arg(long)]
+        stop: bool,
     },
 }
 
@@ -1216,6 +1293,7 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        accept: args.accept_all.then_some(true),
         goal: args.goal,
         budget: args.budget,
         minutes: args.minutes,
@@ -1356,6 +1434,16 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Accept { request, off }) => {
+                let id = things::request(c, Some(&request)).await?;
+                things::accept_all(c, &id, !off).await?;
+                let words = if off {
+                    "It asks you again before it acts."
+                } else {
+                    "It acts without asking you in this conversation, but for a few things such as paying."
+                };
+                out.done(&serde_json::json!({ "id": id, "accept_all": !off }), words);
+            }
             Some(RequestCmd::Urgent { request, off }) => {
                 things::urgent(c, &request, !off, out).await?;
             }
@@ -1533,6 +1621,11 @@ async fn run(cli: Cli) -> Result<u8> {
                 automations::pause(c, &automation, false, out).await?;
             }
             Some(AutomationCmd::Run { automation }) => automations::run(c, &automation, out).await?,
+            Some(AutomationCmd::Later {
+                automation,
+                action,
+                run,
+            }) => automations::later(c, &automation, action == "start", run.as_deref(), out).await?,
             Some(AutomationCmd::Approve {
                 automation,
                 always,
@@ -1583,7 +1676,56 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
             Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
+            Some(PageCmd::Picture {
+                page,
+                file,
+                ready,
+                fit,
+                blur,
+                veil,
+            }) => {
+                let looks = serde_json::json!({
+                    "ready": ready,
+                    "fit": fit,
+                    "blurred": blur.map(|b| b == "on"),
+                    "veil": veil,
+                });
+                pages::picture(c, &page, file.as_deref(), looks, out).await?
+            }
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
+            Some(PageCmd::Share {
+                page,
+                with,
+                change,
+                stop,
+            }) => match with {
+                None => pages::shares(c, &page, out).await?,
+                Some(who) if stop => pages::stop_sharing(c, &page, &who, out).await?,
+                Some(who) => pages::share(c, &page, &who, change, out).await?,
+            },
+            Some(PageCmd::Leave { page }) => pages::leave(c, &page, out).await?,
+            Some(PageCmd::Web { page: None, .. }) => pages::on_the_web(c, out).await?,
+            Some(PageCmd::Web {
+                page: Some(page),
+                follow,
+                password,
+                no_password,
+                listed,
+                until,
+                domain,
+                stop,
+            }) => {
+                let how = pages::Web {
+                    follow: follow.map(|f| f == "on"),
+                    password,
+                    no_password,
+                    listed: listed.map(|l| l == "on"),
+                    until,
+                    domain,
+                    stop,
+                };
+                pages::web(c, &page, how, out).await?;
+            }
         },
         Cmd::Tables { action, search } => match action {
             None => tables::list(c, search.as_deref(), out).await?,

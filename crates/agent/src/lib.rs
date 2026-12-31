@@ -15,6 +15,7 @@ pub mod said;
 
 pub mod about;
 pub mod about_automation;
+pub mod accept_all;
 pub mod activity;
 pub mod advice;
 pub mod alone;

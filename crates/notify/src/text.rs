@@ -11,6 +11,8 @@ use std::sync::LazyLock;
 pub struct Texts {
     /// `{url}`
     pub open_link: &'static str,
+    /// Somebody shares a page with the person: `{name}`
+    pub page_shared: &'static str,
     pub email_footer: &'static str,
     /// `{n}`
     pub digest_subject: &'static str,
@@ -73,6 +75,9 @@ pub struct Texts {
     /// `{domain}`: something still calls a former main domain (ADR-0265).
     pub domain_former_title: &'static str,
     pub domain_former_body: &'static str,
+    /// `{person}` opened a terminal of the server (ADR-0263).
+    pub terminal_title: &'static str,
+    pub terminal_body: &'static str,
     /// `{model}`, `{date}`: a model someone chose is about to end (ADR-0168), then `{provider}`.
     pub model_ending_title: &'static str,
     pub model_ending_body: &'static str,
@@ -337,6 +342,8 @@ pub struct AutomationTexts {
     pub paused: &'static str,
     /// After the answer of a run that a limit stopped.
     pub stopped: &'static str,
+    /// A program found something after its last wake of the day: `{n}`
+    pub kept: &'static str,
     /// Why a run failed, by its code.
     pub reasons: BTreeMap<&'static str, &'static str>,
 }

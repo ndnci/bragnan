@@ -1,7 +1,7 @@
 #!/bin/sh
 # Tests of what-runs.sh, branch-health.sh and wait-for-ci.sh: which jobs a pull request runs, what follows a
 # full run, and when a commit may be published (ADR-0131); and of rust-test-part.sh, which shares the Rust
-# tests between the parts of their job; and of scripts/check-migrations.sh (ADR-0229). Run by ci.yml. It needs jq.
+# tests between the parts of their job; of toolchain.sh; and of scripts/check-migrations.sh (ADR-0229). Run by ci.yml. It needs jq.
 #
 #   sh .github/scripts/test-ci-scripts.sh
 set -eu
@@ -164,8 +164,32 @@ lost_upload() { # NAME, ATTEMPT, LOG, what is expected
   [ "$got" = "$4" ] || fail "lost-upload, $1: got $got"
 }
 lost_upload "a layer lost" 1 "$lost" again
+unread='ERROR: failed to solve: failed to copy: could not fetch content descriptor sha256:0123 (application/vnd.oci.image.layer.v1.tar+gzip) from remote: not found'
+lost_upload "a layer not found" 1 "$unread" again
 lost_upload "a layer lost twice" 2 "$lost" nothing
 lost_upload "a build that fails" 1 "ERROR: process did not complete successfully: exit code: 1" nothing
+
+# toolchain.sh: a rustup that fails FAILS times, then works; it ends after four tries.
+mkdir "$tmp/bin"
+cat >"$tmp/bin/rustup" <<'RUSTUP'
+#!/bin/sh
+echo x >>"$TRIES"
+[ "$(wc -l <"$TRIES")" -gt "$FAILS" ]
+RUSTUP
+chmod +x "$tmp/bin/rustup"
+toolchain() { # NAME, how many times it fails, what is expected, in how many tries
+  : >"$tmp/tries"
+  if PATH="$tmp/bin:$PATH" TRIES="$tmp/tries" FAILS=$2 TOOLCHAIN_WAITS="0 0 0" sh "$dir/toolchain.sh" 2>/dev/null; then
+    got=installed
+  else
+    got=failed
+  fi
+  tries=$(wc -l <"$tmp/tries" | tr -d ' ')
+  [ "$got $tries" = "$3 $4" ] || fail "toolchain, $1: $got in $tries"
+}
+toolchain "at once" 0 installed 1
+toolchain "the network comes back" 2 installed 3
+toolchain "nothing comes" 9 failed 4
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed" >&2

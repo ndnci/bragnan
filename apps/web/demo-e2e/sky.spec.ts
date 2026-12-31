@@ -241,3 +241,48 @@ test("the name of a planet is above the greeting", async ({ page }) => {
     await page.screenshot({ path: `${process.env.SKY_SHOTS}/planet-name-greeting.png` });
   expect(above).toBe(true);
 });
+
+// A phone takes the graphics of an app that is left; an iPhone may keep them, and the home screen had no sphere any more.
+test.describe("the device takes the graphics back", () => {
+  const sphere = (page: Page) => page.locator('[data-testid="universe"] canvas');
+  /** The scene is made: it gave the canvas its size. */
+  const drawn = async (page: Page) => {
+    await expect(sphere(page)).toHaveAttribute("style", /width:/);
+    const lost = await sphere(page).evaluate(
+      (c: HTMLCanvasElement) => c.getContext("webgl2")?.isContextLost() ?? true,
+    );
+    expect(lost).toBe(false);
+  };
+
+  test("the sphere is drawn again", async ({ page }) => {
+    await open(page);
+    await drawn(page);
+    await sphere(page).evaluate((c: HTMLCanvasElement) => {
+      c.dataset.before = "";
+      c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext();
+    });
+    // Another canvas takes its place.
+    await expect(sphere(page)).not.toHaveAttribute("data-before");
+    await drawn(page);
+  });
+
+  test("the page stays when that happens while the sphere is being made", async ({ page }) => {
+    await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext as (...given: unknown[]) => RenderingContext | null;
+      let first = true;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...given: unknown[]) {
+        const context = get.apply(this, given);
+        if (first && context instanceof WebGL2RenderingContext && this.closest('[data-testid="universe"]')) {
+          first = false;
+          this.ownerDocument.documentElement.dataset.taken = "";
+          context.getExtension("WEBGL_lose_context")!.loseContext();
+        }
+        return context;
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+    await open(page);
+    await expect(page.locator("html[data-taken]")).toHaveCount(1);
+    await drawn(page);
+    await expect(page.locator("main h1")).toBeVisible();
+  });
+});

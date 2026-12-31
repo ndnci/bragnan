@@ -1,5 +1,6 @@
 {
   "open_link": "Åpne Bragnan: {url}",
+  "page_shared": "{name} har delt denne siden med deg.",
   "email_footer": "Du mottar denne e-posten fordi e-postvarsler er på. Endre det i Min Bragnan, Varsler.",
   "digest_subject": "Bragnan: {n} varsler",
   "digest_intro": "Her er hva som har skjedd siden din forrige oppsummering:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "For mange verksteder er ofte åpne samtidig, så noen forespørsler må vente. «Helse» forteller hvor mange denne serveren kunne ha, og hvor du kan endre det.",
   "limit_worker_body": "Forespørsler venter ofte fordi serveren allerede jobber med så mange den kan. «Helse» forteller hva som kan gjøres.",
   "sandbox_off_body": "Den starter ikke lenger noen programmer, så Bragnan stoppet å prøve for å spare serveren. Container-motoren sier: {reason}. Helse sier hva du skal gjøre.",
+  "terminal_title": "{person} åpnet en terminal på serveren",
+  "terminal_body": "Alle administratorer for serveren blir varslet. Hvis ingen forventet det, slå av terminalen under Administrasjon, Funksjoner, og logg ut enhetene for denne kontoen.",
   "model_ending_title": "{model} avsluttes {date}",
   "model_ending_body": "{provider} annonserte det, og du valgte denne modellen. Velg en annen før den dagen.",
   "model_gone_title": "{model} tilbys ikke lenger",
@@ -189,6 +192,7 @@
     "budget": "Budsjettet for måneden er brukt opp: det starter på nytt neste måned, eller når du gir den mer.",
     "paused": "Den mislyktes for mange ganger på rad, så den er satt på pause. Reparer den eller gjenoppta den under Automatiseringer.",
     "stopped": "Den stoppet ved en grense. Åpne forespørselen for å be om resten, eller la denne automatiseringen gå forbi grensene i innstillingene.",
+    "kept": "Daglig grense for vekkinger nådd ({n}). Det den nettopp fant, er tatt vare på: Bragnan jobber med det i morgen. For å få det nå, trykk på «Start nå» i historikken, eller øk grensen.",
     "reasons": {
       "budget": "månedlig budsjett nådd",
       "feature_off": "morgenbriefingen er slått av på denne instansen",
@@ -236,7 +240,8 @@
     "answer_quantities": "For å endre mengdene, si ifra her eller bruk Bragnan-appen.",
     "recommended": "anbefalt",
     "more_rows": "Flere rader i Bragnan-appen: {n}.",
-    "choose": "Velg"
+    "choose": "Velg",
+    "whole_way": "Hele turen i Google Maps"
   },
   "chat": {
     "not_linked": "Denne chatten er ikke koblet til en Bragnan-konto. I Bragnan, åpne Min Bragnan → Samtaler, lag en koblingskode og send den hit.",

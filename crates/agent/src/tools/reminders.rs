@@ -108,7 +108,9 @@ async fn refuse_in_automation(tx: &mut bragnan_db::Tx, run_id: Uuid) -> Result<(
         .flatten();
     if from_automation.is_some() {
         return Err(ToolError::Failed(
-            "an automation's run cannot set reminders; suggest it to the user instead".into(),
+            "an automation's run cannot set reminders; suggest it to the user instead. The rest of this same work can wait for \
+             another time with finish_later"
+                .into(),
         ));
     }
     Ok(())

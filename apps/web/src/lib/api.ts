@@ -29,7 +29,6 @@ import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
 import { appPlace } from "@bragnan/client/answerApp";
 import { underWay } from "@bragnan/client/backups";
-import { goesOn as goalGoesOn } from "@bragnan/client/goals";
 import { providerName } from "@bragnan/client/providers";
 import type { Thinking } from "@bragnan/client/thinking";
 import { copies, forgetHere } from "./offline/device";
@@ -53,7 +52,7 @@ const setupQuery = queryOptions({
   queryFn: () => unwrap(api.GET("/api/v1/setup/status")),
   staleTime: 30_000,
 });
-const meQuery = queryOptions({
+export const meQuery = queryOptions({
   queryKey: keys.me,
   queryFn: () => unwrap(api.GET("/api/v1/me")),
   retry: (count, err) => !(err instanceof ApiError && err.status === 401) && count < 2,
@@ -357,6 +356,8 @@ export function useStartRun() {
       urgent?: boolean;
       /** It checks its answer before it gives it (ADR-0237). */
       check?: boolean;
+      /** What is done in its conversation is accepted beforehand, or not any more (ADR-0283). */
+      accept_all?: boolean;
       /** It is a goal: other turns follow by themselves until it is reached (ADR-0193). */
       goal?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
@@ -488,6 +489,23 @@ export function useSetUrgent() {
     mutationFn: ({ id, urgent }: { id: string; urgent: boolean }) =>
       unwrap(api.PUT("/api/v1/runs/{id}/urgent", { params: { path: { id } }, body: { urgent } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
+  });
+}
+
+/** Accepts beforehand what is done in the conversation of a request, or not any more (ADR-0283). What waited there may go on. */
+export function useSetAcceptAll() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, accept_all }: { id: string; accept_all: boolean }) =>
+      unwrap(api.PUT("/api/v1/runs/{id}/accept-all", { params: { path: { id } }, body: { accept_all } })),
+    onSuccess: (run) => {
+      const { queryKey } = requestQuery(run.id);
+      qc.setQueryData<typeof run>(queryKey, (was) => was && { ...was, accept_all: run.accept_all });
+      return Promise.all([
+        qc.invalidateQueries({ queryKey: ["runs"] }),
+        qc.invalidateQueries({ queryKey: inboxKeys.all }),
+      ]);
+    },
   });
 }
 
@@ -1774,6 +1792,7 @@ export const billingKeys = {
   uses: ["models", "uses"] as const,
   prices: ["models", "prices"] as const,
   budgets: ["budgets"] as const,
+  everyUsage: ["usage"] as const,
   usage: (days: number) => ["usage", days] as const,
 };
 
@@ -2009,6 +2028,7 @@ export function useSetCurrency() {
 export function useUsage(days: number) {
   return useQuery({
     queryKey: billingKeys.usage(days),
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/usage", { params: { query: { days } } })),
   });
 }
@@ -2018,6 +2038,7 @@ export function useUsage(days: number) {
 export const memoryKeys = {
   all: ["memory"] as const,
   status: ["memory", "status"] as const,
+  everyItem: ["memory", "items"] as const,
   items: (filter: object) => ["memory", "items", filter] as const,
   item: (id: string) => ["memory", "item", id] as const,
   everyContext: ["memory", "contexts"] as const,
@@ -2031,6 +2052,7 @@ export const memoryKeys = {
   graph: (center: string | null, kinds: string, depth = 2) =>
     ["memory", "graph", center, kinds, depth] as const,
   universe: ["memory", "universe"] as const,
+  everyPerson: ["memory", "people"] as const,
   people: (q: string) => ["memory", "people", q] as const,
   duplicates: ["memory", "people-duplicates"] as const,
   birthdays: ["memory", "birthdays"] as const,
@@ -2602,6 +2624,7 @@ export function useMergePerson() {
 export function useBirthdays() {
   return useQuery({
     queryKey: memoryKeys.birthdays,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/people/birthdays", { params: { query: { days: 60 } } })),
   });
 }
@@ -2677,6 +2700,7 @@ export type TaskQuery = {
 export function useTasks(q: TaskQuery) {
   return useQuery({
     queryKey: taskKeys.list(q),
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/tasks", { params: { query: q } })),
   });
 }
@@ -2983,6 +3007,7 @@ export function useReminders(enabled: boolean) {
   return useQuery({
     queryKey: inboxKeys.reminders,
     enabled,
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/reminders")),
   });
 }
@@ -3423,12 +3448,12 @@ export function useRemoveAutomationSignIn(id: string) {
 export function useAutomationRunAction() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" }) =>
-      action === "retry"
-        ? unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", { params: { path: { run_id: runId } } }))
-        : unwrap(
-            api.POST("/api/v1/automations/runs/{run_id}/cancel", { params: { path: { run_id: runId } } }),
-          ),
+    mutationFn: ({ runId, action }: { runId: string; action: "retry" | "cancel" | "now" }) => {
+      const run = { params: { path: { run_id: runId } } };
+      if (action === "now") return unwrap(api.POST("/api/v1/automations/runs/{run_id}/now", run));
+      if (action === "cancel") return unwrap(api.POST("/api/v1/automations/runs/{run_id}/cancel", run));
+      return unwrap(api.POST("/api/v1/automations/runs/{run_id}/retry", run));
+    },
     onSuccess: (r) => qc.invalidateQueries({ queryKey: automationKeys.runs(r.automation_id) }),
   });
 }
@@ -4228,12 +4253,13 @@ export type ServerWorkState = Schemas["WorkState"];
 
 const workKey = ["server", "work"] as const;
 
-/** What the machine uses, read every two seconds while a screen shows it. */
-export function useServerUse() {
+/** What the machine uses, read every two seconds while its screen is open, and every ten on a page that shows it. */
+export function useServerUse(every = 2000, enabled = true) {
   return useQuery({
     queryKey: ["server", "use"],
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/server/use")),
-    refetchInterval: 2000,
+    refetchInterval: every,
   });
 }
 
@@ -4338,6 +4364,60 @@ export function useSetAntivirus() {
     },
   });
 }
+
+// ---- A terminal of the server (ADR-0263)
+
+export type ServerTerminal = Schemas["ServerTerminal"];
+
+/** Whether a terminal can be opened here. What allows it is done on the server: the person asks again. */
+export function useServerTerminal() {
+  return useQuery({
+    queryKey: ["server", "terminal"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/terminal")),
+    refetchOnWindowFocus: true,
+  });
+}
+
+export function useOpenServerTerminal() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["OpenServerTerminal"]) => unwrap(api.POST("/api/v1/admin/terminal", { body })),
+    // Said under the code, in the words of this screen.
+    meta: { quiet: true },
+    // Too many wrong codes, or forbidden meanwhile: the screen says so. A code that was right is good for a while.
+    onSettled: () => qc.invalidateQueries({ queryKey: ["server", "terminal"] }),
+  });
+}
+
+export const typeInServerTerminal = (id: string, text: string) =>
+  unwrap(api.POST("/api/v1/admin/terminal/{id}/typed", { params: { path: { id } }, body: { text } }));
+
+export const resizeServerTerminal = (id: string, size: Schemas["ServerTerminalSize"]) =>
+  unwrap(api.POST("/api/v1/admin/terminal/{id}/size", { params: { path: { id } }, body: size }));
+
+/** Sends a file to the server, where the terminal is. `apart`: in a temporary folder of its own. */
+export const sendToServerTerminal = (
+  id: string,
+  file: File,
+  apart: boolean,
+  onProgress: (fraction: number) => void,
+  signal: AbortSignal,
+) => {
+  const q = new URLSearchParams({
+    name: file.name,
+    size: String(file.size),
+    place: apart ? "apart" : "here",
+  });
+  return sendFile<Schemas["ServerTerminalFile"]>(
+    `/api/v1/admin/terminal/${id}/files?${q.toString()}`,
+    file,
+    onProgress,
+    signal,
+  );
+};
+
+export const closeServerTerminal = (id: string) =>
+  unwrap(api.DELETE("/api/v1/admin/terminal/{id}", { params: { path: { id } } }));
 
 // ---- Models that run on this server (ADR-0087)
 
@@ -6362,6 +6442,7 @@ export function useCalendarEvents(from: string, to: string) {
     queryKey: calendarKeys.events(from, to),
     queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: { from, to } } })),
     placeholderData: (previous) => previous,
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -6454,14 +6535,14 @@ export function useStartCalendarOAuth() {
 
 // Goals the assistant keeps at (ADR-0193).
 
-const goalsKey = ["goals"] as const;
+export const goalsKey = ["goals"] as const;
 
 /** The person's goals; followed while one of them goes on by itself. */
 export function useGoals() {
   return useQuery({
     queryKey: goalsKey,
     queryFn: () => unwrap(api.GET("/api/v1/goals")),
-    refetchInterval: (q) => (q.state.data?.goals.some(goalGoesOn) ? 5_000 : false),
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
@@ -6695,23 +6776,23 @@ export interface BankFilter {
   to: string;
 }
 
-const bankKeys = {
+export const bankKeys = {
   all: ["bank"] as const,
   overview: ["bank", "overview"] as const,
   lines: (f: BankFilter) => ["bank", "lines", f] as const,
   banks: (country: string) => ["bank-choices", country] as const,
 };
 
-/** The banks and their accounts, looked at again while one of them is being read. */
+/** The banks and their accounts. */
 export function useBank() {
   return useQuery({
     queryKey: bankKeys.overview,
     queryFn: () => unwrap(api.GET("/api/v1/bank")),
-    refetchInterval: (q) => (q.state.data?.sources.some((s) => s.reading) ? 3000 : false),
+    refetchInterval: LIVE_REREAD_MS,
   });
 }
 
-const healthKeys = { all: ["health-data"] as const };
+export const healthKeys = { all: ["health-data"] as const };
 
 /** What the person's phones sent, and who may read it (ADR-0217). */
 export function useHealthData() {
@@ -6724,6 +6805,7 @@ export function useHealthData() {
 export function useHealthDays(from: string, to: string) {
   return useQuery({
     queryKey: [...healthKeys.all, "days", from, to],
+    refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.GET("/api/v1/health-data/days", { params: { query: { from, to } } })),
   });
 }
@@ -7524,6 +7606,20 @@ export function useDomainForMail() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: domainsKey });
       void qc.invalidateQueries({ queryKey: addressesAdminKey });
+    },
+  });
+}
+
+/** Lets people put a page on the web at a domain, or stops (ADR-0270). */
+export function useDomainForPages() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, on }: { id: string; on: boolean }) =>
+      unwrap(api.PUT("/api/v1/admin/domains/{id}/pages", { params: { path: { id } }, body: { on } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      // The window that puts a page on the web offers it.
+      void qc.invalidateQueries({ queryKey: ["pages"] });
     },
   });
 }

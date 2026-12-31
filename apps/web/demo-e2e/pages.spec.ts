@@ -68,6 +68,40 @@ test("a widget is moved and resized, with the pointer and with the keyboard", as
   await expect(page.getByRole("button", { name: "Arrange" })).toBeVisible();
 });
 
+test("the picture behind a page is seen under its widgets, faded, and taken off", async ({ page }) => {
+  await open(page, "./pages/");
+  const card = page.getByTestId("page-card").filter({ hasText: "Lisbon" });
+  await expect(card.getByTestId("page-behind")).toBeVisible();
+  await card.getByRole("button").first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Lisbon" })).toBeVisible();
+  const behind = page.getByRole("main").getByTestId("page-behind");
+  await expect(behind).toHaveAttribute("data-fit", "fill");
+
+  await page.getByRole("button", { name: "Arrange" }).click();
+  await page.getByRole("button", { name: "Name and looks" }).click();
+  const form = page.getByRole("dialog", { name: "Name and looks" });
+  await form.getByRole("radiogroup", { name: "How it is placed" }).getByText("Whole").click();
+  await form.getByRole("radiogroup", { name: "How much it fades" }).getByText("A lot").click();
+  await form.getByRole("switch", { name: "Blurred" }).check({ force: true });
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(form).toHaveCount(0);
+  await expect(behind).toHaveAttribute("data-fit", "whole");
+  await expect(behind).toHaveAttribute("data-blurred", "true");
+
+  // One of the photos that come with Bragnan takes its place, shown as the one before was.
+  await page.getByRole("button", { name: "Name and looks" }).click();
+  await expect(form.getByRole("radio", { name: "Lisbon" })).toBeChecked();
+  await form.getByRole("radio", { name: "Sea" }).check({ force: true });
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(behind).toHaveAttribute("style", /backgrounds\/sea\.webp/);
+  await expect(behind).toHaveAttribute("data-fit", "whole");
+
+  await page.getByRole("button", { name: "Name and looks" }).click();
+  await form.getByRole("button", { name: "Take the picture off" }).click();
+  await form.getByRole("button", { name: "Save" }).click();
+  await expect(behind).toHaveCount(0);
+});
+
 test("a page is made, filled, and deleted after a question", async ({ page }) => {
   await open(page, "./pages/");
   await page.getByRole("button", { name: "New page" }).click();
@@ -200,4 +234,18 @@ test("on a phone, a countdown is whole", async ({ page }) => {
   const words = (await body.getByText("days left").boundingBox())!;
   const edge = (await body.boundingBox())!;
   expect(words.y + words.height).toBeLessThanOrEqual(edge.y + edge.height);
+});
+
+test("who runs the server sees its state on a page", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "My day" }).getByRole("button").first().click();
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  const list = page.getByRole("dialog", { name: "Add a widget" });
+  // The demo has no server to type on: its terminal is off, so it is not offered.
+  await expect(list.getByRole("button", { name: /^Terminal/ })).toHaveCount(0);
+  await list.getByRole("button", { name: /^Server/ }).click();
+  const server = tile(page, "Server");
+  await expect(server.getByRole("progressbar")).toHaveCount(3);
+  await server.getByRole("button", { name: /to look at|is working/ }).click();
+  await expect(page).toHaveURL(/health/);
 });

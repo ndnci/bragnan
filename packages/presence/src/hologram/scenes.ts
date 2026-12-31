@@ -142,6 +142,7 @@ export const SCENE_OF_TOOL = {
   drive_delete: "find",
 
   web_search: "search",
+  find_places: "search",
   paper_search: "papers",
   web_read: "read",
   browser_open: "browser",
@@ -176,6 +177,7 @@ export const SCENE_OF_TOOL = {
   read_automation: "automation",
   create_automation: "automation",
   change_automation: "automation",
+  finish_later: "automation",
   set_morning_brief: "automation",
   create_automation_script: "automation",
   update_automation_script: "automation",

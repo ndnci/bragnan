@@ -1,14 +1,16 @@
-/** The name, the symbol and the colour of a page; for a new one, what it begins with too. The same as on the web. */
+/** The name, the symbol, the colour and the picture of a page; for a new one, what it begins with too. The same as on the web. */
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { startIcon, STARTS, startTiles, type Start } from "@bragnan/client/pages";
-import { useSavePage, type Page } from "@/pages";
+import { pictureChange, pictureOf } from "@bragnan/client/pagePicture";
+import { useSavePage, useSetPicture, type Page } from "@/pages";
 import { useFailure } from "../failure";
 import { Actions, Button, Field, Note, Notice, Screen } from "../kit";
 import { mix, useTheme } from "../theme";
 import { Text } from "../Text";
 import { ColourChoice, Miniature, Symbol, useTone } from "./looks";
+import { PictureFields } from "./PictureFields";
 import { SYMBOLS } from "./symbols";
 
 export function PageForm({
@@ -26,7 +28,6 @@ export function PageForm({
   const tc = useTranslations("common");
   const theme = useTheme();
   const failure = useFailure();
-  const save = useSavePage(page?.id);
   const [begins, setBegins] = useState<Start>(start ?? "day");
   // The name of what it begins with, until another one is written.
   const [typed, setTyped] = useState<string | null>(page?.name ?? null);
@@ -36,9 +37,31 @@ export function PageForm({
   const icon = picked === undefined ? startIcon(begins) : picked;
   const [colour, setColour] = useState<string | null>(page?.colour ?? null);
   const tone = useTone()(colour);
+  const [behind, setBehind] = useState(() => pictureOf(page));
+  const put = useSetPicture();
+  /** The page once it is made: what is wrong with its picture does not make a second one. */
+  const [made, setMade] = useState<Page | null>(null);
+  const known = page ?? made ?? undefined;
+  const save = useSavePage(known?.id);
+  const failed = save.error ?? put.error;
+  const keep = async () => {
+    try {
+      const now = await save.mutateAsync({
+        name: name.trim(),
+        icon: icon ?? "",
+        colour: colour ?? "",
+        ...(!known && { start: begins }),
+      });
+      if (!page) setMade(now);
+      const change = pictureChange(now, behind);
+      onSaved(change === undefined ? now : await put.mutateAsync({ id: now.id, change }));
+    } catch {
+      // Said above the buttons.
+    }
+  };
   return (
     <Screen>
-      {!page && (
+      {!known && (
         <View style={styles.starts} accessibilityRole="radiogroup" accessibilityLabel={t("starts.title")}>
           <Text style={[styles.label, { color: theme.text }]}>{t("starts.title")}</Text>
           {STARTS.map((s) => (
@@ -87,24 +110,21 @@ export function PageForm({
         </View>
       </View>
       <ColourChoice label={t("form.colour")} colour={colour} onChange={setColour} />
-      {save.isError && <Notice tone="danger">{failure(save.error)}</Notice>}
+      <PictureFields
+        page={page}
+        tiles={page ? page.tiles : startTiles(begins)}
+        colour={colour}
+        choice={behind}
+        onChange={setBehind}
+      />
+      {failed && <Notice tone="danger">{failure(failed)}</Notice>}
       <Actions>
         <Button kind="neutral" label={tc("cancel")} onPress={onClose} />
         <Button
           label={page ? tc("save") : t("form.make")}
           disabled={!name.trim()}
-          busy={save.isPending}
-          onPress={() =>
-            save.mutate(
-              {
-                name: name.trim(),
-                icon: icon ?? "",
-                colour: colour ?? "",
-                ...(!page && { start: begins }),
-              },
-              { onSuccess: onSaved },
-            )
-          }
+          busy={save.isPending || put.isPending}
+          onPress={() => void keep()}
         />
       </Actions>
     </Screen>

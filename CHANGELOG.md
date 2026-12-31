@@ -8,6 +8,121 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.32.1 — 2026-12-31
+
+### Bragnan on your phone, from the browser
+- **Fixed:** on iPhones and iPads since iOS 27, dictation worked once, then stayed on "Waiting for the microphone". The recognition of the device has a fault.
+  When your server has the voice service, Bragnan now listens by itself on these devices. Without it, the message says what to do.
+  ([Voice](https://docs.bragnan.com/operations/voice))
+- **Fixed:** with the voice service of your server, a dictation of more than half a minute could end in an error, and everything you had said was
+  lost. A long dictation is now sent in pieces and written down while you speak. A piece that fails is sent again by itself, in smaller parts, and
+  if the server still does not answer, the recording is kept on your device with **Try again**.
+- **Fixed:** the sphere could be missing from the home screen when you came back to the app. It is drawn again.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/efa406a9-7bf6-4c3e-aec3-2a598284a16e"><img src="https://github.com/user-attachments/assets/1bb2d2c7-0f5c-4e1a-8ff9-a5899a424f61" alt="What you said is kept when the server does not answer, with a button to try again" width="720"></picture>
+
+### Faster answers
+- **Fixed:** a long search could take twice the time it needed. Bragnan wrote pages of notes for itself on the way, and one of its helpers
+  could start only after the others were done. The notes are now short, and the helpers work at the same time.
+- **Fixed:** a request stopped at its limit of tokens much too soon, because the same text was counted again at each step. What the
+  model had already read now counts for a tenth.
+- **Fixed:** a [deep research](https://docs.bragnan.com/guide/deep-research) could have less room than an ordinary request, when an administrator
+  had raised only the limits of the ordinary ones. It never has less now.
+- **Fixed:** in an answer that just fits its card, a button could slip away under the click. The card no longer scrolls when all of it shows.
+
+## 0.32.0 — 2026-12-31
+
+### Your assistant
+- **Paste an address of your Bragnan**, such as the one of a vault item, a task or a file, and it knows what it is: its name, its state and what uses it. It never
+  reads the password or the key behind it.
+- **It deletes what you ask it to**: vault items, automations, tables and columns, pages, people, skills, packs, apps, several at once. You first see each name, what
+  uses it and whether it can come back, and you answer; for a vault item, always. Files and folders go to the trash.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/91f9d531-05e3-4243-9589-e8392885d29b"><img src="https://github.com/user-attachments/assets/019f3922-f3ea-48db-856b-dd93e0393e7d" alt="The question before a deletion: each name, what uses it, and whether it can come back" width="720"></picture>
+
+- It can remove an alias or a temporary address too.
+
+### A new address, without losing anything
+- **When you change the main domain, Bragnan lists everything that knows the old one**: Google, Microsoft, your chat apps, your webhooks, your passkeys… with the
+  exact address to give each service, and a button to copy it. ([Domains](https://github.com/ndnci/bragnan/blob/main/docs/operations/domains.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c57697ee-680f-416e-b675-c3e0dcadc07f"><img src="https://github.com/user-attachments/assets/97c8e6b5-a505-41dd-a2a2-9f3f7c95bfb7" alt="After a change of main domain: what still knows the old address, with the new one to copy" width="720"></picture>
+
+- **The old domain goes on working** for the services and the devices that call it. Until now, what they sent there was lost. Bragnan shows which ones still use it.
+- **Bragnan does what it can by itself**: GitHub, Telegram, Viber and Zalo get the new address, and your computers follow it.
+
+### Email
+- **Your assistant sorts your mail**: ask it to archive the newsletters of the month, put emails in the trash, move them to a folder, or mark them as read, up to fifty at once.
+  You see the sender and the subject of each before any of them moves, and nothing is deleted for good. ([Email](https://github.com/ndnci/bragnan/blob/main/docs/guide/email.md#sorting-your-mail))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c4c292d8-face-48f4-8b53-b5412e5fb939"><img src="https://github.com/user-attachments/assets/e97209e8-7d2a-49f1-9119-11c70fb9261e" alt="The question before emails are archived: the sender and the subject of each" width="720"></picture>
+
+### Pages
+- **Put a picture behind a page**: one of the free photos that come with Bragnan (the sea, a city, flowers, the stars…), one of your files, or one from
+  your device. It fills the page, is seen whole or is repeated, blurred if you like, and fades as much as you want. Whoever sees the page sees the picture, and does
+  not get the file.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/68245991-9ae0-4f9e-b9ec-7bb3433b53ab"><img src="https://github.com/user-attachments/assets/28705f04-191a-4d00-9717-c6a9a1b4ac0c" alt="A page about a trip, with a photo of Lisbon behind its widgets" width="720"></picture>
+
+### The server on a page
+- **Two widgets for administrators**: *Server* shows its processor, memory and disk, and what its checks found; *Terminal* holds a terminal of the server, which
+  asks for the same code and closes the same way as the one in Administration. ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/71b5c683-c975-447e-aaf8-5e14b86cd7a8"><img src="https://github.com/user-attachments/assets/320d216d-0a14-4f32-91e9-3c51439b5aac" alt="A page with the server and its terminal as widgets" width="720"></picture>
+
+- Nobody else sees them in the list of widgets, nor anything of the server on a page shared with them.
+
+### Pages with others
+- **Share a page**: invite people of your instance, or a shared space, to see it or to change it with you. You take it back when you want.
+- **Put a page on the web**: an address that anyone opens without an account, with a password and a last day if you want them. You see
+  before what everyone would see, and your email, your bank, your health and the box to ask Bragnan are never on it. Off until an administrator
+  turns it on.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4ef91fe4-2541-405f-ba1c-add3d80a7f71"><img src="https://github.com/user-attachments/assets/f6ec9a63-d1fa-46f0-b66d-d465613a7428" alt="Putting a page on the web: what visitors see, what stays out, its own domain, a password and a last day" width="720"></picture>
+
+- **Give a page its own domain**, such as `menu.example.com`: an administrator adds the domain and keeps it for pages, and you pick it in the window of the page.
+  ([Domains](https://github.com/ndnci/bragnan/blob/main/docs/operations/domains.md#a-domain-for-one-page))
+
+### Sign-in security
+- **A page for it**, in Administration, Members: how many wrong passwords are accepted and how long the wait is, who is held back now with a button to let them in, and how
+  many accounts have a second step.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4ce58e45-44ad-4c7a-a4d1-3c519d2bb0b2"><img src="https://github.com/user-attachments/assets/b5a03dac-90df-4992-8ad5-e7bce74edebd" alt="Administration, Members: how the sign-in is protected, and who is held back now" width="720"></picture>
+
+- **A check against robots**, off by default. Bragnan's own asks nobody outside and there is nothing to click. Cloudflare Turnstile, hCaptcha, Google reCAPTCHA and
+  Friendly Captcha are there too. A service is saved only once it worked in front of you, and Bragnan's own replaces it while it does not answer.
+  ([Sign-in security](https://github.com/ndnci/bragnan/blob/main/docs/operations/sign-in-security.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/677b462a-4393-4b69-911a-271fd4fcf1ad"><img src="https://github.com/user-attachments/assets/ee5b12f0-5a02-4561-9109-8d937ac56eb3" alt="The checks against robots to choose from" width="720"></picture>
+
+- **Nobody can keep you out any more by typing your email**: a browser that signed in before is counted apart from strangers. For the others, each wait is twice as long as the one before.
+- The sign-in page says how many minutes are left before the next try.
+- **The activity log says every action in words**: 29 of them, such as taking control of the browser or sending an email, were only "Another action".
+
+### A terminal of your server
+- **Open a terminal of the server in Administration**, on your computer or your phone, to repair something without leaving Bragnan. It is off until you turn
+  it on in Features, and until you run one command on the server, which shows a QR code for your authenticator app.
+  ([Terminal of the server](https://github.com/ndnci/bragnan/blob/main/docs/operations/server-terminal.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5656b9b3-6786-4fd2-b90b-83e548b57251"><img src="https://github.com/user-attachments/assets/8f26ca71-bd22-4ed4-91ab-d0b19b9f1efa" alt="The terminal of the server in Administration, after its code was typed" width="720"></picture>
+
+- **Each terminal asks for a code**, closes by itself, and is told to everybody in charge of the server. Your assistant cannot open it, type in it or read it.
+
+### Other services tell Bragnan
+- **GitHub, Stripe and the services that follow Standard Webhooks can start an automation**, each with its own signature: choose the service, copy the address, and
+  Bragnan says what to do on the other side. ([Webhooks](https://github.com/ndnci/bragnan/blob/main/docs/guide/webhooks.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5d47eab4-2cc9-4e8e-9bfd-609b93045456"><img src="https://github.com/user-attachments/assets/3b96b62f-64e5-4f97-b979-b041f48e089b" alt="An automation started by a webhook: the service that calls, the address to give it, and its last calls" width="720"></picture>
+
+- **A service that signs nothing** (a form, a connected home, a monitor) gets a secret address of its own.
+- **Try it** without waiting for the service, and see the last calls: what arrived, what was refused, and what to do about it.
+
+### Without Docker, and without containers
+- **Bragnan installs as services of your machine** with `--engine none`: nothing to install first, not even PostgreSQL. Updates, backups and settings
+  work the same, from the app, and so does going back to the version of a backup. It suits a small machine of its own, such as a Proxmox container.
+  ([Without containers](https://github.com/ndnci/bragnan/blob/main/docs/operations/without-containers.md))
+- What has to be kept apart from your machine, the programs of your assistant and its browser, still runs in containers, with Podman. Without it, they stay off.
+
 ## 0.31.0 — 2026-12-31
 
 ### Pages

@@ -58,6 +58,7 @@ const KINDS = [
   "goal.paused",
   "call.over",
   "file.comment",
+  "page.shared",
   "person.birthday",
   "person.birthday_soon",
 ] as const;

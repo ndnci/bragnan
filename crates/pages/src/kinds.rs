@@ -28,6 +28,9 @@ pub struct Kind {
     /// The least columns and rows.
     pub least: [i32; 2],
     pub once: bool,
+    /// Visitors of a page on the web may see it: it says something by itself, and nothing of what the person has.
+    #[serde(default)]
+    pub public: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -44,8 +47,16 @@ pub struct Start {
     pub tiles: Vec<StartTile>,
 }
 
+/// What of a table is on a page: the rest is on its own screen.
+#[derive(Debug, Clone, Copy, Deserialize)]
+pub struct Part {
+    pub columns: usize,
+    pub rows: i64,
+}
+
 #[derive(Debug, Deserialize)]
 struct Contract {
+    table: Part,
     tiles: Vec<Kind>,
     starts: Vec<Start>,
 }
@@ -61,6 +72,9 @@ pub fn kinds() -> &'static [Kind] {
 }
 pub fn kind(id: &str) -> Option<&'static Kind> {
     kinds().iter().find(|k| k.id == id)
+}
+pub fn table_part() -> Part {
+    CONTRACT.table
 }
 pub fn starts() -> &'static [Start] {
     &CONTRACT.starts

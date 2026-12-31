@@ -1,28 +1,38 @@
 {
-  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `tiles`: each kind, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused. `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
+  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `tiles`: each kind, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
   "columns": 12,
-  "most": { "pages": 100, "tiles": 40 },
+  "most": {
+    "pages": 100,
+    "tiles": 40
+  },
+  "table": {
+    "columns": 6,
+    "rows": 30
+  },
   "tiles": [
     {
       "id": "answer",
       "w": 6,
       "h": 6,
       "least": [3, 2],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "note",
       "w": 4,
       "h": 4,
       "least": [2, 2],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "table",
       "w": 6,
       "h": 6,
       "least": [4, 3],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "app",
@@ -64,7 +74,8 @@
       "w": 3,
       "h": 3,
       "least": [2, 2],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "ask",
@@ -141,35 +152,40 @@
       "w": 4,
       "h": 4,
       "least": [3, 3],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "links",
       "w": 4,
       "h": 4,
       "least": [2, 2],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "countdown",
       "w": 3,
       "h": 3,
       "least": [2, 2],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "timer",
       "w": 3,
       "h": 3,
       "least": [2, 3],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "image",
       "w": 4,
       "h": 5,
       "least": [2, 2],
-      "once": false
+      "once": false,
+      "public": true
     },
     {
       "id": "spending",
@@ -190,6 +206,20 @@
       "w": 4,
       "h": 4,
       "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "server",
+      "w": 4,
+      "h": 5,
+      "least": [3, 4],
+      "once": true
+    },
+    {
+      "id": "terminal",
+      "w": 8,
+      "h": 8,
+      "least": [5, 5],
       "once": true
     }
   ],

@@ -1,5 +1,6 @@
 {
   "open_link": "Bragnan'ı Aç: {url}",
+  "page_shared": "{name} bu sayfayı sizinle paylaştı.",
   "email_footer": "Bu e-postayı, e-posta bildirimleri açık olduğu için alıyorsunuz. Bunu Bragnan'ım, Bildirimler bölümünden değiştirebilirsiniz.",
   "digest_subject": "Bragnan: {n} bildirim",
   "digest_intro": "Son özetinizden bu yana olanlar:",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Aynı anda çok fazla atölye açık olduğu için bazı istekler beklemek zorunda kalır. “Sağlık”, bu sunucunun kaç tane olabileceğini ve nerede değiştirileceğini söyler.",
   "limit_worker_body": "Sunucu zaten yapabildiği kadar çok iş üzerinde çalıştığı için istekler sık sık bekler. “Sağlık”, ne yapılabileceğini söyler.",
   "sandbox_off_body": "Artık hiçbir program başlatmıyor, bu yüzden Bragnan sunucuyu korumak için denemeyi bıraktı. Konteyner motoru şunu söylüyor: {reason}. Sağlık durumu ne yapılması gerektiğini söylüyor.",
+  "terminal_title": "{person} sunucuda bir terminal açtı",
+  "terminal_body": "Sunucunun tüm yöneticilerine bildirildi. Bunu kimse beklemediyse Yönetim, Özellikler bölümünden terminali kapatın ve bu hesabın cihazlarının oturumunu kapatın.",
   "model_ending_title": "{model} {date} tarihinde sona eriyor",
   "model_ending_body": "{provider} bunu duyurdu ve siz bu modeli seçtiniz. O günden önce başka bir model seçin.",
   "model_gone_title": "{model} artık sunulmuyor",
@@ -189,6 +192,7 @@
     "budget": "Aylık bütçesi tükendi: gelecek ay ya da ona daha fazla verdiğinizde yeniden başlar.",
     "paused": "Üst üste çok fazla kez başarısız oldu, bu yüzden beklemede. Otomasyonlar bölümünde onarın veya devam ettirin.",
     "stopped": "Bir limitte durdu. Kalanını istemek için isteği açın veya bu otomasyonun ayarlarındaki limitleri aşmasına izin verin.",
+    "kept": "Günlük uyandırma sınırına ulaşıldı ({n}). Az önce bulduğu şey saklanıyor: Bragnan yarın bunun üzerinde çalışacak. Şimdi almak için geçmişinde “Şimdi başlat” düğmesine basın veya sınırı yükseltin.",
     "reasons": {
       "budget": "aylık bütçeye ulaşıldı",
       "feature_off": "bu örnekte sabah özeti kapalı",
@@ -236,7 +240,8 @@
     "answer_quantities": "Miktarları değiştirmek için bunu burada belirtin veya Bragnan uygulamasını kullanın.",
     "recommended": "önerilen",
     "more_rows": "Bragnan uygulamasında daha fazla satır: {n}.",
-    "choose": "Seç"
+    "choose": "Seç",
+    "whole_way": "Tüm güzergâh Google Maps’te"
   },
   "chat": {
     "not_linked": "Bu sohbet bir Bragnan hesabına bağlı değil. Bragnan'da, Bragnan'ım → Sohbetler bölümünü açın, bir bağlantı kodu oluşturun ve buraya gönderin.",

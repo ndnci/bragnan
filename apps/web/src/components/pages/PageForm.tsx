@@ -3,9 +3,10 @@
 import { TextInput, UnstyledButton } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { pictureChange, pictureOf } from "@bragnan/client/pagePicture";
 import { startIcon, STARTS, startTiles, type Start } from "@bragnan/client/pages";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { useCreatePage, useUpdatePage, type Page } from "@/lib/pages";
+import { useCreatePage, useRemovePicture, useSetPicture, useUpdatePage, type Page } from "@/lib/pages";
 import { useUi } from "@/lib/store";
 import { SYMBOLS } from "@/lib/workspaces";
 import { Alert } from "../Alert";
@@ -15,8 +16,9 @@ import { Tile as Choice } from "../panels/AvatarSettings";
 import { ColourChoice } from "./ColourChoice";
 import { PageMark } from "./meta";
 import { Miniature } from "./Miniature";
+import { PictureFields } from "./PictureFields";
 
-/** The name, the symbol and the colour of a page; for a new one, what it begins with too. */
+/** The name, the symbol, the colour and the picture of a page; for a new one, what it begins with too. */
 export function PageForm({ page, start, onClose }: { page?: Page; start?: Start; onClose: () => void }) {
   const t = useTranslations("pages");
   const ts = useTranslations("workspaces.symbols");
@@ -32,8 +34,31 @@ export function PageForm({ page, start, onClose }: { page?: Page; start?: Start;
   const [picked, setIcon] = useState<string | null | undefined>(page ? page.icon : undefined);
   const icon = picked === undefined ? startIcon(begins) : picked;
   const [colour, setColour] = useState<string | null>(page?.colour ?? null);
-  const saving = page ? update : create;
-  const errors = fieldErrors(saving.error, tc);
+  const [behind, setBehind] = useState(() => pictureOf(page));
+  const put = useSetPicture();
+  const take = useRemovePicture();
+  /** The page once it is made: what is wrong with its picture does not make a second one. */
+  const [made, setMade] = useState<Page | null>(null);
+  const saving = [page || made ? update : create, put, take];
+  const failed = saving.find((s) => s.isError)?.error;
+  const errors = fieldErrors(failed, tc);
+  const save = async () => {
+    const looks = { name: name.trim(), icon: icon ?? "", colour: colour ?? "" };
+    const known = page ?? made;
+    try {
+      const now = known
+        ? await update.mutateAsync({ id: known.id, ...looks })
+        : await create.mutateAsync({ ...looks, start: begins });
+      if (!page) setMade(now);
+      const change = pictureChange(now, behind);
+      if (change) await put.mutateAsync({ id: now.id, ...change });
+      else if (change === null) await take.mutateAsync(now.id);
+      onClose();
+      if (!page) go({ panel: null, pages: now.id });
+    } catch {
+      // Said under the fields.
+    }
+  };
   const title = page ? t("form.edit") : t("new");
   return (
     <FormModal opened onClose={onClose} title={title} size="lg">
@@ -42,21 +67,11 @@ export function PageForm({ page, start, onClose }: { page?: Page; start?: Start;
         aria-label={title}
         onSubmit={(e) => {
           e.preventDefault();
-          const looks = { name: name.trim(), icon: icon ?? "", colour: colour ?? "" };
-          if (page) update.mutate({ id: page.id, ...looks }, { onSuccess: onClose });
-          else
-            create.mutate(
-              { ...looks, start: begins },
-              {
-                onSuccess: (made) => {
-                  onClose();
-                  go({ panel: null, pages: made.id });
-                },
-              },
-            );
+          for (const s of saving) s.reset();
+          void save();
         }}
       >
-        {!page && (
+        {!page && !made && (
           <fieldset className="m-0 border-0 p-0">
             <legend className="mb-2 p-0 text-sm font-medium">{t("starts.title")}</legend>
             <div className="grid grid-cols-3 gap-2 max-sm:grid-cols-1">
@@ -111,9 +126,18 @@ export function PageForm({ page, start, onClose }: { page?: Page; start?: Start;
           </div>
         </fieldset>
         <ColourChoice label={t("form.colour")} colour={colour} onChange={setColour} />
-        {saving.isError && !errors.name && <Alert color="red">{errorMessage(saving.error, tc)}</Alert>}
+        <PictureFields
+          page={page}
+          tiles={page ? page.tiles : startTiles(begins)}
+          choice={behind}
+          error={errors.picture ?? errors.file_id}
+          onChange={setBehind}
+        />
+        {failed && !errors.name && !errors.picture && !errors.file_id && (
+          <Alert color="red">{errorMessage(failed, tc)}</Alert>
+        )}
         <FormActions onCancel={onClose}>
-          <SubmitButton disabled={!name.trim()} loading={saving.isPending}>
+          <SubmitButton disabled={!name.trim()} loading={saving.some((s) => s.isPending)}>
             {page ? tc("common.save") : t("form.make")}
           </SubmitButton>
         </FormActions>

@@ -21,6 +21,7 @@ export default function More() {
   const tt = useTranslations("shared.tables");
   const tf = useTranslations("shared.features");
   const tg = useTranslations("shared.pages");
+  const te = useTranslations("shared.serverTerminal");
   const theme = useTheme();
   const router = useRouter();
   const api = useApi();
@@ -45,6 +46,9 @@ export default function More() {
     // An older instance does not say what it can do to everybody.
     ...(me.data?.user.preferences.hidden_features
       ? [{ icon: "features" as const, label: tf("tab"), go: () => router.push("/features") }]
+      : []),
+    ...(me.data?.features?.includes("server_terminal") && me.data.role.capabilities.includes("server")
+      ? [{ icon: "terminal" as const, label: te("title"), go: () => router.push("/terminal") }]
       : []),
     { icon: "settings", label: ts("title"), go: () => router.push("/settings") },
   ] as const;

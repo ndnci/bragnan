@@ -1,6 +1,13 @@
 "use client";
 
-import { Badge, Button, Tooltip, type BadgeProps, type ButtonProps } from "@mantine/core";
+import {
+  Badge,
+  Button,
+  Tooltip,
+  type BadgeProps,
+  type ButtonProps,
+  type FloatingPosition,
+} from "@mantine/core";
 import { IconBook2, type Icon as TablerIcon } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { cloneElement, type ReactElement, type ReactNode } from "react";
@@ -55,17 +62,21 @@ export function DisabledReason({
 export function Explained({
   info,
   quiet,
+  position,
   children,
 }: {
   info: ReactNode;
   /** Pressed already: what it brought is not covered. */
   quiet?: boolean;
+  /** Where what is above it has to stay readable. */
+  position?: FloatingPosition;
   children: ReactElement<{ "data-info"?: string }>;
 }) {
   return (
     <Tooltip
       label={info}
       disabled={quiet}
+      position={position}
       multiline
       w="max-content"
       maw={280}

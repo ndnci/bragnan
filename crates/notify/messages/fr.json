@@ -1,5 +1,6 @@
 {
   "open_link": "Ouvrir Bragnan : {url}",
+  "page_shared": "{name} a partagé cette page avec vous.",
   "email_footer": "Vous recevez cet e-mail parce que les notifications par e-mail sont activées. Modifiez-les dans Mon Bragnan, Notifications.",
   "digest_subject": "Bragnan : {n} notifications",
   "digest_intro": "Voici ce qui s’est passé depuis votre dernier résumé :",
@@ -39,6 +40,8 @@
   "limit_workshops_body": "Trop d’ateliers sont souvent ouverts en même temps, et des demandes attendent. « Santé » dit combien ce serveur pourrait en avoir, et où changer cette limite.",
   "limit_worker_body": "Des demandes attendent souvent, car le serveur travaille déjà sur autant qu’il peut. « Santé » dit ce qui peut être fait.",
   "sandbox_off_body": "Il ne démarre plus aucun programme, donc Bragnan a cessé d’essayer pour épargner le serveur. Le moteur de conteneurs dit : {reason}. La page Santé dit quoi faire.",
+  "terminal_title": "{person} a ouvert un terminal sur le serveur",
+  "terminal_body": "Tous les administrateurs du serveur sont prévenus. Si personne ne s’y attendait, désactivez le terminal dans Administration, Fonctionnalités, puis déconnectez les appareils de ce compte.",
   "model_ending_title": "{model} s’arrête le {date}",
   "model_ending_body": "{provider} l’a annoncé, et vous avez choisi ce modèle. Choisissez-en un autre avant cette date.",
   "model_gone_title": "{model} n’est plus proposé",
@@ -189,6 +192,7 @@
     "budget": "Son budget du mois est épuisé : il repart le mois prochain, ou dès que vous lui en donnez davantage.",
     "paused": "Elle a échoué trop de fois de suite, elle est donc en pause. Réparez-la ou reprenez-la dans Automatisations.",
     "stopped": "Elle s’est arrêtée à une limite. Ouvrez la demande pour demander le reste, ou autorisez cette automatisation à dépasser les limites dans ses réglages.",
+    "kept": "Limite quotidienne de réveils atteinte ({n}). Ce qu’elle vient de trouver est conservé : Bragnan s’en occupe demain. Pour l’avoir maintenant, appuyez sur « Démarrer maintenant » dans son historique, ou augmentez la limite.",
     "reasons": {
       "budget": "budget mensuel atteint",
       "feature_off": "le résumé matinal est désactivé sur cette instance",
@@ -236,7 +240,8 @@
     "answer_quantities": "Pour modifier les quantités, dites-le ici ou utilisez l’app Bragnan.",
     "recommended": "recommandé",
     "more_rows": "Plus de lignes dans l’app Bragnan : {n}.",
-    "choose": "Choisir"
+    "choose": "Choisir",
+    "whole_way": "Tout le trajet dans Google Maps"
   },
   "chat": {
     "not_linked": "Cette conversation n’est liée à aucun compte Bragnan. Dans Bragnan, ouvrez Mon Bragnan → Messageries, créez un code de liaison et envoyez-le ici.",

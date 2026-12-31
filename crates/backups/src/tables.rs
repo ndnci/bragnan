@@ -94,6 +94,11 @@ pub const TABLES: &[Table] = &[
     t("home_layouts", Member),
     t("pages", Member),
     t("page_tiles", Row("page_id", "pages")),
+    // An earlier picture is only there for the visitors of a page on the web.
+    Table {
+        only: Some("current"),
+        ..t("page_pictures", Row("page_id", "pages"))
+    },
     t("space_guidance", Workspace),
     t("automations", Member),
     t("automation_scripts", Row("automation_id", "automations")),
@@ -254,6 +259,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("file_links", RIGHT),
     ("answer_links", RIGHT),
     ("public_apps", RIGHT),
+    ("page_shares", RIGHT),
+    ("public_pages", RIGHT),
     ("drive_shares", RIGHT),
     ("oauth_connections", LIVE),
     ("oauth_attempts", LIVE),
@@ -390,6 +397,7 @@ pub const ASIDE: &[(&str, Option<&str>)] = &[
     ("memory_items", Some("fact_key = NULL")),
     ("model_providers", Some("is_default = false")),
     ("model_routes", None),
+    ("page_pictures", Some("current = false")),
     ("people", Some("is_self = false")),
     ("skills", Some("name = id::text")),
     ("sources", Some("content_hash = md5(id::text) || md5(id::text)")),
@@ -398,7 +406,10 @@ pub const ASIDE: &[(&str, Option<&str>)] = &[
 ];
 
 /// A column that goes with a link: one is empty when the other is.
-pub const TIED: &[(&str, &str, &str)] = &[("secrets", "source_id", "source_ref")];
+pub const TIED: &[(&str, &str, &str)] = &[
+    ("secrets", "source_id", "source_ref"),
+    ("page_pictures", "file_id", "bytes"),
+];
 
 /// What a row cannot do without, whatever the database says of its columns.
 pub const NEEDS: &[(&str, &str)] = &[(

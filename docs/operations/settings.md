@@ -64,6 +64,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Dropbox | `BRAGNAN_OAUTH_DROPBOX_CLIENT_ID`, `BRAGNAN_OAUTH_DROPBOX_CLIENT_SECRET_FILE` |
 | Single sign-on | `BRAGNAN_OIDC_ISSUER`, `BRAGNAN_OIDC_CLIENT_ID`, `BRAGNAN_OIDC_CLIENT_SECRET_FILE`, `BRAGNAN_OIDC_NAME`, `BRAGNAN_OIDC_SCOPES`, `BRAGNAN_OIDC_GROUPS_CLAIM`, `BRAGNAN_OIDC_LINK_BY_EMAIL`, `BRAGNAN_OIDC_CREATE_ACCOUNTS` |
 | Wrong passwords | `BRAGNAN_SIGN_IN_TRIES`, `BRAGNAN_SIGN_IN_WAIT_MINUTES` |
+| How long a code of the [terminal of the server](server-terminal.md) is good | `BRAGNAN_SERVER_TERMINAL_CODE_MINUTES` (`0`, `15`, `60`, `240` or `480`; `60` by default) |
 | Check against robots | `BRAGNAN_ROBOT_CHECK` (`off`, `own`, `turnstile`, `hcaptcha`, `recaptcha` or `friendly_captcha`), `BRAGNAN_ROBOT_CHECK_WHEN` (`after_failures` or `always`), `BRAGNAN_ROBOT_CHECK_SITE_KEY`, `BRAGNAN_ROBOT_CHECK_SECRET_FILE` |
 | [SAML provider](company-directory.md#saml) | `BRAGNAN_SAML_METADATA_URL`, `BRAGNAN_SAML_METADATA_FILE`, `BRAGNAN_SAML_NAME`, `BRAGNAN_SAML_LINK_BY_EMAIL`, `BRAGNAN_SAML_CREATE_ACCOUNTS` |
 | [LDAP directory](company-directory.md#ldap) | `BRAGNAN_LDAP_URL`, `BRAGNAN_LDAP_ENCRYPTION`, `BRAGNAN_LDAP_BASE_DN`, `BRAGNAN_LDAP_BIND_DN`, `BRAGNAN_LDAP_BIND_PASSWORD_FILE`, `BRAGNAN_LDAP_FILTER`, `BRAGNAN_LDAP_CA_CERTIFICATE_FILE`, `BRAGNAN_LDAP_NAME`, `BRAGNAN_LDAP_LINK_BY_EMAIL`, `BRAGNAN_LDAP_CREATE_ACCOUNTS` |
@@ -122,6 +123,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Copies of what was read, kept by a device to open without a connection ([Features](../guide/features.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFLINE_COPIES` |
 | Talking to Bragnan from a chat app ([Chat apps](chat-apps.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CHATS` |
 | The page of an app on the web, for people without an account ([Apps](../guide/features.md#apps-skills-apis-and-mcp)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_APPS` |
+| A page somebody arranged, on the web, for people without an account ([Pages](../guide/pages.md#put-a-page-on-the-web)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_PUBLIC_PAGES` |
 | Groups of the chat apps tied to a shared space ([Chat apps](../guide/chat-apps.md#a-group-for-a-shared-space)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_GROUP_SPACES` |
 | The morning brief each person can turn on ([Inbox](../guide/inbox-subjects.md#the-morning-brief)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MORNING_BRIEF` |
 | Scans and photos of text read by a model that sees pictures ([Models](../guide/models.md#scans-and-photos-of-text)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_READ_SCANS` |
@@ -135,6 +137,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | An earlier message asked again in other words, and the versions of a conversation ([Requests](../guide/features.md#change-a-message)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_EDIT_MESSAGES` |
 | What the model thinks at each step of a request, shown while it works and kept in the details of the answer, when its provider gives it ([Answers](../guide/answers.md#while-it-works)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_THOUGHTS` |
 | A request can check its answer before it gives it: what was asked becomes a few points, and what does not hold is corrected ([Answers](../guide/answers.md#check-before-answering)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SELF_CHECK` |
+| In a conversation where the person turns it on, Bragnan stops asking before it acts, but for a few things such as paying ([Accept everything](../guide/accept-everything.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ACCEPT_ALL` |
 | Under an answer or a message, a better way to go on: longer thinking, other models, a deep research, an automation of what is asked again and again, going first ([Advice](../guide/features.md#advice)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ADVICE` |
 | The same message answered by several models, side by side ([Comparing models](../guide/models.md#comparing-models)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_COMPARE_MODELS` |
 | Word, Excel and PowerPoint files written by Bragnan ([Files](../guide/features.md#files)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFICE_FILES` |
@@ -145,6 +148,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | [Tables](../guide/tables.md) people make, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, what is in them stays | `BRAGNAN_FEATURE_TABLES` |
 | [Pages](../guide/pages.md) people arrange with answers, tables, apps, notes and what their day holds, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, they are kept | `BRAGNAN_FEATURE_PAGES` |
 | The weather of a city on a [page](../guide/pages.md#the-weather), read by the server at [Open-Meteo](https://open-meteo.com/), which is free without a key for what is not commercial (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_WEATHER` |
+| Places the assistant looks for in OpenStreetMap, and [maps](../guide/answers.md#view-map) with their streets (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MAPS` |
 | The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |
 | The assistant proposes better automations and repairs their programs ([Automations](automations.md#automations-that-improve)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_AUTOMATION_CARE` |
 | The assistant keeps at a goal, turn after turn ([Goals](../guide/goals.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_GOALS` |
@@ -171,6 +175,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | A card with a limit for a payment, that the person approves ([Virtual cards](../guide/virtual-cards.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_VIRTUAL_CARDS` |
 | Signing in with the account of a company or a school ([Single sign-on](single-sign-on.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SINGLE_SIGN_ON` |
 | Roles made by the administrators ([Roles](../guide/roles.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_CUSTOM_ROLES` |
+| A terminal of the server in Administration ([Terminal of the server](server-terminal.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_SERVER_TERMINAL` |
 | Asking the phones of people for a place, a contact or calendar events ([The phone app](mobile.md#what-your-assistant-can-ask-your-phone)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_YOUR_PHONE` |
 | Bragnan on the home screen of phones and on an Apple Watch ([The phone app](mobile.md#on-the-home-screen-and-on-a-watch)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_PHONE_WIDGETS` |
 | A message to administrators, once a week, about what is new in the [security check](health.md#security) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SECURITY_CHECK` |
@@ -181,6 +186,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
+| The [search of places](web-search.md#places): the address of a Photon of your own | `BRAGNAN_PLACES_URL` |
 | Together AI, to train small models: key, the most for everyone over thirty days | `BRAGNAN_TOGETHER_API_KEY_FILE`, `BRAGNAN_TOGETHER_MONTHLY_USD` |
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
 | Traces for a tracking tool (`off`, `langfuse` or `otlp`), its address, the project and the secret key of Langfuse, or the header that opens another tool and its value ([Traces](traces.md)) | `BRAGNAN_TRACES`, `BRAGNAN_TRACES_URL`, `BRAGNAN_TRACES_LANGFUSE_PROJECT`, `BRAGNAN_TRACES_LANGFUSE_KEY_FILE`, `BRAGNAN_TRACES_HEADER`, `BRAGNAN_TRACES_HEADER_VALUE_FILE` |
@@ -195,6 +201,8 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Where [your own browser](sandbox.md#your-own-browser) is, for the choice `own`; it may hold a key, and is encrypted | `BRAGNAN_SANDBOX_OWN_BROWSER` |
 | The [other machines](sandbox-machines.md) where programs and browsers run: the code of each one, encrypted, eight at most; in **Administration → Instance** | `BRAGNAN_SANDBOX_MACHINES`, `BRAGNAN_SANDBOX_MACHINES_FILE` |
 | How a container that fails is started again: `unless-stopped` with Docker, `on-failure:50` with [Podman](podman.md), written by the installer; read by `compose.yml` | `BRAGNAN_RESTART` |
+| What runs Bragnan: `docker`, `podman`, or `none` for an install [without containers](without-containers.md); written by the installer, and not changed afterwards | `BRAGNAN_ENGINE` |
+| Where the worker listens for [a search by your own way out](web-search.md), for the time of that search: every address of its container, or one address of the machine without containers, given by the installer | `BRAGNAN_SEARCH_RELAY_ADDR` |
 | The most memory each service may take, in **Administration → Server** where the [manager](manager.md) is installed, or with `./install.sh memory NAME MB`; read by `compose.yml` | `BRAGNAN_API_MEMORY`, `BRAGNAN_WORKER_MEMORY`, `BRAGNAN_WEB_MEMORY`, `BRAGNAN_VOICE_MEMORY`, `BRAGNAN_LOCAL_MODELS_MEMORY`, `BRAGNAN_ANTIVIRUS_MEMORY`, `BRAGNAN_SEARCH_MEMORY`, `BRAGNAN_SIGNAL_MEMORY` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose

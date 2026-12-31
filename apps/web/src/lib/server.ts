@@ -73,3 +73,11 @@ export async function loadHome(): Promise<Initial> {
   if (count?.body) qc.setQueryData(inboxKeys.count, count.body);
   return { kind: "signedIn", state: dehydrate(qc) };
 }
+
+/** What may be said of a page on the web before it is opened (ADR-0270); nothing without one, or when the API is late. */
+export async function publicPageHead(
+  slug: string,
+): Promise<{ listed: boolean; name?: string | null } | null> {
+  const head = await get(`/api/v1/shared/page/${encodeURIComponent(slug)}`, {});
+  return head?.status === 200 ? (head.body as { listed: boolean; name?: string | null }) : null;
+}

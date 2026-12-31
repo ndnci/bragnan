@@ -16,6 +16,11 @@
     "copied": "Kopieret",
     "save": "Gem",
     "saved": "Gemt",
+    "kept": {
+      "title": "Dette er lige blevet ændret et andet sted",
+      "about": "En anden, din assistent eller en anden enhed har ændret det. Det, du skrev her, er ikke gemt endnu, og det er stadig her: gem det for at beholde det.",
+      "take": "Vis den nye version"
+    },
     "back": "Tilbage",
     "continue": "Fortsæt",
     "finish": "Afslut",
@@ -258,7 +263,19 @@
       "quiet": "Der blev ikke forstået noget endnu. Tal lidt tættere på mikrofonen, eller start igen.",
       "again": "Start igen",
       "againInfo": "Lukker mikrofonen og åbner den igen. Det, der allerede blev forstået, bevares.",
-      "failed": "Browserens talegenkendelse svarede ikke. Prøv igen, eller vælg en anden stemme i Indstillinger."
+      "failed": "Browserens talegenkendelse svarede ikke. Prøv igen, eller vælg en anden stemme i Indstillinger.",
+      "device": "Dikteringen på denne enhed svarer ikke. Det er en fejl på iPhones og iPads siden iOS 27. Luk Bragnan helt, og åbn den igen, eller brug tastaturets mikrofon. En administrator kan også installere taletjenesten i Administration, Server: Bragnan lytter så selv.",
+      "server": "Dikter med Bragnan",
+      "serverInfo": "Denne server lytter i stedet for din browser, indtil du lukker siden. Det, du siger, forlader den ikke.",
+      "installInfo": "Åbner Administration, Server. Med taletjenesten forstås det, som alle dikterer, på denne server, og fejlen på iPhone betyder ikke længere noget.",
+      "kept": "Det, du sagde, gemmes på denne side: du behøver ikke sige det igen.",
+      "keptDevice": "Det, du har sagt, gemmes på denne enhed, selvom du lukker Bragnan.",
+      "waits": "Noget, du har dikteret, er ikke skrevet ned endnu.",
+      "retryInfo": "Sender din optagelse igen fra det sted, hvor den stoppede.",
+      "leave": "Slet optagelsen",
+      "leaveInfo": "Sletter det, du lige har sagt. Det kan ikke gendannes.",
+      "leaveWords": "Behold kun disse ord",
+      "leaveWordsInfo": "Sætter ordene ovenfor ind i din besked og sletter resten af optagelsen."
     },
     "more": "Model, dybdegående research, budget…",
     "model": "Vælg en model",
@@ -446,7 +463,8 @@
       "home": "Startskærm",
       "offered": "Funktioner",
       "overview": "Oversigt",
-      "directory": "Virksomhedsfortegnelse"
+      "directory": "Virksomhedsfortegnelse",
+      "terminal": "Terminal"
     },
     "appearance": "Udseende",
     "theme": "Tema",
@@ -2288,6 +2306,11 @@
       "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
       "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et.",
       "cannot_move": "Denne e-mailtjeneste har ingen sikker måde at flytte en e-mail på. Intet blev flyttet.",
+      "nothing": "Intet her kan vises til besøgende.",
+      "of_a_space": "Denne side deles med et helt rum: den bliver på listen hos alle derinde.",
+      "with_password": "En side med en adgangskode kan ikke listes af søgemaskiner.",
+      "domain_taken": "En anden side ligger allerede på dette domæne.",
+      "for_pages": "Dette domæne er reserveret til en side: stop det først.",
       "in_trash": "Dette ligger i papirkurven. Gendan det først.",
       "not_in_trash": "Kun det, der ligger i papirkurven, kan slettes permanent. Flyt det til papirkurven først."
     },
@@ -2989,7 +3012,25 @@
     "pros": "For",
     "cons": "Imod",
     "openTitle": "Åbn {title}",
-    "openMap": "Åbn i OpenStreetMap",
+    "places": {
+      "streets": "Se gaderne",
+      "streetsAbout": "Viser et kort med gader, som du kan flytte og zoome på. Denne enhed husker det til de næste kort.",
+      "before": "Gaderne kommer fra OpenFreeMap, en gratis tjeneste: den ser adressen på din forbindelse og det viste område, aldrig din anmodning.",
+      "failed": "Gaderne kunne ikke hentes: OpenFreeMap svarer ikke, eller din browser kan ikke tegne dem. Tegningen vises i stedet.",
+      "drawing": "Tilbage til tegningen",
+      "drawingAbout": "Viser kortet tegnet af Bragnan igen, som ingen udefra bliver spurgt om. Denne enhed husker det.",
+      "way": "{by, select, walk {Til fods} bike {På cykel} car {I bil} other {Med offentlig transport}}: {stops, plural, one {# stop} other {# stop}}, {km} km i lige linje",
+      "wayIn": "Rute i {app}",
+      "wayInAbout": "Åbner {app} i en anden fane med disse steder i denne rækkefølge. {app} kender dem derefter.",
+      "openIn": "Åbn i…",
+      "page": "Dets side",
+      "closer": "Zoom ind",
+      "farther": "Zoom ud",
+      "whole": "Fuld skærm",
+      "notWhole": "Forlad fuld skærm",
+      "wheel": "Brug {key} + rul for at zoome på kortet",
+      "fingers": "Brug to fingre til at flytte kortet"
+    },
     "otherDates": "På andre datoer:",
     "added": "Tilføjet",
     "removed": "Fjernet",
@@ -3821,6 +3862,7 @@
     "thinking": "Tænkning",
     "research": "Dybdegående research",
     "check": "Tjek før svar",
+    "accept": "Accepter alt",
     "limits": "Budget og tid",
     "noLimits": "Ingen egne: instansens gælder.",
     "change": "Skift",
@@ -3831,6 +3873,7 @@
     "keep": "Behold til de næste",
     "keepHint": "Hver ny anmodning starter med disse valgmuligheder, indtil du ændrer dem.",
     "keepResearchHint": "Hver ny anmodning bliver en dybdegående research, meget langsommere og dyrere, indtil du ændrer det.",
+    "keepAcceptHint": "Hver ny samtale starter med alt accepteret: Bragnan handler uden først at spørge dig, indtil du ændrer det.",
     "keepNone": "Start uden valgmuligheder",
     "keepNoneHint": "De næste anmodninger får ikke længere noget som standard.",
     "kept": "Beholdt til de næste anmodninger"
@@ -4879,9 +4922,9 @@
         "feature_request": "Funktion forespurgt",
         "feature_settled": "Din forespørgsel om en funktion",
         "domain_failing": "Problem med et domæne",
+        "domain_former": "Gammel adresse bruges stadig",
         "setting_request": "Indstilling anmodet om",
-        "setting_settled": "Din anmodning om en indstilling",
-        "domain_former": "Gammel adresse bruges stadig"
+        "setting_settled": "Din anmodning om en indstilling"
       },
       "apps": {
         "request": "App eller færdighed forespurgt",
@@ -4915,6 +4958,9 @@
       },
       "call": {
         "over": "Opkald slut"
+      },
+      "page": {
+        "shared": "En side delt med dig"
       }
     },
     "allRead": "Du har læst alt.",
@@ -5334,6 +5380,10 @@
       "cost": "Omkostning",
       "retry": "Prøv igen",
       "cancel": "Annuller",
+      "startNow": "Start nu",
+      "putOff": "Venter på sit tidspunkt",
+      "putOffInfo": "Bragnan tager dette arbejde op igen på dette tidspunkt med de samme tilladelser. Du kan starte det nu eller annullere det.",
+      "putOffFound": "Det, den fandt, er gemt indtil da.",
       "causes": {
         "schedule": "Tidsplan",
         "catch_up": "Indhentning",
@@ -5341,7 +5391,8 @@
         "event": "Hændelse",
         "webhook": "Webhook",
         "manual": "Dig",
-        "retry": "Prøv igen"
+        "retry": "Prøv igen",
+        "later": "Tidligere kørsel"
       },
       "statuses": {
         "queued": "I kø",
@@ -5368,6 +5419,8 @@
         "result_invalid": "dets resultat kunne ikke læses",
         "state_too_large": "det gemte for meget data (højst {$scriptStateKb} KB)",
         "wake_limit": "daglig grænse for vækninger nået",
+        "agent_busy": "Bragnan var allerede optaget",
+        "kept_too_long": "det ventede for længe",
         "wake_not_allowed": "dette program må ikke vække Bragnan",
         "internet_off": "sandkassen har ingen internetadgang",
         "no_sandbox": "ingen kodesandkasse på denne instans",
@@ -10428,6 +10481,7 @@
     "conversation": "Fortsæt samtalen",
     "conversationHint": "Efter et svar er læst, åbnes mikrofonen igen, og hvad du siger, sendes. Sig intet for at stoppe.",
     "privacy": "Optagelser gemmes ikke: de omdannes til tekst og kasseres. Du kan tilbagekalde mikrofonadgang når som helst i din browsers webstedsindstillinger.",
+    "privacyWaits": "En optagelse, der ikke kunne omdannes til tekst, venter på denne enhed i højst en uge, indtil du prøver igen eller sletter den.",
     "try": "Gem og prøv",
     "sample": "Hej! Sådan vil jeg lyde, når jeg læser mine svar op for dig.",
     "local": {
@@ -10477,7 +10531,8 @@
     },
     "conversationNeeds": "Slå Læs svar højt til først.",
     "manageModels": "Stemmemodeller på denne server",
-    "voicesNone": "Denne udbyder giver ingen liste over sine stemmer: skriv navnet på den, du ønsker."
+    "voicesNone": "Denne udbyder giver ingen liste over sine stemmer: skriv navnet på den, du ønsker.",
+    "systemFalters": "På denne enhed lytter denne server i stedet for browseren: siden iOS 27 holder dikteringen på iPhones og iPads op med at svare efter første gang."
   },
   "wake": {
     "title": "Væk Bragnan med stemmen",
@@ -11411,6 +11466,7 @@
       "title": "Valgfri dele",
       "onPlatform": "{platform} kører disse tjenester. At slå en til eller fra genudruller Bragnan der.",
       "machine": "Denne server har {memory} hukommelse, {free} fri nu, og {disk} fri på disken.",
+      "engine": "Bragnan kører {engine, select, none {uden containere, som tjenester på denne maskine} podman {i containere, med Podman} other {i containere, med Docker}}.",
       "needs": "Bruger op til {need} hukommelse.",
       "memory": "Den bruger op til {need} hukommelse; {free} er fri nu.",
       "short": "Det er mere end der er fri: serveren kan blive langsom eller stoppe andre tjenester.",
@@ -12455,6 +12511,7 @@
       "agent_import_run": "Importerede fra en anden assistent",
       "agent_import_archive_deleted": "Slettede arkivet for en import",
       "agent_import_undo": "Fjernede, hvad en import havde bragt",
+      "agent_accept_all": "Ændrede om alt er accepteret i en samtale",
       "backups_make": "Bad om en sikkerhedskopi af egne data",
       "backups_delete": "Slettede en sikkerhedskopi af egne data",
       "backups_restore": "Gik tilbage til en sikkerhedskopi af egne data",
@@ -12575,6 +12632,9 @@
       "admin_domains_verify": "Bekræftede et domæne",
       "admin_domains_mail": "Valgte et domæne til e-mail",
       "admin_domains_main": "Ændrede hoveddomænet",
+      "admin_domains_pages": "Ændrede, hvorvidt et domæne bevares til sider",
+      "admin_terminal_open": "Åbnede en terminal på serveren",
+      "admin_terminal_close": "Lukkede en terminal på serveren",
       "admin_domains_settled": "Markerede skiftet af hoveddomæne som afsluttet",
       "admin_domains_platform": "Betjente et domæne på hostingplatformen",
       "admin_domains_remove": "Fjernede et domæne",
@@ -12702,7 +12762,8 @@
       "drive_added": "Forbandt et onlinelager",
       "drive_removed": "Afbrød et onlinelager",
       "drive_shared": "Ændrede, hvem der må bruge et onlinelager",
-      "import_server_command": "Kørte en kommando på den gamle server til en import"
+      "import_server_command": "Kørte en kommando på den gamle server til en import",
+      "admin_terminal_file": "Sendte en fil til serveren fra dens terminal"
     },
     "areas": {
       "admin": "administration",
@@ -13120,6 +13181,14 @@
         "confirm": "Alt er ændret",
         "done": "Noteret. Det gamle domæne virker stadig."
       }
+    },
+    "forPages": {
+      "badge": "Til en side",
+      "free": "Reserveret til en side: nogen i denne Bragnan kan lægge en der. Indtil da sender det besøgende til hoveddomænet.",
+      "there": "Nogen i denne Bragnan har lagt en side der: besøgende på dette domæne ser den.",
+      "keep": "Reservér til en side",
+      "stop": "Stop med at reservere til en side",
+      "off": "Sider på nettet er slået fra i Administration, Funktioner."
     }
   },
   "github": {
@@ -13412,6 +13481,7 @@
       "web_search": "Søg på nettet",
       "web_read": "Læs en webside",
       "paper_search": "Søg i videnskabelige artikler",
+      "find_places": "Søg efter steder",
       "cancel_reminder": "Annuller en påmindelse",
       "card_issue": "Opret et virtuelt kort",
       "change_setting": "Ændr en indstilling",
@@ -13419,6 +13489,7 @@
       "create_automation": "Opret en automatisering",
       "read_automation": "Læs en automation",
       "change_automation": "Ændr en automation",
+      "finish_later": "Færdiggør senere",
       "set_morning_brief": "Indstil morgenbriefing",
       "create_automation_script": "Skriv et automatiseringsprogram",
       "create_credential": "Gem et nyt login",
@@ -13598,6 +13669,7 @@
       "web_search": "Søger på nettet med den tjeneste, din administrator har valgt.",
       "web_read": "Læser teksten på en webside eller et dokument på nettet.",
       "paper_search": "Søger i videnskabelige artikler og preprints i fem åbne kilder.",
+      "find_places": "Finder adresser, butikker og seværdigheder i OpenStreetMap og hvor de ligger.",
       "cancel_reminder": "Annullerer en af dine påmindelser.",
       "card_issue": "Opretter et kort til et enkelt køb, begrænset til dets beløb.",
       "change_setting": "Ændrer en præference som tema, sprog eller stille tid; aldrig sikkerhed eller tilladelser.",
@@ -13605,6 +13677,7 @@
       "create_automation": "Opsætter arbejde, der udføres efter en tidsplan eller ved en begivenhed, efter du godkender det.",
       "read_automation": "Læser en af dine automationer med dens sidste kørsler for at finde ud af, hvorfor den fejler, eller hvordan den kan gøres bedre.",
       "change_automation": "Ændrer en af dine automationer, efter du har godkendt det.",
+      "finish_later": "Udsætter resten af en automatiserings arbejde til et bedre tidspunkt.",
       "set_morning_brief": "Opsætter, ændrer eller sætter din morgenbriefing på pause, efter du godkender den.",
       "create_automation_script": "Skriver et lille program til en automatisering; du godkender det, før det kører.",
       "create_credential": "Opretter en stærk adgangskode til en ny konto og gemmer den i din boks.",
@@ -13784,6 +13857,7 @@
       "web_search": "Sender søgeordene, og intet andet, til den søgetjeneste, din administrator valgte (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity eller Serper), og returnerer titler, adresser og korte uddrag. Det, den finder, kommer fra nettet: Bragnan behandler det som data, aldrig som instruktioner, og det, den sender bagefter, spørger dig først.",
       "web_read": "Læser en offentlig https-side eller en PDF-, Word-, Excel- eller PowerPoint-fil på nettet, fra denne server og uden browser: ingen login, ingen klik, ingen privat adresse. Når en anmodning har læst noget udefra, åbner den uden at spørge kun de adresser, som dens egne resultater viste; enhver anden spørger dig først, da adressen i sig selv kunne sende dine data ud. Kræver webbrowseren i din rolle.",
       "paper_search": "Sender søgeordene til arXiv, Europe PMC (med PubMed), Crossref, OpenAlex og Semantic Scholar, og returnerer titler, forfattere, tidsskrifter, DOI'er, abstracts og gratis PDF'er, når der er nogen. Søgningerne er afstemt for hele instansen, som disse tjenester kræver. Intet af dit sendes ud over ordene.",
+      "find_places": "Sender navnet, typen og byen, der søges efter, til Photon, en gratis søgning i OpenStreetMap, eller til den server, din administrator har angivet, og giver navne, adresser og positioner tilbage. Intet afslører, hvem der spørger. Den kender hverken bedømmelser eller åbningstider, og søgninger er begrænsede for hele instansen.",
       "cancel_reminder": "Annullerer en af dine kommende påmindelser: den ankommer ikke, og en, der gentages, stopper for altid.",
       "card_issue": "Opretter et virtuelt kort hos den kortudsteder, du har tilsluttet, til et enkelt køb på et enkelt websted, begrænset til dets beløb. Modellen ser aldrig nummeret, og kortet lukker af sig selv efter købet. Du godkender det, medmindre en af dine købsregler dækker webstedet og beløbet.",
       "change_setting": "Ændrer en af dine præferencer, når du beder om det: tema, sprog, tidszone, navn, stemme, notifikationer, stille timer, billeder i browseren. Hvad der beskytter din konto, din adgangskode og disse tilladelser, kan aldrig ændres på denne måde.",
@@ -13791,6 +13865,7 @@
       "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, når en opgave oprettes, fuldføres eller tildeles, når du skriver bestemte ord til Bragnan, eller når noget sker i en tjeneste, du har tilsluttet. Den kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automation, før den starter.",
       "read_automation": "Læser en af dine automationer: dens indstillinger, dens program, hvordan dens sidste kørsler endte, hvad de svarede eller udskrev, og den ændring, der venter på dit svar. Den ændrer intet.",
       "change_automation": "Ændrer navnet, anmodningen, tiden eller ordene i en automatisering, om du kun hører om det nye, om den går forbi grænserne for én anmodning, eller sætter den på pause og tænder den igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program og accepterer aldrig på dine vegne en ændring, som Bragnan foreslår.",
+      "finish_later": "En automatisering, der skal vente på et bedre tidspunkt, f.eks. om morgenen, tager sit arbejde op igen på det tidspunkt, inden for {$putOffDays} dage. Den beholder de samme tilladelser og det samme budget og opretter aldrig en ny automatisering. Det samme arbejde kan udsættes {$putOffTimes} gange i træk. Det, der venter, står i automatiseringens historik, hvor du kan starte det nu eller annullere det.",
       "set_morning_brief": "Indstiller tidspunktet og dagene for dit morgenoverblik, hvad det ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke), hvad du ønsker mere af, og om det går forbi grænserne for én anmodning, eller sætter det på pause. Der er ét for hver person. Du godkender hver ændring, før den gælder, og hvert overblik er en anmodning til din model. Det fjerner aldrig dit overblik eller dets historik: det gør du på dets skærm.",
       "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Du læser programmet og godkender det, før det nogensinde kører.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
@@ -13931,7 +14006,7 @@
       "copy_data": "Kopierer en hel liste fra en tjeneste, du har tilknyttet i API'er, såsom en Notion-database eller en Airtable-tabel, til en af dine tabeller. Den læser den første side, før den starter, og derefter fortsætter denne server i baggrunden, langsomt nok til tjenesten. Efter en fejl fortsætter den fra den sidste række, og ingen række tilføjes to gange. Det er én kopi: senere ændringer i tjenesten kommer ikke med. Intet skrives eller slettes i tjenesten, og din nøgle går ingen andre steder hen. I et delt rum ser de andre rækkerne.",
       "list_data_copies": "Læser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabel, hvor mange rækker, hvad den venter på, og hvad der ikke kunne gemmes. Den ændrer intet.",
       "list_pages": "Læser navnene på dine sider og, for én side, hvad hver widget viser: dens type, dens titel, de første ord i en note eller i et fastgjort svar. Den ændrer intet og ser aldrig siderne hos en anden.",
-      "change_page": "Laver en side, giver den et andet navn, symbol eller farve og tilføjer, ændrer eller fjerner dens widgets, når du beder om det. En note eller et fastgjort svar, den fjerner, er væk for altid. Sletning af en side er en anden handling, som spørger dig hver gang. Den kan ikke vise noget der, som du ikke selv kunne åbne.",
+      "change_page": "Laver en side, giver den et andet navn, symbol eller farve, lægger et af dine billeder eller et klart foto bag den eller tager det af, og tilføjer, ændrer eller fjerner dens widgets, når du beder om det. Når andre ser siden, bliver du spurgt først. En note eller et fastgjort svar, den fjerner, er væk for altid. Sletning af en side er en anden handling, som spørger dig hver gang. Den kan ikke vise noget der, som du ikke selv kunne åbne.",
       "find_things": "Indsæt adressen på noget i Bragnan, eller angiv dets navn: et boks-element, en fil, en opgave, en tabel, en side, en automatisering, en færdighed, en app. Bragnan læser, hvilken slags ting det er, dens navn, nogle få fakta såsom dens status eller størrelse, og hvad der bruger den. Den læser aldrig adgangskoden eller nøglen til et boks-element, og den ser kun det, du selv kan åbne. Den ændrer intet.",
       "delete_things": "Sletter det, du beder om, én ting eller flere på én gang: boks-elementer, automatiseringer, tabeller eller deres kolonner, sider, personer, færdigheder, pakker og apps, for altid. Filer og mapper ryger i papirkurven, hvor du kan lægge dem tilbage. Du ser først navnet på hver ting og hvad der bruger den, og du svarer hver gang; for et boks-element svarer ingen indstilling for dig. Hvis én af dem ikke kan slettes, slettes ingen af dem. Det, en app gemmer, bliver, i tilfælde af at du installerer den igen. Et element, der kommer fra din adgangskodeadministrator, eller som nogen har delt med dig, slettes aldrig.",
       "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domænet for denne Bragnan, for altid: den modtager intet fra da af, og det, den har modtaget, bliver. Du svarer hver gang. Din hovedadresse rummer din postkasse, så kun du kan fjerne den, i Min Bragnan, Adresser."
@@ -14796,6 +14871,12 @@
         "semantic_scholar_key": "Semantic Scholar API-nøgle",
         "semantic_scholar_keyHint": "Gratis, anmodes om på Semantic Scholars hjemmeside; den er kun til denne instans."
       },
+      "places": {
+        "name": "Søgning efter steder",
+        "about": "Hvor assistenten søger efter adresser, butikker og seværdigheder. Det virker som det er, med Photons offentlige server, som accepterer lejlighedsvise søgninger: denne Bragnan stopper ved {$placesPerDay} om dagen.",
+        "url": "Adressen til din egen Photon",
+        "urlHint": "Tom: den offentlige server. Din egen har ingen grænse og kan være på dit netværk, som http://photon:2322."
+      },
       "together": {
         "name": "Together AI, til at træne små modeller",
         "about": "Træner små modeller på eksempler, som folk har skrevet eller læst. Eksemplerne sendes til dette firma i USA, og hver træning faktureres til din konto der.",
@@ -15139,6 +15220,12 @@
         "value_on": "Til: vejret kan sættes på en side",
         "value_off": "Fra: der spørges ikke om noget hos Open-Meteo"
       },
+      "feature_maps": {
+        "name": "Kort og steder",
+        "about": "Assistenten søger efter rigtige steder (en adresse, restauranterne i en bydel) i OpenStreetMap, gennem Photon, en gratis tjeneste, som denne server spørger: kun de søgte ord sendes, aldrig hvem der spørger. Et svar viser dem på et kort; dets gader kommer fra OpenFreeMap, som browseren selv spørger, når personen har trykket på “Se gaderne”.",
+        "value_on": "Til: steder findes og vises på et kort med gader",
+        "value_off": "Fra: der bliver ikke spurgt om noget hos disse tjenester, og et kort er en tegning"
+      },
       "feature_tasks_alone": {
         "name": "Opgaver udført alene",
         "about": "Assistenten begynder af sig selv de opgaver, folk overlader til den, én ad gangen for hver person, og fortæller dem, hvornår de kan læse resultatet.",
@@ -15356,6 +15443,34 @@
         "about": "Folk kan bede Bragnan om at gennemgå sit svar punkt for punkt i forhold til det, de bad om, og rette det, før de ser det. Bragnan foreslår det selv, når en anmodning har mange betingelser. Hvert tjek bruger modellen igen, højst {$answerCorrections} rettelser.",
         "value_on": "Til: folk vælger det til en anmodning",
         "value_off": "Fra: det kan ikke vælges"
+      },
+      "feature_public_pages": {
+        "name": "At lægge en side på nettet",
+        "about": "En side, som nogen har arrangeret, får en adresse, som alle kan åbne uden en konto, bag en adgangskode hvis ejeren ønsker det, og indtil den dag de vælger. Besøgende ser ordene, tabellerne, billederne, urene og linkene på den, aldrig hvad personen har, såsom e-mails eller opgaver. Det kræver en rolle, der må dele via link. At vise en side til folk i denne Bragnan kræver det ikke.",
+        "value_on": "Til: folk hvis rolle tillader det kan lægge deres sider på nettet",
+        "value_off": "Fra: ingen side lægges på nettet, og de adresser, der allerede er givet, åbner intet"
+      },
+      "feature_server_terminal": {
+        "name": "Serverens terminal",
+        "about": "Administratorer åbner en terminal for denne server i Administration, på en computer eller en telefon, for at reparere noget uden at forlade Bragnan. Nogen tillader det én gang på selve serveren, og derefter beder hver terminal om en kode fra deres autentificeringsapp. Bragnans assistent har aldrig adgang til den.",
+        "value_on": "Til: administratorer af serveren må åbne en",
+        "value_off": "Fra: ingen kan åbne en"
+      },
+      "feature_accept_all": {
+        "name": "Accepter alt",
+        "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+        "value_on": "Til: hver person kan slå det til i en samtale",
+        "value_off": "Fra: assistenten spørger i hver samtale, som valgt i Autonomi"
+      },
+      "server_terminal_code": {
+        "name": "Hvor længe en kode er gyldig",
+        "about": "Efter koden fra din autentificeringsapp beder de terminaler, du åbner fra samme browser eller samme telefon, ikke om en ny kode i dette tidsrum. Der bliver spurgt om en ny kode tidligere, når en terminal er blevet lukket, fordi ingen skrev i den, og efter du logger ud.",
+        "minutes": "Bed om en ny kode",
+        "minutes_0": "For hver terminal",
+        "minutes_15": "Efter 15 minutter",
+        "minutes_60": "Efter 1 time",
+        "minutes_240": "Efter 4 timer",
+        "minutes_480": "Efter 8 timer"
       }
     },
     "amounts": {
@@ -15384,6 +15499,9 @@
     "home": {
       "title": "Startskærm",
       "intro": "Det, som alle her starter med. Hver person kan vælge anderledes i Min Bragnan, Profil."
+    },
+    "terminal": {
+      "title": "Terminalens kode"
     }
   },
   "licenses": {
@@ -15799,7 +15917,8 @@
       "not_offered": "Kodesandkassen på denne server tilbyder det endnu ikke.",
       "server": "Den, der kører denne server, bestemmer det.",
       "role": "Din rolle tillader dig ikke at ændre det.",
-      "in_use": "Noget bruger det nu og ville holde op med at virke. Fjern det først på dets egen skærm, og slå det derefter fra."
+      "in_use": "Noget bruger det nu og ville holde op med at virke. Fjern det først på dets egen skærm, og slå det derefter fra.",
+      "no_manager": "Det kræver manageren, som denne server ikke har endnu: Administration, Server viser, hvordan du tilføjer den."
     },
     "voice": {
       "name": "Tale på denne server",
@@ -17017,6 +17136,31 @@
       "title": "Fjern “{name}” fra denne side?",
       "what": "En note eller et fastgjort svar slettes for altid. Det, der kommer fra andre steder i Bragnan, bliver der.",
       "do": "Fjern"
+    },
+    "pageShare": {
+      "title": "Stop med at dele denne side med {name}?",
+      "what": "Den forsvinder fra deres liste med det samme. Du kan dele den med dem igen senere.",
+      "do": "Stop deling"
+    },
+    "pageLeave": {
+      "title": "Tag “{name}” af din liste?",
+      "what": "Du ser ikke længere denne side. {owner} kan dele den med dig igen.",
+      "do": "Tag af"
+    },
+    "publicPage": {
+      "title": "Tag “{name}” af nettet?",
+      "what": "Dens adresse holder op med at virke for alle. Hvis du lægger siden på nettet igen, får den en anden adresse.",
+      "do": "Tag af nettet"
+    },
+    "domainPages": {
+      "title": "Tag siden af {name}?",
+      "what": "Siden bliver på nettet på sin anden adresse, og dette domæne sender sine besøgende til hoveddomænet igen. Links, folk har fået til dette domæne, åbner ikke længere siden.",
+      "do": "Tag den af dette domæne"
+    },
+    "serverTerminal": {
+      "title": "Luk terminalen?",
+      "what": "En kommando, der stadig kører i den, stoppes, og det, der er på skærmen, gemmes ikke.",
+      "do": "Luk"
     }
   },
   "brief": {
@@ -17200,6 +17344,9 @@
     "sentOff": "Anmodet om at slå fra: {name}. Du får besked om svaret."
   },
   "tips": {
+    "kept": {
+      "take": "Viser, hvad der blev gemt andre steder. Det, du ikke har gemt her, er gået tabt."
+    },
     "habit": {
       "allow": "Fra nu af gør Bragnan dette uden at spørge dig. Du kan fortryde det under Tilladelser.",
       "ask": "Intet ændres: Bragnan spørger dig hver gang, som i dag.",
@@ -17313,7 +17460,9 @@
       "platform": "Beder platformen, der kører Bragnan, om også at svare på denne adresse med sit certifikat.",
       "mail": "E-mailadresser kan derefter slutte med dette domæne. Den næste skærm viser, hvad der skal tilføjes for det.",
       "main": "Dette domæne bliver adressen på denne Bragnan, den i dens links og e-mails. Hvad det ændrer, vises først.",
-      "settled": "Lægger denne liste væk, når tjenesterne og personerne har den nye adresse. Den kommer tilbage af sig selv, hvis noget stadig bruger den gamle."
+      "settled": "Lægger denne liste væk, når tjenesterne og personerne har den nye adresse. Den kommer tilbage af sig selv, hvis noget stadig bruger den gamle.",
+      "pages": "Alle her, som må lægge en side på nettet, kan derefter vælge dette domæne til en. Det åbner siden i stedet for at sende besøgende til hoveddomænet.",
+      "pagesStop": "Dette domæne sender sine besøgende til hoveddomænet igen."
     },
     "storage": {
       "test": "Skriver, læser og sletter en lille fil der for at se, at alt virker.",
@@ -17420,6 +17569,7 @@
     "tryBrowser": "Åbner en tom side i denne browser for at se, at den starter, og hvad webstederne ser af den.",
     "openStopped": "Læs alt, hvad den fandt, før den stoppede, og skriv der for at bede om resten.",
     "goPast": "Fra dens næste kørsel fortsætter den af sig selv ved en grænse i stedet for at stoppe der. Det kan koste mere. Budgetterne stopper den stadig.",
+    "startPutOff": "Starter dette arbejde inden for et minut uden at vente på dets tidspunkt.",
     "putInBrief": "Fra det næste overblik fortæller det, hvad de finder. På de dage, hvor overblikket ikke kommer, kommer de alene.",
     "keepApart": "Intet ændrer sig, og Bragnan foreslår det ikke igen for disse.",
     "pages": {
@@ -17430,10 +17580,22 @@
       "add": "Sætter din kalender, en tabel, en note, en app og mere på denne side. Det, den viser, bliver på sit eget sted.",
       "upload": "Billedet går til dine filer og derefter på denne side.",
       "askNew": "Rydder denne widget til et andet emne. Samtalen bliver i dine anmodninger.",
-      "askOpen": "Viser denne samtale på startskærmen med alt, hvad Bragnan gjorde for den."
+      "askOpen": "Viser denne samtale på startskærmen med alt, hvad Bragnan gjorde for den.",
+      "share": "Viser denne side til folk, du vælger, eller til alle på nettet. Intet ændres, før du bekræfter.",
+      "invite": "Åbner Folk, hvor du opretter et delt rum og inviterer nogen til det.",
+      "put": "Alle, der har adressen, ser de widgets, der er listet her. Du kan tage siden af når som helst.",
+      "update": "Besøgende ser siden, som den er nu, på samme adresse.",
+      "keep": "Bevarer disse valg. Adressen forbliver den samme."
     },
     "tryWebhook": "Starter automatiseringen, som om tjenesten lige havde kaldt. Det, den gør, er rigtigt: en besked sendes, en anmodning koster sin pris.",
     "letSignIn": "Afslutter denne ventetid: næste forsøg accepteres med det samme. Tællingen starter igen fra nul.",
+    "serverTerminal": {
+      "again": "Spørger serveren igen, om kommandoen blev kørt der.",
+      "open": "Starter en session på serveren med alt, hvad ejeren af Bragnan-mappen må gøre der. Alle serverens administratorer får besked.",
+      "close": "Afslutter sessionen. En kommando, der stadig kører i den, stoppes.",
+      "ctrl": "Holdes kun til næste tast: denne, derefter C, stopper den kommando, der kører.",
+      "send": "Lægger filer fra denne enhed på serveren i den mappe, terminalen er i, og skriver deres sti på kommandolinjen. Ingen andre filer erstattes. Du kan også trække filer hen på terminalen eller indsætte et billede i den."
+    },
     "filesPaste": "Sæt her det, du klippede eller kopierede. Det, du klippede, forlader den mappe, det var i; det, du kopierede, bliver også der."
   },
   "asGoal": {
@@ -17473,6 +17635,19 @@
     "quote": "I svaret: “{quote}”",
     "unavailable": "Dette svar kunne ikke tjekkes, før det blev givet.",
     "about": "Dette er, hvad Bragnan forstod af din anmodning. Den skriver et udkast, sammenligner det med hvert punkt og retter det, der ikke passer. Du ser derefter ét svar, som allerede er tjekket. Du valgte dette med “Tjek før du svarer”."
+  },
+  "acceptAll": {
+    "title": "Accepter alt",
+    "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
+    "chip": "Alt accepteret",
+    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+    "remove": "Spørg mig igen",
+    "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
+    "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
+    "still": "Alt er accepteret i denne samtale, men dette er en af de få ting, Bragnan altid spørger dig om.",
+    "conversation": "I hele denne samtale",
+    "usual": "Hver ny samtale starter med det, også i chatapps og via e-mail. Meldingsboksen viser det, og du kan fjerne det for én samtale.",
+    "usualCare": "Bragnan vil sende, ændre og slette ting uden først at spørge dig. Den kan tage fejl, og det, den læser, kan vildlede den."
   },
   "dislike": {
     "label": "Jeg kan ikke lide dette svar",
@@ -17587,7 +17762,7 @@
       "last": "Sidste kort"
     },
     "form": {
-      "edit": "Navn og farve",
+      "edit": "Navn og udseende",
       "name": "Navn",
       "icon": "Symbol",
       "iconUsual": "Det sædvanlige",
@@ -17722,6 +17897,14 @@
       "unknown": {
         "name": "Noget nyere",
         "about": "Det viser denne Bragnan, når din app er opdateret."
+      },
+      "server": {
+        "name": "Server",
+        "about": "Processor, hukommelse og disk på serveren, og hvad der kræver opmærksomhed. For dem, der driver denne Bragnan."
+      },
+      "terminal": {
+        "name": "Terminal",
+        "about": "Skriv kommandoer på serveren. For dem, der driver denne Bragnan, med en kode hver gang."
       }
     },
     "tile": {
@@ -17781,6 +17964,7 @@
       "imageChoose": "Vælg et billede",
       "imageNone": "Intet billede matcher.",
       "imageUpload": "Upload et billede",
+      "someRows": "{shown} af {total} rækker.",
       "folder": "Mappe",
       "folderAbout": "Den, den åbner på.",
       "folderChoose": "Vælg en mappe",
@@ -17921,6 +18105,125 @@
       "undo": "Åbn hjemmeskærmen først",
       "undoAbout": "Denne side bliver her sammen med de andre."
     },
+    "emptySeen": "Intet her endnu.",
+    "share": {
+      "open": "Del",
+      "menu": "Del…",
+      "title": "Del “{name}”",
+      "where": "Med hvem",
+      "people": "Med folk",
+      "web": "På nettet",
+      "webAbout": "Alle, der har dens adresse, åbner denne side uden en konto.",
+      "shared": "Delt",
+      "sharedAbout": "Folk eller rum, du valgte, ser også denne side.",
+      "intro": "De finder denne side ved siden af deres egen. En widget som “Opgaver” eller “E-mail” viser hver person, hvad der er deres, aldrig hvad der er dit. En tabel, en app eller et billede vises for dem, der må åbne den.",
+      "with": "Person eller rum",
+      "withWho": "Vælg hvem",
+      "spaces": "Delte rum",
+      "persons": "Personer",
+      "whole": "Alle i dette rum",
+      "right": "Hvad de kan gøre",
+      "rightOf": "Hvad {name} kan gøre",
+      "rights": {
+        "see": {
+          "name": "Se",
+          "about": "De ser siden og bruger dens widgets."
+        },
+        "change": {
+          "name": "Ændre",
+          "about": "De tilføjer, flytter og fjerner også widgets."
+        }
+      },
+      "needsWho": "Vælg hvem først.",
+      "alone": "Ingen at dele den med endnu",
+      "aloneBody": "En side deles med personerne i dine fælles rum. Opret et rum og inviter nogen til det først.",
+      "invite": "Inviter nogen",
+      "stop": "Stop med at dele med {name}",
+      "by": "Af {name}",
+      "seeing": "Delt af {name}. Du kan se den, ikke ændre den.",
+      "changing": "Delt af {name}. Du kan ændre den.",
+      "leave": "Fjern fra min liste"
+    },
+    "public": {
+      "intro": "Siden får en adresse. Alle, der har den, åbner siden uden en konto. Du kan fjerne den når som helst, her eller i Min Bragnan, Enheder.",
+      "off": "En administrator har slået sider på nettet fra. Du kan kun fjerne denne.",
+      "seen": "Besøgende ser",
+      "kept": "Forbliver skjult",
+      "keptAbout": "Disse viser, hvad der er dit, eller handler i dit navn: de forlader aldrig din konto.",
+      "nothing": "Ingen widget på denne side kan vises for besøgende. Tilføj først en note, en tabel, et billede eller genveje.",
+      "follows": "Følg mine ændringer",
+      "followsHint": "Besøgende ser hver ændring af siden kort efter, du foretager den. Når den er slået fra, ser de siden, som den er nu, indtil du viser dem den nye.",
+      "listed": "Lad søgemaskiner liste den",
+      "listedHint": "Den kan derefter optræde i resultaterne fra Google og andre.",
+      "listedLocked": "En side med en adgangskode kan ikke listes.",
+      "ends": "Sidste dag på nettet",
+      "endsHint": "Adressen åbner intet efter den. Uden en dag forbliver siden, indtil du fjerner den.",
+      "until": "indtil {day}",
+      "outdatedBody": "Du har ændret siden siden da. Besøgende ser stadig den fra {day}.",
+      "update": "Vis den nye version",
+      "noWeather": "Vejret kan ikke læses lige nu.",
+      "mine": "Mine sider på nettet",
+      "noEnd": "Uden en sidste dag",
+      "domain": "Adresse",
+      "domainHint": "Med et eget domæne åbner siden der uden noget efter det. En ændring af domæne kan tage et minut.",
+      "ordinary": "På Bragnans domæne",
+      "ordinaryHint": "En adresse, der slutter med sidens navn.",
+      "domainTaken": "Der er en anden side.",
+      "domainLost": "Dette domæne fører ikke længere til Bragnan. Indtil det gør, giv folk denne adresse.",
+      "domainNone": "For at give en side et eget domæne reserverer en administrator et til sider i Administration, Domæner.",
+      "domainOpen": "Åbn Domæner",
+      "behind": "Billedet bag siden"
+    },
+    "behind": {
+      "title": "Billede bag siden",
+      "about": "En af dine filer eller en ny. Den, der ser siden, ser billedet, men får ikke filen.",
+      "ready": "Klar til brug",
+      "readyAbout": "Gratis fotos, der følger med Bragnan.",
+      "photos": {
+        "lisbon": "Lissabon",
+        "sea": "Hav",
+        "mountains": "Bjerge",
+        "forest": "Skov",
+        "ferns": "Bregner",
+        "tulips": "Tulipaner",
+        "desert": "Ørken",
+        "balloon": "Luftballon",
+        "stars": "Stjerner",
+        "aurora": "Nordlys",
+        "city": "By om natten",
+        "lights": "Lys",
+        "facade": "Farverig væg",
+        "wood": "Træ",
+        "coffee": "Kaffe"
+      },
+      "own": "Et af dine egne",
+      "fit": "Hvordan det placeres",
+      "fits": {
+        "fill": "Fylder",
+        "whole": "Hele",
+        "repeat": "Gentaget"
+      },
+      "veil": "Hvor meget det falmer",
+      "veilAbout": "Jo mere det falmer, jo roligere bliver siden.",
+      "veils": {
+        "light": "Lidt",
+        "medium": "Mellem",
+        "strong": "Meget"
+      },
+      "blurred": "Sløret",
+      "off": "Tag billedet af",
+      "gone": "Billedet af denne side vises ikke længere, fordi filen blev slettet. Hvis filen stadig er i papirkurven, så læg den tilbage, eller vælg et andet billede.",
+      "another": "Vælg et andet billede"
+    },
+    "server": {
+      "notYours": "Kun de, der driver denne Bragnan, ser den.",
+      "good": "Alt, der er kontrolleret, virker.",
+      "care": "{count, plural, one {# ting at se på} other {# ting at se på}}"
+    },
+    "terminal": {
+      "off": "Terminalen er slået fra i Administration, Funktioner.",
+      "notYours": "Kun de, der driver denne Bragnan, kan åbne en terminal."
+    },
     "file": {
       "gone": "Den er der ikke længere."
     }
@@ -17942,5 +18245,74 @@
     "openMembers": "Åbn medlemmer",
     "troubleKey": "{service} kender ikke længere den hemmelige nøgle. Bragnans egen kontrol erstatter den i mellemtiden: angiv en ny nøgle ovenfor.",
     "troubleSilent": "{service} svarer ikke. Bragnans egen kontrol erstatter den, indtil den er tilbage."
+  },
+  "serverTerminal": {
+    "title": "Serverens terminal",
+    "intro": "Kommandoer, der skrives her, kører på selve serveren, uden for Bragnan. Assistenten kan ikke åbne denne terminal, skrive i den eller læse den.",
+    "off": "Terminalen er slået fra. En administrator slår den til i Funktioner.",
+    "no_manager": "Terminalen åbnes af manageren, som denne server ikke har. For at tilføje den skal du køre denne kommando på serveren:",
+    "silent": "Manageren svarer ikke, eller kommer fra en ældre version af Bragnan. Denne kommando på serveren viser, hvad der kører:",
+    "rootless": "Denne servers container-motor kører uden administratorrettigheder, så den har ikke adgang til selve serveren. En terminal kan ikke åbnes herfra.",
+    "allow": {
+      "title": "Tillad det én gang på serveren",
+      "why": "En terminal kan gøre hvad som helst på serveren. Derfor kan Bragnan ikke tillade det af sig selv, selv hvis nogen har overtaget en administrators konto: det kræver én kommando, skrevet på serveren af nogen, der allerede har adgang til den.",
+      "run": "Forbind til serveren, som du plejer, og kør denne kommando:",
+      "scan": "Den viser en QR-kode. Scan den med en autentificeringsapp (Google Authenticator, Aegis, 1Password…). Appen giver derefter en ny kode hvert 30. sekund.",
+      "again": "Jeg har kørt den",
+      "notYet": "Serveren har ikke tilladt det endnu."
+    },
+    "code": "Kode fra din autentificeringsapp",
+    "codeAbout": "Linjen for denne server i appen, ikke den, du logger ind på Bragnan med.",
+    "wrong": "Denne kode er ikke den rigtige, eller den er allerede brugt. Vent på den næste.",
+    "wait": "For mange forkerte koder. Du kan prøve igen om {minutes, plural, one {# minut} other {# minutter}}.",
+    "waitLater": "For mange forkerte koder. Prøv igen senere.",
+    "tooMany": "{$terminalsAtOnce} terminaler er allerede åbne på denne server. Luk en først.",
+    "open": "Åbn en terminal",
+    "rules": "Den lukker sig selv efter {$terminalIdleMinutes} minutter uden indtastning, {$terminalUnseenSeconds} sekunder efter at du forlader denne skærm, og efter højst {$terminalLongestHours} timer. Alle serverens administratorer får besked om, at den blev åbnet. Revisionsloggen gemmer hvornår og af hvem den blev åbnet, samt de filer, der blev sendt, men aldrig hvad der blev indtastet.",
+    "screen": "Serverens terminal",
+    "close": "Luk",
+    "larger": "Større",
+    "smaller": "Mindre",
+    "notSent": "Det, du lige skrev, nåede ikke serveren. Se på skærmen, før du skriver det igen.",
+    "keys": {
+      "label": "Taster, en telefon ikke har",
+      "ctrl": "Ctrl",
+      "esc": "Esc",
+      "tab": "Tab",
+      "up": "Op",
+      "down": "Ned",
+      "left": "Venstre",
+      "right": "Højre"
+    },
+    "ended": {
+      "left": "Sessionen på serveren er slut.",
+      "closed": "Terminalen blev lukket.",
+      "idle": "Terminalen lukkede af sig selv: der blev ikke skrevet noget i {$terminalIdleMinutes} minutter.",
+      "unseen": "Terminalen lukkede af sig selv: ingen kiggede på den længere.",
+      "too_long": "Terminalen lukkede af sig selv: den var åben i {$terminalLongestHours} timer.",
+      "stopped": "Manageren for denne server stoppede eller blev opdateret og lukkede terminalen."
+    },
+    "opening": "Åbner terminalen…",
+    "enter": "Tryk på Enter for at åbne en terminal",
+    "trusted": "Ingen kode er nødvendig: den sidste er stadig gyldig i {time}.",
+    "goodFor": "Den er derefter gyldig i {time}.",
+    "files": {
+      "label": "Filer sendt til serveren",
+      "send": "Send en fil",
+      "drop": "Slip den for at lægge den på serveren i den mappe, terminalen er i",
+      "sending": "Sender {name}",
+      "stop": "Stop med at sende {name}",
+      "putAway": "Skjul {name}",
+      "here": "På serveren: {path}",
+      "home": "Du kan ikke skrive i terminalens mappe, så den er i din hjemmemappe: {path}",
+      "apart": "I en midlertidig mappe på serveren: {path}",
+      "failed": "{name} blev ikke sendt. {why}",
+      "tooLarge": "Den er større, end denne Bragnan accepterer. En administrator indstiller grænsen i Administration, Grænser og opbevaring.",
+      "no_room": "Serveren har ikke nok ledig plads til den.",
+      "no_folder": "Du kan ikke skrive i terminalens mappe eller i din hjemmemappe.",
+      "cut": "Den ankom ikke hel, så intet af den blev gemt. Prøv igen.",
+      "where": "Fotos og filer går til den mappe, terminalen er i, og deres sti skrives på kommandolinjen. Ingen andre filer erstattes."
+    },
+    "press": "Tryk her for at åbne en terminal"
   }
 }
