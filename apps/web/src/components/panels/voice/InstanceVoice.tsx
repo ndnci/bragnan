@@ -105,7 +105,13 @@ function Models({ kind, data, models, onInstall }: ListOf & { kind: "stt" | "tts
       {shown.length > 0 && <Rows data={data} models={shown} advised={advised?.id} onInstall={onInstall} />}
       {others.length > 0 && (
         <>
-          <Unfold size="compact-sm" className="self-start" open={all} controls={id} onToggle={() => setAll(!all)}>
+          <Unfold
+            size="compact-sm"
+            className="self-start"
+            open={all}
+            controls={id}
+            onToggle={() => setAll(!all)}
+          >
             {t(kind === "stt" ? "otherModels" : "otherVoices", { count: others.length })}
           </Unfold>
           <Collapse expanded={all} id={id}>
