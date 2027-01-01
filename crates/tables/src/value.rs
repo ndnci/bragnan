@@ -539,6 +539,21 @@ pub fn shown(field: &Field, value: &Value, labels: &BTreeMap<Uuid, String>) -> S
     }
 }
 
+/// A value for a program, written as [`read`] takes it back: the name of a choice, not its id. What it names elsewhere (a person, a
+/// file, a row) stays an id.
+pub fn plain(field: &Field, value: &Value) -> Value {
+    let named = |id: &str| field.options.choice(id).map(|c| Value::String(c.name.clone()));
+    match field.kind.shape() {
+        Shape::Many if field.kind == Kind::Tags => value
+            .as_array()
+            .map(|a| a.iter().filter_map(Value::as_str).filter_map(named).collect())
+            .unwrap_or_default(),
+        Shape::One => value.as_str().and_then(named).unwrap_or_default(),
+        Shape::Number => value.as_f64().map(|n| json!(rounded(n))).unwrap_or_default(),
+        _ => value.clone(),
+    }
+}
+
 /// Without the dust of binary fractions (0.1 + 0.2).
 fn rounded(n: f64) -> f64 {
     let r = (n * 1e9).round() / 1e9;

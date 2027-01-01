@@ -17,10 +17,12 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_automations::script::{self as scripts, Draft, Permission, Place, Version};
+use bragnan_automations::uses::{self, Use};
 use bragnan_automations::{self as automations, Action, CatchUp, Concurrency, Definition, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Scope, Tx, db_err, sqlx};
 use bragnan_providers::BoxFuture;
+use bragnan_sandbox::asking::Answers;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::{RunRequest, RunResult};
 use bragnan_ways_out::Tunnels;
@@ -29,9 +31,10 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use super::automations::asked_by_the_person;
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Registry, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::feature_requests::Feature;
 use crate::missing::{Missing, What};
+use crate::program_uses::{self, Desk, Did};
 use crate::workshops::{self, Bench};
 
 pub const CREATE: &str = "create_automation_script";
@@ -67,7 +70,39 @@ pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js) runs withou
      and can be imported, but is read-only; the folder it starts in is its own and stays from one run to the next \
      (a database, a cache, files it downloads; 1 GiB); it may last up to minutes (30 at most). Choose it when a \
      program needs a package, files that stay or more than a minute, and install what it needs first. Nothing it \
-     starts outlives it.";
+     starts outlives it. The program can use Bragnan by itself, without waking you: the person's tables, tasks, files, \
+     calendar and connected APIs (with their saved key, which it never sees). Declare each use in uses, and call it by \
+     the name and with the arguments of your own tool, through the module beside the program: Python \
+     `import bragnan; found = bragnan.use(\"find_rows\", table=\"Books\", limit=50)`, Node.js \
+     `import bragnan from \"./bragnan.cjs\"; const found = bragnan.use(\"find_rows\", { table: \"Books\", limit: 50 });` \
+     (it waits: no await). It gives data: find_rows {total, rows: [{id, cells: {column key: value}}]}, or with count_by or \
+     measures {total, groups}; save_rows {created, updated, unchanged} (ids); list_tasks {tasks: [{id, title, notes, status, \
+     priority, due, list}]}; find_files {files: [{id, name, type, size}]}; read_file {text, part, parts}; \
+     calendar_list_events {events}; api_read and api_write {status, body, cut, retry_after}; the others {id, text}. What is \
+     refused raises bragnan.Refused with the reason. No site has to be listed for an API used this way. Prefer this to \
+     waking you for reading, sorting, writing or publishing something already written, and keep wake for judging and writing.";
+
+/// What a version may declare to use.
+fn uses_prop() -> Value {
+    json!({
+        "type": "array", "maxItems": uses::MOST_USES,
+        "description": "Each thing in Bragnan the program uses by itself, which the person approves with it. Nothing else works.",
+        "items": {
+            "type": "object",
+            "properties": {
+                "tool": { "type": "string", "enum": uses::KNOWN.map(|k| k.tool) },
+                "on": { "type": "string", "maxLength": 200,
+                        "description": "find_rows and save_rows: the table. api_read and api_write: the connected API. Its name or id." },
+                "operation": { "type": "string", "maxLength": 310,
+                               "description": "api_write: the one operation, as POST /posts or PATCH /pages/{id}. Never DELETE." },
+                "per_day": { "type": "integer", "minimum": 1, "maximum": uses::MOST_A_DAY,
+                             "description": "api_write and calendar_create_event: how many times a day at most." }
+            },
+            "required": ["tool"],
+            "additionalProperties": false
+        }
+    })
+}
 
 fn draft_props() -> Value {
     json!({
@@ -87,6 +122,7 @@ fn draft_props() -> Value {
         "wake_prompt": { "type": "string", "maxLength": 4000,
                          "description": "What you are asked when the program ends with wake. Woken, you can put the rest of the work off to a time with finish_later, when some hours are not right for it." },
         "max_wakes_per_day": { "type": "integer", "minimum": 0, "maximum": scripts::MAX_WAKES_PER_DAY },
+        "uses": uses_prop(),
         "permissions": {
             "type": "array", "maxItems": scripts::MAX_PERMISSIONS,
             "description": "What you may do without asking in the runs the program wakes, so many times a \
@@ -194,7 +230,8 @@ static TEST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Runs a version of a script automation's program once in the sandbox (the newest by \
                   default), reaching only its sites, and returns what it printed and its result. Nothing \
                   is notified, nobody is woken and the state is not kept: pass state to try a later run. One that \
-                  runs beside the workshop starts in an empty folder, deleted afterwards, and has 5 minutes at most.",
+                  runs beside the workshop starts in an empty folder, deleted afterwards, and has 5 minutes at most. What \
+                  it uses in Bragnan is read for real and never changed nor sent: you are told what it would have done.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -213,12 +250,32 @@ static TEST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
+/// What is wrong with a declared use, so that it is right the next time.
+fn wrong_use(code: &str) -> Option<&'static str> {
+    Some(match code {
+        "on" => {
+            "find_rows, save_rows, api_read and api_write each need on, the name of one table or one connected API"
+        }
+        "operation" => {
+            "api_write needs operation, one method and one path such as POST /posts; DELETE is never for a program"
+        }
+        "per_day" => "api_write and calendar_create_event need per_day, a number of times a day",
+        "twice" => "the same use is there twice",
+        "tool" => "a program cannot use this tool",
+        "too_many" => "too many; declare only what the program calls",
+        _ => return None,
+    })
+}
+
 fn tool_error(e: Error) -> ToolError {
     if e.kind == ErrorKind::Validation && !e.fields.is_empty() {
         let fields: Vec<String> = e
             .fields
             .iter()
-            .map(|f| format!("{}: {}", f.field, f.code))
+            .map(|f| match (f.field.as_str(), wrong_use(&f.code)) {
+                ("uses", Some(why)) => format!("uses: {why}"),
+                _ => format!("{}: {}", f.field, f.code),
+            })
             .collect();
         ToolError::Invalid(format!("invalid program ({})", fields.join(", ")))
     } else {
@@ -251,14 +308,25 @@ pub(crate) async fn notify_pending(tx: &mut Tx, scope: Scope, name: &str, v: &Ve
     Ok(())
 }
 
+/// What a version uses in Bragnan, when it does.
+fn in_bragnan(v: &Version) -> Option<String> {
+    v.uses()
+        .ok()
+        .filter(|u| !u.is_empty())
+        .map(|u| program_uses::told(&u))
+}
+
 fn waiting(name: &str, v: &Version) -> String {
     let sites = if v.sites.is_empty() {
         "no site".to_owned()
     } else {
         v.sites.join(", ")
     };
+    let uses = in_bragnan(v)
+        .map(|u| format!("; in Bragnan: {u}"))
+        .unwrap_or_default();
     format!(
-        "Version {} of “{name}” waits for the person's approval (sites: {sites}). Nothing runs before: \
+        "Version {} of “{name}” waits for the person's approval (sites: {sites}{uses}). Nothing runs before: \
          tell them to read it and approve it on the card shown with your answer, or in Automations. Test \
          it with {TEST} if you have not.",
         v.version
@@ -281,6 +349,12 @@ fn draft_of(args: &Value, base: Option<&Version>) -> Result<Draft, ToolError> {
         Some(p) => Some(
             serde_json::from_value(p.clone()).map_err(|e| ToolError::Invalid(format!("permissions: {e}")))?,
         ),
+        None => None,
+    };
+    let uses: Option<Vec<Use>> = match args.get("uses") {
+        Some(u) => {
+            Some(serde_json::from_value(u.clone()).map_err(|e| ToolError::Invalid(format!("uses: {e}")))?)
+        }
         None => None,
     };
     let sites: Option<Vec<String>> = args
@@ -307,6 +381,9 @@ fn draft_of(args: &Value, base: Option<&Version>) -> Result<Draft, ToolError> {
             .or_else(|| base.map(|b| b.max_wakes_per_day)),
         permissions: permissions
             .or_else(|| base.and_then(|b| serde_json::from_value(b.permissions.clone()).ok()))
+            .unwrap_or_default(),
+        uses: uses
+            .or_else(|| base.and_then(|b| b.uses().ok()))
             .unwrap_or_default(),
         place: args
             .get("place")
@@ -369,9 +446,10 @@ impl Tool for CreateScript {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let d = definition(&args)?;
-            let draft = draft_of(&args, None)?;
+            let mut draft = draft_of(&args, None)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             asked_by_the_person(&mut tx, ctx.run_id).await?;
+            program_uses::resolve(&mut tx, &mut draft.uses).await?;
             let now = OffsetDateTime::now_utc();
             let alert = args.get("alert").and_then(Value::as_bool).unwrap_or(false);
             let (a, v) = scripts::create(&mut tx, &d, &draft, now, alert)
@@ -415,7 +493,11 @@ impl Tool for UpdateScript {
             asked_by_the_person(&mut tx, ctx.run_id).await?;
             let a = automations::get(&mut tx, id).await.map_err(tool_error)?;
             let base = scripts::version(&mut tx, id, None).await.ok();
-            let draft = draft_of(&args, base.as_ref())?;
+            let mut draft = draft_of(&args, base.as_ref())?;
+            // What is kept from the last version is already written with its id.
+            if args.get("uses").is_some() {
+                program_uses::resolve(&mut tx, &mut draft.uses).await?;
+            }
             let v = scripts::propose(&mut tx, id, &draft, None)
                 .await
                 .map_err(tool_error)?;
@@ -456,12 +538,40 @@ struct TestScript {
     workshop: bool,
 }
 
+/// How many of the things a test would have done are kept with the version.
+const WOULD: usize = 20;
+
+/// What a test would have changed or sent, for the assistant.
+fn would(did: &Did) -> String {
+    if did.would.is_empty() {
+        return String::new();
+    }
+    let mut out = String::from("\nNothing was changed nor sent. When it runs, it would have done this:");
+    for w in did.would.iter().take(WOULD) {
+        let what = program_uses::told(std::slice::from_ref(&w.what));
+        out.push_str(&format!("\n- {what}: {}", w.with.replace('\n', "; ")));
+    }
+    if let more @ 1.. = did.would.len().saturating_sub(WOULD) {
+        out.push_str(&format!("\n- and {more} more"));
+    }
+    out
+}
+
 impl TestScript {
     /// Where the version runs. Beside the workshop, in a folder that goes with the test: the files that the version
     /// in use keeps are never touched.
-    async fn run(&self, ctx: &ToolCtx, place: Place, req: &RunRequest) -> Result<RunResult, Error> {
+    async fn run(
+        &self,
+        ctx: &ToolCtx,
+        place: Place,
+        req: &RunRequest,
+        answers: Option<&dyn Answers>,
+    ) -> Result<RunResult, Error> {
         if place == Place::Sandbox {
-            return self.client.run(req).await;
+            return match answers {
+                Some(answers) => self.client.run_asking(req, answers).await,
+                None => self.client.run(req).await,
+            };
         }
         let bench = Bench {
             db: &ctx.db,
@@ -469,7 +579,7 @@ impl TestScript {
             scope: ctx.scope,
         };
         let home = Uuid::now_v7();
-        let done = bench.beside(home, req).await;
+        let done = bench.beside(home, req, answers).await;
         if let Err(e) = self.client.delete_workshop(home).await {
             tracing::warn!(error = %e, "the folder of a test was not deleted now");
             workshops::remove_later(&ctx.db, home).await?;
@@ -561,15 +671,27 @@ impl Tool for TestScript {
             let number = args.get("version").and_then(Value::as_i64).map(|n| n as i32);
             let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
             let v = scripts::version(&mut tx, id, number).await.ok()?;
+            let uses = in_bragnan(&v)
+                .map(|u| format!("; in Bragnan: {u}"))
+                .unwrap_or_default();
             Some(if v.sites.is_empty() {
-                format!("version {}, without internet access", v.version)
+                format!("version {}, without internet access{uses}", v.version)
             } else {
-                format!("version {}, reaching {}", v.version, v.sites.join(", "))
+                format!("version {}, reaching {}{uses}", v.version, v.sites.join(", "))
             })
         })
     }
 
-    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+    fn call(&self, _ctx: ToolCtx, _args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async { Err(ToolError::Failed("It is called among the others.".into())) })
+    }
+
+    fn call_among<'a>(
+        &'a self,
+        ctx: ToolCtx,
+        args: Value,
+        tools: &'a Registry,
+    ) -> BoxFuture<'a, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let id = automation_id(&args)?;
             let number = args.get("version").and_then(Value::as_i64).map(|n| n as i32);
@@ -591,14 +713,32 @@ impl Tool for TestScript {
             if req.network {
                 req.out = crate::ways::of_program(&ctx, self.tunnels.as_ref()).await?;
             }
+            let uses = v.uses()?;
+            let desk = (!uses.is_empty()).then(|| {
+                let test = Some(ctx.clone());
+                Desk::new(
+                    &ctx.db,
+                    &ctx.envelope,
+                    ctx.embedder.clone(),
+                    tools,
+                    ctx.scope,
+                    id,
+                    uses,
+                    test,
+                )
+            });
             let result = tokio::select! {
-                r = self.run(&ctx, v.place, &req) => r,
+                r = self.run(&ctx, v.place, &req, desk.as_ref().map(|d| d as &dyn Answers)) => r,
                 () = ctx.cancel.cancelled() => return Err(ToolError::Failed("Cancelled.".into())),
             };
             let r = match result {
                 Ok(r) => r,
                 Err(e) if e.kind == ErrorKind::Validation => return Err(ToolError::Invalid(e.message)),
                 Err(e) => return Err(e.into()),
+            };
+            let did = match &desk {
+                Some(desk) => desk.end().await?,
+                None => Did::default(),
             };
             let reading = scripts::read(&r);
             let (ok, ending, verdict) = match &reading {
@@ -628,6 +768,8 @@ impl Tool for TestScript {
                 "ok": ok,
                 "ending": ending,
                 "log": scripts::log_of(&r),
+                // What it would have changed or sent, for the person who approves it.
+                "would": did.would.iter().take(WOULD).collect::<Vec<_>>(),
                 "at": OffsetDateTime::now_utc().format(&time::format_description::well_known::Rfc3339).unwrap_or_default(),
             });
             let mut tx = ctx.db.scoped(ctx.scope).await?;
@@ -647,7 +789,7 @@ impl Tool for TestScript {
                 String::new()
             };
             Ok(ToolOutput {
-                content: format!("{}\n{verdict}{then}", super::code::describe(&r)),
+                content: format!("{}\n{verdict}{}{then}", super::code::describe(&r), would(&did)),
                 summary: if runs {
                     said!(
                         "Tested version {version} of the program: it works, and runs from now on.",
@@ -691,6 +833,14 @@ mod tests {
             super::super::validate(&CREATE_DEF, &bad).is_err(),
             "only grantable tools"
         );
+        let mut using = ok.clone();
+        using["uses"] = json!([{ "tool": "find_rows", "on": "Books" }]);
+        assert!(super::super::validate(&CREATE_DEF, &using).is_ok());
+        using["uses"][0]["tool"] = json!("delete_rows");
+        assert!(
+            super::super::validate(&CREATE_DEF, &using).is_err(),
+            "only what a program may use"
+        );
         let mut webhook = ok.clone();
         webhook["trigger"] = json!("webhook");
         assert!(definition(&webhook).is_err());
@@ -706,6 +856,7 @@ mod tests {
             wake_prompt: None,
             max_wakes_per_day: 0,
             permissions: json!([]),
+            uses: json!([{ "tool": "list_tasks" }]),
             place: Place::Workshop,
             minutes: 20,
             status: "approved".into(),
@@ -721,6 +872,7 @@ mod tests {
         .unwrap();
         assert_eq!((d.language.as_str(), d.code.as_str()), ("node", "x"));
         assert_eq!(d.sites, ["b.example"]);
+        assert_eq!(d.uses.len(), 1, "what is not changed stays");
         assert_eq!((d.place, d.minutes), (Place::Workshop, Some(20)));
         assert!(super::super::validate(&TEST_DEF, &json!({ "automation_id": Uuid::nil() })).is_ok());
     }

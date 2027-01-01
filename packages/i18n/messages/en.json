@@ -5466,7 +5466,8 @@
         "with_brief": "told in the morning brief"
       },
       "openRequest": "Open the request",
-      "goPast": "Let it go past the limits"
+      "goPast": "Let it go past the limits",
+      "openUsed": "See what it did in Bragnan"
     },
     "byAgentInfo": "Your assistant created this automation. You can change or delete it like your own.",
     "pausedInfo": "It does not run until you turn it on again.",
@@ -5495,6 +5496,23 @@
         "workshop": "beside your workshop, for {minutes, plural, one {# minute} other {# minutes}} at most. It uses the software installed there, can read its files without changing them, and keeps files of its own.",
         "workshopOnline": "It also reaches the sites above: what is in your workshop could be sent to them."
       },
+      "uses": {
+        "label": "In Bragnan, by itself:",
+        "find_rows": "reads the table “{name}”",
+        "save_rows": "adds and changes rows of the table “{name}”",
+        "list_tasks": "reads your tasks",
+        "create_task": "creates tasks",
+        "update_task": "changes your tasks",
+        "find_files": "looks for your files by name",
+        "read_file": "reads your files",
+        "write_file": "writes text files in your Files",
+        "calendar_list_events": "reads your calendars",
+        "calendar_create_event": "adds events to your calendars, {count, plural, one {at most once a day} other {at most # times a day}}",
+        "api_read": "reads from {name}, with the key kept in your vault",
+        "api_write": "sends to {name} ({operation}), {count, plural, one {at most once a day} other {at most # times a day}}",
+        "online": "It also reaches the sites above: what it reads here could be sent to them.",
+        "would": "Nothing was changed or sent during the test. For real, the program would have done this:"
+      },
       "wakes": "Wakes Bragnan:",
       "wakesPerDay": "{count, plural, one {at most once a day} other {at most # times a day}}",
       "noWakes": "never",
@@ -5518,7 +5536,7 @@
       "waiting": "Waits for you",
       "waitingInfo": "Nothing new runs before you approve. Until then the version already approved, if any, keeps running.",
       "whyNew": "Why there is a new version",
-      "approveHint": "Approving lets this program run on its schedule, reach only these sites, and wake Bragnan as written above. Every change asks you again, unless you choose Always.",
+      "approveHint": "Approving lets this program run on its schedule, reach only these sites, do in Bragnan only what is listed above, and wake Bragnan as written. Every change asks you again, unless you choose Always.",
       "approve": "Approve",
       "approvedAlways": "Approved. The next versions run without asking you, within these limits.",
       "alwaysStillAsks": "You let new versions run without asking. This one still asks: it goes further than the version you approved, or its test has not passed.",
@@ -6336,7 +6354,8 @@
       "task": "Task left to Bragnan",
       "goal": "Turn of a goal",
       "reading": "Reading a document",
-      "memory": "Reading the day again, tidying the memory"
+      "memory": "Reading the day again, tidying the memory",
+      "program": "Program of an automation"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -13968,7 +13987,7 @@
       "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
       "finish_later": "An automation that has to wait for a better time, such as the morning, takes its work up again then, within {$putOffDays} days. It keeps the same permissions and the same budget, and never creates another automation. The same work can be put off {$putOffTimes} times in a row. What waits is in the history of the automation, where you can start it now or cancel it.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
-      "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. You read the program and approve it before it ever runs.",
+      "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. It can also use Bragnan by itself: read or fill one of your tables, create a task, read a file, call a service you connected. Each of these is listed on the card you approve, with how many times a day for what leaves Bragnan, and it can do nothing else: never delete for good, pay, open your vault or change your settings. You read the program and approve it before it ever runs.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
       "create_task": "Adds a task for you, with notes, a date, a priority, a list, labels, a reminder or a parent task. A task you did not ask for is only proposed: it waits in your inbox until you accept it.",
@@ -14035,7 +14054,7 @@
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
       "request_feature": "When your request needs something that is off or not set up here (running code, internet access for programs, the browser, apps in Rust, the workshop, web search, voice, a chat app, a science kit), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns a feature of the code sandbox on for everyone on this Bragnan; for the others, it gives you the link to their screen. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
-      "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. Nobody is notified and nothing is kept.",
+      "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. What it uses in Bragnan is read for real, and never changed nor sent: you see what it would have done. Nobody is notified and nothing is kept.",
       "update_automation_script": "Writes a new version of the program of an automation. It waits for your approval, and the version you approved before keeps running until then.",
       "update_plan": "Writes the steps of a longer task, which you follow on screen, and ticks them off or changes them as the work goes on. It acts on nothing else.",
       "update_task": "Changes one of your tasks: title, notes, status, priority, date, progress or list. A task that waits for others cannot be marked done before them.",
@@ -16449,7 +16468,7 @@
       "agent_import_undo": "Taking away what an import brought",
       "automations_care": "Looking for automations to improve",
       "automations_care_one": "Looking over an automation",
-      "automations_program": "Running the program of an automation beside a workshop",
+      "automations_program": "Running the program of an automation",
       "backups_make": "Backing up a member's data",
       "backups_restore": "Putting a member's backup back",
       "apps_publications_check": "Asking the catalog what it decided",
@@ -17743,7 +17762,8 @@
       "ctrl": "Held for the next key only: this one, then C, stops the command that runs.",
       "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
     },
-    "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too."
+    "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too.",
+    "openUsed": "Shows each thing the program read, changed or sent by itself in Bragnan during this run."
   },
   "asGoal": {
     "title": "Goal",

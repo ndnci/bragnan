@@ -119,6 +119,7 @@ async fn handles_are_bound_to_run_tool_and_site_and_end_with_the_run() {
         embedder: None,
         envelope: env.clone(),
         outside: false,
+        plain: Default::default(),
     };
     let out = find
         .call(ctx(run.id), json!({ "site": "api.weather.test" }))
@@ -256,6 +257,7 @@ async fn call_api_refuses_hand_made_credentials_and_plain_http() {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     };
     for args in [
         json!({ "method": "GET", "url": "http://api.example.test/" }),
@@ -315,6 +317,7 @@ async fn browser_handles_fill_a_sign_in_form_on_its_own_site_only() {
         embedder: None,
         envelope: env.clone(),
         outside: false,
+        plain: Default::default(),
     };
     let handle_in = |content: &str| {
         content
@@ -410,6 +413,7 @@ async fn new_logins_get_a_server_made_password_the_model_never_sees() {
         embedder: None,
         envelope: env.clone(),
         outside: false,
+        plain: Default::default(),
     };
     let args = json!({ "site": "shop.test", "username": "ada@example.test" });
     let out = create.call(ctx(), args.clone()).await.unwrap();
@@ -483,6 +487,7 @@ async fn new_logins_are_pending_until_the_sign_up_is_confirmed() {
         embedder: None,
         envelope: env.clone(),
         outside: false,
+        plain: Default::default(),
     };
     let handle_in = |text: &str| {
         text.split_whitespace()

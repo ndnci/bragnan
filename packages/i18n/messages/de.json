@@ -5466,7 +5466,8 @@
         "with_brief": "im Morgenbriefing mitgeteilt"
       },
       "openRequest": "Die Anfrage öffnen",
-      "goPast": "Über die Grenzen hinausgehen lassen"
+      "goPast": "Über die Grenzen hinausgehen lassen",
+      "openUsed": "Ansehen, was es in Bragnan getan hat"
     },
     "byAgentInfo": "Dein Assistent hat diese Automatisierung angelegt. Du kannst sie wie deine eigenen ändern oder löschen.",
     "pausedInfo": "Sie läuft erst wieder, wenn du sie einschaltest.",
@@ -5495,6 +5496,23 @@
         "workshop": "neben deiner Werkstatt, höchstens {minutes, plural, one {# Minute} other {# Minuten}} lang. Es nutzt die dort installierte Software, kann deren Dateien lesen, ohne sie zu ändern, und speichert eigene Dateien.",
         "workshopOnline": "Es erreicht außerdem die oben genannten Websites: Was sich in deiner Werkstatt befindet, könnte an sie gesendet werden."
       },
+      "uses": {
+        "label": "In Bragnan, von selbst:",
+        "find_rows": "liest die Tabelle „{name}“",
+        "save_rows": "fügt Zeilen der Tabelle „{name}“ hinzu und ändert sie",
+        "list_tasks": "liest deine Aufgaben",
+        "create_task": "erstellt Aufgaben",
+        "update_task": "ändert deine Aufgaben",
+        "find_files": "sucht deine Dateien nach Namen",
+        "read_file": "liest deine Dateien",
+        "write_file": "schreibt Textdateien in deinen Dateien",
+        "calendar_list_events": "liest deine Kalender",
+        "calendar_create_event": "fügt Ereignisse zu deinen Kalendern hinzu, {count, plural, one {höchstens einmal am Tag} other {höchstens # Mal am Tag}}",
+        "api_read": "liest von {name}, mit dem Schlüssel in deinem Tresor",
+        "api_write": "sendet an {name} ({operation}), {count, plural, one {höchstens einmal am Tag} other {höchstens # Mal am Tag}}",
+        "online": "Es erreicht außerdem die oben genannten Websites: Was es hier liest, könnte an sie gesendet werden.",
+        "would": "Während des Tests wurde nichts geändert oder gesendet. Im echten Betrieb hätte das Programm Folgendes getan:"
+      },
       "wakes": "Weckt Bragnan:",
       "wakesPerDay": "{count, plural, one {höchstens einmal am Tag} other {höchstens #-mal am Tag}}",
       "noWakes": "nie",
@@ -5518,7 +5536,7 @@
       "waiting": "Wartet auf dich",
       "waitingInfo": "Nichts Neues läuft vor deiner Zustimmung. Bis dahin läuft die bereits freigegebene Version weiter, falls es eine gibt.",
       "whyNew": "Warum es eine neue Version gibt",
-      "approveHint": "Durch die Genehmigung kann dieses Programm nach seinem Zeitplan ausgeführt werden, nur diese Websites erreichen und Bragnan wie oben beschrieben aufwecken. Bei jeder Änderung wirst du erneut gefragt, es sei denn, du wählst 'Immer'.",
+      "approveHint": "Wenn du freigibst, darf dieses Programm nach seinem Zeitplan laufen, nur diese Websites erreichen, in Bragnan nur das oben Aufgeführte tun und Bragnan wie beschrieben wecken. Bei jeder Änderung wirst du erneut gefragt, es sei denn, du wählst Immer.",
       "approve": "Freigeben",
       "approvedAlways": "Genehmigt. Die nächsten Versionen laufen ohne Nachfrage, innerhalb dieser Grenzen.",
       "alwaysStillAsks": "Du hast zugelassen, dass neue Versionen ohne Nachfrage ausgeführt werden. Diese Version fragt dennoch: Sie geht weiter als die von dir genehmigte Version oder ihr Test wurde nicht bestanden.",
@@ -6336,7 +6354,8 @@
       "task": "Aufgabe an Bragnan überlassen",
       "goal": "Zug eines Ziels",
       "reading": "Ein Dokument lesen",
-      "memory": "Den Tag erneut lesen, das Gedächtnis aufräumen"
+      "memory": "Den Tag erneut lesen, das Gedächtnis aufräumen",
+      "program": "Programm einer Automatisierung"
     },
     "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
     "helpers": "{count, plural, one {# Helfer} other {# Helfer}}",
@@ -13968,7 +13987,7 @@
       "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Worte einer Automatisierung, ob du nur von dem hörst, was neu ist, ob sie über die Grenzen einer Anfrage hinausgeht, pausiert wird oder wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt nie ein Programm frei und akzeptiert nie für dich eine Änderung, die Bragnan vorschlägt.",
       "finish_later": "Eine Automatisierung, die auf einen besseren Zeitpunkt warten muss, etwa den Morgen, nimmt ihre Arbeit dann wieder auf, innerhalb von {$putOffDays} Tagen. Sie behält dieselben Berechtigungen und dasselbe Budget und erstellt nie eine weitere Automatisierung. Dieselbe Arbeit kann {$putOffTimes} Mal hintereinander aufgeschoben werden. Was wartet, steht im Verlauf der Automatisierung, wo du es jetzt starten oder abbrechen kannst.",
       "set_morning_brief": "Legt die Zeit und die Tage deiner Morgenübersicht fest, worauf sie schaut (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan), was du mehr möchtest und ob sie über die Grenzen einer Anfrage hinausgeht oder pausiert wird. Es gibt eine für jede Person. Du gibst jede Änderung frei, bevor sie gilt, und jede Übersicht ist eine Anfrage an dein Modell. Sie entfernt nie deine Übersicht oder ihren Verlauf: Das machst du auf ihrem Bildschirm.",
-      "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Du liest das Programm und gibst es frei, bevor es jemals läuft.",
+      "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Es kann auch Bragnan von selbst nutzen: eine deiner Tabellen lesen oder füllen, eine Aufgabe erstellen, eine Datei lesen, einen von dir verbundenen Dienst aufrufen. Jedes davon ist auf der Karte aufgeführt, die du freigibst, mit der Anzahl pro Tag für alles, was Bragnan verlässt, und es kann nichts anderes tun: niemals endgültig löschen, bezahlen, deinen Tresor öffnen oder deine Einstellungen ändern. Du liest das Programm und gibst es frei, bevor es jemals läuft.",
       "create_credential": "Bereitet ein neues Konto auf einer Website vor: erzeugt auf dem Server ein starkes Passwort und legt die Zugangsdaten in deinem Tresor ab. Das Modell sieht das Passwort nie; es kann es nur auf dieser Website eintragen lassen.",
       "create_reminder": "Erinnert dich zur genannten Zeit an etwas, einmal oder jeden Tag, Werktag, jede Woche oder jeden Monat. Die Erinnerung kommt unter Erinnerungen an, und auf deinem Telefon und in deinen Chats, wenn sie verbunden sind.",
       "create_task": "Legt eine Aufgabe für dich an, mit Notizen, Datum, Priorität, Liste, Labels, Erinnerung oder übergeordneter Aufgabe. Eine Aufgabe, um die du nicht gebeten hast, wird nur vorgeschlagen: Sie wartet im Posteingang auf deine Zustimmung.",
@@ -14035,7 +14054,7 @@
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
       "request_feature": "Wenn deine Anfrage etwas benötigt, das hier deaktiviert oder nicht eingerichtet ist (Code ausführen, Internetzugriff für Programme, der Browser, Apps in Rust, die Werkstatt, Websuche, Sprache, eine Chat-App, ein Wissenschaftskit), fragt es danach, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung eine Funktion der Code-Sandbox für alle auf diesem Bragnan; für die anderen erhältst du den Link zu deren Bildschirm. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
-      "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, isoliert und nur mit Zugriff auf seine eigenen Websites, um zu sehen, was es täte. Niemand wird benachrichtigt, und nichts bleibt erhalten.",
+      "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, isoliert und nur mit Zugriff auf seine eigenen Websites, um zu sehen, was es täte. Was es in Bragnan nutzt, wird wirklich gelesen, aber nie geändert oder gesendet: Du siehst, was es getan hätte. Niemand wird benachrichtigt, und nichts bleibt erhalten.",
       "update_automation_script": "Schreibt eine neue Fassung des Programms einer Automatisierung. Sie wartet auf deine Genehmigung, und bis dahin läuft die zuvor genehmigte weiter.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf, denen du auf dem Bildschirm folgst, und hakt sie ab oder ändert sie im Verlauf. Wirkt auf nichts anderes.",
       "update_task": "Ändert eine deiner Aufgaben: Titel, Notizen, Status, Priorität, Datum, Fortschritt oder Liste. Eine Aufgabe, die auf andere wartet, kann nicht vor ihnen erledigt werden.",
@@ -16449,7 +16468,7 @@
       "agent_import_undo": "Entfernen von dem, was ein Import gebracht hat",
       "automations_care": "Suche nach zu verbessernden Automatisierungen",
       "automations_care_one": "Überwachung einer Automatisierung",
-      "automations_program": "Das Programm einer Automatisierung neben einer Werkstatt ausführen",
+      "automations_program": "Ausführen des Programms einer Automatisierung",
       "backups_make": "Sichern der Daten eines Mitglieds",
       "backups_restore": "Wiederherstellen eines Backups eines Mitglieds",
       "apps_publications_check": "Den Katalog fragen, was er entschieden hat",
@@ -17743,7 +17762,8 @@
       "ctrl": "Gilt nur für die nächste Taste: diese, dann C, stoppt den laufenden Befehl.",
       "send": "Legt Dateien dieses Geräts auf dem Server im Ordner ab, in dem sich das Terminal befindet, und schreibt ihren Pfad in die Befehlszeile. Keine andere Datei wird ersetzt. Du kannst Dateien auch auf das Terminal ziehen oder ein Bild hineinkopieren."
     },
-    "filesPaste": "Füge hier ein, was du ausgeschnitten oder kopiert hast. Ausgeschnittenes verlässt den Ordner, in dem es war; Kopiertes bleibt dort ebenfalls."
+    "filesPaste": "Füge hier ein, was du ausgeschnitten oder kopiert hast. Ausgeschnittenes verlässt den Ordner, in dem es war; Kopiertes bleibt dort ebenfalls.",
+    "openUsed": "Zeigt jedes Ding, das das Programm während dieses Laufs von selbst in Bragnan gelesen, geändert oder gesendet hat."
   },
   "asGoal": {
     "title": "Ziel",

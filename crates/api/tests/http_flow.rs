@@ -1891,6 +1891,7 @@ async fn automation_programs_wait_for_approval_and_change_schedule() {
         wake_prompt: None,
         max_wakes_per_day: Some(0),
         permissions: vec![],
+        uses: vec![],
         place: Default::default(),
         minutes: None,
     };

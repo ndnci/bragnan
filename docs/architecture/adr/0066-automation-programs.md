@@ -1,6 +1,6 @@
 # ADR-0066: Automations that run a program
 
-Status: Accepted · Date: 2026-12-18 · Amends ADR-0014 · Amended by [ADR-0234](0234-programs-beside-the-workshop.md)
+Status: Accepted · Date: 2026-12-18 · Amends ADR-0014 · Amended by [ADR-0234](0234-programs-beside-the-workshop.md), [ADR-0290](0290-programs-use-bragnan.md)
 
 ## Context
 An automation from ADR-0014 sends a prompt to the assistant on a schedule. For the things people

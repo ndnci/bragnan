@@ -5466,7 +5466,8 @@
         "with_brief": "informado no resumo da manhã"
       },
       "openRequest": "Abrir o pedido",
-      "goPast": "Deixar ultrapassar os limites"
+      "goPast": "Deixar ultrapassar os limites",
+      "openUsed": "Ver o que fez no Bragnan"
     },
     "byAgentInfo": "O seu assistente criou esta automação. Pode alterá-la ou eliminá-la como se fosse sua.",
     "pausedInfo": "Não é executada até que a ative novamente.",
@@ -5495,6 +5496,23 @@
         "workshop": "ao lado da sua oficina, por no máximo {minutes, plural, one {# minuto} other {# minutos}}. Usa o software instalado lá, pode ler os seus ficheiros sem os alterar e mantém ficheiros próprios.",
         "workshopOnline": "Também acede aos sites acima: o que está na sua oficina pode ser enviado para eles."
       },
+      "uses": {
+        "label": "No Bragnan, por conta própria:",
+        "find_rows": "lê a tabela “{name}”",
+        "save_rows": "adiciona e altera linhas da tabela “{name}”",
+        "list_tasks": "lê as suas tarefas",
+        "create_task": "cria tarefas",
+        "update_task": "altera as suas tarefas",
+        "find_files": "procura os seus ficheiros pelo nome",
+        "read_file": "lê os seus ficheiros",
+        "write_file": "escreve ficheiros de texto nos seus Ficheiros",
+        "calendar_list_events": "lê os seus calendários",
+        "calendar_create_event": "adiciona eventos aos seus calendários, {count, plural, one {no máximo uma vez por dia} other {no máximo # vezes por dia}}",
+        "api_read": "lê de {name}, com a chave guardada no seu cofre",
+        "api_write": "envia para {name} ({operation}), {count, plural, one {no máximo uma vez por dia} other {no máximo # vezes por dia}}",
+        "online": "Ele também acede aos sites acima: o que lê aqui pode ser enviado para eles.",
+        "would": "Nada foi alterado nem enviado durante o teste. A sério, o programa teria feito isto:"
+      },
       "wakes": "Acorda Bragnan:",
       "wakesPerDay": "{count, plural, one {no máximo uma vez por dia} other {no máximo # vezes por dia}}",
       "noWakes": "nunca",
@@ -5518,7 +5536,7 @@
       "waiting": "Aguarda por si.",
       "waitingInfo": "Nada de novo é executado antes de aprovar. Até lá, a versão já aprovada, se existir, continua a ser executada.",
       "whyNew": "Por que há uma nova versão",
-      "approveHint": "Aprovar permite que este programa execute no seu cronograma, alcance apenas estes sites e ative o Bragnan conforme escrito acima. Cada alteração volta a perguntar, a menos que escolha Sempre.",
+      "approveHint": "Aprovar permite que este programa corra no horário definido, aceda apenas a estes sites, faça no Bragnan somente o que está listado acima e desperte o Bragnan conforme escrito. Cada alteração volta a perguntar-lhe, a menos que escolha Sempre.",
       "approve": "Aprovar",
       "approvedAlways": "Aprovado. As próximas versões são executadas sem perguntar, dentro destes limites.",
       "alwaysStillAsks": "Permitiu que novas versões sejam executadas sem perguntar. Esta ainda pergunta: vai além da versão que aprovou, ou o seu teste não foi aprovado.",
@@ -6336,7 +6354,8 @@
       "task": "Tarefa deixada para Bragnan",
       "goal": "Turno de uma meta",
       "reading": "Leitura de um documento",
-      "memory": "Relendo o dia, organizando a memória"
+      "memory": "Relendo o dia, organizando a memória",
+      "program": "Programa de uma automação"
     },
     "steps": "{count, plural, one {# etapa} other {# etapas}}",
     "helpers": "{count, plural, one {# ajudante} other {# ajudantes}}",
@@ -13968,7 +13987,7 @@
       "change_automation": "Altera o nome, o pedido, o horário ou as palavras de uma automação, se apenas ouve o que é novo, se ultrapassa os limites de um pedido, ou a pausa e a liga novamente. Vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Nunca aprova um programa e nunca aceita por si uma alteração que Bragnan propõe.",
       "finish_later": "Uma automação que tem de esperar por uma altura mais adequada, como a manhã, retoma o seu trabalho nessa altura, dentro de {$putOffDays} dias. Mantém as mesmas permissões e o mesmo orçamento e nunca cria outra automação. O mesmo trabalho pode ser adiado {$putOffTimes} vezes seguidas. O que está em espera fica no histórico da automação, onde o pode iniciar agora ou cancelar.",
       "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele examina (calendário, tarefas, lembretes, e-mail, a caixa de entrada de Bragnan), o que quer mais, e se ele ultrapassa os limites de um pedido, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes que se aplique, e cada resumo é um pedido ao seu modelo. Nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
-      "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente num horário definido. É executado em isolamento e acede apenas aos sites listados. Quando precisa de software instalado, de ficheiros persistentes ou de mais de um minuto, é executado ao lado da sua oficina, que pode ler e nunca alterar. Lê o programa e aprova-o antes de ele ser executado.",
+      "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente num horário definido. É executado em isolamento e acede apenas aos sites listados. Quando precisa de software instalado, de ficheiros persistentes ou de mais de um minuto, é executado ao lado da sua oficina, que pode ler e nunca alterar. Também pode usar o Bragnan por conta própria: ler ou preencher uma das suas tabelas, criar uma tarefa, ler um ficheiro, chamar um serviço que tem ligado. Cada um desses itens é listado no cartão que aprova, com o número de vezes por dia para o que sai do Bragnan, e não pode fazer mais nada: nunca eliminar de vez, pagar, abrir o seu cofre ou alterar as suas definições. Lê o programa e aprova-o antes de ele ser executado.",
       "create_credential": "Prepara uma nova conta num site: gera uma palavra-passe forte no servidor e guarda o início de sessão no seu cofre. O modelo nunca vê a palavra-passe; só pode tê-la preenchida nesse site.",
       "create_reminder": "Lembra-o de algo na hora que fornecer, uma vez ou todos os dias, dias úteis, semanas ou meses. Chega em Lembretes, e no seu telemóvel e chats quando estiverem ligados.",
       "create_task": "Adiciona uma tarefa para si, com notas, uma data, uma prioridade, uma lista, etiquetas, um lembrete ou uma tarefa pai. Uma tarefa que não solicitou é apenas proposta: aguarda na sua caixa de entrada até a aceitar.",
@@ -14035,7 +14054,7 @@
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
       "view_help": "Lê, no próprio Bragnan, como um gráfico, uma tabela, um diagrama, um mapa, um formulário ou outro desenho é escrito antes de o colocar numa resposta. Não lê nada seu, não envia nada e não altera nada.",
       "request_feature": "Quando o seu pedido precisa de algo que está desligado ou não configurado aqui (executar código, acesso à internet para programas, o navegador, aplicações em Rust, a oficina, pesquisa na web, voz, uma aplicação de chat, um kit de ciências), ele solicita em vez de desistir. Aprova toda vez. Se é administrador, aprovar ativa um recurso da sandbox de código para todos neste Bragnan; para os outros, fornece o link para o ecrã deles. Se não é, os seus administradores recebem o pedido com o motivo mostrado e decidem. Nunca pode ativar nada por conta própria.",
-      "test_automation_script": "Testa o programa de uma automação uma vez, em isolamento e acedendo apenas aos seus próprios sites, para ver o que faria. Ninguém é notificado e nada é guardado.",
+      "test_automation_script": "Testa o programa de uma automação uma vez, em isolamento e acedendo apenas aos seus próprios sites, para ver o que faria. O que ele usa no Bragnan é lido de verdade, e nunca alterado nem enviado: vê o que ele teria feito. Ninguém é notificado e nada é guardado.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação. Aguarda pela sua aprovação, e a versão que aprovou anteriormente continua a ser executada até lá.",
       "update_plan": "Escreve os passos de uma tarefa mais longa, que segue no ecrã, e marca-os como concluídos ou altera-os à medida que o trabalho avança. Não age sobre mais nada.",
       "update_task": "Altera uma das suas tarefas: título, notas, estado, prioridade, data, progresso ou lista. Uma tarefa que aguarda por outras não pode ser marcada como concluída antes delas.",
@@ -16449,7 +16468,7 @@
       "agent_import_undo": "A remover o que uma importação trouxe",
       "automations_care": "Procurar automações para melhorar",
       "automations_care_one": "Supervisionar uma automação",
-      "automations_program": "A executar o programa de uma automação ao lado de uma oficina",
+      "automations_program": "A executar o programa de uma automação",
       "backups_make": "A fazer uma cópia de segurança dos dados de um membro",
       "backups_restore": "A restaurar a cópia de segurança de um membro",
       "apps_publications_check": "A perguntar ao catálogo o que ele decidiu",
@@ -17743,7 +17762,8 @@
       "ctrl": "Mantido apenas para a tecla seguinte: esta, seguida de C, interrompe o comando em execução.",
       "send": "Coloca os ficheiros deste dispositivo no servidor, na pasta em que o terminal está, e escreve o caminho deles na linha de comando. Nenhum outro ficheiro é substituído. Também pode largar ficheiros no terminal ou colar uma imagem nele."
     },
-    "filesPaste": "Coloque aqui o que cortou ou copiou. O que cortou sai da pasta em que estava; o que copiou permanece lá também."
+    "filesPaste": "Coloque aqui o que cortou ou copiou. O que cortou sai da pasta em que estava; o que copiou permanece lá também.",
+    "openUsed": "Mostra cada coisa que o programa leu, alterou ou enviou por conta própria no Bragnan durante esta execução."
   },
   "asGoal": {
     "title": "Meta",

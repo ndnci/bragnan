@@ -108,6 +108,7 @@ async fn drafts_and_sends_are_never_repeated() {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     };
     let tool = |name: &str| registry.get(name).expect("registered");
 
@@ -232,6 +233,7 @@ async fn emails_are_sorted_once_the_person_has_seen_which() {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     };
     let tool = |name: &str| registry.get(name).expect("registered");
     let tidy = tool(mail::TIDY);

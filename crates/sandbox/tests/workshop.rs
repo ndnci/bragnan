@@ -429,7 +429,7 @@ if len(kept.read_text()) == 1: json.dump({'state': {'n': 1}}, open('out/result.j
 print(len(kept.read_text()))
 ";
     let r = c
-        .run_beside_workshop(program, person, vec![], &ask(Language::Python, python, 60))
+        .run_beside_workshop(program, person, vec![], &ask(Language::Python, python, 60), None)
         .await
         .unwrap();
     assert_eq!((r.outcome, r.exit_code), (Outcome::Exited, Some(0)), "{r:?}");
@@ -440,13 +440,13 @@ print(len(kept.read_text()))
     assert_eq!(theirs["stdout"], "tool\n");
     // Its files stay; what it answered last time is not taken for this time's answer.
     let r = c
-        .run_beside_workshop(program, person, vec![], &ask(Language::Python, python, 60))
+        .run_beside_workshop(program, person, vec![], &ask(Language::Python, python, 60), None)
         .await
         .unwrap();
     assert!(r.stdout.ends_with("\n2\n") && r.files.is_empty(), "{r:?}");
     let node = "import hello from 'hello'; console.log(hello); setTimeout(() => {}, 60000)";
     let r = c
-        .run_beside_workshop(program, person, vec![], &ask(Language::Node, node, 3))
+        .run_beside_workshop(program, person, vec![], &ask(Language::Node, node, 3), None)
         .await
         .unwrap();
     assert_eq!(

@@ -12,7 +12,7 @@ use std::sync::Mutex;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_agent::runs::{self, StartRun};
-use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
+use bragnan_automations::engine::{self, Program, RunStarter, ScriptFuture, StartFuture};
 use bragnan_automations::script::{self as scripts, Draft, Permission, Place, Version};
 use bragnan_automations::{
     self as automations, Action, CatchUp, Concurrency, Definition, RunStatus, Trigger,
@@ -75,8 +75,9 @@ impl RunStarter for Fake {
         Box::pin(async { Ok(()) })
     }
 
-    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest, beside: Option<Uuid>) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest, of: Program) -> ScriptFuture<'a> {
         Box::pin(async move {
+            let beside = (of.place == Place::Workshop).then_some(of.automation_id);
             self.beside.lock().unwrap().extend(beside);
             self.asked.lock().unwrap().push(req);
             Ok(self
@@ -202,6 +203,7 @@ fn program(wakes: i16) -> Draft {
         wake_prompt: (wakes > 0).then(|| "Buy the PS5 that the program found.".into()),
         max_wakes_per_day: Some(wakes),
         permissions: vec![],
+        uses: vec![],
         place: Default::default(),
         minutes: None,
     }

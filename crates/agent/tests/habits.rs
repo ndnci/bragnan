@@ -558,6 +558,7 @@ async fn a_draft_is_compared_with_the_email_that_was_sent() {
             embedder: None,
             envelope: common::env(),
             outside: false,
+            plain: Default::default(),
         };
         let args = json!({ "to": ["bob@example.test"], "subject": "Dinner", "body": "Dear Bob, …" });
         registry.get(mail::DRAFT).unwrap().call(ctx, args)

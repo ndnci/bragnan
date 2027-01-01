@@ -31,6 +31,7 @@ fn ctx(db: &Db, scope: Scope) -> ToolCtx {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     }
 }
 

@@ -160,6 +160,32 @@ impl ToolDef {
     }
 }
 
+/// What a call found, as data, for who asked for it: the program of an automation reads fields, not sentences (ADR-0290).
+#[derive(Clone, Default)]
+pub struct Plain(Option<Arc<std::sync::Mutex<Option<Value>>>>);
+
+impl Plain {
+    /// For a caller that wants it.
+    pub fn wanted() -> Self {
+        Self(Some(Arc::default()))
+    }
+
+    /// Given by the tool. Nothing is made when nobody wants it.
+    pub fn give(&self, data: impl FnOnce() -> Value) {
+        if let Some(place) = &self.0 {
+            *place.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(data());
+        }
+    }
+
+    pub fn take(&self) -> Option<Value> {
+        let place = self.0.as_ref()?;
+        place
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .take()
+    }
+}
+
 /// Everything a tool may use. The database handle is always used inside the user's scope (RLS).
 #[derive(Clone)]
 pub struct ToolCtx {
@@ -177,6 +203,8 @@ pub struct ToolCtx {
     /// Whether the request has read outside content. Only looked up for the tools that say they mind
     /// it ([`Tool::minds_outside_content`]).
     pub outside: bool,
+    /// Where the call puts what it found, as data.
+    pub plain: Plain,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -361,6 +389,16 @@ pub trait Tool: Send + Sync {
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>>;
+
+    /// The same call, for a tool that uses others: those the person has (ADR-0290). Default: it uses none.
+    fn call_among<'a>(
+        &'a self,
+        ctx: ToolCtx,
+        args: Value,
+        _tools: &'a Registry,
+    ) -> BoxFuture<'a, Result<ToolOutput, ToolError>> {
+        self.call(ctx, args)
+    }
 
     /// The same call once the person answered what the service asked ([`ToolError::Asks`]).
     fn call_answered(

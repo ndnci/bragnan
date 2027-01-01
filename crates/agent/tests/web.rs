@@ -119,6 +119,7 @@ async fn ctx(db: &Db, scope: Scope, tool: &str) -> ToolCtx {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     }
 }
 

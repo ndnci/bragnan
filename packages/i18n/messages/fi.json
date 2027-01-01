@@ -5466,7 +5466,8 @@
         "with_brief": "kerrottu aamuraportissa"
       },
       "openRequest": "Avaa pyyntö",
-      "goPast": "Anna sen mennä rajojen yli"
+      "goPast": "Anna sen mennä rajojen yli",
+      "openUsed": "Katso, mitä se teki Bragnanissa"
     },
     "byAgentInfo": "Avustajasi loi tämän automaation. Voit muuttaa tai poistaa sen kuten omasi.",
     "pausedInfo": "Se ei suorita, ennen kuin käynnistät sen uudelleen.",
@@ -5495,6 +5496,23 @@
         "workshop": "verstaasi vieressä, enintään {minutes, plural, one {# minuutin} other {# minuutin}} ajan. Se käyttää siellä asennettua ohjelmistoa, voi lukea sen tiedostoja niitä muuttamatta ja säilyttää omia tiedostojaan.",
         "workshopOnline": "Se tavoittaa myös yllä olevat sivustot: verstaassasi olevaa sisältöä voitaisiin lähettää niille."
       },
+      "uses": {
+        "label": "Bragnanissa itsestään:",
+        "find_rows": "lukee taulukkoa ”{name}”",
+        "save_rows": "lisää ja muuttaa taulukon ”{name}” rivejä",
+        "list_tasks": "lukee tehtäviäsi",
+        "create_task": "luo tehtäviä",
+        "update_task": "muuttaa tehtäviäsi",
+        "find_files": "etsii tiedostojasi nimen perusteella",
+        "read_file": "lukee tiedostojasi",
+        "write_file": "kirjoittaa tekstitiedostoja Tiedostoihisi",
+        "calendar_list_events": "lukee kalentereitasi",
+        "calendar_create_event": "lisää tapahtumia kalentereihisi, {count, plural, one {enintään kerran päivässä} other {enintään # kertaa päivässä}}",
+        "api_read": "lukee palvelusta {name} avaimella, joka säilytetään holvissasi",
+        "api_write": "lähettää palveluun {name} ({operation}), {count, plural, one {enintään kerran päivässä} other {enintään # kertaa päivässä}}",
+        "online": "Se tavoittaa myös yllä olevat sivustot: mitä se lukee täältä, voidaan lähettää niille.",
+        "would": "Testin aikana mitään ei muutettu eikä lähetetty. Oikeasti ohjelma olisi tehnyt tämän:"
+      },
       "wakes": "Herättää Bragnan:",
       "wakesPerDay": "{count, plural, one {enintään kerran päivässä} other {enintään # kertaa päivässä}}",
       "noWakes": "ei koskaan",
@@ -5518,7 +5536,7 @@
       "waiting": "Odottaa sinua",
       "waitingInfo": "Mikään uusi ei toimi ennen kuin hyväksyt. Siihen asti jo hyväksytty versio, jos sellainen on, jatkaa toimintaa.",
       "whyNew": "Miksi on uusi versio",
-      "approveHint": "Hyväksyminen antaa tämän ohjelman toimia aikataulunsa mukaan, saavuttaa vain nämä sivustot ja herättää Bragnan kuten yllä on kirjoitettu. Jokainen muutos kysyy sinulta uudelleen, ellet valitse Aina.",
+      "approveHint": "Hyväksyminen sallii tämän ohjelman toimia aikataulunsa mukaan, tavoittaa vain nämä sivustot, tehdä Bragnanissa vain yllä luetellut asiat ja herättää Bragnanin kirjoitetulla tavalla. Jokaisesta muutoksesta kysytään sinulta uudelleen, ellet valitse Aina.",
       "approve": "Hyväksy",
       "approvedAlways": "Hyväksytty. Seuraavat versiot toimivat kysymättä sinulta, näiden rajojen puitteissa.",
       "alwaysStillAsks": "Annoit uusien versioiden toimia kysymättä. Tämä versio kysyy silti: se menee pidemmälle kuin hyväksymäsi versio, tai sen testi ei ole läpäissyt.",
@@ -6336,7 +6354,8 @@
       "task": "Tehtävä jätetty Bragnanille",
       "goal": "Tavoitteen kierros",
       "reading": "Dokumentin lukeminen",
-      "memory": "Päivän lukeminen uudelleen, muistin siistiminen"
+      "memory": "Päivän lukeminen uudelleen, muistin siistiminen",
+      "program": "Automaation ohjelma"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -13968,7 +13987,7 @@
       "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, kuuletko vain uudesta, meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen ja kytkee sen takaisin päälle. Näet, mitä se oli ja mitä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
       "finish_later": "Automaatio, jonka on odotettava parempaa aikaa, kuten aamua, ottaa työnsä uudelleen käsittelyyn tuolloin, {$putOffDays} päivän kuluessa. Se säilyttää samat käyttöoikeudet ja saman budjetin eikä koskaan luo toista automaatiota. Saman työn voi lykätä {$putOffTimes} kertaa peräkkäin. Odottava työ on automaation historiassa, jossa voit aloittaa sen nyt tai peruuttaa sen.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se katsoo (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet), mitä haluat lisää, ja meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen. Jokaiselle henkilölle on yksi. Hyväksyt jokaisen muutoksen ennen kuin se tulee voimaan, ja jokainen katsaus on pyyntö mallillesi. Se ei koskaan poista katsaustasi tai sen historiaa: teet sen sen näytöllä.",
-      "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan.",
+      "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Se voi myös käyttää Bragnania itsestään: lukea tai täyttää jotakin taulukoistasi, luoda tehtävän, lukea tiedoston, kutsua yhdistämääsi palvelua. Jokainen näistä luetellaan hyväksymässäsi kortissa, ja Bragnanista lähtevistä kerrotaan, kuinka monta kertaa päivässä. Muuta se ei voi tehdä: ei koskaan poistaa pysyvästi, maksaa, avata holviasi tai muuttaa asetuksiasi. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
       "create_task": "Lisää tehtävän puolestasi, muistiinpanoilla, päivämäärällä, prioriteetilla, listalla, tunnisteilla, muistutuksella tai ylätehtävällä. Tehtävä, jota et pyytänyt, on vain ehdotus: se odottaa saapuneissa-kansiossasi, kunnes hyväksyt sen.",
@@ -14035,7 +14054,7 @@
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
       "request_feature": "Kun pyyntösi tarvitsee jotain, mikä on pois päältä tai ei ole määritetty täällä (koodin suorittaminen, internet-yhteys ohjelmille, selain, sovellukset Rustissa, työpaja, verkkohaku, ääni, keskustelusovellus, tiedesetti), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen kytkee koodihiekkalaatikon ominaisuuden päälle kaikille tässä Bragnanissa; muille se antaa linkin heidän näyttöönsä. Jos et ole, ylläpitäjäsi saavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan kytkeä mitään päälle itsestään.",
-      "test_automation_script": "Kokeilee automaation ohjelmaa kerran, eristettynä ja päästen vain omille sivustoilleen, nähdäkseen mitä se tekisi. Ketään ei ilmoiteta eikä mitään säilytetä.",
+      "test_automation_script": "Kokeilee automaation ohjelmaa kerran, eristettynä ja päästen vain omille sivustoilleen, nähdäkseen mitä se tekisi. Se, mitä se käyttää Bragnanissa, luetaan oikeasti, eikä sitä koskaan muuteta eikä lähetetä: näet, mitä se olisi tehnyt. Ketään ei ilmoiteta eikä mitään säilytetä.",
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta. Se odottaa hyväksyntääsi, ja aiemmin hyväksymäsi versio toimii siihen asti.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet, joita seuraat näytöltä, ja ruksaat ne tai muutat niitä työn edetessä. Se ei vaikuta mihinkään muuhun.",
       "update_task": "Muuttaa yhtä tehtävistäsi: otsikko, muistiinpanot, tila, prioriteetti, päivämäärä, edistyminen tai lista. Tehtävää, joka odottaa muita, ei voi merkitä valmiiksi ennen niitä.",
@@ -16449,7 +16468,7 @@
       "agent_import_undo": "Poistetaan tuonnin tuomat tiedot",
       "automations_care": "Etsitään parannettavia automaatioita",
       "automations_care_one": "Automaation tarkkailu",
-      "automations_program": "Automaatio-ohjelman suorittaminen verstaan ohella",
+      "automations_program": "Automaation ohjelman ajaminen",
       "backups_make": "Varmuuskopioidaan jäsenen tiedot",
       "backups_restore": "Palautetaan jäsenen varmuuskopio",
       "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
@@ -17743,7 +17762,8 @@
       "ctrl": "Pidetään vain seuraavan näppäimen ajan: tämä, sitten C, pysäyttää käynnissä olevan komennon.",
       "send": "Asettaa tämän laitteen tiedostot palvelimelle siihen kansioon, jossa pääte on, ja kirjoittaa niiden polun komentoriville. Muita tiedostoja ei korvata. Voit myös pudottaa tiedostoja päätteeseen tai liittää kuvan siihen."
     },
-    "filesPaste": "Sijoita tähän se, minkä leikkasit tai kopioit. Leikattu poistuu kansiosta, jossa se oli; kopioitu jää sinne myös."
+    "filesPaste": "Sijoita tähän se, minkä leikkasit tai kopioit. Leikattu poistuu kansiosta, jossa se oli; kopioitu jää sinne myös.",
+    "openUsed": "Näyttää jokaisen asian, jonka ohjelma luki, muutti tai lähetti itse Bragnanissa tämän ajon aikana."
   },
   "asGoal": {
     "title": "Tavoite",
