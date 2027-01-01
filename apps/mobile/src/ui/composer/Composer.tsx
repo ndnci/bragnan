@@ -70,6 +70,7 @@ export function Composer({
   onOpen,
   pane,
   onPane: setPane,
+  together = false,
   accepting,
   hurrying,
 }: {
@@ -102,6 +103,8 @@ export function Composer({
   /** What is open of the +: a request that failed opens its list of models. */
   pane: Pane | null;
   onPane: (pane: Pane | null) => void;
+  /** Everybody in a shared space reads it. */
+  together?: boolean;
   /** Whether what is done in the conversation on screen is accepted beforehand (ADR-0283). */
   accepting: Accepting | null;
   /** The request at work, which can be asked for a quick answer (ADR-0286). */
@@ -120,7 +123,7 @@ export function Composer({
   /** Something to tell the person, until they write again. */
   const [note, setNote] = useState<string | null>(null);
   const { text, draft, edits } = message;
-  const accepts = useAccepts(message, onChange, accepting);
+  const accepts = useAccepts(message, onChange, accepting, together);
   const hurries = useHurries(message, onChange, hurrying);
   // While a message is changed, what is written is that message, whatever is being answered.
   const busy = answering && !edits;
@@ -153,6 +156,7 @@ export function Composer({
     hurries,
     apart,
     working: busy,
+    together,
     onAlone: onAlone && ((way) => onAlone(way, true)),
     onPane: setPane,
     onRecent: () => setRecent(true),
@@ -351,6 +355,7 @@ export function Composer({
         pane={pane}
         onPane={setPane}
         message={message}
+        together={together}
         onChange={onChange}
         accepts={accepts}
         hurries={hurries}

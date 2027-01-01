@@ -1,6 +1,8 @@
 {
   "open_link": "Bragnan öffnen: {url}",
   "page_shared": "{name} hat diese Seite mit dir geteilt.",
+  "space_answered": "{name} hat gefragt: {asked}",
+  "space_paused": "{name} hat sie pausiert: Sie antwortet in einem geteilten Bereich, den diese Person verwaltet. Unter Automationen können Sie sie fortsetzen.",
   "email_footer": "Du erhältst diese E-Mail, weil E-Mail-Benachrichtigungen aktiviert sind. Ändere es unter Mein Bragnan, Benachrichtigungen.",
   "digest_subject": "Bragnan: {n} Benachrichtigungen",
   "digest_intro": "Das ist seit deiner letzten Zusammenfassung passiert:",

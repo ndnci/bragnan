@@ -169,6 +169,10 @@
       "requests": {
         "label": "İstekler",
         "description": "Sorduğunuz her şey, konularına göre ve nerede tekrar bulacağınız"
+      },
+      "spaces": {
+        "label": "Paylaşılan alanlar",
+        "description": "Başkalarıyla birlikte yaptıklarınız"
       }
     },
     "turn": "Sürükleyin veya döndürmek için ok tuşlarına basın"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Oturum açma sayfasının adresini girin (https://).",
       "goal_under_way": "Bu konuşmanın zaten devam eden bir hedefi var.",
       "goal_private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+      "goal_in_a_space": "Bir hedef tek bir kişiye aittir: bir alanın konuşmasında verilmez.",
       "goals_full": "Zaten {$goalsOpen} hedef devam ediyor. Birinin bitmesini bekleyin veya birinden vazgeçin.",
       "cannot_move": "Bu e-posta hizmetinde bir e-postayı güvenle taşımanın yolu yok. Hiçbir şey taşınmadı.",
       "nothing": "Burada ziyaretçilere gösterilebilecek hiçbir şey yok.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Bu formül kendisine, doğrudan veya başka veriler aracılığıyla ihtiyaç duyuyor.",
       "value_unknown": "Bu formül var olmayan bir veriyi adlandırıyor.",
       "value_computed": "Bu hesaplanmış bir değerdir: yazılamaz.",
-      "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin."
+      "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin.",
+      "not_in_space": "Bu dosya kendi alanınızda. Önce onu paylaşılan alana koyun: herkes okuyacaktır.",
+      "in_a_space": "Bu konuşmayı paylaşılan bir alandaki herkes okur. Orada devam edin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -4979,6 +4986,9 @@
       },
       "page": {
         "shared": "Sizinle paylaşılan bir sayfa"
+      },
+      "space": {
+        "answered": "Paylaşılan bir alanda yanıt"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -5731,6 +5741,16 @@
       "propose": "{count, plural, one {{names} özetinizin zamanında geliyor.} other {{names} özetinizin zamanında geliyor.}} İçinde söylendiğinde, birkaç mesaj yerine tek mesaj alırsınız ve her biri için ayrı ayrı ödeme yapmak yerine modelinize tek istek için ödeme yaparsınız.",
       "accept": "Özete ekleyin",
       "keepApart": "Ayrı tutun"
+    },
+    "forWhom": {
+      "label": "Yanıtı kim okur?",
+      "me": "Yalnızca ben",
+      "meHint": "Bragnan'ın sizin hakkınızda bildiği her şeyle çalışır ve yalnızca size söyler.",
+      "space": "{name} içindeki herkes",
+      "spaceHint": "Yalnızca alanın paylaştıklarıyla çalışır ve oradaki bir konuşmada yanıt verir.",
+      "spaceAbout": "Sizinle ilgili hiçbir şeyi kullanmaz: bellek yok, takvim yok, e-posta yok. Üyeleri her yanıtı okur ve bildirim ayarlarına göre haberdar edilir. Maliyet sizindir.",
+      "onlyNew": "Yalnızca yeni bir şey olduğunda bize söyleyin",
+      "onlyNewHelp": "Bragnan geçen sefer söyledikleriyle karşılaştırır. Hiçbir şey değişmediğinde kimseye söylenmez ve konuşmaya hiçbir şey eklenmez."
     }
   },
   "files": {
@@ -12734,6 +12754,7 @@
       "vault_unshare": "Bir kasa öğesini paylaşmayı durdurdu",
       "vault_update": "Bir kasa öğesini değiştirdi",
       "vault_update_fields": "Bir kasa öğesinin alanlarını değiştirdi",
+      "workspace_conversation_deleted": "Bir alanın konuşması silindi",
       "workspace_create": "Bir alan oluşturdu",
       "workspace_guidance": "Bir alanın talimatlarını değiştirdi",
       "workspace_member_left": "Bir alandan ayrıldı",
@@ -15611,6 +15632,12 @@
         "by_provider": "Paylaşılan bir sağlayıcı",
         "provider": "Sağlayıcı",
         "model": "Model"
+      },
+      "feature_space_threads": {
+        "name": "Paylaşılan alanlardaki konuşmalar",
+        "about": "Paylaşılan bir alanın üyeleri Bragnan'a aynı konuşmada yazar ve hepsi Bragnan'ın yanıtladıklarını okur. Bragnan o zaman alanın dosyaları, görevleri ve tablolarıyla çalışır; asla kimsenin belleği, e-postaları veya takvimiyle çalışmaz. Her istek, onu soranın sınırlarına sayılır.",
+        "value_on": "Açık: bir alanın tamamı için istek yazılabilir",
+        "value_off": "Kapalı: her istek yalnızca onu soran tarafından okunur ve oradaki konuşmalar gösterilmez"
       }
     },
     "amounts": {
@@ -17321,6 +17348,16 @@
       "title": "Terminal kapatılsın mı?",
       "what": "İçinde hâlâ çalışan bir komut durdurulur ve ekrandaki şeyler saklanmaz.",
       "do": "Kapat"
+    },
+    "spaceThread": {
+      "title": "“{name}” herkes için silinsin mi?",
+      "what": "İçinde herkesin yazdıkları ve Bragnan'ın yanıtladıkları kalıcı olarak silinir. Oluşturulan dosyalar, görevler ve tablolar alanda kalır.",
+      "do": "Sil"
+    },
+    "spaceAutomation": {
+      "title": "“{name}” duraklatılsın mı?",
+      "what": "Bu alanda artık yanıt vermez. {who} haberdar edilir ve yalnızca o yeniden açabilir.",
+      "do": "Duraklat"
     }
   },
   "brief": {
@@ -17767,13 +17804,21 @@
       "send": "Bu cihazdaki dosyaları sunucuya, terminalin bulunduğu klasöre koyar ve yollarını komut satırına yazar. Başka hiçbir dosya değiştirilmez. Dosyaları terminale sürükleyip bırakabilir veya içine bir resim yapıştırabilirsiniz."
     },
     "filesPaste": "Kestiğiniz veya kopyaladığınız şeyi buraya koyar. Kestiğiniz şey bulunduğu klasörden ayrılır; kopyaladığınız şey orada da kalır.",
-    "openUsed": "Bu çalışma sırasında programın Bragnan'da kendi başına okuduğu, değiştirdiği veya gönderdiği her şeyi gösterir."
+    "openUsed": "Bu çalışma sırasında programın Bragnan'da kendi başına okuduğu, değiştirdiği veya gönderdiği her şeyi gösterir.",
+    "spaces": {
+      "told": "Açıkken, bu konuşmada başka birine yanıt verildiğinde bildirim ayarlarınıza göre bir bildirim alırsınız.",
+      "pause": "Burada yanıt vermeyi durdurur. {name} haberdar edilir ve yalnızca o yeniden açabilir.",
+      "toldAutomatic": "Yalnızca sizin için. Açıkken, bu otomasyonun söyleyecek bir şeyi olduğunda bildirim ayarlarınıza göre bir bildirim alırsınız. Kapalıyken diğerleri yine haberdar edilir ve yanıtlarını burada okuyabilirsiniz.",
+      "makeAutomatic": "Ne zaman başlayacağını ve ne yapacağını siz seçersiniz. Bu alandaki herkes yanıtlarını okur; yalnızca alanın paylaştıklarını kullanır.",
+      "answers": "Bu otomasyonun yazdığı konuşmayı açar. Orada devam edebilirsiniz."
+    }
   },
   "asGoal": {
     "title": "Hedef",
     "hint": "Bragnan, hedefe ulaşılana kadar kendi kendine devam eder, en fazla {$goalTurns} adım. Her adım bir istek kadar tutar.",
     "remove": "Yalnızca bir kez yanıtla",
     "private": "Özel bir konuşmanın hedefi olmaz: ondan hiçbir şey saklanmaz.",
+    "space": "Bir hedef tek bir kişiye aittir: bir alanın konuşmasında verilmez.",
     "role": "Rolünüz, Bragnan'ın kendi kendine çalışmasına izin vermiyor."
   },
   "selfCheck": {
@@ -18847,5 +18892,78 @@
     "label": "Bu isteğin çalıştığı şeyler",
     "byBragnan": "Bragnan tarafından açılan derin araştırma",
     "reason": "Bragnan bunu şu nedenle açtı: {reason}"
+  },
+  "spaces": {
+    "intro": "Paylaşılan bir alanda birkaç kişi, paylaştıkları dosyalar, görevler ve tablolarla aynı konuşmada Bragnan'a yazar.",
+    "all": "Tüm alanlarım",
+    "unread": "{count, plural, one {# yeni bir şey içeren konuşma} other {# yeni bir şey içeren konuşma}}",
+    "conversations": "{count, plural, =0 {Henüz konuşma yok} one {# konuşma} other {# konuşma}}",
+    "views": {
+      "conversations": "Konuşmalar",
+      "automations": "Otomasyonlar",
+      "settings": "Alanın ayarları"
+    },
+    "none": {
+      "title": "Henüz hiçbir paylaşılan alanda değilsiniz",
+      "about": "Aileniz, ekibiniz veya arkadaşlarınız için bir tane oluşturun: dosyaları, görevleri ve tabloları paylaşacak ve birlikte Bragnan'a yazacaksınız.",
+      "make": "Paylaşılan alan oluşturun"
+    },
+    "empty": {
+      "title": "Burada henüz bir şey söylenmedi",
+      "about": "Yukarıya yazın: bu alandaki herkes mesajınızı ve yanıtı okur ve devam edebilir."
+    },
+    "onlyRead": "Bu alanın konuşmalarını okuyabilirsiniz. Sahipleri, konuşmalara yazmanıza izin verebilir.",
+    "new": "yeni bir şey",
+    "you": "Siz",
+    "older": "Daha önce söylenenleri gösterin",
+    "back": "Konuşmalara dönün",
+    "rename": "Konuşmayı yeniden adlandırın",
+    "delete": "Konuşmayı sil",
+    "name": "Ad",
+    "nameAbout": "Alandaki herkes bunu görür.",
+    "told": {
+      "on": "Size bildiriliyor",
+      "off": "Bana bildirin"
+    },
+    "state": {
+      "works": "Bragnan bunun üzerinde çalışıyor",
+      "waits": "Bragnan {name} adlı kişiyi bekliyor",
+      "failed": "Bu istek başarısız oldu.",
+      "cancelled": "Bu istek durduruldu."
+    },
+    "audience": {
+      "who": "Bunu kim okuyor?",
+      "me": "Yalnızca ben",
+      "meAbout": "Bragnan sizi tanır: belleğiniz, takviminiz, e-postalarınız. Başka kimse okumaz.",
+      "space": "{name} içindeki herkes",
+      "spaceAbout": "Tüm üyeler mesajınızı ve yanıtı okur. Bragnan yalnızca alanın paylaştıklarını kullanır, sizinkilerden hiçbir şeyi değil."
+    },
+    "automations": {
+      "list": "Bu alanın otomasyonları",
+      "none": "Henüz bu alana yanıt veren bir otomasyon yok",
+      "about": "Bragnan'ın burada kendi başına, belirli bir zamanda veya bir şey olduğunda yaptıkları. Alandaki herkes yanıtlarını okur ve bunlardan haberdar edilir. Bunu kendiniz için her otomasyonu ayrı ayrı kapatabilirsiniz.",
+      "make": "Bu alan için yeni otomasyon",
+      "of": "{name} tarafından oluşturuldu",
+      "yours": "sizin tarafınızdan oluşturuldu",
+      "onEvent": "Bir şey olduğunda",
+      "answers": "Yanıtları",
+      "change": "Değiştir",
+      "pause": "Duraklat",
+      "pausedInfo": "{name} yeniden açana kadar yanıt vermez.",
+      "badge": "Bir otomasyon tarafından yanıtlandı",
+      "by": "{automation}, {name} tarafından oluşturuldu",
+      "told": "Bana bildirir",
+      "notTold": "Bana bildirmez"
+    },
+    "settings": {
+      "pages": "Bu alanın sayfaları",
+      "pagesAbout": "Alan içinde herkese gösterilen sayfalar.",
+      "noPage": "Bu alana hiçbir sayfa gösterilmiyor. Kendi sayfalarınızdan birini açın, ardından Paylaş'a tıklayın.",
+      "allPages": "Tüm sayfalar",
+      "groups": "Sohbet uygulamalarınızın grupları",
+      "groupsAbout": "Bu alanın üyelerinin, alanın paylaştıkları hakkında yanıt aldığı bağladığınız gruplar.",
+      "noGroup": "Gruplarınızdan hiçbiri bu alanla ilgili değil.",
+      "setGroups": "Sohbet uygulamalarında seçin"
+    }
   }
 }

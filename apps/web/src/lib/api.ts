@@ -367,6 +367,9 @@ export function useStartRun() {
       time_limit_min?: number;
       /** A private request, in a conversation of its own (ADR-0118). */
       private?: Private;
+      /** A conversation of a shared space, which all its members read (ADR-0271); `shared`: a new one of `workspace_id`. */
+      thread_id?: string;
+      shared?: boolean;
       /** The first conversation: the assistant gets to know the person. */
       introduction?: boolean;
       /** The request whose message this one asks again in other words (ADR-0199). */

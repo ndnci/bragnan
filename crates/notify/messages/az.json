@@ -1,6 +1,8 @@
 {
   "open_link": "Bragnanı aç: {url}",
   "page_shared": "{name} bu səhifəni sizinlə paylaşdı.",
+  "space_answered": "{name} soruşdu: {asked}",
+  "space_paused": "{name} onu dayandırdı: o, bu şəxsin idarə etdiyi ortaq məkanda cavab verir. Avtomatlaşdırmalarda onu davam etdirə bilərsiniz.",
   "email_footer": "Bu e-poçtu bildirişlər aktiv olduğu üçün alırsınız. Bunu Mənim Bragnan, Bildirişlər bölməsində dəyişə bilərsiniz.",
   "digest_subject": "Bragnan: {n} bildiriş",
   "digest_intro": "Son xülasənizdən bəri baş verənlər:",

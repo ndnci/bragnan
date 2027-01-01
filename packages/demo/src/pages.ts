@@ -15,11 +15,23 @@ const PATH =
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
-/** Who a page can be shared with here (ADR-0270). */
-const NORA = { user_id: "018f0000-0000-7000-8000-00000000a001", workspace_id: null, name: "Nora Lind" };
-const ELIAS = { user_id: "018f0000-0000-7000-8000-00000000a002", workspace_id: null, name: "Elias Berg" };
-const FAMILY = { user_id: null, workspace_id: "018f0000-0000-7000-8000-00000000a003", name: "Family" };
-const OTHERS = [FAMILY, ELIAS, NORA];
+/** Who a page can be shared with here (ADR-0270): the shared space of the demo and the others in it. */
+export const NORA = {
+  user_id: "018f0000-0000-7000-8000-00000000a001",
+  workspace_id: null,
+  name: "Nora Lind",
+};
+export const ELIAS = {
+  user_id: "018f0000-0000-7000-8000-00000000a002",
+  workspace_id: null,
+  name: "Elias Berg",
+};
+export const HOUSE = {
+  user_id: null,
+  workspace_id: "018f0000-0000-7000-8000-00000000a003",
+  name: "Our house",
+};
+const OTHERS = [HOUSE, ELIAS, NORA];
 
 /** The domain an administrator kept for a page, and which one is there. */
 const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.example.org" };
@@ -103,6 +115,8 @@ export class DemoPages {
       [8, 3, 4, 3],
       [0, 6, 8, 7],
     ]);
+    this.shares.set(house.id, [{ ...HOUSE, id: this.state.id(), can_change: true }]);
+    this.sharesOf(house);
     const trip = this.make({ name: "Lisbon", icon: "plane", colour: "teal" });
     trip.picture = { ...AS_FIRST, id: this.state.uuid(), ready: "lisbon", veil: "light" };
     this.add(trip, { kind: "weather", config: { ...LISBON } });
@@ -339,6 +353,7 @@ export class DemoPages {
       owner: null,
       shared: false,
       on_the_web: false,
+      spaces: [],
       tiles: [],
     }) as Page;
     const start = contract.starts.find((s) => s.id === text(input.start));
@@ -385,6 +400,7 @@ export class DemoPages {
   private sharesOf(page: Page) {
     const shares = this.shares.get(page.id) ?? [];
     page.shared = shares.length > 0;
+    page.spaces = shares.flatMap((s) => s.workspace_id ?? []);
     const there = (one: (typeof OTHERS)[number]) =>
       shares.some((s) => s.user_id === one.user_id && s.workspace_id === one.workspace_id);
     return { shares, candidates: OTHERS.filter((one) => !there(one)) };

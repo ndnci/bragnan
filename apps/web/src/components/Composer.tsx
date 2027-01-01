@@ -35,6 +35,7 @@ import { useTranslations } from "next-intl";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ClipboardEvent,
@@ -167,6 +168,10 @@ export interface ComposerProps {
   above?: ReactNode;
   /** In a widget of a page (ADR-0260), at its place there, and not at the bottom of the screen. */
   within?: boolean;
+  /** Who reads what is written, while a shared space is open (ADR-0271). */
+  audience?: ReactNode;
+  /** Everybody in that space reads it. */
+  together?: boolean;
 }
 
 export function Composer({
@@ -190,6 +195,8 @@ export function Composer({
   hurrying = null,
   above,
   within = false,
+  audience,
+  together = false,
 }: ComposerProps) {
   const t = useTranslations("composer");
   const tc = useTranslations("common");
@@ -213,7 +220,12 @@ export function Composer({
   // change it for this message.
   const [usual, keepUsual] = useUsual();
   const [own, setOwn] = useState<RequestOptions | null>(null);
-  const options = own ?? usual;
+  const wanted = own ?? usual;
+  // A goal is one person's: it is not given to a space.
+  const options = useMemo(
+    () => (together && wanted.goal && !wanted.private ? { ...wanted, goal: false } : wanted),
+    [together, wanted],
+  );
   const setOptions = (to: RequestOptions | ((was: RequestOptions) => RequestOptions)) =>
     setOwn((was) => (typeof to === "function" ? to(was ?? usual) : to));
   const [limitsOpen, setLimitsOpen] = useState(false);
@@ -571,9 +583,10 @@ export function Composer({
     editing || (newTopic && onTopic) || (options.private !== null && options.private !== secret?.how)
       ? null
       : accepting;
-  const accepts = here ? here.on : mayAccept && options.acceptAll;
+  // Others write in a conversation of a shared space: what is done there is accepted one by one.
+  const accepts = here ? here.on : mayAccept && !together && options.acceptAll;
   const setAccepts = (on: boolean) => (here ? here.set(on) : setOption({ acceptAll: on }));
-  const acceptOff = here?.shared ? ta("shared") : null;
+  const acceptOff = together || here?.shared ? ta("shared") : null;
   /** What would be kept for the next requests: in a conversation, what they turned on there too. */
   const keepable = { ...options, acceptAll: here ? here.on || usual.acceptAll : options.acceptAll };
   const blocked = !canSend && !onUnavailable;
@@ -597,7 +610,7 @@ export function Composer({
   const fast = hurries ? hurries.on : options.fast;
   const setFast = (on: boolean) => (hurries ? hurries.set(on) : setOption({ fast: on }));
   /** Why the message cannot be a goal now: nothing of a private conversation is kept, and turns are work done alone. */
-  const goalOff = options.private ? tg("private") : mayGoOn ? null : tg("role");
+  const goalOff = options.private ? tg("private") : together ? tg("space") : mayGoOn ? null : tg("role");
   const thinkingReason = (how: Thinking) => {
     const off = thinkingOff(choice.data, nextModel, how);
     return off && tk(`off.${off}`);
@@ -854,8 +867,10 @@ export function Composer({
           accepts ||
           hurries?.on ||
           options.private ||
-          secret) && (
+          secret ||
+          audience) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
+            {!editing && !options.private && audience}
             {editing && <EditingChip onLeave={() => setEditing(null)} />}
             {options.private ? (
               <PrivateChip

@@ -14,6 +14,7 @@ import {
   IconServerCog,
   IconTable,
   IconUserCircle,
+  IconUsersGroup,
   type Icon,
 } from "@tabler/icons-react";
 import { administers, hidesFeature, type Capability } from "./access";
@@ -52,7 +53,10 @@ export const menuItems: MenuItem[] = [
 ];
 
 /** Places opened from where they belong on the screen, not from the menus. */
-export const placesApart: MenuItem[] = [{ id: "requests", icon: IconMessages }];
+export const placesApart: MenuItem[] = [
+  { id: "requests", icon: IconMessages },
+  { id: "spaces", icon: IconUsersGroup },
+];
 
 /** How a place is shown, whatever opens it. */
 export const placeOf = (panel: PanelId | null | undefined): MenuItem | undefined =>

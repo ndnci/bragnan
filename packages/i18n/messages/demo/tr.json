@@ -179,7 +179,8 @@
     "music": "Hangi müzik?",
     "jazz": "Caz",
     "songs": "Herkesin bildiği şarkılar",
-    "playlists": "Her biri için bir çalma listesi"
+    "playlists": "Her biri için bir çalma listesi",
+    "ourHouse": "Evimiz"
   },
   "life": {
     "gardenVisit": "Leo ile bahçe planı",
@@ -223,5 +224,21 @@
     "mailRoom": "Odanız 14:00'ten itibaren hazır",
     "mailTap": "Yarın sekiz buçukta mı?",
     "mailBooks": "Geri getirilecek iki kitap"
+  },
+  "spaces": {
+    "roof": "Çatı",
+    "garden": "Ağustos'ta bahçe",
+    "quoteAsked": "Çatı için hangi teklif en iyisi?",
+    "quoteSaid": "**İkincisi**, üç nedenden dolayı:\n\n- ilkinin sonradan eklediği olukları içeriyor;\n- eski kiremitleri kaldırıyor;\n- iş altı hafta sonra değil, iki hafta sonra başlıyor.\n\nİlkinden 400 euro daha pahalı.",
+    "taskAsked": "Çatı ustasının ziyaretini üçümüz için görevlerimize ekleyin.",
+    "taskSaid": "Tamam: **Çatı için ziyaret** bu alanın görevlerinde. O gün evde olan kişi üstlenebilir.",
+    "leftAsked": "Onlar gelmeden önce yapılacak ne kaldı?",
+    "leftSaid": "Mekânın görevlerinde iki şey kaldı:\n\n1. Eski çatı penceresinin altındaki tavan arasını boşaltın.\n2. Komşulara merdivenin bahçelerinde durabilip duramayacağını sorun.",
+    "waterAsked": "Bu yaz bahçeyi kim suluyor?",
+    "waterSaid": "Ağustos'un son iki haftası için henüz kimse belirlenmedi. Diğer haftalar bu mekânın **Bahçe** tablosunda.",
+    "menu": "Haftanın menüsü",
+    "menuAsked": "Mevsimindeki malzemelerle hafta için beş akşam yemeği ve alınacaklar listesi önerin.",
+    "menuSaid": "1. **Pazartesi**: pırasa ve patates çorbası\n2. **Salı**: bezelye ve naneli makarna\n3. **Çarşamba**: fırında tavuk, taze havuç\n4. **Perşembe**: ıspanaklı omlet\n5. **Cuma**: fırında balık, kuşkonmaz\n\nAlınacaklar listesi bu mekânın görevlerinde.",
+    "bins": "Dışarı çıkarılacak çöp kutuları"
   }
 }

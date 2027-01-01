@@ -179,7 +179,8 @@
     "music": "Vilken musik?",
     "jazz": "Jazz",
     "songs": "Låtar som alla kan",
-    "playlists": "En spellista var"
+    "playlists": "En spellista var",
+    "ourHouse": "Vårt hus"
   },
   "life": {
     "gardenVisit": "Trädgårdsplan med Leo",
@@ -223,5 +224,21 @@
     "mailRoom": "Ditt rum är klart från 14:00",
     "mailTap": "I morgon klockan halv nio?",
     "mailBooks": "Två böcker att lämna tillbaka"
+  },
+  "spaces": {
+    "roof": "Taket",
+    "garden": "Trädgården i augusti",
+    "quoteAsked": "Vilken offert för taket är den bästa?",
+    "quoteSaid": "**Den andra**, av tre skäl:\n\n- den inkluderar hängrännorna, som den första lägger till senare;\n- den tar bort de gamla takpannorna;\n- arbetet börjar om två veckor, inte om sex.\n\nDen kostar 400 euro mer än den första.",
+    "taskAsked": "Lägg in takläggarens besök i våra uppgifter, för oss tre.",
+    "taskSaid": "Klart: **Besök för taket** finns i uppgifterna i det här utrymmet. Den som är hemma den dagen kan ta uppgiften.",
+    "leftAsked": "Vad återstår att göra innan de kommer?",
+    "leftSaid": "Två saker återstår i utrymmets uppgifter:\n\n1. Rensa vinden, under det gamla takfönstret.\n2. Fråga grannarna om stegen får stå i deras trädgård.",
+    "waterAsked": "Vem vattnar trädgården i sommar?",
+    "waterSaid": "Ingen är ännu utsedd för de sista två veckorna i augusti. Tabellen **Trädgård** i detta utrymme har de övriga veckorna.",
+    "menu": "Veckans meny",
+    "menuAsked": "Föreslå fem middagar för veckan, med det som är i säsong, och listan över vad som ska köpas.",
+    "menuSaid": "1. **Måndag**: purjolöks- och potatissoppa\n2. **Tisdag**: pasta med ärtor och mynta\n3. **Onsdag**: stekt kyckling, nya morötter\n4. **Torsdag**: spenatomelett\n5. **Fredag**: ugnsbakad fisk, sparris\n\nListan över vad som ska köpas finns i uppgifterna för detta utrymme.",
+    "bins": "Sopkärl att ställa ut"
   }
 }

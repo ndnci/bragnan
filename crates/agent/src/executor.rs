@@ -1468,7 +1468,10 @@ async fn work(
                 .map_err(retry)?;
             tx.commit().await.map_err(retry_db)?;
             let kept = match run.space_id {
-                Some(_) if tools.switches().has(crate::group_space::FEATURE) => {
+                Some(_) if run.thread_id.is_some() && tools.switches().has(crate::threads::FEATURE) => {
+                    tools.only(&crate::threads::tools())
+                }
+                Some(_) if run.thread_id.is_none() && tools.switches().has(crate::group_space::FEATURE) => {
                     tools.only(crate::group_space::TOOLS)
                 }
                 _ => tools.for_private(p, attached),

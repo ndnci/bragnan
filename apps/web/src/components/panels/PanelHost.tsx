@@ -34,6 +34,7 @@ const HealthPanel = dynamic(() => import("./HealthPanel"));
 const StatsPanel = dynamic(() => import("./StatsPanel"));
 const AppsPanel = dynamic(() => import("./AppsPanel"));
 const RequestsPanel = dynamic(EVERYDAY.requests);
+const SpacesPanel = dynamic(() => import("./SpacesPanel"));
 const SkillsPanel = dynamic(() => import("./SkillsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
@@ -52,6 +53,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   apps: AppsPanel,
   skills: SkillsPanel,
   requests: RequestsPanel,
+  spaces: SpacesPanel,
 };
 
 export function PanelHost() {

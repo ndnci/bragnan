@@ -255,7 +255,7 @@ pub async fn language(client: &mut Client) -> Result<String> {
 }
 
 /// The message, with what a pipe gives below it.
-fn whole(said: &str) -> Result<String> {
+pub fn whole(said: &str) -> Result<String> {
     if std::io::stdin().is_terminal() {
         return Ok(said.trim().to_owned());
     }

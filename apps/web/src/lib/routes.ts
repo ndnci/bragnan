@@ -21,6 +21,7 @@ export const PANELS = [
   "apps",
   "skills",
   "health",
+  "spaces",
   // Two spaces: what is yours, and what applies to everyone on the instance.
   "account",
   "admin",
@@ -33,6 +34,7 @@ export type MemoryTab = "memories" | "topics" | "documents" | "knowledge" | "gra
  * the assistant. */
 export type RequestsPage = "table" | "cards" | "canvas" | "search" | "find";
 export type FilesView = "all" | "recent" | "favorites" | "trash" | "sorting";
+export type SpaceView = "conversations" | "automations" | "settings";
 export type TasksView = "list" | "board" | "calendar" | "goals";
 export type CalendarView = "day" | "week" | "month";
 export type AppsFilter = "all" | "installed" | "updates";
@@ -85,6 +87,8 @@ export type PanelRoute =
   | { panel: "calendar"; view?: CalendarView | "calls"; date?: string }
   /** `ask`: the window that asks Bragnan to repair or change it (ADR-0187). */
   | { panel: "automations"; automation?: string; ask?: true }
+  /** The shared spaces: one of them, in one of its views, or a conversation of one (its id). `list`: all of them. */
+  | { panel: "spaces"; space?: string; view?: SpaceView; thread?: string; list?: true }
   | { panel: "stats" }
   | { panel: "health" }
   /** `open`: the app's own page, not its card. */
@@ -238,6 +242,15 @@ const ENTRIES: Entry[] = [
   { path: "/automations", read: () => ({ panel: "automations" }) },
   { path: "/automations/{id}", read: ({ id }) => ({ panel: "automations", automation: id }) },
   { path: "/automations/{id}/ask", read: ({ id }) => ({ panel: "automations", automation: id, ask: true }) },
+  { path: "/spaces", read: () => ({ panel: "spaces" }) },
+  { path: "/spaces/all", read: () => ({ panel: "spaces", list: true }) },
+  { path: "/spaces/conversations/{id}", read: ({ id }) => ({ panel: "spaces", thread: id }) },
+  { path: "/spaces/{id}", read: ({ id }) => ({ panel: "spaces", space: id }) },
+  {
+    path: "/spaces/{id}/automations",
+    read: ({ id }) => ({ panel: "spaces", space: id, view: "automations" }),
+  },
+  { path: "/spaces/{id}/settings", read: ({ id }) => ({ panel: "spaces", space: id, view: "settings" }) },
   { path: "/stats", read: () => ({ panel: "stats" }) },
 
   { path: "/apps", read: () => ({ panel: "apps" }) },
@@ -406,6 +419,10 @@ export function pathOf(route: Route): string {
       const path = join("tasks", route.view === "list" ? undefined : route.view);
       return route.list ? `${path}?list=${route.list}` : path;
     }
+    case "spaces":
+      if (route.thread) return join("spaces", "conversations", route.thread);
+      if (!route.space) return route.list ? "/spaces/all" : "/spaces";
+      return join("spaces", route.space, route.view !== "conversations" && route.view);
     case "tables":
       if (!route.table) return "/tables";
       if (route.row) return join("tables", route.table, "rows", route.row);

@@ -38,6 +38,7 @@ export function More({
   pane,
   onPane,
   message,
+  together,
   onChange,
   accepts,
   hurries,
@@ -51,6 +52,8 @@ export function More({
   pane: Pane | null;
   onPane: (pane: Pane | null) => void;
   message: Message;
+  /** Everybody in a shared space reads it: a goal is one person's. */
+  together: boolean;
   onChange: Change;
   accepts: Accepts;
   hurries: Hurries;
@@ -168,9 +171,9 @@ export function More({
             <Line
               icon="goal"
               label={tg("title")}
-              hint={mayGoOn ? tg("hint") : tg("role")}
+              hint={together ? tg("space") : mayGoOn ? tg("hint") : tg("role")}
               on={options.goal}
-              off={!mayGoOn}
+              off={together || !mayGoOn}
               onPress={() => {
                 onChange((m) => ({ ...m, options: withOption(m.options, { goal: !m.options.goal }) }));
                 close();

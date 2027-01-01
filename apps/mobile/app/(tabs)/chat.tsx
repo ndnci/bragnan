@@ -35,7 +35,7 @@ import {
   type RunView,
 } from "@bragnan/client";
 import { screensOf } from "@bragnan/client/screens";
-import { addFiles, addText, pastedBetween, stillThere, withReferences } from "@bragnan/client/draft";
+import { addFiles, addText, pastedBetween, stillThere } from "@bragnan/client/draft";
 import type { NextModel } from "@bragnan/client/modelChoice";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import { stagesOf } from "@bragnan/client/stages";
@@ -80,6 +80,7 @@ import { HabitProposalCard, useHabits } from "@/ui/HabitProposals";
 import type { Pane } from "@/ui/composer/More";
 import {
   asBefore,
+  bodyOf,
   edited,
   emptyMessage,
   unchanged,
@@ -479,7 +480,7 @@ export default function Chat() {
       const { run } = await unwrap(
         api.POST("/api/v1/runs", {
           body: {
-            ...bodyOf(m, attachments),
+            ...bodyOf(m, attachments, see),
             accept_all: mayAccept ? m.options.acceptAll : undefined,
             edits: id,
             as_sent: true,
@@ -620,20 +621,7 @@ export default function Chat() {
     }
   };
 
-  /** A message as the instance gets it, wherever it goes. */
-  const bodyOf = ({ text, draft, model, options }: Message, attachments: string[]) => ({
-    text: withReferences(text.trim(), draft.items, (name) => ts("composer.attachments.see", { name })),
-    attachments,
-    model: model ? { provider_id: model.provider_id, model: model.model } : undefined,
-    research: options.research || undefined,
-    thinking: options.thinking ?? undefined,
-    urgent: options.urgent || undefined,
-    check: options.check || undefined,
-    fast: options.fast || undefined,
-    goal: options.goal || undefined,
-    budget_micros: options.budgetMicros ?? undefined,
-    time_limit_min: options.minutes ?? undefined,
-  });
+  const see = (name: string) => ts("composer.attachments.see", { name });
 
   /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`).
    *  `introduction`: the first conversation, where the assistant gets to know the person. `kept`: files the
@@ -662,7 +650,7 @@ export default function Chat() {
       const created = await unwrap(
         api.POST("/api/v1/runs", {
           body: {
-            ...bodyOf(m, attachments),
+            ...bodyOf(m, attachments, see),
             conversation_id: alone ? undefined : (conversation ?? undefined),
             near_context_id: alone ? undefined : held?.id,
             private: (alone ? alone.how : secret) ?? undefined,

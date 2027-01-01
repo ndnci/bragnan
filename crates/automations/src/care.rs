@@ -57,6 +57,11 @@ pub fn past_limits(config: &Value) -> bool {
     config["past_limits"].as_bool().unwrap_or(true)
 }
 
+/// Whether it answers everybody in the shared space it is in, in a conversation there (ADR-0271).
+pub fn for_space(config: &Value) -> bool {
+    config["for_space"].as_bool().unwrap_or(false)
+}
+
 /// An answer without its mark, and whether it had it.
 pub fn read(answer: &str) -> (&str, bool) {
     let text = answer.trim_end();

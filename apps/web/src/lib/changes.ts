@@ -17,6 +17,7 @@ import {
 import { copyKeys } from "./copies";
 import { pageKeys } from "./pages";
 import { inboxKeys, keys } from "./queryKeys";
+import { threadKeys } from "./spaces";
 import { tableKeys } from "./tables";
 import { valueKeys } from "./values";
 
@@ -36,6 +37,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   copies: () => [copyKeys.all],
   guidance: () => [guidanceKeys.all, memoryKeys.everyContext],
   pages: (ids) => (ids.length === 0 ? [pageKeys.all] : [pageKeys.list, ...ids.map(pageKeys.one)]),
+  threads: (ids) => (ids.length === 0 ? [threadKeys.all] : [threadKeys.lists, ...ids.map(threadKeys.one)]),
   // One that an agent proposes waits in the inbox.
   tasks: () => [taskKeys.all, inboxKeys.all],
   files: () => [fileKeys.all],

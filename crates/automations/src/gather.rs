@@ -142,13 +142,14 @@ const COLUMNS: &str =
 
 impl Candidate {
     /// Its times, when it can be told in a brief: it asks the assistant something and tells the answer each time. One that
-    /// speaks only when something is new, or signs in somewhere, keeps a request of its own.
+    /// speaks only when something is new, signs in somewhere or answers a shared space keeps a request of its own.
     fn times(&self) -> Option<Schedule> {
         if self.trigger != Trigger::Schedule
             || self.action != Action::AgentRun
             || self.purpose != "automation"
             || self.signs_in
             || care::only_new(&self.action_config)
+            || care::for_space(&self.action_config)
         {
             return None;
         }

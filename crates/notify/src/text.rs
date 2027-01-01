@@ -13,6 +13,10 @@ pub struct Texts {
     pub open_link: &'static str,
     /// Somebody shares a page with the person: `{name}`
     pub page_shared: &'static str,
+    /// Somebody was answered in a conversation of a shared space: `{name}`, `{asked}`
+    pub space_answered: &'static str,
+    /// Who runs a shared space paused the automation of somebody else there: `{name}`
+    pub space_paused: &'static str,
     pub email_footer: &'static str,
     /// `{n}`
     pub digest_subject: &'static str,

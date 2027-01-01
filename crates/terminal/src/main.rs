@@ -25,6 +25,7 @@ mod proposals;
 mod run;
 mod settings;
 mod show;
+mod spaces;
 mod tables;
 mod talk;
 mod things;
@@ -275,6 +276,14 @@ enum Cmd {
     Goals {
         #[command(subcommand)]
         action: Option<GoalCmd>,
+    },
+    /// The conversations of your shared spaces, which all their members read
+    Spaces {
+        #[command(subcommand)]
+        action: Option<SpaceCmd>,
+        /// Only those of this space
+        #[arg(long = "in", value_name = "SPACE")]
+        space: Option<String>,
     },
     /// Skills, automations, connections and instructions that go together
     Packs {
@@ -1194,6 +1203,56 @@ enum GoalCmd {
 }
 
 #[derive(Subcommand)]
+enum SpaceCmd {
+    /// What was said in one, by everybody
+    Show { conversation: String },
+    /// Ask in a space: all its members read the message and the answer, which has nothing of yours
+    Ask {
+        space: String,
+        #[arg(required = true)]
+        words: Vec<String>,
+        /// Go on with this conversation, instead of beginning another
+        #[arg(long = "in", value_name = "CONVERSATION")]
+        within: Option<String>,
+        /// Send a file of this computer with it: it goes into the space (can be repeated)
+        #[arg(long)]
+        file: Vec<PathBuf>,
+        /// Do not wait for the answer
+        #[arg(long)]
+        detach: bool,
+    },
+    /// Give one another name, for everybody
+    Rename { conversation: String, name: Vec<String> },
+    /// Be told when somebody else is answered in one
+    Tell {
+        conversation: String,
+        /// Not any longer
+        #[arg(long)]
+        stop: bool,
+    },
+    /// Delete one, for everybody
+    Delete {
+        conversation: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// The automations that answer everybody in a space
+    Automations {
+        space: String,
+        /// Pause this one: who runs the space can, whoever made it, who is told
+        #[arg(long, value_name = "AUTOMATION")]
+        stop: Option<String>,
+        /// Not tell me any more of what this one answers: the others are still told
+        #[arg(long, value_name = "AUTOMATION", conflicts_with = "stop")]
+        mute: Option<String>,
+        /// Tell me of it again
+        #[arg(long, value_name = "AUTOMATION", conflicts_with_all = ["stop", "mute"])]
+        tell: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
 enum PackCmd {
     /// What one holds: a pack of the list, or a file of this computer
     Show { pack: String },
@@ -1960,6 +2019,48 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(GoalCmd::Turns { goal, turns }) => goals::turns_of(c, &goal, turns, out).await?,
             Some(GoalCmd::Stop { goal, yes }) => goals::stop(c, &goal, yes, out).await?,
             Some(GoalCmd::Remove { goal }) => goals::remove(c, &goal, out).await?,
+        },
+        Cmd::Spaces { action, space } => match action {
+            None => spaces::list(c, space.as_deref(), out).await?,
+            Some(SpaceCmd::Show { conversation }) => spaces::show(c, &conversation, out).await?,
+            Some(SpaceCmd::Ask {
+                space,
+                words,
+                within,
+                file,
+                detach,
+            }) => {
+                let sent = spaces::Sent {
+                    words: words.join(" "),
+                    files: file,
+                    within,
+                    detach,
+                };
+                return spaces::say(c, &space, sent, out).await;
+            }
+            Some(SpaceCmd::Rename { conversation, name }) => {
+                spaces::rename(c, &conversation, &name.join(" "), out).await?;
+            }
+            Some(SpaceCmd::Tell { conversation, stop }) => {
+                spaces::tell(c, &conversation, !stop, out).await?;
+            }
+            Some(SpaceCmd::Delete { conversation, yes }) => {
+                spaces::delete(c, &conversation, yes, out).await?
+            }
+            Some(SpaceCmd::Automations {
+                space,
+                stop,
+                mute,
+                tell,
+            }) => {
+                let done = match (&stop, &mute, &tell) {
+                    (Some(one), _, _) => Some((one.as_str(), spaces::Done::Stop)),
+                    (_, Some(one), _) => Some((one.as_str(), spaces::Done::Tell(false))),
+                    (_, _, Some(one)) => Some((one.as_str(), spaces::Done::Tell(true))),
+                    _ => None,
+                };
+                spaces::automations(c, &space, done, out).await?;
+            }
         },
         Cmd::Packs { action } => match action {
             None => packs::list(c, out).await?,

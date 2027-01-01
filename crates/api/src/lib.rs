@@ -1395,6 +1395,23 @@ pub fn router(state: AppState) -> Router {
             get(routes::guidance::get_topic).put(routes::guidance::set_topic),
         )
         .route(
+            "/threads/{id}",
+            get(routes::threads::get)
+                .patch(routes::threads::rename)
+                .delete(routes::threads::remove),
+        )
+        .route("/threads/{id}/mark", axum::routing::put(routes::threads::mark))
+        .route("/workspaces/{id}/threads", get(routes::threads::list))
+        .route("/workspaces/{id}/automations", get(routes::threads::automations))
+        .route(
+            "/workspaces/{id}/automations/{automation_id}/pause",
+            post(routes::threads::pause_automation),
+        )
+        .route(
+            "/workspaces/{id}/automations/{automation_id}/told",
+            axum::routing::put(routes::threads::tell_of_automation),
+        )
+        .route(
             "/workspaces/{id}/guidance",
             get(routes::guidance::get_space).put(routes::guidance::set_space),
         )

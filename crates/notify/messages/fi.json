@@ -1,6 +1,8 @@
 {
   "open_link": "Avaa Bragnan: {url}",
   "page_shared": "{name} jakoi tämän sivun kanssasi.",
+  "space_answered": "{name} kysyi: {asked}",
+  "space_paused": "{name} keskeytti sen: se vastaa jaetussa tilassa, jota hän ylläpitää. Voit jatkaa sitä Automaatioissa.",
   "email_footer": "Saat tämän sähköpostin, koska sähköposti-ilmoitukset ovat päällä. Muuta asetuksia kohdassa Oma Bragnan, Ilmoitukset.",
   "digest_subject": "Bragnan: {n} ilmoitusta",
   "digest_intro": "Tässä mitä on tapahtunut edellisen koosteen jälkeen:",

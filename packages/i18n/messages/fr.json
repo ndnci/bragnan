@@ -169,6 +169,10 @@
       "requests": {
         "label": "Demandes",
         "description": "Tout ce que vous avez demandé, par sujet, et où le retrouver"
+      },
+      "spaces": {
+        "label": "Espaces partagés",
+        "description": "Ce que vous faites avec d’autres"
       }
     },
     "turn": "Faites-la glisser ou utilisez les flèches pour la tourner"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Saisissez l’adresse de la page de connexion (https://).",
       "goal_under_way": "Cette conversation a déjà un objectif en cours.",
       "goal_private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
+      "goal_in_a_space": "Un objectif appartient à une seule personne : il n’est pas défini dans une conversation d’un espace.",
       "goals_full": "{$goalsOpen} objectifs sont déjà en cours. Attendez la fin de l’un d’eux, ou abandonnez-en un.",
       "cannot_move": "Ce service d’e-mail n’a pas de moyen sûr de déplacer un e-mail. Rien n’a été déplacé.",
       "nothing": "Rien ici ne peut être montré aux visiteurs.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Cette formule a besoin d’elle-même, directement ou par d’autres données.",
       "value_unknown": "Cette formule nomme des données qui n’existent pas.",
       "value_computed": "Ceci est calculé : il ne peut pas être saisi.",
-      "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule."
+      "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule.",
+      "not_in_space": "Ce fichier est dans votre espace personnel. Placez-le d’abord dans l’espace partagé : tout le monde pourra le lire.",
+      "in_a_space": "Cette conversation est lue par tout le monde dans un espace partagé. Poursuivez-la dans cet espace."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -4979,6 +4986,9 @@
       },
       "page": {
         "shared": "Une page partagée avec vous"
+      },
+      "space": {
+        "answered": "Réponse dans un espace partagé"
       }
     },
     "allRead": "Vous avez tout lu.",
@@ -5731,6 +5741,16 @@
       "propose": "{count, plural, one {{names} arrive vers l’heure de votre résumé.} other {{names} arrivent vers l’heure de votre résumé.}} Dans le résumé, vous recevez un seul message au lieu de plusieurs, et vous payez une seule demande à votre modèle au lieu d’une par automatisation.",
       "accept": "Mettre dans le résumé",
       "keepApart": "Garder à part"
+    },
+    "forWhom": {
+      "label": "Qui lit la réponse ?",
+      "me": "Moi seulement",
+      "meHint": "Elle travaille avec tout ce que Bragnan sait de vous, et ne répond qu’à vous.",
+      "space": "Tout le monde dans {name}",
+      "spaceHint": "Elle travaille seulement avec ce que l’espace partage, et répond dans une conversation de cet espace.",
+      "spaceAbout": "Elle n’utilise rien de vous : ni souvenir, ni agenda, ni e-mail. Ses membres lisent chaque réponse et en sont informés selon leurs réglages de notification. Le coût est à votre charge.",
+      "onlyNew": "Nous prévenir seulement quand il y a du nouveau",
+      "onlyNewHelp": "Bragnan compare avec ce qu’il a dit la dernière fois. Quand rien n’a changé, personne n’est prévenu et rien n’est ajouté à la conversation."
     }
   },
   "files": {
@@ -12734,6 +12754,7 @@
       "vault_unshare": "A arrêté de partager un élément du coffre",
       "vault_update": "A modifié un élément du coffre",
       "vault_update_fields": "A modifié les champs d’un élément du coffre",
+      "workspace_conversation_deleted": "Conversation d’un espace supprimée",
       "workspace_create": "A créé un espace",
       "workspace_guidance": "A modifié les instructions d’un espace",
       "workspace_member_left": "A quitté un espace",
@@ -15611,6 +15632,12 @@
         "by_provider": "Un fournisseur partagé",
         "provider": "Fournisseur",
         "model": "Modèle"
+      },
+      "feature_space_threads": {
+        "name": "Conversations dans les espaces partagés",
+        "about": "Les membres d’un espace partagé écrivent à Bragnan dans la même conversation et tous lisent ce qu’il répond. Il travaille alors avec les fichiers, les tâches et les tableaux de l’espace, jamais avec les souvenirs, les e-mails ou l’agenda de quiconque. Chaque demande compte dans les limites de celui qui la formule.",
+        "value_on": "Activé : une demande peut être écrite pour tout un espace",
+        "value_off": "Désactivé : chaque demande n’est lue que par celui qui la formule et les conversations déjà présentes ne sont pas affichées"
       }
     },
     "amounts": {
@@ -17321,6 +17348,16 @@
       "title": "Fermer le terminal ?",
       "what": "Une commande qui s’y exécute encore est arrêtée, et ce qui est à l’écran n’est pas conservé.",
       "do": "Fermer"
+    },
+    "spaceThread": {
+      "title": "Supprimer « {name} » pour tout le monde ?",
+      "what": "Ce que tout le monde y a écrit et ce que Bragnan a répondu sont supprimés définitivement. Les fichiers, tâches et tableaux qui ont été créés restent dans l’espace.",
+      "do": "Supprimer"
+    },
+    "spaceAutomation": {
+      "title": "Mettre « {name} » en pause ?",
+      "what": "Elle ne répond plus dans cet espace. {who} en est informé et est la seule personne à pouvoir la réactiver.",
+      "do": "Mettre en pause"
     }
   },
   "brief": {
@@ -17767,13 +17804,21 @@
       "send": "Placez les fichiers de cet appareil sur le serveur, dans le dossier où se trouve le terminal, et écrivez leur chemin sur la ligne de commande. Aucun autre fichier n’est remplacé. Vous pouvez aussi déposer des fichiers sur le terminal ou y coller une image."
     },
     "filesPaste": "Collez ici ce que vous avez coupé ou copié. Ce que vous avez coupé quitte le dossier où il se trouvait ; ce que vous avez copié y reste aussi.",
-    "openUsed": "Affiche chaque élément que le programme a lu, modifié ou envoyé tout seul dans Bragnan pendant cette exécution."
+    "openUsed": "Affiche chaque élément que le programme a lu, modifié ou envoyé tout seul dans Bragnan pendant cette exécution.",
+    "spaces": {
+      "told": "Lorsque cette option est activée, vous recevez une notification chaque fois que quelqu’un d’autre reçoit une réponse dans cette conversation, selon vos réglages de notification.",
+      "pause": "Elle cesse de répondre ici. {name} en est informé et est la seule personne à pouvoir la réactiver.",
+      "toldAutomatic": "Pour vous seul. Lorsque cette option est activée, vous recevez une notification chaque fois que cette automatisation a quelque chose à dire, selon vos réglages de notification. Désactivée, les autres sont toujours informés et vous pouvez lire ses réponses ici.",
+      "makeAutomatic": "Vous choisissez quand elle démarre et ce qu’elle fait. Tout le monde dans cet espace lit ses réponses ; elle n’utilise que ce que l’espace partage.",
+      "answers": "Ouvre la conversation où cette automatisation écrit. Vous pouvez y poursuivre l’échange."
+    }
   },
   "asGoal": {
     "title": "Objectif",
     "hint": "Bragnan continue tout seul jusqu’à ce qu’il soit atteint, en {$goalTurns} tours au plus. Chaque tour coûte comme une demande.",
     "remove": "Répondre une seule fois",
     "private": "Une conversation privée n’a pas d’objectif : rien n’en est gardé.",
+    "space": "Un objectif appartient à une seule personne : il n’est pas défini dans une conversation d’un espace.",
     "role": "Votre rôle ne permet pas à Bragnan de travailler tout seul."
   },
   "selfCheck": {
@@ -18847,5 +18892,78 @@
     "label": "Options de cette demande",
     "byBragnan": "Recherche approfondie, activée par Bragnan",
     "reason": "Bragnan l’a activée pour cette raison : {reason}"
+  },
+  "spaces": {
+    "intro": "Dans un espace partagé, plusieurs personnes écrivent à Bragnan dans la même conversation, avec les fichiers, les tâches et les tableaux qu’elles partagent.",
+    "all": "Tous mes espaces",
+    "unread": "{count, plural, one {# conversation avec du nouveau} other {# conversations avec du nouveau}}",
+    "conversations": "{count, plural, =0 {Aucune conversation pour l’instant} one {# conversation} other {# conversations}}",
+    "views": {
+      "conversations": "Conversations",
+      "automations": "Automatisations",
+      "settings": "Réglages de l’espace"
+    },
+    "none": {
+      "title": "Vous n’êtes encore dans aucun espace partagé",
+      "about": "Créez-en un pour votre famille, votre équipe ou vos amis : vous partagerez des fichiers, des tâches et des tableaux, et vous écrirez à Bragnan ensemble.",
+      "make": "Créer un espace partagé"
+    },
+    "empty": {
+      "title": "Rien n’a encore été dit ici",
+      "about": "Écrivez ci-dessus : tout le monde dans cet espace lit votre message et la réponse, et peut poursuivre la conversation."
+    },
+    "onlyRead": "Vous pouvez lire les conversations de cet espace. Ses propriétaires peuvent vous autoriser à y écrire.",
+    "new": "du nouveau",
+    "you": "Vous",
+    "older": "Afficher ce qui a été dit avant",
+    "back": "Retour aux conversations",
+    "rename": "Renommer la conversation",
+    "delete": "Supprimer la conversation",
+    "name": "Nom",
+    "nameAbout": "Tout le monde dans l’espace le voit.",
+    "told": {
+      "on": "Vous êtes prévenu",
+      "off": "Me prévenir"
+    },
+    "state": {
+      "works": "Bragnan y travaille",
+      "waits": "Bragnan attend {name}",
+      "failed": "Cette demande a échoué.",
+      "cancelled": "Cette demande a été arrêtée."
+    },
+    "audience": {
+      "who": "Qui le lit ?",
+      "me": "Moi seulement",
+      "meAbout": "Bragnan vous connaît : vos souvenirs, votre agenda, vos e-mails. Personne d’autre ne le lit.",
+      "space": "Tout le monde dans {name}",
+      "spaceAbout": "Tous les membres lisent votre message et la réponse. Bragnan n’utilise que ce que l’espace partage, rien de ce qui est à vous."
+    },
+    "automations": {
+      "list": "Automatisations de cet espace",
+      "none": "Aucune automatisation ne répond encore à cet espace",
+      "about": "Ce que Bragnan fait ici tout seul, à une heure donnée ou quand quelque chose se produit. Tout le monde dans l’espace lit ses réponses et en est prévenu. Vous pouvez désactiver cela pour vous-même, automatisation par automatisation.",
+      "make": "Nouvelle automatisation pour cet espace",
+      "of": "créée par {name}",
+      "yours": "créée par vous",
+      "onEvent": "Quand quelque chose se produit",
+      "answers": "Ses réponses",
+      "change": "Modifier",
+      "pause": "Mettre en pause",
+      "pausedInfo": "Elle ne répond pas tant que {name} ne la réactive pas.",
+      "badge": "Réponse d’une automatisation",
+      "by": "{automation}, créée par {name}",
+      "told": "Me prévient",
+      "notTold": "Ne me prévient pas"
+    },
+    "settings": {
+      "pages": "Pages de cet espace",
+      "pagesAbout": "Les pages affichées à tout le monde dans l’espace.",
+      "noPage": "Aucune page n’est affichée dans cet espace. Ouvrez l’une des vôtres, puis cliquez sur Partager.",
+      "allPages": "Toutes les pages",
+      "groups": "Groupes de vos apps de chat",
+      "groupsAbout": "Les groupes que vous avez connectés, où les membres de cet espace reçoivent des réponses sur ce que l’espace partage.",
+      "noGroup": "Aucun de vos groupes ne concerne cet espace.",
+      "setGroups": "Choisir dans les apps de chat"
+    }
   }
 }

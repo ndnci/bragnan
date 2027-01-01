@@ -169,6 +169,10 @@
       "requests": {
         "label": "Anmodninger",
         "description": "Alt, hvad du har spurgt om, efter emne, og hvor du finder det igen"
+      },
+      "spaces": {
+        "label": "Delte rum",
+        "description": "Det, du laver sammen med andre"
       }
     },
     "turn": "Træk den eller brug piletasterne til at dreje den"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Indtast adressen på loginsiden (https://).",
       "goal_under_way": "Denne samtale har allerede et mål i gang.",
       "goal_private": "En privat samtale har intet mål: Intet af den gemmes.",
+      "goal_in_a_space": "Et mål tilhører én person: det angives ikke i en samtale i et rum.",
       "goals_full": "{$goalsOpen} mål er allerede i gang. Vent på, at et slutter, eller opgiv et.",
       "cannot_move": "Denne e-mailtjeneste har ingen sikker måde at flytte en e-mail på. Intet blev flyttet.",
       "nothing": "Intet her kan vises til besøgende.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Denne formel har brug for sig selv, direkte eller gennem andre data.",
       "value_unknown": "Denne formel nævner data, der ikke findes.",
       "value_computed": "Dette er beregnet: det kan ikke skrives ind.",
-      "value_needed": "Andre data beregnes ud fra dette. Ændr først dets formel."
+      "value_needed": "Andre data beregnes ud fra dette. Ændr først dets formel.",
+      "not_in_space": "Denne fil er i dit eget rum. Læg den i det delte rum først: alle vil læse den.",
+      "in_a_space": "Denne samtale læses af alle i et delt rum. Fortsæt den der."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -4979,6 +4986,9 @@
       },
       "page": {
         "shared": "En side delt med dig"
+      },
+      "space": {
+        "answered": "Svar i et delt rum"
       }
     },
     "allRead": "Du har læst alt.",
@@ -5731,6 +5741,16 @@
       "propose": "{count, plural, one {{names} kommer omkring tidspunktet for dit overblik.} other {{names} kommer omkring tidspunktet for dit overblik.}} Fortalt i det får du én besked i stedet for flere og betaler for én anmodning til din model i stedet for én hver.",
       "accept": "Sæt i overblikket",
       "keepApart": "Hold adskilt"
+    },
+    "forWhom": {
+      "label": "Hvem læser svaret?",
+      "me": "Kun mig",
+      "meHint": "Den virker med alt, hvad Bragnan ved om dig, og fortæller det kun til dig.",
+      "space": "Alle i {name}",
+      "spaceHint": "Den virker kun med det, rummet deler, og svarer i en samtale der.",
+      "spaceAbout": "Den bruger intet af dit: ingen hukommelse, ingen kalender, ingen e-mail. Dets medlemmer læser hvert svar og får besked om det, alt efter hvordan deres notifikationer er indstillet. Omkostningen er din.",
+      "onlyNew": "Fortæl os kun, når noget er nyt",
+      "onlyNewHelp": "Bragnan sammenligner med det, den sagde sidst. Når intet er ændret, får ingen besked, og intet tilføjes til samtalen."
     }
   },
   "files": {
@@ -12734,6 +12754,7 @@
       "vault_unshare": "Stoppede deling af et boks-element",
       "vault_update": "Ændrede et boks-element",
       "vault_update_fields": "Ændrede felterne i et boks-element",
+      "workspace_conversation_deleted": "Slettede en samtale i et rum",
       "workspace_create": "Oprettede et rum",
       "workspace_guidance": "Ændrede instruktionerne for et rum",
       "workspace_member_left": "Forlod et rum",
@@ -15611,6 +15632,12 @@
         "by_provider": "En delt udbyder",
         "provider": "Udbyder",
         "model": "Model"
+      },
+      "feature_space_threads": {
+        "name": "Samtaler i delte rum",
+        "about": "Medlemmerne af et delt rum skriver til Bragnan i den samme samtale, og alle læser, hvad den svarer. Den arbejder derefter med rummets filer, opgaver og tabeller, aldrig med nogens hukommelse, e-mails eller kalender. Hver anmodning tæller i grænserne for den, der spørger.",
+        "value_on": "Til: en anmodning kan skrives for et helt rum",
+        "value_off": "Fra: hver anmodning læses kun af den, der spørger, og de samtaler, der allerede er der, vises ikke"
       }
     },
     "amounts": {
@@ -17321,6 +17348,16 @@
       "title": "Luk terminalen?",
       "what": "En kommando, der stadig kører i den, stoppes, og det, der er på skærmen, gemmes ikke.",
       "do": "Luk"
+    },
+    "spaceThread": {
+      "title": "Slet “{name}” for alle?",
+      "what": "Det, alle skrev i den, og det, Bragnan svarede, slettes for altid. De filer, opgaver og tabeller, der blev lavet, bliver i rummet.",
+      "do": "Slet"
+    },
+    "spaceAutomation": {
+      "title": "Sæt “{name}” på pause?",
+      "what": "Den svarer ikke længere i dette rum. {who} får besked og er den eneste, der kan tænde den igen.",
+      "do": "Sæt på pause"
     }
   },
   "brief": {
@@ -17767,13 +17804,21 @@
       "send": "Lægger filer fra denne enhed på serveren i den mappe, terminalen er i, og skriver deres sti på kommandolinjen. Ingen andre filer erstattes. Du kan også trække filer hen på terminalen eller indsætte et billede i den."
     },
     "filesPaste": "Sæt her det, du klippede eller kopierede. Det, du klippede, forlader den mappe, det var i; det, du kopierede, bliver også der.",
-    "openUsed": "Viser hver ting, programmet læste, ændrede eller sendte af sig selv i Bragnan under denne kørsel."
+    "openUsed": "Viser hver ting, programmet læste, ændrede eller sendte af sig selv i Bragnan under denne kørsel.",
+    "spaces": {
+      "told": "Når den er til, får du en notifikation, hver gang en anden får svar i denne samtale, efter dine notifikationsindstillinger.",
+      "pause": "Den holder op med at svare her. {name} får besked og er den eneste, der kan tænde den igen.",
+      "toldAutomatic": "Kun for dig. Når den er til, får du en notifikation, hver gang denne automatisering har noget at sige, efter dine notifikationsindstillinger. Når den er fra, får de andre stadig besked, og du kan læse dens svar her.",
+      "makeAutomatic": "Du vælger, hvornår den starter, og hvad den gør. Alle i dette rum læser dens svar; den bruger kun det, rummet deler.",
+      "answers": "Åbner samtalen, hvor denne automatisering skriver. Du kan fortsætte den der."
+    }
   },
   "asGoal": {
     "title": "Mål",
     "hint": "Bragnan fortsætter af sig selv, til det er nået, højst {$goalTurns} ture. Hver tur koster som en anmodning.",
     "remove": "Svar kun én gang",
     "private": "En privat samtale har intet mål: Intet af den gemmes.",
+    "space": "Et mål tilhører én person: det angives ikke i en samtale i et rum.",
     "role": "Din rolle tillader ikke Bragnan at arbejde af sig selv."
   },
   "selfCheck": {
@@ -18847,5 +18892,78 @@
     "label": "Hvad denne anmodning arbejder med",
     "byBragnan": "Dybdegående research, slået til af Bragnan",
     "reason": "Bragnan slog det til af denne grund: {reason}"
+  },
+  "spaces": {
+    "intro": "I et fælles rum skriver flere personer til Bragnan i den samme samtale, med de filer, opgaver og tabeller, de deler.",
+    "all": "Alle mine rum",
+    "unread": "{count, plural, one {# samtale med noget nyt} other {# samtaler med noget nyt}}",
+    "conversations": "{count, plural, =0 {Ingen samtale endnu} one {# samtale} other {# samtaler}}",
+    "views": {
+      "conversations": "Samtaler",
+      "automations": "Automatiseringer",
+      "settings": "Indstillinger for rummet"
+    },
+    "none": {
+      "title": "Du er ikke i noget fælles rum endnu",
+      "about": "Opret et til din familie, dit team eller dine venner: I vil dele filer, opgaver og tabeller, og I vil skrive til Bragnan sammen.",
+      "make": "Opret et fælles rum"
+    },
+    "empty": {
+      "title": "Der er ikke blevet sagt noget her endnu",
+      "about": "Skriv ovenfor: alle i dette rum læser din besked og svaret og kan fortsætte med det."
+    },
+    "onlyRead": "Du kan læse samtalerne i dette rum. Dets ejere kan give dig lov til at skrive i dem.",
+    "new": "noget nyt",
+    "you": "Dig",
+    "older": "Vis hvad der blev sagt før",
+    "back": "Tilbage til samtalerne",
+    "rename": "Omdøb samtalen",
+    "delete": "Slet samtalen",
+    "name": "Navn",
+    "nameAbout": "Alle i rummet ser det.",
+    "told": {
+      "on": "Du bliver underrettet",
+      "off": "Underret mig"
+    },
+    "state": {
+      "works": "Bragnan arbejder på det",
+      "waits": "Bragnan venter på {name}",
+      "failed": "Denne anmodning mislykkedes.",
+      "cancelled": "Denne anmodning blev stoppet."
+    },
+    "audience": {
+      "who": "Hvem læser det?",
+      "me": "Kun mig",
+      "meAbout": "Bragnan kender dig: din hukommelse, din kalender, dine e-mails. Ingen andre læser den.",
+      "space": "Alle i {name}",
+      "spaceAbout": "Alle medlemmer læser din besked og svaret. Bragnan bruger kun det, rummet deler, intet af dit."
+    },
+    "automations": {
+      "list": "Automatiseringer i dette rum",
+      "none": "Ingen automatisering svarer i dette rum endnu",
+      "about": "Hvad Bragnan gør her af sig selv, på et tidspunkt eller når noget sker. Alle i rummet læser dens svar og bliver underrettet om dem. Du kan slå det fra for dig selv, automatisering for automatisering.",
+      "make": "Ny automatisering til dette rum",
+      "of": "lavet af {name}",
+      "yours": "lavet af dig",
+      "onEvent": "Når noget sker",
+      "answers": "Dens svar",
+      "change": "Ændr",
+      "pause": "Pause",
+      "pausedInfo": "Den svarer ikke, før {name} tænder for den igen.",
+      "badge": "Besvaret af en automatisering",
+      "by": "{automation}, lavet af {name}",
+      "told": "Underretter mig",
+      "notTold": "Underretter mig ikke"
+    },
+    "settings": {
+      "pages": "Sider i dette rum",
+      "pagesAbout": "De sider, der vises til alle i rummet.",
+      "noPage": "Ingen side vises til dette rum. Åbn en af dine sider, og vælg derefter Del.",
+      "allPages": "Alle siderne",
+      "groups": "Grupper fra dine chatapps",
+      "groupsAbout": "De grupper, du har tilknyttet, hvor medlemmerne af dette rum får svar om det, rummet deler.",
+      "noGroup": "Ingen af dine grupper handler om dette rum.",
+      "setGroups": "Vælg i Chatapps"
+    }
   }
 }

@@ -170,7 +170,8 @@ pub struct Definition {
     #[schema(value_type = Object)]
     pub event_filter: Option<Value>,
     pub action: Action,
-    /// `agent_run`: `{prompt, only_new?, past_limits?}` (`only_new`: nobody is told when nothing is new; `past_limits`: false
+    /// `agent_run`: `{prompt, only_new?, past_limits?, for_space?}` (`only_new`: nobody is told when nothing is new; `for_space`: it
+    /// works with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false
     /// ends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,
     /// due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
     /// `notify`: `{title, body?, priority?}`.
@@ -392,6 +393,9 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             }
             if !care::past_limits(cfg) {
                 kept["past_limits"] = json!(false);
+            }
+            if care::for_space(cfg) {
+                kept["for_space"] = json!(true);
             }
             kept
         }
@@ -776,6 +780,18 @@ async fn check_references(tx: &mut Tx, ws: Uuid, v: &Valid) -> Result<(), Error>
         .map_err(db_err)?;
         if !there {
             return Err(Error::field("event_filter.server_id", "invalid"));
+        }
+    }
+    if care::for_space(&v.action_config) {
+        let shared: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM workspaces WHERE id = $1 AND kind <> 'personal')",
+        )
+        .bind(ws)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        if !shared {
+            return Err(Error::field("workspace_id", "personal"));
         }
     }
     if v.action != Action::CreateTask {

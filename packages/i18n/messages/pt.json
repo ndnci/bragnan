@@ -169,6 +169,10 @@
       "requests": {
         "label": "Pedidos",
         "description": "Tudo o que perguntou, por tópico, e onde o encontrar novamente"
+      },
+      "spaces": {
+        "label": "Espaços partilhados",
+        "description": "O que se faz em conjunto com outras pessoas"
       }
     },
     "turn": "Arraste ou use as teclas de seta para girar"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Introduza o endereço da página de início de sessão (https://).",
       "goal_under_way": "Esta conversa já tem uma meta em curso.",
       "goal_private": "Uma conversa privada não tem meta: nada dela é guardado.",
+      "goal_in_a_space": "Uma meta pertence a uma pessoa: não é definida numa conversa de um espaço.",
       "goals_full": "{$goalsOpen} metas já estão em andamento. Aguarde o término de uma ou desista de uma.",
       "cannot_move": "Este serviço de e-mail não tem uma forma segura de mover um e-mail. Nada foi movido.",
       "nothing": "Nada aqui pode ser mostrado aos visitantes.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Esta fórmula precisa de si própria, direta ou indiretamente através de outros dados.",
       "value_unknown": "Esta fórmula refere dados que não existem.",
       "value_computed": "Isto é calculado: não pode ser escrito.",
-      "value_needed": "Outros dados são calculados a partir deste. Altere primeiro a fórmula deles."
+      "value_needed": "Outros dados são calculados a partir deste. Altere primeiro a fórmula deles.",
+      "not_in_space": "Este ficheiro está no seu próprio espaço. Coloque-o primeiro no espaço partilhado: todos poderão lê-lo.",
+      "in_a_space": "Esta conversa é lida por todos num espaço partilhado. Continue-a lá."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -4979,6 +4986,9 @@
       },
       "page": {
         "shared": "Uma página partilhada consigo"
+      },
+      "space": {
+        "answered": "Resposta num espaço partilhado"
       }
     },
     "allRead": "Leu tudo.",
@@ -5731,6 +5741,16 @@
       "propose": "{count, plural, one {{names} ocorre por volta da hora do seu resumo.} other {{names} ocorrem por volta da hora do seu resumo.}} Se forem informadas nele, recebe uma mensagem em vez de várias e paga por um pedido ao seu modelo em vez de um por cada uma.",
       "accept": "Incluir no resumo",
       "keepApart": "Manter separadas"
+    },
+    "forWhom": {
+      "label": "Quem lê a resposta?",
+      "me": "Só eu",
+      "meHint": "Funciona com tudo o que o Bragnan sabe a seu respeito e fala apenas consigo.",
+      "space": "Todos em {name}",
+      "spaceHint": "Funciona apenas com o que o espaço partilha e responde numa conversa lá.",
+      "spaceAbout": "Não usa nada do que é seu: nenhuma memória, nenhum calendário, nenhum e-mail. Os membros leem cada resposta e são avisados dela conforme as suas notificações estiverem definidas. O custo é o seu.",
+      "onlyNew": "Avise-nos apenas quando algo for novo",
+      "onlyNewHelp": "O Bragnan compara com o que disse da última vez. Quando nada mudou, ninguém é avisado e nada é adicionado à conversa."
     }
   },
   "files": {
@@ -12734,6 +12754,7 @@
       "vault_unshare": "Parou de partilhar um item do cofre",
       "vault_update": "Alterou um item do cofre",
       "vault_update_fields": "Alterou os campos de um item do cofre",
+      "workspace_conversation_deleted": "Eliminou uma conversa de um espaço",
       "workspace_create": "Criou um espaço",
       "workspace_guidance": "Alterou as instruções de um espaço",
       "workspace_member_left": "Saiu de um espaço",
@@ -15611,6 +15632,12 @@
         "by_provider": "Um fornecedor partilhado",
         "provider": "Fornecedor",
         "model": "Modelo"
+      },
+      "feature_space_threads": {
+        "name": "Conversas em espaços partilhados",
+        "about": "Os membros de um espaço partilhado escrevem ao Bragnan na mesma conversa, e todos leem o que ele responde. Depois, trabalha com os ficheiros, as tarefas e as tabelas do espaço, nunca com a memória, os e-mails ou o calendário de ninguém. Cada pedido conta nos limites de quem o faz.",
+        "value_on": "Ativado: um pedido pode ser escrito para um espaço inteiro",
+        "value_off": "Desativado: cada pedido é lido apenas por quem o faz, e as conversas já existentes não são mostradas"
       }
     },
     "amounts": {
@@ -17321,6 +17348,16 @@
       "title": "Fechar o terminal?",
       "what": "Um comando que ainda esteja em execução nele é interrompido, e o que está no ecrã não é mantido.",
       "do": "Fechar"
+    },
+    "spaceThread": {
+      "title": "Eliminar “{name}” para todos?",
+      "what": "O que todos escreveram nela e o que o Bragnan respondeu são eliminados definitivamente. Os ficheiros, tarefas e tabelas que foram criados permanecem no espaço.",
+      "do": "Eliminar"
+    },
+    "spaceAutomation": {
+      "title": "Pausar “{name}”?",
+      "what": "Já não responde neste espaço. {who} é avisado e é o único que o pode ativar novamente.",
+      "do": "Pausar"
     }
   },
   "brief": {
@@ -17767,13 +17804,21 @@
       "send": "Coloca os ficheiros deste dispositivo no servidor, na pasta em que o terminal está, e escreve o caminho deles na linha de comando. Nenhum outro ficheiro é substituído. Também pode largar ficheiros no terminal ou colar uma imagem nele."
     },
     "filesPaste": "Coloque aqui o que cortou ou copiou. O que cortou sai da pasta em que estava; o que copiou permanece lá também.",
-    "openUsed": "Mostra cada coisa que o programa leu, alterou ou enviou por conta própria no Bragnan durante esta execução."
+    "openUsed": "Mostra cada coisa que o programa leu, alterou ou enviou por conta própria no Bragnan durante esta execução.",
+    "spaces": {
+      "told": "Quando ativado, você recebe uma notificação cada vez que outra pessoa recebe resposta nesta conversa, conforme suas notificações estiverem configuradas.",
+      "pause": "Ele para de responder aqui. {name} é avisado e é o único que pode ativá-lo novamente.",
+      "toldAutomatic": "Somente para você. Quando ativado, você recebe uma notificação cada vez que esta automação tem algo a dizer, conforme suas notificações estiverem configuradas. Desativado, os outros ainda são avisados, e você pode ler as respostas aqui.",
+      "makeAutomatic": "Você escolhe quando ela começa e o que faz. Todos neste espaço leem suas respostas; ela usa apenas o que o espaço compartilha.",
+      "answers": "Abre a conversa onde esta automação escreve. Podes continuar lá."
+    }
   },
   "asGoal": {
     "title": "Meta",
     "hint": "O Bragnan continua sozinho até a alcançar, em {$goalTurns} turnos no máximo. Cada turno custa o mesmo que um pedido.",
     "remove": "Responder só uma vez",
     "private": "Uma conversa privada não tem meta: nada dela é guardado.",
+    "space": "Uma meta pertence a uma pessoa: não é definida numa conversa de um espaço.",
     "role": "O seu papel não permite que o Bragnan trabalhe sozinho."
   },
   "selfCheck": {
@@ -18847,5 +18892,78 @@
     "label": "O que este pedido utiliza",
     "byBragnan": "Pesquisa profunda, ativada pelo Bragnan",
     "reason": "O Bragnan a ativou por este motivo: {reason}"
+  },
+  "spaces": {
+    "intro": "Num espaço partilhado, várias pessoas escrevem para Bragnan na mesma conversa, com os ficheiros, tarefas e tabelas que partilham.",
+    "all": "Todos os meus espaços",
+    "unread": "{count, plural, one {# conversa com algo novo} other {# conversas com algo novo}}",
+    "conversations": "{count, plural, =0 {Nenhuma conversa ainda} one {# conversa} other {# conversas}}",
+    "views": {
+      "conversations": "Conversas",
+      "automations": "Automações",
+      "settings": "Definições do espaço"
+    },
+    "none": {
+      "title": "Ainda não está em nenhum espaço partilhado",
+      "about": "Crie um para a sua família, a sua equipa ou os seus amigos: partilharão ficheiros, tarefas e tabelas, e escreverão para Bragnan em conjunto.",
+      "make": "Criar um espaço partilhado"
+    },
+    "empty": {
+      "title": "Nada foi dito aqui ainda",
+      "about": "Escreva acima: todos neste espaço leem a sua mensagem e a resposta, e podem continuar com ela."
+    },
+    "onlyRead": "Pode ler as conversas deste espaço. Os proprietários podem permitir-lhe escrever nelas.",
+    "new": "algo novo",
+    "you": "Eu",
+    "older": "Mostrar o que foi dito antes",
+    "back": "Voltar às conversas",
+    "rename": "Renomear a conversa",
+    "delete": "Eliminar a conversa",
+    "name": "Nome",
+    "nameAbout": "Todos no espaço o veem.",
+    "told": {
+      "on": "É avisado",
+      "off": "Avisar-me"
+    },
+    "state": {
+      "works": "Bragnan está a trabalhar nisso",
+      "waits": "Bragnan está a aguardar {name}",
+      "failed": "Este pedido falhou.",
+      "cancelled": "Este pedido foi interrompido."
+    },
+    "audience": {
+      "who": "Quem o lê?",
+      "me": "Só eu",
+      "meAbout": "Bragnan conhece-o: a sua memória, a sua agenda, os seus e-mails. Mais ninguém o lê.",
+      "space": "Todos em {name}",
+      "spaceAbout": "Todos os membros leem a sua mensagem e a resposta. Bragnan usa apenas o que o espaço partilha, nada que seja seu."
+    },
+    "automations": {
+      "list": "Automações deste espaço",
+      "none": "Ainda nenhuma automação responde a este espaço",
+      "about": "O que Bragnan faz aqui por conta própria, a uma determinada hora ou quando algo acontece. Todos no espaço leem as suas respostas e são avisados sobre elas. Pode desativar isso para si próprio, automação por automação.",
+      "make": "Nova automação para este espaço",
+      "of": "feita por {name}",
+      "yours": "feita por si",
+      "onEvent": "Quando algo acontece",
+      "answers": "As suas respostas",
+      "change": "Alterar",
+      "pause": "Pausar",
+      "pausedInfo": "Ela não responde até que {name} a ative novamente.",
+      "badge": "Respondida por uma automação",
+      "by": "{automation}, feita por {name}",
+      "told": "Avisa-me",
+      "notTold": "Não me avisa"
+    },
+    "settings": {
+      "pages": "Páginas deste espaço",
+      "pagesAbout": "As páginas mostradas a todos no espaço.",
+      "noPage": "Nenhuma página é mostrada a este espaço. Abra uma das suas e depois clique em Partilhar.",
+      "allPages": "Todas as páginas",
+      "groups": "Grupos das suas aplicações de chat",
+      "groupsAbout": "Os grupos que ligou, nos quais os membros deste espaço recebem respostas sobre o que o espaço partilha.",
+      "noGroup": "Nenhum dos seus grupos diz respeito a este espaço.",
+      "setGroups": "Escolher em Aplicações de chat"
+    }
   }
 }

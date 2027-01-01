@@ -2,18 +2,19 @@
  * One answer on the whole screen, what was asked above it as a message, and the way to the other questions
  * of its topic, under the thumb.
  */
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { I18nManager, Pressable, ScrollView, StyleSheet, View, type HostInstance } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { applyEvent, emptyRun, follow, isTerminal, type RunView } from "@bragnan/client";
+import { isTerminal } from "@bragnan/client";
 import { stagesOf } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
 import { topicWays, WAYS } from "@bragnan/client/topic";
 import { handedBy } from "@bragnan/client/urgent";
 import { unwrap } from "@bragnan/sdk";
+import { useAnswer } from "@/answer";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "@/ui/answer/context";
 import { CopyAnswer } from "@/ui/answer/CopyAnswer";
@@ -152,40 +153,6 @@ export default function AnswerScreen() {
       </View>
     </SafeAreaView>
   );
-}
-
-/** A request read from its beginning, as it is now, and followed while it is at work. */
-function useAnswer(id: string): RunView | null {
-  const { session, streaming } = useApp();
-  const [read, setRead] = useState<{ id: string; view: RunView } | null>(null);
-  useEffect(() => {
-    if (!session) return;
-    const ctl = new AbortController();
-    let view = emptyRun;
-    let soon: ReturnType<typeof setTimeout> | undefined;
-    const show = () => {
-      soon = undefined;
-      setRead({ id, view });
-    };
-    void follow(
-      `${session.instance.url}/api/v1/runs/${id}/events/stream`,
-      async () => ({ authorization: `Bearer ${await session.accessToken()}` }),
-      (e) => {
-        view = applyEvent(view, e.event, e.data);
-        // What it already did comes all at once: shown as it is now, not lived again.
-        if (isTerminal(view.phase)) {
-          clearTimeout(soon);
-          show();
-        } else soon ??= setTimeout(show, 200);
-      },
-      { f: streaming, signal: ctl.signal, stop: () => isTerminal(view.phase) },
-    ).catch(() => undefined);
-    return () => {
-      ctl.abort();
-      clearTimeout(soon);
-    };
-  }, [id, session, streaming]);
-  return read?.id === id ? read.view : null;
 }
 
 const styles = StyleSheet.create({

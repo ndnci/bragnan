@@ -11592,6 +11592,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/threads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What was said in a conversation of a space. */
+        get: operations["getSpaceThread"];
+        put?: never;
+        post?: never;
+        /** Deletes a conversation of a space, with what everybody wrote in it. */
+        delete: operations["deleteSpaceThread"];
+        options?: never;
+        head?: never;
+        /** Gives a conversation of a space another name, for everybody. */
+        patch: operations["renameSpaceThread"];
+        trace?: never;
+    };
+    "/api/v1/threads/{id}/mark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** What the person read of a conversation of a space, and whether they are told of what is written in it. */
+        put: operations["markSpaceThread"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tool-grants/{id}": {
         parameters: {
             query?: never;
@@ -12530,6 +12566,57 @@ export interface paths {
         patch: operations["updateWorkspace"];
         trace?: never;
     };
+    "/api/v1/workspaces/{id}/automations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The automations that answer everybody in a space: whose they are, when they come and where they answer. */
+        get: operations["listSpaceAutomations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/automations/{automation_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** An owner or an administrator of the space pauses one of its automations, whoever made it. Its owner is told, and lets it go on. */
+        post: operations["pauseSpaceAutomation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/automations/{automation_id}/told": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Whether the person is told of what an automation of the space answers. It changes nothing for the other members. */
+        put: operations["tellOfSpaceAutomation"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/guidance": {
         parameters: {
             query?: never;
@@ -12697,6 +12784,23 @@ export interface paths {
          *     at most 10 MB as the raw body, cropped to a square, scaled down and encoded again.
          */
         put: operations["setWorkspacePicture"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The conversations of a shared space. */
+        get: operations["listSpaceThreads"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -14711,7 +14815,8 @@ export interface components {
         AutomationDefinition: {
             action: components["schemas"]["AutomationAction"];
             /**
-             * @description `agent_run`: `{prompt, only_new?, past_limits?}` (`only_new`: nobody is told when nothing is new; `past_limits`: false
+             * @description `agent_run`: `{prompt, only_new?, past_limits?, for_space?}` (`only_new`: nobody is told when nothing is new; `for_space`: it
+             *     works with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false
              *     ends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,
              *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
              *     `notify`: `{title, body?, priority?}`.
@@ -16584,7 +16689,7 @@ export interface components {
             /**
              * @description The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
              *     reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
-             *     `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
+             *     `goal_in_a_space`, `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
              */
             goal?: boolean;
             /**
@@ -16611,6 +16716,8 @@ export interface components {
              *     working. Needs the `deep_research` capability.
              */
             research?: boolean;
+            /** @description It begins a conversation of the space `workspace_id`, which all its members read, as with `thread_id`. */
+            shared?: boolean;
             /**
              * @description This client can show a guide over its screens (the `guide.shown` event). Without it the
              *     agent explains the way in words.
@@ -16619,6 +16726,12 @@ export interface components {
             /** @description What the user asked, as typed in the composer. */
             text: string;
             thinking?: components["schemas"]["ThinkingRequest"] | null;
+            /**
+             * Format: uuid
+             * @description It is written in this conversation of a shared space (ADR-0271): all the members of the space read it and its answer. It has what
+             *     the space shares, and nothing of the person. Only files of the space go with it (field `attachments`, `not_in_space`).
+             */
+            thread_id?: string | null;
             /**
              * Format: int32
              * @description How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
@@ -19625,6 +19738,12 @@ export interface components {
             /** @description Omit to mark everything read. */
             ids?: string[] | null;
         };
+        MarkSpaceThread: {
+            /** @description The person read it up to now. */
+            seen?: boolean;
+            /** @description They want to be told when somebody else is answered in it, or no longer. */
+            told?: boolean | null;
+        };
         MarkedRead: {
             /** Format: int64 */
             updated: number;
@@ -20366,6 +20485,9 @@ export interface components {
              * @description What they spent and hold in the current period, when their role has a limit for it.
              */
             spent_micros?: number | null;
+        };
+        NameSpaceThread: {
+            title: string;
         };
         /** @description Where to read from. */
         NewAgentImportRemote: {
@@ -21782,6 +21904,8 @@ export interface components {
             picture?: components["schemas"]["PagePicture"] | null;
             /** @description The caller shows it to somebody, or on the web. */
             shared: boolean;
+            /** @description The shared spaces it is shown to, of those the caller is in. */
+            spaces: string[];
             tiles: components["schemas"]["PageTile"][];
             /** Format: date-time */
             updated_at: string;
@@ -23589,6 +23713,11 @@ export interface components {
             /** @description The model that could not be asked to. */
             thinking_unheard?: string | null;
             /**
+             * Format: uuid
+             * @description The conversation of a shared space it was written in, which all its members read (ADR-0271).
+             */
+            thread_id?: string | null;
+            /**
              * Format: int32
              * @description How long it may work, in minutes, as the person set it.
              */
@@ -24824,6 +24953,100 @@ export interface components {
             kind: string;
             origin?: string | null;
             title: string;
+        };
+        /** @description An automation that answers everybody in a space, as its members see it. */
+        SpaceAutomation: {
+            event_kind?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            last_run_at?: string | null;
+            mine: boolean;
+            name: string;
+            /** Format: date-time */
+            next_run_at?: string | null;
+            /** Format: date-time */
+            run_at?: string | null;
+            schedule?: string | null;
+            /** @description `cron` or `rrule`. */
+            schedule_kind?: string | null;
+            status: components["schemas"]["AutomationStatus"];
+            /**
+             * Format: uuid
+             * @description The conversation where it answers, once it did.
+             */
+            thread_id?: string | null;
+            timezone: string;
+            /** @description The person is told of what it answers, unless they said no; it changes nothing for the others. */
+            told: boolean;
+            trigger: components["schemas"]["AutomationTrigger"];
+            /** @description The name of whose it is: who alone changes it. */
+            who: string;
+        };
+        SpaceAutomationToldRequest: {
+            told: boolean;
+        };
+        SpaceThread: {
+            /** @description An automation of the space answers in it. */
+            automatic: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** @description The person may delete it, for everybody. */
+            deletes: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description The start of the last thing asked. */
+            last?: string | null;
+            /** @description Who wrote in it, the first one first. */
+            people: string[];
+            title: string;
+            /** @description The person is told when somebody else is answered in it: as they chose, else only of what an automation answers. */
+            told: boolean;
+            /** @description Something was written by somebody else since the person last read it. */
+            unread: boolean;
+            /**
+             * Format: date-time
+             * @description When somebody last wrote in it, or was answered.
+             */
+            updated_at: string;
+            /** Format: uuid */
+            workspace_id: string;
+            /** @description The person may write in it and name it. */
+            writes: boolean;
+        };
+        SpaceThreadPage: {
+            /** @description There is more before. */
+            more: boolean;
+            /** @description The oldest first. */
+            said: components["schemas"]["SpaceThreadSaid"][];
+            thread: components["schemas"]["SpaceThread"];
+        };
+        /** @description One request of a thread, as every member of the space reads it. */
+        SpaceThreadSaid: {
+            /** @description The answer, once the request ended. That of somebody else has no live view and no button. */
+            answer?: string | null;
+            /** Format: date-time */
+            answered_at?: string | null;
+            asked: string;
+            /** Format: date-time */
+            asked_at: string;
+            /** @description The name of their automation that asked it; `asked` is then what it asks each time. */
+            automation?: string | null;
+            /** @description The names of the files sent with it. */
+            files: string[];
+            /** @description It is the person's own. */
+            mine: boolean;
+            /**
+             * Format: uuid
+             * @description The request. Only who asked it opens it (`GET /runs/{id}`), stops it or answers what it asks.
+             */
+            run_id: string;
+            /** @description The state of the request, as in `GET /runs/{id}`. */
+            status: string;
+            /** Format: uuid */
+            user_id: string;
+            /** @description The name of who asked. */
+            who: string;
         };
         SpeakRequest: {
             /** @description Its language (ISO 639-1), to choose a voice when none is set. */
@@ -57022,6 +57245,171 @@ export interface operations {
             };
         };
     };
+    getSpaceThread: {
+        parameters: {
+            query?: {
+                /** @description Only what was asked before this moment. */
+                before?: string | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceThreadPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteSpaceThread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameSpaceThread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NameSpaceThread"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceThread"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    markSpaceThread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkSpaceThread"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceThread"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     revokeToolGrant: {
         parameters: {
             query?: never;
@@ -59548,6 +59936,111 @@ export interface operations {
             };
         };
     };
+    listSpaceAutomations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceAutomation"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pauseSpaceAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                automation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tellOfSpaceAutomation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                automation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceAutomationToldRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getSpaceGuidance: {
         parameters: {
             query?: never;
@@ -60115,6 +60608,35 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listSpaceThreads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceThread"][];
+                };
+            };
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

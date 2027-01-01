@@ -169,6 +169,10 @@
       "requests": {
         "label": "Pyynnöt",
         "description": "Kaikki mitä olet kysynyt, aiheittain, ja mistä ne löytyvät uudelleen"
+      },
+      "spaces": {
+        "label": "Jaetut tilat",
+        "description": "Mitä teet yhdessä muiden kanssa"
       }
     },
     "turn": "Vedä tai paina nuolinäppäimiä kääntääksesi"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Anna kirjautumissivun osoite (https://).",
       "goal_under_way": "Tällä keskustelulla on jo tavoite käynnissä.",
       "goal_private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+      "goal_in_a_space": "Tavoite kuuluu yhdelle henkilölle: sitä ei anneta tilan keskustelussa.",
       "goals_full": "{$goalsOpen} tavoitetta on jo käynnissä. Odota, että yksi päättyy, tai luovu yhdestä.",
       "cannot_move": "Tässä sähköpostipalvelussa ei ole turvallista tapaa siirtää sähköpostia. Mitään ei siirretty.",
       "nothing": "Täällä ei ole mitään, mitä voitaisiin näyttää vierailijoille.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Tämä kaava tarvitsee itseään, suoraan tai muiden tietojen kautta.",
       "value_unknown": "Tämä kaava nimeää tietoja, joita ei ole olemassa.",
       "value_computed": "Tämä on laskettu: sitä ei voi kirjoittaa.",
-      "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa."
+      "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa.",
+      "not_in_space": "Tämä tiedosto on omassa tilassasi. Laita se ensin jaettuun tilaan: kaikki lukevat sen.",
+      "in_a_space": "Kaikki jaetussa tilassa olevat lukevat tämän keskustelun. Jatka sitä siellä."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -4979,6 +4986,9 @@
       },
       "page": {
         "shared": "Kanssasi jaettu sivu"
+      },
+      "space": {
+        "answered": "Vastaus jaetussa tilassa"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -5731,6 +5741,16 @@
       "propose": "{count, plural, one {{names} tulee raporttisi aikoihin.} other {{names} tulevat raporttisi aikoihin.}} Siinä kerrottuna saat yhden viestin useiden sijaan ja maksat yhdestä mallillesi tehtävästä pyynnöstä yhden sijaan jokaisesta.",
       "accept": "Lisää raporttiin",
       "keepApart": "Pidä erillään"
+    },
+    "forWhom": {
+      "label": "Kuka lukee vastauksen?",
+      "me": "Vain minä",
+      "meHint": "Se toimii kaikella, mitä Bragnan tietää sinusta, ja kertoo vain sinulle.",
+      "space": "Kaikki tilassa {name}",
+      "spaceHint": "Se toimii vain sillä, mitä tila jakaa, ja vastaa siellä olevassa keskustelussa.",
+      "spaceAbout": "Se ei käytä mitään sinun tietojasi: ei muistia, ei kalenteria, ei sähköpostia. Sen jäsenet lukevat jokaisen vastauksen, ja heille ilmoitetaan siitä heidän ilmoitusasetustensa mukaisesti. Kustannus on sinun.",
+      "onlyNew": "Kerro meille vain, kun jotain on uutta",
+      "onlyNewHelp": "Bragnan vertaa siihen, mitä se sanoi viimeksi. Kun mikään ei ole muuttunut, kenellekään ei ilmoiteta eikä keskusteluun lisätä mitään."
     }
   },
   "files": {
@@ -12734,6 +12754,7 @@
       "vault_unshare": "Lopetti holvin kohteen jakamisen",
       "vault_update": "Muutti holvin kohdetta",
       "vault_update_fields": "Muutti holvin kohteen kenttiä",
+      "workspace_conversation_deleted": "Poisti tilan keskustelun",
       "workspace_create": "Loi tilan",
       "workspace_guidance": "Muutti tilan ohjeita",
       "workspace_member_left": "Poistui tilasta",
@@ -15611,6 +15632,12 @@
         "by_provider": "Jaettu palveluntarjoaja",
         "provider": "Palveluntarjoaja",
         "model": "Malli"
+      },
+      "feature_space_threads": {
+        "name": "Keskustelut jaetuissa tiloissa",
+        "about": "Jaetun tilan jäsenet kirjoittavat Bragnanille samassa keskustelussa, ja kaikki lukevat sen vastaukset. Se toimii silloin tilan tiedostoilla, tehtävillä ja taulukoilla, ei koskaan kenenkään muistilla, sähköposteilla tai kalenterilla. Jokainen pyyntö lasketaan sen pyytäjän rajoihin.",
+        "value_on": "Päällä: pyyntö voidaan kirjoittaa koko tilalle",
+        "value_off": "Pois: jokaisen pyynnön lukee vain sen esittäjä, eikä jo olemassa olevia keskusteluja näytetä"
       }
     },
     "amounts": {
@@ -17321,6 +17348,16 @@
       "title": "Suljetaanko pääte?",
       "what": "Siinä vielä käynnissä oleva komento pysäytetään, eikä näytöllä olevaa säilytetä.",
       "do": "Sulje"
+    },
+    "spaceThread": {
+      "title": "Poistetaanko ”{name}” kaikilta?",
+      "what": "Kaikki siihen kirjoitettu ja Bragnanin vastaukset poistetaan pysyvästi. Tilaan tehdyt tiedostot, tehtävät ja taulukot jäävät tilaan.",
+      "do": "Poista"
+    },
+    "spaceAutomation": {
+      "title": "Keskeytetäänkö ”{name}”?",
+      "what": "Se ei enää vastaa tässä tilassa. {who} saa tiedon, ja vain hän voi kytkeä sen uudelleen päälle.",
+      "do": "Keskeytä"
     }
   },
   "brief": {
@@ -17767,13 +17804,21 @@
       "send": "Asettaa tämän laitteen tiedostot palvelimelle siihen kansioon, jossa pääte on, ja kirjoittaa niiden polun komentoriville. Muita tiedostoja ei korvata. Voit myös pudottaa tiedostoja päätteeseen tai liittää kuvan siihen."
     },
     "filesPaste": "Sijoita tähän se, minkä leikkasit tai kopioit. Leikattu poistuu kansiosta, jossa se oli; kopioitu jää sinne myös.",
-    "openUsed": "Näyttää jokaisen asian, jonka ohjelma luki, muutti tai lähetti itse Bragnanissa tämän ajon aikana."
+    "openUsed": "Näyttää jokaisen asian, jonka ohjelma luki, muutti tai lähetti itse Bragnanissa tämän ajon aikana.",
+    "spaces": {
+      "told": "Kun se on päällä, saat ilmoituksen aina, kun jollekin muulle vastataan tässä keskustelussa, ilmoitusasetustesi mukaisesti.",
+      "pause": "Se lakkaa vastaamasta täällä. {name} saa tiedon, ja vain hän voi kytkeä sen uudelleen päälle.",
+      "toldAutomatic": "Vain sinulle. Kun se on päällä, saat ilmoituksen aina, kun tällä automaatiolla on jotain sanottavaa, ilmoitusasetustesi mukaisesti. Kun se on poistettu käytöstä, muille ilmoitetaan edelleen, ja voit lukea sen vastaukset täällä.",
+      "makeAutomatic": "Valitset, milloin se alkaa ja mitä se tekee. Kaikki tässä tilassa lukevat sen vastaukset; se käyttää vain sitä, mitä tila jakaa.",
+      "answers": "Avaa keskustelun, johon tämä automaatio kirjoittaa. Voit jatkaa sitä siellä."
+    }
   },
   "asGoal": {
     "title": "Tavoite",
     "hint": "Bragnan jatkaa itsenäisesti, kunnes se on saavutettu, enintään {$goalTurns} kierrosta. Jokainen kierros maksaa saman kuin pyyntö.",
     "remove": "Vastaa vain kerran",
     "private": "Yksityisellä keskustelulla ei ole tavoitetta: siitä ei säilytetä mitään.",
+    "space": "Tavoite kuuluu yhdelle henkilölle: sitä ei anneta tilan keskustelussa.",
     "role": "Roolisi ei salli Bragnanin työskennellä itsenäisesti."
   },
   "selfCheck": {
@@ -18847,5 +18892,78 @@
     "label": "Mitä tämä pyyntö käyttää",
     "byBragnan": "Syvä tutkimus, jonka Bragnan kytki päälle",
     "reason": "Bragnan kytki sen päälle tästä syystä: {reason}"
+  },
+  "spaces": {
+    "intro": "Jaetussa tilassa useat ihmiset kirjoittavat Bragnanille samassa keskustelussa, jakamiensa tiedostojen, tehtävien ja taulukoiden kanssa.",
+    "all": "Kaikki tilani",
+    "unread": "{count, plural, one {# keskustelu, jossa on jotain uutta} other {# keskustelua, joissa on jotain uutta}}",
+    "conversations": "{count, plural, =0 {Ei vielä keskusteluja} one {# keskustelu} other {# keskustelua}}",
+    "views": {
+      "conversations": "Keskustelut",
+      "automations": "Automaatiot",
+      "settings": "Tilan asetukset"
+    },
+    "none": {
+      "title": "Et ole vielä missään jaetussa tilassa",
+      "about": "Luo sellainen perheellesi, tiimillesi tai ystävillesi: jaat tiedostoja, tehtäviä ja taulukoita ja kirjoitat Bragnanille yhdessä.",
+      "make": "Luo jaettu tila"
+    },
+    "empty": {
+      "title": "Täällä ei ole vielä sanottu mitään",
+      "about": "Kirjoita yllä: kaikki tässä tilassa lukevat viestisi ja vastauksen ja voivat jatkaa siitä."
+    },
+    "onlyRead": "Voit lukea tämän tilan keskusteluja. Sen omistajat voivat antaa sinun kirjoittaa niihin.",
+    "new": "jotain uutta",
+    "you": "Sinä",
+    "older": "Näytä aiemmin sanottu",
+    "back": "Takaisin keskusteluihin",
+    "rename": "Nimeä keskustelu uudelleen",
+    "delete": "Poista keskustelu",
+    "name": "Nimi",
+    "nameAbout": "Kaikki tilassa näkevät sen.",
+    "told": {
+      "on": "Sinulle kerrotaan",
+      "off": "Kerro minulle"
+    },
+    "state": {
+      "works": "Bragnan työstää sitä",
+      "waits": "Bragnan odottaa käyttäjää {name}",
+      "failed": "Tämä pyyntö epäonnistui.",
+      "cancelled": "Tämä pyyntö pysäytettiin."
+    },
+    "audience": {
+      "who": "Kuka lukee sen?",
+      "me": "Vain minä",
+      "meAbout": "Bragnan tuntee sinut: muistisi, kalenterisi, sähköpostisi. Kukaan muu ei lue sitä.",
+      "space": "Kaikki tilassa {name}",
+      "spaceAbout": "Kaikki jäsenet lukevat viestisi ja vastauksen. Bragnan käyttää vain sitä, mitä tila jakaa, ei mitään sinun omastasi."
+    },
+    "automations": {
+      "list": "Tämän tilan automaatiot",
+      "none": "Mikään automaatio ei vielä vastaa tässä tilassa",
+      "about": "Mitä Bragnan tekee täällä itsestään, tiettynä aikana tai kun jotain tapahtuu. Kaikki tilassa lukevat sen vastaukset ja saavat niistä tiedon. Voit poistaa sen käytöstä itseltäsi automaatio kerrallaan.",
+      "make": "Uusi automaatio tälle tilalle",
+      "of": "tekijä: {name}",
+      "yours": "sinun tekemäsi",
+      "onEvent": "Kun jotain tapahtuu",
+      "answers": "Sen vastaukset",
+      "change": "Muuta",
+      "pause": "Keskeytä",
+      "pausedInfo": "Se ei vastaa ennen kuin {name} kytkee sen uudelleen päälle.",
+      "badge": "Automaation vastaama",
+      "by": "{automation}, tekijä: {name}",
+      "told": "Kertoo minulle",
+      "notTold": "Ei kerro minulle"
+    },
+    "settings": {
+      "pages": "Tämän tilan sivut",
+      "pagesAbout": "Sivut, jotka näytetään kaikille tilassa.",
+      "noPage": "Tälle tilalle ei näytetä sivua. Avaa yksi omista sivuistasi ja valitse sitten Jaa.",
+      "allPages": "Kaikki sivut",
+      "groups": "Chat-sovellustesi ryhmät",
+      "groupsAbout": "Yhdistämäsi ryhmät, joissa tämän tilan jäsenille vastataan siitä, mitä tila jakaa.",
+      "noGroup": "Yksikään ryhmistäsi ei liity tähän tilaan.",
+      "setGroups": "Valitse Chat-sovelluksissa"
+    }
   }
 }

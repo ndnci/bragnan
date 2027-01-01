@@ -102,6 +102,7 @@ pub mod tasks;
 pub mod teaching;
 pub mod team;
 pub mod terminal;
+pub mod threads;
 pub mod together;
 pub mod training;
 pub mod two_factor;

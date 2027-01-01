@@ -18,6 +18,7 @@ import { Notice } from "@/components/Notice";
 import {
   useBudgets,
   useGithubRepositories,
+  useMe,
   usePreviewAutomation,
   useSaveAutomation,
   useTaskLists,
@@ -36,6 +37,7 @@ import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
 import { PriorityIcon } from "../tasks/meta";
 import { TimeZoneSelect } from "../../TimeZoneSelect";
+import { ForWhom } from "./ForWhom";
 import { PastLimits } from "./PastLimits";
 import { ServiceEvent, useServiceEvent } from "./ServiceEvent";
 import { followedFilter, ROW_ADDED, TableTrigger, VALUE_SET, type Followed } from "./TableTrigger";
@@ -81,15 +83,19 @@ const num = (v: unknown, d: number) => (typeof v === "number" ? v : d);
 export function AutomationEditor({
   automation,
   from,
+  space: made = null,
   onDone,
   onClose,
   onDuplicate,
 }: {
   automation: Automation | null;
   from?: Automation | null;
+  /** A new one answers everybody in this shared space, unless the person says otherwise. */
+  space?: string | null;
   onDone: (id: string) => void;
   onClose: () => void;
-  onDuplicate: (automation: Automation) => void;
+  /** Without it, nothing is offered: a new one has nothing to copy. */
+  onDuplicate?: (automation: Automation) => void;
 }) {
   const t = useTranslations("automations");
   const tc = useTranslations();
@@ -140,8 +146,11 @@ export function AutomationEditor({
   });
   const inTable = eventKind.startsWith("table.");
   const tables = useOffered("tables");
-  const [action, setAction] = useState<Action>(a?.action ?? "create_task");
+  const [action, setAction] = useState<Action>(a?.action ?? (made ? "agent_run" : "create_task"));
   const [prompt, setPrompt] = useState(str(cfg.prompt));
+  const wasFor = cfg.for_space === true ? (a?.workspace_id ?? null) : made;
+  const [space, setSpace] = useState(wasFor);
+  const personal = useMe().data?.workspaces.find((w) => w.kind === "personal")?.id;
   const [onlyNew, setOnlyNew] = useState(cfg.only_new === true);
   const [pastLimits, setPastLimits] = useState(cfg.past_limits !== false);
   const [title, setTitle] = useState(str(cfg.title));
@@ -166,7 +175,12 @@ export function AutomationEditor({
   const definition = (): AutomationDefinition => {
     const config: Record<string, unknown> =
       action === "agent_run"
-        ? { prompt, ...(onlyNew ? { only_new: true } : {}), ...(pastLimits ? {} : { past_limits: false }) }
+        ? {
+            prompt,
+            ...(onlyNew ? { only_new: true } : {}),
+            ...(pastLimits ? {} : { past_limits: false }),
+            ...(space ? { for_space: true } : {}),
+          }
         : action === "create_task"
           ? {
               title,
@@ -176,8 +190,11 @@ export function AutomationEditor({
               ...(listId ? { list_id: listId } : {}),
             }
           : { title, ...(body.trim() ? { body } : {}), priority: notifyPriority };
+    const shared = action === "agent_run" ? space : null;
     return {
       name,
+      // Of oneself again, it leaves the space it answered; otherwise it stays where it is.
+      ...(shared ? { workspace_id: shared } : wasFor ? { workspace_id: personal } : {}),
       goal: goal.trim() || null,
       trigger,
       schedule_kind: trigger === "schedule" ? (mode === "simple" ? "rrule" : kind) : null,
@@ -264,7 +281,7 @@ export function AutomationEditor({
       title={automation ? t("editTitle", { name: automation.name }) : t("newTitle")}
       actions={
         <>
-          {automation && (
+          {automation && onDuplicate && (
             <Explained info={tips("automationDuplicate")}>
               <Button
                 size="compact-sm"
@@ -511,11 +528,16 @@ export function AutomationEditor({
                 error={errs["action_config.prompt"]}
                 onChange={(e) => setPrompt(e.currentTarget.value)}
               />
+              <ForWhom
+                space={space}
+                onChange={setSpace}
+                error={errs["action_config.for_space"] ?? errs.workspace_id}
+              />
               <Switch
                 size="xs"
                 color="accent"
-                label={t("fields.onlyNew")}
-                description={t("fields.onlyNewHelp")}
+                label={t(space ? "forWhom.onlyNew" : "fields.onlyNew")}
+                description={t(space ? "forWhom.onlyNewHelp" : "fields.onlyNewHelp")}
                 checked={onlyNew}
                 onChange={(e) => setOnlyNew(e.currentTarget.checked)}
               />

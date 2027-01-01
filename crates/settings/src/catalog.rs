@@ -994,6 +994,10 @@ pub const UNITS: &[Unit] = &[
         &[switch("BRAGNAN_FEATURE_PUBLIC_PAGES", "off")],
     ),
     feature(
+        "feature_space_threads",
+        &[switch("BRAGNAN_FEATURE_SPACE_THREADS", "on")],
+    ),
+    feature(
         "feature_group_spaces",
         &[switch("BRAGNAN_FEATURE_GROUP_SPACES", "off")],
     ),
