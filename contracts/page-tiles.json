@@ -1,5 +1,5 @@
 {
-  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `tiles`: each kind, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `timeline`: the rows of a table that a timeline shows, those to come and the last ones that are behind (`ahead`, `behind`), and the days of the calendar of whoever looks (`days`). `rates`: the currencies whose rates the European Central Bank publishes, the euro first (`crates/api/src/rates.rs`). `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
+  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `groups`: the sections of the window that adds a widget, in their order. `tiles`: each kind, its `group`, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `timeline`: the rows of a table that a timeline shows, those to come and the last ones that are behind (`ahead`, `behind`), and the days of the calendar of whoever looks (`days`). `rates`: the currencies whose rates the European Central Bank publishes, the euro first (`crates/api/src/rates.rs`). `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
   "columns": 12,
   "most": {
     "pages": 100,
@@ -49,9 +49,11 @@
       "behind": 14
     }
   },
+  "groups": ["mine", "write", "data", "files", "time", "web", "server"],
   "tiles": [
     {
       "id": "answer",
+      "group": "write",
       "w": 6,
       "h": 6,
       "least": [3, 2],
@@ -60,6 +62,7 @@
     },
     {
       "id": "note",
+      "group": "write",
       "w": 4,
       "h": 4,
       "least": [2, 2],
@@ -68,6 +71,7 @@
     },
     {
       "id": "table",
+      "group": "data",
       "w": 6,
       "h": 6,
       "least": [4, 3],
@@ -76,6 +80,7 @@
     },
     {
       "id": "chart",
+      "group": "data",
       "w": 6,
       "h": 7,
       "least": [3, 4],
@@ -84,6 +89,7 @@
     },
     {
       "id": "values",
+      "group": "data",
       "w": 4,
       "h": 5,
       "least": [2, 2],
@@ -91,6 +97,7 @@
     },
     {
       "id": "map",
+      "group": "time",
       "w": 6,
       "h": 8,
       "least": [3, 4],
@@ -99,6 +106,7 @@
     },
     {
       "id": "timeline",
+      "group": "time",
       "w": 5,
       "h": 7,
       "least": [3, 3],
@@ -107,6 +115,7 @@
     },
     {
       "id": "checklist",
+      "group": "write",
       "w": 4,
       "h": 6,
       "least": [2, 3],
@@ -115,6 +124,7 @@
     },
     {
       "id": "poll",
+      "group": "write",
       "w": 4,
       "h": 6,
       "least": [3, 3],
@@ -122,6 +132,7 @@
     },
     {
       "id": "buttons",
+      "group": "write",
       "w": 4,
       "h": 3,
       "least": [2, 2],
@@ -129,6 +140,7 @@
     },
     {
       "id": "album",
+      "group": "files",
       "w": 6,
       "h": 6,
       "least": [3, 3],
@@ -136,6 +148,7 @@
     },
     {
       "id": "app",
+      "group": "web",
       "w": 6,
       "h": 7,
       "least": [4, 3],
@@ -143,6 +156,7 @@
     },
     {
       "id": "agenda",
+      "group": "mine",
       "w": 4,
       "h": 6,
       "least": [3, 3],
@@ -150,6 +164,7 @@
     },
     {
       "id": "tasks",
+      "group": "mine",
       "w": 4,
       "h": 6,
       "least": [3, 3],
@@ -157,6 +172,7 @@
     },
     {
       "id": "inbox",
+      "group": "mine",
       "w": 4,
       "h": 5,
       "least": [3, 3],
@@ -164,6 +180,7 @@
     },
     {
       "id": "automations",
+      "group": "mine",
       "w": 4,
       "h": 5,
       "least": [3, 3],
@@ -171,6 +188,7 @@
     },
     {
       "id": "clock",
+      "group": "time",
       "w": 3,
       "h": 3,
       "least": [2, 2],
@@ -179,6 +197,7 @@
     },
     {
       "id": "ask",
+      "group": "write",
       "w": 6,
       "h": 9,
       "least": [4, 6],
@@ -186,6 +205,7 @@
     },
     {
       "id": "requests",
+      "group": "mine",
       "w": 4,
       "h": 5,
       "least": [3, 3],
@@ -193,6 +213,7 @@
     },
     {
       "id": "files",
+      "group": "files",
       "w": 4,
       "h": 5,
       "least": [3, 3],
@@ -200,6 +221,7 @@
     },
     {
       "id": "folder",
+      "group": "files",
       "w": 8,
       "h": 8,
       "least": [3, 5],
@@ -207,6 +229,7 @@
     },
     {
       "id": "file",
+      "group": "files",
       "w": 3,
       "h": 3,
       "least": [2, 2],
@@ -214,6 +237,7 @@
     },
     {
       "id": "mail",
+      "group": "mine",
       "w": 4,
       "h": 6,
       "least": [3, 3],
@@ -221,6 +245,7 @@
     },
     {
       "id": "reminders",
+      "group": "mine",
       "w": 4,
       "h": 4,
       "least": [3, 2],
@@ -228,6 +253,7 @@
     },
     {
       "id": "birthdays",
+      "group": "mine",
       "w": 3,
       "h": 4,
       "least": [3, 2],
@@ -235,6 +261,7 @@
     },
     {
       "id": "goals",
+      "group": "mine",
       "w": 4,
       "h": 4,
       "least": [3, 2],
@@ -242,6 +269,7 @@
     },
     {
       "id": "month",
+      "group": "time",
       "w": 4,
       "h": 6,
       "least": [3, 5],
@@ -249,6 +277,7 @@
     },
     {
       "id": "weather",
+      "group": "time",
       "w": 4,
       "h": 4,
       "least": [3, 3],
@@ -257,6 +286,7 @@
     },
     {
       "id": "currencies",
+      "group": "time",
       "w": 4,
       "h": 5,
       "least": [3, 4],
@@ -265,6 +295,7 @@
     },
     {
       "id": "links",
+      "group": "web",
       "w": 4,
       "h": 4,
       "least": [2, 2],
@@ -273,6 +304,7 @@
     },
     {
       "id": "countdown",
+      "group": "time",
       "w": 3,
       "h": 3,
       "least": [2, 2],
@@ -281,6 +313,7 @@
     },
     {
       "id": "timer",
+      "group": "time",
       "w": 3,
       "h": 3,
       "least": [2, 3],
@@ -289,6 +322,7 @@
     },
     {
       "id": "image",
+      "group": "files",
       "w": 4,
       "h": 5,
       "least": [2, 2],
@@ -297,13 +331,23 @@
     },
     {
       "id": "media",
+      "group": "files",
       "w": 6,
       "h": 7,
       "least": [3, 3],
       "once": false
     },
     {
+      "id": "scene",
+      "group": "files",
+      "w": 5,
+      "h": 7,
+      "least": [3, 4],
+      "once": false
+    },
+    {
       "id": "site",
+      "group": "web",
       "w": 6,
       "h": 8,
       "least": [3, 3],
@@ -311,6 +355,7 @@
     },
     {
       "id": "html",
+      "group": "web",
       "w": 4,
       "h": 6,
       "least": [2, 2],
@@ -318,6 +363,7 @@
     },
     {
       "id": "spending",
+      "group": "mine",
       "w": 4,
       "h": 4,
       "least": [3, 3],
@@ -325,6 +371,7 @@
     },
     {
       "id": "health",
+      "group": "mine",
       "w": 4,
       "h": 4,
       "least": [3, 3],
@@ -332,6 +379,7 @@
     },
     {
       "id": "bank",
+      "group": "mine",
       "w": 4,
       "h": 4,
       "least": [3, 3],
@@ -339,6 +387,7 @@
     },
     {
       "id": "server",
+      "group": "server",
       "w": 4,
       "h": 5,
       "least": [3, 4],
@@ -346,6 +395,7 @@
     },
     {
       "id": "terminal",
+      "group": "server",
       "w": 8,
       "h": 8,
       "least": [5, 5],

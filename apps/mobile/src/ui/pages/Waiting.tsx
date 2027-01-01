@@ -44,6 +44,7 @@ export const BARE = [
   "image",
   "file",
   "media",
+  "scene",
   "html",
   "month",
   "poll",

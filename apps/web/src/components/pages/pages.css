@@ -371,6 +371,35 @@
   line-height: 1.05;
 }
 
+/* The symbol before the time, as tall as its figures. */
+.page-clock-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  font-size: clamp(20px, min(19cqw, 44cqh), 76px);
+}
+.page-clock-symbol time {
+  font-size: 1em;
+}
+.page-clock-symbol svg {
+  width: 0.82em;
+  height: 0.82em;
+  flex: none;
+}
+
+/* A 3D object takes the room its widget has. */
+.page-scene,
+.page-scene .scene {
+  height: 100%;
+}
+.page-scene .scene-stage {
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  aspect-ratio: auto;
+}
+
 /* The month, the weather, the shortcuts and a picture on a page. */
 .page-month {
   width: 100%;
@@ -618,4 +647,28 @@
 }
 .tile-waiting[data-shape="block"] {
   min-height: 96px;
+}
+
+/* An example of a page somebody wrote, in the window that adds a widget. */
+.page-breathing {
+  display: grid;
+  width: 130px;
+  height: 130px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 9%, transparent);
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-breathing {
+    animation: page-breathing 7s ease-in-out infinite;
+  }
+}
+@keyframes page-breathing {
+  50% {
+    transform: scale(1.22);
+  }
 }

@@ -51,6 +51,7 @@ export const TILE_KINDS = [
   "timer",
   "image",
   "media",
+  "scene",
   "site",
   "html",
   "spending",
@@ -69,6 +70,8 @@ interface TileRule {
   least: readonly number[];
   /** One per page is enough. */
   once: boolean;
+  /** The section of the window that adds a widget. */
+  group: string;
   /** Visitors of a page on the web see it. */
   public?: boolean;
 }
@@ -96,6 +99,24 @@ export function forVisitors<T extends { kind: string; config?: unknown }>(
     RULES.get(t.kind)?.public === true && !(t.kind === "timeline" && theirs(configOf(t.config)));
   return { seen: tiles.filter(seen), kept: tiles.filter((t) => !seen(t)) };
 }
+
+/** The sections of the window that adds a widget, in their order. */
+export const TILE_GROUPS = ["mine", "write", "data", "files", "time", "web", "server"] as const;
+export type TileGroup = (typeof TILE_GROUPS)[number];
+
+/** Those kinds under their sections, in the order of each; a section without any is not there. */
+export function grouped(kinds: readonly TileKind[]): { group: TileGroup; kinds: TileKind[] }[] {
+  return TILE_GROUPS.map((group) => ({
+    group,
+    kinds: kinds.filter((k) => RULES.get(k)?.group === group),
+  })).filter((g) => g.kinds.length > 0);
+}
+
+/** How large one is when it is added: columns and rows. */
+export const sizeOf = (kind: TileKind): readonly [number, number] => {
+  const { w = 1, h = 1 } = RULES.get(kind) ?? {};
+  return [w, h];
+};
 
 export function leastOf(kind: string): readonly [number, number] {
   const [w = 1, h = 1] = RULES.get(kind)?.least ?? [];
@@ -137,6 +158,15 @@ export const startTiles = (start: Start): (Place & { kind: string })[] =>
     return { id: `${i}`, kind, x, y, w, h };
   });
 
+/** Those that can have a symbol before their figure. */
+export const SYMBOLLED: readonly string[] = ["clock", "countdown", "timer"];
+/** The symbol a widget of time has by itself. */
+export const USUAL_SYMBOL = "usual";
+
+/** What a 3D object is made from: a model, or a scene Bragnan made. */
+export const isSceneFile = (mime: string, name: string): boolean =>
+  mime.startsWith("model/") || name.toLowerCase().endsWith(".scene.json");
+
 /** What a tile holds, as the server gives it. */
 export interface TileConfig extends ChartLooks {
   text?: string;
@@ -156,6 +186,8 @@ export interface TileConfig extends ChartLooks {
   day?: string;
   /** Of a timer. */
   minutes?: number;
+  /** Of a clock, a countdown and a timer: the symbol before the figure, `usual` for that of the widget. None without it. */
+  symbol?: string;
   file_id?: string;
   /** Of a video or a sound that is not one of the files: its page on the site that plays it. The address of a site. */
   url?: string;

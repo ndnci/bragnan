@@ -522,13 +522,18 @@ async fn photo(app: &Router, w: &Who, name: &str, shade: u8) -> String {
     image::DynamicImage::ImageRgb8(image::RgbImage::from_pixel(60, 40, image::Rgb([shade, 90, 40])))
         .write_to(&mut png, image::ImageFormat::Png)
         .unwrap();
+    brought(app, w, name, png.into_inner()).await
+}
+
+/// A file somebody brings: its id.
+async fn brought(app: &Router, w: &Who, name: &str, bytes: Vec<u8>) -> String {
     let req = Request::post(format!("/api/v1/files/upload?name={name}"))
         .header(
             header::COOKIE,
             format!("bragnan_session={}; bragnan_csrf={}", w.session, w.csrf),
         )
         .header("x-csrf-token", &w.csrf)
-        .body(Body::from(png.into_inner()))
+        .body(Body::from(bytes))
         .unwrap();
     let (s, _, file) = call(app, req).await;
     assert!(s.is_success(), "{file}");
@@ -1296,6 +1301,8 @@ async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays
     let (s, v) = send(&app, &ada, "POST", &format!("/api/v1/tables/{id}/rows"), rows).await;
     assert!(s.is_success(), "{v}");
     let picture = photo(&app, &ada, "roof.png", 120).await;
+    let object = brought(&app, &ada, "shed.glb", b"glTF\x02\x00\x00\x00".to_vec()).await;
+    let drawn = brought(&app, &ada, "walk.scene.json", br#"{ "bodies": [] }"#.to_vec()).await;
     let (_, page) = send(&app, &ada, "POST", PAGES, json!({ "name": "House" })).await;
     let page = format!("{PAGES}/{}", page["id"].as_str().unwrap());
     let put = async |kind: &str, config: Value| {
@@ -1351,6 +1358,9 @@ async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays
         ),
         // A picture has nothing to play.
         ("media", json!({ "file_id": picture }), "file_id", "invalid"),
+        // Nor anything to turn around.
+        ("scene", json!({}), "file_id", "required"),
+        ("scene", json!({ "file_id": picture }), "file_id", "invalid"),
         ("timeline", json!({ "calendar": false }), "steps", "required"),
     ] {
         let (s, v) = put(kind, config).await;
@@ -1375,6 +1385,8 @@ async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays
         ),
         ("html", json!({ "html": "<b>Mine</b>", "outside": false })),
         ("timeline", json!({ "calendar": true })),
+        ("scene", json!({ "file_id": object })),
+        ("scene", json!({ "file_id": drawn })),
     ] {
         let (s, v) = put(kind, config).await;
         assert!(s.is_success(), "{kind}: {v}");

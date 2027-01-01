@@ -14,6 +14,8 @@ import {
   firstWords,
   RATED,
   forVisitors,
+  grouped,
+  isSceneFile,
   leastOf,
   linesOf,
   listed,
@@ -22,9 +24,11 @@ import {
   pointsOf,
   pressed,
   siteAddress,
+  sizeOf,
   skyOf,
   STARTS,
   startTiles,
+  TILE_GROUPS,
   TILE_KINDS,
   windIn,
 } from "./pages";
@@ -216,4 +220,19 @@ describe("lists, votes, maps and buttons", () => {
     expect(buttonsReady([{ name: " ", act: "ask", text: "What?" }])).toBe(false);
     expect(buttonsReady([{ name: "Go", act: "ask", text: "What?" }])).toBe(true);
   });
+});
+
+test("every kind is in a section of the window, in their order", () => {
+  expect(TILE_GROUPS).toEqual(contract.groups);
+  const all = grouped(TILE_KINDS);
+  expect(all.map((g) => g.group)).toEqual([...TILE_GROUPS]);
+  expect(all.flatMap((g) => g.kinds).sort()).toEqual([...TILE_KINDS].sort());
+  expect(grouped(["clock"])).toEqual([{ group: "time", kinds: ["clock"] }]);
+  expect(sizeOf("scene")).toEqual([5, 7]);
+});
+
+test("a 3D object is a model or a scene that Bragnan made", () => {
+  expect(isSceneFile("model/gltf-binary", "shed.glb")).toBe(true);
+  expect(isSceneFile("application/json", "Walk.scene.json")).toBe(true);
+  expect(isSceneFile("application/json", "notes.json")).toBe(false);
 });

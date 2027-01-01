@@ -15,6 +15,7 @@ import type { Page, PageTile } from "@/pages";
 import { useApi, useApp } from "@/state";
 import { subjectName } from "@/subjects";
 import { InCard } from "../answer/parts";
+import { Scene } from "../answer/Scene";
 import { AnswerValues } from "../answer/context";
 import { Button, Note } from "../kit";
 import { Markdown } from "../Markdown";
@@ -34,6 +35,7 @@ import { AlbumTile, ButtonsTile, ChecklistTile, MapTile, PollTile } from "./more
 import { CurrenciesTile } from "./Currencies";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import { ServerTile, TerminalTile } from "./server";
+import { Symbolled } from "./Symbolled";
 import {
   BankTile,
   BirthdaysTile,
@@ -86,6 +88,7 @@ export function useWayTo(tile: PageTile): (() => void) | null {
       return () => router.push("/health");
     case "image":
     case "media":
+    case "scene":
       return config.file_id
         ? () => router.push({ pathname: "/file/[id]", params: { id: config.file_id! } })
         : null;
@@ -171,7 +174,7 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
     case "automations":
       return <AutomationsTile />;
     case "clock":
-      return <ClockTile zone={config.zone} tone={tone} />;
+      return <ClockTile zone={config.zone} symbol={config.symbol} tone={tone} />;
     case "ask":
       return (
         <Button kind="light" icon="ask" label={t("ask.label")} onPress={() => router.navigate("/chat")} />
@@ -201,15 +204,32 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
     case "links":
       return <LinksTile links={config.links ?? []} tone={tone} />;
     case "countdown":
-      return <DayOf config={config}>{(day) => <CountdownTile day={day} />}</DayOf>;
+      return (
+        <DayOf config={config}>
+          {(day) => <CountdownTile day={day} symbol={config.symbol} tone={tone} />}
+        </DayOf>
+      );
     case "timer":
-      return <TimerTile id={tile.id} minutes={config.minutes ?? USUAL_MINUTES} tone={tone} />;
+      return (
+        <TimerTile
+          id={tile.id}
+          minutes={config.minutes ?? USUAL_MINUTES}
+          symbol={config.symbol}
+          tone={tone}
+        />
+      );
     case "image":
       return config.file_id ? (
         <ImageTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
       ) : null;
     case "media":
       return <MediaTile config={config} title={tile.title ? fill.plain(tile.title) : null} tone={tone} />;
+    case "scene":
+      return config.file_id ? (
+        <InCard value>
+          <Scene key={config.file_id} file={config.file_id} />
+        </InCard>
+      ) : null;
     case "spending":
       return <SpendingTile tone={tone} />;
     case "health":
@@ -479,7 +499,7 @@ function AutomationsTile() {
   );
 }
 
-function ClockTile({ zone, tone }: { zone?: string; tone: string }) {
+function ClockTile({ zone, symbol, tone }: { zone?: string; symbol?: string; tone: string }) {
   const theme = useTheme();
   const format = useFormatter();
   const [now, setNow] = useState(() => new Date());
@@ -490,9 +510,11 @@ function ClockTile({ zone, tone }: { zone?: string; tone: string }) {
   const timeZone = zone ?? deviceZone() ?? undefined;
   return (
     <View style={styles.clock}>
-      <Text style={[styles.time, { color: theme.text }]}>
-        {format.dateTime(now, { timeStyle: "short", timeZone })}
-      </Text>
+      <Symbolled kind="clock" symbol={symbol} tone={tone}>
+        <Text style={[styles.time, { color: theme.text }]}>
+          {format.dateTime(now, { timeStyle: "short", timeZone })}
+        </Text>
+      </Symbolled>
       <Text style={[styles.about, { color: theme.muted }]}>
         {format.dateTime(now, { weekday: "long", day: "numeric", month: "long", timeZone })}
       </Text>

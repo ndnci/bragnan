@@ -55,6 +55,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   timer: "stopwatch",
   image: "picture",
   media: "play",
+  scene: "cube",
   site: "web",
   html: "code",
   spending: "budget",

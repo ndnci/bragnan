@@ -35,6 +35,9 @@ const MAX_ASKED: usize = 2000;
 const WAYS: [&str; 4] = ["walk", "bike", "car", "transit"];
 /// Those the caller can see.
 const FILE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)";
+/// An object in 3D, as `bragnan_files` knows them (`.glb`, `.stl`), or a scene that Bragnan made.
+const SCENE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL
+                                    AND (mime LIKE 'model/%' OR lower(name) LIKE '%.scene.json'))";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
@@ -326,9 +329,9 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             }
             kept.insert("minutes".into(), json!(minutes));
         }
-        "image" => {
+        "image" | "scene" => {
             let file = id("file_id")?.ok_or_else(|| Error::field("file_id", "required"))?;
-            there(tx, FILE, file, "file_id").await?;
+            there(tx, if kind == "scene" { SCENE } else { FILE }, file, "file_id").await?;
             kept.insert("file_id".into(), json!(file));
         }
         // A video or a sound: one of the files, or the page of a site that plays it.
@@ -456,6 +459,14 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
         }
         // The others show what the person has: there is nothing to say.
         _ => {}
+    }
+    // Before the figure, when somebody wants one: `usual`, or a symbol of the pages.
+    if matches!(kind, "clock" | "countdown" | "timer") && given.contains_key("symbol") {
+        let said = crate::icon(Some(text("symbol").unwrap_or_default()))
+            .map_err(|_| Error::field("symbol", "invalid"))?;
+        if let Some(Some(symbol)) = said {
+            kept.insert("symbol".into(), json!(symbol));
+        }
     }
     Ok(Value::Object(kept))
 }

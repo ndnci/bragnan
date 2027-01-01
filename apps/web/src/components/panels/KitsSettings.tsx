@@ -51,6 +51,7 @@ export function KitsSettings() {
       <Card id="kits" title={t("title")} intro={t("intro")}>
         <Workshop view={v} />
         <Machine view={v} />
+        <p className="m-0 text-xs text-muted">{t("without")}</p>
         <p className="m-0 text-xs text-muted">{t("installed", { count: installed })}</p>
         <GuideLink page="docs/operations/kits" />
       </Card>

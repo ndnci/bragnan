@@ -44,7 +44,9 @@ back by itself.
 
 ## Put something on it
 
-**Add a widget** shows what a page can hold:
+**Add a widget** shows what a page can hold, in sections: what you have, write and decide, data, files and media, time and places, web and apps,
+and the server for its administrators. Rest the pointer on a widget to see it as it will be, with made-up content; **Full screen** opens the same example large, and adds
+the widget from there. On a phone, press the eye of a widget.
 
 | Widget | What it shows |
 |---|---|
@@ -81,6 +83,7 @@ back by itself.
 | Timer | Counts down the minutes you choose |
 | Picture | One of your files, or one you bring |
 | Video or music | One of your files, or the page of a video, a song or a playlist: see [below](#a-video-or-music) |
+| 3D object | A `.glb` or `.stl` model of your files, or a scene that Bragnan made, to turn around: see [below](#a-3d-object) |
 | Website | The page of another site, inside yours: see [below](#a-site-or-your-own-code) |
 | HTML | Code you write, or the code a site gives to paste: see [below](#a-site-or-your-own-code) |
 | Spending | What the models cost this month, and how close your limits are |
@@ -147,6 +150,19 @@ Choose one of your files, or paste the address of a page of YouTube, Spotify, So
   site has none here, the widget opens the page of the site instead.
 
 This widget stays out of [pages on the web](#put-a-page-on-the-web).
+
+### A 3D object
+
+Choose a `.glb` or `.stl` model of your files, or bring one. Turn it with the pointer, a finger or the arrow keys, and bring it closer or further with the buttons under it. A scene that Bragnan
+made in an answer is in your files too: when something moves in it, **Play** starts it. Nothing has to be installed on the server for this, and no
+[science kit](../operations/kits.md) is needed.
+
+On the phone app, a scene plays in the widget, and a model opens in another app of the phone. This widget stays out of [pages on the web](#put-a-page-on-the-web).
+
+### A symbol before the time
+
+A clock, a countdown and a timer can have a symbol before their figure: in the settings of the widget, turn on **Show a symbol**, then keep the one of the widget or choose
+another, a plane for a trip for instance. It has the colour of the widget.
 
 ### A site, or your own code
 

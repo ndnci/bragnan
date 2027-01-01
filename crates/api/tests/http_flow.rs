@@ -4125,6 +4125,7 @@ async fn people_arrange_pages_of_their_own() {
         json!({ "kind": "links", "config": { "links": [{ "url": "https://ada:secret@example.com" }] } }),
         json!({ "kind": "countdown", "config": { "day": "2027-02-30" } }),
         json!({ "kind": "timer", "config": { "minutes": 0 } }),
+        json!({ "kind": "clock", "config": { "symbol": "<svg>" } }),
         json!({ "kind": "currencies", "config": { "currency": "EUR", "into": ["EUR"] } }),
         json!({ "kind": "currencies", "config": { "currency": "EUR", "into": ["XXX"] } }),
         json!({ "kind": "currencies", "config": { "into": ["USD"], "amount": -1 } }),
@@ -4153,6 +4154,22 @@ async fn people_arrange_pages_of_their_own() {
             json!({ "day": "2027-07-14" }),
         ),
         ("timer", json!({}), json!({ "minutes": 25 })),
+        // A symbol before the figure, or none.
+        (
+            "timer",
+            json!({ "minutes": 5, "symbol": "coffee" }),
+            json!({ "minutes": 5, "symbol": "coffee" }),
+        ),
+        (
+            "countdown",
+            json!({ "day": "2027-07-14", "symbol": "usual" }),
+            json!({ "day": "2027-07-14", "symbol": "usual" }),
+        ),
+        (
+            "timer",
+            json!({ "minutes": 5, "symbol": "" }),
+            json!({ "minutes": 5 }),
+        ),
         (
             "currencies",
             json!({ "currency": "USD", "into": ["EUR", "USD", "JPY", "EUR"], "amount": 40 }),

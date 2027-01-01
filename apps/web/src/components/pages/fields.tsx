@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { isAsking } from "@bragnan/client/asking";
 import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
-import { MOST_LINKS, siteAddress, type TileConfig, type TileLink } from "@bragnan/client/pages";
+import { isSceneFile, MOST_LINKS, siteAddress, type TileConfig, type TileLink } from "@bragnan/client/pages";
 import {
   fileContentUrl,
   fileKeys,
@@ -223,7 +223,7 @@ export function FileField({
   uploadInfo: string;
   /** Of the window that chooses a file on the computer. */
   accept: string;
-  fits: (mime: string) => boolean;
+  fits: (mime: string, name: string) => boolean;
   focused?: boolean;
   error?: string;
   onChange: (file: string | null) => void;
@@ -241,7 +241,7 @@ export function FileField({
       onChange(file.id);
     },
   });
-  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime));
+  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime, f.name));
   const all = chosen && !fitting.some((f) => f.id === chosen.id) ? [chosen, ...fitting] : fitting;
   return (
     <div className="flex flex-col gap-2">
@@ -278,6 +278,36 @@ export function FileField({
         )}
       </FileButton>
     </div>
+  );
+}
+
+/** What a 3D object of a page is made from. */
+export function SceneField({
+  id,
+  error,
+  onChange,
+}: {
+  id?: string;
+  error?: string;
+  onChange: (config: TileConfig) => void;
+}) {
+  const t = useTranslations("pages.tile");
+  const tips = useTranslations("tips.pages");
+  return (
+    <FileField
+      focused
+      id={id}
+      label={t("scene")}
+      description={t("sceneAbout")}
+      placeholder={t("sceneChoose")}
+      nothing={t("sceneNone")}
+      upload={t("sceneUpload")}
+      uploadInfo={tips("uploadScene")}
+      accept=".glb,.stl,.json"
+      fits={isSceneFile}
+      error={error}
+      onChange={(file_id) => onChange(file_id ? { file_id } : {})}
+    />
   );
 }
 

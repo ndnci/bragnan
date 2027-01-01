@@ -190,7 +190,7 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
       ) : null;
     }
     case "clock":
-      return <ClockTile zone={config.zone} />;
+      return <ClockTile zone={config.zone} symbol={config.symbol} />;
     case "weather": {
       const weather = page.weather[tile.id];
       return weather ? (
@@ -214,9 +214,9 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
     case "links":
       return <LinksTile links={config.links ?? []} />;
     case "countdown":
-      return config.day ? <CountdownTile day={config.day} /> : null;
+      return config.day ? <CountdownTile day={config.day} symbol={config.symbol} /> : null;
     case "timer":
-      return <TimerTile id={tile.id} minutes={config.minutes ?? 25} />;
+      return <TimerTile id={tile.id} minutes={config.minutes ?? 25} symbol={config.symbol} />;
     case "image": {
       const src = page.pictures[tile.id];
       return src ? <TilePicture src={src} alt={tile.title ? fill.plain(tile.title) : ""} /> : null;
