@@ -57,6 +57,12 @@ pub fn past_limits(config: &Value) -> bool {
     config["past_limits"].as_bool().unwrap_or(true)
 }
 
+/// How the person wants the work of a program's automation done each time it wakes the assistant (ADR-0296). What the program
+/// asks then was approved with its version; this is theirs, and changes without a new one.
+pub fn rules(config: &Value) -> Option<&str> {
+    config["rules"].as_str().map(str::trim).filter(|r| !r.is_empty())
+}
+
 /// Whether it answers everybody in the shared space it is in, in a conversation there (ADR-0271).
 pub fn for_space(config: &Value) -> bool {
     config["for_space"].as_bool().unwrap_or(false)

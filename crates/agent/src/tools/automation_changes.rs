@@ -171,7 +171,11 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   its requests go on past the limits the instance sets for one request, as often as it allows (they do, unless turned off; the \
                   budgets always stop them). `words`: the \
                   words that start it, for one that starts on the user's words. `on`: false pauses it, true resumes it. For a program, only \
-                  its name, its time and its pause: its code is changed with update_automation_script. The morning brief is changed with \
+                  its name, its time, its pause and its `rules`: its code is changed with update_automation_script. `rules`: how the \
+                  user wants you to do your part each time the program wakes you, all of it, since it replaces what was there \
+                  (read_automation gives it). When the user says how the work of an automation must be done (always with this script, \
+                  never without a picture, in that tone), write it here, or in `prompt` for one without a program, in the same \
+                  request: you do not remember this conversation when it runs. The morning brief is changed with \
                   set_morning_brief, a reminder with the reminder tools.",
     parameters: json!({
         "type": "object",
@@ -180,6 +184,7 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "name": { "type": "string", "minLength": 1, "maxLength": 120 },
             "goal": { "type": "string", "maxLength": 1000 },
             "prompt": { "type": "string", "minLength": 1, "maxLength": automations::MAX_PROMPT, "description": "The whole request (action agent_run)" },
+            "rules": { "type": "string", "maxLength": automations::MAX_RULES, "description": "All the rules (action script); empty takes them away. Name the files and programs to use exactly." },
             "only_new": { "type": "boolean", "description": "Action agent_run" },
             "past_limits": { "type": "boolean", "description": "Action agent_run, or a program that wakes you" },
             "title": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Of the task or the notification" },
@@ -218,6 +223,11 @@ fn changed(a: &Automation, args: &Value) -> Result<Option<Definition>, ToolError
         }
     };
     match a.action {
+        _ if a.action != Action::Script && args.get("rules").is_some() => {
+            return wrong(
+                "only an automation that runs a program has rules: change the request of this one, its prompt",
+            );
+        }
         Action::AgentRun => {
             if args.get("title").is_some() || args.get("text").is_some() {
                 return wrong("this one asks you something: change its prompt, it has no title nor text");
@@ -245,7 +255,7 @@ fn changed(a: &Automation, args: &Value) -> Result<Option<Definition>, ToolError
                     "a program writes its own messages: change its code with update_automation_script",
                 );
             }
-            config(&[("past_limits", "past_limits")], &mut d);
+            config(&[("past_limits", "past_limits"), ("rules", "rules")], &mut d);
         }
     }
     if let Some(name) = text("name") {
@@ -358,6 +368,7 @@ fn parts(before: &Definition, after: &Definition) -> Vec<Shown> {
         ),
         ("goal", or_none(&before.goal), or_none(&after.goal)),
         config("prompt", "prompt"),
+        config("rules", "rules"),
         config("title", "title"),
         config("notes", "notes"),
         config("text", "body"),

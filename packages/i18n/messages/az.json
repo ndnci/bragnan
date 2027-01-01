@@ -2464,6 +2464,8 @@
         "goal_new": "Yeni məqsəd",
         "prompt_now": "Hazırkı sorğu",
         "prompt_new": "Yeni sorğu",
+        "rules_now": "İndiki təlimatlarınız",
+        "rules_new": "Yeni təlimatlarınız",
         "title_now": "Hazırkı başlıq",
         "notes_now": "Hazırkı qeydlər",
         "notes_new": "Yeni qeydlər",
@@ -5733,6 +5735,11 @@
       "label": "Bir sorğunun hüdudlarını aşın",
       "help": "Addımlar, əməliyyatlar, tokenlər və ya vaxt hüdudunda o, əlində olanla dayanmaq əvəzinə özü davam edir, {count, plural, one {bir dəfə} other {# dəfəyə qədər}}: ona daha çox vermək üçün orada heç kim yoxdur. Hər dəfə yenidən eyni qədər istifadə edə bilər, buna görə də daha baha başa gələ bilər. Büdcələr yenə də onu dayandırır.",
       "forbidden": "Administrator heç bir sorğunun hüdudu aşmamasına qərar verib. O, orada, əlində olanla dayanır."
+    },
+    "rules": {
+      "label": "Təlimatlarınız",
+      "help": "Proqram Bragnanı hər oyandıranda işin necə görülməsini istədiyiniz: istifadə olunacaq skript, ton, heç vaxt əskik olmamalı olan şeylər. Bragnan onları hər dəfə oxuyur və onlar proqramın istədiyindən əvvəl gəlir. Bunu söhbətdə də deyə bilərsiniz: təsdiq etdikdən sonra Bragnan onu buraya yazır.",
+      "placeholder": "Şəkil həmişə Covers qovluğunun skripti ilə hazırlanır, heç vaxt şəkil modeli ilə yox."
     },
     "counts": {
       "done": "{count} tamamlandı",
@@ -14020,7 +14027,7 @@
       "confirm_credential": "Qeydiyyatın necə keçdiyini bildirir: işlədisə yeni giriş anbarınızda qalır, sayt rədd etdisə silinir.",
       "create_automation": "Siz olmadan baş verən bir şeyi qurur: cədvəl üzrə, bir dəfə müəyyən tarixdə, tapşırıq yaradıldıqda, tamamlandıqda və ya təyin edildikdə, Bragnana müəyyən sözlər yazdıqda və ya qoşduğunuz xidmətdə bir şey baş verdikdə. Daha sonra Bragnana bir şey soruşa, tapşırıq əlavə edə və ya sizə xəbər verə bilər. Hər bir avtomatlaşdırmanı başlamazdan əvvəl təsdiq edirsiniz.",
       "read_automation": "Avtomatlaşdırmalarınızdan birini oxuyur: onun parametrləri, proqramı, son işləmələrinin necə bitdiyi, nə cavab verdikləri və ya çap etdikləri və cavabınızı gözləyən dəyişiklik. Heç nəyi dəyişmir.",
-      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, yalnız yeni olanı eşitmək istədiyinizi, bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə salıb yenidən işə saldığını dəyişir. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan qəbul etmir.",
+      "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, proqram işlədən avtomatlaşdırma üçün təlimatlarınızı, yalnız yeniliklərdən xəbər tutub-tutmayacağınızı, bir sorğunun hüdudlarını aşıb-aşmadığını dəyişir və ya onu dayandırıb yenidən işə salır. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan heç vaxt qəbul etmir.",
       "finish_later": "Daha əlverişli vaxtı, məsələn, səhəri gözləməli olan avtomatlaşdırma işini həmin vaxt {$putOffDays} gün ərzində yenidən götürür. O, eyni icazələri və eyni büdcəni saxlayır və heç vaxt başqa avtomatlaşdırma yaratmır. Eyni iş ardıcıl olaraq {$putOffTimes} dəfə təxirə salına bilər. Gözləyən iş avtomatlaşdırmanın tarixçəsində olur, orada onu indi başlada və ya ləğv edə bilərsiniz.",
       "set_morning_brief": "Səhər brifinqinizin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələnlər qutusu), nədən daha çox istədiyinizi və bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə saldığını təyin edir. Hər şəxs üçün biri var. Hər dəyişikliyi tətbiq olunmazdan əvvəl təsdiq edirsiniz və hər brifinq modelinizə bir sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında siz edirsiniz.",
       "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. O, həmçinin Bragnan-dan özü istifadə edə bilər: cədvəllərinizdən birini oxuya və ya doldura, tapşırıq yarada, fayl oxuya, qoşduğunuz xidmətə müraciət edə bilər. Bunların hər biri təsdiq etdiyiniz kartda göstərilir, Bragnan-dan çıxanlar üçün gündə neçə dəfə olduğu da yazılır və o, başqa heç nə edə bilməz: heç vaxt həmişəlik silmir, ödəniş etmir, seyfinizi açmır və parametrlərinizi dəyişmir. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz. Nə etməli olduğuna dair kiçik yoxlamalarla gəlir, onları siz də oxuya bilərsiniz.",

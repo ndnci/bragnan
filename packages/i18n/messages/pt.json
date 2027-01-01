@@ -2464,6 +2464,8 @@
         "goal_new": "Novo objetivo",
         "prompt_now": "Pedido atual",
         "prompt_new": "Novo pedido",
+        "rules_now": "As suas instruções atuais",
+        "rules_new": "As suas novas instruções",
         "title_now": "Título atual",
         "notes_now": "Notas atuais",
         "notes_new": "Novas notas",
@@ -5733,6 +5735,11 @@
       "label": "Ultrapassar os limites de um pedido",
       "help": "Num limite de etapas, ações, tokens ou tempo, ele continua por conta própria, {count, plural, one {uma vez} other {até # vezes}}, em vez de parar com o que tem: ninguém está ali para lhe dar mais. A cada vez, pode usar outra vez a mesma quantidade, por isso pode custar mais. Os orçamentos continuam a pará-lo.",
       "forbidden": "Um administrador decidiu que nenhum pedido ultrapassa um limite. Ele para ali, com o que tem."
+    },
+    "rules": {
+      "label": "As suas instruções",
+      "help": "Como quer que o trabalho seja feito cada vez que o programa acorda o Bragnan: o script a usar, o tom, o que nunca pode faltar. O Bragnan lê-as sempre, e vêm antes do que o programa pede. Também o pode dizer numa conversa: o Bragnan escreve-o aqui assim que aprovar.",
+      "placeholder": "A imagem é sempre feita com o script da pasta Covers, nunca com um modelo de imagem."
     },
     "counts": {
       "done": "{count} concluídas",
@@ -14020,7 +14027,7 @@
       "confirm_credential": "Informa como foi um registo: o novo início de sessão permanece no seu cofre se funcionou e é removido se o site o recusou.",
       "create_automation": "Configura algo que acontece sem si: num agendamento, uma vez numa data, quando uma tarefa é criada, concluída ou atribuída, quando escreve certas palavras para Bragnan, ou quando algo acontece num serviço que conectou. Pode então perguntar algo a Bragnan, adicionar uma tarefa ou notificá-lo. Aprova cada automação antes de ela começar.",
       "read_automation": "Lê uma das suas automações: as suas definições, o seu programa, como terminaram as suas últimas execuções, o que responderam ou imprimiram, e a mudança que aguarda a sua resposta. Não altera nada.",
-      "change_automation": "Altera o nome, o pedido, o horário ou as palavras de uma automação, se apenas ouve o que é novo, se ultrapassa os limites de um pedido, ou a pausa e a liga novamente. Vê o que era e o que se torna, e aprova cada alteração antes que seja feita. Nunca aprova um programa e nunca aceita por si uma alteração que Bragnan propõe.",
+      "change_automation": "Altera o nome, o pedido, o horário ou as palavras de uma automação, as suas instruções para uma que executa um programa, se é avisado apenas do que é novo, se ultrapassa os limites de um pedido, ou a pausa e a liga novamente. Vê o que ela era e o que se torna, e aprova cada alteração antes que seja feita. Nunca aprova um programa e nunca aceita por si uma alteração que o Bragnan propõe.",
       "finish_later": "Uma automação que tem de esperar por uma altura mais adequada, como a manhã, retoma o seu trabalho nessa altura, dentro de {$putOffDays} dias. Mantém as mesmas permissões e o mesmo orçamento e nunca cria outra automação. O mesmo trabalho pode ser adiado {$putOffTimes} vezes seguidas. O que está em espera fica no histórico da automação, onde o pode iniciar agora ou cancelar.",
       "set_morning_brief": "Define o horário e os dias do seu resumo matinal, o que ele examina (calendário, tarefas, lembretes, e-mail, a caixa de entrada de Bragnan), o que quer mais, e se ele ultrapassa os limites de um pedido, ou o pausa. Há um para cada pessoa. Aprova cada alteração antes que se aplique, e cada resumo é um pedido ao seu modelo. Nunca remove o seu resumo ou o seu histórico: faz isso no ecrã dele.",
       "create_automation_script": "Escreve um pequeno programa que monitoriza algo para si, como um preço, um stock ou novas ofertas de emprego, e é executado automaticamente num horário definido. É executado em isolamento e acede apenas aos sites listados. Quando precisa de software instalado, de ficheiros persistentes ou de mais de um minuto, é executado ao lado da sua oficina, que pode ler e nunca alterar. Também pode usar o Bragnan por conta própria: ler ou preencher uma das suas tabelas, criar uma tarefa, ler um ficheiro, chamar um serviço que tem ligado. Cada um desses itens é listado no cartão que aprova, com o número de vezes por dia para o que sai do Bragnan, e não pode fazer mais nada: nunca eliminar de vez, pagar, abrir o seu cofre ou alterar as suas definições. Lê o programa e aprova-o antes de ele ser executado. Vem com pequenas verificações do que deve fazer, que também pode ler.",

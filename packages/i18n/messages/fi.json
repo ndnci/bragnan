@@ -2464,6 +2464,8 @@
         "goal_new": "Uusi tavoite",
         "prompt_now": "Nykyinen pyyntö",
         "prompt_new": "Uusi pyyntö",
+        "rules_now": "Ohjeesi nyt",
+        "rules_new": "Uudet ohjeesi",
         "title_now": "Nykyinen otsikko",
         "notes_now": "Nykyiset muistiinpanot",
         "notes_new": "Uudet muistiinpanot",
@@ -5733,6 +5735,11 @@
       "label": "Mene yhden pyynnön rajojen yli",
       "help": "Vaiheiden, toimintojen, tokenien tai ajan rajalla se jatkaa itsestään, {count, plural, one {kerran} other {enintään # kertaa}}, sen sijaan että pysähtyisi siihen, mitä sillä on: kukaan ei ole antamassa sille lisää. Joka kerta se voi käyttää yhtä paljon uudelleen, joten se voi maksaa enemmän. Budjetit pysäyttävät sen edelleen.",
       "forbidden": "Järjestelmänvalvoja päätti, että mikään pyyntö ei mene rajan yli. Se pysähtyy siihen, mitä sillä on."
+    },
+    "rules": {
+      "label": "Ohjeesi",
+      "help": "Miten haluat työn tehtävän joka kerta, kun ohjelma herättää Bragnanin: käytettävä skripti, sävy ja se, mikä ei koskaan saa puuttua. Bragnan lukee ne joka kerta, ja ne tulevat ennen sitä, mitä ohjelma pyytää. Voit sanoa sen myös keskustelussa: Bragnan kirjoittaa sen tähän, kun hyväksyt.",
+      "placeholder": "Kuva tehdään aina Covers-kansion skriptillä, ei koskaan kuvamallilla."
     },
     "counts": {
       "done": "{count} valmistui",
@@ -14020,7 +14027,7 @@
       "confirm_credential": "Kertoo, miten rekisteröityminen sujui: uusi kirjautuminen jää holviisi, jos se onnistui, ja poistetaan, jos sivusto hylkäsi sen.",
       "create_automation": "Asettaa jotain, mikä tapahtuu ilman sinua: aikataulun mukaan, kerran tiettynä päivänä, kun tehtävä luodaan, valmistuu tai määrätään, kun kirjoitat tiettyjä sanoja Bragnanille, tai kun jotain tapahtuu yhdistämässäsi palvelussa. Se voi sitten kysyä Bragnanilta jotain, lisätä tehtävän tai ilmoittaa sinulle. Hyväksyt jokaisen automaation ennen kuin se käynnistyy.",
       "read_automation": "Lukee yhden automaatiosi: sen asetukset, ohjelman, miten sen viimeisimmät suoritukset päättyivät, mitä ne vastasivat tai tulostivat, ja muutoksen, joka odottaa vastaustasi. Se ei muuta mitään.",
-      "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, kuuletko vain uudesta, meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen ja kytkee sen takaisin päälle. Näet, mitä se oli ja mitä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
+      "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, ohjeitasi ohjelmaa ajavalle automaatiolle, sitä, kuuletko vain uudesta, ylittääkö se yhden pyynnön rajat, tai keskeyttää sen ja kytkee sen taas päälle. Näet, mitä se oli ja mitä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
       "finish_later": "Automaatio, jonka on odotettava parempaa aikaa, kuten aamua, ottaa työnsä uudelleen käsittelyyn tuolloin, {$putOffDays} päivän kuluessa. Se säilyttää samat käyttöoikeudet ja saman budjetin eikä koskaan luo toista automaatiota. Saman työn voi lykätä {$putOffTimes} kertaa peräkkäin. Odottava työ on automaation historiassa, jossa voit aloittaa sen nyt tai peruuttaa sen.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se katsoo (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet), mitä haluat lisää, ja meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen. Jokaiselle henkilölle on yksi. Hyväksyt jokaisen muutoksen ennen kuin se tulee voimaan, ja jokainen katsaus on pyyntö mallillesi. Se ei koskaan poista katsaustasi tai sen historiaa: teet sen sen näytöllä.",
       "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Se voi myös käyttää Bragnania itsestään: lukea tai täyttää jotakin taulukoistasi, luoda tehtävän, lukea tiedoston, kutsua yhdistämääsi palvelua. Jokainen näistä luetellaan hyväksymässäsi kortissa, ja Bragnanista lähtevistä kerrotaan, kuinka monta kertaa päivässä. Muuta se ei voi tehdä: ei koskaan poistaa pysyvästi, maksaa, avata holviasi tai muuttaa asetuksiasi. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan. Sen mukana tulee pieniä tarkistuksia siitä, mitä sen on tehtävä, ja voit lukea ne myös itse.",

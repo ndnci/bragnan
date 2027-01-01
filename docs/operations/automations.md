@@ -118,6 +118,20 @@ ask for the automation ("never before nine"), and your assistant does it by itse
 
 ([ADR-0282](../architecture/adr/0282-automations-finish-later.md))
 
+## Your instructions
+
+An automation that runs a program wakes Bragnan with a request written with the program. **Your instructions**, on the page of the automation, say how you
+want that work done each time: the script to use, the tone, what must never be missing. Bragnan reads them at every wake, and they come before what the
+program asks.
+
+- **Say it in a conversation**: "for this automation, always make the cover with the script of the folder Covers". Bragnan proposes to write it there, and
+  shows what your instructions were and what they become. Nothing is written before you approve.
+- **Write them yourself** on that page, or with `bragnan automations rules "New songs" "Always with a cover"`; `--none` takes them away. No new version of
+  the program is needed.
+- They give the program no site, no service and no right: only what you approved with its version does. Never write a password or a key there.
+
+An automation without a program has its request: change that one.
+
 ## Only when something is new
 
 An automation that asks the assistant something can speak **only when something is new**: a switch under its request, or "only tell

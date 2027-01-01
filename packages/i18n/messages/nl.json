@@ -2464,6 +2464,8 @@
         "goal_new": "Nieuw doel",
         "prompt_now": "Huidig verzoek",
         "prompt_new": "Nieuw verzoek",
+        "rules_now": "Je instructies nu",
+        "rules_new": "Je nieuwe instructies",
         "title_now": "Huidige titel",
         "notes_now": "Huidige notities",
         "notes_new": "Nieuwe notities",
@@ -5733,6 +5735,11 @@
       "label": "Voorbij de limieten van één verzoek gaan",
       "help": "Bij een limiet van stappen, acties, tokens of tijd gaat het vanzelf door, {count, plural, one {één keer} other {tot # keer}}, in plaats van te stoppen met wat het heeft: er is niemand om het meer te geven. Elke keer kan het opnieuw evenveel gebruiken, dus het kan meer kosten. De budgetten stoppen het nog steeds.",
       "forbidden": "Een beheerder heeft besloten dat geen enkel verzoek voorbij een limiet gaat. Het stopt daar, met wat het heeft."
+    },
+    "rules": {
+      "label": "Je instructies",
+      "help": "Hoe je wilt dat het werk wordt gedaan telkens wanneer het programma Bragnan wekt: het script dat moet worden gebruikt, de toon, wat er nooit mag ontbreken. Bragnan leest ze elke keer en ze gaan voor op wat het programma vraagt. Je kunt het ook in een gesprek zeggen: Bragnan schrijft het hier zodra je het goedkeurt.",
+      "placeholder": "De afbeelding wordt altijd gemaakt met het script van de map Covers, nooit met een beeldmodel."
     },
     "counts": {
       "done": "{count} voltooid",
@@ -14020,7 +14027,7 @@
       "confirm_credential": "Geeft aan hoe een registratie is verlopen: de nieuwe inloggegevens blijven in jouw kluis als het is gelukt en worden verwijderd als de site het heeft geweigerd.",
       "create_automation": "Stelt iets in dat zonder jou gebeurt: op een schema, eenmalig op een datum, wanneer een taak wordt aangemaakt, voltooid of toegewezen, wanneer je bepaalde woorden aan Bragnan schrijft, of wanneer er iets gebeurt in een service die je hebt verbonden. Hij kan dan Bragnan iets vragen, een taak toevoegen of je op de hoogte stellen. Je keurt elke automatisering goed voordat deze start.",
       "read_automation": "Leest een van je automatiseringen: zijn instellingen, zijn programma, hoe zijn laatste uitvoeringen zijn geëindigd, wat ze hebben geantwoord of afgedrukt, en de wijziging die wacht op je antwoord. Hij verandert niets.",
-      "change_automation": "Wijzigt de naam, het verzoek, de tijd of de woorden van een automatisering, of je alleen van het nieuwe hoort, of het voorbij de limieten van één verzoek gaat, of het pauzeert en weer inschakelt. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat die wordt doorgevoerd. Het keurt nooit een programma goed en accepteert nooit voor jou een wijziging die Bragnan voorstelt.",
+      "change_automation": "Wijzigt de naam, het verzoek, de tijd of de woorden van een automatisering, je instructies voor een automatisering die een programma uitvoert, of je alleen van het nieuwe hoort, of deze de limieten van één verzoek overschrijdt, of pauzeert deze en schakelt deze weer in. Je ziet wat het was en wat het wordt, en keurt elke wijziging goed voordat deze wordt doorgevoerd. Het keurt nooit een programma goed en accepteert nooit voor je een wijziging die Bragnan voorstelt.",
       "finish_later": "Een automatisering die moet wachten op een beter moment, zoals de ochtend, pakt het werk dan weer op, binnen {$putOffDays} dagen. Het behoudt dezelfde rechten en hetzelfde budget en maakt nooit een andere automatisering aan. Hetzelfde werk kan {$putOffTimes} keer achter elkaar worden uitgesteld. Wat wacht, staat in de geschiedenis van de automatisering, waar je het nu kunt starten of annuleren.",
       "set_morning_brief": "Stelt de tijd en de dagen van je ochtendoverzicht in, waar het naar kijkt (agenda, taken, herinneringen, e-mail, de inbox van Bragnan), wat je meer wilt, en of het voorbij de limieten van één verzoek gaat, of het pauzeert. Er is er één voor elke persoon. Je keurt elke wijziging goed voordat die van toepassing wordt, en elk overzicht is een verzoek aan je model. Het verwijdert nooit je overzicht of de geschiedenis ervan: dat doe je op het scherm ervan.",
       "create_automation_script": "Schrijft een klein programma dat iets voor je in de gaten houdt, zoals een prijs, een voorraad of nieuwe vacatures, en draait zelfstandig volgens een schema. Het draait geïsoleerd en bereikt alleen de vermelde sites. Wanneer het geïnstalleerde software, blijvende bestanden of meer dan een minuut nodig heeft, draait het naast je werkplaats, die het kan lezen en nooit wijzigen. Het kan ook zelfstandig Bragnan gebruiken: een van je tabellen lezen of vullen, een taak aanmaken, een bestand lezen, een dienst aanroepen die je hebt verbonden. Elk daarvan staat op de kaart die je goedkeurt, met hoe vaak per dag voor wat Bragnan verlaat, en het kan niets anders: nooit definitief verwijderen, betalen, je kluis openen of je instellingen wijzigen. Je leest het programma en keurt het goed voordat het ooit draait. Het wordt geleverd met kleine controles van wat het moet doen, die je ook kunt lezen.",

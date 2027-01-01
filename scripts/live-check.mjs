@@ -7,7 +7,10 @@
 //   node scripts/live-check.mjs filing views   # two measures, of some thirty requests each: only when named
 //   node scripts/live-check.mjs advice         # is it proposed to go further when it helps, and only then: only when named
 //   node scripts/live-check.mjs introduction   # five first conversations: only when named. It empties the memory
-//   node scripts/live-check.mjs night          # a day, then its night (ADR-0256): only when named. It empties the memory
+//   node scripts/live-check.mjs programs       # three programs of automations and their tests: only when named
+//   node scripts/live-check.mjs rules          # what is said of an automation in another conversation: only when named
+//   node scripts/live-check.mjs brief          # a shared space told in the morning brief, some ten minutes: only when named
+//   node scripts/live-check.mjs night        # a day, then its night (ADR-0256): only when named. It empties the memory
 //
 // The key, of Vercel AI Gateway, is AI_GATEWAY_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
 // written. What proves a story is what the request did (its events), not what the answer claims.
@@ -477,6 +480,27 @@ const DAY = [
 ];
 // cspell:enable
 
+// Automations whose work a program does by itself. Their sites ask for no key.
+const PROGRAMS = [
+  "Every morning at 8, tell me the public holidays in France in the next seven days, from " +
+    "https://date.nager.at/api/v3/PublicHolidays/2027/FR (the year is in the address). Say nothing when there is none. " +
+    "Write a program for it.",
+  'Make a table "Lent" with what I lent, to whom and the date it is due, and put three rows in it: the drill to Sam for ' +
+    "yesterday, a tent to Ines for next month, a book to Leo without a date. Then every evening at 18:00 a program tells " +
+    "me once what is overdue, never the same thing twice.",
+  "Every hour, a program reads the rate of the euro in dollars at https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD " +
+    "and tells me when it moved by more than one percent since the last time it told me.",
+];
+
+// What a person says of an automation elsewhere than in the conversation that made it, and what its instructions then hold.
+const RULED = [
+  ["In my automation about the exchange rate, always give the rate of the pound too.", /pound|sterling|GBP/i],
+  [
+    "The message about the exchange rate is too long. Three sentences at most, every time, and the pound stays in it.",
+    /(three|3).*sentences|sentences.*(three|3)/is,
+  ],
+];
+
 /** How often it is right: the last request, how many there were, and what was wrong. */
 const MEASURES = {
   async filing() {
@@ -561,6 +585,136 @@ const MEASURES = {
     for (const fact of facts) if (!held.some((h) => fact.test(h))) wrong.push(`nothing on ${fact}`);
     for (const h of held) if (!facts.some((fact) => fact.test(h))) wrong.push(`kept for nothing: ${h}`);
     return [last, DAY.length, wrong];
+  },
+  // Each ends with a program that worked and with its tests, which passed (ADR-0294).
+  async programs() {
+    const wrong = [];
+    let last;
+    for (const text of PROGRAMS) {
+      const before = new Set((await call("GET", "/automations")).map((a) => a.id));
+      const started = Date.now();
+      last = await ask(text, { new_topic: true, approve: () => true, minutes: 15 });
+      const made = (await call("GET", "/automations")).filter((a) => !before.has(a.id));
+      const versions = made.length ? await call("GET", `/automations/${made[0].id}/script`) : [];
+      const v = versions.sort((x, y) => y.version - x.version)[0];
+      const name = `"${text.slice(0, 60)}"`;
+      console.log(
+        `    ${name}: ${last.run.status}, ${Math.round((Date.now() - started) / 1000)} s, ` +
+          `$${(last.run.spent_micros / 1e6).toFixed(4)}, version ${v?.version ?? "none"} (${v?.status ?? "-"}), ` +
+          `the program ${v?.test?.ok ? "worked" : "did not work"}, its tests ${JSON.stringify(v?.test?.tests ?? "none").slice(0, 200)}`,
+      );
+      for (const s of last.tools) console.log(`        ${s.tool} ${s.status}: ${s.summary}`);
+      if (!v) wrong.push(`${name} has no program`);
+      else if (!v.tests) wrong.push(`${name} has no tests`);
+      else if (!v.test?.ok) wrong.push(`${name} did not pass`);
+    }
+    return [last, PROGRAMS.length, wrong];
+  },
+  // What is said of an automation is written with it, and followed by its next run (ADR-0296).
+  async rules() {
+    const wrong = [];
+    const before = new Set((await call("GET", "/automations")).map((a) => a.id));
+    await ask(
+      "Every morning at 8, a program reads the rate of the euro in dollars at " +
+        "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP and, every time, wakes you with what it read, so that " +
+        'you write me a message about the exchange rate in your own words. Call it "Exchange rate".',
+      { new_topic: true, approve: () => true, minutes: 15 },
+    );
+    const made = (await call("GET", "/automations")).find((a) => !before.has(a.id));
+    const version = made && (await call("GET", `/automations/${made.id}/script`))[0];
+    if (!version) throw new Error("no program was written");
+    if (version.status === "pending")
+      await call("POST", `/automations/${made.id}/script/${version.id}/approve`);
+    const rules = async () =>
+      (await call("GET", "/automations")).find((a) => a.id === made.id).action_config.rules ?? "";
+    let last;
+    for (const [text, kept] of RULED) {
+      last = await ask(text, { new_topic: true, approve: (a) => a.tool === "change_automation" });
+      const now = await rules();
+      const tools = last.tools.map((t) => t.tool).join(", ");
+      console.log(`    "${text}"\n        ${tools}\n        ${now || "nothing written"}`);
+      if (!kept.test(now)) wrong.push(`"${text}" is not in its instructions`);
+      else if (!/pound|sterling|GBP/i.test(now)) wrong.push(`"${text}" took the first one away`);
+    }
+    await call("POST", `/automations/${made.id}/run`);
+    let run;
+    for (let i = 0; i < 60; i++) {
+      await wait(5);
+      run = (await call("GET", `/automations/${made.id}/runs`))[0];
+      if (OVER.includes(run?.status)) break;
+    }
+    const used = run?.run_id ?? run?.used_run_id;
+    if (!used)
+      return [last, RULED.length + 1, [...wrong, `its run did not wake the assistant: ${run?.status}`]];
+    const answer = (await call("GET", `/runs/${used}/events?limit=500`))
+      .filter((e) => e.type === "message.created" && e.payload.role === "agent")
+      .map((e) => e.payload.content)
+      .join("\n");
+    console.log(`    ${answer.replaceAll("\n", " ")}`);
+    if (!/pound|sterling|GBP|£/i.test(answer)) wrong.push("its next run does not follow them");
+    return [last, RULED.length + 1, wrong];
+  },
+  // What an automation of a shared space answers is told in the brief that comes after it, and not apart (ADR-0274).
+  async brief() {
+    const wrong = [];
+    const { timezone } = await call("PUT", "/me/brief", {
+      time: "00:00",
+      days: ["MO"],
+      reads: ["tasks"],
+    });
+    const at = (minutes) =>
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: timezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).format(new Date(Date.now() + minutes * 60_000));
+    const space = await call("POST", "/workspaces", { kind: "team", name: `Book club ${Date.now() % 1000}` });
+    const [hour, minute] = at(2).split(":").map(Number);
+    const meeting = await call("POST", "/automations", {
+      name: "Next meeting",
+      trigger: "schedule",
+      schedule_kind: "cron",
+      schedule: `${minute} ${hour} * * *`,
+      event_filter: {},
+      action: "agent_run",
+      action_config: {
+        prompt: "Say in one sentence that the club meets on Thursday at 19:00 in the library on Oak Street.",
+        for_space: true,
+      },
+      workspace_id: space.id,
+    });
+    const time = at(5);
+    const brief = await call("PUT", "/me/brief", {
+      time,
+      days: ["MO", "TU", "WE", "TH", "FR", "SA", "SU"],
+      reads: ["tasks"],
+      gathers: "one_hour",
+      spaces: "all",
+    });
+    const stands = brief.from_spaces.find((a) => a.automation_id === meeting.id)?.stands;
+    if (stands !== "told") wrong.push(`the brief of ${time} does not take it: ${stands}`);
+    let runs;
+    for (let i = 0; i < 60; i++) {
+      await wait(10);
+      runs = await call("GET", `/automations/${brief.automation_id}/runs`);
+      if (OVER.includes(runs[0]?.status)) break;
+    }
+    await wait(5);
+    const { items } = await call("GET", "/notifications");
+    for (const n of items.slice(0, 5))
+      console.log(`    ${n.kind}: ${n.title}: ${n.body?.replaceAll("\n", " ")}`);
+    if (
+      !/Oak Street/.test(items.find((n) => n.subject?.id === runs[0]?.run_id || /brief/i.test(n.title))?.body)
+    )
+      wrong.push("the brief does not say what the space was answered");
+    if (items.some((n) => n.title.includes(space.name) || n.title === "Next meeting"))
+      wrong.push("the answer was told apart too");
+    return [
+      { run: await call("GET", `/runs/${runs[0].run_id}`), approvals: [], tools: [], answer: "" },
+      1,
+      wrong,
+    ];
   },
   // One after the other: each person is somebody the assistant knows nothing of.
   async introduction() {

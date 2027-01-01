@@ -2464,6 +2464,8 @@
         "goal_new": "Neues Ziel",
         "prompt_now": "Aktuelle Anfrage",
         "prompt_new": "Neue Anfrage",
+        "rules_now": "Deine aktuellen Anweisungen",
+        "rules_new": "Deine neuen Anweisungen",
         "title_now": "Aktueller Titel",
         "notes_now": "Aktuelle Notizen",
         "notes_new": "Neue Notizen",
@@ -5733,6 +5735,11 @@
       "label": "Über die Grenzen einer Anfrage hinausgehen",
       "help": "An einer Grenze für Schritte, Aktionen, Tokens oder Zeit geht es von selbst weiter, {count, plural, one {einmal} other {bis zu # Mal}}, statt mit dem zu stoppen, was es hat: Niemand ist da, um ihm mehr zu geben. Jedes Mal kann es noch einmal so viel verwenden, sodass es mehr kosten kann. Die Budgets stoppen es weiterhin.",
       "forbidden": "Ein Administrator hat entschieden, dass keine Anfrage über eine Grenze hinausgeht. Sie stoppt dort, mit dem, was sie hat."
+    },
+    "rules": {
+      "label": "Deine Anweisungen",
+      "help": "Wie die Arbeit jedes Mal erledigt werden soll, wenn das Programm Bragnan aufweckt: das zu verwendende Skript, der Ton, was niemals fehlen darf. Bragnan liest sie jedes Mal, und sie gehen dem voraus, was das Programm verlangt. Du kannst es auch in einer Unterhaltung sagen: Bragnan schreibt es hierher, sobald du es freigibst.",
+      "placeholder": "Das Bild wird immer mit dem Skript des Ordners Covers erstellt, niemals mit einem Bildmodell."
     },
     "counts": {
       "done": "{count} erledigt",
@@ -14020,7 +14027,7 @@
       "confirm_credential": "Hält fest, wie eine Registrierung ausging: Die neuen Zugangsdaten bleiben in deinem Tresor, wenn sie geklappt hat, und werden entfernt, wenn die Website sie abgelehnt hat.",
       "create_automation": "Richtet etwas ein, das ohne dich geschieht: nach einem Zeitplan, einmalig zu einem Datum, wenn eine Aufgabe erstellt, abgeschlossen oder zugewiesen wird, wenn du bestimmte Wörter an Bragnan schreibst oder wenn etwas in einem von dir verbundenen Dienst passiert. Es kann dann Bragnan etwas fragen, eine Aufgabe hinzufügen oder dich benachrichtigen. Du genehmigst jede Automatisierung, bevor sie startet.",
       "read_automation": "Liest eine deiner Automatisierungen: ihre Einstellungen, ihr Programm, wie ihre letzten Durchläufe endeten, was sie geantwortet oder ausgegeben haben, und die Änderung, die auf deine Antwort wartet. Es ändert nichts.",
-      "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Worte einer Automatisierung, ob du nur von dem hörst, was neu ist, ob sie über die Grenzen einer Anfrage hinausgeht, pausiert wird oder wieder eingeschaltet wird. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Sie gibt nie ein Programm frei und akzeptiert nie für dich eine Änderung, die Bragnan vorschlägt.",
+      "change_automation": "Ändert den Namen, die Anfrage, die Zeit oder die Worte einer Automatisierung, deine Anweisungen für eine, die ein Programm ausführt, ob du nur von Neuem erfährst, ob sie die Grenzen einer Anfrage überschreitet, oder pausiert sie und schaltet sie wieder ein. Du siehst, was sie war und was sie wird, und gibst jede Änderung frei, bevor sie vorgenommen wird. Es gibt niemals ein Programm frei und akzeptiert niemals für dich eine Änderung, die Bragnan vorschlägt.",
       "finish_later": "Eine Automatisierung, die auf einen besseren Zeitpunkt warten muss, etwa den Morgen, nimmt ihre Arbeit dann wieder auf, innerhalb von {$putOffDays} Tagen. Sie behält dieselben Berechtigungen und dasselbe Budget und erstellt nie eine weitere Automatisierung. Dieselbe Arbeit kann {$putOffTimes} Mal hintereinander aufgeschoben werden. Was wartet, steht im Verlauf der Automatisierung, wo du es jetzt starten oder abbrechen kannst.",
       "set_morning_brief": "Legt die Zeit und die Tage deiner Morgenübersicht fest, worauf sie schaut (Kalender, Aufgaben, Erinnerungen, E-Mail, den Posteingang von Bragnan), was du mehr möchtest und ob sie über die Grenzen einer Anfrage hinausgeht oder pausiert wird. Es gibt eine für jede Person. Du gibst jede Änderung frei, bevor sie gilt, und jede Übersicht ist eine Anfrage an dein Modell. Sie entfernt nie deine Übersicht oder ihren Verlauf: Das machst du auf ihrem Bildschirm.",
       "create_automation_script": "Schreibt ein kleines Programm, das etwas für dich beobachtet, etwa einen Preis, einen Lagerbestand oder neue Stellenangebote, und nach einem Zeitplan von selbst läuft. Es läuft isoliert und erreicht nur die aufgeführten Websites. Wenn es installierte Software, dauerhaft gespeicherte Dateien oder mehr als eine Minute benötigt, läuft es neben deiner Werkstatt, die es lesen, aber niemals ändern kann. Es kann auch Bragnan von selbst nutzen: eine deiner Tabellen lesen oder füllen, eine Aufgabe erstellen, eine Datei lesen, einen von dir verbundenen Dienst aufrufen. Jedes davon ist auf der Karte aufgeführt, die du freigibst, mit der Anzahl pro Tag für alles, was Bragnan verlässt, und es kann nichts anderes tun: niemals endgültig löschen, bezahlen, deinen Tresor öffnen oder deine Einstellungen ändern. Du liest das Programm und gibst es frei, bevor es jemals läuft. Es kommt mit kleinen Prüfungen dessen, was es tun muss, die du auch lesen kannst.",
