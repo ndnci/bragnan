@@ -307,8 +307,8 @@ importers:
         specifier: 6.3.1
         version: 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fontsource/stix-two-math':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.0
+        version: 6.0.0
       '@formatjs/intl-datetimeformat':
         specifier: 8.2.3
         version: 8.2.3
@@ -1898,8 +1898,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource/stix-two-math@5.3.1':
-    resolution: {integrity: sha512-PFbVOp3bLbdHizxc82Wv5nI/BiDvF4mNXxxyVDEP1t+3PFKAVhrs+6QvuBmVu9OA8kTkPI13GyrXDjBiwu5mkg==}
+  '@fontsource/stix-two-math@6.0.0':
+    resolution: {integrity: sha512-5wBk3CEJVXBlnl5dOGXzpYh/XKbn3Xf07rr7neLoWhGLYMOJzKj5oXjoc4x0PGaEkYTWh0T8NRH3yAtAcxIGKw==}
 
   '@formatjs/bigdecimal@0.2.12':
     resolution: {integrity: sha512-KSFLj/KBZfanDW3BpMytGLrZFB8gGvxbtJkB2NBkw3SW0nR8Yno2Ea2s62vCFaJ4GHfGMWDoXfBxzpfKwOfgAg==}
@@ -9655,7 +9655,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource/stix-two-math@5.3.1': {}
+  '@fontsource/stix-two-math@6.0.0': {}
 
   '@formatjs/bigdecimal@0.2.12': {}
 
