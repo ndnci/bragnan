@@ -327,6 +327,7 @@ impl Lab {
             embedder: None,
             envelope: self.envelope.clone(),
             outside,
+            plain: Default::default(),
         }
     }
 

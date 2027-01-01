@@ -8,6 +8,167 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.33.0 — 2027-01-01
+
+### Your assistant
+- **Fast mode**: a switch in the **+** of the message box, for when a good answer in a few minutes is better than a complete one later. Bragnan makes a few
+  searches together, opens only the pages that decide, never waits at a limit, and says what it did not check. You can turn it on while it works: it
+  answers with what it has already found. After ten minutes of work, it offers it by itself, and goes on if you do nothing. An administrator can turn it off in Features.
+  ([Fast mode](https://docs.bragnan.com/guide/fast-mode))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a97ec7ce-82b3-4803-97a4-51dc65dd123f"><img src="https://github.com/user-attachments/assets/d896dc98-e123-440a-82cd-fa185fee7fcf" alt="After ten minutes of work, Bragnan offers to answer in fast mode with what it has found" width="720"></picture>
+
+- **Launch a request again**: a button at the top of an answer, and in the menu of your message. One that failed or that you stopped goes on with what it had
+  already found; one that was answered gets another answer, and the arrows under your message go from one to the other. Your message is never sent twice.
+  In a chat app it is `/retry`, in a terminal `bragnan requests retry`.
+  ([Asking again](https://docs.bragnan.com/guide/answers#launch-a-request-again))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1a58d6ca-c98a-469d-bc1c-69f879ee6c31"><img src="https://github.com/user-attachments/assets/66b3696c-9d53-4a91-9858-c203b9b98946" alt="The button that launches a request again, at the top of its answer" width="720"></picture>
+
+- **Accept everything**: a switch in the **+** of the message box. In this conversation, Bragnan stops asking before it acts, and what was waiting for you goes on
+  at once. A label stays on screen as long as it is on, and its cross takes it back. It still asks before paying, before deleting an entry of the vault, before changing
+  the settings of the instance, and when a page tries to steer it. An administrator can turn it off in Features.
+  ([Accept everything](https://docs.bragnan.com/guide/accept-everything))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4f09fb54-0660-4aff-a39a-851122a8847a"><img src="https://github.com/user-attachments/assets/c4c6919a-de28-4d92-9214-ec0ddc3932aa" alt="The switch in the + of the message box: Accept everything, for this conversation" width="720"></picture>
+
+- **What you chose is written above your question**: fast mode, deep research, goal, urgent, the check of the answer, and how much Bragnan thinks. When Bragnan
+  chose a deep research by itself, the label says so and gives its reason.
+- **A long action no longer loses a minute each time**: when one did not fit in a reply (a long program to write, for instance), Bragnan gives itself more room
+  for the rest of the request.
+- **Fixed:** in the phone app, a panel taller than its place could not be moved: its last choices were out of reach.
+
+### Voice
+- **Dictation for everyone, in one place**: an administrator chooses once what writes down what people say: their browser or phone, this server, or a shared
+  provider. Nobody has to add a key or change a setting, and each person can still choose something else for themselves.
+  ([Voice](https://docs.bragnan.com/operations/voice#for-everyone))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/64ce9418-04c8-4dc7-8c23-3888f6ba8122"><img src="https://github.com/user-attachments/assets/f74948cc-ce3b-49ab-b503-54ba57399991" alt="Dictation for everyone, chosen once in Administration, Voice" width="720"></picture>
+
+- **The words appear while you speak**, with the speech of your server too, as long as it keeps up.
+- **A better model for a small server**: Parakeet Ultra writes 25 languages of Europe with fewer mistakes than Whisper base, about twice as fast on two processors.
+  Bragnan advises the model that suits your server and your language, and a window follows its download.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/323313ec-1853-4532-87b5-89739cf736c2"><img src="https://github.com/user-attachments/assets/79f82096-0148-4f11-a364-0d6386ec5eaa" alt="The download of a voice model, followed in its window" width="720"></picture>
+
+- **What writes your words and what reads the answers are two choices**: use your server to dictate, and keep the voice of your phone to listen.
+
+### Files
+- **Files work as on a computer**: icons, a list or details, sorted as you like, with or without hidden files. Choose several with Ctrl, Shift or a frame drawn with the mouse, drag
+  them onto a folder, cut, copy and paste, rename with F2, go back and forward. ([Files](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md))
+
+  | Before | After |
+  | --- | --- |
+  | <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/97071e2d-ab93-4bea-a80d-ac5d8aabaea8"><img src="https://github.com/user-attachments/assets/fa940e51-c505-4d99-98e1-3d38ff95b434" alt="The files, as on a computer: icons, places at the side, favorites" width="340"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c2e56821-24a4-4318-9bc8-0923e8650dd0"><img src="https://github.com/user-attachments/assets/b83b028f-1b11-40ab-a586-a488e7cb4068" alt="The files, as on a computer: icons, places at the side, favorites" width="340"></picture> |
+
+- **Your places at the side**: favorites, recent files, folders as a tree and drives. Folders can be favorites too.
+- **When a name is already there, Bragnan asks**: keep both, replace or skip. What is replaced goes to the trash.
+- What somebody else changes in a shared space, or what Bragnan adds, shows at once.
+- **Your assistant tidies your files**: ask it to sort a folder, and it makes folders, renames, moves and copies, several at once. It asks before putting anything in another space.
+- On your phone, move and copy files and folders, and find the recent ones. In the terminal, `bragnan files mv` and `bragnan files cp`.
+
+### Right-click
+- **A right-click opens a menu, everywhere on the web**: on a file, a task, an automation, a request, an item of the vault, what you can do with it; on an empty place, what the
+  screen offers, such as a new folder, reload, or copy the link to this screen. With the menu key too, and with a long press on a touch screen.
+  In a field, on selected text, on a picture and with Shift held, your browser's menu opens as before. My Bragnan, Profile, turns it off.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/78bd2811-5c02-4947-9737-3ba85d58a990"><img src="https://github.com/user-attachments/assets/6704ff07-fc2f-41d4-83d7-e90979d56887" alt="The menu of a right-click on a task, with the priorities beside it" width="720"></picture>
+
+- **Duplicate a task or an automation**: from its screen or a right-click. A new automation opens filled in, and nothing is made until you save.
+
+### Answers
+- **Maps with streets**: ask for the cafés of a district or a walk between three museums, and the answer shows them on a map you can move and zoom, with their addresses.
+  The streets show once you press "See the streets", because they come from OpenFreeMap, a free service outside your server; your device remembers your choice.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a661e1e0-d04a-4b12-b538-238165ee5ff3"><img src="https://github.com/user-attachments/assets/38dd555c-d400-41d0-a358-faed963d71df" alt="A walk of four stops on a map with streets, in an answer" width="720"></picture>
+
+- **Real places**: the assistant looks for addresses, shops and sights in OpenStreetMap instead of guessing where they are.
+- **Open a place or a whole way** in Google Maps, Apple Maps, Waze or OpenStreetMap, from the web and the phone app.
+- **Bragnan reads the data that sites give**: the feed of a blog or a news site (RSS), and answers in JSON or XML, were refused as "not text". They are read like any page now, and the
+  entries of a feed can be opened next.
+
+### Pages
+- **Ask Bragnan for a page where you make one**: on the web and on the phone, "New page" has a field where you say what you want to see on
+  it, with three ideas to start from. You read the request before you send it.
+  ([Pages](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ad3ad98d-64e0-4334-84ef-6dd202cc9028"><img src="https://github.com/user-attachments/assets/bbe537ce-ad10-45a9-bfea-344ca1504f1f" alt="The form of a new page, with a field to ask Bragnan for it" width="720"></picture>
+
+- **An empty page looks like one**: its small picture is a frame with a plus, and no longer a plain coloured rectangle.
+- **Your files on your pages**: the explorer itself, open on the folder you choose or on the last one, and shortcuts to a file or a folder.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bd32b019-c529-4bd2-97dd-d700722605b2"><img src="https://github.com/user-attachments/assets/1e2b1c46-9f94-4d5b-9727-27448da1e7e8" alt="The files and a shortcut to one, on a page" width="720"></picture>
+
+### Widgets that work together
+- **Data that the widgets of your pages share**: a number of guests, a date, a town, a budget. Write it once in **Settings → Data** of a page, and every widget that uses it
+  follows at once, on your other pages and devices too.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/46f8b9e1-b34f-404a-92e9-c3dc5861ba2e"><img src="https://github.com/user-attachments/assets/2ea11d33-ed7c-402b-a23a-d0969ecc284a" alt="The page of a party: the number of guests moves, and the total and the list follow" width="720"></picture>
+
+- **Computed by itself**: a value can come from a formula (`guests * price + 120`) or from a table (its rows, or the total of a column).
+- **In every widget that can use it**: a **Data** widget with sliders, lists and dates; `{{guests}}` in a note or a title; the weather of a town; a countdown to a day; only the rows of a
+  table that match; the formulas and sliders of a pinned answer.
+- **Bragnan changes it for you**: "we will be 30 at the party" changes one number, and every widget follows. When others see the page, it asks you first.
+- **Settings of a page in one window**: its name and looks, its data, and who sees it.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/6fa45c3c-39e5-4ae5-9512-8e18a17f85d8"><img src="https://github.com/user-attachments/assets/14f66f19-d9f6-4b68-9190-7ce08aecf724" alt="The settings of a page: its data, each with its value and where it is used" width="720"></picture>
+
+### Automations
+- **An automation finishes its work at a better time**: it can write a message at two in the morning and send it at nine, by itself, with the permissions
+  that it already has. What waits is in its history and in the calendar, with what is left to do, and you start it now or cancel it. In a terminal:
+  `bragnan automations later`. ([Finishing later](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#finishing-later))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4a752de1-60b9-429a-8cde-2851a9afb0f8"><img src="https://github.com/user-attachments/assets/ede101c9-7b18-4d61-a59f-517708e8c3a8" alt="The history of an automation: what waits for its time, with what is left to do" width="720"></picture>
+
+- **What an automation finds is never lost**: when it finds something after its last wake of the day, while Bragnan is busy, or once the budget of the month
+  is spent, Bragnan works on it as soon as it can, instead of forgetting it. **Retry** after a failure works on the same finding too.
+
+### Shared spaces, by asking
+- **Ask Bragnan to set up a space for several people**: "make a space for the book club, invite sam@example.org, and put a table of the books in it". It makes the space, invites people, changes
+  a role or removes somebody. ([Your spaces](https://github.com/ndnci/bragnan/blob/main/docs/guide/profile-and-spaces.md#ask-bragnan-to-do-it))
+- **You decide who gets in**: Bragnan shows you each name and each role first, every time, even where you accept everything beforehand.
+- A new table can be made in a shared space, and the list of tables says which ones are shared.
+
+### Everything follows, everywhere
+- **What changes comes by itself, for the rest too**: tasks, files, calendar, birthdays, reminders, health, goals, bank accounts and spending. Tick a task on your
+  phone and the page open on your computer follows, as tables and the inbox did already.
+- **What you are typing stays**: when a task or a file changes elsewhere while you are changing it, what you wrote is kept, and Bragnan tells you. Two people
+  who change different things of the same task both keep their change.
+- **On the phone, a text you are writing in a file is no longer replaced** when the file changes elsewhere.
+
+### The terminal of your server
+- **Send it files**: press *Send a file*, drop them on the terminal, or paste a picture. They land in the folder you are in, and their path is
+  written on the command line. On a phone, it takes your photos, a picture you take now, or your files.
+  ([Terminal of the server](https://github.com/ndnci/bragnan/blob/main/docs/operations/server-terminal.md#sending-files))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0a209e21-da8e-4fbf-b12d-dd1fd8db1887"><img src="https://github.com/user-attachments/assets/48a68ad8-6fea-4a29-91c7-09df8ae6b0cb" alt="The terminal of the server, with a file on its way to it" width="720"></picture>
+
+- **The terminal asks for the code itself**, as `sudo` does, and the code is then good for an hour. An administrator chooses another duration, or a code for
+  each terminal.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/354bdc15-7380-4707-a822-7b3eaa8e1c6d"><img src="https://github.com/user-attachments/assets/ea3199ba-4e7e-4aab-9bd5-13e54aa62ae1" alt="The terminal asks for the code itself, on a line of its own" width="720"></picture>
+
+- Ctrl+V pastes in it.
+- **What you type as soon as a terminal of the server opens is no longer lost**: the first words could disappear while the shell was starting.
+
+### Administration
+- **Installations show where they are**: a science kit opens a window with what its installation writes, line by line, as it happens. Close it and the installation
+  goes on; open it again from the kit, also to read why one failed. The images of the code sandbox (browser, workshop, apps in Rust) have a progress bar with
+  what was received so far, on this server and on your other machines.
+  ([Science kits](https://docs.bragnan.com/operations/kits))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f1b1d425-658e-498b-8c2d-f823f06967b7"><img src="https://github.com/user-attachments/assets/01c7b4c8-87ac-48da-b257-7c7ab062ae27" alt="The installation of a science kit, with what it writes as it happens" width="720"></picture>
+
+- **The administration asks for your password when it needs it**: ten minutes after you signed in, a change that asks for it could be refused without a word
+  when its page was already open. The field now comes by itself, and nothing you wrote is lost.
+- **The memory of each part is said in full**: what it takes at rest, the most it can take, and what that depends on. The speech of the server takes about 75 MB
+  while nobody speaks, not 2 GB.
+- **What is off says how to turn it on**: an administrator gets a button that opens the right screen, and anybody else asks the administrators from there.
+
+### Your home screen
+- **The page no longer goes down with the sphere**: when a phone or a computer took its graphics back just as the sphere was being made, "This page couldn't load" was shown
+  instead of Bragnan. The sphere is made again, and the page stays.
+
 ## 0.32.1 — 2026-12-31
 
 ### Bragnan on your phone, from the browser

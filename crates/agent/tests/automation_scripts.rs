@@ -14,7 +14,7 @@ use bragnan_agent::policy;
 use bragnan_agent::runs::{self, RunJob, StartRun};
 use bragnan_agent::script_grants;
 use bragnan_agent::tools::{Effect, Registry, Risk, ToolDef};
-use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
+use bragnan_automations::engine::{self, Program, RunStarter, ScriptFuture, StartFuture};
 use bragnan_automations::script::{self as scripts, Draft, Permission};
 use bragnan_automations::{self as automations, Action, CatchUp, Concurrency, Definition, Trigger};
 use bragnan_core::config::Mode;
@@ -77,7 +77,7 @@ impl RunStarter for Waking {
         })
     }
 
-    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest, _beside: Option<Uuid>) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest, _of: Program) -> ScriptFuture<'a> {
         Box::pin(async move {
             assert_eq!(req.allow.as_deref(), Some(&["jobs.example".to_owned()][..]));
             let result = json!({
@@ -145,6 +145,7 @@ fn job_watch() -> (Definition, Draft) {
             per_day: 2,
             label: "Job applications".into(),
         }],
+        uses: vec![],
         place: Default::default(),
         minutes: None,
     };

@@ -106,7 +106,7 @@ pub(crate) fn named_as(all: &[Connection]) -> String {
 }
 
 /// The connection the assistant names, or why there is none.
-pub(super) async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
+pub(crate) async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
     let name = text(args, "api").unwrap_or_default();
     let mut tx = ctx.db.scoped(ctx.scope).await?;
     let all = store::list(&mut tx).await?;
@@ -664,6 +664,11 @@ impl CallTool {
             r = caller.send(&c, &target, args) => r?,
             () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
         };
+        ctx.plain.give(|| {
+            let body = serde_json::from_str(&answer.body).unwrap_or_else(|_| json!(answer.body));
+            let body = text(args, "pick").and_then(|p| body.pointer(p).cloned()).unwrap_or(body);
+            json!({ "status": answer.status, "body": body, "cut": answer.truncated, "retry_after": answer.retry_after })
+        });
         Ok(ToolOutput {
             content: written(&c, &target, &self.private, &answer, text(args, "pick"))?,
             summary: said!(

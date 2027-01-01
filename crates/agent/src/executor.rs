@@ -4693,6 +4693,7 @@ impl AgentLoop<'_> {
                 embedder: self.embedder.clone(),
                 envelope: self.envelope.clone(),
                 outside: false,
+                plain: Default::default(),
             };
             let def = crate::tools::for_call(t.as_ref(), &args);
             let checked = self.kept_for_checks(&def, &args);
@@ -4767,6 +4768,7 @@ impl AgentLoop<'_> {
             embedder: self.embedder.clone(),
             envelope: self.envelope.clone(),
             outside,
+            plain: Default::default(),
         };
 
         if let Err(msg) = crate::tools::validate(&def, &args) {
@@ -5058,7 +5060,7 @@ impl AgentLoop<'_> {
         let checked = self.kept_for_checks(&def, &args);
         let call = match answers {
             Some(answers) => tool.call_answered(ctx, args, answers),
-            None => tool.call(ctx, args),
+            None => tool.call_among(ctx, args, self.every_tool.unwrap_or(&self.registry)),
         };
         let mut calling = pin!(tokio::time::timeout(
             def.timeout,
@@ -5677,6 +5679,7 @@ impl AgentLoop<'_> {
             embedder: self.embedder.clone(),
             envelope: self.envelope.clone(),
             outside: true,
+            plain: Default::default(),
         };
         // It gets its step once it is known to ask.
         let before = ctx(uuid::Uuid::nil());

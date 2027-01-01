@@ -708,6 +708,7 @@ async fn hand(
         embedder: None,
         envelope: env(),
         outside: true,
+        plain: Default::default(),
     };
     let tool = registry.get(tool).unwrap();
     let said = tool.call(ctx, args).await;

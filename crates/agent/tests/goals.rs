@@ -356,6 +356,7 @@ async fn call(db: &Db, me: Scope, run: Uuid, tool: &str, args: Value) -> Result<
         embedder: None,
         envelope: env(),
         outside: false,
+        plain: Default::default(),
     };
     let tools = Registry::builtin();
     let out = tools.get(tool).unwrap().call(ctx, args).await;

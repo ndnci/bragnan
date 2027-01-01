@@ -5466,7 +5466,8 @@
         "with_brief": "fortalt i morgenoverblikket"
       },
       "openRequest": "Åbn anmodningen",
-      "goPast": "Lad den gå forbi grænserne"
+      "goPast": "Lad den gå forbi grænserne",
+      "openUsed": "Se, hvad den gjorde i Bragnan"
     },
     "byAgentInfo": "Din assistent oprettede denne automatisering. Du kan ændre eller slette den som din egen.",
     "pausedInfo": "Den kører ikke, før du tænder den igen.",
@@ -5495,6 +5496,23 @@
         "workshop": "ved siden af dit værksted, i højst {minutes, plural, one {# minut} other {# minutter}}. Det bruger softwaren installeret der, kan læse dets filer uden at ændre dem og gemmer sine egne filer.",
         "workshopOnline": "Det når også de ovenstående websteder: det, der er i dit værksted, kan blive sendt til dem."
       },
+      "uses": {
+        "label": "I Bragnan, af sig selv:",
+        "find_rows": "læser tabellen “{name}”",
+        "save_rows": "tilføjer og ændrer rækker i tabellen “{name}”",
+        "list_tasks": "læser dine opgaver",
+        "create_task": "opretter opgaver",
+        "update_task": "ændrer dine opgaver",
+        "find_files": "leder efter dine filer på navn",
+        "read_file": "læser dine filer",
+        "write_file": "skriver tekstfiler i dine Filer",
+        "calendar_list_events": "læser dine kalendere",
+        "calendar_create_event": "tilføjer begivenheder til dine kalendere, {count, plural, one {højst én gang om dagen} other {højst # gange om dagen}}",
+        "api_read": "læser fra {name}, med nøglen opbevaret i din boks",
+        "api_write": "sender til {name} ({operation}), {count, plural, one {højst én gang om dagen} other {højst # gange om dagen}}",
+        "online": "Det når også de ovenstående websteder: det, som det læser her, kan blive sendt til dem.",
+        "would": "Intet blev ændret eller sendt under testen. I virkeligheden ville programmet have gjort dette:"
+      },
       "wakes": "Vækker Bragnan:",
       "wakesPerDay": "{count, plural, one {højst én gang om dagen} other {højst # gange om dagen}}",
       "noWakes": "aldrig",
@@ -5518,7 +5536,7 @@
       "waiting": "Venter på dig",
       "waitingInfo": "Intet nyt kører, før du godkender. Indtil da fortsætter den allerede godkendte version, hvis nogen, med at køre.",
       "whyNew": "Hvorfor der er en ny version",
-      "approveHint": "Godkendelse lader dette program køre efter dets tidsplan, nå kun disse websteder og vække Bragnan som beskrevet ovenfor. Hver ændring spørger dig igen, medmindre du vælger Altid.",
+      "approveHint": "Når du godkender, kan dette program køre efter sin tidsplan, kun nå disse websteder, kun gøre det ovenstående i Bragnan og vække Bragnan som beskrevet. Hver ændring spørger dig igen, medmindre du vælger Altid.",
       "approve": "Godkend",
       "approvedAlways": "Godkendt. De næste versioner kører uden at spørge dig, inden for disse grænser.",
       "alwaysStillAsks": "Du lader nye versioner køre uden at spørge. Denne spørger stadig: den går længere end den version, du godkendte, eller dens test er ikke bestået.",
@@ -6336,7 +6354,8 @@
       "task": "Opgave overladt til Bragnan",
       "goal": "Omgang af et mål",
       "reading": "Læser et dokument",
-      "memory": "Læser dagen igen, rydder op i hukommelsen"
+      "memory": "Læser dagen igen, rydder op i hukommelsen",
+      "program": "Program for en automatisering"
     },
     "steps": "{count, plural, one {# trin} other {# trin}}",
     "helpers": "{count, plural, one {# hjælper} other {# hjælpere}}",
@@ -13968,7 +13987,7 @@
       "change_automation": "Ændrer navnet, anmodningen, tiden eller ordene i en automatisering, om du kun hører om det nye, om den går forbi grænserne for én anmodning, eller sætter den på pause og tænder den igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program og accepterer aldrig på dine vegne en ændring, som Bragnan foreslår.",
       "finish_later": "En automatisering, der skal vente på et bedre tidspunkt, f.eks. om morgenen, tager sit arbejde op igen på det tidspunkt, inden for {$putOffDays} dage. Den beholder de samme tilladelser og det samme budget og opretter aldrig en ny automatisering. Det samme arbejde kan udsættes {$putOffTimes} gange i træk. Det, der venter, står i automatiseringens historik, hvor du kan starte det nu eller annullere det.",
       "set_morning_brief": "Indstiller tidspunktet og dagene for dit morgenoverblik, hvad det ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke), hvad du ønsker mere af, og om det går forbi grænserne for én anmodning, eller sætter det på pause. Der er ét for hver person. Du godkender hver ændring, før den gælder, og hvert overblik er en anmodning til din model. Det fjerner aldrig dit overblik eller dets historik: det gør du på dets skærm.",
-      "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Du læser programmet og godkender det, før det nogensinde kører.",
+      "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Det kan også bruge Bragnan af sig selv: læse eller udfylde en af dine tabeller, oprette en opgave, læse en fil, kalde en tjeneste, du har tilknyttet. Hver af disse er listet på kortet, du godkender, med hvor mange gange om dagen for det, der forlader Bragnan, og det kan intet andet: aldrig slette for altid, betale, åbne din boks eller ændre dine indstillinger. Du læser programmet og godkender det, før det nogensinde kører.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",
@@ -14035,7 +14054,7 @@
       "show_in_app": "Viser dig, hvor noget er i Bragnan: åbner den rigtige skærm og fremhæver knappen eller indstillingen med et par ord ved siden af. Den klikker aldrig for dig.",
       "view_help": "Læser i Bragnan selv, hvordan et diagram, en tabel, et diagram, et kort, en formular eller en anden tegning skrives, før det sættes ind i et svar. Det læser intet af dit, sender intet og ændrer intet.",
       "request_feature": "Når din anmodning har brug for noget, der er slået fra eller ikke opsat her (kørsel af kode, internetadgang til programmer, browseren, apps i Rust, værkstedet, websøgning, stemme, en chat-app, et videnskabssæt), spørger den efter det i stedet for at give op. Du godkender hver gang. Hvis du er administrator, aktiverer godkendelse en funktion i kodesandkassen for alle på denne Bragnan; for de andre giver den dig linket til deres skærm. Hvis du ikke er, modtager dine administratorer anmodningen med den viste begrundelse og beslutter. Den kan aldrig slå noget til af sig selv.",
-      "test_automation_script": "Prøver programmet for en automatisering én gang, isoleret og kun med adgang til sine egne sider, for at se hvad det ville gøre. Ingen underrettes, og intet gemmes.",
+      "test_automation_script": "Prøver programmet for en automatisering én gang, isoleret og kun med adgang til sine egne sider, for at se hvad det ville gøre. Det, det bruger i Bragnan, læses faktisk, og bliver aldrig ændret eller sendt: du ser, hvad det ville have gjort. Ingen underrettes, og intet gemmes.",
       "update_automation_script": "Skriver en ny version af programmet for en automatisering. Den venter på din godkendelse, og den version du godkendte før, fortsætter med at køre indtil da.",
       "update_plan": "Skriver trinene for en længere opgave, som du følger på skærmen, og markerer dem eller ændrer dem efterhånden som arbejdet skrider frem. Den handler ikke på noget andet.",
       "update_task": "Ændrer en af dine opgaver: titel, noter, status, prioritet, dato, fremskridt eller liste. En opgave, der venter på andre, kan ikke markeres som færdig før dem.",
@@ -16449,7 +16468,7 @@
       "agent_import_undo": "Fjerner, hvad en import bragte",
       "automations_care": "Leder efter automationer at forbedre",
       "automations_care_one": "Ser over en automation",
-      "automations_program": "Kører programmet for en automatisering ved siden af et værksted",
+      "automations_program": "Kørsel af programmet for en automatisering",
       "backups_make": "Sikkerhedskopierer et medlems data",
       "backups_restore": "Gendanner et medlems sikkerhedskopi",
       "apps_publications_check": "Spørger kataloget, hvad det besluttede",
@@ -17747,7 +17766,8 @@
       "ctrl": "Holdes kun til næste tast: denne, derefter C, stopper den kommando, der kører.",
       "send": "Lægger filer fra denne enhed på serveren i den mappe, terminalen er i, og skriver deres sti på kommandolinjen. Ingen andre filer erstattes. Du kan også trække filer hen på terminalen eller indsætte et billede i den."
     },
-    "filesPaste": "Sæt her det, du klippede eller kopierede. Det, du klippede, forlader den mappe, det var i; det, du kopierede, bliver også der."
+    "filesPaste": "Sæt her det, du klippede eller kopierede. Det, du klippede, forlader den mappe, det var i; det, du kopierede, bliver også der.",
+    "openUsed": "Viser hver ting, programmet læste, ændrede eller sendte af sig selv i Bragnan under denne kørsel."
   },
   "asGoal": {
     "title": "Mål",

@@ -141,6 +141,7 @@ impl World {
             embedder: None,
             envelope: env(),
             outside,
+            plain: Default::default(),
         };
         match Registry::builtin().get(name).unwrap().call(ctx, args).await {
             Ok(out) => Ok(out),

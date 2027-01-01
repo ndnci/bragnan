@@ -6,17 +6,21 @@ use std::future::Future;
 use std::pin::Pin;
 
 use bragnan_agent::RUN_QUEUE;
+use bragnan_agent::memory::Embedders;
+use bragnan_agent::program_uses::Desk;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sandbox_features::{self, Features};
+use bragnan_agent::tools::Registry;
 use bragnan_agent::workshops::Bench;
-use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
-use bragnan_automations::script;
+use bragnan_automations::engine::{self, Program as Asked, RunStarter, ScriptFuture, StartFuture};
+use bragnan_automations::script::{self, Place};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope};
 use bragnan_net::way_out::Written;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
-use bragnan_sandbox::RunRequest;
+use bragnan_sandbox::asking::Answers;
 use bragnan_sandbox::client::SandboxClient;
+use bragnan_sandbox::{RunRequest, RunResult};
 use bragnan_vault::Envelope;
 use bragnan_ways_out::{Tunnels, Use};
 use uuid::Uuid;
@@ -36,9 +40,42 @@ pub struct AgentStarter {
     pub tunnels: Option<Tunnels>,
     /// The instance has the morning brief.
     pub briefs: bool,
+    /// What the programs may use, among the tools of the assistant (ADR-0290).
+    pub tools: Registry,
+    pub embedders: Embedders,
 }
 
 impl AgentStarter {
+    async fn run(
+        &self,
+        sandbox: &SandboxClient,
+        scope: Scope,
+        req: &RunRequest,
+        of: &Asked,
+        answers: Option<&dyn Answers>,
+    ) -> Result<RunResult, Error> {
+        match (of.place, answers) {
+            (Place::Workshop, _) => {
+                let bench = Bench {
+                    db: &self.db,
+                    client: sandbox,
+                    scope,
+                };
+                bench.beside(of.automation_id, req, answers).await
+            }
+            (Place::Sandbox, Some(answers)) => sandbox.run_asking(req, answers).await,
+            (Place::Sandbox, None) => sandbox.run(req).await,
+        }
+    }
+
+    /// The tools that the role of the person allows (ADR-0096).
+    async fn tools(&self, scope: Scope) -> Result<Registry, Error> {
+        let mut tx = self.db.scoped(scope).await?;
+        let role = bragnan_db::capabilities(&mut tx).await?;
+        tx.commit().await.map_err(bragnan_db::db_err)?;
+        Ok(self.tools.for_role(role))
+    }
+
     /// The way out of the programs of the owner (ADR-0137). One that does not open now is tried later with
     /// the program: nothing goes directly in its place.
     async fn way_out(&self, scope: Scope) -> Result<Option<Written>, Error> {
@@ -97,14 +134,14 @@ impl RunStarter for AgentStarter {
 
     /// The program reaches only its approved sites that the instance allows as well, and none
     /// when the instance gives the sandbox no internet access.
-    fn run_script<'a>(&'a self, scope: Scope, mut req: RunRequest, beside: Option<Uuid>) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, scope: Scope, mut req: RunRequest, of: Asked) -> ScriptFuture<'a> {
         Box::pin(async move {
             let Some(sandbox) = &self.sandbox else {
                 return Err(refused("missing"));
             };
             let pool = self.db.system();
             let features = sandbox_features::for_instance(pool, self.initial).await?;
-            if beside.is_some() && !(features.workshop && sandbox.workshop()) {
+            if of.place == Place::Workshop && !(features.workshop && sandbox.workshop()) {
                 return Err(refused("no_workshop"));
             }
             if let Some(approved) = req.allow.take() {
@@ -123,15 +160,29 @@ impl RunStarter for AgentStarter {
             if req.network {
                 req.out = self.way_out(scope).await?;
             }
-            let Some(home) = beside else {
-                return sandbox.run(&req).await;
-            };
-            let bench = Bench {
-                db: &self.db,
-                client: sandbox,
+            if of.uses.is_empty() {
+                return self.run(sandbox, scope, &req, &of, None).await;
+            }
+            let tools = self.tools(scope).await?;
+            let embedder = self.embedders.for_search(&self.db, scope).await;
+            let desk = Desk::new(
+                &self.db,
+                &self.envelope,
+                embedder,
+                &tools,
                 scope,
-            };
-            bench.beside(home, &req).await
+                of.automation_id,
+                of.uses.clone(),
+                None,
+            )
+            .of(of.run);
+            let done = self.run(sandbox, scope, &req, &of, Some(&desk)).await;
+            let did = desk.end().await?;
+            // What it did is not done again: this run is over, whatever stopped it.
+            if done.is_err() && did.run.is_some() {
+                return Err(refused("interrupted"));
+            }
+            done
         })
     }
 }
@@ -144,6 +195,8 @@ pub struct Tick {
     pub envelope: Envelope,
     pub tunnels: Option<Tunnels>,
     pub briefs: bool,
+    pub tools: Registry,
+    pub embedders: Embedders,
 }
 
 impl Tick {
@@ -156,6 +209,8 @@ impl Tick {
             envelope: self.envelope,
             tunnels: self.tunnels,
             briefs: self.briefs,
+            tools: self.tools,
+            embedders: self.embedders,
         }
     }
 }

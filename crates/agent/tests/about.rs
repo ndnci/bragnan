@@ -65,6 +65,7 @@ async fn said(db: &Db, who: Scope, tool: &str, args: Value) -> String {
         embedder: None,
         envelope: env(),
         outside: false,
+        plain: Default::default(),
     };
     let tools = registry();
     let tool = Arc::clone(tools.get(tool).unwrap());

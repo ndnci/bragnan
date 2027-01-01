@@ -5466,7 +5466,8 @@
         "with_brief": "səhər xülasəsində deyilib"
       },
       "openRequest": "Sorğunu aç",
-      "goPast": "Hüdudları aşmasına icazə ver"
+      "goPast": "Hüdudları aşmasına icazə ver",
+      "openUsed": "Bragnan-da nə etdiyini görün"
     },
     "byAgentInfo": "Köməkçiniz bu avtomatlaşdırmanı yaratdı. Siz onu özünüzünkü kimi dəyişə və ya silə bilərsiniz.",
     "pausedInfo": "Siz onu yenidən aktivləşdirənə qədər işləməyəcək.",
@@ -5495,6 +5496,23 @@
         "workshop": "emalatxananızın yanında, ən çoxu {minutes, plural, one {# dəqiqə} other {# dəqiqə}}. Orada quraşdırılmış proqram təminatından istifadə edir, fayllarını dəyişmədən oxuya bilir və öz fayllarını saxlayır.",
         "workshopOnline": "O, həmçinin yuxarıdakı saytlara çatır: emalatxananızda olanlar onlara göndərilə bilər."
       },
+      "uses": {
+        "label": "Bragnan-da, özü tərəfindən:",
+        "find_rows": "“{name}” cədvəlini oxuyur",
+        "save_rows": "“{name}” cədvəlinin sətirlərini əlavə edir və dəyişdirir",
+        "list_tasks": "tapşırıqlarınızı oxuyur",
+        "create_task": "tapşırıqlar yaradır",
+        "update_task": "tapşırıqlarınızı dəyişdirir",
+        "find_files": "fayllarınızı adına görə axtarır",
+        "read_file": "fayllarınızı oxuyur",
+        "write_file": "Fayllarınızda mətn faylları yazır",
+        "calendar_list_events": "təqvimlərinizi oxuyur",
+        "calendar_create_event": "təqvimlərinizə hadisələr əlavə edir, {count, plural, one {gündə ən çox bir dəfə} other {gündə ən çox # dəfə}}",
+        "api_read": "{name} xidmətindən oxuyur, açar seyfinizdə saxlanılır",
+        "api_write": "{name} xidmətinə göndərir ({operation}), {count, plural, one {gündə ən çox bir dəfə} other {gündə ən çox # dəfə}}",
+        "online": "O, həmçinin yuxarıdakı saytlara çatır: burada oxuduqları onlara göndərilə bilər.",
+        "would": "Sınaq zamanı heç nə dəyişdirilmədi və göndərilmədi. Həqiqi işləmədə proqram bunları edərdi:"
+      },
       "wakes": "Bragnanı oyandırır:",
       "wakesPerDay": "{count, plural, one {gündə ən çox bir dəfə} other {gündə ən çox # dəfə}}",
       "noWakes": "heç vaxt",
@@ -5518,7 +5536,7 @@
       "waiting": "Sizi gözləyir",
       "waitingInfo": "Siz təsdiq etməyincə heç bir yenilik işləməyəcək. O vaxta qədər, əgər varsa, artıq təsdiqlənmiş versiya işləməyə davam edir.",
       "whyNew": "Niyə yeni versiya var",
-      "approveHint": "Təsdiqləmək bu proqramın öz cədvəli üzrə işləməsinə, yalnız bu saytlara çatmasına və yuxarıda yazıldığı kimi Bragnanı oyatmasına imkan verir. Hər dəyişiklik sizi yenidən soruşur, “Həmişə” seçməsəniz.",
+      "approveHint": "Təsdiq etmək bu proqrama öz cədvəli üzrə işləməyə, yalnız bu saytlara çatmağa, Bragnan-da yalnız yuxarıda göstərilənləri etməyə və Bragnan-ı yazıldığı kimi oyatmağa imkan verir. Hər dəyişiklik sizdən yenidən soruşur, əgər Həmişə seçməsəniz.",
       "approve": "Təsdiq et",
       "approvedAlways": "Təsdiqləndi. Növbəti versiyalar sizi soruşmadan, bu məhdudiyyətlər daxilində işləyir.",
       "alwaysStillAsks": "Yeni versiyaların soruşmadan işləməsinə icazə verdiniz. Bu versiya hələ də soruşur: təsdiqlədiyiniz versiyadan daha irəli gedir və ya testi keçməyib.",
@@ -6336,7 +6354,8 @@
       "task": "Bragnana buraxılmış tapşırıq",
       "goal": "Məqsədin dönüşü",
       "reading": "Sənədin oxunması",
-      "memory": "Günü yenidən oxumaq, xatirəni səliqəyə salmaq"
+      "memory": "Günü yenidən oxumaq, xatirəni səliqəyə salmaq",
+      "program": "Avtomatlaşdırmanın proqramı"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
@@ -13968,7 +13987,7 @@
       "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, yalnız yeni olanı eşitmək istədiyinizi, bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə salıb yenidən işə saldığını dəyişir. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan qəbul etmir.",
       "finish_later": "Daha əlverişli vaxtı, məsələn, səhəri gözləməli olan avtomatlaşdırma işini həmin vaxt {$putOffDays} gün ərzində yenidən götürür. O, eyni icazələri və eyni büdcəni saxlayır və heç vaxt başqa avtomatlaşdırma yaratmır. Eyni iş ardıcıl olaraq {$putOffTimes} dəfə təxirə salına bilər. Gözləyən iş avtomatlaşdırmanın tarixçəsində olur, orada onu indi başlada və ya ləğv edə bilərsiniz.",
       "set_morning_brief": "Səhər brifinqinizin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələnlər qutusu), nədən daha çox istədiyinizi və bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə saldığını təyin edir. Hər şəxs üçün biri var. Hər dəyişikliyi tətbiq olunmazdan əvvəl təsdiq edirsiniz və hər brifinq modelinizə bir sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında siz edirsiniz.",
-      "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
+      "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. O, həmçinin Bragnan-dan özü istifadə edə bilər: cədvəllərinizdən birini oxuya və ya doldura, tapşırıq yarada, fayl oxuya, qoşduğunuz xidmətə müraciət edə bilər. Bunların hər biri təsdiq etdiyiniz kartda göstərilir, Bragnan-dan çıxanlar üçün gündə neçə dəfə olduğu da yazılır və o, başqa heç nə edə bilməz: heç vaxt həmişəlik silmir, ödəniş etmir, seyfinizi açmır və parametrlərinizi dəyişmir. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
       "create_task": "Sizin üçün tapşırıq əlavə edir, qeydlər, tarix, prioritet, siyahı, etiketlər, xatırlatma və ya ana tapşırıq ilə. İstəmədiyiniz tapşırıq yalnız təklif olunur: onu qəbul edənədək gələnlər qutunuzda gözləyir.",
@@ -14035,7 +14054,7 @@
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
       "request_feature": "Sorğunuz burada söndürülmüş və ya qurulmamış bir şeyə ehtiyac duyduğunda (kod işlətmə, proqramlar üçün internet girişi, brauzer, Rust tətbiqləri, emalatxana, veb axtarış, səs, söhbət tətbiqi, elm dəsti), təslim olmaq əvəzinə onu tələb edir. Siz hər dəfə təsdiqləyirsiniz. Əgər administratorsunuzsa, təsdiqləmək kod qum qutusunun bir xüsusiyyətini bu Bragnandakı hər kəs üçün aktiv edir; digərləri üçün sizə onların ekranının linkini verir. Əgər deyilsinizsə, administratorlarınız səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə heç nəyi aktiv edə bilməz.",
-      "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Heç kimə xəbər verilmir və heç nə saxlanmır.",
+      "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Bragnan-da istifadə etdikləri həqiqətən oxunur, amma heç vaxt dəyişdirilmir və göndərilmir: nə etmiş olacağını görürsünüz. Heç kimə xəbər verilmir və heç nə saxlanmır.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır. Təsdiqinizi gözləyir və əvvəl təsdiq etdiyiniz versiya o vaxta qədər işləməyə davam edir.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır, siz onu ekranda izləyir və iş davam etdikcə onları işarələyir və ya dəyişirsiniz. Başqa heç nəyə təsir etmir.",
       "update_task": "Tapşırıqlarınızdan birini dəyişir: başlıq, qeydlər, status, prioritet, tarix, irəliləyiş və ya siyahı. Başqalarını gözləyən tapşırıq onlardan əvvəl tamamlanmış kimi qeyd oluna bilməz.",
@@ -16449,7 +16468,7 @@
       "agent_import_undo": "Bir idxalın gətirdikləri götürülür",
       "automations_care": "Yaxşılaşdırmaq üçün avtomatlaşdırmalar axtarılır",
       "automations_care_one": "Bir avtomatlaşdırmaya nəzarət",
-      "automations_program": "Avtomatlaşdırma proqramını emalatxananın yanında icra etmək",
+      "automations_program": "Avtomatlaşdırmanın proqramını işlətmək",
       "backups_make": "Üzvün məlumatlarının ehtiyat nüsxəsi yaradılır",
       "backups_restore": "Üzvün ehtiyat nüsxəsi geri qaytarılır",
       "apps_publications_check": "Kataloqdan onun nə qərara gəldiyini soruşmaq",
@@ -17747,7 +17766,8 @@
       "ctrl": "Yalnız növbəti düymə üçün saxlanılır: əvvəlcə bu, sonra C işləyən əmri dayandırır.",
       "send": "Bu cihazın fayllarını serverə, terminalın yerləşdiyi qovluğa qoyur və onların yolunu əmr sətrində yazır. Başqa heç bir fayl dəyişdirilmir. Faylları terminala da ata bilərsiniz və ya ona şəkil yapışdıra bilərsiniz."
     },
-    "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır."
+    "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır.",
+    "openUsed": "Bu işləmə zamanı proqramın Bragnan-da özü oxuduğu, dəyişdirdiyi və ya göndərdiyi hər şeyi göstərir."
   },
   "asGoal": {
     "title": "Məqsəd",

@@ -431,6 +431,7 @@ async fn the_assistant_trains_and_asks() {
             embedder: None,
             envelope: common::env(),
             outside: false,
+            plain: Default::default(),
         };
         tool.call(ctx, args).await
     };

@@ -20,7 +20,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::StepStatus;
 use crate::runs::{self, Outcome};
 use crate::steps::{self, ToolResultRecord};
-use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, mcp::is_mcp_tool};
+use crate::tools::{Effect, Plain, Registry, Risk, Subject, Tool, ToolCtx, ToolDef, mcp::is_mcp_tool};
 
 /// What the caller's credentials allow.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -115,127 +115,168 @@ pub async fn call(
         }
     }
 
-    // The checks people wrote: what one of them asks cannot be asked from here either (ADR-0212).
-    let checks = registry.own_checks().filter(|_| !def.internal);
-    if let Some(runtime) = checks {
-        let action = own_checks::Action {
-            def: &def,
-            args: &args,
-            run: None,
-        };
-        match own_checks::before(db, scope, runtime, &action).await? {
-            Verdict::Pass => {}
-            Verdict::Refuse(why) => return Ok(CallResult::refused(format!("Not allowed: {why}"))),
-            Verdict::Ask(why) | Verdict::Failed(why) => {
-                return Ok(CallResult::refused(format!(
-                    "“{}” needs the person's approval, which cannot be given from here: a check that they or \
-                     their administrator wrote asks for it ({why}).",
-                    def.title
-                )));
-            }
-        }
-    }
-    let checked = checks.map(|runtime| (runtime, args.clone()));
-    let changed = async |content: String| match &checked {
-        Some((runtime, args)) => {
-            let action = own_checks::Action {
-                def: &def,
-                args,
-                run: None,
-            };
-            own_checks::after(db, scope, runtime, &action, content).await
-        }
-        None => Ok(content),
-    };
-
-    let run = runs::start_mcp(db, scope).await?;
-    let call_id = "mcp";
-    let step = steps::tool_step(db, scope, run.id, call_id, def.title, def.name).await?;
-    let ctx = ToolCtx {
-        db: db.clone(),
-        scope,
-        run_id: run.id,
-        step_id: step.id,
-        idempotency_key: format!("{}:{call_id}", run.id),
-        cancel: CancellationToken::new(),
+    let who = Outside {
+        db,
+        envelope,
         embedder,
-        envelope: envelope.clone(),
-        // What another app writes is outside content.
-        outside: true,
+        registry,
+        scope,
     };
-    let outcome = tokio::time::timeout(def.timeout, tool.call(ctx, args)).await;
-    let (status, summary, record): (StepStatus, String, ToolResultRecord) = match outcome {
-        Ok(Ok(out)) => {
-            let mut tx = db.scoped(scope).await?;
-            policy::consume(&mut tx, def.name).await?;
-            tx.commit().await.map_err(db_err)?;
-            let text: String = changed(out.content)
-                .await?
-                .chars()
-                .take(crate::executor::MAX_TOOL_OUTPUT_CHARS)
-                .collect();
-            (
-                StepStatus::Succeeded,
-                out.summary.to_string(),
-                ToolResultRecord {
-                    content: text,
-                    is_error: false,
-                    subject: None,
-                    blocked: None,
-                    trap: None,
-                },
-            )
-        }
-        Ok(Err(e)) => (
-            StepStatus::Failed,
-            e.shown().to_owned(),
-            ToolResultRecord {
-                content: changed(e.told()).await?,
-                is_error: true,
-                blocked: None,
-                trap: None,
-                subject: e.into_subject(),
-            },
-        ),
-        Err(_) if def.effect == Effect::Read => (
-            StepStatus::Failed,
-            "Timed out.".into(),
-            ToolResultRecord {
-                content: "The action timed out.".into(),
-                is_error: true,
-                subject: None,
-                blocked: None,
-                trap: None,
-            },
-        ),
-        Err(_) => (
-            StepStatus::Uncertain,
-            "Timed out: whether this action took effect is unknown.".into(),
-            ToolResultRecord {
-                content: "The action timed out; whether it took effect is uncertain. Do not repeat it."
-                    .into(),
-                is_error: true,
-                subject: None,
-                blocked: None,
-                trap: None,
-            },
-        ),
-    };
-    steps::finish_tool(db, scope, run.id, step.id, status, &summary, &record).await?;
-    let finished = if record.is_error {
+    if let Some(why) = who.held_back(&def, &args).await? {
+        return Ok(CallResult::refused(why));
+    }
+    let run = runs::start_mcp(db, scope).await?;
+    let done = who
+        .carry_out(run.id, "mcp", tool.as_ref(), &def, args, Plain::default())
+        .await?;
+    let finished = if done.record.is_error {
         Outcome::Failed {
             code: "tool_failed".into(),
-            message: summary,
+            message: done.summary,
         }
     } else {
         Outcome::Succeeded
     };
     runs::finish(db, scope, run.id, finished).await?;
     Ok(CallResult {
-        text: record.content,
-        is_error: record.is_error,
+        text: done.record.content,
+        is_error: done.record.is_error,
         run_id: Some(run.id),
     })
+}
+
+/// Who calls a tool from outside a conversation: another app, or the program of an automation (ADR-0290).
+pub(crate) struct Outside<'a> {
+    pub db: &'a Db,
+    pub envelope: &'a Envelope,
+    pub embedder: Option<SharedEmbedder>,
+    pub registry: &'a Registry,
+    pub scope: Scope,
+}
+
+/// How a call ended, kept with its step.
+pub(crate) struct Done {
+    pub summary: String,
+    /// What it made or changed.
+    pub subject: Option<Subject>,
+    pub record: ToolResultRecord,
+}
+
+impl Outside<'_> {
+    /// Why a check that people wrote stops this call, if one does: what it asks cannot be asked from here either (ADR-0212).
+    pub async fn held_back(&self, def: &ToolDef, args: &Value) -> Result<Option<String>, Error> {
+        let Some(runtime) = self.registry.own_checks().filter(|_| !def.internal) else {
+            return Ok(None);
+        };
+        let action = own_checks::Action { def, args, run: None };
+        Ok(
+            match own_checks::before(self.db, self.scope, runtime, &action).await? {
+                Verdict::Pass => None,
+                Verdict::Refuse(why) => Some(format!("Not allowed: {why}")),
+                Verdict::Ask(why) | Verdict::Failed(why) => Some(format!(
+                    "“{}” needs the person's approval, which cannot be given from here: a check that they or their \
+                 administrator wrote asks for it ({why}).",
+                    def.title
+                )),
+            },
+        )
+    }
+
+    /// Calls a tool that may run, as a step of `run_id`.
+    pub async fn carry_out(
+        &self,
+        run_id: uuid::Uuid,
+        call_id: &str,
+        tool: &dyn Tool,
+        def: &ToolDef,
+        args: Value,
+        plain: Plain,
+    ) -> Result<Done, Error> {
+        let (db, scope) = (self.db, self.scope);
+        let checked = self
+            .registry
+            .own_checks()
+            .filter(|_| !def.internal)
+            .map(|runtime| (runtime, args.clone()));
+        let changed = async |content: String| match &checked {
+            Some((runtime, args)) => {
+                let action = own_checks::Action { def, args, run: None };
+                own_checks::after(db, scope, runtime, &action, content).await
+            }
+            None => Ok(content),
+        };
+        let step = steps::tool_step(db, scope, run_id, call_id, def.title, def.name).await?;
+        let ctx = ToolCtx {
+            db: db.clone(),
+            scope,
+            run_id,
+            step_id: step.id,
+            idempotency_key: format!("{run_id}:{call_id}"),
+            cancel: CancellationToken::new(),
+            embedder: self.embedder.clone(),
+            envelope: self.envelope.clone(),
+            // What another app writes is outside content, and so is what a program read somewhere.
+            outside: true,
+            plain,
+        };
+        let outcome = tokio::time::timeout(def.timeout, tool.call_among(ctx, args, self.registry)).await;
+        let failed = |content: String, subject| ToolResultRecord {
+            content,
+            is_error: true,
+            subject,
+            blocked: None,
+            trap: None,
+        };
+        let mut subject = None;
+        let (status, summary, record): (StepStatus, String, ToolResultRecord) = match outcome {
+            Ok(Ok(out)) => {
+                subject = out.subject;
+                let mut tx = db.scoped(scope).await?;
+                policy::consume(&mut tx, def.name).await?;
+                tx.commit().await.map_err(db_err)?;
+                let text: String = changed(out.content)
+                    .await?
+                    .chars()
+                    .take(crate::executor::MAX_TOOL_OUTPUT_CHARS)
+                    .collect();
+                (
+                    StepStatus::Succeeded,
+                    out.summary.to_string(),
+                    ToolResultRecord {
+                        content: text,
+                        is_error: false,
+                        subject: None,
+                        blocked: None,
+                        trap: None,
+                    },
+                )
+            }
+            Ok(Err(e)) => (
+                StepStatus::Failed,
+                e.shown().to_owned(),
+                failed(changed(e.told()).await?, e.into_subject()),
+            ),
+            Err(_) if def.effect == Effect::Read => (
+                StepStatus::Failed,
+                "Timed out.".into(),
+                failed("The action timed out.".into(), None),
+            ),
+            Err(_) => (
+                StepStatus::Uncertain,
+                "Timed out: whether this action took effect is unknown.".into(),
+                failed(
+                    "The action timed out; whether it took effect is uncertain. Do not repeat it.".into(),
+                    None,
+                ),
+            ),
+        };
+        steps::finish_tool(db, scope, run_id, step.id, status, &summary, &record).await?;
+        Ok(Done {
+            summary,
+            subject,
+            record,
+        })
+    }
 }
 
 #[cfg(test)]
