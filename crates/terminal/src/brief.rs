@@ -181,15 +181,26 @@ mod tests {
             words: None,
             past_limits: None,
             gathers: None,
+            spaces: None,
         };
         let first = wanted(None, Some(vec!["sa", " su"])).over(&Value::Null);
         assert_eq!(first["time"], "07:30");
         assert_eq!(first["days"], json!(["SA", "SU"]));
-        let there = json!({ "time": "06:00", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false, "gathers": "one_hour" });
+        assert_eq!(first["spaces"], "all");
+        let there = json!({ "time": "06:00", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false, "gathers": "one_hour",
+            "spaces": "only", "space_ids": ["a"] });
         let changed = wanted(Some("08:15"), None).over(&there);
         assert_eq!(
             changed,
-            json!({ "time": "08:15", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false, "gathers": "one_hour" })
+            json!({ "time": "08:15", "days": ["MO"], "reads": ["tasks"], "words": "The weather", "past_limits": false, "gathers": "one_hour",
+                "spaces": "only", "space_ids": ["a"] })
+        );
+        let mut none = wanted(None, None);
+        none.spaces = Some(("none", Vec::new()));
+        let none = none.over(&there);
+        assert_eq!(
+            (&none["spaces"], &none["space_ids"]),
+            (&json!("none"), &json!([]))
         );
     }
 }
