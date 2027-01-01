@@ -5775,8 +5775,12 @@ export type ApiOperation = Schemas["ApiOperation"];
 
 const apisKey = ["apis"] as const;
 
-export function useApiConnections() {
-  return useQuery({ queryKey: [...apisKey, "list"], queryFn: () => unwrap(api.GET("/api/v1/apis")) });
+export function useApiConnections(enabled = true) {
+  return useQuery({
+    queryKey: [...apisKey, "list"],
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/apis")),
+  });
 }
 
 /** The ready-made services: they change with Bragnan only. */
@@ -5788,11 +5792,17 @@ export function useApiServices() {
   });
 }
 
-export function useApiOperations(id: string, q: string) {
+/** What an API can do, by words. `method`: only those with it. */
+export function useApiOperations(id: string, q: string, method?: "GET") {
   return useQuery({
-    queryKey: [...apisKey, id, "operations", q],
+    queryKey: [...apisKey, id, "operations", q, method],
+    enabled: id !== "",
     queryFn: () =>
-      unwrap(api.GET("/api/v1/apis/{id}/operations", { params: { path: { id }, query: q ? { q } : {} } })),
+      unwrap(
+        api.GET("/api/v1/apis/{id}/operations", {
+          params: { path: { id }, query: { ...(q && { q }), ...(method && { method }) } },
+        }),
+      ),
     placeholderData: (previous) => previous,
   });
 }

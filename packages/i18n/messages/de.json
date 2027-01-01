@@ -14214,7 +14214,7 @@
       "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
       "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Was die Seite zuvor war, bleibt {$pageVersionDays} Tage lang in ihrem Verlauf, und du oder Bragnan können sie wiederherstellen. Das Löschen einer Seite ist eine andere Aktion, die jedes Mal nachfragt. Sie kann dort nichts anzeigen, was du selbst nicht öffnen könntest.",
-      "change_page_data": "Erstellt, ändert oder löscht die Daten, die die Widgets deiner Seiten gemeinsam nutzen, wie eine Gästezahl, ein Datum, eine Stadt oder eine aus einer Tabelle berechnete Summe, wenn du danach fragst. Jedes Widget, das sie verwendet, folgt, auf allen deinen Seiten. Wenn andere eine dieser Seiten sehen, wirst du zuerst gefragt. Gelöschte Daten sind endgültig weg. Auf einer Seite, die jemand mit dir teilt, ändert es nur den Wert der Daten, wenn du diese Seite ändern darfst.",
+      "change_page_data": "Erstellt, ändert oder löscht die Daten, die die Widgets deiner Seiten gemeinsam nutzen, wie eine Gästezahl, ein Datum, eine Stadt oder eine aus einer Tabelle berechnete Summe, wenn du danach fragst. Es kann auch einen Lesevorgang in einer von dir verbundenen API mit deinem Schlüssel ausführen, während du eine Seite geöffnet hast, die sie anzeigt: Wenn du gewählt hast, vor dem Lesen einer API gefragt zu werden, wartet es, bis du auf Jetzt lesen drückst. Jedes Widget, das sie verwendet, zieht mit, auf allen deinen Seiten. Wenn andere eine dieser Seiten sehen, wirst du zuerst gefragt. Daten, die es löscht, sind endgültig weg. Auf einer Seite, die jemand mit dir teilt, ändert es nur den Wert der Daten, wenn du diese Seite ändern darfst.",
       "list_spaces": "Liest die Namen deiner gemeinsamen Bereiche, wer mit E-Mail-Adresse und Rolle darin ist, sowie die Einladungen, die auf eine Antwort warten. Es ändert nichts.",
       "change_space": "Erstellt einen gemeinsamen Bereich, in dem nur du bist, oder gibt einem Bereich, den du leitest, einen neuen Namen. Alle in einem Bereich sehen seinen Namen, daher fragt Bragnan dich bei einem neuen Namen zuerst, bevor es handelt. Es löscht niemals einen Bereich: Das tust du auf dessen Bildschirm.",
       "change_space_people": "Lädt Personen per E-Mail-Adresse ein, ändert die Rolle von jemandem in einem Bereich, entfernt jemanden oder bricht eine Einladung ab. Es fragt dich jedes Mal, mit jedem Namen und jeder Rolle, selbst in einer Unterhaltung, in der du vorher alles akzeptierst. Es funktioniert nur in den Bereichen, die du leitest. An jede eingeladene Person geht eine E-Mail mit einem Link; Bragnan sieht diesen Link selbst nie. Es macht niemals jemanden zum Eigentümer und tut dies niemals aus einer Automatisierung.",
@@ -17896,7 +17896,9 @@
       "htmlAlone": "Der Code bleibt so, wie er jetzt ist: Er lädt nichts von anderswo. Seine Einstellungen können dies später ändern.",
       "htmlOutside": "Der Code kann Bilder, Skripte und Zahlen von anderen Websites über eine sichere Verbindung laden. Er kann dein Konto weiterhin nicht lesen.",
       "keepChange": "Belässt die Seite so, wie Bragnan sie erstellt hat, und blendet diese Nachricht aus. Der Verlauf kann das dennoch rückgängig machen.",
-      "goBack": "Der Name, das Aussehen und die Widgets der Seite werden wieder so, wie sie vor dieser Änderung waren. Was angehakt ist, bleibt angehakt, und du kannst das rückgängig machen."
+      "goBack": "Der Name, das Aussehen und die Widgets der Seite werden wieder so, wie sie vor dieser Änderung waren. Was angehakt ist, bleibt angehakt, und du kannst das rückgängig machen.",
+      "dataTry": "Fragt die API einmal mit deinem Schlüssel ab und zeigt, was sie antwortet. Es liest nur: Dort ändert sich nichts, und noch wird nichts gespeichert.",
+      "dataRead": "Fragt die API sofort ab, statt auf das nächste Mal zu warten. Es liest nur."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -18674,12 +18676,14 @@
       "ways": {
         "typed": "Eingetippt",
         "formula": "Eine Formel",
-        "table": "Eine Tabelle"
+        "table": "Eine Tabelle",
+        "api": "Eine API"
       },
       "waysAbout": {
         "typed": "Du tippst es hier oder in einem Widget ein.",
         "formula": "Es wird aus deinen anderen Daten berechnet und folgt ihnen.",
-        "table": "Es zählt die Zeilen einer Tabelle oder summiert eine ihrer Spalten, immer aktuell."
+        "table": "Es zählt die Zeilen einer Tabelle oder summiert eine ihrer Spalten, immer aktuell.",
+        "api": "Sie wird in einer von dir verbundenen API gelesen, etwa der einer Wetterstation oder deines Shops, und aktuell gehalten."
       },
       "formula": "Formel",
       "formulaAbout": "Zum Beispiel price * guests. Auch: round, min, max, avg, if und today für den heutigen Tag. Ein Datum ist eine Anzahl von Tagen: zwei Daten werden voneinander abgezogen.",
@@ -18740,7 +18744,37 @@
       "whereNone": "Keine Daten dieser Seite passen zu einer Spalte dieser Tabelle.",
       "whereColumn": "Spalte der Bedingung {n}",
       "whereValue": "Daten der Bedingung {n}",
-      "whereRemove": "Bedingung {n} entfernen"
+      "whereRemove": "Bedingung {n} entfernen",
+      "api": {
+        "badge": "Aus einer API",
+        "badgeAbout": "Sie wird in einer von dir verbundenen API gelesen, nur während du eine Seite geöffnet hast, die sie anzeigt. Sie wird nicht eingetippt.",
+        "which": "API",
+        "whichChoose": "Wähle eine API",
+        "none": "Noch ist keine API verbunden.",
+        "connect": "Eine API verbinden",
+        "documented": "Dokumentierte Adressen",
+        "documentedAbout": "Wähle eine aus, um die Adresse unten auszufüllen. Ersetze den Inhalt zwischen den geschweiften Klammern durch deinen eigenen.",
+        "documentedChoose": "Adresse auswählen",
+        "documentedNone": "Keine Adresse stimmt überein. Versuche es mit anderen Wörtern oder gib sie unten ein.",
+        "path": "Adresse in dieser API",
+        "pathAbout": "Was nach der Adresse der API kommt, zum Beispiel /v1/stations/12?units=metric. Es wird nur gelesen.",
+        "try": "Ausprobieren",
+        "part": "Was angezeigt wird",
+        "partAbout": "Alles, was die API geantwortet hat und passt. Wähle eines.",
+        "partChoose": "Wähle einen Wert",
+        "partNone": "Nichts in dieser Antwort passt. Wähle eine andere Adresse oder eine andere Art von Daten.",
+        "whole": "Die ganze Antwort",
+        "every": "Erneut lesen",
+        "everyAbout": "Nur während du eine Seite geöffnet hast, die sie anzeigt. Andere, die die Seite sehen, erhalten, was zuletzt gelesen wurde.",
+        "read": "Gelesen {when}",
+        "never": "Noch nicht gelesen",
+        "now": "Jetzt lesen",
+        "stopped": "Es ist mehrmals fehlgeschlagen: Es wird nicht erneut gelesen, bis du danach fragst.",
+        "ask": "Bragnan hat diese Adresse geschrieben. Du hast gewählt, vor dem Lesen einer API gefragt zu werden.",
+        "nothingThere": "{api} hat geantwortet, hat aber an dieser Stelle nichts mehr. Ändere diese Daten, um andere zu wählen.",
+        "old": "Dies konnte nicht erneut gelesen werden. Was du siehst, könnte veraltet sein.",
+        "yourApi": "Die API"
+      }
     },
     "map": {
       "places": "Orte dieser Karte",

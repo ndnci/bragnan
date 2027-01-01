@@ -918,6 +918,8 @@ pub fn router(state: AppState) -> Router {
             "/values/{id}",
             axum::routing::patch(routes::values::update).delete(routes::values::delete),
         )
+        .route("/values/{id}/read", post(routes::values::read_again))
+        .route("/values/try", post(routes::values::try_address))
         .route(
             "/pages/{id}",
             get(routes::pages::get)

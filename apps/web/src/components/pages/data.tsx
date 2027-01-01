@@ -22,7 +22,7 @@ import {
   type Worth,
 } from "@bragnan/client/values";
 import type { Page } from "@/lib/pages";
-import { useUpdateValue, useValuesOf, type PageValue } from "@/lib/values";
+import { useReadings, useUpdateValue, useValuesOf, type PageValue } from "@/lib/values";
 import { useTimeZone, zonedParts } from "@/lib/zoned";
 import { useNotify } from "../panels/ui";
 
@@ -44,6 +44,7 @@ const PAUSE = 400;
 /** Gives the widgets of a page its data. What is typed in one is in all of them at once, then on every device. */
 export function PageData({ page, children }: { page: Page; children: ReactNode }) {
   const read = useValuesOf(page.id).data;
+  useReadings(read, page.id);
   const { mutate } = useUpdateValue();
   const notify = useNotify();
   const tz = useTimeZone();

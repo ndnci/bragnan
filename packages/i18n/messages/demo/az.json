@@ -147,6 +147,8 @@
     "perGuest": "Hər qonaq üçün qiymət",
     "partyTotal": "Cəmi",
     "partyDay": "Ziyafət günü",
+    "gardenNow": "İndi bağda",
+    "sensors": "Bağ sensorları",
     "town": "Şəhər",
     "theParty": "Ziyafət",
     "order": "Sifariş vermək",
@@ -182,7 +184,10 @@
     "playlists": "Hərəyə bir pleylist",
     "ourHouse": "Evimiz",
     "whereQuotes": "Status üzrə qiymət təklifləri",
-    "moonTonight": "Bu gecə Ay"
+    "moonTonight": "Bu gecə Ay",
+    "sensorNow": "Bağ sensorunun hazırda nə ölçdüyü",
+    "sensorHours": "Bugünün hər saatı",
+    "sensorOther": "Adına görə başqa sensor"
   },
   "life": {
     "gardenVisit": "Leo ilə bağ planı",

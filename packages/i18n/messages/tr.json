@@ -14214,7 +14214,7 @@
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
       "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini veya hazır bir fotoğrafı koyar ya da kaldırır ve widget'larını ekler, değiştirir veya kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Sayfanın önceki hali {$pageVersionDays} gün boyunca Geçmişinde kalır ve siz veya Bragnan onu geri getirebilirsiniz. Bir sayfayı silmek, her seferinde sizden onay isteyen başka bir işlemdir. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
-      "change_page_data": "İstediğinizde, sayfalarınızın bileşenlerinin paylaştığı verileri oluşturur, değiştirir veya siler; örneğin misafir sayısı, bir tarih, bir şehir ya da bir tablodan hesaplanan bir toplam. Bunu kullanan her bileşen, tüm sayfalarınızda buna uyar. Başkaları bu sayfalardan birini gördüğünde önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
+      "change_page_data": "Sayfalarınızın widget'larının paylaştığı verileri, örneğin misafir sayısı, bir tarih, bir şehir veya bir tablodan hesaplanan bir toplamı, istediğinizde oluşturur, değiştirir veya siler. Ayrıca, bağladığınız bir API'de, anahtarınızla, onu gösteren bir sayfa açıkken bir kez okuma yapabilir: API okunmadan önce sorulmasını seçtiyseniz, Şimdi okuyun düğmesine basana kadar bekler. Onu kullanan her widget, tüm sayfalarınızda bunu izler. Başkaları bu sayfalardan birini gördüğünde, önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
       "list_spaces": "Paylaşılan alanlarınızın adlarını, e-posta adresleri ve rolleriyle birlikte içlerinde kimlerin olduğunu ve yanıt bekleyen davetleri okur. Hiçbir şeyi değiştirmez.",
       "change_space": "İçinde yalnızca sizin olduğunuz bir paylaşılan alan oluşturur veya yönettiğiniz bir alana yeni bir ad verir. Bir alandaki herkes adını görür; bu nedenle yeni bir ad, tıpkı Bragnan'ın harekete geçmeden önce sorduğu gibi, önce size sorar. Bir alanı asla silmez: bunu onun ekranından siz yaparsınız.",
       "change_space_people": "İnsanları e-posta adresleriyle davet eder, bir alandaki birinin rolünü değiştirir, birini çıkarır veya bir daveti iptal eder. Her seferinde, her ad ve her rol için sizden onay ister; her şeyi önceden kabul ettiğiniz bir konuşmada bile. Yalnızca yönettiğiniz alanlarda çalışır. Davet edilen her kişiye bağlantı içeren bir e-posta gider; Bragnan bu bağlantıyı kendisi hiçbir zaman görmez. Hiç kimseyi sahip yapmaz ve bunu bir otomasyondan asla yapmaz.",
@@ -17896,7 +17896,9 @@
       "htmlAlone": "Kod şu anki haliyle kalır: başka bir yerden hiçbir şey yüklemez. Ayarları bunu sonradan değiştirebilir.",
       "htmlOutside": "Kod, başka sitelerden güvenli bir bağlantı üzerinden resim, betik ve sayı yükleyebilir. Yine de hesabınızı okuyamaz.",
       "keepChange": "Sayfayı Bragnan'ın yaptığı haliyle bırakır ve bu mesajı gizler. Geçmiş yine de bunu geri alabilir.",
-      "goBack": "Sayfanın adı, görünümü ve widget'ları bu değişiklikten önceki hallerine döner. İşaretli olanlar işaretli kalır ve bunu geri alabilirsiniz."
+      "goBack": "Sayfanın adı, görünümü ve widget'ları bu değişiklikten önceki hallerine döner. İşaretli olanlar işaretli kalır ve bunu geri alabilirsiniz.",
+      "dataTry": "API'yi anahtarınızla bir kez sorgular ve ne yanıt verdiğini gösterir. Yalnızca okur: orada hiçbir şey değişmez ve henüz hiçbir şey kaydedilmez.",
+      "dataRead": "Bir sonraki seferi beklemek yerine API'yi hemen sorgular. Yalnızca okur."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -18674,12 +18676,14 @@
       "ways": {
         "typed": "Yazılan",
         "formula": "Bir formül",
-        "table": "Bir tablo"
+        "table": "Bir tablo",
+        "api": "Bir API"
       },
       "waysAbout": {
         "typed": "Buraya veya bir bileşene yazarsınız.",
         "formula": "Diğer verilerinizden hesaplanır ve onları takip eder.",
-        "table": "Bir tablonun satırlarını sayar veya sütunlarından birini toplar, her zaman günceldir."
+        "table": "Bir tablonun satırlarını sayar veya sütunlarından birini toplar, her zaman günceldir.",
+        "api": "Bağladığınız bir API'de, örneğin bir hava istasyonunun veya mağazanızın API'sinde okunur ve güncel tutulur."
       },
       "formula": "Formül",
       "formulaAbout": "Örneğin fiyat * misafir. Ayrıca: round, min, max, avg, if ve içinde bulunulan gün için today. Bir tarih bir gün sayısıdır: iki tarih birbirinden çıkarılır.",
@@ -18740,7 +18744,37 @@
       "whereNone": "Bu sayfanın hiçbir verisi bu tablonun bir sütunuyla eşleşmiyor.",
       "whereColumn": "{n}. koşulun sütunu",
       "whereValue": "{n}. koşulun verisi",
-      "whereRemove": "{n}. koşulu kaldırın"
+      "whereRemove": "{n}. koşulu kaldırın",
+      "api": {
+        "badge": "Bir API'den",
+        "badgeAbout": "Bağladığınız bir API'de, yalnızca onu gösteren bir sayfa açıkken okunur. Elle yazılmaz.",
+        "which": "API",
+        "whichChoose": "Bir API seçin",
+        "none": "Henüz bağlı bir API yok.",
+        "connect": "Bir API bağlayın",
+        "documented": "Belgelediği adresler",
+        "documentedAbout": "Aşağıdaki adresi doldurmak için birini seçin. Süslü parantezler arasındakileri kendinizinkiyle değiştirin.",
+        "documentedChoose": "Bir adres seçin",
+        "documentedNone": "Eşleşen adres yok. Başka sözcükler deneyin veya aşağıya yazın.",
+        "path": "Bu API'deki adres",
+        "pathAbout": "API'nin adresinden sonra gelen kısım, örneğin /v1/stations/12?units=metric. Yalnızca okunur.",
+        "try": "Deneyin",
+        "part": "Gösterilen",
+        "partAbout": "API'nin yanıtladığı ve uyan her şey. Birini seçin.",
+        "partChoose": "Bir değer seçin",
+        "partNone": "Bu yanıtta uyan hiçbir şey yok. Başka bir adres veya başka bir veri türü seçin.",
+        "whole": "Yanıtın tamamı",
+        "every": "Tekrar okuyun",
+        "everyAbout": "Yalnızca onu gösteren bir sayfa açıkken. Sayfayı gören diğerleri en son okunanı alır.",
+        "read": "{when} okundu",
+        "never": "Henüz okunmadı",
+        "now": "Şimdi okuyun",
+        "stopped": "Birkaç kez başarısız oldu: siz isteyene kadar tekrar okunmaz.",
+        "ask": "Bu adresi Bragnan yazdı. Bir API okunmadan önce sorulmasını seçtiniz.",
+        "nothingThere": "{api} yanıt verdi, ancak artık bu konumda hiçbir şey yok. Başka bir tane seçmek için bu veriyi değiştirin.",
+        "old": "Bu tekrar okunamadı. Gördüğünüz şey eski olabilir.",
+        "yourApi": "API"
+      }
     },
     "map": {
       "places": "Bu haritanın yerleri",

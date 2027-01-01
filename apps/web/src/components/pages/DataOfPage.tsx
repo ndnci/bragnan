@@ -12,6 +12,7 @@ import { DisabledReason, Explained, InfoBadge } from "../Explain";
 import { Notice } from "../Notice";
 import { useNotify } from "../panels/ui";
 import { usePageData, useWriteValue } from "./data";
+import { ReadingOf } from "./Reading";
 import { kindIcon, ValueWindow } from "./ValueWindow";
 
 /** The data the widgets of a page share: what each is worth, where it comes from, and what to do with it. */
@@ -98,8 +99,14 @@ function List({
                   {v.label}
                 </span>
                 {v.source && (
-                  <InfoBadge size="xs" variant="light" color="accent" tt="none" info={t("workedOutAbout")}>
-                    {t("workedOut")}
+                  <InfoBadge
+                    size="xs"
+                    variant="light"
+                    color="accent"
+                    tt="none"
+                    info={v.reading ? t("api.badgeAbout") : t("workedOutAbout")}
+                  >
+                    {v.reading ? t("api.badge") : t("workedOut")}
                   </InfoBadge>
                 )}
               </span>
@@ -161,6 +168,7 @@ function List({
             )}
           </div>
           {v.problem && <Notice tone="warn">{t(`problem.${v.problem}`)}</Notice>}
+          {v.reading && <ReadingOf value={v} always />}
         </li>
       ))}
     </ul>

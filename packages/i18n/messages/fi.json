@@ -14214,7 +14214,7 @@
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
       "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin kuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Se, mitä sivu oli aiemmin, säilyy sen historiassa {$pageVersionDays} päivää, ja sinä tai Bragnan voit palauttaa sen. Sivun poistaminen on toinen toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
-      "change_page_data": "Tekee, muuttaa tai poistaa sivujesi widgettien jakamia tietoja, kuten vierasmäärää, päivämäärää, kaupunkia tai taulukosta laskettua summaa, kun pyydät sitä. Jokainen sitä käyttävä widget seuraa, kaikilla sivuillasi. Kun muut näkevät yhden näistä sivuista, sinulta kysytään ensin. Poistetut tiedot ovat lopullisesti poissa. Sivulla, jonka joku jakaa kanssasi, se muuttaa vain tietojen arvoa, kun saat muuttaa kyseistä sivua.",
+      "change_page_data": "Tekee, muuttaa tai poistaa sivujesi widgettien jakamia tietoja, kuten vieraiden määrän, päivämäärän, kaupungin tai taulukosta lasketun summan, kun pyydät sitä. Se voi myös lukea yhden kerran yhdistämästäsi API:sta omalla avaimellasi, kun sinulla on avoinna sivu, joka näyttää sen: jos valitsit, että sinulta kysytään ennen kuin API luetaan, se odottaa, kunnes painat Lue nyt. Jokainen widget, joka käyttää sitä, seuraa mukana kaikilla sivuillasi. Kun muut näkevät yhden näistä sivuista, sinulta kysytään ensin. Sen poistamat tiedot ovat lopullisesti poissa. Sivulla, jonka joku jakaa kanssasi, se muuttaa vain tietojen arvoa, kun sinulla on oikeus muuttaa kyseistä sivua.",
       "list_spaces": "Lukee jaettujen tilojesi nimet, ketkä niissä ovat sähköpostiosoitteineen ja rooleineen sekä vastausta odottavat kutsut. Se ei muuta mitään.",
       "change_space": "Luo jaetun tilan, jossa olet yksin, tai antaa uuden nimen tilalle, jota hallitset. Kaikki tilassa olevat näkevät sen nimen, joten uusi nimi kysyy sinulta ensin, kuten Bragnan kysyy ennen kuin se toimii. Se ei koskaan poista tilaa: teet sen sen näytöllä.",
       "change_space_people": "Kutsuu ihmisiä sähköpostiosoitteellaan, muuttaa jonkun roolia tilassa, poistaa jonkun tai peruu kutsun. Se kysyy sinulta joka kerta, jokaisen nimen ja roolin kohdalla, myös keskustelussa, jossa hyväksyt kaiken etukäteen. Se toimii vain tiloissa, joita hallitset. Jokaiselle kutsutulle lähtee sähköposti, jossa on linkki; Bragnan ei itse koskaan näe sitä linkkiä. Se ei koskaan tee kenestäkään omistajaa eikä tee tätä koskaan automaation kautta.",
@@ -17896,7 +17896,9 @@
       "htmlAlone": "Koodi pysyy sellaisena kuin se nyt on: se ei lataa mitään muualta. Sen asetukset voivat muuttaa tätä myöhemmin.",
       "htmlOutside": "Koodi voi ladata kuvia, skriptejä ja lukuja muilta sivustoilta suojatun yhteyden kautta. Se ei silti voi lukea tiliäsi.",
       "keepChange": "Jättää sivun sellaiseksi kuin Bragnan on sen tehnyt ja piilottaa tämän viestin. Historia voi silti palauttaa sen.",
-      "goBack": "Sivun nimi, ulkoasu ja widgetit palaavat siihen, mitä ne olivat ennen tätä muutosta. Rastitetut pysyvät rastitettuina, ja voit perua tämän."
+      "goBack": "Sivun nimi, ulkoasu ja widgetit palaavat siihen, mitä ne olivat ennen tätä muutosta. Rastitetut pysyvät rastitettuina, ja voit perua tämän.",
+      "dataTry": "Kysyy API:lta kerran omalla avaimellasi ja näyttää, mitä se vastaa. Se vain lukee: mikään ei muutu siellä, eikä mitään tallenneta vielä.",
+      "dataRead": "Kysyy API:lta heti sen sijaan, että odottaisi seuraavaa kertaa. Se vain lukee."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -18674,12 +18676,14 @@
       "ways": {
         "typed": "Kirjoitettu",
         "formula": "Kaava",
-        "table": "Taulukko"
+        "table": "Taulukko",
+        "api": "API"
       },
       "waysAbout": {
         "typed": "Kirjoitat sen tähän tai widgettiin.",
         "formula": "Se lasketaan muista tiedoistasi ja seuraa niitä.",
-        "table": "Se laskee taulukon rivit tai summaa yhden sen sarakkeista, aina ajan tasalla."
+        "table": "Se laskee taulukon rivit tai summaa yhden sen sarakkeista, aina ajan tasalla.",
+        "api": "Se luetaan yhdistämästäsi API:sta, kuten sääaseman tai kauppasi API:sta, ja pidetään ajan tasalla."
       },
       "formula": "Kaava",
       "formulaAbout": "Esimerkiksi price * guests. Myös: round, min, max, avg, if ja today kuluvan päivän arvolle. Päivämäärä on päivien lukumäärä: kaksi päivämäärää vähennetään toisistaan.",
@@ -18740,7 +18744,37 @@
       "whereNone": "Mikään tämän sivun data ei vastaa tämän taulukon saraketta.",
       "whereColumn": "Ehdon {n} sarake",
       "whereValue": "Ehdon {n} data",
-      "whereRemove": "Poista ehto {n}"
+      "whereRemove": "Poista ehto {n}",
+      "api": {
+        "badge": "API:sta",
+        "badgeAbout": "Se luetaan yhdistämästäsi API:sta vain, kun sinulla on avoinna sivu, joka näyttää sen. Sitä ei kirjoiteta käsin.",
+        "which": "API",
+        "whichChoose": "Valitse API",
+        "none": "Yhtään API:a ei ole vielä yhdistetty.",
+        "connect": "Yhdistä API",
+        "documented": "Dokumentoidut osoitteet",
+        "documentedAbout": "Valitse yksi täyttääksesi alla olevan osoitteen. Korvaa aaltosulkeiden väliin jäävä osa omallasi.",
+        "documentedChoose": "Valitse osoite",
+        "documentedNone": "Mikään osoite ei täsmää. Kokeile muita sanoja tai kirjoita se alle.",
+        "path": "Osoite tässä API:ssa",
+        "pathAbout": "Se, mikä tulee API:n osoitteen jälkeen, esimerkiksi /v1/stations/12?units=metric. Se vain luetaan.",
+        "try": "Kokeile",
+        "part": "Mitä näytetään",
+        "partAbout": "Kaikki API:n vastaama, joka sopii. Valitse yksi.",
+        "partChoose": "Valitse arvo",
+        "partNone": "Mikään tässä vastauksessa ei sovi. Valitse toinen osoite tai toinen tietotyyppi.",
+        "whole": "Koko vastaus",
+        "every": "Lue se uudelleen",
+        "everyAbout": "Vain kun sinulla on avoinna sivu, joka näyttää sen. Muut, jotka näkevät sivun, saavat viimeksi luetun.",
+        "read": "Lue {when}",
+        "never": "Ei vielä luettu",
+        "now": "Lue nyt",
+        "stopped": "Se epäonnistui useita kertoja: sitä ei lueta uudelleen ennen kuin pyydät.",
+        "ask": "Bragnan kirjoitti tämän osoitteen. Valitsit, että sinulta kysytään ennen kuin API luetaan.",
+        "nothingThere": "{api} vastasi, mutta tässä paikassa ei ole enää mitään. Muuta näitä tietoja valitaksesi toisen.",
+        "old": "Tätä ei voitu lukea uudelleen. Näkemäsi voi olla vanhaa.",
+        "yourApi": "API"
+      }
     },
     "map": {
       "places": "Tämän kartan paikat",

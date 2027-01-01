@@ -1103,9 +1103,26 @@ enum PageCmd {
         /// Compute it from other data: "price * guests"; "" to type it again
         #[arg(long, conflicts_with = "value")]
         formula: Option<String>,
+        /// Read it in an API you connected, by its name, with --path
+        #[arg(long, conflicts_with_all = ["value", "formula"], requires = "path")]
+        api: Option<String>,
+        /// What is asked there: "/v1/stations/12?units=metric"
+        #[arg(long, requires = "api")]
+        path: Option<String>,
+        /// Where the value is in the answer: /current/level
+        #[arg(long, requires = "api", default_value = "", hide_default_value = true)]
+        at: String,
+        /// Minutes between two readings, while a page of yours shows it
+        #[arg(long, requires = "api", default_value_t = 60)]
+        every: u32,
         /// Only for this page (one for each); without it, all of them can use it
         #[arg(long, value_name = "PAGE")]
         on: Vec<String>,
+    },
+    /// Read some data again in its API, now
+    Read {
+        #[arg(value_name = "DATA")]
+        name: String,
     },
     /// Delete some data of pages
     Forget {
@@ -1886,6 +1903,10 @@ async fn run(cli: Cli) -> Result<u8> {
                 max,
                 choices,
                 formula,
+                api,
+                path,
+                at,
+                every,
                 on,
             }) => {
                 let how = pages::Datum {
@@ -1895,10 +1916,17 @@ async fn run(cli: Cli) -> Result<u8> {
                     max,
                     choices,
                     formula,
+                    api: api.zip(path).map(|(name, path)| pages::FromApi {
+                        name,
+                        path,
+                        at,
+                        every,
+                    }),
                     on,
                 };
                 pages::set(c, &name, value.as_deref(), how, out).await?
             }
+            Some(PageCmd::Read { name }) => pages::read(c, &name, out).await?,
             Some(PageCmd::Forget { name, yes }) => pages::forget(c, &name, yes, out).await?,
             Some(PageCmd::First { page }) => pages::first(c, page.as_deref(), out).await?,
             Some(PageCmd::Picture {

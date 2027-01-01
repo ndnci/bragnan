@@ -18,9 +18,10 @@ import {
   MOST_CHOICES,
   UNITS,
   VALUE_KINDS,
-  WORKED_OUT,
+  waysOf,
   type ValueKind,
   type ValueShape,
+  type ValueWay,
 } from "@bragnan/client/values";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { usePages, isOwn } from "@/lib/pages";
@@ -37,6 +38,7 @@ import { Alert } from "../Alert";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { MultiSelect, Select } from "../Select";
+import { ApiFields, type ApiSource } from "./ApiFields";
 import { ValueInput } from "./ValueInput";
 
 const ICONS: Record<ValueKind, Icon> = {
@@ -50,7 +52,6 @@ const ICONS: Record<ValueKind, Icon> = {
 };
 export const kindIcon = (kind: string): Icon => ICONS[kind as ValueKind] ?? IconLetterCase;
 
-type From = "typed" | "formula" | "table";
 interface TableSource {
   table_id?: string;
   view_id?: string | null;
@@ -58,7 +59,7 @@ interface TableSource {
   measure?: (typeof MEASURES)[number] | null;
 }
 const sourceOf = (value?: PageValue) =>
-  (value?.source ?? null) as ({ from: From; formula?: string } & TableSource) | null;
+  (value?.source ?? null) as ({ from: ValueWay; formula?: string } & TableSource & ApiSource) | null;
 
 /** New data for pages, or one that is there: what it is, where it comes from, and which pages have it (ADR-0285). */
 export function ValueWindow({
@@ -107,17 +108,18 @@ function ValueForm({
   const given = sourceOf(value);
   const [label, setLabel] = useState(value?.label ?? "");
   const [kind, setKind] = useState<ValueKind>(value?.kind ?? wanted ?? "number");
-  const [chosenFrom, setFrom] = useState<From>(given?.from ?? "typed");
+  const [chosenFrom, setFrom] = useState<ValueWay>(given?.from ?? "typed");
   const [formula, setFormula] = useState(given?.formula ?? "");
   const [table, setTable] = useState<TableSource>(given?.from === "table" ? given : {});
+  const [inApi, setInApi] = useState<ApiSource>(given?.from === "api" ? given : {});
   const [shape, setShape] = useState<ValueShape>(value?.shape ?? {});
   const [worth, setWorth] = useState<unknown>(given ? null : (value?.value ?? null));
   const [everywhere, setEverywhere] = useState(value?.everywhere ?? true);
   const [pages, setPages] = useState<string[]>(value ? value.pages : page ? [page] : []);
   const own = (usePages().data ?? []).filter(isOwn);
 
-  const ways: From[] = kind === "number" ? ["typed", "formula", "table"] : ["typed", "formula"];
-  const from = WORKED_OUT.includes(kind) && ways.includes(chosenFrom) ? chosenFrom : "typed";
+  const ways = waysOf(kind);
+  const from = ways.includes(chosenFrom) ? chosenFrom : "typed";
   const kept: ValueShape =
     kind === "number"
       ? { unit: shape.unit || undefined, min: shape.min, max: shape.max, step: shape.step }
@@ -128,12 +130,17 @@ function ValueForm({
     !label.trim() ||
     (kind === "choice" && !shape.choices?.length) ||
     (from === "formula" && !formula.trim()) ||
-    (from === "table" && !table.table_id);
+    (from === "table" && !table.table_id) ||
+    (from === "api" && (!inApi.connection_id || !inApi.path?.trim() || inApi.pointer === undefined));
   const known = [
     "label",
     "value",
     "formula",
     "table_id",
+    "connection_id",
+    "path",
+    "pointer",
+    "every",
     "choices",
     "unit",
     "min",
@@ -155,7 +162,9 @@ function ValueForm({
             ? null
             : from === "formula"
               ? { from, formula }
-              : { ...table, from }) as PageValueRequest["source"],
+              : from === "api"
+                ? { every: 60, ...inApi, from }
+                : { ...table, from }) as PageValueRequest["source"],
           everywhere,
           ...(!everywhere && { pages }),
           ...(from === "typed" && { value: worth as PageValueRequest["value"] }),
@@ -195,7 +204,7 @@ function ValueForm({
           }}
         />
       )}
-      {WORKED_OUT.includes(kind) && (
+      {ways.length > 1 && (
         <fieldset className="m-0 border-0 p-0">
           <legend className="mb-1.5 p-0 text-sm font-medium">{t("from")}</legend>
           <SegmentedControl
@@ -203,7 +212,7 @@ function ValueForm({
             aria-label={t("from")}
             value={from}
             data={ways.map((w) => ({ value: w, label: t(`ways.${w}`) }))}
-            onChange={(w) => setFrom(w as From)}
+            onChange={(w) => setFrom(w as ValueWay)}
           />
           <p className="m-0 mt-1.5 text-xs text-muted">{t(`waysAbout.${from}`)}</p>
         </fieldset>
@@ -212,6 +221,15 @@ function ValueForm({
         <FormulaField formula={formula} error={errors.formula} except={value?.name} onChange={setFormula} />
       )}
       {from === "table" && <TableFields table={table} errors={errors} onChange={setTable} />}
+      {from === "api" && (
+        <ApiFields
+          source={inApi}
+          kind={kind}
+          choices={shape.choices ?? []}
+          errors={errors}
+          onChange={setInApi}
+        />
+      )}
       {kind === "choice" && (
         <TagsInput
           label={t("choices")}

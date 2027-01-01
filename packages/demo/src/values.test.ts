@@ -52,6 +52,33 @@ describe("the data that the pages of the demo share", () => {
     expect(send(api, "PATCH", `/${seats.id}`, { value: 5 }).status).toBe(404);
   });
 
+  it("reads one in the API that the demo has, at the place chosen in its answer", async () => {
+    const api = make();
+    const apis = api.handle("GET", new URL("http://demo.test/api/v1/apis"), null);
+    const [garden] = (await apis.json()) as { id: string; name: string }[];
+    expect(garden?.name).toBe("Garden sensors");
+    const asked = { connection_id: garden!.id, path: "/v1/sensors/garden" };
+    const tried = await said<{ answer: unknown }>(api, "POST", "/try", asked);
+    expect(tried.answer).toMatchObject({ battery: { level: 86 } });
+    const battery = await said<PageValue & { reading: { next_at: string | null } }>(api, "POST", "", {
+      label: "Battery",
+      kind: "number",
+      source: { from: "api", ...asked, pointer: "/battery/level", every: 15 },
+    });
+    expect(battery.value, "a screen reads it, when a widget shows it").toBeNull();
+    const read = await said<typeof battery>(api, "POST", `/${battery.id}/read`, { pressed: true });
+    expect(read).toMatchObject({
+      value: 86,
+      reading: { problem: null, next_at: "2026-04-20T10:15:00.000Z" },
+    });
+    const nowhere = { source: { from: "api", ...asked, pointer: "/battery/colour", every: 15 } };
+    await said(api, "PATCH", `/${battery.id}`, nowhere);
+    expect(await said(api, "POST", `/${battery.id}/read`, { pressed: true })).toMatchObject({
+      value: null,
+      reading: { problem: "nothing_there", next_at: null },
+    });
+  });
+
   it("follows what it is computed from, which cannot be deleted meanwhile", async () => {
     const api = make();
     const seats = await said<PageValue>(api, "POST", "", { label: "Seats", kind: "number", value: 4 });

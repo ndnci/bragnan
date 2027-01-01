@@ -147,6 +147,8 @@
     "perGuest": "Precio por invitado",
     "partyTotal": "Total",
     "partyDay": "Día de la fiesta",
+    "gardenNow": "Ahora en el jardín",
+    "sensors": "Sensores del jardín",
     "town": "Pueblo",
     "theParty": "La fiesta",
     "order": "Para pedir",
@@ -182,7 +184,10 @@
     "playlists": "Una lista de reproducción para cada uno",
     "ourHouse": "Nuestra casa",
     "whereQuotes": "Cotizaciones de precios por estado",
-    "moonTonight": "La luna esta noche"
+    "moonTonight": "La luna esta noche",
+    "sensorNow": "Lo que mide ahora el sensor del jardín",
+    "sensorHours": "Cada hora de hoy",
+    "sensorOther": "Otro sensor, por su nombre"
   },
   "life": {
     "gardenVisit": "Plan del jardín con Leo",

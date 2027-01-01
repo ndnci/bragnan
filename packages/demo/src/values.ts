@@ -5,6 +5,7 @@ import {
   countedAs,
   namesIn,
   recount,
+  trailOf,
   VALUE_KINDS,
   type Sourced,
   type ValueShape,
@@ -13,11 +14,40 @@ import { isItem, type Item } from "./contract";
 import { Refused, type Page } from "./pages";
 import type { State } from "./state";
 
-const PATH = /^\/api\/v1\/values(?:\/([^/]+))?$/;
+const PATH = /^\/api\/v1\/values(?:\/([^/]+?)(\/read)?)?$/;
+const APIS = "/api/v1/apis";
+const MINUTE = 60_000;
+
+/** What the fictional API answers at every address: it is a little warmer each time it is read. */
+const sensor = (times: number, at: string) => ({
+  sensor: "garden",
+  measured_at: at,
+  now: { temperature: 21.5 + (times % 5) / 10, humidity: 48, wind: 6 },
+  battery: { level: 86, charging: false },
+});
+
+/** What its documentation says it can be asked. */
+const DOCUMENTED = [
+  { name: "now", path: "/v1/sensors/garden", summary: "What the garden sensor measures now" },
+  { name: "hours", path: "/v1/sensors/garden/hours", summary: "Each hour of today" },
+  { name: "one", path: "/v1/sensors/{sensor}", summary: "Another sensor, by its name" },
+].map((o) => ({ kind: "rest", method: "GET", detail: "", ...o }));
+
+/** What is at a place of an answer: `/now/temperature`. */
+const inside = (answer: unknown, pointer: string): unknown =>
+  trailOf(pointer).reduce<unknown>((at, key) => (isItem(at) ? at[key] : undefined), answer);
 const TAKEN = new Set(["e", "pi", "if", "today"]);
 
 type Value = Item &
-  Sourced & { id: string; label: string; everywhere: boolean; pages: string[]; source: Sourced["source"] };
+  Sourced & {
+    id: string;
+    label: string;
+    everywhere: boolean;
+    pages: string[];
+    source: Sourced["source"];
+    /** When it was last read in its API, and why that failed. */
+    asked?: { at: string | null; problem: string | null };
+  };
 
 const text = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 const texts = (v: unknown): string[] =>
@@ -40,6 +70,7 @@ function usedBy(tile: { title?: unknown; config: Item }): string[] {
 
 export class DemoValues {
   private values: Value[] = [];
+  private times = 0;
 
   constructor(
     private readonly state: State,
@@ -47,6 +78,54 @@ export class DemoValues {
     /** What a table comes to. */
     private readonly counted: (source: Item) => number | null,
   ) {}
+
+  /** The API of the demo, among those that are connected. */
+  connect(): string {
+    const setup = this.state.make("ApiSetup", {
+      kind: "rest",
+      base_url: "https://sensors.example",
+      key_hosts: ["sensors.example"],
+      auth: { as: "bearer" },
+      headers: {},
+      secret_headers: {},
+    });
+    const api = this.state.make("ApiConnection", {
+      name: "Garden sensors",
+      slug: "garden_sensors",
+      enabled: true,
+      allow_changes: false,
+      key_missing: false,
+      operations: 3,
+      source: "written",
+      status: "ok",
+      setup,
+      proposal: null,
+      checked_at: this.state.now(),
+    });
+    const { body } = this.state.entries.get(`GET ${APIS}`) ?? {};
+    this.state.put(APIS, [...(Array.isArray(body) ? (body as unknown[]) : []), api]);
+    this.state.put(`${APIS}/${text(api.id)}/operations`, {
+      operations: DOCUMENTED,
+      total: DOCUMENTED.length,
+    });
+    return text(api.id);
+  }
+
+  /** Reads one in the API, as the server does when it is time. */
+  read(value: Value): void {
+    const at = this.state.now();
+    const found = inside(sensor(this.times++, at), text((value.source as Item | null)?.pointer));
+    const there = found !== undefined && !isItem(found);
+    if (there) value.value = value.kind === "text" ? String(found) : found;
+    value.asked = { at: there ? at : (value.asked?.at ?? null), problem: there ? null : "nothing_there" };
+  }
+
+  private reading(v: Value): Item {
+    const { at, problem } = v.asked ?? { at: null, problem: null };
+    const every = Number((v.source as Item | null)?.every) || 60;
+    const next = at ? new Date(Date.parse(at) + every * MINUTE).toISOString() : this.state.now();
+    return { read_at: at, problem, next_at: problem ? null : next };
+  }
 
   /** The name that texts and formulas use, from what people read. */
   private nameFor(label: string): string {
@@ -87,8 +166,12 @@ export class DemoValues {
     if (text(input.label)) value.label = text(input.label);
     if (isItem(input.shape)) value.shape = input.shape as ValueShape;
     if ("source" in input) value.source = isItem(input.source) ? (input.source as Value["source"]) : null;
-    if (value.source) value.value = null;
-    else if ("value" in input) {
+    if (value.source) {
+      if ("source" in input) {
+        value.value = null;
+        value.asked = undefined;
+      }
+    } else if ("value" in input) {
       const { min, max } = value.shape;
       const n = input.value;
       if (typeof n === "number" && ((min != null && n < min) || (max != null && n > max)))
@@ -104,15 +187,18 @@ export class DemoValues {
 
   /** All of them, with what each is worth and where it is used. */
   shown(): Value[] {
-    const read = this.values.map((v) => ({
+    const read = this.values.map(({ asked, ...v }) => ({
       ...v,
+      ...(v.source?.from === "api" && { reading: this.reading({ ...v, asked }) }),
       ...(v.source?.from === "table" && { value: this.counted(v.source as Item) }),
       used_on: this.pages()
         .filter((p) => p.tiles.some((t) => usedBy(t).includes(v.name)))
         .map((p) => p.id),
     }));
     return recount(read, this.state.now().slice(0, 10)).map((v) =>
-      v.source && countedAs(v) === null ? { ...v, value: null, problem: "missing" } : v,
+      v.source && v.source.from !== "api" && countedAs(v) === null
+        ? { ...v, value: null, problem: "missing" }
+        : v,
     );
   }
 
@@ -128,7 +214,8 @@ export class DemoValues {
 
   /** Answers a request about them; `undefined` when there is no such thing. */
   answer(method: string, url: URL, input: Item): unknown {
-    const id = PATH.exec(url.pathname)?.[1];
+    const [, id, again] = PATH.exec(url.pathname) ?? [];
+    if (id === "try") return { answer: sensor(this.times, this.state.now()), problem: null };
     if (!id) {
       if (method === "POST") return this.make(input);
       const page = url.searchParams.get("page");
@@ -138,6 +225,11 @@ export class DemoValues {
     }
     const value = this.values.find((v) => v.id === id);
     if (!value) return undefined;
+    if (again) {
+      if (value.source?.from !== "api") return new Refused("value", "invalid");
+      this.read(value);
+      return this.shown().find((v) => v.id === id);
+    }
     if (method === "DELETE") {
       const named = new RegExp(`\\b${value.name}\\b`);
       if (this.values.some((v) => v.source?.formula && named.test(v.source.formula)))

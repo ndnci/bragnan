@@ -14214,7 +14214,7 @@
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
       "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan tillfrågas du först. Det sidan var tidigare finns kvar i dess historik i {$pageVersionDays} dagar, och du eller Bragnan kan återställa den. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du själv inte kunde öppna.",
-      "change_page_data": "Skapar, ändrar eller raderar den data som widgetarna på dina sidor delar, till exempel ett antal gäster, ett datum, en stad eller en summa beräknad från en tabell, när du ber om det. Varje widget som använder den följer med, på alla dina sidor. När andra ser en av dessa sidor tillfrågas du först. Data som raderas är borta för alltid. På en sida som någon delar med dig ändrar det bara vad datan är värd, när du får ändra den sidan.",
+      "change_page_data": "Skapar, ändrar eller raderar data som widgetarna på dina sidor delar, till exempel ett antal gäster, ett datum, en stad eller en summa beräknad från en tabell, när du ber om det. Den kan också läsa en gång i ett API som du har anslutit, med din nyckel, medan du har en sida öppen som visar den: om du valde att bli tillfrågad innan ett API läses, väntar den tills du trycker på Läs nu. Varje widget som använder den följer med, på alla dina sidor. När andra ser en av dessa sidor blir du tillfrågad först. Data som den raderar är borta för alltid. På en sida som någon delar med dig ändrar den bara vad datan är värd, när du får ändra den sidan.",
       "list_spaces": "Läser namnen på dina delade utrymmen, vilka som är i dem med deras e-postadress och roll, och inbjudningarna som väntar på svar. Det ändrar ingenting.",
       "change_space": "Skapar ett delat utrymme med bara dig i det, eller ger ett nytt namn till ett som du styr över. Alla i ett utrymme ser dess namn, så ett nytt namn frågar dig först, precis som Bragnan frågar innan det agerar. Det raderar aldrig ett utrymme: det gör du på dess skärm.",
       "change_space_people": "Bjuder in personer via deras e-postadress, ändrar rollen för någon i ett utrymme, tar bort någon eller avbryter en inbjudan. Det frågar dig varje gång, med varje namn och varje roll, även i en konversation där du godkänner allt i förväg. Det fungerar bara i de utrymmen som du styr över. Ett e-postmeddelande med en länk skickas till varje inbjuden person; Bragnan ser aldrig den länken själv. Det gör aldrig någon till ägare och gör aldrig detta från en automatisering.",
@@ -17896,7 +17896,9 @@
       "htmlAlone": "Koden förblir som den är nu: den laddar inget från annat håll. Dess inställningar kan ändra detta senare.",
       "htmlOutside": "Koden kan ladda bilder, skript och siffror från andra webbplatser, över en säker anslutning. Den kan fortfarande inte läsa ditt konto.",
       "keepChange": "Lämnar sidan som Bragnan gjorde den och döljer det här meddelandet. Historiken kan fortfarande ångra ändringen.",
-      "goBack": "Namnet, utseendet och widgetarna på sidan blir som de var innan den här ändringen. Det som är ikryssat förblir ikryssat, och du kan ångra detta."
+      "goBack": "Namnet, utseendet och widgetarna på sidan blir som de var innan den här ändringen. Det som är ikryssat förblir ikryssat, och du kan ångra detta.",
+      "dataTry": "Frågar API:et en gång, med din nyckel, och visar vad det svarar. Den läser bara: inget ändras där, och inget sparas ännu.",
+      "dataRead": "Frågar API:et direkt i stället för att vänta till nästa gång. Den läser bara."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -18674,12 +18676,14 @@
       "ways": {
         "typed": "Inskrivet",
         "formula": "En formel",
-        "table": "En tabell"
+        "table": "En tabell",
+        "api": "Ett API"
       },
       "waysAbout": {
         "typed": "Du skriver in det här eller i en widget.",
         "formula": "Det beräknas från dina andra data och följer dem.",
-        "table": "Det räknar raderna i en tabell, eller summerar en av dess kolumner, alltid uppdaterat."
+        "table": "Det räknar raderna i en tabell, eller summerar en av dess kolumner, alltid uppdaterat.",
+        "api": "Den läses i ett API som du har anslutit, till exempel från en väderstation eller din butik, och hålls uppdaterad."
       },
       "formula": "Formel",
       "formulaAbout": "Till exempel price * guests. Även: round, min, max, avg, if och today för den dag det är. Ett datum är ett antal dagar: två datum subtraheras.",
@@ -18740,7 +18744,37 @@
       "whereNone": "Inga data från denna sida passar ihop med en kolumn i denna tabell.",
       "whereColumn": "Kolumn för villkor {n}",
       "whereValue": "Data för villkor {n}",
-      "whereRemove": "Ta bort villkor {n}"
+      "whereRemove": "Ta bort villkor {n}",
+      "api": {
+        "badge": "Från ett API",
+        "badgeAbout": "Den läses i ett API som du har anslutit, bara medan du har en sida öppen som visar den. Den skrivs inte in.",
+        "which": "API",
+        "whichChoose": "Välj ett API",
+        "none": "Inget API är anslutet ännu.",
+        "connect": "Anslut ett API",
+        "documented": "Adresser som det dokumenterar",
+        "documentedAbout": "Välj en för att fylla i adressen nedan. Ersätt det som står mellan klamrarna med din egen.",
+        "documentedChoose": "Välj en adress",
+        "documentedNone": "Ingen adress matchar. Prova andra ord eller skriv den nedan.",
+        "path": "Adress i detta API",
+        "pathAbout": "Det som kommer efter API:ets adress, till exempel /v1/stations/12?units=metric. Det läses bara.",
+        "try": "Prova det",
+        "part": "Det som visas",
+        "partAbout": "Allt i API:ets svar som passar. Välj ett.",
+        "partChoose": "Välj ett värde",
+        "partNone": "Inget i detta svar passar. Välj en annan adress, eller en annan typ av data.",
+        "whole": "Hela svaret",
+        "every": "Läs det igen",
+        "everyAbout": "Bara medan du har en sida öppen som visar den. Andra som ser sidan får det som lästes senast.",
+        "read": "Läst {when}",
+        "never": "Inte läst ännu",
+        "now": "Läs nu",
+        "stopped": "Det misslyckades flera gånger: det läses inte igen förrän du ber om det.",
+        "ask": "Bragnan skrev denna adress. Du valde att bli tillfrågad innan ett API läses.",
+        "nothingThere": "{api} svarade, men har inget på denna plats längre. Ändra denna data för att välja en annan.",
+        "old": "Detta kunde inte läsas igen. Det du ser kan vara gammalt.",
+        "yourApi": "API:et"
+      }
     },
     "map": {
       "places": "Platser på den här kartan",

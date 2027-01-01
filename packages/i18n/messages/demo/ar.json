@@ -147,6 +147,8 @@
     "perGuest": "السعر لكل ضيف",
     "partyTotal": "الإجمالي",
     "partyDay": "يوم الحفلة",
+    "gardenNow": "في الحديقة الآن",
+    "sensors": "مستشعرات الحديقة",
     "town": "البلدة",
     "theParty": "الحفلة",
     "order": "طلب",
@@ -182,7 +184,10 @@
     "playlists": "قائمة تشغيل لكل شخص",
     "ourHouse": "منزلنا",
     "whereQuotes": "عروض الأسعار حسب الحالة",
-    "moonTonight": "القمر الليلة"
+    "moonTonight": "القمر الليلة",
+    "sensorNow": "ما يقيسه مستشعر الحديقة الآن",
+    "sensorHours": "كل ساعة من اليوم",
+    "sensorOther": "مستشعر آخر، باسمه"
   },
   "life": {
     "gardenVisit": "خطة الحديقة مع ليو",

@@ -14214,7 +14214,7 @@
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
       "change_page": "Siz sorğu verdikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin onun vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Səhifənin əvvəlki vəziyyəti {$pageVersionDays} gün ərzində onun Tarixçəsində qalır və siz və ya Bragnan onu geri qaytara bilərsiniz. Səhifəni silmək başqa bir hərəkətdir və hər dəfə sizdən soruşulur. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
-      "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayını, tarixi, şəhəri və ya cədvəldən hesablanan cəmi, siz sorğu verdikdə yaradır, dəyişir və ya silir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə buna uyğun dəyişir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Sildiyi məlumat birdəfəlik itir. Kiminsə sizinlə paylaşdığı səhifədə, yalnız həmin səhifəni dəyişməyə icazəniz olduqda, məlumatın dəyərini dəyişir.",
+      "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayı, tarix, şəhər və ya cədvəldən hesablanmış cəm, siz istədiyiniz zaman yaradır, dəyişdirir və ya silir. O, həmçinin qoşduğunuz API-də, açarınızla, onu göstərən səhifə açıq olduqda bir oxuma edə bilər: əgər API oxunmazdan əvvəl soruşulmağı seçmisinizsə, o, İndi oxu düyməsini basana qədər gözləyir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə onu izləyir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Onun sildiyi məlumat birdəfəlik yox olur. Kiminsə sizinlə paylaşdığı səhifədə, o, yalnız həmin səhifəni dəyişə bildiyiniz zaman məlumatın dəyərini dəyişir.",
       "list_spaces": "Ortaq məkanlarınızın adlarını, orada kimin e-poçt ünvanı və rolu ilə birlikdə olduğunu və cavab gözləyən dəvətləri oxuyur. Heç nəyi dəyişmir.",
       "change_space": "Yalnız sizin olduğunuz ortaq məkan yaradır və ya idarə etdiyiniz məkana yeni ad verir. Məkandakı hər kəs onun adını görür, buna görə yeni ad üçün Bragnan hərəkət etməzdən əvvəl sizdən soruşur. O, heç vaxt məkanı silmir: bunu siz onun ekranında edirsiniz.",
       "change_space_people": "İnsanları e-poçt ünvanı ilə dəvət edir, məkanda kiminsə rolunu dəyişir, kimisə çıxarır və ya dəvəti ləğv edir. Hər dəfə, hər ad və hər rol üçün sizdən soruşur, hətta əvvəlcədən hər şeyi qəbul etdiyiniz söhbətdə belə. Yalnız sizin idarə etdiyiniz məkanlarda işləyir. Dəvət edilən hər bir şəxsə link olan e-poçt gedir; Bragnan o linki özü heç vaxt görmür. O, heç vaxt kimisə sahib etmir və bunu heç vaxt avtomatlaşdırma ilə etmir.",
@@ -17896,7 +17896,9 @@
       "htmlAlone": "Kod indiki kimi qalır: başqa yerdən heç nə yükləmir. Onun parametrləri bunu sonradan dəyişə bilər.",
       "htmlOutside": "Kod başqa saytlardan şəkillər, skriptlər və rəqəmlər yükləyə bilər, təhlükəsiz bağlantı üzərindən. Yenə də hesabınızı oxuya bilmir.",
       "keepChange": "Səhifəni Bragnanın yaratdığı kimi saxlayır və bu mesajı gizlədir. Tarixçə hələ də onu geri qaytara bilər.",
-      "goBack": "Səhifənin adı, görünüşü və vidcetləri bu dəyişiklikdən əvvəlki vəziyyətinə qayıdır. İşarələnmiş olanlar işarəli qalır və bunu geri qaytara bilərsiniz."
+      "goBack": "Səhifənin adı, görünüşü və vidcetləri bu dəyişiklikdən əvvəlki vəziyyətinə qayıdır. İşarələnmiş olanlar işarəli qalır və bunu geri qaytara bilərsiniz.",
+      "dataTry": "API-dən açarınızla bir dəfə soruşur və nə cavab verdiyini göstərir. O, yalnız oxuyur: orada heç nə dəyişmir və hələ heç nə saxlanılmır.",
+      "dataRead": "Növbəti dəfəni gözləmək əvəzinə API-dən dərhal soruşur. O, yalnız oxuyur."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18674,12 +18676,14 @@
       "ways": {
         "typed": "Yazılmış",
         "formula": "Düstur",
-        "table": "Cədvəl"
+        "table": "Cədvəl",
+        "api": "API"
       },
       "waysAbout": {
         "typed": "Siz onu burada və ya vidcetdə yazırsınız.",
         "formula": "O, digər məlumatlarınızdan hesablanır və onları izləyir.",
-        "table": "O, cədvəlin sətirlərini sayır və ya sütunlarından birini toplayır, həmişə aktualdır."
+        "table": "O, cədvəlin sətirlərini sayır və ya sütunlarından birini toplayır, həmişə aktualdır.",
+        "api": "O, qoşduğunuz API-də, məsələn hava stansiyasının və ya mağazanızın API-sində oxunur və yenilənmiş saxlanılır."
       },
       "formula": "Düstur",
       "formulaAbout": "Məsələn qiymət * qonaqlar. Həmçinin: round, min, max, avg, if və bugünkü gün üçün today. Tarix günlərin sayıdır: iki tarix çıxılır.",
@@ -18740,7 +18744,37 @@
       "whereNone": "Bu səhifənin heç bir məlumatı bu cədvəlin sütunu ilə uyğun gəlmir.",
       "whereColumn": "{n} şərtinin sütunu",
       "whereValue": "{n} şərtinin məlumatı",
-      "whereRemove": "{n} şərtini sil"
+      "whereRemove": "{n} şərtini sil",
+      "api": {
+        "badge": "API-dən",
+        "badgeAbout": "O, qoşduğunuz API-də yalnız onu göstərən səhifə açıq olduqda oxunur. O, yazılmır.",
+        "which": "API",
+        "whichChoose": "API seçin",
+        "none": "Hələ heç bir API qoşulmayıb.",
+        "connect": "API qoş",
+        "documented": "Sənədləşdirdiyi ünvanlar",
+        "documentedAbout": "Aşağıdakı ünvanı doldurmaq üçün birini seçin. Buruq mötərizələr arasındakı hissəni öz ünvanınızla əvəz edin.",
+        "documentedChoose": "Ünvan seçin",
+        "documentedNone": "Uyğun ünvan yoxdur. Başqa sözlərlə cəhd edin və ya aşağıda yazın.",
+        "path": "Bu API-də ünvan",
+        "pathAbout": "API-nin ünvanından sonra gələn hissə, məsələn /v1/stations/12?units=metric. O, yalnız oxunur.",
+        "try": "Sına",
+        "part": "Nə göstərilir",
+        "partAbout": "API-nin cavabından uyğun gələn hər şey. Birini seçin.",
+        "partChoose": "Dəyər seçin",
+        "partNone": "Bu cavabda heç nə uyğun gəlmir. Başqa ünvan və ya başqa məlumat növü seçin.",
+        "whole": "Bütün cavab",
+        "every": "Yenidən oxu",
+        "everyAbout": "Yalnız onu göstərən səhifə açıq olduqda. Səhifəni görən başqaları son oxunanı alır.",
+        "read": "{when} oxundu",
+        "never": "Hələ oxunmayıb",
+        "now": "İndi oxu",
+        "stopped": "Bir neçə dəfə uğursuz oldu: siz istəyənə qədər yenidən oxunmur.",
+        "ask": "Bu ünvanı Bragnan yazıb. Siz API oxunmazdan əvvəl soruşulmağı seçmisiniz.",
+        "nothingThere": "{api} cavab verdi, lakin bu yerdə artıq heç nə yoxdur. Başqasını seçmək üçün bu məlumatı dəyişin.",
+        "old": "Bu, yenidən oxuna bilmədi. Gördüyünüz köhnə ola bilər.",
+        "yourApi": "API"
+      }
     },
     "map": {
       "places": "Bu xəritənin yerləri",

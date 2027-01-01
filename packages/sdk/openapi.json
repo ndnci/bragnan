@@ -6729,6 +6729,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "description": "Only those with this method, such as `GET`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -40259,6 +40268,72 @@
         }
       }
     },
+    "/api/v1/values/try": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "What an API of the person answers at an address, before data is made from it. It only reads.",
+        "operationId": "tryPageValue",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TryPageValue"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriedPageValue"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/values/{id}": {
       "delete": {
         "tags": [
@@ -40364,6 +40439,84 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/values/{id}/read": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Reads it again in its API when it is time, with the key of its owner: for a screen of theirs that shows it.",
+        "operationId": "readPageValue",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadPageValue"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "As it is now; why it could not be read is in `reading`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageValue"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -69405,6 +69558,17 @@
               }
             ]
           },
+          "reading": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageValueReading",
+                "description": "Of one that is read in an API."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "shape": {
             "$ref": "#/components/schemas/PageValueShape"
           },
@@ -69456,6 +69620,34 @@
           "missing",
           "table"
         ]
+      },
+      "PageValueReading": {
+        "type": "object",
+        "description": "What is known of the readings of a value that comes from an API.",
+        "properties": {
+          "next_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When a screen of its owner reads it again; nothing once it failed too often, until its owner asks."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last reading failed: the codes of `LiveView`, `nothing_there` when the answer has nothing at that place, or `ask`\nwhen its owner has to agree first."
+          },
+          "read_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
       },
       "PageValueRequest": {
         "type": "object",
@@ -69630,6 +69822,40 @@
                 ],
                 "format": "uuid",
                 "description": "One of its views: only the rows it shows."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Read in an API that its owner connected (ADR-0289), while a screen of theirs shows it.",
+            "required": [
+              "connection_id",
+              "path",
+              "from"
+            ],
+            "properties": {
+              "connection_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "every": {
+                "type": "integer",
+                "format": "int32",
+                "description": "Minutes between two readings."
+              },
+              "from": {
+                "type": "string",
+                "enum": [
+                  "api"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "description": "What is asked there, by GET: `/v1/stations/12?units=metric`."
+              },
+              "pointer": {
+                "type": "string",
+                "description": "Where the value is in the answer, as a JSON pointer: `/current/level`. Empty: it is the whole answer."
               }
             }
           }
@@ -72575,6 +72801,15 @@
             }
           }
         ]
+      },
+      "ReadPageValue": {
+        "type": "object",
+        "properties": {
+          "pressed": {
+            "type": "boolean",
+            "description": "The person asks for it: at once, even after it failed, and they agree that this address is read."
+          }
+        }
       },
       "Readiness": {
         "type": "object",
@@ -83189,6 +83424,39 @@
         "properties": {
           "text": {
             "type": "string"
+          }
+        }
+      },
+      "TriedPageValue": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "description": "What it answered, its long lists and texts cut: the person presses the value they want in it."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why there is nothing: the codes of `LiveView`."
+          }
+        }
+      },
+      "TryPageValue": {
+        "type": "object",
+        "required": [
+          "connection_id",
+          "path"
+        ],
+        "properties": {
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "An API of the person."
+          },
+          "path": {
+            "type": "string",
+            "description": "`/v1/stations/12?units=metric`"
           }
         }
       },

@@ -221,6 +221,16 @@ async fn a_key_is_tried_then_kept_in_the_vault_and_never_returned() {
         (Some(1), Some("deleteNote")),
         "{v}"
     );
+    let (_, v) = i
+        .ask("GET", &format!("{uri}?q=delete&method=get"), Value::Null)
+        .await;
+    assert_eq!(v["total"].as_i64(), Some(0), "{v}");
+    let (_, v) = i.ask("GET", &format!("{uri}?method=GET"), Value::Null).await;
+    let read = v["operations"].as_array().unwrap();
+    assert!(
+        !read.is_empty() && read.iter().all(|o| o["method"] == "GET"),
+        "{v}"
+    );
 
     // Another key is tried before it replaces this one.
     let uri = format!("/api/v1/apis/{id}");

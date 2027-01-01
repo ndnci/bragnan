@@ -139,7 +139,7 @@ pub struct AnswerButtonPressed {
     pub done: Option<String>,
 }
 
-fn live<'a>(state: &'a AppState, ctx: &AuthContext) -> Live<'a> {
+pub(super) fn live<'a>(state: &'a AppState, ctx: &AuthContext) -> Live<'a> {
     Live {
         db: &state.db,
         scope: ctx.scope(),

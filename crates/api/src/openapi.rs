@@ -563,6 +563,8 @@ use crate::{error, routes};
         routes::values::create,
         routes::values::update,
         routes::values::delete,
+        routes::values::read_again,
+        routes::values::try_address,
         routes::page_sharing::list,
         routes::page_sharing::put,
         routes::page_sharing::stop,

@@ -305,7 +305,7 @@ impl Tool for SearchTool {
                     }
                 }
             } else {
-                let (rows, total) = store::search(&mut tx, c.id, query, 20).await?;
+                let (rows, total) = store::search(&mut tx, c.id, query, None, 20).await?;
                 if rows.is_empty() && c.operations == 0 {
                     format!(
                         "Bragnan does not know what {} can do. Read its documentation, then give its \

@@ -147,6 +147,8 @@
     "perGuest": "Pris per gäst",
     "partyTotal": "Totalt",
     "partyDay": "Festdag",
+    "gardenNow": "I trädgården nu",
+    "sensors": "Trädgårdssensorer",
     "town": "Stad",
     "theParty": "Festen",
     "order": "Att beställa",
@@ -182,7 +184,10 @@
     "playlists": "En spellista var",
     "ourHouse": "Vårt hus",
     "whereQuotes": "Prisoffertar efter status",
-    "moonTonight": "Månen i kväll"
+    "moonTonight": "Månen i kväll",
+    "sensorNow": "Vad trädgårdssensorn mäter nu",
+    "sensorHours": "Varje timme i dag",
+    "sensorOther": "En annan sensor, efter namn"
   },
   "life": {
     "gardenVisit": "Trädgårdsplan med Leo",

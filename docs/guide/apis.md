@@ -96,6 +96,10 @@ prepares the connection, which then waits on the same screen. **Read and decide*
 would receive your key, and what it asked for. You choose the key, decide about changes, and approve or
 decline. It cannot use, move or open a connection before that.
 
+## On your pages
+
+A value of an API can be on a [page](pages.md#data-from-an-api): the temperature of a room, the tickets sold so far. Every widget that uses it follows.
+
 ## Changing, checking, removing
 
 - **Check** tries the key again and reads the API's document again. Without a test address, it reads the place where
