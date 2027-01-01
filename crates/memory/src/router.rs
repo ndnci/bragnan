@@ -119,6 +119,8 @@ pub enum Decision {
     Arbitrated,
     /// Nobody else said, and the person had filed close requests there by hand.
     Learned,
+    /// An automation goes on in the topic of its own.
+    Automation,
 }
 
 /// A topic the arbiter may choose.
@@ -329,12 +331,22 @@ pub struct Routed {
     pub joined: bool,
 }
 
+/// What a request nobody wrote belongs to, such as an automation: it has one topic, named after it.
+#[derive(Debug, Clone, Default)]
+pub struct Own {
+    pub title: String,
+    /// The topic it has already.
+    pub topic: Option<Uuid>,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct RouteInput {
     pub message_id: Uuid,
     pub conversation_id: Uuid,
     pub text: String,
     pub explicit_context: Option<Uuid>,
+    /// It comes from an automation. Its `text` says what the automation is for, never what it found this time.
+    pub own: Option<Own>,
     /// The topic of the request on screen: it stays there unless it is about something else.
     pub near: Option<Uuid>,
     /// The person asked for a new topic: one that exists is chosen only when it is the same subject.
@@ -588,6 +600,13 @@ pub async fn route(
 
     let fixed: Option<(Uuid, Decision)> = if let Some(c) = input.explicit_context {
         Some((c, Decision::Explicit))
+    } else if let Some(c) = input
+        .own
+        .as_ref()
+        .and_then(|o| o.topic)
+        .filter(|id| title_of(*id).is_some())
+    {
+        Some((c, Decision::Automation))
     } else {
         let pinned: Option<Uuid> = sqlx::query_scalar(
             "SELECT id FROM contexts WHERE pinned AND merged_into IS NULL AND user_id = app_user()
@@ -716,7 +735,10 @@ pub async fn route(
                 tx,
                 scope,
                 workspace_id,
-                &contexts::title_from(&input.text),
+                &match &input.own {
+                    Some(own) => own.title.clone(),
+                    None => contexts::title_from(&input.text),
+                },
                 "topic",
                 config,
                 "system",

@@ -56,9 +56,16 @@ export function withStep(work: Work, id: string): Work {
   return { ...work, lines: [...work.lines, { kind: "step", id }] };
 }
 
-/** With what the request became, and when. */
-export function withPhase(work: Work, phase: string, at: unknown): Work {
-  const time = typeof at === "string" ? Date.parse(at) : NaN;
+const timeOf = (at: unknown): number => (typeof at === "string" ? Date.parse(at) : NaN);
+
+/**
+ * With what the request became, and when. `stoppedAt`: it had failed or was stopped then, and is taken up again. That end
+ * is not told to who reads the request from its start, and the time in between is no work.
+ */
+export function withPhase(work: Work, phase: string, at: unknown, stoppedAt?: unknown): Work {
+  if (work.since !== null && !Number.isNaN(timeOf(stoppedAt)))
+    return withPhase(withPhase(work, "stopped", stoppedAt), phase, at);
+  const time = timeOf(at);
   const when = Number.isNaN(time) ? Date.now() : time;
   if (phase === "running") return work.since === null ? { ...work, since: when } : work;
   // It thinks no more: a piece whose end was not heard stays as it is.

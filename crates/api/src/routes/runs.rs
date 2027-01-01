@@ -204,6 +204,8 @@ pub struct RunDto {
     pub time_limit_min: Option<i32>,
     /// Minutes it worked so far, pauses and waits not counted.
     pub worked_min: i64,
+    /// The same, in seconds.
+    pub worked_secs: i64,
     /// Who turned deep research on: `person` or `agent`; `never`: the person turned it off.
     pub research: Option<String>,
     /// Why the assistant turned it on, in the person's language.
@@ -330,6 +332,7 @@ impl From<Run> for RunDto {
             budget_micros: r.budget_micros,
             time_limit_min: r.time_limit_min,
             worked_min: r.worked_ms / 60_000,
+            worked_secs: r.worked_ms / 1_000,
             research: r.research,
             research_reason: r.research_reason,
             thinking: r.thinking,

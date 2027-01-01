@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.34.0"
+    "version": "0.34.1"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -74394,6 +74394,7 @@
           "cost_micros",
           "spent_micros",
           "worked_min",
+          "worked_secs",
           "urgent",
           "check",
           "fast",
@@ -74702,6 +74703,11 @@
             "type": "integer",
             "format": "int64",
             "description": "Minutes it worked so far, pauses and waits not counted."
+          },
+          "worked_secs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The same, in seconds."
           }
         }
       },

@@ -514,6 +514,52 @@ async fn graph_nodes(tx: &mut Tx, hits: &[Hit], memories: &[Uuid]) -> Result<Vec
     Ok(nodes)
 }
 
+struct OwnTopic {
+    own: router::Own,
+    /// What the automation is for.
+    about: String,
+}
+
+/// The topic of the automation a request comes from: the one its last run was filed under, or moved to by the person. What
+/// the run has to say is never looked at: a program that found the notes of a release about colours is not about colours.
+async fn own_topic(tx: &mut Tx, run: &Run) -> Result<Option<OwnTopic>, Error> {
+    if run.trigger != crate::runs::BY_AUTOMATION {
+        return Ok(None);
+    }
+    let row: Option<(Uuid, String, Option<String>, Option<String>)> = sqlx::query_as(
+        "SELECT a.id, a.name, a.description, a.goal FROM runs r JOIN automations a ON a.id = r.automation_id WHERE r.id = $1",
+    )
+    .bind(run.id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let Some((automation, title, description, goal)) = row else {
+        return Ok(None);
+    };
+    // Until a run was filed this way, or its request moved by hand, where the runs before went was decided by what they found.
+    let topic = sqlx::query_scalar(
+        "SELECT r.context_id FROM runs r
+           JOIN run_events e ON e.run_id = r.id AND e.type = 'context.routed'
+          WHERE r.automation_id = $1 AND r.id <> $2 AND r.context_id IS NOT NULL
+            AND (e.payload->>'by_automation' = 'true' OR e.payload->>'context_id' <> r.context_id::text)
+          ORDER BY r.created_at DESC, e.seq DESC LIMIT 1",
+    )
+    .bind(automation)
+    .bind(run.id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let about = [Some(title.clone()), description, goal]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()
+        .join("\n");
+    Ok(Some(OwnTopic {
+        own: router::Own { title, topic },
+        about,
+    }))
+}
+
 async fn try_recall(
     db: &Db,
     embedders: &Embedders,
@@ -558,6 +604,9 @@ async fn try_recall(
             Filing::Auto
         };
         let learn = learns(&mut tx).await?;
+        let own = own_topic(&mut tx, run).await?;
+        let about = own.as_ref().map_or_else(|| text.clone(), |o| o.about.clone());
+        let by_automation = own.is_some();
         let r = router::route(
             &mut tx,
             scope,
@@ -566,8 +615,9 @@ async fn try_recall(
             &RouteInput {
                 message_id,
                 conversation_id: run.conversation_id,
-                text: text.clone(),
+                text: about,
                 explicit_context: run.context_id,
+                own: own.map(|o| o.own),
                 near,
                 asked_new: asked_new && person,
                 person,
@@ -615,6 +665,8 @@ async fn try_recall(
                 // It joined a topic by itself: this is the title of one of its own, if that was wrong.
                 "apart": r.joined.then(|| bragnan_memory::contexts::title_from(&text)),
                 "asked_new": asked_new && person,
+                // The next run of the automation answers in the same one.
+                "by_automation": by_automation,
             }),
         )
         .await?;
@@ -658,7 +710,10 @@ async fn try_recall(
     };
     Ok(Recall {
         context_id,
-        opened: routed.filter(|r| r.created).map(|r| (r.context_id, r.title)),
+        // The topic of an automation has the name of the automation.
+        opened: routed
+            .filter(|r| r.created && run.trigger != crate::runs::BY_AUTOMATION)
+            .map(|r| (r.context_id, r.title)),
         block: if hits.is_empty() {
             String::new()
         } else {

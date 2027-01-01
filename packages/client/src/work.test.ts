@@ -55,6 +55,19 @@ describe("what a request did on the way to its answer", () => {
     expect(workedSeconds(work, Date.parse(at(9000)))).toBe(34);
   });
 
+  it("does not count the time between its end and when it was taken up again", () => {
+    // Read from its start: that it was stopped is only said by what took it up again.
+    let work = withPhase(withPhase(NO_WORK, "queued", at(0)), "running", at(5));
+    work = withPhase(work, "queued", at(40_000), at(65));
+    expect(workedSeconds(work, Date.parse(at(40_010)))).toBe(60);
+    work = withPhase(work, "running", at(40_020));
+    expect(workedSeconds(work, Date.parse(at(40_050)))).toBe(90);
+    // Followed all along: its end was heard, and counts once.
+    let followed = withPhase(withPhase(NO_WORK, "running", at(5)), "cancelled", at(65));
+    followed = withPhase(withPhase(followed, "queued", at(40_000), at(65)), "running", at(40_020));
+    expect(workedSeconds(followed, Date.parse(at(40_050)))).toBe(90);
+  });
+
   it("thinks no more once it is over", () => {
     const over = withPhase(withThought(NO_WORK, "Rain"), "cancelled", at(1));
     expect(over.lines).toEqual([{ kind: "thought", text: "Rain" }]);
