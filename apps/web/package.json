@@ -30,7 +30,7 @@
     "@formatjs/intl-displaynames": "8.0.7",
     "@formatjs/intl-listformat": "9.1.4",
     "@formatjs/intl-numberformat": "10.2.1",
-    "@formatjs/intl-pluralrules": "7.2.1",
+    "@formatjs/intl-pluralrules": "8.0.0",
     "@formatjs/intl-relativetimeformat": "13.0.6",
     "@jvmr/pptx-to-html": "1.1.3",
     "@mantine/charts": "9.9.1",
