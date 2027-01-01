@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Organizar a sua memória",
-      "about": "Uma vez por semana, Bragnan revê o que lembra de si: o que diz o mesmo duas vezes, o que se contradiz, o que já passou. Encontra isto no topo da sua memória. Nada é esquecido sem si.",
+      "about": "À noite, Bragnan revê o que se lembra de si: o que diz o mesmo duas vezes, o que se contradiz, o que já terminou. Encontra-o no topo da sua memória. Também dá um título melhor a um tópico cujo título induz em erro, nunca a um que tenha nomeado. Nada é esquecido sem si.",
       "label": "Quando memórias dizem o mesmo",
       "value_propose": "Perguntar-me",
       "value_apply": "Juntá-las",
@@ -15281,7 +15281,7 @@
       },
       "feature_memory_tidy": {
         "name": "Organização da memória",
-        "about": "Uma vez por semana, Bragnan revisa a memória de cada pessoa: o que diz o mesmo duas vezes, o que se contradiz, o que já passou. Ele propõe, e cada pessoa responde, ou deixa que ele junte sozinho o que diz o mesmo. Um pedido curto ao modelo da pessoa, que conta nos seus limites de gastos.",
+        "about": "À noite, Bragnan revê a memória de cada pessoa: o que diz o mesmo duas vezes, o que se contradiz, o que já terminou. Propõe, e cada pessoa responde, ou deixa que ele junte por conta própria o que diz o mesmo. Também corrige o título de um tópico que induz em erro, nunca um que a pessoa escolheu. Um breve pedido ao modelo da pessoa, que conta nos limites de gastos dela.",
         "value_on": "Ativado: a memória de cada pessoa é revisada uma vez por semana",
         "value_off": "Desativado: a memória de ninguém é revisada"
       },

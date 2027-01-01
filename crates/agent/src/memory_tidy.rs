@@ -300,6 +300,10 @@ impl Handler for One {
                 tenant_id: p.tenant_id,
                 user_id: p.user_id,
             };
+            let since = crate::topic_titles::since("week", time::OffsetDateTime::now_utc());
+            crate::topic_titles::look(ctx.db(), &learner, scope, since, &ctx.cancel)
+                .await
+                .map_err(retry)?;
             look(ctx.db(), &learner, scope, &ctx.cancel)
                 .await
                 .map_err(retry)?;

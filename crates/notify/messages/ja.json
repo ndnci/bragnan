@@ -128,6 +128,8 @@
   "memory_tidy_title": "あなたの記憶が調べられました",
   "memory_tidy_asked": "あなたの回答を待っています: {count}",
   "memory_tidy_done": "同じ内容だったためまとめました: {count}",
+  "topic_titles_title": "トピックの名前を分かりやすくしました",
+  "topic_titles_line": "「{from}」は「{to}」になりました。",
   "training_ready_title": "トレーニング完了: {name}",
   "training_better": "モデルは未学習の行に対して推測よりも良い結果を出しています。開いてレポートを読み、活用してください。",
   "training_unsure": "このテーブルでは、モデルが推測よりも良い結果を出しているとは言えません。レポートにその理由が記載されています。",

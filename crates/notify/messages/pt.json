@@ -128,6 +128,8 @@
   "memory_tidy_title": "A sua memória foi revista",
   "memory_tidy_asked": "A aguardar a sua resposta: {count}",
   "memory_tidy_done": "Agrupadas, porque disseram o mesmo: {count}",
+  "topic_titles_title": "Alguns tópicos têm um título melhor",
+  "topic_titles_line": "“{from}” chama-se agora “{to}”.",
   "training_ready_title": "Treino concluído: {name}",
   "training_better": "O modelo tem um desempenho melhor do que um palpite nas linhas que nunca viu. Abra-o para ler o seu relatório e usá-lo.",
   "training_unsure": "Com esta tabela, não se pode afirmar que o modelo tenha um desempenho melhor do que um palpite. O seu relatório explica o porquê.",

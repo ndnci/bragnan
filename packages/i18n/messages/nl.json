@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Je herinnering opruimen",
-      "about": "Eén keer per week bekijkt Bragnan wat het van je herinnert: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Je vindt het bovenaan je herinnering. Er wordt nooit iets vergeten zonder jou.",
+      "about": "'s Nachts kijkt Bragnan naar wat hij zich van jou herinnert: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Je vindt het bovenaan je geheugen. Hij geeft ook een betere titel aan een onderwerp waarvan de titel misleidt, nooit aan een onderwerp dat jij hebt benoemd. Niets wordt ooit vergeten zonder jou.",
       "label": "Wanneer herinneringen hetzelfde zeggen",
       "value_propose": "Vraag mij",
       "value_apply": "Voeg ze samen",
@@ -15281,7 +15281,7 @@
       },
       "feature_memory_tidy": {
         "name": "Herinnering opruimen",
-        "about": "Eén keer per week bekijkt Bragnan de herinnering van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Het stelt voor, en elke persoon antwoordt, of laat het zelf samenvoegen wat hetzelfde zegt. Een kort verzoek aan het model van de persoon, dat meetelt in zijn uitgavenlimieten.",
+        "about": "'s Nachts kijkt Bragnan naar het geheugen van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Hij doet een voorstel en elke persoon antwoordt, of laat hem zelf samenvoegen wat hetzelfde zegt. Hij corrigeert ook de titel van een onderwerp dat misleidt, nooit een titel die de persoon zelf heeft gekozen. Een kort verzoek aan het model van de persoon, dat meetelt in hun bestedingslimieten.",
         "value_on": "Aan: de herinnering van elke persoon wordt één keer per week bekeken",
         "value_off": "Uit: niemands herinnering wordt bekeken"
       },

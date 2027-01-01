@@ -18,6 +18,15 @@ What you refuse is not proposed again for six months. At most 20 proposals wait 
 **Look now**, at the top of the card, does it at once. In a terminal: `bragnan memory tidy now`, then `bragnan memory tidy`
 to read what was found, `tidy yes <id>`, `tidy no <id>` and `tidy undo <id>`. You can also ask Bragnan where it is.
 
+## The titles of your topics
+
+Bragnan names a topic from its first request, when nobody knows yet what it will be about. The same night, it reads the titles of the
+topics you used lately, with the first words of their requests, and gives a better one to a topic whose title misleads. A
+notification gives you the old title and the new one.
+
+A title that you chose is never changed, nor one that you asked Bragnan for. A title it corrected is left alone for 30 days. The topic of an
+[automation](../operations/automations.md) has the name of the automation.
+
 ## Let it do more, or less
 
 In **My Bragnan → Assistant → Tidying your memory**:
@@ -40,7 +49,8 @@ before stay behind the one that took their place, in its history. If you make Br
 
 Finding memories that look alike costs nothing: it is done on your server. When there are some, one short request goes to
 your model with up to 12 groups of 5 memories, and counts in your spending limits. Memories already compared are not sent
-again. Nothing is looked at with fewer than 10 memories, nor while Bragnan remembers nothing for you.
+again. Nothing is compared with fewer than 10 memories. The titles of the topics are one more short request, for 20 topics at most, and none
+when no topic was used. Nothing is looked at while Bragnan remembers nothing for you.
 
 The most it may spend in a day is shared with [the reading of your day](memory-at-night.md).
 

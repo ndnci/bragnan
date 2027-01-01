@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Städa ditt minne",
-      "about": "En gång i veckan ser Bragnan över vad den minns om dig: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Du hittar det högst upp i ditt minne. Ingenting glöms någonsin utan dig.",
+      "about": "På natten går Bragnan igenom vad den minns av dig: vad som sägs likadant två gånger, vad som motsäger sig självt, vad som är över. Du hittar det högst upp i ditt minne. Den ger också en bättre titel åt ett ämne vars titel vilseleder, aldrig åt ett som du har namngett. Inget glöms någonsin bort utan dig.",
       "label": "När minnen säger samma sak",
       "value_propose": "Fråga mig",
       "value_apply": "Sätt ihop dem",
@@ -15281,7 +15281,7 @@
       },
       "feature_memory_tidy": {
         "name": "Städa minnet",
-        "about": "En gång i veckan ser Bragnan över varje persons minne: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sätta ihop det som säger samma sak. En kort förfrågan till personens modell, som räknas i deras utgiftsgränser.",
+        "about": "På natten går Bragnan igenom minnet av varje person: vad som sägs likadant två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sammanställa det som sägs likadant. Den rättar också titeln på ett ämne som vilseleder, aldrig ett som personen har valt. En kort förfrågan till personens modell, som räknas i personens utgiftsgränser.",
         "value_on": "På: varje persons minne ses över en gång i veckan",
         "value_off": "Av: ingens minne ses över"
       },

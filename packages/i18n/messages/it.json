@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Riordinare la tua memoria",
-      "about": "Una volta a settimana, Bragnan esamina ciò che ricorda di te: cosa dice la stessa cosa due volte, cosa si contraddice, cosa è finito. Lo trovi in cima alla tua memoria. Niente viene mai dimenticato senza di te.",
+      "about": "Di notte, Bragnan esamina ciò che ricorda di te: ciò che dice la stessa cosa due volte, ciò che si contraddice, ciò che è finito. Lo trovi in cima alla tua memoria. Inoltre dà un titolo migliore a un argomento il cui titolo è fuorviante, mai a uno che hai nominato tu. Nulla viene mai dimenticato senza di te.",
       "label": "Quando i ricordi dicono la stessa cosa",
       "value_propose": "Chiedimi",
       "value_apply": "Uniscili",
@@ -15281,7 +15281,7 @@
       },
       "feature_memory_tidy": {
         "name": "Riordinare la memoria",
-        "about": "Una volta a settimana, Bragnan esamina la memoria di ogni persona: cosa dice la stessa cosa due volte, cosa si contraddice, cosa è finito. Propone e ogni persona risponde, o lascia che unisca da solo ciò che dice la stessa cosa. Una breve richiesta al modello della persona, che conta nei loro limiti di spesa.",
+        "about": "Di notte, Bragnan esamina la memoria di ogni persona: ciò che dice la stessa cosa due volte, ciò che si contraddice, ciò che è finito. Propone, e ogni persona risponde, oppure lascia che metta insieme da solo ciò che dice la stessa cosa. Corregge anche il titolo di un argomento fuorviante, mai uno che la persona ha scelto. Una breve richiesta al modello della persona, che conta nei suoi limiti di spesa.",
         "value_on": "Attivo: la memoria di ogni persona viene esaminata una volta a settimana",
         "value_off": "Disattivo: la memoria di nessuno viene esaminata"
       },
