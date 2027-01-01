@@ -1,6 +1,7 @@
 // What a page of the person can hold (ADR-0260), for the web and the phone: `contracts/page-tiles.json`.
 
 import contract from "../../../contracts/page-tiles.json";
+import { addDays } from "./calendar";
 import { inOrder, type Place } from "./grid";
 import { parseMarkdown } from "./markdown";
 import {
@@ -141,6 +142,8 @@ export function changesOf(change: {
 
 /** Wishes offered to who asks Bragnan for a page: `pages.wish.ideas` has their words. */
 export const WISHES = ["week", "project", "news"] as const;
+/** What may be asked to change on a page that is there. */
+export const CHANGES = ["today", "tidy", "missing"] as const;
 export type Start = (typeof STARTS)[number];
 
 /** The kinds a page can still take. An answer comes from under an answer, never from the list. */
@@ -162,6 +165,23 @@ export const startTiles = (start: Start): (Place & { kind: string })[] =>
 export const SYMBOLLED: readonly string[] = ["clock", "countdown", "timer"];
 /** The symbol a widget of time has by itself. */
 export const USUAL_SYMBOL = "usual";
+
+/** The days a widget of tasks or of the calendar can keep to; without one, it shows all it has. */
+export const WHENS = ["today", "tomorrow", "week"] as const;
+export type When = (typeof WHENS)[number];
+/** The days of "week", today included: what the calendar of a page shows by itself. */
+export const WEEK_DAYS = 7;
+/** Those that can keep to some days. */
+export const DATED: readonly string[] = ["agenda", "tasks"];
+export const whenOf = (config: TileConfig): When | null => WHENS.find((w) => w === config.when) ?? null;
+
+/** Whether a day, `2027-01-31`, is among them. What was for an earlier day and is still there is for today. */
+export function isWhen(day: string | null, when: When, today: string): boolean {
+  if (!day) return false;
+  if (when === "today") return day <= today;
+  if (when === "tomorrow") return day === addDays(today, 1);
+  return day < addDays(today, WEEK_DAYS);
+}
 
 /** What a 3D object is made from: a model, or a scene Bragnan made. */
 export const isSceneFile = (mime: string, name: string): boolean =>
@@ -188,6 +208,8 @@ export interface TileConfig extends ChartLooks {
   minutes?: number;
   /** Of a clock, a countdown and a timer: the symbol before the figure, `usual` for that of the widget. None without it. */
   symbol?: string;
+  /** Of the tasks and the calendar: only those of these days (`WHENS`). */
+  when?: string;
   file_id?: string;
   /** Of a video or a sound that is not one of the files: its page on the site that plays it. The address of a site. */
   url?: string;

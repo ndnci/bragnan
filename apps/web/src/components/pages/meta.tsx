@@ -51,7 +51,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { ACCENTS, accentOn } from "@bragnan/client/accents";
-import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
+import { configOf, firstWords, isTileKind, WEEK_DAYS, whenOf, type TileKind } from "@bragnan/client/pages";
 import { placeOf } from "@bragnan/client/values";
 import { siteOf } from "@bragnan/client/views";
 import { useApps } from "@/lib/api";
@@ -150,6 +150,7 @@ export function PageMark({ page, size = 36 }: { page: Pick<Page, "icon" | "colou
 /** What a tile is called: by the person, or by what it shows. */
 export function useTileName() {
   const t = useTranslations("pages.kinds");
+  const tw = useTranslations("pages.when");
   const locale = useLocale();
   const tables = useTables().data;
   const apps = useApps().data?.apps;
@@ -179,6 +180,8 @@ export function useTileName() {
     }
     if (config.place) return config.place;
     if (config.zone) return config.zone.split("/").at(-1)!.replaceAll("_", " ");
+    const when = whenOf(config);
+    if (when) return `${t(`${tile.kind}.name`)} · ${tw(when, { days: WEEK_DAYS })}`;
     return t(`${tile.kind}.name`);
   };
 }

@@ -119,6 +119,9 @@ pub fn start(id: &str) -> Option<&'static Start> {
     starts().iter().find(|s| s.id == id)
 }
 
+/// The days that tasks and the calendar can keep to.
+const WHENS: &[&str] = &["today", "tomorrow", "week"];
+
 /// What a tile shows, with only what its kind knows. What it names is there and can be seen by the caller.
 pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<Value, Error> {
     let given = config
@@ -455,6 +458,15 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             }
             if given.get("last").and_then(Value::as_bool) == Some(true) {
                 kept.insert("last".into(), json!(true));
+            }
+        }
+        // Only what is for some days, counted from the day somebody looks.
+        "tasks" | "agenda" => {
+            if let Some(when) = text("when") {
+                if !WHENS.contains(&when) {
+                    return Err(Error::field("when", "invalid"));
+                }
+                kept.insert("when".into(), json!(when));
             }
         }
         // The others show what the person has: there is nothing to say.

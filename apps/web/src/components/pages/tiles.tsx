@@ -2,6 +2,7 @@
 
 import { Button } from "@mantine/core";
 import { IconCircleCheck, IconHandStop } from "@tabler/icons-react";
+import { isWhen, WEEK_DAYS, type When } from "@bragnan/client/pages";
 import { useFormatter, useLocale, useNow, useTranslations } from "next-intl";
 import {
   useApps,
@@ -27,14 +28,15 @@ import { Failed, ROW } from "./parts";
 import { Symbolled } from "./Symbolled";
 
 /** Days ahead in the agenda. */
-const DAYS = 7;
+const DAYS = WEEK_DAYS;
 const DAY_MS = 86_400_000;
 /** Lines of a list on a page: the whole list is on its own screen. */
 const LINES = 25;
 
 /** Today and the days after, with what is in the calendars. */
-export function AgendaTile() {
+export function AgendaTile({ when }: { when: When | null }) {
   const t = useTranslations("pages.agenda");
+  const tn = useTranslations("pages.whenNone");
   const format = useFormatter();
   const tz = useTimeZone();
   const openSettings = useUi((s) => s.openSettings);
@@ -67,8 +69,9 @@ export function AgendaTile() {
   const days = new Map<string, typeof left>();
   for (const e of left) {
     const day = dayOf(e) < today ? today : dayOf(e);
-    days.set(day, [...(days.get(day) ?? []), e]);
+    if (!when || isWhen(day, when, today)) days.set(day, [...(days.get(day) ?? []), e]);
   }
+  if (when && days.size === 0) return <Empty>{tn(when, { days: DAYS })}</Empty>;
   return (
     <div className="flex flex-col gap-3">
       {[...days].map(([day, list]) => (
@@ -109,14 +112,26 @@ export function AgendaTile() {
   );
 }
 
-/** What is to do, the closest day first. */
-export function TasksTile() {
+/** What is to do, the closest day first: all of it, or only what is for some days. */
+export function TasksTile({ when }: { when: When | null }) {
   const t = useTranslations("tasks");
+  const tn = useTranslations("pages.whenNone");
+  const tz = useTimeZone();
+  const today = zonedParts(useNow({ updateInterval: 60_000 }), tz).date;
   const openTask = useUi((s) => s.openTask);
   const tasks = useTasks({ place: "all", status: "todo,in_progress", sort: "due" });
   if (tasks.isError && !tasks.data) return <Failed error={tasks.error} />;
   if (!tasks.data) return <TileSkeleton kind="tasks" />;
-  return <TaskRows tasks={tasks.data.slice(0, LINES)} onOpen={openTask} empty={t("empty")} />;
+  const those = when
+    ? tasks.data.filter((x) => isWhen(x.due_at ? zonedParts(x.due_at, tz).date : null, when, today))
+    : tasks.data;
+  return (
+    <TaskRows
+      tasks={those.slice(0, LINES)}
+      onOpen={openTask}
+      empty={when ? tn(when, { days: DAYS }) : t("empty")}
+    />
+  );
 }
 
 /** What waits for an answer, then what was not read. */

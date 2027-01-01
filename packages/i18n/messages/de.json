@@ -17910,7 +17910,8 @@
       "keepChange": "Belässt die Seite so, wie Bragnan sie erstellt hat, und blendet diese Nachricht aus. Der Verlauf kann das dennoch rückgängig machen.",
       "goBack": "Der Name, das Aussehen und die Widgets der Seite werden wieder so, wie sie vor dieser Änderung waren. Was angehakt ist, bleibt angehakt, und du kannst das rückgängig machen.",
       "dataTry": "Fragt die API einmal mit deinem Schlüssel ab und zeigt, was sie antwortet. Es liest nur: Dort ändert sich nichts, und noch wird nichts gespeichert.",
-      "dataRead": "Fragt die API sofort ab, statt auf das nächste Mal zu warten. Es liest nur."
+      "dataRead": "Fragt die API sofort ab, statt auf das nächste Mal zu warten. Es liest nur.",
+      "rework": "Sag in deinen eigenen Worten, was sich auf dieser Seite ändern soll. Bragnan bereitet die Anfrage vor, und nichts ändert sich, bis du sie sendest."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
       "fileChoose": "Datei auswählen",
       "fileNone": "Keine Datei passt.",
-      "placeMore": "Adressen und Orte für „{text}“ suchen"
+      "placeMore": "Adressen und Orte für „{text}“ suchen",
+      "when": "Welche Tage",
+      "whenTasks": "„Heute“ zeigt auch die Aufgaben, die überfällig sind. Aufgaben ohne Datum sind nur in „Alle“ zu finden.",
+      "whenAgenda": "Die Tage folgen dem Datum: Morgen zeigt „Heute“ den nächsten Tag."
     },
     "agenda": {
       "none": "Kein Kalender ist verbunden.",
@@ -19107,6 +19111,29 @@
       "undo": "Wieder so herstellen, wie es war",
       "keep": "Behalten",
       "all": "Verlauf ansehen"
+    },
+    "when": {
+      "all": "Alle",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "week": "Die nächsten {days} Tage"
+    },
+    "whenNone": {
+      "today": "Nichts für heute.",
+      "tomorrow": "Nichts für morgen.",
+      "week": "Nichts in den nächsten {days} Tagen."
+    },
+    "rework": {
+      "open": "Bragnan fragen",
+      "ask": "Was soll sich auf dieser Seite ändern?",
+      "about": "Sag es in deinen eigenen Worten: Dein Assistent ändert die Widgets dieser Seite. Du kannst alles wieder so herstellen, wie es war.",
+      "example": "Füge das Wetter in Porto neben dem Kalender hinzu und behalte nur die Aufgaben von heute",
+      "ideas": {
+        "today": "Nur zeigen, was für heute ist",
+        "tidy": "Die Widgets besser anordnen",
+        "missing": "Vorschlagen, was hier fehlt"
+      },
+      "request": "Ändere meine Seite „{name}“: {wish}"
     }
   },
   "signInProtection": {

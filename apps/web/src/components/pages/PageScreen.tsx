@@ -9,12 +9,14 @@ import {
   IconPencil,
   IconPlus,
   IconSettings,
+  IconSparkles,
   IconX,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type KeyboardEvent, type PointerEvent } from "react";
 import { inOrder, moved, reordered, resized, samePlaces, stepped, type Way } from "@bragnan/client/grid";
 import { leastOf, MOST_TILES } from "@bragnan/client/pages";
+import { useCan } from "@/lib/access";
 import { errorMessage } from "@/lib/errors";
 import {
   isOwn,
@@ -36,6 +38,7 @@ import { useNotify } from "../panels/ui";
 import { Behind, behindUrl } from "./Behind";
 import { PageData } from "./data";
 import { AgentDid } from "./History";
+import { AskToChange } from "./AskForPage";
 import { PageMark, useTileName, useTone } from "./meta";
 import { PageSettings, type PageTab } from "./PageSettings";
 import { GAP, heightOf, narrow, placed, ROW, useArea } from "./place";
@@ -76,7 +79,9 @@ function Opened({ page }: { page: Page }) {
   const [asked, setArranging] = useState(false);
   // Whoever shared it can take the right to change it back while it is being arranged.
   const arranging = asked && changes;
-  const [settings, setSettings] = useState<PageTab | null>(null);
+  const asks = useCan("ask");
+  const [asking, setAsking] = useState(false);
+  const [settings, setSettings] = useState<PageTab | "any" | null>(null);
   /** The window of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   const full = page.tiles.length >= MOST_TILES;
@@ -106,37 +111,56 @@ function Opened({ page }: { page: Page }) {
         <span className={arranging ? "max-sm:hidden" : undefined}>
           <PageMark page={page} size={40} />
         </span>
-        <div className="min-w-0 flex-1">
+        {/* On a phone, the name has the whole line and the buttons the next one. */}
+        <div
+          className={`min-w-0 flex-1 ${changes ? (arranging ? "max-sm:basis-[calc(100%-48px)]" : "max-sm:basis-[calc(100%-96px)]") : ""}`}
+        >
           <h1 className="m-0 truncate text-[22px] font-medium tracking-[-0.4px] max-sm:text-lg" dir="auto">
             {page.name}
           </h1>
           <ShownBy page={page} />
         </div>
         <div data-place-acts="screen" className="contents">
-          {/* On a phone, sharing is in the settings: the name of the page needs the room. */}
+          {/* On a phone, sharing is in the settings. */}
           {isOwn(page) && !arranging && (
             <span className="max-sm:hidden">
               <ShareButton page={page} />
             </span>
           )}
+          {changes && asks && !arranging && (
+            <Explained info={tips("rework")}>
+              <Button
+                variant="default"
+                className="page-bar-button max-sm:flex-1"
+                leftSection={<IconSparkles size={16} aria-hidden="true" />}
+                onClick={() => setAsking(true)}
+              >
+                <span className="page-bar-word">{t("rework.open")}</span>
+              </Button>
+            </Explained>
+          )}
           {changes && (
             <Explained info={tips("settings")}>
               <Button
                 variant="default"
-                className="page-bar-button"
+                className="page-bar-button max-sm:flex-1"
                 leftSection={<IconSettings size={16} aria-hidden="true" />}
-                onClick={() => setSettings("looks")}
+                onClick={() => setSettings("any")}
               >
                 <span className="page-bar-word">{t("settings.open")}</span>
               </Button>
             </Explained>
           )}
           {changes && (
-            <DisabledReason reason={full ? t("fullPage", { max: MOST_TILES }) : null} info={tips("add")}>
+            <DisabledReason
+              reason={full ? t("fullPage", { max: MOST_TILES }) : null}
+              info={tips("add")}
+              className="max-sm:flex-1"
+            >
               <Button
                 variant={arranging ? "light" : "default"}
                 disabled={full}
-                className="page-bar-button"
+                className="page-bar-button max-sm:w-full"
                 leftSection={<IconPlus size={16} aria-hidden="true" />}
                 onClick={() => setTile("new")}
               >
@@ -148,6 +172,7 @@ function Opened({ page }: { page: Page }) {
             page.tiles.length > 0 &&
             (arranging ? (
               <Button
+                className="max-sm:flex-1"
                 leftSection={<IconCheck size={16} aria-hidden="true" />}
                 onClick={() => setArranging(false)}
               >
@@ -157,7 +182,7 @@ function Opened({ page }: { page: Page }) {
               <Explained info={tips("arrange")}>
                 <Button
                   variant="default"
-                  className="page-bar-button"
+                  className="page-bar-button max-sm:flex-1"
                   leftSection={<IconPencil size={16} aria-hidden="true" />}
                   onClick={() => setArranging(true)}
                 >
@@ -181,7 +206,14 @@ function Opened({ page }: { page: Page }) {
           onArrange={changes ? () => setArranging(true) : undefined}
         />
       )}
-      {settings && <PageSettings page={page} tab={settings} onClose={() => setSettings(null)} />}
+      {asking && <AskToChange page={page} onClose={() => setAsking(false)} />}
+      {settings && (
+        <PageSettings
+          page={page}
+          tab={settings === "any" ? undefined : settings}
+          onClose={() => setSettings(null)}
+        />
+      )}
       {tile && (
         <TileWindow page={page} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
       )}

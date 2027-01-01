@@ -17910,7 +17910,8 @@
       "keepChange": "Sayfayı Bragnan'ın yaptığı haliyle bırakır ve bu mesajı gizler. Geçmiş yine de bunu geri alabilir.",
       "goBack": "Sayfanın adı, görünümü ve widget'ları bu değişiklikten önceki hallerine döner. İşaretli olanlar işaretli kalır ve bunu geri alabilirsiniz.",
       "dataTry": "API'yi anahtarınızla bir kez sorgular ve ne yanıt verdiğini gösterir. Yalnızca okur: orada hiçbir şey değişmez ve henüz hiçbir şey kaydedilmez.",
-      "dataRead": "Bir sonraki seferi beklemek yerine API'yi hemen sorgular. Yalnızca okur."
+      "dataRead": "Bir sonraki seferi beklemek yerine API'yi hemen sorgular. Yalnızca okur.",
+      "rework": "Bu sayfada neyin değişmesi gerektiğini kendi kelimelerinizle söyleyin. Bragnan isteği hazırlar ve siz gönderene kadar hiçbir şey değişmez."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
       "fileChoose": "Bir dosya seçin",
       "fileNone": "Eşleşen dosya yok.",
-      "placeMore": "“{text}” için adres ve yer arayın"
+      "placeMore": "“{text}” için adres ve yer arayın",
+      "when": "Hangi günler",
+      "whenTasks": "“Bugün” gecikmiş görevleri de gösterir. Tarihi olmayan görevler yalnızca “Hepsi”nde bulunur.",
+      "whenAgenda": "Günler tarihi takip eder: yarın, “Bugün” bir sonraki günü gösterir."
     },
     "agenda": {
       "none": "Bağlı takvim yok.",
@@ -19107,6 +19111,29 @@
       "undo": "Eski haline getir",
       "keep": "Böyle kalsın",
       "all": "Geçmişi gör"
+    },
+    "when": {
+      "all": "Hepsi",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "week": "Sonraki {days} gün"
+    },
+    "whenNone": {
+      "today": "Bugün için hiçbir şey yok.",
+      "tomorrow": "Yarın için hiçbir şey yok.",
+      "week": "Sonraki {days} gün içinde hiçbir şey yok."
+    },
+    "rework": {
+      "open": "Bragnan'a sorun",
+      "ask": "Bu sayfada ne değişmeli?",
+      "about": "Kendi kelimelerinizle söyleyin: asistanınız bu sayfanın bileşenlerini değiştirir. Her şeyi eski haline geri getirebilirsiniz.",
+      "example": "Takvimin yanına Porto'daki hava durumunu ekleyin ve yalnızca bugünün görevlerini tutun",
+      "ideas": {
+        "today": "Yalnızca bugüne ait olanları gösterin",
+        "tidy": "Bileşenleri daha iyi düzenleyin",
+        "missing": "Burada eksik olanları önerin"
+      },
+      "request": "“{name}” sayfamı değiştirin: {wish}"
     }
   },
   "signInProtection": {

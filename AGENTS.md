@@ -176,6 +176,11 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     in one or two sentences: `Explained`, or `info` on its `DisabledReason` (`apps/web/src/components/Explain.tsx`), from `tips` in the
     catalogs. `apps/web/src/lib/explained.test.ts` refuses a new one without it; `plainButtons.ts` holds the words that are enough by
     themselves ("Cancel", "Add a table"), never one added there to go faster.
+19. **Menus**: what has several pages (a window, a screen, a part of one) has the menu of My Bragnan and of Administration
+    (ADR-0299): beside what it opens on a wide screen; on a phone a list, then what was pressed in the whole window, with the way back. It is
+    `SideTabs` (`apps/web/src/components/SideTabs.tsx`), and `ListMenu` with `useWayBack` in the phone app
+    (`apps/mobile/src/ui/ListMenu.tsx`): never Mantine's `Tabs`, nor a line that slides sideways. `apps/web/src/lib/sideTabs.test.ts` and
+    `apps/mobile/tests/menus.test.mjs` check. Choosing a value, a filter, or how the same things are shown is not a menu.
 
 ## Disk space
 

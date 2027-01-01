@@ -17910,7 +17910,8 @@
       "keepChange": "Leaves the page as Bragnan made it, and hides this message. The history can still take it back.",
       "goBack": "The name, the looks and the widgets of the page become what they were before this change. What is ticked stays ticked, and you can take this back.",
       "dataTry": "Asks the API once, with your key, and shows what it answers. It only reads: nothing changes there, and nothing is saved yet.",
-      "dataRead": "Asks the API at once instead of waiting for the next time. It only reads."
+      "dataRead": "Asks the API at once instead of waiting for the next time. It only reads.",
+      "rework": "Say in your own words what should change on this page. Bragnan prepares the request, and nothing changes until you send it."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "The most recent ones are listed. Search to find another one.",
       "fileChoose": "Choose a file",
       "fileNone": "No file matches.",
-      "placeMore": "Search addresses and places for “{text}”"
+      "placeMore": "Search addresses and places for “{text}”",
+      "when": "Which days",
+      "whenTasks": "“Today” also shows the tasks that are late. Tasks without a date are only in “All of them”.",
+      "whenAgenda": "The days follow the date: tomorrow, “Today” shows the next day."
     },
     "agenda": {
       "none": "No calendar is connected.",
@@ -19107,6 +19111,29 @@
       "undo": "Put it back as it was",
       "keep": "Keep it",
       "all": "See the history"
+    },
+    "when": {
+      "all": "All of them",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "The next {days} days"
+    },
+    "whenNone": {
+      "today": "Nothing for today.",
+      "tomorrow": "Nothing for tomorrow.",
+      "week": "Nothing in the next {days} days."
+    },
+    "rework": {
+      "open": "Ask Bragnan",
+      "ask": "What should change on this page?",
+      "about": "Say it in your own words: your assistant changes the widgets of this page. You can put everything back as it was.",
+      "example": "Add the weather in Porto beside the calendar, and only keep the tasks of today",
+      "ideas": {
+        "today": "Only show what is for today",
+        "tidy": "Arrange the widgets better",
+        "missing": "Suggest what is missing here"
+      },
+      "request": "Change my page “{name}”: {wish}"
     }
   },
   "signInProtection": {

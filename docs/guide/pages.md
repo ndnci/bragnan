@@ -61,8 +61,8 @@ the widget from there. On a phone, press the eye of a widget.
 | Buttons | One press changes data, opens another page, runs an automation or prepares a question for Bragnan |
 | Album | The pictures of one of your folders, the last one first |
 | App | The screen of an app you installed |
-| Calendar | Today and the days after |
-| Tasks | What you have to do, the closest day first |
+| Calendar | Today and the days after, or only today or tomorrow |
+| Tasks | What you have to do, the closest day first: all of it, or only what is for today, for tomorrow or for the next seven days. "Today" also has what is late |
 | Waiting for you | What Bragnan asks you, and what you have not read |
 | Automations | Those that are on, and when each one starts |
 | Clock | The time here, or in another city |
@@ -311,7 +311,10 @@ colour again and says why; put the file back from the trash, and the picture is 
 
 ## Ask Bragnan to do it
 
-"We will be 30 at the party" changes the number of guests wherever it is shown. "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
+Press **Ask Bragnan** at the top of a page and say what should change on it: "only keep the tasks of today", "add the weather in Porto beside the calendar". The request is written in the
+message box with the name of the page: you read it, change it and send it. What the assistant changed is said at the top of the page for a day, with **Put it back as it was**.
+
+You can also say it anywhere else. "We will be 30 at the party" changes the number of guests wherever it is shown. "Make me a page for the move, with the table of the boxes and a note with the address." Bragnan makes the page, adds to it and changes what
 is on it. "Open my page for the move first" works too. Asked to delete a page, it shows you its name and waits for your answer.
 
 ## In a terminal
@@ -323,6 +326,8 @@ bragnan pages add "Move" --start blank
 bragnan pages put "Move" note --with "text=12 boxes left"
 bragnan pages put "Move" countdown --with "day=2027-03-01"
 bragnan pages put "Move" weather --with "city=Lisbon"
+bragnan pages put "My day" tasks --with when=today  # or tomorrow, or week; agenda takes them too
+bragnan pages put "Move" clock --with symbol=home
 bragnan pages take "Move" <widget>
 bragnan pages history "Move"                    # what it was before each change
 bragnan pages back "Move"                       # as before the last one; a number goes further back

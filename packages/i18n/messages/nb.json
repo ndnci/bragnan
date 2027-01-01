@@ -17910,7 +17910,8 @@
       "keepChange": "Lar siden være slik Bragnan laget den, og skjuler denne meldingen. Historikken kan fortsatt hente den tilbake.",
       "goBack": "Navnet, utseendet og widgetene på siden blir slik de var før denne endringen. Det som er haket av, forblir haket av, og du kan angre dette.",
       "dataTry": "Spør API-et én gang, med nøkkelen din, og viser hva det svarer. Den leser bare: ingenting endres der, og ingenting lagres ennå.",
-      "dataRead": "Spør API-et med en gang i stedet for å vente til neste gang. Den leser bare."
+      "dataRead": "Spør API-et med en gang i stedet for å vente til neste gang. Den leser bare.",
+      "rework": "Si med egne ord hva som bør endres på denne siden. Bragnan forbereder forespørselen, og ingenting endres før du sender den."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
       "fileChoose": "Velg en fil",
       "fileNone": "Ingen filer samsvarer.",
-      "placeMore": "Søk i adresser og steder etter «{text}»"
+      "placeMore": "Søk i adresser og steder etter «{text}»",
+      "when": "Hvilke dager",
+      "whenTasks": "«I dag» viser også oppgavene som er forsinket. Oppgaver uten dato er bare i «Alle».",
+      "whenAgenda": "Dagene følger datoen: i morgen viser «I dag» den neste dagen."
     },
     "agenda": {
       "none": "Ingen kalender er tilkoblet.",
@@ -19107,6 +19111,29 @@
       "undo": "Sett den tilbake slik den var",
       "keep": "Behold den",
       "all": "Se historikken"
+    },
+    "when": {
+      "all": "Alle",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "week": "De neste {days} dagene"
+    },
+    "whenNone": {
+      "today": "Ingenting for i dag.",
+      "tomorrow": "Ingenting for i morgen.",
+      "week": "Ingenting de neste {days} dagene."
+    },
+    "rework": {
+      "open": "Spør Bragnan",
+      "ask": "Hva bør endres på denne siden?",
+      "about": "Si det med egne ord: assistenten din endrer widgetene på denne siden. Du kan sette alt tilbake slik det var.",
+      "example": "Legg til været i Porto ved siden av kalenderen, og behold bare oppgavene for i dag",
+      "ideas": {
+        "today": "Vis bare det som er for i dag",
+        "tidy": "Ordne widgetene bedre",
+        "missing": "Foreslå hva som mangler her"
+      },
+      "request": "Endre siden min «{name}»: {wish}"
     }
   },
   "signInProtection": {

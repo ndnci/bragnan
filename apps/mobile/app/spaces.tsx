@@ -9,7 +9,7 @@ import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { AboveKeyboard, Note, Notice, Screen } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
-import { Segments } from "@/ui/Segments";
+import { FromMenu, ListMenu, useWayBack } from "@/ui/ListMenu";
 import { SpaceAutomations } from "@/ui/spaces/SpaceAutomations";
 import { WriteInSpace } from "@/ui/spaces/WriteInSpace";
 import { useTheme } from "@/ui/theme";
@@ -76,26 +76,31 @@ function OneSpace({ space }: { space: Space }) {
   const router = useRouter();
   const failure = useFailure();
   const threads = useThreads(space.id);
-  const [view, setView] = useState<"conversations" | "automations">("conversations");
+  const [view, setView] = useState<"conversations" | "automations" | null>(null);
+  useWayBack(view && (() => setView(null)));
   const list = useRef<ComponentRef<typeof ScrollView>>(null);
   const first = threads.data?.[0]?.id;
   // The last one written in goes up to the top.
   useEffect(() => list.current?.scrollTo({ y: 0 }), [first]);
   const open = (id: string) => router.push({ pathname: "/thread/[id]", params: { id } });
+  if (!view)
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: space.name }} />
+        <ListMenu
+          label={space.name}
+          pages={[
+            { id: "conversations", label: t("views.conversations"), icon: "chat" },
+            { id: "automations", label: t("views.automations"), icon: "bolt" },
+          ]}
+          onOpen={setView}
+        />
+      </Screen>
+    );
   return (
     <SafeAreaView edges={["bottom"]} style={[styles.whole, { backgroundColor: theme.bg }]}>
       <Stack.Screen options={{ title: space.name }} />
-      <View style={styles.views}>
-        <Segments
-          label={space.name}
-          value={view}
-          options={(["conversations", "automations"] as const).map((value) => ({
-            value,
-            label: t(`views.${value}`),
-          }))}
-          onChange={setView}
-        />
-      </View>
+      <FromMenu label={space.name} name={t(`views.${view}`)} onBack={() => setView(null)} />
       {view === "automations" ? (
         <SpaceAutomations space={space} onOpen={open} />
       ) : (
@@ -174,7 +179,6 @@ function Line({ thread, onOpen }: { thread: SpaceThread; onOpen: () => void }) {
 const styles = StyleSheet.create({
   whole: { flex: 1 },
   body: { padding: 16, gap: 10 },
-  views: { paddingHorizontal: 16, paddingTop: 12 },
   write: { paddingHorizontal: 12, paddingBottom: 8 },
   none: { alignItems: "center", gap: 8, paddingVertical: 40, paddingHorizontal: 16 },
   card: {

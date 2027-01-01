@@ -8,7 +8,7 @@ import { isOwn, type Page } from "@/pages";
 import { useDeleteValue, useMyValues, useSaveValue, type PageValue } from "@/values";
 import { Icon } from "../icons";
 import { Actions, Badge, Button, IconButton, Note, Notice, Screen } from "../kit";
-import { Segments } from "../Segments";
+import { FromMenu, ListMenu, useWayBack } from "../ListMenu";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { ReadingOf } from "./ApiFields";
@@ -18,8 +18,8 @@ import { PageForm } from "./PageForm";
 import { SharePage } from "./SharePage";
 import { kindIcon, ValueForm } from "./ValueForm";
 
-const TABS = ["looks", "data", "history", "sharing"] as const;
-export type PageTab = (typeof TABS)[number];
+const TABS = { looks: "pencil", data: "data", history: "history", sharing: "share" } as const;
+export type PageTab = keyof typeof TABS;
 
 export function PageSettings({
   page,
@@ -27,12 +27,14 @@ export function PageSettings({
   onClose,
 }: {
   page: Page;
-  tab: PageTab;
+  /** Where it opens: on the list of them without it. */
+  tab?: PageTab;
   onClose: () => void;
 }) {
   const t = useTranslations("shared.pages");
-  const [tab, setTab] = useState<PageTab>(first);
+  const [tab, setTab] = useState<PageTab | null>(first ?? null);
   const [open, setOpen] = useState<PageValue | "new" | null>(null);
+  useWayBack(open ? () => setOpen(null) : tab ? () => setTab(null) : onClose);
   if (open)
     return (
       <>
@@ -42,23 +44,26 @@ export function PageSettings({
         <ValueForm value={open === "new" ? undefined : open} page={page.id} onClose={() => setOpen(null)} />
       </>
     );
-  const tabs = TABS.filter((id) => id !== "sharing" || isOwn(page));
+  const tabs = (Object.keys(TABS) as PageTab[]).filter((id) => id !== "sharing" || isOwn(page));
+  const head = {
+    title: t("settings.title"),
+    headerRight: () => <Button kind="plain" label={t("done")} onPress={onClose} />,
+  };
+  if (!tab)
+    return (
+      <Screen>
+        <Stack.Screen options={head} />
+        <ListMenu
+          label={t("settings.title")}
+          pages={tabs.map((id) => ({ id, label: t(`settings.tabs.${id}`), icon: TABS[id] }))}
+          onOpen={setTab}
+        />
+      </Screen>
+    );
   return (
     <View style={styles.all}>
-      <Stack.Screen
-        options={{
-          title: t("settings.title"),
-          headerRight: () => <Button kind="plain" label={t("done")} onPress={onClose} />,
-        }}
-      />
-      <View style={styles.tabs}>
-        <Segments
-          label={t("settings.title")}
-          value={tab}
-          options={tabs.map((id) => ({ value: id, label: t(`settings.tabs.${id}`) }))}
-          onChange={setTab}
-        />
-      </View>
+      <Stack.Screen options={head} />
+      <FromMenu label={t("settings.title")} name={t(`settings.tabs.${tab}`)} onBack={() => setTab(null)} />
       {tab === "looks" && <PageForm page={page} onClose={onClose} onSaved={onClose} />}
       {tab === "data" && <DataOfPage page={page} onOpen={setOpen} />}
       {tab === "history" && <History page={page} />}
@@ -170,7 +175,6 @@ function Value({
 
 const styles = StyleSheet.create({
   all: { flex: 1 },
-  tabs: { paddingHorizontal: 16, paddingTop: 12 },
   card: { borderWidth: 1, borderRadius: 16, padding: 12, gap: 8 },
   line: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
   said: { flex: 1, gap: 2 },

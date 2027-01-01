@@ -1,5 +1,11 @@
 // Pages (ADR-0260): the other side of the home screen, all of them at once, what one holds and how it is arranged.
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { goesAs } from "./play";
+
+/** Only to look at it: where the pictures go, when they are asked for. */
+const SHOTS = process.env.SKY_SHOTS;
+const shot = (page: Page, name: string) =>
+  SHOTS ? page.screenshot({ path: `${SHOTS}/${name}.png`, animations: "disabled" }) : undefined;
 
 async function open(page: Page, at = "./") {
   await page.addInitScript(() => sessionStorage.setItem("bragnan-demo-locale", "en"));
@@ -188,6 +194,68 @@ test("what one widget changes, the others follow at once", async ({ page }) => {
   await expect(settings.getByRole("listitem").filter({ hasText: "{{tables}}" })).toContainText("5");
 });
 
+test("tasks and the calendar keep to the days one chooses", async ({ page }) => {
+  await open(page, "./pages/");
+  await page
+    .getByTestId("page-card")
+    .filter({ hasText: "House repairs" })
+    .getByRole("button")
+    .first()
+    .click();
+  const add = async (kind: string, days: string) => {
+    await page.getByRole("button", { name: "Add a widget" }).click();
+    await page
+      .getByRole("dialog", { name: "Add a widget" })
+      .getByRole("button", { name: new RegExp(`^${kind}`) })
+      .click();
+    const form = page.getByRole("dialog", { name: kind });
+    await form.getByRole("combobox", { name: "Which days" }).click();
+    await page.getByRole("option", { name: days }).click();
+    await shot(page, `days-form-${kind}`);
+    await form.getByRole("button", { name: "Add a widget" }).click();
+    await expect(form).toHaveCount(0);
+  };
+  // Two of them on one page, each with its days.
+  await add("Tasks", "Today");
+  await add("Tasks", "Tomorrow");
+  await add("Calendar", "Tomorrow");
+  for (const name of ["Tasks · Today", "Tasks · Tomorrow", "Calendar · Tomorrow"])
+    await expect(tile(page, name)).toBeVisible();
+  const lines = (name: string) => tile(page, name).getByRole("listitem");
+  const today = await lines("Tasks · Today").allInnerTexts();
+  const tomorrow = await lines("Tasks · Tomorrow").allInnerTexts();
+  expect(today.filter((line) => tomorrow.includes(line))).toEqual([]);
+  await tile(page, "Calendar · Tomorrow").scrollIntoViewIfNeeded();
+  await shot(page, "days-page");
+});
+
+for (const theme of ["light", "dark"] as const)
+  test(`a change to a page is asked of Bragnan from the page itself, ${theme}`, async ({ page }) => {
+    await goesAs(page, [], theme);
+    await open(page, "./pages/");
+    await page.getByTestId("page-card").filter({ hasText: "Lisbon" }).getByRole("button").first().click();
+    const button = page.getByRole("button", { name: "Ask Bragnan", exact: true });
+    await shot(page, `ask-bar-${theme}`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(button).toBeVisible();
+    // The name of the page is whole beside its buttons.
+    const name = page.getByRole("heading", { level: 1, name: "Lisbon" });
+    expect(await name.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await shot(page, `ask-bar-phone-${theme}`);
+    await button.click();
+    const ask = page.getByRole("dialog", { name: "Ask Bragnan" });
+    await ask.getByRole("button", { name: /^Only show what is for today/ }).click();
+    await shot(page, `ask-phone-${theme}`);
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await shot(page, `ask-${theme}`);
+    await ask.getByRole("textbox").fill("The tasks of today only");
+    await ask.getByRole("button", { name: "Prepare the request" }).click();
+    // On the home screen, written and not sent.
+    await expect(page).not.toHaveURL(/\/pages\//);
+    await expect(page.getByText(/The tasks of today only/)).toBeVisible();
+  });
+
 test("a page is made, filled, and deleted after a question", async ({ page }) => {
   await open(page, "./pages/");
   await page.getByRole("button", { name: "New page" }).click();
@@ -208,11 +276,11 @@ test("a page is made, filled, and deleted after a question", async ({ page }) =>
 
   // What a page needs once is not offered twice.
   await page.getByRole("button", { name: "Add a widget" }).click();
-  await list.getByRole("button", { name: /^Tasks/ }).click();
+  await list.getByRole("button", { name: /^Waiting for you/ }).click();
   await expect(page.getByTestId("page-tile")).toHaveCount(2);
   await page.getByRole("button", { name: "Add a widget" }).click();
   await expect(list.getByRole("button", { name: /^Note/ })).toBeVisible();
-  await expect(list.getByRole("button", { name: /^Tasks/ })).toHaveCount(0);
+  await expect(list.getByRole("button", { name: /^Waiting for you/ })).toHaveCount(0);
   await page.keyboard.press("Escape");
 
   await page.getByRole("button", { name: "All your pages" }).click();

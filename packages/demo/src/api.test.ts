@@ -205,6 +205,15 @@ describe("writes stay in memory", () => {
     const tasks = (await body(api.handle("GET", at("/api/v1/tasks?place=all&status=todo"), null))) as Item[];
     // Every field the screens read is there, not only those that were typed.
     expect(tasks[0]).toMatchObject({ title: "Buy figs", due_at: "2026-04-22T00:00:00Z", label_ids: [] });
+    // The closest day first when that is asked, whatever came last.
+    api.handle("POST", at("/api/v1/tasks"), JSON.stringify({ title: "Water them", due: "2026-04-25" }));
+    api.handle("POST", at("/api/v1/tasks"), JSON.stringify({ title: "Some day" }));
+    const sorted = (await body(
+      api.handle("GET", at("/api/v1/tasks?place=all&status=todo&sort=due"), null),
+    )) as Item[];
+    const days = sorted.map((task) => task.due_at).filter((day) => typeof day === "string");
+    expect(days).toEqual([...days].sort());
+    expect(sorted.at(-1)!.due_at).toBeNull();
   });
 
   it("opening what a notice is about reads that notice, and nothing is refused", async () => {

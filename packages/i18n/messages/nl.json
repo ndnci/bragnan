@@ -17910,7 +17910,8 @@
       "keepChange": "Laat de pagina zoals Bragnan die heeft gemaakt en verbergt dit bericht. De geschiedenis kan het nog steeds terugdraaien.",
       "goBack": "De naam, het uiterlijk en de widgets van de pagina worden weer zoals ze waren vóór deze wijziging. Wat aangevinkt is blijft aangevinkt, en je kunt dit terugdraaien.",
       "dataTry": "Vraagt de API één keer, met je sleutel, en toont wat die antwoordt. Het leest alleen: er verandert daar niets, en er is nog niets opgeslagen.",
-      "dataRead": "Vraagt de API onmiddellijk in plaats van te wachten op de volgende keer. Het leest alleen."
+      "dataRead": "Vraagt de API onmiddellijk in plaats van te wachten op de volgende keer. Het leest alleen.",
+      "rework": "Zeg in je eigen woorden wat er op deze pagina moet veranderen. Bragnan bereidt het verzoek voor en er verandert niets tot je het verstuurt."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
       "fileChoose": "Een bestand kiezen",
       "fileNone": "Geen bestand komt overeen.",
-      "placeMore": "Adressen en plaatsen zoeken naar “{text}”"
+      "placeMore": "Adressen en plaatsen zoeken naar “{text}”",
+      "when": "Welke dagen",
+      "whenTasks": "“Vandaag” toont ook de taken die te laat zijn. Taken zonder datum staan alleen in “Allemaal”.",
+      "whenAgenda": "De dagen volgen de datum: morgen toont “Vandaag” de volgende dag."
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -19107,6 +19111,29 @@
       "undo": "Terugzetten zoals het was",
       "keep": "Behouden",
       "all": "De geschiedenis bekijken"
+    },
+    "when": {
+      "all": "Allemaal",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "week": "De komende {days} dagen"
+    },
+    "whenNone": {
+      "today": "Niets voor vandaag.",
+      "tomorrow": "Niets voor morgen.",
+      "week": "Niets in de komende {days} dagen."
+    },
+    "rework": {
+      "open": "Bragnan vragen",
+      "ask": "Wat moet er op deze pagina veranderen?",
+      "about": "Zeg het in je eigen woorden: je assistent past de widgets van deze pagina aan. Je kunt alles terugzetten zoals het was.",
+      "example": "Voeg het weer in Porto toe naast de agenda en houd alleen de taken van vandaag",
+      "ideas": {
+        "today": "Alleen tonen wat voor vandaag is",
+        "tidy": "De widgets beter rangschikken",
+        "missing": "Voorstellen wat hier ontbreekt"
+      },
+      "request": "Verander mijn pagina “{name}”: {wish}"
     }
   },
   "signInProtection": {

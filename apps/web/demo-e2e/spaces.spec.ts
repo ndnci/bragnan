@@ -114,6 +114,7 @@ for (const scheme of ["dark", "light"] as const)
     });
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "./spaces/");
+    await page.getByRole("dialog").getByRole("button", { name: "Conversations" }).click();
     await expect(threads(page)).toHaveCount(3);
     await shot(page, `spaces-phone-${scheme}`);
     await threads(page).first().click();

@@ -5,7 +5,7 @@ import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { configOf, isTileKind } from "@bragnan/client/pages";
+import { configOf, isTileKind, isWhen, WEEK_DAYS, whenOf, type When } from "@bragnan/client/pages";
 import type { ChartLooks } from "@bragnan/client/tableChart";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { followed, type FollowedColumn } from "@bragnan/client/values";
@@ -54,7 +54,7 @@ import { ValuesTile } from "./ValuesTile";
 /** Columns beside the name of a row. */
 const BESIDE = 2;
 /** Days ahead in the agenda. */
-const DAYS = 7;
+const DAYS = WEEK_DAYS;
 const DAY_MS = 86_400_000;
 /** Of a timer nobody set. */
 const USUAL_MINUTES = 25;
@@ -166,9 +166,9 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
     case "app":
       return <Note>{t("phone.app")}</Note>;
     case "agenda":
-      return <AgendaTile tone={tone} />;
+      return <AgendaTile tone={tone} when={whenOf(config)} />;
     case "tasks":
-      return <TasksTile />;
+      return <TasksTile when={whenOf(config)} />;
     case "inbox":
       return <InboxTile tone={tone} />;
     case "automations":
@@ -333,8 +333,16 @@ function TableTile({
   );
 }
 
-function AgendaTile({ tone }: { tone: string }) {
+/** The day something is on where the phone is, `2027-01-31`. */
+function dayHere(at: string | Date): string {
+  const d = new Date(at);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+function AgendaTile({ tone, when }: { tone: string; when: When | null }) {
   const t = useTranslations("shared.pages.agenda");
+  const tn = useTranslations("shared.pages.whenNone");
   const theme = useTheme();
   const format = useFormatter();
   const api = useApi();
@@ -357,9 +365,10 @@ function AgendaTile({ tone }: { tone: string }) {
   const now = new Date();
   const left = events.data.occurrences
     .filter((e) => e.all_day || new Date(e.end) > now)
+    .filter((e) => !when || isWhen(e.all_day ? e.start.slice(0, 10) : dayHere(e.start), when, dayHere(now)))
     .sort((a, b) => a.start.localeCompare(b.start))
     .slice(0, LINES);
-  if (left.length === 0) return <Note>{t("free", { days: DAYS })}</Note>;
+  if (left.length === 0) return <Note>{when ? tn(when, { days: DAYS }) : t("free", { days: DAYS })}</Note>;
   return (
     <View>
       {left.map((e) => {
@@ -389,8 +398,9 @@ function AgendaTile({ tone }: { tone: string }) {
   );
 }
 
-function TasksTile() {
+function TasksTile({ when }: { when: When | null }) {
   const t = useTranslations("shared.tasks");
+  const tn = useTranslations("shared.pages.whenNone");
   const api = useApi();
   const qc = useQueryClient();
   const { instance } = useApp();
@@ -411,11 +421,15 @@ function TasksTile() {
   });
   if (tasks.isError) return <Failed error={tasks.error} />;
   if (!tasks.data) return <TileSkeleton kind="tasks" />;
-  if (tasks.data.length === 0) return <Note>{t("empty")}</Note>;
+  const today = dayHere(new Date());
+  const those = when
+    ? tasks.data.filter((x) => isWhen(x.due_at ? dayHere(x.due_at) : null, when, today))
+    : tasks.data;
+  if (those.length === 0) return <Note>{when ? tn(when, { days: DAYS }) : t("empty")}</Note>;
   return (
     <View style={styles.rows}>
       {done.isError && <Failed error={done.error} />}
-      {tasks.data.slice(0, LINES).map((task) => (
+      {those.slice(0, LINES).map((task) => (
         <TaskRow
           key={task.id}
           task={task}

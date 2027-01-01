@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { useQuery } from "@tanstack/react-query";
 import { ACCENTS, accentOn } from "@bragnan/client/accents";
 import { COLUMNS, type Place } from "@bragnan/client/grid";
-import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
+import { configOf, firstWords, isTileKind, WEEK_DAYS, whenOf, type TileKind } from "@bragnan/client/pages";
 import { siteOf } from "@bragnan/client/views";
 import type { PictureLooks } from "@bragnan/client/pagePicture";
 import { cityOf } from "@bragnan/client/timeZone";
@@ -139,6 +139,7 @@ export const localized = (texts: Record<string, string>, locale: string): string
 /** What a widget is called: by the person, or by what it shows. */
 export function useTileName() {
   const t = useTranslations("shared.pages.kinds");
+  const tw = useTranslations("shared.pages.when");
   const locale = useLocale();
   const tables = useTables().data;
   const apps = useInstalled().data?.apps;
@@ -166,6 +167,8 @@ export function useTileName() {
     }
     if (config.zone) return cityOf(config.zone);
     if (config.place) return config.place;
+    const when = whenOf(config);
+    if (when) return `${t(`${tile.kind}.name`)} · ${tw(when, { days: WEEK_DAYS })}`;
     return t(`${tile.kind}.name`);
   };
 }

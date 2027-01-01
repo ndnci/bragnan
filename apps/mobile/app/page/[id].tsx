@@ -19,6 +19,8 @@ import {
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { Actions, Button, IconButton, Note, Notice, Screen } from "@/ui/kit";
+import { useWayBack } from "@/ui/ListMenu";
+import { AskToChange } from "@/ui/pages/AskForPage";
 import { Behind, behindPath } from "@/ui/pages/Behind";
 import { AgentDid } from "@/ui/pages/History";
 import { iconOf, PageMark, useTileName, useTone } from "@/ui/pages/looks";
@@ -38,9 +40,13 @@ export default function OnePage() {
   // Being told that it is shared has nothing left to say.
   useSeen("page", id);
   /** The settings, and where they open. */
-  const [settings, setSettings] = useState<PageTab | null>(null);
+  const [settings, setSettings] = useState<PageTab | "any" | null>(null);
+  /** What should change on it is being said to Bragnan. */
+  const [asking, setAsking] = useState(false);
   /** The form of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
+  // The settings have their own way back.
+  useWayBack(settings ? null : asking ? () => setAsking(false) : tile ? () => setTile(null) : null);
   if (!page.data)
     return page.isError ? (
       <Screen>
@@ -53,7 +59,16 @@ export default function OnePage() {
   return (
     <PageData page={page.data}>
       {settings ? (
-        <PageSettings page={page.data} tab={settings} onClose={() => setSettings(null)} />
+        <PageSettings
+          page={page.data}
+          tab={settings === "any" ? undefined : settings}
+          onClose={() => setSettings(null)}
+        />
+      ) : asking ? (
+        <>
+          <Stack.Screen options={{ title: t("rework.open"), headerRight: undefined }} />
+          <AskToChange page={page.data} onClose={() => setAsking(false)} />
+        </>
       ) : tile ? (
         <>
           <Stack.Screen
@@ -67,6 +82,7 @@ export default function OnePage() {
           refreshing={page.isRefetching}
           onRefresh={() => void page.refetch()}
           onSettings={setSettings}
+          onAsk={() => setAsking(true)}
           onTile={setTile}
         />
       )}
@@ -79,12 +95,14 @@ function Opened({
   refreshing,
   onRefresh,
   onSettings,
+  onAsk,
   onTile,
 }: {
   page: Page;
   refreshing: boolean;
   onRefresh: () => void;
-  onSettings: (tab: PageTab) => void;
+  onSettings: (tab: PageTab | "any") => void;
+  onAsk: () => void;
   onTile: (tile: PageTile | "new") => void;
 }) {
   const t = useTranslations("shared.pages");
@@ -122,11 +140,10 @@ function Opened({
         <View style={[styles.top, over]}>
           <PageMark page={page} size={40} />
           <View style={styles.ways}>
-            {isOwn(page) && !arranging && (
-              <IconButton icon="share" label={t("share.open")} onPress={() => onSettings("sharing")} />
-            )}
+            {/* As on a narrow screen of the web: sharing is in the settings. */}
+            {changes && !arranging && <IconButton icon="spark" label={t("rework.open")} onPress={onAsk} />}
             {changes && (
-              <IconButton icon="settings" label={t("settings.open")} onPress={() => onSettings("looks")} />
+              <IconButton icon="settings" label={t("settings.open")} onPress={() => onSettings("any")} />
             )}
             {changes && (
               // Three of them only fit on one line as their icons, as on a narrow screen of the web.

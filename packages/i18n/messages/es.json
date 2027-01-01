@@ -17910,7 +17910,8 @@
       "keepChange": "Deja la página tal como la hizo Bragnan y oculta este mensaje. El historial aún puede revertirlo.",
       "goBack": "El nombre, el aspecto y los widgets de la página vuelven a ser como eran antes de este cambio. Lo que está marcado sigue marcado, y puedes deshacer esto.",
       "dataTry": "Pregunta a la API una vez, con tu clave, y muestra lo que responde. Solo lee: nada cambia allí y todavía no se guarda nada.",
-      "dataRead": "Pregunta a la API de inmediato en lugar de esperar a la próxima vez. Solo lee."
+      "dataRead": "Pregunta a la API de inmediato en lugar de esperar a la próxima vez. Solo lee.",
+      "rework": "Di con tus propias palabras qué debería cambiar en esta página. Bragnan prepara la solicitud y nada cambia hasta que la envíes."
     },
     "tryWebhook": "Inicia la automatización como si el servicio acabara de llamar. Lo que hace es real: se envía un mensaje, una solicitud cuesta su precio.",
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
       "fileChoose": "Elegir un archivo",
       "fileNone": "Ningún archivo coincide.",
-      "placeMore": "Buscar direcciones y lugares por «{text}»"
+      "placeMore": "Buscar direcciones y lugares por «{text}»",
+      "when": "Qué días",
+      "whenTasks": "«Hoy» también muestra las tareas atrasadas. Las tareas sin fecha solo aparecen en «Todas».",
+      "whenAgenda": "Los días siguen la fecha: mañana, «Hoy» muestra el día siguiente."
     },
     "agenda": {
       "none": "No hay ningún calendario conectado.",
@@ -19107,6 +19111,29 @@
       "undo": "Dejarla como estaba",
       "keep": "Mantenerlo",
       "all": "Ver el historial"
+    },
+    "when": {
+      "all": "Todas",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "week": "Los próximos {days} días"
+    },
+    "whenNone": {
+      "today": "Nada para hoy.",
+      "tomorrow": "Nada para mañana.",
+      "week": "Nada en los próximos {days} días."
+    },
+    "rework": {
+      "open": "Preguntar a Bragnan",
+      "ask": "¿Qué debería cambiar en esta página?",
+      "about": "Dilo con tus propias palabras: tu asistente cambia los widgets de esta página. Puedes volver a dejar todo como estaba.",
+      "example": "Añade el tiempo en Oporto junto al calendario y deja solo las tareas de hoy",
+      "ideas": {
+        "today": "Mostrar solo lo de hoy",
+        "tidy": "Organizar mejor los widgets",
+        "missing": "Sugerir qué falta aquí"
+      },
+      "request": "Cambia mi página «{name}»: {wish}"
     }
   },
   "signInProtection": {
