@@ -17741,6 +17741,7 @@
       "new": "Sivu alkaa tyhjänä tai niin, että siinä on jo widgettejä. Vain sinä näet sen.",
       "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan.",
       "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
+      "uploadMedia": "Video tai ääni menee tiedostoihisi ja sitten tälle sivulle.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
       "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen.",
       "share": "Näyttää tämän sivun valitsemillesi henkilöille tai kenelle tahansa verkossa. Mikään ei muutu ennen kuin vahvistat.",
@@ -17751,7 +17752,10 @@
       "settings": "Tämän sivun nimi, kuva ja väri, sen widgettien jakamat tiedot ja se, kuka näkee sen.",
       "dataNew": "Lisää luvun, päivämäärän, paikan tai valinnan, jota useat widgetit voivat käyttää.",
       "dataHere": "Antaa tämän sivun widgettien käyttää sitä. Se pysyy samana tietona: täällä muutettuna se muuttuu myös muilla sivuilla.",
-      "dataWhere": "Näyttää vain taulukon rivit, jotka liittyvät tämän sivun tietoihin, kuten yhden kaupungin rivit. Kun tiedot muuttuvat, myös rivit muuttuvat. Taulukko itse säilyttää kaikki rivinsä."
+      "dataWhere": "Näyttää vain taulukon rivit, jotka liittyvät tämän sivun tietoihin, kuten yhden kaupungin rivit. Kun tiedot muuttuvat, myös rivit muuttuvat. Taulukko itse säilyttää kaikki rivinsä.",
+      "seeMe": "Selain kysyy ensin sijaintiasi. Se pysyy tällä laitteella ja seuraa sinua, kun tämä sivu on auki.",
+      "buttonNew": "Lisää painikkeen tähän widgetiin: se avaa sivun, muuttaa dataa, kysyy Bragnanilta tai suorittaa automaation, kun sitä painetaan.",
+      "stepNew": "Lisää rivin, johon voit kirjoittaa mitä tapahtuu, sekä sen päivän, kellonajan ja muistiinpanon."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -17976,9 +17980,37 @@
         "name": "Taulukko",
         "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla."
       },
+      "chart": {
+        "name": "Kaavio",
+        "about": "Taulukon rivit laskettuina tai summattuina palkkeina, viivana tai osuuksina, aina ajan tasalla."
+      },
       "values": {
         "name": "Tiedot",
         "about": "Luvut, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, niin ne kaikki muuttuvat."
+      },
+      "map": {
+        "name": "Kartta",
+        "about": "Paikkoja kartalla: matka, osoitteet tai tietojesi paikat ja reitti niiden välillä."
+      },
+      "timeline": {
+        "name": "Aikajana",
+        "about": "Mitä tapahtuu päivä päivältä: omat vaiheesi, tietojesi päivämäärät, taulukon rivit tai kalenterisi."
+      },
+      "checklist": {
+        "name": "Tarkistuslista",
+        "about": "Tehtäviä tai mukaan otettavia asioita. Kaikki sivulla olevat rastittavat saman listan."
+      },
+      "poll": {
+        "name": "Kysely",
+        "about": "Kysymys, jossa on vaihtoehtoja. Kaikki, jotka näkevät sivun, voivat äänestää."
+      },
+      "buttons": {
+        "name": "Painikkeet",
+        "about": "Yksi painallus muuttaa tietoja, avaa sivun, suorittaa automaation tai valmistelee kysymyksen."
+      },
+      "album": {
+        "name": "Albumi",
+        "about": "Kaikki kuvat yhdestä kansiostasi."
       },
       "app": {
         "name": "Sovellus",
@@ -18064,6 +18096,10 @@
         "name": "Kuva",
         "about": "Kuva tiedostoistasi, niin suurena kuin haluat."
       },
+      "media": {
+        "name": "Video tai musiikki",
+        "about": "Yksi tiedostoistasi tai video, kappale tai soittolista YouTubesta, Spotifysta, SoundCloudista ja muista, valmiina toistettavaksi."
+      },
       "spending": {
         "name": "Kulut",
         "about": "Mitä mallit maksoivat tässä kuussa ja kuinka lähellä rajojasi olet."
@@ -18105,6 +18141,7 @@
       "colour": "Väri",
       "table": "Taulukko",
       "tableChoose": "Valitse taulukko",
+      "tableNone": "Ei taulukkoa",
       "noTable": "Mikään taulukko ei vastaa.",
       "newTable": "Luo taulukko",
       "view": "Näkymä",
@@ -18157,7 +18194,8 @@
       "file": "Tiedosto",
       "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
       "fileChoose": "Valitse tiedosto",
-      "fileNone": "Ei vastaavaa tiedostoa."
+      "fileNone": "Ei vastaavaa tiedostoa.",
+      "placeMore": "Hae osoitteita ja paikkoja: ”{text}”"
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -18197,7 +18235,9 @@
     },
     "phone": {
       "app": "Tämä sovellus avautuu toistaiseksi tietokoneella.",
-      "ask": "Yksi painallus kotinäytön viestikenttään."
+      "ask": "Yksi painallus kotinäytön viestikenttään.",
+      "play": "Toista ”{name}”",
+      "pause": "Keskeytä ”{name}”"
     },
     "files": {
       "none": "Ei vielä tiedostoja."
@@ -18541,6 +18581,167 @@
       "whereColumn": "Ehdon {n} sarake",
       "whereValue": "Ehdon {n} data",
       "whereRemove": "Poista ehto {n}"
+    },
+    "map": {
+      "places": "Tämän kartan paikat",
+      "shared": "Tietojen paikat",
+      "sharedAbout": "Kun nämä tiedot muuttuvat, myös kartta muuttuu.",
+      "way": "Reitti paikkojen välillä",
+      "wayAbout": "Listan järjestyksessä.",
+      "ways": {
+        "none": "Ei mitään",
+        "walk": "Jalan",
+        "bike": "Pyörällä",
+        "car": "Autolla",
+        "transit": "Joukkoliikenteellä"
+      },
+      "me": "Näytä, missä olen",
+      "meAbout": "Jokainen näkee oman sijaintinsa omalla laitteellaan. Sitä ei lähetetä Bragnanille eikä muille.",
+      "see": "Katso, missä olen",
+      "here": "Olet tässä",
+      "none": "Ei vielä paikkaa.",
+      "refused": "Tämä laite ei anna sijaintiaan. Salli se tälle sivustolle selaimen asetuksissa.",
+      "refusedPhone": "Tämä puhelin ei anna sijaintiaan. Salli se Bragnanille puhelimen asetuksissa.",
+      "insecure": "Selain antaa sijainnin vain sivustolle, jonka osoite alkaa https:llä.",
+      "late": "Sijainti ei tullut. Yritä hetken kuluttua uudelleen."
+    },
+    "timeline": {
+      "steps": "Vaiheet",
+      "stepsAbout": "Päivät laittavat ne järjestykseen. Vaihe ilman päivää tulee viimeiseksi.",
+      "text": "Vaihe {n}",
+      "textHint": "Mitä tapahtuu",
+      "when": "Vaiheen {n} päivä ja kellonaika",
+      "whenHint": "Päivä",
+      "noteOf": "Muistiinpano vaiheesta {n}",
+      "noteHint": "Muistiinpano",
+      "add": "Lisää vaihe",
+      "remove": "Poista vaihe {n}",
+      "up": "Siirrä vaihe {n} ylös",
+      "down": "Siirrä vaihe {n} alas",
+      "shared": "Tietojen päivämäärät",
+      "sharedAbout": "Päivämäärät ja paikat, joilla on päivä. Kun nämä tiedot muuttuvat, aikajanakin muuttuu.",
+      "table": "Taulukon rivit",
+      "tableAbout": "Jokainen rivi, jolla on päivä, on vaihe. Uusi rivi tulee tänne itsestään.",
+      "day": "Päivän sisältävä sarake",
+      "noDay": "Tässä taulukossa ei ole saraketta, jossa on päivämäärä tälle aikajanalle.",
+      "what": "Sarake, joka kertoo mitä tapahtuu",
+      "whatFirst": "Taulukon ensimmäinen teksti",
+      "note": "Muistiinpanon sisältävä sarake",
+      "noNote": "Ei mitään",
+      "calendar": "Kalenterini tapahtumat",
+      "calendarAbout": "Viime viikkojen ja tulevien viikkojen tapahtumat. Jakamallasi sivulla jokainen näkee omat tapahtumansa, ei koskaan sinun.",
+      "coming": "Vain tuleva",
+      "comingAbout": "Mennyttä ei enää näytetä. Mitään ei poisteta.",
+      "none": "Tällä aikajanalla ei ole vielä mitään.",
+      "noneComing": "Ei mitään tulevaa.",
+      "noDate": "Ilman päivää",
+      "behind": "{count, plural, one {# vaihe takana} other {# vaihetta takana}}"
+    },
+    "chart": {
+      "preview": "Kaavio sellaisena kuin se tulee olemaan"
+    },
+    "media": {
+      "from": "Mistä se tulee",
+      "link": "Linkki",
+      "file": "Omat tiedostoni",
+      "url": "Videon tai musiikin osoite",
+      "urlAbout": "Nämä toistuvat sivulla: {sites}. Muut sivustot näytetään linkkinä.",
+      "noPlayer": "Tällä osoitteella ei ole soitinta täällä. Sivu näyttää linkin, joka avaa sen.",
+      "off": "Tämä Bragnan ei toista muiden sivustojen videoita ja musiikkia. Sivu näyttää linkin, joka avaa sen.",
+      "own": "Video tai ääni",
+      "choose": "Valitse video tai ääni",
+      "none": "Mikään video tai ääni ei vastaa.",
+      "upload": "Lataa video tai ääni",
+      "gone": "Tämä tiedosto ei ole enää siellä tai sitä ei voi toistaa täällä."
+    },
+    "lines": {
+      "about": "Yksi riviä kohden.",
+      "many": "Enintään {max}.",
+      "long": "Rivillä voi olla enintään {max} merkkiä."
+    },
+    "checklist": {
+      "items": "Rivit",
+      "none": "Tällä listalla ei ole vielä mitään.",
+      "add": "Lisää rivi",
+      "done": "{count, plural, one {# tehty} other {# tehtyä}}",
+      "by": "Rastittanut {name}",
+      "remove": "Poista ”{name}”",
+      "full": "Tällä listalla on {max} riviä, niin monta kuin voi olla."
+    },
+    "poll": {
+      "question": "Kysymys",
+      "choices": "Vaihtoehdot",
+      "choicesAbout": "Yksi riviä kohden, vähintään kaksi.",
+      "many": "Useita vaihtoehtoja kullekin",
+      "manyAbout": "Pois käytöstä: uusi ääni korvaa edellisen.",
+      "votes": "{count, plural, =0 {Ei vielä ääniä} one {# ääni} other {# ääntä}}",
+      "you": "Sinä"
+    },
+    "buttons": {
+      "title": "Painikkeet",
+      "name": "Painikkeen {n} nimi",
+      "nameHint": "Nimi",
+      "act": "Mitä painike {n} tekee",
+      "acts": {
+        "page": {
+          "name": "Avaa sivu",
+          "about": "Yksi sivuistasi"
+        },
+        "value": {
+          "name": "Muuta tietoja",
+          "about": "Sitä käyttävät widgetit seuraavat mukana"
+        },
+        "ask": {
+          "name": "Kysy Bragnanilta",
+          "about": "Kysymys on valmis lähetettäväksi"
+        },
+        "automation": {
+          "name": "Suorita automaatio",
+          "about": "Heti, aikataulusta riippumatta"
+        }
+      },
+      "page": "Sivu",
+      "automation": "Automaatio",
+      "data": "Tiedot",
+      "choose": "Valitse",
+      "noPage": "Mikään sivu ei vastaa.",
+      "noAutomation": "Mikään automaatio ei vastaa.",
+      "noData": "Ei tietoja, joita voi kirjoittaa.",
+      "how": "Miten painike {n} muuttaa sitä",
+      "plus": "Lisää",
+      "put": "Aseta",
+      "turn": "Vaihtaa sen kyllästä ei:hin ja takaisin.",
+      "amount": "Kuinka paljon",
+      "amountAbout": "Miinus vähentää.",
+      "worth": "Uusi arvo",
+      "question": "Kysymys",
+      "add": "Lisää painike",
+      "remove": "Poista painike {n}",
+      "does": {
+        "page": "Avaa sivun ”{name}”.",
+        "plus": "Muuttaa kohdetta ”{name}” määrällä {amount}. Sen arvo on nyt {worth}.",
+        "put": "Asettaa kohteen ”{name}” arvoon {worth}.",
+        "turn": "Vaihtaa ”{name}” kyllästä ei:ksi tai takaisin.",
+        "ask": "Lisää tämän viestiin Bragnanille. Mitään ei lähetetä ennen kuin painat ”Lähetä”.",
+        "automation": "Suorittaa automaation ”{name}” nyt."
+      },
+      "gone": {
+        "page": "Tämä sivu on poistettu tai sitä ei ole jaettu kanssasi.",
+        "value": "Nämä tiedot on poistettu, ne on laskettu tai ne eivät ole sinun muokattavissasi.",
+        "automation": "Vain henkilö, jolle tämä automaatio kuuluu, voi suorittaa sen, kun se on olemassa."
+      },
+      "ran": "”{name}” on käynnissä. Sen tulos tulee sinne, minne se aina tulee.",
+      "nothing": "Ei mitään"
+    },
+    "album": {
+      "folder": "Kansio",
+      "folderAbout": "Sen kuvat näytetään, viimeisin ensin. Kansioon lisätty kuva tulee tänne itsestään.",
+      "choose": "Valitse kansio",
+      "noFolder": "Mikään kansio ei vastaa.",
+      "new": "Avaa tiedostosi",
+      "none": "Tässä kansiossa ei ole vielä kuvaa.",
+      "more": "{shown} / {total} kuvaa. Muut ovat kansiossa.",
+      "open": "Avaa ”{name}” tiedostoissasi"
     }
   },
   "signInProtection": {

@@ -5,7 +5,7 @@ import { IconArrowUpRight, IconGripVertical } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { createElement, type DOMAttributes, type ReactNode } from "react";
 import { configOf, isTileKind } from "@bragnan/client/pages";
-import type { PageTile } from "@/lib/pages";
+import type { Page, PageTile } from "@/lib/pages";
 import type { Route } from "@/lib/routes";
 import { panelOfSection } from "@/lib/settingsTabs";
 import { useUi } from "@/lib/store";
@@ -15,10 +15,17 @@ import { useFill } from "./data";
 import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile } from "./files";
 import { iconOf } from "./meta";
+import { AlbumTile } from "./AlbumTile";
 import { AskTile } from "./AskTile";
+import { ButtonsTile } from "./ButtonsTile";
+import { ChartTile } from "./ChartTile";
+import { ChecklistTile, PollTile } from "./ListTiles";
+import { MapTile } from "./MapTile";
+import { MediaTile } from "./MediaTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
+import { TimelineTile } from "./TimelineTile";
 import { ValuesTile } from "./ValuesTile";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import {
@@ -43,6 +50,8 @@ function placeOf(tile: PageTile): Route | null {
     case "answer":
       return config.run_id ? { panel: null, request: config.run_id } : null;
     case "table":
+    case "chart":
+    case "timeline":
       return config.table_id ? { panel: "tables", table: config.table_id, view: config.view_id } : null;
     case "app":
       return config.app ? { panel: "apps", app: config.app, open: true } : null;
@@ -65,6 +74,7 @@ function placeOf(tile: PageTile): Route | null {
         ? { panel: "files", file: config.file_id }
         : { panel: "files", folder: config.folder_id };
     case "image":
+    case "media":
       return config.file_id ? { panel: "files", file: config.file_id } : null;
     case "goals":
       return { panel: "tasks", view: "goals" };
@@ -90,7 +100,7 @@ function placeOf(tile: PageTile): Route | null {
 }
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-export const BARE = ["note", "clock", "ask", "timer", "image", "file", "month"];
+export const BARE = ["note", "clock", "ask", "timer", "image", "file", "media", "month", "poll", "buttons"];
 
 export function TileHead({
   tile,
@@ -137,7 +147,7 @@ export function TileHead({
   );
 }
 
-export function TileBody({ tile }: { tile: PageTile }) {
+export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
   const t = useTranslations("pages");
   const config = configOf(tile.config);
   const fill = useFill();
@@ -164,8 +174,22 @@ export function TileBody({ tile }: { tile: PageTile }) {
       return config.table_id ? (
         <TableTile id={config.table_id} view={config.view_id} where={config.where} />
       ) : null;
+    case "chart":
+      return config.table_id ? <ChartTile id={config.table_id} config={config} /> : null;
     case "values":
       return <ValuesTile names={config.values ?? []} />;
+    case "map":
+      return <MapTile config={config} />;
+    case "timeline":
+      return <TimelineTile config={config} />;
+    case "checklist":
+      return <ChecklistTile page={page} tile={tile} config={config} />;
+    case "poll":
+      return <PollTile page={page} tile={tile} config={config} />;
+    case "buttons":
+      return <ButtonsTile buttons={config.buttons ?? []} />;
+    case "album":
+      return config.folder_id ? <AlbumTile folder={config.folder_id} /> : null;
     case "app":
       return config.app ? <AppTile appId={config.app} /> : null;
     case "agenda":
@@ -210,6 +234,8 @@ export function TileBody({ tile }: { tile: PageTile }) {
       return config.file_id ? (
         <ImageTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
       ) : null;
+    case "media":
+      return <MediaTile config={config} title={tile.title ? fill.plain(tile.title) : null} />;
     case "spending":
       return <SpendingTile />;
     case "health":

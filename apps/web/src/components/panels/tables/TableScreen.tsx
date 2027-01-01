@@ -236,7 +236,7 @@ function Opened({ table, view: viewId, row }: { table: TableDetail; view?: strin
             onChange={(date) => viewing.change({ date })}
           />
         )}
-        {kind === "chart" && <ChartChoices table={table} viewing={viewing} />}
+        {kind === "chart" && <ChartChoices table={table} config={viewing.config} onChange={viewing.change} />}
         {kind === "grid" && table.fields.some((f) => canGroup(f.kind)) && (
           <Select
             size="xs"

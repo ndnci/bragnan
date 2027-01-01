@@ -6,13 +6,15 @@ import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { configOf, isTileKind } from "@bragnan/client/pages";
+import type { ChartLooks } from "@bragnan/client/tableChart";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { followed, type FollowedColumn } from "@bragnan/client/values";
 import { unwrap } from "@bragnan/sdk";
 import { useInboxCount } from "@/board";
-import type { PageTile } from "@/pages";
+import type { Page, PageTile } from "@/pages";
 import { useApi, useApp } from "@/state";
 import { subjectName } from "@/subjects";
+import { InCard } from "../answer/parts";
 import { AnswerValues } from "../answer/context";
 import { Button, Note } from "../kit";
 import { Markdown } from "../Markdown";
@@ -25,6 +27,9 @@ import { useFill, usePageData } from "./data";
 import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
+import { ChartTile } from "./Chart";
+import { MediaTile } from "./MediaTile";
+import { AlbumTile, ButtonsTile, ChecklistTile, MapTile, PollTile } from "./more";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import { ServerTile, TerminalTile } from "./server";
 import {
@@ -39,6 +44,7 @@ import {
   RequestsTile,
   SpendingTile,
 } from "./things";
+import { TimelineTile } from "./Timeline";
 import { ValuesTile } from "./ValuesTile";
 
 /** Columns beside the name of a row. */
@@ -60,6 +66,8 @@ export function useWayTo(tile: PageTile): (() => void) | null {
         ? () => router.push({ pathname: "/answer/[id]", params: { id: config.run_id! } })
         : null;
     case "table":
+    case "chart":
+    case "timeline":
       return config.table_id
         ? () => router.push({ pathname: "/table/[id]", params: { id: config.table_id! } })
         : null;
@@ -75,6 +83,7 @@ export function useWayTo(tile: PageTile): (() => void) | null {
     case "health":
       return () => router.push("/health");
     case "image":
+    case "media":
       return config.file_id
         ? () => router.push({ pathname: "/file/[id]", params: { id: config.file_id! } })
         : null;
@@ -83,7 +92,7 @@ export function useWayTo(tile: PageTile): (() => void) | null {
   }
 }
 
-export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
+export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; tone: string }) {
   const t = useTranslations("shared.pages");
   const router = useRouter();
   const config = configOf(tile.config);
@@ -117,10 +126,34 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       );
     case "table":
       return config.table_id ? (
-        <TableTile id={config.table_id} view={config.view_id} where={config.where} />
+        <InCard value>
+          <TableTile id={config.table_id} view={config.view_id} where={config.where} />
+        </InCard>
+      ) : null;
+    case "chart":
+      return config.table_id ? (
+        <InCard value>
+          <ChartTile id={config.table_id} config={config} />
+        </InCard>
       ) : null;
     case "values":
       return <ValuesTile names={config.values ?? []} />;
+    case "map":
+      return (
+        <InCard value>
+          <MapTile config={config} />
+        </InCard>
+      );
+    case "timeline":
+      return <TimelineTile config={config} tone={tone} />;
+    case "checklist":
+      return <ChecklistTile page={page} tile={tile} config={config} tone={tone} />;
+    case "poll":
+      return <PollTile page={page} tile={tile} config={config} tone={tone} />;
+    case "buttons":
+      return <ButtonsTile buttons={config.buttons ?? []} />;
+    case "album":
+      return config.folder_id ? <AlbumTile folder={config.folder_id} /> : null;
     case "app":
       return <Note>{t("phone.app")}</Note>;
     case "agenda":
@@ -167,6 +200,8 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       return config.file_id ? (
         <ImageTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
       ) : null;
+    case "media":
+      return <MediaTile config={config} title={tile.title ? fill.plain(tile.title) : null} tone={tone} />;
     case "spending":
       return <SpendingTile tone={tone} />;
     case "health":
@@ -179,6 +214,14 @@ export function TileBody({ tile, tone }: { tile: PageTile; tone: string }) {
       return <TerminalTile />;
   }
 }
+
+/** How a view that is a chart is drawn, as a widget says it. */
+const looksOf = ({ chart, group_by, period, measure }: ChartLooks): ChartLooks => ({
+  chart,
+  group_by,
+  period,
+  measure,
+});
 
 function TableTile({
   id,
@@ -204,8 +247,9 @@ function TableTile({
     queryKey: ["tables", instance?.id, id],
     queryFn: () => unwrap(api.GET("/api/v1/tables/{id}", { params: { path: { id } } })),
   });
+  const shown = table.data?.views.find((v) => v.id === view);
   // The filter and the order of the view, as the web app keeps them.
-  const config = (table.data?.views.find((v) => v.id === view)?.config ?? {}) as {
+  const config = (shown?.config ?? {}) as {
     filter?: { conditions?: never[]; any?: boolean };
     sort?: never[];
     hidden?: string[];
@@ -220,12 +264,16 @@ function TableTile({
   };
   const rows = useQuery({
     queryKey: ["tables", instance?.id, id, "rows", body],
-    enabled: !!table.data && !!also,
+    enabled: !!table.data && !!also && shown?.kind !== "chart",
     queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/rows/find", { params: { path: { id } }, body })),
   });
   if (table.isError) return <Failed error={table.error} />;
   // Without what the rows are compared with, all of them would be there.
   if (!also) return <Note>{td("tableWaits")}</Note>;
+  if (shown?.kind === "chart")
+    return (
+      <ChartTile id={id} config={{ ...looksOf(shown.config), view_id: view, where: where && [...where] }} />
+    );
   if (rows.isError) return <Failed error={rows.error} />;
   if (!table.data || !rows.data) return <SkeletonRows />;
   const title = titleField(table.data.fields);

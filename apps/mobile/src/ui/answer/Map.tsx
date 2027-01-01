@@ -35,11 +35,23 @@ import { Act, Frame, Line, Small, useWidth } from "./parts";
 const world = shapes as unknown as Shapes;
 const opens = (url: string) => void Linking.openURL(url).catch(() => undefined);
 
+/** Where the person is: blue on every map, unlike any place. */
+const HERE = "#1a73e8";
 /** Whether maps open on their streets on this phone: the person said yes once, knowing what it tells (ADR-0280). */
 const KEY = "bragnan.map.streets";
 
 /** Places on a map: drawn here at first, their streets once the person asks for them. */
-export function MapOf({ title, points = [], countries = [], way, ...measure }: MapView) {
+export function MapOf({
+  title,
+  points = [],
+  countries = [],
+  way,
+  here,
+  ...measure
+}: MapView & {
+  /** Where the person is, when a page shows it (ADR-0288): it is no place of the list, nor a stop. */
+  here?: MapPoint;
+}) {
   const t = useTranslations("views");
   const tm = useTranslations("views.places");
   const api = useApi();
@@ -71,7 +83,7 @@ export function MapOf({ title, points = [], countries = [], way, ...measure }: M
   };
   // An instance not updated yet says nothing of it, and has no such page.
   const streets =
-    !!me?.features?.includes("maps") && !!session && points.length > 0 && countries.length === 0;
+    !!me?.features?.includes("maps") && !!session && (points.length > 0 || !!here) && countries.length === 0;
   const open = streets && wanted && !failed;
   const numbered = points.length > 1 && (open || !!way);
   return (
@@ -81,13 +93,21 @@ export function MapOf({ title, points = [], countries = [], way, ...measure }: M
           url={session.instance.url}
           title={title ?? t("map")}
           points={points}
+          here={here}
           way={!!way}
           chosen={chosen}
           onChoose={setChosen}
           onFail={() => setFailed(true)}
         />
       ) : (
-        <World title={title} points={points} countries={countries} way={!!way} measure={measure} />
+        <World
+          title={title}
+          points={points}
+          here={here}
+          countries={countries}
+          way={!!way}
+          measure={measure}
+        />
       )}
       {streets &&
         (open ? (
@@ -220,6 +240,7 @@ function Streets({
   url,
   title,
   points,
+  here,
   way,
   chosen,
   onChoose,
@@ -228,6 +249,7 @@ function Streets({
   url: string;
   title: string;
   points: MapPoint[];
+  here?: MapPoint;
   way: boolean;
   chosen?: number;
   onChoose: (point: number) => void;
@@ -252,6 +274,8 @@ function Streets({
       },
     },
   } satisfies Order);
+  const at = here ? { lat: here.lat, lng: here.lng, label: here.label } : null;
+  const stand = JSON.stringify({ here: at } satisfies Order);
   const tell = (order: string) => web.current?.injectJavaScript(`window.bragnanMap(${order});true`);
   const late = useEffectEvent(onFail);
   useEffect(() => {
@@ -262,6 +286,10 @@ function Streets({
   useEffect(() => {
     if (ready) tell(show);
   }, [ready, show]);
+  // After the map: it moves without the map being drawn again.
+  useEffect(() => {
+    if (ready) tell(stand);
+  }, [ready, show, stand]);
   useEffect(() => {
     if (ready && chosen !== undefined) tell(JSON.stringify({ go: chosen } satisfies Order));
   }, [ready, chosen]);
@@ -320,12 +348,14 @@ const Land = memo(function Land({ fill, stroke, line }: { fill: string; stroke: 
 function World({
   title,
   points,
+  here,
   countries,
   way,
   measure,
 }: {
   title?: string;
   points: MapPoint[];
+  here?: MapPoint;
   countries: NonNullable<MapView["countries"]>;
   way: boolean;
   measure: Measure;
@@ -335,7 +365,11 @@ function World({
   const theme = useTheme();
   const write = useWrite();
   const [wide, onLayout] = useWidth();
-  const [x, y, width, height] = useMemo(() => framed(points, countries, world), [points, countries]);
+  const [x, y, width, height] = useMemo(
+    () => framed(here ? [...points, here] : points, countries, world),
+    [points, here, countries],
+  );
+  const stand = here && project(here.lat, here.lng);
   const unit = width / (wide || 340);
   const labels = namesOf(points, [x, y, width, height], unit);
   const shade = shades(countries);
@@ -349,7 +383,9 @@ function World({
         onLayout={onLayout}
         accessible
         accessibilityRole="image"
-        accessibilityLabel={[title ?? t("map"), ...points.map((p) => p.label), ...said].join(". ")}
+        accessibilityLabel={[title ?? t("map"), ...points.map((p) => p.label), here?.label, ...said]
+          .filter(Boolean)
+          .join(". ")}
         style={[styles.map, { aspectRatio: WORLD.width / WORLD.height, backgroundColor: theme.bg }]}
       >
         {wide > 0 && (
@@ -404,6 +440,19 @@ function World({
                 </G>
               );
             })}
+            {stand && (
+              <G>
+                <Circle cx={stand[0]} cy={stand[1]} r={10 * unit} fill={HERE} opacity={0.24} />
+                <Circle
+                  cx={stand[0]}
+                  cy={stand[1]}
+                  r={5 * unit}
+                  fill={HERE}
+                  stroke={theme.surface}
+                  strokeWidth={2 * unit}
+                />
+              </G>
+            )}
           </Svg>
         )}
       </View>

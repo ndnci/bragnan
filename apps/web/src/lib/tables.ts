@@ -105,9 +105,10 @@ export function useTable(id: string | null | undefined) {
 
 export type RowsQuery = Pick<ViewConfig, "filter" | "sort"> & { limit: number; offset: number };
 
-export function useRows(id: string, { filter, sort, limit, offset }: RowsQuery) {
+export function useRows(id: string, { filter, sort, limit, offset }: RowsQuery, enabled = true) {
   const body = { ...filter, sort, limit, offset };
   return useQuery({
+    enabled,
     queryKey: tableKeys.rows(id, body),
     // What was there stays while the next page, or what a filter leaves, comes.
     placeholderData: keepPreviousData,

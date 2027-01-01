@@ -434,7 +434,7 @@ function TileFrame({
       </TileHead>
       {/* While the page is arranged, a tile is moved, never used. */}
       <div className="page-tile-body" inert={arranging}>
-        <TileBody tile={tile} />
+        <TileBody page={page} tile={tile} />
       </div>
       {size && <span aria-hidden="true" className="page-tile-corner" {...size} />}
     </section>

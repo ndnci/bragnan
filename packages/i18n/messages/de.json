@@ -17741,6 +17741,7 @@
       "new": "Eine Seite beginnt leer oder mit bereits vorhandenen Widgets. Nur du siehst sie.",
       "add": "Legt deinen Kalender, eine Tabelle, eine Notiz, eine App und mehr auf diese Seite. Was sie zeigt, bleibt an seinem eigenen Ort.",
       "upload": "Das Bild geht in deine Dateien und dann auf diese Seite.",
+      "uploadMedia": "Das Video oder der Ton wird in deinen Dateien gespeichert und dann auf dieser Seite angezeigt.",
       "askNew": "Leert dieses Widget für ein anderes Thema. Die Unterhaltung bleibt in deinen Anfragen.",
       "askOpen": "Zeigt diese Unterhaltung auf dem Startbildschirm, mit allem, was Bragnan dafür getan hat.",
       "share": "Zeigt diese Seite Leuten deiner Wahl oder jedem im Web. Nichts ändert sich, bis du bestätigst.",
@@ -17751,7 +17752,10 @@
       "settings": "Der Name, das Bild und die Farbe dieser Seite, die Daten, die ihre Widgets gemeinsam nutzen, und wer sie sieht.",
       "dataNew": "Fügt eine Zahl, ein Datum, einen Ort oder eine Auswahl hinzu, die mehrere Widgets verwenden können.",
       "dataHere": "Lässt die Widgets dieser Seite es verwenden. Es bleiben dieselben Daten: Hier geändert, ändert es sich auch auf den anderen Seiten.",
-      "dataWhere": "Zeigt nur die Zeilen der Tabelle an, die zu den Daten dieser Seite gehören, etwa die einer Stadt. Wenn sich die Daten ändern, ändern sich auch die Zeilen. Die Tabelle selbst behält alle ihre Zeilen."
+      "dataWhere": "Zeigt nur die Zeilen der Tabelle an, die zu den Daten dieser Seite gehören, etwa die einer Stadt. Wenn sich die Daten ändern, ändern sich auch die Zeilen. Die Tabelle selbst behält alle ihre Zeilen.",
+      "seeMe": "Der Browser fragt zuerst nach deinem Standort. Er bleibt auf diesem Gerät und folgt dir, solange diese Seite geöffnet ist.",
+      "buttonNew": "Fügt diesem Widget eine Schaltfläche hinzu: Beim Drücken öffnet sie eine Seite, ändert Daten, fragt Bragnan oder führt eine Automatisierung aus.",
+      "stepNew": "Fügt eine Zeile hinzu, um festzuhalten, was passiert, mit Tag, Uhrzeit und einer Notiz."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -17976,9 +17980,37 @@
         "name": "Tabelle",
         "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell."
       },
+      "chart": {
+        "name": "Diagramm",
+        "about": "Die Zeilen einer Tabelle gezählt oder summiert, als Balken, Linie oder Anteile, immer aktuell."
+      },
       "values": {
         "name": "Daten",
         "about": "Zahlen, Daten, Orte und Auswahlen, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich."
+      },
+      "map": {
+        "name": "Karte",
+        "about": "Orte auf einer Karte: eine Reise, Adressen oder die Orte deiner Daten und der Weg zwischen ihnen."
+      },
+      "timeline": {
+        "name": "Zeitachse",
+        "about": "Was Tag für Tag passiert: deine eigenen Schritte, die Daten deiner Daten, die Zeilen einer Tabelle oder dein Kalender."
+      },
+      "checklist": {
+        "name": "Checkliste",
+        "about": "Dinge, die zu tun oder mitzubringen sind. Alle auf der Seite haken dieselbe Liste ab."
+      },
+      "poll": {
+        "name": "Umfrage",
+        "about": "Eine Frage mit Auswahlmöglichkeiten. Alle, die die Seite sehen, können abstimmen."
+      },
+      "buttons": {
+        "name": "Schaltflächen",
+        "about": "Ein Druck ändert Daten, öffnet eine Seite, führt eine Automatisierung aus oder bereitet eine Frage vor."
+      },
+      "album": {
+        "name": "Album",
+        "about": "Alle Bilder eines deiner Ordner."
       },
       "app": {
         "name": "App",
@@ -18064,6 +18096,10 @@
         "name": "Bild",
         "about": "Ein Bild aus deinen Dateien, so groß, wie du möchtest."
       },
+      "media": {
+        "name": "Video oder Musik",
+        "about": "Eine deiner Dateien oder ein Video, ein Lied oder eine Playlist von YouTube, Spotify, SoundCloud und anderen, bereit zum Abspielen."
+      },
       "spending": {
         "name": "Ausgaben",
         "about": "Was die Modelle diesen Monat kosten und wie nah du deinen Limits bist."
@@ -18105,6 +18141,7 @@
       "colour": "Farbe",
       "table": "Tabelle",
       "tableChoose": "Eine Tabelle wählen",
+      "tableNone": "Keine Tabelle",
       "noTable": "Keine Tabelle passt.",
       "newTable": "Tabelle erstellen",
       "view": "Ansicht",
@@ -18157,7 +18194,8 @@
       "file": "Datei",
       "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
       "fileChoose": "Datei auswählen",
-      "fileNone": "Keine Datei passt."
+      "fileNone": "Keine Datei passt.",
+      "placeMore": "Adressen und Orte für „{text}“ suchen"
     },
     "agenda": {
       "none": "Kein Kalender ist verbunden.",
@@ -18197,7 +18235,9 @@
     },
     "phone": {
       "app": "Diese App öffnet sich vorerst auf einem Computer.",
-      "ask": "Ein Druck auf das Nachrichtenfeld des Startbildschirms."
+      "ask": "Ein Druck auf das Nachrichtenfeld des Startbildschirms.",
+      "play": "„{name}“ abspielen",
+      "pause": "„{name}“ pausieren"
     },
     "files": {
       "none": "Noch keine Datei."
@@ -18541,6 +18581,167 @@
       "whereColumn": "Spalte der Bedingung {n}",
       "whereValue": "Daten der Bedingung {n}",
       "whereRemove": "Bedingung {n} entfernen"
+    },
+    "map": {
+      "places": "Orte dieser Karte",
+      "shared": "Orte der Daten",
+      "sharedAbout": "Wenn sich diese Daten ändern, ändert sich auch die Karte.",
+      "way": "Weg zwischen den Orten",
+      "wayAbout": "In der Reihenfolge der Liste.",
+      "ways": {
+        "none": "Keiner",
+        "walk": "Zu Fuß",
+        "bike": "Mit dem Fahrrad",
+        "car": "Mit dem Auto",
+        "transit": "Mit öffentlichen Verkehrsmitteln"
+      },
+      "me": "Zeigen, wo ich bin",
+      "meAbout": "Jede Person sieht ihre eigene Position auf ihrem eigenen Gerät. Sie wird weder an Bragnan noch an die anderen gesendet.",
+      "see": "Sehen, wo ich bin",
+      "here": "Du bist hier",
+      "none": "Noch kein Ort.",
+      "refused": "Dieses Gerät gibt seinen Standort nicht preis. Erlaube es für diese Website in den Einstellungen des Browsers.",
+      "refusedPhone": "Dieses Telefon gibt seinen Standort nicht preis. Erlaube es für Bragnan in den Einstellungen des Telefons.",
+      "insecure": "Ein Browser gibt den Standort nur an eine Website weiter, deren Adresse mit https beginnt.",
+      "late": "Der Standort ist nicht angekommen. Versuche es gleich noch einmal."
+    },
+    "timeline": {
+      "steps": "Schritte",
+      "stepsAbout": "Die Tage bringen sie in Reihenfolge. Ein Schritt ohne Tag kommt zuletzt.",
+      "text": "Schritt {n}",
+      "textHint": "Was passiert",
+      "when": "Tag und Uhrzeit von Schritt {n}",
+      "whenHint": "Tag",
+      "noteOf": "Notiz zu Schritt {n}",
+      "noteHint": "Notiz",
+      "add": "Schritt hinzufügen",
+      "remove": "Schritt {n} entfernen",
+      "up": "Schritt {n} nach oben verschieben",
+      "down": "Schritt {n} nach unten verschieben",
+      "shared": "Datumsangaben der Daten",
+      "sharedAbout": "Datumsangaben und Orte, die einen Tag haben. Wenn sich diese Daten ändern, ändert sich auch die Zeitachse.",
+      "table": "Zeilen einer Tabelle",
+      "tableAbout": "Jede Zeile mit einem Tag ist ein Schritt. Eine neue Zeile erscheint hier von selbst.",
+      "day": "Spalte mit dem Tag",
+      "noDay": "Diese Tabelle hat keine Spalte mit einem Datum für diese Zeitachse.",
+      "what": "Spalte, die angibt, was passiert",
+      "whatFirst": "Der erste Text der Tabelle",
+      "note": "Spalte mit einer Notiz",
+      "noNote": "Keine",
+      "calendar": "Die Ereignisse meines Kalenders",
+      "calendarAbout": "Die der letzten Wochen und der kommenden Wochen. Auf einer geteilten Seite sieht jede Person ihre eigenen Ereignisse, niemals deine.",
+      "coming": "Nur was noch kommt",
+      "comingAbout": "Was zurückliegt, wird nicht mehr angezeigt. Nichts wird gelöscht.",
+      "none": "Noch nichts auf dieser Zeitachse.",
+      "noneComing": "Nichts mehr, was kommt.",
+      "noDate": "Ohne Tag",
+      "behind": "{count, plural, one {# Schritt zurück} other {# Schritte zurück}}"
+    },
+    "chart": {
+      "preview": "Das Diagramm, wie es sein wird"
+    },
+    "media": {
+      "from": "Woher es kommt",
+      "link": "Ein Link",
+      "file": "Meine Dateien",
+      "url": "Adresse des Videos oder der Musik",
+      "urlAbout": "Diese werden auf der Seite abgespielt: {sites}. Jede andere Website wird als Link angezeigt.",
+      "noPlayer": "Diese Adresse hat hier keinen Player. Die Seite zeigt einen Link, der sie öffnet.",
+      "off": "Dieses Bragnan spielt keine Videos und keine Musik anderer Websites ab. Die Seite zeigt einen Link, der sie öffnet.",
+      "own": "Video oder Ton",
+      "choose": "Ein Video oder einen Ton auswählen",
+      "none": "Kein Video oder Ton passt.",
+      "upload": "Ein Video oder einen Ton hochladen",
+      "gone": "Diese Datei ist nicht mehr vorhanden oder kann hier nicht abgespielt werden."
+    },
+    "lines": {
+      "about": "Eine pro Zeile.",
+      "many": "Es können höchstens {max} sein.",
+      "long": "Eine Zeile kann höchstens {max} Zeichen haben."
+    },
+    "checklist": {
+      "items": "Zeilen",
+      "none": "Noch nichts auf dieser Liste.",
+      "add": "Eine Zeile hinzufügen",
+      "done": "{count, plural, one {# erledigt} other {# erledigt}}",
+      "by": "Abgehakt von {name}",
+      "remove": "„{name}“ entfernen",
+      "full": "Diese Liste hat {max} Zeilen, so viele wie es höchstens geben kann."
+    },
+    "poll": {
+      "question": "Frage",
+      "choices": "Auswahlmöglichkeiten",
+      "choicesAbout": "Eine pro Zeile, mindestens zwei.",
+      "many": "Mehrere Auswahlmöglichkeiten pro Person",
+      "manyAbout": "Aus: Eine neue Stimme ersetzt die letzte.",
+      "votes": "{count, plural, =0 {Noch keine Stimme} one {# Stimme} other {# Stimmen}}",
+      "you": "Du"
+    },
+    "buttons": {
+      "title": "Schaltflächen",
+      "name": "Name der Schaltfläche {n}",
+      "nameHint": "Name",
+      "act": "Was Schaltfläche {n} bewirkt",
+      "acts": {
+        "page": {
+          "name": "Eine Seite öffnen",
+          "about": "Eine deiner Seiten"
+        },
+        "value": {
+          "name": "Daten ändern",
+          "about": "Die Widgets, die sie verwenden, folgen"
+        },
+        "ask": {
+          "name": "Bragnan fragen",
+          "about": "Die Frage ist bereit zum Senden"
+        },
+        "automation": {
+          "name": "Eine Automatisierung ausführen",
+          "about": "Sofort, unabhängig von ihrem Zeitplan"
+        }
+      },
+      "page": "Seite",
+      "automation": "Automatisierung",
+      "data": "Daten",
+      "choose": "Auswählen",
+      "noPage": "Keine Seite passt.",
+      "noAutomation": "Keine Automatisierung passt.",
+      "noData": "Keine Daten, die eingegeben werden können.",
+      "how": "Wie Schaltfläche {n} sie ändert",
+      "plus": "Hinzufügen",
+      "put": "Setzen",
+      "turn": "Schaltet sie von Ja auf Nein und zurück.",
+      "amount": "Wie viel",
+      "amountAbout": "Ein Minus nimmt weg.",
+      "worth": "Neuer Wert",
+      "question": "Frage",
+      "add": "Eine Schaltfläche hinzufügen",
+      "remove": "Schaltfläche {n} entfernen",
+      "does": {
+        "page": "Öffnet die Seite „{name}“.",
+        "plus": "Ändert „{name}“ um {amount}. Sie sind jetzt {worth} wert.",
+        "put": "Setzt „{name}“ auf {worth}.",
+        "turn": "Schaltet „{name}“ von Ja auf Nein oder zurück.",
+        "ask": "Fügt dies in die Nachricht an Bragnan ein. Nichts wird gesendet, bevor du „Senden“ drückst.",
+        "automation": "Führt die Automatisierung „{name}“ jetzt aus."
+      },
+      "gone": {
+        "page": "Diese Seite wurde gelöscht oder ist nicht für dich freigegeben.",
+        "value": "Diese Daten wurden gelöscht, sind berechnet oder nicht von dir änderbar.",
+        "automation": "Nur die Person, der diese Automatisierung gehört, kann sie ausführen, solange sie existiert."
+      },
+      "ran": "„{name}“ wird ausgeführt. Das Ergebnis erscheint dort, wo es immer erscheint.",
+      "nothing": "Nichts"
+    },
+    "album": {
+      "folder": "Ordner",
+      "folderAbout": "Seine Bilder werden angezeigt, das letzte zuerst. Ein Bild, das ihm hinzugefügt wird, erscheint von selbst hier.",
+      "choose": "Einen Ordner auswählen",
+      "noFolder": "Kein Ordner passt.",
+      "new": "Deine Dateien öffnen",
+      "none": "Noch kein Bild in diesem Ordner.",
+      "more": "{shown} von {total} Bildern. Die anderen sind im Ordner.",
+      "open": "„{name}“ in deinen Dateien öffnen"
     }
   },
   "signInProtection": {

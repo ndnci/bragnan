@@ -9,9 +9,12 @@ import {
   IconCake,
   IconCalendar,
   IconCalendarMonth,
+  IconChartBar,
+  IconChartHistogram,
   IconChecklist,
   IconClock,
   IconCoins,
+  IconClick,
   IconDatabase,
   IconFiles,
   IconFileSymlink,
@@ -20,11 +23,15 @@ import {
   IconHistory,
   IconHourglass,
   IconLayoutDashboard,
+  IconLibraryPhoto,
   IconLink,
+  IconListCheck,
   IconMail,
+  IconMap2,
   IconMessageQuestion,
   IconNote,
   IconPhoto,
+  IconPlayerPlay,
   IconPuzzle,
   IconRepeat,
   IconServer,
@@ -34,6 +41,7 @@ import {
   IconTable,
   IconTargetArrow,
   IconTerminal2,
+  IconTimelineEvent,
   type Icon,
 } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -52,7 +60,14 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   answer: IconSparkles,
   note: IconNote,
   table: IconTable,
+  chart: IconChartHistogram,
   values: IconDatabase,
+  map: IconMap2,
+  timeline: IconTimelineEvent,
+  checklist: IconListCheck,
+  poll: IconChartBar,
+  buttons: IconClick,
+  album: IconLibraryPhoto,
   app: IconApps,
   agenda: IconCalendar,
   tasks: IconChecklist,
@@ -74,6 +89,7 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   countdown: IconHourglass,
   timer: IconStopwatch,
   image: IconPhoto,
+  media: IconPlayerPlay,
   spending: IconCoins,
   health: IconHeartbeat,
   bank: IconBuildingBank,
@@ -119,7 +135,7 @@ export function useTileName() {
     if (!isTileKind(tile.kind)) return t("unknown.name");
     const config = configOf(tile.config);
     const table = tables?.find((x) => x.id === config.table_id);
-    if (table) return table.name;
+    if (table && !config.steps?.length) return table.name;
     const app = apps?.find((x) => x.app_id === config.app);
     if (app) return localized(app.name, locale);
     if (tile.kind === "note" || tile.kind === "answer") {

@@ -12,7 +12,7 @@ import { usePageData, useWriteValue } from "./data";
 import { useTable, ValueForm } from "./ValueForm";
 
 /** The data of the page as options of a list, with what each is worth now. */
-function useOptions(kinds?: readonly string[]): PickOption[] {
+export function useOptions(kinds?: readonly string[]): PickOption[] {
   const { values } = usePageData();
   const write = useWriteValue();
   return values

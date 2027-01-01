@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import {
   addable,
+  buttonsReady,
   configOf,
   isTileKind,
   siteAddress,
@@ -12,6 +13,7 @@ import {
   type TileKind,
 } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
+import { timelineReady } from "@bragnan/client/timeline";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
 import { useSaveTile, type Page, type PageTile } from "@/pages";
@@ -30,11 +32,16 @@ import {
   LinkFields,
   MinutesField,
   PlaceField,
+  TableFields,
   type Part,
 } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
+import { ChartFields } from "./Chart";
+import { MediaFields } from "./MediaTile";
+import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
+import { ColourChoice, localized, TILE_ICONS, useInstalled } from "./looks";
+import { TimelineFields } from "./TimelineFields";
 import { FileFields, FolderFields } from "./files";
-import { ColourChoice, localized, TILE_ICONS, useInstalled, useTables } from "./looks";
 import { PutIn } from "./ValueForm";
 
 /** The words of a note at most (`MAX_NOTE`). */
@@ -62,6 +69,7 @@ const AT_ONCE: readonly TileKind[] = [
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
   table: "tables",
+  chart: "tables",
   app: "apps",
   agenda: "calendar",
   tasks: "tasks",
@@ -200,7 +208,7 @@ function Fields({
   const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
   const lacks =
-    (kind === "table" && !config.table_id) ||
+    ((kind === "table" || kind === "chart") && !config.table_id) ||
     (kind === "app" && !config.app) ||
     (kind === "note" && !config.text?.trim()) ||
     (kind === "weather" && !config.place && !config.place_value) ||
@@ -208,6 +216,12 @@ function Fields({
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id) ||
+    (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
+    (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
+    (kind === "timeline" && !timelineReady(config)) ||
+    (kind === "poll" && (!config.text?.trim() || (config.items?.length ?? 0) < 2)) ||
+    (kind === "buttons" && !buttonsReady(config.buttons)) ||
+    (kind === "album" && !config.folder_id) ||
     (kind === "file" && !config.file_id && !config.folder_id);
   const sent =
     kind === "links"
@@ -217,7 +231,9 @@ function Fields({
             return url ? [{ name: l.name.trim(), url }] : [];
           }),
         }
-      : config;
+      : kind === "media" && config.url
+        ? { url: siteAddress(config.url) }
+        : config;
   return (
     <Screen>
       {kind === "note" && (
@@ -271,6 +287,7 @@ function Fields({
           onChange={(where) => setConfig({ ...config, where: where.length ? where : undefined })}
         />
       )}
+      {kind === "chart" && <ChartFields config={config} onChange={setConfig} />}
       {kind === "app" && <AppField config={config} onChange={setConfig} />}
       {kind === "clock" && <ZoneField config={config} onChange={setConfig} />}
       {kind === "weather" && (
@@ -303,6 +320,14 @@ function Fields({
         </FollowField>
       )}
       {kind === "timer" && <MinutesField config={config} onChange={setConfig} />}
+      {kind === "map" && <MapFields config={config} onChange={setConfig} />}
+      {kind === "timeline" && <TimelineFields config={config} onChange={setConfig} />}
+      {(kind === "checklist" || kind === "poll") && (
+        <LinesField kind={kind} config={config} onChange={setConfig} />
+      )}
+      {kind === "buttons" && <ButtonFields page={page} config={config} onChange={setConfig} />}
+      {kind === "album" && <AlbumField config={config} onChange={setConfig} />}
+      {kind === "media" && <MediaFields config={config} onChange={setConfig} />}
       {kind === "image" && <ImageField config={config} onChange={setConfig} />}
       {kind === "folder" && <FolderFields config={config} onChange={setConfig} />}
       {kind === "file" && <FileFields config={config} onChange={setConfig} />}
@@ -338,56 +363,6 @@ function Fields({
         />
       </Actions>
     </Screen>
-  );
-}
-
-function TableFields({ config, onChange }: Part) {
-  const t = useTranslations("shared.pages.tile");
-  const api = useApi();
-  const { instance } = useApp();
-  const tables = useTables();
-  const id = config.table_id;
-  const table = useQuery({
-    queryKey: ["tables", instance?.id, id],
-    enabled: !!id,
-    queryFn: () => unwrap(api.GET("/api/v1/tables/{id}", { params: { path: { id: id! } } })),
-  });
-  const views = table.data?.views ?? [];
-  return (
-    <View style={styles.field}>
-      <Label>{t("table")}</Label>
-      <Pick
-        label={t("table")}
-        options={(tables.data ?? []).map((x) => ({
-          value: x.id,
-          label: x.name,
-          note: x.description ?? undefined,
-        }))}
-        chosen={id ? [id] : []}
-        onChange={([one]) => onChange(one ? { table_id: one } : {})}
-      />
-      {tables.data?.length === 0 && <Note>{t("noTable")}</Note>}
-      {views.length > 0 && (
-        <>
-          <Label>{t("view")}</Label>
-          <Pick
-            label={t("view")}
-            options={[
-              { value: "", label: t("viewAll") },
-              ...views.map((v) => ({ value: v.id, label: v.name })),
-            ]}
-            chosen={[config.view_id ?? ""]}
-            onChange={([one]) =>
-              onChange({
-                table_id: id,
-                ...(one && { view_id: one }),
-                ...(config.where && { where: config.where }),
-              })
-            }
-          />
-        </>
-      )}
-    </View>
   );
 }
 

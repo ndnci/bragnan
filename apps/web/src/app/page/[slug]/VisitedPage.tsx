@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { createElement, useMemo } from "react";
 import { inOrder } from "@bragnan/client/grid";
 import { configOf, isTileKind } from "@bragnan/client/pages";
+import type { ChartLooks } from "@bragnan/client/tableChart";
 import { scopeOf, type Worth } from "@bragnan/client/values";
 import { AnswerValues } from "@/components/answer/context";
 import { Outside } from "@/components/answer/outside";
@@ -18,13 +19,16 @@ import { ShownData, useFill, usePageData } from "@/components/pages/data";
 import { iconOf, PageMark, useTone } from "@/components/pages/meta";
 import { heightOf, narrow, placed, useArea } from "@/components/pages/place";
 import { CountdownTile, LinksTile, TilePicture, TimerTile, Weather } from "@/components/pages/small";
+import { Checklist } from "@/components/pages/ListTiles";
+import { MapTile } from "@/components/pages/MapTile";
 import { TableRows } from "@/components/pages/TableTile";
 import { BARE } from "@/components/pages/Tile";
+import { Timeline } from "@/components/pages/TimelineTile";
 import { ClockTile } from "@/components/pages/tiles";
 import { DrawnChart } from "@/components/panels/tables/TableChart";
 import { PublicDoor } from "@/components/PublicDoor";
 import { api } from "@/lib/api";
-import type { Cells, Field, Labels, ViewConfig } from "@/lib/tables";
+import type { Cells, Field, Labels } from "@/lib/tables";
 
 type Visited = Schemas["VisitedPage"];
 type Tile = Schemas["PublicPageTile"];
@@ -36,7 +40,7 @@ interface TableCopy {
   rows?: Cells[];
   total?: number;
   labels?: Labels;
-  chart?: Pick<ViewConfig, "chart" | "group_by" | "period" | "measure">;
+  chart?: ChartLooks;
   summary?: Schemas["TableSummary"];
 }
 const tableOf = (tile: Tile) => (tile.config as unknown as { table?: TableCopy }).table;
@@ -170,7 +174,8 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
       );
     case "note":
       return <Markdown source={fill.markdown(config.text ?? "")} className="answer-text" />;
-    case "table": {
+    case "table":
+    case "chart": {
       const table = tableOf(tile);
       if (table?.chart && table.summary)
         return <DrawnChart fields={table.fields} config={table.chart} summary={table.summary} />;
@@ -193,6 +198,12 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
         <p className="m-0 text-sm text-muted">{t("noWeather")}</p>
       );
     }
+    case "map":
+      return <MapTile config={config} />;
+    case "timeline":
+      return <Timeline config={config} />;
+    case "checklist":
+      return <Checklist config={config} />;
     case "links":
       return <LinksTile links={config.links ?? []} />;
     case "countdown":

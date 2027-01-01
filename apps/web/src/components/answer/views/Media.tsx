@@ -15,9 +15,10 @@ import {
   IconVideo,
   IconX,
   type Icon,
+  type IconProps,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useContext, useState, type ReactNode } from "react";
+import { createElement, useContext, useState, type ReactNode } from "react";
 import { useMe } from "@/lib/api";
 import { Picture, webPicture } from "../../pictures/Picture";
 import { Outside } from "../outside";
@@ -30,8 +31,16 @@ const ICONS: Record<string, Icon> = {
   spotify: IconBrandSpotify,
 };
 
+/** The mark of the platform, or of what it plays. */
+export function PlayerMark({ player, ...props }: { player: Player | null } & IconProps) {
+  return createElement(
+    (player && ICONS[player.platform]) ?? (player?.kind === "sound" ? IconMusic : IconVideo),
+    { "aria-hidden": true, ...props },
+  );
+}
+
 /** The player of a link on this instance; null where it stays a link. */
-function usePlayer(url: string): Player | null {
+export function usePlayer(url: string): Player | null {
   const me = useMe().data;
   if (!me?.features?.includes("outside_media")) return null;
   const player = playerOf(url, { sites: me.video_sites });
@@ -64,7 +73,6 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
   const [playing, setPlaying] = useState(false);
   const name = player?.name ?? siteOf(url);
   const said = title ?? t(player?.kind ?? "link", { name });
-  const Mark = (player && ICONS[player.platform]) ?? (player?.kind === "sound" ? IconMusic : IconVideo);
   const elsewhere = (
     <Anchor
       href={url}
@@ -79,7 +87,7 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
   return (
     <section className="view view-framed" data-media={player?.platform ?? "link"}>
       <div className="view-media-head">
-        <Mark size={22} stroke={1.6} className="shrink-0 text-muted" aria-hidden="true" />
+        <PlayerMark player={player} size={22} stroke={1.6} className="shrink-0 text-muted" />
         <div className="flex min-w-0 flex-1 flex-col">
           <h4 className="m-0 text-sm font-semibold [overflow-wrap:anywhere]">
             <Line>{said}</Line>
@@ -105,17 +113,7 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
         </p>
       )}
       {player && playing ? (
-        <iframe
-          className="view-media-frame"
-          style={player.height ? { height: player.height } : { aspectRatio: "16 / 9" }}
-          src={player.frame}
-          title={said}
-          // Its own pages, away from this one: it runs there, and can open its site in a tab.
-          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms"
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-          // YouTube refuses to play for a page that does not say its address (error 153).
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        <PlayerFrame player={player} title={said} />
       ) : (
         image &&
         id && (
@@ -141,5 +139,31 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
         <p className="m-0 mt-2 text-xs text-muted">{t("before", { name, play: t("play") })}</p>
       )}
     </section>
+  );
+}
+
+/** The page of the player, once the person asked for it. `fills`: it takes the room there is around. */
+export function PlayerFrame({
+  player,
+  title,
+  fills = false,
+}: {
+  player: Player;
+  title: string;
+  fills?: boolean;
+}) {
+  const size = player.height ? { height: player.height } : { aspectRatio: "16 / 9" };
+  return (
+    <iframe
+      className="view-media-frame"
+      style={fills ? { flex: 1, minHeight: 0, maxWidth: "none", margin: 0 } : size}
+      src={player.frame}
+      title={title}
+      // Its own pages, away from this one: it runs there, and can open its site in a tab.
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation allow-forms"
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+      // YouTube refuses to play for a page that does not say its address (error 153).
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
   );
 }

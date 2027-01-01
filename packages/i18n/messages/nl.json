@@ -17741,6 +17741,7 @@
       "new": "Een pagina begint leeg, of met widgets die er al op staan. Alleen jij ziet hem.",
       "add": "Zet je agenda, een tabel, een notitie, een app en meer op deze pagina. Wat het toont, blijft op zijn eigen plek.",
       "upload": "De afbeelding gaat naar je bestanden en dan op deze pagina.",
+      "uploadMedia": "De video of het geluid gaat naar je bestanden en vervolgens naar deze pagina.",
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
       "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan.",
       "share": "Toont deze pagina aan mensen die je kiest, of aan iedereen op het web. Er verandert niets tot je bevestigt.",
@@ -17751,7 +17752,10 @@
       "settings": "De naam, de afbeelding en de kleur van deze pagina, de gegevens die de widgets ervan delen, en wie ze ziet.",
       "dataNew": "Voegt een getal, een datum, een plaats of een keuze toe die meerdere widgets kunnen gebruiken.",
       "dataHere": "Laat de widgets van deze pagina het gebruiken. Het blijven dezelfde gegevens: hier gewijzigd, verandert het ook op de andere pagina's.",
-      "dataWhere": "Toont alleen de rijen van de tabel die bij de gegevens van deze pagina horen, zoals die van één stad. Wanneer de gegevens veranderen, veranderen de rijen ook. De tabel zelf behoudt al zijn rijen."
+      "dataWhere": "Toont alleen de rijen van de tabel die bij de gegevens van deze pagina horen, zoals die van één stad. Wanneer de gegevens veranderen, veranderen de rijen ook. De tabel zelf behoudt al zijn rijen.",
+      "seeMe": "De browser vraagt eerst om je positie. Die blijft op dit apparaat en volgt je zolang deze pagina open is.",
+      "buttonNew": "Voegt een knop toe aan deze widget: wanneer deze wordt ingedrukt, opent hij een pagina, wijzigt gegevens, vraagt Bragnan om hulp of voert een automatisering uit.",
+      "stepNew": "Voegt een regel toe om te schrijven wat er gebeurt, met de dag, het tijdstip en een notitie."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -17976,9 +17980,37 @@
         "name": "Tabel",
         "about": "Een van je tabellen, of een van zijn weergaven, altijd up-to-date."
       },
+      "chart": {
+        "name": "Grafiek",
+        "about": "De rijen van een tabel geteld of opgeteld, als balken, een lijn of als delen, altijd up-to-date."
+      },
       "values": {
         "name": "Gegevens",
         "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Wijzig er hier een, en ze veranderen allemaal."
+      },
+      "map": {
+        "name": "Kaart",
+        "about": "Plaatsen op een kaart: een reis, adressen of de plaatsen van je gegevens, en de weg ertussen."
+      },
+      "timeline": {
+        "name": "Tijdlijn",
+        "about": "Wat er gebeurt, dag na dag: je eigen stappen, de datums van je gegevens, de rijen van een tabel of je agenda."
+      },
+      "checklist": {
+        "name": "Checklist",
+        "about": "Dingen om te doen of mee te nemen. Iedereen op de pagina vinkt dezelfde lijst af."
+      },
+      "poll": {
+        "name": "Peiling",
+        "about": "Een vraag met keuzes. Iedereen die de pagina ziet, kan stemmen."
+      },
+      "buttons": {
+        "name": "Knoppen",
+        "about": "Eén druk verandert gegevens, opent een pagina, voert een automatisering uit of bereidt een vraag voor."
+      },
+      "album": {
+        "name": "Album",
+        "about": "Alle foto's van een van je mappen."
       },
       "app": {
         "name": "App",
@@ -18064,6 +18096,10 @@
         "name": "Afbeelding",
         "about": "Een afbeelding uit je bestanden, zo groot als je wilt."
       },
+      "media": {
+        "name": "Video of muziek",
+        "about": "Een van je bestanden, of een video, een nummer of een afspeellijst van YouTube, Spotify, SoundCloud en anderen, klaar om af te spelen."
+      },
       "spending": {
         "name": "Uitgaven",
         "about": "Wat de modellen deze maand kosten, en hoe dicht je bij je limieten zit."
@@ -18105,6 +18141,7 @@
       "colour": "Kleur",
       "table": "Tabel",
       "tableChoose": "Kies een tabel",
+      "tableNone": "Geen tabel",
       "noTable": "Geen tabel gevonden.",
       "newTable": "Een tabel maken",
       "view": "Weergave",
@@ -18157,7 +18194,8 @@
       "file": "Bestand",
       "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
       "fileChoose": "Een bestand kiezen",
-      "fileNone": "Geen bestand komt overeen."
+      "fileNone": "Geen bestand komt overeen.",
+      "placeMore": "Adressen en plaatsen zoeken naar “{text}”"
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -18197,7 +18235,9 @@
     },
     "phone": {
       "app": "Deze app opent voorlopig op een computer.",
-      "ask": "Eén druk op het berichtvak van het startscherm."
+      "ask": "Eén druk op het berichtvak van het startscherm.",
+      "play": "“{name}” afspelen",
+      "pause": "“{name}” pauzeren"
     },
     "files": {
       "none": "Nog geen bestand."
@@ -18541,6 +18581,167 @@
       "whereColumn": "Kolom van voorwaarde {n}",
       "whereValue": "Gegevens van voorwaarde {n}",
       "whereRemove": "Voorwaarde {n} verwijderen"
+    },
+    "map": {
+      "places": "Plaatsen van deze kaart",
+      "shared": "Plaatsen van de gegevens",
+      "sharedAbout": "Als deze gegevens veranderen, verandert de kaart ook.",
+      "way": "Weg tussen de plaatsen",
+      "wayAbout": "In de volgorde van de lijst.",
+      "ways": {
+        "none": "Geen",
+        "walk": "Te voet",
+        "bike": "Met de fiets",
+        "car": "Met de auto",
+        "transit": "Met het openbaar vervoer"
+      },
+      "me": "Tonen waar ik ben",
+      "meAbout": "Iedereen ziet zijn eigen positie, op zijn eigen apparaat. Die wordt niet naar Bragnan of naar de anderen gestuurd.",
+      "see": "Bekijken waar ik ben",
+      "here": "Je bent hier",
+      "none": "Nog geen plaats.",
+      "refused": "Dit apparaat geeft zijn positie niet. Sta het toe voor deze site in de instellingen van de browser.",
+      "refusedPhone": "Deze telefoon geeft zijn positie niet. Sta het toe voor Bragnan in de instellingen van de telefoon.",
+      "insecure": "Een browser geeft de positie alleen aan een site waarvan het adres met https begint.",
+      "late": "De positie kwam niet door. Probeer het over een momentje opnieuw."
+    },
+    "timeline": {
+      "steps": "Stappen",
+      "stepsAbout": "De dagen zetten ze in volgorde. Een stap zonder dag komt achteraan.",
+      "text": "Stap {n}",
+      "textHint": "Wat er gebeurt",
+      "when": "Dag en tijdstip van stap {n}",
+      "whenHint": "Dag",
+      "noteOf": "Notitie bij stap {n}",
+      "noteHint": "Notitie",
+      "add": "Stap toevoegen",
+      "remove": "Stap {n} verwijderen",
+      "up": "Stap {n} omhoog verplaatsen",
+      "down": "Stap {n} omlaag verplaatsen",
+      "shared": "Datums van de gegevens",
+      "sharedAbout": "Datums en plaatsen met een dag. Als deze gegevens veranderen, verandert de tijdlijn ook.",
+      "table": "Rijen van een tabel",
+      "tableAbout": "Elke rij met een dag is een stap. Een nieuwe rij komt hier vanzelf.",
+      "day": "Kolom met de dag",
+      "noDay": "Deze tabel heeft geen kolom met een datum voor deze tijdlijn.",
+      "what": "Kolom die zegt wat er gebeurt",
+      "whatFirst": "De eerste tekst van de tabel",
+      "note": "Kolom met een notitie",
+      "noNote": "Geen",
+      "calendar": "De gebeurtenissen van mijn agenda",
+      "calendarAbout": "Die van de afgelopen weken en van de komende weken. Op een pagina die je deelt, ziet iedereen zijn eigen gebeurtenissen, nooit de jouwe.",
+      "coming": "Alleen wat nog komt",
+      "comingAbout": "Wat voorbij is, wordt niet meer getoond. Er wordt niets verwijderd.",
+      "none": "Nog niets op deze tijdlijn.",
+      "noneComing": "Er komt niets meer.",
+      "noDate": "Zonder dag",
+      "behind": "{count, plural, one {# stap voorbij} other {# stappen voorbij}}"
+    },
+    "chart": {
+      "preview": "De grafiek zoals die zal zijn"
+    },
+    "media": {
+      "from": "Waar het vandaan komt",
+      "link": "Een link",
+      "file": "Mijn bestanden",
+      "url": "Adres van de video of de muziek",
+      "urlAbout": "Deze worden op de pagina afgespeeld: {sites}. Elke andere site wordt getoond als een link.",
+      "noPlayer": "Dit adres heeft hier geen speler. De pagina toont een link die het opent.",
+      "off": "Deze Bragnan speelt geen video's en muziek van andere sites af. De pagina toont een link die het opent.",
+      "own": "Video of geluid",
+      "choose": "Een video of een geluid kiezen",
+      "none": "Geen video of geluid komt overeen.",
+      "upload": "Een video of een geluid uploaden",
+      "gone": "Dit bestand is er niet meer, of kan hier niet worden afgespeeld."
+    },
+    "lines": {
+      "about": "Eén per regel.",
+      "many": "Er kunnen er hoogstens {max} zijn.",
+      "long": "Een regel kan hoogstens {max} tekens hebben."
+    },
+    "checklist": {
+      "items": "Regels",
+      "none": "Nog niets op deze lijst.",
+      "add": "Een regel toevoegen",
+      "done": "{count, plural, one {# afgevinkt} other {# afgevinkt}}",
+      "by": "Afgevinkt door {name}",
+      "remove": "“{name}” verwijderen",
+      "full": "Deze lijst heeft {max} regels, zoveel als er kunnen zijn."
+    },
+    "poll": {
+      "question": "Vraag",
+      "choices": "Keuzes",
+      "choicesAbout": "Eén per regel, minstens twee.",
+      "many": "Meerdere keuzes per persoon",
+      "manyAbout": "Uit: een nieuwe stem vervangt de vorige.",
+      "votes": "{count, plural, =0 {Nog geen stem} one {# stem} other {# stemmen}}",
+      "you": "Je"
+    },
+    "buttons": {
+      "title": "Knoppen",
+      "name": "Naam van knop {n}",
+      "nameHint": "Naam",
+      "act": "Wat knop {n} doet",
+      "acts": {
+        "page": {
+          "name": "Een pagina openen",
+          "about": "Een van je pagina's"
+        },
+        "value": {
+          "name": "Gegevens wijzigen",
+          "about": "De widgets die ze gebruiken volgen"
+        },
+        "ask": {
+          "name": "Bragnan vragen",
+          "about": "De vraag is klaar om te versturen"
+        },
+        "automation": {
+          "name": "Een automatisering uitvoeren",
+          "about": "Meteen, ongeacht het schema"
+        }
+      },
+      "page": "Pagina",
+      "automation": "Automatisering",
+      "data": "Gegevens",
+      "choose": "Kiezen",
+      "noPage": "Geen pagina gevonden.",
+      "noAutomation": "Geen automatisering gevonden.",
+      "noData": "Geen gegevens die je kunt typen.",
+      "how": "Hoe knop {n} het wijzigt",
+      "plus": "Toevoegen",
+      "put": "Instellen",
+      "turn": "Zet het om van ja naar nee, en terug.",
+      "amount": "Hoeveel",
+      "amountAbout": "Een minteken trekt af.",
+      "worth": "Nieuwe waarde",
+      "question": "Vraag",
+      "add": "Een knop toevoegen",
+      "remove": "Knop {n} verwijderen",
+      "does": {
+        "page": "Opent de pagina “{name}”.",
+        "plus": "Wijzigt “{name}” met {amount}. Het is nu {worth} waard.",
+        "put": "Stelt “{name}” in op {worth}.",
+        "turn": "Zet “{name}” van ja naar nee of andersom.",
+        "ask": "Zet dit in het bericht aan Bragnan. Er wordt niets verstuurd voordat je op “Versturen” drukt.",
+        "automation": "Voert de automatisering “{name}” nu uit."
+      },
+      "gone": {
+        "page": "Deze pagina is verwijderd of niet met je gedeeld.",
+        "value": "Deze gegevens zijn verwijderd, worden berekend of zijn niet van jou om te wijzigen.",
+        "automation": "Alleen de persoon aan wie deze automatisering toebehoort kan deze uitvoeren, zolang deze bestaat."
+      },
+      "ran": "“{name}” wordt uitgevoerd. Het resultaat komt waar het altijd komt.",
+      "nothing": "Niets"
+    },
+    "album": {
+      "folder": "Map",
+      "folderAbout": "De afbeeldingen worden getoond, de laatste eerst. Een afbeelding die eraan wordt toegevoegd komt hier vanzelf.",
+      "choose": "Een map kiezen",
+      "noFolder": "Geen map gevonden.",
+      "new": "Je bestanden openen",
+      "none": "Nog geen afbeelding in deze map.",
+      "more": "{shown} van {total} afbeeldingen. De andere staan in de map.",
+      "open": "“{name}” openen in je bestanden"
     }
   },
   "signInProtection": {

@@ -8823,6 +8823,22 @@ export interface paths {
         patch: operations["updatePageTile"];
         trace?: never;
     };
+    "/api/v1/pages/{id}/tiles/{tile_id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["changePageItem"];
+        trace?: never;
+    };
     "/api/v1/people": {
         parameters: {
             query?: never;
@@ -8897,6 +8913,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["mergePerson"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["findPlaces"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -17746,6 +17778,14 @@ export interface components {
             /** Format: date-time */
             until: string;
         };
+        FoundPlace: {
+            address: string;
+            /** Format: double */
+            lat: number;
+            /** Format: double */
+            lon: number;
+            name: string;
+        };
         FoundRequest: {
             /** Format: uuid */
             context_id?: string | null;
@@ -21444,6 +21484,22 @@ export interface components {
             /** @description A page is there, the caller's or somebody else's: a domain opens one. */
             taken: boolean;
         };
+        /** @description One thing to do with one line: tick it (`on`), take it away (`remove`), or write a new one (`add`). */
+        PageItemRequest: {
+            /** @description The words of a new line, after the others. */
+            add?: string | null;
+            item?: string | null;
+            /** @description Ticked, or voted for; `false` takes it back. */
+            on?: boolean | null;
+            remove?: boolean;
+        };
+        /** @description One person's tick or vote. */
+        PageMark: {
+            /** @description Who did it, when it is not the caller. */
+            by?: string | null;
+            /** @description The line or the choice, as `config` calls it. */
+            item: string;
+        };
         /** @description What a page has behind it. */
         PagePicture: {
             blurred: boolean;
@@ -21523,6 +21579,8 @@ export interface components {
             id: string;
             /** @description One of `contracts/page-tiles.json`. */
             kind: string;
+            /** @description Of a checklist or a poll: what was ticked, and who voted. Not in a list of pages. */
+            marks: components["schemas"]["PageMark"][];
             /** @description What the person called it; without it, the name of what it shows. */
             title?: string | null;
             /** Format: int32 */
@@ -22505,7 +22563,7 @@ export interface components {
             colour?: string | null;
             /**
              * @description What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,
-             *     of a table `table`.
+             *     of a table or its chart `table`; of a timeline `steps`.
              */
             config: Record<string, never>;
             /** Format: int32 */
@@ -49721,6 +49779,57 @@ export interface operations {
             };
         };
     };
+    changePageItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                tile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageItemRequest"];
+            };
+        };
+        responses: {
+            /** @description Ticks, adds or takes away one line of a checklist, or votes in a poll */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listPeople: {
         parameters: {
             query?: {
@@ -49925,6 +50034,60 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findPlaces: {
+        parameters: {
+            query: {
+                /** @description An address, or the name of a place. */
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundPlace"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
