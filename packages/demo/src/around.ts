@@ -61,6 +61,9 @@ export function around(url: URL, state: State, now: number): unknown {
           rain,
         })),
       };
+    // No server asks the site here: nobody knows whether it can be shown.
+    case `${V1}/framing`:
+      return { allowed: null };
     // No account can be connected here.
     case `${V1}/mail/unread`:
       return { messages: [], failed: [], accounts: 0 };

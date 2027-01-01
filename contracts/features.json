@@ -336,7 +336,16 @@
     {
       "id": "outside_media",
       "name": "Videos and sounds of other sites",
-      "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click",
+      "about": "A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click, and on a page",
+      "group": "share",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
+      "id": "page_embeds",
+      "name": "Sites and code on pages",
+      "about": "A page shows another site, or runs code that is pasted, in a frame kept apart from the rest",
       "group": "share",
       "switch": "own",
       "default": true,

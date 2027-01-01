@@ -36,6 +36,7 @@ pub mod domains;
 pub mod drives;
 pub mod features;
 pub mod files;
+pub mod framing;
 pub mod github;
 pub mod goals;
 pub mod guidance;

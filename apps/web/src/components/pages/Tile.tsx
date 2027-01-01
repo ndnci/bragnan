@@ -1,10 +1,11 @@
 "use client";
 
 import { UnstyledButton } from "@mantine/core";
-import { IconArrowUpRight, IconGripVertical } from "@tabler/icons-react";
+import { IconArrowUpRight, IconExternalLink, IconGripVertical } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { createElement, type DOMAttributes, type ReactNode } from "react";
-import { configOf, isTileKind } from "@bragnan/client/pages";
+import { configOf, isTileKind, siteAddress } from "@bragnan/client/pages";
+import { siteOf } from "@bragnan/client/views";
 import type { Page, PageTile } from "@/lib/pages";
 import type { Route } from "@/lib/routes";
 import { panelOfSection } from "@/lib/settingsTabs";
@@ -14,11 +15,12 @@ import { Markdown } from "../Markdown";
 import { useFill } from "./data";
 import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile } from "./files";
-import { iconOf } from "./meta";
+import { iconOf, useTileName } from "./meta";
 import { AlbumTile } from "./AlbumTile";
 import { AskTile } from "./AskTile";
 import { ButtonsTile } from "./ButtonsTile";
 import { ChartTile } from "./ChartTile";
+import { HtmlTile, SiteTile } from "./EmbedTiles";
 import { ChecklistTile, PollTile } from "./ListTiles";
 import { MapTile } from "./MapTile";
 import { MediaTile } from "./MediaTile";
@@ -100,7 +102,19 @@ function placeOf(tile: PageTile): Route | null {
 }
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-export const BARE = ["note", "clock", "ask", "timer", "image", "file", "media", "month", "poll", "buttons"];
+export const BARE = [
+  "note",
+  "clock",
+  "ask",
+  "timer",
+  "image",
+  "file",
+  "media",
+  "html",
+  "month",
+  "poll",
+  "buttons",
+];
 
 export function TileHead({
   tile,
@@ -117,8 +131,10 @@ export function TileHead({
   children?: ReactNode;
 }) {
   const t = useTranslations("pages.tile");
+  const tm = useTranslations("views.media");
   const go = useUi((s) => s.go);
   const place = placeOf(tile);
+  const site = tile.kind === "site" ? siteAddress(configOf(tile.config).url ?? "") : null;
   if (!arranging && !tile.title && BARE.includes(tile.kind)) return <div className="h-2.5 flex-none" />;
   return (
     <div className="page-tile-head" data-move={handlers ? "" : undefined} {...handlers}>
@@ -133,6 +149,18 @@ export function TileHead({
         {name}
       </h2>
       {children}
+      {!arranging && site && (
+        <a
+          className="grid size-7 shrink-0 place-items-center rounded-lg text-muted hover:text-accent"
+          href={site}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          aria-label={tm("open", { name: siteOf(site) })}
+          title={tm("open", { name: siteOf(site) })}
+        >
+          <IconExternalLink size={15} aria-hidden="true" />
+        </a>
+      )}
       {!arranging && place && (
         <UnstyledButton
           className="grid size-7 shrink-0 place-items-center rounded-lg text-muted hover:text-accent"
@@ -149,6 +177,7 @@ export function TileHead({
 
 export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
   const t = useTranslations("pages");
+  const nameOf = useTileName();
   const config = configOf(tile.config);
   const fill = useFill();
   if (!isTileKind(tile.kind)) return <p className="m-0 text-sm text-muted">{t("kinds.unknown.about")}</p>;
@@ -176,6 +205,10 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       ) : null;
     case "chart":
       return config.table_id ? <ChartTile id={config.table_id} config={config} /> : null;
+    case "site":
+      return <SiteTile page={page} tile={tile} name={nameOf(tile)} />;
+    case "html":
+      return <HtmlTile page={page} tile={tile} name={nameOf(tile)} />;
     case "values":
       return <ValuesTile names={config.values ?? []} />;
     case "map":

@@ -183,7 +183,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     json!(text(pick(rows(&all), value, "id", "name")?, "id")),
                 );
             }
-            "text" | "app" | "zone" | "day" | "chart" | "period" => {
+            "text" | "app" | "zone" | "day" | "chart" | "period" | "against" => {
                 config.insert(key.trim().to_owned(), json!(value));
             }
             // What the widgets share (ADR-0285): the names of `bragnan pages data`.
@@ -243,6 +243,9 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             "by" => {
                 config.insert("group_by".into(), json!(value.trim()));
             }
+            "split" => {
+                config.insert("split_by".into(), json!(value.trim()));
+            }
             "measure" => {
                 let (measure, field) = value.split_once(':').context(
                     "measure is sum, average, least or most, and a column, such as measure=sum:Price",
@@ -252,11 +255,24 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     json!({ "field": field.trim(), "measure": measure.trim() }),
                 );
             }
-            // The page of a video or a sound.
+            // The page of a video or a sound, or the site a widget shows: whoever gives it wants to see it.
             "url" => {
                 config.insert("url".into(), json!(value.trim()));
+                if kind == "site" {
+                    config.insert("outside".into(), json!(true));
+                }
             }
-            "coming" | "calendar" => {
+            // Code, or the file that has it.
+            "html" => {
+                let code = if value.trim_start().starts_with('<') {
+                    value.to_owned()
+                } else {
+                    std::fs::read_to_string(value.trim())
+                        .with_context(|| format!("“{}” could not be read", clean(value.trim())))?
+                };
+                config.insert("html".into(), json!(code));
+            }
+            "coming" | "calendar" | "outside" => {
                 config.insert(
                     key.trim().to_owned(),
                     json!(matches!(value.trim(), "yes" | "true" | "on")),
@@ -306,7 +322,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             }
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
-                 minutes, file, url, data, where, chart, by, measure, period, way, step, when, what, note, coming, calendar, item, \
+                 minutes, file, url, html, outside, data, where, chart, by, split, against, measure, period, way, step, when, what, note, coming, calendar, item, \
                  many, folder or button",
                 clean(other)
             ),

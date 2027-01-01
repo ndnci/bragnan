@@ -50,7 +50,7 @@ back by itself.
 |---|---|
 | Note | A text you write |
 | Table | One of [your tables](tables.md), or one of its views, a chart for instance |
-| Chart | The rows of one of your tables, counted or added up, as bars, a line or a pie: see [below](#a-chart) |
+| Chart | The rows of one of your tables, counted or added up, in ten kinds of charts: see [below](#a-chart) |
 | Data | Numbers, dates, places and choices that the other widgets follow: see [below](#data-that-widgets-share) |
 | Map | Places of your own or of your data, the way between them, and where you are: see [below](#a-map) |
 | Timeline | What happens, day after day: steps you write, the days of your data, the rows of a table that has a date, or your calendar: see [below](#a-timeline) |
@@ -80,6 +80,8 @@ back by itself.
 | Timer | Counts down the minutes you choose |
 | Picture | One of your files, or one you bring |
 | Video or music | One of your files, or the page of a video, a song or a playlist: see [below](#a-video-or-music) |
+| Website | The page of another site, inside yours: see [below](#a-site-or-your-own-code) |
+| HTML | Code you write, or the code a site gives to paste: see [below](#a-site-or-your-own-code) |
 | Spending | What the models cost this month, and how close your limits are |
 | Health | Steps, sleep, heart and weight, when [a phone sends them](health-data.md) |
 | Accounts | What is on your bank accounts, once a bank is connected |
@@ -119,6 +121,19 @@ those who can see this table.
 Choose [a table](tables.md), or one of its views to count only its rows. Then say what the rows are put together by, such as a choice, a person or a date, and what is counted: how many rows there are,
 or the sum, the average, the least or the most of a column of numbers. Dates are put together by day, week, month or year.
 
+| Drawn as | Good for |
+|---|---|
+| Bars | Comparing amounts |
+| Stacked bars | Comparing totals, and what each one is made of |
+| Line, Area | How something changes with time |
+| Pie, Donut | The share of each in the whole |
+| Radar | The profile of several things, on the same axes |
+| Funnel | What is left at each step |
+| Heat map | Two columns crossed: the stronger the colour, the larger the amount |
+| Cloud of points | One point for each row, between two columns of numbers |
+
+**Split by** takes a second column: the amount of each month, for instance, with a colour for each person. Bars, lines, areas, radars and heat maps have it. Past twelve colours, the smallest are put together.
+
 The chart is drawn in the window while you choose, and follows the table afterwards. It can show only the rows that go with [the data](#data-that-widgets-share) of the page, as the Table widget does.
 
 ### A video or music
@@ -127,10 +142,26 @@ Choose one of your files, or paste the address of a page of YouTube, Spotify, So
 [your administrator named](../operations/settings.md).
 
 - **A file** plays from your Bragnan. On a page you share, it plays for those who may open this file.
-- **A page of another site** asks nothing of this site until you press **Play here**. When an administrator turned these players off, or when the site has none here, the widget
-  opens the page of the site instead.
+- **A page of another site** has its player on your page at once, and plays when you press it. The site receives the address of everyone who opens your page. When an administrator turned these players off, or when the
+  site has none here, the widget opens the page of the site instead.
 
 This widget stays out of [pages on the web](#put-a-page-on-the-web).
+
+### A site, or your own code
+
+**Website** shows the page of another site inside yours: a map, a form, a dashboard, a calendar. Paste its address, or the code that the site gives to show it elsewhere, often under "Share" or "Embed". Many sites refuse to be
+shown inside another page: the window says so when it can tell, and the **Shortcuts** widget opens them in one click instead.
+
+**HTML** holds code, with its styles and its scripts: a counter, a badge, a small tool you wrote or asked Bragnan to write. The window shows what it makes while you type.
+
+Both are kept apart from your account:
+
+- **The code sees nothing of yours.** It can read neither the rest of the page, nor your files, nor your conversations, and it keeps nothing between two visits.
+- **The code is alone at first.** It loads nothing from elsewhere. When it needs a picture, a script or figures of another site, turn on **Let it reach other sites**.
+- **What Bragnan adds waits for you.** You can ask Bragnan for either one. A site it chose is not opened before you press **Show this site**, and its code stays alone until you decide otherwise.
+- **A site sees who visits.** It receives the address of everyone who opens your page, as when they visit it.
+
+Both stay out of [pages on the web](#put-a-page-on-the-web).
 
 ### Buttons
 
@@ -248,8 +279,11 @@ bragnan pages put "Party" buttons --with "button=One more guest=data:guests+1"
 bragnan pages put "Trip" timeline --with "step=2027-05-01 09:30 Train to Porto" --with "step=2027-05-02 Tower"
 bragnan pages put "Work" timeline --with "table=Projects" --with "when=Deadline" --with coming=yes
 bragnan pages put "Week" timeline --with calendar=yes --with coming=yes
-bragnan pages put "Work" chart --with "table=Projects" --with "by=State" --with "measure=sum:Budget" --with chart=pie
+bragnan pages put "Work" chart --with "table=Projects" --with "by=State" --with "measure=sum:Budget" --with chart=donut
+bragnan pages put "Work" chart --with "table=Projects" --with "by=Deadline" --with "split=State" --with chart=stacked
 bragnan pages put "Work" media --with "url=https://vimeo.com/76979871"
+bragnan pages put "Work" site --with "url=https://status.example.org"
+bragnan pages put "Work" html --with html=counter.html   # --with outside=yes lets it reach other sites
 bragnan pages put "Trip" map --with "city=Porto" --with "city=Lisbon" --with way=transit
 bragnan pages forget Guests
 bragnan pages first "Move"                      # opens when you come to Bragnan
@@ -305,5 +339,5 @@ Take it off at any time, in the same window or in **My Bragnan → Devices**, wh
 
 ## What administrators decide
 
-An administrator can turn pages off for everyone, or pages on the web alone ([settings](../operations/settings.md)). Those people made are kept, and come
+An administrator can turn pages off for everyone, pages on the web alone, or the **Website** and **HTML** widgets alone ([settings](../operations/settings.md)). Those people made are kept, and come
 back with the switch.

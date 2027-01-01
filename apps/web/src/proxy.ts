@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { PAGE, STREETS } from "@bragnan/maps";
 import { elsewhere, hostName, redirectTarget } from "@/lib/hostRedirect";
+import { embedFrame } from "@/lib/embedFrames";
 import { playerFrames } from "@/lib/playerFrames";
 import { checkFrame } from "@/lib/robotCheckFrame";
 
@@ -89,6 +90,20 @@ export async function proxy(request: NextRequest) {
     });
   }
   const nonce = btoa(crypto.randomUUID());
+  // What holds a site or some code on a page (ADR-0295), away from the app.
+  const frame = embedFrame(request.nextUrl.pathname, nonce);
+  if (frame)
+    return new NextResponse(frame.html, {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "content-security-policy": frame.csp,
+        "cache-control": "no-store",
+        // YouTube refuses to play for a page that does not say its address (error 153); the path is never said.
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN",
+      },
+    });
   const dev = process.env.NODE_ENV === "development";
   const csp = [
     "default-src 'self'",

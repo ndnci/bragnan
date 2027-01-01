@@ -40,6 +40,17 @@ const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.examp
 const PARTY =
   "- Chairs for **{guests}**\n- Bread, salads and drinks: {total} at most\n- Ask the neighbours before {party_day}";
 
+/** Code somebody could paste: the moon as it is today, drawn from the date alone. */
+const MOON = `<svg id="moon" viewBox="-110 -110 220 220" style="display:block;margin:auto;max-width:190px"></svg>
+<script>
+  const month = 29.530588853, newMoon = Date.UTC(2000, 0, 6, 18, 14);
+  const age = (((Date.now() - newMoon) / 864e5) % month) / month;
+  const side = age < 0.5 ? 1 : 0, bulge = Math.cos(2 * Math.PI * age) * 100;
+  document.getElementById("moon").innerHTML =
+    '<circle r="100" fill="#3b3a55"/><path fill="#f4e9c8" d="M0 -100A100 100 0 0 ' + side + ' 0 100A' +
+    Math.abs(bulge) + ' 100 0 0 ' + (bulge > 0 ? 1 - side : side) + ' 0 -100"/>';
+</script>`;
+
 /** How a picture is shown until somebody says otherwise. */
 const AS_FIRST = { fit: "fill", blurred: false, veil: "medium", gone: false };
 
@@ -78,7 +89,7 @@ export class DemoPages {
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "public_pages", "weather", "maps"])
+      for (const one of ["pages", "public_pages", "weather", "maps", "page_embeds"])
         if (!features.includes(one)) features.push(one);
   }
 
@@ -109,11 +120,18 @@ export class DemoPages {
           measure: { field: "price", measure: "sum" },
         },
       });
+    if (table)
+      this.add(house, {
+        kind: "chart",
+        title: "Price quotes by status",
+        config: { table_id: table, chart: "donut", group_by: "state" },
+      });
     this.place(house, [
       [0, 0, 8, 6],
       [8, 0, 4, 3],
       [8, 3, 4, 3],
-      [0, 6, 8, 7],
+      [0, 6, 7, 8],
+      [7, 6, 5, 8],
     ]);
     this.shares.set(house.id, [{ ...HOUSE, id: this.state.id(), can_change: true }]);
     this.sharesOf(house);
@@ -207,6 +225,7 @@ export class DemoPages {
       title: "The weeks to come",
       config: { calendar: true, coming: true },
     });
+    this.add(glance, { kind: "html", title: "The moon tonight", config: { html: MOON, outside: false } });
     this.place(glance, [
       [0, 0, 4, 6],
       [4, 0, 4, 5],
@@ -217,8 +236,9 @@ export class DemoPages {
       [4, 8, 4, 3],
       [0, 11, 8, 4],
       [8, 9, 4, 3],
-      [0, 15, 6, 7],
-      [6, 15, 6, 7],
+      [0, 15, 5, 7],
+      [5, 15, 3, 5],
+      [8, 15, 4, 7],
     ]);
   }
 

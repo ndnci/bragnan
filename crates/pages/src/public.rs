@@ -201,17 +201,36 @@ async fn table(
     looks.filter.also = more;
     let mut kept = Map::from_iter([("name".to_owned(), json!(detail.table.name))]);
     if drawn || view.is_some_and(|v| v.kind == ViewKind::Chart) {
-        let (by, measured) = chart::columns(&detail.fields, &looks);
-        let Some(by) = by else { return Ok(None) };
+        let chart::Columns {
+            by,
+            split,
+            measure,
+            across,
+        } = chart::columns(&detail.fields, &looks);
+        if by.is_none() && across.is_none() {
+            return Ok(None);
+        }
+        let key = |f: Option<&Field>| f.map(|f| f.key.clone());
         let req = SummaryRequest {
             filter: looks.filter,
-            group_by: Some(by.key.clone()),
+            group_by: key(by),
             period: Some(looks.period.unwrap_or(Period::Month)),
-            measures: measured.iter().map(|(_, m)| m.clone()).collect(),
+            split_by: key(split),
+            points: across
+                .zip(measure.as_ref())
+                .map(|(across, (up, _))| [across.key.clone(), up.key.clone()]),
+            measures: measure.iter().map(|(_, m)| m.clone()).collect(),
         };
         let summary = bragnan_tables::query::summary(tx, table, &req).await?;
-        let mut fields = vec![by];
-        fields.extend(measured.iter().map(|(f, _)| *f).filter(|f| f.key != by.key));
+        let mut fields: Vec<&Field> = vec![];
+        for f in [by, split, across, measure.as_ref().map(|(f, _)| *f)]
+            .into_iter()
+            .flatten()
+        {
+            if fields.iter().all(|there| there.key != f.key) {
+                fields.push(f);
+            }
+        }
         kept.insert(
             "fields".into(),
             json!(fields.into_iter().map(column).collect::<Vec<_>>()),
@@ -221,9 +240,11 @@ async fn table(
             "chart".into(),
             json!({
                 "chart": looks.chart,
-                "group_by": by.key,
+                "group_by": req.group_by,
                 "period": req.period,
-                "measure": measured.map(|(_, m)| m),
+                "split_by": req.split_by,
+                "against": key(across),
+                "measure": measure.map(|(_, m)| m),
             }),
         );
         return Ok(Some(Value::Object(kept)));

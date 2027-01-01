@@ -81,6 +81,17 @@ describe("the tables of the demo", () => {
     });
     expect(summary.total).toMatchObject({ count: 6, measures: [27_550] });
     expect(summary.groups.map((g) => g.value)).toEqual(["asked", "received", "accepted", "declined"]);
+    // Each group again by a second column, and a point for each row that has both numbers.
+    const crossed = await said<{ groups: Item[]; parts: Item[]; points: number[][] }>(
+      api,
+      "POST",
+      `/${quotes!.id}/summary`,
+      { group_by: "company", split_by: "state", points: ["price", "price"], measures: [] },
+    );
+    expect(crossed.parts.reduce((sum, p) => sum + Number(p.count), 0)).toBe(6);
+    expect(crossed.parts).toContainEqual(expect.objectContaining({ split: "accepted", count: 1 }));
+    expect(crossed.points.every(([x, y]) => x === y)).toBe(true);
+    expect(crossed.points.length).toBeGreaterThan(3);
   });
 
   it("keeps what one writes, computes again and says what changed", async () => {

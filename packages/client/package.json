@@ -50,6 +50,7 @@
     "./money": "./src/money.ts",
     "./waveform": "./src/waveform.ts",
     "./draft": "./src/draft.ts",
+    "./embeds": "./src/embeds.ts",
     "./modelChoice": "./src/modelChoice.ts",
     "./modelTrouble": "./src/modelTrouble.ts",
     "./requestLimits": "./src/requestLimits.ts",

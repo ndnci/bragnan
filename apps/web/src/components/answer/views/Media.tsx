@@ -18,7 +18,7 @@ import {
   type IconProps,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { createElement, useContext, useState, type ReactNode } from "react";
+import { createElement, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { useMe } from "@/lib/api";
 import { Picture, webPicture } from "../../pictures/Picture";
 import { Outside } from "../outside";
@@ -153,10 +153,12 @@ export function PlayerFrame({
   fills?: boolean;
 }) {
   const size = player.height ? { height: player.height } : { aspectRatio: "16 / 9" };
+  // The height it is given, or its own where nothing gives one.
+  const own = { "--own-height": player.height ? `${player.height}px` : "auto" } as CSSProperties;
   return (
     <iframe
-      className="view-media-frame"
-      style={fills ? { flex: 1, minHeight: 0, maxWidth: "none", margin: 0 } : size}
+      className={fills ? "view-media-frame view-media-fills" : "view-media-frame"}
+      style={fills ? own : size}
       src={player.frame}
       title={title}
       // Its own pages, away from this one: it runs there, and can open its site in a tab.
@@ -164,6 +166,8 @@ export function PlayerFrame({
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
       // YouTube refuses to play for a page that does not say its address (error 153).
       referrerPolicy="strict-origin-when-cross-origin"
+      // Away from the screen, its site is asked for nothing.
+      loading="lazy"
     />
   );
 }

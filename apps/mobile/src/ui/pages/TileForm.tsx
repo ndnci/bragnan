@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
+import { frameAddress } from "@bragnan/client/embeds";
 import {
   addable,
   buttonsReady,
@@ -37,6 +38,7 @@ import {
 } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { ChartFields } from "./Chart";
+import { HtmlFields, SiteFields } from "./Embeds";
 import { MediaFields } from "./MediaTile";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { ColourChoice, localized, TILE_ICONS, useInstalled } from "./looks";
@@ -83,6 +85,8 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   health: "health_data",
   bank: "bank_accounts",
   terminal: "server_terminal",
+  site: "page_embeds",
+  html: "page_embeds",
 };
 /** Those for who runs the instance. */
 const RUNS_IT: readonly TileKind[] = ["server", "terminal"];
@@ -217,6 +221,8 @@ function Fields({
     (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id) ||
     (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
+    (kind === "site" && !frameAddress(config.url ?? "")) ||
+    (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
     (kind === "poll" && (!config.text?.trim() || (config.items?.length ?? 0) < 2)) ||
@@ -233,7 +239,12 @@ function Fields({
         }
       : kind === "media" && config.url
         ? { url: siteAddress(config.url) }
-        : config;
+        : kind === "site"
+          ? // Whoever types the address of a site wants to see it.
+            { url: frameAddress(config.url ?? ""), outside: true }
+          : kind === "html"
+            ? { html: config.html, outside: config.outside === true }
+            : config;
   return (
     <Screen>
       {kind === "note" && (
@@ -328,6 +339,8 @@ function Fields({
       {kind === "buttons" && <ButtonFields page={page} config={config} onChange={setConfig} />}
       {kind === "album" && <AlbumField config={config} onChange={setConfig} />}
       {kind === "media" && <MediaFields config={config} onChange={setConfig} />}
+      {kind === "site" && <SiteFields config={config} onChange={setConfig} />}
+      {kind === "html" && <HtmlFields config={config} onChange={setConfig} />}
       {kind === "image" && <ImageField config={config} onChange={setConfig} />}
       {kind === "folder" && <FolderFields config={config} onChange={setConfig} />}
       {kind === "file" && <FileFields config={config} onChange={setConfig} />}

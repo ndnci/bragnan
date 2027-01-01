@@ -1,10 +1,10 @@
 "use client";
 
-import { ActionIcon, Anchor, Button, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
-import { IconExternalLink, IconMusic, IconPlayerPlayFilled, IconX } from "@tabler/icons-react";
+import { Anchor, SegmentedControl, TextInput } from "@mantine/core";
+import { IconExternalLink, IconMusic } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
-import { PLAYERS } from "@bragnan/client/media";
+import { PLAYERS, waiting } from "@bragnan/client/media";
 import { siteAddress, type TileConfig } from "@bragnan/client/pages";
 import { siteOf } from "@bragnan/client/views";
 import { fileContentUrl, useFile, useMe } from "@/lib/api";
@@ -57,11 +57,10 @@ function Own({ id }: { id: string }) {
   );
 }
 
-/** Nothing is asked of the other site before the person presses (ADR-0180). */
+/** The player of the other site, there at once: whoever put it on the page chose it (ADR-0295). It waits to be pressed. */
 function Elsewhere({ url, title }: { url: string; title: string | null }) {
   const t = useTranslations("views.media");
   const player = usePlayer(url);
-  const [playing, setPlaying] = useState(false);
   const name = player?.name ?? siteOf(url);
   const said = title ?? t(player?.kind ?? "link", { name });
   const open = (
@@ -69,30 +68,17 @@ function Elsewhere({ url, title }: { url: string; title: string | null }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="inline-flex items-center gap-1 text-xs"
+      className="inline-flex items-center gap-1 self-start text-xs"
     >
       {t("open", { name })}
       <IconExternalLink size={13} aria-hidden="true" />
     </Anchor>
   );
-  if (player && playing)
+  if (player)
     return (
-      <div className="flex h-full flex-col gap-1">
-        <PlayerFrame player={player} title={said} fills />
-        <div className="flex items-center justify-between">
-          {open}
-          <Tooltip label={t("stop")}>
-            <ActionIcon
-              variant="subtle"
-              color="gray"
-              size={28}
-              aria-label={t("stop")}
-              onClick={() => setPlaying(false)}
-            >
-              <IconX size={16} aria-hidden="true" />
-            </ActionIcon>
-          </Tooltip>
-        </div>
+      <div className="flex h-full flex-col gap-1.5">
+        <PlayerFrame player={waiting(player)} title={said} fills />
+        {open}
       </div>
     );
   return (
@@ -103,19 +89,7 @@ function Elsewhere({ url, title }: { url: string; title: string | null }) {
       <p className="m-0 max-w-full text-sm font-medium [overflow-wrap:anywhere]" dir="auto">
         {said}
       </p>
-      {player && (
-        <Button
-          size="sm"
-          leftSection={<IconPlayerPlayFilled size={15} aria-hidden="true" />}
-          onClick={() => setPlaying(true)}
-        >
-          {t("play")}
-        </Button>
-      )}
       {open}
-      {player && (
-        <p className="m-0 max-w-[420px] text-xs text-muted">{t("before", { name, play: t("play") })}</p>
-      )}
     </div>
   );
 }
@@ -171,7 +145,11 @@ export function MediaFields({
             onFocus={() => setLeft(false)}
             onChange={(e) => onChange({ url: e.currentTarget.value })}
           />
-          {address && !plays && <p className="m-0 text-xs text-muted">{t(on ? "noPlayer" : "off")}</p>}
+          {address && (
+            <p className="m-0 text-xs text-muted">
+              {plays ? t("seen", { name: plays.name }) : t(on ? "noPlayer" : "off")}
+            </p>
+          )}
         </div>
       ) : (
         <FileField
