@@ -8,6 +8,82 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.36.0 — 2027-01-01
+
+### Widgets of your pages
+- **See a widget before you add it**: rest the pointer on one in **Add a widget**, and it shows as it will be, with made-up content. **Full screen** opens the same example large. On a phone, press the eye.
+  The widgets are also in sections now: what you have, data, files and media, time and places…
+  ([Its page](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md#put-something-on-it))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/7ccbb533-7704-478f-a029-88ba52458421"><img src="https://github.com/user-attachments/assets/39c0b980-d4e3-4161-97ed-fc2456def66b" alt="The window that adds a widget, with the preview of a chart under the pointer" width="720"></picture>
+
+- **A symbol before the time**: a clock, a countdown and a timer can have one, their own or another you choose, such as a plane for a trip.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/cc9c5612-0c9b-4964-89cf-f3b9906ef934"><img src="https://github.com/user-attachments/assets/4ae929db-7ade-47da-adb0-17a361932169" alt="A countdown with a plane before the number of days" width="720"></picture>
+
+- **A 3D object on a page**: a new widget shows a `.glb` or `.stl` model of your files, or a scene that Bragnan made, to turn around. No science kit is needed for 3D, and the screen of the kits now says so.
+
+### Your pages
+- **A page opens in its own shape**: while it is read, each widget is already at its place and at its size, with the outline
+  of what it will show (lines for a list, bars for a chart, large figures for a clock), on the web and on the phone. Nothing
+  jumps when the content comes.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a435011d-23be-46b1-b338-93ebfb175e6a"><img src="https://github.com/user-attachments/assets/9866f35f-b14d-4ed1-be8f-c16a542b4464" alt="A page while it is read: each widget is already at its place" width="720"></picture>
+
+- **A right click works on a page**: on a widget, it offers to change it, to arrange the page or to remove it; beside the
+  widgets, it offers what the buttons of the page do.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3439d81a-0837-4a2c-bda8-dffc5adffd50"><img src="https://github.com/user-attachments/assets/ecccc7c7-bdbd-4255-b8cd-78daf50a8e5f" alt="The menu of a right click on a widget" width="720"></picture>
+
+- **A list that searches says so**: the city of the weather, a file or a folder show "Searching…" while your server looks,
+  and "nothing matches" only once it has answered.
+
+### Menus and pages
+- **The same menu everywhere**: the settings of a page, your memory, a shared space, an app and a skill now have the menu of **My Bragnan**. On a phone it is a list, and what you press takes the whole screen, in place of a line of tabs that slid
+  out of sight. The button back of the phone goes back to the list.
+
+  | Before | After |
+  | --- | --- |
+  | <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1732c7b4-acf0-4ee6-93e2-e4cf1d7b18b0"><img src="https://github.com/user-attachments/assets/e4530457-7db3-4b9f-8f2e-e2164e5a744f" alt="The settings of a page on a phone: every page of them in a list" width="340"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5bbe6724-cfca-465a-bad8-8e865a6b2470"><img src="https://github.com/user-attachments/assets/c5b5d9fe-2dd8-4ce9-915b-232303bb447c" alt="The settings of a page on a phone: every page of them in a list" width="340"></picture> |
+
+- **Only what is for today**: the **Tasks** and **Calendar** widgets can keep to today, to tomorrow or to the next seven days, and a page can hold several of them. Today also shows the tasks that are late.
+  ([Its page](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md#put-something-on-it))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/61f02865-1270-43f4-a62a-7f213fa3a772"><img src="https://github.com/user-attachments/assets/966ab1f6-b6f2-4ed9-87ad-ed2b45670b71" alt="The tasks of tomorrow, those of the next seven days, and the calendar of tomorrow, side by side on a page" width="720"></picture>
+
+- **Ask Bragnan from a page**: a button at its top prepares the request for you, with the name of the page. Say what should change, read it, and send it.
+- In the terminal, `bragnan pages put` takes `--with when=today` for tasks and the calendar, and `--with symbol=plane` for a clock, a countdown or a timer.
+
+- **The lines of a menu no longer touch**: two lines that are both highlighted, as your space and the one the pointer is on,
+  stay apart.
+
+### Currencies on your pages
+- **A new widget converts an amount** into the currencies you choose, with the rates the European Central Bank publishes each working day. Type the amount in the widget, or let it follow the data of the page,
+  such as the budget of a garden party.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ec25bec6-be32-430b-bdb1-6123024ecb9f"><img src="https://github.com/user-attachments/assets/59a7b313-7fef-410c-8e17-91eaec69fff3" alt="An amount in three currencies, on a page" width="520"></picture>
+
+- **What you type stays on your Bragnan**: your server reads the same public file for everybody. An administrator can turn it off in **Administration → Features**.
+
+### The menu of your avatar
+- **Your spaces take one icon**: the space that is open is at the end of the line of your name, and the menu no longer grows
+  with each space you join. Press the icon for the list, which opens over the menu: five spaces are there at once, and the
+  others are found as you type. The same list puts the open space in the bar at the top, and leads to **Shared spaces**.
+
+  | Before | After |
+  | --- | --- |
+  | <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f0ec5e22-cc38-4cc6-a11f-6e91fed277cf"><img src="https://github.com/user-attachments/assets/ed19d027-0efd-4f1b-a2a1-55b60fac6277" alt="The menu of the avatar with eight spaces: one icon, and a list over it" width="340"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/df01ceff-0443-4d41-bf52-15b1c2aa9b66"><img src="https://github.com/user-attachments/assets/566d7bf4-91ad-4b59-b5b3-ff4d243a74ae" alt="The menu of the avatar with eight spaces: one icon, and a list over it" width="340"></picture> |
+
+### The count of installations
+- **If you agreed that your installation is counted, it now also says its version within the hour after an update**, not only once a week.
+  The message is the same (a random number made for this only, and the version), and your installation stays one installation. When a
+  version has a security hole, this tells how many still run it. Nothing leaves without your yes, which you can take back in
+  **Administration → Updates**.
+
+### Security
+- **Fixed:** two flaws in the part that connects over SSH when you bring another assistant (russh, GHSA-m368-c43x-645j and GHSA-2g9f-8rqf-xc75). A server that
+  means harm could fill the memory of Bragnan, and a server that changed its key in the middle of a connection was not refused.
+
 ## 0.35.0 — 2027-01-01
 
 ### Automations
