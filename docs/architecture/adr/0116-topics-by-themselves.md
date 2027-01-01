@@ -14,6 +14,9 @@ the router put 72 % of messages in the right place among distinct topics, and 42
 - **The arbiter is asked for every request a person writes**, except when it can only go on: a word or two, or a few
   words that answer the assistant's question, within five minutes. It is the light model, or the main one without
   it. It has four seconds. Requests of automations ask it only when the scores hesitate, as before.
+- **An automation has one topic, which has its name** (since 2027-01-01). What its program found one day, such as the notes of a
+  release, said neither what the automation is for nor where the others of its requests are. It is filed by its name, its
+  description and its goal; the following requests go where the last one is, moved by the person included.
 - **It sees more than titles**: the current topic, the end of the last answer in it, up to five topics found by meaning,
   those whose title is written, and the person's last words in each. The places left go to the topics used last: an
   instance without a model for memory search finds a topic by its words only, so never from another language. All of it is data between quotes; it answers a

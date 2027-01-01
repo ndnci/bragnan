@@ -4,8 +4,10 @@ import { Button } from "@mantine/core";
 import { IconRun } from "@tabler/icons-react";
 import { useNow, useTranslations } from "next-intl";
 import { offersFast } from "@bragnan/client/requestLimits";
+import { workedSeconds } from "@bragnan/client/work";
 import { useCan, useOffered } from "@/lib/access";
 import { useReportSlow, useRunLimits, useSetRunLimits } from "@/lib/api";
+import type { RunView } from "@/lib/runStream";
 import { isSlow } from "@/lib/serverWork";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
@@ -13,7 +15,12 @@ import { BlockedNote } from "./BlockedNote";
 import { Explained } from "../Explain";
 
 /** A request that takes far longer than it should: whom to tell, or where to look for who runs the server. */
-export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
+export function SlowNote({
+  runId,
+  phase,
+  work,
+  queuedAt,
+}: { runId: string } & Pick<RunView, "phase" | "work" | "queuedAt">) {
   const tips = useTranslations("tips");
   const t = useTranslations("work.slow");
   const run = useRunLimits(runId, true).data;
@@ -27,7 +34,7 @@ export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
   const hurry = useSetRunLimits();
   // It says what it waits for as soon as that is known, without waiting to be late.
   if (run?.status === "queued" && phase === "queued" && run.waits)
-    return <BlockedNote blocked={run.waits} since={run.created_at} className="mt-2" />;
+    return <BlockedNote blocked={run.waits} since={queuedAt ?? run.created_at} className="mt-2" />;
   // Asked for every few seconds: once it has started, an older answer that says it waits is not told.
   if (!run || run.status !== phase) return null;
   // Said first: it is what helps the person now, whatever makes it long (ADR-0286).
@@ -50,7 +57,13 @@ export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
         </Explained>
       </div>
     );
-  if (!isSlow({ ...run, research: researching(run.research) }, now.getTime())) return null;
+  const soFar = {
+    status: run.status,
+    research: researching(run.research),
+    worked: workedSeconds(work, now.getTime()),
+    queuedAt,
+  };
+  if (!isSlow(soFar, now.getTime())) return null;
   return (
     <div className="mt-2 text-start text-xs text-muted" data-testid="slow-note">
       <p className="m-0">{t(run.status === "queued" ? "waiting" : "long")}</p>

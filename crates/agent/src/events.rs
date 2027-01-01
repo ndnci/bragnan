@@ -6,6 +6,7 @@ use bragnan_db::{Tx, db_err, sqlx};
 use serde::Serialize;
 use serde_json::Value;
 use time::OffsetDateTime;
+use time::format_description::well_known::Rfc3339;
 use uuid::Uuid;
 
 use crate::protocol::EventType;
@@ -55,7 +56,8 @@ pub async fn append(
 }
 
 /// Events with `seq > after`, oldest first. The end of a request that was tried again is left out, and the answer it
-/// had begun: whoever reads it from the start would stop there.
+/// had begun: whoever reads it from the start would stop there. When it had stopped is said by the event that took it up
+/// again (`stopped_at`): the time in between is no work.
 pub async fn list_after(tx: &mut Tx, run_id: Uuid, after: i64, limit: i64) -> Result<Vec<RunEvent>, Error> {
     let mut events = sqlx::query_as::<_, RunEvent>(
         "SELECT run_id, seq, step_id, type, payload, created_at FROM run_events
@@ -80,6 +82,27 @@ pub async fn list_after(tx: &mut Tx, run_id: Uuid, after: i64, limit: i64) -> Re
     {
         if let Some(Value::String(content)) = e.payload.get_mut("content") {
             *content = bragnan_views::repaired(content);
+        }
+    }
+    let queued = |e: &RunEvent| e.kind == EventType::RunStatus.as_str() && e.payload["status"] == "queued";
+    if events.iter().any(queued) {
+        let stops: Vec<(i64, OffsetDateTime)> = sqlx::query_as(
+            "SELECT taken_up, created_at FROM (
+                 SELECT created_at, payload->>'status' AS status, lead(seq) OVER (ORDER BY seq) AS taken_up
+                   FROM run_events WHERE run_id = $1 AND type = 'run.status') s
+              WHERE status IN ('failed', 'cancelled') AND taken_up IS NOT NULL",
+        )
+        .bind(run_id)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        for (seq, at) in stops {
+            if let Some(Value::Object(said)) =
+                events.iter_mut().find(|e| e.seq == seq).map(|e| &mut e.payload)
+                && let Ok(at) = at.format(&Rfc3339)
+            {
+                said.insert("stopped_at".to_owned(), Value::String(at));
+            }
         }
     }
     Ok(events)

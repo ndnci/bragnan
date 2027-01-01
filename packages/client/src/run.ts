@@ -362,7 +362,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       return {
         ...v,
         phase,
-        work: withPhase(v.work, phase, parsed.created_at),
+        work: withPhase(v.work, phase, parsed.created_at, p.stopped_at),
         // Taken up again: why it had failed is over too.
         error: error?.message ?? (works ? null : v.error),
         failure: error ? modelFailure(error.code) : works ? null : v.failure,
