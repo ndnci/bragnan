@@ -53,6 +53,10 @@ test("the automations of a space say whose they are, and who runs it pauses them
   const lines = page.getByTestId("space-automation");
   await expect(lines).toHaveCount(2);
   await shot(page, "space-automations-wide");
+  // In their own morning brief, or not; one that comes after the brief cannot be.
+  await lines.first().getByRole("button", { name: "In my brief" }).click();
+  await expect(lines.first().getByRole("button", { name: "Not in my brief" })).toBeVisible();
+  await expect(lines.last().getByRole("button", { name: "Not in my brief" })).toBeDisabled();
   // For this person alone, without opening the conversation.
   await lines.last().getByRole("button", { name: "Tells me" }).click();
   await expect(lines.last().getByRole("button", { name: "Does not tell me" })).toBeVisible();
