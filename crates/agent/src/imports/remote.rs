@@ -699,10 +699,9 @@ fn unreachable() -> Error {
 }
 
 fn config() -> Arc<client::Config> {
-    Arc::new(client::Config {
-        inactivity_timeout: Some(Duration::from_secs(120)),
-        ..Default::default()
-    })
+    let mut config = client::Config::default();
+    config.inactivity_timeout = Some(Duration::from_secs(120));
+    Arc::new(config)
 }
 
 /// Connects and returns the server's host key, sending nothing else.

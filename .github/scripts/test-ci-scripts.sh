@@ -1,7 +1,8 @@
 #!/bin/sh
 # Tests of what-runs.sh, branch-health.sh and wait-for-ci.sh: which jobs a pull request runs, what follows a
 # full run, and when a commit may be published (ADR-0131); and of rust-test-part.sh, which shares the Rust
-# tests between the parts of their job; of toolchain.sh; and of scripts/check-migrations.sh (ADR-0229). Run by ci.yml. It needs jq.
+# tests between the parts of their job; of toolchain.sh; and of scripts/check-migrations.sh (ADR-0229). It also compares the two
+# rust-toolchain.toml. Run by ci.yml. It needs jq.
 #
 #   sh .github/scripts/test-ci-scripts.sh
 set -eu
@@ -195,6 +196,11 @@ toolchain "nothing comes" 9 failed 4
 # With a target to build for, the toolchain and the target are one try.
 toolchain "the target at once" 0 installed 2 aarch64-apple-darwin
 toolchain "the first try fails" 1 installed 3 aarch64-apple-darwin
+
+# The workspace of the desktop app names the version of Rust a second time, for Dependabot: its rust-toolchain.toml.
+channel() { sed -n 's/^channel = //p' "$dir/../../$1"; }
+[ "$(channel rust-toolchain.toml)" = "$(channel apps/desktop/src-tauri/rust-toolchain.toml)" ] ||
+  fail "rust-toolchain.toml and apps/desktop/src-tauri/rust-toolchain.toml name two versions of Rust"
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed" >&2

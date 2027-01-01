@@ -27,3 +27,13 @@ overrides:
   "@expo/config-plugins>glob": "15.0.14"
   # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and others (domutils)
   "linkedom>htmlparser2": "12.0.0"
+
+# A version is taken once it is five days old, like in .github/dependabot.yml: a package that was taken over is often
+# found out by then. A fix that cannot wait is named here with its exact version, and so is what it brings; without
+# that, pnpm refuses it here, and every update Dependabot looks for. A line goes away once its version is old enough.
+minimumReleaseAge: 7200
+minimumReleaseAgeExclude:
+  - "minimatch@11.0.31"
+  - "node-forge@1.5.0"
+  - "@isaacs/nonrecursive-glob-match@1.1.14"
+  - "path-scurry@4.1.8"
