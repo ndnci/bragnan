@@ -221,10 +221,12 @@ html:root[data-mantine-color-scheme] {
 .mantine-Menu-item[style*="--mantine-color-red-6"] {
   color: var(--danger);
 }
-/* The line under the pointer and the one that has the focus are both coloured, and touched each other. What a line
-   paints stops one pixel before its top and its bottom: two lines are apart, and no menu is taller for it. */
+/* The line under the pointer and the one that has the focus are both coloured, and touched each other. Each keeps one
+   clear pixel at its top and its bottom, taken from its own margin inside: two lines are apart, and no menu is taller. */
 .mantine-Menu-item {
-  clip-path: inset(1px 0 round var(--popover-radius, var(--mantine-radius-default)));
+  border-block: 1px solid transparent;
+  background-clip: padding-box;
+  padding-block: calc(var(--mantine-spacing-xs) / 1.5 - 1px);
 }
 /* In dark, Mantine writes a quiet red button almost in white, on a solid dark red that shouts: what deletes must
    still look like it, and an error is read without it. */
