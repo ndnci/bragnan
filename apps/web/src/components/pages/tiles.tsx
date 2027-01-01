@@ -24,6 +24,7 @@ import { TaskRows } from "../panels/tasks/TaskRows";
 import { Empty } from "../panels/ui";
 import { TileSkeleton } from "./Waiting";
 import { Failed, ROW } from "./parts";
+import { Symbolled } from "./Symbolled";
 
 /** Days ahead in the agenda. */
 const DAYS = 7;
@@ -206,16 +207,18 @@ export function AutomationsTile() {
 }
 
 /** The time where the person is, or somewhere else. */
-export function ClockTile({ zone }: { zone?: string }) {
+export function ClockTile({ zone, symbol }: { zone?: string; symbol?: string }) {
   const format = useFormatter();
   const mine = useTimeZone();
   const tz = zone ?? mine;
   const now = useNow({ updateInterval: 1_000 });
   return (
     <div className="page-clock">
-      <time dateTime={now.toISOString()} suppressHydrationWarning>
-        {format.dateTime(now, { timeStyle: "short", timeZone: tz })}
-      </time>
+      <Symbolled kind="clock" symbol={symbol}>
+        <time dateTime={now.toISOString()} suppressHydrationWarning>
+          {format.dateTime(now, { timeStyle: "short", timeZone: tz })}
+        </time>
+      </Symbolled>
       <span className="text-[13px] text-muted">
         {format.dateTime(now, { weekday: "long", day: "numeric", month: "long", timeZone: tz })}
       </span>

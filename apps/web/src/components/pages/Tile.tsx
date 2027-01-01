@@ -24,6 +24,7 @@ import { HtmlTile, SiteTile } from "./EmbedTiles";
 import { ChecklistTile, PollTile } from "./ListTiles";
 import { MapTile } from "./MapTile";
 import { MediaTile } from "./MediaTile";
+import { SceneTile } from "./SceneTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
@@ -78,6 +79,7 @@ function placeOf(tile: PageTile): Route | null {
         : { panel: "files", folder: config.folder_id };
     case "image":
     case "media":
+    case "scene":
       return config.file_id ? { panel: "files", file: config.file_id } : null;
     case "goals":
       return { panel: "tasks", view: "goals" };
@@ -222,7 +224,7 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
     case "automations":
       return <AutomationsTile />;
     case "clock":
-      return <ClockTile zone={config.zone} />;
+      return <ClockTile zone={config.zone} symbol={config.symbol} />;
     case "ask":
       return <AskTile id={tile.id} />;
     case "requests":
@@ -250,15 +252,19 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
     case "currencies":
       return <CurrenciesTile config={config} />;
     case "countdown":
-      return <DayOf config={config}>{(day) => <CountdownTile day={day} />}</DayOf>;
+      return <DayOf config={config}>{(day) => <CountdownTile day={day} symbol={config.symbol} />}</DayOf>;
     case "timer":
-      return <TimerTile id={tile.id} minutes={config.minutes ?? 25} />;
+      return <TimerTile id={tile.id} minutes={config.minutes ?? 25} symbol={config.symbol} />;
     case "image":
       return config.file_id ? (
         <ImageTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
       ) : null;
     case "media":
       return <MediaTile config={config} title={tile.title ? fill.plain(tile.title) : null} />;
+    case "scene":
+      return config.file_id ? (
+        <SceneTile id={config.file_id} title={tile.title ? fill.plain(tile.title) : null} />
+      ) : null;
     case "spending":
       return <SpendingTile />;
     case "health":

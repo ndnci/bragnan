@@ -10,6 +10,11 @@ installed.
 No kit is installed unless an administrator chooses one. Kits need the code sandbox with its workshop
 ([Code sandbox and browser](sandbox.md#workshops)).
 
+::: tip 3D works without a kit
+The 3D scenes of an answer, the `.glb` and `.stl` models of Files and the **3D object** widget of a page are drawn by the browser: they need no kit. The
+**3D and CAD** kit is for making precise parts, in STEP and STL, and the **Physics and robots** kit for simulating what moves.
+:::
+
 ## The kits
 
 | Kit | What it is for | Download | On the disk | Processors | Skills |

@@ -29,6 +29,7 @@
     "./serverTerminal": "./src/serverTerminal.ts",
     "./table": "./src/table.ts",
     "./tableChart": "./src/tableChart.ts",
+    "./tileSamples": "./src/tileSamples.ts",
     "./timeline": "./src/timeline.ts",
     "./stages": "./src/stages.ts",
     "./scan": "./src/scan.ts",

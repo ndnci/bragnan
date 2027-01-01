@@ -26,6 +26,7 @@ import { SkeletonRows } from "../Skeleton";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { Failed, Line, styles } from "./parts";
+import { Symbolled } from "./Symbolled";
 
 /** The server keeps what it read for as long. */
 const WEATHER_READ_MS = 30 * 60_000;
@@ -169,16 +170,18 @@ export function useTick(every: number, on = true) {
 }
 
 /** The days left until a day, or gone by since. */
-export function CountdownTile({ day }: { day: string }) {
+export function CountdownTile({ day, symbol, tone }: { day: string; symbol?: string; tone: string }) {
   const t = useTranslations("shared.pages.countdown");
   const theme = useTheme();
   const format = useFormatter();
   const left = daysTo(day, localDay(new Date(useTick(60_000))));
   return (
     <View style={styles.clock}>
-      <Text style={[styles.time, { color: theme.text }]}>
-        {left === 0 ? t("today") : format.number(Math.abs(left))}
-      </Text>
+      <Symbolled kind="countdown" symbol={symbol} tone={tone}>
+        <Text style={[styles.time, { color: theme.text }]}>
+          {left === 0 ? t("today") : format.number(Math.abs(left))}
+        </Text>
+      </Symbolled>
       {left !== 0 && <Note strong>{t(left > 0 ? "left" : "gone", { days: Math.abs(left) })}</Note>}
       <Note>{format.dateTime(utc(day), { dateStyle: "long", timeZone: "UTC" })}</Note>
     </View>
@@ -186,7 +189,17 @@ export function CountdownTile({ day }: { day: string }) {
 }
 
 /** A timer: it goes on while the app is closed, and the phone vibrates when the page is open. */
-export function TimerTile({ id, minutes, tone }: { id: string; minutes: number; tone: string }) {
+export function TimerTile({
+  id,
+  minutes,
+  symbol,
+  tone,
+}: {
+  id: string;
+  minutes: number;
+  symbol?: string;
+  tone: string;
+}) {
   const t = useTranslations("shared.pages.timer");
   const theme = useTheme();
   const state = useChoices()?.timers[id] ?? {};
@@ -203,9 +216,11 @@ export function TimerTile({ id, minutes, tone }: { id: string; minutes: number; 
   const begun = runs || over || state.left !== undefined;
   return (
     <View style={[styles.clock, styles.rows]}>
-      <Text accessibilityRole="timer" style={[styles.time, { color: over ? tone : theme.text }]}>
-        {clockOf(left)}
-      </Text>
+      <Symbolled kind="timer" symbol={symbol} tone={tone}>
+        <Text accessibilityRole="timer" style={[styles.time, { color: over ? tone : theme.text }]}>
+          {clockOf(left)}
+        </Text>
+      </Symbolled>
       {over && (
         <Text accessibilityLiveRegion="assertive" style={[styles.about, { color: tone }]}>
           {t("over")}

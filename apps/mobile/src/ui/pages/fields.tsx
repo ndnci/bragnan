@@ -4,6 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import {
+  isSceneFile,
   LONGEST_TIMER,
   MOST_LINKS,
   siteAddress,
@@ -259,7 +260,7 @@ export function FileField({
   upload: string;
   icon: IconName;
   bring: "photos" | "files";
-  fits: (mime: string) => boolean;
+  fits: (mime: string, name: string) => boolean;
   onChange: (file: string, name: string) => void;
 }) {
   const failure = useFailure();
@@ -279,7 +280,7 @@ export function FileField({
     enabled: !!id && !name,
     queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id: id! } } })),
   });
-  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime));
+  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime, f.name));
   const choose = (file: { id: string; name: string }) => {
     setName(file.name);
     onChange(file.id, file.name);
@@ -288,7 +289,7 @@ export function FileField({
     mutationFn: async () => {
       const picked = await (bring === "photos" ? pickPhotos() : pickFiles(false));
       try {
-        const file = picked.find((f) => fits(f.type));
+        const file = picked.find((f) => fits(f.type, f.name));
         return file ? await uploadFile(session!, file, {}) : null;
       } finally {
         forget(picked);
@@ -363,6 +364,24 @@ export function ImageField({
       />
       {id && !behind && <Picture key={id} picture={{ file: id, caption: name }} small />}
     </View>
+  );
+}
+
+/** What a 3D object of a page is made from. */
+export function SceneField({ config, onChange }: Part) {
+  const t = useTranslations("shared.pages.tile");
+  return (
+    <FileField
+      id={config.file_id}
+      label={t("scene")}
+      about={t("sceneAbout")}
+      nothing={t("sceneNone")}
+      upload={t("sceneUpload")}
+      icon="cube"
+      bring="files"
+      fits={isSceneFile}
+      onChange={(file_id) => onChange({ file_id })}
+    />
   );
 }
 

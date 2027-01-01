@@ -166,7 +166,10 @@ export class DemoPages {
     trip.picture = { ...AS_FIRST, id: this.state.uuid(), ready: "lisbon", veil: "light" };
     this.add(trip, { kind: "weather", config: { ...LISBON } });
     const leaves = new Date(Date.parse(this.state.now()) + LEAVES_IN * 86_400_000);
-    this.add(trip, { kind: "countdown", config: { day: leaves.toISOString().slice(0, 10) } });
+    this.add(trip, {
+      kind: "countdown",
+      config: { day: leaves.toISOString().slice(0, 10), symbol: "plane" },
+    });
     const day = (n: number) => new Date(leaves.getTime() + n * 86_400_000).toISOString().slice(0, 10);
     this.values.make({
       label: "Stops",

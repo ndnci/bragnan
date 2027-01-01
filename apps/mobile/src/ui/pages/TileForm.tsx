@@ -8,8 +8,10 @@ import {
   addable,
   buttonsReady,
   configOf,
+  grouped,
   isTileKind,
   siteAddress,
+  SYMBOLLED,
   type TileConfig,
   type TileKind,
 } from "@bragnan/client/pages";
@@ -21,7 +23,7 @@ import { useSaveTile, type Page, type PageTile } from "@/pages";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "../failure";
 import { Icon } from "../icons";
-import { Actions, Button, Field, Label, Note, Notice, Screen } from "../kit";
+import { Actions, Button, Field, IconButton, Label, Note, Notice, Screen } from "../kit";
 import { Pick } from "../Pick";
 import { mix, useTheme } from "../theme";
 import { Text, TextInput } from "../Text";
@@ -34,6 +36,7 @@ import {
   LinkFields,
   MinutesField,
   PlaceField,
+  SceneField,
   TableFields,
   type Part,
 } from "./fields";
@@ -43,6 +46,8 @@ import { HtmlFields, SiteFields } from "./Embeds";
 import { MediaFields } from "./MediaTile";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { ColourChoice, localized, TILE_ICONS, useInstalled } from "./looks";
+import { Preview } from "./Preview";
+import { SymbolField } from "./Symbolled";
 import { TimelineFields } from "./TimelineFields";
 import { FileFields, FolderFields } from "./files";
 import { PutIn } from "./ValueForm";
@@ -131,6 +136,8 @@ function Kinds({
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
   const add = useSaveTile();
   const [search, setSearch] = useState("");
+  /** The one whose example is on screen. */
+  const [seen, setSeen] = useState<TileKind | null>(null);
   const words = fold(search).split(/\s+/).filter(Boolean);
   /** The message box is on the home screen of the phone, one press away: that is where this one leads. */
   const aboutOf = (k: TileKind) => t(k === "ask" ? "phone.ask" : `kinds.${k}.about`);
@@ -142,6 +149,8 @@ function Kinds({
     const text = fold(`${t(`kinds.${k}.name`)} ${aboutOf(k)}`);
     return here && (!needs || !!me.data?.features?.includes(needs)) && words.every((w) => text.includes(w));
   });
+  const choose = (k: TileKind) =>
+    AT_ONCE.includes(k) ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose }) : onPick(k);
   return (
     <Screen>
       <TextInput
@@ -157,29 +166,47 @@ function Kinds({
       />
       {add.isError && <Notice tone="danger">{failure(add.error)}</Notice>}
       {kinds.length === 0 && <Note>{t("tile.noneFound")}</Note>}
-      {kinds.map((k) => (
-        <Pressable
-          key={k}
-          accessibilityRole="button"
-          accessibilityLabel={`${t(`kinds.${k}.name`)}. ${aboutOf(k)}`}
-          disabled={add.isPending}
-          onPress={() =>
-            AT_ONCE.includes(k) ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose }) : onPick(k)
-          }
-          style={({ pressed }) => [
-            styles.kind,
-            { borderColor: pressed ? theme.accent : theme.line, backgroundColor: theme.surface },
-          ]}
-        >
-          <View style={[styles.mark, { backgroundColor: mix(theme.accent, theme.surface, 0.14) }]}>
-            <Icon name={TILE_ICONS[k]} color={theme.accent} size={21} />
-          </View>
-          <View style={styles.said}>
-            <Text style={[styles.name, { color: theme.text }]}>{t(`kinds.${k}.name`)}</Text>
-            <Note>{aboutOf(k)}</Note>
-          </View>
-        </Pressable>
+      {grouped(kinds).map(({ group, kinds: those }) => (
+        <View key={group} style={styles.group}>
+          <Text accessibilityRole="header" style={[styles.heading, { color: theme.muted }]}>
+            {t(`groups.${group}`)}
+          </Text>
+          {those.map((k) => (
+            <View key={k} style={[styles.card, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${t(`kinds.${k}.name`)}. ${aboutOf(k)}`}
+                disabled={add.isPending}
+                onPress={() => choose(k)}
+                style={({ pressed }) => [styles.kind, pressed && { opacity: 0.6 }]}
+              >
+                <View style={[styles.mark, { backgroundColor: mix(theme.accent, theme.surface, 0.14) }]}>
+                  <Icon name={TILE_ICONS[k]} color={theme.accent} size={21} />
+                </View>
+                <View style={styles.said}>
+                  <Text style={[styles.name, { color: theme.text }]}>{t(`kinds.${k}.name`)}</Text>
+                  <Note>{aboutOf(k)}</Note>
+                </View>
+              </Pressable>
+              <IconButton
+                icon="eye"
+                label={t("preview.see", { name: t(`kinds.${k}.name`) })}
+                onPress={() => setSeen(k)}
+              />
+            </View>
+          ))}
+        </View>
       ))}
+      {seen && (
+        <Preview
+          kind={seen}
+          onClose={() => setSeen(null)}
+          onAdd={() => {
+            setSeen(null);
+            choose(seen);
+          }}
+        />
+      )}
       <Note>{t("tile.answers")}</Note>
       <Actions>
         <Button kind="neutral" label={tc("cancel")} onPress={onClose} />
@@ -210,6 +237,8 @@ function Fields({
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
   const { values } = usePageData();
+  /** What stays when the time it is before changes. */
+  const symbol = config.symbol ? { symbol: config.symbol } : {};
   /** Where what is put in a note goes. */
   const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
@@ -222,7 +251,7 @@ function Fields({
     (kind === "currencies" && (!config.into?.length || config.amount_value === "")) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
-    (kind === "image" && !config.file_id) ||
+    ((kind === "image" || kind === "scene") && !config.file_id) ||
     (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
     (kind === "site" && !frameAddress(config.url ?? "")) ||
     (kind === "html" && !config.html?.trim()) ||
@@ -303,7 +332,7 @@ function Fields({
       )}
       {kind === "chart" && <ChartFields config={config} onChange={setConfig} />}
       {kind === "app" && <AppField config={config} onChange={setConfig} />}
-      {kind === "clock" && <ZoneField config={config} onChange={setConfig} />}
+      {kind === "clock" && <ZoneField config={config} onChange={(now) => setConfig({ ...symbol, ...now })} />}
       {kind === "weather" && (
         <>
           <FollowField
@@ -329,12 +358,15 @@ function Fields({
           page={page}
           kind="date"
           name={config.day_value}
-          onChange={(name) => setConfig(name === undefined ? {} : { day_value: name })}
+          onChange={(name) => setConfig({ ...symbol, ...(name !== undefined && { day_value: name }) })}
         >
-          <DayField config={config} onChange={setConfig} />
+          <DayField config={config} onChange={(now) => setConfig({ ...symbol, ...now })} />
         </FollowField>
       )}
-      {kind === "timer" && <MinutesField config={config} onChange={setConfig} />}
+      {kind === "timer" && (
+        <MinutesField config={config} onChange={(now) => setConfig({ ...symbol, ...now })} />
+      )}
+      {SYMBOLLED.includes(kind) && <SymbolField kind={kind} config={config} onChange={setConfig} />}
       {kind === "map" && <MapFields config={config} onChange={setConfig} />}
       {kind === "timeline" && <TimelineFields config={config} onChange={setConfig} />}
       {(kind === "checklist" || kind === "poll") && (
@@ -345,6 +377,7 @@ function Fields({
       {kind === "media" && <MediaFields config={config} onChange={setConfig} />}
       {kind === "site" && <SiteFields config={config} onChange={setConfig} />}
       {kind === "html" && <HtmlFields config={config} onChange={setConfig} />}
+      {kind === "scene" && <SceneField config={config} onChange={setConfig} />}
       {kind === "image" && <ImageField config={config} onChange={setConfig} />}
       {kind === "folder" && <FolderFields config={config} onChange={setConfig} />}
       {kind === "file" && <FileFields config={config} onChange={setConfig} />}
@@ -434,14 +467,10 @@ const styles = StyleSheet.create({
   field: { gap: 6 },
   search: { minHeight: 46, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
   long: { minHeight: 150, paddingVertical: 10, lineHeight: 23 },
-  kind: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    borderWidth: 1,
-    borderRadius: 14,
-    padding: 12,
-  },
+  group: { gap: 8 },
+  heading: { fontSize: 13, lineHeight: 18, fontWeight: "500", marginTop: 6 },
+  card: { flexDirection: "row", alignItems: "center", borderWidth: 1, borderRadius: 14, paddingEnd: 6 },
+  kind: { flex: 1, flexDirection: "row", alignItems: "center", gap: 12, padding: 12 },
   mark: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   said: { flex: 1, gap: 2 },
   name: { fontSize: 15, lineHeight: 21, fontWeight: "600" },

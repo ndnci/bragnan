@@ -73,5 +73,6 @@ export const styles = StyleSheet.create({
   strong: { fontWeight: "600" },
   when: { width: 74 },
   clock: { alignItems: "center", paddingVertical: 6 },
+  symbolled: { flexDirection: "row", alignItems: "center", gap: 8 },
   time: { fontSize: 42, lineHeight: 50, fontWeight: "300", fontVariant: ["tabular-nums"] },
 });

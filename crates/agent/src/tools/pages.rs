@@ -468,6 +468,10 @@ const KINDS: &[(&str, &str)] = &[
          SoundCloud or PeerTube (`url`): one the user gave or that you found, never an address from memory",
     ),
     (
+        "scene",
+        "an object or a scene in 3D to turn around: one of the user's `.glb`, `.stl` or `.scene.json` files (`file_id`)",
+    ),
+    (
         "site",
         "the page of another site (`url`), shown in a frame: one the user gave or that you found. It is shown once the user presses \
          Show it on the page: tell them",
@@ -516,7 +520,8 @@ fn shows() -> Map<String, Value> {
         },
         "day": { "type": "string", "description": "For countdown: 2027-07-14" },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "For timer" },
-        "file_id": { "type": "string", "description": "For image, file and media: the id of the file" },
+        "symbol": { "type": "string", "maxLength": 40, "description": "For clock, countdown and timer, only when the user wants one before the figure: `usual`, or a symbol such as plane, home, heart, star, leaf, music, book; an empty text takes it off" },
+        "file_id": { "type": "string", "description": "For image, file, media and scene: the id of the file" },
         "url": { "type": "string", "maxLength": 2000, "description": "For media: the page of the video or the sound; for site: its address" },
         "html": { "type": "string", "maxLength": 60000, "description": "For html: all its code" },
         "values": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For values: the names of the data it shows" },
@@ -729,6 +734,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "links",
         "day",
         "minutes",
+        "symbol",
         "file_id",
         "values",
         "follows",

@@ -2,15 +2,17 @@
 
 import { NumberInput, SegmentedControl, Textarea, TextInput, UnstyledButton } from "@mantine/core";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { frameAddress } from "@bragnan/client/embeds";
 import {
   addable,
   buttonsReady,
   configOf,
+  grouped,
   isTileKind,
   LONGEST_TIMER,
   siteAddress,
+  SYMBOLLED,
   type TileConfig,
   type TileKind,
 } from "@bragnan/client/pages";
@@ -33,13 +35,15 @@ import { ChartFields } from "./ChartTile";
 import { CurrencyFields } from "./Currencies";
 import { ColourChoice } from "./ColourChoice";
 import { usePageData } from "./data";
-import { ImageField, LinkFields, PlaceField, TableFields } from "./fields";
+import { ImageField, LinkFields, PlaceField, SceneField, TableFields } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { HtmlFields, SiteFields } from "./EmbedTiles";
 import { MediaFields } from "./MediaTile";
 import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
+import { Previewed } from "./Preview";
+import { SymbolField } from "./Symbolled";
 import { TimelineFields } from "./TimelineFields";
 import { PutIn } from "./ValueWindow";
 
@@ -97,7 +101,7 @@ export function TileWindow({ page, tile, onClose }: { page: Page; tile?: PageTil
   const [typed, setTyped] = useState<TileConfig>({});
   const title = tile ? t("tile.change") : kind ? t(`kinds.${kind}.name`) : t("tile.add");
   return (
-    <FormModal opened onClose={onClose} title={title} size={kind ? "md" : "lg"}>
+    <FormModal opened onClose={onClose} title={title} size={kind ? "md" : 1080}>
       {kind ? (
         <TileForm
           key={kind}
@@ -135,6 +139,7 @@ function Kinds({
   const tc = useTranslations();
   const { data: me } = useMe();
   const add = useAddTile();
+  const ids = useId();
   const [search, setSearch] = useState("");
   const words = fold(search).split(/\s+/).filter(Boolean);
   const kinds = addable(page.tiles).filter((k) => {
@@ -149,8 +154,10 @@ function Kinds({
       words.every((w) => text.includes(w))
     );
   });
+  const choose = (k: TileKind) =>
+    AT_ONCE.includes(k) ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose }) : onPick(k);
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <TextInput
         data-autofocus
         type="search"
@@ -161,35 +168,45 @@ function Kinds({
       />
       {add.isError && <Alert color="red">{errorMessage(add.error, tc)}</Alert>}
       {kinds.length === 0 && <p className="m-0 text-sm text-muted">{t("tile.noneFound")}</p>}
-      <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 max-sm:grid-cols-1">
-        {kinds.map((k) => {
-          const Icon = TILE_ICONS[k];
-          return (
-            <li key={k}>
-              <UnstyledButton
-                className="flex h-full w-full items-start gap-3 rounded-xl border border-line p-3 hover:border-accent"
-                disabled={add.isPending}
-                data-reason-shown
-                onClick={() =>
-                  AT_ONCE.includes(k)
-                    ? add.mutate({ page: page.id, kind: k }, { onSuccess: onClose })
-                    : onPick(k)
-                }
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-accent">
-                  <Icon size={21} stroke={1.6} aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-medium">{t(`kinds.${k}.name`)}</span>
-                  <span className="block text-xs text-muted">{t(`kinds.${k}.about`)}</span>
-                </span>
-              </UnstyledButton>
-            </li>
-          );
-        })}
-      </ul>
+      {grouped(kinds).map(({ group, kinds: those }) => (
+        <section key={group} aria-labelledby={`${ids}-${group}`}>
+          <h3 id={`${ids}-${group}`} className="m-0 mb-2 text-[13px] font-medium text-muted">
+            {t(`groups.${group}`)}
+          </h3>
+          <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0 max-lg:grid-cols-2 max-sm:grid-cols-1">
+            {those.map((k) => (
+              <li key={k}>
+                <Previewed kind={k} adding={add.isPending} onAdd={() => choose(k)}>
+                  <Kind kind={k} disabled={add.isPending} onPick={() => choose(k)} />
+                </Previewed>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <p className="m-0 text-xs text-muted">{t("tile.answers")}</p>
     </div>
+  );
+}
+
+function Kind({ kind, disabled, onPick }: { kind: TileKind; disabled: boolean; onPick: () => void }) {
+  const t = useTranslations("pages.kinds");
+  const Icon = TILE_ICONS[kind];
+  return (
+    <UnstyledButton
+      className="flex min-w-0 flex-1 items-start gap-3 rounded-xl p-3"
+      disabled={disabled}
+      data-reason-shown
+      onClick={onPick}
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] text-accent">
+        <Icon size={21} stroke={1.6} aria-hidden="true" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-sm font-medium">{t(`${kind}.name`)}</span>
+        <span className="block text-xs text-muted">{t(`${kind}.about`)}</span>
+      </span>
+    </UnstyledButton>
   );
 }
 
@@ -219,6 +236,8 @@ function TileForm({
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(tile ? configOf(tile.config) : typed);
   const { values } = usePageData();
+  /** What stays when the time it is before changes. */
+  const symbol = config.symbol ? { symbol: config.symbol } : {};
   /** Where what is put in a note goes. */
   const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
@@ -233,7 +252,7 @@ function TileForm({
     (kind === "currencies" && (!config.into?.length || config.amount_value === "")) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
-    (kind === "image" && !config.file_id) ||
+    ((kind === "image" || kind === "scene") && !config.file_id) ||
     (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
     (kind === "site" && !frameAddress(config.url ?? "")) ||
     (kind === "html" && !config.html?.trim()) ||
@@ -254,6 +273,7 @@ function TileForm({
     "links",
     "day",
     "minutes",
+    "symbol",
     "file_id",
     "values",
     "follows",
@@ -367,7 +387,7 @@ function TileForm({
           description={t("zoneAbout")}
           value={config.zone ?? mine}
           error={errors.zone}
-          onChange={(zone) => setConfig(zone === mine ? {} : { zone })}
+          onChange={(zone) => setConfig({ ...symbol, ...(zone !== mine && { zone }) })}
         />
       )}
       {kind === "weather" && (
@@ -413,14 +433,14 @@ function TileForm({
           kind="date"
           name={config.day_value}
           error={errors.day_value}
-          onChange={(name) => setConfig(name === undefined ? {} : { day_value: name })}
+          onChange={(name) => setConfig({ ...symbol, ...(name !== undefined && { day_value: name }) })}
         >
           <DateField
             label={t("day")}
             description={t("dayAbout")}
             value={config.day ?? ""}
             error={errors.day}
-            onChange={(day) => setConfig(day ? { day } : {})}
+            onChange={(day) => setConfig({ ...symbol, ...(day && { day }) })}
           />
         </FollowField>
       )}
@@ -434,9 +454,10 @@ function TileForm({
           clampBehavior="strict"
           value={config.minutes ?? 25}
           error={errors.minutes}
-          onChange={(n) => setConfig(typeof n === "number" ? { minutes: n } : {})}
+          onChange={(n) => setConfig({ ...symbol, ...(typeof n === "number" && { minutes: n }) })}
         />
       )}
+      {SYMBOLLED.includes(kind) && <SymbolField kind={kind} config={config} onChange={setConfig} />}
       {kind === "map" && <MapFields page={page} config={config} errors={errors} onChange={setConfig} />}
       {kind === "timeline" && <TimelineFields config={config} errors={errors} onChange={setConfig} />}
       {(kind === "checklist" || kind === "poll") && (
@@ -460,6 +481,7 @@ function TileForm({
       )}
       {kind === "folder" && <FolderFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "file" && <FileFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "scene" && <SceneField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
       {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}
       <TextInput
         label={t("title")}

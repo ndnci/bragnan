@@ -8,8 +8,8 @@ import { PLAIN_BUTTONS } from "./plainButtons";
 const root = join(__dirname, "..");
 type Tag = ts.JsxOpeningElement | ts.JsxSelfClosingElement;
 
-/** `disabled` of these is not a control that is off: the tooltip or the dot simply does not show. */
-const NOT_CONTROLS = new Set(["Tooltip", "Indicator"]);
+/** `disabled` of these is not a control that is off: the tooltip, the card or the dot simply does not show. */
+const NOT_CONTROLS = new Set(["Tooltip", "HoverCard", "Indicator"]);
 /** They say why themselves. */
 const EXPLAINED = new Set(["SubmitButton"]);
 

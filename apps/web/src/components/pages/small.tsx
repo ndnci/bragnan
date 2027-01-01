@@ -39,6 +39,7 @@ import { useTimeZone, zonedParts } from "@/lib/zoned";
 import { ServiceMark } from "../BrandLogo";
 import { TileSkeleton } from "./Waiting";
 import { Failed } from "./parts";
+import { Symbolled } from "./Symbolled";
 
 const SKY_ICONS: Record<Sky, Icon> = {
   clear: IconSun,
@@ -164,14 +165,16 @@ export function LinksTile({ links }: { links: TileLink[] }) {
 }
 
 /** The days left until a day, or gone by since. */
-export function CountdownTile({ day }: { day: string }) {
+export function CountdownTile({ day, symbol }: { day: string; symbol?: string }) {
   const t = useTranslations("pages.countdown");
   const format = useFormatter();
   const tz = useTimeZone();
   const left = daysTo(day, zonedParts(useNow({ updateInterval: 60_000 }), tz).date);
   return (
     <div className="page-clock">
-      <time dateTime={day}>{left === 0 ? t("today") : format.number(Math.abs(left))}</time>
+      <Symbolled kind="countdown" symbol={symbol}>
+        <time dateTime={day}>{left === 0 ? t("today") : format.number(Math.abs(left))}</time>
+      </Symbolled>
       {left !== 0 && (
         <span className="text-[13px]">{t(left > 0 ? "left" : "gone", { days: Math.abs(left) })}</span>
       )}
@@ -207,7 +210,7 @@ function ring() {
 type Running = { ends?: number; left?: number };
 
 /** A timer: it goes on while the page is closed, and rings when it is open. */
-export function TimerTile({ id, minutes }: { id: string; minutes: number }) {
+export function TimerTile({ id, minutes, symbol }: { id: string; minutes: number; symbol?: string }) {
   const t = useTranslations("pages.timer");
   const whole = minutes * 60;
   const [state, setState] = useLocalStorage<Running>({ key: `bragnan.timer.${id}`, defaultValue: {} });
@@ -223,9 +226,11 @@ export function TimerTile({ id, minutes }: { id: string; minutes: number }) {
   const begun = runs || over || state.left !== undefined;
   return (
     <div className="page-clock gap-1">
-      <time role="timer" data-over={over || undefined}>
-        {clockOf(left)}
-      </time>
+      <Symbolled kind="timer" symbol={symbol}>
+        <time role="timer" data-over={over || undefined}>
+          {clockOf(left)}
+        </time>
+      </Symbolled>
       <span aria-live="polite" className="text-[13px] font-medium text-accent">
         {over && t("over")}
       </span>
