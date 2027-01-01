@@ -3,6 +3,7 @@ import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import {
   usePauseSpaceAutomation,
+  useSpaceAutomationInBrief,
   useSpaceAutomations,
   useTellOfAutomation,
   type Space,
@@ -53,6 +54,7 @@ function One({
   const failure = useFailure();
   const pause = usePauseSpaceAutomation(space.id);
   const tell = useTellOfAutomation(space.id);
+  const inBrief = useSpaceAutomationInBrief(space.id);
   const active = a.status === "active";
   const runs = space.role === "owner" || space.role === "admin";
   const { thread_id: thread } = a;
@@ -101,6 +103,22 @@ function One({
           }
         />
       </View>
+      {a.in_brief && (
+        <View style={styles.told}>
+          <View style={styles.words}>
+            <Text style={{ color: theme.text }}>{t("automations.inBrief")}</Text>
+            <Note>{a.in_brief === "after" ? t("automations.afterBrief") : t("briefInfo")}</Note>
+          </View>
+          <Toggle
+            label={t("automations.inBrief")}
+            value={a.in_brief === "told"}
+            disabled={inBrief.isPending || a.in_brief === "after"}
+            onChange={(told) =>
+              inBrief.mutate({ id: a.id, told }, { onError: (e: Error) => Alert.alert(failure(e)) })
+            }
+          />
+        </View>
+      )}
       <Actions>
         {runs && active && !a.mine && (
           <Button kind="neutral" label={t("automations.pause")} busy={pause.isPending} onPress={ask} />

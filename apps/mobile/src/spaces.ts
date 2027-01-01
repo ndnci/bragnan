@@ -102,3 +102,14 @@ export const useTellOfAutomation = (space: string) =>
       }),
     ),
   );
+
+/** Told in this person's morning brief, or alone (ADR-0274). */
+export const useSpaceAutomationInBrief = (space: string) =>
+  useChange((api, { id, told }: { id: string; told: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/workspaces/{id}/automations/{automation_id}/in-brief", {
+        params: { path: { id: space, automation_id: id } },
+        body: { in_brief: told },
+      }),
+    ),
+  );

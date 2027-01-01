@@ -2326,7 +2326,8 @@
       "value_computed": "Ceci est calculé : il ne peut pas être saisi.",
       "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule.",
       "not_in_space": "Ce fichier est dans votre espace personnel. Placez-le d’abord dans l’espace partagé : tout le monde pourra le lire.",
-      "in_a_space": "Cette conversation est lue par tout le monde dans un espace partagé. Poursuivez-la dans cet espace."
+      "in_a_space": "Cette conversation est lue par tout le monde dans un espace partagé. Poursuivez-la dans cet espace.",
+      "after_brief": "Elle répond après votre résumé matinal, qui ne peut donc pas la donner. Réglez d’abord le résumé à une heure plus tardive."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "le bac à sable n’a pas pu être joint",
         "script_invalid": "le bac à sable a refusé le programme",
         "forbidden": "non autorisé sur cette instance",
-        "waits_for_brief": "attend le résumé matinal, qui la donnera"
+        "waits_for_brief": "attend le résumé matinal, qui la donnera",
+        "waits_for_spaces": "attend les réponses en cours d’écriture dans vos espaces partagés"
       },
       "statusesInfo": {
         "queued": "Elle commence dès que son tour arrive.",
@@ -17434,6 +17436,27 @@
         "name": "À trois heures près",
         "about": "Jusqu’à trois heures avant ou après le résumé"
       }
+    },
+    "spaces": {
+      "label": "Vos espaces partagés",
+      "hint": "Leurs automatisations répondent à tout l’espace. Le résumé peut vous donner ce qu’elles ont dit avant lui, au lieu d’une notification chacune. Rien ne change pour les autres membres.",
+      "byHand": "Choisissez d’abord, dans la liste au-dessus, à quel point elles doivent en être proches. D’ici là, le résumé prend seulement celles que vous y mettez, avec le bouton dans leur espace.",
+      "all": {
+        "name": "Tous",
+        "about": "Ceux que vous rejoindrez plus tard aussi"
+      },
+      "only": {
+        "name": "Seulement certains",
+        "about": "Ceux que vous choisissez"
+      },
+      "none": {
+        "name": "Aucun",
+        "about": "Leurs réponses vous arrivent seules, dès qu’elles sont écrites"
+      },
+      "which": "Espaces",
+      "one": "{name} ({space})",
+      "now": "De vos espaces, dans le résumé en ce moment : {names}",
+      "after": "Après votre résumé, donc à part : {names}. Un résumé plus tardif vous donnerait leurs réponses."
     }
   },
   "lanes": {
@@ -17810,7 +17833,9 @@
       "pause": "Elle cesse de répondre ici. {name} en est informé et est la seule personne à pouvoir la réactiver.",
       "toldAutomatic": "Pour vous seul. Lorsque cette option est activée, vous recevez une notification chaque fois que cette automatisation a quelque chose à dire, selon vos réglages de notification. Désactivée, les autres sont toujours informés et vous pouvez lire ses réponses ici.",
       "makeAutomatic": "Vous choisissez quand elle démarre et ce qu’elle fait. Tout le monde dans cet espace lit ses réponses ; elle n’utilise que ce que l’espace partage.",
-      "answers": "Ouvre la conversation où cette automatisation écrit. Vous pouvez y poursuivre l’échange."
+      "answers": "Ouvre la conversation où cette automatisation écrit. Vous pouvez y poursuivre l’échange.",
+      "inBrief": "Pour vous seulement. Votre résumé matinal vous dit ce qu’elle répond, au lieu d’une notification à part. Si le résumé ne vient pas, la notification arrive. Désactivé, elle arrive seule.",
+      "notInBrief": "Pour vous seulement. Elle vous envoie sa propre notification. Activé, c’est votre résumé matinal qui vous dit ce qu’elle répond, même si vous aviez désactivé ses notifications."
     }
   },
   "asGoal": {
@@ -18953,7 +18978,10 @@
       "badge": "Réponse d’une automatisation",
       "by": "{automation}, créée par {name}",
       "told": "Me prévient",
-      "notTold": "Ne me prévient pas"
+      "notTold": "Ne me prévient pas",
+      "inBrief": "Dans mon résumé",
+      "notInBrief": "Pas dans mon résumé",
+      "afterBrief": "Elle répond après votre résumé matinal, donc elle arrive seule. Un résumé plus tardif la donnerait : changez son heure dans Mon Bragnan, Résumé matinal."
     },
     "settings": {
       "pages": "Pages de cet espace",

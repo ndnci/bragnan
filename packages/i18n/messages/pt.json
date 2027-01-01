@@ -2326,7 +2326,8 @@
       "value_computed": "Isto é calculado: não pode ser escrito.",
       "value_needed": "Outros dados são calculados a partir deste. Altere primeiro a fórmula deles.",
       "not_in_space": "Este ficheiro está no seu próprio espaço. Coloque-o primeiro no espaço partilhado: todos poderão lê-lo.",
-      "in_a_space": "Esta conversa é lida por todos num espaço partilhado. Continue-a lá."
+      "in_a_space": "Esta conversa é lida por todos num espaço partilhado. Continue-a lá.",
+      "after_brief": "Responde depois do seu resumo matinal, que por isso não a pode incluir. Ponha primeiro o resumo a uma hora mais tardia."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "o sandbox não pôde ser acedido",
         "script_invalid": "o sandbox recusou o programa",
         "forbidden": "não permitido nesta instância",
-        "waits_for_brief": "aguarda o resumo da manhã, que lhe diz"
+        "waits_for_brief": "aguarda o resumo matinal, que a inclui",
+        "waits_for_spaces": "aguarda as respostas que estão a ser escritas nos seus espaços partilhados"
       },
       "statusesInfo": {
         "queued": "Começa assim que chegar a sua vez.",
@@ -17434,6 +17436,27 @@
         "name": "Dentro de três horas",
         "about": "Até três horas antes ou depois do resumo"
       }
+    },
+    "spaces": {
+      "label": "Os seus espaços partilhados",
+      "hint": "As automatizações deles respondem a todo o espaço. O resumo pode dizer-lhe o que responderam antes dele, em vez de uma notificação por cada uma. Para os outros membros nada muda.",
+      "byHand": "Escolha primeiro, na lista acima, a que distância podem estar. Até lá, o resumo só inclui as que lá puser, com o botão no espaço delas.",
+      "all": {
+        "name": "Todos",
+        "about": "Também aqueles a que se juntar mais tarde"
+      },
+      "only": {
+        "name": "Só alguns",
+        "about": "Os que escolher"
+      },
+      "none": {
+        "name": "Nenhum",
+        "about": "As respostas chegam-lhe à parte, assim que são escritas"
+      },
+      "which": "Espaços",
+      "one": "{name} ({space})",
+      "now": "Dos seus espaços, no resumo agora: {names}",
+      "after": "Depois do seu resumo, por isso à parte: {names}. Um resumo mais tarde dir-lhe-ia as respostas."
     }
   },
   "lanes": {
@@ -17810,7 +17833,9 @@
       "pause": "Ele para de responder aqui. {name} é avisado e é o único que pode ativá-lo novamente.",
       "toldAutomatic": "Somente para você. Quando ativado, você recebe uma notificação cada vez que esta automação tem algo a dizer, conforme suas notificações estiverem configuradas. Desativado, os outros ainda são avisados, e você pode ler as respostas aqui.",
       "makeAutomatic": "Você escolhe quando ela começa e o que faz. Todos neste espaço leem suas respostas; ela usa apenas o que o espaço compartilha.",
-      "answers": "Abre a conversa onde esta automação escreve. Podes continuar lá."
+      "answers": "Abre a conversa onde esta automação escreve. Podes continuar lá.",
+      "inBrief": "Só para si. O seu resumo matinal diz-lhe o que ela responde, em vez de uma notificação à parte. Se o resumo não vier, vem a notificação. Desligado, chega à parte.",
+      "notInBrief": "Só para si. Envia-lhe uma notificação própria. Ligado, é o seu resumo matinal que lhe diz o que ela responde, mesmo que tivesse desligado os avisos dela."
     }
   },
   "asGoal": {
@@ -18953,7 +18978,10 @@
       "badge": "Respondida por uma automação",
       "by": "{automation}, feita por {name}",
       "told": "Avisa-me",
-      "notTold": "Não me avisa"
+      "notTold": "Não me avisa",
+      "inBrief": "No meu resumo",
+      "notInBrief": "Fora do meu resumo",
+      "afterBrief": "Responde depois do seu resumo matinal, por isso chega à parte. Um resumo mais tarde incluí-la-ia: mude a hora em O meu Bragnan, Resumo matinal."
     },
     "settings": {
       "pages": "Páginas deste espaço",

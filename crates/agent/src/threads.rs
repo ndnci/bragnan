@@ -4,6 +4,7 @@
 //! database gives the members of the space who asked, what, and what was answered (`app_thread_said`). As in a group tied to a
 //! space (ADR-0221), such a request is private and blank: Bragnan works with what the space shares and with nothing of who asks.
 
+use bragnan_automations::of_spaces::{self, FromSpace};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
@@ -487,20 +488,20 @@ pub(crate) async fn tell(db: &Db, run: Uuid) {
                 }
                 None => fill(words.space_answered, &[("name", &l.who), ("asked", &l.asked)]),
             };
-            bragnan_notify::notify_system(
-                db.system(),
-                New {
-                    user_id: l.user_id,
-                    kind: "space.answered",
-                    title: l.title,
-                    body: Some(body),
-                    subject: json!({ "kind": "thread", "id": l.thread_id }),
-                    priority: Priority::Normal,
-                    group_key: Some(format!("space.answered:{}", l.thread_id)),
-                    dedup_key: Some(format!("space.answered:{run}")),
-                },
-            )
-            .await?;
+            let notice = New {
+                user_id: l.user_id,
+                kind: "space.answered",
+                title: l.title,
+                body: Some(body),
+                subject: json!({ "kind": "thread", "id": l.thread_id }),
+                priority: Priority::Normal,
+                group_key: Some(format!("space.answered:{}", l.thread_id)),
+                dedup_key: Some(format!("space.answered:{run}")),
+            };
+            // Their morning brief tells it, when it comes soon after (ADR-0274).
+            if !of_spaces::hold(db.system(), run, &notice, OffsetDateTime::now_utc()).await? {
+                bragnan_notify::notify_system(db.system(), notice).await?;
+            }
         }
         Ok::<_, Error>(())
     };
@@ -535,14 +536,28 @@ pub struct SpaceAutomation {
     pub thread_id: Option<Uuid>,
     /// The person is told of what it answers, unless they said no; it changes nothing for the others.
     pub told: bool,
+    /// How it stands with the person's morning brief (ADR-0274). Nothing without a brief that is on, or when none can tell it: it
+    /// follows no schedule, comes several times a day, or never on a day of the brief.
+    #[sqlx(skip)]
+    pub in_brief: Option<FromSpace>,
 }
 
 pub async fn automations(tx: &mut Tx, space: Uuid) -> Result<Vec<SpaceAutomation>, Error> {
-    sqlx::query_as("SELECT * FROM app_space_automations($1)")
+    let mut found: Vec<SpaceAutomation> = sqlx::query_as("SELECT * FROM app_space_automations($1)")
         .bind(space)
         .fetch_all(&mut **tx)
         .await
-        .map_err(db_err)
+        .map_err(db_err)?;
+    if !found.is_empty() {
+        let standing = of_spaces::standing(tx, OffsetDateTime::now_utc()).await?;
+        for a in &mut found {
+            a.in_brief = standing
+                .iter()
+                .find(|s| s.automation_id == a.id)
+                .map(|s| s.stands);
+        }
+    }
+    Ok(found)
 }
 
 async fn choose(tx: &mut Tx, scope: Scope, automation: Uuid, told: bool) -> Result<(), Error> {

@@ -490,6 +490,7 @@ use crate::{error, routes};
         routes::threads::automations,
         routes::threads::pause_automation,
         routes::threads::tell_of_automation,
+        routes::threads::set_in_brief,
         routes::guidance::get_topic,
         routes::guidance::set_topic,
         routes::guidance::get_space,

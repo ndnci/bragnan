@@ -19,6 +19,7 @@ pub mod care;
 pub mod engine;
 pub mod gather;
 pub mod later;
+pub mod of_spaces;
 pub mod reminders;
 pub mod schedule;
 pub mod script;

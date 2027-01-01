@@ -3668,7 +3668,10 @@
         "badge": "Answered by an automation",
         "by": "{automation}, made by {name}",
         "told": "Tells me",
-        "notTold": "Does not tell me"
+        "notTold": "Does not tell me",
+        "inBrief": "In my brief",
+        "notInBrief": "Not in my brief",
+        "afterBrief": "It answers after your morning brief, so it comes alone. A later brief would tell it: change its time in My Bragnan, Morning brief."
       },
       "views": {
         "conversations": "Conversations",
@@ -3688,6 +3691,7 @@
         "do": "Pause"
       },
       "toldInfo": "For you alone. When it is on, you get a notification each time this automation has something to say, as your notifications are set. Turned off, the others are still told, and you can read its answers here.",
+      "briefInfo": "For you alone. Your morning brief tells you what it answers, instead of a notification of its own. If the brief does not come, the notification does. Turned off, it comes alone.",
       "save": "Save",
       "cancel": "Cancel"
     },
@@ -7567,7 +7571,10 @@
         "badge": "Réponse d’une automatisation",
         "by": "{automation}, créée par {name}",
         "told": "Me prévient",
-        "notTold": "Ne me prévient pas"
+        "notTold": "Ne me prévient pas",
+        "inBrief": "Dans mon résumé",
+        "notInBrief": "Pas dans mon résumé",
+        "afterBrief": "Elle répond après votre résumé matinal, donc elle arrive seule. Un résumé plus tardif la donnerait : changez son heure dans Mon Bragnan, Résumé matinal."
       },
       "views": {
         "conversations": "Conversations",
@@ -7587,6 +7594,7 @@
         "do": "Mettre en pause"
       },
       "toldInfo": "Pour vous seul. Lorsque cette option est activée, vous recevez une notification chaque fois que cette automatisation a quelque chose à dire, selon vos réglages de notification. Désactivée, les autres sont toujours informés et vous pouvez lire ses réponses ici.",
+      "briefInfo": "Pour vous seulement. Votre résumé matinal vous dit ce qu’elle répond, au lieu d’une notification à part. Si le résumé ne vient pas, la notification arrive. Désactivé, elle arrive seule.",
       "save": "Enregistrer",
       "cancel": "Annuler"
     },
@@ -11466,7 +11474,10 @@
         "badge": "Respondida por una automatización",
         "by": "{automation}, hecha por {name}",
         "told": "Me avisa",
-        "notTold": "No me avisa"
+        "notTold": "No me avisa",
+        "inBrief": "En mi resumen",
+        "notInBrief": "Fuera de mi resumen",
+        "afterBrief": "Responde después de tu resumen matutino, así que llega aparte. Un resumen más tardío la incluiría: cambia su hora en Mi Bragnan, Resumen matutino."
       },
       "views": {
         "conversations": "Conversaciones",
@@ -11486,6 +11497,7 @@
         "do": "Pausar"
       },
       "toldInfo": "Solo para ti. Cuando está activada, recibes una notificación cada vez que esta automatización tiene algo que decir, según tengas configuradas tus notificaciones. Desactivada, a los demás se les sigue avisando y puedes leer sus respuestas aquí.",
+      "briefInfo": "Solo para ti. Tu resumen matutino te cuenta lo que responde, en lugar de una notificación aparte. Si el resumen no llega, llega la notificación. Desactivado, llega aparte.",
       "save": "Guardar",
       "cancel": "Cancelar"
     },
@@ -15365,7 +15377,10 @@
         "badge": "Risposta da un'automazione",
         "by": "{automation}, creata da {name}",
         "told": "Mi avvisa",
-        "notTold": "Non mi avvisa"
+        "notTold": "Non mi avvisa",
+        "inBrief": "Nel mio riepilogo",
+        "notInBrief": "Non nel mio riepilogo",
+        "afterBrief": "Risponde dopo il tuo riepilogo mattutino, quindi arriva da sola. Un riepilogo più tardi la includerebbe: cambia l’orario in Il mio Bragnan, Riepilogo mattutino."
       },
       "views": {
         "conversations": "Conversazioni",
@@ -15385,6 +15400,7 @@
         "do": "Metti in pausa"
       },
       "toldInfo": "Solo per te. Quando è attivo, ricevi una notifica ogni volta che questa automazione ha qualcosa da dire, in base alle tue impostazioni di notifica. Se disattivato, gli altri vengono comunque avvisati e puoi leggere le sue risposte qui.",
+      "briefInfo": "Solo per te. Il tuo riepilogo mattutino ti dice che cosa risponde, invece di una notifica a parte. Se il riepilogo non arriva, arriva la notifica. Se disattivi, arriva da sola.",
       "save": "Salva",
       "cancel": "Annulla"
     },
@@ -19264,7 +19280,10 @@
         "badge": "Von einer Automatisierung beantwortet",
         "by": "{automation}, erstellt von {name}",
         "told": "Benachrichtigt mich",
-        "notTold": "Benachrichtigt mich nicht"
+        "notTold": "Benachrichtigt mich nicht",
+        "inBrief": "In meinem Briefing",
+        "notInBrief": "Nicht in meinem Briefing",
+        "afterBrief": "Sie antwortet nach deinem Morgenbriefing und kommt deshalb einzeln. Ein späteres Briefing würde sie enthalten: Ändere die Uhrzeit unter Mein Bragnan, Morgenbriefing."
       },
       "views": {
         "conversations": "Unterhaltungen",
@@ -19284,6 +19303,7 @@
         "do": "Pausieren"
       },
       "toldInfo": "Nur für dich. Wenn eingeschaltet, erhältst du jedes Mal eine Benachrichtigung, wenn diese Automatisierung etwas zu sagen hat, wie deine Benachrichtigungen eingestellt sind. Ausgeschaltet werden die anderen weiterhin benachrichtigt, und du kannst ihre Antworten hier lesen.",
+      "briefInfo": "Nur für dich. Dein Morgenbriefing sagt dir, was sie antwortet, statt einer eigenen Benachrichtigung. Kommt das Briefing nicht, kommt die Benachrichtigung. Ausgeschaltet kommt sie einzeln.",
       "save": "Speichern",
       "cancel": "Abbrechen"
     },
@@ -23163,7 +23183,10 @@
         "badge": "Beantwoord door een automatisering",
         "by": "{automation}, gemaakt door {name}",
         "told": "Brengt me op de hoogte",
-        "notTold": "Brengt me niet op de hoogte"
+        "notTold": "Brengt me niet op de hoogte",
+        "inBrief": "In mijn briefing",
+        "notInBrief": "Niet in mijn briefing",
+        "afterBrief": "Ze antwoordt na je ochtendbriefing en komt dus apart. In een latere briefing zou ze wel staan: verander de tijd in Mijn Bragnan, Ochtendbriefing."
       },
       "views": {
         "conversations": "Gesprekken",
@@ -23183,6 +23206,7 @@
         "do": "Pauzeren"
       },
       "toldInfo": "Alleen voor jou. Wanneer het aan staat, krijg je een melding telkens wanneer deze automatisering iets te zeggen heeft, zoals je meldingen zijn ingesteld. Uitgeschakeld worden de anderen nog steeds op de hoogte gesteld, en kun je de antwoorden hier lezen.",
+      "briefInfo": "Alleen voor jou. Je ochtendbriefing vertelt wat ze antwoordt, in plaats van een eigen melding. Komt de briefing niet, dan komt de melding. Uitgezet komt ze apart.",
       "save": "Opslaan",
       "cancel": "Annuleren"
     },
@@ -27062,7 +27086,10 @@
         "badge": "Respondida por uma automação",
         "by": "{automation}, feita por {name}",
         "told": "Avisa-me",
-        "notTold": "Não me avisa"
+        "notTold": "Não me avisa",
+        "inBrief": "No meu resumo",
+        "notInBrief": "Fora do meu resumo",
+        "afterBrief": "Responde depois do seu resumo matinal, por isso chega à parte. Um resumo mais tarde incluí-la-ia: mude a hora em O meu Bragnan, Resumo matinal."
       },
       "views": {
         "conversations": "Conversas",
@@ -27082,6 +27109,7 @@
         "do": "Pausar"
       },
       "toldInfo": "Somente para você. Quando ativado, você recebe uma notificação cada vez que esta automação tem algo a dizer, conforme suas notificações estiverem configuradas. Desativado, os outros ainda são avisados, e você pode ler as respostas aqui.",
+      "briefInfo": "Só para si. O seu resumo matinal diz-lhe o que ela responde, em vez de uma notificação à parte. Se o resumo não vier, vem a notificação. Desligado, chega à parte.",
       "save": "Guardar",
       "cancel": "Cancelar"
     },
@@ -30961,7 +30989,10 @@
         "badge": "Besvarad av en automatisering",
         "by": "{automation}, skapad av {name}",
         "told": "Meddelar mig",
-        "notTold": "Meddelar mig inte"
+        "notTold": "Meddelar mig inte",
+        "inBrief": "I min briefing",
+        "notInBrief": "Inte i min briefing",
+        "afterBrief": "Den svarar efter din morgonbriefing och kommer därför för sig. En senare briefing skulle ha den med: ändra tiden under Min Bragnan, Morgonbriefing."
       },
       "views": {
         "conversations": "Konversationer",
@@ -30981,6 +31012,7 @@
         "do": "Pausa"
       },
       "toldInfo": "Bara för dig. När den är på får du en avisering varje gång den här automatiseringen har något att säga, enligt dina aviseringsinställningar. När den är avstängd får de andra fortfarande veta, och du kan läsa dess svar här.",
+      "briefInfo": "Bara för dig. Din morgonbriefing berättar vad den svarar, i stället för en egen avisering. Kommer inte briefingen så kommer aviseringen. Avstängt kommer den för sig.",
       "save": "Spara",
       "cancel": "Avbryt"
     },
@@ -34860,7 +34892,10 @@
         "badge": "Besvaret af en automatisering",
         "by": "{automation}, lavet af {name}",
         "told": "Underretter mig",
-        "notTold": "Underretter mig ikke"
+        "notTold": "Underretter mig ikke",
+        "inBrief": "I min briefing",
+        "notInBrief": "Ikke i min briefing",
+        "afterBrief": "Den svarer efter din morgenbriefing og kommer derfor for sig selv. En senere briefing ville have den med: Skift tidspunktet under Min Bragnan, Morgenbriefing."
       },
       "views": {
         "conversations": "Samtaler",
@@ -34880,6 +34915,7 @@
         "do": "Sæt på pause"
       },
       "toldInfo": "Kun for dig. Når den er til, får du en notifikation, hver gang denne automatisering har noget at sige, efter dine notifikationsindstillinger. Når den er fra, får de andre stadig besked, og du kan læse dens svar her.",
+      "briefInfo": "Kun for dig. Din morgenbriefing fortæller, hvad den svarer, i stedet for en notifikation for sig. Kommer briefingen ikke, kommer notifikationen. Slået fra kommer den for sig selv.",
       "save": "Gem",
       "cancel": "Annuller"
     },
@@ -38759,7 +38795,10 @@
         "badge": "Besvart av en automatisering",
         "by": "{automation}, laget av {name}",
         "told": "Varsler meg",
-        "notTold": "Varsler meg ikke"
+        "notTold": "Varsler meg ikke",
+        "inBrief": "I min briefing",
+        "notInBrief": "Ikke i min briefing",
+        "afterBrief": "Den svarer etter morgenbriefingen din og kommer derfor for seg selv. En senere briefing ville hatt den med: Endre tidspunktet under Min Bragnan, Morgenbriefing."
       },
       "views": {
         "conversations": "Samtaler",
@@ -38779,6 +38818,7 @@
         "do": "Pause"
       },
       "toldInfo": "Bare for deg. Når den er på, får du et varsel hver gang denne automatiseringen har noe å si, etter innstillingene for varsler. Når den er av, får de andre fortsatt beskjed, og du kan lese svarene her.",
+      "briefInfo": "Bare for deg. Morgenbriefingen din forteller hva den svarer, i stedet for et eget varsel. Kommer ikke briefingen, kommer varselet. Slått av kommer den for seg selv.",
       "save": "Lagre",
       "cancel": "Avbryt"
     },
@@ -42658,7 +42698,10 @@
         "badge": "Automaation vastaama",
         "by": "{automation}, tekijä: {name}",
         "told": "Kertoo minulle",
-        "notTold": "Ei kerro minulle"
+        "notTold": "Ei kerro minulle",
+        "inBrief": "Katsauksessani",
+        "notInBrief": "Ei katsauksessani",
+        "afterBrief": "Se vastaa aamukatsauksesi jälkeen, joten se tulee erikseen. Myöhäisempi katsaus kertoisi sen: muuta aikaa kohdassa Oma Bragnan, Aamukatsaus."
       },
       "views": {
         "conversations": "Keskustelut",
@@ -42678,6 +42721,7 @@
         "do": "Keskeytä"
       },
       "toldInfo": "Vain sinulle. Kun se on päällä, saat ilmoituksen aina, kun tällä automaatiolla on jotain sanottavaa, ilmoitusasetustesi mukaisesti. Kun se on poistettu käytöstä, muille ilmoitetaan edelleen, ja voit lukea sen vastaukset täällä.",
+      "briefInfo": "Vain sinulle. Aamukatsauksesi kertoo, mitä se vastaa, erillisen ilmoituksen sijaan. Jos katsaus ei tule, ilmoitus tulee. Pois päältä se tulee erikseen.",
       "save": "Tallenna",
       "cancel": "Peruuta"
     },
@@ -46557,7 +46601,10 @@
         "badge": "由自动化回答",
         "by": "{automation}，由 {name} 创建",
         "told": "通知我",
-        "notTold": "不通知我"
+        "notTold": "不通知我",
+        "inBrief": "在我的简报中",
+        "notInBrief": "不在我的简报中",
+        "afterBrief": "它在您的晨间简报之后才回复，因此单独发送。把简报时间调晚就能包含它：请在“我的 Bragnan”的“晨间简报”中更改时间。"
       },
       "views": {
         "conversations": "对话",
@@ -46577,6 +46624,7 @@
         "do": "暂停"
       },
       "toldInfo": "仅限您本人。开启后，每当此自动化有内容要说时，您都会根据您的通知设置收到通知。关闭后，其他人仍会收到通知，您可以在此处阅读其回答。",
+      "briefInfo": "仅对您生效。您的晨间简报会告诉您它的回复，而不再单独通知。如果简报没有发出，则会收到通知。关闭后，它会单独发送。",
       "save": "保存",
       "cancel": "取消"
     },
@@ -50456,7 +50504,10 @@
         "badge": "自動化による回答",
         "by": "{automation}、{name}が作成",
         "told": "通知する",
-        "notTold": "通知しない"
+        "notTold": "通知しない",
+        "inBrief": "自分のブリーフに含む",
+        "notInBrief": "自分のブリーフに含まない",
+        "afterBrief": "朝のブリーフより後に回答するため、個別に届きます。ブリーフの時刻を遅くすると含められます。時刻は「マイBragnan」の「朝のブリーフ」で変更できます。"
       },
       "views": {
         "conversations": "会話",
@@ -50476,6 +50527,7 @@
         "do": "一時停止"
       },
       "toldInfo": "あなただけに適用されます。オンにすると、この自動化が何か伝えるたびに、通知設定に従って通知が届きます。オフにしても他の人には引き続き通知され、あなたはここでその回答を読めます。",
+      "briefInfo": "自分だけの設定です。個別の通知の代わりに、朝のブリーフが回答の内容を伝えます。ブリーフが届かないときは通知が届きます。オフにすると個別に届きます。",
       "save": "保存",
       "cancel": "キャンセル"
     },
@@ -54355,7 +54407,10 @@
         "badge": "자동화가 답변함",
         "by": "{automation}, {name}이(가) 만듦",
         "told": "나에게 알림",
-        "notTold": "나에게 알리지 않음"
+        "notTold": "나에게 알리지 않음",
+        "inBrief": "내 브리핑에 포함",
+        "notInBrief": "내 브리핑에 없음",
+        "afterBrief": "아침 브리핑 이후에 답하므로 따로 도착합니다. 브리핑을 늦추면 포함됩니다. 내 Bragnan, 아침 브리핑에서 시간을 바꾸세요."
       },
       "views": {
         "conversations": "대화",
@@ -54375,6 +54430,7 @@
         "do": "일시 중지"
       },
       "toldInfo": "나만을 위한 설정입니다. 켜져 있으면 이 자동화가 알릴 내용이 있을 때마다 알림 설정에 따라 알림을 받습니다. 꺼져 있어도 다른 사람들은 계속 알림을 받으며, 나는 여기서 답변을 읽을 수 있습니다.",
+      "briefInfo": "나에게만 적용됩니다. 별도 알림 대신 아침 브리핑이 답의 내용을 알려 줍니다. 브리핑이 오지 않으면 알림이 옵니다. 끄면 따로 도착합니다.",
       "save": "저장",
       "cancel": "취소"
     },
@@ -58254,7 +58310,10 @@
         "badge": "ردت عليها أتمتة",
         "by": "{automation}، أنشأها {name}",
         "told": "يخبرني",
-        "notTold": "لا يخبرني"
+        "notTold": "لا يخبرني",
+        "inBrief": "في موجزي",
+        "notInBrief": "ليست في موجزي",
+        "afterBrief": "تجيب بعد موجزك الصباحي، لذلك تصل منفردة. موجز في وقت لاحق كان سيذكرها: غيّر وقته في Bragnan الخاص بي، موجز الصباح."
       },
       "views": {
         "conversations": "المحادثات",
@@ -58274,6 +58333,7 @@
         "do": "إيقاف مؤقت"
       },
       "toldInfo": "لك وحدك. عندما تكون مفعّلة، تتلقى إشعاراً في كل مرة يكون لهذه الأتمتة شيء تقوله، حسب إعدادات إشعاراتك. عند إيقافها، يظل الآخرون يُبلَّغون، ويمكنك قراءة ردودها هنا.",
+      "briefInfo": "لك وحدك. يخبرك موجزك الصباحي بما تجيب به، بدلًا من إشعار خاص بها. إذا لم يأتِ الموجز، يصل الإشعار. عند الإيقاف، تصل منفردة.",
       "save": "حفظ",
       "cancel": "إلغاء"
     },
@@ -62153,7 +62213,10 @@
         "badge": "एक ऑटोमेशन द्वारा उत्तर दिया गया",
         "by": "{automation}, {name} द्वारा बनाया गया",
         "told": "मुझे बताता है",
-        "notTold": "मुझे नहीं बताता"
+        "notTold": "मुझे नहीं बताता",
+        "inBrief": "मेरे सारांश में",
+        "notInBrief": "मेरे सारांश में नहीं",
+        "afterBrief": "यह आपके सुबह के सारांश के बाद जवाब देता है, इसलिए अलग से आता है। देर का सारांश इसे बता देता: मेरा Bragnan, सुबह का सारांश में उसका समय बदलें।"
       },
       "views": {
         "conversations": "बातचीतें",
@@ -62173,6 +62236,7 @@
         "do": "रोकें"
       },
       "toldInfo": "केवल आपके लिए। जब यह चालू होता है, तो जब भी इस ऑटोमेशन को कुछ कहना होता है, आपको हर बार सूचना मिलती है, जैसा आपकी सूचनाएँ सेट हैं। बंद होने पर, दूसरों को फिर भी सूचित किया जाता है, और आप इसके उत्तर यहाँ पढ़ सकते हैं।",
+      "briefInfo": "केवल आपके लिए। अलग सूचना की जगह, आपका सुबह का सारांश बताता है कि इसने क्या जवाब दिया। सारांश न आए, तो सूचना आती है। बंद करने पर यह अलग से आता है।",
       "save": "सहेजें",
       "cancel": "रद्द करें"
     },
@@ -66052,7 +66116,10 @@
         "badge": "Avtomatlaşdırma tərəfindən cavablandırılıb",
         "by": "{automation}, {name} tərəfindən yaradılıb",
         "told": "Mənə bildirir",
-        "notTold": "Mənə bildirmir"
+        "notTold": "Mənə bildirmir",
+        "inBrief": "Brifinqimdə",
+        "notInBrief": "Brifinqimdə deyil",
+        "afterBrief": "Səhər brifinqinizdən sonra cavab verir, ona görə ayrıca gəlir. Daha gec brifinq onu da deyərdi: vaxtını Mənim Bragnan, Səhər brifinqi bölməsində dəyişin."
       },
       "views": {
         "conversations": "Söhbətlər",
@@ -66072,6 +66139,7 @@
         "do": "Fasilə ver"
       },
       "toldInfo": "Yalnız sizin üçün. Aktiv olduqda, bildiriş ayarlarınıza uyğun olaraq bu avtomatlaşdırmanın deyəcəyi bir şey olduqda hər dəfə bildiriş alırsınız. Deaktiv olduqda digərləri yenə xəbərdar edilir və siz onun cavablarını burada oxuya bilərsiniz.",
+      "briefInfo": "Yalnız sizin üçün. Ayrıca bildiriş əvəzinə nə cavab verdiyini səhər brifinqiniz deyir. Brifinq gəlməsə, bildiriş gəlir. Söndürüləndə ayrıca gəlir.",
       "save": "Saxla",
       "cancel": "Ləğv et"
     },
@@ -69951,7 +70019,10 @@
         "badge": "Պատասխանել է ավտոմատացումը",
         "by": "{automation}, ստեղծել է {name}-ը",
         "told": "Տեղյակ է պահում ինձ",
-        "notTold": "Չի տեղյակ պահում ինձ"
+        "notTold": "Չի տեղյակ պահում ինձ",
+        "inBrief": "Իմ ամփոփման մեջ",
+        "notInBrief": "Իմ ամփոփման մեջ չէ",
+        "afterBrief": "Այն պատասխանում է ձեր առավոտյան ամփոփումից հետո, ուստի գալիս է առանձին։ Ավելի ուշ ամփոփումը կներառեր այն. փոխեք ժամը «Իմ Bragnan», «Առավոտյան ամփոփում» բաժնում։"
       },
       "views": {
         "conversations": "Զրույցներ",
@@ -69971,6 +70042,7 @@
         "do": "Դադարեցնել"
       },
       "toldInfo": "Միայն ձեզ համար։ Երբ միացված է, դուք ծանուցում եք ստանում ամեն անգամ, երբ այս ավտոմատացումը ինչ-որ բան ունի ասելու, ըստ ձեր ծանուցումների կարգավորումների։ Անջատված վիճակում մյուսներին դեռ տեղեկացվում է, և դուք կարող եք կարդալ դրա պատասխանները այստեղ։",
+      "briefInfo": "Միայն ձեզ համար։ Ձեր առավոտյան ամփոփումն է ասում, թե ինչ է այն պատասխանել՝ առանձին ծանուցման փոխարեն։ Եթե ամփոփումը չգա, կգա ծանուցումը։ Անջատելիս այն գալիս է առանձին։",
       "save": "Պահպանել",
       "cancel": "Չեղարկել"
     },
@@ -73850,7 +73922,10 @@
         "badge": "პასუხი ავტომატიზაციისგან",
         "by": "{automation}, შექმნილია {name}-ის მიერ",
         "told": "მაცნობს",
-        "notTold": "არ მაცნობს"
+        "notTold": "არ მაცნობს",
+        "inBrief": "ჩემს მიმოხილვაში",
+        "notInBrief": "არ არის ჩემს მიმოხილვაში",
+        "afterBrief": "ის თქვენი დილის მიმოხილვის შემდეგ პასუხობს, ამიტომ ცალკე მოდის. უფრო გვიანი მიმოხილვა მასაც გეტყოდათ: შეცვალეთ დრო განყოფილებაში „ჩემი Bragnan“, „დილის მოკლე ინფორმაცია“."
       },
       "views": {
         "conversations": "საუბრები",
@@ -73870,6 +73945,7 @@
         "do": "შეჩერება"
       },
       "toldInfo": "მხოლოდ თქვენთვის. როცა ჩართულია, ყოველ ჯერზე იღებთ შეტყობინებას, როცა ამ ავტომატიზაციას სათქმელი აქვს, როგორც თქვენი შეტყობინებებია დაყენებული. გამორთულზე სხვებს მაინც ეცნობებათ, და შეგიძლიათ მისი პასუხები აქ წაიკითხოთ.",
+      "briefInfo": "მხოლოდ თქვენთვის. ცალკე შეტყობინების ნაცვლად, რა უპასუხა, ამას დილის მიმოხილვა გეუბნებათ. თუ მიმოხილვა არ მოვა, მოვა შეტყობინება. გამორთვისას ის ცალკე მოდის.",
       "save": "შენახვა",
       "cancel": "გაუქმება"
     },
@@ -77749,7 +77825,10 @@
         "badge": "Bir otomasyon tarafından yanıtlandı",
         "by": "{automation}, {name} tarafından oluşturuldu",
         "told": "Bana bildirir",
-        "notTold": "Bana bildirmez"
+        "notTold": "Bana bildirmez",
+        "inBrief": "Özetimde",
+        "notInBrief": "Özetimde değil",
+        "afterBrief": "Sabah özetinizden sonra yanıt verir, bu yüzden ayrı gelir. Daha geç bir özet onu içerirdi: saatini Bragnan'ım, Sabah özeti bölümünden değiştirin."
       },
       "views": {
         "conversations": "Konuşmalar",
@@ -77769,6 +77848,7 @@
         "do": "Duraklat"
       },
       "toldInfo": "Yalnızca sizin için. Açıkken, bu otomasyonun söyleyecek bir şeyi olduğunda bildirim ayarlarınıza göre bir bildirim alırsınız. Kapalıyken diğerleri yine haberdar edilir ve yanıtlarını burada okuyabilirsiniz.",
+      "briefInfo": "Yalnızca sizin için. Ayrı bir bildirim yerine, ne yanıtladığını sabah özetiniz söyler. Özet gelmezse bildirim gelir. Kapalıyken ayrı gelir.",
       "save": "Kaydet",
       "cancel": "İptal"
     },
@@ -81648,7 +81728,10 @@
         "badge": "Ответ от автоматизации",
         "by": "{automation}, создана {name}",
         "told": "Сообщает мне",
-        "notTold": "Не сообщает мне"
+        "notTold": "Не сообщает мне",
+        "inBrief": "В моей сводке",
+        "notInBrief": "Не в моей сводке",
+        "afterBrief": "Она отвечает после вашей утренней сводки, поэтому приходит отдельно. Более поздняя сводка включила бы её: измените время в разделе «Мой Bragnan», «Утренняя сводка»."
       },
       "views": {
         "conversations": "Разговоры",
@@ -81668,6 +81751,7 @@
         "do": "Приостановить"
       },
       "toldInfo": "Только для вас. Когда это включено, вы получаете уведомление каждый раз, когда этой автоматизации есть что сказать, согласно вашим настройкам уведомлений. Если выключено, остальные всё равно получают уведомления, а вы можете читать её ответы здесь.",
+      "briefInfo": "Только для вас. Утренняя сводка рассказывает, что она ответила, вместо отдельного уведомления. Если сводка не придёт, придёт уведомление. Если выключить, она приходит отдельно.",
       "save": "Сохранить",
       "cancel": "Отмена"
     },
@@ -85547,7 +85631,10 @@
         "badge": "Відповідь від автоматизації",
         "by": "{automation}, створено {name}",
         "told": "Повідомляє мені",
-        "notTold": "Не повідомляє мені"
+        "notTold": "Не повідомляє мені",
+        "inBrief": "У моєму зведенні",
+        "notInBrief": "Не в моєму зведенні",
+        "afterBrief": "Вона відповідає після вашого ранкового зведення, тому надходить окремо. Пізніше зведення включило б її: змініть час у розділі «Мій Bragnan», «Ранкове зведення»."
       },
       "views": {
         "conversations": "Розмови",
@@ -85567,6 +85654,7 @@
         "do": "Призупинити"
       },
       "toldInfo": "Лише для вас. Коли це ввімкнено, ви отримуєте сповіщення щоразу, коли ця автоматизація має щось сказати, згідно з вашими налаштуваннями сповіщень. Коли вимкнено, інші все одно отримують сповіщення, а ви можете читати її відповіді тут.",
+      "briefInfo": "Лише для вас. Ранкове зведення розповідає, що вона відповіла, замість окремого сповіщення. Якщо зведення не надійде, надійде сповіщення. Якщо вимкнути, вона надходить окремо.",
       "save": "Зберегти",
       "cancel": "Скасувати"
     },

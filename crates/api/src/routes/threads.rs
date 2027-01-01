@@ -7,6 +7,7 @@ use axum::{
     http::StatusCode,
 };
 use bragnan_agent::threads::{self, FEATURE, Said, SpaceAutomation, Thread};
+use bragnan_automations::of_spaces;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_identity::session::AuthContext;
@@ -19,7 +20,7 @@ use uuid::Uuid;
 use crate::{
     auth::Authed,
     error::{ApiResult, Problem},
-    routes::runs::rfc3339,
+    routes::{automations::SetInBrief, runs::rfc3339},
     state::AppState,
 };
 
@@ -290,6 +291,23 @@ pub async fn tell_of_automation(
 ) -> ApiResult<StatusCode> {
     let mut tx = open(&state, &ctx).await?;
     threads::tell_of_automation(&mut tx, ctx.scope(), space, id, req.told).await?;
+    commit(tx).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Whether the person's morning brief tells what an automation of the space answers (ADR-0274). It changes nothing for the other members.
+/// Refused (field `in_brief`) with `after_brief` when it comes after the brief, `not_for_brief` when none can tell it.
+#[utoipa::path(put, operation_id = "setSpaceAutomationInBrief", path = "/api/v1/workspaces/{id}/automations/{automation_id}/in-brief",
+    tag = "workspaces", params(("id" = Uuid, Path), ("automation_id" = Uuid, Path)), request_body = SetInBrief,
+    responses((status = 204), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_in_brief(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((space, id)): Path<(Uuid, Uuid)>,
+    Json(req): Json<SetInBrief>,
+) -> ApiResult<StatusCode> {
+    let mut tx = open(&state, &ctx).await?;
+    of_spaces::choose(&mut tx, space, id, req.in_brief, OffsetDateTime::now_utc()).await?;
     commit(tx).await?;
     Ok(StatusCode::NO_CONTENT)
 }

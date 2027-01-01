@@ -268,6 +268,8 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("space_threads", RIGHT),
     ("space_thread_marks", RIGHT),
     ("space_automation_told", RIGHT),
+    // Kept from a person until their next brief, a few hours at most.
+    ("brief_answers", ACCOUNT),
     ("drive_shares", RIGHT),
     ("oauth_connections", LIVE),
     ("oauth_attempts", LIVE),

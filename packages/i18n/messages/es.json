@@ -2326,7 +2326,8 @@
       "value_computed": "Esto se calcula: no se puede escribir.",
       "value_needed": "Otros datos se calculan a partir de este. Cambia primero su fórmula.",
       "not_in_space": "Este archivo está en tu propio espacio. Ponlo primero en el espacio compartido: todos lo leerán.",
-      "in_a_space": "Esta conversación la lee todo el mundo en un espacio compartido. Continúala allí."
+      "in_a_space": "Esta conversación la lee todo el mundo en un espacio compartido. Continúala allí.",
+      "after_brief": "Responde después de tu resumen matutino, que por eso no puede incluirla. Pon antes el resumen a una hora más tardía."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "no se pudo acceder al entorno aislado",
         "script_invalid": "el entorno aislado rechazó el programa",
         "forbidden": "no permitido en esta instancia",
-        "waits_for_brief": "espera al resumen de la mañana, que le indica"
+        "waits_for_brief": "espera al resumen matutino, que la incluye",
+        "waits_for_spaces": "espera las respuestas que se están escribiendo en tus espacios compartidos"
       },
       "statusesInfo": {
         "queued": "Empieza en cuanto le llega el turno.",
@@ -17434,6 +17436,27 @@
         "name": "Dentro de tres horas",
         "about": "Hasta tres horas antes o después del resumen"
       }
+    },
+    "spaces": {
+      "label": "Tus espacios compartidos",
+      "hint": "Sus automatizaciones responden a todo el espacio. El resumen puede contarte lo que dijeron antes de él, en lugar de una notificación por cada una. Para los demás miembros no cambia nada.",
+      "byHand": "Elige primero, en la lista de arriba, lo cerca que deben estar. Hasta entonces, el resumen solo toma las que pones tú, con el botón de su espacio.",
+      "all": {
+        "name": "Todos",
+        "about": "También los que se añadan más tarde"
+      },
+      "only": {
+        "name": "Solo algunos",
+        "about": "Los que elijas"
+      },
+      "none": {
+        "name": "Ninguno",
+        "about": "Sus respuestas te llegan aparte, en cuanto se escriben"
+      },
+      "which": "Espacios",
+      "one": "{name} ({space})",
+      "now": "De tus espacios, en el resumen ahora: {names}",
+      "after": "Después de tu resumen, así que aparte: {names}. Un resumen más tardío te contaría sus respuestas."
     }
   },
   "lanes": {
@@ -17810,7 +17833,9 @@
       "pause": "Deja de responder aquí. Se avisa a {name}, que es la única persona que puede volver a activarla.",
       "toldAutomatic": "Solo para ti. Cuando está activada, recibes una notificación cada vez que esta automatización tiene algo que decir, según tengas configuradas tus notificaciones. Desactivada, a los demás se les sigue avisando y puedes leer sus respuestas aquí.",
       "makeAutomatic": "Tú eliges cuándo empieza y qué hace. Todos en este espacio leen sus respuestas; usa solo lo que comparte el espacio.",
-      "answers": "Abre la conversación donde escribe esta automatización. Puedes continuar con ella allí."
+      "answers": "Abre la conversación donde escribe esta automatización. Puedes continuar con ella allí.",
+      "inBrief": "Solo para ti. Tu resumen matutino te cuenta lo que responde, en lugar de una notificación aparte. Si el resumen no llega, llega la notificación. Desactivado, llega aparte.",
+      "notInBrief": "Solo para ti. Te envía su propia notificación. Activado, es tu resumen matutino el que te cuenta lo que responde, aunque hubieras desactivado sus avisos."
     }
   },
   "asGoal": {
@@ -18953,7 +18978,10 @@
       "badge": "Respondida por una automatización",
       "by": "{automation}, hecha por {name}",
       "told": "Me avisa",
-      "notTold": "No me avisa"
+      "notTold": "No me avisa",
+      "inBrief": "En mi resumen",
+      "notInBrief": "Fuera de mi resumen",
+      "afterBrief": "Responde después de tu resumen matutino, así que llega aparte. Un resumen más tardío la incluiría: cambia su hora en Mi Bragnan, Resumen matutino."
     },
     "settings": {
       "pages": "Páginas de este espacio",

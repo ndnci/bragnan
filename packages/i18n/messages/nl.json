@@ -2326,7 +2326,8 @@
       "value_computed": "Dit is berekend: het kan niet worden ingetypt.",
       "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan.",
       "not_in_space": "Dit bestand staat in je eigen ruimte. Zet het eerst in de gedeelde ruimte: iedereen zal het lezen.",
-      "in_a_space": "Dit gesprek wordt gelezen door iedereen in een gedeelde ruimte. Ga daar verder."
+      "in_a_space": "Dit gesprek wordt gelezen door iedereen in een gedeelde ruimte. Ga daar verder.",
+      "after_brief": "Ze antwoordt na je ochtendbriefing, die haar dus niet kan vertellen. Zet de briefing eerst op een later tijdstip."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "de sandbox kon niet worden bereikt",
         "script_invalid": "de sandbox weigerde het programma",
         "forbidden": "niet toegestaan op deze instantie",
-        "waits_for_brief": "wacht op de ochtendbrief, die het vertelt"
+        "waits_for_brief": "wacht op de ochtendbriefing, die haar vertelt",
+        "waits_for_spaces": "wacht op de antwoorden die in je gedeelde ruimtes worden geschreven"
       },
       "statusesInfo": {
         "queued": "Het start zodra het aan de beurt is.",
@@ -17434,6 +17436,27 @@
         "name": "Binnen drie uur",
         "about": "Tot drie uur voor of na de brief"
       }
+    },
+    "spaces": {
+      "label": "Je gedeelde ruimtes",
+      "hint": "Hun automatiseringen antwoorden iedereen in de ruimte. De briefing kan je vertellen wat ze daarvoor hebben gezegd, in plaats van elk een melding. Voor de andere leden verandert er niets.",
+      "byHand": "Kies eerst in de lijst hierboven hoe dichtbij ze moeten liggen. Tot dan neemt de briefing alleen die je er zelf in zet, met de knop in hun ruimte.",
+      "all": {
+        "name": "Allemaal",
+        "about": "Ook die waar je later lid van wordt"
+      },
+      "only": {
+        "name": "Alleen sommige",
+        "about": "Die je zelf kiest"
+      },
+      "none": {
+        "name": "Geen",
+        "about": "Hun antwoorden komen apart, zodra ze geschreven zijn"
+      },
+      "which": "Ruimtes",
+      "one": "{name} ({space})",
+      "now": "Uit je ruimtes, nu in de briefing: {names}",
+      "after": "Na je briefing, dus apart: {names}. Een latere briefing zou je hun antwoorden vertellen."
     }
   },
   "lanes": {
@@ -17810,7 +17833,9 @@
       "pause": "Het stopt hier met antwoorden. {name} wordt op de hoogte gesteld en is de enige die het weer kan inschakelen.",
       "toldAutomatic": "Alleen voor jou. Wanneer het aan staat, krijg je een melding telkens wanneer deze automatisering iets te zeggen heeft, zoals je meldingen zijn ingesteld. Uitgeschakeld worden de anderen nog steeds op de hoogte gesteld, en kun je de antwoorden hier lezen.",
       "makeAutomatic": "Jij kiest wanneer het start en wat het doet. Iedereen in deze ruimte leest de antwoorden; het gebruikt alleen wat de ruimte deelt.",
-      "answers": "Opent het gesprek waar deze automatisering schrijft. Je kunt het daar voortzetten."
+      "answers": "Opent het gesprek waar deze automatisering schrijft. Je kunt het daar voortzetten.",
+      "inBrief": "Alleen voor jou. Je ochtendbriefing vertelt wat ze antwoordt, in plaats van een eigen melding. Komt de briefing niet, dan komt de melding. Uitgezet komt ze apart.",
+      "notInBrief": "Alleen voor jou. Ze stuurt je een eigen melding. Aangezet vertelt je ochtendbriefing wat ze antwoordt, ook als je haar meldingen had uitgezet."
     }
   },
   "asGoal": {
@@ -18953,7 +18978,10 @@
       "badge": "Beantwoord door een automatisering",
       "by": "{automation}, gemaakt door {name}",
       "told": "Brengt me op de hoogte",
-      "notTold": "Brengt me niet op de hoogte"
+      "notTold": "Brengt me niet op de hoogte",
+      "inBrief": "In mijn briefing",
+      "notInBrief": "Niet in mijn briefing",
+      "afterBrief": "Ze antwoordt na je ochtendbriefing en komt dus apart. In een latere briefing zou ze wel staan: verander de tijd in Mijn Bragnan, Ochtendbriefing."
     },
     "settings": {
       "pages": "Pagina's van deze ruimte",

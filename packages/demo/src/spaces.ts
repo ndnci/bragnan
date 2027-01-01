@@ -6,7 +6,7 @@ import { ELIAS, HOUSE, NORA, Refused } from "./pages";
 import type { State } from "./state";
 
 const V1 = "/api/v1";
-const AUTOMATIONS = /^\/api\/v1\/workspaces\/([^/]+)\/automations(?:\/([^/]+)\/(pause|told))?$/;
+const AUTOMATIONS = /^\/api\/v1\/workspaces\/([^/]+)\/automations(?:\/([^/]+)\/(pause|told|in-brief))?$/;
 const LIST = /^\/api\/v1\/workspaces\/([^/]+)\/threads$/;
 const ONE = /^\/api\/v1\/threads\/([^/]+)(\/mark)?$/;
 const MINUTE = 60_000;
@@ -103,9 +103,13 @@ export class DemoSpaces {
     const answers = this.begin(MENU, MEALS, { automatic: true, told: true });
     this.said.get(String(answers.id))!.forEach((s) => (s.automation = MENU));
     this.automations.push(
-      this.comes(MENU, "Alex", "0 18 * * 0", { thread_id: answers.id, last_run_at: this.ago(3_000) }),
+      this.comes(MENU, "Alex", "0 7 * * 1", {
+        thread_id: answers.id,
+        last_run_at: this.ago(3_000),
+        in_brief: "told",
+      }),
     );
-    this.automations.push(this.comes("Bins to take out", NORA.name, "0 20 * * 2"));
+    this.automations.push(this.comes("Bins to take out", NORA.name, "0 20 * * 2", { in_brief: "after" }));
   }
 
   private ago(minutes: number): string {
@@ -275,6 +279,10 @@ export class DemoSpaces {
         one.told = input.told === true;
         const answers = this.threads.find((t) => t.id === one.thread_id);
         if (answers) answers.told = one.told;
+        if (one.in_brief === "told" && !one.told) one.in_brief = "apart";
+      } else if (automations[3] === "in-brief") {
+        one.in_brief = input.in_brief === false ? "apart" : "told";
+        if (one.in_brief === "told") one.told = true;
       } else one.status = "paused";
       return {};
     }

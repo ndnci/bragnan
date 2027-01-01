@@ -232,9 +232,27 @@ pub async fn delete(client: &mut Client, said: &str, yes: bool, out: Out) -> Res
 pub enum Done {
     Stop,
     Tell(bool),
+    /// In their morning brief, always alone, or as the brief says.
+    Brief(Option<bool>),
 }
 
 /// Those that answer everybody in a space, or what is done to one of them.
+/// The spaces a morning brief tells: all of them, none, or those named.
+pub async fn for_brief(client: &mut Client, said: &[String]) -> Result<(&'static str, Vec<String>)> {
+    match said {
+        [one] if one == "all" => Ok(("all", Vec::new())),
+        [one] if one == "none" => Ok(("none", Vec::new())),
+        names => {
+            let spaces = shared(client).await?;
+            let mut ids = Vec::new();
+            for name in names {
+                ids.push(text(pick(&spaces, name.trim(), "id", "name")?, "id").to_owned());
+            }
+            Ok(("only", ids))
+        }
+    }
+}
+
 pub async fn automations(
     client: &mut Client,
     space: &str,
@@ -256,12 +274,27 @@ pub async fn automations(
                     short(text(a, "name"), 40),
                     short(text(a, "who"), 24),
                     if a["told"] == true { "yes" } else { "no" }.to_owned(),
+                    match text(a, "in_brief") {
+                        "told" => "tells it",
+                        "after" => "comes before it",
+                        _ => "",
+                    }
+                    .to_owned(),
                     tail(text(a, "thread_id")),
                 ]
             })
             .collect();
         let none = "No automation answers this space yet. In the app, Shared spaces, Automations makes one.";
-        let titles = ["ID", "STATE", "WHEN", "NAME", "MADE BY", "TELLS ME", "ANSWERS IN"];
+        let titles = [
+            "ID",
+            "STATE",
+            "WHEN",
+            "NAME",
+            "MADE BY",
+            "TELLS ME",
+            "MY BRIEF",
+            "ANSWERS IN",
+        ];
         out.list(&all, &titles, table, none);
         return Ok(());
     };
@@ -274,6 +307,17 @@ pub async fn automations(
             false => "You are no longer told of it. The others still are.",
         };
         out.done(&json!({ "id": a["id"], "told": told }), said);
+        return Ok(());
+    }
+    if let Done::Brief(chosen) = done {
+        let at = format!("{path}/{}/in-brief", part(text(a, "id")));
+        client.put(&at, &json!({ "in_brief": chosen })).await?;
+        let said = match chosen {
+            Some(true) => "Your morning brief tells what it answers, on the days both come.",
+            Some(false) => "It always comes alone.",
+            None => "As your morning brief says for your shared spaces: bragnan brief",
+        };
+        out.done(&json!({ "id": a["id"], "in_brief": chosen }), said);
         return Ok(());
     }
     client

@@ -2326,7 +2326,8 @@
       "value_computed": "Dies ist berechnet: Es kann nicht eingegeben werden.",
       "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel.",
       "not_in_space": "Diese Datei befindet sich in deinem eigenen Bereich. Lege sie zuerst in den geteilten Bereich: Dann können alle sie lesen.",
-      "in_a_space": "Diese Unterhaltung wird von allen in einem geteilten Bereich gelesen. Führe sie dort weiter."
+      "in_a_space": "Diese Unterhaltung wird von allen in einem geteilten Bereich gelesen. Führe sie dort weiter.",
+      "after_brief": "Sie antwortet nach deinem Morgenbriefing, das sie deshalb nicht enthalten kann. Stelle das Briefing zuerst auf eine spätere Uhrzeit."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "die Sandbox war nicht erreichbar",
         "script_invalid": "die Sandbox hat das Programm abgelehnt",
         "forbidden": "auf dieser Instanz nicht erlaubt",
-        "waits_for_brief": "wartet auf das Morgenbriefing, das es ihr mitteilt"
+        "waits_for_brief": "wartet auf das Morgenbriefing, das sie enthält",
+        "waits_for_spaces": "wartet auf die Antworten, die gerade in deinen geteilten Bereichen geschrieben werden"
       },
       "statusesInfo": {
         "queued": "Startet, sobald sie an der Reihe ist.",
@@ -17434,6 +17436,27 @@
         "name": "Innerhalb von drei Stunden",
         "about": "Bis zu drei Stunden vor oder nach dem Briefing"
       }
+    },
+    "spaces": {
+      "label": "Deine geteilten Bereiche",
+      "hint": "Ihre Automatisierungen antworten allen im Bereich. Das Briefing kann dir sagen, was sie davor geantwortet haben, statt je einer Benachrichtigung. Für die anderen Mitglieder ändert sich nichts.",
+      "byHand": "Wähle zuerst in der Liste darüber, wie nah sie liegen müssen. Bis dahin nimmt das Briefing nur die, die du mit der Schaltfläche in ihrem Bereich aufnimmst.",
+      "all": {
+        "name": "Alle",
+        "about": "Auch die, denen du später beitrittst"
+      },
+      "only": {
+        "name": "Nur einige",
+        "about": "Die, die du auswählst"
+      },
+      "none": {
+        "name": "Keine",
+        "about": "Ihre Antworten kommen einzeln, sobald sie geschrieben sind"
+      },
+      "which": "Bereiche",
+      "one": "{name} ({space})",
+      "now": "Aus deinen Bereichen, jetzt im Briefing: {names}",
+      "after": "Nach deinem Briefing, also einzeln: {names}. Ein späteres Briefing würde dir ihre Antworten sagen."
     }
   },
   "lanes": {
@@ -17810,7 +17833,9 @@
       "pause": "Sie antwortet hier nicht mehr. {name} wird benachrichtigt und ist die einzige Person, die sie wieder einschalten kann.",
       "toldAutomatic": "Nur für dich. Wenn eingeschaltet, erhältst du jedes Mal eine Benachrichtigung, wenn diese Automatisierung etwas zu sagen hat, wie deine Benachrichtigungen eingestellt sind. Ausgeschaltet werden die anderen weiterhin benachrichtigt, und du kannst ihre Antworten hier lesen.",
       "makeAutomatic": "Du wählst, wann sie startet und was sie tut. Alle in diesem Bereich lesen ihre Antworten; sie verwendet nur, was der Bereich teilt.",
-      "answers": "Öffnet die Unterhaltung, in die diese Automatisierung schreibt. Du kannst sie dort fortsetzen."
+      "answers": "Öffnet die Unterhaltung, in die diese Automatisierung schreibt. Du kannst sie dort fortsetzen.",
+      "inBrief": "Nur für dich. Dein Morgenbriefing sagt dir, was sie antwortet, statt einer eigenen Benachrichtigung. Kommt das Briefing nicht, kommt die Benachrichtigung. Ausgeschaltet kommt sie einzeln.",
+      "notInBrief": "Nur für dich. Sie schickt dir eine eigene Benachrichtigung. Eingeschaltet sagt dir stattdessen dein Morgenbriefing, was sie antwortet, auch wenn du ihre Benachrichtigungen ausgeschaltet hattest."
     }
   },
   "asGoal": {
@@ -18953,7 +18978,10 @@
       "badge": "Von einer Automatisierung beantwortet",
       "by": "{automation}, erstellt von {name}",
       "told": "Benachrichtigt mich",
-      "notTold": "Benachrichtigt mich nicht"
+      "notTold": "Benachrichtigt mich nicht",
+      "inBrief": "In meinem Briefing",
+      "notInBrief": "Nicht in meinem Briefing",
+      "afterBrief": "Sie antwortet nach deinem Morgenbriefing und kommt deshalb einzeln. Ein späteres Briefing würde sie enthalten: Ändere die Uhrzeit unter Mein Bragnan, Morgenbriefing."
     },
     "settings": {
       "pages": "Seiten dieses Bereichs",

@@ -142,6 +142,10 @@ describe("the shared space of the demo", () => {
     // For oneself alone, and the same in its conversation.
     const told = new URL(`http://demo.test/api/v1${at}/${menu!.id}/told`);
     expect(api.handle("PUT", told, '{"told":false}').status).toBe(204);
-    expect((await all())[0]).toMatchObject({ told: false, status: "active" });
+    expect((await all())[0]).toMatchObject({ told: false, in_brief: "apart", status: "active" });
+    // Who wants it in their brief wants to hear of it.
+    const brief = new URL(`http://demo.test/api/v1${at}/${menu!.id}/in-brief`);
+    expect(api.handle("PUT", brief, '{"in_brief":true}').status).toBe(204);
+    expect((await all())[0]).toMatchObject({ told: true, in_brief: "told" });
   });
 });
