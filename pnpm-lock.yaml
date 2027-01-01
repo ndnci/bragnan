@@ -319,8 +319,8 @@ importers:
         specifier: 9.1.4
         version: 9.1.4
       '@formatjs/intl-numberformat':
-        specifier: 10.2.1
-        version: 10.2.1
+        specifier: 11.0.0
+        version: 11.0.0
       '@formatjs/intl-pluralrules':
         specifier: 8.0.0
         version: 8.0.0
@@ -1931,8 +1931,8 @@ packages:
   '@formatjs/intl-localematcher@0.10.4':
     resolution: {integrity: sha512-G8uaHxciSKWiKRuBsB/kXd1401ZFXn9OB6N6wXH831b5ffJAnTUOH0dNOvPbMojAntwzvIohGoB8Av+D/yiB+A==}
 
-  '@formatjs/intl-numberformat@10.2.1':
-    resolution: {integrity: sha512-DX6GtFdhBIkV+7oOIAmBzpIPlGVG6q/pPzZpFn1XTFR982fhUTrQl4ijTNQnlySjzW008p96p2KIcYgl8jYf1g==}
+  '@formatjs/intl-numberformat@11.0.0':
+    resolution: {integrity: sha512-UP6X1Vjfb5XFLxzFr3pFxb6P2X3y2gVM8U0FRuqMZduRQpPKGGFmxPOWJGxH3PChzYbn6wTwkvVKma8KCkNshQ==}
 
   '@formatjs/intl-pluralrules@8.0.0':
     resolution: {integrity: sha512-RlFkoGCjgD3QNb9KaTAH2hkmUYBTUUBnqG3bgFrJwqocS4Pcu9RQoeQ+Yho2ZLIJZ+VI2YHz+GCalO9VYUZuYw==}
@@ -9690,7 +9690,7 @@ snapshots:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
 
-  '@formatjs/intl-numberformat@10.2.1':
+  '@formatjs/intl-numberformat@11.0.0':
     dependencies:
       '@formatjs/bigdecimal': 0.2.12
       '@formatjs/intl-localematcher': 0.10.4
