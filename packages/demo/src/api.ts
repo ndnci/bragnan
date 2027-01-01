@@ -406,16 +406,27 @@ export class DemoApi {
 
   /** The page of somebody, as anyone sees it (ADR-0270). */
   private visit(input: Item): Response {
-    const seen = input.slug === "demo" && this.pages.visited((id) => this.copyOf(id));
+    const seen = input.slug === "demo" && this.pages.visited((id, chart) => this.copyOf(id, chart));
     return seen
       ? json(200, this.inWords(seen))
       : problem(404, "There is nothing at this address.", "not_found");
   }
 
-  /** A table as visitors have it: its first columns and rows. */
-  private copyOf(id: string): unknown {
+  /** A table as visitors have it: its first columns and rows, or what a chart counts of it. */
+  private copyOf(id: string, chart?: Item): unknown {
     const at = new URL(`https://demo.example.test${TABLES}/${id}`);
     const table = this.tables.answer("GET", at, {});
+    if (chart && isItem(table) && Array.isArray(table.fields)) {
+      const { group_by, period, measure } = chart;
+      const summary = this.tables.answer("POST", new URL(`${at.href}/summary`), {
+        group_by,
+        period,
+        measures: measure ? [measure] : [],
+      });
+      const shown = [group_by, isItem(measure) && measure.field];
+      const fields = (table.fields as Item[]).filter((f) => shown.includes(f.key));
+      return { name: table.name, fields, chart: { chart: chart.chart, group_by, period, measure }, summary };
+    }
     const found = this.tables.answer("POST", new URL(`${at.href}/rows/find`), {
       limit: pageTiles.table.rows,
     });

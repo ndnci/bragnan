@@ -17778,6 +17778,7 @@
       "new": "Səhifə boş başlayır və ya üzərində artıq vidcetlər olur. Onu yalnız siz görürsünüz.",
       "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
       "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
+      "uploadMedia": "Video və ya səs fayllarınıza gedir, sonra bu səhifədə görünür.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə.",
       "share": "Bu səhifəni seçdiyiniz insanlara və ya vebdə hər kəsə göstərir. Təsdiqləyənə qədər heç nə dəyişmir.",
@@ -17788,7 +17789,10 @@
       "settings": "Bu səhifənin adı, şəkli və rəngi, vidjetlərinin paylaşdığı məlumatlar və onu kimin gördüyü.",
       "dataNew": "Bir neçə vidjetin istifadə edə biləcəyi rəqəm, tarix, yer və ya seçim əlavə edir.",
       "dataHere": "Bu səhifənin vidjetlərinə ondan istifadə etməyə imkan verir. Eyni məlumat olaraq qalır: burada dəyişdirilsə, digər səhifələrdə də dəyişir.",
-      "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır."
+      "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır.",
+      "seeMe": "Brauzer əvvəlcə sizin mövqeyinizi soruşur. O, bu cihazda qalır və bu səhifə açıq olduğu müddətdə sizi izləyir.",
+      "buttonNew": "Bu vidjetə düymə əlavə edir: basıldıqda səhifə açır, məlumatları dəyişir, Bragnandan soruşur və ya avtomatlaşdırma işə salır.",
+      "stepNew": "Nə baş verdiyini yazmaq üçün günü, vaxtı və qeydi ilə bir sətir əlavə edir."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18021,9 +18025,37 @@
         "name": "Cədvəl",
         "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
       },
+      "chart": {
+        "name": "Diaqram",
+        "about": "Cədvəlin sətirləri sayılır və ya toplanır, sütunlar, xətt və ya paylar kimi, həmişə aktual."
+      },
       "values": {
         "name": "Məlumat",
         "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
+      },
+      "map": {
+        "name": "Xəritə",
+        "about": "Xəritədə yerlər: səyahət, ünvanlar və ya məlumatlarınızın yerləri və onlar arasındakı yol."
+      },
+      "timeline": {
+        "name": "Xronologiya",
+        "about": "Günbəgün nə baş verir: öz addımlarınız, məlumatlarınızın tarixləri, cədvəlin sətirləri və ya təqviminiz."
+      },
+      "checklist": {
+        "name": "Yoxlama siyahısı",
+        "about": "Görüləcək və ya gətiriləcək şeylər. Səhifədəki hər kəs eyni siyahıda işarə qoyur."
+      },
+      "poll": {
+        "name": "Sorğu",
+        "about": "Seçimləri olan sual. Səhifəni görən hər kəs səs verə bilər."
+      },
+      "buttons": {
+        "name": "Düymələr",
+        "about": "Bir basma məlumatı dəyişir, səhifə açır, avtomatlaşdırmanı işə salır və ya sual hazırlayır."
+      },
+      "album": {
+        "name": "Albom",
+        "about": "Qovluqlarınızdan birinin bütün şəkilləri."
       },
       "app": {
         "name": "Tətbiq",
@@ -18109,6 +18141,10 @@
         "name": "Şəkil",
         "about": "Fayllarınızdan bir şəkil, istədiyiniz qədər böyük."
       },
+      "media": {
+        "name": "Video və ya musiqi",
+        "about": "Fayllarınızdan biri və ya YouTube, Spotify, SoundCloud və digərlərindən video, mahnı və ya pleylist, oxutmağa hazır."
+      },
       "spending": {
         "name": "Xərclər",
         "about": "Modellərin bu ay nə qədərə başa gəldiyi və limitlərinizə nə qədər yaxın olduğunuz."
@@ -18150,6 +18186,7 @@
       "colour": "Rəng",
       "table": "Cədvəl",
       "tableChoose": "Cədvəl seçin",
+      "tableNone": "Cədvəl yoxdur",
       "noTable": "Heç bir cədvəl uyğun gəlmir.",
       "newTable": "Cədvəl yarat",
       "view": "Görünüş",
@@ -18202,7 +18239,8 @@
       "file": "Fayl",
       "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
       "fileChoose": "Fayl seçin",
-      "fileNone": "Uyğun fayl yoxdur."
+      "fileNone": "Uyğun fayl yoxdur.",
+      "placeMore": "“{text}” üçün ünvanları və yerləri axtarın"
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -18242,7 +18280,9 @@
     },
     "phone": {
       "app": "Bu tətbiq hələlik kompüterdə açılır.",
-      "ask": "Əsas ekranın mesaj qutusuna bir toxunuş."
+      "ask": "Əsas ekranın mesaj qutusuna bir toxunuş.",
+      "play": "“{name}” oxut",
+      "pause": "“{name}” dayandır"
     },
     "files": {
       "none": "Hələ fayl yoxdur."
@@ -18586,6 +18626,167 @@
       "whereColumn": "{n} şərtinin sütunu",
       "whereValue": "{n} şərtinin məlumatı",
       "whereRemove": "{n} şərtini sil"
+    },
+    "map": {
+      "places": "Bu xəritənin yerləri",
+      "shared": "Məlumatların yerləri",
+      "sharedAbout": "Bu məlumat dəyişdikdə xəritə də dəyişir.",
+      "way": "Yerlər arasındakı yol",
+      "wayAbout": "Siyahıdakı sıra ilə.",
+      "ways": {
+        "none": "Yoxdur",
+        "walk": "Piyada",
+        "bike": "Velosipedlə",
+        "car": "Avtomobillə",
+        "transit": "İctimai nəqliyyatla"
+      },
+      "me": "Harada olduğumu göstərin",
+      "meAbout": "Hər kəs öz mövqeyini öz cihazında görür. O, nə Bragnana, nə də başqalarına göndərilmir.",
+      "see": "Harada olduğumu görün",
+      "here": "Siz buradasınız",
+      "none": "Hələ yer yoxdur.",
+      "refused": "Bu cihaz mövqeyini vermir. Brauzerin ayarlarında bu sayt üçün icazə verin.",
+      "refusedPhone": "Bu telefon mövqeyini vermir. Telefonun ayarlarında Bragnan üçün icazə verin.",
+      "insecure": "Brauzer mövqeyi yalnız ünvanı https ilə başlayan sayta verir.",
+      "late": "Mövqe gəlmədi. Bir az sonra yenidən cəhd edin."
+    },
+    "timeline": {
+      "steps": "Addımlar",
+      "stepsAbout": "Günlər onları sıraya düzür. Günü olmayan addım ən sonda gəlir.",
+      "text": "Addım {n}",
+      "textHint": "Nə baş verir",
+      "when": "{n} nömrəli addımın günü və vaxtı",
+      "whenHint": "Gün",
+      "noteOf": "Addım {n} haqqında qeyd",
+      "noteHint": "Qeyd",
+      "add": "Addım əlavə et",
+      "remove": "Addım {n} sil",
+      "up": "Addım {n} yuxarı köçür",
+      "down": "Addım {n} aşağı köçür",
+      "shared": "Məlumatların tarixləri",
+      "sharedAbout": "Tarixlər və günü olan yerlər. Bu məlumatlar dəyişdikdə xronologiya da dəyişir.",
+      "table": "Cədvəlin sətirləri",
+      "tableAbout": "Günü olan hər sətir bir addımdır. Yeni sətir özü buraya gəlir.",
+      "day": "Günü olan sütun",
+      "noDay": "Bu cədvəldə bu xronologiya üçün tarixi olan sütun yoxdur.",
+      "what": "Nə baş verdiyini bildirən sütun",
+      "whatFirst": "Cədvəlin ilk mətni",
+      "note": "Qeydi olan sütun",
+      "noNote": "Yoxdur",
+      "calendar": "Təqvimimin hadisələri",
+      "calendarAbout": "Son həftələrin və gələcək həftələrin hadisələri. Paylaşdığınız səhifədə hər kəs öz hadisələrini görür, heç vaxt sizinkiləri deyil.",
+      "coming": "Yalnız gələcəkdə olanlar",
+      "comingAbout": "Keçmişdə qalanlar artıq göstərilmir. Heç nə silinmir.",
+      "none": "Bu xronologiyada hələ heç nə yoxdur.",
+      "noneComing": "Gələcəkdə heç nə yoxdur.",
+      "noDate": "Günü olmadan",
+      "behind": "{count, plural, one {# addım geridə} other {# addım geridə}}"
+    },
+    "chart": {
+      "preview": "Diaqramın görünəcəyi kimi"
+    },
+    "media": {
+      "from": "Haradan gəlir",
+      "link": "Link",
+      "file": "Fayllarım",
+      "url": "Video və ya musiqinin ünvanı",
+      "urlAbout": "Bunlar səhifədə oxudulur: {sites}. Hər hansı digər sayt link kimi göstərilir.",
+      "noPlayer": "Bu ünvanın burada pleyeri yoxdur. Səhifə onu açan link göstərir.",
+      "off": "Bu Bragnan digər saytların videolarını və musiqisini oxutmur. Səhifə onu açan link göstərir.",
+      "own": "Video və ya səs",
+      "choose": "Video və ya səs seçin",
+      "none": "Uyğun video və ya səs yoxdur.",
+      "upload": "Video və ya səs yükləyin",
+      "gone": "Bu fayl artıq orada deyil və ya burada oxudula bilmir."
+    },
+    "lines": {
+      "about": "Hər sətirdə bir.",
+      "many": "Ən çox {max} ola bilər.",
+      "long": "Bir sətirdə ən çox {max} simvol ola bilər."
+    },
+    "checklist": {
+      "items": "Sətirlər",
+      "none": "Bu siyahıda hələ heç nə yoxdur.",
+      "add": "Sətir əlavə edin",
+      "done": "{count, plural, one {# tamamlandı} other {# tamamlandı}}",
+      "by": "{name} tərəfindən işarələndi",
+      "remove": "“{name}” sil",
+      "full": "Bu siyahıda {max} sətir var, ola biləcəyi qədər."
+    },
+    "poll": {
+      "question": "Sual",
+      "choices": "Seçimlər",
+      "choicesAbout": "Hər sətirdə bir, ən azı iki.",
+      "many": "Hər biri bir neçə seçim",
+      "manyAbout": "Söndürüldükdə, yeni səs sonuncunun yerini tutur.",
+      "votes": "{count, plural, =0 {Hələ səs yoxdur} one {# səs} other {# səs}}",
+      "you": "Siz"
+    },
+    "buttons": {
+      "title": "Düymələr",
+      "name": "{n} düyməsinin adı",
+      "nameHint": "Ad",
+      "act": "{n} düyməsi nə edir",
+      "acts": {
+        "page": {
+          "name": "Səhifə aç",
+          "about": "Səhifələrinizdən biri"
+        },
+        "value": {
+          "name": "Məlumatı dəyiş",
+          "about": "Ondan istifadə edən vidjetlər izləyir"
+        },
+        "ask": {
+          "name": "Bragnandan soruş",
+          "about": "Sual göndərilməyə hazırdır"
+        },
+        "automation": {
+          "name": "Avtomatlaşdırmanı işə sal",
+          "about": "Dərhal, cədvəlindən asılı olmayaraq"
+        }
+      },
+      "page": "Səhifə",
+      "automation": "Avtomatlaşdırma",
+      "data": "Məlumat",
+      "choose": "Seç",
+      "noPage": "Uyğun səhifə yoxdur.",
+      "noAutomation": "Uyğun avtomatlaşdırma yoxdur.",
+      "noData": "Yazıla bilən məlumat yoxdur.",
+      "how": "{n} düyməsi onu necə dəyişir",
+      "plus": "Əlavə et",
+      "put": "Təyin et",
+      "turn": "Onu “hə”dən “yox”a və əksinə çevirir.",
+      "amount": "Nə qədər",
+      "amountAbout": "Mənfi işarə çıxır.",
+      "worth": "Yeni dəyər",
+      "question": "Sual",
+      "add": "Düymə əlavə et",
+      "remove": "{n} düyməsini sil",
+      "does": {
+        "page": "“{name}” səhifəsini açır.",
+        "plus": "“{name}” dəyərini {amount} qədər dəyişir. İndiki dəyər: {worth}.",
+        "put": "“{name}” dəyərini {worth} təyin edir.",
+        "turn": "“{name}” dəyərini “hə”dən “yox”a və ya əksinə çevirir.",
+        "ask": "Bunu Bragnana olan mesaja əlavə edir. “Göndər” düyməsini basana qədər heç nə göndərilmir.",
+        "automation": "“{name}” avtomatlaşdırmasını indi işə salır."
+      },
+      "gone": {
+        "page": "Bu səhifə silinib və ya sizinlə paylaşılmır.",
+        "value": "Bu məlumat silinib, hesablanır və ya onu dəyişdirmək icazəniz yoxdur.",
+        "automation": "Bu avtomatlaşdırmanı yalnız ona sahib olan şəxs, o mövcud olduğu müddətdə işə sala bilər."
+      },
+      "ran": "“{name}” işləyir. Nəticəsi həmişə olduğu yerə gəlir.",
+      "nothing": "Heç nə"
+    },
+    "album": {
+      "folder": "Qovluq",
+      "folderAbout": "Şəkilləri göstərilir, ən sonuncu birinci. Ona əlavə edilən şəkil özü buraya gəlir.",
+      "choose": "Qovluq seçin",
+      "noFolder": "Uyğun qovluq yoxdur.",
+      "new": "Fayllarınızı açın",
+      "none": "Bu qovluqda hələ şəkil yoxdur.",
+      "more": "{total} şəkildən {shown}. Digərləri qovluqdadır.",
+      "open": "“{name}” qovluğunu fayllarınızda açın"
     }
   },
   "signInProtection": {

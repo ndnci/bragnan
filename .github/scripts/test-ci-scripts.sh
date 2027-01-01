@@ -177,19 +177,24 @@ echo x >>"$TRIES"
 [ "$(wc -l <"$TRIES")" -gt "$FAILS" ]
 RUSTUP
 chmod +x "$tmp/bin/rustup"
-toolchain() { # NAME, how many times it fails, what is expected, in how many tries
+toolchain() { # NAME, how many times it fails, what is expected, in how many tries, then the targets
   : >"$tmp/tries"
-  if PATH="$tmp/bin:$PATH" TRIES="$tmp/tries" FAILS=$2 TOOLCHAIN_WAITS="0 0 0" sh "$dir/toolchain.sh" 2>/dev/null; then
+  name=$1 fails=$2 expected="$3 $4"
+  shift 4
+  if PATH="$tmp/bin:$PATH" TRIES="$tmp/tries" FAILS=$fails TOOLCHAIN_WAITS="0 0 0" sh "$dir/toolchain.sh" "$@" 2>/dev/null; then
     got=installed
   else
     got=failed
   fi
   tries=$(wc -l <"$tmp/tries" | tr -d ' ')
-  [ "$got $tries" = "$3 $4" ] || fail "toolchain, $1: $got in $tries"
+  [ "$got $tries" = "$expected" ] || fail "toolchain, $name: $got in $tries"
 }
 toolchain "at once" 0 installed 1
 toolchain "the network comes back" 2 installed 3
 toolchain "nothing comes" 9 failed 4
+# With a target to build for, the toolchain and the target are one try.
+toolchain "the target at once" 0 installed 2 aarch64-apple-darwin
+toolchain "the first try fails" 1 installed 3 aarch64-apple-darwin
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed" >&2

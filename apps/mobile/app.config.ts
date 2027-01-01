@@ -138,6 +138,8 @@ const config: ExpoConfig = {
     // An answer is read while the app is open. Both stores want a reason for playing in the background,
     // which is otherwise declared by itself.
     ["expo-audio", { microphonePermission: MICROPHONE, enableBackgroundPlayback: false }],
+    // The videos and the sounds of a page: only while the app is open, as above.
+    ["expo-video", { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
     [
       "expo-image-picker",
       {

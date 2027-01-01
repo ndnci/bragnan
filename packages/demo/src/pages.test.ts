@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import fiction from "@bragnan/i18n/messages/demo/en.json";
 import openapi from "@bragnan/sdk/openapi.json";
 import { moved } from "@bragnan/client/grid";
 import { DemoApi } from "./api";
@@ -22,6 +24,7 @@ interface Tile {
   y: number;
   w: number;
   h: number;
+  config?: unknown;
 }
 interface Page {
   id: string;
@@ -123,7 +126,12 @@ describe("the pages of the demo", () => {
     const seen = (await answer.json()) as { locked: boolean; page: { shown: { tiles: Tile[] } } };
     expect(contract.problem(contract.find("POST", "/api/v1/shared/page")!.answer!, seen)).toBeNull();
     expect(seen.locked).toBe(false);
-    expect(seen.page.shown.tiles.map((t) => t.kind)).toEqual(["table", "note", "clock"]);
+    expect(seen.page.shown.tiles.map((t) => t.kind)).toEqual(["table", "note", "clock", "chart"]);
+    const chart = seen.page.shown.tiles.at(-1)!.config as {
+      table: { fields: object[]; summary: { groups: object[] } };
+    };
+    expect(chart.table.fields).toHaveLength(2);
+    expect(chart.table.summary.groups).toContainEqual({ value: "Pierre & Pin", count: 1, measures: [4200] });
     expect(visit("another").status).toBe(404);
   });
 });
@@ -239,5 +247,63 @@ describe("the days of the account that has a past", () => {
     expect(sea.picture!.id).not.toBe(trip.picture!.id);
     expect(send(api, "PUT", at, { file_id: trip.id }).status).toBe(422);
     expect((await said<typeof trip>(api, "DELETE", at)).picture).toBeNull();
+  });
+
+  it("ticks lines for everyone and counts one vote for each person", async () => {
+    type Marked = {
+      kind: string;
+      id: string;
+      config: { items: { id: string; text: string }[] };
+      marks: object[];
+    };
+    type Listing = { id: string; name: string; tiles: Marked[] };
+    const api = make();
+    const pages = await said<Listing[]>(api, "GET", "");
+    const of = (name: string, kind: string) => {
+      const page = pages.find((p) => p.name === name)!;
+      return { page, tile: page.tiles.find((t) => t.kind === kind)! };
+    };
+    const change = async (page: Listing, tile: Marked, body: object) => {
+      const now = await said<Listing>(api, "PATCH", `/${page.id}/tiles/${tile.id}/items`, body);
+      return now.tiles.find((t) => t.id === tile.id)!;
+    };
+    const { page, tile: list } = of("Lisbon", "checklist");
+    expect(list.marks).toHaveLength(2);
+    const more = await change(page, list, { add: "Tickets" });
+    expect(more.config.items.at(-1)!.text).toBe("Tickets");
+    const ticked = await change(page, list, { item: more.config.items.at(-1)!.id, on: true });
+    expect(ticked.marks).toHaveLength(3);
+
+    const { page: party, tile: poll } = of("Garden party", "poll");
+    const voted = await change(party, poll, { item: poll.config.items[2]!.id, on: true });
+    expect(voted.marks).toHaveLength(3);
+    expect(voted.marks).toContainEqual({ item: poll.config.items[2]!.id, by: null });
+  });
+
+  it("has a timeline with steps, some of them behind, and the days of the stops", async () => {
+    type Listing = {
+      name: string;
+      tiles: { kind: string; config: { steps?: object[]; values?: string[] } }[];
+    };
+    const pages = await said<Listing[]>(make(), "GET", "");
+    const line = pages.find((p) => p.name === "Lisbon")!.tiles.find((t) => t.kind === "timeline")!;
+    expect(line.config.values).toEqual(["stops"]);
+    expect(line.config.steps).toHaveLength(4);
+  });
+
+  it("says each of its words in the language of the visitor", () => {
+    const source = readFileSync(new URL("./pages.ts", import.meta.url), "utf8");
+    const begins = source.slice(source.indexOf("fill(table"), source.indexOf("private tick("));
+    const said = new Set(
+      Object.values(fiction).flatMap((subject) => Object.values(subject as Record<string, unknown>)),
+    );
+    const words = [
+      ...begins.matchAll(/\b(?:name|title|label|text|note): "([^"]+)"/g),
+      ...[...begins.matchAll(/\bitems: \[([^\]]*)\]/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]+)"/g)]),
+    ].map((m) => m[1]!);
+    expect(words.length).toBeGreaterThan(30);
+    // The addresses of the shortcuts are the names of their owners.
+    const names = ["Old Town Library", "Riverside Nursery"];
+    expect(words.filter((w) => !said.has(w) && !names.includes(w))).toEqual([]);
   });
 });

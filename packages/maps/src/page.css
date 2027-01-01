@@ -101,3 +101,16 @@ body,
 .dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
   filter: invert(1);
 }
+
+/* Where the person is: a dot in a halo, unlike any place. */
+.here {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #1a73e8;
+  box-shadow:
+    0 0 0 8px rgb(26 115 232 / 22%),
+    0 1px 4px rgb(0 0 0 / 40%);
+}

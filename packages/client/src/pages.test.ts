@@ -1,17 +1,23 @@
-import { expect, test } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import contract from "../../../contracts/page-tiles.json";
 import { parseMarkdown } from "./markdown";
 import {
   addable,
+  buttonsReady,
   clockOf,
+  counted,
   daysTo,
   degrees,
   careOf,
   firstWords,
   forVisitors,
   leastOf,
+  linesOf,
+  listed,
   pagesWith,
   piecesOf,
+  pointsOf,
+  pressed,
   siteAddress,
   skyOf,
   STARTS,
@@ -115,10 +121,78 @@ test("keeps what somebody has, and what acts, away from visitors", () => {
   const { seen, kept } = forVisitors(tiles);
   expect(seen.map((t) => t.kind)).toEqual(["note", "table", "weather"]);
   expect(kept.map((t) => t.kind)).toEqual(["mail", "tasks", "bank", "health", "ask"]);
+
+  // The calendar of who looks is nobody's on the web: only what the timeline has beside it is seen.
+  const calendar = { kind: "timeline", config: { calendar: true } };
+  const both = { kind: "timeline", config: { calendar: true, steps: [{ text: "Train" }] } };
+  expect(forVisitors([calendar, both])).toEqual({ seen: [both], kept: [calendar] });
 });
 
 test("counts the checks that need care, and says when one cannot wait", () => {
   const checks = (...said: string[]) => said.map((status) => ({ status }));
   expect(careOf(checks("ok", "off", "accepted", "unknown"))).toEqual({ count: 0, critical: false });
   expect(careOf(checks("ok", "warning", "critical"))).toEqual({ count: 2, critical: true });
+});
+
+describe("lists, votes, maps and buttons", () => {
+  const items = [
+    { id: "a", text: "Passports" },
+    { id: "b", text: "Shoes" },
+  ];
+
+  it("keeps the name of a line whose words change, and of those that move", () => {
+    expect(linesOf("Shoes\n\n Passports ", items)).toEqual([items[1], items[0]]);
+    expect(linesOf("Both passports\nShoes", items)).toEqual([{ id: "a", text: "Both passports" }, items[1]]);
+    expect(linesOf("Passports\nHat\nShoes", items)).toEqual([items[0], { text: "Hat" }, items[1]]);
+  });
+
+  it("puts what is ticked apart, by whom, and on the web without", () => {
+    const { left, done } = listed({ items }, [{ item: "b", by: "Nora" }]);
+    expect(left.map((i) => i.text)).toEqual(["Passports"]);
+    expect(done).toEqual([{ id: "b", text: "Shoes", by: "Nora" }]);
+    expect(listed({ items, done: ["a"] }).done.map((i) => i.id)).toEqual(["a"]);
+  });
+
+  it("counts votes, one's own apart", () => {
+    const { choices, votes } = counted({ items }, [
+      { item: "a", by: null },
+      { item: "a", by: "Nora" },
+      { item: "b", by: "Elias" },
+    ]);
+    expect(votes).toBe(3);
+    expect(choices[0]).toMatchObject({ mine: true, names: ["Nora"], votes: 2 });
+    expect(choices[1]).toMatchObject({ mine: false, names: ["Elias"], share: 1 / 3 });
+  });
+
+  it("puts a place on the map once, whether it is its own or that of the data", () => {
+    const porto = { name: "Porto", lat: 41.15, lon: -8.61, day: "2027-05-01", note: "By train" };
+    const lisbon = { name: "Lisbon", lat: 38.72, lon: -9.13 };
+    const values = [
+      { name: "stops", kind: "places", shape: {}, value: [porto, lisbon] },
+      { name: "town", kind: "place", shape: {}, value: lisbon },
+    ];
+    expect(pointsOf({ places: [porto], values: ["stops", "town", "gone"] }, values, (d) => d)).toEqual([
+      { lat: 41.15, lng: -8.61, label: "Porto", text: "2027-05-01 · By train" },
+      { lat: 38.72, lng: -9.13, label: "Lisbon" },
+    ]);
+  });
+
+  it("says what a button makes of data, within its limits", () => {
+    const guests = { name: "guests", kind: "number", value: 9, shape: { min: 1, max: 10 } };
+    const press = (by: object, value: object = {}) =>
+      pressed({ name: "", act: "value", ...by }, { ...guests, ...value });
+    expect(press({ add: 1 })).toBe(10);
+    expect(press({ add: 1 }, { value: 10 })).toBeUndefined();
+    expect(press({ add: 0.2 }, { value: 0.1, shape: {} })).toBe(0.3);
+    expect(press({ set: 4 })).toBe(4);
+    expect(press({}, { kind: "switch", value: true })).toBe(false);
+    expect(press({})).toBeUndefined();
+  });
+
+  it("wants a name and an aim for every button", () => {
+    expect(buttonsReady([])).toBe(false);
+    expect(buttonsReady([{ name: "Go", act: "page" }])).toBe(false);
+    expect(buttonsReady([{ name: " ", act: "ask", text: "What?" }])).toBe(false);
+    expect(buttonsReady([{ name: "Go", act: "ask", text: "What?" }])).toBe(true);
+  });
 });

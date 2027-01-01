@@ -158,7 +158,7 @@ export function LinksTile({ links, tone }: { links: TileLink[]; tone: string }) 
 }
 
 /** Looks at the time again, every so often. */
-function useTick(every: number, on = true) {
+export function useTick(every: number, on = true) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!on) return;

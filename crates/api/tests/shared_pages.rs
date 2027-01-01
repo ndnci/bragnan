@@ -906,3 +906,339 @@ async fn widgets_share_data_and_so_do_those_who_see_the_page() {
     let (s, _) = send(&app, &bob, "PATCH", &people_at, json!({ "value": 4 })).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
 }
+
+/// The only widget of this kind on a page, as this person sees it.
+async fn widget(app: &Router, w: &Who, page: &str, kind: &str) -> Value {
+    let (s, v) = send(app, w, "GET", page, Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let tiles = v["tiles"].as_array().unwrap();
+    tiles
+        .iter()
+        .find(|t| t["kind"] == kind)
+        .cloned()
+        .unwrap_or_default()
+}
+
+#[tokio::test]
+async fn people_tick_the_same_list_and_vote_each_for_themselves() {
+    let (app, ada, bob, home) = instance(true).await;
+    let (page, _) = trip(&app, &ada, &home).await;
+    let tiles = format!("{page}/tiles");
+    let put = async |body: Value| send(&app, &ada, "POST", &tiles, body).await;
+
+    // What cannot be is refused, and says where.
+    for (kind, config, field, code) in [
+        ("map", json!({}), "places", "required"),
+        (
+            "map",
+            json!({ "places": [{ "name": "Nowhere" }] }),
+            "places",
+            "invalid",
+        ),
+        ("map", json!({ "me": true, "way": "swim" }), "way", "invalid"),
+        (
+            "poll",
+            json!({ "text": "When?", "items": ["May"] }),
+            "items",
+            "required",
+        ),
+        ("poll", json!({ "items": ["May", "June"] }), "text", "required"),
+        ("buttons", json!({ "buttons": [] }), "buttons", "required"),
+        (
+            "buttons",
+            json!({ "buttons": [{ "name": "Go", "act": "delete" }] }),
+            "buttons",
+            "invalid",
+        ),
+        ("album", json!({}), "folder_id", "required"),
+        ("timeline", json!({}), "steps", "required"),
+        (
+            "timeline",
+            json!({ "steps": [{ "text": "Train", "day": "soon" }] }),
+            "steps",
+            "invalid",
+        ),
+    ] {
+        let (s, v) = put(json!({ "kind": kind, "config": config })).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{kind}: {v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code)),
+            "{kind}: {v}"
+        );
+    }
+    for tile in [
+        json!({ "kind": "checklist", "config": { "items": ["Passports", "Shoes"] } }),
+        json!({ "kind": "poll", "config": { "text": "When?", "items": ["May", "June"] } }),
+        json!({ "kind": "map", "config": { "me": true, "way": "walk",
+                "places": [{ "name": "Tower", "lat": 38.69, "lon": -9.21, "day": "2027-05-01" }] } }),
+        json!({ "kind": "buttons", "config": { "buttons": [{ "name": "Ask", "act": "ask", "text": "What to pack?" }] } }),
+    ] {
+        let (s, v) = put(tile).await;
+        assert!(s.is_success(), "{v}");
+    }
+    let list = widget(&app, &ada, &page, "checklist").await;
+    let poll = widget(&app, &ada, &page, "poll").await;
+    let list_at = format!("{tiles}/{}/items", list["id"].as_str().unwrap());
+    let poll_at = format!("{tiles}/{}/items", poll["id"].as_str().unwrap());
+    let line = |tile: &Value, i: usize| tile["config"]["items"][i]["id"].clone();
+    let (passports, shoes) = (line(&list, 0), line(&list, 1));
+    let (may, june) = (line(&poll, 0), line(&poll, 1));
+    let tick = json!({ "item": passports, "on": true });
+
+    // Nobody but her, until the page is shared; then he votes, and does not tick.
+    let (s, _) = send(&app, &bob, "PATCH", &list_at, tick.clone()).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (_, who) = send(&app, &ada, "GET", &format!("{page}/shares"), Value::Null).await;
+    let there = who["candidates"].as_array().unwrap();
+    let bob_id = there.iter().find(|c| c["name"] == "Bob").unwrap()["user_id"].clone();
+    let shares = format!("{page}/shares");
+    send(&app, &ada, "PUT", &shares, json!({ "user_id": bob_id })).await;
+    let (s, v) = send(&app, &bob, "PATCH", &list_at, tick.clone()).await;
+    assert_eq!(s, StatusCode::FORBIDDEN, "{v}");
+    for (w, choice) in [(&ada, &may), (&bob, &may), (&bob, &june)] {
+        let (s, v) = send(&app, w, "PATCH", &poll_at, json!({ "item": choice, "on": true })).await;
+        assert_eq!(s, StatusCode::OK, "{v}");
+    }
+    // His last vote took the place of the first; hers is still there.
+    let marks = widget(&app, &ada, &page, "poll").await["marks"].clone();
+    assert_eq!(
+        marks,
+        json!([{ "item": may, "by": null }, { "item": june, "by": "Bob" }])
+    );
+    // What is written of the page itself is still not his.
+    let (s, _) = send(&app, &bob, "PATCH", &poll_at, json!({ "add": "July" })).await;
+    assert!(!s.is_success());
+
+    // Both tick, and what one did the other keeps.
+    let change = json!({ "user_id": bob_id, "can_change": true });
+    send(&app, &ada, "PUT", &shares, change).await;
+    for (w, item) in [(&ada, &passports), (&bob, &shoes), (&bob, &passports)] {
+        let (s, v) = send(&app, w, "PATCH", &list_at, json!({ "item": item, "on": true })).await;
+        assert_eq!(s, StatusCode::OK, "{v}");
+    }
+    let marks = widget(&app, &bob, &page, "checklist").await["marks"].clone();
+    assert_eq!(
+        marks,
+        json!([{ "item": passports, "by": "Ada" }, { "item": shoes, "by": null }]),
+        "ticked once, by the first"
+    );
+    let (s, v) = send(&app, &bob, "PATCH", &list_at, json!({ "add": "  Sun   cream " })).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let now = widget(&app, &ada, &page, "checklist").await;
+    assert_eq!(now["config"]["items"][2]["text"], "Sun cream");
+
+    // A line whose words change stays ticked; one that goes takes its tick with it.
+    let config = json!({ "items": [{ "id": passports, "text": "Both passports" }] });
+    let at = format!("{tiles}/{}", list["id"].as_str().unwrap());
+    let (s, v) = send(&app, &ada, "PATCH", &at, json!({ "config": config })).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let now = widget(&app, &ada, &page, "checklist").await;
+    assert_eq!(now["marks"], json!([{ "item": passports, "by": null }]));
+
+    // On the web: the list with what is ticked and never by whom, the map without a position, no poll nor button.
+    let (s, put) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{put}");
+    let (_, v) = visit(&app, json!({ "slug": slug(&put) })).await;
+    let shown = v["page"]["shown"]["tiles"].as_array().unwrap();
+    let of = |kind: &str| shown.iter().find(|t| t["kind"] == kind);
+    assert_eq!(of("checklist").unwrap()["config"]["done"], json!([passports]));
+    assert_eq!(of("map").unwrap()["config"]["me"], Value::Null);
+    assert!(of("poll").is_none() && of("buttons").is_none(), "{v}");
+    assert!(!v.to_string().contains("Bob"), "{v}");
+}
+
+#[tokio::test]
+async fn a_timeline_shows_the_rows_of_a_table_and_its_visitors_only_the_steps() {
+    let (app, ada, _, _) = instance(true).await;
+    let day = |by: i64| (time::OffsetDateTime::now_utc().date() + time::Duration::days(by)).to_string();
+    let table = json!({ "name": "Secret plan", "fields": [
+        { "name": "What", "kind": "text" },
+        { "name": "Due", "kind": "date" },
+        { "name": "Why", "kind": "long_text" },
+        { "name": "Cost", "kind": "number" },
+    ] });
+    let (s, table) = send(&app, &ada, "POST", "/api/v1/tables", table).await;
+    assert_eq!(s, StatusCode::CREATED, "{table}");
+    let id = table["id"].as_str().unwrap();
+    let rows = json!({ "rows": [
+        { "cells": { "What": "Roof", "Due": day(20), "Why": "Before the rain", "Cost": 4321 } },
+        { "cells": { "What": "Gutters", "Due": day(5) } },
+        { "cells": { "What": "Survey", "Due": day(-9) } },
+        { "cells": { "What": "Someday" } },
+    ] });
+    let (s, v) = send(&app, &ada, "POST", &format!("/api/v1/tables/{id}/rows"), rows).await;
+    assert!(s.is_success(), "{v}");
+    let (_, page) = send(&app, &ada, "POST", PAGES, json!({ "name": "House" })).await;
+    let page = format!("{PAGES}/{}", page["id"].as_str().unwrap());
+    let put = async |config: Value| {
+        let body = json!({ "kind": "timeline", "config": config });
+        send(&app, &ada, "POST", &format!("{page}/tiles"), body).await
+    };
+
+    // The day is a column with a date, and what is read is in words.
+    for (config, field, code) in [
+        (json!({ "table_id": id }), "day_field", "required"),
+        (
+            json!({ "table_id": id, "day_field": "What" }),
+            "day_field",
+            "invalid",
+        ),
+        (
+            json!({ "table_id": id, "day_field": "Due", "note_field": "Cost" }),
+            "note_field",
+            "invalid",
+        ),
+    ] {
+        let (s, v) = put(config).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code)),
+            "{v}"
+        );
+    }
+    let (s, v) = put(json!({ "table_id": id, "day_field": "Due", "note_field": "Why",
+            "steps": [{ "day": day(1), "time": "9:30", "text": " Call the roofer " }] }))
+    .await;
+    assert!(s.is_success(), "{v}");
+    let config = widget(&app, &ada, &page, "timeline").await["config"].clone();
+    let key = |name: &str| {
+        let fields = table["fields"].as_array().unwrap();
+        fields.iter().find(|f| f["name"] == name).unwrap()["key"].clone()
+    };
+    assert_eq!(
+        (&config["day_field"], &config["note_field"]),
+        (&key("Due"), &key("Why"))
+    );
+    assert_eq!(
+        config["steps"],
+        json!([{ "day": day(1), "time": "09:30", "text": "Call the roofer" }])
+    );
+
+    // On the web: the steps, the closest to come first, then what is behind, and nothing else of the table.
+    let (s, put) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{put}");
+    let (_, v) = visit(&app, json!({ "slug": slug(&put) })).await;
+    assert_eq!(
+        v["page"]["shown"]["tiles"][0]["config"],
+        json!({ "steps": [
+            { "day": day(1), "time": "09:30", "text": "Call the roofer" },
+            { "at": day(5), "text": "Gutters" },
+            { "at": day(20), "text": "Roof", "note": "Before the rain" },
+            { "at": day(-9), "text": "Survey" },
+        ] })
+    );
+    let said = v.to_string();
+    assert!(
+        !said.contains(id) && !said.contains("Secret plan") && !said.contains("4321"),
+        "{said}"
+    );
+}
+
+#[tokio::test]
+async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays_off_the_web() {
+    let (app, ada, _, _) = instance(true).await;
+    let table = json!({ "name": "Secret plan", "fields": [
+        { "name": "Company", "kind": "text" },
+        { "name": "Price", "kind": "number" },
+        { "name": "Why", "kind": "long_text" },
+    ] });
+    let (s, table) = send(&app, &ada, "POST", "/api/v1/tables", table).await;
+    assert_eq!(s, StatusCode::CREATED, "{table}");
+    let id = table["id"].as_str().unwrap();
+    let rows = json!({ "rows": [
+        { "cells": { "Company": "North", "Price": 40, "Why": "Only for us" } },
+        { "cells": { "Company": "North", "Price": 2 } },
+        { "cells": { "Company": "South", "Price": 7 } },
+    ] });
+    let (s, v) = send(&app, &ada, "POST", &format!("/api/v1/tables/{id}/rows"), rows).await;
+    assert!(s.is_success(), "{v}");
+    let picture = photo(&app, &ada, "roof.png", 120).await;
+    let (_, page) = send(&app, &ada, "POST", PAGES, json!({ "name": "House" })).await;
+    let page = format!("{PAGES}/{}", page["id"].as_str().unwrap());
+    let put = async |kind: &str, config: Value| {
+        let body = json!({ "kind": kind, "config": config });
+        send(&app, &ada, "POST", &format!("{page}/tiles"), body).await
+    };
+
+    for (kind, config, field, code) in [
+        ("chart", json!({}), "table_id", "required"),
+        (
+            "chart",
+            json!({ "table_id": id, "chart": "cake" }),
+            "chart",
+            "invalid",
+        ),
+        // Long words are nothing to count by, and words nothing to add up.
+        (
+            "chart",
+            json!({ "table_id": id, "group_by": "Why" }),
+            "group_by",
+            "invalid",
+        ),
+        (
+            "chart",
+            json!({ "table_id": id, "measure": { "field": "Company", "measure": "sum" } }),
+            "measure",
+            "invalid",
+        ),
+        ("media", json!({}), "url", "required"),
+        ("media", json!({ "url": "javascript:alert(1)" }), "url", "invalid"),
+        (
+            "media",
+            json!({ "url": "https://me:secret@video.example/1" }),
+            "url",
+            "invalid",
+        ),
+        // A picture has nothing to play.
+        ("media", json!({ "file_id": picture }), "file_id", "invalid"),
+        ("timeline", json!({ "calendar": false }), "steps", "required"),
+    ] {
+        let (s, v) = put(kind, config).await;
+        assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{kind}: {v}");
+        assert_eq!(
+            (&v["fields"][0]["field"], &v["fields"][0]["code"]),
+            (&json!(field), &json!(code)),
+            "{kind}: {v}"
+        );
+    }
+
+    let measure = json!({ "field": "Price", "measure": "sum" });
+    for (kind, config) in [
+        (
+            "chart",
+            json!({ "table_id": id, "group_by": "Company", "measure": measure }),
+        ),
+        ("media", json!({ "url": "https://video.example/watch/1" })),
+        ("timeline", json!({ "calendar": true })),
+    ] {
+        let (s, v) = put(kind, config).await;
+        assert!(s.is_success(), "{kind}: {v}");
+    }
+
+    // On the web: what the chart counts, and neither the other columns, the media, nor the calendar.
+    let (s, put) = send(&app, &ada, "PUT", &format!("{page}/public"), json!({})).await;
+    assert_eq!(s, StatusCode::OK, "{put}");
+    let (_, v) = visit(&app, json!({ "slug": slug(&put) })).await;
+    let shown = v["page"]["shown"]["tiles"].as_array().unwrap();
+    assert_eq!(shown.len(), 1, "{v}");
+    let mut counted: Vec<(String, f64)> = shown[0]["config"]["table"]["summary"]["groups"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|g| {
+            (
+                g["value"].as_str().unwrap().to_owned(),
+                g["measures"][0].as_f64().unwrap(),
+            )
+        })
+        .collect();
+    counted.sort_by(|a, b| a.0.cmp(&b.0));
+    assert_eq!(counted, [("North".to_owned(), 42.0), ("South".to_owned(), 7.0)]);
+    let said = v.to_string();
+    assert!(
+        !said.contains("Only for us") && !said.contains("video.example"),
+        "{said}"
+    );
+}

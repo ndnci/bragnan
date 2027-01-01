@@ -463,6 +463,9 @@
   overflow: hidden;
   padding: 0;
 }
+.page-tile[data-kind="media"] .page-tile-body {
+  padding: 4px 12px 12px;
+}
 .page-image {
   display: block;
   width: 100%;
@@ -471,6 +474,29 @@
 }
 .page-clock time[data-over] {
   color: var(--accent);
+}
+
+.page-vote {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.page-vote > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+/* The widget is the frame of its map. */
+.page-tile:is([data-kind="map"], [data-kind="chart"]) .view-framed {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: none;
+}
+.page-tile[data-kind="album"] .view {
+  margin: 0;
 }
 
 /* The message box and the answer in a widget: the answer scrolls, the box stays under it. */

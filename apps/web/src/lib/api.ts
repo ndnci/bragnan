@@ -3285,9 +3285,10 @@ export const automationKeys = {
   runs: (id: string) => ["automations", id, "runs"] as const,
 };
 
-export function useAutomations() {
+export function useAutomations(enabled = true) {
   return useQuery({
     queryKey: automationKeys.all,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
     refetchInterval: LIVE_REREAD_MS,
   });
@@ -5601,6 +5602,17 @@ export function useWeatherPlaces(q: string, language: string) {
     staleTime: Infinity,
     placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET("/api/v1/weather/places", { params: { query: { q, language } } })),
+  });
+}
+
+/** Addresses and places by their name, from OpenStreetMap: only once they are asked for, with few questions a day (ADR-0288). */
+export function useFoundPlaces(q: string | null) {
+  return useQuery({
+    queryKey: ["places", q],
+    enabled: q !== null,
+    staleTime: Infinity,
+    retry: false,
+    queryFn: () => unwrap(api.GET("/api/v1/places", { params: { query: { q: q ?? "" } } })),
   });
 }
 

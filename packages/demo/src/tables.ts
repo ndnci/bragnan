@@ -313,14 +313,17 @@ export class DemoTables {
 
   private found(k: Kept, asked: Item): Row[] {
     const conditions = items(asked.conditions);
+    // What a widget of a page asks besides: all of these.
+    const also = items(asked.also);
     const words = plain(text(asked.search)).split(/\s+/).filter(Boolean);
     return k.rows.filter((row) => {
       if (words.length > 0) {
         const all = plain(k.fields.map((f) => this.said(f, row.cells[text(f.key)])).join(" "));
         if (!words.every((w) => all.includes(w))) return false;
       }
-      if (conditions.length === 0) return true;
       const holds = (c: Item) => this.holds(k, row, c);
+      if (!also.every(holds)) return false;
+      if (conditions.length === 0) return true;
       return asked.any === true ? conditions.some(holds) : conditions.every(holds);
     });
   }

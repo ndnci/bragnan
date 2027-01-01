@@ -910,6 +910,7 @@ pub fn router(state: AppState) -> Router {
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route("/weather", get(routes::weather::get))
         .route("/weather/places", get(routes::weather::places))
+        .route("/places", get(routes::places::find))
         .route("/pages", get(routes::pages::list).post(routes::pages::create))
         .route("/values", get(routes::values::list).post(routes::values::create))
         .route(
@@ -926,6 +927,10 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/pages/{id}/tiles/{tile_id}",
             axum::routing::patch(routes::pages::update_tile).delete(routes::pages::delete_tile),
+        )
+        .route(
+            "/pages/{id}/tiles/{tile_id}/items",
+            axum::routing::patch(routes::pages::change_item),
         )
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
         .route(

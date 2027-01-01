@@ -107,6 +107,53 @@ export const useRemoveTile = (page: string) =>
     ),
   );
 
+/** One tick, one vote, a new line or one that goes. */
+export type ItemChange = Schemas["PageItemRequest"] & { tile: string };
+
+/** The page as it will be once a line is ticked or a vote is given: on screen before the server answers. */
+function marked(page: Page, { tile, item, on }: ItemChange): Page {
+  if (!item || typeof on !== "boolean") return page;
+  return {
+    ...page,
+    tiles: page.tiles.map((t) => {
+      if (t.id !== tile) return t;
+      const poll = t.kind === "poll";
+      const many = (t.config as { many?: boolean }).many === true;
+      const others = t.marks.filter((m) =>
+        // A line is ticked for everyone; a vote is one's own, and takes the place of the last one.
+        poll ? !!m.by || (many ? m.item !== item : false) : m.item !== item,
+      );
+      return { ...t, marks: on ? [...others, { item, by: null }] : others };
+    }),
+  };
+}
+
+export function useChangeItem(id: string) {
+  const qc = useQueryClient();
+  const key = pageKeys.one(id);
+  const mutationKey = ["page-items", id];
+  return useMutation({
+    mutationKey,
+    scope: { id: `page-items-${id}` },
+    mutationFn: ({ tile, ...body }: ItemChange) =>
+      unwrap(
+        api.PATCH("/api/v1/pages/{id}/tiles/{tile_id}/items", {
+          params: { path: { id, tile_id: tile } },
+          body,
+        }),
+      ),
+    onMutate: async (change) => {
+      await qc.cancelQueries({ queryKey: key });
+      qc.setQueryData<Page>(key, (page) => page && marked(page, change));
+    },
+    // Several lines ticked one after the other: what the server says after the first does not untick the second.
+    onSuccess: (page) => {
+      if (qc.isMutating({ mutationKey }) === 1) took(qc, page);
+    },
+    onError: () => qc.invalidateQueries({ queryKey: key }),
+  });
+}
+
 /** Puts the tiles where they were left: on screen at once, one change after another. */
 export function useArrange(id: string) {
   const qc = useQueryClient();

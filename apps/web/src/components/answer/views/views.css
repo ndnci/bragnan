@@ -561,6 +561,14 @@
   fill: var(--chart-5);
   stroke: var(--surface);
 }
+/* Where the person is: blue on every map, unlike any place. */
+.view-here circle:first-child {
+  fill: rgb(26 115 232 / 0.24);
+}
+.view-here circle:nth-child(2) {
+  fill: #1a73e8;
+  stroke: var(--surface);
+}
 .view-point text {
   fill: var(--ink);
   stroke: var(--surface);

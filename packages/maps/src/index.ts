@@ -18,6 +18,8 @@ export interface Spot {
 
 export interface Streets {
   points: Spot[];
+  /** Where the person is, when their device says so: it moves without the map being drawn again (`here`). */
+  here?: Spot | null;
   /** The points in their order are the stops of a way: a line goes from one to the next. */
   way: boolean;
   dark: boolean;
@@ -27,7 +29,7 @@ export interface Streets {
   words: Record<string, string>;
 }
 
-export type Order = { show: Streets } | { go: number };
+export type Order = { show: Streets } | { go: number } | { here: Spot | null };
 export type News = { news: "ready" | "failed" } | { news: "chosen"; point: number };
 
 /** What came from the page, or nothing: other scripts write to a window too. */

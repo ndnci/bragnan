@@ -3,14 +3,31 @@
 import contract from "../../../contracts/page-tiles.json";
 import { inOrder, type Place } from "./grid";
 import { parseMarkdown } from "./markdown";
-import { blankNames, type FollowedColumn } from "./values";
-import { readView } from "./views";
+import {
+  blankNames,
+  placeOf,
+  placesOf,
+  within,
+  type FollowedColumn,
+  type NamedPlace,
+  type Worth,
+} from "./values";
+import type { ChartLooks } from "./tableChart";
+import type { TileStep } from "./timeline";
+import { readView, type MapPoint, type MapView } from "./views";
 
 export const TILE_KINDS = [
   "answer",
   "note",
   "table",
+  "chart",
   "values",
+  "map",
+  "timeline",
+  "checklist",
+  "poll",
+  "buttons",
+  "album",
   "app",
   "agenda",
   "tasks",
@@ -32,6 +49,7 @@ export const TILE_KINDS = [
   "countdown",
   "timer",
   "image",
+  "media",
   "spending",
   "health",
   "bank",
@@ -65,8 +83,14 @@ export const isTileKind = (kind: string): kind is TileKind =>
 export const { columns: TABLE_COLUMNS, rows: TABLE_ROWS } = contract.table;
 
 /** What visitors of a page on the web would see, and what stays out of it (ADR-0270). */
-export function forVisitors<T extends { kind: string }>(tiles: readonly T[]): { seen: T[]; kept: T[] } {
-  const seen = (t: T) => RULES.get(t.kind)?.public === true;
+export function forVisitors<T extends { kind: string; config?: unknown }>(
+  tiles: readonly T[],
+): { seen: T[]; kept: T[] } {
+  // A timeline that only shows a calendar shows that of whoever looks: a visitor has none here.
+  const theirs = ({ calendar, steps, values, table_id }: TileConfig) =>
+    !!calendar && !steps && !values && !table_id;
+  const seen = (t: T) =>
+    RULES.get(t.kind)?.public === true && !(t.kind === "timeline" && theirs(configOf(t.config)));
   return { seen: tiles.filter(seen), kept: tiles.filter((t) => !seen(t)) };
 }
 
@@ -96,7 +120,7 @@ export const startTiles = (start: Start): (Place & { kind: string })[] =>
   });
 
 /** What a tile holds, as the server gives it. */
-export interface TileConfig {
+export interface TileConfig extends ChartLooks {
   text?: string;
   run_id?: string;
   table_id?: string;
@@ -115,6 +139,8 @@ export interface TileConfig {
   /** Of a timer. */
   minutes?: number;
   file_id?: string;
+  /** Of a video or a sound that is not one of the files: its page on the site that plays it. */
+  url?: string;
   /** Data that widgets share, by name (`values.ts`): what a widget of data shows, and what the formulas of an answer follow. */
   values?: string[];
   follows?: string[];
@@ -123,10 +149,60 @@ export interface TileConfig {
   /** Of the weather and of a countdown, in the place of their own. */
   place_value?: string;
   day_value?: string;
+  /** Of a map: its own places. Those of the data are in `values`. */
+  places?: NamedPlace[];
+  way?: MapView["way"];
+  /** The device says where it is, to this map only. */
+  me?: boolean;
+  /** Of a timeline (`timeline.ts`): its own steps, and the columns of a table it reads. */
+  steps?: TileStep[];
+  day_field?: string;
+  what_field?: string;
+  note_field?: string;
+  /** Only what is still to come. */
+  coming?: boolean;
+  /** The events of whoever looks at it, too. */
+  calendar?: boolean;
+  /** The lines of a checklist, the choices of a poll. */
+  items?: TileItem[];
+  /** Of a poll: several choices each. */
+  many?: boolean;
+  /** Of a checklist on the web: what is ticked. */
+  done?: string[];
+  buttons?: TileButton[];
+  /** Of an album, of the explorer, and of a shortcut to a folder. */
   folder_id?: string;
   /** Of the explorer: it opens on the folder left last, on this device. */
   last?: true;
 }
+/** A line of a checklist, or a choice of a poll; without `id`, a new one. */
+export interface TileItem {
+  id?: string;
+  text: string;
+}
+/** What a button does (ADR-0288). */
+export const ACTS = ["page", "value", "ask", "automation"] as const;
+export type Act = (typeof ACTS)[number];
+export interface TileButton {
+  name: string;
+  act: Act;
+  page_id?: string;
+  automation_id?: string;
+  /** What is put in the message to Bragnan. */
+  text?: string;
+  /** The data it changes, by name: `add` to a number, `set` anything else. A yes or no turns when neither is there. */
+  value?: string;
+  add?: number;
+  set?: unknown;
+}
+/** Lines of a checklist, choices of a poll, and the words of one (`crates/pages/src/items.rs`). */
+export const MOST_ITEMS = 100;
+export const MOST_OPTIONS = 20;
+export const ITEM_WORDS = 200;
+/** Buttons of one widget at most (`MAX_BUTTONS`). */
+export const MOST_BUTTONS = 12;
+/** How a way is gone, as in the maps of an answer. */
+export const WAYS = ["walk", "bike", "car", "transit"] as const;
 /** A site of a widget of shortcuts. */
 export interface TileLink {
   name: string;
@@ -254,4 +330,121 @@ export { inOrder };
 export function careOf(checks: readonly { status: string }[]): { count: number; critical: boolean } {
   const found = checks.filter((c) => c.status === "critical" || c.status === "warning");
   return { count: found.length, critical: found.some((c) => c.status === "critical") };
+}
+
+/** One tick or one vote; `by` is missing when it is the reader's own. */
+export interface Mark {
+  item: string;
+  by?: string | null;
+}
+
+export interface Listed {
+  id: string;
+  text: string;
+  /** Who ticked it, when it is somebody else. */
+  by: string | null;
+}
+
+/** The lines still to do, in their order, and those that are done. */
+export function listed(config: TileConfig, marks: readonly Mark[] = []): { left: Listed[]; done: Listed[] } {
+  const by = new Map(marks.map((m) => [m.item, m.by ?? null]));
+  const ticked = new Set([...by.keys(), ...(config.done ?? [])]);
+  const all = (config.items ?? []).map((i) => {
+    const id = i.id ?? i.text;
+    return { id, text: i.text, by: by.get(id) ?? null };
+  });
+  return { left: all.filter((i) => !ticked.has(i.id)), done: all.filter((i) => ticked.has(i.id)) };
+}
+
+export interface Counted {
+  id: string;
+  text: string;
+  /** The reader chose it. */
+  mine: boolean;
+  /** The others who did. */
+  names: string[];
+  votes: number;
+  /** From 0 to 1, of all the votes. */
+  share: number;
+}
+
+/** What a poll says so far: who chose what, and how many votes there are. */
+export function counted(
+  config: TileConfig,
+  marks: readonly Mark[] = [],
+): { choices: Counted[]; votes: number } {
+  const choices = (config.items ?? []).map((i) => {
+    const those = marks.filter((m) => m.item === i.id);
+    return {
+      id: i.id ?? i.text,
+      text: i.text,
+      mine: those.some((m) => m.by === null || m.by === undefined),
+      names: those.flatMap((m) => (m.by ? [m.by] : [])),
+      votes: those.length,
+      share: marks.length ? those.length / marks.length : 0,
+    };
+  });
+  return { choices, votes: marks.length };
+}
+
+/** Where a map puts its points: its own places, then those of the data it follows, each once. */
+export function pointsOf(
+  config: TileConfig,
+  values: readonly Worth[],
+  day: (iso: string) => string,
+): MapPoint[] {
+  const shared = (config.values ?? []).flatMap((name) => {
+    const worth = values.find((v) => v.name === name)?.value;
+    const one = placeOf(worth);
+    return one ? [one] : placesOf(worth);
+  });
+  const seen = new Set<string>();
+  return [...(config.places ?? []), ...shared].flatMap((p) => {
+    const key = `${p.name}/${p.lat}/${p.lon}`;
+    if (seen.has(key)) return [];
+    seen.add(key);
+    const text = [p.day && day(p.day), p.note].filter(Boolean).join(" · ");
+    return [{ lat: p.lat, lng: p.lon, label: p.name, ...(text && { text }) }];
+  });
+}
+
+/** What data is worth once a button is pressed; `undefined` when the button changes nothing. */
+export function pressed(button: TileButton, value: Worth): unknown {
+  if (button.add !== undefined) {
+    if (value.kind !== "number") return undefined;
+    const now = typeof value.value === "number" ? value.value : 0;
+    // 0.1 + 0.2 is 0.3 here.
+    const then = within(Number((now + button.add).toFixed(10)), value.shape);
+    return then === value.value ? undefined : then;
+  }
+  if (button.set !== undefined) return button.set;
+  return value.kind === "switch" ? value.value !== true : undefined;
+}
+
+/** Every button has a name and what it needs. */
+export const buttonsReady = (buttons: readonly TileButton[] = []): boolean =>
+  buttons.length > 0 &&
+  buttons.every(
+    (b) =>
+      b.name.trim() !== "" &&
+      { page: b.page_id, automation: b.automation_id, ask: b.text?.trim(), value: b.value }[b.act],
+  );
+
+/** The lines somebody wrote, one under the other. One that was there keeps its name, and so what was ticked: the same words, or
+ *  the same place when only words changed. */
+export function linesOf(text: string, was: readonly TileItem[] = []): TileItem[] {
+  const words = text
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const free = [...was];
+  const take = (find: (i: TileItem) => boolean) => {
+    const at = free.findIndex(find);
+    return at < 0 ? undefined : free.splice(at, 1)[0];
+  };
+  const kept = words.map((w) => take((i) => i.text === w)?.id);
+  return words.map((w, i) => {
+    const id = kept[i] ?? (words.length === was.length ? take((x) => x.id === was[i]?.id)?.id : undefined);
+    return id ? { id, text: w } : { text: w };
+  });
 }

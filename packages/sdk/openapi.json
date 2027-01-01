@@ -29080,6 +29080,83 @@
         }
       }
     },
+    "/api/v1/pages/{id}/tiles/{tile_id}/items": {
+      "patch": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "changePageItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Ticks, adds or takes away one line of a checklist, or votes in a poll",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/people": {
       "get": {
         "tags": [
@@ -29373,6 +29450,75 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/places": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "findPlaces",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "An address, or the name of a place.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoundPlace"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -57794,6 +57940,31 @@
           }
         }
       },
+      "FoundPlace": {
+        "type": "object",
+        "required": [
+          "name",
+          "address",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "FoundRequest": {
         "type": "object",
         "required": [
@@ -68386,6 +68557,55 @@
           }
         }
       },
+      "PageItemRequest": {
+        "type": "object",
+        "description": "One thing to do with one line: tick it (`on`), take it away (`remove`), or write a new one (`add`).",
+        "properties": {
+          "add": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The words of a new line, after the others."
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "on": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Ticked, or voted for; `false` takes it back."
+          },
+          "remove": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PageMark": {
+        "type": "object",
+        "description": "One person's tick or vote.",
+        "required": [
+          "item"
+        ],
+        "properties": {
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who did it, when it is not the caller."
+          },
+          "item": {
+            "type": "string",
+            "description": "The line or the choice, as `config` calls it."
+          }
+        }
+      },
       "PagePicture": {
         "type": "object",
         "description": "What a page has behind it.",
@@ -68595,7 +68815,8 @@
           "x",
           "y",
           "w",
-          "h"
+          "h",
+          "marks"
         ],
         "properties": {
           "colour": {
@@ -68619,6 +68840,13 @@
           "kind": {
             "type": "string",
             "description": "One of `contracts/page-tiles.json`."
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageMark"
+            },
+            "description": "Of a checklist or a poll: what was ticked, and who voted. Not in a list of pages."
           },
           "title": {
             "type": [
@@ -71389,7 +71617,7 @@
           },
           "config": {
             "type": "object",
-            "description": "What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,\nof a table `table`."
+            "description": "What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,\nof a table or its chart `table`; of a timeline `steps`."
           },
           "h": {
             "type": "integer",
