@@ -14,6 +14,7 @@ use std::time::Duration;
 
 use bragnan_automations::brief::{self, Brief, Day, NewBrief, Source};
 use bragnan_automations::gather::{self, Gathers, InBrief};
+use bragnan_automations::of_spaces::{self, Spaces};
 use bragnan_automations::{self as automations, Action, Definition, Status, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
@@ -359,7 +360,8 @@ static BRIEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   matters today. What is not given stays as it is; at first: 07:30, Monday to Friday, \
                   calendar, tasks, reminders and inbox. `on: false` pauses it. It can also tell what the user's automations \
                   ask, in one message and one request instead of several: `gathers` for all that come around its time, \
-                  `tells` and `leaves_out` for some of them.",
+                  `tells` and `leaves_out` for some of them. In the same way it tells what the automations of the user's shared \
+                  spaces answered before it, all their spaces at first: `spaces`.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -386,9 +388,17 @@ static BRIEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "type": "string", "enum": Gathers::ALL,
                 "description": "The automations it tells by itself: those that come at the same time, or within one, two or three hours. chosen (at first): only those put there one by one"
             },
+            "spaces": {
+                "type": "string", "enum": ["all", "only", "none"],
+                "description": "The shared spaces whose automations it tells too, as near its time as gathers says: all, only those of only_spaces, or none"
+            },
+            "only_spaces": {
+                "type": "array", "minItems": 1, "maxItems": of_spaces::MOST_SPACES, "items": { "type": "string", "maxLength": 120 },
+                "description": "The names of these spaces, with only"
+            },
             "tells": {
                 "type": "array", "maxItems": gather::MOST, "items": { "type": "string", "format": "uuid" },
-                "description": "Automations to tell in the brief, on the days both come: those that ask you something, once a day at most"
+                "description": "Automations to tell in the brief, on the days both come: those that ask you something, once a day at most; also one of a shared space, that answers before the brief"
             },
             "leaves_out": {
                 "type": "array", "maxItems": 50, "items": { "type": "string", "format": "uuid" },
@@ -413,6 +423,9 @@ struct Wanted {
     words: Option<String>,
     past_limits: Option<bool>,
     gathers: Option<Gathers>,
+    spaces: Option<Spaces>,
+    #[serde(default)]
+    only_spaces: Vec<String>,
     #[serde(default)]
     tells: Vec<Uuid>,
     #[serde(default)]
@@ -421,7 +434,7 @@ struct Wanted {
 
 impl Wanted {
     /// What it asks for, over what is there or the first choices.
-    fn over(self, there: Option<&Brief>) -> NewBrief {
+    fn over(self, there: Option<&Brief>, named: Vec<Uuid>) -> NewBrief {
         NewBrief {
             time: self
                 .time
@@ -438,8 +451,37 @@ impl Wanted {
             words: self.words.or_else(|| there.and_then(|b| b.words.clone())),
             past_limits: self.past_limits,
             gathers: self.gathers,
+            // Naming some is choosing them.
+            spaces: self.spaces.or((!named.is_empty()).then_some(Spaces::Only)),
+            space_ids: Some(named),
         }
     }
+}
+
+/// The shared spaces of the caller that have these names.
+async fn shared_spaces(tx: &mut Tx, names: &[String]) -> Result<Vec<Uuid>, ToolError> {
+    if names.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mine: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, name FROM workspaces WHERE id = ANY (app_workspaces()) AND kind <> 'personal' ORDER BY name",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let mut found = Vec::new();
+    for name in names {
+        let same = |n: &str| n.trim().to_lowercase() == name.trim().to_lowercase();
+        let Some((id, _)) = mine.iter().find(|(_, n)| same(n)) else {
+            let all: Vec<&str> = mine.iter().map(|(_, n)| n.as_str()).collect();
+            return Err(ToolError::Invalid(format!(
+                "the user has no shared space named {name:?}; theirs are: {}",
+                json!(all)
+            )));
+        };
+        found.push(*id);
+    }
+    Ok(found)
 }
 
 impl Tool for SetBrief {
@@ -473,16 +515,22 @@ impl Tool for SetBrief {
                     subject: None,
                 });
             }
-            let b = brief::set(&mut tx, &wanted.over(there.as_ref()), true, now)
+            let named = shared_spaces(&mut tx, &wanted.only_spaces).await?;
+            let b = brief::set(&mut tx, &wanted.over(there.as_ref(), named), true, now)
                 .await
                 .map_err(tool_error)?;
             // Once the brief is there, with its days.
             for (id, told) in placed {
-                gather::choose(&mut tx, id, Some(told)).await.map_err(|e| {
+                let of_space = b.from_spaces.iter().find(|a| a.automation_id == id);
+                let chosen = match of_space {
+                    Some(a) => of_spaces::choose(&mut tx, a.workspace_id, id, Some(told), now).await,
+                    None => gather::choose(&mut tx, id, Some(told)).await.map(drop),
+                };
+                chosen.map_err(|e| {
                     if e.kind == ErrorKind::Validation {
                         ToolError::Invalid(format!(
                             "the brief cannot tell the automation {id}: only one that asks you something, once a day at most, on a \
-                             day of the brief, and not only when something is new"
+                             day of the brief, and not only when something is new; one of a shared space, only when it comes before the brief"
                         ))
                     } else {
                         tool_error(e)
@@ -505,7 +553,7 @@ impl Tool for SetBrief {
                     format!(
                         "The morning brief is on: {}. Next one: {}. The user changes it in \
                          [My Bragnan, Morning brief](/account/brief).",
-                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "past_limits": b.past_limits, "gathers": b.gathers, "timezone": b.timezone }),
+                        json!({ "time": b.time, "days": b.days, "reads": b.reads, "words": b.words, "past_limits": b.past_limits, "gathers": b.gathers, "spaces": b.spaces, "from_spaces": b.from_spaces, "timezone": b.timezone }),
                         b.next_at.map(|t| t.to_string()).unwrap_or_default()
                     ),
                     said!("Set the morning brief."),

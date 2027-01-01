@@ -84,6 +84,8 @@ fn wanted(time: &str, reads: &[Source], words: Option<&str>) -> NewBrief {
         words: words.map(str::to_owned),
         past_limits: None,
         gathers: None,
+        spaces: None,
+        space_ids: None,
     }
 }
 

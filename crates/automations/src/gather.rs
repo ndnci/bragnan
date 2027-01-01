@@ -15,6 +15,7 @@ use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::brief::{self, Day};
+use crate::of_spaces::Spaces;
 use crate::{Action, Automation, Schedule, Status, Trigger, care, from_jiff, schedule, to_jiff};
 
 /// What comes this close to the brief is proposed to the person.
@@ -81,18 +82,39 @@ pub(crate) struct Meeting {
     time: Time,
     tz: TimeZone,
     gathers: Gathers,
+    spaces: Spaces,
+    space_ids: Vec<Uuid>,
 }
 
 impl Meeting {
     pub(crate) fn of(automation: Uuid, config: &Value, timezone: &str) -> Option<Self> {
-        let (days, (hour, minute), gathers) = brief::plan(config)?;
+        let plan = brief::plan(config)?;
+        let (hour, minute) = plan.at;
         Some(Self {
             automation,
-            days,
+            days: plan.days,
             time: Time::new(i8::try_from(hour).ok()?, i8::try_from(minute).ok()?, 0, 0).ok()?,
             tz: schedule::zone(timezone).ok()?,
-            gathers,
+            gathers: plan.gathers,
+            spaces: plan.spaces,
+            space_ids: plan.space_ids,
         })
+    }
+
+    /// Whether something that comes at `at` is around the brief of `brief_at`, as the person chose.
+    pub(crate) fn reaches(&self, at: OffsetDateTime, brief_at: OffsetDateTime) -> bool {
+        self.gathers
+            .within()
+            .is_some_and(|within| (at - brief_at).abs() <= within)
+    }
+
+    /// Whether it tells what the automations of this shared space answer (ADR-0274).
+    pub(crate) fn takes(&self, space: Uuid) -> bool {
+        match self.spaces {
+            Spaces::All => true,
+            Spaces::Only => self.space_ids.contains(&space),
+            Spaces::None => false,
+        }
     }
 
     fn date(&self, at: OffsetDateTime) -> Date {
@@ -142,7 +164,8 @@ const COLUMNS: &str =
 
 impl Candidate {
     /// Its times, when it can be told in a brief: it asks the assistant something and tells the answer each time. One that
-    /// speaks only when something is new, signs in somewhere or answers a shared space keeps a request of its own.
+    /// speaks only when something is new, signs in somewhere or answers a shared space keeps a request of its own; the brief of each
+    /// member quotes what the last one answered (`of_spaces`).
     fn times(&self) -> Option<Schedule> {
         if self.trigger != Trigger::Schedule
             || self.action != Action::AgentRun
@@ -168,30 +191,14 @@ impl Candidate {
         let Some(times) = self.times() else {
             return Vec::new();
         };
-        let after = after.max(self.starts_at - Duration::seconds(1));
-        let coming: Vec<OffsetDateTime> = times
-            .after(to_jiff(after), AHEAD)
-            .into_iter()
-            .map(from_jiff)
-            .take_while(|t| self.ends_at.is_none_or(|end| *t <= end))
-            .collect();
-        if coming.windows(2).any(|w| brief.date(w[0]) == brief.date(w[1])) {
-            return Vec::new();
-        }
-        coming
-            .into_iter()
-            .filter_map(|t| Some((t, brief.on_the_day_of(t)?)))
-            .collect()
+        met(&times, (self.starts_at, self.ends_at), brief, after)
     }
 
     /// Whether the brief that comes at `brief_at` tells the one of `at`, the same day.
     fn told(&self, brief: &Meeting, at: OffsetDateTime, brief_at: OffsetDateTime) -> bool {
         match self.in_brief {
             Some(chosen) => chosen,
-            None => brief
-                .gathers
-                .within()
-                .is_some_and(|within| (at - brief_at).abs() <= within),
+            None => brief.reaches(at, brief_at),
         }
     }
 
@@ -221,8 +228,31 @@ impl Candidate {
     }
 }
 
+/// Times after an instant on days when the brief comes, each with that of the brief; nothing for what comes several times a day.
+pub(crate) fn met(
+    times: &Schedule,
+    (starts_at, ends_at): (OffsetDateTime, Option<OffsetDateTime>),
+    brief: &Meeting,
+    after: OffsetDateTime,
+) -> Vec<(OffsetDateTime, OffsetDateTime)> {
+    let after = after.max(starts_at - Duration::seconds(1));
+    let coming: Vec<OffsetDateTime> = times
+        .after(to_jiff(after), AHEAD)
+        .into_iter()
+        .map(from_jiff)
+        .take_while(|t| ends_at.is_none_or(|end| *t <= end))
+        .collect();
+    if coming.windows(2).any(|w| brief.date(w[0]) == brief.date(w[1])) {
+        return Vec::new();
+    }
+    coming
+        .into_iter()
+        .filter_map(|t| Some((t, brief.on_the_day_of(t)?)))
+        .collect()
+}
+
 /// The brief of a person that is on, with its times.
-async fn meeting<'e>(db: impl sqlx::PgExecutor<'e>, user: Uuid) -> Result<Option<Meeting>, Error> {
+pub(crate) async fn meeting<'e>(db: impl sqlx::PgExecutor<'e>, user: Uuid) -> Result<Option<Meeting>, Error> {
     let row: Option<(Uuid, Value, String)> = sqlx::query_as(
         "SELECT id, action_config, timezone FROM automations
          WHERE user_id = $1 AND purpose = 'brief' AND status = 'active'",

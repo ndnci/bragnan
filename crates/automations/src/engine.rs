@@ -28,6 +28,7 @@ use bragnan_sandbox::{RunRequest, RunResult};
 
 use crate::gather;
 use crate::later::{self, Work};
+use crate::of_spaces;
 use crate::script::{self, End, Place};
 use crate::uses::Use;
 use crate::{
@@ -358,7 +359,8 @@ enum Outcome {
     Cancel(&'static str),
     /// Try again later without counting an attempt (busy, or too many agent runs right now).
     Later(&'static str),
-    /// It waits until this time, for this reason: the morning brief of that day tells it, or a limit begins again then.
+    /// It waits until this time, for this reason: the morning brief of that day tells it, a brief waits for what shared spaces are being
+    /// answered, or a limit begins again then.
     Waits(OffsetDateTime, &'static str),
     /// This request, of the morning brief, does it.
     WithBrief(Uuid),
@@ -659,12 +661,20 @@ async fn run_one(
                     return Ok(Outcome::Skip("feature_off"));
                 }
                 let brief = (c.automation_id, &c.action_config, c.timezone.as_str());
-                let asked = crate::brief::compose(pool, c.user_id, brief, c.scheduled_for).await?;
+                // An answer of a shared space that it tells is being written: a few minutes, no more (ADR-0274).
+                if matches!(c.trigger.as_str(), "schedule" | "catch_up")
+                    && let Some(plan) = gather::Meeting::of(brief.0, brief.1, brief.2)
+                    && let Some(at) = of_spaces::waits(pool, c.user_id, &plan, c.scheduled_for, now).await?
+                {
+                    return Ok(Outcome::Waits(at, "waits_for_spaces"));
+                }
+                let asked = crate::brief::compose(pool, c.user_id, brief, (c.id, c.scheduled_for)).await?;
                 if let Some(asked) = &asked {
                     // Before it starts: those it does not tell work alone.
-                    sqlx::query("UPDATE automation_runs SET input = $2 WHERE id = $1")
+                    sqlx::query("UPDATE automation_runs SET input = $2, outside_content = outside_content OR $3 WHERE id = $1")
                         .bind(c.id)
                         .bind((!asked.with.is_empty()).then(|| json!({ "with": asked.with })))
+                        .bind(asked.outside)
                         .execute(pool)
                         .await
                         .map_err(db_err)?;
@@ -1594,20 +1604,20 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
                     let more = bragnan_notify::text::texts(&locale).automation.stopped;
                     answer = bragnan_notify::ending_with(&answer, more);
                 }
-                bragnan_notify::notify_system(
-                    pool,
-                    New {
-                        user_id: user,
-                        kind: "automation.result",
-                        title: name.clone(),
-                        body: Some(answer),
-                        subject,
-                        priority: Priority::Normal,
-                        group_key: None,
-                        dedup_key: Some(format!("automation.result:{id}")),
-                    },
-                )
-                .await?;
+                let notice = New {
+                    user_id: user,
+                    kind: "automation.result",
+                    title: name.clone(),
+                    body: Some(answer),
+                    subject,
+                    priority: Priority::Normal,
+                    group_key: None,
+                    dedup_key: Some(format!("automation.result:{id}")),
+                };
+                // One that answers a space, told in its owner's brief as in that of the others (ADR-0274).
+                if !of_spaces::hold(pool, run, &notice, now).await? {
+                    bragnan_notify::notify_system(pool, notice).await?;
+                }
             }
         }
         if status == "failed" {
@@ -1631,6 +1641,7 @@ pub async fn tick(db: &Db, starter: &dyn RunStarter) -> Result<Stats, Error> {
     stats.retried = s.retried;
     stats.failed = s.failed;
     reconcile(db.system(), now).await?;
+    of_spaces::release(db.system(), starter.briefs(), now).await?;
     Ok(stats)
 }
 

@@ -1412,6 +1412,10 @@ pub fn router(state: AppState) -> Router {
             axum::routing::put(routes::threads::tell_of_automation),
         )
         .route(
+            "/workspaces/{id}/automations/{automation_id}/in-brief",
+            axum::routing::put(routes::threads::set_in_brief),
+        )
+        .route(
             "/workspaces/{id}/guidance",
             get(routes::guidance::get_space).put(routes::guidance::set_space),
         )

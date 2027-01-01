@@ -1346,6 +1346,8 @@ async fn the_brief_tells_what_comes_around_its_time() {
         words: None,
         past_limits: None,
         gathers,
+        spaces: None,
+        space_ids: None,
     };
     let b = brief::set(&mut tx, &wanted(None), false, made).await.unwrap();
     assert_eq!(b.gathers, Gathers::Chosen);
@@ -1488,6 +1490,8 @@ async fn what_comes_close_to_the_brief_is_proposed_once() {
         words: None,
         past_limits: None,
         gathers: None,
+        spaces: None,
+        space_ids: None,
     };
     let b = brief::set(&mut tx, &wanted, false, made).await.unwrap();
     tx.commit().await.unwrap();

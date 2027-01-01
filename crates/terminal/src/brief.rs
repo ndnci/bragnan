@@ -18,11 +18,17 @@ pub struct Wanted {
     pub words: Option<String>,
     pub past_limits: Option<bool>,
     pub gathers: Option<String>,
+    /// Which shared spaces, and those named with `only`.
+    pub spaces: Option<(&'static str, Vec<String>)>,
 }
 
 impl Wanted {
     /// Over what is there, or what a first brief looks like.
     fn over(self, there: &Value) -> Value {
+        let (spaces, ids) = match self.spaces {
+            Some((which, ids)) => (Some(json!(which)), Some(json!(ids))),
+            None => (None, None),
+        };
         let or = |given: Option<Value>, key: &str, first: Value| {
             given.unwrap_or_else(|| {
                 // No brief yet, or a server that does not say this one.
@@ -42,6 +48,8 @@ impl Wanted {
             "words": or(self.words.map(|w| json!(w)), "words", Value::Null),
             "past_limits": or(self.past_limits.map(|p| json!(p)), "past_limits", json!(true)),
             "gathers": or(self.gathers.map(|g| json!(g)), "gathers", json!("chosen")),
+            "spaces": or(spaces, "spaces", json!("all")),
+            "space_ids": or(ids, "space_ids", json!([])),
         })
     }
 }
@@ -92,6 +100,16 @@ fn said(brief: &Value) -> String {
     };
     if !gathers.is_empty() {
         lines.push(format!("Tells what your automations ask {gathers} of it."));
+    }
+    let shared: Vec<String> = brief["from_spaces"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|a| a["stands"] == "told")
+        .map(|a| format!("{} ({})", clean(text(a, "name")), clean(text(a, "space"))))
+        .collect();
+    if !shared.is_empty() {
+        lines.push(format!("From your shared spaces: {}.", shared.join(", ")));
     }
     if brief["past_limits"] == false {
         lines.push("It stops at the limits of one request, with what it has.".to_owned());

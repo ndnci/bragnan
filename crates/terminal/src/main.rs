@@ -596,6 +596,9 @@ enum BriefCmd {
         /// same_time, one_hour, two_hours or three_hours
         #[arg(long, value_parser = ["chosen", "same_time", "one_hour", "two_hours", "three_hours"])]
         gathers: Option<String>,
+        /// The shared spaces whose automations it tells too, when they answer before it: `all`, `none`, or their names
+        #[arg(long, value_delimiter = ',')]
+        spaces: Option<Vec<String>>,
     },
     /// Pause it
     Off,
@@ -1249,6 +1252,12 @@ enum SpaceCmd {
         /// Tell me of it again
         #[arg(long, value_name = "AUTOMATION", conflicts_with_all = ["stop", "mute"])]
         tell: Option<String>,
+        /// Whether my morning brief tells what this one answers
+        #[arg(long, value_name = "AUTOMATION", conflicts_with_all = ["stop", "mute", "tell"], requires = "state")]
+        brief: Option<String>,
+        /// With --brief: `in`, `out`, or `auto` as the brief says for my shared spaces
+        #[arg(value_parser = ["in", "out", "auto"], requires = "brief")]
+        state: Option<String>,
     },
 }
 
@@ -1614,6 +1623,7 @@ async fn run(cli: Cli) -> Result<u8> {
                 words,
                 limits,
                 gathers,
+                spaces,
             }) => {
                 let wanted = brief::Wanted {
                     time,
@@ -1622,6 +1632,10 @@ async fn run(cli: Cli) -> Result<u8> {
                     words,
                     past_limits: limits.map(|l| l == "past"),
                     gathers,
+                    spaces: match spaces {
+                        Some(said) => Some(spaces::for_brief(c, &said).await?),
+                        None => None,
+                    },
                 };
                 brief::set(c, wanted, out).await?
             }
@@ -2052,8 +2066,18 @@ async fn run(cli: Cli) -> Result<u8> {
                 stop,
                 mute,
                 tell,
+                brief,
+                state,
             }) => {
                 let done = match (&stop, &mute, &tell) {
+                    _ if brief.is_some() => {
+                        let chosen = match state.as_deref() {
+                            Some("in") => Some(true),
+                            Some("out") => Some(false),
+                            _ => None,
+                        };
+                        brief.as_deref().map(|one| (one, spaces::Done::Brief(chosen)))
+                    }
                     (Some(one), _, _) => Some((one.as_str(), spaces::Done::Stop)),
                     (_, Some(one), _) => Some((one.as_str(), spaces::Done::Tell(false))),
                     (_, _, Some(one)) => Some((one.as_str(), spaces::Done::Tell(true))),
