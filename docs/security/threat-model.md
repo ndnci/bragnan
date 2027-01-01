@@ -770,6 +770,8 @@ calendar of another, writes a message made to be obeyed when the next person ask
   does not go with it.
 - An automation that answers a space is a request of its owner under the same rules. The assistant cannot make one: the person chooses the space on the screen. The members
   do not see which words or which service it waits for, and whoever runs the space can pause it.
+- The morning brief of a member may quote what such an automation answered (ADR-0274): as data, within a limit, and the brief then counts as having read content from
+  outside. What waits for it is the member's own row, and is dropped when they leave the space.
 - Who only reads the space writes nothing in it, by a rule of the database. Who leaves it reads nothing more.
 
 **Residual:** a member can write in the space something private of their own, and everybody reads it. A member who may write can put false things in the files,

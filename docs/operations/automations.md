@@ -148,7 +148,17 @@ message and one request**.
 - Only those that ask the assistant something, once a day at most, and tell their answer each time. One that speaks only when something is new, or that signs
   in to a site, keeps a message of its own.
 
-In a terminal: `bragnan brief set --gathers one_hour`, and `bragnan automations brief "Morning news" in`, `out` or `auto`. The decision is
+**Those of your shared spaces** can be told there too ([ADR-0274](../architecture/adr/0274-the-spaces-in-the-brief.md)). They answer everybody once, and your brief
+quotes the answer, instead of one notification for each:
+
+- **You choose the spaces**: all of them, those you join later too, only some, or none. It is the list **Your shared spaces**, under the one of your other automations,
+  which says how near they have to be.
+- **One by one**: **In my brief**, beside the automation in **Shared spaces, Automations**. It is for you alone, like **Tells me**, which turns one off altogether.
+- **One that answers after your brief comes alone.** Bragnan does not make it earlier, because it would be earlier for everybody. A later brief tells it.
+- **Nothing is lost**: when your brief is paused, fails or is late, the notification comes by itself.
+
+In a terminal: `bragnan brief set --gathers one_hour`, and `bragnan automations brief "Morning news" in`, `out` or `auto`. For the
+spaces: `bragnan brief set --spaces all`, `none` or their names, and `bragnan spaces automations <space> --brief "Club calendar" in`. The decision is
 [ADR-0250](../architecture/adr/0250-automations-told-in-the-brief.md).
 
 ## Rules on words

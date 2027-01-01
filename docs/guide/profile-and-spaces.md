@@ -101,6 +101,8 @@ An automation can answer everybody in a space: the menu of the week for the fami
 - Its answers go to one conversation of the space, where everybody can go on with them. It uses what the space shares and nothing of yours.
 - **Every member is told**, on the channels they chose for their notifications. Whoever does not want it presses **Tells me** beside the
   automation, or in its conversation: it is for them alone, and the others are still told. You can do it before it ever answered.
+- **Your morning brief can tell you what it answered**, instead of a notification: press **In my brief** beside it, or choose your spaces in
+  **My Bragnan → Morning brief**. ([Told in the morning brief](../operations/automations.md#told-in-the-morning-brief))
 - You alone change it, and its cost is yours. The owners and the administrators of the space can pause it: you are told, and you can turn it on again.
 
 In the terminal: `bragnan spaces`, `bragnan spaces show <conversation>`, `bragnan spaces ask <space> "What is left to do?"`, `bragnan spaces automations <space>`. An
