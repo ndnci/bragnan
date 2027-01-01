@@ -18,6 +18,8 @@ updates:
     cooldown: { default-days: 5 }
     commit-message: { prefix: build, include: scope }
     groups:
+      # Each one only accepts the other of its own version: apart, neither compiles.
+      wasmtime: { patterns: ["wasmtime", "wasmtime-*"] }
       cargo: { patterns: ["*"], update-types: [minor, patch] }
   - package-ecosystem: cargo
     directory: /runtimes/js
