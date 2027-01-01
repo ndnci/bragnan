@@ -9,7 +9,7 @@ import { siteAddress, type TileConfig } from "@bragnan/client/pages";
 import { siteOf } from "@bragnan/client/views";
 import { fileContentUrl, useFile, useMe } from "@/lib/api";
 import { PlayerFrame, PlayerMark, usePlayer } from "../answer/views/Media";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { FileField } from "./fields";
 
 /** A video or a sound, ready to play: one of the files, or its page on another site (ADR-0288). */
@@ -23,7 +23,7 @@ function Own({ id }: { id: string }) {
   const file = useFile(id);
   const [failed, setFailed] = useState(false);
   if (failed || (file.isError && !file.data)) return <p className="m-0 text-sm text-muted">{t("gone")}</p>;
-  if (!file.data) return <ListSkeleton rows={2} />;
+  if (!file.data) return <TileSkeleton kind="media" />;
   const { name, mime } = file.data;
   const src = fileContentUrl(id);
   if (mime.startsWith("video/"))

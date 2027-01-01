@@ -9,7 +9,7 @@ import type { Schemas } from "@bragnan/sdk";
 import { useCurrencyRates } from "@/lib/api";
 import type { Page } from "@/lib/pages";
 import { ratedOptions } from "@/lib/reference";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { MultiSelect, Select } from "../Select";
 import { usePageData } from "./data";
 import { FollowField } from "./FollowFields";
@@ -19,7 +19,7 @@ import { Failed } from "./parts";
 export function CurrenciesTile({ config }: { config: TileConfig }) {
   const rates = useCurrencyRates();
   if (rates.isError && !rates.data) return <Failed error={rates.error} />;
-  if (!rates.data) return <ListSkeleton rows={3} />;
+  if (!rates.data) return <TileSkeleton kind="currencies" />;
   return <Currencies config={config} rates={rates.data} />;
 }
 

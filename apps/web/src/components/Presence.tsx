@@ -576,6 +576,7 @@ export function Presence({ opening }: { opening?: string }) {
         <CardNews cards={news} />
         <WakeWatcher />
         <PanelHost />
+        <RightClick />
         <ServerState />
         <LateWork />
         {onboardingOpen && <Onboarding />}

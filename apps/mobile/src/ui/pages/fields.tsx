@@ -10,6 +10,7 @@ import {
   type TileConfig,
   type TileLink,
 } from "@bragnan/client/pages";
+import { isAsking } from "@bragnan/client/asking";
 import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
 import { unwrap } from "@bragnan/sdk";
 import { forget, pickFiles, pickPhotos, uploadFile } from "@/attach";
@@ -73,6 +74,7 @@ export function FindPlace({
     <PickFound
       label={label}
       value={value}
+      searching={q.length >= 2 && (isAsking(found) || (asked === q && isAsking(more)))}
       more={
         streets && !!me?.features?.includes("maps") && q.length >= 2 && asked !== q
           ? { label: t("placeMore", { text: q }), run: () => setAsked(q) }
@@ -305,6 +307,7 @@ export function FileField({
         label={label}
         value={id ? name || chosen.data?.name || "" : ""}
         nothing={found.isError ? failure(found.error) : nothing}
+        searching={isAsking(found)}
         options={fitting.map((f) => ({ value: f.id, label: f.name }))}
         onSearch={setQ}
         onPick={(picked) => {

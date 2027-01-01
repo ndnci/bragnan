@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
+import { isAsking } from "@bragnan/client/asking";
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { folderPaths } from "@bragnan/client/folders";
 import { inUnit } from "@bragnan/client/measure";
@@ -311,6 +312,7 @@ export function FileFields({ config, onChange }: Part) {
             label={t("file")}
             value={id ? name || chosen.data?.name || "" : ""}
             nothing={found.isError ? failure(found.error) : t("fileNone")}
+            searching={isAsking(found)}
             options={files.map((f) => ({ value: f.id, label: f.name }))}
             onSearch={setQ}
             onPick={(file_id) => {

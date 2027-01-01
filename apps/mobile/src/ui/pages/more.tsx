@@ -26,7 +26,7 @@ import { useFailure } from "../failure";
 import { Icon, type IconName } from "../icons";
 import { Actions, Button, IconButton, Note, Notice } from "../kit";
 import { Grid } from "../pictures";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { mix, useTheme } from "../theme";
 import { Text, TextInput } from "../Text";
 import { usePageData, useWriteValue } from "./data";
@@ -355,7 +355,7 @@ export function AlbumTile({ folder }: { folder: string }) {
     queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { folder_id: folder } } })),
   });
   if (found.isError && !found.data) return <Failed error={found.error} />;
-  if (!found.data) return <SkeletonRows />;
+  if (!found.data) return <TileSkeleton kind="album" />;
   const pictures = found.data.files
     .filter((f) => f.mime.startsWith("image/"))
     .sort((a, b) => b.created_at.localeCompare(a.created_at));

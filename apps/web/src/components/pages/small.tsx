@@ -37,7 +37,7 @@ import {
 import { fileContentUrl, useFile, useWeather } from "@/lib/api";
 import { useTimeZone, zonedParts } from "@/lib/zoned";
 import { ServiceMark } from "../BrandLogo";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { Failed } from "./parts";
 
 const SKY_ICONS: Record<Sky, Icon> = {
@@ -62,7 +62,7 @@ function skyIcon(sky: Sky | null, daylight = true): Icon {
 export function WeatherTile({ config }: { config: TileConfig }) {
   const weather = useWeather(config.lat ?? 0, config.lon ?? 0);
   if (weather.isError && !weather.data) return <Failed error={weather.error} />;
-  if (!weather.data) return <ListSkeleton rows={2} />;
+  if (!weather.data) return <TileSkeleton kind="weather" />;
   return <Weather weather={weather.data} unit={config.unit} />;
 }
 

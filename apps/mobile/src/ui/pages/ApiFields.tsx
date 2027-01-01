@@ -3,6 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { useState } from "react";
+import { isAsking } from "@bragnan/client/asking";
 import { inUnits, withOwn } from "@bragnan/client/live";
 import { fold } from "@bragnan/client/table";
 import { partsOf, READ_EVERY, trailOf, type ValueKind } from "@bragnan/client/values";
@@ -40,7 +41,7 @@ function Documented({ connection, onPick }: { connection: string; onPick: (path:
   const api = useApi();
   const { instance } = useApp();
   const [q, setQ] = useState("");
-  const { data } = useQuery({
+  const found = useQuery({
     queryKey: ["apis", instance?.id, connection, "operations", q],
     queryFn: () =>
       unwrap(
@@ -50,6 +51,7 @@ function Documented({ connection, onPick }: { connection: string; onPick: (path:
       ),
     placeholderData: (previous) => previous,
   });
+  const { data } = found;
   const paths = new Map((data?.operations ?? []).flatMap((o) => (o.path ? [[o.path, o.summary]] : [])));
   if (!q && paths.size === 0) return null;
   return (
@@ -59,6 +61,7 @@ function Documented({ connection, onPick }: { connection: string; onPick: (path:
         label={t("documented")}
         value=""
         nothing={t("documentedNone")}
+        searching={isAsking(found)}
         options={[...paths].map(([path, summary]) => ({ value: path, label: path, note: summary }))}
         onSearch={setQ}
         onPick={onPick}

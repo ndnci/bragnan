@@ -1,5 +1,6 @@
 "use client";
 
+import { isAsking } from "@bragnan/client/asking";
 import { Checkbox, ColorSwatch, NumberInput, Textarea, TextInput } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconPlus } from "@tabler/icons-react";
@@ -258,6 +259,7 @@ function Files({ value, labels, onChange, workspaceId, common }: Named & { works
       onChange={onChange}
       searchValue={search}
       onSearchChange={setSearch}
+      searching={search.trim() !== q || isAsking(files)}
       nothingFoundMessage={t("noFile")}
     />
   );
@@ -277,6 +279,7 @@ function Tasks({ value, labels, onChange, common }: Named) {
       onChange={onChange}
       searchValue={search}
       onSearchChange={setSearch}
+      searching={search.trim() !== q || isAsking(tasks)}
       nothingFoundMessage={t("noTask")}
     />
   );
@@ -307,6 +310,7 @@ function Rows({ field, value, labels, onChange, common }: Named & { field: Field
       onChange={onChange}
       searchValue={search}
       onSearchChange={setSearch}
+      searching={search.trim() !== q || isAsking(rows)}
       nothingFoundMessage={t("noRow")}
     />
   );

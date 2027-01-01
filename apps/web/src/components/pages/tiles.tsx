@@ -21,7 +21,8 @@ import { AppPageView } from "../panels/apps/AppPageView";
 import { localized } from "../panels/apps/text";
 import { describeTrigger } from "../panels/automations/describe";
 import { TaskRows } from "../panels/tasks/TaskRows";
-import { Empty, ListSkeleton } from "../panels/ui";
+import { Empty } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { Failed, ROW } from "./parts";
 
 /** Days ahead in the agenda. */
@@ -53,7 +54,7 @@ export function AgendaTile() {
       </div>
     );
   if (events.isError && !events.data) return <Failed error={events.error} />;
-  if (!events.data) return <ListSkeleton rows={3} />;
+  if (!events.data) return <TileSkeleton kind="agenda" />;
   // An event of the whole day has no zone: its day is the one that is written.
   const dayOf = (e: { all_day: boolean; start: string }) =>
     e.all_day ? e.start.slice(0, 10) : zonedParts(e.start, tz).date;
@@ -113,7 +114,7 @@ export function TasksTile() {
   const openTask = useUi((s) => s.openTask);
   const tasks = useTasks({ place: "all", status: "todo,in_progress", sort: "due" });
   if (tasks.isError && !tasks.data) return <Failed error={tasks.error} />;
-  if (!tasks.data) return <ListSkeleton rows={3} />;
+  if (!tasks.data) return <TileSkeleton kind="tasks" />;
   return <TaskRows tasks={tasks.data.slice(0, LINES)} onOpen={openTask} empty={t("empty")} />;
 }
 
@@ -127,7 +128,7 @@ export function InboxTile() {
   const setInboxOpen = useUi((s) => s.setInboxOpen);
   const openSubject = useUi((s) => s.openInboxSubject);
   if (subjects.isError && !subjects.data) return <Failed error={subjects.error} />;
-  if (!subjects.data || !count.data) return <ListSkeleton rows={2} />;
+  if (!subjects.data || !count.data) return <TileSkeleton kind="inbox" />;
   const waiting = count.data.pending_approvals + count.data.pending_proposals;
   const unread = subjects.data.filter((s) => s.unread > 0);
   if (waiting === 0 && unread.length === 0)
@@ -175,7 +176,7 @@ export function AutomationsTile() {
   const open = useUi((s) => s.openAutomation);
   const automations = useAutomations();
   if (automations.isError && !automations.data) return <Failed error={automations.error} />;
-  if (!automations.data) return <ListSkeleton rows={3} />;
+  if (!automations.data) return <TileSkeleton kind="automations" />;
   const active = automations.data
     .filter((a) => a.status === "active")
     .sort((a, b) => (a.next_run_at ?? "9").localeCompare(b.next_run_at ?? "9"));
@@ -232,7 +233,7 @@ export function AppTile({ appId }: { appId: string }) {
   const version = app?.versions.find((v) => v.checksum === app.installed?.checksum);
   const name = app ? localized(app.name, locale) : appId;
   if (apps.isError && !apps.data) return <Failed error={apps.error} />;
-  if (!apps.data) return <ListSkeleton rows={3} />;
+  if (!apps.data) return <TileSkeleton kind="app" />;
   if (version?.has_page) return <AppPageView appId={appId} name={name} />;
   if (version?.ui_entry)
     return <AppFrame appId={appId} checksum={version.checksum} entry={version.ui_entry} title={name} />;

@@ -580,3 +580,42 @@
   max-width: none;
   box-shadow: none;
 }
+
+/* A widget while it is read: the outline of what it will show (Waiting.tsx). */
+.tile-waiting {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+/* A widget too low for all of its lines shows the first ones whole, not all of them flattened. */
+.tile-waiting > * {
+  flex-shrink: 0;
+}
+.tile-waiting[data-shape="figure"] {
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+.tile-waiting[data-shape="text"],
+.tile-waiting[data-shape="table"] {
+  gap: 14px;
+  padding-top: 4px;
+}
+.tile-waiting[data-shape="bars"],
+.tile-waiting[data-shape="ring"] {
+  container-type: size;
+  min-height: 96px;
+}
+.tile-waiting[data-shape="bars"] > :last-child,
+.tile-waiting[data-shape="ring"] > :last-child,
+.tile-waiting[data-shape="ask"] > :first-child,
+.tile-waiting[data-shape="grid"] > *,
+.tile-waiting[data-shape="block"] > * {
+  flex-shrink: 1;
+}
+.tile-waiting[data-shape="block"] {
+  min-height: 96px;
+}

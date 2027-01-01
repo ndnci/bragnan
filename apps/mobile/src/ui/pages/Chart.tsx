@@ -32,7 +32,7 @@ import { useApi, useApp } from "@/state";
 import { Chart } from "../answer/Chart";
 import { Note, Notice } from "../kit";
 import { Pick } from "../Pick";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton, roundOf } from "./Waiting";
 import { useWords, type Field, type Labels } from "../tables/cells";
 import { useTheme } from "../theme";
 import { usePageData } from "./data";
@@ -97,12 +97,12 @@ export function ChartTile({ id, config }: { id: string; config: TileConfig }) {
     queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/summary", { params: { path: { id } }, body })),
   });
   if (table.isError) return <Failed error={table.error} />;
-  if (!table.data) return <SkeletonRows />;
+  if (!table.data) return <TileSkeleton kind="chart" round={roundOf(config)} />;
   if (!asked) return <Notice>{t(shapeOf(config) === "scatter" ? "lacks.numbers" : "lacks.part")}</Notice>;
   // Without what the rows are compared with, all of them would be counted.
   if (!also) return <Note>{td("tableWaits")}</Note>;
   if (summary.isError && !summary.data) return <Failed error={summary.error} />;
-  if (!summary.data) return <SkeletonRows />;
+  if (!summary.data) return <TileSkeleton kind="chart" round={roundOf(config)} />;
   return <Drawn fields={fields} looks={config} summary={summary.data} />;
 }
 

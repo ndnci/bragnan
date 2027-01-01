@@ -26,12 +26,9 @@ import { PageData } from "@/ui/pages/data";
 import { PageSettings, type PageTab } from "@/ui/pages/PageSettings";
 import { TileBody, useWayTo } from "@/ui/pages/Tile";
 import { TileForm } from "@/ui/pages/TileForm";
-import { SkeletonRows } from "@/ui/Skeleton";
+import { BARE, PageSkeleton, useKeptShape } from "@/ui/pages/Waiting";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
-
-/** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask", "timer", "image", "file", "media", "html", "month", "poll", "buttons"];
 
 export default function OnePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,11 +42,13 @@ export default function OnePage() {
   /** The form of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   if (!page.data)
-    return (
+    return page.isError ? (
       <Screen>
         <Stack.Screen options={{ title: "" }} />
-        {page.isError ? <Notice tone="danger">{failure(page.error)}</Notice> : <SkeletonRows />}
+        <Notice tone="danger">{failure(page.error)}</Notice>
       </Screen>
+    ) : (
+      <PageSkeleton id={id} />
     );
   return (
     <PageData page={page.data}>
@@ -101,6 +100,7 @@ function Opened({
   const full = order.length >= MOST_TILES;
   const name = useTileName();
   const picture = useSetPicture();
+  useKeptShape(page);
   const failed = arrange.error ?? remove.error ?? picture.error;
   const step = (tile: PageTile, by: -1 | 1) => arrange.mutate(reordered(page.tiles, tile.id, by));
   const takeAway = (tile: PageTile) =>

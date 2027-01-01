@@ -95,6 +95,38 @@ describe("the menu of a right-click", () => {
     expect(placeAt(document.body, says)).toBeNull();
   });
 
+  it("offers what the page does between its widgets, under the name of the page", () => {
+    document.body.innerHTML = `<main><div data-place="My day"><div><div data-place-acts="screen"><button>Add a widget</button></div></div>
+      <section id="widget" data-thing="Clock"><div><h2>Clock</h2></div><p id="time">10:00</p></section>
+      <p id="between">Nothing here</p></div></main>`;
+    // The name of the first widget is not the name of the page.
+    expect(placeAt(at("#between"), says)).toMatchObject({
+      name: "My day",
+      acts: [{ label: "Add a widget" }],
+    });
+    // A widget with nothing to do leaves the place to its page.
+    expect(thingAt(at("#time"), says)).toBeNull();
+    expect(placeAt(at("#time"), says)?.name).toBe("My day");
+    moreActs.set(at("#widget"), () => [{ id: "edit", label: "Change this widget", run: vi.fn() }]);
+    expect(thingAt(at("#time"), says)).toMatchObject({
+      name: "Clock",
+      acts: [{ label: "Change this widget" }],
+    });
+  });
+
+  it("offers what a card has at its top before what the screen has, from a card inside it too", () => {
+    document.body.innerHTML = `<main><div data-place-acts="screen"><button>New page</button></div>
+      <section><div><h3>Files</h3><div data-place-acts><button>New folder</button></div></div>
+        <section><p id="in">Empty</p></section></section></main>`;
+    expect(placeAt(at("#in"), says)).toMatchObject({ name: "Files", acts: [{ label: "New folder" }] });
+  });
+
+  it("leaves out what is set aside for now", () => {
+    document.body.innerHTML = `<section id="widget" data-thing="Timer"><div><button>Change</button></div>
+      <div inert><button>Start</button></div></section>`;
+    expect(labels("#widget")).toEqual(["Change"]);
+  });
+
   it("leaves the menu of the browser where it is the useful one", () => {
     document.body.innerHTML = `<textarea id="writing"></textarea><input id="tick" type="checkbox">
       <a id="there" href="https://example.com/">There</a><a id="here" href="/tasks">Here</a><p id="text">Some words</p>`;

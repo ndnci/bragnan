@@ -1,5 +1,6 @@
 "use client";
 
+import { isAsking } from "@bragnan/client/asking";
 import { Button, FileButton, Progress } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconDeviceDesktop, IconFileCheck, IconX } from "@tabler/icons-react";
@@ -125,6 +126,7 @@ export function LiveFiles({ asks, files }: { asks: AskedFiles; files: ReturnType
     data: all.map((f) => ({ value: f.id, label: f.name })),
     searchValue: search,
     onSearchChange: setSearch,
+    searching: search.trim() !== q || isAsking(stored),
     nothingFoundMessage: t("none"),
   };
 

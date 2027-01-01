@@ -14,7 +14,7 @@ import { PlayerPage, usePlayer } from "../answer/Media";
 import { Icon } from "../icons";
 import { Button, Field, Note, Notice } from "../kit";
 import { Segments } from "../Segments";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { FileField, type Part } from "./fields";
@@ -84,7 +84,7 @@ function Own({ id, tone }: { id: string; tone: string }) {
     void open.refetch();
   };
   if (file.isError || open.isError) return <Note>{t("gone")}</Note>;
-  if (!file.data || (session && !open.data)) return <SkeletonRows />;
+  if (!file.data || (session && !open.data)) return <TileSkeleton kind="media" />;
   const { name, mime } = file.data;
   return (
     <Playing

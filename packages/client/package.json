@@ -72,6 +72,8 @@
     "./layouts": "./src/layouts.ts",
     "./grid": "./src/grid.ts",
     "./pages": "./src/pages.ts",
+    "./pageShape": "./src/pageShape.ts",
+    "./asking": "./src/asking.ts",
     "./values": "./src/values.ts",
     "./pagePicture": "./src/pagePicture.ts",
     "./work": "./src/work.ts",

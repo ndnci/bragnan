@@ -10,7 +10,7 @@ import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { share, toneOf, useSize } from "../panels/server/use";
 import { OneTerminal } from "../panels/TerminalSettings";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { Notice } from "../Notice";
 import { Failed, ROW } from "./parts";
 
@@ -28,7 +28,7 @@ export function ServerTile() {
   if (!mine) return <p className="m-0 text-sm text-muted">{t("notYours")}</p>;
   if (read.isError && !read.data) return <Failed error={read.error} />;
   const now = read.data;
-  if (!now) return <ListSkeleton rows={3} />;
+  if (!now) return <TileSkeleton kind="server" />;
   const lines = [
     { name: tu("processor"), percent: now.cpu_percent, about: tu("processors", { count: now.processors }) },
     ...[
@@ -97,7 +97,7 @@ export function TerminalTile() {
 function Opened() {
   const tc = useTranslations();
   const about = useServerTerminal();
-  if (about.isPending) return <ListSkeleton rows={3} />;
+  if (about.isPending) return <TileSkeleton kind="terminal" />;
   if (!about.data) return <Notice>{errorMessage(about.error, tc)}</Notice>;
   return <OneTerminal about={about.data} fill />;
 }

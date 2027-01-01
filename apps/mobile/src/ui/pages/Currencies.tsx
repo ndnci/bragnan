@@ -18,7 +18,7 @@ import type { Page } from "@/pages";
 import { useApi, useApp } from "@/state";
 import { Field, Label, LinkText, Note } from "../kit";
 import { Pick, type PickOption } from "../Pick";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { usePageData } from "./data";
@@ -73,7 +73,7 @@ export function CurrenciesTile({ config }: { config: TileConfig }) {
     queryFn: () => unwrap(api.GET("/api/v1/rates")),
   });
   if (rates.isError && !rates.data) return <Failed error={rates.error} />;
-  if (!rates.data) return <SkeletonRows />;
+  if (!rates.data) return <TileSkeleton kind="currencies" />;
   const { day, per_euro } = rates.data;
   const all = [currency, ...into];
   const source = all.includes(from) ? from : currency;

@@ -27,11 +27,12 @@ import {
   type PageTile,
 } from "@/lib/pages";
 import { useUi } from "@/lib/store";
+import { useThing } from "@/lib/thing";
 import { useSure } from "@/lib/useSure";
 import { Alert } from "../Alert";
 import { DisabledReason, Explained } from "../Explain";
 import { Notice } from "../Notice";
-import { ListSkeleton, useNotify } from "../panels/ui";
+import { useNotify } from "../panels/ui";
 import { Behind, behindUrl } from "./Behind";
 import { PageData } from "./data";
 import { AgentDid } from "./History";
@@ -41,6 +42,7 @@ import { GAP, heightOf, narrow, placed, ROW, useArea } from "./place";
 import { ShareButton, ShownBy } from "./SharePage";
 import { TileBody, TileHead } from "./Tile";
 import { TileWindow } from "./TileWindow";
+import { PageSkeleton, useKeptShape } from "./Waiting";
 
 /** One page: its tiles, and the ways to arrange them. */
 export function PageScreen({ id }: { id: string }) {
@@ -57,7 +59,7 @@ export function PageScreen({ id }: { id: string }) {
         </Button>
       </div>
     );
-  if (!page.data) return <ListSkeleton rows={5} />;
+  if (!page.data) return <PageSkeleton id={id} />;
   return (
     <PageData page={page.data}>
       <Opened page={page.data} />
@@ -79,8 +81,11 @@ function Opened({ page }: { page: Page }) {
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   const full = page.tiles.length >= MOST_TILES;
   const src = behindUrl(page);
+  useKeptShape(page);
   return (
     <div
+      // A right-click beside its widgets offers what its bar does, under its name (ADR-0275).
+      data-place={page.name}
       className="mx-auto flex w-full max-w-[1500px] flex-col gap-4"
       style={tone(page.colour)}
       data-behind={src ? true : undefined}
@@ -107,58 +112,60 @@ function Opened({ page }: { page: Page }) {
           </h1>
           <ShownBy page={page} />
         </div>
-        {/* On a phone, sharing is in the settings: the name of the page needs the room. */}
-        {isOwn(page) && !arranging && (
-          <span className="max-sm:hidden">
-            <ShareButton page={page} />
-          </span>
-        )}
-        {changes && (
-          <Explained info={tips("settings")}>
-            <Button
-              variant="default"
-              className="page-bar-button"
-              leftSection={<IconSettings size={16} aria-hidden="true" />}
-              onClick={() => setSettings("looks")}
-            >
-              <span className="page-bar-word">{t("settings.open")}</span>
-            </Button>
-          </Explained>
-        )}
-        {changes && (
-          <DisabledReason reason={full ? t("fullPage", { max: MOST_TILES }) : null} info={tips("add")}>
-            <Button
-              variant={arranging ? "light" : "default"}
-              disabled={full}
-              className="page-bar-button"
-              leftSection={<IconPlus size={16} aria-hidden="true" />}
-              onClick={() => setTile("new")}
-            >
-              <span className="page-bar-word">{t("tile.add")}</span>
-            </Button>
-          </DisabledReason>
-        )}
-        {changes &&
-          page.tiles.length > 0 &&
-          (arranging ? (
-            <Button
-              leftSection={<IconCheck size={16} aria-hidden="true" />}
-              onClick={() => setArranging(false)}
-            >
-              {t("done")}
-            </Button>
-          ) : (
-            <Explained info={tips("arrange")}>
+        <div data-place-acts="screen" className="contents">
+          {/* On a phone, sharing is in the settings: the name of the page needs the room. */}
+          {isOwn(page) && !arranging && (
+            <span className="max-sm:hidden">
+              <ShareButton page={page} />
+            </span>
+          )}
+          {changes && (
+            <Explained info={tips("settings")}>
               <Button
                 variant="default"
                 className="page-bar-button"
-                leftSection={<IconPencil size={16} aria-hidden="true" />}
-                onClick={() => setArranging(true)}
+                leftSection={<IconSettings size={16} aria-hidden="true" />}
+                onClick={() => setSettings("looks")}
               >
-                <span className="page-bar-word">{t("arrange")}</span>
+                <span className="page-bar-word">{t("settings.open")}</span>
               </Button>
             </Explained>
-          ))}
+          )}
+          {changes && (
+            <DisabledReason reason={full ? t("fullPage", { max: MOST_TILES }) : null} info={tips("add")}>
+              <Button
+                variant={arranging ? "light" : "default"}
+                disabled={full}
+                className="page-bar-button"
+                leftSection={<IconPlus size={16} aria-hidden="true" />}
+                onClick={() => setTile("new")}
+              >
+                <span className="page-bar-word">{t("tile.add")}</span>
+              </Button>
+            </DisabledReason>
+          )}
+          {changes &&
+            page.tiles.length > 0 &&
+            (arranging ? (
+              <Button
+                leftSection={<IconCheck size={16} aria-hidden="true" />}
+                onClick={() => setArranging(false)}
+              >
+                {t("done")}
+              </Button>
+            ) : (
+              <Explained info={tips("arrange")}>
+                <Button
+                  variant="default"
+                  className="page-bar-button"
+                  leftSection={<IconPencil size={16} aria-hidden="true" />}
+                  onClick={() => setArranging(true)}
+                >
+                  <span className="page-bar-word">{t("arrange")}</span>
+                </Button>
+              </Explained>
+            ))}
+        </div>
       </div>
       {changes && <AgentDid page={page} onAll={() => setSettings("history")} />}
       {page.picture?.gone && changes && <Gone page={page} onAnother={() => setSettings("looks")} />}
@@ -167,7 +174,12 @@ function Opened({ page }: { page: Page }) {
           <p className="m-0 max-w-md text-sm text-muted">{changes ? t("empty") : t("emptySeen")}</p>
         </div>
       ) : (
-        <Tiles page={page} arranging={arranging} onEdit={setTile} />
+        <Tiles
+          page={page}
+          arranging={arranging}
+          onEdit={setTile}
+          onArrange={changes ? () => setArranging(true) : undefined}
+        />
       )}
       {settings && <PageSettings page={page} tab={settings} onClose={() => setSettings(null)} />}
       {tile && (
@@ -223,10 +235,13 @@ function Tiles({
   page,
   arranging,
   onEdit,
+  onArrange,
 }: {
   page: Page;
   arranging: boolean;
   onEdit: (tile: PageTile) => void;
+  /** Absent for who may not change the page. */
+  onArrange?: () => void;
 }) {
   const t = useTranslations("pages");
   const notify = useNotify();
@@ -342,6 +357,7 @@ function Tiles({
                       }
                 }
                 onEdit={() => onEdit(tile)}
+                onArrange={onArrange}
               />
             );
           })}
@@ -377,6 +393,7 @@ function TileFrame({
   onKeyDown,
   onStep,
   onEdit,
+  onArrange,
 }: {
   page: Page;
   tile: PageTile;
@@ -389,15 +406,35 @@ function TileFrame({
   /** On a narrow screen: before or after its neighbour; nothing at the ends. */
   onStep?: { up: (() => void) | null; down: (() => void) | null };
   onEdit: () => void;
+  onArrange?: () => void;
 }) {
   const t = useTranslations("pages.tile");
+  const tp = useTranslations("pages");
   const name = useTileName()(tile);
   const tone = useTone();
   const sure = useSure();
   const remove = useRemoveTile(page.id);
   const notify = useNotify();
+  const take = () => void sure("pageTile", { name }, () => remove.mutate(tile.id, { onError: notify.error }));
+  // What a right-click on it offers (ADR-0275): what its buttons do while the page is arranged. Then, they are there themselves.
+  const thing = useThing(() =>
+    onArrange && !arranging
+      ? [
+          { id: "edit", label: t("change"), sign: <IconSettings size={16} stroke={1.7} />, run: onEdit },
+          {
+            id: "arrange",
+            label: tp("arrange"),
+            sign: <IconPencil size={16} stroke={1.7} />,
+            run: onArrange,
+          },
+          { id: "remove", label: t("take"), sign: <IconX size={16} stroke={1.7} />, danger: true, run: take },
+        ]
+      : [],
+  );
   return (
     <section
+      ref={thing}
+      data-thing={name}
       aria-label={name}
       className="page-tile"
       data-testid="page-tile"
@@ -420,15 +457,10 @@ function TileFrame({
                 </TileButton>
               </>
             )}
-            <TileButton label={t("edit", { name })} onClick={onEdit}>
+            <TileButton label={t("edit", { name })} does={t("change")} onClick={onEdit}>
               <IconPencil size={15} aria-hidden="true" />
             </TileButton>
-            <TileButton
-              label={t("remove", { name })}
-              onClick={() =>
-                void sure("pageTile", { name }, () => remove.mutate(tile.id, { onError: notify.error }))
-              }
-            >
+            <TileButton label={t("remove", { name })} does={t("take")} danger onClick={take}>
               <IconX size={16} aria-hidden="true" />
             </TileButton>
           </span>
@@ -445,10 +477,16 @@ function TileFrame({
 
 function TileButton({
   label,
+  does,
+  danger,
   onClick,
   children,
 }: {
   label: string;
+  /** Its short name, in the menu of a right-click: the widget is named at its top. */
+  does?: string;
+  /** It takes something away. */
+  danger?: boolean;
   onClick: (() => void) | null;
   children: React.ReactNode;
 }) {
@@ -459,6 +497,8 @@ function TileButton({
         color="gray"
         size={28}
         aria-label={label}
+        data-does={does}
+        data-danger={danger || undefined}
         disabled={!onClick}
         data-reason-shown
         onClick={onClick ?? undefined}
