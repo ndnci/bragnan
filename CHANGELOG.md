@@ -8,6 +8,56 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.35.0 — 2027-01-01
+
+### Automations
+- **An automation keeps your instructions**: say once how you want the work done, such as "always make the cover with my script", and Bragnan writes it in the automation, where it is read each time. You see it on its
+  page, under **Your instructions**, and can change it there. Before, what you said in a conversation could be forgotten at the next run.
+  ([Your instructions](https://docs.bragnan.com/operations/automations#your-instructions))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d15e20b4-c522-4ebf-a7a3-ff0e346ec63d"><img src="https://github.com/user-attachments/assets/8e96cad3-e748-4a76-804f-a32d0974db90" alt="The page of an automation, with your instructions" width="720"></picture>
+
+### Sites, your own code and more charts on your pages
+- **Website**: the page of another site inside yours, such as a map, a form or a dashboard. Paste its address, or the code it gives under "Share" or "Embed". When a site refuses to be shown elsewhere, you are told before you add it.
+- **HTML**: paste code, and see what it makes while you type. It sees nothing of your account, and loads nothing from other sites until you allow it.
+  ([How they are kept apart](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md#a-site-or-your-own-code))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/78918280-dbfd-446b-93cc-f0464aec0e37"><img src="https://github.com/user-attachments/assets/6e1c4aed-6987-486c-aa01-eddcc211ae60" alt="The window of the HTML widget: the code, whether it may reach other sites, and what it makes" width="420"></picture>
+
+- **Ten kinds of charts**: stacked bars, areas, donuts, radars, funnels, heat maps and clouds of points join bars, lines and pies, on your pages and in your tables. **Split by** gives a colour to each value of a second column.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e319ec4d-703b-4aed-8d6a-2f70326bd6f4"><img src="https://github.com/user-attachments/assets/387ecb89-4305-4ad3-9dde-7834b763d306" alt="Two charts of a page: prices as bars, and the same quotes counted as a donut" width="720"></picture>
+
+- **Videos and music are there at once**: the player shows on your page without a click, and plays when you press it. Its site receives the address of everyone who opens the page.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/af75c4be-3bae-4ff4-9ea3-50b315e2daf5"><img src="https://github.com/user-attachments/assets/77b23050-4523-4648-af5c-c3989d90e148" alt="A film ready to play on a page, and the moon drawn by a few lines of code" width="720"></picture>
+
+### Your APIs on your pages
+- **Data that comes from an API**: the temperature of a room, the level of a river, the tickets sold so far. In **Settings → Data** of a page, choose one of the APIs you connected, then an address it documents or one you type, press
+  **Try it**, and pick the value you want in what it answered. No code, and nothing to describe.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/01778fd9-eda6-4eaf-a392-5cf13214b458"><img src="https://github.com/user-attachments/assets/a6295ddc-e283-4380-a49e-16608d042378" alt="A value chosen in what an API answered, for a page" width="720"></picture>
+
+- **Every widget follows it**, like any other data: a note, a title, a formula, a slider of an answer.
+- **Read only while you look**: your key is used while you have a page open that shows it, as often as you choose. The people you share the page with see what was read last, never the API.
+- **It says how old it is**, and why when it could not be read. After three failures it stops, until you press **Read now**.
+
+### Pages
+- **Put a page back as it was**: when the assistant changed a page and you do not like it, one press at the top of the page takes back all that
+  the request changed. You can also ask for it in words.
+- **History of a page**, in its settings: every change with a small picture of the page just before it, and a way back that can be taken back too.
+  The last 30 changes are kept, for 90 days.
+  ([Go back to what a page was](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md#go-back-to-what-a-page-was))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4de8a970-dd27-40a0-b4ea-47a6e3abd8d5"><img src="https://github.com/user-attachments/assets/50e64165-c680-49f5-964a-5b67e5082c1a" alt="A page that Bragnan changed, with one press to put it back as it was" width="720"></picture>
+
+### Memory and topics
+- **A topic whose title misleads gets a better one at night**: Bragnan names a topic from your first request, and looks at it again once it knows more. It tells you the old title and the new one, and never changes one that you chose.
+  ([Tidying the memory](https://github.com/ndnci/bragnan/blob/main/docs/guide/memory-tidying.md))
+
+### Shared spaces
+- **Ask Bragnan about your shared spaces and open one from the answer**: its name is a link to it, where the link used to lead to your account's list of people.
+
 ## 0.34.1 — 2027-01-01
 
 ### Requests
