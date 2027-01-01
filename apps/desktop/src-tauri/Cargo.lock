@@ -271,7 +271,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-computer"
-version = "0.35.0"
+version = "0.36.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -291,7 +291,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-core"
-version = "0.35.0"
+version = "0.36.0"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.4",
@@ -310,7 +310,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-desktop"
-version = "0.35.0"
+version = "0.36.0"
 dependencies = [
  "anyhow",
  "ashpd",
@@ -350,7 +350,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-paired"
-version = "0.35.0"
+version = "0.36.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
