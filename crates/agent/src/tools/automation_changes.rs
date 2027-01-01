@@ -184,7 +184,7 @@ static CHANGE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             "name": { "type": "string", "minLength": 1, "maxLength": 120 },
             "goal": { "type": "string", "maxLength": 1000 },
             "prompt": { "type": "string", "minLength": 1, "maxLength": automations::MAX_PROMPT, "description": "The whole request (action agent_run)" },
-            "rules": { "type": "string", "maxLength": automations::MAX_RULES, "description": "All the rules (action script); empty takes them away. Name the files and programs to use exactly." },
+            "rules": { "type": "string", "maxLength": automations::MAX_RULES, "description": "All the rules (action script), one short line each, close to the words of the user; empty takes them away. Only what the user said: never repeat or rewrite what the program asks of you, which you read with them each time. Name the files and programs to use exactly." },
             "only_new": { "type": "boolean", "description": "Action agent_run" },
             "past_limits": { "type": "boolean", "description": "Action agent_run, or a program that wakes you" },
             "title": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Of the task or the notification" },

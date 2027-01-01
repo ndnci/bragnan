@@ -635,6 +635,8 @@ const MEASURES = {
       console.log(`    "${text}"\n        ${tools}\n        ${now || "nothing written"}`);
       if (!kept.test(now)) wrong.push(`"${text}" is not in its instructions`);
       else if (!/pound|sterling|GBP/i.test(now)) wrong.push(`"${text}" took the first one away`);
+      // Theirs, as they said them: not the request of the program written again.
+      else if (now.length > 300) wrong.push(`"${text}" was written in ${now.length} characters`);
     }
     await call("POST", `/automations/${made.id}/run`);
     let run;
