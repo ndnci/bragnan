@@ -8,6 +8,61 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.34.0 — 2027-01-01
+
+### Automations
+- **A program works in Bragnan by itself**: it reads and fills your tables, creates tasks, reads and writes files, looks at your calendar and calls the services you connected, without waking
+  your assistant each time. It is faster, surer and costs nothing. You see on the card what it uses, on which table or service and how many times a day, before you approve it, and it can do nothing else.
+  ([Programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#programs))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/92f6f2b2-6442-4a28-b34a-96eca4159eec"><img src="https://github.com/user-attachments/assets/996a2fc0-af71-43b1-b446-348465d68532" alt="The approval card of a program lists what it uses in Bragnan" width="720"></picture>
+
+- **Testing a program changes nothing**: it reads for real, and shows what it would have written or sent.
+- What each run did is one click away in the history: **See what it did in Bragnan**.
+- **Code comes with its tests**: once the program of an automation works, Bragnan writes small checks for the days that are not like today, such as the next run or something missing, and corrects
+  what they find. The card you approve says how many passed, and you can read them. Apps, scripts and projects get tests too. Writing takes longer, sometimes twice as long. It is on by default; you can turn it off in **My Bragnan → Assistant**, and an administrator in **Features**.
+  ([Programs](https://github.com/ndnci/bragnan/blob/main/docs/operations/automations.md#programs))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a4cab6a5-2513-4fe6-9e78-80ce711c5c9f"><img src="https://github.com/user-attachments/assets/3a54bc84-a777-42fa-b671-d55eddb54fca" alt="The card of a program: how many checks passed, and its tests to read" width="720"></picture>
+
+### Together in a shared space
+- **One message in the morning, however many spaces you are in**: your morning brief can tell what the automations of your shared spaces answered. Choose all your spaces,
+  some or none, and keep any automation apart, such as the calendar of a club. The other members see no difference, and nothing is lost when the brief does not come.
+  ([Told in the morning brief](https://docs.bragnan.com/operations/automations#told-in-the-morning-brief))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/142881e2-5ba2-4c92-8315-a4b1662e6bcb"><img src="https://github.com/user-attachments/assets/1dd52258-4f74-403d-b0b4-714950fa10e5" alt="The screen of the morning brief: which shared spaces it tells, and what comes after it" width="720"></picture>
+
+- **Write to Bragnan with the others**: the members of a shared space have conversations that all of them read and go on with, with the files, the tasks and the
+  tables of the space. ([Shared spaces](https://github.com/ndnci/bragnan/blob/main/docs/guide/profile-and-spaces.md#conversations-of-a-shared-space))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e73c9eae-35be-4a76-b8f3-7965298f31fb"><img src="https://github.com/user-attachments/assets/2a5d53d4-1dde-4aec-b6d1-b53c7d050264" alt="A conversation of a shared space, where three people write to Bragnan" width="720"></picture>
+
+- **You always see who reads what you write**: a label over the message box says "Only me" until you choose everybody in the space.
+- **Nothing of yours is in it**: no memory, email, calendar nor file of anybody, whoever asks.
+- **Shared spaces** has its place in the menu, with the conversations and the settings of each space. "Tell me" sends you a notification when somebody else is answered.
+- **An automation can answer everybody in a space**: the menu of the week for the family, what is late for a team. Every member is told on the channels they chose, and can say no.
+
+### New widgets for your pages
+- **Map**: the places of a trip or your addresses on one map, with their days and notes, and the way between them. Search for a city, a museum or a street, or show the places of your data. A blue dot can show where you are:
+  your position stays on your device.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/41279624-5fc5-48f1-8225-fd49b7cbc7e5"><img src="https://github.com/user-attachments/assets/4f2f9763-8d52-4b56-bcd8-6b193b16025b" alt="The page of a trip: a map of what to see, and a list everyone ticks" width="720"></picture>
+
+- **Timeline**: what happens, day after day. Write the steps yourself, follow the dates of your data, show the rows of a table that has a date, or your calendar. What is behind folds away, today stands out.
+- **Chart**: the rows of one of your tables, counted or added up by month, by person or by any choice, as bars, a line or a pie.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0c480c87-a1ca-4452-a487-8adadf7e8957"><img src="https://github.com/user-attachments/assets/a88bca05-24d7-41e0-80af-6493fb36f352" alt="The page of a house: a table of quotes, and the same prices as a chart" width="720"></picture>
+
+- **Video or music**: one of your files, or a page of YouTube, Spotify, SoundCloud, Vimeo or Dailymotion that plays on your page once you press.
+- **Checklist**: what to do or to bring. Everyone who can change the page ticks the same list, and adds lines on the page itself.
+- **Poll**: ask a question, and each person who sees the page votes.
+- **Buttons**: one press adds a guest, opens another page, runs an automation or prepares a question for Bragnan.
+- **Album**: the pictures of one of your folders.
+- **Ask Bragnan for them**: "add a map with the stops of the trip" or "tick the passports" works too, and so does the terminal.
+
+### The phone app
+- **The data of a page open again on Android**: the settings of a page that has a list of places stopped the app.
+
 ## 0.33.0 — 2027-01-01
 
 ### Your assistant
