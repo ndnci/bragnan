@@ -9706,6 +9706,51 @@ test("signing in: what is typed and sent before the page answers counts", async 
   await context.close();
 });
 
+test("pages: pasted code and another site stay away from the account", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const made = await page.request.post("/api/v1/pages", { headers, data: { name: "Frames" } });
+  expect(made.ok()).toBe(true);
+  const { id } = (await made.json()) as { id: string };
+  const put = async (title: string, kind: string, config: object) =>
+    expect(
+      (await page.request.post(`/api/v1/pages/${id}/tiles`, { headers, data: { kind, title, config } })).ok(),
+    ).toBe(true);
+  const tells = `<p id="told"></p><script>
+    const tries = (f) => { try { f(); return "yes" } catch { return "no" } };
+    told.textContent = [origin, tries(() => localStorage.length), tries(() => document.cookie), tries(() => parent.document.body)].join(" ");
+  </script>`;
+  await put("Alone", "html", { html: tells, outside: false });
+  await put("Outside", "html", { html: tells, outside: true });
+  await put("Elsewhere", "site", { url: "https://site.example.test/", outside: true });
+  // What nobody agreed to is only an address.
+  await put("Waiting", "site", { url: "https://other.example.test/" });
+  const asked: string[] = [];
+  await page.route(/^https:\/\/(site|other)\.example\.test\//, (route) => {
+    asked.push(new URL(route.request().url()).hostname);
+    return route.fulfill({ contentType: "text/html", body: "<p>Another site</p>" });
+  });
+  await page.goto(`/pages/${id}`);
+  const tile = (name: string) => page.getByRole("region", { name, exact: true });
+  for (const name of ["Alone", "Outside"])
+    await expect(tile(name).frameLocator("iframe").locator("#told")).toHaveText("null no no no");
+  await expect(
+    tile("Elsewhere").frameLocator("iframe").frameLocator("iframe").getByText("Another site"),
+  ).toBeVisible();
+  expect(new Set(asked)).toEqual(new Set(["site.example.test"]));
+  await tile("Waiting").getByRole("button", { name: "Show this site" }).click();
+  await expect(
+    tile("Waiting").frameLocator("iframe").frameLocator("iframe").getByText("Another site"),
+  ).toBeVisible();
+
+  // Opened by themselves, these pages show nothing, and hold no session.
+  const alone = await page.request.get("/embed/alone");
+  expect(alone.headers()["content-security-policy"]).toMatch(/default-src 'none'.*sandbox allow-scripts/);
+  expect(alone.headers()["x-frame-options"]).toBe("SAMEORIGIN");
+  await page.unroute(/^https:\/\/(site|other)\.example\.test\//);
+  expect((await page.request.delete(`/api/v1/pages/${id}`, { headers })).ok()).toBe(true);
+  await page.goto("/");
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

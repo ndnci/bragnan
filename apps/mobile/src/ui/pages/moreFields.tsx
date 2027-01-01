@@ -155,6 +155,7 @@ export function ButtonFields({ page, config, onChange }: Part & { page: Page }) 
             )}
           </View>
           <Pick
+            titled
             label={t("act", { n: i + 1 })}
             options={ACTS.map((a) => ({
               value: a,
@@ -197,6 +198,7 @@ function Target({ page, button: b, n, onChange }: Aim & { page: Page }) {
     case "page":
       return (
         <Pick
+          titled
           label={t("page")}
           options={pages.filter((p) => p.id !== page.id).map((p) => ({ value: p.id, label: p.name }))}
           chosen={b.page_id ? [b.page_id] : []}
@@ -206,6 +208,7 @@ function Target({ page, button: b, n, onChange }: Aim & { page: Page }) {
     case "automation":
       return (
         <Pick
+          titled
           label={t("automation")}
           options={automations.map((a) => ({ value: a.id, label: a.name }))}
           chosen={b.automation_id ? [b.automation_id] : []}
@@ -251,6 +254,7 @@ function DataTarget({ button: b, n, onChange }: Aim) {
   return (
     <>
       <Pick
+        titled
         label={t("data")}
         options={options}
         chosen={b.value ? [b.value] : []}

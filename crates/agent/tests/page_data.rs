@@ -97,3 +97,59 @@ async fn it_makes_data_that_widgets_follow_and_changes_it_once_for_all() {
     let removed = ask(&ada, "change_page_data", gone).await.unwrap();
     assert!(removed.contains("Deleted: Price"), "{removed}");
 }
+
+/// What the assistant writes may come from a page it read: a person alone lets it reach other sites (ADR-0295).
+#[tokio::test]
+async fn a_site_or_code_it_writes_waits_for_a_person() {
+    let db = fresh_db().await;
+    let me = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
+    let ada = ctx(&db, me).await;
+    let widgets = async || -> Vec<(Uuid, Value)> {
+        let mut tx = db.scoped(me).await.unwrap();
+        sqlx::query_as("SELECT id, config FROM page_tiles ORDER BY kind")
+            .fetch_all(&mut *tx)
+            .await
+            .unwrap()
+    };
+
+    let page = |site: Value| json!({ "name": "Work", "add": [site, { "kind": "html", "html": "<b>1</b>" }] });
+    // It cannot say that somebody agreed.
+    let sure = json!({ "kind": "site", "url": "https://status.example.org/", "outside": true });
+    let _ = ask(&ada, "change_page", page(sure)).await;
+    assert!(widgets().await.iter().all(|(_, c)| c.get("outside").is_none()));
+    if widgets().await.is_empty() {
+        let plain = json!({ "kind": "site", "url": "https://status.example.org/" });
+        ask(&ada, "change_page", page(plain)).await.unwrap();
+    }
+    let made = widgets().await;
+    assert_eq!(made.len(), 2);
+
+    // Once somebody did, a new title changes nothing of it, and another address or other code does.
+    let mut tx = db.scoped(me).await.unwrap();
+    sqlx::query(r#"UPDATE page_tiles SET config = config || '{"outside": true}'"#)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let change = async |body: Value| {
+        ask(&ada, "change_page", json!({ "page": "Work", "change": [body] }))
+            .await
+            .unwrap()
+    };
+    let agreed = async |id: Uuid| {
+        let all = widgets().await;
+        let (_, config) = all.into_iter().find(|w| w.0 == id).unwrap();
+        config.get("outside") == Some(&json!(true))
+    };
+    for (id, config) in made {
+        change(json!({ "id": id, "title": "Mine" })).await;
+        assert!(agreed(id).await, "{config}");
+        let other = if config.get("url").is_some() {
+            json!({ "id": id, "url": "https://elsewhere.example.org/" })
+        } else {
+            json!({ "id": id, "html": "<img src='https://elsewhere.example.org/1.png'>" })
+        };
+        change(other).await;
+        assert!(!agreed(id).await, "{config}");
+    }
+}

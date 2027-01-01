@@ -22,6 +22,10 @@ pub const MAX_PAGE: i64 = 500;
 const PAGE: i64 = 100;
 /// Groups of a summary.
 const MAX_GROUPS: i64 = 200;
+/// What those are made of, by a second column.
+const MAX_PARTS: i64 = 2_000;
+/// Points of a chart: beyond, they hide one another.
+const MAX_POINTS: i64 = 500;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
 #[serde(rename_all = "snake_case")]
@@ -152,8 +156,12 @@ pub struct SummaryRequest {
     pub group_by: Option<String>,
     /// For a date: one group per period (default: the month).
     pub period: Option<Period>,
+    /// Each group again, one part per value of this second column: what is stacked, or compared side by side.
+    pub split_by: Option<String>,
     #[serde(default)]
     pub measures: Vec<MeasureOf>,
+    /// Two columns of numbers: each row is a point, the first across and the second up.
+    pub points: Option<[String; 2]>,
 }
 
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
@@ -166,12 +174,31 @@ pub struct Group {
     pub measures: Vec<Option<f64>>,
 }
 
+/// What is in a group and has one value of the second column.
+#[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
+#[schema(as = TablePart)]
+pub struct Part {
+    /// The value of its group.
+    pub value: Option<String>,
+    /// Its value in the second column, as in a group.
+    pub split: Option<String>,
+    pub count: i64,
+    pub measures: Vec<Option<f64>>,
+}
+
 #[derive(Debug, Clone, Serialize, utoipa::ToSchema)]
 #[schema(as = TableSummary)]
 pub struct Summary {
     /// All the rows found.
     pub total: Group,
     pub groups: Vec<Group>,
+    /// Only when a second column was asked; a part without any row is not there.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<Part>,
+    /// Only when points were asked: the rows that have both numbers, the newest first when there are too many.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[schema(value_type = Vec<Vec<f64>>)]
+    pub points: Vec<(f64, f64)>,
     /// The names of what the groups are about, as in a page of rows.
     pub labels: BTreeMap<Uuid, String>,
 }
@@ -513,10 +540,17 @@ pub async fn summary(tx: &mut Tx, table: Uuid, req: &SummaryRequest) -> Result<S
                 .ok_or_else(|| Error::field(&m.field, "invalid"))
         })
         .collect::<Result<_, _>>()?;
-    let by = match req.group_by.as_deref() {
-        None => None,
-        Some(said) => Some(find(&columns, said).ok_or_else(|| Error::field("group_by", "invalid"))?),
+    let named = |said: &Option<String>, field: &str| match said.as_deref() {
+        None => Ok(None),
+        Some(said) => find(&columns, said)
+            .map(Some)
+            .ok_or_else(|| Error::field(field, "invalid")),
     };
+    let by = named(&req.group_by, "group_by")?;
+    let split = named(&req.split_by, "split_by")?;
+    if split.is_some() && (by.is_none() || split.map(|f| &f.key) == by.map(|f| &f.key)) {
+        return Err(Error::field("split_by", "invalid"));
+    }
 
     let total = groups(tx, table, &columns, req, None, &measured, &here)
         .await?
@@ -558,11 +592,158 @@ pub async fn summary(tx: &mut Tx, table: Uuid, req: &SummaryRequest) -> Result<S
             labels = rows::labels(tx, &columns, std::iter::once(&cells)).await?;
         }
     }
+    let mut crossed = vec![];
+    if let (Some(by), Some(split)) = (by, split) {
+        crossed = parts(tx, table, &columns, req, (by, split), &measured, &here).await?;
+        if split.kind.names_another() {
+            let mut ids: Vec<&str> = crossed.iter().filter_map(|p| p.split.as_deref()).collect();
+            ids.sort_unstable();
+            ids.dedup();
+            let cells = serde_json::json!({ split.key.as_str(): ids });
+            labels.extend(rows::labels(tx, &columns, std::iter::once(&cells)).await?);
+        }
+    }
+    let points = match &req.points {
+        None => vec![],
+        Some(two) => points(tx, table, &columns, req, two, &here).await?,
+    };
     Ok(Summary {
         total,
         groups: found,
+        parts: crossed,
+        points,
         labels,
     })
+}
+
+/// What the rows are told apart by, as one column of the answer. `each`: the name of the values of a column that has several.
+fn told(q: &mut Sql, f: &Field, period: Option<Period>, each: &str, here: &Here) {
+    match f.kind.shape() {
+        shape if rows::many(shape) => {
+            q.push(each).push(".v");
+        }
+        Shape::Day | Shape::Instant => {
+            let period = match period.unwrap_or(Period::Month) {
+                Period::Day => "day",
+                Period::Week => "week",
+                Period::Month => "month",
+                Period::Year => "year",
+            };
+            q.push("to_char(date_trunc(").push_bind(period).push(", (");
+            cell(q, f, here);
+            q.push(")::date::timestamp), 'YYYY-MM-DD')");
+        }
+        Shape::Text => {
+            // As it was written, whatever its capitals.
+            q.push("min(trim(r.cells->>").push_bind(f.key.clone()).push("))");
+        }
+        _ => {
+            q.push("(");
+            cell(q, f, here);
+            q.push(")::text");
+        }
+    }
+}
+
+/// How many rows, and what is measured of them.
+fn measures(q: &mut Sql, measured: &[(&Field, Measure)], here: &Here) {
+    q.push("count(*) AS count, ARRAY[");
+    for (n, (f, m)) in measured.iter().enumerate() {
+        if n > 0 {
+            q.push(", ");
+        }
+        q.push(match m {
+            Measure::Sum => "sum(",
+            Measure::Average => "avg(",
+            Measure::Least => "min(",
+            Measure::Most => "max(",
+        });
+        cell(q, f, here);
+        q.push(")");
+    }
+    q.push("]::float8[] AS measures");
+}
+
+/// Each value of a column that has several.
+fn several(q: &mut Sql, f: &Field, each: &str) {
+    if rows::many(f.kind.shape()) {
+        q.push(" LEFT JOIN LATERAL jsonb_array_elements_text(coalesce(r.cells->")
+            .push_bind(f.key.clone())
+            .push(format!(", '[]'::jsonb)) AS {each}(v) ON true"));
+    }
+}
+
+/// Both values, how many rows have them, and what was measured of those.
+type Counted = (Option<String>, Option<String>, i64, Vec<Option<f64>>);
+
+/// The rows counted by two columns at once.
+async fn parts(
+    tx: &mut Tx,
+    table: Uuid,
+    columns: &[Field],
+    req: &SummaryRequest,
+    (by, split): (&Field, &Field),
+    measured: &[(&Field, Measure)],
+    here: &Here,
+) -> Result<Vec<Part>, Error> {
+    let mut q = QueryBuilder::new("SELECT ");
+    told(&mut q, by, req.period, "g", here);
+    q.push(" AS value, ");
+    told(&mut q, split, req.period, "s", here);
+    q.push(" AS split, ");
+    measures(&mut q, measured, here);
+    q.push(" FROM data_rows r");
+    several(&mut q, by, "g");
+    several(&mut q, split, "s");
+    wanted(&mut q, table, columns, &req.filter, here)?;
+    for (f, before, at) in [(by, " GROUP BY ", "1"), (split, ", ", "2")] {
+        q.push(before);
+        if f.kind.shape() == Shape::Text {
+            q.push("lower(trim(r.cells->>")
+                .push_bind(f.key.clone())
+                .push("))");
+        } else {
+            q.push(at);
+        }
+    }
+    q.push(" ORDER BY count(*) DESC, 1, 2 LIMIT ")
+        .push_bind(MAX_PARTS);
+    let found: Vec<Counted> = q.build_query_as().fetch_all(&mut **tx).await.map_err(db_err)?;
+    Ok(found
+        .into_iter()
+        .map(|(value, split, count, measures)| Part {
+            value,
+            split,
+            count,
+            measures,
+        })
+        .collect())
+}
+
+/// The rows that have both numbers, as points.
+async fn points(
+    tx: &mut Tx,
+    table: Uuid,
+    columns: &[Field],
+    req: &SummaryRequest,
+    two: &[String; 2],
+    here: &Here,
+) -> Result<Vec<(f64, f64)>, Error> {
+    let number = |said: &str| {
+        find(columns, said)
+            .filter(|f| f.kind.shape() == Shape::Number)
+            .ok_or_else(|| Error::field("points", "invalid"))
+    };
+    let (across, up) = (number(&two[0])?, number(&two[1])?);
+    let mut q = QueryBuilder::new("SELECT x, y FROM (SELECT ");
+    cell(&mut q, across, here);
+    q.push(" AS x, ");
+    cell(&mut q, up, here);
+    q.push(" AS y, r.id FROM data_rows r");
+    wanted(&mut q, table, columns, &req.filter, here)?;
+    q.push(") AS p WHERE x IS NOT NULL AND y IS NOT NULL ORDER BY id DESC LIMIT ")
+        .push_bind(MAX_POINTS);
+    q.build_query_as().fetch_all(&mut **tx).await.map_err(db_err)
 }
 
 async fn groups(
@@ -579,49 +760,13 @@ async fn groups(
         None => {
             q.push("NULL::text");
         }
-        Some(f) if rows::many(f.kind.shape()) => {
-            q.push("g.v");
-        }
-        Some(f) if matches!(f.kind.shape(), Shape::Day | Shape::Instant) => {
-            let period = match req.period.unwrap_or(Period::Month) {
-                Period::Day => "day",
-                Period::Week => "week",
-                Period::Month => "month",
-                Period::Year => "year",
-            };
-            q.push("to_char(date_trunc(").push_bind(period).push(", (");
-            cell(&mut q, f, here);
-            q.push(")::date::timestamp), 'YYYY-MM-DD')");
-        }
-        Some(f) if f.kind.shape() == Shape::Text => {
-            // As it was written, whatever its capitals.
-            q.push("min(trim(r.cells->>").push_bind(f.key.clone()).push("))");
-        }
-        Some(f) => {
-            q.push("(");
-            cell(&mut q, f, here);
-            q.push(")::text");
-        }
+        Some(f) => told(&mut q, f, req.period, "g", here),
     }
-    q.push(" AS value, count(*) AS count, ARRAY[");
-    for (n, (f, m)) in measured.iter().enumerate() {
-        if n > 0 {
-            q.push(", ");
-        }
-        q.push(match m {
-            Measure::Sum => "sum(",
-            Measure::Average => "avg(",
-            Measure::Least => "min(",
-            Measure::Most => "max(",
-        });
-        cell(&mut q, f, here);
-        q.push(")");
-    }
-    q.push("]::float8[] AS measures FROM data_rows r");
-    if let Some(f) = by.filter(|f| rows::many(f.kind.shape())) {
-        q.push(" LEFT JOIN LATERAL jsonb_array_elements_text(coalesce(r.cells->")
-            .push_bind(f.key.clone())
-            .push(", '[]'::jsonb)) AS g(v) ON true");
+    q.push(" AS value, ");
+    measures(&mut q, measured, here);
+    q.push(" FROM data_rows r");
+    if let Some(f) = by {
+        several(&mut q, f, "g");
     }
     wanted(&mut q, table, columns, &req.filter, here)?;
     if let Some(f) = by {

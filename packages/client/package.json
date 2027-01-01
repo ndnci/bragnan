@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/client",
-  "version": "0.34.0",
+  "version": "0.34.1",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -50,6 +50,7 @@
     "./money": "./src/money.ts",
     "./waveform": "./src/waveform.ts",
     "./draft": "./src/draft.ts",
+    "./embeds": "./src/embeds.ts",
     "./modelChoice": "./src/modelChoice.ts",
     "./modelTrouble": "./src/modelTrouble.ts",
     "./requestLimits": "./src/requestLimits.ts",

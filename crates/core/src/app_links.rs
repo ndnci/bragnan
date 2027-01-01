@@ -17,6 +17,11 @@ pub fn page(id: Uuid) -> String {
     format!("/pages/{id}")
 }
 
+/// A shared space.
+pub fn space(id: Uuid) -> String {
+    format!("/spaces/{id}")
+}
+
 /// A conversation of a shared space.
 pub fn thread(id: Uuid) -> String {
     format!("/spaces/conversations/{id}")
@@ -312,6 +317,7 @@ mod tests {
         for link in [
             task(id),
             page(id),
+            space(id),
             table_row(id, id),
             request(id),
             topic(id),

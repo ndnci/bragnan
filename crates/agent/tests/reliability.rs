@@ -2197,6 +2197,20 @@ async fn a_request_that_was_stopped_goes_on_with_what_it_had_found() {
     );
     let taken_up = statuses.iter().rfind(|s| s["status"] == "queued").unwrap();
     assert_eq!(taken_up["cancel_requested"], false);
+    // When it was stopped: whoever counts how long it worked leaves out what follows.
+    let stopped_at: String = bragnan_db::sqlx::query_scalar(
+        "SELECT to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS') FROM run_events
+          WHERE run_id = $1 AND type = 'run.status' AND payload->>'status' = 'cancelled'",
+    )
+    .bind(r.id)
+    .fetch_one(w.db.system())
+    .await
+    .unwrap();
+    assert!(
+        taken_up["stopped_at"].as_str().unwrap().starts_with(&stopped_at),
+        "{taken_up}"
+    );
+    assert_eq!(statuses.iter().filter(|s| s["stopped_at"].is_string()).count(), 1);
     let answers = w.events(r.id, "message.created").await;
     assert!(answers.iter().all(|m| m["content"] != "It is la"), "{answers:?}");
 }

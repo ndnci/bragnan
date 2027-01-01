@@ -7,6 +7,7 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_core::Error;
+use bragnan_core::app_links;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_identity::invitations::{self, Invitation, Member, NewInvitation, Role};
@@ -24,7 +25,7 @@ pub const PEOPLE: &str = "change_space_people";
 
 /// People invited, changed or removed in one call: more is not read before it is allowed.
 const AT_ONCE: usize = 10;
-/// The screen of the shared spaces.
+/// Where the person manages who is in their shared spaces.
 const SCREEN: &str = "/account/people";
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
@@ -170,8 +171,12 @@ impl Tool for ListSpaces {
             let mut out = String::new();
             for s in &all {
                 out.push_str(&format!(
-                    "- “{}” ({}, id {}). The user is {} of it.\n",
-                    s.name, s.kind, s.id, s.role
+                    "- [{}]({}) ({}, id {}). The user is {} of it.\n",
+                    s.name,
+                    app_links::space(s.id),
+                    s.kind,
+                    s.id,
+                    s.role
                 ));
                 for m in invitations::members(&mut tx, ctx.scope, s.id).await? {
                     let me = if m.user_id == ctx.scope.user_id {
@@ -192,7 +197,7 @@ impl Tool for ListSpaces {
             if all.is_empty() {
                 out = "The user shares no space yet. change_space makes one.".into();
             } else {
-                out.push_str(&format!("Their screen: [Shared spaces]({SCREEN})"));
+                out.push_str(&format!("Who is in them: [Shared spaces]({SCREEN})"));
             }
             Ok(ToolOutput {
                 content: out,
@@ -272,8 +277,9 @@ impl Tool for ChangeSpace {
                     .map_err(explained)?;
                 return Ok(ToolOutput {
                     content: format!(
-                        "Renamed: “{}” is now “{name}” ([Shared spaces]({SCREEN})).",
-                        was.name
+                        "Renamed: “{}” is now [{name}]({}).",
+                        was.name,
+                        app_links::space(was.id)
                     ),
                     summary: said!(
                         "Renamed the shared space “{was}” to “{name}”.",
@@ -304,8 +310,9 @@ impl Tool for ChangeSpace {
                 .map_err(explained)?;
             Ok(ToolOutput {
                 content: format!(
-                    "Made the shared space “{name}” (id {id}, [Shared spaces]({SCREEN})). The user is its owner and alone in \
-                     it: change_space_people invites people, change_table with space makes a table in it."
+                    "Made the shared space [{name}]({}) (id {id}). The user is its owner and alone in it: \
+                     change_space_people invites people, change_table with space makes a table in it.",
+                    app_links::space(id)
                 ),
                 summary: said!("Made the shared space “{name}”.", name = name),
                 subject: None,

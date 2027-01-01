@@ -28,6 +28,7 @@ import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
 import { ChartTile } from "./Chart";
+import { HtmlTile, SiteTile } from "./Embeds";
 import { MediaTile } from "./MediaTile";
 import { AlbumTile, ButtonsTile, ChecklistTile, MapTile, PollTile } from "./more";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
@@ -136,6 +137,10 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
           <ChartTile id={config.table_id} config={config} />
         </InCard>
       ) : null;
+    case "site":
+      return <SiteTile page={page} tile={tile} tone={tone} />;
+    case "html":
+      return <HtmlTile page={page} tile={tile} />;
     case "values":
       return <ValuesTile names={config.values ?? []} />;
     case "map":
@@ -216,9 +221,11 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
 }
 
 /** How a view that is a chart is drawn, as a widget says it. */
-const looksOf = ({ chart, group_by, period, measure }: ChartLooks): ChartLooks => ({
+const looksOf = ({ chart, group_by, split_by, against, period, measure }: ChartLooks): ChartLooks => ({
   chart,
   group_by,
+  split_by,
+  against,
   period,
   measure,
 });

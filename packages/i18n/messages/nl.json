@@ -4710,7 +4710,8 @@
       "lacks": {
         "choice": "Voeg een kolom met keuzes toe, of een vakje om aan te vinken: de kaarten worden erop gesorteerd.",
         "date": "Voeg een kolom met een datum toe: deze geeft de dag van elke rij aan.",
-        "part": "Voeg een kolom met keuzes, een datum of een tekst toe: de rijen worden erop geteld."
+        "part": "Voeg een kolom met keuzes, een datum of een tekst toe: de rijen worden erop geteld.",
+        "numbers": "Een puntenwolk heeft twee kolommen met getallen nodig."
       },
       "laneBy": "Eén kolom voor elke",
       "dayBy": "Dag van elke rij",
@@ -4726,9 +4727,46 @@
       "chartOf": "{what}, per {by}",
       "shape": "Getekend als",
       "shapes": {
-        "bars": "Staafdiagram",
-        "line": "Lijn",
-        "pie": "Taartdiagram"
+        "bars": {
+          "name": "Staven",
+          "about": "Vergelijkt hoeveelheden."
+        },
+        "stacked": {
+          "name": "Gestapelde staven",
+          "about": "Vergelijkt totalen, en waaruit elk ervan bestaat."
+        },
+        "line": {
+          "name": "Lijn",
+          "about": "Hoe iets verandert in de tijd."
+        },
+        "area": {
+          "name": "Vlak",
+          "about": "Een gevulde lijn: hoe een totaal groeit."
+        },
+        "pie": {
+          "name": "Taart",
+          "about": "Het aandeel van elk in het geheel."
+        },
+        "donut": {
+          "name": "Donut",
+          "about": "Het aandeel van elk, met het totaal in het midden."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "Het profiel van meerdere dingen, op dezelfde assen."
+        },
+        "funnel": {
+          "name": "Trechter",
+          "about": "Wat er bij elke stap overblijft."
+        },
+        "heatmap": {
+          "name": "Heatmap",
+          "about": "Twee kolommen gekruist: hoe sterker de kleur, hoe groter de hoeveelheid."
+        },
+        "scatter": {
+          "name": "Puntenwolk",
+          "about": "Eén punt per rij, tussen twee getallen."
+        }
       },
       "period": "Periode",
       "periods": {
@@ -4741,7 +4779,13 @@
       "noRowThatDay": "Geen rij op deze dag.",
       "noCard": "Geen kaart hier.",
       "addIn": "Voeg een rij toe in {name}",
-      "someOnly": "De eerste {count, number} rijen van {total, number} worden hier weergegeven: een filter of zoekopdracht toont de andere."
+      "someOnly": "De eerste {count, number} rijen van {total, number} worden hier weergegeven: een filter of zoekopdracht toont de andere.",
+      "chartOfSplit": "{what}, per {by} en per {split}",
+      "others": "Alle andere",
+      "splitBy": "Gesplitst per",
+      "noSplit": "Niets",
+      "across": "Horizontale as",
+      "up": "Verticale as"
     },
     "pins": {
       "title": "Jouw tabellen op het startscherm",
@@ -15195,7 +15239,7 @@
       },
       "feature_outside_media": {
         "name": "Video's en geluiden van andere sites",
-        "about": "Een link naar YouTube, Vimeo, Dailymotion, SoundCloud of Spotify wordt in het antwoord afgespeeld. De site wordt niets gevraagd voordat de persoon op “Hier afspelen” drukt; het ontvangt dan hun adres. PeerTube werkt ook, op de servers die zijn genoemd in Netwerk en vertrouwen.",
+        "about": "Een link naar YouTube, Vimeo, Dailymotion, SoundCloud of Spotify speelt af in het antwoord, zodra de persoon op “Hier afspelen” drukt: tot dan wordt de site niets gevraagd. Op een pagina wordt een video of geluid dat iemand heeft toegevoegd meteen getoond, en de site ervan ontvangt hun adres. PeerTube werkt ook, op de servers die genoemd staan in Netwerk en vertrouwen.",
         "value_on": "Aan: zo'n link heeft een knop “Hier afspelen”",
         "value_off": "Uit: zo'n link blijft een link"
       },
@@ -15659,6 +15703,12 @@
         "about": "De leden van een gedeelde ruimte schrijven naar Bragnan in hetzelfde gesprek, en allen lezen wat het antwoordt. Het werkt dan met de bestanden, de taken en de tabellen van de ruimte, nooit met de herinnering, de e-mails of de agenda van iemand. Elk verzoek telt mee in de limieten van wie het vraagt.",
         "value_on": "Aan: een verzoek kan voor een hele ruimte worden geschreven",
         "value_off": "Uit: elk verzoek wordt alleen gelezen door wie het vraagt, en de gesprekken die er al zijn worden niet getoond"
+      },
+      "feature_page_embeds": {
+        "name": "Sites en code op pagina's",
+        "about": "Een pagina kan een andere site bevatten, of HTML die iemand heeft geschreven of geplakt. Beide staan in een frame dat noch het account noch deze Bragnan kan lezen. De sites ontvangen het adres van iedereen die de pagina opent. Wat Bragnan zelf toevoegt, wacht tot een persoon het toont.",
+        "value_on": "Aan: pagina's hebben de widgets “Website” en “HTML”",
+        "value_off": "Uit: deze widgets worden niet aangeboden, en de bestaande tonen niets"
       }
     },
     "amounts": {
@@ -17834,7 +17884,10 @@
       "dataWhere": "Toont alleen de rijen van de tabel die bij de gegevens van deze pagina horen, zoals die van één stad. Wanneer de gegevens veranderen, veranderen de rijen ook. De tabel zelf behoudt al zijn rijen.",
       "seeMe": "De browser vraagt eerst om je positie. Die blijft op dit apparaat en volgt je zolang deze pagina open is.",
       "buttonNew": "Voegt een knop toe aan deze widget: wanneer deze wordt ingedrukt, opent hij een pagina, wijzigt gegevens, vraagt Bragnan om hulp of voert een automatisering uit.",
-      "stepNew": "Voegt een regel toe om te schrijven wat er gebeurt, met de dag, het tijdstip en een notitie."
+      "stepNew": "Voegt een regel toe om te schrijven wat er gebeurt, met de dag, het tijdstip en een notitie.",
+      "siteShow": "De site wordt gelezen telkens als iemand deze pagina opent, en ontvangt hun adres. Je kunt de widget op elk moment verwijderen.",
+      "htmlAlone": "De code blijft zoals hij nu is: hij laadt niets van elders. De instellingen ervan kunnen dit later veranderen.",
+      "htmlOutside": "De code kan afbeeldingen, scripts en figuren van andere sites laden, via een beveiligde verbinding. Hij kan je account nog steeds niet lezen."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -18071,7 +18124,7 @@
       },
       "chart": {
         "name": "Grafiek",
-        "about": "De rijen van een tabel geteld of opgeteld, als balken, een lijn of als delen, altijd up-to-date."
+        "about": "De rijen van een tabel geteld of opgeteld: balken, lijnen, aandelen, een radar, een heatmap en meer, altijd up-to-date."
       },
       "values": {
         "name": "Gegevens",
@@ -18187,7 +18240,15 @@
       },
       "media": {
         "name": "Video of muziek",
-        "about": "Een van je bestanden, of een video, een nummer of een afspeellijst van YouTube, Spotify, SoundCloud en anderen, klaar om af te spelen."
+        "about": "Een van je bestanden, of een video, een liedje of een afspeellijst van YouTube, Spotify, SoundCloud en anderen, om af te spelen."
+      },
+      "site": {
+        "name": "Website",
+        "about": "De pagina van een andere site, getoond binnen je pagina: een kaart, een formulier, een dashboard, een agenda."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Je eigen code, of de code die een site geeft om te plakken: een teller, een badge, een klein hulpmiddel. Hij draait los van je account."
       },
       "spending": {
         "name": "Uitgaven",
@@ -18736,12 +18797,41 @@
       "url": "Adres van de video of de muziek",
       "urlAbout": "Deze worden op de pagina afgespeeld: {sites}. Elke andere site wordt getoond als een link.",
       "noPlayer": "Dit adres heeft hier geen speler. De pagina toont een link die het opent.",
+      "seen": "De speler van {name} wordt meteen getoond. {name} ontvangt het adres van iedereen die deze pagina opent.",
       "off": "Deze Bragnan speelt geen video's en muziek van andere sites af. De pagina toont een link die het opent.",
       "own": "Video of geluid",
       "choose": "Een video of een geluid kiezen",
       "none": "Geen video of geluid komt overeen.",
       "upload": "Een video of een geluid uploaden",
       "gone": "Dit bestand is er niet meer, of kan hier niet worden afgespeeld."
+    },
+    "site": {
+      "url": "Adres van de site",
+      "urlAbout": "Of de code die hij geeft om hem elders te tonen, vaak onder “Delen” of “Insluiten”: het adres wordt eruit gehaald.",
+      "before": "De site wordt getoond in een eigen frame: hij ziet je account nooit. Hij ontvangt het adres van iedereen die deze pagina opent.",
+      "refuses": "{site} laat niet toe dat andere pagina's hem tonen, dus deze widget zou leeg blijven. De widget “Snelkoppelingen” opent hem met één klik.",
+      "plain": "{site} heeft geen beveiligde verbinding (https), en je browser weigert hem in deze pagina te tonen.",
+      "here": "Dit is het adres van deze Bragnan, die nooit in zichzelf wordt getoond. Een andere widget toont wat je zoekt.",
+      "plays": "{name} heeft een eigen speler in de widget “Video of muziek”.",
+      "toMedia": "Die widget gebruiken",
+      "waits": "Bragnan heeft deze site hier geplaatst. Kijk naar het adres: {site} wordt niets gevraagd tot je hem toont, en dan ontvangt hij het adres van iedereen die deze pagina opent.",
+      "waitsOther": "Bragnan heeft deze site hier geplaatst. {site} wordt niets gevraagd tot iemand die deze pagina kan wijzigen hem toont.",
+      "show": "Deze site tonen",
+      "off": "Een beheerder heeft sites en code op pagina's uitgeschakeld."
+    },
+    "html": {
+      "code": "Code",
+      "codeAbout": "HTML, met de stijlen en scripts. Het kan noch je account lezen, noch de rest van de pagina, noch deze Bragnan.",
+      "long": "Deze code is te lang voor een widget.",
+      "outside": "Hem andere sites laten bereiken",
+      "outsideAbout": "Nodig wanneer de code iets van elders laadt: een afbeelding, een script, live cijfers. Die sites ontvangen dan het adres van iedereen die deze pagina opent.",
+      "names": "Deze code noemt andere sites. Tot je hem ze laat bereiken, kan een deel ervan leeg blijven.",
+      "onlyFrame": "Deze code toont alleen {site}. De widget “Website” doet het beter: die zegt wanneer een site weigert te worden getoond.",
+      "toSite": "De widget “Website” gebruiken",
+      "asks": "Deze code noemt andere sites. Mag hij ze bereiken? Ze ontvangen dan het adres van iedereen die deze pagina opent.",
+      "yes": "Toestaan",
+      "no": "Apart houden",
+      "preview": "Voorbeeld bekijken"
     },
     "lines": {
       "about": "Eén per regel.",

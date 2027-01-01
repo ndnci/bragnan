@@ -417,15 +417,23 @@ export class DemoApi {
     const at = new URL(`https://demo.example.test${TABLES}/${id}`);
     const table = this.tables.answer("GET", at, {});
     if (chart && isItem(table) && Array.isArray(table.fields)) {
-      const { group_by, period, measure } = chart;
+      const { group_by, split_by, against, period, measure } = chart;
+      const up = isItem(measure) ? measure.field : undefined;
       const summary = this.tables.answer("POST", new URL(`${at.href}/summary`), {
         group_by,
+        split_by,
         period,
         measures: measure ? [measure] : [],
+        points: chart.chart === "scatter" ? [against, up] : undefined,
       });
-      const shown = [group_by, isItem(measure) && measure.field];
+      const shown = [group_by, split_by, against, up];
       const fields = (table.fields as Item[]).filter((f) => shown.includes(f.key));
-      return { name: table.name, fields, chart: { chart: chart.chart, group_by, period, measure }, summary };
+      return {
+        name: table.name,
+        fields,
+        chart: { chart: chart.chart, group_by, split_by, against, period, measure },
+        summary,
+      };
     }
     const found = this.tables.answer("POST", new URL(`${at.href}/rows/find`), {
       limit: pageTiles.table.rows,

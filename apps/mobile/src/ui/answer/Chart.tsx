@@ -20,6 +20,7 @@ import {
   plotBars,
   plotLines,
   plotPoints,
+  onTwoLines,
   radar,
   slices,
   type Box,
@@ -346,8 +347,8 @@ function Parts({ chart, series, width }: Kind) {
 
 function Radar({ chart, series, width }: Kind) {
   const theme = useTheme();
-  const names = longestOf(series).points.map(([x], i) => String(labelOf(chart, x, i)));
-  const beside = Math.min(width * 0.26, Math.max(...names.map((s) => s.length)) * 6.2);
+  const names = longestOf(series).points.map(([x], i) => onTwoLines(String(labelOf(chart, x, i))));
+  const beside = Math.min(width * 0.26, Math.max(...names.flat().map((s) => s.length)) * 6.2);
   const radius = Math.max(50, Math.min(105, width / 2 - beside - 8));
   const center: [number, number] = [width / 2, radius + 24];
   const web = radar(series, radius, center);
@@ -366,19 +367,21 @@ function Radar({ chart, series, width }: Kind) {
             <Path d={d} fill="none" stroke={theme.chart[i]} strokeWidth={2} />
           </G>
         ))}
-        {web.names.map(([x, y], i) => (
-          <Ink
-            fontFamily="Inter-Regular"
-            key={i}
-            x={x}
-            y={y + 4}
-            fill={theme.muted}
-            fontSize={SIZE}
-            textAnchor={Math.abs(x - center[0]) < 8 ? "middle" : x > center[0] ? "start" : "end"}
-          >
-            {names[i]}
-          </Ink>
-        ))}
+        {web.names.map(([x, y], i) =>
+          names[i]!.map((line, n, all) => (
+            <Ink
+              fontFamily="Inter-Regular"
+              key={`${i}-${n}`}
+              x={x}
+              y={y + 4 + (n - (all.length - 1) / 2) * (SIZE + 2)}
+              fill={theme.muted}
+              fontSize={SIZE}
+              textAnchor={Math.abs(x - center[0]) < 8 ? "middle" : x > center[0] ? "start" : "end"}
+            >
+              {line}
+            </Ink>
+          )),
+        )}
       </Svg>
       {series.length > 1 && (
         <View style={styles.legend}>

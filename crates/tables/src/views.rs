@@ -10,6 +10,10 @@ use crate::query::{Filter, MeasureOf, Period, Sort};
 use crate::{clean, get, lock};
 
 pub const MAX_VIEWS: i64 = 30;
+/// How the rows of a table can be drawn, as `CHART_SHAPES` of `packages/client/src/tableChart.ts`.
+pub const CHARTS: [&str; 10] = [
+    "bars", "stacked", "line", "area", "pie", "donut", "radar", "funnel", "heatmap", "scatter",
+];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, sqlx::Type, utoipa::ToSchema)]
 #[sqlx(type_name = "text", rename_all = "snake_case")]
@@ -43,7 +47,13 @@ pub struct Config {
     /// What a chart measures; without it, how many rows.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub measure: Option<MeasureOf>,
-    /// `bars`, `line` or `pie`.
+    /// The second column of a chart: what is stacked, or compared side by side.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub split_by: Option<String>,
+    /// For `scatter`: the numbers across; those up are what is measured.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub against: Option<String>,
+    /// How a chart is drawn, one of `CHARTS`; without it, `bars`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub chart: Option<String>,
     /// Widths of the columns, in pixels.
@@ -98,10 +108,7 @@ pub async fn list(tx: &mut Tx, table: Uuid) -> Result<Vec<View>, Error> {
 
 fn config(c: Option<Config>) -> Result<Option<Value>, Error> {
     let Some(c) = c else { return Ok(None) };
-    if c.chart
-        .as_deref()
-        .is_some_and(|k| !matches!(k, "bars" | "line" | "pie"))
-    {
+    if c.chart.as_deref().is_some_and(|k| !CHARTS.contains(&k)) {
         return Err(Error::field("chart", "invalid"));
     }
     let v = serde_json::to_value(c).map_err(Error::internal)?;

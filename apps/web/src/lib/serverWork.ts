@@ -8,12 +8,18 @@ export const KINDS = Object.keys(contract.kinds);
 
 const HOUR = 3600;
 
-/** Whether a request takes longer than it should: twice the usual, or ten minutes without a start. */
-export function isSlow(run: { status: string; research: boolean; created_at: string }, now: number): boolean {
-  const waited = (now - Date.parse(run.created_at)) / 1000;
-  if (run.status === "queued") return waited > contract.waiting;
+/**
+ * Whether a request takes longer than it should: it worked twice the usual, or waited ten minutes for a start. Neither
+ * counts from when it was asked: it may have waited for the person, or been stopped and taken up again the day after.
+ */
+export function isSlow(
+  run: { status: string; research: boolean; worked: number; queuedAt: string | null },
+  now: number,
+): boolean {
+  if (run.status === "queued")
+    return run.queuedAt !== null && (now - Date.parse(run.queuedAt)) / 1000 > contract.waiting;
   if (run.status !== "running") return false;
-  return waited > 2 * contract.kinds[run.research ? "agent.research" : "agent.run"];
+  return run.worked > 2 * contract.kinds[run.research ? "agent.research" : "agent.run"];
 }
 
 /** `45 s`, `15 min` or `2 h`: how long a kind of work usually takes, in its largest whole unit. */

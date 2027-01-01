@@ -4,12 +4,16 @@
  */
 import type { Series } from "./chart";
 
-/** Round numbers that hold what goes from `low` to `high`, about `count` of them. */
-export function ticks(low: number, high: number, count = 4): number[] {
+/** Round numbers that hold what goes from `low` to `high`, about `count` of them. `whole`: there is no half of what is counted. */
+export function ticks(low: number, high: number, count = 4, whole = false): number[] {
   if (low === high) [low, high] = low === 0 ? [0, 1] : [Math.min(0, low), Math.max(0, high)];
-  const rough = (high - low) / count;
+  const rough = Math.max((high - low) / count, whole ? 1 : 0);
   const power = 10 ** Math.floor(Math.log10(rough));
-  const step = power * ([1, 2, 2.5, 5, 10].find((m) => m * power >= rough - power * 1e-9) ?? 10);
+  const step =
+    power *
+    ([1, 2, 2.5, 5, 10].find(
+      (m) => m * power >= rough - power * 1e-9 && (!whole || Number.isInteger(m * power)),
+    ) ?? 10);
   const first = Math.floor(low / step + 1e-9);
   const last = Math.ceil(high / step - 1e-9);
   // Without the dust of divisions: 0.3, never 0.30000000000000004.
@@ -45,7 +49,8 @@ function rise(series: Series[], fromZero: boolean): number[] {
   const [low, high] = [Math.min(...all), Math.max(...all)];
   if (!all.length) return ticks(0, 1);
   const near = fromZero || (low > 0 && low < high * 0.6) || (high < 0 && high > low * 0.6);
-  return near ? ticks(Math.min(0, low), Math.max(0, high)) : ticks(low, high);
+  const whole = all.every(Number.isInteger);
+  return near ? ticks(Math.min(0, low), Math.max(0, high), 4, whole) : ticks(low, high, 4, whole);
 }
 
 export interface Lines {
@@ -100,7 +105,7 @@ export function plotBars(
     return [add(all.filter((v) => v < 0)), add(all.filter((v) => v > 0))];
   }).flat();
   const all = stacked ? sums : numbers(series);
-  const marks = ticks(Math.min(0, ...all), Math.max(0, ...all));
+  const marks = ticks(Math.min(0, ...all), Math.max(0, ...all), 4, all.every(Number.isInteger));
   const scale = lying ? over(marks, box.left, box.right) : over(marks, box.bottom, box.top);
   const [from, to] = lying ? [box.top, box.bottom] : [box.left, box.right];
   const band = (to - from) / count;
@@ -256,4 +261,17 @@ export function axisNumbers(marks: readonly number[], locale: string): (n: numbe
     if (new Set(marks.map((m) => format.format(m))).size === marks.length) return (n) => format.format(n);
   }
   return (n) => new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(n);
+}
+
+/** A name on two lines at most, for the corners of a radar, where a long one would leave the picture. */
+export function onTwoLines(name: string, most = 12): string[] {
+  const short = (text: string) => (text.length > most ? `${text.slice(0, most - 1).trimEnd()}…` : text);
+  const lines: string[] = [];
+  for (const word of name.trim().split(/\s+/)) {
+    const last = lines.at(-1);
+    if (last !== undefined && (last.length + 1 + word.length <= most || lines.length === 2))
+      lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines.map(short);
 }

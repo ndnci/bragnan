@@ -3,6 +3,7 @@
 import { NumberInput, SegmentedControl, Textarea, TextInput, UnstyledButton } from "@mantine/core";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { frameAddress } from "@bragnan/client/embeds";
 import {
   addable,
   buttonsReady,
@@ -34,6 +35,7 @@ import { usePageData } from "./data";
 import { ImageField, LinkFields, PlaceField, TableFields } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
+import { HtmlFields, SiteFields } from "./EmbedTiles";
 import { MediaFields } from "./MediaTile";
 import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
@@ -79,6 +81,8 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   health: "health_data",
   bank: "bank_accounts",
   terminal: "server_terminal",
+  site: "page_embeds",
+  html: "page_embeds",
 };
 /** What the role of the person must allow. */
 const ROLE: Partial<Record<TileKind, Capability>> = { server: "server", terminal: "server" };
@@ -87,11 +91,28 @@ const ROLE: Partial<Record<TileKind, Capability>> = { server: "server", terminal
 export function TileWindow({ page, tile, onClose }: { page: Page; tile?: PageTile; onClose: () => void }) {
   const t = useTranslations("pages");
   const [kind, setKind] = useState<TileKind | null>(tile && isTileKind(tile.kind) ? tile.kind : null);
+  /** What was typed for another kind that suits it less. */
+  const [typed, setTyped] = useState<TileConfig>({});
   const title = tile ? t("tile.change") : kind ? t(`kinds.${kind}.name`) : t("tile.add");
   return (
     <FormModal opened onClose={onClose} title={title} size={kind ? "md" : "lg"}>
       {kind ? (
-        <TileForm page={page} tile={tile} kind={kind} onBack={() => setKind(null)} onClose={onClose} />
+        <TileForm
+          key={kind}
+          page={page}
+          tile={tile}
+          kind={kind}
+          typed={typed}
+          onKind={(now, config) => {
+            setTyped(config);
+            setKind(now);
+          }}
+          onBack={() => {
+            setTyped({});
+            setKind(null);
+          }}
+          onClose={onClose}
+        />
       ) : (
         <Kinds page={page} onPick={setKind} onClose={onClose} />
       )}
@@ -174,12 +195,16 @@ function TileForm({
   page,
   tile,
   kind,
+  typed,
+  onKind,
   onBack,
   onClose,
 }: {
   page: Page;
   tile?: PageTile;
   kind: TileKind;
+  typed: TileConfig;
+  onKind: (kind: TileKind, config: TileConfig) => void;
   onBack: () => void;
   onClose: () => void;
 }) {
@@ -190,7 +215,7 @@ function TileForm({
   const mine = useTimeZone();
   const [title, setTitle] = useState(tile?.title ?? "");
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
-  const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
+  const [config, setConfig] = useState<TileConfig>(tile ? configOf(tile.config) : typed);
   const { values } = usePageData();
   /** Where what is put in a note goes. */
   const [cursor, setCursor] = useState<number | null>(null);
@@ -207,6 +232,8 @@ function TileForm({
     (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id) ||
     (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
+    (kind === "site" && !frameAddress(config.url ?? "")) ||
+    (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
     (kind === "poll" && (!config.text?.trim() || (config.items?.length ?? 0) < 2)) ||
@@ -240,6 +267,10 @@ function TileForm({
     "what_field",
     "note_field",
     "url",
+    "html",
+    "group_by",
+    "split_by",
+    "against",
   ].some((f) => errors[f]);
   return (
     <form
@@ -256,7 +287,12 @@ function TileForm({
               }
             : kind === "media" && config.url
               ? { url: siteAddress(config.url) }
-              : config;
+              : kind === "site"
+                ? // Whoever types the address of a site wants to see it.
+                  { url: frameAddress(config.url ?? ""), outside: true }
+                : kind === "html"
+                  ? { html: config.html, outside: config.outside === true }
+                  : config;
         const body = { title: title.trim(), colour: colour ?? "", config: sent as Record<string, never> };
         if (tile) update.mutate({ tile: tile.id, ...body }, { onSuccess: onClose });
         else add.mutate({ page: page.id, kind, ...body }, { onSuccess: onClose });
@@ -406,6 +442,12 @@ function TileForm({
       )}
       {kind === "album" && <AlbumField id={config.folder_id} error={errors.folder_id} onChange={setConfig} />}
       {kind === "media" && <MediaFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "site" && (
+        <SiteFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />
+      )}
+      {kind === "html" && (
+        <HtmlFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />
+      )}
       {kind === "folder" && <FolderFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "file" && <FileFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "image" && <ImageField id={config.file_id} error={errors.file_id} onChange={setConfig} />}

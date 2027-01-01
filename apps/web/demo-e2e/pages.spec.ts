@@ -335,7 +335,7 @@ test("a button changes data, and every widget that shows it follows", async ({ p
   await expect(page.getByRole("textbox").first()).toHaveValue(/Which dishes can I prepare/);
 });
 
-test("the rows of a table are drawn, a film waits to be asked for, and a timeline has the calendar", async ({
+test("the rows of a table are drawn, a film is there at once, and a timeline has the calendar", async ({
   page,
 }) => {
   const asked: string[] = [];
@@ -352,17 +352,76 @@ test("the rows of a table are drawn, a film waits to be asked for, and a timelin
     .click();
   const chart = tile(page, "The prices side by side");
   await expect(chart.getByText("Atelier Moreau").first()).toBeVisible();
+  // The list beside a donut names its parts.
+  await expect(
+    tile(page, "Price quotes by status").getByRole("listitem").filter({ hasText: "Received" }),
+  ).toBeVisible();
 
   await page.goBack();
   await page.getByTestId("page-card").filter({ hasText: "At a glance" }).getByRole("button").first().click();
   await expect(tile(page, "The weeks to come").getByRole("button").first()).toBeVisible();
   const film = tile(page, "Film for tonight");
-  await expect(film.locator("iframe")).toHaveCount(0);
-  await expect(film.getByRole("button", { name: "Play here" })).toBeVisible();
-  expect(asked).toEqual([]);
-  await film.getByRole("button", { name: "Play here" }).click();
+  await film.scrollIntoViewIfNeeded();
   await expect(film.locator('iframe[title="Film for tonight"]')).toHaveCount(1);
   await expect.poll(() => asked.length).toBe(1);
-  await film.getByRole("button", { name: "Close the player" }).click();
-  await expect(film.locator("iframe")).toHaveCount(0);
+  // It waits for whoever looks at it.
+  expect(asked[0]).not.toMatch(/autoplay=1/);
+  await expect(film.getByRole("button", { name: "Play here" })).toHaveCount(0);
+
+  // Code draws in a frame of its own.
+  const moon = tile(page, "The moon tonight");
+  await moon.scrollIntoViewIfNeeded();
+  await expect(moon.frameLocator("iframe").locator("#moon path")).toHaveCount(1);
+});
+
+test("a chart is drawn in many ways, and split by a second column", async ({ page }) => {
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "My day" }).getByRole("button").first().click();
+  await page.getByRole("button", { name: "Add a widget" }).first().click();
+  const window = page.getByRole("dialog");
+  await window.getByRole("button", { name: /^Chart/ }).click();
+  await window.getByRole("combobox", { name: "Table" }).click();
+  await page.getByRole("option").first().click();
+  const drawn = window.getByRole("combobox", { name: "Drawn as" });
+  await drawn.click();
+  await expect(page.getByRole("option")).toHaveCount(10);
+  await page.getByRole("option", { name: /^Stacked bars/ }).click();
+  await window.getByRole("combobox", { name: "For each" }).click();
+  await page.getByRole("option", { name: "Company" }).click();
+  await window.getByRole("combobox", { name: "Split by" }).click();
+  await page.getByRole("option", { name: "Where it is" }).click();
+  const preview = window.getByRole("region", { name: "The chart as it will be" });
+  await expect(preview.getByText("Received").filter({ visible: true }).first()).toBeVisible();
+  // Shares have one column only.
+  await drawn.click();
+  await page.getByRole("option", { name: /^Donut/ }).click();
+  await expect(window.getByRole("combobox", { name: "Split by" })).toHaveCount(0);
+});
+
+test("pasted code runs away from the account, and a frame of a site is better as a site", async ({
+  page,
+}) => {
+  await page.route("https://map.example.org/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<p>A map</p>" }),
+  );
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "My day" }).getByRole("button").first().click();
+  await page.getByRole("button", { name: "Add a widget" }).first().click();
+  const window = page.getByRole("dialog");
+  await window.getByRole("button", { name: /^HTML/ }).click();
+  const code = window.getByRole("textbox", { name: "Code" });
+  await code.fill(
+    "<p id='who'></p><script>let kept; try { kept = !!localStorage } catch { kept = false } who.textContent = origin + ' ' + kept</script>",
+  );
+  const preview = window.getByRole("region", { name: "Preview" });
+  await expect(preview.frameLocator("iframe").locator("#who")).toHaveText("null false");
+
+  await code.fill('<iframe src="https://map.example.org/a"></iframe>');
+  await window.getByRole("button", { name: "Use the “Website” widget" }).click();
+  await expect(window.getByRole("textbox", { name: "Address of the site" })).toHaveValue(
+    "https://map.example.org/a",
+  );
+  await window.getByRole("button", { name: "Add a widget", exact: true }).click();
+  const site = tile(page, "map.example.org");
+  await expect(site.frameLocator("iframe").getByText("A map")).toBeVisible();
 });

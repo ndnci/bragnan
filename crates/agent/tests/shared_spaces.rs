@@ -112,6 +112,8 @@ async fn a_space_is_made_people_are_invited_and_share_a_table() {
     assert!(!told.contains("token") && !told.contains("/invite"), "{told}");
     let listed = call(&ctx, "list_spaces", json!({})).await.unwrap();
     assert!(listed.contains("kim@example.test: invited as viewer"), "{listed}");
+    // The link opens that space, not the list of all of them.
+    assert!(listed.contains("- [Book club](/spaces/"), "{listed}");
     accepts(&db, sam).await;
 
     let table = json!({ "name": "Books", "space": "Book club", "columns": [{ "name": "Title" }] });

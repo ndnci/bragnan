@@ -59,6 +59,8 @@ export const EVERYTHING: ViewConfig = {
   sort: [],
   hidden: [],
   group_by: null,
+  split_by: null,
+  against: null,
   period: null,
   date: null,
   measure: null,
