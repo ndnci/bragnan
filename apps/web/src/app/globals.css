@@ -484,6 +484,11 @@ textarea {
   }
 }
 
+/* The end of a page scrolls above the note: what is there can be read and pressed. */
+:root:has(.demo-note) .pages-screen {
+  padding-bottom: calc(var(--note-height, 148px) + 40px);
+}
+
 /* The same note made small: a round button with a slow halo around it. */
 .demo-pill {
   position: fixed;
