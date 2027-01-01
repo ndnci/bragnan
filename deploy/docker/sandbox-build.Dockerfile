@@ -27,6 +27,12 @@ RUN set -eu; \
         -o -name incremental \) -exec rm -rf {} +; \
     mv /work/target /opt/bragnan-app/target; \
     chmod -R a+rX /opt/bragnan-app
+# upgrade: the Debian security fixes published since the base image was built. After what is long to build, which does not
+# depend on them. The date is part of the layer, so that a build cache never keeps yesterday's packages.
+ARG UPDATES_OF=""
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 COPY deploy/docker/sandbox-build.sh /usr/local/bin/bragnan-run
 COPY deploy/app-build/build.sh /usr/local/lib/bragnan/app-build.sh
 RUN chmod 0755 /usr/local/bin/bragnan-run && chmod 0644 /usr/local/lib/bragnan/app-build.sh
