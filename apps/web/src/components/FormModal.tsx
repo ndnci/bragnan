@@ -72,6 +72,7 @@ export function FormModal({
   title,
   size = "lg",
   guarded = false,
+  fullScreen = false,
   children,
 }: {
   opened: boolean;
@@ -80,6 +81,8 @@ export function FormModal({
   size?: ModalProps["size"];
   /** It shows something only once (a token, a link): only its buttons close it, not a stray click. */
   guarded?: boolean;
+  /** The whole window: on a phone, for what has several pages (SideTabs). */
+  fullScreen?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("common");
@@ -90,6 +93,8 @@ export function FormModal({
       onClose={onClose}
       title={title}
       size={size}
+      fullScreen={fullScreen}
+      radius={fullScreen ? 0 : undefined}
       centered
       closeOnClickOutside={!guarded}
       closeOnEscape={false}

@@ -160,7 +160,7 @@
       "w": 4,
       "h": 6,
       "least": [3, 3],
-      "once": true
+      "once": false
     },
     {
       "id": "tasks",
@@ -168,7 +168,7 @@
       "w": 4,
       "h": 6,
       "least": [3, 3],
-      "once": true
+      "once": false
     },
     {
       "id": "inbox",

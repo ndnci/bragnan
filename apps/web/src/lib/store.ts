@@ -355,7 +355,8 @@ export const useUi = create<UiState>((set, get) => ({
   },
   openMemorySearch: (memoryQuery) => {
     set({ memoryQuery });
-    get().go({ panel: "memory" });
+    // Said, for a phone: without it, the screen opens on the list of its pages.
+    get().go({ panel: "memory", tab: "memories" });
   },
   setMemoryQuery: (memoryQuery) => set({ memoryQuery }),
   setInboxOpen: (open) => {

@@ -4105,9 +4105,9 @@ async fn people_arrange_pages_of_their_own() {
 
     let one = format!("{all}/{}", page["id"].as_str().unwrap());
     let tiles = format!("{one}/tiles");
-    // Its calendar is there already, a table must exist, and words are needed where there is nothing else.
+    // Its inbox is there already, a table must exist, and words are needed where there is nothing else.
     for wrong in [
-        json!({ "kind": "agenda" }),
+        json!({ "kind": "inbox" }),
         json!({ "kind": "nothing" }),
         json!({ "kind": "table", "config": { "table_id": uuid::Uuid::nil() } }),
         json!({ "kind": "answer", "config": { "text": " " } }),
@@ -4126,6 +4126,7 @@ async fn people_arrange_pages_of_their_own() {
         json!({ "kind": "countdown", "config": { "day": "2027-02-30" } }),
         json!({ "kind": "timer", "config": { "minutes": 0 } }),
         json!({ "kind": "clock", "config": { "symbol": "<svg>" } }),
+        json!({ "kind": "tasks", "config": { "when": "yesterday" } }),
         json!({ "kind": "currencies", "config": { "currency": "EUR", "into": ["EUR"] } }),
         json!({ "kind": "currencies", "config": { "currency": "EUR", "into": ["XXX"] } }),
         json!({ "kind": "currencies", "config": { "into": ["USD"], "amount": -1 } }),
@@ -4176,6 +4177,17 @@ async fn people_arrange_pages_of_their_own() {
             json!({ "currency": "USD", "into": ["EUR", "JPY"], "amount": 40.0 }),
         ),
         ("folder", json!({ "last": true }), json!({ "last": true })),
+        // Only what is for some days.
+        (
+            "tasks",
+            json!({ "when": "today", "days": 3 }),
+            json!({ "when": "today" }),
+        ),
+        (
+            "agenda",
+            json!({ "when": "tomorrow" }),
+            json!({ "when": "tomorrow" }),
+        ),
     ] {
         let (s, _, page) = ada("POST", &tiles, json!({ "kind": kind, "config": said })).await;
         assert_eq!(s, StatusCode::CREATED, "{page}");
@@ -4183,7 +4195,7 @@ async fn people_arrange_pages_of_their_own() {
             .as_array()
             .unwrap()
             .iter()
-            .find(|t| t["kind"] == kind)
+            .rfind(|t| t["kind"] == kind)
             .unwrap();
         assert_eq!(made["config"], kept);
         let made = format!("{tiles}/{}", made["id"].as_str().unwrap());

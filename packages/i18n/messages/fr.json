@@ -17910,7 +17910,8 @@
       "keepChange": "Laisse la page telle que Bragnan l’a modifiée et masque ce message. L’historique permet encore de revenir en arrière.",
       "goBack": "Le nom, l’apparence et les widgets de la page redeviennent ce qu’ils étaient avant cette modification. Ce qui est coché reste coché, et vous pouvez annuler cette action.",
       "dataTry": "Interroge l’API une fois, avec votre clé, et affiche ce qu’elle répond. Il ne fait que lire : rien ne change là-bas, et rien n’est encore enregistré.",
-      "dataRead": "Interroge l’API immédiatement au lieu d’attendre la prochaine fois. Il ne fait que lire."
+      "dataRead": "Interroge l’API immédiatement au lieu d’attendre la prochaine fois. Il ne fait que lire.",
+      "rework": "Dites avec vos propres mots ce qui devrait changer sur cette page. Bragnan prépare la demande, et rien ne change tant que vous ne l’envoyez pas."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
       "fileChoose": "Choisir un fichier",
       "fileNone": "Aucun fichier ne correspond.",
-      "placeMore": "Rechercher des adresses et des lieux pour « {text} »"
+      "placeMore": "Rechercher des adresses et des lieux pour « {text} »",
+      "when": "Quels jours",
+      "whenTasks": "« Aujourd’hui » affiche aussi les tâches en retard. Les tâches sans date ne figurent que dans « Toutes ».",
+      "whenAgenda": "Les jours suivent la date : demain, « Aujourd’hui » affiche le jour suivant."
     },
     "agenda": {
       "none": "Aucun calendrier n’est connecté.",
@@ -19107,6 +19111,29 @@
       "undo": "Rétablir l’état précédent",
       "keep": "Conserver",
       "all": "Voir l’historique"
+    },
+    "when": {
+      "all": "Toutes",
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "week": "Les {days} prochains jours"
+    },
+    "whenNone": {
+      "today": "Rien pour aujourd’hui.",
+      "tomorrow": "Rien pour demain.",
+      "week": "Rien dans les {days} prochains jours."
+    },
+    "rework": {
+      "open": "Demander à Bragnan",
+      "ask": "Que faut-il changer sur cette page ?",
+      "about": "Dites-le avec vos propres mots : votre assistant modifie les widgets de cette page. Vous pouvez tout remettre comme avant.",
+      "example": "Ajoutez la météo à Porto à côté du calendrier, et ne gardez que les tâches d’aujourd’hui",
+      "ideas": {
+        "today": "N’afficher que ce qui est pour aujourd’hui",
+        "tidy": "Mieux organiser les widgets",
+        "missing": "Suggérer ce qui manque ici"
+      },
+      "request": "Modifier ma page « {name} » : {wish}"
     }
   },
   "signInProtection": {

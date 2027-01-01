@@ -1,9 +1,18 @@
 "use client";
 
-import { Anchor, Button, Modal, Skeleton, Tabs } from "@mantine/core";
+import { Anchor, Button, Modal, Skeleton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { useMediaQuery } from "@mantine/hooks";
-import { IconExternalLink, IconShieldCheck } from "@tabler/icons-react";
+import {
+  IconExternalLink,
+  IconHistory,
+  IconInfoCircle,
+  IconMessageQuestion,
+  IconPencil,
+  IconPhoto,
+  IconSettings,
+  IconShieldCheck,
+} from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useScrollMemoryAround } from "@/lib/scrollMemory";
@@ -19,6 +28,7 @@ import { Markdown } from "@/components/Markdown";
 import { useHoldsEscape } from "../../FormModal";
 import { InfoBadge, WordBadge } from "../../Explain";
 import { LicenseBadge } from "../../LicenseSelect";
+import { SideTabs } from "../../SideTabs";
 import { Empty, useNotify } from "../ui";
 import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
@@ -29,7 +39,16 @@ import { StoreActions, StoreBadges, StoreIcon, type StoreAction } from "./StoreC
 import { PageFailure, StorePicture } from "./StorePicture";
 import { describePermission, localized, toolsOf } from "./text";
 
-type Tab = "about" | "screenshots" | "versions" | "permissions" | "settings" | "draft" | "requests";
+const TABS = {
+  about: IconInfoCircle,
+  screenshots: IconPhoto,
+  versions: IconHistory,
+  permissions: IconShieldCheck,
+  settings: IconSettings,
+  draft: IconPencil,
+  requests: IconMessageQuestion,
+} as const;
+type Tab = keyof typeof TABS;
 
 /**
  * An app's page: its cover and icon, its README, its screenshots, its versions and what changed in
@@ -121,8 +140,8 @@ function Page({
     ...(item.draft_id ? (["draft"] as const) : []),
     ...(page.requests.length > 0 ? (["requests"] as const) : []),
   ];
-  const [tab, setTab] = useState<Tab>("about");
-  const scroll = useScrollMemoryAround<HTMLDivElement>(`app/${item.app_id}/${tab}`);
+  const [tab, setTab] = useState<Tab | null>(null);
+  const scroll = useScrollMemoryAround<HTMLDivElement>(`app/${item.app_id}/${tab ?? "about"}`);
 
   return (
     <div ref={scroll} className="flex flex-col gap-4">
@@ -190,52 +209,69 @@ function Page({
         </Alert>
       )}
 
-      <Tabs value={tab} onChange={(v) => v && setTab(v as Tab)} keepMounted={false}>
-        <Tabs.List data-views className="flex-nowrap overflow-x-auto">
-          {tabs.map((id) => (
-            <Tabs.Tab key={id} value={id}>
-              {id === "screenshots"
-                ? t("page.tabs.screenshotsCount", { count: page.screenshot_urls.length })
-                : id === "requests"
-                  ? t("page.tabs.requestsCount", { count: page.requests.length })
-                  : t(`page.tabs.${id}`)}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-        <div className="pt-4">
-          <Tabs.Panel value="about">
-            <About page={page} />
-          </Tabs.Panel>
-          <Tabs.Panel value="screenshots">
-            <Screenshots page={page} />
-          </Tabs.Panel>
-          <Tabs.Panel value="versions">
-            <Versions versions={page.versions} installed={page.item.installed} />
-            {local && apps.data?.admin && (
-              <div className="mt-4">
-                <AppVersions app={local} />
-              </div>
+      <SideTabs
+        label={localized(item.name, locale)}
+        tabs={tabs.map((id) => ({
+          id,
+          icon: TABS[id],
+          label:
+            id === "screenshots"
+              ? t("page.tabs.screenshotsCount", { count: page.screenshot_urls.length })
+              : id === "requests"
+                ? t("page.tabs.requestsCount", { count: page.requests.length })
+                : t(`page.tabs.${id}`),
+        }))}
+        value={tab}
+        onChange={setTab}
+      >
+        {(id) => (
+          <>
+            {id === "about" && (
+              <>
+                <About page={page} />
+              </>
             )}
-          </Tabs.Panel>
-          <Tabs.Panel value="permissions">
-            <Permissions page={page} />
-            {current && (
-              <div className="mt-4">
-                <AppTools version={current} />
-              </div>
+            {id === "screenshots" && (
+              <>
+                <Screenshots page={page} />
+              </>
             )}
-          </Tabs.Panel>
-          <Tabs.Panel value="settings">
-            <div className="flex flex-col gap-4">{local && <AppSettings app={local} />}</div>
-          </Tabs.Panel>
-          <Tabs.Panel value="draft">
-            {item.draft_id && <DraftDetails id={item.draft_id} catalog={catalog} onGone={onClose} />}
-          </Tabs.Panel>
-          <Tabs.Panel value="requests">
-            <Requests page={page} />
-          </Tabs.Panel>
-        </div>
-      </Tabs>
+            {id === "versions" && (
+              <>
+                <Versions versions={page.versions} installed={page.item.installed} />
+                {local && apps.data?.admin && (
+                  <div className="mt-4">
+                    <AppVersions app={local} />
+                  </div>
+                )}
+              </>
+            )}
+            {id === "permissions" && (
+              <>
+                <Permissions page={page} />
+                {current && (
+                  <div className="mt-4">
+                    <AppTools version={current} />
+                  </div>
+                )}
+              </>
+            )}
+            {id === "settings" && (
+              <>
+                <div className="flex flex-col gap-4">{local && <AppSettings app={local} />}</div>
+              </>
+            )}
+            {id === "draft" && (
+              <>{item.draft_id && <DraftDetails id={item.draft_id} catalog={catalog} onGone={onClose} />}</>
+            )}
+            {id === "requests" && (
+              <>
+                <Requests page={page} />
+              </>
+            )}
+          </>
+        )}
+      </SideTabs>
     </div>
   );
 }

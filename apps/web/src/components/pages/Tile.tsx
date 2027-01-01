@@ -4,7 +4,7 @@ import { UnstyledButton } from "@mantine/core";
 import { IconArrowUpRight, IconExternalLink, IconGripVertical } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { createElement, type DOMAttributes, type ReactNode } from "react";
-import { configOf, isTileKind, siteAddress } from "@bragnan/client/pages";
+import { configOf, isTileKind, siteAddress, whenOf } from "@bragnan/client/pages";
 import { siteOf } from "@bragnan/client/views";
 import type { Page, PageTile } from "@/lib/pages";
 import type { Route } from "@/lib/routes";
@@ -216,9 +216,9 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
     case "app":
       return config.app ? <AppTile appId={config.app} /> : null;
     case "agenda":
-      return <AgendaTile />;
+      return <AgendaTile when={whenOf(config)} />;
     case "tasks":
-      return <TasksTile />;
+      return <TasksTile when={whenOf(config)} />;
     case "inbox":
       return <InboxTile />;
     case "automations":

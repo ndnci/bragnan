@@ -11,6 +11,7 @@ import {
   grouped,
   isTileKind,
   siteAddress,
+  DATED,
   SYMBOLLED,
   type TileConfig,
   type TileKind,
@@ -38,6 +39,7 @@ import {
   PlaceField,
   SceneField,
   TableFields,
+  WhenField,
   type Part,
 } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
@@ -56,8 +58,6 @@ import { PutIn } from "./ValueForm";
 const NOTE = 10_000;
 /** Those that show what the person has, with nothing to choose: added at once. */
 const AT_ONCE: readonly TileKind[] = [
-  "agenda",
-  "tasks",
   "inbox",
   "automations",
   "ask",
@@ -367,6 +367,7 @@ function Fields({
         <MinutesField config={config} onChange={(now) => setConfig({ ...symbol, ...now })} />
       )}
       {SYMBOLLED.includes(kind) && <SymbolField kind={kind} config={config} onChange={setConfig} />}
+      {DATED.includes(kind) && <WhenField kind={kind} config={config} onChange={setConfig} />}
       {kind === "map" && <MapFields config={config} onChange={setConfig} />}
       {kind === "timeline" && <TimelineFields config={config} onChange={setConfig} />}
       {(kind === "checklist" || kind === "poll") && (

@@ -12,6 +12,7 @@ import {
   isTileKind,
   LONGEST_TIMER,
   siteAddress,
+  DATED,
   SYMBOLLED,
   type TileConfig,
   type TileKind,
@@ -35,7 +36,7 @@ import { ChartFields } from "./ChartTile";
 import { CurrencyFields } from "./Currencies";
 import { ColourChoice } from "./ColourChoice";
 import { usePageData } from "./data";
-import { ImageField, LinkFields, PlaceField, SceneField, TableFields } from "./fields";
+import { ImageField, LinkFields, PlaceField, SceneField, TableFields, WhenField } from "./fields";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { HtmlFields, SiteFields } from "./EmbedTiles";
@@ -51,8 +52,6 @@ import { PutIn } from "./ValueWindow";
 const NOTE = 10_000;
 /** Those that show what the person has, with nothing to choose: added at once. */
 const AT_ONCE: readonly TileKind[] = [
-  "agenda",
-  "tasks",
   "inbox",
   "automations",
   "ask",
@@ -458,6 +457,7 @@ function TileForm({
         />
       )}
       {SYMBOLLED.includes(kind) && <SymbolField kind={kind} config={config} onChange={setConfig} />}
+      {DATED.includes(kind) && <WhenField kind={kind} config={config} onChange={setConfig} />}
       {kind === "map" && <MapFields page={page} config={config} errors={errors} onChange={setConfig} />}
       {kind === "timeline" && <TimelineFields config={config} errors={errors} onChange={setConfig} />}
       {(kind === "checklist" || kind === "poll") && (

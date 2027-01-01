@@ -17910,7 +17910,8 @@
       "keepChange": "Jättää sivun sellaiseksi kuin Bragnan on sen tehnyt ja piilottaa tämän viestin. Historia voi silti palauttaa sen.",
       "goBack": "Sivun nimi, ulkoasu ja widgetit palaavat siihen, mitä ne olivat ennen tätä muutosta. Rastitetut pysyvät rastitettuina, ja voit perua tämän.",
       "dataTry": "Kysyy API:lta kerran omalla avaimellasi ja näyttää, mitä se vastaa. Se vain lukee: mikään ei muutu siellä, eikä mitään tallenneta vielä.",
-      "dataRead": "Kysyy API:lta heti sen sijaan, että odottaisi seuraavaa kertaa. Se vain lukee."
+      "dataRead": "Kysyy API:lta heti sen sijaan, että odottaisi seuraavaa kertaa. Se vain lukee.",
+      "rework": "Kerro omin sanoin, mitä tällä sivulla pitäisi muuttaa. Bragnan valmistelee pyynnön, eikä mikään muutu ennen kuin lähetät sen."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
       "fileChoose": "Valitse tiedosto",
       "fileNone": "Ei vastaavaa tiedostoa.",
-      "placeMore": "Hae osoitteita ja paikkoja: ”{text}”"
+      "placeMore": "Hae osoitteita ja paikkoja: ”{text}”",
+      "when": "Mitkä päivät",
+      "whenTasks": "”Tänään” näyttää myös myöhässä olevat tehtävät. Tehtävät, joilla ei ole päivämäärää, näkyvät vain kohdassa ”Kaikki”.",
+      "whenAgenda": "Päivät seuraavat päivämäärää: huomenna ”Tänään” näyttää seuraavan päivän."
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -19107,6 +19111,29 @@
       "undo": "Palauta ennalleen",
       "keep": "Pidä se",
       "all": "Näytä historia"
+    },
+    "when": {
+      "all": "Kaikki",
+      "today": "Tänään",
+      "tomorrow": "Huomenna",
+      "week": "Seuraavat {days} päivää"
+    },
+    "whenNone": {
+      "today": "Ei mitään tälle päivälle.",
+      "tomorrow": "Ei mitään huomiselle.",
+      "week": "Ei mitään seuraavien {days} päivän aikana."
+    },
+    "rework": {
+      "open": "Kysy Bragnanilta",
+      "ask": "Mitä tällä sivulla pitäisi muuttaa?",
+      "about": "Kerro omin sanoin: avustajasi muuttaa tämän sivun widgettejä. Voit palauttaa kaiken ennalleen.",
+      "example": "Lisää sää Portossa kalenterin viereen ja pidä vain tämän päivän tehtävät",
+      "ideas": {
+        "today": "Näytä vain tämän päivän asiat",
+        "tidy": "Järjestä widgetit paremmin",
+        "missing": "Ehdota, mitä täältä puuttuu"
+      },
+      "request": "Muuta sivuni ”{name}”: {wish}"
     }
   },
   "signInProtection": {

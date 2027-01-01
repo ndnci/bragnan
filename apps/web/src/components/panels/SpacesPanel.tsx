@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Tabs, UnstyledButton } from "@mantine/core";
+import { Button, UnstyledButton } from "@mantine/core";
 import {
   IconArrowLeft,
   IconBolt,
@@ -17,12 +17,15 @@ import type { SpaceView } from "@/lib/routes";
 import { useSpaceThreads } from "@/lib/spaces";
 import { usePanelRoute, useUi } from "@/lib/store";
 import type { WorkspaceLook } from "@/lib/workspaces";
+import { SideTabs } from "../SideTabs";
 import { WorkspaceIcon, useCurrentWorkspace, useWorkspaceLabel } from "../WorkspaceIcon";
 import { SpaceAutomations } from "./spaces/Automations";
 import { Conversations } from "./spaces/Conversations";
 import { SpaceSettings } from "./spaces/SpaceSettings";
 import { ThreadScreen } from "./spaces/ThreadScreen";
 import { ListSkeleton } from "./ui";
+
+const ICONS = { conversations: IconMessages, automations: IconBolt, settings: IconSettings } as const;
 
 /** The shared spaces (ADR-0271): what their members say to Bragnan together, and the settings of each. */
 export default function SpacesPanel() {
@@ -91,7 +94,7 @@ function SpaceCard({ space }: { space: WorkspaceLook }) {
 
 function OneSpace({
   space,
-  view = "conversations",
+  view,
   me,
   several,
 }: {
@@ -104,7 +107,6 @@ function OneSpace({
   const go = useUi((s) => s.go);
   const label = useWorkspaceLabel();
   const talks = useOffered("space_threads");
-  const shown = talks ? view : "settings";
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -121,34 +123,24 @@ function OneSpace({
           </Button>
         )}
       </div>
-      <Tabs
-        value={shown}
-        data-views
-        onChange={(v) => go({ panel: "spaces", space: space.id, view: (v as SpaceView) ?? undefined })}
+      <SideTabs
+        label={label(space)}
+        tabs={(talks ? (["conversations", "automations", "settings"] as const) : (["settings"] as const)).map(
+          (id) => ({ id, label: t(`views.${id}`), icon: ICONS[id] }),
+        )}
+        value={view ?? null}
+        onChange={(id) => go({ panel: "spaces", space: space.id, view: id ?? undefined })}
       >
-        <Tabs.List>
-          {talks && (
-            <Tabs.Tab value="conversations" leftSection={<IconMessages size={16} aria-hidden="true" />}>
-              {t("views.conversations")}
-            </Tabs.Tab>
-          )}
-          {talks && (
-            <Tabs.Tab value="automations" leftSection={<IconBolt size={16} aria-hidden="true" />}>
-              {t("views.automations")}
-            </Tabs.Tab>
-          )}
-          <Tabs.Tab value="settings" leftSection={<IconSettings size={16} aria-hidden="true" />}>
-            {t("views.settings")}
-          </Tabs.Tab>
-        </Tabs.List>
-      </Tabs>
-      {shown === "settings" ? (
-        <SpaceSettings space={space} me={me} />
-      ) : shown === "automations" ? (
-        <SpaceAutomations space={space} />
-      ) : (
-        <Conversations space={space} />
-      )}
+        {(id) =>
+          id === "settings" ? (
+            <SpaceSettings space={space} me={me} />
+          ) : id === "automations" ? (
+            <SpaceAutomations space={space} />
+          ) : (
+            <Conversations space={space} />
+          )
+        }
+      </SideTabs>
     </div>
   );
 }

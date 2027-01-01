@@ -8,7 +8,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { isAsking } from "@bragnan/client/asking";
 import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
-import { isSceneFile, MOST_LINKS, siteAddress, type TileConfig, type TileLink } from "@bragnan/client/pages";
+import {
+  isSceneFile,
+  MOST_LINKS,
+  siteAddress,
+  WEEK_DAYS,
+  whenOf,
+  WHENS,
+  type TileConfig,
+  type TileKind,
+  type TileLink,
+} from "@bragnan/client/pages";
 import {
   fileContentUrl,
   fileKeys,
@@ -411,5 +421,32 @@ export function TableFields({
         />
       )}
     </>
+  );
+}
+
+/** The days that tasks or the calendar keep to. */
+export function WhenField({
+  kind,
+  config,
+  onChange,
+}: {
+  kind: TileKind;
+  config: TileConfig;
+  onChange: (config: TileConfig) => void;
+}) {
+  const t = useTranslations("pages");
+  const { when: _, ...rest } = config;
+  // The calendar shows a week by itself.
+  const usual = kind === "agenda" ? "week" : "all";
+  const choices = kind === "agenda" ? WHENS : (["all", ...WHENS] as const);
+  return (
+    <Select
+      label={t("tile.when")}
+      description={t(kind === "tasks" ? "tile.whenTasks" : "tile.whenAgenda")}
+      allowDeselect={false}
+      value={whenOf(config) ?? usual}
+      data={choices.map((w) => ({ value: w, label: t(`when.${w}`, { days: WEEK_DAYS }) }))}
+      onChange={(when) => onChange(when && when !== usual ? { ...rest, when } : rest)}
+    />
   );
 }

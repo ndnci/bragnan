@@ -31,6 +31,9 @@ import {
   TILE_GROUPS,
   TILE_KINDS,
   windIn,
+  isWhen,
+  whenOf,
+  type When,
 } from "./pages";
 
 test("the kinds and the starts are those of the server", () => {
@@ -43,8 +46,8 @@ test("the kinds and the starts are those of the server", () => {
 });
 
 test("what one page needs once is offered once", () => {
-  expect(addable([])).toContain("agenda");
-  expect(addable([{ kind: "agenda" }, { kind: "note" }])).not.toContain("agenda");
+  expect(addable([])).toContain("inbox");
+  expect(addable([{ kind: "inbox" }, { kind: "note" }])).not.toContain("inbox");
   expect(addable([{ kind: "note" }])).toContain("note");
   expect(addable([])).not.toContain("answer");
 });
@@ -235,4 +238,24 @@ test("a 3D object is a model or a scene that Bragnan made", () => {
   expect(isSceneFile("model/gltf-binary", "shed.glb")).toBe(true);
   expect(isSceneFile("application/json", "Walk.scene.json")).toBe(true);
   expect(isSceneFile("application/json", "notes.json")).toBe(false);
+});
+
+describe("the days of a widget", () => {
+  const today = "2027-02-28";
+  const those = (when: When) =>
+    ["2027-02-20", "2027-02-28", "2027-03-01", "2027-03-06", "2027-03-07", null].filter((d) =>
+      isWhen(d, when, today),
+    );
+
+  it("keeps what is for them, and what is late is for today", () => {
+    expect(those("today")).toEqual(["2027-02-20", "2027-02-28"]);
+    expect(those("tomorrow")).toEqual(["2027-03-01"]);
+    expect(those("week")).toEqual(["2027-02-20", "2027-02-28", "2027-03-01", "2027-03-06"]);
+  });
+
+  it("knows no others", () => {
+    expect(whenOf({ when: "tomorrow" })).toBe("tomorrow");
+    expect(whenOf({ when: "yesterday" })).toBeNull();
+    expect(whenOf({})).toBeNull();
+  });
 });

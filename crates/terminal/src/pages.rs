@@ -242,6 +242,13 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     all.push(step(value)?);
                 }
             }
+            // The days that tasks or the calendar keep to: today, tomorrow, week.
+            "when" if matches!(kind, "tasks" | "agenda") => {
+                config.insert("when".into(), json!(value.trim()));
+            }
+            "symbol" => {
+                config.insert("symbol".into(), json!(value.trim()));
+            }
             // The columns of the table a timeline reads.
             "when" => {
                 config.insert("day_field".into(), json!(value.trim()));
@@ -335,7 +342,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             }
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
-                 minutes, file, url, html, outside, data, where, chart, by, split, against, measure, period, way, step, when, what, note, coming, calendar, item, \
+                 minutes, symbol, file, url, html, outside, data, where, chart, by, split, against, measure, period, way, step, when, what, note, coming, calendar, item, \
                  many, folder or button",
                 clean(other)
             ),

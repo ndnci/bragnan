@@ -116,6 +116,13 @@ function sortByName(list: unknown) {
   list.sort((a, b) => name(a).localeCompare(name(b)));
 }
 
+/** The closest day first, as the server does, and what has no day after. */
+function sortByDue(list: unknown) {
+  if (!Array.isArray(list)) return;
+  const due = (v: unknown) => (isItem(v) && typeof v.due_at === "string" ? Date.parse(v.due_at) : Infinity);
+  list.sort((a, b) => (due(a) === due(b) ? 0 : due(a) - due(b)));
+}
+
 /** The key of a request: method, path and query parameters in order. */
 export function key(method: string, url: URL): string {
   const params = [...url.searchParams.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
@@ -511,6 +518,7 @@ export class DemoApi {
     }
     const body = this.inWords(entry.body);
     if (path === FILES && isItem(body)) for (const list of [body.folders, body.files]) sortByName(list);
+    if (path === "/api/v1/tasks" && url.searchParams.get("sort") === "due") sortByDue(body);
     return new Response(JSON.stringify(body), {
       status: entry.status,
       headers: { "content-type": entry.type },

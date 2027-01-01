@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch, Tabs } from "@mantine/core";
+import { Switch } from "@mantine/core";
 import {
   IconBooks,
   IconBrain,
@@ -15,6 +15,7 @@ import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { type MemoryTab } from "@/lib/routes";
 import { InfoBadge } from "../Explain";
+import { SideTabs } from "../SideTabs";
 import { Documents } from "./memory/Documents";
 import { GraphView } from "./memory/GraphView";
 import { Knowledge } from "./memory/Knowledge";
@@ -35,58 +36,37 @@ export default function MemoryPanel() {
   );
 }
 
+const PAGES = {
+  memories: [IconBrain, Memories],
+  topics: [IconMessages, Topics],
+  documents: [IconFileText, Documents],
+  knowledge: [IconBooks, Knowledge],
+  graph: [IconHierarchy3, GraphView],
+  people: [IconUsers, People],
+} as const satisfies Record<MemoryTab, unknown>;
+
 function Sections() {
   const t = useTranslations("memory");
-  const { tab = "memories" } = usePanelRoute("memory");
+  const name = useTranslations("menu.items.memory")("label");
+  const { tab } = usePanelRoute("memory");
   const go = useUi((s) => s.go);
-  usePanelPage(1, tab);
+  usePanelPage(1, tab ?? "memories");
   return (
-    <Tabs
-      value={tab}
-      onChange={(v) => v && go({ panel: "memory", tab: v as MemoryTab })}
-      variant="pills"
-      radius="md"
-      keepMounted={false}
+    <SideTabs
+      label={name}
+      tabs={(Object.keys(PAGES) as MemoryTab[]).map((id) => ({
+        id,
+        label: t(`tabs.${id}`),
+        icon: PAGES[id][0],
+      }))}
+      value={tab ?? null}
+      onChange={(id) => go({ panel: "memory", tab: id ?? undefined })}
     >
-      <Tabs.List mb="md">
-        <Tabs.Tab value="memories" leftSection={<IconBrain size={16} />}>
-          {t("tabs.memories")}
-        </Tabs.Tab>
-        <Tabs.Tab value="topics" leftSection={<IconMessages size={16} />}>
-          {t("tabs.topics")}
-        </Tabs.Tab>
-        <Tabs.Tab value="documents" leftSection={<IconFileText size={16} />}>
-          {t("tabs.documents")}
-        </Tabs.Tab>
-        <Tabs.Tab value="knowledge" leftSection={<IconBooks size={16} />}>
-          {t("tabs.knowledge")}
-        </Tabs.Tab>
-        <Tabs.Tab value="graph" leftSection={<IconHierarchy3 size={16} />}>
-          {t("tabs.graph")}
-        </Tabs.Tab>
-        <Tabs.Tab value="people" leftSection={<IconUsers size={16} />}>
-          {t("tabs.people")}
-        </Tabs.Tab>
-      </Tabs.List>
-      <Tabs.Panel value="memories">
-        <Memories />
-      </Tabs.Panel>
-      <Tabs.Panel value="topics">
-        <Topics />
-      </Tabs.Panel>
-      <Tabs.Panel value="documents">
-        <Documents />
-      </Tabs.Panel>
-      <Tabs.Panel value="knowledge">
-        <Knowledge />
-      </Tabs.Panel>
-      <Tabs.Panel value="graph">
-        <GraphView />
-      </Tabs.Panel>
-      <Tabs.Panel value="people">
-        <People />
-      </Tabs.Panel>
-    </Tabs>
+      {(id) => {
+        const Shown = PAGES[id][1];
+        return <Shown />;
+      }}
+    </SideTabs>
   );
 }
 

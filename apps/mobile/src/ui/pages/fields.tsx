@@ -8,7 +8,11 @@ import {
   LONGEST_TIMER,
   MOST_LINKS,
   siteAddress,
+  WEEK_DAYS,
+  whenOf,
+  WHENS,
   type TileConfig,
+  type TileKind,
   type TileLink,
 } from "@bragnan/client/pages";
 import { isAsking } from "@bragnan/client/asking";
@@ -442,3 +446,24 @@ const styles = StyleSheet.create({
   link: { flexDirection: "row", alignItems: "center", gap: 6 },
   both: { flex: 1, gap: 6 },
 });
+
+/** The days that tasks or the calendar keep to. */
+export function WhenField({ kind, config, onChange }: Part & { kind: TileKind }) {
+  const t = useTranslations("shared.pages");
+  const { when: _, ...rest } = config;
+  // The calendar shows a week by itself.
+  const usual = kind === "agenda" ? "week" : "all";
+  const choices = kind === "agenda" ? WHENS : (["all", ...WHENS] as const);
+  return (
+    <View style={{ gap: 6 }}>
+      <Pick
+        titled
+        label={t("tile.when")}
+        options={choices.map((w) => ({ value: w, label: t(`when.${w}`, { days: WEEK_DAYS }) }))}
+        chosen={[whenOf(config) ?? usual]}
+        onChange={([when]) => onChange(when && when !== usual ? { ...rest, when } : rest)}
+      />
+      <Note>{t(kind === "tasks" ? "tile.whenTasks" : "tile.whenAgenda")}</Note>
+    </View>
+  );
+}

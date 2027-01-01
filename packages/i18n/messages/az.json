@@ -17910,7 +17910,8 @@
       "keepChange": "Səhifəni Bragnanın yaratdığı kimi saxlayır və bu mesajı gizlədir. Tarixçə hələ də onu geri qaytara bilər.",
       "goBack": "Səhifənin adı, görünüşü və vidcetləri bu dəyişiklikdən əvvəlki vəziyyətinə qayıdır. İşarələnmiş olanlar işarəli qalır və bunu geri qaytara bilərsiniz.",
       "dataTry": "API-dən açarınızla bir dəfə soruşur və nə cavab verdiyini göstərir. O, yalnız oxuyur: orada heç nə dəyişmir və hələ heç nə saxlanılmır.",
-      "dataRead": "Növbəti dəfəni gözləmək əvəzinə API-dən dərhal soruşur. O, yalnız oxuyur."
+      "dataRead": "Növbəti dəfəni gözləmək əvəzinə API-dən dərhal soruşur. O, yalnız oxuyur.",
+      "rework": "Bu səhifədə nəyin dəyişməli olduğunu öz sözlərinizlə deyin. Bragnan sorğunu hazırlayır və siz onu göndərənə qədər heç nə dəyişmir."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
       "fileChoose": "Fayl seçin",
       "fileNone": "Uyğun fayl yoxdur.",
-      "placeMore": "“{text}” üçün ünvanları və yerləri axtarın"
+      "placeMore": "“{text}” üçün ünvanları və yerləri axtarın",
+      "when": "Hansı günlər",
+      "whenTasks": "“Bu gün” gecikmiş tapşırıqları da göstərir. Tarixi olmayan tapşırıqlar yalnız “Hamısı” bölməsindədir.",
+      "whenAgenda": "Günlər tarixə uyğun gəlir: sabah, “Bu gün” növbəti günü göstərir."
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -19107,6 +19111,29 @@
       "undo": "Əvvəlki vəziyyətinə qaytar",
       "keep": "Saxla",
       "all": "Tarixçəyə bax"
+    },
+    "when": {
+      "all": "Hamısı",
+      "today": "Bu gün",
+      "tomorrow": "Sabah",
+      "week": "Növbəti {days} gün"
+    },
+    "whenNone": {
+      "today": "Bu gün üçün heç nə yoxdur.",
+      "tomorrow": "Sabah üçün heç nə yoxdur.",
+      "week": "Növbəti {days} gün ərzində heç nə yoxdur."
+    },
+    "rework": {
+      "open": "Bragnandan soruşun",
+      "ask": "Bu səhifədə nə dəyişməlidir?",
+      "about": "Öz sözlərinizlə deyin: köməkçiniz bu səhifənin vidjetlərini dəyişir. Hər şeyi əvvəlki vəziyyətinə qaytara bilərsiniz.",
+      "example": "Təqvimin yanına Portodakı hava proqnozunu əlavə edin və yalnız bu günün tapşırıqlarını saxlayın",
+      "ideas": {
+        "today": "Yalnız bu gün üçün olanları göstərin",
+        "tidy": "Vidjetləri daha yaxşı düzün",
+        "missing": "Burada nəyin çatışmadığını təklif edin"
+      },
+      "request": "“{name}” səhifəmi dəyişin: {wish}"
     }
   },
   "signInProtection": {

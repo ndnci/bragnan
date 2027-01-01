@@ -76,7 +76,7 @@ describe("the pages of the demo", () => {
     const api = make();
     const [day] = await said<Page[]>(api, "GET", "");
     expect(send(api, "POST", "", { name: " " }).status).toBe(422);
-    expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "agenda" }).status).toBe(422);
+    expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "inbox" }).status).toBe(422);
     expect(send(api, "POST", `/${day!.id}/tiles`, { kind: "nothing" }).status).toBe(422);
   });
 

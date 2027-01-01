@@ -17910,7 +17910,8 @@
       "keepChange": "Lämnar sidan som Bragnan gjorde den och döljer det här meddelandet. Historiken kan fortfarande ångra ändringen.",
       "goBack": "Namnet, utseendet och widgetarna på sidan blir som de var innan den här ändringen. Det som är ikryssat förblir ikryssat, och du kan ångra detta.",
       "dataTry": "Frågar API:et en gång, med din nyckel, och visar vad det svarar. Den läser bara: inget ändras där, och inget sparas ännu.",
-      "dataRead": "Frågar API:et direkt i stället för att vänta till nästa gång. Den läser bara."
+      "dataRead": "Frågar API:et direkt i stället för att vänta till nästa gång. Den läser bara.",
+      "rework": "Säg med egna ord vad som ska ändras på den här sidan. Bragnan förbereder förfrågan, och ingenting ändras förrän du skickar den."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -18460,7 +18461,10 @@
       "fileAbout": "De senaste listas. Sök för att hitta en annan.",
       "fileChoose": "Välj en fil",
       "fileNone": "Ingen fil matchar.",
-      "placeMore": "Sök efter adresser och platser för ”{text}”"
+      "placeMore": "Sök efter adresser och platser för ”{text}”",
+      "when": "Vilka dagar",
+      "whenTasks": "”Idag” visar också uppgifter som är försenade. Uppgifter utan datum finns bara i ”Alla”.",
+      "whenAgenda": "Dagarna följer datumet: imorgon visar ”Idag” nästa dag."
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -19107,6 +19111,29 @@
       "undo": "Sätt tillbaka den som den var",
       "keep": "Behåll den",
       "all": "Se historiken"
+    },
+    "when": {
+      "all": "Alla",
+      "today": "Idag",
+      "tomorrow": "Imorgon",
+      "week": "De kommande {days} dagarna"
+    },
+    "whenNone": {
+      "today": "Inget för idag.",
+      "tomorrow": "Inget för imorgon.",
+      "week": "Inget under de kommande {days} dagarna."
+    },
+    "rework": {
+      "open": "Fråga Bragnan",
+      "ask": "Vad ska ändras på den här sidan?",
+      "about": "Säg det med egna ord: din assistent ändrar widgetarna på den här sidan. Du kan återställa allt som det var.",
+      "example": "Lägg till vädret i Porto bredvid kalendern, och behåll bara dagens uppgifter",
+      "ideas": {
+        "today": "Visa bara det som är för idag",
+        "tidy": "Ordna widgetarna bättre",
+        "missing": "Föreslå vad som saknas här"
+      },
+      "request": "Ändra min sida ”{name}”: {wish}"
     }
   },
   "signInProtection": {

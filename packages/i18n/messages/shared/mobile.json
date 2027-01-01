@@ -3609,6 +3609,29 @@
         "weekend": "What will the weather be this weekend?",
         "what": "What"
       },
+      "when": {
+        "all": "All of them",
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "week": "The next {days} days"
+      },
+      "whenNone": {
+        "today": "Nothing for today.",
+        "tomorrow": "Nothing for tomorrow.",
+        "week": "Nothing in the next {days} days."
+      },
+      "rework": {
+        "open": "Ask Bragnan",
+        "ask": "What should change on this page?",
+        "about": "Say it in your own words: your assistant changes the widgets of this page. You can put everything back as it was.",
+        "example": "Add the weather in Porto beside the calendar, and only keep the tasks of today",
+        "ideas": {
+          "today": "Only show what is for today",
+          "tidy": "Arrange the widgets better",
+          "missing": "Suggest what is missing here"
+        },
+        "request": "Change my page “{name}”: {wish}"
+      },
       "web": {
         "put": "Put on the web",
         "address": "Address of the page",
@@ -3707,7 +3730,10 @@
         "fileAbout": "The most recent ones are listed. Search to find another one.",
         "fileChoose": "Choose a file",
         "fileNone": "No file matches.",
-        "placeMore": "Search addresses and places for “{text}”"
+        "placeMore": "Search addresses and places for “{text}”",
+        "when": "Which days",
+        "whenTasks": "“Today” also shows the tasks that are late. Tasks without a date are only in “All of them”.",
+        "whenAgenda": "The days follow the date: tomorrow, “Today” shows the next day."
       },
       "use": {
         "processor": "Processor",
@@ -7770,6 +7796,29 @@
         "weekend": "Quel temps fera-t-il ce week-end ?",
         "what": "Quoi"
       },
+      "when": {
+        "all": "Toutes",
+        "today": "Aujourd’hui",
+        "tomorrow": "Demain",
+        "week": "Les {days} prochains jours"
+      },
+      "whenNone": {
+        "today": "Rien pour aujourd’hui.",
+        "tomorrow": "Rien pour demain.",
+        "week": "Rien dans les {days} prochains jours."
+      },
+      "rework": {
+        "open": "Demander à Bragnan",
+        "ask": "Que faut-il changer sur cette page ?",
+        "about": "Dites-le avec vos propres mots : votre assistant modifie les widgets de cette page. Vous pouvez tout remettre comme avant.",
+        "example": "Ajoutez la météo à Porto à côté du calendrier, et ne gardez que les tâches d’aujourd’hui",
+        "ideas": {
+          "today": "N’afficher que ce qui est pour aujourd’hui",
+          "tidy": "Mieux organiser les widgets",
+          "missing": "Suggérer ce qui manque ici"
+        },
+        "request": "Modifier ma page « {name} » : {wish}"
+      },
       "web": {
         "put": "Mettre en ligne",
         "address": "Adresse de la page",
@@ -7868,7 +7917,10 @@
         "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
         "fileChoose": "Choisir un fichier",
         "fileNone": "Aucun fichier ne correspond.",
-        "placeMore": "Rechercher des adresses et des lieux pour « {text} »"
+        "placeMore": "Rechercher des adresses et des lieux pour « {text} »",
+        "when": "Quels jours",
+        "whenTasks": "« Aujourd’hui » affiche aussi les tâches en retard. Les tâches sans date ne figurent que dans « Toutes ».",
+        "whenAgenda": "Les jours suivent la date : demain, « Aujourd’hui » affiche le jour suivant."
       },
       "use": {
         "processor": "Processeur",
@@ -11931,6 +11983,29 @@
         "weekend": "¿Qué tiempo hará este fin de semana?",
         "what": "Qué"
       },
+      "when": {
+        "all": "Todas",
+        "today": "Hoy",
+        "tomorrow": "Mañana",
+        "week": "Los próximos {days} días"
+      },
+      "whenNone": {
+        "today": "Nada para hoy.",
+        "tomorrow": "Nada para mañana.",
+        "week": "Nada en los próximos {days} días."
+      },
+      "rework": {
+        "open": "Preguntar a Bragnan",
+        "ask": "¿Qué debería cambiar en esta página?",
+        "about": "Dilo con tus propias palabras: tu asistente cambia los widgets de esta página. Puedes volver a dejar todo como estaba.",
+        "example": "Añade el tiempo en Oporto junto al calendario y deja solo las tareas de hoy",
+        "ideas": {
+          "today": "Mostrar solo lo de hoy",
+          "tidy": "Organizar mejor los widgets",
+          "missing": "Sugerir qué falta aquí"
+        },
+        "request": "Cambia mi página «{name}»: {wish}"
+      },
       "web": {
         "put": "Publicar en la web",
         "address": "Dirección de la página",
@@ -12029,7 +12104,10 @@
         "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
         "fileChoose": "Elegir un archivo",
         "fileNone": "Ningún archivo coincide.",
-        "placeMore": "Buscar direcciones y lugares por «{text}»"
+        "placeMore": "Buscar direcciones y lugares por «{text}»",
+        "when": "Qué días",
+        "whenTasks": "«Hoy» también muestra las tareas atrasadas. Las tareas sin fecha solo aparecen en «Todas».",
+        "whenAgenda": "Los días siguen la fecha: mañana, «Hoy» muestra el día siguiente."
       },
       "use": {
         "processor": "Procesador",
@@ -16092,6 +16170,29 @@
         "weekend": "Che tempo farà questo fine settimana?",
         "what": "Cosa"
       },
+      "when": {
+        "all": "Tutte",
+        "today": "Oggi",
+        "tomorrow": "Domani",
+        "week": "I prossimi {days} giorni"
+      },
+      "whenNone": {
+        "today": "Niente per oggi.",
+        "tomorrow": "Niente per domani.",
+        "week": "Niente nei prossimi {days} giorni."
+      },
+      "rework": {
+        "open": "Chiedi a Bragnan",
+        "ask": "Cosa dovrebbe cambiare in questa pagina?",
+        "about": "Dillo con parole tue: il tuo assistente modifica i widget di questa pagina. Puoi ripristinare tutto com'era.",
+        "example": "Aggiungi il meteo di Porto accanto al calendario e tieni solo le attività di oggi",
+        "ideas": {
+          "today": "Mostra solo ciò che è per oggi",
+          "tidy": "Sistema meglio i widget",
+          "missing": "Suggerisci cosa manca qui"
+        },
+        "request": "Modifica la mia pagina «{name}»: {wish}"
+      },
       "web": {
         "put": "Metti sul web",
         "address": "Indirizzo della pagina",
@@ -16190,7 +16291,10 @@
         "fileAbout": "Sono elencati i più recenti. Cerca per trovarne un altro.",
         "fileChoose": "Scegli un file",
         "fileNone": "Nessun file corrisponde.",
-        "placeMore": "Cerca indirizzi e luoghi per «{text}»"
+        "placeMore": "Cerca indirizzi e luoghi per «{text}»",
+        "when": "Quali giorni",
+        "whenTasks": "«Oggi» mostra anche le attività in ritardo. Le attività senza data sono solo in «Tutte».",
+        "whenAgenda": "I giorni seguono la data: domani, «Oggi» mostra il giorno successivo."
       },
       "use": {
         "processor": "Processore",
@@ -20253,6 +20357,29 @@
         "weekend": "Wie wird das Wetter dieses Wochenende?",
         "what": "Was"
       },
+      "when": {
+        "all": "Alle",
+        "today": "Heute",
+        "tomorrow": "Morgen",
+        "week": "Die nächsten {days} Tage"
+      },
+      "whenNone": {
+        "today": "Nichts für heute.",
+        "tomorrow": "Nichts für morgen.",
+        "week": "Nichts in den nächsten {days} Tagen."
+      },
+      "rework": {
+        "open": "Bragnan fragen",
+        "ask": "Was soll sich auf dieser Seite ändern?",
+        "about": "Sag es in deinen eigenen Worten: Dein Assistent ändert die Widgets dieser Seite. Du kannst alles wieder so herstellen, wie es war.",
+        "example": "Füge das Wetter in Porto neben dem Kalender hinzu und behalte nur die Aufgaben von heute",
+        "ideas": {
+          "today": "Nur zeigen, was für heute ist",
+          "tidy": "Die Widgets besser anordnen",
+          "missing": "Vorschlagen, was hier fehlt"
+        },
+        "request": "Ändere meine Seite „{name}“: {wish}"
+      },
       "web": {
         "put": "Ins Netz stellen",
         "address": "Adresse der Seite",
@@ -20351,7 +20478,10 @@
         "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
         "fileChoose": "Datei auswählen",
         "fileNone": "Keine Datei passt.",
-        "placeMore": "Adressen und Orte für „{text}“ suchen"
+        "placeMore": "Adressen und Orte für „{text}“ suchen",
+        "when": "Welche Tage",
+        "whenTasks": "„Heute“ zeigt auch die Aufgaben, die überfällig sind. Aufgaben ohne Datum sind nur in „Alle“ zu finden.",
+        "whenAgenda": "Die Tage folgen dem Datum: Morgen zeigt „Heute“ den nächsten Tag."
       },
       "use": {
         "processor": "Prozessor",
@@ -24414,6 +24544,29 @@
         "weekend": "Hoe wordt het weer dit weekend?",
         "what": "Wat"
       },
+      "when": {
+        "all": "Allemaal",
+        "today": "Vandaag",
+        "tomorrow": "Morgen",
+        "week": "De komende {days} dagen"
+      },
+      "whenNone": {
+        "today": "Niets voor vandaag.",
+        "tomorrow": "Niets voor morgen.",
+        "week": "Niets in de komende {days} dagen."
+      },
+      "rework": {
+        "open": "Bragnan vragen",
+        "ask": "Wat moet er op deze pagina veranderen?",
+        "about": "Zeg het in je eigen woorden: je assistent past de widgets van deze pagina aan. Je kunt alles terugzetten zoals het was.",
+        "example": "Voeg het weer in Porto toe naast de agenda en houd alleen de taken van vandaag",
+        "ideas": {
+          "today": "Alleen tonen wat voor vandaag is",
+          "tidy": "De widgets beter rangschikken",
+          "missing": "Voorstellen wat hier ontbreekt"
+        },
+        "request": "Verander mijn pagina “{name}”: {wish}"
+      },
       "web": {
         "put": "Op het web zetten",
         "address": "Adres van de pagina",
@@ -24512,7 +24665,10 @@
         "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
         "fileChoose": "Een bestand kiezen",
         "fileNone": "Geen bestand komt overeen.",
-        "placeMore": "Adressen en plaatsen zoeken naar “{text}”"
+        "placeMore": "Adressen en plaatsen zoeken naar “{text}”",
+        "when": "Welke dagen",
+        "whenTasks": "“Vandaag” toont ook de taken die te laat zijn. Taken zonder datum staan alleen in “Allemaal”.",
+        "whenAgenda": "De dagen volgen de datum: morgen toont “Vandaag” de volgende dag."
       },
       "use": {
         "processor": "Processor",
@@ -28575,6 +28731,29 @@
         "weekend": "Como estará o tempo este fim de semana?",
         "what": "O quê"
       },
+      "when": {
+        "all": "Todas",
+        "today": "Hoje",
+        "tomorrow": "Amanhã",
+        "week": "Os próximos {days} dias"
+      },
+      "whenNone": {
+        "today": "Nada para hoje.",
+        "tomorrow": "Nada para amanhã.",
+        "week": "Nada nos próximos {days} dias."
+      },
+      "rework": {
+        "open": "Perguntar ao Bragnan",
+        "ask": "O que deve mudar nesta página?",
+        "about": "Diga com as suas próprias palavras: o seu assistente altera os widgets desta página. Pode restaurar tudo como estava.",
+        "example": "Adicione o tempo no Porto ao lado do calendário e mantenha apenas as tarefas de hoje",
+        "ideas": {
+          "today": "Mostrar apenas o que é para hoje",
+          "tidy": "Organizar melhor os widgets",
+          "missing": "Sugerir o que falta aqui"
+        },
+        "request": "Alterar a minha página “{name}”: {wish}"
+      },
       "web": {
         "put": "Colocar na web",
         "address": "Endereço da página",
@@ -28673,7 +28852,10 @@
         "fileAbout": "Os mais recentes estão listados. Pesquise para encontrar outro.",
         "fileChoose": "Escolha um ficheiro",
         "fileNone": "Nenhum ficheiro corresponde.",
-        "placeMore": "Pesquisar endereços e lugares por “{text}”"
+        "placeMore": "Pesquisar endereços e lugares por “{text}”",
+        "when": "Quais dias",
+        "whenTasks": "“Hoje” também mostra as tarefas atrasadas. Tarefas sem data aparecem apenas em “Todas”.",
+        "whenAgenda": "Os dias seguem a data: amanhã, “Hoje” mostra o dia seguinte."
       },
       "use": {
         "processor": "Processador",
@@ -32736,6 +32918,29 @@
         "weekend": "Hur blir vädret i helgen?",
         "what": "Vad"
       },
+      "when": {
+        "all": "Alla",
+        "today": "Idag",
+        "tomorrow": "Imorgon",
+        "week": "De kommande {days} dagarna"
+      },
+      "whenNone": {
+        "today": "Inget för idag.",
+        "tomorrow": "Inget för imorgon.",
+        "week": "Inget under de kommande {days} dagarna."
+      },
+      "rework": {
+        "open": "Fråga Bragnan",
+        "ask": "Vad ska ändras på den här sidan?",
+        "about": "Säg det med egna ord: din assistent ändrar widgetarna på den här sidan. Du kan återställa allt som det var.",
+        "example": "Lägg till vädret i Porto bredvid kalendern, och behåll bara dagens uppgifter",
+        "ideas": {
+          "today": "Visa bara det som är för idag",
+          "tidy": "Ordna widgetarna bättre",
+          "missing": "Föreslå vad som saknas här"
+        },
+        "request": "Ändra min sida ”{name}”: {wish}"
+      },
       "web": {
         "put": "Lägg upp på webben",
         "address": "Sidans adress",
@@ -32834,7 +33039,10 @@
         "fileAbout": "De senaste listas. Sök för att hitta en annan.",
         "fileChoose": "Välj en fil",
         "fileNone": "Ingen fil matchar.",
-        "placeMore": "Sök efter adresser och platser för ”{text}”"
+        "placeMore": "Sök efter adresser och platser för ”{text}”",
+        "when": "Vilka dagar",
+        "whenTasks": "”Idag” visar också uppgifter som är försenade. Uppgifter utan datum finns bara i ”Alla”.",
+        "whenAgenda": "Dagarna följer datumet: imorgon visar ”Idag” nästa dag."
       },
       "use": {
         "processor": "Processor",
@@ -36897,6 +37105,29 @@
         "weekend": "Hvordan bliver vejret i weekenden?",
         "what": "Hvad"
       },
+      "when": {
+        "all": "Alle",
+        "today": "I dag",
+        "tomorrow": "I morgen",
+        "week": "De næste {days} dage"
+      },
+      "whenNone": {
+        "today": "Intet for i dag.",
+        "tomorrow": "Intet for i morgen.",
+        "week": "Intet i de næste {days} dage."
+      },
+      "rework": {
+        "open": "Spørg Bragnan",
+        "ask": "Hvad skal ændres på denne side?",
+        "about": "Sig det med dine egne ord: din assistent ændrer widgetterne på denne side. Du kan sætte alt tilbage, som det var.",
+        "example": "Tilføj vejret i Porto ved siden af kalenderen, og behold kun dagens opgaver",
+        "ideas": {
+          "today": "Vis kun det, der er for i dag",
+          "tidy": "Arrangér widgetterne bedre",
+          "missing": "Foreslå, hvad der mangler her"
+        },
+        "request": "Ændr min side “{name}”: {wish}"
+      },
       "web": {
         "put": "Læg på nettet",
         "address": "Sidens adresse",
@@ -36995,7 +37226,10 @@
         "fileAbout": "De nyeste er listet. Søg for at finde en anden.",
         "fileChoose": "Vælg en fil",
         "fileNone": "Ingen fil matcher.",
-        "placeMore": "Søg efter “{text}” i adresser og steder"
+        "placeMore": "Søg efter “{text}” i adresser og steder",
+        "when": "Hvilke dage",
+        "whenTasks": "“I dag” viser også de opgaver, der er forsinkede. Opgaver uden en dato er kun i “Alle”.",
+        "whenAgenda": "Dagene følger datoen: i morgen viser “I dag” den næste dag."
       },
       "use": {
         "processor": "Processor",
@@ -41058,6 +41292,29 @@
         "weekend": "Hvordan blir været i helgen?",
         "what": "Hva"
       },
+      "when": {
+        "all": "Alle",
+        "today": "I dag",
+        "tomorrow": "I morgen",
+        "week": "De neste {days} dagene"
+      },
+      "whenNone": {
+        "today": "Ingenting for i dag.",
+        "tomorrow": "Ingenting for i morgen.",
+        "week": "Ingenting de neste {days} dagene."
+      },
+      "rework": {
+        "open": "Spør Bragnan",
+        "ask": "Hva bør endres på denne siden?",
+        "about": "Si det med egne ord: assistenten din endrer widgetene på denne siden. Du kan sette alt tilbake slik det var.",
+        "example": "Legg til været i Porto ved siden av kalenderen, og behold bare oppgavene for i dag",
+        "ideas": {
+          "today": "Vis bare det som er for i dag",
+          "tidy": "Ordne widgetene bedre",
+          "missing": "Foreslå hva som mangler her"
+        },
+        "request": "Endre siden min «{name}»: {wish}"
+      },
       "web": {
         "put": "Legg ut på nettet",
         "address": "Adresse til siden",
@@ -41156,7 +41413,10 @@
         "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
         "fileChoose": "Velg en fil",
         "fileNone": "Ingen filer samsvarer.",
-        "placeMore": "Søk i adresser og steder etter «{text}»"
+        "placeMore": "Søk i adresser og steder etter «{text}»",
+        "when": "Hvilke dager",
+        "whenTasks": "«I dag» viser også oppgavene som er forsinket. Oppgaver uten dato er bare i «Alle».",
+        "whenAgenda": "Dagene følger datoen: i morgen viser «I dag» den neste dagen."
       },
       "use": {
         "processor": "Prosessor",
@@ -45219,6 +45479,29 @@
         "weekend": "Millainen sää on viikonloppuna?",
         "what": "Mitä"
       },
+      "when": {
+        "all": "Kaikki",
+        "today": "Tänään",
+        "tomorrow": "Huomenna",
+        "week": "Seuraavat {days} päivää"
+      },
+      "whenNone": {
+        "today": "Ei mitään tälle päivälle.",
+        "tomorrow": "Ei mitään huomiselle.",
+        "week": "Ei mitään seuraavien {days} päivän aikana."
+      },
+      "rework": {
+        "open": "Kysy Bragnanilta",
+        "ask": "Mitä tällä sivulla pitäisi muuttaa?",
+        "about": "Kerro omin sanoin: avustajasi muuttaa tämän sivun widgettejä. Voit palauttaa kaiken ennalleen.",
+        "example": "Lisää sää Portossa kalenterin viereen ja pidä vain tämän päivän tehtävät",
+        "ideas": {
+          "today": "Näytä vain tämän päivän asiat",
+          "tidy": "Järjestä widgetit paremmin",
+          "missing": "Ehdota, mitä täältä puuttuu"
+        },
+        "request": "Muuta sivuni ”{name}”: {wish}"
+      },
       "web": {
         "put": "Laita verkkoon",
         "address": "Sivun osoite",
@@ -45317,7 +45600,10 @@
         "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
         "fileChoose": "Valitse tiedosto",
         "fileNone": "Ei vastaavaa tiedostoa.",
-        "placeMore": "Hae osoitteita ja paikkoja: ”{text}”"
+        "placeMore": "Hae osoitteita ja paikkoja: ”{text}”",
+        "when": "Mitkä päivät",
+        "whenTasks": "”Tänään” näyttää myös myöhässä olevat tehtävät. Tehtävät, joilla ei ole päivämäärää, näkyvät vain kohdassa ”Kaikki”.",
+        "whenAgenda": "Päivät seuraavat päivämäärää: huomenna ”Tänään” näyttää seuraavan päivän."
       },
       "use": {
         "processor": "Prosessori",
@@ -49380,6 +49666,29 @@
         "weekend": "这个周末天气会怎么样？",
         "what": "什么"
       },
+      "when": {
+        "all": "全部",
+        "today": "今天",
+        "tomorrow": "明天",
+        "week": "未来 {days} 天"
+      },
+      "whenNone": {
+        "today": "今天没有内容。",
+        "tomorrow": "明天没有内容。",
+        "week": "未来 {days} 天没有内容。"
+      },
+      "rework": {
+        "open": "询问 Bragnan",
+        "ask": "这个页面应该改什么？",
+        "about": "用您自己的话说明：您的助手会更改这个页面的小组件。您可以把一切恢复原样。",
+        "example": "在日历旁边添加波尔图的天气，并且只保留今天的任务",
+        "ideas": {
+          "today": "只显示今天的内容",
+          "tidy": "更好地整理小组件",
+          "missing": "建议这里缺少什么"
+        },
+        "request": "更改我的页面“{name}”：{wish}"
+      },
       "web": {
         "put": "发布到网上",
         "address": "页面地址",
@@ -49478,7 +49787,10 @@
         "fileAbout": "已列出最近的文件。搜索可查找其他文件。",
         "fileChoose": "选择文件",
         "fileNone": "没有匹配的文件。",
-        "placeMore": "搜索“{text}”的地址和地点"
+        "placeMore": "搜索“{text}”的地址和地点",
+        "when": "哪些天",
+        "whenTasks": "“今天”也会显示已逾期的任务。没有日期的任务只出现在“全部”中。",
+        "whenAgenda": "日期会随之推移：到了明天，“今天”会显示下一天。"
       },
       "use": {
         "processor": "处理器",
@@ -53541,6 +53853,29 @@
         "weekend": "今週末の天気はどうなりますか？",
         "what": "何"
       },
+      "when": {
+        "all": "すべて",
+        "today": "今日",
+        "tomorrow": "明日",
+        "week": "今後{days}日間"
+      },
+      "whenNone": {
+        "today": "今日の予定はありません。",
+        "tomorrow": "明日の予定はありません。",
+        "week": "今後{days}日間の予定はありません。"
+      },
+      "rework": {
+        "open": "Bragnanにリクエスト",
+        "ask": "このページで何を変更しますか？",
+        "about": "自分の言葉で伝えてください。アシスタントがこのページのウィジェットを変更します。すべて元に戻すこともできます。",
+        "example": "カレンダーの横にポルトの天気を追加して、今日のタスクだけを残してください",
+        "ideas": {
+          "today": "今日の分だけを表示してください",
+          "tidy": "ウィジェットをより良く配置してください",
+          "missing": "ここに足りないものを提案してください"
+        },
+        "request": "ページ「{name}」を変更してください：{wish}"
+      },
       "web": {
         "put": "ウェブに公開",
         "address": "ページのアドレス",
@@ -53639,7 +53974,10 @@
         "fileAbout": "最近のファイルが一覧表示されます。検索して別のファイルを見つけてください。",
         "fileChoose": "ファイルを選択",
         "fileNone": "一致するファイルがありません。",
-        "placeMore": "「{text}」で住所と場所を検索"
+        "placeMore": "「{text}」で住所と場所を検索",
+        "when": "どの日",
+        "whenTasks": "「今日」には期限切れのタスクも表示されます。日付のないタスクは「すべて」にのみ表示されます。",
+        "whenAgenda": "日付に従って日が進みます。明日になると、「今日」には次の日が表示されます。"
       },
       "use": {
         "processor": "プロセッサ",
@@ -57702,6 +58040,29 @@
         "weekend": "이번 주말 날씨는 어떨까요?",
         "what": "무엇"
       },
+      "when": {
+        "all": "전체",
+        "today": "오늘",
+        "tomorrow": "내일",
+        "week": "다음 {days}일"
+      },
+      "whenNone": {
+        "today": "오늘은 아무것도 없습니다.",
+        "tomorrow": "내일은 아무것도 없습니다.",
+        "week": "다음 {days}일 동안 아무것도 없습니다."
+      },
+      "rework": {
+        "open": "Bragnan에게 요청",
+        "ask": "이 페이지에서 무엇을 바꿀까요?",
+        "about": "자신의 말로 말해 주세요: 어시스턴트가 이 페이지의 위젯을 바꿉니다. 모든 것을 원래대로 되돌릴 수 있습니다.",
+        "example": "캘린더 옆에 포르투의 날씨를 추가하고, 오늘의 작업만 유지해 주세요",
+        "ideas": {
+          "today": "오늘의 것만 보여 주세요",
+          "tidy": "위젯을 더 잘 정리해 주세요",
+          "missing": "여기에 빠진 것을 제안해 주세요"
+        },
+        "request": "내 페이지 “{name}”을(를) 바꿔 주세요: {wish}"
+      },
       "web": {
         "put": "웹에 올리기",
         "address": "페이지 주소",
@@ -57800,7 +58161,10 @@
         "fileAbout": "최근 항목이 나열됩니다. 다른 항목을 찾으려면 검색하세요.",
         "fileChoose": "파일 선택",
         "fileNone": "일치하는 파일이 없습니다.",
-        "placeMore": "주소와 장소에서 “{text}” 검색"
+        "placeMore": "주소와 장소에서 “{text}” 검색",
+        "when": "어느 날",
+        "whenTasks": "“오늘”에는 기한이 지난 작업도 표시됩니다. 날짜가 없는 작업은 “전체”에만 있습니다.",
+        "whenAgenda": "날짜에 따라 날이 이어집니다: 내일, “오늘”은 다음 날을 보여 줍니다."
       },
       "use": {
         "processor": "프로세서",
@@ -61863,6 +62227,29 @@
         "weekend": "كيف سيكون الطقس في عطلة نهاية الأسبوع؟",
         "what": "ماذا"
       },
+      "when": {
+        "all": "كلها",
+        "today": "اليوم",
+        "tomorrow": "غدًا",
+        "week": "الأيام الـ{days} القادمة"
+      },
+      "whenNone": {
+        "today": "لا شيء لليوم.",
+        "tomorrow": "لا شيء لغد.",
+        "week": "لا شيء في الأيام الـ{days} القادمة."
+      },
+      "rework": {
+        "open": "سؤال Bragnan",
+        "ask": "ما الذي يجب تغييره في هذه الصفحة؟",
+        "about": "قلها بكلماتك: يغيّر مساعدك عناصر واجهة هذه الصفحة. يمكنك إعادة كل شيء كما كان.",
+        "example": "أضف الطقس في بورتو بجانب التقويم، واحتفظ فقط بمهام اليوم",
+        "ideas": {
+          "today": "عرض ما هو لليوم فقط",
+          "tidy": "ترتيب العناصر بشكل أفضل",
+          "missing": "اقتراح ما ينقص هنا"
+        },
+        "request": "غيّر صفحتي “{name}”: {wish}"
+      },
       "web": {
         "put": "نشر على الويب",
         "address": "عنوان الصفحة",
@@ -61961,7 +62348,10 @@
         "fileAbout": "تُعرض أحدث الملفات. ابحث للعثور على ملف آخر.",
         "fileChoose": "اختيار ملف",
         "fileNone": "لا يوجد ملف مطابق.",
-        "placeMore": "البحث عن العناوين والأماكن المطابقة لـ “{text}”"
+        "placeMore": "البحث عن العناوين والأماكن المطابقة لـ “{text}”",
+        "when": "أي الأيام",
+        "whenTasks": "يعرض “اليوم” أيضًا المهام المتأخرة. المهام التي بلا تاريخ تظهر فقط في “كلها”.",
+        "whenAgenda": "تتبع الأيام التاريخ: غدًا، يعرض “اليوم” اليوم التالي."
       },
       "use": {
         "processor": "المعالج",
@@ -66024,6 +66414,29 @@
         "weekend": "इस सप्ताहांत मौसम कैसा रहेगा?",
         "what": "क्या"
       },
+      "when": {
+        "all": "सभी",
+        "today": "आज",
+        "tomorrow": "कल",
+        "week": "अगले {days} दिन"
+      },
+      "whenNone": {
+        "today": "आज के लिए कुछ नहीं।",
+        "tomorrow": "कल के लिए कुछ नहीं।",
+        "week": "अगले {days} दिनों में कुछ नहीं।"
+      },
+      "rework": {
+        "open": "Bragnan से पूछें",
+        "ask": "इस पृष्ठ पर क्या बदलना चाहिए?",
+        "about": "अपने शब्दों में बताएं: आपका सहायक इस पृष्ठ के विजेट बदलता है। आप सब कुछ पहले जैसा वापस कर सकते हैं।",
+        "example": "कैलेंडर के बगल में पोर्टो का मौसम जोड़ें, और केवल आज के कार्य रखें",
+        "ideas": {
+          "today": "केवल आज का दिखाएं",
+          "tidy": "विजेट को बेहतर ढंग से व्यवस्थित करें",
+          "missing": "यहाँ क्या कमी है, यह सुझाएं"
+        },
+        "request": "मेरा पृष्ठ “{name}” बदलें: {wish}"
+      },
       "web": {
         "put": "वेब पर डालें",
         "address": "पेज का पता",
@@ -66122,7 +66535,10 @@
         "fileAbout": "सबसे हाल की फ़ाइलें सूचीबद्ध हैं। दूसरी फ़ाइल ढूँढ़ने के लिए खोजें।",
         "fileChoose": "एक फ़ाइल चुनें",
         "fileNone": "कोई फ़ाइल मेल नहीं खाती।",
-        "placeMore": "“{text}” के लिए पते और स्थान खोजें"
+        "placeMore": "“{text}” के लिए पते और स्थान खोजें",
+        "when": "कौन से दिन",
+        "whenTasks": "“आज” में देर हो चुके कार्य भी दिखते हैं। बिना तारीख वाले कार्य केवल “सभी” में होते हैं।",
+        "whenAgenda": "दिन तारीख के अनुसार चलते हैं: कल होते ही “आज” अगला दिन दिखाता है।"
       },
       "use": {
         "processor": "प्रोसेसर",
@@ -70185,6 +70601,29 @@
         "weekend": "Bu həftə sonu hava necə olacaq?",
         "what": "Nə"
       },
+      "when": {
+        "all": "Hamısı",
+        "today": "Bu gün",
+        "tomorrow": "Sabah",
+        "week": "Növbəti {days} gün"
+      },
+      "whenNone": {
+        "today": "Bu gün üçün heç nə yoxdur.",
+        "tomorrow": "Sabah üçün heç nə yoxdur.",
+        "week": "Növbəti {days} gün ərzində heç nə yoxdur."
+      },
+      "rework": {
+        "open": "Bragnandan soruşun",
+        "ask": "Bu səhifədə nə dəyişməlidir?",
+        "about": "Öz sözlərinizlə deyin: köməkçiniz bu səhifənin vidjetlərini dəyişir. Hər şeyi əvvəlki vəziyyətinə qaytara bilərsiniz.",
+        "example": "Təqvimin yanına Portodakı hava proqnozunu əlavə edin və yalnız bu günün tapşırıqlarını saxlayın",
+        "ideas": {
+          "today": "Yalnız bu gün üçün olanları göstərin",
+          "tidy": "Vidjetləri daha yaxşı düzün",
+          "missing": "Burada nəyin çatışmadığını təklif edin"
+        },
+        "request": "“{name}” səhifəmi dəyişin: {wish}"
+      },
       "web": {
         "put": "İnternetə qoy",
         "address": "Səhifənin ünvanı",
@@ -70283,7 +70722,10 @@
         "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
         "fileChoose": "Fayl seçin",
         "fileNone": "Uyğun fayl yoxdur.",
-        "placeMore": "“{text}” üçün ünvanları və yerləri axtarın"
+        "placeMore": "“{text}” üçün ünvanları və yerləri axtarın",
+        "when": "Hansı günlər",
+        "whenTasks": "“Bu gün” gecikmiş tapşırıqları da göstərir. Tarixi olmayan tapşırıqlar yalnız “Hamısı” bölməsindədir.",
+        "whenAgenda": "Günlər tarixə uyğun gəlir: sabah, “Bu gün” növbəti günü göstərir."
       },
       "use": {
         "processor": "Prosessor",
@@ -74346,6 +74788,29 @@
         "weekend": "Ինչպիսի՞ն կլինի եղանակը այս հանգստյան օրերին։",
         "what": "Ինչ"
       },
+      "when": {
+        "all": "Բոլորը",
+        "today": "Այսօր",
+        "tomorrow": "Վաղը",
+        "week": "Հաջորդ {days} օրերը"
+      },
+      "whenNone": {
+        "today": "Այսօրվա համար ոչինչ չկա։",
+        "tomorrow": "Վաղվա համար ոչինչ չկա։",
+        "week": "Հաջորդ {days} օրերում ոչինչ չկա։"
+      },
+      "rework": {
+        "open": "Հարցնել Bragnan-ին",
+        "ask": "Ի՞նչ պետք է փոխվի այս էջում։",
+        "about": "Ասեք ձեր իսկ բառերով՝ ձեր օգնականը փոխում է այս էջի վիջեթները։ Դուք կարող եք ամեն ինչ վերադարձնել ինչպես եղել է։",
+        "example": "Ավելացրեք Պորտուի եղանակը օրացույցի կողքին և պահեք միայն այսօրվա առաջադրանքները։",
+        "ideas": {
+          "today": "Ցույց տալ միայն այն, ինչ այսօրվա համար է",
+          "tidy": "Ավելի լավ դասավորել վիջեթները",
+          "missing": "Առաջարկել, թե ինչ է պակասում այստեղ"
+        },
+        "request": "Փոխեք իմ «{name}» էջը՝ {wish}։"
+      },
       "web": {
         "put": "Տեղադրել ցանցում",
         "address": "Էջի հասցեն",
@@ -74444,7 +74909,10 @@
         "fileAbout": "Նշված են ամենավերջինները։ Որոնեք՝ մեկ ուրիշը գտնելու համար։",
         "fileChoose": "Ընտրեք ֆայլ",
         "fileNone": "Ոչ մի ֆայլ չի համապատասխանում։",
-        "placeMore": "Որոնել հասցեներ և վայրեր «{text}»-ի համար"
+        "placeMore": "Որոնել հասցեներ և վայրեր «{text}»-ի համար",
+        "when": "Ո՞ր օրերը",
+        "whenTasks": "«Այսօր»-ը նաև ցույց է տալիս ուշացած առաջադրանքները։ Առանց ամսաթվի առաջադրանքները միայն «Բոլորը»-ում են։",
+        "whenAgenda": "Օրերը հետևում են ամսաթվին՝ վաղը, «Այսօր»-ը ցույց է տալիս հաջորդ օրը։"
       },
       "use": {
         "processor": "Պրոցեսոր",
@@ -78507,6 +78975,29 @@
         "weekend": "როგორი ამინდი იქნება ამ შაბათ-კვირას?",
         "what": "რა"
       },
+      "when": {
+        "all": "ყველა მათგანი",
+        "today": "დღეს",
+        "tomorrow": "ხვალ",
+        "week": "მომდევნო {days} დღე"
+      },
+      "whenNone": {
+        "today": "დღეს არაფერია.",
+        "tomorrow": "ხვალ არაფერია.",
+        "week": "მომდევნო {days} დღეში არაფერია."
+      },
+      "rework": {
+        "open": "Bragnan-ისთვის კითხვა",
+        "ask": "რა უნდა შეიცვალოს ამ გვერდზე?",
+        "about": "საკუთარი სიტყვებით თქვით: თქვენი ასისტენტი ცვლის ამ გვერდის ვიჯეტებს. შეგიძლიათ ყველაფერი უკან დააბრუნოთ, როგორც იყო.",
+        "example": "დაამატეთ პორტოს ამინდი კალენდრის გვერდით და დატოვეთ მხოლოდ დღევანდელი დავალებები",
+        "ideas": {
+          "today": "მხოლოდ დღევანდელის ჩვენება",
+          "tidy": "ვიჯეტების უკეთ დალაგება",
+          "missing": "აქ რა აკლია, შემოთავაზება"
+        },
+        "request": "შეცვალეთ ჩემი გვერდი „{name}“: {wish}"
+      },
       "web": {
         "put": "ვებზე განთავსება",
         "address": "გვერდის მისამართი",
@@ -78605,7 +79096,10 @@
         "fileAbout": "უახლესი ფაილები ჩამოთვლილია. სხვა ფაილის მოსაძებნად მოძებნეთ.",
         "fileChoose": "ფაილის არჩევა",
         "fileNone": "არცერთი ფაილი არ ემთხვევა.",
-        "placeMore": "მისამართებისა და ადგილების მოძებნა „{text}“-ისთვის"
+        "placeMore": "მისამართებისა და ადგილების მოძებნა „{text}“-ისთვის",
+        "when": "რომელი დღეები",
+        "whenTasks": "„დღეს“ ასევე აჩვენებს დაგვიანებულ დავალებებს. თარიღის გარეშე დავალებები მხოლოდ „ყველა მათგანში“ არის.",
+        "whenAgenda": "დღეები თარიღს მიჰყვება: ხვალ, „დღეს“ აჩვენებს მომდევნო დღეს."
       },
       "use": {
         "processor": "პროცესორი",
@@ -82668,6 +83162,29 @@
         "weekend": "Bu hafta sonu hava nasıl olacak?",
         "what": "Ne"
       },
+      "when": {
+        "all": "Hepsi",
+        "today": "Bugün",
+        "tomorrow": "Yarın",
+        "week": "Sonraki {days} gün"
+      },
+      "whenNone": {
+        "today": "Bugün için hiçbir şey yok.",
+        "tomorrow": "Yarın için hiçbir şey yok.",
+        "week": "Sonraki {days} gün içinde hiçbir şey yok."
+      },
+      "rework": {
+        "open": "Bragnan'a sorun",
+        "ask": "Bu sayfada ne değişmeli?",
+        "about": "Kendi kelimelerinizle söyleyin: asistanınız bu sayfanın bileşenlerini değiştirir. Her şeyi eski haline geri getirebilirsiniz.",
+        "example": "Takvimin yanına Porto'daki hava durumunu ekleyin ve yalnızca bugünün görevlerini tutun",
+        "ideas": {
+          "today": "Yalnızca bugüne ait olanları gösterin",
+          "tidy": "Bileşenleri daha iyi düzenleyin",
+          "missing": "Burada eksik olanları önerin"
+        },
+        "request": "“{name}” sayfamı değiştirin: {wish}"
+      },
       "web": {
         "put": "Web'e koy",
         "address": "Sayfanın adresi",
@@ -82766,7 +83283,10 @@
         "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
         "fileChoose": "Bir dosya seçin",
         "fileNone": "Eşleşen dosya yok.",
-        "placeMore": "“{text}” için adres ve yer arayın"
+        "placeMore": "“{text}” için adres ve yer arayın",
+        "when": "Hangi günler",
+        "whenTasks": "“Bugün” gecikmiş görevleri de gösterir. Tarihi olmayan görevler yalnızca “Hepsi”nde bulunur.",
+        "whenAgenda": "Günler tarihi takip eder: yarın, “Bugün” bir sonraki günü gösterir."
       },
       "use": {
         "processor": "İşlemci",
@@ -86829,6 +87349,29 @@
         "weekend": "Какая погода будет в эти выходные?",
         "what": "Что"
       },
+      "when": {
+        "all": "Все",
+        "today": "Сегодня",
+        "tomorrow": "Завтра",
+        "week": "Следующие {days} дней"
+      },
+      "whenNone": {
+        "today": "На сегодня ничего нет.",
+        "tomorrow": "На завтра ничего нет.",
+        "week": "В ближайшие {days} дней ничего нет."
+      },
+      "rework": {
+        "open": "Спросить Bragnan",
+        "ask": "Что должно измениться на этой странице?",
+        "about": "Скажите своими словами: ваш ассистент изменит виджеты этой страницы. Вы сможете вернуть всё как было.",
+        "example": "Добавьте погоду в Порту рядом с календарём и оставьте только задачи на сегодня",
+        "ideas": {
+          "today": "Показывать только то, что на сегодня",
+          "tidy": "Улучшить расположение виджетов",
+          "missing": "Подскажите, чего здесь не хватает"
+        },
+        "request": "Измените мою страницу «{name}»: {wish}"
+      },
       "web": {
         "put": "Опубликовать в вебе",
         "address": "Адрес страницы",
@@ -86927,7 +87470,10 @@
         "fileAbout": "Показаны самые последние. Воспользуйтесь поиском, чтобы найти другой.",
         "fileChoose": "Выбрать файл",
         "fileNone": "Нет подходящих файлов.",
-        "placeMore": "Поиск адресов и мест по запросу «{text}»"
+        "placeMore": "Поиск адресов и мест по запросу «{text}»",
+        "when": "Какие дни",
+        "whenTasks": "«Сегодня» также показывает просроченные задачи. Задачи без даты есть только в «Все».",
+        "whenAgenda": "Дни следуют за датой: завтра, «Сегодня» показывает следующий день."
       },
       "use": {
         "processor": "Процессор",
@@ -90990,6 +91536,29 @@
         "weekend": "Яка буде погода цими вихідними?",
         "what": "Що"
       },
+      "when": {
+        "all": "Усі",
+        "today": "Сьогодні",
+        "tomorrow": "Завтра",
+        "week": "Наступні {days} днів"
+      },
+      "whenNone": {
+        "today": "На сьогодні нічого немає.",
+        "tomorrow": "На завтра нічого немає.",
+        "week": "У наступні {days} днів нічого немає."
+      },
+      "rework": {
+        "open": "Запитати Bragnan",
+        "ask": "Що має змінитися на цій сторінці?",
+        "about": "Скажіть своїми словами: ваш помічник змінить віджети цієї сторінки. Ви можете повернути все як було.",
+        "example": "Додайте погоду в Порту поруч із календарем і залиште лише завдання на сьогодні",
+        "ideas": {
+          "today": "Показувати лише те, що на сьогодні",
+          "tidy": "Краще впорядкувати віджети",
+          "missing": "Підказати, чого тут бракує"
+        },
+        "request": "Змінити мою сторінку «{name}»: {wish}"
+      },
       "web": {
         "put": "Опублікувати в мережі",
         "address": "Адреса сторінки",
@@ -91088,7 +91657,10 @@
         "fileAbout": "Показано найновіші. Скористайтеся пошуком, щоб знайти інший.",
         "fileChoose": "Вибрати файл",
         "fileNone": "Жоден файл не відповідає.",
-        "placeMore": "Шукати адреси та місця за «{text}»"
+        "placeMore": "Шукати адреси та місця за «{text}»",
+        "when": "Які дні",
+        "whenTasks": "«Сьогодні» також показує прострочені завдання. Завдання без дати є лише в «Усі».",
+        "whenAgenda": "Дні йдуть за датою: завтра «Сьогодні» показує наступний день."
       },
       "use": {
         "processor": "Процесор",

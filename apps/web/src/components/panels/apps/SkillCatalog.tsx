@@ -1,9 +1,9 @@
 "use client";
 
-import { Anchor, Button, Modal, Skeleton, Tabs, TextInput } from "@mantine/core";
+import { Anchor, Button, Modal, Skeleton, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
-import { IconExternalLink, IconBulb, IconSearch } from "@tabler/icons-react";
+import { IconExternalLink, IconBulb, IconHistory, IconListCheck, IconSearch } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
@@ -20,6 +20,7 @@ import { DisabledReason, InfoBadge, WordBadge } from "../../Explain";
 import { useHoldsEscape } from "../../FormModal";
 import { Select } from "../../Select";
 import { LicenseBadge } from "../../LicenseSelect";
+import { SideTabs } from "../../SideTabs";
 import { Empty, PanelSkeleton, useNotify } from "../ui";
 import { Versions } from "./AppModal";
 import { CatalogCard, StoreIcon } from "./StoreCard";
@@ -251,8 +252,8 @@ function Page({ page }: { page: CatalogSkillPage }) {
   const ta = useTranslations("apps");
   const locale = useLocale();
   const item = page.item;
-  const [tab, setTab] = useState<"about" | "versions">("about");
-  const scroll = useScrollMemoryAround<HTMLDivElement>(`skill/${item.id}/${tab}`);
+  const [tab, setTab] = useState<"about" | "versions" | null>(null);
+  const scroll = useScrollMemoryAround<HTMLDivElement>(`skill/${item.id}/${tab ?? "about"}`);
   return (
     <div ref={scroll} className="flex flex-col gap-4">
       <header className="flex flex-wrap items-start gap-4">
@@ -284,13 +285,17 @@ function Page({ page }: { page: CatalogSkillPage }) {
         </div>
       </header>
       <p className="m-0 text-xs text-muted">{t("reviewNote")}</p>
-      <Tabs value={tab} onChange={(v) => v && setTab(v as "about" | "versions")} keepMounted={false}>
-        <Tabs.List data-views>
-          <Tabs.Tab value="about">{t("steps")}</Tabs.Tab>
-          <Tabs.Tab value="versions">{ta("page.tabs.versions")}</Tabs.Tab>
-        </Tabs.List>
-        <div className="pt-4">
-          <Tabs.Panel value="about">
+      <SideTabs
+        label={localized(item.name, locale)}
+        tabs={[
+          { id: "about", label: t("steps"), icon: IconListCheck },
+          { id: "versions", label: ta("page.tabs.versions"), icon: IconHistory },
+        ]}
+        value={tab}
+        onChange={setTab}
+      >
+        {(id) =>
+          id === "about" ? (
             <div className="flex flex-col gap-4">
               <Markdown wrapped source={page.readme} />
               {page.homepage && (
@@ -300,12 +305,11 @@ function Page({ page }: { page: CatalogSkillPage }) {
                 </Anchor>
               )}
             </div>
-          </Tabs.Panel>
-          <Tabs.Panel value="versions">
+          ) : (
             <Versions versions={page.versions} installed={item.installed} />
-          </Tabs.Panel>
-        </div>
-      </Tabs>
+          )
+        }
+      </SideTabs>
     </div>
   );
 }
