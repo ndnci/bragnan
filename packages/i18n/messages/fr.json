@@ -17455,8 +17455,8 @@
       },
       "which": "Espaces",
       "one": "{name} ({space})",
-      "now": "De vos espaces, dans le résumé en ce moment : {names}",
-      "after": "Après votre résumé, donc à part : {names}. Un résumé plus tardif vous donnerait leurs réponses."
+      "now": "De vos espaces, dans le résumé en ce moment : {names}",
+      "after": "Après votre résumé, donc à part : {names}. Un résumé plus tardif vous donnerait leurs réponses."
     }
   },
   "lanes": {

@@ -51,6 +51,7 @@ export function SpacesInBrief({
         label={t("label")}
         description={byHand ? t("byHand") : t("hint")}
         disabled={byHand}
+        data-reason-shown
         data={CHOICES.map((c) => ({ value: c, label: t(`${c}.name`), hint: t(`${c}.about`) }))}
         value={value.spaces}
         allowDeselect={false}
