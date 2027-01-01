@@ -17833,7 +17833,9 @@
       "pause": "Se lakkaa vastaamasta täällä. {name} saa tiedon, ja vain hän voi kytkeä sen uudelleen päälle.",
       "toldAutomatic": "Vain sinulle. Kun se on päällä, saat ilmoituksen aina, kun tällä automaatiolla on jotain sanottavaa, ilmoitusasetustesi mukaisesti. Kun se on poistettu käytöstä, muille ilmoitetaan edelleen, ja voit lukea sen vastaukset täällä.",
       "makeAutomatic": "Valitset, milloin se alkaa ja mitä se tekee. Kaikki tässä tilassa lukevat sen vastaukset; se käyttää vain sitä, mitä tila jakaa.",
-      "answers": "Avaa keskustelun, johon tämä automaatio kirjoittaa. Voit jatkaa sitä siellä."
+      "answers": "Avaa keskustelun, johon tämä automaatio kirjoittaa. Voit jatkaa sitä siellä.",
+      "inBrief": "Vain sinulle. Aamukatsauksesi kertoo, mitä se vastaa, erillisen ilmoituksen sijaan. Jos katsaus ei tule, ilmoitus tulee. Pois päältä se tulee erikseen.",
+      "notInBrief": "Vain sinulle. Se lähettää sinulle oman ilmoituksen. Päällä ollessa aamukatsauksesi kertoo, mitä se vastaa, vaikka olisit poistanut sen ilmoitukset käytöstä."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Automaation vastaama",
       "by": "{automation}, tekijä: {name}",
       "told": "Kertoo minulle",
-      "notTold": "Ei kerro minulle"
+      "notTold": "Ei kerro minulle",
+      "inBrief": "Katsauksessani",
+      "notInBrief": "Ei katsauksessani",
+      "afterBrief": "Se vastaa aamukatsauksesi jälkeen, joten se tulee erikseen. Myöhäisempi katsaus kertoisi sen: muuta aikaa kohdassa Oma Bragnan, Aamukatsaus."
     },
     "settings": {
       "pages": "Tämän tilan sivut",

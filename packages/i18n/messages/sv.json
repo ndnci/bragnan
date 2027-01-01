@@ -17833,7 +17833,9 @@
       "pause": "Den slutar svara här. {name} får veta det och är den enda som kan slå på den igen.",
       "toldAutomatic": "Bara för dig. När den är på får du en avisering varje gång den här automatiseringen har något att säga, enligt dina aviseringsinställningar. När den är avstängd får de andra fortfarande veta, och du kan läsa dess svar här.",
       "makeAutomatic": "Du väljer när den startar och vad den gör. Alla i det här utrymmet läser dess svar; den använder bara det som utrymmet delar.",
-      "answers": "Öppnar konversationen där denna automatisering skriver. Du kan fortsätta med den där."
+      "answers": "Öppnar konversationen där denna automatisering skriver. Du kan fortsätta med den där.",
+      "inBrief": "Bara för dig. Din morgonbriefing berättar vad den svarar, i stället för en egen avisering. Kommer inte briefingen så kommer aviseringen. Avstängt kommer den för sig.",
+      "notInBrief": "Bara för dig. Den skickar dig en egen avisering. Påslaget är det din morgonbriefing som berättar vad den svarar, även om du hade stängt av dess aviseringar."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Besvarad av en automatisering",
       "by": "{automation}, skapad av {name}",
       "told": "Meddelar mig",
-      "notTold": "Meddelar mig inte"
+      "notTold": "Meddelar mig inte",
+      "inBrief": "I min briefing",
+      "notInBrief": "Inte i min briefing",
+      "afterBrief": "Den svarar efter din morgonbriefing och kommer därför för sig. En senare briefing skulle ha den med: ändra tiden under Min Bragnan, Morgonbriefing."
     },
     "settings": {
       "pages": "Sidor i detta utrymme",

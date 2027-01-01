@@ -17833,7 +17833,9 @@
       "pause": "Sie antwortet hier nicht mehr. {name} wird benachrichtigt und ist die einzige Person, die sie wieder einschalten kann.",
       "toldAutomatic": "Nur für dich. Wenn eingeschaltet, erhältst du jedes Mal eine Benachrichtigung, wenn diese Automatisierung etwas zu sagen hat, wie deine Benachrichtigungen eingestellt sind. Ausgeschaltet werden die anderen weiterhin benachrichtigt, und du kannst ihre Antworten hier lesen.",
       "makeAutomatic": "Du wählst, wann sie startet und was sie tut. Alle in diesem Bereich lesen ihre Antworten; sie verwendet nur, was der Bereich teilt.",
-      "answers": "Öffnet die Unterhaltung, in die diese Automatisierung schreibt. Du kannst sie dort fortsetzen."
+      "answers": "Öffnet die Unterhaltung, in die diese Automatisierung schreibt. Du kannst sie dort fortsetzen.",
+      "inBrief": "Nur für dich. Dein Morgenbriefing sagt dir, was sie antwortet, statt einer eigenen Benachrichtigung. Kommt das Briefing nicht, kommt die Benachrichtigung. Ausgeschaltet kommt sie einzeln.",
+      "notInBrief": "Nur für dich. Sie schickt dir eine eigene Benachrichtigung. Eingeschaltet sagt dir stattdessen dein Morgenbriefing, was sie antwortet, auch wenn du ihre Benachrichtigungen ausgeschaltet hattest."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Von einer Automatisierung beantwortet",
       "by": "{automation}, erstellt von {name}",
       "told": "Benachrichtigt mich",
-      "notTold": "Benachrichtigt mich nicht"
+      "notTold": "Benachrichtigt mich nicht",
+      "inBrief": "In meinem Briefing",
+      "notInBrief": "Nicht in meinem Briefing",
+      "afterBrief": "Sie antwortet nach deinem Morgenbriefing und kommt deshalb einzeln. Ein späteres Briefing würde sie enthalten: Ändere die Uhrzeit unter Mein Bragnan, Morgenbriefing."
     },
     "settings": {
       "pages": "Seiten dieses Bereichs",

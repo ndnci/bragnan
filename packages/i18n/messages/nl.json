@@ -17833,7 +17833,9 @@
       "pause": "Het stopt hier met antwoorden. {name} wordt op de hoogte gesteld en is de enige die het weer kan inschakelen.",
       "toldAutomatic": "Alleen voor jou. Wanneer het aan staat, krijg je een melding telkens wanneer deze automatisering iets te zeggen heeft, zoals je meldingen zijn ingesteld. Uitgeschakeld worden de anderen nog steeds op de hoogte gesteld, en kun je de antwoorden hier lezen.",
       "makeAutomatic": "Jij kiest wanneer het start en wat het doet. Iedereen in deze ruimte leest de antwoorden; het gebruikt alleen wat de ruimte deelt.",
-      "answers": "Opent het gesprek waar deze automatisering schrijft. Je kunt het daar voortzetten."
+      "answers": "Opent het gesprek waar deze automatisering schrijft. Je kunt het daar voortzetten.",
+      "inBrief": "Alleen voor jou. Je ochtendbriefing vertelt wat ze antwoordt, in plaats van een eigen melding. Komt de briefing niet, dan komt de melding. Uitgezet komt ze apart.",
+      "notInBrief": "Alleen voor jou. Ze stuurt je een eigen melding. Aangezet vertelt je ochtendbriefing wat ze antwoordt, ook als je haar meldingen had uitgezet."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Beantwoord door een automatisering",
       "by": "{automation}, gemaakt door {name}",
       "told": "Brengt me op de hoogte",
-      "notTold": "Brengt me niet op de hoogte"
+      "notTold": "Brengt me niet op de hoogte",
+      "inBrief": "In mijn briefing",
+      "notInBrief": "Niet in mijn briefing",
+      "afterBrief": "Ze antwoordt na je ochtendbriefing en komt dus apart. In een latere briefing zou ze wel staan: verander de tijd in Mijn Bragnan, Ochtendbriefing."
     },
     "settings": {
       "pages": "Pagina's van deze ruimte",

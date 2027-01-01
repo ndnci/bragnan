@@ -17833,7 +17833,9 @@
       "pause": "Burada cavab verməyi dayandırır. {name} xəbərdar edilir və onu yalnız o yenidən aktivləşdirə bilər.",
       "toldAutomatic": "Yalnız sizin üçün. Aktiv olduqda, bildiriş ayarlarınıza uyğun olaraq bu avtomatlaşdırmanın deyəcəyi bir şey olduqda hər dəfə bildiriş alırsınız. Deaktiv olduqda digərləri yenə xəbərdar edilir və siz onun cavablarını burada oxuya bilərsiniz.",
       "makeAutomatic": "Nə vaxt başlayacağını və nə edəcəyini siz seçirsiniz. Bu məkandakı hər kəs onun cavablarını oxuyur; o, yalnız məkanın paylaşdığı şeylərdən istifadə edir.",
-      "answers": "Bu avtomatlaşdırmanın yazdığı söhbəti açır. Orada davam edə bilərsiniz."
+      "answers": "Bu avtomatlaşdırmanın yazdığı söhbəti açır. Orada davam edə bilərsiniz.",
+      "inBrief": "Yalnız sizin üçün. Ayrıca bildiriş əvəzinə nə cavab verdiyini səhər brifinqiniz deyir. Brifinq gəlməsə, bildiriş gəlir. Söndürüləndə ayrıca gəlir.",
+      "notInBrief": "Yalnız sizin üçün. Sizə ayrıca bildiriş göndərir. Yandırılanda, bildirişlərini söndürmüş olsanız belə, nə cavab verdiyini səhər brifinqiniz deyir."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Avtomatlaşdırma tərəfindən cavablandırılıb",
       "by": "{automation}, {name} tərəfindən yaradılıb",
       "told": "Mənə bildirir",
-      "notTold": "Mənə bildirmir"
+      "notTold": "Mənə bildirmir",
+      "inBrief": "Brifinqimdə",
+      "notInBrief": "Brifinqimdə deyil",
+      "afterBrief": "Səhər brifinqinizdən sonra cavab verir, ona görə ayrıca gəlir. Daha gec brifinq onu da deyərdi: vaxtını Mənim Bragnan, Səhər brifinqi bölməsində dəyişin."
     },
     "settings": {
       "pages": "Bu məkanın səhifələri",

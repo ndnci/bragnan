@@ -17833,7 +17833,9 @@
       "pause": "Den holder op med at svare her. {name} får besked og er den eneste, der kan tænde den igen.",
       "toldAutomatic": "Kun for dig. Når den er til, får du en notifikation, hver gang denne automatisering har noget at sige, efter dine notifikationsindstillinger. Når den er fra, får de andre stadig besked, og du kan læse dens svar her.",
       "makeAutomatic": "Du vælger, hvornår den starter, og hvad den gør. Alle i dette rum læser dens svar; den bruger kun det, rummet deler.",
-      "answers": "Åbner samtalen, hvor denne automatisering skriver. Du kan fortsætte den der."
+      "answers": "Åbner samtalen, hvor denne automatisering skriver. Du kan fortsætte den der.",
+      "inBrief": "Kun for dig. Din morgenbriefing fortæller, hvad den svarer, i stedet for en notifikation for sig. Kommer briefingen ikke, kommer notifikationen. Slået fra kommer den for sig selv.",
+      "notInBrief": "Kun for dig. Den sender dig sin egen notifikation. Slået til er det din morgenbriefing, der fortæller, hvad den svarer, også selvom du havde slået dens notifikationer fra."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Besvaret af en automatisering",
       "by": "{automation}, lavet af {name}",
       "told": "Underretter mig",
-      "notTold": "Underretter mig ikke"
+      "notTold": "Underretter mig ikke",
+      "inBrief": "I min briefing",
+      "notInBrief": "Ikke i min briefing",
+      "afterBrief": "Den svarer efter din morgenbriefing og kommer derfor for sig selv. En senere briefing ville have den med: Skift tidspunktet under Min Bragnan, Morgenbriefing."
     },
     "settings": {
       "pages": "Sider i dette rum",

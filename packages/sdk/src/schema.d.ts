@@ -12583,6 +12583,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspaces/{id}/automations/{automation_id}/in-brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Whether the person's morning brief tells what an automation of the space answers (ADR-0274). It changes nothing for the other members.
+         *     Refused (field `in_brief`) with `after_brief` when it comes after the brief, `not_for_brief` when none can tell it.
+         */
+        put: operations["setSpaceAutomationInBrief"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/automations/{automation_id}/pause": {
         parameters: {
             query?: never;
@@ -15323,6 +15343,17 @@ export interface components {
         };
         /** @enum {string} */
         BriefDay: "MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU";
+        /** @description An automation of a shared space, as the brief of a member sees it. */
+        BriefFromSpace: {
+            /** Format: uuid */
+            automation_id: string;
+            name: string;
+            /** @description The name of the space. */
+            space: string;
+            stands: components["schemas"]["SpaceAutomationInBrief"];
+            /** Format: uuid */
+            workspace_id: string;
+        };
         /**
          * @description How far from its time the brief takes what the person's automations ask.
          * @enum {string}
@@ -15333,6 +15364,11 @@ export interface components {
          * @enum {string}
          */
         BriefSource: "calendar" | "tasks" | "reminders" | "mail" | "inbox";
+        /**
+         * @description Which of the person's shared spaces their brief takes answers from.
+         * @enum {string}
+         */
+        BriefSpaces: "all" | "only" | "none";
         BrowserFile: {
             /** @description What it is called until it is given to the page. */
             ref: string;
@@ -20449,6 +20485,11 @@ export interface components {
              */
             automation_id: string;
             days: components["schemas"]["BriefDay"][];
+            /**
+             * @description The automations of the person's shared spaces that a brief can tell, and how each stands with this one. Empty while it is
+             *     paused.
+             */
+            from_spaces: components["schemas"]["BriefFromSpace"][];
             /** @description How far around its time it takes what the person's automations ask. */
             gathers: components["schemas"]["BriefGathers"];
             /** Format: date-time */
@@ -20460,6 +20501,10 @@ export interface components {
             /** @description It goes on past the limits the instance sets for one request (the budgets still stop it). */
             past_limits: boolean;
             reads: components["schemas"]["BriefSource"][];
+            /** @description Those spaces, with `only`. */
+            space_ids: string[];
+            /** @description The shared spaces whose automations it tells. */
+            spaces: components["schemas"]["BriefSpaces"];
             time: string;
             timezone: string;
             words?: string | null;
@@ -20680,6 +20725,9 @@ export interface components {
              */
             past_limits?: boolean | null;
             reads: components["schemas"]["BriefSource"][];
+            /** @description Those spaces, with `only`. */
+            space_ids?: string[] | null;
+            spaces?: components["schemas"]["BriefSpaces"] | null;
             /** @description `HH:MM`, in the time zone of the profile. */
             time: string;
             /** @description Something more to ask, in their own words. */
@@ -24959,6 +25007,7 @@ export interface components {
             event_kind?: string | null;
             /** Format: uuid */
             id: string;
+            in_brief?: components["schemas"]["SpaceAutomationInBrief"] | null;
             /** Format: date-time */
             last_run_at?: string | null;
             mine: boolean;
@@ -24983,6 +25032,11 @@ export interface components {
             /** @description The name of whose it is: who alone changes it. */
             who: string;
         };
+        /**
+         * @description How an automation of a shared space stands with the brief of the person who looks.
+         * @enum {string}
+         */
+        SpaceAutomationInBrief: "told" | "after" | "apart";
         SpaceAutomationToldRequest: {
             told: boolean;
         };
@@ -59956,6 +60010,46 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setSpaceAutomationInBrief: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                automation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetInBrief"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

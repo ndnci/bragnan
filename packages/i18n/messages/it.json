@@ -17833,7 +17833,9 @@
       "pause": "Smette di rispondere qui. {name} viene avvisato ed è l'unico che può riattivarla.",
       "toldAutomatic": "Solo per te. Quando è attivo, ricevi una notifica ogni volta che questa automazione ha qualcosa da dire, in base alle tue impostazioni di notifica. Se disattivato, gli altri vengono comunque avvisati e puoi leggere le sue risposte qui.",
       "makeAutomatic": "Scegli tu quando inizia e cosa fa. Tutti in questo spazio leggono le sue risposte; usa solo ciò che lo spazio condivide.",
-      "answers": "Apre la conversazione in cui questa automazione scrive. Puoi continuare lì."
+      "answers": "Apre la conversazione in cui questa automazione scrive. Puoi continuare lì.",
+      "inBrief": "Solo per te. Il tuo riepilogo mattutino ti dice che cosa risponde, invece di una notifica a parte. Se il riepilogo non arriva, arriva la notifica. Se disattivi, arriva da sola.",
+      "notInBrief": "Solo per te. Ti manda una notifica a parte. Se attivi, è il tuo riepilogo mattutino a dirti che cosa risponde, anche se avevi disattivato i suoi avvisi."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Risposta da un'automazione",
       "by": "{automation}, creata da {name}",
       "told": "Mi avvisa",
-      "notTold": "Non mi avvisa"
+      "notTold": "Non mi avvisa",
+      "inBrief": "Nel mio riepilogo",
+      "notInBrief": "Non nel mio riepilogo",
+      "afterBrief": "Risponde dopo il tuo riepilogo mattutino, quindi arriva da sola. Un riepilogo più tardi la includerebbe: cambia l’orario in Il mio Bragnan, Riepilogo mattutino."
     },
     "settings": {
       "pages": "Pagine di questo spazio",

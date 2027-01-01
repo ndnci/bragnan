@@ -42550,6 +42550,66 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}/automations/{automation_id}/in-brief": {
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Whether the person's morning brief tells what an automation of the space answers (ADR-0274). It changes nothing for the other members.\nRefused (field `in_brief`) with `after_brief` when it comes after the brief, `not_for_brief` when none can tell it.",
+        "operationId": "setSpaceAutomationInBrief",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "automation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInBrief"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/automations/{automation_id}/pause": {
       "post": {
         "tags": [
@@ -50888,6 +50948,37 @@
           "SU"
         ]
       },
+      "BriefFromSpace": {
+        "type": "object",
+        "description": "An automation of a shared space, as the brief of a member sees it.",
+        "required": [
+          "automation_id",
+          "name",
+          "workspace_id",
+          "space",
+          "stands"
+        ],
+        "properties": {
+          "automation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "space": {
+            "type": "string",
+            "description": "The name of the space."
+          },
+          "stands": {
+            "$ref": "#/components/schemas/SpaceAutomationInBrief"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "BriefGathers": {
         "type": "string",
         "description": "How far from its time the brief takes what the person's automations ask.",
@@ -50908,6 +50999,15 @@
           "reminders",
           "mail",
           "inbox"
+        ]
+      },
+      "BriefSpaces": {
+        "type": "string",
+        "description": "Which of the person's shared spaces their brief takes answers from.",
+        "enum": [
+          "all",
+          "only",
+          "none"
         ]
       },
       "BrowserFile": {
@@ -65131,6 +65231,9 @@
           "reads",
           "past_limits",
           "gathers",
+          "spaces",
+          "space_ids",
+          "from_spaces",
           "timezone"
         ],
         "properties": {
@@ -65144,6 +65247,13 @@
             "items": {
               "$ref": "#/components/schemas/BriefDay"
             }
+          },
+          "from_spaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefFromSpace"
+            },
+            "description": "The automations of the person's shared spaces that a brief can tell, and how each stands with this one. Empty while it is\npaused."
           },
           "gathers": {
             "$ref": "#/components/schemas/BriefGathers",
@@ -65176,6 +65286,18 @@
             "items": {
               "$ref": "#/components/schemas/BriefSource"
             }
+          },
+          "space_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Those spaces, with `only`."
+          },
+          "spaces": {
+            "$ref": "#/components/schemas/BriefSpaces",
+            "description": "The shared spaces whose automations it tells."
           },
           "time": {
             "type": "string"
@@ -65791,6 +65913,28 @@
             "items": {
               "$ref": "#/components/schemas/BriefSource"
             }
+          },
+          "space_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Those spaces, with `only`."
+          },
+          "spaces": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BriefSpaces",
+                "description": "The shared spaces whose automations it tells, for what they answer before it, as near as `gathers` says (ADR-0274). Left out: as\nit was, and `all` for a new one."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "time": {
             "type": "string",
@@ -77986,6 +78130,17 @@
             "type": "string",
             "format": "uuid"
           },
+          "in_brief": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SpaceAutomationInBrief",
+                "description": "How it stands with the person's morning brief (ADR-0274). Nothing without a brief that is on, or when none can tell it: it\nfollows no schedule, comes several times a day, or never on a day of the brief."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "last_run_at": {
             "type": [
               "string",
@@ -78052,6 +78207,15 @@
             "description": "The name of whose it is: who alone changes it."
           }
         }
+      },
+      "SpaceAutomationInBrief": {
+        "type": "string",
+        "description": "How an automation of a shared space stands with the brief of the person who looks.",
+        "enum": [
+          "told",
+          "after",
+          "apart"
+        ]
       },
       "SpaceAutomationToldRequest": {
         "type": "object",

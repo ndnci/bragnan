@@ -17833,7 +17833,9 @@
       "pause": "Burada yanıt vermeyi durdurur. {name} haberdar edilir ve yalnızca o yeniden açabilir.",
       "toldAutomatic": "Yalnızca sizin için. Açıkken, bu otomasyonun söyleyecek bir şeyi olduğunda bildirim ayarlarınıza göre bir bildirim alırsınız. Kapalıyken diğerleri yine haberdar edilir ve yanıtlarını burada okuyabilirsiniz.",
       "makeAutomatic": "Ne zaman başlayacağını ve ne yapacağını siz seçersiniz. Bu alandaki herkes yanıtlarını okur; yalnızca alanın paylaştıklarını kullanır.",
-      "answers": "Bu otomasyonun yazdığı konuşmayı açar. Orada devam edebilirsiniz."
+      "answers": "Bu otomasyonun yazdığı konuşmayı açar. Orada devam edebilirsiniz.",
+      "inBrief": "Yalnızca sizin için. Ayrı bir bildirim yerine, ne yanıtladığını sabah özetiniz söyler. Özet gelmezse bildirim gelir. Kapalıyken ayrı gelir.",
+      "notInBrief": "Yalnızca sizin için. Size ayrı bir bildirim gönderir. Açıldığında, bildirimlerini kapatmış olsanız bile ne yanıtladığını sabah özetiniz söyler."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Bir otomasyon tarafından yanıtlandı",
       "by": "{automation}, {name} tarafından oluşturuldu",
       "told": "Bana bildirir",
-      "notTold": "Bana bildirmez"
+      "notTold": "Bana bildirmez",
+      "inBrief": "Özetimde",
+      "notInBrief": "Özetimde değil",
+      "afterBrief": "Sabah özetinizden sonra yanıt verir, bu yüzden ayrı gelir. Daha geç bir özet onu içerirdi: saatini Bragnan'ım, Sabah özeti bölümünden değiştirin."
     },
     "settings": {
       "pages": "Bu alanın sayfaları",

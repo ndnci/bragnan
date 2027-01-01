@@ -17833,7 +17833,9 @@
       "pause": "Ele para de responder aqui. {name} é avisado e é o único que pode ativá-lo novamente.",
       "toldAutomatic": "Somente para você. Quando ativado, você recebe uma notificação cada vez que esta automação tem algo a dizer, conforme suas notificações estiverem configuradas. Desativado, os outros ainda são avisados, e você pode ler as respostas aqui.",
       "makeAutomatic": "Você escolhe quando ela começa e o que faz. Todos neste espaço leem suas respostas; ela usa apenas o que o espaço compartilha.",
-      "answers": "Abre a conversa onde esta automação escreve. Podes continuar lá."
+      "answers": "Abre a conversa onde esta automação escreve. Podes continuar lá.",
+      "inBrief": "Só para si. O seu resumo matinal diz-lhe o que ela responde, em vez de uma notificação à parte. Se o resumo não vier, vem a notificação. Desligado, chega à parte.",
+      "notInBrief": "Só para si. Envia-lhe uma notificação própria. Ligado, é o seu resumo matinal que lhe diz o que ela responde, mesmo que tivesse desligado os avisos dela."
     }
   },
   "asGoal": {
@@ -18976,7 +18978,10 @@
       "badge": "Respondida por uma automação",
       "by": "{automation}, feita por {name}",
       "told": "Avisa-me",
-      "notTold": "Não me avisa"
+      "notTold": "Não me avisa",
+      "inBrief": "No meu resumo",
+      "notInBrief": "Fora do meu resumo",
+      "afterBrief": "Responde depois do seu resumo matinal, por isso chega à parte. Um resumo mais tarde incluí-la-ia: mude a hora em O meu Bragnan, Resumo matinal."
     },
     "settings": {
       "pages": "Páginas deste espaço",
