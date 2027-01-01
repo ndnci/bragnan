@@ -128,6 +128,8 @@
   "memory_tidy_title": "Belleğiniz gözden geçirildi",
   "memory_tidy_asked": "Cevabınız bekleniyor: {count}",
   "memory_tidy_done": "Aynı şeyi söyledikleri için bir araya getirildi: {count}",
+  "topic_titles_title": "Konuların başlığı düzeltildi",
+  "topic_titles_line": "“{from}” artık “{to}”.",
   "training_ready_title": "Eğitim tamamlandı: {name}",
   "training_better": "Model, daha önce görmediği satırlarda tahminden daha iyi performans gösteriyor. Raporunu okumak ve kullanmak için açın.",
   "training_unsure": "Bu tabloyla, modelin tahminden daha iyi olduğu söylenemez. Raporu nedenini açıklıyor.",

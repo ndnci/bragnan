@@ -1,5 +1,6 @@
 //! The night of a person's memory (ADR-0256): the conversations of the day are read again for what they said of themselves
-//! and that nobody noted at the time, then the memory is tidied when its day has come ([`crate::memory_tidy`]).
+//! and that nobody noted at the time, then the titles of the topics are looked at ([`crate::topic_titles`]) and the memory is tidied
+//! ([`crate::memory_tidy`]) when its day has come.
 //!
 //! A model reads, without any tool, and answers with facts, each with the words it was read in. What it answers is worth
 //! nothing by itself: the words have to be in the message, the numbers too, and a secret is never kept. Only what the person
@@ -27,6 +28,7 @@ use uuid::Uuid;
 use crate::RUN_QUEUE;
 use crate::learning::Learner;
 use crate::memory_tidy;
+use crate::topic_titles;
 
 pub const FEATURE: &str = "memory_reread";
 /// Finds whose night has come, every hour.
@@ -406,11 +408,18 @@ pub async fn night(
     }
     let mut tx = db.scoped(scope).await?;
     let cents = daily(&mut tx, allowed.daily_cents).await?;
-    let go = may_spend(&mut tx, cents).await? && tidy::count(&mut tx).await? >= memory_tidy::AT_LEAST;
-    if go {
-        finds::tidied(&mut tx).await?;
+    if !may_spend(&mut tx, cents).await? {
+        return Ok(());
     }
+    finds::tidied(&mut tx).await?;
+    let memories = tidy::count(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
+    let since = topic_titles::since(&every, OffsetDateTime::now_utc());
+    topic_titles::look(db, learner, scope, since, cancel).await?;
+    // What the titles cost counts too.
+    let mut tx = db.scoped(scope).await?;
+    let go = memories >= memory_tidy::AT_LEAST && may_spend(&mut tx, cents).await?;
+    drop(tx);
     if go {
         memory_tidy::look(db, learner, scope, cancel).await?;
     }

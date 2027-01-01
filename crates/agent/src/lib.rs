@@ -128,6 +128,7 @@ pub mod tiering;
 pub mod together;
 pub mod tools;
 pub mod toolset;
+pub mod topic_titles;
 pub mod training;
 pub mod traps;
 pub mod turns;

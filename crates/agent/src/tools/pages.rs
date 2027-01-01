@@ -10,6 +10,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::{accents, app_links, backgrounds::READY};
 use bragnan_db::{Tx, db_err};
 use bragnan_files::Query;
+use bragnan_pages::history::{self, Version};
 use bragnan_pages::items::ItemRequest;
 use bragnan_pages::picture::{self, FITS, PictureRequest, VEILS};
 use bragnan_pages::values::{self, Kind, Request, Shape, Source};
@@ -221,6 +222,46 @@ fn data(all: &[values::Value]) -> String {
     format!("\nData the widgets share:\n{}", lines.join("\n"))
 }
 
+/// What it was before the last changes, to go back to.
+fn earlier(all: &[Version]) -> String {
+    if all.is_empty() {
+        return String::new();
+    }
+    let lines: Vec<String> = all
+        .iter()
+        .take(10)
+        .map(|v| {
+            let c = v.change;
+            let who = match (&v.by, v.by_agent) {
+                (None, true) => "you",
+                (None, false) => "the user",
+                (Some(_), _) => "somebody it is shared with",
+            };
+            let what = if v.going_back {
+                "went back to an earlier version".to_owned()
+            } else {
+                let counts = [
+                    (c.added, "added"),
+                    (c.removed, "removed"),
+                    (c.changed, "changed"),
+                    (c.moved, "moved"),
+                ];
+                let mut said: Vec<String> = counts
+                    .iter()
+                    .filter(|(n, _)| *n > 0)
+                    .map(|(n, did)| format!("{n} widgets {did}"))
+                    .collect();
+                if c.looks {
+                    said.push("its name or looks changed".into());
+                }
+                said.join(", ")
+            };
+            format!("- {} · before {who}, {}: {what}", v.id, v.changed_at.date())
+        })
+        .collect();
+    format!("\nEarlier versions, for `back_to`:\n{}", lines.join("\n"))
+}
+
 /// Whose it is, and who else sees it.
 fn seen_by(page: &Page) -> String {
     let mut said = String::new();
@@ -293,9 +334,14 @@ impl Tool for ListPages {
             if let Some(wanted) = said(&args, "page") {
                 let page = page(&mut tx, wanted).await?;
                 let shared = values::on_page(&mut tx, page.id).await?;
+                let before = if page.access == "see" {
+                    vec![]
+                } else {
+                    history::list(&mut tx, page.id).await?
+                };
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
-                    content: shown(&page) + &data(&shared),
+                    content: shown(&page) + &data(&shared) + &earlier(&before),
                     summary: said!("Looked at the page “{page}”.", page = page.name),
                     subject: Subject::new("page", page.id),
                 });
@@ -584,7 +630,8 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         title: "Make or change a page",
         description: "Makes a page for the user, a screen of their own that keeps things in sight, or changes one: its name, \
                       its colour, the picture behind it, the widgets it holds. Use it when they ask for a page, or to keep something on one. A new widget \
-                      goes where there is room; the user moves them on the page. delete_things deletes a page. The user shares a page with \
+                      goes where there is room; the user moves them on the page. When they do not like what was changed, `back_to` puts the page \
+                      back as it was. delete_things deletes a page. The user shares a page with \
                       people or puts it on the web on their screen, never you. What several widgets depend on (a number of guests, a date, a \
                       city) is data: make it first with change_page_data, then name it: `{{guests}}` in a note or a title says what it is \
                       worth, and the widgets that name it change with it.",
@@ -592,6 +639,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
             "type": "object",
             "properties": {
                 "page": { "type": "string", "maxLength": 80, "description": "The page to change, by its name or id; leave it out to make a new one" },
+                "back_to": { "type": "string", "maxLength": 40, "description": "Puts the page back as it was: `last` for before the last change, or the id of an earlier version, from list_pages with this page. Alone with `page`: nothing else is done" },
                 "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Of the new page, or its new name" },
                 "colour": { "type": "string", "enum": accents::ACCENTS },
                 "picture": {
@@ -770,6 +818,7 @@ impl Tool for ChangePage {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
+            history::by_run(&mut tx, ctx.run_id).await?;
             let looks = PageRequest {
                 name: said(&args, "name").map(str::to_owned),
                 colour: said(&args, "colour").map(str::to_owned),
@@ -782,6 +831,9 @@ impl Tool for ChangePage {
                         return Err(ToolError::Invalid(format!(
                             "others see what is on this page at once: call again with {SEEN} true, and the user is asked first"
                         )));
+                    }
+                    if let Some(version) = said(&args, "back_to") {
+                        return back(tx, &page, version).await;
                     }
                     let page = pages::update(&mut tx, page.id, &looks).await.map_err(explained)?;
                     (page, false)
@@ -857,6 +909,32 @@ impl Tool for ChangePage {
     }
 }
 
+/// Puts a page back as it was: nothing else is done in the same call.
+async fn back(mut tx: Tx, page: &Page, version: &str) -> Result<ToolOutput, ToolError> {
+    let version = match version {
+        "last" => None,
+        id => Some(Uuid::parse_str(id).map_err(|_| {
+            ToolError::Invalid("back_to: `last`, or the id of a version, from list_pages".into())
+        })?),
+    };
+    let now = history::go_back(&mut tx, page.id, version).await.map_err(|e| {
+        if e.kind == ErrorKind::NotFound {
+            ToolError::Invalid("there is no such version: list_pages with this page gives them".into())
+        } else {
+            explained(e)
+        }
+    })?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(ToolOutput {
+        content: format!(
+            "Put back as it was. What it was until now is a version too: `back_to` \"last\" takes this back.\n{}",
+            shown(&now)
+        ),
+        summary: said!("Put the page “{page}” back as it was.", page = now.name),
+        subject: Subject::new("page", now.id),
+    })
+}
+
 impl ChangePage {
     async fn behind(&self, ctx: &ToolCtx, page: Uuid, said: &Map<String, Value>) -> Result<Page, ToolError> {
         let stores = self
@@ -877,6 +955,7 @@ impl ChangePage {
             fit: word("fit"),
             blurred: said.get("blurred").and_then(Value::as_bool),
             veil: word("veil"),
+            by_run: Some(ctx.run_id),
         };
         picture::put(&ctx.db, ctx.scope, stores, page, &req)
             .await

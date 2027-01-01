@@ -3512,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Erinnerungen aufräumen",
-      "about": "Einmal pro Woche durchsucht Bragnan, was es von dir weiß: was zweimal dasselbe sagt, was sich widerspricht, was vorbei ist. Du findest es oben in deinen Erinnerungen. Nichts wird ohne dich vergessen.",
+      "about": "Nachts sieht Bragnan durch, was es sich von dir merkt: was zweimal dasselbe sagt, was sich selbst widerspricht, was vorbei ist. Du findest es oben in deinem Gedächtnis. Es gibt außerdem einem Thema einen besseren Titel, dessen Titel in die Irre führt, niemals einem, das du benannt hast. Nichts wird jemals ohne dich vergessen.",
       "label": "Wenn Erinnerungen dasselbe sagen",
       "value_propose": "Mich fragen",
       "value_apply": "Zusammenlegen",
@@ -14213,7 +14213,7 @@
       "copy_data": "Kopiert eine ganze Liste eines Dienstes, den du in APIs verbunden hast, wie eine Notion-Datenbank oder eine Airtable-Tabelle, in eine deiner Tabellen. Es liest die erste Seite, bevor es beginnt, dann arbeitet dieser Server im Hintergrund weiter, langsam genug für den Dienst. Nach einem Fehler macht er bei der letzten Zeile weiter, und keine Zeile wird doppelt hinzugefügt. Es ist eine Kopie: Spätere Änderungen im Dienst kommen nicht mit. Im Dienst wird nichts geschrieben oder gelöscht, und dein Schlüssel geht nirgendwo anders hin. In einem gemeinsamen Bereich sehen die anderen die Zeilen.",
       "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
-      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Eine Notiz oder eine angeheftete Antwort, die es entfernt, ist endgültig weg. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Es kann dort nichts anzeigen, was du nicht selbst öffnen könntest.",
+      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Was die Seite zuvor war, bleibt {$pageVersionDays} Tage lang in ihrem Verlauf, und du oder Bragnan können sie wiederherstellen. Das Löschen einer Seite ist eine andere Aktion, die jedes Mal nachfragt. Sie kann dort nichts anzeigen, was du selbst nicht öffnen könntest.",
       "change_page_data": "Erstellt, ändert oder löscht die Daten, die die Widgets deiner Seiten gemeinsam nutzen, wie eine Gästezahl, ein Datum, eine Stadt oder eine aus einer Tabelle berechnete Summe, wenn du danach fragst. Jedes Widget, das sie verwendet, folgt, auf allen deinen Seiten. Wenn andere eine dieser Seiten sehen, wirst du zuerst gefragt. Gelöschte Daten sind endgültig weg. Auf einer Seite, die jemand mit dir teilt, ändert es nur den Wert der Daten, wenn du diese Seite ändern darfst.",
       "list_spaces": "Liest die Namen deiner gemeinsamen Bereiche, wer mit E-Mail-Adresse und Rolle darin ist, sowie die Einladungen, die auf eine Antwort warten. Es ändert nichts.",
       "change_space": "Erstellt einen gemeinsamen Bereich, in dem nur du bist, oder gibt einem Bereich, den du leitest, einen neuen Namen. Alle in einem Bereich sehen seinen Namen, daher fragt Bragnan dich bei einem neuen Namen zuerst, bevor es handelt. Es löscht niemals einen Bereich: Das tust du auf dessen Bildschirm.",
@@ -15288,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Erinnerungen aufräumen",
-        "about": "Einmal pro Woche durchsucht Bragnan das Gedächtnis jeder Person: was zweimal dasselbe sagt, was sich widerspricht, was vorbei ist. Es macht Vorschläge, und jede Person antwortet oder lässt es von selbst zusammenlegen, was dasselbe sagt. Eine kurze Anfrage an das Modell der Person, die in deren Ausgabenlimits zählt.",
+        "about": "Nachts sieht Bragnan durch, was es sich von jeder Person merkt: was zweimal dasselbe sagt, was sich selbst widerspricht, was vorbei ist. Es schlägt vor, und jede Person antwortet oder lässt es selbst zusammenfügen, was dasselbe sagt. Es korrigiert außerdem den Titel eines Themas, der in die Irre führt, niemals einen, den die Person gewählt hat. Eine kurze Anfrage an das Modell der Person, die in ihren Ausgabenlimits zählt.",
         "value_on": "Ein: Das Gedächtnis jeder Person wird einmal pro Woche durchsucht",
         "value_off": "Aus: Niemandes Gedächtnis wird durchsucht"
       },
@@ -17394,7 +17394,7 @@
     },
     "pageTile": {
       "title": "„{name}“ von dieser Seite entfernen?",
-      "what": "Eine Notiz oder eine angeheftete Antwort wird endgültig gelöscht. Was von anderswo in Bragnan kommt, bleibt dort.",
+      "what": "Eine Notiz oder eine angeheftete Antwort bleibt {$pageVersionDays} Tage lang im Verlauf der Seite, wo du sie wiederherstellen kannst. Was von anderswo in Bragnan kommt, bleibt dort.",
       "do": "Entfernen"
     },
     "pageValue": {
@@ -17894,7 +17894,9 @@
       "stepNew": "Fügt eine Zeile hinzu, um festzuhalten, was passiert, mit Tag, Uhrzeit und einer Notiz.",
       "siteShow": "Die Website wird jedes Mal gelesen, wenn jemand diese Seite öffnet, und erhält die Adresse der Person. Du kannst das Widget jederzeit entfernen.",
       "htmlAlone": "Der Code bleibt so, wie er jetzt ist: Er lädt nichts von anderswo. Seine Einstellungen können dies später ändern.",
-      "htmlOutside": "Der Code kann Bilder, Skripte und Zahlen von anderen Websites über eine sichere Verbindung laden. Er kann dein Konto weiterhin nicht lesen."
+      "htmlOutside": "Der Code kann Bilder, Skripte und Zahlen von anderen Websites über eine sichere Verbindung laden. Er kann dein Konto weiterhin nicht lesen.",
+      "keepChange": "Belässt die Seite so, wie Bragnan sie erstellt hat, und blendet diese Nachricht aus. Der Verlauf kann das dennoch rückgängig machen.",
+      "goBack": "Der Name, das Aussehen und die Widgets der Seite werden wieder so, wie sie vor dieser Änderung waren. Was angehakt ist, bleibt angehakt, und du kannst das rückgängig machen."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -18612,6 +18614,7 @@
       "tabs": {
         "looks": "Name und Aussehen",
         "data": "Daten",
+        "history": "Verlauf",
         "sharing": "Teilen"
       }
     },
@@ -18687,7 +18690,7 @@
       "choices": "Optionen",
       "choicesAbout": "Tippe eine ein, dann Enter.",
       "unit": "Einheit",
-      "unitAbout": "Wähle eine aus oder tippe ein Wort wie „guests“ ein.",
+      "unitAbout": "Wähle eine aus oder tippe ein Wort wie „Gäste“ ein.",
       "unitNone": "Keine",
       "units": "Einheiten",
       "min": "Minimum",
@@ -18928,6 +18931,33 @@
       "none": "Noch kein Bild in diesem Ordner.",
       "more": "{shown} von {total} Bildern. Die anderen sind im Ordner.",
       "open": "„{name}“ in deinen Dateien öffnen"
+    },
+    "history": {
+      "intro": "Jede Änderung an dieser Seite, von dir oder von Bragnan. Das Bild zeigt die Seite unmittelbar davor.",
+      "kept": "Die letzten {$pageVersions} Änderungen werden {$pageVersionDays} Tage lang aufbewahrt.",
+      "introShared": "Was du an dieser Seite geändert hast. Das Bild zeigt die Seite unmittelbar davor.",
+      "none": "An dieser Seite wurde in letzter Zeit nichts geändert.",
+      "who": {
+        "you": "Du",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, für {name}",
+        "gone": "Jemand, der gegangen ist"
+      },
+      "did": {
+        "added": "{count, plural, one {# Widget hinzugefügt} other {# Widgets hinzugefügt}}",
+        "removed": "{count, plural, one {# Widget entfernt} other {# Widgets entfernt}}",
+        "changed": "{count, plural, one {# Widget geändert} other {# Widgets geändert}}",
+        "moved": "{count, plural, one {# Widget verschoben} other {# Widgets verschoben}}",
+        "looks": "Name oder Aussehen geändert",
+        "back": "Zu einer früheren Version zurückgekehrt"
+      },
+      "back": "Zum Stand davor zurückkehren",
+      "backTo": "Zum Stand vor dieser Änderung zurückkehren: {what}",
+      "isBack": "Die Seite ist wie zuvor. Du kannst das im Verlauf rückgängig machen.",
+      "agentDid": "Bragnan hat diese Seite {ago} geändert.",
+      "undo": "Wieder so herstellen, wie es war",
+      "keep": "Behalten",
+      "all": "Verlauf ansehen"
     }
   },
   "signInProtection": {

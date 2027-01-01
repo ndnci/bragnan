@@ -34,8 +34,9 @@ import { Notice } from "../Notice";
 import { ListSkeleton, useNotify } from "../panels/ui";
 import { Behind, behindUrl } from "./Behind";
 import { PageData } from "./data";
+import { AgentDid } from "./History";
 import { PageMark, useTileName, useTone } from "./meta";
-import { PageSettings } from "./PageSettings";
+import { PageSettings, type PageTab } from "./PageSettings";
 import { GAP, heightOf, narrow, placed, ROW, useArea } from "./place";
 import { ShareButton, ShownBy } from "./SharePage";
 import { TileBody, TileHead } from "./Tile";
@@ -73,7 +74,7 @@ function Opened({ page }: { page: Page }) {
   const [asked, setArranging] = useState(false);
   // Whoever shared it can take the right to change it back while it is being arranged.
   const arranging = asked && changes;
-  const [settings, setSettings] = useState(false);
+  const [settings, setSettings] = useState<PageTab | null>(null);
   /** The window of a tile: a new one, or the one that is changed. */
   const [tile, setTile] = useState<PageTile | "new" | null>(null);
   const full = page.tiles.length >= MOST_TILES;
@@ -118,7 +119,7 @@ function Opened({ page }: { page: Page }) {
               variant="default"
               className="page-bar-button"
               leftSection={<IconSettings size={16} aria-hidden="true" />}
-              onClick={() => setSettings(true)}
+              onClick={() => setSettings("looks")}
             >
               <span className="page-bar-word">{t("settings.open")}</span>
             </Button>
@@ -159,7 +160,8 @@ function Opened({ page }: { page: Page }) {
             </Explained>
           ))}
       </div>
-      {page.picture?.gone && changes && <Gone page={page} onAnother={() => setSettings(true)} />}
+      {changes && <AgentDid page={page} onAll={() => setSettings("history")} />}
+      {page.picture?.gone && changes && <Gone page={page} onAnother={() => setSettings("looks")} />}
       {page.tiles.length === 0 ? (
         <div className="page-over grid place-items-center gap-3 rounded-2xl border border-dashed border-line px-6 py-16 text-center">
           <p className="m-0 max-w-md text-sm text-muted">{changes ? t("empty") : t("emptySeen")}</p>
@@ -167,7 +169,7 @@ function Opened({ page }: { page: Page }) {
       ) : (
         <Tiles page={page} arranging={arranging} onEdit={setTile} />
       )}
-      {settings && <PageSettings page={page} onClose={() => setSettings(false)} />}
+      {settings && <PageSettings page={page} tab={settings} onClose={() => setSettings(null)} />}
       {tile && (
         <TileWindow page={page} tile={tile === "new" ? undefined : tile} onClose={() => setTile(null)} />
       )}

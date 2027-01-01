@@ -3512,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Je herinnering opruimen",
-      "about": "Eén keer per week bekijkt Bragnan wat het van je herinnert: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Je vindt het bovenaan je herinnering. Er wordt nooit iets vergeten zonder jou.",
+      "about": "'s Nachts kijkt Bragnan naar wat hij zich van jou herinnert: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Je vindt het bovenaan je geheugen. Hij geeft ook een betere titel aan een onderwerp waarvan de titel misleidt, nooit aan een onderwerp dat jij hebt benoemd. Niets wordt ooit vergeten zonder jou.",
       "label": "Wanneer herinneringen hetzelfde zeggen",
       "value_propose": "Vraag mij",
       "value_apply": "Voeg ze samen",
@@ -14213,7 +14213,7 @@
       "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
-      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je eigen foto's of een kant-en-klare foto erachter of haalt deze weg, en voegt widgets toe, wijzigt of verwijdert ze, wanneer je erom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Een notitie of een vastgezet antwoord dat het verwijdert, is voorgoed weg. Een pagina verwijderen is een andere actie, die je elke keer om bevestiging vraagt. Het kan daar niets tonen wat je zelf niet zou kunnen openen.",
+      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je afbeeldingen of een kant-en-klare foto erachter of haalt die weg, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je daarom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Wat de pagina eerder was, blijft {$pageVersionDays} dagen in de Geschiedenis staan, en jij of Bragnan kan het terugzetten. Een pagina verwijderen is een andere actie, waarvoor je elke keer wordt gevraagd. Er kan daar niets worden getoond wat je zelf niet zou kunnen openen.",
       "change_page_data": "Maakt, wijzigt of verwijdert de gegevens die de widgets van je pagina's delen, zoals een aantal gasten, een datum, een stad of een totaal dat uit een tabel wordt berekend, wanneer je erom vraagt. Elke widget die ze gebruikt, volgt, op al je pagina's. Wanneer anderen een van deze pagina's zien, word je eerst gevraagd. Gegevens die het verwijdert, zijn voorgoed weg. Op een pagina die iemand met je deelt, wijzigt het alleen de waarde van de gegevens, wanneer je die pagina mag wijzigen.",
       "list_spaces": "Leest de namen van je gedeelde ruimtes, wie erin zitten met hun e-mailadres en rol, en de uitnodigingen die op een antwoord wachten. Het verandert niets.",
       "change_space": "Maakt een gedeelde ruimte met alleen jou erin, of geeft een nieuwe naam aan een ruimte die je beheert. Iedereen in een ruimte ziet de naam, dus bij een nieuwe naam word je eerst om toestemming gevraagd, terwijl Bragnan eerst vraagt alvorens te handelen. Het verwijdert nooit een ruimte: dat doe je op het scherm ervan.",
@@ -15288,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Herinnering opruimen",
-        "about": "Eén keer per week bekijkt Bragnan de herinnering van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Het stelt voor, en elke persoon antwoordt, of laat het zelf samenvoegen wat hetzelfde zegt. Een kort verzoek aan het model van de persoon, dat meetelt in zijn uitgavenlimieten.",
+        "about": "'s Nachts kijkt Bragnan naar het geheugen van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Hij doet een voorstel en elke persoon antwoordt, of laat hem zelf samenvoegen wat hetzelfde zegt. Hij corrigeert ook de titel van een onderwerp dat misleidt, nooit een titel die de persoon zelf heeft gekozen. Een kort verzoek aan het model van de persoon, dat meetelt in hun bestedingslimieten.",
         "value_on": "Aan: de herinnering van elke persoon wordt één keer per week bekeken",
         "value_off": "Uit: niemands herinnering wordt bekeken"
       },
@@ -17394,7 +17394,7 @@
     },
     "pageTile": {
       "title": "“{name}” van deze pagina verwijderen?",
-      "what": "Een notitie of een vastgezet antwoord wordt voorgoed verwijderd. Wat ergens anders in Bragnan vandaan komt, blijft daar.",
+      "what": "Een notitie of een vastgezet antwoord blijft {$pageVersionDays} dagen in de Geschiedenis van de pagina staan, waar je het kunt terugzetten. Wat van elders in Bragnan komt, blijft daar.",
       "do": "Verwijderen"
     },
     "pageValue": {
@@ -17894,7 +17894,9 @@
       "stepNew": "Voegt een regel toe om te schrijven wat er gebeurt, met de dag, het tijdstip en een notitie.",
       "siteShow": "De site wordt gelezen telkens als iemand deze pagina opent, en ontvangt hun adres. Je kunt de widget op elk moment verwijderen.",
       "htmlAlone": "De code blijft zoals hij nu is: hij laadt niets van elders. De instellingen ervan kunnen dit later veranderen.",
-      "htmlOutside": "De code kan afbeeldingen, scripts en figuren van andere sites laden, via een beveiligde verbinding. Hij kan je account nog steeds niet lezen."
+      "htmlOutside": "De code kan afbeeldingen, scripts en figuren van andere sites laden, via een beveiligde verbinding. Hij kan je account nog steeds niet lezen.",
+      "keepChange": "Laat de pagina zoals Bragnan die heeft gemaakt en verbergt dit bericht. De geschiedenis kan het nog steeds terugdraaien.",
+      "goBack": "De naam, het uiterlijk en de widgets van de pagina worden weer zoals ze waren vóór deze wijziging. Wat aangevinkt is blijft aangevinkt, en je kunt dit terugdraaien."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -18612,6 +18614,7 @@
       "tabs": {
         "looks": "Naam en uiterlijk",
         "data": "Gegevens",
+        "history": "Geschiedenis",
         "sharing": "Delen"
       }
     },
@@ -18928,6 +18931,33 @@
       "none": "Nog geen afbeelding in deze map.",
       "more": "{shown} van {total} afbeeldingen. De andere staan in de map.",
       "open": "“{name}” openen in je bestanden"
+    },
+    "history": {
+      "intro": "Elke wijziging van deze pagina, door jou of door Bragnan. De afbeelding toont de pagina net vóór de wijziging.",
+      "kept": "De laatste {$pageVersions} wijzigingen worden bewaard, gedurende {$pageVersionDays} dagen.",
+      "introShared": "Wat jij op deze pagina hebt gewijzigd. De afbeelding toont de pagina net vóór de wijziging.",
+      "none": "Er is de laatste tijd niets op deze pagina gewijzigd.",
+      "who": {
+        "you": "Jij",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, voor {name}",
+        "gone": "Iemand die vertrokken is"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget toegevoegd} other {# widgets toegevoegd}}",
+        "removed": "{count, plural, one {# widget verwijderd} other {# widgets verwijderd}}",
+        "changed": "{count, plural, one {# widget gewijzigd} other {# widgets gewijzigd}}",
+        "moved": "{count, plural, one {# widget verplaatst} other {# widgets verplaatst}}",
+        "looks": "Naam of uiterlijk gewijzigd",
+        "back": "Teruggegaan naar een eerdere versie"
+      },
+      "back": "Teruggaan naar de vorige toestand",
+      "backTo": "Teruggaan naar de toestand van vóór deze wijziging: {what}",
+      "isBack": "De pagina is zoals hij ervoor was. Je kunt dit terugdraaien in Geschiedenis.",
+      "agentDid": "Bragnan heeft deze pagina {ago} gewijzigd.",
+      "undo": "Terugzetten zoals het was",
+      "keep": "Behouden",
+      "all": "De geschiedenis bekijken"
     }
   },
   "signInProtection": {

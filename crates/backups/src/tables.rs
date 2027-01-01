@@ -213,6 +213,8 @@ const LIVE: &str =
     "a connection to another service: its keys change with use, so an older copy no longer works";
 const MONEY: &str = "what was spent, which happened";
 const PASSING: &str = "of the moment only";
+const EARLIER: &str =
+    "what something was before: going back to a backup does the same, for everything at once";
 const READ_AGAIN: &str =
     "what an API answered last, which is read again, and a yes that must not come back by itself";
 const INSTANCE: &str = "of the instance, which its own backup holds";
@@ -264,6 +266,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("answer_links", RIGHT),
     ("public_apps", RIGHT),
     ("page_shares", RIGHT),
+    ("page_versions", EARLIER),
     ("public_pages", RIGHT),
     ("space_threads", RIGHT),
     ("space_thread_marks", RIGHT),

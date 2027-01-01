@@ -3512,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Städa ditt minne",
-      "about": "En gång i veckan ser Bragnan över vad den minns om dig: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Du hittar det högst upp i ditt minne. Ingenting glöms någonsin utan dig.",
+      "about": "På natten går Bragnan igenom vad den minns av dig: vad som sägs likadant två gånger, vad som motsäger sig självt, vad som är över. Du hittar det högst upp i ditt minne. Den ger också en bättre titel åt ett ämne vars titel vilseleder, aldrig åt ett som du har namngett. Inget glöms någonsin bort utan dig.",
       "label": "När minnen säger samma sak",
       "value_propose": "Fråga mig",
       "value_apply": "Sätt ihop dem",
@@ -14213,7 +14213,7 @@
       "copy_data": "Kopierar en hel lista från en tjänst du anslutit i API:er, till exempel en Notion-databas eller en Airtable-tabell, till en av dina tabeller. Den läser den första sidan innan den börjar, sedan fortsätter servern i bakgrunden, tillräckligt långsamt för tjänsten. Efter ett fel fortsätter den från den sista raden, och ingen rad läggs till två gånger. Det är en kopia: senare ändringar i tjänsten kommer inte med. Inget skrivs eller raderas i tjänsten, och din nyckel går ingen annanstans. I ett delat utrymme ser de andra raderna.",
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
-      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan frågas du först. En anteckning eller ett fäst svar som den tar bort är borta för alltid. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du inte själv skulle kunna öppna.",
+      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan tillfrågas du först. Det sidan var tidigare finns kvar i dess historik i {$pageVersionDays} dagar, och du eller Bragnan kan återställa den. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du själv inte kunde öppna.",
       "change_page_data": "Skapar, ändrar eller raderar den data som widgetarna på dina sidor delar, till exempel ett antal gäster, ett datum, en stad eller en summa beräknad från en tabell, när du ber om det. Varje widget som använder den följer med, på alla dina sidor. När andra ser en av dessa sidor tillfrågas du först. Data som raderas är borta för alltid. På en sida som någon delar med dig ändrar det bara vad datan är värd, när du får ändra den sidan.",
       "list_spaces": "Läser namnen på dina delade utrymmen, vilka som är i dem med deras e-postadress och roll, och inbjudningarna som väntar på svar. Det ändrar ingenting.",
       "change_space": "Skapar ett delat utrymme med bara dig i det, eller ger ett nytt namn till ett som du styr över. Alla i ett utrymme ser dess namn, så ett nytt namn frågar dig först, precis som Bragnan frågar innan det agerar. Det raderar aldrig ett utrymme: det gör du på dess skärm.",
@@ -15288,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Städa minnet",
-        "about": "En gång i veckan ser Bragnan över varje persons minne: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sätta ihop det som säger samma sak. En kort förfrågan till personens modell, som räknas i deras utgiftsgränser.",
+        "about": "På natten går Bragnan igenom minnet av varje person: vad som sägs likadant två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sammanställa det som sägs likadant. Den rättar också titeln på ett ämne som vilseleder, aldrig ett som personen har valt. En kort förfrågan till personens modell, som räknas i personens utgiftsgränser.",
         "value_on": "På: varje persons minne ses över en gång i veckan",
         "value_off": "Av: ingens minne ses över"
       },
@@ -17394,7 +17394,7 @@
     },
     "pageTile": {
       "title": "Ta bort ”{name}” från denna sida?",
-      "what": "En anteckning eller ett fäst svar raderas för alltid. Det som kommer från annat håll i Bragnan finns kvar där.",
+      "what": "En anteckning eller ett fäst svar finns kvar i sidans historik i {$pageVersionDays} dagar, där du kan hämta tillbaka det. Det som kommer från annat håll i Bragnan finns kvar där.",
       "do": "Ta bort"
     },
     "pageValue": {
@@ -17894,7 +17894,9 @@
       "stepNew": "Lägger till en rad för att skriva vad som händer, med dess dag, tid och en anteckning.",
       "siteShow": "Webbplatsen läses varje gång någon öppnar denna sida, och får personens adress. Du kan ta bort widgeten när som helst.",
       "htmlAlone": "Koden förblir som den är nu: den laddar inget från annat håll. Dess inställningar kan ändra detta senare.",
-      "htmlOutside": "Koden kan ladda bilder, skript och siffror från andra webbplatser, över en säker anslutning. Den kan fortfarande inte läsa ditt konto."
+      "htmlOutside": "Koden kan ladda bilder, skript och siffror från andra webbplatser, över en säker anslutning. Den kan fortfarande inte läsa ditt konto.",
+      "keepChange": "Lämnar sidan som Bragnan gjorde den och döljer det här meddelandet. Historiken kan fortfarande ångra ändringen.",
+      "goBack": "Namnet, utseendet och widgetarna på sidan blir som de var innan den här ändringen. Det som är ikryssat förblir ikryssat, och du kan ångra detta."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -18612,6 +18614,7 @@
       "tabs": {
         "looks": "Namn och utseende",
         "data": "Data",
+        "history": "Historik",
         "sharing": "Delning"
       }
     },
@@ -18928,6 +18931,33 @@
       "none": "Ingen bild i den här mappen än.",
       "more": "{shown} av {total} bilder. De andra finns i mappen.",
       "open": "Öppna ”{name}” i dina filer"
+    },
+    "history": {
+      "intro": "Varje ändring av den här sidan, av dig eller av Bragnan. Bilden visar sidan precis innan ändringen.",
+      "kept": "De senaste {$pageVersions} ändringarna sparas i {$pageVersionDays} dagar.",
+      "introShared": "Det du ändrade på den här sidan. Bilden visar sidan precis innan ändringen.",
+      "none": "Inget har ändrats på den här sidan nyligen.",
+      "who": {
+        "you": "Du",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, för {name}",
+        "gone": "Någon som har lämnat"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget tillagd} other {# widgetar tillagda}}",
+        "removed": "{count, plural, one {# widget borttagen} other {# widgetar borttagna}}",
+        "changed": "{count, plural, one {# widget ändrad} other {# widgetar ändrade}}",
+        "moved": "{count, plural, one {# widget flyttad} other {# widgetar flyttade}}",
+        "looks": "Namn eller utseende ändrat",
+        "back": "Gick tillbaka till en tidigare version"
+      },
+      "back": "Gå tillbaka till innan",
+      "backTo": "Gå tillbaka till innan den här ändringen: {what}",
+      "isBack": "Sidan är som den var innan. Du kan ångra detta i Historik.",
+      "agentDid": "Bragnan ändrade den här sidan {ago}.",
+      "undo": "Sätt tillbaka den som den var",
+      "keep": "Behåll den",
+      "all": "Se historiken"
     }
   },
   "signInProtection": {

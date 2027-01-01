@@ -8876,6 +8876,40 @@ export interface paths {
         patch: operations["changePageItem"];
         trace?: never;
     };
+    "/api/v1/pages/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a page was before each change, the last one first (ADR-0291). Somebody a page is shared with only has what they changed. */
+        get: operations["listPageVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/versions/{version_id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Puts a page back as it was then. What it was until now becomes a version too. */
+        post: operations["restorePageVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/people": {
         parameters: {
             query?: never;
@@ -21686,6 +21720,17 @@ export interface components {
             /** @description Those that come with Bragnan, then those that came in a file. */
             packs: components["schemas"]["PackView"][];
         };
+        /** @description What the change after a version did. */
+        PageChange: {
+            added: number;
+            /** @description Widgets that show something else than before, or are called otherwise. */
+            changed: number;
+            /** @description Its name, its symbol, its colour or its picture. */
+            looks: boolean;
+            /** @description Widgets that only have another place or size. */
+            moved: number;
+            removed: number;
+        };
         /** @description A domain of the instance kept for pages. */
         PageDomain: {
             domain: string;
@@ -21917,6 +21962,31 @@ export interface components {
              */
             view_id?: string | null;
         };
+        /** @description A page as it was before a change, and what that change did. */
+        PageVersion: {
+            /** @description Who made that change, when it is not the caller; empty when they are gone. */
+            by?: string | null;
+            /** @description The assistant made it for them, in this request, unless it was deleted since. */
+            by_agent: boolean;
+            change: components["schemas"]["PageChange"];
+            /**
+             * Format: date-time
+             * @description When the change that followed ended.
+             */
+            changed_at: string;
+            colour?: string | null;
+            /** @description That change was going back to an earlier version. */
+            going_back: boolean;
+            icon?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            picture?: components["schemas"]["PagePicture"] | null;
+            /** Format: uuid */
+            run_id?: string | null;
+            /** @description Of an answer or a note, only the first words. */
+            tiles: components["schemas"]["PageTile"][];
+        };
         PairedDevice: {
             /** Format: date-time */
             expires_at: string;
@@ -22002,6 +22072,11 @@ export interface components {
             /** @description The shared spaces it is shown to, of those the caller is in. */
             spaces: string[];
             tiles: components["schemas"]["PageTile"][];
+            /**
+             * Format: uuid
+             * @description The version before what the assistant changed last, for a day: gone once somebody changed the page since, or went back.
+             */
+            undo?: string | null;
             /** Format: date-time */
             updated_at: string;
         };
@@ -50263,6 +50338,81 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPageVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageVersion"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restorePageVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Jaettu tila ”{was}” nimetty uudelleen muotoon ”{name}”.",
   "made_the_shared_space": "Jaettu tila ”{name}” luotu.",
   "invited_to_the_space": "Tilaan ”{space}” kutsuttu: {n}.",
-  "changed_who_is_in_the_space": "Muutettu, ketkä ovat tilassa ”{space}”."
+  "changed_who_is_in_the_space": "Muutettu, ketkä ovat tilassa ”{space}”.",
+  "put_the_page_back": "Sivu ”{page}” palautettu ennalleen."
 }

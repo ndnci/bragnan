@@ -8,7 +8,7 @@ use serde_json::{Map, Value, json};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::{Page, Tile, get, hold, tiles};
+use crate::{Page, Tile, get, history, hold, tiles};
 
 /// Lines of a checklist, choices of a poll, and the words of one (`packages/client/src/pages.ts`).
 pub const MAX_ITEMS: usize = 100;
@@ -16,7 +16,7 @@ pub const MAX_CHOICES: usize = 20;
 const MAX_WORDS: usize = 200;
 
 /// One person's tick or vote.
-#[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow, ToSchema)]
 #[schema(as = PageMark)]
 pub struct Mark {
     #[serde(skip)]
@@ -137,7 +137,10 @@ pub async fn act(tx: &mut Tx, page: Uuid, id: Uuid, req: &ItemRequest) -> Result
                 .map_err(db_err)?;
         kind.as_deref() == Some("poll")
     };
-    if !voting {
+    if req.on.is_none() {
+        history::begin(tx, page).await?;
+    } else if !voting {
+        // A tick is not a change of the page: going back to an earlier version leaves it.
         hold(tx, page).await?;
     }
     let mut tile = tiles(tx, page)

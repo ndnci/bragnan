@@ -1,4 +1,4 @@
-/** Everything a page can be told (ADR-0285): how it looks, the data its widgets share, and who sees it, as on the web. */
+/** Everything a page can be told (ADR-0285): how it looks, the data its widgets share, what it was before, and who sees it, as on the web. */
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { Stack } from "expo-router";
@@ -12,11 +12,12 @@ import { Segments } from "../Segments";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { Refused, usePageData, useWriteValue } from "./data";
+import { History } from "./History";
 import { PageForm } from "./PageForm";
 import { SharePage } from "./SharePage";
 import { kindIcon, ValueForm } from "./ValueForm";
 
-const TABS = ["looks", "data", "sharing"] as const;
+const TABS = ["looks", "data", "history", "sharing"] as const;
 export type PageTab = (typeof TABS)[number];
 
 export function PageSettings({
@@ -59,6 +60,7 @@ export function PageSettings({
       </View>
       {tab === "looks" && <PageForm page={page} onClose={onClose} onSaved={onClose} />}
       {tab === "data" && <DataOfPage page={page} onOpen={setOpen} />}
+      {tab === "history" && <History page={page} />}
       {tab === "sharing" && <SharePage page={page} />}
     </View>
   );

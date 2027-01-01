@@ -9,6 +9,7 @@ use axum::{
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_identity::avatar::StoredPicture;
+use bragnan_pages::history::{self, Version};
 use bragnan_pages::items::ItemRequest;
 use bragnan_pages::picture::{self, PictureRequest, Stored};
 use bragnan_pages::{self as pages, FEATURE, Page, PageRequest, Place, TileRequest};
@@ -187,6 +188,36 @@ pub async fn arrange(
 ) -> ApiResult<Json<Page>> {
     let mut tx = open(&state, &ctx).await?;
     let page = pages::arrange(&mut tx, id, &req.places).await?;
+    commit(tx).await?;
+    Ok(Json(page))
+}
+
+/// What a page was before each change, the last one first (ADR-0291). Somebody a page is shared with only has what they changed.
+#[utoipa::path(get, operation_id = "listPageVersions", path = "/api/v1/pages/{id}/versions", tag = "pages",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = Vec<Version>), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn versions(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<Vec<Version>>> {
+    let mut tx = open(&state, &ctx).await?;
+    let all = history::list(&mut tx, id).await?;
+    commit(tx).await?;
+    Ok(Json(all))
+}
+
+/// Puts a page back as it was then. What it was until now becomes a version too.
+#[utoipa::path(post, operation_id = "restorePageVersion", path = "/api/v1/pages/{id}/versions/{version_id}/restore",
+    tag = "pages", params(("id" = Uuid, Path), ("version_id" = Uuid, Path)),
+    responses((status = 200, body = Page), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn restore(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, version)): Path<(Uuid, Uuid)>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = history::go_back(&mut tx, id, Some(version)).await?;
     commit(tx).await?;
     Ok(Json(page))
 }

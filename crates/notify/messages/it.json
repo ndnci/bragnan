@@ -128,6 +128,8 @@
   "memory_tidy_title": "La tua memoria è stata esaminata",
   "memory_tidy_asked": "In attesa della tua risposta: {count}",
   "memory_tidy_done": "Raggruppati, perché dicevano la stessa cosa: {count}",
+  "topic_titles_title": "Alcuni argomenti hanno un titolo migliore",
+  "topic_titles_line": "«{from}» ora si chiama «{to}».",
   "training_ready_title": "Addestramento completato: {name}",
   "training_better": "Il modello funziona meglio di un'ipotesi su righe mai viste. Aprilo per leggere il suo rapporto e utilizzarlo.",
   "training_unsure": "Con questa tabella, non si può affermare che il modello funzioni meglio di un'ipotesi. Il suo rapporto spiega perché.",

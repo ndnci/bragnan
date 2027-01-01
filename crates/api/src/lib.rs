@@ -934,6 +934,11 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::pages::change_item),
         )
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
+        .route("/pages/{id}/versions", get(routes::pages::versions))
+        .route(
+            "/pages/{id}/versions/{version_id}/restore",
+            post(routes::pages::restore),
+        )
         .route(
             "/pages/{id}/picture",
             axum::routing::put(routes::pages::set_picture).delete(routes::pages::delete_picture),

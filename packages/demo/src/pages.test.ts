@@ -280,6 +280,36 @@ describe("the days of the account that has a past", () => {
     expect(voted.marks).toContainEqual({ item: poll.config.items[2]!.id, by: null });
   });
 
+  it("puts a page back as it was, and forth again", async () => {
+    const api = make();
+    type Version = { id: string; by_agent: boolean; going_back: boolean; change: Record<string, unknown> };
+    const pages = await said<Page[]>(api, "GET", "");
+    const house = pages.find((p) => p.name === "House repairs")!;
+    const versions = () => said<Version[]>(api, "GET", `/${house.id}/versions`);
+    // The assistant changed it last: the page says so.
+    const [agent] = await versions();
+    expect(agent).toMatchObject({ by_agent: true, change: { added: 3, removed: 0 } });
+    expect((await said<Page & { undo: string }>(api, "GET", `/${house.id}`)).undo).toBe(agent!.id);
+
+    // Two changes in one go are one.
+    const clock = house.tiles.find((t) => t.kind === "clock")!;
+    await said<Page>(api, "DELETE", `/${house.id}/tiles/${clock.id}`);
+    const renamed = await said<Page & { undo: string | null }>(api, "PATCH", `/${house.id}`, {
+      name: "Repairs",
+    });
+    expect(renamed.undo).toBeNull();
+    const [mine, ...others] = await versions();
+    expect(others).toHaveLength(1);
+    expect(mine).toMatchObject({ by_agent: false, change: { removed: 1, looks: true } });
+
+    const back = await said<Page>(api, "POST", `/${house.id}/versions/${mine!.id}/restore`);
+    expect([back.name, back.tiles.length]).toEqual(["House repairs", house.tiles.length]);
+    const [last] = await versions();
+    expect(last!.going_back).toBe(true);
+    const forth = await said<Page>(api, "POST", `/${house.id}/versions/${last!.id}/restore`);
+    expect([forth.name, forth.tiles.length]).toEqual(["Repairs", house.tiles.length - 1]);
+  });
+
   it("has a timeline with steps, some of them behind, and the days of the stops", async () => {
     type Listing = {
       name: string;

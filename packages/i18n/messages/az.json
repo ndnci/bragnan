@@ -3512,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Yaddaşınızı səliqəyə salmaq",
-      "about": "Həftədə bir dəfə Bragnan sizin haqqınızda xatırladıqlarına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. Bunu yaddaşınızın yuxarısında tapa bilərsiniz. Siz olmadan heç nə unudulmur.",
+      "about": "Gecələr Bragnan sizin haqqınızda xatırladıqlarına nəzər salır: iki dəfə eyni şeyi deyənlərə, özü ilə ziddiyyət təşkil edənlərə və bitmiş olanlara. Bunu yaddaşınızın yuxarısında tapırsınız. O, həmçinin başlığı yanıltıcı olan mövzuya daha yaxşı başlıq verir, amma sizin adlandırdığınız mövzuya heç vaxt. Heç nə sizdən xəbərsiz unudulmur.",
       "label": "Xatirələr eyni şeyi deyəndə",
       "value_propose": "Məndən soruş",
       "value_apply": "Onları birləşdir",
@@ -14213,7 +14213,7 @@
       "copy_data": "APIs-də qoşduğunuz xidmətin bütün siyahısını, məsələn Notion verilənlər bazası və ya Airtable cədvəlini, cədvəllərinizdən birinə köçürür. Başlamazdan əvvəl ilk səhifəni oxuyur, sonra bu server xidmət üçün kifayət qədər yavaş, arxa planda davam edir. Xətadan sonra son sətirdən davam edir və heç bir sətir iki dəfə əlavə edilmir. Bu bir köçürmədir: xidmətdə sonrakı dəyişikliklər gəlmir. Xidmətdə heç nə yazılmır və silinmir, açarınız başqa yerə getmir. Paylaşılan məkanda digərləri sətirləri görür.",
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
-      "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Sildiyi qeyd və ya bərkidilmiş cavab birdəfəlik itir. Səhifənin silinməsi hər dəfə sizdən soruşan başqa bir əməliyyatdır. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
+      "change_page": "Siz sorğu verdikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin onun vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Səhifənin əvvəlki vəziyyəti {$pageVersionDays} gün ərzində onun Tarixçəsində qalır və siz və ya Bragnan onu geri qaytara bilərsiniz. Səhifəni silmək başqa bir hərəkətdir və hər dəfə sizdən soruşulur. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
       "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayını, tarixi, şəhəri və ya cədvəldən hesablanan cəmi, siz sorğu verdikdə yaradır, dəyişir və ya silir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə buna uyğun dəyişir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Sildiyi məlumat birdəfəlik itir. Kiminsə sizinlə paylaşdığı səhifədə, yalnız həmin səhifəni dəyişməyə icazəniz olduqda, məlumatın dəyərini dəyişir.",
       "list_spaces": "Ortaq məkanlarınızın adlarını, orada kimin e-poçt ünvanı və rolu ilə birlikdə olduğunu və cavab gözləyən dəvətləri oxuyur. Heç nəyi dəyişmir.",
       "change_space": "Yalnız sizin olduğunuz ortaq məkan yaradır və ya idarə etdiyiniz məkana yeni ad verir. Məkandakı hər kəs onun adını görür, buna görə yeni ad üçün Bragnan hərəkət etməzdən əvvəl sizdən soruşur. O, heç vaxt məkanı silmir: bunu siz onun ekranında edirsiniz.",
@@ -15288,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Yaddaşın səliqəyə salınması",
-        "about": "Həftədə bir dəfə Bragnan hər kəsin yaddaşına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. O təklif edir və hər kəs cavab verir və ya eyni şeyi deyənləri öz-özünə birləşdirməyə icazə verir. Şəxsin modelinə qısa sorğu, onların xərcləmə limitlərinə daxil edilir.",
+        "about": "Gecələr Bragnan hər bir şəxsin yaddaşına nəzər salır: iki dəfə eyni şeyi deyənlərə, özü ilə ziddiyyət təşkil edənlərə və bitmiş olanlara. O, təklif edir, hər bir şəxs cavab verir və ya eyni şeyi deyənləri onun özünün birləşdirməsinə icazə verir. O, həmçinin yanıltıcı olan mövzunun başlığını düzəldir, amma şəxsin seçdiyi başlığı heç vaxt. Şəxsin modelinə qısa bir sorğu göndərilir və bu, şəxsin xərcləmə limitlərində hesablanır.",
         "value_on": "Aktiv: hər kəsin yaddaşı həftədə bir dəfə yoxlanılır",
         "value_off": "Deaktiv: heç kimin yaddaşı yoxlanılmır"
       },
@@ -17394,7 +17394,7 @@
     },
     "pageTile": {
       "title": "“{name}” bu səhifədən çıxarılsın?",
-      "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
+      "what": "Qeyd və ya bərkidilmiş cavab {$pageVersionDays} gün ərzində səhifənin Tarixçəsində qalır və oradan onu geri qaytara bilərsiniz. Bragnanın başqa yerlərindən gələnlər orada qalır.",
       "do": "Çıxar"
     },
     "pageValue": {
@@ -17894,7 +17894,9 @@
       "stepNew": "Nə baş verdiyini yazmaq üçün günü, vaxtı və qeydi ilə bir sətir əlavə edir.",
       "siteShow": "Sayt bu səhifəni hər dəfə kimsə açanda oxunur və onun ünvanını alır. Vidjeti istənilən vaxt çıxara bilərsiniz.",
       "htmlAlone": "Kod indiki kimi qalır: başqa yerdən heç nə yükləmir. Onun parametrləri bunu sonradan dəyişə bilər.",
-      "htmlOutside": "Kod başqa saytlardan şəkillər, skriptlər və rəqəmlər yükləyə bilər, təhlükəsiz bağlantı üzərindən. Yenə də hesabınızı oxuya bilmir."
+      "htmlOutside": "Kod başqa saytlardan şəkillər, skriptlər və rəqəmlər yükləyə bilər, təhlükəsiz bağlantı üzərindən. Yenə də hesabınızı oxuya bilmir.",
+      "keepChange": "Səhifəni Bragnanın yaratdığı kimi saxlayır və bu mesajı gizlədir. Tarixçə hələ də onu geri qaytara bilər.",
+      "goBack": "Səhifənin adı, görünüşü və vidcetləri bu dəyişiklikdən əvvəlki vəziyyətinə qayıdır. İşarələnmiş olanlar işarəli qalır və bunu geri qaytara bilərsiniz."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18612,6 +18614,7 @@
       "tabs": {
         "looks": "Ad və görünüş",
         "data": "Məlumat",
+        "history": "Tarixçə",
         "sharing": "Paylaşma"
       }
     },
@@ -18928,6 +18931,33 @@
       "none": "Bu qovluqda hələ şəkil yoxdur.",
       "more": "{total} şəkildən {shown}. Digərləri qovluqdadır.",
       "open": "“{name}” qovluğunu fayllarınızda açın"
+    },
+    "history": {
+      "intro": "Bu səhifədə sizin və ya Bragnan tərəfindən edilən hər dəyişiklik. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",
+      "kept": "Son {$pageVersions} dəyişiklik {$pageVersionDays} gün saxlanılır.",
+      "introShared": "Bu səhifədə etdiyiniz dəyişikliklər. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",
+      "none": "Bu səhifədə son vaxtlar heç nə dəyişməyib.",
+      "who": {
+        "you": "Siz",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, {name} üçün",
+        "gone": "Ayrılmış bir şəxs"
+      },
+      "did": {
+        "added": "{count, plural, one {# vidcet əlavə edildi} other {# vidcet əlavə edildi}}",
+        "removed": "{count, plural, one {# vidcet silindi} other {# vidcet silindi}}",
+        "changed": "{count, plural, one {# vidcet dəyişdirildi} other {# vidcet dəyişdirildi}}",
+        "moved": "{count, plural, one {# vidcet köçürüldü} other {# vidcet köçürüldü}}",
+        "looks": "Ad və ya görünüş dəyişdirildi",
+        "back": "Əvvəlki versiyaya qayıdıldı"
+      },
+      "back": "Əvvəlki vəziyyətə qayıt",
+      "backTo": "Bu dəyişiklikdən əvvəlki vəziyyətə qayıt: {what}",
+      "isBack": "Səhifə əvvəlki vəziyyətindədir. Bunu Tarixçədə geri qaytara bilərsiniz.",
+      "agentDid": "Bragnan bu səhifəni {ago} dəyişdirib.",
+      "undo": "Əvvəlki vəziyyətinə qaytar",
+      "keep": "Saxla",
+      "all": "Tarixçəyə bax"
     }
   },
   "signInProtection": {
