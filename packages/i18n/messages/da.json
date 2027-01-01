@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Rydder op i din hukommelse",
-      "about": "En gang om ugen ser Bragnan over, hvad den husker om dig: hvad der siger det samme to gange, hvad der modsiger sig selv, hvad der er forbi. Du finder det øverst i din hukommelse. Intet bliver nogensinde glemt uden dig.",
+      "about": "Om natten gennemgår Bragnan, hvad den husker om dig: hvad der står to gange, hvad der modsiger sig selv, hvad der er forbi. Du finder det øverst i din hukommelse. Den giver også en bedre titel til et emne, hvis titel vildleder, aldrig til et, du selv har navngivet. Intet glemmes nogensinde uden dig.",
       "label": "Når minder siger det samme",
       "value_propose": "Spørg mig",
       "value_apply": "Sæt dem sammen",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Rydder op i hukommelsen",
-        "about": "En gang om ugen ser Bragnan over hver persons hukommelse: hvad der siger det samme to gange, hvad der modsiger sig selv, hvad der er forbi. Den foreslår, og hver person svarer eller lader den selv sætte sammen, hvad der siger det samme. En kort anmodning til personens model, der tæller med i deres forbrugsgrænser.",
+        "about": "Om natten gennemgår Bragnan hukommelsen for hver person: hvad der står to gange, hvad der modsiger sig selv, hvad der er forbi. Den foreslår, og hver person svarer, eller lader den selv samle det, der står to gange. Den retter også titlen på et emne, der vildleder, aldrig et, som personen selv har valgt. En kort anmodning til personens model, som tæller med i deres forbrugsgrænser.",
         "value_on": "Til: hver persons hukommelse bliver set over en gang om ugen",
         "value_off": "Fra: ingens hukommelse bliver set over"
       },

@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Belleğinizi düzenleme",
-      "about": "Haftada bir, Bragnan sizinle ilgili hatırladıklarına bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Bunu belleğinizin en üstünde bulursunuz. Siz olmadan hiçbir şey asla unutulmaz.",
+      "about": "Geceleyin Bragnan, sizinle ilgili hatırladıklarını gözden geçirir: iki kez aynı şeyi söyleyenleri, kendisiyle çelişenleri, artık sona ermiş olanları. Bunu belleğinizin en üstünde bulursunuz. Ayrıca yanıltıcı bir başlığa sahip bir konuya daha iyi bir başlık verir, ancak asla sizin adlandırdığınız bir konuya değil. Hiçbir şey siz olmadan asla unutulmaz.",
       "label": "Anılar aynı şeyi söylediğinde",
       "value_propose": "Bana sorun",
       "value_apply": "Onları birleştirin",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Belleği düzenleme",
-        "about": "Haftada bir, Bragnan her kişinin belleğine bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Önerir ve her kişi yanıtlar veya aynı şeyi söyleyenleri kendi kendine birleştirmesine izin verir. Kişinin modeline kısa bir istek, harcama limitlerine dahil edilir.",
+        "about": "Geceleyin Bragnan, her kişinin belleğini gözden geçirir: iki kez aynı şeyi söyleyenleri, kendisiyle çelişenleri, artık sona ermiş olanları. Öneride bulunur ve her kişi yanıtlar ya da aynı şeyi söyleyenleri kendi başına bir araya getirmesine izin verir. Ayrıca yanıltıcı bir konunun başlığını düzeltir, ancak asla kişinin kendi seçtiği bir başlığı değil. Kişinin modeline kısa bir istek; bu, harcama limitlerine dahil edilir.",
         "value_on": "Açık: her kişinin belleği haftada bir kontrol edilir",
         "value_off": "Kapalı: kimsenin belleği kontrol edilmez"
       },

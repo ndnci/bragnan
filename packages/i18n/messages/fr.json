@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Ranger votre mémoire",
-      "about": "Une fois par semaine, Bragnan examine ce dont il se souvient de vous : ce qui dit la même chose deux fois, ce qui se contredit, ce qui est fini. Vous le trouvez en haut de votre mémoire. Rien n’est jamais oublié sans vous.",
+      "about": "La nuit, Bragnan passe en revue ce qu’il se rappelle de vous : ce qui se répète deux fois, ce qui se contredit, ce qui est terminé. Vous le trouvez en haut de vos souvenirs. Il donne aussi un meilleur titre à un sujet dont le titre induit en erreur, jamais à un sujet que vous avez nommé. Rien n’est jamais oublié sans vous.",
       "label": "Quand les souvenirs disent la même chose",
       "value_propose": "Me demander",
       "value_apply": "Les assembler",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Ranger la mémoire",
-        "about": "Une fois par semaine, Bragnan examine la mémoire de chaque personne : ce qui dit la même chose deux fois, ce qui se contredit, ce qui est fini. Il propose, et chaque personne répond, ou le laisse assembler tout seul ce qui dit la même chose. Une courte demande au modèle de la personne, qui compte dans ses limites de dépenses.",
+        "about": "La nuit, Bragnan passe en revue les souvenirs de chaque personne : ce qui se répète deux fois, ce qui se contredit, ce qui est terminé. Il propose, et chaque personne répond, ou le laisse regrouper tout seul ce qui se répète. Il corrige aussi le titre d’un sujet qui induit en erreur, jamais celui que la personne a choisi. Une courte demande au modèle de la personne, qui compte dans ses limites de dépenses.",
         "value_on": "Activé : la mémoire de chaque personne est examinée une fois par semaine",
         "value_off": "Désactivé : la mémoire de personne n’est examinée"
       },

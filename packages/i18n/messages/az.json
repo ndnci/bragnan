@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Yaddaşınızı səliqəyə salmaq",
-      "about": "Həftədə bir dəfə Bragnan sizin haqqınızda xatırladıqlarına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. Bunu yaddaşınızın yuxarısında tapa bilərsiniz. Siz olmadan heç nə unudulmur.",
+      "about": "Gecələr Bragnan sizin haqqınızda xatırladıqlarına nəzər salır: iki dəfə eyni şeyi deyənlərə, özü ilə ziddiyyət təşkil edənlərə və bitmiş olanlara. Bunu yaddaşınızın yuxarısında tapırsınız. O, həmçinin başlığı yanıltıcı olan mövzuya daha yaxşı başlıq verir, amma sizin adlandırdığınız mövzuya heç vaxt. Heç nə sizdən xəbərsiz unudulmur.",
       "label": "Xatirələr eyni şeyi deyəndə",
       "value_propose": "Məndən soruş",
       "value_apply": "Onları birləşdir",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Yaddaşın səliqəyə salınması",
-        "about": "Həftədə bir dəfə Bragnan hər kəsin yaddaşına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. O təklif edir və hər kəs cavab verir və ya eyni şeyi deyənləri öz-özünə birləşdirməyə icazə verir. Şəxsin modelinə qısa sorğu, onların xərcləmə limitlərinə daxil edilir.",
+        "about": "Gecələr Bragnan hər bir şəxsin yaddaşına nəzər salır: iki dəfə eyni şeyi deyənlərə, özü ilə ziddiyyət təşkil edənlərə və bitmiş olanlara. O, təklif edir, hər bir şəxs cavab verir və ya eyni şeyi deyənləri onun özünün birləşdirməsinə icazə verir. O, həmçinin yanıltıcı olan mövzunun başlığını düzəldir, amma şəxsin seçdiyi başlığı heç vaxt. Şəxsin modelinə qısa bir sorğu göndərilir və bu, şəxsin xərcləmə limitlərində hesablanır.",
         "value_on": "Aktiv: hər kəsin yaddaşı həftədə bir dəfə yoxlanılır",
         "value_off": "Deaktiv: heç kimin yaddaşı yoxlanılmır"
       },

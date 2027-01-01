@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Erinnerungen aufräumen",
-      "about": "Einmal pro Woche durchsucht Bragnan, was es von dir weiß: was zweimal dasselbe sagt, was sich widerspricht, was vorbei ist. Du findest es oben in deinen Erinnerungen. Nichts wird ohne dich vergessen.",
+      "about": "Nachts sieht Bragnan durch, was es sich von dir merkt: was zweimal dasselbe sagt, was sich selbst widerspricht, was vorbei ist. Du findest es oben in deinem Gedächtnis. Es gibt außerdem einem Thema einen besseren Titel, dessen Titel in die Irre führt, niemals einem, das du benannt hast. Nichts wird jemals ohne dich vergessen.",
       "label": "Wenn Erinnerungen dasselbe sagen",
       "value_propose": "Mich fragen",
       "value_apply": "Zusammenlegen",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Erinnerungen aufräumen",
-        "about": "Einmal pro Woche durchsucht Bragnan das Gedächtnis jeder Person: was zweimal dasselbe sagt, was sich widerspricht, was vorbei ist. Es macht Vorschläge, und jede Person antwortet oder lässt es von selbst zusammenlegen, was dasselbe sagt. Eine kurze Anfrage an das Modell der Person, die in deren Ausgabenlimits zählt.",
+        "about": "Nachts sieht Bragnan durch, was es sich von jeder Person merkt: was zweimal dasselbe sagt, was sich selbst widerspricht, was vorbei ist. Es schlägt vor, und jede Person antwortet oder lässt es selbst zusammenfügen, was dasselbe sagt. Es korrigiert außerdem den Titel eines Themas, der in die Irre führt, niemals einen, den die Person gewählt hat. Eine kurze Anfrage an das Modell der Person, die in ihren Ausgabenlimits zählt.",
         "value_on": "Ein: Das Gedächtnis jeder Person wird einmal pro Woche durchsucht",
         "value_off": "Aus: Niemandes Gedächtnis wird durchsucht"
       },

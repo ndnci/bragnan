@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Muistisi siivoaminen",
-      "about": "Kerran viikossa Bragnan tarkistaa, mitä se muistaa sinusta: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Löydät sen muistisi yläosasta. Mitään ei koskaan unohdeta ilman sinua.",
+      "about": "Öisin Bragnan käy läpi sitä, mitä se muistaa sinusta: mikä sanoo saman kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Löydät sen muistisi yläosasta. Se antaa myös paremman otsikon aiheelle, jonka otsikko johtaa harhaan, mutta ei koskaan aiheelle, jonka sinä nimesit. Mitään ei koskaan unohdeta ilman sinua.",
       "label": "Kun muistot sanovat samaa",
       "value_propose": "Kysy minulta",
       "value_apply": "Yhdistä ne",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Muistin siivoaminen",
-        "about": "Kerran viikossa Bragnan tarkistaa jokaisen henkilön muistin: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Se ehdottaa, ja jokainen henkilö vastaa tai antaa sen yhdistää itsekseen sen, mikä sanoo samaa. Lyhyt pyyntö henkilön mallille, joka lasketaan hänen käyttörajoihinsa.",
+        "about": "Öisin Bragnan käy läpi jokaisen henkilön muistin: mikä sanoo saman kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Se ehdottaa, ja jokainen henkilö vastaa tai antaa sen itse koota yhteen sen, mikä sanoo saman. Se korjaa myös harhaanjohtavan aiheen otsikon, mutta ei koskaan sellaista, jonka henkilö itse valitsi. Lyhyt pyyntö henkilön mallille, ja se lasketaan hänen kulutusrajoihinsa.",
         "value_on": "Päällä: jokaisen henkilön muisti tarkistetaan kerran viikossa",
         "value_off": "Pois: kenenkään muistia ei tarkisteta"
       },

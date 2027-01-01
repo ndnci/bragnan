@@ -128,6 +128,8 @@
   "memory_tidy_title": "Je geheugen is nagekeken",
   "memory_tidy_asked": "Wachten op jouw antwoord: {count}",
   "memory_tidy_done": "Samengevoegd, omdat ze hetzelfde zeiden: {count}",
+  "topic_titles_title": "Onderwerpen hebben een betere titel",
+  "topic_titles_line": "“{from}” heet nu “{to}”.",
   "training_ready_title": "Training voltooid: {name}",
   "training_better": "Het model presteert beter dan een gok op rijen die het nog nooit heeft gezien. Open het om het rapport te lezen en het te gebruiken.",
   "training_unsure": "Met deze tabel kan niet worden gezegd dat het model beter presteert dan een gok. Het rapport vertelt waarom.",

@@ -128,6 +128,8 @@
   "memory_tidy_title": "Yaddaşınız nəzərdən keçirildi",
   "memory_tidy_asked": "Cavabınız gözlənilir: {count}",
   "memory_tidy_done": "Eyni şeyi dedikləri üçün birləşdirildi: {count}",
+  "topic_titles_title": "Mövzuların başlığı dəqiqləşdi",
+  "topic_titles_line": "“{from}” indi “{to}” adlanır.",
   "training_ready_title": "Təlim tamamlandı: {name}",
   "training_better": "Model heç görmədiyi sətirlərdə təxmindən daha yaxşı nəticə göstərir. Onu açın, hesabatını oxuyun və istifadə edin.",
   "training_unsure": "Bu cədvəllə modelin təxmindən daha yaxşı olduğunu söyləmək olmaz. Onun hesabatı səbəbini izah edir.",

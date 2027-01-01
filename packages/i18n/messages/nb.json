@@ -3510,7 +3510,7 @@
     },
     "tidySetting": {
       "title": "Rydde i minnet ditt",
-      "about": "En gang i uken ser Bragnan over det den husker om deg: hva som sier det samme to ganger, hva som motsier seg selv, hva som er over. Du finner det øverst i minnet ditt. Ingenting blir noensinne glemt uten deg.",
+      "about": "Om natten går Bragnan gjennom det den husker om deg: det som sier det samme to ganger, det som motsier seg selv, det som er over. Du finner det øverst i minnet ditt. Den gir også en bedre tittel til et emne hvis tittel villeder, aldri til et du har navngitt. Ingenting blir noen gang glemt uten deg.",
       "label": "Når minner sier det samme",
       "value_propose": "Spør meg",
       "value_apply": "Sett dem sammen",
@@ -15237,7 +15237,7 @@
       },
       "feature_memory_tidy": {
         "name": "Rydde i minnet",
-        "about": "En gang i uken ser Bragnan over minnet til hver person: hva som sier det samme to ganger, hva som motsier seg selv, hva som er over. Den foreslår, og hver person svarer, eller lar den sette sammen av seg selv det som sier det samme. En kort forespørsel til personens modell, som teller i deres forbruksgrenser.",
+        "about": "Om natten går Bragnan gjennom minnet til hver person: det som sier det samme to ganger, det som motsier seg selv, det som er over. Den foreslår, og hver person svarer, eller lar den selv sette sammen det som sier det samme. Den retter også tittelen på et emne som villeder, aldri en som personen har valgt. En kort forespørsel til personens modell, som teller med i forbruksgrensene til personen.",
         "value_on": "På: hver persons minne blir sett over en gang i uken",
         "value_off": "Av: ingens minne blir sett over"
       },

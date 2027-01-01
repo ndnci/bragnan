@@ -128,6 +128,8 @@
   "memory_tidy_title": "Minne ditt ble gjennomgått",
   "memory_tidy_asked": "Venter på svaret ditt: {count}",
   "memory_tidy_done": "Satt sammen, fordi de sa det samme: {count}",
+  "topic_titles_title": "Emner har fått en bedre tittel",
+  "topic_titles_line": "«{from}» heter nå «{to}».",
   "training_ready_title": "Trening fullført: {name}",
   "training_better": "Modellen gjør det bedre enn en gjetning på rader den aldri har sett. Åpne den for å lese rapporten og bruke den.",
   "training_unsure": "Med denne tabellen kan det ikke sies at modellen gjør det bedre enn en gjetning. Rapporten sier hvorfor.",
