@@ -3689,8 +3689,6 @@
     "files": "Viitattavat tiedostot",
     "filesAbout": "Bragnan lukee ne, kun pyyntö koskee niitä. Enintään {$guidanceFiles}.",
     "filesAboutSpace": "Tämän tilan tiedostot, jotka kaikki sen jäsenet voivat avata. Enintään {$guidanceFiles}.",
-    "filesPick": "Hae tiedostoistasi",
-    "filesNone": "Tällä nimellä ei ole tiedostoa.",
     "tools": "Mitä se tekee ilman",
     "toolsAbout": "Työkalut, joita se ei käytä täällä, vaikka ne olisivat sallittuja muualla. Mikään tässä valittu ei anna sille enempää kuin sillä on.",
     "toolsPick": "Hae työkalua",
@@ -4335,7 +4333,6 @@
     "untitled": "Nimetön",
     "computed": "Laskettu muista sarakkeista",
     "nobody": "Ei ketään valittavana tässä tilassa",
-    "noFile": "Tiedostoa ei löytynyt",
     "noTask": "Tehtävää ei löytynyt",
     "noRow": "Yhtään riviä ei vastaa.",
     "open": "Avaa",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Valitse tiedosto napsauttamalla sitä tai valitse se heti kaksoisnapsauttamalla.",
+        "files": "Valitse haluamasi tiedostot rastittamalla ne.",
+        "folder": "Avaa haluamasi kansio tai napsauta sitä."
+      },
+      "unfit": "Tätä ei voi valita tässä."
+    },
+    "choose": {
+      "title": {
+        "file": "Valitse tiedosto",
+        "files": "Valitse tiedostot",
+        "folder": "Valitse kansio"
+      },
+      "do": "Valitse",
+      "first": {
+        "file": "Valitse ensin tiedosto.",
+        "files": "Valitse ensin vähintään yksi tiedosto.",
+        "folder": "Avaa ensin kansio."
+      },
+      "clear": "Tyhjennä valinta",
+      "remove": "Poista {name}",
+      "full": "{count, plural, one {Enintään # tiedosto.} other {Enintään # tiedostoa.}}",
+      "gone": "Ei enää Tiedostoissa",
+      "computer": "Tältä tietokoneelta",
+      "yours": "Omista tiedostoistasi"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Taulukko",
       "tableHelp": "Tiedostojen CSV-tiedosto, jonka ensimmäisellä rivillä on sarakkeiden nimet. Taulukkolaskenta voidaan tallentaa CSV-muodossa.",
       "tablePlaceholder": "Valitse tiedosto",
-      "looking": "Etsitään Tiedostoista…",
-      "noTable": "Tiedostoissa ei ole CSV-tiedostoa tällä nimellä.",
       "reading": "Luetaan sen sarakkeita…",
       "target": "Mitä ennustetaan",
       "targetHelp": "Sarake, jonka arvon haluat tietää uusille riveille.",
@@ -10516,9 +10536,6 @@
       "where": "Valitsemasi menee kohteeseen {site}, eikä minnekään muualle.",
       "device": "Valitse tältä laitteelta",
       "deviceHint": "Voit myös pudottaa tai liittää {multiple, select, true {tiedostoja} other {tiedoston}} sivulle.",
-      "stored": "Tai Tiedostoistasi",
-      "storedPlaceholder": "Hae Tiedostoistasi",
-      "none": "Yhdelläkään tiedostolla ei ole tätä nimeä.",
       "give": "Anna sivulle",
       "cancel": "Älä anna mitään",
       "sending": "Lähetetään {name}…",
@@ -12572,9 +12589,6 @@
       "rename": "Nimeä uudelleen",
       "name": "Nimi",
       "modifiedOn": "Muokattu {date}",
-      "file": "Tiedosto",
-      "pickFile": "Valitse tiedosto",
-      "noFile": "Tiedostoa ei löytynyt",
       "copy": "Kopioi",
       "copiedToDrive": "Kopioitu asemalle."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Siirtää, muuttaa kokoa, muokkaa ja poistaa tällä sivulla olevaa. Jokainen muutos tallennetaan heti.",
       "new": "Sivu alkaa tyhjänä tai niin, että siinä on jo widgettejä. Vain sinä näet sen.",
       "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan.",
-      "upload": "Kuva menee tiedostoihisi ja sitten tälle sivulle.",
-      "uploadMedia": "Video tai ääni menee tiedostoihisi ja sitten tälle sivulle.",
-      "uploadScene": "3D-objekti siirtyy tiedostoihisi ja sitten tälle sivulle.",
       "previewFull": "Näyttää tämän esimerkin yhtä suurena kuin ikkuna. Sivullesi ei lisätä mitään.",
       "previewAdd": "Asettaa tämän widgetin sivullesi. Kun se tarvitsee valinnan, kuten kaupungin tai taulukon, se kysyy sitä ensin.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Symboli",
       "symbolUsual": "Tämän widgetin oma",
       "image": "Kuva",
-      "imageAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+      "imageAbout": "Yksi tiedostoistasi tai tiedosto, jonka lataat palveluun.",
       "imageChoose": "Valitse kuva",
-      "imageNone": "Mikään kuva ei vastaa.",
-      "imageUpload": "Lataa kuva",
       "scene": "3D-objekti",
-      "sceneAbout": ".glb- tai .stl-malli tai Bragnanin tekemä kohtaus. Uusimmat on lueteltu. Hae löytääksesi toisen.",
+      "sceneAbout": "Malli (.glb tai .stl) tai Bragnanin luoma kohtaus: yksi tiedostoistasi tai tiedosto, jonka lataat palveluun.",
       "sceneChoose": "Valitse 3D-objekti",
-      "sceneNone": "Mikään 3D-objekti ei vastaa.",
-      "sceneUpload": "Lataa 3D-objekti",
       "someRows": "{shown} / {total} riviä.",
       "folder": "Kansio",
       "folderAbout": "Kansio, johon se avautuu.",
       "folderChoose": "Valitse kansio",
-      "folderNone": "Ei vastaavaa kansiota.",
       "last": "Palaa viimeiseen kansioon",
       "lastAbout": "Jokaisella laitteella se avautuu uudelleen sinne, mihin jäit.",
       "what": "Mitä se avaa",
       "file": "Tiedosto",
-      "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+      "fileAbout": "Yksi tiedostoistasi tai tiedosto, jonka lataat palveluun.",
       "fileChoose": "Valitse tiedosto",
-      "fileNone": "Ei vastaavaa tiedostoa.",
       "placeMore": "Hae osoitteita ja paikkoja: ”{text}”",
       "when": "Mitkä päivät",
       "whenTasks": "”Tänään” näyttää myös myöhässä olevat tehtävät. Tehtävät, joilla ei ole päivämäärää, näkyvät vain kohdassa ”Kaikki”.",
@@ -18964,8 +18969,6 @@
       "off": "Tämä Bragnan ei toista muiden sivustojen videoita ja musiikkia. Sivu näyttää linkin, joka avaa sen.",
       "own": "Video tai ääni",
       "choose": "Valitse video tai ääni",
-      "none": "Mikään video tai ääni ei vastaa.",
-      "upload": "Lataa video tai ääni",
       "gone": "Tämä tiedosto ei ole enää siellä tai sitä ei voi toistaa täällä."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Kansio",
       "folderAbout": "Sen kuvat näytetään, viimeisin ensin. Kansioon lisätty kuva tulee tänne itsestään.",
       "choose": "Valitse kansio",
-      "noFolder": "Mikään kansio ei vastaa.",
-      "new": "Avaa tiedostosi",
       "none": "Tässä kansiossa ei ole vielä kuvaa.",
       "more": "{shown} / {total} kuvaa. Muut ovat kansiossa.",
       "open": "Avaa ”{name}” tiedostoissasi"

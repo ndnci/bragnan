@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, FileButton } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconUpload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -8,6 +8,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { useMe, useSetAvatar, useSetMyPicture } from "@/lib/api";
 import { DRAWN, isDrawn, pictureProblem } from "@/lib/avatars";
 import { fieldErrors, errorMessage } from "@/lib/errors";
+import { GiveFile } from "../files/ChooseFile";
 import { Avatar, type AvatarLook } from "../Avatar";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -104,7 +105,7 @@ function AvatarForm({ name, current, onDone }: { name: string; current: AvatarLo
         <Avatar name={name} avatar={look(choice)} size={96} label={t("preview")} />
         <div className="flex min-w-0 flex-col gap-2">
           <p className="m-0 text-sm text-muted">{t("intro")}</p>
-          <FileButton onChange={picked} accept="image/png,image/jpeg,image/webp">
+          <GiveFile onChange={picked} accept="image/png,image/jpeg,image/webp">
             {(props) => (
               <Button
                 {...props}
@@ -116,7 +117,7 @@ function AvatarForm({ name, current, onDone }: { name: string; current: AvatarLo
                 {t("upload")}
               </Button>
             )}
-          </FileButton>
+          </GiveFile>
           <p className="m-0 text-[11px] text-muted">{t("uploadHelp")}</p>
         </div>
       </div>

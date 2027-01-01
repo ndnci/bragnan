@@ -3689,8 +3689,6 @@
     "files": "Archivos a los que referirse",
     "filesAbout": "Bragnan los lee cuando una solicitud trata sobre ellos. {$guidanceFiles} como máximo.",
     "filesAboutSpace": "Archivos de este espacio, que todos sus miembros pueden abrir. {$guidanceFiles} como máximo.",
-    "filesPick": "Buscar en tus archivos",
-    "filesNone": "No hay ningún archivo con este nombre.",
     "tools": "Lo que hace sin herramientas",
     "toolsAbout": "Herramientas que no usa aquí, aunque estén permitidas en otros lugares. Nada de lo elegido aquí le da más de lo que tiene.",
     "toolsPick": "Buscar una herramienta",
@@ -4335,7 +4333,6 @@
     "untitled": "Sin nombre",
     "computed": "Calculado a partir de las otras columnas",
     "nobody": "Nadie para elegir en este espacio",
-    "noFile": "No se encontró ningún archivo",
     "noTask": "No se encontró ninguna tarea",
     "noRow": "Ninguna fila coincide.",
     "open": "Abrir",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Intro",
         "delete": "Supr"
-      }
+      },
+      "howToChoose": {
+        "file": "Haz clic en un archivo para seleccionarlo o haz doble clic para elegirlo de una vez.",
+        "files": "Marca los archivos que quieras.",
+        "folder": "Abre la carpeta que quieras o haz clic en ella."
+      },
+      "unfit": "Esto no se puede elegir aquí."
+    },
+    "choose": {
+      "title": {
+        "file": "Elegir un archivo",
+        "files": "Elegir archivos",
+        "folder": "Elegir una carpeta"
+      },
+      "do": "Elegir",
+      "first": {
+        "file": "Selecciona primero un archivo.",
+        "files": "Selecciona primero al menos un archivo.",
+        "folder": "Abre primero una carpeta."
+      },
+      "clear": "Borrar la selección",
+      "remove": "Quitar {name}",
+      "full": "{count, plural, one {No más de # archivo.} other {No más de # archivos.}}",
+      "gone": "Ya no está en Archivos",
+      "computer": "De este ordenador",
+      "yours": "De tus archivos"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Tabla",
       "tableHelp": "Un archivo CSV de Archivos, con los nombres de las columnas en su primera fila. Una hoja de cálculo se puede guardar como CSV.",
       "tablePlaceholder": "Elige un archivo",
-      "looking": "Buscando en Archivos…",
-      "noTable": "No hay ningún archivo CSV con este nombre en Archivos.",
       "reading": "Leyendo sus columnas…",
       "target": "Qué prever",
       "targetHelp": "La columna cuyo valor deseas conocer para nuevas filas.",
@@ -10516,9 +10536,6 @@
       "where": "Lo que elijas va a {site} y a ningún otro lugar.",
       "device": "Elegir en este dispositivo",
       "deviceHint": "También puedes soltar o pegar {multiple, select, true {archivos} other {un archivo}} en la página.",
-      "stored": "O desde tus Archivos",
-      "storedPlaceholder": "Buscar en tus Archivos",
-      "none": "Ningún archivo tiene este nombre.",
       "give": "Dar a la página",
       "cancel": "No dar nada",
       "sending": "Enviando {name}…",
@@ -12572,9 +12589,6 @@
       "rename": "Renombrar",
       "name": "Nombre",
       "modifiedOn": "Modificado el {date}",
-      "file": "Archivo",
-      "pickFile": "Elige un archivo",
-      "noFile": "No se encontró ningún archivo",
       "copy": "Copiar",
       "copiedToDrive": "Copiado en la unidad."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Mueve, cambia de tamaño, modifica y elimina lo que hay en esta página. Cada cambio se guarda al instante.",
       "new": "Una página empieza vacía, o con widgets ya en ella. Solo tú la ves.",
       "add": "Pone tu calendario, una tabla, una nota, una app y más en esta página. Lo que muestra se queda en su propio lugar.",
-      "upload": "La imagen va a tus archivos y luego a esta página.",
-      "uploadMedia": "El vídeo o el sonido va a tus archivos y luego a esta página.",
-      "uploadScene": "El objeto 3D va a tus archivos y luego a esta página.",
       "previewFull": "Muestra este ejemplo tan grande como la ventana. No se añade nada a tu página.",
       "previewAdd": "Coloca este widget en tu página. Cuando necesita una elección, como una ciudad o una tabla, la solicita primero.",
       "askNew": "Limpia este widget para otro tema. La conversación permanece en tus solicitudes.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Símbolo",
       "symbolUsual": "El de este widget",
       "image": "Imagen",
-      "imageAbout": "Se muestran las más recientes. Busca para encontrar otra.",
+      "imageAbout": "Uno de tus archivos, o uno que subas.",
       "imageChoose": "Elegir una imagen",
-      "imageNone": "Ninguna imagen coincide.",
-      "imageUpload": "Subir una imagen",
       "scene": "Objeto 3D",
-      "sceneAbout": "Un modelo .glb o .stl, o una escena que hizo Bragnan. Se enumeran los más recientes. Busca para encontrar otro.",
+      "sceneAbout": "Un modelo .glb o .stl, o una escena que Bragnan creó: uno de tus archivos, o uno que subas.",
       "sceneChoose": "Elegir un objeto 3D",
-      "sceneNone": "Ningún objeto 3D coincide.",
-      "sceneUpload": "Subir un objeto 3D",
       "someRows": "{shown} de {total} filas.",
       "folder": "Carpeta",
       "folderAbout": "La carpeta en la que se abre.",
       "folderChoose": "Elegir una carpeta",
-      "folderNone": "Ninguna carpeta coincide.",
       "last": "Volver a la última carpeta",
       "lastAbout": "En cada dispositivo, se abre de nuevo donde lo dejaste.",
       "what": "Qué abre",
       "file": "Archivo",
-      "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
+      "fileAbout": "Uno de tus archivos, o uno que subas.",
       "fileChoose": "Elegir un archivo",
-      "fileNone": "Ningún archivo coincide.",
       "placeMore": "Buscar direcciones y lugares por «{text}»",
       "when": "Qué días",
       "whenTasks": "«Hoy» también muestra las tareas atrasadas. Las tareas sin fecha solo aparecen en «Todas».",
@@ -18964,8 +18969,6 @@
       "off": "Este Bragnan no reproduce vídeos ni música de otros sitios. La página muestra un enlace que los abre.",
       "own": "Vídeo o sonido",
       "choose": "Elegir un vídeo o un sonido",
-      "none": "Ningún vídeo o sonido coincide.",
-      "upload": "Subir un vídeo o un sonido",
       "gone": "Este archivo ya no está ahí, o no se puede reproducir aquí."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Carpeta",
       "folderAbout": "Se muestran sus imágenes, la última primero. Una imagen añadida a ella llega aquí por sí sola.",
       "choose": "Elegir una carpeta",
-      "noFolder": "Ninguna carpeta coincide.",
-      "new": "Abrir tus archivos",
       "none": "Aún no hay ninguna imagen en esta carpeta.",
       "more": "{shown} de {total} imágenes. Las demás están en la carpeta.",
       "open": "Abrir «{name}» en tus archivos"

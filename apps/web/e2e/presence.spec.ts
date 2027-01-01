@@ -4199,8 +4199,10 @@ test("files: sorting rules preview, suggest, accept and undo", async () => {
   await form.getByRole("textbox", { name: "Rule name" }).fill("Photos to Reports");
   await form.getByRole("combobox", { name: "Type" }).click();
   await page.getByRole("option", { name: "Images" }).click();
-  await form.getByRole("combobox", { name: "Put it in" }).click();
-  await page.getByRole("option", { name: "Reports" }).click();
+  await form.getByRole("button", { name: "Put it in" }).click();
+  const folders = page.getByRole("dialog", { name: "Choose a folder" });
+  await folders.getByRole("option", { name: "Reports" }).click();
+  await folders.getByRole("button", { name: "Choose", exact: true }).click();
   await form.getByRole("button", { name: "Preview" }).click();
   await expect(form.getByRole("status")).toContainText("1 file outside folders matches now");
   await expect(form.getByRole("status")).toContainText("beach.png");
@@ -6865,6 +6867,7 @@ test("apps: add a package, review its permissions, install it and use its interf
   await expect(admin.getByRole("switch", { name: /Members can install apps/ })).not.toBeChecked();
   const chooser = page.waitForEvent("filechooser");
   await admin.getByRole("button", { name: "Add a package" }).click();
+  await page.getByRole("menuitem", { name: "From this computer" }).click();
   await (await chooser).setFiles(pkg!);
   await expect(page.getByText("habits.bragnan added to the catalogue.")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -7238,6 +7241,7 @@ test("skills: import a SKILL.md, review where it comes from, approve, edit and e
 
   const chooser = page.waitForEvent("filechooser");
   await dialog.getByRole("button", { name: "Import a file" }).click();
+  await page.getByRole("menuitem", { name: "From this computer" }).click();
   await (
     await chooser
   ).setFiles({
@@ -7458,6 +7462,7 @@ test("bank accounts: a statement is shown, corrected, kept, and answers a questi
   ].join("\n");
   const choose = page.waitForEvent("filechooser");
   await mine.getByRole("button", { name: "Statement file" }).click();
+  await page.getByRole("menuitem", { name: "From this computer" }).click();
   await (
     await choose
   ).setFiles({ name: "Everyday.csv", mimeType: "text/csv", buffer: Buffer.from(csv, "utf8") });
@@ -7601,6 +7606,7 @@ test("packs: see all that one holds, add it, take it away, make one and read one
   // One of somebody else is shown whole, with what to be careful about, before anything is added.
   const chooser = page.waitForEvent("filechooser");
   await dialog.getByRole("button", { name: "Add from a file" }).click();
+  await page.getByRole("menuitem", { name: "From this computer" }).click();
   await (
     await chooser
   ).setFiles({
@@ -8007,9 +8013,10 @@ test("contacts: the file of a phone, searched by the person and by the assistant
       "END:VCARD",
     ].join("\r\n"),
   );
+  await books.getByRole("button", { name: "vCard file" }).click();
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser"),
-    books.getByRole("button", { name: "vCard file" }).click(),
+    page.getByRole("menuitem", { name: "From this computer" }).click(),
   ]);
   await chooser.setFiles({
     name: "phone.vcf",
@@ -9757,6 +9764,48 @@ test("pages: pasted code and another site stay away from the account", async () 
   expect(alone.headers()["x-frame-options"]).toBe("SAMEORIGIN");
   await page.unroute(/^https:\/\/(site|other)\.example\.test\//);
   expect((await page.request.delete(`/api/v1/pages/${id}`, { headers })).ok()).toBe(true);
+  await page.goto("/");
+});
+
+test("pages: a picture sent from the window that chooses it is the one of the widget", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const made = await page.request.post("/api/v1/pages", { headers, data: { name: "Pictures" } });
+  expect(made.ok()).toBe(true);
+  const { id } = (await made.json()) as { id: string };
+  await page.goto(`/pages/${id}`);
+  await page.getByRole("button", { name: "Add a widget" }).first().click();
+  await page
+    .getByRole("dialog", { name: "Add a widget" })
+    .getByRole("button", { name: /^Picture/ })
+    .click();
+  const options = page.getByRole("dialog", { name: "Picture" });
+  const field = options.getByRole("button", { name: "Picture", exact: true });
+  await field.click();
+  const files = page.getByRole("dialog", { name: "Choose a file" });
+  await expect(files.getByRole("button", { name: "Choose", exact: true })).toBeDisabled();
+  await files.locator('input[type="file"]').setInputFiles({
+    name: "harbour.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGM8UWHDgA0wYRUdtBIALYsBjOsoCe8AAAAASUVORK5CYII=",
+      "base64",
+    ),
+  });
+  // Sent, it is chosen: one press is left.
+  await expect(files.getByRole("option", { name: /harbour\.png/ })).toHaveAttribute("aria-selected", "true");
+  await files.getByRole("button", { name: "Choose", exact: true }).click();
+  await expect(files).toBeHidden();
+  await expect(field).toContainText("harbour.png");
+  await options.getByRole("button", { name: "Add a widget" }).click();
+  await expect(options).toBeHidden();
+  await expect(page.getByRole("region").locator('img[src*="/api/v1/files/"]').first()).toBeVisible();
+
+  // The stories that count files find what they left.
+  const found = await page.request.get("/api/v1/files?q=harbour");
+  const { files: sent } = (await found.json()) as { files: { id: string }[] };
+  expect(sent).toHaveLength(1);
+  for (const at of [`pages/${id}`, `files/${sent[0]!.id}`, `files/${sent[0]!.id}/forever`])
+    expect((await page.request.delete(`/api/v1/${at}`, { headers })).ok()).toBe(true);
   await page.goto("/");
 });
 

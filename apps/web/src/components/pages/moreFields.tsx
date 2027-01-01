@@ -11,7 +11,7 @@ import {
   TextInput,
   Tooltip,
 } from "@mantine/core";
-import { IconFolder, IconPlus, IconTrash } from "@tabler/icons-react";
+import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { createElement, useState } from "react";
 import {
@@ -26,9 +26,9 @@ import {
   type TileButton,
   type TileConfig,
 } from "@bragnan/client/pages";
-import { useAutomations, useFolders } from "@/lib/api";
+import { useAutomations } from "@/lib/api";
 import { usePages, type Page } from "@/lib/pages";
-import { useUi } from "@/lib/store";
+import { ChooseFolder } from "../files/ChooseFile";
 import { Explained } from "../Explain";
 import { MultiSelect, Select } from "../Select";
 import { ACT_ICONS } from "./ButtonsTile";
@@ -367,35 +367,14 @@ export function AlbumField({
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.album");
-  const go = useUi((s) => s.go);
-  const folders = useFolders().data ?? [];
-  const names = new Map(folders.map((f) => [f.id, f]));
-  const above = (parent?: string | null): string[] => {
-    const path: string[] = [];
-    for (let at = parent; at && path.length < 20; at = names.get(at)?.parent_id) {
-      const folder = names.get(at);
-      if (!folder) break;
-      path.unshift(folder.name);
-    }
-    return path;
-  };
   return (
-    <Select
-      data-autofocus
+    <ChooseFolder
+      focused
       label={t("folder")}
       description={t("folderAbout")}
       placeholder={t("choose")}
-      nothingFoundMessage={t("noFolder")}
-      allowDeselect={false}
-      value={id ?? null}
+      value={id}
       error={error}
-      data={folders.map((f) => ({
-        value: f.id,
-        label: f.name,
-        hint: above(f.parent_id).join(" / ") || undefined,
-        icon: <IconFolder size={16} aria-hidden="true" />,
-      }))}
-      actions={[{ label: t("new"), run: () => go({ panel: "files" }) }]}
       onChange={(folder_id) => onChange(folder_id ? { folder_id } : {})}
     />
   );

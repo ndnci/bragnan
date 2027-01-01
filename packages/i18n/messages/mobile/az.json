@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Yüklə",
+    "phone": "Bu telefondan",
     "uploaded": "{name} yükləndi.",
     "empty": "Burada fayl yoxdur.",
     "root": "Fayllar",

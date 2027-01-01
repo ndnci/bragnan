@@ -15,7 +15,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState, type ReactNode } from "react";
-import { useDrives, useFiles, useFolders, type Folder } from "@/lib/api";
+import { useDrives, useFiles, useFolders, type FileEntry, type Folder } from "@/lib/api";
 import type { Act } from "@/lib/rightClick";
 import { useUi } from "@/lib/store";
 import { useThing } from "@/lib/thing";
@@ -49,7 +49,13 @@ export function Side({
   onFile,
   onSorting,
   folderActs,
+  picking,
 }: {
+  /**
+   * Something is chosen here for another screen, and whether a file suits: only the places where it can be, without the trash nor the
+   * drives.
+   */
+  picking?: (file: FileEntry) => boolean;
   workspace?: string;
   place: Place | null;
   /** The drive that is open, instead of a place. */
@@ -58,7 +64,7 @@ export function Side({
   sorting?: { open: boolean; waiting: number };
   drops: Drops;
   onPlace: (place: Place) => void;
-  onFile: (id: string) => void;
+  onFile: (file: FileEntry) => void;
   onSorting?: () => void;
   folderActs: (folder: Folder) => Act[];
 }) {
@@ -69,7 +75,10 @@ export function Side({
   const drives = useDrives();
   const go = useUi((s) => s.go);
   const openSettings = useUi((s) => s.openSettings);
-  const held = favorites.data;
+  const held = favorites.data && {
+    folders: favorites.data.folders,
+    files: picking ? favorites.data.files.filter(picking) : favorites.data.files,
+  };
 
   return (
     <nav className="flex flex-col gap-3 text-sm" aria-label={te("side")}>
@@ -92,7 +101,7 @@ export function Side({
                 key={f.id}
                 sign={<FileIcon mime={f.mime} size={16} />}
                 label={f.name}
-                onOpen={() => onFile(f.id)}
+                onOpen={() => onFile(f)}
               />
             ))}
           </ul>
@@ -100,7 +109,7 @@ export function Side({
       )}
       <Part id="places" title={te("places")}>
         <ul className="m-0 flex list-none flex-col p-0">
-          {PLACES.map(({ view, icon: Sign }) => (
+          {PLACES.filter(({ view }) => !picking || view !== "trash").map(({ view, icon: Sign }) => (
             <Line
               key={view}
               sign={<Sign size={16} aria-hidden="true" />}
@@ -137,25 +146,27 @@ export function Side({
           />
         </Part>
       )}
-      <Part id="drives" title={te("drives")}>
-        <ul className="m-0 flex list-none flex-col p-0">
-          {drives.data?.drives.map((d) => (
+      {!picking && (
+        <Part id="drives" title={te("drives")}>
+          <ul className="m-0 flex list-none flex-col p-0">
+            {drives.data?.drives.map((d) => (
+              <Line
+                key={d.id}
+                sign={<DriveIcon kind={d.kind} size={16} />}
+                label={d.label}
+                on={drive === d.id}
+                onOpen={() => go({ panel: "files", drive: d.id })}
+              />
+            ))}
             <Line
-              key={d.id}
-              sign={<DriveIcon kind={d.kind} size={16} />}
-              label={d.label}
-              on={drive === d.id}
-              onOpen={() => go({ panel: "files", drive: d.id })}
+              sign={<IconCloudPlus size={16} aria-hidden="true" />}
+              label={drives.data?.drives.length ? t("sources.manage") : t("sources.connect")}
+              hint={drives.data?.drives.length ? undefined : t("sources.none")}
+              onOpen={() => openSettings("drives")}
             />
-          ))}
-          <Line
-            sign={<IconCloudPlus size={16} aria-hidden="true" />}
-            label={drives.data?.drives.length ? t("sources.manage") : t("sources.connect")}
-            hint={drives.data?.drives.length ? undefined : t("sources.none")}
-            onOpen={() => openSettings("drives")}
-          />
-        </ul>
-      </Part>
+          </ul>
+        </Part>
+      )}
     </nav>
   );
 }

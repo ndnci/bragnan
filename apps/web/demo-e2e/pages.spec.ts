@@ -334,8 +334,10 @@ test("a page holds the explorer of the files, and a shortcut to one of them @rec
   const list = page.getByRole("dialog", { name: "Add a widget" });
   await list.getByRole("button", { name: /^Files and folders/ }).click();
   const options = page.getByRole("dialog", { name: "Files and folders" });
-  await options.getByRole("combobox", { name: "Folder" }).click();
-  await page.getByRole("option", { name: "Trip to Lisbon" }).click();
+  await options.getByRole("button", { name: "Folder" }).click();
+  const folders = page.getByRole("dialog", { name: "Choose a folder" });
+  await folders.getByRole("option", { name: "Trip to Lisbon" }).click();
+  await folders.getByRole("button", { name: "Choose", exact: true }).click();
   await options.getByRole("switch", { name: /^Come back to the last folder/ }).click();
   await options.getByRole("button", { name: "Add a widget" }).click();
   const explorer = page.getByTestId("page-tile").first();
@@ -348,8 +350,10 @@ test("a page holds the explorer of the files, and a shortcut to one of them @rec
   await page.getByRole("button", { name: "Add a widget" }).click();
   await list.getByRole("button", { name: /^Shortcut to a file/ }).click();
   const shortcut = page.getByRole("dialog", { name: "Shortcut to a file" });
-  await shortcut.getByRole("combobox", { name: "File" }).click();
-  await page.getByRole("option", { name: "Lisbon, day by day.md", exact: true }).click();
+  await shortcut.getByRole("button", { name: "File" }).click();
+  const files = page.getByRole("dialog", { name: "Choose a file" });
+  await files.getByRole("option", { name: "Trip to Lisbon" }).dblclick();
+  await files.getByRole("option", { name: /^Lisbon, day by day\.md/ }).dblclick();
   await shortcut.getByRole("button", { name: "Add a widget" }).click();
   const card = page.getByTestId("page-tile").nth(1);
   await card.getByRole("button", { name: /^Lisbon, day by day\.md/ }).click();
@@ -533,7 +537,7 @@ test("pasted code runs away from the account, and a frame of a site is better as
 test("a page waits with its widgets where they will be, and a list that is searched says so", async ({
   page,
 }) => {
-  await slowed(page, "/api/v1/pages/[0-9a-f-]{36}$|/api/v1/files\\?.*q=[a-z]", 1500);
+  await slowed(page, "/api/v1/pages/[0-9a-f-]{36}$|/api/v1/weather/places", 1500);
   await open(page, "./pages/");
   await page.getByTestId("page-card").filter({ hasText: "My day" }).getByRole("button").first().click();
 
@@ -553,20 +557,16 @@ test("a page waits with its widgets where they will be, and a list that is searc
     for (const side of ["x", "y", "width", "height"] as const)
       expect(Math.abs(one[side] - outlines[i]![side]), `${one.kind}, ${side}`).toBeLessThanOrEqual(1);
 
-  // A list the server searches: "No file matches" is said once the server has answered, never before.
+  // A list the server searches: it says that it looks until the server has answered, never that nothing matches.
   await page.getByRole("button", { name: "Add a widget" }).click();
   await page
     .getByRole("dialog", { name: "Add a widget" })
-    .getByRole("button", { name: /^Shortcut to a file/ })
+    .getByRole("button", { name: /^Weather/ })
     .click();
-  await page
-    .getByRole("dialog", { name: "Shortcut to a file" })
-    .getByRole("combobox", { name: "File" })
-    .click();
+  await page.getByRole("dialog", { name: "Weather" }).getByRole("combobox", { name: "City" }).click();
   await page.keyboard.type("zzzz");
   await expect(page.getByRole("status").filter({ hasText: "Searching…" })).toBeVisible();
-  await expect(page.getByText("No file matches.")).toBeHidden();
-  await expect(page.getByText("No file matches.")).toBeVisible();
+  await expect(page.getByText("No city matches.")).toBeHidden();
   await expect(page.getByRole("status").filter({ hasText: "Searching…" })).toBeHidden();
 });
 

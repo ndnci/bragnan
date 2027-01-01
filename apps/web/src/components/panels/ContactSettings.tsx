@@ -1,6 +1,6 @@
 "use client";
 
-import { Anchor, Button, FileButton, PasswordInput, TextInput } from "@mantine/core";
+import { Anchor, Button, PasswordInput, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { useDebouncedValue } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
@@ -32,6 +32,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
+import { GiveFile } from "../files/ChooseFile";
 import { BrandLogo, ServiceMark } from "../BrandLogo";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
@@ -128,7 +129,7 @@ export function ContactSettings() {
               </Button>
             </DisabledReason>
             <DisabledReason reason={off ? t("offShort") : null}>
-              <FileButton accept={VCARD} disabled={off} onChange={(f) => give(f)}>
+              <GiveFile accept={VCARD} onChange={(f) => give(f)}>
                 {(props) => (
                   <Button
                     {...props}
@@ -141,7 +142,7 @@ export function ContactSettings() {
                     {t("add.file")}
                   </Button>
                 )}
-              </FileButton>
+              </GiveFile>
             </DisabledReason>
           </>
         }
@@ -266,13 +267,13 @@ function AccountRow({
         )}
         {isFile ? (
           <DisabledReason reason={off ? t("offShort") : null}>
-            <FileButton accept={VCARD} disabled={off} onChange={onFile}>
+            <GiveFile accept={VCARD} onChange={onFile}>
               {(props) => (
                 <Button {...props} size="xs" variant="default" disabled={off} loading={reading}>
                   {t("replaceFile")}
                 </Button>
               )}
-            </FileButton>
+            </GiveFile>
           </DisabledReason>
         ) : (
           <DisabledReason reason={off ? t("offShort") : null}>

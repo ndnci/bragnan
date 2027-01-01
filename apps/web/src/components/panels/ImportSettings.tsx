@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  Badge,
-  Button,
-  Checkbox,
-  FileButton,
-  NumberInput,
-  Progress,
-  SegmentedControl,
-  Switch,
-} from "@mantine/core";
+import { Badge, Button, Checkbox, NumberInput, Progress, SegmentedControl, Switch } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
   IconArchive,
@@ -21,6 +12,7 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import {
+  ARCHIVES,
   advisedWay,
   isPicked,
   pick,
@@ -59,6 +51,7 @@ import {
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { useSure } from "@/lib/useSure";
+import { GiveFile } from "../files/ChooseFile";
 import { ServiceMark } from "../BrandLogo";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge } from "../Explain";
@@ -322,16 +315,13 @@ function Upload({ onUploaded }: { onUploaded: (item: AgentImport) => void }) {
           <p className="m-0 text-xs text-muted">{t("sources")}</p>
           <WhereItIs from={from} onFrom={setFrom} />
           <div className="flex flex-wrap items-center gap-3">
-            <FileButton
-              onChange={choose}
-              accept=".zip,.tar.gz,.tgz,.tar,.json,.jsonl,.db,.sqlite,.sqlite3,application/zip,application/gzip,application/x-tar,application/json"
-            >
+            <GiveFile onChange={choose} accept={ARCHIVES}>
               {(props) => (
                 <Button {...props} leftSection={<IconFileImport size={16} />} loading={upload.isPending}>
                   {t("choose")}
                 </Button>
               )}
-            </FileButton>
+            </GiveFile>
             {progress !== null && (
               <div className="flex min-w-40 flex-1 flex-col gap-1">
                 <Progress value={progress * 100} size="sm" aria-label={t("uploading")} />

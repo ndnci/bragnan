@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Last opp",
+    "phone": "Fra denne telefonen",
     "uploaded": "{name} lastet opp.",
     "empty": "Ingen filer her.",
     "root": "Filer",

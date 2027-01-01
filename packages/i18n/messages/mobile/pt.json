@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Transferir",
+    "phone": "Deste telefone",
     "uploaded": "{name} transferido.",
     "empty": "Nenhum ficheiro aqui.",
     "root": "Ficheiros",

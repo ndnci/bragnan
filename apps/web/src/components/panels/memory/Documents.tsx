@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Switch, Textarea, TextInput, Tooltip } from "@mantine/core";
 import {
   IconDownload,
   IconFileText,
@@ -23,6 +23,7 @@ import {
 } from "@/lib/api";
 import { useOffered } from "@/lib/access";
 import { useSure } from "@/lib/useSure";
+import { GiveFile } from "../../files/ChooseFile";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
@@ -81,7 +82,7 @@ export function Documents() {
             >
               {t("notes.title")}
             </Button>
-            <FileButton
+            <GiveFile
               accept={accept}
               onChange={(file) => {
                 if (!file) return;
@@ -105,7 +106,7 @@ export function Documents() {
                   {t("documents.upload")}
                 </Button>
               )}
-            </FileButton>
+            </GiveFile>
           </>
         }
       >

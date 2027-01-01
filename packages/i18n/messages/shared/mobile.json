@@ -541,6 +541,8 @@
         "copyTo": "Copy to…",
         "moveTitle": "{count, plural, one {Move # item} other {Move # items}}",
         "copyTitle": "{count, plural, one {Copy # item} other {Copy # items}}",
+        "moveHere": "Move here",
+        "copyHere": "Copy here",
         "moved": "{count, plural, one {# item moved} other {# items moved}}",
         "copied": "{count, plural, one {# item copied} other {# items copied}}",
         "notCopied": "Not copied: {names}.",
@@ -558,7 +560,28 @@
           }
         },
         "holds": "{count, plural, =0 {Empty} one {# item} other {# items}}",
-        "up": "Up one folder"
+        "up": "Up one folder",
+        "space": "Space",
+        "unfit": "This cannot be chosen here."
+      },
+      "choose": {
+        "title": {
+          "file": "Choose a file",
+          "files": "Choose files",
+          "folder": "Choose a folder"
+        },
+        "do": "Choose",
+        "first": {
+          "file": "Select a file first.",
+          "files": "Select at least one file first.",
+          "folder": "Open a folder first."
+        },
+        "clear": "Clear the choice",
+        "remove": "Remove {name}",
+        "full": "{count, plural, one {No more than # file.} other {No more than # files.}}",
+        "gone": "No longer in Files",
+        "yours": "From your files",
+        "personal": "Personal"
       }
     },
     "memory": {
@@ -2297,9 +2320,7 @@
       "folder": {
         "label": "Where its files go",
         "hint": "A folder is made there for this import alone, with the name of the assistant, the date and the time. The files of two imports never mix.",
-        "newFolder": "New folder",
-        "folderName": "Folder name",
-        "create": "Create"
+        "usual": "The usual place"
       },
       "cancelling": {
         "title": "Cancel this import?",
@@ -3414,8 +3435,6 @@
         "off": "This Bragnan does not play videos and music of other sites. The page shows a link that opens it.",
         "own": "Video or sound",
         "choose": "Choose a video or a sound",
-        "none": "No video or sound matches.",
-        "upload": "Upload a video or a sound",
         "gone": "This file is no longer there, or cannot be played here."
       },
       "lines": {
@@ -3501,8 +3520,6 @@
         "folder": "Folder",
         "folderAbout": "Its pictures are shown, the last one first. A picture added to it comes here by itself.",
         "choose": "Choose a folder",
-        "noFolder": "No folder matches.",
-        "new": "Open your files",
         "none": "No picture in this folder yet.",
         "more": "{shown} of {total} pictures. The others are in the folder.",
         "open": "Open “{name}” in your files"
@@ -3709,27 +3726,21 @@
         "symbolWhich": "Symbol",
         "symbolUsual": "The one of this widget",
         "image": "Picture",
-        "imageAbout": "The most recent ones are listed. Search to find another one.",
+        "imageAbout": "One of your files, or one you upload.",
         "imageChoose": "Choose a picture",
-        "imageNone": "No picture matches.",
-        "imageUpload": "Upload a picture",
         "scene": "3D object",
-        "sceneAbout": "A .glb or .stl model, or a scene that Bragnan made. The most recent ones are listed. Search to find another one.",
+        "sceneAbout": "A .glb or .stl model, or a scene that Bragnan made: one of your files, or one you upload.",
         "sceneChoose": "Choose a 3D object",
-        "sceneNone": "No 3D object matches.",
-        "sceneUpload": "Upload a 3D object",
         "someRows": "{shown} of {total} rows.",
         "folder": "Folder",
         "folderAbout": "The one it opens on.",
         "folderChoose": "Choose a folder",
-        "folderNone": "No folder matches.",
         "last": "Come back to the last folder",
         "lastAbout": "On each device, it opens again where you left it.",
         "what": "What it opens",
         "file": "File",
-        "fileAbout": "The most recent ones are listed. Search to find another one.",
+        "fileAbout": "One of your files, or one you upload.",
         "fileChoose": "Choose a file",
-        "fileNone": "No file matches.",
         "placeMore": "Search addresses and places for “{text}”",
         "when": "Which days",
         "whenTasks": "“Today” also shows the tasks that are late. Tasks without a date are only in “All of them”.",
@@ -4728,6 +4739,8 @@
         "copyTo": "Copier vers…",
         "moveTitle": "{count, plural, one {Déplacer # élément} other {Déplacer # éléments}}",
         "copyTitle": "{count, plural, one {Copier # élément} other {Copier # éléments}}",
+        "moveHere": "Déplacer ici",
+        "copyHere": "Copier ici",
         "moved": "{count, plural, one {# élément déplacé} other {# éléments déplacés}}",
         "copied": "{count, plural, one {# élément copié} other {# éléments copiés}}",
         "notCopied": "Non copiés : {names}.",
@@ -4745,7 +4758,28 @@
           }
         },
         "holds": "{count, plural, =0 {Vide} one {# élément} other {# éléments}}",
-        "up": "Remonter d’un dossier"
+        "up": "Remonter d’un dossier",
+        "space": "Espace",
+        "unfit": "Impossible de choisir cet élément ici."
+      },
+      "choose": {
+        "title": {
+          "file": "Choisir un fichier",
+          "files": "Choisir des fichiers",
+          "folder": "Choisir un dossier"
+        },
+        "do": "Choisir",
+        "first": {
+          "file": "Sélectionnez d’abord un fichier.",
+          "files": "Sélectionnez d’abord au moins un fichier.",
+          "folder": "Ouvrez d’abord un dossier."
+        },
+        "clear": "Effacer la sélection",
+        "remove": "Retirer {name}",
+        "full": "{count, plural, one {Pas plus de # fichier.} other {Pas plus de # fichiers.}}",
+        "gone": "N’est plus dans Fichiers",
+        "yours": "Depuis vos fichiers",
+        "personal": "Personnel"
       }
     },
     "memory": {
@@ -6484,9 +6518,7 @@
       "folder": {
         "label": "Où vont ses fichiers",
         "hint": "Un dossier y est créé pour cet import uniquement, avec le nom de l’assistant, la date et l’heure. Les fichiers de deux imports ne se mélangent jamais.",
-        "newFolder": "Nouveau dossier",
-        "folderName": "Nom du dossier",
-        "create": "Créer"
+        "usual": "L’endroit habituel"
       },
       "cancelling": {
         "title": "Annuler cette importation ?",
@@ -7601,8 +7633,6 @@
         "off": "Ce Bragnan ne lit pas les vidéos et la musique d’autres sites. La page affiche un lien qui l’ouvre.",
         "own": "Vidéo ou son",
         "choose": "Choisir une vidéo ou un son",
-        "none": "Aucune vidéo ni aucun son ne correspond.",
-        "upload": "Téléverser une vidéo ou un son",
         "gone": "Ce fichier n’est plus là, ou ne peut pas être lu ici."
       },
       "lines": {
@@ -7688,8 +7718,6 @@
         "folder": "Dossier",
         "folderAbout": "Ses images sont affichées, la dernière en premier. Une image qui y est ajoutée arrive ici d’elle-même.",
         "choose": "Choisir un dossier",
-        "noFolder": "Aucun dossier ne correspond.",
-        "new": "Ouvrir vos fichiers",
         "none": "Aucune image dans ce dossier pour l’instant.",
         "more": "{shown} images sur {total}. Les autres sont dans le dossier.",
         "open": "Ouvrir « {name} » dans vos fichiers"
@@ -7896,27 +7924,21 @@
         "symbolWhich": "Symbole",
         "symbolUsual": "Celui de ce widget",
         "image": "Image",
-        "imageAbout": "Les plus récentes sont listées. Recherchez pour en trouver une autre.",
+        "imageAbout": "L’un de vos fichiers, ou un fichier que vous téléversez.",
         "imageChoose": "Choisir une image",
-        "imageNone": "Aucune image ne correspond.",
-        "imageUpload": "Téléverser une image",
         "scene": "Objet 3D",
-        "sceneAbout": "Un modèle .glb ou .stl, ou une scène créée par Bragnan. Les plus récents sont listés. Recherchez pour en trouver un autre.",
+        "sceneAbout": "Un modèle .glb ou .stl, ou une scène créée par Bragnan : l’un de vos fichiers, ou un fichier que vous téléversez.",
         "sceneChoose": "Choisir un objet 3D",
-        "sceneNone": "Aucun objet 3D ne correspond.",
-        "sceneUpload": "Téléverser un objet 3D",
         "someRows": "{shown} lignes sur {total}.",
         "folder": "Dossier",
         "folderAbout": "Celui sur lequel il s’ouvre.",
         "folderChoose": "Choisir un dossier",
-        "folderNone": "Aucun dossier ne correspond.",
         "last": "Revenir au dernier dossier",
         "lastAbout": "Sur chaque appareil, il s’ouvre à nouveau là où vous l’avez laissé.",
         "what": "Ce qu’il ouvre",
         "file": "Fichier",
-        "fileAbout": "Les plus récents sont listés. Recherchez pour en trouver un autre.",
+        "fileAbout": "L’un de vos fichiers, ou un fichier que vous téléversez.",
         "fileChoose": "Choisir un fichier",
-        "fileNone": "Aucun fichier ne correspond.",
         "placeMore": "Rechercher des adresses et des lieux pour « {text} »",
         "when": "Quels jours",
         "whenTasks": "« Aujourd’hui » affiche aussi les tâches en retard. Les tâches sans date ne figurent que dans « Toutes ».",
@@ -8915,6 +8937,8 @@
         "copyTo": "Copiar a…",
         "moveTitle": "{count, plural, one {Mover # elemento} other {Mover # elementos}}",
         "copyTitle": "{count, plural, one {Copiar # elemento} other {Copiar # elementos}}",
+        "moveHere": "Mover aquí",
+        "copyHere": "Copiar aquí",
         "moved": "{count, plural, one {# elemento movido} other {# elementos movidos}}",
         "copied": "{count, plural, one {# elemento copiado} other {# elementos copiados}}",
         "notCopied": "No copiado: {names}.",
@@ -8932,7 +8956,28 @@
           }
         },
         "holds": "{count, plural, =0 {Vacío} one {# elemento} other {# elementos}}",
-        "up": "Subir una carpeta"
+        "up": "Subir una carpeta",
+        "space": "Espacio",
+        "unfit": "Esto no se puede elegir aquí."
+      },
+      "choose": {
+        "title": {
+          "file": "Elegir un archivo",
+          "files": "Elegir archivos",
+          "folder": "Elegir una carpeta"
+        },
+        "do": "Elegir",
+        "first": {
+          "file": "Selecciona primero un archivo.",
+          "files": "Selecciona primero al menos un archivo.",
+          "folder": "Abre primero una carpeta."
+        },
+        "clear": "Borrar la selección",
+        "remove": "Quitar {name}",
+        "full": "{count, plural, one {No más de # archivo.} other {No más de # archivos.}}",
+        "gone": "Ya no está en Archivos",
+        "yours": "De tus archivos",
+        "personal": "Personal"
       }
     },
     "memory": {
@@ -10671,9 +10716,7 @@
       "folder": {
         "label": "Adónde van sus archivos",
         "hint": "Se crea allí una carpeta solo para esta importación, con el nombre del asistente, la fecha y la hora. Los archivos de dos importaciones nunca se mezclan.",
-        "newFolder": "Nueva carpeta",
-        "folderName": "Nombre de la carpeta",
-        "create": "Crear"
+        "usual": "El lugar habitual"
       },
       "cancelling": {
         "title": "¿Cancelar esta importación?",
@@ -11788,8 +11831,6 @@
         "off": "Este Bragnan no reproduce vídeos ni música de otros sitios. La página muestra un enlace que los abre.",
         "own": "Vídeo o sonido",
         "choose": "Elegir un vídeo o un sonido",
-        "none": "Ningún vídeo o sonido coincide.",
-        "upload": "Subir un vídeo o un sonido",
         "gone": "Este archivo ya no está ahí, o no se puede reproducir aquí."
       },
       "lines": {
@@ -11875,8 +11916,6 @@
         "folder": "Carpeta",
         "folderAbout": "Se muestran sus imágenes, la última primero. Una imagen añadida a ella llega aquí por sí sola.",
         "choose": "Elegir una carpeta",
-        "noFolder": "Ninguna carpeta coincide.",
-        "new": "Abrir tus archivos",
         "none": "Aún no hay ninguna imagen en esta carpeta.",
         "more": "{shown} de {total} imágenes. Las demás están en la carpeta.",
         "open": "Abrir «{name}» en tus archivos"
@@ -12083,27 +12122,21 @@
         "symbolWhich": "Símbolo",
         "symbolUsual": "El de este widget",
         "image": "Imagen",
-        "imageAbout": "Se muestran las más recientes. Busca para encontrar otra.",
+        "imageAbout": "Uno de tus archivos, o uno que subas.",
         "imageChoose": "Elegir una imagen",
-        "imageNone": "Ninguna imagen coincide.",
-        "imageUpload": "Subir una imagen",
         "scene": "Objeto 3D",
-        "sceneAbout": "Un modelo .glb o .stl, o una escena que hizo Bragnan. Se enumeran los más recientes. Busca para encontrar otro.",
+        "sceneAbout": "Un modelo .glb o .stl, o una escena que Bragnan creó: uno de tus archivos, o uno que subas.",
         "sceneChoose": "Elegir un objeto 3D",
-        "sceneNone": "Ningún objeto 3D coincide.",
-        "sceneUpload": "Subir un objeto 3D",
         "someRows": "{shown} de {total} filas.",
         "folder": "Carpeta",
         "folderAbout": "La carpeta en la que se abre.",
         "folderChoose": "Elegir una carpeta",
-        "folderNone": "Ninguna carpeta coincide.",
         "last": "Volver a la última carpeta",
         "lastAbout": "En cada dispositivo, se abre de nuevo donde lo dejaste.",
         "what": "Qué abre",
         "file": "Archivo",
-        "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
+        "fileAbout": "Uno de tus archivos, o uno que subas.",
         "fileChoose": "Elegir un archivo",
-        "fileNone": "Ningún archivo coincide.",
         "placeMore": "Buscar direcciones y lugares por «{text}»",
         "when": "Qué días",
         "whenTasks": "«Hoy» también muestra las tareas atrasadas. Las tareas sin fecha solo aparecen en «Todas».",
@@ -13102,6 +13135,8 @@
         "copyTo": "Copia in…",
         "moveTitle": "{count, plural, one {Sposta # elemento} other {Sposta # elementi}}",
         "copyTitle": "{count, plural, one {Copia # elemento} other {Copia # elementi}}",
+        "moveHere": "Sposta qui",
+        "copyHere": "Copia qui",
         "moved": "{count, plural, one {# elemento spostato} other {# elementi spostati}}",
         "copied": "{count, plural, one {# elemento copiato} other {# elementi copiati}}",
         "notCopied": "Non copiati: {names}.",
@@ -13119,7 +13154,28 @@
           }
         },
         "holds": "{count, plural, =0 {Vuota} one {# elemento} other {# elementi}}",
-        "up": "Cartella superiore"
+        "up": "Cartella superiore",
+        "space": "Spazio",
+        "unfit": "Questo non può essere scelto qui."
+      },
+      "choose": {
+        "title": {
+          "file": "Scegli un file",
+          "files": "Scegli i file",
+          "folder": "Scegli una cartella"
+        },
+        "do": "Scegli",
+        "first": {
+          "file": "Seleziona prima un file.",
+          "files": "Seleziona prima almeno un file.",
+          "folder": "Apri prima una cartella."
+        },
+        "clear": "Cancella la scelta",
+        "remove": "Rimuovi {name}",
+        "full": "{count, plural, one {Non più di # file.} other {Non più di # file.}}",
+        "gone": "Non più in File",
+        "yours": "Dai tuoi file",
+        "personal": "Personale"
       }
     },
     "memory": {
@@ -14858,9 +14914,7 @@
       "folder": {
         "label": "Dove vanno i suoi file",
         "hint": "Lì viene creata una cartella solo per questa importazione, con il nome dell'assistente, la data e l'ora. I file di due importazioni non si mescolano mai.",
-        "newFolder": "Nuova cartella",
-        "folderName": "Nome della cartella",
-        "create": "Crea"
+        "usual": "Il posto abituale"
       },
       "cancelling": {
         "title": "Annullare questa importazione?",
@@ -15975,8 +16029,6 @@
         "off": "Questo Bragnan non riproduce video e musica di altri siti. La pagina mostra un link che li apre.",
         "own": "Video o audio",
         "choose": "Scegli un video o un audio",
-        "none": "Nessun video o audio corrisponde.",
-        "upload": "Carica un video o un audio",
         "gone": "Questo file non c'è più, o non può essere riprodotto qui."
       },
       "lines": {
@@ -16062,8 +16114,6 @@
         "folder": "Cartella",
         "folderAbout": "Le sue immagini vengono mostrate, l'ultima per prima. Un'immagine aggiunta alla cartella arriva qui da sola.",
         "choose": "Scegli una cartella",
-        "noFolder": "Nessuna cartella corrisponde.",
-        "new": "Apri i tuoi file",
         "none": "Ancora nessuna immagine in questa cartella.",
         "more": "{shown} di {total} immagini. Le altre sono nella cartella.",
         "open": "Apri «{name}» nei tuoi file"
@@ -16270,27 +16320,21 @@
         "symbolWhich": "Simbolo",
         "symbolUsual": "Quello di questo widget",
         "image": "Immagine",
-        "imageAbout": "Sono elencate le più recenti. Cerca per trovarne un'altra.",
+        "imageAbout": "Uno dei tuoi file, o uno che carichi.",
         "imageChoose": "Scegli un'immagine",
-        "imageNone": "Nessuna immagine corrisponde.",
-        "imageUpload": "Carica un'immagine",
         "scene": "Oggetto 3D",
-        "sceneAbout": "Un modello .glb o .stl, o una scena creata da Bragnan. Sono elencati i più recenti. Cerca per trovarne un altro.",
+        "sceneAbout": "Un modello .glb o .stl, o una scena creata da Bragnan: uno dei tuoi file, o uno che carichi.",
         "sceneChoose": "Scegli un oggetto 3D",
-        "sceneNone": "Nessun oggetto 3D corrisponde.",
-        "sceneUpload": "Carica un oggetto 3D",
         "someRows": "{shown} di {total} righe.",
         "folder": "Cartella",
         "folderAbout": "Quella su cui si apre.",
         "folderChoose": "Scegli una cartella",
-        "folderNone": "Nessuna cartella corrisponde.",
         "last": "Torna all’ultima cartella",
         "lastAbout": "Su ogni dispositivo, si riapre dove l'hai lasciata.",
         "what": "Cosa apre",
         "file": "File",
-        "fileAbout": "Sono elencati i più recenti. Cerca per trovarne un altro.",
+        "fileAbout": "Uno dei tuoi file, o uno che carichi.",
         "fileChoose": "Scegli un file",
-        "fileNone": "Nessun file corrisponde.",
         "placeMore": "Cerca indirizzi e luoghi per «{text}»",
         "when": "Quali giorni",
         "whenTasks": "«Oggi» mostra anche le attività in ritardo. Le attività senza data sono solo in «Tutte».",
@@ -17289,6 +17333,8 @@
         "copyTo": "Kopieren nach…",
         "moveTitle": "{count, plural, one {# Element verschieben} other {# Elemente verschieben}}",
         "copyTitle": "{count, plural, one {# Element kopieren} other {# Elemente kopieren}}",
+        "moveHere": "Hierher verschieben",
+        "copyHere": "Hierher kopieren",
         "moved": "{count, plural, one {# Element verschoben} other {# Elemente verschoben}}",
         "copied": "{count, plural, one {# Element kopiert} other {# Elemente kopiert}}",
         "notCopied": "Nicht kopiert: {names}.",
@@ -17306,7 +17352,28 @@
           }
         },
         "holds": "{count, plural, =0 {Leer} one {# Element} other {# Elemente}}",
-        "up": "Eine Ebene nach oben"
+        "up": "Eine Ebene nach oben",
+        "space": "Bereich",
+        "unfit": "Dies kann hier nicht ausgewählt werden."
+      },
+      "choose": {
+        "title": {
+          "file": "Datei auswählen",
+          "files": "Dateien auswählen",
+          "folder": "Ordner auswählen"
+        },
+        "do": "Auswählen",
+        "first": {
+          "file": "Wähle zuerst eine Datei aus.",
+          "files": "Wähle zuerst mindestens eine Datei aus.",
+          "folder": "Öffne zuerst einen Ordner."
+        },
+        "clear": "Auswahl löschen",
+        "remove": "{name} entfernen",
+        "full": "{count, plural, one {Höchstens # Datei.} other {Höchstens # Dateien.}}",
+        "gone": "Nicht mehr in Dateien",
+        "yours": "Aus deinen Dateien",
+        "personal": "Persönlich"
       }
     },
     "memory": {
@@ -19045,9 +19112,7 @@
       "folder": {
         "label": "Wohin seine Dateien gehen",
         "hint": "Dort wird ein Ordner nur für diesen Import angelegt, mit dem Namen des Assistenten, dem Datum und der Uhrzeit. Die Dateien zweier Importe vermischen sich nie.",
-        "newFolder": "Neuer Ordner",
-        "folderName": "Ordnername",
-        "create": "Erstellen"
+        "usual": "Der übliche Ort"
       },
       "cancelling": {
         "title": "Diesen Import abbrechen?",
@@ -20162,8 +20227,6 @@
         "off": "Dieses Bragnan spielt keine Videos und keine Musik anderer Websites ab. Die Seite zeigt einen Link, der sie öffnet.",
         "own": "Video oder Ton",
         "choose": "Ein Video oder einen Ton auswählen",
-        "none": "Kein Video oder Ton passt.",
-        "upload": "Ein Video oder einen Ton hochladen",
         "gone": "Diese Datei ist nicht mehr vorhanden oder kann hier nicht abgespielt werden."
       },
       "lines": {
@@ -20249,8 +20312,6 @@
         "folder": "Ordner",
         "folderAbout": "Seine Bilder werden angezeigt, das letzte zuerst. Ein Bild, das ihm hinzugefügt wird, erscheint von selbst hier.",
         "choose": "Einen Ordner auswählen",
-        "noFolder": "Kein Ordner passt.",
-        "new": "Deine Dateien öffnen",
         "none": "Noch kein Bild in diesem Ordner.",
         "more": "{shown} von {total} Bildern. Die anderen sind im Ordner.",
         "open": "„{name}“ in deinen Dateien öffnen"
@@ -20457,27 +20518,21 @@
         "symbolWhich": "Symbol",
         "symbolUsual": "Das von diesem Widget",
         "image": "Bild",
-        "imageAbout": "Die neuesten werden aufgelistet. Suche, um ein anderes zu finden.",
+        "imageAbout": "Eine deiner Dateien oder eine, die du hochlädst.",
         "imageChoose": "Bild auswählen",
-        "imageNone": "Kein Bild passt.",
-        "imageUpload": "Bild hochladen",
         "scene": "3D-Objekt",
-        "sceneAbout": "Ein .glb- oder .stl-Modell oder eine Szene, die Bragnan erstellt hat. Die neuesten werden aufgelistet. Suche, um ein anderes zu finden.",
+        "sceneAbout": "Ein .glb- oder .stl-Modell oder eine Szene, die Bragnan erstellt hat: eine deiner Dateien oder eine, die du hochlädst.",
         "sceneChoose": "Ein 3D-Objekt auswählen",
-        "sceneNone": "Kein 3D-Objekt passt.",
-        "sceneUpload": "Ein 3D-Objekt hochladen",
         "someRows": "{shown} von {total} Zeilen.",
         "folder": "Ordner",
         "folderAbout": "Der Ordner, in dem er geöffnet wird.",
         "folderChoose": "Ordner auswählen",
-        "folderNone": "Kein Ordner passt.",
         "last": "Zum letzten Ordner zurückkehren",
         "lastAbout": "Auf jedem Gerät öffnet er sich wieder dort, wo du aufgehört hast.",
         "what": "Was geöffnet wird",
         "file": "Datei",
-        "fileAbout": "Die zuletzt verwendeten werden aufgelistet. Suche, um eine andere zu finden.",
+        "fileAbout": "Eine deiner Dateien oder eine, die du hochlädst.",
         "fileChoose": "Datei auswählen",
-        "fileNone": "Keine Datei passt.",
         "placeMore": "Adressen und Orte für „{text}“ suchen",
         "when": "Welche Tage",
         "whenTasks": "„Heute“ zeigt auch die Aufgaben, die überfällig sind. Aufgaben ohne Datum sind nur in „Alle“ zu finden.",
@@ -21476,6 +21531,8 @@
         "copyTo": "Kopiëren naar…",
         "moveTitle": "{count, plural, one {# item verplaatsen} other {# items verplaatsen}}",
         "copyTitle": "{count, plural, one {# item kopiëren} other {# items kopiëren}}",
+        "moveHere": "Hierheen verplaatsen",
+        "copyHere": "Hierheen kopiëren",
         "moved": "{count, plural, one {# item verplaatst} other {# items verplaatst}}",
         "copied": "{count, plural, one {# item gekopieerd} other {# items gekopieerd}}",
         "notCopied": "Niet gekopieerd: {names}.",
@@ -21493,7 +21550,28 @@
           }
         },
         "holds": "{count, plural, =0 {Leeg} one {# item} other {# items}}",
-        "up": "Eén map omhoog"
+        "up": "Eén map omhoog",
+        "space": "Ruimte",
+        "unfit": "Dit kan hier niet worden gekozen."
+      },
+      "choose": {
+        "title": {
+          "file": "Kies een bestand",
+          "files": "Kies bestanden",
+          "folder": "Kies een map"
+        },
+        "do": "Kiezen",
+        "first": {
+          "file": "Selecteer eerst een bestand.",
+          "files": "Selecteer eerst minstens één bestand.",
+          "folder": "Open eerst een map."
+        },
+        "clear": "De keuze wissen",
+        "remove": "{name} verwijderen",
+        "full": "{count, plural, one {Niet meer dan # bestand.} other {Niet meer dan # bestanden.}}",
+        "gone": "Niet meer in Bestanden",
+        "yours": "Uit je bestanden",
+        "personal": "Persoonlijk"
       }
     },
     "memory": {
@@ -23232,9 +23310,7 @@
       "folder": {
         "label": "Waar de bestanden naartoe gaan",
         "hint": "Daar wordt een map gemaakt die alleen voor deze import is, met de naam van de assistent, de datum en de tijd. De bestanden van twee imports raken nooit vermengd.",
-        "newFolder": "Nieuwe map",
-        "folderName": "Mapnaam",
-        "create": "Aanmaken"
+        "usual": "De gebruikelijke plek"
       },
       "cancelling": {
         "title": "Deze import annuleren?",
@@ -24349,8 +24425,6 @@
         "off": "Deze Bragnan speelt geen video's en muziek van andere sites af. De pagina toont een link die het opent.",
         "own": "Video of geluid",
         "choose": "Een video of een geluid kiezen",
-        "none": "Geen video of geluid komt overeen.",
-        "upload": "Een video of een geluid uploaden",
         "gone": "Dit bestand is er niet meer, of kan hier niet worden afgespeeld."
       },
       "lines": {
@@ -24436,8 +24510,6 @@
         "folder": "Map",
         "folderAbout": "De afbeeldingen worden getoond, de laatste eerst. Een afbeelding die eraan wordt toegevoegd komt hier vanzelf.",
         "choose": "Een map kiezen",
-        "noFolder": "Geen map gevonden.",
-        "new": "Je bestanden openen",
         "none": "Nog geen afbeelding in deze map.",
         "more": "{shown} van {total} afbeeldingen. De andere staan in de map.",
         "open": "“{name}” openen in je bestanden"
@@ -24644,27 +24716,21 @@
         "symbolWhich": "Symbool",
         "symbolUsual": "Die van deze widget",
         "image": "Afbeelding",
-        "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
+        "imageAbout": "Een van je bestanden, of een bestand dat je uploadt.",
         "imageChoose": "Kies een afbeelding",
-        "imageNone": "Geen afbeelding gevonden.",
-        "imageUpload": "Een afbeelding uploaden",
         "scene": "3D-object",
-        "sceneAbout": "Een .glb- of .stl-model, of een scène die Bragnan heeft gemaakt. De meest recente staan in de lijst. Zoek om een andere te vinden.",
+        "sceneAbout": "Een .glb- of .stl-model, of een scène die Bragnan heeft gemaakt: een van je bestanden, of een bestand dat je uploadt.",
         "sceneChoose": "Een 3D-object kiezen",
-        "sceneNone": "Geen 3D-object komt overeen.",
-        "sceneUpload": "Een 3D-object uploaden",
         "someRows": "{shown} van {total} rijen.",
         "folder": "Map",
         "folderAbout": "De map waarop het opent.",
         "folderChoose": "Een map kiezen",
-        "folderNone": "Geen map komt overeen.",
         "last": "Terug naar de laatste map",
         "lastAbout": "Op elk apparaat opent het weer waar je gebleven was.",
         "what": "Wat het opent",
         "file": "Bestand",
-        "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
+        "fileAbout": "Een van je bestanden, of een bestand dat je uploadt.",
         "fileChoose": "Een bestand kiezen",
-        "fileNone": "Geen bestand komt overeen.",
         "placeMore": "Adressen en plaatsen zoeken naar “{text}”",
         "when": "Welke dagen",
         "whenTasks": "“Vandaag” toont ook de taken die te laat zijn. Taken zonder datum staan alleen in “Allemaal”.",
@@ -25663,6 +25729,8 @@
         "copyTo": "Copiar para…",
         "moveTitle": "{count, plural, one {Mover # item} other {Mover # itens}}",
         "copyTitle": "{count, plural, one {Copiar # item} other {Copiar # itens}}",
+        "moveHere": "Mover para cá",
+        "copyHere": "Copiar para cá",
         "moved": "{count, plural, one {# item movido} other {# itens movidos}}",
         "copied": "{count, plural, one {# item copiado} other {# itens copiados}}",
         "notCopied": "Não copiado: {names}.",
@@ -25680,7 +25748,28 @@
           }
         },
         "holds": "{count, plural, =0 {Vazio} one {# item} other {# itens}}",
-        "up": "Subir uma pasta"
+        "up": "Subir uma pasta",
+        "space": "Espaço",
+        "unfit": "Isto não pode ser escolhido aqui."
+      },
+      "choose": {
+        "title": {
+          "file": "Escolher um ficheiro",
+          "files": "Escolher ficheiros",
+          "folder": "Escolher uma pasta"
+        },
+        "do": "Escolher",
+        "first": {
+          "file": "Selecione um ficheiro primeiro.",
+          "files": "Selecione pelo menos um ficheiro primeiro.",
+          "folder": "Abra uma pasta primeiro."
+        },
+        "clear": "Limpar a escolha",
+        "remove": "Remover {name}",
+        "full": "{count, plural, one {No máximo # ficheiro.} other {No máximo # ficheiros.}}",
+        "gone": "Já não está em Ficheiros",
+        "yours": "Dos seus ficheiros",
+        "personal": "Pessoal"
       }
     },
     "memory": {
@@ -27419,9 +27508,7 @@
       "folder": {
         "label": "Para onde vão os ficheiros dele",
         "hint": "Uma pasta é criada ali só para esta importação, com o nome do assistente, a data e a hora. Os ficheiros de duas importações nunca se misturam.",
-        "newFolder": "Nova pasta",
-        "folderName": "Nome da pasta",
-        "create": "Criar"
+        "usual": "O lugar habitual"
       },
       "cancelling": {
         "title": "Cancelar esta importação?",
@@ -28536,8 +28623,6 @@
         "off": "Este Bragnan não reproduz vídeos e músicas de outros sites. A página mostra um link que os abre.",
         "own": "Vídeo ou som",
         "choose": "Escolher um vídeo ou um som",
-        "none": "Nenhum vídeo ou som corresponde.",
-        "upload": "Carregar um vídeo ou um som",
         "gone": "Este ficheiro já não está lá, ou não pode ser reproduzido aqui."
       },
       "lines": {
@@ -28623,8 +28708,6 @@
         "folder": "Pasta",
         "folderAbout": "As suas imagens são exibidas, a última em primeiro lugar. Uma imagem adicionada à pasta aparece aqui automaticamente.",
         "choose": "Escolher uma pasta",
-        "noFolder": "Nenhuma pasta corresponde.",
-        "new": "Abrir os seus ficheiros",
         "none": "Ainda não há imagens nesta pasta.",
         "more": "{shown} de {total} imagens. As outras estão na pasta.",
         "open": "Abrir “{name}” nos seus ficheiros"
@@ -28831,27 +28914,21 @@
         "symbolWhich": "Símbolo",
         "symbolUsual": "O deste widget",
         "image": "Imagem",
-        "imageAbout": "As mais recentes estão listadas. Pesquise para encontrar outra.",
+        "imageAbout": "Um dos seus ficheiros, ou um que carregue.",
         "imageChoose": "Escolher uma imagem",
-        "imageNone": "Nenhuma imagem corresponde.",
-        "imageUpload": "Carregar uma imagem",
         "scene": "Objeto 3D",
-        "sceneAbout": "Um modelo .glb ou .stl, ou uma cena que o Bragnan fez. Os mais recentes estão listados. Pesquise para encontrar outro.",
+        "sceneAbout": "Um modelo .glb ou .stl, ou uma cena que Bragnan criou: um dos seus ficheiros, ou um que carregue.",
         "sceneChoose": "Escolher um objeto 3D",
-        "sceneNone": "Nenhum objeto 3D corresponde.",
-        "sceneUpload": "Carregar um objeto 3D",
         "someRows": "{shown} de {total} linhas.",
         "folder": "Pasta",
         "folderAbout": "A pasta em que abre.",
         "folderChoose": "Escolha uma pasta",
-        "folderNone": "Nenhuma pasta corresponde.",
         "last": "Voltar à última pasta",
         "lastAbout": "Em cada dispositivo, volta a abrir onde parou.",
         "what": "O que abre",
         "file": "Ficheiro",
-        "fileAbout": "Os mais recentes estão listados. Pesquise para encontrar outro.",
+        "fileAbout": "Um dos seus ficheiros, ou um que carregue.",
         "fileChoose": "Escolha um ficheiro",
-        "fileNone": "Nenhum ficheiro corresponde.",
         "placeMore": "Pesquisar endereços e lugares por “{text}”",
         "when": "Quais dias",
         "whenTasks": "“Hoje” também mostra as tarefas atrasadas. Tarefas sem data aparecem apenas em “Todas”.",
@@ -29850,6 +29927,8 @@
         "copyTo": "Kopiera till…",
         "moveTitle": "{count, plural, one {Flytta # objekt} other {Flytta # objekt}}",
         "copyTitle": "{count, plural, one {Kopiera # objekt} other {Kopiera # objekt}}",
+        "moveHere": "Flytta hit",
+        "copyHere": "Kopiera hit",
         "moved": "{count, plural, one {# objekt flyttat} other {# objekt flyttade}}",
         "copied": "{count, plural, one {# objekt kopierat} other {# objekt kopierade}}",
         "notCopied": "Inte kopierade: {names}.",
@@ -29867,7 +29946,28 @@
           }
         },
         "holds": "{count, plural, =0 {Tom} one {# objekt} other {# objekt}}",
-        "up": "Upp en mapp"
+        "up": "Upp en mapp",
+        "space": "Utrymme",
+        "unfit": "Detta kan inte väljas här."
+      },
+      "choose": {
+        "title": {
+          "file": "Välj en fil",
+          "files": "Välj filer",
+          "folder": "Välj en mapp"
+        },
+        "do": "Välj",
+        "first": {
+          "file": "Markera en fil först.",
+          "files": "Markera minst en fil först.",
+          "folder": "Öppna en mapp först."
+        },
+        "clear": "Rensa valet",
+        "remove": "Ta bort {name}",
+        "full": "{count, plural, one {Högst # fil.} other {Högst # filer.}}",
+        "gone": "Finns inte längre i Filer",
+        "yours": "Från dina filer",
+        "personal": "Personlig"
       }
     },
     "memory": {
@@ -31606,9 +31706,7 @@
       "folder": {
         "label": "Var dess filer hamnar",
         "hint": "En mapp skapas där enbart för denna import, med assistentens namn, datum och tid. Filerna från två importer blandas aldrig.",
-        "newFolder": "Ny mapp",
-        "folderName": "Mappnamn",
-        "create": "Skapa"
+        "usual": "Den vanliga platsen"
       },
       "cancelling": {
         "title": "Avbryt denna import?",
@@ -32723,8 +32821,6 @@
         "off": "Den här Bragnan spelar inte videor och musik från andra webbplatser. Sidan visar en länk som öppnar den.",
         "own": "Video eller ljud",
         "choose": "Välj en video eller ett ljud",
-        "none": "Ingen video eller ljud matchar.",
-        "upload": "Ladda upp en video eller ett ljud",
         "gone": "Den här filen finns inte längre, eller kan inte spelas här."
       },
       "lines": {
@@ -32810,8 +32906,6 @@
         "folder": "Mapp",
         "folderAbout": "Dess bilder visas, den senaste först. En bild som läggs till i den kommer hit av sig själv.",
         "choose": "Välj en mapp",
-        "noFolder": "Ingen mapp matchar.",
-        "new": "Öppna dina filer",
         "none": "Ingen bild i den här mappen än.",
         "more": "{shown} av {total} bilder. De andra finns i mappen.",
         "open": "Öppna ”{name}” i dina filer"
@@ -33018,27 +33112,21 @@
         "symbolWhich": "Symbol",
         "symbolUsual": "Den som hör till den här widgeten",
         "image": "Bild",
-        "imageAbout": "De senaste visas. Sök för att hitta en annan.",
+        "imageAbout": "En av dina filer, eller en som du laddar upp.",
         "imageChoose": "Välj en bild",
-        "imageNone": "Ingen bild matchar.",
-        "imageUpload": "Ladda upp en bild",
         "scene": "3D-objekt",
-        "sceneAbout": "En .glb- eller .stl-modell, eller en scen som Bragnan har skapat. De senaste listas. Sök för att hitta en annan.",
+        "sceneAbout": "En .glb- eller .stl-modell, eller en scen som Bragnan har skapat: en av dina filer, eller en som du laddar upp.",
         "sceneChoose": "Välj ett 3D-objekt",
-        "sceneNone": "Inget 3D-objekt matchar.",
-        "sceneUpload": "Ladda upp ett 3D-objekt",
         "someRows": "{shown} av {total} rader.",
         "folder": "Mapp",
         "folderAbout": "Den som den öppnas i.",
         "folderChoose": "Välj en mapp",
-        "folderNone": "Ingen mapp matchar.",
         "last": "Återvänd till den senaste mappen",
         "lastAbout": "På varje enhet öppnas den igen där du lämnade den.",
         "what": "Vad den öppnar",
         "file": "Fil",
-        "fileAbout": "De senaste listas. Sök för att hitta en annan.",
+        "fileAbout": "En av dina filer, eller en som du laddar upp.",
         "fileChoose": "Välj en fil",
-        "fileNone": "Ingen fil matchar.",
         "placeMore": "Sök efter adresser och platser för ”{text}”",
         "when": "Vilka dagar",
         "whenTasks": "”Idag” visar också uppgifter som är försenade. Uppgifter utan datum finns bara i ”Alla”.",
@@ -34037,6 +34125,8 @@
         "copyTo": "Kopiér til…",
         "moveTitle": "{count, plural, one {Flyt # element} other {Flyt # elementer}}",
         "copyTitle": "{count, plural, one {Kopiér # element} other {Kopiér # elementer}}",
+        "moveHere": "Flyt hertil",
+        "copyHere": "Kopiér hertil",
         "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
         "copied": "{count, plural, one {# element kopieret} other {# elementer kopieret}}",
         "notCopied": "Ikke kopieret: {names}.",
@@ -34054,7 +34144,28 @@
           }
         },
         "holds": "{count, plural, =0 {Tom} one {# element} other {# elementer}}",
-        "up": "Op én mappe"
+        "up": "Op én mappe",
+        "space": "Rum",
+        "unfit": "Dette kan ikke vælges her."
+      },
+      "choose": {
+        "title": {
+          "file": "Vælg en fil",
+          "files": "Vælg filer",
+          "folder": "Vælg en mappe"
+        },
+        "do": "Vælg",
+        "first": {
+          "file": "Vælg først en fil.",
+          "files": "Vælg først mindst én fil.",
+          "folder": "Åbn først en mappe."
+        },
+        "clear": "Ryd valget",
+        "remove": "Fjern {name}",
+        "full": "{count, plural, one {Højst # fil.} other {Højst # filer.}}",
+        "gone": "Findes ikke længere i Filer",
+        "yours": "Fra dine filer",
+        "personal": "Personlig"
       }
     },
     "memory": {
@@ -35793,9 +35904,7 @@
       "folder": {
         "label": "Hvor dens filer skal hen",
         "hint": "Der laves en mappe kun til denne import, med assistentens navn, datoen og klokkeslættet. Filerne fra to importer blandes aldrig.",
-        "newFolder": "Ny mappe",
-        "folderName": "Mappenavn",
-        "create": "Opret"
+        "usual": "Det sædvanlige sted"
       },
       "cancelling": {
         "title": "Annullér denne import?",
@@ -36910,8 +37019,6 @@
         "off": "Denne Bragnan afspiller ikke videoer og musik fra andre websteder. Siden viser et link, der åbner det.",
         "own": "Video eller lyd",
         "choose": "Vælg en video eller en lyd",
-        "none": "Ingen video eller lyd matcher.",
-        "upload": "Upload en video eller en lyd",
         "gone": "Denne fil er ikke længere der, eller kan ikke afspilles her."
       },
       "lines": {
@@ -36997,8 +37104,6 @@
         "folder": "Mappe",
         "folderAbout": "Dens billeder vises, det sidste først. Et billede, der føjes til den, kommer her af sig selv.",
         "choose": "Vælg en mappe",
-        "noFolder": "Ingen mappe matcher.",
-        "new": "Åbn dine filer",
         "none": "Ingen billeder i denne mappe endnu.",
         "more": "{shown} af {total} billeder. De andre er i mappen.",
         "open": "Åbn “{name}” i dine filer"
@@ -37205,27 +37310,21 @@
         "symbolWhich": "Symbol",
         "symbolUsual": "Den for denne widget",
         "image": "Billede",
-        "imageAbout": "De nyeste er vist. Søg for at finde et andet.",
+        "imageAbout": "En af dine filer, eller en du uploader.",
         "imageChoose": "Vælg et billede",
-        "imageNone": "Intet billede matcher.",
-        "imageUpload": "Upload et billede",
         "scene": "3D-objekt",
-        "sceneAbout": "En .glb- eller .stl-model eller en scene, som Bragnan har lavet. De nyeste er listet. Søg for at finde en anden.",
+        "sceneAbout": "En .glb- eller .stl-model, eller en scene, som Bragnan har lavet: en af dine filer, eller en du uploader.",
         "sceneChoose": "Vælg et 3D-objekt",
-        "sceneNone": "Ingen 3D-objekter matcher.",
-        "sceneUpload": "Upload et 3D-objekt",
         "someRows": "{shown} af {total} rækker.",
         "folder": "Mappe",
         "folderAbout": "Den, den åbner på.",
         "folderChoose": "Vælg en mappe",
-        "folderNone": "Ingen mappe matcher.",
         "last": "Vend tilbage til den sidste mappe",
         "lastAbout": "På hver enhed åbner den igen, hvor du forlod den.",
         "what": "Hvad den åbner",
         "file": "Fil",
-        "fileAbout": "De nyeste er listet. Søg for at finde en anden.",
+        "fileAbout": "En af dine filer, eller en du uploader.",
         "fileChoose": "Vælg en fil",
-        "fileNone": "Ingen fil matcher.",
         "placeMore": "Søg efter “{text}” i adresser og steder",
         "when": "Hvilke dage",
         "whenTasks": "“I dag” viser også de opgaver, der er forsinkede. Opgaver uden en dato er kun i “Alle”.",
@@ -38224,6 +38323,8 @@
         "copyTo": "Kopier til …",
         "moveTitle": "{count, plural, one {Flytt # element} other {Flytt # elementer}}",
         "copyTitle": "{count, plural, one {Kopier # element} other {Kopier # elementer}}",
+        "moveHere": "Flytt hit",
+        "copyHere": "Kopier hit",
         "moved": "{count, plural, one {# element flyttet} other {# elementer flyttet}}",
         "copied": "{count, plural, one {# element kopiert} other {# elementer kopiert}}",
         "notCopied": "Ikke kopiert: {names}.",
@@ -38241,7 +38342,28 @@
           }
         },
         "holds": "{count, plural, =0 {Tom} one {# element} other {# elementer}}",
-        "up": "Opp ett mappenivå"
+        "up": "Opp ett mappenivå",
+        "space": "Område",
+        "unfit": "Dette kan ikke velges her."
+      },
+      "choose": {
+        "title": {
+          "file": "Velg en fil",
+          "files": "Velg filer",
+          "folder": "Velg en mappe"
+        },
+        "do": "Velg",
+        "first": {
+          "file": "Velg en fil først.",
+          "files": "Velg minst én fil først.",
+          "folder": "Åpne en mappe først."
+        },
+        "clear": "Tøm valget",
+        "remove": "Fjern {name}",
+        "full": "{count, plural, one {Ikke mer enn # fil.} other {Ikke mer enn # filer.}}",
+        "gone": "Ikke lenger i Filer",
+        "yours": "Fra dine filer",
+        "personal": "Personlig"
       }
     },
     "memory": {
@@ -39980,9 +40102,7 @@
       "folder": {
         "label": "Hvor filene dens skal ligge",
         "hint": "En mappe lages der kun for denne importen, med navnet på assistenten, datoen og klokkeslettet. Filene fra to importer blandes aldri.",
-        "newFolder": "Ny mappe",
-        "folderName": "Mappenavn",
-        "create": "Opprett"
+        "usual": "Det vanlige stedet"
       },
       "cancelling": {
         "title": "Avbryte denne importen?",
@@ -41097,8 +41217,6 @@
         "off": "Denne Bragnan spiller ikke av videoer og musikk fra andre nettsteder. Siden viser en lenke som åpner den.",
         "own": "Video eller lyd",
         "choose": "Velg en video eller en lyd",
-        "none": "Ingen video eller lyd samsvarer.",
-        "upload": "Last opp en video eller en lyd",
         "gone": "Denne filen er ikke lenger der, eller kan ikke spilles av her."
       },
       "lines": {
@@ -41184,8 +41302,6 @@
         "folder": "Mappe",
         "folderAbout": "Bildene i den vises, det siste først. Et bilde som legges til i den, kommer hit av seg selv.",
         "choose": "Velg en mappe",
-        "noFolder": "Ingen mappe samsvarer.",
-        "new": "Åpne filene dine",
         "none": "Ingen bilder i denne mappen ennå.",
         "more": "{shown} av {total} bilder. De andre er i mappen.",
         "open": "Åpne «{name}» i filene dine"
@@ -41392,27 +41508,21 @@
         "symbolWhich": "Symbol",
         "symbolUsual": "Det til denne widgeten",
         "image": "Bilde",
-        "imageAbout": "De nyeste er listet opp. Søk for å finne et annet.",
+        "imageAbout": "En av filene dine, eller en du laster opp.",
         "imageChoose": "Velg et bilde",
-        "imageNone": "Ingen bilder samsvarer.",
-        "imageUpload": "Last opp et bilde",
         "scene": "3D-objekt",
-        "sceneAbout": "En .glb- eller .stl-modell, eller en scene som Bragnan har laget. De nyeste er listet opp. Søk for å finne en annen.",
+        "sceneAbout": "En .glb- eller .stl-modell, eller en scene som Bragnan har laget: en av filene dine, eller en du laster opp.",
         "sceneChoose": "Velg et 3D-objekt",
-        "sceneNone": "Ingen 3D-objekter samsvarer.",
-        "sceneUpload": "Last opp et 3D-objekt",
         "someRows": "{shown} av {total} rader.",
         "folder": "Mappe",
         "folderAbout": "Mappen den åpnes i.",
         "folderChoose": "Velg en mappe",
-        "folderNone": "Ingen mapper samsvarer.",
         "last": "Gå tilbake til den siste mappen",
         "lastAbout": "På hver enhet åpnes den igjen der du forlot den.",
         "what": "Hva den åpner",
         "file": "Fil",
-        "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
+        "fileAbout": "En av filene dine, eller en du laster opp.",
         "fileChoose": "Velg en fil",
-        "fileNone": "Ingen filer samsvarer.",
         "placeMore": "Søk i adresser og steder etter «{text}»",
         "when": "Hvilke dager",
         "whenTasks": "«I dag» viser også oppgavene som er forsinket. Oppgaver uten dato er bare i «Alle».",
@@ -42411,6 +42521,8 @@
         "copyTo": "Kopioi kohteeseen…",
         "moveTitle": "{count, plural, one {Siirrä # kohde} other {Siirrä # kohdetta}}",
         "copyTitle": "{count, plural, one {Kopioi # kohde} other {Kopioi # kohdetta}}",
+        "moveHere": "Siirrä tähän",
+        "copyHere": "Kopioi tähän",
         "moved": "{count, plural, one {# kohde siirretty} other {# kohdetta siirretty}}",
         "copied": "{count, plural, one {# kohde kopioitu} other {# kohdetta kopioitu}}",
         "notCopied": "Ei kopioitu: {names}.",
@@ -42428,7 +42540,28 @@
           }
         },
         "holds": "{count, plural, =0 {Tyhjä} one {# kohde} other {# kohdetta}}",
-        "up": "Yksi kansio ylöspäin"
+        "up": "Yksi kansio ylöspäin",
+        "space": "Tila",
+        "unfit": "Tätä ei voi valita tässä."
+      },
+      "choose": {
+        "title": {
+          "file": "Valitse tiedosto",
+          "files": "Valitse tiedostot",
+          "folder": "Valitse kansio"
+        },
+        "do": "Valitse",
+        "first": {
+          "file": "Valitse ensin tiedosto.",
+          "files": "Valitse ensin vähintään yksi tiedosto.",
+          "folder": "Avaa ensin kansio."
+        },
+        "clear": "Tyhjennä valinta",
+        "remove": "Poista {name}",
+        "full": "{count, plural, one {Enintään # tiedosto.} other {Enintään # tiedostoa.}}",
+        "gone": "Ei enää Tiedostoissa",
+        "yours": "Omista tiedostoistasi",
+        "personal": "Henkilökohtainen"
       }
     },
     "memory": {
@@ -44167,9 +44300,7 @@
       "folder": {
         "label": "Minne sen tiedostot menevät",
         "hint": "Sinne tehdään kansio vain tätä tuontia varten, avustajan nimellä, päivämäärällä ja kellonajalla. Kahden tuonnin tiedostot eivät koskaan sekoitu.",
-        "newFolder": "Uusi kansio",
-        "folderName": "Kansion nimi",
-        "create": "Luo"
+        "usual": "Tavallinen paikka"
       },
       "cancelling": {
         "title": "Peruutetaanko tämä tuonti?",
@@ -45284,8 +45415,6 @@
         "off": "Tämä Bragnan ei toista muiden sivustojen videoita ja musiikkia. Sivu näyttää linkin, joka avaa sen.",
         "own": "Video tai ääni",
         "choose": "Valitse video tai ääni",
-        "none": "Mikään video tai ääni ei vastaa.",
-        "upload": "Lataa video tai ääni",
         "gone": "Tämä tiedosto ei ole enää siellä tai sitä ei voi toistaa täällä."
       },
       "lines": {
@@ -45371,8 +45500,6 @@
         "folder": "Kansio",
         "folderAbout": "Sen kuvat näytetään, viimeisin ensin. Kansioon lisätty kuva tulee tänne itsestään.",
         "choose": "Valitse kansio",
-        "noFolder": "Mikään kansio ei vastaa.",
-        "new": "Avaa tiedostosi",
         "none": "Tässä kansiossa ei ole vielä kuvaa.",
         "more": "{shown} / {total} kuvaa. Muut ovat kansiossa.",
         "open": "Avaa ”{name}” tiedostoissasi"
@@ -45579,27 +45706,21 @@
         "symbolWhich": "Symboli",
         "symbolUsual": "Tämän widgetin oma",
         "image": "Kuva",
-        "imageAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+        "imageAbout": "Yksi tiedostoistasi tai tiedosto, jonka lataat palveluun.",
         "imageChoose": "Valitse kuva",
-        "imageNone": "Mikään kuva ei vastaa.",
-        "imageUpload": "Lataa kuva",
         "scene": "3D-objekti",
-        "sceneAbout": ".glb- tai .stl-malli tai Bragnanin tekemä kohtaus. Uusimmat on lueteltu. Hae löytääksesi toisen.",
+        "sceneAbout": "Malli (.glb tai .stl) tai Bragnanin luoma kohtaus: yksi tiedostoistasi tai tiedosto, jonka lataat palveluun.",
         "sceneChoose": "Valitse 3D-objekti",
-        "sceneNone": "Mikään 3D-objekti ei vastaa.",
-        "sceneUpload": "Lataa 3D-objekti",
         "someRows": "{shown} / {total} riviä.",
         "folder": "Kansio",
         "folderAbout": "Kansio, johon se avautuu.",
         "folderChoose": "Valitse kansio",
-        "folderNone": "Ei vastaavaa kansiota.",
         "last": "Palaa viimeiseen kansioon",
         "lastAbout": "Jokaisella laitteella se avautuu uudelleen sinne, mihin jäit.",
         "what": "Mitä se avaa",
         "file": "Tiedosto",
-        "fileAbout": "Viimeisimmät on lueteltu. Hae löytääksesi toisen.",
+        "fileAbout": "Yksi tiedostoistasi tai tiedosto, jonka lataat palveluun.",
         "fileChoose": "Valitse tiedosto",
-        "fileNone": "Ei vastaavaa tiedostoa.",
         "placeMore": "Hae osoitteita ja paikkoja: ”{text}”",
         "when": "Mitkä päivät",
         "whenTasks": "”Tänään” näyttää myös myöhässä olevat tehtävät. Tehtävät, joilla ei ole päivämäärää, näkyvät vain kohdassa ”Kaikki”.",
@@ -46598,6 +46719,8 @@
         "copyTo": "复制到…",
         "moveTitle": "{count, plural, other {移动 # 个项目}}",
         "copyTitle": "{count, plural, other {复制 # 个项目}}",
+        "moveHere": "移动到这里",
+        "copyHere": "复制到这里",
         "moved": "{count, plural, other {已移动 # 个项目}}",
         "copied": "{count, plural, other {已复制 # 个项目}}",
         "notCopied": "未复制：{names}。",
@@ -46615,7 +46738,28 @@
           }
         },
         "holds": "{count, plural, =0 {空} other {# 个项目}}",
-        "up": "上一级文件夹"
+        "up": "上一级文件夹",
+        "space": "空间",
+        "unfit": "此处无法选择此项。"
+      },
+      "choose": {
+        "title": {
+          "file": "选择文件",
+          "files": "选择文件",
+          "folder": "选择文件夹"
+        },
+        "do": "选择",
+        "first": {
+          "file": "请先选择一个文件。",
+          "files": "请先选择至少一个文件。",
+          "folder": "请先打开一个文件夹。"
+        },
+        "clear": "清除选择",
+        "remove": "移除 {name}",
+        "full": "{count, plural, one {不超过 # 个文件。} other {不超过 # 个文件。}}",
+        "gone": "已不在文件中",
+        "yours": "来自您的文件",
+        "personal": "个人"
       }
     },
     "memory": {
@@ -48354,9 +48498,7 @@
       "folder": {
         "label": "其文件的存放位置",
         "hint": "会在那里专为此导入创建一个文件夹，名称包含助手名称、日期和时间。两次导入的文件绝不会混在一起。",
-        "newFolder": "新建文件夹",
-        "folderName": "文件夹名称",
-        "create": "创建"
+        "usual": "通常位置"
       },
       "cancelling": {
         "title": "取消此导入？",
@@ -49471,8 +49613,6 @@
         "off": "此 Bragnan 不播放其他网站的视频和音乐。页面会显示一个打开它的链接。",
         "own": "视频或声音",
         "choose": "选择视频或声音",
-        "none": "没有匹配的视频或声音。",
-        "upload": "上传视频或声音",
         "gone": "此文件已不存在，或无法在此处播放。"
       },
       "lines": {
@@ -49558,8 +49698,6 @@
         "folder": "文件夹",
         "folderAbout": "其中的图片会显示，最后一张排在最前。添加到其中的图片会自动出现在这里。",
         "choose": "选择文件夹",
-        "noFolder": "没有匹配的文件夹。",
-        "new": "打开您的文件",
         "none": "此文件夹中还没有图片。",
         "more": "已显示 {shown} 张图片，共 {total} 张。其余图片在文件夹中。",
         "open": "在您的文件中打开“{name}”"
@@ -49766,27 +49904,21 @@
         "symbolWhich": "符号",
         "symbolUsual": "此小组件的符号",
         "image": "图片",
-        "imageAbout": "列出了最近的图片。搜索以查找另一张图片。",
+        "imageAbout": "您的某个文件，或您上传的文件。",
         "imageChoose": "选择图片",
-        "imageNone": "没有匹配的图片。",
-        "imageUpload": "上传图片",
         "scene": "3D 对象",
-        "sceneAbout": "一个 .glb 或 .stl 模型，或 Bragnan 制作的场景。会列出最近的对象。搜索可查找另一个。",
+        "sceneAbout": "一个 .glb 或 .stl 模型，或 Bragnan 制作的场景：您的某个文件，或您上传的文件。",
         "sceneChoose": "选择 3D 对象",
-        "sceneNone": "没有匹配的 3D 对象。",
-        "sceneUpload": "上传 3D 对象",
         "someRows": "{total} 行中的 {shown} 行。",
         "folder": "文件夹",
         "folderAbout": "它打开时所在的文件夹。",
         "folderChoose": "选择文件夹",
-        "folderNone": "没有匹配的文件夹。",
         "last": "返回上一个文件夹",
         "lastAbout": "在每台设备上，它都会在您上次离开的位置重新打开。",
         "what": "打开的内容",
         "file": "文件",
-        "fileAbout": "已列出最近的文件。搜索可查找其他文件。",
+        "fileAbout": "您的某个文件，或您上传的文件。",
         "fileChoose": "选择文件",
-        "fileNone": "没有匹配的文件。",
         "placeMore": "搜索“{text}”的地址和地点",
         "when": "哪些天",
         "whenTasks": "“今天”也会显示已逾期的任务。没有日期的任务只出现在“全部”中。",
@@ -50785,6 +50917,8 @@
         "copyTo": "コピー先…",
         "moveTitle": "{count, plural, other {# 項目を移動}}",
         "copyTitle": "{count, plural, other {# 項目をコピー}}",
+        "moveHere": "ここに移動",
+        "copyHere": "ここにコピー",
         "moved": "{count, plural, other {# 件を移動しました}}",
         "copied": "{count, plural, other {# 件をコピーしました}}",
         "notCopied": "コピーされませんでした: {names}。",
@@ -50802,7 +50936,28 @@
           }
         },
         "holds": "{count, plural, =0 {空} other {# 項目}}",
-        "up": "1 つ上のフォルダーへ"
+        "up": "1 つ上のフォルダーへ",
+        "space": "スペース",
+        "unfit": "ここでは選択できません。"
+      },
+      "choose": {
+        "title": {
+          "file": "ファイルを選択",
+          "files": "ファイルを選択",
+          "folder": "フォルダを選択"
+        },
+        "do": "選択",
+        "first": {
+          "file": "まずファイルを選択してください。",
+          "files": "まず少なくとも1つのファイルを選択してください。",
+          "folder": "まずフォルダを開いてください。"
+        },
+        "clear": "選択をクリア",
+        "remove": "{name}を削除",
+        "full": "{count, plural, other {#個以下のファイルにしてください。}}",
+        "gone": "ファイルにもう存在しません",
+        "yours": "あなたのファイルから",
+        "personal": "個人"
       }
     },
     "memory": {
@@ -52541,9 +52696,7 @@
       "folder": {
         "label": "ファイルの保存先",
         "hint": "そこに、このインポート専用のフォルダーが、アシスタント名、日付、時刻を付けて作成されます。2つのインポートのファイルが混ざることはありません。",
-        "newFolder": "新しいフォルダ",
-        "folderName": "フォルダ名",
-        "create": "作成"
+        "usual": "通常の場所"
       },
       "cancelling": {
         "title": "このインポートをキャンセルしますか？",
@@ -53658,8 +53811,6 @@
         "off": "このBragnanは他のサイトの動画や音楽を再生しません。ページには開くためのリンクが表示されます。",
         "own": "動画または音声",
         "choose": "動画または音声を選択",
-        "none": "一致する動画または音声がありません。",
-        "upload": "動画または音声をアップロード",
         "gone": "このファイルはもう存在しないか、ここでは再生できません。"
       },
       "lines": {
@@ -53745,8 +53896,6 @@
         "folder": "フォルダ",
         "folderAbout": "その画像が最新のものから順に表示されます。フォルダに追加された画像は自動的にここに表示されます。",
         "choose": "フォルダを選択",
-        "noFolder": "一致するフォルダがありません。",
-        "new": "ファイルを開く",
         "none": "このフォルダにはまだ画像がありません。",
         "more": "{total}枚中{shown}枚の画像。残りはフォルダにあります。",
         "open": "ファイルで「{name}」を開く"
@@ -53953,27 +54102,21 @@
         "symbolWhich": "シンボル",
         "symbolUsual": "このウィジェットのもの",
         "image": "画像",
-        "imageAbout": "最近のものが一覧表示されます。検索して別のものを見つけてください。",
+        "imageAbout": "あなたのファイルの1つ、またはアップロードしたファイルです。",
         "imageChoose": "画像を選択",
-        "imageNone": "一致する画像はありません。",
-        "imageUpload": "画像をアップロード",
         "scene": "3Dオブジェクト",
-        "sceneAbout": ".glbまたは.stlモデル、またはBragnanが作成したシーン。最新のものが一覧表示されます。検索して別のものを見つけてください。",
+        "sceneAbout": ".glbまたは.stlモデル、またはBragnanが作成したシーン：あなたのファイルの1つ、またはアップロードしたファイルです。",
         "sceneChoose": "3Dオブジェクトを選択",
-        "sceneNone": "一致する3Dオブジェクトはありません。",
-        "sceneUpload": "3Dオブジェクトをアップロード",
         "someRows": "{total}行中{shown}行。",
         "folder": "フォルダ",
         "folderAbout": "開く対象のフォルダです。",
         "folderChoose": "フォルダを選択",
-        "folderNone": "一致するフォルダがありません。",
         "last": "最後のフォルダに戻る",
         "lastAbout": "各デバイスで、前回終了した場所から再び開きます。",
         "what": "開くもの",
         "file": "ファイル",
-        "fileAbout": "最近のファイルが一覧表示されます。検索して別のファイルを見つけてください。",
+        "fileAbout": "あなたのファイルの1つ、またはアップロードしたファイルです。",
         "fileChoose": "ファイルを選択",
-        "fileNone": "一致するファイルがありません。",
         "placeMore": "「{text}」で住所と場所を検索",
         "when": "どの日",
         "whenTasks": "「今日」には期限切れのタスクも表示されます。日付のないタスクは「すべて」にのみ表示されます。",
@@ -54972,6 +55115,8 @@
         "copyTo": "복사…",
         "moveTitle": "{count, plural, other {항목 #개 이동}}",
         "copyTitle": "{count, plural, other {항목 #개 복사}}",
+        "moveHere": "여기로 이동",
+        "copyHere": "여기에 복사",
         "moved": "{count, plural, other {#개 항목 이동됨}}",
         "copied": "{count, plural, other {#개 항목 복사됨}}",
         "notCopied": "복사되지 않음: {names}.",
@@ -54989,7 +55134,28 @@
           }
         },
         "holds": "{count, plural, =0 {비어 있음} other {항목 #개}}",
-        "up": "상위 폴더로"
+        "up": "상위 폴더로",
+        "space": "공간",
+        "unfit": "여기서는 선택할 수 없습니다."
+      },
+      "choose": {
+        "title": {
+          "file": "파일 선택",
+          "files": "파일 선택",
+          "folder": "폴더 선택"
+        },
+        "do": "선택",
+        "first": {
+          "file": "먼저 파일을 선택하세요.",
+          "files": "먼저 파일을 하나 이상 선택하세요.",
+          "folder": "먼저 폴더를 여세요."
+        },
+        "clear": "선택 지우기",
+        "remove": "{name} 제거",
+        "full": "{count, plural, one {최대 #개 파일.} other {최대 #개 파일.}}",
+        "gone": "더 이상 파일에 없습니다.",
+        "yours": "내 파일에서",
+        "personal": "개인"
       }
     },
     "memory": {
@@ -56728,9 +56894,7 @@
       "folder": {
         "label": "파일이 저장될 위치",
         "hint": "거기에 이 가져오기만을 위한 폴더가 어시스턴트 이름, 날짜, 시간으로 만들어집니다. 두 가져오기의 파일은 절대 섞이지 않습니다.",
-        "newFolder": "새 폴더",
-        "folderName": "폴더 이름",
-        "create": "만들기"
+        "usual": "기본 위치"
       },
       "cancelling": {
         "title": "이 가져오기를 취소할까요?",
@@ -57845,8 +58009,6 @@
         "off": "이 Bragnan은 다른 사이트의 동영상과 음악을 재생하지 않습니다. 페이지에 이를 여는 링크가 표시됩니다.",
         "own": "동영상 또는 소리",
         "choose": "동영상 또는 소리 선택",
-        "none": "일치하는 동영상이나 소리가 없습니다.",
-        "upload": "동영상 또는 소리 업로드",
         "gone": "이 파일은 더 이상 없거나 여기서 재생할 수 없습니다."
       },
       "lines": {
@@ -57932,8 +58094,6 @@
         "folder": "폴더",
         "folderAbout": "사진이 최신순으로 표시됩니다. 폴더에 추가된 사진은 자동으로 여기에 나타납니다.",
         "choose": "폴더 선택",
-        "noFolder": "일치하는 폴더가 없습니다.",
-        "new": "파일 열기",
         "none": "이 폴더에 아직 사진이 없습니다.",
         "more": "사진 {total}장 중 {shown}장. 나머지는 폴더에 있습니다.",
         "open": "파일에서 “{name}” 열기"
@@ -58140,27 +58300,21 @@
         "symbolWhich": "기호",
         "symbolUsual": "이 위젯의 기본 기호",
         "image": "사진",
-        "imageAbout": "최근 사진이 나열됩니다. 다른 사진을 찾으려면 검색하세요.",
+        "imageAbout": "내 파일 중 하나이거나 업로드한 파일입니다.",
         "imageChoose": "사진 선택",
-        "imageNone": "일치하는 사진이 없습니다.",
-        "imageUpload": "사진 업로드",
         "scene": "3D 개체",
-        "sceneAbout": ".glb 또는 .stl 모델, 또는 Bragnan이 만든 장면. 가장 최근 항목이 나열됩니다. 다른 항목을 찾으려면 검색하세요.",
+        "sceneAbout": ".glb 또는 .stl 모델, 또는 Bragnan이 만든 장면, 즉 내 파일 중 하나이거나 업로드한 파일입니다.",
         "sceneChoose": "3D 개체 선택",
-        "sceneNone": "일치하는 3D 개체가 없습니다.",
-        "sceneUpload": "3D 개체 업로드",
         "someRows": "{total}개 행 중 {shown}개.",
         "folder": "폴더",
         "folderAbout": "이 항목이 열리는 폴더입니다.",
         "folderChoose": "폴더 선택",
-        "folderNone": "일치하는 폴더가 없습니다.",
         "last": "마지막 폴더로 돌아가기",
         "lastAbout": "각 기기에서 마지막으로 열어 둔 위치에서 다시 열립니다.",
         "what": "열리는 항목",
         "file": "파일",
-        "fileAbout": "최근 항목이 나열됩니다. 다른 항목을 찾으려면 검색하세요.",
+        "fileAbout": "내 파일 중 하나이거나 업로드한 파일입니다.",
         "fileChoose": "파일 선택",
-        "fileNone": "일치하는 파일이 없습니다.",
         "placeMore": "주소와 장소에서 “{text}” 검색",
         "when": "어느 날",
         "whenTasks": "“오늘”에는 기한이 지난 작업도 표시됩니다. 날짜가 없는 작업은 “전체”에만 있습니다.",
@@ -59159,6 +59313,8 @@
         "copyTo": "نسخ إلى…",
         "moveTitle": "{count, plural, one {نقل عنصر واحد} two {نقل عنصرين} few {نقل # عناصر} many {نقل # عنصرًا} other {نقل # عنصر}}",
         "copyTitle": "{count, plural, one {نسخ عنصر واحد} two {نسخ عنصرين} few {نسخ # عناصر} many {نسخ # عنصرًا} other {نسخ # عنصر}}",
+        "moveHere": "نقل إلى هنا",
+        "copyHere": "نسخ إلى هنا",
         "moved": "{count, plural, one {تم نقل عنصر واحد} two {تم نقل عنصرين} few {تم نقل # عناصر} many {تم نقل # عنصرًا} other {تم نقل # عنصر}}",
         "copied": "{count, plural, one {تم نسخ عنصر واحد} two {تم نسخ عنصرين} few {تم نسخ # عناصر} many {تم نسخ # عنصرًا} other {تم نسخ # عنصر}}",
         "notCopied": "لم يتم النسخ: {names}.",
@@ -59176,7 +59332,28 @@
           }
         },
         "holds": "{count, plural, =0 {فارغ} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
-        "up": "الصعود مجلدًا واحدًا"
+        "up": "الصعود مجلدًا واحدًا",
+        "space": "المساحة",
+        "unfit": "لا يمكن اختيار هذا هنا."
+      },
+      "choose": {
+        "title": {
+          "file": "اختر ملفًا",
+          "files": "اختر ملفات",
+          "folder": "اختر مجلدًا"
+        },
+        "do": "اختيار",
+        "first": {
+          "file": "حدد ملفًا أولًا.",
+          "files": "حدد ملفًا واحدًا على الأقل أولًا.",
+          "folder": "افتح مجلدًا أولًا."
+        },
+        "clear": "مسح الاختيار",
+        "remove": "إزالة {name}",
+        "full": "{count, plural, zero {لا يمكن اختيار أي ملف.} one {ملف واحد كحد أقصى.} two {ملفان كحد أقصى.} few {# ملفات كحد أقصى.} many {# ملفًا كحد أقصى.} other {# ملف كحد أقصى.}}",
+        "gone": "لم يعد موجودًا في الملفات",
+        "yours": "من ملفاتك",
+        "personal": "شخصي"
       }
     },
     "memory": {
@@ -60915,9 +61092,7 @@
       "folder": {
         "label": "إلى أين تذهب ملفاته",
         "hint": "يُنشأ مجلد هناك لهذا الاستيراد وحده، باسم المساعد والتاريخ والوقت. لا تختلط ملفات استيرادين أبدًا.",
-        "newFolder": "مجلد جديد",
-        "folderName": "اسم المجلد",
-        "create": "إنشاء"
+        "usual": "المكان المعتاد"
       },
       "cancelling": {
         "title": "إلغاء هذا الاستيراد؟",
@@ -62032,8 +62207,6 @@
         "off": "هذا Bragnan لا يشغّل فيديوهات وموسيقى المواقع الأخرى. تعرض الصفحة رابطًا يفتحها.",
         "own": "فيديو أو صوت",
         "choose": "اختيار فيديو أو صوت",
-        "none": "لا يوجد فيديو أو صوت مطابق.",
-        "upload": "رفع فيديو أو صوت",
         "gone": "هذا الملف لم يعد موجودًا، أو لا يمكن تشغيله هنا."
       },
       "lines": {
@@ -62119,8 +62292,6 @@
         "folder": "المجلد",
         "folderAbout": "تُعرض صوره، الأخيرة أولًا. الصورة التي تُضاف إليه تأتي إلى هنا من تلقاء نفسها.",
         "choose": "اختيار مجلد",
-        "noFolder": "لا يوجد مجلد مطابق.",
-        "new": "فتح ملفاتك",
         "none": "لا توجد صورة في هذا المجلد بعد.",
         "more": "{shown} من {total} صورة. الباقي في المجلد.",
         "open": "فتح “{name}” في ملفاتك"
@@ -62327,27 +62498,21 @@
         "symbolWhich": "الرمز",
         "symbolUsual": "رمز هذه الأداة",
         "image": "صورة",
-        "imageAbout": "الصور الأحدث مدرجة. ابحث للعثور على صورة أخرى.",
+        "imageAbout": "أحد ملفاتك، أو ملف ترفعه.",
         "imageChoose": "اختيار صورة",
-        "imageNone": "لا توجد صورة مطابقة.",
-        "imageUpload": "رفع صورة",
         "scene": "كائن ثلاثي الأبعاد",
-        "sceneAbout": "نموذج .glb أو .stl، أو مشهد صنعه Bragnan. الأحدث منها مدرجة. ابحث للعثور على آخر.",
+        "sceneAbout": "نموذج بامتداد .glb أو .stl، أو مشهد أنشأه Bragnan: أحد ملفاتك، أو ملف ترفعه.",
         "sceneChoose": "اختيار كائن ثلاثي الأبعاد",
-        "sceneNone": "لا يوجد كائن ثلاثي الأبعاد مطابق.",
-        "sceneUpload": "رفع كائن ثلاثي الأبعاد",
         "someRows": "{shown} من {total} صفوف.",
         "folder": "مجلد",
         "folderAbout": "المجلد الذي يُفتح عليه.",
         "folderChoose": "اختيار مجلد",
-        "folderNone": "لا يوجد مجلد مطابق.",
         "last": "العودة إلى آخر مجلد",
         "lastAbout": "على كل جهاز، يُفتح مجددًا حيث توقفت.",
         "what": "ما الذي يفتحه",
         "file": "ملف",
-        "fileAbout": "تُعرض أحدث الملفات. ابحث للعثور على ملف آخر.",
+        "fileAbout": "أحد ملفاتك، أو ملف ترفعه.",
         "fileChoose": "اختيار ملف",
-        "fileNone": "لا يوجد ملف مطابق.",
         "placeMore": "البحث عن العناوين والأماكن المطابقة لـ “{text}”",
         "when": "أي الأيام",
         "whenTasks": "يعرض “اليوم” أيضًا المهام المتأخرة. المهام التي بلا تاريخ تظهر فقط في “كلها”.",
@@ -63346,6 +63511,8 @@
         "copyTo": "कहाँ कॉपी करें…",
         "moveTitle": "{count, plural, one {# आइटम ले जाएँ} other {# आइटम ले जाएँ}}",
         "copyTitle": "{count, plural, one {# आइटम कॉपी करें} other {# आइटम कॉपी करें}}",
+        "moveHere": "यहाँ ले जाएँ",
+        "copyHere": "यहाँ कॉपी करें",
         "moved": "{count, plural, one {# आइटम स्थानांतरित किया गया} other {# आइटम स्थानांतरित किए गए}}",
         "copied": "{count, plural, one {# आइटम कॉपी किया गया} other {# आइटम कॉपी किए गए}}",
         "notCopied": "कॉपी नहीं किया गया: {names}।",
@@ -63363,7 +63530,28 @@
           }
         },
         "holds": "{count, plural, =0 {खाली} one {# आइटम} other {# आइटम}}",
-        "up": "एक फ़ोल्डर ऊपर"
+        "up": "एक फ़ोल्डर ऊपर",
+        "space": "स्पेस",
+        "unfit": "इसे यहाँ नहीं चुना जा सकता।"
+      },
+      "choose": {
+        "title": {
+          "file": "एक फ़ाइल चुनें",
+          "files": "फ़ाइलें चुनें",
+          "folder": "एक फ़ोल्डर चुनें"
+        },
+        "do": "चुनें",
+        "first": {
+          "file": "पहले एक फ़ाइल का चयन करें।",
+          "files": "पहले कम से कम एक फ़ाइल का चयन करें।",
+          "folder": "पहले एक फ़ोल्डर खोलें।"
+        },
+        "clear": "चयन साफ़ करें",
+        "remove": "{name} हटाएँ",
+        "full": "{count, plural, one {# से अधिक फ़ाइल नहीं।} other {# से अधिक फ़ाइलें नहीं।}}",
+        "gone": "अब फ़ाइलों में नहीं है",
+        "yours": "आपकी फ़ाइलों से",
+        "personal": "व्यक्तिगत"
       }
     },
     "memory": {
@@ -65102,9 +65290,7 @@
       "folder": {
         "label": "इसकी फ़ाइलें कहाँ जाती हैं",
         "hint": "वहाँ इस आयात के लिए अलग फ़ोल्डर बनाया जाता है, सहायक के नाम, तारीख और समय के साथ। दो आयातों की फ़ाइलें कभी नहीं मिलतीं।",
-        "newFolder": "नया फ़ोल्डर",
-        "folderName": "फ़ोल्डर का नाम",
-        "create": "बनाएँ"
+        "usual": "सामान्य स्थान"
       },
       "cancelling": {
         "title": "इस आयात को रद्द करें?",
@@ -66219,8 +66405,6 @@
         "off": "यह Bragnan अन्य साइटों के वीडियो और संगीत नहीं चलाता। पृष्ठ एक लिंक दिखाता है जो इसे खोलता है।",
         "own": "वीडियो या ध्वनि",
         "choose": "एक वीडियो या ध्वनि चुनें",
-        "none": "कोई वीडियो या ध्वनि मेल नहीं खाती।",
-        "upload": "एक वीडियो या ध्वनि अपलोड करें",
         "gone": "यह फ़ाइल अब वहाँ नहीं है, या यहाँ चलाई नहीं जा सकती।"
       },
       "lines": {
@@ -66306,8 +66490,6 @@
         "folder": "फ़ोल्डर",
         "folderAbout": "इसकी तस्वीरें दिखाई जाती हैं, आखिरी पहले। इसमें जोड़ी गई तस्वीर अपने आप यहाँ आ जाती है।",
         "choose": "एक फ़ोल्डर चुनें",
-        "noFolder": "कोई फ़ोल्डर मेल नहीं खाता।",
-        "new": "अपनी फ़ाइलें खोलें",
         "none": "इस फ़ोल्डर में अभी कोई तस्वीर नहीं है।",
         "more": "{total} में से {shown} तस्वीरें। बाकी फ़ोल्डर में हैं।",
         "open": "अपनी फ़ाइलों में “{name}” खोलें"
@@ -66514,27 +66696,21 @@
         "symbolWhich": "प्रतीक",
         "symbolUsual": "इस विजेट वाला",
         "image": "चित्र",
-        "imageAbout": "सबसे नए चित्र सूचीबद्ध हैं। कोई दूसरा चित्र ढूँढ़ने के लिए खोजें।",
+        "imageAbout": "आपकी फ़ाइलों में से एक, या आपके द्वारा अपलोड की गई एक।",
         "imageChoose": "चित्र चुनें",
-        "imageNone": "कोई चित्र मेल नहीं खाता।",
-        "imageUpload": "चित्र अपलोड करें",
         "scene": "3D ऑब्जेक्ट",
-        "sceneAbout": "एक .glb या .stl मॉडल, या Bragnan द्वारा बनाया गया दृश्य। सबसे हाल के वाले सूचीबद्ध हैं। दूसरा ढूँढ़ने के लिए खोजें।",
+        "sceneAbout": "एक .glb या .stl मॉडल, या Bragnan द्वारा बनाया गया एक दृश्य: आपकी फ़ाइलों में से एक, या आपके द्वारा अपलोड की गई एक।",
         "sceneChoose": "एक 3D ऑब्जेक्ट चुनें",
-        "sceneNone": "कोई 3D ऑब्जेक्ट मेल नहीं खाता।",
-        "sceneUpload": "एक 3D ऑब्जेक्ट अपलोड करें",
         "someRows": "{total} में से {shown} पंक्तियाँ।",
         "folder": "फ़ोल्डर",
         "folderAbout": "जिस पर यह खुलता है।",
         "folderChoose": "एक फ़ोल्डर चुनें",
-        "folderNone": "कोई फ़ोल्डर मेल नहीं खाता।",
         "last": "अंतिम फ़ोल्डर पर वापस आएँ",
         "lastAbout": "प्रत्येक डिवाइस पर, यह वहीं फिर से खुलता है जहाँ आपने छोड़ा था।",
         "what": "यह क्या खोलता है",
         "file": "फ़ाइल",
-        "fileAbout": "सबसे हाल की फ़ाइलें सूचीबद्ध हैं। दूसरी फ़ाइल ढूँढ़ने के लिए खोजें।",
+        "fileAbout": "आपकी फ़ाइलों में से एक, या आपके द्वारा अपलोड की गई एक।",
         "fileChoose": "एक फ़ाइल चुनें",
-        "fileNone": "कोई फ़ाइल मेल नहीं खाती।",
         "placeMore": "“{text}” के लिए पते और स्थान खोजें",
         "when": "कौन से दिन",
         "whenTasks": "“आज” में देर हो चुके कार्य भी दिखते हैं। बिना तारीख वाले कार्य केवल “सभी” में होते हैं।",
@@ -67533,6 +67709,8 @@
         "copyTo": "Kopyala…",
         "moveTitle": "{count, plural, one {# elementi köçür} other {# elementi köçür}}",
         "copyTitle": "{count, plural, one {# elementi kopyala} other {# elementi kopyala}}",
+        "moveHere": "Bura köçür",
+        "copyHere": "Bura kopyala",
         "moved": "{count, plural, one {# element köçürüldü} other {# element köçürüldü}}",
         "copied": "{count, plural, one {# element kopyalandı} other {# element kopyalandı}}",
         "notCopied": "Kopyalanmadı: {names}.",
@@ -67550,7 +67728,28 @@
           }
         },
         "holds": "{count, plural, =0 {Boş} one {# element} other {# element}}",
-        "up": "Bir qovluq yuxarı"
+        "up": "Bir qovluq yuxarı",
+        "space": "Məkan",
+        "unfit": "Bu, burada seçilə bilməz."
+      },
+      "choose": {
+        "title": {
+          "file": "Fayl seçin",
+          "files": "Faylları seçin",
+          "folder": "Qovluq seçin"
+        },
+        "do": "Seç",
+        "first": {
+          "file": "Əvvəlcə bir fayl seçin.",
+          "files": "Əvvəlcə ən azı bir fayl seçin.",
+          "folder": "Əvvəlcə bir qovluq açın."
+        },
+        "clear": "Seçimi təmizlə",
+        "remove": "{name} sil",
+        "full": "{count, plural, one {# fayldan çox olmamalıdır.} other {# fayldan çox olmamalıdır.}}",
+        "gone": "Artıq Fayllarda deyil",
+        "yours": "Sizin fayllarınızdan",
+        "personal": "Şəxsi"
       }
     },
     "memory": {
@@ -69289,9 +69488,7 @@
       "folder": {
         "label": "Fayllarının getdiyi yer",
         "hint": "Orada yalnız bu idxal üçün, köməkçinin adı, tarix və saat göstərilməklə bir qovluq yaradılır. İki idxalın faylları heç vaxt qarışmır.",
-        "newFolder": "Yeni qovluq",
-        "folderName": "Qovluq adı",
-        "create": "Yarat"
+        "usual": "Adi yer"
       },
       "cancelling": {
         "title": "Bu idxal ləğv edilsin?",
@@ -70406,8 +70603,6 @@
         "off": "Bu Bragnan digər saytların videolarını və musiqisini oxutmur. Səhifə onu açan link göstərir.",
         "own": "Video və ya səs",
         "choose": "Video və ya səs seçin",
-        "none": "Uyğun video və ya səs yoxdur.",
-        "upload": "Video və ya səs yükləyin",
         "gone": "Bu fayl artıq orada deyil və ya burada oxudula bilmir."
       },
       "lines": {
@@ -70493,8 +70688,6 @@
         "folder": "Qovluq",
         "folderAbout": "Şəkilləri göstərilir, ən sonuncu birinci. Ona əlavə edilən şəkil özü buraya gəlir.",
         "choose": "Qovluq seçin",
-        "noFolder": "Uyğun qovluq yoxdur.",
-        "new": "Fayllarınızı açın",
         "none": "Bu qovluqda hələ şəkil yoxdur.",
         "more": "{total} şəkildən {shown}. Digərləri qovluqdadır.",
         "open": "“{name}” qovluğunu fayllarınızda açın"
@@ -70701,27 +70894,21 @@
         "symbolWhich": "Simvol",
         "symbolUsual": "Bu vidjetin özününkü",
         "image": "Şəkil",
-        "imageAbout": "Ən son olanlar siyahıdadır. Başqasını tapmaq üçün axtarın.",
+        "imageAbout": "Fayllarınızdan biri və ya yüklədiyiniz fayl.",
         "imageChoose": "Şəkil seç",
-        "imageNone": "Uyğun şəkil yoxdur.",
-        "imageUpload": "Şəkil yüklə",
         "scene": "3D obyekt",
-        "sceneAbout": ".glb və ya .stl modeli və ya Bragnanın yaratdığı səhnə. Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+        "sceneAbout": "Bir .glb və ya .stl modeli və ya Bragnanın yaratdığı səhnə: fayllarınızdan biri və ya yüklədiyiniz fayl.",
         "sceneChoose": "3D obyekt seç",
-        "sceneNone": "Uyğun 3D obyekt yoxdur.",
-        "sceneUpload": "3D obyekt yüklə",
         "someRows": "{total} sətirdən {shown}.",
         "folder": "Qovluq",
         "folderAbout": "Açıldığı qovluq.",
         "folderChoose": "Qovluq seçin",
-        "folderNone": "Uyğun qovluq yoxdur.",
         "last": "Son qovluğa qayıdın",
         "lastAbout": "Hər cihazda, qaldığınız yerdən yenidən açılır.",
         "what": "Nəyi açır",
         "file": "Fayl",
-        "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+        "fileAbout": "Fayllarınızdan biri və ya yüklədiyiniz fayl.",
         "fileChoose": "Fayl seçin",
-        "fileNone": "Uyğun fayl yoxdur.",
         "placeMore": "“{text}” üçün ünvanları və yerləri axtarın",
         "when": "Hansı günlər",
         "whenTasks": "“Bu gün” gecikmiş tapşırıqları da göstərir. Tarixi olmayan tapşırıqlar yalnız “Hamısı” bölməsindədir.",
@@ -71720,6 +71907,8 @@
         "copyTo": "Պատճենել…",
         "moveTitle": "{count, plural, one {Տեղափոխել # տարր} other {Տեղափոխել # տարր}}",
         "copyTitle": "{count, plural, one {Պատճենել # տարր} other {Պատճենել # տարր}}",
+        "moveHere": "Տեղափոխել այստեղ",
+        "copyHere": "Պատճենել այստեղ",
         "moved": "{count, plural, one {# տարր տեղափոխվեց} other {# տարր տեղափոխվեց}}",
         "copied": "{count, plural, one {# տարր պատճենվեց} other {# տարր պատճենվեց}}",
         "notCopied": "Չպատճենվեց՝ {names}։",
@@ -71737,7 +71926,28 @@
           }
         },
         "holds": "{count, plural, =0 {Դատարկ} one {# տարր} other {# տարր}}",
-        "up": "Մեկ պանակ վեր"
+        "up": "Մեկ պանակ վեր",
+        "space": "Տարածք",
+        "unfit": "Սա այստեղ չի կարող ընտրվել։"
+      },
+      "choose": {
+        "title": {
+          "file": "Ընտրեք ֆայլ",
+          "files": "Ընտրեք ֆայլեր",
+          "folder": "Ընտրեք պանակ"
+        },
+        "do": "Ընտրել",
+        "first": {
+          "file": "Նախ ընտրեք ֆայլ։",
+          "files": "Նախ ընտրեք առնվազն մեկ ֆայլ։",
+          "folder": "Նախ բացեք պանակ։"
+        },
+        "clear": "Մաքրել ընտրությունը",
+        "remove": "Հեռացնել {name}",
+        "full": "{count, plural, one {Ոչ ավելի քան # ֆայլ։} other {Ոչ ավելի քան # ֆայլ։}}",
+        "gone": "Այլևս Ֆայլերում չէ",
+        "yours": "Ձեր ֆայլերից",
+        "personal": "Անձնական"
       }
     },
     "memory": {
@@ -73476,9 +73686,7 @@
       "folder": {
         "label": "Ուր են գնում նրա ֆայլերը",
         "hint": "Այնտեղ ստեղծվում է պանակ հենց այս ներմուծման համար՝ օգնականի անունով, ամսաթվով և ժամով։ Երկու ներմուծումների ֆայլերը երբեք չեն խառնվում։",
-        "newFolder": "Նոր թղթապանակ",
-        "folderName": "Թղթապանակի անուն",
-        "create": "Ստեղծել"
+        "usual": "Սովորական տեղը"
       },
       "cancelling": {
         "title": "Չեղարկել այս ներմուծումը?",
@@ -74593,8 +74801,6 @@
         "off": "Այս Bragnan-ը չի նվագարկում այլ կայքերի տեսանյութեր և երաժշտություն։ Էջը ցուցադրում է հղում, որը բացում է այն։",
         "own": "Տեսանյութ կամ ձայն",
         "choose": "Ընտրեք տեսանյութ կամ ձայն",
-        "none": "Ոչ մի տեսանյութ կամ ձայն չի համապատասխանում։",
-        "upload": "Վերբեռնել տեսանյութ կամ ձայն",
         "gone": "Այս ֆայլն այլևս այնտեղ չէ կամ չի կարող նվագարկվել այստեղ։"
       },
       "lines": {
@@ -74680,8 +74886,6 @@
         "folder": "Պանակ",
         "folderAbout": "Նրա նկարները ցուցադրվում են՝ վերջինից սկսած։ Դրան ավելացված նկարը ինքն իրեն գալիս է այստեղ։",
         "choose": "Ընտրել պանակ",
-        "noFolder": "Ոչ մի պանակ չի համապատասխանում։",
-        "new": "Բացել ձեր ֆայլերը",
         "none": "Այս պանակում դեռ նկար չկա։",
         "more": "{shown}-ը {total} նկարից։ Մյուսները պանակում են։",
         "open": "Բացել «{name}»-ը ձեր ֆայլերում"
@@ -74888,27 +75092,21 @@
         "symbolWhich": "Խորհրդանիշ",
         "symbolUsual": "Այս վիջեթի սովորականը",
         "image": "Նկար",
-        "imageAbout": "Ցուցադրված են ամենավերջինները։ Որոնեք՝ ուրիշը գտնելու համար։",
+        "imageAbout": "Ձեր ֆայլերից մեկը կամ ձեր վերբեռնածը։",
         "imageChoose": "Ընտրել նկար",
-        "imageNone": "Ոչ մի նկար չի համապատասխանում։",
-        "imageUpload": "Վերբեռնել նկար",
         "scene": "3D օբյեկտ",
-        "sceneAbout": ".glb կամ .stl մոդել, կամ Bragnan-ի ստեղծած տեսարան։ Թվարկված են ամենավերջինները։ Որոնեք՝ մեկ ուրիշը գտնելու համար։",
+        "sceneAbout": ".glb կամ .stl մոդել կամ Bragnan-ի ստեղծած տեսարան՝ ձեր ֆայլերից մեկը կամ ձեր վերբեռնածը։",
         "sceneChoose": "Ընտրել 3D օբյեկտ",
-        "sceneNone": "Ոչ մի 3D օբյեկտ չի համապատասխանում։",
-        "sceneUpload": "Վերբեռնել 3D օբյեկտ",
         "someRows": "{shown}՝ {total} տողից։",
         "folder": "Պանակ",
         "folderAbout": "Այն պանակը, որում այն բացվում է։",
         "folderChoose": "Ընտրեք պանակ",
-        "folderNone": "Ոչ մի պանակ չի համապատասխանում։",
         "last": "Վերադարձեք վերջին պանակին",
         "lastAbout": "Յուրաքանչյուր սարքում այն կրկին բացվում է այնտեղ, որտեղ դուք այն թողել էիք։",
         "what": "Ինչ է այն բացում",
         "file": "Ֆայլ",
-        "fileAbout": "Նշված են ամենավերջինները։ Որոնեք՝ մեկ ուրիշը գտնելու համար։",
+        "fileAbout": "Ձեր ֆայլերից մեկը կամ ձեր վերբեռնածը։",
         "fileChoose": "Ընտրեք ֆայլ",
-        "fileNone": "Ոչ մի ֆայլ չի համապատասխանում։",
         "placeMore": "Որոնել հասցեներ և վայրեր «{text}»-ի համար",
         "when": "Ո՞ր օրերը",
         "whenTasks": "«Այսօր»-ը նաև ցույց է տալիս ուշացած առաջադրանքները։ Առանց ամսաթվի առաջադրանքները միայն «Բոլորը»-ում են։",
@@ -75907,6 +76105,8 @@
         "copyTo": "კოპირება…",
         "moveTitle": "{count, plural, one {# ელემენტის გადატანა} other {# ელემენტის გადატანა}}",
         "copyTitle": "{count, plural, one {# ელემენტის კოპირება} other {# ელემენტის კოპირება}}",
+        "moveHere": "აქ გადატანა",
+        "copyHere": "აქ კოპირება",
         "moved": "{count, plural, one {# ელემენტი გადატანილია} other {# ელემენტი გადატანილია}}",
         "copied": "{count, plural, one {# ელემენტი დაკოპირებულია} other {# ელემენტი დაკოპირებულია}}",
         "notCopied": "არ დაკოპირდა: {names}.",
@@ -75924,7 +76124,28 @@
           }
         },
         "holds": "{count, plural, =0 {ცარიელია} one {# ელემენტი} other {# ელემენტი}}",
-        "up": "ერთი საქაღალდით ზემოთ"
+        "up": "ერთი საქაღალდით ზემოთ",
+        "space": "სივრცე",
+        "unfit": "ამის არჩევა აქ შეუძლებელია."
+      },
+      "choose": {
+        "title": {
+          "file": "აირჩიეთ ფაილი",
+          "files": "აირჩიეთ ფაილები",
+          "folder": "აირჩიეთ საქაღალდე"
+        },
+        "do": "არჩევა",
+        "first": {
+          "file": "ჯერ აირჩიეთ ფაილი.",
+          "files": "ჯერ აირჩიეთ მინიმუმ ერთი ფაილი.",
+          "folder": "ჯერ გახსენით საქაღალდე."
+        },
+        "clear": "არჩევანის გასუფთავება",
+        "remove": "{name}-ის წაშლა",
+        "full": "{count, plural, one {არაუმეტეს # ფაილისა.} other {არაუმეტეს # ფაილისა.}}",
+        "gone": "აღარ არის ფაილებში",
+        "yours": "თქვენი ფაილებიდან",
+        "personal": "პირადი"
       }
     },
     "memory": {
@@ -77663,9 +77884,7 @@
       "folder": {
         "label": "სად მიდის მისი ფაილები",
         "hint": "იქ იქმნება საქაღალდე მხოლოდ ამ იმპორტისთვის, ასისტენტის სახელით, თარიღითა და დროით. ორი იმპორტის ფაილები არასოდეს ერევა ერთმანეთს.",
-        "newFolder": "ახალი საქაღალდე",
-        "folderName": "საქაღალდის სახელი",
-        "create": "შექმნა"
+        "usual": "ჩვეული ადგილი"
       },
       "cancelling": {
         "title": "გავაუქმოთ ეს იმპორტი?",
@@ -78780,8 +78999,6 @@
         "off": "ეს Bragnan არ უკრავს სხვა საიტების ვიდეოებსა და მუსიკას. გვერდი აჩვენებს ბმულს, რომელიც მას ხსნის.",
         "own": "ვიდეო ან ხმა",
         "choose": "ვიდეოს ან ხმის არჩევა",
-        "none": "არცერთი ვიდეო ან ხმა არ ემთხვევა.",
-        "upload": "ვიდეოს ან ხმის ატვირთვა",
         "gone": "ეს ფაილი აღარ არსებობს ან აქ ვერ იკვრება."
       },
       "lines": {
@@ -78867,8 +79084,6 @@
         "folder": "საქაღალდე",
         "folderAbout": "მისი სურათები ნაჩვენებია, ბოლო პირველად. მასში დამატებული სურათი აქ თავისით მოდის.",
         "choose": "საქაღალდის არჩევა",
-        "noFolder": "არცერთი საქაღალდე არ ემთხვევა.",
-        "new": "თქვენი ფაილების გახსნა",
         "none": "ამ საქაღალდეში ჯერ არ არის სურათი.",
         "more": "{shown} სურათი {total}-დან. დანარჩენები საქაღალდეშია.",
         "open": "„{name}“-ის გახსნა თქვენს ფაილებში"
@@ -79075,27 +79290,21 @@
         "symbolWhich": "სიმბოლო",
         "symbolUsual": "ამ ვიჯეტის ჩვეულებრივი",
         "image": "სურათი",
-        "imageAbout": "ჩამოთვლილია უახლესები. სხვის მოსაძებნად მოძებნეთ.",
+        "imageAbout": "თქვენი ერთ-ერთი ფაილი ან ფაილი, რომელსაც ატვირთავთ.",
         "imageChoose": "სურათის არჩევა",
-        "imageNone": "არცერთი სურათი არ ემთხვევა.",
-        "imageUpload": "სურათის ატვირთვა",
         "scene": "3D ობიექტი",
-        "sceneAbout": ".glb ან .stl მოდელი, ან სცენა, რომელიც Bragnan-მა შექმნა. ჩამოთვლილია უახლესი. სხვის მოსაძებნად მოძებნეთ.",
+        "sceneAbout": ".glb ან .stl მოდელი, ან Bragnan-ის მიერ შექმნილი სცენა: თქვენი ერთ-ერთი ფაილი ან ფაილი, რომელსაც ატვირთავთ.",
         "sceneChoose": "3D ობიექტის არჩევა",
-        "sceneNone": "არცერთი 3D ობიექტი არ ემთხვევა.",
-        "sceneUpload": "3D ობიექტის ატვირთვა",
         "someRows": "{shown} / {total} სტრიქონი.",
         "folder": "საქაღალდე",
         "folderAbout": "ის, რომელზეც იხსნება.",
         "folderChoose": "საქაღალდის არჩევა",
-        "folderNone": "არცერთი საქაღალდე არ ემთხვევა.",
         "last": "ბოლო საქაღალდეში დაბრუნება",
         "lastAbout": "თითოეულ მოწყობილობაზე, ის კვლავ იხსნება იქ, სადაც დატოვეთ.",
         "what": "რას ხსნის",
         "file": "ფაილი",
-        "fileAbout": "უახლესი ფაილები ჩამოთვლილია. სხვა ფაილის მოსაძებნად მოძებნეთ.",
+        "fileAbout": "თქვენი ერთ-ერთი ფაილი ან ფაილი, რომელსაც ატვირთავთ.",
         "fileChoose": "ფაილის არჩევა",
-        "fileNone": "არცერთი ფაილი არ ემთხვევა.",
         "placeMore": "მისამართებისა და ადგილების მოძებნა „{text}“-ისთვის",
         "when": "რომელი დღეები",
         "whenTasks": "„დღეს“ ასევე აჩვენებს დაგვიანებულ დავალებებს. თარიღის გარეშე დავალებები მხოლოდ „ყველა მათგანში“ არის.",
@@ -80094,6 +80303,8 @@
         "copyTo": "Kopyala…",
         "moveTitle": "{count, plural, one {# öğeyi taşı} other {# öğeyi taşı}}",
         "copyTitle": "{count, plural, one {# öğeyi kopyala} other {# öğeyi kopyala}}",
+        "moveHere": "Buraya taşı",
+        "copyHere": "Buraya kopyala",
         "moved": "{count, plural, one {# öğe taşındı} other {# öğe taşındı}}",
         "copied": "{count, plural, one {# öğe kopyalandı} other {# öğe kopyalandı}}",
         "notCopied": "Kopyalanmadı: {names}.",
@@ -80111,7 +80322,28 @@
           }
         },
         "holds": "{count, plural, =0 {Boş} one {# öğe} other {# öğe}}",
-        "up": "Bir üst klasör"
+        "up": "Bir üst klasör",
+        "space": "Alan",
+        "unfit": "Bu burada seçilemez."
+      },
+      "choose": {
+        "title": {
+          "file": "Bir dosya seçin",
+          "files": "Dosyaları seçin",
+          "folder": "Bir klasör seçin"
+        },
+        "do": "Seç",
+        "first": {
+          "file": "Önce bir dosya seçin.",
+          "files": "Önce en az bir dosya seçin.",
+          "folder": "Önce bir klasör açın."
+        },
+        "clear": "Seçimi temizle",
+        "remove": "{name} öğesini kaldır",
+        "full": "{count, plural, one {En fazla # dosya.} other {En fazla # dosya.}}",
+        "gone": "Artık Dosyalar'da değil",
+        "yours": "Dosyalarınızdan",
+        "personal": "Kişisel"
       }
     },
     "memory": {
@@ -81850,9 +82082,7 @@
       "folder": {
         "label": "Dosyalarının gideceği yer",
         "hint": "Orada yalnızca bu içe aktarma için, asistanın adı, tarih ve saatle bir klasör oluşturulur. İki içe aktarmanın dosyaları asla karışmaz.",
-        "newFolder": "Yeni klasör",
-        "folderName": "Klasör adı",
-        "create": "Oluştur"
+        "usual": "Her zamanki yer"
       },
       "cancelling": {
         "title": "Bu içe aktarma iptal edilsin mi?",
@@ -82967,8 +83197,6 @@
         "off": "Bu Bragnan, diğer sitelerin videolarını ve müziklerini oynatmaz. Sayfa, onu açan bir bağlantı gösterir.",
         "own": "Video veya ses",
         "choose": "Bir video veya ses seçin",
-        "none": "Eşleşen video veya ses yok.",
-        "upload": "Bir video veya ses yükleyin",
         "gone": "Bu dosya artık orada değil veya burada oynatılamıyor."
       },
       "lines": {
@@ -83054,8 +83282,6 @@
         "folder": "Klasör",
         "folderAbout": "Resimleri gösterilir, en sonuncusu ilk sırada. Klasöre eklenen bir resim kendiliğinden buraya gelir.",
         "choose": "Bir klasör seçin",
-        "noFolder": "Eşleşen klasör yok.",
-        "new": "Dosyalarınızı açın",
         "none": "Bu klasörde henüz resim yok.",
         "more": "{total} resimden {shown} tanesi. Diğerleri klasörde.",
         "open": "“{name}” klasörünü dosyalarınızda açın"
@@ -83262,27 +83488,21 @@
         "symbolWhich": "Simge",
         "symbolUsual": "Bu widget'ınki",
         "image": "Resim",
-        "imageAbout": "En son eklenenler listelenir. Başka bir tane bulmak için arayın.",
+        "imageAbout": "Dosyalarınızdan biri veya yüklediğiniz bir dosya.",
         "imageChoose": "Bir resim seç",
-        "imageNone": "Eşleşen resim yok.",
-        "imageUpload": "Resim yükle",
         "scene": "3B nesne",
-        "sceneAbout": "Bir .glb veya .stl modeli ya da Bragnan'ın yaptığı bir sahne. En yeniler listelenir. Başka bir tane bulmak için arayın.",
+        "sceneAbout": "Bir .glb veya .stl modeli ya da Bragnan'ın oluşturduğu bir sahne: dosyalarınızdan biri veya yüklediğiniz bir dosya.",
         "sceneChoose": "Bir 3B nesne seçin",
-        "sceneNone": "Eşleşen 3B nesne yok.",
-        "sceneUpload": "3B nesne yükleyin",
         "someRows": "{total} satırın {shown} tanesi.",
         "folder": "Klasör",
         "folderAbout": "Açıldığı klasör.",
         "folderChoose": "Bir klasör seçin",
-        "folderNone": "Eşleşen klasör yok.",
         "last": "Son klasöre geri dönün",
         "lastAbout": "Her cihazda, bıraktığınız yerden yeniden açılır.",
         "what": "Neyi açar",
         "file": "Dosya",
-        "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
+        "fileAbout": "Dosyalarınızdan biri veya yüklediğiniz bir dosya.",
         "fileChoose": "Bir dosya seçin",
-        "fileNone": "Eşleşen dosya yok.",
         "placeMore": "“{text}” için adres ve yer arayın",
         "when": "Hangi günler",
         "whenTasks": "“Bugün” gecikmiş görevleri de gösterir. Tarihi olmayan görevler yalnızca “Hepsi”nde bulunur.",
@@ -84281,6 +84501,8 @@
         "copyTo": "Копировать в…",
         "moveTitle": "{count, plural, one {Переместить # элемент} few {Переместить # элемента} many {Переместить # элементов} other {Переместить # элементов}}",
         "copyTitle": "{count, plural, one {Копировать # элемент} few {Копировать # элемента} many {Копировать # элементов} other {Копировать # элементов}}",
+        "moveHere": "Переместить сюда",
+        "copyHere": "Копировать сюда",
         "moved": "{count, plural, one {# элемент перемещён} few {# элемента перемещено} many {# элементов перемещено} other {# элементов перемещено}}",
         "copied": "{count, plural, one {# элемент скопирован} few {# элемента скопировано} many {# элементов скопировано} other {# элементов скопировано}}",
         "notCopied": "Не скопировано: {names}.",
@@ -84298,7 +84520,28 @@
           }
         },
         "holds": "{count, plural, =0 {Пусто} one {# элемент} few {# элемента} many {# элементов} other {# элементов}}",
-        "up": "На уровень выше"
+        "up": "На уровень выше",
+        "space": "Пространство",
+        "unfit": "Это нельзя выбрать здесь."
+      },
+      "choose": {
+        "title": {
+          "file": "Выберите файл",
+          "files": "Выберите файлы",
+          "folder": "Выберите папку"
+        },
+        "do": "Выбрать",
+        "first": {
+          "file": "Сначала выберите файл.",
+          "files": "Сначала выберите хотя бы один файл.",
+          "folder": "Сначала откройте папку."
+        },
+        "clear": "Очистить выбор",
+        "remove": "Удалить {name}",
+        "full": "{count, plural, one {Не более # файла.} few {Не более # файлов.} many {Не более # файлов.} other {Не более # файлов.}}",
+        "gone": "Больше не в Файлах",
+        "yours": "Из ваших файлов",
+        "personal": "Личное"
       }
     },
     "memory": {
@@ -86037,9 +86280,7 @@
       "folder": {
         "label": "Куда идут его файлы",
         "hint": "Там создаётся папка только для этого импорта, с именем ассистента, датой и временем. Файлы двух импортов никогда не смешиваются.",
-        "newFolder": "Новая папка",
-        "folderName": "Имя папки",
-        "create": "Создать"
+        "usual": "Обычное место"
       },
       "cancelling": {
         "title": "Отменить этот импорт?",
@@ -87154,8 +87395,6 @@
         "off": "Этот Bragnan не воспроизводит видео и музыку с других сайтов. Страница показывает ссылку, которая их открывает.",
         "own": "Видео или звук",
         "choose": "Выбрать видео или звук",
-        "none": "Нет подходящих видео или звуков.",
-        "upload": "Загрузить видео или звук",
         "gone": "Этот файл больше не существует или не может быть воспроизведён здесь."
       },
       "lines": {
@@ -87241,8 +87480,6 @@
         "folder": "Папка",
         "folderAbout": "Её изображения показываются, начиная с последнего. Добавленное в неё изображение появляется здесь автоматически.",
         "choose": "Выбрать папку",
-        "noFolder": "Нет подходящих папок.",
-        "new": "Открыть ваши файлы",
         "none": "В этой папке пока нет изображений.",
         "more": "{shown} из {total} изображений. Остальные находятся в папке.",
         "open": "Открыть «{name}» в ваших файлах"
@@ -87449,27 +87686,21 @@
         "symbolWhich": "Символ",
         "symbolUsual": "Символ этого виджета",
         "image": "Изображение",
-        "imageAbout": "Показаны самые последние. Найдите другое с помощью поиска.",
+        "imageAbout": "Один из ваших файлов или файл, который вы загрузите.",
         "imageChoose": "Выбрать изображение",
-        "imageNone": "Нет подходящих изображений.",
-        "imageUpload": "Загрузить изображение",
         "scene": "3D-объект",
-        "sceneAbout": "Модель .glb или .stl либо сцена, созданная Bragnan. Перечислены самые последние. Воспользуйтесь поиском, чтобы найти другую.",
+        "sceneAbout": "Модель .glb или .stl либо сцена, созданная Bragnan: один из ваших файлов или файл, который вы загрузите.",
         "sceneChoose": "Выберите 3D-объект",
-        "sceneNone": "Нет подходящих 3D-объектов.",
-        "sceneUpload": "Загрузить 3D-объект",
         "someRows": "{shown} из {total} строк.",
         "folder": "Папка",
         "folderAbout": "Та, в которой он открывается.",
         "folderChoose": "Выбрать папку",
-        "folderNone": "Нет подходящих папок.",
         "last": "Вернуться к последней папке",
         "lastAbout": "На каждом устройстве он снова открывается там, где вы остановились.",
         "what": "Что он открывает",
         "file": "Файл",
-        "fileAbout": "Показаны самые последние. Воспользуйтесь поиском, чтобы найти другой.",
+        "fileAbout": "Один из ваших файлов или файл, который вы загрузите.",
         "fileChoose": "Выбрать файл",
-        "fileNone": "Нет подходящих файлов.",
         "placeMore": "Поиск адресов и мест по запросу «{text}»",
         "when": "Какие дни",
         "whenTasks": "«Сегодня» также показывает просроченные задачи. Задачи без даты есть только в «Все».",
@@ -88468,6 +88699,8 @@
         "copyTo": "Копіювати до…",
         "moveTitle": "{count, plural, one {Перемістити # елемент} few {Перемістити # елементи} many {Перемістити # елементів} other {Перемістити # елементів}}",
         "copyTitle": "{count, plural, one {Копіювати # елемент} few {Копіювати # елементи} many {Копіювати # елементів} other {Копіювати # елементів}}",
+        "moveHere": "Перемістити сюди",
+        "copyHere": "Копіювати сюди",
         "moved": "{count, plural, one {# елемент переміщено} few {# елементи переміщено} many {# елементів переміщено} other {# елементів переміщено}}",
         "copied": "{count, plural, one {# елемент скопійовано} few {# елементи скопійовано} many {# елементів скопійовано} other {# елементів скопійовано}}",
         "notCopied": "Не скопійовано: {names}.",
@@ -88485,7 +88718,28 @@
           }
         },
         "holds": "{count, plural, =0 {Порожньо} one {# елемент} few {# елементи} many {# елементів} other {# елементів}}",
-        "up": "На одну папку вгору"
+        "up": "На одну папку вгору",
+        "space": "Простір",
+        "unfit": "Це не можна вибрати тут."
+      },
+      "choose": {
+        "title": {
+          "file": "Виберіть файл",
+          "files": "Виберіть файли",
+          "folder": "Виберіть папку"
+        },
+        "do": "Вибрати",
+        "first": {
+          "file": "Спочатку виберіть файл.",
+          "files": "Спочатку виберіть принаймні один файл.",
+          "folder": "Спочатку відкрийте папку."
+        },
+        "clear": "Очистити вибір",
+        "remove": "Видалити {name}",
+        "full": "{count, plural, one {Не більше ніж # файл.} few {Не більше ніж # файли.} many {Не більше ніж # файлів.} other {Не більше ніж # файлу.}}",
+        "gone": "Більше немає у Файлах",
+        "yours": "З ваших файлів",
+        "personal": "Особисте"
       }
     },
     "memory": {
@@ -90224,9 +90478,7 @@
       "folder": {
         "label": "Куди йдуть його файли",
         "hint": "Там створюється папка лише для цього імпорту, з назвою асистента, датою й часом. Файли двох імпортів ніколи не змішуються.",
-        "newFolder": "Нова папка",
-        "folderName": "Назва папки",
-        "create": "Створити"
+        "usual": "Звичайне місце"
       },
       "cancelling": {
         "title": "Скасувати цей імпорт?",
@@ -91341,8 +91593,6 @@
         "off": "Цей Bragnan не відтворює відео та музику з інших сайтів. Сторінка показує посилання, яке їх відкриває.",
         "own": "Відео або звук",
         "choose": "Вибрати відео або звук",
-        "none": "Немає жодного відео чи звуку, що відповідає.",
-        "upload": "Завантажити відео або звук",
         "gone": "Цього файлу більше немає або його неможливо відтворити тут."
       },
       "lines": {
@@ -91428,8 +91678,6 @@
         "folder": "Папка",
         "folderAbout": "Її зображення показуються, останнє першим. Зображення, додане до неї, з’являється тут автоматично.",
         "choose": "Вибрати папку",
-        "noFolder": "Жодна папка не підходить.",
-        "new": "Відкрити ваші файли",
         "none": "У цій папці ще немає зображень.",
         "more": "{shown} з {total} зображень. Інші — у папці.",
         "open": "Відкрити «{name}» у ваших файлах"
@@ -91636,27 +91884,21 @@
         "symbolWhich": "Символ",
         "symbolUsual": "Той, що в цього віджета",
         "image": "Зображення",
-        "imageAbout": "Показано найновіші. Скористайтеся пошуком, щоб знайти інше.",
+        "imageAbout": "Один із ваших файлів або файл, який ви завантажите.",
         "imageChoose": "Вибрати зображення",
-        "imageNone": "Жодне зображення не відповідає.",
-        "imageUpload": "Завантажити зображення",
         "scene": "3D-об’єкт",
-        "sceneAbout": "Модель .glb або .stl, або сцена, яку створив Bragnan. Найновіші з них наведено. Скористайтеся пошуком, щоб знайти іншу.",
+        "sceneAbout": "Модель .glb або .stl чи сцена, яку створив Bragnan: один із ваших файлів або файл, який ви завантажите.",
         "sceneChoose": "Вибрати 3D-об’єкт",
-        "sceneNone": "Жоден 3D-об’єкт не відповідає.",
-        "sceneUpload": "Завантажити 3D-об’єкт",
         "someRows": "{shown} з {total} рядків.",
         "folder": "Папка",
         "folderAbout": "Та, у якій він відкривається.",
         "folderChoose": "Вибрати папку",
-        "folderNone": "Жодна папка не відповідає.",
         "last": "Повернутися до останньої папки",
         "lastAbout": "На кожному пристрої вона знову відкривається там, де ви її залишили.",
         "what": "Що він відкриває",
         "file": "Файл",
-        "fileAbout": "Показано найновіші. Скористайтеся пошуком, щоб знайти інший.",
+        "fileAbout": "Один із ваших файлів або файл, який ви завантажите.",
         "fileChoose": "Вибрати файл",
-        "fileNone": "Жоден файл не відповідає.",
         "placeMore": "Шукати адреси та місця за «{text}»",
         "when": "Які дні",
         "whenTasks": "«Сьогодні» також показує прострочені завдання. Завдання без дати є лише в «Усі».",

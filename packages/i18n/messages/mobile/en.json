@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Upload",
+    "phone": "From this phone",
     "uploaded": "{name} uploaded.",
     "empty": "No files here.",
     "root": "Files",

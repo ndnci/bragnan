@@ -3689,8 +3689,6 @@
     "files": "İstinad ediləcək fayllar",
     "filesAbout": "Bragnan sorğu onlarla bağlı olduqda onları oxuyur. Ən çox {$guidanceFiles}.",
     "filesAboutSpace": "Bu iş sahəsinin faylları, onları bütün üzvlər aça bilər. Ən çox {$guidanceFiles}.",
-    "filesPick": "Fayllarınızda axtarın",
-    "filesNone": "Bu adla fayl yoxdur.",
     "tools": "Onsuz nə edir",
     "toolsAbout": "Burada istifadə etmədiyi alətlər, hətta başqa yerdə icazə verilsə belə. Burada seçilən heç nə ona olduğundan çox vermir.",
     "toolsPick": "Alət axtarın",
@@ -4335,7 +4333,6 @@
     "untitled": "Adsız",
     "computed": "Digər sütunlardan hesablanmış",
     "nobody": "Bu məkanda seçmək üçün heç kim yoxdur",
-    "noFile": "Fayl tapılmadı",
     "noTask": "Tapşırıq tapılmadı",
     "noRow": "Uyğun sətir yoxdur.",
     "open": "Aç",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Faylı seçmək üçün üzərinə klikləyin və ya dərhal seçmək üçün iki dəfə klikləyin.",
+        "files": "İstədiyiniz faylları işarələyin.",
+        "folder": "İstədiyiniz qovluğu açın və ya üzərinə klikləyin."
+      },
+      "unfit": "Bu, burada seçilə bilməz."
+    },
+    "choose": {
+      "title": {
+        "file": "Fayl seçin",
+        "files": "Faylları seçin",
+        "folder": "Qovluq seçin"
+      },
+      "do": "Seç",
+      "first": {
+        "file": "Əvvəlcə bir fayl seçin.",
+        "files": "Əvvəlcə ən azı bir fayl seçin.",
+        "folder": "Əvvəlcə bir qovluq açın."
+      },
+      "clear": "Seçimi təmizlə",
+      "remove": "{name} sil",
+      "full": "{count, plural, one {# fayldan çox olmamalıdır.} other {# fayldan çox olmamalıdır.}}",
+      "gone": "Artıq Fayllarda deyil",
+      "computer": "Bu kompüterdən",
+      "yours": "Sizin fayllarınızdan"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Cədvəl",
       "tableHelp": "Faylların CSV faylı, birinci sətirində sütun adları ilə. Cədvəl proqramı CSV olaraq saxlanıla bilər.",
       "tablePlaceholder": "Fayl seçin",
-      "looking": "Fayllarda axtarılır…",
-      "noTable": "Fayllarda bu adda CSV faylı yoxdur.",
       "reading": "Sütunları oxunur…",
       "target": "Nəyi qabaqcadan görmək",
       "targetHelp": "Yeni sətirlər üçün dəyərini bilmək istədiyiniz sütun.",
@@ -10516,9 +10536,6 @@
       "where": "Seçdiyiniz {site} ünvanına gedir, başqa heç yerə yox.",
       "device": "Bu cihazdan seçin",
       "deviceHint": "Səhifəyə {multiple, select, true {fayllar} other {bir fayl}} da atıb yerləşdirə və ya yapışdıra bilərsiniz.",
-      "stored": "Və ya Fayllarınızdan",
-      "storedPlaceholder": "Fayllarınızda axtarın",
-      "none": "Bu adda fayl yoxdur.",
       "give": "Səhifəyə verin",
       "cancel": "Heç nə verməyin",
       "sending": "{name} göndərilir…",
@@ -12572,9 +12589,6 @@
       "rename": "Adını dəyiş",
       "name": "Ad",
       "modifiedOn": "Dəyişdirildi {date}",
-      "file": "Fayl",
-      "pickFile": "Fayl seç",
-      "noFile": "Fayl tapılmadı",
       "copy": "Kopyala",
       "copiedToDrive": "Sürücüyə kopyalandı."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Bu səhifədə olanları köçürür, ölçüsünü dəyişir, dəyişdirir və silir. Hər dəyişiklik dərhal yadda saxlanılır.",
       "new": "Səhifə boş başlayır və ya üzərində artıq vidcetlər olur. Onu yalnız siz görürsünüz.",
       "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
-      "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
-      "uploadMedia": "Video və ya səs fayllarınıza gedir, sonra bu səhifədə görünür.",
-      "uploadScene": "3D obyekt fayllarınıza, sonra bu səhifəyə gedir.",
       "previewFull": "Bu nümunəni pəncərə qədər böyük göstərir. Səhifənizə heç nə əlavə edilmir.",
       "previewAdd": "Bu vidceti səhifənizə qoyur. Şəhər və ya cədvəl kimi seçim lazım olduqda, əvvəlcə onu soruşur.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Simvol",
       "symbolUsual": "Bu vidjetin özününkü",
       "image": "Şəkil",
-      "imageAbout": "Ən son olanlar siyahıdadır. Başqasını tapmaq üçün axtarın.",
+      "imageAbout": "Fayllarınızdan biri və ya yüklədiyiniz fayl.",
       "imageChoose": "Şəkil seç",
-      "imageNone": "Uyğun şəkil yoxdur.",
-      "imageUpload": "Şəkil yüklə",
       "scene": "3D obyekt",
-      "sceneAbout": ".glb və ya .stl modeli və ya Bragnanın yaratdığı səhnə. Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+      "sceneAbout": "Bir .glb və ya .stl modeli və ya Bragnanın yaratdığı səhnə: fayllarınızdan biri və ya yüklədiyiniz fayl.",
       "sceneChoose": "3D obyekt seç",
-      "sceneNone": "Uyğun 3D obyekt yoxdur.",
-      "sceneUpload": "3D obyekt yüklə",
       "someRows": "{total} sətirdən {shown}.",
       "folder": "Qovluq",
       "folderAbout": "Açıldığı qovluq.",
       "folderChoose": "Qovluq seçin",
-      "folderNone": "Uyğun qovluq yoxdur.",
       "last": "Son qovluğa qayıdın",
       "lastAbout": "Hər cihazda, qaldığınız yerdən yenidən açılır.",
       "what": "Nəyi açır",
       "file": "Fayl",
-      "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
+      "fileAbout": "Fayllarınızdan biri və ya yüklədiyiniz fayl.",
       "fileChoose": "Fayl seçin",
-      "fileNone": "Uyğun fayl yoxdur.",
       "placeMore": "“{text}” üçün ünvanları və yerləri axtarın",
       "when": "Hansı günlər",
       "whenTasks": "“Bu gün” gecikmiş tapşırıqları da göstərir. Tarixi olmayan tapşırıqlar yalnız “Hamısı” bölməsindədir.",
@@ -18964,8 +18969,6 @@
       "off": "Bu Bragnan digər saytların videolarını və musiqisini oxutmur. Səhifə onu açan link göstərir.",
       "own": "Video və ya səs",
       "choose": "Video və ya səs seçin",
-      "none": "Uyğun video və ya səs yoxdur.",
-      "upload": "Video və ya səs yükləyin",
       "gone": "Bu fayl artıq orada deyil və ya burada oxudula bilmir."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Qovluq",
       "folderAbout": "Şəkilləri göstərilir, ən sonuncu birinci. Ona əlavə edilən şəkil özü buraya gəlir.",
       "choose": "Qovluq seçin",
-      "noFolder": "Uyğun qovluq yoxdur.",
-      "new": "Fayllarınızı açın",
       "none": "Bu qovluqda hələ şəkil yoxdur.",
       "more": "{total} şəkildən {shown}. Digərləri qovluqdadır.",
       "open": "“{name}” qovluğunu fayllarınızda açın"

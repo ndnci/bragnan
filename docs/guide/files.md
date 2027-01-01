@@ -35,6 +35,18 @@ On a Mac, ⌘ takes the place of Ctrl, Alt (⌥) the one of Ctrl while you drag,
 
 When a name is already in the folder, Bragnan asks: **keep both**, **replace** (the one that was there goes to the trash) or **skip**.
 
+## Choosing a file elsewhere
+
+Wherever Bragnan asks for a file or a folder (the picture of a page, a cell of a table, the folder to move something to…), the same explorer opens in a window. Go to the file and double-click it, or select it
+and press **Choose**. What cannot be chosen there is pale. **Upload** sends one from your computer into the folder that is open, and selects it.
+
+What is only read, such as a bank statement, contacts, a table or a photo for your profile, has two ways:
+
+- **From this computer**: it is sent as it is, and not kept in Files.
+- **From your files**: one that is in Bragnan already. It stays where it is.
+
+The passwords of another application, the key of a bank and the configuration of a VPN are only taken from your device: do not keep them in Files.
+
 ## Ask your assistant to tidy
 
 "Put the invoices of my Documents folder in a folder for each year", "rename this file after what it says", "what is in Trips?": your

@@ -3689,8 +3689,6 @@
     "files": "Filer å vise til",
     "filesAbout": "Bragnan leser dem når en forespørsel handler om dem. {$guidanceFiles} maks.",
     "filesAboutSpace": "Filer i dette området, som alle medlemmene kan åpne. {$guidanceFiles} maks.",
-    "filesPick": "Søk i filene dine",
-    "filesNone": "Ingen fil med dette navnet.",
     "tools": "Hva den gjør uten",
     "toolsAbout": "Verktøy den ikke bruker her, selv når de er tillatt andre steder. Ingenting valgt her gir den mer enn den har.",
     "toolsPick": "Søk etter et verktøy",
@@ -4335,7 +4333,6 @@
     "untitled": "Uten navn",
     "computed": "Beregnet fra de andre kolonnene",
     "nobody": "Ingen å velge i dette området",
-    "noFile": "Ingen fil funnet",
     "noTask": "Ingen oppgave funnet",
     "noRow": "Ingen rad samsvarer.",
     "open": "Åpne",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Klikk på en fil for å velge den, eller dobbeltklikk for å velge den med én gang.",
+        "files": "Merk av filene du vil ha.",
+        "folder": "Åpne mappen du vil ha, eller klikk på den."
+      },
+      "unfit": "Dette kan ikke velges her."
+    },
+    "choose": {
+      "title": {
+        "file": "Velg en fil",
+        "files": "Velg filer",
+        "folder": "Velg en mappe"
+      },
+      "do": "Velg",
+      "first": {
+        "file": "Velg en fil først.",
+        "files": "Velg minst én fil først.",
+        "folder": "Åpne en mappe først."
+      },
+      "clear": "Tøm valget",
+      "remove": "Fjern {name}",
+      "full": "{count, plural, one {Ikke mer enn # fil.} other {Ikke mer enn # filer.}}",
+      "gone": "Ikke lenger i Filer",
+      "computer": "Fra denne datamaskinen",
+      "yours": "Fra dine filer"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Tabell",
       "tableHelp": "En CSV-fil fra Filer, med kolonnenavn i første rad. Et regneark kan lagres som CSV.",
       "tablePlaceholder": "Velg en fil",
-      "looking": "Søker i Filer…",
-      "noTable": "Ingen CSV-fil med dette navnet i Filer.",
       "reading": "Leser kolonnene…",
       "target": "Hva skal forutses",
       "targetHelp": "Kolonne hvis verdi du vil vite for nye rader.",
@@ -10516,9 +10536,6 @@
       "where": "Det du velger, går til {site}, og ingen andre steder.",
       "device": "Velg på denne enheten",
       "deviceHint": "Du kan også slippe eller lime inn {multiple, select, true {filer} other {en fil}} på siden.",
-      "stored": "Eller fra Filene dine",
-      "storedPlaceholder": "Søk i Filene dine",
-      "none": "Ingen fil har dette navnet.",
       "give": "Gi til siden",
       "cancel": "Gi ingenting",
       "sending": "Sender {name}…",
@@ -12572,9 +12589,6 @@
       "rename": "Omdøp",
       "name": "Navn",
       "modifiedOn": "Endret {date}",
-      "file": "Fil",
-      "pickFile": "Velg en fil",
-      "noFile": "Ingen fil funnet",
       "copy": "Kopier",
       "copiedToDrive": "Kopiert til stasjonen."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Flytter, endrer størrelse på, endrer og fjerner det som er på denne siden. Hver endring lagres med en gang.",
       "new": "En side starter tom, eller med widgeter som allerede ligger på den. Bare du ser den.",
       "add": "Setter kalenderen din, en tabell, et notat, en app og mer på denne siden. Det den viser, blir på sitt eget sted.",
-      "upload": "Bildet legges i filene dine og deretter på denne siden.",
-      "uploadMedia": "Videoen eller lyden går til filene dine, og deretter vises den på denne siden.",
-      "uploadScene": "3D-objektet går til filene dine, deretter inn på denne siden.",
       "previewFull": "Viser dette eksempelet så stort som vinduet. Ingenting legges til på siden din.",
       "previewAdd": "Setter denne widgeten på siden din. Når den trenger et valg, for eksempel en by eller en tabell, spør den om det først.",
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Symbol",
       "symbolUsual": "Det til denne widgeten",
       "image": "Bilde",
-      "imageAbout": "De nyeste er listet opp. Søk for å finne et annet.",
+      "imageAbout": "En av filene dine, eller en du laster opp.",
       "imageChoose": "Velg et bilde",
-      "imageNone": "Ingen bilder samsvarer.",
-      "imageUpload": "Last opp et bilde",
       "scene": "3D-objekt",
-      "sceneAbout": "En .glb- eller .stl-modell, eller en scene som Bragnan har laget. De nyeste er listet opp. Søk for å finne en annen.",
+      "sceneAbout": "En .glb- eller .stl-modell, eller en scene som Bragnan har laget: en av filene dine, eller en du laster opp.",
       "sceneChoose": "Velg et 3D-objekt",
-      "sceneNone": "Ingen 3D-objekter samsvarer.",
-      "sceneUpload": "Last opp et 3D-objekt",
       "someRows": "{shown} av {total} rader.",
       "folder": "Mappe",
       "folderAbout": "Mappen den åpnes i.",
       "folderChoose": "Velg en mappe",
-      "folderNone": "Ingen mapper samsvarer.",
       "last": "Gå tilbake til den siste mappen",
       "lastAbout": "På hver enhet åpnes den igjen der du forlot den.",
       "what": "Hva den åpner",
       "file": "Fil",
-      "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
+      "fileAbout": "En av filene dine, eller en du laster opp.",
       "fileChoose": "Velg en fil",
-      "fileNone": "Ingen filer samsvarer.",
       "placeMore": "Søk i adresser og steder etter «{text}»",
       "when": "Hvilke dager",
       "whenTasks": "«I dag» viser også oppgavene som er forsinket. Oppgaver uten dato er bare i «Alle».",
@@ -18964,8 +18969,6 @@
       "off": "Denne Bragnan spiller ikke av videoer og musikk fra andre nettsteder. Siden viser en lenke som åpner den.",
       "own": "Video eller lyd",
       "choose": "Velg en video eller en lyd",
-      "none": "Ingen video eller lyd samsvarer.",
-      "upload": "Last opp en video eller en lyd",
       "gone": "Denne filen er ikke lenger der, eller kan ikke spilles av her."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Mappe",
       "folderAbout": "Bildene i den vises, det siste først. Et bilde som legges til i den, kommer hit av seg selv.",
       "choose": "Velg en mappe",
-      "noFolder": "Ingen mappe samsvarer.",
-      "new": "Åpne filene dine",
       "none": "Ingen bilder i denne mappen ennå.",
       "more": "{shown} av {total} bilder. De andre er i mappen.",
       "open": "Åpne «{name}» i filene dine"

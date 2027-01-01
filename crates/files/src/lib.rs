@@ -250,17 +250,16 @@ async fn path_of(tx: &mut Tx, id: Uuid) -> Result<Vec<Folder>, Error> {
 }
 
 pub async fn list(tx: &mut Tx, q: &Query) -> Result<Listing, Error> {
-    let ws = readable_workspace(tx, q.workspace_id).await?;
     let current = match q.folder_id {
-        Some(id) => {
-            let f = folder(tx, id).await?;
-            if f.workspace_id != ws {
-                return Err(Error::not_found());
-            }
-            Some(f)
-        }
+        Some(id) => Some(folder(tx, id).await?),
         None => None,
     };
+    // A folder says its space itself: a page or a field that shows one knows nothing else of it.
+    let asked = q.workspace_id.or(current.as_ref().map(|f| f.workspace_id));
+    let ws = readable_workspace(tx, asked).await?;
+    if current.as_ref().is_some_and(|f| f.workspace_id != ws) {
+        return Err(Error::not_found());
+    }
     let path = match &current {
         Some(f) => path_of(tx, f.id).await?,
         None => Vec::new(),

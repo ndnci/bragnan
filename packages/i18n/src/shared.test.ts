@@ -53,13 +53,13 @@ interface Web {
   work: { use: Texts };
   serverTerminal: Texts;
   healthData: Texts & { days: Texts };
-  files: Texts & { linked: Texts; comments: Texts; explorer: Texts };
+  files: Texts & { linked: Texts; comments: Texts; explorer: Texts; choose: Texts };
   menu: { items: { tables: { label: string }; spaces: { label: string } } };
   spaces: Texts;
   automations: Texts;
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
   tips: { pages: Texts; goal: Record<string, string>; spaces: Texts };
-  workspaces: { symbols: Texts };
+  workspaces: { symbols: Texts; personal: string };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; looks: Texts; empty: string; none: { about: string } };
   corrections: { proposals: Texts };
@@ -167,8 +167,12 @@ function shared() {
               ),
               explorer: only(
                 web.files.explorer,
-                "moveTo copyTo moveTitle copyTitle moved copied notCopied noRecent taken holds up",
+                "moveTo copyTo moveTitle copyTitle moveHere copyHere moved copied notCopied noRecent taken holds up space unfit",
               ),
+              choose: {
+                ...only(web.files.choose, "title do first clear remove full gone yours"),
+                personal: web.workspaces.personal,
+              },
             },
             memory: web.memory.statuses,
             habits: {
@@ -335,8 +339,7 @@ function shared() {
                 "title intro choose all none nothing secrets secretsIntro asProvider kept run cancel programs programsIntro programOff",
               ),
               folder: {
-                ...only(web.agentImports.folder, "label hint"),
-                ...only(web.files, "newFolder folderName create"),
+                ...only(web.agentImports.folder, "label hint usual"),
               },
               cancelling: web.confirms.importing,
               report: only(web.agentImports.report, "title failed paused byHand left filesKnown programs"),

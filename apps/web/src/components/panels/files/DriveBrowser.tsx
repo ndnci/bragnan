@@ -22,7 +22,6 @@ import {
   IconUpload,
   IconX,
 } from "@tabler/icons-react";
-import { isAsking } from "@bragnan/client/asking";
 import { ApiError } from "@bragnan/sdk";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
@@ -36,7 +35,6 @@ import {
   useDriveItems,
   useDriveSearch,
   useExportToDrive,
-  useFiles,
   useImportFromDrive,
   useRenameDriveItem,
   type Drive,
@@ -46,12 +44,12 @@ import {
 import { usePanelPage } from "@/lib/scrollMemory";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useUi, usePanelRoute } from "@/lib/store";
+import { ChooseWindow } from "../../files/ChooseFile";
 import { DisabledReason, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
 import { FileIcon } from "./Rows";
 import { formatBytes } from "./format";
-import { Select } from "../../Select";
 
 type Crumb = { id: string; name: string };
 
@@ -192,6 +190,7 @@ function Actions({ drive, folder, readOnly }: { drive: Drive; folder: string; re
   const t = useTranslations("drives.browser");
   const qc = useQueryClient();
   const notify = useDriveNotify();
+  const copy = useExportToDrive();
   const [copying, setCopying] = useState(false);
   const [uploads, setUploads] = useState<{ name: string; progress: number }[]>([]);
   const upload = async (files: File[]) => {
@@ -241,9 +240,28 @@ function Actions({ drive, folder, readOnly }: { drive: Drive; folder: string; re
           </DisabledReason>
         )}
       </FileButton>
-      <FormModal opened={copying} onClose={() => setCopying(false)} title={t("copyFromFiles")} size="md">
-        <CopyFromFiles drive={drive} folder={folder} onDone={() => setCopying(false)} />
-      </FormModal>
+      <ChooseWindow
+        what="file"
+        opened={copying}
+        onClose={() => setCopying(false)}
+        title={t("copyFromFiles")}
+        note={t("copyFromFilesIntro")}
+        confirm={t("copy")}
+        busy={copy.isPending}
+        onFiles={([file]) =>
+          file &&
+          copy.mutate(
+            { id: drive.id, file_id: file.id, folder },
+            {
+              onSuccess: () => {
+                notify.saved(t("copiedToDrive"));
+                setCopying(false);
+              },
+              onError: notify.error,
+            },
+          )
+        }
+      />
     </>
   );
 }
@@ -419,53 +437,3 @@ function RenameItem({ drive, entry, onDone }: { drive: Drive; entry: DriveEntry;
 }
 
 /** Copies one of Bragnan's files into the drive's current folder. */
-function CopyFromFiles({ drive, folder, onDone }: { drive: Drive; folder: string; onDone: () => void }) {
-  const t = useTranslations("drives.browser");
-  const notify = useDriveNotify();
-  const copy = useExportToDrive();
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 250);
-  const files = useFiles(q ? { q } : {});
-  const [picked, setPicked] = useState<string | null>(null);
-  const options = (files.data?.files ?? [])
-    .filter((f) => f.scan_status !== "infected")
-    .map((f) => ({ value: f.id, label: f.name }));
-  return (
-    <form
-      className="flex flex-col gap-3"
-      aria-label={t("copyFromFiles")}
-      onSubmit={(ev) => {
-        ev.preventDefault();
-        if (!picked) return;
-        copy.mutate(
-          { id: drive.id, file_id: picked, folder },
-          {
-            onSuccess: () => {
-              notify.saved(t("copiedToDrive"));
-              onDone();
-            },
-            onError: notify.error,
-          },
-        );
-      }}
-    >
-      <p className="m-0 text-xs text-muted">{t("copyFromFilesIntro")}</p>
-      <Select
-        label={t("file")}
-        placeholder={t("pickFile")}
-        searchValue={search}
-        onSearchChange={setSearch}
-        searching={search.trim() !== q || isAsking(files)}
-        data={options}
-        value={picked}
-        onChange={setPicked}
-        nothingFoundMessage={t("noFile")}
-      />
-      <FormActions onCancel={onDone}>
-        <SubmitButton disabled={!picked} reason={t("pickFile")} loading={copy.isPending}>
-          {t("copy")}
-        </SubmitButton>
-      </FormActions>
-    </form>
-  );
-}

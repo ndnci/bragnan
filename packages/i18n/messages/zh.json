@@ -3689,8 +3689,6 @@
     "files": "要引用的文件",
     "filesAbout": "当请求涉及这些文件时，Bragnan 会读取它们。最多 {$guidanceFiles} 个。",
     "filesAboutSpace": "此空间的文件，其成员均可打开。最多 {$guidanceFiles} 个。",
-    "filesPick": "搜索您的文件",
-    "filesNone": "没有此名称的文件。",
     "tools": "不使用的工具",
     "toolsAbout": "它在此处不使用的工具，即使它们在其他地方被允许使用。此处选择的任何内容都不会让它获得比现有更多的权限。",
     "toolsPick": "搜索工具",
@@ -4335,7 +4333,6 @@
     "untitled": "无名称",
     "computed": "根据其他列计算",
     "nobody": "此空间中无人可选",
-    "noFile": "未找到文件",
     "noTask": "未找到任务",
     "noRow": "没有匹配的行。",
     "open": "打开",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "单击文件以选中它，或双击直接选择。",
+        "files": "勾选您想要的文件。",
+        "folder": "打开您想要的文件夹，或单击它。"
+      },
+      "unfit": "此处无法选择此项。"
+    },
+    "choose": {
+      "title": {
+        "file": "选择文件",
+        "files": "选择文件",
+        "folder": "选择文件夹"
+      },
+      "do": "选择",
+      "first": {
+        "file": "请先选择一个文件。",
+        "files": "请先选择至少一个文件。",
+        "folder": "请先打开一个文件夹。"
+      },
+      "clear": "清除选择",
+      "remove": "移除 {name}",
+      "full": "{count, plural, one {不超过 # 个文件。} other {不超过 # 个文件。}}",
+      "gone": "已不在文件中",
+      "computer": "来自此计算机",
+      "yours": "来自您的文件"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "表格",
       "tableHelp": "一个 CSV 文件，第一行包含列名。电子表格可以另存为 CSV。",
       "tablePlaceholder": "选择文件",
-      "looking": "正在“文件”中查找…",
-      "noTable": "文件中没有与此名称匹配的CSV文件。",
       "reading": "正在读取其列…",
       "target": "预测目标",
       "targetHelp": "您想要为新行获知其值的列。",
@@ -10516,9 +10536,6 @@
       "where": "您选择的内容只会发送给 {site}，不会发送到其他地方。",
       "device": "在此设备上选择",
       "deviceHint": "您也可以将{multiple, select, true {文件} other {一个文件}}拖放或粘贴到页面上。",
-      "stored": "或从您的文件中选择",
-      "storedPlaceholder": "搜索您的文件",
-      "none": "没有文件使用此名称。",
       "give": "提供给页面",
       "cancel": "不提供",
       "sending": "正在发送 {name}…",
@@ -12572,9 +12589,6 @@
       "rename": "重命名",
       "name": "名称",
       "modifiedOn": "修改于 {date}",
-      "file": "文件",
-      "pickFile": "选择文件",
-      "noFile": "未找到文件",
       "copy": "复制",
       "copiedToDrive": "已复制到驱动器。"
     }
@@ -17885,9 +17899,6 @@
       "arrange": "移动、调整大小、更改和移除此页面上的内容。每次更改都会立即保存。",
       "new": "页面初始为空，或已带有小组件。只有您能看到它。",
       "add": "将您的日历、表格、笔记、应用等放到此页面上。它显示的内容仍留在原处。",
-      "upload": "图片会保存到您的文件中，然后显示在此页面上。",
-      "uploadMedia": "视频或声音会保存到您的文件中，然后显示在此页面上。",
-      "uploadScene": "3D 对象会进入您的文件，然后显示在此页面上。",
       "previewFull": "以与窗口一样大的尺寸显示此示例。不会向您的页面添加任何内容。",
       "previewAdd": "将此小组件放到您的页面上。当它需要做出选择（例如城市或表格）时，会先询问您。",
       "askNew": "清空此小组件以处理另一个主题。对话仍保留在您的请求中。",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "符号",
       "symbolUsual": "此小组件的符号",
       "image": "图片",
-      "imageAbout": "列出了最近的图片。搜索以查找另一张图片。",
+      "imageAbout": "您的某个文件，或您上传的文件。",
       "imageChoose": "选择图片",
-      "imageNone": "没有匹配的图片。",
-      "imageUpload": "上传图片",
       "scene": "3D 对象",
-      "sceneAbout": "一个 .glb 或 .stl 模型，或 Bragnan 制作的场景。会列出最近的对象。搜索可查找另一个。",
+      "sceneAbout": "一个 .glb 或 .stl 模型，或 Bragnan 制作的场景：您的某个文件，或您上传的文件。",
       "sceneChoose": "选择 3D 对象",
-      "sceneNone": "没有匹配的 3D 对象。",
-      "sceneUpload": "上传 3D 对象",
       "someRows": "{total} 行中的 {shown} 行。",
       "folder": "文件夹",
       "folderAbout": "它打开时所在的文件夹。",
       "folderChoose": "选择文件夹",
-      "folderNone": "没有匹配的文件夹。",
       "last": "返回上一个文件夹",
       "lastAbout": "在每台设备上，它都会在您上次离开的位置重新打开。",
       "what": "打开的内容",
       "file": "文件",
-      "fileAbout": "已列出最近的文件。搜索可查找其他文件。",
+      "fileAbout": "您的某个文件，或您上传的文件。",
       "fileChoose": "选择文件",
-      "fileNone": "没有匹配的文件。",
       "placeMore": "搜索“{text}”的地址和地点",
       "when": "哪些天",
       "whenTasks": "“今天”也会显示已逾期的任务。没有日期的任务只出现在“全部”中。",
@@ -18964,8 +18969,6 @@
       "off": "此 Bragnan 不播放其他网站的视频和音乐。页面会显示一个打开它的链接。",
       "own": "视频或声音",
       "choose": "选择视频或声音",
-      "none": "没有匹配的视频或声音。",
-      "upload": "上传视频或声音",
       "gone": "此文件已不存在，或无法在此处播放。"
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "文件夹",
       "folderAbout": "其中的图片会显示，最后一张排在最前。添加到其中的图片会自动出现在这里。",
       "choose": "选择文件夹",
-      "noFolder": "没有匹配的文件夹。",
-      "new": "打开您的文件",
       "none": "此文件夹中还没有图片。",
       "more": "已显示 {shown} 张图片，共 {total} 张。其余图片在文件夹中。",
       "open": "在您的文件中打开“{name}”"

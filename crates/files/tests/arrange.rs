@@ -320,6 +320,12 @@ async fn to_another_space_it_is_copied_then_leaves() {
     assert_eq!(d.names(club, Some(there)).await, ["rules.txt"]);
     assert_eq!(d.words(done.files[0]).await, "be on time");
     assert!(d.names(d.space, None).await.is_empty());
+    // A page shows a folder by its id alone: the space is the one it is in.
+    let alone = Query {
+        folder_id: Some(there),
+        ..Query::default()
+    };
+    assert_eq!(d.list(&alone).await.workspace_id, club);
 
     // Somebody who may only read there puts nothing in it.
     sqlx::query("UPDATE memberships SET role = 'viewer' WHERE workspace_id = $1")

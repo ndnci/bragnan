@@ -3689,8 +3689,6 @@
     "files": "Files to refer to",
     "filesAbout": "Bragnan reads them when a request is about them. {$guidanceFiles} at most.",
     "filesAboutSpace": "Files of this space, which its members can all open. {$guidanceFiles} at most.",
-    "filesPick": "Search your files",
-    "filesNone": "No file with this name.",
     "tools": "What it does without",
     "toolsAbout": "Tools it does not use here, even when they are allowed elsewhere. Nothing chosen here gives it more than it has.",
     "toolsPick": "Search a tool",
@@ -4335,7 +4333,6 @@
     "untitled": "Without a name",
     "computed": "Computed from the other columns",
     "nobody": "Nobody to choose in this space",
-    "noFile": "No file found",
     "noTask": "No task found",
     "noRow": "No row matches.",
     "open": "Open",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Click a file to select it, or double-click to choose it at once.",
+        "files": "Tick the files you want.",
+        "folder": "Open the folder you want, or click it."
+      },
+      "unfit": "This cannot be chosen here."
+    },
+    "choose": {
+      "title": {
+        "file": "Choose a file",
+        "files": "Choose files",
+        "folder": "Choose a folder"
+      },
+      "do": "Choose",
+      "first": {
+        "file": "Select a file first.",
+        "files": "Select at least one file first.",
+        "folder": "Open a folder first."
+      },
+      "clear": "Clear the choice",
+      "remove": "Remove {name}",
+      "full": "{count, plural, one {No more than # file.} other {No more than # files.}}",
+      "gone": "No longer in Files",
+      "computer": "From this computer",
+      "yours": "From your files"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Table",
       "tableHelp": "A CSV file of Files, with the names of the columns in its first row. A spreadsheet can be saved as CSV.",
       "tablePlaceholder": "Choose a file",
-      "looking": "Looking in Files…",
-      "noTable": "No CSV file with this name in Files.",
       "reading": "Reading its columns…",
       "target": "What to foresee",
       "targetHelp": "The column whose value you want to know for new rows.",
@@ -10516,9 +10536,6 @@
       "where": "What you choose goes to {site}, and nowhere else.",
       "device": "Choose on this device",
       "deviceHint": "You can also drop or paste {multiple, select, true {some files} other {a file}} on the page.",
-      "stored": "Or from your Files",
-      "storedPlaceholder": "Search your Files",
-      "none": "No file has this name.",
       "give": "Give to the page",
       "cancel": "Give nothing",
       "sending": "Sending {name}…",
@@ -12572,9 +12589,6 @@
       "rename": "Rename",
       "name": "Name",
       "modifiedOn": "Modified {date}",
-      "file": "File",
-      "pickFile": "Choose a file",
-      "noFile": "No file found",
       "copy": "Copy",
       "copiedToDrive": "Copied to the drive."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Moves, resizes, changes and removes what is on this page. Each change is saved at once.",
       "new": "A page starts empty, or with widgets already on it. Only you see it, until you share it.",
       "add": "Puts your calendar, a table, a note, an app and more on this page. What it shows stays in its own place.",
-      "upload": "The picture goes to your files, then on this page.",
-      "uploadMedia": "The video or the sound goes to your files, then on this page.",
-      "uploadScene": "The 3D object goes to your files, then on this page.",
       "previewFull": "Shows this example as large as the window. Nothing is added to your page.",
       "previewAdd": "Puts this widget on your page. When it needs a choice, such as a city or a table, it asks for it first.",
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Symbol",
       "symbolUsual": "The one of this widget",
       "image": "Picture",
-      "imageAbout": "The most recent ones are listed. Search to find another one.",
+      "imageAbout": "One of your files, or one you upload.",
       "imageChoose": "Choose a picture",
-      "imageNone": "No picture matches.",
-      "imageUpload": "Upload a picture",
       "scene": "3D object",
-      "sceneAbout": "A .glb or .stl model, or a scene that Bragnan made. The most recent ones are listed. Search to find another one.",
+      "sceneAbout": "A .glb or .stl model, or a scene that Bragnan made: one of your files, or one you upload.",
       "sceneChoose": "Choose a 3D object",
-      "sceneNone": "No 3D object matches.",
-      "sceneUpload": "Upload a 3D object",
       "someRows": "{shown} of {total} rows.",
       "folder": "Folder",
       "folderAbout": "The one it opens on.",
       "folderChoose": "Choose a folder",
-      "folderNone": "No folder matches.",
       "last": "Come back to the last folder",
       "lastAbout": "On each device, it opens again where you left it.",
       "what": "What it opens",
       "file": "File",
-      "fileAbout": "The most recent ones are listed. Search to find another one.",
+      "fileAbout": "One of your files, or one you upload.",
       "fileChoose": "Choose a file",
-      "fileNone": "No file matches.",
       "placeMore": "Search addresses and places for “{text}”",
       "when": "Which days",
       "whenTasks": "“Today” also shows the tasks that are late. Tasks without a date are only in “All of them”.",
@@ -18964,8 +18969,6 @@
       "off": "This Bragnan does not play videos and music of other sites. The page shows a link that opens it.",
       "own": "Video or sound",
       "choose": "Choose a video or a sound",
-      "none": "No video or sound matches.",
-      "upload": "Upload a video or a sound",
       "gone": "This file is no longer there, or cannot be played here."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Folder",
       "folderAbout": "Its pictures are shown, the last one first. A picture added to it comes here by itself.",
       "choose": "Choose a folder",
-      "noFolder": "No folder matches.",
-      "new": "Open your files",
       "none": "No picture in this folder yet.",
       "more": "{shown} of {total} pictures. The others are in the folder.",
       "open": "Open “{name}” in your files"

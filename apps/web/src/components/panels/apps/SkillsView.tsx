@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion, Button, FileButton, SegmentedControl, Switch, TextInput, Textarea } from "@mantine/core";
+import { Accordion, Button, SegmentedControl, Switch, TextInput, Textarea } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconArrowLeft, IconDownload, IconPlus, IconSearch, IconUpload } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
@@ -17,6 +17,7 @@ import {
   useUpdateSkill,
   type Skill,
 } from "@/lib/api";
+import { GiveFile } from "../../files/ChooseFile";
 import { DisabledReason, InfoBadge, Explained } from "../../Explain";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { usePanelPage } from "@/lib/scrollMemory";
@@ -137,7 +138,7 @@ function MySkills({ views }: { views: ReactNode }) {
         actions={
           <>
             <ShowHow />
-            <FileButton
+            <GiveFile
               accept=".md,.zip,text/markdown,text/plain,application/zip"
               onChange={(file) =>
                 file &&
@@ -161,7 +162,7 @@ function MySkills({ views }: { views: ReactNode }) {
                   {t("import")}
                 </Button>
               )}
-            </FileButton>
+            </GiveFile>
             <Button
               size="compact-sm"
               leftSection={<IconPlus size={14} aria-hidden="true" />}

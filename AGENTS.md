@@ -181,6 +181,11 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     `SideTabs` (`apps/web/src/components/SideTabs.tsx`), and `ListMenu` with `useWayBack` in the phone app
     (`apps/mobile/src/ui/ListMenu.tsx`): never Mantine's `Tabs`, nor a line that slides sideways. `apps/web/src/lib/sideTabs.test.ts` and
     `apps/mobile/tests/menus.test.mjs` check. Choosing a value, a filter, or how the same things are shown is not a menu.
+20. **Files**: a file or a folder is chosen in the explorer of Files (ADR-0300), never in a list of its own, nor with a field of the browser. What
+    stays in Files: `ChooseFile`, `ChooseFiles`, `ChooseFolder`; what is only read, an import above all: `GiveFile`, in the place of Mantine's `FileButton`, which
+    offers this computer and the files of Bragnan, and keeps nothing (`apps/web/src/components/files/ChooseFile.tsx`). In the phone app they are in
+    `apps/mobile/src/ui/files/Choose.tsx`. A file that holds secrets comes from the device only. `apps/web/src/lib/fileChoices.test.ts` and
+    `apps/mobile/tests/fileChoices.test.mjs` refuse the rest: an exception is written there with its reason.
 
 ## Disk space
 

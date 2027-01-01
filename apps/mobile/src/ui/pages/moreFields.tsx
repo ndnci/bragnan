@@ -17,6 +17,7 @@ import {
 import { unwrap } from "@bragnan/sdk";
 import { usePages, type Page } from "@/pages";
 import { useApi, useApp } from "@/state";
+import { ChooseFolder } from "../files/Choose";
 import { Actions, Button, Field, IconButton, Label, Note, Notice } from "../kit";
 import { Pick } from "../Pick";
 import { Segments } from "../Segments";
@@ -298,25 +299,13 @@ function DataTarget({ button: b, n, onChange }: Aim) {
 /** The folder whose pictures an album shows. */
 export function AlbumField({ config, onChange }: Part) {
   const t = useTranslations("shared.pages.album");
-  const api = useApi();
-  const { instance } = useApp();
-  const folders =
-    useQuery({
-      queryKey: ["folders", instance?.id],
-      queryFn: () => unwrap(api.GET("/api/v1/folders")),
-    }).data ?? [];
-  const parent = (id?: string | null) => folders.find((f) => f.id === id)?.name;
   return (
-    <View style={styles.field}>
-      <Label>{t("folder")}</Label>
-      <Pick
-        label={t("folder")}
-        options={folders.map((f) => ({ value: f.id, label: f.name, note: parent(f.parent_id) }))}
-        chosen={config.folder_id ? [config.folder_id] : []}
-        onChange={([folder_id]) => onChange(folder_id ? { folder_id } : {})}
-      />
-      <Note>{t("folderAbout")}</Note>
-    </View>
+    <ChooseFolder
+      label={t("folder")}
+      about={t("folderAbout")}
+      value={config.folder_id}
+      onChange={(folder_id) => onChange(folder_id ? { folder_id } : {})}
+    />
   );
 }
 

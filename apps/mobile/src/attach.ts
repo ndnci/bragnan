@@ -130,6 +130,35 @@ export async function pickFiles(multiple = true): Promise<PhoneFile[]> {
   );
 }
 
+/** Files that are in Bragnan already, read onto the phone to be given to something else. */
+export async function fromFiles(
+  session: Session,
+  files: readonly Schemas["FileEntry"][],
+): Promise<PhoneFile[]> {
+  return Promise.all(
+    files.map(async (f, i) => {
+      const copy = new File(Paths.cache, `given-${Date.now()}-${i}`);
+      const url = `${session.instance.url}/api/v1/files/${encodeURIComponent(f.id)}/content`;
+      if (isDemo(session)) {
+        const r = await session.fetch(url);
+        if (!r.ok) throw new ApiError(r.status, undefined);
+        copy.write(new Uint8Array(await r.arrayBuffer()));
+      } else {
+        await File.downloadFileAsync(url, copy, {
+          headers: { authorization: `Bearer ${await session.accessToken()}` },
+        });
+      }
+      return {
+        uri: copy.uri,
+        name: f.name,
+        type: f.mime,
+        size: f.size,
+        lastModified: new Date(f.updated_at).getTime(),
+      };
+    }),
+  );
+}
+
 /** A pasted text kept aside, as a text file. */
 export function textFile(name: string, text: string): PhoneFile {
   const file = new File(Paths.cache, `pasted-${Date.now()}.txt`);

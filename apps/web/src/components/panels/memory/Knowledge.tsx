@@ -1,7 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import { ActionIcon, Button, FileButton, Highlight, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Highlight, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconDownload, IconListDetails, IconSearch, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -15,6 +15,7 @@ import {
   useSourceChunks,
 } from "@/lib/api";
 import { excerpt, queryWords } from "@/lib/passage";
+import { GiveFile } from "../../files/ChooseFile";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, ListSkeleton, useNotify } from "../ui";
@@ -78,7 +79,7 @@ function Base({ workspace, name }: { workspace: string; name: string }) {
         title={t("titleOf", { space: name })}
         intro={t("intro")}
         actions={
-          <FileButton
+          <GiveFile
             accept={accept}
             onChange={(file) => {
               if (!file) return;
@@ -105,7 +106,7 @@ function Base({ workspace, name }: { workspace: string; name: string }) {
                 </Button>
               </DisabledReason>
             )}
-          </FileButton>
+          </GiveFile>
         }
       >
         {!base.data ? (

@@ -22,6 +22,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { cleanExtension, EXTENSIONS, type ExtensionGroup } from "@/lib/extensions";
 import { rich } from "@/lib/rich";
+import { ChooseFolder } from "../../files/ChooseFile";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { useCurrentWorkspace } from "../../WorkspaceIcon";
@@ -109,7 +110,6 @@ export function Sorting({ workspace }: { workspace?: string }) {
           <RuleForm
             rule={editing === "new" ? undefined : editing}
             workspace={workspace}
-            folders={paths}
             onDone={() => setEditing(null)}
           />
         </FormModal>
@@ -223,17 +223,7 @@ function RuleRow({ rule, folder, onEdit }: { rule: FileRule; folder: string; onE
   );
 }
 
-function RuleForm({
-  rule,
-  workspace,
-  folders,
-  onDone,
-}: {
-  rule?: FileRule;
-  workspace?: string;
-  folders: { value: string; label: string }[];
-  onDone: () => void;
-}) {
+function RuleForm({ rule, workspace, onDone }: { rule?: FileRule; workspace?: string; onDone: () => void }) {
   const t = useTranslations("files.sorting");
   const tc = useTranslations();
   const notify = useNotify();
@@ -347,9 +337,9 @@ function RuleForm({
       <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
         <legend className="mb-1 p-0 text-sm font-medium">{t("fields.then")}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Select
+          <ChooseFolder
             label={t("fields.folder")}
-            data={folders}
+            workspace={workspace}
             value={form.target_folder_id || null}
             onChange={(v) => set({ target_folder_id: v ?? "" })}
             required

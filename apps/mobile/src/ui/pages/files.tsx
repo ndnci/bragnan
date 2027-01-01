@@ -4,19 +4,16 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { isAsking } from "@bragnan/client/asking";
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
-import { folderPaths } from "@bragnan/client/folders";
 import { inUnit } from "@bragnan/client/measure";
 import type { TileConfig } from "@bragnan/client/pages";
 import { unwrap } from "@bragnan/sdk";
 import { keepFolder, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
-import { useFailure } from "../failure";
 import { FileMark } from "../FileMark";
+import { ChooseFile, ChooseFolder } from "../files/Choose";
 import { Icon } from "../icons";
-import { Label, Note, Notice, Row, Toggle } from "../kit";
-import { Pick, PickFound } from "../Pick";
+import { Label, Note, Row, Toggle } from "../kit";
 import { Picture } from "../pictures";
 import { Segments } from "../Segments";
 import { SkeletonRows } from "../Skeleton";
@@ -203,51 +200,19 @@ function OneFolder({ id, tone }: { id: string; tone: string }) {
   );
 }
 
-/** The folders of the person, each with its way; `root` adds all of the files. */
-function FolderPick({
-  root,
-  value,
-  onChange,
-}: {
-  root?: boolean;
-  value?: string;
-  onChange: (folder: string | undefined) => void;
-}) {
-  const t = useTranslations("shared.pages.tile");
-  const all = useTranslations("files")("root");
-  const failure = useFailure();
-  const api = useApi();
-  const { instance } = useApp();
-  const folders = useQuery({
-    queryKey: ["files", instance?.id, "folders"],
-    queryFn: () => unwrap(api.GET("/api/v1/folders", { params: { query: {} } })),
-  });
-  return (
-    <>
-      <Label>{t("folder")}</Label>
-      <Pick
-        label={t("folder")}
-        options={[...(root ? [{ value: ROOT, label: all }] : []), ...folderPaths(folders.data ?? [])]}
-        chosen={value ? [value] : root ? [ROOT] : []}
-        onChange={([one]) => onChange(one || undefined)}
-      />
-      {folders.isError && <Notice tone="danger">{failure(folders.error)}</Notice>}
-    </>
-  );
-}
-
 export function FolderFields({ config, onChange }: Part) {
   const t = useTranslations("shared.pages.tile");
   return (
     <View style={own.field}>
-      <FolderPick
+      <ChooseFolder
         root
+        label={t("folder")}
+        about={t("folderAbout")}
         value={config.folder_id}
         onChange={(folder_id) =>
           onChange({ ...(folder_id && { folder_id }), ...(config.last && { last: true }) })
         }
       />
-      <Note>{t("folderAbout")}</Note>
       <Row>
         <View style={own.said}>
           <Label>{t("last")}</Label>
@@ -267,24 +232,7 @@ export function FolderFields({ config, onChange }: Part) {
 
 export function FileFields({ config, onChange }: Part) {
   const t = useTranslations("shared.pages.tile");
-  const failure = useFailure();
-  const api = useApi();
-  const { instance } = useApp();
   const [what, setWhat] = useState<"file" | "folder">(config.folder_id ? "folder" : "file");
-  const [q, setQ] = useState("");
-  const [name, setName] = useState("");
-  const id = config.file_id;
-  const found = useQuery({
-    queryKey: ["files", instance?.id, "choice", q],
-    placeholderData: keepPreviousData,
-    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q ? { q } : { recent: true } } })),
-  });
-  const chosen = useQuery({
-    queryKey: ["files", instance?.id, "one", id],
-    enabled: !!id && !name,
-    queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id: id! } } })),
-  });
-  const files = found.data?.files ?? [];
   return (
     <View style={own.field}>
       <Segments
@@ -296,32 +244,22 @@ export function FileFields({ config, onChange }: Part) {
         ]}
         onChange={(now) => {
           setWhat(now);
-          setName("");
           onChange({});
         }}
       />
       {what === "folder" ? (
-        <FolderPick
+        <ChooseFolder
+          label={t("folder")}
           value={config.folder_id}
           onChange={(folder_id) => onChange(folder_id ? { folder_id } : {})}
         />
       ) : (
-        <>
-          <Label>{t("file")}</Label>
-          <PickFound
-            label={t("file")}
-            value={id ? name || chosen.data?.name || "" : ""}
-            nothing={found.isError ? failure(found.error) : t("fileNone")}
-            searching={isAsking(found)}
-            options={files.map((f) => ({ value: f.id, label: f.name }))}
-            onSearch={setQ}
-            onPick={(file_id) => {
-              setName(files.find((f) => f.id === file_id)?.name ?? "");
-              onChange({ file_id });
-            }}
-          />
-          <Note>{t("fileAbout")}</Note>
-        </>
+        <ChooseFile
+          label={t("file")}
+          about={t("fileAbout")}
+          value={config.file_id}
+          onChange={(file_id) => onChange({ file_id })}
+        />
       )}
     </View>
   );
