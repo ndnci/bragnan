@@ -1,4 +1,4 @@
-# cspell:ignore ARCHS Pexpo
+# cspell:ignore ARCHS Pexpo foojay
 # The phone app, compiled for Android and iOS. The type check and the tests of CI see neither the native
 # parts nor what Metro makes of the packages. It runs only when a file the app is made of changes, and is
 # not in "CI ok": other pull requests never wait for it. A release calls it (release.yml) for the file people
@@ -97,6 +97,10 @@ jobs:
             # What it was told is missing is asked for again.
             ./gradlew help --no-daemon --quiet --refresh-dependencies && exit 0
           done
+          # Gradle only says "not found": what the repository answers to this computer, to know whom to ask.
+          plugin=org/gradle/toolchains/foojay-resolver-convention/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin
+          curl --silent --show-error --location --head --max-time 30 \
+            "https://plugins.gradle.org/m2/$plugin/1.0.0/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom" || true
           exit 1
       - name: Build
         # The processors of today's phones and of the emulator; a release has the older phones too, and its native
