@@ -154,12 +154,11 @@ impl ssh::Handler for OldServer {
 async fn old_server() -> (u16, String, Arc<Mutex<Seen>>) {
     let host_key = PrivateKey::from(Ed25519Keypair::from_seed(&[7u8; 32]));
     let fingerprint = host_key.public_key().fingerprint(HashAlg::Sha256).to_string();
-    let config = Arc::new(ssh::Config {
-        keys: vec![host_key],
-        auth_rejection_time: std::time::Duration::from_millis(10),
-        auth_rejection_time_initial: Some(std::time::Duration::from_millis(0)),
-        ..Default::default()
-    });
+    let mut config = ssh::Config::default();
+    config.keys = vec![host_key];
+    config.auth_rejection_time = std::time::Duration::from_millis(10);
+    config.auth_rejection_time_initial = Some(std::time::Duration::from_millis(0));
+    let config = Arc::new(config);
     let seen = Arc::new(Mutex::new(Seen::default()));
     let mut server = OldServer {
         seen: seen.clone(),
