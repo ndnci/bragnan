@@ -22,6 +22,8 @@ export function subjectOf(route: Route): Subject | null {
       return typeof route.pages === "string" ? { kind: "page", id: route.pages } : null;
     case "tasks":
       return route.task ? { kind: "task", id: route.task } : null;
+    case "spaces":
+      return route.thread ? { kind: "thread", id: route.thread } : null;
     case "tables":
       return route.table ? { kind: "table", id: route.table } : null;
     case "memory":

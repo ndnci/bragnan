@@ -10,6 +10,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::{accents, app_links, backgrounds::READY};
 use bragnan_db::{Tx, db_err};
 use bragnan_files::Query;
+use bragnan_pages::items::ItemRequest;
 use bragnan_pages::picture::{self, FITS, PictureRequest, VEILS};
 use bragnan_pages::values::{self, Kind, Request, Shape, Source};
 use bragnan_pages::{self as pages, Page, PageRequest, Tile, TileRequest};
@@ -162,7 +163,25 @@ fn line(tile: &Tile) -> String {
     } else {
         format!(": {}", Value::Object(shows))
     };
-    format!("- {} · {}{title}{shows}", tile.id, tile.kind)
+    let mut marks: Vec<(&str, usize)> = Vec::new();
+    for mark in &tile.marks {
+        match marks.iter_mut().find(|(item, _)| *item == mark.item) {
+            Some((_, n)) => *n += 1,
+            None => marks.push((&mark.item, 1)),
+        }
+    }
+    let marks = match (marks.is_empty(), tile.kind.as_str()) {
+        (true, _) => String::new(),
+        (false, "poll") => {
+            let votes: Vec<String> = marks.iter().map(|(item, n)| format!("{item} {n}")).collect();
+            format!(" · votes: {}", votes.join(", "))
+        }
+        _ => {
+            let done: Vec<&str> = marks.iter().map(|(item, _)| *item).collect();
+            format!(" · ticked: {}", done.join(", "))
+        }
+    };
+    format!("- {} · {}{title}{shows}{marks}", tile.id, tile.kind)
 }
 
 /// One value, as the model reads it and writes it.
@@ -316,9 +335,37 @@ const KINDS: &[(&str, &str)] = &[
     ),
     ("table", "a table (`table`), or one of its views (`view`)"),
     (
+        "chart",
+        "a chart of the rows of a table (`table`): how many there are, or what a column adds up to (`measure`), for each value of \
+         another one (`group_by`)",
+    ),
+    (
         "values",
         "data the widgets share, to read and to change (`values`): the names given by change_page_data",
     ),
+    (
+        "map",
+        "places on a map (`places`, and `values`: the names of data that are places); `way` when they are stops, in their order. \
+         Positions come from find_places, never from memory",
+    ),
+    (
+        "timeline",
+        "what happens, in the order of the days: steps (`steps`), the days of data that is a date or places (`values`), and the rows of a \
+         table that has a date (`table` with `day_field`), and the user's calendar (`calendar`); one is enough, and they go together",
+    ),
+    (
+        "checklist",
+        "lines to tick, ticked by whoever changes the page (`items`)",
+    ),
+    (
+        "poll",
+        "a question (`text`) and its choices (`items`): everyone who sees the page votes",
+    ),
+    (
+        "buttons",
+        "buttons that open a page, run an automation, ask you something or change data that widgets share (`buttons`)",
+    ),
+    ("album", "the pictures of a `folder` of the user's files"),
     ("app", "an installed app that has a screen (`app`)"),
     ("agenda", "the events of today and the days after"),
     ("tasks", "the tasks to do"),
@@ -349,6 +396,11 @@ const KINDS: &[(&str, &str)] = &[
     ),
     ("timer", "a timer of some minutes (`minutes`)"),
     ("image", "a picture of the user's files (`file_id`)"),
+    (
+        "media",
+        "a video or a sound to play: one of the user's files (`file_id`), or its page on YouTube, Vimeo, Dailymotion, Spotify, \
+         SoundCloud or PeerTube (`url`): one the user gave or that you found, never an address from memory",
+    ),
     ("spending", "what the models cost this month"),
     ("health", "the health data of the last days"),
     ("bank", "the balance of the accounts"),
@@ -364,12 +416,13 @@ const KINDS: &[(&str, &str)] = &[
 
 /// What a tile shows, as the model says it.
 fn shows() -> Map<String, Value> {
-    let Value::Object(shows) = json!({
+    // In two parts: the macro does not read one this long.
+    let first = json!({
         "title": { "type": "string", "maxLength": 120 },
         "colour": { "type": "string", "enum": accents::ACCENTS },
         "text": { "type": "string", "maxLength": 10000, "description": "For note and answer" },
-        "table": { "type": "string", "maxLength": 120, "description": "For table: its name or id" },
-        "view": { "type": "string", "maxLength": 120, "description": "For table: the name of one of its views" },
+        "table": { "type": "string", "maxLength": 120, "description": "For table, chart and timeline: its name or id" },
+        "view": { "type": "string", "maxLength": 120, "description": "For table, chart and timeline: the name of one of its views, for its filters" },
         "app": { "type": "string", "maxLength": 200, "description": "For app: its id" },
         "zone": { "type": "string", "maxLength": 60, "description": "For clock: Europe/Paris" },
         "place": { "type": "string", "maxLength": 120, "description": "For weather: the name of the place" },
@@ -386,25 +439,97 @@ fn shows() -> Map<String, Value> {
         },
         "day": { "type": "string", "description": "For countdown: 2027-07-14" },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "For timer" },
-        "file_id": { "type": "string", "description": "For image and file: the id of the file" },
+        "file_id": { "type": "string", "description": "For image, file and media: the id of the file" },
+        "url": { "type": "string", "maxLength": 2000, "description": "For media: the page of the video or the sound" },
         "values": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For values: the names of the data it shows" },
         "follows": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For answer: the names of the data that its formulas and its controls follow, `{= guests * 30 | EUR}`" },
         "where": {
-            "type": "array", "maxItems": 10, "description": "For table: only the rows whose column is what the data is worth now",
+            "type": "array", "maxItems": 10, "description": "For table, chart and timeline: only the rows whose column is what the data is worth now",
             "items": {
                 "type": "object",
                 "properties": { "field": { "type": "string", "description": "A column" }, "value": { "type": "string", "description": "The name of the data" } },
                 "required": ["field", "value"], "additionalProperties": false
             }
         },
+        "places": {
+            "type": "array", "maxItems": 60, "description": "For map: all of them, in their order",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string", "maxLength": 120 },
+                    "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+                    "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+                    "note": { "type": "string", "maxLength": 300 },
+                    "day": { "type": "string", "description": "2027-07-14" }
+                },
+                "required": ["name", "lat", "lon"], "additionalProperties": false
+            }
+        },
+    });
+    let others = json!({
+        "steps": {
+            "type": "array", "maxItems": 60, "description": "For timeline: all of its own steps; the days put them in order",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "day": { "type": "string", "description": "2027-07-14; without it, the step comes last" },
+                    "time": { "type": "string", "description": "09:30, only with a day" },
+                    "text": { "type": "string", "maxLength": 200 },
+                    "note": { "type": "string", "maxLength": 500 }
+                },
+                "required": ["text"], "additionalProperties": false
+            }
+        },
+        "day_field": { "type": "string", "description": "For timeline with a table: the column with the day, a date or a date and time" },
+        "what_field": { "type": "string", "description": "For timeline with a table: the column that says what happens; without it, the first text" },
+        "note_field": { "type": "string", "description": "For timeline with a table: a column with a word about it" },
+        "coming": { "type": "boolean", "description": "For timeline: only what is still to come" },
+        "calendar": { "type": "boolean", "description": "For timeline: the events of the calendar too. Each person who opens the page sees their own" },
+        "chart": { "type": "string", "enum": ["bars", "line", "pie"], "description": "For chart: how it is drawn; pie is for shares of a whole" },
+        "group_by": { "type": "string", "description": "For chart: the column the rows are put together by: a choice, a date, a person or a text" },
+        "period": { "type": "string", "enum": ["day", "week", "month", "year"], "description": "For chart by a date" },
+        "measure": {
+            "type": "object", "description": "For chart: what is measured of a column of numbers; without it, how many rows",
+            "properties": { "field": { "type": "string", "description": "A column" }, "measure": { "type": "string", "enum": ["sum", "average", "least", "most"] } },
+            "required": ["field", "measure"], "additionalProperties": false
+        },
+        "way": { "type": "string", "enum": ["walk", "bike", "car", "transit"], "description": "For map: how one goes from a place to the next" },
+        "items": {
+            "type": "array", "maxItems": 100, "description": "For checklist and poll: all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost",
+            "items": {
+                "type": "object",
+                "properties": { "id": { "type": "string", "maxLength": 12 }, "text": { "type": "string", "maxLength": 200 } },
+                "required": ["text"], "additionalProperties": false
+            }
+        },
+        "many": { "type": "boolean", "description": "For poll: each person may choose several" },
+        "buttons": {
+            "type": "array", "maxItems": 12, "description": "For buttons: all of them, in their order",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": { "type": "string", "maxLength": 60 },
+                    "act": { "type": "string", "enum": ["page", "automation", "ask", "value"] },
+                    "page_id": { "type": "string" },
+                    "automation_id": { "type": "string" },
+                    "text": { "type": "string", "maxLength": 2000, "description": "For ask: what you are asked" },
+                    "value": { "type": "string", "description": "For value: the name of the data" },
+                    "add": { "type": "number", "description": "For value: what is added to a number at each press" },
+                    "set": { "description": "For value: what it is then worth; without `add` nor `set`, a yes or no turns" }
+                },
+                "required": ["name", "act"], "additionalProperties": false
+            }
+        },
         "place_value": { "type": "string", "description": "For weather: the name of the data with the place, instead of `place`" },
         "day_value": { "type": "string", "description": "For countdown: the name of the data with the day, instead of `day`" },
-        "folder": { "type": "string", "maxLength": 255, "description": "For folder and file: the name of the folder, or its id" },
+        "folder": { "type": "string", "maxLength": 255, "description": "For folder, file and album: the name of the folder, or its id" },
         "last": { "type": "boolean", "description": "For folder" }
-    }) else {
-        return Map::new();
-    };
-    shows
+    });
+    [first, others]
+        .into_iter()
+        .filter_map(|part| part.as_object().cloned())
+        .flatten()
+        .collect()
 }
 
 static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
@@ -420,6 +545,21 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         json!({ "type": "string", "enum": kinds, "description": about }),
     );
     let mut change = shows();
+    for (key, about) in [
+        (
+            "tick",
+            "For checklist: the ids of the lines to tick; for poll: the choices the user votes for, only when they say so",
+        ),
+        (
+            "untick",
+            "For checklist and poll: the ids of the lines to take back",
+        ),
+    ] {
+        change.insert(
+            key.into(),
+            json!({ "type": "array", "maxItems": 100, "items": { "type": "string" }, "description": about }),
+        );
+    }
     change.insert(
         "id".into(),
         json!({ "type": "string", "description": "Of the widget, from list_pages" }),
@@ -509,14 +649,35 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "where",
         "place_value",
         "day_value",
+        "places",
+        "steps",
+        "day_field",
+        "what_field",
+        "note_field",
+        "coming",
+        "calendar",
+        "url",
+        "chart",
+        "group_by",
+        "period",
+        "measure",
+        "way",
+        "items",
+        "many",
+        "buttons",
         "last",
     ] {
         if let Some(v) = c.get(key).filter(|v| !v.is_null()) {
             config.insert(key.into(), v.clone());
         }
     }
-    // A widget has a place or a day of its own, or follows one: what was said last counts.
-    for (own, shared) in [("place", "place_value"), ("day", "day_value")] {
+    // A widget has a place or a day of its own, or follows one, and plays a file or a link: what was said last counts.
+    for (own, shared) in [
+        ("place", "place_value"),
+        ("day", "day_value"),
+        ("url", "file_id"),
+        ("file_id", "url"),
+    ] {
         if c.get(own).is_some_and(|v| !v.is_null()) && c.get(shared).is_none_or(Value::is_null) {
             config.remove(shared);
         }
@@ -533,8 +694,24 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         config.remove("folder_id");
     }
     if said(c, "table").is_some() {
-        config.insert("table_id".into(), json!(super::tables::table(tx, c).await?.id));
-        config.remove("view_id");
+        let table = json!(super::tables::table(tx, c).await?.id);
+        // The columns and the views of another table are others.
+        if config.get("table_id") != Some(&table) {
+            config.remove("view_id");
+            for key in [
+                "day_field",
+                "what_field",
+                "note_field",
+                "where",
+                "group_by",
+                "measure",
+            ] {
+                if c.get(key).is_none_or(Value::is_null) {
+                    config.remove(key);
+                }
+            }
+        }
+        config.insert("table_id".into(), table);
     }
     if let Some(view) = said(c, "view") {
         let table = config
@@ -601,6 +778,18 @@ impl Tool for ChangePage {
                 now = pages::change(&mut tx, now.id, was.id, &req)
                     .await
                     .map_err(explained)?;
+                for (key, on) in [("tick", true), ("untick", false)] {
+                    for item in list(c, key) {
+                        let one = ItemRequest {
+                            item: item.as_str().map(str::to_owned),
+                            on: Some(on),
+                            ..ItemRequest::default()
+                        };
+                        now = pages::items::act(&mut tx, now.id, was.id, &one)
+                            .await
+                            .map_err(explained)?;
+                    }
+                }
             }
             for c in list(&args, "add") {
                 let req = wanted(&mut tx, c, None).await?;

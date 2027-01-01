@@ -1561,8 +1561,18 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         if with_brief {
             continue;
         }
+        // One that answers a space, and its owner does not want to hear of it: the others are told all the same (ADR-0271).
+        let silent: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM space_automation_told WHERE automation_id = $1 AND user_id = $2 AND NOT told)
+                AND EXISTS (SELECT 1 FROM automations WHERE id = $1 AND action_config -> 'for_space' = 'true'::jsonb)",
+        )
+        .bind(automation)
+        .bind(user)
+        .fetch_one(pool)
+        .await
+        .map_err(db_err)?;
         // Nothing new: the history says so, and nobody is told (ADR-0194).
-        if status == "succeeded" && !nothing_new {
+        if status == "succeeded" && !nothing_new && !silent {
             // What the assistant answered is a message of the automation's subject (ADR-0068).
             let answer: Option<(Uuid, String, String)> = sqlx::query_as(
                 "SELECT ar.run_id, m.content, u.locale FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id

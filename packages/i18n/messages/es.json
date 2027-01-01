@@ -169,6 +169,10 @@
       "requests": {
         "label": "Solicitudes",
         "description": "Todo lo que preguntaste, por tema, y dónde encontrarlo de nuevo"
+      },
+      "spaces": {
+        "label": "Espacios compartidos",
+        "description": "Lo que haces junto con otros"
       }
     },
     "turn": "Arrástrala o usa las flechas para girarla"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Introduce la dirección de la página de inicio de sesión (https://).",
       "goal_under_way": "Esta conversación ya tiene una meta en curso.",
       "goal_private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+      "goal_in_a_space": "Una meta es de una sola persona: no se asigna en una conversación de un espacio.",
       "goals_full": "Ya hay {$goalsOpen} metas en curso. Espera a que una termine, o abandona una.",
       "cannot_move": "Este servicio de correo no ofrece una forma segura de mover un correo. No se ha movido nada.",
       "nothing": "Aquí no se puede mostrar nada a los visitantes.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Esta fórmula se necesita a sí misma, directamente o a través de otros datos.",
       "value_unknown": "Esta fórmula nombra datos que no existen.",
       "value_computed": "Esto se calcula: no se puede escribir.",
-      "value_needed": "Otros datos se calculan a partir de este. Cambia primero su fórmula."
+      "value_needed": "Otros datos se calculan a partir de este. Cambia primero su fórmula.",
+      "not_in_space": "Este archivo está en tu propio espacio. Ponlo primero en el espacio compartido: todos lo leerán.",
+      "in_a_space": "Esta conversación la lee todo el mundo en un espacio compartido. Continúala allí."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -4985,6 +4992,9 @@
       },
       "page": {
         "shared": "Una página compartida contigo"
+      },
+      "space": {
+        "answered": "Respuesta en un espacio compartido"
       }
     },
     "allRead": "Lo has leído todo.",
@@ -5744,6 +5754,16 @@
       "propose": "{count, plural, one {{names} llega cerca de la hora de tu resumen.} other {{names} llegan cerca de la hora de tu resumen.}} Indicado en él, recibes un mensaje en lugar de varios y pagas una solicitud a tu modelo en lugar de una por cada uno.",
       "accept": "Poner en el resumen",
       "keepApart": "Mantener separadas"
+    },
+    "forWhom": {
+      "label": "¿Quién lee la respuesta?",
+      "me": "Solo yo",
+      "meHint": "Funciona con todo lo que Bragnan sabe de ti y te lo dice solo a ti.",
+      "space": "Todos en {name}",
+      "spaceHint": "Funciona solo con lo que comparte el espacio y responde en una conversación allí.",
+      "spaceAbout": "No usa nada tuyo: ni memoria, ni calendario, ni correo electrónico. Sus miembros leen cada respuesta y se les avisa según tengan configuradas sus notificaciones. El costo es tuyo.",
+      "onlyNew": "Avísanos solo cuando algo sea nuevo",
+      "onlyNewHelp": "Bragnan compara con lo que dijo la última vez. Cuando nada cambió, no se avisa a nadie y no se añade nada a la conversación."
     }
   },
   "files": {
@@ -12747,6 +12767,7 @@
       "vault_unshare": "Dejó de compartir un elemento de la bóveda",
       "vault_update": "Cambió un elemento de la bóveda",
       "vault_update_fields": "Cambió los campos de un elemento de la bóveda",
+      "workspace_conversation_deleted": "Eliminó una conversación de un espacio",
       "workspace_create": "Creó un espacio",
       "workspace_guidance": "Cambió las instrucciones de un espacio",
       "workspace_member_left": "Salió de un espacio",
@@ -15630,6 +15651,12 @@
         "by_provider": "Un proveedor compartido",
         "provider": "Proveedor",
         "model": "Modelo"
+      },
+      "feature_space_threads": {
+        "name": "Conversaciones en espacios compartidos",
+        "about": "Los miembros de un espacio compartido escriben a Bragnan en la misma conversación y todos leen lo que responde. Luego trabaja con los archivos, las tareas y las tablas del espacio, nunca con la memoria, los correos electrónicos ni el calendario de nadie. Cada solicitud cuenta en los límites de quien la pide.",
+        "value_on": "Activado: se puede escribir una solicitud para todo un espacio",
+        "value_off": "Desactivado: cada solicitud solo la lee quien la pide y no se muestran las conversaciones que ya están allí"
       }
     },
     "amounts": {
@@ -17340,6 +17367,16 @@
       "title": "¿Cerrar el terminal?",
       "what": "Se detiene un comando que aún se esté ejecutando en él y no se conserva lo que hay en pantalla.",
       "do": "Cerrar"
+    },
+    "spaceThread": {
+      "title": "¿Eliminar «{name}» para todos?",
+      "what": "Lo que todos escribieron en ella y lo que Bragnan respondió se eliminan definitivamente. Los archivos, tareas y tablas que se crearon permanecen en el espacio.",
+      "do": "Eliminar"
+    },
+    "spaceAutomation": {
+      "title": "¿Pausar «{name}»?",
+      "what": "Ya no responde en este espacio. Se avisa a {who}, que es la única persona que puede volver a activarla.",
+      "do": "Pausar"
     }
   },
   "brief": {
@@ -17760,6 +17797,7 @@
       "new": "Una página empieza vacía, o con widgets ya en ella. Solo tú la ves.",
       "add": "Pone tu calendario, una tabla, una nota, una app y más en esta página. Lo que muestra se queda en su propio lugar.",
       "upload": "La imagen va a tus archivos y luego a esta página.",
+      "uploadMedia": "El vídeo o el sonido va a tus archivos y luego a esta página.",
       "askNew": "Limpia este widget para otro tema. La conversación permanece en tus solicitudes.",
       "askOpen": "Muestra esta conversación en la pantalla de inicio, con todo lo que Bragnan hizo para ella.",
       "share": "Muestra esta página a las personas que elijas, o a cualquiera en la web. Nada cambia hasta que confirmes.",
@@ -17770,7 +17808,10 @@
       "settings": "El nombre, la imagen y el color de esta página, los datos que comparten sus widgets y quién la ve.",
       "dataNew": "Añade un número, una fecha, un lugar o una opción que varios widgets pueden usar.",
       "dataHere": "Permite que los widgets de esta página lo usen. Siguen siendo los mismos datos: si se cambian aquí, también cambian en las otras páginas.",
-      "dataWhere": "Muestra solo las filas de la tabla que corresponden a los datos de esta página, como las de un municipio. Cuando los datos cambian, las filas también cambian. La tabla en sí conserva todas sus filas."
+      "dataWhere": "Muestra solo las filas de la tabla que corresponden a los datos de esta página, como las de un municipio. Cuando los datos cambian, las filas también cambian. La tabla en sí conserva todas sus filas.",
+      "seeMe": "El navegador pide primero tu ubicación. Se queda en este dispositivo y te sigue mientras esta página esté abierta.",
+      "buttonNew": "Añade un botón a este widget: al pulsarlo, abre una página, cambia datos, pregunta a Bragnan o ejecuta una automatización.",
+      "stepNew": "Añade una línea para escribir lo que ocurre, con su día, su hora y una nota."
     },
     "tryWebhook": "Inicia la automatización como si el servicio acabara de llamar. Lo que hace es real: se envía un mensaje, una solicitud cuesta su precio.",
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero.",
@@ -17782,13 +17823,21 @@
       "send": "Pone los archivos de este dispositivo en el servidor, en la carpeta en la que está la terminal, y escribe su ruta en la línea de comandos. No se reemplaza ningún otro archivo. También puedes soltar archivos en la terminal o pegar una imagen en ella."
     },
     "filesPaste": "Coloca aquí lo que cortaste o copiaste. Lo que cortaste sale de la carpeta en la que estaba; lo que copiaste también permanece allí.",
-    "openUsed": "Muestra cada cosa que el programa leyó, modificó o envió por sí solo en Bragnan durante esta ejecución."
+    "openUsed": "Muestra cada cosa que el programa leyó, modificó o envió por sí solo en Bragnan durante esta ejecución.",
+    "spaces": {
+      "told": "Cuando está activado, recibes una notificación cada vez que se responde a otra persona en esta conversación, según tengas configuradas tus notificaciones.",
+      "pause": "Deja de responder aquí. Se avisa a {name}, que es la única persona que puede volver a activarla.",
+      "toldAutomatic": "Solo para ti. Cuando está activada, recibes una notificación cada vez que esta automatización tiene algo que decir, según tengas configuradas tus notificaciones. Desactivada, a los demás se les sigue avisando y puedes leer sus respuestas aquí.",
+      "makeAutomatic": "Tú eliges cuándo empieza y qué hace. Todos en este espacio leen sus respuestas; usa solo lo que comparte el espacio.",
+      "answers": "Abre la conversación donde escribe esta automatización. Puedes continuar con ella allí."
+    }
   },
   "asGoal": {
     "title": "Meta",
     "hint": "Bragnan sigue por sí mismo hasta alcanzarla, en {$goalTurns} turnos como máximo. Cada turno cuesta como una solicitud.",
     "remove": "Responder una sola vez",
     "private": "Una conversación privada no tiene meta: no se guarda nada de ella.",
+    "space": "Una meta es de una sola persona: no se asigna en una conversación de un espacio.",
     "role": "Tu rol no permite que Bragnan trabaje por sí mismo."
   },
   "selfCheck": {
@@ -17995,9 +18044,37 @@
         "name": "Tabla",
         "about": "Una de tus tablas, o una de sus vistas, siempre al día."
       },
+      "chart": {
+        "name": "Gráfico",
+        "about": "Las filas de una tabla contadas o sumadas, como barras, una línea o proporciones, siempre actualizadas."
+      },
       "values": {
         "name": "Datos",
         "about": "Números, fechas, lugares y opciones que siguen los demás widgets. Cambia uno aquí y todos cambian."
+      },
+      "map": {
+        "name": "Mapa",
+        "about": "Lugares en un mapa: un viaje, direcciones o los lugares de tus datos, y el camino entre ellos."
+      },
+      "timeline": {
+        "name": "Línea de tiempo",
+        "about": "Lo que sucede, día tras día: tus propios pasos, las fechas de tus datos, las filas de una tabla o tu calendario."
+      },
+      "checklist": {
+        "name": "Lista de tareas",
+        "about": "Cosas que hacer o llevar. Todos en la página marcan la misma lista."
+      },
+      "poll": {
+        "name": "Encuesta",
+        "about": "Una pregunta con opciones. Todos los que ven la página pueden votar."
+      },
+      "buttons": {
+        "name": "Botones",
+        "about": "Una pulsación cambia datos, abre una página, ejecuta una automatización o prepara una pregunta."
+      },
+      "album": {
+        "name": "Álbum",
+        "about": "Todas las imágenes de una de tus carpetas."
       },
       "app": {
         "name": "App",
@@ -18083,6 +18160,10 @@
         "name": "Imagen",
         "about": "Una imagen de tus archivos, tan grande como quieras."
       },
+      "media": {
+        "name": "Vídeo o música",
+        "about": "Uno de tus archivos, o un vídeo, una canción o una lista de reproducción de YouTube, Spotify, SoundCloud y otros, listo para reproducir."
+      },
       "spending": {
         "name": "Gastos",
         "about": "Lo que cuestan los modelos este mes y lo cerca que están tus límites."
@@ -18124,6 +18205,7 @@
       "colour": "Color",
       "table": "Tabla",
       "tableChoose": "Elegir una tabla",
+      "tableNone": "Sin tabla",
       "noTable": "Ninguna tabla coincide.",
       "newTable": "Crear una tabla",
       "view": "Vista",
@@ -18176,7 +18258,8 @@
       "file": "Archivo",
       "fileAbout": "Se muestran los más recientes. Busca para encontrar otro.",
       "fileChoose": "Elegir un archivo",
-      "fileNone": "Ningún archivo coincide."
+      "fileNone": "Ningún archivo coincide.",
+      "placeMore": "Buscar direcciones y lugares por «{text}»"
     },
     "agenda": {
       "none": "No hay ningún calendario conectado.",
@@ -18216,7 +18299,9 @@
     },
     "phone": {
       "app": "Esta app se abre en un ordenador, por ahora.",
-      "ask": "Una pulsación para ir al cuadro de mensaje de la pantalla de inicio."
+      "ask": "Una pulsación para ir al cuadro de mensaje de la pantalla de inicio.",
+      "play": "Reproducir «{name}»",
+      "pause": "Pausar «{name}»"
     },
     "files": {
       "none": "Aún no hay archivos."
@@ -18560,6 +18645,167 @@
       "whereColumn": "Columna de la condición {n}",
       "whereValue": "Dato de la condición {n}",
       "whereRemove": "Eliminar condición {n}"
+    },
+    "map": {
+      "places": "Lugares de este mapa",
+      "shared": "Lugares de los datos",
+      "sharedAbout": "Cuando estos datos cambian, el mapa también cambia.",
+      "way": "Camino entre los lugares",
+      "wayAbout": "En el orden de la lista.",
+      "ways": {
+        "none": "Ninguno",
+        "walk": "A pie",
+        "bike": "En bicicleta",
+        "car": "En coche",
+        "transit": "En transporte público"
+      },
+      "me": "Mostrar dónde estoy",
+      "meAbout": "Cada persona ve su propia posición, en su propio dispositivo. No se envía a Bragnan ni a los demás.",
+      "see": "Ver dónde estoy",
+      "here": "Estás aquí",
+      "none": "Aún no hay ningún lugar.",
+      "refused": "Este dispositivo no da su posición. Permítelo para este sitio en la configuración del navegador.",
+      "refusedPhone": "Este teléfono no da su posición. Permítelo para Bragnan en la configuración del teléfono.",
+      "insecure": "Un navegador solo da la posición a un sitio cuya dirección empieza por https.",
+      "late": "La posición no llegó. Inténtalo de nuevo en un momento."
+    },
+    "timeline": {
+      "steps": "Pasos",
+      "stepsAbout": "Los días los ponen en orden. Un paso sin día va al final.",
+      "text": "Paso {n}",
+      "textHint": "Lo que ocurre",
+      "when": "Día y hora del paso {n}",
+      "whenHint": "Día",
+      "noteOf": "Nota sobre el paso {n}",
+      "noteHint": "Nota",
+      "add": "Añadir un paso",
+      "remove": "Eliminar el paso {n}",
+      "up": "Subir el paso {n}",
+      "down": "Bajar el paso {n}",
+      "shared": "Fechas de los datos",
+      "sharedAbout": "Fechas y lugares que tienen un día. Cuando estos datos cambian, la línea de tiempo también cambia.",
+      "table": "Filas de una tabla",
+      "tableAbout": "Cada fila que tiene un día es un paso. Una nueva fila llega aquí por sí sola.",
+      "day": "Columna con el día",
+      "noDay": "Esta tabla no tiene ninguna columna con una fecha para esta línea de tiempo.",
+      "what": "Columna que dice lo que ocurre",
+      "whatFirst": "El primer texto de la tabla",
+      "note": "Columna con una nota",
+      "noNote": "Ninguna",
+      "calendar": "Los eventos de mi calendario",
+      "calendarAbout": "Los de las últimas semanas y de las semanas por venir. En una página que compartes, cada persona ve sus propios eventos, nunca los tuyos.",
+      "coming": "Solo lo que está por venir",
+      "comingAbout": "Lo que queda atrás ya no se muestra. No se elimina nada.",
+      "none": "Todavía no hay nada en esta línea de tiempo.",
+      "noneComing": "Nada por venir.",
+      "noDate": "Sin día",
+      "behind": "{count, plural, one {# paso atrás} other {# pasos atrás}}"
+    },
+    "chart": {
+      "preview": "El gráfico tal como será"
+    },
+    "media": {
+      "from": "De dónde viene",
+      "link": "Un enlace",
+      "file": "Mis archivos",
+      "url": "Dirección del vídeo o de la música",
+      "urlAbout": "Estos se reproducen en la página: {sites}. Cualquier otro sitio se muestra como un enlace.",
+      "noPlayer": "Esta dirección no tiene reproductor aquí. La página muestra un enlace que la abre.",
+      "off": "Este Bragnan no reproduce vídeos ni música de otros sitios. La página muestra un enlace que los abre.",
+      "own": "Vídeo o sonido",
+      "choose": "Elegir un vídeo o un sonido",
+      "none": "Ningún vídeo o sonido coincide.",
+      "upload": "Subir un vídeo o un sonido",
+      "gone": "Este archivo ya no está ahí, o no se puede reproducir aquí."
+    },
+    "lines": {
+      "about": "Una por línea.",
+      "many": "Puede haber {max} como máximo.",
+      "long": "Una línea puede tener {max} caracteres como máximo."
+    },
+    "checklist": {
+      "items": "Líneas",
+      "none": "Aún no hay nada en esta lista.",
+      "add": "Añadir una línea",
+      "done": "{count, plural, one {# hecha} other {# hechas}}",
+      "by": "Marcada por {name}",
+      "remove": "Eliminar «{name}»",
+      "full": "Esta lista tiene {max} líneas, tantas como puede haber."
+    },
+    "poll": {
+      "question": "Pregunta",
+      "choices": "Opciones",
+      "choicesAbout": "Una por línea, dos como mínimo.",
+      "many": "Varias opciones cada uno",
+      "manyAbout": "Desactivado, un nuevo voto ocupa el lugar del último.",
+      "votes": "{count, plural, =0 {Aún no hay votos} one {# voto} other {# votos}}",
+      "you": "Tú"
+    },
+    "buttons": {
+      "title": "Botones",
+      "name": "Nombre del botón {n}",
+      "nameHint": "Nombre",
+      "act": "Qué hace el botón {n}",
+      "acts": {
+        "page": {
+          "name": "Abrir una página",
+          "about": "Una de tus páginas"
+        },
+        "value": {
+          "name": "Cambiar datos",
+          "about": "Los widgets que lo usan lo siguen"
+        },
+        "ask": {
+          "name": "Preguntar a Bragnan",
+          "about": "La pregunta está lista para enviar"
+        },
+        "automation": {
+          "name": "Ejecutar una automatización",
+          "about": "De inmediato, sea cual sea su programación"
+        }
+      },
+      "page": "Página",
+      "automation": "Automatización",
+      "data": "Datos",
+      "choose": "Elegir",
+      "noPage": "Ninguna página coincide.",
+      "noAutomation": "Ninguna automatización coincide.",
+      "noData": "No hay datos que se puedan escribir.",
+      "how": "Cómo lo cambia el botón {n}",
+      "plus": "Sumar",
+      "put": "Establecer",
+      "turn": "Lo cambia de sí a no, y viceversa.",
+      "amount": "Cuánto",
+      "amountAbout": "Un menos resta.",
+      "worth": "Nuevo valor",
+      "question": "Pregunta",
+      "add": "Añadir un botón",
+      "remove": "Quitar el botón {n}",
+      "does": {
+        "page": "Abre la página «{name}».",
+        "plus": "Cambia «{name}» en {amount}. Ahora vale {worth}.",
+        "put": "Establece «{name}» en {worth}.",
+        "turn": "Cambia «{name}» de sí a no, o viceversa.",
+        "ask": "Pone esto en el mensaje para Bragnan. No se envía nada antes de que pulses «Enviar».",
+        "automation": "Ejecuta la automatización «{name}» ahora."
+      },
+      "gone": {
+        "page": "Esta página se eliminó o no se comparte contigo.",
+        "value": "Estos datos se eliminaron, se calculan o no puedes cambiarlos.",
+        "automation": "Solo la persona a la que pertenece esta automatización puede ejecutarla, mientras exista."
+      },
+      "ran": "«{name}» se está ejecutando. Su resultado llega donde siempre llega.",
+      "nothing": "Nada"
+    },
+    "album": {
+      "folder": "Carpeta",
+      "folderAbout": "Se muestran sus imágenes, la última primero. Una imagen añadida a ella llega aquí por sí sola.",
+      "choose": "Elegir una carpeta",
+      "noFolder": "Ninguna carpeta coincide.",
+      "new": "Abrir tus archivos",
+      "none": "Aún no hay ninguna imagen en esta carpeta.",
+      "more": "{shown} de {total} imágenes. Las demás están en la carpeta.",
+      "open": "Abrir «{name}» en tus archivos"
     }
   },
   "signInProtection": {
@@ -18665,5 +18911,78 @@
     "label": "Con qué trabaja esta solicitud",
     "byBragnan": "Investigación profunda, activada por Bragnan",
     "reason": "Bragnan la activó por este motivo: {reason}"
+  },
+  "spaces": {
+    "intro": "En un espacio compartido, varias personas le escriben a Bragnan en la misma conversación, con los archivos, tareas y tablas que comparten.",
+    "all": "Todos mis espacios",
+    "unread": "{count, plural, one {# conversación con algo nuevo} other {# conversaciones con algo nuevo}}",
+    "conversations": "{count, plural, =0 {Aún no hay conversaciones} one {# conversación} other {# conversaciones}}",
+    "views": {
+      "conversations": "Conversaciones",
+      "automations": "Automatizaciones",
+      "settings": "Configuración del espacio"
+    },
+    "none": {
+      "title": "Aún no estás en ningún espacio compartido",
+      "about": "Crea uno para tu familia, tu equipo o tus amigos: compartiréis archivos, tareas y tablas, y le escribiréis a Bragnan juntos.",
+      "make": "Crear un espacio compartido"
+    },
+    "empty": {
+      "title": "Aquí aún no se ha dicho nada",
+      "about": "Escribe arriba: todos en este espacio leen tu mensaje y la respuesta, y pueden continuar con ella."
+    },
+    "onlyRead": "Puedes leer las conversaciones de este espacio. Sus propietarios pueden permitirte escribir en ellas.",
+    "new": "algo nuevo",
+    "you": "Tú",
+    "older": "Mostrar lo que se dijo antes",
+    "back": "Volver a las conversaciones",
+    "rename": "Cambiar el nombre de la conversación",
+    "delete": "Eliminar la conversación",
+    "name": "Nombre",
+    "nameAbout": "Todos en el espacio lo ven.",
+    "told": {
+      "on": "Se te avisa",
+      "off": "Avisarme"
+    },
+    "state": {
+      "works": "Bragnan está trabajando en ello",
+      "waits": "Bragnan está esperando a {name}",
+      "failed": "Esta solicitud falló.",
+      "cancelled": "Esta solicitud se detuvo."
+    },
+    "audience": {
+      "who": "¿Quién lo lee?",
+      "me": "Solo yo",
+      "meAbout": "Bragnan te conoce: tus recuerdos, tu calendario, tus correos. Nadie más los lee.",
+      "space": "Todos en {name}",
+      "spaceAbout": "Todos los miembros leen tu mensaje y la respuesta. Bragnan solo usa lo que comparte el espacio, nada tuyo."
+    },
+    "automations": {
+      "list": "Automatizaciones de este espacio",
+      "none": "Ninguna automatización responde en este espacio todavía",
+      "about": "Lo que Bragnan hace aquí por sí mismo, a una hora o cuando ocurre algo. Todos en el espacio leen sus respuestas y se les avisa de ellas. Puedes desactivarlo para ti, automatización por automatización.",
+      "make": "Nueva automatización para este espacio",
+      "of": "hecha por {name}",
+      "yours": "hecha por ti",
+      "onEvent": "Cuando ocurre algo",
+      "answers": "Sus respuestas",
+      "change": "Cambiar",
+      "pause": "Pausar",
+      "pausedInfo": "No responde hasta que {name} la vuelva a activar.",
+      "badge": "Respondida por una automatización",
+      "by": "{automation}, hecha por {name}",
+      "told": "Me avisa",
+      "notTold": "No me avisa"
+    },
+    "settings": {
+      "pages": "Páginas de este espacio",
+      "pagesAbout": "Las páginas que se muestran a todos en el espacio.",
+      "noPage": "No se muestra ninguna página a este espacio. Abre una de las tuyas y luego selecciona Compartir.",
+      "allPages": "Todas las páginas",
+      "groups": "Grupos de tus apps de chat",
+      "groupsAbout": "Los grupos que conectaste, donde se responde a los miembros de este espacio sobre lo que comparte el espacio.",
+      "noGroup": "Ninguno de tus grupos trata sobre este espacio.",
+      "setGroups": "Elegir en Apps de chat"
+    }
   }
 }

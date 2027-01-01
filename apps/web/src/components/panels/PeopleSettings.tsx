@@ -244,7 +244,8 @@ function NewSpace({ onDone }: { onDone: () => void }) {
   );
 }
 
-function Space({ workspace, me }: { workspace: Workspace; me: string }) {
+/** One space: its name and icon, its instructions, its models, its members and what each may do. */
+export function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   const t = useTranslations("people");
   const tc = useTranslations();
   const tw = useTranslations("workspaces");
@@ -389,17 +390,20 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
 /** What the window of invitations is about: a new one, or another link for one that waits. */
 type Asked = { kind: "new" } | { kind: "link"; invitation: Invitation };
 
-/** Invitations: the ones still waiting, and a new one for an account or a shared space. */
-function Invitations({
+/** Invitations: the ones still waiting, and a new one for an account or a shared space. `only`: those into the spaces that are given. */
+export function Invitations({
   shared,
+  only = false,
   instanceAdmin,
   setsUpEmail,
   onNewSpace,
 }: {
   shared: Workspace[];
+  only?: boolean;
   instanceAdmin: boolean;
   setsUpEmail: boolean;
-  onNewSpace: () => void;
+  /** Without it, a space is not made from here. */
+  onNewSpace?: () => void;
 }) {
   const t = useTranslations("people");
   const sent = useSentInvitations();
@@ -409,7 +413,7 @@ function Invitations({
   const [asked, setAsked] = useState<Asked>({ kind: "new" });
   const [created, setCreated] = useState<NewInvitation | null>(null);
   const canInvite = instanceAdmin || shared.length > 0;
-  const waiting = sent.data ?? [];
+  const waiting = (sent.data ?? []).filter((i) => !only || shared.some((w) => w.id === i.workspace_id));
   if (!canInvite && !waiting.length) return null;
   const ask = (what: Asked, done: NewInvitation | null = null) => {
     setAsked(what);
@@ -456,10 +460,13 @@ function Invitations({
             instanceAdmin={instanceAdmin}
             byEmail={byEmail}
             setsUpEmail={setsUpEmail}
-            onNewSpace={() => {
-              close();
-              onNewSpace();
-            }}
+            onNewSpace={
+              onNewSpace &&
+              (() => {
+                close();
+                onNewSpace();
+              })
+            }
             onCreated={setCreated}
             onCancel={close}
           />
@@ -525,7 +532,7 @@ function InviteForm({
   instanceAdmin: boolean;
   byEmail: boolean | undefined;
   setsUpEmail: boolean;
-  onNewSpace: () => void;
+  onNewSpace?: () => void;
   onCreated: (created: NewInvitation) => void;
   onCancel: () => void;
 }) {
@@ -591,12 +598,14 @@ function InviteForm({
           />
         )}
       </div>
-      <p className="m-0 -mt-1 text-xs text-muted">
-        {t("placeHelp")}{" "}
-        <Anchor component="button" type="button" size="xs" onClick={onNewSpace}>
-          {t("newSpace")}
-        </Anchor>
-      </p>
+      {onNewSpace && (
+        <p className="m-0 -mt-1 text-xs text-muted">
+          {t("placeHelp")}{" "}
+          <Anchor component="button" type="button" size="xs" onClick={onNewSpace}>
+            {t("newSpace")}
+          </Anchor>
+        </p>
+      )}
       {instanceAdmin && roles && (
         <RoleSelect
           label={t("accountRole")}

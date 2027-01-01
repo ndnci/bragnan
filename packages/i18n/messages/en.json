@@ -169,6 +169,10 @@
       "requests": {
         "label": "Requests",
         "description": "Everything you asked, by topic, and where to find it again"
+      },
+      "spaces": {
+        "label": "Shared spaces",
+        "description": "What you do together with others"
       }
     },
     "turn": "Drag it or press the arrow keys to turn it"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Enter the address of the sign-in page (https://).",
       "goal_under_way": "This conversation already has a goal under way.",
       "goal_private": "A private conversation has no goal: nothing of it is kept.",
+      "goal_in_a_space": "A goal is one person's: it is not given in a conversation of a space.",
       "goals_full": "{$goalsOpen} goals are already under way. Wait for one to end, or give one up.",
       "cannot_move": "This email service has no safe way to move an email. Nothing was moved.",
       "nothing": "Nothing here can be shown to visitors.",
@@ -2319,7 +2324,9 @@
       "value_circle": "This formula needs itself, directly or through other data.",
       "value_unknown": "This formula names data that does not exist.",
       "value_computed": "This is computed: it cannot be typed.",
-      "value_needed": "Other data is computed from this one. Change its formula first."
+      "value_needed": "Other data is computed from this one. Change its formula first.",
+      "not_in_space": "This file is in your own space. Put it in the shared space first: everybody will read it.",
+      "in_a_space": "This conversation is read by everybody in a shared space. Go on with it there."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -4985,6 +4992,9 @@
       },
       "page": {
         "shared": "A page shared with you"
+      },
+      "space": {
+        "answered": "Answer in a shared space"
       }
     },
     "allRead": "You have read everything.",
@@ -5744,6 +5754,16 @@
       "propose": "{count, plural, one {{names} comes around the time of your brief.} other {{names} come around the time of your brief.}} Told in it, you get one message instead of several, and pay for one request to your model instead of one each.",
       "accept": "Put in the brief",
       "keepApart": "Keep apart"
+    },
+    "forWhom": {
+      "label": "Who reads the answer?",
+      "me": "Only me",
+      "meHint": "It works with everything Bragnan knows of you, and tells you alone.",
+      "space": "Everybody in {name}",
+      "spaceHint": "It works only with what the space shares, and answers in a conversation there.",
+      "spaceAbout": "It uses nothing of yours: no memory, no calendar, no email. Its members read each answer and are told of it as their notifications are set. The cost is yours.",
+      "onlyNew": "Tell us only when something is new",
+      "onlyNewHelp": "Bragnan compares with what it said last time. When nothing changed, nobody is told and nothing is added to the conversation."
     }
   },
   "files": {
@@ -12747,6 +12767,7 @@
       "vault_unshare": "Stopped sharing a vault item",
       "vault_update": "Changed a vault item",
       "vault_update_fields": "Changed the fields of a vault item",
+      "workspace_conversation_deleted": "Deleted a conversation of a space",
       "workspace_create": "Created a space",
       "workspace_guidance": "Changed the instructions of a space",
       "workspace_member_left": "Left a space",
@@ -15630,6 +15651,12 @@
         "by_provider": "A shared provider",
         "provider": "Provider",
         "model": "Model"
+      },
+      "feature_space_threads": {
+        "name": "Conversations in shared spaces",
+        "about": "The members of a shared space write to Bragnan in the same conversation, and all of them read what it answers. It then works with the files, the tasks and the tables of the space, never with the memory, the emails or the calendar of anybody. Each request counts in the limits of who asks it.",
+        "value_on": "On: a request can be written for a whole space",
+        "value_off": "Off: each request is read by who asks it only, and the conversations already there are not shown"
       }
     },
     "amounts": {
@@ -17340,6 +17367,16 @@
       "title": "Close the terminal?",
       "what": "A command that still runs in it is stopped, and what is on screen is not kept.",
       "do": "Close"
+    },
+    "spaceThread": {
+      "title": "Delete “{name}” for everybody?",
+      "what": "What everybody wrote in it and what Bragnan answered are deleted for good. The files, tasks and tables that were made stay in the space.",
+      "do": "Delete"
+    },
+    "spaceAutomation": {
+      "title": "Pause “{name}”?",
+      "what": "It no longer answers in this space. {who} is told, and is the only one who can turn it on again.",
+      "do": "Pause"
     }
   },
   "brief": {
@@ -17760,6 +17797,7 @@
       "new": "A page starts empty, or with widgets already on it. Only you see it, until you share it.",
       "add": "Puts your calendar, a table, a note, an app and more on this page. What it shows stays in its own place.",
       "upload": "The picture goes to your files, then on this page.",
+      "uploadMedia": "The video or the sound goes to your files, then on this page.",
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
       "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it.",
       "share": "Shows this page to people you choose, or to anyone on the web. Nothing changes until you confirm.",
@@ -17770,7 +17808,10 @@
       "settings": "The name, the picture and the colour of this page, the data its widgets share, and who sees it.",
       "dataNew": "Adds a number, a date, a place or a choice that several widgets can use.",
       "dataHere": "Lets the widgets of this page use it. It stays the same data: changed here, it changes on the other pages too.",
-      "dataWhere": "Shows only the rows of the table that go with data of this page, such as those of one town. When the data changes, the rows change too. The table itself keeps all its rows."
+      "dataWhere": "Shows only the rows of the table that go with data of this page, such as those of one town. When the data changes, the rows change too. The table itself keeps all its rows.",
+      "seeMe": "The browser asks for your position first. It stays on this device, and follows you while this page is open.",
+      "buttonNew": "Adds a button to this widget: it opens a page, changes data, asks Bragnan or runs an automation when it is pressed.",
+      "stepNew": "Adds a line to write what happens, with its day, its time and a note."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -17782,13 +17823,21 @@
       "send": "Puts files of this device on the server, in the folder the terminal is in, and writes their path on the command line. No other file is replaced. You can also drop files on the terminal, or paste a picture in it."
     },
     "filesPaste": "Puts here what you cut or copied. What you cut leaves the folder it was in; what you copied stays there too.",
-    "openUsed": "Shows each thing the program read, changed or sent by itself in Bragnan during this run."
+    "openUsed": "Shows each thing the program read, changed or sent by itself in Bragnan during this run.",
+    "spaces": {
+      "told": "When it is on, you get a notification each time somebody else is answered in this conversation, as your notifications are set.",
+      "pause": "It stops answering here. {name} is told, and is the only one who can turn it on again.",
+      "toldAutomatic": "For you alone. When it is on, you get a notification each time this automation has something to say, as your notifications are set. Turned off, the others are still told, and you can read its answers here.",
+      "makeAutomatic": "You choose when it starts and what it does. Everybody in this space reads its answers; it uses only what the space shares.",
+      "answers": "Opens the conversation where this automation writes. You can go on with it there."
+    }
   },
   "asGoal": {
     "title": "Goal",
     "hint": "Bragnan goes on by itself until it is reached, {$goalTurns} turns at most. Each turn costs like a request.",
     "remove": "Answer only once",
     "private": "A private conversation has no goal: nothing of it is kept.",
+    "space": "A goal is one person's: it is not given in a conversation of a space.",
     "role": "Your role does not let Bragnan work by itself."
   },
   "selfCheck": {
@@ -17995,9 +18044,37 @@
         "name": "Table",
         "about": "One of your tables, or one of its views, always up to date."
       },
+      "chart": {
+        "name": "Chart",
+        "about": "The rows of a table counted or added up, as bars, a line or shares, always up to date."
+      },
       "values": {
         "name": "Data",
         "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change."
+      },
+      "map": {
+        "name": "Map",
+        "about": "Places on a map: a trip, addresses, or the places of your data, and the way between them."
+      },
+      "timeline": {
+        "name": "Timeline",
+        "about": "What happens, day after day: your own steps, the dates of your data, the rows of a table, or your calendar."
+      },
+      "checklist": {
+        "name": "Checklist",
+        "about": "Things to do or to bring. Everyone on the page ticks the same list."
+      },
+      "poll": {
+        "name": "Poll",
+        "about": "A question with choices. Everyone who sees the page can vote."
+      },
+      "buttons": {
+        "name": "Buttons",
+        "about": "One press changes data, opens a page, runs an automation or prepares a question."
+      },
+      "album": {
+        "name": "Album",
+        "about": "All the pictures of one of your folders."
       },
       "app": {
         "name": "App",
@@ -18083,6 +18160,10 @@
         "name": "Picture",
         "about": "A picture of your files, as large as you like."
       },
+      "media": {
+        "name": "Video or music",
+        "about": "One of your files, or a video, a song or a playlist from YouTube, Spotify, SoundCloud and others, ready to play."
+      },
       "spending": {
         "name": "Spending",
         "about": "What the models cost this month, and how close your limits are."
@@ -18124,6 +18205,7 @@
       "colour": "Colour",
       "table": "Table",
       "tableChoose": "Choose a table",
+      "tableNone": "No table",
       "noTable": "No table matches.",
       "newTable": "Create a table",
       "view": "View",
@@ -18176,7 +18258,8 @@
       "file": "File",
       "fileAbout": "The most recent ones are listed. Search to find another one.",
       "fileChoose": "Choose a file",
-      "fileNone": "No file matches."
+      "fileNone": "No file matches.",
+      "placeMore": "Search addresses and places for “{text}”"
     },
     "agenda": {
       "none": "No calendar is connected.",
@@ -18216,7 +18299,9 @@
     },
     "phone": {
       "app": "This app opens on a computer, for now.",
-      "ask": "One press to the message box of the home screen."
+      "ask": "One press to the message box of the home screen.",
+      "play": "Play “{name}”",
+      "pause": "Pause “{name}”"
     },
     "files": {
       "none": "No file yet."
@@ -18560,6 +18645,167 @@
       "whereColumn": "Column of condition {n}",
       "whereValue": "Data of condition {n}",
       "whereRemove": "Remove condition {n}"
+    },
+    "map": {
+      "places": "Places of this map",
+      "shared": "Places of the data",
+      "sharedAbout": "When this data changes, the map changes too.",
+      "way": "Way between the places",
+      "wayAbout": "In the order of the list.",
+      "ways": {
+        "none": "None",
+        "walk": "On foot",
+        "bike": "By bike",
+        "car": "By car",
+        "transit": "By public transport"
+      },
+      "me": "Show where I am",
+      "meAbout": "Each person sees their own position, on their own device. It is not sent to Bragnan nor to the others.",
+      "see": "See where I am",
+      "here": "You are here",
+      "none": "No place yet.",
+      "refused": "This device does not give its position. Allow it for this site in the settings of the browser.",
+      "refusedPhone": "This phone does not give its position. Allow it for Bragnan in the settings of the phone.",
+      "insecure": "A browser only gives the position to a site whose address starts with https.",
+      "late": "The position did not come. Try again in a moment."
+    },
+    "timeline": {
+      "steps": "Steps",
+      "stepsAbout": "The days put them in order. A step without a day comes last.",
+      "text": "Step {n}",
+      "textHint": "What happens",
+      "when": "Day and time of step {n}",
+      "whenHint": "Day",
+      "noteOf": "Note about step {n}",
+      "noteHint": "Note",
+      "add": "Add a step",
+      "remove": "Remove step {n}",
+      "up": "Move step {n} up",
+      "down": "Move step {n} down",
+      "shared": "Dates of the data",
+      "sharedAbout": "Dates, and places that have a day. When this data changes, the timeline changes too.",
+      "table": "Rows of a table",
+      "tableAbout": "Each row that has a day is a step. A new row comes here by itself.",
+      "day": "Column with the day",
+      "noDay": "This table has no column with a date for this timeline.",
+      "what": "Column that says what happens",
+      "whatFirst": "The first text of the table",
+      "note": "Column with a note",
+      "noNote": "None",
+      "calendar": "The events of my calendar",
+      "calendarAbout": "Those of the last weeks and of the weeks to come. On a page you share, each person sees their own events, never yours.",
+      "coming": "Only what is to come",
+      "comingAbout": "What is behind is not shown any more. Nothing is deleted.",
+      "none": "Nothing on this timeline yet.",
+      "noneComing": "Nothing to come.",
+      "noDate": "Without a day",
+      "behind": "{count, plural, one {# step behind} other {# steps behind}}"
+    },
+    "chart": {
+      "preview": "The chart as it will be"
+    },
+    "media": {
+      "from": "Where it comes from",
+      "link": "A link",
+      "file": "My files",
+      "url": "Address of the video or the music",
+      "urlAbout": "These play on the page: {sites}. Any other site is shown as a link.",
+      "noPlayer": "This address has no player here. The page shows a link that opens it.",
+      "off": "This Bragnan does not play videos and music of other sites. The page shows a link that opens it.",
+      "own": "Video or sound",
+      "choose": "Choose a video or a sound",
+      "none": "No video or sound matches.",
+      "upload": "Upload a video or a sound",
+      "gone": "This file is no longer there, or cannot be played here."
+    },
+    "lines": {
+      "about": "One per line.",
+      "many": "There can be {max} at most.",
+      "long": "A line can have {max} characters at most."
+    },
+    "checklist": {
+      "items": "Lines",
+      "none": "Nothing on this list yet.",
+      "add": "Add a line",
+      "done": "{count, plural, one {# done} other {# done}}",
+      "by": "Ticked by {name}",
+      "remove": "Remove “{name}”",
+      "full": "This list has {max} lines, as many as there can be."
+    },
+    "poll": {
+      "question": "Question",
+      "choices": "Choices",
+      "choicesAbout": "One per line, two at least.",
+      "many": "Several choices each",
+      "manyAbout": "Off, a new vote takes the place of the last one.",
+      "votes": "{count, plural, =0 {No vote yet} one {# vote} other {# votes}}",
+      "you": "You"
+    },
+    "buttons": {
+      "title": "Buttons",
+      "name": "Name of button {n}",
+      "nameHint": "Name",
+      "act": "What button {n} does",
+      "acts": {
+        "page": {
+          "name": "Open a page",
+          "about": "One of your pages"
+        },
+        "value": {
+          "name": "Change data",
+          "about": "The widgets that use it follow"
+        },
+        "ask": {
+          "name": "Ask Bragnan",
+          "about": "The question is ready to send"
+        },
+        "automation": {
+          "name": "Run an automation",
+          "about": "At once, whatever its schedule"
+        }
+      },
+      "page": "Page",
+      "automation": "Automation",
+      "data": "Data",
+      "choose": "Choose",
+      "noPage": "No page matches.",
+      "noAutomation": "No automation matches.",
+      "noData": "No data that can be typed.",
+      "how": "How button {n} changes it",
+      "plus": "Add",
+      "put": "Set",
+      "turn": "Turns it from yes to no, and back.",
+      "amount": "How much",
+      "amountAbout": "A minus takes away.",
+      "worth": "New value",
+      "question": "Question",
+      "add": "Add a button",
+      "remove": "Remove button {n}",
+      "does": {
+        "page": "Opens the page “{name}”.",
+        "plus": "Changes “{name}” by {amount}. It is worth {worth} now.",
+        "put": "Sets “{name}” to {worth}.",
+        "turn": "Turns “{name}” from yes to no, or back.",
+        "ask": "Puts this in the message to Bragnan. Nothing is sent before you press “Send”.",
+        "automation": "Runs the automation “{name}” now."
+      },
+      "gone": {
+        "page": "This page was deleted, or is not shared with you.",
+        "value": "This data was deleted, is computed, or is not yours to change.",
+        "automation": "Only the person this automation belongs to can run it, while it exists."
+      },
+      "ran": "“{name}” is running. Its result comes where it always does.",
+      "nothing": "Nothing"
+    },
+    "album": {
+      "folder": "Folder",
+      "folderAbout": "Its pictures are shown, the last one first. A picture added to it comes here by itself.",
+      "choose": "Choose a folder",
+      "noFolder": "No folder matches.",
+      "new": "Open your files",
+      "none": "No picture in this folder yet.",
+      "more": "{shown} of {total} pictures. The others are in the folder.",
+      "open": "Open “{name}” in your files"
     }
   },
   "signInProtection": {
@@ -18665,5 +18911,78 @@
     "label": "What this request works with",
     "byBragnan": "Deep research, turned on by Bragnan",
     "reason": "Bragnan turned it on for this reason: {reason}"
+  },
+  "spaces": {
+    "intro": "In a shared space, several people write to Bragnan in the same conversation, with the files, tasks and tables they share.",
+    "all": "All my spaces",
+    "unread": "{count, plural, one {# conversation with something new} other {# conversations with something new}}",
+    "conversations": "{count, plural, =0 {No conversation yet} one {# conversation} other {# conversations}}",
+    "views": {
+      "conversations": "Conversations",
+      "automations": "Automations",
+      "settings": "Settings of the space"
+    },
+    "none": {
+      "title": "You are in no shared space yet",
+      "about": "Create one for your family, your team or your friends: you will share files, tasks and tables, and you will write to Bragnan together.",
+      "make": "Create a shared space"
+    },
+    "empty": {
+      "title": "Nothing was said here yet",
+      "about": "Write above: everybody in this space reads your message and the answer, and can go on with it."
+    },
+    "onlyRead": "You can read the conversations of this space. Its owners can let you write in them.",
+    "new": "something new",
+    "you": "You",
+    "older": "Show what was said before",
+    "back": "Back to the conversations",
+    "rename": "Rename the conversation",
+    "delete": "Delete the conversation",
+    "name": "Name",
+    "nameAbout": "Everybody in the space sees it.",
+    "told": {
+      "on": "You are told",
+      "off": "Tell me"
+    },
+    "state": {
+      "works": "Bragnan is working on it",
+      "waits": "Bragnan is waiting for {name}",
+      "failed": "This request failed.",
+      "cancelled": "This request was stopped."
+    },
+    "audience": {
+      "who": "Who reads it?",
+      "me": "Only me",
+      "meAbout": "Bragnan knows you: your memory, your calendar, your emails. Nobody else reads it.",
+      "space": "Everybody in {name}",
+      "spaceAbout": "All the members read your message and the answer. Bragnan only uses what the space shares, nothing of yours."
+    },
+    "automations": {
+      "list": "Automations of this space",
+      "none": "No automation answers this space yet",
+      "about": "What Bragnan does here by itself, at a time or when something happens. Everybody in the space reads its answers and is told of them. You can turn that off for yourself, automation by automation.",
+      "make": "New automation for this space",
+      "of": "made by {name}",
+      "yours": "made by you",
+      "onEvent": "When something happens",
+      "answers": "Its answers",
+      "change": "Change",
+      "pause": "Pause",
+      "pausedInfo": "It does not answer until {name} turns it on again.",
+      "badge": "Answered by an automation",
+      "by": "{automation}, made by {name}",
+      "told": "Tells me",
+      "notTold": "Does not tell me"
+    },
+    "settings": {
+      "pages": "Pages of this space",
+      "pagesAbout": "The pages shown to everybody in the space.",
+      "noPage": "No page is shown to this space. Open one of yours, then Share.",
+      "allPages": "All the pages",
+      "groups": "Groups of your chat apps",
+      "groupsAbout": "The groups you connected where the members of this space are answered, about what the space shares.",
+      "noGroup": "None of your groups is about this space.",
+      "setGroups": "Choose in Chat apps"
+    }
   }
 }

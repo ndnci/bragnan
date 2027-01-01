@@ -3,22 +3,35 @@
 
 import contract from "../../../contracts/page-tiles.json";
 import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
-import { LISBON } from "./around";
+import { LISBON, SIGHTS } from "./around";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
 import { DemoValues } from "./values";
 import { namesData } from "./words";
 
-const PATH = /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture))?(?:\/([^/]+))?$/;
+const PATH =
+  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture))?(?:\/([^/]+?))?(\/items)?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
-/** Who a page can be shared with here (ADR-0270). */
-const NORA = { user_id: "018f0000-0000-7000-8000-00000000a001", workspace_id: null, name: "Nora Lind" };
-const ELIAS = { user_id: "018f0000-0000-7000-8000-00000000a002", workspace_id: null, name: "Elias Berg" };
-const FAMILY = { user_id: null, workspace_id: "018f0000-0000-7000-8000-00000000a003", name: "Family" };
-const OTHERS = [FAMILY, ELIAS, NORA];
+/** Who a page can be shared with here (ADR-0270): the shared space of the demo and the others in it. */
+export const NORA = {
+  user_id: "018f0000-0000-7000-8000-00000000a001",
+  workspace_id: null,
+  name: "Nora Lind",
+};
+export const ELIAS = {
+  user_id: "018f0000-0000-7000-8000-00000000a002",
+  workspace_id: null,
+  name: "Elias Berg",
+};
+export const HOUSE = {
+  user_id: null,
+  workspace_id: "018f0000-0000-7000-8000-00000000a003",
+  name: "Our house",
+};
+const OTHERS = [HOUSE, ELIAS, NORA];
 
 /** The domain an administrator kept for a page, and which one is there. */
 const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.example.org" };
@@ -32,7 +45,8 @@ const AS_FIRST = { fit: "fill", blurred: false, veil: "medium", gone: false };
 
 type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
 type Web = Item & { page_id: string };
-export type Tile = Item & Place & { kind: string; config: Item };
+type Mark = { item: string; by: string | null };
+export type Tile = Item & Place & { kind: string; config: Item; marks: Mark[] };
 export type Page = Item & { id: string; tiles: Tile[] };
 /** What is wrong with a request, by field. */
 export class Refused {
@@ -64,7 +78,8 @@ export class DemoPages {
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "public_pages", "weather"]) if (!features.includes(one)) features.push(one);
+      for (const one of ["pages", "public_pages", "weather", "maps"])
+        if (!features.includes(one)) features.push(one);
   }
 
   private person(): { features?: unknown; preferences?: Item } {
@@ -84,23 +99,79 @@ export class DemoPages {
       config: { text: "Do the gutters come with the roof? And who takes the old tiles away?" },
     });
     this.add(house, { kind: "clock" });
+    if (table)
+      this.add(house, {
+        kind: "chart",
+        title: "The prices side by side",
+        config: {
+          table_id: table,
+          group_by: "company",
+          measure: { field: "price", measure: "sum" },
+        },
+      });
     this.place(house, [
       [0, 0, 8, 6],
       [8, 0, 4, 3],
       [8, 3, 4, 3],
+      [0, 6, 8, 7],
     ]);
+    this.shares.set(house.id, [{ ...HOUSE, id: this.state.id(), can_change: true }]);
+    this.sharesOf(house);
     const trip = this.make({ name: "Lisbon", icon: "plane", colour: "teal" });
     trip.picture = { ...AS_FIRST, id: this.state.uuid(), ready: "lisbon", veil: "light" };
     this.add(trip, { kind: "weather", config: { ...LISBON } });
     const leaves = new Date(Date.parse(this.state.now()) + LEAVES_IN * 86_400_000);
     this.add(trip, { kind: "countdown", config: { day: leaves.toISOString().slice(0, 10) } });
-    this.add(trip, { kind: "files" });
+    const day = (n: number) => new Date(leaves.getTime() + n * 86_400_000).toISOString().slice(0, 10);
+    this.values.make({
+      label: "Stops",
+      kind: "places",
+      value: SIGHTS.map(({ name, lat, lon }, i) => ({ name, lat, lon, day: day(i >> 1) })),
+      everywhere: false,
+      pages: [trip.id],
+    });
+    this.add(trip, {
+      kind: "map",
+      title: "What to see",
+      config: { values: ["stops"], way: "transit", me: true },
+    });
     this.add(trip, { kind: "month" });
+    this.add(trip, {
+      kind: "checklist",
+      title: "To pack",
+      config: {
+        items: ["Passports", "Walking shoes", "Plug adapter", "Sun cream", "A novel to read on the train"],
+      },
+    });
+    this.tick(trip, 0, null);
+    this.tick(trip, 2, NORA.name);
+    this.add(trip, {
+      kind: "timeline",
+      title: "Day by day",
+      config: {
+        values: ["stops"],
+        steps: [
+          { text: "Trains booked", day: day(-LEAVES_IN - 3) },
+          {
+            text: "Train to Lisbon",
+            day: day(0),
+            time: "08:10",
+            note: "Platform 4. The seats are together.",
+          },
+          { text: "Dinner by the river", day: day(1), time: "20:00", note: "Table for four" },
+          { text: "Train home", day: day(4), time: "17:45" },
+        ],
+      },
+    });
+    this.add(trip, { kind: "files" });
     this.place(trip, [
       [0, 0, 5, 5],
       [5, 0, 3, 5],
-      [0, 5, 8, 5],
+      [0, 5, 8, 11],
       [8, 0, 4, 7],
+      [8, 7, 4, 9],
+      [0, 16, 7, 10],
+      [7, 16, 5, 10],
     ]);
     this.party();
     const glance = this.make({ name: "At a glance", icon: "heart", colour: "pink" });
@@ -125,6 +196,17 @@ export class DemoPages {
         ],
       },
     });
+    // A film its authors give to everyone (Blender Foundation, CC BY 3.0).
+    this.add(glance, {
+      kind: "media",
+      title: "Film for tonight",
+      config: { url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ" },
+    });
+    this.add(glance, {
+      kind: "timeline",
+      title: "The weeks to come",
+      config: { calendar: true, coming: true },
+    });
     this.place(glance, [
       [0, 0, 4, 6],
       [4, 0, 4, 5],
@@ -135,6 +217,8 @@ export class DemoPages {
       [4, 8, 4, 3],
       [0, 11, 8, 4],
       [8, 9, 4, 3],
+      [0, 15, 6, 7],
+      [6, 15, 6, 7],
     ]);
   }
 
@@ -177,12 +261,80 @@ export class DemoPages {
       title: "To order",
       config: { text: namesData(PARTY) },
     });
+    this.add(page, {
+      kind: "buttons",
+      config: {
+        buttons: [
+          { name: "One more guest", act: "value", value: "guests", add: 1 },
+          { name: "One less", act: "value", value: "guests", add: -1 },
+          {
+            name: "Ideas for the menu",
+            act: "ask",
+            text: "Which dishes can I prepare the day before the garden party?",
+          },
+        ],
+      },
+    });
+    const vote = this.add(page, {
+      kind: "poll",
+      config: { text: "Which music?", items: ["Jazz", "Songs everyone knows", "A playlist each"] },
+    });
+    if (!(vote instanceof Refused)) {
+      const poll = page.tiles.find((t) => t.kind === "poll")!;
+      const [jazz, songs] = poll.config.items as { id: string }[];
+      poll.marks = [
+        { item: jazz!.id, by: ELIAS.name },
+        { item: songs!.id, by: NORA.name },
+        { item: songs!.id, by: null },
+      ];
+    }
     this.place(page, [
-      [0, 0, 4, 8],
+      [0, 0, 4, 9],
       [4, 0, 3, 5],
       [7, 0, 5, 5],
-      [4, 5, 8, 3],
+      [4, 5, 4, 7],
+      [0, 9, 4, 3],
+      [8, 5, 4, 7],
     ]);
+  }
+
+  /** The line at this place of the only checklist of a page is ticked. */
+  private tick(page: Page, line: number, by: string | null) {
+    const list = page.tiles.find((t) => t.kind === "checklist");
+    const item = (list?.config.items as { id: string }[] | undefined)?.[line];
+    if (list && item) list.marks.push({ item: item.id, by });
+  }
+
+  /** One line of a checklist, or one vote. */
+  private item(page: Page, tile: Tile, input: Item): Page | Refused {
+    const items = (tile.config.items ?? []) as { id: string; text: string }[];
+    if (text(input.add)) {
+      tile.config = { ...tile.config, items: this.lines([...items, { text: text(input.add) }]) };
+      return this.changed(page);
+    }
+    const { item } = input;
+    if (typeof item !== "string" || !items.some((i) => i.id === item)) return new Refused("item", "invalid");
+    if (input.remove === true) tile.config = { ...tile.config, items: items.filter((i) => i.id !== item) };
+    const poll = tile.kind === "poll";
+    // A line is ticked for everyone; a vote is one's own, and takes the place of the last one.
+    tile.marks = tile.marks.filter((m) =>
+      poll ? m.by !== null || (tile.config.many === true && m.item !== item) : m.item !== item,
+    );
+    if (input.on === true) tile.marks.push({ item, by: null });
+    return this.changed(page);
+  }
+
+  /** Lines and choices have a name of their own. */
+  private lines(given: unknown): { id: string; text: string }[] {
+    return (Array.isArray(given) ? given : []).map((one: unknown) => {
+      const said = isItem(one) ? one : { text: one };
+      return { id: text(said.id) || this.state.uuid().replaceAll("-", "").slice(-10), text: text(said.text) };
+    });
+  }
+
+  private configOf(input: Item): Item {
+    const config = isItem(input.config) ? input.config : {};
+    return "items" in config ? { ...config, items: this.lines(config.items) } : config;
   }
 
   private place(page: Page, at: [number, number, number, number][]) {
@@ -201,6 +353,7 @@ export class DemoPages {
       owner: null,
       shared: false,
       on_the_web: false,
+      spaces: [],
       tiles: [],
     }) as Page;
     const start = contract.starts.find((s) => s.id === text(input.start));
@@ -227,7 +380,8 @@ export class DemoPages {
         kind: kind.id,
         title: text(input.title) || null,
         colour: text(input.colour) || null,
-        config: isItem(input.config) ? input.config : {},
+        config: this.configOf(input),
+        marks: [],
         x,
         y,
         w,
@@ -246,6 +400,7 @@ export class DemoPages {
   private sharesOf(page: Page) {
     const shares = this.shares.get(page.id) ?? [];
     page.shared = shares.length > 0;
+    page.spaces = shares.flatMap((s) => s.workspace_id ?? []);
     const there = (one: (typeof OTHERS)[number]) =>
       shares.some((s) => s.user_id === one.user_id && s.workspace_id === one.workspace_id);
     return { shares, candidates: OTHERS.filter((one) => !there(one)) };
@@ -329,14 +484,24 @@ export class DemoPages {
     });
   }
 
-  /** What a visitor sees at the one address of the demo: the page of the house; `table` reads a table as it is shown. */
-  visited(table: (id: string) => unknown): unknown {
+  /** What a visitor sees at the one address of the demo: the page of the house; `table` reads a table as it is shown,
+   * or what its chart counts. */
+  visited(table: (id: string, chart?: Item) => unknown): unknown {
     const page = this.pages.find((p) => p.icon === "home");
     if (!page) return undefined;
     const seen = new Set(contract.tiles.filter((k) => "public" in k && k.public).map((k) => k.id));
     const tiles = page.tiles
       .filter((t) => seen.has(t.kind))
-      .map((t) => (t.kind === "table" ? { ...t, config: { table: table(text(t.config.table_id)) } } : t));
+      .map((t) =>
+        t.kind === "table" || t.kind === "chart"
+          ? {
+              ...t,
+              config: { table: table(text(t.config.table_id), t.kind === "chart" ? t.config : undefined) },
+            }
+          : t.kind === "checklist"
+            ? { ...t, config: { ...t.config, done: t.marks.map((m) => m.item) } }
+            : t,
+      );
     return {
       locked: false,
       page: {
@@ -359,7 +524,7 @@ export class DemoPages {
 
   /** Answers a request about pages; `undefined` when there is no such thing. */
   answer(method: string, url: URL, input: Item): unknown {
-    const [, id, part, tileId] = PATH.exec(url.pathname) ?? [];
+    const [, id, part, tileId, items] = PATH.exec(url.pathname) ?? [];
     if (!id) {
       if (method === "POST") return text(input.name) ? this.make(input) : new Refused("name", "required");
       return this.pages.map((page) => ({ ...page, tiles: page.tiles.map(short) }));
@@ -394,9 +559,14 @@ export class DemoPages {
       const i = page.tiles.findIndex((t) => t.id === tileId);
       const tile = page.tiles[i];
       if (!tile) return undefined;
+      if (items) return this.item(page, tile, input);
       if (method === "DELETE") page.tiles.splice(i, 1);
       else looks(tile, input, ["title", "colour"]);
-      if (isItem(input.config)) tile.config = input.config;
+      if (isItem(input.config)) {
+        tile.config = this.configOf(input);
+        const left = new Set(((tile.config.items ?? []) as { id: string }[]).map((i) => i.id));
+        tile.marks = tile.marks.filter((m) => left.has(m.item));
+      }
       return this.changed(page);
     }
     if (method === "DELETE") {

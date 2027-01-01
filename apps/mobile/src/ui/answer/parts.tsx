@@ -31,6 +31,8 @@ export function Small({ children, style }: { children: ReactNode; style?: StyleP
 
 /** What acts on the whole view around, whichever it is: how a live one is kept up to date. */
 export const FrameActions = createContext<ReactNode>(null);
+/** The view is alone in a card that has a border already: a widget of a page. */
+export const InCard = createContext(false);
 
 /** The place of a view in the answer, under its title, with what acts on it at the end of the line. */
 export function Frame({
@@ -47,8 +49,9 @@ export function Frame({
 }) {
   const theme = useTheme();
   const around = useContext(FrameActions);
+  const inCard = useContext(InCard);
   return (
-    <View style={[styles.frame, !bare && [styles.framed, { borderColor: theme.line }]]}>
+    <View style={[styles.frame, !bare && !inCard && [styles.framed, { borderColor: theme.line }]]}>
       {(title || actions || around) && (
         <View style={styles.head}>
           <View style={styles.grow} accessibilityRole="header">

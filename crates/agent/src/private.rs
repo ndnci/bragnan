@@ -174,7 +174,8 @@ pub async fn sweep(db: &Db, hours: Option<u32>) -> Result<u64, Error> {
     let gone: Vec<Uuid> = sqlx::query_scalar(
         "SELECT v.id FROM conversations v
          WHERE v.private IS NOT NULL
-           AND (v.forget_at <= now() OR v.updated_at < now() - make_interval(hours => $1))
+           -- What was written in a conversation of a space stays as long as it does (ADR-0271).
+           AND (v.forget_at <= now() OR (v.thread_id IS NULL AND v.updated_at < now() - make_interval(hours => $1)))
            AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.conversation_id = v.id
                              AND r.status IN ('queued', 'running'))
          ORDER BY v.id LIMIT 500 FOR UPDATE SKIP LOCKED",
@@ -208,7 +209,9 @@ pub async fn sweep_mode(db: &Db, days: i32) -> Result<u64, Error> {
     let found: Vec<(Uuid, Uuid)> = sqlx::query_as(
         "SELECT r.id, r.conversation_id FROM runs r JOIN messages m ON m.id = r.input_message_id
          WHERE m.ephemeral AND m.created_at < now() - make_interval(days => $1)
-           AND r.status NOT IN ('queued', 'running') LIMIT 2000",
+           AND r.status NOT IN ('queued', 'running')
+           AND NOT EXISTS (SELECT 1 FROM conversations v WHERE v.id = r.conversation_id AND v.thread_id IS NOT NULL)
+         LIMIT 2000",
     )
     .bind(days)
     .fetch_all(&mut *tx)

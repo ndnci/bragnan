@@ -169,6 +169,10 @@
       "requests": {
         "label": "Sorğular",
         "description": "Soruşduğunuz hər şey, mövzuya görə və onu yenidən harada tapmaq olar"
+      },
+      "spaces": {
+        "label": "Paylaşılan məkanlar",
+        "description": "Başqaları ilə birlikdə nə edirsiniz"
       }
     },
     "turn": "Onu sürükləyin və ya ox düymələri ilə çevirin"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Giriş səhifəsinin ünvanını daxil edin (https://).",
       "goal_under_way": "Bu söhbətin artıq davam edən məqsədi var.",
       "goal_private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+      "goal_in_a_space": "Məqsəd bir şəxsə aiddir: o, məkanın söhbətində verilmir.",
       "goals_full": "{$goalsOpen} məqsəd artıq davam edir. Birinin bitməsini gözləyin və ya birindən imtina edin.",
       "cannot_move": "Bu e-poçt xidmətində məktubu təhlükəsiz köçürmək imkanı yoxdur. Heç nə köçürülmədi.",
       "nothing": "Burada ziyarətçilərə göstərilə bilən heç nə yoxdur.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Bu düstur özünə ehtiyac duyur, birbaşa və ya digər məlumatlar vasitəsilə.",
       "value_unknown": "Bu düstur mövcud olmayan məlumatın adını çəkir.",
       "value_computed": "Bu hesablanır: onu yazmaq olmaz.",
-      "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin."
+      "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin.",
+      "not_in_space": "Bu fayl sizin şəxsi məkanınızdadır. Əvvəlcə onu paylaşılan məkana qoyun: hər kəs oxuyacaq.",
+      "in_a_space": "Bu söhbəti paylaşılan məkandakı hər kəs oxuyur. Onu orada davam etdirin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -4985,6 +4992,9 @@
       },
       "page": {
         "shared": "Sizinlə paylaşılan səhifə"
+      },
+      "space": {
+        "answered": "Paylaşılan məkanda cavab"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -5744,6 +5754,16 @@
       "propose": "{count, plural, one {{names} xülasənizin vaxtı ətrafında gəlir.} other {{names} xülasənizin vaxtı ətrafında gəlir.}} Orada deyilsə, bir neçə əvəzinə bir mesaj alırsınız və hər biri üçün bir əvəzinə modelinizə bir sorğu ödəyirsiniz.",
       "accept": "Xülasəyə qoy",
       "keepApart": "Ayrı saxla"
+    },
+    "forWhom": {
+      "label": "Cavabı kim oxuyur?",
+      "me": "Yalnız mən",
+      "meHint": "Bragnanın sizin haqqınızda bildiyi hər şeylə işləyir və yalnız sizə deyir.",
+      "space": "{name} məkanındakı hər kəs",
+      "spaceHint": "Yalnız məkanın paylaşdığı şeylərlə işləyir və oradakı söhbətdə cavab verir.",
+      "spaceAbout": "Sizin heç nəyinizdən istifadə etmir: nə yaddaş, nə təqvim, nə də e-poçt. Üzvləri hər cavabı oxuyur və bildiriş ayarlarına uyğun olaraq xəbərdar edilir. Xərc sizindir.",
+      "onlyNew": "Yalnız yeni bir şey olduqda bizə deyin",
+      "onlyNewHelp": "Bragnan keçən dəfə dedikləri ilə müqayisə edir. Heç nə dəyişmədikdə heç kimə deyilmir və söhbətə heç nə əlavə olunmur."
     }
   },
   "files": {
@@ -12747,6 +12767,7 @@
       "vault_unshare": "Anbar elementini paylaşmağı dayandırdı",
       "vault_update": "Anbar elementini dəyişdi",
       "vault_update_fields": "Anbar elementinin sahələrini dəyişdi",
+      "workspace_conversation_deleted": "Məkanın söhbəti silindi",
       "workspace_create": "Məkan yaratdı",
       "workspace_guidance": "Məkanın təlimatlarını dəyişdi",
       "workspace_member_left": "Məkandan ayrıldı",
@@ -15630,6 +15651,12 @@
         "by_provider": "Paylaşılan provayder",
         "provider": "Provayder",
         "model": "Model"
+      },
+      "feature_space_threads": {
+        "name": "Paylaşılan məkanlarda söhbətlər",
+        "about": "Paylaşılan məkanın üzvləri Bragnana eyni söhbətdə yazır və hamısı onun cavabını oxuyur. O, sonra məkanın faylları, tapşırıqları və cədvəlləri ilə işləyir, heç vaxt heç kimin yaddaşı, e-poçtları və ya təqvimi ilə işləmir. Hər sorğu onu soruşanın limitlərində sayılır.",
+        "value_on": "Aktiv: bütöv bir məkan üçün sorğu yazıla bilər",
+        "value_off": "Deaktiv: hər sorğunu yalnız onu soruşan oxuyur və artıq orada olan söhbətlər göstərilmir"
       }
     },
     "amounts": {
@@ -17340,6 +17367,16 @@
       "title": "Terminal bağlansın?",
       "what": "Orada hələ işləyən əmr dayandırılır və ekranda olanlar saxlanılmır.",
       "do": "Bağla"
+    },
+    "spaceThread": {
+      "title": "“{name}” söhbətini hamı üçün silirsiniz?",
+      "what": "Hamının orada yazdıqları və Bragnanın cavabları birdəfəlik silinir. Yaradılmış fayllar, tapşırıqlar və cədvəllər məkanda qalır.",
+      "do": "Sil"
+    },
+    "spaceAutomation": {
+      "title": "“{name}” avtomatlaşdırmasını fasiləyə salırsınız?",
+      "what": "Artıq bu məkanda cavab vermir. {who} xəbərdar edilir və onu yalnız o yenidən aktivləşdirə bilər.",
+      "do": "Fasilə ver"
     }
   },
   "brief": {
@@ -17760,6 +17797,7 @@
       "new": "Səhifə boş başlayır və ya üzərində artıq vidcetlər olur. Onu yalnız siz görürsünüz.",
       "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
       "upload": "Şəkil fayllarınıza, sonra bu səhifəyə gedir.",
+      "uploadMedia": "Video və ya səs fayllarınıza gedir, sonra bu səhifədə görünür.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə.",
       "share": "Bu səhifəni seçdiyiniz insanlara və ya vebdə hər kəsə göstərir. Təsdiqləyənə qədər heç nə dəyişmir.",
@@ -17770,7 +17808,10 @@
       "settings": "Bu səhifənin adı, şəkli və rəngi, vidjetlərinin paylaşdığı məlumatlar və onu kimin gördüyü.",
       "dataNew": "Bir neçə vidjetin istifadə edə biləcəyi rəqəm, tarix, yer və ya seçim əlavə edir.",
       "dataHere": "Bu səhifənin vidjetlərinə ondan istifadə etməyə imkan verir. Eyni məlumat olaraq qalır: burada dəyişdirilsə, digər səhifələrdə də dəyişir.",
-      "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır."
+      "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır.",
+      "seeMe": "Brauzer əvvəlcə sizin mövqeyinizi soruşur. O, bu cihazda qalır və bu səhifə açıq olduğu müddətdə sizi izləyir.",
+      "buttonNew": "Bu vidjetə düymə əlavə edir: basıldıqda səhifə açır, məlumatları dəyişir, Bragnandan soruşur və ya avtomatlaşdırma işə salır.",
+      "stepNew": "Nə baş verdiyini yazmaq üçün günü, vaxtı və qeydi ilə bir sətir əlavə edir."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -17782,13 +17823,21 @@
       "send": "Bu cihazın fayllarını serverə, terminalın yerləşdiyi qovluğa qoyur və onların yolunu əmr sətrində yazır. Başqa heç bir fayl dəyişdirilmir. Faylları terminala da ata bilərsiniz və ya ona şəkil yapışdıra bilərsiniz."
     },
     "filesPaste": "Kəsdiyiniz və ya kopyaladığınız şeyi buraya qoyur. Kəsdiyiniz öz qovluğundan çıxır; kopyaladığınız isə orada da qalır.",
-    "openUsed": "Bu işləmə zamanı proqramın Bragnan-da özü oxuduğu, dəyişdirdiyi və ya göndərdiyi hər şeyi göstərir."
+    "openUsed": "Bu işləmə zamanı proqramın Bragnan-da özü oxuduğu, dəyişdirdiyi və ya göndərdiyi hər şeyi göstərir.",
+    "spaces": {
+      "told": "Aktiv olduqda, bildiriş ayarlarınıza uyğun olaraq bu söhbətdə başqasına hər cavab verildikdə bildiriş alırsınız.",
+      "pause": "Burada cavab verməyi dayandırır. {name} xəbərdar edilir və onu yalnız o yenidən aktivləşdirə bilər.",
+      "toldAutomatic": "Yalnız sizin üçün. Aktiv olduqda, bildiriş ayarlarınıza uyğun olaraq bu avtomatlaşdırmanın deyəcəyi bir şey olduqda hər dəfə bildiriş alırsınız. Deaktiv olduqda digərləri yenə xəbərdar edilir və siz onun cavablarını burada oxuya bilərsiniz.",
+      "makeAutomatic": "Nə vaxt başlayacağını və nə edəcəyini siz seçirsiniz. Bu məkandakı hər kəs onun cavablarını oxuyur; o, yalnız məkanın paylaşdığı şeylərdən istifadə edir.",
+      "answers": "Bu avtomatlaşdırmanın yazdığı söhbəti açır. Orada davam edə bilərsiniz."
+    }
   },
   "asGoal": {
     "title": "Məqsəd",
     "hint": "Bragnan məqsədə çatana qədər öz-özünə davam edir, ən çoxu {$goalTurns} növbə. Hər növbə bir sorğu qədər başa gəlir.",
     "remove": "Yalnız bir dəfə cavab ver",
     "private": "Şəxsi söhbətin məqsədi olmur: ondan heç nə saxlanılmır.",
+    "space": "Məqsəd bir şəxsə aiddir: o, məkanın söhbətində verilmir.",
     "role": "Rolunuz Bragnanın öz-özünə işləməsinə imkan vermir."
   },
   "selfCheck": {
@@ -17995,9 +18044,37 @@
         "name": "Cədvəl",
         "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
       },
+      "chart": {
+        "name": "Diaqram",
+        "about": "Cədvəlin sətirləri sayılır və ya toplanır, sütunlar, xətt və ya paylar kimi, həmişə aktual."
+      },
       "values": {
         "name": "Məlumat",
         "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
+      },
+      "map": {
+        "name": "Xəritə",
+        "about": "Xəritədə yerlər: səyahət, ünvanlar və ya məlumatlarınızın yerləri və onlar arasındakı yol."
+      },
+      "timeline": {
+        "name": "Xronologiya",
+        "about": "Günbəgün nə baş verir: öz addımlarınız, məlumatlarınızın tarixləri, cədvəlin sətirləri və ya təqviminiz."
+      },
+      "checklist": {
+        "name": "Yoxlama siyahısı",
+        "about": "Görüləcək və ya gətiriləcək şeylər. Səhifədəki hər kəs eyni siyahıda işarə qoyur."
+      },
+      "poll": {
+        "name": "Sorğu",
+        "about": "Seçimləri olan sual. Səhifəni görən hər kəs səs verə bilər."
+      },
+      "buttons": {
+        "name": "Düymələr",
+        "about": "Bir basma məlumatı dəyişir, səhifə açır, avtomatlaşdırmanı işə salır və ya sual hazırlayır."
+      },
+      "album": {
+        "name": "Albom",
+        "about": "Qovluqlarınızdan birinin bütün şəkilləri."
       },
       "app": {
         "name": "Tətbiq",
@@ -18083,6 +18160,10 @@
         "name": "Şəkil",
         "about": "Fayllarınızdan bir şəkil, istədiyiniz qədər böyük."
       },
+      "media": {
+        "name": "Video və ya musiqi",
+        "about": "Fayllarınızdan biri və ya YouTube, Spotify, SoundCloud və digərlərindən video, mahnı və ya pleylist, oxutmağa hazır."
+      },
       "spending": {
         "name": "Xərclər",
         "about": "Modellərin bu ay nə qədərə başa gəldiyi və limitlərinizə nə qədər yaxın olduğunuz."
@@ -18124,6 +18205,7 @@
       "colour": "Rəng",
       "table": "Cədvəl",
       "tableChoose": "Cədvəl seçin",
+      "tableNone": "Cədvəl yoxdur",
       "noTable": "Heç bir cədvəl uyğun gəlmir.",
       "newTable": "Cədvəl yarat",
       "view": "Görünüş",
@@ -18176,7 +18258,8 @@
       "file": "Fayl",
       "fileAbout": "Ən son olanlar siyahıya alınıb. Başqasını tapmaq üçün axtarın.",
       "fileChoose": "Fayl seçin",
-      "fileNone": "Uyğun fayl yoxdur."
+      "fileNone": "Uyğun fayl yoxdur.",
+      "placeMore": "“{text}” üçün ünvanları və yerləri axtarın"
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -18216,7 +18299,9 @@
     },
     "phone": {
       "app": "Bu tətbiq hələlik kompüterdə açılır.",
-      "ask": "Əsas ekranın mesaj qutusuna bir toxunuş."
+      "ask": "Əsas ekranın mesaj qutusuna bir toxunuş.",
+      "play": "“{name}” oxut",
+      "pause": "“{name}” dayandır"
     },
     "files": {
       "none": "Hələ fayl yoxdur."
@@ -18560,6 +18645,167 @@
       "whereColumn": "{n} şərtinin sütunu",
       "whereValue": "{n} şərtinin məlumatı",
       "whereRemove": "{n} şərtini sil"
+    },
+    "map": {
+      "places": "Bu xəritənin yerləri",
+      "shared": "Məlumatların yerləri",
+      "sharedAbout": "Bu məlumat dəyişdikdə xəritə də dəyişir.",
+      "way": "Yerlər arasındakı yol",
+      "wayAbout": "Siyahıdakı sıra ilə.",
+      "ways": {
+        "none": "Yoxdur",
+        "walk": "Piyada",
+        "bike": "Velosipedlə",
+        "car": "Avtomobillə",
+        "transit": "İctimai nəqliyyatla"
+      },
+      "me": "Harada olduğumu göstərin",
+      "meAbout": "Hər kəs öz mövqeyini öz cihazında görür. O, nə Bragnana, nə də başqalarına göndərilmir.",
+      "see": "Harada olduğumu görün",
+      "here": "Siz buradasınız",
+      "none": "Hələ yer yoxdur.",
+      "refused": "Bu cihaz mövqeyini vermir. Brauzerin ayarlarında bu sayt üçün icazə verin.",
+      "refusedPhone": "Bu telefon mövqeyini vermir. Telefonun ayarlarında Bragnan üçün icazə verin.",
+      "insecure": "Brauzer mövqeyi yalnız ünvanı https ilə başlayan sayta verir.",
+      "late": "Mövqe gəlmədi. Bir az sonra yenidən cəhd edin."
+    },
+    "timeline": {
+      "steps": "Addımlar",
+      "stepsAbout": "Günlər onları sıraya düzür. Günü olmayan addım ən sonda gəlir.",
+      "text": "Addım {n}",
+      "textHint": "Nə baş verir",
+      "when": "{n} nömrəli addımın günü və vaxtı",
+      "whenHint": "Gün",
+      "noteOf": "Addım {n} haqqında qeyd",
+      "noteHint": "Qeyd",
+      "add": "Addım əlavə et",
+      "remove": "Addım {n} sil",
+      "up": "Addım {n} yuxarı köçür",
+      "down": "Addım {n} aşağı köçür",
+      "shared": "Məlumatların tarixləri",
+      "sharedAbout": "Tarixlər və günü olan yerlər. Bu məlumatlar dəyişdikdə xronologiya da dəyişir.",
+      "table": "Cədvəlin sətirləri",
+      "tableAbout": "Günü olan hər sətir bir addımdır. Yeni sətir özü buraya gəlir.",
+      "day": "Günü olan sütun",
+      "noDay": "Bu cədvəldə bu xronologiya üçün tarixi olan sütun yoxdur.",
+      "what": "Nə baş verdiyini bildirən sütun",
+      "whatFirst": "Cədvəlin ilk mətni",
+      "note": "Qeydi olan sütun",
+      "noNote": "Yoxdur",
+      "calendar": "Təqvimimin hadisələri",
+      "calendarAbout": "Son həftələrin və gələcək həftələrin hadisələri. Paylaşdığınız səhifədə hər kəs öz hadisələrini görür, heç vaxt sizinkiləri deyil.",
+      "coming": "Yalnız gələcəkdə olanlar",
+      "comingAbout": "Keçmişdə qalanlar artıq göstərilmir. Heç nə silinmir.",
+      "none": "Bu xronologiyada hələ heç nə yoxdur.",
+      "noneComing": "Gələcəkdə heç nə yoxdur.",
+      "noDate": "Günü olmadan",
+      "behind": "{count, plural, one {# addım geridə} other {# addım geridə}}"
+    },
+    "chart": {
+      "preview": "Diaqramın görünəcəyi kimi"
+    },
+    "media": {
+      "from": "Haradan gəlir",
+      "link": "Link",
+      "file": "Fayllarım",
+      "url": "Video və ya musiqinin ünvanı",
+      "urlAbout": "Bunlar səhifədə oxudulur: {sites}. Hər hansı digər sayt link kimi göstərilir.",
+      "noPlayer": "Bu ünvanın burada pleyeri yoxdur. Səhifə onu açan link göstərir.",
+      "off": "Bu Bragnan digər saytların videolarını və musiqisini oxutmur. Səhifə onu açan link göstərir.",
+      "own": "Video və ya səs",
+      "choose": "Video və ya səs seçin",
+      "none": "Uyğun video və ya səs yoxdur.",
+      "upload": "Video və ya səs yükləyin",
+      "gone": "Bu fayl artıq orada deyil və ya burada oxudula bilmir."
+    },
+    "lines": {
+      "about": "Hər sətirdə bir.",
+      "many": "Ən çox {max} ola bilər.",
+      "long": "Bir sətirdə ən çox {max} simvol ola bilər."
+    },
+    "checklist": {
+      "items": "Sətirlər",
+      "none": "Bu siyahıda hələ heç nə yoxdur.",
+      "add": "Sətir əlavə edin",
+      "done": "{count, plural, one {# tamamlandı} other {# tamamlandı}}",
+      "by": "{name} tərəfindən işarələndi",
+      "remove": "“{name}” sil",
+      "full": "Bu siyahıda {max} sətir var, ola biləcəyi qədər."
+    },
+    "poll": {
+      "question": "Sual",
+      "choices": "Seçimlər",
+      "choicesAbout": "Hər sətirdə bir, ən azı iki.",
+      "many": "Hər biri bir neçə seçim",
+      "manyAbout": "Söndürüldükdə, yeni səs sonuncunun yerini tutur.",
+      "votes": "{count, plural, =0 {Hələ səs yoxdur} one {# səs} other {# səs}}",
+      "you": "Siz"
+    },
+    "buttons": {
+      "title": "Düymələr",
+      "name": "{n} düyməsinin adı",
+      "nameHint": "Ad",
+      "act": "{n} düyməsi nə edir",
+      "acts": {
+        "page": {
+          "name": "Səhifə aç",
+          "about": "Səhifələrinizdən biri"
+        },
+        "value": {
+          "name": "Məlumatı dəyiş",
+          "about": "Ondan istifadə edən vidjetlər izləyir"
+        },
+        "ask": {
+          "name": "Bragnandan soruş",
+          "about": "Sual göndərilməyə hazırdır"
+        },
+        "automation": {
+          "name": "Avtomatlaşdırmanı işə sal",
+          "about": "Dərhal, cədvəlindən asılı olmayaraq"
+        }
+      },
+      "page": "Səhifə",
+      "automation": "Avtomatlaşdırma",
+      "data": "Məlumat",
+      "choose": "Seç",
+      "noPage": "Uyğun səhifə yoxdur.",
+      "noAutomation": "Uyğun avtomatlaşdırma yoxdur.",
+      "noData": "Yazıla bilən məlumat yoxdur.",
+      "how": "{n} düyməsi onu necə dəyişir",
+      "plus": "Əlavə et",
+      "put": "Təyin et",
+      "turn": "Onu “hə”dən “yox”a və əksinə çevirir.",
+      "amount": "Nə qədər",
+      "amountAbout": "Mənfi işarə çıxır.",
+      "worth": "Yeni dəyər",
+      "question": "Sual",
+      "add": "Düymə əlavə et",
+      "remove": "{n} düyməsini sil",
+      "does": {
+        "page": "“{name}” səhifəsini açır.",
+        "plus": "“{name}” dəyərini {amount} qədər dəyişir. İndiki dəyər: {worth}.",
+        "put": "“{name}” dəyərini {worth} təyin edir.",
+        "turn": "“{name}” dəyərini “hə”dən “yox”a və ya əksinə çevirir.",
+        "ask": "Bunu Bragnana olan mesaja əlavə edir. “Göndər” düyməsini basana qədər heç nə göndərilmir.",
+        "automation": "“{name}” avtomatlaşdırmasını indi işə salır."
+      },
+      "gone": {
+        "page": "Bu səhifə silinib və ya sizinlə paylaşılmır.",
+        "value": "Bu məlumat silinib, hesablanır və ya onu dəyişdirmək icazəniz yoxdur.",
+        "automation": "Bu avtomatlaşdırmanı yalnız ona sahib olan şəxs, o mövcud olduğu müddətdə işə sala bilər."
+      },
+      "ran": "“{name}” işləyir. Nəticəsi həmişə olduğu yerə gəlir.",
+      "nothing": "Heç nə"
+    },
+    "album": {
+      "folder": "Qovluq",
+      "folderAbout": "Şəkilləri göstərilir, ən sonuncu birinci. Ona əlavə edilən şəkil özü buraya gəlir.",
+      "choose": "Qovluq seçin",
+      "noFolder": "Uyğun qovluq yoxdur.",
+      "new": "Fayllarınızı açın",
+      "none": "Bu qovluqda hələ şəkil yoxdur.",
+      "more": "{total} şəkildən {shown}. Digərləri qovluqdadır.",
+      "open": "“{name}” qovluğunu fayllarınızda açın"
     }
   },
   "signInProtection": {
@@ -18665,5 +18911,78 @@
     "label": "Bu sorğu nə ilə işləyir",
     "byBragnan": "Dərin araşdırma, Bragnan tərəfindən aktivləşdirilib",
     "reason": "Bragnan bunu bu səbəbdən aktivləşdirdi: {reason}"
+  },
+  "spaces": {
+    "intro": "Ortaq məkanda bir neçə nəfər eyni söhbətdə Bragnana yazır, paylaşdıqları fayllar, tapşırıqlar və cədvəllərlə.",
+    "all": "Bütün məkanlarım",
+    "unread": "{count, plural, one {# yeni bir şey olan söhbət} other {# yeni bir şey olan söhbət}}",
+    "conversations": "{count, plural, =0 {Hələ söhbət yoxdur} one {# söhbət} other {# söhbət}}",
+    "views": {
+      "conversations": "Söhbətlər",
+      "automations": "Avtomatlaşdırmalar",
+      "settings": "Məkanın parametrləri"
+    },
+    "none": {
+      "title": "Hələ heç bir ortaq məkanda deyilsiniz",
+      "about": "Ailəniz, komandanız və ya dostlarınız üçün birini yaradın: faylları, tapşırıqları və cədvəlləri paylaşacaqsınız və birlikdə Bragnana yazacaqsınız.",
+      "make": "Ortaq məkan yarat"
+    },
+    "empty": {
+      "title": "Burada hələ heç nə deyilməyib",
+      "about": "Yuxarıda yazın: bu məkandakı hər kəs mesajınızı və cavabı oxuyur və onunla davam edə bilər."
+    },
+    "onlyRead": "Bu məkanın söhbətlərini oxuya bilərsiniz. Sahibləri onlarda yazmağınıza icazə verə bilər.",
+    "new": "yeni bir şey",
+    "you": "Siz",
+    "older": "Əvvəl deyilənləri göstər",
+    "back": "Söhbətlərə qayıt",
+    "rename": "Söhbətin adını dəyiş",
+    "delete": "Söhbəti sil",
+    "name": "Ad",
+    "nameAbout": "Məkandakı hər kəs onu görür.",
+    "told": {
+      "on": "Sizə bildirilir",
+      "off": "Mənə bildirin"
+    },
+    "state": {
+      "works": "Bragnan bunun üzərində işləyir",
+      "waits": "Bragnan {name} gözləyir",
+      "failed": "Bu sorğu uğursuz oldu.",
+      "cancelled": "Bu sorğu dayandırıldı."
+    },
+    "audience": {
+      "who": "Bunu kim oxuyur?",
+      "me": "Yalnız mən",
+      "meAbout": "Bragnan sizi tanıyır: yaddaşınız, təqviminiz, e-poçtlarınız. Başqa heç kim oxumur.",
+      "space": "{name} məkanındakı hər kəs",
+      "spaceAbout": "Bütün üzvlər mesajınızı və cavabı oxuyur. Bragnan yalnız məkanın paylaşdıqlarından istifadə edir, sizinkilərdən heç nə."
+    },
+    "automations": {
+      "list": "Bu məkanın avtomatlaşdırmaları",
+      "none": "Hələ heç bir avtomatlaşdırma bu məkana cavab vermir",
+      "about": "Bragnanın burada özü tərəfindən, müəyyən vaxtda və ya nəsə baş verəndə nə etdiyi. Məkandakı hər kəs onun cavablarını oxuyur və onlardan xəbərdar edilir. Bunu özünüz üçün, hər avtomatlaşdırma üçün ayrıca söndürə bilərsiniz.",
+      "make": "Bu məkan üçün yeni avtomatlaşdırma",
+      "of": "{name} tərəfindən yaradılıb",
+      "yours": "sizin tərəfinizdən yaradılıb",
+      "onEvent": "Nəsə baş verəndə",
+      "answers": "Onun cavabları",
+      "change": "Dəyişdir",
+      "pause": "Fasilə ver",
+      "pausedInfo": "{name} onu yenidən işə salana qədər cavab vermir.",
+      "badge": "Avtomatlaşdırma tərəfindən cavablandırılıb",
+      "by": "{automation}, {name} tərəfindən yaradılıb",
+      "told": "Mənə bildirir",
+      "notTold": "Mənə bildirmir"
+    },
+    "settings": {
+      "pages": "Bu məkanın səhifələri",
+      "pagesAbout": "Məkanda hər kəsə göstərilən səhifələr.",
+      "noPage": "Bu məkanda heç bir səhifə göstərilmir. Öz səhifələrinizdən birini açın, sonra Paylaş.",
+      "allPages": "Bütün səhifələr",
+      "groups": "Söhbət tətbiqlərinizin qrupları",
+      "groupsAbout": "Bu məkanın üzvlərinə məkanın paylaşdıqları barədə cavab verilən, qoşduğunuz qruplar.",
+      "noGroup": "Qruplarınızdan heç biri bu məkanla bağlı deyil.",
+      "setGroups": "Söhbət tətbiqlərində seçin"
+    }
   }
 }

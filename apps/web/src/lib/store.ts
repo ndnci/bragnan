@@ -42,6 +42,8 @@ export interface ShownRequest {
   acceptAll?: boolean;
   /** The request whose message it asks again in other words (ADR-0199): it comes in its place. */
   edits?: string;
+  /** The conversation of a shared space it was written in (ADR-0271). */
+  thread?: string | null;
 }
 
 /** A message being changed (ADR-0199), as it was sent: the composer takes it up. */
@@ -395,6 +397,7 @@ export function openSubject(
   if (subject.kind === "task" && subject.id) ui.openTask(subject.id);
   else if (subject.kind === "table" && subject.id) ui.go({ panel: "tables", table: subject.id });
   else if (subject.kind === "page" && subject.id) ui.go({ panel: null, pages: subject.id });
+  else if (subject.kind === "thread" && subject.id) ui.go({ panel: "spaces", thread: subject.id });
   else if (subject.kind === "goal") ui.go({ panel: "tasks", view: "goals" });
   else if (subject.kind === "call") ui.go({ panel: "calendar", view: "calls" });
   else if (subject.kind === "person" && subject.id) ui.openPerson(subject.id);

@@ -443,6 +443,7 @@ impl Process {
             envelope: envelope.clone(),
             tunnels: bragnan_ways_out::Tunnels::from_config(cfg),
             briefs: cfg.features.has(bragnan_automations::brief::FEATURE),
+            spaces: cfg.features.has(bragnan_agent::threads::FEATURE),
             tools: tools.clone(),
             embedders: embedders.clone(),
         };

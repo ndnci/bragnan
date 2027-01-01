@@ -16,6 +16,7 @@ import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
 import { DemoLife } from "./life";
 import { DemoPages, Refused } from "./pages";
+import { DemoSpaces } from "./spaces";
 import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
@@ -201,6 +202,7 @@ export class DemoApi {
   private readonly tables: DemoTables;
   private readonly pages: DemoPages;
   private readonly life: DemoLife;
+  private readonly spaces: DemoSpaces;
   private signedIn = true;
   private readonly now: () => number;
   private readonly uuid: () => string;
@@ -249,10 +251,12 @@ export class DemoApi {
       (source) => this.counted(source),
     );
     this.life = new DemoLife(this.state);
+    this.spaces = new DemoSpaces(this.state);
     if (options.cards) {
       this.deal();
       this.life.fill();
       this.pages.fill(this.tables.fill());
+      this.spaces.fill();
     }
   }
 
@@ -295,6 +299,7 @@ export class DemoApi {
       return this.table(m, url, isItem(input) ? input : {});
     if (m === "POST" && path === VISIT) return this.visit(isItem(input) ? input : {});
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
+    if (this.spaces.has(m, path)) return this.thread(m, url, isItem(input) ? input : {});
     if (path === VALUES || path.startsWith(`${VALUES}/`))
       return this.value(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
@@ -363,6 +368,20 @@ export class DemoApi {
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
+  /** The conversations of the shared space (ADR-0271). */
+  private thread(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.spaces.answer(method, url, input);
+    if (answer instanceof Refused) return refused(answer);
+    if (!answer || !op) return problem(404, "No such conversation.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  /** Something that changes when one of these conversations does. */
+  said(): string {
+    return this.spaces.signature();
+  }
+
   /** Data that the widgets of pages share (ADR-0285). */
   private value(method: string, url: URL, input: Item): Response {
     const op = this.contract.find(method, url.pathname);
@@ -387,16 +406,27 @@ export class DemoApi {
 
   /** The page of somebody, as anyone sees it (ADR-0270). */
   private visit(input: Item): Response {
-    const seen = input.slug === "demo" && this.pages.visited((id) => this.copyOf(id));
+    const seen = input.slug === "demo" && this.pages.visited((id, chart) => this.copyOf(id, chart));
     return seen
       ? json(200, this.inWords(seen))
       : problem(404, "There is nothing at this address.", "not_found");
   }
 
-  /** A table as visitors have it: its first columns and rows. */
-  private copyOf(id: string): unknown {
+  /** A table as visitors have it: its first columns and rows, or what a chart counts of it. */
+  private copyOf(id: string, chart?: Item): unknown {
     const at = new URL(`https://demo.example.test${TABLES}/${id}`);
     const table = this.tables.answer("GET", at, {});
+    if (chart && isItem(table) && Array.isArray(table.fields)) {
+      const { group_by, period, measure } = chart;
+      const summary = this.tables.answer("POST", new URL(`${at.href}/summary`), {
+        group_by,
+        period,
+        measures: measure ? [measure] : [],
+      });
+      const shown = [group_by, isItem(measure) && measure.field];
+      const fields = (table.fields as Item[]).filter((f) => shown.includes(f.key));
+      return { name: table.name, fields, chart: { chart: chart.chart, group_by, period, measure }, summary };
+    }
     const found = this.tables.answer("POST", new URL(`${at.href}/rows/find`), {
       limit: pageTiles.table.rows,
     });
@@ -727,6 +757,16 @@ export class DemoApi {
 
   private startRun(input: unknown): Response {
     const text = isItem(input) && typeof input.text === "string" ? input.text.trim() : "";
+    // For everybody in a space: it is in their conversation, and has no card.
+    if (isItem(input) && (input.shared === true || typeof input.thread_id === "string")) {
+      const reply = this.options.unknownReply();
+      const created = this.answered(text, reply);
+      const thread = this.spaces.ask(created.run, input, reply);
+      if (thread instanceof Refused) return refused(thread);
+      Object.assign(created.run, { thread_id: thread, private: "blank" });
+      this.keep({ ...created.run, question: text });
+      return json(201, created);
+    }
     const asked = this.options.recordedRequest?.(text) ?? text;
     const recorded = this.runs.find((r) => r.request.trim().toLowerCase() === asked.toLowerCase());
     if (recorded) {

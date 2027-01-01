@@ -25,6 +25,7 @@ mod proposals;
 mod run;
 mod settings;
 mod show;
+mod spaces;
 mod tables;
 mod talk;
 mod things;
@@ -275,6 +276,14 @@ enum Cmd {
     Goals {
         #[command(subcommand)]
         action: Option<GoalCmd>,
+    },
+    /// The conversations of your shared spaces, which all their members read
+    Spaces {
+        #[command(subcommand)]
+        action: Option<SpaceCmd>,
+        /// Only those of this space
+        #[arg(long = "in", value_name = "SPACE")]
+        space: Option<String>,
     },
     /// Skills, automations, connections and instructions that go together
     Packs {
@@ -1026,7 +1035,12 @@ enum PageCmd {
         kind: String,
         /// What it shows, such as text=Milk, table=Prospects, zone=Asia/Tokyo, city=Lyon, day=2027-07-14, minutes=25,
         /// file=<id> or link="News https://example.com" (one for each); data=guests,start for what widgets share, and
-        /// where=City:destination for the rows of a table that match it; title= and colour= for its looks
+        /// where=City:destination for the rows of a table that match it; for a map, city= once for each place and way=walk;
+        /// for a timeline, step="2027-07-14 09:30 Train to Porto" once for each, or table=, when= for its column with the day, what= and
+        /// note=, calendar=yes for your events, and coming=yes for only what is to come; for a chart, table=, chart=bars, line or pie,
+        /// by= for its column, period=month and measure=sum:Price; for a video or a sound, file=<id> or url=https://…;
+        /// for a checklist or a poll, item= once for each line; for an album, folder=<id>; for buttons,
+        /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,
     },
@@ -1035,6 +1049,22 @@ enum PageCmd {
         page: String,
         #[arg(value_name = "WIDGET")]
         tile: String,
+    },
+    /// Tick a line of a checklist, or vote in a poll; --off takes it back
+    Tick {
+        page: String,
+        #[arg(value_name = "WIDGET")]
+        tile: String,
+        /// Its words, or the first ones
+        line: String,
+        #[arg(long, conflicts_with_all = ["new", "remove"])]
+        off: bool,
+        /// Write it as a new line of the checklist
+        #[arg(long, conflicts_with = "remove")]
+        new: bool,
+        /// Take the line away from the checklist
+        #[arg(long)]
+        remove: bool,
     },
     /// The data that the widgets share: a number of guests, a date, a place; of one page, or all of them
     Data { page: Option<String> },
@@ -1170,6 +1200,56 @@ enum GoalCmd {
     },
     /// Take one that is over out of the list
     Remove { goal: String },
+}
+
+#[derive(Subcommand)]
+enum SpaceCmd {
+    /// What was said in one, by everybody
+    Show { conversation: String },
+    /// Ask in a space: all its members read the message and the answer, which has nothing of yours
+    Ask {
+        space: String,
+        #[arg(required = true)]
+        words: Vec<String>,
+        /// Go on with this conversation, instead of beginning another
+        #[arg(long = "in", value_name = "CONVERSATION")]
+        within: Option<String>,
+        /// Send a file of this computer with it: it goes into the space (can be repeated)
+        #[arg(long)]
+        file: Vec<PathBuf>,
+        /// Do not wait for the answer
+        #[arg(long)]
+        detach: bool,
+    },
+    /// Give one another name, for everybody
+    Rename { conversation: String, name: Vec<String> },
+    /// Be told when somebody else is answered in one
+    Tell {
+        conversation: String,
+        /// Not any longer
+        #[arg(long)]
+        stop: bool,
+    },
+    /// Delete one, for everybody
+    Delete {
+        conversation: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+    /// The automations that answer everybody in a space
+    Automations {
+        space: String,
+        /// Pause this one: who runs the space can, whoever made it, who is told
+        #[arg(long, value_name = "AUTOMATION")]
+        stop: Option<String>,
+        /// Not tell me any more of what this one answers: the others are still told
+        #[arg(long, value_name = "AUTOMATION", conflicts_with = "stop")]
+        mute: Option<String>,
+        /// Tell me of it again
+        #[arg(long, value_name = "AUTOMATION", conflicts_with_all = ["stop", "mute"])]
+        tell: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -1741,6 +1821,22 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::Tick {
+                page,
+                tile,
+                line,
+                off,
+                new,
+                remove,
+            }) => {
+                let act = match (new, remove, off) {
+                    (true, ..) => pages::Act::New,
+                    (_, true, _) => pages::Act::Remove,
+                    (.., true) => pages::Act::Off,
+                    _ => pages::Act::On,
+                };
+                pages::tick(c, &page, &tile, &line, act, out).await?;
+            }
             Some(PageCmd::Data { page }) => pages::data(c, page.as_deref(), out).await?,
             Some(PageCmd::Set {
                 name,
@@ -1923,6 +2019,48 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(GoalCmd::Turns { goal, turns }) => goals::turns_of(c, &goal, turns, out).await?,
             Some(GoalCmd::Stop { goal, yes }) => goals::stop(c, &goal, yes, out).await?,
             Some(GoalCmd::Remove { goal }) => goals::remove(c, &goal, out).await?,
+        },
+        Cmd::Spaces { action, space } => match action {
+            None => spaces::list(c, space.as_deref(), out).await?,
+            Some(SpaceCmd::Show { conversation }) => spaces::show(c, &conversation, out).await?,
+            Some(SpaceCmd::Ask {
+                space,
+                words,
+                within,
+                file,
+                detach,
+            }) => {
+                let sent = spaces::Sent {
+                    words: words.join(" "),
+                    files: file,
+                    within,
+                    detach,
+                };
+                return spaces::say(c, &space, sent, out).await;
+            }
+            Some(SpaceCmd::Rename { conversation, name }) => {
+                spaces::rename(c, &conversation, &name.join(" "), out).await?;
+            }
+            Some(SpaceCmd::Tell { conversation, stop }) => {
+                spaces::tell(c, &conversation, !stop, out).await?;
+            }
+            Some(SpaceCmd::Delete { conversation, yes }) => {
+                spaces::delete(c, &conversation, yes, out).await?
+            }
+            Some(SpaceCmd::Automations {
+                space,
+                stop,
+                mute,
+                tell,
+            }) => {
+                let done = match (&stop, &mute, &tell) {
+                    (Some(one), _, _) => Some((one.as_str(), spaces::Done::Stop)),
+                    (_, Some(one), _) => Some((one.as_str(), spaces::Done::Tell(false))),
+                    (_, _, Some(one)) => Some((one.as_str(), spaces::Done::Tell(true))),
+                    _ => None,
+                };
+                spaces::automations(c, &space, done, out).await?;
+            }
         },
         Cmd::Packs { action } => match action {
             None => packs::list(c, out).await?,

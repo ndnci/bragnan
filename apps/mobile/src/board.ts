@@ -87,6 +87,7 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   comments: [["file"]],
   guidance: [["guidance"]],
   pages: [["pages"]],
+  threads: [["threads"]],
   values: [["values"]],
   tasks: [["tasks"], ["inbox"]],
   files: [["files"], ["file"]],

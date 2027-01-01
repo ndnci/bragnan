@@ -66,6 +66,9 @@ const HOURS: i32 = 24;
 
 /// What the model is told of the group and of the space, with what the others asked there lately.
 pub async fn guide(db: &Db, tx: &mut Tx, run: &Run) -> Result<Option<String>, Error> {
+    if let Some(thread) = run.thread_id {
+        return crate::threads::guide(tx, run, thread).await;
+    }
     let Some(space) = run.space_id else {
         return Ok(None);
     };
@@ -106,7 +109,7 @@ pub async fn guide(db: &Db, tx: &mut Tx, run: &Run) -> Result<Option<String>, Er
 }
 
 /// Words of people on one line, between quotes they cannot close.
-fn quoted(words: &str) -> String {
+pub(crate) fn quoted(words: &str) -> String {
     let line = words.split_whitespace().collect::<Vec<_>>().join(" ");
     serde_json::to_string(&line).unwrap_or_default()
 }

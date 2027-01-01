@@ -38,13 +38,16 @@ import { Outside } from "../outside";
 import { Frame, Line, Tag, useWrite } from "./parts";
 import { StreetPage } from "./StreetPage";
 
+/** What a map shows, and where the person is, when a page shows it (ADR-0288): it is no place of the list, nor a stop. */
+type Mapped = MapView & { here?: MapPoint };
+
 /** Places on a map: drawn here at first, their streets once the person asks for them (ADR-0280). */
-export function MapOf(view: MapView) {
+export function MapOf(view: Mapped) {
   // Without an account, nobody says what this instance offers: the drawing.
   return useContext(Outside) ? <Drawn {...view} offered={false} /> : <Known {...view} />;
 }
 
-function Known(view: MapView) {
+function Known(view: Mapped) {
   return <Drawn {...view} offered={!!useMe().data?.features?.includes("maps")} />;
 }
 
@@ -53,16 +56,17 @@ function Drawn({
   points = [],
   countries = [],
   way,
+  here,
   offered,
   ...measure
-}: MapView & { offered: boolean }) {
+}: Mapped & { offered: boolean }) {
   const t = useTranslations("views");
   const tm = useTranslations("views.places");
   const [wanted, want] = useStreets();
   const [failed, setFailed] = useState(false);
   const [chosen, setChosen] = useState<number>();
   // Countries coloured by a value have nothing to do with streets.
-  const streets = offered && points.length > 0 && countries.length === 0;
+  const streets = offered && (points.length > 0 || !!here) && countries.length === 0;
   const open = streets && wanted && !failed;
   const numbered = points.length > 1 && (open || !!way);
   // The streets are taller than the drawing, and what is pressed is under them: they come in sight.
@@ -75,6 +79,7 @@ function Drawn({
           <StreetPage
             title={title ?? t("map")}
             points={points}
+            here={here}
             way={!!way}
             chosen={chosen}
             onChoose={setChosen}
@@ -82,7 +87,14 @@ function Drawn({
           />
         </div>
       ) : (
-        <World title={title} points={points} countries={countries} way={!!way} measure={measure} />
+        <World
+          title={title}
+          points={points}
+          here={here}
+          countries={countries}
+          way={!!way}
+          measure={measure}
+        />
       )}
       {streets && (
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -291,12 +303,14 @@ function Place({
 function World({
   title,
   points,
+  here,
   countries,
   way,
   measure,
 }: {
   title?: string;
   points: MapPoint[];
+  here?: MapPoint;
   countries: NonNullable<MapView["countries"]>;
   way: boolean;
   measure: Measure;
@@ -319,7 +333,11 @@ function World({
   const placed = points.map((p) => ({ ...p, at: project(p.lat, p.lng) }));
 
   // The part of the world that matters, in the shape of the frame.
-  const [x, y, width, height] = useMemo(() => framed(points, countries, world), [points, countries, world]);
+  const [x, y, width, height] = useMemo(
+    () => framed(here ? [...points, here] : points, countries, world),
+    [points, here, countries, world],
+  );
+  const stand = here && project(here.lat, here.lng);
   // Dots and names keep their size on the screen, whatever the part of the world and the width.
   const { ref, width: wide } = useElementSize<HTMLDivElement>();
   const unit = width / (wide || 640);
@@ -409,6 +427,14 @@ function World({
               </g>
             </Tooltip.Floating>
           ))}
+          {here && stand && (
+            <Tooltip.Floating label={here.label}>
+              <g className="view-here" role="img" aria-label={here.label}>
+                <circle cx={stand[0]} cy={stand[1]} r={10 * unit} />
+                <circle cx={stand[0]} cy={stand[1]} r={5 * unit} strokeWidth={2 * unit} />
+              </g>
+            </Tooltip.Floating>
+          )}
         </svg>
       </div>
       {countries.length > 0 && (

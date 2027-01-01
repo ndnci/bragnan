@@ -12,9 +12,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use bragnan_core::error::{Error, ErrorKind, FieldError};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_identity::public_address::{self, Key, MAX_SLUG};
-use bragnan_tables::query::{MeasureOf, Page as Rows, Period, Query, SummaryRequest};
-use bragnan_tables::views::{Config, ViewKind};
-use bragnan_tables::{Field, Kind, Options};
+use bragnan_tables::query::{Page as Rows, Period, Query, SummaryRequest};
+use bragnan_tables::views::ViewKind;
+use bragnan_tables::{Field, Options};
 use bragnan_views::Words;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -23,7 +23,7 @@ use time::{Duration, OffsetDateTime};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::{Page, Tile, kind, picture::Picture, sharing::owned, table_part, values};
+use crate::{Page, Tile, chart, kind, picture::Picture, sharing::owned, table_part, timeline, values};
 
 /// The switch of the instance (`contracts/features.json`).
 pub const FEATURE: &str = "public_pages";
@@ -93,7 +93,7 @@ pub struct ShownTile {
     pub title: Option<String>,
     pub colour: Option<String>,
     /// What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,
-    /// of a table `table`.
+    /// of a table or its chart `table`; of a timeline `steps`.
     #[schema(value_type = Object)]
     pub config: Value,
     pub x: i32,
@@ -147,7 +147,9 @@ pub fn shows(id: &str) -> bool {
 
 /// The widgets of a page visitors would see, and those that stay out of it.
 pub fn sorted(page: &Page) -> (Vec<&Tile>, Vec<&Tile>) {
-    page.tiles.iter().partition(|t| shows(&t.kind))
+    page.tiles
+        .iter()
+        .partition(|t| shows(&t.kind) && !(t.kind == "timeline" && timeline::theirs(&t.config)))
 }
 
 /// What visitors are told of a column: how its cells are written, never the formula nor the table behind them.
@@ -169,37 +171,14 @@ fn column(f: &Field) -> Value {
     json!({ "key": f.key, "name": f.name, "kind": f.kind, "options": options })
 }
 
-/// What a chart counts by, and what it measures: what the view says, or what suits when it says nothing or a column that is gone,
-/// as on screen (`apps/web/src/lib/tableLooks.ts`).
-fn charted<'a>(fields: &'a [Field], looks: &Config) -> (Option<&'a Field>, Option<(&'a Field, MeasureOf)>) {
-    const PARTS: [Kind; 8] = [
-        Kind::Choice,
-        Kind::Tags,
-        Kind::Date,
-        Kind::DateTime,
-        Kind::Checkbox,
-        Kind::Person,
-        Kind::Row,
-        Kind::Text,
-    ];
-    let mut fitting = PARTS
-        .iter()
-        .flat_map(|k| fields.iter().filter(move |f| f.kind == *k));
-    let by = fields
-        .iter()
-        .find(|f| looks.group_by.as_deref() == Some(&f.key) && PARTS.contains(&f.kind))
-        .or_else(|| fitting.next());
-    let measured = looks.measure.as_ref().and_then(|m| {
-        fields
-            .iter()
-            .find(|f| f.key == m.field && matches!(f.kind, Kind::Number | Kind::Money | Kind::Formula))
-            .map(|f| (f, m.clone()))
-    });
-    (by, measured)
-}
-
 /// What is on the page of a table: its columns on screen with their rows and the names these need, or what its chart counts.
-async fn table(tx: &mut Tx, config: &Value, worth: &[values::Value]) -> Result<Option<Value>, Error> {
+/// `drawn`: the chart of a widget, whatever the view is.
+async fn table(
+    tx: &mut Tx,
+    config: &Value,
+    worth: &[values::Value],
+    drawn: bool,
+) -> Result<Option<Value>, Error> {
     let id = |key: &str| {
         config
             .get(key)
@@ -212,14 +191,17 @@ async fn table(tx: &mut Tx, config: &Value, worth: &[values::Value]) -> Result<O
     let detail = bragnan_tables::detail(tx, table).await?;
     let view = id("view_id").and_then(|view| detail.views.iter().find(|v| v.id == view));
     let mut looks = view.map(|v| v.config.clone()).unwrap_or_default();
+    if drawn {
+        looks = chart::drawn(looks, config);
+    }
     // Without what they are compared with, visitors would see every row.
     let Some(more) = values::conditions(config, worth) else {
         return Ok(None);
     };
     looks.filter.also = more;
     let mut kept = Map::from_iter([("name".to_owned(), json!(detail.table.name))]);
-    if view.is_some_and(|v| v.kind == ViewKind::Chart) {
-        let (by, measured) = charted(&detail.fields, &looks);
+    if drawn || view.is_some_and(|v| v.kind == ViewKind::Chart) {
+        let (by, measured) = chart::columns(&detail.fields, &looks);
         let Some(by) = by else { return Ok(None) };
         let req = SummaryRequest {
             filter: looks.filter,
@@ -313,8 +295,8 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
                 let text = bragnan_views::for_visitors(text, |_| None, words, locale);
                 config.insert("text".into(), json!(text));
             }
-            "table" => {
-                let table = match table(tx, &tile.config, &worth).await {
+            "table" | "chart" => {
+                let table = match table(tx, &tile.config, &worth, tile.kind == "chart").await {
                     Ok(Some(table)) => table,
                     Ok(None) => continue,
                     // The table is gone, or its view filters by a column that is: nothing is shown, rather than everything.
@@ -338,6 +320,24 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
                 .map_err(db_err)?;
                 let Some(version) = version else { continue };
                 config.insert("version".into(), json!(version));
+            }
+            // Only what is ticked, never by whom.
+            "checklist" => {
+                let done: BTreeSet<&str> = tile.marks.iter().map(|m| m.item.as_str()).collect();
+                config.insert("done".into(), json!(done));
+            }
+            // Where each visitor is does not concern the page.
+            "map" => {
+                config.remove("me");
+                if config.is_empty() || (config.len() == 1 && config.contains_key("way")) {
+                    continue;
+                }
+            }
+            // The rows of its table are steps like the others: visitors are told nothing of the table.
+            "timeline" => {
+                if !timeline::settle(tx, &mut config, &worth).await? {
+                    continue;
+                }
             }
             // Visitors are given the place and the day themselves; without one, there is nothing to show.
             "weather" | "countdown" => {

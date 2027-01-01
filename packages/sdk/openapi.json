@@ -29080,6 +29080,83 @@
         }
       }
     },
+    "/api/v1/pages/{id}/tiles/{tile_id}/items": {
+      "patch": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "changePageItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Ticks, adds or takes away one line of a checklist, or votes in a poll",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/people": {
       "get": {
         "tags": [
@@ -29373,6 +29450,75 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/places": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "findPlaces",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "An address, or the name of a place.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoundPlace"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
@@ -38947,6 +39093,231 @@
         }
       }
     },
+    "/api/v1/threads/{id}": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "What was said in a conversation of a space.",
+        "operationId": "getSpaceThread",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Only what was asked before this moment.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceThreadPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Deletes a conversation of a space, with what everybody wrote in it.",
+        "operationId": "deleteSpaceThread",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Gives a conversation of a space another name, for everybody.",
+        "operationId": "renameSpaceThread",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameSpaceThread"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceThread"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/threads/{id}/mark": {
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "What the person read of a conversation of a space, and whether they are told of what is written in it.",
+        "operationId": "markSpaceThread",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkSpaceThread"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceThread"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tool-grants/{id}": {
       "delete": {
         "tags": [
@@ -42136,6 +42507,159 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}/automations": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The automations that answer everybody in a space: whose they are, when they come and where they answer.",
+        "operationId": "listSpaceAutomations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpaceAutomation"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/automations/{automation_id}/pause": {
+      "post": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "An owner or an administrator of the space pauses one of its automations, whoever made it. Its owner is told, and lets it go on.",
+        "operationId": "pauseSpaceAutomation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "automation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/automations/{automation_id}/told": {
+      "put": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Whether the person is told of what an automation of the space answers. It changes nothing for the other members.",
+        "operationId": "tellOfSpaceAutomation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "automation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceAutomationToldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/guidance": {
       "get": {
         "tags": [
@@ -42943,6 +43467,49 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/threads": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The conversations of a shared space.",
+        "operationId": "listSpaceThreads",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpaceThread"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
             "content": {
               "application/json": {
                 "schema": {
@@ -48889,7 +49456,7 @@
           },
           "action_config": {
             "type": "object",
-            "description": "`agent_run`: `{prompt, only_new?, past_limits?}` (`only_new`: nobody is told when nothing is new; `past_limits`: false\nends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
+            "description": "`agent_run`: `{prompt, only_new?, past_limits?, for_space?}` (`only_new`: nobody is told when nothing is new; `for_space`: it\nworks with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false\nends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
           },
           "catch_up": {
             "$ref": "#/components/schemas/AutomationCatchUp"
@@ -54019,7 +54586,7 @@
           },
           "goal": {
             "type": "boolean",
-            "description": "The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is\nreached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,\n`contains_secret`. Refused with `feature_off` when an administrator turned goals off."
+            "description": "The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is\nreached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,\n`goal_in_a_space`, `contains_secret`. Refused with `feature_off` when an administrator turned goals off."
           },
           "introduction": {
             "type": "boolean",
@@ -54063,6 +54630,10 @@
             "type": "boolean",
             "description": "A deep research (ADR-0098): the larger limits the instance sets for one, and its way of\nworking. Needs the `deep_research` capability."
           },
+          "shared": {
+            "type": "boolean",
+            "description": "It begins a conversation of the space `workspace_id`, which all its members read, as with `thread_id`."
+          },
           "shows_guides": {
             "type": "boolean",
             "description": "This client can show a guide over its screens (the `guide.shown` event). Without it the\nagent explains the way in words."
@@ -54081,6 +54652,14 @@
                 "type": "null"
               }
             ]
+          },
+          "thread_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "It is written in this conversation of a shared space (ADR-0271): all the members of the space read it and its answer. It has what\nthe space shares, and nothing of the person. Only files of the space go with it (field `attachments`, `not_in_space`)."
           },
           "time_limit_min": {
             "type": [
@@ -57365,6 +57944,31 @@
           "until": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "FoundPlace": {
+        "type": "object",
+        "required": [
+          "name",
+          "address",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "format": "double"
+          },
+          "lon": {
+            "type": "number",
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -62691,6 +63295,22 @@
           }
         }
       },
+      "MarkSpaceThread": {
+        "type": "object",
+        "properties": {
+          "seen": {
+            "type": "boolean",
+            "description": "The person read it up to now."
+          },
+          "told": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "They want to be told when somebody else is answered in it, or no longer."
+          }
+        }
+      },
       "MarkedRead": {
         "type": "object",
         "required": [
@@ -64647,6 +65267,17 @@
           }
         ],
         "description": "The role of the person of the transaction."
+      },
+      "NameSpaceThread": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "NewAgentImportRemote": {
         "type": "object",
@@ -67933,6 +68564,55 @@
           }
         }
       },
+      "PageItemRequest": {
+        "type": "object",
+        "description": "One thing to do with one line: tick it (`on`), take it away (`remove`), or write a new one (`add`).",
+        "properties": {
+          "add": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The words of a new line, after the others."
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "on": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Ticked, or voted for; `false` takes it back."
+          },
+          "remove": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PageMark": {
+        "type": "object",
+        "description": "One person's tick or vote.",
+        "required": [
+          "item"
+        ],
+        "properties": {
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who did it, when it is not the caller."
+          },
+          "item": {
+            "type": "string",
+            "description": "The line or the choice, as `config` calls it."
+          }
+        }
+      },
       "PagePicture": {
         "type": "object",
         "description": "What a page has behind it.",
@@ -68142,7 +68822,8 @@
           "x",
           "y",
           "w",
-          "h"
+          "h",
+          "marks"
         ],
         "properties": {
           "colour": {
@@ -68166,6 +68847,13 @@
           "kind": {
             "type": "string",
             "description": "One of `contracts/page-tiles.json`."
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageMark"
+            },
+            "description": "Of a checklist or a poll: what was ticked, and who voted. Not in a list of pages."
           },
           "title": {
             "type": [
@@ -68743,6 +69431,7 @@
           "access",
           "shared",
           "on_the_web",
+          "spaces",
           "tiles"
         ],
         "properties": {
@@ -68793,6 +69482,14 @@
           "shared": {
             "type": "boolean",
             "description": "The caller shows it to somebody, or on the web."
+          },
+          "spaces": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The shared spaces it is shown to, of those the caller is in."
           },
           "tiles": {
             "type": "array",
@@ -70931,7 +71628,7 @@
           },
           "config": {
             "type": "object",
-            "description": "What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,\nof a table `table`."
+            "description": "What it says: `text`, `zone`, `links`, `day`, `minutes`, `place` with `lat` and `lon`; of a picture `file_id` and `version`,\nof a table or its chart `table`; of a timeline `steps`."
           },
           "h": {
             "type": "integer",
@@ -73742,6 +74439,14 @@
               "null"
             ],
             "description": "The model that could not be asked to."
+          },
+          "thread_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The conversation of a shared space it was written in, which all its members read (ADR-0271)."
           },
           "time_limit_min": {
             "type": [
@@ -77265,6 +77970,276 @@
           },
           "title": {
             "type": "string"
+          }
+        }
+      },
+      "SpaceAutomation": {
+        "type": "object",
+        "description": "An automation that answers everybody in a space, as its members see it.",
+        "required": [
+          "id",
+          "name",
+          "who",
+          "mine",
+          "trigger",
+          "timezone",
+          "status",
+          "told"
+        ],
+        "properties": {
+          "event_kind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "next_run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "run_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schedule_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`cron` or `rrule`."
+          },
+          "status": {
+            "$ref": "#/components/schemas/AutomationStatus"
+          },
+          "thread_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The conversation where it answers, once it did."
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "told": {
+            "type": "boolean",
+            "description": "The person is told of what it answers, unless they said no; it changes nothing for the others."
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/AutomationTrigger"
+          },
+          "who": {
+            "type": "string",
+            "description": "The name of whose it is: who alone changes it."
+          }
+        }
+      },
+      "SpaceAutomationToldRequest": {
+        "type": "object",
+        "required": [
+          "told"
+        ],
+        "properties": {
+          "told": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SpaceThread": {
+        "type": "object",
+        "required": [
+          "id",
+          "workspace_id",
+          "title",
+          "created_at",
+          "updated_at",
+          "unread",
+          "told",
+          "automatic",
+          "people",
+          "writes",
+          "deletes"
+        ],
+        "properties": {
+          "automatic": {
+            "type": "boolean",
+            "description": "An automation of the space answers in it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deletes": {
+            "type": "boolean",
+            "description": "The person may delete it, for everybody."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The start of the last thing asked."
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Who wrote in it, the first one first."
+          },
+          "title": {
+            "type": "string"
+          },
+          "told": {
+            "type": "boolean",
+            "description": "The person is told when somebody else is answered in it: as they chose, else only of what an automation answers."
+          },
+          "unread": {
+            "type": "boolean",
+            "description": "Something was written by somebody else since the person last read it."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When somebody last wrote in it, or was answered."
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "writes": {
+            "type": "boolean",
+            "description": "The person may write in it and name it."
+          }
+        }
+      },
+      "SpaceThreadPage": {
+        "type": "object",
+        "required": [
+          "thread",
+          "said",
+          "more"
+        ],
+        "properties": {
+          "more": {
+            "type": "boolean",
+            "description": "There is more before."
+          },
+          "said": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpaceThreadSaid"
+            },
+            "description": "The oldest first."
+          },
+          "thread": {
+            "$ref": "#/components/schemas/SpaceThread"
+          }
+        }
+      },
+      "SpaceThreadSaid": {
+        "type": "object",
+        "description": "One request of a thread, as every member of the space reads it.",
+        "required": [
+          "run_id",
+          "user_id",
+          "who",
+          "mine",
+          "asked",
+          "asked_at",
+          "status",
+          "files"
+        ],
+        "properties": {
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The answer, once the request ended. That of somebody else has no live view and no button."
+          },
+          "answered_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "asked": {
+            "type": "string"
+          },
+          "asked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "automation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of their automation that asked it; `asked` is then what it asks each time."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the files sent with it."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "It is the person's own."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The request. Only who asked it opens it (`GET /runs/{id}`), stops it or answers what it asks."
+          },
+          "status": {
+            "type": "string",
+            "description": "The state of the request, as in `GET /runs/{id}`."
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "who": {
+            "type": "string",
+            "description": "The name of who asked."
           }
         }
       },

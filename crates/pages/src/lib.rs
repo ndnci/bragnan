@@ -5,10 +5,13 @@
 //! It can be shown to others: to people and spaces of the instance (`sharing`), and on the web (`public`, ADR-0270).
 //! Everything runs in the caller's scope; the agent uses the same functions through its tools.
 
+mod chart;
+pub mod items;
 mod kinds;
 pub mod picture;
 pub mod public;
 pub mod sharing;
+mod timeline;
 pub mod values;
 
 use bragnan_core::accents;
@@ -50,6 +53,9 @@ pub struct Tile {
     pub y: i32,
     pub w: i32,
     pub h: i32,
+    /// Of a checklist or a poll: what was ticked, and who voted. Not in a list of pages.
+    #[sqlx(skip)]
+    pub marks: Vec<items::Mark>,
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
@@ -71,6 +77,8 @@ pub struct Page {
     /// What is behind it (ADR-0266).
     #[sqlx(json(nullable))]
     pub picture: Option<picture::Picture>,
+    /// The shared spaces it is shown to, of those the caller is in.
+    pub spaces: Vec<Uuid>,
     #[sqlx(skip)]
     pub tiles: Vec<Tile>,
 }
@@ -125,7 +133,9 @@ fn page_sql(rest: &str) -> sqlx::AssertSqlSafe<String> {
 const PAGE: &str = "SELECT p.id, p.name, p.icon, p.colour, p.updated_at, app_page_access(p.id) AS access,
         CASE WHEN p.user_id <> app_user() THEN coalesce((SELECT u.display_name FROM users u WHERE u.id = p.user_id), '') END AS owner,
         p.user_id = app_user() AND EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = p.id) AS shared,
-        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web";
+        EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web,
+        ARRAY(SELECT s.workspace_id FROM page_shares s
+               WHERE s.page_id = p.id AND s.workspace_id = ANY (app_workspaces()) ORDER BY 1) AS spaces";
 const TILE: &str = "SELECT id, kind, title, colour, config, x, y, w, h FROM page_tiles";
 
 /// Every page with its tiles, those of others after the caller's own; of an answer or a note, only the first words: enough for a small picture of it.
@@ -165,6 +175,13 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Page, Error> {
         .map_err(db_err)?
         .ok_or_else(Error::not_found)?;
     page.tiles = tiles(tx, id).await?;
+    if page.tiles.iter().any(|t| items::has_items(&t.kind)) {
+        for mark in items::marks(tx, id).await? {
+            if let Some(tile) = page.tiles.iter_mut().find(|t| t.id == mark.tile_id) {
+                tile.marks.push(mark);
+            }
+        }
+    }
     Ok(page)
 }
 
@@ -473,6 +490,9 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
     if req.title.is_some() || req.config.is_some() {
         let used = values::used(tile.title.as_deref(), &tile.config);
         values::link(tx, page, id, &used).await?;
+    }
+    if req.config.is_some() && items::has_items(&tile.kind) {
+        items::forget(tx, &tile).await?;
     }
     get(tx, page).await
 }

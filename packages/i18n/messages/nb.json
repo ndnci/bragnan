@@ -169,6 +169,10 @@
       "requests": {
         "label": "Forespørsler",
         "description": "Alt du har spurt om, etter emne, og hvor du finner det igjen"
+      },
+      "spaces": {
+        "label": "Delte områder",
+        "description": "Det du gjør sammen med andre"
       }
     },
     "turn": "Dra den eller trykk på piltastene for å snu den"
@@ -2307,6 +2311,7 @@
       "authorize_url": "Skriv inn adressen til innloggingssiden (https://).",
       "goal_under_way": "Denne samtalen har allerede et mål i gang.",
       "goal_private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+      "goal_in_a_space": "Et mål tilhører én person: det angis ikke i en samtale i et rom.",
       "goals_full": "{$goalsOpen} mål er allerede i gang. Vent til ett er ferdig, eller gi opp ett.",
       "cannot_move": "Denne e-posttjenesten har ingen trygg måte å flytte en e-post på. Ingenting ble flyttet.",
       "nothing": "Ingenting her kan vises til besøkende.",
@@ -2319,7 +2324,9 @@
       "value_circle": "Denne formelen trenger seg selv, direkte eller gjennom andre data.",
       "value_unknown": "Denne formelen nevner data som ikke finnes.",
       "value_computed": "Dette er beregnet: det kan ikke skrives inn.",
-      "value_needed": "Andre data beregnes fra dette. Endre formelen først."
+      "value_needed": "Andre data beregnes fra dette. Endre formelen først.",
+      "not_in_space": "Denne filen er i ditt eget område. Legg den i det delte området først: da vil alle lese den.",
+      "in_a_space": "Denne samtalen leses av alle i et delt område. Fortsett den der."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -4985,6 +4992,9 @@
       },
       "page": {
         "shared": "En side delt med deg"
+      },
+      "space": {
+        "answered": "Svar i et delt område"
       }
     },
     "allRead": "Du har lest alt.",
@@ -5744,6 +5754,16 @@
       "propose": "{count, plural, one {{names} kommer rundt tidspunktet for oppsummeringen din.} other {{names} kommer rundt tidspunktet for oppsummeringen din.}} Fortelles den i den, får du én melding i stedet for flere, og betaler for én forespørsel til modellen din i stedet for én hver.",
       "accept": "Legg i oppsummeringen",
       "keepApart": "Hold adskilt"
+    },
+    "forWhom": {
+      "label": "Hvem leser svaret?",
+      "me": "Bare meg",
+      "meHint": "Den bruker alt Bragnan vet om deg, og forteller det bare til deg.",
+      "space": "Alle i {name}",
+      "spaceHint": "Den bruker bare det området deler, og svarer i en samtale der.",
+      "spaceAbout": "Den bruker ingenting av ditt: ingen hukommelse, ingen kalender, ingen e-post. Medlemmene leser hvert svar og får beskjed om det etter innstillingene for varsler. Kostnaden er din.",
+      "onlyNew": "Si fra bare når noe er nytt",
+      "onlyNewHelp": "Bragnan sammenligner med det den sa forrige gang. Når ingenting har endret seg, får ingen beskjed, og ingenting legges til i samtalen."
     }
   },
   "files": {
@@ -12747,6 +12767,7 @@
       "vault_unshare": "Sluttet å dele et hvelvelement",
       "vault_update": "Endret et hvelvelement",
       "vault_update_fields": "Endret feltene til et hvelvelement",
+      "workspace_conversation_deleted": "Slettet en samtale i et område",
       "workspace_create": "Opprettet et område",
       "workspace_guidance": "Endret instruksjonene for et område",
       "workspace_member_left": "Forlot et område",
@@ -15630,6 +15651,12 @@
         "by_provider": "En delt leverandør",
         "provider": "Leverandør",
         "model": "Modell"
+      },
+      "feature_space_threads": {
+        "name": "Samtaler i delte områder",
+        "about": "Medlemmene i et delt område skriver til Bragnan i samme samtale, og alle leser det den svarer. Den bruker da filene, oppgavene og tabellene i området, aldri hukommelsen, e-postene eller kalenderen til noen. Hver forespørsel teller i grensene for den som spør.",
+        "value_on": "På: en forespørsel kan skrives for et helt område",
+        "value_off": "Av: hver forespørsel leses bare av den som spør, og samtalene som allerede er der, vises ikke"
       }
     },
     "amounts": {
@@ -17340,6 +17367,16 @@
       "title": "Lukke terminalen?",
       "what": "En kommando som fortsatt kjører i den, stoppes, og det som er på skjermen, blir ikke beholdt.",
       "do": "Lukk"
+    },
+    "spaceThread": {
+      "title": "Slette «{name}» for alle?",
+      "what": "Det alle skrev i den, og det Bragnan svarte, slettes for godt. Filene, oppgavene og tabellene som ble laget, blir i området.",
+      "do": "Slett"
+    },
+    "spaceAutomation": {
+      "title": "Sette «{name}» på pause?",
+      "what": "Den svarer ikke lenger i dette området. {who} får beskjed, og er den eneste som kan slå den på igjen.",
+      "do": "Pause"
     }
   },
   "brief": {
@@ -17760,6 +17797,7 @@
       "new": "En side starter tom, eller med widgeter som allerede ligger på den. Bare du ser den.",
       "add": "Setter kalenderen din, en tabell, et notat, en app og mer på denne siden. Det den viser, blir på sitt eget sted.",
       "upload": "Bildet legges i filene dine og deretter på denne siden.",
+      "uploadMedia": "Videoen eller lyden går til filene dine, og deretter vises den på denne siden.",
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
       "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den.",
       "share": "Viser denne siden til personer du velger, eller til hvem som helst på nettet. Ingenting endres før du bekrefter.",
@@ -17770,7 +17808,10 @@
       "settings": "Navnet, bildet og fargen på denne siden, dataene widgetene deler, og hvem som ser den.",
       "dataNew": "Legger til et tall, en dato, et sted eller et valg som flere widgeter kan bruke.",
       "dataHere": "Lar widgetene på denne siden bruke det. Det forblir de samme dataene: endret her, endres det også på de andre sidene.",
-      "dataWhere": "Viser bare radene i tabellen som hører til dataene på denne siden, for eksempel de fra én by. Når dataene endres, endres radene også. Selve tabellen beholder alle radene sine."
+      "dataWhere": "Viser bare radene i tabellen som hører til dataene på denne siden, for eksempel de fra én by. Når dataene endres, endres radene også. Selve tabellen beholder alle radene sine.",
+      "seeMe": "Nettleseren spør først om posisjonen din. Den blir på denne enheten og følger deg mens denne siden er åpen.",
+      "buttonNew": "Legger til en knapp i denne widgeten: den åpner en side, endrer data, spør Bragnan eller kjører en automatisering når den trykkes.",
+      "stepNew": "Legger til en linje for å skrive hva som skjer, med dag, tid og et notat."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -17782,13 +17823,21 @@
       "send": "Legger filer fra denne enheten på serveren, i mappen terminalen er i, og skriver banen deres på kommandolinjen. Ingen andre filer erstattes. Du kan også slippe filer på terminalen eller lime inn et bilde i den."
     },
     "filesPaste": "Legg det du har klippet ut eller kopiert, her. Det du har klippet ut, forsvinner fra mappen det lå i; det du har kopiert, blir også liggende der.",
-    "openUsed": "Viser hver ting programmet leste, endret eller sendte av seg selv i Bragnan under denne kjøringen."
+    "openUsed": "Viser hver ting programmet leste, endret eller sendte av seg selv i Bragnan under denne kjøringen.",
+    "spaces": {
+      "told": "Når den er på, får du et varsel hver gang noen andre får svar i denne samtalen, etter innstillingene for varsler.",
+      "pause": "Den slutter å svare her. {name} får beskjed, og er den eneste som kan slå den på igjen.",
+      "toldAutomatic": "Bare for deg. Når den er på, får du et varsel hver gang denne automatiseringen har noe å si, etter innstillingene for varsler. Når den er av, får de andre fortsatt beskjed, og du kan lese svarene her.",
+      "makeAutomatic": "Du velger når den starter og hva den gjør. Alle i dette området leser svarene; den bruker bare det området deler.",
+      "answers": "Åpner samtalen der denne automatiseringen skriver. Du kan fortsette den der."
+    }
   },
   "asGoal": {
     "title": "Mål",
     "hint": "Bragnan fortsetter av seg selv til det er nådd, høyst {$goalTurns} runder. Hver runde koster som en forespørsel.",
     "remove": "Svar bare én gang",
     "private": "En privat samtale har ikke noe mål: Ingenting av den lagres.",
+    "space": "Et mål tilhører én person: det angis ikke i en samtale i et rom.",
     "role": "Rollen din lar ikke Bragnan jobbe av seg selv."
   },
   "selfCheck": {
@@ -17995,9 +18044,37 @@
         "name": "Tabell",
         "about": "En av tabellene dine, eller en av visningene til den, alltid oppdatert."
       },
+      "chart": {
+        "name": "Diagram",
+        "about": "Radene i en tabell talt opp eller summert, som søyler, en linje eller andeler, alltid oppdatert."
+      },
       "values": {
         "name": "Data",
         "about": "Tall, datoer, steder og valg som de andre widgetene følger. Endre ett her, og de endres alle."
+      },
+      "map": {
+        "name": "Kart",
+        "about": "Steder på et kart: en reise, adresser eller stedene for dataene dine, og veien mellom dem."
+      },
+      "timeline": {
+        "name": "Tidslinje",
+        "about": "Hva som skjer, dag for dag: dine egne steg, datoene i dataene dine, radene i en tabell eller kalenderen din."
+      },
+      "checklist": {
+        "name": "Sjekkliste",
+        "about": "Ting å gjøre eller ta med. Alle på siden krysser av samme liste."
+      },
+      "poll": {
+        "name": "Avstemning",
+        "about": "Et spørsmål med valg. Alle som ser siden kan stemme."
+      },
+      "buttons": {
+        "name": "Knapper",
+        "about": "Ett trykk endrer data, åpner en side, kjører en automatisering eller forbereder et spørsmål."
+      },
+      "album": {
+        "name": "Album",
+        "about": "Alle bildene i en av mappene dine."
       },
       "app": {
         "name": "App",
@@ -18083,6 +18160,10 @@
         "name": "Bilde",
         "about": "Et bilde fra filene dine, så stort du vil."
       },
+      "media": {
+        "name": "Video eller musikk",
+        "about": "En av filene dine, eller en video, en sang eller en spilleliste fra YouTube, Spotify, SoundCloud og andre, klar til avspilling."
+      },
       "spending": {
         "name": "Forbruk",
         "about": "Hva modellene kostet denne måneden, og hvor nær grensene dine er."
@@ -18124,6 +18205,7 @@
       "colour": "Farge",
       "table": "Tabell",
       "tableChoose": "Velg en tabell",
+      "tableNone": "Ingen tabell",
       "noTable": "Ingen tabell samsvarer.",
       "newTable": "Opprett en tabell",
       "view": "Visning",
@@ -18176,7 +18258,8 @@
       "file": "Fil",
       "fileAbout": "De nyeste er listet opp. Søk for å finne en annen.",
       "fileChoose": "Velg en fil",
-      "fileNone": "Ingen filer samsvarer."
+      "fileNone": "Ingen filer samsvarer.",
+      "placeMore": "Søk i adresser og steder etter «{text}»"
     },
     "agenda": {
       "none": "Ingen kalender er tilkoblet.",
@@ -18216,7 +18299,9 @@
     },
     "phone": {
       "app": "Denne appen åpnes foreløpig på en datamaskin.",
-      "ask": "Ett trykk fører til meldingsboksen på startskjermen."
+      "ask": "Ett trykk fører til meldingsboksen på startskjermen.",
+      "play": "Spill av «{name}»",
+      "pause": "Sett «{name}» på pause"
     },
     "files": {
       "none": "Ingen filer ennå."
@@ -18560,6 +18645,167 @@
       "whereColumn": "Kolonne for betingelse {n}",
       "whereValue": "Data for betingelse {n}",
       "whereRemove": "Fjern betingelse {n}"
+    },
+    "map": {
+      "places": "Steder på dette kartet",
+      "shared": "Steder for dataene",
+      "sharedAbout": "Når disse dataene endres, endres kartet også.",
+      "way": "Veien mellom stedene",
+      "wayAbout": "I rekkefølgen på listen.",
+      "ways": {
+        "none": "Ingen",
+        "walk": "Til fots",
+        "bike": "Med sykkel",
+        "car": "Med bil",
+        "transit": "Med kollektivtransport"
+      },
+      "me": "Vis hvor jeg er",
+      "meAbout": "Hver person ser sin egen posisjon, på sin egen enhet. Den sendes ikke til Bragnan eller til de andre.",
+      "see": "Se hvor jeg er",
+      "here": "Du er her",
+      "none": "Ingen steder ennå.",
+      "refused": "Denne enheten gir ikke posisjonen sin. Tillat det for dette nettstedet i innstillingene i nettleseren.",
+      "refusedPhone": "Denne telefonen gir ikke posisjonen sin. Tillat det for Bragnan i innstillingene på telefonen.",
+      "insecure": "En nettleser gir bare posisjonen til et nettsted hvis adresse starter med https.",
+      "late": "Posisjonen kom ikke. Prøv igjen om et øyeblikk."
+    },
+    "timeline": {
+      "steps": "Steg",
+      "stepsAbout": "Dagene setter dem i rekkefølge. Et steg uten dag kommer sist.",
+      "text": "Steg {n}",
+      "textHint": "Hva som skjer",
+      "when": "Dag og tid for steg {n}",
+      "whenHint": "Dag",
+      "noteOf": "Notat om steg {n}",
+      "noteHint": "Notat",
+      "add": "Legg til et steg",
+      "remove": "Fjern steg {n}",
+      "up": "Flytt steg {n} opp",
+      "down": "Flytt steg {n} ned",
+      "shared": "Datoer i dataene",
+      "sharedAbout": "Datoer og steder som har en dag. Når disse dataene endres, endres tidslinjen også.",
+      "table": "Rader i en tabell",
+      "tableAbout": "Hver rad som har en dag, er et steg. En ny rad kommer hit av seg selv.",
+      "day": "Kolonne med dagen",
+      "noDay": "Denne tabellen har ingen kolonne med en dato for denne tidslinjen.",
+      "what": "Kolonne som sier hva som skjer",
+      "whatFirst": "Den første teksten i tabellen",
+      "note": "Kolonne med et notat",
+      "noNote": "Ingen",
+      "calendar": "Hendelsene i kalenderen min",
+      "calendarAbout": "De fra de siste ukene og de kommende ukene. På en side du deler, ser hver person sine egne hendelser, aldri dine.",
+      "coming": "Bare det som kommer",
+      "comingAbout": "Det som ligger bak, vises ikke lenger. Ingenting slettes.",
+      "none": "Ingenting på denne tidslinjen ennå.",
+      "noneComing": "Ingenting som kommer.",
+      "noDate": "Uten dag",
+      "behind": "{count, plural, one {# steg bak} other {# steg bak}}"
+    },
+    "chart": {
+      "preview": "Diagrammet slik det vil bli"
+    },
+    "media": {
+      "from": "Hvor det kommer fra",
+      "link": "En lenke",
+      "file": "Mine filer",
+      "url": "Adressen til videoen eller musikken",
+      "urlAbout": "Disse spilles av på siden: {sites}. Alle andre nettsteder vises som en lenke.",
+      "noPlayer": "Denne adressen har ingen avspiller her. Siden viser en lenke som åpner den.",
+      "off": "Denne Bragnan spiller ikke av videoer og musikk fra andre nettsteder. Siden viser en lenke som åpner den.",
+      "own": "Video eller lyd",
+      "choose": "Velg en video eller en lyd",
+      "none": "Ingen video eller lyd samsvarer.",
+      "upload": "Last opp en video eller en lyd",
+      "gone": "Denne filen er ikke lenger der, eller kan ikke spilles av her."
+    },
+    "lines": {
+      "about": "Én per linje.",
+      "many": "Det kan være {max} maksimalt.",
+      "long": "En linje kan ha {max} tegn maksimalt."
+    },
+    "checklist": {
+      "items": "Linjer",
+      "none": "Ingenting på denne listen ennå.",
+      "add": "Legg til en linje",
+      "done": "{count, plural, one {# fullført} other {# fullført}}",
+      "by": "Krysset av av {name}",
+      "remove": "Fjern «{name}»",
+      "full": "Denne listen har {max} linjer, så mange som det kan være."
+    },
+    "poll": {
+      "question": "Spørsmål",
+      "choices": "Valg",
+      "choicesAbout": "Én per linje, minst to.",
+      "many": "Flere valg hver",
+      "manyAbout": "Av, en ny stemme tar plassen til den forrige.",
+      "votes": "{count, plural, =0 {Ingen stemmer ennå} one {# stemme} other {# stemmer}}",
+      "you": "Du"
+    },
+    "buttons": {
+      "title": "Knapper",
+      "name": "Navn på knapp {n}",
+      "nameHint": "Navn",
+      "act": "Hva knapp {n} gjør",
+      "acts": {
+        "page": {
+          "name": "Åpne en side",
+          "about": "En av sidene dine"
+        },
+        "value": {
+          "name": "Endre data",
+          "about": "Widgetene som bruker dem, følger etter"
+        },
+        "ask": {
+          "name": "Spør Bragnan",
+          "about": "Spørsmålet er klart til å sendes"
+        },
+        "automation": {
+          "name": "Kjør en automatisering",
+          "about": "Med en gang, uansett tidsplan"
+        }
+      },
+      "page": "Side",
+      "automation": "Automatisering",
+      "data": "Data",
+      "choose": "Velg",
+      "noPage": "Ingen side samsvarer.",
+      "noAutomation": "Ingen automatisering samsvarer.",
+      "noData": "Ingen data som kan skrives inn.",
+      "how": "Hvordan knapp {n} endrer dem",
+      "plus": "Legg til",
+      "put": "Sett",
+      "turn": "Veksler den fra ja til nei, og tilbake.",
+      "amount": "Hvor mye",
+      "amountAbout": "Et minus trekker fra.",
+      "worth": "Ny verdi",
+      "question": "Spørsmål",
+      "add": "Legg til en knapp",
+      "remove": "Fjern knapp {n}",
+      "does": {
+        "page": "Åpner siden «{name}».",
+        "plus": "Endrer «{name}» med {amount}. Den er verdt {worth} nå.",
+        "put": "Setter «{name}» til {worth}.",
+        "turn": "Veksler «{name}» fra ja til nei, eller tilbake.",
+        "ask": "Legger dette i meldingen til Bragnan. Ingenting sendes før du trykker «Send».",
+        "automation": "Kjører automatiseringen «{name}» nå."
+      },
+      "gone": {
+        "page": "Denne siden ble slettet, eller er ikke delt med deg.",
+        "value": "Disse dataene ble slettet, er beregnet, eller er ikke dine å endre.",
+        "automation": "Bare personen denne automatiseringen tilhører, kan kjøre den, mens den eksisterer."
+      },
+      "ran": "«{name}» kjører. Resultatet kommer der det alltid kommer.",
+      "nothing": "Ingenting"
+    },
+    "album": {
+      "folder": "Mappe",
+      "folderAbout": "Bildene i den vises, det siste først. Et bilde som legges til i den, kommer hit av seg selv.",
+      "choose": "Velg en mappe",
+      "noFolder": "Ingen mappe samsvarer.",
+      "new": "Åpne filene dine",
+      "none": "Ingen bilder i denne mappen ennå.",
+      "more": "{shown} av {total} bilder. De andre er i mappen.",
+      "open": "Åpne «{name}» i filene dine"
     }
   },
   "signInProtection": {
@@ -18665,5 +18911,78 @@
     "label": "Hva denne forespørselen jobber med",
     "byBragnan": "Dyp research, slått på av Bragnan",
     "reason": "Bragnan slo det på av denne grunnen: {reason}"
+  },
+  "spaces": {
+    "intro": "I et delt rom skriver flere personer til Bragnan i samme samtale, med filene, oppgavene og tabellene de deler.",
+    "all": "Alle mine rom",
+    "unread": "{count, plural, one {# samtale med noe nytt} other {# samtaler med noe nytt}}",
+    "conversations": "{count, plural, =0 {Ingen samtale ennå} one {# samtale} other {# samtaler}}",
+    "views": {
+      "conversations": "Samtaler",
+      "automations": "Automatiseringer",
+      "settings": "Innstillinger for rommet"
+    },
+    "none": {
+      "title": "Du er ikke i noe delt rom ennå",
+      "about": "Opprett ett for familien, teamet eller vennene dine: dere vil dele filer, oppgaver og tabeller, og skrive til Bragnan sammen.",
+      "make": "Opprett et delt rom"
+    },
+    "empty": {
+      "title": "Ingenting er sagt her ennå",
+      "about": "Skriv ovenfor: alle i dette rommet leser meldingen din og svaret, og kan fortsette med det."
+    },
+    "onlyRead": "Du kan lese samtalene i dette rommet. Eierne kan la deg skrive i dem.",
+    "new": "noe nytt",
+    "you": "Du",
+    "older": "Vis det som ble sagt før",
+    "back": "Tilbake til samtalene",
+    "rename": "Gi samtalen nytt navn",
+    "delete": "Slett samtalen",
+    "name": "Navn",
+    "nameAbout": "Alle i rommet ser det.",
+    "told": {
+      "on": "Du blir varslet",
+      "off": "Varsle meg"
+    },
+    "state": {
+      "works": "Bragnan jobber med det",
+      "waits": "Bragnan venter på {name}",
+      "failed": "Denne forespørselen mislyktes.",
+      "cancelled": "Denne forespørselen ble stoppet."
+    },
+    "audience": {
+      "who": "Hvem leser det?",
+      "me": "Bare jeg",
+      "meAbout": "Bragnan kjenner deg: minnet ditt, kalenderen din, e-postene dine. Ingen andre leser det.",
+      "space": "Alle i {name}",
+      "spaceAbout": "Alle medlemmene leser meldingen din og svaret. Bragnan bruker bare det rommet deler, ingenting av ditt."
+    },
+    "automations": {
+      "list": "Automatiseringer i dette rommet",
+      "none": "Ingen automatisering svarer i dette rommet ennå",
+      "about": "Det Bragnan gjør her av seg selv, på et tidspunkt eller når noe skjer. Alle i rommet leser svarene og blir varslet om dem. Du kan slå det av for deg selv, automatisering for automatisering.",
+      "make": "Ny automatisering for dette rommet",
+      "of": "laget av {name}",
+      "yours": "laget av deg",
+      "onEvent": "Når noe skjer",
+      "answers": "Svarene",
+      "change": "Endre",
+      "pause": "Pause",
+      "pausedInfo": "Den svarer ikke før {name} slår den på igjen.",
+      "badge": "Besvart av en automatisering",
+      "by": "{automation}, laget av {name}",
+      "told": "Varsler meg",
+      "notTold": "Varsler meg ikke"
+    },
+    "settings": {
+      "pages": "Sider i dette rommet",
+      "pagesAbout": "Sidene som vises til alle i rommet.",
+      "noPage": "Ingen side vises for dette rommet. Åpne en av dine egne, og velg deretter Del.",
+      "allPages": "Alle sidene",
+      "groups": "Grupper i chatteappene dine",
+      "groupsAbout": "Gruppene du har koblet til, der medlemmene i dette rommet får svar om det rommet deler.",
+      "noGroup": "Ingen av gruppene dine handler om dette rommet.",
+      "setGroups": "Velg i chatteapper"
+    }
   }
 }

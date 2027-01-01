@@ -26,6 +26,15 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/requests/find", Command("requests find <what you remember>")),
     ("/requests/{id}/details", Command("requests sources <request>")),
     ("/requests/{id}/answer", Command("requests follow <request>")),
+    ("/spaces", Command("spaces")),
+    ("/spaces/all", Command("spaces")),
+    ("/spaces/{id}", Command("spaces --in <space>")),
+    ("/spaces/{id}/automations", Command("spaces automations <space>")),
+    ("/spaces/{id}/settings", Command("instructions --space <space>")),
+    (
+        "/spaces/conversations/{id}",
+        Command("spaces show <conversation>"),
+    ),
     ("/interpreter", Command("interpret --to <language> <words>")),
     (
         "/talk",

@@ -54,9 +54,11 @@ interface Web {
   serverTerminal: Texts;
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts; explorer: Texts };
-  menu: { items: { tables: { label: string } } };
+  menu: { items: { tables: { label: string }; spaces: { label: string } } };
+  spaces: Texts;
+  automations: Texts;
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
-  tips: { pages: Texts; goal: Record<string, string> };
+  tips: { pages: Texts; goal: Record<string, string>; spaces: Texts };
   workspaces: { symbols: Texts };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; looks: Texts; empty: string; none: { about: string } };
@@ -97,6 +99,8 @@ interface Web {
     fileComment: Texts;
     schedules: Texts;
     serverTerminal: Texts;
+    spaceThread: Texts;
+    spaceAutomation: Texts;
   };
   agentImports: Texts &
     Record<"preview" | "folder" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
@@ -282,7 +286,10 @@ function shared() {
             marks: web.marks,
             asGoal: {
               ...web.asGoal,
-              refused: only(web.errors.fields, "goal_under_way goals_full goal_private contains_secret"),
+              refused: only(
+                web.errors.fields,
+                "goal_under_way goals_full goal_private goal_in_a_space contains_secret",
+              ),
             },
             dislike: only(
               web.dislike,
@@ -386,9 +393,10 @@ function shared() {
               ),
             },
             pages: {
+              menu: (web.options.units as Record<string, Texts>).feature_pages!.name,
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data map timeline chart media lines checklist poll buttons album",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -414,12 +422,34 @@ function shared() {
               symbols: web.workspaces.symbols,
               sure: only(web.confirms, "page pageTile pageShare pageLeave pageValue publicPage"),
             },
+            // Those of a shared space (ADR-0271); its settings are on the web.
+            spaces: {
+              title: web.menu.items.spaces.label,
+              ...only(
+                web.spaces,
+                "intro unread conversations none empty onlyRead new you older rename delete name nameAbout told state audience automations views",
+              ),
+              paused: web.automations.paused,
+              nextRun: web.automations.nextRun,
+              sure: web.confirms.spaceThread,
+              surePause: web.confirms.spaceAutomation,
+              toldInfo: web.tips.spaces.toldAutomatic,
+              save: web.common.save,
+              cancel: web.common.cancel,
+            },
             tables: {
               title: web.menu.items.tables.label,
               none: web.tables.none.about,
               noRowYet: web.tables.empty,
               ...only(web.tables, "rows search yes no gone without untitled addRow noRow missing deleteRow"),
               ...web.tables.phone,
+              looks: {
+                ...only(
+                  web.tables.looks,
+                  "by measure count measureOf chartOf shape shapes period periods nothingToDraw",
+                ),
+                lacks: only(web.tables.looks.lacks as Texts, "part"),
+              },
             },
             copies: only(
               web.copies,

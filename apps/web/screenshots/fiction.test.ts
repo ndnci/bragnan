@@ -32,10 +32,13 @@ describe("the fictional account", () => {
         ]),
       ]),
     ]);
-    // The tables, the pages and what fills the days are not recorded: the demo makes them itself, with these words.
-    const { tables, pages, life, ...recorded } = fiction;
-    for (const [name, words] of Object.entries({ tables, pages, life })) {
-      const made = readFileSync(join(__dirname, `../../../packages/demo/src/${name}.ts`), "utf8");
+    // The tables, the pages, the spaces and what fills the days are not recorded: the demo makes them itself, with these words.
+    const { tables, pages, life, spaces, ...recorded } = fiction;
+    for (const [name, words] of Object.entries({ tables, pages, life, spaces })) {
+      // The places of the map are beside its search.
+      const made = [name, "around"]
+        .map((file) => readFileSync(join(__dirname, `../../../packages/demo/src/${file}.ts`), "utf8"))
+        .join("\n");
       const absent = Object.values(words ?? {}).filter((word) => !made.includes(JSON.stringify(word)));
       expect(absent, name).toEqual([]);
     }

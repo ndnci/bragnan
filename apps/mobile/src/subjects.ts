@@ -57,6 +57,7 @@ export function wayTo(about: {
   if (kind === "task" || kind === "goal") return (r) => r.push("/tasks");
   if (kind === "table" && id) return (r) => r.push({ pathname: "/table/[id]", params: { id } });
   if (kind === "page" && id) return (r) => r.push({ pathname: "/page/[id]", params: { id } });
+  if (kind === "thread" && id) return (r) => r.push({ pathname: "/thread/[id]", params: { id } });
   if (kind === "file" && id) return (r) => r.push({ pathname: "/file/notes/[id]", params: { id } });
   if (kind === "inbox_subject" && id) return (r) => r.push({ pathname: "/subject/[id]", params: { id } });
   if (kind === "memory") return (r) => r.push("/memory");

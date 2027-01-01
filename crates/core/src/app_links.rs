@@ -17,6 +17,11 @@ pub fn page(id: Uuid) -> String {
     format!("/pages/{id}")
 }
 
+/// A conversation of a shared space.
+pub fn thread(id: Uuid) -> String {
+    format!("/spaces/conversations/{id}")
+}
+
 /// A table.
 pub fn table(id: Uuid) -> String {
     format!("/tables/{id}")

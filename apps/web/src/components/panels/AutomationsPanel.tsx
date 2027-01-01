@@ -8,6 +8,7 @@ import { confirmAction } from "@/components/Confirm";
 import {
   useAutomations,
   useDeleteAutomation,
+  useMe,
   useRunAutomation,
   useSetAutomationPaused,
   type Automation,
@@ -16,6 +17,7 @@ import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useThing } from "@/lib/thing";
 import { DisabledReason, InfoBadge } from "../Explain";
+import { useWorkspaceLabel } from "../WorkspaceIcon";
 import { AskBar, AskWindow } from "./automations/Ask";
 import { AutomationCare } from "./automations/Care";
 import { AutomationEditor } from "./automations/Editor";
@@ -191,6 +193,19 @@ function ServiceState({ automation: a }: { automation: Automation }) {
   );
 }
 
+/** The shared space whose members it answers. */
+function ForSpace({ automation: a }: { automation: Automation }) {
+  const t = useTranslations("automations.forWhom");
+  const label = useWorkspaceLabel();
+  const space = useMe().data?.workspaces.find((w) => w.id === a.workspace_id);
+  if (!space || (a.action_config as { for_space?: boolean }).for_space !== true) return null;
+  return (
+    <InfoBadge info={t("spaceAbout")} size="xs" variant="light" color="accent">
+      {t("space", { name: label(space) })}
+    </InfoBadge>
+  );
+}
+
 function Row({
   automation: a,
   onOpen,
@@ -246,6 +261,7 @@ function Row({
           <span>{describeTrigger(a, t)}</span>
           <span aria-hidden="true">·</span>
           <span>{t(`actions.${a.action}`)}</span>
+          <ForSpace automation={a} />
           {a.purpose === "alert" && (
             <InfoBadge info={t("alertInfo")} size="xs" variant="light" color="accent">
               {t("alert")}

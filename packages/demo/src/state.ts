@@ -103,6 +103,11 @@ export class State {
     return { ...item, ...this.contract.known(s, fields) };
   }
 
+  /** An id for something the demo makes by itself. */
+  id(): string {
+    return this.uuid();
+  }
+
   /** The person's own space, where things go when no other is named. */
   workspace(): string {
     const spaces = this.object("/api/v1/me")?.workspaces;

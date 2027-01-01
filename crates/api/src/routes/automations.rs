@@ -50,6 +50,7 @@ pub async fn create(
     if req.action == Action::Script {
         return Err(Error::field("action", "invalid").into());
     }
+    in_a_space(&state, &req)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let a = automations::create(&mut tx, &req, false, OffsetDateTime::now_utc()).await?;
     tx.commit().await.map_err(db_err)?;
@@ -67,6 +68,15 @@ pub async fn preview(
     let p = automations::preview(&mut tx, &req, OffsetDateTime::now_utc()).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(p))
+}
+
+/// One that answers everybody in a shared space needs its conversations (ADR-0271).
+fn in_a_space(state: &AppState, req: &Definition) -> Result<(), Error> {
+    let on = state.cfg.features.has(bragnan_agent::threads::FEATURE);
+    match automations::care::for_space(&req.action_config) && !on {
+        true => Err(Error::field("action_config.for_space", "feature_off")),
+        false => Ok(()),
+    }
 }
 
 #[derive(Deserialize, IntoParams)]
@@ -131,6 +141,7 @@ pub async fn update(
     Path(id): Path<Uuid>,
     Json(req): Json<Definition>,
 ) -> ApiResult<Json<Automation>> {
+    in_a_space(&state, &req)?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let a = automations::update(&mut tx, id, &req, OffsetDateTime::now_utc()).await?;
     tx.commit().await.map_err(db_err)?;

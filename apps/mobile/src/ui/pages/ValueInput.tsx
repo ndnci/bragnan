@@ -64,7 +64,7 @@ export function ValueInput({
       return (
         <View style={styles.field}>
           <Label>{label}</Label>
-          <FindPlace label={label} value={place?.name ?? ""} onPick={onChange} />
+          <FindPlace streets label={label} value={place?.name ?? ""} onPick={onChange} />
         </View>
       );
     }
@@ -175,7 +175,7 @@ function Words({
 }
 
 /** Places in the order they are visited, each with a day and a word about it. */
-function Places({
+export function Places({
   places,
   label,
   add,
@@ -237,7 +237,7 @@ function Places({
         </View>
       ))}
       {places.length < MOST_PLACES && (
-        <FindPlace label={add} value="" onPick={(place) => onChange([...places, place])} />
+        <FindPlace streets label={add} value="" onPick={(place) => onChange([...places, place])} />
       )}
     </View>
   );

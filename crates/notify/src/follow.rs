@@ -70,6 +70,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("run.limit", Follow::Settled),
     ("run.stopped_by_admin", Follow::Opened),
     ("skill.learned", Follow::Opened),
+    ("space.answered", Follow::Opened),
     ("task.assigned", Follow::Opened),
     ("task.reminder", Follow::Opened),
     ("task.unfinished", Follow::Opened),

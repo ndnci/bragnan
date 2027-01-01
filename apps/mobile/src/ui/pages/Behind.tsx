@@ -71,7 +71,7 @@ export function Behind({
           source={source}
           blurRadius={blur}
           resizeMode={looks.fit === "whole" ? "contain" : "cover"}
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, styles.whole]}
         />
       )}
       <View
@@ -83,5 +83,7 @@ export function Behind({
 
 const styles = StyleSheet.create({
   behind: { overflow: "hidden" },
+  // A photo that comes with the app has its own size, which would win over the edges.
+  whole: { width: "100%", height: "100%" },
   repeated: { flexDirection: "row", flexWrap: "wrap" },
 });

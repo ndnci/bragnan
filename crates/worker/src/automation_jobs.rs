@@ -10,12 +10,13 @@ use bragnan_agent::memory::Embedders;
 use bragnan_agent::program_uses::Desk;
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_agent::sandbox_features::{self, Features};
+use bragnan_agent::threads;
 use bragnan_agent::tools::Registry;
 use bragnan_agent::workshops::Bench;
 use bragnan_automations::engine::{self, Program as Asked, RunStarter, ScriptFuture, StartFuture};
 use bragnan_automations::script::{self, Place};
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{Db, Scope};
+use bragnan_db::{Db, Scope, db_err, sqlx};
 use bragnan_net::way_out::Written;
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
 use bragnan_sandbox::asking::Answers;
@@ -40,6 +41,8 @@ pub struct AgentStarter {
     pub tunnels: Option<Tunnels>,
     /// The instance has the morning brief.
     pub briefs: bool,
+    /// It has the conversations of the shared spaces (ADR-0271).
+    pub spaces: bool,
     /// What the programs may use, among the tools of the assistant (ADR-0290).
     pub tools: Registry,
     pub embedders: Embedders,
@@ -102,6 +105,20 @@ fn refused(code: &str) -> Error {
 impl RunStarter for AgentStarter {
     fn start<'a>(&'a self, scope: Scope, text: String, automation: (Uuid, Uuid)) -> StartFuture<'a> {
         Box::pin(async move {
+            let for_space: bool = sqlx::query_scalar(
+                "SELECT coalesce((action_config ->> 'for_space')::boolean, false) FROM automations WHERE id = $1",
+            )
+            .bind(automation.0)
+            .fetch_one(self.db.system())
+            .await
+            .map_err(db_err)?;
+            // Turned off since: it never answers its owner alone in place of a space.
+            if for_space && !self.spaces {
+                return Err(Error {
+                    kind: ErrorKind::Forbidden,
+                    ..Error::field("for_space", "feature_off")
+                });
+            }
             let (run, _) = runs::start(
                 &self.db,
                 scope,
@@ -109,6 +126,7 @@ impl RunStarter for AgentStarter {
                     text,
                     new_topic: true,
                     automation: Some(automation),
+                    thread: for_space.then_some(threads::Written::Automation(automation.0)),
                     attachments: Vec::new(),
                     ..Default::default()
                 },
@@ -195,6 +213,7 @@ pub struct Tick {
     pub envelope: Envelope,
     pub tunnels: Option<Tunnels>,
     pub briefs: bool,
+    pub spaces: bool,
     pub tools: Registry,
     pub embedders: Embedders,
 }
@@ -209,6 +228,7 @@ impl Tick {
             envelope: self.envelope,
             tunnels: self.tunnels,
             briefs: self.briefs,
+            spaces: self.spaces,
             tools: self.tools,
             embedders: self.embedders,
         }

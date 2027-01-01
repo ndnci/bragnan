@@ -30,7 +30,7 @@ import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
 
 /** Those that say what they are by themselves have no title, unless the person gave one. */
-const BARE = ["note", "clock", "ask", "timer", "image", "month", "file"];
+const BARE = ["note", "clock", "ask", "timer", "image", "file", "media", "month", "poll", "buttons"];
 
 export default function OnePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -183,6 +183,7 @@ function Opened({
         {order.map((tile, i) => (
           <Tile
             key={tile.id}
+            page={page}
             tile={tile}
             name={name(tile)}
             around={around}
@@ -200,6 +201,7 @@ function Opened({
 }
 
 function Tile({
+  page,
   tile,
   name,
   around,
@@ -210,6 +212,7 @@ function Tile({
   onEdit,
   onRemove,
 }: {
+  page: Page;
   tile: PageTile;
   name: string;
   around: string;
@@ -264,7 +267,7 @@ function Tile({
         </View>
       )}
       {/* While the page is arranged, a tile is moved, never used. */}
-      {!arranging && <TileBody tile={tile} tone={tone} />}
+      {!arranging && <TileBody page={page} tile={tile} tone={tone} />}
     </View>
   );
 }

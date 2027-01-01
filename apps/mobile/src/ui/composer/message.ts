@@ -6,6 +6,7 @@ import {
   sentDraft,
   stillThere,
   uploadName,
+  withReferences,
   type Draft,
   type SentFile,
 } from "@bragnan/client/draft";
@@ -99,14 +100,22 @@ export interface Accepts {
   set: (on: boolean) => void;
 }
 
-/** The conversation on screen, at once; or, while a message is changed or nothing is on screen, the one it starts. */
-export function useAccepts(message: Message, onChange: Change, accepting: Accepting | null): Accepts {
+/**
+ * The conversation on screen, at once; or, while a message is changed or nothing is on screen, the one it starts.
+ * `together`: others write there, in a shared space, and what is done is accepted one by one.
+ */
+export function useAccepts(
+  message: Message,
+  onChange: Change,
+  accepting: Accepting | null,
+  together = false,
+): Accepts {
   const offered = useFeature("accept_all");
   if (accepting && !message.edits) return { offered, ...accepting };
   return {
     offered,
-    on: offered && message.options.acceptAll,
-    shared: false,
+    on: offered && !together && message.options.acceptAll,
+    shared: together,
     set: (on) => onChange((m) => ({ ...m, options: { ...m.options, acceptAll: on } })),
   };
 }
@@ -153,11 +162,31 @@ export function useWritten(usual: RequestOptions) {
   return [message, setMessage] as const;
 }
 
-/** Uploads its files, and gives their ids in their order. */
+/** A message as the instance gets it, wherever it goes. `see`: the words that name a file in it. */
+export const bodyOf = (
+  { text, draft, model, options }: Message,
+  attachments: string[],
+  see: (name: string) => string,
+) => ({
+  text: withReferences(text.trim(), draft.items, see),
+  attachments,
+  model: model ? { provider_id: model.provider_id, model: model.model } : undefined,
+  research: options.research || undefined,
+  thinking: options.thinking ?? undefined,
+  urgent: options.urgent || undefined,
+  check: options.check || undefined,
+  fast: options.fast || undefined,
+  goal: options.goal || undefined,
+  budget_micros: options.budgetMicros ?? undefined,
+  time_limit_min: options.minutes ?? undefined,
+});
+
+/** Uploads its files, and gives their ids in their order. `space`: the shared space they are kept in. */
 export async function uploadAll(
   session: Session,
   { items }: Draft<PhoneFile>,
   onProgress: (share: number | null) => void,
+  space?: string,
 ): Promise<string[]> {
   // Those of a message that is changed are there already.
   if (items.every((i) => i.sent)) return items.flatMap((i) => i.sent ?? []);
@@ -171,7 +200,7 @@ export async function uploadAll(
         continue;
       }
       const file = { uri: item.file.uri, name: uploadName(item, now) };
-      const kept = await uploadFile(session, file, { forMessage: true }, (p) =>
+      const kept = await uploadFile(session, file, { forMessage: true, space }, (p) =>
         onProgress((i + p) / items.length),
       );
       ids.push(kept.id);

@@ -2,7 +2,8 @@
 
 import type { OtherRequest } from "@bragnan/client/urgent";
 import { useTranslations } from "next-intl";
-import { useEditMessage, useIsEdited } from "@/lib/versions";
+import { useContext } from "react";
+import { KeptAsSaid, useEditMessage, useIsEdited } from "@/lib/versions";
 import { FirstNote } from "./FirstNote";
 import { HandedBy } from "./HandedBy";
 import { Marks } from "./Marks";
@@ -32,6 +33,7 @@ export function Asked({
   const { press, ...menu } = useMessageMenu();
   const edit = useEditMessage(runId);
   const edited = useIsEdited(runId);
+  const kept = useContext(KeptAsSaid);
   return (
     <>
       <HandedBy by={handedBy} />
@@ -43,7 +45,7 @@ export function Asked({
             question={question}
             busy={busy}
             menu={menu}
-            onEdit={handedBy ? undefined : edit}
+            onEdit={handedBy || kept ? undefined : edit}
             again={again}
           />
           <MessageVersions runId={runId} />

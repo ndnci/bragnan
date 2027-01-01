@@ -97,6 +97,7 @@ pub const TABLES: &[Table] = &[
     t("page_values", Member),
     t("page_value_pages", Row("value_id", "page_values")),
     t("page_tile_values", Row("tile_id", "page_tiles")),
+    t("page_marks", Row("tile_id", "page_tiles")),
     // An earlier picture is only there for the visitors of a page on the web.
     Table {
         only: Some("current"),
@@ -264,6 +265,9 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("public_apps", RIGHT),
     ("page_shares", RIGHT),
     ("public_pages", RIGHT),
+    ("space_threads", RIGHT),
+    ("space_thread_marks", RIGHT),
+    ("space_automation_told", RIGHT),
     ("drive_shares", RIGHT),
     ("oauth_connections", LIVE),
     ("oauth_attempts", LIVE),

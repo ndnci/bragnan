@@ -1,3 +1,4 @@
+// cspell:ignore Castelo Avenida Esplanada
 // What the widgets of a page read (ADR-0260) and that a recording has not: the weather is made up, as nothing leaves the
 // page of a visitor, and it says nothing true of these cities.
 
@@ -14,6 +15,14 @@ const PLACES = [
   { name: "Tokyo", region: "Tokyo", country: "Japan", lat: 35.69, lon: 139.69 },
 ];
 export const LISBON = { place: "Lisbon", lat: PLACES[0]!.lat, lon: PLACES[0]!.lon };
+
+/** What to see there: real places, where they are. */
+export const SIGHTS = [
+  { name: "São Jorge Castle", address: "Rua de Santa Cruz do Castelo, Lisbon", lat: 38.7139, lon: -9.1335 },
+  { name: "Senhora do Monte viewpoint", address: "Largo Monte, Lisbon", lat: 38.7191, lon: -9.1328 },
+  { name: "Belém Tower", address: "Avenida Brasília, Lisbon", lat: 38.6916, lon: -9.216 },
+  { name: "Lisbon Oceanarium", address: "Esplanada Dom Carlos I, Lisbon", lat: 38.7635, lon: -9.0937 },
+];
 
 /** Code, low, high and chance of rain, from today on. */
 const DAYS = [
@@ -32,6 +41,10 @@ export function around(url: URL, state: State, now: number): unknown {
     case `${V1}/weather/places`: {
       const q = plain(url.searchParams.get("q") ?? "").trim();
       return PLACES.filter((p) => plain(`${p.name} ${p.country}`).includes(q));
+    }
+    case `${V1}/places`: {
+      const q = plain(url.searchParams.get("q") ?? "").trim();
+      return SIGHTS.filter((p) => plain(`${p.name} ${p.address}`).includes(q));
     }
     case `${V1}/weather`:
       return {

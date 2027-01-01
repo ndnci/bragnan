@@ -8,6 +8,8 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use uuid::Uuid;
 
+use crate::{chart, items, timeline};
+
 /// Columns of a page on a wide screen.
 pub const COLUMNS: i32 = 12;
 /// The words of an answer that is kept, and of a note.
@@ -15,10 +17,17 @@ const MAX_ANSWER: usize = 60_000;
 const MAX_NOTE: usize = 10_000;
 /// Shortcuts of one tile, and the minutes of a timer (`packages/client/src/pages.ts`).
 const MAX_LINKS: usize = 24;
+/// The address of a site, in bytes.
+const MAX_ADDRESS: usize = 2000;
 const MAX_MINUTES: i64 = 1440;
 /// Data that one widget names, and conditions of a table that follow some (ADR-0285).
 const MAX_NAMES: usize = 40;
 const MAX_WHERE: usize = 10;
+/// Buttons of one widget, and what one asks Bragnan.
+const MAX_BUTTONS: usize = 12;
+const MAX_ASKED: usize = 2000;
+/// How a way is gone, as in the maps of an answer.
+const WAYS: [&str; 4] = ["walk", "bike", "car", "transit"];
 /// Those the caller can see.
 const FILE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL)";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
@@ -57,9 +66,17 @@ pub struct Part {
     pub rows: i64,
 }
 
+/// Rows of a table on a timeline: those to come, and the last ones that are behind.
+#[derive(Debug, Clone, Copy, Deserialize)]
+pub(crate) struct Around {
+    pub ahead: i64,
+    pub behind: i64,
+}
+
 #[derive(Debug, Deserialize)]
 struct Contract {
     table: Part,
+    timeline: Around,
     tiles: Vec<Kind>,
     starts: Vec<Start>,
 }
@@ -78,6 +95,9 @@ pub fn kind(id: &str) -> Option<&'static Kind> {
 }
 pub fn table_part() -> Part {
     CONTRACT.table
+}
+pub(crate) fn timeline_part() -> Around {
+    CONTRACT.timeline
 }
 pub fn starts() -> &'static [Start] {
     &CONTRACT.starts
@@ -144,31 +164,39 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
         }
         "table" => {
             let table = id("table_id")?.ok_or_else(|| Error::field("table_id", "required"))?;
-            there(
-                tx,
-                "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)",
-                table,
-                "table_id",
-            )
-            .await?;
-            kept.insert("table_id".into(), json!(table));
-            if let Some(view) = id("view_id")? {
-                let of_table: bool = sqlx::query_scalar(
-                    "SELECT EXISTS (SELECT 1 FROM data_views WHERE id = $1 AND table_id = $2)",
-                )
-                .bind(view)
-                .bind(table)
-                .fetch_one(&mut **tx)
-                .await
-                .map_err(db_err)?;
-                if !of_table {
-                    return Err(Error::field("view_id", "invalid"));
-                }
-                kept.insert("view_id".into(), json!(view));
+            rows_of(tx, table, id("view_id")?, given, &mut kept).await?;
+        }
+        // The rows of a table, counted.
+        "chart" => {
+            let table = id("table_id")?.ok_or_else(|| Error::field("table_id", "required"))?;
+            let fields = rows_of(tx, table, id("view_id")?, given, &mut kept).await?;
+            kept.extend(chart::checked(given, &fields)?);
+        }
+        // Steps of its own, the days of the data others follow too, the rows of a table that has a day, and the calendar of
+        // whoever looks at the page (ADR-0288).
+        "timeline" => {
+            let own = timeline::steps(given)?;
+            let shared = names(given, "values")?;
+            let table = id("table_id")?;
+            let calendar = given.get("calendar") == Some(&Value::Bool(true));
+            if own.is_empty() && shared.is_empty() && table.is_none() && !calendar {
+                return Err(Error::field("steps", "required"));
             }
-            let conditions = follows_in(given, &bragnan_tables::fields(tx, table).await?)?;
-            if !conditions.is_empty() {
-                kept.insert("where".into(), json!(conditions));
+            if !own.is_empty() {
+                kept.insert("steps".into(), json!(own));
+            }
+            if !shared.is_empty() {
+                kept.insert("values".into(), json!(shared));
+            }
+            if let Some(table) = table {
+                let fields = rows_of(tx, table, id("view_id")?, given, &mut kept).await?;
+                kept.extend(timeline::columns(given, &fields)?);
+            }
+            if calendar {
+                kept.insert("calendar".into(), json!(true));
+            }
+            if given.get("coming") == Some(&Value::Bool(true)) {
+                kept.insert("coming".into(), json!(true));
             }
         }
         "app" => {
@@ -258,6 +286,87 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             there(tx, FILE, file, "file_id").await?;
             kept.insert("file_id".into(), json!(file));
         }
+        // A video or a sound: one of the files, or the page of a site that plays it.
+        "media" => match (id("file_id")?, text("url")) {
+            (Some(file), _) => {
+                there(
+                    tx,
+                    "SELECT EXISTS (SELECT 1 FROM files
+                                    WHERE id = $1 AND deleted_at IS NULL AND (mime LIKE 'video/%' OR mime LIKE 'audio/%'))",
+                    file,
+                    "file_id",
+                )
+                .await?;
+                kept.insert("file_id".into(), json!(file));
+            }
+            (None, Some(said)) => {
+                let url = site(said).ok_or_else(|| Error::field("url", "invalid"))?;
+                kept.insert("url".into(), json!(url.as_str()));
+            }
+            (None, None) => return Err(Error::field("url", "required")),
+        },
+        // Places of its own, and those of the data that other widgets follow too (ADR-0288).
+        "map" => {
+            let own = places(given)?;
+            let shared = names(given, "values")?;
+            let me = given.get("me") == Some(&Value::Bool(true));
+            if own.is_empty() && shared.is_empty() && !me {
+                return Err(Error::field("places", "required"));
+            }
+            if !own.is_empty() {
+                kept.insert("places".into(), json!(own));
+            }
+            if !shared.is_empty() {
+                kept.insert("values".into(), json!(shared));
+            }
+            if me {
+                kept.insert("me".into(), json!(true));
+            }
+            if let Some(way) = text("way") {
+                if !WAYS.contains(&way) {
+                    return Err(Error::field("way", "invalid"));
+                }
+                kept.insert("way".into(), json!(way));
+            }
+        }
+        "checklist" => {
+            kept.insert("items".into(), json!(items::checked(given, items::MAX_ITEMS)?));
+        }
+        "poll" => {
+            let asked = text("text").ok_or_else(|| Error::field("text", "required"))?;
+            if asked.chars().count() > 300 {
+                return Err(Error::field("text", "too_long"));
+            }
+            let choices = items::checked(given, items::MAX_CHOICES)?;
+            if choices.len() < 2 {
+                return Err(Error::field("items", "required"));
+            }
+            kept.insert("text".into(), json!(asked));
+            kept.insert("items".into(), json!(choices));
+            if given.get("many") == Some(&Value::Bool(true)) {
+                kept.insert("many".into(), json!(true));
+            }
+        }
+        "buttons" => {
+            let all = given
+                .get("buttons")
+                .and_then(Value::as_array)
+                .filter(|b| !b.is_empty())
+                .ok_or_else(|| Error::field("buttons", "required"))?;
+            if all.len() > MAX_BUTTONS {
+                return Err(Error::field("buttons", "too_many"));
+            }
+            let mut buttons = Vec::with_capacity(all.len());
+            for one in all {
+                buttons.push(button(tx, one).await?);
+            }
+            kept.insert("buttons".into(), json!(buttons));
+        }
+        "album" => {
+            let folder = id("folder_id")?.ok_or_else(|| Error::field("folder_id", "required"))?;
+            there(tx, FOLDER, folder, "folder_id").await?;
+            kept.insert("folder_id".into(), json!(folder));
+        }
         // One file or one folder, that a press opens.
         "file" => {
             if let Some(file) = id("file_id")? {
@@ -283,6 +392,127 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
         _ => {}
     }
     Ok(Value::Object(kept))
+}
+
+/// Which rows of a table: all of them, those of one of its views, and only those that go with the data of the page.
+async fn rows_of(
+    tx: &mut Tx,
+    table: Uuid,
+    view: Option<Uuid>,
+    given: &Map<String, Value>,
+    kept: &mut Map<String, Value>,
+) -> Result<Vec<bragnan_tables::Field>, Error> {
+    there(
+        tx,
+        "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)",
+        table,
+        "table_id",
+    )
+    .await?;
+    kept.insert("table_id".into(), json!(table));
+    if let Some(view) = view {
+        let of_table: bool =
+            sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM data_views WHERE id = $1 AND table_id = $2)")
+                .bind(view)
+                .bind(table)
+                .fetch_one(&mut **tx)
+                .await
+                .map_err(db_err)?;
+        if !of_table {
+            return Err(Error::field("view_id", "invalid"));
+        }
+        kept.insert("view_id".into(), json!(view));
+    }
+    let fields = bragnan_tables::fields(tx, table).await?;
+    let conditions = follows_in(given, &fields)?;
+    if !conditions.is_empty() {
+        kept.insert("where".into(), json!(conditions));
+    }
+    Ok(fields)
+}
+
+/// The places a map has of its own, each with a day and a word about it.
+fn places(given: &Map<String, Value>) -> Result<Vec<Value>, Error> {
+    let said = given
+        .get("places")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten();
+    let all = said
+        .map(|p| crate::values::place(p, true).ok_or_else(|| Error::field("places", "invalid")))
+        .collect::<Result<Vec<_>, _>>()?;
+    if all.len() > crate::values::MAX_PLACES {
+        return Err(Error::field("places", "too_many"));
+    }
+    Ok(all)
+}
+
+/// What a press does: opens a page, runs an automation, asks Bragnan something, or changes data that widgets share. What it is
+/// allowed to do is checked when it is pressed, for who presses it.
+async fn button(tx: &mut Tx, given: &Value) -> Result<Value, Error> {
+    let said = |key: &str| {
+        given
+            .get(key)
+            .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|t| !t.is_empty())
+    };
+    let wrong = || Error::field("buttons", "invalid");
+    let name = said("name").ok_or_else(|| Error::field("buttons", "required"))?;
+    if name.chars().count() > 60 {
+        return Err(Error::field("buttons", "too_long"));
+    }
+    let id = |key: &str| said(key).and_then(|t| Uuid::parse_str(t).ok()).ok_or_else(wrong);
+    let mut kept = json!({ "name": name, "act": said("act") });
+    match said("act") {
+        Some("page") => {
+            let page = id("page_id")?;
+            there(
+                tx,
+                "SELECT EXISTS (SELECT 1 FROM pages WHERE id = $1)",
+                page,
+                "buttons",
+            )
+            .await?;
+            kept["page_id"] = json!(page);
+        }
+        Some("automation") => {
+            let automation = id("automation_id")?;
+            there(
+                tx,
+                "SELECT EXISTS (SELECT 1 FROM automations WHERE id = $1)",
+                automation,
+                "buttons",
+            )
+            .await?;
+            kept["automation_id"] = json!(automation);
+        }
+        Some("ask") => {
+            let asked = said("text").ok_or_else(|| Error::field("buttons", "required"))?;
+            if asked.chars().count() > MAX_ASKED {
+                return Err(Error::field("buttons", "too_long"));
+            }
+            kept["text"] = json!(asked);
+        }
+        Some("value") => {
+            kept["value"] = json!(
+                said("value")
+                    .filter(|v| crate::values::is_name(v))
+                    .ok_or_else(wrong)?
+            );
+            // Added to what it is worth, or put in its place; a yes or no turns when neither is said.
+            match (given.get("add").and_then(Value::as_f64), given.get("set")) {
+                (Some(n), _) if n.is_finite() && n != 0.0 => kept["add"] = json!(n),
+                (None, Some(set)) if !set.is_null() && set.to_string().len() <= 4000 => {
+                    kept["set"] = set.clone()
+                }
+                (None, None | Some(Value::Null)) => {}
+                _ => return Err(wrong()),
+            }
+        }
+        _ => return Err(wrong()),
+    }
+    Ok(kept)
 }
 
 /// The one value a widget follows.
@@ -337,22 +567,25 @@ fn follows_in(given: &Map<String, Value>, columns: &[bragnan_tables::Field]) -> 
         .collect()
 }
 
-/// A shortcut: a site, never a script nor an address with a password in it.
+/// The address of a site, never a script nor one with a password in it.
+fn site(said: &str) -> Option<url::Url> {
+    url::Url::parse(said).ok().filter(|u| {
+        said.len() <= MAX_ADDRESS
+            && matches!(u.scheme(), "http" | "https")
+            && u.host_str().is_some_and(|h| !h.is_empty())
+            && u.username().is_empty()
+            && u.password().is_none()
+    })
+}
+
+/// A shortcut to a site.
 fn link(given: &Value) -> Result<Value, Error> {
     let said = |name: &str| given.get(name).and_then(Value::as_str).map_or("", str::trim);
     let (name, address) = (said("name"), said("url"));
-    if name.chars().count() > 80 || address.len() > 2000 {
+    if name.chars().count() > 80 || address.len() > MAX_ADDRESS {
         return Err(Error::field("links", "too_long"));
     }
-    let url = url::Url::parse(address)
-        .ok()
-        .filter(|u| {
-            matches!(u.scheme(), "http" | "https")
-                && u.host_str().is_some_and(|h| !h.is_empty())
-                && u.username().is_empty()
-                && u.password().is_none()
-        })
-        .ok_or_else(|| Error::field("links", "invalid"))?;
+    let url = site(address).ok_or_else(|| Error::field("links", "invalid"))?;
     let name = if name.is_empty() {
         url.host_str().unwrap_or_default()
     } else {

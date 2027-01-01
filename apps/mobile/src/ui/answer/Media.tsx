@@ -14,7 +14,7 @@ import { useAnswer } from "./context";
 import { Act, Frame, Line, Small } from "./parts";
 
 /** The player of a link on this instance; null where it stays a link. */
-function usePlayer(url: string): Player | null {
+export function usePlayer(url: string): Player | null {
   const api = useApi();
   const { instance, demo } = useApp();
   const me = useQuery({

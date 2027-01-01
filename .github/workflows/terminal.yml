@@ -48,7 +48,7 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends musl-tools
       - name: Toolchain from rust-toolchain.toml
-        run: sh .github/scripts/toolchain.sh
+        run: sh .github/scripts/toolchain.sh "$TARGET"
       - name: Build
         run: scripts/terminal-binary.sh "$TARGET" --out out
       - name: It is for ARM, and signed
