@@ -271,7 +271,9 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   await expect(wizard.getByRole("heading", { name: "Step 7 of 21 · Memory search" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   await expect(wizard.getByRole("heading", { name: "Step 8 of 21 · Voice" })).toBeVisible();
-  await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
+  await expect(wizard.getByRole("radio", { name: "As decided for everyone" })).toBeChecked();
+  const reads = wizard.getByRole("radiogroup", { name: "Read aloud by" });
+  await expect(reads.getByRole("radio", { name: "Your browser" })).toBeChecked();
   await wizard.getByText("Simple", { exact: true }).click();
   await expect(wizard.getByRole("heading", { name: "Step 1 of 9 · Profile" })).toBeVisible();
   // Nobody chose a search service on this server yet: the simple mode asks too.
@@ -563,6 +565,11 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
   await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
   await expect(reply).toContainText("word80 ");
   await expect(reply).not.toContainText("word2000");
+  // The same request launched again is not one that stops: it can be stopped once more.
+  await page.getByRole("button", { name: "Launch again" }).first().click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 8_000 });
+  await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
 });
 
 /** An event of a request, as its stream tells it. */
@@ -8997,25 +9004,36 @@ test("browser: the assistant opens a page and hands it over; the person signs in
 test("voice: the browser by default, a provider on purpose, a recording becomes text and the answer is read", async () => {
   await openAccount("My Bragnan");
   await openSection(page, "Voice");
-  const voice = page.getByRole("region", { name: "Voice", exact: true });
-  await expect(voice.getByRole("radio", { name: "Your browser" })).toBeChecked();
-  await expect(voice.getByRole("note")).toContainText("not private");
+  const voice = page.getByRole("region", { name: "When you speak", exact: true });
+  // Nothing was decided for everyone: the browser of each person.
+  await expect(voice.getByRole("radio", { name: "As decided for everyone" })).toBeChecked();
+  await expect(voice.getByText("Now: the browser or phone of each person.")).toBeVisible();
+  await expect(voice.getByText(/It is not private/)).toBeVisible();
   // No voice service on this instance: the local mode is offered only with one.
   await expect(voice.getByRole("radio", { name: "This server" })).toBeDisabled();
   await voice.getByRole("radio", { name: "A model provider" }).check();
   await voice.getByRole("combobox", { name: "Provider" }).click();
   await page.getByRole("option", { name: "Offline test model" }).click();
-  await expect(voice.getByText(/billed by the provider/)).toBeVisible();
-  await voice.getByRole("switch", { name: "Read answers aloud" }).check();
-  await expect(voice.getByRole("switch", { name: "Keep the conversation going" })).toBeEnabled();
+  await expect(voice.getByText(/The provider bills each recording/)).toBeVisible();
   await voice.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved").first()).toBeVisible();
+  // What reads the answers is another choice, and did not move.
+  const reads = page.getByRole("region", { name: "When Bragnan speaks", exact: true });
+  await expect(reads.getByRole("radio", { name: "Your browser" })).toBeChecked();
+  await reads.getByRole("radio", { name: "A model provider" }).check();
+  await reads.getByRole("combobox", { name: "Provider" }).click();
+  await page.getByRole("option", { name: "Offline test model" }).click();
+  await reads.getByRole("switch", { name: "Read answers aloud" }).check();
+  await expect(reads.getByRole("switch", { name: "Keep the conversation going" })).toBeEnabled();
+  await reads.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(reads.getByRole("switch", { name: "Read answers aloud" })).toBeChecked();
+  await expect(voice.getByRole("radio", { name: "A model provider" })).toBeChecked();
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
-  await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
-    "Install it in Administration, Server",
-  );
+  await page.getByRole("button", { name: "For everyone", exact: true }).click();
+  const forAll = page.getByRole("region", { name: "Understanding what people say" });
+  await expect(forAll).toContainText("This server has no voice service yet");
+  await expect(forAll.getByTestId("option-dictation")).toContainText("The browser or phone of each person");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
@@ -9083,10 +9101,17 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   // Back to the browser's speech, nothing read aloud, for the stories that follow.
   await openAccount("My Bragnan");
   await openSection(page, "Voice");
-  await voice.getByRole("radio", { name: "Your browser" }).check();
-  await voice.getByRole("switch", { name: "Read answers aloud" }).uncheck();
+  const kept = () =>
+    page.waitForResponse((r) => r.url().includes("/api/v1/voice/settings") && r.request().method() === "PUT");
+  await voice.getByRole("radio", { name: "As decided for everyone" }).check();
+  const heardBy = kept();
   await voice.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByText("Saved").first()).toBeVisible();
+  expect((await heardBy).ok()).toBe(true);
+  await reads.getByRole("radio", { name: "Your browser" }).check();
+  await reads.getByRole("switch", { name: "Read answers aloud" }).uncheck();
+  const readBy = kept();
+  await reads.getByRole("button", { name: "Save", exact: true }).click();
+  expect((await readBy).ok()).toBe(true);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -9097,7 +9122,16 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
   const before = await (await page.request.get("/api/v1/voice/settings")).json();
   const providers = await (await page.request.get("/api/v1/providers")).json();
   const offline = providers.find((p: { kind: string }) => p.kind === "fake");
-  const settings = { ...before, mode: "provider", provider_id: offline.id, stt_model: null, tts_model: null };
+  const settings = {
+    ...before,
+    as_instance: false,
+    mode: "provider",
+    provider_id: offline.id,
+    stt_model: null,
+    speak_mode: "provider",
+    speak_provider_id: offline.id,
+    tts_model: null,
+  };
   const set = (data: object) => page.request.put("/api/v1/voice/settings", { headers, data });
   expect((await set(settings)).ok()).toBe(true);
   // A browser of its own, which lets a page play sound: its microphone is somebody who speaks.

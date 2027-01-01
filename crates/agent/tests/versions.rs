@@ -167,6 +167,54 @@ async fn a_message_asked_again_forgets_what_followed_it() {
 }
 
 #[tokio::test]
+async fn a_message_asked_anew_is_there_once_with_two_answers() {
+    let db = fresh_db().await;
+    let alice = seed(&db, Uuid::now_v7(), "alice@example.test", true).await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test", true).await;
+    let trip = topic(&db, alice, "Trip").await;
+    ask(&db, alice, trip, "I leave on Monday").await;
+    let input = StartRun {
+        text: "A hotel in Lisbon".into(),
+        context_id: Some(trip),
+        budget_micros: Some(50_000),
+        time_limit_min: Some(5),
+        research: true,
+        ..Default::default()
+    };
+    let first = start(&db, alice, input).await.unwrap();
+    let refused = runs::ask_anew(&db, alice, first.id, None, None, true)
+        .await
+        .unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::Conflict, "it is not over");
+    let first = over(&db, alice, first).await;
+    let refused = runs::ask_anew(&db, bob, first.id, None, None, true)
+        .await
+        .unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::NotFound, "it is not theirs");
+
+    let anew = runs::ask_anew(&db, alice, first.id, None, None, true)
+        .await
+        .unwrap();
+    assert_ne!(anew.id, first.id);
+    assert_eq!(anew.conversation_id, first.conversation_id);
+    // It has what the person gave the first one.
+    assert_eq!(
+        (anew.budget_micros, anew.time_limit_min, anew.research.as_deref()),
+        (Some(50_000), Some(5), Some("person"))
+    );
+    let anew = over(&db, alice, anew).await;
+    assert_eq!(
+        known(&db, alice, anew.id).await,
+        ["I leave on Monday", "A hotel in Lisbon"]
+    );
+    let topic = shown(&db, alice, anew.id).await;
+    assert_eq!(asked(&topic), ["I leave on Monday", "A hotel in Lisbon"]);
+    assert_eq!(topic.requests[1].versions, [first.id, anew.id]);
+    // One question for whoever counts them.
+    assert_eq!(counted(&db, alice).await, (2, 2));
+}
+
+#[tokio::test]
 async fn versions_of_one_message_are_beside_each_other_and_others_inside_them() {
     let db = fresh_db().await;
     let alice = seed(&db, Uuid::now_v7(), "alice@example.test", true).await;

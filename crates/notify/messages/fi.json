@@ -311,7 +311,7 @@
       "unknown": "En tunne tätä komentoa. Lähetä {help} saadaksesi listan.",
       "fresh": "Uusi keskustelu alkaa tästä. Mitä haluaisit tehdä?",
       "nothing_to_stop": "Tässä keskustelussa ei tehdä mitään. Poistaaksesi linkityksen, lähetä {unlink}.",
-      "nothing_to_retry": "Viimeisin pyyntösi täällä ei epäonnistunut: ei ole mitään, mitä yrittää uudelleen.",
+      "nothing_to_retry": "Täällä ei ole mitään yritettävää uudelleen: viimeisin pyyntösi on vielä kesken, tai et ole vielä pyytänyt mitään.",
       "retried": "Yritän uudelleen.",
       "open": "Bragnanisi: {url}",
       "nothing_going": "Mikään ei ole käynnissä.",

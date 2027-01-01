@@ -36,6 +36,7 @@ import { errorMessage } from "@/lib/errors";
 import { usePanelRoute, useUi } from "@/lib/store";
 import { useThisComputer } from "@/lib/thisComputer";
 import { useRelativeTime } from "@/lib/time";
+import { AskAdministrators } from "../AskAdministrators";
 import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Waiting } from "./DevicePairing";
@@ -481,7 +482,14 @@ function Ways({ onCancel, onCreated }: { onCancel: () => void; onCreated: (c: Ne
         </Alert>
       )}
       <p className="m-0 text-sm text-ink">{t(`waysHelp.${way}`)}</p>
-      {way === "browser" && !browsers && <Alert color="yellow">{t("browserOff")}</Alert>}
+      {way === "browser" && !browsers && (
+        <Alert color="yellow">
+          <div className="flex flex-col items-start gap-2">
+            {t("browserOff")}
+            <AskAdministrators feature="your_browser" />
+          </div>
+        </Alert>
+      )}
       <GuideLink page={GUIDES[way]} />
       {way === "terminal" && (
         <TextInput

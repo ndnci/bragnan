@@ -264,10 +264,9 @@
       "again": "Start again",
       "againInfo": "Closes the microphone and opens it once more. What was already understood is kept.",
       "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings.",
-      "device": "The dictation of this device does not answer. It is a fault of iPhones and iPads since iOS 27. Close Bragnan completely and open it again, or use the microphone of the keyboard. An administrator can also install the voice service in Administration, Server: Bragnan then listens by itself.",
+      "device": "The dictation of this device does not answer. It is a fault of iPhones and iPads since iOS 27. Close Bragnan completely and open it again, or use the microphone of the keyboard. With the voice service of this server, Bragnan listens by itself, and the fault does not matter any more.",
       "server": "Dictate with Bragnan",
       "serverInfo": "This server listens instead of your browser, until you close the page. What you say does not leave it.",
-      "installInfo": "Opens Administration, Server. With the voice service, what everyone dictates is understood on this server, and the fault of the iPhone does not matter any more.",
       "kept": "What you said is kept on this page: nothing to say again.",
       "keptDevice": "What you said is kept on this device, even if you close Bragnan.",
       "waits": "Something you dictated is not written down yet.",
@@ -428,7 +427,7 @@
       "backups": "Backups",
       "providers": "Shared models",
       "limits": "Limits & prices",
-      "voices": "Voice models",
+      "voices": "Voice",
       "outgoing": "Outgoing email",
       "server": "Server",
       "calendars": "Calendars",
@@ -7626,7 +7625,7 @@
         "ok": "Speech to text and voices run on this server ({stt} and {tts} installed); audio does not leave it.",
         "off": "No voice service on this server; people use their browser’s speech or a model provider.",
         "unreachable": "The voice service does not answer at its address. Voice falls back to the browser or a provider until it does.",
-        "missing": "The voice service answers, but a speech-to-text model or a voice is missing. Install them in Administration <arrow></arrow> Voice models.",
+        "missing": "The voice service answers, but no model that writes speech down is installed. Choose one in Administration <arrow></arrow> Voice.",
         "unfit": "This server is too small for some installed models ({unfit}): speech may be very slow. Choose a smaller model.",
         "actionOff": "Install the voice service"
       },
@@ -10486,9 +10485,6 @@
     "deleted": "{count, plural, =0 {Nothing to delete.} one {# picture deleted.} other {# pictures deleted.}}"
   },
   "voice": {
-    "title": "Voice",
-    "intro": "How your assistant hears you and speaks to you.",
-    "mode": "Speech handled by",
     "modes": {
       "system": "Your browser",
       "systemHint": "Free, nothing to set up. Quality and languages depend on your browser and device.",
@@ -10496,7 +10492,7 @@
       "localHint": "Your voice stays on this server: nothing is sent anywhere else. Speed depends on the server’s hardware.",
       "localMissing": "Not available: this server has no voice service.",
       "provider": "A model provider",
-      "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them.",
+      "providerHint": "What you say goes to the provider you choose, which bills it.",
       "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
     },
     "systemPrivacy": "Your browser’s speech recognition may send what you say to its vendor (for example Google, Apple or Microsoft). It is not private: choose this server if you need that.",
@@ -10505,7 +10501,6 @@
     "ttsModel": "Speech model",
     "voiceName": "Voice",
     "usual": "The provider’s usual one",
-    "providerCost": "Each recording and each answer read aloud is billed by the provider. Voice use is not counted in your budgets.",
     "automatic": "The best one installed",
     "automaticVoice": "Automatic (a female voice when there is one)",
     "noneInstalled": "Nothing installed yet",
@@ -10523,18 +10518,13 @@
     "try": "Save and try",
     "sample": "Hello! This is how I will sound when I read my answers to you.",
     "local": {
-      "title": "This server’s voice",
-      "intro": "Models that run on this server. Nothing is downloaded until an administrator asks; every file is checked against its published checksum.",
-      "notConfigured": "This server has no voice service. Install it in Administration, Server.",
       "unreachable": "The voice service does not answer right now.",
       "hardware": "This server: {cores} cores ({arch}), {memory} of memory, {disk} free for models.",
       "gpuUnused": "A graphics card is present but not used: speech runs on the processor.",
-      "honest": "A small server can transcribe short messages, but not keep up with a fluent conversation: use the measure below before relying on it.",
-      "sttTitle": "Speech to text",
-      "ttsTitle": "Voices",
-      "whoTitle": "Who speaks in a recording",
+      "sttTitle": "Understanding what people say",
+      "ttsTitle": "Reading aloud",
+      "whoTitle": "Telling voices apart in a recording",
       "whoIntro": "In the notes of a recording, or of a call Bragnan joined, each sentence is given to its voice: “Voice 1”, “Voice 2”. This happens on this server, even when a provider writes the words down. What is kept of a voice, to know it again a minute later, is forgotten once the recording is written down.",
-      "multilingual": "many languages",
       "reasons": {
         "memory_low": "Not enough memory for this model.",
         "memory_tight": "Memory is tight: other work may slow it down.",
@@ -10552,7 +10542,6 @@
       "waiting": "Waiting to download",
       "failed": "The download failed: {error}",
       "install": "Install",
-      "installConfirm": "Download {name} ({size}) from {host}? Licence: {license}.",
       "notRecommendedWarning": "This server is not recommended for this model: it may be very slow or fail.",
       "remove": "Remove",
       "removeConfirm": "Remove {name} from this server?",
@@ -10565,12 +10554,89 @@
         "not_recommended": "This server is too small for this model. The reasons are listed here."
       },
       "installedInfo": "This model is on the server and ready to use.",
-      "receivingInfo": "The server is fetching this model. You can leave this page."
+      "receivingInfo": "The server is fetching this model. You can leave this page.",
+      "sttIntro": "Turns speech into text: dictation, voice messages sent from Telegram and other apps, notes of recordings and calls.",
+      "sttModels": "Models on this server",
+      "oneIsEnough": "One model is enough for all of it. It works on this server: nothing that is said leaves it. Each file is checked against its published checksum.",
+      "ttsIntro": "The voices that read answers aloud on this server. One for each language people speak is enough. Without one, each device reads with its own.",
+      "absent": "This server has no voice service yet. With it, speech is written down here and leaves for nowhere else, long dictations included, and Bragnan can read with voices of its own.",
+      "installService": "Install the voice service",
+      "installServiceInfo": "You first see what it takes on this server. Nothing is installed until you confirm.",
+      "advised": "Advised",
+      "advisedInfo": "The best one for your language that this server has the power for.",
+      "notYours": "It does not know your language ({language}).",
+      "otherModels": "{count, plural, one {# other model} other {# other models}}",
+      "otherVoices": "{count, plural, one {# voice in another language} other {# voices in other languages}}",
+      "size": "{size} to download",
+      "ram": "Takes about {memory} of memory while it works, and gives it back {$voiceRestMinutes} minutes later.",
+      "follow": "See the progress",
+      "measureInfo": "Has it write or read a few seconds, to know how fast it is on this server. Nothing changes.",
+      "good": {
+        "parakeet-ultra": "The most exact, and fast even on a small server. It knows 25 languages of Europe.",
+        "whisper-tiny": "The lightest, with many mistakes: for a very small server. About a hundred languages.",
+        "whisper-base": "Light, with a few mistakes. About a hundred languages.",
+        "whisper-small": "More exact than Whisper base, and slower. About a hundred languages."
+      },
+      "window": {
+        "title": "Install {name}",
+        "before": "{size} are downloaded from {host}, then checked. Licence: {license}.",
+        "waiting": "The download is about to begin…",
+        "receiving": "Downloading…",
+        "checking": "Checking the files…",
+        "received": "{done} of {total}",
+        "background": "Continue in the background",
+        "backgroundInfo": "The server goes on by itself. You can leave this page, and see the progress again from the model.",
+        "ready": "{name} is installed.",
+        "notYet": "For now, the browser or phone of each person writes down what they say. This server can do it from now on.",
+        "useForAll": "Use it for everyone",
+        "useForAllInfo": "What people say is written down by this server from now on, unless they chose something else for themselves. You can change it on this screen.",
+        "uses": {
+          "stt": "It is used from now on for what this server writes down.",
+          "tts": "It reads for the people who chose this server, in My Bragnan, Voice.",
+          "who": "The next recordings say who speaks: “Voice 1”, “Voice 2”."
+        }
+      }
     },
     "conversationNeeds": "Turn on Read answers aloud first.",
-    "manageModels": "Voice models of this server",
     "voicesNone": "This provider gives no list of its voices: type the name of the one you want.",
-    "systemFalters": "On this device, this server listens instead of the browser: since iOS 27, the dictation of iPhones and iPads stops answering after the first time."
+    "systemFalters": "On this device, this server listens instead of the browser: since iOS 27, the dictation of iPhones and iPads stops answering after the first time.",
+    "listen": {
+      "title": "When you speak",
+      "intro": "What writes down your dictation, your voice messages and your recordings.",
+      "by": "Written down by",
+      "instance": "As decided for everyone",
+      "now": {
+        "system": "Now: the browser or phone of each person.",
+        "local": "Now: this server. What you say stays on it.",
+        "provider": "Now: {provider}. You need no key of your own, and what it costs counts in your budgets."
+      },
+      "forAll": "For everyone",
+      "forAllInfo": "Opens Administration, Voice: what writes down speech for everyone, and the models of this server.",
+      "cost": "The provider bills each recording. It counts in your budgets when its price is known."
+    },
+    "speak": {
+      "title": "When Bragnan speaks",
+      "intro": "What reads the answers to you, and how.",
+      "by": "Read aloud by",
+      "hints": {
+        "system": "Free, nothing to set up. The voices are those of your device.",
+        "local": "This server reads the answers: they are sent nowhere else for that. The voices are the ones installed on it.",
+        "provider": "The answers to read go to the provider you choose, which bills them."
+      },
+      "cost": "The provider bills each answer read aloud. It counts in your budgets when its price is known.",
+      "none": "This server has no voice yet: your device reads with one of its own. An administrator adds one in Administration, Voice."
+    },
+    "everyone": {
+      "deviceHint": "Free, nothing to install. On some iPhones, dictation stops answering.",
+      "devicePrivacy": "The browser or the phone may send what people say to its maker, for example Google, Apple or Microsoft.",
+      "serverHint": "Free. What people say stays on this server, even a long dictation.",
+      "serviceMissing": "This server has no voice service yet. It is installed from this screen.",
+      "serverMissing": "No model that writes speech down is installed yet. Choose one on this screen: the advised one is at the top.",
+      "providerHint": "Nobody needs a key of their own. The provider bills its account, and each person’s use counts in their budgets.",
+      "providerMissing": "None of the providers shared with everyone writes speech down. Add or share one in Administration, Shared models.",
+      "providerFirst": "Choose the provider first.",
+      "providerGone": "This provider is turned off or no longer shared: each person’s browser or phone writes instead. Choose another one."
+    }
   },
   "wake": {
     "title": "Wake Bragnan by voice",
@@ -11507,7 +11573,7 @@
       "engine": "Bragnan runs {engine, select, none {without containers, as services of this machine} podman {in containers, with Podman} other {in containers, with Docker}}.",
       "needs": "Uses up to {need} of memory.",
       "memory": "It uses up to {need} of memory; {free} are free now.",
-      "short": "That is more than is free: the server may become slow, or stop other services.",
+      "short": "Its most is more than what is free now: at those moments, the server may become slow, or stop other services.",
       "running": "Running",
       "stopped": "Stopped",
       "absent": "Not installed",
@@ -11568,6 +11634,13 @@
         "name": "Tunnels (WireGuard, Tailscale)",
         "what": "Lets the assistant reach websites through a home connection or a VPN, when a site refuses the address of this server. Once it runs, each person sets theirs up in My Bragnan, Ways out.",
         "removing": "The ways out by WireGuard or Tailscale stop working, and what goes only through them stops with them: nothing goes directly instead. They come back if you install it again."
+      },
+      "needsRest": "About {rest} of memory at rest, {need} at most.",
+      "memoryRest": "It takes about {rest} of memory at rest, and {need} at most while it works; {free} are free now.",
+      "most": {
+        "voice": "The most depends on the models you choose afterwards: each takes its memory while it works, then gives it back. One model is enough for dictation.",
+        "antivirus": "The most is only reached for a moment, when it loads its new lists.",
+        "sandbox": "Each program or browser it runs adds its own memory, for as long as it runs."
       }
     },
     "memory": {
@@ -15152,8 +15225,8 @@
       },
       "feature_edit_messages": {
         "name": "Changing a message",
-        "about": "People change a message they sent, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more; the versions already there can still be read.",
-        "value_on": "On: people change the messages they sent",
+        "about": "People change a message they sent, or launch it again as it was, and Bragnan answers it again from there. The first version of the conversation stays, and arrows under the message go from one to the other. Turned off, no message can be changed any more, and one launched again from the beginning is sent a second time; the versions already there can still be read.",
+        "value_on": "On: people change the messages they sent, or launch them again",
         "value_off": "Off: a message stays as it was sent"
       },
       "feature_thoughts": {
@@ -15528,6 +15601,16 @@
         "minutes_60": "After 1 hour",
         "minutes_240": "After 4 hours",
         "minutes_480": "After 8 hours"
+      },
+      "dictation": {
+        "name": "Dictation for everyone",
+        "about": "What writes down what people say when they dictate or send a voice message, unless they chose something else in My Bragnan, Voice.",
+        "by": "Written down by",
+        "by_device": "The browser or phone of each person",
+        "by_server": "This server",
+        "by_provider": "A shared provider",
+        "provider": "Provider",
+        "model": "Model"
       }
     },
     "amounts": {
@@ -16866,6 +16949,12 @@
     "options": "Options for this message",
     "whole": "See the whole message",
     "yours": "Your request",
+    "again": {
+      "name": "Launch again",
+      "anew": "Launch again from the beginning",
+      "goesOn": "The same request goes on with what it had already found. Nothing is sent a second time.",
+      "about": "I answer the same message from the beginning. This answer stays: the arrows under your message go from one to the other. It costs as much as a new request."
+    },
     "edit": "Edit",
     "editing": "You are changing a message",
     "editLeave": "Leave it as it was",
@@ -17412,7 +17501,8 @@
     "askedOff": "Asked to turn off",
     "askedOffInfo": "You asked for it to be turned off {when}. You are told as soon as an administrator answers.",
     "whyOff": "Why should it be turned off?",
-    "sentOff": "Asked to turn off: {name}. You are told of the answer."
+    "sentOff": "Asked to turn off: {name}. You are told of the answer.",
+    "askAdministrators": "Ask the administrators"
   },
   "tips": {
     "kept": {
@@ -17860,6 +17950,18 @@
         "name": "At work",
         "about": "Your tasks, a note, what waits for you and your automations."
       }
+    },
+    "wish": {
+      "ask": "Ask Bragnan to make it",
+      "about": "Say what you want to see on it: your assistant chooses the widgets and arranges them. You can change everything afterwards.",
+      "example": "A page for my garden: what to do this week, the weather and the list of my plants",
+      "ideas": {
+        "week": "My week: calendar, tasks and weather",
+        "project": "A project: its steps, a table and my notes",
+        "news": "Each morning: my messages, my day and what waits for me"
+      },
+      "send": "Prepare the request",
+      "request": "Make me a page: {wish}"
     },
     "kinds": {
       "answer": {

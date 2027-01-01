@@ -38,12 +38,8 @@ export function VoiceFirst({ voice }: { voice: Voice }) {
         : s &&
           unwrap(
             api.PUT("/api/v1/voice/settings", {
-              body: {
-                mode: "local",
-                rate: s.rate,
-                speak_replies: s.speak_replies,
-                conversation: s.conversation,
-              },
+              // What reads the answers is another choice, and stays.
+              body: { ...s, as_instance: false, mode: "local", provider_id: null, stt_model: null },
             }),
           );
     // Not kept (offline): it is said again the next time.

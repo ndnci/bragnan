@@ -228,7 +228,10 @@ function shared() {
                 "list numberHint viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
               ),
               recent: only(web.composer.recent, "open title search empty noMatch error topic"),
-              voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
+              voice: only(
+                web.composer.voice,
+                "label starting transcribing finish cancel elapsed nothing waits keptDevice leave leaveWords",
+              ),
             },
             guidance: {
               ...only(
@@ -303,6 +306,8 @@ function shared() {
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
+              listen: only(web.voice.listen as Texts, "title instance now"),
+              speak: only(web.voice.speak as Texts, "title hints"),
             },
             phoneWant: web.run.phone.want,
             computers: {
@@ -383,7 +388,7 @@ function shared() {
             pages: {
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data",
               ),
               // What the page of an app on the web says too.
               web: only(

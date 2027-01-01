@@ -471,8 +471,7 @@ impl Process {
                     scanning: cfg.files.clamav_addr.is_some(),
                 },
                 envelope: envelope.clone(),
-                mode: cfg.mode,
-                voice: bragnan_agent::voice_local::LocalVoice::from_config(cfg),
+                voice: bragnan_agent::voice::Means::from_config(cfg),
             },
         ))
         .register(bragnan_worker::sandbox_jobs::BuildImage {

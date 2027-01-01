@@ -712,17 +712,22 @@ pub async fn set_accept_all(
     Ok(Json(run.into()))
 }
 
-/// How a request that failed is tried again.
+/// How a request is launched again.
 #[derive(Deserialize, ToSchema, Default)]
 pub struct RetryRequest {
+    /// From the beginning, for one that is over however it ended: the same message, with its files and its limits, gets
+    /// another answer, a version beside the first one (ADR-0199). The request in the response is then a new one. Refused with
+    /// `feature_off` (field `anew`) when an administrator turned versions off.
+    #[serde(default)]
+    pub anew: bool,
     /// The model for this try; without it, the person's kept choice or the settings.
     pub model: Option<ChosenModelRequest>,
     /// The space the person is working in, whose setting says whether a model may be chosen.
     pub workspace_id: Option<Uuid>,
 }
 
-/// Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
-/// its conversation.
+/// Launches a request again. One that failed or was stopped goes on with what it had already found: the same request.
+/// With `anew`, its message gets another answer from the beginning. Either way the message is in its conversation once.
 #[utoipa::path(post, operation_id = "retryRun", path = "/api/v1/runs/{id}/retry", tag = "runs", params(("id" = Uuid, Path)),
     request_body = RetryRequest,
     responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
@@ -734,7 +739,15 @@ pub async fn retry(
     Json(req): Json<RetryRequest>,
 ) -> ApiResult<Json<RunDto>> {
     let model = req.model.map(|m| (m.provider_id, m.model));
-    let run = runs::retry(&state.db, ctx.scope(), id, model, req.workspace_id).await?;
+    if req.anew && !state.cfg.features.has(versions::FEATURE) {
+        return Err(Error::field("anew", "feature_off").into());
+    }
+    let run = if req.anew {
+        let goals = state.cfg.features.has(goals::FEATURE);
+        runs::ask_anew(&state.db, ctx.scope(), id, model, req.workspace_id, goals).await?
+    } else {
+        runs::retry(&state.db, ctx.scope(), id, model, req.workspace_id).await?
+    };
     Ok(Json(run.into()))
 }
 

@@ -264,10 +264,9 @@
       "again": "Start på nytt",
       "againInfo": "Lukker mikrofonen og åpner den på nytt. Det som allerede er forstått, beholdes.",
       "failed": "Nettleserens talegjenkjenning svarte ikke. Prøv igjen, eller velg en annen stemme i Innstillinger.",
-      "device": "Dikteringen på denne enheten svarer ikke. Det er en feil på iPhone og iPad siden iOS 27. Lukk Bragnan helt og åpne den igjen, eller bruk mikrofonen på tastaturet. En administrator kan også installere taletjenesten i Administrasjon, Server: Bragnan lytter da av seg selv.",
+      "device": "Dikteringen på denne enheten svarer ikke. Det er en feil på iPhones og iPads siden iOS 27. Lukk Bragnan helt og åpne det igjen, eller bruk mikrofonen på tastaturet. Med taletjenesten på denne serveren lytter Bragnan av seg selv, og feilen spiller ingen rolle lenger.",
       "server": "Dikter med Bragnan",
       "serverInfo": "Denne serveren lytter i stedet for nettleseren din, til du lukker siden. Det du sier forlater den ikke.",
-      "installInfo": "Åpner Administrasjon, Server. Med taletjenesten blir det alle dikterer forstått på denne serveren, og feilen på iPhone spiller ikke lenger noen rolle.",
       "kept": "Det du sa, beholdes på denne siden: du trenger ikke si det igjen.",
       "keptDevice": "Det du sa blir lagret på denne enheten, selv om du lukker Bragnan.",
       "waits": "Noe du har diktert er ikke skrevet ned ennå.",
@@ -428,7 +427,7 @@
       "backups": "Sikkerhetskopier",
       "providers": "Delte modeller",
       "limits": "Grenser og priser",
-      "voices": "Stemmemodeller",
+      "voices": "Stemme",
       "outgoing": "Utgående e-post",
       "server": "Server",
       "calendars": "Kalendere",
@@ -7626,7 +7625,7 @@
         "ok": "Tale til tekst og stemmer kjører på denne serveren ({stt} og {tts} installert); lyd forlater den ikke.",
         "off": "Ingen taletjeneste på denne serveren; folk bruker nettleserens tale eller en modellleverandør.",
         "unreachable": "Taletjenesten svarer ikke på adressen sin. Tale faller tilbake til nettleseren eller en leverandør inntil den gjør det.",
-        "missing": "Taletjenesten svarer, men en tale-til-tekst-modell eller en stemme mangler. Installer dem i Administrasjon <arrow></arrow> Stemmemodeller.",
+        "missing": "Taletjenesten svarer, men ingen modell som skriver ned tale er installert. Velg en i Administrasjon <arrow></arrow> Stemme.",
         "unfit": "Denne serveren er for liten for noen installerte modeller ({unfit}): tale kan være veldig treg. Velg en mindre modell.",
         "actionOff": "Installer taletjenesten"
       },
@@ -10486,9 +10485,6 @@
     "deleted": "{count, plural, =0 {Ingenting å slette.} one {# bilde slettet.} other {# bilder slettet.}}"
   },
   "voice": {
-    "title": "Stemme",
-    "intro": "Hvordan assistenten din hører deg og snakker til deg.",
-    "mode": "Tale håndteres av",
     "modes": {
       "system": "Nettleseren din",
       "systemHint": "Gratis, ingenting å sette opp. Kvalitet og språk avhenger av nettleseren og enheten din.",
@@ -10496,7 +10492,7 @@
       "localHint": "Stemmen din forblir på denne serveren: ingenting sendes noe annet sted. Hastigheten avhenger av serverens maskinvare.",
       "localMissing": "Ikke tilgjengelig: denne serveren har ingen taletjeneste.",
       "provider": "En modellleverandør",
-      "providerHint": "Opptakene dine og svarene som skal leses sendes til leverandøren du velger, som fakturerer dem.",
+      "providerHint": "Det du sier, går til leverandøren du velger, som fakturerer det.",
       "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
     },
     "systemPrivacy": "Nettleserens talegjenkjenning kan sende det du sier til leverandøren (for eksempel Google, Apple eller Microsoft). Det er ikke privat: velg denne serveren hvis du trenger det.",
@@ -10505,7 +10501,6 @@
     "ttsModel": "Talemodell",
     "voiceName": "Stemme",
     "usual": "Leverandørens vanlige",
-    "providerCost": "Hvert opptak og hvert svar som leses høyt faktureres av leverandøren. Talebruk telles ikke i budsjettene dine.",
     "automatic": "Den beste installerte",
     "automaticVoice": "Automatisk (en kvinnestemme når det finnes en)",
     "noneInstalled": "Ingenting installert ennå",
@@ -10523,18 +10518,13 @@
     "try": "Lagre og prøv",
     "sample": "Hei! Slik vil jeg høres ut når jeg leser svarene mine for deg.",
     "local": {
-      "title": "Denne serverens stemme",
-      "intro": "Modeller som kjører på denne serveren. Ingenting lastes ned før en administrator ber om det; hver fil sjekkes mot sin publiserte sjekksum.",
-      "notConfigured": "Denne serveren har ingen taletjeneste. Installer den under Administrasjon, Server.",
       "unreachable": "Taletjenesten svarer ikke akkurat nå.",
       "hardware": "Denne serveren: {cores} kjerner ({arch}), {memory} minne, {disk} ledig for modeller.",
       "gpuUnused": "Et grafikkort er til stede, men ikke i bruk: tale kjører på prosessoren.",
-      "honest": "En liten server kan transkribere korte meldinger, men ikke holde følge med en flytende samtale: bruk målingen nedenfor før du stoler på den.",
-      "sttTitle": "Tale til tekst",
-      "ttsTitle": "Stemmer",
-      "whoTitle": "Hvem snakker i et opptak",
+      "sttTitle": "Forstå hva personer sier",
+      "ttsTitle": "Lese høyt",
+      "whoTitle": "Skille stemmer fra hverandre i et opptak",
       "whoIntro": "I notatene til et opptak, eller til en samtale Bragnan deltok i, blir hver setning tildelt sin stemme: «Stemme 1», «Stemme 2». Dette skjer på denne serveren, selv når en leverandør skriver ned ordene. Det som beholdes av en stemme, for å kjenne den igjen et minutt senere, blir glemt når opptaket er skrevet ned.",
-      "multilingual": "mange språk",
       "reasons": {
         "memory_low": "Ikke nok minne for denne modellen.",
         "memory_tight": "Minne er knapt: annet arbeid kan bremse det.",
@@ -10552,7 +10542,6 @@
       "waiting": "Venter på nedlasting",
       "failed": "Nedlastingen mislyktes: {error}",
       "install": "Installer",
-      "installConfirm": "Last ned {name} ({size}) fra {host}? Lisens: {license}.",
       "notRecommendedWarning": "Denne serveren anbefales ikke for denne modellen: den kan være veldig treg eller mislykkes.",
       "remove": "Fjern",
       "removeConfirm": "Fjern {name} fra denne serveren?",
@@ -10565,12 +10554,89 @@
         "not_recommended": "Denne serveren er for liten for denne modellen. Årsakene er listet opp her."
       },
       "installedInfo": "Denne modellen er på serveren og klar til bruk.",
-      "receivingInfo": "Serveren henter denne modellen. Du kan forlate denne siden."
+      "receivingInfo": "Serveren henter denne modellen. Du kan forlate denne siden.",
+      "sttIntro": "Gjør tale om til tekst: diktering, talemeldinger sendt fra Telegram og andre apper, notater fra opptak og samtaler.",
+      "sttModels": "Modeller på denne serveren",
+      "oneIsEnough": "Én modell er nok til alt dette. Den kjører på denne serveren: ingenting som blir sagt forlater den. Hver fil kontrolleres mot sin publiserte sjekksum.",
+      "ttsIntro": "Stemmene som leser svar høyt på denne serveren. Én for hvert språk personer snakker er nok. Uten en leser hver enhet med sin egen.",
+      "absent": "Denne serveren har ingen taletjeneste ennå. Med den blir tale skrevet ned her og forlater ikke serveren, lange dikteringer inkludert, og Bragnan kan lese med egne stemmer.",
+      "installService": "Installer taletjenesten",
+      "installServiceInfo": "Du ser først hva den bruker på denne serveren. Ingenting installeres før du bekrefter.",
+      "advised": "Anbefalt",
+      "advisedInfo": "Den beste for språket ditt som denne serveren har kraft til.",
+      "notYours": "Den kan ikke språket ditt ({language}).",
+      "otherModels": "{count, plural, one {# annen modell} other {# andre modeller}}",
+      "otherVoices": "{count, plural, one {# stemme på et annet språk} other {# stemmer på andre språk}}",
+      "size": "{size} å laste ned",
+      "ram": "Bruker omtrent {memory} minne mens den arbeider, og gir det tilbake {$voiceRestMinutes} minutter senere.",
+      "follow": "Se fremdriften",
+      "measureInfo": "Få den til å skrive eller lese noen sekunder, for å vite hvor rask den er på denne serveren. Ingenting endres.",
+      "good": {
+        "parakeet-ultra": "Den mest nøyaktige, og rask selv på en liten server. Den kan 25 språk i Europa.",
+        "whisper-tiny": "Den letteste, med mange feil: for en svært liten server. Rundt hundre språk.",
+        "whisper-base": "Lett, med noen feil. Rundt hundre språk.",
+        "whisper-small": "Mer nøyaktig enn Whisper base, og tregere. Rundt hundre språk."
+      },
+      "window": {
+        "title": "Installer {name}",
+        "before": "{size} lastes ned fra {host}, og kontrolleres deretter. Lisens: {license}.",
+        "waiting": "Nedlastingen er i ferd med å begynne…",
+        "receiving": "Laster ned…",
+        "checking": "Kontrollerer filene…",
+        "received": "{done} av {total}",
+        "background": "Fortsett i bakgrunnen",
+        "backgroundInfo": "Serveren fortsetter av seg selv. Du kan forlate denne siden og se fremdriften igjen fra modellen.",
+        "ready": "{name} er installert.",
+        "notYet": "Foreløpig skriver nettleseren eller telefonen til hver person ned det de sier. Denne serveren kan gjøre det fra nå av.",
+        "useForAll": "Bruk den for alle",
+        "useForAllInfo": "Det personer sier blir skrevet ned av denne serveren fra nå av, med mindre de har valgt noe annet for seg selv. Du kan endre det på dette skjermbildet.",
+        "uses": {
+          "stt": "Den brukes fra nå av for det denne serveren skriver ned.",
+          "tts": "Den leser for personene som valgte denne serveren, i Min Bragnan, Stemme.",
+          "who": "De neste opptakene sier hvem som snakker: «Stemme 1», «Stemme 2»."
+        }
+      }
     },
     "conversationNeeds": "Slå på Les svar høyt først.",
-    "manageModels": "Talemodeller på denne serveren",
     "voicesNone": "Denne leverandøren gir ingen liste over stemmene sine: skriv inn navnet på den du vil ha.",
-    "systemFalters": "På denne enheten lytter denne serveren i stedet for nettleseren: siden iOS 27 slutter dikteringen på iPhone og iPad å svare etter første gang."
+    "systemFalters": "På denne enheten lytter denne serveren i stedet for nettleseren: siden iOS 27 slutter dikteringen på iPhone og iPad å svare etter første gang.",
+    "listen": {
+      "title": "Når du snakker",
+      "intro": "Det som skriver ned dikteringen din, talemeldingene dine og opptakene dine.",
+      "by": "Skrevet ned av",
+      "instance": "Som bestemt for alle",
+      "now": {
+        "system": "Nå: nettleseren eller telefonen til hver person.",
+        "local": "Nå: denne serveren. Det du sier blir værende på den.",
+        "provider": "Nå: {provider}. Du trenger ingen egen nøkkel, og det det koster, teller med i budsjettene dine."
+      },
+      "forAll": "For alle",
+      "forAllInfo": "Åpner Administrasjon, Stemme: det som skriver ned tale for alle, og modellene på denne serveren.",
+      "cost": "Leverandøren fakturerer hvert opptak. Det teller med i budsjettene dine når prisen er kjent."
+    },
+    "speak": {
+      "title": "Når Bragnan snakker",
+      "intro": "Det som leser opp svarene for deg, og hvordan.",
+      "by": "Lest opp av",
+      "hints": {
+        "system": "Gratis, ingenting å sette opp. Stemmene er enhetens egne.",
+        "local": "Denne serveren leser opp svarene: de sendes ingen andre steder for det. Stemmene er de som er installert på den.",
+        "provider": "Svarene som skal leses opp, går til leverandøren du velger, som fakturerer dem."
+      },
+      "cost": "Leverandøren fakturerer for hvert svar som leses opp. Det teller med i budsjettene dine når prisen er kjent.",
+      "none": "Denne serveren har ingen stemme ennå: enheten din leser opp med en av sine egne. En administrator legger til en under Administrasjon, Stemme."
+    },
+    "everyone": {
+      "deviceHint": "Gratis, ingenting å installere. På noen iPhone-er slutter dikteringen å svare.",
+      "devicePrivacy": "Nettleseren eller telefonen kan sende det personer sier til produsenten, for eksempel Google, Apple eller Microsoft.",
+      "serverHint": "Gratis. Det personer sier, blir på denne serveren, selv en lang diktering.",
+      "serviceMissing": "Denne serveren har ingen taletjeneste ennå. Den installeres fra dette skjermbildet.",
+      "serverMissing": "Ingen modell som skriver ned tale, er installert ennå. Velg en på dette skjermbildet: den anbefalte er øverst.",
+      "providerHint": "Ingen trenger sin egen nøkkel. Leverandøren fakturerer kontoen sin, og bruken til hver person teller med i budsjettene deres.",
+      "providerMissing": "Ingen av leverandørene som er delt med alle, skriver ned tale. Legg til eller del en under Administrasjon, Delte modeller.",
+      "providerFirst": "Velg leverandøren først.",
+      "providerGone": "Denne leverandøren er slått av eller ikke lenger delt: nettleseren eller telefonen til hver person skriver ned i stedet. Velg en annen."
+    }
   },
   "wake": {
     "title": "Vekk Bragnan med stemmen",
@@ -11507,7 +11573,7 @@
       "engine": "Bragnan kjører {engine, select, none {uten containere, som tjenester på denne maskinen} podman {i containere, med Podman} other {i containere, med Docker}}.",
       "needs": "Bruker opptil {need} minne.",
       "memory": "Den bruker opptil {need} minne; {free} er ledig nå.",
-      "short": "Det er mer enn det som er ledig: serveren kan bli treg, eller stoppe andre tjenester.",
+      "short": "Maksforbruket er mer enn det som er ledig nå: i slike øyeblikk kan serveren bli treg eller stoppe andre tjenester.",
       "running": "Kjører",
       "stopped": "Stoppet",
       "absent": "Ikke installert",
@@ -11568,6 +11634,13 @@
         "name": "Tunneler (WireGuard, Tailscale)",
         "what": "Lar assistenten nå nettsteder via en tilkobling hjemme eller en VPN, når et nettsted avviser adressen til denne serveren. Når den kjører, setter hver person opp sin egen i Min Bragnan, Internettutganger.",
         "removing": "Internettutgangene via WireGuard eller Tailscale slutter å fungere, og det som bare går gjennom dem, stopper også: ingenting går direkte i stedet. De kommer tilbake hvis du installerer det på nytt."
+      },
+      "needsRest": "Omtrent {rest} minne i hvile, {need} på det meste.",
+      "memoryRest": "Det tar omtrent {rest} minne i hvile, og {need} på det meste mens det arbeider; {free} er ledig nå.",
+      "most": {
+        "voice": "Maksforbruket avhenger av modellene du velger etterpå: hver tar sitt minne mens den arbeider, og gir det tilbake etterpå. Én modell er nok for diktering.",
+        "antivirus": "Maksforbruket nås bare et øyeblikk, når det laster inn de nye listene sine.",
+        "sandbox": "Hvert program eller hver nettleser den kjører, legger til sitt eget minne, så lenge det eller den kjører."
       }
     },
     "memory": {
@@ -15152,8 +15225,8 @@
       },
       "feature_edit_messages": {
         "name": "Endre en melding",
-        "about": "Personer endrer en melding de har sendt, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir værende, og piler under meldingen går fra den ene til den andre. Slått av, kan ingen melding lenger endres; versjonene som allerede finnes kan fortsatt leses.",
-        "value_on": "På: personer endrer meldingene de har sendt",
+        "about": "Personer endrer en melding de har sendt, eller starter den på nytt slik den var, og Bragnan svarer på den igjen derfra. Den første versjonen av samtalen blir stående, og pilene under meldingen går fra den ene til den andre. Slått av, kan ingen melding endres lenger, og en som startes på nytt fra begynnelsen, sendes en gang til; versjonene som allerede finnes, kan fortsatt leses.",
+        "value_on": "På: personer endrer meldingene de har sendt, eller starter dem på nytt",
         "value_off": "Av: en melding forblir slik den ble sendt"
       },
       "feature_thoughts": {
@@ -15528,6 +15601,16 @@
         "minutes_60": "Etter 1 time",
         "minutes_240": "Etter 4 timer",
         "minutes_480": "Etter 8 timer"
+      },
+      "dictation": {
+        "name": "Diktering for alle",
+        "about": "Det som skriver ned det personer sier når de dikterer eller sender en talemelding, med mindre de valgte noe annet i Min Bragnan, Stemme.",
+        "by": "Skrevet ned av",
+        "by_device": "Nettleseren eller telefonen til hver person",
+        "by_server": "Denne serveren",
+        "by_provider": "En delt leverandør",
+        "provider": "Leverandør",
+        "model": "Modell"
       }
     },
     "amounts": {
@@ -16866,6 +16949,12 @@
     "options": "Alternativer for denne meldingen",
     "whole": "Se hele meldingen",
     "yours": "Din forespørsel",
+    "again": {
+      "name": "Start på nytt",
+      "anew": "Start på nytt fra begynnelsen",
+      "goesOn": "Den samme forespørselen fortsetter med det den allerede hadde funnet. Ingenting sendes en gang til.",
+      "about": "Jeg svarer på den samme meldingen fra begynnelsen. Dette svaret blir stående: pilene under meldingen din går fra det ene til det andre. Det koster like mye som en ny forespørsel."
+    },
     "edit": "Rediger",
     "editing": "Du endrer en melding",
     "editLeave": "La det være som det var",
@@ -17412,7 +17501,8 @@
     "askedOff": "Bedt om å slå av",
     "askedOffInfo": "Du ba om at det skulle slås av {when}. Du får beskjed så snart en administrator svarer.",
     "whyOff": "Hvorfor bør det slås av?",
-    "sentOff": "Bedt om å slå av: {name}. Du får beskjed om svaret."
+    "sentOff": "Bedt om å slå av: {name}. Du får beskjed om svaret.",
+    "askAdministrators": "Spør administratorene"
   },
   "tips": {
     "kept": {
@@ -17860,6 +17950,18 @@
         "name": "På jobb",
         "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
       }
+    },
+    "wish": {
+      "ask": "Be Bragnan om å lage den",
+      "about": "Si hva du vil se på den: assistenten din velger widgetene og ordner dem. Du kan endre alt etterpå.",
+      "example": "En side for hagen min: hva jeg skal gjøre denne uken, været og listen over plantene mine",
+      "ideas": {
+        "week": "Min uke: kalender, oppgaver og vær",
+        "project": "Et prosjekt: stegene, en tabell og notatene mine",
+        "news": "Hver morgen: meldingene mine, dagen min og det som venter på meg"
+      },
+      "send": "Forbered forespørselen",
+      "request": "Lag en side til meg: {wish}"
     },
     "kinds": {
       "answer": {

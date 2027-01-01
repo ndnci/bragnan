@@ -16,4 +16,5 @@ export interface OptionEditorProps {
 export const OPTION_EDITORS: Partial<Record<string, ComponentType<OptionEditorProps>>> = {
   home_layout: dynamic(() => import("@/components/layouts/InstanceLayout")),
   instance_accent: dynamic(() => import("@/components/InstanceAccent")),
+  dictation: dynamic(() => import("@/components/panels/voice/DictationEditor")),
 };

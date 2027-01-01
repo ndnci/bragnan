@@ -75,6 +75,7 @@ export function handler({ token, store, engines }) {
         kind: m.kind,
         name: m.name,
         languages: m.languages,
+        ram_mb: m.ram_mb,
         gender: m.gender ?? null,
         license: m.license,
         source: m.source,
@@ -130,7 +131,8 @@ export function handler({ token, store, engines }) {
         await installedModel(voices, "who");
         return json(res, 200, await engines.whoSaid(model, voices, audio, language));
       }
-      return json(res, 200, { text: await engines.transcribe(model, audio, language) });
+      const preview = url.searchParams.has("preview");
+      return json(res, 200, { text: await engines.transcribe(model, audio, language, preview) });
     }
     if (req.method === "POST" && url.pathname === "/v1/voices") {
       const model = url.searchParams.get("model") ?? "";

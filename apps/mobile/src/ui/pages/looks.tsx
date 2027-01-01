@@ -180,6 +180,13 @@ export function Miniature({
       style={[styles.miniature, { backgroundColor: mix(around, theme.bg, 0.1) }]}
     >
       {behind && <Behind small {...behind} />}
+      {tiles.length === 0 && !behind && (
+        <View style={[styles.nothing, { borderColor: mix(around, theme.line, 0.45) }]}>
+          <View style={[styles.plus, { backgroundColor: mix(around, theme.surface, 0.16) }]}>
+            <Icon name="plus" color={around} size={16} width={2} />
+          </View>
+        </View>
+      )}
       {tiles
         .filter((t) => t.y < ROWS)
         .map((tile) => {
@@ -257,6 +264,17 @@ export function ColourChoice({
 
 const styles = StyleSheet.create({
   miniature: { aspectRatio: 1.9, borderRadius: 10, overflow: "hidden" },
+  // Nothing on it yet: the place of what will be added.
+  nothing: {
+    flex: 1,
+    margin: 6,
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  plus: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   small: { flex: 1, borderWidth: 1, borderRadius: 6, padding: 4, gap: 3, overflow: "hidden" },
   words: { height: 3, width: "62%", borderRadius: 2 },
   colours: { gap: 6 },

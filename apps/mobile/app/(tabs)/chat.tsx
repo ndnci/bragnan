@@ -63,6 +63,7 @@ import { useProjected } from "@/presence/useProjected";
 import { say, stopSpeaking, useSpeaking } from "@/speaker";
 import { useApi, useApp } from "@/state";
 import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
+import type { Again } from "@/ui/run/MessageMenu";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
 import { McpProposal } from "@/ui/McpProposal";
@@ -451,6 +452,21 @@ export default function Chat() {
     }
   };
 
+  /** Shows another version of a message in the place of the one it comes from, and of what followed it. */
+  const inPlaceOf = (id: string, instead: Turn) => {
+    signalUniverse({ type: "sent" });
+    setConversation(instead.conversation);
+    setPage(null);
+    setTurns((ts) => {
+      const at = ts.findIndex((x) => x.runId === id);
+      const kept = at < 0 ? ts : ts.slice(0, at);
+      for (const x of ts.slice(kept.length)) follows.current.get(x.runId)?.abort();
+      return [...kept, instead];
+    });
+    followRun(instead.runId);
+    question.current.held = true;
+  };
+
   /** Asks a message again as it was changed: it takes the place of the first one, and of what followed it. */
   const askInstead = async (m: Message, { id, before }: Edited) => {
     if (!session) return;
@@ -470,27 +486,16 @@ export default function Chat() {
           },
         }),
       );
-      const instead: Turn = {
+      setMessage(before);
+      forget(items.map((i) => i.file));
+      inPlaceOf(id, {
         runId: run.id,
         text,
         files: items.map((i) => i.label),
         view: emptyRun,
         conversation: run.conversation_id,
         versions: [...(turn?.versions?.length ? turn.versions : [id]), run.id],
-      };
-      signalUniverse({ type: "sent" });
-      setMessage(before);
-      forget(items.map((i) => i.file));
-      setConversation(run.conversation_id);
-      setPage(null);
-      setTurns((ts) => {
-        const at = ts.findIndex((x) => x.runId === id);
-        const kept = at < 0 ? ts : ts.slice(0, at);
-        for (const x of ts.slice(kept.length)) follows.current.get(x.runId)?.abort();
-        return [...kept, instead];
       });
-      followRun(run.id);
-      question.current.held = true;
     } catch (e) {
       handsFree.current = false;
       setError(e instanceof ApiError && e.code === "conflict" ? ts("message.notYours") : said(e));
@@ -514,7 +519,7 @@ export default function Chat() {
   };
 
   /** Another screen opens a request here: `/chat?request=…`. */
-  const { request: asked } = useLocalSearchParams<{ request?: string }>();
+  const { request: asked, write } = useLocalSearchParams<{ request?: string; write?: string }>();
   const openAsked = useEffectEvent(async (id: string) => {
     // Once: coming back to this screen later shows what was left on it.
     router.setParams({ request: undefined });
@@ -529,6 +534,17 @@ export default function Chat() {
   useEffect(() => {
     if (asked) void openAsked(asked);
   }, [asked]);
+
+  /** Another screen prepared a request: `/chat?write=…`. It begins a conversation, once the person sends it. */
+  const prepare = useEffectEvent((words: string) => {
+    router.setParams({ write: undefined });
+    leave();
+    setMessage((m) => ({ ...m, text: [m.text.trimEnd(), words].filter(Boolean).join("\n") }));
+    input.current?.focus();
+  });
+  useEffect(() => {
+    if (write) prepare(write);
+  }, [write]);
 
   /** Reads the requests before the first one here; one page further back, that is the one shown. */
   const readEarlier = async (show = false) => {
@@ -581,6 +597,8 @@ export default function Chat() {
   };
   const pages = usePages(paged && turns.length > 0, goTo);
   const busy = !!last && !isTerminal(last.view.phase);
+  // It stopped: launched again, the same request is not stopping any more.
+  if (stopping && !busy) setStopping(null);
   const accepting = useAccepting(
     last ? { id: last.runId, said: last.view.acceptAll, sent: last.acceptAll } : null,
   );
@@ -698,19 +716,46 @@ export default function Chat() {
       ),
     );
 
-  /** Asks the same again, with its files, to this model if there is one. */
-  const askAgain = async ({ runId, text }: Turn, model: NextModel | null) => {
+  /** Asks the same again from the beginning, with its files, to this model if there is one: its message is there once, with
+   *  another answer beside the first one. Where messages have no versions, it is sent once more. */
+  const askAgain = async ({ runId, text, files, versions }: Turn, model: NextModel | null) => {
+    setError(null);
+    setSending(true);
+    const chosen = model ? { provider_id: model.provider_id, model: model.model } : undefined;
     try {
       const whole = await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }));
+      if (canEdit) {
+        const params = { path: { id: runId } };
+        const run = await unwrap(
+          api.POST("/api/v1/runs/{id}/retry", { params, body: { anew: true, model: chosen } }),
+        ).catch(async (e: unknown) => {
+          // An instance older than this app does not know how to begin again by itself.
+          if (!(e instanceof ApiError && [404, 405, 409].includes(e.status) && !e.fields.length)) throw e;
+          const body = { text: whole.question ?? text, edits: runId, model: chosen };
+          return (await unwrap(api.POST("/api/v1/runs", { body }))).run;
+        });
+        inPlaceOf(runId, {
+          runId: run.id,
+          text,
+          files,
+          view: emptyRun,
+          conversation: run.conversation_id,
+          // That older instance may have taken up the same one.
+          versions: run.id === runId ? versions : [...(versions?.length ? versions : [runId]), run.id],
+        });
+        return;
+      }
       const there = stillThere(whole.files);
       const kept = { ids: there.map((f) => f.id), names: there.map((f) => f.name) };
       await send({ ...asking(whole.question ?? text), model }, true, false, kept);
     } catch (e) {
       setError(said(e));
+    } finally {
+      setSending(false);
     }
   };
 
-  /** Takes up a request that failed where it stopped: the same one, nothing is said twice. */
+  /** Takes up a request that failed or was stopped: the same one, with what it had found, and nothing is said twice. */
   const retry = async (turn: Turn, model: NextModel | null) => {
     const { runId } = turn;
     setError(null);
@@ -727,13 +772,26 @@ export default function Chat() {
       setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: emptyRun, loading: false } : x)));
       followRun(runId);
     } catch (e) {
-      // An instance older than this app only knows how to be asked again.
-      if (e instanceof ApiError && [404, 405].includes(e.status)) void askAgain(turn, model);
+      // An instance older than this app only knows how to be asked again, or only takes up one that failed.
+      const older = turn.view.phase === "cancelled" ? [404, 405, 409] : [404, 405];
+      if (e instanceof ApiError && older.includes(e.status)) void askAgain(turn, model);
       else setError(said(e));
     } finally {
       setSending(false);
     }
   };
+
+  /** Launches a request again: from the beginning, or from where it failed or was stopped. */
+  const launchAgain = (turn: Turn, model: NextModel | null) =>
+    void (turn.view.phase === "succeeded" ? askAgain(turn, model) : retry(turn, model));
+  const againOf = (turn: Turn): Again | undefined =>
+    isTerminal(turn.view.phase) && !turn.loading && !busy && !sending
+      ? {
+          goesOn: turn.view.phase !== "succeeded",
+          anew: canEdit && !turn.view.handedBy,
+          launch: (anew) => void (anew ? askAgain(turn, message.model) : retry(turn, message.model)),
+        }
+      : undefined;
 
   const stop = (runId: string) => {
     setStopping(runId);
@@ -754,7 +812,7 @@ export default function Chat() {
     setMessage(whole);
     if (handsFree.current) void send(whole);
   };
-  const voice = useVoice(mode, settings.data?.system_told ?? false, session, heard);
+  const voice = useVoice(mode, settings.data?.system_told ?? false, session, heard, me.data?.user.id);
   const speaking = useSpeaking();
   /** It began with the phrase: one request and its answer, then this phone listens for the phrase again. */
   const once = useRef(false);
@@ -769,7 +827,7 @@ export default function Chat() {
       const s = settings.data;
       if (!s || !session || !(s.speak_replies || handsFree.current)) return;
       const whole = await say(spokenText(text, t("codeOmitted"), spokenCode), {
-        mode: s.mode,
+        mode: s.speak_mode ?? s.mode,
         session,
         language: locale,
         rate: s.rate ?? 1,
@@ -1057,6 +1115,7 @@ export default function Chat() {
                     view={turn.view}
                     handedBy={turn.view.handedBy}
                     onEdit={canEdit && !turn.view.handedBy ? () => void change(turn) : undefined}
+                    again={againOf(turn)}
                     edited={message.edits?.id === turn.runId}
                     onCompared={canCompare ? (ids) => compared(turn, ids) : undefined}
                     versions={{
@@ -1090,7 +1149,7 @@ export default function Chat() {
                 </View>,
                 // One view, whatever is in it: the scroll view counts them.
                 <View key={`${turn.runId}-head`}>
-                  <AnswerHead id={turn.runId} view={turn.view} />
+                  <AnswerHead id={turn.runId} view={turn.view} again={againOf(turn)} />
                 </View>,
                 <View
                   key={`${turn.runId}-answer`}
@@ -1175,7 +1234,7 @@ export default function Chat() {
                     steps={turn.view.steps}
                     onRetry={
                       isTerminal(turn.view.phase) && !busy && !sending
-                        ? () => void askAgain(turn, null)
+                        ? () => launchAgain(turn, null)
                         : undefined
                     }
                   />
@@ -1184,12 +1243,7 @@ export default function Chat() {
                       unseen={turn.view.unseen}
                       onChoose={() => setPane("model")}
                       busy={sending || busy}
-                      onAgain={
-                        isTerminal(turn.view.phase)
-                          ? (model) =>
-                              void (turn.view.phase === "failed" ? retry(turn, model) : askAgain(turn, model))
-                          : undefined
-                      }
+                      onAgain={isTerminal(turn.view.phase) ? (model) => launchAgain(turn, model) : undefined}
                     />
                   )}
                   {turn.view.phase === "paused" && turn.view.limit && (
@@ -1214,7 +1268,21 @@ export default function Chat() {
                   {turn.view.filed && (
                     <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
                   )}
-                  {turn.view.phase === "cancelled" && <Note over>{t("cancelled")}</Note>}
+                  {turn.view.phase === "cancelled" && (
+                    <>
+                      <Note over>{`${t("cancelled")} ${ts("message.again.goesOn")}`}</Note>
+                      <View style={styles.ways}>
+                        <Button
+                          small
+                          kind="plain"
+                          label={ts("message.again.name")}
+                          busy={sending}
+                          disabled={busy}
+                          onPress={() => void retry(turn, message.model)}
+                        />
+                      </View>
+                    </>
+                  )}
                 </View>,
                 <View key={`${turn.runId}-end`} />,
               ])}

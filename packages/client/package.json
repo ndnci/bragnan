@@ -1,6 +1,6 @@
 {
   "name": "@bragnan/client",
-  "version": "0.32.1",
+  "version": "0.33.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -58,6 +58,7 @@
     "./support": "./src/support.ts",
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
+    "./voice": "./src/voice.ts",
     "./sound": "./src/sound.ts",
     "./folders": "./src/folders.ts",
     "./imports": "./src/imports.ts",

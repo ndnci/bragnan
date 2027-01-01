@@ -311,7 +311,7 @@
       "unknown": "Jag känner inte till detta kommando. Skicka {help} för listan.",
       "fresh": "En ny konversation börjar här. Vad vill du göra?",
       "nothing_to_stop": "Inget görs i denna chatt. För att ta bort länken, skicka {unlink}.",
-      "nothing_to_retry": "Din senaste förfrågan misslyckades inte: det finns inget att försöka igen.",
+      "nothing_to_retry": "Det finns inget att försöka igen här: din senaste förfrågan pågår fortfarande, eller så har du inte frågat något ännu.",
       "retried": "Jag försöker igen.",
       "open": "Din Bragnan: {url}",
       "nothing_going": "Inget pågår.",

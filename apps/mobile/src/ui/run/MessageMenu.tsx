@@ -22,7 +22,18 @@ interface Action {
   danger?: boolean;
   /** Why it cannot be done now. */
   off?: string;
+  /** What it does, when its name alone does not say it. */
+  about?: string;
   run: () => void;
+}
+
+/** How a request is launched again. */
+export interface Again {
+  /** It failed or was stopped: it can go on with what it had found. */
+  goesOn: boolean;
+  /** Its message can be answered from the beginning. */
+  anew: boolean;
+  launch: (anew: boolean) => void;
 }
 
 /** Deletes a request with its answer once the person has confirmed it. */
@@ -90,6 +101,7 @@ export function MessageMenu({
   busy,
   onWhole,
   onCopy,
+  again,
   onEdit,
   onCompare,
   onDeleted,
@@ -102,6 +114,8 @@ export function MessageMenu({
   /** Shows all of it, when the message has only its start. */
   onWhole?: () => void;
   onCopy: () => void;
+  /** Launches the request again; none while it works. */
+  again?: Again;
   /** Asks it again in other words, where the conversation is; not there where it is turned off. */
   onEdit?: () => void;
   /** Asks it to other models too, where the conversation is; not there where it is turned off. */
@@ -120,6 +134,28 @@ export function MessageMenu({
   const actions: Action[] = [
     ...(onWhole ? [{ id: "whole", label: t("whole"), icon: "file" as const, run: onWhole }] : []),
     { id: "copy", label: tr("asked"), icon: "copy", run: onCopy },
+    ...(again?.goesOn && !busy
+      ? [
+          {
+            id: "goOn",
+            label: t("again.name"),
+            icon: "refresh" as const,
+            about: t("again.goesOn"),
+            run: () => again.launch(false),
+          },
+        ]
+      : []),
+    ...(again?.anew && !busy
+      ? [
+          {
+            id: "anew",
+            label: t(again.goesOn ? "again.anew" : "again.name"),
+            icon: "refresh" as const,
+            about: t("again.about"),
+            run: () => again.launch(true),
+          },
+        ]
+      : []),
     ...(onEdit
       ? [
           {
@@ -165,12 +201,12 @@ export function MessageMenu({
       }}
     >
       <View>
-        {actions.map(({ id, label, icon, danger, off, run }) => (
+        {actions.map(({ id, label, icon, danger, off, about, run }) => (
           <Pressable
             key={id}
             accessibilityRole="button"
             accessibilityLabel={label}
-            accessibilityHint={off}
+            accessibilityHint={off ?? about}
             accessibilityState={{ disabled: !!off }}
             disabled={!!off}
             onPress={() => {
@@ -182,7 +218,7 @@ export function MessageMenu({
             <Icon name={icon} color={danger ? theme.danger : theme.text} size={20} />
             <View style={styles.words}>
               <Text style={[styles.label, { color: danger ? theme.danger : theme.text }]}>{label}</Text>
-              {!!off && <Text style={[styles.off, { color: theme.muted }]}>{off}</Text>}
+              {!!(off ?? about) && <Text style={[styles.off, { color: theme.muted }]}>{off ?? about}</Text>}
             </View>
           </Pressable>
         ))}

@@ -311,7 +311,7 @@
       "unknown": "Non conosco questo comando. Invia {help} per l'elenco.",
       "fresh": "Una nuova conversazione inizia qui. Cosa vorresti fare?",
       "nothing_to_stop": "Non si sta facendo nulla in questa chat. Per scollegarla, invia {unlink}.",
-      "nothing_to_retry": "La tua ultima richiesta qui non è fallita: non c'è nulla da riprovare.",
+      "nothing_to_retry": "Qui non c’è nulla da riprovare: la tua ultima richiesta è ancora in corso, oppure non hai ancora chiesto nulla.",
       "retried": "Sto riprovando.",
       "open": "Il tuo Bragnan: {url}",
       "nothing_going": "Non c'è nulla in corso.",

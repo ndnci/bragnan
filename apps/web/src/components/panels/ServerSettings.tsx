@@ -25,7 +25,7 @@ import { OptionRows } from "./OptionsSettings";
 import { InstanceBackups } from "./server/InstanceBackups";
 import { PartMark } from "./server/PartMark";
 import { RunningJob, useServerBusy } from "./server/RunningJob";
-import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
+import { ServerActionModal, usePartMemory } from "./server/ServerActionModal";
 import { ServicesMemory } from "./server/ServicesMemory";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -68,6 +68,7 @@ function Parts({
   platform: ReturnType<typeof usePlatform>["data"];
 }) {
   const t = useTranslations("server");
+  const memoryOf = usePartMemory();
   const format = useFormatter();
   const notify = useNotify();
   const setServices = useSetPlatformServices();
@@ -194,11 +195,7 @@ function Parts({
                   <span className="text-xs text-muted">{t(`parts.${c.component}.what`)}</span>
                   {!c.installed && (
                     <span className="text-xs text-muted">
-                      {c.component === "models"
-                        ? t("parts.models.needs")
-                        : t("parts.needs", {
-                            need: format.number(memoryOf[c.component], { style: "unit", unit: "gigabyte" }),
-                          })}
+                      {c.component === "models" ? t("parts.models.needs") : memoryOf(c.component).short}
                     </span>
                   )}
                   {noGvisor && (
@@ -251,6 +248,7 @@ function Backups({
   busy: string | null;
 }) {
   const t = useTranslations("server.backups");
+  const to = useTranslations("options");
   const format = useFormatter();
   const notify = useNotify();
   const save = useSetBackups();
@@ -342,7 +340,7 @@ function Backups({
           {t("kept", { count: kept, days: st.backups_kept_days ?? 0, gb: st.backups_kept_gb ?? 0 })}
         </p>
       )}
-      {manager && <OptionRows id="backups" />}
+      {manager && <OptionRows id="backups" title={to("units.backups.name")} />}
     </Card>
   );
 }

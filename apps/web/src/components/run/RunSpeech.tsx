@@ -252,6 +252,7 @@ function Now({
   const see = useTranslations("presence.speech");
   const title = useToolTitle();
   const notify = useNotify();
+  const tm = useTranslations("message.again");
   const pause = usePauseRun();
   const resume = useResumeRun();
   const startGuide = useGuide((s) => s.start);
@@ -402,6 +403,22 @@ function Now({
         )}
       </div>
       {phase === "failed" && <Failure error={view.error} onRetry={onRetry} asking={asking} />}
+      {phase === "cancelled" && (
+        <div className="mt-2">
+          <Explained info={tm("goesOn")}>
+            <Button
+              size="compact-sm"
+              radius="xl"
+              variant="light"
+              leftSection={<IconRefresh size={14} aria-hidden="true" />}
+              loading={asking}
+              onClick={onRetry}
+            >
+              {tm("name")}
+            </Button>
+          </Explained>
+        </div>
+      )}
       {held?.blocked && !view.cancelRequested ? (
         <BlockedNote blocked={held.blocked} since={held.since} className="mt-2" />
       ) : (
