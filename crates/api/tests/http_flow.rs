@@ -4125,6 +4125,9 @@ async fn people_arrange_pages_of_their_own() {
         json!({ "kind": "links", "config": { "links": [{ "url": "https://ada:secret@example.com" }] } }),
         json!({ "kind": "countdown", "config": { "day": "2027-02-30" } }),
         json!({ "kind": "timer", "config": { "minutes": 0 } }),
+        json!({ "kind": "currencies", "config": { "currency": "EUR", "into": ["EUR"] } }),
+        json!({ "kind": "currencies", "config": { "currency": "EUR", "into": ["XXX"] } }),
+        json!({ "kind": "currencies", "config": { "into": ["USD"], "amount": -1 } }),
         json!({ "kind": "image", "config": { "file_id": uuid::Uuid::nil() } }),
         json!({ "kind": "file", "config": {} }),
         json!({ "kind": "file", "config": { "folder_id": uuid::Uuid::nil() } }),
@@ -4150,6 +4153,11 @@ async fn people_arrange_pages_of_their_own() {
             json!({ "day": "2027-07-14" }),
         ),
         ("timer", json!({}), json!({ "minutes": 25 })),
+        (
+            "currencies",
+            json!({ "currency": "USD", "into": ["EUR", "USD", "JPY", "EUR"], "amount": 40 }),
+            json!({ "currency": "USD", "into": ["EUR", "JPY"], "amount": 40.0 }),
+        ),
         ("folder", json!({ "last": true }), json!({ "last": true })),
     ] {
         let (s, _, page) = ada("POST", &tiles, json!({ "kind": kind, "config": said })).await;

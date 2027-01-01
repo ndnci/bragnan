@@ -297,6 +297,7 @@ GENAI
 generativelanguage
 GEOMEAN
 geoms
+gesmes
 getaffinity
 getcontentlength
 getcontenttype

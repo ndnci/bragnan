@@ -163,6 +163,7 @@ async fn place(client: &mut Client, name: &str) -> Result<Value> {
 }
 
 /// `with`: `text=…`, `table=…`, `app=…`, `zone=…`, `city=…`, `link=…` (once for each), `day=…`, `minutes=…`, `file=…`,
+/// `amount=…`, `from=EUR`, `into=USD,GBP`,
 /// `data=…`, `where=column:data`, `title=…`, `colour=…`.
 pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], out: Out) -> Result<()> {
     let page = one(client, said).await?;
@@ -197,6 +198,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                 match kind {
                     "weather" => config.insert("place_value".into(), json!(one)),
                     "countdown" => config.insert("day_value".into(), json!(one)),
+                    "currencies" => config.insert("amount_value".into(), json!(one)),
                     _ => config.insert("values".into(), json!(names)),
                 };
             }
@@ -208,6 +210,17 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                 if let Some(all) = all.as_array_mut() {
                     all.push(json!({ "field": field.trim(), "value": name.trim() }));
                 }
+            }
+            "amount" => {
+                let amount: f64 = value.trim().parse().context("amount is a number, such as 100")?;
+                config.insert("amount".into(), json!(amount));
+            }
+            "from" => {
+                config.insert("currency".into(), json!(value.trim().to_uppercase()));
+            }
+            "into" => {
+                let codes = value.split(',').map(|c| c.trim().to_uppercase());
+                config.insert("into".into(), codes.filter(|c| !c.is_empty()).collect());
             }
             "minutes" => {
                 let minutes: u32 = value.trim().parse().context("minutes is a number, such as 25")?;

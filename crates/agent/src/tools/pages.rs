@@ -451,6 +451,10 @@ const KINDS: &[(&str, &str)] = &[
     ("goals", "the goals under way"),
     ("month", "a calendar of the month"),
     ("weather", "the weather of a place (`place`, `lat` and `lon`)"),
+    (
+        "currencies",
+        "an amount (`amount`) of a currency (`currency`) in others (`into`), with the rates of the European Central Bank",
+    ),
     ("links", "shortcuts to sites (`links`)"),
     (
         "countdown",
@@ -596,6 +600,10 @@ fn shows() -> Map<String, Value> {
                 "required": ["name", "act"], "additionalProperties": false
             }
         },
+        "currency": { "type": "string", "enum": pages::rates(), "description": "For currencies: the one the amount is in" },
+        "into": { "type": "array", "maxItems": 12, "items": { "type": "string", "enum": pages::rates() }, "description": "For currencies" },
+        "amount": { "type": "number", "minimum": 0, "description": "For currencies" },
+        "amount_value": { "type": "string", "description": "For currencies: the name of the data with the amount, a number, instead of `amount`" },
         "place_value": { "type": "string", "description": "For weather: the name of the data with the place, instead of `place`" },
         "day_value": { "type": "string", "description": "For countdown: the name of the data with the day, instead of `day`" },
         "folder": { "type": "string", "maxLength": 255, "description": "For folder, file and album: the name of the folder, or its id" },
@@ -727,6 +735,10 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "where",
         "place_value",
         "day_value",
+        "currency",
+        "into",
+        "amount",
+        "amount_value",
         "places",
         "steps",
         "day_field",
@@ -756,6 +768,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
     for (own, shared) in [
         ("place", "place_value"),
         ("day", "day_value"),
+        ("amount", "amount_value"),
         ("url", "file_id"),
         ("file_id", "url"),
     ] {

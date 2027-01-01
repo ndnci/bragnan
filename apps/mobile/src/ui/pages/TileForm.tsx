@@ -25,6 +25,7 @@ import { Actions, Button, Field, Label, Note, Notice, Screen } from "../kit";
 import { Pick } from "../Pick";
 import { mix, useTheme } from "../theme";
 import { Text, TextInput } from "../Text";
+import { CurrencyFields } from "./Currencies";
 import { usePageData } from "./data";
 import {
   DayField,
@@ -82,6 +83,7 @@ const PART: Partial<Record<TileKind, string>> = {
 const SWITCH: Partial<Record<TileKind, string>> = {
   goals: "goals",
   weather: "weather",
+  currencies: "currency_rates",
   health: "health_data",
   bank: "bank_accounts",
   terminal: "server_terminal",
@@ -217,6 +219,7 @@ function Fields({
     (kind === "note" && !config.text?.trim()) ||
     (kind === "weather" && !config.place && !config.place_value) ||
     (kind === "values" && !config.values?.length) ||
+    (kind === "currencies" && (!config.into?.length || config.amount_value === "")) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id) ||
@@ -319,6 +322,7 @@ function Fields({
           <DegreesField config={config} onChange={setConfig} />
         </>
       )}
+      {kind === "currencies" && <CurrencyFields page={page} config={config} onChange={setConfig} />}
       {kind === "links" && <LinkFields links={links} onChange={(now) => setConfig({ links: now })} />}
       {kind === "countdown" && (
         <FollowField

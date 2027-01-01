@@ -712,6 +712,7 @@ dependencies = [
  "jsonschema",
  "lber",
  "reqwest",
+ "roxmltree",
  "rusqlite",
  "samael",
  "semver",

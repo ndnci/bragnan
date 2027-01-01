@@ -1,4 +1,5 @@
 import { capital } from "@bragnan/client/capital";
+import { RATED } from "@bragnan/client/pages";
 import countries from "@bragnan/reference/countries.json";
 import currencies from "@bragnan/reference/currencies.json";
 import languages from "@bragnan/reference/languages.json";
@@ -34,21 +35,31 @@ function signOf(code: string, locale: string): string {
 /** Looked for far more often than the others: first in the list. */
 const COMMON_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "CAD", "AUD", "JPY", "CNY", "INR", "BRL"];
 
+function currencyOption(code: string, locale: string): Option {
+  const sign = signOf(code, locale);
+  return {
+    value: code,
+    label: capital(nameOf("currency", code, locale), locale),
+    hint: sign ? `${code} · ${sign}` : code,
+    keywords: nameOf("currency", code, "en"),
+  };
+}
+
+/** Those whose rate is known, by name, and the name of each. */
+export function ratedOptions(locale: string): { names: Map<string, string>; options: Option[] } {
+  const options = RATED.map((code) => currencyOption(code, locale)).sort((a, b) =>
+    a.label.localeCompare(b.label, locale),
+  );
+  return { names: new Map(options.map((o) => [o.value, o.label])), options };
+}
+
 /** The currencies, the usual ones first, then by name: "Euro" and, under it, "EUR · €". */
 export function currencyOptions(
   current: string | null,
   locale: string,
   groups: { common: string; others: string },
 ): OptionData {
-  const option = (code: string): Option => {
-    const sign = signOf(code, locale);
-    return {
-      value: code,
-      label: capital(nameOf("currency", code, locale), locale),
-      hint: sign ? `${code} · ${sign}` : code,
-      keywords: nameOf("currency", code, "en"),
-    };
-  };
+  const option = (code: string) => currencyOption(code, locale);
   const byName = (a: Option, b: Option) => a.label.localeCompare(b.label, locale);
   // One saved before and no longer in use stays readable.
   const old = current && !currencies.includes(current) ? [current] : [];

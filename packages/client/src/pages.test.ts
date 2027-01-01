@@ -1,15 +1,18 @@
 import { describe, expect, it, test } from "vitest";
 import contract from "../../../contracts/page-tiles.json";
+import currencies from "../../reference/currencies.json";
 import { parseMarkdown } from "./markdown";
 import {
   addable,
   buttonsReady,
   clockOf,
+  converted,
   counted,
   daysTo,
   degrees,
   careOf,
   firstWords,
+  RATED,
   forVisitors,
   leastOf,
   linesOf,
@@ -132,6 +135,24 @@ test("counts the checks that need care, and says when one cannot wait", () => {
   const checks = (...said: string[]) => said.map((status) => ({ status }));
   expect(careOf(checks("ok", "off", "accepted", "unknown"))).toEqual({ count: 0, critical: false });
   expect(careOf(checks("ok", "warning", "critical"))).toEqual({ count: 2, critical: true });
+});
+
+describe("an amount in another currency", () => {
+  const rates = { EUR: 1, USD: 1.25, JPY: 160 };
+  it("goes by the euro", () => {
+    expect(converted(100, "EUR", "USD", rates)).toBeCloseTo(125);
+    expect(converted(50, "USD", "JPY", rates)).toBeCloseTo(6400);
+    expect(converted(0, "JPY", "EUR", rates)).toBe(0);
+  });
+  it("is not told without a rate", () => {
+    expect(converted(1, "EUR", "XXX", rates)).toBeNull();
+    expect(converted(1, "XXX", "EUR", rates)).toBeNull();
+  });
+  it("knows currencies that people can pick", () => {
+    expect(RATED[0]).toBe("EUR");
+    expect(new Set(RATED).size).toBe(RATED.length);
+    expect(RATED.filter((c) => !currencies.includes(c))).toEqual([]);
+  });
 });
 
 describe("lists, votes, maps and buttons", () => {

@@ -9402,6 +9402,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getCurrencyRates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/registry": {
         parameters: {
             query?: never;
@@ -16936,6 +16952,14 @@ export interface components {
         CreatedWorkspace: {
             /** Format: uuid */
             id: string;
+        };
+        CurrencyRates: {
+            /** @description The day they were published, `2027-07-14`. */
+            day: string;
+            /** @description What a euro is worth in each currency, by its code. The euro itself is there, at 1. */
+            per_euro: {
+                [key: string]: number;
+            };
         };
         CurrencyRequest: {
             /** @description ISO 4217 code, e.g. `EUR`. Existing prices keep their currency and stop counting until re-entered. */
@@ -27359,6 +27383,7 @@ export interface components {
             pictures: {
                 [key: string]: string;
             };
+            rates?: components["schemas"]["CurrencyRates"] | null;
             shown: components["schemas"]["PublicPageShown"];
             /** @description The weather, by the id of its widget. */
             weather: {
@@ -51571,6 +51596,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProviderVoice"][];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getCurrencyRates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The reference rates of the European Central Bank, the last ones published */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrencyRates"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             503: {

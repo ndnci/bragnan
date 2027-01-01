@@ -25,6 +25,9 @@ const MAX_MINUTES: i64 = 1440;
 /// Data that one widget names, and conditions of a table that follow some (ADR-0285).
 const MAX_NAMES: usize = 40;
 const MAX_WHERE: usize = 10;
+/// Currencies an amount is told in, and the largest amount.
+const MAX_INTO: usize = 12;
+const MAX_AMOUNT: f64 = 1e12;
 /// Buttons of one widget, and what one asks Bragnan.
 const MAX_BUTTONS: usize = 12;
 const MAX_ASKED: usize = 2000;
@@ -78,6 +81,7 @@ pub(crate) struct Around {
 #[derive(Debug, Deserialize)]
 struct Contract {
     table: Part,
+    rates: Vec<String>,
     timeline: Around,
     tiles: Vec<Kind>,
     starts: Vec<Start>,
@@ -97,6 +101,10 @@ pub fn kind(id: &str) -> Option<&'static Kind> {
 }
 pub fn table_part() -> Part {
     CONTRACT.table
+}
+/// The currencies whose rates are known, the euro first.
+pub fn rates() -> &'static [String] {
+    &CONTRACT.rates
 }
 pub(crate) fn timeline_part() -> Around {
     CONTRACT.timeline
@@ -256,6 +264,41 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             // Celsius when nothing is said.
             if text("unit") == Some("fahrenheit") {
                 kept.insert("unit".into(), json!("fahrenheit"));
+            }
+        }
+        "currencies" => {
+            let known = |code: &str| rates().iter().any(|c| c == code);
+            let from = text("currency").unwrap_or("EUR");
+            if !known(from) {
+                return Err(Error::field("currency", "invalid"));
+            }
+            let mut into: Vec<&str> = Vec::new();
+            for code in given.get("into").and_then(Value::as_array).into_iter().flatten() {
+                let code = code
+                    .as_str()
+                    .filter(|c| known(c))
+                    .ok_or_else(|| Error::field("into", "invalid"))?;
+                if code != from && !into.contains(&code) {
+                    into.push(code);
+                }
+            }
+            if into.is_empty() {
+                return Err(Error::field("into", "required"));
+            }
+            if into.len() > MAX_INTO {
+                return Err(Error::field("into", "too_many"));
+            }
+            kept.insert("currency".into(), json!(from));
+            kept.insert("into".into(), json!(into));
+            // An amount of its own, or that of a value that others follow too (ADR-0285).
+            if given.contains_key("amount_value") {
+                kept.insert("amount_value".into(), json!(name(given, "amount_value")?));
+            } else if let Some(amount) = given.get("amount").filter(|a| !a.is_null()) {
+                let amount = amount
+                    .as_f64()
+                    .filter(|n| (0.0..=MAX_AMOUNT).contains(n))
+                    .ok_or_else(|| Error::field("amount", "invalid"))?;
+                kept.insert("amount".into(), json!(amount));
             }
         }
         "links" => {

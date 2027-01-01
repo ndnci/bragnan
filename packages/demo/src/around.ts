@@ -2,6 +2,7 @@
 // What the widgets of a page read (ADR-0260) and that a recording has not: the weather is made up, as nothing leaves the
 // page of a visitor, and it says nothing true of these cities.
 
+import { RATED } from "@bragnan/client/pages";
 import type { Item } from "./contract";
 import type { State } from "./state";
 
@@ -34,6 +35,16 @@ const DAYS = [
   [0, 11, 18, 0],
 ] as const;
 
+const RATES: Record<string, number> = {
+  EUR: 1,
+  USD: 1.2,
+  GBP: 0.85,
+  CHF: 0.95,
+  JPY: 170,
+  CAD: 1.6,
+  AUD: 1.75,
+};
+
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 export function around(url: URL, state: State, now: number): unknown {
@@ -60,6 +71,12 @@ export function around(url: URL, state: State, now: number): unknown {
           high,
           rain,
         })),
+      };
+    // Round numbers, true of no day.
+    case `${V1}/rates`:
+      return {
+        day: new Date(now).toISOString().slice(0, 10),
+        per_euro: Object.fromEntries(RATED.map((code) => [code, RATES[code] ?? 10])),
       };
     // No server asks the site here: nobody knows whether it can be shown.
     case `${V1}/framing`:

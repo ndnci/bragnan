@@ -31,6 +31,7 @@ import { ChartTile } from "./Chart";
 import { HtmlTile, SiteTile } from "./Embeds";
 import { MediaTile } from "./MediaTile";
 import { AlbumTile, ButtonsTile, ChecklistTile, MapTile, PollTile } from "./more";
+import { CurrenciesTile } from "./Currencies";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import { ServerTile, TerminalTile } from "./server";
 import {
@@ -195,6 +196,8 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
       return <MonthTile tone={tone} />;
     case "weather":
       return <PlaceOf config={config}>{(found) => <WeatherTile config={found} tone={tone} />}</PlaceOf>;
+    case "currencies":
+      return <CurrenciesTile config={config} />;
     case "links":
       return <LinksTile links={config.links ?? []} tone={tone} />;
     case "countdown":

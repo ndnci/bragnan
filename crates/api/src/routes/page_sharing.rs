@@ -26,6 +26,7 @@ use uuid::Uuid;
 use crate::{
     auth::{Authed, ClientMeta, limit_key},
     error::{ApiResult, Problem},
+    rates::Rates,
     routes::{
         domains::main_host,
         files::{SignedParams, audit, signed_page_picture, signed_picture, verified},
@@ -334,6 +335,8 @@ pub struct VisitedPage {
     pub behind: Option<String>,
     /// The weather, by the id of its widget.
     pub weather: BTreeMap<Uuid, Weather>,
+    /// What currencies are worth, when a widget converts them.
+    pub rates: Option<Rates>,
     /// Search engines may list it.
     pub listed: bool,
     #[schema(format = DateTime)]
@@ -378,6 +381,13 @@ pub async fn visit(
             pass,
         } => {
             let (pictures, weather) = around(&state, &shown).await?;
+            // When the bank does not answer, the page opens without them.
+            let converts = shown.tiles.iter().any(|t| t.kind == "currencies");
+            let rates = if converts && state.cfg.features.has(super::rates::FEATURE) {
+                state.rates.now().await.ok()
+            } else {
+                None
+            };
             let behind = match &shown.picture {
                 // One that comes with Bragnan is served by the web app to anyone.
                 Some(p) if p.ready.is_none() => Some(signed_page_picture(&state, p.id).await?),
@@ -391,6 +401,7 @@ pub async fn visit(
                     pictures,
                     behind,
                     weather,
+                    rates,
                     listed,
                     copied_at: rfc3339(copied_at),
                     pass,

@@ -18,6 +18,7 @@ import { Behind, readyUrl } from "@/components/pages/Behind";
 import { ShownData, useFill, usePageData } from "@/components/pages/data";
 import { iconOf, PageMark, useTone } from "@/components/pages/meta";
 import { heightOf, narrow, placed, useArea } from "@/components/pages/place";
+import { Currencies } from "@/components/pages/Currencies";
 import { CountdownTile, LinksTile, TilePicture, TimerTile, Weather } from "@/components/pages/small";
 import { Checklist } from "@/components/pages/ListTiles";
 import { MapTile } from "@/components/pages/MapTile";
@@ -198,6 +199,12 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
         <p className="m-0 text-sm text-muted">{t("noWeather")}</p>
       );
     }
+    case "currencies":
+      return page.rates ? (
+        <Currencies config={config} rates={page.rates} />
+      ) : (
+        <p className="m-0 text-sm text-muted">{t("noRates")}</p>
+      );
     case "map":
       return <MapTile config={config} />;
     case "timeline":

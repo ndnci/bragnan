@@ -15424,6 +15424,12 @@
         "value_on": "Activé : la météo peut être ajoutée à une page",
         "value_off": "Désactivé : rien n’est demandé à Open-Meteo"
       },
+      "feature_currency_rates": {
+        "name": "Taux de change",
+        "about": "Une page peut afficher un montant dans d’autres devises. Ce serveur lit les taux de référence de la Banque centrale européenne, publiés chaque jour ouvrable et libres d’utilisation : ni les montants ni les devises ne quittent ce serveur.",
+        "value_on": "Activé : les montants peuvent être convertis sur une page",
+        "value_off": "Désactivé : rien n’est demandé à la Banque centrale européenne"
+      },
       "feature_maps": {
         "name": "Cartes et lieux",
         "about": "L’assistant cherche des lieux réels (une adresse, les restaurants d’un quartier) dans OpenStreetMap, via Photon, un service gratuit que ce serveur interroge : seuls les mots recherchés sont envoyés, jamais qui demande. Une réponse les affiche sur une carte ; ses rues proviennent d’OpenFreeMap, que le navigateur interroge lui-même, une fois que la personne a appuyé sur « Voir les rues ».",
@@ -18226,6 +18232,10 @@
         "name": "Météo",
         "about": "Maintenant et les jours à venir, dans la ville de votre choix."
       },
+      "currencies": {
+        "name": "Devises",
+        "about": "Un montant dans les autres devises de votre choix, avec les taux du jour."
+      },
       "links": {
         "name": "Raccourcis",
         "about": "Les sites que vous ouvrez souvent, à un clic."
@@ -18417,6 +18427,15 @@
       "now": "Revenir à ce mois",
       "held": "quelque chose est prévu"
     },
+    "rates": {
+      "amount": "Montant",
+      "amountAbout": "Celui avec lequel le widget commence. Vous pouvez en saisir un autre à tout moment.",
+      "from": "Devise du montant",
+      "into": "Converti en",
+      "intoAbout": "Les devises dont la Banque centrale européenne publie les taux.",
+      "intoChoose": "Choisir les devises",
+      "source": "Banque centrale européenne, {day}"
+    },
     "weather": {
       "today": "Aujourd’hui",
       "feels": "ressenti {degrees}",
@@ -18538,6 +18557,7 @@
       "outdatedBody": "Vous avez modifié la page depuis. Les visiteurs voient encore celle du {day}.",
       "update": "Montrer la nouvelle version",
       "noWeather": "La météo ne peut pas être lue pour le moment.",
+      "noRates": "Les taux de change ne peuvent pas être lus pour le moment.",
       "mine": "Mes pages sur le web",
       "noEnd": "Sans date de fin",
       "domain": "Adresse",
@@ -18726,7 +18746,8 @@
       "whose": "D’où il vient",
       "own": {
         "place": "Une ville",
-        "date": "Un jour"
+        "date": "Un jour",
+        "number": "Un montant"
       },
       "shared": "Données de la page",
       "followed": "Laquelle",

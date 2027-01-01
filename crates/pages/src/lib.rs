@@ -24,7 +24,7 @@ use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-pub use kinds::{COLUMNS, Kind, Start, kind, kinds, start, starts, table_part};
+pub use kinds::{COLUMNS, Kind, Start, kind, kinds, rates, start, starts, table_part};
 
 pub const FEATURE: &str = "pages";
 

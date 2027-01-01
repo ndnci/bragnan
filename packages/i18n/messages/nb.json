@@ -15424,6 +15424,12 @@
         "value_on": "På: været kan settes på en side",
         "value_off": "Av: det sendes ingen forespørsler til Open-Meteo"
       },
+      "feature_currency_rates": {
+        "name": "Valutakurser",
+        "about": "En side kan vise et beløp i andre valutaer. Denne serveren leser referansekursene fra Den europeiske sentralbanken, som publiseres hver virkedag og er gratis å bruke: verken beløpene eller valutaene forlater den.",
+        "value_on": "På: beløp kan konverteres på en side",
+        "value_off": "Av: Den europeiske sentralbanken blir ikke spurt om noe"
+      },
       "feature_maps": {
         "name": "Kart og steder",
         "about": "Assistenten leter etter virkelige steder (en adresse, restaurantene i et distrikt) i OpenStreetMap, gjennom Photon, en gratis tjeneste som denne serveren spør: bare ordene det søkes etter sendes, aldri hvem som spør. Et svar viser dem på et kart; gatene kommer fra OpenFreeMap, som nettleseren spør selv, etter at personen har trykket «Se gatene».",
@@ -18226,6 +18232,10 @@
         "name": "Vær",
         "about": "Nå og dagene som kommer, i byen du velger."
       },
+      "currencies": {
+        "name": "Valutaer",
+        "about": "Et beløp i de andre valutaene du velger, med dagens kurser."
+      },
       "links": {
         "name": "Snarveier",
         "about": "Nettstedene du åpner ofte, ett klikk unna."
@@ -18417,6 +18427,15 @@
       "now": "Tilbake til denne måneden",
       "held": "noe er planlagt"
     },
+    "rates": {
+      "amount": "Beløp",
+      "amountAbout": "Det widgeten starter med. Du kan når som helst skrive inn et annet i den.",
+      "from": "Valuta for beløpet",
+      "into": "Konvertert til",
+      "intoAbout": "Valutaene som Den europeiske sentralbanken publiserer kurser for.",
+      "intoChoose": "Velg valutaer",
+      "source": "Den europeiske sentralbanken, {day}"
+    },
     "weather": {
       "today": "I dag",
       "feels": "føles som {degrees}",
@@ -18538,6 +18557,7 @@
       "outdatedBody": "Du har endret siden siden da. Besøkende ser fortsatt den fra {day}.",
       "update": "Vis den nye versjonen",
       "noWeather": "Været kan ikke leses akkurat nå.",
+      "noRates": "Valutakursene kan ikke leses akkurat nå.",
       "mine": "Mine sider på nettet",
       "noEnd": "Uten en siste dag",
       "domain": "Adresse",
@@ -18726,7 +18746,8 @@
       "whose": "Hvor den kommer fra",
       "own": {
         "place": "En by",
-        "date": "En dag"
+        "date": "En dag",
+        "number": "Et beløp"
       },
       "shared": "Data på siden",
       "followed": "Hvilken",

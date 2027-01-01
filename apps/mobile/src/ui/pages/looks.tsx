@@ -49,6 +49,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   goals: "goal",
   month: "month",
   weather: "sun",
+  currencies: "exchange",
   links: "link",
   countdown: "hourglass",
   timer: "stopwatch",

@@ -198,13 +198,22 @@ pub async fn places(name: &str, language: &str) -> Result<Vec<Place>, Error> {
 }
 
 async fn ask<T: DeserializeOwned>(url: &str) -> Option<T> {
+    serde_json::from_slice(&body(url).await?).ok()
+}
+
+/// What a public service answers, when it does.
+pub(crate) async fn body(url: &str) -> Option<Vec<u8>> {
     let url = bragnan_net::validate_url(url).ok()?;
     let client = bragnan_net::client_for(&url, Policy::PublicOnly, TIMEOUT)
         .await
         .ok()?;
-    let mut res = client.get(url).send().await.ok()?;
+    let mut res = client.get(url.clone()).send().await.ok()?;
     if !res.status().is_success() {
-        tracing::warn!(status = res.status().as_u16(), "the weather service refused");
+        tracing::warn!(
+            status = res.status().as_u16(),
+            host = url.host_str(),
+            "a public service refused"
+        );
         return None;
     }
     let mut body = Vec::new();
@@ -214,7 +223,7 @@ async fn ask<T: DeserializeOwned>(url: &str) -> Option<T> {
         }
         body.extend_from_slice(&chunk);
     }
-    serde_json::from_slice(&body).ok()
+    Some(body)
 }
 
 #[cfg(test)]

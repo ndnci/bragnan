@@ -1475,6 +1475,10 @@
           "name": "Weather",
           "about": "A page can show the weather of a city. This server reads it at Open-Meteo, a service that is free for what is not commercial: only the city is sent, never who asks. If your instance is for a business, read their terms first, or turn it off."
         },
+        "currency_rates": {
+          "name": "Currency rates",
+          "about": "A page can show an amount in other currencies. This server reads the reference rates of the European Central Bank, published each working day and free to use: neither the amounts nor the currencies leave it."
+        },
         "maps": {
           "name": "Maps and places",
           "about": "The assistant looks for real places (an address, the restaurants of a district) in OpenStreetMap, through Photon, a free service that this server asks: only the words looked for are sent, never who asks. An answer shows them on a map; its streets come from OpenFreeMap, which the browser asks itself, once the person has pressed “See the streets”."
@@ -2855,6 +2859,10 @@
           "name": "Weather",
           "about": "Now and the days to come, in the city you choose."
         },
+        "currencies": {
+          "name": "Currencies",
+          "about": "Converts an amount into the currencies you choose, at the rates of the day."
+        },
         "links": {
           "name": "Shortcuts",
           "about": "The sites you open often, one click away."
@@ -2974,6 +2982,15 @@
           "storm": "Thunderstorm"
         }
       },
+      "rates": {
+        "amount": "Amount",
+        "amountAbout": "The one the widget begins with. You can type another in it at any time.",
+        "from": "Currency of the amount",
+        "into": "Converted into",
+        "intoAbout": "The currencies whose rates the European Central Bank publishes.",
+        "intoChoose": "Choose currencies",
+        "source": "European Central Bank, {day}"
+      },
       "countdown": {
         "today": "Today",
         "left": "{days, plural, one {day left} other {days left}}",
@@ -3073,6 +3090,7 @@
         "outdatedBody": "You changed the page since. Visitors still see the one of {day}.",
         "update": "Show the new version",
         "noWeather": "The weather cannot be read right now.",
+        "noRates": "The currency rates cannot be read right now.",
         "mine": "My pages on the web",
         "noEnd": "Without a last day",
         "domain": "Address",
@@ -3250,7 +3268,8 @@
         "whose": "Where it comes from",
         "own": {
           "place": "A city",
-          "date": "A day"
+          "date": "A day",
+          "number": "An amount"
         },
         "shared": "Data of the page",
         "followed": "Which one",
@@ -5527,6 +5546,10 @@
           "name": "Météo",
           "about": "Une page peut afficher la météo d’une ville. Ce serveur la lit sur Open-Meteo, un service gratuit pour les usages non commerciaux : seule la ville est envoyée, jamais qui la demande. Si votre instance est destinée à une entreprise, lisez d’abord leurs conditions, ou désactivez cette option."
         },
+        "currency_rates": {
+          "name": "Taux de change",
+          "about": "Une page peut afficher un montant dans d’autres devises. Ce serveur lit les taux de référence de la Banque centrale européenne, publiés chaque jour ouvrable et libres d’utilisation : ni les montants ni les devises ne quittent ce serveur."
+        },
         "maps": {
           "name": "Cartes et lieux",
           "about": "L’assistant cherche des lieux réels (une adresse, les restaurants d’un quartier) dans OpenStreetMap, via Photon, un service gratuit que ce serveur interroge : seuls les mots recherchés sont envoyés, jamais qui demande. Une réponse les affiche sur une carte ; ses rues proviennent d’OpenFreeMap, que le navigateur interroge lui-même, une fois que la personne a appuyé sur « Voir les rues »."
@@ -6907,6 +6930,10 @@
           "name": "Météo",
           "about": "Maintenant et les jours à venir, dans la ville de votre choix."
         },
+        "currencies": {
+          "name": "Devises",
+          "about": "Un montant dans les autres devises de votre choix, avec les taux du jour."
+        },
         "links": {
           "name": "Raccourcis",
           "about": "Les sites que vous ouvrez souvent, à un clic."
@@ -7026,6 +7053,15 @@
           "storm": "Orage"
         }
       },
+      "rates": {
+        "amount": "Montant",
+        "amountAbout": "Celui avec lequel le widget commence. Vous pouvez en saisir un autre à tout moment.",
+        "from": "Devise du montant",
+        "into": "Converti en",
+        "intoAbout": "Les devises dont la Banque centrale européenne publie les taux.",
+        "intoChoose": "Choisir les devises",
+        "source": "Banque centrale européenne, {day}"
+      },
       "countdown": {
         "today": "Aujourd’hui",
         "left": "{days, plural, one {jour restant} other {jours restants}}",
@@ -7125,6 +7161,7 @@
         "outdatedBody": "Vous avez modifié la page depuis. Les visiteurs voient encore celle du {day}.",
         "update": "Montrer la nouvelle version",
         "noWeather": "La météo ne peut pas être lue pour le moment.",
+        "noRates": "Les taux de change ne peuvent pas être lus pour le moment.",
         "mine": "Mes pages sur le web",
         "noEnd": "Sans date de fin",
         "domain": "Adresse",
@@ -7302,7 +7339,8 @@
         "whose": "D’où il vient",
         "own": {
           "place": "Une ville",
-          "date": "Un jour"
+          "date": "Un jour",
+          "number": "Un montant"
         },
         "shared": "Données de la page",
         "followed": "Laquelle",
@@ -9579,6 +9617,10 @@
           "name": "Tiempo",
           "about": "Una página puede mostrar el tiempo de una ciudad. Este servidor lo consulta en Open-Meteo, un servicio gratuito para lo que no es comercial: solo se envía la ciudad, nunca quién pregunta. Si tu instancia es para un negocio, lee primero sus términos o desactívalo."
         },
+        "currency_rates": {
+          "name": "Tipos de cambio",
+          "about": "Una página puede mostrar un importe en otras monedas. Este servidor lee los tipos de referencia del Banco Central Europeo, publicados cada día laborable y de uso gratuito: ni los importes ni las monedas salen de él."
+        },
         "maps": {
           "name": "Mapas y lugares",
           "about": "El asistente busca lugares reales (una dirección, los restaurantes de un barrio) en OpenStreetMap, a través de Photon, un servicio gratuito al que pregunta este servidor: solo se envían las palabras buscadas, nunca quién pregunta. Una respuesta los muestra en un mapa; sus calles provienen de OpenFreeMap, al que pregunta el propio navegador, una vez que la persona ha pulsado «Ver las calles»."
@@ -10959,6 +11001,10 @@
           "name": "Tiempo",
           "about": "Ahora y los próximos días, en la ciudad que elijas."
         },
+        "currencies": {
+          "name": "Monedas",
+          "about": "Un importe en las otras monedas que elijas, con los tipos del día."
+        },
         "links": {
           "name": "Accesos directos",
           "about": "Los sitios que abres a menudo, a un clic de distancia."
@@ -11078,6 +11124,15 @@
           "storm": "Tormenta eléctrica"
         }
       },
+      "rates": {
+        "amount": "Importe",
+        "amountAbout": "El importe con el que empieza el widget. Puedes escribir otro en él en cualquier momento.",
+        "from": "Moneda del importe",
+        "into": "Convertido a",
+        "intoAbout": "Las monedas cuyos tipos publica el Banco Central Europeo.",
+        "intoChoose": "Elegir monedas",
+        "source": "Banco Central Europeo, {day}"
+      },
       "countdown": {
         "today": "Hoy",
         "left": "{days, plural, one {día restante} other {días restantes}}",
@@ -11177,6 +11232,7 @@
         "outdatedBody": "Has cambiado la página desde entonces. Los visitantes siguen viendo la del {day}.",
         "update": "Mostrar la nueva versión",
         "noWeather": "No se puede leer el tiempo en este momento.",
+        "noRates": "No se pueden leer los tipos de cambio en este momento.",
         "mine": "Mis páginas en la web",
         "noEnd": "Sin último día",
         "domain": "Dirección",
@@ -11354,7 +11410,8 @@
         "whose": "De dónde viene",
         "own": {
           "place": "Una ciudad",
-          "date": "Un día"
+          "date": "Un día",
+          "number": "Un importe"
         },
         "shared": "Datos de la página",
         "followed": "Cuál",
@@ -13631,6 +13688,10 @@
           "name": "Meteo",
           "about": "Una pagina può mostrare il meteo di una città. Questo server lo legge da Open-Meteo, un servizio gratuito per gli usi non commerciali: viene inviata solo la città, mai chi fa la richiesta. Se la tua istanza è per un'azienda, leggi prima i loro termini, oppure disattivala."
         },
+        "currency_rates": {
+          "name": "Tassi di cambio",
+          "about": "Una pagina può mostrare un importo in altre valute. Questo server legge i tassi di riferimento della Banca Centrale Europea, pubblicati ogni giorno lavorativo e liberamente utilizzabili: né gli importi né le valute lo lasciano."
+        },
         "maps": {
           "name": "Mappe e luoghi",
           "about": "L'assistente cerca luoghi reali (un indirizzo, i ristoranti di un quartiere) in OpenStreetMap, tramite Photon, un servizio gratuito che questo server interroga: vengono inviate solo le parole cercate, mai chi fa la richiesta. Una risposta li mostra su una mappa; le sue strade provengono da OpenFreeMap, che il browser interroga direttamente, dopo che la persona ha premuto «Vedi le strade»."
@@ -15011,6 +15072,10 @@
           "name": "Meteo",
           "about": "Ora e i prossimi giorni, nella città che scegli."
         },
+        "currencies": {
+          "name": "Valute",
+          "about": "Un importo nelle altre valute che scegli, con i tassi del giorno."
+        },
         "links": {
           "name": "Scorciatoie",
           "about": "I siti che apri spesso, a un clic di distanza."
@@ -15130,6 +15195,15 @@
           "storm": "Temporale"
         }
       },
+      "rates": {
+        "amount": "Importo",
+        "amountAbout": "Quello con cui inizia il widget. Puoi digitarne un altro al suo interno in qualsiasi momento.",
+        "from": "Valuta dell'importo",
+        "into": "Convertito in",
+        "intoAbout": "Le valute di cui la Banca Centrale Europea pubblica i tassi.",
+        "intoChoose": "Scegli le valute",
+        "source": "Banca Centrale Europea, {day}"
+      },
       "countdown": {
         "today": "Oggi",
         "left": "{days, plural, one {giorno rimasto} other {giorni rimasti}}",
@@ -15229,6 +15303,7 @@
         "outdatedBody": "Hai modificato la pagina da allora. I visitatori vedono ancora quella del {day}.",
         "update": "Mostra la nuova versione",
         "noWeather": "Al momento non è possibile leggere il meteo.",
+        "noRates": "Al momento non è possibile leggere i tassi di cambio.",
         "mine": "Le mie pagine sul web",
         "noEnd": "Senza un ultimo giorno",
         "domain": "Indirizzo",
@@ -15406,7 +15481,8 @@
         "whose": "Da dove proviene",
         "own": {
           "place": "Una città",
-          "date": "Un giorno"
+          "date": "Un giorno",
+          "number": "Un importo"
         },
         "shared": "Dati della pagina",
         "followed": "Quale",
@@ -17683,6 +17759,10 @@
           "name": "Wetter",
           "about": "Eine Seite kann das Wetter einer Stadt anzeigen. Dieser Server liest es bei Open-Meteo, einem Dienst, der für nicht-kommerzielle Nutzung kostenlos ist: Es wird nur die Stadt gesendet, nie, wer fragt. Wenn deine Instanz für ein Unternehmen ist, lies zuerst deren Bedingungen oder schalte es aus."
         },
+        "currency_rates": {
+          "name": "Wechselkurse",
+          "about": "Eine Seite kann einen Betrag in anderen Währungen anzeigen. Dieser Server liest die Referenzkurse der Europäischen Zentralbank, die an jedem Arbeitstag veröffentlicht und kostenlos nutzbar sind: Weder die Beträge noch die Währungen verlassen ihn."
+        },
         "maps": {
           "name": "Karten und Orte",
           "about": "Der Assistent sucht echte Orte (eine Adresse, die Restaurants eines Viertels) in OpenStreetMap, über Photon, einen kostenlosen Dienst, den dieser Server fragt: Nur die gesuchten Wörter werden gesendet, niemals, wer fragt. Eine Antwort zeigt sie auf einer Karte; ihre Straßen stammen von OpenFreeMap, das der Browser selbst fragt, sobald die Person „Die Straßen anzeigen“ gedrückt hat."
@@ -19063,6 +19143,10 @@
           "name": "Wetter",
           "about": "Jetzt und die kommenden Tage, in der Stadt deiner Wahl."
         },
+        "currencies": {
+          "name": "Währungen",
+          "about": "Ein Betrag in den anderen Währungen deiner Wahl, mit den Kursen des Tages."
+        },
         "links": {
           "name": "Verknüpfungen",
           "about": "Die Websites, die du oft öffnest, mit einem Klick erreichbar."
@@ -19182,6 +19266,15 @@
           "storm": "Gewitter"
         }
       },
+      "rates": {
+        "amount": "Betrag",
+        "amountAbout": "Der Betrag, mit dem das Widget beginnt. Du kannst jederzeit einen anderen darin eingeben.",
+        "from": "Währung des Betrags",
+        "into": "Umgerechnet in",
+        "intoAbout": "Die Währungen, deren Kurse die Europäische Zentralbank veröffentlicht.",
+        "intoChoose": "Währungen auswählen",
+        "source": "Europäische Zentralbank, {day}"
+      },
       "countdown": {
         "today": "Heute",
         "left": "{days, plural, one {Tag übrig} other {Tage übrig}}",
@@ -19281,6 +19374,7 @@
         "outdatedBody": "Du hast die Seite seitdem geändert. Besucher sehen noch die vom {day}.",
         "update": "Neue Version zeigen",
         "noWeather": "Das Wetter kann gerade nicht gelesen werden.",
+        "noRates": "Die Wechselkurse können derzeit nicht gelesen werden.",
         "mine": "Meine Seiten im Web",
         "noEnd": "Ohne letzten Tag",
         "domain": "Adresse",
@@ -19458,7 +19552,8 @@
         "whose": "Woher es stammt",
         "own": {
           "place": "Eine Stadt",
-          "date": "Ein Tag"
+          "date": "Ein Tag",
+          "number": "Ein Betrag"
         },
         "shared": "Daten der Seite",
         "followed": "Welche",
@@ -21735,6 +21830,10 @@
           "name": "Weer",
           "about": "Een pagina kan het weer van een stad tonen. Deze server leest het bij Open-Meteo, een dienst die gratis is voor niet-commercieel gebruik: alleen de stad wordt verzonden, nooit wie er vraagt. Als je instantie voor een bedrijf is, lees dan eerst hun voorwaarden, of schakel het uit."
         },
+        "currency_rates": {
+          "name": "Valutakoersen",
+          "about": "Een pagina kan een bedrag in andere valuta's tonen. Deze server leest de referentiekoersen van de Europese Centrale Bank, die elke werkdag worden gepubliceerd en gratis te gebruiken zijn: noch de bedragen noch de valuta's verlaten de server."
+        },
         "maps": {
           "name": "Kaarten en plaatsen",
           "about": "De assistent zoekt naar echte plaatsen (een adres, de restaurants van een wijk) in OpenStreetMap, via Photon, een gratis dienst die deze server vraagt: alleen de gezochte woorden worden verstuurd, nooit wie er vraagt. Een antwoord toont ze op een kaart; de straten ervan komen van OpenFreeMap, die de browser zelf vraagt, zodra de persoon op “De straten bekijken” heeft gedrukt."
@@ -23115,6 +23214,10 @@
           "name": "Weer",
           "about": "Nu en de komende dagen, in de stad die je kiest."
         },
+        "currencies": {
+          "name": "Valuta's",
+          "about": "Een bedrag in de andere valuta's die je kiest, met de koersen van de dag."
+        },
         "links": {
           "name": "Snelkoppelingen",
           "about": "De sites die je vaak opent, met één klik bereikbaar."
@@ -23234,6 +23337,15 @@
           "storm": "Onweer"
         }
       },
+      "rates": {
+        "amount": "Bedrag",
+        "amountAbout": "Het bedrag waarmee de widget begint. Je kunt er op elk moment een ander bedrag in typen.",
+        "from": "Valuta van het bedrag",
+        "into": "Omgerekend naar",
+        "intoAbout": "De valuta's waarvan de Europese Centrale Bank de koersen publiceert.",
+        "intoChoose": "Valuta's kiezen",
+        "source": "Europese Centrale Bank, {day}"
+      },
       "countdown": {
         "today": "Vandaag",
         "left": "{days, plural, one {dag over} other {dagen over}}",
@@ -23333,6 +23445,7 @@
         "outdatedBody": "Je hebt de pagina sindsdien gewijzigd. Bezoekers zien nog steeds die van {day}.",
         "update": "De nieuwe versie tonen",
         "noWeather": "Het weer kan nu niet worden gelezen.",
+        "noRates": "De valutakoersen kunnen momenteel niet worden gelezen.",
         "mine": "Mijn pagina's op het web",
         "noEnd": "Zonder laatste dag",
         "domain": "Adres",
@@ -23510,7 +23623,8 @@
         "whose": "Waar het vandaan komt",
         "own": {
           "place": "Een stad",
-          "date": "Een dag"
+          "date": "Een dag",
+          "number": "Een bedrag"
         },
         "shared": "Gegevens van de pagina",
         "followed": "Welke",
@@ -25787,6 +25901,10 @@
           "name": "Clima",
           "about": "Uma página pode mostrar o clima de uma cidade. Este servidor lê os dados no Open-Meteo, um serviço gratuito para uso não comercial: apenas a cidade é enviada, nunca quem pergunta. Se sua instância for para uma empresa, leia os termos deles primeiro ou desative esta opção."
         },
+        "currency_rates": {
+          "name": "Taxas de câmbio",
+          "about": "Uma página pode mostrar um valor noutras moedas. Este servidor lê as taxas de referência do Banco Central Europeu, publicadas em cada dia útil e de utilização gratuita: nem os valores nem as moedas saem dele."
+        },
         "maps": {
           "name": "Mapas e lugares",
           "about": "O assistente procura lugares reais (um endereço, os restaurantes de um bairro) no OpenStreetMap, através do Photon, um serviço gratuito que este servidor consulta: só as palavras procuradas são enviadas, nunca quem pergunta. Uma resposta mostra-os num mapa; as suas ruas vêm do OpenFreeMap, que o navegador consulta diretamente, depois de a pessoa ter carregado em “Ver as ruas”."
@@ -27167,6 +27285,10 @@
           "name": "Clima",
           "about": "Agora e os próximos dias, na cidade que você escolher."
         },
+        "currencies": {
+          "name": "Moedas",
+          "about": "Um valor nas outras moedas que escolher, com as taxas do dia."
+        },
         "links": {
           "name": "Atalhos",
           "about": "Os sites que você abre com frequência, a um clique de distância."
@@ -27286,6 +27408,15 @@
           "storm": "Trovoada"
         }
       },
+      "rates": {
+        "amount": "Valor",
+        "amountAbout": "O valor com que o widget começa. Pode escrever outro nele a qualquer momento.",
+        "from": "Moeda do montante",
+        "into": "Convertido em",
+        "intoAbout": "As moedas cujas taxas o Banco Central Europeu publica.",
+        "intoChoose": "Escolha as moedas",
+        "source": "Banco Central Europeu, {day}"
+      },
       "countdown": {
         "today": "Hoje",
         "left": "{days, plural, one {dia restante} other {dias restantes}}",
@@ -27385,6 +27516,7 @@
         "outdatedBody": "Alterou a página desde então. Os visitantes ainda veem a de {day}.",
         "update": "Mostrar a nova versão",
         "noWeather": "O tempo não pode ser lido no momento.",
+        "noRates": "Não é possível ler as taxas de câmbio neste momento.",
         "mine": "As minhas páginas na web",
         "noEnd": "Sem último dia",
         "domain": "Endereço",
@@ -27562,7 +27694,8 @@
         "whose": "De onde vem",
         "own": {
           "place": "Uma cidade",
-          "date": "Um dia"
+          "date": "Um dia",
+          "number": "Um valor"
         },
         "shared": "Dados da página",
         "followed": "Qual",
@@ -29839,6 +29972,10 @@
           "name": "Väder",
           "about": "En sida kan visa vädret i en stad. Den här servern läser det hos Open-Meteo, en tjänst som är gratis för det som inte är kommersiellt: bara staden skickas, aldrig vem som frågar. Om din instans är för ett företag, läs deras villkor först, eller stäng av det."
         },
+        "currency_rates": {
+          "name": "Valutakurser",
+          "about": "En sida kan visa ett belopp i andra valutor. Den här servern läser referenskurserna från Europeiska centralbanken, som publiceras varje arbetsdag och är gratis att använda: varken beloppen eller valutorna lämnar den."
+        },
         "maps": {
           "name": "Kartor och platser",
           "about": "Assistenten söker efter verkliga platser (en adress, restaurangerna i ett distrikt) i OpenStreetMap, via Photon, en gratis tjänst som denna server frågar: bara orden som söks skickas, aldrig vem som frågar. Ett svar visar dem på en karta; dess gator kommer från OpenFreeMap, som webbläsaren frågar själv, efter att personen har tryckt på ”Se gatorna”."
@@ -31219,6 +31356,10 @@
           "name": "Väder",
           "about": "Nu och de kommande dagarna, i staden du väljer."
         },
+        "currencies": {
+          "name": "Valutor",
+          "about": "Ett belopp i de andra valutor du väljer, med dagens kurser."
+        },
         "links": {
           "name": "Genvägar",
           "about": "Sidorna du öppnar ofta, ett klick bort."
@@ -31338,6 +31479,15 @@
           "storm": "Åska"
         }
       },
+      "rates": {
+        "amount": "Belopp",
+        "amountAbout": "Det som widgeten börjar med. Du kan när som helst skriva in ett annat i den.",
+        "from": "Beloppets valuta",
+        "into": "Konverteras till",
+        "intoAbout": "De valutor vars kurser Europeiska centralbanken publicerar.",
+        "intoChoose": "Välj valutor",
+        "source": "Europeiska centralbanken, {day}"
+      },
       "countdown": {
         "today": "Idag",
         "left": "{days, plural, one {dag kvar} other {dagar kvar}}",
@@ -31437,6 +31587,7 @@
         "outdatedBody": "Du har ändrat sidan sedan dess. Besökare ser fortfarande den från {day}.",
         "update": "Visa den nya versionen",
         "noWeather": "Vädret kan inte läsas just nu.",
+        "noRates": "Valutakurserna kan inte läsas just nu.",
         "mine": "Mina sidor på webben",
         "noEnd": "Utan sista dag",
         "domain": "Adress",
@@ -31614,7 +31765,8 @@
         "whose": "Varifrån den kommer",
         "own": {
           "place": "En stad",
-          "date": "En dag"
+          "date": "En dag",
+          "number": "Ett belopp"
         },
         "shared": "Sidans data",
         "followed": "Vilken",
@@ -33891,6 +34043,10 @@
           "name": "Vejr",
           "about": "En side kan vise vejret i en by. Denne server læser det hos Open-Meteo, en tjeneste, der er gratis til ikke-kommerciel brug: kun byen sendes, aldrig hvem der spørger. Hvis din instans er til en virksomhed, så læs deres vilkår først, eller slå det fra."
         },
+        "currency_rates": {
+          "name": "Valutakurser",
+          "about": "En side kan vise et beløb i andre valutaer. Denne server læser referencekurserne fra Den Europæiske Centralbank, som offentliggøres hver arbejdsdag og er gratis at bruge: hverken beløbene eller valutaerne forlader den."
+        },
         "maps": {
           "name": "Kort og steder",
           "about": "Assistenten søger efter rigtige steder (en adresse, restauranterne i en bydel) i OpenStreetMap, gennem Photon, en gratis tjeneste, som denne server spørger: kun de søgte ord sendes, aldrig hvem der spørger. Et svar viser dem på et kort; dets gader kommer fra OpenFreeMap, som browseren selv spørger, når personen har trykket på “Se gaderne”."
@@ -35271,6 +35427,10 @@
           "name": "Vejr",
           "about": "Nu og de kommende dage i den by, du vælger."
         },
+        "currencies": {
+          "name": "Valutaer",
+          "about": "Et beløb i de andre valutaer, du vælger, med dagens kurser."
+        },
         "links": {
           "name": "Genveje",
           "about": "De sider, du ofte åbner, ét klik væk."
@@ -35390,6 +35550,15 @@
           "storm": "Tordenvejr"
         }
       },
+      "rates": {
+        "amount": "Beløb",
+        "amountAbout": "Det beløb, som widgetten starter med. Du kan til enhver tid skrive et andet i den.",
+        "from": "Beløbets valuta",
+        "into": "Konverteret til",
+        "intoAbout": "De valutaer, hvis kurser Den Europæiske Centralbank offentliggør.",
+        "intoChoose": "Vælg valutaer",
+        "source": "Den Europæiske Centralbank, {day}"
+      },
       "countdown": {
         "today": "I dag",
         "left": "{days, plural, one {dag tilbage} other {dage tilbage}}",
@@ -35489,6 +35658,7 @@
         "outdatedBody": "Du har ændret siden siden da. Besøgende ser stadig den fra {day}.",
         "update": "Vis den nye version",
         "noWeather": "Vejret kan ikke læses lige nu.",
+        "noRates": "Valutakurserne kan ikke læses lige nu.",
         "mine": "Mine sider på nettet",
         "noEnd": "Uden en sidste dag",
         "domain": "Adresse",
@@ -35666,7 +35836,8 @@
         "whose": "Hvor den kommer fra",
         "own": {
           "place": "En by",
-          "date": "En dag"
+          "date": "En dag",
+          "number": "Et beløb"
         },
         "shared": "Data på siden",
         "followed": "Hvilken",
@@ -37943,6 +38114,10 @@
           "name": "Vær",
           "about": "En side kan vise været i en by. Denne serveren leser det hos Open-Meteo, en tjeneste som er gratis for det som ikke er kommersielt: bare byen sendes, aldri hvem som spør. Hvis din instans er for en bedrift, les vilkårene deres først, eller slå det av."
         },
+        "currency_rates": {
+          "name": "Valutakurser",
+          "about": "En side kan vise et beløp i andre valutaer. Denne serveren leser referansekursene fra Den europeiske sentralbanken, som publiseres hver virkedag og er gratis å bruke: verken beløpene eller valutaene forlater den."
+        },
         "maps": {
           "name": "Kart og steder",
           "about": "Assistenten leter etter virkelige steder (en adresse, restaurantene i et distrikt) i OpenStreetMap, gjennom Photon, en gratis tjeneste som denne serveren spør: bare ordene det søkes etter sendes, aldri hvem som spør. Et svar viser dem på et kart; gatene kommer fra OpenFreeMap, som nettleseren spør selv, etter at personen har trykket «Se gatene»."
@@ -39323,6 +39498,10 @@
           "name": "Vær",
           "about": "Nå og dagene som kommer, i byen du velger."
         },
+        "currencies": {
+          "name": "Valutaer",
+          "about": "Et beløp i de andre valutaene du velger, med dagens kurser."
+        },
         "links": {
           "name": "Snarveier",
           "about": "Nettstedene du åpner ofte, ett klikk unna."
@@ -39442,6 +39621,15 @@
           "storm": "Tordenvær"
         }
       },
+      "rates": {
+        "amount": "Beløp",
+        "amountAbout": "Det widgeten starter med. Du kan når som helst skrive inn et annet i den.",
+        "from": "Valuta for beløpet",
+        "into": "Konvertert til",
+        "intoAbout": "Valutaene som Den europeiske sentralbanken publiserer kurser for.",
+        "intoChoose": "Velg valutaer",
+        "source": "Den europeiske sentralbanken, {day}"
+      },
       "countdown": {
         "today": "I dag",
         "left": "{days, plural, one {dag igjen} other {dager igjen}}",
@@ -39541,6 +39729,7 @@
         "outdatedBody": "Du har endret siden siden da. Besøkende ser fortsatt den fra {day}.",
         "update": "Vis den nye versjonen",
         "noWeather": "Været kan ikke leses akkurat nå.",
+        "noRates": "Valutakursene kan ikke leses akkurat nå.",
         "mine": "Mine sider på nettet",
         "noEnd": "Uten en siste dag",
         "domain": "Adresse",
@@ -39718,7 +39907,8 @@
         "whose": "Hvor den kommer fra",
         "own": {
           "place": "En by",
-          "date": "En dag"
+          "date": "En dag",
+          "number": "Et beløp"
         },
         "shared": "Data på siden",
         "followed": "Hvilken",
@@ -41995,6 +42185,10 @@
           "name": "Sää",
           "about": "Sivulla voidaan näyttää kaupungin sää. Tämä palvelin lukee sen Open-Meteosta, palvelusta, joka on ilmainen ei-kaupalliseen käyttöön: vain kaupunki lähetetään, ei koskaan sitä, kuka kysyy. Jos instanssisi on yrityskäytössä, lue ensin heidän ehdot tai poista ominaisuus käytöstä."
         },
+        "currency_rates": {
+          "name": "Valuuttakurssit",
+          "about": "Sivulla voidaan näyttää summa muissa valuutoissa. Tämä palvelin lukee Euroopan keskuspankin viitekurssit, jotka julkaistaan jokaisena työpäivänä ja joita saa käyttää vapaasti: summat ja valuutat eivät poistu palvelimelta."
+        },
         "maps": {
           "name": "Kartat ja paikat",
           "about": "Avustaja etsii todellisia paikkoja (osoitteen, kaupunginosan ravintolat) OpenStreetMapista Photonin kautta, ilmaisesta palvelusta, jota tämä palvelin kysyy: vain haetut sanat lähetetään, ei koskaan kuka kysyy. Vastaus näyttää ne kartalla; sen kadut tulevat OpenFreeMapista, jota selain kysyy itse, kun henkilö on painanut ”Näytä kadut”."
@@ -43375,6 +43569,10 @@
           "name": "Sää",
           "about": "Nyt ja tulevat päivät valitsemassasi kaupungissa."
         },
+        "currencies": {
+          "name": "Valuutat",
+          "about": "Summa valitsemissasi muissa valuutoissa päivän kurssien mukaan."
+        },
         "links": {
           "name": "Pikavalinnat",
           "about": "Sivustot, joilla käyt usein, yhden klikkauksen päässä."
@@ -43494,6 +43692,15 @@
           "storm": "Ukkonen"
         }
       },
+      "rates": {
+        "amount": "Summa",
+        "amountAbout": "Summa, jolla widget aloittaa. Voit kirjoittaa siihen toisen milloin tahansa.",
+        "from": "Summan valuutta",
+        "into": "Muunnetaan valuutaksi",
+        "intoAbout": "Valuutat, joiden kurssit Euroopan keskuspankki julkaisee.",
+        "intoChoose": "Valitse valuutat",
+        "source": "Euroopan keskuspankki, {day}"
+      },
       "countdown": {
         "today": "Tänään",
         "left": "{days, plural, one {päivä jäljellä} other {päivää jäljellä}}",
@@ -43593,6 +43800,7 @@
         "outdatedBody": "Olet muuttanut sivua sen jälkeen. Vierailijat näkevät yhä {day} päivätyn version.",
         "update": "Näytä uusi versio",
         "noWeather": "Säätietoja ei voi lukea juuri nyt.",
+        "noRates": "Valuuttakursseja ei voida lukea juuri nyt.",
         "mine": "Omat verkkosivuni",
         "noEnd": "Ilman viimeistä päivää",
         "domain": "Osoite",
@@ -43770,7 +43978,8 @@
         "whose": "Mistä se tulee",
         "own": {
           "place": "Kaupunki",
-          "date": "Päivä"
+          "date": "Päivä",
+          "number": "Summa"
         },
         "shared": "Sivun data",
         "followed": "Mikä",
@@ -46047,6 +46256,10 @@
           "name": "天气",
           "about": "页面可以显示某个城市的天气。此服务器从 Open-Meteo 读取数据，该服务对非商业用途免费：只会发送城市名称，绝不会发送请求者身份。如果您的实例用于商业用途，请先阅读其条款，或将其关闭。"
         },
+        "currency_rates": {
+          "name": "汇率",
+          "about": "页面可以显示其他货币的金额。此服务器读取欧洲中央银行发布的参考汇率，每个工作日发布且可免费使用：金额和货币都不会离开此服务器。"
+        },
         "maps": {
           "name": "地图和地点",
           "about": "助手通过 Photon（此服务器请求的一项免费服务）在 OpenStreetMap 中查找真实地点（地址、某区域的餐厅）：只发送所查找的词语，绝不发送是谁在询问。答案会在地图上显示它们；街道来自 OpenFreeMap，由浏览器在用户按下“查看街道”后自行请求。"
@@ -47427,6 +47640,10 @@
           "name": "天气",
           "about": "您所选城市的当前及未来几天的天气。"
         },
+        "currencies": {
+          "name": "货币",
+          "about": "按当日汇率，把一笔金额换算成您选择的其他货币。"
+        },
         "links": {
           "name": "快捷方式",
           "about": "您经常访问的网站，一键直达。"
@@ -47546,6 +47763,15 @@
           "storm": "雷暴"
         }
       },
+      "rates": {
+        "amount": "金额",
+        "amountAbout": "小组件初始显示的金额。您可以随时在其中输入其他金额。",
+        "from": "金额的币种",
+        "into": "兑换为",
+        "intoAbout": "欧洲中央银行发布汇率的货币。",
+        "intoChoose": "选择货币",
+        "source": "欧洲中央银行，{day}"
+      },
       "countdown": {
         "today": "今天",
         "left": "{days, plural, other {天后}}",
@@ -47645,6 +47871,7 @@
         "outdatedBody": "您之后更改了页面。访客仍会看到 {day} 的版本。",
         "update": "显示新版本",
         "noWeather": "目前无法读取天气。",
+        "noRates": "目前无法读取汇率。",
         "mine": "我在网上的页面",
         "noEnd": "没有最后一天",
         "domain": "地址",
@@ -47822,7 +48049,8 @@
         "whose": "数据来源",
         "own": {
           "place": "城市",
-          "date": "日期"
+          "date": "日期",
+          "number": "金额"
         },
         "shared": "页面数据",
         "followed": "跟随哪一项",
@@ -50099,6 +50327,10 @@
           "name": "天気",
           "about": "ページに都市の天気を表示できます。このサーバーはOpen-Meteoから天気を取得します。Open-Meteoは非商用であれば無料のサービスで、送信されるのは都市名のみで、誰が尋ねたかは決して送信されません。ビジネス用途のインスタンスの場合は、まず利用規約をお読みいただくか、この機能をオフにしてください。"
         },
+        "currency_rates": {
+          "name": "為替レート",
+          "about": "ページに他の通貨での金額を表示できます。このサーバーは欧州中央銀行が毎営業日公表している無料で利用可能な基準レートを読み取ります。金額も通貨もサーバーの外に出ることはありません。"
+        },
         "maps": {
           "name": "地図と場所",
           "about": "アシスタントはOpenStreetMapで実際の場所（住所、地区のレストランなど）を、このサーバーが問い合わせる無料サービスPhotonを通じて探します。検索した言葉だけが送信され、誰が尋ねたかは決して送信されません。回答はそれらを地図上に表示します。地図の通りはOpenFreeMapから取得されます。OpenFreeMapには、利用者が「通りを見る」を押した後にブラウザ自身が問い合わせます。"
@@ -51479,6 +51711,10 @@
           "name": "天気",
           "about": "選んだ都市の現在と今後の天気。"
         },
+        "currencies": {
+          "name": "通貨",
+          "about": "選択した他の通貨での金額を、当日のレートで表示します。"
+        },
         "links": {
           "name": "ショートカット",
           "about": "よく開くサイトにワンクリックでアクセスできます。"
@@ -51598,6 +51834,15 @@
           "storm": "雷雨"
         }
       },
+      "rates": {
+        "amount": "金額",
+        "amountAbout": "ウィジェットの初期値です。いつでも別の金額を入力できます。",
+        "from": "金額の通貨",
+        "into": "換算先",
+        "intoAbout": "欧州中央銀行がレートを公表している通貨です。",
+        "intoChoose": "通貨を選択",
+        "source": "欧州中央銀行、{day}"
+      },
       "countdown": {
         "today": "今日",
         "left": "{days, plural, other {日後}}",
@@ -51697,6 +51942,7 @@
         "outdatedBody": "その後ページを変更しました。訪問者にはまだ{day}のページが表示されています。",
         "update": "新しいバージョンを表示",
         "noWeather": "現在、天気を取得できません。",
+        "noRates": "現在、為替レートを読み取ることができません。",
         "mine": "ウェブ上のマイページ",
         "noEnd": "最終日なし",
         "domain": "アドレス",
@@ -51874,7 +52120,8 @@
         "whose": "取得元",
         "own": {
           "place": "都市",
-          "date": "日付"
+          "date": "日付",
+          "number": "金額"
         },
         "shared": "ページのデータ",
         "followed": "対象",
@@ -54151,6 +54398,10 @@
           "name": "날씨",
           "about": "페이지에 도시의 날씨를 표시할 수 있습니다. 이 서버는 비상업적 용도로 무료인 Open-Meteo에서 날씨를 읽어옵니다. 도시 이름만 전송되며, 요청한 사람은 절대 전송되지 않습니다. 비즈니스 용도로 사용하는 인스턴스라면 먼저 해당 약관을 확인하거나 이 기능을 끄세요."
         },
+        "currency_rates": {
+          "name": "환율",
+          "about": "페이지에 다른 통화로 금액을 표시할 수 있습니다. 이 서버는 매 영업일마다 발표되고 무료로 사용할 수 있는 유럽중앙은행의 기준 환율을 읽습니다. 금액과 통화는 서버를 벗어나지 않습니다."
+        },
         "maps": {
           "name": "지도 및 장소",
           "about": "어시스턴트는 이 서버가 요청하는 무료 서비스인 Photon을 통해 OpenStreetMap에서 실제 장소(주소, 지역의 식당 등)를 찾습니다. 검색한 단어만 전송되며 누가 요청하는지는 절대 전송되지 않습니다. 답변은 그 장소들을 지도에 표시하며, 거리는 사용자가 “거리 보기”를 누른 후 브라우저가 직접 OpenFreeMap에 요청합니다."
@@ -55531,6 +55782,10 @@
           "name": "날씨",
           "about": "선택한 도시의 현재와 앞으로의 날씨."
         },
+        "currencies": {
+          "name": "통화",
+          "about": "선택한 통화로 금액을 당일 환율로 변환합니다."
+        },
         "links": {
           "name": "바로가기",
           "about": "자주 여는 사이트를 한 번의 클릭으로."
@@ -55650,6 +55905,15 @@
           "storm": "뇌우"
         }
       },
+      "rates": {
+        "amount": "금액",
+        "amountAbout": "위젯이 처음에 표시하는 금액입니다. 언제든지 위젯에 다른 금액을 입력할 수 있습니다.",
+        "from": "금액의 통화",
+        "into": "변환 대상 통화",
+        "intoAbout": "유럽중앙은행이 환율을 발표하는 통화입니다.",
+        "intoChoose": "통화 선택",
+        "source": "유럽중앙은행, {day}"
+      },
       "countdown": {
         "today": "오늘",
         "left": "{days, plural, other {일 남음}}",
@@ -55749,6 +56013,7 @@
         "outdatedBody": "그 이후 페이지를 변경했습니다. 방문자는 여전히 {day}의 페이지를 봅니다.",
         "update": "새 버전 표시",
         "noWeather": "지금은 날씨를 불러올 수 없습니다.",
+        "noRates": "지금은 환율을 읽을 수 없습니다.",
         "mine": "웹에 게시된 내 페이지",
         "noEnd": "마지막 날 없음",
         "domain": "주소",
@@ -55926,7 +56191,8 @@
         "whose": "출처",
         "own": {
           "place": "도시",
-          "date": "날짜"
+          "date": "날짜",
+          "number": "금액"
         },
         "shared": "페이지의 데이터",
         "followed": "어느 것",
@@ -58203,6 +58469,10 @@
           "name": "الطقس",
           "about": "يمكن للصفحة أن تعرض طقس مدينة. يقرأ هذا الخادم البيانات من Open-Meteo، وهي خدمة مجانية للاستخدام غير التجاري: لا يُرسل سوى اسم المدينة، ولا يُرسل أبدًا من يطلب. إذا كانت نسختك للاستخدام التجاري، فاقرأ شروطهم أولًا، أو أوقف هذه الميزة."
         },
+        "currency_rates": {
+          "name": "أسعار الصرف",
+          "about": "يمكن للصفحة عرض مبلغ بعملات أخرى. يقرأ هذا الخادم أسعار الصرف المرجعية للبنك المركزي الأوروبي، التي تُنشر كل يوم عمل ويمكن استخدامها مجانًا: لا تغادر المبالغ ولا العملات الخادم."
+        },
         "maps": {
           "name": "الخرائط والأماكن",
           "about": "يبحث المساعد عن أماكن حقيقية (عنوان، مطاعم حي) في OpenStreetMap، عبر Photon، وهي خدمة مجانية يسألها هذا الخادم: تُرسل الكلمات المبحوث عنها فقط، ولا يُرسل من يسأل أبدًا. تعرضها الإجابة على خريطة؛ تأتي شوارعها من OpenFreeMap، الذي يسأله المتصفح نفسه، بعد أن يضغط الشخص على “عرض الشوارع”."
@@ -59583,6 +59853,10 @@
           "name": "الطقس",
           "about": "الآن والأيام القادمة، في المدينة التي تختارها."
         },
+        "currencies": {
+          "name": "العملات",
+          "about": "يحوّل مبلغًا إلى العملات التي تختارها، وفق أسعار الصرف اليوم."
+        },
         "links": {
           "name": "الاختصارات",
           "about": "المواقع التي تفتحها كثيرًا، على بُعد نقرة واحدة."
@@ -59702,6 +59976,15 @@
           "storm": "عاصفة رعدية"
         }
       },
+      "rates": {
+        "amount": "المبلغ",
+        "amountAbout": "المبلغ الذي تبدأ به الأداة. يمكنك كتابة مبلغ آخر فيها في أي وقت.",
+        "from": "عملة المبلغ",
+        "into": "التحويل إلى",
+        "intoAbout": "العملات التي ينشر البنك المركزي الأوروبي أسعار صرفها.",
+        "intoChoose": "اختيار العملات",
+        "source": "البنك المركزي الأوروبي، {day}"
+      },
       "countdown": {
         "today": "اليوم",
         "left": "{days, plural, one {يوم متبقٍ} two {يومان متبقيان} few {أيام متبقية} many {يومًا متبقيًا} other {يوم متبقٍ}}",
@@ -59801,6 +60084,7 @@
         "outdatedBody": "لقد غيّرت الصفحة منذ ذلك الحين. لا يزال الزوار يرون نسخة {day}.",
         "update": "عرض النسخة الجديدة",
         "noWeather": "لا يمكن قراءة الطقس الآن.",
+        "noRates": "لا يمكن قراءة أسعار الصرف حاليًا.",
         "mine": "صفحاتي على الويب",
         "noEnd": "بدون آخر يوم",
         "domain": "العنوان",
@@ -59978,7 +60262,8 @@
         "whose": "من أين تأتي",
         "own": {
           "place": "مدينة",
-          "date": "يوم"
+          "date": "يوم",
+          "number": "مبلغ"
         },
         "shared": "بيانات الصفحة",
         "followed": "أي واحدة",
@@ -62255,6 +62540,10 @@
           "name": "मौसम",
           "about": "एक पृष्ठ किसी शहर का मौसम दिखा सकता है। यह सर्वर इसे Open-Meteo से पढ़ता है, जो गैर-व्यावसायिक उपयोग के लिए मुफ़्त सेवा है: केवल शहर भेजा जाता है, कौन पूछ रहा है यह कभी नहीं। यदि आपका इंस्टेंस किसी व्यवसाय के लिए है, तो पहले उनकी शर्तें पढ़ें, या इसे बंद कर दें।"
         },
+        "currency_rates": {
+          "name": "मुद्रा दरें",
+          "about": "एक पृष्ठ अन्य मुद्राओं में राशि दिखा सकता है। यह सर्वर यूरोपीय केंद्रीय बैंक की संदर्भ दरें पढ़ता है, जो हर कार्यदिवस प्रकाशित होती हैं और उपयोग के लिए निःशुल्क हैं: न राशियाँ और न ही मुद्राएँ इसे छोड़ती हैं।"
+        },
         "maps": {
           "name": "नक्शे और स्थान",
           "about": "सहायक OpenStreetMap में वास्तविक स्थान (एक पता, एक ज़िले के रेस्तरां) Photon के माध्यम से ढूँढता है, एक मुफ़्त सेवा जिससे यह सर्वर पूछता है: केवल खोजे गए शब्द भेजे जाते हैं, कभी नहीं कि कौन पूछ रहा है। एक उत्तर उन्हें नक्शे पर दिखाता है; इसकी सड़कें OpenFreeMap से आती हैं, जिससे ब्राउज़र स्वयं पूछता है, एक बार जब व्यक्ति ने “सड़कें देखें” दबाया हो।"
@@ -63635,6 +63924,10 @@
           "name": "मौसम",
           "about": "अभी और आने वाले दिन, आपके चुने हुए शहर में।"
         },
+        "currencies": {
+          "name": "मुद्राएँ",
+          "about": "किसी राशि को आपकी चुनी हुई मुद्राओं में, दिन की दरों पर परिवर्तित करता है।"
+        },
         "links": {
           "name": "शॉर्टकट",
           "about": "वे साइटें जिन्हें आप अक्सर खोलते हैं, एक क्लिक दूर।"
@@ -63754,6 +64047,15 @@
           "storm": "गरज के साथ तूफ़ान"
         }
       },
+      "rates": {
+        "amount": "राशि",
+        "amountAbout": "वह राशि जिससे विजेट शुरू होता है। आप किसी भी समय इसमें दूसरी राशि टाइप कर सकते हैं।",
+        "from": "राशि की मुद्रा",
+        "into": "में परिवर्तित",
+        "intoAbout": "वे मुद्राएँ जिनकी दरें यूरोपीय केंद्रीय बैंक प्रकाशित करता है।",
+        "intoChoose": "मुद्राएँ चुनें",
+        "source": "यूरोपीय केंद्रीय बैंक, {day}"
+      },
       "countdown": {
         "today": "आज",
         "left": "{days, plural, one {दिन शेष} other {दिन शेष}}",
@@ -63853,6 +64155,7 @@
         "outdatedBody": "आपने तब से पेज बदल दिया है। आगंतुक अभी भी {day} वाला पेज देखते हैं।",
         "update": "नया संस्करण दिखाएँ",
         "noWeather": "मौसम की जानकारी अभी नहीं पढ़ी जा सकती।",
+        "noRates": "मुद्रा दरें अभी पढ़ी नहीं जा सकतीं।",
         "mine": "वेब पर मेरे पेज",
         "noEnd": "अंतिम दिन के बिना",
         "domain": "पता",
@@ -64030,7 +64333,8 @@
         "whose": "यह कहाँ से आता है",
         "own": {
           "place": "एक शहर",
-          "date": "एक दिन"
+          "date": "एक दिन",
+          "number": "एक राशि"
         },
         "shared": "पृष्ठ का डेटा",
         "followed": "कौन सा",
@@ -66307,6 +66611,10 @@
           "name": "Hava",
           "about": "Səhifə bir şəhərin havasını göstərə bilər. Bu server onu Open-Meteo-dan oxuyur; bu, kommersiya olmayan istifadə üçün pulsuz olan bir xidmətdir: yalnız şəhər göndərilir, soruşan heç vaxt göndərilmir. Əgər instansınız biznes üçündürsə, əvvəlcə onların şərtlərini oxuyun və ya onu söndürün."
         },
+        "currency_rates": {
+          "name": "Valyuta məzənnələri",
+          "about": "Səhifə məbləği digər valyutalarda göstərə bilər. Bu server Avropa Mərkəzi Bankının hər iş günü dərc olunan və istifadəsi pulsuz olan istinad məzənnələrini oxuyur: nə məbləğlər, nə də valyutalar ondan kənara çıxmır."
+        },
         "maps": {
           "name": "Xəritələr və yerlər",
           "about": "Köməkçi OpenStreetMap-də real yerləri (bir ünvan, bir rayonun restoranları) Photon vasitəsilə axtarır, bu serverin sorğu göndərdiyi pulsuz bir xidmətdir: yalnız axtarılan sözlər göndərilir, kimin soruşduğu heç vaxt göndərilmir. Cavab onları xəritədə göstərir; onun küçələri OpenFreeMap-dən gəlir, hansı ki, şəxs “Küçələrə bax” düyməsini basdıqdan sonra brauzerin özü sorğu edir."
@@ -67687,6 +67995,10 @@
           "name": "Hava",
           "about": "İndi və qarşıdakı günlər, seçdiyiniz şəhərdə."
         },
+        "currencies": {
+          "name": "Valyutalar",
+          "about": "Məbləği seçdiyiniz valyutalara, günün məzənnələri ilə çevirir."
+        },
         "links": {
           "name": "Qısayollar",
           "about": "Tez-tez açdığınız saytlar, bir klik uzaqlıqda."
@@ -67806,6 +68118,15 @@
           "storm": "Tufan"
         }
       },
+      "rates": {
+        "amount": "Məbləğ",
+        "amountAbout": "Vidcetin başladığı məbləğ. İstənilən vaxt onun içinə başqa məbləğ yaza bilərsiniz.",
+        "from": "Məbləğin valyutası",
+        "into": "Çevrildiyi valyuta",
+        "intoAbout": "Avropa Mərkəzi Bankının məzənnələrini dərc etdiyi valyutalar.",
+        "intoChoose": "Valyutaları seçin",
+        "source": "Avropa Mərkəzi Bankı, {day}"
+      },
       "countdown": {
         "today": "Bu gün",
         "left": "{days, plural, one {gün qalıb} other {gün qalıb}}",
@@ -67905,6 +68226,7 @@
         "outdatedBody": "O vaxtdan bəri səhifəni dəyişmisiniz. Ziyarətçilər hələ də {day} tarixli versiyanı görür.",
         "update": "Yeni versiyanı göstər",
         "noWeather": "Hava indi oxuna bilmir.",
+        "noRates": "Valyuta məzənnələri hazırda oxuna bilmir.",
         "mine": "Vebdəki səhifələrim",
         "noEnd": "Son gün olmadan",
         "domain": "Ünvan",
@@ -68082,7 +68404,8 @@
         "whose": "Haradan gəlir",
         "own": {
           "place": "Bir şəhər",
-          "date": "Bir gün"
+          "date": "Bir gün",
+          "number": "Məbləğ"
         },
         "shared": "Səhifənin məlumatları",
         "followed": "Hansı",
@@ -70359,6 +70682,10 @@
           "name": "Եղանակ",
           "about": "Էջը կարող է ցույց տալ քաղաքի եղանակը։ Այս սերվերը այն կարդում է Open-Meteo-ից՝ ծառայություն, որն անվճար է ոչ առևտրային օգտագործման համար։ Ուղարկվում է միայն քաղաքը, երբեք՝ ով է հարցնում։ Եթե ձեր օրինակը բիզնեսի համար է, նախ կարդացեք նրանց պայմանները կամ անջատեք այն։"
         },
+        "currency_rates": {
+          "name": "Արժույթի փոխարժեքներ",
+          "about": "Էջը կարող է ցուցադրել գումարը այլ արժույթներով։ Այս սերվերը կարդում է Եվրոպական կենտրոնական բանկի հղումային փոխարժեքները, որոնք հրապարակվում են յուրաքանչյուր աշխատանքային օր և անվճար են օգտագործման համար։ Ոչ գումարները, ոչ արժույթները չեն հեռանում սերվերից։"
+        },
         "maps": {
           "name": "Քարտեզներ և վայրեր",
           "about": "Օգնականը փնտրում է իրական վայրեր (հասցե, թաղամասի ռեստորաններ) OpenStreetMap-ում՝ Photon-ի միջոցով՝ անվճար ծառայության, որին հարցնում է այս սերվերը։ Ուղարկվում են միայն փնտրվող բառերը, երբեք՝ թե ով է հարցնում։ Պատասխանը ցույց է տալիս դրանք քարտեզի վրա։ Դրա փողոցները գալիս են OpenFreeMap-ից, որին զննարկիչն ինքն է հարցնում՝ այն բանից հետո, երբ մարդը սեղմել է «Տեսնել փողոցները»։"
@@ -71739,6 +72066,10 @@
           "name": "Եղանակ",
           "about": "Հիմա և առաջիկա օրերը՝ ձեր ընտրած քաղաքում։"
         },
+        "currencies": {
+          "name": "Արժույթներ",
+          "about": "Փոխարկում է գումարը ձեր ընտրած արժույթների՝ օրվա փոխարժեքով։"
+        },
         "links": {
           "name": "Կարճ ուղիներ",
           "about": "Կայքերը, որոնք հաճախ եք բացում՝ մեկ սեղմումով։"
@@ -71858,6 +72189,15 @@
           "storm": "Ամպրոպ"
         }
       },
+      "rates": {
+        "amount": "Գումար",
+        "amountAbout": "Այն գումարը, որով սկսվում է վիջեթը։ Դուք ցանկացած պահի կարող եք դրա մեջ մուտքագրել այլ գումար։",
+        "from": "Գումարի արժույթը",
+        "into": "Փոխարկվում է",
+        "intoAbout": "Այն արժույթները, որոնց փոխարժեքները հրապարակում է Եվրոպական կենտրոնական բանկը։",
+        "intoChoose": "Ընտրեք արժույթները",
+        "source": "Եվրոպական կենտրոնական բանկ, {day}"
+      },
       "countdown": {
         "today": "Այսօր",
         "left": "{days, plural, one {օր է մնացել} other {օր է մնացել}}",
@@ -71957,6 +72297,7 @@
         "outdatedBody": "Դուք էջը փոխել եք դրանից հետո։ Այցելուները դեռ տեսնում են {day}-ի տարբերակը։",
         "update": "Ցույց տալ նոր տարբերակը",
         "noWeather": "Եղանակը հիմա չի կարող կարդացվել։",
+        "noRates": "Արժույթի փոխարժեքները ներկայումս հնարավոր չէ կարդալ։",
         "mine": "Իմ էջերը վեբում",
         "noEnd": "Առանց վերջին օրվա",
         "domain": "Հասցե",
@@ -72134,7 +72475,8 @@
         "whose": "Որտեղից է գալիս",
         "own": {
           "place": "Քաղաք",
-          "date": "Օր"
+          "date": "Օր",
+          "number": "Գումար"
         },
         "shared": "Էջի տվյալներ",
         "followed": "Որը",
@@ -74411,6 +74753,10 @@
           "name": "ამინდი",
           "about": "გვერდს შეუძლია ქალაქის ამინდის ჩვენება. ეს სერვერი მას Open-Meteo-დან კითხულობს, სერვისიდან, რომელიც უფასოა არაკომერციული გამოყენებისთვის: იგზავნება მხოლოდ ქალაქი, არასოდეს — ვინც ითხოვს. თუ თქვენი ინსტანცია ბიზნესისთვისაა, ჯერ მათი პირობები წაიკითხეთ, ან გამორთეთ."
         },
+        "currency_rates": {
+          "name": "ვალუტის კურსები",
+          "about": "გვერდს შეუძლია აჩვენოს თანხა სხვა ვალუტებში. ეს სერვერი კითხულობს ევროპის ცენტრალური ბანკის საცნობარო კურსებს, რომლებიც ქვეყნდება ყოველ სამუშაო დღეს და უფასოა გამოსაყენებლად: არც თანხები და არც ვალუტები მას არ ტოვებს."
+        },
         "maps": {
           "name": "რუკები და ადგილები",
           "about": "ასისტენტი ეძებს რეალურ ადგილებს (მისამართი, უბნის რესტორნები) OpenStreetMap-ში, Photon-ის მეშვეობით, უფასო სერვისით, რომელსაც ეს სერვერი ეკითხება: იგზავნება მხოლოდ საძიებო სიტყვები, არასოდეს ის, თუ ვინ ეკითხება. პასუხი აჩვენებს მათ რუკაზე; მისი ქუჩები მოდის OpenFreeMap-იდან, რომელსაც ბრაუზერი თავად ეკითხება, მას შემდეგ, რაც ადამიანმა დააჭირა „ქუჩების ნახვა“."
@@ -75791,6 +76137,10 @@
           "name": "ამინდი",
           "about": "ახლა და მომავალი დღეები, თქვენ მიერ არჩეულ ქალაქში."
         },
+        "currencies": {
+          "name": "ვალუტები",
+          "about": "გარდაქმნის თანხას თქვენ მიერ არჩეულ ვალუტებში, დღის კურსის მიხედვით."
+        },
         "links": {
           "name": "მალსახმობები",
           "about": "საიტები, რომლებსაც ხშირად ხსნით, ერთი დაწკაპუნებით."
@@ -75910,6 +76260,15 @@
           "storm": "ჭექა-ქუხილი"
         }
       },
+      "rates": {
+        "amount": "თანხა",
+        "amountAbout": "ის, რომლითაც ვიჯეტი იწყება. მასში ნებისმიერ დროს შეგიძლიათ სხვა შეიყვანოთ.",
+        "from": "თანხის ვალუტა",
+        "into": "კონვერტაცია ვალუტაში",
+        "intoAbout": "ვალუტები, რომელთა კურსებსაც ევროპის ცენტრალური ბანკი აქვეყნებს.",
+        "intoChoose": "ვალუტების არჩევა",
+        "source": "ევროპის ცენტრალური ბანკი, {day}"
+      },
       "countdown": {
         "today": "დღეს",
         "left": "{days, plural, one {დღე დარჩა} other {დღე დარჩა}}",
@@ -76009,6 +76368,7 @@
         "outdatedBody": "მას შემდეგ გვერდი შეცვალეთ. ვიზიტორები კვლავ ხედავენ {day}-ის ვერსიას.",
         "update": "ახალი ვერსიის ჩვენება",
         "noWeather": "ამჟამად ამინდის წაკითხვა შეუძლებელია.",
+        "noRates": "ვალუტის კურსები ამჟამად ვერ იკითხება.",
         "mine": "ჩემი გვერდები ვებზე",
         "noEnd": "ბოლო დღის გარეშე",
         "domain": "მისამართი",
@@ -76186,7 +76546,8 @@
         "whose": "საიდან მოდის",
         "own": {
           "place": "ქალაქი",
-          "date": "დღე"
+          "date": "დღე",
+          "number": "თანხა"
         },
         "shared": "გვერდის მონაცემები",
         "followed": "რომელი",
@@ -78463,6 +78824,10 @@
           "name": "Hava Durumu",
           "about": "Bir sayfa bir şehrin hava durumunu gösterebilir. Bu sunucu bunu Open-Meteo'dan okur; bu hizmet ticari olmayan kullanım için ücretsizdir: yalnızca şehir gönderilir, kimin sorduğu asla gönderilmez. Örneğiniz bir işletme içinse önce onların şartlarını okuyun ya da bu özelliği kapatın."
         },
+        "currency_rates": {
+          "name": "Döviz kurları",
+          "about": "Bir sayfa, bir tutarı diğer para birimlerinde gösterebilir. Bu sunucu, her iş günü yayımlanan ve kullanımı ücretsiz olan Avrupa Merkez Bankası referans kurlarını okur: ne tutarlar ne de para birimleri sunucudan çıkar."
+        },
         "maps": {
           "name": "Haritalar ve yerler",
           "about": "Asistan, OpenStreetMap'te gerçek yerleri (bir adres, bir mahallenin restoranları) bu sunucunun sorduğu ücretsiz bir hizmet olan Photon aracılığıyla arar: yalnızca aranan sözcükler gönderilir, kimin sorduğu asla gönderilmez. Bir yanıt bunları bir haritada gösterir; haritanın sokakları, kişi “Sokakları gör” düğmesine bastıktan sonra tarayıcının kendisinin sorduğu OpenFreeMap'ten gelir."
@@ -79843,6 +80208,10 @@
           "name": "Hava Durumu",
           "about": "Seçtiğiniz şehirde şimdi ve önümüzdeki günler."
         },
+        "currencies": {
+          "name": "Para birimleri",
+          "about": "Bir tutarı, günün kurlarıyla seçtiğiniz para birimlerine dönüştürür."
+        },
         "links": {
           "name": "Kısayollar",
           "about": "Sık açtığınız siteler, tek tıkla."
@@ -79962,6 +80331,15 @@
           "storm": "Gök gürültülü fırtına"
         }
       },
+      "rates": {
+        "amount": "Tutar",
+        "amountAbout": "Araç bileşeninin başladığı tutar. İstediğiniz zaman içine başka bir tutar yazabilirsiniz.",
+        "from": "Tutarın para birimi",
+        "into": "Dönüştürüleceği para birimi",
+        "intoAbout": "Avrupa Merkez Bankası'nın kurlarını yayımladığı para birimleri.",
+        "intoChoose": "Para birimlerini seçin",
+        "source": "Avrupa Merkez Bankası, {day}"
+      },
       "countdown": {
         "today": "Bugün",
         "left": "{days, plural, one {gün kaldı} other {gün kaldı}}",
@@ -80061,6 +80439,7 @@
         "outdatedBody": "Sayfayı o zamandan beri değiştirdiniz. Ziyaretçiler hâlâ {day} tarihli sürümü görüyor.",
         "update": "Yeni sürümü göster",
         "noWeather": "Hava durumu şu anda okunamıyor.",
+        "noRates": "Döviz kurları şu anda okunamıyor.",
         "mine": "Web'deki sayfalarım",
         "noEnd": "Son gün yok",
         "domain": "Adres",
@@ -80238,7 +80617,8 @@
         "whose": "Nereden geliyor",
         "own": {
           "place": "Bir şehir",
-          "date": "Bir gün"
+          "date": "Bir gün",
+          "number": "Bir tutar"
         },
         "shared": "Sayfanın verileri",
         "followed": "Hangisi",
@@ -82515,6 +82895,10 @@
           "name": "Погода",
           "about": "Страница может показывать погоду в городе. Этот сервер получает её от Open-Meteo — сервиса, бесплатного для некоммерческого использования: отправляется только название города, а данные о том, кто спрашивает, — никогда. Если ваш экземпляр используется для бизнеса, сначала ознакомьтесь с их условиями или отключите эту функцию."
         },
+        "currency_rates": {
+          "name": "Курсы валют",
+          "about": "Страница может показывать сумму в других валютах. Этот сервер считывает справочные курсы Европейского центрального банка, публикуемые каждый рабочий день и доступные бесплатно: ни суммы, ни валюты его не покидают."
+        },
         "maps": {
           "name": "Карты и места",
           "about": "Ассистент ищет реальные места (адрес, рестораны района) в OpenStreetMap через Photon, бесплатный сервис, к которому обращается этот сервер: отправляются только искомые слова, никогда — кто спрашивает. Ответ показывает их на карте; её улицы берутся из OpenFreeMap, к которому браузер обращается сам, после того как человек нажал «Показать улицы»."
@@ -83895,6 +84279,10 @@
           "name": "Погода",
           "about": "Сейчас и в ближайшие дни, в выбранном вами городе."
         },
+        "currencies": {
+          "name": "Валюты",
+          "about": "Конвертирует сумму в выбранные вами валюты по курсу дня."
+        },
         "links": {
           "name": "Ярлыки",
           "about": "Сайты, которые вы часто открываете, доступны в один клик."
@@ -84014,6 +84402,15 @@
           "storm": "Гроза"
         }
       },
+      "rates": {
+        "amount": "Сумма",
+        "amountAbout": "Сумма, с которой начинается виджет. В любой момент вы можете ввести в него другую.",
+        "from": "Валюта суммы",
+        "into": "Конвертировано в",
+        "intoAbout": "Валюты, курсы которых публикует Европейский центральный банк.",
+        "intoChoose": "Выберите валюты",
+        "source": "Европейский центральный банк, {day}"
+      },
       "countdown": {
         "today": "Сегодня",
         "left": "{days, plural, one {день остался} few {дня осталось} many {дней осталось} other {дня осталось}}",
@@ -84113,6 +84510,7 @@
         "outdatedBody": "Вы изменили страницу с тех пор. Посетители всё ещё видят версию от {day}.",
         "update": "Показать новую версию",
         "noWeather": "Сейчас не удаётся получить данные о погоде.",
+        "noRates": "Сейчас невозможно получить курсы валют.",
         "mine": "Мои страницы в интернете",
         "noEnd": "Без последнего дня",
         "domain": "Адрес",
@@ -84290,7 +84688,8 @@
         "whose": "Откуда это берётся",
         "own": {
           "place": "Город",
-          "date": "День"
+          "date": "День",
+          "number": "Сумма"
         },
         "shared": "Данные страницы",
         "followed": "Какие именно",
@@ -86567,6 +86966,10 @@
           "name": "Погода",
           "about": "Сторінка може показувати погоду в місті. Цей сервер отримує її з Open-Meteo — сервісу, безкоштовного для некомерційного використання: надсилається лише місто, ніколи не вказується, хто запитує. Якщо ваш екземпляр призначено для бізнесу, спершу прочитайте їхні умови або вимкніть цю функцію."
         },
+        "currency_rates": {
+          "name": "Курси валют",
+          "about": "Сторінка може показувати суму в інших валютах. Цей сервер зчитує довідкові курси Європейського центрального банку, які публікуються кожного робочого дня та є безкоштовними для використання: ні суми, ні валюти його не залишають."
+        },
         "maps": {
           "name": "Карти та місця",
           "about": "Помічник шукає реальні місця (адресу, ресторани району) в OpenStreetMap через Photon, безкоштовний сервіс, до якого звертається цей сервер: надсилаються лише шукані слова, ніколи не той, хто запитує. Відповідь показує їх на карті; її вулиці надходять з OpenFreeMap, до якого браузер звертається сам, щойно людина натиснула «Показати вулиці»."
@@ -87947,6 +88350,10 @@
           "name": "Погода",
           "about": "Зараз і на найближчі дні, у вибраному вами місті."
         },
+        "currencies": {
+          "name": "Валюти",
+          "about": "Конвертує суму у вибрані вами валюти за курсами на поточний день."
+        },
         "links": {
           "name": "Ярлики",
           "about": "Сайти, які ви часто відкриваєте, за один клік."
@@ -88066,6 +88473,15 @@
           "storm": "Гроза"
         }
       },
+      "rates": {
+        "amount": "Сума",
+        "amountAbout": "Та, з якої починає віджет. Ви можете будь-коли ввести в нього іншу.",
+        "from": "Валюта суми",
+        "into": "Конвертовано в",
+        "intoAbout": "Валюти, курси яких публікує Європейський центральний банк.",
+        "intoChoose": "Виберіть валюти",
+        "source": "Європейський центральний банк, {day}"
+      },
       "countdown": {
         "today": "Сьогодні",
         "left": "{days, plural, one {день залишився} few {дні залишилося} many {днів залишилося} other {дня залишилося}}",
@@ -88165,6 +88581,7 @@
         "outdatedBody": "Ви змінили сторінку відтоді. Відвідувачі все ще бачать версію від {day}.",
         "update": "Показати нову версію",
         "noWeather": "Зараз не вдається отримати дані про погоду.",
+        "noRates": "Курси валют зараз неможливо прочитати.",
         "mine": "Мої сторінки в інтернеті",
         "noEnd": "Без останнього дня",
         "domain": "Адреса",
@@ -88342,7 +88759,8 @@
         "whose": "Звідки воно береться",
         "own": {
           "place": "Місто",
-          "date": "День"
+          "date": "День",
+          "number": "Сума"
         },
         "shared": "Дані сторінки",
         "followed": "Яке саме",
