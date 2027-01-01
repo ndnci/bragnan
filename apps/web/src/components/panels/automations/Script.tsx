@@ -37,6 +37,7 @@ import { Notice } from "../../Notice";
 import { Card, ListSkeleton, useNotify } from "../ui";
 import { SimpleBuilder } from "./Editor";
 import { PastLimits } from "./PastLimits";
+import { Rules } from "./Rules";
 import { describeTrigger } from "./describe";
 
 type Use = { tool: string; name?: string; operation?: string; per_day?: number };
@@ -418,6 +419,7 @@ export function ScriptAutomation({
   const remove = useDeleteAutomation();
   const [editing, setEditing] = useState(false);
   const active = a.status === "active";
+  const config = a.action_config as { past_limits?: boolean; rules?: string };
   const approved = versions.data?.find((v) => v.status === "approved");
   const runReason = !active ? t("runPaused") : a.script_version == null ? t("script.runNotApproved") : null;
   return (
@@ -527,13 +529,17 @@ export function ScriptAutomation({
               }
             />
             {approved.max_wakes_per_day > 0 && (
-              <PastLimits
-                on={(a.action_config as { past_limits?: boolean }).past_limits !== false}
-                busy={past.isPending}
-                onChange={(on) =>
-                  past.mutate({ id: a.id, on }, { onSuccess: () => notify.saved(), onError: notify.error })
-                }
-              />
+              <>
+                <PastLimits
+                  on={config.past_limits !== false}
+                  busy={past.isPending}
+                  onChange={(on) =>
+                    past.mutate({ id: a.id, on }, { onSuccess: () => notify.saved(), onError: notify.error })
+                  }
+                />
+                {/* Changed in a conversation meanwhile: what is written there now. */}
+                <Rules key={config.rules} id={a.id} rules={config.rules ?? ""} />
+              </>
             )}
           </div>
         ) : (

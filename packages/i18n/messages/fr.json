@@ -2464,6 +2464,8 @@
         "goal_new": "Nouvel objectif",
         "prompt_now": "Demande actuelle",
         "prompt_new": "Nouvelle demande",
+        "rules_now": "Vos instructions actuelles",
+        "rules_new": "Vos nouvelles instructions",
         "title_now": "Titre actuel",
         "notes_now": "Notes actuelles",
         "notes_new": "Nouvelles notes",
@@ -5777,6 +5779,11 @@
       "label": "Dépasser les limites d’une demande",
       "help": "À une limite d’étapes, d’actions, de jetons ou de temps, il continue tout seul, {count, plural, one {une fois} other {jusqu’à # fois}}, au lieu de s’arrêter avec ce qu’il a : personne n’est là pour lui en donner plus. À chaque fois, il peut en utiliser autant à nouveau, donc cela peut coûter plus cher. Les budgets l’arrêtent toujours.",
       "forbidden": "Un administrateur a décidé qu’aucune demande ne dépasse une limite. Elle s’arrête là, avec ce qu’elle a."
+    },
+    "rules": {
+      "label": "Vos instructions",
+      "help": "Comment vous voulez que le travail soit fait chaque fois que le programme réveille Bragnan : le script à utiliser, le ton, ce qui ne doit jamais manquer. Bragnan les lit à chaque fois, et elles passent avant ce que le programme demande. Vous pouvez aussi le dire dans une conversation : Bragnan l’écrit ici une fois que vous approuvez.",
+      "placeholder": "L’image est toujours faite avec le script du dossier Couvertures, jamais avec un modèle d’image."
     },
     "counts": {
       "done": "{count, plural, one {# réussie} other {# réussies}}",
@@ -14064,7 +14071,7 @@
       "confirm_credential": "Dit comment une inscription s’est passée : le nouvel identifiant reste dans votre coffre si elle a réussi, et en est retiré si le site l’a refusée.",
       "create_automation": "Configure quelque chose qui se produit sans vous : selon un calendrier, une fois à une date, lorsqu’une tâche est créée, terminée ou attribuée, lorsque vous écrivez certains mots à Bragnan, ou lorsque quelque chose se produit dans un service que vous avez connecté. Il peut ensuite demander quelque chose à Bragnan, ajouter une tâche ou vous notifier. Vous approuvez chaque automatisation avant qu’elle ne démarre.",
       "read_automation": "Lit une de vos automatisations : ses réglages, son programme, comment ses dernières exécutions se sont terminées, ce qu’elles ont répondu ou imprimé, et la modification qui attend votre réponse. Il ne change rien.",
-      "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, que vous ne soyez informé que de ce qui est nouveau, qu’elle dépasse les limites d’une demande, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque changement avant qu’il soit effectué. Il n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
+      "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, vos instructions pour celle qui exécute un programme, le fait de n’être informé que de ce qui est nouveau ou de dépasser les limites d’une demande, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque changement avant qu’il ne soit fait. Il n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
       "finish_later": "Une automatisation qui doit attendre un moment plus propice, comme le matin, reprend son travail à ce moment-là, dans un délai de {$putOffDays} jours. Elle conserve les mêmes autorisations et le même budget, et ne crée jamais une autre automatisation. Le même travail peut être reporté {$putOffTimes} fois de suite. Ce qui est en attente se trouve dans l’historique de l’automatisation, où vous pouvez le démarrer maintenant ou l’annuler.",
       "set_morning_brief": "Définit l’heure et les jours de votre résumé du matin, ce qu’il examine (calendrier, tâches, rappels, e-mails, la boîte de réception de Bragnan), ce que vous voulez de plus, et s’il dépasse les limites d’une demande, ou le met en pause. Il y en a un pour chaque personne. Vous approuvez chaque changement avant qu’il s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
       "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et s’exécute tout seul selon un planning. Il s’exécute de manière isolée et n’accède qu’aux sites listés. Lorsqu’il a besoin de logiciels installés, de fichiers persistants ou de plus d’une minute, il s’exécute à côté de votre atelier, qu’il peut lire sans jamais le modifier. Il peut aussi utiliser Bragnan tout seul : lire ou remplir un de vos tableaux, créer une tâche, lire un fichier, appeler un service que vous avez connecté. Chacune de ces actions figure sur la carte que vous approuvez, avec le nombre de fois par jour pour ce qui sort de Bragnan, et il ne peut rien faire d’autre : jamais supprimer définitivement, payer, ouvrir votre coffre ni modifier vos réglages. Vous lisez le programme et l’approuvez avant sa première exécution. Il vient avec de petites vérifications de ce qu’il doit faire, que vous pouvez lire aussi.",

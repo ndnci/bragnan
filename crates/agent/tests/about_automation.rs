@@ -320,3 +320,51 @@ async fn under_always_the_test_of_a_version_within_the_limits_is_not_asked_about
         .unwrap();
     assert!(alone.is_none(), "even once its test passed");
 }
+
+#[tokio::test]
+async fn how_the_work_is_done_is_written_in_the_automation() {
+    let db = fresh_db().await;
+    let me = ada(&db).await;
+    let asks = create(&db, me).await;
+    let new: Definition = serde_json::from_value(json!({
+        "name": "New songs", "trigger": "manual", "action": "script", "action_config": {}
+    }))
+    .unwrap();
+    let mut tx = db.scoped(me).await.unwrap();
+    let runs_a_program = automations::create(&mut tx, &new, true, OffsetDateTime::now_utc())
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let job = asked(&db, me, runs_a_program.id, "Always with cover.py").await;
+    let c = ctx(&db, me, job.run_id).await;
+    let tools = Registry::builtin();
+    let change = tools.get(CHANGE_AUTOMATION).unwrap();
+
+    // The request of any other automation says it.
+    let args = json!({ "automation_id": asks.id, "rules": "Always with cover.py" });
+    assert!(change.refusal(&c, &args).await.unwrap().told.contains("prompt"));
+
+    let args = json!({ "automation_id": runs_a_program.id, "rules": "Make the cover with cover.py, never with a model." });
+    assert!(change.refusal(&c, &args).await.is_none());
+    let shown = change.approval_shown(&c, &args).await.unwrap();
+    assert!(
+        shown.contains(&Shown::text(
+            "rules_new",
+            "Make the cover with cover.py, never with a model."
+        )),
+        "{shown:?}"
+    );
+    change.call(c.clone(), args).await.unwrap();
+    let kept = get(&db, me, runs_a_program.id).await.action_config;
+    assert_eq!(
+        kept,
+        json!({ "rules": "Make the cover with cover.py, never with a model." })
+    );
+    let out = tools
+        .get(READ_AUTOMATION)
+        .unwrap()
+        .call(c, json!({ "automation_id": runs_a_program.id }))
+        .await
+        .unwrap();
+    assert!(out.content.contains("cover.py"), "{}", out.content);
+}

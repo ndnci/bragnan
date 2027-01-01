@@ -3265,6 +3265,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/automations/{id}/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * How the person wants the work done each time the program of an automation wakes the assistant, such as "the picture is
+         *     always made with the script of my folder Covers". Told with every wake, and no new version of the program is needed.
+         */
+        put: operations["setAutomationRules"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/automations/{id}/run": {
         parameters: {
             query?: never;
@@ -14890,7 +14910,8 @@ export interface components {
              *     works with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false
              *     ends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,
              *     due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
-             *     `notify`: `{title, body?, priority?}`.
+             *     `notify`: `{title, body?, priority?}`; `script`: `{past_limits?, rules?}` (`rules`: how the person wants the work done each
+             *     time the program wakes the assistant).
              */
             action_config: Record<string, never>;
             catch_up?: components["schemas"]["AutomationCatchUp"];
@@ -24674,6 +24695,10 @@ export interface components {
             /** Format: date-time */
             last_seen_at: string;
             user_agent?: string | null;
+        };
+        SetAutomationRules: {
+            /** @description In the person's own words; null or empty: none. */
+            rules?: string | null;
         };
         SetAvatarRequest: {
             /**
@@ -35888,6 +35913,47 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setAutomationRules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAutomationRules"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Automation"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

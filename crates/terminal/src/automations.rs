@@ -196,6 +196,10 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
     if !asked.is_empty() {
         lines.push(format!("Asks Bragnan: {}", clean(asked)));
     }
+    let rules = text(&a["action_config"], "rules");
+    if !rules.is_empty() {
+        lines.push(format!("Your instructions, read at each wake: {}", clean(rules)));
+    }
     if a["script_pending"] == true {
         lines.push(format!(
             "A program waits for you: bragnan automations approve {}",
@@ -278,6 +282,39 @@ pub async fn limits(client: &mut Client, said: &str, past: bool, out: Out) -> Re
             "It goes on past the limits of one request, as often as the instance allows. Your budgets still stop it."
         } else {
             "It stops at the limits of one request, with what it has."
+        },
+    );
+    Ok(())
+}
+
+/// How the person wants its work done each time its program wakes Bragnan: shown, written again, or taken away.
+pub async fn rules(client: &mut Client, said: &str, words: &[String], none: bool, out: Out) -> Result<()> {
+    let a = one(client, said).await?;
+    let words = words.join(" ");
+    if words.trim().is_empty() && !none {
+        let there = text(&a["action_config"], "rules");
+        out.done(
+            &a,
+            &match there.is_empty() {
+                true => format!(
+                    "No instructions. Write them: bragnan automations rules {} \"Always with a picture\"",
+                    tail(text(&a, "id"))
+                ),
+                false => clean(there),
+            },
+        );
+        return Ok(());
+    }
+    let wanted = if none { Value::Null } else { json!(words) };
+    let now = client
+        .put(&path_of(&a, "/rules"), &json!({ "rules": wanted }))
+        .await?;
+    out.done(
+        &now,
+        if none {
+            "It has no instructions of yours any more."
+        } else {
+            "Kept. Bragnan reads them each time the program wakes it."
         },
     );
     Ok(())

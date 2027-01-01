@@ -2464,6 +2464,8 @@
         "goal_new": "Nytt mål",
         "prompt_now": "Förfrågan nu",
         "prompt_new": "Ny förfrågan",
+        "rules_now": "Dina nuvarande instruktioner",
+        "rules_new": "Dina nya instruktioner",
         "title_now": "Titel nu",
         "notes_now": "Anteckningar nu",
         "notes_new": "Nya anteckningar",
@@ -5777,6 +5779,11 @@
       "label": "Gå förbi gränserna för en förfrågan",
       "help": "Vid en gräns för steg, åtgärder, tokens eller tid fortsätter den av sig själv, {count, plural, one {en gång} other {upp till # gånger}}, i stället för att stanna med det den har: ingen är där för att ge den mer. Varje gång kan den använda lika mycket igen, så det kan kosta mer. Budgetarna stoppar den fortfarande.",
       "forbidden": "En administratör har beslutat att ingen förfrågan går förbi en gräns. Den stannar där, med det den har."
+    },
+    "rules": {
+      "label": "Dina instruktioner",
+      "help": "Hur du vill att arbetet ska göras varje gång programmet väcker Bragnan: skriptet som ska användas, tonen, vad som aldrig får saknas. Bragnan läser dem varje gång, och de kommer före det som programmet ber om. Du kan också säga det i en konversation: Bragnan skriver det här när du godkänner.",
+      "placeholder": "Bilden görs alltid med skriptet i mappen Covers, aldrig med en bildmodell."
     },
     "counts": {
       "done": "{count} klara",
@@ -14064,7 +14071,7 @@
       "confirm_credential": "Berättar hur en registrering gick: den nya inloggningen stannar i ditt valv om det fungerade, och tas bort om webbplatsen avvisade den.",
       "create_automation": "Skapar något som händer utan dig: enligt schema, en gång vid ett datum, när en uppgift skapas, slutförs eller tilldelas, när du skriver vissa ord till Bragnan, eller när något händer i en tjänst du kopplat. Den kan sedan fråga Bragnan något, lägga till en uppgift eller meddela dig. Du godkänner varje automatisering innan den startar.",
       "read_automation": "Läser en av dina automatiseringar: dess inställningar, dess program, hur dess senaste körningar slutade, vad de svarade eller skrev ut, och ändringen som väntar på ditt svar. Den ändrar ingenting.",
-      "change_automation": "Ändrar namnet, förfrågan, tiden eller orden för en automatisering, om du bara hör om det som är nytt, om den går förbi gränserna för en förfrågan, eller pausar den och slår på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program och accepterar aldrig å dina vägnar en ändring som Bragnan föreslår.",
+      "change_automation": "Ändrar namnet, förfrågan, tiden eller orden i en automatisering, dina instruktioner för en som kör ett program, om du bara hör om det som är nytt, om den går förbi gränserna för en förfrågan, eller pausar den och slår på den igen. Du ser vad den var och vad den blir, och godkänner varje ändring innan den görs. Den godkänner aldrig ett program och accepterar aldrig åt dig en ändring som Bragnan föreslår.",
       "finish_later": "En automatisering som måste vänta på en bättre tid, till exempel på morgonen, tar upp sitt arbete igen då, inom {$putOffDays} dagar. Den behåller samma behörigheter och samma budget och skapar aldrig en ny automatisering. Samma arbete kan skjutas upp {$putOffTimes} gånger i rad. Det som väntar finns i automatiseringens historik, där du kan starta det nu eller avbryta det.",
       "set_morning_brief": "Ställer in tiden och dagarna för din morgonbrief, vad den tittar på (kalender, uppgifter, påminnelser, e-post, Bragnans inkorg), vad du vill ha mer av, och om den går förbi gränserna för en förfrågan, eller pausar den. Det finns en för varje person. Du godkänner varje ändring innan den tillämpas, och varje brief är en förfrågan till din modell. Den tar aldrig bort din brief eller dess historik: det gör du på dess skärm.",
       "create_automation_script": "Skriver ett litet program som bevakar något åt dig, till exempel ett pris, ett lager eller nya jobbannonser, och körs av sig självt enligt ett schema. Det körs isolerat och når bara de listade webbplatserna. När det behöver installerad programvara, filer som stannar kvar eller mer än en minut körs det bredvid din verkstad, som det kan läsa men aldrig ändra. Det kan även använda Bragnan på egen hand: läsa eller fylla i en av dina tabeller, skapa en uppgift, läsa en fil, anropa en tjänst du har anslutit. Var och en av dessa listas på kortet du godkänner, med hur många gånger om dagen för det som lämnar Bragnan, och det kan inte göra något annat: aldrig radera permanent, betala, öppna valvet eller ändra dina inställningar. Du läser programmet och godkänner det innan det någonsin körs. Det kommer med små kontroller av vad det måste göra, som du också kan läsa.",

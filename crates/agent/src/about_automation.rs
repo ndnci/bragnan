@@ -30,7 +30,7 @@ pub fn guide(automation: Uuid) -> String {
         "\nThe user started this conversation from the screen of one of their automations, automation_id {automation}: what \
          they ask is about it, even when they do not name it. Before you answer, read it with {READ_AUTOMATION}: its \
          settings and its last runs, with their errors. To repair it, find first why it failed, in what the runs say. Then \
-         make the smallest change that does what they ask: {CHANGE_AUTOMATION} for its request, its time or its pause, \
+         make the smallest change that does what they ask: {CHANGE_AUTOMATION} for its request, its time, its pause or the rules of how you do your part, \
          {UPDATE} for the code of a program (try it with {TEST} when you can), {SET_BRIEF} for the morning brief. The user is \
          shown each change and decides: call the tool, do not ask in words first. When the cause is elsewhere (a service that \
          is not connected, a site that refuses, a list that was deleted), change nothing: say so, and what to do. When there \

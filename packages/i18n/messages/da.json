@@ -2464,6 +2464,8 @@
         "goal_new": "Nyt mål",
         "prompt_now": "Anmodning nu",
         "prompt_new": "Ny anmodning",
+        "rules_now": "Dine nuværende instruktioner",
+        "rules_new": "Dine nye instruktioner",
         "title_now": "Titel nu",
         "notes_now": "Noter nu",
         "notes_new": "Nye noter",
@@ -5777,6 +5779,11 @@
       "label": "Gå forbi grænserne for én anmodning",
       "help": "Ved en grænse for trin, handlinger, tokens eller tid fortsætter den af sig selv, {count, plural, one {én gang} other {op til # gange}}, i stedet for at stoppe med det, den har: der er ingen til at give den mere. Hver gang kan den bruge lige så meget igen, så det kan koste mere. Budgetterne stopper den stadig.",
       "forbidden": "En administrator har besluttet, at ingen anmodning går forbi en grænse. Den stopper der med det, den har."
+    },
+    "rules": {
+      "label": "Dine instruktioner",
+      "help": "Hvordan du vil have arbejdet udført, hver gang programmet vækker Bragnan: det script, der skal bruges, tonen, og hvad der aldrig må mangle. Bragnan læser dem hver gang, og de kommer før det, programmet beder om. Du kan også sige det i en samtale: Bragnan skriver det her, når du godkender.",
+      "placeholder": "Billedet laves altid med scriptet i mappen Covers, aldrig med en billedmodel."
     },
     "counts": {
       "done": "{count} færdige",
@@ -14064,7 +14071,7 @@
       "confirm_credential": "Fortæller, hvordan en tilmelding gik: det nye login forbliver i din boks, hvis det virkede, og fjernes, hvis webstedet afviste det.",
       "create_automation": "Opsætter noget, der sker uden dig: efter en tidsplan, én gang på en dato, når en opgave oprettes, fuldføres eller tildeles, når du skriver bestemte ord til Bragnan, eller når noget sker i en tjeneste, du har tilsluttet. Den kan derefter spørge Bragnan om noget, tilføje en opgave eller underrette dig. Du godkender hver automation, før den starter.",
       "read_automation": "Læser en af dine automationer: dens indstillinger, dens program, hvordan dens sidste kørsler endte, hvad de svarede eller udskrev, og den ændring, der venter på dit svar. Den ændrer intet.",
-      "change_automation": "Ændrer navnet, anmodningen, tiden eller ordene i en automatisering, om du kun hører om det nye, om den går forbi grænserne for én anmodning, eller sætter den på pause og tænder den igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program og accepterer aldrig på dine vegne en ændring, som Bragnan foreslår.",
+      "change_automation": "Ændrer navnet, anmodningen, tidspunktet eller ordene i en automatisering, dine instruktioner til en automatisering, der kører et program, om du kun hører om det nye, om den går ud over grænserne for én anmodning, eller om den sættes på pause og tændes igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program og accepterer aldrig på dine vegne en ændring, som Bragnan foreslår.",
       "finish_later": "En automatisering, der skal vente på et bedre tidspunkt, f.eks. om morgenen, tager sit arbejde op igen på det tidspunkt, inden for {$putOffDays} dage. Den beholder de samme tilladelser og det samme budget og opretter aldrig en ny automatisering. Det samme arbejde kan udsættes {$putOffTimes} gange i træk. Det, der venter, står i automatiseringens historik, hvor du kan starte det nu eller annullere det.",
       "set_morning_brief": "Indstiller tidspunktet og dagene for dit morgenoverblik, hvad det ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke), hvad du ønsker mere af, og om det går forbi grænserne for én anmodning, eller sætter det på pause. Der er ét for hver person. Du godkender hver ændring, før den gælder, og hvert overblik er en anmodning til din model. Det fjerner aldrig dit overblik eller dets historik: det gør du på dets skærm.",
       "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Det kan også bruge Bragnan af sig selv: læse eller udfylde en af dine tabeller, oprette en opgave, læse en fil, kalde en tjeneste, du har tilknyttet. Hver af disse er listet på kortet, du godkender, med hvor mange gange om dagen for det, der forlader Bragnan, og det kan intet andet: aldrig slette for altid, betale, åbne din boks eller ændre dine indstillinger. Du læser programmet og godkender det, før det nogensinde kører. Det leveres med små kontroller af, hvad det skal gøre, som du også kan læse.",

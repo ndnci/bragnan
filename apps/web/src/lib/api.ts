@@ -3390,6 +3390,16 @@ export function useSetAutomationPastLimits() {
   });
 }
 
+/** How the person wants the work done each time its program wakes Bragnan (ADR-0296). */
+export function useSetAutomationRules() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, rules }: { id: string; rules: string | null }) =>
+      unwrap(api.PUT("/api/v1/automations/{id}/rules", { params: { path: { id } }, body: { rules } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
+  });
+}
+
 /** Puts automations in the morning brief, or keeps them apart (ADR-0250). */
 export function useSetAutomationsInBrief() {
   const qc = useQueryClient();

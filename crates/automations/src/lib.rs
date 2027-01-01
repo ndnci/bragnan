@@ -176,7 +176,8 @@ pub struct Definition {
     /// works with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false
     /// ends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,
     /// due_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);
-    /// `notify`: `{title, body?, priority?}`.
+    /// `notify`: `{title, body?, priority?}`; `script`: `{past_limits?, rules?}` (`rules`: how the person wants the work done each
+    /// time the program wakes the assistant).
     #[schema(value_type = Object)]
     pub action_config: Value,
     #[serde(default)]
@@ -378,6 +379,19 @@ fn str_field(cfg: &Value, key: &str) -> Option<String> {
 /// Checks an action's configuration and returns its normalized form.
 /// The longest request an automation makes. Those of other agents are long.
 pub const MAX_PROMPT: usize = 20_000;
+/// The rules of an automation that runs a program ([`care::rules`]): they are read at each wake.
+pub const MAX_RULES: usize = 4_000;
+
+/// What is wrong with rules, if something is: they are told to the model, which never sees a secret.
+fn wrong_rules(rules: &str) -> Option<&'static str> {
+    if rules.chars().count() > MAX_RULES {
+        Some("too_long")
+    } else if bragnan_core::redact::looks_like_secret(rules) {
+        Some("contains_secret")
+    } else {
+        None
+    }
+}
 
 fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Value {
     let field = |k: &str| format!("action_config.{k}");
@@ -459,8 +473,19 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             json!({ "title": title, "body": body, "priority": priority })
         }
         // The program and its settings are versions of their own (see [`script`]); it may wake the assistant.
-        Action::Script if !care::past_limits(cfg) => json!({ "past_limits": false }),
-        Action::Script => json!({}),
+        Action::Script => {
+            let mut kept = json!({});
+            if !care::past_limits(cfg) {
+                kept["past_limits"] = json!(false);
+            }
+            if let Some(rules) = care::rules(cfg) {
+                if let Some(code) = wrong_rules(rules) {
+                    errors.push(fe(&field("rules"), code));
+                }
+                kept["rules"] = json!(rules);
+            }
+            kept
+        }
     }
 }
 
@@ -1181,8 +1206,32 @@ async fn seen(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
         .map(|_| ())
 }
 
-/// Pauses: nothing runs, queued runs are cancelled. Resuming computes the next run from now
-/// (missed occurrences while paused are not caught up).
+/// How the person wants its work done ([`care::rules`]); nothing takes the rules away. Only for one that runs a program: the
+/// request of any other says it.
+pub async fn set_rules(tx: &mut Tx, id: Uuid, rules: Option<&str>) -> Result<Automation, Error> {
+    let rules = rules.map(str::trim).filter(|r| !r.is_empty());
+    if let Some(code) = rules.and_then(wrong_rules) {
+        return Err(Error::field("rules", code));
+    }
+    if get(tx, id).await?.action != Action::Script {
+        return Err(Error::field("rules", "invalid"));
+    }
+    let changed = sqlx::query(
+        "UPDATE automations SET action_config = CASE WHEN $2::text IS NULL THEN action_config - 'rules'
+                ELSE action_config || jsonb_build_object('rules', $2::text) END, updated_at = now()
+         WHERE id = $1 AND user_id = app_user()",
+    )
+    .bind(id)
+    .bind(rules)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if changed.rows_affected() == 0 {
+        return Err(Error::not_found());
+    }
+    get(tx, id).await
+}
+
 /// Whether its requests go on past the limits the instance sets for one request ([`care::past_limits`]).
 pub async fn set_past_limits(tx: &mut Tx, id: Uuid, on: bool) -> Result<Automation, Error> {
     let changed = sqlx::query(
@@ -1201,6 +1250,8 @@ pub async fn set_past_limits(tx: &mut Tx, id: Uuid, on: bool) -> Result<Automati
     get(tx, id).await
 }
 
+/// Pauses: nothing runs, queued runs are cancelled. Resuming computes the next run from now
+/// (missed occurrences while paused are not caught up).
 pub async fn set_paused(
     tx: &mut Tx,
     id: Uuid,
