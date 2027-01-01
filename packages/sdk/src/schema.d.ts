@@ -23791,6 +23791,11 @@ export interface components {
              * @description Minutes it worked so far, pauses and waits not counted.
              */
             worked_min: number;
+            /**
+             * Format: int64
+             * @description The same, in seconds.
+             */
+            worked_secs: number;
         };
         RunEventDto: {
             /** Format: date-time */

@@ -26,14 +26,16 @@ it("every kind of work has its name", () => {
 
 it("a request is slow past twice the usual, or ten minutes without a start", () => {
   const at = Date.parse("2026-12-22T10:00:00Z");
-  const run = { status: "running", research: false, created_at: "2026-12-22T10:00:00Z" };
   const minutes = (n: number) => at + n * 60_000;
-  expect(isSlow(run, minutes(29))).toBe(false);
-  expect(isSlow(run, minutes(31))).toBe(true);
-  expect(isSlow({ ...run, research: true }, minutes(31))).toBe(false);
+  const run = { status: "running", research: false, worked: 29 * 60, queuedAt: "2026-12-22T10:00:00Z" };
+  // Asked yesterday, stopped, taken up again this morning: only what it worked counts.
+  expect(isSlow(run, minutes(900))).toBe(false);
+  expect(isSlow({ ...run, worked: 31 * 60 }, minutes(31))).toBe(true);
+  expect(isSlow({ ...run, worked: 31 * 60, research: true }, minutes(31))).toBe(false);
+  expect(isSlow({ ...run, status: "queued" }, minutes(9))).toBe(false);
   expect(isSlow({ ...run, status: "queued" }, minutes(11))).toBe(true);
   // Waiting for the person is nobody's fault.
-  expect(isSlow({ ...run, status: "waiting_user" }, minutes(900))).toBe(false);
+  expect(isSlow({ ...run, status: "waiting_user", worked: 900 * 60 }, minutes(900))).toBe(false);
 });
 
 it("finds work by its name or whose it is, and puts what runs first", () => {

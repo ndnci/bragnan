@@ -423,7 +423,9 @@ function Now({
         <BlockedNote blocked={held.blocked} since={held.since} className="mt-2" />
       ) : (
         (phase === "queued" || phase === "running") &&
-        !view.cancelRequested && <SlowNote runId={runId} phase={phase} />
+        !view.cancelRequested && (
+          <SlowNote runId={runId} phase={phase} work={view.work} queuedAt={view.queuedAt} />
+        )
       )}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}
     </>

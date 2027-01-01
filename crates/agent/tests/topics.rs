@@ -13,6 +13,8 @@ use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_memory::contexts;
 use common::{env, seed};
+use serde_json::json;
+use time::OffsetDateTime;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
@@ -237,4 +239,74 @@ async fn moving_a_request_by_hand_is_remembered_unless_it_is_turned_off() {
         assert_eq!(all[0].context_id, garden);
         assert!(all[0].refused_new, "the first one, not a new one");
     }
+}
+
+/// What the program of an automation found says what one of its runs is about, not what the automation is for.
+#[tokio::test]
+async fn the_runs_of_an_automation_share_a_topic_named_after_it() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let create = async |name: &str, goal: &str| {
+        let d = serde_json::from_value(json!({
+            "name": name, "goal": goal, "trigger": "manual", "action": "agent_run",
+            "action_config": { "prompt": "Say what is new." },
+        }))
+        .unwrap();
+        let mut tx = db.scoped(ada).await.unwrap();
+        let a = bragnan_automations::create(&mut tx, &d, false, OffsetDateTime::now_utc())
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        a.id
+    };
+    // A run of it, which found `text`.
+    let run = async |automation: Uuid, text: &str| {
+        let id = Uuid::now_v7();
+        sqlx::query(
+            "INSERT INTO automation_runs (id, tenant_id, automation_id, user_id, trigger, scheduled_for, dedup_key, status)
+             VALUES ($1, $2, $3, $4, 'manual', now(), 'manual:' || $1::text, 'running')",
+        )
+        .bind(id)
+        .bind(ada.tenant_id)
+        .bind(automation)
+        .bind(ada.user_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+        let with = StartRun {
+            automation: Some((automation, id)),
+            new_topic: true,
+            ..StartRun::default()
+        };
+        let r = start(&db, ada, text, with).await;
+        work(&db, ada, &r).await
+    };
+    let title = async |id: Uuid| {
+        let mut tx = db.scoped(ada).await.unwrap();
+        contexts::get(&mut tx, id).await.unwrap().title
+    };
+    let news = create("News of the choir", "Tell me what the choir published").await;
+    let first = run(news, "The colours of the home page are brighter now").await;
+    let choir = first.context_id.expect("filed");
+    assert_eq!(title(choir).await, "News of the choir");
+    let second = run(news, "Plant tomatoes along the south fence in April").await;
+    assert_eq!(second.context_id, Some(choir));
+
+    // Another one that found the same thing is not about the same thing.
+    let garden = create("Frost alert", "Warn me before a frosty night").await;
+    let cold = run(garden, "The colours of the home page are brighter now").await;
+    let frost = cold.context_id.expect("filed");
+    assert_eq!(title(frost).await, "Frost alert");
+
+    // Moved by hand, the next ones follow.
+    let mut tx = db.scoped(ada).await.unwrap();
+    sqlx::query("UPDATE runs SET context_id = $2 WHERE id = $1")
+        .bind(second.id)
+        .bind(frost)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let third = run(news, "A concert on Sunday").await;
+    assert_eq!(third.context_id, Some(frost));
 }

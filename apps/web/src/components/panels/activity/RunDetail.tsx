@@ -228,9 +228,8 @@ function Facts({
     });
 
   const minutes = limits?.time_limit_min ?? null;
-  const seconds = run.finished_at
-    ? Math.max(0, Math.round((Date.parse(run.finished_at) - Date.parse(run.created_at)) / 1000))
-    : null;
+  // What it worked: it may have waited for the person, or been stopped and taken up again the day after.
+  const seconds = run.finished_at ? (limits?.worked_secs ?? null) : null;
   if (minutes !== null && limits)
     facts.push({
       key: "duration",

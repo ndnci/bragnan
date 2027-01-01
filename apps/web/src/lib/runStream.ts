@@ -275,6 +275,8 @@ export interface RunView {
   guide: { id: string; steps: GuideStep[] } | null;
   /** What it thought, said and did on the way, and how long it worked (ADR-0236). */
   work: Work;
+  /** When it was last put in the queue, at first or to be taken up again. */
+  queuedAt: string | null;
   /** The check of its answer before it is given (ADR-0237). */
   check: Check | null;
 }
@@ -314,6 +316,7 @@ export const NOTHING_YET: RunView = {
   unseen: null,
   guide: null,
   work: NO_WORK,
+  queuedAt: null,
   check: null,
 };
 
@@ -787,6 +790,7 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         cancel_requested?: boolean;
         conclude?: boolean;
         accept_all?: boolean;
+        stopped_at?: string;
       };
       // Changed here or elsewhere: the message box shows it (`accepting.ts`).
       if (p.accept_all !== undefined) void qc.invalidateQueries({ queryKey: requestQuery(runId).queryKey });
@@ -796,7 +800,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
       setView((v) => ({
         ...v,
         phase,
-        work: withPhase(v.work, phase, event.created_at),
+        work: withPhase(v.work, phase, event.created_at, p.stopped_at),
+        queuedAt: phase === "queued" && typeof event.created_at === "string" ? event.created_at : v.queuedAt,
         writing: phase === "running" && v.writing,
         // Going on again: what stopped it is over.
         stopped: phase === "queued" || phase === "running" ? null : v.stopped,
