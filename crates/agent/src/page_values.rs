@@ -136,6 +136,16 @@ fn short(value: &Value, depth: usize, left: &mut usize) -> Value {
 mod tests {
     use super::*;
 
+    /// What is left of an answer: a place without its value is no part.
+    fn parts(value: &Value) -> usize {
+        match value {
+            Value::Null => 0,
+            Value::Array(all) => 1 + all.iter().map(parts).sum::<usize>(),
+            Value::Object(all) => 1 + all.values().map(parts).sum::<usize>(),
+            _ => 1,
+        }
+    }
+
     #[test]
     fn a_long_answer_is_cut_and_its_places_stay() {
         let answer = json!({ "stations": (0..500).map(|n| json!({ "level": n })).collect::<Vec<_>>(), "about": "x".repeat(900) });
@@ -152,7 +162,7 @@ mod tests {
         );
         let mut left = 5;
         let few = short(&answer, 0, &mut left);
-        assert!(left == 0 && few.to_string().len() < 200);
+        assert_eq!((left, parts(&few)), (0, 5));
     }
 
     #[test]
