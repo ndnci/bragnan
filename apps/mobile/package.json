@@ -36,7 +36,7 @@
     "@bragnan/wake": "workspace:*",
     "@formatjs/intl-listformat": "9.1.4",
     "@formatjs/intl-locale": "5.5.3",
-    "@formatjs/intl-pluralrules": "7.2.1",
+    "@formatjs/intl-pluralrules": "8.0.0",
     "@formatjs/intl-relativetimeformat": "13.0.6",
     "@kingstinct/react-native-healthkit": "16.2.0",
     "@react-native-community/slider": "5.2.1",
