@@ -34,6 +34,7 @@
     "@bragnan/reference": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@bragnan/wake": "workspace:*",
+    "@formatjs/intl-listformat": "9.1.4",
     "@formatjs/intl-locale": "5.5.3",
     "@formatjs/intl-pluralrules": "7.2.1",
     "@formatjs/intl-relativetimeformat": "13.0.6",

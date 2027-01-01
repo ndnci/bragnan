@@ -119,6 +119,9 @@ importers:
       '@bragnan/wake':
         specifier: workspace:*
         version: link:../../packages/wake
+      '@formatjs/intl-listformat':
+        specifier: 9.1.4
+        version: 9.1.4
       '@formatjs/intl-locale':
         specifier: 5.5.3
         version: 5.5.3

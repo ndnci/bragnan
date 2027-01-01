@@ -1,11 +1,13 @@
 /**
- * What the phone's JavaScript engine (Hermes) has not: the rules of plurals, and "3 days ago". Without
- * them a text with a plural shows its key. Loaded before anything that writes a text (app/_layout.tsx);
- * one line of data per language of the app, compared with the list by tests/intl.test.mjs.
+ * What the phone's JavaScript engine (Hermes) has not: the rules of plurals, "3 days ago" and "a, b and
+ * c". Without them a text with a plural shows its key, and a screen that writes a list does not open.
+ * Loaded before anything that writes a text (app/_layout.tsx); one line of data per language of the app,
+ * compared with the list by tests/intl.test.mjs, which also refuses a part of Intl that is not here.
  */
 import "@formatjs/intl-locale/polyfill.js";
 import "@formatjs/intl-pluralrules/polyfill.js";
 import "@formatjs/intl-relativetimeformat/polyfill.js";
+import "@formatjs/intl-listformat/polyfill.js";
 import "@formatjs/intl-pluralrules/locale-data/ar.js";
 import "@formatjs/intl-pluralrules/locale-data/az.js";
 import "@formatjs/intl-pluralrules/locale-data/da.js";
@@ -50,3 +52,25 @@ import "@formatjs/intl-relativetimeformat/locale-data/sv.js";
 import "@formatjs/intl-relativetimeformat/locale-data/tr.js";
 import "@formatjs/intl-relativetimeformat/locale-data/uk.js";
 import "@formatjs/intl-relativetimeformat/locale-data/zh.js";
+import "@formatjs/intl-listformat/locale-data/ar.js";
+import "@formatjs/intl-listformat/locale-data/az.js";
+import "@formatjs/intl-listformat/locale-data/da.js";
+import "@formatjs/intl-listformat/locale-data/de.js";
+import "@formatjs/intl-listformat/locale-data/en.js";
+import "@formatjs/intl-listformat/locale-data/es.js";
+import "@formatjs/intl-listformat/locale-data/fi.js";
+import "@formatjs/intl-listformat/locale-data/fr.js";
+import "@formatjs/intl-listformat/locale-data/hi.js";
+import "@formatjs/intl-listformat/locale-data/hy.js";
+import "@formatjs/intl-listformat/locale-data/it.js";
+import "@formatjs/intl-listformat/locale-data/ja.js";
+import "@formatjs/intl-listformat/locale-data/ka.js";
+import "@formatjs/intl-listformat/locale-data/ko.js";
+import "@formatjs/intl-listformat/locale-data/nb.js";
+import "@formatjs/intl-listformat/locale-data/nl.js";
+import "@formatjs/intl-listformat/locale-data/pt.js";
+import "@formatjs/intl-listformat/locale-data/ru.js";
+import "@formatjs/intl-listformat/locale-data/sv.js";
+import "@formatjs/intl-listformat/locale-data/tr.js";
+import "@formatjs/intl-listformat/locale-data/uk.js";
+import "@formatjs/intl-listformat/locale-data/zh.js";
