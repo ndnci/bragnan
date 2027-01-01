@@ -128,6 +128,8 @@
   "memory_tidy_title": "Your memory was looked over",
   "memory_tidy_asked": "Waiting for your answer: {count}",
   "memory_tidy_done": "Put together, because they said the same: {count}",
+  "topic_titles_title": "Topics have a better title",
+  "topic_titles_line": "“{from}” is now “{to}”.",
   "training_ready_title": "Training finished: {name}",
   "training_better": "The model does better than a guess on rows it never saw. Open it to read its report and use it.",
   "training_unsure": "With this table, it cannot be said that the model does better than a guess. Its report says why.",

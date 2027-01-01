@@ -216,8 +216,9 @@ static REMEMBER: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Saves a lasting fact, preference, decision or procedure about the user or people they \
                   know, as one short self-contained sentence. Set user_stated to true only when the user \
                   said it themselves in their message. Use fact_key (e.g. \"user.city\", \"anna.employer\") \
-                  for facts that have one current value, so a new value replaces the old one. Never use \
-                  this for passwords, keys, card numbers or other secrets.",
+                  for facts that have one current value, so a new value replaces the old one. How one of their \
+                  automations must do its work is written in the automation (change_automation), where each of \
+                  its runs reads it, not here. Never use this for passwords, keys, card numbers or other secrets.",
     parameters: json!({
         "type": "object",
         "properties": {

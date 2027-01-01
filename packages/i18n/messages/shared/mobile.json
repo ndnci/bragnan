@@ -319,6 +319,8 @@
         "goal_new": "New goal",
         "prompt_now": "Request now",
         "prompt_new": "New request",
+        "rules_now": "Your instructions now",
+        "rules_new": "Your new instructions",
         "title_now": "Title now",
         "notes_now": "Notes now",
         "notes_new": "New notes",
@@ -1397,7 +1399,7 @@
         },
         "memory_tidy": {
           "name": "Tidying the memory",
-          "about": "At night, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. A short request to the person's model, that counts in their spending limits."
+          "about": "At night, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. It also corrects the title of a topic that misleads, never one that the person chose. A short request to the person's model, that counts in their spending limits."
         },
         "contacts": {
           "name": "Contacts",
@@ -4390,6 +4392,8 @@
         "goal_new": "Nouvel objectif",
         "prompt_now": "Demande actuelle",
         "prompt_new": "Nouvelle demande",
+        "rules_now": "Vos instructions actuelles",
+        "rules_new": "Vos nouvelles instructions",
         "title_now": "Titre actuel",
         "notes_now": "Notes actuelles",
         "notes_new": "Nouvelles notes",
@@ -5468,7 +5472,7 @@
         },
         "memory_tidy": {
           "name": "Ranger la mémoire",
-          "about": "Une fois par semaine, Bragnan examine la mémoire de chaque personne : ce qui dit la même chose deux fois, ce qui se contredit, ce qui est fini. Il propose, et chaque personne répond, ou le laisse assembler tout seul ce qui dit la même chose. Une courte demande au modèle de la personne, qui compte dans ses limites de dépenses."
+          "about": "La nuit, Bragnan passe en revue les souvenirs de chaque personne : ce qui se répète deux fois, ce qui se contredit, ce qui est terminé. Il propose, et chaque personne répond, ou le laisse regrouper tout seul ce qui se répète. Il corrige aussi le titre d’un sujet qui induit en erreur, jamais celui que la personne a choisi. Une courte demande au modèle de la personne, qui compte dans ses limites de dépenses."
         },
         "contacts": {
           "name": "Contacts",
@@ -8461,6 +8465,8 @@
         "goal_new": "Nuevo objetivo",
         "prompt_now": "Solicitud actual",
         "prompt_new": "Nueva solicitud",
+        "rules_now": "Tus instrucciones actuales",
+        "rules_new": "Tus nuevas instrucciones",
         "title_now": "Título actual",
         "notes_now": "Notas actuales",
         "notes_new": "Nuevas notas",
@@ -9539,7 +9545,7 @@
         },
         "memory_tidy": {
           "name": "Ordenar la memoria",
-          "about": "Una vez a la semana, Bragnan revisa la memoria de cada persona: lo que dice lo mismo dos veces, lo que se contradice, lo que ya pasó. Propone y cada persona responde, o deja que junte por sí mismo lo que dice lo mismo. Una breve solicitud al modelo de la persona, que cuenta en sus límites de gasto."
+          "about": "Por la noche, Bragnan revisa la memoria de cada persona: lo que dice lo mismo dos veces, lo que se contradice, lo que ya terminó. Propone, y cada persona responde, o deja que él mismo reúna lo que dice lo mismo. También corrige el título de un tema que engaña, nunca uno que la persona eligió. Una breve solicitud al modelo de la persona, que cuenta en sus límites de gasto."
         },
         "contacts": {
           "name": "Contactos",
@@ -12532,6 +12538,8 @@
         "goal_new": "Nuovo obiettivo",
         "prompt_now": "Richiesta attuale",
         "prompt_new": "Nuova richiesta",
+        "rules_now": "Le tue istruzioni attuali",
+        "rules_new": "Le tue nuove istruzioni",
         "title_now": "Titolo attuale",
         "notes_now": "Note attuali",
         "notes_new": "Nuove note",
@@ -13610,7 +13618,7 @@
         },
         "memory_tidy": {
           "name": "Riordinare la memoria",
-          "about": "Una volta a settimana, Bragnan esamina la memoria di ogni persona: cosa dice la stessa cosa due volte, cosa si contraddice, cosa è finito. Propone e ogni persona risponde, o lascia che unisca da solo ciò che dice la stessa cosa. Una breve richiesta al modello della persona, che conta nei loro limiti di spesa."
+          "about": "Di notte, Bragnan esamina la memoria di ogni persona: ciò che dice la stessa cosa due volte, ciò che si contraddice, ciò che è finito. Propone, e ogni persona risponde, oppure lascia che metta insieme da solo ciò che dice la stessa cosa. Corregge anche il titolo di un argomento fuorviante, mai uno che la persona ha scelto. Una breve richiesta al modello della persona, che conta nei suoi limiti di spesa."
         },
         "contacts": {
           "name": "Contatti",
@@ -16603,6 +16611,8 @@
         "goal_new": "Neues Ziel",
         "prompt_now": "Aktuelle Anfrage",
         "prompt_new": "Neue Anfrage",
+        "rules_now": "Deine aktuellen Anweisungen",
+        "rules_new": "Deine neuen Anweisungen",
         "title_now": "Aktueller Titel",
         "notes_now": "Aktuelle Notizen",
         "notes_new": "Neue Notizen",
@@ -17681,7 +17691,7 @@
         },
         "memory_tidy": {
           "name": "Erinnerungen aufräumen",
-          "about": "Einmal pro Woche durchsucht Bragnan das Gedächtnis jeder Person: was zweimal dasselbe sagt, was sich widerspricht, was vorbei ist. Es macht Vorschläge, und jede Person antwortet oder lässt es von selbst zusammenlegen, was dasselbe sagt. Eine kurze Anfrage an das Modell der Person, die in deren Ausgabenlimits zählt."
+          "about": "Nachts sieht Bragnan durch, was es sich von jeder Person merkt: was zweimal dasselbe sagt, was sich selbst widerspricht, was vorbei ist. Es schlägt vor, und jede Person antwortet oder lässt es selbst zusammenfügen, was dasselbe sagt. Es korrigiert außerdem den Titel eines Themas, der in die Irre führt, niemals einen, den die Person gewählt hat. Eine kurze Anfrage an das Modell der Person, die in ihren Ausgabenlimits zählt."
         },
         "contacts": {
           "name": "Kontakte",
@@ -20674,6 +20684,8 @@
         "goal_new": "Nieuw doel",
         "prompt_now": "Huidig verzoek",
         "prompt_new": "Nieuw verzoek",
+        "rules_now": "Je instructies nu",
+        "rules_new": "Je nieuwe instructies",
         "title_now": "Huidige titel",
         "notes_now": "Huidige notities",
         "notes_new": "Nieuwe notities",
@@ -21752,7 +21764,7 @@
         },
         "memory_tidy": {
           "name": "Herinnering opruimen",
-          "about": "Eén keer per week bekijkt Bragnan de herinnering van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Het stelt voor, en elke persoon antwoordt, of laat het zelf samenvoegen wat hetzelfde zegt. Een kort verzoek aan het model van de persoon, dat meetelt in zijn uitgavenlimieten."
+          "about": "'s Nachts kijkt Bragnan naar het geheugen van elke persoon: wat twee keer hetzelfde zegt, wat zichzelf tegenspreekt, wat voorbij is. Hij doet een voorstel en elke persoon antwoordt, of laat hem zelf samenvoegen wat hetzelfde zegt. Hij corrigeert ook de titel van een onderwerp dat misleidt, nooit een titel die de persoon zelf heeft gekozen. Een kort verzoek aan het model van de persoon, dat meetelt in hun bestedingslimieten."
         },
         "contacts": {
           "name": "Contacten",
@@ -24745,6 +24757,8 @@
         "goal_new": "Novo objetivo",
         "prompt_now": "Pedido atual",
         "prompt_new": "Novo pedido",
+        "rules_now": "As suas instruções atuais",
+        "rules_new": "As suas novas instruções",
         "title_now": "Título atual",
         "notes_now": "Notas atuais",
         "notes_new": "Novas notas",
@@ -25823,7 +25837,7 @@
         },
         "memory_tidy": {
           "name": "Organização da memória",
-          "about": "Uma vez por semana, Bragnan revisa a memória de cada pessoa: o que diz o mesmo duas vezes, o que se contradiz, o que já passou. Ele propõe, e cada pessoa responde, ou deixa que ele junte sozinho o que diz o mesmo. Um pedido curto ao modelo da pessoa, que conta nos seus limites de gastos."
+          "about": "À noite, Bragnan revê a memória de cada pessoa: o que diz o mesmo duas vezes, o que se contradiz, o que já terminou. Propõe, e cada pessoa responde, ou deixa que ele junte por conta própria o que diz o mesmo. Também corrige o título de um tópico que induz em erro, nunca um que a pessoa escolheu. Um breve pedido ao modelo da pessoa, que conta nos limites de gastos dela."
         },
         "contacts": {
           "name": "Contactos",
@@ -28816,6 +28830,8 @@
         "goal_new": "Nytt mål",
         "prompt_now": "Förfrågan nu",
         "prompt_new": "Ny förfrågan",
+        "rules_now": "Dina nuvarande instruktioner",
+        "rules_new": "Dina nya instruktioner",
         "title_now": "Titel nu",
         "notes_now": "Anteckningar nu",
         "notes_new": "Nya anteckningar",
@@ -29894,7 +29910,7 @@
         },
         "memory_tidy": {
           "name": "Städa minnet",
-          "about": "En gång i veckan ser Bragnan över varje persons minne: vad som säger samma sak två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sätta ihop det som säger samma sak. En kort förfrågan till personens modell, som räknas i deras utgiftsgränser."
+          "about": "På natten går Bragnan igenom minnet av varje person: vad som sägs likadant två gånger, vad som motsäger sig självt, vad som är över. Den föreslår, och varje person svarar, eller låter den själv sammanställa det som sägs likadant. Den rättar också titeln på ett ämne som vilseleder, aldrig ett som personen har valt. En kort förfrågan till personens modell, som räknas i personens utgiftsgränser."
         },
         "contacts": {
           "name": "Kontakter",
@@ -32887,6 +32903,8 @@
         "goal_new": "Nyt mål",
         "prompt_now": "Anmodning nu",
         "prompt_new": "Ny anmodning",
+        "rules_now": "Dine nuværende instruktioner",
+        "rules_new": "Dine nye instruktioner",
         "title_now": "Titel nu",
         "notes_now": "Noter nu",
         "notes_new": "Nye noter",
@@ -33965,7 +33983,7 @@
         },
         "memory_tidy": {
           "name": "Rydder op i hukommelsen",
-          "about": "En gang om ugen ser Bragnan over hver persons hukommelse: hvad der siger det samme to gange, hvad der modsiger sig selv, hvad der er forbi. Den foreslår, og hver person svarer eller lader den selv sætte sammen, hvad der siger det samme. En kort anmodning til personens model, der tæller med i deres forbrugsgrænser."
+          "about": "Om natten gennemgår Bragnan hukommelsen for hver person: hvad der står to gange, hvad der modsiger sig selv, hvad der er forbi. Den foreslår, og hver person svarer, eller lader den selv samle det, der står to gange. Den retter også titlen på et emne, der vildleder, aldrig et, som personen selv har valgt. En kort anmodning til personens model, som tæller med i deres forbrugsgrænser."
         },
         "contacts": {
           "name": "Kontakter",
@@ -36958,6 +36976,8 @@
         "goal_new": "Nytt mål",
         "prompt_now": "Nåværende forespørsel",
         "prompt_new": "Ny forespørsel",
+        "rules_now": "Dine instruksjoner nå",
+        "rules_new": "Dine nye instruksjoner",
         "title_now": "Nåværende tittel",
         "notes_now": "Nåværende notater",
         "notes_new": "Nye notater",
@@ -38036,7 +38056,7 @@
         },
         "memory_tidy": {
           "name": "Rydde i minnet",
-          "about": "En gang i uken ser Bragnan over minnet til hver person: hva som sier det samme to ganger, hva som motsier seg selv, hva som er over. Den foreslår, og hver person svarer, eller lar den sette sammen av seg selv det som sier det samme. En kort forespørsel til personens modell, som teller i deres forbruksgrenser."
+          "about": "Om natten går Bragnan gjennom minnet til hver person: det som sier det samme to ganger, det som motsier seg selv, det som er over. Den foreslår, og hver person svarer, eller lar den selv sette sammen det som sier det samme. Den retter også tittelen på et emne som villeder, aldri en som personen har valgt. En kort forespørsel til personens modell, som teller med i forbruksgrensene til personen."
         },
         "contacts": {
           "name": "Kontakter",
@@ -41029,6 +41049,8 @@
         "goal_new": "Uusi tavoite",
         "prompt_now": "Nykyinen pyyntö",
         "prompt_new": "Uusi pyyntö",
+        "rules_now": "Ohjeesi nyt",
+        "rules_new": "Uudet ohjeesi",
         "title_now": "Nykyinen otsikko",
         "notes_now": "Nykyiset muistiinpanot",
         "notes_new": "Uudet muistiinpanot",
@@ -42107,7 +42129,7 @@
         },
         "memory_tidy": {
           "name": "Muistin siivoaminen",
-          "about": "Kerran viikossa Bragnan tarkistaa jokaisen henkilön muistin: mikä sanoo samaa kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Se ehdottaa, ja jokainen henkilö vastaa tai antaa sen yhdistää itsekseen sen, mikä sanoo samaa. Lyhyt pyyntö henkilön mallille, joka lasketaan hänen käyttörajoihinsa."
+          "about": "Öisin Bragnan käy läpi jokaisen henkilön muistin: mikä sanoo saman kahdesti, mikä on ristiriidassa itsensä kanssa, mikä on ohi. Se ehdottaa, ja jokainen henkilö vastaa tai antaa sen itse koota yhteen sen, mikä sanoo saman. Se korjaa myös harhaanjohtavan aiheen otsikon, mutta ei koskaan sellaista, jonka henkilö itse valitsi. Lyhyt pyyntö henkilön mallille, ja se lasketaan hänen kulutusrajoihinsa."
         },
         "contacts": {
           "name": "Yhteystiedot",
@@ -45100,6 +45122,8 @@
         "goal_new": "新目标",
         "prompt_now": "当前请求",
         "prompt_new": "新请求",
+        "rules_now": "您当前的指令",
+        "rules_new": "您的新指令",
         "title_now": "当前标题",
         "notes_now": "当前备注",
         "notes_new": "新备注",
@@ -46178,7 +46202,7 @@
         },
         "memory_tidy": {
           "name": "整理记忆",
-          "about": "每周一次，Bragnan 会查看每个人的记忆：哪些内容重复了，哪些自相矛盾，哪些已经过去。它会提出建议，每个人回答，或者让它自动合并相同的内容。这会向个人的模型发送一个短请求，计入其消费限额。"
+          "about": "夜间，Bragnan 会审视每个人的记忆：哪些内容重复说了两遍，哪些自相矛盾，哪些已经结束。它会提出建议，由每个人作答，或者允许它自行整合重复的内容。它还会纠正具有误导性的主题标题，但绝不会改动本人选择的标题。这会向该人的模型发送一个简短的请求，并计入其消费限额。"
         },
         "contacts": {
           "name": "联系人",
@@ -49171,6 +49195,8 @@
         "goal_new": "新しい目標",
         "prompt_now": "現在のリクエスト",
         "prompt_new": "新しいリクエスト",
+        "rules_now": "現在の指示",
+        "rules_new": "新しい指示",
         "title_now": "現在のタイトル",
         "notes_now": "現在のメモ",
         "notes_new": "新しいメモ",
@@ -50249,7 +50275,7 @@
         },
         "memory_tidy": {
           "name": "記憶の整理",
-          "about": "週に一度、Bragnanが各人の記憶を見直します：同じことを二度言っているもの、矛盾しているもの、終わったこと。提案を行い、各人が回答するか、同じことを言っているものを自動でまとめさせます。その人のモデルへの短いリクエストで、支出制限にカウントされます。"
+          "about": "夜になると、Bragnanは一人ひとりの記憶を見直します。二度同じことを言っているもの、矛盾しているもの、もう終わったもの。それは提案し、それぞれの人が答えるか、二度同じことを言っているものを自動でまとめさせます。また、誤解を招くトピックのタイトルを修正しますが、その人が選んだものには決して手を付けません。その人のモデルへの短いリクエストで、その人の利用上限にカウントされます。"
         },
         "contacts": {
           "name": "連絡先",
@@ -53242,6 +53268,8 @@
         "goal_new": "새 목표",
         "prompt_now": "현재 요청",
         "prompt_new": "새 요청",
+        "rules_now": "현재 지침",
+        "rules_new": "새 지침",
         "title_now": "현재 제목",
         "notes_now": "현재 메모",
         "notes_new": "새 메모",
@@ -54320,7 +54348,7 @@
         },
         "memory_tidy": {
           "name": "기억 정리",
-          "about": "일주일에 한 번, Bragnan이 각 사용자의 기억을 살펴봅니다: 두 번 같은 내용, 모순되는 내용, 지난 내용을 찾습니다. 제안을 하고 각 사용자가 응답하거나, 같은 내용을 자동으로 합치도록 할 수 있습니다. 사용자의 모델에 대한 짧은 요청이며, 사용량 제한에 포함됩니다."
+          "about": "밤이 되면 Bragnan은 각 사람의 기억을 살펴봅니다. 두 번 말한 것, 스스로 모순되는 것, 끝난 것을요. Bragnan은 제안하고, 각 사람이 답하거나 두 번 말한 것을 Bragnan이 스스로 정리하도록 맡깁니다. 또한 오해를 부르는 주제의 제목을 바로잡지만, 그 사람이 직접 선택한 제목에는 결코 그러지 않습니다. 해당 사람의 모델에 보내는 짧은 요청이며, 이는 그 사람의 사용 한도에 포함됩니다."
         },
         "contacts": {
           "name": "연락처",
@@ -57313,6 +57341,8 @@
         "goal_new": "الهدف الجديد",
         "prompt_now": "الطلب الحالي",
         "prompt_new": "الطلب الجديد",
+        "rules_now": "تعليماتك الآن",
+        "rules_new": "تعليماتك الجديدة",
         "title_now": "العنوان الحالي",
         "notes_now": "الملاحظات الحالية",
         "notes_new": "الملاحظات الجديدة",
@@ -58391,7 +58421,7 @@
         },
         "memory_tidy": {
           "name": "ترتيب الذاكرة",
-          "about": "مرة في الأسبوع، ينظر Bragnan في ذاكرة كل شخص: ما يقول نفس الشيء مرتين، ما يناقض نفسه، ما انتهى. يقترح، ويجيب كل شخص، أو يتركه يجمع بنفسه ما يقول نفس الشيء. طلب قصير لنموذج الشخص، يُحتسب ضمن حد إنفاقه."
+          "about": "في الليل، يراجع Bragnan ذاكرة كل شخص: ما يُقال مرتين بالطريقة نفسها، وما يتناقض مع نفسه، وما انتهى. يقترح، ويجيب كل شخص، أو يدعه يجمع بنفسه ما يُقال بالطريقة نفسها. كما يصحّح عنوان موضوع مضلّل، لكن ليس أبدًا عنوانًا اختاره الشخص. طلب قصير إلى نموذج الشخص، يُحتسب ضمن حدود إنفاقه."
         },
         "contacts": {
           "name": "جهات الاتصال",
@@ -61384,6 +61414,8 @@
         "goal_new": "नया लक्ष्य",
         "prompt_now": "अब अनुरोध",
         "prompt_new": "नया अनुरोध",
+        "rules_now": "आपके वर्तमान निर्देश",
+        "rules_new": "आपके नए निर्देश",
         "title_now": "अब शीर्षक",
         "notes_now": "अब नोट्स",
         "notes_new": "नए नोट्स",
@@ -62462,7 +62494,7 @@
         },
         "memory_tidy": {
           "name": "स्मृति को व्यवस्थित करना",
-          "about": "सप्ताह में एक बार, Bragnan प्रत्येक व्यक्ति की स्मृति की समीक्षा करता है: क्या दो बार एक ही बात कहता है, क्या खुद का खंडन करता है, क्या समाप्त हो चुका है। यह प्रस्ताव करता है, और प्रत्येक व्यक्ति उत्तर देता है, या इसे स्वयं एक साथ रखने देता है जो एक ही बात कहता है। व्यक्ति के मॉडल को एक छोटा अनुरोध, जो उनकी खर्च सीमा में गिना जाता है।"
+          "about": "रात में, Bragnan हर व्यक्ति की मेमोरी पर नज़र डालता है: क्या एक ही बात दो बार कहता है, क्या खुद से विरोधाभास करता है, क्या खत्म हो चुका है। यह प्रस्ताव रखता है, और हर व्यक्ति उत्तर देता है, या उसे खुद ही वही बातें एक साथ रखने देता है जो एक जैसी हैं। यह किसी भ्रामक विषय के शीर्षक को भी सुधारता है, पर उसे कभी नहीं जिसे व्यक्ति ने चुना हो। व्यक्ति के मॉडल को एक छोटा अनुरोध, जो उनकी खर्च की सीमाओं में गिना जाता है।"
         },
         "contacts": {
           "name": "संपर्क",
@@ -65455,6 +65487,8 @@
         "goal_new": "Yeni məqsəd",
         "prompt_now": "Hazırkı sorğu",
         "prompt_new": "Yeni sorğu",
+        "rules_now": "İndiki təlimatlarınız",
+        "rules_new": "Yeni təlimatlarınız",
         "title_now": "Hazırkı başlıq",
         "notes_now": "Hazırkı qeydlər",
         "notes_new": "Yeni qeydlər",
@@ -66533,7 +66567,7 @@
         },
         "memory_tidy": {
           "name": "Yaddaşın səliqəyə salınması",
-          "about": "Həftədə bir dəfə Bragnan hər kəsin yaddaşına nəzər salır: nə iki dəfə eyni şeyi deyir, nə özü ilə ziddiyyət təşkil edir, nə keçmişdə qalıb. O təklif edir və hər kəs cavab verir və ya eyni şeyi deyənləri öz-özünə birləşdirməyə icazə verir. Şəxsin modelinə qısa sorğu, onların xərcləmə limitlərinə daxil edilir."
+          "about": "Gecələr Bragnan hər bir şəxsin yaddaşına nəzər salır: iki dəfə eyni şeyi deyənlərə, özü ilə ziddiyyət təşkil edənlərə və bitmiş olanlara. O, təklif edir, hər bir şəxs cavab verir və ya eyni şeyi deyənləri onun özünün birləşdirməsinə icazə verir. O, həmçinin yanıltıcı olan mövzunun başlığını düzəldir, amma şəxsin seçdiyi başlığı heç vaxt. Şəxsin modelinə qısa bir sorğu göndərilir və bu, şəxsin xərcləmə limitlərində hesablanır."
         },
         "contacts": {
           "name": "Kontaktlar",
@@ -69526,6 +69560,8 @@
         "goal_new": "Նոր նպատակ",
         "prompt_now": "Հարցումն այժմ",
         "prompt_new": "Նոր հարցում",
+        "rules_now": "Ձեր ընթացիկ հրահանգները",
+        "rules_new": "Ձեր նոր հրահանգները",
         "title_now": "Վերնագիրն այժմ",
         "notes_now": "Նշումներն այժմ",
         "notes_new": "Նոր նշումներ",
@@ -70604,7 +70640,7 @@
         },
         "memory_tidy": {
           "name": "Հիշողության մաքրում",
-          "about": "Շաբաթը մեկ անգամ Bragnan-ը վերանայում է յուրաքանչյուր մարդու հիշողությունը՝ ինչն է կրկնվում, ինչն է հակասում ինքն իրեն, ինչն է ավարտված։ Այն առաջարկում է, և յուրաքանչյուր մարդ պատասխանում է, կամ թույլ է տալիս, որ այն ինքնուրույն միավորի նույնն ասողները։ Կարճ հարցում մարդու մոդելին, որը հաշվվում է նրա ծախսերի սահմանափակումներում։"
+          "about": "Գիշերը Bragnan-ը վերանայում է յուրաքանչյուր մարդու հիշողությունը՝ ինչն է նույնը երկու անգամ ասում, ինչն է ինքն իրեն հակասում, ինչն է ավարտվել։ Այն առաջարկում է, և յուրաքանչյուր մարդ պատասխանում է կամ թույլ է տալիս, որ այն ինքնուրույն միավորի նույն բանն ասողը։ Այն նաև ուղղում է մոլորեցնող թեմայի վերնագիրը, երբեք՝ այն վերնագիրը, որն ընտրել է մարդը։ Կարճ հարցում անձի մոդելին, որը հաշվվում է նրա ծախսերի սահմանափակումներում։"
         },
         "contacts": {
           "name": "Կոնտակտներ",
@@ -73597,6 +73633,8 @@
         "goal_new": "ახალი მიზანი",
         "prompt_now": "ამჟამინდელი მოთხოვნა",
         "prompt_new": "ახალი მოთხოვნა",
+        "rules_now": "თქვენი მიმდინარე ინსტრუქციები",
+        "rules_new": "თქვენი ახალი ინსტრუქციები",
         "title_now": "ამჟამინდელი სათაური",
         "notes_now": "ამჟამინდელი შენიშვნები",
         "notes_new": "ახალი შენიშვნები",
@@ -74675,7 +74713,7 @@
         },
         "memory_tidy": {
           "name": "მეხსიერების მოწესრიგება",
-          "about": "კვირაში ერთხელ, Bragnan გადაიხედავს თითოეული ადამიანის მეხსიერებას: რა იგივეს ამბობს ორჯერ, რა ეწინააღმდეგება საკუთარ თავს, რა დასრულებულია. ის წინადადებას აკეთებს, და თითოეული ადამიანი პასუხობს, ან უშვებს, რომ ის, რაც იგივეს ამბობს, თავისით შეაერთოს. მოკლე მოთხოვნა ადამიანის მოდელს, რომელიც ირიცხება მათ ხარჯვის ლიმიტებში."
+          "about": "ღამით, Bragnan გადახედავს თითოეული ადამიანის მეხსიერებას: რაც ორჯერ ერთსა და იმავეს ამბობს, რაც თავის თავს ეწინააღმდეგება, რაც დასრულებულია. ის თავაზობს, და თითოეული ადამიანი პასუხობს, ან აძლევს უფლებას, თავად გააერთიანოს ის, რაც ერთსა და იმავეს ამბობს. ის ასევე ასწორებს თემის სათაურს, რომელიც შეცდომაში შემყვანია, მაგრამ არასოდეს — იმას, რომელიც ადამიანმა თავად აირჩია. მოკლე მოთხოვნა ადამიანის მოდელისადმი, რომელიც მის ხარჯვის ლიმიტებში ითვლება."
         },
         "contacts": {
           "name": "კონტაქტები",
@@ -77668,6 +77706,8 @@
         "goal_new": "Yeni hedef",
         "prompt_now": "Mevcut istek",
         "prompt_new": "Yeni istek",
+        "rules_now": "Mevcut talimatlarınız",
+        "rules_new": "Yeni talimatlarınız",
         "title_now": "Mevcut başlık",
         "notes_now": "Mevcut notlar",
         "notes_new": "Yeni notlar",
@@ -78746,7 +78786,7 @@
         },
         "memory_tidy": {
           "name": "Belleği düzenleme",
-          "about": "Haftada bir, Bragnan her kişinin belleğine bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Önerir ve her kişi yanıtlar veya aynı şeyi söyleyenleri kendi kendine birleştirmesine izin verir. Kişinin modeline kısa bir istek, harcama limitlerine dahil edilir."
+          "about": "Geceleyin Bragnan, her kişinin belleğini gözden geçirir: iki kez aynı şeyi söyleyenleri, kendisiyle çelişenleri, artık sona ermiş olanları. Öneride bulunur ve her kişi yanıtlar ya da aynı şeyi söyleyenleri kendi başına bir araya getirmesine izin verir. Ayrıca yanıltıcı bir konunun başlığını düzeltir, ancak asla kişinin kendi seçtiği bir başlığı değil. Kişinin modeline kısa bir istek; bu, harcama limitlerine dahil edilir."
         },
         "contacts": {
           "name": "Kişiler",
@@ -81739,6 +81779,8 @@
         "goal_new": "Новая цель",
         "prompt_now": "Текущий запрос",
         "prompt_new": "Новый запрос",
+        "rules_now": "Ваши текущие инструкции",
+        "rules_new": "Ваши новые инструкции",
         "title_now": "Текущий заголовок",
         "notes_now": "Текущие заметки",
         "notes_new": "Новые заметки",
@@ -82817,7 +82859,7 @@
         },
         "memory_tidy": {
           "name": "Упорядочивание памяти",
-          "about": "Раз в неделю Bragnan просматривает память каждого человека: что повторяется дважды, что противоречит себе, что устарело. Он предлагает, и каждый человек отвечает или позволяет автоматически объединить то, что совпадает. Короткий запрос к модели человека, который учитывается в его лимитах расходов."
+          "about": "Ночью Bragnan пересматривает память каждого человека: что повторяется дважды, что противоречит само себе, что уже завершено. Он предлагает, и каждый человек отвечает или позволяет ему самостоятельно объединить то, что повторяется. Он также исправляет название темы, которая вводит в заблуждение, но никогда — название, выбранное самим человеком. Это короткий запрос к модели человека, который учитывается в его лимитах расходов."
         },
         "contacts": {
           "name": "Контакты",
@@ -85810,6 +85852,8 @@
         "goal_new": "Нова мета",
         "prompt_now": "Запит зараз",
         "prompt_new": "Новий запит",
+        "rules_now": "Ваші поточні інструкції",
+        "rules_new": "Ваші нові інструкції",
         "title_now": "Заголовок зараз",
         "notes_now": "Нотатки зараз",
         "notes_new": "Нові нотатки",
@@ -86888,7 +86932,7 @@
         },
         "memory_tidy": {
           "name": "Впорядкування пам’яті",
-          "about": "Раз на тиждень Bragnan переглядає пам’ять кожної людини: що повторюється двічі, що суперечить собі, що в минулому. Він пропонує, і кожна людина відповідає або дозволяє автоматично об’єднати те, що каже одне й те саме. Короткий запит до моделі людини, який враховується в її лімітах витрат."
+          "about": "Уночі Bragnan переглядає пам’ять кожної людини: що повторюється двічі, що суперечить саме собі, що вже завершилося. Він пропонує, і кожна людина відповідає або дозволяє йому самостійно зібрати докупи те, що повторюється. Він також виправляє назву теми, що вводить в оману, але ніколи ту, яку вибрала людина. Короткий запит до моделі людини, який зараховується до її лімітів витрат."
         },
         "contacts": {
           "name": "Контакти",

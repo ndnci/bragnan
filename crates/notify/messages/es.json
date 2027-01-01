@@ -128,6 +128,8 @@
   "memory_tidy_title": "Tu recuerdo fue revisado",
   "memory_tidy_asked": "Esperando tu respuesta: {count}",
   "memory_tidy_done": "Agrupados, porque decían lo mismo: {count}",
+  "topic_titles_title": "Hay temas con un título mejor",
+  "topic_titles_line": "«{from}» ahora se llama «{to}».",
   "training_ready_title": "Entrenamiento finalizado: {name}",
   "training_better": "El modelo funciona mejor que una suposición en filas que nunca vio. Ábrelo para leer su informe y usarlo.",
   "training_unsure": "Con esta tabla, no se puede afirmar que el modelo funcione mejor que una suposición. Su informe explica por qué.",

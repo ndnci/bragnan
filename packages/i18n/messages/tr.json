@@ -2464,6 +2464,8 @@
         "goal_new": "Yeni hedef",
         "prompt_now": "Mevcut istek",
         "prompt_new": "Yeni istek",
+        "rules_now": "Mevcut talimatlarınız",
+        "rules_new": "Yeni talimatlarınız",
         "title_now": "Mevcut başlık",
         "notes_now": "Mevcut notlar",
         "notes_new": "Yeni notlar",
@@ -3510,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Belleğinizi düzenleme",
-      "about": "Haftada bir, Bragnan sizinle ilgili hatırladıklarına bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Bunu belleğinizin en üstünde bulursunuz. Siz olmadan hiçbir şey asla unutulmaz.",
+      "about": "Geceleyin Bragnan, sizinle ilgili hatırladıklarını gözden geçirir: iki kez aynı şeyi söyleyenleri, kendisiyle çelişenleri, artık sona ermiş olanları. Bunu belleğinizin en üstünde bulursunuz. Ayrıca yanıltıcı bir başlığa sahip bir konuya daha iyi bir başlık verir, ancak asla sizin adlandırdığınız bir konuya değil. Hiçbir şey siz olmadan asla unutulmaz.",
       "label": "Anılar aynı şeyi söylediğinde",
       "value_propose": "Bana sorun",
       "value_apply": "Onları birleştirin",
@@ -5777,6 +5779,11 @@
       "label": "Tek bir isteğin sınırlarını aş",
       "help": "Adım, eylem, token veya süre sınırına ulaştığında, elindekilerle durmak yerine kendi kendine devam eder, {count, plural, one {bir kez} other {en fazla # kez}}: ona daha fazlasını verecek kimse yoktur. Her seferinde aynı miktarı yeniden kullanabilir, bu yüzden daha pahalıya mal olabilir. Bütçeler yine de onu durdurur.",
       "forbidden": "Bir yönetici, hiçbir isteğin bir sınırı aşmamasına karar verdi. Orada, elindekilerle durur."
+    },
+    "rules": {
+      "label": "Talimatlarınız",
+      "help": "Program Bragnan'ı her uyandırdığında işin nasıl yapılmasını istediğiniz: kullanılacak betik, ton, asla eksik olmaması gerekenler. Bragnan bunları her seferinde okur ve bunlar programın istediklerinden önce gelir. Bunu bir sohbette de söyleyebilirsiniz: onayladığınızda Bragnan bunu buraya yazar.",
+      "placeholder": "Görsel her zaman Covers klasöründeki betikle yapılır, asla bir görüntü modeliyle değil."
     },
     "counts": {
       "done": "{count} tamamlandı",
@@ -14064,7 +14071,7 @@
       "confirm_credential": "Bir kaydın nasıl gittiğini söyler: yeni giriş başarılıysa kasanızda kalır, site reddettiyse kaldırılır.",
       "create_automation": "Siz olmadan gerçekleşen bir şey kurar: bir programa göre, bir tarihte bir kez, bir görev oluşturulduğunda, tamamlandığında veya atandığında, Bragnan'a belirli kelimeler yazdığınızda veya bağladığınız bir hizmette bir şey olduğunda. Daha sonra Bragnan'a bir şey sorabilir, bir görev ekleyebilir veya sizi bilgilendirebilir. Başlamadan önce her otomasyonu onaylarsınız.",
       "read_automation": "Otomasyonlarınızdan birini okur: ayarları, programı, son çalıştırmalarının nasıl bittiği, ne yanıtladıkları veya yazdırdıkları ve yanıtınızı bekleyen değişiklik. Hiçbir şeyi değiştirmez.",
-      "change_automation": "Bir otomasyonun adını, isteğini, zamanını veya sözlerini değiştirir; yalnızca yeni olanı mı duyacağınızı, tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp yeniden açıp açmayacağını belirler. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz ve Bragnan'ın önerdiği bir değişikliği sizin adınıza asla kabul etmez.",
+      "change_automation": "Bir otomasyonun adını, isteğini, saatini veya sözlerini, bir program çalıştıran otomasyon için talimatlarınızı, yalnızca yeni olanlardan mı haberdar olacağınızı, tek bir isteğin sınırlarını aşıp aşmayacağını değiştirir ya da onu duraklatıp yeniden açar. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz ve Bragnan'ın önerdiği bir değişikliği sizin adınıza asla kabul etmez.",
       "finish_later": "Sabah gibi daha uygun bir zamanı beklemesi gereken bir otomasyon, işini o zaman {$putOffDays} gün içinde yeniden ele alır. Aynı izinleri ve aynı bütçeyi korur ve asla başka bir otomasyon oluşturmaz. Aynı iş üst üste {$putOffTimes} kez ertelenebilir. Bekleyen iş, otomasyonun geçmişinde yer alır; buradan şimdi başlatabilir veya iptal edebilirsiniz.",
       "set_morning_brief": "Sabah özetinizin saatini ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan'ın gelen kutusu), nelerden daha fazla istediğinizi ve tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp duraklatmayacağını ayarlar. Her kişi için bir tane vardır. Her değişikliği uygulanmadan önce onaylarsınız ve her özet modelinize bir istektir. Özetinizi veya geçmişini asla silmez: bunu kendi ekranında siz yaparsınız.",
       "create_automation_script": "Sizin için bir şeyi (örneğin bir fiyatı, stok durumunu veya yeni iş ilanlarını) izleyen ve bir zamanlamaya göre kendi kendine çalışan küçük bir program yazar. İzole bir ortamda çalışır ve yalnızca listelenen sitelere erişir. Yüklü yazılıma, kalıcı dosyalara veya bir dakikadan fazla süreye ihtiyaç duyduğunda atölyenizin yanında çalışır; atölyenizi okuyabilir ancak asla değiştiremez. Bragnan'ı kendi başına da kullanabilir: tablolarınızdan birini okuyabilir veya doldurabilir, görev oluşturabilir, dosya okuyabilir, bağladığınız bir hizmeti çağırabilir. Bunların her biri, Bragnan'dan çıkanlar için günde kaç kez olduğuyla birlikte onayladığınız kartta listelenir. Başka hiçbir şey yapamaz: asla kalıcı olarak silmez, ödeme yapmaz, kasanızı açmaz veya ayarlarınızı değiştirmez. Programı çalışmadan önce okur ve onaylarsınız. Ne yapması gerektiğine dair sizin de okuyabileceğiniz küçük kontrollerle birlikte gelir.",
@@ -15281,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Belleği düzenleme",
-        "about": "Haftada bir, Bragnan her kişinin belleğine bakar: iki kez aynı şeyi söyleyenler, kendisiyle çelişenler, bitmiş olanlar. Önerir ve her kişi yanıtlar veya aynı şeyi söyleyenleri kendi kendine birleştirmesine izin verir. Kişinin modeline kısa bir istek, harcama limitlerine dahil edilir.",
+        "about": "Geceleyin Bragnan, her kişinin belleğini gözden geçirir: iki kez aynı şeyi söyleyenleri, kendisiyle çelişenleri, artık sona ermiş olanları. Öneride bulunur ve her kişi yanıtlar ya da aynı şeyi söyleyenleri kendi başına bir araya getirmesine izin verir. Ayrıca yanıltıcı bir konunun başlığını düzeltir, ancak asla kişinin kendi seçtiği bir başlığı değil. Kişinin modeline kısa bir istek; bu, harcama limitlerine dahil edilir.",
         "value_on": "Açık: her kişinin belleği haftada bir kontrol edilir",
         "value_off": "Kapalı: kimsenin belleği kontrol edilmez"
       },

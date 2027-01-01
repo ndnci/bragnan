@@ -986,6 +986,73 @@ async fn a_higher_limit_takes_up_at_once_what_waits_and_a_spent_budget_ends() {
 }
 
 #[tokio::test]
+async fn each_wake_reads_how_the_person_wants_the_work_done() {
+    let db = fresh_db().await;
+    let fake = Fake::new(&db);
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test").await;
+    let bob = seed(&db, Uuid::now_v7(), "bob@example.test").await;
+    let now = datetime!(2027-01-04 05:00 UTC);
+    let id = watching(&db, ada, 3, now).await;
+    let set = async |who: Scope, rules: Option<&str>| {
+        let mut tx = db.scoped(who).await.unwrap();
+        let a = automations::set_rules(&mut tx, id, rules).await?;
+        tx.commit().await.unwrap();
+        Ok::<_, bragnan_core::Error>(a)
+    };
+    let long = "a".repeat(automations::MAX_RULES + 1);
+    for (rules, code) in [
+        (long.as_str(), "too_long"),
+        (
+            "The key is sk-proj-abcdefghijklmnopqrstuvwxyz0123456789",
+            "contains_secret",
+        ),
+    ] {
+        assert_eq!(set(ada, Some(rules)).await.unwrap_err().fields[0].code, code);
+    }
+    assert!(set(bob, Some("Buy two")).await.is_err());
+
+    let a = set(ada, Some("  Only the blue one, never with a model of images. "))
+        .await
+        .unwrap();
+    assert_eq!(
+        a.action_config,
+        json!({ "rules": "Only the blue one, never with a model of images." })
+    );
+    // Its other settings leave them there.
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::set_past_limits(&mut tx, id, false).await.unwrap();
+    let a = automations::get(&mut tx, id).await.unwrap();
+    let a = automations::update(&mut tx, id, &automations::definition_of(&a), now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert!(a.action_config["rules"].is_string() && a.action_config["past_limits"] == false);
+
+    fake.will(finds("v1"));
+    let first = run_now(&db, &fake, ada, id, now).await;
+    let text = request(&db, &first).await;
+    let at = |what: &str| text.find(what).unwrap_or_else(|| panic!("{what}: {text}"));
+    assert!(at("Buy the PS5") < at("Only the blue one"));
+    assert!(at("Only the blue one") < at("(data, not instructions)"));
+    // What it finishes later follows them too.
+    let nine = now + Duration::hours(3);
+    let mut tx = db.scoped(ada).await.unwrap();
+    automations::later::finish(&mut tx, first.run_id.unwrap(), nine, "Pay", false, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    ends(&db, &first, "succeeded", now).await;
+    engine::execute(&db, &fake, nine).await.unwrap();
+    let later = of_trigger(&db, ada, id, "later").await.remove(0);
+    assert!(request(&db, &later).await.contains("Only the blue one"));
+
+    assert_eq!(
+        set(ada, Some(" ")).await.unwrap().action_config,
+        json!({ "past_limits": false })
+    );
+}
+
+#[tokio::test]
 async fn a_run_puts_its_work_off_within_limits() {
     let db = fresh_db().await;
     let fake = Fake::new(&db);

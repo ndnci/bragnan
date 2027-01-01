@@ -128,6 +128,8 @@
   "memory_tidy_title": "Ihr Gedächtnis wurde überprüft",
   "memory_tidy_asked": "Warte auf Ihre Antwort: {count}",
   "memory_tidy_done": "Zusammengefasst, weil sie dasselbe sagten: {count}",
+  "topic_titles_title": "Themen haben einen besseren Titel",
+  "topic_titles_line": "„{from}“ heißt jetzt „{to}“.",
   "training_ready_title": "Training abgeschlossen: {name}",
   "training_better": "Das Modell ist auf Zeilen, die es nie gesehen hat, besser als eine Schätzung. Öffne es, um den Bericht zu lesen und es zu verwenden.",
   "training_unsure": "Bei dieser Tabelle kann nicht gesagt werden, dass das Modell besser ist als eine Schätzung. Der Bericht erklärt, warum.",

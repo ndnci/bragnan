@@ -254,6 +254,23 @@ pub async fn update(
 /// Gives a context a better title than `from`, unless somebody renamed it meanwhile. Returns whether
 /// it changed.
 pub async fn name(tx: &mut Tx, scope: Scope, id: Uuid, from: &str, to: &str) -> Result<bool, Error> {
+    retitle(tx, scope, id, from, to, json!({ "from": from, "to": to })).await
+}
+
+/// The same, after a look at night (ADR-0297): that topic is then left alone for [`LEFT_ALONE_DAYS`] days.
+pub async fn correct_title(tx: &mut Tx, scope: Scope, id: Uuid, from: &str, to: &str) -> Result<bool, Error> {
+    let details = json!({ "from": from, "to": to, "by": "night" });
+    retitle(tx, scope, id, from, to, details).await
+}
+
+async fn retitle(
+    tx: &mut Tx,
+    scope: Scope,
+    id: Uuid,
+    from: &str,
+    to: &str,
+    details: Value,
+) -> Result<bool, Error> {
     let to = clean_title(to)?;
     let changed = sqlx::query(
         "UPDATE contexts SET title = $3, updated_at = now()
@@ -268,17 +285,51 @@ pub async fn name(tx: &mut Tx, scope: Scope, id: Uuid, from: &str, to: &str) -> 
     .rows_affected()
         > 0;
     if changed {
-        record(
-            tx,
-            scope,
-            id,
-            "renamed",
-            "system",
-            json!({ "from": from, "to": to }),
-        )
-        .await?;
+        record(tx, scope, id, "renamed", "system", details).await?;
     }
     Ok(changed)
+}
+
+/// A title that changes every night says nothing any more.
+pub const LEFT_ALONE_DAYS: i32 = 30;
+/// Topics of one look, and requests told of each.
+const LOOKED_AT: i64 = 20;
+const SAID: i64 = 6;
+
+/// A topic the assistant named by itself, and what its requests say, the latest first.
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct Named {
+    pub id: Uuid,
+    pub title: String,
+    pub said: Vec<String>,
+}
+
+/// The topics used since `since` whose title nobody chose. A request of an automation counts by the name of the automation:
+/// what its program found that day is not what it is about. A topic that has the name of an automation is right.
+pub async fn named_by_itself(tx: &mut Tx, since: OffsetDateTime) -> Result<Vec<Named>, Error> {
+    sqlx::query_as(
+        "SELECT c.id, c.title,
+                ARRAY(SELECT s.said FROM (
+                        SELECT coalesce(a.name, left(m.content, 400)) AS said, max(m.created_at) AS at
+                          FROM messages m LEFT JOIN runs r ON r.id = m.run_id LEFT JOIN automations a ON a.id = r.automation_id
+                         WHERE m.context_id = c.id AND m.role = 'user' AND NOT m.ephemeral
+                         GROUP BY 1 ORDER BY 2 DESC LIMIT $3) s ORDER BY s.at DESC) AS said
+           FROM contexts c
+          WHERE c.user_id = app_user() AND c.kind = 'topic' AND c.merged_into IS NULL AND c.archived_at IS NULL
+            AND c.last_active_at > $1 AND c.message_count > 1
+            AND EXISTS (SELECT 1 FROM context_events e WHERE e.context_id = c.id AND e.kind = 'created' AND e.actor = 'system')
+            AND NOT EXISTS (SELECT 1 FROM context_events e WHERE e.context_id = c.id AND e.kind = 'renamed'
+                  AND (e.actor <> 'system' OR (e.details->>'by' = 'night' AND e.created_at > now() - make_interval(days => $4))))
+            AND NOT EXISTS (SELECT 1 FROM automations a WHERE a.user_id = app_user() AND a.name = c.title)
+          ORDER BY c.last_active_at DESC LIMIT $2",
+    )
+    .bind(since)
+    .bind(LOOKED_AT)
+    .bind(SAID)
+    .bind(LEFT_ALONE_DAYS)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Removes a topic the assistant opened by itself, once the only request it was opened for left it:

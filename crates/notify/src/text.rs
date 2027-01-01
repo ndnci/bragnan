@@ -190,6 +190,9 @@ pub struct Texts {
     pub memory_tidy_title: &'static str,
     pub memory_tidy_asked: &'static str,
     pub memory_tidy_done: &'static str,
+    /// Titles of topics that were misleading (ADR-0297). `{from}`, `{to}`.
+    pub topic_titles_title: &'static str,
+    pub topic_titles_line: &'static str,
     /// `{name}`: a model the person trains is ready (ADR-0114), and what it is worth.
     pub training_ready_title: &'static str,
     pub training_better: &'static str,

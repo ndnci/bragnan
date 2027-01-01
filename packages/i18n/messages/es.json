@@ -2464,6 +2464,8 @@
         "goal_new": "Nuevo objetivo",
         "prompt_now": "Solicitud actual",
         "prompt_new": "Nueva solicitud",
+        "rules_now": "Tus instrucciones actuales",
+        "rules_new": "Tus nuevas instrucciones",
         "title_now": "Título actual",
         "notes_now": "Notas actuales",
         "notes_new": "Nuevas notas",
@@ -3510,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Ordenando tu memoria",
-      "about": "Una vez a la semana, Bragnan revisa lo que recuerda de ti: lo que dice lo mismo dos veces, lo que se contradice, lo que ya pasó. Lo encuentras al principio de tu memoria. Nada se olvida sin ti.",
+      "about": "Por la noche, Bragnan revisa lo que recuerda de ti: lo que dice lo mismo dos veces, lo que se contradice, lo que ya terminó. Lo encuentras en la parte superior de tu memoria. También le da un mejor título a un tema cuyo título engaña, nunca a uno que tú hayas nombrado. Nada se olvida jamás sin ti.",
       "label": "Cuando los recuerdos dicen lo mismo",
       "value_propose": "Preguntarme",
       "value_apply": "Juntarlos",
@@ -5777,6 +5779,11 @@
       "label": "Superar los límites de una solicitud",
       "help": "Al alcanzar un límite de pasos, acciones, tokens o tiempo, continúa por sí sola, {count, plural, one {una vez} other {hasta # veces}}, en lugar de detenerse con lo que tiene: no hay nadie para darle más. Cada vez puede usar tanto de nuevo, así que puede costar más. Los presupuestos siguen deteniéndola.",
       "forbidden": "Un administrador decidió que ninguna solicitud supere un límite. Se detiene ahí, con lo que tiene."
+    },
+    "rules": {
+      "label": "Tus instrucciones",
+      "help": "Cómo quieres que se haga el trabajo cada vez que el programa despierte a Bragnan: el script que debe usar, el tono, lo que nunca debe faltar. Bragnan las lee cada vez, y tienen prioridad sobre lo que pide el programa. También puedes decirlo en una conversación: Bragnan lo escribe aquí una vez que lo apruebas.",
+      "placeholder": "La imagen siempre se hace con el script de la carpeta Portadas, nunca con un modelo de imágenes."
     },
     "counts": {
       "done": "{count} completadas",
@@ -14064,7 +14071,7 @@
       "confirm_credential": "Indica cómo fue un registro: el nuevo acceso se queda en tu bóveda si funcionó, y se quita si el sitio lo rechazó.",
       "create_automation": "Configura algo que sucede sin ti: según un horario, una vez en una fecha, cuando se crea, completa o asigna una tarea, cuando escribes ciertas palabras a Bragnan, o cuando ocurre algo en un servicio que has conectado. Puede entonces preguntarle algo a Bragnan, añadir una tarea o notificarte. Apruebas cada automatización antes de que comience.",
       "read_automation": "Lee una de tus automatizaciones: su configuración, su programa, cómo terminaron sus últimas ejecuciones, qué respondieron o imprimieron, y el cambio que espera tu respuesta. No cambia nada.",
-      "change_automation": "Cambia el nombre, la solicitud, el tiempo o las palabras de una automatización, si te enteras solo de lo nuevo, si supera los límites de una solicitud, o la pausa y la vuelve a activar. Ves lo que era y en qué se convierte, y apruebas cada cambio antes de que se haga. Nunca aprueba un programa ni acepta por ti un cambio que Bragnan propone.",
+      "change_automation": "Cambia el nombre, la solicitud, la hora o las palabras de una automatización, tus instrucciones para una que ejecuta un programa, si te enteras solo de lo que es nuevo, si supera los límites de una solicitud, o la pausa y la vuelve a activar. Ves lo que era y en qué se convierte, y apruebas cada cambio antes de que se haga. Nunca aprueba un programa ni acepta por ti un cambio que propone Bragnan.",
       "finish_later": "Una automatización que tiene que esperar un mejor momento, como la mañana, retoma su trabajo entonces, dentro de {$putOffDays} días. Conserva los mismos permisos y el mismo presupuesto, y nunca crea otra automatización. El mismo trabajo se puede aplazar {$putOffTimes} veces seguidas. Lo que espera está en el historial de la automatización, donde puedes empezarlo ahora o cancelarlo.",
       "set_morning_brief": "Establece la hora y los días de tu resumen matutino, qué revisa (calendario, tareas, recordatorios, correo, la bandeja de entrada de Bragnan), de qué quieres más, y si supera los límites de una solicitud, o lo pausa. Hay uno para cada persona. Apruebas cada cambio antes de que se aplique, y cada resumen es una solicitud a tu modelo. Nunca elimina tu resumen ni su historial: lo haces en su pantalla.",
       "create_automation_script": "Escribe un pequeño programa que vigila algo por ti, como un precio, un stock o nuevas ofertas de empleo, y se ejecuta por sí solo según un horario. Se ejecuta de forma aislada y solo accede a los sitios indicados. Cuando necesita software instalado, archivos que permanezcan o más de un minuto, se ejecuta junto a tu taller, que puede leer y nunca modificar. También puede usar Bragnan por sí solo: leer o rellenar una de tus tablas, crear una tarea, leer un archivo, llamar a un servicio que hayas conectado. Cada una de estas acciones se indica en la tarjeta que apruebas, con cuántas veces al día para lo que sale de Bragnan, y no puede hacer nada más: nunca eliminar definitivamente, pagar, abrir tu bóveda ni cambiar tus ajustes. Lees el programa y lo apruebas antes de que se ejecute. Viene con pequeñas comprobaciones de lo que debe hacer, que también puedes leer.",
@@ -15281,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Ordenar la memoria",
-        "about": "Una vez a la semana, Bragnan revisa la memoria de cada persona: lo que dice lo mismo dos veces, lo que se contradice, lo que ya pasó. Propone y cada persona responde, o deja que junte por sí mismo lo que dice lo mismo. Una breve solicitud al modelo de la persona, que cuenta en sus límites de gasto.",
+        "about": "Por la noche, Bragnan revisa la memoria de cada persona: lo que dice lo mismo dos veces, lo que se contradice, lo que ya terminó. Propone, y cada persona responde, o deja que él mismo reúna lo que dice lo mismo. También corrige el título de un tema que engaña, nunca uno que la persona eligió. Una breve solicitud al modelo de la persona, que cuenta en sus límites de gasto.",
         "value_on": "Activado: la memoria de cada persona se revisa una vez a la semana",
         "value_off": "Desactivado: no se revisa la memoria de nadie"
       },

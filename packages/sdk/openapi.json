@@ -10269,6 +10269,65 @@
         }
       }
     },
+    "/api/v1/automations/{id}/rules": {
+      "put": {
+        "tags": [
+          "automations"
+        ],
+        "summary": "How the person wants the work done each time the program of an automation wakes the assistant, such as \"the picture is\nalways made with the script of my folder Covers\". Told with every wake, and no new version of the program is needed.",
+        "operationId": "setAutomationRules",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAutomationRules"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Automation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations/{id}/run": {
       "post": {
         "tags": [
@@ -49866,7 +49925,7 @@
           },
           "action_config": {
             "type": "object",
-            "description": "`agent_run`: `{prompt, only_new?, past_limits?, for_space?}` (`only_new`: nobody is told when nothing is new; `for_space`: it\nworks with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false\nends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`."
+            "description": "`agent_run`: `{prompt, only_new?, past_limits?, for_space?}` (`only_new`: nobody is told when nothing is new; `for_space`: it\nworks with what the shared space `workspace_id` holds, and answers all its members in a conversation there; `past_limits`: false\nends a request at a limit of the instance, instead of going on as often as it allows); `create_task`: `{title, notes?, list_id?, priority?,\ndue_in_days?, label_ids?}` (`{date}` in the title becomes the run's local date);\n`notify`: `{title, body?, priority?}`; `script`: `{past_limits?, rules?}` (`rules`: how the person wants the work done each\ntime the program wakes the assistant)."
           },
           "catch_up": {
             "$ref": "#/components/schemas/AutomationCatchUp"
@@ -77441,6 +77500,18 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "SetAutomationRules": {
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "In the person's own words; null or empty: none."
           }
         }
       },

@@ -2464,6 +2464,8 @@
         "goal_new": "New goal",
         "prompt_now": "Request now",
         "prompt_new": "New request",
+        "rules_now": "Your instructions now",
+        "rules_new": "Your new instructions",
         "title_now": "Title now",
         "notes_now": "Notes now",
         "notes_new": "New notes",
@@ -3510,7 +3512,7 @@
     },
     "tidySetting": {
       "title": "Tidying your memory",
-      "about": "At night, Bragnan looks over what it remembers of you: what says the same twice, what contradicts itself, what is over. You find it at the top of your memory. Nothing is ever forgotten without you.",
+      "about": "At night, Bragnan looks over what it remembers of you: what says the same twice, what contradicts itself, what is over. You find it at the top of your memory. It also gives a better title to a topic whose title misleads, never to one you named. Nothing is ever forgotten without you.",
       "label": "When memories say the same",
       "value_propose": "Ask me",
       "value_apply": "Put them together",
@@ -5777,6 +5779,11 @@
       "label": "Go past the limits of one request",
       "help": "At a limit of steps, actions, tokens or time, it goes on by itself, {count, plural, one {once more} other {up to # times}}, instead of stopping with what it has: nobody is there to give it more. Each time it may use as much again, so it can cost more. The budgets still stop it.",
       "forbidden": "An administrator decided that no request goes on past a limit. It stops there, with what it has."
+    },
+    "rules": {
+      "label": "Your instructions",
+      "help": "How you want the work done each time the program wakes Bragnan: the script to use, the tone, what must never be missing. Bragnan reads them every time, and they come before what the program asks. You can also say it in a conversation: Bragnan writes it here once you approve.",
+      "placeholder": "The picture is always made with the script of the folder Covers, never with an image model."
     },
     "counts": {
       "done": "{count} done",
@@ -14064,7 +14071,7 @@
       "confirm_credential": "Says how a sign-up went: the new login stays in your vault if it worked, and is removed if the site refused it.",
       "create_automation": "Sets up something that happens without you: on a schedule, once at a date, when a task is created, completed or assigned, when you write certain words to Bragnan, or when something happens in a service you connected. It can then ask Bragnan something, add a task or notify you. You approve each automation before it starts.",
       "read_automation": "Reads one of your automations: its settings, its program, how its last runs ended, what they answered or printed, and the change that waits for your answer. It changes nothing.",
-      "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
+      "change_automation": "Changes the name, the request, the time or the words of an automation, your instructions for one that runs a program, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
       "finish_later": "An automation that has to wait for a better time, such as the morning, takes its work up again then, within {$putOffDays} days. It keeps the same permissions and the same budget, and never creates another automation. The same work can be put off {$putOffTimes} times in a row. What waits is in the history of the automation, where you can start it now or cancel it.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
       "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. It can also use Bragnan by itself: read or fill one of your tables, create a task, read a file, call a service you connected. Each of these is listed on the card you approve, with how many times a day for what leaves Bragnan, and it can do nothing else: never delete for good, pay, open your vault or change your settings. You read the program and approve it before it ever runs. It comes with small checks of what it must do, which you can read too.",
@@ -15281,7 +15288,7 @@
       },
       "feature_memory_tidy": {
         "name": "Tidying the memory",
-        "about": "At night, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. A short request to the person's model, that counts in their spending limits.",
+        "about": "At night, Bragnan looks over the memory of each person: what says the same twice, what contradicts itself, what is over. It proposes, and each person answers, or lets it put together by itself what says the same. It also corrects the title of a topic that misleads, never one that the person chose. A short request to the person's model, that counts in their spending limits.",
         "value_on": "On: each person's memory is looked over at night, as often as they choose",
         "value_off": "Off: nobody's memory is looked over"
       },

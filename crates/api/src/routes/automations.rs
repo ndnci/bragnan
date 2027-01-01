@@ -204,6 +204,29 @@ pub async fn set_past_limits(
 }
 
 #[derive(Deserialize, ToSchema)]
+pub struct SetAutomationRules {
+    /// In the person's own words; null or empty: none.
+    pub rules: Option<String>,
+}
+
+/// How the person wants the work done each time the program of an automation wakes the assistant, such as "the picture is
+/// always made with the script of my folder Covers". Told with every wake, and no new version of the program is needed.
+#[utoipa::path(put, operation_id = "setAutomationRules", path = "/api/v1/automations/{id}/rules",
+    tag = "automations", params(("id" = Uuid, Path)), request_body = SetAutomationRules,
+    responses((status = 200, body = Automation), (status = 404, body = Problem), (status = 422, body = Problem)))]
+pub async fn set_rules(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<SetAutomationRules>,
+) -> ApiResult<Json<Automation>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let a = automations::set_rules(&mut tx, id, req.rules.as_deref()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(a))
+}
+
+#[derive(Deserialize, ToSchema)]
 pub struct SetInBrief {
     /// True: the brief tells it, on the days both come. False: it always comes alone. Null: as the brief says for what comes
     /// around its time.

@@ -842,6 +842,14 @@ enum AutomationCmd {
         #[arg(value_parser = ["past", "stop"])]
         state: String,
     },
+    /// How you want the work done each time its program wakes Bragnan: shown, or written again with what follows
+    Rules {
+        automation: String,
+        words: Vec<String>,
+        /// Takes your instructions away
+        #[arg(long, conflicts_with = "words")]
+        none: bool,
+    },
     /// Whether the morning brief tells it, in one message and one request: `in`, `out`, or `auto` as the brief says for
     /// what comes around its time
     Brief {
@@ -1833,6 +1841,13 @@ async fn run(cli: Cli) -> Result<u8> {
             }
             Some(AutomationCmd::Limits { automation, state }) => {
                 automations::limits(c, &automation, state == "past", out).await?;
+            }
+            Some(AutomationCmd::Rules {
+                automation,
+                words,
+                none,
+            }) => {
+                automations::rules(c, &automation, &words, none, out).await?;
             }
             Some(AutomationCmd::Brief { automation, state }) => {
                 let told = match state.as_str() {

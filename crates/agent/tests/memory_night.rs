@@ -15,10 +15,12 @@ use bragnan_agent::memory_night::{self, Allowed, Night};
 use bragnan_agent::providers::{self, NewProvider};
 use bragnan_agent::routing::{self, Profile, RouteOwner};
 use bragnan_agent::runs::{self, StartRun};
+use bragnan_agent::topic_titles;
 use bragnan_core::config::{Learning, Mode};
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_identity::preferences::PreferencesUpdate;
+use bragnan_memory::contexts;
 use bragnan_memory::finds::{self, Find};
 use bragnan_memory::store::{self, NewMemory};
 use serde_json::{Value, json};
@@ -474,4 +476,112 @@ async fn nothing_is_read_once_the_day_has_cost_enough() {
     );
     w.reread(20).await;
     assert_eq!(w.model.main.load(Ordering::SeqCst), 2);
+}
+
+impl World {
+    /// A topic the assistant opened by itself, with these requests in it.
+    async fn topic(&self, title: &str, asked: &[&str]) -> Uuid {
+        let mut tx = self.db.scoped(self.ada).await.unwrap();
+        let ws = store::personal_workspace(&mut tx).await.unwrap();
+        let topic = contexts::create(&mut tx, self.ada, ws, title, "topic", "english", "system")
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        for text in asked {
+            let conversation = self.wrote(text).await;
+            let message: Uuid = sqlx::query_scalar("SELECT id FROM messages WHERE conversation_id = $1")
+                .bind(conversation)
+                .fetch_one(self.db.system())
+                .await
+                .unwrap();
+            let mut tx = self.db.scoped(self.ada).await.unwrap();
+            contexts::attach_message(&mut tx, self.ada, message, topic.id, "system", json!({}))
+                .await
+                .unwrap();
+            tx.commit().await.unwrap();
+        }
+        topic.id
+    }
+
+    async fn title(&self, id: Uuid) -> String {
+        let mut tx = self.db.scoped(self.ada).await.unwrap();
+        contexts::get(&mut tx, id).await.unwrap().title
+    }
+
+    async fn rename(&self, id: Uuid, title: &str) {
+        let mut tx = self.db.scoped(self.ada).await.unwrap();
+        let patch = contexts::ContextPatch {
+            title: Some(title.into()),
+            ..Default::default()
+        };
+        contexts::update(&mut tx, self.ada, id, patch, "user")
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+    }
+
+    async fn titles(&self) -> Vec<topic_titles::Renamed> {
+        let since = topic_titles::since("day", OffsetDateTime::now_utc());
+        let never = CancellationToken::new();
+        topic_titles::look(&self.db, &self.learner(), self.ada, since, &never)
+            .await
+            .unwrap()
+    }
+}
+
+#[tokio::test]
+async fn a_title_that_misleads_is_corrected_once_and_never_one_that_was_chosen() {
+    let w = World::new().await;
+    w.models("main", Some("light")).await;
+    let songs = [
+        "Put the new songs on the site",
+        "Why is there no cover for the song?",
+    ];
+    let wrong = w.topic("Blue home page", &songs).await;
+    let chosen = w.topic("Bikes", &["Which tyres?", "And the brakes?"]).await;
+    w.rename(chosen, "My old bike").await;
+    w.topic("Roses", &["How do I cut them?"]).await;
+    *w.model.says.lock().unwrap() = r#"{"titles": [{"topic": 1, "title": "Songs on the site"}]}"#.into();
+
+    let changed = w.titles().await;
+    assert_eq!(changed.len(), 1);
+    assert_eq!(w.title(wrong).await, "Songs on the site");
+    let asked = w.model.light.lock().unwrap().clone();
+    assert_eq!(
+        (asked.len(), w.model.main.load(Ordering::SeqCst)),
+        (1, 0),
+        "one reading, by the light model"
+    );
+    assert!(asked[0].contains("Blue home page") && asked[0].contains("no cover for the song"));
+    // Neither one the person named, nor one with a single request.
+    assert!(
+        !asked[0].contains("My old bike") && !asked[0].contains("Roses"),
+        "{}",
+        asked[0]
+    );
+    // They are told, and nothing of what was read stays.
+    let told: String = sqlx::query_scalar("SELECT body FROM notifications WHERE user_id = $1")
+        .bind(w.ada.user_id)
+        .fetch_one(w.db.system())
+        .await
+        .unwrap();
+    assert!(
+        told.contains("Blue home page") && told.contains("Songs on the site"),
+        "{told}"
+    );
+
+    // The night after, it is left alone: nothing is asked when nothing is left to look at.
+    assert!(w.titles().await.is_empty());
+    assert_eq!(w.model.light.lock().unwrap().len(), 1);
+
+    // Turned off, nothing is looked at.
+    w.topic("Green door", &["Paint the boat", "How long does the paint dry?"])
+        .await;
+    w.wishes(PreferencesUpdate {
+        memory_tidy: Some("off".into()),
+        ..Default::default()
+    })
+    .await;
+    assert!(w.titles().await.is_empty());
+    assert_eq!(w.model.light.lock().unwrap().len(), 1);
 }

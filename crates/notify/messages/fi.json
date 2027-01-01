@@ -128,6 +128,8 @@
   "memory_tidy_title": "Muistiasi tarkasteltiin",
   "memory_tidy_asked": "Odotetaan vastaustasi: {count}",
   "memory_tidy_done": "Yhdistetty, koska ne sanoivat samaa: {count}",
+  "topic_titles_title": "Aiheilla on parempi otsikko",
+  "topic_titles_line": "”{from}” on nyt ”{to}”.",
   "training_ready_title": "Harjoittelu valmistui: {name}",
   "training_better": "Malli toimii paremmin kuin arvaus riveillä, joita se ei koskaan nähnyt. Avaa se lukeaksesi sen raportin ja käyttääksesi sitä.",
   "training_unsure": "Tämän taulukon kanssa ei voida sanoa, että malli toimisi paremmin kuin arvaus. Sen raportti kertoo miksi.",

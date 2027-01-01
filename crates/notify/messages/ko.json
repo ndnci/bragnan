@@ -128,6 +128,8 @@
   "memory_tidy_title": "메모리를 살펴보았습니다",
   "memory_tidy_asked": "답변을 기다리는 중: {count}",
   "memory_tidy_done": "같은 내용이므로 합쳤습니다: {count}",
+  "topic_titles_title": "주제 제목을 더 알맞게 바꿨습니다",
+  "topic_titles_line": "“{from}”의 제목이 이제 “{to}”입니다.",
   "training_ready_title": "훈련 완료: {name}",
   "training_better": "모델이 본 적 없는 행에서 추측보다 더 나은 성능을 보입니다. 보고서를 열어 읽고 활용하세요.",
   "training_unsure": "이 테이블로는 모델이 추측보다 더 낫다고 말할 수 없습니다. 보고서에 그 이유가 나와 있습니다.",

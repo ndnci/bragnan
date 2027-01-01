@@ -848,6 +848,9 @@ export const EFFECTS: Record<string, Effect> = {
   })),
   "PUT /api/v1/automations/{id}/paused": (s, w) =>
     s.change(w.params.id!, { status: w.input.paused === true ? "paused" : "active" })[0] ?? REFUSED,
+  "PUT /api/v1/automations/{id}/rules": (s, w) =>
+    s.change(w.params.id!, { action_config: text(w.input.rules) ? { rules: text(w.input.rules) } : {} })[0] ??
+    REFUSED,
   "PUT /api/v1/automations/{id}/in-brief": (s, w) =>
     s.change(w.params.id!, { in_brief: w.input.in_brief === true ? "told" : "apart" })[0] ?? REFUSED,
   "PUT /api/v1/automations/{id}/script/always": (s, w) =>
