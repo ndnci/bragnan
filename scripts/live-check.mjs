@@ -613,6 +613,11 @@ const MEASURES = {
   // What is said of an automation is written with it, and followed by its next run (ADR-0296).
   async rules() {
     const wrong = [];
+    // Those of an earlier measure would be found, and none made: the automation, and the topic where it was asked.
+    for (const a of (await call("GET", "/automations")).filter((a) => a.name === "Exchange rate"))
+      await call("DELETE", `/automations/${a.id}`);
+    for (const c of (await call("GET", "/memory/contexts")).filter((c) => /exchange rate/i.test(c.title)))
+      await call("DELETE", `/memory/contexts/${c.id}`);
     const before = new Set((await call("GET", "/automations")).map((a) => a.id));
     await ask(
       "Every morning at 8, a program reads the rate of the euro in dollars at " +
