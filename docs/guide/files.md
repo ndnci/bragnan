@@ -1,6 +1,12 @@
+<script setup>
+import { withBase } from "vitepress";
+</script>
+
 # Files
 
 Everything you send to Bragnan and everything it makes is in **Files**, in folders, with its earlier versions and a trash.
+
+<img :src="withBase('/screenshots/files-light.png')" alt="The file explorer: folders, photos, a PDF and a 3D object">
 
 ## Finding your way
 

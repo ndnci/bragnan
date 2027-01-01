@@ -7,7 +7,7 @@ import { withBase } from "vitepress";
 The home screen of Bragnan is a conversation. On its other side, you arrange pages of your own: what you want to see together, always up
 to date.
 
-<img :src="withBase('/screenshots/pages-light.png')" alt="A page with a clock, the weather, the day, a month, tasks and a countdown">
+<img :src="withBase('/screenshots/pages-light.png')" alt="A page with the weather, the day, two charts, currencies, a timeline and a countdown">
 
 ## Turn Bragnan over
 
