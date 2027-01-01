@@ -48,6 +48,10 @@ the person reads it, and sends it or not.
 
 **An album is a folder.** Files keep their own rights: sharing a page shares no picture.
 
+**An amount in other currencies uses the reference rates of the European Central Bank.** They are free to reuse with their source, published once each working day, and one file has all of them: the server
+reads it for everybody and keeps it in memory for two hours, so neither the amounts nor the currencies of anyone leave it. When the bank does not answer, the last rates stay with their day, and it is asked again after five
+minutes. The list of currencies is that of the bank (`rates` in `contracts/page-tiles.json`). Rates by the minute need a paid service or a key, for a difference that a page does not need.
+
 ## Limits
 
 200 places on a map, 60 written steps in a timeline with 40 rows to come and 20 behind, 100 lines in a checklist, 20 choices in a poll, 12 buttons in a widget. 60 pictures of an album are drawn, 30 on the phone.

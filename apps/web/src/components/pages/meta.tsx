@@ -4,6 +4,7 @@ import { useComputedColorScheme } from "@mantine/core";
 import {
   IconAlarm,
   IconApps,
+  IconArrowsExchange,
   IconBell,
   IconBuildingBank,
   IconCake,
@@ -88,6 +89,7 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   goals: IconTargetArrow,
   month: IconCalendarMonth,
   weather: IconSun,
+  currencies: IconArrowsExchange,
   links: IconLink,
   countdown: IconHourglass,
   timer: IconStopwatch,

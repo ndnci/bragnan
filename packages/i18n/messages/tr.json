@@ -15431,6 +15431,12 @@
         "value_on": "Açık: hava durumu bir sayfaya konabilir",
         "value_off": "Kapalı: Open-Meteo'dan hiçbir şey istenmez"
       },
+      "feature_currency_rates": {
+        "name": "Döviz kurları",
+        "about": "Bir sayfa, bir tutarı diğer para birimlerinde gösterebilir. Bu sunucu, her iş günü yayımlanan ve kullanımı ücretsiz olan Avrupa Merkez Bankası referans kurlarını okur: ne tutarlar ne de para birimleri sunucudan çıkar.",
+        "value_on": "Açık: tutarlar bir sayfada dönüştürülebilir",
+        "value_off": "Kapalı: Avrupa Merkez Bankası'ndan hiçbir şey istenmez"
+      },
       "feature_maps": {
         "name": "Haritalar ve yerler",
         "about": "Asistan, OpenStreetMap'te gerçek yerleri (bir adres, bir mahallenin restoranları) bu sunucunun sorduğu ücretsiz bir hizmet olan Photon aracılığıyla arar: yalnızca aranan sözcükler gönderilir, kimin sorduğu asla gönderilmez. Bir yanıt bunları bir haritada gösterir; haritanın sokakları, kişi “Sokakları gör” düğmesine bastıktan sonra tarayıcının kendisinin sorduğu OpenFreeMap'ten gelir.",
@@ -18233,6 +18239,10 @@
         "name": "Hava Durumu",
         "about": "Seçtiğiniz şehirde şimdi ve önümüzdeki günler."
       },
+      "currencies": {
+        "name": "Para birimleri",
+        "about": "Bir tutarı, günün kurlarıyla seçtiğiniz para birimlerine dönüştürür."
+      },
       "links": {
         "name": "Kısayollar",
         "about": "Sık açtığınız siteler, tek tıkla."
@@ -18424,6 +18434,15 @@
       "now": "Bu aya dön",
       "held": "bir şey planlandı"
     },
+    "rates": {
+      "amount": "Tutar",
+      "amountAbout": "Araç bileşeninin başladığı tutar. İstediğiniz zaman içine başka bir tutar yazabilirsiniz.",
+      "from": "Tutarın para birimi",
+      "into": "Dönüştürüleceği para birimi",
+      "intoAbout": "Avrupa Merkez Bankası'nın kurlarını yayımladığı para birimleri.",
+      "intoChoose": "Para birimlerini seçin",
+      "source": "Avrupa Merkez Bankası, {day}"
+    },
     "weather": {
       "today": "Bugün",
       "feels": "hissedilen {degrees}",
@@ -18545,6 +18564,7 @@
       "outdatedBody": "Sayfayı o zamandan beri değiştirdiniz. Ziyaretçiler hâlâ {day} tarihli sürümü görüyor.",
       "update": "Yeni sürümü göster",
       "noWeather": "Hava durumu şu anda okunamıyor.",
+      "noRates": "Döviz kurları şu anda okunamıyor.",
       "mine": "Web'deki sayfalarım",
       "noEnd": "Son gün yok",
       "domain": "Adres",
@@ -18733,7 +18753,8 @@
       "whose": "Nereden geliyor",
       "own": {
         "place": "Bir şehir",
-        "date": "Bir gün"
+        "date": "Bir gün",
+        "number": "Bir tutar"
       },
       "shared": "Sayfanın verileri",
       "followed": "Hangisi",

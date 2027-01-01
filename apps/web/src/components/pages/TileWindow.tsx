@@ -30,6 +30,7 @@ import { Select } from "../Select";
 import { TimeZoneSelect } from "../TimeZoneSelect";
 import { DateField } from "../DateField";
 import { ChartFields } from "./ChartTile";
+import { CurrencyFields } from "./Currencies";
 import { ColourChoice } from "./ColourChoice";
 import { usePageData } from "./data";
 import { ImageField, LinkFields, PlaceField, TableFields } from "./fields";
@@ -78,6 +79,7 @@ const PART: Partial<Record<TileKind, string>> = {
 const SWITCH: Partial<Record<TileKind, string>> = {
   goals: "goals",
   weather: "weather",
+  currencies: "currency_rates",
   health: "health_data",
   bank: "bank_accounts",
   terminal: "server_terminal",
@@ -228,6 +230,7 @@ function TileForm({
     (kind === "note" && !config.text?.trim()) ||
     (kind === "weather" && !config.place && !config.place_value) ||
     (kind === "values" && !config.values?.length) ||
+    (kind === "currencies" && (!config.into?.length || config.amount_value === "")) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
     (kind === "image" && !config.file_id) ||
@@ -257,6 +260,10 @@ function TileForm({
     "where",
     "place_value",
     "day_value",
+    "currency",
+    "into",
+    "amount",
+    "amount_value",
     "places",
     "way",
     "items",
@@ -393,6 +400,9 @@ function TileForm({
             }
           />
         </>
+      )}
+      {kind === "currencies" && (
+        <CurrencyFields page={page} config={config} errors={errors} onChange={setConfig} />
       )}
       {kind === "links" && (
         <LinkFields links={links} error={errors.links} onChange={(now) => setConfig({ links: now })} />

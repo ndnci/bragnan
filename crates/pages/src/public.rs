@@ -360,8 +360,8 @@ async fn copy(tx: &mut Tx, page: &Page, words: &Words, locale: &str) -> Result<S
                     continue;
                 }
             }
-            // Visitors are given the place and the day themselves; without one, there is nothing to show.
-            "weather" | "countdown" => {
+            // Visitors are given the place, the day and the amount themselves; without one, there is nothing to show.
+            "weather" | "countdown" | "currencies" => {
                 if !values::settle(&mut config, &worth) {
                     continue;
                 }

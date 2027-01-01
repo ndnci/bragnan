@@ -1211,7 +1211,7 @@ pub(crate) fn used(title: Option<&str>, config: &Json) -> BTreeSet<String> {
             .filter_map(|c| c.get("value").and_then(Json::as_str))
             .map(str::to_owned),
     );
-    for key in ["place_value", "day_value"] {
+    for key in ["place_value", "day_value", "amount_value"] {
         out.extend(config.get(key).and_then(Json::as_str).map(str::to_owned));
     }
     let buttons = config
@@ -1250,9 +1250,9 @@ pub(crate) fn conditions(config: &Json, worth: &[Value]) -> Option<Vec<Condition
     .collect()
 }
 
-/// Puts the place and the day that a widget follows in what it holds; `false` when one is worth nothing now.
+/// Puts the place, the day and the amount that a widget follows in what it holds; `false` when one is worth nothing now.
 pub(crate) fn settle(config: &mut serde_json::Map<String, Json>, worth: &[Value]) -> bool {
-    for key in ["place_value", "day_value"] {
+    for key in ["place_value", "day_value", "amount_value"] {
         let Some(name) = config.remove(key) else { continue };
         let value = worth
             .iter()
@@ -1262,6 +1262,11 @@ pub(crate) fn settle(config: &mut serde_json::Map<String, Json>, worth: &[Value]
             ("day_value", Some(day @ Json::String(_))) => {
                 config.insert("day".into(), day);
             }
+            ("amount_value", Some(amount @ Json::Number(_))) => {
+                config.insert("amount".into(), amount);
+            }
+            // Rates are told for the usual amount then.
+            ("amount_value", _) => {}
             ("place_value", Some(Json::Object(place))) => {
                 let part = |key: &str| place.get(key).cloned().unwrap_or_default();
                 config.insert("place".into(), part("name"));

@@ -15431,6 +15431,12 @@
         "value_on": "Ativado: o clima pode ser colocado em uma página",
         "value_off": "Desativado: nada é solicitado ao Open-Meteo"
       },
+      "feature_currency_rates": {
+        "name": "Taxas de câmbio",
+        "about": "Uma página pode mostrar um valor noutras moedas. Este servidor lê as taxas de referência do Banco Central Europeu, publicadas em cada dia útil e de utilização gratuita: nem os valores nem as moedas saem dele.",
+        "value_on": "Ligado: os valores podem ser convertidos numa página",
+        "value_off": "Desligado: nada é pedido ao Banco Central Europeu"
+      },
       "feature_maps": {
         "name": "Mapas e lugares",
         "about": "O assistente procura lugares reais (um endereço, os restaurantes de um bairro) no OpenStreetMap, através do Photon, um serviço gratuito que este servidor consulta: só as palavras procuradas são enviadas, nunca quem pergunta. Uma resposta mostra-os num mapa; as suas ruas vêm do OpenFreeMap, que o navegador consulta diretamente, depois de a pessoa ter carregado em “Ver as ruas”.",
@@ -18233,6 +18239,10 @@
         "name": "Clima",
         "about": "Agora e os próximos dias, na cidade que você escolher."
       },
+      "currencies": {
+        "name": "Moedas",
+        "about": "Um valor nas outras moedas que escolher, com as taxas do dia."
+      },
       "links": {
         "name": "Atalhos",
         "about": "Os sites que você abre com frequência, a um clique de distância."
@@ -18424,6 +18434,15 @@
       "now": "Voltar a este mês",
       "held": "algo está planeado"
     },
+    "rates": {
+      "amount": "Valor",
+      "amountAbout": "O valor com que o widget começa. Pode escrever outro nele a qualquer momento.",
+      "from": "Moeda do montante",
+      "into": "Convertido em",
+      "intoAbout": "As moedas cujas taxas o Banco Central Europeu publica.",
+      "intoChoose": "Escolha as moedas",
+      "source": "Banco Central Europeu, {day}"
+    },
     "weather": {
       "today": "Hoje",
       "feels": "sensação térmica de {degrees}",
@@ -18545,6 +18564,7 @@
       "outdatedBody": "Alterou a página desde então. Os visitantes ainda veem a de {day}.",
       "update": "Mostrar a nova versão",
       "noWeather": "O tempo não pode ser lido no momento.",
+      "noRates": "Não é possível ler as taxas de câmbio neste momento.",
       "mine": "As minhas páginas na web",
       "noEnd": "Sem último dia",
       "domain": "Endereço",
@@ -18733,7 +18753,8 @@
       "whose": "De onde vem",
       "own": {
         "place": "Uma cidade",
-        "date": "Um dia"
+        "date": "Um dia",
+        "number": "Um valor"
       },
       "shared": "Dados da página",
       "followed": "Qual",

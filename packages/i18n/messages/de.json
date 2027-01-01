@@ -15431,6 +15431,12 @@
         "value_on": "An: Das Wetter kann auf eine Seite gesetzt werden",
         "value_off": "Aus: Es wird nichts bei Open-Meteo angefragt"
       },
+      "feature_currency_rates": {
+        "name": "Wechselkurse",
+        "about": "Eine Seite kann einen Betrag in anderen Währungen anzeigen. Dieser Server liest die Referenzkurse der Europäischen Zentralbank, die an jedem Arbeitstag veröffentlicht und kostenlos nutzbar sind: Weder die Beträge noch die Währungen verlassen ihn.",
+        "value_on": "Ein: Beträge können auf einer Seite umgerechnet werden",
+        "value_off": "Aus: Es wird nichts bei der Europäischen Zentralbank abgefragt"
+      },
       "feature_maps": {
         "name": "Karten und Orte",
         "about": "Der Assistent sucht echte Orte (eine Adresse, die Restaurants eines Viertels) in OpenStreetMap, über Photon, einen kostenlosen Dienst, den dieser Server fragt: Nur die gesuchten Wörter werden gesendet, niemals, wer fragt. Eine Antwort zeigt sie auf einer Karte; ihre Straßen stammen von OpenFreeMap, das der Browser selbst fragt, sobald die Person „Die Straßen anzeigen“ gedrückt hat.",
@@ -18233,6 +18239,10 @@
         "name": "Wetter",
         "about": "Jetzt und die kommenden Tage, in der Stadt deiner Wahl."
       },
+      "currencies": {
+        "name": "Währungen",
+        "about": "Ein Betrag in den anderen Währungen deiner Wahl, mit den Kursen des Tages."
+      },
       "links": {
         "name": "Verknüpfungen",
         "about": "Die Websites, die du oft öffnest, mit einem Klick erreichbar."
@@ -18424,6 +18434,15 @@
       "now": "Zurück zu diesem Monat",
       "held": "etwas ist geplant"
     },
+    "rates": {
+      "amount": "Betrag",
+      "amountAbout": "Der Betrag, mit dem das Widget beginnt. Du kannst jederzeit einen anderen darin eingeben.",
+      "from": "Währung des Betrags",
+      "into": "Umgerechnet in",
+      "intoAbout": "Die Währungen, deren Kurse die Europäische Zentralbank veröffentlicht.",
+      "intoChoose": "Währungen auswählen",
+      "source": "Europäische Zentralbank, {day}"
+    },
     "weather": {
       "today": "Heute",
       "feels": "fühlt sich an wie {degrees}",
@@ -18545,6 +18564,7 @@
       "outdatedBody": "Du hast die Seite seitdem geändert. Besucher sehen noch die vom {day}.",
       "update": "Neue Version zeigen",
       "noWeather": "Das Wetter kann gerade nicht gelesen werden.",
+      "noRates": "Die Wechselkurse können derzeit nicht gelesen werden.",
       "mine": "Meine Seiten im Web",
       "noEnd": "Ohne letzten Tag",
       "domain": "Adresse",
@@ -18733,7 +18753,8 @@
       "whose": "Woher es stammt",
       "own": {
         "place": "Eine Stadt",
-        "date": "Ein Tag"
+        "date": "Ein Tag",
+        "number": "Ein Betrag"
       },
       "shared": "Daten der Seite",
       "followed": "Welche",

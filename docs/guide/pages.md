@@ -75,6 +75,7 @@ back by itself.
 | Goals | What Bragnan keeps working on for you |
 | Month | A small calendar, with a dot under the days that hold something |
 | Weather | Now and the days to come, in the city you choose |
+| Currencies | An amount in the currencies you choose, with the rates of the day |
 | Shortcuts | The sites you open often |
 | Countdown | The days left until a day that counts |
 | Timer | Counts down the minutes you choose |
@@ -185,6 +186,14 @@ On the phone app, this widget takes you to the message box of the home screen.
 It comes from [Open-Meteo](https://open-meteo.com/). Your server asks for it, never your browser nor your phone: only the city you look for,
 then its position, leave the server, and nothing says who asks. The free service of Open-Meteo is for uses that are not commercial: an
 administrator of a company [turns the weather off](../operations/settings.md), and its widget is no longer offered.
+
+### Currencies
+
+Type an amount, and read it in up to 12 other currencies. Choose another currency in the widget to go the other way. The amount can be [data of the page](#data-that-widgets-share): the price of
+an order from abroad, for example, in your own money.
+
+The rates are the reference rates of the [European Central Bank](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/), published each working day in the afternoon,
+for 30 currencies. They are given for information: your bank uses its own. Your server reads them; the amounts you type stay on your Bragnan.
 
 ## Arrange it
 

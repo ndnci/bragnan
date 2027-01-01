@@ -81,6 +81,7 @@ pub mod providers;
 pub mod public_apps;
 pub mod purchases;
 pub mod python_apps;
+pub mod rates;
 pub mod registry;
 pub mod requests;
 pub mod robots;

@@ -543,6 +543,7 @@ use crate::{error, routes};
         routes::framing::get,
         routes::weather::get,
         routes::weather::places,
+        routes::rates::get,
         routes::places::find,
         routes::pages::list,
         routes::pages::create,

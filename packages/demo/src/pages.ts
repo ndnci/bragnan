@@ -109,7 +109,7 @@ export class DemoPages {
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "public_pages", "weather", "maps", "page_embeds"])
+      for (const one of ["pages", "public_pages", "weather", "maps", "page_embeds", "currency_rates"])
         if (!features.includes(one)) features.push(one);
   }
 
@@ -208,6 +208,10 @@ export class DemoPages {
         ],
       },
     });
+    this.add(trip, {
+      kind: "currencies",
+      config: { currency: "EUR", into: ["USD", "GBP", "CHF"], amount: 40 },
+    });
     this.add(trip, { kind: "files" });
     this.place(trip, [
       [0, 0, 5, 5],
@@ -216,7 +220,8 @@ export class DemoPages {
       [8, 0, 4, 7],
       [8, 7, 4, 9],
       [0, 16, 7, 10],
-      [7, 16, 5, 10],
+      [7, 16, 5, 5],
+      [7, 21, 5, 5],
     ]);
     this.party();
     const glance = this.make({ name: "At a glance", icon: "heart", colour: "pink" });

@@ -15431,6 +15431,12 @@
         "value_on": "Attivo: il meteo può essere inserito in una pagina",
         "value_off": "Disattivo: non viene chiesto nulla a Open-Meteo"
       },
+      "feature_currency_rates": {
+        "name": "Tassi di cambio",
+        "about": "Una pagina può mostrare un importo in altre valute. Questo server legge i tassi di riferimento della Banca Centrale Europea, pubblicati ogni giorno lavorativo e liberamente utilizzabili: né gli importi né le valute lo lasciano.",
+        "value_on": "Attivo: gli importi possono essere convertiti in una pagina",
+        "value_off": "Disattivo: nulla viene richiesto alla Banca Centrale Europea"
+      },
       "feature_maps": {
         "name": "Mappe e luoghi",
         "about": "L'assistente cerca luoghi reali (un indirizzo, i ristoranti di un quartiere) in OpenStreetMap, tramite Photon, un servizio gratuito che questo server interroga: vengono inviate solo le parole cercate, mai chi fa la richiesta. Una risposta li mostra su una mappa; le sue strade provengono da OpenFreeMap, che il browser interroga direttamente, dopo che la persona ha premuto «Vedi le strade».",
@@ -18233,6 +18239,10 @@
         "name": "Meteo",
         "about": "Ora e i prossimi giorni, nella città che scegli."
       },
+      "currencies": {
+        "name": "Valute",
+        "about": "Un importo nelle altre valute che scegli, con i tassi del giorno."
+      },
       "links": {
         "name": "Scorciatoie",
         "about": "I siti che apri spesso, a un clic di distanza."
@@ -18424,6 +18434,15 @@
       "now": "Torna a questo mese",
       "held": "qualcosa è in programma"
     },
+    "rates": {
+      "amount": "Importo",
+      "amountAbout": "Quello con cui inizia il widget. Puoi digitarne un altro al suo interno in qualsiasi momento.",
+      "from": "Valuta dell'importo",
+      "into": "Convertito in",
+      "intoAbout": "Le valute di cui la Banca Centrale Europea pubblica i tassi.",
+      "intoChoose": "Scegli le valute",
+      "source": "Banca Centrale Europea, {day}"
+    },
     "weather": {
       "today": "Oggi",
       "feels": "percepiti {degrees}",
@@ -18545,6 +18564,7 @@
       "outdatedBody": "Hai modificato la pagina da allora. I visitatori vedono ancora quella del {day}.",
       "update": "Mostra la nuova versione",
       "noWeather": "Al momento non è possibile leggere il meteo.",
+      "noRates": "Al momento non è possibile leggere i tassi di cambio.",
       "mine": "Le mie pagine sul web",
       "noEnd": "Senza un ultimo giorno",
       "domain": "Indirizzo",
@@ -18733,7 +18753,8 @@
       "whose": "Da dove proviene",
       "own": {
         "place": "Una città",
-        "date": "Un giorno"
+        "date": "Un giorno",
+        "number": "Un importo"
       },
       "shared": "Dati della pagina",
       "followed": "Quale",

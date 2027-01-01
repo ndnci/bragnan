@@ -1,5 +1,5 @@
 {
-  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `tiles`: each kind, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `timeline`: the rows of a table that a timeline shows, those to come and the last ones that are behind (`ahead`, `behind`), and the days of the calendar of whoever looks (`days`). `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
+  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `tiles`: each kind, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `timeline`: the rows of a table that a timeline shows, those to come and the last ones that are behind (`ahead`, `behind`), and the days of the calendar of whoever looks (`days`). `rates`: the currencies whose rates the European Central Bank publishes, the euro first (`crates/api/src/rates.rs`). `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
   "columns": 12,
   "most": {
     "pages": 100,
@@ -9,6 +9,38 @@
     "columns": 6,
     "rows": 30
   },
+  "rates": [
+    "EUR",
+    "AUD",
+    "BRL",
+    "CAD",
+    "CHF",
+    "CNY",
+    "CZK",
+    "DKK",
+    "GBP",
+    "HKD",
+    "HUF",
+    "IDR",
+    "ILS",
+    "INR",
+    "ISK",
+    "JPY",
+    "KRW",
+    "MXN",
+    "MYR",
+    "NOK",
+    "NZD",
+    "PHP",
+    "PLN",
+    "RON",
+    "SEK",
+    "SGD",
+    "THB",
+    "TRY",
+    "USD",
+    "ZAR"
+  ],
   "timeline": {
     "ahead": 40,
     "behind": 20,
@@ -220,6 +252,14 @@
       "w": 4,
       "h": 4,
       "least": [3, 3],
+      "once": false,
+      "public": true
+    },
+    {
+      "id": "currencies",
+      "w": 4,
+      "h": 5,
+      "least": [3, 4],
       "once": false,
       "public": true
     },

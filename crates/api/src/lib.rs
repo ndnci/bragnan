@@ -10,6 +10,7 @@ pub mod metrics;
 pub mod openapi;
 pub mod other_domain;
 pub mod ratelimit;
+pub mod rates;
 pub mod robot_check;
 pub mod routes;
 pub mod sign_in_guard;
@@ -911,6 +912,7 @@ pub fn router(state: AppState) -> Router {
         .route("/framing", get(routes::framing::get))
         .route("/weather", get(routes::weather::get))
         .route("/weather/places", get(routes::weather::places))
+        .route("/rates", get(routes::rates::get))
         .route("/places", get(routes::places::find))
         .route("/pages", get(routes::pages::list).post(routes::pages::create))
         .route("/values", get(routes::values::list).post(routes::values::create))

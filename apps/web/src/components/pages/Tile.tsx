@@ -29,6 +29,7 @@ import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
 import { TimelineTile } from "./TimelineTile";
 import { ValuesTile } from "./ValuesTile";
+import { CurrenciesTile } from "./Currencies";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
 import {
   BankTile,
@@ -259,6 +260,8 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       return <PlaceOf config={config}>{(found) => <WeatherTile config={found} />}</PlaceOf>;
     case "links":
       return <LinksTile links={config.links ?? []} />;
+    case "currencies":
+      return <CurrenciesTile config={config} />;
     case "countdown":
       return <DayOf config={config}>{(day) => <CountdownTile day={day} />}</DayOf>;
     case "timer":

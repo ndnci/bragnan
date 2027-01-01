@@ -410,6 +410,15 @@
       "section": "features"
     },
     {
+      "id": "currency_rates",
+      "name": "Currency rates",
+      "about": "Amounts in other currencies on a page, with the reference rates that the European Central Bank publishes each working day",
+      "group": "web",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "maps",
       "name": "Maps and places",
       "about": "Bragnan looks for real places in OpenStreetMap and shows them on a map whose streets open after a click",

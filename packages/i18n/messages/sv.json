@@ -15431,6 +15431,12 @@
         "value_on": "På: vädret kan läggas på en sida",
         "value_off": "Av: inget efterfrågas från Open-Meteo"
       },
+      "feature_currency_rates": {
+        "name": "Valutakurser",
+        "about": "En sida kan visa ett belopp i andra valutor. Den här servern läser referenskurserna från Europeiska centralbanken, som publiceras varje arbetsdag och är gratis att använda: varken beloppen eller valutorna lämnar den.",
+        "value_on": "På: belopp kan konverteras på en sida",
+        "value_off": "Av: inga förfrågningar görs till Europeiska centralbanken"
+      },
       "feature_maps": {
         "name": "Kartor och platser",
         "about": "Assistenten söker efter verkliga platser (en adress, restaurangerna i ett distrikt) i OpenStreetMap, via Photon, en gratis tjänst som denna server frågar: bara orden som söks skickas, aldrig vem som frågar. Ett svar visar dem på en karta; dess gator kommer från OpenFreeMap, som webbläsaren frågar själv, efter att personen har tryckt på ”Se gatorna”.",
@@ -18233,6 +18239,10 @@
         "name": "Väder",
         "about": "Nu och de kommande dagarna, i staden du väljer."
       },
+      "currencies": {
+        "name": "Valutor",
+        "about": "Ett belopp i de andra valutor du väljer, med dagens kurser."
+      },
       "links": {
         "name": "Genvägar",
         "about": "Sidorna du öppnar ofta, ett klick bort."
@@ -18424,6 +18434,15 @@
       "now": "Tillbaka till denna månad",
       "held": "något är planerat"
     },
+    "rates": {
+      "amount": "Belopp",
+      "amountAbout": "Det som widgeten börjar med. Du kan när som helst skriva in ett annat i den.",
+      "from": "Beloppets valuta",
+      "into": "Konverteras till",
+      "intoAbout": "De valutor vars kurser Europeiska centralbanken publicerar.",
+      "intoChoose": "Välj valutor",
+      "source": "Europeiska centralbanken, {day}"
+    },
     "weather": {
       "today": "Idag",
       "feels": "känns som {degrees}",
@@ -18545,6 +18564,7 @@
       "outdatedBody": "Du har ändrat sidan sedan dess. Besökare ser fortfarande den från {day}.",
       "update": "Visa den nya versionen",
       "noWeather": "Vädret kan inte läsas just nu.",
+      "noRates": "Valutakurserna kan inte läsas just nu.",
       "mine": "Mina sidor på webben",
       "noEnd": "Utan sista dag",
       "domain": "Adress",
@@ -18733,7 +18753,8 @@
       "whose": "Varifrån den kommer",
       "own": {
         "place": "En stad",
-        "date": "En dag"
+        "date": "En dag",
+        "number": "Ett belopp"
       },
       "shared": "Sidans data",
       "followed": "Vilken",

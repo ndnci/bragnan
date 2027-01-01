@@ -30927,6 +30927,44 @@
         }
       }
     },
+    "/api/v1/rates": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getCurrencyRates",
+        "responses": {
+          "200": {
+            "description": "The reference rates of the European Central Bank, the last ones published",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyRates"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/registry": {
       "get": {
         "tags": [
@@ -55327,6 +55365,30 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "CurrencyRates": {
+        "type": "object",
+        "required": [
+          "day",
+          "per_euro"
+        ],
+        "properties": {
+          "day": {
+            "type": "string",
+            "description": "The day they were published, `2027-07-14`."
+          },
+          "per_euro": {
+            "type": "object",
+            "description": "What a euro is worth in each currency, by its code. The euro itself is there, at 1.",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           }
         }
       },
@@ -85475,6 +85537,17 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          "rates": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CurrencyRates",
+                "description": "What currencies are worth, when a widget converts them."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "shown": {
             "$ref": "#/components/schemas/PublicPageShown"

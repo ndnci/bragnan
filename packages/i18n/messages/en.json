@@ -15431,6 +15431,12 @@
         "value_on": "On: the weather can be put on a page",
         "value_off": "Off: nothing is asked of Open-Meteo"
       },
+      "feature_currency_rates": {
+        "name": "Currency rates",
+        "about": "A page can show an amount in other currencies. This server reads the reference rates of the European Central Bank, published each working day and free to use: neither the amounts nor the currencies leave it.",
+        "value_on": "On: amounts can be converted on a page",
+        "value_off": "Off: nothing is asked of the European Central Bank"
+      },
       "feature_maps": {
         "name": "Maps and places",
         "about": "The assistant looks for real places (an address, the restaurants of a district) in OpenStreetMap, through Photon, a free service that this server asks: only the words looked for are sent, never who asks. An answer shows them on a map; its streets come from OpenFreeMap, which the browser asks itself, once the person has pressed “See the streets”.",
@@ -18233,6 +18239,10 @@
         "name": "Weather",
         "about": "Now and the days to come, in the city you choose."
       },
+      "currencies": {
+        "name": "Currencies",
+        "about": "Converts an amount into the currencies you choose, at the rates of the day."
+      },
       "links": {
         "name": "Shortcuts",
         "about": "The sites you open often, one click away."
@@ -18424,6 +18434,15 @@
       "now": "Back to this month",
       "held": "something is planned"
     },
+    "rates": {
+      "amount": "Amount",
+      "amountAbout": "The one the widget begins with. You can type another in it at any time.",
+      "from": "Currency of the amount",
+      "into": "Converted into",
+      "intoAbout": "The currencies whose rates the European Central Bank publishes.",
+      "intoChoose": "Choose currencies",
+      "source": "European Central Bank, {day}"
+    },
     "weather": {
       "today": "Today",
       "feels": "feels like {degrees}",
@@ -18545,6 +18564,7 @@
       "outdatedBody": "You changed the page since. Visitors still see the one of {day}.",
       "update": "Show the new version",
       "noWeather": "The weather cannot be read right now.",
+      "noRates": "The currency rates cannot be read right now.",
       "mine": "My pages on the web",
       "noEnd": "Without a last day",
       "domain": "Address",
@@ -18733,7 +18753,8 @@
       "whose": "Where it comes from",
       "own": {
         "place": "A city",
-        "date": "A day"
+        "date": "A day",
+        "number": "An amount"
       },
       "shared": "Data of the page",
       "followed": "Which one",

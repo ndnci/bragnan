@@ -104,7 +104,7 @@ export function FollowField({
   children,
 }: {
   page: Page;
-  kind: "place" | "date";
+  kind: "place" | "date" | "number";
   /** The value it follows; empty while it is being chosen, nothing when it has its own. */
   name?: string;
   error?: string;

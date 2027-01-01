@@ -45,6 +45,7 @@ export const TILE_KINDS = [
   "goals",
   "month",
   "weather",
+  "currencies",
   "links",
   "countdown",
   "timer",
@@ -167,9 +168,14 @@ export interface TileConfig extends ChartLooks {
   follows?: string[];
   /** Of a table: only the rows whose column is what the value is worth. */
   where?: FollowedColumn[];
-  /** Of the weather and of a countdown, in the place of their own. */
+  /** Of the weather, of a countdown and of an amount, in the place of their own. */
   place_value?: string;
   day_value?: string;
+  amount_value?: string;
+  /** Of an amount told in other currencies: the one it is in, and those. */
+  currency?: string;
+  into?: string[];
+  amount?: number;
   /** Of a map: its own places. Those of the data are in `values`. */
   places?: NamedPlace[];
   way?: MapView["way"];
@@ -235,6 +241,25 @@ export interface TileLink {
 export const MOST_LINKS = 24;
 /** The longest timer, in minutes (`MAX_MINUTES`). */
 export const LONGEST_TIMER = 1440;
+
+/** The currencies whose rates the European Central Bank publishes, the euro first. */
+export const RATED: readonly string[] = contract.rates;
+/** Currencies of one widget at most, and the largest amount (`MAX_INTO`, `MAX_AMOUNT`). */
+export const MOST_INTO = 12;
+export const MOST_AMOUNT = 1e12;
+/** When nothing is said. */
+export const USUAL_AMOUNT = 100;
+
+/** An amount in another currency, from what a euro is worth in each; `null` when one of them has no rate. */
+export function converted(
+  amount: number,
+  from: string,
+  to: string,
+  perEuro: Readonly<Record<string, number>>,
+): number | null {
+  const [a, b] = [perEuro[from], perEuro[to]];
+  return a && b ? (amount / a) * b : null;
+}
 
 /** Days from one day to another, both written `2027-07-14`: under zero once it is behind. */
 export const daysTo = (day: string, today: string): number =>

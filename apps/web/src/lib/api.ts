@@ -5604,6 +5604,15 @@ export function useWeather(lat: number, lon: number) {
   });
 }
 
+/** What currencies are worth: published once a day, so read again when a page is opened later. */
+export function useCurrencyRates() {
+  return useQuery({
+    queryKey: ["currency-rates"],
+    staleTime: 60 * 60_000,
+    queryFn: () => unwrap(api.GET("/api/v1/rates")),
+  });
+}
+
 /** The places with a name, as somebody types it. */
 export function useWeatherPlaces(q: string, language: string) {
   return useQuery({
