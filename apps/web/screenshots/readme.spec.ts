@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Locator, type Page, type Request } from "@playwright/test";
 import type { Schemas } from "@bragnan/sdk";
 import layouts from "../../../contracts/layouts.json";
 import { documentText, replyTo, type DemoTexts } from "../../../packages/demo/src/words";
@@ -16,6 +16,7 @@ import {
   withoutOrder,
   type ViewPath,
 } from "./record";
+import { shelves } from "./shelves";
 import { BROWSER_NOW, fixedDates, showFixed } from "./time";
 import { tellTrip, TRIP } from "./trip";
 import { openSection } from "../e2e/sections";
@@ -90,7 +91,7 @@ test.beforeAll(async ({ browser }) => {
   page = await (await browser.newContext()).newPage();
 });
 
-async function api(method: "GET" | "POST" | "PATCH" | "PUT", path: string, data?: unknown) {
+async function api(method: "GET" | "POST" | "PATCH" | "PUT" | "DELETE", path: string, data?: unknown) {
   const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
   const res = await page.request.fetch(`/api/v1${path}`, {
     method,
@@ -99,6 +100,39 @@ async function api(method: "GET" | "POST" | "PATCH" | "PUT", path: string, data?
   });
   expect(res.ok(), `${method} ${path}: ${res.status()} ${await res.text()}`).toBeTruthy();
   return res.status() === 204 ? undefined : res.json();
+}
+
+/** Puts a file in Files, in a folder or in none. */
+async function upload(name: string, content: Buffer, folder?: string) {
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const where = new URLSearchParams({ name, ...(folder && { folder_id: folder }) });
+  const res = await page.request.post(`/api/v1/files/upload?${where.toString()}`, {
+    data: content,
+    headers: { "x-csrf-token": csrf, "content-type": "application/octet-stream" },
+  });
+  expect(res.ok(), `upload of ${name}: ${res.status()}`).toBeTruthy();
+  return ((await res.json()) as { id: string }).id;
+}
+
+/** Fills Files (shelves.ts), and says where each file is and how to empty it again. */
+async function fillFiles(browser: Browser) {
+  const made: string[] = [];
+  const ids = new Map<string, string>();
+  for (const { name, favorite, files } of await shelves(browser)) {
+    const folder = name ? ((await api("POST", "/folders", { name })) as { id: string }).id : undefined;
+    if (folder) made.push(`/folders/${folder}`);
+    if (folder && favorite) await api("PUT", `/folders/${folder}/favorite`, { favorite });
+    for (const [file, content] of files) {
+      const id = await upload(file, content, folder);
+      ids.set(file, id);
+      if (!folder) made.push(`/files/${id}`);
+    }
+  }
+  const empty = async () => {
+    for (const path of made) await api("DELETE", path);
+    await api("POST", "/files/trash/empty");
+  };
+  return { ids, empty };
 }
 
 async function openMenuItem(name: string) {
@@ -123,19 +157,30 @@ async function closeDialogs() {
 
 /** The same view in both themes: `light` and `dark` files named after it. */
 async function shoot(name: string, open?: () => Promise<void>) {
+  // The last address that `open` asked for: a click beside a window closes it, and the home screen would be in the picture
+  // without anybody knowing.
+  let asked = "/";
+  const follow = (request: Request) => {
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame())
+      asked = new URL(request.url()).pathname;
+  };
   for (const theme of ["light", "dark"] as const) {
     await api("PATCH", "/me", { theme });
     // The pages are the other side of the home screen, without its message box: from there, back to it.
     if (new URL(page.url()).pathname.startsWith("/pages")) await page.goto("/");
     else await page.reload();
     await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
+    asked = "/";
+    page.on("request", follow);
     if (open) await open();
+    page.off("request", follow);
     await page.mouse.move(0, 0);
     // Under reduced motion the sphere draws a few still frames and the panels open without
     // transitions: let them settle.
     await page.waitForTimeout(1500);
     // What was opened keeps the keyboard, with a frame around it: right for a person, odd in a picture.
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    expect(new URL(page.url()).pathname, `${name}: its screen was closed`).toContain(asked);
     await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
     await closeDialogs();
   }
@@ -335,8 +380,9 @@ function viewName(path: ViewPath, taken: Set<string>) {
 
 // Every screen of the menu and every tab in it, so that a pull request shows what it changes,
 // including a screen or a tab that did not exist before.
-test("every screen and tab", async () => {
+test("every screen and tab", async ({ browser }) => {
   test.setTimeout(15 * 60_000);
+  const { empty: emptyFiles } = await fillFiles(browser);
   // An install has the manager, whose buttons install and uninstall the optional parts; this one, made for
   // the pictures, has none.
   const server = "**/api/v1/admin/server";
@@ -379,6 +425,8 @@ test("every screen and tab", async () => {
     });
   }
   await page.unroute(server);
+  // The static demo, recorded next, has documents of its own.
+  await emptyFiles();
 });
 
 /** A new browser signed in as the given account, with the real dates (no fixed time). */
@@ -495,8 +543,14 @@ test("the steps of a request", async () => {
 async function moveTo(part: number, scene: Locator) {
   const moment = scene.getByRole("slider", { name: "Moment of the scene" });
   await expect(moment).toBeVisible();
-  const track = (await moment.locator("xpath=ancestor::*[contains(@class,'Slider-root')]").boundingBox())!;
-  await page.mouse.click(track.x + track.width * part, track.y + track.height / 2);
+  const track = moment.locator("xpath=ancestor::*[contains(@class,'Slider-root')]");
+  const width = (await track.boundingBox())!.width;
+  // Through the slider itself, which comes into view first: a click at its place on the screen falls beside the window when
+  // the scene is further down.
+  await track.click({ position: { x: width * part, y: 4 } });
+  await expect(moment).not.toHaveAttribute("aria-valuenow", "0");
+  // The whole scene above it, and not only the feet of who walks in it.
+  await moment.evaluate((e) => e.scrollIntoView({ block: "end" }));
 }
 
 test("an answer in 3D", async () => {
@@ -690,16 +744,22 @@ for people in range(1, 7):
 `;
 
 test("a file being edited", async () => {
-  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
-  const res = await page.request.post("/api/v1/files/upload?name=lisbon-costs.py", {
-    data: Buffer.from(PROGRAM),
-    headers: { "x-csrf-token": csrf, "content-type": "application/octet-stream" },
-  });
-  expect(res.ok(), `upload: ${res.status()}`).toBeTruthy();
-  const { id } = (await res.json()) as { id: string };
+  const id = await upload("lisbon-costs.py", Buffer.from(PROGRAM));
   await shoot("editor", async () => {
     await page.goto(`/files/${id}/edit`);
     await expect(page.getByRole("dialog").getByRole("textbox", { name: /lisbon-costs\.py/ })).toBeVisible();
+  });
+});
+
+test("the files", async ({ browser }) => {
+  const { ids } = await fillFiles(browser);
+  await shoot("files", async () => {
+    await page.goto("/files");
+    await expect(page.getByRole("dialog").getByText("Garden shed.glb")).toBeVisible();
+  });
+  await shoot("object", async () => {
+    await page.goto(`/files/${ids.get("Garden shed.glb")}`);
+    await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
   });
 });
 
@@ -793,7 +853,7 @@ const DAY_MS = 86_400_000;
 const dayAfter = (now: number, offset: number) => new Date(now + offset * DAY_MS).toISOString().slice(0, 10);
 
 /**
- * The weather and the appointments of the pictures, around the day the page shows: a capture asks nothing outside, and
+ * The weather, the currencies and the appointments of the pictures, around the day the page shows: a capture asks nothing outside, and
  * always shows the same sky and the same day.
  */
 async function sameDays(on: Page, now: number) {
@@ -805,6 +865,9 @@ async function sameDays(on: Page, now: number) {
     [2, 10, 16, 15],
     [0, 11, 18, 0],
   ].map(([code, low, high, rain], i) => ({ day: dayAfter(now, i), code, low, high, rain }));
+  // What a euro is worth, rounded: no day of the market is meant.
+  const rates = { day: dayAfter(now, 0), per_euro: { EUR: 1, USD: 1.15, GBP: 0.86, CHF: 0.93 } };
+  await on.route(/\/api\/v1\/rates$/, (route) => route.fulfill({ json: rates }));
   const weather = { temperature: 17, feels_like: 16, wind: 14, code: 1, daylight: true, days };
   await on.route(/\/api\/v1\/weather\?/, (route) => route.fulfill({ json: weather }));
 
@@ -862,19 +925,43 @@ test("pages of one's own", async () => {
     ["reminders", [8, 0, 4, 4]],
     ["files", [8, 4, 4, 4]],
   ]);
+  const state = { table_id, group_by: "State" };
+  const roof: [number, string, string?][] = [
+    [-9, "Three quotes asked for"],
+    [3, "Visit for the roof", "14:00"],
+    [10, "A roofer chosen"],
+    [24, "The work begins", "08:00"],
+  ];
   myDay = await makePage({ name: "My day", icon: "coffee", colour: "violet" }, [
     ["clock", [0, 0, 3, 3]],
-    ["weather", [3, 0, 5, 5], { config: lisbon }],
-    ["month", [8, 0, 4, 7]],
+    ["weather", [3, 0, 4, 5], { config: lisbon }],
+    ["chart", [7, 0, 5, 6], { title: "Applications", config: { ...state, chart: "donut" } }],
     ["countdown", [0, 3, 3, 4], { title: "Lisbon", colour: "teal", config: { day: leaves } }],
-    ["agenda", [3, 5, 5, 6]],
-    ["tasks", [8, 7, 4, 7]],
+    ["agenda", [3, 5, 4, 6]],
+    ["currencies", [0, 7, 3, 5], { colour: "green", config: { amount: 100, into: ["USD", "GBP", "CHF"] } }],
     [
-      "note",
-      [0, 7, 3, 4],
-      { title: "To ask", colour: "amber", config: { text: "Do the gutters come with the roof?" } },
+      "chart",
+      [7, 6, 5, 7],
+      {
+        title: "Week by week",
+        colour: "blue",
+        config: { table_id, group_by: "Date", period: "week", split_by: "State", chart: "stacked" },
+      },
     ],
-    ["requests", [0, 11, 8, 5]],
+    [
+      "timeline",
+      [3, 11, 4, 6],
+      {
+        title: "The roof",
+        colour: "amber",
+        config: {
+          steps: roof.map(([days, text, time]) => ({ text, day: dayAfter(Date.now(), days), time })),
+        },
+      },
+    ],
+    ["tasks", [7, 13, 5, 7]],
+    ["month", [0, 12, 3, 6]],
+    ["requests", [3, 17, 4, 5]],
   ]);
 
   await shoot("pages", async () => {
