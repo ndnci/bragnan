@@ -1046,10 +1046,13 @@ export const peopleKeys = {
   mine: ["invitations", "mine"] as const,
   everyMember: ["workspace-members"] as const,
   members: (workspace: string) => ["workspace-members", workspace] as const,
+  everyFound: ["workspace-findable"] as const,
+  found: (workspace: string, q: string) => ["workspace-findable", workspace, q] as const,
 };
 
 export type Invitation = Schemas["Invitation"];
 export type NewInvitation = Schemas["NewInvitation"];
+export type FoundPerson = Schemas["FoundPerson"];
 export type WorkspaceMember = Schemas["WorkspaceMember"];
 
 export function useCreateWorkspace() {
@@ -1171,6 +1174,31 @@ export function useCreateInvitation() {
   return useMutation({
     mutationFn: (body: Schemas["CreateInvitation"]) => unwrap(api.POST("/api/v1/invitations", { body })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
+  });
+}
+
+/** Who can be invited by name into a shared space (ADR-0302): the accounts made last, or those whose name has `q`. */
+export function useFoundPeople(workspace: string, q: string) {
+  return useQuery({
+    queryKey: peopleKeys.found(workspace, q),
+    placeholderData: keepPreviousData,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/workspaces/{id}/findable", { params: { path: { id: workspace }, query: { q } } }),
+      ),
+  });
+}
+
+/** Invites somebody who has an account here: they are told in the app, and join once they accept. */
+export function useInvitePerson(workspace: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["InvitePerson"]) =>
+      unwrap(api.POST("/api/v1/workspaces/{id}/invitations", { params: { path: { id: workspace } }, body })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: peopleKeys.sent });
+      void qc.invalidateQueries({ queryKey: peopleKeys.everyFound });
+    },
   });
 }
 

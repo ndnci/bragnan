@@ -20,6 +20,7 @@ mod layouts;
 mod notes;
 mod packs;
 mod pages;
+mod people;
 mod places;
 mod proposals;
 mod run;
@@ -1295,6 +1296,29 @@ enum SpaceCmd {
         #[arg(value_parser = ["in", "out", "auto"], requires = "brief")]
         state: Option<String>,
     },
+    /// Who is in a space, and who is invited into it
+    Members { space: String },
+    /// Invite somebody: by name when they have an account here, or by their email address
+    Invite {
+        space: String,
+        #[arg(required = true)]
+        who: Vec<String>,
+        /// What they may do there
+        #[arg(long = "as", value_name = "ROLE", default_value = "member", value_parser = ["admin", "member", "viewer"])]
+        role: String,
+        /// Take the invitation of this person back
+        #[arg(long)]
+        cancel: bool,
+    },
+    /// The invitations that wait for your answer
+    Invitations {
+        /// Join this space
+        #[arg(long, value_name = "SPACE")]
+        accept: Option<String>,
+        /// Say no to this one
+        #[arg(long, value_name = "SPACE", conflicts_with = "accept")]
+        decline: Option<String>,
+    },
 }
 
 #[derive(Subcommand)]
@@ -2140,6 +2164,24 @@ async fn run(cli: Cli) -> Result<u8> {
                     _ => None,
                 };
                 spaces::automations(c, &space, done, out).await?;
+            }
+            Some(SpaceCmd::Members { space }) => people::members(c, &space, out).await?,
+            Some(SpaceCmd::Invite {
+                space,
+                who,
+                role,
+                cancel,
+            }) => match cancel {
+                true => people::take_back(c, &space, &who.join(" "), out).await?,
+                false => people::invite(c, &space, &who.join(" "), &role, out).await?,
+            },
+            Some(SpaceCmd::Invitations { accept, decline }) => {
+                let answer = match (&accept, &decline) {
+                    (Some(one), _) => Some((one.as_str(), people::Answer::Accept)),
+                    (_, Some(one)) => Some((one.as_str(), people::Answer::Decline)),
+                    _ => None,
+                };
+                people::invitations(c, answer, out).await?;
             }
         },
         Cmd::Packs { action } => match action {

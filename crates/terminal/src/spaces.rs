@@ -24,7 +24,7 @@ fn path_of(thread: &Value) -> String {
     format!("/api/v1/threads/{}", part(text(thread, "id")))
 }
 
-async fn shared(client: &mut Client) -> Result<Vec<Value>> {
+pub(crate) async fn shared(client: &mut Client) -> Result<Vec<Value>> {
     let me = client.get("/api/v1/me").await?;
     Ok(rows(&me["workspaces"])
         .iter()

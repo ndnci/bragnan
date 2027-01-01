@@ -30,12 +30,13 @@ interface Web {
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   commands: Texts;
   usual: Texts;
-  guidance: Texts & { wordsAbout: { topic: string }; example: { topic: string } };
+  guidance: Texts & Record<"wordsAbout" | "example" | "none", { topic: string; space: string }>;
   requestLimits: Texts;
   private: { send: Texts };
   proposals: Texts;
   options: Texts;
-  modelChoice: Texts;
+  modelChoice: Texts & { workspace: Texts; admin: Texts };
+  people: Texts;
   modelTrouble: Texts;
   voice: Texts & { modes: Texts };
   computers: Texts & { state: Texts };
@@ -58,7 +59,7 @@ interface Web {
   spaces: Texts;
   automations: Texts;
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
-  tips: { pages: Texts; goal: Record<string, string>; spaces: Texts };
+  tips: { pages: Texts; goal: Record<string, string>; spaces: Texts; guidance: { space: string } };
   workspaces: { symbols: Texts; personal: string };
   copies: Texts & { waits: Texts; reasons: Texts; steps: Texts };
   tables: Texts & { phone: Texts; looks: Texts; empty: string; none: { about: string } };
@@ -100,6 +101,11 @@ interface Web {
     schedules: Texts;
     serverTerminal: Texts;
     spaceThread: Texts;
+    leaving: Texts;
+    member: Texts;
+    invitation: Texts;
+    invitationHere: Texts;
+    invitationToMe: Texts;
     spaceAutomation: Texts;
   };
   agentImports: Texts &
@@ -244,10 +250,14 @@ function shared() {
             guidance: {
               ...only(
                 web.guidance,
-                "title editWho words tooLong model modelUsual modelOff files tools toolsAbout save chipOn chipOff",
+                "title editWho words tooLong model modelUsual modelOff files tools toolsAbout save chipOn chipOff facts write edit",
               ),
               wordsAbout: web.guidance.wordsAbout.topic,
               example: web.guidance.example.topic,
+              wordsAboutSpace: web.guidance.wordsAbout.space,
+              exampleSpace: web.guidance.example.space,
+              noneSpace: web.guidance.none.space,
+              spaceInfo: web.tips.guidance.space,
             },
             usual: only(
               web.usual,
@@ -425,7 +435,25 @@ function shared() {
               symbols: web.workspaces.symbols,
               sure: only(web.confirms, "page pageTile pageShare pageLeave pageValue publicPage"),
             },
-            // Those of a shared space (ADR-0271); its settings are on the web.
+            // Who is in a shared space, and what is set for everybody there (ADR-0302).
+            people: {
+              ...only(
+                web.people,
+                "forMe invitedYou thisInstance accept decline roleOf leave removeWho roles rolesInfo role email createLink linkHelp sent expires revoke sendEmail sendEmailHelp sendInvitation emailSent emailNotSent linkToo inviteTo inviteShort inviteBy byAccount byEmail person personAbout personNone nobodyToFind alreadyInvited toldHere settings membersShort onlyManagers shareLink",
+              ),
+              done: web.common.done,
+              cancel: web.common.cancel,
+              models: {
+                ...only(web.modelChoice.workspace, "title info edit editWho summary"),
+                ...only(web.modelChoice.admin, "mode modes models modelsRequired save"),
+              },
+              sureLeave: web.confirms.leaving,
+              sureRemove: web.confirms.member,
+              sureRevoke: web.confirms.invitation,
+              sureRevokeHere: web.confirms.invitationHere,
+              sureDecline: web.confirms.invitationToMe,
+            },
+            // The conversations of a shared space (ADR-0271).
             spaces: {
               title: web.menu.items.spaces.label,
               ...only(

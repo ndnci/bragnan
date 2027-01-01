@@ -187,6 +187,8 @@ export function PickFound({
               <Pressable
                 key={o.value}
                 accessibilityRole="button"
+                accessibilityState={{ disabled: o.disabled }}
+                disabled={o.disabled}
                 onPress={() => {
                   onPick(o.value);
                   close();
@@ -194,7 +196,9 @@ export function PickFound({
                 style={[styles.option, { borderColor: theme.line }]}
               >
                 <View style={styles.said}>
-                  <Text style={[styles.text, { color: theme.text }]}>{o.label}</Text>
+                  <Text style={[styles.text, { color: o.disabled ? theme.muted : theme.text }]}>
+                    {o.label}
+                  </Text>
                   {o.note && <Text style={[styles.under, { color: theme.muted }]}>{o.note}</Text>}
                 </View>
               </Pressable>

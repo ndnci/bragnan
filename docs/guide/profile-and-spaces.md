@@ -54,11 +54,27 @@ see the button turned off, with the reason. An icon is either:
 Your personal space is called **Personal** in your language until you rename it; from then on it
 shows the name you gave it. Renaming it back to "Personal" brings the translated name back.
 
+### Inviting into a space
+
+In **My Bragnan → People**, each shared space that you run has an **Invite** button. In the phone app, it is in **Shared spaces**, **Members**.
+
+- **Someone here**: look for somebody who has an account on this instance, by name. They are told in Bragnan, and by the other
+  ways they chose, and join once they accept. Whom you find [is decided by your instance](team.md#who-can-be-invited-by-name); their email address is never shown.
+- **By email**: Bragnan sends a link, or you give it yourself. It is the way for somebody who has no account yet.
+
+The invitations that wait for your own answer are at the top of the same screen. Once you accept or decline one, its notification is read by itself.
+
+**Settings**, beside it, holds what is set for everybody in the space: who may choose the model there, and the
+[instructions](topic-instructions.md) Bragnan follows. Every member reads them; its owners and administrators change them.
+
+In the terminal: `bragnan spaces members <space>`, `bragnan spaces invite <space> <name or email>`, and `bragnan spaces invitations` for those you received.
+
 ### Ask Bragnan to do it
 
 "Make a space for the book club, invite sam@example.org and kim@example.org, and put a table of the books in it." Bragnan makes the space, asks you before it invites
 anybody, then makes the table there. You can also ask who is in a space, who has not answered, or to change a role, remove somebody or cancel an invitation.
 
+- **Somebody who has an account here** can be invited by their name: "invite Kim to the book club". It finds only those you can find yourself.
 - **It asks you each time**, with each name and each role, even in a conversation where you [accept everything](accept-everything.md).
 - **It can do what you can do**: it invites only to the spaces that you run. It makes nobody an owner, and deletes no space.
 - **The email with the link leaves from your instance.** If it cannot send email, Bragnan says so: the link is beside the invitation in **My Bragnan → People**, for you to give.

@@ -5039,7 +5039,8 @@
         "shared": "Uma página partilhada consigo"
       },
       "space": {
-        "answered": "Resposta num espaço partilhado"
+        "answered": "Resposta num espaço partilhado",
+        "invited": "Convite para um espaço partilhado"
       }
     },
     "allRead": "Leu tudo.",
@@ -7407,7 +7408,27 @@
     "emailed": "enviado por e-mail {date}",
     "emailedHelp": "A última vez que Bragnan enviou o link",
     "notEmailed": "não enviado por e-mail",
-    "notEmailedHelp": "O link foi mostrado apenas a quem o criou."
+    "notEmailedHelp": "O link foi mostrado apenas a quem o criou.",
+    "inviteTo": "Convidar alguém para {name}",
+    "inviteShort": "Convidar",
+    "inviteBy": "Como convidar",
+    "byAccount": "Alguém aqui",
+    "byEmail": "Por e-mail",
+    "person": "Quem",
+    "personAbout": "Pessoas que têm uma conta nesta instância. Elas são avisadas no Bragnan e entram somente se aceitarem.",
+    "personChoose": "Escolher alguém",
+    "personNone": "Ninguém com esse nome entre as pessoas que pode convidar. Convidar por e-mail.",
+    "nobodyToFind": "Não há ninguém aqui que possa convidar pelo nome. Convidar por e-mail: também funciona para quem tem uma conta.",
+    "alreadyInvited": "já convidado",
+    "accountInvited": "{name} foi convidado. A pessoa foi avisada no Bragnan.",
+    "settings": "Definições",
+    "settingsOf": "Definições de {name}",
+    "membersShort": "Membros",
+    "onlyManagers": "Só os proprietários e administradores deste espaço podem alterar as suas definições.",
+    "shareLink": "Partilhar o link",
+    "toldHere": "avisado no Bragnan",
+    "toldHereHelp": "A pessoa tem uma conta aqui: o convite a aguarda em Meu Bragnan, Pessoas. O e-mail dela permanece oculto.",
+    "expiresAccountHelp": "Após esta data, a pessoa não poderá mais aceitar. Convidar novamente para recomeçar."
   },
   "invite": {
     "title": "Foi convidado",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rosa",
         "value_grey": "Cinzento"
       },
+      "people_found": {
+        "name": "Quem pode ser convidado pelo nome",
+        "about": "Quem uma pessoa encontra quando convida alguém para um espaço partilhado que ela administra. Ela vê nomes e imagens, nunca endereços de e-mail. Um papel que encontra contas, ou que cuida de pessoas, encontra todos. Convidar por e-mail sempre funciona.",
+        "value_invited": "Aqueles que ela convidou aqui e os membros dos espaços que ela criou",
+        "value_spaces": "Também os membros de todos os espaços partilhados dos quais ela faz parte",
+        "value_everyone": "Todos com uma conta nesta instância",
+        "value_nobody": "Ninguém: somente por e-mail"
+      },
       "feature_morning_brief": {
         "name": "Resumo matinal",
         "about": "Cada pessoa pode solicitar um resumo do seu dia, no horário que escolher. Nada é enviado para quem não o ativou.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "Pessoas",
         "help": "Convidar alguém, atribuir uma função, desativar uma conta e reativá-la."
+      },
+      "find_people": {
+        "name": "Encontrar contas",
+        "help": "Encontrar qualquer pessoa com uma conta aqui pelo nome ao convidar para um espaço partilhado que ela administra. Os endereços de e-mail permanecem ocultos. Sem isso, quem ela encontra é uma definição de Membros."
       },
       "roles": {
         "name": "Funções",
@@ -17230,6 +17263,11 @@
       "what": "Já não pode fazer login no Bragnan com ela.",
       "do": "Remover"
     },
+    "invitationHere": {
+      "title": "Revogar o convite de {name}?",
+      "what": "A pessoa não poderá mais aceitá-lo.",
+      "do": "Revogar"
+    },
     "invitationToMe": {
       "title": "Recusar o convite para {place}?",
       "what": "Para entrar mais tarde, teria de ser convidado novamente.",
@@ -17944,6 +17982,11 @@
       "answers": "Abre a conversa onde esta automação escreve. Podes continuar lá.",
       "inBrief": "Só para si. O seu resumo matinal diz-lhe o que ela responde, em vez de uma notificação à parte. Se o resumo não vier, vem a notificação. Desligado, chega à parte.",
       "notInBrief": "Só para si. Envia-lhe uma notificação própria. Ligado, é o seu resumo matinal que lhe diz o que ela responde, mesmo que tivesse desligado os avisos dela."
+    },
+    "people": {
+      "invite": "Alguém que tenha uma conta aqui, pelo nome, ou qualquer pessoa pelo endereço de e-mail. Só entram se aceitarem.",
+      "byEmail": "O Bragnan cria uma ligação para o endereço da pessoa, que o Bragnan envia ou que lhe é entregue. Também funciona para alguém sem conta.",
+      "settings": "Quem pode escolher o modelo neste espaço e as instruções que o Bragnan segue nele."
     }
   },
   "asGoal": {

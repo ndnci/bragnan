@@ -79,7 +79,7 @@ const READ: Record<ChangeKind, QueryKey[]> = {
   // A reminder is an automation that runs once.
   automations: [["automations"], ["inbox", "reminders"]],
   computers: [["settings"]],
-  people: [["me"]],
+  people: [["me"], ["people"]],
   // What is counted in a table can be data of the pages.
   tables: [["tables"], ["values"]],
   copies: [["copies"]],

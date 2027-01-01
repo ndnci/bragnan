@@ -5039,7 +5039,8 @@
         "shared": "A page shared with you"
       },
       "space": {
-        "answered": "Answer in a shared space"
+        "answered": "Answer in a shared space",
+        "invited": "Invitation into a shared space"
       }
     },
     "allRead": "You have read everything.",
@@ -7407,7 +7408,27 @@
     "emailed": "sent by email {date}",
     "emailedHelp": "The last time Bragnan sent the link",
     "notEmailed": "not sent by email",
-    "notEmailedHelp": "The link was only shown to whoever made it."
+    "notEmailedHelp": "The link was only shown to whoever made it.",
+    "inviteTo": "Invite someone to {name}",
+    "inviteShort": "Invite",
+    "inviteBy": "How you invite them",
+    "byAccount": "Someone here",
+    "byEmail": "By email",
+    "person": "Who",
+    "personAbout": "People who have an account on this instance. They are told in Bragnan, and join only if they accept.",
+    "personChoose": "Choose someone",
+    "personNone": "Nobody by this name among those you can invite. Invite them by email.",
+    "nobodyToFind": "There is nobody here you can invite by name. Invite them by email: it works for those who have an account, too.",
+    "alreadyInvited": "already invited",
+    "accountInvited": "{name} is invited. They are told in Bragnan.",
+    "settings": "Settings",
+    "settingsOf": "Settings of {name}",
+    "membersShort": "Members",
+    "onlyManagers": "Only the owners and admins of this space can change its settings.",
+    "shareLink": "Share the link",
+    "toldHere": "told in Bragnan",
+    "toldHereHelp": "They have an account here: the invitation waits for them in My Bragnan, People. Their email stays hidden.",
+    "expiresAccountHelp": "After this date, they can no longer accept. Invite them again to start over."
   },
   "invite": {
     "title": "You are invited",
@@ -15417,6 +15438,14 @@
         "value_pink": "Pink",
         "value_grey": "Grey"
       },
+      "people_found": {
+        "name": "Who can be invited by name",
+        "about": "Whom a person finds when they invite someone into a shared space they run. They see names and pictures, never email addresses. A role that finds accounts, or that looks after people, finds everyone. Inviting by email always works.",
+        "value_invited": "Those they invited here, and the members of the spaces they made",
+        "value_spaces": "Also the members of every shared space they are in",
+        "value_everyone": "Everyone with an account on this instance",
+        "value_nobody": "Nobody: only by email"
+      },
       "feature_morning_brief": {
         "name": "Morning brief",
         "about": "Each person may ask for a summary of their day, at the time they choose. Nothing is sent to someone who did not turn it on.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "People",
         "help": "Invite someone, give a role, deactivate an account and reactivate it."
+      },
+      "find_people": {
+        "name": "Finding accounts",
+        "help": "Find anyone with an account here by name when inviting into a shared space they run. Email addresses stay hidden. Without it, whom they find is a setting of Members."
       },
       "roles": {
         "name": "Roles",
@@ -17230,6 +17263,11 @@
       "what": "You can no longer sign in to Bragnan with it.",
       "do": "Remove"
     },
+    "invitationHere": {
+      "title": "Revoke the invitation of {name}?",
+      "what": "They can no longer accept it.",
+      "do": "Revoke"
+    },
     "invitationToMe": {
       "title": "Decline the invitation to {place}?",
       "what": "To join later, you would have to be invited again.",
@@ -17944,6 +17982,11 @@
       "answers": "Opens the conversation where this automation writes. You can go on with it there.",
       "inBrief": "For you alone. Your morning brief tells you what it answers, instead of a notification of its own. If the brief does not come, the notification does. Turned off, it comes alone.",
       "notInBrief": "For you alone. It sends you a notification of its own. Turned on, your morning brief tells you what it answers instead, and you are told of it even if you had turned that off."
+    },
+    "people": {
+      "invite": "Somebody who has an account here, by their name, or anybody by their email address. They join only if they accept.",
+      "byEmail": "Bragnan makes a link for their address, which it sends or you give them. It also works for somebody without an account.",
+      "settings": "Who may choose the model in this space, and the instructions Bragnan follows there."
     }
   },
   "asGoal": {

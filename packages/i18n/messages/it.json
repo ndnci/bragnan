@@ -5039,7 +5039,8 @@
         "shared": "Una pagina condivisa con te"
       },
       "space": {
-        "answered": "Risposta in uno spazio condiviso"
+        "answered": "Risposta in uno spazio condiviso",
+        "invited": "Invito in uno spazio condiviso"
       }
     },
     "allRead": "Hai letto tutto.",
@@ -7407,7 +7408,27 @@
     "emailed": "inviato per email {date}",
     "emailedHelp": "L'ultima volta che Bragnan ha inviato il link",
     "notEmailed": "non inviato per email",
-    "notEmailedHelp": "Il link è stato mostrato solo a chi lo ha creato."
+    "notEmailedHelp": "Il link è stato mostrato solo a chi lo ha creato.",
+    "inviteTo": "Invita qualcuno in {name}",
+    "inviteShort": "Invita",
+    "inviteBy": "Come lo inviti",
+    "byAccount": "Qualcuno qui",
+    "byEmail": "Via email",
+    "person": "Chi",
+    "personAbout": "Persone che hanno un account su questa istanza. Vengono avvisate in Bragnan e si uniscono solo se accettano.",
+    "personChoose": "Scegli qualcuno",
+    "personNone": "Nessuno con questo nome tra coloro che puoi invitare. Invitalo via email.",
+    "nobodyToFind": "Non c'è nessuno qui che puoi invitare per nome. Invitalo via email: funziona anche per chi ha un account.",
+    "alreadyInvited": "già invitato",
+    "accountInvited": "{name} è invitato. Viene avvisato in Bragnan.",
+    "settings": "Impostazioni",
+    "settingsOf": "Impostazioni di {name}",
+    "membersShort": "Membri",
+    "onlyManagers": "Solo i proprietari e gli amministratori di questo spazio possono modificarne le impostazioni.",
+    "shareLink": "Condividi il link",
+    "toldHere": "avvisato in Bragnan",
+    "toldHereHelp": "Ha un account qui: l'invito lo attende nella sezione Il mio Bragnan, Persone. La sua email resta nascosta.",
+    "expiresAccountHelp": "Dopo questa data non potrà più accettare. Invitalo di nuovo per ricominciare."
   },
   "invite": {
     "title": "Sei invitato",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rosa",
         "value_grey": "Grigio"
       },
+      "people_found": {
+        "name": "Chi può essere invitato per nome",
+        "about": "Chi una persona trova quando invita qualcuno in uno spazio condiviso che gestisce. Vede nomi e immagini, mai indirizzi email. Un ruolo che trova account, o che si occupa di persone, trova tutti. L'invito via email funziona sempre.",
+        "value_invited": "Coloro che ha invitato qui e i membri degli spazi che ha creato",
+        "value_spaces": "Anche i membri di ogni spazio condiviso di cui fa parte",
+        "value_everyone": "Tutti coloro che hanno un account su questa istanza",
+        "value_nobody": "Nessuno: solo via email"
+      },
       "feature_morning_brief": {
         "name": "Riepilogo mattutino",
         "about": "Ogni persona può richiedere un riepilogo della propria giornata, all'ora che sceglie. Niente viene inviato a chi non lo ha attivato.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "Persone",
         "help": "Invitare qualcuno, assegnare un ruolo, disattivare un account e riattivarlo."
+      },
+      "find_people": {
+        "name": "Trovare account",
+        "help": "Trova per nome chiunque abbia un account qui quando invita in uno spazio condiviso che gestisce. Gli indirizzi email restano nascosti. Senza questa capacità, chi trova dipende da un'impostazione di Membri."
       },
       "roles": {
         "name": "Ruoli",
@@ -17230,6 +17263,11 @@
       "what": "Non potrai più accedere a Bragnan con essa.",
       "do": "Rimuovi"
     },
+    "invitationHere": {
+      "title": "Revocare l'invito di {name}?",
+      "what": "Non potrà più accettarlo.",
+      "do": "Revoca"
+    },
     "invitationToMe": {
       "title": "Rifiutare l'invito a {place}?",
       "what": "Per partecipare in seguito, dovresti essere invitato di nuovo.",
@@ -17944,6 +17982,11 @@
       "answers": "Apre la conversazione in cui questa automazione scrive. Puoi continuare lì.",
       "inBrief": "Solo per te. Il tuo riepilogo mattutino ti dice che cosa risponde, invece di una notifica a parte. Se il riepilogo non arriva, arriva la notifica. Se disattivi, arriva da sola.",
       "notInBrief": "Solo per te. Ti manda una notifica a parte. Se attivi, è il tuo riepilogo mattutino a dirti che cosa risponde, anche se avevi disattivato i suoi avvisi."
+    },
+    "people": {
+      "invite": "Qualcuno che ha un account qui, tramite il suo nome, o chiunque tramite il suo indirizzo email. Si unisce solo se accetta.",
+      "byEmail": "Bragnan crea un link per il suo indirizzo, che invia o che gli dai tu. Funziona anche per qualcuno senza un account.",
+      "settings": "Chi può scegliere il modello in questo spazio e le istruzioni che Bragnan segue lì."
     }
   },
   "asGoal": {

@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 
 use bragnan_core::Error;
+use bragnan_core::config::PeopleFound;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
 use serde::Serialize;
 use time::OffsetDateTime;
@@ -36,6 +37,23 @@ impl Avatar {
                 picture_url: None,
             },
         }
+    }
+}
+
+impl Avatar {
+    /// The same for somebody found when inviting into `space`, who shares none with the person yet: their picture is read
+    /// with the name of that space (ADR-0302).
+    pub fn of_found(
+        user_id: Uuid,
+        space: Uuid,
+        drawn: Option<String>,
+        picture_at: Option<OffsetDateTime>,
+    ) -> Self {
+        let mut avatar = Avatar::new(user_id, drawn, picture_at);
+        if let Some(url) = &mut avatar.picture_url {
+            url.push_str(&format!("&space={space}"));
+        }
+        avatar
     }
 }
 
@@ -142,6 +160,28 @@ pub async fn picture(db: &Db, scope: Scope, user_id: Uuid) -> Result<StoredPictu
     let mut tx = db.scoped(scope).await?;
     let row: Option<(String, Vec<u8>)> =
         sqlx::query_as("SELECT content_type, bytes FROM user_pictures WHERE user_id = $1")
+            .bind(user_id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    let (content_type, bytes) = row.ok_or_else(Error::not_found)?;
+    Ok(StoredPicture { content_type, bytes })
+}
+
+/// The same for somebody the person finds when inviting into `space` (ADR-0302).
+pub async fn picture_of_found(
+    db: &Db,
+    scope: Scope,
+    space: Uuid,
+    among: PeopleFound,
+    user_id: Uuid,
+) -> Result<StoredPicture, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let row: Option<(String, Vec<u8>)> =
+        sqlx::query_as("SELECT content_type, bytes FROM app_found_picture($1, $2, $3)")
+            .bind(space)
+            .bind(among.as_str())
             .bind(user_id)
             .fetch_optional(&mut *tx)
             .await

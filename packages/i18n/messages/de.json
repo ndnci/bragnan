@@ -5039,7 +5039,8 @@
         "shared": "Eine mit dir geteilte Seite"
       },
       "space": {
-        "answered": "Antwort in einem geteilten Bereich"
+        "answered": "Antwort in einem geteilten Bereich",
+        "invited": "Einladung in einen geteilten Bereich"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -7407,7 +7408,27 @@
     "emailed": "per E-Mail gesendet {date}",
     "emailedHelp": "Das letzte Mal, dass Bragnan den Link gesendet hat",
     "notEmailed": "nicht per E-Mail gesendet",
-    "notEmailedHelp": "Der Link wurde nur demjenigen angezeigt, der ihn erstellt hat."
+    "notEmailedHelp": "Der Link wurde nur demjenigen angezeigt, der ihn erstellt hat.",
+    "inviteTo": "Jemanden zu {name} einladen",
+    "inviteShort": "Einladen",
+    "inviteBy": "Wie du die Person einlädst",
+    "byAccount": "Jemand von hier",
+    "byEmail": "Per E-Mail",
+    "person": "Wer",
+    "personAbout": "Personen, die ein Konto auf dieser Instanz haben. Sie werden in Bragnan benachrichtigt und treten nur bei, wenn sie annehmen.",
+    "personChoose": "Jemanden auswählen",
+    "personNone": "Niemand mit diesem Namen unter denen, die du einladen kannst. Lade die Person per E-Mail ein.",
+    "nobodyToFind": "Hier gibt es niemanden, den du namentlich einladen kannst. Lade die Person per E-Mail ein: Das funktioniert auch für diejenigen, die ein Konto haben.",
+    "alreadyInvited": "bereits eingeladen",
+    "accountInvited": "{name} ist eingeladen. Die Person wird in Bragnan benachrichtigt.",
+    "settings": "Einstellungen",
+    "settingsOf": "Einstellungen von {name}",
+    "membersShort": "Mitglieder",
+    "onlyManagers": "Nur die Eigentümer und Admins dieses Bereichs können seine Einstellungen ändern.",
+    "shareLink": "Link teilen",
+    "toldHere": "in Bragnan benachrichtigt",
+    "toldHereHelp": "Die Person hat hier ein Konto: Die Einladung wartet in Mein Bragnan, Personen auf sie. Ihre E-Mail-Adresse bleibt verborgen.",
+    "expiresAccountHelp": "Nach diesem Datum kann die Person nicht mehr annehmen. Lade sie erneut ein, um von vorn zu beginnen."
   },
   "invite": {
     "title": "Du bist eingeladen",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rosa",
         "value_grey": "Grau"
       },
+      "people_found": {
+        "name": "Wer namentlich eingeladen werden kann",
+        "about": "Wen eine Person findet, wenn sie jemanden in einen geteilten Bereich einlädt, den sie verwaltet. Die Person sieht Namen und Bilder, niemals E-Mail-Adressen. Eine Rolle, die Konten findet oder sich um Personen kümmert, findet alle. Einladen per E-Mail funktioniert immer.",
+        "value_invited": "Diejenigen, die sie hier eingeladen hat, und die Mitglieder der Bereiche, die sie erstellt hat",
+        "value_spaces": "Auch die Mitglieder jedes geteilten Bereichs, in dem sie ist",
+        "value_everyone": "Alle mit einem Konto auf dieser Instanz",
+        "value_nobody": "Niemand: nur per E-Mail"
+      },
       "feature_morning_brief": {
         "name": "Morgenbriefing",
         "about": "Jede Person kann eine Zusammenfassung ihres Tages zu einer selbst gewählten Zeit anfordern. Es wird nichts an jemanden gesendet, der es nicht aktiviert hat.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "Personen",
         "help": "Jemanden einladen, eine Rolle geben, ein Konto deaktivieren und reaktivieren."
+      },
+      "find_people": {
+        "name": "Konten finden",
+        "help": "Jeden mit einem Konto hier namentlich finden, wenn man in einen geteilten Bereich einlädt, den man verwaltet. E-Mail-Adressen bleiben verborgen. Ohne diese Berechtigung legt eine Einstellung im Bereich Mitglieder fest, wen man findet."
       },
       "roles": {
         "name": "Rollen",
@@ -17230,6 +17263,11 @@
       "what": "Du kannst dich damit nicht mehr bei Bragnan anmelden.",
       "do": "Entfernen"
     },
+    "invitationHere": {
+      "title": "Einladung von {name} widerrufen?",
+      "what": "Die Person kann sie nicht mehr annehmen.",
+      "do": "Widerrufen"
+    },
     "invitationToMe": {
       "title": "Einladung zu {place} ablehnen?",
       "what": "Um später beizutreten, müsstest du erneut eingeladen werden.",
@@ -17944,6 +17982,11 @@
       "answers": "Öffnet die Unterhaltung, in die diese Automatisierung schreibt. Du kannst sie dort fortsetzen.",
       "inBrief": "Nur für dich. Dein Morgenbriefing sagt dir, was sie antwortet, statt einer eigenen Benachrichtigung. Kommt das Briefing nicht, kommt die Benachrichtigung. Ausgeschaltet kommt sie einzeln.",
       "notInBrief": "Nur für dich. Sie schickt dir eine eigene Benachrichtigung. Eingeschaltet sagt dir stattdessen dein Morgenbriefing, was sie antwortet, auch wenn du ihre Benachrichtigungen ausgeschaltet hattest."
+    },
+    "people": {
+      "invite": "Jemand, der hier ein Konto hat, über seinen Namen, oder jeder Beliebige über seine E-Mail-Adresse. Sie treten nur bei, wenn sie die Einladung annehmen.",
+      "byEmail": "Bragnan erstellt einen Link für ihre Adresse, den es versendet oder den du ihnen gibst. Er funktioniert auch für jemanden ohne Konto.",
+      "settings": "Wer das Modell in diesem Bereich wählen darf und welche Anweisungen Bragnan dort befolgt."
     }
   },
   "asGoal": {

@@ -1,6 +1,8 @@
 {
   "open_link": "Avaa Bragnan: {url}",
   "page_shared": "{name} jakoi tämän sivun kanssasi.",
+  "space_invited": "{name} kutsuu sinut tilaan {space}",
+  "space_invited_body": "Hyväksy kutsu liittyäksesi tähän jaettuun tilaan tai hylkää se. Mikään ei muutu ennen kuin vastaat.",
   "space_answered": "{name} kysyi: {asked}",
   "space_paused": "{name} keskeytti sen: se vastaa jaetussa tilassa, jota hän ylläpitää. Voit jatkaa sitä Automaatioissa.",
   "email_footer": "Saat tämän sähköpostin, koska sähköposti-ilmoitukset ovat päällä. Muuta asetuksia kohdassa Oma Bragnan, Ilmoitukset.",

@@ -33,6 +33,8 @@ capabilities! {
     Owners = "owners", true;
     /// Accounts, invitations, and giving a role.
     People = "people", true;
+    /// Find every account when inviting into a shared space, without seeing its address (ADR-0302).
+    FindPeople = "find_people", true;
     /// Write, change and delete roles.
     Roles = "roles", true;
     /// Read the audit log.

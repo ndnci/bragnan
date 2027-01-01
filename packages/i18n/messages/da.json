@@ -5039,7 +5039,8 @@
         "shared": "En side delt med dig"
       },
       "space": {
-        "answered": "Svar i et delt rum"
+        "answered": "Svar i et delt rum",
+        "invited": "Invitation til et fælles rum"
       }
     },
     "allRead": "Du har læst alt.",
@@ -7407,7 +7408,27 @@
     "emailed": "sendt via e-mail {date}",
     "emailedHelp": "Sidste gang Bragnan sendte linket",
     "notEmailed": "ikke sendt via e-mail",
-    "notEmailedHelp": "Linket blev kun vist til den, der oprettede det."
+    "notEmailedHelp": "Linket blev kun vist til den, der oprettede det.",
+    "inviteTo": "Inviter nogen til {name}",
+    "inviteShort": "Inviter",
+    "inviteBy": "Hvordan du inviterer dem",
+    "byAccount": "Nogen her",
+    "byEmail": "Via e-mail",
+    "person": "Hvem",
+    "personAbout": "Personer, der har en konto på denne instans. De får besked i Bragnan og tilslutter sig kun, hvis de accepterer.",
+    "personChoose": "Vælg en person",
+    "personNone": "Ingen med dette navn blandt dem, du kan invitere. Inviter dem via e-mail.",
+    "nobodyToFind": "Der er ingen her, du kan invitere ved navn. Inviter dem via e-mail: det virker også for dem, der har en konto.",
+    "alreadyInvited": "allerede inviteret",
+    "accountInvited": "{name} er inviteret. De får besked i Bragnan.",
+    "settings": "Indstillinger",
+    "settingsOf": "Indstillinger for {name}",
+    "membersShort": "Medlemmer",
+    "onlyManagers": "Kun ejerne og administratorerne af dette rum kan ændre dets indstillinger.",
+    "shareLink": "Del linket",
+    "toldHere": "får besked i Bragnan",
+    "toldHereHelp": "De har en konto her: invitationen venter på dem i Min Bragnan, Personer. Deres e-mail forbliver skjult.",
+    "expiresAccountHelp": "Efter denne dato kan de ikke længere acceptere. Inviter dem igen for at starte forfra."
   },
   "invite": {
     "title": "Du er inviteret",
@@ -15417,6 +15438,14 @@
         "value_pink": "Lyserød",
         "value_grey": "Grå"
       },
+      "people_found": {
+        "name": "Hvem kan inviteres ved navn",
+        "about": "Hvem en person finder, når de inviterer nogen ind i et fælles rum, de styrer. De ser navne og billeder, aldrig e-mailadresser. En rolle, der kan finde konti, eller som tager sig af personer, finder alle. Invitation via e-mail virker altid.",
+        "value_invited": "Dem, de har inviteret her, og medlemmerne af de rum, de har oprettet",
+        "value_spaces": "Også medlemmerne af alle fælles rum, de er i",
+        "value_everyone": "Alle med en konto på denne instans",
+        "value_nobody": "Ingen: kun via e-mail"
+      },
       "feature_morning_brief": {
         "name": "Morgenbriefing",
         "about": "Hver person kan bede om en opsummering af deres dag på det tidspunkt, de vælger. Der sendes ikke noget til nogen, der ikke har slået det til.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "Personer",
         "help": "Inviter nogen, giv en rolle, deaktiver en konto og genaktiver den."
+      },
+      "find_people": {
+        "name": "Finde konti",
+        "help": "Find enhver med en konto her ved navn, når de inviterer ind i et fælles rum, de styrer. E-mailadresser forbliver skjulte. Uden dette er det en indstilling under Medlemmer, der afgør, hvem de finder."
       },
       "roles": {
         "name": "Roller",
@@ -17230,6 +17263,11 @@
       "what": "Du kan ikke længere logge ind på Bragnan med den.",
       "do": "Fjern"
     },
+    "invitationHere": {
+      "title": "Tilbagekald invitationen til {name}?",
+      "what": "De kan ikke længere acceptere den.",
+      "do": "Tilbagekald"
+    },
     "invitationToMe": {
       "title": "Afvis invitationen til {place}?",
       "what": "For at deltage senere skal du inviteres igen.",
@@ -17944,6 +17982,11 @@
       "answers": "Åbner samtalen, hvor denne automatisering skriver. Du kan fortsætte den der.",
       "inBrief": "Kun for dig. Din morgenbriefing fortæller, hvad den svarer, i stedet for en notifikation for sig. Kommer briefingen ikke, kommer notifikationen. Slået fra kommer den for sig selv.",
       "notInBrief": "Kun for dig. Den sender dig sin egen notifikation. Slået til er det din morgenbriefing, der fortæller, hvad den svarer, også selvom du havde slået dens notifikationer fra."
+    },
+    "people": {
+      "invite": "En person, der har en konto her, ved deres navn, eller hvem som helst ved deres e-mailadresse. De slutter sig kun til, hvis de accepterer.",
+      "byEmail": "Bragnan laver et link til deres adresse, som den sender, eller som du giver dem. Det virker også for en person uden en konto.",
+      "settings": "Hvem der må vælge modellen i dette rum, og de instruktioner, Bragnan følger der."
     }
   },
   "asGoal": {

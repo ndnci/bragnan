@@ -516,6 +516,8 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/workspaces/{id}/icon", put(routes::avatars::set_workspace_icon))
         .route("/workspaces/{id}/members", get(routes::invitations::members))
+        .route("/workspaces/{id}/findable", get(routes::invitations::find))
+        .route("/workspaces/{id}/invitations", post(routes::invitations::invite))
         .route("/workspaces/{id}/knowledge", get(routes::team::list))
         .route("/workspaces/{id}/knowledge/search", get(routes::team::search))
         .route(

@@ -292,6 +292,7 @@ impl Process {
         let invitations = bragnan_agent::tools::spaces::Mail {
             outgoing: outgoing.clone(),
             public_url: cfg.public_url.clone(),
+            found: cfg.people_found,
         };
         let chats = bragnan_channels::Clients::from_config(cfg)
             .map_err(|e| anyhow::anyhow!(e.message))?

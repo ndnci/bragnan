@@ -27,7 +27,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   // A reminder is an automation that runs once.
   automations: () => [automationKeys.all, inboxKeys.reminders],
   computers: () => [computerKeys.all],
-  people: () => [peopleKeys.sent, peopleKeys.everyMember, keys.me],
+  people: () => [peopleKeys.sent, peopleKeys.mine, peopleKeys.everyMember, peopleKeys.everyFound, keys.me],
   // What a value counts in a table is read again with it.
   tables: (ids) =>
     ids.length === 0

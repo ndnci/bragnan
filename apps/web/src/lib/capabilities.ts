@@ -3,6 +3,7 @@ export const CAPABILITIES = [
   // To run the instance.
   "owners",
   "people",
+  "find_people",
   "roles",
   "audit",
   "models",

@@ -2,7 +2,7 @@
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
 };
 use axum_extra::extract::cookie::CookieJar;
@@ -12,7 +12,7 @@ use bragnan_identity::PersonName;
 use bragnan_identity::invitations::{self, NewAccount, NewInvitation, Role};
 use bragnan_identity::session::AuthContext;
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
 use crate::{
@@ -30,7 +30,11 @@ fn rfc3339(t: time::OffsetDateTime) -> String {
 #[schema(as = Invitation)]
 pub struct InvitationDto {
     pub id: Uuid,
-    pub email: String,
+    /// None for somebody who was chosen by name, unless they are the caller or the role of the caller has `people`.
+    pub email: Option<String>,
+    /// The account that was chosen by name, and its name then. It has no link: the person accepts in the app.
+    pub invitee_id: Option<Uuid>,
+    pub invitee_name: Option<String>,
     pub workspace_id: Option<Uuid>,
     pub workspace_name: Option<String>,
     /// `admin`, `member` or `viewer` in the workspace.
@@ -52,6 +56,8 @@ impl From<invitations::Invitation> for InvitationDto {
         Self {
             id: i.id,
             email: i.email,
+            invitee_id: i.invitee_id,
+            invitee_name: i.invitee_name,
             workspace_id: i.workspace_id,
             workspace_name: i.workspace_name,
             role: i.role,
@@ -164,7 +170,7 @@ async fn send(
         &state.envelope,
         ctx.scope(),
         &bragnan_notify::invitation::Invited {
-            to: &invitation.email,
+            to: invitation.email.as_deref().unwrap_or_default(),
             inviter: invitation.invited_by_name.as_deref().unwrap_or("Bragnan"),
             space: invitation.workspace_name.as_deref(),
             link,
@@ -182,12 +188,7 @@ pub async fn create(
     Authed(ctx): Authed,
     Json(req): Json<CreateRequest>,
 ) -> ApiResult<(StatusCode, Json<NewInvitationDto>)> {
-    let role = match req.role.as_deref() {
-        None => Role::Member,
-        Some(r) => Role::parse(r)
-            .filter(|r| *r != Role::Owner)
-            .ok_or_else(|| Error::field("role", "invalid"))?,
-    };
+    let role = invited_role(req.role.as_deref())?;
     if req.send_email {
         check_emails(&state, &ctx)?;
     }
@@ -202,11 +203,106 @@ pub async fn create(
         req.account_role_id,
     )
     .await?;
+    bragnan_notify::invitation::tell(&mut tx, new.invitation.id).await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok((
         StatusCode::CREATED,
         Json(hand_over(&state, &ctx, new, req.send_email).await?),
     ))
+}
+
+/// Somebody who may be invited by name.
+#[derive(Serialize, ToSchema)]
+#[schema(as = FoundPerson)]
+pub struct FoundDto {
+    pub id: Uuid,
+    pub display_name: String,
+    pub avatar: crate::routes::me::AvatarDto,
+    /// An invitation into this space already waits for them.
+    pub invited: bool,
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct FindQuery {
+    /// Part of a name; without it, the accounts made last.
+    #[serde(default)]
+    pub q: String,
+}
+
+/// The accounts of this instance that the caller may invite into a shared space they run: ten at most, never with
+/// their address. Whom they find depends on the setting `people_found` and on their role (`find_people`).
+#[utoipa::path(get, operation_id = "findPeople", path = "/api/v1/workspaces/{id}/findable", tag = "workspaces",
+    params(("id" = Uuid, Path), FindQuery),
+    responses((status = 200, body = [FoundDto]), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn find(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(query): Query<FindQuery>,
+) -> ApiResult<Json<Vec<FoundDto>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = invitations::find(&mut tx, ctx.scope(), id, state.cfg.people_found, &query.q).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(
+        found
+            .into_iter()
+            .map(|f| FoundDto {
+                id: f.id,
+                display_name: f.display_name,
+                avatar: f.avatar.into(),
+                invited: f.invited,
+            })
+            .collect(),
+    ))
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = InvitePerson)]
+pub struct InvitePersonRequest {
+    /// One of `findPeople`.
+    pub user_id: Uuid,
+    /// `admin`, `member` (default) or `viewer`.
+    #[serde(default)]
+    pub role: Option<String>,
+}
+
+/// Invites somebody who has an account here into a shared space. They are told in the app, and join once they accept.
+#[utoipa::path(post, operation_id = "invitePerson", path = "/api/v1/workspaces/{id}/invitations", tag = "workspaces",
+    params(("id" = Uuid, Path)), request_body = InvitePersonRequest,
+    responses((status = 201, body = InvitationDto), (status = 403, body = Problem), (status = 404, body = Problem),
+        (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn invite(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<InvitePersonRequest>,
+) -> ApiResult<(StatusCode, Json<InvitationDto>)> {
+    let role = invited_role(req.role.as_deref())?;
+    // Each one writes to somebody: a few at a time, as for emails.
+    check_emails(&state, &ctx)?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let made = invitations::create_for(
+        &mut tx,
+        ctx.scope(),
+        id,
+        state.cfg.people_found,
+        req.user_id,
+        role,
+    )
+    .await?;
+    bragnan_notify::invitation::tell(&mut tx, made.id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok((StatusCode::CREATED, Json(made.into())))
+}
+
+fn invited_role(role: Option<&str>) -> Result<Role, Error> {
+    match role {
+        None => Ok(Role::Member),
+        Some(r) => Role::parse(r)
+            .filter(|r| *r != Role::Owner)
+            .ok_or_else(|| Error::field("role", "invalid")),
+    }
 }
 
 /// Another link for an invitation that waits. The link before it stops working.

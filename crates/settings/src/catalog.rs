@@ -7,7 +7,7 @@
 //! tests and proxies move (the addresses of services).
 
 use bragnan_core::access::Capability;
-use bragnan_core::config::{AutoMode, Dictation};
+use bragnan_core::config::{AutoMode, Dictation, PeopleFound};
 use bragnan_core::{accents, features, layouts};
 use serde::Serialize;
 
@@ -178,7 +178,7 @@ impl Unit {
             | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
             | "go_on_alone" | "compaction" | "memory_by_itself" | "thinking" | "papers" | "mobile_push"
             | "sandbox_programs" | "sandbox_workshops" | "sandbox_builds" | "browser_engine"
-            | "home_layout" | "instance_accent" | "helpers_browser" => Accept::Apply,
+            | "home_layout" | "instance_accent" | "people_found" | "helpers_browser" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -965,6 +965,12 @@ pub const UNITS: &[Unit] = &[
         "instance_accent",
         Group::Features,
         &[field("value", "BRAGNAN_ACCENT", Kind::Choice(accents::ACCENTS)).or(accents::FIRST)],
+    ),
+    // Whom people find by name when they invite into a shared space (ADR-0302).
+    alone(
+        "people_found",
+        Group::Features,
+        &[field("value", "BRAGNAN_PEOPLE_FOUND", Kind::Choice(PeopleFound::ALL)).or("invited")],
     ),
     // The features with a switch of their own, in the order of the contract.
     feature(

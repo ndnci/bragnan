@@ -1,6 +1,8 @@
 {
   "open_link": "打开 Bragnan：{url}",
   "page_shared": "{name} 与你共享了此页面。",
+  "space_invited": "{name} 邀请您加入 {space}",
+  "space_invited_body": "接受即可加入此共享空间，或拒绝。在您回复之前，不会有任何变化。",
   "space_answered": "{name} 问：{asked}",
   "space_paused": "{name} 已将其暂停：它在对方管理的共享空间中回答。你可以在“自动化”中让它继续。",
   "email_footer": "您收到此邮件是因为电子邮件通知已开启。请在“我的 Bragnan”中的“通知”里更改设置。",

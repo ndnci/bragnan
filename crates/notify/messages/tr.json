@@ -1,6 +1,8 @@
 {
   "open_link": "Bragnan'ı Aç: {url}",
   "page_shared": "{name} bu sayfayı sizinle paylaştı.",
+  "space_invited": "{name} sizi {space} alanına davet ediyor",
+  "space_invited_body": "Bu paylaşılan alana katılmayı kabul edin veya reddedin. Yanıt verene kadar hiçbir şey değişmez.",
   "space_answered": "{name} sordu: {asked}",
   "space_paused": "{name} bunu duraklattı: yönettiği ortak alanda yanıt veriyor. Otomasyonlar bölümünden devam ettirebilirsiniz.",
   "email_footer": "Bu e-postayı, e-posta bildirimleri açık olduğu için alıyorsunuz. Bunu Bragnan'ım, Bildirimler bölümünden değiştirebilirsiniz.",

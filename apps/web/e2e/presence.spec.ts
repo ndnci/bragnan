@@ -5484,12 +5484,19 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const space = dialog.getByRole("group", { name: "Lovelace family" });
   await expect(space.getByRole("list", { name: "Members of Lovelace family" })).toContainText("Ada Lovelace");
   // Choosing a model is off in a new shared space; its managers change it there.
-  await expect(space).toContainText("Choosing a model per message · Off");
+  await space.getByRole("button", { name: "Settings of Lovelace family" }).click();
+  const settings = page.getByRole("dialog", { name: "Settings of Lovelace family" });
+  await expect(settings).toContainText("Choosing a model per message · Off");
   await expect(
-    space.getByRole("button", { name: "Change choosing a model in Lovelace family" }),
+    settings.getByRole("button", { name: "Change choosing a model in Lovelace family" }),
   ).toBeEnabled();
+  await page.keyboard.press("Escape");
+  await expect(settings).toHaveCount(0);
 
-  await dialog.getByRole("button", { name: "Invite someone" }).click();
+  // Nobody else has an account here yet: the window says so, and an address is the way.
+  await space.getByRole("button", { name: "Invite someone to Lovelace family" }).click();
+  await expect(dialog.getByText("There is nobody here you can invite by name.")).toBeVisible();
+  await dialog.getByRole("button", { name: "By email" }).click();
   const invite = dialog.getByRole("form", { name: "Invite someone" });
   await invite.getByRole("textbox", { name: "Their email" }).fill("byron@example.test");
   await invite.getByRole("button", { name: "Create invitation link" }).click();

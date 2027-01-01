@@ -1,6 +1,8 @@
 {
   "open_link": "Apri Bragnan: {url}",
   "page_shared": "{name} ha condiviso questa pagina con te.",
+  "space_invited": "{name} ti invita a {space}",
+  "space_invited_body": "Accetta di unirti a questo spazio condiviso, oppure rifiuta. Nulla cambia finché non rispondi.",
   "space_answered": "{name} ha chiesto: {asked}",
   "space_paused": "{name} l'ha messa in pausa: risponde in uno spazio condiviso che amministra. Puoi riprenderla in Automazioni.",
   "email_footer": "Ricevi questa email perché le notifiche via email sono attive. Puoi cambiarlo in Il mio Bragnan, Notifiche.",

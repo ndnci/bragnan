@@ -5039,7 +5039,8 @@
         "shared": "Kanssasi jaettu sivu"
       },
       "space": {
-        "answered": "Vastaus jaetussa tilassa"
+        "answered": "Vastaus jaetussa tilassa",
+        "invited": "Kutsu jaettuun tilaan"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -7407,7 +7408,27 @@
     "emailed": "lähetetty sähköpostitse {date}",
     "emailedHelp": "Viimeisin kerta, kun Bragnan lähetti linkin",
     "notEmailed": "ei lähetetty sähköpostitse",
-    "notEmailedHelp": "Linkki näytettiin vain sen tekijälle."
+    "notEmailedHelp": "Linkki näytettiin vain sen tekijälle.",
+    "inviteTo": "Kutsu joku tilaan {name}",
+    "inviteShort": "Kutsu",
+    "inviteBy": "Miten kutsut hänet",
+    "byAccount": "Joku täällä",
+    "byEmail": "Sähköpostitse",
+    "person": "Kuka",
+    "personAbout": "Ihmiset, joilla on tili tällä instanssilla. Heille ilmoitetaan Bragnanissa, ja he liittyvät vain, jos he hyväksyvät.",
+    "personChoose": "Valitse joku",
+    "personNone": "Kutsuttaviesi joukossa ei ole ketään tällä nimellä. Kutsu hänet sähköpostitse.",
+    "nobodyToFind": "Täällä ei ole ketään, jonka voisit kutsua nimeltä. Kutsu hänet sähköpostitse: se toimii myös niille, joilla on tili.",
+    "alreadyInvited": "jo kutsuttu",
+    "accountInvited": "{name} on kutsuttu. Hänelle ilmoitetaan Bragnanissa.",
+    "settings": "Asetukset",
+    "settingsOf": "{name}:n asetukset",
+    "membersShort": "Jäsenet",
+    "onlyManagers": "Vain tämän tilan omistajat ja ylläpitäjät voivat muuttaa sen asetuksia.",
+    "shareLink": "Jaa linkki",
+    "toldHere": "ilmoitettu Bragnanissa",
+    "toldHereHelp": "Hänellä on tili täällä: kutsu odottaa häntä kohdassa Oma Bragnan, Ihmiset. Hänen sähköpostiosoitteensa pysyy piilossa.",
+    "expiresAccountHelp": "Tämän päivämäärän jälkeen hän ei voi enää hyväksyä kutsua. Kutsu hänet uudelleen aloittaaksesi alusta."
   },
   "invite": {
     "title": "Sinut on kutsuttu",
@@ -15417,6 +15438,14 @@
         "value_pink": "Pinkki",
         "value_grey": "Harmaa"
       },
+      "people_found": {
+        "name": "Ketkä voidaan kutsua nimeltä",
+        "about": "Keitä henkilö löytää, kun hän kutsuu jonkun hallinnoimaansa jaettuun tilaan. Hän näkee nimet ja kuvat, ei koskaan sähköpostiosoitteita. Rooli, joka löytää tilejä tai huolehtii ihmisistä, löytää kaikki. Sähköpostitse kutsuminen toimii aina.",
+        "value_invited": "Ne, jotka hän on kutsunut tänne, sekä hänen luomiensa tilojen jäsenet",
+        "value_spaces": "Myös kaikkien niiden jaettujen tilojen jäsenet, joissa hän on",
+        "value_everyone": "Kaikki, joilla on tili tällä instanssilla",
+        "value_nobody": "Ei ketään: vain sähköpostitse"
+      },
       "feature_morning_brief": {
         "name": "Aamukatsaus",
         "about": "Jokainen voi pyytää yhteenvedon päivästään haluamaansa aikaan. Kenellekään, joka ei ole ottanut sitä käyttöön, ei lähetetä mitään.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "Ihmiset",
         "help": "Kutsu joku, anna rooli, poista tili käytöstä ja ota se uudelleen käyttöön."
+      },
+      "find_people": {
+        "name": "Tilien löytäminen",
+        "help": "Löydä nimeltä kuka tahansa, jolla on tili täällä, kun kutsutaan hänen hallinnoimaansa jaettuun tilaan. Sähköpostiosoitteet pysyvät piilossa. Ilman tätä se, keitä hän löytää, on Jäsenten asetus."
       },
       "roles": {
         "name": "Roolit",
@@ -17230,6 +17263,11 @@
       "what": "Et voi enää kirjautua Bragnaniin sillä.",
       "do": "Poista"
     },
+    "invitationHere": {
+      "title": "Peruutetaanko {name}:n kutsu?",
+      "what": "Hän ei voi enää hyväksyä sitä.",
+      "do": "Peruuta"
+    },
     "invitationToMe": {
       "title": "Hylkäätkö kutsun paikkaan {place}?",
       "what": "Liittyäksesi myöhemmin, sinut pitäisi kutsua uudelleen.",
@@ -17944,6 +17982,11 @@
       "answers": "Avaa keskustelun, johon tämä automaatio kirjoittaa. Voit jatkaa sitä siellä.",
       "inBrief": "Vain sinulle. Aamukatsauksesi kertoo, mitä se vastaa, erillisen ilmoituksen sijaan. Jos katsaus ei tule, ilmoitus tulee. Pois päältä se tulee erikseen.",
       "notInBrief": "Vain sinulle. Se lähettää sinulle oman ilmoituksen. Päällä ollessa aamukatsauksesi kertoo, mitä se vastaa, vaikka olisit poistanut sen ilmoitukset käytöstä."
+    },
+    "people": {
+      "invite": "Joku, jolla on täällä tili, nimen perusteella, tai kuka tahansa sähköpostiosoitteen perusteella. Hän liittyy vain, jos hyväksyy.",
+      "byEmail": "Bragnan luo linkin hänen osoitteelleen, jonka se lähettää tai jonka sinä annat hänelle. Se toimii myös henkilölle, jolla ei ole tiliä.",
+      "settings": "Kuka saa valita mallin tässä tilassa, ja mitä ohjeita Bragnan noudattaa siellä."
     }
   },
   "asGoal": {

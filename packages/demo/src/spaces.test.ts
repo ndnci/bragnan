@@ -158,4 +158,25 @@ describe("the shared space of the demo", () => {
     expect(api.handle("PUT", brief, '{"in_brief":true}').status).toBe(204);
     expect((await all())[0]).toMatchObject({ told: true, in_brief: "told" });
   });
+
+  it("finds somebody by name, invites them once, and takes the invitation back", async () => {
+    const { api } = demo();
+    const { workspaces } = await said<{ workspaces: { id: string; kind: string }[] }>(api, "GET", "/me");
+    const at = `/workspaces/${workspaces.find((w) => w.kind === "family")!.id}`;
+    const find = (q = "") =>
+      said<{ id: string; display_name: string; invited: boolean }[]>(api, "GET", `${at}/findable?q=${q}`);
+    expect((await find()).length).toBeGreaterThan(3);
+    const [grace] = await find("grace");
+    expect(grace).toMatchObject({ display_name: "Grace Martin", invited: false });
+    const made = await said<{ id: string; invitee_name: string }>(api, "POST", `${at}/invitations`, {
+      user_id: grace!.id,
+      role: "viewer",
+    });
+    expect(made).toMatchObject({ invitee_name: "Grace Martin", role: "viewer" });
+    expect((await find("grace"))[0]!.invited).toBe(true);
+    expect(await said<unknown[]>(api, "GET", "/invitations")).toHaveLength(1);
+    await api.handle("DELETE", new URL(`http://demo.test/api/v1/invitations/${made.id}`), null);
+    expect(await said<unknown[]>(api, "GET", "/invitations")).toHaveLength(0);
+    expect((await find("grace"))[0]!.invited).toBe(false);
+  });
 });

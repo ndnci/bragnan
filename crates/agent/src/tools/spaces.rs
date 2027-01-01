@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use bragnan_core::Error;
 use bragnan_core::app_links;
+use bragnan_core::config::PeopleFound;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_identity::invitations::{self, Invitation, Member, NewInvitation, Role};
@@ -41,6 +42,8 @@ pub fn all() -> Vec<Arc<dyn Tool>> {
 pub struct Mail {
     pub outgoing: Outgoing,
     pub public_url: String,
+    /// Whom people find by name on this instance (ADR-0302).
+    pub found: PeopleFound,
 }
 
 /// `change_space_people` where the instance can send email.
@@ -189,7 +192,8 @@ impl Tool for ListSpaces {
                 for i in sent.iter().filter(|i| i.workspace_id == Some(s.id)) {
                     out.push_str(&format!(
                         "  - {}: invited as {}, no answer yet\n",
-                        i.email, i.role
+                        i.whom(),
+                        i.role
                     ));
                 }
             }
@@ -332,8 +336,9 @@ static PEOPLE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Choose who is in a shared space",
     description: "Invites people to a shared space by their email address, changes the role of somebody in it, removes \
                   somebody, or cancels an invitation that waits. The user allows it each time, with each name and role. Use \
-                  the addresses that the user gave or that find_contact gives, never a guess. Who is invited gets an email \
-                  with a link, and sees the invitation in Bragnan if they have an account here. Roles: viewer sees, member \
+                  the addresses that the user gave or that find_contact gives, never a guess; for somebody who has an account \
+                  here, their name is enough. Who is invited by address gets an email with a link, and whoever has an account \
+                  here sees the invitation in Bragnan. Roles: viewer sees, member \
                   also adds and changes, admin also manages people. Only the user makes somebody an owner, or leaves a space, on \
                   its screen.",
     parameters: json!({
@@ -346,9 +351,9 @@ static PEOPLE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                     "type": "object",
                     "properties": {
                         "email": { "type": "string", "maxLength": 254 },
+                        "name": { "type": "string", "maxLength": 120, "description": "Instead of email: the whole name of somebody who has an account here" },
                         "role": { "type": "string", "enum": ["admin", "member", "viewer"], "description": "Default: member" }
                     },
-                    "required": ["email"],
                     "additionalProperties": false
                 }
             },
@@ -372,7 +377,7 @@ static PEOPLE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             },
             "cancel": {
                 "type": "array", "minItems": 1, "maxItems": AT_ONCE,
-                "description": "Invitations to cancel, by email address",
+                "description": "Invitations to cancel, by email address, or by name for who was invited by name",
                 "items": { "type": "string", "maxLength": 254 }
             }
         },
@@ -388,10 +393,53 @@ static PEOPLE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
+/// Somebody to invite: an address, or an account of this instance that the user finds by name.
+#[derive(Debug, Clone, PartialEq)]
+enum Invitee {
+    Address(String),
+    Account { id: Uuid, name: String },
+}
+
+impl Invitee {
+    fn said(&self) -> &str {
+        match self {
+            Invitee::Address(email) => email,
+            Invitee::Account { name, .. } => name,
+        }
+    }
+}
+
+/// The one account of that name among those the user finds.
+async fn account(
+    tx: &mut Tx,
+    ctx: &ToolCtx,
+    space: &Space,
+    found: PeopleFound,
+    name: &str,
+) -> Result<Invitee, ToolError> {
+    let low = name.to_lowercase();
+    let all = invitations::find(tx, ctx.scope, space.id, found, name)
+        .await
+        .map_err(explained)?;
+    let mut same = all.into_iter().filter(|f| f.display_name.to_lowercase() == low);
+    match (same.next(), same.next()) {
+        (Some(f), None) => Ok(Invitee::Account {
+            id: f.id,
+            name: f.display_name,
+        }),
+        (Some(_), Some(_)) => Err(ToolError::Invalid(format!(
+            "several people here are called “{name}”: the user chooses on [Shared spaces]({SCREEN}), or gives an email address"
+        ))),
+        _ => Err(ToolError::Invalid(format!(
+            "the user finds nobody called “{name}” here who is not in the space: ask them for an email address"
+        ))),
+    }
+}
+
 /// What a call does, each person found: what the user reads before allowing it is what is then done.
 struct Plan {
     space: Space,
-    invite: Vec<(String, Role)>,
+    invite: Vec<(Invitee, Role)>,
     roles: Vec<(Member, Role)>,
     remove: Vec<Member>,
     cancel: Vec<Invitation>,
@@ -436,7 +484,7 @@ fn member(all: &[Member], wanted: &str, me: Uuid) -> Result<Member, ToolError> {
     Ok(m.clone())
 }
 
-async fn plan(tx: &mut Tx, ctx: &ToolCtx, args: &Value) -> Result<Plan, ToolError> {
+async fn plan(tx: &mut Tx, ctx: &ToolCtx, found: PeopleFound, args: &Value) -> Result<Plan, ToolError> {
     asked_by_the_person(tx, ctx.run_id).await?;
     let wanted = said(args, "space").ok_or_else(|| ToolError::Invalid("space is missing".into()))?;
     let space = named(tx, wanted).await?;
@@ -447,9 +495,20 @@ async fn plan(tx: &mut Tx, ctx: &ToolCtx, args: &Value) -> Result<Plan, ToolErro
         )));
     }
     let members = invitations::members(tx, ctx.scope, space.id).await?;
-    let mut invite: Vec<(String, Role)> = Vec::new();
+    let mut invite: Vec<(Invitee, Role)> = Vec::new();
     for v in list(args, "invite") {
-        let email = said(v, "email").unwrap_or_default();
+        if let (None, Some(name)) = (said(v, "email"), said(v, "name")) {
+            let who = account(tx, ctx, &space, found, name).await?;
+            if !invite.iter().any(|(i, _)| *i == who) {
+                invite.push((who, role(v)?));
+            }
+            continue;
+        }
+        let email = said(v, "email").ok_or_else(|| {
+            ToolError::Invalid(
+                "say whom to invite: an email, or the name of somebody who has an account here".into(),
+            )
+        })?;
         let email = bragnan_identity::validate::email(email)
             .map_err(|_| ToolError::Invalid(format!("“{email}” is not an email address")))?;
         if members.iter().any(|m| m.email.eq_ignore_ascii_case(&email)) {
@@ -457,8 +516,8 @@ async fn plan(tx: &mut Tx, ctx: &ToolCtx, args: &Value) -> Result<Plan, ToolErro
                 "{email} is in this space already: roles changes what they may do there"
             )));
         }
-        if !invite.iter().any(|(e, _)| e.eq_ignore_ascii_case(&email)) {
-            invite.push((email, role(v)?));
+        if !invite.iter().any(|(i, _)| i.said().eq_ignore_ascii_case(&email)) {
+            invite.push((Invitee::Address(email), role(v)?));
         }
     }
     let mut roles = Vec::new();
@@ -488,7 +547,7 @@ async fn plan(tx: &mut Tx, ctx: &ToolCtx, args: &Value) -> Result<Plan, ToolErro
         let email = v.as_str().unwrap_or_default().trim();
         let found = sent
             .iter()
-            .find(|i| i.workspace_id == Some(space.id) && i.email.eq_ignore_ascii_case(email));
+            .find(|i| i.workspace_id == Some(space.id) && i.whom().to_lowercase() == email.to_lowercase());
         cancel.push(
             found
                 .cloned()
@@ -526,7 +585,7 @@ impl Plan {
                 .invite
                 .iter()
                 .filter(|(_, is)| *is == r)
-                .map(|(email, _)| email.as_str())
+                .map(|(who, _)| who.said())
                 .collect();
             if !invited.is_empty() {
                 out.push(Shown::text(&format!("space_invite_{word}"), invited.join(", ")));
@@ -546,7 +605,7 @@ impl Plan {
             out.push(Shown::text("space_remove", gone.join(", ")));
         }
         if !self.cancel.is_empty() {
-            let gone: Vec<&str> = self.cancel.iter().map(|i| i.email.as_str()).collect();
+            let gone: Vec<&str> = self.cancel.iter().map(Invitation::whom).collect();
             out.push(Shown::text("space_cancel", gone.join(", ")));
         }
         out
@@ -554,6 +613,10 @@ impl Plan {
 }
 
 impl ChangePeople {
+    fn found(&self) -> PeopleFound {
+        self.mail.as_ref().map(|m| m.found).unwrap_or_default()
+    }
+
     /// Sends the link of one invitation. The model is told whether it left, never the link.
     async fn send(&self, ctx: &ToolCtx, new: &NewInvitation) -> Result<bool, Error> {
         let Some(mail) = &self.mail else { return Ok(false) };
@@ -565,7 +628,7 @@ impl ChangePeople {
             &ctx.envelope,
             ctx.scope,
             &bragnan_notify::invitation::Invited {
-                to: &i.email,
+                to: i.email.as_deref().unwrap_or_default(),
                 inviter: i.invited_by_name.as_deref().unwrap_or("Bragnan"),
                 space: i.workspace_name.as_deref(),
                 link: &link,
@@ -592,7 +655,7 @@ impl Tool for ChangePeople {
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {
             let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
-            match plan(&mut tx, ctx, args).await {
+            match plan(&mut tx, ctx, self.found(), args).await {
                 Err(ToolError::Invalid(told) | ToolError::Failed(told)) => Some(Refusal {
                     summary: "This change is not possible.",
                     told,
@@ -605,7 +668,7 @@ impl Tool for ChangePeople {
     fn approval_shown<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Vec<Shown>>> {
         Box::pin(async move {
             let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
-            Some(plan(&mut tx, ctx, args).await.ok()?.shown())
+            Some(plan(&mut tx, ctx, self.found(), args).await.ok()?.shown())
         })
     }
 
@@ -613,15 +676,41 @@ impl Tool for ChangePeople {
         Box::pin(async move {
             // All of it, or nothing: the emails leave once it is saved.
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            let p = plan(&mut tx, &ctx, &args).await?;
+            let p = plan(&mut tx, &ctx, self.found(), &args).await?;
             let mut lines = Vec::new();
             let mut new = Vec::new();
-            for (email, role) in &p.invite {
-                new.push(
-                    invitations::create(&mut tx, ctx.scope, false, email, Some(p.space.id), *role, None)
+            let mut invited = 0;
+            for (who, role) in &p.invite {
+                let id = match who {
+                    Invitee::Address(email) => {
+                        let made = invitations::create(
+                            &mut tx,
+                            ctx.scope,
+                            false,
+                            email,
+                            Some(p.space.id),
+                            *role,
+                            None,
+                        )
                         .await
-                        .map_err(explained)?,
-                );
+                        .map_err(explained)?;
+                        let id = made.invitation.id;
+                        new.push(made);
+                        id
+                    }
+                    Invitee::Account { id, name } => {
+                        let made =
+                            invitations::create_for(&mut tx, ctx.scope, p.space.id, self.found(), *id, *role)
+                                .await
+                                .map_err(explained)?;
+                        lines.push(format!(
+                            "{name} is invited, and is told in Bragnan: they join once they accept."
+                        ));
+                        made.id
+                    }
+                };
+                invited += 1;
+                bragnan_notify::invitation::tell(&mut tx, id).await?;
             }
             for (m, role) in &p.roles {
                 invitations::set_role(&mut tx, ctx.scope, p.space.id, m.user_id, *role)
@@ -639,11 +728,11 @@ impl Tool for ChangePeople {
                 invitations::revoke(&mut tx, ctx.scope, i.id)
                     .await
                     .map_err(explained)?;
-                lines.push(format!("The invitation of {} is cancelled.", i.email));
+                lines.push(format!("The invitation of {} is cancelled.", i.whom()));
             }
             tx.commit().await.map_err(db_err)?;
             for i in &new {
-                let email = &i.invitation.email;
+                let email = i.invitation.whom();
                 // The invitation is made whatever becomes of its email.
                 let left = self.send(&ctx, i).await.unwrap_or_else(|e| {
                     tracing::warn!(error = %e, "an invitation was not emailed");
@@ -658,7 +747,7 @@ impl Tool for ChangePeople {
                     ),
                 });
             }
-            let summary = match (new.len(), lines.len()) {
+            let summary = match (invited, lines.len()) {
                 (n, all) if n == all && n > 0 => {
                     said!("Invited to “{space}”: {n}.", space = p.space.name, n = n)
                 }
@@ -727,9 +816,15 @@ mod tests {
                 role: "owner".into(),
             },
             invite: vec![
-                ("ann@example.org".into(), Role::Member),
-                ("bob@example.org".into(), Role::Viewer),
-                ("eve@example.org".into(), Role::Member),
+                (Invitee::Address("ann@example.org".into()), Role::Member),
+                (Invitee::Address("bob@example.org".into()), Role::Viewer),
+                (
+                    Invitee::Account {
+                        id: Uuid::nil(),
+                        name: "Eve Moss".into(),
+                    },
+                    Role::Member,
+                ),
             ],
             roles: vec![(someone("Sam Lee", "sam@example.org", "member"), Role::Admin)],
             remove: vec![someone("Kim", "kim@example.org", "viewer")],
@@ -742,7 +837,7 @@ mod tests {
             [
                 is("space", "Book club"),
                 is("space_role_admin", "Sam Lee (sam@example.org)"),
-                is("space_invite_member", "ann@example.org, eve@example.org"),
+                is("space_invite_member", "ann@example.org, Eve Moss"),
                 is("space_invite_viewer", "bob@example.org"),
                 is("space_remove", "Kim (kim@example.org)"),
             ]

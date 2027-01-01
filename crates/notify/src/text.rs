@@ -13,6 +13,9 @@ pub struct Texts {
     pub open_link: &'static str,
     /// Somebody shares a page with the person: `{name}`
     pub page_shared: &'static str,
+    /// {name} invites the person into {space}, and what that means.
+    pub space_invited: &'static str,
+    pub space_invited_body: &'static str,
     /// Somebody was answered in a conversation of a shared space: `{name}`, `{asked}`
     pub space_answered: &'static str,
     /// Who runs a shared space paused the automation of somebody else there: `{name}`

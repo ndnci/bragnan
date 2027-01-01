@@ -215,3 +215,65 @@ async fn the_assistant_does_no_more_than_the_person_may() {
             .is_err()
     );
 }
+
+/// Somebody the person already knows here is invited by their name: the model never reads an address it was not given (ADR-0302).
+#[tokio::test]
+async fn somebody_with_an_account_is_invited_by_name() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let ada = seed(&db, tenant, "ada@example.test", false).await;
+    let eve = seed(&db, tenant, "eve@example.test", false).await;
+    sqlx::query("UPDATE users SET display_name = 'Eve Moss' WHERE id = $1")
+        .bind(eve.user_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let ctx = ctx(&db, ada).await;
+    for name in ["Book club", "Garden"] {
+        call(&ctx, "change_space", json!({ "name": name })).await.unwrap();
+    }
+    let by_name =
+        |space: &str| json!({ "space": space, "invite": [{ "name": "eve moss", "role": "viewer" }] });
+    // A stranger is not found, and nobody is asked anything.
+    let no = asked(&ctx, &by_name("Garden")).await.unwrap_err();
+    assert!(no.contains("nobody called"), "{no}");
+    assert!(!no.contains('@'), "{no}");
+    assert!(
+        asked(
+            &ctx,
+            &json!({ "space": "Garden", "invite": [{ "role": "viewer" }] })
+        )
+        .await
+        .is_err()
+    );
+
+    let by_address = json!({ "space": "Book club", "invite": [{ "email": "eve@example.test" }] });
+    call(&ctx, "change_space_people", by_address).await.unwrap();
+    accepts(&db, eve).await;
+    let shown = asked(&ctx, &by_name("Garden")).await.unwrap();
+    assert!(
+        shown.contains(&("space_invite_viewer".into(), "Eve Moss".into())),
+        "{shown:?}"
+    );
+    let done = call(&ctx, "change_space_people", by_name("Garden"))
+        .await
+        .unwrap();
+    assert!(done.contains("Eve Moss is invited"), "{done}");
+    assert!(!done.contains('@'), "{done}");
+    let told: Vec<String> = sqlx::query_scalar(
+        "SELECT title FROM notifications WHERE user_id = $1 AND kind = 'space.invited' AND NOT settled",
+    )
+    .bind(eve.user_id)
+    .fetch_all(db.system())
+    .await
+    .unwrap();
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert!(told[0].ends_with("invites you to Garden"), "{told:?}");
+    let list = call(&ctx, "list_spaces", json!({})).await.unwrap();
+    assert!(list.contains("- Eve Moss: invited as viewer"), "{list}");
+    // Cancelled by the same name.
+    let cancel = json!({ "space": "Garden", "cancel": ["Eve Moss"] });
+    call(&ctx, "change_space_people", cancel).await.unwrap();
+    let mut tx = db.scoped(eve).await.unwrap();
+    assert!(invitations::list_mine(&mut tx, eve).await.unwrap().is_empty());
+}

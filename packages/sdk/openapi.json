@@ -43183,6 +43183,67 @@
         }
       }
     },
+    "/api/v1/workspaces/{id}/findable": {
+      "get": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "The accounts of this instance that the caller may invite into a shared space they run: ten at most, never with\ntheir address. Whom they find depends on the setting `people_found` and on their role (`find_people`).",
+        "operationId": "findPeople",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Part of a name; without it, the accounts made last.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoundPerson"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workspaces/{id}/guidance": {
       "get": {
         "tags": [
@@ -43345,6 +43406,83 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workspaces/{id}/invitations": {
+      "post": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Invites somebody who has an account here into a shared space. They are told in the app, and join once they accept.",
+        "operationId": "invitePerson",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitePerson"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -58534,6 +58672,32 @@
           }
         }
       },
+      "FoundPerson": {
+        "type": "object",
+        "description": "Somebody who may be invited by name.",
+        "required": [
+          "id",
+          "display_name",
+          "avatar",
+          "invited"
+        ],
+        "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/Avatar"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invited": {
+            "type": "boolean",
+            "description": "An invitation into this space already waits for them."
+          }
+        }
+      },
       "FoundPlace": {
         "type": "object",
         "required": [
@@ -61511,7 +61675,6 @@
         "type": "object",
         "required": [
           "id",
-          "email",
           "role",
           "expires_at",
           "created_at"
@@ -61530,7 +61693,11 @@
             "format": "date-time"
           },
           "email": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "None for somebody who was chosen by name, unless they are the caller or the role of the caller has `people`."
           },
           "emailed_at": {
             "type": [
@@ -61549,6 +61716,20 @@
             "format": "uuid"
           },
           "invited_by_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "invitee_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The account that was chosen by name, and its name then. It has no link: the person accepts in the app."
+          },
+          "invitee_name": {
             "type": [
               "string",
               "null"
@@ -61635,6 +61816,26 @@
         "properties": {
           "token": {
             "type": "string"
+          }
+        }
+      },
+      "InvitePerson": {
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "properties": {
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`admin`, `member` (default) or `viewer`."
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of `findPeople`."
           }
         }
       },

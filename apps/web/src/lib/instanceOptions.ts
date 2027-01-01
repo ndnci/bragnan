@@ -70,6 +70,7 @@ export const OPTION_CARDS = {
   installCount: ["install_count"],
   backups: ["backups"],
   home: ["home_layout", "instance_accent"],
+  found: ["people_found"],
   wake: ["wake_phrase"],
   dictation: ["dictation"],
   // Shown by FeaturesSettings, with every other feature that is on or off.

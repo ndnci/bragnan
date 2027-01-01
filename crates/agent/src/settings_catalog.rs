@@ -172,7 +172,7 @@ pub const CATALOG: &[Setting] = &[
     setting("api_connections", "apis", "settings.tabs.apis", "APIs Bragnan can call for the person (Notion, Linear, Stripe, any REST or GraphQL API), with their keys in the vault.", SCREEN),
     setting("ways_out", "waysOut", "settings.tabs.waysOut", "The IP address that websites see instead of the server's, for sites that refuse it (Bragnan or its browser is blocked or denied, often because the server is in a data center): the person's home connection, a VPN or a proxy; what goes through it (pages, browser, searches, APIs, programs, email, calendars, AI models), when for each one, and whether Bragnan goes on without it when it stops working.", SCREEN),
     setting("connected_accounts", "connections", "settings.tabs.connections", "Accounts connected with OAuth.", SCREEN),
-    setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, and each workspace's name and icon.", SCREEN),
+    setting("people", "people", "settings.tabs.people", "People the person shares workspaces with, each workspace's name, icon and settings, inviting into one by name or by email, and the invitations that wait for the person.", SCREEN),
     setting("workspace_model_choice", "people", "modelChoice.workspace.title", "A shared space's owners and administrators: whether people may choose a model per message for work in that space, and which models (off by default).", SCREEN),
     // Administration.
     setting("shared_models", "providers", "settings.tabs.providers", "Administrators: model providers everyone can use.", SCREEN),

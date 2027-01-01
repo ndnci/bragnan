@@ -27,6 +27,7 @@ export const ASKED = {
   modelService: true,
   pushDevice: true,
   passkey: true,
+  invitationHere: true,
   invitationToMe: true,
   leaving: true,
   member: true,

@@ -348,6 +348,8 @@ use crate::{error, routes};
         routes::avatars::set_workspace_picture,
         routes::avatars::workspace_picture,
         routes::invitations::create,
+        routes::invitations::find,
+        routes::invitations::invite,
         routes::invitations::list_sent,
         routes::invitations::list_mine,
         routes::invitations::revoke,

@@ -5039,7 +5039,8 @@
         "shared": "Una página compartida contigo"
       },
       "space": {
-        "answered": "Respuesta en un espacio compartido"
+        "answered": "Respuesta en un espacio compartido",
+        "invited": "Invitación a un espacio compartido"
       }
     },
     "allRead": "Lo has leído todo.",
@@ -7407,7 +7408,27 @@
     "emailed": "enviado por correo electrónico {date}",
     "emailedHelp": "La última vez que Bragnan envió el enlace",
     "notEmailed": "no enviado por correo electrónico",
-    "notEmailedHelp": "El enlace solo se mostró a quien lo creó."
+    "notEmailedHelp": "El enlace solo se mostró a quien lo creó.",
+    "inviteTo": "Invitar a alguien a {name}",
+    "inviteShort": "Invitar",
+    "inviteBy": "Cómo lo invitas",
+    "byAccount": "Alguien de aquí",
+    "byEmail": "Por correo electrónico",
+    "person": "Quién",
+    "personAbout": "Personas que tienen una cuenta en esta instancia. Se les avisa en Bragnan y se unen solo si aceptan.",
+    "personChoose": "Elegir a alguien",
+    "personNone": "No hay nadie con este nombre entre quienes puedes invitar. Invítalo por correo electrónico.",
+    "nobodyToFind": "No hay nadie aquí a quien puedas invitar por nombre. Invítalo por correo electrónico: también funciona para quienes tienen una cuenta.",
+    "alreadyInvited": "ya invitado",
+    "accountInvited": "Se ha invitado a {name}. Se le avisa en Bragnan.",
+    "settings": "Configuración",
+    "settingsOf": "Configuración de {name}",
+    "membersShort": "Miembros",
+    "onlyManagers": "Solo los propietarios y administradores de este espacio pueden cambiar su configuración.",
+    "shareLink": "Compartir el enlace",
+    "toldHere": "avisado en Bragnan",
+    "toldHereHelp": "Tiene una cuenta aquí: la invitación le espera en Mi Bragnan, Personas. Su correo electrónico permanece oculto.",
+    "expiresAccountHelp": "Después de esta fecha, ya no podrá aceptar. Vuelve a invitarlo para empezar de nuevo."
   },
   "invite": {
     "title": "Estás invitado",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rosa",
         "value_grey": "Gris"
       },
+      "people_found": {
+        "name": "Quién puede ser invitado por nombre",
+        "about": "A quién encuentra una persona cuando invita a alguien a un espacio compartido que administra. Ve nombres e imágenes, nunca direcciones de correo electrónico. Un rol que encuentra cuentas, o que se ocupa de personas, encuentra a todos. Invitar por correo electrónico siempre funciona.",
+        "value_invited": "A quienes invitó aquí y a los miembros de los espacios que creó",
+        "value_spaces": "También a los miembros de todos los espacios compartidos en los que está",
+        "value_everyone": "A todos los que tienen una cuenta en esta instancia",
+        "value_nobody": "A nadie: solo por correo electrónico"
+      },
       "feature_morning_brief": {
         "name": "Resumen matutino",
         "about": "Cada persona puede solicitar un resumen de su día, a la hora que elija. No se envía nada a quien no lo haya activado.",
@@ -15899,6 +15928,10 @@
       "people": {
         "name": "Personas",
         "help": "Invitar a alguien, asignar un rol, desactivar una cuenta y reactivarla."
+      },
+      "find_people": {
+        "name": "Encontrar cuentas",
+        "help": "Encontrar a cualquier persona con una cuenta aquí por su nombre al invitar a alguien a un espacio compartido que administra. Las direcciones de correo electrónico permanecen ocultas. Sin esto, a quién encuentra lo determina una configuración de Miembros."
       },
       "roles": {
         "name": "Roles",
@@ -17230,6 +17263,11 @@
       "what": "Ya no podrás iniciar sesión en Bragnan con ella.",
       "do": "Eliminar"
     },
+    "invitationHere": {
+      "title": "¿Revocar la invitación de {name}?",
+      "what": "Ya no podrá aceptarla.",
+      "do": "Revocar"
+    },
     "invitationToMe": {
       "title": "¿Rechazar la invitación a {place}?",
       "what": "Para unirte más tarde, tendrías que ser invitado de nuevo.",
@@ -17944,6 +17982,11 @@
       "answers": "Abre la conversación donde escribe esta automatización. Puedes continuar con ella allí.",
       "inBrief": "Solo para ti. Tu resumen matutino te cuenta lo que responde, en lugar de una notificación aparte. Si el resumen no llega, llega la notificación. Desactivado, llega aparte.",
       "notInBrief": "Solo para ti. Te envía su propia notificación. Activado, es tu resumen matutino el que te cuenta lo que responde, aunque hubieras desactivado sus avisos."
+    },
+    "people": {
+      "invite": "Alguien que tiene una cuenta aquí, por su nombre, o cualquier persona por su dirección de correo electrónico. Solo se une si acepta.",
+      "byEmail": "Bragnan crea un enlace para su dirección, que envía o le das tú. También funciona para alguien sin cuenta.",
+      "settings": "Quién puede elegir el modelo en este espacio y las instrucciones que Bragnan sigue allí."
     }
   },
   "asGoal": {
