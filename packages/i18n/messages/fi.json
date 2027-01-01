@@ -14206,7 +14206,7 @@
       "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
-      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin valokuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgettejä, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Muistiinpano tai kiinnitetty vastaus, jonka se poistaa, on lopullisesti poissa. Sivun poistaminen on eri toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
+      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin kuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Se, mitä sivu oli aiemmin, säilyy sen historiassa {$pageVersionDays} päivää, ja sinä tai Bragnan voit palauttaa sen. Sivun poistaminen on toinen toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
       "change_page_data": "Tekee, muuttaa tai poistaa sivujesi widgettien jakamia tietoja, kuten vierasmäärää, päivämäärää, kaupunkia tai taulukosta laskettua summaa, kun pyydät sitä. Jokainen sitä käyttävä widget seuraa, kaikilla sivuillasi. Kun muut näkevät yhden näistä sivuista, sinulta kysytään ensin. Poistetut tiedot ovat lopullisesti poissa. Sivulla, jonka joku jakaa kanssasi, se muuttaa vain tietojen arvoa, kun saat muuttaa kyseistä sivua.",
       "list_spaces": "Lukee jaettujen tilojesi nimet, ketkä niissä ovat sähköpostiosoitteineen ja rooleineen sekä vastausta odottavat kutsut. Se ei muuta mitään.",
       "change_space": "Luo jaetun tilan, jossa olet yksin, tai antaa uuden nimen tilalle, jota hallitset. Kaikki tilassa olevat näkevät sen nimen, joten uusi nimi kysyy sinulta ensin, kuten Bragnan kysyy ennen kuin se toimii. Se ei koskaan poista tilaa: teet sen sen näytöllä.",
@@ -17387,7 +17387,7 @@
     },
     "pageTile": {
       "title": "Poistetaanko ”{name}” tältä sivulta?",
-      "what": "Muistiinpano tai kiinnitetty vastaus poistetaan lopullisesti. Muualta Bragnanista tuleva jää sinne.",
+      "what": "Muistiinpano tai kiinnitetty vastaus säilyy sivun historiassa {$pageVersionDays} päivää, mistä voit palauttaa sen. Se, mikä tulee muualta Bragnanista, säilyy siellä.",
       "do": "Poista"
     },
     "pageValue": {
@@ -17887,7 +17887,9 @@
       "stepNew": "Lisää rivin, johon voit kirjoittaa mitä tapahtuu, sekä sen päivän, kellonajan ja muistiinpanon.",
       "siteShow": "Sivusto luetaan aina, kun joku avaa tämän sivun, ja se saa hänen osoitteensa. Voit poistaa widgetin milloin tahansa.",
       "htmlAlone": "Koodi pysyy sellaisena kuin se nyt on: se ei lataa mitään muualta. Sen asetukset voivat muuttaa tätä myöhemmin.",
-      "htmlOutside": "Koodi voi ladata kuvia, skriptejä ja lukuja muilta sivustoilta suojatun yhteyden kautta. Se ei silti voi lukea tiliäsi."
+      "htmlOutside": "Koodi voi ladata kuvia, skriptejä ja lukuja muilta sivustoilta suojatun yhteyden kautta. Se ei silti voi lukea tiliäsi.",
+      "keepChange": "Jättää sivun sellaiseksi kuin Bragnan on sen tehnyt ja piilottaa tämän viestin. Historia voi silti palauttaa sen.",
+      "goBack": "Sivun nimi, ulkoasu ja widgetit palaavat siihen, mitä ne olivat ennen tätä muutosta. Rastitetut pysyvät rastitettuina, ja voit perua tämän."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -18605,6 +18607,7 @@
       "tabs": {
         "looks": "Nimi ja ulkoasu",
         "data": "Tiedot",
+        "history": "Historia",
         "sharing": "Jakaminen"
       }
     },
@@ -18921,6 +18924,33 @@
       "none": "Tässä kansiossa ei ole vielä kuvaa.",
       "more": "{shown} / {total} kuvaa. Muut ovat kansiossa.",
       "open": "Avaa ”{name}” tiedostoissasi"
+    },
+    "history": {
+      "intro": "Jokainen tämän sivun muutos, sinun tai Bragnanin tekemä. Kuva näyttää sivun juuri ennen sitä.",
+      "kept": "Viimeiset {$pageVersions} muutosta säilytetään {$pageVersionDays} päivän ajan.",
+      "introShared": "Se, mitä muutit tällä sivulla. Kuva näyttää sivun juuri ennen sitä.",
+      "none": "Tällä sivulla ei ole muutettu mitään viime aikoina.",
+      "who": {
+        "you": "Sinä",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, käyttäjälle {name}",
+        "gone": "Joku, joka on lähtenyt"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget lisätty} other {# widgettiä lisätty}}",
+        "removed": "{count, plural, one {# widget poistettu} other {# widgettiä poistettu}}",
+        "changed": "{count, plural, one {# widget muutettu} other {# widgettiä muutettu}}",
+        "moved": "{count, plural, one {# widget siirretty} other {# widgettiä siirretty}}",
+        "looks": "Nimeä tai ulkoasua muutettu",
+        "back": "Palattu aiempaan versioon"
+      },
+      "back": "Palaa ennen tätä",
+      "backTo": "Palaa ennen tätä muutosta: {what}",
+      "isBack": "Sivu on kuten se oli ennen. Voit perua tämän Historiassa.",
+      "agentDid": "Bragnan muutti tätä sivua {ago}.",
+      "undo": "Palauta ennalleen",
+      "keep": "Pidä se",
+      "all": "Näytä historia"
     }
   },
   "signInProtection": {

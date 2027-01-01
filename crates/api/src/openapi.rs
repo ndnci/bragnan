@@ -554,6 +554,8 @@ use crate::{error, routes};
         routes::pages::delete_tile,
         routes::pages::change_item,
         routes::pages::arrange,
+        routes::pages::versions,
+        routes::pages::restore,
         routes::pages::set_picture,
         routes::pages::delete_picture,
         routes::pages::get_picture,

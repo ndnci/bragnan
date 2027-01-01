@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Общее пространство «{was}» переименовано в «{name}».",
   "made_the_shared_space": "Создано общее пространство «{name}».",
   "invited_to_the_space": "Приглашены в «{space}»: {n}.",
-  "changed_who_is_in_the_space": "Изменён состав участников «{space}»."
+  "changed_who_is_in_the_space": "Изменён состав участников «{space}».",
+  "put_the_page_back": "Страница «{page}» возвращена в исходное состояние."
 }

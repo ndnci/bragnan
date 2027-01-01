@@ -12,6 +12,8 @@ export type PageTile = Schemas["PageTile"];
 export type PageRequest = Schemas["PersonPageRequest"];
 export type TileRequest = Schemas["PageTileRequest"];
 export type PageShare = Schemas["PageShare"];
+/** What a page was before a change (ADR-0291). */
+export type PageVersion = Schemas["PageVersion"];
 export type PageShareRequest = Schemas["PageShareRequest"];
 /** A page on the web, for whoever put it there (ADR-0270). */
 export type PublicPage = Schemas["PublicPage"];
@@ -20,6 +22,7 @@ export const pageKeys = {
   all: ["pages"] as const,
   list: ["pages", "list"] as const,
   one: (id: string) => ["pages", "one", id] as const,
+  versions: (id: string) => ["pages", "versions", id] as const,
   shares: (id: string) => ["pages", "shares", id] as const,
   public: ["pages", "public"] as const,
   domains: ["pages", "domains"] as const,
@@ -51,6 +54,7 @@ export function usePage(id: string) {
 function took(qc: QueryClient, page: Page) {
   qc.setQueryData(pageKeys.one(page.id), page);
   void qc.invalidateQueries({ queryKey: pageKeys.list });
+  void qc.invalidateQueries({ queryKey: pageKeys.versions(page.id) });
 }
 
 function usePageMutation<TVars>(fn: (v: TVars) => Promise<Page>) {
@@ -75,6 +79,24 @@ export const useSetPicture = () =>
 export const useRemovePicture = () =>
   usePageMutation((id: string) =>
     unwrap(api.DELETE("/api/v1/pages/{id}/picture", { params: { path: { id } } })),
+  );
+
+export function usePageVersions(id: string) {
+  return useQuery({
+    queryKey: pageKeys.versions(id),
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/pages/{id}/versions", { params: { path: { id } } })),
+  });
+}
+
+/** Puts a page back as it was before a change: what it is now becomes a version too. */
+export const useGoBack = (page: string) =>
+  usePageMutation((version: string) =>
+    unwrap(
+      api.POST("/api/v1/pages/{id}/versions/{version_id}/restore", {
+        params: { path: { id: page, version_id: version } },
+      }),
+    ),
   );
 
 export function useDeletePage() {

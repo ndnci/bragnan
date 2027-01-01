@@ -14206,7 +14206,7 @@
       "copy_data": "APIs bölümünde bağladığınız bir hizmetin tüm listesini, örneğin bir Notion veritabanını veya bir Airtable tablosunu, tablolarınızdan birine kopyalar. Başlamadan önce ilk sayfayı okur, ardından bu sunucu arka planda, hizmet için yeterince yavaş bir şekilde devam eder. Bir hatadan sonra son satırdan devam eder ve hiçbir satır iki kez eklenmez. Bu tek bir kopyadır: hizmetteki sonraki değişiklikler gelmez. Hizmette hiçbir şey yazılmaz veya silinmez ve anahtarınız başka hiçbir yere gitmez. Paylaşılan bir alanda diğerleri satırları görür.",
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
-      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini ya da hazır bir fotoğrafı koyar veya kaldırır ve bileşenlerini ekler, değiştirir ya da kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Kaldırdığı bir not veya sabitlenmiş yanıt kalıcı olarak silinir. Bir sayfayı silmek başka bir eylemdir ve her seferinde size sorar. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
+      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini veya hazır bir fotoğrafı koyar ya da kaldırır ve widget'larını ekler, değiştirir veya kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Sayfanın önceki hali {$pageVersionDays} gün boyunca Geçmişinde kalır ve siz veya Bragnan onu geri getirebilirsiniz. Bir sayfayı silmek, her seferinde sizden onay isteyen başka bir işlemdir. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
       "change_page_data": "İstediğinizde, sayfalarınızın bileşenlerinin paylaştığı verileri oluşturur, değiştirir veya siler; örneğin misafir sayısı, bir tarih, bir şehir ya da bir tablodan hesaplanan bir toplam. Bunu kullanan her bileşen, tüm sayfalarınızda buna uyar. Başkaları bu sayfalardan birini gördüğünde önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
       "list_spaces": "Paylaşılan alanlarınızın adlarını, e-posta adresleri ve rolleriyle birlikte içlerinde kimlerin olduğunu ve yanıt bekleyen davetleri okur. Hiçbir şeyi değiştirmez.",
       "change_space": "İçinde yalnızca sizin olduğunuz bir paylaşılan alan oluşturur veya yönettiğiniz bir alana yeni bir ad verir. Bir alandaki herkes adını görür; bu nedenle yeni bir ad, tıpkı Bragnan'ın harekete geçmeden önce sorduğu gibi, önce size sorar. Bir alanı asla silmez: bunu onun ekranından siz yaparsınız.",
@@ -17387,7 +17387,7 @@
     },
     "pageTile": {
       "title": "“{name}” bu sayfadan kaldırılsın mı?",
-      "what": "Bir not veya sabitlenmiş bir yanıt kalıcı olarak silinir. Bragnan'ın başka bir yerinden gelenler orada kalır.",
+      "what": "Bir not veya sabitlenmiş bir yanıt, {$pageVersionDays} gün boyunca sayfanın Geçmişinde kalır ve onu oradan geri getirebilirsiniz. Bragnan'ın başka bir yerinden gelenler orada kalır.",
       "do": "Kaldır"
     },
     "pageValue": {
@@ -17887,7 +17887,9 @@
       "stepNew": "Ne olduğunu yazmak için günü, saati ve notuyla birlikte bir satır ekler.",
       "siteShow": "Site, biri bu sayfayı her açtığında okunur ve o kişinin adresini alır. Bileşeni istediğiniz zaman kaldırabilirsiniz.",
       "htmlAlone": "Kod şu anki haliyle kalır: başka bir yerden hiçbir şey yüklemez. Ayarları bunu sonradan değiştirebilir.",
-      "htmlOutside": "Kod, başka sitelerden güvenli bir bağlantı üzerinden resim, betik ve sayı yükleyebilir. Yine de hesabınızı okuyamaz."
+      "htmlOutside": "Kod, başka sitelerden güvenli bir bağlantı üzerinden resim, betik ve sayı yükleyebilir. Yine de hesabınızı okuyamaz.",
+      "keepChange": "Sayfayı Bragnan'ın yaptığı haliyle bırakır ve bu mesajı gizler. Geçmiş yine de bunu geri alabilir.",
+      "goBack": "Sayfanın adı, görünümü ve widget'ları bu değişiklikten önceki hallerine döner. İşaretli olanlar işaretli kalır ve bunu geri alabilirsiniz."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -18605,6 +18607,7 @@
       "tabs": {
         "looks": "Ad ve görünüm",
         "data": "Veri",
+        "history": "Geçmiş",
         "sharing": "Paylaşım"
       }
     },
@@ -18921,6 +18924,33 @@
       "none": "Bu klasörde henüz resim yok.",
       "more": "{total} resimden {shown} tanesi. Diğerleri klasörde.",
       "open": "“{name}” klasörünü dosyalarınızda açın"
+    },
+    "history": {
+      "intro": "Bu sayfadaki her değişiklik, sizin ya da Bragnan tarafından yapıldı. Resim, sayfayı hemen öncesindeki haliyle gösterir.",
+      "kept": "Son {$pageVersions} değişiklik, {$pageVersionDays} gün boyunca saklanır.",
+      "introShared": "Bu sayfada yaptığınız değişiklikler. Resim, sayfayı hemen öncesindeki haliyle gösterir.",
+      "none": "Bu sayfada son zamanlarda hiçbir şey değişmedi.",
+      "who": {
+        "you": "Siz",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, {name} için",
+        "gone": "Ayrılan biri"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget eklendi} other {# widget eklendi}}",
+        "removed": "{count, plural, one {# widget kaldırıldı} other {# widget kaldırıldı}}",
+        "changed": "{count, plural, one {# widget değiştirildi} other {# widget değiştirildi}}",
+        "moved": "{count, plural, one {# widget taşındı} other {# widget taşındı}}",
+        "looks": "Ad veya görünüm değiştirildi",
+        "back": "Önceki bir sürüme geri dönüldü"
+      },
+      "back": "Öncesine geri dön",
+      "backTo": "Bu değişiklikten öncesine geri dön: {what}",
+      "isBack": "Sayfa öncesindeki gibi. Bunu Geçmiş'ten geri alabilirsiniz.",
+      "agentDid": "Bragnan bu sayfayı {ago} değiştirdi.",
+      "undo": "Eski haline getir",
+      "keep": "Böyle kalsın",
+      "all": "Geçmişi gör"
     }
   },
   "signInProtection": {

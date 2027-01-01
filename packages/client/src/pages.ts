@@ -102,6 +102,21 @@ export function leastOf(kind: string): readonly [number, number] {
 }
 
 export const STARTS = ["blank", "day", "work"] as const;
+
+/** What a change of a page did, from what matters most: how many widgets, or only its looks (ADR-0291). */
+export function changesOf(change: {
+  added: number;
+  removed: number;
+  changed: number;
+  moved: number;
+  looks: boolean;
+}): ["added" | "removed" | "changed" | "moved" | "looks", number][] {
+  const counted = (["added", "removed", "changed", "moved"] as const)
+    .filter((what) => change[what] > 0)
+    .map((what): ["added" | "removed" | "changed" | "moved", number] => [what, change[what]]);
+  return change.looks ? [...counted, ["looks", 1]] : counted;
+}
+
 /** Wishes offered to who asks Bragnan for a page: `pages.wish.ideas` has their words. */
 export const WISHES = ["week", "project", "news"] as const;
 export type Start = (typeof STARTS)[number];

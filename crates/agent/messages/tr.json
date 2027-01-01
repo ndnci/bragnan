@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Paylaşılan alanın adı “{was}” iken “{name}” olarak değiştirildi.",
   "made_the_shared_space": "“{name}” adlı paylaşılan alan oluşturuldu.",
   "invited_to_the_space": "“{space}” alanına davet edildi: {n}.",
-  "changed_who_is_in_the_space": "“{space}” alanındaki kişiler değiştirildi."
+  "changed_who_is_in_the_space": "“{space}” alanındaki kişiler değiştirildi.",
+  "put_the_page_back": "“{page}” sayfası eski haline getirildi."
 }

@@ -142,6 +142,10 @@ impl Handler for Purge {
             let public_pages = bragnan_pages::public::sweep(ctx.db())
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
+            // What pages were a long time ago (ADR-0291).
+            let page_versions = bragnan_pages::history::sweep(ctx.db())
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             // Keys of imports over SSH that were never used (ADR-0057).
             let ssh_import_keys = bragnan_agent::imports::remote::expire(pool)
                 .await
@@ -163,6 +167,7 @@ impl Handler for Purge {
                 oauth_attempts,
                 answer_links,
                 public_pages,
+                page_versions,
                 ssh_import_keys,
                 "maintenance purge done"
             );

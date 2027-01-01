@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "共有スペース「{was}」の名前を「{name}」に変更しました。",
   "made_the_shared_space": "共有スペース「{name}」を作成しました。",
   "invited_to_the_space": "「{space}」に招待しました：{n}。",
-  "changed_who_is_in_the_space": "「{space}」のメンバーを変更しました。"
+  "changed_who_is_in_the_space": "「{space}」のメンバーを変更しました。",
+  "put_the_page_back": "ページ「{page}」を元の状態に戻しました。"
 }

@@ -1,19 +1,20 @@
 "use client";
 
 import { Tabs } from "@mantine/core";
-import { IconDatabase, IconPalette, IconShare2 } from "@tabler/icons-react";
+import { IconDatabase, IconHistory, IconPalette, IconShare2 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { isOwn, type Page } from "@/lib/pages";
 import { FormModal } from "../FormModal";
 import { DataOfPage } from "./DataOfPage";
+import { History } from "./History";
 import { PageLooks } from "./PageForm";
 import { Sharing } from "./SharePage";
 
-const TABS = { looks: IconPalette, data: IconDatabase, sharing: IconShare2 } as const;
+const TABS = { looks: IconPalette, data: IconDatabase, history: IconHistory, sharing: IconShare2 } as const;
 export type PageTab = keyof typeof TABS;
 
-/** Everything a page can be told, in one window: how it looks, the data its widgets share, and who sees it. */
+/** Everything a page can be told, in one window: how it looks, the data its widgets share, what it was before, and who sees it. */
 export function PageSettings({
   page,
   tab: first = "looks",
@@ -45,6 +46,9 @@ export function PageSettings({
           </Tabs.Panel>
           <Tabs.Panel value="data">
             <DataOfPage page={page} />
+          </Tabs.Panel>
+          <Tabs.Panel value="history">
+            <History page={page} />
           </Tabs.Panel>
           <Tabs.Panel value="sharing">
             <Sharing page={page} onClose={onClose} />

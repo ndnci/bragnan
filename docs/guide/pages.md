@@ -198,6 +198,18 @@ The name, the symbol and the colour of the page are in **Settings**, beside **Ar
 
 On a phone the widgets are one under the other, and arrows change their order. Every change is saved at once, and appears on your other devices.
 
+## Go back to what a page was
+
+You do not like a change? When the assistant changed a page, the page says so at its top for a day: **Put it back as it was** takes back
+everything that this request changed, in one press.
+
+For the rest, open **Settings** then **History**. Every change is there, by you or by the assistant, with what it did and a small picture of the
+page just before it. **Go back to before** puts back the name, the looks and the widgets, with their texts. What is ticked in a list stays ticked,
+and going back can be taken back in the same place. You can also say it: "put my garden page back as it was".
+
+The last 30 changes are kept, for 90 days. The rows of a table, your tasks and the data that widgets share are not part of a page: they do not
+change when you go back. Somebody you share a page with, who may change it, only sees what they changed themselves.
+
 ## Data that widgets share
 
 A page for a party has a note with the shopping, a countdown and the weather. All of them depend on the same few things: how many guests, which day, which town.
@@ -267,6 +279,8 @@ bragnan pages put "Move" note --with "text=12 boxes left"
 bragnan pages put "Move" countdown --with "day=2027-03-01"
 bragnan pages put "Move" weather --with "city=Lisbon"
 bragnan pages take "Move" <widget>
+bragnan pages history "Move"                    # what it was before each change
+bragnan pages back "Move"                       # as before the last one; a number goes further back
 bragnan pages data                              # what the widgets share, with what each is worth
 bragnan pages set Guests 30 --kind number --min 10 --max 60
 bragnan pages set Total --kind number --unit EUR --formula "guests * 18 + 120"

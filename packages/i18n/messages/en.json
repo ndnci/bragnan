@@ -14206,7 +14206,7 @@
       "copy_data": "Copies a whole list of a service you connected in APIs, such as a Notion database or an Airtable table, into one of your tables. It reads the first page before it starts, then this server goes on in the background, slowly enough for the service. After an error it goes on from the last row, and no row is added twice. It is one copy: later changes in the service do not come. Nothing is written or deleted in the service, and your key goes nowhere else. In a shared space, the others see the rows.",
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
-      "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. A note or a pinned answer it removes is gone for good. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. What the page was before stays in its History for {$pageVersionDays} days, and you or Bragnan can put it back. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
       "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
       "list_spaces": "Reads the names of your shared spaces, who is in them with their email address and role, and the invitations that wait for an answer. It changes nothing.",
       "change_space": "Makes a shared space with you alone in it, or gives a new name to one that you run. Everyone in a space sees its name, so a new name asks you first where Bragnan asks before it acts. It never deletes a space: you do that on its screen.",
@@ -17387,7 +17387,7 @@
     },
     "pageTile": {
       "title": "Remove “{name}” from this page?",
-      "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
+      "what": "A note or a pinned answer stays in the History of the page for {$pageVersionDays} days, where you can bring it back. What comes from elsewhere in Bragnan stays there.",
       "do": "Remove"
     },
     "pageValue": {
@@ -17887,7 +17887,9 @@
       "stepNew": "Adds a line to write what happens, with its day, its time and a note.",
       "siteShow": "The site is read each time somebody opens this page, and receives their address. You can take the widget away at any time.",
       "htmlAlone": "The code stays as it is now: it loads nothing from elsewhere. Its settings can change this later.",
-      "htmlOutside": "The code may load pictures, scripts and figures from other sites, over a secure connection. It still cannot read your account."
+      "htmlOutside": "The code may load pictures, scripts and figures from other sites, over a secure connection. It still cannot read your account.",
+      "keepChange": "Leaves the page as Bragnan made it, and hides this message. The history can still take it back.",
+      "goBack": "The name, the looks and the widgets of the page become what they were before this change. What is ticked stays ticked, and you can take this back."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -18605,6 +18607,7 @@
       "tabs": {
         "looks": "Name and looks",
         "data": "Data",
+        "history": "History",
         "sharing": "Sharing"
       }
     },
@@ -18921,6 +18924,33 @@
       "none": "No picture in this folder yet.",
       "more": "{shown} of {total} pictures. The others are in the folder.",
       "open": "Open “{name}” in your files"
+    },
+    "history": {
+      "intro": "Every change of this page, by you or by Bragnan. The picture shows the page just before it.",
+      "kept": "The last {$pageVersions} changes are kept, for {$pageVersionDays} days.",
+      "introShared": "What you changed on this page. The picture shows the page just before it.",
+      "none": "Nothing changed on this page lately.",
+      "who": {
+        "you": "You",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, for {name}",
+        "gone": "Somebody who left"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget added} other {# widgets added}}",
+        "removed": "{count, plural, one {# widget removed} other {# widgets removed}}",
+        "changed": "{count, plural, one {# widget changed} other {# widgets changed}}",
+        "moved": "{count, plural, one {# widget moved} other {# widgets moved}}",
+        "looks": "Name or looks changed",
+        "back": "Went back to an earlier version"
+      },
+      "back": "Go back to before",
+      "backTo": "Go back to before this change: {what}",
+      "isBack": "The page is as it was before. You can take this back in History.",
+      "agentDid": "Bragnan changed this page {ago}.",
+      "undo": "Put it back as it was",
+      "keep": "Keep it",
+      "all": "See the history"
     }
   },
   "signInProtection": {

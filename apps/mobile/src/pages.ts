@@ -7,6 +7,8 @@ import { useApi, useApp } from "./state";
 export type Page = Schemas["PersonPage"];
 export type PageTile = Schemas["PageTile"];
 export type PageRequest = Schemas["PersonPageRequest"];
+/** What a page was before a change (ADR-0291). */
+export type PageVersion = Schemas["PageVersion"];
 export type TileRequest = Schemas["PageTileRequest"];
 
 /** All of them, with the first words of what they hold; the stream says when to read them again. */
@@ -39,9 +41,29 @@ export function usePageChange<T>(change: (api: ReturnType<typeof useApi>, given:
     onSuccess: (page) => {
       qc.setQueryData(["pages", instance?.id, page.id], page);
       void qc.invalidateQueries({ queryKey: ["pages", instance?.id, "list"] });
+      void qc.invalidateQueries({ queryKey: ["pages", instance?.id, page.id, "versions"] });
     },
   });
 }
+
+export function usePageVersions(id: string) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["pages", instance?.id, id, "versions"],
+    queryFn: () => unwrap(api.GET("/api/v1/pages/{id}/versions", { params: { path: { id } } })),
+  });
+}
+
+/** Puts a page back as it was before a change: what it is now becomes a version too. */
+export const useGoBack = (page: string) =>
+  usePageChange((api, version: string) =>
+    unwrap(
+      api.POST("/api/v1/pages/{id}/versions/{version_id}/restore", {
+        params: { path: { id: page, version_id: version } },
+      }),
+    ),
+  );
 
 export const useSavePage = (id?: string) =>
   usePageChange((api, body: PageRequest) =>

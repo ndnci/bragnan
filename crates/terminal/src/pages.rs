@@ -712,6 +712,89 @@ pub async fn picture(
     Ok(())
 }
 
+pub async fn history(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let page = one(client, said).await?;
+    let all = client.get(&format!("{}/versions", at(text(&page, "id")))).await?;
+    let changes = rows(&all)
+        .iter()
+        .enumerate()
+        .map(|(n, v)| vec![(n + 1).to_string(), when(v, "changed_at"), clean(&did(v))])
+        .collect::<Vec<_>>();
+    let some = !changes.is_empty();
+    out.list(
+        &all,
+        &["#", "WHEN", "CHANGE"],
+        changes,
+        "Nothing changed on this page lately.",
+    );
+    if some && !out.json {
+        eprintln!(
+            "\nPut it back as it was before one: bragnan pages back {} <number>",
+            clean(said)
+        );
+    }
+    Ok(())
+}
+
+/// Who made a change, and what it did.
+fn did(version: &Value) -> String {
+    let who = match (version["by"].as_str(), version["by_agent"] == true) {
+        (None, true) => "Bragnan".to_owned(),
+        (None, false) => "you".to_owned(),
+        (Some(""), _) => "somebody who left".to_owned(),
+        (Some(name), true) => format!("Bragnan, for {name}"),
+        (Some(name), false) => name.to_owned(),
+    };
+    if version["going_back"] == true {
+        return format!("{who}: went back to an earlier version");
+    }
+    let change = &version["change"];
+    let mut said: Vec<String> = ["added", "removed", "changed", "moved"]
+        .iter()
+        .filter_map(|what| {
+            let n = change[*what].as_u64().filter(|n| *n > 0)?;
+            Some(format!(
+                "{n} {} {what}",
+                if n == 1 { "widget" } else { "widgets" }
+            ))
+        })
+        .collect();
+    if change["looks"] == true {
+        said.push("name or looks changed".into());
+    }
+    format!("{who}: {}", said.join(", "))
+}
+
+pub async fn back(client: &mut Client, said: &str, change: usize, out: Out) -> Result<()> {
+    let page = one(client, said).await?;
+    let versions = format!("{}/versions", at(text(&page, "id")));
+    let all = client.get(&versions).await?;
+    let version = change
+        .checked_sub(1)
+        .and_then(|n| rows(&all).get(n))
+        .with_context(|| {
+            format!(
+                "there is no change {change}: see bragnan pages history {}",
+                clean(said)
+            )
+        })?;
+    let now = client
+        .post(
+            &format!("{versions}/{}/restore", part(text(version, "id"))),
+            &json!({}),
+        )
+        .await?;
+    out.done(
+        &now,
+        &format!(
+            "“{}” is back as it was. bragnan pages back {} 1 takes this back.",
+            clean(text(&now, "name")),
+            clean(said)
+        ),
+    );
+    Ok(())
+}
+
 pub async fn delete(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
     let page = one(client, said).await?;
     let name = clean(text(&page, "name"));

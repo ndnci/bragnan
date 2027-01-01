@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "공유 공간 “{was}”의 이름을 “{name}”(으)로 변경했습니다.",
   "made_the_shared_space": "공유 공간 “{name}”을(를) 만들었습니다.",
   "invited_to_the_space": "“{space}”에 초대했습니다: {n}.",
-  "changed_who_is_in_the_space": "“{space}”의 참여자를 변경했습니다."
+  "changed_who_is_in_the_space": "“{space}”의 참여자를 변경했습니다.",
+  "put_the_page_back": "“{page}” 페이지를 원래대로 되돌려 놓았습니다."
 }
