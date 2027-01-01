@@ -3911,6 +3911,12 @@
     "help": "Dopo {$automationAnswers} risposte, o {$automationFailures} fallimenti consecutivi. Nulla cambia finché non lo accetti. Ogni controllo è una breve richiesta al tuo modello e conta nel tuo budget.",
     "open": "Vedi le mie automazioni"
   },
+  "testedCode": {
+    "title": "Codice fornito con i suoi test",
+    "about": "Quando Bragnan scrive un programma, un'app, uno script o modifica un progetto, scrive anche piccoli controlli su ciò che il codice deve fare e li esegue prima di dire che funziona.",
+    "label": "Scrivi i test insieme al codice ed eseguili",
+    "help": "La prima prova mostra solo ciò che accade oggi. Questi controlli guardano il resto, come il giorno dopo o un dato che manca. La scrittura richiede più tempo, a volte il doppio. Quando un controllo fallisce, Bragnan corregge il codice fino a {$testRepairs} volte, poi dice cosa continua a fallire. Un calcolo rapido non ne ha."
+  },
   "secondOpinion": {
     "title": "Un secondo parere",
     "about": "Alcune azioni vengono eseguite senza chiederti: inviare un'email dove Bragnan agisce liberamente, o ciò che hai permesso definitivamente. Subito prima, una breve richiesta al tuo modello confronta l'azione con ciò che hai chiesto. Quando non corrisponde, Bragnan ti chiede e spiega perché. Può solo far chiedere di più a Bragnan, mai di meno.",
@@ -5532,6 +5538,13 @@
       "withoutAsking": "Senza chiederti:",
       "permission": "{label}, {count, plural, one {una volta al giorno} other {fino a # volte al giorno}}",
       "showProgram": "Leggi il programma ({language})",
+      "showTests": "Leggi i suoi test",
+      "checks": {
+        "passed": "{count, plural, one {Il controllo scritto con esso è stato superato.} other {I # controlli scritti con esso sono stati superati.}}",
+        "failed": "{count, plural, one {# controllo su {all} non è stato superato.} other {# controlli su {all} non sono stati superati.}}",
+        "none": "I controlli scritti con esso non hanno potuto avviarsi.",
+        "log": "Cosa hanno stampato i controlli"
+      },
       "untested": "Non provato",
       "untestedInfo": "Bragnan non ha ancora eseguito questa versione. Puoi comunque leggerla e approvarla.",
       "tested": "Prova riuscita",
@@ -13978,7 +13991,7 @@
       "app_authoring_guide": "Legge la guida per scrivere un’app di Bragnan prima di farne una per te: i file, che cosa può fare un’app, la sua interfaccia e un esempio completo. Non cambia nulla.",
       "app_catalog_install": "Installa per te un’app dal catalogo. Vedi l’elenco esatto dei permessi che chiede e lo approvi prima che venga installato qualcosa.",
       "app_catalog_search": "Cerca nel catalogo un’app che faccia ciò che ti serve, con la descrizione, l’ultima versione e se l’hai già. Non installa nulla.",
-      "app_draft_build": "Controlla un’app che sta scrivendo per te, ne esegue i test in isolamento e cattura immagini dell’interfaccia. Gli errori servono a correggerla; non viene installato nulla.",
+      "app_draft_build": "Controlla un’app che sta scrivendo per te, ne esegue i test in isolamento e cattura immagini dell’interfaccia. Gli errori servono a correggerla; non viene installato nulla. Ogni strumento dell'app necessita di un test, a meno che tu non abbia disattivato il codice fornito con i suoi test.",
       "app_draft_install": "Installa un’app scritta da Bragnan, solo per te e segnata come bozza, quando supera i test. Prima vedi i permessi che chiede e li approvi.",
       "app_draft_publish": "Invia al catalogo pubblico un’app fatta con te, firmata con la tua chiave di editore. Dei revisori la controllano prima che altri possano installarla, un’app che contiene qualcosa di simile a un segreto viene rifiutata e approvi ogni invio.",
       "app_draft_read": "Elenca le app in corso di scrittura per te, oppure legge i file di una e il risultato dei suoi ultimi test.",
@@ -14010,7 +14023,7 @@
       "change_automation": "Cambia il nome, la richiesta, l'orario o le parole di un'automazione, se ti avvisa solo di ciò che è nuovo, se va oltre i limiti di una richiesta, oppure la mette in pausa e la riattiva. Vedi com'era e come diventa, e approvi ogni modifica prima che venga fatta. Non approva mai un programma e non accetta mai per te una modifica che Bragnan propone.",
       "finish_later": "Un'automazione che deve attendere un momento migliore, come la mattina, riprende il suo lavoro allora, entro {$putOffDays} giorni. Mantiene gli stessi permessi e lo stesso budget e non crea mai un'altra automazione. Lo stesso lavoro può essere rimandato {$putOffTimes} volte di seguito. Ciò che attende si trova nella cronologia dell'automazione, dove puoi avviarlo ora o annullarlo.",
       "set_morning_brief": "Imposta l'orario e i giorni del tuo riepilogo del mattino, cosa guarda (calendario, attività, promemoria, email, la casella di posta di Bragnan), cosa vuoi in più e se va oltre i limiti di una richiesta, oppure lo mette in pausa. Ce n'è uno per ogni persona. Approvi ogni modifica prima che venga applicata, e ogni riepilogo è una richiesta al tuo modello. Non rimuove mai il tuo riepilogo o la sua cronologia: lo fai tu nella sua schermata.",
-      "create_automation_script": "Scrive un piccolo programma che tiene d'occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e si esegue da solo secondo una pianificazione. Viene eseguito in isolamento e raggiunge solo i siti elencati. Quando ha bisogno di software installato, di file che restano o di più di un minuto, viene eseguito accanto alla tua officina, che può leggere e mai modificare. Può anche usare Bragnan da solo: leggere o compilare una delle tue tabelle, creare un'attività, leggere un file, chiamare un servizio che hai collegato. Ognuna di queste azioni è elencata sulla scheda che approvi, con quante volte al giorno per ciò che esce da Bragnan, e non può fare nient'altro: mai eliminare definitivamente, pagare, aprire la tua cassaforte o modificare le tue impostazioni. Leggi il programma e lo approvi prima che venga eseguito.",
+      "create_automation_script": "Scrive un piccolo programma che tiene d'occhio qualcosa per te, come un prezzo, una disponibilità o nuove offerte di lavoro, e si esegue da solo secondo una pianificazione. Viene eseguito in isolamento e raggiunge solo i siti elencati. Quando ha bisogno di software installato, di file che restano o di più di un minuto, viene eseguito accanto alla tua officina, che può leggere e mai modificare. Può anche usare Bragnan da solo: leggere o compilare una delle tue tabelle, creare un'attività, leggere un file, chiamare un servizio che hai collegato. Ognuna di queste azioni è elencata sulla scheda che approvi, con quante volte al giorno per ciò che esce da Bragnan, e non può fare nient'altro: mai eliminare definitivamente, pagare, aprire la tua cassaforte o modificare le tue impostazioni. Leggi il programma e lo approvi prima che venga eseguito. Viene fornito con piccoli controlli su ciò che deve fare, che puoi leggere anche tu.",
       "create_credential": "Prepara un nuovo account su un sito: crea una password sicura sul server e conserva l’accesso nella tua cassaforte. Il modello non vede mai la password; può solo farla inserire in quel sito.",
       "create_reminder": "Ti ricorda qualcosa all’ora che indichi, una volta oppure ogni giorno, giorno feriale, settimana o mese. Arriva in Promemoria, e sul telefono e nelle chat se sono collegati.",
       "create_task": "Aggiunge un’attività per te, con note, data, priorità, elenco, etichette, promemoria o attività principale. Un’attività che non hai chiesto viene solo proposta: aspetta il tuo consenso nella posta in arrivo.",
@@ -14077,7 +14090,7 @@
       "show_in_app": "Ti mostra dove si trova qualcosa in Bragnan: apre la schermata giusta ed evidenzia il pulsante o l’impostazione, con qualche parola accanto. Non fa mai clic al posto tuo.",
       "view_help": "Legge, in Bragnan stesso, come si scrive un grafico, una tabella, un diagramma, una mappa, un modulo o un altro disegno prima di inserirlo in una risposta. Non legge nulla di tuo, non invia nulla e non modifica nulla.",
       "request_feature": "Quando la tua richiesta necessita di qualcosa che è disattivato o non configurato qui (esecuzione di codice, accesso a Internet per programmi, browser, app in Rust, l'officina, ricerca web, voce, un'app di chat, un kit scientifico), lo richiede invece di arrendersi. Approvi ogni volta. Se sei un amministratore, l'approvazione attiva una funzionalità del sandbox del codice per tutti su questo Bragnan; per gli altri, ti fornisce il collegamento alla loro schermata. Se non lo sei, i tuoi amministratori ricevono la richiesta con il motivo mostrato e decidono. Non può mai attivare nulla da sola.",
-      "test_automation_script": "Prova una volta il programma di un’automazione, in isolamento e con accesso solo ai suoi siti, per vedere che cosa farebbe. Ciò che usa in Bragnan viene letto realmente, e mai modificato né inviato: vedi cosa avrebbe fatto. Nessuno viene avvisato e non resta nulla.",
+      "test_automation_script": "Prova una volta il programma di un’automazione, in isolamento e con accesso solo ai suoi siti, per vedere che cosa farebbe. Nessuno viene avvisato e non resta nulla. Poi vengono scritti piccoli controlli per il programma e conservati con esso. Non accedono ad alcun sito e vengono eseguiti senza chiederti nulla.",
       "update_automation_script": "Scrive una nuova versione del programma di un’automazione. Aspetta la tua approvazione e, fino ad allora, continua a girare quella approvata prima.",
       "update_plan": "Scrive i passaggi di un lavoro più lungo, che segui sullo schermo, e li spunta o li cambia man mano. Non agisce su nient’altro.",
       "update_task": "Modifica una delle tue attività: titolo, note, stato, priorità, data, avanzamento o elenco. Un’attività che ne aspetta altre non può essere completata prima di loro.",
@@ -15384,6 +15397,12 @@
         "about": "L'assistente osserva cosa le automazioni delle persone hanno dato loro: propone una richiesta migliore o una pianificazione più tranquilla dopo alcune esecuzioni, e scrive una versione corretta di un programma che continua a fallire. Nulla cambia finché non accettano.",
         "value_on": "Attivo: vengono proposte automazioni migliori e i programmi che falliscono vengono riparati",
         "value_off": "Disattivo: un'automazione cambia solo quando il suo proprietario la modifica o lo richiede"
+      },
+      "feature_tested_code": {
+        "name": "Codice fornito con i suoi test",
+        "about": "L'assistente scrive piccoli controlli insieme al codice che produce da conservare e li esegue prima di dire che funziona. Ogni persona può disattivarlo per i propri.",
+        "value_on": "Attivo: il codice viene fornito con i suoi test",
+        "value_off": "Disattivo: nessuno riceve test a meno che non li richieda"
       },
       "feature_goals": {
         "name": "Obiettivi",

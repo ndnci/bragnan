@@ -603,6 +603,36 @@ pub fn script_tests(d: &Draft) -> Result<Vec<ScriptTest>, String> {
     Ok(tests)
 }
 
+/// The tools of a draft that no test calls; for a draft in Rust, whose tests are among its sources, all of them when it has
+/// none. Nothing when its manifest or its tests cannot be read: the build says what is wrong with them.
+pub fn untested(d: &Draft) -> Vec<String> {
+    let manifest = d
+        .files
+        .get("manifest.json")
+        .and_then(|m| serde_json::from_str::<Value>(m).ok());
+    let tools: Vec<String> = manifest
+        .as_ref()
+        .and_then(|m| m["tools"].as_array())
+        .into_iter()
+        .flatten()
+        .filter_map(|t| t["name"].as_str().map(str::to_owned))
+        .collect();
+    if d.files.contains_key("src/lib.rs") {
+        let some = d
+            .files
+            .iter()
+            .any(|(p, t)| p.starts_with("src/") && t.contains("#[test]"));
+        return if some { Vec::new() } else { tools };
+    }
+    let Ok(tests) = script_tests(d) else {
+        return Vec::new();
+    };
+    tools
+        .into_iter()
+        .filter(|name| !tests.iter().any(|t| t.tool == *name))
+        .collect()
+}
+
 /// The package of a build: the draft's files but sources and samples, the module, the bridge when
 /// it has an interface, and the screenshots, with the manifest saying so. Unsigned.
 pub fn assemble(
@@ -1124,6 +1154,18 @@ mod tests {
         ] {
             assert!(check_path(refused).is_err(), "{refused}");
         }
+    }
+
+    #[test]
+    fn a_tool_that_no_test_calls_is_named() {
+        let with = |more: (&str, &str)| untested(&draft(&[("manifest.json", MANIFEST), more]));
+        let all = ["add_note".to_owned()];
+        assert_eq!(with(("app.js", "")), all);
+        assert_eq!(with(("tests.json", r#"[{"tool": "other"}]"#)), all);
+        assert!(with(("tests.json", r#"[{"tool": "add_note"}]"#)).is_empty());
+        assert!(with(("tests.json", "not json")).is_empty(), "the build says so");
+        assert_eq!(with(("src/lib.rs", "// code")), all);
+        assert!(with(("src/lib.rs", "#[test]\nfn adds() {}")).is_empty());
     }
 
     #[test]

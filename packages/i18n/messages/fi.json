@@ -3911,6 +3911,12 @@
     "help": "{$automationAnswers} vastauksen tai {$automationFailures} peräkkäisen epäonnistumisen jälkeen. Mikään ei muutu ennen kuin hyväksyt sen. Jokainen tarkistus on yksi lyhyt pyyntö mallillesi ja lasketaan budjettiisi.",
     "open": "Katso automaatioitani"
   },
+  "testedCode": {
+    "title": "Koodi testiensä kanssa",
+    "about": "Kun Bragnan kirjoittaa ohjelman, sovelluksen, skriptin tai muuttaa projektia, se kirjoittaa myös pieniä tarkistuksia siitä, mitä koodin on tehtävä, ja ajaa ne ennen kuin se sanoo, että se toimii.",
+    "label": "Kirjoita testit koodin kanssa ja aja ne",
+    "help": "Ensimmäinen kokeilu näyttää vain, mitä tapahtuu tänään. Nämä tarkistukset katsovat muun, kuten seuraavan päivän tai puuttuvan tiedon. Kirjoittaminen kestää kauemmin, joskus kaksi kertaa niin kauan. Kun tarkistus epäonnistuu, Bragnan korjaa koodia enintään {$testRepairs} kertaa ja sanoo sitten, mikä vielä epäonnistuu. Nopeassa laskennassa niitä ei ole."
+  },
   "secondOpinion": {
     "title": "Toinen mielipide",
     "about": "Jotkin toiminnot suoritetaan kysymättä sinulta: sähköpostin lähettäminen, jossa Bragnan toimii vapaasti, tai mitä olet sallinut pysyvästi. Juuri ennen sitä lyhyt pyyntö mallillesi vertaa toimintoa siihen, mitä pyysit. Kun se ei sovi, Bragnan kysyy sinulta ja kertoo miksi. Se voi saada Bragnanin kysymään enemmän, ei koskaan vähemmän.",
@@ -5532,6 +5538,13 @@
       "withoutAsking": "Kysymättä sinulta:",
       "permission": "{label}, {count, plural, one {kerran päivässä} other {enintään # kertaa päivässä}}",
       "showProgram": "Lue ohjelma ({language})",
+      "showTests": "Lue sen testit",
+      "checks": {
+        "passed": "{count, plural, one {Sen kanssa kirjoitettu tarkistus meni läpi.} other {Sen kanssa kirjoitetut # tarkistusta menivät läpi.}}",
+        "failed": "{count, plural, one {Läpi ei mennyt # tarkistus (yhteensä {all}).} other {Läpi ei mennyt # tarkistusta (yhteensä {all}).}}",
+        "none": "Sen kanssa kirjoitettuja tarkistuksia ei voitu käynnistää.",
+        "log": "Mitä tarkistukset tulostivat"
+      },
       "untested": "Testaamaton",
       "untestedInfo": "Bragnan ei ole vielä ajanut tätä versiota. Voit silti lukea sen ja hyväksyä sen.",
       "tested": "Testi läpäisty",
@@ -13978,7 +13991,7 @@
       "app_authoring_guide": "Lukee oppaan Bragnan-sovelluksen kirjoittamiseen ennen kuin tekee sellaisen sinulle: tiedostot, mitä sovellus voi tehdä, sen käyttöliittymä ja täydellinen esimerkki. Se ei muuta mitään.",
       "app_catalog_install": "Asentaa sovelluksen luettelosta puolestasi. Näet tarkan listan luvista, joita se pyytää, ja hyväksyt sen ennen kuin mitään asennetaan.",
       "app_catalog_search": "Etsii sovellusluettelosta sovellusta, joka tekee tarvitsemasi, kuvauksella, uusimmalla versiolla ja tiedolla siitä, onko se jo sinulla. Se ei asenna mitään.",
-      "app_draft_build": "Tarkistaa sovelluksen, jota se kirjoittaa sinulle, suorittaa sen testit eristettynä ja ottaa kuvia sen käyttöliittymästä. Virheet palautetaan, jotta sovellusta voidaan korjata; mitään ei asenneta.",
+      "app_draft_build": "Tarkistaa sovelluksen, jota se kirjoittaa sinulle, suorittaa sen testit eristettynä ja ottaa kuvia sen käyttöliittymästä. Virheet palautetaan, jotta sovellusta voidaan korjata; mitään ei asenneta. Sovelluksen jokainen työkalu tarvitsee testin, ellet ole poistanut käytöstä koodia, joka tulee testiensä kanssa.",
       "app_draft_install": "Asentaa sovelluksen, jonka se kirjoitti, vain sinulle ja merkittynä luonnokseksi, kun sen testit läpäisevät. Näet luvat, joita sovellus pyytää, ja hyväksyt ne ensin.",
       "app_draft_publish": "Lähettää kanssasi tehdyn sovelluksen julkiseen luetteloon, allekirjoitettuna julkaisija-avaimellasi. Arvioijat tarkistavat sen ennen kuin kukaan muu voi asentaa sen. Sovellus, joka sisältää jotain salaisuuden näköistä, hylätään, ja hyväksyt jokaisen lähetyksen.",
       "app_draft_read": "Listaa sinulle kirjoitettavat sovellukset tai lukee yhden tiedostot ja sen viimeisimpien testien tuloksen.",
@@ -14010,7 +14023,7 @@
       "change_automation": "Muuttaa automaation nimeä, pyyntöä, aikaa tai sanoja, kuuletko vain uudesta, meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen ja kytkee sen takaisin päälle. Näet, mitä se oli ja mitä siitä tulee, ja hyväksyt jokaisen muutoksen ennen kuin se tehdään. Se ei koskaan hyväksy ohjelmaa eikä hyväksy puolestasi muutosta, jota Bragnan ehdottaa.",
       "finish_later": "Automaatio, jonka on odotettava parempaa aikaa, kuten aamua, ottaa työnsä uudelleen käsittelyyn tuolloin, {$putOffDays} päivän kuluessa. Se säilyttää samat käyttöoikeudet ja saman budjetin eikä koskaan luo toista automaatiota. Saman työn voi lykätä {$putOffTimes} kertaa peräkkäin. Odottava työ on automaation historiassa, jossa voit aloittaa sen nyt tai peruuttaa sen.",
       "set_morning_brief": "Asettaa aamukatsauksesi ajan ja päivät, mitä se katsoo (kalenteri, tehtävät, muistutukset, sähköposti, Bragnanin saapuneet), mitä haluat lisää, ja meneekö se yhden pyynnön rajojen yli, tai keskeyttääkö se sen. Jokaiselle henkilölle on yksi. Hyväksyt jokaisen muutoksen ennen kuin se tulee voimaan, ja jokainen katsaus on pyyntö mallillesi. Se ei koskaan poista katsaustasi tai sen historiaa: teet sen sen näytöllä.",
-      "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Se voi myös käyttää Bragnania itsestään: lukea tai täyttää jotakin taulukoistasi, luoda tehtävän, lukea tiedoston, kutsua yhdistämääsi palvelua. Jokainen näistä luetellaan hyväksymässäsi kortissa, ja Bragnanista lähtevistä kerrotaan, kuinka monta kertaa päivässä. Muuta se ei voi tehdä: ei koskaan poistaa pysyvästi, maksaa, avata holviasi tai muuttaa asetuksiasi. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan.",
+      "create_automation_script": "Kirjoittaa pienen ohjelman, joka tarkkailee puolestasi jotakin, kuten hintaa, varastoa tai uusia työpaikkailmoituksia, ja joka suoritetaan automaattisesti aikataulun mukaan. Se suoritetaan eristettynä ja tavoittaa vain luetellut sivustot. Kun se tarvitsee asennettua ohjelmistoa, pysyviä tiedostoja tai yli minuutin aikaa, se suoritetaan verstaasi vieressä, jota se voi lukea mutta ei koskaan muuttaa. Se voi myös käyttää Bragnania itsestään: lukea tai täyttää jotakin taulukoistasi, luoda tehtävän, lukea tiedoston, kutsua yhdistämääsi palvelua. Jokainen näistä luetellaan hyväksymässäsi kortissa, ja Bragnanista lähtevistä kerrotaan, kuinka monta kertaa päivässä. Muuta se ei voi tehdä: ei koskaan poistaa pysyvästi, maksaa, avata holviasi tai muuttaa asetuksiasi. Luet ohjelman ja hyväksyt sen ennen kuin se suoritetaan. Sen mukana tulee pieniä tarkistuksia siitä, mitä sen on tehtävä, ja voit lukea ne myös itse.",
       "create_credential": "Valmistelee uuden tilin sivustolla: luo vahvan salasanan palvelimella ja säilyttää kirjautumistiedot holvissasi. Malli ei koskaan näe salasanaa; se voi vain täyttää sen kyseisellä sivustolla.",
       "create_reminder": "Muistuttaa sinua jostakin antamallasi ajalla, kerran tai joka päivä, arkipäivä, viikko tai kuukausi. Se saapuu Muistutuksiin sekä puhelimeesi ja keskusteluihisi, kun ne on yhdistetty.",
       "create_task": "Lisää tehtävän puolestasi, muistiinpanoilla, päivämäärällä, prioriteetilla, listalla, tunnisteilla, muistutuksella tai ylätehtävällä. Tehtävä, jota et pyytänyt, on vain ehdotus: se odottaa saapuneissa-kansiossasi, kunnes hyväksyt sen.",
@@ -14077,7 +14090,7 @@
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
       "request_feature": "Kun pyyntösi tarvitsee jotain, mikä on pois päältä tai ei ole määritetty täällä (koodin suorittaminen, internet-yhteys ohjelmille, selain, sovellukset Rustissa, työpaja, verkkohaku, ääni, keskustelusovellus, tiedesetti), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen kytkee koodihiekkalaatikon ominaisuuden päälle kaikille tässä Bragnanissa; muille se antaa linkin heidän näyttöönsä. Jos et ole, ylläpitäjäsi saavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan kytkeä mitään päälle itsestään.",
-      "test_automation_script": "Kokeilee automaation ohjelmaa kerran, eristettynä ja päästen vain omille sivustoilleen, nähdäkseen mitä se tekisi. Se, mitä se käyttää Bragnanissa, luetaan oikeasti, eikä sitä koskaan muuteta eikä lähetetä: näet, mitä se olisi tehnyt. Ketään ei ilmoiteta eikä mitään säilytetä.",
+      "test_automation_script": "Kokeilee automaation ohjelmaa kerran, eristettynä ja päästen vain omille sivustoilleen, nähdäkseen mitä se tekisi. Ketään ei ilmoiteta eikä mitään säilytetä. Sen jälkeen ohjelmalle kirjoitetaan pieniä tarkistuksia, jotka säilytetään sen kanssa. Ne eivät käytä mitään sivustoa, ja ne ajetaan kysymättä sinulta.",
       "update_automation_script": "Kirjoittaa uuden version automaation ohjelmasta. Se odottaa hyväksyntääsi, ja aiemmin hyväksymäsi versio toimii siihen asti.",
       "update_plan": "Kirjoittaa pidemmän tehtävän vaiheet, joita seuraat näytöltä, ja ruksaat ne tai muutat niitä työn edetessä. Se ei vaikuta mihinkään muuhun.",
       "update_task": "Muuttaa yhtä tehtävistäsi: otsikko, muistiinpanot, tila, prioriteetti, päivämäärä, edistyminen tai lista. Tehtävää, joka odottaa muita, ei voi merkitä valmiiksi ennen niitä.",
@@ -15384,6 +15397,12 @@
         "about": "Avustaja tarkkailee, mitä ihmisten automaatiot ovat antaneet heille: se ehdottaa parempaa pyyntöä tai rauhallisempaa aikataulua muutaman suorituksen jälkeen ja kirjoittaa korjatun version ohjelmasta, joka epäonnistuu jatkuvasti. Mikään ei muutu ennen kuin he hyväksyvät.",
         "value_on": "Päällä: parempia automaatioita ehdotetaan ja epäonnistuvat ohjelmat korjataan",
         "value_off": "Pois: automaatio muuttuu vain, kun sen omistaja muuttaa sitä tai pyytää muutosta"
+      },
+      "feature_tested_code": {
+        "name": "Koodi testiensä kanssa",
+        "about": "Avustaja kirjoittaa pieniä tarkistuksia säilytettävän koodin kanssa ja ajaa ne ennen kuin se sanoo, että se toimii. Jokainen voi poistaa sen käytöstä omalta osaltaan.",
+        "value_on": "Päällä: koodi tulee testiensä kanssa",
+        "value_off": "Pois: kukaan ei saa testejä, ellei niitä pyydä"
       },
       "feature_goals": {
         "name": "Tavoitteet",

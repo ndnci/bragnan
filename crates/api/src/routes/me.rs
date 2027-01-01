@@ -137,6 +137,7 @@ pub struct PreferencesDto {
     pub tasks_alone: bool,
     /// The assistant proposes better automations and repairs programs that fail (ADR-0194).
     pub automation_care: bool,
+    pub tested_code: bool,
     /// The files the assistant makes and those sent to it go to a folder each, when nothing else says where (ADR-0228).
     pub sort_files: bool,
     /// What the assistant does when it tidies their memory (ADR-0191): `propose`, `apply` or `off`.
@@ -284,6 +285,7 @@ impl From<Me> for MeDto {
                     go_on_alone: m.user.preferences.go_on_alone,
                     tasks_alone: m.user.preferences.tasks_alone,
                     automation_care: m.user.preferences.automation_care,
+                    tested_code: m.user.preferences.tested_code,
                     sort_files: m.user.preferences.sort_files,
                     memory_tidy: m.user.preferences.memory_tidy,
                     memory_tidy_every: m.user.preferences.memory_tidy_every,
@@ -431,6 +433,7 @@ pub struct UpdatePreferencesRequest {
     pub go_on_alone: Option<i32>,
     pub tasks_alone: Option<bool>,
     pub automation_care: Option<bool>,
+    pub tested_code: Option<bool>,
     pub sort_files: Option<bool>,
     pub memory_tidy: Option<String>,
     pub memory_tidy_every: Option<String>,
@@ -511,6 +514,7 @@ pub async fn update_me(
                 go_on_alone: p.go_on_alone,
                 tasks_alone: p.tasks_alone,
                 automation_care: p.automation_care,
+                tested_code: p.tested_code,
                 sort_files: p.sort_files,
                 memory_tidy: p.memory_tidy,
                 memory_tidy_every: p.memory_tidy_every,

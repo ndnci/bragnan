@@ -430,6 +430,15 @@
       "section": "features"
     },
     {
+      "id": "tested_code",
+      "name": "Code given with its tests",
+      "about": "Code the assistant writes to be kept comes with tests, which it runs before it says that it works",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "goals",
       "name": "Goals",
       "about": "The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed",

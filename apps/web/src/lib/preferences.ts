@@ -226,5 +226,8 @@ export const HIDDEN_WORDS = { most: 100, shortest: 2, longest: 80 } as const;
 /** Whether Bragnan proposes better automations and repairs their programs (ADR-0194). */
 export const useAutomationCare = () => usePreference("automation_care", true);
 
+/** Whether code Bragnan writes to be kept is given with its tests (ADR-0294). */
+export const useTestedCode = () => usePreference("tested_code", true);
+
 /** Whether Bragnan begins by itself the tasks the person leaves to it (ADR-0163). */
 export const useTasksAlone = () => usePreference("tasks_alone", true);

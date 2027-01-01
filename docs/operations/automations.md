@@ -89,6 +89,10 @@ sandbox, without a model ([ADR-0066](../architecture/adr/0066-automation-program
   declared by the version and listed on the card the owner approves: which table, which API and which operation of it, and how many times a day for what leaves
   Bragnan. Anything else is refused. The program has no key and no address of Bragnan, and what the owner blocked in Permissions stays blocked. What each run did is a request in Activity,
   opened from the history of the automation. A test reads for real, changes nothing, and lists what the program would have done.
+- **With its tests.** Once the program works, the assistant writes small checks for it, in a second file that the owner can read on the same card: the first time, the next run,
+  something missing, a limit. They run without any site and with nothing of the owner's, so nobody is asked before they do. When one fails, the program is corrected; the card says how many
+  passed. The next versions keep them, and **Test** runs them after the program. Without them, turn off **Code given with its tests** in **My Bragnan → Assistant**, or for everyone in
+  **Features** ([ADR-0294](../architecture/adr/0294-code-given-with-its-tests.md)).
 - **Limits.** At most one run every 5 minutes, 60 seconds each in the sandbox; 100 000 characters of code; 20
   sites; 16 KiB of state kept between runs; the last 4000 characters of output kept per run; at
   most 24 wakes of the assistant a day, within the automation's monthly budget; at most 5

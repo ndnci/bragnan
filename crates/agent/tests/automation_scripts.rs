@@ -136,6 +136,7 @@ fn job_watch() -> (Definition, Draft) {
     let draft = Draft {
         language: "python".into(),
         code: "print('1 new offer')".into(),
+        tests: None,
         sites: vec!["jobs.example".into()],
         summary: "Looks for new Rust offers in Lyon and wakes you to apply.".into(),
         wake_prompt: Some("Apply to the offer the program found, with my usual cover letter.".into()),

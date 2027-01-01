@@ -23,6 +23,7 @@ pub mod of_spaces;
 pub mod reminders;
 pub mod schedule;
 pub mod script;
+pub mod tested;
 pub mod uses;
 pub mod webhook;
 pub mod words;

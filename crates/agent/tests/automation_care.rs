@@ -478,6 +478,7 @@ async fn a_program_that_fails_gets_a_version_that_waits() {
     let draft = Draft {
         language: "python".into(),
         code: "print('old')\n".into(),
+        tests: None,
         sites: vec!["www.shop.example".into()],
         summary: "Tells when the PS5 can be bought.".into(),
         wake_prompt: None,
@@ -642,6 +643,7 @@ async fn the_assistant_changes_when_a_program_runs() {
     let draft = Draft {
         language: "python".into(),
         code: "print('seen')\n".into(),
+        tests: None,
         sites: vec![],
         summary: "Tells when the PS5 can be bought.".into(),
         wake_prompt: None,

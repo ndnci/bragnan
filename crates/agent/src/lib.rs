@@ -122,6 +122,7 @@ pub mod stats;
 pub mod steps;
 pub mod talks;
 pub mod teaching;
+pub mod tested_code;
 pub mod threads;
 pub mod tiering;
 pub mod together;

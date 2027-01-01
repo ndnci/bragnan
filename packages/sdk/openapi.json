@@ -50039,7 +50039,14 @@
               "object",
               "null"
             ],
-            "description": "The assistant's last test run: `{ok, ending, log, at}`."
+            "description": "The assistant's last test run: `{ok, ending, log, at, tests?}`; `tests` says how those written with it ended."
+          },
+          "tests": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tests written with it, in the same language."
           },
           "uses": {
             "type": "array",
@@ -70352,6 +70359,7 @@
           "go_on_alone",
           "tasks_alone",
           "automation_care",
+          "tested_code",
           "sort_files",
           "memory_tidy",
           "memory_tidy_every",
@@ -70530,6 +70538,9 @@
           "tasks_alone": {
             "type": "boolean",
             "description": "The tasks left to the assistant are begun by it (ADR-0163)."
+          },
+          "tested_code": {
+            "type": "boolean"
           },
           "timezone_guessed": {
             "type": "boolean",
@@ -83352,6 +83363,12 @@
             ]
           },
           "tasks_alone": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "tested_code": {
             "type": [
               "boolean",
               "null"
