@@ -66,9 +66,13 @@ anybody, then makes the table there. You can also ask who is in a space, who has
 
 ### Switching spaces
 
-When you are in more than one space, the menu of the avatar lists them under **Spaces**. The one
+When you are in more than one space, the menu of the avatar shows the icon of the one that is open, at the end of the line of
+your name. Press it for the list: the first five are there at once, and the others are found by their name. The one
 you choose is the one **Files** opens, and new secrets go there when you can write in it. The
 choice is kept on the device, so a phone and a computer can each have their own.
+
+At the end of the same list, **Show “…” in the bar at the top** keeps the open space one press away, and **Shared spaces** opens
+their conversations and their settings.
 
 ## Conversations of a shared space
 
@@ -77,7 +81,7 @@ anybody who may write in it can go on with them.
 
 - **From the home screen**: open the shared space from the menu of the avatar. A label over the message box then says who reads
   what you write. It says **Only me** until you choose **Everybody in…**.
-- **From Shared spaces**, in the menu of the avatar: the conversations of the space, the last one first, with a dot on those that
+- **From Shared spaces**, in the list of the spaces of that menu: the conversations of the space, the last one first, with a dot on those that
   hold something new. The same screen has the settings of the space: its name and icon, its instructions, its models, its members and
   the invitations that wait, the pages shown to it, and the groups of your chat apps that are about it.
 
@@ -112,7 +116,7 @@ administrator can turn these conversations off in **Administration → Features*
 
 Each row of the menu of the avatar has an eye at its end, which shows when you point at it (always on a touch
 screen). It puts that row in the bar at the top, between the search and the notifications: a screen, a space, the
-theme or signing out. The same eye, closed, takes it away. They are yours, on every device, and none is there at
+theme or signing out. For a space, it is at the end of the list of the spaces. The same eye, closed, takes it away. They are yours, on every device, and none is there at
 first. In the terminal: `bragnan settings set shortcuts files,tasks,theme`, or `none`; or ask Bragnan.
 
 ## For developers

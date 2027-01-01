@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Kişisel",
-    "switch": "Alanlar",
-    "open": "Şimdi aç",
+    "now": "Alan: {name}. Alanı değiştir",
+    "others": "{count, plural, one {Bir tane daha: bulmak için adını yazın.} other {# tane daha: bulmak için bir ad yazın.}}",
+    "notFound": "Alanlarınızın hiçbirinin adında bu kelimeler yok.",
     "edit": "Düzenle",
     "editWho": "{name} düzenle",
     "onlyManagers": "Bu alanın yalnızca sahipleri ve yöneticileri adını ve simgesini değiştirebilir.",

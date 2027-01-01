@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Persönlich",
-    "switch": "Arbeitsbereiche",
-    "open": "Gerade geöffnet",
+    "now": "Bereich: {name}. Bereich wechseln",
+    "others": "{count, plural, one {Einer mehr: Gib seinen Namen ein, um ihn zu finden.} other {# mehr: Gib einen Namen ein, um sie zu finden.}}",
+    "notFound": "Keiner deiner Bereiche enthält diese Wörter im Namen.",
     "edit": "Bearbeiten",
     "editWho": "{name} bearbeiten",
     "onlyManagers": "Nur die Eigentümer und Admins dieses Bereichs können seinen Namen und sein Symbol ändern.",

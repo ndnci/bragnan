@@ -504,7 +504,10 @@ pub fn router(state: AppState) -> Router {
             post(routes::two_factor::regenerate),
         )
         .route("/me/two-factor/disable", post(routes::two_factor::disable))
-        .route("/workspaces", post(routes::workspaces::create))
+        .route(
+            "/workspaces",
+            get(routes::workspaces::find).post(routes::workspaces::create),
+        )
         .route("/me/avatar", put(routes::avatars::set_avatar))
         .route("/users/{id}/picture", get(routes::avatars::user_picture))
         .route(

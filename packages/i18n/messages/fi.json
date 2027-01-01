@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Henkilökohtainen",
-    "switch": "Työtilat",
-    "open": "Avaa nyt",
+    "now": "Tila: {name}. Vaihda tilaa",
+    "others": "{count, plural, one {Yksi lisää: kirjoita sen nimi löytääksesi sen.} other {# lisää: kirjoita nimi löytääksesi ne.}}",
+    "notFound": "Yhdessäkään tilassasi ei ole näitä sanoja nimessä.",
     "edit": "Muokkaa",
     "editWho": "Muokkaa {name}",
     "onlyManagers": "Vain tämän työtilan omistajat ja ylläpitäjät voivat muuttaa sen nimeä ja kuvaketta.",

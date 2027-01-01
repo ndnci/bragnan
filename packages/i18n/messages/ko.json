@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "개인",
-    "switch": "작업 공간",
-    "open": "지금 열기",
+    "now": "공간: {name}. 공간 변경",
+    "others": "{count, plural, one {하나 더: 이름을 입력하여 찾으세요.} other {#개 더: 이름을 입력하여 찾으세요.}}",
+    "notFound": "이름에 해당 단어가 포함된 공간이 없습니다.",
     "edit": "편집",
     "editWho": "{name} 편집",
     "onlyManagers": "이 작업 공간의 소유자와 관리자만 이름과 아이콘을 변경할 수 있습니다.",

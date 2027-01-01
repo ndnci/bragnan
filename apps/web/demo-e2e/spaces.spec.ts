@@ -80,11 +80,8 @@ test("the home screen writes for the person alone until they choose the space", 
   await open(page, "./");
   await expect(page.getByTestId("audience-chip")).toHaveCount(0);
   await page.getByRole("button", { name: /Alex/ }).first().click();
-  await page
-    .getByRole("menuitemradio", { name: /Our house/ })
-    .or(page.getByRole("menuitem", { name: "Our house" }))
-    .first()
-    .click();
+  await page.getByRole("menuitem", { name: /^Space: / }).click();
+  await page.getByRole("option", { name: "Our house", exact: true }).click();
   await page.keyboard.press("Escape");
   const chip = page.getByTestId("audience-chip");
   await expect(chip).toHaveText("Only me");

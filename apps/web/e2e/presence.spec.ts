@@ -5613,10 +5613,20 @@ test("avatars and spaces: a drawn avatar, a photo, a space renamed with its icon
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // The switcher in the avatar's menu: Files opens the chosen space.
+  const spaces = page.getByRole("menuitem", { name: /^Space: / });
   await avatar.click();
-  await page.getByRole("menuitem", { name: "Lovelace family" }).click();
+  await expect(spaces).toHaveAccessibleName("Space: Ada’s corner. Change space");
+  await spaces.click();
+  await expect(page.getByRole("option", { name: "Ada’s corner", exact: true })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  // The server finds it by a part of its name.
+  await page.getByRole("textbox", { name: "Search this list" }).fill("love");
+  await expect(page.getByRole("option", { name: "Ada’s corner", exact: true })).toHaveCount(0);
+  await page.getByRole("option", { name: "Lovelace family", exact: true }).click();
   // The avatar's menu lists the same places: wait until it has closed.
-  await expect(page.getByRole("menuitem", { name: "Lovelace family" })).toHaveCount(0);
+  await expect(spaces).toHaveCount(0);
   await openMenuItem("Files");
   await expect(page.getByRole("heading", { name: "Lovelace family", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -5624,11 +5634,10 @@ test("avatars and spaces: a drawn avatar, a photo, a space renamed with its icon
 
   // Back to the personal space, renamed back: its name is the translated default again.
   await avatar.click();
-  await expect(page.getByRole("menuitem", { name: "Lovelace family" })).toHaveAttribute(
-    "aria-current",
-    "true",
-  );
-  await page.getByRole("menuitem", { name: "Ada’s corner" }).click();
+  await expect(spaces).toHaveAccessibleName("Space: Lovelace family. Change space");
+  await spaces.click();
+  await page.getByRole("option", { name: "Ada’s corner", exact: true }).click();
+  await expect(spaces).toHaveCount(0);
   await openAccount("My Bragnan");
   await openSection(page, "People");
   await dialog.getByRole("button", { name: "Edit Ada’s corner" }).click();

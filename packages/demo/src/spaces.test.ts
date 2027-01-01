@@ -116,6 +116,16 @@ describe("the shared space of the demo", () => {
     expect(await said<Thread[]>(api, "GET", list)).toHaveLength(2);
   });
 
+  it("finds the spaces of the person by their name", async () => {
+    const { api } = demo();
+    const names = async (query: string) =>
+      (await said<{ name: string }[]>(api, "GET", `/workspaces${query}`)).map((w) => w.name);
+    const all = await names("");
+    expect(all.length).toBeGreaterThan(1);
+    expect(await names("?q=" + encodeURIComponent(all[1]!.toUpperCase()))).toEqual([all[1]]);
+    expect(await names("?q=nothing-like-it")).toEqual([]);
+  });
+
   it("says who is in it", async () => {
     const { api } = demo();
     const who = await said<{ role: string }[]>(api, "GET", `/workspaces/${await house(api)}/members`);

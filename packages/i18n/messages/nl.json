@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Persoonlijk",
-    "switch": "Ruimtes",
-    "open": "Nu openen",
+    "now": "Ruimte: {name}. Ruimte wijzigen",
+    "others": "{count, plural, one {Nog één: typ de naam om deze te vinden.} other {# meer: typ een naam om ze te vinden.}}",
+    "notFound": "Geen van je ruimtes heeft deze woorden in de naam.",
     "edit": "Bewerken",
     "editWho": "Bewerk {name}",
     "onlyManagers": "Alleen de eigenaren en beheerders van deze ruimte kunnen de naam en het pictogram wijzigen.",

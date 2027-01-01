@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Personlig",
-    "switch": "Områder",
-    "open": "Åbn nu",
+    "now": "Rum: {name}. Skift rum",
+    "others": "{count, plural, one {Ét mere: skriv navnet for at finde det.} other {# flere: skriv et navn for at finde dem.}}",
+    "notFound": "Ingen af dine rum har disse ord i navnet.",
     "edit": "Rediger",
     "editWho": "Rediger {name}",
     "onlyManagers": "Kun ejerne og administratorerne af dette område kan ændre dets navn og ikon.",

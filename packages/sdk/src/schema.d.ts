@@ -12661,7 +12661,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** The workspaces of the caller, the personal one first, for a list that is searched as they type. */
+        get: operations["findWorkspaces"];
         put?: never;
         post: operations["createWorkspace"];
         delete?: never;
@@ -60474,6 +60475,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    findWorkspaces: {
+        parameters: {
+            query?: {
+                /** @description Words of the name; without them, the first ones. */
+                q?: string;
+                /** @description How many at most: 5 unless said, 20 at the most. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceDto"][];
                 };
             };
             422: {

@@ -295,6 +295,50 @@ async fn index(db: &Db, who: &Person, id: &str) {
 }
 
 #[tokio::test]
+async fn somebody_finds_their_own_spaces_by_name_and_no_other() {
+    let t = team().await;
+    for name in ["Garden", "Choir", "Chess club", "Neighbours", "100% wool"] {
+        let (s, v) = t
+            .ada
+            .send("POST", "/workspaces", json!({ "kind": "team", "name": name }))
+            .await;
+        assert_eq!(s, StatusCode::CREATED, "{v}");
+    }
+    let found = |who: &Person, query: &str| {
+        let (who, uri) = (who.clone(), format!("/workspaces{query}"));
+        async move {
+            let (s, v) = who.send("GET", &uri, Value::Null).await;
+            assert_eq!(s, StatusCode::OK, "{v}");
+            v.as_array()
+                .unwrap()
+                .iter()
+                .map(|w| w["name"].as_str().unwrap().to_owned())
+                .collect::<Vec<_>>()
+        }
+    };
+    // Five before anything is typed, their own space first.
+    let first = found(&t.ada, "").await;
+    assert_eq!(first.len(), 5, "{first:?}");
+    assert_eq!(first[0], "Personal");
+    assert_eq!(found(&t.ada, "?limit=20").await.len(), 7);
+    assert_eq!(found(&t.ada, "?limit=0").await.len(), 1);
+    // Any part of the name, whatever its case; what is typed is never a pattern.
+    assert_eq!(found(&t.ada, "?q=CH").await, ["Chess club", "Choir"]);
+    assert_eq!(found(&t.ada, "?q=%20club%20").await, ["Chess club"]);
+    assert_eq!(found(&t.ada, "?q=%25").await, ["100% wool"]);
+    assert!(found(&t.ada, "?q=nothing").await.is_empty());
+    // Bob is in Acme alone, and Ada, who administers the instance, is not in Studio.
+    assert_eq!(found(&t.bob, "?limit=20").await, ["Personal", "Acme"]);
+    assert!(found(&t.bob, "?q=garden").await.is_empty());
+    assert!(found(&t.ada, "?q=studio").await.is_empty());
+    let (s, v) = t
+        .ada
+        .send("GET", &format!("/workspaces?q={}", "a".repeat(300)), Value::Null)
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+}
+
+#[tokio::test]
 async fn sharing_needs_a_space_the_person_belongs_to() {
     let t = team().await;
     let id = t.bob.note("Notes", "Some notes.").await;

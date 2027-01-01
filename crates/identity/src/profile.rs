@@ -120,18 +120,7 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
         .fetch_optional(&mut *tx)
         .await
         .map_err(db_err)?;
-    let workspaces = sqlx::query_as::<_, WorkspaceInfo>(
-        "SELECT w.id, w.kind::text AS kind, w.name, m.role::text AS role,
-                (w.kind = 'personal' AND w.name = $1) AS default_name, w.icon, w.icon_color,
-                p.updated_at AS picture_at
-         FROM workspaces w JOIN memberships m ON m.workspace_id = w.id AND m.user_id = app_user()
-         LEFT JOIN workspace_pictures p ON p.workspace_id = w.id
-         ORDER BY (w.kind = 'personal') DESC, w.name",
-    )
-    .bind(PERSONAL_NAME)
-    .fetch_all(&mut *tx)
-    .await
-    .map_err(db_err)?;
+    let workspaces = workspaces(&mut tx, None, None).await?;
     let role = crate::roles::mine(&mut tx).await?;
     let layouts = home_layouts::list(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
@@ -142,6 +131,39 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
         agent,
         workspaces,
     })
+}
+
+/// The workspaces of the caller, the personal one first: all of them, or the first `limit` with `q` in their name.
+async fn workspaces(tx: &mut Tx, q: Option<&str>, limit: Option<i64>) -> Result<Vec<WorkspaceInfo>, Error> {
+    sqlx::query_as::<_, WorkspaceInfo>(
+        "SELECT w.id, w.kind::text AS kind, w.name, m.role::text AS role,
+                (w.kind = 'personal' AND w.name = $1) AS default_name, w.icon, w.icon_color,
+                p.updated_at AS picture_at
+         FROM workspaces w JOIN memberships m ON m.workspace_id = w.id AND m.user_id = app_user()
+         LEFT JOIN workspace_pictures p ON p.workspace_id = w.id
+         WHERE $2::text IS NULL OR strpos(lower(w.name), lower($2)) > 0
+         ORDER BY (w.kind = 'personal') DESC, w.name LIMIT $3",
+    )
+    .bind(PERSONAL_NAME)
+    .bind(q)
+    .bind(limit)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// The workspaces of the caller whose name holds `q`, for a list that is searched as they type: `limit` at most.
+pub async fn find_workspaces(
+    db: &Db,
+    scope: Scope,
+    q: &str,
+    limit: i64,
+) -> Result<Vec<WorkspaceInfo>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let q = q.trim();
+    let found = workspaces(&mut tx, (!q.is_empty()).then_some(q), Some(limit)).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(found)
 }
 
 #[derive(Debug, Clone, Default)]

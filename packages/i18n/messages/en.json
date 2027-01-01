@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Personal",
-    "switch": "Spaces",
-    "open": "Open now",
+    "now": "Space: {name}. Change space",
+    "others": "{count, plural, one {One more: type its name to find it.} other {# more: type a name to find them.}}",
+    "notFound": "None of your spaces has these words in its name.",
     "edit": "Edit",
     "editWho": "Edit {name}",
     "onlyManagers": "Only the owners and admins of this space can change its name and icon.",

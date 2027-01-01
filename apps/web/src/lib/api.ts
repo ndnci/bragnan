@@ -4220,6 +4220,17 @@ export function useUpdates() {
   });
 }
 
+/** The first spaces of the person, or those with these words in their name: what was found stays until the next answer. */
+export function useFoundSpaces(q: string, wanted: boolean) {
+  return useQuery({
+    // Under `me`, which is read again when a space is made, renamed or left.
+    queryKey: ["me", "spaces", q],
+    enabled: wanted,
+    queryFn: () => unwrap(api.GET("/api/v1/workspaces", { params: { query: q ? { q } : {} } })),
+    placeholderData: keepPreviousData,
+  });
+}
+
 export type PublishedVersion = Schemas["PublishedVersion"];
 
 /** Every version published, ten at a time; the page before stays until the next one is there. */
