@@ -97,6 +97,10 @@ jobs:
             # What it was told is missing is asked for again.
             ./gradlew help --no-daemon --quiet --refresh-dependencies && exit 0
           done
+          # Gradle only says "not found": what the repository answers to this computer, to know whom to ask.
+          plugin=org/gradle/toolchains/foojay-resolver-convention/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin
+          curl --silent --show-error --location --head --max-time 30 \
+            "https://plugins.gradle.org/m2/$plugin/1.0.0/org.gradle.toolchains.foojay-resolver-convention.gradle.plugin-1.0.0.pom" || true
           exit 1
       - name: Build
         # The processors of today's phones and of the emulator; a release has the older phones too, and its native
