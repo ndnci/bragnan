@@ -2609,9 +2609,9 @@ count_installs() { # fresh: 1 on a first install, which may ask
       # Already answered, or an update: nobody is counted without having been told.
       if [ "$1" = 0 ] || [ -n "$(env_get BRAGNAN_INSTALL_COUNT)" ]; then return 0; fi
       if [ "$YES" = 1 ] || can_ask; then step "The count of installations"; else return 0; fi
-      say "  Once a week and after each update, Bragnan can send two things to the people who make it: a random"
-      say "  number made for this only, and its version. They learn how many installations there are and which versions still run;"
-      say "  nothing about you, this server or what you do, and they keep no address."
+      say "  Once a week and after each update, Bragnan can send two things to the people who make it:"
+      say "  a random number made for this only, and its version. They learn how many installations there are"
+      say "  and which versions still run; nothing about you, this server or what you do, and they keep no address."
       if confirm_yes "  Count this one?"; then env_put BRAGNAN_INSTALL_COUNT on; else env_put BRAGNAN_INSTALL_COUNT off; fi
       ;;
   esac
