@@ -72,6 +72,7 @@ impl World {
             embedder: None,
             envelope: common::env(),
             outside: false,
+            plain: Default::default(),
         };
         match self.tools.get(WRITE_OFFICE_FILE).unwrap().call(ctx, args).await {
             Ok(out) => Ok(out),

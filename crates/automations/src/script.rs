@@ -39,6 +39,7 @@ use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::uses::{self, Use};
 use crate::{Action, Automation, Definition, Status, Trigger};
 
 /// Largest program, in characters.
@@ -111,6 +112,9 @@ pub struct Draft {
     pub max_wakes_per_day: Option<i16>,
     #[serde(default)]
     pub permissions: Vec<Permission>,
+    /// What the program does in Bragnan by itself (ADR-0290).
+    #[serde(default)]
+    pub uses: Vec<Use>,
     #[serde(default)]
     pub place: Place,
     /// How long it may run, in minutes: 1 in the sandbox.
@@ -132,6 +136,8 @@ pub struct Version {
     pub max_wakes_per_day: i16,
     #[schema(value_type = Vec<Permission>)]
     pub permissions: Value,
+    #[schema(value_type = Vec<Use>)]
+    pub uses: Value,
     pub place: Place,
     /// How long it may run, in minutes.
     pub minutes: i16,
@@ -148,8 +154,15 @@ pub struct Version {
     pub decided_at: Option<OffsetDateTime>,
 }
 
+impl Version {
+    /// What it uses in Bragnan.
+    pub fn uses(&self) -> Result<Vec<Use>, Error> {
+        serde_json::from_value(self.uses.clone()).map_err(Error::internal)
+    }
+}
+
 const COLUMNS: &str = "id, automation_id, version, language, code, sites, summary, wake_prompt,
-    max_wakes_per_day, permissions, place, minutes, status, test, reason, created_at, decided_at";
+    max_wakes_per_day, permissions, uses, place, minutes, status, test, reason, created_at, decided_at";
 
 fn fe(field: &str, code: &str) -> FieldError {
     FieldError {
@@ -264,6 +277,7 @@ pub fn check(d: &Draft) -> Result<Draft, Error> {
             });
         }
     }
+    let uses = uses::check(&d.uses, &mut errors);
     let text = format!("{code} {summary} {}", wake_prompt.as_deref().unwrap_or(""));
     if bragnan_core::redact::looks_like_secret(&text) {
         errors.push(fe("code", "secret"));
@@ -280,6 +294,7 @@ pub fn check(d: &Draft) -> Result<Draft, Error> {
         wake_prompt,
         max_wakes_per_day: Some(wakes),
         permissions,
+        uses,
         place: d.place,
         minutes: Some(minutes),
     })
@@ -316,10 +331,11 @@ async fn insert_version(
     reason: Option<&str>,
 ) -> Result<Version, Error> {
     let permissions = serde_json::to_value(&d.permissions).map_err(Error::internal)?;
+    let uses = serde_json::to_value(&d.uses).map_err(Error::internal)?;
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO automation_scripts (id, tenant_id, user_id, automation_id, version, language, code, sites, summary,
-            wake_prompt, max_wakes_per_day, permissions, reason, place, minutes)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING {COLUMNS}"
+            wake_prompt, max_wakes_per_day, permissions, reason, place, minutes, uses)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING {COLUMNS}"
     )))
     .bind(Uuid::now_v7())
     .bind(automation_id)
@@ -334,6 +350,7 @@ async fn insert_version(
     .bind(reason)
     .bind(d.place)
     .bind(d.minutes.unwrap_or(1))
+    .bind(uses)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -489,14 +506,18 @@ pub async fn approve(
 }
 
 /// A version goes no further than another: no other site, no more wakes, the same request to the
-/// assistant, the same place or the sandbox, no longer, and no permission that the other had not.
+/// assistant, the same place or the sandbox, no longer, no permission and no use of Bragnan that the other had not.
 pub fn within(v: &Version, approved: &Version) -> bool {
     let permissions = |v: &Version| serde_json::from_value::<Vec<Permission>>(v.permissions.clone());
     let (Ok(asked), Ok(given)) = (permissions(v), permissions(approved)) else {
         return false;
     };
     let mut left = given;
-    v.sites.iter().all(|s| approved.sites.contains(s))
+    let (Ok(uses), Ok(used)) = (v.uses(), approved.uses()) else {
+        return false;
+    };
+    uses::within(&uses, &used)
+        && v.sites.iter().all(|s| approved.sites.contains(s))
         && (v.place == Place::Sandbox || v.place == approved.place)
         && v.minutes <= approved.minutes
         && v.max_wakes_per_day <= approved.max_wakes_per_day
@@ -630,7 +651,7 @@ async fn make_it_run(
         .await
         .map_err(db_err)?;
     let metadata = json!({
-        "version": v.version, "sites": v.sites, "permissions": v.permissions,
+        "version": v.version, "sites": v.sites, "permissions": v.permissions, "uses": v.uses,
         "max_wakes_per_day": v.max_wakes_per_day,
         // Without the person: they had said that the next versions need no answer.
         "alone": alone,
@@ -901,6 +922,7 @@ mod tests {
             wake_prompt: None,
             max_wakes_per_day: None,
             permissions: vec![],
+            uses: vec![],
             place: Place::Sandbox,
             minutes: None,
         }

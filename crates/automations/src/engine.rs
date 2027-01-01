@@ -29,6 +29,7 @@ use bragnan_sandbox::{RunRequest, RunResult};
 use crate::gather;
 use crate::later::{self, Work};
 use crate::script::{self, End, Place};
+use crate::uses::Use;
 use crate::{
     Action, CatchUp, Concurrency, MAX_RUNS_PER_HOUR, Schedule, from_jiff, render_title, schedule, to_jiff,
 };
@@ -58,6 +59,17 @@ const LOST_AFTER: Duration = Duration::minutes(15);
 pub type StartFuture<'a> = Pin<Box<dyn Future<Output = Result<Uuid, Error>> + Send + 'a>>;
 pub type ScriptFuture<'a> = Pin<Box<dyn Future<Output = Result<RunResult, Error>> + Send + 'a>>;
 
+/// One run of the program of an automation, for who starts it.
+#[derive(Debug, Clone)]
+pub struct Program {
+    pub automation_id: Uuid,
+    /// The run of the automation.
+    pub run: Uuid,
+    pub place: Place,
+    /// What the approved version uses in Bragnan.
+    pub uses: Vec<Use>,
+}
+
 /// Starts an agent run for the owner of an automation; returns the run id. Must return
 /// `Conflict` when a run already exists for this automation run.
 pub trait RunStarter: Send + Sync {
@@ -77,8 +89,8 @@ pub trait RunStarter: Send + Sync {
     /// sites; the implementation narrows them to what the instance allows. Errors:
     /// `Unavailable` (try again), `RateLimited` (busy), `Forbidden` with a field error naming why
     /// it cannot run here (`sandbox:missing`, `sandbox:internet_off`), `Validation`.
-    /// `beside`: the automation whose program runs beside its person's workshop, with its own files (ADR-0234).
-    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest, _beside: Option<Uuid>) -> ScriptFuture<'a> {
+    /// `of`: the automation, where its program runs (ADR-0234) and what it uses in Bragnan meanwhile (ADR-0290).
+    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest, _of: Program) -> ScriptFuture<'a> {
         Box::pin(async {
             Err(Error {
                 kind: ErrorKind::Forbidden,
@@ -671,8 +683,9 @@ async fn run_one(
         }
         Action::Script => match approved_script(pool, c).await? {
             // Its files are in one place: one at a time, whatever the automation says.
-            Some(s) if s.place == Place::Workshop && running > 0 => Ok(Outcome::Later("busy")),
-            Some(s) if s.place == Place::Workshop => Ok(Outcome::Apart),
+            // One that uses Bragnan too: what it did is not done twice because the server restarted (ADR-0290).
+            Some(s) if s.apart() && running > 0 => Ok(Outcome::Later("busy")),
+            Some(s) if s.apart() => Ok(Outcome::Apart),
             Some(s) => run_script(db, starter, c, s, now).await,
             None => Ok(Outcome::Cancel("not_approved")),
         },
@@ -797,6 +810,15 @@ struct ApprovedScript {
     max_wakes_per_day: i16,
     place: Place,
     minutes: i16,
+    #[sqlx(json)]
+    uses: Vec<Use>,
+}
+
+impl ApprovedScript {
+    /// It runs in a job of its own, once.
+    fn apart(&self) -> bool {
+        self.place == Place::Workshop || !self.uses.is_empty()
+    }
 }
 
 /// The version that the person approved. Nothing runs before (defence in depth: such runs are never queued by the
@@ -806,7 +828,7 @@ async fn approved_script(pool: &PgPool, c: &Claimed) -> Result<Option<ApprovedSc
         return Ok(None);
     };
     sqlx::query_as(
-        "SELECT version, language, code, sites, wake_prompt, max_wakes_per_day, place, minutes FROM automation_scripts
+        "SELECT version, language, code, sites, wake_prompt, max_wakes_per_day, place, minutes, uses FROM automation_scripts
          WHERE id = $1 AND automation_id = $2 AND status = 'approved'",
     )
     .bind(script_id)
@@ -875,12 +897,17 @@ async fn run_script(
         "data": c.input,
     });
     let req = script::request(&s.language, &s.code, &s.sites, &c.script_state, &input, s.minutes);
-    let beside = (s.place == Place::Workshop).then_some(c.automation_id);
+    let of = Program {
+        automation_id: c.automation_id,
+        run: c.id,
+        place: s.place,
+        uses: s.uses.clone(),
+    };
     let owner = Scope {
         tenant_id: c.tenant_id,
         user_id: c.user_id,
     };
-    let result = match starter.run_script(owner, req, beside).await {
+    let result = match starter.run_script(owner, req, of).await {
         Ok(r) => r,
         Err(e) if e.kind == ErrorKind::RateLimited => return Ok(Outcome::Later("sandbox_busy")),
         Err(e) if e.kind == ErrorKind::Unavailable => {
@@ -895,6 +922,7 @@ async fn run_script(
             let code = match code.as_str() {
                 "missing" => "no_sandbox",
                 "no_workshop" => "no_workshop",
+                "interrupted" => "interrupted",
                 "internet_off" => "internet_off",
                 _ => "forbidden",
             };
@@ -1434,6 +1462,17 @@ async fn lost(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error> {
     .await
     .map_err(db_err)?;
     let n = gone.len() as u64;
+    // What such a program was doing in Bragnan ended with it.
+    sqlx::query(
+        "UPDATE runs SET status = 'failed', error_code = 'interrupted', finished_at = $2
+          WHERE id IN (SELECT used_run_id FROM automation_runs WHERE id = ANY($1))
+            AND status NOT IN ('succeeded', 'failed', 'cancelled')",
+    )
+    .bind(gone.iter().map(|g| g.0).collect::<Vec<_>>())
+    .bind(now)
+    .execute(pool)
+    .await
+    .map_err(db_err)?;
     for (id, automation, user, name) in gone {
         failed(pool, id, automation, user, &name, Some("interrupted".into()), now).await?;
     }

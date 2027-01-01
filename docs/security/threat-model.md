@@ -369,6 +369,9 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   no network unless the approved version lists sites, then only those through the egress proxy.
   One that runs beside a workshop (ADR-0234) has a container and a home of its own and mounts the workshop read-only; it lasts 30
   minutes at most, with the same limits on sites. What is in the workshop could leave to the sites it lists, and the approval says so.
+  One that uses Bragnan (ADR-0290) has no key and no address of it: it writes a question in its own folder, and the worker answers. It gets only the
+  tools, tables, APIs and operations that its approved version declares, from a short list without deletion for good, payment, vault, settings or permissions, with the
+  rights of its owner, their rules and a count for a day of what leaves Bragnan. What it reads could leave to the sites it lists, and the approval says so.
   Trying one (`test_automation_script`) is an external, sensitive tool. The controller's API refuses requests
   from the networks of runs in progress.
 - **Residual:** without gVisor a run shares the host's kernel, and a kernel vulnerability

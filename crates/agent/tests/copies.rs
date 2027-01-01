@@ -228,6 +228,7 @@ impl World {
             embedder: None,
             envelope: env(),
             outside: false,
+            plain: Default::default(),
         };
         let done = self.hand.get(tool).unwrap().call(ctx, args).await?;
         Ok(done.content)

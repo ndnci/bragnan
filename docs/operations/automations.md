@@ -84,10 +84,15 @@ sandbox, without a model ([ADR-0066](../architecture/adr/0066-automation-program
   installed there is read-only for it, it keeps up to 1 GB of files of its own, and it lasts 30 minutes at most. The approval says so. The
   workshop has to be on (**Administration → Instance → Code sandbox**), and such a run takes one of the workshops that may be open at the
   same time; without a free one it waits. If the server stops while it runs, the history says so, and it is not started again before its time.
+- **In Bragnan, by itself.** A program can read and fill a table, read, create and change tasks, read and write files, read the calendar and add to it,
+  and call a connected API, without waking the assistant ([ADR-0290](../architecture/adr/0290-programs-use-bragnan.md)). Each of these is
+  declared by the version and listed on the card the owner approves: which table, which API and which operation of it, and how many times a day for what leaves
+  Bragnan. Anything else is refused. The program has no key and no address of Bragnan, and what the owner blocked in Permissions stays blocked. What each run did is a request in Activity,
+  opened from the history of the automation. A test reads for real, changes nothing, and lists what the program would have done.
 - **Limits.** At most one run every 5 minutes, 60 seconds each in the sandbox; 100 000 characters of code; 20
   sites; 16 KiB of state kept between runs; the last 4000 characters of output kept per run; at
   most 24 wakes of the assistant a day, within the automation's monthly budget; at most 5
-  permissions, each 50 uses a day at most.
+  permissions, each 50 uses a day at most; at most 12 things used in Bragnan, 200 times in a run, and 100 times a day for what leaves it.
 - **Retries.** A run whose program ran is never retried, so a program never acts twice on the
   same finding. A busy or unreachable sandbox delays the run instead.
 - **Logs.** A program's runs count in the tick's line like every run; its output, state and data

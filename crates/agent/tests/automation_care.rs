@@ -12,7 +12,7 @@ use bragnan_agent::reliability::Reliability;
 use bragnan_agent::runs::{self, Outcome, StartRun};
 use bragnan_agent::tools::{Registry, ToolCtx, automation_changes};
 use bragnan_automations::care;
-use bragnan_automations::engine::{self, RunStarter, ScriptFuture, StartFuture};
+use bragnan_automations::engine::{self, Program, RunStarter, ScriptFuture, StartFuture};
 use bragnan_automations::script::{self as scripts, Draft};
 use bragnan_automations::{self as automations, Automation, Definition, Status};
 use bragnan_core::config::{Learning, Mode};
@@ -56,7 +56,7 @@ impl RunStarter for Starts {
         })
     }
 
-    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest, _beside: Option<Uuid>) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, _req: RunRequest, _of: Program) -> ScriptFuture<'a> {
         Box::pin(async move { unreachable!("no program runs in these tests") })
     }
 }
@@ -483,6 +483,7 @@ async fn a_program_that_fails_gets_a_version_that_waits() {
         wake_prompt: None,
         max_wakes_per_day: Some(0),
         permissions: vec![],
+        uses: vec![],
         place: Default::default(),
         minutes: None,
     };
@@ -567,6 +568,7 @@ async fn ctx(db: &Db, me: Scope, trigger: &str) -> ToolCtx {
         embedder: None,
         envelope: env(),
         outside: false,
+        plain: Default::default(),
     }
 }
 
@@ -645,6 +647,7 @@ async fn the_assistant_changes_when_a_program_runs() {
         wake_prompt: None,
         max_wakes_per_day: Some(0),
         permissions: vec![],
+        uses: vec![],
         place: Default::default(),
         minutes: None,
     };

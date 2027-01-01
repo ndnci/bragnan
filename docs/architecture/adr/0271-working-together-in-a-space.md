@@ -62,6 +62,8 @@ request: the rules above apply as they are, since a run is a request of its owne
   or which service it waits for. An owner or an administrator of the space pauses it, because it speaks to everybody there; its owner is told, and
   alone turns it on again.
 - **A person makes that choice on the screen.** The assistant gives the link and cannot make one of these by itself: it would write to several people in the name of one.
+- **What its trigger or its program brings there is what its owner chose to bring.** An email it follows, or a table of theirs that its program reads (ADR-0290),
+  was approved by them for that automation. The assistant itself still works with what the space shares, and nothing else.
 - Whoever leaves the space, or may no longer write in it, answers nobody there: the run fails, and the automation pauses after some, as any that fails.
 
 ### Deleting

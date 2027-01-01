@@ -22,6 +22,7 @@ pub mod later;
 pub mod reminders;
 pub mod schedule;
 pub mod script;
+pub mod uses;
 pub mod webhook;
 pub mod words;
 pub mod zones;
@@ -1267,6 +1268,8 @@ pub struct AutomationRun {
     pub script_version: Option<i32>,
     pub ending: Option<String>,
     pub log: Option<String>,
+    /// What its program did in Bragnan by itself (ADR-0290): the request that shows it.
+    pub used_run_id: Option<Uuid>,
     /// What the assistant put off (ADR-0282): what is left to do then, in its words.
     pub note: Option<String>,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -1279,7 +1282,7 @@ pub struct AutomationRun {
 
 const RUN_COLUMNS: &str =
     "id, automation_id, trigger, CASE WHEN trigger = 'later' THEN next_attempt_at ELSE scheduled_for END AS scheduled_for, status, attempt, run_id, task_id, notification_id,
-    cost_micros, error_code, script_version, ending, log,
+    cost_micros, error_code, script_version, ending, log, used_run_id,
     CASE WHEN trigger = 'later' THEN input->'finish'->>'note' END AS note, started_at, finished_at, created_at";
 
 /// History, newest first.

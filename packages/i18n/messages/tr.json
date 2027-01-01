@@ -5476,7 +5476,8 @@
         "with_brief": "sabah özetinde söylendi"
       },
       "openRequest": "İsteği aç",
-      "goPast": "Sınırları aşmasına izin ver"
+      "goPast": "Sınırları aşmasına izin ver",
+      "openUsed": "Bragnan'da ne yaptığını görün"
     },
     "byAgentInfo": "Asistanınız bu otomasyonu oluşturdu. Kendi otomasyonunuz gibi değiştirebilir veya silebilirsiniz.",
     "pausedInfo": "Tekrar açana kadar çalışmaz.",
@@ -5505,6 +5506,23 @@
         "workshop": "atölyenizin yanında, en fazla {minutes, plural, one {# dakika} other {# dakika}}. Orada yüklü yazılımı kullanır, dosyalarını değiştirmeden okuyabilir ve kendi dosyalarını tutar.",
         "workshopOnline": "Ayrıca yukarıdaki sitelere de erişir: atölyenizdeki şeyler onlara gönderilebilir."
       },
+      "uses": {
+        "label": "Bragnan'da, kendi başına:",
+        "find_rows": "“{name}” tablosunu okur",
+        "save_rows": "“{name}” tablosunun satırlarını ekler ve değiştirir",
+        "list_tasks": "görevlerinizi okur",
+        "create_task": "görev oluşturur",
+        "update_task": "görevlerinizi değiştirir",
+        "find_files": "dosyalarınızı adlarına göre arar",
+        "read_file": "dosyalarınızı okur",
+        "write_file": "Dosyalarınızda metin dosyaları yazar",
+        "calendar_list_events": "takvimlerinizi okur",
+        "calendar_create_event": "takvimlerinize etkinlik ekler, {count, plural, one {günde en fazla bir kez} other {günde en fazla # kez}}",
+        "api_read": "anahtarı kasanızda saklanan {name} hizmetinden okur",
+        "api_write": "{name} hizmetine gönderir ({operation}), {count, plural, one {günde en fazla bir kez} other {günde en fazla # kez}}",
+        "online": "Ayrıca yukarıdaki sitelere de erişir: burada okudukları onlara gönderilebilir.",
+        "would": "Test sırasında hiçbir şey değiştirilmedi veya gönderilmedi. Gerçek bir çalışmada program şunları yapardı:"
+      },
       "wakes": "Bragnan'ı uyandırır:",
       "wakesPerDay": "{count, plural, one {günde en fazla bir kez} other {günde en fazla # kez}}",
       "noWakes": "asla",
@@ -5528,7 +5546,7 @@
       "waiting": "Sizi bekliyor",
       "waitingInfo": "Siz onaylayana kadar yeni bir şey çalışmaz. O zamana kadar, varsa onaylanmış sürüm çalışmaya devam eder.",
       "whyNew": "Neden yeni bir sürüm var",
-      "approveHint": "Onaylama, bu programın kendi programında çalışmasına, yalnızca bu sitelere erişmesine ve yukarıda yazıldığı gibi Bragnan'ı uyandırmasına izin verir. Her değişiklikte size tekrar sorar, Her Zaman'ı seçmediğiniz sürece.",
+      "approveHint": "Onaylamak, bu programın kendi zamanlamasıyla çalışmasına, yalnızca bu sitelere erişmesine, Bragnan'da yalnızca yukarıda listelenenleri yapmasına ve Bragnan'ı yazıldığı gibi uyandırmasına izin verir. Her değişiklik, siz Her Zaman'ı seçmedikçe yeniden onayınızı ister.",
       "approve": "Onayla",
       "approvedAlways": "Onaylandı. Sonraki sürümler size sormadan, bu sınırlar içinde çalışır.",
       "alwaysStillAsks": "Yeni sürümlerin sormadan çalışmasına izin verdiniz. Bu sürüm hala soruyor: onayladığınız sürümden daha ileri gidiyor veya testi geçmedi.",
@@ -6356,7 +6374,8 @@
       "task": "Bragnan'a bırakılan görev",
       "goal": "Bir hedefin turu",
       "reading": "Bir belge okuma",
-      "memory": "Günü yeniden okuma, belleği düzenleme"
+      "memory": "Günü yeniden okuma, belleği düzenleme",
+      "program": "Bir otomasyonun programı"
     },
     "steps": "{count, plural, one {# adım} other {# adım}}",
     "helpers": "{count, plural, one {# yardımcı} other {# yardımcı}}",
@@ -13989,7 +14008,7 @@
       "change_automation": "Bir otomasyonun adını, isteğini, zamanını veya sözlerini değiştirir; yalnızca yeni olanı mı duyacağınızı, tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp yeniden açıp açmayacağını belirler. Ne olduğunu ve ne olacağını görürsünüz ve her değişikliği yapılmadan önce onaylarsınız. Asla bir programı onaylamaz ve Bragnan'ın önerdiği bir değişikliği sizin adınıza asla kabul etmez.",
       "finish_later": "Sabah gibi daha uygun bir zamanı beklemesi gereken bir otomasyon, işini o zaman {$putOffDays} gün içinde yeniden ele alır. Aynı izinleri ve aynı bütçeyi korur ve asla başka bir otomasyon oluşturmaz. Aynı iş üst üste {$putOffTimes} kez ertelenebilir. Bekleyen iş, otomasyonun geçmişinde yer alır; buradan şimdi başlatabilir veya iptal edebilirsiniz.",
       "set_morning_brief": "Sabah özetinizin saatini ve günlerini, nelere baktığını (takvim, görevler, hatırlatıcılar, e-posta, Bragnan'ın gelen kutusu), nelerden daha fazla istediğinizi ve tek bir isteğin sınırlarını aşıp aşmayacağını ya da onu duraklatıp duraklatmayacağını ayarlar. Her kişi için bir tane vardır. Her değişikliği uygulanmadan önce onaylarsınız ve her özet modelinize bir istektir. Özetinizi veya geçmişini asla silmez: bunu kendi ekranında siz yaparsınız.",
-      "create_automation_script": "Sizin için bir şeyi (örneğin bir fiyatı, stok durumunu veya yeni iş ilanlarını) izleyen ve bir zamanlamaya göre kendi kendine çalışan küçük bir program yazar. İzole bir ortamda çalışır ve yalnızca listelenen sitelere erişir. Yüklü yazılıma, kalıcı dosyalara veya bir dakikadan fazla süreye ihtiyaç duyduğunda atölyenizin yanında çalışır; atölyenizi okuyabilir ancak asla değiştiremez. Programı çalışmadan önce okur ve onaylarsınız.",
+      "create_automation_script": "Sizin için bir şeyi (örneğin bir fiyatı, stok durumunu veya yeni iş ilanlarını) izleyen ve bir zamanlamaya göre kendi kendine çalışan küçük bir program yazar. İzole bir ortamda çalışır ve yalnızca listelenen sitelere erişir. Yüklü yazılıma, kalıcı dosyalara veya bir dakikadan fazla süreye ihtiyaç duyduğunda atölyenizin yanında çalışır; atölyenizi okuyabilir ancak asla değiştiremez. Bragnan'ı kendi başına da kullanabilir: tablolarınızdan birini okuyabilir veya doldurabilir, görev oluşturabilir, dosya okuyabilir, bağladığınız bir hizmeti çağırabilir. Bunların her biri, Bragnan'dan çıkanlar için günde kaç kez olduğuyla birlikte onayladığınız kartta listelenir. Başka hiçbir şey yapamaz: asla kalıcı olarak silmez, ödeme yapmaz, kasanızı açmaz veya ayarlarınızı değiştirmez. Programı çalışmadan önce okur ve onaylarsınız.",
       "create_credential": "Bir sitede yeni bir hesap hazırlar: sunucuda güçlü bir parola oluşturur ve giriş bilgilerini kasanızda tutar. Model parolayı asla görmez; yalnızca o sitede doldurulmasını sağlayabilir.",
       "create_reminder": "Belirttiğiniz zamanda, bir kez veya her gün, hafta içi, hafta veya ay sizi bir şey hakkında hatırlatır. Hatırlatıcılar altında ve bağlı olduklarında telefonunuzda ve sohbetlerinizde görünür.",
       "create_task": "Sizin için notlar, bir tarih, bir öncelik, bir liste, etiketler, bir hatırlatıcı veya bir üst görev ile bir görev ekler. İstemediğiniz bir görev yalnızca önerilir: kabul edene kadar gelen kutunuzda bekler.",
@@ -14056,7 +14075,7 @@
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
       "view_help": "Bragnan'da, bir cevaba eklemeden önce bir grafik, tablo, diyagram, harita, form veya başka bir çizimin nasıl yazıldığını okur. Sizin hiçbir şeyinizi okumaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez.",
       "request_feature": "İsteğiniz burada kapalı veya ayarlanmamış bir şey gerektirdiğinde (kod çalıştırma, programlar için internet erişimi, tarayıcı, Rust uygulamaları, atölye, web araması, ses, sohbet uygulaması, bilim seti), vazgeçmek yerine onu ister. Her seferinde onaylarsınız. Bir yöneticiyseniz, onaylamak kod sanal alanının bir özelliğini bu Bragnan'daki herkes için açar; diğerleri için, size ekranlarının bağlantısını verir. Değilseniz, yöneticileriniz isteği gösterilen nedenle alır ve karar verir. Kendi kendine asla bir şeyi açamaz.",
-      "test_automation_script": "Bir otomasyonun programını bir kez, izole bir şekilde ve yalnızca kendi sitelerine erişerek, ne yapacağını görmek için dener. Kimse bilgilendirilmez ve hiçbir şey saklanmaz.",
+      "test_automation_script": "Bir otomasyonun programını bir kez, izole bir şekilde ve yalnızca kendi sitelerine erişerek, ne yapacağını görmek için dener. Bragnan'da kullandıkları gerçekten okunur, ancak asla değiştirilmez veya gönderilmez: ne yapmış olacağını görürsünüz. Kimse bilgilendirilmez ve hiçbir şey saklanmaz.",
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar. Onayınızı bekler ve daha önce onayladığınız sürüm o zamana kadar çalışmaya devam eder.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar, ekranda takip edersiniz ve çalışma ilerledikçe bunları işaretler veya değiştirirsiniz. Başka hiçbir şeye etki etmez.",
       "update_task": "Görevlerinizden birini değiştirir: başlık, notlar, durum, öncelik, tarih, ilerleme veya liste. Başkalarını bekleyen bir görev, onlardan önce tamamlanmış olarak işaretlenemez.",
@@ -16476,7 +16495,7 @@
       "agent_import_undo": "Bir içe aktarmanın getirdikleri geri alınıyor",
       "automations_care": "İyileştirilecek otomasyonlar aranıyor",
       "automations_care_one": "Bir otomasyonu gözden geçirme",
-      "automations_program": "Bir atölyenin yanında bir otomasyonun programını çalıştırma",
+      "automations_program": "Bir otomasyonun programını çalıştırma",
       "backups_make": "Bir üyenin verileri yedekleniyor",
       "backups_restore": "Bir üyenin yedeği geri yükleniyor",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
@@ -17781,6 +17800,7 @@
       "send": "Bu cihazdaki dosyaları sunucuya, terminalin bulunduğu klasöre koyar ve yollarını komut satırına yazar. Başka hiçbir dosya değiştirilmez. Dosyaları terminale sürükleyip bırakabilir veya içine bir resim yapıştırabilirsiniz."
     },
     "filesPaste": "Kestiğiniz veya kopyaladığınız şeyi buraya koyar. Kestiğiniz şey bulunduğu klasörden ayrılır; kopyaladığınız şey orada da kalır.",
+    "openUsed": "Bu çalışma sırasında programın Bragnan'da kendi başına okuduğu, değiştirdiği veya gönderdiği her şeyi gösterir.",
     "spaces": {
       "told": "Açıkken, bu konuşmada başka birine yanıt verildiğinde bildirim ayarlarınıza göre bir bildirim alırsınız.",
       "pause": "Burada yanıt vermeyi durdurur. {name} haberdar edilir ve yalnızca o yeniden açabilir.",

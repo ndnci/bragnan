@@ -30,6 +30,7 @@ async fn ctx(db: &Db, me: Scope) -> ToolCtx {
         embedder: None,
         envelope: env(),
         outside: false,
+        plain: Default::default(),
     }
 }
 

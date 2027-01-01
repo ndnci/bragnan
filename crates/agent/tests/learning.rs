@@ -43,6 +43,7 @@ fn ctx(db: &Db, scope: Scope, run_id: Uuid) -> ToolCtx {
         embedder: None,
         envelope: common::env(),
         outside: false,
+        plain: Default::default(),
     }
 }
 
@@ -203,6 +204,7 @@ async fn only_its_own_skills_are_changed_without_the_person() {
     let third = write(&db, me, "third", "agent", "1. Look.").await;
     let outside = ToolCtx {
         outside: true,
+        plain: Default::default(),
         ..ctx(&db, me, run)
     };
     improve.call(outside, args("third")).await.unwrap();
