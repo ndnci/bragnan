@@ -1,4 +1,4 @@
-# cspell:ignore ARCHS Pexpo
+# cspell:ignore ARCHS Pexpo foojay
 # The phone app, compiled for Android and iOS. The type check and the tests of CI see neither the native
 # parts nor what Metro makes of the packages. It runs only when a file the app is made of changes, and is
 # not in "CI ok": other pull requests never wait for it. A release calls it (release.yml) for the file people
