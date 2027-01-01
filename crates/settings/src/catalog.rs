@@ -1082,6 +1082,10 @@ pub const UNITS: &[Unit] = &[
         "feature_automation_care",
         &[switch("BRAGNAN_FEATURE_AUTOMATION_CARE", "on")],
     ),
+    feature(
+        "feature_tested_code",
+        &[switch("BRAGNAN_FEATURE_TESTED_CODE", "on")],
+    ),
     feature("feature_goals", &[switch("BRAGNAN_FEATURE_GOALS", "on")]),
     feature(
         "feature_linked_notes",

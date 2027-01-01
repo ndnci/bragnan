@@ -198,6 +198,7 @@ fn program(wakes: i16) -> Draft {
     Draft {
         language: "python".into(),
         code: "import json\nprint('checked the page')\n".into(),
+        tests: None,
         sites: vec!["https://www.shop.example/ps5".into()],
         summary: "Opens the PS5 page of the shop and tells you when it can be bought.".into(),
         wake_prompt: (wakes > 0).then(|| "Buy the PS5 that the program found.".into()),

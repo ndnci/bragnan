@@ -17,6 +17,7 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_automations::script::{self as scripts, Draft, Permission, Place, Version};
+use bragnan_automations::tested::{self, Tested};
 use bragnan_automations::uses::{self, Use};
 use bragnan_automations::{self as automations, Action, CatchUp, Concurrency, Definition, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
@@ -35,6 +36,7 @@ use super::{Effect, Registry, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, 
 use crate::feature_requests::Feature;
 use crate::missing::{Missing, What};
 use crate::program_uses::{self, Desk, Did};
+use crate::tested_code;
 use crate::workshops::{self, Bench};
 
 pub const CREATE: &str = "create_automation_script";
@@ -57,8 +59,8 @@ pub fn all(client: SandboxClient, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>
 
 /// How a program talks to Bragnan: shown to the model with the tools that write one.
 pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js) runs without you, reaching only the listed sites (HTTPS through a proxy already set in \
-     the environment: Python urllib and Node.js fetch use it). It reads in/state.json (what the last run \
-     kept, {} the first time) and in/input.json ({trigger, scheduled_for, data}), and writes \
+     the environment: Python urllib and Node.js fetch use it). It reads in/state.json (the state of the last \
+     run as it was written, not inside another object; {} the first time) and in/input.json ({trigger, scheduled_for, data}), and writes \
      out/result.json: {\"state\": {...} (kept for the next run, at most 16 KiB), \"end\": \"nothing\" | \
      \"notify\" | \"wake\", \"title\": \"...\", \"message\": \"...\", \"data\": {...}}. \"notify\" sends the \
      title and message to the person; \"wake\" gives you wake_prompt with the data, for what a program \
@@ -81,6 +83,14 @@ pub(crate) const CONTRACT: &str = "The program (Python 3 or Node.js) runs withou
      calendar_list_events {events}; api_read and api_write {status, body, cut, retry_after}; the others {id, text}. What is \
      refused raises bragnan.Refused with the reason. No site has to be listed for an API used this way. Prefer this to \
      waking you for reading, sorting, writing or publishing something already written, and keep wake for judging and writing.";
+
+/// How a program is laid out, for its tests to call it.
+const CODE: &str = "Put the work in functions, and start it only when the program itself runs: in Python under \
+     `if __name__ == \"__main__\":`; in Node.js, export the functions and write `if (process.argv[1] === import.meta.filename) await main();`.";
+
+/// What `test_automation_script` does with tests.
+const TESTS: &str = "The tests of the program, in its language: a second file beside it, kept with it. Given, only they run, with no site, \
+     nothing of the person's and an empty state, and nobody is asked. You are told when they are wanted, and how to write them.";
 
 /// What a version may declare to use.
 fn uses_prop() -> Value {
@@ -107,7 +117,7 @@ fn uses_prop() -> Value {
 fn draft_props() -> Value {
     json!({
         "language": { "type": "string", "enum": ["python", "node"] },
-        "code": { "type": "string", "minLength": 1, "maxLength": scripts::MAX_CODE },
+        "code": { "type": "string", "minLength": 1, "maxLength": scripts::MAX_CODE, "description": CODE },
         "sites": {
             "type": "array", "maxItems": scripts::MAX_SITES,
             "items": { "type": "string", "maxLength": 253 },
@@ -228,7 +238,8 @@ static TEST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: TEST,
     title: "Test an automation program",
     description: "Runs a version of a script automation's program once in the sandbox (the newest by \
-                  default), reaching only its sites, and returns what it printed and its result. Nothing \
+                  default), reaching only its sites, and returns what it printed and its result, then how the tests kept \
+                  with it ended. With tests, it keeps them and runs only them. Nothing \
                   is notified, nobody is woken and the state is not kept: pass state to try a later run. One that \
                   runs beside the workshop starts in an empty folder, deleted afterwards, and has 5 minutes at most. What \
                   it uses in Bragnan is read for real and never changed nor sent: you are told what it would have done.",
@@ -237,6 +248,7 @@ static TEST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
         "properties": {
             "automation_id": { "type": "string", "format": "uuid" },
             "version": { "type": "integer", "minimum": 1 },
+            "tests": { "type": "string", "minLength": 1, "maxLength": scripts::MAX_CODE, "description": TESTS },
             "state": { "type": "object" },
             "data": { "type": "object", "description": "What in/input.json carries as data." }
         },
@@ -369,6 +381,8 @@ fn draft_of(args: &Value, base: Option<&Version>) -> Result<Draft, ToolError> {
         code: text("code")
             .or_else(|| base.map(|b| b.code.clone()))
             .ok_or_else(missing)?,
+        // Given to the test of a version, not with its code (ADR-0294): the next versions keep them.
+        tests: base.and_then(|b| b.tests.clone()),
         sites: sites
             .or_else(|| base.map(|b| b.sites.clone()))
             .unwrap_or_default(),
@@ -396,6 +410,18 @@ fn draft_of(args: &Value, base: Option<&Version>) -> Result<Draft, ToolError> {
             .map(|n| n.clamp(0, 100) as i16)
             .or_else(|| base.filter(|b| b.place == Place::Workshop).map(|b| b.minutes)),
     })
+}
+
+/// Nothing before Node.js 24 knows `import.meta.main`, the sandbox included: the program would do nothing, without a word.
+fn starts(d: &Draft) -> Result<(), ToolError> {
+    if d.language == "node" && d.code.contains("import.meta.main") {
+        return Err(ToolError::Invalid(
+            "code: the sandbox does not know import.meta.main, and the program would do nothing. Write \
+             if (process.argv[1] === import.meta.filename) instead."
+                .into(),
+        ));
+    }
+    Ok(())
 }
 
 // ── create_automation_script ────────────────────────────────────────────────
@@ -447,6 +473,7 @@ impl Tool for CreateScript {
         Box::pin(async move {
             let d = definition(&args)?;
             let mut draft = draft_of(&args, None)?;
+            starts(&draft)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             asked_by_the_person(&mut tx, ctx.run_id).await?;
             program_uses::resolve(&mut tx, &mut draft.uses).await?;
@@ -494,6 +521,7 @@ impl Tool for UpdateScript {
             let a = automations::get(&mut tx, id).await.map_err(tool_error)?;
             let base = scripts::version(&mut tx, id, None).await.ok();
             let mut draft = draft_of(&args, base.as_ref())?;
+            starts(&draft)?;
             // What is kept from the last version is already written with its id.
             if args.get("uses").is_some() {
                 program_uses::resolve(&mut tx, &mut draft.uses).await?;
@@ -536,6 +564,12 @@ struct TestScript {
     /// Internet access and workshops until an administrator chooses (ADR-0045).
     internet: bool,
     workshop: bool,
+}
+
+fn now_text() -> String {
+    OffsetDateTime::now_utc()
+        .format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_default()
 }
 
 /// How many of the things a test would have done are kept with the version.
@@ -585,6 +619,78 @@ impl TestScript {
             workshops::remove_later(&ctx.db, home).await?;
         }
         done
+    }
+
+    /// The same, as the assistant is told of it.
+    async fn tried(
+        &self,
+        ctx: &ToolCtx,
+        place: Place,
+        req: &RunRequest,
+        answers: Option<&dyn Answers>,
+    ) -> Result<RunResult, ToolError> {
+        tokio::select! {
+            r = self.run(ctx, place, req, answers) => r.map_err(|e| match e.kind {
+                ErrorKind::Validation => ToolError::Invalid(e.message),
+                _ => e.into(),
+            }),
+            () = ctx.cancel.cancelled() => Err(ToolError::Failed("Cancelled.".into())),
+        }
+    }
+
+    /// The tests of a version, run beside it.
+    async fn checked(&self, ctx: &ToolCtx, v: &Version, tests: &str) -> Result<Tested, ToolError> {
+        let req = tested::request(&v.language, &v.code, tests);
+        Ok(tested::read(&self.tried(ctx, v.place, &req, None).await?))
+    }
+
+    /// Tests that are given: they are kept with the version, and only they run.
+    async fn only_tests(&self, ctx: &ToolCtx, v: &Version, tests: &str) -> Result<ToolOutput, ToolError> {
+        let mut tx = ctx.db.scoped(ctx.scope).await?;
+        scripts::keep_tests(&mut tx, v.id, tests)
+            .await
+            .map_err(tool_error)?;
+        tx.commit().await.map_err(db_err)?;
+        let t = self.checked(ctx, v, tests).await?;
+        // How its last try ended stays: it is the same program.
+        let mut test = v
+            .test
+            .clone()
+            .filter(Value::is_object)
+            .unwrap_or_else(|| json!({ "log": "" }));
+        let tried = !test["ending"].is_null();
+        test["ok"] = json!(tried && t.passed());
+        test["tests"] = json!(t);
+        test["at"] = json!(now_text());
+        let mut tx = ctx.db.scoped(ctx.scope).await?;
+        scripts::record_test(&mut tx, v.id, &test).await?;
+        let now = OffsetDateTime::now_utc();
+        let runs = scripts::run_once_tested(&mut tx, ctx.scope, v.automation_id, v.id, now)
+            .await?
+            .is_some();
+        tx.commit().await.map_err(db_err)?;
+        let mut content = tested_code::told(&t);
+        if !tried {
+            content.push_str("\nThe program itself has not worked yet: test it without tests.");
+        }
+        if runs {
+            content.push_str(&runs_now(v));
+        }
+        Ok(ToolOutput {
+            content,
+            summary: if tried && t.passed() {
+                said!(
+                    "Tested version {version} of the program: it works.",
+                    version = v.version
+                )
+            } else {
+                said!(
+                    "Tested version {version} of the program: it failed.",
+                    version = v.version
+                )
+            },
+            subject: Subject::new("automation", v.automation_id),
+        })
     }
 
     /// Programs run beside the workshop only where there are workshops.
@@ -646,6 +752,22 @@ impl TestScript {
     }
 }
 
+/// The version that has just passed needs no answer (ADR-0187).
+fn runs_now(v: &Version) -> String {
+    format!(
+        "\nVersion {} runs from now on, without asking the person: they allowed it. Tell them what \
+         changed.",
+        v.version
+    )
+}
+
+/// The tests given to a call, which then reaches nothing and leaves nothing: there is nothing to ask the person.
+fn given_tests(args: &Value) -> Option<&str> {
+    args.get("tests")
+        .and_then(Value::as_str)
+        .filter(|t| !t.trim().is_empty())
+}
+
 impl Tool for TestScript {
     fn def(&self) -> &ToolDef {
         &TEST_DEF
@@ -657,12 +779,12 @@ impl Tool for TestScript {
     }
 
     fn standing_approval<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
-        Box::pin(self.allowed_for_good(ctx, args))
+        Box::pin(async move { given_tests(args).is_some() || self.allowed_for_good(ctx, args).await })
     }
 
     /// Also once the request has read what the last runs found, which every repair does.
     fn stays_on_site<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
-        Box::pin(self.allowed_for_good(ctx, args))
+        Box::pin(async move { given_tests(args).is_some() || self.allowed_for_good(ctx, args).await })
     }
 
     fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
@@ -699,13 +821,14 @@ impl Tool for TestScript {
             let v = scripts::version(&mut tx, id, number).await.map_err(tool_error)?;
             tx.commit().await.map_err(db_err)?;
             self.place(&ctx, &v).await?;
+            if let Some(tests) = given_tests(&args) {
+                return self.only_tests(&ctx, &v, tests).await;
+            }
             let sites = self.sites(&ctx, &v).await?;
             let state = args.get("state").cloned().unwrap_or_else(|| json!({}));
             let input = json!({
                 "trigger": "test",
-                "scheduled_for": OffsetDateTime::now_utc()
-                    .format(&time::format_description::well_known::Rfc3339)
-                    .unwrap_or_default(),
+                "scheduled_for": now_text(),
                 "data": args.get("data"),
             });
             let minutes = v.minutes.min(TEST_MINUTES);
@@ -727,15 +850,8 @@ impl Tool for TestScript {
                     test,
                 )
             });
-            let result = tokio::select! {
-                r = self.run(&ctx, v.place, &req, desk.as_ref().map(|d| d as &dyn Answers)) => r,
-                () = ctx.cancel.cancelled() => return Err(ToolError::Failed("Cancelled.".into())),
-            };
-            let r = match result {
-                Ok(r) => r,
-                Err(e) if e.kind == ErrorKind::Validation => return Err(ToolError::Invalid(e.message)),
-                Err(e) => return Err(e.into()),
-            };
+            let answers = desk.as_ref().map(|d| d as &dyn Answers);
+            let r = self.tried(&ctx, v.place, &req, answers).await?;
             let did = match &desk {
                 Some(desk) => desk.end().await?,
                 None => Did::default(),
@@ -764,13 +880,19 @@ impl Tool for TestScript {
                 ),
                 Err(code) => (false, None, format!("The run failed: {code}.")),
             };
+            let checked = match &v.tests {
+                Some(tests) if ok => Some(self.checked(&ctx, &v, tests).await?),
+                _ => None,
+            };
+            let ok = ok && checked.as_ref().is_none_or(Tested::passed);
             let test = json!({
                 "ok": ok,
                 "ending": ending,
                 "log": scripts::log_of(&r),
                 // What it would have changed or sent, for the person who approves it.
                 "would": did.would.iter().take(WOULD).collect::<Vec<_>>(),
-                "at": OffsetDateTime::now_utc().format(&time::format_description::well_known::Rfc3339).unwrap_or_default(),
+                "tests": checked,
+                "at": now_text(),
             });
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             scripts::record_test(&mut tx, v.id, &test).await?;
@@ -778,16 +900,16 @@ impl Tool for TestScript {
             let runs = scripts::run_once_tested(&mut tx, ctx.scope, id, v.id, now)
                 .await?
                 .is_some();
+            let wanted = ok && checked.is_none() && tested_code::wanted(&mut tx, tools, ctx.run_id).await?;
             tx.commit().await.map_err(db_err)?;
-            let then = if runs {
-                format!(
-                    "\nVersion {} runs from now on, without asking the person: they allowed it. Tell them what \
-                     changed.",
-                    v.version
-                )
-            } else {
-                String::new()
-            };
+            let mut then = if runs { runs_now(&v) } else { String::new() };
+            if let Some(t) = &checked {
+                then.push('\n');
+                then.push_str(&tested_code::told(t));
+            }
+            if wanted {
+                then.push_str(&tested_code::ask(&v.language));
+            }
             Ok(ToolOutput {
                 content: format!("{}\n{verdict}{}{then}", super::code::describe(&r), would(&did)),
                 summary: if runs {
@@ -851,6 +973,7 @@ mod tests {
             version: 1,
             language: "node".into(),
             code: "x".into(),
+            tests: Some("t".into()),
             sites: vec!["a.example".into()],
             summary: "s".into(),
             wake_prompt: None,
@@ -871,6 +994,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!((d.language.as_str(), d.code.as_str()), ("node", "x"));
+        assert_eq!(d.tests.as_deref(), Some("t"), "and so do its tests");
         assert_eq!(d.sites, ["b.example"]);
         assert_eq!(d.uses.len(), 1, "what is not changed stays");
         assert_eq!((d.place, d.minutes), (Place::Workshop, Some(20)));

@@ -1487,6 +1487,10 @@
           "name": "Automations that improve",
           "about": "The assistant looks at what people's automations gave them: it proposes a better request or a calmer schedule after a few runs, and writes a corrected version of a program that keeps failing. Nothing changes before they accept."
         },
+        "tested_code": {
+          "name": "Code given with its tests",
+          "about": "The assistant writes small checks with the code it makes to be kept, and runs them before it says that it works. Each person can turn it off for theirs."
+        },
         "goals": {
           "name": "Goals",
           "about": "A person says what they want to reach, and the assistant keeps at it turn after turn, within a number of turns and within their budget. After each turn a short check says whether it is reached."
@@ -5474,6 +5478,10 @@
         "automation_care": {
           "name": "Automatisations qui s’améliorent",
           "about": "L’assistant examine ce que les automatisations des personnes leur ont apporté : il propose une meilleure demande ou un calendrier plus calme après quelques exécutions, et écrit une version corrigée d’un programme qui échoue constamment. Rien ne change avant qu’elles n’acceptent."
+        },
+        "tested_code": {
+          "name": "Du code livré avec ses tests",
+          "about": "L’assistant écrit de petites vérifications avec le code destiné à être gardé, et les lance avant de dire que ça marche. Chaque personne peut choisir de s’en passer."
         },
         "goals": {
           "name": "Objectifs",
@@ -9463,6 +9471,10 @@
           "name": "Automatizaciones que mejoran",
           "about": "El asistente observa lo que las automatizaciones de las personas les han dado: propone una solicitud mejor o un horario más tranquilo después de algunas ejecuciones, y escribe una versión corregida de un programa que sigue fallando. Nada cambia hasta que acepten."
         },
+        "tested_code": {
+          "name": "Código entregado con sus pruebas",
+          "about": "El asistente escribe pequeñas comprobaciones con el código que crea para conservar y las ejecuta antes de decir que funciona. Cada persona puede desactivarlo para las suyas."
+        },
         "goals": {
           "name": "Objetivos",
           "about": "Una persona dice lo que quiere alcanzar, y el asistente lo mantiene turno tras turno, dentro de un número de turnos y dentro de su presupuesto. Después de cada turno, una breve verificación indica si se ha alcanzado."
@@ -13450,6 +13462,10 @@
         "automation_care": {
           "name": "Automazioni che migliorano",
           "about": "L'assistente osserva cosa le automazioni delle persone hanno dato loro: propone una richiesta migliore o una pianificazione più tranquilla dopo alcune esecuzioni, e scrive una versione corretta di un programma che continua a fallire. Nulla cambia finché non accettano."
+        },
+        "tested_code": {
+          "name": "Codice fornito con i suoi test",
+          "about": "L'assistente scrive piccoli controlli insieme al codice che produce da conservare e li esegue prima di dire che funziona. Ogni persona può disattivarlo per i propri."
         },
         "goals": {
           "name": "Obiettivi",
@@ -17439,6 +17455,10 @@
           "name": "Automatisierungen, die sich verbessern",
           "about": "Der Assistent prüft, was die Automatisierungen der Leute ihnen gebracht haben: Er schlägt nach einigen Durchläufen eine bessere Anfrage oder einen ruhigeren Zeitplan vor und schreibt eine korrigierte Version eines Programms, das ständig fehlschlägt. Nichts ändert sich, bevor sie zustimmen."
         },
+        "tested_code": {
+          "name": "Code mit seinen Tests",
+          "about": "Der Assistent schreibt kleine Prüfungen mit dem Code, den er zum Behalten erstellt, und führt sie aus, bevor er sagt, dass es funktioniert. Jede Person kann es für ihre eigenen ausschalten."
+        },
         "goals": {
           "name": "Ziele",
           "about": "Eine Person sagt, was sie erreichen möchte, und der Assistent bleibt Zug um Zug dran, innerhalb einer bestimmten Anzahl von Zügen und innerhalb ihres Budgets. Nach jedem Zug sagt eine kurze Prüfung, ob es erreicht ist."
@@ -21426,6 +21446,10 @@
         "automation_care": {
           "name": "Automatiseringen die verbeteren",
           "about": "De assistent kijkt naar wat de automatiseringen van mensen hebben opgeleverd: het stelt een beter verzoek of een rustiger schema voor na een paar uitvoeringen, en schrijft een gecorrigeerde versie van een programma dat blijft falen. Er verandert niets voordat ze accepteren."
+        },
+        "tested_code": {
+          "name": "Code geleverd met de bijbehorende tests",
+          "about": "De assistent schrijft kleine controles bij de code die het maakt om te bewaren, en voert ze uit voordat het zegt dat het werkt. Iedereen kan het voor de eigen code uitschakelen."
         },
         "goals": {
           "name": "Doelen",
@@ -25415,6 +25439,10 @@
           "name": "Automações que melhoram",
           "about": "O assistente analisa o que as automações das pessoas lhes proporcionaram: propõe um pedido melhor ou um agendamento mais calmo após algumas execuções, e escreve uma versão corrigida de um programa que falha repetidamente. Nada muda antes de elas aceitarem."
         },
+        "tested_code": {
+          "name": "Código fornecido com os seus testes",
+          "about": "O assistente escreve pequenas verificações com o código que cria para ser mantido e executa-as antes de dizer que funciona. Cada pessoa pode desativá-lo para os seus."
+        },
         "goals": {
           "name": "Metas",
           "about": "Uma pessoa diz o que quer alcançar, e o assistente mantém isso turno após turno, dentro de um número de turnos e dentro do seu orçamento. Após cada turno, uma breve verificação diz se foi alcançada."
@@ -29402,6 +29430,10 @@
         "automation_care": {
           "name": "Automatiseringar som förbättrar",
           "about": "Assistenten ser vad människors automatiseringar gav dem: den föreslår en bättre förfrågan eller ett lugnare schema efter några körningar, och skriver en korrigerad version av ett program som fortsätter att misslyckas. Ingenting ändras förrän de accepterar."
+        },
+        "tested_code": {
+          "name": "Kod som ges med sina tester",
+          "about": "Assistenten skriver små kontroller med koden den skapar som ska behållas och kör dem innan den säger att det fungerar. Varje person kan stänga av det för sina."
         },
         "goals": {
           "name": "Mål",
@@ -33391,6 +33423,10 @@
           "name": "Automationer, der forbedrer",
           "about": "Assistenten ser på, hvad folks automationer har givet dem: den foreslår en bedre anmodning eller en roligere tidsplan efter nogle få kørsler og skriver en rettet version af et program, der bliver ved med at fejle. Intet ændres, før de accepterer."
         },
+        "tested_code": {
+          "name": "Kode leveret med sine tests",
+          "about": "Assistenten skriver små kontroller med den kode, den laver, som skal gemmes, og kører dem, før den siger, at det virker. Hver person kan slå det fra for sine egne."
+        },
         "goals": {
           "name": "Mål",
           "about": "En person siger, hvad de vil nå, og assistenten holder fast ved det omgang efter omgang inden for et antal omgange og inden for deres budget. Efter hver omgang siger et kort tjek, om det er nået."
@@ -37378,6 +37414,10 @@
         "automation_care": {
           "name": "Automatiseringer som forbedrer",
           "about": "Assistenten ser på hva folks automatiseringer ga dem: den foreslår en bedre forespørsel eller en roligere tidsplan etter noen kjøringer, og skriver en korrigert versjon av et program som stadig feiler. Ingenting endres før de godtar."
+        },
+        "tested_code": {
+          "name": "Kode levert med sine tester",
+          "about": "Assistenten skriver små kontroller sammen med koden den lager for å bli beholdt, og kjører dem før den sier at det fungerer. Hver person kan slå det av for sine."
         },
         "goals": {
           "name": "Mål",
@@ -41367,6 +41407,10 @@
           "name": "Automaatiot, jotka paranevat",
           "about": "Avustaja tarkkailee, mitä ihmisten automaatiot ovat antaneet heille: se ehdottaa parempaa pyyntöä tai rauhallisempaa aikataulua muutaman suorituksen jälkeen ja kirjoittaa korjatun version ohjelmasta, joka epäonnistuu jatkuvasti. Mikään ei muutu ennen kuin he hyväksyvät."
         },
+        "tested_code": {
+          "name": "Koodi testiensä kanssa",
+          "about": "Avustaja kirjoittaa pieniä tarkistuksia säilytettävän koodin kanssa ja ajaa ne ennen kuin se sanoo, että se toimii. Jokainen voi poistaa sen käytöstä omalta osaltaan."
+        },
         "goals": {
           "name": "Tavoitteet",
           "about": "Henkilö kertoo, mitä haluaa saavuttaa, ja avustaja pysyy siinä kierros toisensa jälkeen, tietyn kierrosmäärän ja budjetin puitteissa. Jokaisen kierroksen jälkeen lyhyt tarkistus kertoo, onko se saavutettu."
@@ -45354,6 +45398,10 @@
         "automation_care": {
           "name": "不断改进的自动化",
           "about": "助手会查看人们的自动化运行结果：在几次运行后，它会建议更好的请求或更平缓的计划，并为持续失败的程序编写修正版本。在他们接受之前，不会发生任何变化。"
+        },
+        "tested_code": {
+          "name": "附带测试的代码",
+          "about": "助手在编写要保留的代码时会一并编写小型检查，并在声称其可用之前运行它们。每个人都可以为自己的代码关闭此功能。"
         },
         "goals": {
           "name": "目标",
@@ -49343,6 +49391,10 @@
           "name": "改善する自動化",
           "about": "アシスタントはユーザーの自動化がもたらしたものを確認します。数回の実行後、より良いリクエストや穏やかなスケジュールを提案し、失敗し続けるプログラムの修正版を作成します。ユーザーが承認するまでは何も変わりません。"
         },
+        "tested_code": {
+          "name": "テスト付きで提供されるコード",
+          "about": "アシスタントは保存されるコードと一緒に小さなチェックを書き、動作すると言う前にそれらを実行します。各ユーザーは自分のものをオフにできます。"
+        },
         "goals": {
           "name": "目標",
           "about": "ユーザーが達成したいことを指定すると、アシスタントがターンごとに自動的に取り組み、設定されたターン数と予算内で進めます。各ターン後、短いチェックで達成されたかどうかを確認します。"
@@ -53330,6 +53382,10 @@
         "automation_care": {
           "name": "개선되는 자동화",
           "about": "어시스턴트가 사용자 자동화의 결과를 살펴봅니다: 몇 번 실행 후 더 나은 요청이나 덜 빈번한 일정을 제안하고, 계속 실패하는 프로그램의 수정 버전을 작성합니다. 수락하기 전에는 아무것도 변경되지 않습니다."
+        },
+        "tested_code": {
+          "name": "테스트와 함께 제공되는 코드",
+          "about": "어시스턴트는 보관할 코드를 만들 때 작은 검사를 함께 작성하고, 작동한다고 말하기 전에 이를 실행합니다. 사람마다 자신의 것에 대해 이를 끌 수 있습니다."
         },
         "goals": {
           "name": "목표",
@@ -57319,6 +57375,10 @@
           "name": "أتمتات تتحسن",
           "about": "ينظر المساعد إلى ما قدمته أتمتات الأشخاص لهم: يقترح طلبًا أفضل أو جدولًا أكثر هدوءًا بعد بضع مرات تشغيل، ويكتب نسخة مصححة من برنامج يستمر في الفشل. لا يتغير شيء قبل أن يقبلوا."
         },
+        "tested_code": {
+          "name": "الكود المرفق مع اختباراته",
+          "about": "يكتب المساعد فحوصات صغيرة مع الكود الذي ينشئه ليُحتفظ به، ويشغّلها قبل أن يقول إنه يعمل. يمكن لكل شخص إيقافها لما يخصه."
+        },
         "goals": {
           "name": "الأهداف",
           "about": "يقول الشخص ما يريد تحقيقه، ويستمر المساعد في ذلك دورًا بعد دور، ضمن عدد معين من الأدوار وضمن ميزانيته. بعد كل دور، يقوم فحص قصير بتحديد ما إذا تم تحقيقه."
@@ -61306,6 +61366,10 @@
         "automation_care": {
           "name": "ऑटोमेशन जो बेहतर बनाते हैं",
           "about": "सहायक देखता है कि लोगों के ऑटोमेशनों ने उन्हें क्या दिया: यह कुछ रनों के बाद एक बेहतर अनुरोध या शांत शेड्यूल प्रस्तावित करता है, और एक प्रोग्राम का सही संस्करण लिखता है जो लगातार विफल हो रहा है। जब तक वे स्वीकार नहीं करते, कुछ भी नहीं बदलता।"
+        },
+        "tested_code": {
+          "name": "परीक्षणों के साथ दिया गया कोड",
+          "about": "सहायक रखने के लिए जो कोड बनाता है, उसके साथ छोटी जाँचें लिखता है, और यह कहने से पहले कि यह काम करता है, उन्हें चलाता है। प्रत्येक व्यक्ति अपने लिए इसे बंद कर सकता है।"
         },
         "goals": {
           "name": "लक्ष्य",
@@ -65295,6 +65359,10 @@
           "name": "Yaxşılaşdıran avtomatlaşdırmalar",
           "about": "Köməkçi insanların avtomatlaşdırmalarının onlara nə verdiyinə baxır: bir neçə işləmədən sonra daha yaxşı sorğu və ya daha sakit cədvəl təklif edir və uğursuz olmağa davam edən proqramın düzəldilmiş versiyasını yazır. Onlar qəbul etməyincə heç nə dəyişmir."
         },
+        "tested_code": {
+          "name": "Testləri ilə birlikdə verilən kod",
+          "about": "Köməkçi saxlanılacaq kodla birlikdə kiçik yoxlamalar yazır və işlədiyini söyləməzdən əvvəl onları işə salır. Hər kəs özününkü üçün bunu söndürə bilər."
+        },
         "goals": {
           "name": "Məqsədlər",
           "about": "Bir şəxs nəyə çatmaq istədiyini söyləyir və köməkçi müəyyən sayda dönüş və büdcə çərçivəsində dönüş-dönüş bunun üzərində işləyir. Hər dönüşdən sonra qısa bir yoxlama məqsədə çatılıb-çatılmadığını bildirir."
@@ -69282,6 +69350,10 @@
         "automation_care": {
           "name": "Ավտոմատացումներ, որոնք բարելավվում են",
           "about": "Օգնականը դիտարկում է, թե ինչ են մարդկանց ավտոմատացումները տվել նրանց։ Այն առաջարկում է ավելի լավ հարցում կամ ավելի հանգիստ ժամանակացույց մի քանի գործարկումից հետո և գրում է շարունակաբար ձախողվող ծրագրի ուղղված տարբերակը։ Ոչինչ չի փոխվում, քանի դեռ նրանք չեն ընդունել։"
+        },
+        "tested_code": {
+          "name": "Իր թեստերի հետ տրվող կոդը",
+          "about": "Օգնականը փոքր ստուգումներ է գրում իր ստեղծած կոդի հետ, որը պետք է պահպանվի, և գործարկում է դրանք նախքան կասի, որ այն աշխատում է։ Յուրաքանչյուր անձ կարող է անջատել այն իր սեփականի համար։"
         },
         "goals": {
           "name": "Նպատակներ",
@@ -73271,6 +73343,10 @@
           "name": "ავტომატიზაციები, რომლებიც უმჯობესდებიან",
           "about": "ასისტენტი უყურებს, რა მისცა ადამიანების ავტომატიზაციებმა მათ: ის გვთავაზობს უკეთეს მოთხოვნას ან უფრო მშვიდ გრაფიკს რამდენიმე გაშვების შემდეგ, და წერს შესწორებულ ვერსიას პროგრამისა, რომელიც მუდმივად მარცხდება. არაფერი იცვლება, სანამ ისინი არ მიიღებენ."
         },
+        "tested_code": {
+          "name": "მის ტესტებთან ერთად მოცემული კოდი",
+          "about": "ასისტენტი წერს მცირე შემოწმებებს იმ კოდთან ერთად, რომელსაც ქმნის შესანახად და უშვებს მათ სანამ იტყვის, რომ მუშაობს. თითოეულ ადამიანს შეუძლია გამორთოს ის თავისთვის."
+        },
         "goals": {
           "name": "მიზნები",
           "about": "ადამიანი ამბობს, რისი მიღწევა სურს, და ასისტენტი ინარჩუნებს მას ნაბიჯ-ნაბიჯ, ნაბიჯების გარკვეულ რაოდენობაში და მათ ბიუჯეტში. ყოველი ნაბიჯის შემდეგ მოკლე შემოწმება ამბობს, მიღწეულია თუ არა."
@@ -77258,6 +77334,10 @@
         "automation_care": {
           "name": "Gelişen Otomasyonlar",
           "about": "Asistan, insanların otomasyonlarının onlara ne kazandırdığına bakar: birkaç çalıştırmadan sonra daha iyi bir istek veya daha sakin bir program önerir ve başarısız olmaya devam eden bir programın düzeltilmiş bir sürümünü yazar. Kabul etmeden önce hiçbir şey değişmez."
+        },
+        "tested_code": {
+          "name": "Testleriyle birlikte verilen kod",
+          "about": "Asistan, saklanacak kodla birlikte küçük kontroller yazar ve çalıştığını söylemeden önce bunları çalıştırır. Her kişi kendininkiler için bunu kapatabilir."
         },
         "goals": {
           "name": "Hedefler",
@@ -81247,6 +81327,10 @@
           "name": "Автоматизации, которые улучшаются",
           "about": "Ассистент смотрит, что автоматизации людей им дали: он предлагает лучший запрос или более спокойное расписание после нескольких запусков и пишет исправленную версию программы, которая постоянно даёт сбой. Ничего не меняется, пока они не одобрят."
         },
+        "tested_code": {
+          "name": "Код вместе с его тестами",
+          "about": "Ассистент пишет небольшие проверки вместе с кодом, который создаёт для сохранения, и запускает их, прежде чем сказать, что всё работает. Каждый человек может отключить это для своих."
+        },
         "goals": {
           "name": "Цели",
           "about": "Человек указывает, чего хочет достичь, а ассистент продолжает стремиться к этому ход за ходом, в пределах заданного количества ходов и бюджета. После каждого хода выполняется краткая проверка, достигнута ли цель."
@@ -85234,6 +85318,10 @@
         "automation_care": {
           "name": "Автоматизації, які покращуються",
           "about": "Помічник переглядає, що дали людям їхні автоматизації: він пропонує кращий запит або спокійніший розклад після кількох запусків, і пише виправлену версію програми, яка постійно дає збій. Нічого не змінюється, доки вони не приймуть."
+        },
+        "tested_code": {
+          "name": "Код із тестами",
+          "about": "Помічник пише невеликі перевірки разом із кодом, який створює для збереження, і запускає їх, перш ніж сказати, що все працює. Кожна людина може вимкнути це для себе."
         },
         "goals": {
           "name": "Цілі",

@@ -86,6 +86,7 @@ use crate::self_check::{self, Check, Doing};
 use crate::sight;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
+use crate::tested_code;
 use crate::tiering::{self, Tier};
 use crate::together::{self, Wait};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
@@ -1595,12 +1596,13 @@ async fn work(
             .without(&crate::tools::import_work::ALL);
     }
     // Requests that work together (ADR-0173): not private ones, nor when the person turned it off.
-    let (apart, beside) = {
+    let (apart, beside, tested) = {
         let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let tested = tested_code::on(&mut tx, every_tool).await.map_err(retry)?;
         let apart = together::kept_from(&mut tx, &run).await.map_err(retry)?;
         let beside = together::beside_others(&mut tx, &run).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
-        (apart, beside)
+        (apart, beside, tested)
     };
     let tools = &here.without(apart);
     let main = &models.candidates[models.main_from];
@@ -1810,6 +1812,7 @@ async fn work(
         goes_on,
         holds: true,
         research: run.researching(),
+        tested,
         fast: run.fast,
         clock,
         publish_deltas: true,
@@ -1993,6 +1996,7 @@ pub async fn read(
         goes_on: 0,
         holds: false,
         research: false,
+        tested: false,
         fast: false,
         clock: Clock::from(run),
         publish_deltas: false,
@@ -2322,6 +2326,8 @@ struct AgentLoop<'a> {
     holds: bool,
     /// Deep research is on, as read at the last checkpoint.
     research: bool,
+    /// Code that is kept is given with its tests ([`tested_code`]).
+    tested: bool,
     /// The person wants a quick answer, as read at the last checkpoint (ADR-0286).
     fast: bool,
     clock: Clock,
@@ -2611,8 +2617,15 @@ impl AgentLoop<'_> {
         controls.limits(&self.reliability.limits)
     }
 
-    /// The instructions of this call: the run's, and those of deep research while it is on.
-    fn follow_research(&mut self, controls: &runs::Controls, limits: &RunLimits, turns_done: usize) {
+    /// The instructions of this call: the run's, those of deep research while it is on, and those of code while a tool
+    /// that writes some is offered.
+    fn follow_research(
+        &mut self,
+        controls: &runs::Controls,
+        limits: &RunLimits,
+        turns_done: usize,
+        offered: &BTreeSet<String>,
+    ) {
         self.research = controls.research;
         self.context = if self.fast {
             format!("{}{FAST}", self.base_context)
@@ -2625,6 +2638,12 @@ impl AgentLoop<'_> {
         } else {
             self.base_context.clone()
         };
+        if self.tested
+            && !self.fast
+            && let Some(guide) = tested_code::guide(offered.iter())
+        {
+            self.context.push_str(&guide);
+        }
     }
 
     /// Takes in the tools of a feature turned on for this run (ADR-0091).
@@ -3131,7 +3150,8 @@ impl AgentLoop<'_> {
             if turns_done >= HELPER_TURNS && self.until.is_some_and(|until| Instant::now() >= until) {
                 return self.limit(run, StopRule::HelperTime).await;
             }
-            self.follow_research(&controls, &limits, turns_done);
+            let offered = self.offered_now(&transcript);
+            self.follow_research(&controls, &limits, turns_done, &offered);
             if let Some(end) = self.take_notes(run, &transcript).await? {
                 return Ok(end);
             }
@@ -5918,6 +5938,7 @@ impl AgentLoop<'_> {
             goes_on: self.goes_on,
             holds: self.can_ask || self.holds,
             research: self.research,
+            tested: self.tested,
             fast: self.fast,
             clock: self.clock,
             publish_deltas: false,

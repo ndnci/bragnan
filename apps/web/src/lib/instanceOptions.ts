@@ -111,6 +111,7 @@ export const OPTION_CARDS = {
     "feature_maps",
     "feature_tasks_alone",
     "feature_automation_care",
+    "feature_tested_code",
     "feature_goals",
     "feature_linked_notes",
     "feature_write_together",

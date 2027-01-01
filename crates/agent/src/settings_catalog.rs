@@ -117,6 +117,7 @@ pub const CATALOG: &[Setting] = &[
     setting("requests_together", "agent", "together.setting.label", "The person's requests work together: you see the others, tell one what it needs, wait for the result of another and hand work over to a new one. Off, each works alone.", TOGGLE),
     setting("helpers_talk", "agent", "together.setting.helpers", "The helpers of one request tell each other what they find while they work. Off, each helper only knows which parts the others have.", TOGGLE),
     setting("automation_care", "agent", "automationCare.label", "Bragnan looks after the person's automations: after a few runs it proposes a better request or a calmer schedule, and it writes a corrected version of a program that keeps failing. Nothing changes before they accept.", TOGGLE),
+    setting("tested_code", "agent", "testedCode.label", "Code you write to be kept (a program, an app, a script or a project) is given with its tests, which you run before you say that it works. Off, you may still write some.", TOGGLE),
     setting("sort_files", "agent", "files.tidy.label", "The files you make go to a folder of their own, and those the person sends with a message to another, instead of the top of Files. The person's sorting rules and what they taught by moving files come first; they can rename both folders. Only in their own space. Off: these files stay at the top. It is also in Files, Sorting, with a button that puts away those already there.", TOGGLE),
     setting("memory_tidy", "agent", "memory.tidySetting.label", "What Bragnan does when it looks over the memory at night: `propose`: the person answers each proposal; `apply`: memories that say the same are put together at once, and this can be undone; `off`: nothing. Nothing is ever forgotten without the person.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY }),
     setting("memory_tidy_every", "agent", "memory.tidySetting.every", "How often the memory is looked over: each `day`, `week` or `month`, at night.", Kind::Choice { values: &bragnan_identity::preferences::MEMORY_TIDY_EVERY }),
@@ -324,6 +325,7 @@ impl Snapshot {
             "requests_together" => json!(u.preferences.together),
             "helpers_talk" => json!(u.preferences.helpers_talk),
             "automation_care" => json!(u.preferences.automation_care),
+            "tested_code" => json!(u.preferences.tested_code),
             "sort_files" => json!(u.preferences.sort_files),
             "memory_tidy" => json!(u.preferences.memory_tidy),
             "memory_tidy_every" => json!(u.preferences.memory_tidy_every),
@@ -555,6 +557,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "requests_together"
         | "helpers_talk"
         | "automation_care"
+        | "tested_code"
         | "sort_files"
         | "memory_tidy"
         | "memory_tidy_every"
@@ -715,6 +718,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "automation_care" => {
                     u.preferences = Some(PreferencesUpdate {
                         automation_care: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "tested_code" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        tested_code: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

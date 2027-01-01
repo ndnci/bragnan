@@ -3911,6 +3911,12 @@
     "help": "Efter {$automationAnswers} svar eller {$automationFailures} fejl i træk. Intet ændres, før du accepterer det. Hvert kig er én kort anmodning til din model og tæller i dit budget.",
     "open": "Se mine automationer"
   },
+  "testedCode": {
+    "title": "Kode leveret med sine tests",
+    "about": "Når Bragnan skriver et program, en app, et script eller ændrer et projekt, skriver den også små kontroller af, hvad koden skal gøre, og kører dem, før den siger, at det virker.",
+    "label": "Skriv tests med koden, og kør dem",
+    "help": "Den første prøve viser kun, hvad der sker i dag. Disse kontroller ser på resten, f.eks. den næste dag eller noget, der mangler. Det tager længere tid at skrive, nogle gange dobbelt så lang tid. Når en kontrol fejler, retter Bragnan koden op til {$testRepairs} gange og siger derefter, hvad der stadig fejler. En hurtig beregning har ingen."
+  },
   "secondOpinion": {
     "title": "En anden mening",
     "about": "Nogle handlinger udføres uden at spørge dig: at sende en e-mail, hvor Bragnan handler frit, eller hvad du har tilladt for altid. Lige før sender en kort anmodning til din model, som sammenligner handlingen med, hvad du bad om. Når den ikke passer, spørger Bragnan dig og siger hvorfor. Det kan kun få Bragnan til at spørge mere, aldrig mindre.",
@@ -5576,6 +5582,13 @@
       "withoutAsking": "Uden at spørge dig:",
       "permission": "{label}, {count, plural, one {én gang om dagen} other {op til # gange om dagen}}",
       "showProgram": "Læs programmet ({language})",
+      "showTests": "Læs dets tests",
+      "checks": {
+        "passed": "{count, plural, one {Kontrollen, der er skrevet med det, bestod.} other {De # kontroller, der er skrevet med det, bestod.}}",
+        "failed": "{count, plural, one {# kontrol ud af {all} bestod ikke.} other {# kontroller ud af {all} bestod ikke.}}",
+        "none": "Kontrollerne, der er skrevet med det, kunne ikke starte.",
+        "log": "Hvad kontrollerne udskrev"
+      },
       "untested": "Ikke testet",
       "untestedInfo": "Bragnan har ikke kørt denne version endnu. Du kan stadig læse den og godkende den.",
       "tested": "Test bestået",
@@ -14022,7 +14035,7 @@
       "app_authoring_guide": "Læser vejledningen til at skrive en Bragnan-app, før den laver en til dig: filerne, hvad en app må gøre, dens grænseflade og et komplet eksempel. Den ændrer intet.",
       "app_catalog_install": "Installerer en app fra kataloget for dig. Du ser den nøjagtige liste over tilladelser, den beder om, og godkender den, før noget installeres.",
       "app_catalog_search": "Søger i app-kataloget efter en app, der gør hvad du har brug for, med dens beskrivelse, dens nyeste version og om du allerede har den. Den installerer intet.",
-      "app_draft_build": "Kontrollerer en app, den skriver til dig, kører dens tests isoleret og tager billeder af dens grænseflade. Fejl returneres, så appen kan rettes; intet installeres.",
+      "app_draft_build": "Kontrollerer en app, den skriver til dig, kører dens tests isoleret og tager billeder af dens grænseflade. Fejl returneres, så appen kan rettes; intet installeres. Hvert værktøj i appen skal have en test, medmindre du har slået kode leveret med sine tests fra.",
       "app_draft_install": "Installerer en app, den har skrevet, kun for dig og markeret som kladde, når dens tests består. Du ser de tilladelser, appen beder om, og godkender dem først.",
       "app_draft_publish": "Sender en app, der er lavet med dig, til det offentlige katalog, underskrevet med din udgivernøgle. Anmeldere tjekker den, før andre kan installere den; en app, der indeholder noget, der ligner en hemmelighed, afvises, og du godkender hver indsendelse.",
       "app_draft_read": "Viser de apps, der skrives til dig, eller læser filerne i en af dem og resultatet af dens sidste test.",
@@ -14054,7 +14067,7 @@
       "change_automation": "Ændrer navnet, anmodningen, tiden eller ordene i en automatisering, om du kun hører om det nye, om den går forbi grænserne for én anmodning, eller sætter den på pause og tænder den igen. Du ser, hvad den var, og hvad den bliver, og godkender hver ændring, før den foretages. Den godkender aldrig et program og accepterer aldrig på dine vegne en ændring, som Bragnan foreslår.",
       "finish_later": "En automatisering, der skal vente på et bedre tidspunkt, f.eks. om morgenen, tager sit arbejde op igen på det tidspunkt, inden for {$putOffDays} dage. Den beholder de samme tilladelser og det samme budget og opretter aldrig en ny automatisering. Det samme arbejde kan udsættes {$putOffTimes} gange i træk. Det, der venter, står i automatiseringens historik, hvor du kan starte det nu eller annullere det.",
       "set_morning_brief": "Indstiller tidspunktet og dagene for dit morgenoverblik, hvad det ser på (kalender, opgaver, påmindelser, e-mail, Bragnans indbakke), hvad du ønsker mere af, og om det går forbi grænserne for én anmodning, eller sætter det på pause. Der er ét for hver person. Du godkender hver ændring, før den gælder, og hvert overblik er en anmodning til din model. Det fjerner aldrig dit overblik eller dets historik: det gør du på dets skærm.",
-      "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Det kan også bruge Bragnan af sig selv: læse eller udfylde en af dine tabeller, oprette en opgave, læse en fil, kalde en tjeneste, du har tilknyttet. Hver af disse er listet på kortet, du godkender, med hvor mange gange om dagen for det, der forlader Bragnan, og det kan intet andet: aldrig slette for altid, betale, åbne din boks eller ændre dine indstillinger. Du læser programmet og godkender det, før det nogensinde kører.",
+      "create_automation_script": "Skriver et lille program, der holder øje med noget for dig, såsom en pris, et lager eller nye jobtilbud, og kører af sig selv efter en tidsplan. Det kører isoleret og når kun de listede websteder. Når det har brug for installeret software, filer der bliver liggende eller mere end et minut, kører det ved siden af dit værksted, som det kan læse og aldrig ændre. Det kan også bruge Bragnan af sig selv: læse eller udfylde en af dine tabeller, oprette en opgave, læse en fil, kalde en tjeneste, du har tilknyttet. Hver af disse er listet på kortet, du godkender, med hvor mange gange om dagen for det, der forlader Bragnan, og det kan intet andet: aldrig slette for altid, betale, åbne din boks eller ændre dine indstillinger. Du læser programmet og godkender det, før det nogensinde kører. Det leveres med små kontroller af, hvad det skal gøre, som du også kan læse.",
       "create_credential": "Forbereder en ny konto på et websted: laver en stærk adgangskode på serveren og gemmer login i din boks. Modellen ser aldrig adgangskoden; den kan kun få den udfyldt på det pågældende websted.",
       "create_reminder": "Minder dig om noget på det tidspunkt, du angiver, én gang eller hver dag, hverdag, uge eller måned. Det ankommer under Påmindelser og på din telefon og chats, når de er tilsluttet.",
       "create_task": "Tilføjer en opgave for dig med noter, en dato, en prioritet, en liste, etiketter, en påmindelse eller en overordnet opgave. En opgave, du ikke bad om, bliver kun foreslået: den venter i din indbakke, indtil du accepterer den.",
@@ -14121,7 +14134,7 @@
       "show_in_app": "Viser dig, hvor noget er i Bragnan: åbner den rigtige skærm og fremhæver knappen eller indstillingen med et par ord ved siden af. Den klikker aldrig for dig.",
       "view_help": "Læser i Bragnan selv, hvordan et diagram, en tabel, et diagram, et kort, en formular eller en anden tegning skrives, før det sættes ind i et svar. Det læser intet af dit, sender intet og ændrer intet.",
       "request_feature": "Når din anmodning har brug for noget, der er slået fra eller ikke opsat her (kørsel af kode, internetadgang til programmer, browseren, apps i Rust, værkstedet, websøgning, stemme, en chat-app, et videnskabssæt), spørger den efter det i stedet for at give op. Du godkender hver gang. Hvis du er administrator, aktiverer godkendelse en funktion i kodesandkassen for alle på denne Bragnan; for de andre giver den dig linket til deres skærm. Hvis du ikke er, modtager dine administratorer anmodningen med den viste begrundelse og beslutter. Den kan aldrig slå noget til af sig selv.",
-      "test_automation_script": "Prøver programmet for en automatisering én gang, isoleret og kun med adgang til sine egne sider, for at se hvad det ville gøre. Det, det bruger i Bragnan, læses faktisk, og bliver aldrig ændret eller sendt: du ser, hvad det ville have gjort. Ingen underrettes, og intet gemmes.",
+      "test_automation_script": "Prøver programmet for en automatisering én gang, isoleret og kun med adgang til sine egne sider, for at se hvad det ville gøre. Ingen underrettes, og intet gemmes. Derefter skrives der små kontroller til programmet, som gemmes sammen med det. De tilgår ingen hjemmeside og kører uden at spørge dig.",
       "update_automation_script": "Skriver en ny version af programmet for en automatisering. Den venter på din godkendelse, og den version du godkendte før, fortsætter med at køre indtil da.",
       "update_plan": "Skriver trinene for en længere opgave, som du følger på skærmen, og markerer dem eller ændrer dem efterhånden som arbejdet skrider frem. Den handler ikke på noget andet.",
       "update_task": "Ændrer en af dine opgaver: titel, noter, status, prioritet, dato, fremskridt eller liste. En opgave, der venter på andre, kan ikke markeres som færdig før dem.",
@@ -15428,6 +15441,12 @@
         "about": "Assistenten ser på, hvad folks automationer har givet dem: den foreslår en bedre anmodning eller en roligere tidsplan efter nogle få kørsler og skriver en rettet version af et program, der bliver ved med at fejle. Intet ændres, før de accepterer.",
         "value_on": "Til: bedre automationer foreslås, og programmer, der fejler, repareres",
         "value_off": "Fra: en automation ændres kun, når dens ejer ændrer den eller beder om det"
+      },
+      "feature_tested_code": {
+        "name": "Kode leveret med sine tests",
+        "about": "Assistenten skriver små kontroller med den kode, den laver, som skal gemmes, og kører dem, før den siger, at det virker. Hver person kan slå det fra for sine egne.",
+        "value_on": "Til: kode leveres med sine tests",
+        "value_off": "Fra: ingen får tests, medmindre de beder om det"
       },
       "feature_goals": {
         "name": "Mål",

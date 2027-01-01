@@ -219,6 +219,10 @@ fn broken(a: &Automation, v: &Version, faults: &[Fault]) -> String {
         v.language,
         quoted(&v.code, scripts::MAX_CODE),
     );
+    if let Some(tests) = &v.tests {
+        let tests = quoted(tests, scripts::MAX_CODE);
+        out.push_str(&format!("Its tests, which must still pass:\n{tests}\n"));
+    }
     // A program that fails the same way every time says it once.
     for same in faults.chunk_by(|a, b| a == b) {
         let (code, log) = &same[0];
@@ -342,6 +346,8 @@ pub async fn look(
             let draft = Draft {
                 language: v.language.clone(),
                 code,
+                // What it must do has not changed.
+                tests: v.tests.clone(),
                 sites: v.sites.clone(),
                 summary: v.summary.clone(),
                 wake_prompt: v.wake_prompt.clone(),

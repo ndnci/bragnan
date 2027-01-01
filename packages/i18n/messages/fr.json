@@ -3911,6 +3911,12 @@
     "help": "Après {$automationAnswers} réponses, ou {$automationFailures} échecs consécutifs. Rien ne change avant que vous n’acceptiez. Chaque examen est une courte requête à votre modèle et compte dans votre budget.",
     "open": "Voir mes automatisations"
   },
+  "testedCode": {
+    "title": "Du code livré avec ses tests",
+    "about": "Quand Bragnan écrit un programme, une app, un script ou modifie un projet, il écrit aussi de petites vérifications de ce que le code doit faire, et les lance avant de dire que ça marche.",
+    "label": "Écrire des tests avec le code, et les lancer",
+    "help": "Le premier essai ne montre que ce qui se passe aujourd’hui. Ces vérifications regardent le reste, comme le lendemain ou une information qui manque. L’écriture prend plus de temps, parfois deux fois plus. Quand une vérification échoue, Bragnan corrige le code jusqu’à {$testRepairs} fois, puis dit ce qui échoue encore. Un calcul rapide n’en a pas."
+  },
   "secondOpinion": {
     "title": "Un deuxième avis",
     "about": "Certaines actions se déroulent sans vous demander : envoyer un e-mail là où Bragnan agit librement, ou faire ce que vous avez autorisé pour de bon. Juste avant, une brève demande à votre modèle compare l’action avec ce que vous avez demandé. Si elle n’y correspond pas, Bragnan vous pose la question et dit pourquoi. Bragnan ne peut ainsi que demander plus souvent, jamais moins.",
@@ -5576,6 +5582,13 @@
       "withoutAsking": "Sans vous demander :",
       "permission": "{label}, {count, plural, one {une fois par jour} other {jusqu’à # fois par jour}}",
       "showProgram": "Lire le programme ({language})",
+      "showTests": "Lire ses tests",
+      "checks": {
+        "passed": "{count, plural, one {La vérification écrite avec lui a réussi.} other {Les # vérifications écrites avec lui ont réussi.}}",
+        "failed": "{count, plural, one {# vérification sur {all} a échoué.} other {# vérifications sur {all} ont échoué.}}",
+        "none": "Les vérifications écrites avec lui n’ont pas pu démarrer.",
+        "log": "Ce que les vérifications ont affiché"
+      },
       "untested": "Pas testé",
       "untestedInfo": "Bragnan n’a pas encore lancé cette version. Vous pouvez quand même la lire et l’approuver.",
       "tested": "Test réussi",
@@ -14022,7 +14035,7 @@
       "app_authoring_guide": "Lit le guide de création d’une app Bragnan avant d’en écrire une pour vous : les fichiers, ce qu’une app peut faire, son interface et un exemple complet. Ne change rien.",
       "app_catalog_install": "Installe pour vous une app du catalogue. Vous voyez la liste exacte des permissions qu’elle demande et vous l’approuvez avant toute installation.",
       "app_catalog_search": "Cherche dans le catalogue une app qui fait ce dont vous avez besoin, avec sa description, sa dernière version et si vous l’avez déjà. N’installe rien.",
-      "app_draft_build": "Vérifie une app en cours d’écriture pour vous, lance ses tests de façon isolée et prend des images de son interface. Les erreurs servent à corriger l’app ; rien n’est installé.",
+      "app_draft_build": "Vérifie une app en cours d’écriture pour vous, lance ses tests de façon isolée et prend des images de son interface. Les erreurs servent à corriger l’app ; rien n’est installé. Chaque outil de l’app a besoin d’un test, sauf si vous avez désactivé le code livré avec ses tests.",
       "app_draft_install": "Installe une app écrite par Bragnan, pour vous seul et marquée comme brouillon, une fois ses tests réussis. Vous voyez d’abord les permissions demandées et vous les approuvez.",
       "app_draft_publish": "Envoie au catalogue public une app faite avec vous, signée avec votre clé d’éditeur. Des relecteurs la vérifient avant que d’autres puissent l’installer, une app qui contient ce qui ressemble à un secret est refusée, et vous approuvez chaque envoi.",
       "app_draft_read": "Liste les apps en cours d’écriture pour vous, ou lit les fichiers de l’une d’elles et le résultat de ses derniers tests.",
@@ -14054,7 +14067,7 @@
       "change_automation": "Modifie le nom, la demande, l’heure ou les mots d’une automatisation, que vous ne soyez informé que de ce qui est nouveau, qu’elle dépasse les limites d’une demande, ou la met en pause et la réactive. Vous voyez ce qu’elle était et ce qu’elle devient, et approuvez chaque changement avant qu’il soit effectué. Il n’approuve jamais un programme et n’accepte jamais pour vous un changement que Bragnan propose.",
       "finish_later": "Une automatisation qui doit attendre un moment plus propice, comme le matin, reprend son travail à ce moment-là, dans un délai de {$putOffDays} jours. Elle conserve les mêmes autorisations et le même budget, et ne crée jamais une autre automatisation. Le même travail peut être reporté {$putOffTimes} fois de suite. Ce qui est en attente se trouve dans l’historique de l’automatisation, où vous pouvez le démarrer maintenant ou l’annuler.",
       "set_morning_brief": "Définit l’heure et les jours de votre résumé du matin, ce qu’il examine (calendrier, tâches, rappels, e-mails, la boîte de réception de Bragnan), ce que vous voulez de plus, et s’il dépasse les limites d’une demande, ou le met en pause. Il y en a un pour chaque personne. Vous approuvez chaque changement avant qu’il s’applique, et chaque résumé est une demande à votre modèle. Il ne supprime jamais votre résumé ni son historique : vous le faites sur son écran.",
-      "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et s’exécute tout seul selon un planning. Il s’exécute de manière isolée et n’accède qu’aux sites listés. Lorsqu’il a besoin de logiciels installés, de fichiers persistants ou de plus d’une minute, il s’exécute à côté de votre atelier, qu’il peut lire sans jamais le modifier. Il peut aussi utiliser Bragnan tout seul : lire ou remplir un de vos tableaux, créer une tâche, lire un fichier, appeler un service que vous avez connecté. Chacune de ces actions figure sur la carte que vous approuvez, avec le nombre de fois par jour pour ce qui sort de Bragnan, et il ne peut rien faire d’autre : jamais supprimer définitivement, payer, ouvrir votre coffre ni modifier vos réglages. Vous lisez le programme et l’approuvez avant sa première exécution.",
+      "create_automation_script": "Écrit un petit programme qui surveille quelque chose pour vous, comme un prix, un stock ou de nouvelles offres d’emploi, et s’exécute tout seul selon un planning. Il s’exécute de manière isolée et n’accède qu’aux sites listés. Lorsqu’il a besoin de logiciels installés, de fichiers persistants ou de plus d’une minute, il s’exécute à côté de votre atelier, qu’il peut lire sans jamais le modifier. Il peut aussi utiliser Bragnan tout seul : lire ou remplir un de vos tableaux, créer une tâche, lire un fichier, appeler un service que vous avez connecté. Chacune de ces actions figure sur la carte que vous approuvez, avec le nombre de fois par jour pour ce qui sort de Bragnan, et il ne peut rien faire d’autre : jamais supprimer définitivement, payer, ouvrir votre coffre ni modifier vos réglages. Vous lisez le programme et l’approuvez avant sa première exécution. Il vient avec de petites vérifications de ce qu’il doit faire, que vous pouvez lire aussi.",
       "create_credential": "Prépare un nouveau compte sur un site : crée un mot de passe solide sur le serveur et garde l’identifiant dans votre coffre. Le modèle ne voit jamais le mot de passe ; il peut seulement le faire remplir sur ce site.",
       "create_reminder": "Vous rappelle quelque chose à l’heure donnée, une fois ou chaque jour, jour ouvré, semaine ou mois. Le rappel arrive dans Rappels, et sur votre téléphone et vos messageries s’ils sont connectés.",
       "create_task": "Ajoute une tâche pour vous, avec des notes, une date, une priorité, une liste, des étiquettes, un rappel ou une tâche parente. Une tâche que vous n’avez pas demandée est seulement proposée : elle attend votre accord dans la boîte de réception.",
@@ -14121,7 +14134,7 @@
       "show_in_app": "Vous montre où se trouve quelque chose dans Bragnan : ouvre le bon écran et met en évidence le bouton ou le réglage, avec quelques mots à côté. Ne clique jamais à votre place.",
       "view_help": "Lit, dans Bragnan lui-même, comment un graphique, un tableau, un diagramme, une carte, un formulaire ou un autre dessin est écrit avant de le placer dans une réponse. Il ne lit rien de vôtre, n’envoie rien et ne change rien.",
       "request_feature": "Lorsque votre demande nécessite quelque chose qui est désactivé ou non configuré ici (exécution de code, accès Internet pour les programmes, le navigateur, les apps en Rust, l’atelier, la recherche Web, la voix, une app de chat, un kit scientifique), elle le demande au lieu d’abandonner. Vous approuvez à chaque fois. Si vous êtes administrateur, l’approbation active une fonctionnalité du bac à sable de code pour tous les utilisateurs de ce Bragnan ; pour les autres, elle vous donne le lien vers leur écran. Si vous ne l’êtes pas, vos administrateurs reçoivent la demande avec la raison affichée et décident. Elle ne peut jamais activer quoi que ce soit par elle-même.",
-      "test_automation_script": "Essaie une fois le programme d’une automatisation, de façon isolée et avec accès à ses seuls sites, pour voir ce qu’il ferait. Ce qu’il utilise dans Bragnan est lu pour de vrai, et jamais modifié ni envoyé : vous voyez ce qu’il aurait fait. Personne n’est prévenu et rien n’est gardé.",
+      "test_automation_script": "Essaie une fois le programme d’une automatisation, de façon isolée et avec accès à ses seuls sites, pour voir ce qu’il ferait. Personne n’est prévenu et rien n’est gardé. De petites vérifications sont ensuite écrites avec le programme et gardées avec lui. Elles n’accèdent à aucun site et se lancent sans rien vous demander.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation. Elle attend votre accord, et la version approuvée auparavant continue de tourner jusque-là.",
       "update_plan": "Écrit les étapes d’un travail plus long, que vous suivez à l’écran, et les coche ou les change au fil de l’avancement. N’agit sur rien d’autre.",
       "update_task": "Modifie une de vos tâches : titre, notes, statut, priorité, date, avancement ou liste. Une tâche qui en attend d’autres ne peut pas être terminée avant elles.",
@@ -15428,6 +15441,12 @@
         "about": "L’assistant examine ce que les automatisations des personnes leur ont apporté : il propose une meilleure demande ou un calendrier plus calme après quelques exécutions, et écrit une version corrigée d’un programme qui échoue constamment. Rien ne change avant qu’elles n’acceptent.",
         "value_on": "Activé : de meilleures automatisations sont proposées, et les programmes qui échouent sont réparés",
         "value_off": "Désactivé : une automatisation ne change que lorsque son propriétaire la modifie ou le demande"
+      },
+      "feature_tested_code": {
+        "name": "Du code livré avec ses tests",
+        "about": "L’assistant écrit de petites vérifications avec le code destiné à être gardé, et les lance avant de dire que ça marche. Chaque personne peut choisir de s’en passer.",
+        "value_on": "Activé : le code vient avec ses tests",
+        "value_off": "Désactivé : pas de tests, sauf si on les demande"
       },
       "feature_goals": {
         "name": "Objectifs",
