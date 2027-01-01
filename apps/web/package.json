@@ -26,7 +26,7 @@
     "@bragnan/wake": "workspace:*",
     "@dnd-kit/core": "6.3.1",
     "@fontsource/stix-two-math": "6.0.0",
-    "@formatjs/intl-datetimeformat": "8.2.3",
+    "@formatjs/intl-datetimeformat": "9.0.1",
     "@formatjs/intl-displaynames": "8.0.7",
     "@formatjs/intl-listformat": "9.1.4",
     "@formatjs/intl-numberformat": "11.0.0",
