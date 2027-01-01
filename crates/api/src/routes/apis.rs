@@ -1296,6 +1296,8 @@ pub async fn delete(
 pub struct OperationsQuery {
     /// A few words; all of them without it.
     pub q: Option<String>,
+    /// Only those with this method, such as `GET`.
+    pub method: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -1317,8 +1319,9 @@ pub async fn operations(
 ) -> ApiResult<Json<OperationsDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     store::get(&mut tx, id).await?;
+    let method = q.method.map(|m| m.to_ascii_uppercase());
     let q: String = q.q.unwrap_or_default().chars().take(200).collect();
-    let (rows, total) = store::search(&mut tx, id, &q, PAGE).await?;
+    let (rows, total) = store::search(&mut tx, id, &q, method.as_deref(), PAGE).await?;
     tx.commit().await.map_err(db_err)?;
     let operations = rows
         .into_iter()

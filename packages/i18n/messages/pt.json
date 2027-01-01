@@ -14207,7 +14207,7 @@
       "list_data_copies": "Lê a lista das suas próprias cópias: de qual serviço, para qual tabela, quantas linhas, o que ela espera e o que não pôde ser mantido. Não altera nada.",
       "list_pages": "Lê os nomes das suas páginas e, para uma delas, o que cada widget mostra: o seu tipo, o seu título, as primeiras palavras de uma nota ou de uma resposta fixada. Não altera nada e nunca vê as páginas de outra pessoa.",
       "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca por trás dela uma das suas imagens ou uma fotografia pronta ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pedir. Quando outros veem a página, pergunta-se-lhe primeiro. O que a página era antes fica no seu Histórico durante {$pageVersionDays} dias, e o utilizador ou o Bragnan podem repô-la. Eliminar uma página é outra ação, que pergunta ao utilizador de cada vez. Não pode mostrar lá nada que o próprio utilizador não conseguisse abrir.",
-      "change_page_data": "Cria, altera ou elimina os dados que os widgets das suas páginas partilham, como um número de convidados, uma data, uma cidade ou um total calculado a partir de uma tabela, quando o pedir. Todos os widgets que o usam acompanham, em todas as suas páginas. Quando outros veem uma destas páginas, é-lhe perguntado primeiro. Os dados que elimina desaparecem para sempre. Numa página que alguém partilha consigo, só altera o valor dos dados, quando pode alterar essa página.",
+      "change_page_data": "Cria, altera ou elimina os dados que os widgets das suas páginas partilham, como um número de convidados, uma data, uma cidade ou um total calculado a partir de uma tabela, quando o pedir. Também pode fazer uma leitura numa API que ligou, com a sua chave, enquanto tiver uma página aberta que a mostre: se escolheu ser perguntado antes de uma API ser lida, aguarda até premir Ler agora. Todo o widget que a utiliza segue, em todas as suas páginas. Quando outros veem uma destas páginas, é perguntado primeiro. Os dados que elimina perdem-se para sempre. Numa página que alguém partilha consigo, só altera o valor dos dados, quando pode alterar essa página.",
       "list_spaces": "Lê os nomes dos seus espaços partilhados, quem está neles com o seu endereço de e-mail e função, e os convites que aguardam resposta. Não altera nada.",
       "change_space": "Cria um espaço partilhado só consigo, ou dá um novo nome a um espaço que administra. Todos num espaço veem o seu nome, por isso um novo nome pergunta-lhe primeiro, tal como Bragnan pergunta antes de agir. Nunca elimina um espaço: faz isso no ecrã do espaço.",
       "change_space_people": "Convida pessoas pelo endereço de e-mail, altera a função de alguém num espaço, remove alguém ou cancela um convite. Pergunta-lhe a cada vez, com cada nome e cada função, mesmo numa conversa em que aceita tudo de antemão. Funciona apenas nos espaços que administra. Um e-mail com uma ligação é enviado a cada pessoa convidada; Bragnan nunca vê essa ligação. Nunca torna alguém proprietário e nunca faz isso a partir de uma automação.",
@@ -17889,7 +17889,9 @@
       "htmlAlone": "O código fica como está agora: não carrega nada de outro lugar. As definições dele podem mudar isso mais tarde.",
       "htmlOutside": "O código pode carregar imagens, scripts e figuras de outros sites, por uma ligação segura. Ainda assim, não consegue ler a sua conta.",
       "keepChange": "Mantenha a página como Bragnan a deixou e oculte esta mensagem. O histórico ainda pode revertê-la.",
-      "goBack": "O nome, a aparência e os widgets da página voltam a ser o que eram antes desta alteração. O que está marcado continua marcado, e pode desfazer isso."
+      "goBack": "O nome, a aparência e os widgets da página voltam a ser o que eram antes desta alteração. O que está marcado continua marcado, e pode desfazer isso.",
+      "dataTry": "Consulta a API uma vez, com a sua chave, e mostra o que ela responde. Apenas lê: nada muda lá e nada é guardado ainda.",
+      "dataRead": "Consulta a API imediatamente em vez de esperar pela próxima vez. Apenas lê."
     },
     "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
     "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero.",
@@ -18667,12 +18669,14 @@
       "ways": {
         "typed": "Introduzido",
         "formula": "Uma fórmula",
-        "table": "Uma tabela"
+        "table": "Uma tabela",
+        "api": "Uma API"
       },
       "waysAbout": {
         "typed": "Introduz-se aqui ou num widget.",
         "formula": "É calculado a partir dos seus outros dados e acompanha-os.",
-        "table": "Conta as linhas de uma tabela ou soma uma das suas colunas, sempre atualizado."
+        "table": "Conta as linhas de uma tabela ou soma uma das suas colunas, sempre atualizado.",
+        "api": "É lida numa API que ligou, como a de uma estação meteorológica ou da sua loja, e mantida atualizada."
       },
       "formula": "Fórmula",
       "formulaAbout": "Por exemplo price * guests. Também: round, min, max, avg, if e today para o dia atual. Uma data é um número de dias: duas datas são subtraídas.",
@@ -18733,7 +18737,37 @@
       "whereNone": "Nenhum dado desta página corresponde a uma coluna desta tabela.",
       "whereColumn": "Coluna da condição {n}",
       "whereValue": "Dados da condição {n}",
-      "whereRemove": "Remover condição {n}"
+      "whereRemove": "Remover condição {n}",
+      "api": {
+        "badge": "De uma API",
+        "badgeAbout": "É lida numa API que ligou, apenas enquanto tiver uma página aberta que a mostre. Não é introduzida manualmente.",
+        "which": "API",
+        "whichChoose": "Escolha uma API",
+        "none": "Ainda não há nenhuma API ligada.",
+        "connect": "Ligar uma API",
+        "documented": "Endereços que documenta",
+        "documentedAbout": "Escolha um para preencher o endereço abaixo. Substitua o que está entre chaves pelo seu.",
+        "documentedChoose": "Escolha um endereço",
+        "documentedNone": "Nenhum endereço corresponde. Tente outras palavras ou introduza-o abaixo.",
+        "path": "Endereço nesta API",
+        "pathAbout": "O que vem depois do endereço da API, por exemplo /v1/stations/12?units=metric. Apenas é lido.",
+        "try": "Experimentar",
+        "part": "O que é mostrado",
+        "partAbout": "Tudo o que a API respondeu que se adequa. Escolha um.",
+        "partChoose": "Escolha um valor",
+        "partNone": "Nada nesta resposta se adequa. Escolha outro endereço ou outro tipo de dados.",
+        "whole": "A resposta inteira",
+        "every": "Ler novamente",
+        "everyAbout": "Apenas enquanto tiver uma página aberta que a mostre. Quem vê a página recebe o que foi lido por último.",
+        "read": "Lido {when}",
+        "never": "Ainda não lido",
+        "now": "Ler agora",
+        "stopped": "Falhou várias vezes: não é lida novamente até o pedir.",
+        "ask": "Bragnan escreveu este endereço. Escolheu ser perguntado antes de uma API ser lida.",
+        "nothingThere": "{api} respondeu, mas já não tem nada neste lugar. Altere estes dados para escolher outro.",
+        "old": "Isto não pôde ser lido novamente. O que vê pode estar desatualizado.",
+        "yourApi": "A API"
+      }
     },
     "map": {
       "places": "Lugares deste mapa",

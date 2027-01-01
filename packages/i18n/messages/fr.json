@@ -14207,7 +14207,7 @@
       "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
       "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque widget : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne change rien et ne voit jamais les pages de quelqu’un d’autre.",
       "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, place l’une de vos images ou une photo toute prête derrière elle ou la retire, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Lorsque d’autres personnes voient la page, vous êtes consulté en premier. Ce qu’était la page auparavant reste dans son Historique pendant {$pageVersionDays} jours, et vous ou Bragnan pouvez le restaurer. Supprimer une page est une autre action, qui vous demande confirmation à chaque fois. Elle ne peut y afficher quoi que ce soit que vous ne puissiez ouvrir vous-même.",
-      "change_page_data": "Crée, modifie ou supprime les données que partagent les widgets de vos pages, comme un nombre d’invités, une date, une ville ou un total calculé à partir d’un tableau, lorsque vous le demandez. Chaque widget qui l’utilise suit, sur toutes vos pages. Lorsque d’autres voient l’une de ces pages, on vous demande d’abord. Les données qu’il supprime sont perdues définitivement. Sur une page que quelqu’un partage avec vous, il ne modifie que la valeur des données, lorsque vous pouvez modifier cette page.",
+      "change_page_data": "Crée, modifie ou supprime les données que les widgets de vos pages partagent, comme un nombre d’invités, une date, une ville ou un total calculé à partir d’un tableau, lorsque vous le demandez. Une donnée peut aussi être lue dans une API que vous avez connectée, avec votre clé, pendant que vous avez une page ouverte qui l’affiche : si vous avez choisi qu’on vous demande avant de lire une API, elle attend que vous appuyiez sur Lire maintenant. Chaque widget qui l’utilise suit, sur toutes vos pages. Lorsque d’autres voient une de ces pages, on vous demande d’abord. Les données qu’il supprime sont perdues définitivement. Sur une page que quelqu’un partage avec vous, il ne change que la valeur des données, lorsque vous pouvez modifier cette page.",
       "list_spaces": "Lit les noms de vos espaces partagés, les personnes qui en font partie avec leur adresse e-mail et leur rôle, ainsi que les invitations en attente de réponse. Il ne modifie rien.",
       "change_space": "Crée un espace partagé où vous êtes seul, ou donne un nouveau nom à un espace que vous administrez. Toutes les personnes d’un espace voient son nom, c’est pourquoi un nouveau nom vous est d’abord demandé, comme Bragnan le fait avant d’agir. Il ne supprime jamais un espace : vous le faites depuis son écran.",
       "change_space_people": "Invite des personnes par leur adresse e-mail, modifie le rôle de quelqu’un dans un espace, retire quelqu’un ou annule une invitation. Il vous demande à chaque fois, avec chaque nom et chaque rôle, même dans une conversation où vous acceptez tout à l’avance. Il fonctionne uniquement dans les espaces que vous administrez. Un e-mail contenant un lien est envoyé à chaque personne invitée ; Bragnan ne voit jamais ce lien lui-même. Il ne nomme jamais quelqu’un propriétaire et ne fait jamais cela depuis une automatisation.",
@@ -17889,7 +17889,9 @@
       "htmlAlone": "Le code reste tel qu’il est maintenant : il ne charge rien d’ailleurs. Ses réglages peuvent changer cela plus tard.",
       "htmlOutside": "Le code peut charger des images, des scripts et des chiffres depuis d’autres sites, sur une connexion sécurisée. Il ne peut toujours pas lire votre compte.",
       "keepChange": "Laisse la page telle que Bragnan l’a modifiée et masque ce message. L’historique permet encore de revenir en arrière.",
-      "goBack": "Le nom, l’apparence et les widgets de la page redeviennent ce qu’ils étaient avant cette modification. Ce qui est coché reste coché, et vous pouvez annuler cette action."
+      "goBack": "Le nom, l’apparence et les widgets de la page redeviennent ce qu’ils étaient avant cette modification. Ce qui est coché reste coché, et vous pouvez annuler cette action.",
+      "dataTry": "Interroge l’API une fois, avec votre clé, et affiche ce qu’elle répond. Il ne fait que lire : rien ne change là-bas, et rien n’est encore enregistré.",
+      "dataRead": "Interroge l’API immédiatement au lieu d’attendre la prochaine fois. Il ne fait que lire."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -18667,12 +18669,14 @@
       "ways": {
         "typed": "Saisi",
         "formula": "Une formule",
-        "table": "Un tableau"
+        "table": "Un tableau",
+        "api": "Une API"
       },
       "waysAbout": {
         "typed": "Vous le saisissez ici ou dans un widget.",
         "formula": "Il est calculé à partir de vos autres données et les suit.",
-        "table": "Il compte les lignes d’un tableau ou additionne l’une de ses colonnes, toujours à jour."
+        "table": "Il compte les lignes d’un tableau ou additionne l’une de ses colonnes, toujours à jour.",
+        "api": "Elle est lue dans une API que vous avez connectée, comme celle d’une station météo ou de votre boutique, et tenue à jour."
       },
       "formula": "Formule",
       "formulaAbout": "Par exemple price * guests. Également : round, min, max, avg, if, et today pour le jour actuel. Une date est un nombre de jours : on soustrait deux dates.",
@@ -18733,7 +18737,37 @@
       "whereNone": "Aucune donnée de cette page ne correspond à une colonne de ce tableau.",
       "whereColumn": "Colonne de la condition {n}",
       "whereValue": "Donnée de la condition {n}",
-      "whereRemove": "Supprimer la condition {n}"
+      "whereRemove": "Supprimer la condition {n}",
+      "api": {
+        "badge": "Depuis une API",
+        "badgeAbout": "Elle est lue dans une API que vous avez connectée, uniquement pendant que vous avez une page ouverte qui l’affiche. Elle n’est pas saisie.",
+        "which": "API",
+        "whichChoose": "Choisir une API",
+        "none": "Aucune API n’est encore connectée.",
+        "connect": "Connecter une API",
+        "documented": "Adresses de sa documentation",
+        "documentedAbout": "Choisissez-en une pour remplir l’adresse ci-dessous. Remplacez ce qui est entre accolades par votre valeur.",
+        "documentedChoose": "Choisir une adresse",
+        "documentedNone": "Aucune adresse ne correspond. Essayez d’autres mots ou saisissez-la ci-dessous.",
+        "path": "Adresse dans cette API",
+        "pathAbout": "Ce qui suit l’adresse de l’API, par exemple /v1/stations/12?units=metric. Elle est uniquement lue.",
+        "try": "Essayer",
+        "part": "Ce qui est affiché",
+        "partAbout": "Tout ce que l’API a répondu et qui convient. Choisissez une valeur.",
+        "partChoose": "Choisir une valeur",
+        "partNone": "Rien dans cette réponse ne convient. Choisissez une autre adresse, ou un autre type de données.",
+        "whole": "La réponse entière",
+        "every": "La relire",
+        "everyAbout": "Uniquement pendant que vous avez une page ouverte qui l’affiche. Les autres qui voient la page obtiennent ce qui a été lu en dernier.",
+        "read": "Lue {when}",
+        "never": "Pas encore lue",
+        "now": "Lire maintenant",
+        "stopped": "Elle a échoué plusieurs fois : elle n’est plus relue jusqu’à ce que vous le demandiez.",
+        "ask": "Bragnan a écrit cette adresse. Vous avez choisi qu’on vous demande avant de lire une API.",
+        "nothingThere": "{api} a répondu, mais n’a plus rien à cet endroit. Modifiez cette donnée pour choisir un autre endroit.",
+        "old": "Cela n’a pas pu être relu. Ce que vous voyez peut être ancien.",
+        "yourApi": "L’API"
+      }
     },
     "map": {
       "places": "Lieux de cette carte",

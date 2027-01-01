@@ -11,6 +11,7 @@ import { Actions, Badge, Button, IconButton, Note, Notice, Screen } from "../kit
 import { Segments } from "../Segments";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
+import { ReadingOf } from "./ApiFields";
 import { Refused, usePageData, useWriteValue } from "./data";
 import { History } from "./History";
 import { PageForm } from "./PageForm";
@@ -151,7 +152,7 @@ function Value({
           )}
         </View>
         <View style={styles.side}>
-          {value.source && <Badge tone="muted">{t("workedOut")}</Badge>}
+          {value.source && <Badge tone="muted">{value.reading ? t("api.badge") : t("workedOut")}</Badge>}
           {own && (
             <View style={styles.ways}>
               <IconButton icon="pencil" label={t("edit", { name })} onPress={onEdit} />
@@ -161,6 +162,7 @@ function Value({
         </View>
       </View>
       {value.problem && <Notice>{t(`problem.${value.problem}`)}</Notice>}
+      {value.reading && <ReadingOf value={value} always />}
       {own && onHere && <Button small kind="light" label={t("here")} busy={adding} onPress={onHere} />}
     </View>
   );

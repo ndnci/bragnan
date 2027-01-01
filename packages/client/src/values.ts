@@ -180,6 +180,103 @@ export interface Sourced extends Worth {
   source?: { from: string; formula?: string } | null;
 }
 
+/** Where a value comes from. */
+export type ValueWay = "typed" | "formula" | "table" | "api";
+
+/** Where one of this kind can come from: a place is always chosen by somebody. */
+export function waysOf(kind: ValueKind): ValueWay[] {
+  if (kind === "place" || kind === "places") return ["typed"];
+  return [
+    "typed",
+    ...(WORKED_OUT.includes(kind) ? (["formula"] as const) : []),
+    ...(kind === "number" ? (["table"] as const) : []),
+    "api",
+  ];
+}
+
+/** Minutes between two readings of an API that are proposed; the server takes any between the least and the most. */
+export const READ_EVERY = [5, 15, 30, 60, 180, 720, 1440, 10_080] as const;
+
+/** One that may be read in an API (ADR-0289). */
+export interface Reads extends Sourced {
+  id: string;
+  access?: string;
+  used_on?: readonly string[];
+  reading?: { read_at?: string | null; next_at?: string | null; problem?: string | null } | null;
+}
+
+/**
+ * What has to be read next in an API among the data that a page shows, and when: only its owner's screen asks, and only for
+ * what a widget uses, through a formula too. `null` when nothing does.
+ */
+export function nextReading(values: readonly Reads[], page: string): { id: string; at: number } | null {
+  const shown = new Set(values.filter((v) => v.used_on?.includes(page)).map((v) => v.name));
+  // Each pass adds at least one, or it is over.
+  for (let size = -1; size !== shown.size;) {
+    size = shown.size;
+    for (const v of values)
+      if (shown.has(v.name) && v.source?.from === "formula")
+        for (const word of v.source.formula?.match(/[a-z_][a-z0-9_]*/g) ?? [])
+          if (values.some((x) => x.name === word)) shown.add(word);
+  }
+  let next: { id: string; at: number } | null = null;
+  for (const v of values) {
+    if (!shown.has(v.name) || v.access !== "own" || v.source?.from !== "api" || !v.reading?.next_at) continue;
+    const at = Date.parse(v.reading.next_at);
+    if (!Number.isNaN(at) && (next === null || at < next.at)) next = { id: v.id, at };
+  }
+  return next;
+}
+
+/** One thing an API answered, and where it is: `["current", "level"]`. */
+export interface AnswerPart {
+  pointer: string;
+  trail: string[];
+  value: string | number | boolean;
+}
+
+/** Those that are listed: whoever has more asks the API for less. */
+const MOST_PARTS = 500;
+
+function takes(kind: ValueKind, value: string | number | boolean, choices: readonly string[]): boolean {
+  switch (kind) {
+    case "number":
+      return (
+        typeof value === "number" || (typeof value === "string" && /^\s*[-+]?\d+(\.\d+)?\s*$/.test(value))
+      );
+    case "date":
+      return typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value);
+    case "switch":
+      return typeof value !== "string";
+    case "choice":
+      return typeof value === "string" && choices.includes(value);
+    default:
+      return true;
+  }
+}
+
+/** What an answer holds that a value of this kind can take, in its order. */
+export function partsOf(answer: unknown, kind: ValueKind, choices: readonly string[] = []): AnswerPart[] {
+  const out: AnswerPart[] = [];
+  const look = (value: unknown, pointer: string, trail: string[]) => {
+    if (out.length >= MOST_PARTS || value === null || value === undefined) return;
+    if (typeof value === "object")
+      for (const [key, inside] of Object.entries(value))
+        look(inside, `${pointer}/${key.replaceAll("~", "~0").replaceAll("/", "~1")}`, [...trail, key]);
+    else if (typeof value === "string" || typeof value === "number" || typeof value === "boolean")
+      if (takes(kind, value, choices)) out.push({ pointer, trail, value });
+  };
+  look(answer, "", []);
+  return out;
+}
+
+/** Where a pointer goes, as people read it. */
+export const trailOf = (pointer: string): string[] =>
+  pointer
+    .split("/")
+    .slice(1)
+    .map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~"));
+
 /** What a formula gave, as a value of this kind. */
 function givenBy(kind: string, n: number): unknown {
   if (kind === "switch") return n !== 0;

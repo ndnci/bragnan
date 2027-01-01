@@ -19,6 +19,7 @@ use bragnan_apps::page;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, db_err, sqlx};
 use bragnan_notify::readings::part;
+use bragnan_providers::BoxFuture;
 use bragnan_vault::Envelope;
 use bragnan_views::live;
 use serde_json::{Map, Value, json};
@@ -191,7 +192,7 @@ fn left_alone(failures: i32) -> Duration {
 }
 
 /// A problem: its code, and words for the assistant.
-type Problem = (String, String);
+pub(crate) type Problem = (String, String);
 
 fn unsent(why: Unsent) -> Result<Problem, Error> {
     Ok(match why {
@@ -478,6 +479,46 @@ impl Live<'_> {
         })
     }
 
+    /// Reads an API once: what it answered, or why there is nothing. `asks`: the same in a few words, `GET /orders`.
+    pub(crate) async fn asked(
+        &self,
+        c: &Connection,
+        told: &Value,
+        asks: &str,
+    ) -> Result<Result<Value, Problem>, Error> {
+        let problem = |code: &str, words: String| Ok(Err((code.to_owned(), words)));
+        let caller = self.caller();
+        // Boxed: the type of a request is so deep that what holds this one could not be compiled.
+        let answer: BoxFuture<'_, _> = Box::pin(async {
+            let target = caller.target(c)?;
+            if !caller.reads(&target, told)? {
+                return Err(Unsent::Invalid("a source only reads".into()));
+            }
+            caller.send(c, &target, told).await
+        });
+        let answer = match answer.await {
+            Ok(answer) => answer,
+            Err(why) => return Ok(Err(unsent(why)?)),
+        };
+        if let Some(code) = refused(answer.status) {
+            let words = said(&answer.body).unwrap_or_default();
+            return problem(code, format!("{asks} answered {}: {words}", answer.status));
+        }
+        if answer.truncated {
+            return problem(
+                "too_large",
+                "the answer of the API is too large: ask for less".into(),
+            );
+        }
+        let Ok(value) = serde_json::from_str::<Value>(&answer.body) else {
+            return problem("not_json", "the API did not answer with JSON".into());
+        };
+        if told["graphql"].is_string() && value["data"].is_null() && !value["errors"].is_null() {
+            return problem("refused", said(&answer.body).unwrap_or_default());
+        }
+        Ok(Ok(value))
+    }
+
     /// Reads the API once, and fills the view with what it answered.
     async fn fetch(
         &self,
@@ -492,38 +533,10 @@ impl Live<'_> {
             let api = source["api"].as_str().unwrap_or_default();
             return problem("no_connection", format!("no connected API is named {api}"));
         };
-        let caller = self.caller();
-        let told = live::as_told(source);
-        let answer = async {
-            let target = caller.target(c)?;
-            if !caller.reads(&target, &told)? {
-                return Err(Unsent::Invalid("a source only reads".into()));
-            }
-            caller.send(c, &target, &told).await
+        let value = match self.asked(c, &live::as_told(source), &live::asks(source)).await? {
+            Ok(value) => value,
+            Err(why) => return Ok(Err(why)),
         };
-        let answer = match answer.await {
-            Ok(answer) => answer,
-            Err(why) => return Ok(Err(unsent(why)?)),
-        };
-        if let Some(code) = refused(answer.status) {
-            let words = said(&answer.body).unwrap_or_default();
-            return problem(
-                code,
-                format!("{} answered {}: {words}", live::asks(source), answer.status),
-            );
-        }
-        if answer.truncated {
-            return problem(
-                "too_large",
-                "the answer of the API is too large: ask for less".into(),
-            );
-        }
-        let Ok(value) = serde_json::from_str::<Value>(&answer.body) else {
-            return problem("not_json", "the API did not answer with JSON".into());
-        };
-        if source["graphql"].is_string() && value["data"].is_null() && !value["errors"].is_null() {
-            return problem("refused", said(&answer.body).unwrap_or_default());
-        }
         match live::fill(name, body, &value) {
             Ok(Some(data)) if data.to_string().len() > MAX_DATA => problem(
                 "too_large",

@@ -230,6 +230,26 @@ Press **Settings** at the top of the page, open **Data**, then **New data**. Giv
 A number, a date and a yes-or-no can also **come from a formula**, such as `guests * price + 120` or `party_day - today`, or a number **from a table**: how many rows it
 has, or what a column adds up to. These change by themselves and are not typed.
 
+### Data from an API
+
+A number, a text, a date, a choice or a yes-or-no can also be **read in an API**: the temperature of a room, the level of a river, the tickets sold so far. Connect the API first, in
+**My Bragnan → APIs** ([how](apis.md)). Then, in **New data**, under **Where it comes from**:
+
+1. Choose **From an API**, then which one.
+2. Type the address to ask, for example `/v1/stations/12?units=metric`, and press **Try it**.
+3. Choose the value you want among what the API answered.
+4. Choose how often it is read again.
+
+It is read with your key, and only while you have a page open that shows it, on your computer or your phone. The other people who see the page, and its visitors on the web, get what was read
+last: they never ask the API, and do not see which one it is. **Settings → Data** says when each one was read, with **Read now**.
+
+When the API does not answer, the last value stays, with the reason. After three failures Bragnan stops asking until you press **Read now**.
+
+Bragnan can prepare it for you: "show the temperature of the greenhouse on my page". If you chose to be asked before it reads an API, press **Read now** once to agree to the address it wrote.
+
+A value in a list is found by its position. If the API puts another item first, the page shows that one: choose an address that answers about one thing only when there is one.
+To be told when a value changes while no page is open, make an [automation](features.md#tasks-and-automations) instead.
+
 ### Use it in a widget
 
 - **Data**: a widget that shows the ones you choose, with a slider, a list or a calendar to change them.

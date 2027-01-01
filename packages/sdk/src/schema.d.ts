@@ -11860,6 +11860,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/values/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What an API of the person answers at an address, before data is made from it. It only reads. */
+        post: operations["tryPageValue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/values/{id}": {
         parameters: {
             query?: never;
@@ -11875,6 +11892,23 @@ export interface paths {
         head?: never;
         /** Changes what it is worth, or what it is: that is for its owner alone. */
         patch: operations["updatePageValue"];
+        trace?: never;
+    };
+    "/api/v1/values/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reads it again in its API when it is time, with the key of its owner: for a screen of theirs that shows it. */
+        post: operations["readPageValue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/vault/card-limits": {
@@ -21869,6 +21903,7 @@ export interface components {
             name: string;
             pages: string[];
             problem?: components["schemas"]["PageValueProblem"] | null;
+            reading?: components["schemas"]["PageValueReading"] | null;
             shape: components["schemas"]["PageValueShape"];
             source?: components["schemas"]["PageValueSource"] | null;
             /** Format: date-time */
@@ -21885,6 +21920,21 @@ export interface components {
          * @enum {string}
          */
         PageValueProblem: "formula" | "missing" | "table";
+        /** @description What is known of the readings of a value that comes from an API. */
+        PageValueReading: {
+            /**
+             * Format: date-time
+             * @description When a screen of its owner reads it again; nothing once it failed too often, until its owner asks.
+             */
+            next_at?: string | null;
+            /**
+             * @description Why the last reading failed: the codes of `LiveView`, `nothing_there` when the answer has nothing at that place, or `ask`
+             *     when its owner has to agree first.
+             */
+            problem?: string | null;
+            /** Format: date-time */
+            read_at?: string | null;
+        };
         /** @description What is left out stays as it is. */
         PageValueRequest: {
             everywhere?: boolean | null;
@@ -21940,6 +21990,20 @@ export interface components {
              * @description One of its views: only the rows it shows.
              */
             view_id?: string | null;
+        } | {
+            /** Format: uuid */
+            connection_id: string;
+            /**
+             * Format: int32
+             * @description Minutes between two readings.
+             */
+            every?: number;
+            /** @enum {string} */
+            from: "api";
+            /** @description What is asked there, by GET: `/v1/stations/12?units=metric`. */
+            path: string;
+            /** @description Where the value is in the answer, as a JSON pointer: `/current/level`. Empty: it is the whole answer. */
+            pointer?: string;
         };
         /** @description A page as it was before a change, and what that change did. */
         PageVersion: {
@@ -23001,6 +23065,10 @@ export interface components {
             /** @description The person lets this view read its API from now on. */
             approve?: boolean;
             why: components["schemas"]["LiveWhy"];
+        };
+        ReadPageValue: {
+            /** @description The person asks for it: at once, even after it failed, and they agree that this address is read. */
+            pressed?: boolean;
         };
         Readiness: {
             database: string;
@@ -26625,6 +26693,21 @@ export interface components {
         };
         TranscriptDto: {
             text: string;
+        };
+        TriedPageValue: {
+            /** @description What it answered, its long lists and texts cut: the person presses the value they want in it. */
+            answer?: unknown;
+            /** @description Why there is nothing: the codes of `LiveView`. */
+            problem?: string | null;
+        };
+        TryPageValue: {
+            /**
+             * Format: uuid
+             * @description An API of the person.
+             */
+            connection_id: string;
+            /** @description `/v1/stations/12?units=metric` */
+            path: string;
         };
         TwoFactorConfirmRequest: {
             code: string;
@@ -33123,6 +33206,8 @@ export interface operations {
             query?: {
                 /** @description A few words; all of them without it. */
                 q?: string;
+                /** @description Only those with this method, such as `GET`. */
+                method?: string;
             };
             header?: never;
             path: {
@@ -58271,6 +58356,61 @@ export interface operations {
             };
         };
     };
+    tryPageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TryPageValue"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TriedPageValue"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deletePageValue: {
         parameters: {
             query?: never;
@@ -58355,6 +58495,64 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readPageValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadPageValue"];
+            };
+        };
+        responses: {
+            /** @description As it is now; why it could not be read is in `reading` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageValue"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

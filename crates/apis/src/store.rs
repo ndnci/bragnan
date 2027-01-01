@@ -690,8 +690,14 @@ pub struct Row {
 }
 
 /// The operations whose words start with those of `query`, best first; all of them in the
-/// document's order without a query. `total` counts everything that matches.
-pub async fn search(tx: &mut Tx, id: Uuid, query: &str, limit: i64) -> Result<(Vec<Row>, i64), Error> {
+/// document's order without a query. `method`: only those with it. `total` counts everything that matches.
+pub async fn search(
+    tx: &mut Tx,
+    id: Uuid,
+    query: &str,
+    method: Option<&str>,
+    limit: i64,
+) -> Result<(Vec<Row>, i64), Error> {
     let wanted = crate::words(&[query]);
     let terms: Vec<String> = wanted
         .split(' ')
@@ -713,19 +719,22 @@ pub async fn search(tx: &mut Tx, id: Uuid, query: &str, limit: i64) -> Result<(V
     };
     let terms = terms.join(" | ");
     let total = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
-        "SELECT count(*) FROM api_operations WHERE {found}"
+        "SELECT count(*) FROM api_operations WHERE {found} AND ($3::text IS NULL OR method = $3)"
     )))
     .bind(id)
     .bind(&terms)
+    .bind(method)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
     let rows = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-        "SELECT kind, name, method, path, summary, detail FROM api_operations WHERE {found}
-         ORDER BY {order} LIMIT $3"
+        "SELECT kind, name, method, path, summary, detail FROM api_operations
+         WHERE {found} AND ($3::text IS NULL OR method = $3)
+         ORDER BY {order} LIMIT $4"
     )))
     .bind(id)
     .bind(&terms)
+    .bind(method)
     .bind(limit)
     .fetch_all(&mut **tx)
     .await

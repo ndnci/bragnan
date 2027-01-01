@@ -14207,7 +14207,7 @@
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
       "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. What the page was before stays in its History for {$pageVersionDays} days, and you or Bragnan can put it back. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
-      "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
+      "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. It can also have one read in an API you connected, with your key, while you have a page open that shows it: if you chose to be asked before an API is read, it waits until you press Read now. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
       "list_spaces": "Reads the names of your shared spaces, who is in them with their email address and role, and the invitations that wait for an answer. It changes nothing.",
       "change_space": "Makes a shared space with you alone in it, or gives a new name to one that you run. Everyone in a space sees its name, so a new name asks you first where Bragnan asks before it acts. It never deletes a space: you do that on its screen.",
       "change_space_people": "Invites people by their email address, changes the role of somebody in a space, removes somebody, or cancels an invitation. It asks you each time, with each name and each role, even in a conversation where you accept everything beforehand. It works only in the spaces that you run. An email with a link goes to each person invited; Bragnan never sees that link itself. It never makes somebody an owner, and never does this from an automation.",
@@ -17889,7 +17889,9 @@
       "htmlAlone": "The code stays as it is now: it loads nothing from elsewhere. Its settings can change this later.",
       "htmlOutside": "The code may load pictures, scripts and figures from other sites, over a secure connection. It still cannot read your account.",
       "keepChange": "Leaves the page as Bragnan made it, and hides this message. The history can still take it back.",
-      "goBack": "The name, the looks and the widgets of the page become what they were before this change. What is ticked stays ticked, and you can take this back."
+      "goBack": "The name, the looks and the widgets of the page become what they were before this change. What is ticked stays ticked, and you can take this back.",
+      "dataTry": "Asks the API once, with your key, and shows what it answers. It only reads: nothing changes there, and nothing is saved yet.",
+      "dataRead": "Asks the API at once instead of waiting for the next time. It only reads."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -18667,12 +18669,14 @@
       "ways": {
         "typed": "Typed",
         "formula": "A formula",
-        "table": "A table"
+        "table": "A table",
+        "api": "An API"
       },
       "waysAbout": {
         "typed": "You type it here or in a widget.",
         "formula": "It is computed from your other data, and follows it.",
-        "table": "It counts the rows of a table, or adds up one of its columns, always up to date."
+        "table": "It counts the rows of a table, or adds up one of its columns, always up to date.",
+        "api": "It is read in an API you connected, such as that of a weather station or of your shop, and kept up to date."
       },
       "formula": "Formula",
       "formulaAbout": "For example price * guests. Also: round, min, max, avg, if, and today for the day it is. A date is a number of days: two dates are subtracted.",
@@ -18733,7 +18737,37 @@
       "whereNone": "No data of this page goes with a column of this table.",
       "whereColumn": "Column of condition {n}",
       "whereValue": "Data of condition {n}",
-      "whereRemove": "Remove condition {n}"
+      "whereRemove": "Remove condition {n}",
+      "api": {
+        "badge": "From an API",
+        "badgeAbout": "It is read in an API you connected, only while you have a page open that shows it. It is not typed.",
+        "which": "API",
+        "whichChoose": "Choose an API",
+        "none": "No API is connected yet.",
+        "connect": "Connect an API",
+        "documented": "Addresses it documents",
+        "documentedAbout": "Choose one to fill in the address below. Replace what is between braces with yours.",
+        "documentedChoose": "Choose an address",
+        "documentedNone": "No address matches. Try other words, or type it below.",
+        "path": "Address in this API",
+        "pathAbout": "What comes after the address of the API, for example /v1/stations/12?units=metric. It is only read.",
+        "try": "Try it",
+        "part": "What is shown",
+        "partAbout": "Everything the API answered that fits. Choose one.",
+        "partChoose": "Choose a value",
+        "partNone": "Nothing in this answer fits. Choose another address, or another kind of data.",
+        "whole": "The whole answer",
+        "every": "Read it again",
+        "everyAbout": "Only while you have a page open that shows it. Others who see the page get what was read last.",
+        "read": "Read {when}",
+        "never": "Not read yet",
+        "now": "Read now",
+        "stopped": "It failed several times: it is not read again until you ask.",
+        "ask": "Bragnan wrote this address. You chose to be asked before an API is read.",
+        "nothingThere": "{api} answered, but has nothing at this place any more. Change this data to choose another.",
+        "old": "This could not be read again. What you see may be old.",
+        "yourApi": "The API"
+      }
     },
     "map": {
       "places": "Places of this map",

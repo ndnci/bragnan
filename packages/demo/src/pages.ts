@@ -88,6 +88,8 @@ const text = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 const cover = (a: Omit<Place, "id">, b: Omit<Place, "id">) =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
+const READ = "https://demo.example.test/api/v1/values";
+
 export class DemoPages {
   private readonly pages: Page[] = [];
   private readonly shares = new Map<string, Share[]>();
@@ -287,6 +289,21 @@ export class DemoPages {
       source: { from: "formula", formula: "guests * price_per_guest + 120" },
       ...on,
     });
+    const warm = this.values.make({
+      label: "In the garden now",
+      kind: "number",
+      shape: { unit: "°C" },
+      source: {
+        from: "api",
+        connection_id: this.values.connect(),
+        path: "/v1/sensors/garden",
+        pointer: "/now/temperature",
+        every: 60,
+      },
+      ...on,
+    });
+    if (!(warm instanceof Refused))
+      this.values.answer("POST", new URL(`${READ}/${String(warm.id)}/read`), {});
     this.values.make({ label: "Party day", kind: "date", value: day, ...on });
     this.values.make({
       label: "Town",
@@ -297,7 +314,7 @@ export class DemoPages {
     this.add(page, {
       kind: "values",
       title: "The party",
-      config: { values: ["guests", "price_per_guest", "party_day", "town", "total"] },
+      config: { values: ["guests", "price_per_guest", "party_day", "town", "total", "in_the_garden_now"] },
     });
     this.add(page, { kind: "countdown", title: "Garden party", config: { day_value: "party_day" } });
     this.add(page, { kind: "weather", config: { place_value: "town" } });
@@ -334,11 +351,11 @@ export class DemoPages {
       ];
     }
     this.place(page, [
-      [0, 0, 4, 9],
+      [0, 0, 4, 10],
       [4, 0, 3, 5],
       [7, 0, 5, 5],
       [4, 5, 4, 7],
-      [0, 9, 4, 3],
+      [0, 10, 4, 3],
       [8, 5, 4, 7],
     ]);
   }

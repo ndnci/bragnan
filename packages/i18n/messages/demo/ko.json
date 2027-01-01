@@ -147,6 +147,8 @@
     "perGuest": "손님당 가격",
     "partyTotal": "총액",
     "partyDay": "파티 날짜",
+    "gardenNow": "지금 정원에 있습니다",
+    "sensors": "정원 센서",
     "town": "마을",
     "theParty": "파티",
     "order": "주문하기",
@@ -182,7 +184,10 @@
     "playlists": "각자 플레이리스트 하나씩",
     "ourHouse": "우리 집",
     "whereQuotes": "상태별 가격 견적",
-    "moonTonight": "오늘 밤의 달"
+    "moonTonight": "오늘 밤의 달",
+    "sensorNow": "정원 센서가 지금 측정하는 값",
+    "sensorHours": "오늘 각 시간",
+    "sensorOther": "이름으로 찾는 다른 센서"
   },
   "life": {
     "gardenVisit": "레오와 정원 계획",

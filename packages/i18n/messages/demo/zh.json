@@ -147,6 +147,8 @@
     "perGuest": "每位宾客价格",
     "partyTotal": "总计",
     "partyDay": "派对日",
+    "gardenNow": "花园现状",
+    "sensors": "花园传感器",
     "town": "城镇",
     "theParty": "派对",
     "order": "订购",
@@ -182,7 +184,10 @@
     "playlists": "每人一个播放列表",
     "ourHouse": "我们的房子",
     "whereQuotes": "按状态划分的报价",
-    "moonTonight": "今晚的月亮"
+    "moonTonight": "今晚的月亮",
+    "sensorNow": "花园传感器当前测量值",
+    "sensorHours": "今天的每个小时",
+    "sensorOther": "按名称查看另一个传感器"
   },
   "life": {
     "gardenVisit": "与Leo的花园计划",

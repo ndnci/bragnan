@@ -14207,7 +14207,7 @@
       "list_data_copies": "Lee la lista de tus propias copias: de qué servicio, en qué tabla, cuántas filas, qué espera y qué no se pudo conservar. No cambia nada.",
       "list_pages": "Lee los nombres de tus páginas y, para una de ellas, lo que muestra cada widget: su tipo, su título, las primeras palabras de una nota o de una respuesta fijada. No cambia nada y nunca ve las páginas de otra persona.",
       "change_page": "Crea una página, le da otro nombre, símbolo o color, pone una de tus imágenes o una foto ya lista detrás de ella o la quita, y añade, cambia o elimina sus widgets, cuando se lo pides. Cuando otros ven la página, se te pregunta primero. Lo que la página era antes permanece en su Historial durante {$pageVersionDays} días, y puedes restaurarla tú o Bragnan. Eliminar una página es otra acción, que te pregunta cada vez. No puede mostrar allí nada que tú mismo no pudieras abrir.",
-      "change_page_data": "Crea, cambia o elimina los datos que comparten los widgets de tus páginas, como un número de invitados, una fecha, una ciudad o un total calculado a partir de una tabla, cuando lo pides. Todos los widgets que lo usan se actualizan, en todas tus páginas. Cuando otras personas ven una de estas páginas, se te pregunta primero. Los datos que elimina se pierden para siempre. En una página que alguien comparte contigo, solo cambia el valor de los datos, cuando puedes cambiar esa página.",
+      "change_page_data": "Crea, cambia o elimina los datos que comparten los widgets de tus páginas, como un número de invitados, una fecha, una ciudad o un total calculado a partir de una tabla, cuando lo pides. También puede hacer una lectura en una API que conectaste, con tu clave, mientras tienes abierta una página que los muestra: si elegiste que se te pregunte antes de leer una API, espera hasta que pulses Leer ahora. Todos los widgets que los usan los siguen, en todas tus páginas. Cuando otros ven una de estas páginas, se te pregunta primero. Los datos que elimina se pierden para siempre. En una página que alguien comparte contigo, solo cambia el valor de los datos, cuando puedes cambiar esa página.",
       "list_spaces": "Lee los nombres de tus espacios compartidos, quién está en ellos con su dirección de correo electrónico y su rol, y las invitaciones que esperan respuesta. No cambia nada.",
       "change_space": "Crea un espacio compartido solo contigo, o le da un nuevo nombre a uno que administras. Todos en un espacio ven su nombre, así que antes de ponerle un nombre nuevo se te pregunta primero, igual que Bragnan pregunta antes de actuar. Nunca elimina un espacio: eso lo haces en su pantalla.",
       "change_space_people": "Invita a personas por su dirección de correo electrónico, cambia el rol de alguien en un espacio, elimina a alguien o cancela una invitación. Te pregunta cada vez, con cada nombre y cada rol, incluso en una conversación donde aceptas todo de antemano. Solo funciona en los espacios que administras. Se envía un correo electrónico con un enlace a cada persona invitada; Bragnan nunca ve ese enlace. Nunca convierte a alguien en propietario y nunca hace esto desde una automatización.",
@@ -17889,7 +17889,9 @@
       "htmlAlone": "El código queda como está ahora: no carga nada de otro lugar. Su configuración puede cambiar esto más adelante.",
       "htmlOutside": "El código puede cargar imágenes, scripts y figuras de otros sitios, mediante una conexión segura. Aun así no puede leer tu cuenta.",
       "keepChange": "Deja la página tal como la hizo Bragnan y oculta este mensaje. El historial aún puede revertirlo.",
-      "goBack": "El nombre, el aspecto y los widgets de la página vuelven a ser como eran antes de este cambio. Lo que está marcado sigue marcado, y puedes deshacer esto."
+      "goBack": "El nombre, el aspecto y los widgets de la página vuelven a ser como eran antes de este cambio. Lo que está marcado sigue marcado, y puedes deshacer esto.",
+      "dataTry": "Pregunta a la API una vez, con tu clave, y muestra lo que responde. Solo lee: nada cambia allí y todavía no se guarda nada.",
+      "dataRead": "Pregunta a la API de inmediato en lugar de esperar a la próxima vez. Solo lee."
     },
     "tryWebhook": "Inicia la automatización como si el servicio acabara de llamar. Lo que hace es real: se envía un mensaje, una solicitud cuesta su precio.",
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero.",
@@ -18667,12 +18669,14 @@
       "ways": {
         "typed": "Escrito",
         "formula": "Una fórmula",
-        "table": "Una tabla"
+        "table": "Una tabla",
+        "api": "Una API"
       },
       "waysAbout": {
         "typed": "Lo escribes aquí o en un widget.",
         "formula": "Se calcula a partir de tus otros datos y los sigue.",
-        "table": "Cuenta las filas de una tabla o suma una de sus columnas, siempre al día."
+        "table": "Cuenta las filas de una tabla o suma una de sus columnas, siempre al día.",
+        "api": "Se lee en una API que conectaste, como la de una estación meteorológica o la de tu tienda, y se mantiene actualizado."
       },
       "formula": "Fórmula",
       "formulaAbout": "Por ejemplo price * guests. También: round, min, max, avg, if y today para el día de hoy. Una fecha es un número de días: dos fechas se restan.",
@@ -18733,7 +18737,37 @@
       "whereNone": "Ningún dato de esta página coincide con una columna de esta tabla.",
       "whereColumn": "Columna de la condición {n}",
       "whereValue": "Dato de la condición {n}",
-      "whereRemove": "Eliminar condición {n}"
+      "whereRemove": "Eliminar condición {n}",
+      "api": {
+        "badge": "De una API",
+        "badgeAbout": "Se lee en una API que conectaste, solo mientras tienes abierta una página que lo muestra. No se escribe.",
+        "which": "API",
+        "whichChoose": "Elegir una API",
+        "none": "Todavía no hay ninguna API conectada.",
+        "connect": "Conectar una API",
+        "documented": "Direcciones que documenta",
+        "documentedAbout": "Elige una para completar la dirección de abajo. Reemplaza lo que está entre llaves por la tuya.",
+        "documentedChoose": "Elige una dirección",
+        "documentedNone": "Ninguna dirección coincide. Prueba con otras palabras o escríbela abajo.",
+        "path": "Dirección en esta API",
+        "pathAbout": "Lo que va después de la dirección de la API, por ejemplo /v1/stations/12?units=metric. Solo se lee.",
+        "try": "Probarla",
+        "part": "Lo que se muestra",
+        "partAbout": "Todo lo que respondió la API y que encaja. Elige uno.",
+        "partChoose": "Elegir un valor",
+        "partNone": "Nada en esta respuesta encaja. Elige otra dirección u otro tipo de datos.",
+        "whole": "Toda la respuesta",
+        "every": "Leerla de nuevo",
+        "everyAbout": "Solo mientras tienes abierta una página que lo muestra. Quienes ven la página reciben lo que se leyó por última vez.",
+        "read": "Leído {when}",
+        "never": "Aún no se ha leído",
+        "now": "Leer ahora",
+        "stopped": "Falló varias veces: no se vuelve a leer hasta que lo pidas.",
+        "ask": "Bragnan escribió esta dirección. Elegiste que se te pregunte antes de leer una API.",
+        "nothingThere": "{api} respondió, pero ya no tiene nada en este lugar. Cambia estos datos para elegir otro.",
+        "old": "No se pudo volver a leer. Lo que ves puede estar desactualizado.",
+        "yourApi": "La API"
+      }
     },
     "map": {
       "places": "Lugares de este mapa",

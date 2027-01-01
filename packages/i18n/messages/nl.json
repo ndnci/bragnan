@@ -14207,7 +14207,7 @@
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
       "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je afbeeldingen of een kant-en-klare foto erachter of haalt die weg, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je daarom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Wat de pagina eerder was, blijft {$pageVersionDays} dagen in de Geschiedenis staan, en jij of Bragnan kan het terugzetten. Een pagina verwijderen is een andere actie, waarvoor je elke keer wordt gevraagd. Er kan daar niets worden getoond wat je zelf niet zou kunnen openen.",
-      "change_page_data": "Maakt, wijzigt of verwijdert de gegevens die de widgets van je pagina's delen, zoals een aantal gasten, een datum, een stad of een totaal dat uit een tabel wordt berekend, wanneer je erom vraagt. Elke widget die ze gebruikt, volgt, op al je pagina's. Wanneer anderen een van deze pagina's zien, word je eerst gevraagd. Gegevens die het verwijdert, zijn voorgoed weg. Op een pagina die iemand met je deelt, wijzigt het alleen de waarde van de gegevens, wanneer je die pagina mag wijzigen.",
+      "change_page_data": "Maakt, wijzigt of verwijdert de gegevens die de widgets van je pagina's delen, zoals een aantal gasten, een datum, een stad of een totaal berekend uit een tabel, wanneer je erom vraagt. Het kan ook één keer worden gelezen in een API die je hebt verbonden, met je sleutel, terwijl je een pagina open hebt die het toont: als je ervoor koos om gevraagd te worden voordat een API wordt gelezen, wacht het tot je op Nu lezen drukt. Elke widget die het gebruikt, volgt het op al je pagina's. Wanneer anderen een van deze pagina's zien, word je eerst gevraagd. Gegevens die het verwijdert, zijn voorgoed weg. Op een pagina die iemand met je deelt, verandert het alleen wat de gegevens waard zijn, wanneer je die pagina mag wijzigen.",
       "list_spaces": "Leest de namen van je gedeelde ruimtes, wie erin zitten met hun e-mailadres en rol, en de uitnodigingen die op een antwoord wachten. Het verandert niets.",
       "change_space": "Maakt een gedeelde ruimte met alleen jou erin, of geeft een nieuwe naam aan een ruimte die je beheert. Iedereen in een ruimte ziet de naam, dus bij een nieuwe naam word je eerst om toestemming gevraagd, terwijl Bragnan eerst vraagt alvorens te handelen. Het verwijdert nooit een ruimte: dat doe je op het scherm ervan.",
       "change_space_people": "Nodigt mensen uit via hun e-mailadres, wijzigt de rol van iemand in een ruimte, verwijdert iemand of annuleert een uitnodiging. Het vraagt je elke keer, met elke naam en elke rol, zelfs in een gesprek waarin je alles vooraf accepteert. Het werkt alleen in de ruimtes die je beheert. Naar elke uitgenodigde persoon gaat een e-mail met een link; Bragnan ziet die link zelf nooit. Het maakt nooit iemand eigenaar en doet dit nooit vanuit een automatisering.",
@@ -17889,7 +17889,9 @@
       "htmlAlone": "De code blijft zoals hij nu is: hij laadt niets van elders. De instellingen ervan kunnen dit later veranderen.",
       "htmlOutside": "De code kan afbeeldingen, scripts en figuren van andere sites laden, via een beveiligde verbinding. Hij kan je account nog steeds niet lezen.",
       "keepChange": "Laat de pagina zoals Bragnan die heeft gemaakt en verbergt dit bericht. De geschiedenis kan het nog steeds terugdraaien.",
-      "goBack": "De naam, het uiterlijk en de widgets van de pagina worden weer zoals ze waren vóór deze wijziging. Wat aangevinkt is blijft aangevinkt, en je kunt dit terugdraaien."
+      "goBack": "De naam, het uiterlijk en de widgets van de pagina worden weer zoals ze waren vóór deze wijziging. Wat aangevinkt is blijft aangevinkt, en je kunt dit terugdraaien.",
+      "dataTry": "Vraagt de API één keer, met je sleutel, en toont wat die antwoordt. Het leest alleen: er verandert daar niets, en er is nog niets opgeslagen.",
+      "dataRead": "Vraagt de API onmiddellijk in plaats van te wachten op de volgende keer. Het leest alleen."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -18667,12 +18669,14 @@
       "ways": {
         "typed": "Getypt",
         "formula": "Een formule",
-        "table": "Een tabel"
+        "table": "Een tabel",
+        "api": "Een API"
       },
       "waysAbout": {
         "typed": "Je typt het hier of in een widget.",
         "formula": "Het wordt berekend uit je andere gegevens en volgt die.",
-        "table": "Het telt de rijen van een tabel, of telt een van de kolommen op, altijd actueel."
+        "table": "Het telt de rijen van een tabel, of telt een van de kolommen op, altijd actueel.",
+        "api": "Het wordt gelezen in een API die je hebt verbonden, zoals die van een weerstation of van je winkel, en actueel gehouden."
       },
       "formula": "Formule",
       "formulaAbout": "Bijvoorbeeld prijs * gasten. Ook: round, min, max, avg, if, en today voor de dag van vandaag. Een datum is een aantal dagen: twee datums worden van elkaar afgetrokken.",
@@ -18733,7 +18737,37 @@
       "whereNone": "Geen gegevens van deze pagina horen bij een kolom van deze tabel.",
       "whereColumn": "Kolom van voorwaarde {n}",
       "whereValue": "Gegevens van voorwaarde {n}",
-      "whereRemove": "Voorwaarde {n} verwijderen"
+      "whereRemove": "Voorwaarde {n} verwijderen",
+      "api": {
+        "badge": "Uit een API",
+        "badgeAbout": "Het wordt gelezen in een API die je hebt verbonden, alleen terwijl je een pagina open hebt die het toont. Het wordt niet getypt.",
+        "which": "API",
+        "whichChoose": "Een API kiezen",
+        "none": "Er is nog geen API verbonden.",
+        "connect": "Een API verbinden",
+        "documented": "Adressen die het documenteert",
+        "documentedAbout": "Kies er een om het adres hieronder in te vullen. Vervang wat tussen accolades staat door het jouwe.",
+        "documentedChoose": "Een adres kiezen",
+        "documentedNone": "Geen enkel adres komt overeen. Probeer andere woorden, of typ het hieronder.",
+        "path": "Adres in deze API",
+        "pathAbout": "Wat na het adres van de API komt, bijvoorbeeld /v1/stations/12?units=metric. Het wordt alleen gelezen.",
+        "try": "Proberen",
+        "part": "Wat wordt getoond",
+        "partAbout": "Alles wat de API heeft geantwoord en dat past. Kies er één.",
+        "partChoose": "Een waarde kiezen",
+        "partNone": "Niets in dit antwoord past. Kies een ander adres, of een ander soort gegevens.",
+        "whole": "Het hele antwoord",
+        "every": "Opnieuw lezen",
+        "everyAbout": "Alleen terwijl je een pagina open hebt die het toont. Anderen die de pagina zien, krijgen wat het laatst is gelezen.",
+        "read": "Gelezen {when}",
+        "never": "Nog niet gelezen",
+        "now": "Nu lezen",
+        "stopped": "Het is meerdere keren mislukt: het wordt niet opnieuw gelezen tot je erom vraagt.",
+        "ask": "Bragnan schreef dit adres. Je koos ervoor om gevraagd te worden voordat een API wordt gelezen.",
+        "nothingThere": "{api} antwoordde, maar heeft hier niets meer. Wijzig deze gegevens om een ander te kiezen.",
+        "old": "Dit kon niet opnieuw worden gelezen. Wat je ziet, kan oud zijn.",
+        "yourApi": "De API"
+      }
     },
     "map": {
       "places": "Plaatsen van deze kaart",

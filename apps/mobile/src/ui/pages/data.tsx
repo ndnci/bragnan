@@ -23,7 +23,7 @@ import {
 } from "@bragnan/client/values";
 import { ApiError } from "@bragnan/sdk";
 import type { Page } from "@/pages";
-import { useSaveValue, useValuesOf, type PageValue } from "@/values";
+import { useReadings, useSaveValue, useValuesOf, type PageValue } from "@/values";
 import { useFailure } from "../failure";
 import { Notice } from "../kit";
 
@@ -46,6 +46,7 @@ const PAUSE = 400;
 /** Gives the widgets of a page its data. What is typed in one is in all of them at once, then on every device. */
 export function PageData({ page, children }: { page: Page; children: ReactNode }) {
   const read = useValuesOf(page.id).data;
+  useReadings(read, page.id);
   const { mutate, error } = useSaveValue();
   /** What was typed and that the server has not kept yet. */
   const [typed, setTyped] = useState<Readonly<Record<string, unknown>>>({});

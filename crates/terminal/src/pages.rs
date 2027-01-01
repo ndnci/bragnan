@@ -451,6 +451,9 @@ fn worth(value: &Value) -> String {
     let place = |p: &Value| text(p, "name").to_owned();
     match text(value, "kind") {
         _ if value["problem"].is_string() => "cannot be computed".into(),
+        _ if now.is_null() && value["reading"]["problem"].is_string() => {
+            format!("not read: {}", text(&value["reading"], "problem"))
+        }
         _ if now.is_null() => String::new(),
         "place" => place(now),
         "places" => rows(now).iter().map(place).collect::<Vec<_>>().join(", "),
@@ -476,10 +479,10 @@ pub async fn data(client: &mut Client, said: Option<&str>, out: Out) -> Result<(
                 text(v, "name").to_owned(),
                 text(v, "kind").to_owned(),
                 short(&worth(v), 50),
-                if v["source"].is_null() {
-                    "typed"
-                } else {
-                    "computed"
+                match text(&v["source"], "from") {
+                    "" => "typed",
+                    "api" => "an API",
+                    _ => "computed",
                 }
                 .to_owned(),
                 short(text(v, "label"), 40),
@@ -503,7 +506,35 @@ pub struct Datum {
     pub max: Option<f64>,
     pub choices: Vec<String>,
     pub formula: Option<String>,
+    pub api: Option<FromApi>,
     pub on: Vec<String>,
+}
+
+/// Where in an API it is read.
+pub struct FromApi {
+    pub name: String,
+    pub path: String,
+    pub at: String,
+    pub every: u32,
+}
+
+/// Reads one again in its API, now.
+pub async fn read(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let all = client.get(VALUES).await?;
+    let v = pick(rows(&all), said, "name", "label")?;
+    if text(&v["source"], "from") != "api" {
+        bail!("“{}” is not read in an API", clean(said));
+    }
+    let at = format!("{VALUES}/{}/read", part(text(v, "id")));
+    let now = client.post(&at, &json!({ "pressed": true })).await?;
+    if let Some(problem) = now["reading"]["problem"].as_str() {
+        bail!("it could not be read: {}", clean(problem));
+    }
+    out.done(
+        &now,
+        &format!("{}: {}.", clean(text(&now, "label")), clean(&worth(&now))),
+    );
+    Ok(())
 }
 
 /// What was typed, as this kind wants it; nothing typed empties it.
@@ -560,6 +591,13 @@ pub async fn set(client: &mut Client, said: &str, value: Option<&str>, how: Datu
             "source".into(),
             source.map_or(Value::Null, |f| json!({ "from": "formula", "formula": f })),
         );
+    }
+    if let Some(from) = &how.api {
+        let apis = client.get("/api/v1/apis").await?;
+        let api = pick(rows(&apis), &from.name, "slug", "name")?;
+        let source = json!({ "from": "api", "connection_id": api["id"], "path": from.path, "pointer": from.at,
+                             "every": from.every });
+        body.insert("source".into(), source);
     }
     if how.unit.is_some() || how.min.is_some() || how.max.is_some() || !how.choices.is_empty() {
         let mut shape = known

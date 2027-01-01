@@ -147,6 +147,8 @@
     "perGuest": "Prijs per gast",
     "partyTotal": "Totaal",
     "partyDay": "Feestdag",
+    "gardenNow": "Nu in de tuin",
+    "sensors": "Tuinsensoren",
     "town": "Stad",
     "theParty": "Het feest",
     "order": "Bestellen",
@@ -182,7 +184,10 @@
     "playlists": "Een playlist per persoon",
     "ourHouse": "Ons huis",
     "whereQuotes": "Prijsopgaven per status",
-    "moonTonight": "De maan vanavond"
+    "moonTonight": "De maan vanavond",
+    "sensorNow": "Wat de tuinsensor nu meet",
+    "sensorHours": "Elk uur van vandaag",
+    "sensorOther": "Een andere sensor, bij naam"
   },
   "life": {
     "gardenVisit": "Tuinplan met Leo",

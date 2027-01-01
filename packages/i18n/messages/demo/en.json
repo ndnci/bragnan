@@ -147,6 +147,8 @@
     "perGuest": "Price per guest",
     "partyTotal": "Total",
     "partyDay": "Party day",
+    "gardenNow": "In the garden now",
+    "sensors": "Garden sensors",
     "town": "Town",
     "theParty": "The party",
     "order": "To order",
@@ -182,7 +184,10 @@
     "playlists": "A playlist each",
     "ourHouse": "Our house",
     "whereQuotes": "Price quotes by status",
-    "moonTonight": "The moon tonight"
+    "moonTonight": "The moon tonight",
+    "sensorNow": "What the garden sensor measures now",
+    "sensorHours": "Each hour of today",
+    "sensorOther": "Another sensor, by its name"
   },
   "life": {
     "gardenVisit": "Garden plan with Leo",

@@ -12,7 +12,7 @@ use bragnan_tables::query::{self, Condition, Filter, Measure, MeasureOf, Op, Sum
 use bragnan_views::formula::{self, Scope};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value as Json, json};
-use time::{Date, OffsetDateTime, macros::format_description};
+use time::{Date, Duration, OffsetDateTime, macros::format_description};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
@@ -28,6 +28,19 @@ pub const MAX_PLACES: usize = 200;
 const MAX_FORMULA: usize = 500;
 /// Formulas that need one another.
 const MAX_CHAIN: usize = 20;
+/// Of an address of an API, and of the way to a value in its answer.
+const MAX_PATH: usize = 2_000;
+const MAX_POINTER: usize = 300;
+/// Minutes between two readings of an API: the least, the most (a week), and what it is when nobody says.
+pub const LEAST_EVERY: i32 = 5;
+pub const MOST_EVERY: i32 = 10_080;
+const EVERY: i32 = 60;
+/// Readings that fail in a row before only its owner asks again.
+const MOST_FAILURES: i32 = 3;
+/// Two readings of the same thing are at least this far apart, whoever asks.
+const APART: Duration = Duration::seconds(5);
+/// Its owner wants to be asked before an API is read, and somebody else than them wrote the address.
+const WAITS: &str = "ask";
 /// The words of formulas, which no value takes. `today` is the day it is, as formulas count days.
 const TAKEN: &[&str] = &["e", "pi", "if", "today"];
 
@@ -84,6 +97,64 @@ pub enum Source {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         measure: Option<Measure>,
     },
+    /// Read in an API that its owner connected (ADR-0289), while a screen of theirs shows it.
+    Api {
+        connection_id: Uuid,
+        /// What is asked there, by GET: `/v1/stations/12?units=metric`.
+        path: String,
+        /// Where the value is in the answer, as a JSON pointer: `/current/level`. Empty: it is the whole answer.
+        #[serde(default)]
+        pointer: String,
+        /// Minutes between two readings.
+        #[serde(default = "every")]
+        every: i32,
+    },
+}
+
+fn every() -> i32 {
+    EVERY
+}
+
+/// What is known of the readings of a value that comes from an API.
+#[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
+#[schema(as = PageValueReading)]
+pub struct Reading {
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub read_at: Option<OffsetDateTime>,
+    /// Why the last reading failed: the codes of `LiveView`, `nothing_there` when the answer has nothing at that place, or `ask`
+    /// when its owner has to agree first.
+    pub problem: Option<String>,
+    /// When a screen of its owner reads it again; nothing once it failed too often, until its owner asks.
+    #[serde(with = "time::serde::rfc3339::option")]
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub next_at: Option<OffsetDateTime>,
+}
+
+#[derive(Debug, Clone, Default, sqlx::FromRow)]
+pub struct Asked {
+    read_at: Option<OffsetDateTime>,
+    asked_at: Option<OffsetDateTime>,
+    failures: i32,
+    failed_with: Option<String>,
+    approved_at: Option<OffsetDateTime>,
+}
+
+impl Asked {
+    fn reading(&self, every: i32, since: OffsetDateTime) -> Reading {
+        let next_at = match (self.failures, self.asked_at, self.read_at) {
+            (n, _, _) if n >= MOST_FAILURES || self.failed_with.as_deref() == Some(WAITS) => None,
+            // Longer each time.
+            (n @ 1.., Some(at), _) => Some(at + Duration::minutes(1i64 << (2 * (n - 1)))),
+            (_, _, Some(at)) => Some(at + Duration::minutes(every.into())),
+            _ => Some(since),
+        };
+        Reading {
+            read_at: self.read_at,
+            problem: self.failed_with.clone(),
+            next_at,
+        }
+    }
 }
 
 /// Why a value is worth nothing now.
@@ -126,6 +197,14 @@ pub struct Value {
     #[sqlx(skip)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub problem: Option<Problem>,
+    /// Of one that is read in an API.
+    #[sqlx(skip)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reading: Option<Reading>,
+    #[sqlx(flatten)]
+    #[serde(skip)]
+    #[schema(ignore)]
+    pub asked: Asked,
     #[serde(with = "time::serde::rfc3339")]
     pub updated_at: OffsetDateTime,
 }
@@ -177,19 +256,39 @@ fn said<'de, D: serde::Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Result<O
 }
 
 const VALUE: &str = "SELECT v.id, v.name, v.label, v.kind, v.value, v.shape, v.source, v.everywhere, v.updated_at,
+        v.read_at, v.asked_at, v.failures, v.failed_with, v.approved_at,
         app_value_access(v.id) AS access,
         ARRAY(SELECT w.page_id FROM page_value_pages w WHERE w.value_id = v.id ORDER BY 1) AS pages,
         ARRAY(SELECT DISTINCT u.page_id FROM page_tile_values u WHERE u.value_id = v.id AND u.direct ORDER BY 1) AS used_on
     FROM page_values v";
 
 async fn read(tx: &mut Tx, rest: &str, id: Option<Uuid>) -> Result<Vec<Value>, Error> {
-    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+    let mut all: Vec<Value> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{VALUE} {rest} ORDER BY v.position, v.id"
     )))
     .bind(id)
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)
+    .map_err(db_err)?;
+    for v in &mut all {
+        let Some(Source::Api {
+            connection_id,
+            path,
+            pointer,
+            every,
+        }) = &mut v.source
+        else {
+            continue;
+        };
+        v.reading = Some(v.asked.reading(*every, v.updated_at));
+        // Whoever else sees the page sees what was read, never what is asked, nor where.
+        if v.access != "own" {
+            *connection_id = Uuid::nil();
+            path.clear();
+            pointer.clear();
+        }
+    }
+    Ok(all)
 }
 
 /// Every value of the caller, with what each is worth.
@@ -626,7 +725,236 @@ async fn checked_source(tx: &mut Tx, kind: Kind, name: &str, source: Source) -> 
             }
             Ok(Source::Formula { formula })
         }
+        Source::Api {
+            connection_id,
+            path,
+            pointer,
+            every,
+        } => {
+            if matches!(kind, Kind::Place | Kind::Places) {
+                return Err(Error::field("source", "invalid"));
+            }
+            let there: bool =
+                sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM api_connections WHERE id = $1)")
+                    .bind(connection_id)
+                    .fetch_one(&mut **tx)
+                    .await
+                    .map_err(db_err)?;
+            if !there {
+                return Err(Error::field("connection_id", "invalid"));
+            }
+            let (path, pointer) = (path.trim().to_owned(), pointer.trim().to_owned());
+            for (field, said, most) in [("path", &path, MAX_PATH), ("pointer", &pointer, MAX_POINTER)] {
+                if said.len() > most {
+                    return Err(Error::field(field, "too_long"));
+                }
+                if !(said.is_empty() || said.starts_with('/')) || said.chars().any(char::is_control) {
+                    return Err(Error::field(field, "invalid"));
+                }
+            }
+            if path.is_empty() {
+                return Err(Error::field("path", "required"));
+            }
+            if !(LEAST_EVERY..=MOST_EVERY).contains(&every) {
+                return Err(Error::field("every", "out_of_range"));
+            }
+            Ok(Source::Api {
+                connection_id,
+                path,
+                pointer,
+                every,
+            })
+        }
     }
+}
+
+// ── Those that are read in an API ──────────────────────────────────────────
+
+/// What a value of this kind takes of the answer of an API: a number may be written as a text there, a day comes with its hour.
+pub fn taken(kind: Kind, shape: &Shape, pointer: &str, answer: &Json) -> Result<Json, &'static str> {
+    let found = answer
+        .pointer(pointer)
+        .filter(|v| !v.is_null())
+        .ok_or("nothing_there")?;
+    let misfit = "misfit";
+    match kind {
+        // Its limits are those of what a person types: what an API says is what it is.
+        Kind::Number => match found {
+            Json::Number(_) => Some(found.clone()),
+            Json::String(s) => {
+                let n = s.trim().parse::<f64>().ok().filter(|n| n.is_finite());
+                n.and_then(serde_json::Number::from_f64).map(Json::Number)
+            }
+            _ => None,
+        }
+        .ok_or(misfit),
+        Kind::Text => {
+            let text = match found {
+                Json::String(s) => s.trim().to_owned(),
+                Json::Number(_) | Json::Bool(_) => found.to_string(),
+                _ => return Err(misfit),
+            };
+            Ok(json!(text.chars().take(MAX_TEXT).collect::<String>()))
+        }
+        Kind::Date => found
+            .as_str()
+            .and_then(|s| s.get(..10))
+            .and_then(day)
+            .map(|d| json!(d.to_string()))
+            .ok_or(misfit),
+        Kind::Switch => match found {
+            Json::Bool(_) => Some(found.clone()),
+            Json::Number(n) => n.as_f64().map(|n| json!(n != 0.0)),
+            _ => None,
+        }
+        .ok_or(misfit),
+        Kind::Choice | Kind::Place | Kind::Places => fit(kind, shape, found).map_err(|_| misfit),
+    }
+}
+
+/// One to read now: what is asked, and whether its owner agreed to it.
+#[derive(Debug, Clone)]
+pub struct ToRead {
+    pub connection_id: Uuid,
+    pub path: String,
+    pub approved: bool,
+}
+
+/// What has to be read for this value of the caller; nothing when it is not time yet. `pressed`: its owner asks for it.
+pub async fn to_read(tx: &mut Tx, id: Uuid, pressed: bool) -> Result<Option<ToRead>, Error> {
+    let v = read(tx, "WHERE v.id = $1", Some(id))
+        .await?
+        .pop()
+        .ok_or_else(Error::not_found)?;
+    let (
+        Some(Source::Api {
+            connection_id, path, ..
+        }),
+        Some(reading),
+    ) = (v.source, v.reading)
+    else {
+        return Err(Error::field("source", "invalid"));
+    };
+    if v.access != "own" {
+        return Err(Error::new(
+            ErrorKind::Forbidden,
+            "Only the person this belongs to reads it again.",
+        ));
+    }
+    let due = reading.next_at.is_some_and(|at| at <= OffsetDateTime::now_utc());
+    Ok((pressed || due).then_some(ToRead {
+        connection_id,
+        path,
+        approved: v.asked.approved_at.is_some(),
+    }))
+}
+
+/// It is not read before its owner agrees.
+pub async fn wait(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    sqlx::query("UPDATE page_values SET failed_with = $2 WHERE id = $1 AND user_id = app_user()")
+        .bind(id)
+        .bind(WAITS)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
+/// Its owner agrees that this address is read, or chose it.
+pub async fn approve(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE page_values SET approved_at = now()
+         WHERE id = $1 AND user_id = app_user() AND source ->> 'from' = 'api'",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
+/// All the values of the caller that the same question answers: they are asked together, once.
+const SAME: &str =
+    "user_id = app_user() AND source ->> 'from' = 'api' AND source ->> 'connection_id' = $1::text
+    AND source ->> 'path' = $2";
+
+/// Says that it is being asked; `false` when it was a moment ago, by another screen.
+pub async fn ask(tx: &mut Tx, what: &ToRead) -> Result<bool, Error> {
+    let done = sqlx::query(sqlx::AssertSqlSafe(format!(
+        "UPDATE page_values SET asked_at = now()
+         WHERE {SAME} AND NOT EXISTS (SELECT 1 FROM page_values o WHERE o.user_id = app_user()
+             AND o.source ->> 'connection_id' = $1::text AND o.source ->> 'path' = $2
+             AND o.asked_at > now() - make_interval(secs => $3))"
+    )))
+    .bind(what.connection_id)
+    .bind(&what.path)
+    .bind(APART.as_seconds_f64())
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(done.rows_affected() > 0)
+}
+
+/// A value that asks the same: its id, its kind, its shape, its source and what it is worth.
+type Waiting = (
+    Uuid,
+    String,
+    sqlx::types::Json<Shape>,
+    sqlx::types::Json<Source>,
+    Option<Json>,
+);
+
+/// Keeps what came of it, for every value that asks the same.
+pub async fn answered(tx: &mut Tx, what: &ToRead, answer: Result<&Json, &str>) -> Result<(), Error> {
+    let all: Vec<Waiting> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT id, kind, shape, source, value FROM page_values WHERE {SAME} FOR UPDATE"
+    )))
+    .bind(what.connection_id)
+    .bind(&what.path)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for (id, kind, shape, source, was) in all {
+        let (Ok(kind), Source::Api { pointer, .. }) = (Kind::try_from(kind), &source.0) else {
+            continue;
+        };
+        let now = answer.and_then(|a| taken(kind, &shape.0, pointer, a));
+        let changed = now.as_ref().is_ok_and(|v| Some(v) != was.as_ref());
+        let (value, failed) = match now {
+            Ok(v) => (Some(v), None),
+            Err(code) => (None, Some(code)),
+        };
+        sqlx::query(
+            "UPDATE page_values SET value = coalesce($2, value), failed_with = $3,
+                 read_at = CASE WHEN $3::text IS NULL THEN now() ELSE read_at END,
+                 failures = CASE WHEN $3::text IS NULL THEN 0 ELSE least(failures + 1, 100) END
+             WHERE id = $1",
+        )
+        .bind(id)
+        .bind(value)
+        .bind(failed)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        if changed {
+            shown_anew(tx, id).await?;
+        }
+    }
+    Ok(())
+}
+
+/// What visitors of the web were given of a page that uses it is no longer what it shows.
+async fn shown_anew(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE pages p SET updated_at = now()
+         WHERE EXISTS (SELECT 1 FROM page_tile_values u WHERE u.page_id = p.id AND u.value_id = $1)
+           AND app_page_access(p.id) IN ('own', 'change')",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
 }
 
 /// Whether a formula needs `name`, through others too. A chain that is too long counts as a circle.
@@ -735,9 +1063,11 @@ pub async fn update(tx: &mut Tx, id: Uuid, req: &Request) -> Result<Value, Error
         Some(Some(s)) => Some(checked_source(tx, was.kind, &was.name, s.clone()).await?),
     };
     let value = match (&source, &req.value) {
-        (Some(_), Some(Some(_))) if req.source.is_none() => {
+        (Some(_), Some(said)) if req.source.is_none() && (said.is_some() || was.access != "own") => {
             return Err(Error::field("value", "value_computed"));
         }
+        // What was read stays until it is read again, unless it is asked elsewhere now.
+        (Some(Source::Api { .. }), _) if source == was.source => was.value.clone(),
         (Some(_), _) => None,
         (None, Some(None)) => None,
         (None, Some(Some(v))) => Some(fit(was.kind, &shape, v)?),
@@ -746,7 +1076,9 @@ pub async fn update(tx: &mut Tx, id: Uuid, req: &Request) -> Result<Value, Error
     };
     let everywhere = req.everywhere.unwrap_or(was.everywhere);
     let done = sqlx::query(
-        "UPDATE page_values SET label = $2, shape = $3, source = $4, value = $5, everywhere = $6, updated_at = now()
+        "UPDATE page_values SET label = $2, shape = $3, source = $4, value = $5, everywhere = $6, updated_at = now(),
+             read_at = CASE WHEN $7 THEN read_at END, approved_at = CASE WHEN $7 THEN approved_at END,
+             failures = CASE WHEN $7 THEN failures ELSE 0 END, failed_with = CASE WHEN $7 THEN failed_with END
          WHERE id = $1",
     )
     .bind(id)
@@ -755,6 +1087,8 @@ pub async fn update(tx: &mut Tx, id: Uuid, req: &Request) -> Result<Value, Error
     .bind(source.as_ref().map(sqlx::types::Json))
     .bind(&value)
     .bind(everywhere)
+    // Nothing of these for one that is typed or computed.
+    .bind(source == was.source)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -771,16 +1105,7 @@ pub async fn update(tx: &mut Tx, id: Uuid, req: &Request) -> Result<Value, Error
     } else if everywhere != was.everywhere || req.pages.is_some() {
         link_again(tx, Some(&was.name)).await?;
     }
-    // What visitors of the web were given of a page that uses it is no longer what it shows.
-    sqlx::query(
-        "UPDATE pages p SET updated_at = now()
-         WHERE EXISTS (SELECT 1 FROM page_tile_values u WHERE u.page_id = p.id AND u.value_id = $1)
-           AND app_page_access(p.id) IN ('own', 'change')",
-    )
-    .bind(id)
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    shown_anew(tx, id).await?;
     get(tx, id).await
 }
 
@@ -1072,6 +1397,8 @@ mod tests {
             used_on: vec![],
             access: "own".into(),
             problem: None,
+            reading: None,
+            asked: Asked::default(),
             updated_at: OffsetDateTime::UNIX_EPOCH,
         };
         let worth = [
@@ -1099,6 +1426,45 @@ mod tests {
             settled(json!({ "day": "2027-01-02" })),
             Some(json!({ "day": "2027-01-02" }))
         );
+    }
+
+    #[test]
+    fn an_answer_gives_what_its_kind_takes() {
+        let answer = json!({ "level": "3.5", "open": 1, "at": "2027-05-01T08:00:00Z", "name": " Harbour ", "list": [7], "none": null });
+        let of = |kind: Kind, pointer: &str| taken(kind, &Shape::default(), pointer, &answer);
+        assert_eq!(of(Kind::Number, "/level"), Ok(json!(3.5)));
+        assert_eq!(of(Kind::Number, "/list/0"), Ok(json!(7)));
+        assert_eq!(of(Kind::Switch, "/open"), Ok(json!(true)));
+        assert_eq!(of(Kind::Date, "/at"), Ok(json!("2027-05-01")));
+        assert_eq!(of(Kind::Text, "/name"), Ok(json!("Harbour")));
+        assert_eq!(of(Kind::Text, "/list/0"), Ok(json!("7")));
+        assert_eq!(of(Kind::Number, "/name"), Err("misfit"));
+        assert_eq!(of(Kind::Text, "/list"), Err("misfit"));
+        assert_eq!(of(Kind::Number, "/none"), Err("nothing_there"));
+        assert_eq!(of(Kind::Number, "/gone"), Err("nothing_there"));
+    }
+
+    #[test]
+    fn an_api_that_fails_is_asked_later_and_later_then_no_more() {
+        let start = OffsetDateTime::UNIX_EPOCH;
+        let after = |failures: i32| {
+            let asked = Asked {
+                read_at: Some(start),
+                asked_at: Some(start + Duration::hours(2)),
+                failures,
+                ..Asked::default()
+            };
+            asked
+                .reading(60, start)
+                .next_at
+                .map(|at| (at - start).whole_minutes())
+        };
+        assert_eq!(
+            [0, 1, 2, 3, 100].map(after),
+            [Some(60), Some(121), Some(124), None, None]
+        );
+        // Never read yet: at once.
+        assert_eq!(Asked::default().reading(60, start).next_at, Some(start));
     }
 
     #[test]

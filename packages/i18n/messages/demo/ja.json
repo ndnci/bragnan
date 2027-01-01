@@ -147,6 +147,8 @@
     "perGuest": "ゲスト1人あたりの料金",
     "partyTotal": "合計",
     "partyDay": "パーティーの日",
+    "gardenNow": "現在の庭",
+    "sensors": "庭のセンサー",
     "town": "町",
     "theParty": "パーティー",
     "order": "注文します",
@@ -182,7 +184,10 @@
     "playlists": "1人1つずつプレイリストを作る",
     "ourHouse": "私たちの家",
     "whereQuotes": "ステータス別の価格見積もり",
-    "moonTonight": "今夜の月"
+    "moonTonight": "今夜の月",
+    "sensorNow": "ガーデンセンサーが現在測定している内容",
+    "sensorHours": "今日の1時間ごと",
+    "sensorOther": "名前で指定した別のセンサー"
   },
   "life": {
     "gardenVisit": "レオとの庭の計画",

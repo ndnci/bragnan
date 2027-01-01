@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Notice } from "../Notice";
 import { usePageData, useWriteValue } from "./data";
+import { ReadingOf } from "./Reading";
 import { ValueInput } from "./ValueInput";
 
 /** Data of the page, to read and to change: every widget that names it follows at once (ADR-0285). */
@@ -40,6 +41,7 @@ export function ValuesTile({ names }: { names: readonly string[] }) {
                 {t(`problem.${v.problem}`)}
               </Notice>
             )}
+            {v.reading && <ReadingOf value={v} />}
           </div>
         );
       })}

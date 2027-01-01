@@ -9,9 +9,10 @@ import {
   MOST_CHOICES,
   UNITS,
   VALUE_KINDS,
-  WORKED_OUT,
+  waysOf,
   type ValueKind,
   type ValueShape,
+  type ValueWay,
 } from "@bragnan/client/values";
 import currencies from "@bragnan/reference/currencies.json";
 import { unwrap } from "@bragnan/sdk";
@@ -22,6 +23,7 @@ import type { IconName } from "../icons";
 import { Actions, Button, Field, Label, Note, Screen } from "../kit";
 import { Pick, PickFound, type PickOption } from "../Pick";
 import { Segments } from "../Segments";
+import { ApiFields, type ApiSource } from "./ApiFields";
 import { Refused } from "./data";
 import { useTables } from "./looks";
 import { numberIn, Switched, ValueInput } from "./ValueInput";
@@ -37,7 +39,6 @@ const ICONS: Record<ValueKind, IconName> = {
 };
 export const kindIcon = (kind: string): IconName => ICONS[kind as ValueKind] ?? "text";
 
-type From = "typed" | "formula" | "table";
 interface TableSource {
   table_id?: string;
   view_id?: string | null;
@@ -45,7 +46,7 @@ interface TableSource {
   measure?: (typeof MEASURES)[number] | null;
 }
 const sourceOf = (value?: PageValue) =>
-  (value?.source ?? null) as ({ from: From; formula?: string } & TableSource) | null;
+  (value?.source ?? null) as ({ from: ValueWay; formula?: string } & TableSource & ApiSource) | null;
 
 export function ValueForm({
   value,
@@ -69,9 +70,10 @@ export function ValueForm({
   const given = sourceOf(value);
   const [label, setLabel] = useState(value?.label ?? "");
   const [kind, setKind] = useState<ValueKind>((value?.kind as ValueKind) ?? wanted ?? "number");
-  const [chosenFrom, setFrom] = useState<From>(given?.from ?? "typed");
+  const [chosenFrom, setFrom] = useState<ValueWay>(given?.from ?? "typed");
   const [formula, setFormula] = useState(given?.formula ?? "");
   const [table, setTable] = useState<TableSource>(given?.from === "table" ? given : {});
+  const [inApi, setInApi] = useState<ApiSource>(given?.from === "api" ? given : {});
   const [unit, setUnit] = useState(value?.shape.unit ?? "");
   const said = (n?: number | null) => (n === null || n === undefined ? "" : String(n));
   const [limits, setLimits] = useState({
@@ -85,8 +87,8 @@ export function ValueForm({
   const [pages, setPages] = useState<string[]>(value ? value.pages : [page]);
   const own = (usePages().data ?? []).filter(isOwn);
 
-  const ways: From[] = kind === "number" ? ["typed", "formula", "table"] : ["typed", "formula"];
-  const from = WORKED_OUT.includes(kind) && ways.includes(chosenFrom) ? chosenFrom : "typed";
+  const ways = waysOf(kind);
+  const from = ways.includes(chosenFrom) ? chosenFrom : "typed";
   const listed = useMemo(
     () => [
       ...new Set(
@@ -113,7 +115,8 @@ export function ValueForm({
     !label.trim() ||
     (kind === "choice" && (listed.length === 0 || listed.length > MOST_CHOICES)) ||
     (from === "formula" && !formula.trim()) ||
-    (from === "table" && !table.table_id);
+    (from === "table" && !table.table_id) ||
+    (from === "api" && (!inApi.connection_id || !inApi.path?.trim() || inApi.pointer === undefined));
   return (
     <Screen>
       <Field label={t("label")} value={label} maxLength={80} onChangeText={setLabel} />
@@ -136,7 +139,7 @@ export function ValueForm({
           />
         </View>
       )}
-      {WORKED_OUT.includes(kind) && (
+      {ways.length > 1 && (
         <View style={styles.field}>
           <Label>{t("from")}</Label>
           <Segments
@@ -150,6 +153,7 @@ export function ValueForm({
       )}
       {from === "formula" && <FormulaField formula={formula} except={value?.name} onChange={setFormula} />}
       {from === "table" && <TableFields table={table} onChange={setTable} />}
+      {from === "api" && <ApiFields source={inApi} kind={kind} choices={listed} onChange={setInApi} />}
       {kind === "choice" && (
         <View style={styles.field}>
           <Field label={t("choices")} multiline value={choices} onChangeText={setChoices} />
@@ -210,7 +214,9 @@ export function ValueForm({
                   ? null
                   : from === "formula"
                     ? { from, formula }
-                    : { ...table, from }) as PageValueRequest["source"],
+                    : from === "api"
+                      ? { every: 60, ...inApi, from }
+                      : { ...table, from }) as PageValueRequest["source"],
                 everywhere,
                 ...(!everywhere && { pages }),
                 ...(from === "typed" && { value: worth as PageValueRequest["value"] }),

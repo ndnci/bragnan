@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import { Note, Notice } from "../kit";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
+import { ReadingOf } from "./ApiFields";
 import { Refused, usePageData, useWriteValue } from "./data";
 import { ValueInput } from "./ValueInput";
 
@@ -31,6 +32,7 @@ export function ValuesTile({ names }: { names: readonly string[] }) {
               <Text style={[styles.worth, { color: theme.text }]}>{said}</Text>
             </View>
             {v.problem && <Notice>{t(`problem.${v.problem}`)}</Notice>}
+            {v.reading && <ReadingOf value={v} />}
           </View>
         );
       })}

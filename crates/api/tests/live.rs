@@ -193,6 +193,36 @@ impl Instance {
     }
 }
 
+impl Instance {
+    /// Data of a page read at this address, chosen by the person.
+    async fn value(&self, label: &str, kind: &str, path: &str, pointer: &str) -> Value {
+        let source = json!({ "from": "api", "connection_id": self.connection, "path": path, "pointer": pointer, "every": 5 });
+        let new = json!({ "label": label, "kind": kind, "source": source });
+        let (s, v) = self.ask("POST", "/values", new).await;
+        assert_eq!(s, StatusCode::CREATED, "{v}");
+        v
+    }
+
+    async fn read_value(&self, value: &Value, pressed: bool) -> Value {
+        let path = format!("/values/{}/read", value["id"].as_str().unwrap());
+        let (s, v) = self.ask("POST", &path, json!({ "pressed": pressed })).await;
+        assert_eq!(s, StatusCode::OK, "{v}");
+        v
+    }
+
+    /// As if everything that was read or asked was this long ago.
+    async fn values_later(&self, minutes: i32) {
+        sqlx::query(
+            "UPDATE page_values SET asked_at = asked_at - make_interval(mins => $1),
+                                    read_at = read_at - make_interval(mins => $1)",
+        )
+        .bind(minutes)
+        .execute(self.db.system())
+        .await
+        .unwrap();
+    }
+}
+
 /// A table of the notes, read again after a minute.
 fn table() -> Value {
     json!({
@@ -783,4 +813,207 @@ async fn an_app_on_the_web_shows_a_copy_that_sends_nothing() {
     assert_eq!(visit(json!({})).await.0, StatusCode::NOT_FOUND);
     let (s, _) = i.ask("DELETE", public, Value::Null).await;
     assert_eq!(s, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn data_of_a_page_is_read_in_an_api_when_it_is_time() {
+    let i = Instance::new().await;
+    let before = i.api.calls().len();
+
+    // The person looks at what the address answers, and chooses in it.
+    let asked = json!({ "connection_id": i.connection, "path": "/notes" });
+    let (s, v) = i.ask("POST", "/values/try", asked).await;
+    assert_eq!((s, &v["problem"]), (StatusCode::OK, &Value::Null), "{v}");
+    assert_eq!(v["answer"]["results"][0]["text"], "buy milk", "{v}");
+    let (s, v) = i
+        .ask(
+            "POST",
+            "/values/try",
+            json!({ "connection_id": i.connection, "path": "/nothing" }),
+        )
+        .await;
+    assert_eq!(
+        (s, v["problem"].as_str()),
+        (StatusCode::OK, Some("not_found")),
+        "{v}"
+    );
+    let (s, v) = i
+        .ask(
+            "POST",
+            "/values/try",
+            json!({ "connection_id": i.connection, "path": "notes" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+
+    let text = i.value("Next thing", "text", "/notes", "/results/0/text").await;
+    let number = i.value("Its number", "number", "/notes", "/results/0/id").await;
+    assert_eq!(
+        (&text["value"], &text["reading"]["read_at"]),
+        (&Value::Null, &Value::Null),
+        "{text}"
+    );
+    assert!(text["reading"]["next_at"].is_string(), "{text}");
+
+    // One question for both.
+    let v = i.read_value(&text, false).await;
+    assert_eq!(v["value"], "buy milk", "{v}");
+    assert_eq!(i.api.calls().len(), before + 3);
+    let v = i.read_value(&number, false).await;
+    assert_eq!(
+        (&v["value"], &v["reading"]["problem"]),
+        (&json!(1), &Value::Null),
+        "{v}"
+    );
+    assert_eq!(i.api.calls().len(), before + 3);
+    // What is made from it follows.
+    let twice = json!({ "label": "Twice", "kind": "number", "source": { "from": "formula", "formula": "its_number * 2" } });
+    let (_, v) = i.ask("POST", "/values", twice).await;
+    assert_eq!(v["value"], json!(2.0), "{v}");
+
+    // After its minutes, once more; another name does not read it again, nor forget it.
+    i.values_later(6).await;
+    i.read_value(&text, false).await;
+    i.read_value(&text, false).await;
+    assert_eq!(i.api.calls().len(), before + 4);
+    let path = format!("/values/{}", text["id"].as_str().unwrap());
+    let (s, v) = i.ask("PATCH", &path, json!({ "label": "First thing" })).await;
+    assert_eq!(
+        (s, v["value"].as_str()),
+        (StatusCode::OK, Some("buy milk")),
+        "{v}"
+    );
+    // It is not typed, and it is asked again from the start elsewhere.
+    let (s, v) = i.ask("PATCH", &path, json!({ "value": "mine" })).await;
+    assert_eq!(
+        (s, v["fields"][0]["code"].as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, Some("value_computed")),
+        "{v}"
+    );
+    let source = json!({ "from": "api", "connection_id": i.connection, "path": "/notes", "pointer": "/next", "every": 60 });
+    let (_, v) = i.ask("PATCH", &path, json!({ "source": source })).await;
+    assert_eq!(
+        (&v["value"], &v["reading"]["read_at"]),
+        (&Value::Null, &Value::Null),
+        "{v}"
+    );
+
+    for (kind, wrong, field) in [
+        (
+            "number",
+            json!({ "from": "api", "connection_id": Uuid::now_v7(), "path": "/notes" }),
+            "connection_id",
+        ),
+        (
+            "number",
+            json!({ "from": "api", "connection_id": i.connection, "path": "notes" }),
+            "path",
+        ),
+        (
+            "number",
+            json!({ "from": "api", "connection_id": i.connection, "path": "/notes", "every": 1 }),
+            "every",
+        ),
+        (
+            "place",
+            json!({ "from": "api", "connection_id": i.connection, "path": "/notes" }),
+            "source",
+        ),
+    ] {
+        let (s, v) = i
+            .ask(
+                "POST",
+                "/values",
+                json!({ "label": "X", "kind": kind, "source": wrong }),
+            )
+            .await;
+        assert_eq!(
+            (s, v["fields"][0]["field"].as_str()),
+            (StatusCode::UNPROCESSABLE_ENTITY, Some(field)),
+            "{v}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn data_whose_api_fails_is_left_alone_until_its_owner_asks() {
+    let i = Instance::new().await;
+    let value = i.value("Next thing", "text", "/notes", "/results/0/text").await;
+    i.read_value(&value, false).await;
+
+    i.api.change_key("another-key-1234567890");
+    for _ in 0..8 {
+        i.values_later(60).await;
+        let v = i.read_value(&value, false).await;
+        // What was read last stays, with why it is old.
+        assert_eq!(
+            (v["value"].as_str(), v["reading"]["problem"].as_str()),
+            (Some("buy milk"), Some("unauthorized")),
+            "{v}"
+        );
+    }
+    let failures: i32 = sqlx::query_scalar("SELECT failures FROM page_values")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(
+        failures, 3,
+        "each reading that fails counts: it was asked three times, not eight"
+    );
+    let (_, all) = i.ask("GET", "/values", Value::Null).await;
+    assert_eq!(all[0]["reading"]["next_at"], Value::Null, "{all}");
+
+    i.api.change_key(KEY);
+    let v = i.read_value(&value, true).await;
+    assert_eq!(v["reading"]["problem"], Value::Null, "{v}");
+    assert!(v["reading"]["next_at"].is_string(), "{v}");
+
+    // Its answer has nothing there any more.
+    let gone = i.value("Gone", "text", "/notes", "/results/9/text").await;
+    i.values_later(1).await;
+    let v = i.read_value(&gone, false).await;
+    assert_eq!(v["reading"]["problem"], "nothing_there", "{v}");
+}
+
+#[tokio::test]
+async fn an_address_the_assistant_wrote_waits_for_who_wants_to_be_asked() {
+    let i = Instance::new().await;
+    i.rule("api_read", "ask").await;
+    let before = i.api.calls().len();
+    // Chosen by the person: that was their agreement.
+    let chosen = i.value("Chosen", "text", "/notes", "/results/0/text").await;
+    let v = i.read_value(&chosen, false).await;
+    assert_eq!(
+        (v["value"].as_str(), i.api.calls().len()),
+        (Some("buy milk"), before + 1),
+        "{v}"
+    );
+
+    // Written by somebody else than them.
+    let written = i.value("Written", "text", "/echo", "/to").await;
+    sqlx::query("UPDATE page_values SET approved_at = NULL WHERE label = 'Written'")
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let v = i.read_value(&written, false).await;
+    assert_eq!(
+        (
+            &v["value"],
+            v["reading"]["problem"].as_str(),
+            &v["reading"]["next_at"]
+        ),
+        (&Value::Null, Some("ask"), &Value::Null),
+        "{v}"
+    );
+    assert_eq!(i.api.calls().len(), before + 1);
+    let v = i.read_value(&written, true).await;
+    assert!(v["value"].is_string() && v["reading"]["problem"].is_null(), "{v}");
+    assert_eq!(i.api.calls().len(), before + 2);
+
+    // Forbidden, it is read no more, whoever presses.
+    i.rule("api_read", "deny").await;
+    i.values_later(120).await;
+    let v = i.read_value(&written, true).await;
+    assert_eq!(v["reading"]["problem"], "not_allowed", "{v}");
+    assert_eq!(i.api.calls().len(), before + 2);
 }

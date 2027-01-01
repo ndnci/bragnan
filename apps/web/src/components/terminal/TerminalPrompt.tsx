@@ -84,7 +84,6 @@ export function TerminalPrompt({
     <TerminalFrame size={size}>
       {(surface) => (
         // Pressed anywhere, a terminal takes the keyboard: the field and the button are there for everybody else.
-        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
         <div
           className={`${surface} server-prompt`}
           style={{ background: COLOURS.background, color: COLOURS.foreground }}

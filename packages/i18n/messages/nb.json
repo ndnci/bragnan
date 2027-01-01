@@ -14207,7 +14207,7 @@
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
       "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Det som var på siden før, blir liggende i historikken i {$pageVersionDays} dager, og du eller Bragnan kan legge det tilbake. Sletting av en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
-      "change_page_data": "Lager, endrer eller sletter dataene som widgetene på sidene dine deler, for eksempel et antall gjester, en dato, en by eller en sum beregnet fra en tabell, når du ber om det. Hver widget som bruker det, følger med, på alle sidene dine. Når andre ser en av disse sidene, blir du spurt først. Data det sletter, er borte for godt. På en side som noen deler med deg, endrer det bare hva dataene er verdt, når du har lov til å endre den siden.",
+      "change_page_data": "Lager, endrer eller sletter dataene som widgetene på sidene dine deler, for eksempel et antall gjester, en dato, en by eller en sum beregnet fra en tabell, når du ber om det. Den kan også lese én gang i et API du har koblet til, med nøkkelen din, mens du har en side åpen som viser det: hvis du valgte å bli spurt før et API leses, venter den til du trykker Les nå. Hver widget som bruker det, følger med, på alle sidene dine. Når andre ser en av disse sidene, blir du spurt først. Data den sletter, er borte for godt. På en side som noen deler med deg, endrer den bare hva dataene er verdt, når du har lov til å endre den siden.",
       "list_spaces": "Leser navnene på de delte områdene dine, hvem som er i dem med e-postadresse og rolle, og invitasjonene som venter på svar. Det endrer ingenting.",
       "change_space": "Oppretter et delt område med bare deg i det, eller gir et nytt navn til et du administrerer. Alle i et område ser navnet, så et nytt navn spør deg først, slik Bragnan spør før det handler. Det sletter aldri et område: det gjør du på skjermen for det.",
       "change_space_people": "Inviterer personer med e-postadressen deres, endrer rollen til noen i et område, fjerner noen eller kansellerer en invitasjon. Det spør deg hver gang, med hvert navn og hver rolle, selv i en samtale der du godtar alt på forhånd. Det fungerer bare i områdene du administrerer. En e-post med en lenke går til hver person som inviteres; Bragnan ser aldri den lenken selv. Det gjør aldri noen til eier, og gjør aldri dette fra en automatisering.",
@@ -17889,7 +17889,9 @@
       "htmlAlone": "Koden forblir som den er nå: den laster ingenting fra andre steder. Innstillingene kan endre dette senere.",
       "htmlOutside": "Koden kan laste bilder, skript og figurer fra andre nettsteder, over en sikker tilkobling. Den kan fortsatt ikke lese kontoen din.",
       "keepChange": "Lar siden være slik Bragnan laget den, og skjuler denne meldingen. Historikken kan fortsatt hente den tilbake.",
-      "goBack": "Navnet, utseendet og widgetene på siden blir slik de var før denne endringen. Det som er haket av, forblir haket av, og du kan angre dette."
+      "goBack": "Navnet, utseendet og widgetene på siden blir slik de var før denne endringen. Det som er haket av, forblir haket av, og du kan angre dette.",
+      "dataTry": "Spør API-et én gang, med nøkkelen din, og viser hva det svarer. Den leser bare: ingenting endres der, og ingenting lagres ennå.",
+      "dataRead": "Spør API-et med en gang i stedet for å vente til neste gang. Den leser bare."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -18667,12 +18669,14 @@
       "ways": {
         "typed": "Skrevet inn",
         "formula": "En formel",
-        "table": "En tabell"
+        "table": "En tabell",
+        "api": "Et API"
       },
       "waysAbout": {
         "typed": "Du skriver det inn her eller i en widget.",
         "formula": "Det beregnes fra de andre dataene dine og følger dem.",
-        "table": "Det teller radene i en tabell, eller summerer en av kolonnene, alltid oppdatert."
+        "table": "Det teller radene i en tabell, eller summerer en av kolonnene, alltid oppdatert.",
+        "api": "Det leses i et API du har koblet til, for eksempel fra en værstasjon eller butikken din, og holdes oppdatert."
       },
       "formula": "Formel",
       "formulaAbout": "For eksempel pris * gjester. Også: round, min, max, avg, if og today for dagen det er. En dato er et antall dager: to datoer trekkes fra hverandre.",
@@ -18733,7 +18737,37 @@
       "whereNone": "Ingen data på denne siden passer med en kolonne i denne tabellen.",
       "whereColumn": "Kolonne for betingelse {n}",
       "whereValue": "Data for betingelse {n}",
-      "whereRemove": "Fjern betingelse {n}"
+      "whereRemove": "Fjern betingelse {n}",
+      "api": {
+        "badge": "Fra et API",
+        "badgeAbout": "Det leses i et API du har koblet til, bare mens du har en side åpen som viser det. Det skrives ikke inn.",
+        "which": "API",
+        "whichChoose": "Velg et API",
+        "none": "Det er ikke koblet til noe API ennå.",
+        "connect": "Koble til et API",
+        "documented": "Adresser det dokumenterer",
+        "documentedAbout": "Velg én for å fylle inn adressen nedenfor. Erstatt det som står mellom krøllparentesene med din egen.",
+        "documentedChoose": "Velg en adresse",
+        "documentedNone": "Ingen adresse samsvarer. Prøv andre ord, eller skriv den nedenfor.",
+        "path": "Adresse i dette API-et",
+        "pathAbout": "Det som kommer etter adressen til API-et, for eksempel /v1/stations/12?units=metric. Det leses bare.",
+        "try": "Prøv det",
+        "part": "Det som vises",
+        "partAbout": "Alt API-et svarte som passer. Velg én.",
+        "partChoose": "Velg en verdi",
+        "partNone": "Ingenting i dette svaret passer. Velg en annen adresse, eller en annen type data.",
+        "whole": "Hele svaret",
+        "every": "Les det igjen",
+        "everyAbout": "Bare mens du har en side åpen som viser det. Andre som ser siden, får det som ble lest sist.",
+        "read": "Lest {when}",
+        "never": "Ikke lest ennå",
+        "now": "Les nå",
+        "stopped": "Det feilet flere ganger: det leses ikke igjen før du ber om det.",
+        "ask": "Bragnan skrev denne adressen. Du valgte å bli spurt før et API leses.",
+        "nothingThere": "{api} svarte, men har ingenting på dette stedet lenger. Endre disse dataene for å velge noe annet.",
+        "old": "Dette kunne ikke leses igjen. Det du ser, kan være gammelt.",
+        "yourApi": "API-et"
+      }
     },
     "map": {
       "places": "Steder på dette kartet",

@@ -147,6 +147,8 @@
     "perGuest": "Hinta per vieras",
     "partyTotal": "Yhteensä",
     "partyDay": "Juhlapäivä",
+    "gardenNow": "Puutarhassa nyt",
+    "sensors": "Puutarhan anturit",
     "town": "Kaupunki",
     "theParty": "Juhla",
     "order": "Tilattavaa",
@@ -182,7 +184,10 @@
     "playlists": "Soittolista jokaiselle",
     "ourHouse": "Meidän talomme",
     "whereQuotes": "Hintatarjoukset tilan mukaan",
-    "moonTonight": "Kuu tänä yönä"
+    "moonTonight": "Kuu tänä yönä",
+    "sensorNow": "Mitä puutarha-anturi mittaa nyt",
+    "sensorHours": "Jokainen tämän päivän tunti",
+    "sensorOther": "Toinen anturi nimensä perusteella"
   },
   "life": {
     "gardenVisit": "Puutarhasuunnitelma Leon kanssa",
