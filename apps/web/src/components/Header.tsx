@@ -13,7 +13,6 @@ import {
   IconMoon,
   IconPlanet,
   IconSun,
-  IconUsersGroup,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
@@ -31,6 +30,7 @@ import { Avatar } from "./Avatar";
 import { Explained } from "./Explain";
 import { Inbox } from "./Inbox";
 import { Search } from "./Search";
+import { SpaceSwitch } from "./SpaceSwitch";
 import { WakeButton } from "./wake/WakeButton";
 import { WorkspaceIcon, useCurrentWorkspace, useWorkspaceLabel } from "./WorkspaceIcon";
 
@@ -53,6 +53,7 @@ export function Header() {
   const pages = useOffered("pages");
   const onPages = useUi((s) => !!s.home.pages);
   const turn = useUi((s) => s.turn);
+  const [spacesOpen, setSpacesOpen] = useState(false);
   // On a phone, what the sphere says stops before them while an answer is read (run/RunSpeech.tsx).
   const actions = useCssSize("--header-actions", "offsetWidth");
   if (!me) return null;
@@ -66,7 +67,7 @@ export function Header() {
     ? `${account}, ${initials(me.user.display_name)}`
     : account;
 
-  // The switcher: only when there is more than one workspace to open.
+  // Those somebody put in the bar: only when there is more than one workspace to open.
   const workspaces = me.workspaces.length > 1 ? me.workspaces : [];
 
   // Every row of the menu, in its order, as a button of the bar.
@@ -116,6 +117,9 @@ export function Header() {
         <Menu
           opened={avatarOpen}
           onChange={setAvatarOpen}
+          // While the list of the spaces is open over it, Escape and a press elsewhere close that one alone.
+          closeOnEscape={!spacesOpen}
+          closeOnClickOutside={!spacesOpen}
           position="bottom-end"
           width={288}
           radius="lg"
@@ -144,50 +148,17 @@ export function Header() {
           <Menu.Dropdown p={6} className="max-h-[calc(100dvh-96px)] overflow-y-auto">
             <div className="flex items-center gap-3 px-3 pb-2 pt-1.5">
               <Avatar name={me.user.display_name} avatar={me.user.avatar} size={36} />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-semibold">{me.user.display_name}</div>
                 <div className="truncate text-xs text-muted">{me.user.email}</div>
               </div>
+              <SpaceSwitch onOpened={setSpacesOpen} />
             </div>
             <Menu.Divider />
-            {workspaces.length > 0 && (
-              <>
-                <Menu.Label>{t("workspaces.switch")}</Menu.Label>
-                {workspaces.map((w, i) => (
-                  <Row key={w.id} id={workspaceRow(w.id)} name={label(w)}>
-                    <Menu.Item
-                      data-autofocus={i === 0 || undefined}
-                      // Choosing one changes what Files shows: the screenshot tour leaves it alone.
-                      data-tour="skip"
-                      pe={40}
-                      leftSection={<WorkspaceIcon workspace={w} size={20} />}
-                      rightSection={
-                        w.id === current?.id ? (
-                          <IconCheck size={15} className="text-accent" aria-label={t("workspaces.open")} />
-                        ) : null
-                      }
-                      aria-current={w.id === current?.id ? "true" : undefined}
-                      onClick={() => chooseWorkspace(w.id)}
-                    >
-                      <span className="block truncate">{label(w)}</span>
-                    </Menu.Item>
-                  </Row>
-                ))}
-                <Menu.Item
-                  leftSection={
-                    <IconUsersGroup size={17} stroke={1.6} className="text-muted" aria-hidden="true" />
-                  }
-                  onClick={() => openPanel("spaces")}
-                >
-                  {t("menu.items.spaces.label")}
-                </Menu.Item>
-                <Menu.Divider />
-              </>
-            )}
             {pages && !onPages && (
               // On a phone its button leaves the bar while the sphere speaks beside it (globals.css).
               <Menu.Item
-                data-autofocus={workspaces.length === 0 || undefined}
+                data-autofocus
                 data-tour="skip"
                 leftSection={
                   <IconLayoutDashboard size={17} stroke={1.6} className="text-muted" aria-hidden />
@@ -202,7 +173,7 @@ export function Header() {
                 {id === "account" && <Menu.Divider />}
                 <Row id={id} name={t(`menu.items.${id}.label`)}>
                   <Menu.Item
-                    data-autofocus={(i === 0 && workspaces.length === 0 && (!pages || onPages)) || undefined}
+                    data-autofocus={(i === 0 && (!pages || onPages)) || undefined}
                     pe={40}
                     data-guide={sphere ? undefined : `menu.${id}`}
                     leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}

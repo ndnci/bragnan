@@ -338,6 +338,7 @@ use crate::{error, routes};
         routes::me::create_layout,
         routes::me::update_layout,
         routes::me::delete_layout,
+        routes::workspaces::find,
         routes::workspaces::create,
         routes::avatars::set_avatar,
         routes::avatars::set_my_picture,

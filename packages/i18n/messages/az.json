@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Şəxsi",
-    "switch": "İş sahələri",
-    "open": "İndi aç",
+    "now": "Məkan: {name}. Məkanı dəyiş",
+    "others": "{count, plural, one {Daha biri: tapmaq üçün adını yazın.} other {Daha #: onları tapmaq üçün bir ad yazın.}}",
+    "notFound": "Məkanlarınızın heç birinin adında bu sözlər yoxdur.",
     "edit": "Redaktə et",
     "editWho": "{name} redaktə et",
     "onlyManagers": "Yalnız bu iş sahəsinin sahibləri və adminləri onun adını və ikonasını dəyişə bilər.",

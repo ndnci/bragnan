@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "Personlig",
-    "switch": "Utrymmen",
-    "open": "Öppna nu",
+    "now": "Utrymme: {name}. Byt utrymme",
+    "others": "{count, plural, one {Ett till: skriv dess namn för att hitta det.} other {# till: skriv ett namn för att hitta dem.}}",
+    "notFound": "Inget av dina utrymmen har dessa ord i sitt namn.",
     "edit": "Redigera",
     "editWho": "Redigera {name}",
     "onlyManagers": "Endast ägare och administratörer för detta utrymme kan ändra dess namn och ikon.",

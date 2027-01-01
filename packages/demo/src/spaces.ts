@@ -7,6 +7,7 @@ import type { State } from "./state";
 
 const V1 = "/api/v1";
 const AUTOMATIONS = /^\/api\/v1\/workspaces\/([^/]+)\/automations(?:\/([^/]+)\/(pause|told|in-brief))?$/;
+const SPACES = `${V1}/workspaces`;
 const LIST = /^\/api\/v1\/workspaces\/([^/]+)\/threads$/;
 const ONE = /^\/api\/v1\/threads\/([^/]+)(\/mark)?$/;
 const MINUTE = 60_000;
@@ -263,11 +264,22 @@ export class DemoSpaces {
   /** Whether a request is answered here: the conversations and the automations of the spaces, and who is in the shared one. */
   has(method: string, path: string): boolean {
     if (/\/threads(\/|$)/.test(path) || AUTOMATIONS.test(path)) return true;
-    return method === "GET" && this.space !== "" && path === `${V1}/workspaces/${this.space}/members`;
+    if (method !== "GET") return false;
+    return path === SPACES || (this.space !== "" && path === `${V1}/workspaces/${this.space}/members`);
+  }
+
+  /** The first spaces of the person, or those with these words in their name. */
+  private found(asked: URLSearchParams): unknown[] {
+    const all = this.state.object(`${V1}/me`)?.workspaces;
+    const q = (asked.get("q") ?? "").trim().toLowerCase();
+    return (Array.isArray(all) ? (all as unknown[]) : [])
+      .filter((w) => isItem(w) && String(w.name).toLowerCase().includes(q))
+      .slice(0, Number(asked.get("limit") ?? 5));
   }
 
   /** Answers a request about them; `undefined` when there is no such thing, `null` when it is about something else. */
   answer(method: string, url: URL, input: Item): unknown {
+    if (method === "GET" && url.pathname === SPACES) return this.found(url.searchParams);
     if (method === "GET" && url.pathname === `${V1}/workspaces/${this.space}/members`) return this.members();
     const automations = AUTOMATIONS.exec(url.pathname);
     if (automations) {

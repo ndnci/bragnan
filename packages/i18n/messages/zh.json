@@ -11896,8 +11896,9 @@
   },
   "workspaces": {
     "personal": "个人",
-    "switch": "空间",
-    "open": "立即打开",
+    "now": "空间：{name}。切换空间",
+    "others": "{count, plural, one {还有一个：输入其名称以查找。} other {还有 # 个：输入名称以查找。}}",
+    "notFound": "您的空间名称都不包含这些词。",
     "edit": "编辑",
     "editWho": "编辑 {name}",
     "onlyManagers": "只有此空间的所有者和管理员才能更改其名称和图标。",

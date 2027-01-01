@@ -9,7 +9,7 @@ use bragnan_agent::policy;
 use bragnan_core::{Error, ErrorKind, players};
 use bragnan_identity::home_layouts::{self, HomeLayout};
 use bragnan_identity::preferences::PreferencesUpdate;
-use bragnan_identity::profile::{self, Me, ProfileUpdate};
+use bragnan_identity::profile::{self, Me, ProfileUpdate, WorkspaceInfo};
 use bragnan_identity::roles::MyRole;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -240,6 +240,24 @@ pub struct WorkspaceDto {
     pub icon: WorkspaceIconDto,
 }
 
+impl From<WorkspaceInfo> for WorkspaceDto {
+    fn from(w: WorkspaceInfo) -> Self {
+        let icon = w.icon();
+        WorkspaceDto {
+            id: w.id,
+            kind: w.kind,
+            name: w.name,
+            role: w.role,
+            default_name: w.default_name,
+            icon: WorkspaceIconDto {
+                symbol: icon.symbol,
+                color: icon.color,
+                picture_url: icon.picture_url,
+            },
+        }
+    }
+}
+
 impl From<Me> for MeDto {
     fn from(m: Me) -> Self {
         let avatar = m.user.avatar().into();
@@ -314,25 +332,7 @@ impl From<Me> for MeDto {
                 id: a.id,
                 halted: false,
             }),
-            workspaces: m
-                .workspaces
-                .into_iter()
-                .map(|w| {
-                    let icon = w.icon();
-                    WorkspaceDto {
-                        id: w.id,
-                        kind: w.kind,
-                        name: w.name,
-                        role: w.role,
-                        default_name: w.default_name,
-                        icon: WorkspaceIconDto {
-                            symbol: icon.symbol,
-                            color: icon.color,
-                            picture_url: icon.picture_url,
-                        },
-                    }
-                })
-                .collect(),
+            workspaces: m.workspaces.into_iter().map(Into::into).collect(),
             instance_halted: false,
             home_layout: bragnan_core::layouts::FIRST.into(),
             layouts: m.layouts.into_iter().map(Into::into).collect(),

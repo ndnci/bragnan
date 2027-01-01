@@ -36,7 +36,9 @@ behind a PNG signature, a decompression bomb, or a photo that tells where it was
   API says `default_name: true` and apps show the word in the reader's language; a renamed
   workspace shows its own name.
 - **The open workspace is chosen per device** in the avatar's menu and kept in the browser. Files
-  opens it, and new secrets go there; the server has no "current workspace".
+  opens it, and new secrets go there; the server has no "current workspace". Amended on 2027-01-01: the
+  menu shows the icon of the open one, which opens a list searched by `GET /api/v1/workspaces?q=`, five
+  at first, so that the menu keeps its size however many there are.
 
 ## Consequences
 - Adding a drawn avatar, a symbol or a colour changes both lists, and their tests say so.

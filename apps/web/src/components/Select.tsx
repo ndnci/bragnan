@@ -12,6 +12,8 @@ import {
   ScrollArea,
   type StyleProp,
   type MantineSize,
+  Tooltip,
+  UnstyledButton,
   useCombobox,
 } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
@@ -180,6 +182,104 @@ export function Select({
   );
 }
 
+export type SelectIconProps = Pick<
+  Common,
+  | "data"
+  | "actions"
+  | "searchValue"
+  | "onSearchChange"
+  | "searching"
+  | "nothingFoundMessage"
+  | "comboboxProps"
+> & {
+  value: string | null;
+  onChange: (value: string) => void;
+  /** Its name, which its tooltip says too: what is chosen now, and what a press does. */
+  label: string;
+  /** Under the options: what the list does not show. */
+  note?: ReactNode;
+  /** In a menu, the button is one of its items. */
+  role?: "menuitem";
+  onOpened?: (open: boolean) => void;
+  className?: string;
+  /** Left alone by the screenshot tour, when choosing changes something. */
+  "data-tour"?: "skip";
+  children: ReactNode;
+};
+
+/** The same list behind an icon, where there is no room for a field: what is chosen is its icon. */
+export function SelectIcon({
+  data,
+  value,
+  onChange,
+  actions,
+  searchValue,
+  onSearchChange,
+  searching,
+  nothingFoundMessage,
+  comboboxProps,
+  label,
+  note,
+  role,
+  onOpened,
+  className,
+  children,
+  ...button
+}: SelectIconProps) {
+  const list = useList({
+    data,
+    actions,
+    searchValue,
+    onSearchChange,
+    onOpened: () => onOpened?.(true),
+    onClosed: () => onOpened?.(false),
+  });
+  const open = list.store.dropdownOpened;
+  return (
+    <Combobox
+      store={list.store}
+      position="bottom-end"
+      width={264}
+      offset={12}
+      radius="md"
+      shadow="lg"
+      onOptionSubmit={(v) => {
+        if (list.act(v)) return;
+        list.store.closeDropdown();
+        list.store.focusTarget();
+        onChange(v);
+      }}
+      {...comboboxProps}
+    >
+      <Tooltip label={label} disabled={open}>
+        {/* Mantine makes it a combobox, which a menu may not hold; the keyboard is in the search, not on it. */}
+        <Combobox.Target
+          targetType="button"
+          withExpandedAttribute
+          {...(role ? { role, "aria-activedescendant": undefined } : {})}
+        >
+          <UnstyledButton
+            {...button}
+            aria-label={label}
+            className={className}
+            onClick={() => list.store.toggleDropdown()}
+            onKeyDown={list.typeAhead}
+          >
+            {children}
+          </UnstyledButton>
+        </Combobox.Target>
+      </Tooltip>
+      <List
+        list={list}
+        chosen={value === null ? [] : [value]}
+        nothing={nothingFoundMessage}
+        searching={searching}
+        note={note}
+      />
+    </Combobox>
+  );
+}
+
 /** The same list, for several choices: it stays open, and each choice can be taken away. */
 export function MultiSelect({
   data,
@@ -286,7 +386,7 @@ function useList(
   props: Pick<
     Common,
     "data" | "filter" | "creatable" | "actions" | "searchValue" | "onSearchChange" | "startOpen" | "onClosed"
-  >,
+  > & { onOpened?: () => void },
 ): ListState {
   const { data, filter, creatable, actions = [], searchValue, onSearchChange, startOpen, onClosed } = props;
   const [own, setOwn] = useState("");
@@ -298,6 +398,7 @@ function useList(
   const searchable = creatable || onSearchChange !== undefined || hasSearch(data);
   const store = useCombobox({
     onDropdownOpen: () => {
+      props.onOpened?.();
       if (searchable && !typesByTouch()) store.focusSearchInput();
       store.updateSelectedOptionIndex("active", { scrollIntoView: true });
     },
@@ -360,6 +461,7 @@ function List(props: {
   nothing?: ReactNode;
   full?: boolean;
   searching?: boolean;
+  note?: ReactNode;
 }) {
   const t = useTranslations("common");
   const { list, chosen } = props;
@@ -436,6 +538,9 @@ function List(props: {
             </Combobox.Empty>
           )}
         </ScrollArea.Autosize>
+        {props.note && !props.searching && (
+          <div className="px-2.5 py-1.5 text-xs text-muted">{props.note}</div>
+        )}
         {list.actions.length > 0 && (
           <div className="mt-1 border-t border-line pt-1">
             {list.actions.map((a, i) => (

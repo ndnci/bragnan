@@ -1990,6 +1990,11 @@ input:is([type="checkbox"], [type="radio"]):disabled {
   height: 1lh;
 }
 
+/* The space that is open, at the end of the line of the name, in the same menu. */
+.space-switch:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--mantine-color-default-hover);
+}
+
 /* Light, dark or as the device, in the account menu: the one in use stands out of its track. */
 .theme-switch {
   background: var(--mantine-color-gray-1);
