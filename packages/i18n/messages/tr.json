@@ -2326,7 +2326,8 @@
       "value_computed": "Bu hesaplanmış bir değerdir: yazılamaz.",
       "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin.",
       "not_in_space": "Bu dosya kendi alanınızda. Önce onu paylaşılan alana koyun: herkes okuyacaktır.",
-      "in_a_space": "Bu konuşmayı paylaşılan bir alandaki herkes okur. Orada devam edin."
+      "in_a_space": "Bu konuşmayı paylaşılan bir alandaki herkes okur. Orada devam edin.",
+      "after_brief": "Sabah özetinizden sonra yanıt verdiği için özet onu içeremez. Önce özeti daha geç bir saate ayarlayın."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "korumalı alana ulaşılamadı",
         "script_invalid": "korumalı alan programı reddetti",
         "forbidden": "bu örnekte izin verilmiyor",
-        "waits_for_brief": "sabah özetini bekliyor, o da ona söylüyor"
+        "waits_for_brief": "onu içeren sabah özetini bekliyor",
+        "waits_for_spaces": "paylaşılan alanlarınızda yazılmakta olan yanıtları bekliyor"
       },
       "statusesInfo": {
         "queued": "Sırası gelir gelmez başlar.",
@@ -17434,6 +17436,27 @@
         "name": "Üç saat içinde",
         "about": "Özetten en fazla üç saat önce veya sonra"
       }
+    },
+    "spaces": {
+      "label": "Paylaşılan alanlarınız",
+      "hint": "Buradaki otomasyonlar alandaki herkese yanıt verir. Özet, her biri için ayrı bildirim yerine, kendisinden önce ne yanıtladıklarını size söyleyebilir. Diğer üyeler için hiçbir şey değişmez.",
+      "byHand": "Önce yukarıdaki listeden saatlerinin ne kadar yakın olması gerektiğini seçin. O zamana kadar özet yalnızca, alanlarındaki düğmeyle sizin eklediklerinizi alır.",
+      "all": {
+        "name": "Tümü",
+        "about": "Daha sonra katılacaklarınız da"
+      },
+      "only": {
+        "name": "Yalnızca bazıları",
+        "about": "Sizin seçtikleriniz"
+      },
+      "none": {
+        "name": "Hiçbiri",
+        "about": "Yanıtları yazılır yazılmaz size ayrı gelir"
+      },
+      "which": "Alanlar",
+      "one": "{name} ({space})",
+      "now": "Alanlarınızdan, şu anda özette: {names}",
+      "after": "Özetinizden sonra, bu yüzden ayrı: {names}. Daha geç bir özet, yanıtlarını size söylerdi."
     }
   },
   "lanes": {

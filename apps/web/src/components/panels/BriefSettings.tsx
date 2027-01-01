@@ -23,6 +23,7 @@ import { TimeField } from "../DateField";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { BriefProposal } from "./automations/InBrief";
 import { PastLimits } from "./automations/PastLimits";
+import { SpacesInBrief, spacesOf } from "./automations/SpacesInBrief";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 const SOURCES = ["calendar", "tasks", "reminders", "mail", "inbox"] as const;
@@ -53,7 +54,7 @@ export function BriefSettings({ onClose }: { onClose?: () => void }) {
     <BriefForm
       key={
         b
-          ? `${b.automation_id}-${b.time}-${b.days}-${b.reads}-${b.words}-${b.past_limits}-${b.gathers}`
+          ? `${b.automation_id}-${b.time}-${b.days}-${b.reads}-${b.words}-${b.past_limits}-${b.gathers}-${b.spaces}-${b.space_ids}`
           : "none"
       }
       brief={b}
@@ -91,6 +92,7 @@ function BriefForm({
   const [words, setWords] = useState(brief?.words ?? FIRST.words);
   const [pastLimits, setPastLimits] = useState(brief?.past_limits ?? true);
   const [gathers, setGathers] = useState<Gathers>(brief?.gathers ?? "chosen");
+  const [spaces, setSpaces] = useState(spacesOf(brief));
   const told = useAutomations().data?.filter((a) => a.in_brief === "told") ?? [];
   const errors = fieldErrors(save.error, tc);
   const state = brief ? (brief.on ? "on" : "paused") : "off";
@@ -108,7 +110,7 @@ function BriefForm({
 
   const submit = () =>
     save.mutate(
-      { time, days, reads, words: words.trim() || null, past_limits: pastLimits, gathers },
+      { time, days, reads, words: words.trim() || null, past_limits: pastLimits, gathers, ...spaces },
       { onSuccess: () => notify.saved(brief ? undefined : t("turnedOn")), onError: notify.error },
     );
 
@@ -208,6 +210,13 @@ function BriefForm({
           {t("gathers.now", { names: format.list(told.map((a) => a.name)) })}
         </p>
       )}
+      <SpacesInBrief
+        brief={brief}
+        gathers={gathers}
+        value={spaces}
+        onChange={setSpaces}
+        error={errors.space_ids}
+      />
       <PastLimits on={pastLimits} onChange={setPastLimits} />
       <p className="m-0 text-xs text-muted">{t("cost")}</p>
       <div className="flex flex-wrap items-center gap-2">

@@ -2326,7 +2326,8 @@
       "value_computed": "Dette er beregnet: det kan ikke skrives inn.",
       "value_needed": "Andre data beregnes fra dette. Endre formelen først.",
       "not_in_space": "Denne filen er i ditt eget område. Legg den i det delte området først: da vil alle lese den.",
-      "in_a_space": "Denne samtalen leses av alle i et delt område. Fortsett den der."
+      "in_a_space": "Denne samtalen leses av alle i et delt område. Fortsett den der.",
+      "after_brief": "Den svarer etter morgenbriefingen din, som derfor ikke kan ha den med. Sett først briefingen til et senere tidspunkt."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "sandkassen kunne ikke nås",
         "script_invalid": "sandkassen avviste programmet",
         "forbidden": "ikke tillatt på denne instansen",
-        "waits_for_brief": "venter på morgenoppsummeringen, som forteller den"
+        "waits_for_brief": "venter på morgenbriefingen, som har den med",
+        "waits_for_spaces": "venter på svarene som skrives i de delte områdene dine"
       },
       "statusesInfo": {
         "queued": "Den starter så snart turen kommer.",
@@ -17434,6 +17436,27 @@
         "name": "Innen tre timer",
         "about": "Opptil tre timer før eller etter oppsummeringen"
       }
+    },
+    "spaces": {
+      "label": "Dine delte områder",
+      "hint": "Automatiseringene der svarer alle i området. Briefingen kan fortelle deg hva de svarte før den, i stedet for ett varsel for hver. For de andre medlemmene endres ingenting.",
+      "byHand": "Velg først i listen over hvor nær de må ligge. Til da tar briefingen bare med dem du selv legger inn, med knappen i området deres.",
+      "all": {
+        "name": "Alle",
+        "about": "Også dem du blir med i senere"
+      },
+      "only": {
+        "name": "Bare noen",
+        "about": "Dem du velger"
+      },
+      "none": {
+        "name": "Ingen",
+        "about": "Svarene deres kommer for seg selv, så snart de er skrevet"
+      },
+      "which": "Områder",
+      "one": "{name} ({space})",
+      "now": "Fra områdene dine, i briefingen nå: {names}",
+      "after": "Etter briefingen din, altså for seg selv: {names}. En senere briefing ville fortalt deg svarene."
     }
   },
   "lanes": {

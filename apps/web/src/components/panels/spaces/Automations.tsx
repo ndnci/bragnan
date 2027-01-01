@@ -1,13 +1,22 @@
 "use client";
 
 import { Button } from "@mantine/core";
-import { IconBell, IconBellOff, IconBolt, IconPlayerPause, IconPlus } from "@tabler/icons-react";
+import {
+  IconBell,
+  IconBellOff,
+  IconBolt,
+  IconPlayerPause,
+  IconPlus,
+  IconSunOff,
+  IconSunrise,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Alert } from "@/components/Alert";
 import { errorMessage } from "@/lib/errors";
 import {
   usePauseSpaceAutomation,
+  useSpaceAutomationInBrief,
   useSpaceAutomations,
   useTellOfAutomation,
   type SpaceAutomation,
@@ -15,7 +24,7 @@ import {
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
 import type { WorkspaceLook } from "@/lib/workspaces";
-import { Explained, InfoBadge } from "../../Explain";
+import { DisabledReason, Explained, InfoBadge } from "../../Explain";
 import { AutomationEditor } from "../automations/Editor";
 import { describeTrigger } from "../automations/describe";
 import { ListSkeleton, useNotify } from "../ui";
@@ -141,6 +150,7 @@ function Line({ automation: a, space }: { automation: SpaceAutomation; space: Wo
             {t(a.told ? "told" : "notTold")}
           </Button>
         </Explained>
+        <InMyBrief automation={a} space={space.id} />
         {thread && (
           <Explained info={tips("answers")}>
             <Button size="compact-xs" variant="light" onClick={() => go({ panel: "spaces", thread })}>
@@ -179,5 +189,35 @@ function Line({ automation: a, space }: { automation: SpaceAutomation; space: Wo
         )}
       </div>
     </li>
+  );
+}
+
+/** Told in this person's morning brief, or alone. Nothing without a brief, nor for one that a brief cannot tell. */
+function InMyBrief({ automation: a, space }: { automation: SpaceAutomation; space: string }) {
+  const t = useTranslations("spaces.automations");
+  const tips = useTranslations("tips.spaces");
+  const notify = useNotify();
+  const set = useSpaceAutomationInBrief(space);
+  if (!a.in_brief) return null;
+  const told = a.in_brief === "told";
+  const Icon = told ? IconSunrise : IconSunOff;
+  return (
+    <DisabledReason
+      info={tips(told ? "inBrief" : "notInBrief")}
+      reason={a.in_brief === "after" ? t("afterBrief") : null}
+    >
+      <Button
+        size="compact-xs"
+        variant={told ? "light" : "subtle"}
+        color={told ? undefined : "gray"}
+        aria-pressed={told}
+        disabled={a.in_brief === "after"}
+        leftSection={<Icon size={13} aria-hidden="true" />}
+        loading={set.isPending}
+        onClick={() => set.mutate({ id: a.id, told: !told }, { onError: notify.error })}
+      >
+        {t(told ? "inBrief" : "notInBrief")}
+      </Button>
+    </DisabledReason>
   );
 }

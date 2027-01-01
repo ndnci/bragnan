@@ -434,6 +434,7 @@ function shared() {
               sure: web.confirms.spaceThread,
               surePause: web.confirms.spaceAutomation,
               toldInfo: web.tips.spaces.toldAutomatic,
+              briefInfo: web.tips.spaces.inBrief,
               save: web.common.save,
               cancel: web.common.cancel,
             },

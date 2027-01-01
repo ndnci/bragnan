@@ -2326,7 +2326,8 @@
       "value_computed": "Ceci est calculé : il ne peut pas être saisi.",
       "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule.",
       "not_in_space": "Ce fichier est dans votre espace personnel. Placez-le d’abord dans l’espace partagé : tout le monde pourra le lire.",
-      "in_a_space": "Cette conversation est lue par tout le monde dans un espace partagé. Poursuivez-la dans cet espace."
+      "in_a_space": "Cette conversation est lue par tout le monde dans un espace partagé. Poursuivez-la dans cet espace.",
+      "after_brief": "Elle répond après votre résumé matinal, qui ne peut donc pas la donner. Réglez d’abord le résumé à une heure plus tardive."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "le bac à sable n’a pas pu être joint",
         "script_invalid": "le bac à sable a refusé le programme",
         "forbidden": "non autorisé sur cette instance",
-        "waits_for_brief": "attend le résumé matinal, qui la donnera"
+        "waits_for_brief": "attend le résumé matinal, qui la donnera",
+        "waits_for_spaces": "attend les réponses en cours d’écriture dans vos espaces partagés"
       },
       "statusesInfo": {
         "queued": "Elle commence dès que son tour arrive.",
@@ -17434,6 +17436,27 @@
         "name": "À trois heures près",
         "about": "Jusqu’à trois heures avant ou après le résumé"
       }
+    },
+    "spaces": {
+      "label": "Vos espaces partagés",
+      "hint": "Leurs automatisations répondent à tout l’espace. Le résumé peut vous donner ce qu’elles ont dit avant lui, au lieu d’une notification chacune. Rien ne change pour les autres membres.",
+      "byHand": "Choisissez d’abord, dans la liste au-dessus, à quel point elles doivent en être proches. D’ici là, le résumé prend seulement celles que vous y mettez, avec le bouton dans leur espace.",
+      "all": {
+        "name": "Tous",
+        "about": "Ceux que vous rejoindrez plus tard aussi"
+      },
+      "only": {
+        "name": "Seulement certains",
+        "about": "Ceux que vous choisissez"
+      },
+      "none": {
+        "name": "Aucun",
+        "about": "Leurs réponses vous arrivent seules, dès qu’elles sont écrites"
+      },
+      "which": "Espaces",
+      "one": "{name} ({space})",
+      "now": "De vos espaces, dans le résumé en ce moment : {names}",
+      "after": "Après votre résumé, donc à part : {names}. Un résumé plus tardif vous donnerait leurs réponses."
     }
   },
   "lanes": {

@@ -2326,7 +2326,8 @@
       "value_computed": "Tämä on laskettu: sitä ei voi kirjoittaa.",
       "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa.",
       "not_in_space": "Tämä tiedosto on omassa tilassasi. Laita se ensin jaettuun tilaan: kaikki lukevat sen.",
-      "in_a_space": "Kaikki jaetussa tilassa olevat lukevat tämän keskustelun. Jatka sitä siellä."
+      "in_a_space": "Kaikki jaetussa tilassa olevat lukevat tämän keskustelun. Jatka sitä siellä.",
+      "after_brief": "Se vastaa aamukatsauksesi jälkeen, joten katsaus ei voi kertoa sitä. Siirrä ensin katsaus myöhemmäksi."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "hiekkalaatikkoon ei saatu yhteyttä",
         "script_invalid": "hiekkalaatikko hylkäsi ohjelman",
         "forbidden": "ei sallittu tässä instanssissa",
-        "waits_for_brief": "odottaa aamuraporttia, joka kertoo sille"
+        "waits_for_brief": "odottaa aamukatsausta, joka kertoo sen",
+        "waits_for_spaces": "odottaa vastauksia, joita jaetuissa tiloissasi kirjoitetaan"
       },
       "statusesInfo": {
         "queued": "Se alkaa heti, kun sen vuoro tulee.",
@@ -17434,6 +17436,27 @@
         "name": "Kolmen tunnin sisällä",
         "about": "Enintään kolme tuntia ennen raporttia tai sen jälkeen"
       }
+    },
+    "spaces": {
+      "label": "Jaetut tilasi",
+      "hint": "Niiden automaatiot vastaavat kaikille tilassa. Katsaus voi kertoa, mitä ne vastasivat ennen sitä, yksittäisten ilmoitusten sijaan. Muille jäsenille mikään ei muutu.",
+      "byHand": "Valitse ensin yllä olevasta luettelosta, kuinka lähellä niiden on oltava. Siihen asti katsaus ottaa vain ne, jotka lisäät itse niiden tilassa olevalla painikkeella.",
+      "all": {
+        "name": "Kaikki",
+        "about": "Myös ne, joihin liityt myöhemmin"
+      },
+      "only": {
+        "name": "Vain jotkin",
+        "about": "Ne, jotka valitset"
+      },
+      "none": {
+        "name": "Ei mitään",
+        "about": "Niiden vastaukset tulevat erikseen heti, kun ne on kirjoitettu"
+      },
+      "which": "Tilat",
+      "one": "{name} ({space})",
+      "now": "Tiloistasi, katsauksessa nyt: {names}",
+      "after": "Katsauksesi jälkeen, siis erikseen: {names}. Myöhäisempi katsaus kertoisi niiden vastaukset."
     }
   },
   "lanes": {

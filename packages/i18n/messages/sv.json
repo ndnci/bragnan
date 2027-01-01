@@ -2326,7 +2326,8 @@
       "value_computed": "Detta är beräknat: det kan inte skrivas in.",
       "value_needed": "Annan data beräknas från denna. Ändra dess formel först.",
       "not_in_space": "Den här filen finns i ditt eget utrymme. Lägg den i det delade utrymmet först: då kommer alla att läsa den.",
-      "in_a_space": "Den här konversationen läses av alla i ett delat utrymme. Fortsätt den där."
+      "in_a_space": "Den här konversationen läses av alla i ett delat utrymme. Fortsätt den där.",
+      "after_brief": "Den svarar efter din morgonbriefing, som därför inte kan ha den med. Ställ först in briefingen på en senare tid."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "sandlådan kunde inte nås",
         "script_invalid": "sandlådan avvisade programmet",
         "forbidden": "inte tillåten på denna instans",
-        "waits_for_brief": "väntar på morgonbriefen, som berättar för den"
+        "waits_for_brief": "väntar på morgonbriefingen, som har den med",
+        "waits_for_spaces": "väntar på svaren som skrivs på dina delade platser"
       },
       "statusesInfo": {
         "queued": "Den startar så snart det är dess tur.",
@@ -17434,6 +17436,27 @@
         "name": "Inom tre timmar",
         "about": "Upp till tre timmar före eller efter briefen"
       }
+    },
+    "spaces": {
+      "label": "Dina delade platser",
+      "hint": "Deras automatiseringar svarar alla på platsen. Briefingen kan berätta vad de svarade före den, i stället för en avisering var. För de andra medlemmarna ändras ingenting.",
+      "byHand": "Välj först i listan ovanför hur nära de måste ligga. Tills dess tar briefingen bara med dem du själv lägger dit, med knappen på deras plats.",
+      "all": {
+        "name": "Alla",
+        "about": "Även dem du går med i senare"
+      },
+      "only": {
+        "name": "Bara vissa",
+        "about": "De du väljer"
+      },
+      "none": {
+        "name": "Inga",
+        "about": "Deras svar kommer för sig, så snart de är skrivna"
+      },
+      "which": "Platser",
+      "one": "{name} ({space})",
+      "now": "Från dina platser, i briefingen nu: {names}",
+      "after": "Efter din briefing, alltså för sig: {names}. En senare briefing skulle berätta deras svar."
     }
   },
   "lanes": {

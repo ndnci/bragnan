@@ -2326,7 +2326,8 @@
       "value_computed": "Questo è calcolato: non può essere digitato.",
       "value_needed": "Altri dati sono calcolati da questo. Cambia prima la sua formula.",
       "not_in_space": "Questo file è nel tuo spazio personale. Mettilo prima nello spazio condiviso: tutti potranno leggerlo.",
-      "in_a_space": "Questa conversazione è letta da tutti in uno spazio condiviso. Continuala lì."
+      "in_a_space": "Questa conversazione è letta da tutti in uno spazio condiviso. Continuala lì.",
+      "after_brief": "Risponde dopo il tuo riepilogo mattutino, che quindi non può includerla. Imposta prima il riepilogo a un orario più tardi."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "la sandbox non è raggiungibile",
         "script_invalid": "la sandbox ha rifiutato il programma",
         "forbidden": "non consentito su questa istanza",
-        "waits_for_brief": "aspetta il brief del mattino, che le dice"
+        "waits_for_brief": "aspetta il riepilogo mattutino, che la include",
+        "waits_for_spaces": "aspetta le risposte in corso di scrittura nei tuoi spazi condivisi"
       },
       "statusesInfo": {
         "queued": "Inizia appena arriva il suo turno.",
@@ -17434,6 +17436,27 @@
         "name": "Entro tre ore",
         "about": "Fino a tre ore prima o dopo il brief"
       }
+    },
+    "spaces": {
+      "label": "I tuoi spazi condivisi",
+      "hint": "Le loro automazioni rispondono a tutto lo spazio. Il riepilogo può dirti che cosa hanno risposto prima, invece di una notifica ciascuna. Per gli altri membri non cambia nulla.",
+      "byHand": "Scegli prima, nell’elenco qui sopra, quanto devono essere vicine. Fino ad allora il riepilogo prende solo quelle che ci metti tu, con il pulsante nel loro spazio.",
+      "all": {
+        "name": "Tutti",
+        "about": "Anche quelli a cui ti unirai più avanti"
+      },
+      "only": {
+        "name": "Solo alcuni",
+        "about": "Quelli che scegli tu"
+      },
+      "none": {
+        "name": "Nessuno",
+        "about": "Le loro risposte ti arrivano da sole, appena scritte"
+      },
+      "which": "Spazi",
+      "one": "{name} ({space})",
+      "now": "Dai tuoi spazi, ora nel riepilogo: {names}",
+      "after": "Dopo il tuo riepilogo, quindi da sole: {names}. Un riepilogo più tardi ti direbbe le loro risposte."
     }
   },
   "lanes": {

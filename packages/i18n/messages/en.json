@@ -2326,7 +2326,8 @@
       "value_computed": "This is computed: it cannot be typed.",
       "value_needed": "Other data is computed from this one. Change its formula first.",
       "not_in_space": "This file is in your own space. Put it in the shared space first: everybody will read it.",
-      "in_a_space": "This conversation is read by everybody in a shared space. Go on with it there."
+      "in_a_space": "This conversation is read by everybody in a shared space. Go on with it there.",
+      "after_brief": "It answers after your morning brief, so the brief cannot tell it. Set the brief at a later time first."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "the sandbox could not be reached",
         "script_invalid": "the sandbox refused the program",
         "forbidden": "not allowed on this instance",
-        "waits_for_brief": "waits for the morning brief, which tells it"
+        "waits_for_brief": "waits for the morning brief, which tells it",
+        "waits_for_spaces": "waits for the answers being written in your shared spaces"
       },
       "statusesInfo": {
         "queued": "It starts as soon as its turn comes.",
@@ -17434,6 +17436,27 @@
         "name": "Within three hours",
         "about": "Up to three hours before or after the brief"
       }
+    },
+    "spaces": {
+      "label": "Your shared spaces",
+      "hint": "Their automations answer everybody in the space. The brief can tell you what they said before it, instead of one notification each. The other members see no difference.",
+      "byHand": "Choose first how near they have to be, in the list above. Until then, the brief only takes those you put there, with the button in their space.",
+      "all": {
+        "name": "All of them",
+        "about": "Those you join later too"
+      },
+      "only": {
+        "name": "Only some",
+        "about": "The ones you choose"
+      },
+      "none": {
+        "name": "None",
+        "about": "Their answers come to you alone, as they are written"
+      },
+      "which": "Spaces",
+      "one": "{name} ({space})",
+      "now": "From your spaces, in the brief now: {names}",
+      "after": "After your brief, so on their own: {names}. A later brief would tell you what they answered."
     }
   },
   "lanes": {
@@ -17810,7 +17833,9 @@
       "pause": "It stops answering here. {name} is told, and is the only one who can turn it on again.",
       "toldAutomatic": "For you alone. When it is on, you get a notification each time this automation has something to say, as your notifications are set. Turned off, the others are still told, and you can read its answers here.",
       "makeAutomatic": "You choose when it starts and what it does. Everybody in this space reads its answers; it uses only what the space shares.",
-      "answers": "Opens the conversation where this automation writes. You can go on with it there."
+      "answers": "Opens the conversation where this automation writes. You can go on with it there.",
+      "inBrief": "For you alone. Your morning brief tells you what it answers, instead of a notification of its own. If the brief does not come, the notification does. Turned off, it comes alone.",
+      "notInBrief": "For you alone. It sends you a notification of its own. Turned on, your morning brief tells you what it answers instead, and you are told of it even if you had turned that off."
     }
   },
   "asGoal": {
@@ -18953,7 +18978,10 @@
       "badge": "Answered by an automation",
       "by": "{automation}, made by {name}",
       "told": "Tells me",
-      "notTold": "Does not tell me"
+      "notTold": "Does not tell me",
+      "inBrief": "In my brief",
+      "notInBrief": "Not in my brief",
+      "afterBrief": "It answers after your morning brief, so it comes alone. A later brief would tell it: change its time in My Bragnan, Morning brief."
     },
     "settings": {
       "pages": "Pages of this space",

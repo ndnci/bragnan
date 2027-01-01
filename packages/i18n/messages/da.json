@@ -2326,7 +2326,8 @@
       "value_computed": "Dette er beregnet: det kan ikke skrives ind.",
       "value_needed": "Andre data beregnes ud fra dette. Ændr først dets formel.",
       "not_in_space": "Denne fil er i dit eget rum. Læg den i det delte rum først: alle vil læse den.",
-      "in_a_space": "Denne samtale læses af alle i et delt rum. Fortsæt den der."
+      "in_a_space": "Denne samtale læses af alle i et delt rum. Fortsæt den der.",
+      "after_brief": "Den svarer efter din morgenbriefing, som derfor ikke kan have den med. Sæt først briefingen til et senere tidspunkt."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "sandkassen kunne ikke nås",
         "script_invalid": "sandkassen afviste programmet",
         "forbidden": "ikke tilladt på denne instans",
-        "waits_for_brief": "venter på morgenoverblikket, som fortæller den"
+        "waits_for_brief": "venter på morgenbriefingen, som har den med",
+        "waits_for_spaces": "venter på de svar, der er ved at blive skrevet i dine delte rum"
       },
       "statusesInfo": {
         "queued": "Den starter, så snart den får tur.",
@@ -17434,6 +17436,27 @@
         "name": "Inden for tre timer",
         "about": "Op til tre timer før eller efter overblikket"
       }
+    },
+    "spaces": {
+      "label": "Dine delte rum",
+      "hint": "Deres automatiseringer svarer alle i rummet. Briefingen kan fortælle dig, hvad de har svaret inden den, i stedet for en notifikation for hver. For de andre medlemmer ændrer intet sig.",
+      "byHand": "Vælg først på listen ovenfor, hvor tæt på de skal ligge. Indtil da tager briefingen kun dem, du selv sætter i den, med knappen i deres rum.",
+      "all": {
+        "name": "Alle",
+        "about": "Også dem, du bliver medlem af senere"
+      },
+      "only": {
+        "name": "Kun nogle",
+        "about": "Dem, du vælger"
+      },
+      "none": {
+        "name": "Ingen",
+        "about": "Deres svar kommer for sig selv, så snart de er skrevet"
+      },
+      "which": "Rum",
+      "one": "{name} ({space})",
+      "now": "Fra dine rum, i briefingen nu: {names}",
+      "after": "Efter din briefing, altså for sig selv: {names}. En senere briefing ville fortælle dig deres svar."
     }
   },
   "lanes": {

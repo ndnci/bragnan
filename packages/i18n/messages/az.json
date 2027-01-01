@@ -2326,7 +2326,8 @@
       "value_computed": "Bu hesablanır: onu yazmaq olmaz.",
       "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin.",
       "not_in_space": "Bu fayl sizin şəxsi məkanınızdadır. Əvvəlcə onu paylaşılan məkana qoyun: hər kəs oxuyacaq.",
-      "in_a_space": "Bu söhbəti paylaşılan məkandakı hər kəs oxuyur. Onu orada davam etdirin."
+      "in_a_space": "Bu söhbəti paylaşılan məkandakı hər kəs oxuyur. Onu orada davam etdirin.",
+      "after_brief": "Səhər brifinqinizdən sonra cavab verir, ona görə brifinq onu deyə bilmir. Əvvəlcə brifinqi daha gec vaxta qoyun."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -5457,7 +5458,8 @@
         "sandbox_unavailable": "sandboxa çatmaq mümkün olmadı",
         "script_invalid": "sandbox proqramı rədd etdi",
         "forbidden": "bu nüsxədə icazə verilmir",
-        "waits_for_brief": "səhər xülasəsini gözləyir, o da ona deyir"
+        "waits_for_brief": "onu da deyəcək səhər brifinqini gözləyir",
+        "waits_for_spaces": "paylaşılan məkanlarınızda yazılan cavabları gözləyir"
       },
       "statusesInfo": {
         "queued": "Növbəsi gələn kimi başlayır.",
@@ -17434,6 +17436,27 @@
         "name": "Üç saat ərzində",
         "about": "Xülasədən üç saata qədər əvvəl və ya sonra"
       }
+    },
+    "spaces": {
+      "label": "Paylaşılan məkanlarınız",
+      "hint": "Onların avtomatlaşdırmaları məkandakı hər kəsə cavab verir. Brifinq, hər biri üçün ayrıca bildiriş əvəzinə, ondan əvvəl nə cavab verdiklərini sizə deyə bilər. Digər üzvlər üçün heç nə dəyişmir.",
+      "byHand": "Əvvəlcə yuxarıdakı siyahıda vaxtlarının nə qədər yaxın olmalı olduğunu seçin. O vaxta qədər brifinq yalnız məkanlarındakı düymə ilə özünüz əlavə etdiklərinizi götürür.",
+      "all": {
+        "name": "Hamısı",
+        "about": "Sonra qoşulacaqlarınız da"
+      },
+      "only": {
+        "name": "Yalnız bəziləri",
+        "about": "Sizin seçdikləriniz"
+      },
+      "none": {
+        "name": "Heç biri",
+        "about": "Cavabları yazılan kimi sizə ayrıca gəlir"
+      },
+      "which": "Məkanlar",
+      "one": "{name} ({space})",
+      "now": "Məkanlarınızdan, hazırda brifinqdə: {names}",
+      "after": "Brifinqinizdən sonra, ona görə ayrıca: {names}. Daha gec brifinq onların cavablarını sizə deyərdi."
     }
   },
   "lanes": {

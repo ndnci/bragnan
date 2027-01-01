@@ -96,6 +96,17 @@ export const useTellOfAutomation = (space: string) =>
     ),
   );
 
+/** Told in this person's morning brief, or alone (ADR-0274): the other members keep what they chose. */
+export const useSpaceAutomationInBrief = (space: string) =>
+  useThreadMutation(({ id, told }: { id: string; told: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/workspaces/{id}/automations/{automation_id}/in-brief", {
+        params: { path: { id: space, automation_id: id } },
+        body: { in_brief: told },
+      }),
+    ),
+  );
+
 /** The shared space open on this device, when the person may write to Bragnan there for everybody in it. */
 export function useWritableSpace() {
   const offered = useOffered("space_threads");
