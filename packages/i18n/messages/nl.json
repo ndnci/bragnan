@@ -17922,7 +17922,8 @@
       "goBack": "De naam, het uiterlijk en de widgets van de pagina worden weer zoals ze waren vóór deze wijziging. Wat aangevinkt is blijft aangevinkt, en je kunt dit terugdraaien.",
       "dataTry": "Vraagt de API één keer, met je sleutel, en toont wat die antwoordt. Het leest alleen: er verandert daar niets, en er is nog niets opgeslagen.",
       "dataRead": "Vraagt de API onmiddellijk in plaats van te wachten op de volgende keer. Het leest alleen.",
-      "rework": "Zeg in je eigen woorden wat er op deze pagina moet veranderen. Bragnan bereidt het verzoek voor en er verandert niets tot je het verstuurt."
+      "rework": "Zeg in je eigen woorden wat er op deze pagina moet veranderen. Bragnan bereidt het verzoek voor en er verandert niets tot je het verstuurt.",
+      "pictureNext": "Gaat verder naar wat er achter de pagina zit: een gratis foto, of een foto van jou. Het kan ook later worden gekozen, in de instellingen van de pagina."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Waarmee begint het?",
+      "about": "Degenen die klaar zijn, komen met voorbeelden: je vervangt ze door de jouwe.",
+      "ask": {
+        "name": "Vraag Bragnan",
+        "about": "Zeg wat je erop wilt zien, in je eigen woorden."
+      },
       "blank": {
         "name": "Leeg",
         "about": "Je zet alles er zelf op."
       },
       "day": {
         "name": "Mijn dag",
-        "about": "Je agenda, je taken, wat op je wacht, de tijd en een veld om te vragen."
+        "about": "Je agenda, je taken van de dag, wat op je wacht, het weer en een veld om te vragen."
       },
       "work": {
         "name": "Op het werk",
-        "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
+        "about": "Je taken, een notitie, wat op je wacht, je automatiseringen, je doelen en een timer."
+      },
+      "trip": {
+        "name": "Een reis",
+        "about": "Waar, wanneer en met wie: het weer, de kaart, de dagen die overblijven en het budget volgen."
+      },
+      "budget": {
+        "name": "Een budget",
+        "about": "Een tabel met uitgaven. Wat er is uitgegeven, wat er overblijft en de grafieken komen daaruit."
+      },
+      "event": {
+        "name": "Een evenement",
+        "about": "Tel de gasten met een knop: wat je moet kopen en wat het kost volgen. Met een peiling."
+      },
+      "project": {
+        "name": "Een project",
+        "about": "De stappen in een tabel, gezien in de tijd en per status, en wat er nog besloten moet worden."
+      },
+      "home": {
+        "name": "Het huis",
+        "about": "De boodschappen, de verjaardagen, de maand, de herinneringen en wat goed is om te weten."
+      },
+      "open_source": {
+        "name": "Een open-sourceproject",
+        "about": "De nieuwste versie, de sterren en de open issues, gelezen op GitHub zonder account."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Afbeelding achter de pagina",
       "about": "Een van je bestanden, of een nieuw bestand. Wie de pagina ziet, ziet de afbeelding, maar krijgt het bestand niet.",
       "ready": "Klaar voor gebruik",
-      "readyAbout": "Gratis foto's die bij Bragnan worden geleverd.",
+      "readyAbout": "Gratis foto's die bij Bragnan komen. Druk opnieuw op de foto die je koos om hem weg te halen.",
       "photos": {
         "lisbon": "Lissabon",
         "sea": "Zee",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} antwoordde, maar heeft hier niets meer. Wijzig deze gegevens om een ander te kiezen.",
         "old": "Dit kon niet opnieuw worden gelezen. Wat je ziet, kan oud zijn.",
         "yourApi": "De API"
-      }
+      },
+      "toFill": "Wachten op “{label}”: vul het in op deze pagina, en deze widget volgt."
     },
     "map": {
       "places": "Plaatsen van deze kaart",
@@ -19135,6 +19166,15 @@
         "missing": "Voorstellen wat hier ontbreekt"
       },
       "request": "Verander mijn pagina “{name}”: {wish}"
+    },
+    "steps": {
+      "label": "Stappen van een nieuwe pagina",
+      "begin": "Begin",
+      "looks": "Naam en uiterlijk",
+      "picture": "Afbeelding",
+      "wish": "Je verzoek",
+      "addPicture": "Een afbeelding toevoegen",
+      "optional": "Optioneel"
     }
   },
   "signInProtection": {

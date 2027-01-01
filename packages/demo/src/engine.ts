@@ -7,6 +7,7 @@ import type { DemoData } from "./types";
 
 export { DemoApi, type DemoOptions } from "./api";
 export type { ApiDocument } from "./contract";
+export type { StartTexts } from "./starts";
 export type { AccountName, DemoData, DemoEvent } from "./types";
 export * from "./words";
 

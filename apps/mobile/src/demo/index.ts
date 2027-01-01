@@ -39,7 +39,7 @@ const uuid = () =>
   "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
 
 export async function openDemo(locale: Locale): Promise<Demo> {
-  const { contract, recording, spoken } = await import("./data");
+  const { contract, recording, spoken, starts } = await import("./data");
   if (!isDemoData(recording)) throw new Error("no recording");
   const [recorded, said] = [spoken("en"), spoken(locale)];
   const api = new DemoApi(recording.accounts.lived, recording.runs, recording.recordedAt, {
@@ -47,6 +47,7 @@ export async function openDemo(locale: Locale): Promise<Demo> {
     unknownReply: () => said.demo.unknownReply,
     recordedRequest: (text) => inLanguage(text, said.demo, recorded.demo),
     shown: translator(recorded, said),
+    starts: () => starts[locale],
     cards: true,
     emptyLists: true,
     uuid,

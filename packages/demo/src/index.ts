@@ -9,6 +9,7 @@ import { demoXhr } from "./xhr";
 export { DemoApi, key };
 export { isDemoData, suggestions } from "./engine";
 export type { ApiDocument } from "./contract";
+export type { StartTexts } from "./starts";
 export { blocks, pieces } from "./play";
 export { daysSince, shiftDates } from "./dates";
 export type { AccountName, DemoData, DemoEvent, Recorded, RecordedRun, DemoAccount } from "./types";

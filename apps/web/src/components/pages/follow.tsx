@@ -29,9 +29,16 @@ export function Followed({
   return children(given, set);
 }
 
-function Waits() {
+/** It follows data that says nothing yet: which one, when it is there to be filled in. */
+function Waits({ on }: { on?: string }) {
   const t = useTranslations("pages.data");
-  return <p className="m-0 text-sm text-muted">{t("waits")}</p>;
+  const { values } = usePageData();
+  const empty = values.find((v) => v.name === on && !v.source && v.value == null);
+  return (
+    <p className="m-0 text-sm text-muted">
+      {empty?.label ? t("toFill", { label: empty.label }) : t("waits")}
+    </p>
+  );
 }
 
 /** The place of a widget: its own, or that of a value it follows. */
@@ -48,7 +55,7 @@ export function PlaceOf({
   return place ? (
     children({ unit: config.unit, place: place.name, lat: place.lat, lon: place.lon })
   ) : (
-    <Waits />
+    <Waits on={config.place_value} />
   );
 }
 
@@ -57,5 +64,5 @@ export function DayOf({ config, children }: { config: TileConfig; children: (day
   const { values } = usePageData();
   const followed = values.find((v) => v.name === config.day_value)?.value;
   const day = config.day_value ? (typeof followed === "string" ? followed : null) : (config.day ?? null);
-  return day ? children(day) : <Waits />;
+  return day ? children(day) : <Waits on={config.day_value} />;
 }

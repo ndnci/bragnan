@@ -17922,7 +17922,8 @@
       "goBack": "O nome, a aparência e os widgets da página voltam a ser o que eram antes desta alteração. O que está marcado continua marcado, e pode desfazer isso.",
       "dataTry": "Consulta a API uma vez, com a sua chave, e mostra o que ela responde. Apenas lê: nada muda lá e nada é guardado ainda.",
       "dataRead": "Consulta a API imediatamente em vez de esperar pela próxima vez. Apenas lê.",
-      "rework": "Diga com as suas próprias palavras o que deve mudar nesta página. O Bragnan prepara o pedido, e nada muda até que o envie."
+      "rework": "Diga com as suas próprias palavras o que deve mudar nesta página. O Bragnan prepara o pedido, e nada muda até que o envie.",
+      "pictureNext": "Passa para o que está atrás da página: uma foto gratuita ou uma imagem sua. Também pode ser escolhida mais tarde, nas definições da página."
     },
     "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
     "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Com o que ela começa?",
+      "about": "Os que estão prontos vêm com exemplos: substitua-os pelos seus.",
+      "ask": {
+        "name": "Pergunte ao Bragnan",
+        "about": "Diga o que quer ver nela, com as suas próprias palavras."
+      },
       "blank": {
         "name": "Vazia",
         "about": "Coloca tudo nela por conta própria."
       },
       "day": {
         "name": "O meu dia",
-        "about": "O seu calendário, as suas tarefas, o que espera por si, a hora e um campo para perguntar."
+        "about": "O seu calendário, as suas tarefas do dia, o que o espera, o tempo e um campo para perguntar."
       },
       "work": {
         "name": "No trabalho",
-        "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
+        "about": "As suas tarefas, uma nota, o que o espera, as suas automações, as suas metas e um cronómetro."
+      },
+      "trip": {
+        "name": "Uma viagem",
+        "about": "Onde, quando e com quem: o tempo, o mapa, os dias restantes e o orçamento acompanham."
+      },
+      "budget": {
+        "name": "Um orçamento",
+        "about": "Uma tabela de despesas. O que foi gasto, o que resta e os gráficos vêm dela."
+      },
+      "event": {
+        "name": "Um evento",
+        "about": "Conte os convidados com um botão: o que comprar e quanto custa acompanham. Com uma sondagem."
+      },
+      "project": {
+        "name": "Um projeto",
+        "about": "As suas etapas numa tabela, vistas no tempo e por estado, e o que ainda está por decidir."
+      },
+      "home": {
+        "name": "A casa",
+        "about": "As compras, os aniversários, o mês, os lembretes e o que é bom saber."
+      },
+      "open_source": {
+        "name": "Um projeto de código aberto",
+        "about": "A sua versão mais recente, as suas estrelas e as suas questões abertas, lidas no GitHub sem conta."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Imagem por trás da página",
       "about": "Um dos seus ficheiros, ou um novo. Quem vê a página vê a imagem, mas não recebe o ficheiro.",
       "ready": "Pronto a usar",
-      "readyAbout": "Fotografias gratuitas que vêm com o Bragnan.",
+      "readyAbout": "Fotos gratuitas que vêm com o Bragnan. Prima novamente a que escolheu para a retirar.",
       "photos": {
         "lisbon": "Lisboa",
         "sea": "Mar",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} respondeu, mas já não tem nada neste lugar. Altere estes dados para escolher outro.",
         "old": "Isto não pôde ser lido novamente. O que vê pode estar desatualizado.",
         "yourApi": "A API"
-      }
+      },
+      "toFill": "A aguardar “{label}”: preencha-o nesta página, e este widget acompanha."
     },
     "map": {
       "places": "Lugares deste mapa",
@@ -19135,6 +19166,15 @@
         "missing": "Sugerir o que falta aqui"
       },
       "request": "Alterar a minha página “{name}”: {wish}"
+    },
+    "steps": {
+      "label": "Etapas de uma nova página",
+      "begin": "Início",
+      "looks": "Nome e aparência",
+      "picture": "Imagem",
+      "wish": "O seu pedido",
+      "addPicture": "Adicionar uma imagem",
+      "optional": "Opcional"
     }
   },
   "signInProtection": {

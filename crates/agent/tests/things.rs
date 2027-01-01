@@ -106,7 +106,9 @@ impl World {
     async fn page(&self, name: &str) -> Uuid {
         let mut tx = self.db.scoped(self.me).await.unwrap();
         let req = serde_json::from_value(json!({ "name": name })).unwrap();
-        let page = bragnan_pages::create(&mut tx, &req).await.unwrap();
+        let page = bragnan_pages::create(&mut tx, &req, &bragnan_pages::Here::assistant())
+            .await
+            .unwrap();
         tx.commit().await.unwrap();
         page.id
     }

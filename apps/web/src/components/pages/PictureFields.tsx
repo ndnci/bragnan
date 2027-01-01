@@ -48,6 +48,10 @@ export function PictureFields({
                 className="sr-only"
                 checked={!choice.file && choice.ready === id}
                 onChange={() => onChange({ ...choice, file: null, ready: id })}
+                // Pressed again, the one that is chosen is taken off: a radio says nothing of it by itself.
+                onClick={() =>
+                  !choice.file && choice.ready === id && onChange({ ...choice, ready: null, kept: false })
+                }
               />
               {/* eslint-disable-next-line @next/next/no-img-element -- small already */}
               <img src={readyUrl(id, true)} alt="" loading="lazy" />

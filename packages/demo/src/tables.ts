@@ -365,10 +365,17 @@ export class DemoTables {
         return m.measure === "average" ? sum / numbers.length : sum;
       }),
     });
+    /** The Monday of the week of a day. */
+    const monday = (v: string) => {
+      const day = new Date(`${v.slice(0, 10)}T00:00:00Z`);
+      return new Date(day.getTime() - ((day.getUTCDay() + 6) % 7) * DAY_MS).toISOString().slice(0, 10);
+    };
     const start = (v: string) =>
-      asked.period === "day"
-        ? v.slice(0, 10)
-        : `${v.slice(0, asked.period === "year" ? 4 : 7)}${asked.period === "year" ? "-01" : ""}-01`;
+      asked.period === "week"
+        ? monday(v)
+        : asked.period === "day"
+          ? v.slice(0, 10)
+          : `${v.slice(0, asked.period === "year" ? 4 : 7)}${asked.period === "year" ? "-01" : ""}-01`;
     /** The rows, by what they have in this column. */
     const grouped = (by: Item, of: Row[]) => {
       const groups = new Map<string | null, Row[]>();

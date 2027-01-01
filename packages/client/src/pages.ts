@@ -124,7 +124,17 @@ export function leastOf(kind: string): readonly [number, number] {
   return [w, h];
 }
 
-export const STARTS = ["blank", "day", "work"] as const;
+export const STARTS = [
+  "blank",
+  "day",
+  "work",
+  "trip",
+  "budget",
+  "event",
+  "project",
+  "home",
+  "open_source",
+] as const;
 
 /** What a change of a page did, from what matters most: how many widgets, or only its looks (ADR-0291). */
 export function changesOf(change: {
@@ -150,16 +160,51 @@ export type Start = (typeof STARTS)[number];
 export const addable = (there: readonly { kind: string }[]): TileKind[] =>
   TILE_KINDS.filter((k) => k !== "answer" && !(RULES.get(k)?.once && there.some((t) => t.kind === k)));
 
-/** The symbol of a new page, until another one is chosen. */
-export const startIcon = (start: Start): string | null =>
-  contract.starts.find((s) => s.id === start)?.icon ?? null;
+/** What a new page begins with, as the contract has it: `crates/pages/src/begin.rs` says how it is read. */
+export interface StartRule {
+  id: string;
+  icon?: string;
+  /** A part of the instance, or `connect`: the right to connect an API. */
+  needs?: string;
+  values?: readonly Record<string, unknown>[];
+  table?: Record<string, unknown>;
+  api?: Record<string, unknown>;
+  tiles: readonly {
+    kind: string;
+    at: readonly number[];
+    title?: string;
+    needs?: string;
+    config?: Record<string, unknown>;
+  }[];
+}
+export const START_RULES = contract.starts as readonly StartRule[];
+const ruleOf = (start: Start) => START_RULES.find((s) => s.id === start);
 
-/** What a new page would hold, as tiles to draw. */
-export const startTiles = (start: Start): (Place & { kind: string })[] =>
-  (contract.starts.find((s) => s.id === start)?.tiles ?? []).map(({ kind, at }, i) => {
-    const [x = 0, y = 0, w = 1, h = 1] = at;
-    return { id: `${i}`, kind, x, y, w, h };
-  });
+/** What decides whether somebody has what a start needs, as `GET /me` says it. */
+interface Someone {
+  features?: readonly string[];
+  role?: { capabilities: readonly string[] };
+}
+const has = (me: Someone | undefined, needs: string | undefined) =>
+  !needs ||
+  !me ||
+  !!(needs === "connect" ? me.role?.capabilities.includes(needs) : me.features?.includes(needs));
+
+/** What a page can begin with for somebody: not with a table where tables are off. */
+export const startsFor = (me: Someone | undefined): Start[] =>
+  STARTS.filter((s) => has(me, ruleOf(s)?.needs));
+
+/** The symbol of a new page, until another one is chosen. */
+export const startIcon = (start: Start): string | null => ruleOf(start)?.icon ?? null;
+
+/** What a new page would hold, as tiles to draw: without those the instance does not have. */
+export const startTiles = (start: Start, me?: Someone): (Place & { kind: string })[] =>
+  (ruleOf(start)?.tiles ?? [])
+    .filter((t) => has(me, t.needs))
+    .map(({ kind, at }, i) => {
+      const [x = 0, y = 0, w = 1, h = 1] = at;
+      return { id: `${i}`, kind, x, y, w, h };
+    });
 
 /** Those that can have a symbol before their figure. */
 export const SYMBOLLED: readonly string[] = ["clock", "countdown", "timer"];

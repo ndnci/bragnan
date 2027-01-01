@@ -1,8 +1,10 @@
+// cspell:ignore Invitados invitados
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import fiction from "@bragnan/i18n/messages/demo/en.json";
 import openapi from "@bragnan/sdk/openapi.json";
 import { moved } from "@bragnan/client/grid";
+import { START_RULES, STARTS } from "@bragnan/client/pages";
 import { DemoApi } from "./api";
 import { Contract, type ApiDocument } from "./contract";
 
@@ -335,5 +337,60 @@ describe("the days of the account that has a past", () => {
     // The addresses of the shortcuts are the names of their owners.
     const names = ["Old Town Library", "Riverside Nursery"];
     expect(words.filter((w) => !said.has(w) && !names.includes(w))).toEqual([]);
+  });
+});
+
+describe("what a page of the demo begins with", () => {
+  type Value = {
+    name: string;
+    label: string;
+    value?: unknown;
+    problem?: string | null;
+    reading?: unknown;
+    pages: string[];
+  };
+  const valuesOf = async (api: DemoApi, page: string) =>
+    (await (
+      api.handle("GET", new URL(`http://demo.test/api/v1/values?page=${page}`), null) as Response
+    ).json()) as Value[];
+
+  it.each(STARTS)("%s is there as the contract has it, and filled", async (start) => {
+    const api = make();
+    const page = await said<Page>(api, "POST", "", { name: "New", start });
+    const rule = START_RULES.find((s) => s.id === start)!;
+    const byPlace = (a: number[], b: number[]) => a[1]! - b[1]! || a[0]! - b[0]!;
+    expect(page.tiles.map((t) => [t.x, t.y, t.w, t.h])).toEqual(
+      rule.tiles.map((t) => [...t.at]).sort(byPlace),
+    );
+    expect(JSON.stringify(page)).not.toMatch(/"[@~]\w|[^{]\{\w+\}[^}]/);
+    for (const v of await valuesOf(api, page.id))
+      // A city is the person's to choose, and an API is read once a screen shows what it says.
+      if (v.label !== "My city" && !v.reading) expect(v.value, `${start}: ${v.label}`).not.toBeNull();
+  });
+
+  it("adds up, and never shares its data with another page of the same kind", async () => {
+    const api = make();
+    const [one, two] = [
+      await said<Page>(api, "POST", "", { name: "May", start: "budget" }),
+      await said<Page>(api, "POST", "", { name: "June", start: "budget" }),
+    ];
+    const first = await valuesOf(api, one.id);
+    expect(first.map((v) => v.value)).toEqual(expect.arrayContaining([1500, 1008.8, expect.closeTo(491.2)]));
+    const names = (all: Value[], id: string) => all.filter((v) => v.pages.includes(id)).map((v) => v.name);
+    const second = names(await valuesOf(api, two.id), two.id);
+    expect(second).toHaveLength(3);
+    expect(second.filter((n) => names(first, one.id).includes(n))).toEqual([]);
+  });
+
+  it("speaks the language of the page", async () => {
+    const api = new DemoApi({ responses: {} }, [], "2026-04-20T10:00:00Z", {
+      contract: document,
+      unknownReply: () => "",
+      now: Date.parse("2026-04-20T10:00:00Z"),
+      starts: () => ({ event: { guests: "Invitados", list: "{guests} x" } }),
+    });
+    const page = await said<Page>(api, "POST", "", { name: "Fiesta", start: "event" });
+    expect((await valuesOf(api, page.id)).map((v) => v.name)).toContain("invitados");
+    expect(JSON.stringify(page)).toContain("{{invitados}} x");
   });
 });

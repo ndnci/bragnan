@@ -17922,7 +17922,8 @@
       "goBack": "The name, the looks and the widgets of the page become what they were before this change. What is ticked stays ticked, and you can take this back.",
       "dataTry": "Asks the API once, with your key, and shows what it answers. It only reads: nothing changes there, and nothing is saved yet.",
       "dataRead": "Asks the API at once instead of waiting for the next time. It only reads.",
-      "rework": "Say in your own words what should change on this page. Bragnan prepares the request, and nothing changes until you send it."
+      "rework": "Say in your own words what should change on this page. Bragnan prepares the request, and nothing changes until you send it.",
+      "pictureNext": "Goes on to what is behind the page: a free photo, or a picture of yours. It can also be chosen later, in the settings of the page."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "What does it begin with?",
+      "about": "Those that are ready come with examples: you replace them with yours.",
+      "ask": {
+        "name": "Ask Bragnan",
+        "about": "Say what you want to see on it, in your own words."
+      },
       "blank": {
         "name": "Empty",
         "about": "You put everything on it yourself."
       },
       "day": {
         "name": "My day",
-        "about": "Your calendar, your tasks, what waits for you, the time, and a field to ask."
+        "about": "Your calendar, your tasks of the day, what waits for you, the weather, and a field to ask."
       },
       "work": {
         "name": "At work",
-        "about": "Your tasks, a note, what waits for you and your automations."
+        "about": "Your tasks, a note, what waits for you, your automations, your goals and a timer."
+      },
+      "trip": {
+        "name": "A trip",
+        "about": "Where, when and with whom: the weather, the map, the days left and the budget follow."
+      },
+      "budget": {
+        "name": "A budget",
+        "about": "A table of expenses. What is spent, what is left and the charts come from it."
+      },
+      "event": {
+        "name": "An event",
+        "about": "Count the guests with a button: what to buy and what it costs follow. With a poll."
+      },
+      "project": {
+        "name": "A project",
+        "about": "Its steps in a table, seen in time and by state, and what is still to decide."
+      },
+      "home": {
+        "name": "The home",
+        "about": "The shopping, the birthdays, the month, the reminders and what is good to know."
+      },
+      "open_source": {
+        "name": "An open-source project",
+        "about": "Its latest version, its stars and its open issues, read on GitHub without an account."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Picture behind the page",
       "about": "One of your files, or a new one. Whoever sees the page sees the picture, but does not get the file.",
       "ready": "Ready to use",
-      "readyAbout": "Free photos that come with Bragnan.",
+      "readyAbout": "Free photos that come with Bragnan. Press the one you chose again to take it off.",
       "photos": {
         "lisbon": "Lisbon",
         "sea": "Sea",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} answered, but has nothing at this place any more. Change this data to choose another.",
         "old": "This could not be read again. What you see may be old.",
         "yourApi": "The API"
-      }
+      },
+      "toFill": "Waiting for “{label}”: fill it in on this page, and this widget follows."
     },
     "map": {
       "places": "Places of this map",
@@ -19135,6 +19166,15 @@
         "missing": "Suggest what is missing here"
       },
       "request": "Change my page “{name}”: {wish}"
+    },
+    "steps": {
+      "label": "Steps of a new page",
+      "begin": "Beginning",
+      "looks": "Name and look",
+      "picture": "Picture",
+      "wish": "Your request",
+      "addPicture": "Add a picture",
+      "optional": "Optional"
     }
   },
   "signInProtection": {

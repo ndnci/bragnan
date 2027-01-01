@@ -17922,7 +17922,8 @@
       "goBack": "Səhifənin adı, görünüşü və vidcetləri bu dəyişiklikdən əvvəlki vəziyyətinə qayıdır. İşarələnmiş olanlar işarəli qalır və bunu geri qaytara bilərsiniz.",
       "dataTry": "API-dən açarınızla bir dəfə soruşur və nə cavab verdiyini göstərir. O, yalnız oxuyur: orada heç nə dəyişmir və hələ heç nə saxlanılmır.",
       "dataRead": "Növbəti dəfəni gözləmək əvəzinə API-dən dərhal soruşur. O, yalnız oxuyur.",
-      "rework": "Bu səhifədə nəyin dəyişməli olduğunu öz sözlərinizlə deyin. Bragnan sorğunu hazırlayır və siz onu göndərənə qədər heç nə dəyişmir."
+      "rework": "Bu səhifədə nəyin dəyişməli olduğunu öz sözlərinizlə deyin. Bragnan sorğunu hazırlayır və siz onu göndərənə qədər heç nə dəyişmir.",
+      "pictureNext": "Səhifənin arxasındakına keçir: pulsuz foto və ya öz şəkliniz. Sonradan səhifənin parametrlərində də seçilə bilər."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Nə ilə başlayır?",
+      "about": "Hazır olanlar nümunələrlə gəlir: onları öz nümunələrinizlə əvəz edirsiniz.",
+      "ask": {
+        "name": "Bragnandan soruşun",
+        "about": "Üzərində görmək istədiyinizi öz sözlərinizlə deyin."
+      },
       "blank": {
         "name": "Boş",
         "about": "Hər şeyi özünüz onun üzərinə qoyursunuz."
       },
       "day": {
         "name": "Günüm",
-        "about": "Təqviminiz, tapşırıqlarınız, sizi gözləyənlər, vaxt və soruşmaq üçün sahə."
+        "about": "Təqviminiz, günün tapşırıqlarınız, sizi gözləyənlər, hava və soruşmaq üçün sahə."
       },
       "work": {
         "name": "İşdə",
-        "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
+        "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər, avtomatlaşdırmalarınız, məqsədləriniz və taymer."
+      },
+      "trip": {
+        "name": "Səyahət",
+        "about": "Harada, nə vaxt və kiminlə: hava, xəritə, qalan günlər və büdcə onu izləyir."
+      },
+      "budget": {
+        "name": "Büdcə",
+        "about": "Xərclər cədvəli. Nə xərclənib, nə qalıb və qrafiklər ondan gəlir."
+      },
+      "event": {
+        "name": "Tədbir",
+        "about": "Düymə ilə qonaqları sayın: nə almaq və nəyə başa gəldiyi onu izləyir. Sorğu ilə."
+      },
+      "project": {
+        "name": "Layihə",
+        "about": "Addımları cədvəldə, zamana və vəziyyətə görə göstərilir, həmçinin hələ qərar verilməli olanlar."
+      },
+      "home": {
+        "name": "Ev",
+        "about": "Alış-veriş, ad günləri, ay, xatırlatmalar və bilməyə dəyər olanlar."
+      },
+      "open_source": {
+        "name": "Açıq mənbəli layihə",
+        "about": "Ən son versiyası, ulduzları və açıq məsələləri hesab olmadan GitHub-da oxunur."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Səhifənin arxasındakı şəkil",
       "about": "Fayllarınızdan biri və ya yeni bir fayl. Səhifəni görən hər kəs şəkli görür, lakin faylın özünü almır.",
       "ready": "İstifadəyə hazır",
-      "readyAbout": "Bragnan ilə gələn pulsuz fotolar.",
+      "readyAbout": "Bragnan ilə gələn pulsuz fotolar. Seçdiyinizi çıxarmaq üçün yenidən basın.",
       "photos": {
         "lisbon": "Lissabon",
         "sea": "Dəniz",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} cavab verdi, lakin bu yerdə artıq heç nə yoxdur. Başqasını seçmək üçün bu məlumatı dəyişin.",
         "old": "Bu, yenidən oxuna bilmədi. Gördüyünüz köhnə ola bilər.",
         "yourApi": "API"
-      }
+      },
+      "toFill": "“{label}” gözlənilir: bu səhifədə doldurun, bu vidjet onu izləyəcək."
     },
     "map": {
       "places": "Bu xəritənin yerləri",
@@ -19135,6 +19166,15 @@
         "missing": "Burada nəyin çatışmadığını təklif edin"
       },
       "request": "“{name}” səhifəmi dəyişin: {wish}"
+    },
+    "steps": {
+      "label": "Yeni səhifənin addımları",
+      "begin": "Başlanğıc",
+      "looks": "Ad və görünüş",
+      "picture": "Şəkil",
+      "wish": "Sorğunuz",
+      "addPicture": "Şəkil əlavə edin",
+      "optional": "İstəyə bağlı"
     }
   },
   "signInProtection": {

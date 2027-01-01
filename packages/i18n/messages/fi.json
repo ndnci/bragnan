@@ -17922,7 +17922,8 @@
       "goBack": "Sivun nimi, ulkoasu ja widgetit palaavat siihen, mitä ne olivat ennen tätä muutosta. Rastitetut pysyvät rastitettuina, ja voit perua tämän.",
       "dataTry": "Kysyy API:lta kerran omalla avaimellasi ja näyttää, mitä se vastaa. Se vain lukee: mikään ei muutu siellä, eikä mitään tallenneta vielä.",
       "dataRead": "Kysyy API:lta heti sen sijaan, että odottaisi seuraavaa kertaa. Se vain lukee.",
-      "rework": "Kerro omin sanoin, mitä tällä sivulla pitäisi muuttaa. Bragnan valmistelee pyynnön, eikä mikään muutu ennen kuin lähetät sen."
+      "rework": "Kerro omin sanoin, mitä tällä sivulla pitäisi muuttaa. Bragnan valmistelee pyynnön, eikä mikään muutu ennen kuin lähetät sen.",
+      "pictureNext": "Siirtyy sivun taustalla olevaan: ilmaiseen kuvaan tai omaan kuvaasi. Sen voi valita myös myöhemmin sivun asetuksista."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Millä se alkaa?",
+      "about": "Valmiit tulevat esimerkkien kanssa: korvaat ne omillasi.",
+      "ask": {
+        "name": "Kysy Bragnanilta",
+        "about": "Kerro omin sanoin, mitä haluat siinä nähdä."
+      },
       "blank": {
         "name": "Tyhjä",
         "about": "Laitat kaiken siihen itse."
       },
       "day": {
         "name": "Päiväni",
-        "about": "Kalenterisi, tehtäväsi, mitä sinua odottaa, kellonaika ja kenttä kysymistä varten."
+        "about": "Kalenterisi, päivän tehtäväsi, mitä sinua odottaa, sää ja kenttä kysymistä varten."
       },
       "work": {
         "name": "Töissä",
-        "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
+        "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa, automaatiosi, tavoitteesi ja ajastin."
+      },
+      "trip": {
+        "name": "Matka",
+        "about": "Minne, milloin ja kenen kanssa: sää, kartta, jäljellä olevat päivät ja budjetti seuraavat mukana."
+      },
+      "budget": {
+        "name": "Budjetti",
+        "about": "Kulutaulukko. Käytetty raha, jäljellä oleva raha ja kaaviot tulevat siitä."
+      },
+      "event": {
+        "name": "Tapahtuma",
+        "about": "Laske vieraat painikkeella: mitä ostaa ja mitä se maksaa seuraavat mukana. Äänestyksellä."
+      },
+      "project": {
+        "name": "Projekti",
+        "about": "Sen vaiheet taulukossa, nähtyinä ajassa ja tilan mukaan, sekä mitä on vielä päätettävä."
+      },
+      "home": {
+        "name": "Koti",
+        "about": "Ostokset, syntymäpäivät, kuukausi, muistutukset ja mitä on hyvä tietää."
+      },
+      "open_source": {
+        "name": "Avoimen lähdekoodin projekti",
+        "about": "Sen uusin versio, tähdet ja avoimet ongelmat, luettavissa GitHubissa ilman tiliä."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Sivun taustalla oleva kuva",
       "about": "Yksi tiedostoistasi tai uusi. Jokainen, joka näkee sivun, näkee kuvan, mutta ei saa tiedostoa.",
       "ready": "Valmis käytettäväksi",
-      "readyAbout": "Ilmaiset valokuvat, jotka tulevat Bragnanin mukana.",
+      "readyAbout": "Ilmaiset kuvat, jotka tulevat Bragnanin mukana. Paina valitsemaasi uudelleen poistaaksesi sen.",
       "photos": {
         "lisbon": "Lissabon",
         "sea": "Meri",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} vastasi, mutta tässä paikassa ei ole enää mitään. Muuta näitä tietoja valitaksesi toisen.",
         "old": "Tätä ei voitu lukea uudelleen. Näkemäsi voi olla vanhaa.",
         "yourApi": "API"
-      }
+      },
+      "toFill": "Odottaa ”{label}”: täytä se tällä sivulla, niin tämä widget seuraa."
     },
     "map": {
       "places": "Tämän kartan paikat",
@@ -19135,6 +19166,15 @@
         "missing": "Ehdota, mitä täältä puuttuu"
       },
       "request": "Muuta sivuni ”{name}”: {wish}"
+    },
+    "steps": {
+      "label": "Uuden sivun vaiheet",
+      "begin": "Alku",
+      "looks": "Nimi ja ulkoasu",
+      "picture": "Kuva",
+      "wish": "Pyyntösi",
+      "addPicture": "Lisää kuva",
+      "optional": "Valinnainen"
     }
   },
   "signInProtection": {

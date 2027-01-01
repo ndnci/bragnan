@@ -14,7 +14,7 @@ use bragnan_pages::history::{self, Version};
 use bragnan_pages::items::ItemRequest;
 use bragnan_pages::picture::{self, FITS, PictureRequest, VEILS};
 use bragnan_pages::values::{self, Kind, Request, Shape, Source};
-use bragnan_pages::{self as pages, Page, PageRequest, Tile, TileRequest};
+use bragnan_pages::{self as pages, Here, Page, PageRequest, Tile, TileRequest};
 use bragnan_providers::BoxFuture;
 use serde_json::{Map, Value, json};
 use uuid::Uuid;
@@ -660,7 +660,12 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
         "id".into(),
         json!({ "type": "string", "description": "Of the widget, from list_pages" }),
     );
-    let starts: Vec<&str> = pages::starts().iter().map(|s| s.id.as_str()).collect();
+    let starts: Vec<&str> = pages::starts()
+        .iter()
+        // Only the person connects an API.
+        .filter(|s| s.needs.as_deref() != Some("connect"))
+        .map(|s| s.id.as_str())
+        .collect();
     ToolDef {
         name: CHANGE,
         title: "Make or change a page",
@@ -691,7 +696,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                     },
                     "additionalProperties": false
                 },
-                "start": { "type": "string", "enum": starts, "description": "What a new page begins with: nothing, what the day holds, or the work under way" },
+                "start": { "type": "string", "enum": starts, "description": "What a new page begins with: nothing, what the day holds, the work under way, or a page that is ready with its data and examples to replace: a trip, a budget with its table of expenses, an event with its guests, a project with the table of its steps, a home" },
                 "add": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": add, "required": ["kind"], "additionalProperties": false } },
                 "change": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": change, "required": ["id"], "additionalProperties": false } },
                 SEEN: { "type": "boolean", "description": "true when list_pages says that others see this page: the user is asked first" },
@@ -883,7 +888,7 @@ impl Tool for ChangePage {
                 }
                 None => {
                     let start = said(&args, "start").map(str::to_owned);
-                    let page = pages::create(&mut tx, &PageRequest { start, ..looks })
+                    let page = pages::create(&mut tx, &PageRequest { start, ..looks }, &Here::assistant())
                         .await
                         .map_err(explained)?;
                     (page, true)

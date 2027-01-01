@@ -2732,17 +2732,46 @@
       },
       "starts": {
         "title": "What does it begin with?",
+        "about": "Those that are ready come with examples: you replace them with yours.",
+        "ask": {
+          "name": "Ask Bragnan",
+          "about": "Say what you want to see on it, in your own words."
+        },
         "blank": {
           "name": "Empty",
           "about": "You put everything on it yourself."
         },
         "day": {
           "name": "My day",
-          "about": "Your calendar, your tasks, what waits for you, the time, and a field to ask."
+          "about": "Your calendar, your tasks of the day, what waits for you, the weather, and a field to ask."
         },
         "work": {
           "name": "At work",
-          "about": "Your tasks, a note, what waits for you and your automations."
+          "about": "Your tasks, a note, what waits for you, your automations, your goals and a timer."
+        },
+        "trip": {
+          "name": "A trip",
+          "about": "Where, when and with whom: the weather, the map, the days left and the budget follow."
+        },
+        "budget": {
+          "name": "A budget",
+          "about": "A table of expenses. What is spent, what is left and the charts come from it."
+        },
+        "event": {
+          "name": "An event",
+          "about": "Count the guests with a button: what to buy and what it costs follow. With a poll."
+        },
+        "project": {
+          "name": "A project",
+          "about": "Its steps in a table, seen in time and by state, and what is still to decide."
+        },
+        "home": {
+          "name": "The home",
+          "about": "The shopping, the birthdays, the month, the reminders and what is good to know."
+        },
+        "open_source": {
+          "name": "An open-source project",
+          "about": "Its latest version, its stars and its open issues, read on GitHub without an account."
         }
       },
       "wish": {
@@ -3134,7 +3163,7 @@
         "title": "Picture behind the page",
         "about": "One of your files, or a new one. Whoever sees the page sees the picture, but does not get the file.",
         "ready": "Ready to use",
-        "readyAbout": "Free photos that come with Bragnan.",
+        "readyAbout": "Free photos that come with Bragnan. Press the one you chose again to take it off.",
         "photos": {
           "lisbon": "Lisbon",
           "sea": "Sea",
@@ -3337,7 +3366,8 @@
           "nothingThere": "{api} answered, but has nothing at this place any more. Change this data to choose another.",
           "old": "This could not be read again. What you see may be old.",
           "yourApi": "The API"
-        }
+        },
+        "toFill": "Waiting for “{label}”: fill it in on this page, and this widget follows."
       },
       "history": {
         "intro": "Every change of this page, by you or by Bragnan. The picture shows the page just before it.",
@@ -3648,6 +3678,15 @@
           "missing": "Suggest what is missing here"
         },
         "request": "Change my page “{name}”: {wish}"
+      },
+      "steps": {
+        "label": "Steps of a new page",
+        "begin": "Beginning",
+        "looks": "Name and look",
+        "picture": "Picture",
+        "wish": "Your request",
+        "addPicture": "Add a picture",
+        "optional": "Optional"
       },
       "web": {
         "put": "Put on the web",
@@ -6930,17 +6969,46 @@
       },
       "starts": {
         "title": "Par quoi commence-t-elle ?",
+        "about": "Les pages prêtes à l’emploi contiennent des exemples : remplacez-les par vos données.",
+        "ask": {
+          "name": "Demander à Bragnan",
+          "about": "Dites ce que vous voulez y voir, avec vos propres mots."
+        },
         "blank": {
           "name": "Vide",
           "about": "Vous y mettez tout vous-même."
         },
         "day": {
           "name": "Ma journée",
-          "about": "Votre calendrier, vos tâches, ce qui vous attend, l’heure et un champ pour poser une question."
+          "about": "Votre agenda, vos tâches du jour, ce qui vous attend, la météo et un champ pour poser une question."
         },
         "work": {
           "name": "Au travail",
-          "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
+          "about": "Vos tâches, une note, ce qui vous attend, vos automatisations, vos objectifs et un minuteur."
+        },
+        "trip": {
+          "name": "Un voyage",
+          "about": "Où, quand et avec qui : la météo, la carte, les jours restants et le budget suivent."
+        },
+        "budget": {
+          "name": "Un budget",
+          "about": "Un tableau de dépenses. Ce qui est dépensé, ce qui reste et les graphiques en découlent."
+        },
+        "event": {
+          "name": "Un événement",
+          "about": "Comptez les invités avec un bouton : ce qu’il faut acheter et le coût suivent. Avec un sondage."
+        },
+        "project": {
+          "name": "Un projet",
+          "about": "Ses étapes dans un tableau, vues dans le temps et par état, et ce qui reste à décider."
+        },
+        "home": {
+          "name": "À la maison",
+          "about": "Les courses, les anniversaires, le mois, les rappels et ce qu’il est bon de savoir."
+        },
+        "open_source": {
+          "name": "Un projet open source",
+          "about": "Sa dernière version, ses étoiles et ses tickets ouverts, lus sur GitHub sans compte."
         }
       },
       "wish": {
@@ -7332,7 +7400,7 @@
         "title": "Image derrière la page",
         "about": "L’un de vos fichiers, ou un nouveau. Quiconque voit la page voit l’image, mais n’obtient pas le fichier.",
         "ready": "Prêtes à l’emploi",
-        "readyAbout": "Photos gratuites fournies avec Bragnan.",
+        "readyAbout": "Photos gratuites fournies avec Bragnan. Appuyez à nouveau sur celle que vous avez choisie pour la retirer.",
         "photos": {
           "lisbon": "Lisbonne",
           "sea": "Mer",
@@ -7535,7 +7603,8 @@
           "nothingThere": "{api} a répondu, mais n’a plus rien à cet endroit. Modifiez cette donnée pour choisir un autre endroit.",
           "old": "Cela n’a pas pu être relu. Ce que vous voyez peut être ancien.",
           "yourApi": "L’API"
-        }
+        },
+        "toFill": "En attente de « {label} » : remplissez cette donnée sur la page, et ce widget suivra."
       },
       "history": {
         "intro": "Chaque modification de cette page, par vous ou par Bragnan. L’image montre la page juste avant la modification.",
@@ -7846,6 +7915,15 @@
           "missing": "Suggérer ce qui manque ici"
         },
         "request": "Modifier ma page « {name} » : {wish}"
+      },
+      "steps": {
+        "label": "Étapes d’une nouvelle page",
+        "begin": "Début",
+        "looks": "Nom et apparence",
+        "picture": "Image",
+        "wish": "Votre demande",
+        "addPicture": "Ajouter une image",
+        "optional": "Facultatif"
       },
       "web": {
         "put": "Mettre en ligne",
@@ -11128,17 +11206,46 @@
       },
       "starts": {
         "title": "¿Con qué empieza?",
+        "about": "Las que están listas vienen con ejemplos: los sustituyes por los tuyos.",
+        "ask": {
+          "name": "Preguntar a Bragnan",
+          "about": "Di lo que quieres ver en ella, con tus propias palabras."
+        },
         "blank": {
           "name": "Vacía",
           "about": "Pones todo en ella tú mismo."
         },
         "day": {
           "name": "Mi día",
-          "about": "Tu calendario, tus tareas, lo que te espera, la hora y un campo para preguntar."
+          "about": "Tu calendario, tus tareas del día, lo que te espera, el tiempo y un campo para preguntar."
         },
         "work": {
           "name": "En el trabajo",
-          "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
+          "about": "Tus tareas, una nota, lo que te espera, tus automatizaciones, tus objetivos y un temporizador."
+        },
+        "trip": {
+          "name": "Un viaje",
+          "about": "Dónde, cuándo y con quién: el tiempo, el mapa, los días que quedan y el presupuesto van detrás."
+        },
+        "budget": {
+          "name": "Un presupuesto",
+          "about": "Una tabla de gastos. Lo gastado, lo que queda y los gráficos salen de ella."
+        },
+        "event": {
+          "name": "Un evento",
+          "about": "Cuenta los invitados con un botón: lo que hay que comprar y lo que cuesta van detrás. Con una encuesta."
+        },
+        "project": {
+          "name": "Un proyecto",
+          "about": "Sus pasos en una tabla, vistos en el tiempo y por estado, y lo que queda por decidir."
+        },
+        "home": {
+          "name": "La casa",
+          "about": "La compra, los cumpleaños, el mes, los recordatorios y lo que conviene saber."
+        },
+        "open_source": {
+          "name": "Un proyecto de código abierto",
+          "about": "Su última versión, sus estrellas y sus incidencias abiertas, leídas en GitHub sin cuenta."
         }
       },
       "wish": {
@@ -11530,7 +11637,7 @@
         "title": "Imagen detrás de la página",
         "about": "Uno de tus archivos, o uno nuevo. Quien ve la página ve la imagen, pero no obtiene el archivo.",
         "ready": "Listo para usar",
-        "readyAbout": "Fotos gratuitas que vienen con Bragnan.",
+        "readyAbout": "Fotos gratuitas que vienen con Bragnan. Pulsa de nuevo la que elegiste para quitarla.",
         "photos": {
           "lisbon": "Lisboa",
           "sea": "Mar",
@@ -11733,7 +11840,8 @@
           "nothingThere": "{api} respondió, pero ya no tiene nada en este lugar. Cambia estos datos para elegir otro.",
           "old": "No se pudo volver a leer. Lo que ves puede estar desactualizado.",
           "yourApi": "La API"
-        }
+        },
+        "toFill": "Esperando «{label}»: rellénalo en esta página y este widget lo sigue."
       },
       "history": {
         "intro": "Cada cambio de esta página, hecho por ti o por Bragnan. La imagen muestra la página justo antes del cambio.",
@@ -12044,6 +12152,15 @@
           "missing": "Sugerir qué falta aquí"
         },
         "request": "Cambia mi página «{name}»: {wish}"
+      },
+      "steps": {
+        "label": "Pasos de una página nueva",
+        "begin": "Inicio",
+        "looks": "Nombre y aspecto",
+        "picture": "Imagen",
+        "wish": "Tu solicitud",
+        "addPicture": "Añadir una imagen",
+        "optional": "Opcional"
       },
       "web": {
         "put": "Publicar en la web",
@@ -15326,17 +15443,46 @@
       },
       "starts": {
         "title": "Con cosa inizia?",
+        "about": "Quelle già pronte vengono con esempi: li sostituisci con i tuoi.",
+        "ask": {
+          "name": "Chiedi a Bragnan",
+          "about": "Di' cosa vuoi vedere nella pagina, con parole tue."
+        },
         "blank": {
           "name": "Vuota",
           "about": "Ci metti tutto tu stesso."
         },
         "day": {
           "name": "La mia giornata",
-          "about": "Il tuo calendario, le tue attività, ciò che ti attende, l'ora e un campo per chiedere."
+          "about": "Il tuo calendario, le tue attività del giorno, cosa ti aspetta, il meteo e un campo per chiedere."
         },
         "work": {
           "name": "Al lavoro",
-          "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
+          "about": "Le tue attività, una nota, cosa ti aspetta, le tue automazioni, i tuoi obiettivi e un timer."
+        },
+        "trip": {
+          "name": "Un viaggio",
+          "about": "Dove, quando e con chi: seguono il meteo, la mappa, i giorni rimasti e il budget."
+        },
+        "budget": {
+          "name": "Un budget",
+          "about": "Una tabella di spese. Da essa derivano quanto è speso, quanto resta e i grafici."
+        },
+        "event": {
+          "name": "Un evento",
+          "about": "Conta gli ospiti con un pulsante: seguono cosa comprare e quanto costa. Con un sondaggio."
+        },
+        "project": {
+          "name": "Un progetto",
+          "about": "I suoi passi in una tabella, visti nel tempo e per stato, e cosa resta da decidere."
+        },
+        "home": {
+          "name": "La casa",
+          "about": "La spesa, i compleanni, il mese, i promemoria e ciò che è bene sapere."
+        },
+        "open_source": {
+          "name": "Un progetto open source",
+          "about": "La sua ultima versione, le sue stelle e le sue issue aperte, lette su GitHub senza account."
         }
       },
       "wish": {
@@ -15728,7 +15874,7 @@
         "title": "Immagine dietro la pagina",
         "about": "Uno dei tuoi file, o uno nuovo. Chi vede la pagina vede l'immagine, ma non ottiene il file.",
         "ready": "Pronto all'uso",
-        "readyAbout": "Foto gratuite incluse in Bragnan.",
+        "readyAbout": "Foto gratuite che vengono con Bragnan. Premi di nuovo quella che hai scelto per toglierla.",
         "photos": {
           "lisbon": "Lisbona",
           "sea": "Mare",
@@ -15931,7 +16077,8 @@
           "nothingThere": "{api} ha risposto, ma non ha più nulla in questo punto. Modifica questi dati per sceglierne altri.",
           "old": "Non è stato possibile leggerlo di nuovo. Ciò che vedi potrebbe essere vecchio.",
           "yourApi": "L'API"
-        }
+        },
+        "toFill": "In attesa di «{label}»: compilalo in questa pagina e questo widget si aggiorna."
       },
       "history": {
         "intro": "Ogni modifica di questa pagina, fatta da te o da Bragnan. L'immagine mostra la pagina subito prima della modifica.",
@@ -16242,6 +16389,15 @@
           "missing": "Suggerisci cosa manca qui"
         },
         "request": "Modifica la mia pagina «{name}»: {wish}"
+      },
+      "steps": {
+        "label": "Passi di una nuova pagina",
+        "begin": "Inizio",
+        "looks": "Nome e aspetto",
+        "picture": "Immagine",
+        "wish": "La tua richiesta",
+        "addPicture": "Aggiungi un'immagine",
+        "optional": "Facoltativo"
       },
       "web": {
         "put": "Metti sul web",
@@ -19524,17 +19680,46 @@
       },
       "starts": {
         "title": "Womit beginnt sie?",
+        "about": "Die fertigen kommen mit Beispielen: Du ersetzt sie durch deine eigenen.",
+        "ask": {
+          "name": "Bragnan fragen",
+          "about": "Sag in deinen eigenen Worten, was du darauf sehen möchtest."
+        },
         "blank": {
           "name": "Leer",
           "about": "Du legst alles selbst darauf."
         },
         "day": {
           "name": "Mein Tag",
-          "about": "Dein Kalender, deine Aufgaben, was auf dich wartet, die Uhrzeit und ein Feld zum Fragen."
+          "about": "Dein Kalender, deine Aufgaben des Tages, was auf dich wartet, das Wetter und ein Feld zum Fragen."
         },
         "work": {
           "name": "Bei der Arbeit",
-          "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
+          "about": "Deine Aufgaben, eine Notiz, was auf dich wartet, deine Automatisierungen, deine Ziele und ein Timer."
+        },
+        "trip": {
+          "name": "Eine Reise",
+          "about": "Wohin, wann und mit wem: Das Wetter, die Karte, die verbleibenden Tage und das Budget folgen."
+        },
+        "budget": {
+          "name": "Ein Budget",
+          "about": "Eine Tabelle der Ausgaben. Was ausgegeben wird, was übrig ist und die Diagramme ergeben sich daraus."
+        },
+        "event": {
+          "name": "Eine Veranstaltung",
+          "about": "Zähle die Gäste mit einem Knopf: Was zu kaufen ist und was es kostet, folgt. Mit einer Umfrage."
+        },
+        "project": {
+          "name": "Ein Projekt",
+          "about": "Seine Schritte in einer Tabelle, nach Zeit und nach Status gesehen, und was noch zu entscheiden ist."
+        },
+        "home": {
+          "name": "Das Zuhause",
+          "about": "Die Einkäufe, die Geburtstage, der Monat, die Erinnerungen und was gut zu wissen ist."
+        },
+        "open_source": {
+          "name": "Ein Open-Source-Projekt",
+          "about": "Seine neueste Version, seine Sterne und seine offenen Issues, auf GitHub ohne Konto lesbar."
         }
       },
       "wish": {
@@ -19926,7 +20111,7 @@
         "title": "Bild hinter der Seite",
         "about": "Eine deiner Dateien oder eine neue. Wer die Seite sieht, sieht das Bild, bekommt aber nicht die Datei.",
         "ready": "Gebrauchsfertig",
-        "readyAbout": "Kostenlose Fotos, die bei Bragnan dabei sind.",
+        "readyAbout": "Kostenlose Fotos, die mit Bragnan kommen. Drücke erneut auf das gewählte Foto, um es zu entfernen.",
         "photos": {
           "lisbon": "Lissabon",
           "sea": "Meer",
@@ -20129,7 +20314,8 @@
           "nothingThere": "{api} hat geantwortet, hat aber an dieser Stelle nichts mehr. Ändere diese Daten, um andere zu wählen.",
           "old": "Dies konnte nicht erneut gelesen werden. Was du siehst, könnte veraltet sein.",
           "yourApi": "Die API"
-        }
+        },
+        "toFill": "Wartet auf „{label}“: Fülle es auf dieser Seite aus, und dieses Widget folgt."
       },
       "history": {
         "intro": "Jede Änderung an dieser Seite, von dir oder von Bragnan. Das Bild zeigt die Seite unmittelbar davor.",
@@ -20440,6 +20626,15 @@
           "missing": "Vorschlagen, was hier fehlt"
         },
         "request": "Ändere meine Seite „{name}“: {wish}"
+      },
+      "steps": {
+        "label": "Schritte einer neuen Seite",
+        "begin": "Anfang",
+        "looks": "Name und Aussehen",
+        "picture": "Bild",
+        "wish": "Deine Anfrage",
+        "addPicture": "Ein Bild hinzufügen",
+        "optional": "Optional"
       },
       "web": {
         "put": "Ins Netz stellen",
@@ -23722,17 +23917,46 @@
       },
       "starts": {
         "title": "Waarmee begint het?",
+        "about": "Degenen die klaar zijn, komen met voorbeelden: je vervangt ze door de jouwe.",
+        "ask": {
+          "name": "Vraag Bragnan",
+          "about": "Zeg wat je erop wilt zien, in je eigen woorden."
+        },
         "blank": {
           "name": "Leeg",
           "about": "Je zet alles er zelf op."
         },
         "day": {
           "name": "Mijn dag",
-          "about": "Je agenda, je taken, wat op je wacht, de tijd en een veld om te vragen."
+          "about": "Je agenda, je taken van de dag, wat op je wacht, het weer en een veld om te vragen."
         },
         "work": {
           "name": "Op het werk",
-          "about": "Je taken, een notitie, wat op je wacht en je automatiseringen."
+          "about": "Je taken, een notitie, wat op je wacht, je automatiseringen, je doelen en een timer."
+        },
+        "trip": {
+          "name": "Een reis",
+          "about": "Waar, wanneer en met wie: het weer, de kaart, de dagen die overblijven en het budget volgen."
+        },
+        "budget": {
+          "name": "Een budget",
+          "about": "Een tabel met uitgaven. Wat er is uitgegeven, wat er overblijft en de grafieken komen daaruit."
+        },
+        "event": {
+          "name": "Een evenement",
+          "about": "Tel de gasten met een knop: wat je moet kopen en wat het kost volgen. Met een peiling."
+        },
+        "project": {
+          "name": "Een project",
+          "about": "De stappen in een tabel, gezien in de tijd en per status, en wat er nog besloten moet worden."
+        },
+        "home": {
+          "name": "Het huis",
+          "about": "De boodschappen, de verjaardagen, de maand, de herinneringen en wat goed is om te weten."
+        },
+        "open_source": {
+          "name": "Een open-sourceproject",
+          "about": "De nieuwste versie, de sterren en de open issues, gelezen op GitHub zonder account."
         }
       },
       "wish": {
@@ -24124,7 +24348,7 @@
         "title": "Afbeelding achter de pagina",
         "about": "Een van je bestanden, of een nieuw bestand. Wie de pagina ziet, ziet de afbeelding, maar krijgt het bestand niet.",
         "ready": "Klaar voor gebruik",
-        "readyAbout": "Gratis foto's die bij Bragnan worden geleverd.",
+        "readyAbout": "Gratis foto's die bij Bragnan komen. Druk opnieuw op de foto die je koos om hem weg te halen.",
         "photos": {
           "lisbon": "Lissabon",
           "sea": "Zee",
@@ -24327,7 +24551,8 @@
           "nothingThere": "{api} antwoordde, maar heeft hier niets meer. Wijzig deze gegevens om een ander te kiezen.",
           "old": "Dit kon niet opnieuw worden gelezen. Wat je ziet, kan oud zijn.",
           "yourApi": "De API"
-        }
+        },
+        "toFill": "Wachten op “{label}”: vul het in op deze pagina, en deze widget volgt."
       },
       "history": {
         "intro": "Elke wijziging van deze pagina, door jou of door Bragnan. De afbeelding toont de pagina net vóór de wijziging.",
@@ -24638,6 +24863,15 @@
           "missing": "Voorstellen wat hier ontbreekt"
         },
         "request": "Verander mijn pagina “{name}”: {wish}"
+      },
+      "steps": {
+        "label": "Stappen van een nieuwe pagina",
+        "begin": "Begin",
+        "looks": "Naam en uiterlijk",
+        "picture": "Afbeelding",
+        "wish": "Je verzoek",
+        "addPicture": "Een afbeelding toevoegen",
+        "optional": "Optioneel"
       },
       "web": {
         "put": "Op het web zetten",
@@ -27920,17 +28154,46 @@
       },
       "starts": {
         "title": "Com o que ela começa?",
+        "about": "Os que estão prontos vêm com exemplos: substitua-os pelos seus.",
+        "ask": {
+          "name": "Pergunte ao Bragnan",
+          "about": "Diga o que quer ver nela, com as suas próprias palavras."
+        },
         "blank": {
           "name": "Vazia",
           "about": "Coloca tudo nela por conta própria."
         },
         "day": {
           "name": "O meu dia",
-          "about": "O seu calendário, as suas tarefas, o que espera por si, a hora e um campo para perguntar."
+          "about": "O seu calendário, as suas tarefas do dia, o que o espera, o tempo e um campo para perguntar."
         },
         "work": {
           "name": "No trabalho",
-          "about": "As suas tarefas, uma nota, o que o espera e as suas automações."
+          "about": "As suas tarefas, uma nota, o que o espera, as suas automações, as suas metas e um cronómetro."
+        },
+        "trip": {
+          "name": "Uma viagem",
+          "about": "Onde, quando e com quem: o tempo, o mapa, os dias restantes e o orçamento acompanham."
+        },
+        "budget": {
+          "name": "Um orçamento",
+          "about": "Uma tabela de despesas. O que foi gasto, o que resta e os gráficos vêm dela."
+        },
+        "event": {
+          "name": "Um evento",
+          "about": "Conte os convidados com um botão: o que comprar e quanto custa acompanham. Com uma sondagem."
+        },
+        "project": {
+          "name": "Um projeto",
+          "about": "As suas etapas numa tabela, vistas no tempo e por estado, e o que ainda está por decidir."
+        },
+        "home": {
+          "name": "A casa",
+          "about": "As compras, os aniversários, o mês, os lembretes e o que é bom saber."
+        },
+        "open_source": {
+          "name": "Um projeto de código aberto",
+          "about": "A sua versão mais recente, as suas estrelas e as suas questões abertas, lidas no GitHub sem conta."
         }
       },
       "wish": {
@@ -28322,7 +28585,7 @@
         "title": "Imagem por trás da página",
         "about": "Um dos seus ficheiros, ou um novo. Quem vê a página vê a imagem, mas não recebe o ficheiro.",
         "ready": "Pronto a usar",
-        "readyAbout": "Fotografias gratuitas que vêm com o Bragnan.",
+        "readyAbout": "Fotos gratuitas que vêm com o Bragnan. Prima novamente a que escolheu para a retirar.",
         "photos": {
           "lisbon": "Lisboa",
           "sea": "Mar",
@@ -28525,7 +28788,8 @@
           "nothingThere": "{api} respondeu, mas já não tem nada neste lugar. Altere estes dados para escolher outro.",
           "old": "Isto não pôde ser lido novamente. O que vê pode estar desatualizado.",
           "yourApi": "A API"
-        }
+        },
+        "toFill": "A aguardar “{label}”: preencha-o nesta página, e este widget acompanha."
       },
       "history": {
         "intro": "Cada alteração desta página, feita por si ou pelo Bragnan. A imagem mostra a página imediatamente antes da alteração.",
@@ -28836,6 +29100,15 @@
           "missing": "Sugerir o que falta aqui"
         },
         "request": "Alterar a minha página “{name}”: {wish}"
+      },
+      "steps": {
+        "label": "Etapas de uma nova página",
+        "begin": "Início",
+        "looks": "Nome e aparência",
+        "picture": "Imagem",
+        "wish": "O seu pedido",
+        "addPicture": "Adicionar uma imagem",
+        "optional": "Opcional"
       },
       "web": {
         "put": "Colocar na web",
@@ -32118,17 +32391,46 @@
       },
       "starts": {
         "title": "Vad börjar den med?",
+        "about": "De som är klara kommer med exempel: du ersätter dem med dina egna.",
+        "ask": {
+          "name": "Fråga Bragnan",
+          "about": "Säg vad du vill se på den, med dina egna ord."
+        },
         "blank": {
           "name": "Tom",
           "about": "Du lägger allt på den själv."
         },
         "day": {
           "name": "Min dag",
-          "about": "Din kalender, dina uppgifter, det som väntar på dig, tiden och ett fält att fråga i."
+          "about": "Din kalender, dina uppgifter för dagen, vad som väntar dig, vädret och ett fält att fråga i."
         },
         "work": {
           "name": "På jobbet",
-          "about": "Dina uppgifter, en anteckning, det som väntar på dig och dina automatiseringar."
+          "about": "Dina uppgifter, en anteckning, vad som väntar dig, dina automatiseringar, dina mål och en timer."
+        },
+        "trip": {
+          "name": "En resa",
+          "about": "Var, när och med vem: vädret, kartan, dagarna kvar och budgeten följer med."
+        },
+        "budget": {
+          "name": "En budget",
+          "about": "En tabell över utgifter. Vad som är spenderat, vad som är kvar och diagrammen kommer från den."
+        },
+        "event": {
+          "name": "Ett evenemang",
+          "about": "Räkna gästerna med en knapp: vad som ska köpas och vad det kostar följer med. Med en omröstning."
+        },
+        "project": {
+          "name": "Ett projekt",
+          "about": "Dess steg i en tabell, visade över tid och efter status, och vad som återstår att besluta."
+        },
+        "home": {
+          "name": "Hemmet",
+          "about": "Inköpen, födelsedagarna, månaden, påminnelserna och vad som är bra att veta."
+        },
+        "open_source": {
+          "name": "Ett projekt med öppen källkod",
+          "about": "Dess senaste version, dess stjärnor och dess öppna ärenden, lästa på GitHub utan konto."
         }
       },
       "wish": {
@@ -32520,7 +32822,7 @@
         "title": "Bild bakom sidan",
         "about": "En av dina filer, eller en ny. Den som ser sidan ser bilden, men får inte filen.",
         "ready": "Redo att använda",
-        "readyAbout": "Gratis foton som följer med Bragnan.",
+        "readyAbout": "Gratis foton som följer med Bragnan. Tryck på det du valde igen för att ta bort det.",
         "photos": {
           "lisbon": "Lissabon",
           "sea": "Hav",
@@ -32723,7 +33025,8 @@
           "nothingThere": "{api} svarade, men har inget på denna plats längre. Ändra denna data för att välja en annan.",
           "old": "Detta kunde inte läsas igen. Det du ser kan vara gammalt.",
           "yourApi": "API:et"
-        }
+        },
+        "toFill": "Väntar på ”{label}”: fyll i det på den här sidan, så följer den här widgeten med."
       },
       "history": {
         "intro": "Varje ändring av den här sidan, av dig eller av Bragnan. Bilden visar sidan precis innan ändringen.",
@@ -33034,6 +33337,15 @@
           "missing": "Föreslå vad som saknas här"
         },
         "request": "Ändra min sida ”{name}”: {wish}"
+      },
+      "steps": {
+        "label": "Steg för en ny sida",
+        "begin": "Början",
+        "looks": "Namn och utseende",
+        "picture": "Bild",
+        "wish": "Din förfrågan",
+        "addPicture": "Lägg till en bild",
+        "optional": "Valfritt"
       },
       "web": {
         "put": "Lägg upp på webben",
@@ -36316,17 +36628,46 @@
       },
       "starts": {
         "title": "Hvad begynder den med?",
+        "about": "De, der er klar, kommer med eksempler: du erstatter dem med dine egne.",
+        "ask": {
+          "name": "Spørg Bragnan",
+          "about": "Sig, hvad du vil se på den, med dine egne ord."
+        },
         "blank": {
           "name": "Tom",
           "about": "Du sætter alt på den selv."
         },
         "day": {
           "name": "Min dag",
-          "about": "Din kalender, dine opgaver, det, der venter på dig, tiden og et felt til at spørge."
+          "about": "Din kalender, dine opgaver for dagen, hvad der venter dig, vejret og et felt til at spørge i."
         },
         "work": {
           "name": "På arbejde",
-          "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
+          "about": "Dine opgaver, en note, hvad der venter dig, dine automatiseringer, dine mål og en timer."
+        },
+        "trip": {
+          "name": "En rejse",
+          "about": "Hvor, hvornår og med hvem: vejret, kortet, de resterende dage og budgettet følger med."
+        },
+        "budget": {
+          "name": "Et budget",
+          "about": "En tabel over udgifter. Hvad der er brugt, hvad der er tilbage, og diagrammerne kommer fra den."
+        },
+        "event": {
+          "name": "En begivenhed",
+          "about": "Tæl gæsterne med en knap: hvad der skal købes, og hvad det koster, følger med. Med en afstemning."
+        },
+        "project": {
+          "name": "Et projekt",
+          "about": "Dets trin i en tabel, set i tid og efter status, og hvad der stadig skal besluttes."
+        },
+        "home": {
+          "name": "Hjemmet",
+          "about": "Indkøbene, fødselsdagene, måneden, påmindelserne og hvad der er godt at vide."
+        },
+        "open_source": {
+          "name": "Et open source-projekt",
+          "about": "Dets nyeste version, dets stjerner og dets åbne issues, læst på GitHub uden en konto."
         }
       },
       "wish": {
@@ -36718,7 +37059,7 @@
         "title": "Billede bag siden",
         "about": "En af dine filer eller en ny. Den, der ser siden, ser billedet, men får ikke filen.",
         "ready": "Klar til brug",
-        "readyAbout": "Gratis fotos, der følger med Bragnan.",
+        "readyAbout": "Gratis fotos, der følger med Bragnan. Tryk på det, du valgte, igen for at fjerne det.",
         "photos": {
           "lisbon": "Lissabon",
           "sea": "Hav",
@@ -36921,7 +37262,8 @@
           "nothingThere": "{api} svarede, men har ikke noget her længere. Ændr disse data for at vælge noget andet.",
           "old": "Dette kunne ikke læses igen. Det, du ser, kan være gammelt.",
           "yourApi": "API'en"
-        }
+        },
+        "toFill": "Venter på “{label}”: udfyld det på denne side, og denne widget følger med."
       },
       "history": {
         "intro": "Hver ændring af denne side, foretaget af dig eller af Bragnan. Billedet viser siden lige før ændringen.",
@@ -37232,6 +37574,15 @@
           "missing": "Foreslå, hvad der mangler her"
         },
         "request": "Ændr min side “{name}”: {wish}"
+      },
+      "steps": {
+        "label": "Trin for en ny side",
+        "begin": "Begyndelse",
+        "looks": "Navn og udseende",
+        "picture": "Billede",
+        "wish": "Din anmodning",
+        "addPicture": "Tilføj et billede",
+        "optional": "Valgfrit"
       },
       "web": {
         "put": "Læg på nettet",
@@ -40514,17 +40865,46 @@
       },
       "starts": {
         "title": "Hva begynner den med?",
+        "about": "De som er klare, kommer med eksempler: du erstatter dem med dine egne.",
+        "ask": {
+          "name": "Spør Bragnan",
+          "about": "Si hva du vil se på den, med dine egne ord."
+        },
         "blank": {
           "name": "Tom",
           "about": "Du legger alt på den selv."
         },
         "day": {
           "name": "Min dag",
-          "about": "Kalenderen din, oppgavene dine, det som venter på deg, klokken og et felt for å spørre."
+          "about": "Kalenderen din, dagens oppgaver, det som venter på deg, været og et felt for å spørre."
         },
         "work": {
           "name": "På jobb",
-          "about": "Oppgavene dine, et notat, det som venter på deg og automatiseringene dine."
+          "about": "Oppgavene dine, et notat, det som venter på deg, automatiseringene dine, målene dine og en timer."
+        },
+        "trip": {
+          "name": "En reise",
+          "about": "Hvor, når og med hvem: været, kartet, dagene som er igjen og budsjettet følger med."
+        },
+        "budget": {
+          "name": "Et budsjett",
+          "about": "En tabell over utgifter. Det som er brukt, det som er igjen og diagrammene kommer fra den."
+        },
+        "event": {
+          "name": "Et arrangement",
+          "about": "Tell gjestene med en knapp: hva som skal kjøpes og hva det koster følger med. Med en avstemning."
+        },
+        "project": {
+          "name": "Et prosjekt",
+          "about": "Stegene i en tabell, sett i tid og etter status, og det som fortsatt gjenstår å bestemme."
+        },
+        "home": {
+          "name": "Hjemmet",
+          "about": "Innkjøpene, bursdagene, måneden, påminnelsene og det som er greit å vite."
+        },
+        "open_source": {
+          "name": "Et åpent kildekode-prosjekt",
+          "about": "Den nyeste versjonen, stjernene og de åpne sakene, lest på GitHub uten en konto."
         }
       },
       "wish": {
@@ -40916,7 +41296,7 @@
         "title": "Bilde bak siden",
         "about": "En av filene dine, eller en ny. Den som ser siden, ser bildet, men får ikke filen.",
         "ready": "Klar til bruk",
-        "readyAbout": "Gratis bilder som følger med Bragnan.",
+        "readyAbout": "Gratis bilder som følger med Bragnan. Trykk på det du valgte igjen for å fjerne det.",
         "photos": {
           "lisbon": "Lisboa",
           "sea": "Hav",
@@ -41119,7 +41499,8 @@
           "nothingThere": "{api} svarte, men har ingenting på dette stedet lenger. Endre disse dataene for å velge noe annet.",
           "old": "Dette kunne ikke leses igjen. Det du ser, kan være gammelt.",
           "yourApi": "API-et"
-        }
+        },
+        "toFill": "Venter på «{label}»: fyll det inn på denne siden, og denne widgeten følger etter."
       },
       "history": {
         "intro": "Hver endring av denne siden, gjort av deg eller av Bragnan. Bildet viser siden rett før endringen.",
@@ -41430,6 +41811,15 @@
           "missing": "Foreslå hva som mangler her"
         },
         "request": "Endre siden min «{name}»: {wish}"
+      },
+      "steps": {
+        "label": "Steg for en ny side",
+        "begin": "Begynnelsen",
+        "looks": "Navn og utseende",
+        "picture": "Bilde",
+        "wish": "Forespørselen din",
+        "addPicture": "Legg til et bilde",
+        "optional": "Valgfritt"
       },
       "web": {
         "put": "Legg ut på nettet",
@@ -44712,17 +45102,46 @@
       },
       "starts": {
         "title": "Millä se alkaa?",
+        "about": "Valmiit tulevat esimerkkien kanssa: korvaat ne omillasi.",
+        "ask": {
+          "name": "Kysy Bragnanilta",
+          "about": "Kerro omin sanoin, mitä haluat siinä nähdä."
+        },
         "blank": {
           "name": "Tyhjä",
           "about": "Laitat kaiken siihen itse."
         },
         "day": {
           "name": "Päiväni",
-          "about": "Kalenterisi, tehtäväsi, mitä sinua odottaa, kellonaika ja kenttä kysymistä varten."
+          "about": "Kalenterisi, päivän tehtäväsi, mitä sinua odottaa, sää ja kenttä kysymistä varten."
         },
         "work": {
           "name": "Töissä",
-          "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa ja automaatiosi."
+          "about": "Tehtäväsi, muistiinpano, mitä sinua odottaa, automaatiosi, tavoitteesi ja ajastin."
+        },
+        "trip": {
+          "name": "Matka",
+          "about": "Minne, milloin ja kenen kanssa: sää, kartta, jäljellä olevat päivät ja budjetti seuraavat mukana."
+        },
+        "budget": {
+          "name": "Budjetti",
+          "about": "Kulutaulukko. Käytetty raha, jäljellä oleva raha ja kaaviot tulevat siitä."
+        },
+        "event": {
+          "name": "Tapahtuma",
+          "about": "Laske vieraat painikkeella: mitä ostaa ja mitä se maksaa seuraavat mukana. Äänestyksellä."
+        },
+        "project": {
+          "name": "Projekti",
+          "about": "Sen vaiheet taulukossa, nähtyinä ajassa ja tilan mukaan, sekä mitä on vielä päätettävä."
+        },
+        "home": {
+          "name": "Koti",
+          "about": "Ostokset, syntymäpäivät, kuukausi, muistutukset ja mitä on hyvä tietää."
+        },
+        "open_source": {
+          "name": "Avoimen lähdekoodin projekti",
+          "about": "Sen uusin versio, tähdet ja avoimet ongelmat, luettavissa GitHubissa ilman tiliä."
         }
       },
       "wish": {
@@ -45114,7 +45533,7 @@
         "title": "Sivun taustalla oleva kuva",
         "about": "Yksi tiedostoistasi tai uusi. Jokainen, joka näkee sivun, näkee kuvan, mutta ei saa tiedostoa.",
         "ready": "Valmis käytettäväksi",
-        "readyAbout": "Ilmaiset valokuvat, jotka tulevat Bragnanin mukana.",
+        "readyAbout": "Ilmaiset kuvat, jotka tulevat Bragnanin mukana. Paina valitsemaasi uudelleen poistaaksesi sen.",
         "photos": {
           "lisbon": "Lissabon",
           "sea": "Meri",
@@ -45317,7 +45736,8 @@
           "nothingThere": "{api} vastasi, mutta tässä paikassa ei ole enää mitään. Muuta näitä tietoja valitaksesi toisen.",
           "old": "Tätä ei voitu lukea uudelleen. Näkemäsi voi olla vanhaa.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "Odottaa ”{label}”: täytä se tällä sivulla, niin tämä widget seuraa."
       },
       "history": {
         "intro": "Jokainen tämän sivun muutos, sinun tai Bragnanin tekemä. Kuva näyttää sivun juuri ennen sitä.",
@@ -45628,6 +46048,15 @@
           "missing": "Ehdota, mitä täältä puuttuu"
         },
         "request": "Muuta sivuni ”{name}”: {wish}"
+      },
+      "steps": {
+        "label": "Uuden sivun vaiheet",
+        "begin": "Alku",
+        "looks": "Nimi ja ulkoasu",
+        "picture": "Kuva",
+        "wish": "Pyyntösi",
+        "addPicture": "Lisää kuva",
+        "optional": "Valinnainen"
       },
       "web": {
         "put": "Laita verkkoon",
@@ -48910,17 +49339,46 @@
       },
       "starts": {
         "title": "以什么开始？",
+        "about": "现成的页面附带示例：您可以将它们替换为自己的内容。",
+        "ask": {
+          "name": "询问 Bragnan",
+          "about": "用您自己的话说明您想在上面看到什么。"
+        },
         "blank": {
           "name": "空白",
           "about": "所有内容都由您自己放置。"
         },
         "day": {
           "name": "我的一天",
-          "about": "您的日历、您的任务、等待您处理的事项、时间，以及一个提问输入框。"
+          "about": "您的日历、当天的任务、等待您处理的事项、天气，以及一个提问输入框。"
         },
         "work": {
           "name": "工作",
-          "about": "您的任务、一条笔记、等待您处理的内容和您的自动化。"
+          "about": "您的任务、一条笔记、等待您处理的事项、您的自动化、您的目标和计时器。"
+        },
+        "trip": {
+          "name": "一次旅行",
+          "about": "去哪里、何时去、和谁去：天气、地图、剩余天数和预算随之而来。"
+        },
+        "budget": {
+          "name": "一份预算",
+          "about": "一张支出表。花费了多少、还剩多少以及图表都由此生成。"
+        },
+        "event": {
+          "name": "一场活动",
+          "about": "用一个按钮统计宾客人数：需要买什么以及花费多少也随之列出。附带投票。"
+        },
+        "project": {
+          "name": "一个项目",
+          "about": "在表格中按时间和状态查看其步骤，以及还有哪些事项待决定。"
+        },
+        "home": {
+          "name": "家",
+          "about": "购物清单、生日、月份、提醒事项以及值得了解的信息。"
+        },
+        "open_source": {
+          "name": "一个开源项目",
+          "about": "它的最新版本、星标数和未关闭的问题，无需账户即可在 GitHub 上查看。"
         }
       },
       "wish": {
@@ -49312,7 +49770,7 @@
         "title": "页面背后的图片",
         "about": "你的一个文件，或一个新文件。查看该页面的人能看到图片，但不会获得该文件。",
         "ready": "可直接使用",
-        "readyAbout": "Bragnan 自带的免费照片。",
+        "readyAbout": "Bragnan 自带的免费照片。再次按下您选中的那张即可将其移除。",
         "photos": {
           "lisbon": "里斯本",
           "sea": "大海",
@@ -49515,7 +49973,8 @@
           "nothingThere": "{api} 已响应，但此处已无内容。请更改此数据以选择其他内容。",
           "old": "无法再次读取。您看到的内容可能已过时。",
           "yourApi": "该 API"
-        }
+        },
+        "toFill": "等待“{label}”：在此页面上填写，此小组件便会随之更新。"
       },
       "history": {
         "intro": "此页面的每一次更改，无论是您还是 Bragnan 所做的。图片显示的是更改前的页面。",
@@ -49826,6 +50285,15 @@
           "missing": "建议这里缺少什么"
         },
         "request": "更改我的页面“{name}”：{wish}"
+      },
+      "steps": {
+        "label": "新页面的步骤",
+        "begin": "开始",
+        "looks": "名称和外观",
+        "picture": "图片",
+        "wish": "您的请求",
+        "addPicture": "添加图片",
+        "optional": "可选"
       },
       "web": {
         "put": "发布到网上",
@@ -53108,17 +53576,46 @@
       },
       "starts": {
         "title": "何から始めますか？",
+        "about": "準備ができているものには例が付いています。それをあなたのものに置き換えてください。",
+        "ask": {
+          "name": "Bragnanに尋ねる",
+          "about": "見たいものを、あなたの言葉で言ってください。"
+        },
         "blank": {
           "name": "空",
           "about": "すべて自分で配置します。"
         },
         "day": {
           "name": "今日",
-          "about": "カレンダー、タスク、あなたを待っているもの、時刻、質問用の入力欄。"
+          "about": "あなたのカレンダー、今日のタスク、待っていること、天気、そして尋ねるための欄。"
         },
         "work": {
           "name": "仕事",
-          "about": "タスク、メモ、あなたを待っているもの、自動化。"
+          "about": "あなたのタスク、メモ、待っていること、自動化、目標、そしてタイマー。"
+        },
+        "trip": {
+          "name": "旅行",
+          "about": "どこで、いつ、誰と：天気、地図、残りの日数、予算が続きます。"
+        },
+        "budget": {
+          "name": "予算",
+          "about": "支出の表。使った金額、残った金額、グラフがそこから作られます。"
+        },
+        "event": {
+          "name": "イベント",
+          "about": "ボタンでゲストを数えます：買うものとその費用が続きます。投票付き。"
+        },
+        "project": {
+          "name": "プロジェクト",
+          "about": "表にまとめたステップ、時間軸と状態別に表示したもの、そしてまだ決めるべきこと。"
+        },
+        "home": {
+          "name": "家",
+          "about": "買い物、誕生日、月、リマインダー、そして知っておくと良いこと。"
+        },
+        "open_source": {
+          "name": "オープンソースプロジェクト",
+          "about": "最新バージョン、スター数、オープンなイシューを、アカウントなしでGitHubから読み取ります。"
         }
       },
       "wish": {
@@ -53510,7 +54007,7 @@
         "title": "ページの背景の画像",
         "about": "あなたのファイルの1つ、または新しいファイル。ページを見る人は画像を見ますが、ファイルは取得できません。",
         "ready": "すぐに使える",
-        "readyAbout": "Bragnanに付属する無料の写真。",
+        "readyAbout": "Bragnanに付属する無料の写真。選んだものをもう一度押すと外れます。",
         "photos": {
           "lisbon": "リスボン",
           "sea": "海",
@@ -53713,7 +54210,8 @@
           "nothingThere": "{api}は応答しましたが、この場所にはもう何もありません。別のものを選ぶには、このデータを変更してください。",
           "old": "再度読み取れませんでした。表示されている内容は古い可能性があります。",
           "yourApi": "API"
-        }
+        },
+        "toFill": "「{label}」を待っています：このページで入力すると、このウィジェットが続きます。"
       },
       "history": {
         "intro": "あなたまたはBragnanによる、このページのすべての変更です。画像には変更直前のページが表示されます。",
@@ -54024,6 +54522,15 @@
           "missing": "ここに足りないものを提案してください"
         },
         "request": "ページ「{name}」を変更してください：{wish}"
+      },
+      "steps": {
+        "label": "新しいページのステップ",
+        "begin": "開始",
+        "looks": "名前と見た目",
+        "picture": "写真",
+        "wish": "あなたのリクエスト",
+        "addPicture": "写真を追加",
+        "optional": "任意"
       },
       "web": {
         "put": "ウェブに公開",
@@ -57306,17 +57813,46 @@
       },
       "starts": {
         "title": "무엇으로 시작할까요?",
+        "about": "준비된 것들은 예시와 함께 제공됩니다: 예시를 내 것으로 바꾸세요.",
+        "ask": {
+          "name": "Bragnan에게 묻기",
+          "about": "보고 싶은 것을 내 말로 말하세요."
+        },
         "blank": {
           "name": "비어 있음",
           "about": "모든 항목을 직접 배치합니다."
         },
         "day": {
           "name": "내 하루",
-          "about": "캘린더, 작업, 대기 중인 항목, 시간, 질문 입력란."
+          "about": "내 캘린더, 오늘의 할 일, 기다리는 것들, 날씨, 그리고 질문할 수 있는 입력란."
         },
         "work": {
           "name": "업무 중",
-          "about": "할 일, 메모, 대기 중인 항목, 자동화."
+          "about": "내 할 일, 메모, 기다리는 것들, 자동화, 목표, 그리고 타이머."
+        },
+        "trip": {
+          "name": "여행",
+          "about": "어디서, 언제, 누구와: 날씨, 지도, 남은 날짜, 예산이 따라옵니다."
+        },
+        "budget": {
+          "name": "예산",
+          "about": "지출 표. 쓴 돈, 남은 돈, 차트가 여기서 나옵니다."
+        },
+        "event": {
+          "name": "행사",
+          "about": "버튼으로 손님 수를 세세요: 살 것과 비용이 따라옵니다. 투표와 함께."
+        },
+        "project": {
+          "name": "프로젝트",
+          "about": "표에 담긴 단계들, 시간과 상태별로 보기, 그리고 아직 결정할 것들."
+        },
+        "home": {
+          "name": "집",
+          "about": "장보기, 생일, 이번 달, 알림, 그리고 알아두면 좋은 것들."
+        },
+        "open_source": {
+          "name": "오픈 소스 프로젝트",
+          "about": "최신 버전, 스타 수, 열린 이슈를 계정 없이 GitHub에서 읽어옵니다."
         }
       },
       "wish": {
@@ -57708,7 +58244,7 @@
         "title": "페이지 뒤의 그림",
         "about": "내 파일 중 하나 또는 새 파일입니다. 페이지를 보는 사람은 그림을 보지만 파일 자체는 받지 않습니다.",
         "ready": "바로 사용 가능",
-        "readyAbout": "Bragnan에 포함된 무료 사진.",
+        "readyAbout": "Bragnan에 포함된 무료 사진입니다. 선택한 사진을 다시 누르면 제거됩니다.",
         "photos": {
           "lisbon": "리스본",
           "sea": "바다",
@@ -57911,7 +58447,8 @@
           "nothingThere": "{api}이(가) 응답했지만 이 위치에는 더 이상 아무것도 없습니다. 다른 데이터를 선택하려면 이 데이터를 변경하세요.",
           "old": "다시 읽을 수 없었습니다. 보이는 내용이 오래되었을 수 있습니다.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "“{label}”을(를) 기다리는 중: 이 페이지에서 입력하면 이 위젯이 따라옵니다."
       },
       "history": {
         "intro": "사용자 또는 Bragnan이 이 페이지에 가한 모든 변경 사항입니다. 그림은 변경 직전의 페이지를 보여줍니다.",
@@ -58222,6 +58759,15 @@
           "missing": "여기에 빠진 것을 제안해 주세요"
         },
         "request": "내 페이지 “{name}”을(를) 바꿔 주세요: {wish}"
+      },
+      "steps": {
+        "label": "새 페이지의 단계",
+        "begin": "시작",
+        "looks": "이름과 모양",
+        "picture": "사진",
+        "wish": "요청",
+        "addPicture": "사진 추가",
+        "optional": "선택 사항"
       },
       "web": {
         "put": "웹에 올리기",
@@ -61504,17 +62050,46 @@
       },
       "starts": {
         "title": "بماذا تبدأ؟",
+        "about": "تأتي الجاهزة منها مع أمثلة: تستبدلها بأمثلتك.",
+        "ask": {
+          "name": "اسأل Bragnan",
+          "about": "قل ما تريد أن تراه عليها، بكلماتك الخاصة."
+        },
         "blank": {
           "name": "فارغة",
           "about": "تضع كل شيء عليها بنفسك."
         },
         "day": {
           "name": "يومي",
-          "about": "تقويمك ومهامك وما ينتظرك والوقت وحقل للسؤال."
+          "about": "تقويمك، ومهامك اليومية، وما ينتظرك، والطقس، وحقل للسؤال."
         },
         "work": {
           "name": "في العمل",
-          "about": "مهامك وملاحظة وما ينتظرك وأتمتاتك."
+          "about": "مهامك، وملاحظة، وما ينتظرك، وأتمتتك، وأهدافك، ومؤقت."
+        },
+        "trip": {
+          "name": "رحلة",
+          "about": "إلى أين، ومتى، ومع من: يتبع ذلك الطقس، والخريطة، والأيام المتبقية، والميزانية."
+        },
+        "budget": {
+          "name": "ميزانية",
+          "about": "جدول للمصروفات. ما أُنفق، وما تبقى، والرسوم البيانية تأتي منه."
+        },
+        "event": {
+          "name": "مناسبة",
+          "about": "احسب الضيوف بزر: يتبع ذلك ما يجب شراؤه وتكلفته. مع استطلاع رأي."
+        },
+        "project": {
+          "name": "مشروع",
+          "about": "خطواته في جدول، تُرى زمنيًا وحسب الحالة، وما لا يزال بحاجة إلى قرار."
+        },
+        "home": {
+          "name": "المنزل",
+          "about": "المشتريات، وأعياد الميلاد، والشهر، والتذكيرات، وما يُستحسن معرفته."
+        },
+        "open_source": {
+          "name": "مشروع مفتوح المصدر",
+          "about": "أحدث إصدار له، ونجومه، ومشكلاته المفتوحة، تُقرأ على GitHub دون حساب."
         }
       },
       "wish": {
@@ -61906,7 +62481,7 @@
         "title": "الصورة خلف الصفحة",
         "about": "إحدى ملفاتك، أو ملف جديد. من يرى الصفحة يرى الصورة، لكنه لا يحصل على الملف.",
         "ready": "جاهزة للاستخدام",
-        "readyAbout": "صور مجانية تأتي مع Bragnan.",
+        "readyAbout": "صور مجانية تأتي مع Bragnan. اضغط على التي اخترتها مرة أخرى لإزالتها.",
         "photos": {
           "lisbon": "لشبونة",
           "sea": "البحر",
@@ -62109,7 +62684,8 @@
           "nothingThere": "أجابت {api}، لكن ليس لديها شيء في هذا المكان بعد الآن. غيّر هذه البيانات لتختار غيرها.",
           "old": "تعذّرت قراءة هذا مرة أخرى. ما تراه قد يكون قديمًا.",
           "yourApi": "واجهة برمجة التطبيقات"
-        }
+        },
+        "toFill": "في انتظار “{label}”: املأه في هذه الصفحة، وتتبع هذه الأداة."
       },
       "history": {
         "intro": "كل تغيير في هذه الصفحة، منك أو من Bragnan. تُظهر الصورة الصفحة قبل التغيير مباشرة.",
@@ -62420,6 +62996,15 @@
           "missing": "اقتراح ما ينقص هنا"
         },
         "request": "غيّر صفحتي “{name}”: {wish}"
+      },
+      "steps": {
+        "label": "خطوات صفحة جديدة",
+        "begin": "البداية",
+        "looks": "الاسم والمظهر",
+        "picture": "الصورة",
+        "wish": "طلبك",
+        "addPicture": "إضافة صورة",
+        "optional": "اختياري"
       },
       "web": {
         "put": "نشر على الويب",
@@ -65702,17 +66287,46 @@
       },
       "starts": {
         "title": "यह किससे शुरू होता है?",
+        "about": "जो तैयार हैं वे उदाहरणों के साथ आते हैं: आप उन्हें अपने वाले से बदल दें।",
+        "ask": {
+          "name": "Bragnan से पूछें",
+          "about": "आप उस पर क्या देखना चाहते हैं, अपने शब्दों में बताएं।"
+        },
         "blank": {
           "name": "खाली",
           "about": "आप सब कुछ स्वयं उस पर रखते हैं।"
         },
         "day": {
           "name": "मेरा दिन",
-          "about": "आपका कैलेंडर, आपके कार्य, जो आपका इंतज़ार कर रहा है, समय, और पूछने के लिए एक फ़ील्ड।"
+          "about": "आपका कैलेंडर, आपके दिन के काम, आपके लिए क्या इंतज़ार कर रहा है, मौसम, और पूछने के लिए एक फ़ील्ड।"
         },
         "work": {
           "name": "काम पर",
-          "about": "आपके कार्य, एक नोट, जो आपका इंतज़ार कर रहा है और आपके ऑटोमेशन।"
+          "about": "आपके काम, एक नोट, आपके लिए क्या इंतज़ार कर रहा है, आपके ऑटोमेशन, आपके लक्ष्य और एक टाइमर।"
+        },
+        "trip": {
+          "name": "एक यात्रा",
+          "about": "कहाँ, कब और किसके साथ: मौसम, नक्शा, बचे हुए दिन और बजट साथ चलते हैं।"
+        },
+        "budget": {
+          "name": "एक बजट",
+          "about": "खर्चों की एक तालिका। क्या खर्च हुआ, क्या बचा है और चार्ट उसी से आते हैं।"
+        },
+        "event": {
+          "name": "एक आयोजन",
+          "about": "एक बटन से मेहमानों की गिनती करें: क्या खरीदना है और उसकी कितनी लागत आएगी, यह सब साथ चलेगा। एक पोल के साथ।"
+        },
+        "project": {
+          "name": "एक प्रोजेक्ट",
+          "about": "इसके चरण एक तालिका में, समय और स्थिति के अनुसार देखे गए, और अभी क्या तय करना बाकी है।"
+        },
+        "home": {
+          "name": "घर",
+          "about": "खरीदारी, जन्मदिन, महीना, रिमाइंडर और जो जानना अच्छा है।"
+        },
+        "open_source": {
+          "name": "एक ओपन-सोर्स प्रोजेक्ट",
+          "about": "इसका नवीनतम संस्करण, इसके स्टार और इसके खुले मुद्दे, बिना किसी खाते के GitHub पर पढ़े जा सकते हैं।"
         }
       },
       "wish": {
@@ -66104,7 +66718,7 @@
         "title": "पृष्ठ के पीछे की तस्वीर",
         "about": "आपकी कोई फ़ाइल, या एक नई। जो पृष्ठ देखता है वह तस्वीर देखता है, लेकिन फ़ाइल नहीं पाता।",
         "ready": "उपयोग के लिए तैयार",
-        "readyAbout": "Bragnan के साथ आने वाली मुफ़्त फ़ोटो।",
+        "readyAbout": "मुफ़्त फ़ोटो जो Bragnan के साथ आती हैं। जिसे आपने चुना है उसे हटाने के लिए उस पर फिर से दबाएं।",
         "photos": {
           "lisbon": "लिस्बन",
           "sea": "समुद्र",
@@ -66307,7 +66921,8 @@
           "nothingThere": "{api} ने उत्तर दिया, लेकिन इस स्थान पर अब कुछ नहीं है। दूसरा चुनने के लिए इस डेटा को बदलें।",
           "old": "इसे फिर से नहीं पढ़ा जा सका। आप जो देख रहे हैं वह पुराना हो सकता है।",
           "yourApi": "API"
-        }
+        },
+        "toFill": "“{label}” का इंतज़ार: इसे इस पृष्ठ पर भरें, और यह विजेट साथ चलेगा।"
       },
       "history": {
         "intro": "इस पेज का हर बदलाव, आपके द्वारा या Bragnan द्वारा। तस्वीर उससे ठीक पहले का पेज दिखाती है।",
@@ -66618,6 +67233,15 @@
           "missing": "यहाँ क्या कमी है, यह सुझाएं"
         },
         "request": "मेरा पृष्ठ “{name}” बदलें: {wish}"
+      },
+      "steps": {
+        "label": "नए पृष्ठ के चरण",
+        "begin": "शुरुआत",
+        "looks": "नाम और रूप",
+        "picture": "तस्वीर",
+        "wish": "आपका अनुरोध",
+        "addPicture": "एक तस्वीर जोड़ें",
+        "optional": "वैकल्पिक"
       },
       "web": {
         "put": "वेब पर डालें",
@@ -69900,17 +70524,46 @@
       },
       "starts": {
         "title": "Nə ilə başlayır?",
+        "about": "Hazır olanlar nümunələrlə gəlir: onları öz nümunələrinizlə əvəz edirsiniz.",
+        "ask": {
+          "name": "Bragnandan soruşun",
+          "about": "Üzərində görmək istədiyinizi öz sözlərinizlə deyin."
+        },
         "blank": {
           "name": "Boş",
           "about": "Hər şeyi özünüz onun üzərinə qoyursunuz."
         },
         "day": {
           "name": "Günüm",
-          "about": "Təqviminiz, tapşırıqlarınız, sizi gözləyənlər, vaxt və soruşmaq üçün sahə."
+          "about": "Təqviminiz, günün tapşırıqlarınız, sizi gözləyənlər, hava və soruşmaq üçün sahə."
         },
         "work": {
           "name": "İşdə",
-          "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər və avtomatlaşdırmalarınız."
+          "about": "Tapşırıqlarınız, qeyd, sizi gözləyənlər, avtomatlaşdırmalarınız, məqsədləriniz və taymer."
+        },
+        "trip": {
+          "name": "Səyahət",
+          "about": "Harada, nə vaxt və kiminlə: hava, xəritə, qalan günlər və büdcə onu izləyir."
+        },
+        "budget": {
+          "name": "Büdcə",
+          "about": "Xərclər cədvəli. Nə xərclənib, nə qalıb və qrafiklər ondan gəlir."
+        },
+        "event": {
+          "name": "Tədbir",
+          "about": "Düymə ilə qonaqları sayın: nə almaq və nəyə başa gəldiyi onu izləyir. Sorğu ilə."
+        },
+        "project": {
+          "name": "Layihə",
+          "about": "Addımları cədvəldə, zamana və vəziyyətə görə göstərilir, həmçinin hələ qərar verilməli olanlar."
+        },
+        "home": {
+          "name": "Ev",
+          "about": "Alış-veriş, ad günləri, ay, xatırlatmalar və bilməyə dəyər olanlar."
+        },
+        "open_source": {
+          "name": "Açıq mənbəli layihə",
+          "about": "Ən son versiyası, ulduzları və açıq məsələləri hesab olmadan GitHub-da oxunur."
         }
       },
       "wish": {
@@ -70302,7 +70955,7 @@
         "title": "Səhifənin arxasındakı şəkil",
         "about": "Fayllarınızdan biri və ya yeni bir fayl. Səhifəni görən hər kəs şəkli görür, lakin faylın özünü almır.",
         "ready": "İstifadəyə hazır",
-        "readyAbout": "Bragnan ilə gələn pulsuz fotolar.",
+        "readyAbout": "Bragnan ilə gələn pulsuz fotolar. Seçdiyinizi çıxarmaq üçün yenidən basın.",
         "photos": {
           "lisbon": "Lissabon",
           "sea": "Dəniz",
@@ -70505,7 +71158,8 @@
           "nothingThere": "{api} cavab verdi, lakin bu yerdə artıq heç nə yoxdur. Başqasını seçmək üçün bu məlumatı dəyişin.",
           "old": "Bu, yenidən oxuna bilmədi. Gördüyünüz köhnə ola bilər.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "“{label}” gözlənilir: bu səhifədə doldurun, bu vidjet onu izləyəcək."
       },
       "history": {
         "intro": "Bu səhifədə sizin və ya Bragnan tərəfindən edilən hər dəyişiklik. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",
@@ -70816,6 +71470,15 @@
           "missing": "Burada nəyin çatışmadığını təklif edin"
         },
         "request": "“{name}” səhifəmi dəyişin: {wish}"
+      },
+      "steps": {
+        "label": "Yeni səhifənin addımları",
+        "begin": "Başlanğıc",
+        "looks": "Ad və görünüş",
+        "picture": "Şəkil",
+        "wish": "Sorğunuz",
+        "addPicture": "Şəkil əlavə edin",
+        "optional": "İstəyə bağlı"
       },
       "web": {
         "put": "İnternetə qoy",
@@ -74098,17 +74761,46 @@
       },
       "starts": {
         "title": "Ինչո՞վ է այն սկսվում։",
+        "about": "Պատրաստները գալիս են օրինակներով՝ դուք դրանք փոխարինում եք ձերով։",
+        "ask": {
+          "name": "Հարցրեք Bragnan-ին",
+          "about": "Ասեք, թե ինչ եք ուզում տեսնել դրա վրա՝ ձեր իսկ բառերով։"
+        },
         "blank": {
           "name": "Դատարկ",
           "about": "Ամեն ինչ դուք ինքներդ եք դնում դրա վրա։"
         },
         "day": {
           "name": "Իմ օրը",
-          "about": "Ձեր օրացույցը, ձեր առաջադրանքները, այն, ինչ սպասում է ձեզ, ժամը և հարցնելու դաշտ։"
+          "about": "Ձեր օրացույցը, օրվա առաջադրանքները, այն, ինչ սպասում է ձեզ, եղանակը և հարցում անելու դաշտ։"
         },
         "work": {
           "name": "Աշխատանքում",
-          "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ և ձեր ավտոմատացումները։"
+          "about": "Ձեր առաջադրանքները, գրառում, այն, ինչ սպասում է ձեզ, ձեր ավտոմատացումները, ձեր նպատակները և ժամաչափ։"
+        },
+        "trip": {
+          "name": "Ճամփորդություն",
+          "about": "Ուր, երբ և ում հետ՝ դրան հետևում են եղանակը, քարտեզը, մնացած օրերը և բյուջեն։"
+        },
+        "budget": {
+          "name": "Բյուջե",
+          "about": "Ծախսերի աղյուսակ։ Դրանից բխում են ծախսվածը, մնացածը և գծապատկերները։"
+        },
+        "event": {
+          "name": "Միջոցառում",
+          "about": "Հաշվեք հյուրերին կոճակով՝ դրան հետևում են՝ ինչ գնել և ինչ արժե։ Հարցումով։"
+        },
+        "project": {
+          "name": "Նախագիծ",
+          "about": "Նրա քայլերը աղյուսակում՝ դիտված ժամանակի և վիճակի առումով, և այն, ինչ դեռ պետք է որոշվի։"
+        },
+        "home": {
+          "name": "Տուն",
+          "about": "Գնումները, ծննդյան օրերը, ամիսը, հիշեցումները և այն, ինչ լավ է իմանալ։"
+        },
+        "open_source": {
+          "name": "Բաց կոդով նախագիծ",
+          "about": "Նրա վերջին տարբերակը, աստղերը և բաց խնդիրները կարդացվում են GitHub-ում՝ առանց հաշվի։"
         }
       },
       "wish": {
@@ -74500,7 +75192,7 @@
         "title": "Էջի հետևի նկարը",
         "about": "Ձեր ֆայլերից մեկը կամ նորը։ Ով տեսնում է էջը, տեսնում է նկարը, բայց չի ստանում ֆայլը։",
         "ready": "Պատրաստ է օգտագործման",
-        "readyAbout": "Bragnan-ի հետ տրվող անվճար լուսանկարներ։",
+        "readyAbout": "Անվճար լուսանկարներ, որոնք գալիս են Bragnan-ի հետ։ Կրկին սեղմեք ընտրածի վրա՝ այն հանելու համար։",
         "photos": {
           "lisbon": "Լիսաբոն",
           "sea": "Ծով",
@@ -74703,7 +75395,8 @@
           "nothingThere": "{api}-ն պատասխանել է, բայց այս վայրում այլևս ոչինչ չունի։ Փոխեք այս տվյալները՝ ուրիշը ընտրելու համար։",
           "old": "Սա չհաջողվեց կրկին կարդալ։ Այն, ինչ տեսնում եք, կարող է հին լինել։",
           "yourApi": "API-ն"
-        }
+        },
+        "toFill": "Սպասում է «{label}»-ին՝ լրացրեք այն այս էջում, և այս վիջեթը կհետևի։"
       },
       "history": {
         "intro": "Այս էջի յուրաքանչյուր փոփոխություն՝ ձեր կամ Bragnan-ի կողմից։ Նկարը ցույց է տալիս էջը դրանից անմիջապես առաջ։",
@@ -75014,6 +75707,15 @@
           "missing": "Առաջարկել, թե ինչ է պակասում այստեղ"
         },
         "request": "Փոխեք իմ «{name}» էջը՝ {wish}։"
+      },
+      "steps": {
+        "label": "Նոր էջի քայլերը",
+        "begin": "Սկիզբ",
+        "looks": "Անուն և տեսք",
+        "picture": "Նկար",
+        "wish": "Ձեր հարցումը",
+        "addPicture": "Ավելացնել նկար",
+        "optional": "Ըստ ցանկության"
       },
       "web": {
         "put": "Տեղադրել ցանցում",
@@ -78296,17 +78998,46 @@
       },
       "starts": {
         "title": "რით იწყება?",
+        "about": "მზა გვერდები მაგალითებით მოდის: შეცვალეთ ისინი თქვენი მაგალითებით.",
+        "ask": {
+          "name": "Bragnan-ის კითხვა",
+          "about": "თქვით, რისი ნახვა გსურთ მასზე, საკუთარი სიტყვებით."
+        },
         "blank": {
           "name": "ცარიელი",
           "about": "ყველაფერს თავად ათავსებთ მასზე."
         },
         "day": {
           "name": "ჩემი დღე",
-          "about": "თქვენი კალენდარი, თქვენი დავალებები, რაც გელოდებათ, დრო და ველი კითხვისთვის."
+          "about": "თქვენი კალენდარი, დღის დავალებები, რაც გელოდებათ, ამინდი და ველი კითხვისთვის."
         },
         "work": {
           "name": "სამსახურში",
-          "about": "თქვენი დავალებები, ჩანაწერი, რაც გელოდებათ და თქვენი ავტომატიზაციები."
+          "about": "თქვენი დავალებები, შენიშვნა, რაც გელოდებათ, თქვენი ავტომატიზაციები, მიზნები და ტაიმერი."
+        },
+        "trip": {
+          "name": "მოგზაურობა",
+          "about": "სად, როდის და ვისთან ერთად: ამინდი, რუკა, დარჩენილი დღეები და ბიუჯეტი მოჰყვება."
+        },
+        "budget": {
+          "name": "ბიუჯეტი",
+          "about": "ხარჯების ცხრილი. რა დაიხარჯა, რა დარჩა და დიაგრამები მისგან მოდის."
+        },
+        "event": {
+          "name": "ღონისძიება",
+          "about": "დათვალეთ სტუმრები ღილაკით: რა უნდა იყიდოთ და რა ღირს, მოჰყვება. გამოკითხვით."
+        },
+        "project": {
+          "name": "პროექტი",
+          "about": "მისი ნაბიჯები ცხრილში, დროში და მდგომარეობის მიხედვით ნაჩვენები, და რაც ჯერ კიდევ უნდა გადაწყდეს."
+        },
+        "home": {
+          "name": "სახლი",
+          "about": "შოპინგი, დაბადების დღეები, თვე, შეხსენებები და რაც სასარგებლოა იცოდეთ."
+        },
+        "open_source": {
+          "name": "ღია კოდის პროექტი",
+          "about": "მისი უახლესი ვერსია, ვარსკვლავები და ღია საკითხები, წაკითხული GitHub-ზე ანგარიშის გარეშე."
         }
       },
       "wish": {
@@ -78698,7 +79429,7 @@
         "title": "სურათი გვერდის უკან",
         "about": "თქვენი ერთ-ერთი ფაილი, ან ახალი. ვინც გვერდს ხედავს, სურათსაც ხედავს, მაგრამ ფაილს არ იღებს.",
         "ready": "გამოსაყენებლად მზად",
-        "readyAbout": "უფასო ფოტოები, რომლებიც Bragnan-თან ერთად მოდის.",
+        "readyAbout": "უფასო ფოტოები, რომლებიც Bragnan-თან ერთად მოდის. არჩეულზე ხელახლა დაჭერით მოხსნით.",
         "photos": {
           "lisbon": "ლისაბონი",
           "sea": "ზღვა",
@@ -78901,7 +79632,8 @@
           "nothingThere": "{api}-მ უპასუხა, მაგრამ ამ ადგილას აღარაფერი აქვს. შეცვალეთ ეს მონაცემები, რომ სხვა აირჩიოთ.",
           "old": "ეს ხელახლა ვერ წაიკითხულა. რასაც ხედავთ, შეიძლება ძველი იყოს.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "ელოდება „{label}“-ს: შეავსეთ იგი ამ გვერდზე და ეს ვიჯეტი მოჰყვება."
       },
       "history": {
         "intro": "ამ გვერდის ყველა ცვლილება, თქვენ მიერ ან Bragnan-ის მიერ. სურათი აჩვენებს გვერდს ცვლილებამდე.",
@@ -79212,6 +79944,15 @@
           "missing": "აქ რა აკლია, შემოთავაზება"
         },
         "request": "შეცვალეთ ჩემი გვერდი „{name}“: {wish}"
+      },
+      "steps": {
+        "label": "ახალი გვერდის ნაბიჯები",
+        "begin": "დასაწყისი",
+        "looks": "სახელი და გარეგნობა",
+        "picture": "სურათი",
+        "wish": "თქვენი მოთხოვნა",
+        "addPicture": "სურათის დამატება",
+        "optional": "არასავალდებულო"
       },
       "web": {
         "put": "ვებზე განთავსება",
@@ -82494,17 +83235,46 @@
       },
       "starts": {
         "title": "Neyle başlasın?",
+        "about": "Hazır olanlar örneklerle gelir: bunları kendinizinkilerle değiştirirsiniz.",
+        "ask": {
+          "name": "Bragnan'a sorun",
+          "about": "Üzerinde görmek istediğinizi kendi kelimelerinizle söyleyin."
+        },
         "blank": {
           "name": "Boş",
           "about": "Her şeyi kendiniz koyarsınız."
         },
         "day": {
           "name": "Günüm",
-          "about": "Takviminiz, görevleriniz, sizi bekleyenler, saat ve soru sormak için bir alan."
+          "about": "Takviminiz, günün görevleri, sizi bekleyenler, hava durumu ve soru sormak için bir alan."
         },
         "work": {
           "name": "İşte",
-          "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
+          "about": "Görevleriniz, bir not, sizi bekleyenler, otomasyonlarınız, hedefleriniz ve bir zamanlayıcı."
+        },
+        "trip": {
+          "name": "Bir seyahat",
+          "about": "Nerede, ne zaman ve kiminle: hava durumu, harita, kalan günler ve bütçe bunu izler."
+        },
+        "budget": {
+          "name": "Bir bütçe",
+          "about": "Bir gider tablosu. Harcanan, kalan ve grafikler bundan gelir."
+        },
+        "event": {
+          "name": "Bir etkinlik",
+          "about": "Misafirleri bir düğmeyle sayın: ne alınacağı ve neye mal olacağı bunu izler. Bir anketle."
+        },
+        "project": {
+          "name": "Bir proje",
+          "about": "Adımları bir tabloda, zamana ve duruma göre görülür; hâlâ karar verilmesi gerekenler de vardır."
+        },
+        "home": {
+          "name": "Ev",
+          "about": "Alışveriş, doğum günleri, ay, hatırlatıcılar ve bilinmesi iyi olan şeyler."
+        },
+        "open_source": {
+          "name": "Bir açık kaynak projesi",
+          "about": "En son sürümü, yıldızları ve açık sorunları hesap olmadan GitHub'da okunur."
         }
       },
       "wish": {
@@ -82896,7 +83666,7 @@
         "title": "Sayfanın arkasındaki resim",
         "about": "Dosyalarınızdan biri veya yeni bir dosya. Sayfayı gören herkes resmi görür, ancak dosyayı almaz.",
         "ready": "Kullanıma hazır",
-        "readyAbout": "Bragnan ile birlikte gelen ücretsiz fotoğraflar.",
+        "readyAbout": "Bragnan ile gelen ücretsiz fotoğraflar. Seçtiğinize tekrar basarak kaldırın.",
         "photos": {
           "lisbon": "Lizbon",
           "sea": "Deniz",
@@ -83099,7 +83869,8 @@
           "nothingThere": "{api} yanıt verdi, ancak artık bu konumda hiçbir şey yok. Başka bir tane seçmek için bu veriyi değiştirin.",
           "old": "Bu tekrar okunamadı. Gördüğünüz şey eski olabilir.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "“{label}” bekleniyor: bu sayfada doldurun, bu widget da onu izler."
       },
       "history": {
         "intro": "Bu sayfadaki her değişiklik, sizin ya da Bragnan tarafından yapıldı. Resim, sayfayı hemen öncesindeki haliyle gösterir.",
@@ -83410,6 +84181,15 @@
           "missing": "Burada eksik olanları önerin"
         },
         "request": "“{name}” sayfamı değiştirin: {wish}"
+      },
+      "steps": {
+        "label": "Yeni bir sayfanın adımları",
+        "begin": "Başlangıç",
+        "looks": "Ad ve görünüm",
+        "picture": "Resim",
+        "wish": "İsteğiniz",
+        "addPicture": "Bir resim ekleyin",
+        "optional": "İsteğe bağlı"
       },
       "web": {
         "put": "Web'e koy",
@@ -86692,17 +87472,46 @@
       },
       "starts": {
         "title": "С чего она начинается?",
+        "about": "Готовые идут с примерами: вы заменяете их своими.",
+        "ask": {
+          "name": "Спросить Bragnan",
+          "about": "Скажите своими словами, что вы хотите на ней видеть."
+        },
         "blank": {
           "name": "Пустая",
           "about": "Вы сами размещаете на ней всё."
         },
         "day": {
           "name": "Мой день",
-          "about": "Ваш календарь, ваши задачи, то, что вас ждёт, время и поле для вопроса."
+          "about": "Ваш календарь, ваши задачи на день, что вас ждёт, погода и поле для вопроса."
         },
         "work": {
           "name": "На работе",
-          "about": "Ваши задачи, заметка, то, что вас ждёт, и ваши автоматизации."
+          "about": "Ваши задачи, заметка, что вас ждёт, ваши автоматизации, ваши цели и таймер."
+        },
+        "trip": {
+          "name": "Поездка",
+          "about": "Куда, когда и с кем: следом идут погода, карта, оставшиеся дни и бюджет."
+        },
+        "budget": {
+          "name": "Бюджет",
+          "about": "Таблица расходов. Из неё видно, сколько потрачено и сколько осталось, а также строятся графики."
+        },
+        "event": {
+          "name": "Мероприятие",
+          "about": "Считайте гостей с помощью кнопки: следом появятся список покупок и их стоимость. С опросом."
+        },
+        "project": {
+          "name": "Проект",
+          "about": "Его шаги в таблице, с возможностью просмотра по времени и по состоянию, и что ещё предстоит решить."
+        },
+        "home": {
+          "name": "Дом",
+          "about": "Покупки, дни рождения, месяц, напоминания и что полезно знать."
+        },
+        "open_source": {
+          "name": "Проект с открытым исходным кодом",
+          "about": "Его последнюю версию, звёзды и открытые задачи можно посмотреть на GitHub без учётной записи."
         }
       },
       "wish": {
@@ -87094,7 +87903,7 @@
         "title": "Картинка за страницей",
         "about": "Один из ваших файлов или новый. Все, кто видит страницу, видят картинку, но не получают файл.",
         "ready": "Готово к использованию",
-        "readyAbout": "Бесплатные фото, которые идут вместе с Bragnan.",
+        "readyAbout": "Бесплатные фотографии, которые идут с Bragnan. Нажмите на выбранную ещё раз, чтобы убрать её.",
         "photos": {
           "lisbon": "Лиссабон",
           "sea": "Море",
@@ -87297,7 +88106,8 @@
           "nothingThere": "{api} ответил, но здесь больше ничего нет. Измените эти данные, чтобы выбрать другие.",
           "old": "Это не удалось прочитать снова. То, что вы видите, может быть устаревшим.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "Ожидание «{label}»: заполните соответствующее поле на этой странице, и этот виджет подстроится."
       },
       "history": {
         "intro": "Каждое изменение этой страницы, сделанное вами или Bragnan. На изображении показана страница непосредственно перед изменением.",
@@ -87608,6 +88418,15 @@
           "missing": "Подскажите, чего здесь не хватает"
         },
         "request": "Измените мою страницу «{name}»: {wish}"
+      },
+      "steps": {
+        "label": "Шаги новой страницы",
+        "begin": "Начало",
+        "looks": "Название и вид",
+        "picture": "Картинка",
+        "wish": "Ваш запрос",
+        "addPicture": "Добавить картинку",
+        "optional": "Необязательно"
       },
       "web": {
         "put": "Опубликовать в вебе",
@@ -90890,17 +91709,46 @@
       },
       "starts": {
         "title": "З чого вона починається?",
+        "about": "Готові сторінки містять приклади: ви замінюєте їх своїми.",
+        "ask": {
+          "name": "Запитати Bragnan",
+          "about": "Скажіть своїми словами, що ви хочете на ній бачити."
+        },
         "blank": {
           "name": "Порожня",
           "about": "Ви розміщуєте на ній усе самі."
         },
         "day": {
           "name": "Мій день",
-          "about": "Ваш календар, ваші завдання, те, що на вас чекає, час і поле для запитання."
+          "about": "Ваш календар, ваші завдання на день, що на вас чекає, погода та поле для запитання."
         },
         "work": {
           "name": "На роботі",
-          "about": "Ваші завдання, нотатка, те, що на вас чекає, і ваші автоматизації."
+          "about": "Ваші завдання, нотатка, що на вас чекає, ваші автоматизації, ваші цілі та таймер."
+        },
+        "trip": {
+          "name": "Подорож",
+          "about": "Куди, коли і з ким: далі йдуть погода, карта, дні, що залишилися, і бюджет."
+        },
+        "budget": {
+          "name": "Бюджет",
+          "about": "Таблиця витрат. З неї випливають витрати, залишок і графіки."
+        },
+        "event": {
+          "name": "Подія",
+          "about": "Порахуйте гостей кнопкою: далі — що купити і скільки це коштує. З опитуванням."
+        },
+        "project": {
+          "name": "Проєкт",
+          "about": "Його кроки в таблиці, показані в часі та за станом, і що ще потрібно вирішити."
+        },
+        "home": {
+          "name": "Дім",
+          "about": "Покупки, дні народження, місяць, нагадування та що варто знати."
+        },
+        "open_source": {
+          "name": "Проєкт з відкритим кодом",
+          "about": "Його останню версію, зірки та відкриті проблеми можна прочитати на GitHub без облікового запису."
         }
       },
       "wish": {
@@ -91292,7 +92140,7 @@
         "title": "Зображення за сторінкою",
         "about": "Один із ваших файлів або новий. Хто бачить сторінку, бачить зображення, але не отримує файл.",
         "ready": "Готові до використання",
-        "readyAbout": "Безкоштовні фотографії, що є в Bragnan.",
+        "readyAbout": "Безкоштовні фото, які є в Bragnan. Натисніть вибране ще раз, щоб прибрати його.",
         "photos": {
           "lisbon": "Лісабон",
           "sea": "Море",
@@ -91495,7 +92343,8 @@
           "nothingThere": "{api} відповів, але більше нічого немає за цією адресою. Змініть ці дані, щоб вибрати інші.",
           "old": "Це не вдалося зчитати знову. Те, що ви бачите, може бути застарілим.",
           "yourApi": "API"
-        }
+        },
+        "toFill": "Очікує на «{label}»: заповніть його на цій сторінці, і цей віджет з’явиться."
       },
       "history": {
         "intro": "Кожна зміна цієї сторінки, яку зробили ви або Bragnan. Зображення показує сторінку безпосередньо перед зміною.",
@@ -91806,6 +92655,15 @@
           "missing": "Підказати, чого тут бракує"
         },
         "request": "Змінити мою сторінку «{name}»: {wish}"
+      },
+      "steps": {
+        "label": "Кроки нової сторінки",
+        "begin": "Початок",
+        "looks": "Назва та вигляд",
+        "picture": "Зображення",
+        "wish": "Ваш запит",
+        "addPicture": "Додати зображення",
+        "optional": "Необов’язково"
       },
       "web": {
         "put": "Опублікувати в мережі",

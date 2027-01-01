@@ -4093,7 +4093,9 @@ async fn people_arrange_pages_of_their_own() {
         (&page["name"], &page["colour"]),
         (&json!("My day"), &json!("teal"))
     );
-    assert_eq!(page["tiles"].as_array().unwrap().len(), 5, "{page}");
+    // What the instance does not have is left out of it.
+    let begun = page["tiles"].as_array().unwrap().len();
+    assert!(begun >= 7, "{page}");
     for wrong in [
         json!({ "name": " " }),
         json!({ "name": "Two", "colour": "mud" }),
@@ -4247,7 +4249,7 @@ async fn people_arrange_pages_of_their_own() {
     let (s, _, page) = ada("DELETE", &tile, Value::Null).await;
     assert_eq!(
         (s, page["tiles"].as_array().unwrap().len()),
-        (StatusCode::OK, 5),
+        (StatusCode::OK, begun),
         "{page}"
     );
     let (s, _, _) = ada("DELETE", &one, Value::Null).await;

@@ -57,6 +57,10 @@ pub struct Kind {
 pub struct StartTile {
     pub kind: String,
     pub at: [i32; 4],
+    pub(crate) title: Option<String>,
+    pub(crate) colour: Option<String>,
+    pub(crate) needs: Option<String>,
+    pub(crate) config: Option<Value>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -64,6 +68,13 @@ pub struct Start {
     pub id: String,
     /// The symbol of the page, when none is chosen.
     pub icon: Option<String>,
+    /// A part of the instance, or `connect`: what the person must be allowed to do.
+    pub needs: Option<String>,
+    /// What its widgets share (`begin`).
+    #[serde(default)]
+    pub(crate) values: Vec<Value>,
+    pub(crate) table: Option<Value>,
+    pub(crate) api: Option<Value>,
     pub tiles: Vec<StartTile>,
 }
 

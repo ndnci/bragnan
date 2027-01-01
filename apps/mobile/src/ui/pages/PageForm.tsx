@@ -1,18 +1,27 @@
-/** The name, the symbol, the colour and the picture of a page; for a new one, what it begins with too. The same as on the web. */
+/**
+ * The name, the symbol, the colour and the picture of a page. A new one is made one thing at a time, as on the web: what it
+ * begins with, its name and its look, then a picture for who wants one.
+ */
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
-import { startIcon, STARTS, startTiles, type Start } from "@bragnan/client/pages";
+import { startIcon, startsFor, startTiles, type Start } from "@bragnan/client/pages";
 import { pictureChange, pictureOf } from "@bragnan/client/pagePicture";
-import { useSavePage, useSetPicture, type Page } from "@/pages";
+import { useMe, useSavePage, useSetPicture, type Page } from "@/pages";
 import { useFailure } from "../failure";
+import { Icon } from "../icons";
 import { Actions, Button, Field, Note, Notice, Screen } from "../kit";
+import { useWayBack } from "../ListMenu";
 import { mix, useTheme } from "../theme";
 import { Text } from "../Text";
 import { AskForPage } from "./AskForPage";
 import { ColourChoice, Miniature, Symbol, useTone } from "./looks";
 import { PictureFields } from "./PictureFields";
+import { Steps } from "./Steps";
 import { SYMBOLS } from "./symbols";
+
+/** What a new page begins with: something ready, or what one asks of Bragnan. */
+type Begins = Start | "ask";
 
 export function PageForm({
   page,
@@ -29,7 +38,12 @@ export function PageForm({
   const tc = useTranslations("common");
   const theme = useTheme();
   const failure = useFailure();
-  const [begins, setBegins] = useState<Start>(start ?? "day");
+  const me = useMe();
+  const asks = !!me?.role.capabilities.includes("ask");
+  const [chosen, setChosen] = useState<Begins | null>(start ?? null);
+  const begins: Start = chosen === null || chosen === "ask" ? "blank" : chosen;
+  /** The step of a new page. */
+  const [at, setAt] = useState(start ? 1 : 0);
   // The name of what it begins with, until another one is written.
   const [typed, setTyped] = useState<string | null>(page?.name ?? null);
   const name = typed ?? (begins === "blank" ? "" : t(`starts.${begins}.name`));
@@ -60,35 +74,15 @@ export function PageForm({
       // Said above the buttons.
     }
   };
-  return (
-    <Screen>
-      {!known && <AskForPage />}
-      {!known && (
-        <View style={styles.starts} accessibilityRole="radiogroup" accessibilityLabel={t("starts.title")}>
-          <Text style={[styles.label, { color: theme.text }]}>{t("starts.title")}</Text>
-          {STARTS.map((s) => (
-            <Pressable
-              key={s}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: s === begins }}
-              accessibilityLabel={`${t(`starts.${s}.name`)}. ${t(`starts.${s}.about`)}`}
-              onPress={() => setBegins(s)}
-              style={[
-                styles.start,
-                { borderColor: s === begins ? theme.accent : theme.line, backgroundColor: theme.surface },
-              ]}
-            >
-              <View style={styles.picture}>
-                <Miniature tiles={startTiles(s)} colour={colour} />
-              </View>
-              <View style={styles.said}>
-                <Text style={[styles.label, { color: theme.text }]}>{t(`starts.${s}.name`)}</Text>
-                <Note>{t(`starts.${s}.about`)}</Note>
-              </View>
-            </Pressable>
-          ))}
-        </View>
-      )}
+  // What it began with is decided once it is made.
+  useWayBack(!page && at > (made ? 1 : 0) ? () => setAt(at - 1) : null);
+  const choose = (to: Begins) => {
+    setChosen(to);
+    setAt(1);
+  };
+
+  const fields = (
+    <>
       <Field label={t("form.name")} value={name} maxLength={80} onChangeText={setTyped} />
       <View style={styles.starts}>
         <Text style={[styles.label, { color: theme.text }]}>{t("form.icon")}</Text>
@@ -112,23 +106,135 @@ export function PageForm({
         </View>
       </View>
       <ColourChoice label={t("form.colour")} colour={colour} onChange={setColour} />
-      <PictureFields
-        page={page}
-        tiles={page ? page.tiles : startTiles(begins)}
-        colour={colour}
-        choice={behind}
-        onChange={setBehind}
+    </>
+  );
+  const picture = (
+    <PictureFields
+      page={page}
+      tiles={page ? page.tiles : startTiles(begins, me)}
+      colour={colour}
+      choice={behind}
+      onChange={setBehind}
+    />
+  );
+  const wrong = failed && <Notice tone="danger">{failure(failed)}</Notice>;
+  const done = (
+    <Button
+      label={page ? tc("save") : t("form.make")}
+      disabled={!name.trim()}
+      busy={save.isPending || put.isPending}
+      onPress={() => void keep()}
+    />
+  );
+  if (page)
+    return (
+      <Screen>
+        {fields}
+        {picture}
+        {wrong}
+        <Actions>
+          <Button kind="neutral" label={tc("cancel")} onPress={onClose} />
+          {done}
+        </Actions>
+      </Screen>
+    );
+
+  const back = <Button kind="neutral" label={tc("back")} onPress={() => setAt(at - 1)} />;
+  return (
+    // Each step is seen from its top.
+    <Screen key={at}>
+      <Steps
+        label={t("steps.label")}
+        steps={
+          chosen === "ask"
+            ? [t("steps.begin"), t("steps.wish")]
+            : [t("steps.begin"), t("steps.looks"), t("steps.picture")]
+        }
+        at={at}
+        onStep={(to) => (to > 0 || !made) && setAt(to)}
       />
-      {failed && <Notice tone="danger">{failure(failed)}</Notice>}
-      <Actions>
-        <Button kind="neutral" label={tc("cancel")} onPress={onClose} />
-        <Button
-          label={page ? tc("save") : t("form.make")}
-          disabled={!name.trim()}
-          busy={save.isPending || put.isPending}
-          onPress={() => void keep()}
-        />
-      </Actions>
+      {at === 0 && (
+        <View style={styles.starts}>
+          <Note>{t("starts.about")}</Note>
+          {asks && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${t("starts.ask.name")}. ${t("starts.ask.about")}`}
+              onPress={() => choose("ask")}
+              style={[
+                styles.start,
+                styles.ask,
+                {
+                  borderColor: chosen === "ask" ? theme.accent : theme.line,
+                  backgroundColor: theme.surface,
+                },
+              ]}
+            >
+              <View style={[styles.mark, { backgroundColor: mix(theme.accent, theme.surface, 0.14) }]}>
+                <Icon name="spark" color={theme.accent} size={22} />
+              </View>
+              <View style={styles.said}>
+                <Text style={[styles.label, { color: theme.text }]}>{t("starts.ask.name")}</Text>
+                <Note>{t("starts.ask.about")}</Note>
+              </View>
+            </Pressable>
+          )}
+          {startsFor(me).map((s) => (
+            <Pressable
+              key={s}
+              accessibilityRole="button"
+              accessibilityState={{ selected: s === chosen }}
+              accessibilityLabel={`${t(`starts.${s}.name`)}. ${t(`starts.${s}.about`)}`}
+              onPress={() => choose(s)}
+              style={[
+                styles.start,
+                { borderColor: s === chosen ? theme.accent : theme.line, backgroundColor: theme.surface },
+              ]}
+            >
+              <View style={styles.picture}>
+                <Miniature tiles={startTiles(s, me)} />
+              </View>
+              <View style={styles.said}>
+                <Text style={[styles.label, { color: theme.text }]}>{t(`starts.${s}.name`)}</Text>
+                <Note>{t(`starts.${s}.about`)}</Note>
+              </View>
+            </Pressable>
+          ))}
+        </View>
+      )}
+      {at === 1 && chosen === "ask" && (
+        <>
+          <AskForPage />
+          <Actions>{back}</Actions>
+        </>
+      )}
+      {at === 1 && chosen !== "ask" && (
+        <>
+          {fields}
+          {wrong}
+          {done}
+          <Actions>
+            {!made && back}
+            <Button
+              kind="light"
+              icon="picture"
+              label={t("steps.addPicture")}
+              disabled={!name.trim()}
+              onPress={() => setAt(2)}
+            />
+          </Actions>
+        </>
+      )}
+      {at === 2 && (
+        <>
+          {picture}
+          {wrong}
+          <Actions>
+            {back}
+            {done}
+          </Actions>
+        </>
+      )}
     </Screen>
   );
 }
@@ -144,6 +250,8 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 8,
   },
+  ask: { padding: 12 },
+  mark: { width: 42, height: 42, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   picture: { width: 112 },
   said: { flex: 1, gap: 2 },
   symbols: { flexDirection: "row", flexWrap: "wrap", gap: 6 },

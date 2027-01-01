@@ -17922,7 +17922,8 @@
       "goBack": "El nombre, el aspecto y los widgets de la página vuelven a ser como eran antes de este cambio. Lo que está marcado sigue marcado, y puedes deshacer esto.",
       "dataTry": "Pregunta a la API una vez, con tu clave, y muestra lo que responde. Solo lee: nada cambia allí y todavía no se guarda nada.",
       "dataRead": "Pregunta a la API de inmediato en lugar de esperar a la próxima vez. Solo lee.",
-      "rework": "Di con tus propias palabras qué debería cambiar en esta página. Bragnan prepara la solicitud y nada cambia hasta que la envíes."
+      "rework": "Di con tus propias palabras qué debería cambiar en esta página. Bragnan prepara la solicitud y nada cambia hasta que la envíes.",
+      "pictureNext": "Pasa a lo que hay detrás de la página: una foto gratuita o una imagen tuya. También se puede elegir más tarde, en la configuración de la página."
     },
     "tryWebhook": "Inicia la automatización como si el servicio acabara de llamar. Lo que hace es real: se envía un mensaje, una solicitud cuesta su precio.",
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "¿Con qué empieza?",
+      "about": "Las que están listas vienen con ejemplos: los sustituyes por los tuyos.",
+      "ask": {
+        "name": "Preguntar a Bragnan",
+        "about": "Di lo que quieres ver en ella, con tus propias palabras."
+      },
       "blank": {
         "name": "Vacía",
         "about": "Pones todo en ella tú mismo."
       },
       "day": {
         "name": "Mi día",
-        "about": "Tu calendario, tus tareas, lo que te espera, la hora y un campo para preguntar."
+        "about": "Tu calendario, tus tareas del día, lo que te espera, el tiempo y un campo para preguntar."
       },
       "work": {
         "name": "En el trabajo",
-        "about": "Tus tareas, una nota, lo que te espera y tus automatizaciones."
+        "about": "Tus tareas, una nota, lo que te espera, tus automatizaciones, tus objetivos y un temporizador."
+      },
+      "trip": {
+        "name": "Un viaje",
+        "about": "Dónde, cuándo y con quién: el tiempo, el mapa, los días que quedan y el presupuesto van detrás."
+      },
+      "budget": {
+        "name": "Un presupuesto",
+        "about": "Una tabla de gastos. Lo gastado, lo que queda y los gráficos salen de ella."
+      },
+      "event": {
+        "name": "Un evento",
+        "about": "Cuenta los invitados con un botón: lo que hay que comprar y lo que cuesta van detrás. Con una encuesta."
+      },
+      "project": {
+        "name": "Un proyecto",
+        "about": "Sus pasos en una tabla, vistos en el tiempo y por estado, y lo que queda por decidir."
+      },
+      "home": {
+        "name": "La casa",
+        "about": "La compra, los cumpleaños, el mes, los recordatorios y lo que conviene saber."
+      },
+      "open_source": {
+        "name": "Un proyecto de código abierto",
+        "about": "Su última versión, sus estrellas y sus incidencias abiertas, leídas en GitHub sin cuenta."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Imagen detrás de la página",
       "about": "Uno de tus archivos, o uno nuevo. Quien ve la página ve la imagen, pero no obtiene el archivo.",
       "ready": "Listo para usar",
-      "readyAbout": "Fotos gratuitas que vienen con Bragnan.",
+      "readyAbout": "Fotos gratuitas que vienen con Bragnan. Pulsa de nuevo la que elegiste para quitarla.",
       "photos": {
         "lisbon": "Lisboa",
         "sea": "Mar",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} respondió, pero ya no tiene nada en este lugar. Cambia estos datos para elegir otro.",
         "old": "No se pudo volver a leer. Lo que ves puede estar desactualizado.",
         "yourApi": "La API"
-      }
+      },
+      "toFill": "Esperando «{label}»: rellénalo en esta página y este widget lo sigue."
     },
     "map": {
       "places": "Lugares de este mapa",
@@ -19135,6 +19166,15 @@
         "missing": "Sugerir qué falta aquí"
       },
       "request": "Cambia mi página «{name}»: {wish}"
+    },
+    "steps": {
+      "label": "Pasos de una página nueva",
+      "begin": "Inicio",
+      "looks": "Nombre y aspecto",
+      "picture": "Imagen",
+      "wish": "Tu solicitud",
+      "addPicture": "Añadir una imagen",
+      "optional": "Opcional"
     }
   },
   "signInProtection": {

@@ -17922,7 +17922,8 @@
       "goBack": "Der Name, das Aussehen und die Widgets der Seite werden wieder so, wie sie vor dieser Änderung waren. Was angehakt ist, bleibt angehakt, und du kannst das rückgängig machen.",
       "dataTry": "Fragt die API einmal mit deinem Schlüssel ab und zeigt, was sie antwortet. Es liest nur: Dort ändert sich nichts, und noch wird nichts gespeichert.",
       "dataRead": "Fragt die API sofort ab, statt auf das nächste Mal zu warten. Es liest nur.",
-      "rework": "Sag in deinen eigenen Worten, was sich auf dieser Seite ändern soll. Bragnan bereitet die Anfrage vor, und nichts ändert sich, bis du sie sendest."
+      "rework": "Sag in deinen eigenen Worten, was sich auf dieser Seite ändern soll. Bragnan bereitet die Anfrage vor, und nichts ändert sich, bis du sie sendest.",
+      "pictureNext": "Geht weiter zu dem, was hinter der Seite liegt: ein kostenloses Foto oder ein eigenes Bild. Es kann auch später in den Einstellungen der Seite gewählt werden."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Womit beginnt sie?",
+      "about": "Die fertigen kommen mit Beispielen: Du ersetzt sie durch deine eigenen.",
+      "ask": {
+        "name": "Bragnan fragen",
+        "about": "Sag in deinen eigenen Worten, was du darauf sehen möchtest."
+      },
       "blank": {
         "name": "Leer",
         "about": "Du legst alles selbst darauf."
       },
       "day": {
         "name": "Mein Tag",
-        "about": "Dein Kalender, deine Aufgaben, was auf dich wartet, die Uhrzeit und ein Feld zum Fragen."
+        "about": "Dein Kalender, deine Aufgaben des Tages, was auf dich wartet, das Wetter und ein Feld zum Fragen."
       },
       "work": {
         "name": "Bei der Arbeit",
-        "about": "Deine Aufgaben, eine Notiz, was auf dich wartet und deine Automatisierungen."
+        "about": "Deine Aufgaben, eine Notiz, was auf dich wartet, deine Automatisierungen, deine Ziele und ein Timer."
+      },
+      "trip": {
+        "name": "Eine Reise",
+        "about": "Wohin, wann und mit wem: Das Wetter, die Karte, die verbleibenden Tage und das Budget folgen."
+      },
+      "budget": {
+        "name": "Ein Budget",
+        "about": "Eine Tabelle der Ausgaben. Was ausgegeben wird, was übrig ist und die Diagramme ergeben sich daraus."
+      },
+      "event": {
+        "name": "Eine Veranstaltung",
+        "about": "Zähle die Gäste mit einem Knopf: Was zu kaufen ist und was es kostet, folgt. Mit einer Umfrage."
+      },
+      "project": {
+        "name": "Ein Projekt",
+        "about": "Seine Schritte in einer Tabelle, nach Zeit und nach Status gesehen, und was noch zu entscheiden ist."
+      },
+      "home": {
+        "name": "Das Zuhause",
+        "about": "Die Einkäufe, die Geburtstage, der Monat, die Erinnerungen und was gut zu wissen ist."
+      },
+      "open_source": {
+        "name": "Ein Open-Source-Projekt",
+        "about": "Seine neueste Version, seine Sterne und seine offenen Issues, auf GitHub ohne Konto lesbar."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Bild hinter der Seite",
       "about": "Eine deiner Dateien oder eine neue. Wer die Seite sieht, sieht das Bild, bekommt aber nicht die Datei.",
       "ready": "Gebrauchsfertig",
-      "readyAbout": "Kostenlose Fotos, die bei Bragnan dabei sind.",
+      "readyAbout": "Kostenlose Fotos, die mit Bragnan kommen. Drücke erneut auf das gewählte Foto, um es zu entfernen.",
       "photos": {
         "lisbon": "Lissabon",
         "sea": "Meer",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} hat geantwortet, hat aber an dieser Stelle nichts mehr. Ändere diese Daten, um andere zu wählen.",
         "old": "Dies konnte nicht erneut gelesen werden. Was du siehst, könnte veraltet sein.",
         "yourApi": "Die API"
-      }
+      },
+      "toFill": "Wartet auf „{label}“: Fülle es auf dieser Seite aus, und dieses Widget folgt."
     },
     "map": {
       "places": "Orte dieser Karte",
@@ -19135,6 +19166,15 @@
         "missing": "Vorschlagen, was hier fehlt"
       },
       "request": "Ändere meine Seite „{name}“: {wish}"
+    },
+    "steps": {
+      "label": "Schritte einer neuen Seite",
+      "begin": "Anfang",
+      "looks": "Name und Aussehen",
+      "picture": "Bild",
+      "wish": "Deine Anfrage",
+      "addPicture": "Ein Bild hinzufügen",
+      "optional": "Optional"
     }
   },
   "signInProtection": {

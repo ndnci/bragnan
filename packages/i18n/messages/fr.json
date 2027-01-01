@@ -17922,7 +17922,8 @@
       "goBack": "Le nom, l’apparence et les widgets de la page redeviennent ce qu’ils étaient avant cette modification. Ce qui est coché reste coché, et vous pouvez annuler cette action.",
       "dataTry": "Interroge l’API une fois, avec votre clé, et affiche ce qu’elle répond. Il ne fait que lire : rien ne change là-bas, et rien n’est encore enregistré.",
       "dataRead": "Interroge l’API immédiatement au lieu d’attendre la prochaine fois. Il ne fait que lire.",
-      "rework": "Dites avec vos propres mots ce qui devrait changer sur cette page. Bragnan prépare la demande, et rien ne change tant que vous ne l’envoyez pas."
+      "rework": "Dites avec vos propres mots ce qui devrait changer sur cette page. Bragnan prépare la demande, et rien ne change tant que vous ne l’envoyez pas.",
+      "pictureNext": "Passe à ce qui se trouve derrière la page : une photo gratuite ou une de vos photos. Elle peut aussi être choisie plus tard, dans les réglages de la page."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Par quoi commence-t-elle ?",
+      "about": "Les pages prêtes à l’emploi contiennent des exemples : remplacez-les par vos données.",
+      "ask": {
+        "name": "Demander à Bragnan",
+        "about": "Dites ce que vous voulez y voir, avec vos propres mots."
+      },
       "blank": {
         "name": "Vide",
         "about": "Vous y mettez tout vous-même."
       },
       "day": {
         "name": "Ma journée",
-        "about": "Votre calendrier, vos tâches, ce qui vous attend, l’heure et un champ pour poser une question."
+        "about": "Votre agenda, vos tâches du jour, ce qui vous attend, la météo et un champ pour poser une question."
       },
       "work": {
         "name": "Au travail",
-        "about": "Vos tâches, une note, ce qui vous attend et vos automatisations."
+        "about": "Vos tâches, une note, ce qui vous attend, vos automatisations, vos objectifs et un minuteur."
+      },
+      "trip": {
+        "name": "Un voyage",
+        "about": "Où, quand et avec qui : la météo, la carte, les jours restants et le budget suivent."
+      },
+      "budget": {
+        "name": "Un budget",
+        "about": "Un tableau de dépenses. Ce qui est dépensé, ce qui reste et les graphiques en découlent."
+      },
+      "event": {
+        "name": "Un événement",
+        "about": "Comptez les invités avec un bouton : ce qu’il faut acheter et le coût suivent. Avec un sondage."
+      },
+      "project": {
+        "name": "Un projet",
+        "about": "Ses étapes dans un tableau, vues dans le temps et par état, et ce qui reste à décider."
+      },
+      "home": {
+        "name": "À la maison",
+        "about": "Les courses, les anniversaires, le mois, les rappels et ce qu’il est bon de savoir."
+      },
+      "open_source": {
+        "name": "Un projet open source",
+        "about": "Sa dernière version, ses étoiles et ses tickets ouverts, lus sur GitHub sans compte."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Image derrière la page",
       "about": "L’un de vos fichiers, ou un nouveau. Quiconque voit la page voit l’image, mais n’obtient pas le fichier.",
       "ready": "Prêtes à l’emploi",
-      "readyAbout": "Photos gratuites fournies avec Bragnan.",
+      "readyAbout": "Photos gratuites fournies avec Bragnan. Appuyez à nouveau sur celle que vous avez choisie pour la retirer.",
       "photos": {
         "lisbon": "Lisbonne",
         "sea": "Mer",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} a répondu, mais n’a plus rien à cet endroit. Modifiez cette donnée pour choisir un autre endroit.",
         "old": "Cela n’a pas pu être relu. Ce que vous voyez peut être ancien.",
         "yourApi": "L’API"
-      }
+      },
+      "toFill": "En attente de « {label} » : remplissez cette donnée sur la page, et ce widget suivra."
     },
     "map": {
       "places": "Lieux de cette carte",
@@ -19135,6 +19166,15 @@
         "missing": "Suggérer ce qui manque ici"
       },
       "request": "Modifier ma page « {name} » : {wish}"
+    },
+    "steps": {
+      "label": "Étapes d’une nouvelle page",
+      "begin": "Début",
+      "looks": "Nom et apparence",
+      "picture": "Image",
+      "wish": "Votre demande",
+      "addPicture": "Ajouter une image",
+      "optional": "Facultatif"
     }
   },
   "signInProtection": {

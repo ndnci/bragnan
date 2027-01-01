@@ -1415,6 +1415,7 @@ dependencies = [
 name = "bragnan-pages"
 version = "0.36.0"
 dependencies = [
+ "bragnan-apis",
  "bragnan-core",
  "bragnan-db",
  "bragnan-files",

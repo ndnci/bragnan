@@ -17922,7 +17922,8 @@
       "goBack": "Navnet, udseendet og widgetsene på siden bliver, som de var før denne ændring. Det, der er markeret, forbliver markeret, og du kan fortryde dette.",
       "dataTry": "Spørger API'en én gang med din nøgle og viser, hvad den svarer. Den læser kun: intet ændres der, og intet gemmes endnu.",
       "dataRead": "Spørger API'en med det samme i stedet for at vente på næste gang. Den læser kun.",
-      "rework": "Sig med dine egne ord, hvad der skal ændres på denne side. Bragnan forbereder anmodningen, og intet ændres, før du sender den."
+      "rework": "Sig med dine egne ord, hvad der skal ændres på denne side. Bragnan forbereder anmodningen, og intet ændres, før du sender den.",
+      "pictureNext": "Går videre til det, der er bag siden: et gratis foto eller et billede af dit eget. Det kan også vælges senere i sidens indstillinger."
     },
     "tryWebhook": "Starter automatiseringen, som om tjenesten lige havde kaldt. Det, den gør, er rigtigt: en besked sendes, en anmodning koster sin pris.",
     "letSignIn": "Afslutter denne ventetid: næste forsøg accepteres med det samme. Tællingen starter igen fra nul.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Hvad begynder den med?",
+      "about": "De, der er klar, kommer med eksempler: du erstatter dem med dine egne.",
+      "ask": {
+        "name": "Spørg Bragnan",
+        "about": "Sig, hvad du vil se på den, med dine egne ord."
+      },
       "blank": {
         "name": "Tom",
         "about": "Du sætter alt på den selv."
       },
       "day": {
         "name": "Min dag",
-        "about": "Din kalender, dine opgaver, det, der venter på dig, tiden og et felt til at spørge."
+        "about": "Din kalender, dine opgaver for dagen, hvad der venter dig, vejret og et felt til at spørge i."
       },
       "work": {
         "name": "På arbejde",
-        "about": "Dine opgaver, en note, det, der venter på dig, og dine automatiseringer."
+        "about": "Dine opgaver, en note, hvad der venter dig, dine automatiseringer, dine mål og en timer."
+      },
+      "trip": {
+        "name": "En rejse",
+        "about": "Hvor, hvornår og med hvem: vejret, kortet, de resterende dage og budgettet følger med."
+      },
+      "budget": {
+        "name": "Et budget",
+        "about": "En tabel over udgifter. Hvad der er brugt, hvad der er tilbage, og diagrammerne kommer fra den."
+      },
+      "event": {
+        "name": "En begivenhed",
+        "about": "Tæl gæsterne med en knap: hvad der skal købes, og hvad det koster, følger med. Med en afstemning."
+      },
+      "project": {
+        "name": "Et projekt",
+        "about": "Dets trin i en tabel, set i tid og efter status, og hvad der stadig skal besluttes."
+      },
+      "home": {
+        "name": "Hjemmet",
+        "about": "Indkøbene, fødselsdagene, måneden, påmindelserne og hvad der er godt at vide."
+      },
+      "open_source": {
+        "name": "Et open source-projekt",
+        "about": "Dets nyeste version, dets stjerner og dets åbne issues, læst på GitHub uden en konto."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Billede bag siden",
       "about": "En af dine filer eller en ny. Den, der ser siden, ser billedet, men får ikke filen.",
       "ready": "Klar til brug",
-      "readyAbout": "Gratis fotos, der følger med Bragnan.",
+      "readyAbout": "Gratis fotos, der følger med Bragnan. Tryk på det, du valgte, igen for at fjerne det.",
       "photos": {
         "lisbon": "Lissabon",
         "sea": "Hav",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} svarede, men har ikke noget her længere. Ændr disse data for at vælge noget andet.",
         "old": "Dette kunne ikke læses igen. Det, du ser, kan være gammelt.",
         "yourApi": "API'en"
-      }
+      },
+      "toFill": "Venter på “{label}”: udfyld det på denne side, og denne widget følger med."
     },
     "map": {
       "places": "Steder på dette kort",
@@ -19135,6 +19166,15 @@
         "missing": "Foreslå, hvad der mangler her"
       },
       "request": "Ændr min side “{name}”: {wish}"
+    },
+    "steps": {
+      "label": "Trin for en ny side",
+      "begin": "Begyndelse",
+      "looks": "Navn og udseende",
+      "picture": "Billede",
+      "wish": "Din anmodning",
+      "addPicture": "Tilføj et billede",
+      "optional": "Valgfrit"
     }
   },
   "signInProtection": {

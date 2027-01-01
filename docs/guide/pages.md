@@ -21,17 +21,30 @@ holds.
 
 ## Make a page
 
-Press **New page**. The quickest is to say what you want to see on it, under **Ask Bragnan to make it**: "a page for my garden, with what to
-do this week, the weather and the list of my plants". The request is written in the message box, on the web and on the phone; you read it,
-change it and send it, and the assistant chooses the widgets and arranges them.
+Press **New page**, and choose what it begins with. The next step gives it a name, a symbol and a colour: **Create the page** is there already.
+**Add a picture** goes on to what is behind it, a free photo or one of yours; press the photo you chose again to take it off.
 
-Or make it yourself, and choose what it begins with:
+**Ask Bragnan** is the first choice: say what you want to see on it, such as "a page for my garden, with what to do this week, the weather and
+the list of my plants". The request is written in the message box, on the web and on the phone; you read it, change it and send it, and the
+assistant chooses the widgets and arranges them.
+
+Or begin with one of these:
 
 - **Empty**: you put everything on it yourself.
-- **My day**: a box to ask Bragnan something, your calendar, your tasks, what waits for you and the time.
-- **At work**: your tasks, a note, what waits for you and your automations.
+- **My day**: a box to ask Bragnan something, your calendar, your tasks of the day, the month, your reminders, what waits for you, the time, and
+  the weather once you chose your city.
+- **At work**: your tasks, a note, what waits for you, your automations, your last requests, your goals and a timer.
+- **A trip**: the destination, the day you leave, the nights, the travellers and the budget. The weather, the map, the days left, the sums and the
+  currencies follow them.
+- **A budget**: a table of expenses. What is spent, what is left and two charts come from it, and change with each line you add.
+- **An event**: a button for one more guest, and what to buy and what it costs follow. With a poll for the day and a list of what to prepare.
+- **A project**: a table of its steps, seen in time and by state, with what is still to decide and your recent files.
+- **The home**: the shopping, the month, the birthdays, the reminders, the tasks of the week and what is good to know.
+- **An open-source project**: its latest version, its stars and its open issues, read on GitHub without an account. It begins with Bragnan; for
+  another one, open **Settings**, then **Data**, and write its address in the place of `ndnci/bragnan`.
 
-Give it a name, a symbol and a colour if you like.
+The last six come with examples: replace them with yours. Each page has [data](#data-that-widgets-share) of its own, so two trips never mix. A page
+that needs a part of Bragnan that is off here is not offered, and the last one needs the right to connect an API.
 
 ## Open a page first
 

@@ -1,5 +1,5 @@
 {
-  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `groups`: the sections of the window that adds a widget, in their order. `tiles`: each kind, its `group`, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `timeline`: the rows of a table that a timeline shows, those to come and the last ones that are behind (`ahead`, `behind`), and the days of the calendar of whoever looks (`days`). `rates`: the currencies whose rates the European Central Bank publishes, the euro first (`crates/api/src/rates.rs`). `starts`: what a new page can begin with, its symbol, and each tile where it goes, [left, top, width, height].",
+  "about": "What a page of the person can hold (ADR-0260), read by crates/pages, the web app and the phone app. `most`: how many pages a person has, and tiles a page. A page has 12 columns on a wide screen; a phone shows its tiles one under the other. `groups`: the sections of the window that adds a widget, in their order. `tiles`: each kind, its `group`, how large it is when it is added (`w` columns, `h` rows) and at least; `once`: one per page is enough, a second one is refused; `public`: visitors of a page on the web see it (ADR-0270), the others stay out. `table`: the columns and rows of a table that are on a page; visitors see no others. `timeline`: the rows of a table that a timeline shows, those to come and the last ones that are behind (`ahead`, `behind`), and the days of the calendar of whoever looks (`days`). `rates`: the currencies whose rates the European Central Bank publishes, the euro first (`crates/api/src/rates.rs`). `starts`: what a new page can begin with (crates/pages/src/begin.rs): its symbol, each tile where it goes, [left, top, width, height], with its title and what it shows, and what they share: data (`values`; `shared`: one for all the pages), a `table` with a few rows, an `api` read without a key. `needs`: a part of the instance, or `connect`, the right to connect an API; what lacks it is left out. In all of it, `@word` is a text of crates/pages/messages, `~name` the data, the table or the API of this page, and `+3` or `-3` a day counted from today.",
   "columns": 12,
   "most": {
     "pages": 100,
@@ -49,14 +49,25 @@
       "behind": 14
     }
   },
-  "groups": ["mine", "write", "data", "files", "time", "web", "server"],
+  "groups": [
+    "mine",
+    "write",
+    "data",
+    "files",
+    "time",
+    "web",
+    "server"
+  ],
   "tiles": [
     {
       "id": "answer",
       "group": "write",
       "w": 6,
       "h": 6,
-      "least": [3, 2],
+      "least": [
+        3,
+        2
+      ],
       "once": false,
       "public": true
     },
@@ -65,7 +76,10 @@
       "group": "write",
       "w": 4,
       "h": 4,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false,
       "public": true
     },
@@ -74,7 +88,10 @@
       "group": "data",
       "w": 6,
       "h": 6,
-      "least": [4, 3],
+      "least": [
+        4,
+        3
+      ],
       "once": false,
       "public": true
     },
@@ -83,7 +100,10 @@
       "group": "data",
       "w": 6,
       "h": 7,
-      "least": [3, 4],
+      "least": [
+        3,
+        4
+      ],
       "once": false,
       "public": true
     },
@@ -92,7 +112,10 @@
       "group": "data",
       "w": 4,
       "h": 5,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false
     },
     {
@@ -100,7 +123,10 @@
       "group": "time",
       "w": 6,
       "h": 8,
-      "least": [3, 4],
+      "least": [
+        3,
+        4
+      ],
       "once": false,
       "public": true
     },
@@ -109,7 +135,10 @@
       "group": "time",
       "w": 5,
       "h": 7,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false,
       "public": true
     },
@@ -118,7 +147,10 @@
       "group": "write",
       "w": 4,
       "h": 6,
-      "least": [2, 3],
+      "least": [
+        2,
+        3
+      ],
       "once": false,
       "public": true
     },
@@ -127,7 +159,10 @@
       "group": "write",
       "w": 4,
       "h": 6,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false
     },
     {
@@ -135,7 +170,10 @@
       "group": "write",
       "w": 4,
       "h": 3,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false
     },
     {
@@ -143,7 +181,10 @@
       "group": "files",
       "w": 6,
       "h": 6,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false
     },
     {
@@ -151,7 +192,10 @@
       "group": "web",
       "w": 6,
       "h": 7,
-      "least": [4, 3],
+      "least": [
+        4,
+        3
+      ],
       "once": false
     },
     {
@@ -159,7 +203,10 @@
       "group": "mine",
       "w": 4,
       "h": 6,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false
     },
     {
@@ -167,7 +214,10 @@
       "group": "mine",
       "w": 4,
       "h": 6,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false
     },
     {
@@ -175,7 +225,10 @@
       "group": "mine",
       "w": 4,
       "h": 5,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -183,7 +236,10 @@
       "group": "mine",
       "w": 4,
       "h": 5,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -191,7 +247,10 @@
       "group": "time",
       "w": 3,
       "h": 3,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false,
       "public": true
     },
@@ -200,7 +259,10 @@
       "group": "write",
       "w": 6,
       "h": 9,
-      "least": [4, 6],
+      "least": [
+        4,
+        6
+      ],
       "once": true
     },
     {
@@ -208,7 +270,10 @@
       "group": "mine",
       "w": 4,
       "h": 5,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -216,7 +281,10 @@
       "group": "files",
       "w": 4,
       "h": 5,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -224,7 +292,10 @@
       "group": "files",
       "w": 8,
       "h": 8,
-      "least": [3, 5],
+      "least": [
+        3,
+        5
+      ],
       "once": false
     },
     {
@@ -232,7 +303,10 @@
       "group": "files",
       "w": 3,
       "h": 3,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false
     },
     {
@@ -240,7 +314,10 @@
       "group": "mine",
       "w": 4,
       "h": 6,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -248,7 +325,10 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [3, 2],
+      "least": [
+        3,
+        2
+      ],
       "once": true
     },
     {
@@ -256,7 +336,10 @@
       "group": "mine",
       "w": 3,
       "h": 4,
-      "least": [3, 2],
+      "least": [
+        3,
+        2
+      ],
       "once": true
     },
     {
@@ -264,7 +347,10 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [3, 2],
+      "least": [
+        3,
+        2
+      ],
       "once": true
     },
     {
@@ -272,7 +358,10 @@
       "group": "time",
       "w": 4,
       "h": 6,
-      "least": [3, 5],
+      "least": [
+        3,
+        5
+      ],
       "once": true
     },
     {
@@ -280,7 +369,10 @@
       "group": "time",
       "w": 4,
       "h": 4,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false,
       "public": true
     },
@@ -289,7 +381,10 @@
       "group": "time",
       "w": 4,
       "h": 5,
-      "least": [3, 4],
+      "least": [
+        3,
+        4
+      ],
       "once": false,
       "public": true
     },
@@ -298,7 +393,10 @@
       "group": "web",
       "w": 4,
       "h": 4,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false,
       "public": true
     },
@@ -307,7 +405,10 @@
       "group": "time",
       "w": 3,
       "h": 3,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false,
       "public": true
     },
@@ -316,7 +417,10 @@
       "group": "time",
       "w": 3,
       "h": 3,
-      "least": [2, 3],
+      "least": [
+        2,
+        3
+      ],
       "once": false,
       "public": true
     },
@@ -325,7 +429,10 @@
       "group": "files",
       "w": 4,
       "h": 5,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false,
       "public": true
     },
@@ -334,7 +441,10 @@
       "group": "files",
       "w": 6,
       "h": 7,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false
     },
     {
@@ -342,7 +452,10 @@
       "group": "files",
       "w": 5,
       "h": 7,
-      "least": [3, 4],
+      "least": [
+        3,
+        4
+      ],
       "once": false
     },
     {
@@ -350,7 +463,10 @@
       "group": "web",
       "w": 6,
       "h": 8,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": false
     },
     {
@@ -358,7 +474,10 @@
       "group": "web",
       "w": 4,
       "h": 6,
-      "least": [2, 2],
+      "least": [
+        2,
+        2
+      ],
       "once": false
     },
     {
@@ -366,7 +485,10 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -374,7 +496,10 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -382,7 +507,10 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [3, 3],
+      "least": [
+        3,
+        3
+      ],
       "once": true
     },
     {
@@ -390,7 +518,10 @@
       "group": "server",
       "w": 4,
       "h": 5,
-      "least": [3, 4],
+      "least": [
+        3,
+        4
+      ],
       "once": true
     },
     {
@@ -398,7 +529,10 @@
       "group": "server",
       "w": 8,
       "h": 8,
-      "least": [5, 5],
+      "least": [
+        5,
+        5
+      ],
       "once": true
     }
   ],
@@ -410,26 +544,109 @@
     {
       "id": "day",
       "icon": "coffee",
+      "values": [
+        {
+          "id": "city",
+          "label": "@city",
+          "kind": "place",
+          "shared": true
+        }
+      ],
       "tiles": [
         {
           "kind": "ask",
-          "at": [0, 0, 8, 7]
+          "at": [
+            0,
+            0,
+            8,
+            7
+          ]
         },
         {
           "kind": "clock",
-          "at": [8, 0, 4, 3]
+          "at": [
+            8,
+            0,
+            4,
+            3
+          ]
         },
         {
           "kind": "inbox",
-          "at": [8, 3, 4, 4]
+          "at": [
+            8,
+            3,
+            4,
+            4
+          ]
         },
         {
           "kind": "agenda",
-          "at": [0, 7, 6, 6]
+          "at": [
+            0,
+            7,
+            4,
+            6
+          ]
         },
         {
           "kind": "tasks",
-          "at": [6, 7, 6, 6]
+          "at": [
+            4,
+            7,
+            4,
+            6
+          ],
+          "config": {
+            "when": "today"
+          }
+        },
+        {
+          "kind": "month",
+          "at": [
+            8,
+            7,
+            4,
+            6
+          ]
+        },
+        {
+          "kind": "reminders",
+          "at": [
+            0,
+            13,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "weather",
+          "at": [
+            4,
+            13,
+            5,
+            5
+          ],
+          "needs": "weather",
+          "config": {
+            "place_value": "~city"
+          }
+        },
+        {
+          "kind": "values",
+          "at": [
+            9,
+            13,
+            3,
+            5
+          ],
+          "title": "@where",
+          "needs": "weather",
+          "config": {
+            "values": [
+              "~city"
+            ]
+          }
         }
       ]
     },
@@ -439,19 +656,1091 @@
       "tiles": [
         {
           "kind": "tasks",
-          "at": [0, 0, 5, 8]
+          "at": [
+            0,
+            0,
+            5,
+            8
+          ]
         },
         {
           "kind": "note",
-          "at": [5, 0, 4, 4]
+          "at": [
+            5,
+            0,
+            4,
+            4
+          ]
         },
         {
           "kind": "inbox",
-          "at": [5, 4, 4, 4]
+          "at": [
+            5,
+            4,
+            4,
+            4
+          ]
         },
         {
           "kind": "automations",
-          "at": [9, 0, 3, 8]
+          "at": [
+            9,
+            0,
+            3,
+            8
+          ]
+        },
+        {
+          "kind": "timer",
+          "at": [
+            0,
+            8,
+            3,
+            5
+          ]
+        },
+        {
+          "kind": "requests",
+          "at": [
+            3,
+            8,
+            5,
+            5
+          ]
+        },
+        {
+          "kind": "goals",
+          "at": [
+            8,
+            8,
+            4,
+            5
+          ],
+          "needs": "goals"
+        }
+      ]
+    },
+    {
+      "id": "trip",
+      "icon": "plane",
+      "values": [
+        {
+          "id": "destination",
+          "label": "@destination",
+          "kind": "place",
+          "value": {
+            "name": "@lisbon",
+            "lat": 38.7167,
+            "lon": -9.1333
+          }
+        },
+        {
+          "id": "departure",
+          "label": "@departure",
+          "kind": "date",
+          "value": "+30"
+        },
+        {
+          "id": "nights",
+          "label": "@nights",
+          "kind": "number",
+          "value": 5,
+          "shape": {
+            "min": 1,
+            "max": 365
+          }
+        },
+        {
+          "id": "travellers",
+          "label": "@travellers",
+          "kind": "number",
+          "value": 2,
+          "shape": {
+            "min": 1,
+            "max": 50
+          }
+        },
+        {
+          "id": "budget",
+          "label": "@budget",
+          "kind": "number",
+          "value": 1500,
+          "shape": {
+            "unit": "EUR",
+            "min": 0
+          }
+        },
+        {
+          "id": "each",
+          "label": "@each",
+          "kind": "number",
+          "source": {
+            "from": "formula",
+            "formula": "round(~budget / ~travellers)"
+          },
+          "shape": {
+            "unit": "EUR"
+          }
+        },
+        {
+          "id": "back",
+          "label": "@back",
+          "kind": "date",
+          "source": {
+            "from": "formula",
+            "formula": "~departure + ~nights"
+          }
+        }
+      ],
+      "tiles": [
+        {
+          "kind": "values",
+          "at": [
+            0,
+            0,
+            4,
+            9
+          ],
+          "title": "@trip",
+          "config": {
+            "values": [
+              "~destination",
+              "~departure",
+              "~nights",
+              "~travellers",
+              "~budget"
+            ]
+          }
+        },
+        {
+          "kind": "countdown",
+          "at": [
+            4,
+            0,
+            4,
+            5
+          ],
+          "title": "@leaving",
+          "config": {
+            "symbol": "plane",
+            "day_value": "~departure"
+          }
+        },
+        {
+          "kind": "weather",
+          "at": [
+            8,
+            0,
+            4,
+            5
+          ],
+          "needs": "weather",
+          "config": {
+            "place_value": "~destination"
+          }
+        },
+        {
+          "kind": "map",
+          "at": [
+            4,
+            5,
+            8,
+            9
+          ],
+          "title": "@there",
+          "config": {
+            "values": [
+              "~destination"
+            ]
+          }
+        },
+        {
+          "kind": "checklist",
+          "at": [
+            0,
+            9,
+            4,
+            10
+          ],
+          "title": "@pack",
+          "config": {
+            "items": [
+              "@papers",
+              "@tickets",
+              "@charger",
+              "@medicine",
+              "@clothes"
+            ]
+          }
+        },
+        {
+          "kind": "note",
+          "at": [
+            4,
+            14,
+            4,
+            5
+          ],
+          "title": "@sums",
+          "config": {
+            "text": "@plan"
+          }
+        },
+        {
+          "kind": "currencies",
+          "at": [
+            8,
+            14,
+            4,
+            5
+          ],
+          "needs": "currency_rates",
+          "config": {
+            "currency": "EUR",
+            "into": [
+              "USD",
+              "GBP",
+              "CHF"
+            ],
+            "amount_value": "~budget"
+          }
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "icon": "chart-bar",
+      "needs": "tables",
+      "table": {
+        "name": "@expenses",
+        "icon": "shopping-cart",
+        "color": "green",
+        "fields": [
+          {
+            "name": "@what",
+            "kind": "text",
+            "required": true
+          },
+          {
+            "name": "@category",
+            "kind": "choice",
+            "options": {
+              "choices": [
+                {
+                  "name": "@housing",
+                  "color": "violet"
+                },
+                {
+                  "name": "@food",
+                  "color": "green"
+                },
+                {
+                  "name": "@transport",
+                  "color": "blue"
+                },
+                {
+                  "name": "@leisure",
+                  "color": "amber"
+                },
+                {
+                  "name": "@health",
+                  "color": "red"
+                }
+              ]
+            }
+          },
+          {
+            "name": "@amount",
+            "kind": "money",
+            "options": {
+              "currency": "EUR",
+              "decimals": 2
+            }
+          },
+          {
+            "name": "@day",
+            "kind": "date"
+          }
+        ],
+        "rows": [
+          {
+            "@what": "@rent",
+            "@category": "@housing",
+            "@amount": 650,
+            "@day": "-20"
+          },
+          {
+            "@what": "@groceries",
+            "@category": "@food",
+            "@amount": 82.4,
+            "@day": "-16"
+          },
+          {
+            "@what": "@train",
+            "@category": "@transport",
+            "@amount": 45,
+            "@day": "-13"
+          },
+          {
+            "@what": "@cinema",
+            "@category": "@leisure",
+            "@amount": 24,
+            "@day": "-9"
+          },
+          {
+            "@what": "@groceries",
+            "@category": "@food",
+            "@amount": 76.9,
+            "@day": "-8"
+          },
+          {
+            "@what": "@pharmacy",
+            "@category": "@health",
+            "@amount": 18.5,
+            "@day": "-5"
+          },
+          {
+            "@what": "@restaurant",
+            "@category": "@leisure",
+            "@amount": 52,
+            "@day": "-3"
+          },
+          {
+            "@what": "@fuel",
+            "@category": "@transport",
+            "@amount": 60,
+            "@day": "-1"
+          }
+        ]
+      },
+      "values": [
+        {
+          "id": "budget",
+          "label": "@budget",
+          "kind": "number",
+          "value": 1500,
+          "shape": {
+            "unit": "EUR",
+            "min": 0
+          }
+        },
+        {
+          "id": "spent",
+          "label": "@spent",
+          "kind": "number",
+          "source": {
+            "from": "table",
+            "table_id": "~table",
+            "field": "@amount",
+            "measure": "sum"
+          },
+          "shape": {
+            "unit": "EUR"
+          }
+        },
+        {
+          "id": "left",
+          "label": "@left",
+          "kind": "number",
+          "source": {
+            "from": "formula",
+            "formula": "~budget - ~spent"
+          },
+          "shape": {
+            "unit": "EUR"
+          }
+        }
+      ],
+      "tiles": [
+        {
+          "kind": "values",
+          "at": [
+            0,
+            0,
+            4,
+            5
+          ],
+          "title": "@sums",
+          "config": {
+            "values": [
+              "~budget",
+              "~spent",
+              "~left"
+            ]
+          }
+        },
+        {
+          "kind": "note",
+          "at": [
+            0,
+            5,
+            4,
+            3
+          ],
+          "config": {
+            "text": "@rest"
+          }
+        },
+        {
+          "kind": "chart",
+          "at": [
+            4,
+            0,
+            4,
+            8
+          ],
+          "title": "@where",
+          "config": {
+            "table_id": "~table",
+            "chart": "donut",
+            "group_by": "@category",
+            "measure": {
+              "field": "@amount",
+              "measure": "sum"
+            }
+          }
+        },
+        {
+          "kind": "chart",
+          "at": [
+            8,
+            0,
+            4,
+            8
+          ],
+          "title": "@weeks",
+          "config": {
+            "table_id": "~table",
+            "chart": "stacked",
+            "group_by": "@day",
+            "period": "week",
+            "split_by": "@category",
+            "measure": {
+              "field": "@amount",
+              "measure": "sum"
+            }
+          }
+        },
+        {
+          "kind": "table",
+          "at": [
+            0,
+            8,
+            12,
+            8
+          ],
+          "title": "@expenses",
+          "config": {
+            "table_id": "~table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "icon": "star",
+      "values": [
+        {
+          "id": "guests",
+          "label": "@guests",
+          "kind": "number",
+          "value": 12,
+          "shape": {
+            "min": 0,
+            "max": 1000
+          }
+        },
+        {
+          "id": "day",
+          "label": "@day",
+          "kind": "date",
+          "value": "+21"
+        },
+        {
+          "id": "each",
+          "label": "@each",
+          "kind": "number",
+          "value": 15,
+          "shape": {
+            "unit": "EUR",
+            "min": 0
+          }
+        },
+        {
+          "id": "total",
+          "label": "@total",
+          "kind": "number",
+          "source": {
+            "from": "formula",
+            "formula": "~guests * ~each"
+          },
+          "shape": {
+            "unit": "EUR"
+          }
+        },
+        {
+          "id": "bottles",
+          "label": "@bottles",
+          "kind": "number",
+          "source": {
+            "from": "formula",
+            "formula": "ceil(~guests / 3)"
+          }
+        },
+        {
+          "id": "breads",
+          "label": "@breads",
+          "kind": "number",
+          "source": {
+            "from": "formula",
+            "formula": "ceil(~guests / 4)"
+          }
+        }
+      ],
+      "tiles": [
+        {
+          "kind": "countdown",
+          "at": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "title": "@party",
+          "config": {
+            "symbol": "star",
+            "day_value": "~day"
+          }
+        },
+        {
+          "kind": "values",
+          "at": [
+            4,
+            0,
+            4,
+            6
+          ],
+          "title": "@sums",
+          "config": {
+            "values": [
+              "~guests",
+              "~day",
+              "~each",
+              "~total"
+            ]
+          }
+        },
+        {
+          "kind": "buttons",
+          "at": [
+            8,
+            0,
+            4,
+            3
+          ],
+          "title": "@coming",
+          "config": {
+            "buttons": [
+              {
+                "name": "@more",
+                "act": "value",
+                "value": "~guests",
+                "add": 1
+              },
+              {
+                "name": "@fewer",
+                "act": "value",
+                "value": "~guests",
+                "add": -1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "note",
+          "at": [
+            8,
+            3,
+            4,
+            9
+          ],
+          "title": "@buy",
+          "config": {
+            "text": "@list"
+          }
+        },
+        {
+          "kind": "poll",
+          "at": [
+            0,
+            4,
+            4,
+            8
+          ],
+          "config": {
+            "text": "@when",
+            "items": [
+              "@friday",
+              "@saturday",
+              "@sunday"
+            ]
+          }
+        },
+        {
+          "kind": "checklist",
+          "at": [
+            4,
+            6,
+            4,
+            6
+          ],
+          "title": "@todo",
+          "config": {
+            "items": [
+              "@invite",
+              "@place",
+              "@music",
+              "@food",
+              "@neighbours"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "icon": "rocket",
+      "needs": "tables",
+      "table": {
+        "name": "@steps",
+        "icon": "rocket",
+        "color": "blue",
+        "fields": [
+          {
+            "name": "@step",
+            "kind": "text",
+            "required": true
+          },
+          {
+            "name": "@state",
+            "kind": "choice",
+            "options": {
+              "choices": [
+                {
+                  "name": "@todo",
+                  "color": "grey"
+                },
+                {
+                  "name": "@doing",
+                  "color": "amber"
+                },
+                {
+                  "name": "@done",
+                  "color": "green"
+                }
+              ]
+            }
+          },
+          {
+            "name": "@day",
+            "kind": "date"
+          },
+          {
+            "name": "@word",
+            "kind": "text"
+          }
+        ],
+        "rows": [
+          {
+            "@step": "@idea",
+            "@state": "@done",
+            "@day": "-14"
+          },
+          {
+            "@step": "@first",
+            "@state": "@done",
+            "@day": "-5"
+          },
+          {
+            "@step": "@tries",
+            "@state": "@doing",
+            "@day": "+3"
+          },
+          {
+            "@step": "@fixes",
+            "@state": "@todo",
+            "@day": "+12"
+          },
+          {
+            "@step": "@launch",
+            "@state": "@todo",
+            "@day": "+25"
+          }
+        ]
+      },
+      "tiles": [
+        {
+          "kind": "timeline",
+          "at": [
+            0,
+            0,
+            5,
+            8
+          ],
+          "title": "@ahead",
+          "config": {
+            "table_id": "~table",
+            "day_field": "@day",
+            "what_field": "@step",
+            "note_field": "@word"
+          }
+        },
+        {
+          "kind": "chart",
+          "at": [
+            5,
+            0,
+            3,
+            8
+          ],
+          "title": "@progress",
+          "config": {
+            "table_id": "~table",
+            "chart": "donut",
+            "group_by": "@state"
+          }
+        },
+        {
+          "kind": "checklist",
+          "at": [
+            8,
+            0,
+            4,
+            5
+          ],
+          "title": "@questions",
+          "config": {
+            "items": [
+              "@who",
+              "@cost",
+              "@risk"
+            ]
+          }
+        },
+        {
+          "kind": "buttons",
+          "at": [
+            8,
+            5,
+            4,
+            3
+          ],
+          "title": "@help",
+          "config": {
+            "buttons": [
+              {
+                "name": "@next",
+                "act": "ask",
+                "text": "@ask"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "table",
+          "at": [
+            0,
+            8,
+            8,
+            6
+          ],
+          "title": "@steps",
+          "config": {
+            "table_id": "~table"
+          }
+        },
+        {
+          "kind": "files",
+          "at": [
+            8,
+            8,
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "icon": "home",
+      "tiles": [
+        {
+          "kind": "checklist",
+          "at": [
+            0,
+            0,
+            4,
+            8
+          ],
+          "title": "@shopping",
+          "config": {
+            "items": [
+              "@milk",
+              "@bread",
+              "@fruit",
+              "@soap"
+            ]
+          }
+        },
+        {
+          "kind": "month",
+          "at": [
+            4,
+            0,
+            4,
+            6
+          ]
+        },
+        {
+          "kind": "birthdays",
+          "at": [
+            8,
+            0,
+            4,
+            4
+          ]
+        },
+        {
+          "kind": "reminders",
+          "at": [
+            8,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "kind": "tasks",
+          "at": [
+            4,
+            6,
+            4,
+            6
+          ],
+          "config": {
+            "when": "week"
+          }
+        },
+        {
+          "kind": "note",
+          "at": [
+            0,
+            8,
+            4,
+            4
+          ],
+          "title": "@know",
+          "config": {
+            "text": "@numbers"
+          }
+        },
+        {
+          "kind": "links",
+          "at": [
+            8,
+            8,
+            4,
+            4
+          ],
+          "title": "@sites",
+          "config": {
+            "links": [
+              {
+                "name": "OpenStreetMap",
+                "url": "https://www.openstreetmap.org"
+              },
+              {
+                "name": "@encyclopedia",
+                "url": "https://www.wikipedia.org"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "open_source",
+      "icon": "code",
+      "needs": "connect",
+      "api": {
+        "name": "GitHub",
+        "kind": "rest",
+        "auth": {
+          "as": "none"
+        },
+        "base_url": "https://api.github.com",
+        "headers": {
+          "Accept": "application/vnd.github+json"
+        },
+        "docs_url": "https://docs.github.com/en/rest/repos/repos"
+      },
+      "values": [
+        {
+          "id": "version",
+          "label": "@version",
+          "kind": "text",
+          "source": {
+            "from": "api",
+            "connection_id": "~api",
+            "path": "/repos/ndnci/bragnan/releases/latest",
+            "pointer": "/tag_name",
+            "every": 60
+          }
+        },
+        {
+          "id": "released",
+          "label": "@released",
+          "kind": "date",
+          "source": {
+            "from": "api",
+            "connection_id": "~api",
+            "path": "/repos/ndnci/bragnan/releases/latest",
+            "pointer": "/published_at",
+            "every": 60
+          }
+        },
+        {
+          "id": "stars",
+          "label": "@stars",
+          "kind": "number",
+          "source": {
+            "from": "api",
+            "connection_id": "~api",
+            "path": "/repos/ndnci/bragnan",
+            "pointer": "/stargazers_count",
+            "every": 60
+          }
+        },
+        {
+          "id": "issues",
+          "label": "@issues",
+          "kind": "number",
+          "source": {
+            "from": "api",
+            "connection_id": "~api",
+            "path": "/repos/ndnci/bragnan",
+            "pointer": "/open_issues_count",
+            "every": 60
+          }
+        }
+      ],
+      "tiles": [
+        {
+          "kind": "values",
+          "at": [
+            0,
+            0,
+            4,
+            7
+          ],
+          "title": "@project",
+          "config": {
+            "values": [
+              "~version",
+              "~released",
+              "~stars",
+              "~issues"
+            ]
+          }
+        },
+        {
+          "kind": "countdown",
+          "at": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "title": "@since",
+          "config": {
+            "symbol": "rocket",
+            "day_value": "~released"
+          }
+        },
+        {
+          "kind": "links",
+          "at": [
+            8,
+            0,
+            4,
+            4
+          ],
+          "title": "@sites",
+          "config": {
+            "links": [
+              {
+                "name": "@code",
+                "url": "https://github.com/ndnci/bragnan"
+              },
+              {
+                "name": "@versions",
+                "url": "https://github.com/ndnci/bragnan/releases"
+              },
+              {
+                "name": "@talk",
+                "url": "https://github.com/ndnci/bragnan/issues"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "note",
+          "at": [
+            4,
+            4,
+            8,
+            3
+          ],
+          "title": "@another",
+          "config": {
+            "text": "@how"
+          }
+        },
+        {
+          "kind": "checklist",
+          "at": [
+            0,
+            7,
+            6,
+            5
+          ],
+          "title": "@try",
+          "config": {
+            "items": [
+              "@notes",
+              "@update",
+              "@star"
+            ]
+          }
+        },
+        {
+          "kind": "buttons",
+          "at": [
+            6,
+            7,
+            6,
+            5
+          ],
+          "title": "@help",
+          "config": {
+            "buttons": [
+              {
+                "name": "@news",
+                "act": "ask",
+                "text": "@ask"
+              }
+            ]
+          }
         }
       ]
     }
