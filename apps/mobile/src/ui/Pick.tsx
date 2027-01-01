@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { addMonths, utc, weeksOf } from "@bragnan/client/calendar";
 import { fold } from "@bragnan/client/table";
-import { Button } from "./kit";
+import { Button, Label } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
 import { Text, TextInput } from "@/ui/Text";
@@ -21,22 +21,24 @@ export interface PickOption {
   disabled?: boolean;
 }
 
-/** A field that opens a list: one answer, or several with `many`. */
+/** A field that opens a list: one answer, or several with `many`. `titled`: its label is above it, where what is chosen does not say it. */
 export function Pick({
   label,
+  titled = false,
   options,
   chosen,
   many = false,
   onChange,
 }: {
   label: string;
+  titled?: boolean;
   options: PickOption[];
   chosen: string[];
   many?: boolean;
   onChange: (chosen: string[]) => void;
 }) {
   const said = options.filter((o) => chosen.includes(o.value)).map((o) => o.label);
-  return (
+  const list = (
     <Opener label={label} value={said.join(", ")} done={many}>
       {(close) => (
         <PickList
@@ -54,6 +56,13 @@ export function Pick({
         />
       )}
     </Opener>
+  );
+  if (!titled) return list;
+  return (
+    <View style={styles.titled}>
+      <Label>{label}</Label>
+      {list}
+    </View>
   );
 }
 
@@ -335,6 +344,7 @@ function Opener({
 }
 
 const styles = StyleSheet.create({
+  titled: { gap: 6 },
   text: { fontSize: 16, lineHeight: 22 },
   said: { flex: 1, gap: 2 },
   under: { fontSize: 13, lineHeight: 18 },

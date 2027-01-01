@@ -13,6 +13,7 @@ import {
   IconChartHistogram,
   IconChecklist,
   IconClock,
+  IconCode,
   IconCoins,
   IconClick,
   IconDatabase,
@@ -42,6 +43,7 @@ import {
   IconTargetArrow,
   IconTerminal2,
   IconTimelineEvent,
+  IconWorldWww,
   type Icon,
 } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -49,6 +51,7 @@ import type { CSSProperties } from "react";
 import { ACCENTS, accentOn } from "@bragnan/client/accents";
 import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
 import { placeOf } from "@bragnan/client/values";
+import { siteOf } from "@bragnan/client/views";
 import { useApps } from "@/lib/api";
 import type { Page, PageTile } from "@/lib/pages";
 import { useTables } from "@/lib/tables";
@@ -90,6 +93,8 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   timer: IconStopwatch,
   image: IconPhoto,
   media: IconPlayerPlay,
+  site: IconWorldWww,
+  html: IconCode,
   spending: IconCoins,
   health: IconHeartbeat,
   bank: IconBuildingBank,
@@ -142,6 +147,7 @@ export function useTileName() {
       const words = firstWords(fill.plain(config.text ?? ""), 40);
       if (words) return words;
     }
+    if (tile.kind === "site" && config.url) return siteOf(config.url);
     // One value alone is called by its own name.
     if (config.values?.length === 1) {
       const label = values.find((v) => v.name === config.values?.[0])?.label;

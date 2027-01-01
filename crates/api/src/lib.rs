@@ -908,6 +908,7 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::runs::delete_private_request),
         )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
+        .route("/framing", get(routes::framing::get))
         .route("/weather", get(routes::weather::get))
         .route("/weather/places", get(routes::weather::places))
         .route("/places", get(routes::places::find))

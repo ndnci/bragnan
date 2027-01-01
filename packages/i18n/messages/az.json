@@ -4712,7 +4712,8 @@
       "lacks": {
         "choice": "Seçimlər olan bir sütun və ya işarələnəcək bir qutu əlavə edin: kartlar buna görə sıralanır.",
         "date": "Tarix olan bir sütun əlavə edin: hər sətrin gününü göstərir.",
-        "part": "Seçimlər, tarix və ya mətn olan bir sütun əlavə edin: sətirlər buna görə sayılır."
+        "part": "Seçimlər, tarix və ya mətn olan bir sütun əlavə edin: sətirlər buna görə sayılır.",
+        "numbers": "Nöqtələr buludu üçün iki ədəd sütunu lazımdır."
       },
       "laneBy": "Hər biri üçün bir sütun",
       "dayBy": "Hər sətrin günü",
@@ -4728,9 +4729,46 @@
       "chartOf": "{what}, {by} ilə",
       "shape": "Çəkiliş forması",
       "shapes": {
-        "bars": "Sütunlar",
-        "line": "Xətt",
-        "pie": "Paylar"
+        "bars": {
+          "name": "Sütunlar",
+          "about": "Miqdarları müqayisə edir."
+        },
+        "stacked": {
+          "name": "Yığılmış sütunlar",
+          "about": "Cəmləri və hər birinin nədən ibarət olduğunu müqayisə edir."
+        },
+        "line": {
+          "name": "Xətt",
+          "about": "Nəyinsə zamanla necə dəyişdiyi."
+        },
+        "area": {
+          "name": "Sahə",
+          "about": "Doldurulmuş xətt: cəmin necə artdığı."
+        },
+        "pie": {
+          "name": "Dairəvi",
+          "about": "Hər birinin bütövdəki payı."
+        },
+        "donut": {
+          "name": "Halqa",
+          "about": "Hər birinin payı, cəmi isə ortada."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "Bir neçə şeyin profili, eyni oxlar üzərində."
+        },
+        "funnel": {
+          "name": "Huni",
+          "about": "Hər addımda nə qalır."
+        },
+        "heatmap": {
+          "name": "İstilik xəritəsi",
+          "about": "İki sütun kəsişir: rəng nə qədər güclüdürsə, miqdar bir o qədər böyükdür."
+        },
+        "scatter": {
+          "name": "Nöqtələr buludu",
+          "about": "Hər sətir üçün bir nöqtə, iki ədəd arasında."
+        }
       },
       "period": "Dövr",
       "periods": {
@@ -4743,7 +4781,13 @@
       "noRowThatDay": "Bu gün heç bir sətir yoxdur.",
       "noCard": "Burada kart yoxdur.",
       "addIn": "{name} cədvəlinə sətir əlavə edin",
-      "someOnly": "Burada {total, number} sətirdən yalnız ilk {count, number} sətir göstərilir: filtr və ya axtarış digərlərini göstərir."
+      "someOnly": "Burada {total, number} sətirdən yalnız ilk {count, number} sətir göstərilir: filtr və ya axtarış digərlərini göstərir.",
+      "chartOfSplit": "{what}, {by} üzrə və {split} üzrə",
+      "others": "Bütün digərləri",
+      "splitBy": "Bölmə üzrə",
+      "noSplit": "Heç nə",
+      "across": "Üfüqi ox",
+      "up": "Şaquli ox"
     },
     "pins": {
       "title": "Ana ekrandakı cədvəlləriniz",
@@ -15202,7 +15246,7 @@
       },
       "feature_outside_media": {
         "name": "Digər saytların videoları və səsləri",
-        "about": "YouTube, Vimeo, Dailymotion, SoundCloud və ya Spotify-a keçid cavab daxilində oynayır. Şəxs “Burada çal” düyməsini basmazdan əvvəl saytdan heç nə tələb olunmur; o, daha sonra onun ünvanını alır. PeerTube da işləyir, Şəbəkə və etibarda adlandırılmış serverlərdə.",
+        "about": "YouTube, Vimeo, Dailymotion, SoundCloud və ya Spotify-a keçid cavabın içində oynayır, şəxs “Burada oynat” düyməsini basdıqdan sonra: o vaxta qədər saytdan heç nə tələb olunmur. Səhifədə isə kimsə tərəfindən əlavə edilmiş video və ya səs dərhal göstərilir və onun saytı istifadəçinin ünvanını alır. PeerTube da işləyir, “Şəbəkə və etimad” bölməsində adı çəkilən serverlərdə.",
         "value_on": "Aktiv: belə bir keçiddə “Burada çal” düyməsi var",
         "value_off": "Deaktiv: belə bir keçid link olaraq qalır"
       },
@@ -15666,6 +15710,12 @@
         "about": "Paylaşılan məkanın üzvləri Bragnana eyni söhbətdə yazır və hamısı onun cavabını oxuyur. O, sonra məkanın faylları, tapşırıqları və cədvəlləri ilə işləyir, heç vaxt heç kimin yaddaşı, e-poçtları və ya təqvimi ilə işləmir. Hər sorğu onu soruşanın limitlərində sayılır.",
         "value_on": "Aktiv: bütöv bir məkan üçün sorğu yazıla bilər",
         "value_off": "Deaktiv: hər sorğunu yalnız onu soruşan oxuyur və artıq orada olan söhbətlər göstərilmir"
+      },
+      "feature_page_embeds": {
+        "name": "Səhifələrdə saytlar və kod",
+        "about": "Səhifə başqa bir saytı və ya kimsənin yazdığı və ya yapışdırdığı HTML-i saxlaya bilər. Hər ikisi nə hesabı, nə də bu Bragnan-ı oxuya bilən çərçivədədir. Saytlar bu səhifəni açan hər kəsin ünvanını alır. Bragnan-ın özünün əlavə etdikləri isə şəxs onları göstərənə qədər gözləyir.",
+        "value_on": "Açıq: səhifələrdə “Vebsayt” və “HTML” vidjetləri var",
+        "value_off": "Bağlı: bu vidjetlər təklif olunmur və artıq mövcud olanlar heç nə göstərmir"
       }
     },
     "amounts": {
@@ -17841,7 +17891,10 @@
       "dataWhere": "Yalnız bu səhifənin məlumatlarına uyğun gələn cədvəl sətirlərini göstərir, məsələn, bir şəhərin sətirlərini. Məlumat dəyişdikdə sətirlər də dəyişir. Cədvəlin özü bütün sətirlərini saxlayır.",
       "seeMe": "Brauzer əvvəlcə sizin mövqeyinizi soruşur. O, bu cihazda qalır və bu səhifə açıq olduğu müddətdə sizi izləyir.",
       "buttonNew": "Bu vidjetə düymə əlavə edir: basıldıqda səhifə açır, məlumatları dəyişir, Bragnandan soruşur və ya avtomatlaşdırma işə salır.",
-      "stepNew": "Nə baş verdiyini yazmaq üçün günü, vaxtı və qeydi ilə bir sətir əlavə edir."
+      "stepNew": "Nə baş verdiyini yazmaq üçün günü, vaxtı və qeydi ilə bir sətir əlavə edir.",
+      "siteShow": "Sayt bu səhifəni hər dəfə kimsə açanda oxunur və onun ünvanını alır. Vidjeti istənilən vaxt çıxara bilərsiniz.",
+      "htmlAlone": "Kod indiki kimi qalır: başqa yerdən heç nə yükləmir. Onun parametrləri bunu sonradan dəyişə bilər.",
+      "htmlOutside": "Kod başqa saytlardan şəkillər, skriptlər və rəqəmlər yükləyə bilər, təhlükəsiz bağlantı üzərindən. Yenə də hesabınızı oxuya bilmir."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18078,7 +18131,7 @@
       },
       "chart": {
         "name": "Diaqram",
-        "about": "Cədvəlin sətirləri sayılır və ya toplanır, sütunlar, xətt və ya paylar kimi, həmişə aktual."
+        "about": "Cədvəlin sətirləri sayılır və ya toplanır: sütunlar, xətlər, paylar, radar, istilik xəritəsi və daha çoxu, həmişə aktualdır."
       },
       "values": {
         "name": "Məlumat",
@@ -18194,7 +18247,15 @@
       },
       "media": {
         "name": "Video və ya musiqi",
-        "about": "Fayllarınızdan biri və ya YouTube, Spotify, SoundCloud və digərlərindən video, mahnı və ya pleylist, oxutmağa hazır."
+        "about": "Sizin fayllarınızdan biri və ya YouTube, Spotify, SoundCloud və digərlərindən video, mahnı və ya pleylist, oynatmaq üçün."
+      },
+      "site": {
+        "name": "Vebsayt",
+        "about": "Başqa saytın səhifəsi, sizin səhifənizin içində göstərilir: xəritə, forma, idarə paneli, təqvim."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Öz kodunuz və ya saytın yapışdırmaq üçün verdiyi kod: sayğac, nişan, kiçik alət. Hesabınızdan ayrı işləyir."
       },
       "spending": {
         "name": "Xərclər",
@@ -18743,12 +18804,41 @@
       "url": "Video və ya musiqinin ünvanı",
       "urlAbout": "Bunlar səhifədə oxudulur: {sites}. Hər hansı digər sayt link kimi göstərilir.",
       "noPlayer": "Bu ünvanın burada pleyeri yoxdur. Səhifə onu açan link göstərir.",
+      "seen": "{name} pleyeri dərhal göstərilir. {name} bu səhifəni açan hər kəsin ünvanını alır.",
       "off": "Bu Bragnan digər saytların videolarını və musiqisini oxutmur. Səhifə onu açan link göstərir.",
       "own": "Video və ya səs",
       "choose": "Video və ya səs seçin",
       "none": "Uyğun video və ya səs yoxdur.",
       "upload": "Video və ya səs yükləyin",
       "gone": "Bu fayl artıq orada deyil və ya burada oxudula bilmir."
+    },
+    "site": {
+      "url": "Saytın ünvanı",
+      "urlAbout": "Və ya onu başqa yerdə göstərmək üçün verdiyi kod, çox vaxt “Paylaş” və ya “Yerləşdir” altında: ünvan ondan götürülür.",
+      "before": "Sayt öz çərçivəsində göstərilir: hesabınızı heç vaxt görmür. Bu səhifəni açan hər kəsin ünvanını alır.",
+      "refuses": "{site} başqa səhifələrin onu göstərməsinə icazə vermir, ona görə bu vidjet boş qalardı. “Qısayollar” vidjeti onu bir kliklə açır.",
+      "plain": "{site} təhlükəsiz bağlantıya (https) malik deyil və brauzeriniz onu bu səhifədə göstərməkdən imtina edir.",
+      "here": "Bu, bu Bragnanın ünvanıdır və heç vaxt öz içində göstərilmir. Başqa vidjet axtardığınızı göstərir.",
+      "plays": "{name} “Video və ya musiqi” vidjetində öz pleyerinə malikdir.",
+      "toMedia": "Həmin vidjetdən istifadə et",
+      "waits": "Bragnan bu saytı buraya qoydu. Onun ünvanına baxın: siz onu göstərənə qədər {site}-ə heç bir sorğu göndərilmir, sonra isə bu səhifəni açan hər kəsin ünvanını alır.",
+      "waitsOther": "Bragnan bu saytı buraya qoydu. Bu səhifəni dəyişə bilən biri onu göstərənə qədər {site}-ə heç bir sorğu göndərilmir.",
+      "show": "Bu saytı göstər",
+      "off": "Administrator səhifələrdə saytları və kodu söndürdü."
+    },
+    "html": {
+      "code": "Kod",
+      "codeAbout": "HTML, üslubları və skriptləri ilə. O, nə hesabınızı, nə səhifənin qalan hissəsini, nə də bu Bragnanı oxuya bilər.",
+      "long": "Bu kod vidjet üçün çox uzundur.",
+      "outside": "Digər saytlara çatmasına icazə verin",
+      "outsideAbout": "Kod başqa yerdən nəsə yüklədikdə lazımdır: şəkil, skript, canlı rəqəmlər. O saytlar sonra bu səhifəni açan hər kəsin ünvanını alır.",
+      "names": "Bu kod digər saytların adlarını çəkir. Onlara çatmasına icazə verənə qədər onun bir hissəsi boş qala bilər.",
+      "onlyFrame": "Bu kod yalnız {site} göstərir. “Vebsayt” vidjeti bunu daha yaxşı edir: sayt göstərilməkdən imtina etdikdə bunu bildirir.",
+      "toSite": "“Vebsayt” vidjetindən istifadə et",
+      "asks": "Bu kod digər saytların adlarını çəkir. Onlara çatmasına icazə verilsin? Onda onlar bu səhifəni açan hər kəsin ünvanını alacaq.",
+      "yes": "İcazə ver",
+      "no": "Tək saxla",
+      "preview": "Önizləmə"
     },
     "lines": {
       "about": "Hər sətirdə bir.",

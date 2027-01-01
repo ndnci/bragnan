@@ -106,18 +106,21 @@ function Columns({ config, onChange }: Part) {
   return (
     <>
       <Pick
+        titled
         label={t("day")}
         options={list(days)}
         chosen={config.day_field ? [config.day_field] : []}
         onChange={([day]) => day && onChange({ ...config, day_field: day })}
       />
       <Pick
+        titled
         label={t("what")}
         options={[{ value: "", label: t("whatFirst") }, ...list(words)]}
         chosen={[config.what_field ?? ""]}
         onChange={([what]) => onChange({ ...config, what_field: what || undefined })}
       />
       <Pick
+        titled
         label={t("note")}
         options={[{ value: "", label: t("noNote") }, ...list(words)]}
         chosen={[config.note_field ?? ""]}

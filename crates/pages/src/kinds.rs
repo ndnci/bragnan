@@ -15,6 +15,8 @@ pub const COLUMNS: i32 = 12;
 /// The words of an answer that is kept, and of a note.
 const MAX_ANSWER: usize = 60_000;
 const MAX_NOTE: usize = 10_000;
+/// The code of a widget, in bytes (`packages/client/src/pages.ts`).
+const MAX_CODE: usize = 60_000;
 /// Shortcuts of one tile, and the minutes of a timer (`packages/client/src/pages.ts`).
 const MAX_LINKS: usize = 24;
 /// The address of a site, in bytes.
@@ -305,6 +307,27 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             }
             (None, None) => return Err(Error::field("url", "required")),
         },
+        // The page of another site, and code somebody wrote or pasted (ADR-0295). `outside`: a person let it reach other
+        // sites; the assistant never says it.
+        "site" => {
+            let said = text("url").ok_or_else(|| Error::field("url", "required"))?;
+            let url = site(said).ok_or_else(|| Error::field("url", "invalid"))?;
+            kept.insert("url".into(), json!(url.as_str()));
+            if given.get("outside") == Some(&Value::Bool(true)) {
+                kept.insert("outside".into(), json!(true));
+            }
+        }
+        "html" => {
+            let code = text("html").ok_or_else(|| Error::field("html", "required"))?;
+            if code.len() > MAX_CODE {
+                return Err(Error::field("html", "too_long"));
+            }
+            kept.insert("html".into(), json!(code));
+            // A no is kept too: nobody is asked again.
+            if let Some(Value::Bool(outside)) = given.get("outside") {
+                kept.insert("outside".into(), json!(outside));
+            }
+        }
         // Places of its own, and those of the data that other widgets follow too (ADR-0288).
         "map" => {
             let own = places(given)?;

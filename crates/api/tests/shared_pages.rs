@@ -1183,6 +1183,23 @@ async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays
             "measure",
             "invalid",
         ),
+        // The second column is another one, and points need two columns of numbers.
+        (
+            "chart",
+            json!({ "table_id": id, "chart": "stacked", "group_by": "Company", "split_by": "Company" }),
+            "split_by",
+            "invalid",
+        ),
+        (
+            "chart",
+            json!({ "table_id": id, "chart": "scatter" }),
+            "against",
+            "required",
+        ),
+        ("site", json!({}), "url", "required"),
+        ("site", json!({ "url": "javascript:alert(1)" }), "url", "invalid"),
+        ("html", json!({ "html": " " }), "html", "required"),
+        ("html", json!({ "html": "é".repeat(30_001) }), "html", "too_long"),
         ("media", json!({}), "url", "required"),
         ("media", json!({ "url": "javascript:alert(1)" }), "url", "invalid"),
         (
@@ -1211,6 +1228,11 @@ async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays
             json!({ "table_id": id, "group_by": "Company", "measure": measure }),
         ),
         ("media", json!({ "url": "https://video.example/watch/1" })),
+        (
+            "site",
+            json!({ "url": "https://status.example/", "outside": true }),
+        ),
+        ("html", json!({ "html": "<b>Mine</b>", "outside": false })),
         ("timeline", json!({ "calendar": true })),
     ] {
         let (s, v) = put(kind, config).await;
@@ -1238,7 +1260,9 @@ async fn a_chart_counts_a_table_a_media_is_a_file_or_a_site_and_a_calendar_stays
     assert_eq!(counted, [("North".to_owned(), 42.0), ("South".to_owned(), 7.0)]);
     let said = v.to_string();
     assert!(
-        !said.contains("Only for us") && !said.contains("video.example"),
+        !["Only for us", "video.example", "status.example", "Mine"]
+            .iter()
+            .any(|kept| said.contains(kept)),
         "{said}"
     );
 }

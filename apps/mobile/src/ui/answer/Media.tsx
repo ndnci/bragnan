@@ -53,7 +53,7 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
     >
       {text && <Line>{text}</Line>}
       {player && playing ? (
-        <Page player={player} />
+        <PlayerPage player={player} />
       ) : (
         image && id && <Picture picture={{ path: webPicture(id, image) }} />
       )}
@@ -78,7 +78,7 @@ function Drawn({ url, title, text, image, player }: MediaView & { player: Player
  * The player, in a page that holds nothing else: it has the address of the instance, without which YouTube does not
  * play, and nothing of its session. What the player opens goes to the person's browser.
  */
-function Page({ player }: { player: Player }) {
+export function PlayerPage({ player }: { player: Player }) {
   const { session } = useApp();
   const base = session?.instance.url ?? player.origin;
   const page = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">

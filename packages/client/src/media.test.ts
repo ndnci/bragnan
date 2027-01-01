@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import contract from "../../../contracts/media-players.json";
 import { parseMarkdown } from "./markdown";
-import { linkAlone, mayPlay, playerOf } from "./media";
+import { linkAlone, mayPlay, playerOf, waiting } from "./media";
 
 const VIDEO = "M7lc1UVf-VE";
 const YOUTUBE = `https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1`;
@@ -103,4 +103,16 @@ describe("a link alone", () => {
     expect(alone("https://youtu.be/x https://youtu.be/y")).toBeNull();
     expect(alone("# https://youtu.be/x")).toBeNull();
   });
+});
+
+it("a player that is there from the start waits for somebody to press", () => {
+  for (const [url, still] of [
+    [`https://youtu.be/${VIDEO}`, `https://www.youtube-nocookie.com/embed/${VIDEO}?`],
+    [`https://youtu.be/${VIDEO}?t=90`, `https://www.youtube-nocookie.com/embed/${VIDEO}?&start=90`],
+    ["https://vimeo.com/123456789", "https://player.vimeo.com/video/123456789?dnt=1"],
+  ] as const)
+    expect(waiting(playerOf(url)!).frame).toBe(still);
+  const sound = waiting(playerOf("https://soundcloud.com/ada/a-song")!).frame;
+  expect(sound).toMatch(/^https:\/\/w\.soundcloud\.com\/player\/\?url=/);
+  expect(sound).not.toContain("auto_play");
 });

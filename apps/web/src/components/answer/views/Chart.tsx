@@ -23,6 +23,7 @@ import {
   seriesOf,
   type Series,
 } from "@bragnan/client/chart";
+import { onTwoLines } from "@bragnan/client/plot";
 import type { ChartView } from "@bragnan/client/views";
 import { IconChartLine, IconTable } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -167,14 +168,28 @@ function Drawn({ chart, series }: { chart: ChartView; series: Series[] }) {
   const lines = series.map((s, i) => ({ name: `s${i}`, label: s.name, color: chartColor(i) }));
   if (chart.type === "radar")
     return (
-      <RadarChart
-        h={HEIGHT + 40}
-        data={data}
-        dataKey="at"
-        series={lines.map((l) => ({ ...l, opacity: series.length > 1 ? 0.15 : 0.25 }))}
-        withLegend={series.length > 1}
-        withTooltip
-      />
+      <>
+        <RadarChart
+          h={HEIGHT + 20}
+          data={data}
+          dataKey="at"
+          series={lines.map((l) => ({ ...l, opacity: series.length > 1 ? 0.15 : 0.25 }))}
+          radarChartProps={{ outerRadius: "50%" }}
+          radarProps={{ strokeWidth: 2 }}
+          polarAngleAxisProps={{ tick: Corner }}
+          withTooltip
+        />
+        {series.length > 1 && (
+          <ul className="view-legend view-legend-row">
+            {lines.map((l) => (
+              <li key={l.name}>
+                <span aria-hidden="true" style={{ background: l.color }} />
+                <span>{l.label}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
     );
   const common = {
     ...shared,
@@ -202,6 +217,39 @@ function Drawn({ chart, series }: { chart: ChartView; series: Series[] }) {
       />
     );
   return <BarChart {...bars} maxBarWidth={44} />;
+}
+
+/** A name at a corner of a radar: on two lines when it is long, so that it stays in the picture. */
+function Corner({
+  x,
+  y,
+  textAnchor,
+  payload,
+}: {
+  x?: number | string;
+  y?: number | string;
+  textAnchor?: string;
+  payload?: { value?: unknown };
+}) {
+  const name = String(payload?.value ?? "");
+  const lines = onTwoLines(name);
+  return (
+    <text
+      x={x}
+      y={Number(y) - (lines.length - 1) * 7}
+      textAnchor={textAnchor as "start" | "middle" | "end"}
+      dominantBaseline="middle"
+      fontSize={11}
+      fill="var(--muted)"
+    >
+      <title>{name}</title>
+      {lines.map((line, i) => (
+        <tspan key={i} x={x} dy={i ? 14 : 0}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
 }
 
 /** Values as shades of one colour, none too strong for the ink over it: a row per series. */

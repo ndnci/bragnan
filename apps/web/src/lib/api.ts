@@ -5615,6 +5615,17 @@ export function useWeatherPlaces(q: string, language: string) {
   });
 }
 
+/** Whether a site lets a page show it (ADR-0295): a browser says nothing of it. */
+export function useFraming(url: string | null) {
+  return useQuery({
+    queryKey: ["framing", url],
+    enabled: !!url,
+    staleTime: Infinity,
+    retry: false,
+    queryFn: () => unwrap(api.GET("/api/v1/framing", { params: { query: { url: url! } } })),
+  });
+}
+
 /** Addresses and places by their name, from OpenStreetMap: only once they are asked for, with few questions a day (ADR-0288). */
 export function useFoundPlaces(q: string | null) {
   return useQuery({

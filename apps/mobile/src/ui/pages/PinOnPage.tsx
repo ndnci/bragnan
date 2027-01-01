@@ -64,6 +64,7 @@ export function PinOnPage({ runId, text, onClose }: { runId: string; text: strin
           <Note>{t("intro")}</Note>
           {pieces.length > 0 && (
             <Pick
+              titled
               label={t("what")}
               options={[
                 { value: WHOLE, label: t("whole") },
@@ -74,6 +75,7 @@ export function PinOnPage({ runId, text, onClose }: { runId: string; text: strin
             />
           )}
           <Pick
+            titled
             label={t("where")}
             options={[
               ...room.map((p) => ({

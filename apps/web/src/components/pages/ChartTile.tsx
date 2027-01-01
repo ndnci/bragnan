@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { TileConfig } from "@bragnan/client/pages";
-import { partFields } from "@bragnan/client/tableChart";
+import { canDraw } from "@bragnan/client/tableChart";
 import { followed } from "@bragnan/client/values";
 import { errorMessage } from "@/lib/errors";
 import { useTable, type Condition } from "@/lib/tables";
@@ -23,7 +23,7 @@ export function ChartTile({ id, config }: { id: string; config: TileConfig }) {
   const table = useTable(id);
   if (table.isError && !table.data) return <Alert color="red">{errorMessage(table.error, tc)}</Alert>;
   if (!table.data) return <ListSkeleton rows={3} />;
-  if (partFields(table.data.fields).length === 0) return <Alert color="orange">{tl("part")}</Alert>;
+  if (!canDraw(table.data.fields)) return <Alert color="orange">{tl("part")}</Alert>;
   const also = followed(config.where, values) as Condition[] | null;
   // Without what the rows are compared with, all of them would be counted.
   if (!also) return <p className="m-0 text-sm text-muted">{td("tableWaits")}</p>;
@@ -45,7 +45,7 @@ export function ChartFields({
 }) {
   const t = useTranslations("pages.chart");
   const table = useTable(config.table_id).data;
-  const { chart, group_by, period, measure, where } = config;
+  const { chart, group_by, split_by, against, period, measure, where } = config;
   return (
     <>
       <TableFields
@@ -56,17 +56,22 @@ export function ChartFields({
           if (now.table_id !== config.table_id) return onChange({ ...now, chart });
           const view = now.view_id !== config.view_id && table?.views.find((v) => v.id === now.view_id);
           // A view that is a chart already says how it is drawn.
-          const looks = view && view.kind === "chart" ? view.config : { chart, group_by, period, measure };
+          const looks =
+            view && view.kind === "chart"
+              ? view.config
+              : { chart, group_by, split_by, against, period, measure };
           onChange({
             ...now,
             chart: looks.chart ?? undefined,
             group_by: looks.group_by ?? undefined,
+            split_by: looks.split_by ?? undefined,
+            against: looks.against ?? undefined,
             period: looks.period ?? undefined,
             measure: looks.measure ?? undefined,
           });
         }}
       />
-      {table && partFields(table.fields).length > 0 && (
+      {table && canDraw(table.fields) && (
         <>
           <ChartChoices
             wide

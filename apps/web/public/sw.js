@@ -11,7 +11,7 @@ const SHELL = "bragnan-shell";
 const FILES = "bragnan-files";
 /* Pages that are not the app: signing in, what others are given, what the server answers itself. */
 const ELSEWHERE =
-  /^\/(api|login|setup|invite|shared|p|connect|import|auth|wake|healthz|readyz|\.well-known)(\/|$)/;
+  /^\/(api|login|setup|invite|shared|p|connect|import|auth|wake|maps|embed|robot-check|healthz|readyz|\.well-known)(\/|$)/;
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;

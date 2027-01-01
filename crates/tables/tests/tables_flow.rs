@@ -222,6 +222,34 @@ async fn a_table_from_its_columns_to_its_totals() {
     let months: Vec<Option<&str>> = by_month.groups.iter().map(|g| g.value.as_deref()).collect();
     assert_eq!(months, [Some("2026-11-01"), Some("2026-12-01"), None]);
 
+    // Two columns at once: each month again, by stage. What a row lacks is a part of its own.
+    let both = of(json!({ "group_by": "sent_on", "split_by": "stage",
+        "measures": [{ "field": "monthly", "measure": "sum" }] }));
+    let crossed = query::summary(&mut tx, id, &both).await.unwrap();
+    assert_eq!(crossed.groups.len(), 3);
+    assert_eq!(crossed.parts.iter().map(|p| p.count).sum::<i64>(), 3);
+    for part in &crossed.parts {
+        assert!(part.split.is_some(), "{part:?}");
+        assert!(crossed.groups.iter().any(|g| g.value == part.value), "{part:?}");
+    }
+    let sum: f64 = crossed.parts.iter().filter_map(|p| p.measures[0]).sum();
+    assert_eq!(sum, 7500.0);
+    let same = query::summary(
+        &mut tx,
+        id,
+        &of(json!({ "group_by": "stage", "split_by": "nowhere" })),
+    )
+    .await;
+    assert!(same.is_err());
+
+    // A point for each row that has both numbers; words are no number.
+    let cloud = of(json!({ "points": ["monthly", "monthly"] }));
+    let cloud = query::summary(&mut tx, id, &cloud).await.unwrap();
+    assert_eq!(cloud.points.len(), 2, "{:?}", cloud.points);
+    assert!(cloud.points.iter().all(|(x, y)| x == y));
+    let words = query::summary(&mut tx, id, &of(json!({ "points": ["company", "monthly"] }))).await;
+    assert!(words.is_err());
+
     // A month of the calendar: its days are asked besides the conditions, even when one of those is enough.
     let december = json!({ "field": "sent_on", "from": "2026-12-01", "to": "2026-12-31" });
     let all = found(&mut tx, id, json!({ "days": december })).await;

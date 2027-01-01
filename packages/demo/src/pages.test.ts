@@ -126,8 +126,8 @@ describe("the pages of the demo", () => {
     const seen = (await answer.json()) as { locked: boolean; page: { shown: { tiles: Tile[] } } };
     expect(contract.problem(contract.find("POST", "/api/v1/shared/page")!.answer!, seen)).toBeNull();
     expect(seen.locked).toBe(false);
-    expect(seen.page.shown.tiles.map((t) => t.kind)).toEqual(["table", "note", "clock", "chart"]);
-    const chart = seen.page.shown.tiles.at(-1)!.config as {
+    expect(seen.page.shown.tiles.map((t) => t.kind)).toEqual(["table", "note", "clock", "chart", "chart"]);
+    const chart = seen.page.shown.tiles.at(-2)!.config as {
       table: { fields: object[]; summary: { groups: object[] } };
     };
     expect(chart.table.fields).toHaveLength(2);

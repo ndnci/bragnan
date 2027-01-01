@@ -4712,7 +4712,8 @@
       "lacks": {
         "choice": "Add a column with choices, or a box to tick: the cards are sorted by it.",
         "date": "Add a column with a date: it says the day of each row.",
-        "part": "Add a column with choices, a date or a text: the rows are counted by it."
+        "part": "Add a column with choices, a date or a text: the rows are counted by it.",
+        "numbers": "A cloud of points needs two columns of numbers."
       },
       "laneBy": "One column for each",
       "dayBy": "Day of each row",
@@ -4728,9 +4729,46 @@
       "chartOf": "{what}, by {by}",
       "shape": "Drawn as",
       "shapes": {
-        "bars": "Bars",
-        "line": "Line",
-        "pie": "Shares"
+        "bars": {
+          "name": "Bars",
+          "about": "Compares amounts."
+        },
+        "stacked": {
+          "name": "Stacked bars",
+          "about": "Compares totals, and what each one is made of."
+        },
+        "line": {
+          "name": "Line",
+          "about": "How something changes with time."
+        },
+        "area": {
+          "name": "Area",
+          "about": "A line, filled: how a total grows."
+        },
+        "pie": {
+          "name": "Pie",
+          "about": "The share of each in the whole."
+        },
+        "donut": {
+          "name": "Donut",
+          "about": "The share of each, with the total in the middle."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "The profile of several things, on the same axes."
+        },
+        "funnel": {
+          "name": "Funnel",
+          "about": "What is left at each step."
+        },
+        "heatmap": {
+          "name": "Heat map",
+          "about": "Two columns crossed: the stronger the colour, the larger the amount."
+        },
+        "scatter": {
+          "name": "Cloud of points",
+          "about": "One point for each row, between two numbers."
+        }
       },
       "period": "Period",
       "periods": {
@@ -4743,7 +4781,13 @@
       "noRowThatDay": "No row on this day.",
       "noCard": "No card here.",
       "addIn": "Add a row in {name}",
-      "someOnly": "The first {count, number} rows of {total, number} are shown here: a filter or a search shows the others."
+      "someOnly": "The first {count, number} rows of {total, number} are shown here: a filter or a search shows the others.",
+      "chartOfSplit": "{what}, by {by} and by {split}",
+      "others": "All the others",
+      "splitBy": "Split by",
+      "noSplit": "Nothing",
+      "across": "Horizontal axis",
+      "up": "Vertical axis"
     },
     "pins": {
       "title": "Your tables on the home screen",
@@ -15202,7 +15246,7 @@
       },
       "feature_outside_media": {
         "name": "Videos and sounds of other sites",
-        "about": "A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer. The site is asked for nothing before the person presses “Play here”; it then receives their address. PeerTube works too, on the servers named in Network and trust.",
+        "about": "A link to YouTube, Vimeo, Dailymotion, SoundCloud or Spotify plays inside the answer, once the person presses “Play here”: until then, the site is asked for nothing. On a page, a video or a sound that somebody added is shown at once, and its site receives their address. PeerTube works too, on the servers named in Network and trust.",
         "value_on": "On: such a link has a “Play here” button",
         "value_off": "Off: such a link stays a link"
       },
@@ -15666,6 +15710,12 @@
         "about": "The members of a shared space write to Bragnan in the same conversation, and all of them read what it answers. It then works with the files, the tasks and the tables of the space, never with the memory, the emails or the calendar of anybody. Each request counts in the limits of who asks it.",
         "value_on": "On: a request can be written for a whole space",
         "value_off": "Off: each request is read by who asks it only, and the conversations already there are not shown"
+      },
+      "feature_page_embeds": {
+        "name": "Sites and code on pages",
+        "about": "A page can hold another site, or HTML somebody wrote or pasted. Both are in a frame that can read neither the account nor this Bragnan. The sites receive the address of everyone who opens the page. What Bragnan itself adds waits until a person shows it.",
+        "value_on": "On: pages have the “Website” and “HTML” widgets",
+        "value_off": "Off: these widgets are not offered, and those already there show nothing"
       }
     },
     "amounts": {
@@ -17841,7 +17891,10 @@
       "dataWhere": "Shows only the rows of the table that go with data of this page, such as those of one town. When the data changes, the rows change too. The table itself keeps all its rows.",
       "seeMe": "The browser asks for your position first. It stays on this device, and follows you while this page is open.",
       "buttonNew": "Adds a button to this widget: it opens a page, changes data, asks Bragnan or runs an automation when it is pressed.",
-      "stepNew": "Adds a line to write what happens, with its day, its time and a note."
+      "stepNew": "Adds a line to write what happens, with its day, its time and a note.",
+      "siteShow": "The site is read each time somebody opens this page, and receives their address. You can take the widget away at any time.",
+      "htmlAlone": "The code stays as it is now: it loads nothing from elsewhere. Its settings can change this later.",
+      "htmlOutside": "The code may load pictures, scripts and figures from other sites, over a secure connection. It still cannot read your account."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -18078,7 +18131,7 @@
       },
       "chart": {
         "name": "Chart",
-        "about": "The rows of a table counted or added up, as bars, a line or shares, always up to date."
+        "about": "The rows of a table counted or added up: bars, lines, shares, a radar, a heat map and more, always up to date."
       },
       "values": {
         "name": "Data",
@@ -18194,7 +18247,15 @@
       },
       "media": {
         "name": "Video or music",
-        "about": "One of your files, or a video, a song or a playlist from YouTube, Spotify, SoundCloud and others, ready to play."
+        "about": "One of your files, or a video, a song or a playlist from YouTube, Spotify, SoundCloud and others, there to be played."
+      },
+      "site": {
+        "name": "Website",
+        "about": "The page of another site, shown inside your page: a map, a form, a dashboard, a calendar."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Your own code, or the code a site gives to paste: a counter, a badge, a small tool. It runs away from your account."
       },
       "spending": {
         "name": "Spending",
@@ -18743,12 +18804,41 @@
       "url": "Address of the video or the music",
       "urlAbout": "These play on the page: {sites}. Any other site is shown as a link.",
       "noPlayer": "This address has no player here. The page shows a link that opens it.",
+      "seen": "The player of {name} is shown at once. {name} receives the address of everyone who opens this page.",
       "off": "This Bragnan does not play videos and music of other sites. The page shows a link that opens it.",
       "own": "Video or sound",
       "choose": "Choose a video or a sound",
       "none": "No video or sound matches.",
       "upload": "Upload a video or a sound",
       "gone": "This file is no longer there, or cannot be played here."
+    },
+    "site": {
+      "url": "Address of the site",
+      "urlAbout": "Or the code it gives to show it elsewhere, often under “Share” or “Embed”: the address is taken from it.",
+      "before": "The site is shown in a frame of its own: it never sees your account. It receives the address of everyone who opens this page.",
+      "refuses": "{site} does not let other pages show it, so this widget would stay empty. The “Shortcuts” widget opens it in one click.",
+      "plain": "{site} has no secure connection (https), and your browser refuses to show it in this page.",
+      "here": "This is the address of this Bragnan, which is never shown inside itself. Another widget shows what you look for.",
+      "plays": "{name} has a player of its own in the “Video or music” widget.",
+      "toMedia": "Use that widget",
+      "waits": "Bragnan put this site here. Look at its address: {site} is asked for nothing until you show it, and then receives the address of everyone who opens this page.",
+      "waitsOther": "Bragnan put this site here. {site} is asked for nothing until somebody who can change this page shows it.",
+      "show": "Show this site",
+      "off": "An administrator turned off sites and code on pages."
+    },
+    "html": {
+      "code": "Code",
+      "codeAbout": "HTML, with its styles and its scripts. It can neither read your account, nor the rest of the page, nor this Bragnan.",
+      "long": "This code is too long for a widget.",
+      "outside": "Let it reach other sites",
+      "outsideAbout": "Needed when the code loads something from elsewhere: a picture, a script, live figures. Those sites then receive the address of everyone who opens this page.",
+      "names": "This code names other sites. Until you let it reach them, a part of it may stay empty.",
+      "onlyFrame": "This code only shows {site}. The “Website” widget does it better: it says when a site refuses to be shown.",
+      "toSite": "Use the “Website” widget",
+      "asks": "This code names other sites. May it reach them? They then receive the address of everyone who opens this page.",
+      "yes": "Let it",
+      "no": "Keep it alone",
+      "preview": "Preview"
     },
     "lines": {
       "about": "One per line.",

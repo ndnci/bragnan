@@ -18811,6 +18811,55 @@
         }
       }
     },
+    "/api/v1/framing": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "description": "Whether a site lets a page of this instance show it. Only what it answers about that is read.",
+        "operationId": "getFraming",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "description": "The address of the site.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Framing"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/github": {
       "get": {
         "tags": [
@@ -58182,6 +58231,18 @@
           }
         }
       },
+      "Framing": {
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "False: the site refuses. Missing: it did not answer the server, which reads neither a network at home nor an address\nwithout HTTPS."
+          }
+        }
+      },
       "GithubAccount": {
         "type": "object",
         "description": "The person's connection as they see it.",
@@ -80013,6 +80074,44 @@
           }
         }
       },
+      "TablePart": {
+        "type": "object",
+        "description": "What is in a group and has one value of the second column.",
+        "required": [
+          "count",
+          "measures"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "measures": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            }
+          },
+          "split": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its value in the second column, as in a group."
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The value of its group."
+          }
+        }
+      },
       "TablePeriod": {
         "type": "string",
         "enum": [
@@ -80401,6 +80500,24 @@
               "format": "uuid"
             }
           },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TablePart"
+            },
+            "description": "Only when a second column was asked; a part without any row is not there."
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              }
+            },
+            "description": "Only when points were asked: the rows that have both numbers, the newest first when there are too many."
+          },
           "total": {
             "$ref": "#/components/schemas/TableGroup",
             "description": "All the rows found."
@@ -80438,6 +80555,23 @@
                     "type": "null"
                   }
                 ]
+              },
+              "points": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "Two columns of numbers: each row is a point, the first across and the second up."
+              },
+              "split_by": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Each group again, one part per value of this second column: what is stacked, or compared side by side."
               }
             }
           }
@@ -80476,12 +80610,20 @@
         "type": "object",
         "description": "What a view shows. The columns are named by their key; the app leaves out those that are gone.",
         "properties": {
+          "against": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For `scatter`: the numbers across; those up are what is measured.",
+            "default": null
+          },
           "chart": {
             "type": [
               "string",
               "null"
             ],
-            "description": "`bars`, `line` or `pie`.",
+            "description": "How a chart is drawn, one of `CHARTS`; without it, `bars`.",
             "default": null
           },
           "date": {
@@ -80545,6 +80687,14 @@
               "$ref": "#/components/schemas/TableSort"
             },
             "default": []
+          },
+          "split_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The second column of a chart: what is stacked, or compared side by side.",
+            "default": null
           },
           "widths": {
             "type": "object",

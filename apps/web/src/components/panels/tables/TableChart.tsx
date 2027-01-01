@@ -4,7 +4,19 @@ import { Skeleton } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import type { Schemas } from "@bragnan/sdk";
 import { utc } from "@bragnan/client/calendar";
-import { IconChartBar, IconChartLine, IconChartPie } from "@tabler/icons-react";
+import {
+  IconChartArea,
+  IconChartBar,
+  IconChartBarPopular,
+  IconChartDonut,
+  IconChartDots,
+  IconChartLine,
+  IconChartPie,
+  IconChartRadar,
+  IconFilter,
+  IconGridDots,
+  type Icon,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { errorMessage } from "@/lib/errors";
 import {
@@ -18,8 +30,13 @@ import {
   partFields,
   PERIODS,
   periodOf,
+  pointFields,
   shapeOf,
+  splitFields,
+  splitOf,
+  splits,
   type ChartLooks,
+  type ChartShape,
   type Period,
 } from "@bragnan/client/tableChart";
 import { MEASURES } from "@bragnan/client/values";
@@ -37,7 +54,18 @@ import { Empty } from "../ui";
 import { useWords } from "./CellView";
 import { KIND_ICONS } from "./kinds";
 
-const SHAPE_ICONS = { bars: IconChartBar, line: IconChartLine, pie: IconChartPie } as const;
+const SHAPE_ICONS: Record<ChartShape, Icon> = {
+  bars: IconChartBar,
+  stacked: IconChartBarPopular,
+  line: IconChartLine,
+  area: IconChartArea,
+  pie: IconChartPie,
+  donut: IconChartDonut,
+  radar: IconChartRadar,
+  funnel: IconFilter,
+  heatmap: IconGridDots,
+  scatter: IconChartDots,
+};
 
 /** The name of a group: a choice, a month, a person… */
 function usePartName(labels: Labels) {
@@ -71,11 +99,19 @@ export function TableChart({
 }) {
   const tc = useTranslations();
   const asked = chartAsked(config, table.fields);
-  const summary = useSummary(table.id, { ...filter, ...asked }, !!asked.group_by);
-  if (!asked.group_by) return null;
+  const summary = useSummary(table.id, { ...filter, ...asked }, !!asked);
+  const t = useTranslations("tables.looks.lacks");
+  if (!asked) return <Alert color="orange">{t(shapeOf(config) === "scatter" ? "numbers" : "part")}</Alert>;
   if (summary.isError && !summary.data) return <Alert color="red">{errorMessage(summary.error, tc)}</Alert>;
   if (!summary.data) return <Skeleton height={300} radius="lg" />;
-  return <DrawnChart fields={table.fields} config={config} summary={summary.data} />;
+  return (
+    <DrawnChart
+      fields={table.fields}
+      config={config}
+      summary={summary.data}
+      waits={summary.isPlaceholderData}
+    />
+  );
 }
 
 /** The chart of what was counted already: for visitors, who read no table. */
@@ -83,20 +119,31 @@ export function DrawnChart({
   fields,
   config,
   summary,
+  waits = false,
 }: {
   fields: readonly Field[];
   config: ChartLooks;
   summary: Schemas["TableSummary"];
+  /** It was counted for what was chosen before: what was just chosen is on its way. */
+  waits?: boolean;
 }) {
   const t = useTranslations("tables");
   const nameOf = usePartName(summary.labels);
-  const chart = chartOf(fields, config, summary.groups, {
+  const chart = chartOf(fields, config, summary, {
     count: t("looks.count"),
     measured: (measure, field) => t(`looks.measureOf.${measure}`, { field }),
     title: (what, by) => t("looks.chartOf", { what, by }),
+    split: (what, by, split) => t("looks.chartOfSplit", { what, by, split }),
     part: nameOf,
+    others: t("looks.others"),
   });
+  if (!chart && waits) return <Skeleton height={300} radius="lg" />;
   return chart ? <Chart {...chart} /> : <Empty>{t("looks.nothingToDraw")}</Empty>;
+}
+
+function columnOption(f: Field) {
+  const Icon = KIND_ICONS[f.kind];
+  return { value: f.key, label: f.name, icon: <Icon size={13} aria-hidden="true" /> };
 }
 
 /** What is chosen for the chart, beside the search and the filters. */
@@ -117,61 +164,107 @@ export function ChartChoices({
   const width = (narrow: string) => (wide ? "w-full" : narrow);
   const by = chosenField(partFields(table.fields), config.group_by);
   const measured = measureOf(config, table.fields);
+  const shape = shapeOf(config);
+  const numbers = numberFields(table.fields);
+  const second = splitFields(config, table.fields);
+  const two = pointFields(config, table.fields);
   return (
     <>
       <Select
         size={size}
-        className={width("w-[130px]")}
+        className={width("w-[170px]")}
         label={t("looks.shape")}
         allowDeselect={false}
-        value={shapeOf(config)}
+        value={shape}
         data={CHART_SHAPES.map((value) => {
           const Icon = SHAPE_ICONS[value];
-          return { value, label: t(`looks.shapes.${value}`), icon: <Icon size={13} aria-hidden="true" /> };
+          const off = value === "scatter" && numbers.length < 2;
+          return {
+            value,
+            label: t(`looks.shapes.${value}.name`),
+            hint: off ? t("looks.lacks.numbers") : t(`looks.shapes.${value}.about`),
+            disabled: off,
+            icon: <Icon size={14} aria-hidden="true" />,
+          };
         })}
         onChange={(chart) => chart && onChange({ chart })}
       />
-      <Select
-        size={size}
-        className={width("min-w-[150px]")}
-        label={t("looks.measure")}
-        allowDeselect={false}
-        value={measured ? `${measured.measure}:${measured.field.key}` : "count"}
-        data={[
-          { value: "count", label: t("looks.count") },
-          ...numberFields(table.fields).flatMap((f) => {
-            const Icon = KIND_ICONS[f.kind];
-            return MEASURES.map((m) => ({
-              value: `${m}:${f.key}`,
-              label: t(`looks.measureOf.${m}`, { field: f.name }),
-              icon: <Icon size={13} aria-hidden="true" />,
-            }));
-          }),
-        ]}
-        onChange={(chosen) => {
-          const measure = MEASURES.find((m) => chosen?.startsWith(`${m}:`));
-          onChange({
-            measure: measure && chosen ? { measure, field: chosen.slice(measure.length + 1) } : undefined,
-          });
-        }}
-      />
-      <FieldChoice
-        label={t("looks.by")}
-        fields={partFields(table.fields)}
-        value={by}
-        wide={wide}
-        onChange={(group_by) => onChange({ group_by })}
-      />
-      {by && isDay(by) && (
-        <Select
-          size={size}
-          className={width("w-[130px]")}
-          label={t("looks.period")}
-          allowDeselect={false}
-          value={periodOf(config)}
-          data={PERIODS.map((value) => ({ value, label: t(`looks.periods.${value}`) }))}
-          onChange={(p) => onChange({ period: PERIODS.find((one) => one === p) })}
-        />
+      {shape === "scatter" ? (
+        <>
+          <FieldChoice
+            label={t("looks.across")}
+            fields={numbers}
+            value={two?.[0]}
+            wide={wide}
+            onChange={(against) => onChange({ against })}
+          />
+          <FieldChoice
+            label={t("looks.up")}
+            fields={numbers}
+            value={two?.[1]}
+            wide={wide}
+            onChange={(field) => onChange({ measure: { field, measure: "sum" } })}
+          />
+        </>
+      ) : (
+        <>
+          <Select
+            size={size}
+            className={width("min-w-[150px]")}
+            label={t("looks.measure")}
+            allowDeselect={false}
+            value={measured ? `${measured.measure}:${measured.field.key}` : "count"}
+            data={[
+              { value: "count", label: t("looks.count") },
+              ...numbers.flatMap((f) => {
+                const Icon = KIND_ICONS[f.kind];
+                return MEASURES.map((m) => ({
+                  value: `${m}:${f.key}`,
+                  label: t(`looks.measureOf.${m}`, { field: f.name }),
+                  icon: <Icon size={13} aria-hidden="true" />,
+                }));
+              }),
+            ]}
+            onChange={(chosen) => {
+              const measure = MEASURES.find((m) => chosen?.startsWith(`${m}:`));
+              onChange({
+                measure: measure && chosen ? { measure, field: chosen.slice(measure.length + 1) } : undefined,
+              });
+            }}
+          />
+          <FieldChoice
+            label={t("looks.by")}
+            fields={partFields(table.fields)}
+            value={by}
+            wide={wide}
+            // The two columns are never the same one.
+            onChange={(group_by) =>
+              onChange({ group_by, ...(group_by === config.split_by && { split_by: undefined }) })
+            }
+          />
+          {splits(shape) && second.length > 0 && (
+            <Select
+              size={size}
+              className={width("min-w-[150px]")}
+              label={t("looks.splitBy")}
+              allowDeselect={false}
+              value={splitOf(config, table.fields)?.key ?? ""}
+              data={[{ value: "", label: t("looks.noSplit") }, ...second.map(columnOption)]}
+              onChange={(key) => onChange({ split_by: key || undefined })}
+            />
+          )}
+          {[by, splitOf(config, table.fields)].some((f) => f && isDay(f)) && (
+            <Select
+              size={size}
+              className={width("w-[130px]")}
+              label={t("looks.period")}
+              allowDeselect={false}
+              value={periodOf(config)}
+              data={PERIODS.map((value) => ({ value, label: t(`looks.periods.${value}`) }))}
+              onChange={(p) => onChange({ period: PERIODS.find((one) => one === p) })}
+            />
+          )}
+        </>
       )}
     </>
   );
@@ -198,10 +291,7 @@ export function FieldChoice({
       label={label}
       allowDeselect={false}
       value={value?.key ?? null}
-      data={fields.map((f) => {
-        const Icon = KIND_ICONS[f.kind];
-        return { value: f.key, label: f.name, icon: <Icon size={13} aria-hidden="true" /> };
-      })}
+      data={fields.map(columnOption)}
       onChange={(key) => key && onChange(key)}
     />
   );
