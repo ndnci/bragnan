@@ -1,5 +1,6 @@
 //! The count of installations (ADR-0125) against a local receiver: nothing leaves without a yes, then
-//! exactly a number, the version, the week and its proof, once a week; a no draws another number.
+//! exactly a number, the version, the week and its proof, once a week and after an update; a no draws
+//! another number.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -136,4 +137,68 @@ async fn a_no_draws_another_number() {
     assert_ne!(before, after);
     count(Some(false), &url).tick(&db, now).await.unwrap();
     assert_eq!(number(&db).await, after, "once is enough");
+}
+
+/// As if what was sent and tried until now was by an older version: the instance was just updated.
+async fn updated(db: &Db) {
+    sqlx::query(
+        "UPDATE install_count SET tried_version = '0.0.1',
+                sent_version = CASE WHEN sent_at IS NULL THEN NULL ELSE '0.0.1' END",
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+}
+
+#[tokio::test]
+async fn another_version_is_said_at_once_under_the_same_number() {
+    let db = fresh_db().await;
+    let (r, url) = receiver().await;
+    let now = OffsetDateTime::now_utc();
+    let it = count(Some(true), &url);
+    assert!(it.tick(&db, now).await.unwrap());
+    updated(&db).await;
+    let after = now + Duration::hours(1);
+    assert!(it.tick(&db, after).await.unwrap(), "not at the end of the week");
+    assert!(!it.tick(&db, after + Duration::hours(1)).await.unwrap(), "once");
+    assert!(!it.tick(&db, after + Duration::days(6)).await.unwrap());
+    assert!(
+        it.tick(&db, after + Duration::days(7)).await.unwrap(),
+        "then every week"
+    );
+    let sent = r.got.lock().unwrap().clone();
+    assert_eq!(sent.len(), 3);
+    assert!(
+        sent.iter().all(|m| m["id"] == sent[0]["id"]),
+        "one installation, not several"
+    );
+}
+
+#[tokio::test]
+async fn another_version_that_did_not_arrive_is_said_the_next_day() {
+    let db = fresh_db().await;
+    let (r, url) = receiver().await;
+    let now = OffsetDateTime::now_utc();
+    let it = count(Some(true), &url);
+    assert!(it.tick(&db, now).await.unwrap());
+    updated(&db).await;
+    *r.answers.lock().unwrap() = StatusCode::SERVICE_UNAVAILABLE;
+    let after = now + Duration::hours(1);
+    assert!(!it.tick(&db, after).await.unwrap());
+    assert!(!it.tick(&db, after + Duration::hours(23)).await.unwrap());
+    assert_eq!(r.got.lock().unwrap().len(), 2, "not asked again the same day");
+    *r.answers.lock().unwrap() = StatusCode::NO_CONTENT;
+    assert!(it.tick(&db, after + Duration::hours(24)).await.unwrap());
+}
+
+#[tokio::test]
+async fn an_update_never_sends_without_a_yes() {
+    let db = fresh_db().await;
+    let (r, url) = receiver().await;
+    let now = OffsetDateTime::now_utc();
+    updated(&db).await;
+    for on in [None, Some(false)] {
+        assert!(!count(on, &url).tick(&db, now).await.unwrap());
+    }
+    assert!(r.got.lock().unwrap().is_empty());
 }

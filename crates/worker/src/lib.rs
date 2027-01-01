@@ -347,7 +347,7 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(by_itself).await {
             tracing::warn!(error = %e, "could not schedule the automatic update");
         }
-        // The count of installations, once a week where an administrator said yes (ADR-0125).
+        // The count of installations, once a week and after an update, where an administrator said yes (ADR-0125).
         let count = NewJob::new(
             MAINTENANCE_QUEUE,
             install_count::COUNT_KIND,

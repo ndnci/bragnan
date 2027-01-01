@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -53,7 +53,9 @@
 
 ---
 
-Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, Aufgaben, Kalender und E‑Mails und fragt nach, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux‑Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder dein Tun an die Leute, die ihn entwickeln. Wenn du zustimmst, wenn er fragt, teilt er ihnen einmal pro Woche mit, dass eine weitere Installation existiert: [eine Zufallszahl und ihre Version](docs/operations/install-count.md), sonst nichts.
+Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, Aufgaben, Kalender und E‑Mails und fragt nach, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux‑Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder dein Tun an die Leute, die ihn entwickeln. Wenn du auf seine Frage hin zustimmst,
+teilt er ihnen einmal pro Woche und nach jedem Update mit, dass es eine weitere Installation gibt: [eine Zufallszahl und ihre
+Version](docs/operations/install-count.md), sonst nichts.
 
 <!-- from a767f3b6ffd7 -->
 ## Sieh es dir in 30 Sekunden an

@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,9 +58,9 @@ Bragnan is een assistent die je zelf host. Het onthoudt wat voor jou belangrijk 
 bestanden, taken, agenda en e-mail, en vraagt eerst voordat het iets doet met gevolgen daarbuiten. Het draait
 op één Linux-server met Docker, bewaart jouw gegevens in jouw PostgreSQL en jouw volumes, en praat
 met de modelproviders die je aansluit: gehoste met jouw eigen sleutels, of Ollama op jouw eigen
-hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken. Als je akkoord gaat wanneer het vraagt, vertelt
-het hen één keer per week dat er nog een installatie bestaat: [een willekeurig getal en de
-versie](docs/operations/install-count.md), niets anders.
+hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken. Als je instemt wanneer hij het vraagt, laat hij hen
+één keer per week en na elke update weten dat er één installatie meer is: [een willekeurig nummer en de
+versie ervan](docs/operations/install-count.md), niets anders.
 
 <!-- from a767f3b6ffd7 -->
 ## Bekijk het in 30 seconden

@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -57,9 +57,7 @@ Bragnan, kendiniz barındırdığınız bir asistandır. Sizin için önemli ola
 görevleriniz, takviminiz ve e-postalarınızla çalışır ve dışarıda bir etkisi olacak bir şey yapmadan önce size sorar. Bir
 Linux sunucusunda Docker ile çalışır, verilerinizi PostgreSQL'inizde ve birimlerinizde tutar ve
 bağladığınız model sağlayıcılarıyla konuşur: kendi anahtarlarınızla barındırılanlar veya kendi donanımınızdaki Ollama.
-Sizinle veya yaptıklarınızla ilgili hiçbir şeyi onu yapan kişilere göndermez. Sorduğunda izin verirseniz,
-haftada bir kez onlara bir kurulum daha olduğunu söyler: [rastgele bir sayı ve
-sürümü](docs/operations/install-count.md), başka hiçbir şey.
+Sizinle veya yaptıklarınızla ilgili hiçbir şeyi onu yapan kişilere göndermez. Size sorduğunda kabul ederseniz, onlara haftada bir ve her güncellemeden sonra bir kurulum daha bulunduğunu söyler: [rastgele bir sayı ve sürümü](docs/operations/install-count.md), başka hiçbir şey.
 
 <!-- from a767f3b6ffd7 -->
 ## 30 saniyede görün

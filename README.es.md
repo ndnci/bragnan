@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,8 +58,8 @@ Bragnan es un asistente que te alojas tú mismo. Recuerda lo que te importa, tra
 archivos, tareas, calendario y correo, y pregunta antes de hacer algo que tenga efecto fuera. Se ejecuta
 en un servidor Linux con Docker, guarda tus datos en tu PostgreSQL y tus volúmenes, y se comunica
 con los proveedores de modelos que conectes: los alojados con tus propias claves, u Ollama en tu propio
-hardware. No envía nada sobre ti ni sobre lo que haces a quienes lo crean. Si aceptas cuando te lo pide,
-les dice una vez a la semana que existe una instalación más: [un número aleatorio y su
+hardware. No envía nada sobre ti ni sobre lo que haces a quienes lo crean. Si aceptas cuando te lo pregunta, les
+dice una vez por semana, y después de cada actualización, que existe una instalación más: [un número aleatorio y su
 versión](docs/operations/install-count.md), nada más.
 
 <!-- from a767f3b6ffd7 -->

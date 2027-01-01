@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,8 +58,8 @@ Bragnan är en assistent som du själv är värd för. Den kommer ihåg det som 
 filer, uppgifter, kalender och e-post, och frågar innan den gör något som påverkar omvärlden. Den körs
 på en Linux-server med Docker, lagrar dina data i din PostgreSQL och dina volymer, och pratar
 med de modellleverantörer du kopplar in: värdbaserade med dina egna nycklar, eller Ollama på din egen
-hårdvara. Den skickar inget om dig eller vad du gör till dem som skapat den. Om du godkänner när den frågar, så
-berättar den en gång i veckan att ytterligare en installation finns: [ett slumpmässigt nummer och dess
+hårdvara. Den skickar inget om dig eller vad du gör till dem som skapat den. Om du säger ja när den frågar,
+berättar den för dem en gång i veckan och efter varje uppdatering att det finns en installation till: [ett slumpmässigt nummer och dess
 version](docs/operations/install-count.md), inget annat.
 
 <!-- from a767f3b6ffd7 -->

@@ -41,6 +41,12 @@ them, each week. The receiver counts a number only once it came in two different
 shows its people the bursts. It keeps no address for that: the limit lives in memory. Messages of older versions, without a proof, are
 counted apart.
 
+**And when the version changed (amended on 2027-01-01).** A week is too long to know who still runs a version with a security hole. The
+worker looks every hour: when the version that runs is not the one that was sent last, it sends the same message at once, under the same
+number. The receiver writes the new version on the installation it knows: no new one appears. A message that does not arrive is tried
+again the next day, as before. What is sent is the same, so those who agreed are not asked again; every text that says when it leaves was
+changed, and the changelog says it.
+
 ## Consequences
 
 - The README, the data retention page and the settings file no longer say that nothing is ever sent; they say what is, and that it is asked.

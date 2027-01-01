@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Cette installation peut-elle être comptée ?",
-    "why": "Bragnan n’a aucun moyen de savoir que quelqu’un l’utilise. Si vous êtes d’accord, ce serveur dit une fois par semaine qu’il est là, et quelle version il fait tourner. C’est ce qui dit aux gens qui le font si ça vaut la peine de continuer, et quelles anciennes versions ont encore besoin de corrections.",
+    "why": "Bragnan n’a aucun moyen de savoir que quelqu’un l’utilise. Si vous êtes d’accord, ce serveur indique une fois par semaine, et après chaque mise à jour, qu’il est là et quelle version il exécute. C’est ce qui permet à ceux qui le développent de savoir s’il vaut la peine de continuer, et combien d’installations exécutent encore une version qui nécessite une correction.",
     "sends": "Voici tout ce qui est envoyé :",
-    "to": "À {address}, une fois par semaine.",
+    "to": "À {address}, une fois par semaine et après chaque mise à jour.",
     "nothingElse": "Le numéro a été tiré au hasard pour cela seulement. Rien sur vous, votre serveur ou ce que vous faites ; le destinataire ne garde aucune adresse.",
     "yes": "Oui, la compter",
     "no": "Non",
@@ -8016,7 +8016,7 @@
       "refused": "La dernière fois, l’envoi n’a pas été accepté. Nouvel essai le lendemain."
     },
     "notHere": "Impossible ici : cette version compilée n’a pas d’adresse où l’envoyer, ou quelqu’un d’autre fait tourner cette instance pour vous. Rien n’est envoyé.",
-    "proof": "La preuve est un petit calcul que votre serveur fait une fois par semaine, pendant quelques secondes : gonfler le compte devient coûteux."
+    "proof": "La preuve est un petit calcul que votre serveur effectue pour chaque message, en quelques secondes : cela rend les faux comptages coûteux."
   },
   "apps": {
     "installed": {
@@ -15135,7 +15135,7 @@
         "about": "Pour que les gens qui font Bragnan sachent combien d’installations existent, et quelles versions tournent encore.",
         "value": "Compter cette installation",
         "value_on": "Comptée",
-        "value_onHint": "Une fois par semaine, un numéro au hasard et la version.",
+        "value_onHint": "Une fois par semaine et après chaque mise à jour, un nombre aléatoire et la version.",
         "value_off": "Pas comptée",
         "value_offHint": "Rien n’est envoyé."
       },

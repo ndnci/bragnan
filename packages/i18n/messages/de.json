@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Soll diese Installation gezählt werden?",
-    "why": "Bragnan hat keine Möglichkeit zu wissen, ob es jemand nutzt. Wenn du zustimmst, meldet dieser Server einmal pro Woche, dass es ihn gibt und welche Version läuft. So erfahren die Entwickler, ob es sich lohnt weiterzumachen und welche alten Versionen noch Korrekturen benötigen.",
+    "why": "Bragnan hat keine Möglichkeit zu wissen, ob jemand es nutzt. Wenn du zustimmst, meldet dieser Server einmal pro Woche und nach jedem Update, dass er vorhanden ist und welche Version er ausführt. Das zeigt den Entwicklern, ob es sich lohnt, weiterzumachen, und wie viele Installationen noch eine Version ausführen, die eine Korrektur benötigt.",
     "sends": "Das ist alles, was gesendet wird:",
-    "to": "An {address}, einmal pro Woche.",
+    "to": "An {address}, einmal pro Woche und nach jedem Update.",
     "nothingElse": "Die Nummer wurde nur dafür zufällig gezogen. Nichts über dich, deinen Server oder deine Aktivitäten; der Empfänger speichert keine Adresse.",
     "yes": "Ja, zählen",
     "no": "Nein",
@@ -8016,7 +8016,7 @@
       "refused": "Beim letzten Mal wurde es nicht akzeptiert. Am nächsten Tag erneut versucht."
     },
     "notHere": "Hier nicht möglich: Dieser Build hat keine Zieladresse oder jemand anderes betreibt diese Instanz für dich. Es wird nichts gesendet.",
-    "proof": "Der Nachweis ist eine kleine Berechnung, die dein Server einmal pro Woche ein paar Sekunden lang macht: Die Zahl zu fälschen wird so teuer."
+    "proof": "Der Nachweis ist eine kleine Berechnung, die dein Server für jede Nachricht in wenigen Sekunden durchführt: Sie macht falsche Zählungen teuer."
   },
   "apps": {
     "installed": {
@@ -15135,7 +15135,7 @@
         "about": "Damit die Entwickler von Bragnan wissen, wie viele Installationen es gibt und welche Versionen noch laufen.",
         "value": "Diese Installation zählen",
         "value_on": "Gezählt",
-        "value_onHint": "Einmal pro Woche eine Zufallszahl und die Version.",
+        "value_onHint": "Einmal pro Woche und nach jedem Update eine Zufallszahl und die Version.",
         "value_off": "Nicht gezählt",
         "value_offHint": "Es wird nichts gesendet."
       },

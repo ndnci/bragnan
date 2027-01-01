@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,8 +58,8 @@ Bragnan è un assistente che ospiti tu stesso. Ricorda ciò che è importante pe
 file, attività, calendario e posta, e chiede prima di fare qualsiasi cosa che abbia un effetto all'esterno. Gira
 su un server Linux con Docker, conserva i tuoi dati nel tuo PostgreSQL e nei tuoi volumi, e parla
 con i provider di modelli che colleghi: quelli ospitati con le tue chiavi, o Ollama sul tuo
-hardware. Non invia nulla su di te o su ciò che fai alle persone che lo creano. Se accetti quando lo chiede,
-dice loro una volta alla settimana che esiste un'installazione in più: [un numero casuale e la sua
+hardware. Non invia nulla su di te o su ciò che fai alle persone che lo creano. Se acconsenti quando te lo chiede, comunica loro, una volta alla settimana
+e dopo ogni aggiornamento, che esiste un'installazione in più: [un numero casuale e la sua
 versione](docs/operations/install-count.md), nient'altro.
 
 <!-- from a767f3b6ffd7 -->

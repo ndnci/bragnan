@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Kan denne installasjonen telles?",
-    "why": "Bragnan har ingen mulighet til å vite at noen bruker den. Hvis du godtar, sier denne serveren én gang i uken at den er der, og hvilken versjon den kjører. Det er det som forteller personene som lager den om det er verdt å fortsette, og hvilke gamle versjoner som fortsatt trenger rettelser.",
+    "why": "Bragnan har ingen måte å vite at noen bruker det. Hvis du samtykker, sier denne serveren én gang i uken, og etter hver oppdatering, at den er der og hvilken versjon den kjører. Det er dette som forteller personene som lager det om det er verdt å fortsette, og hvor mange installasjoner som fortsatt kjører en versjon som trenger en rettelse.",
     "sends": "Dette er alt den sender:",
-    "to": "Til {address}, én gang i uken.",
+    "to": "Til {address}, én gang i uken og etter hver oppdatering.",
     "nothingElse": "Tallet ble trukket tilfeldig kun for dette. Ingenting om deg, serveren din eller hva du gjør; mottakeren lagrer ingen adresse.",
     "yes": "Ja, tell den",
     "no": "Nei",
@@ -8016,7 +8016,7 @@
       "refused": "Siste gang ble det ikke akseptert. Prøvde igjen neste dag."
     },
     "notHere": "Ikke mulig her: dette bygget har ingen steder å sende det, eller noen andre kjører denne instansen for deg. Ingenting sendes.",
-    "proof": "Beviset er en liten beregning serveren din gjør en gang i uken, i noen sekunder: det gjør falske tellinger dyre."
+    "proof": "Beviset er en liten beregning serveren din gjør for hver melding, i noen sekunder: det gjør falske tellinger kostbare."
   },
   "apps": {
     "installed": {
@@ -15135,7 +15135,7 @@
         "about": "Slik at personene som lager Bragnan vet hvor mange installasjoner det er, og hvilke versjoner som fortsatt kjører.",
         "value": "Tell denne installasjonen",
         "value_on": "Talt",
-        "value_onHint": "Én gang i uken, et tilfeldig tall og versjonen.",
+        "value_onHint": "Én gang i uken og etter hver oppdatering, et tilfeldig tall og versjonen.",
         "value_off": "Ikke talt",
         "value_offHint": "Ingenting sendes."
       },
