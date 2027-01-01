@@ -30,7 +30,7 @@ import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { Alert } from "../Alert";
 import { useWords } from "../panels/tables/CellView";
 import { configOf } from "../panels/tables/useView";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { useFill, usePageData } from "./data";
 
 /** What happens, day after day: steps of its own, the days of the data of the page, the rows of a table, and the events of whoever
@@ -54,7 +54,7 @@ function WithEvents({ config }: { config: TileConfig }) {
   const at = (days: number) => zonedToIso(addDays(today, days), "00:00", tz);
   const events = useCalendarEvents(at(config.coming ? 0 : -DAYS_BEHIND), at(DAYS_AHEAD + 1));
   if (events.isError && !events.data) return <Alert color="red">{errorMessage(events.error, tc)}</Alert>;
-  if (!events.data) return <ListSkeleton rows={3} />;
+  if (!events.data) return <TileSkeleton kind="timeline" />;
   const steps = eventSteps(events.data.occurrences, today, (instant) => zonedParts(instant, tz));
   return <Read config={config} events={steps} />;
 }
@@ -66,7 +66,7 @@ function WithRows({ id, config, events }: { id: string; config: TileConfig; even
   const { values } = usePageData();
   const table = useTable(id);
   if (table.isError && !table.data) return <Alert color="red">{errorMessage(table.error, tc)}</Alert>;
-  if (!table.data) return <ListSkeleton rows={3} />;
+  if (!table.data) return <TileSkeleton kind="timeline" />;
   const read = stepColumns(config, table.data.fields);
   if (!read) return <Alert color="orange">{t("noDay")}</Alert>;
   const also = followed(config.where, values) as Condition[] | null;
@@ -102,7 +102,7 @@ function Rows({
   const behind = useRows(table.id, query(asked.behind), !config.coming);
   const failed = ahead.error ?? behind.error;
   if (failed && !ahead.data) return <Alert color="red">{errorMessage(failed, tc)}</Alert>;
-  if (!ahead.data || (!behind.data && !config.coming)) return <ListSkeleton rows={3} />;
+  if (!ahead.data || (!behind.data && !config.coming)) return <TileSkeleton kind="timeline" />;
   const steps = [ahead.data, behind.data].flatMap((found) =>
     ((found?.rows ?? []) as Row[]).flatMap((r): Step[] => {
       const at = momentOf(r.cells[read.day.key], (instant) => zonedParts(instant, tz));

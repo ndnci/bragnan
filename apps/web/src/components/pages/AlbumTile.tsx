@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useFiles } from "@/lib/api";
 import { Gallery } from "../answer/views/drawn";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { Failed } from "./parts";
 
 /** Pictures of one album drawn at once: the others are in its folder. */
@@ -14,7 +14,7 @@ export function AlbumTile({ folder }: { folder: string }) {
   const t = useTranslations("pages.album");
   const found = useFiles({ folder_id: folder });
   if (found.isError && !found.data) return <Failed error={found.error} />;
-  if (!found.data) return <ListSkeleton rows={3} />;
+  if (!found.data) return <TileSkeleton kind="album" />;
   const pictures = found.data.files
     .filter((f) => f.mime.startsWith("image/"))
     .sort((a, b) => b.created_at.localeCompare(a.created_at));

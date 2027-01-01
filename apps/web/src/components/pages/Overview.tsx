@@ -55,7 +55,7 @@ export function Overview() {
   const full = all.filter(isOwn).length >= MOST_PAGES;
 
   return (
-    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6" data-place={t("title")}>
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           <h1 className="m-0 text-[26px] font-medium tracking-[-0.6px]">{t("title")}</h1>
@@ -76,15 +76,18 @@ export function Overview() {
           />
         )}
         {all.length > 0 && (
-          <DisabledReason reason={full ? t("full", { max: MOST_PAGES }) : null} info={tips("new")}>
-            <Button
-              leftSection={<IconPlus size={16} aria-hidden="true" />}
-              disabled={full}
-              onClick={() => setForm({})}
-            >
-              {t("new")}
-            </Button>
-          </DisabledReason>
+          // A right-click beside the cards offers it too (ADR-0275).
+          <div data-place-acts="screen" className="contents">
+            <DisabledReason reason={full ? t("full", { max: MOST_PAGES }) : null} info={tips("new")}>
+              <Button
+                leftSection={<IconPlus size={16} aria-hidden="true" />}
+                disabled={full}
+                onClick={() => setForm({})}
+              >
+                {t("new")}
+              </Button>
+            </DisabledReason>
+          </div>
         )}
       </div>
 
@@ -163,7 +166,11 @@ function PageCard({ page }: { page: Page }) {
   const src = behindUrl(page, true);
   return (
     <li className="page-card" style={tone(page.colour)} data-testid="page-card">
-      <UnstyledButton className="page-card-open" onClick={() => go({ panel: null, pages: page.id })}>
+      <UnstyledButton
+        className="page-card-open"
+        data-does={t("tile.open", { name: page.name })}
+        onClick={() => go({ panel: null, pages: page.id })}
+      >
         <Miniature tiles={page.tiles} behind={src && page.picture ? { src, looks: page.picture } : null} />
         <span className="flex items-center gap-3 px-3.5 pb-3.5 pt-3 pe-12">
           <PageMark page={page} />

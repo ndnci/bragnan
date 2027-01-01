@@ -7,7 +7,7 @@ import { careOf } from "@bragnan/client/pages";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button, Note } from "../kit";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { Failed, Line, styles } from "./parts";
@@ -45,7 +45,7 @@ export function ServerTile({ tone }: { tone: string }) {
   if (me && !mine) return <Note>{t("notYours")}</Note>;
   if (read.isError && !read.data) return <Failed error={read.error} />;
   const now = read.data;
-  if (!now) return <SkeletonRows />;
+  if (!now) return <TileSkeleton kind="server" />;
   const size = (bytes: number) =>
     format.number(bytes / 2 ** 30, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 });
   const lines = [
@@ -107,7 +107,7 @@ export function TerminalTile() {
   const ts = useTranslations("shared.serverTerminal");
   const router = useRouter();
   const me = useMe();
-  if (!me) return <SkeletonRows />;
+  if (!me) return <TileSkeleton kind="terminal" />;
   if (!me.role.capabilities.includes("server")) return <Note>{t("notYours")}</Note>;
   if (!me.features?.includes("server_terminal")) return <Note>{t("off")}</Note>;
   return <Button kind="light" icon="terminal" label={ts("open")} onPress={() => router.push("/terminal")} />;

@@ -27,7 +27,7 @@ import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Icon } from "../icons";
 import { Note, Notice } from "../kit";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { useWords, type Field, type Labels, type Row } from "../tables/cells";
 import { partsOf } from "../tables/values";
 import { useTheme } from "../theme";
@@ -73,7 +73,7 @@ function WithEvents({ config, tone }: Shown) {
     queryFn: () => unwrap(api.GET("/api/v1/calendar/events", { params: { query: range } })),
   });
   if (events.isError && !events.data) return <Failed error={events.error} />;
-  if (!events.data) return <SkeletonRows />;
+  if (!events.data) return <TileSkeleton kind="timeline" />;
   return <Read config={config} tone={tone} events={eventSteps(events.data.occurrences, today, parts)} />;
 }
 
@@ -114,12 +114,12 @@ function WithRows({ id, config, tone, events = [] }: Shown & { id: string }) {
   const ahead = useQuery(find(asked.ahead, true));
   const behind = useQuery(find(asked.behind, !config.coming));
   if (table.isError) return <Failed error={table.error} />;
-  if (!table.data) return <SkeletonRows />;
+  if (!table.data) return <TileSkeleton kind="timeline" />;
   if (!read) return <Notice>{t("noDay")}</Notice>;
   if (!also) return <Note>{td("tableWaits")}</Note>;
   const failed = ahead.error ?? behind.error;
   if (failed && !ahead.data) return <Failed error={failed} />;
-  if (!ahead.data || (!behind.data && !config.coming)) return <SkeletonRows />;
+  if (!ahead.data || (!behind.data && !config.coming)) return <TileSkeleton kind="timeline" />;
   const steps = [ahead.data, behind.data].flatMap((found) =>
     ((found?.rows ?? []) as Row[]).flatMap((r): Step[] => {
       const at = momentOf(r.cells[read.day.key], parts);

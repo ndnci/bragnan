@@ -9,7 +9,8 @@ import { useTable, type Condition } from "@/lib/tables";
 import { Alert } from "../Alert";
 import { ChartChoices, TableChart } from "../panels/tables/TableChart";
 import { configOf } from "../panels/tables/useView";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
+import { isRound } from "@bragnan/client/pageShape";
 import { usePageData } from "./data";
 import { TableFields } from "./fields";
 import { WhereField } from "./FollowFields";
@@ -22,7 +23,7 @@ export function ChartTile({ id, config }: { id: string; config: TileConfig }) {
   const { values } = usePageData();
   const table = useTable(id);
   if (table.isError && !table.data) return <Alert color="red">{errorMessage(table.error, tc)}</Alert>;
-  if (!table.data) return <ListSkeleton rows={3} />;
+  if (!table.data) return <TileSkeleton kind="chart" round={isRound("chart", config)} />;
   if (!canDraw(table.data.fields)) return <Alert color="orange">{tl("part")}</Alert>;
   const also = followed(config.where, values) as Condition[] | null;
   // Without what the rows are compared with, all of them would be counted.

@@ -18,7 +18,7 @@ import { InCard } from "../answer/parts";
 import { AnswerValues } from "../answer/context";
 import { Button, Note } from "../kit";
 import { Markdown } from "../Markdown";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { TaskRow } from "../TaskRow";
 import { titleField, useWords, type Labels, type Row } from "../tables/cells";
 import { useTheme } from "../theme";
@@ -285,7 +285,7 @@ function TableTile({
       <ChartTile id={id} config={{ ...looksOf(shown.config), view_id: view, where: where && [...where] }} />
     );
   if (rows.isError) return <Failed error={rows.error} />;
-  if (!table.data || !rows.data) return <SkeletonRows />;
+  if (!table.data || !rows.data) return <TileSkeleton kind="table" />;
   const title = titleField(table.data.fields);
   const beside = table.data.fields
     .filter((f) => f.id !== title?.id && f.kind !== "long_text" && !config.hidden?.includes(f.key))
@@ -333,7 +333,7 @@ function AgendaTile({ tone }: { tone: string }) {
   });
   if (accounts.data?.accounts.length === 0) return <Note>{t("none")}</Note>;
   if (events.isError) return <Failed error={events.error} />;
-  if (!events.data) return <SkeletonRows />;
+  if (!events.data) return <TileSkeleton kind="agenda" />;
   const now = new Date();
   const left = events.data.occurrences
     .filter((e) => e.all_day || new Date(e.end) > now)
@@ -390,7 +390,7 @@ function TasksTile() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
   });
   if (tasks.isError) return <Failed error={tasks.error} />;
-  if (!tasks.data) return <SkeletonRows />;
+  if (!tasks.data) return <TileSkeleton kind="tasks" />;
   if (tasks.data.length === 0) return <Note>{t("empty")}</Note>;
   return (
     <View style={styles.rows}>
@@ -421,7 +421,7 @@ function InboxTile({ tone }: { tone: string }) {
     queryFn: () => unwrap(api.GET("/api/v1/subjects")),
   });
   if (subjects.isError) return <Failed error={subjects.error} />;
-  if (!subjects.data || !count) return <SkeletonRows />;
+  if (!subjects.data || !count) return <TileSkeleton kind="inbox" />;
   const waiting = (count.pending_approvals ?? 0) + (count.pending_proposals ?? 0);
   const unread = subjects.data.filter((s) => s.unread > 0).slice(0, LINES);
   if (waiting === 0 && unread.length === 0) return <Note>{t("nothing")}</Note>;
@@ -458,7 +458,7 @@ function AutomationsTile() {
     queryFn: () => unwrap(api.GET("/api/v1/automations")),
   });
   if (automations.isError) return <Failed error={automations.error} />;
-  if (!automations.data) return <SkeletonRows />;
+  if (!automations.data) return <TileSkeleton kind="automations" />;
   const active = automations.data
     .filter((a) => a.status === "active")
     .sort((a, b) => (a.next_run_at ?? "9").localeCompare(b.next_run_at ?? "9"))

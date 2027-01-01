@@ -22,6 +22,7 @@ import {
   IconUpload,
   IconX,
 } from "@tabler/icons-react";
+import { isAsking } from "@bragnan/client/asking";
 import { ApiError } from "@bragnan/sdk";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
@@ -454,6 +455,7 @@ function CopyFromFiles({ drive, folder, onDone }: { drive: Drive; folder: string
         placeholder={t("pickFile")}
         searchValue={search}
         onSearchChange={setSearch}
+        searching={search.trim() !== q || isAsking(files)}
         data={options}
         value={picked}
         onChange={setPicked}

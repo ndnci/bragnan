@@ -5,6 +5,7 @@ import { useDebouncedValue } from "@mantine/hooks";
 import { IconPlugConnected, IconWorldDownload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { isAsking } from "@bragnan/client/asking";
 import { inUnits, withOwn } from "@bragnan/client/live";
 import { partsOf, READ_EVERY, trailOf, type ValueKind } from "@bragnan/client/values";
 import { useApiConnections, useApiOperations } from "@/lib/api";
@@ -33,7 +34,8 @@ function Documented({ api, onPick }: { api: string; onPick: (path: string) => vo
   const t = useTranslations("pages.data.api");
   const [search, setSearch] = useState("");
   const [q] = useDebouncedValue(search.trim(), 250);
-  const { data } = useApiOperations(api, q, "GET");
+  const found = useApiOperations(api, q, "GET");
+  const { data } = found;
   const paths = new Map((data?.operations ?? []).flatMap((o) => (o.path ? [[o.path, o.summary]] : [])));
   if (!search && !q && paths.size === 0) return null;
   return (
@@ -46,6 +48,7 @@ function Documented({ api, onPick }: { api: string; onPick: (path: string) => vo
       data={[...paths].map(([path, summary]) => ({ value: path, label: path, hint: summary }))}
       searchValue={search}
       onSearchChange={setSearch}
+      searching={search.trim() !== q || isAsking(found)}
       onChange={(path) => path && onPick(path)}
     />
   );

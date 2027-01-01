@@ -6,6 +6,7 @@ import { IconMapPin, IconPlus, IconTrash, IconUpload } from "@tabler/icons-react
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { isAsking } from "@bragnan/client/asking";
 import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
 import { MOST_LINKS, siteAddress, type TileConfig, type TileLink } from "@bragnan/client/pages";
 import {
@@ -90,6 +91,11 @@ export function PlaceField({
       filter={() => true}
       searchValue={search}
       onSearchChange={setSearch}
+      // Typed and not asked yet, or asked and not answered: it is looking.
+      searching={
+        search.trim().length >= 2 &&
+        (search.trim() !== q || isAsking(found) || (asked === search.trim() && isAsking(more)))
+      }
       value={now && key(now)}
       error={error}
       data={data}
@@ -249,6 +255,7 @@ export function FileField({
         filter={() => true}
         searchValue={search}
         onSearchChange={setSearch}
+        searching={search.trim() !== q || isAsking(found)}
         value={id ?? null}
         error={error ?? (send.isError ? errorMessage(send.error, tc) : undefined)}
         data={all.map((f) => ({ value: f.id, label: f.name }))}

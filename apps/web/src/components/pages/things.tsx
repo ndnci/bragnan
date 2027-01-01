@@ -38,7 +38,8 @@ import { useRelativeTime } from "@/lib/time";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { GoalBadge } from "../goals/meta";
 import { FileIcon } from "../panels/files/Rows";
-import { Empty, ListSkeleton } from "../panels/ui";
+import { Empty } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { Failed, ROW } from "./parts";
 
 /** Lines of a list on a page: the whole list is on its own screen. */
@@ -67,7 +68,7 @@ export function RequestsTile() {
   const go = useUi((s) => s.go);
   const recent = useRecentRequests("", true);
   if (recent.isError && !recent.data) return <Failed error={recent.error} />;
-  if (!recent.data) return <ListSkeleton rows={3} />;
+  if (!recent.data) return <TileSkeleton kind="requests" />;
   if (recent.data.length === 0) return <Empty>{t("empty")}</Empty>;
   return (
     <Lines>
@@ -94,7 +95,7 @@ export function FilesTile() {
   const go = useUi((s) => s.go);
   const found = useFiles({ recent: true });
   if (found.isError && !found.data) return <Failed error={found.error} />;
-  if (!found.data) return <ListSkeleton rows={3} />;
+  if (!found.data) return <TileSkeleton kind="files" />;
   if (found.data.files.length === 0) return <Empty>{t("none")}</Empty>;
   return (
     <Lines>
@@ -122,7 +123,7 @@ export function MailTile() {
   const openSettings = useUi((s) => s.openSettings);
   const mail = useUnreadMail();
   if (mail.isError && !mail.data) return <Failed error={mail.error} />;
-  if (!mail.data) return <ListSkeleton rows={3} />;
+  if (!mail.data) return <TileSkeleton kind="mail" />;
   const { messages, failed, accounts } = mail.data;
   if (accounts === 0)
     return (
@@ -166,7 +167,7 @@ export function RemindersTile() {
   const format = useFormatter();
   const reminders = useReminders(true);
   if (reminders.isError && !reminders.data) return <Failed error={reminders.error} />;
-  if (!reminders.data) return <ListSkeleton rows={2} />;
+  if (!reminders.data) return <TileSkeleton kind="reminders" />;
   if (reminders.data.length === 0) return <Empty>{t("none")}</Empty>;
   const first = [...reminders.data].sort((a, b) => (a.next_at ?? "9").localeCompare(b.next_at ?? "9"));
   return (
@@ -203,7 +204,7 @@ export function BirthdaysTile() {
   const today = zonedParts(useNow({ updateInterval: 60_000 }), tz).date;
   const list = useBirthdays();
   if (list.isError && !list.data) return <Failed error={list.error} />;
-  if (!list.data) return <ListSkeleton rows={2} />;
+  if (!list.data) return <TileSkeleton kind="birthdays" />;
   if (list.data.length === 0) return <Empty>{t("none")}</Empty>;
   return (
     <Lines>
@@ -238,7 +239,7 @@ export function GoalsTile() {
   const go = useUi((s) => s.go);
   const goals = useGoals();
   if (goals.isError && !goals.data) return <Failed error={goals.error} />;
-  if (!goals.data) return <ListSkeleton rows={2} />;
+  if (!goals.data) return <TileSkeleton kind="goals" />;
   const under = goals.data.goals.filter((g) => !isOver(g));
   if (under.length === 0) return <Empty>{tp("none")}</Empty>;
   return (
@@ -358,7 +359,7 @@ export function SpendingTile() {
   const budgets = useBudgets();
   const failed = usage.error ?? budgets.error;
   if (failed && !(usage.data && budgets.data)) return <Failed error={failed} />;
-  if (!usage.data || !budgets.data) return <ListSkeleton rows={2} />;
+  if (!usage.data || !budgets.data) return <TileSkeleton kind="spending" />;
   const { currency } = budgets.data;
   const month = usage.data.filter((d) => d.day.startsWith(today.slice(0, 7)));
   const sum = (days: typeof month) => days.reduce((a, d) => a + d.cost_micros, 0);
@@ -432,7 +433,7 @@ export function HealthTile() {
       </NotYet>
     );
   if (found.isError && !found.data) return <Failed error={found.error} />;
-  if (!found.data) return <ListSkeleton rows={2} />;
+  if (!found.data) return <TileSkeleton kind="health" />;
   const said = (measure: Measure, v: number) => {
     if (measure === "sleep") {
       const m = Math.round(v);
@@ -486,7 +487,7 @@ export function BankTile() {
   const openSettings = useUi((s) => s.openSettings);
   const bank = useBank();
   if (bank.isError && !bank.data) return <Failed error={bank.error} />;
-  if (!bank.data) return <ListSkeleton rows={2} />;
+  if (!bank.data) return <TileSkeleton kind="bank" />;
   if (bank.data.accounts.length === 0)
     return (
       <NotYet label={t("connect")} onClick={() => openSettings("bank")}>

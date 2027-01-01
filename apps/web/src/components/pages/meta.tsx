@@ -105,6 +105,21 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
 };
 export const iconOf = (kind: string): Icon => (isTileKind(kind) ? TILE_ICONS[kind] : IconPuzzle);
 
+/** Those that say what they are by themselves have no title, unless the person gave one. */
+export const BARE: readonly string[] = [
+  "note",
+  "clock",
+  "ask",
+  "timer",
+  "image",
+  "file",
+  "media",
+  "html",
+  "month",
+  "poll",
+  "buttons",
+];
+
 /** What is inside takes the colour that was chosen for it; without one, that of what is around. */
 export function useTone() {
   const theme = useComputedColorScheme("dark");

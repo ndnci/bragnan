@@ -20,7 +20,8 @@ import {
 import { CellView } from "../panels/tables/CellView";
 import { TableChart } from "../panels/tables/TableChart";
 import { configOf, shownFields } from "../panels/tables/useView";
-import { Empty, ListSkeleton } from "../panels/ui";
+import { Empty } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { usePageData } from "./data";
 
 /** A table, or one of its views, as it is now. */
@@ -39,7 +40,7 @@ export function TableTile({
   const { values } = usePageData();
   const table = useTable(id);
   if (table.isError && !table.data) return <Alert color="red">{errorMessage(table.error, tc)}</Alert>;
-  if (!table.data) return <ListSkeleton rows={3} />;
+  if (!table.data) return <TileSkeleton kind="table" />;
   const shown = table.data.views.find((v) => v.id === view);
   const also = followed(where, values) as Condition[] | null;
   // Without what the rows are compared with, all of them would be there.
@@ -63,7 +64,7 @@ function Rows({ table, config }: { table: TableDetail; config: ViewConfig }) {
     offset: 0,
   });
   if (found.isError && !found.data) return <Alert color="red">{errorMessage(found.error, tc)}</Alert>;
-  if (!found.data) return <ListSkeleton rows={3} />;
+  if (!found.data) return <TileSkeleton kind="table" />;
   return (
     <TableRows
       fields={shownFields(table.fields, config).slice(0, TABLE_COLUMNS)}

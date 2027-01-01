@@ -5,6 +5,7 @@ import { useDebouncedValue } from "@mantine/hooks";
 import { IconFileOff, IconFolder, IconFolderFilled, IconFolders } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
+import { isAsking } from "@bragnan/client/asking";
 import { folderPaths } from "@bragnan/client/folders";
 import type { TileConfig } from "@bragnan/client/pages";
 import { fileContentUrl, useFile, useFiles, useFolders } from "@/lib/api";
@@ -13,7 +14,7 @@ import { Explorer } from "../explorer/Explorer";
 import type { Place } from "../explorer/Side";
 import { FileIcon } from "../panels/files/Rows";
 import { formatBytes } from "../panels/files/format";
-import { ListSkeleton } from "../panels/ui";
+import { TileSkeleton } from "./Waiting";
 import { Select } from "../Select";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { Failed } from "./parts";
@@ -51,7 +52,7 @@ export function FolderTile({ id, config }: { id: string; config: TileConfig }) {
   const gone = trashed || (opened.isError && place.folder !== undefined);
   if (gone && moved && moved.folder !== start.folder) setMoved(undefined);
   if (gone) return opened.isError ? <Failed error={opened.error} /> : <Gone />;
-  if (place.folder && !opened.data) return <ListSkeleton rows={4} />;
+  if (place.folder && !opened.data) return <TileSkeleton kind="folder" />;
   return (
     <Explorer
       workspace={(place.folder && opened.data?.workspace_id) || mine}
@@ -92,7 +93,7 @@ function OneFile({ id }: { id: string }) {
   const format = useFormatter();
   const file = useFile(id);
   if (file.isError || file.data?.deleted_at) return <Gone />;
-  if (!file.data) return <ListSkeleton rows={1} />;
+  if (!file.data) return <TileSkeleton kind="file" />;
   const { name, mime, size, updated_at, scan_status } = file.data;
   return (
     <UnstyledButton className={CARD} onClick={() => go({ panel: "files", file: id })}>
@@ -125,7 +126,7 @@ function OneFolder({ id }: { id: string }) {
   const listing = useFiles({ folder_id: id });
   const folder = listing.data?.folder;
   if (listing.isError || folder?.deleted_at) return <Gone />;
-  if (!folder) return <ListSkeleton rows={1} />;
+  if (!folder) return <TileSkeleton kind="file" />;
   return (
     <UnstyledButton className={CARD} onClick={() => go({ panel: "files", folder: id })}>
       <IconFolderFilled size={52} className="text-accent" aria-hidden="true" />
@@ -259,6 +260,7 @@ export function FileFields({ config, errors, onChange }: FieldProps) {
           filter={() => true}
           searchValue={search}
           onSearchChange={setSearch}
+          searching={search.trim() !== q || isAsking(found)}
           value={config.file_id ?? null}
           error={errors.file_id}
           data={all.map((f) => ({ value: f.id, label: f.name, icon: <FileIcon mime={f.mime} size={16} /> }))}

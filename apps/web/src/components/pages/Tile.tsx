@@ -15,7 +15,7 @@ import { Markdown } from "../Markdown";
 import { useFill } from "./data";
 import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile } from "./files";
-import { iconOf, useTileName } from "./meta";
+import { BARE, iconOf, useTileName } from "./meta";
 import { AlbumTile } from "./AlbumTile";
 import { AskTile } from "./AskTile";
 import { ButtonsTile } from "./ButtonsTile";
@@ -102,20 +102,7 @@ function placeOf(tile: PageTile): Route | null {
   }
 }
 
-/** Those that say what they are by themselves have no title, unless the person gave one. */
-export const BARE = [
-  "note",
-  "clock",
-  "ask",
-  "timer",
-  "image",
-  "file",
-  "media",
-  "html",
-  "month",
-  "poll",
-  "buttons",
-];
+export { BARE };
 
 export function TileHead({
   tile,

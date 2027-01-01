@@ -87,6 +87,8 @@ export function History({ page }: { page: Page }) {
 
 /** What the person kept, until the app is closed: it is not said again. */
 const kept = new Set<string>();
+/** Whether the person chose to keep this change of the assistant: nothing is said of it again. */
+export const isKept = (undo: string) => kept.has(undo);
 
 /** The assistant changed the page: for a day, one press takes it back. */
 export function AgentDid({ page, onAll }: { page: Page; onAll: () => void }) {

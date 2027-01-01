@@ -132,6 +132,8 @@ export function actsIn(el: Element, says: { open: string; close: string }): Act[
   const known = new Set<string>();
   return [...el.querySelectorAll<HTMLElement>(CONTROLS)].flatMap((control, i) => {
     if (control.closest(THINGS) !== el.closest(THINGS)) return [];
+    // What is set aside for now, as the inside of a widget while its page is arranged, is not to be used.
+    if (control.closest("[inert]")) return [];
     const not = control.closest(NOT_ACTS);
     if (not && el.contains(not)) return [];
     const act = actOf(control, String(i), says);
@@ -159,18 +161,23 @@ export function inGroups(acts: Act[], openLabels: string[]): Act[][] {
   return [first, rest.filter((a) => !a.danger), rest.filter((a) => a.danger)].filter((g) => g.length > 0);
 }
 
-/** What the place itself offers: the buttons at the top of the card under the pointer, or else of the screen. */
+/** What the place itself offers: the buttons at the top of the card under the pointer, or else of the window or the screen. */
 export function placeAt(target: Element, says: { open: string; close: string }): Thing | null {
   const place = (el: Element, bar: Element | null): Thing | null => {
     const acts = bar ? actsIn(bar, says) : [];
     // The title of a window has a line of explanation under its name.
     const title = el.querySelector("h2, h3");
-    const name = words((title?.querySelector("[data-name]") ?? title)?.textContent);
+    // A screen made of cards, as a page of widgets, says its own name: its first title is that of a card.
+    const name =
+      bar?.closest<HTMLElement>("[data-place]")?.dataset.place ??
+      words((title?.querySelector("[data-name]") ?? title)?.textContent);
     return acts.length ? { element: el, name, acts } : null;
   };
-  const card = target.closest("section");
-  const own = card && place(card, card.querySelector(":scope > * > [data-place-acts]"));
-  if (own) return own;
-  const screen = target.closest("[role=dialog]");
+  // The card under the pointer, or the one it is in: a widget of a page that offers nothing leaves the place to its page.
+  for (let card = target.closest("section"); card; card = card.parentElement?.closest("section") ?? null) {
+    const own = place(card, card.querySelector(":scope > * > [data-place-acts]"));
+    if (own) return own;
+  }
+  const screen = target.closest("[role=dialog], main");
   return screen && place(screen, screen.querySelector("[data-place-acts=screen]"));
 }

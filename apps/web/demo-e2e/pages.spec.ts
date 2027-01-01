@@ -7,6 +7,42 @@ async function open(page: Page, at = "./") {
   await page.goto(at);
 }
 
+/**
+ * The demo answers at once, from the page itself. Here the requests of the API that match wait, so that what is shown
+ * meanwhile can be looked at. Called before `open`.
+ */
+async function slowed(page: Page, pattern: string, ms: number) {
+  await page.addInitScript(
+    ([matching, wait]) => {
+      let real = window.fetch;
+      const matches = new RegExp(matching);
+      Object.defineProperty(window, "fetch", {
+        configurable: true,
+        set: (given: typeof fetch) => {
+          real = given;
+        },
+        get: () => async (input: RequestInfo | URL, init?: RequestInit) => {
+          const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+          if (matches.test(url)) await new Promise((done) => setTimeout(done, wait));
+          return real(input, init);
+        },
+      });
+    },
+    [pattern, ms] as const,
+  );
+}
+
+/** Where each widget is, by kind, in the order they are read. */
+const places = (of: Locator) =>
+  of.evaluateAll((tiles) =>
+    tiles
+      .map((tile) => {
+        const { x, y, width, height } = tile.getBoundingClientRect();
+        return { kind: (tile as HTMLElement).dataset.kind, x, y, width, height };
+      })
+      .sort((a, b) => a.y - b.y || a.x - b.x),
+  );
+
 const tile = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const left = async (of: Locator) => Math.round((await of.boundingBox())!.x);
 const top = async (of: Locator) => Math.round((await of.boundingBox())!.y);
@@ -424,4 +460,74 @@ test("pasted code runs away from the account, and a frame of a site is better as
   await window.getByRole("button", { name: "Add a widget", exact: true }).click();
   const site = tile(page, "map.example.org");
   await expect(site.frameLocator("iframe").getByText("A map")).toBeVisible();
+});
+
+test("a page waits with its widgets where they will be, and a list that is searched says so", async ({
+  page,
+}) => {
+  await slowed(page, "/api/v1/pages/[0-9a-f-]{36}$|/api/v1/files\\?.*q=[a-z]", 1500);
+  await open(page, "./pages/");
+  await page.getByTestId("page-card").filter({ hasText: "My day" }).getByRole("button").first().click();
+
+  // While the page is read: its name, and the outline of each widget at its place.
+  const waiting = page.getByTestId("page-waiting");
+  await expect(waiting).toContainText("My day");
+  await expect(waiting.getByText("Calendar", { exact: true })).toBeVisible();
+  const outlines = await places(waiting.locator(".page-tile"));
+  expect(outlines.length).toBeGreaterThan(3);
+
+  // Once it is read, nothing moved.
+  await expect(tile(page, "Calendar")).toBeVisible();
+  await expect(waiting).toBeHidden();
+  const there = await places(page.getByTestId("page-tile"));
+  expect(there.map((one) => one.kind)).toEqual(outlines.map((one) => one.kind));
+  for (const [i, one] of there.entries())
+    for (const side of ["x", "y", "width", "height"] as const)
+      expect(Math.abs(one[side] - outlines[i]![side]), `${one.kind}, ${side}`).toBeLessThanOrEqual(1);
+
+  // A list the server searches: "No file matches" is said once the server has answered, never before.
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  await page
+    .getByRole("dialog", { name: "Add a widget" })
+    .getByRole("button", { name: /^Shortcut to a file/ })
+    .click();
+  await page
+    .getByRole("dialog", { name: "Shortcut to a file" })
+    .getByRole("combobox", { name: "File" })
+    .click();
+  await page.keyboard.type("zzzz");
+  await expect(page.getByRole("status").filter({ hasText: "Searching…" })).toBeVisible();
+  await expect(page.getByText("No file matches.")).toBeHidden();
+  await expect(page.getByText("No file matches.")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Searching…" })).toBeHidden();
+});
+
+test("a right click on a widget offers what is done with it, and beside the widgets what is done with the page", async ({
+  page,
+}) => {
+  await open(page, "./pages/");
+  const menu = page.getByTestId("right-click");
+
+  // In the list of the pages, a page is opened from it.
+  await page.getByTestId("page-card").filter({ hasText: "My day" }).click({ button: "right" });
+  await menu.getByRole("menuitem", { name: "Open “My day”" }).click();
+
+  await tile(page, "Clock").click({ button: "right" });
+  await expect(menu).toContainText("Clock");
+  for (const name of ["Change this widget", "Arrange", "Remove from the page"])
+    await expect(menu.getByRole("menuitem", { name })).toBeVisible();
+  // Removing asks first, as its button does.
+  await menu.getByRole("menuitem", { name: "Remove from the page" }).click();
+  const sure = page.getByRole("dialog", { name: "Remove “Clock” from this page?" });
+  await sure.getByRole("button", { name: "Cancel" }).click();
+  await expect(tile(page, "Clock")).toBeVisible();
+
+  // Between two widgets: the page, by its name, and the buttons of its top.
+  const ask = (await tile(page, "Ask Bragnan").boundingBox())!;
+  await page.mouse.click(ask.x + ask.width + 6, ask.y + 40, { button: "right" });
+  await expect(menu).toContainText("My day");
+  for (const name of ["Share", "Settings", "Add a widget", "Arrange"])
+    await expect(menu.getByRole("menuitem", { name: new RegExp(`^${name}`) })).toBeVisible();
+  await menu.getByRole("menuitem", { name: /^Add a widget/ }).click();
+  await expect(page.getByRole("dialog", { name: "Add a widget" })).toBeVisible();
 });

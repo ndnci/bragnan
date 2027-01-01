@@ -1,5 +1,6 @@
 "use client";
 
+import { isAsking } from "@bragnan/client/asking";
 import { MOST_FILES, MOST_WORDS } from "@bragnan/client/guidance";
 import { groupModels, modelKey, type ChoosableModel } from "@bragnan/client/modelChoice";
 import type { Schemas } from "@bragnan/sdk";
@@ -263,6 +264,7 @@ function FilesField({
       }
       searchValue={search}
       onSearchChange={setSearch}
+      searching={isAsking(found)}
       // The server looked for the words already.
       filter={(option) => known.some((f) => f.id === option.value)}
       nothingFoundMessage={t("filesNone")}

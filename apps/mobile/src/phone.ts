@@ -33,6 +33,8 @@ const DEFAULTS = {
   timers: {} as Record<string, { ends?: number; left?: number }>,
   /** The folder that was left last in a widget of a page (ADR-0276); "" is all of the files. */
   folders: {} as Record<string, string>,
+  /** The kinds of the widgets of the pages opened last, in the order they are read: what is drawn while one is read again. */
+  shapes: {} as Record<string, string[]>,
 };
 export type Choices = typeof DEFAULTS;
 
@@ -77,6 +79,15 @@ export async function keepFolder(id: string, folder: string) {
   await loading;
   const others = Object.entries((choices ?? DEFAULTS).folders).filter(([one]) => one !== id);
   await choose({ folders: Object.fromEntries([...others, [id, folder]].slice(-10)) });
+}
+
+/** The kinds of the widgets of a page. Few pages are kept, and nothing is written when nothing changed. */
+export async function keepShape(id: string, kinds: string[]) {
+  await loading;
+  const { shapes } = choices ?? DEFAULTS;
+  if (shapes[id]?.join(" ") === kinds.join(" ")) return;
+  const others = Object.entries(shapes).filter(([one]) => one !== id);
+  await choose({ shapes: Object.fromEntries([...others, [id, kinds.slice(0, 40)]].slice(-6)) });
 }
 
 /** A page opens first on this instance, or no longer does. */

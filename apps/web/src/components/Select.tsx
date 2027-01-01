@@ -6,6 +6,7 @@ import {
   type ComboboxProps,
   type ComboboxStore,
   InputBase,
+  Loader,
   Pill,
   PillsInput,
   ScrollArea,
@@ -64,6 +65,8 @@ type Common = {
   /** The search, for a list whose options come from the server as someone types. */
   searchValue?: string;
   onSearchChange?: (search: string) => void;
+  /** The server has not answered the search yet: the list says that it is looking, never that nothing matches. */
+  searching?: boolean;
 };
 
 export type SelectProps = Common & {
@@ -105,6 +108,7 @@ export function Select({
   comboboxProps,
   searchValue,
   onSearchChange,
+  searching,
   startOpen,
   onClosed,
   ...field
@@ -166,7 +170,12 @@ export function Select({
           </span>
         </InputBase>
       </Combobox.Target>
-      <List list={list} chosen={value === null ? [] : [value]} nothing={nothingFoundMessage} />
+      <List
+        list={list}
+        chosen={value === null ? [] : [value]}
+        nothing={nothingFoundMessage}
+        searching={searching}
+      />
     </Combobox>
   );
 }
@@ -186,6 +195,7 @@ export function MultiSelect({
   comboboxProps,
   searchValue,
   onSearchChange,
+  searching,
   startOpen,
   onClosed,
   "aria-label": ariaLabel,
@@ -252,7 +262,7 @@ export function MultiSelect({
           </Pill.Group>
         </PillsInput>
       </Combobox.DropdownTarget>
-      <List list={list} chosen={value} nothing={nothingFoundMessage} full={full} />
+      <List list={list} chosen={value} nothing={nothingFoundMessage} full={full} searching={searching} />
     </Combobox>
   );
 }
@@ -344,7 +354,13 @@ function useList(
   };
 }
 
-function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; full?: boolean }) {
+function List(props: {
+  list: ListState;
+  chosen: string[];
+  nothing?: ReactNode;
+  full?: boolean;
+  searching?: boolean;
+}) {
   const t = useTranslations("common");
   const { list, chosen } = props;
   const option = (o: Option) => {
@@ -386,6 +402,7 @@ function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; f
           placeholder={t("searchList")}
           aria-label={t("searchList")}
           leftSection={<IconSearch size={14} aria-hidden="true" />}
+          rightSection={props.searching ? <Loader size={14} aria-hidden="true" /> : undefined}
           onKeyDown={(e) => {
             if (e.key === "Escape") list.store.focusTarget();
             // The list is drawn at the end of the page: Tab goes on from the field it belongs to.
@@ -413,7 +430,10 @@ function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; f
             </Combobox.Option>
           )}
           {list.shown.length === 0 && !list.typed && (
-            <Combobox.Empty>{props.nothing ?? t("noMatch")}</Combobox.Empty>
+            // While the server looks, nothing is said to be missing: it may be about to come.
+            <Combobox.Empty role="status" data-searching={props.searching || undefined}>
+              {props.searching ? t("searching") : (props.nothing ?? t("noMatch"))}
+            </Combobox.Empty>
           )}
         </ScrollArea.Autosize>
         {list.actions.length > 0 && (

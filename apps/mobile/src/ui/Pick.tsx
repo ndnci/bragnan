@@ -1,6 +1,6 @@
 /** Lists to choose from and dates, in a sheet at the bottom of the screen. */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useLocale, useTranslations } from "use-intl";
 import { addMonths, utc, weeksOf } from "@bragnan/client/calendar";
 import { fold } from "@bragnan/client/table";
@@ -132,6 +132,7 @@ export function PickFound({
   options,
   nothing,
   more,
+  searching,
   onSearch,
   onPick,
 }: {
@@ -140,6 +141,8 @@ export function PickFound({
   value: string;
   options: PickOption[];
   nothing: string;
+  /** The instance is being asked: said in the place of `nothing`, with what was typed and not asked yet. */
+  searching?: boolean;
   /** Another way to look for what is typed, at the end of the list. */
   more?: { label: string; run: () => void };
   /** What is typed, once the person has stopped for an instant. */
@@ -149,27 +152,36 @@ export function PickFound({
   const t = useTranslations("pick");
   const theme = useTheme();
   const [typed, setTyped] = useState("");
+  /** What the list was last asked for. */
+  const [asked, setAsked] = useState("");
   const said = useRef(onSearch);
   useEffect(() => {
     said.current = onSearch;
   });
   useEffect(() => {
-    const soon = setTimeout(() => said.current(typed.trim()), 250);
+    const soon = setTimeout(() => {
+      setAsked(typed.trim());
+      said.current(typed.trim());
+    }, 250);
     return () => clearTimeout(soon);
   }, [typed]);
+  const waits = searching !== undefined && (searching || typed.trim() !== asked);
   return (
     <Opener label={label} value={value} onClose={() => setTyped("")}>
       {(close) => (
         <>
-          <TextInput
-            value={typed}
-            onChangeText={setTyped}
-            autoFocus
-            placeholder={t("search")}
-            accessibilityLabel={t("search")}
-            placeholderTextColor={theme.muted}
-            style={[styles.search, { color: theme.text, borderColor: theme.line }]}
-          />
+          <View style={[styles.search, styles.found, { borderColor: theme.line }]}>
+            <TextInput
+              value={typed}
+              onChangeText={setTyped}
+              autoFocus
+              placeholder={t("search")}
+              accessibilityLabel={t("search")}
+              placeholderTextColor={theme.muted}
+              style={[styles.typed, { color: theme.text }]}
+            />
+            {waits && <ActivityIndicator size="small" color={theme.muted} />}
+          </View>
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.options}>
             {options.map((o) => (
               <Pressable
@@ -187,8 +199,16 @@ export function PickFound({
                 </View>
               </Pressable>
             ))}
-            {options.length === 0 && <Text style={[styles.text, { color: theme.muted }]}>{nothing}</Text>}
-            {more && (
+            {options.length === 0 && (
+              <Text
+                accessibilityLiveRegion="polite"
+                testID={waits ? "pick-searching" : undefined}
+                style={[styles.text, { color: theme.muted }]}
+              >
+                {waits ? t("searching") : nothing}
+              </Text>
+            )}
+            {more && !waits && (
               <Pressable accessibilityRole="button" onPress={more.run} style={styles.option}>
                 <Text style={[styles.text, { color: theme.accent }]}>{more.label}</Text>
               </Pressable>
@@ -360,6 +380,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   search: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
+  found: { flexDirection: "row", alignItems: "center", gap: 8 },
+  typed: { flex: 1, minHeight: 42, fontSize: 16, padding: 0 },
   options: { flexGrow: 0 },
   option: {
     minHeight: 48,

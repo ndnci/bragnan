@@ -15,7 +15,7 @@ import { useApi, useApp } from "@/state";
 import { FileMark } from "../FileMark";
 import type { IconName } from "../icons";
 import { Button, IconButton, Note } from "../kit";
-import { SkeletonRows } from "../Skeleton";
+import { TileSkeleton } from "./Waiting";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { Failed, Line, LINES, styles } from "./parts";
@@ -36,7 +36,7 @@ export function RequestsTile() {
   const ago = useAgo();
   const recent = useRecentRequests("", true);
   if (recent.isError && !recent.data) return <Failed error={recent.error} />;
-  if (!recent.data) return <SkeletonRows />;
+  if (!recent.data) return <TileSkeleton kind="requests" />;
   if (recent.data.length === 0) return <Note>{t("empty")}</Note>;
   return (
     <View>
@@ -66,7 +66,7 @@ export function FilesTile() {
     queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: { recent: true } } })),
   });
   if (found.isError && !found.data) return <Failed error={found.error} />;
-  if (!found.data) return <SkeletonRows />;
+  if (!found.data) return <TileSkeleton kind="files" />;
   if (found.data.files.length === 0) return <Note>{t("none")}</Note>;
   return (
     <View>
@@ -104,7 +104,7 @@ export function MailTile({ tone }: { tone: string }) {
     queryFn: () => unwrap(api.GET("/api/v1/mail/unread")),
   });
   if (mail.isError && !mail.data) return <Failed error={mail.error} />;
-  if (!mail.data) return <SkeletonRows />;
+  if (!mail.data) return <TileSkeleton kind="mail" />;
   const { messages, failed, accounts } = mail.data;
   if (accounts === 0) return <Note>{t("notYet")}</Note>;
   return (
@@ -137,7 +137,7 @@ export function RemindersTile({ tone }: { tone: string }) {
     queryFn: () => unwrap(api.GET("/api/v1/reminders")),
   });
   if (reminders.isError && !reminders.data) return <Failed error={reminders.error} />;
-  if (!reminders.data) return <SkeletonRows />;
+  if (!reminders.data) return <TileSkeleton kind="reminders" />;
   if (reminders.data.length === 0) return <Note>{t("none")}</Note>;
   const first = [...reminders.data].sort((a, b) => (a.next_at ?? "9").localeCompare(b.next_at ?? "9"));
   return (
@@ -178,7 +178,7 @@ export function BirthdaysTile({ tone }: { tone: string }) {
     queryFn: () => unwrap(api.GET("/api/v1/people/birthdays", { params: { query: { days: 60 } } })),
   });
   if (list.isError && !list.data) return <Failed error={list.error} />;
-  if (!list.data) return <SkeletonRows />;
+  if (!list.data) return <TileSkeleton kind="birthdays" />;
   if (list.data.length === 0) return <Note>{t("none")}</Note>;
   const today = localDay(new Date());
   return (
@@ -220,7 +220,7 @@ export function GoalsTile({ tone }: { tone: string }) {
     queryFn: () => unwrap(api.GET("/api/v1/goals")),
   });
   if (goals.isError && !goals.data) return <Failed error={goals.error} />;
-  if (!goals.data) return <SkeletonRows />;
+  if (!goals.data) return <TileSkeleton kind="goals" />;
   const under = goals.data.goals.filter((g) => g.state !== "reached" && g.state !== "stopped");
   if (under.length === 0) return <Note>{t("goals.none")}</Note>;
   return (
@@ -342,7 +342,7 @@ export function SpendingTile({ tone }: { tone: string }) {
   });
   const failed = usage.error ?? budgets.error;
   if (failed && !(usage.data && budgets.data)) return <Failed error={failed} />;
-  if (!usage.data || !budgets.data) return <SkeletonRows />;
+  if (!usage.data || !budgets.data) return <TileSkeleton kind="spending" />;
   const { currency } = budgets.data;
   const today = localDay(new Date());
   const month = usage.data.filter((d) => d.day.startsWith(today.slice(0, 7)));
@@ -422,7 +422,7 @@ export function HealthTile({ tone }: { tone: string }) {
       </View>
     );
   if (found.isError && !found.data) return <Failed error={found.error} />;
-  if (!found.data) return <SkeletonRows />;
+  if (!found.data) return <TileSkeleton kind="health" />;
   const said = (measure: Measure, v: number) => {
     if (measure === "sleep") {
       const m = Math.round(v);
@@ -479,7 +479,7 @@ export function BankTile() {
     queryFn: () => unwrap(api.GET("/api/v1/bank")),
   });
   if (bank.isError && !bank.data) return <Failed error={bank.error} />;
-  if (!bank.data) return <SkeletonRows />;
+  if (!bank.data) return <TileSkeleton kind="bank" />;
   if (bank.data.accounts.length === 0) return <Note>{t("notYet")}</Note>;
   return (
     <View>
