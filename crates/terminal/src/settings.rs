@@ -97,6 +97,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "it proposes better automations and repairs programs that fail: true or false",
     ),
     (
+        "tested-code",
+        "preferences.tested_code",
+        "code it writes to be kept comes with tests, which it runs: true or false",
+    ),
+    (
         "sort-files",
         "preferences.sort_files",
         "what Bragnan makes and what you send it go to a folder each: true or false",

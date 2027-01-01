@@ -377,6 +377,7 @@ weather|on|||Weather|The weather of a city on a page, read at Open-Meteo, which 
 maps|on|||Maps and places|Bragnan looks for real places in OpenStreetMap and shows them on a map whose streets open after a click
 tasks_alone|on|||Tasks done alone|The assistant begins by itself the tasks people leave to it, and tells them when they can read the result
 automation_care|on|||Automations that improve|The assistant proposes better automations after a few runs, and repairs their programs when they fail
+tested_code|on|||Code given with its tests|Code the assistant writes to be kept comes with tests, which it runs before it says that it works
 goals|on|||Goals|The assistant keeps at what a person wants to reach, turn after turn, until it is done or they are needed
 linked_notes|on|||Linked notes and comments|Notes name each other between double brackets and show which ones name them, and people write comments beside a file
 write_together|on|||Writing together|In a shared space, several people write in the same text file at the same time, each seeing what the others type

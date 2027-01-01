@@ -34,6 +34,11 @@
     "file": "crates/memory/src/extract.rs",
     "find": "MAX_INPUT_BYTES: usize = "
   },
+  "testRepairs": {
+    "value": 3,
+    "file": "crates/agent/src/tested_code.rs",
+    "find": "MOST_REPAIRS: usize = "
+  },
   "answerCorrections": {
     "value": 3,
     "file": "crates/agent/src/self_check.rs",

@@ -7,6 +7,7 @@ import {
   IconCode,
   IconInfinity,
   IconPlayerPlay,
+  IconTestPipe,
   IconTrash,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -110,17 +111,49 @@ function Facts({ v }: { v: AutomationScript }) {
   );
 }
 
-/** The program itself, folded: the person can read every line before approving. */
+/** The program itself and its tests, each folded: the person can read every line before approving. */
 function Program({ v, open = false }: { v: AutomationScript; open?: boolean }) {
   const t = useTranslations("automations.script");
   return (
-    <details open={open}>
-      <summary className="flex cursor-pointer items-center gap-1 text-xs text-muted">
-        <IconCode size={14} aria-hidden="true" />
-        {t("showProgram", { language: v.language === "node" ? "Node.js" : "Python" })}
-      </summary>
-      <ProgramText text={v.code} language={v.language} />
-    </details>
+    <>
+      <details open={open}>
+        <summary className="flex cursor-pointer items-center gap-1 text-xs text-muted">
+          <IconCode size={14} aria-hidden="true" />
+          {t("showProgram", { language: v.language === "node" ? "Node.js" : "Python" })}
+        </summary>
+        <ProgramText text={v.code} language={v.language} />
+      </details>
+      {v.tests && (
+        <details data-testid="script-tests">
+          <summary className="flex cursor-pointer items-center gap-1 text-xs text-muted">
+            <IconTestPipe size={14} aria-hidden="true" />
+            {t("showTests")}
+          </summary>
+          <ProgramText text={v.tests} language={v.language} />
+        </details>
+      )}
+    </>
+  );
+}
+
+type Checks = { ran: number; failed?: string[]; log?: string };
+
+/** How the checks written with the program ended; what they printed is worth reading when one failed. */
+function Checked({ checks }: { checks: Checks }) {
+  const t = useTranslations("automations.script");
+  const failed = checks.failed ?? [];
+  const passed = checks.ran > 0 && failed.length === 0;
+  return (
+    <div className="flex flex-col gap-1 text-xs" data-testid="script-checks">
+      <p className="m-0">
+        {passed
+          ? t("checks.passed", { count: checks.ran })
+          : checks.ran === 0
+            ? t("checks.none")
+            : t("checks.failed", { count: failed.length, all: checks.ran })}
+      </p>
+      {!passed && checks.log && <Terminal title={t("checks.log")} text={checks.log} />}
+    </div>
   );
 }
 
@@ -129,7 +162,9 @@ function TestResult({ v }: { v: AutomationScript }) {
   const th = useTranslations("automations.history");
   const used = useUsed();
   const test = v.test as
-    { ok?: boolean; log?: string; would?: (Use & { with: string })[] } | null | undefined;
+    | { ok?: boolean; log?: string; would?: (Use & { with: string })[]; tests?: Checks | null }
+    | null
+    | undefined;
   if (!test) {
     return (
       <InfoBadge info={t("untestedInfo")} size="xs" variant="light" color="gray">
@@ -147,6 +182,7 @@ function TestResult({ v }: { v: AutomationScript }) {
       >
         {test.ok ? t("tested") : t("testFailed")}
       </InfoBadge>
+      {test.tests && <Checked checks={test.tests} />}
       {test.would && test.would.length > 0 && (
         <div className="mb-1 text-xs" data-testid="script-would">
           <p className="m-0">{t("uses.would")}</p>

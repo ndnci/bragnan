@@ -14863,8 +14863,10 @@ export interface components {
             /** @description `pending` (waits for the person), `approved` (runs), `rejected` or `superseded`. */
             status: string;
             summary: string;
-            /** @description The assistant's last test run: `{ok, ending, log, at}`. */
+            /** @description The assistant's last test run: `{ok, ending, log, at, tests?}`; `tests` says how those written with it ended. */
             test?: Record<string, never> | null;
+            /** @description The tests written with it, in the same language. */
+            tests?: string | null;
             uses: components["schemas"]["AutomationUse"][];
             /** Format: int32 */
             version: number;
@@ -22009,6 +22011,7 @@ export interface components {
             steps_open: boolean;
             /** @description The tasks left to the assistant are begun by it (ADR-0163). */
             tasks_alone: boolean;
+            tested_code: boolean;
             /**
              * @description The time zone was guessed when the account was made (by the installer, or for a company account): a client sets
              *     the one of the device, without asking.
@@ -26280,6 +26283,7 @@ export interface components {
             sphere?: string | null;
             steps_open?: boolean | null;
             tasks_alone?: boolean | null;
+            tested_code?: boolean | null;
             /** @description The time zone of a device not to follow, empty for none. */
             timezone_kept?: string | null;
             together?: boolean | null;

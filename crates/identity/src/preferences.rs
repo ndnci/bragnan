@@ -64,6 +64,8 @@ pub struct Preferences {
     pub tasks_alone: bool,
     /// The assistant looks after their automations: it proposes better ones and repairs programs (ADR-0194).
     pub automation_care: bool,
+    /// Code their assistant writes to be kept is given with its tests (ADR-0294).
+    pub tested_code: bool,
     /// What it makes and what is sent to it go to a folder each, when nothing else says where (ADR-0228).
     pub sort_files: bool,
     /// The limits that stop their requests again and again: better ones are proposed (ADR-0223).
@@ -215,6 +217,7 @@ impl Default for Preferences {
             corrections_drafts: true,
             tasks_alone: true,
             automation_care: true,
+            tested_code: true,
             sort_files: true,
             corrections_limits: true,
             go_on_alone: 0,
@@ -314,6 +317,8 @@ pub struct PreferencesUpdate {
     pub tasks_alone: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub automation_care: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tested_code: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sort_files: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]

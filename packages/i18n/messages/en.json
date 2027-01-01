@@ -3903,6 +3903,12 @@
     "help": "After {$automationAnswers} answers, or {$automationFailures} failures in a row. Nothing changes before you accept it. Each look is one short request to your model and counts in your budget.",
     "open": "See my automations"
   },
+  "testedCode": {
+    "title": "Code given with its tests",
+    "about": "When Bragnan writes a program, an app, a script or changes a project, it also writes small checks of what the code must do, and runs them before it says that it works.",
+    "label": "Write tests with the code, and run them",
+    "help": "The first try only shows what happens today. These checks look at the rest, such as the next day or something that is missing. Writing takes longer, sometimes twice as long. When a check fails, Bragnan corrects the code up to {$testRepairs} times, then says what still fails. A quick calculation has none."
+  },
   "secondOpinion": {
     "title": "A second opinion",
     "about": "Some actions run without asking you: sending an email where Bragnan acts freely, or what you allowed for good. Just before, a short request to your model compares the action with what you asked. When it does not fit, Bragnan asks you and says why. It can only make Bragnan ask more, never less.",
@@ -5520,6 +5526,13 @@
       "withoutAsking": "Without asking you:",
       "permission": "{label}, {count, plural, one {once a day} other {up to # times a day}}",
       "showProgram": "Read the program ({language})",
+      "showTests": "Read its tests",
+      "checks": {
+        "passed": "{count, plural, one {The check written with it passed.} other {The # checks written with it passed.}}",
+        "failed": "{count, plural, one {# check did not pass out of {all}.} other {# checks did not pass out of {all}.}}",
+        "none": "The checks written with it could not start.",
+        "log": "What the checks printed"
+      },
       "untested": "Not tested",
       "untestedInfo": "Bragnan has not run this version yet. You can still read it and approve it.",
       "tested": "Test passed",
@@ -13881,7 +13894,7 @@
       "app_authoring_guide": "Reads the guide to writing a Bragnan app before making one for you: the files, what an app may do, its interface and a complete example. It changes nothing.",
       "app_catalog_install": "Installs an app from the catalog for you. You see the exact list of permissions it asks for and approve it before anything is installed.",
       "app_catalog_search": "Looks in the app catalog for an app that does what you need, with its description, its newest version and whether you have it already. It installs nothing.",
-      "app_draft_build": "Checks an app it is writing for you, runs its tests in isolation and takes pictures of its interface. Errors come back so that the app can be corrected; nothing is installed.",
+      "app_draft_build": "Checks an app it is writing for you, runs its tests in isolation and takes pictures of its interface. Errors come back so that the app can be corrected; nothing is installed. Each tool of the app needs a test, unless you turned off code given with its tests.",
       "app_draft_install": "Installs an app it wrote, for you alone and marked as a draft, once its tests pass. You see the permissions the app asks for and approve them first.",
       "app_draft_publish": "Sends an app made with you to the public catalog, signed with your publisher key. Reviewers check it before anyone else can install it, an app holding something that looks like a secret is refused, and you approve each submission.",
       "app_draft_read": "Lists the apps being written for you, or reads the files of one and the result of its last tests.",
@@ -13913,7 +13926,7 @@
       "change_automation": "Changes the name, the request, the time or the words of an automation, whether you hear only of what is new, whether it goes past the limits of one request, or pauses it and turns it on again. You see what it was and what it becomes, and approve each change before it is made. It never approves a program and never accepts for you a change that Bragnan proposes.",
       "finish_later": "An automation that has to wait for a better time, such as the morning, takes its work up again then, within {$putOffDays} days. It keeps the same permissions and the same budget, and never creates another automation. The same work can be put off {$putOffTimes} times in a row. What waits is in the history of the automation, where you can start it now or cancel it.",
       "set_morning_brief": "Sets the time and the days of your morning brief, what it looks at (calendar, tasks, reminders, email, the inbox of Bragnan), what you want more, and whether it goes past the limits of one request, or pauses it. There is one for each person. You approve each change before it applies, and each brief is a request to your model. It never removes your brief or its history: you do it on its screen.",
-      "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. It can also use Bragnan by itself: read or fill one of your tables, create a task, read a file, call a service you connected. Each of these is listed on the card you approve, with how many times a day for what leaves Bragnan, and it can do nothing else: never delete for good, pay, open your vault or change your settings. You read the program and approve it before it ever runs.",
+      "create_automation_script": "Writes a small program that watches something for you, such as a price, a stock or new job offers, and runs by itself on a schedule. It runs in isolation and reaches only the sites listed. When it needs installed software, files that stay or more than a minute, it runs beside your workshop, which it can read and never change. It can also use Bragnan by itself: read or fill one of your tables, create a task, read a file, call a service you connected. Each of these is listed on the card you approve, with how many times a day for what leaves Bragnan, and it can do nothing else: never delete for good, pay, open your vault or change your settings. You read the program and approve it before it ever runs. It comes with small checks of what it must do, which you can read too.",
       "create_credential": "Prepares a new account on a site: makes a strong password on the server and keeps the login in your vault. The model never sees the password; it can only have it filled in on that site.",
       "create_reminder": "Reminds you of something at the time you give, once or every day, weekday, week or month. It arrives under Reminders, and on your phone and chats when they are connected.",
       "create_task": "Adds a task for you, with notes, a date, a priority, a list, labels, a reminder or a parent task. A task you did not ask for is only proposed: it waits in your inbox until you accept it.",
@@ -13980,7 +13993,7 @@
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
       "request_feature": "When your request needs something that is off or not set up here (running code, internet access for programs, the browser, apps in Rust, the workshop, web search, voice, a chat app, a science kit), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns a feature of the code sandbox on for everyone on this Bragnan; for the others, it gives you the link to their screen. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
-      "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. What it uses in Bragnan is read for real, and never changed nor sent: you see what it would have done. Nobody is notified and nothing is kept.",
+      "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. Nobody is notified and nothing is kept. Small checks are then written with the program and kept with it. They reach no site, and run without asking you.",
       "update_automation_script": "Writes a new version of the program of an automation. It waits for your approval, and the version you approved before keeps running until then.",
       "update_plan": "Writes the steps of a longer task, which you follow on screen, and ticks them off or changes them as the work goes on. It acts on nothing else.",
       "update_task": "Changes one of your tasks: title, notes, status, priority, date, progress or list. A task that waits for others cannot be marked done before them.",
@@ -15287,6 +15300,12 @@
         "about": "The assistant looks at what people's automations gave them: it proposes a better request or a calmer schedule after a few runs, and writes a corrected version of a program that keeps failing. Nothing changes before they accept.",
         "value_on": "On: better automations are proposed, and programs that fail are repaired",
         "value_off": "Off: an automation changes only when its owner changes it or asks for it"
+      },
+      "feature_tested_code": {
+        "name": "Code given with its tests",
+        "about": "The assistant writes small checks with the code it makes to be kept, and runs them before it says that it works. Each person can turn it off for theirs.",
+        "value_on": "On: code comes with its tests",
+        "value_off": "Off: nobody is given tests unless they ask"
       },
       "feature_goals": {
         "name": "Goals",

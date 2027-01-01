@@ -457,7 +457,10 @@ fn may(v: &Value) -> Vec<String> {
         )
     }));
     lines.push(match v["test"]["ok"].as_bool() {
-        Some(true) => "Test: passed".to_owned(),
+        Some(true) => match v["test"]["tests"]["ran"].as_u64() {
+            Some(n) => format!("Test: passed, and the {n} checks written with it too"),
+            None => "Test: passed".to_owned(),
+        },
         Some(false) => "Test: failed".to_owned(),
         None => "Test: none".to_owned(),
     });
@@ -528,6 +531,10 @@ pub async fn answer(client: &mut Client, said: &str, how: Answer, yes: bool, out
         }
         eprintln!("{}\n\n{}\n", clean(text(v, "summary")), may(v).join("\n"));
         eprintln!("{}\n", shown.join("\n"));
+        if let Some(tests) = v["tests"].as_str() {
+            let shown: Vec<String> = tests.lines().map(clean).collect();
+            eprintln!("Its tests:\n\n{}\n", shown.join("\n"));
+        }
         let question = match how {
             Answer::Always => {
                 "Approve this program, and let the next versions run without asking you, as long as their test \

@@ -123,6 +123,7 @@ impl World {
         let draft = Draft {
             language: "python".into(),
             code: "print(1)".into(),
+            tests: None,
             sites: vec![],
             summary: "Keeps the reading list.".into(),
             wake_prompt: None,

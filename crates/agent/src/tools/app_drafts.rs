@@ -14,9 +14,10 @@ use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Registry, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::app_build::{self, Builder};
 use crate::app_review;
+use crate::tested_code;
 
 pub const GUIDE: &str = "app_authoring_guide";
 pub const WRITE: &str = "app_draft_write";
@@ -401,9 +402,28 @@ impl Tool for Build {
         &BUILD_DEF
     }
 
-    fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+    fn call(&self, _ctx: ToolCtx, _args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async { Err(ToolError::Failed("It is called among the others.".into())) })
+    }
+
+    fn call_among<'a>(
+        &'a self,
+        ctx: ToolCtx,
+        args: Value,
+        tools: &'a Registry,
+    ) -> BoxFuture<'a, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let id = draft_id(&args)?;
+            let without = drafts::untested(&drafts::get(&ctx.db, ctx.scope, id).await.map_err(not_found)?);
+            if !without.is_empty() {
+                let mut tx = ctx.db.scoped(ctx.scope).await?;
+                if tested_code::on(&mut tx, tools).await? {
+                    return Err(ToolError::Invalid(format!(
+                        "no test calls {}: write them in tests.json (in src/lib.rs, in Rust), as {GUIDE} says, then build again",
+                        without.join(", ")
+                    )));
+                }
+            }
             let report = app_build::build(&ctx.db, ctx.scope, &self.0.builder, id, &ctx.cancel)
                 .await
                 .map_err(not_found)?;

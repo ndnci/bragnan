@@ -102,6 +102,9 @@ pub struct Draft {
     /// `python` or `node`.
     pub language: String,
     pub code: String,
+    /// The tests written with it ([`crate::tested`]).
+    #[serde(default)]
+    pub tests: Option<String>,
     /// Host names the program may reach (no wildcard, no address, no port).
     #[serde(default)]
     pub sites: Vec<String>,
@@ -130,6 +133,8 @@ pub struct Version {
     pub version: i32,
     pub language: String,
     pub code: String,
+    /// The tests written with it, in the same language.
+    pub tests: Option<String>,
     pub sites: Vec<String>,
     pub summary: String,
     pub wake_prompt: Option<String>,
@@ -143,7 +148,7 @@ pub struct Version {
     pub minutes: i16,
     /// `pending` (waits for the person), `approved` (runs), `rejected` or `superseded`.
     pub status: String,
-    /// The assistant's last test run: `{ok, ending, log, at}`.
+    /// The assistant's last test run: `{ok, ending, log, at, tests?}`; `tests` says how those written with it ended.
     #[schema(value_type = Option<Object>)]
     pub test: Option<Value>,
     /// Why Bragnan wrote it, when nobody asked: the program failed (ADR-0194).
@@ -161,7 +166,7 @@ impl Version {
     }
 }
 
-const COLUMNS: &str = "id, automation_id, version, language, code, sites, summary, wake_prompt,
+const COLUMNS: &str = "id, automation_id, version, language, code, tests, sites, summary, wake_prompt,
     max_wakes_per_day, permissions, uses, place, minutes, status, test, reason, created_at, decided_at";
 
 fn fe(field: &str, code: &str) -> FieldError {
@@ -199,6 +204,18 @@ pub fn normalize_site(site: &str) -> Option<String> {
     ok.then_some(host)
 }
 
+/// The tests of a program: none when there is nothing in them.
+fn tests_of(tests: Option<&str>, errors: &mut Vec<FieldError>) -> Option<String> {
+    let tests = tests.map(str::trim_end).filter(|t| !t.trim().is_empty())?;
+    if tests.chars().count() > MAX_CODE {
+        errors.push(fe("tests", "too_long"));
+    }
+    if bragnan_core::redact::looks_like_secret(tests) {
+        errors.push(fe("tests", "secret"));
+    }
+    Some(tests.to_owned())
+}
+
 /// Checks a draft and returns its normalized form; every problem is reported.
 pub fn check(d: &Draft) -> Result<Draft, Error> {
     let mut errors = Vec::new();
@@ -211,6 +228,7 @@ pub fn check(d: &Draft) -> Result<Draft, Error> {
     } else if code.chars().count() > MAX_CODE {
         errors.push(fe("code", "too_long"));
     }
+    let tests = tests_of(d.tests.as_deref(), &mut errors);
     let mut sites = Vec::new();
     for s in &d.sites {
         match normalize_site(s) {
@@ -289,6 +307,7 @@ pub fn check(d: &Draft) -> Result<Draft, Error> {
     Ok(Draft {
         language: d.language.clone(),
         code,
+        tests,
         sites,
         summary,
         wake_prompt,
@@ -334,8 +353,8 @@ async fn insert_version(
     let uses = serde_json::to_value(&d.uses).map_err(Error::internal)?;
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "INSERT INTO automation_scripts (id, tenant_id, user_id, automation_id, version, language, code, sites, summary,
-            wake_prompt, max_wakes_per_day, permissions, reason, place, minutes, uses)
-         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING {COLUMNS}"
+            wake_prompt, max_wakes_per_day, permissions, reason, place, minutes, uses, tests)
+         VALUES ($1, app_tenant(), app_user(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING {COLUMNS}"
     )))
     .bind(Uuid::now_v7())
     .bind(automation_id)
@@ -351,6 +370,7 @@ async fn insert_version(
     .bind(d.place)
     .bind(d.minutes.unwrap_or(1))
     .bind(uses)
+    .bind(&d.tests)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
@@ -703,6 +723,22 @@ pub async fn record_test(tx: &mut Tx, version_id: Uuid, test: &Value) -> Result<
     Ok(())
 }
 
+/// Keeps the tests written for a version with it (ADR-0294): its code does not change, nor what the person approved.
+pub async fn keep_tests(tx: &mut Tx, version_id: Uuid, tests: &str) -> Result<(), Error> {
+    let mut errors = Vec::new();
+    let tests = tests_of(Some(tests), &mut errors);
+    if !errors.is_empty() {
+        return Err(Error::validation(errors));
+    }
+    sqlx::query("UPDATE automation_scripts SET tests = $2 WHERE id = $1")
+        .bind(version_id)
+        .bind(tests)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
 /// Changes only when a script automation runs (the person, from the panel): the program and its
 /// permissions stay approved. Schedules more frequent than [`MIN_INTERVAL_MINUTES`] are refused.
 pub async fn set_schedule(
@@ -914,6 +950,7 @@ mod tests {
         Draft {
             language: "python".into(),
             code: "print(1)".into(),
+            tests: None,
             sites: vec![
                 "https://www.shop.example/ps5?x=1".into(),
                 "api.shop.example".into(),

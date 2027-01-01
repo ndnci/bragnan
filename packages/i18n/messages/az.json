@@ -3903,6 +3903,12 @@
     "help": "{$automationAnswers} cavabdan və ya ardıcıl {$automationFailures} uğursuzluqdan sonra. Siz qəbul etməyincə heç nə dəyişmir. Hər baxış modelinizə bir qısa sorğudur və büdcənizdə sayılır.",
     "open": "Avtomatlaşdırmalarımı gör"
   },
+  "testedCode": {
+    "title": "Testləri ilə birlikdə verilən kod",
+    "about": "Bragnan proqram, tətbiq, skript yazdıqda və ya layihəni dəyişdirdikdə, kodun nə etməli olduğuna dair kiçik yoxlamalar da yazır və işlədiyini söyləməzdən əvvəl onları işə salır.",
+    "label": "Testləri kodla birlikdə yazın və işə salın",
+    "help": "İlk sınaq yalnız bu gün baş verənləri göstərir. Bu yoxlamalar qalanına baxır, məsələn, növbəti günə və ya çatışmayan məlumata. Yazmaq daha uzun, bəzən iki dəfə uzun çəkir. Yoxlama uğursuz olduqda, Bragnan kodu {$testRepairs} dəfəyə qədər düzəldir, sonra hələ nəyin uğursuz olduğunu deyir. Sürətli hesablamada yoxlama olmur."
+  },
   "secondOpinion": {
     "title": "İkinci rəy",
     "about": "Bəzi hərəkətlər sizdən soruşmadan icra olunur: Bragnan'ın sərbəst hərəkət etdiyi e-poçt göndərmək və ya yaxşılığa icazə verdiyiniz şeylər. Dərhal əvvəl, modelinizə qısa bir sorğu hərəkəti sizin istədiyinizlə müqayisə edir. Uyğun gəlmədikdə, Bragnan sizdən soruşur və səbəbini deyir. Bu, yalnız Bragnan'ın daha çox soruşmasına səbəb ola bilər, heç vaxt az deyil.",
@@ -5520,6 +5526,13 @@
       "withoutAsking": "Sizdən soruşmadan:",
       "permission": "{label}, {count, plural, one {gündə bir dəfə} other {gündə # dəfəyə qədər}}",
       "showProgram": "Proqramı oxu ({language})",
+      "showTests": "Testlərini oxuyun",
+      "checks": {
+        "passed": "{count, plural, one {Onunla birlikdə yazılmış yoxlama keçdi.} other {Onunla birlikdə yazılmış # yoxlama keçdi.}}",
+        "failed": "{count, plural, one {{all} yoxlamadan # yoxlama keçmədi.} other {{all} yoxlamadan # yoxlama keçmədi.}}",
+        "none": "Onunla birlikdə yazılmış yoxlamalar başlaya bilmədilər.",
+        "log": "Yoxlamaların çap etdikləri"
+      },
       "untested": "Test edilməyib",
       "untestedInfo": "Bragnan bu versiyanı hələ işə salmayıb. Siz hələ də oxuyub təsdiq edə bilərsiniz.",
       "tested": "Test keçdi",
@@ -13881,7 +13894,7 @@
       "app_authoring_guide": "Sizin üçün Bragnan tətbiqi yazmazdan əvvəl onu yazmaq üçün bələdçini oxuyur: fayllar, tətbiqin nə edə biləcəyi, interfeysi və tam bir nümunə. Heç nəyi dəyişmir.",
       "app_catalog_install": "Sizin üçün kataloqdan tətbiq quraşdırır. İstədiyi icazələrin dəqiq siyahısını görür və heç nə quraşdırılmamışdan əvvəl təsdiq edirsiniz.",
       "app_catalog_search": "Ehtiyacınız olanı edən tətbiq üçün tətbiq kataloqunda axtarır, təsviri, ən son versiyası və artıq sizdə olub-olmaması ilə. Heç nə quraşdırmır.",
-      "app_draft_build": "Sizin üçün yazdığı tətbiqi yoxlayır, testlərini təcrid olunmuş şəkildə işlədir və interfeysinin şəkillərini çəkir. Səhvlər qayıdır ki, tətbiq düzəldilə bilsin; heç nə quraşdırılmır.",
+      "app_draft_build": "Sizin üçün yazdığı tətbiqi yoxlayır, testlərini təcrid olunmuş şəkildə işlədir və interfeysinin şəkillərini çəkir. Səhvlər qayıdır ki, tətbiq düzəldilə bilsin; heç nə quraşdırılmır. Tətbiqin hər aləti üçün test lazımdır, əgər kodun testləri ilə verilməsini söndürməmisinizsə.",
       "app_draft_install": "Yazdığı tətbiqi, testlər keçdikdən sonra, yalnız sizin üçün və qaralama kimi qeyd edərək quraşdırır. Tətbiqin istədiyi icazələri görür və əvvəlcə onları təsdiq edirsiniz.",
       "app_draft_publish": "Sizinlə hazırlanmış tətbiqi ictimai kataloqa göndərir, naşir açarınızla imzalanmışdır. Rəyçilər onu başqaları quraşdırmazdan əvvəl yoxlayır, sirr kimi görünən bir şey saxlayan tətbiq rədd edilir və hər təqdimatı siz təsdiq edirsiniz.",
       "app_draft_read": "Sizin üçün yazılan tətbiqləri siyahıya alır və ya birinin fayllarını və son sınaqlarının nəticəsini oxuyur.",
@@ -13913,7 +13926,7 @@
       "change_automation": "Avtomatlaşdırmanın adını, sorğusunu, vaxtını və ya sözlərini, yalnız yeni olanı eşitmək istədiyinizi, bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə salıb yenidən işə saldığını dəyişir. Onun nə olduğunu və nəyə çevrildiyini görürsünüz və hər dəyişikliyi edilməzdən əvvəl təsdiq edirsiniz. O, heç vaxt proqramı təsdiq etmir və Bragnanın təklif etdiyi dəyişikliyi sizin adınızdan qəbul etmir.",
       "finish_later": "Daha əlverişli vaxtı, məsələn, səhəri gözləməli olan avtomatlaşdırma işini həmin vaxt {$putOffDays} gün ərzində yenidən götürür. O, eyni icazələri və eyni büdcəni saxlayır və heç vaxt başqa avtomatlaşdırma yaratmır. Eyni iş ardıcıl olaraq {$putOffTimes} dəfə təxirə salına bilər. Gözləyən iş avtomatlaşdırmanın tarixçəsində olur, orada onu indi başlada və ya ləğv edə bilərsiniz.",
       "set_morning_brief": "Səhər brifinqinizin vaxtını və günlərini, nəyə baxdığını (təqvim, tapşırıqlar, xatırlatmalar, e-poçt, Bragnanın gələnlər qutusu), nədən daha çox istədiyinizi və bir sorğunun hüdudlarını aşıb-aşmadığını və ya onu fasiləyə saldığını təyin edir. Hər şəxs üçün biri var. Hər dəyişikliyi tətbiq olunmazdan əvvəl təsdiq edirsiniz və hər brifinq modelinizə bir sorğudur. O, heç vaxt brifinqinizi və ya onun tarixçəsini silmir: bunu onun ekranında siz edirsiniz.",
-      "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. O, həmçinin Bragnan-dan özü istifadə edə bilər: cədvəllərinizdən birini oxuya və ya doldura, tapşırıq yarada, fayl oxuya, qoşduğunuz xidmətə müraciət edə bilər. Bunların hər biri təsdiq etdiyiniz kartda göstərilir, Bragnan-dan çıxanlar üçün gündə neçə dəfə olduğu da yazılır və o, başqa heç nə edə bilməz: heç vaxt həmişəlik silmir, ödəniş etmir, seyfinizi açmır və parametrlərinizi dəyişmir. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz.",
+      "create_automation_script": "Sizin üçün nəyisə, məsələn, qiyməti, ehtiyatı və ya yeni iş təkliflərini izləyən və cədvəl üzrə özü işləyən kiçik proqram yazır. O, təcrid olunmuş şəkildə işləyir və yalnız sadalanan saytlara çatır. Quraşdırılmış proqram təminatına, qalan fayllara və ya bir dəqiqədən çox vaxta ehtiyac olduqda, emalatxananızın yanında işləyir; onu oxuya bilir, lakin heç vaxt dəyişdirə bilməz. O, həmçinin Bragnan-dan özü istifadə edə bilər: cədvəllərinizdən birini oxuya və ya doldura, tapşırıq yarada, fayl oxuya, qoşduğunuz xidmətə müraciət edə bilər. Bunların hər biri təsdiq etdiyiniz kartda göstərilir, Bragnan-dan çıxanlar üçün gündə neçə dəfə olduğu da yazılır və o, başqa heç nə edə bilməz: heç vaxt həmişəlik silmir, ödəniş etmir, seyfinizi açmır və parametrlərinizi dəyişmir. Proqramı işləməzdən əvvəl oxuyursunuz və təsdiq edirsiniz. Nə etməli olduğuna dair kiçik yoxlamalarla gəlir, onları siz də oxuya bilərsiniz.",
       "create_credential": "Saytda yeni hesab hazırlayır: serverdə güclü şifrə yaradır və girişi anbarınızda saxlayır. Model şifrəni heç vaxt görmür; onu yalnız həmin saytda doldurula bilər.",
       "create_reminder": "Verdiyiniz vaxtda sizə bir şeyi xatırladır, bir dəfə və ya hər gün, iş günü, həftə və ya ay. Xatırlatmalar altında gəlir və telefonunuza və söhbətlərinizə bağlı olduqda gəlir.",
       "create_task": "Sizin üçün tapşırıq əlavə edir, qeydlər, tarix, prioritet, siyahı, etiketlər, xatırlatma və ya ana tapşırıq ilə. İstəmədiyiniz tapşırıq yalnız təklif olunur: onu qəbul edənədək gələnlər qutunuzda gözləyir.",
@@ -13980,7 +13993,7 @@
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
       "request_feature": "Sorğunuz burada söndürülmüş və ya qurulmamış bir şeyə ehtiyac duyduğunda (kod işlətmə, proqramlar üçün internet girişi, brauzer, Rust tətbiqləri, emalatxana, veb axtarış, səs, söhbət tətbiqi, elm dəsti), təslim olmaq əvəzinə onu tələb edir. Siz hər dəfə təsdiqləyirsiniz. Əgər administratorsunuzsa, təsdiqləmək kod qum qutusunun bir xüsusiyyətini bu Bragnandakı hər kəs üçün aktiv edir; digərləri üçün sizə onların ekranının linkini verir. Əgər deyilsinizsə, administratorlarınız səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə heç nəyi aktiv edə bilməz.",
-      "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Bragnan-da istifadə etdikləri həqiqətən oxunur, amma heç vaxt dəyişdirilmir və göndərilmir: nə etmiş olacağını görürsünüz. Heç kimə xəbər verilmir və heç nə saxlanmır.",
+      "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Heç kimə xəbər verilmir və heç nə saxlanmır. Sonra proqramla birlikdə kiçik yoxlamalar yazılır və onunla saxlanılır. Onlar heç bir sayta daxil olmur və sizdən soruşmadan işə salınır.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır. Təsdiqinizi gözləyir və əvvəl təsdiq etdiyiniz versiya o vaxta qədər işləməyə davam edir.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır, siz onu ekranda izləyir və iş davam etdikcə onları işarələyir və ya dəyişirsiniz. Başqa heç nəyə təsir etmir.",
       "update_task": "Tapşırıqlarınızdan birini dəyişir: başlıq, qeydlər, status, prioritet, tarix, irəliləyiş və ya siyahı. Başqalarını gözləyən tapşırıq onlardan əvvəl tamamlanmış kimi qeyd oluna bilməz.",
@@ -15287,6 +15300,12 @@
         "about": "Köməkçi insanların avtomatlaşdırmalarının onlara nə verdiyinə baxır: bir neçə işləmədən sonra daha yaxşı sorğu və ya daha sakit cədvəl təklif edir və uğursuz olmağa davam edən proqramın düzəldilmiş versiyasını yazır. Onlar qəbul etməyincə heç nə dəyişmir.",
         "value_on": "Aktiv: daha yaxşı avtomatlaşdırmalar təklif edilir və uğursuz olan proqramlar təmir edilir",
         "value_off": "Deaktiv: avtomatlaşdırma yalnız sahibi onu dəyişdikdə və ya istədikdə dəyişir"
+      },
+      "feature_tested_code": {
+        "name": "Testləri ilə birlikdə verilən kod",
+        "about": "Köməkçi saxlanılacaq kodla birlikdə kiçik yoxlamalar yazır və işlədiyini söyləməzdən əvvəl onları işə salır. Hər kəs özününkü üçün bunu söndürə bilər.",
+        "value_on": "Açıq: kod testləri ilə gəlir",
+        "value_off": "Bağlı: istəmədikcə heç kimə test verilmir"
       },
       "feature_goals": {
         "name": "Məqsədlər",
