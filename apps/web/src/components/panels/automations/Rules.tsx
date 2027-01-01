@@ -33,7 +33,7 @@ export function Rules({ id, rules }: { id: string; rules: string }) {
       }}
     >
       <Textarea
-        size="xs"
+        size="sm"
         label={t("label")}
         description={t("help")}
         placeholder={t("placeholder")}

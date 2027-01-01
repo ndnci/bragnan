@@ -871,7 +871,7 @@ fn wake_text(c: &Claimed, s: &ApprovedScript, found: &Value, most: usize) -> Str
 
 /// What the person decided about the work, after what the program asks: it comes first when they differ.
 fn with_rules(c: &Claimed, mut text: String) -> String {
-    if let Some(rules) = care::rules(&c.action_config) {
+    if let Some(rules) = crate::care::rules(&c.action_config) {
         text.push_str(
             "\n\nHow the user wants this work done, each time. Follow it; where it differs from the request above, this is what counts:\n",
         );
