@@ -3,14 +3,13 @@
 import { Loader, SegmentedControl, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { ApiError } from "@bragnan/sdk";
-import { useDebouncedValue } from "@mantine/hooks";
-import { IconFileSpreadsheet } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { ChooseFile } from "@/components/files/ChooseFile";
 import { FormActions, FormModal } from "@/components/FormModal";
 import { SubmitButton } from "@/components/Explain";
 import { MultiSelect, Select } from "@/components/Select";
-import { useFiles, useStartTraining, useTrainingTable } from "@/lib/api";
+import { useStartTraining, useTrainingTable } from "@/lib/api";
 import { errorMessage, saidHere } from "@/lib/errors";
 import { goalOf, isTable } from "@/lib/training";
 
@@ -25,7 +24,7 @@ export function useReason() {
   };
 }
 
-/** A table of Files. The list is the server's search, so that no file is out of reach. */
+/** A table of Files. */
 export function TableSelect({
   value,
   onChange,
@@ -38,21 +37,14 @@ export function TableSelect({
   description?: string;
 }) {
   const t = useTranslations("training");
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 250);
-  const files = useFiles({ q: q || ".csv" });
-  const tables = (files.data?.files ?? []).filter(isTable);
   return (
-    <Select
+    <ChooseFile
       required
       label={label}
       description={description}
       placeholder={t("form.tablePlaceholder")}
-      nothingFoundMessage={files.isPending ? t("form.looking") : t("form.noTable")}
-      leftSection={<IconFileSpreadsheet size={16} aria-hidden="true" />}
-      data={tables.map((f) => ({ value: f.id, label: f.name }))}
-      searchValue={search}
-      onSearchChange={setSearch}
+      accept=".csv,.tsv,.txt"
+      fits={(_, name) => isTable({ name })}
       value={value}
       onChange={onChange}
     />

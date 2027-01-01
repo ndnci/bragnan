@@ -132,6 +132,10 @@ export interface CellProps {
   /** Something is held over this folder. */
   over: boolean;
   renaming: boolean;
+  /** It cannot be chosen here: why, for a pointer over it. */
+  off?: string;
+  /** With a box to choose it, whatever the pointer. */
+  boxed?: boolean;
   /** With a finger: a box to choose it, as pressing opens it. */
   touch: boolean;
   /** Where it is, when it is found outside its folder. */
@@ -165,7 +169,7 @@ export function Cell(p: CellProps) {
   const { file } = item;
   const when = format.dateTime(new Date(item.modified), { dateStyle: "medium" });
   const size = file ? formatBytes(file.size) : te("holds", { count: item.folder?.items ?? 0 });
-  const box = p.touch && (
+  const box = (p.boxed ?? p.touch) && (
     <Checkbox
       size="xs"
       tabIndex={-1}
@@ -181,7 +185,7 @@ export function Cell(p: CellProps) {
   ) : (
     <span
       data-name
-      title={item.name}
+      title={p.off ? `${item.name}. ${p.off}` : item.name}
       className={
         look.view === "icons" ? "line-clamp-2 w-full text-center text-xs break-words" : "truncate text-sm"
       }
@@ -197,6 +201,7 @@ export function Cell(p: CellProps) {
     id: p.id,
     role: "option",
     "aria-selected": p.chosen,
+    "aria-disabled": p.off !== undefined || undefined,
     "data-key": item.key,
     "data-thing": p.called,
     draggable: !!p.drag && !p.renaming,
@@ -212,7 +217,7 @@ export function Cell(p: CellProps) {
           ? "border-accent/60 bg-[var(--accent)]/15"
           : "border-transparent hover:bg-surface",
       p.at ? "group-focus-visible/list:outline-2 group-focus-visible/list:outline-accent" : "",
-      p.cut || item.name.startsWith(".") ? "opacity-60" : "",
+      p.off ? "opacity-40" : p.cut || item.name.startsWith(".") ? "opacity-60" : "",
     ].join(" "),
   } as const;
 

@@ -17,7 +17,8 @@ import { Segments } from "../Segments";
 import { TileSkeleton } from "./Waiting";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
-import { FileField, type Part } from "./fields";
+import { ChooseFile } from "../files/Choose";
+import type { Part } from "./fields";
 
 export function MediaTile({
   config,
@@ -240,13 +241,10 @@ export function MediaFields({ config, onChange }: Part) {
           {address && <Note>{plays ? t("seen", { name: plays.name }) : t("noPlayer")}</Note>}
         </View>
       ) : (
-        <FileField
-          id={config.file_id}
+        <ChooseFile
+          value={config.file_id}
           label={t("own")}
           about={tt("imageAbout")}
-          nothing={t("none")}
-          upload={t("upload")}
-          icon="movie"
           fits={(mime) => mime.startsWith("video/") || mime.startsWith("audio/")}
           bring="files"
           onChange={(file_id) => onChange({ file_id })}

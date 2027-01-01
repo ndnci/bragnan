@@ -5,7 +5,7 @@ import { IconX } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
-import { fileKeys, uploadFile } from "@/lib/api";
+import { fileKeys, uploadFile, type FileEntry } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
@@ -41,19 +41,21 @@ export function useUploads() {
   const update = (key: string, patch: Partial<Upload>) =>
     uploadStore.set(uploadStore.get().map((u) => (u.key === key ? { ...u, ...patch } : u)));
   return {
-    start: async (files: File[], target: { folder?: string; workspace?: string }) => {
+    /** The files as they are once there: those that were refused are not among them. */
+    start: async (files: File[], target: { folder?: string; workspace?: string }): Promise<FileEntry[]> => {
       const batch = files.map((f, i) => ({ key: `${Date.now()}-${i}-${f.name}`, name: f.name, progress: 0 }));
       uploadStore.set([...uploadStore.get(), ...batch]);
-      let done = 0;
+      const done: FileEntry[] = [];
       for (const [i, file] of files.entries()) {
         const key = batch[i]?.key ?? "";
         try {
-          await uploadFile(
-            file,
-            { name: file.name, folder_id: target.folder, workspace_id: target.workspace },
-            (p) => update(key, { progress: p }),
+          done.push(
+            await uploadFile(
+              file,
+              { name: file.name, folder_id: target.folder, workspace_id: target.workspace },
+              (p) => update(key, { progress: p }),
+            ),
           );
-          done += 1;
           uploadStore.set(uploadStore.get().filter((u) => u.key !== key));
         } catch (e) {
           update(key, { error: e });
@@ -61,7 +63,8 @@ export function useUploads() {
         }
         await qc.invalidateQueries({ queryKey: fileKeys.all });
       }
-      if (done > 0) notify.saved(t("uploaded", { count: done }));
+      if (done.length > 0) notify.saved(t("uploaded", { count: done.length }));
+      return done;
     },
   };
 }

@@ -3,21 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { ApiError, type Schemas } from "@bragnan/sdk";
-import { forget, pickFiles, pickPhotos, sendToTerminal, takePicture, type PhoneFile } from "@/attach";
+import { forget, pickPhotos, sendToTerminal, takePicture, type PhoneFile } from "@/attach";
 import { useApp } from "@/state";
 import { Bar } from "@/ui/Bar";
-import { Tile } from "@/ui/composer/More";
 import { useFailure } from "@/ui/failure";
+import { GiveSheet } from "@/ui/files/Choose";
 import { Button, Note, Notice } from "@/ui/kit";
-import { Sheet } from "@/ui/Sheet";
 import { Text } from "@/ui/Text";
 import { useTheme } from "@/ui/theme";
 
 export function TerminalFiles({ id, onThere }: { id: string; onThere: (path: string) => void }) {
   const t = useTranslations("shared.serverTerminal.files");
   const tc = useTranslations("chat");
-  const tf = useTranslations("files");
-  const tp = useTranslations("pick");
   const theme = useTheme();
   const failure = useFailure();
   const { session } = useApp();
@@ -67,12 +64,6 @@ export function TerminalFiles({ id, onThere }: { id: string; onThere: (path: str
       if (files) forget(files);
     }
   };
-  /** The phone's own pickers open once the sheet is gone. */
-  const after = useRef<(() => void) | null>(null);
-  const choose = (then: () => void) => () => {
-    after.current = then;
-    setOpen(false);
-  };
 
   return (
     <View style={styles.all}>
@@ -90,24 +81,19 @@ export function TerminalFiles({ id, onThere }: { id: string; onThere: (path: str
         </Text>
       ))}
       {problem && <Notice tone="danger">{problem}</Notice>}
-      <Sheet
-        scrolls
+      <GiveSheet
+        many
         open={open}
         title={t("send")}
-        close={tp("close")}
+        tiles={[
+          { icon: "photo", label: tc("photos"), run: () => void send(pickPhotos) },
+          { icon: "camera", label: tc("camera"), run: () => void send(takePicture, true) },
+        ]}
         onClose={() => setOpen(false)}
-        onGone={() => {
-          after.current?.();
-          after.current = null;
-        }}
+        onGive={(bring) => void send(bring)}
       >
-        <View style={styles.tiles}>
-          <Tile icon="photo" label={tc("photos")} onPress={choose(() => void send(pickPhotos))} />
-          <Tile icon="camera" label={tc("camera")} onPress={choose(() => void send(takePicture, true))} />
-          <Tile icon="files" label={tf("root")} onPress={choose(() => void send(pickFiles))} />
-        </View>
         <Note>{t("where")}</Note>
-      </Sheet>
+      </GiveSheet>
     </View>
   );
 }
@@ -116,5 +102,4 @@ const styles = StyleSheet.create({
   all: { gap: 6 },
   going: { gap: 6 },
   path: { fontSize: 13 },
-  tiles: { flexDirection: "row", gap: 10 },
 });

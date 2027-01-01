@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Carica",
+    "phone": "Da questo telefono",
     "uploaded": "{name} caricato.",
     "empty": "Nessun file qui.",
     "root": "File",

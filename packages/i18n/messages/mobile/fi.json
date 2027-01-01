@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Lataa",
+    "phone": "Tästä puhelimesta",
     "uploaded": "{name} ladattu.",
     "empty": "Ei tiedostoja täällä.",
     "root": "Tiedostot",

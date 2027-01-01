@@ -4,10 +4,13 @@ import { Alert, Linking, ScrollView, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
+import { accepts } from "@bragnan/client/accepts";
+import { ARCHIVES } from "@bragnan/client/imports";
 import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
-import { forget, pickFiles, uploadImport } from "@/attach";
+import { forget, uploadImport, type PhoneFile } from "@/attach";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
+import { GiveSheet } from "@/ui/files/Choose";
 import { After } from "@/ui/importing/After";
 import { BetterAfter } from "@/ui/importing/Better";
 import { Before, type Asked } from "@/ui/importing/Before";
@@ -35,6 +38,7 @@ export default function Import() {
   const offered = me.data?.features?.includes("import_assistant") ?? false;
   const [shown, setShown] = useState<string>();
   const [said, setSaid] = useState<string>();
+  const [giving, setGiving] = useState(false);
   /** How much of the archive is sent. */
   const [sent, setSent] = useState<number>();
   /** The import that is shown is above the list it is chosen in: choosing one goes up to it. */
@@ -60,8 +64,8 @@ export default function Import() {
           : false,
   });
   const upload = useMutation({
-    mutationFn: async () => {
-      const picked = await pickFiles(false);
+    mutationFn: async (bring: () => Promise<PhoneFile[]>) => {
+      const picked = await bring();
       const file = picked[0];
       if (!file || !session) return null;
       setSent(0);
@@ -158,13 +162,20 @@ export default function Import() {
       <Note>{t("intro")}</Note>
       <Note>{t("sources")}</Note>
       <Actions>
-        <Button icon="attach" label={t("choose")} busy={upload.isPending} onPress={() => upload.mutate()} />
+        <Button icon="attach" label={t("choose")} busy={upload.isPending} onPress={() => setGiving(true)} />
         <Button
           kind="neutral"
           label={tm("server")}
           onPress={() => void Linking.openURL(`${instance?.url}/account/import/ssh`).catch(() => undefined)}
         />
       </Actions>
+      <GiveSheet
+        open={giving}
+        title={t("choose")}
+        fits={(mime, name) => accepts(ARCHIVES, mime, name)}
+        onClose={() => setGiving(false)}
+        onGive={(bring) => upload.mutate(bring)}
+      />
       {sent !== undefined && (
         <Note>
           {sent < 1

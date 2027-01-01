@@ -3689,8 +3689,6 @@
     "files": "Filer att hänvisa till",
     "filesAbout": "Bragnan läser dem när en förfrågan handlar om dem. Högst {$guidanceFiles}.",
     "filesAboutSpace": "Filer i detta utrymme, som alla dess medlemmar kan öppna. Högst {$guidanceFiles}.",
-    "filesPick": "Sök bland dina filer",
-    "filesNone": "Ingen fil med detta namn.",
     "tools": "Vad den gör utan",
     "toolsAbout": "Verktyg som den inte använder här, även när de är tillåtna på andra ställen. Inget som väljs här ger den mer än den har.",
     "toolsPick": "Sök ett verktyg",
@@ -4335,7 +4333,6 @@
     "untitled": "Utan namn",
     "computed": "Beräknad från de andra kolumnerna",
     "nobody": "Ingen att välja i detta utrymme",
-    "noFile": "Ingen fil hittades",
     "noTask": "Ingen uppgift hittades",
     "noRow": "Ingen rad matchar.",
     "open": "Öppna",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Klicka på en fil för att markera den, eller dubbelklicka för att välja den direkt.",
+        "files": "Markera de filer du vill ha.",
+        "folder": "Öppna mappen du vill ha, eller klicka på den."
+      },
+      "unfit": "Detta kan inte väljas här."
+    },
+    "choose": {
+      "title": {
+        "file": "Välj en fil",
+        "files": "Välj filer",
+        "folder": "Välj en mapp"
+      },
+      "do": "Välj",
+      "first": {
+        "file": "Markera en fil först.",
+        "files": "Markera minst en fil först.",
+        "folder": "Öppna en mapp först."
+      },
+      "clear": "Rensa valet",
+      "remove": "Ta bort {name}",
+      "full": "{count, plural, one {Högst # fil.} other {Högst # filer.}}",
+      "gone": "Finns inte längre i Filer",
+      "computer": "Från den här datorn",
+      "yours": "Från dina filer"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Tabell",
       "tableHelp": "En CSV-fil från Filer, med kolumnnamnen i sin första rad. Ett kalkylblad kan sparas som CSV.",
       "tablePlaceholder": "Välj en fil",
-      "looking": "Söker i Filer…",
-      "noTable": "Ingen CSV-fil med detta namn i Filer.",
       "reading": "Läser dess kolumner…",
       "target": "Vad ska förutses",
       "targetHelp": "Kolumnen vars värde du vill veta för nya rader.",
@@ -10516,9 +10536,6 @@
       "where": "Det du väljer går till {site} och ingen annanstans.",
       "device": "Välj på den här enheten",
       "deviceHint": "Du kan också släppa eller klistra in {multiple, select, true {filer} other {en fil}} på sidan.",
-      "stored": "Eller från dina Filer",
-      "storedPlaceholder": "Sök i dina Filer",
-      "none": "Ingen fil har det här namnet.",
       "give": "Ge till sidan",
       "cancel": "Ge ingenting",
       "sending": "Skickar {name}…",
@@ -12572,9 +12589,6 @@
       "rename": "Byt namn",
       "name": "Namn",
       "modifiedOn": "Ändrad {date}",
-      "file": "Fil",
-      "pickFile": "Välj en fil",
-      "noFile": "Ingen fil hittades",
       "copy": "Kopiera",
       "copiedToDrive": "Kopierad till enheten."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Flyttar, ändrar storlek på, ändrar och tar bort det som finns på denna sida. Varje ändring sparas direkt.",
       "new": "En sida börjar tom, eller med widgetar redan på sig. Bara du ser den.",
       "add": "Lägger din kalender, en tabell, en anteckning, en app och mer på denna sida. Det den visar stannar på sin egen plats.",
-      "upload": "Bilden hamnar i dina filer och sedan på den här sidan.",
-      "uploadMedia": "Videon eller ljudet hamnar i dina filer och sedan på den här sidan.",
-      "uploadScene": "3D-objektet hamnar i dina filer och sedan på den här sidan.",
       "previewFull": "Visar det här exemplet så stort som fönstret. Inget läggs till på din sida.",
       "previewAdd": "Lägger den här widgeten på din sida. När den behöver ett val, till exempel en stad eller en tabell, frågar den efter det först.",
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Symbol",
       "symbolUsual": "Den som hör till den här widgeten",
       "image": "Bild",
-      "imageAbout": "De senaste visas. Sök för att hitta en annan.",
+      "imageAbout": "En av dina filer, eller en som du laddar upp.",
       "imageChoose": "Välj en bild",
-      "imageNone": "Ingen bild matchar.",
-      "imageUpload": "Ladda upp en bild",
       "scene": "3D-objekt",
-      "sceneAbout": "En .glb- eller .stl-modell, eller en scen som Bragnan har skapat. De senaste listas. Sök för att hitta en annan.",
+      "sceneAbout": "En .glb- eller .stl-modell, eller en scen som Bragnan har skapat: en av dina filer, eller en som du laddar upp.",
       "sceneChoose": "Välj ett 3D-objekt",
-      "sceneNone": "Inget 3D-objekt matchar.",
-      "sceneUpload": "Ladda upp ett 3D-objekt",
       "someRows": "{shown} av {total} rader.",
       "folder": "Mapp",
       "folderAbout": "Den som den öppnas i.",
       "folderChoose": "Välj en mapp",
-      "folderNone": "Ingen mapp matchar.",
       "last": "Återvänd till den senaste mappen",
       "lastAbout": "På varje enhet öppnas den igen där du lämnade den.",
       "what": "Vad den öppnar",
       "file": "Fil",
-      "fileAbout": "De senaste listas. Sök för att hitta en annan.",
+      "fileAbout": "En av dina filer, eller en som du laddar upp.",
       "fileChoose": "Välj en fil",
-      "fileNone": "Ingen fil matchar.",
       "placeMore": "Sök efter adresser och platser för ”{text}”",
       "when": "Vilka dagar",
       "whenTasks": "”Idag” visar också uppgifter som är försenade. Uppgifter utan datum finns bara i ”Alla”.",
@@ -18964,8 +18969,6 @@
       "off": "Den här Bragnan spelar inte videor och musik från andra webbplatser. Sidan visar en länk som öppnar den.",
       "own": "Video eller ljud",
       "choose": "Välj en video eller ett ljud",
-      "none": "Ingen video eller ljud matchar.",
-      "upload": "Ladda upp en video eller ett ljud",
       "gone": "Den här filen finns inte längre, eller kan inte spelas här."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Mapp",
       "folderAbout": "Dess bilder visas, den senaste först. En bild som läggs till i den kommer hit av sig själv.",
       "choose": "Välj en mapp",
-      "noFolder": "Ingen mapp matchar.",
-      "new": "Öppna dina filer",
       "none": "Ingen bild i den här mappen än.",
       "more": "{shown} av {total} bilder. De andra finns i mappen.",
       "open": "Öppna ”{name}” i dina filer"

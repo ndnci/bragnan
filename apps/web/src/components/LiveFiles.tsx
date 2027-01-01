@@ -1,23 +1,15 @@
 "use client";
 
-import { isAsking } from "@bragnan/client/asking";
 import { Button, FileButton, Progress } from "@mantine/core";
-import { useDebouncedValue } from "@mantine/hooks";
-import { IconDeviceDesktop, IconFileCheck, IconX } from "@tabler/icons-react";
+import { IconDeviceDesktop, IconFolderOpen, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import {
-  dropBrowserFiles,
-  giveBrowserFiles,
-  sendBrowserFile,
-  sendBrowserStoredFile,
-  useFiles,
-} from "@/lib/api";
+import { dropBrowserFiles, giveBrowserFiles, sendBrowserFile, sendBrowserStoredFile } from "@/lib/api";
 import type { Schemas } from "@bragnan/sdk";
 import { MAX_FILES_AT_ONCE, notGiven } from "@/lib/liveBrowser";
 import { Explained } from "./Explain";
+import { ChooseWindow } from "./files/ChooseFile";
 import { Notice } from "./Notice";
-import { MultiSelect, Select } from "./Select";
 
 /** What the page asks files for, as the `files` event of the pictures says it (ADR-0242). */
 export interface AskedFiles {
@@ -110,26 +102,12 @@ export function useGiveFiles(
 /** The page asks for files: which ones, from where, and to whom they go. */
 export function LiveFiles({ asks, files }: { asks: AskedFiles; files: ReturnType<typeof useGiveFiles> }) {
   const t = useTranslations("live.files");
+  const tf = useTranslations("files.choose");
   const tips = useTranslations("tips.browser");
   const format = useFormatter();
   const multiple = String(asks.multiple);
-  const [chosen, setChosen] = useState<{ id: string; name: string }[]>([]);
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 200);
-  const stored = useFiles({ q: q || undefined });
-  const listed = (stored.data?.files ?? []).map((f) => ({ id: f.id, name: f.name }));
-  const all = [...chosen, ...listed.filter((f) => !chosen.some((c) => c.id === f.id))];
+  const [choosing, setChoosing] = useState(false);
   const { sending, problem } = files;
-  const list = {
-    className: "min-w-[14rem] flex-1",
-    label: t("stored"),
-    data: all.map((f) => ({ value: f.id, label: f.name })),
-    searchValue: search,
-    onSearchChange: setSearch,
-    searching: search.trim() !== q || isAsking(stored),
-    nothingFoundMessage: t("none"),
-  };
-
   return (
     <section
       aria-label={t("asks", { site: asks.host, multiple })}
@@ -189,32 +167,16 @@ export function LiveFiles({ asks, files }: { asks: AskedFiles; files: ReturnType
                 </Button>
               )}
             </FileButton>
-            {asks.multiple ? (
-              <MultiSelect
-                {...list}
-                placeholder={chosen.length ? undefined : t("storedPlaceholder")}
-                value={chosen.map((f) => f.id)}
-                maxValues={MAX_FILES_AT_ONCE}
-                onChange={(ids) => setChosen(all.filter((f) => ids.includes(f.id)))}
-              />
-            ) : (
-              <Select
-                {...list}
-                placeholder={t("storedPlaceholder")}
-                value={chosen[0]?.id ?? null}
-                onChange={(id) => setChosen(all.filter((f) => f.id === id))}
-              />
-            )}
-            {chosen.length > 0 && (
+            <Explained info={t("where", { site: asks.host })}>
               <Button
                 size="sm"
-                variant="light"
-                leftSection={<IconFileCheck size={16} />}
-                onClick={() => void files.fromFiles(chosen)}
+                variant="default"
+                leftSection={<IconFolderOpen size={16} />}
+                onClick={() => setChoosing(true)}
               >
-                {t("give")}
+                {tf("yours")}
               </Button>
-            )}
+            </Explained>
           </div>
           <p className="m-0 text-xs text-muted">{t("deviceHint", { multiple })}</p>
           {problem && (
@@ -222,6 +184,18 @@ export function LiveFiles({ asks, files }: { asks: AskedFiles; files: ReturnType
               {t(problem)}
             </Notice>
           )}
+          <ChooseWindow
+            what={asks.multiple ? "files" : "file"}
+            most={asks.multiple ? MAX_FILES_AT_ONCE : undefined}
+            opened={choosing}
+            onClose={() => setChoosing(false)}
+            note={t("where", { site: asks.host })}
+            confirm={t("give")}
+            onFiles={(chosen) => {
+              setChoosing(false);
+              void files.fromFiles(chosen);
+            }}
+          />
         </>
       )}
     </section>

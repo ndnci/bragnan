@@ -1,7 +1,7 @@
 /** What the widgets of a page show, chosen (ADR-0260): the same fields as on the web. */
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import {
   isSceneFile,
@@ -18,10 +18,9 @@ import {
 import { isAsking } from "@bragnan/client/asking";
 import { PICTURE_TYPES } from "@bragnan/client/pagePicture";
 import { unwrap } from "@bragnan/sdk";
-import { forget, pickFiles, pickPhotos, uploadFile } from "@/attach";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "../failure";
-import type { IconName } from "../icons";
+import { ChooseFile } from "../files/Choose";
 import { Actions, Button, Field, IconButton, Label, Note, Notice } from "../kit";
 import { Pick, PickDate, PickFound } from "../Pick";
 import { Picture } from "../pictures";
@@ -240,102 +239,6 @@ export function MinutesField({ config, onChange }: Part) {
   );
 }
 
-/** One of the files, or one of this phone, which goes there first. */
-export function FileField({
-  id,
-  label,
-  said = true,
-  about,
-  nothing,
-  upload,
-  icon,
-  bring,
-  fits,
-  onChange,
-}: {
-  id?: string;
-  label: string;
-  /** The label is written over the field too. */
-  said?: boolean;
-  about: string;
-  /** When no file matches what is searched. */
-  nothing: string;
-  /** The button that brings one of this phone. */
-  upload: string;
-  icon: IconName;
-  bring: "photos" | "files";
-  fits: (mime: string, name: string) => boolean;
-  onChange: (file: string, name: string) => void;
-}) {
-  const failure = useFailure();
-  const api = useApi();
-  const qc = useQueryClient();
-  const { instance, session } = useApp();
-  const [q, setQ] = useState("");
-  const [name, setName] = useState("");
-  const query = q ? { q } : { recent: true };
-  const found = useQuery({
-    queryKey: ["files", instance?.id, "pictures", q],
-    placeholderData: keepPreviousData,
-    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query } })),
-  });
-  const chosen = useQuery({
-    queryKey: ["file", instance?.id, id, "name"],
-    enabled: !!id && !name,
-    queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id: id! } } })),
-  });
-  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime, f.name));
-  const choose = (file: { id: string; name: string }) => {
-    setName(file.name);
-    onChange(file.id, file.name);
-  };
-  const send = useMutation({
-    mutationFn: async () => {
-      const picked = await (bring === "photos" ? pickPhotos() : pickFiles(false));
-      try {
-        const file = picked.find((f) => fits(f.type, f.name));
-        return file ? await uploadFile(session!, file, {}) : null;
-      } finally {
-        forget(picked);
-      }
-    },
-    onSuccess: (file) => {
-      if (!file) return;
-      choose(file);
-      void qc.invalidateQueries({ queryKey: ["files"] });
-    },
-  });
-  return (
-    <View style={styles.field}>
-      {said && <Label>{label}</Label>}
-      <PickFound
-        label={label}
-        value={id ? name || chosen.data?.name || "" : ""}
-        nothing={found.isError ? failure(found.error) : nothing}
-        searching={isAsking(found)}
-        options={fitting.map((f) => ({ value: f.id, label: f.name }))}
-        onSearch={setQ}
-        onPick={(picked) => {
-          const file = fitting.find((f) => f.id === picked);
-          if (file) choose(file);
-        }}
-      />
-      <Note>{about}</Note>
-      {send.isError && <Notice tone="danger">{failure(send.error)}</Notice>}
-      <Actions>
-        <Button
-          small
-          kind="light"
-          icon={icon}
-          label={upload}
-          busy={send.isPending}
-          onPress={() => send.mutate()}
-        />
-      </Actions>
-    </View>
-  );
-}
-
 /** A picture of the files, or one of this phone. */
 export function ImageField({
   config,
@@ -351,14 +254,12 @@ export function ImageField({
   const id = config.file_id;
   return (
     <View style={styles.field}>
-      <FileField
-        id={id}
+      <ChooseFile
+        value={id}
         label={t(behind ? "imageChoose" : "image")}
         said={!behind}
         about={behind ? tb("about") : t("imageAbout")}
-        nothing={t("imageNone")}
-        upload={t("imageUpload")}
-        icon="photo"
+        nothing={t("imageChoose")}
         bring="photos"
         fits={(mime) => (behind ? PICTURE_TYPES.includes(mime) : mime.startsWith("image/"))}
         onChange={(file_id, called) => {
@@ -375,13 +276,11 @@ export function ImageField({
 export function SceneField({ config, onChange }: Part) {
   const t = useTranslations("shared.pages.tile");
   return (
-    <FileField
-      id={config.file_id}
+    <ChooseFile
+      value={config.file_id}
       label={t("scene")}
       about={t("sceneAbout")}
-      nothing={t("sceneNone")}
-      upload={t("sceneUpload")}
-      icon="cube"
+      nothing={t("sceneChoose")}
       bring="files"
       fits={isSceneFile}
       onChange={(file_id) => onChange({ file_id })}

@@ -3689,8 +3689,6 @@
     "files": "Başvurulacak dosyalar",
     "filesAbout": "Bragnan, bir istek onlarla ilgili olduğunda bunları okur. En fazla {$guidanceFiles}.",
     "filesAboutSpace": "Bu alanın dosyaları; alanın tüm üyeleri bunları açabilir. En fazla {$guidanceFiles}.",
-    "filesPick": "Dosyalarınızda arayın",
-    "filesNone": "Bu adla bir dosya yok.",
     "tools": "Araçsız ne yapar",
     "toolsAbout": "Başka yerlerde izin verilse bile burada kullanmadığı araçlar. Burada seçilen hiçbir şey ona sahip olduğundan fazlasını vermez.",
     "toolsPick": "Bir araç arayın",
@@ -4335,7 +4333,6 @@
     "untitled": "Adsız",
     "computed": "Diğer sütunlardan hesaplanmış",
     "nobody": "Bu alanda seçilecek kimse yok",
-    "noFile": "Dosya bulunamadı",
     "noTask": "Görev bulunamadı",
     "noRow": "Eşleşen satır yok.",
     "open": "Aç",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Seçmek için bir dosyaya tıklayın veya tek seferde seçmek için çift tıklayın.",
+        "files": "İstediğiniz dosyaları işaretleyin.",
+        "folder": "İstediğiniz klasörü açın veya üzerine tıklayın."
+      },
+      "unfit": "Bu burada seçilemez."
+    },
+    "choose": {
+      "title": {
+        "file": "Bir dosya seçin",
+        "files": "Dosyaları seçin",
+        "folder": "Bir klasör seçin"
+      },
+      "do": "Seç",
+      "first": {
+        "file": "Önce bir dosya seçin.",
+        "files": "Önce en az bir dosya seçin.",
+        "folder": "Önce bir klasör açın."
+      },
+      "clear": "Seçimi temizle",
+      "remove": "{name} öğesini kaldır",
+      "full": "{count, plural, one {En fazla # dosya.} other {En fazla # dosya.}}",
+      "gone": "Artık Dosyalar'da değil",
+      "computer": "Bu bilgisayardan",
+      "yours": "Dosyalarınızdan"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Tablo",
       "tableHelp": "İlk satırında sütun adları bulunan bir CSV dosyası. Bir elektronik tablo CSV olarak kaydedilebilir.",
       "tablePlaceholder": "Bir dosya seçin",
-      "looking": "Dosyalar'da aranıyor…",
-      "noTable": "Dosyalarda bu ada sahip CSV dosyası yok.",
       "reading": "Sütunları okunuyor…",
       "target": "Tahmin edilecek şey",
       "targetHelp": "Yeni satırlar için değerini bilmek istediğiniz sütun.",
@@ -10516,9 +10536,6 @@
       "where": "Seçtiğiniz şey {site} adresine gider, başka hiçbir yere gitmez.",
       "device": "Bu cihazdan seçin",
       "deviceHint": "Ayrıca {multiple, select, true {dosyaları} other {bir dosyayı}} sayfaya sürükleyip bırakabilir veya yapıştırabilirsiniz.",
-      "stored": "Veya Dosyalarınızdan",
-      "storedPlaceholder": "Dosyalarınızda arayın",
-      "none": "Bu ada sahip dosya yok.",
       "give": "Sayfaya verin",
       "cancel": "Hiçbir şey vermeyin",
       "sending": "{name} gönderiliyor…",
@@ -12572,9 +12589,6 @@
       "rename": "Yeniden adlandır",
       "name": "Ad",
       "modifiedOn": "{date} değiştirildi",
-      "file": "Dosya",
-      "pickFile": "Bir dosya seç",
-      "noFile": "Dosya bulunamadı",
       "copy": "Kopyala",
       "copiedToDrive": "Sürücüye kopyalandı."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Bu sayfadaki öğeleri taşır, boyutlandırır, değiştirir ve kaldırır. Her değişiklik hemen kaydedilir.",
       "new": "Bir sayfa boş başlar veya üzerinde widget'lar hazır bulunur. Onu yalnızca siz görürsünüz.",
       "add": "Takviminizi, bir tabloyu, bir notu, bir uygulamayı ve daha fazlasını bu sayfaya koyar. Gösterdiği şey kendi yerinde kalır.",
-      "upload": "Resim dosyalarınıza gider, ardından bu sayfaya eklenir.",
-      "uploadMedia": "Video veya ses dosyalarınıza gider, ardından bu sayfada görünür.",
-      "uploadScene": "3D nesne dosyalarınıza, ardından bu sayfaya gider.",
       "previewFull": "Bu örneği pencere kadar büyük gösterir. Sayfanıza hiçbir şey eklenmez.",
       "previewAdd": "Bu widget'ı sayfanıza koyar. Bir şehir veya bir masa gibi bir seçim gerektiğinde, önce onu sorar.",
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Simge",
       "symbolUsual": "Bu widget'ınki",
       "image": "Resim",
-      "imageAbout": "En son eklenenler listelenir. Başka bir tane bulmak için arayın.",
+      "imageAbout": "Dosyalarınızdan biri veya yüklediğiniz bir dosya.",
       "imageChoose": "Bir resim seç",
-      "imageNone": "Eşleşen resim yok.",
-      "imageUpload": "Resim yükle",
       "scene": "3B nesne",
-      "sceneAbout": "Bir .glb veya .stl modeli ya da Bragnan'ın yaptığı bir sahne. En yeniler listelenir. Başka bir tane bulmak için arayın.",
+      "sceneAbout": "Bir .glb veya .stl modeli ya da Bragnan'ın oluşturduğu bir sahne: dosyalarınızdan biri veya yüklediğiniz bir dosya.",
       "sceneChoose": "Bir 3B nesne seçin",
-      "sceneNone": "Eşleşen 3B nesne yok.",
-      "sceneUpload": "3B nesne yükleyin",
       "someRows": "{total} satırın {shown} tanesi.",
       "folder": "Klasör",
       "folderAbout": "Açıldığı klasör.",
       "folderChoose": "Bir klasör seçin",
-      "folderNone": "Eşleşen klasör yok.",
       "last": "Son klasöre geri dönün",
       "lastAbout": "Her cihazda, bıraktığınız yerden yeniden açılır.",
       "what": "Neyi açar",
       "file": "Dosya",
-      "fileAbout": "En son kullanılanlar listelenir. Başka birini bulmak için arayın.",
+      "fileAbout": "Dosyalarınızdan biri veya yüklediğiniz bir dosya.",
       "fileChoose": "Bir dosya seçin",
-      "fileNone": "Eşleşen dosya yok.",
       "placeMore": "“{text}” için adres ve yer arayın",
       "when": "Hangi günler",
       "whenTasks": "“Bugün” gecikmiş görevleri de gösterir. Tarihi olmayan görevler yalnızca “Hepsi”nde bulunur.",
@@ -18964,8 +18969,6 @@
       "off": "Bu Bragnan, diğer sitelerin videolarını ve müziklerini oynatmaz. Sayfa, onu açan bir bağlantı gösterir.",
       "own": "Video veya ses",
       "choose": "Bir video veya ses seçin",
-      "none": "Eşleşen video veya ses yok.",
-      "upload": "Bir video veya ses yükleyin",
       "gone": "Bu dosya artık orada değil veya burada oynatılamıyor."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Klasör",
       "folderAbout": "Resimleri gösterilir, en sonuncusu ilk sırada. Klasöre eklenen bir resim kendiliğinden buraya gelir.",
       "choose": "Bir klasör seçin",
-      "noFolder": "Eşleşen klasör yok.",
-      "new": "Dosyalarınızı açın",
       "none": "Bu klasörde henüz resim yok.",
       "more": "{total} resimden {shown} tanesi. Diğerleri klasörde.",
       "open": "“{name}” klasörünü dosyalarınızda açın"

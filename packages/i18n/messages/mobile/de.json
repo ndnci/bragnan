@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Hochladen",
+    "phone": "Von diesem Telefon",
     "uploaded": "{name} hochgeladen.",
     "empty": "Hier sind keine Dateien.",
     "root": "Dateien",

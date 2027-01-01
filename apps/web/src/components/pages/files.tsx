@@ -1,21 +1,18 @@
 "use client";
 
 import { SegmentedControl, Switch, UnstyledButton } from "@mantine/core";
-import { useDebouncedValue } from "@mantine/hooks";
-import { IconFileOff, IconFolder, IconFolderFilled, IconFolders } from "@tabler/icons-react";
+import { IconFileOff, IconFolderFilled } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
-import { isAsking } from "@bragnan/client/asking";
-import { folderPaths } from "@bragnan/client/folders";
 import type { TileConfig } from "@bragnan/client/pages";
-import { fileContentUrl, useFile, useFiles, useFolders } from "@/lib/api";
+import { fileContentUrl, useFile, useFiles } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { Explorer } from "../explorer/Explorer";
 import type { Place } from "../explorer/Side";
+import { ChooseFile, ChooseFolder } from "../files/ChooseFile";
 import { FileIcon } from "../panels/files/Rows";
 import { formatBytes } from "../panels/files/format";
 import { TileSkeleton } from "./Waiting";
-import { Select } from "../Select";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { Failed } from "./parts";
 
@@ -143,57 +140,14 @@ interface FieldProps {
   errors: Record<string, string>;
   onChange: (config: TileConfig) => void;
 }
-const ROOT = "root";
-
-/** The folders of the person, each with its way; `root` adds all of the files. */
-function FolderSelect({
-  label,
-  description,
-  root,
-  value,
-  error,
-  onChange,
-}: {
-  label: string;
-  description?: string;
-  root?: boolean;
-  value?: string;
-  error?: string;
-  onChange: (folder: string | undefined) => void;
-}) {
-  const t = useTranslations("files");
-  const tt = useTranslations("pages.tile");
-  const folders = useFolders();
-  return (
-    <Select
-      data-autofocus
-      label={label}
-      description={description}
-      placeholder={tt("folderChoose")}
-      nothingFoundMessage={tt("folderNone")}
-      allowDeselect={false}
-      value={value ?? (root ? ROOT : null)}
-      error={error}
-      data={[
-        ...(root
-          ? [{ value: ROOT, label: t("root"), icon: <IconFolders size={16} aria-hidden="true" /> }]
-          : []),
-        ...folderPaths(folders.data ?? []).map((d) => ({
-          ...d,
-          icon: <IconFolder size={16} aria-hidden="true" />,
-        })),
-      ]}
-      onChange={(v) => onChange(v && v !== ROOT ? v : undefined)}
-    />
-  );
-}
-
 export function FolderFields({ config, errors, onChange }: FieldProps) {
   const t = useTranslations("pages.tile");
+  const tf = useTranslations("files");
   return (
     <>
-      <FolderSelect
-        root
+      <ChooseFolder
+        focused
+        root={tf("root")}
         label={t("folder")}
         description={t("folderAbout")}
         value={config.folder_id}
@@ -220,12 +174,6 @@ export function FolderFields({ config, errors, onChange }: FieldProps) {
 export function FileFields({ config, errors, onChange }: FieldProps) {
   const t = useTranslations("pages.tile");
   const [what, setWhat] = useState<"file" | "folder">(config.folder_id ? "folder" : "file");
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 200);
-  const found = useFiles(q ? { q } : { recent: true });
-  const chosen = useFile(config.file_id ?? null).data;
-  const files = found.data?.files ?? [];
-  const all = chosen && !files.some((f) => f.id === chosen.id) ? [chosen, ...files] : files;
   return (
     <>
       <SegmentedControl
@@ -243,27 +191,22 @@ export function FileFields({ config, errors, onChange }: FieldProps) {
         }}
       />
       {what === "folder" ? (
-        <FolderSelect
+        <ChooseFolder
+          focused
           label={t("folder")}
+          placeholder={t("folderChoose")}
           value={config.folder_id}
           error={errors.folder_id}
           onChange={(folder_id) => onChange(folder_id ? { folder_id } : {})}
         />
       ) : (
-        <Select
-          data-autofocus
+        <ChooseFile
+          focused
           label={t("file")}
           description={t("fileAbout")}
           placeholder={t("fileChoose")}
-          nothingFoundMessage={t("fileNone")}
-          allowDeselect={false}
-          filter={() => true}
-          searchValue={search}
-          onSearchChange={setSearch}
-          searching={search.trim() !== q || isAsking(found)}
-          value={config.file_id ?? null}
+          value={config.file_id}
           error={errors.file_id}
-          data={all.map((f) => ({ value: f.id, label: f.name, icon: <FileIcon mime={f.mime} size={16} /> }))}
           onChange={(file_id) => onChange(file_id ? { file_id } : {})}
         />
       )}

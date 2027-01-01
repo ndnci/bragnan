@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Ladda upp",
+    "phone": "Från den här telefonen",
     "uploaded": "{name} uppladdad.",
     "empty": "Inga filer här.",
     "root": "Filer",

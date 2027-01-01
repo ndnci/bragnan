@@ -1,9 +1,8 @@
 "use client";
 
-import { ActionIcon, Button, FileButton, Input, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Input, TextInput, Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { IconMapPin, IconPlus, IconTrash, IconUpload } from "@tabler/icons-react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { IconMapPin, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { isAsking } from "@bragnan/client/asking";
@@ -19,20 +18,11 @@ import {
   type TileKind,
   type TileLink,
 } from "@bragnan/client/pages";
-import {
-  fileContentUrl,
-  fileKeys,
-  uploadFile,
-  useFile,
-  useFiles,
-  useFoundPlaces,
-  useMe,
-  useWeatherPlaces,
-} from "@/lib/api";
+import { fileContentUrl, useFile, useFoundPlaces, useMe, useWeatherPlaces } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useTable, useTables } from "@/lib/tables";
-import { Explained } from "../Explain";
+import { ChooseFile } from "../files/ChooseFile";
 import { Select } from "../Select";
 
 /** Where the weather is wanted: a place found by its name, never typed as it is. */
@@ -207,90 +197,6 @@ export function LinkFields({
   );
 }
 
-/** One of the files, or one brought now. */
-export function FileField({
-  id,
-  label,
-  description,
-  placeholder,
-  nothing,
-  upload,
-  uploadInfo,
-  accept,
-  fits,
-  focused = false,
-  error,
-  onChange,
-}: {
-  id?: string;
-  label: string;
-  description: string;
-  placeholder: string;
-  /** When no file matches what is searched. */
-  nothing: string;
-  /** The button that brings one, and what it does. */
-  upload: string;
-  uploadInfo: string;
-  /** Of the window that chooses a file on the computer. */
-  accept: string;
-  fits: (mime: string, name: string) => boolean;
-  focused?: boolean;
-  error?: string;
-  onChange: (file: string | null) => void;
-}) {
-  const tc = useTranslations();
-  const qc = useQueryClient();
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 200);
-  const found = useFiles(q ? { q } : { recent: true });
-  const chosen = useFile(id ?? null).data;
-  const send = useMutation({
-    mutationFn: (file: File) => uploadFile(file, { name: file.name }),
-    onSuccess: (file) => {
-      void qc.invalidateQueries({ queryKey: fileKeys.all });
-      onChange(file.id);
-    },
-  });
-  const fitting = (found.data?.files ?? []).filter((f) => fits(f.mime, f.name));
-  const all = chosen && !fitting.some((f) => f.id === chosen.id) ? [chosen, ...fitting] : fitting;
-  return (
-    <div className="flex flex-col gap-2">
-      <Select
-        data-autofocus={focused || undefined}
-        label={label}
-        description={description}
-        placeholder={placeholder}
-        nothingFoundMessage={nothing}
-        allowDeselect={false}
-        filter={() => true}
-        searchValue={search}
-        onSearchChange={setSearch}
-        searching={search.trim() !== q || isAsking(found)}
-        value={id ?? null}
-        error={error ?? (send.isError ? errorMessage(send.error, tc) : undefined)}
-        data={all.map((f) => ({ value: f.id, label: f.name }))}
-        onChange={onChange}
-      />
-      <FileButton accept={accept} onChange={(file) => file && send.mutate(file)}>
-        {(props) => (
-          <Explained info={uploadInfo}>
-            <Button
-              {...props}
-              className="self-start"
-              size="compact-sm"
-              variant="light"
-              loading={send.isPending}
-              leftSection={<IconUpload size={14} aria-hidden="true" />}
-            >
-              {upload}
-            </Button>
-          </Explained>
-        )}
-      </FileButton>
-    </div>
-  );
-}
-
 /** What a 3D object of a page is made from. */
 export function SceneField({
   id,
@@ -302,17 +208,13 @@ export function SceneField({
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.tile");
-  const tips = useTranslations("tips.pages");
   return (
-    <FileField
+    <ChooseFile
       focused
-      id={id}
+      value={id}
       label={t("scene")}
       description={t("sceneAbout")}
       placeholder={t("sceneChoose")}
-      nothing={t("sceneNone")}
-      upload={t("sceneUpload")}
-      uploadInfo={tips("uploadScene")}
       accept=".glb,.stl,.json"
       fits={isSceneFile}
       error={error}
@@ -335,19 +237,15 @@ export function ImageField({
 }) {
   const t = useTranslations("pages.tile");
   const tb = useTranslations("pages.behind");
-  const tips = useTranslations("tips.pages");
   const chosen = useFile(id ?? null).data;
   return (
     <div className="flex flex-col gap-2">
-      <FileField
+      <ChooseFile
         focused={!behind}
-        id={id}
+        value={id}
         label={behind ? tb("own") : t("image")}
         description={behind ? tb("about") : t("imageAbout")}
         placeholder={t("imageChoose")}
-        nothing={t("imageNone")}
-        upload={t("imageUpload")}
-        uploadInfo={tips("upload")}
         accept={behind ? PICTURE_TYPES.join(",") : "image/*"}
         fits={(mime) => (behind ? PICTURE_TYPES.includes(mime) : mime.startsWith("image/"))}
         error={error}

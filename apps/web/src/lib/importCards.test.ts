@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AgentImport, AgentImportPreview, AgentImportReport } from "./api";
-import { cardsOfPreview, cardsOfReport, importFolders, progressOf } from "./importCards";
+import { cardsOfPreview, cardsOfReport, progressOf } from "./importCards";
 
 const nothing: AgentImportPreview = {
   platform: "hermes",
@@ -95,20 +95,6 @@ describe("the cards of an import", () => {
     expect(cards.map((c) => [c.place, c.count, c.short ?? false])).toEqual([
       ["conversations", 4, false],
       ["files", 0, true],
-    ]);
-  });
-});
-
-describe("the folders an import can go in", () => {
-  it("names each by its path, and leaves the usual one to be offered apart", () => {
-    const folders = [
-      { id: "1", name: "Imports" },
-      { id: "2", name: "Hermes", parent_id: "1" },
-      { id: "3", name: "Archives" },
-    ];
-    expect(importFolders(folders)).toEqual([
-      { value: "3", label: "Archives" },
-      { value: "2", label: "Imports / Hermes" },
     ]);
   });
 });

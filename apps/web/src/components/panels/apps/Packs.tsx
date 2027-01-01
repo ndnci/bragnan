@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion, Button, Checkbox, FileButton, Switch, TextInput, Textarea } from "@mantine/core";
+import { Accordion, Button, Checkbox, Switch, TextInput, Textarea } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
   IconArrowLeft,
@@ -40,6 +40,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { Option } from "@/lib/options";
 import { useSkillText } from "@/lib/skills";
 import { usePanelRoute, useUi } from "@/lib/store";
+import { GiveFile } from "../../files/ChooseFile";
 import { AskAdministrators } from "../../AskAdministrators";
 import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
@@ -138,7 +139,7 @@ export function Packs({ views }: { views: ReactNode }) {
         intro={t("intro")}
         actions={
           <>
-            <FileButton accept=".json,application/json" onChange={(f) => void choose(f)}>
+            <GiveFile accept=".json,application/json" onChange={(f) => void choose(f)}>
               {(props) => (
                 <DisabledReason info={tips("pack.fromFile")} reason={off ? t("offShort") : null}>
                   <Button
@@ -153,7 +154,7 @@ export function Packs({ views }: { views: ReactNode }) {
                   </Button>
                 </DisabledReason>
               )}
-            </FileButton>
+            </GiveFile>
             <DisabledReason reason={off ? t("offShort") : null}>
               <Button
                 size="compact-sm"

@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "Uploaden",
+    "phone": "Vanaf deze telefoon",
     "uploaded": "{name} geüpload.",
     "empty": "Geen bestanden hier.",
     "root": "Bestanden",

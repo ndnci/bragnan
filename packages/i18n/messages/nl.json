@@ -3689,8 +3689,6 @@
     "files": "Bestanden om naar te verwijzen",
     "filesAbout": "Bragnan leest ze wanneer een verzoek over ze gaat. Maximaal {$guidanceFiles}.",
     "filesAboutSpace": "Bestanden van deze ruimte, die al haar leden kunnen openen. Maximaal {$guidanceFiles}.",
-    "filesPick": "Zoek in je bestanden",
-    "filesNone": "Geen bestand met deze naam.",
     "tools": "Wat het doet zonder",
     "toolsAbout": "Hulpmiddelen die het hier niet gebruikt, zelfs wanneer ze elders zijn toegestaan. Niets wat hier wordt gekozen geeft het meer dan het heeft.",
     "toolsPick": "Zoek een hulpmiddel",
@@ -4335,7 +4333,6 @@
     "untitled": "Zonder naam",
     "computed": "Berekend op basis van de andere kolommen",
     "nobody": "Niemand om te kiezen in deze ruimte",
-    "noFile": "Geen bestand gevonden",
     "noTask": "Geen taak gevonden",
     "noRow": "Geen rij komt overeen.",
     "open": "Openen",
@@ -6264,7 +6261,32 @@
       "keys": {
         "enter": "Enter",
         "delete": "Del"
-      }
+      },
+      "howToChoose": {
+        "file": "Klik op een bestand om het te selecteren, of dubbelklik om het direct te kiezen.",
+        "files": "Vink de bestanden aan die je wilt.",
+        "folder": "Open de map die je wilt, of klik erop."
+      },
+      "unfit": "Dit kan hier niet worden gekozen."
+    },
+    "choose": {
+      "title": {
+        "file": "Kies een bestand",
+        "files": "Kies bestanden",
+        "folder": "Kies een map"
+      },
+      "do": "Kiezen",
+      "first": {
+        "file": "Selecteer eerst een bestand.",
+        "files": "Selecteer eerst minstens één bestand.",
+        "folder": "Open eerst een map."
+      },
+      "clear": "De keuze wissen",
+      "remove": "{name} verwijderen",
+      "full": "{count, plural, one {Niet meer dan # bestand.} other {Niet meer dan # bestanden.}}",
+      "gone": "Niet meer in Bestanden",
+      "computer": "Van deze computer",
+      "yours": "Uit je bestanden"
     }
   },
   "storage": {
@@ -9788,8 +9810,6 @@
       "table": "Tabel",
       "tableHelp": "Een CSV-bestand uit Bestanden, met de kolomnamen in de eerste rij. Een spreadsheet kan worden opgeslagen als CSV.",
       "tablePlaceholder": "Kies een bestand",
-      "looking": "Zoeken in Bestanden…",
-      "noTable": "Geen CSV-bestand met deze naam in Bestanden.",
       "reading": "Kolommen worden gelezen…",
       "target": "Wat te voorspellen",
       "targetHelp": "De kolom waarvan je de waarde voor nieuwe rijen wilt weten.",
@@ -10516,9 +10536,6 @@
       "where": "Wat je kiest, gaat naar {site} en nergens anders heen.",
       "device": "Kies op dit apparaat",
       "deviceHint": "Je kunt {multiple, select, true {bestanden} other {een bestand}} ook op de pagina slepen of plakken.",
-      "stored": "Of uit je Bestanden",
-      "storedPlaceholder": "Zoek in je Bestanden",
-      "none": "Er is geen bestand met deze naam.",
       "give": "Aan de pagina geven",
       "cancel": "Niets geven",
       "sending": "{name} wordt verzonden…",
@@ -12572,9 +12589,6 @@
       "rename": "Hernoemen",
       "name": "Naam",
       "modifiedOn": "Gewijzigd op {date}",
-      "file": "Bestand",
-      "pickFile": "Kies een bestand",
-      "noFile": "Geen bestand gevonden",
       "copy": "Kopiëren",
       "copiedToDrive": "Gekopieerd naar de schijf."
     }
@@ -17885,9 +17899,6 @@
       "arrange": "Verplaatst, wijzigt de grootte van, verandert en verwijdert wat op deze pagina staat. Elke wijziging wordt direct opgeslagen.",
       "new": "Een pagina begint leeg, of met widgets die er al op staan. Alleen jij ziet hem.",
       "add": "Zet je agenda, een tabel, een notitie, een app en meer op deze pagina. Wat het toont, blijft op zijn eigen plek.",
-      "upload": "De afbeelding gaat naar je bestanden en dan op deze pagina.",
-      "uploadMedia": "De video of het geluid gaat naar je bestanden en vervolgens naar deze pagina.",
-      "uploadScene": "Het 3D-object gaat naar je bestanden en dan naar deze pagina.",
       "previewFull": "Toont dit voorbeeld zo groot als het venster. Er wordt niets aan je pagina toegevoegd.",
       "previewAdd": "Plaatst deze widget op je pagina. Wanneer er een keuze nodig is, zoals een stad of een tabel, wordt daar eerst om gevraagd.",
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
@@ -18440,27 +18451,21 @@
       "symbolWhich": "Symbool",
       "symbolUsual": "Die van deze widget",
       "image": "Afbeelding",
-      "imageAbout": "De meest recente worden weergegeven. Zoek om een andere te vinden.",
+      "imageAbout": "Een van je bestanden, of een bestand dat je uploadt.",
       "imageChoose": "Kies een afbeelding",
-      "imageNone": "Geen afbeelding gevonden.",
-      "imageUpload": "Een afbeelding uploaden",
       "scene": "3D-object",
-      "sceneAbout": "Een .glb- of .stl-model, of een scène die Bragnan heeft gemaakt. De meest recente staan in de lijst. Zoek om een andere te vinden.",
+      "sceneAbout": "Een .glb- of .stl-model, of een scène die Bragnan heeft gemaakt: een van je bestanden, of een bestand dat je uploadt.",
       "sceneChoose": "Een 3D-object kiezen",
-      "sceneNone": "Geen 3D-object komt overeen.",
-      "sceneUpload": "Een 3D-object uploaden",
       "someRows": "{shown} van {total} rijen.",
       "folder": "Map",
       "folderAbout": "De map waarop het opent.",
       "folderChoose": "Een map kiezen",
-      "folderNone": "Geen map komt overeen.",
       "last": "Terug naar de laatste map",
       "lastAbout": "Op elk apparaat opent het weer waar je gebleven was.",
       "what": "Wat het opent",
       "file": "Bestand",
-      "fileAbout": "De meest recente worden weergegeven. Zoek om een ander bestand te vinden.",
+      "fileAbout": "Een van je bestanden, of een bestand dat je uploadt.",
       "fileChoose": "Een bestand kiezen",
-      "fileNone": "Geen bestand komt overeen.",
       "placeMore": "Adressen en plaatsen zoeken naar “{text}”",
       "when": "Welke dagen",
       "whenTasks": "“Vandaag” toont ook de taken die te laat zijn. Taken zonder datum staan alleen in “Allemaal”.",
@@ -18964,8 +18969,6 @@
       "off": "Deze Bragnan speelt geen video's en muziek van andere sites af. De pagina toont een link die het opent.",
       "own": "Video of geluid",
       "choose": "Een video of een geluid kiezen",
-      "none": "Geen video of geluid komt overeen.",
-      "upload": "Een video of een geluid uploaden",
       "gone": "Dit bestand is er niet meer, of kan hier niet worden afgespeeld."
     },
     "site": {
@@ -19079,8 +19082,6 @@
       "folder": "Map",
       "folderAbout": "De afbeeldingen worden getoond, de laatste eerst. Een afbeelding die eraan wordt toegevoegd komt hier vanzelf.",
       "choose": "Een map kiezen",
-      "noFolder": "Geen map gevonden.",
-      "new": "Je bestanden openen",
       "none": "Nog geen afbeelding in deze map.",
       "more": "{shown} van {total} afbeeldingen. De andere staan in de map.",
       "open": "“{name}” openen in je bestanden"

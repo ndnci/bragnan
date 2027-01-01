@@ -6,7 +6,7 @@ import { useDebouncedValue } from "@mantine/hooks";
 import { IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { useAssignables, useFiles, useTasks } from "@/lib/api";
+import { useAssignables, useTasks } from "@/lib/api";
 import {
   titleField,
   useRowChoices,
@@ -17,6 +17,7 @@ import {
   type Labels,
 } from "@/lib/tables";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { ChooseFiles } from "../../files/ChooseFile";
 import { DateField, DateTimeField } from "../../DateField";
 import { MultiSelect, Select } from "../../Select";
 import { mantineColor } from "../tasks/meta";
@@ -247,20 +248,17 @@ function People({ value, labels, onChange, workspaceId, common }: Named & { work
 
 function Files({ value, labels, onChange, workspaceId, common }: Named & { workspaceId: string }) {
   const t = useTranslations("tables");
-  const [search, setSearch] = useState("");
-  const [q] = useDebouncedValue(search.trim(), 200);
-  const files = useFiles({ workspace_id: workspaceId, q: q || undefined });
-  const data = (files.data?.files ?? []).map((f) => ({ value: f.id, label: f.name }));
+  // Names of those chosen now, which the row does not say until it is saved.
+  const [named, setNamed] = useState<Record<string, string>>({});
   return (
-    <MultiSelect
+    <ChooseFiles
       {...common}
-      data={withChosen(data, value, labels, t("gone"))}
-      value={list(value)}
-      onChange={onChange}
-      searchValue={search}
-      onSearchChange={setSearch}
-      searching={search.trim() !== q || isAsking(files)}
-      nothingFoundMessage={t("noFile")}
+      workspace={workspaceId}
+      value={list(value).map((id) => ({ id, name: named[id] ?? labels[id] ?? t("gone") }))}
+      onChange={(files) => {
+        setNamed({ ...named, ...Object.fromEntries(files.map((f) => [f.id, f.name])) });
+        onChange(files.map((f) => f.id));
+      }}
     />
   );
 }

@@ -11,6 +11,7 @@ const SIDE_BY_SIDE = {
   "layout-make.tsx": "the moment a layout is drawn for",
   "layouts.tsx": "pictures or drawings of the same layouts",
   "subject/[id].tsx": "how one is told: the value of a setting",
+  "ui/files/Choose.tsx": "which files the same list shows: a filter",
   "ui/importing/Before.tsx": "how much is read: the value of a setting",
   "ui/pages/FollowFields.tsx": "a field of a form",
   "ui/pages/MediaTile.tsx": "a field of a form",

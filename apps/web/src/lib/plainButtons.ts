@@ -113,6 +113,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Choose another model",
   "Choose another phrase",
   "Choose my address",
+  "Choose files",
   "Choose my models",
   "Choose my phrase",
   "Choose on this device",

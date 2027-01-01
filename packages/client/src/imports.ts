@@ -1,6 +1,5 @@
 /** What an import of another assistant holds and brings, card by card, for the web and the phone (ADR-0135). */
 import type { Schemas } from "@bragnan/sdk";
-import { folderPaths } from "./folders";
 
 type AgentImport = Schemas["AgentImport"];
 type AgentImportPart = Schemas["AgentImportPart"];
@@ -176,9 +175,9 @@ export function cardsOfReport(item: AgentImport): ImportCard[] {
   return cards.filter((c) => (c.count ?? 0) > 0 || c.short || hasMore(c));
 }
 
-/** The folders an import can go in. `Imports` itself is offered apart, made already or not. */
-export const importFolders = (folders: Parameters<typeof folderPaths>[0]) =>
-  folderPaths(folders).filter((f) => f.label !== "Imports");
+/** The files another assistant gives, as the `accept` of a page. */
+export const ARCHIVES =
+  ".zip,.tar.gz,.tgz,.tar,.json,.jsonl,.db,.sqlite,.sqlite3,application/zip,application/gzip,application/x-tar,application/json";
 
 /** How far an import is, between 0 and 1: every step weighs what it has to do. */
 export function progressOf(steps: AgentImport["steps"]): number {

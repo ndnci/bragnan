@@ -174,3 +174,16 @@ export function nameEnd(name: string, folder: boolean): number {
   const dot = name.lastIndexOf(".");
   return folder || dot <= 0 ? name.length : dot;
 }
+
+/** What is chosen with the explorer for another screen: one file, several, or a folder. */
+export type What = "file" | "files" | "folder";
+
+/** Whether something can be chosen for `what`. A file with a virus is given to nothing. */
+export function choosable(
+  item: Pick<Item, "folder" | "file">,
+  what: What,
+  fits?: (file: FileEntry) => boolean,
+): boolean {
+  if (what === "folder") return !!item.folder;
+  return !!item.file && item.file.scan_status !== "infected" && (fits?.(item.file) ?? true);
+}

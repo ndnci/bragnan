@@ -14,10 +14,12 @@ export function NewFolder({
   folder,
   workspace,
   onDone,
+  onMade,
 }: {
   folder?: string;
   workspace?: string;
   onDone: () => void;
+  onMade?: (id: string) => void;
 }) {
   const t = useTranslations("files");
   const notify = useNotify();
@@ -33,8 +35,9 @@ export function NewFolder({
         create.mutate(
           { name: name.trim(), parent_id: folder ?? null, workspace_id: workspace ?? null },
           {
-            onSuccess: () => {
+            onSuccess: (made) => {
               notify.saved();
+              onMade?.(made.id);
               onDone();
             },
             onError: notify.error,

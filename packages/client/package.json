@@ -12,6 +12,7 @@
     "./together": "./src/together.ts",
     "./highlight": "./src/highlight.ts",
     "./accents": "./src/accents.ts",
+    "./accepts": "./src/accepts.ts",
     "./acts": "./src/acts.ts",
     "./blocks": "./src/blocks.ts",
     "./run": "./src/run.ts",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, FileButton, TextInput } from "@mantine/core";
+import { Button, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconBuildingBank, IconFileText, IconLink, type Icon } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -22,6 +22,7 @@ import {
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
+import { GiveFile } from "../files/ChooseFile";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { EuropeanBank } from "./bank/EuropeanBank";
@@ -114,7 +115,7 @@ export function BankSettings() {
               </Button>
             </DisabledReason>
             <DisabledReason reason={off ? t("offShort") : null}>
-              <FileButton accept={STATEMENTS} disabled={off || !data} onChange={(f) => give(f)}>
+              <GiveFile accept={STATEMENTS} onChange={(f) => give(f)}>
                 {(props) => (
                   <Button
                     {...props}
@@ -127,7 +128,7 @@ export function BankSettings() {
                     {t("add.file")}
                   </Button>
                 )}
-              </FileButton>
+              </GiveFile>
             </DisabledReason>
           </>
         }
@@ -269,13 +270,13 @@ function SourceRow({
         )}
         {isFile ? (
           <DisabledReason reason={off ? t("offShort") : null}>
-            <FileButton accept={STATEMENTS} disabled={off} onChange={onFile}>
+            <GiveFile accept={STATEMENTS} onChange={onFile}>
               {(props) => (
                 <Button {...props} size="xs" variant="default" disabled={off}>
                   {t("nextFile")}
                 </Button>
               )}
-            </FileButton>
+            </GiveFile>
           </DisabledReason>
         ) : (
           s.status !== "waiting" && (

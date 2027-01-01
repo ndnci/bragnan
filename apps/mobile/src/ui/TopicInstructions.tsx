@@ -9,6 +9,7 @@ import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { useModels } from "./composer/message";
 import { useFailure } from "./failure";
+import { ChooseFiles } from "./files/Choose";
 import { Button, Field, Note, Notice } from "./kit";
 import { Pick } from "./Pick";
 import { Sheet } from "./Sheet";
@@ -79,15 +80,11 @@ function Fields({ topic, saved, onDone }: { topic: string; saved: Guidance; onDo
       : USUAL;
   const [words, setWords] = useState(saved.words);
   const [model, setModel] = useState(kept);
-  const [files, setFiles] = useState(saved.files.map((f) => f.id));
+  const [files, setFiles] = useState(saved.files.map(({ id, name }) => ({ id, name })));
   const [off, setOff] = useState(saved.tools_off);
   const tools = useQuery({
     queryKey: ["tools", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/tools")),
-  });
-  const listed = useQuery({
-    queryKey: ["files", instance?.id, "guidance"],
-    queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: {} } })),
   });
   const save = useMutation({
     mutationFn: () => {
@@ -97,7 +94,7 @@ function Fields({ topic, saved, onDone }: { topic: string; saved: Guidance; onDo
           params: { path: { id: topic } },
           body: {
             words,
-            files,
+            files: files.map((f) => f.id),
             tools_off: off,
             // One that can no longer be chosen stays until another takes its place, as its notice says.
             provider_id: picked?.provider_id ?? (model === kept ? saved.provider_id : null),
@@ -118,10 +115,6 @@ function Fields({ topic, saved, onDone }: { topic: string; saved: Guidance; onDo
   }));
   if (saved.model && !models.some((m) => m.value === kept))
     models.unshift({ value: kept, label: saved.model, note: "" });
-  const known = [
-    ...saved.files,
-    ...(listed.data?.files ?? []).filter((f) => !saved.files.some((s) => s.id === f.id)),
-  ];
   const all = tools.data?.tools ?? [];
   const gone = off.filter((name) => !all.some((x) => x.name === name));
   const tooLong = words.length > MOST_WORDS;
@@ -139,17 +132,7 @@ function Fields({ topic, saved, onDone }: { topic: string; saved: Guidance; onDo
       {saved.model_problem && model === kept && (
         <Notice tone="warn">{t("modelOff", { model: saved.model ?? "" })}</Notice>
       )}
-      <Pick
-        many
-        label={t("files")}
-        options={known.map((f) => ({
-          value: f.id,
-          label: f.name,
-          disabled: files.length >= MOST_FILES && !files.includes(f.id),
-        }))}
-        chosen={files}
-        onChange={setFiles}
-      />
+      <ChooseFiles label={t("files")} most={MOST_FILES} value={files} onChange={setFiles} />
       <Pick
         many
         label={t("tools")}

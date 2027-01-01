@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "上传",
+    "phone": "来自这部手机",
     "uploaded": "{name} 已上传。",
     "empty": "此处没有文件。",
     "root": "文件",

@@ -1,16 +1,7 @@
 "use client";
 
 import type { Schemas } from "@bragnan/sdk";
-import {
-  ActionIcon,
-  Button,
-  FileButton,
-  Modal,
-  SegmentedControl,
-  Textarea,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
+import { ActionIcon, Button, Modal, SegmentedControl, Textarea, TextInput, Tooltip } from "@mantine/core";
 import {
   IconCheck,
   IconDownload,
@@ -39,6 +30,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
+import { GiveFile } from "../../files/ChooseFile";
 import { InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";
@@ -498,7 +490,7 @@ function ExportImport() {
       >
         {t("export")}
       </Button>
-      <FileButton
+      <GiveFile
         accept="application/json"
         onChange={async (file) => {
           if (!file) return;
@@ -524,7 +516,7 @@ function ExportImport() {
             {t("import")}
           </Button>
         )}
-      </FileButton>
+      </GiveFile>
     </>
   );
 }

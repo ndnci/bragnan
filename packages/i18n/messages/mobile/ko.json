@@ -396,6 +396,7 @@
   },
   "files": {
     "upload": "업로드",
+    "phone": "이 휴대폰에서",
     "uploaded": "{name} 업로드됨.",
     "empty": "파일이 없습니다.",
     "root": "파일",

@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, FileButton, NumberInput, TagsInput, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, NumberInput, TagsInput, TextInput, Tooltip } from "@mantine/core";
 import {
   IconArrowLeft,
   IconDownload,
@@ -15,7 +15,7 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useNow, useTranslations } from "next-intl";
-import { useContext, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useContext, useEffect, useRef, useState, type RefObject } from "react";
 import { Notes } from "@/components/answer/notes";
 import { confirmAction } from "@/components/Confirm";
 import { Notice } from "@/components/Notice";
@@ -28,7 +28,6 @@ import {
   useFile,
   useFileLinks,
   useFileVersions,
-  useFolders,
   useGoneFile,
   useRestoreFileVersion,
   useRevokeFileLink,
@@ -40,6 +39,7 @@ import { useOffered } from "@/lib/access";
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { useSure } from "@/lib/useSure";
+import { ChooseFolder, GiveFile } from "../../files/ChooseFile";
 import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { GoneFile } from "../../answer/GoneFile";
 import { CopyLine } from "../../CopyLine";
@@ -49,7 +49,7 @@ import { Markdown } from "../../Markdown";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
 import { Comments } from "./Comments";
 import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
-import { folderPaths, formatBytes, officeKind, previewKind } from "./format";
+import { formatBytes, officeKind, previewKind } from "./format";
 import { LinkedNotes, useNoteNames } from "./LinkedNotes";
 import { OfficePreview } from "./OfficePreview";
 import { selectedIn, showQuote } from "./quotes";
@@ -285,19 +285,12 @@ function Details({
   const notify = useNotify();
   const update = useUpdateFile();
   const toTrash = useTrashFile();
-  const folders = useFolders(f.workspace_id);
   const tooLarge = useWhyNotEditable(f);
   const [name, setName] = useState(f.name);
   const [tags, setTags] = useState<string[]>(f.tags);
   const [folder, setFolder] = useState<string>(f.folder_id ?? "");
   const tc = useTranslations();
   const errors = fieldErrors(update.error, tc);
-
-  // Full paths ("Docs / Inner") for the folder picker.
-  const options = useMemo(
-    () => [{ value: "", label: t("root") }, ...folderPaths(folders.data ?? [])],
-    [folders.data, t],
-  );
 
   const dirty =
     name.trim() !== f.name || folder !== (f.folder_id ?? "") || tags.join("\u0000") !== f.tags.join("\u0000");
@@ -362,14 +355,14 @@ function Details({
           error={errors.name}
         />
         <div className="grid gap-3 sm:grid-cols-2">
-          <Select
+          <ChooseFolder
             label={t("fields.folder")}
-            data={options}
-            value={folder}
+            root={t("root")}
+            workspace={f.workspace_id}
+            value={folder || null}
             onChange={(v) => setFolder(v ?? "")}
             disabled={!f.can_edit}
             data-reason-shown
-            allowDeselect={false}
           />
           <TagsInput
             label={t("fields.tags")}
@@ -482,7 +475,7 @@ function Versions({ file: f }: { file: FileEntry }) {
       actions={
         f.can_edit &&
         !f.deleted_at && (
-          <FileButton
+          <GiveFile
             onChange={async (file) => {
               if (!file) return;
               setProgress(0);
@@ -508,7 +501,7 @@ function Versions({ file: f }: { file: FileEntry }) {
                 {t("versions.upload")}
               </Button>
             )}
-          </FileButton>
+          </GiveFile>
         )
       }
     >

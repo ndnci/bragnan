@@ -45,6 +45,7 @@ import {
   useFolders,
   useSetFileFavorite,
   useSetFolderFavorite,
+  type FileEntry,
   type FileQuery,
   type Folder,
 } from "@/lib/api";
@@ -60,7 +61,9 @@ import { Cell, GRID, Heading } from "./Items";
 import {
   NOTHING,
   SORTS,
+  choosable,
   hiddenIn,
+  insideOne,
   itemsOf,
   only,
   shown,
@@ -73,6 +76,7 @@ import {
   type Item,
   type Sort,
   type View,
+  type What,
 } from "./logic";
 import { MoveTo } from "./MoveTo";
 import { Side, itemOfFolder, type Place } from "./Side";
@@ -93,7 +97,25 @@ const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 /** A shortcut as this computer writes it. */
 const shortcut = (key: string, ctrl = true) => (ctrl ? (isMac() ? `⌘${key}` : `Ctrl+${key}`) : key);
 
+/** Something is chosen with the explorer, for another screen (ADR-0300): nothing is moved, renamed nor deleted meanwhile. */
+export interface Picking {
+  what: What;
+  /** The files that suit, when only some do. */
+  fits?: (file: FileEntry) => boolean;
+  /** The kinds of files the window of the computer offers. */
+  accept?: string;
+  /** Whether a file of this computer can be sent from here. @default true */
+  sends?: boolean;
+  /** Folders that are moved: they are not a place for themselves. */
+  not?: ReadonlySet<string>;
+  /** At the bottom: what to do with those that are chosen now, or with the folder that is open. */
+  foot: (now: { picked: Item[]; folder?: { id?: string; name: string } }) => ReactNode;
+  /** One that was opened with two presses, or with Enter: it is the choice. */
+  onPick: (items: Item[]) => void;
+}
+
 export interface ExplorerProps {
+  picking?: Picking;
   workspace?: string;
   /** Its root, when there is more than one space. */
   rootName?: string;
@@ -117,7 +139,7 @@ export interface ExplorerProps {
  * a page are both this one.
  */
 export function Explorer(p: ExplorerProps) {
-  const { workspace, place, onPlace, onFile } = p;
+  const { workspace, place, onPlace, onFile, picking } = p;
   const t = useTranslations("files");
   const te = useTranslations("files.explorer");
   const tr = useTranslations("rightClick");
@@ -137,6 +159,8 @@ export function Explorer(p: ExplorerProps) {
   const [going, setGoing] = useState<{ how: "move" | "copy"; items: Item[] } | null>(null);
   const [sideOpen, setSideOpen] = useState(false);
 
+  const several = !picking || picking.what === "files";
+  const sends = !picking || (picking.what !== "folder" && picking.sends !== false);
   const inFolder = place.view === "all" && !q;
   const where: FileQuery = q
     ? { q }
@@ -163,10 +187,16 @@ export function Explorer(p: ExplorerProps) {
   const order = useMemo(() => items.map((i) => i.key), [items]);
   const chosen = stillThere(chosenNow, order);
   const picked = items.filter((i) => chosen.keys.has(i.key));
+  /** A folder can always be opened; whether it is what one looks for is another thing. */
+  const suits = (i: Item) => !picking || choosable(i, picking.what, picking.fits);
+  const isOff = (i: Item) =>
+    i.folder ? !!picking?.not && insideOne(i.id, picking.not, folders.data ?? []) : !suits(i);
 
   const arranging = useArranging();
   const uploads = useUploads();
-  const clipboard = useClipboard();
+  const taken = useClipboard();
+  // What was cut or copied is not for a window that only chooses.
+  const clipboard = picking ? { ...taken, taken: null } : taken;
   const favoriteFile = useSetFileFavorite();
   const favoriteFolder = useSetFolderFavorite();
   const drops = useDrops({
@@ -174,8 +204,20 @@ export function Explorer(p: ExplorerProps) {
     move: (moved, to) => arranging.move(moved, to),
     copy: (copied, to) => arranging.copy(copied, to),
     trash: (gone) => arranging.trash(gone),
-    upload: (files, to) => void uploads.start(files, to),
+    upload: (files, to) => void send(files, to),
   });
+  /** Sends files of this computer. Where one is chosen, the one that arrives is the choice. */
+  const send = async (files: File[], to: { folder?: string; workspace?: string }) => {
+    if (!sends) return;
+    const sent = await uploads.start(files, to);
+    if (!picking || to.folder !== here.folder) return;
+    const keys = itemsOf([], sent).flatMap((i) => (suits(i) ? [i.key] : []));
+    const last = keys.at(-1);
+    if (last)
+      setChosen((now) =>
+        picking.what === "file" ? only(last) : { keys: new Set([...now.keys, ...keys]), at: last },
+      );
+  };
   const leave = (to: Place) => {
     setSearch("");
     setChosen(NOTHING);
@@ -186,7 +228,9 @@ export function Explorer(p: ExplorerProps) {
   const trail = useTrail(place, leave);
   const open = (item: Item) => {
     if (inTrash) return;
+    if (isOff(item)) return;
     if (item.folder) leave({ view: "all", folder: item.id });
+    else if (picking) picking.onPick([item]);
     else onFile(item.id);
   };
   const up =
@@ -217,10 +261,17 @@ export function Explorer(p: ExplorerProps) {
     }
   };
 
+  /** Chosen for another screen, one is enough, and what does not suit stays out. */
+  const choose = (now: Chosen) => {
+    if (!picking) return setChosen(now);
+    const keys = [...now.keys].filter((key) => items.some((i) => i.key === key && !isOff(i)));
+    setChosen({ ...now, keys: new Set(several ? keys : keys.slice(-1)) });
+  };
+
   /** Everything that can be done with these files and folders, for the right-click and for the bar above. */
   const actsOf = (some: Item[]): Act[] => {
     const [one] = some;
-    if (!one) return [];
+    if (!one || (picking && (some.length > 1 || !one.folder || isOff(one)))) return [];
     const locked = some.every((i) => i.canEdit) ? undefined : te("readOnly");
     const act = (id: string, label: string, Sign: Icon, run: () => void, more: Partial<Act> = {}): Act => ({
       id,
@@ -229,6 +280,7 @@ export function Explorer(p: ExplorerProps) {
       run,
       ...more,
     });
+    if (picking) return [act("open", tr("open"), IconEye, () => open(one), { keys: te("keys.enter") })];
     if (inTrash)
       return [
         act("restore", t("restore"), IconRestore, () => arranging.restore(some), { off: locked }),
@@ -296,12 +348,16 @@ export function Explorer(p: ExplorerProps) {
           sign: <IconFolderPlus {...SIGN} />,
           run: () => setForm("folder"),
         },
-        {
-          id: "file",
-          label: t("editor.newFile"),
-          sign: <IconFilePlus {...SIGN} />,
-          run: () => setForm("file"),
-        },
+        ...(picking
+          ? []
+          : [
+              {
+                id: "file",
+                label: t("editor.newFile"),
+                sign: <IconFilePlus {...SIGN} />,
+                run: () => setForm("file"),
+              },
+            ]),
       ]
     : [];
   /** What an empty place of the list offers. */
@@ -319,14 +375,14 @@ export function Explorer(p: ExplorerProps) {
           },
         ]
       : []),
-    ...(order.length > 0
+    ...(order.length > 0 && several
       ? [
           {
             id: "all",
             label: te("chooseAll"),
             sign: <IconSelectAll {...SIGN} />,
             keys: shortcut("A"),
-            run: () => setChosen({ ...chosen, keys: new Set(order) }),
+            run: () => choose({ ...chosen, keys: new Set(order) }),
           },
         ]
       : []),
@@ -385,13 +441,14 @@ export function Explorer(p: ExplorerProps) {
     const ctrl = e.ctrlKey || e.metaKey;
     const go = (key: string | undefined) => {
       if (!key) return;
-      setChosen(e.shiftKey ? upTo(chosen, key, order) : only(key));
+      choose(e.shiftKey && several ? upTo(chosen, key, order) : only(key));
       document.getElementById(`${ids}${key}`)?.scrollIntoView({ block: "nearest" });
     };
     const did = (() => {
       if (ctrl && !e.altKey) {
         const key = e.key.toLowerCase();
-        if (key === "a") return setChosen({ ...chosen, keys: new Set(order) });
+        if (key === "a" && several) return choose({ ...chosen, keys: new Set(order) });
+        if (picking) return "no";
         if (key === "c" && picked.length && !inTrash) return clipboard.take("copy", picked);
         if (key === "x" && picked.length && !inTrash && picked.every((i) => i.canEdit))
           return clipboard.take("move", picked);
@@ -415,10 +472,11 @@ export function Explorer(p: ExplorerProps) {
       }
       const [one] = picked;
       if (e.key === "Enter" && picked.length === 1 && one) return open(one);
-      if (e.key === " " && chosen.at) return setChosen(toggled(chosen, chosen.at));
+      if (e.key === " " && chosen.at) return choose(toggled(chosen, chosen.at));
       if (e.key === "Backspace" && up) return up();
-      if (e.key === "F2" && picked.length === 1 && one?.canEdit && !inTrash) return setRenaming(one.key);
-      if (e.key === "Delete" && picked.length && picked.every((i) => i.canEdit)) {
+      if (e.key === "F2" && !picking && picked.length === 1 && one?.canEdit && !inTrash)
+        return setRenaming(one.key);
+      if (e.key === "Delete" && !picking && picked.length && picked.every((i) => i.canEdit)) {
         if (inTrash || e.shiftKey) return void arranging.forever(picked);
         return arranging.trash(picked);
       }
@@ -442,13 +500,13 @@ export function Explorer(p: ExplorerProps) {
   };
 
   const band = useRubberBand(list, (keys, add) =>
-    setChosen((now) => ({ keys: new Set(add ? [...now.keys, ...keys] : keys), at: keys.at(-1) })),
+    choose({ keys: new Set(add ? [...chosen.keys, ...keys] : keys), at: keys.at(-1) }),
   );
 
   const isEmpty = listing && items.length === 0;
   const hidden = look.hidden ? 0 : hiddenIn(all);
   const bytes = picked.reduce((sum, i) => sum + (i.file?.size ?? 0), 0);
-  const bar = picked.length > 0 ? actsOf(picked) : [];
+  const bar = picked.length > 0 && !picking ? actsOf(picked) : [];
   const title = q
     ? t("results", { q })
     : place.view !== "all"
@@ -462,7 +520,11 @@ export function Explorer(p: ExplorerProps) {
       sorting={p.sorting}
       drops={drops}
       onPlace={leave}
-      onFile={(id) => onFile(id)}
+      picking={picking && ((file) => choosable({ file }, picking.what, picking.fits))}
+      onFile={(file) => {
+        if (!picking) return onFile(file.id);
+        picking.onPick(itemsOf([], [file]));
+      }}
       onSorting={
         p.onSorting &&
         (() => {
@@ -569,8 +631,12 @@ export function Explorer(p: ExplorerProps) {
                 ) : (
                   <>
                     {inFolder && <New acts={newActs} />}
-                    {inFolder && (
-                      <FileButton multiple onChange={(files) => void uploads.start(files, here)}>
+                    {inFolder && sends && (
+                      <FileButton
+                        multiple
+                        accept={picking?.accept}
+                        onChange={(files) => void send(files, here)}
+                      >
                         {(props) => (
                           <Button
                             {...props}
@@ -605,8 +671,8 @@ export function Explorer(p: ExplorerProps) {
               <UploadList />
               <div
                 ref={placeRef}
-                className={`flex min-h-56 flex-1 flex-col rounded-xl ${drop.over ? "outline-2 outline-dashed outline-accent" : ""}`}
-                {...(inFolder ? drop.props : {})}
+                className={`flex flex-1 flex-col rounded-xl ${picking ? "min-h-24 overflow-y-auto" : "min-h-56"} ${drop.over ? "outline-2 outline-dashed outline-accent" : ""}`}
+                {...(inFolder && sends ? drop.props : {})}
                 data-thing={title}
               >
                 {!listing ? (
@@ -624,7 +690,7 @@ export function Explorer(p: ExplorerProps) {
                     <div
                       ref={list}
                       role="listbox"
-                      aria-multiselectable="true"
+                      aria-multiselectable={several}
                       aria-label={t("title")}
                       aria-activedescendant={chosen.at ? `${ids}${chosen.at}` : undefined}
                       tabIndex={0}
@@ -641,17 +707,19 @@ export function Explorer(p: ExplorerProps) {
                         <Empty>
                           {hidden > 0
                             ? te("onlyHidden", { count: hidden })
-                            : t(
-                                q
-                                  ? "noMatch"
-                                  : inTrash
-                                    ? "emptyTrash"
-                                    : place.view === "favorites"
-                                      ? "emptyFavorites"
-                                      : place.view === "recent"
-                                        ? "explorer.noRecent"
-                                        : "empty",
-                              )}
+                            : inFolder && !sends
+                              ? te("holds", { count: 0 })
+                              : t(
+                                  q
+                                    ? "noMatch"
+                                    : inTrash
+                                      ? "emptyTrash"
+                                      : place.view === "favorites"
+                                        ? "emptyFavorites"
+                                        : place.view === "recent"
+                                          ? "explorer.noRecent"
+                                          : "empty",
+                                )}
                         </Empty>
                       )}
                       {items.map((item) => {
@@ -674,6 +742,9 @@ export function Explorer(p: ExplorerProps) {
                             over={!!into?.over}
                             renaming={renaming === item.key}
                             touch={touch}
+                            off={isOff(item) ? te("unfit") : undefined}
+                            // Several are chosen for another screen with a box: not everybody knows Ctrl.
+                            boxed={picking ? several && suits(item) : undefined}
                             where={
                               inFolder ? undefined : placeName(item, folders.data, p.rootName ?? t("root"))
                             }
@@ -690,14 +761,23 @@ export function Explorer(p: ExplorerProps) {
                             }}
                             onPress={(e) => {
                               if (renaming === item.key) return;
+                              if (isOff(item)) return;
+                              if (picking) {
+                                if (touch && item.folder) return open(item);
+                                if (several && (touch || e.ctrlKey || e.metaKey))
+                                  return choose(toggled(chosen, item.key));
+                                return choose(
+                                  several && e.shiftKey ? upTo(chosen, item.key, order) : only(item.key),
+                                );
+                              }
                               // A finger opens, as everywhere on a phone; once something is chosen, it chooses.
                               if (touch && chosen.keys.size === 0) return open(item);
                               if (touch || e.ctrlKey || e.metaKey) setChosen(toggled(chosen, item.key));
                               else setChosen(e.shiftKey ? upTo(chosen, item.key, order) : only(item.key));
                             }}
                             onOpen={() => open(item)}
-                            onTick={() => setChosen(toggled(chosen, item.key))}
-                            drag={touch || inTrash ? undefined : dragOf(item)}
+                            onTick={() => choose(toggled(chosen, item.key))}
+                            drag={touch || inTrash || picking ? undefined : dragOf(item)}
                             drop={inTrash ? undefined : into?.props}
                           />
                         );
@@ -720,15 +800,25 @@ export function Explorer(p: ExplorerProps) {
                 )}
                 {hidden > 0 && !isEmpty && <span>{te("notShown", { count: hidden })}</span>}
                 {!touch && picked.length === 0 && items.length > 0 && !inTrash && (
-                  <span>{te("howToOpen")}</span>
+                  <span>{picking ? te(`howToChoose.${picking.what}`) : te("howToOpen")}</span>
                 )}
               </div>
+              {picking?.foot({
+                picked: picked.filter(suits),
+                folder: inFolder ? { id: place.folder, name: title } : undefined,
+              })}
             </>
           )}
         </div>
       </div>
       <FormModal opened={form === "folder"} onClose={() => setForm(null)} title={t("newFolder")} size="md">
-        <NewFolder folder={here.folder} workspace={space} onDone={() => setForm(null)} />
+        <NewFolder
+          folder={here.folder}
+          workspace={space}
+          onDone={() => setForm(null)}
+          // Made while a folder is chosen, it is the one that was missing.
+          onMade={(id) => picking?.what === "folder" && leave({ view: "all", folder: id })}
+        />
       </FormModal>
       <FormModal opened={form === "file"} onClose={() => setForm(null)} title={t("editor.newFile")} size="md">
         <NewFile

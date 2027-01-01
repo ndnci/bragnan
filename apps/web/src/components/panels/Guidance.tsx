@@ -1,15 +1,13 @@
 "use client";
 
-import { isAsking } from "@bragnan/client/asking";
 import { MOST_FILES, MOST_WORDS } from "@bragnan/client/guidance";
 import { groupModels, modelKey, type ChoosableModel } from "@bragnan/client/modelChoice";
 import type { Schemas } from "@bragnan/sdk";
 import { Button, Loader, Textarea } from "@mantine/core";
-import { IconFile, IconPencil } from "@tabler/icons-react";
+import { IconPencil } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import {
-  useFiles,
   useGuidance,
   useModelChoice,
   useProviderName,
@@ -20,6 +18,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useModelEnds } from "@/lib/modelEnds";
 import { useToolOptions } from "@/lib/tools";
+import { ChooseFiles } from "../files/ChooseFile";
 import { DisabledReason, Explained, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Notice } from "../Notice";
@@ -235,7 +234,7 @@ function ModelField({
   );
 }
 
-/** Files looked for by their name: those of the space for a space, all of the person's for a topic. */
+/** Files it always reads: those of the space for a space, any of the person's for a topic. */
 function FilesField({
   workspace,
   value,
@@ -248,32 +247,15 @@ function FilesField({
   error?: string;
 }) {
   const t = useTranslations("guidance");
-  const [search, setSearch] = useState("");
-  const found = useFiles({ q: search.trim() || undefined, workspace_id: workspace });
-  const listed = found.data?.files ?? [];
-  const known = [...value, ...listed.filter((f) => !value.some((v) => v.id === f.id))];
   return (
-    <MultiSelect
+    <ChooseFiles
       label={t("files")}
       description={t(workspace ? "filesAboutSpace" : "filesAbout")}
-      placeholder={t("filesPick")}
-      maxValues={MOST_FILES}
-      value={value.map((f) => f.id)}
-      onChange={(ids) =>
-        onChange(ids.flatMap((id) => known.filter((f) => f.id === id).map(({ id, name }) => ({ id, name }))))
-      }
-      searchValue={search}
-      onSearchChange={setSearch}
-      searching={isAsking(found)}
-      // The server looked for the words already.
-      filter={(option) => known.some((f) => f.id === option.value)}
-      nothingFoundMessage={t("filesNone")}
+      most={MOST_FILES}
+      workspace={workspace}
+      value={value}
+      onChange={onChange}
       error={error}
-      data={known.map((f) => ({
-        value: f.id,
-        label: f.name,
-        icon: <IconFile size={16} aria-hidden="true" />,
-      }))}
     />
   );
 }

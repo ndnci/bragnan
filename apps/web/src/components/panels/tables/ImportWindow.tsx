@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Checkbox, FileButton, TextInput } from "@mantine/core";
+import { Button, Checkbox, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconFileSpreadsheet, IconUpload } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
@@ -22,6 +22,7 @@ import {
   type TableFile,
 } from "@/lib/tables";
 import { pickWorkspace, useChosenWorkspace } from "@/lib/workspaces";
+import { GiveFile } from "../../files/ChooseFile";
 import { CurrencySelect } from "../../CurrencySelect";
 import { SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
@@ -84,7 +85,7 @@ function Choose({ read }: { read: ReturnType<typeof useReadTableFile> }) {
       >
         <IconFileSpreadsheet size={36} stroke={1.3} className="text-accent" aria-hidden="true" />
         <p className="m-0 text-sm">{t("drop")}</p>
-        <FileButton accept={ACCEPT} onChange={give}>
+        <GiveFile accept={ACCEPT} onChange={give}>
           {(props) => (
             <Button
               {...props}
@@ -94,7 +95,7 @@ function Choose({ read }: { read: ReturnType<typeof useReadTableFile> }) {
               {t("choose")}
             </Button>
           )}
-        </FileButton>
+        </GiveFile>
         <p className="m-0 text-xs text-muted">{t("formats")}</p>
       </div>
       {read.isError && <Alert color="red">{errors.file ?? errorMessage(read.error, tc)}</Alert>}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, FileButton, TextInput } from "@mantine/core";
+import { Button, TextInput } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import { IconUpload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -9,6 +9,7 @@ import { useUpdateWorkspace } from "@/lib/api";
 import { pictureProblem } from "@/lib/avatars";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { COLORS, SYMBOLS, colorOf, type WorkspaceLook } from "@/lib/workspaces";
+import { GiveFile } from "../files/ChooseFile";
 import { SubmitButton } from "../Explain";
 import { FormActions } from "../FormModal";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
@@ -106,7 +107,7 @@ export function WorkspaceForm({ workspace, onDone }: { workspace: WorkspaceLook;
           <span className="text-sm font-medium" id="workspace-icon-label">
             {t("icon")}
           </span>
-          <FileButton onChange={picked} accept="image/png,image/jpeg,image/webp">
+          <GiveFile onChange={picked} accept="image/png,image/jpeg,image/webp">
             {(props) => (
               <Button
                 {...props}
@@ -117,7 +118,7 @@ export function WorkspaceForm({ workspace, onDone }: { workspace: WorkspaceLook;
                 {t("upload")}
               </Button>
             )}
-          </FileButton>
+          </GiveFile>
         </div>
         <div
           role="radiogroup"

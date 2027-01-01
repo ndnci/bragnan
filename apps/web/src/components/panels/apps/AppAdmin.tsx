@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionIcon, Button, FileButton, Modal, TextInput, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Modal, TextInput, Tooltip } from "@mantine/core";
 import { IconBan, IconTrash, IconUpload } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import {
   type AppsList,
 } from "@/lib/api";
 import { useSure } from "@/lib/useSure";
+import { GiveFile } from "../../files/ChooseFile";
 import { DisabledReason, InfoBadge, SubmitButton, Explained } from "../../Explain";
 import { Card, Empty, useNotify } from "../ui";
 import { appName } from "./text";
@@ -45,7 +46,7 @@ export function AppAdmin({ list }: { list: AppsList }) {
       title={t("title")}
       intro={list.allow_unsigned ? t("introUnsigned") : t("intro")}
       actions={
-        <FileButton
+        <GiveFile
           accept=".bragnan,application/zip,application/octet-stream"
           onChange={(file) =>
             file &&
@@ -65,7 +66,7 @@ export function AppAdmin({ list }: { list: AppsList }) {
               {t("upload")}
             </Button>
           )}
-        </FileButton>
+        </GiveFile>
       }
     >
       <h4 className="m-0 text-xs font-semibold text-muted">{t("blocks")}</h4>

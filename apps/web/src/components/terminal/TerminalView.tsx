@@ -1,7 +1,7 @@
 "use client";
 
 import "@xterm/xterm/css/xterm.css";
-import { ActionIcon, Button, FileButton, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import {
   IconArrowDown,
   IconArrowLeft,
@@ -30,6 +30,7 @@ import { LiveSource } from "@/lib/liveSource";
 import { usePhone } from "@/lib/screen";
 import { isAndroid, softKeyboard } from "@/lib/softKeyboard";
 import { useSure } from "@/lib/useSure";
+import { GiveFile } from "../files/ChooseFile";
 import { Explained } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
 import { Notice } from "../Notice";
@@ -227,7 +228,7 @@ export function TerminalView({
       size={{ ...size, onFull: enlarge }}
       actions={
         <>
-          <FileButton multiple onChange={(picked) => files.send(picked)}>
+          <GiveFile multiple onChange={(picked) => files.send(picked)}>
             {(props) => (
               <Explained info={tips("send")}>
                 <Button
@@ -240,7 +241,7 @@ export function TerminalView({
                 </Button>
               </Explained>
             )}
-          </FileButton>
+          </GiveFile>
           <Explained info={tips("close")}>
             <Button
               size="xs"

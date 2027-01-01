@@ -8,9 +8,9 @@ import { PLAYERS, waiting } from "@bragnan/client/media";
 import { siteAddress, type TileConfig } from "@bragnan/client/pages";
 import { siteOf } from "@bragnan/client/views";
 import { fileContentUrl, useFile, useMe } from "@/lib/api";
+import { ChooseFile } from "../files/ChooseFile";
 import { PlayerFrame, PlayerMark, usePlayer } from "../answer/views/Media";
 import { TileSkeleton } from "./Waiting";
-import { FileField } from "./fields";
 
 /** A video or a sound, ready to play: one of the files, or its page on another site (ADR-0288). */
 export function MediaTile({ config, title }: { config: TileConfig; title: string | null }) {
@@ -106,7 +106,6 @@ export function MediaFields({
 }) {
   const t = useTranslations("pages.media");
   const tt = useTranslations("pages.tile");
-  const tips = useTranslations("tips.pages");
   const format = useFormatter();
   const [from, setFrom] = useState(config.file_id ? "file" : "link");
   const [left, setLeft] = useState(false);
@@ -152,15 +151,12 @@ export function MediaFields({
           )}
         </div>
       ) : (
-        <FileField
+        <ChooseFile
           focused
-          id={config.file_id}
+          value={config.file_id}
           label={t("own")}
           description={tt("imageAbout")}
           placeholder={t("choose")}
-          nothing={t("none")}
-          upload={t("upload")}
-          uploadInfo={tips("uploadMedia")}
           accept="video/*,audio/*"
           fits={(mime) => mime.startsWith("video/") || mime.startsWith("audio/")}
           error={errors.file_id}
